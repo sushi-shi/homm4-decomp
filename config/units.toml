@@ -237,3 +237,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "game_window"
 source = "src/game/game_window.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "cache_base"
+source = "src/game/cache_base.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

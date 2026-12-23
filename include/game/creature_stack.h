@@ -10,6 +10,7 @@
 #include "abstract_creature.h"
 #include "counted_object.h"
 #include "counted_ptr.h"
+#include "stat_type.h"
 
 class t_adventure_map;
 class t_artifact_list;
@@ -23,7 +24,6 @@ class t_town;
 
 enum t_adv_actor_action_id;
 enum t_missile_type;
-enum t_stat_type;
 
 class t_creature_stack : public t_counted_object, public t_abstract_creature
 {
@@ -90,6 +90,10 @@ public:
 	virtual bool                               set_spell(t_spell spell, bool active);
 	virtual bool                               write(std::streambuf& stream) const;
 
+	void add_bonus(t_stat_type stat, int amount)
+	{
+		m_bonuses[stat] += amount;
+	}
 	void add_temp_bonus(t_stat_type stat, int amount);
 
 protected:
@@ -97,7 +101,8 @@ protected:
 	virtual int get_morale_bonus(t_hero const& hero) const;
 
 private:
-	char m_unknown_10[0x64];
+	int  m_bonuses[k_stat_count];
+	char m_unknown_50[0x24];
 };
 
 // A stack that carries more artifacts than it wears.

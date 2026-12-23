@@ -515,3 +515,33 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "script_conditional_action"
 source = "src/game/script_conditional_action.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_adjust_cur_spell_points"
+source = "src/game/script_adjust_cur_spell_points.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_adjust_luck_or_morale"
+source = "src/game/script_adjust_luck_or_morale.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_adjust_population"
+source = "src/game/script_adjust_population.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_build_building"
+source = "src/game/script_build_building.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_change_owner"
+source = "src/game/script_change_owner.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_give_spell"
+source = "src/game/script_give_spell.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

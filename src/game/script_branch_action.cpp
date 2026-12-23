@@ -80,7 +80,7 @@ void t_script_branch_action::add_icons(t_basic_dialog*                          
 }
 
 VA(0x008231D0, 0x114)
-void t_script_branch_action::execute(t_script_context_hero const&                     context,
+void t_script_branch_action::execute(t_script_context_hero const&                      context,
                                      t_counted_ptr<t_script_action_execution_context>& execution) const
 {
 	bool branch = choose_branch(context);
@@ -98,7 +98,7 @@ void t_script_branch_action::execute(t_script_context_hero const&               
 }
 
 VA(0x008233C0, 0x114)
-void t_script_branch_action::execute(t_script_context_town const&                     context,
+void t_script_branch_action::execute(t_script_context_town const&                      context,
                                      t_counted_ptr<t_script_action_execution_context>& execution) const
 {
 	bool branch = choose_branch(context);
@@ -116,7 +116,7 @@ void t_script_branch_action::execute(t_script_context_town const&               
 }
 
 VA(0x008234E0, 0x113)
-void t_script_branch_action::execute(t_script_context_object const&                   context,
+void t_script_branch_action::execute(t_script_context_object const&                    context,
                                      t_counted_ptr<t_script_action_execution_context>& execution) const
 {
 	bool branch = choose_branch(context);
@@ -134,7 +134,7 @@ void t_script_branch_action::execute(t_script_context_object const&             
 }
 
 VA(0x00823600, 0x114)
-void t_script_branch_action::execute(t_script_context_army const&                     context,
+void t_script_branch_action::execute(t_script_context_army const&                      context,
                                      t_counted_ptr<t_script_action_execution_context>& execution) const
 {
 	bool branch = choose_branch(context);
@@ -152,7 +152,7 @@ void t_script_branch_action::execute(t_script_context_army const&               
 }
 
 VA(0x00823720, 0x113)
-void t_script_branch_action::execute(t_script_context_global const&                   context,
+void t_script_branch_action::execute(t_script_context_global const&                    context,
                                      t_counted_ptr<t_script_action_execution_context>& execution) const
 {
 	bool branch = choose_branch(context);

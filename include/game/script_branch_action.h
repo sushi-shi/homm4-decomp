@@ -29,15 +29,15 @@ protected:
 	virtual bool choose_branch(t_script_context_object const& context) const = 0;
 	virtual bool choose_branch(t_script_context_army const& context) const = 0;
 	virtual bool choose_branch(t_script_context_global const& context) const = 0;
-	virtual void execute(t_script_context_hero const&                     context,
+	virtual void execute(t_script_context_hero const&                      context,
 	                     t_counted_ptr<t_script_action_execution_context>& execution) const;
-	virtual void execute(t_script_context_town const&                     context,
+	virtual void execute(t_script_context_town const&                      context,
 	                     t_counted_ptr<t_script_action_execution_context>& execution) const;
-	virtual void execute(t_script_context_object const&                   context,
+	virtual void execute(t_script_context_object const&                    context,
 	                     t_counted_ptr<t_script_action_execution_context>& execution) const;
-	virtual void execute(t_script_context_army const&                     context,
+	virtual void execute(t_script_context_army const&                      context,
 	                     t_counted_ptr<t_script_action_execution_context>& execution) const;
-	virtual void execute(t_script_context_global const&                   context,
+	virtual void execute(t_script_context_global const&                    context,
 	                     t_counted_ptr<t_script_action_execution_context>& execution) const;
 	virtual void finish_execute(t_counted_ptr<t_script_action_execution_context> execution) const;
 

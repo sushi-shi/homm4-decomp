@@ -4,6 +4,8 @@
 #ifndef HERO_H
 #define HERO_H
 
+#include <bitset>
+
 #include "creature_stack.h"
 #include "script_context.h"
 
@@ -22,10 +24,32 @@ class t_hero : public t_stack_with_backpack
 public:
 	virtual ~t_hero();
 
+	virtual float ai_value_including_dead() const;
+	virtual bool  is_imprisoned() const;
+	virtual bool  learn_spell(t_spell spell);
+	virtual bool  process_continuous_events(t_adventure_map& map, t_creature_array* army, t_player* player,
+	                                        t_adv_map_point const* location);
+	virtual bool  process_timed_events(t_adventure_map& map, t_creature_array* army, t_player* player,
+	                                   t_adv_map_point const* location, bool unknown);
+	virtual bool  process_triggerable_events(t_adventure_map& map, std::string const& name, t_creature_array* army,
+	                                         t_player* player, t_adv_map_point const* location);
+
 	void execute_script(t_hero_scriptable_event event, t_script_context_hero const& context);
 
+	std::bitset<k_spell_count> const& get_known_spells() const
+	{
+		return m_known_spells;
+	}
+	void set_spell_points(int spell_points)
+	{
+		m_spell_points = spell_points;
+	}
+
 private:
-	char m_unknown_74[0x778];
+	char                       m_unknown_74[0x70c];
+	std::bitset<k_spell_count> m_known_spells;
+	int                        m_spell_points;
+	char                       m_unknown_79c[0x50];
 };
 
 #endif

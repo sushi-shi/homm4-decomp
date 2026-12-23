@@ -500,3 +500,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "scrollbar_bitmaps"
 source = "src/game/scrollbar_bitmaps.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_sequence"
+source = "src/game/script_sequence.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

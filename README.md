@@ -45,4 +45,4 @@ homm4 status functions --non-exact          # what is not finished
 | `docs` | documentation |
 | `nix`, `flake.nix` | the compilers and other programs |
 
-Function names come from the leaked linker map of a debug build of October 2002, through the homm4-symbols project.
+Function names come from the linker map of a debug build of October 2002, through the homm4-symbols project.

@@ -1,8 +1,8 @@
-# Written by `homm4 import-symbols` from homm4-symbols at f3618454d56e7b13e9c5d5efb214d30deaababfe.
+# Written by `homm4 import-symbols` from homm4-symbols at 2b346f89d2b04e982124f960c41cf3587b484e8d.
 # Do not edit: correct a name there and import again.
 #
 # 52903566c8c9d670  maps/complete-3.0/target.json
-# 03ac6fd1fac5761a  maps/complete-3.0/names.tsv
+# bd08f41c75cce416  maps/complete-3.0/names.tsv
 # da670fe38f1b9361  symbols/symbols.tsv
 # 3b538da0544a3ca3  symbols/objs.tsv
 # 2a381c93fba35f38  symbols/dyninit.tsv

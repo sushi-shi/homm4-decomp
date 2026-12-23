@@ -13,7 +13,7 @@ abstract_combat_object	0xf150	-	name
 abstract_file	0x10020	-	name
 abstract_grail_data_source	0x10040	-	name
 abstract_resource_cache	0x10080	-	name
-abstract_script_action	0x10930	-	name
+abstract_script_action	0x109a0	-	name
 abstract_script_expression	0x11230	-	name
 abstract_stationary_adv_object	0x11a20	-	name
 abstract_tile	0x133f0	-	name
@@ -131,7 +131,7 @@ artifact_effect	0x1487e0	-	name
 unit_14e5a0	0x14e5a0	-	-
 artifact_icon	0x14e5f0	-	name
 artifact_keyword	0x14efc0	-	name
-artifact_prop_ability	0x14fb50	-	name
+artifact_prop_ability	0x14fb40	-	name
 artifact_properties	0x14fcc0	-	name
 artifact_set	0x1515c0	-	name
 artifact_spell_icon	0x151bb0	-	class
@@ -572,7 +572,7 @@ skill_icon	0x451900	-	name
 skill_properties	0x452310	-	name
 skill_set	0x457cf0	-	name
 sorted_clip_list	0x4580a0	-	name
-sound	0x45b160	-	name
+sound	0x45b150	-	name
 sound_cache	0x45d3a0	-	name
 sound_configurations	0x45e300	-	name
 spell_actor_animation	0x45e380	-	name

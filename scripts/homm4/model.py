@@ -141,7 +141,7 @@ def main(argv: list[str] | None = None) -> int:
         text = name.name
         if name.kind == "thunk":
             text = thunk(text, image.read(rva, 16))
-        elif not re.match(r"[?_@]", text) or name.kind == "init":
+        elif not re.match(r"[?_@](?!_[a-z]+call )", text) or name.kind == "init":
             text = None                     # a description, or a name of homm4-symbols' own
         elif rva in functions:
             text = destructor(text, image.read(rva, functions[rva].size))

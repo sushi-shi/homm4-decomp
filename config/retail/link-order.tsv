@@ -97,7 +97,7 @@ adventure_events_update	0x9da20	-	name
 unit_9e190	0x9e190	-	-
 adventure_events_visiblity	0x9ea00	-	name
 adventure_frame	0x9eee0	-	name
-unit_ca670	0xca670	-	-
+unit_ca6d0	0xca6d0	-	-
 adventure_map	0xca9b0	-	name
 adventure_map_window	0xf43d0	-	name
 adventure_map_window_base	0xf8e30	-	name
@@ -385,7 +385,7 @@ library	0x35ba40	-	name
 lighthouse	0x35bf20	-	name
 link_type	0x35c7c0	-	name
 linkage_data	0x35c820	-	name
-unit_35ce60	0x35ce60	-	-
+unit_35cec0	0x35cec0	-	-
 luck_icon_window	0x35cee0	-	name
 luck_object	0x35d790	-	name
 mage_guild_window	0x35f080	-	name
@@ -425,7 +425,7 @@ unit_3a4f90	0x3a4f90	-	-
 unit_3a53f0	0x3a53f0	-	-
 network_combat	0x3a57a0	-	class
 unit_3a6ea0	0x3a6ea0	-	-
-unit_3a74d0	0x3a74d0	-	-
+unit_3a7540	0x3a7540	-	-
 unit_3a7580	0x3a7580	-	-
 unit_3aa290	0x3aa290	-	-
 unit_3aa4a0	0x3aa4a0	-	-
@@ -536,7 +536,7 @@ script_material_quantity	0x430320	-	name
 script_numeric_literal	0x430650	-	name
 script_player_action	0x4307a0	-	order
 script_player_boolean_expression	0x430e20	-	name
-script_player_number	0x431760	-	order
+script_player_number	0x432100	-	order
 script_question	0x432260	-	name
 script_random_number	0x432780	-	name
 script_relational_expression	0x432a90	-	name
@@ -546,7 +546,7 @@ script_set_variable	0x435300	-	name
 script_simple_action	0x435f60	-	name
 script_simple_expression	0x4361c0	-	name
 script_specific_hero_boolean_expression	0x436450	-	name
-script_target_type	0x436680	-	order
+script_target_type	0x436a60	-	order
 script_targeting	0x436a80	-	name
 script_trigger_event	0x437000	-	name
 script_variable_expression	0x437330	-	name
@@ -567,7 +567,7 @@ simple_dialog	0x444ec0	-	name
 simulated_combat	0x445360	-	name
 single_use_object	0x449290	-	name
 skeleton_transformer_window	0x44a5c0	-	name
-unit_44d4f0	0x44d4f0	-	-
+unit_44d570	0x44d570	-	-
 skill_button	0x44d690	-	name
 skill_choice_dialog	0x44e3d0	-	name
 skill_icon	0x451980	-	name

@@ -7,18 +7,18 @@
 //! homm4-oracle census  [--kind KIND] FILE|FOLDER...    everything through the reader of its kind
 //! homm4-oracle show    ARCHIVE NAME                    a member as text
 //! homm4-oracle show    FILE                            a file outside the archives as text
-//! homm4-oracle pack    KIND PACK ARCHIVE|FOLDER...     every member of a kind, for the game's own readers
-//! homm4-oracle fields  PACK FIELDS                     what the readers here find in a pack
+//! homm4-oracle fields  KIND FIELDS FILE|FOLDER...      what the readers find in all files of a kind
 //! ```
 //!
 //! FILE is an archive or a file that the game keeps outside of them.
 
 mod archive;
+mod campaign;
 mod census;
 mod dump;
 mod fields;
 mod loose;
-mod pack;
+mod palette;
 mod read;
 mod show;
 
@@ -35,8 +35,7 @@ const USAGE: &str = "usage: homm4-oracle list ARCHIVE...
        homm4-oracle census [--kind KIND] FILE|FOLDER...
        homm4-oracle show ARCHIVE NAME
        homm4-oracle show FILE
-       homm4-oracle pack KIND PACK ARCHIVE|FOLDER...
-       homm4-oracle fields PACK FIELDS";
+       homm4-oracle fields KIND FIELDS FILE|FOLDER...";
 
 fn main() -> ExitCode {
     let arguments: Vec<String> = std::env::args().skip(1).collect();
@@ -61,13 +60,12 @@ fn main() -> ExitCode {
             .ok_or_else(|| format!("{path}: not a file of the game that has a reader"))
             .and_then(|file| show(file.kind, &file.bytes()?))
             .map(|()| true),
-        ["pack", kind, pack, ref paths @ ..] if !paths.is_empty() => {
-            Input::open(paths).and_then(|input| pack::write(&input.archives, kind, Path::new(pack))).map(|count| {
-                println!("{count}");
-                count != 0
-            })
-        }
-        ["fields", pack, fields] => pack::read(Path::new(pack), Path::new(fields)).map(|()| true),
+        ["fields", kind, fields, ref paths @ ..] if !paths.is_empty() => Input::open(paths)
+            .and_then(|input| fields::write(&input.archives, &input.files, kind, Path::new(fields)))
+            .map(|sources| {
+                sources.iter().for_each(|source| println!("{}", source.display()));
+                !sources.is_empty()
+            }),
         _ => Err(USAGE.to_owned()),
     };
     match result {
@@ -88,28 +86,38 @@ struct Input {
 }
 
 impl Input {
-    /// Takes the files named, and those that are recognised in the folders named.
+    /// Takes the files named, and those that are recognised in the folders named and the folders inside them. Says
+    /// which files it leaves out.
     fn open(paths: &[&str]) -> Result<Self, Failure> {
         let mut input = Self::default();
         for path in paths.iter().map(Path::new) {
-            if !path.is_dir() {
-                if !input.add(path)? {
-                    return Err(format!("{}: not a file of the game that has a reader", path.display()));
+            if path.is_dir() {
+                let before = input.archives.len() + input.files.len();
+                input.add_folder(path)?;
+                if input.archives.len() + input.files.len() == before {
+                    return Err(format!("{}: no file of the game in this folder", path.display()));
                 }
-                continue;
-            }
-            let folder = path.read_dir().map_err(|e| format!("{}: {e}", path.display()))?;
-            let mut inside: Vec<PathBuf> = folder.filter_map(|entry| Some(entry.ok()?.path())).collect();
-            inside.sort();
-            let mut found = false;
-            for file in inside.iter().filter(|file| file.is_file()) {
-                found |= input.add(file)?;
-            }
-            if !found {
-                return Err(format!("{}: no file of the game in this folder", path.display()));
+            } else if !input.add(path)? {
+                return Err(format!("{}: not a file of the game that has a reader", path.display()));
             }
         }
         Ok(input)
+    }
+
+    fn add_folder(&mut self, folder: &Path) -> Result<(), Failure> {
+        let fail = |error: std::io::Error| format!("{}: {error}", folder.display());
+        let inside: Result<Vec<PathBuf>, _> =
+            folder.read_dir().map_err(fail)?.map(|entry| entry.map(|entry| entry.path())).collect();
+        let mut inside = inside.map_err(fail)?;
+        inside.sort();
+        for path in inside {
+            if path.is_dir() {
+                self.add_folder(&path)?;
+            } else if !self.add(&path)? {
+                eprintln!("no reader: {}", path.display());
+            }
+        }
+        Ok(())
     }
 
     /// Whether the file is one of the game.

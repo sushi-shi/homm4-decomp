@@ -386,12 +386,8 @@ class Writer:
         self.object.symbols.append(coff.Symbol(name, 0, len(self.object.sections), coff.FUNCTION_TYPE, coff.EXTERNAL))
 
 
-def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="homm4 normalize", description=__doc__,
-                                     formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("unit")
-    unit = parser.parse_args(argv).unit
-    image = Pe(VIEW)
+def of(unit: str, image: Pe) -> Comparison:
+    """The comparison of a unit whose two objects are up to date."""
     funclets, stubs = {}, {}
     for row in tsv.read(FUNCLETS):
         if row["state"] == "-1":
@@ -400,7 +396,15 @@ def main(argv: list[str] | None = None) -> int:
             funclets[int(row["rva"], 16)] = int(row["size"], 16)
     sizes = {function.rva: function.size for function in tables.functions()}
     theirs = retail_functions(coff.Coff.read(RAW / f"{unit}.obj"), sizes, image.base)
-    comparison = Comparison(coff.Coff.read(BASE / f"{unit}.obj"), theirs, model.Names(unit, image), image, funclets, stubs)
+    return Comparison(coff.Coff.read(BASE / f"{unit}.obj"), theirs, model.Names(unit, image), image, funclets, stubs)
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="homm4 normalize", description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("unit")
+    unit = parser.parse_args(argv).unit
+    comparison = of(unit, Pe(VIEW))
     for side, object_ in zip(("base", "target"), comparison.objects()):
         tsv.write_if_changed(NORMALIZED / side / f"{unit}.obj", object_.write())
     comparison.inventory()

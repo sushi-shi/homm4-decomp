@@ -1,34 +1,61 @@
 //! The reader of each kind.
 
+use std::fmt::Display;
+
 use homm4_image::{ActorSequence, AdvObject, Animation, CombatObject, Font, Layers, RawBitmap, Terrain, Transitions};
+use homm4_map::{Boxed, Brushes, Palette};
 use homm4_read::Reader;
 use homm4_resource::{
-    AdvActor, Battlefield, Castle, CombatActor, Error, HighScores, ObstacleTable, Sound, StringTable, Table,
+    AdvActor, Battlefield, Castle, CombatActor, HighScores, ObstacleTable, Sound, StringTable, Table,
 };
 
-use crate::archive::Failure;
+use crate::archive::{latin1, Failure};
+use crate::campaign;
 
 /// Reads one file of a kind and says how many bytes its reader used, or nothing if there is no reader.
 pub fn read(kind: &str, bytes: &[u8]) -> Option<Result<usize, Failure>> {
     let mut reader = Reader::new(bytes);
-    let result = resource(kind, &mut reader).or_else(|| image(kind, &mut reader))?;
+    let result = data(kind, &mut reader).or_else(|| image(kind, &mut reader))?;
     Some(result.map(|()| reader.at()))
 }
 
-fn resource(kind: &str, reader: &mut Reader<'_>) -> Option<Result<(), Failure>> {
-    let result: Result<(), Error> = match kind {
-        "adv_actor" => AdvActor::read(reader).map(drop),
-        "battlefield_preset_map" => Battlefield::read(reader).map(drop),
-        "castle" => Castle::read(reader).map(drop),
-        "combat_actor" => CombatActor::read(reader).map(drop),
-        "combat_header_table_cache" => ObstacleTable::read(reader).map(drop),
-        "high_scores" => HighScores::read(reader).map(drop),
-        "sound" => Sound::read(reader).map(drop),
-        "strings" => StringTable::read(reader).map(drop),
-        "table" => Table::read(reader).map(drop),
+fn data(kind: &str, reader: &mut Reader<'_>) -> Option<Result<(), Failure>> {
+    Some(match kind {
+        "adv_actor" => checked(AdvActor::read(reader)),
+        "battlefield_preset_map" => checked(Battlefield::read(reader)),
+        "brushes" => checked(Brushes::read(reader)),
+        "castle" => checked(Castle::read(reader)),
+        "combat_actor" => checked(CombatActor::read(reader)),
+        "combat_header_table_cache" => checked(ObstacleTable::read(reader)),
+        "game_maps" => campaign::member(reader).and_then(|file| campaign::read(&mut Reader::new(&file))),
+        "h4c" => campaign::read(reader),
+        "high_scores" => checked(HighScores::read(reader)),
+        "palette" => palette(reader),
+        "sound" => checked(Sound::read(reader)),
+        "strings" => checked(StringTable::read(reader)),
+        "table" => checked(Table::read(reader)),
         _ => return None,
-    };
-    Some(result.map_err(|error| error.to_string()))
+    })
+}
+
+fn checked<T>(result: Result<T, impl Display>) -> Result<(), Failure> {
+    result.map(drop).map_err(|error| error.to_string())
+}
+
+/// A palette, whose entries must be read to their last byte too.
+fn palette(reader: &mut Reader<'_>) -> Result<(), Failure> {
+    let palette = Palette::read(reader).map_err(|error| error.to_string())?;
+    for page in palette.pages.iter() {
+        for group in page.groups.iter() {
+            for (number, Boxed { unread, .. }) in group.entries.iter().enumerate() {
+                if !unread.is_empty() {
+                    let (page, group) = (latin1(page.name), latin1(group.name));
+                    return Err(format!("{page}, {group}, entry {number}: {} bytes not read", unread.len()));
+                }
+            }
+        }
+    }
+    Ok(())
 }
 
 /// Also compares the stored blocks of each layer with its alpha: the game trusts them.

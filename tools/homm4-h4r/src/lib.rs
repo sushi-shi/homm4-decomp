@@ -26,7 +26,7 @@ pub const HEADER_SIZE: usize = 8;
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub enum Version {
     /// Offset, size, time, name and source path. The member is gzip.
-    V2,
+    V2 = 2,
     /// Adds the name of the member this one is an alias of.
     V3,
     /// Adds the unpacked size.

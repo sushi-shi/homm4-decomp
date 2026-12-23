@@ -1,34 +1,94 @@
 // Prints what the game's own readers find in the files of the game.
 //
-//     parity                    the kinds it can read, one in a line
-//     parity MEMBERS FIELDS     reads the members of a pack and writes their fields
+//     parity                     the kinds it can read, one in a line
+//     parity KIND LIST FIELDS    reads every resource of a kind in the files that LIST names, and writes its fields
 //
-// MEMBERS is made by `homm4-oracle pack`, and `homm4-oracle fields` writes the same text from the Rust readers.
-// The program is linked from the objects that `homm4 build` compares with heroes4.exe. Only this file is not the
-// game's.
+// `homm4-oracle fields` writes the same text and the list, from the Rust readers. The program is linked from the
+// objects that `homm4 build` compares with heroes4.exe, so an archive is opened, searched and unpacked by the game's
+// own code too. Only this file is not the game's.
 //
-//     pack      member...
-//     member    size(2) kind  size(2) name  size(4) bytes
-//     fields    @ kind name    before each member
-//               label 12       a number
-//               label "a\0ab"  a string; bytes outside 0x20-0x7e, " and \ as two hexadecimal digits
-//               label #12 crc  a block of bytes: size and CRC-32
-//               rest 0         bytes the reader left, or "refused"
+//     @ kind archive/name    before each resource, in the order in which they lie in the archive
+//     label 12               a number; some numbers that belong together can share a line
+//     label "a\0ab"          a string; bytes outside 0x20-0x7e, " and \ as two hexadecimal digits
+//     label #12 crc          a block of bytes: size and CRC-32
+//     rest 0                 bytes the reader left, or "refused"
+#include <algorithm>
 #include <exception>
-#include <sstream>
+#include <fstream>
+#include <list>
 #include <stdexcept>
 #include <stdio.h>
+#include <streambuf>
+#include <string.h>
 #include <string>
+#include <utility>
 #include <vector>
+
+#include "external_string.h"
+#include "format_string.h"
+#include "keyword_replacer.h"
+#include "score_computer.h"
+#include "simple_dialog.h"
+#include "windows_game.h"
 
 // The fields of the readers' results are printed without help from the classes.
 #define private public
 #define protected public
+#include "adv_actor_model_definition.h"
+#include "combat_actor_model_definition.h"
+#include "combat_castle.h"
+#include "compressed_filter.h"
+#include "external_resource.h"
+#include "high_scores.h"
+#include "resource_file.h"
+#include "resource_file_dir.h"
+#include "shared_file.h"
+#include "sound.h"
 #include "streambuf_operators.h"
 #include "string_table.h"
 #include "table.h"
 #undef private
 #undef protected
+
+// high_scores.obj also holds what the game does with the scores, and that needs units without source yet. Only the first
+// scores come here, which the constructor writes and the reader replaces. A definition goes as soon as its unit is there:
+// the linker then finds it twice.
+t_external_string const k_text_open_failure("");
+
+t_external_string::t_external_string(std::string const& name)
+	: m_text(name), m_is_loaded(true), m_is_found(false)
+{
+}
+
+void t_external_string::load_string()
+{
+	throw std::logic_error("load_string");
+}
+
+std::string format_string(char const*, ...)
+{
+	return "";
+}
+
+std::string get_current_folder()
+{
+	throw std::logic_error("get_current_folder");
+}
+
+t_creature_type get_rank_creature(int, int)
+{
+	return k_creature_none;
+}
+
+void ok_dialog(std::string const&, bool, std::string const&, bool)
+{
+	throw std::logic_error("ok_dialog");
+}
+
+std::string replace_keywords(std::string const&, std::string const&, std::string const&)
+{
+	throw std::logic_error("replace_keywords");
+}
 
 namespace
 {
@@ -37,6 +97,14 @@ namespace
 	void number(char const* label, int value)
 	{
 		fprintf(g_fields, "%s %d\n", label, value);
+	}
+
+	void numbers(char const* label, int count, int const* values)
+	{
+		fprintf(g_fields, "%s", label);
+		for (int i = 0; i < count; i++)
+			fprintf(g_fields, " %d", values[i]);
+		fprintf(g_fields, "\n");
 	}
 
 	void text(char const* label, std::string const& value)
@@ -52,6 +120,11 @@ namespace
 				fputc(byte, g_fields);
 		}
 		fprintf(g_fields, "\"\n");
+	}
+
+	void block(char const* label, void const* data, int size)
+	{
+		fprintf(g_fields, "%s #%d %08x\n", label, size, crc32(0, (unsigned char const*)data, size));
 	}
 
 	void show(t_table const& table)
@@ -90,6 +163,126 @@ namespace
 		return true;
 	}
 
+	// The first byte says how the samples are stored. The game takes them from the file while it plays, if they are long.
+	bool read_sound(std::streambuf& stream)
+	{
+		bool           is_mp3 = get<bool>(stream);
+		t_sound_header header;
+
+		number("mp3", is_mp3);
+		if (!header.read(stream))
+			return false;
+		number("bits per sample", header.m_bits_per_sample);
+		number("channels", header.m_channels);
+		number("samples per second", header.m_samples_per_second);
+		number("size", header.m_size);
+		number("unknown", header.m_unknown_c);
+
+		int         size = header.m_size;
+		std::string samples;
+
+		if (is_mp3)
+		{
+			size = get<int>(stream);
+		}
+		samples.resize(size);
+		block("samples", samples.data(), read(stream, samples.begin(), size));
+		return true;
+	}
+
+	bool read_castle(std::streambuf& stream)
+	{
+		t_combat_castle castle;
+
+		if (!castle.read(stream))
+			return false;
+		number("items", castle.m_items.size());
+		for (int i = 0; i < castle.m_items.size(); i++)
+		{
+			t_combat_castle_item const& item = castle.m_items[i];
+
+			text("model", item.model_name);
+			numbers("position", 2, &item.position.column);
+		}
+		return true;
+	}
+
+	void show(t_actor_action_definition const& action)
+	{
+		number("frames per second", action.m_frames_per_second);
+		for (int direction = 0; direction < k_direction_count; direction++)
+			text("sequence", action.m_sequence_names[direction]);
+	}
+
+	// The game keeps the actions in its own order, not in that of the file. It drops those whose name it does not know,
+	// and leaves the others at 10 frames without sequences.
+	bool read_adv_actor(std::streambuf& stream)
+	{
+		t_adv_actor_model_definition definition;
+
+		if (!read(stream, definition))
+			return false;
+		number("footprint", definition.m_footprint_size);
+		number("prewalk length", definition.m_prewalk_length);
+		number("walk length", definition.m_walk_length);
+		number("postwalk length", definition.m_postwalk_length);
+		for (int i = 0; i < k_adv_actor_action_count; i++)
+		{
+			text("action", get_adv_action_name(t_adv_actor_action_id(i)));
+			show(definition.m_actions[i]);
+		}
+		numbers("offset", 2, &definition.m_offset.x);
+		numbers("flag offset", 2, &definition.m_flag_offset.x);
+		return true;
+	}
+
+	// As above. After the file is read, two actions become copies of others: wait_and_base of wait, full_walk of walk.
+	bool read_combat_actor(std::streambuf& stream)
+	{
+		t_combat_actor_model_definition definition;
+
+		if (!read(stream, definition))
+			return false;
+		number("footprint", definition.m_footprint_size);
+		number("height", definition.m_height);
+		number("prewalk length", definition.m_prewalk_length);
+		number("walk length", definition.m_walk_length);
+		number("postwalk length", definition.m_postwalk_length);
+		for (int direction = 0; direction < k_direction_count; direction++)
+			numbers("missile origin", 3, &definition.m_missile_origins[direction].column);
+		for (int i = 0; i < k_combat_actor_action_count; i++)
+		{
+			text("action", get_combat_actor_action_name(t_combat_actor_action_id(i)));
+			number("key frame", definition.m_key_frames[i]);
+			show(definition.m_actions[i]);
+		}
+		numbers("offset", 2, &definition.m_offset.x);
+		return true;
+	}
+
+	void show(t_high_score_entry const& entry)
+	{
+		number("creature", entry.m_portrait_type);
+		text("days", entry.m_days);
+		text("points", entry.m_score);
+		text("player", entry.m_player_name);
+		text("title", entry.m_map_name);
+	}
+
+	bool read_high_scores(std::streambuf& stream)
+	{
+		t_high_scores scores;
+		int           i;
+
+		if (!scores.read(stream))
+			return false;
+		for (i = 0; i < t_high_scores::k_entry_count; i++)
+			show(scores.m_standard_entries[i]);
+		for (i = 0; i < t_high_scores::k_entry_count; i++)
+			show(scores.m_campaign_entries[i]);
+		return true;
+	}
+
 	struct t_reader
 	{
 		char const* kind;
@@ -97,6 +290,11 @@ namespace
 	};
 
 	t_reader const k_readers[] = {
+		{ "adv_actor", read_adv_actor },
+		{ "castle", read_castle },
+		{ "combat_actor", read_combat_actor },
+		{ "high_scores", read_high_scores },
+		{ "sound", read_sound },
 		{ "strings", read_strings },
 		{ "table", read_table },
 	};
@@ -112,52 +310,122 @@ namespace
 		return NULL;
 	}
 
-	std::string get_bytes(FILE* members, int size)
+	int skip_rest(std::streambuf& stream)
 	{
-		std::string result(size, '\0');
+		char bytes[0x4000];
+		int  size;
+		int  result = 0;
 
-		if (size != 0 && fread(&result[0], 1, size, members) != size)
-			throw std::runtime_error("the pack ends inside a member");
+		while ((size = stream.sgetn(bytes, sizeof(bytes))) > 0)
+			result += size;
 		return result;
 	}
 
-	bool read_member(FILE* members)
+	void show_resource(t_reader const& reader, std::string const& name, t_abstract_resource_file& file, int offset)
 	{
-		unsigned short kind_size;
-		unsigned short name_size;
-		int            size;
-
-		if (fread(&kind_size, 1, sizeof(kind_size), members) != sizeof(kind_size))
-			return false;
-
-		std::string     kind = get_bytes(members, kind_size);
-		t_reader const* reader = find_reader(kind);
-
-		if (reader == NULL)
-			throw std::runtime_error("no reader for the kind " + kind);
-		name_size = *(unsigned short const*)get_bytes(members, sizeof(name_size)).data();
-
-		std::string name = get_bytes(members, name_size);
-
-		size = *(int const*)get_bytes(members, sizeof(size)).data();
-
-		std::stringbuf stream(get_bytes(members, size), std::ios_base::in | std::ios_base::binary);
-		bool           accepted;
-
-		fprintf(g_fields, "@ %s %s\n", kind.c_str(), name.c_str());
+		fprintf(g_fields, "@ %s %s\n", reader.kind, name.c_str());
 		try
 		{
-			accepted = reader->read(stream);
+			t_shared_ptr<std::streambuf> stream = file.get_stream(offset);
+
+			if (reader.read(*stream))
+				number("rest", skip_rest(*stream));
+			else
+				fprintf(g_fields, "refused\n");
 		}
 		catch (std::exception const&)
 		{
-			accepted = false;
-		}
-		if (accepted)
-			number("rest", size - (int)stream.pubseekoff(0, std::ios_base::cur, std::ios_base::in));
-		else
 			fprintf(g_fields, "refused\n");
-		return true;
+		}
+	}
+
+	void show_directory(t_resource_file_dir const& directory)
+	{
+		number("version", directory.m_version);
+		number("directory", directory.m_offset);
+		number("entries", directory.m_entries.size());
+		for (int i = 0; i < directory.m_entries.size(); i++)
+		{
+			t_resource_dir_entry const& entry = directory.m_entries[i];
+
+			text("name", entry.m_name);
+			text("source", entry.m_directory);
+			number("date", entry.m_date);
+			text("alias", entry.m_alias);
+			if (!entry.m_alias.empty())
+				continue;
+			number("offset", entry.m_offset);
+			number("length", entry.get_length());
+			number("unpacked", entry.get_uncompressed_size());
+			number("compression", entry.m_compression);
+		}
+	}
+
+	std::string get_name(std::string const& path)
+	{
+		return path.substr(path.rfind('\\') + 1);
+	}
+
+	// Shows the resources of a kind, the first word of their names; or the directory itself, as the kind "archive".
+	void show_archive(std::string const& path, std::string const& kind, t_reader const* reader)
+	{
+		t_counted_ptr<t_shared_file>      file(new t_shared_file(path, "rb", k_os_file_system));
+		t_shared_file_buffer              stream(file.get());
+		t_resource_file_dir               directory;
+		t_resource_file                   resources(file);
+		std::vector<std::pair<int, int> > places;
+		std::string                       start = kind + '.';
+
+		if (!directory.read(stream))
+			throw std::runtime_error(path + ": the game does not take this archive");
+		if (reader == NULL)
+		{
+			fprintf(g_fields, "@ archive %s\n", get_name(path).c_str());
+			show_directory(directory);
+			return;
+		}
+		for (int i = 0; i < directory.get_size(); i++)
+		{
+			t_resource_dir_entry const& entry = directory[i];
+
+			if (entry.m_alias.empty() && _strnicmp(entry.m_name.c_str(), start.c_str(), start.length()) == 0)
+				places.push_back(std::make_pair(entry.m_offset, i));
+		}
+		std::sort(places.begin(), places.end());
+		for (int place = 0; place < places.size(); place++)
+			show_resource(*reader, get_name(path) + '/' + directory[places[place].second].m_name, resources,
+			              places[place].first);
+	}
+
+	void show_file(std::string const& path, std::string const& kind, t_reader const* reader)
+	{
+		int length = path.length();
+
+		if (length > 4 && _stricmp(path.c_str() + length - 4, ".h4r") == 0)
+		{
+			show_archive(path, kind, reader);
+		}
+		else
+		{
+			std::string         name = get_name(path);
+			t_external_resource file(path.substr(0, length - name.length() - 1).c_str(), name.c_str());
+
+			show_resource(*reader, name, file, 0);
+		}
+	}
+
+	std::vector<std::string> get_lines(char const* path)
+	{
+		std::vector<std::string> result;
+		char                     line[0x400];
+		FILE*                    file = fopen(path, "rt");
+
+		if (file == NULL)
+			throw std::runtime_error(std::string(path) + " cannot be read");
+		while (fgets(line, sizeof(line), file) != NULL)
+			result.push_back(std::string(line, strcspn(line, "\n")));
+		fclose(file);
+		return result;
 	}
 }
 
@@ -165,28 +433,36 @@ int main(int count, char** arguments)
 {
 	if (count == 1)
 	{
+		printf("archive\n");
 		for (int i = 0; i < k_reader_count; i++)
 			printf("%s\n", k_readers[i].kind);
 		return 0;
 	}
-
-	FILE* members = count == 3 ? fopen(arguments[1], "rb") : NULL;
-
-	g_fields = members != NULL ? fopen(arguments[2], "wb") : NULL;
-	if (g_fields == NULL)
+	if (count != 4)
 	{
-		printf("usage: parity [MEMBERS FIELDS]\n");
+		printf("usage: parity [KIND LIST FIELDS]\n");
 		return 2;
 	}
 	try
 	{
-		while (read_member(members))
-			;
+		std::string              kind = arguments[1];
+		std::vector<std::string> paths = get_lines(arguments[2]);
+		t_reader const*          reader = find_reader(kind);
+
+		if (reader == NULL && kind != "archive")
+			throw std::runtime_error("no reader for the kind " + kind);
+		g_fields = fopen(arguments[3], "wb");
+		if (g_fields == NULL)
+			throw std::runtime_error(std::string(arguments[3]) + " cannot be written");
+		for (int i = 0; i < paths.size(); i++)
+			show_file(paths[i], kind, reader);
+		if (fclose(g_fields) != 0)
+			throw std::runtime_error(std::string(arguments[3]) + " is not complete");
 	}
 	catch (std::exception const& failure)
 	{
 		printf("%s\n", failure.what());
 		return 1;
 	}
-	return fclose(g_fields) == 0 ? 0 : 1;
+	return 0;
 }

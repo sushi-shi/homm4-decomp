@@ -129,28 +129,8 @@ template <t_script_action_type t_type, class t_base>
 class t_script_action_base : public t_base
 {
 public:
-	virtual t_counted_ptr<t_abstract_script_action> clone() const
-	{
-		typedef t_script_action<t_type> t_actual;
-
-		assert(dynamic_cast<t_actual const*>(this) != 0);
-		return new t_actual(static_cast<t_actual const&>(*this));
-	}
-	// The compiler makes a static member of a template only where something names it, and it reads the
-	// virtual functions of every class it sees. So this line enters the factory in the table, also in
-	// a program that never creates such an action itself.
-	//
-	// Evidence: quest_site constructs the factories of all classes in its headers, used or not, and
-	// the debug build has no code for the line. In which virtual function it stood is not known.
-	// Open: the compiler gives the last static that a unit names an initializer of its own. In the
-	// original a factory always shares the first one, with ctype<wchar_t>::id, so something else
-	// was named after it. Tried without effect: the line in clone, in a constructor or twice, an
-	// explicit instantiation, other headers behind this one, a precompiled header.
-	virtual t_script_action_type get_type() const
-	{
-		k_factory;
-		return t_type;
-	}
+	virtual t_counted_ptr<t_abstract_script_action> clone() const;
+	virtual t_script_action_type                    get_type() const;
 
 private:
 	static t_script_action_factory<t_type> const k_factory;
@@ -158,5 +138,29 @@ private:
 
 template <t_script_action_type t_type, class t_base>
 t_script_action_factory<t_type> const t_script_action_base<t_type, t_base>::k_factory;
+
+template <t_script_action_type t_type, class t_base>
+inline t_counted_ptr<t_abstract_script_action> t_script_action_base<t_type, t_base>::clone() const
+{
+	typedef t_script_action<t_type> t_actual;
+
+	assert(dynamic_cast<t_actual const*>(this) != 0);
+	return new t_actual(static_cast<t_actual const&>(*this));
+}
+
+// The compiler makes a static member of a template only where something names it, and it reads the
+// virtual functions of every class it sees. So this line enters the factory in the table, also in
+// a program that never creates such an action itself.
+//
+// Evidence: quest_site constructs the factories of all classes in its headers, used or not, and
+// the debug build has no code for the line. In which virtual function it stood is not known, but it
+// was defined outside of its class: only then does the compiler construct the factory in the same
+// initializer as ctype<wchar_t>::id, and behind it.
+template <t_script_action_type t_type, class t_base>
+inline t_script_action_type t_script_action_base<t_type, t_base>::get_type() const
+{
+	k_factory;
+	return t_type;
+}
 
 #endif

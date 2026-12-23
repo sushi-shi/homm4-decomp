@@ -1,0 +1,81 @@
+"""homm4.vc6.check - does everything that the tools of `homm4 vc6` rest on hold for these units?
+
+    shim     the copied compiler makes the same object, and another one when an option is left out
+    trace    the same with the hooks in the inline pass
+    replay   the same from the saved streams, without those of the first pass
+    inline   every decision of the inline pass, and every budget, is the one that homm4.vc6.trace works out
+    cost     the counted tuples of each function are the cost in its record, and what the second pass read
+"""
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+
+from homm4.core.project import sources
+from homm4.vc6 import il, shim, trace
+
+
+def undecorated(name: str) -> str:
+    """The name in the stream: the second pass puts `_` or `@` in front of C names."""
+    return name if name.startswith("?") else name[1:]
+
+
+def control(compiler: str, unit: str) -> None:
+    """The comparison of objects must be able to fail."""
+    out = shim.UNITS / unit / "control.obj"
+    if shim.compile_with(unit, out) != shim.direct(unit):
+        raise SystemExit(f"[vc6] {unit}: the shim of {compiler} alone changes the object")
+    if shim.compile_with(unit, out, VC6_BREAK="1") == shim.direct(unit):
+        raise SystemExit(f"[vc6] {unit}: the object is the same without -Gy: the comparison proves nothing")
+
+
+def replay(unit: str) -> list[str]:
+    data = shim.compile_with(unit, shim.UNITS / unit / "replay.obj", VC6_FEED="il")
+    return [] if data == shim.direct(unit) else ["the replay makes another object"]
+
+
+def costs(found: il.Unit, roots: list[trace.Root], count: Counter) -> list[str]:
+    used = [body for body in found.bodies if body.name or body.stored is not None]
+    count["functions"] += len(used)
+    count["unused functions"] += len(found.bodies) - len(used)
+    wrong = [f"{body.name}: {body.cost} tuples, the record says {body.stored}"
+             for body in used if body.name is None or body.stored != body.cost]
+    own = {body.name: body.cost for body in used if body.name}
+    for root in roots:
+        count["compiled functions"] += 1
+        name, cost = root.function.name, root.function.cost
+        if own.get(undecorated(name)) != cost:
+            wrong.append(f"{name}: {own.get(undecorated(name))} tuples, the second pass read {cost}")
+    return wrong
+
+
+def decisions(unit: str, roots: list[trace.Root], count: Counter) -> list[str]:
+    known, wrong = trace.rules(unit), []
+    for root in roots:
+        replayed = trace.Replay(root, known)
+        wrong += [f"{root.function.name}: {text}" for text in replayed.wrong]
+        count["calls"] += len(replayed.decisions)
+        count["copies"] += sum(one.reason is None for one in replayed.decisions)
+        count["budgets"] += sum(one.call.site is not None for one in replayed.decisions)
+    return wrong
+
+
+def run(args: argparse.Namespace) -> int:
+    units = args.unit or list(sources())
+    count, failed = Counter(), 0
+    for compiler in sorted({sources()[unit].compiler for unit in units}):
+        control(compiler, next(unit for unit in units if sources()[unit].compiler == compiler))
+    for unit in units:
+        found, roots = il.of(unit), trace.of(unit)
+        wrong = replay(unit) + costs(found, roots, count) + decisions(unit, roots, count)
+        count["units"] += 1
+        failed += bool(wrong)
+        for text in wrong[:5]:
+            print(f"[vc6] {unit}: {text}")
+    if not count["functions"] or not count["budgets"]:
+        raise SystemExit("[vc6] nothing was checked")
+    print(f"""[vc6] {count['units']} units, {failed or 'none'} with a difference
+[vc6]   objects    {count['units']} the same with the traced compiler, and again from the saved streams
+[vc6]   costs      {count['functions']:,} functions, {count['compiled functions']:,} of them compiled; {count['unused functions']:,} more are unused and have no record
+[vc6]   decisions  {count['calls']:,} calls, {count['copies']:,} replaced by a copy; {count['budgets']:,} budgets""")
+    return int(bool(failed))

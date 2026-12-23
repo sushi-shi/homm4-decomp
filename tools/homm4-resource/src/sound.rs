@@ -22,7 +22,8 @@ pub struct Sound<'a> {
     pub samples_per_second: u32,
     /// Bytes of the samples after unpacking.
     pub size: u32,
-    /// The reader only stores it. It is 1 in every file of the game, which would be PCM as a format of WAVE files.
+    /// The reader only stores it. It is 1 in every file of the game but `sound.castle.chaos.die`, which has 3. In WAVE
+    /// files 1 would be the number of the format PCM; that this is the same number is a guess.
     pub unknown: u16,
     /// How the samples are stored.
     pub encoding: Encoding,

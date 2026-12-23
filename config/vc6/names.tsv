@@ -1,0 +1,225 @@
+# Places in the DLLs of Visual C++ 6 by name: the one table with their addresses. Written by hand.
+# `sp3` is the RVA in the build that builds.toml calls the reference. `homm4 vc6 places` finds the others.
+#
+# kind      function   its first instruction
+#           site       an instruction
+#           hook       an instruction where the shim can enter; the meaning says what the registers hold
+#           constant   an instruction whose number is the value
+#           data       a place in the data
+#           dword      a dword of the data whose content is the value
+#
+# Most names and addresses come from homm3-decomp at b63f7386a0f658c46792eff94f4a68a057707ad1 (docs/vc6, scripts/homm3/vc6).
+name	dll	kind	sp3	meaning
+inlinePass	C2.DLL	function	0x1994f	inline pass over one function; ECX the body
+inlineRoot	C2.DLL	hook	0x1995c	start of the pass; ESI the body, its first dword the function symbol
+inlineBudgetFloor	C2.DLL	constant	0x19969	the smallest budget of a function
+inlineBudgetCap	C2.DLL	constant	0x199da	the largest budget of a function
+expandInlineCalls	C2.DLL	function	0x199fa	decide and expand the sites of one body; calls itself for each expanded body
+collectInlineCandidates	C2.DLL	function	0x1a27c	list the sites of one body in the order of its tuples
+inlineCallTuple	C2.DLL	hook	0x1a3ac	a call tuple of a body before its sites are listed: EBP the tuple, ESI its first operand, [ESP+38] whether the body is a copy
+inlineCandidateTest	C2.DLL	hook	0x1a412	a direct call before the tests of the callee; EDI the callee
+inlineCandidateListed	C2.DLL	hook	0x1a521	the call becomes a site of the body: EBP the tuple, EDI the callee
+inlineArgumentRefusal	C2.DLL	hook	0x1a5a1	a call is no site because an argument is built in place; EDI the callee
+checkInlineCandidate	C2.DLL	function	0x16f04	whether the flags of a callee allow inlining; ECX the callee
+inlineSiteTest	C2.DLL	hook	0x19f70	a site before all tests: EBX the site, EDI the callee, ECX whether the arguments fit, [ESP+48] budget, [ESP+34] depth, [ESP+30] sites left, [ESP+1C] owner
+inlineBudgetTest	C2.DLL	hook	0x19f8c	the comparison of cost and budget; registers as in inlineSiteTest
+inlineFreeCost	C2.DLL	constant	0x19a8a	a callee of at most this cost needs no budget
+inlineSizeCap	C2.DLL	constant	0x19f9f	no expansion once inlineRunningSize is larger
+inlineRefused	C2.DLL	site	0x19a94	the site stays a call
+inlineAccepted	C2.DLL	hook	0x19ff2	the site is expanded; EDI the callee
+inlineExpanded	C2.DLL	hook	0x1a10f	the copy stays and its own sites are done; EDI the callee, [ESP+34] depth
+inlineContextRefusal	C2.DLL	hook	0x93d62	a site stays a call because an argument is built in place around it; EDI the callee
+fetchInlineBody	C2.DLL	function	0x1b973	read the tuples of a callee
+inlineBodyFetched	C2.DLL	hook	0x1a005	the copy that an accepted site gets: EAX its body
+checkInlineSizeVeto	C2.DLL	function	0x94964	with /O1: undo an expansion that made the code longer
+inlineVetoPassed	C2.DLL	hook	0x94a1f	the expansion stays
+inlineVetoed	C2.DLL	hook	0x94b90	the expansion is undone
+inlineRunningSize	C2.DLL	data	0x9f234	cost of the function with everything expanded so far
+inlineCostLimit	C2.DLL	data	0x99280	with /O1: callees of this cost or more are no candidates
+optionAutoInline	C2.DLL	data	0xac054	option bit 21: ordinary functions may be inlined, global optimizer on
+optionFast	C2.DLL	data	0xac0b0	option bit 23: /Ot; without it the veto and inlineCostLimit apply
+currentFunctionBody	C2.DLL	data	0xac380	the body that the back end works on
+currentLine	C2.DLL	data	0xac354	source line of the tuple at hand
+readSignedIL32	C2.DLL	function	0x1ca09	read a signed number of the stream
+readSymbolHandle	C2.DLL	hook	0x1c92e	read a symbol handle
+readSymbolRecord	C2.DLL	function	0x1ce0b	read a record of the gl stream
+storeFunctionEXStart	C2.DLL	site	0x1d22d	store where the body starts in ex
+storeFunctionSYStart	C2.DLL	site	0x1d235	store where the locals start in sy
+storeFunctionCost	C2.DLL	site	0x1d23d	store the cost, the only write to symbol+6D
+unpackOptions	C2.DLL	function	0x1bd89	split the option word into dwords
+optimizeFunction	C2.DLL	function	0x6819b	all passes over one function
+resetBackendState	C2.DLL	function	0x6902f	restore the initial state before a file
+globalOptimizeDriver	C2.DLL	function	0x13615	global optimizer of one function
+globalOptimizeDone	C2.DLL	hook	0x683cc	return from globalOptimizeDriver
+phaseCheckpoint	C2.DLL	hook	0x9ab4	called between the passes
+globalOptPhaseFlag	C2.DLL	data	0x9f120	0 until the first function of the file went through the global optimizer
+globalOptPhaseFlagRead	C2.DLL	hook	0x5b11	the only read of globalOptPhaseFlag
+globalOptStage	C2.DLL	data	0x9f114	stage of the global optimizer, 0 to 3
+flowGraphDirty	C2.DLL	data	0x9f0e0	the flow graph must be rebuilt
+findNaturalLoops	C2.DLL	function	0xa811	make the loop list of a body
+rebuildFlowGraph	C2.DLL	function	0x4256c	rebuild the flow graph
+simplifyAllBlocks	C2.DLL	function	0x12a78	simplify every expression tuple
+simplifyExpressionTuple	C2.DLL	function	0x5739	simplify one expression tuple
+findResultConsumer	C2.DLL	function	0x2fc6	the tuple that uses a result
+evaluateConstantCondition	C2.DLL	function	0x48761	outcome of a comparison of constants
+optimizeExpressions	C2.DLL	function	0xf349	one pass over the expressions of a body
+rankAndSortOperands	C2.DLL	function	0xcee1	order the operands of a commutative tuple
+sortOperands	C2.DLL	hook	0xcffb	before the sort; EBP the tuple
+storeSortedOperands	C2.DLL	site	0xd008	store the ordered list
+sortNestedOperands	C2.DLL	hook	0xd189	before the sort of a nested tuple; EBX the tuple
+storeRecomputedOperandRank	C2.DLL	site	0xcf2a	store a rank that was computed again
+sortOperandList	C2.DLL	function	0xe725	sort a list of operands
+compareOperandRanks	C2.DLL	function	0xe12f	compare two operands, larger rank first
+computeOperandRank	C2.DLL	function	0xd19e	rank: demand, cost, hash
+hashOperand	C2.DLL	function	0xd25d	the hash in a rank
+sameTreeTest	C2.DLL	hook	0xe2ff	whether two operands of a commutative tuple are the same
+makeExpressionValueOperand	C2.DLL	hook	0x6ab4	ECX opcode, EDX type, two operands on the stack
+expressionValueSymbolReady	C2.DLL	hook	0x6ac8	EAX the symbol of the value
+getExpressionValueSymbol	C2.DLL	function	0x673f	find or make the symbol of a value
+makeSymbolValueOperand	C2.DLL	function	0x235b	an operand for the value of a symbol
+makeExpressionSymbol	C2.DLL	function	0x64bb	make a symbol for an expression
+expressionSymbolAllocated	C2.DLL	hook	0x64c5	EAX the new symbol
+expressionArguments	C2.DLL	data	0x99620	operands of the expression at hand
+promoteLocalOperands	C2.DLL	function	0x261bf	turn reads of locals into values
+cloneOperand	C2.DLL	function	0x156f	copy an operand
+allocateOperand	C2.DLL	function	0x12f7	make an operand
+operandSizes	C2.DLL	data	0xa0184	size of an operand by kind
+foldAddressOffset	C2.DLL	function	0xc6fd	fold an offset into an address
+storeFieldSymbol	C2.DLL	site	0xc832	the address becomes a field symbol
+addressFoldDisabled	C2.DLL	data	0xac128	do not fold offsets into addresses
+disableAddressFold	C2.DLL	site	0x837d5	set addressFoldDisabled
+propagateDereference	C2.DLL	function	0x41ed0	type and kind of a dereferenced operand
+setDereferencedType	C2.DLL	site	0x41fb5	store the type
+dereferenceOperand	C2.DLL	function	0xfd9d	an address becomes the value there
+makeLocalValue	C2.DLL	site	0xfdaa	store the kind
+substitutedKindTest	C2.DLL	hook	0x7365	whether the new symbol of an operand is of kind 7; EAX new, EBP old
+findOrCreateFieldSymbol	C2.DLL	function	0x37fc	symbol of a field of a local
+fieldSymbolFound	C2.DLL	hook	0x3867	ESI the field symbol
+fieldSymbolMade	C2.DLL	hook	0x3895	EAX the new record
+allocateSymbolRecord	C2.DLL	function	0x1da6	make a symbol record
+freshLocalSymbol	C2.DLL	hook	0x1e2b	take a new record from the arena
+reuseLocalSymbol	C2.DLL	hook	0x1e47	take the record released last; ESI the record
+releaseLocalSymbol	C2.DLL	hook	0x3b53	release a record
+releasedLocalSymbols	C2.DLL	data	0x9bc84	list of released records
+localSymbolArena	C2.DLL	data	0x9bc80	arena of the locals
+allocateSymbolArena	C2.DLL	function	0x53f4	32 records with successive handles
+initializeSymbolArenas	C2.DLL	function	0x1bcc6	make the arenas
+expressionSymbolArena	C2.DLL	data	0x9bc74	arena of the expression symbols
+nextSymbolArenaHandle	C2.DLL	data	0x9bc4c	handle of the next arena
+liveRangeTable	C2.DLL	data	0x9d88c	symbols in 1024 buckets by handle
+symbolBucketLookup	C2.DLL	hook	0x232ee	EAX the handle, before its remainder by 1024
+symbolBucketInsert	C2.DLL	hook	0x21267	EAX the handle, before its remainder by 1024
+symbolBucketRemove	C2.DLL	hook	0x213dc	EDI the handle, before its remainder by 1024
+allocateRegisters	C2.DLL	function	0x2d3ef	register allocation of one function
+registersAllocated	C2.DLL	hook	0x2d553	end of the allocation; EBX the body
+buildLiveRanges	C2.DLL	function	0x2cac2	live ranges of the values
+collectConstantOperands	C2.DLL	function	0x2abbf	constants that could stand in a register
+findOrAddConstantPseudo	C2.DLL	hook	0x2c6ce	ECX the tuple, EDX the constant operand
+constantPseudoBuckets	C2.DLL	data	0x9d750	constants in 64 buckets
+releaseUnusedPseudos	C2.DLL	function	0x2cdf4	drop constants without enough uses
+constantUseTest	C2.DLL	hook	0x2ce61	ESI the constant, its uses against the limit
+getLiveRangeRecord	C2.DLL	function	0x211c3	a live-range record
+releaseLiveRangeRecord	C2.DLL	function	0x213c6	release a live-range record
+nextLiveRangeKey	C2.DLL	data	0x9d74c	key of the next record
+freeLiveRangeRecords	C2.DLL	data	0xae038	released records
+substituteSingleUseTemps	C2.DLL	function	0x2df43	use a value where it is read once
+computePriorities	C2.DLL	function	0x22463	priority of every value in one register class
+prioritiesNext	C2.DLL	hook	0x2d4ba	before computePriorities; EBX the body, EBP the class
+prioritiesDone	C2.DLL	hook	0x2d4cc	after computePriorities; EBP the class
+valuesOfClass	C2.DLL	data	0x9d858	the values by register class
+blockFactor	C2.DLL	hook	0x225ab	ESI the values in the block EBP
+weightOfLoad	C2.DLL	hook	0x226cc	EAX the cost of a load, ESI the group
+weightOfOtherLoad	C2.DLL	hook	0x2285b	EAX the cost of a load by opcode 163, ESI the group
+weightOfUse	C2.DLL	hook	0x229b5	EDX the saving of a use, ESI the group
+weightOfOtherUse	C2.DLL	hook	0x22c1e	EAX the saving of a use, ESI the group
+priorityOfReference	C2.DLL	hook	0x22d4c	the value EAX is used in the block EBP
+priorityOfOtherReference	C2.DLL	hook	0x22d6b	the value EAX is used in the block EBP
+priorityOfPassage	C2.DLL	hook	0x22d99	the value EAX only lives through the block EBP
+nextGroup	C2.DLL	hook	0x2d681	ECX the next group to colour
+chooseGroupRegister	C2.DLL	function	0x245c3	choose the register of a group
+groupRegisterChosen	C2.DLL	hook	0x24748	EDI the register, EBX the group
+registerCosts	C2.DLL	data	0x9d868	cost of each register for the group at hand
+setHas	C2.DLL	function	0x19b5	whether the set ECX holds the member EDX
+rebindRegisterPreferenceLoop	C2.DLL	site	0x8be6c	first free register in the order of preference
+chooseCandidateRegister	C2.DLL	site	0x8c1dc	first register of the candidates in the order of preference
+initialRegisterPreferenceOrder	C2.DLL	data	0xa09f0	EAX ECX EDX ESI EDI EBX EBP as 1 2 3 7 8 4 6
+registerPreferenceOrder	C2.DLL	data	0xadff4	the order in use
+chooseScratchRegister	C2.DLL	function	0x33273	a register for a temporary
+rotateScratchRegister	C2.DLL	hook	0x332d5	the next of EAX, ECX, EDX; EBX the temporary
+scratchCursor	C2.DLL	data	0x9d710	place in registerPreferenceOrder of the next scratch register
+bindTemporaryRegister	C2.DLL	function	0x3356b	bind a temporary to a register
+storeTemporaryBinding	C2.DLL	hook	0x3356e	ESI the register, EDX the temporary
+storeIndexedTemporaryBinding	C2.DLL	hook	0x323fe	EAX the register, EDX the temporary
+registerBindings	C2.DLL	data	0x9d6ec	what each register holds, 1 to 8
+registerConflictSets	C2.DLL	data	0x9d6c8	what each register conflicts with
+registerDescriptors	C2.DLL	data	0xac730	description of each register, 54 bytes apart
+registerNames	C2.DLL	data	0xa9190	names of the registers for listings, from 1
+exceptionHandling	C2.DLL	data	0xac06c	the function has exception states
+cutOverPressure	C2.DLL	hook	0x8e4f9	cut a value where more live than registers exist; EBX the tuple
+cutValue	C2.DLL	function	0x8e9de	cut a value in two
+cutAtPressure	C2.DLL	hook	0x8e511	cut constants where as many live as registers exist; EBX the tuple
+makeValueLoad	C2.DLL	hook	0x212f9	ECX the symbol, EDX the record
+makeDefinitionMarker	C2.DLL	hook	0x3e86c	a marker that ends pieces of constants; ECX the set
+markerDefinition	C2.DLL	hook	0x3ec98	a marker defines the pieces of a set
+pieceDefinition	C2.DLL	hook	0x3ed13	an operand defines a piece
+storeKillMask	C2.DLL	hook	0x3ebdf	EAX the block, EBP the pieces that end in it
+splitPieceComponents	C2.DLL	hook	0x3efe8	cut records into connected pieces; ECX the list
+regionsNumbered	C2.DLL	hook	0x3fca2	blocks grouped by free registers
+formIndexedAddress1	C2.DLL	hook	0x31929	an address becomes base + index; ESI the tuple
+formIndexedAddress2	C2.DLL	hook	0x5332a	an address becomes base + index; ESI the tuple
+formIndexedAddress3	C2.DLL	hook	0x7a7a4	an address becomes base + index; ESI the tuple
+formIndexedAddress4	C2.DLL	hook	0x7a98d	an address becomes base + index; ESI the tuple
+loadAddressOpcode1	C2.DLL	hook	0x29d63	the opcode of an address for a base + index operand
+loadAddressOpcode2	C2.DLL	hook	0x29ece	the opcode of an address for a base + index operand
+loadAddressOpcode3	C2.DLL	hook	0x2a24d	the opcode of an address for a base + index operand
+loadAddressOpcode4	C2.DLL	hook	0x35ec3	the opcode of an address for a base + index operand
+loadAddressOpcode5	C2.DLL	hook	0x35ef2	the opcode of an address for a base + index operand
+loadAddressOpcode6	C2.DLL	hook	0x53494	the opcode of an address for a base + index operand
+loadAddressOpcode7	C2.DLL	hook	0x73e4d	the opcode of an address for a base + index operand
+loadAddressOpcode8	C2.DLL	hook	0x73eed	the opcode of an address for a base + index operand
+loadAddressOpcode9	C2.DLL	hook	0x7d2ff	the opcode of an address for a base + index operand
+lowerNativeOpcode	C2.DLL	function	0x28610	choose the instruction of a tuple
+selectNativeMultiply	C2.DLL	site	0x2873b	choose IMUL
+constrainNativeOperands	C2.DLL	function	0x2003e	operands that the instruction allows
+nativeInstructionNames	C2.DLL	data	0xa5a88	names of the instructions
+tailMergeTest	C2.DLL	hook	0x36afa	equal instructions at the end of the blocks EBP and EBX: [ESP+10]
+tailMergeOtherTest	C2.DLL	hook	0x3e3e0	equal instructions at the end of the blocks EBP and EBX: [ESP+18]
+colorStackLocals	C2.DLL	function	0x31ef3	share stack slots
+indexStackLocals	C2.DLL	function	0x322b9	number the values on the stack
+assignStackBins	C2.DLL	hook	0x49846	put the values into bins
+findOrCreateStackBin	C2.DLL	function	0x49d15	the first bin with room and without interference
+stackBinsReady	C2.DLL	hook	0x49a68	before the bins get their offsets
+countStackReference	C2.DLL	hook	0x1fc89	one more reference to a value on the stack; ECX its symbol, EBX the tuple
+stackValueCount	C2.DLL	data	0x9f20c	number of values on the stack
+stackValues	C2.DLL	data	0x9f218	the values on the stack
+stackSymbolList	C2.DLL	data	0x9f220	their symbols, linked by +2C
+fixedStackBins	C2.DLL	data	0x9f21c	bins that keep their place
+stackBinCount	C2.DLL	data	0x9f224	number of bins
+stackBins	C2.DLL	data	0x9f228	bins of five dwords: members, interference, size, references
+emitTuple	C1XX.DLL	function	0x17042	write one tuple and count it
+countTuple	C1XX.DLL	site	0x17082	the only place that raises tupleCount
+tupleCount	C1XX.DLL	data	0xdde7c	tuples of the body at hand
+tupleFormats	C1XX.DLL	data	0xbeaac	operands of each tuple: 8 bytes each, a pointer to codes first
+tupleOpcodes	C1XX.DLL	constant	0x1704b	number of opcodes
+infoFormats	C1XX.DLL	data	0xbd9e8	operands of each info tuple: 8 bytes each, a pointer to codes first
+emitInfoTuple	C1XX.DLL	function	0x7bfc	write an info tuple, which is not counted
+beginBody	C1XX.DLL	function	0x17b66	start a body: tupleCount becomes 0
+saveBodyState	C1XX.DLL	function	0x1a0e1	put a body off with its tupleCount
+restoreBodyState	C1XX.DLL	function	0x3f365	take a body up again
+writeSymbolRecord	C1XX.DLL	function	0x2aef	write a record of the gl stream, with the cost
+inlineSaveTest	C1XX.DLL	site	0x7cafe	keep the body of an ordinary function if its cost is below inlineSaveLimit
+inlineSaveLimit	C1XX.DLL	dword	0xd2d24	an ordinary function of this cost or more is not kept for inlining
+writeHandle	C1XX.DLL	function	0x7fa2	a handle in 2 or 4 bytes
+writeShortNumber	C1XX.DLL	function	0x175c8	a number in one byte, if it fits
+writeLongNumber	C1XX.DLL	function	0x2373d	80 and a dword
+writeWord	C1XX.DLL	function	0x748e	one byte, or 80 and a word
+writeType	C1XX.DLL	function	0x1ac94	the type operand of a tuple
+writeIntegerConstant	C1XX.DLL	function	0x1b8a7	the value of a constant
+emitTuple	C1.DLL	function	0xea0a	write one tuple and count it
+tupleCount	C1.DLL	data	0x681dc	tuples of the body at hand
+tupleFormats	C1.DLL	data	0x5328c	as in C1XX.DLL
+tupleOpcodes	C1.DLL	constant	0xea12	number of opcodes
+infoFormats	C1.DLL	data	0x52648	as in C1XX.DLL
+inlineSaveTest	C1.DLL	site	0x391d9	as in C1XX.DLL
+inlineSaveLimit	C1.DLL	dword	0x5db74	as in C1XX.DLL
+writeType	C1.DLL	function	0x10812	the type operand of a tuple

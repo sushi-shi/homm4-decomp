@@ -5,7 +5,11 @@
 //! The game reads its files through `streambuf_operators.obj`: little-endian numbers, and strings with their
 //! length in front.
 
+mod isometric;
+
 use core::fmt;
+
+pub use isometric::{Isometric, Row};
 
 /// The bytes end inside a value.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -48,6 +52,16 @@ impl<'a> Reader<'a> {
     #[must_use]
     pub fn rest(&self) -> &'a [u8] {
         &self.bytes[self.at..]
+    }
+
+    /// A reader for the next `needed` bytes only. It counts its position from the same start.
+    ///
+    /// # Errors
+    /// When fewer are left.
+    pub fn part(&mut self, needed: usize) -> Result<Self, Ends> {
+        let at = self.at;
+        self.take(needed)?;
+        Ok(Self { bytes: &self.bytes[..self.at], at })
     }
 
     /// The next `needed` bytes.
@@ -125,7 +139,7 @@ impl<'a> Reader<'a> {
 ///
 /// It keeps where the items start and how to read one, and reads them again when asked: nothing is copied or
 /// allocated, and an item can itself hold lists.
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Copy)]
 pub struct List<'a, T, E, C = ()> {
     count: usize,
     items: Reader<'a>,
@@ -144,9 +158,23 @@ impl<'a, T, E, C: Copy> List<'a, T, E, C> {
         context: C,
         read: fn(&mut Reader<'a>, C) -> Result<T, E>,
     ) -> Result<Self, E> {
+        Self::numbered(reader, count, context, read, |_, error| error)
+    }
+
+    /// The same for items whose number belongs in the error: `fail` puts it there.
+    ///
+    /// # Errors
+    /// What `fail` makes of the error of the first item that cannot be read.
+    pub fn numbered(
+        reader: &mut Reader<'a>,
+        count: usize,
+        context: C,
+        read: fn(&mut Reader<'a>, C) -> Result<T, E>,
+        fail: impl Fn(usize, E) -> E,
+    ) -> Result<Self, E> {
         let items = *reader;
-        for _ in 0..count {
-            read(reader, context)?;
+        for number in 0..count {
+            read(reader, context).map_err(|error| fail(number, error))?;
         }
         Ok(Self { count, items, context, read })
     }
@@ -173,5 +201,11 @@ impl<'a, T, E, C: Copy> List<'a, T, E, C> {
         let Self { count, mut items, context, read } = *self;
         // `read` accepted these bytes before and depends on nothing else.
         (0..count).map_while(move |_| read(&mut items, context).ok())
+    }
+}
+
+impl<'a, T: fmt::Debug + 'a, E: 'a, C: Copy + 'a> fmt::Debug for List<'a, T, E, C> {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_list().entries(self.iter()).finish()
     }
 }

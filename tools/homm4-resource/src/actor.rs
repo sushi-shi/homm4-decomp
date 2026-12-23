@@ -58,22 +58,27 @@ pub enum AdvAction {
 }
 
 impl AdvAction {
+    /// The actions with their names, in the order in which the game keeps them.
+    pub const ALL: [(&str, Self); 9] = [
+        ("wait", Self::Wait),
+        ("wait_and_base", Self::WaitAndBase),
+        ("fidget", Self::Fidget),
+        ("prewalk", Self::Prewalk),
+        ("walk", Self::Walk),
+        ("postwalk", Self::Postwalk),
+        ("full_walk", Self::FullWalk),
+        ("base_frame", Self::BaseFrame),
+        ("attack", Self::Attack),
+    ];
+
     /// Finds an action by name, without regard to case, as `get_adv_action` at `0x00428880` does.
     #[must_use]
     pub fn named(name: &[u8]) -> Option<Self> {
-        const NAMES: [(&str, AdvAction); 10] = [
-            ("stand", AdvAction::Wait),
-            ("wait", AdvAction::Wait),
-            ("wait_and_base", AdvAction::WaitAndBase),
-            ("fidget", AdvAction::Fidget),
-            ("prewalk", AdvAction::Prewalk),
-            ("walk", AdvAction::Walk),
-            ("postwalk", AdvAction::Postwalk),
-            ("full_walk", AdvAction::FullWalk),
-            ("base_frame", AdvAction::BaseFrame),
-            ("attack", AdvAction::Attack),
-        ];
-        find(&NAMES, name)
+        if name.eq_ignore_ascii_case(b"stand") {
+            Some(Self::Wait)
+        } else {
+            find(&Self::ALL, name)
+        }
     }
 }
 
@@ -100,44 +105,63 @@ pub enum CombatAction {
     Postwalk,
     /// `prewalk`
     Prewalk,
-    /// `walk`. The game replaces it by a copy of `full_walk` after reading, whatever the file has.
+    /// `walk`
     Walk,
-    /// `full_walk`
+    /// `full_walk`. Whatever the file has, the game replaces it by a copy of `walk`: see [`CombatAction::copy_of`].
     FullWalk,
     /// `ranged`
     Ranged,
     /// `base_frame`, or `stand`.
     BaseFrame,
-    /// `wait`. The game replaces it by a copy of `wait_and_base` after reading, whatever the file has.
+    /// `wait`
     Wait,
-    /// `wait_and_base`
+    /// `wait_and_base`. Whatever the file has, the game replaces it by a copy of `wait`: see
+    /// [`CombatAction::copy_of`].
     WaitAndBase,
 }
 
 impl CombatAction {
+    /// The action that the game copies to this one after reading, and the name of that action.
+    ///
+    /// The copy has the speed of the source and the key frame 0. In the name of each sequence, the first place that
+    /// has the source's name gets the name of the copy: `gold golem.combat.walk.ne` becomes `gold golem.combat.full_walk.ne`.
+    #[must_use]
+    pub const fn copy_of(self) -> Option<(&'static str, Self)> {
+        match self {
+            Self::FullWalk => Some(("walk", Self::Walk)),
+            Self::WaitAndBase => Some(("wait", Self::Wait)),
+            _ => None,
+        }
+    }
+
+    /// The actions with their names, in the order in which the game keeps them.
+    pub const ALL: [(&str, Self); 16] = [
+        ("block", Self::Block),
+        ("cast_spell", Self::CastSpell),
+        ("die", Self::Die),
+        ("fidget", Self::Fidget),
+        ("flinch", Self::Flinch),
+        ("melee", Self::Melee),
+        ("melee_down", Self::MeleeDown),
+        ("melee_up", Self::MeleeUp),
+        ("postwalk", Self::Postwalk),
+        ("prewalk", Self::Prewalk),
+        ("walk", Self::Walk),
+        ("full_walk", Self::FullWalk),
+        ("ranged", Self::Ranged),
+        ("base_frame", Self::BaseFrame),
+        ("wait", Self::Wait),
+        ("wait_and_base", Self::WaitAndBase),
+    ];
+
     /// Finds an action by name, without regard to case, as `get_combat_action` at `0x005d6180` does.
     #[must_use]
     pub fn named(name: &[u8]) -> Option<Self> {
-        const NAMES: [(&str, CombatAction); 17] = [
-            ("stand", CombatAction::BaseFrame),
-            ("block", CombatAction::Block),
-            ("cast_spell", CombatAction::CastSpell),
-            ("die", CombatAction::Die),
-            ("fidget", CombatAction::Fidget),
-            ("flinch", CombatAction::Flinch),
-            ("melee", CombatAction::Melee),
-            ("melee_down", CombatAction::MeleeDown),
-            ("melee_up", CombatAction::MeleeUp),
-            ("postwalk", CombatAction::Postwalk),
-            ("prewalk", CombatAction::Prewalk),
-            ("walk", CombatAction::Walk),
-            ("full_walk", CombatAction::FullWalk),
-            ("ranged", CombatAction::Ranged),
-            ("base_frame", CombatAction::BaseFrame),
-            ("wait", CombatAction::Wait),
-            ("wait_and_base", CombatAction::WaitAndBase),
-        ];
-        find(&NAMES, name)
+        if name.eq_ignore_ascii_case(b"stand") {
+            Some(Self::BaseFrame)
+        } else {
+            find(&Self::ALL, name)
+        }
     }
 }
 

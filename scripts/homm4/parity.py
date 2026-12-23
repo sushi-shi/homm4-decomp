@@ -1,8 +1,7 @@
 """homm4.parity - do the game's own readers and the ones in Rust find the same in every file of the game?
 
-    archives --homm4-oracle pack-->    build/parity/<kind>.members
-             --parity.exe-->           build/parity/<kind>.cxx     the objects of build/objdiff/base, linked
-             --homm4-oracle fields-->  build/parity/<kind>.rust
+    archives --homm4-oracle fields--> build/parity/<kind>.rust, and the files that have the kind
+             --parity.exe-->          build/parity/<kind>.cxx     the objects of build/objdiff/base, linked
              compared as text, line by line; the files stay when something differs
 
 `cargo build --release` in tools/ comes first. The kinds are those of tools/parity/parity.cpp.
@@ -16,24 +15,13 @@ from pathlib import Path
 
 from homm4.compile import cc
 from homm4.core import wine
-from homm4.core.project import ROOT, SPEC, find_ci, includes, sources, toolchain
+from homm4.core.project import ROOT, sources
 
 OUT = ROOT / "build/parity"
 SOURCE = ROOT / "tools/parity/parity.cpp"
 ORACLE = ROOT / "tools/target/release/homm4-oracle"
 PROGRAM = OUT / "parity.exe"
 SHOWN = 5
-
-
-def tool(name: str, arguments: list[str], output: Path) -> None:
-    """Run a program of the game's Visual C++ that writes `output`."""
-    tree = toolchain(SPEC["toolchain"]["default"])
-    search = ";".join(wine.windows(path) for path in (*includes(), tree / "include"))
-    output.unlink(missing_ok=True)
-    code, text = wine.run([str(find_ci(tree / "bin", name)), "/nologo", *arguments], cwd=OUT, outputs=[output],
-                          INCLUDE=search, LIB=wine.windows(tree / "lib"))
-    if code:
-        raise SystemExit(f"[parity] {name}:\n{text}")
 
 
 def link() -> None:
@@ -46,10 +34,10 @@ def link() -> None:
     if PROGRAM.is_file() and all(path.stat().st_mtime < PROGRAM.stat().st_mtime for path in inputs):
         return
     (OUT / "game.rsp").write_text("\n".join(wine.windows(path) for path in objects))
-    tool("lib.exe", ["/out:game.lib", "@game.rsp"], OUT / "game.lib")
-    tool("cl.exe", ["/c", "/O2", "/GX", "/GR", "/MT", "/DNDEBUG", "/Foparity.obj", wine.windows(SOURCE)],
-         OUT / "parity.obj")
-    tool("link.exe", ["/out:parity.exe", "parity.obj", "game.lib"], PROGRAM)
+    wine.tool("lib.exe", ["/out:game.lib", "@game.rsp"], OUT / "game.lib")
+    wine.tool("cl.exe", ["/c", "/O2", "/GX", "/GR", "/MT", "/DNDEBUG", "/Foparity.obj", wine.windows(SOURCE)],
+              OUT / "parity.obj")
+    wine.tool("link.exe", ["/out:parity.exe", "parity.obj", "game.lib"], PROGRAM)
 
 
 def program(arguments: list[str], outputs: list[Path]) -> str:
@@ -84,7 +72,7 @@ def compare(kind: str) -> tuple[int, int, list[str]]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="homm4 parity", description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("data", nargs="+", type=Path, help="archives, or the folder with them")
+    parser.add_argument("data", nargs="+", type=Path, help="files of the game, or folders with them")
     parser.add_argument("--kind", action="append", help="only this kind; can be repeated")
     args = parser.parse_args(argv)
     if not ORACLE.is_file():
@@ -94,18 +82,16 @@ def main(argv: list[str] | None = None) -> int:
     for kind in args.kind or known:
         if kind not in known:
             raise SystemExit(f"[parity] tools/parity/parity.cpp has no reader for {kind}")
-        pack, cxx, rust = (OUT / f"{kind}.{end}" for end in ("members", "cxx", "rust"))
-        packed = int(oracle("pack", kind, str(pack), *map(str, args.data)))
+        cxx, rust, files = (OUT / f"{kind}.{end}" for end in ("cxx", "rust", "files"))
+        used = oracle("fields", kind, str(rust), *map(str, args.data)).splitlines()
+        files.write_text("".join(f"{wine.windows(path)}\n" for path in used))
         cxx.unlink(missing_ok=True)
-        program([pack.name, cxx.name], [cxx])
-        oracle("fields", str(pack), str(rust))
+        program([kind, files.name, cxx.name], [cxx])
         members, lines, found = compare(kind)
-        if members != packed:
-            found.append(f"{packed} members in the pack, {members} read")
-        print(f"[parity] {kind}: {members} members, {lines:,} fields, {len(found) or 'none'} different")
+        print(f"[parity] {kind}: {members:,} members, {lines:,} fields, {len(found) or 'none'} different")
         print("".join(f"  {text}\n" for text in found[:SHOWN]), end="")
         failed |= bool(found)
         if not found:
-            for file in (pack, cxx, rust):      # up to 2 GB
+            for file in (cxx, rust, files):     # up to 1 GB
                 file.unlink()
     return int(failed)

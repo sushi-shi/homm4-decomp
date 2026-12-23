@@ -187,3 +187,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "footprint"
 source = "src/game/footprint.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "mouse_window"
+source = "src/game/mouse_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

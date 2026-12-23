@@ -36,4 +36,5 @@ rva	kind	unit	name
 0x687d10	data	inftrees	_fixed_tl
 0x688d10	data	inftrees	_fixed_td
 0x688f00	data	-	_inflate_mask
+0x68d738	data	-	??_C@_00A@?$AA@
 0x6d4300	data	-	??_B?1???id@?$ctype@G@std@@$D@@9@51

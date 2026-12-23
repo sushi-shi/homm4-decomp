@@ -172,3 +172,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "combat_object_registration"
 source = "src/game/combat_object_registration.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "streambuf_operators"
+source = "src/game/streambuf_operators.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

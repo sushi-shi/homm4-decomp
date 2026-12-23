@@ -51,12 +51,6 @@ public:
 	virtual bool                                    read_from_map(std::streambuf& stream, int version) = 0;
 	virtual bool                                    write(std::streambuf& stream) const;
 
-	void execute(t_script_context_hero const& context) const;
-	void execute(t_script_context_town const& context) const;
-	void execute(t_script_context_object const& context) const;
-	void execute(t_script_context_army const& context) const;
-	void execute(t_script_context_global const& context) const;
-
 protected:
 	virtual void add_icons(t_basic_dialog* dialog, t_counted_ptr<t_script_action_execution_context> execution) const;
 	virtual void execute(t_script_context_hero const&                      context,
@@ -86,6 +80,16 @@ protected:
 	                    t_counted_ptr<t_script_action_execution_context>& execution);
 	static void finish_execute(t_abstract_script_action const&                  action,
 	                           t_counted_ptr<t_script_action_execution_context> execution);
+
+	// Evidence: these stand behind the virtual functions of the same name. The compiler gives all
+	// overloads neighboring places in the table, from the first declaration of the name on, and
+	// add_icons comes before them.
+public:
+	void execute(t_script_context_hero const& context) const;
+	void execute(t_script_context_town const& context) const;
+	void execute(t_script_context_object const& context) const;
+	void execute(t_script_context_army const& context) const;
+	void execute(t_script_context_global const& context) const;
 
 private:
 	static t_counted_ptr<t_abstract_script_action> construct(std::streambuf& stream);

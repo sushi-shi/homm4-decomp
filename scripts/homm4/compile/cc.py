@@ -62,44 +62,71 @@ def clock(unit: str) -> int:
     return next((int(row["second"]) for row in tsv.read(TIMES) if row["unit"] == unit), CLOCK)
 
 
-def key(unit: str, inputs: list[Path], command: list[str], second: int) -> str:
+def key(unit: str, files: list[Path], command: list[str], second: int) -> str:
     """Everything that decides the object, as text."""
     lines = [f"tool {hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}", f"command {' '.join(command)}",
-             f"clock {second}", *(f"{hashlib.sha256(p.read_bytes()).hexdigest()} {p.relative_to(ROOT)}" for p in inputs)]
+             f"clock {second}", *(f"{hashlib.sha256(p.read_bytes()).hexdigest()} {p.relative_to(ROOT)}" for p in files)]
     return "\n".join(lines) + "\n"
+
+
+def program(compiler: str) -> Path:
+    return find_ci(toolchain(compiler) / "bin", "cl.exe")
+
+
+def search(compiler: str) -> str:
+    """INCLUDE. The original headers stood beside the sources and so came first: the game has a signal.h, as the
+    C library does."""
+    return ";".join(map(wine.drive, [*includes(), toolchain(compiler) / "include"]))
+
+
+def inputs(unit: str) -> list[Path]:
+    path = sources()[unit].path
+    return [path, *headers(path)]
+
+
+def flags_of(unit: str, debug: bool = False) -> list[str]:
+    row = sources()[unit]
+    return [*(row.debug_flags if debug else row.flags), "/Zd"]
+
+
+def wanted(unit: str, flags: list[str]) -> str:
+    """The key of the unit's object as the sources stand."""
+    compiler = sources()[unit].compiler
+    return key(unit, inputs(unit), [str(program(compiler)), *flags, f"INCLUDE={search(compiler)}",
+                                    wine.drive(sources()[unit].path)], clock(unit))
+
+
+def compile_to(out: Path, unit: str, flags: list[str], cl: Path | None = None, **extra: str) -> list[str]:
+    """Compile a unit to `out`, without a time stamp, and return the warnings. `cl` is the CL of a copied toolchain."""
+    row = sources()[unit]
+    out.unlink(missing_ok=True)
+    code, text = wine.run([str(cl or program(row.compiler)), *flags, f"/Fo{out.name}", wine.drive(row.path)],
+                          cwd=out.parent, outputs=[out], clock=clock(unit), INCLUDE=search(row.compiler), **extra)
+    if code:
+        out.unlink(missing_ok=True)
+        raise SystemExit(f"[cc] {unit}:\n{text}")
+    data = bytearray(out.read_bytes())
+    struct.pack_into("<I", data, 4, 0)          # the time stamp
+    out.write_bytes(data)
+    return [line for line in text.splitlines() if line != row.path.name]
 
 
 def compile_unit(unit: str, debug: bool) -> bool:
     """Bring the unit's object up to date; whether its bytes changed."""
-    row = sources()[unit]
-    folder, flags = (DEBUG, [*row.debug_flags, "/Zd"]) if debug else (BASE, [*row.flags, "/Zd"])
-    tree, second = toolchain(row.compiler), clock(unit)
+    folder, flags = DEBUG if debug else BASE, flags_of(unit, debug)
     out, record = folder / f"{unit}.obj", folder / f"{unit}.obj.key"
-    inputs = [row.path, *headers(row.path)]
-    program = str(find_ci(tree / "bin", "cl.exe"))
-    # The original headers stood beside the sources and so came first: the game has a signal.h, as the C library does.
-    search = ";".join(map(wine.drive, [*includes(), tree / "include"]))
-    command = [program, *flags, f"INCLUDE={search}", wine.drive(row.path)]
-    wanted = key(unit, inputs, command, second)
+    now = wanted(unit, flags)
     folder.mkdir(parents=True, exist_ok=True)
     (folder / f"{unit}.obj.d").write_text(f"{out.relative_to(ROOT)}: "
-                                          + " ".join(str(path.relative_to(ROOT)) for path in inputs) + "\n")
-    if out.is_file() and record.is_file() and record.read_text() == wanted:
+                                          + " ".join(str(path.relative_to(ROOT)) for path in inputs(unit)) + "\n")
+    if out.is_file() and record.is_file() and record.read_text() == now:
         return False
     fresh = folder / f".{unit}.{os.getpid()}.obj"
-    fresh.unlink(missing_ok=True)
-    try:
-        code, text = wine.run([program, *flags, f"/Fo{fresh.name}", wine.drive(row.path)],
-                              cwd=folder, outputs=[fresh], clock=second, INCLUDE=search)
-        if code:
-            raise SystemExit(f"[cc] {unit}:\n{text}")
-        warnings = [line for line in text.splitlines() if line != row.path.name]
-        data = bytearray(fresh.read_bytes())
-    finally:
-        fresh.unlink(missing_ok=True)
-    struct.pack_into("<I", data, 4, 0)          # the time stamp
-    changed = tsv.write_if_changed(out, bytes(data))
-    record.write_text(wanted)
+    warnings = compile_to(fresh, unit, flags)
+    data = fresh.read_bytes()
+    fresh.unlink()
+    changed = tsv.write_if_changed(out, data)
+    record.write_text(now)
     if warnings:
         print("\n".join(warnings))
     return changed

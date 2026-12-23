@@ -1,0 +1,49 @@
+// The picture of a creature or hero on the adventure map.
+#ifndef ADV_ACTOR_MODEL_DEFINITION_H
+#define ADV_ACTOR_MODEL_DEFINITION_H
+
+#include <streambuf>
+
+#include "actor_model_definition.h"
+#include "adv_actor_action.h"
+
+// Evidence: the largest footprint is not known; the debug build has a limit from 1 to 127.
+struct t_adv_actor_model_definition_traits
+{
+	typedef t_adv_actor_action_id t_action_id;
+
+	enum
+	{
+		k_action_count = k_adv_actor_action_count,
+		k_min_footprint_size = 1,
+		k_max_footprint_size = 10
+	};
+};
+
+class t_adv_actor_model_definition : public t_actor_model_definition<t_adv_actor_model_definition_traits>
+{
+public:
+	t_adv_actor_model_definition()
+	{
+		set_prewalk_length(16);
+		set_walk_length(32);
+		set_postwalk_length(16);
+	}
+
+	t_screen_point const& get_flag_offset() const
+	{
+		return m_flag_offset;
+	}
+	void set_flag_offset(t_screen_point const& offset)
+	{
+		m_flag_offset = offset;
+	}
+
+private:
+	t_screen_point m_flag_offset;
+};
+
+bool read(std::streambuf& stream, t_adv_actor_model_definition& definition);
+bool write(std::streambuf& stream, t_adv_actor_model_definition const& definition);
+
+#endif

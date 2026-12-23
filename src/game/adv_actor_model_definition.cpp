@@ -1,0 +1,75 @@
+#include "precompiled.h"
+
+#include "adv_actor_model_definition.h"
+
+#include "enum_operators.h"
+#include "streambuf_operators.h"
+#include "streambuf_screen_point.h"
+#include "va.h"
+
+VA(0x0042cfc0, 0x406)
+bool read(std::streambuf& stream, t_adv_actor_model_definition& definition)
+{
+	try
+	{
+		int version = get<unsigned short>(stream);
+
+		if (version < 0 || version > 3)
+			return false;
+
+		definition.set_footprint_size(get<unsigned char>(stream));
+		if (version < 2)
+		{
+			definition.set_prewalk_length(16);
+			definition.set_walk_length(32);
+			definition.set_postwalk_length(16);
+		}
+		else
+		{
+			definition.set_prewalk_length(get<unsigned short>(stream));
+			definition.set_walk_length(get<unsigned short>(stream));
+			definition.set_postwalk_length(get<unsigned short>(stream));
+		}
+
+		std::string action_name;
+		int         action_count = get<unsigned short>(stream);
+
+		while (action_count > 0)
+		{
+			action_count--;
+			stream >> action_name;
+
+			int         frames_per_second = get<unsigned char>(stream);
+			std::string sequence_names[k_direction_count];
+			t_direction direction;
+
+			for (direction = t_direction(0); direction < k_direction_count; enum_incr(direction))
+				stream >> sequence_names[direction];
+
+			t_adv_actor_action_id action = get_adv_action(action_name);
+
+			if (action >= k_adv_actor_action_count)
+				continue;
+			definition.set_frames_per_second(action, frames_per_second);
+			for (direction = t_direction(0); direction < k_direction_count; enum_incr(direction))
+				definition.set_sequence_name(action, direction, sequence_names[direction]);
+		}
+
+		t_screen_point offset(0, 0);
+
+		if (version >= 1)
+			stream >> offset;
+		definition.set_offset(offset);
+
+		t_screen_point flag_offset(0, 0);
+
+		if (version >= 3)
+			stream >> flag_offset;
+		definition.set_flag_offset(flag_offset);
+	}
+	catch (t_streambuf_read_failure const&)
+	{
+		return false;
+	}
+	return true;
+}

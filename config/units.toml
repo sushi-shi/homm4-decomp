@@ -367,16 +367,6 @@ source = "src/game/combat_castle.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "adv_actor_model_definition"
-source = "src/game/adv_actor_model_definition.cpp"
-flags = "game_o2_ob2_mt_gx_gr"
-
-[[unit]]
-unit = "combat_actor_model_definition"
-source = "src/game/combat_actor_model_definition.cpp"
-flags = "game_o2_ob2_mt_gx_gr"
-
-[[unit]]
 unit = "script_action_type"
 source = "src/game/script_action_type.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
@@ -389,6 +379,36 @@ flags = "game_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "abstract_script_expression"
 source = "src/game/abstract_script_expression.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_simple_expression"
+source = "src/game/script_simple_expression.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_logical_expression"
+source = "src/game/script_logical_expression.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_relational_expression"
+source = "src/game/script_relational_expression.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_arithmetic_expression"
+source = "src/game/script_arithmetic_expression.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_numeric_literal"
+source = "src/game/script_numeric_literal.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_random_number"
+source = "src/game/script_random_number.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
@@ -417,6 +437,31 @@ source = "src/game/button_group.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "convert_16_bit"
+source = "src/game/convert_16_bit.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "hue_pixel"
+source = "src/game/hue_pixel.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "pixel_format"
+source = "src/game/pixel_format.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_actor_model_definition"
+source = "src/game/adv_actor_model_definition.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "combat_actor_model_definition"
+source = "src/game/combat_actor_model_definition.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "enum_map"
 source = "src/game/enum_map.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
@@ -429,4 +474,19 @@ flags = "game_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "combat_actor_action"
 source = "src/game/combat_actor_action.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "progress_handler"
+source = "src/game/progress_handler.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "progress_bar"
+source = "src/game/progress_bar.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "scrollbar_bitmaps"
+source = "src/game/scrollbar_bitmaps.cpp"
 flags = "game_o2_ob2_mt_gx_gr"

@@ -1,0 +1,15 @@
+# The builds of Visual C++ 6 whose DLLs the tools of `homm4 vc6` take apart. An address holds for one file
+# only: a DLL with another hash is refused. The tables' keys are the compilers of config/project.toml.
+
+# names.tsv gives the addresses in this build.
+reference = "msvc6-sp3"
+
+[builds.msvc6-sp3]
+"C1.DLL" = "d1b25d84da1d3d0d460996ea298488cb183b857e1b90628147983114ac4ab55f"       # 12.00.8472
+"C1XX.DLL" = "28c355499c2f8090910624734faff31fe719a69a8aac7dd44b2ce64addf96ee2"     # 12.00.8472
+"C2.DLL" = "a0cc45f83fd0ed009aa4f43df5598105a1049ad9675de0b1089be7cce7d3c153"       # 12.00.8447
+
+[builds.msvc6-sp5]
+"C1.DLL" = "0792033fc3d2fec262ff95478c6a9e70a06e836ed55f0a9710200fa06c204754"       # 12.00.8867
+"C1XX.DLL" = "f014b3bee650224adf6cb44e51f0eeac5abbf5da666fa299d5250b2f3d1937c6"     # 12.00.8964
+"C2.DLL" = "d50100ac2380d58f3f6f756961fb1319d35f5248e5fa6cafb866ca657e5dda4a"       # 12.00.8966

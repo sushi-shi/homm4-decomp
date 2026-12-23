@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import re
 
+from homm4.match import status
 from homm4.sema import listing
 
 
@@ -833,7 +834,7 @@ def summary_lines(facts: dict) -> tuple[list[str], bool, str]:
     lines = [f"[summary: BASE (compiled) vs TARGET (retail) @ 0x{rva:08x} "
              f"{facts['name']} [{facts['unit']}]]"]
     pct = facts.get("pct")
-    lines.append("  objdiff       " + (f"{pct:.2f}%" if pct is not None else "n/a (no report entry)"))
+    lines.append("  objdiff       " + (f"{status.percent(pct)}%" if pct is not None else "n/a (no report entry)"))
     nb, nt = census["blocks"]
     lines.append(f"  skeleton      {'same' if census['same'] else 'DIFFERS':<11} base {nb} vs "
                  f"target {nt} blocks; {census['exact']} exact, {census['size']} size-only, "

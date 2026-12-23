@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import subprocess
 from collections import Counter, defaultdict
 
@@ -31,13 +32,19 @@ from homm4.match import ledger
 from homm4.match.ledger import Row
 
 PAGE = ROOT / "docs/scores.md"
-EPS = 0.01
+#: Two scores closer than this are the same; the ledger keeps four decimals. One wrong byte in 4 KB is 0.0008.
+EPS = 0.0001
 #: Units of the program itself and of zlib, which we compile. The other libraries come as objects.
 COUNTED = ("-", "zlib")
 
 
 def exact(score: float | None) -> bool:
     return score is not None and score >= 100.0 - 1e-6
+
+
+def percent(score: float) -> str:
+    """Rounded down: 100.00 is only what is exact."""
+    return f"{math.floor(score * 100 + 1e-4) / 100:.2f}"
 
 
 def current(units: list[str]) -> dict[int, tuple[str, str, float, str]]:
@@ -101,17 +108,17 @@ def movements(units: list[str]) -> None:
         for rva, new in rows.items():
             old = before.get(rva)
             if old is None:
-                lines.append(f"new -> {new.max:.2f}% MAX  {new.name} [NEW]")
+                lines.append(f"new -> {percent(new.max)}% MAX  {new.name} [NEW]")
             elif new.cur is None:
                 if old.cur is not None:
-                    lines.append(f"CUR {old.cur:.2f}% -> MISSING (MAX held)  {new.name}")
+                    lines.append(f"CUR {percent(old.cur)}% -> MISSING (MAX held)  {new.name}")
             elif new.max > old.max + EPS:
-                lines.append(f"{old.max:.2f}% -> {new.max:.2f}% MAX  {new.name} [UP]")
+                lines.append(f"{percent(old.max)}% -> {percent(new.max)}% MAX  {new.name} [UP]")
             elif new.max < old.max - EPS:
                 held = old.cur is not None and abs(new.cur - old.cur) <= EPS
-                lines.append(f"{old.max:.2f}% -> {new.max:.2f}% MAX  {new.name} [{'RESET' if held else 'CHANGED-CUR'}]")
+                lines.append(f"{percent(old.max)}% -> {percent(new.max)}% MAX  {new.name} [{'RESET' if held else 'CHANGED-CUR'}]")
             elif old.cur is not None and new.cur < old.cur - EPS:
-                lines.append(f"CUR {old.cur:.2f}% -> {new.cur:.2f}% (MAX held)  {new.name}")
+                lines.append(f"CUR {percent(old.cur)}% -> {percent(new.cur)}% (MAX held)  {new.name}")
         print("\n".join(f"[build]   {line}" for line in lines or ["no MAX change"]))
 
 
@@ -151,8 +158,8 @@ def functions(args: argparse.Namespace) -> int:
         return 0
     print(f"  {'VA':<10} {'CUR':>7} {'MAX':>7} {'HIST':>7}  unit  function")
     for rva, row in picked:
-        now = "MISSING" if row.cur is None else f"{row.cur:.2f}"
-        print(f"  {rva + base:#x}   {now:>7} {row.max:>7.2f} {row.hist:>7.2f}  {row.unit}  {row.name}")
+        now = "MISSING" if row.cur is None else percent(row.cur)
+        print(f"  {rva + base:#x}   {now:>7} {percent(row.max):>7} {percent(row.hist):>7}  {row.unit}  {row.name}")
     print(f"  {len(picked)} functions")
     return 0
 
@@ -167,7 +174,7 @@ def diff(against: str | None) -> int:
                   else "regressed" if (new.cur or 0) < (old.cur or 0) - EPS or new.max < old.max - EPS else "equal")
         counts[change] += 1
         if change != "equal":
-            was, now = ("-" if row is None else f"{row.cur or 0:.2f}/{row.max:.2f}" for row in (old, new))
+            was, now = ("-" if row is None else f"{percent(row.cur or 0)}/{percent(row.max)}" for row in (old, new))
             print(f"  {change:<9} {was:>13} -> {now:<13}  {(new or old).unit}  {(new or old).name}")
     print("[status] CUR/MAX: " + ", ".join(f"{count} {change}" for change, count in counts.items()))
     return 0
@@ -182,8 +189,8 @@ def check() -> int:
             continue
         kind = "RESET" if old.cur is not None and abs((new.cur or 0) - old.cur) <= EPS else "CHANGED-CUR"
         count += 1
-        print(f"[status] {kind} SOURCE-EDIT MAX DROP {new.unit} {new.name}: {old.max:.2f}% -> {new.max:.2f}% "
-              f"(HIST held at {new.hist:.2f}%)")
+        print(f"[status] {kind} SOURCE-EDIT MAX DROP {new.unit} {new.name}: {percent(old.max)}% -> {percent(new.max)}% "
+              f"(HIST held at {percent(new.hist)}%)")
     print(f"[status] {count} changed functions score below their earlier text" if count else
           f"[status] no source edit lowered MAX ({len(before)} banked functions)")
     return 0

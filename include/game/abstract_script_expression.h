@@ -85,9 +85,6 @@ public:
 	virtual t_counted_ptr<t_expression> create() const = 0;
 
 protected:
-	t_abstract_script_expression_factory()
-	{
-	}
 	~t_abstract_script_expression_factory()
 	{
 	}

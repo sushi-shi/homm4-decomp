@@ -19,6 +19,9 @@ Facts, each stored once. `build/` is made from them and from the source.
 | `retail/names.tsv` | names that no source line can claim | hand |
 | `retail/folds.tsv` | further names of functions that the linker folded, with the reason | hand |
 | `retail/source-times.tsv` | compile times of the units with an unnamed namespace | hand, from RTTI names |
+| `vc6/builds.toml` | the compiler's DLLs that `homm4 vc6` knows, by hash | hand |
+| `vc6/names.tsv` | names of places in these DLLs, with the address in one build | hand |
+| `vc6/tuples.tsv` | names of the operations in the compiler's intermediate files | hand |
 
 Tables use RVAs. `VA()` and `DATA()` in the source use virtual addresses, which are `0x400000` higher.
 

@@ -214,7 +214,7 @@ void t_high_scores::build_default_scores_table()
 	set_standard_entry(9, days, k_text_map_name_10, k_text_player_name_10, portraits[9], score);
 
 	for (i = k_entry_count - 1; i >= 0; i--)
-		portraits[i] = get_rank_creature(k_initial_camp_score[i], 1000);
+		portraits[i] = get_rank_creature(k_initial_camp_score[i], 5000);
 
 	days = format_string("%d", k_initial_camp_days[0]);
 	score = format_string("%d", k_initial_camp_score[0]);

@@ -46,6 +46,19 @@ Beside it, and only when `homm4 sema shape` asks for it:
  symbols/shapes.tsv  symbols/units.tsv ----------> sema shape ----> text
 ```
 
+And what `homm4 vc6` makes to look into the compiler ([its documents](../vc6/README.md)):
+
+```
+ vc6/builds.toml  vc6/names.tsv
+ the DLLs of the toolchains -------- vc6 places --> vc6/COMPILER/places.tsv
+                                                      |
+ tools/vc6/shim.c --------------------------------> vc6/COMPILER/bin/      a copy of the compiler with the shim
+                                                      |
+ src/  include/  units.toml ----------------------> vc6/units/UNIT/        its intermediate files and a trace
+                                                      |
+ vc6/tuples.tsv ----------------------------------> vc6 il, cb, ... -----> text
+```
+
 `homm4 COMMAND --help` describes each step; the command has the name in the picture.
 
 ## What follows from it
@@ -69,6 +82,8 @@ Beside it, and only when `homm4 sema shape` asks for it:
 - **Nothing reads the ledger** except `status`.
 - **`sema shape` ends in text.** It compares our source with the debug build of October 2002, and nothing reads its result
   or the objects in `debug/`. `homm4 build` does not make them.
+- **`vc6` ends in text too.** The objects of the copied compiler are compared with those of the untouched one and
+  deleted; none of them reaches `objdiff/`. `vc6 predict-inline` also reads our object and `raw/`, as `sema` does.
 - An output is written only when its bytes change, and ninja then stops there (`restat`).
 
 ## Two graphs

@@ -141,7 +141,8 @@ def derive(image: Pe) -> list[tuple[str, int, str, str]]:
     for unit, at in segment.items():
         holds[at].append(unit)
     result = {unit: (rva, "name") for unit, rva in first.items()}
-    entries = sorted(table.keys() - later_rounds(image, posts))
+    later = later_rounds(image, posts)
+    entries = sorted(table.keys() - later)
 
     def opening(at: int, limit: int) -> int:
         """The first initializer behind fence post `at` - 1, or `limit` when none is in front of it."""
@@ -186,9 +187,11 @@ def derive(image: Pe) -> list[tuple[str, int, str, str]]:
             start = opening(gap, posts[gap])
             if start == posts[gap]:
                 # No initializer of its own. Inline functions behind a fence post still belong
-                # to the object in front of it.
+                # to the object in front of it, and so does everything up to its later rounds.
                 before = classes.get(owner.get(gap - 1), set())
-                start = next(rva for rva in behind(gap) if rva not in inline and rva not in before)
+                between = behind(gap)
+                last = max((index + 1 for index, rva in enumerate(between) if rva in later and rva < posts[gap]), default=0)
+                start = next(rva for rva in between[last:] if rva not in inline and rva not in before)
             if len(lost) == len(run):
                 result[lost[index]] = (start, "order")
             elif gap in owner:

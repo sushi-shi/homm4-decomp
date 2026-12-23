@@ -1,21 +1,23 @@
 <!-- Written by `homm4 status update`; do not edit. -->
 # Scores
 
-**Heroes of Might and Magic IV Complete 3.0: 3.75% matched (MAX)**
+**Heroes of Might and Magic IV Complete 3.0: 4.28% matched (MAX)**
 
-- Functions exact: 960 / 23,570
-- Weighted by size over 4,898,595 bytes of code. CUR 960 exact (3.75%), HIST 960 exact (3.75%).
-- Units with source: 86 / 657
+- Functions exact: 1,186 / 23,570
+- Weighted by size over 4,898,595 bytes of code. CUR 1,186 exact (4.28%), HIST 1,186 exact (4.28%).
+- Units with source: 101 / 657
 
 | Unit | Functions exact MAX | Fuzzy MAX | Fuzzy CUR |
 |:---|---:|---:|---:|
 | `abbreviate_number` | 16 / 16 | 100.00% | 100.00% |
+| `abstract_bitmap` | 5 / 5 | 100.00% | 100.00% |
 | `abstract_grail_data_source` | 2 / 2 | 100.00% | 100.00% |
 | `abstract_script_action` | 26 / 26 | 100.00% | 100.00% |
 | `abstract_script_expression` | 13 / 13 | 100.00% | 100.00% |
 | `adv_actor_action` | 2 / 2 | 100.00% | 100.00% |
-| `adv_actor_model_definition` | 1 / 4 | 92.65% | 92.65% |
+| `adv_actor_model_definition` | 4 / 4 | 100.00% | 100.00% |
 | `bitmap_layer_window` | 6 / 6 | 100.00% | 100.00% |
+| `bitmap_raw` | 11 / 11 | 100.00% | 100.00% |
 | `button` | 24 / 24 | 100.00% | 100.00% |
 | `button_bitmaps` | 2 / 2 | 100.00% | 100.00% |
 | `button_group` | 20 / 20 | 100.00% | 100.00% |
@@ -23,7 +25,7 @@
 | `cached_grail_data_source` | 2 / 2 | 100.00% | 100.00% |
 | `clip_list` | 36 / 36 | 100.00% | 100.00% |
 | `combat_actor_action` | 7 / 7 | 100.00% | 100.00% |
-| `combat_actor_model_definition` | 4 / 11 | 93.99% | 93.99% |
+| `combat_actor_model_definition` | 11 / 11 | 100.00% | 100.00% |
 | `combat_castle` | 7 / 7 | 100.00% | 100.00% |
 | `combat_object_registration` | 3 / 3 | 100.00% | 100.00% |
 | `combat_spell_registration` | 4 / 4 | 100.00% | 100.00% |
@@ -41,6 +43,7 @@
 | `high_scores` | 19 / 151 | 48.07% | 48.07% |
 | `hue_pixel` | 7 / 7 | 100.00% | 100.00% |
 | `idle_processor` | 18 / 18 | 100.00% | 100.00% |
+| `isometric_map` | 13 / 13 | 100.00% | 100.00% |
 | `memory_buffer` | 35 / 35 | 100.00% | 100.00% |
 | `mouse_window` | 5 / 5 | 100.00% | 100.00% |
 | `null_grail_data_source` | 5 / 5 | 100.00% | 100.00% |
@@ -55,14 +58,26 @@
 | `resource_file` | 7 / 7 | 100.00% | 100.00% |
 | `resource_file_dir` | 22 / 22 | 100.00% | 100.00% |
 | `script_action_type` | 19 / 19 | 100.00% | 100.00% |
+| `script_adjust_cur_spell_points` | 19 / 19 | 100.00% | 100.00% |
+| `script_adjust_luck_or_morale` | 26 / 26 | 100.00% | 100.00% |
+| `script_adjust_population` | 13 / 13 | 100.00% | 100.00% |
 | `script_arithmetic_expression` | 61 / 61 | 100.00% | 100.00% |
+| `script_branch_action` | 17 / 17 | 100.00% | 100.00% |
+| `script_build_building` | 8 / 8 | 100.00% | 100.00% |
+| `script_change_owner` | 13 / 13 | 100.00% | 100.00% |
+| `script_conditional_action` | 17 / 17 | 100.00% | 100.00% |
 | `script_event` | 7 / 7 | 100.00% | 100.00% |
 | `script_expression_type` | 38 / 38 | 100.00% | 100.00% |
+| `script_give_spell` | 10 / 10 | 100.00% | 100.00% |
 | `script_logical_expression` | 38 / 38 | 100.00% | 100.00% |
 | `script_numeric_literal` | 3 / 3 | 100.00% | 100.00% |
 | `script_random_number` | 8 / 8 | 100.00% | 100.00% |
 | `script_relational_expression` | 40 / 40 | 100.00% | 100.00% |
+| `script_sequence` | 12 / 12 | 100.00% | 100.00% |
 | `script_simple_expression` | 8 / 8 | 100.00% | 100.00% |
+| `script_target_type` | 1 / 1 | 100.00% | 100.00% |
+| `script_targeting` | 12 / 12 | 100.00% | 100.00% |
+| `scrollbar` | 39 / 43 | 83.83% | 83.83% |
 | `scrollbar_bitmaps` | 4 / 4 | 100.00% | 100.00% |
 | `shared_file` | 10 / 10 | 100.00% | 100.00% |
 | `signal` | 5 / 5 | 100.00% | 100.00% |

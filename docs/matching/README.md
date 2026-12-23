@@ -206,6 +206,23 @@ So `_$E20` and `_$E21` in `abbreviate_number` mean that one of its headers decla
 one `map` or `set`. The number checks our headers against the original ones, unit by unit. It says nothing about the
 code: all functions of `abbreviate_number` match without them.
 
+## What the initializers say about the headers
+
+A constant with a constructor in a header, such as `static t_screen_point const k_tile_size(64, 32);`, gives every unit
+that includes the header an initializer of its own. So the initializers of a unit, in their order, name headers it
+includes. Counted over all of heroes4.exe:
+
+| stores | units | from |
+|:---|---:|:---|
+| 64, 32 | 365 | `tile_size.h` |
+| 1180, 1024; 64, 32; 32, 16; 8, 8; 2, 1 | 84 | `battlefield_size.h` |
+| 640, 320 | 7 | not named yet: `battlefield_window`, `draw_adventure_tile`, `draw_terrain`, `map_renderer`, `metatile_map`, `metatile_texture`, `metatile_texture_cache` |
+| calls `ios_base::Init` 0x008f1321 and `_Winit` 0x008f18c3 | 43 | `<iostream>` |
+
+Such a missing constant changes more than its own function. `read` of the adventure actors at `0x0042cfc0` stood at
+97.27% until its unit had `k_tile_size`; then VC6 joined two equal ends as in the original. So when the build reports
+an initializer as missing, find its header before you try other forms of a function.
+
 ## Where the bodies of a template stand
 
 The game defines the member functions of its class templates behind the class, not in it. The code of a function is the

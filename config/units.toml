@@ -405,3 +405,18 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "button_group"
 source = "src/game/button_group.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "convert_16_bit"
+source = "src/game/convert_16_bit.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "hue_pixel"
+source = "src/game/hue_pixel.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "pixel_format"
+source = "src/game/pixel_format.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

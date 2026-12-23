@@ -1,0 +1,62 @@
+//! `sound`: the header of a sound and the extent of its data. The samples belong to the Miles sound system.
+//!
+//! ```text
+//! kind(1)  version(2) bits(1) channels(1) rate(4) size(4) ?(2)      kind 0: size bytes of samples
+//!                                                                   else    length(4), then an MP3 stream
+//! ```
+
+use homm4_read::Reader;
+
+use crate::{version16, Error};
+
+/// A sound.
+///
+/// Follows `t_sound_cache_data::do_read` at `0x0085dbd0` and `t_sound_header::read` at `0x0085b6c0`.
+#[derive(Clone, Copy, Debug)]
+pub struct Sound<'a> {
+    /// Loudspeaker channels: 1 or 2.
+    pub channels: u8,
+    /// Bits of a sample after unpacking.
+    pub bits_per_sample: u8,
+    /// Samples of a channel in a second.
+    pub samples_per_second: u32,
+    /// Bytes of the samples after unpacking.
+    pub size: u32,
+    /// The reader only stores it. It is 1 in every file of the game, which would be PCM as a format of WAVE files.
+    pub unknown: u16,
+    /// How the samples are stored.
+    pub encoding: Encoding,
+    /// The samples or the MP3 stream.
+    pub data: &'a [u8],
+}
+
+/// How the samples of a sound are stored.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Encoding {
+    /// As they are.
+    Pcm,
+    /// As an MP3 stream.
+    Mp3,
+}
+
+impl<'a> Sound<'a> {
+    /// Reads a sound.
+    ///
+    /// # Errors
+    /// When the version is unknown or the data ends early.
+    pub fn read(reader: &mut Reader<'a>) -> Result<Self, Error> {
+        let encoding = if reader.u8()? == 0 { Encoding::Pcm } else { Encoding::Mp3 };
+        version16(reader, 0)?;
+        let bits_per_sample = reader.u8()?;
+        let channels = reader.u8()?;
+        let samples_per_second = reader.u32()?;
+        let size = reader.u32()?;
+        let unknown = reader.u16()?;
+        let stored = match encoding {
+            Encoding::Pcm => size,
+            Encoding::Mp3 => reader.u32()?,
+        };
+        let data = reader.take(stored as usize)?;
+        Ok(Self { channels, bits_per_sample, samples_per_second, size, unknown, encoding, data })
+    }
+}

@@ -71,6 +71,18 @@ class Pe:
         data = self.read(rva, min(limit, section.end - rva))
         return data.split(b"\0", 1)[0]
 
+    def fixups(self) -> list[int]:
+        """The RVA of each absolute 4-byte field, from the base relocations."""
+        found, (at, size) = [], self.directories[5]
+        end = at + size
+        while at < end:
+            page, length = struct.unpack("<II", self.read(at, 8))
+            for entry in struct.unpack(f"<{(length - 8) // 2}H", self.read(at + 8, length - 8)):
+                if entry >> 12 == 3:
+                    found.append(page + (entry & 0xFFF))
+            at += length
+        return found
+
     def imports(self) -> dict[int, tuple[str, str]]:
         """IAT slot -> (DLL, name or `#ordinal`)."""
         slots, descriptor = {}, self.directories[1][0]

@@ -4,6 +4,7 @@
 # unit: the unit of a static, or `-` for a name that every unit may use.
 rva	kind	unit	name
 0x24d0	function	-	?id@?$ctype@G@std@@$E
+0xc7290	function	-	?test@?$bitset@$05@std@@QBE_NI@Z
 0x182f60	function	-	??4?$list@V?$t_counted_ptr@Vt_stationary_combat_object@@@@V?$allocator@V?$t_counted_ptr@Vt_stationary_combat_object@@@@@std@@@std@@QAEAAV01@ABV01@@Z
 0x183580	function	-	??_9@$BCE@AE
 0x1d12a0	function	clip_list	_$E15
@@ -12,6 +13,7 @@ rva	kind	unit	name
 0x348800	function	idle_processor	_$E15
 0x348960	function	idle_processor	_$E17
 0x348f80	function	-	??_Gt_idle_processor_no_delay@@UAEPAXI@Z
+0x3d3ab0	function	-	?test@?$bitset@$06@std@@QBE_NI@Z
 0x3e6680	function	-	??_9@$BCI@AE
 0x47de30	function	-	??4t_string_vector@@QAEAAV0@ABV0@@Z
 0x4cebc0	function	-	??0t_window_list@@QAE@ABV0@@Z
@@ -39,6 +41,7 @@ rva	kind	unit	name
 0x599518	data	inftrees	_cpdext
 0x5cf238	data	-	__TI2?AVt_streambuf_read_failure@@
 0x5cf2b0	data	-	__TI2?AVt_streambuf_write_failure@@
+0x5d0218	data	-	__TI3?AVout_of_range@std@@
 0x6016e0	data	-	__TI3?AV?$t_constructor_failure@Vt_deflate_filter@@Vruntime_error@std@@@@
 0x601870	data	-	__TI3?AVt_data_error@t_inflate_filter@@
 0x601880	data	-	__TI1_N

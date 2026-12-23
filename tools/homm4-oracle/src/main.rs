@@ -3,20 +3,24 @@
 //! ```text
 //! homm4-oracle list    ARCHIVE...                      one line for each member
 //! homm4-oracle extract ARCHIVE NAME FILE               one member, unpacked
+//! homm4-oracle dump    ARCHIVE NAME FILE.png           one member, drawn
 //! homm4-oracle census  [--kind KIND] FILE|FOLDER...    everything through the reader of its kind
 //! homm4-oracle show    ARCHIVE NAME                    a member as text
 //! homm4-oracle show    FILE                            a file outside the archives as text
-//! homm4-oracle pack    KIND PACK ARCHIVE|FOLDER...     every member of a kind, for the game's own readers
+//! homm4-oracle pack    KIND PACK FILE|FOLDER...        every member and file of a kind, for the game's own readers
 //! homm4-oracle fields  PACK FIELDS                     what the readers here find in a pack
 //! ```
 //!
 //! FILE is an archive or a file that the game keeps outside of them.
 
 mod archive;
+mod campaign;
 mod census;
+mod dump;
 mod fields;
 mod loose;
 mod pack;
+mod palette;
 mod read;
 mod show;
 
@@ -29,10 +33,11 @@ use loose::File;
 
 const USAGE: &str = "usage: homm4-oracle list ARCHIVE...
        homm4-oracle extract ARCHIVE NAME FILE
+       homm4-oracle dump ARCHIVE NAME FILE.png
        homm4-oracle census [--kind KIND] FILE|FOLDER...
        homm4-oracle show ARCHIVE NAME
        homm4-oracle show FILE
-       homm4-oracle pack KIND PACK ARCHIVE|FOLDER...
+       homm4-oracle pack KIND PACK FILE|FOLDER...
        homm4-oracle fields PACK FIELDS";
 
 fn main() -> ExitCode {
@@ -44,6 +49,7 @@ fn main() -> ExitCode {
             true
         }),
         ["extract", path, name, file] => extract(Path::new(path), name, Path::new(file)).map(|()| true),
+        ["dump", path, name, file] => dump(Path::new(path), name, Path::new(file)).map(|()| true),
         ["census", "--kind", kind, ref paths @ ..] if !paths.is_empty() => {
             Input::open(paths).map(|input| census::run(&input.archives, &input.files, Some(kind)))
         }
@@ -57,12 +63,12 @@ fn main() -> ExitCode {
             .ok_or_else(|| format!("{path}: not a file of the game that has a reader"))
             .and_then(|file| show(file.kind, &file.bytes()?))
             .map(|()| true),
-        ["pack", kind, pack, ref paths @ ..] if !paths.is_empty() => {
-            Input::open(paths).and_then(|input| pack::write(&input.archives, kind, Path::new(pack))).map(|count| {
+        ["pack", kind, pack, ref paths @ ..] if !paths.is_empty() => Input::open(paths)
+            .and_then(|input| pack::write(&input.archives, &input.files, kind, Path::new(pack)))
+            .map(|count| {
                 println!("{count}");
                 count != 0
-            })
-        }
+            }),
         ["fields", pack, fields] => pack::read(Path::new(pack), Path::new(fields)).map(|()| true),
         _ => Err(USAGE.to_owned()),
     };
@@ -139,6 +145,12 @@ fn extract(path: &Path, name: &str, file: &Path) -> Result<(), Failure> {
     std::fs::write(file, member(path, name)?).map_err(|e| format!("{}: {e}", file.display()))
 }
 
+fn dump(path: &Path, name: &str, file: &Path) -> Result<(), Failure> {
+    let picture = dump::draw(&census::kind(name.as_bytes()), &member(path, name)?)?;
+    picture.write(file).map_err(|e| format!("{}: {e}", file.display()))
+}
+
+/// The unpacked bytes of a member. Its name can be in capital or small letters.
 fn member(path: &Path, name: &str) -> Result<Vec<u8>, Failure> {
     let archive = Archive::open(path)?;
     let entries = archive.entries();

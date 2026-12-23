@@ -73,7 +73,7 @@ def environment(clock: int | None = None, **extra: str) -> dict[str, str]:
 
 
 def server(option: str) -> int:
-    """`-p60` before a compile, `-k` to stop, `--wait` after setting up. 2: one is running already."""
+    """`-p60` before a compile, `-k` to stop. 2: one is running already."""
     return subprocess.run(["wineserver", option], env=environment(), check=False, stdin=subprocess.DEVNULL,
                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode
 

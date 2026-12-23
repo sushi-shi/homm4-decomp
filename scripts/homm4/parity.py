@@ -3,7 +3,7 @@
     archives --homm4-oracle pack-->    build/parity/<kind>.members
              --parity.exe-->           build/parity/<kind>.cxx     the objects of build/objdiff/base, linked
              --homm4-oracle fields-->  build/parity/<kind>.rust
-             compared as text, line by line
+             compared as text, line by line; the files stay when something differs
 
 `cargo build --release` in tools/ comes first. The kinds are those of tools/parity/parity.cpp.
 """
@@ -105,4 +105,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"[parity] {kind}: {members} members, {lines:,} fields, {len(found) or 'none'} different")
         print("".join(f"  {text}\n" for text in found[:SHOWN]), end="")
         failed |= bool(found)
+        if not found:
+            for file in (pack, cxx, rust):      # up to 2 GB
+                file.unlink()
     return int(failed)

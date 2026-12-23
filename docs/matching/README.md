@@ -95,6 +95,49 @@ Commit the source. The coordinator banks the scores with `homm4 status update`.
 - **`missing`** in one unit and **`extra`** in its neighbour can mean that the border between the two units in
   `config/retail/link-order.tsv` is wrong. Units without ordinary functions have uncertain borders.
 
+## Statements that the release code cannot show
+
+Two spellings can give the same release code, and an inlined function has none of its own. For such questions there is
+the debug build of October 2002: its linker map gives the size of every function and the offsets of its calls. Without
+optimization each statement keeps its own code, so equal sizes and offsets mean, almost always, the same statements.
+
+```sh
+homm4 sema shape abbreviate_number              # every function of a unit, those of its headers included
+homm4 sema shape get_grail_spell_bonus          # one function: where it differs, with our source lines
+homm4 sema shape t_owned_ptr::reset             # a member of a template: all its instances
+homm4 sema shape                                # every unit with source
+```
+
+Use it when a unit is written, also when all its functions are exact, and for each new class or template in a header. It
+is evidence only. No score depends on it.
+
+| Result | Meaning |
+|---|---|
+| `equal` | same size, calls at the same offsets |
+| `size differs`, `calls differ` | another statement, declaration or type. Look at one function to see where |
+| `not used there` | the function agrees, but this unit did not use it. The linker keeps an inline function from the first object that holds it, and here that is a later one. So the unit calls something else |
+| `not in the debug map` | new in Complete, or with another signature; or we call a function that the original did not |
+| `not in our source` | the unit had this function. If it is inline, the unit also used it |
+
+An example. The release code of `get_grail_spell_bonus` was exact, but this came out:
+
+```
+  first difference: our call 1 of 2 stands at +23, call 1 of the debug build's 3 at +28: __chkesp
+  +0 to +23 of ours (0x23 bytes, calls inside: none) is +0 to +43 there (0x43 bytes, calls inside: 28)
+  +0    ; src/game/abstract_grail_data_source.cpp:12 | {
+  +f    ; src/game/abstract_grail_data_source.cpp:13 | if (gets_global_grail_effects(town_type))
+```
+
+From call 1 on, everything agrees. In front of it the debug build has 0x20 bytes and one call more: two comparisons of
+a parameter, three arguments and a call. That is `assert(town_type >= 0 && town_type < k_town_type_count);`.
+
+- The debug build is older than Complete. A difference can be a real change, and then the release code decides.
+- Offsets do not name what is called, nor show constants, offsets of members or the direction of a comparison.
+- The size of an inline function and of the last function of a unit is known to 16 bytes only.
+- An `assert` hands over its line number, which takes 3 bytes more from line 128 on. So the line can matter.
+- Initializers are compared in order, because their numbers move with every header. Where the debug build lacks the two
+  of `<string>`, the command says so: the common header is younger.
+
 ## The flags
 
 `/nologo /c /O2 /Ob2 /GX /GR /MT`, compiler build 8966 (SP5), default calling convention. Each was tested on the
@@ -112,9 +155,29 @@ Commit the source. The coordinator banks the scores with `homm4 status update`.
 | `/G6`, `/Oa`, `/Ow` | no: other code. `/G5` gives the same code as the default |
 | `/Gr`, `/Gz` | no: the decorated names say `__cdecl` |
 | `/GF` | no: string literals stand in `.data`; `/GF` puts them in `.rdata` |
-| `/DNDEBUG` | needed. The game's source has asserts: the debug map lists the text of about 120, such as `m_cache != 0` in `C:\work\game\cached_ptr.h`. The executable holds none of these texts |
+| `/DNDEBUG` | needed. The game's source has asserts: the debug map lists the text of about 120 that stand in inline functions, such as `m_cache != 0` in `C:\work\game\cached_ptr.h`. The executable holds none of these texts |
 | `/YX` | no. The initializer of a constant that a header defines (`static const t_point k_origin(3, 4);`) stands in front of all functions of its unit in all 363 units that have one, for example at `0x0042d410` in `adv_altar`. With `/YX`, whether the header file is new or read again, this compiler writes it behind the last function, together with the deleting destructors of the header's classes |
 | `/Yu` | probably used, and of no effect: the objects are the same as with a plain include. See `include/game/precompiled.h` |
+
+The debug build used `/nologo /c /Od /GZ /GX /GR /MTd`. The numbers are functions that agree with its linker map, of 184
+in seven units unless the table says otherwise (an inline function counts in each unit):
+
+| Flag | Result |
+|---|---|
+| `/Od`, `/GZ`, `/GX` | needed; without `/GZ` 45 agree, without `/GX` 166 |
+| `/Ob1`, `/Oi`, `/G6`, `/Ge` | no: fewer agree |
+| `/Gr` | no: the decorated names say `__cdecl` |
+| `/ZI` | no: 3 agree. It makes every frame 64 bytes larger |
+| `/Zi`, `/Z7`, `/Gm`, `/Gi` | unknown: the code is the same with and without them |
+| `/Op`, `/Oy`, `/G5`, `/Gs` | no effect on these functions |
+| `/Gy` | no: ordinary functions follow each other without alignment |
+| `/GF`, `/Gf` | no: they would give each literal a name such as `??_C@_01FMCB@k?$AA@`. The map has such names only for literals in inline functions and templates, which always get one |
+| `/MTd`, `/GR` | `LIBCMTD` and the type records are in the map. `/MTd` defines `_DEBUG` |
+| `/DNDEBUG` | no: with it the functions with an `assert` differ |
+| compiler | SP5: 237 functions of 14 units agree, with SP3 233 |
+| linker | no incremental linking, which would add `@ILT` jumps; no folding: only `??_E` and `??_G` share addresses |
+
+Its zlib is the release library: all 68 functions agree with the flags of the release build and none with `/Od`.
 
 zlib 1.1.3 was compiled by build 8447 (SP3) as C with `/O2 /MT /Gr`. All of its functions that the game contains
 match, which also checks the tools: they compare known source with the original.

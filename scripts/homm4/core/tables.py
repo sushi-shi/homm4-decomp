@@ -42,6 +42,16 @@ class Unit:
     basis: str
 
 
+@dataclass(frozen=True, slots=True)
+class Shape:
+    """A function of the debug build, as far as its linker map tells."""
+    unit: str           # for an inline function the first object that holds it
+    kind: str
+    sizes: range        # what its size can be: the map gives the room, which may end with padding
+    name: str
+    calls: tuple[int, ...]
+
+
 @cache
 def functions() -> list[Function]:
     return [Function(int(row["rva"], 16), int(row["size"], 16), int(row["code"], 16)) for row in tsv.read(FUNCTIONS)]
@@ -85,6 +95,20 @@ def by_hand() -> list[tuple[int, str, str, str]]:
 def debug_units() -> list[tuple[str, str, bool]]:
     """(unit, library, ends with the template statics) of the debug map, in link order."""
     return [(row["unit"], row["lib"], row["template_statics"] == "yes") for row in tsv.read(SYMBOLS / "units.tsv")]
+
+
+@cache
+def shapes() -> list[Shape]:
+    """The game's functions of the debug build, in the order of its objects."""
+    rows, found = tsv.read(SYMBOLS / "shapes.tsv"), []
+    for row, after in zip(rows, [*rows[1:], None]):
+        # Ordinary functions of an object follow each other without a gap. Behind the last one, and behind
+        # each inline function, the linker filled up to the next multiple of 16.
+        last = row["kind"] == "inline" or after is None or after["kind"] == "inline" or after["unit"] != row["unit"]
+        room = int(row["size"], 16)
+        found.append(Shape(row["unit"], row["kind"], range(room - 15 if last else room, room + 1), row["name"],
+                           tuple(int(at, 16) for at in row["calls"].split() if at != "-")))
+    return found
 
 
 @cache

@@ -12,6 +12,8 @@ Lasting rules only: no assignments, queues, dates or percentages in this file.
   proposals: check them against the code before you use them.
 - The debug build is older than Complete. A function missing from it can be new; a function in it can
   be changed or gone.
+- `homm4 sema shape` compiles our source like the debug build and compares sizes and calls: it checks statements that
+  the release code cannot show, and inlined functions. It is evidence, not a score.
 - The debug map keeps some header names and the text of about 120 asserts, which name members and locals. Use
   them. All other names of headers, parameters, members and locals are ours.
 - The verdict is VC6 under Wine with the flags of `config/units.toml`. What proves each flag stands in
@@ -23,6 +25,8 @@ Each fact is stored once, and each step reads only the steps before it: `docs/to
 `config/README.md` says who writes each table.
 
 - Never edit `config/symbols/`. Correct homm4-symbols and import again.
+- `homm4 parity DATA` compares the game's readers with those in `tools/` over all files of the game; see
+  [docs/formats](docs/formats/README.md). Run it for the kinds whose reader a change touches.
 - `homm4 status update` alone writes `config/match_baseline.tsv` and `docs/scores.md`. No other step
   reads them to make a target or a comparison.
 - Everything else goes to `build/`, which can be deleted at any time.
@@ -102,6 +106,19 @@ Each fact is stored once, and each step reads only the steps before it: `docs/to
 - Tests only where a mistake would silently change a score or the ledger.
 - A stage fails loudly on missing input, and reports counts, not only an exit code.
 - A mismatch disappears only when its cause is known.
+
+## File formats and Rust code
+
+- `docs/formats/README.md` lists the formats, their readers in the game and what is done. Each format gets the
+  game's C++ under `src/` and an independent Rust reader under `tools/`. Do not translate one from the other.
+- A format crate is `no_std`, without allocation, dependencies or unsafe code. Read numbers and strings with
+  `homm4-read`. Files, unpacking, PNG and reports belong to `homm4-oracle`.
+- Parse, do not validate: turn bytes into types that carry the guarantee, once. No `bool` fields that must agree
+  with other fields; use enums with data.
+- Where code works on something visual (rows, footprints, frames, tiles), draw the shape in a comment, in 7-bit ASCII.
+- No trait, generic parameter or layer without two real users.
+- The check is the census over all files of the game, then the comparison with the C++. Add a unit test only for a
+  case that no file of the game contains.
 
 ## Working together
 

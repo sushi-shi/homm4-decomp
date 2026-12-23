@@ -1,0 +1,294 @@
+"""homm4.sema.shape - our source against the debug build of October 2002.
+
+Of that build only the linker map exists: the size of each function and the offsets of its calls
+(config/symbols/shapes.tsv). Without optimization every statement keeps its own code, so a function of
+the same size with its calls at the same offsets very likely has the original statements.
+
+    build/debug/<unit>.obj + symbols/shapes.tsv  -->  text
+
+It is evidence only: it writes no table, and no score and no ledger depends on it.
+"""
+from __future__ import annotations
+
+import argparse
+import re
+from collections import Counter
+from collections.abc import Sequence
+from dataclasses import dataclass
+from functools import cache
+from pathlib import Path
+
+from homm4.build import build, configure
+from homm4.compile import cc
+from homm4.core import coff, tables
+from homm4.core.project import ROOT, sources
+from homm4.core.tables import Shape
+from homm4.model import plain
+from homm4.sema.function import Index, SourceMap, die, selects, source_map
+
+EQUAL, SIZE, CALLS, UNUSED, NEW, ABSENT = VERDICTS = (
+    "equal", "size differs", "calls differ", "not used there", "not in the debug map", "not in our source")
+#: Said of the two initializers of <locale>'s statics in a unit whose debug object lacks them.
+HEADER = "precompiled.h came after the debug build"
+
+
+@dataclass(frozen=True, slots=True)
+class Compiled:
+    """A function of our debug object."""
+    name: str
+    kind: str
+    size: int
+    calls: tuple[tuple[int, str], ...]      # offset of the relative field, the name it refers to
+
+
+@dataclass(frozen=True, slots=True)
+class Row:
+    """One function of a unit: at least one side is there."""
+    unit: str
+    ours: Compiled | None
+    debug: Shape | None
+    note: str = ""
+    used: bool = True       # by the unit's object of the debug build
+
+    @property
+    def name(self) -> str:
+        return (self.ours or self.debug).name
+
+    @property
+    def verdict(self) -> str:
+        if self.debug is None:
+            return NEW
+        if self.ours is None:
+            return ABSENT
+        if self.ours.size not in self.debug.sizes:
+            return SIZE
+        if tuple(at for at, _ in self.ours.calls) != self.debug.calls:
+            return CALLS
+        return EQUAL if self.used else UNUSED
+
+    def text(self) -> str:
+        ours = f"{self.ours.size:#x}" if self.ours else "-"
+        return f"  {self.verdict:<21}{ours:>7}{room(self.debug) if self.debug else '-':>14}  {self.name}{self.note}"
+
+
+def room(shape: Shape) -> str:
+    """The size, or the sizes it can have where the linker filled up behind the function."""
+    low, high = shape.sizes[0], shape.sizes[-1]
+    return f"{high:#x}" if low == high else f"{max(low, 1):#x}-{high:#x}"
+
+
+def compiled(object_: coff.Coff) -> list[Compiled]:
+    """The functions of an object, in its order."""
+    found = []
+    for number, section in enumerate(object_.sections, 1):
+        if section.name != ".text":
+            continue                        # .text$x holds the exception funclets
+        own = next(s for s in object_.symbols if s.section == number and s.name == section.name and s.aux)
+        any_copy = section.flags & coff.COMDAT and own.aux[14] == 2         # IMAGE_COMDAT_SELECT_ANY
+        symbols = [s for s in object_.defined(number) if s.type == coff.FUNCTION_TYPE]
+        for symbol, end in zip(symbols, [*(s.value for s in symbols[1:]), section.size]):
+            kind = ("inline" if any_copy else "init" if symbol.name.startswith("_$E")
+                    else "static" if symbol.storage == coff.STATIC else "ordinary")
+            found.append(Compiled(symbol.name, kind, end - symbol.value, tuple(sorted(
+                (fixup.offset - symbol.value, fixup.symbol.name) for fixup in section.relocations
+                if fixup.kind == coff.REL32 and symbol.value <= fixup.offset < end))))
+    return found
+
+
+@cache
+def debug_shapes() -> tuple[dict[str, dict[str, Shape]], dict[str, Shape]]:
+    """The functions of each object of the debug map, and those of all that other units can call, by plain name."""
+    units, common = {}, {}
+    for shape in tables.shapes():
+        units.setdefault(shape.unit, {})[plain(shape.name)] = shape
+        if shape.kind in ("ordinary", "inline"):
+            common[plain(shape.name)] = shape
+    return units, common
+
+
+def object_of(unit: str) -> coff.Coff:
+    return coff.Coff.read(cc.DEBUG / f"{unit}.obj")
+
+
+def make(units: list[str]) -> None:
+    """Compile what is not up to date."""
+    if units:
+        build.ninja(configure.configure(units), [str((cc.DEBUG / f"{unit}.obj").relative_to(ROOT)) for unit in units])
+
+
+@cache
+def rows(unit: str) -> list[Row]:
+    """Every function of our object in its order, then what only the map's object has."""
+    order = {name: at for at, (name, _, _) in enumerate(tables.debug_units())}
+    units, common = debug_shapes()
+    theirs, ours = units.get(unit, {}), compiled(object_of(unit))
+    # The compiler numbers initializers from a counter that every header moves. So the n-th of ours is the
+    # n-th of the map, if there are as many.
+    init = [one.name for one in ours if one.kind == "init"]
+    later = set() if any(name == unit and ends for name, _, ends in tables.debug_units()) else set(init[-2:])
+    init = [name for name in init if name not in later]
+    debug_init = [shape for shape in theirs.values() if shape.kind == "init"]
+    pairs = dict(zip(init, debug_init)) if len(init) == len(debug_init) else {}
+    found, paired = [], set()
+    for one in ours:
+        name = plain(one.name)
+        shape = pairs.get(one.name) if one.kind == "init" else theirs.get(name) or common.get(name)
+        notes, used = [HEADER] if one.name in later else [], True
+        if shape is not None:
+            paired.add(shape)
+            if shape.kind != one.kind:
+                notes.append(f"{one.kind} here, {shape.kind} there")
+            if one.kind == "init" and shape.name != one.name:
+                notes.append(f"{shape.name} there")
+            if shape.kind == "ordinary" and shape.unit != unit:
+                notes.append(f"in {shape.unit} there")
+            elif order.get(shape.unit, len(order)) > order.get(unit, len(order)):
+                # Without optimization an object holds each inline function it uses, and the linker keeps the first.
+                used = False
+                notes.append(f"{shape.unit} is the first object that holds it")
+        found.append(Row(unit, one, shape, f"  [{'; '.join(notes)}]" if notes else "", used))
+    return found + [Row(unit, None, shape) for shape in theirs.values() if shape not in paired]
+
+
+def counts(found: list[Row]) -> str:
+    number = Counter(row.verdict for row in found)
+    return ", ".join(f"{number[verdict]} {verdict}" for verdict in VERDICTS if number[verdict])
+
+
+def everything(units: list[str]) -> list[Row]:
+    """The differences of each unit; an inline function that several hold counts once."""
+    found = {}
+    for unit in units:
+        own = rows(unit)
+        print(f"[{unit}: {counts(own)}]")
+        for row in own:
+            if (row.verdict != EQUAL or row.note) and HEADER not in row.note:
+                print(row.text())
+            scope = unit if row.ours is None or row.ours.kind in ("static", "init") else "-"
+            found[scope, plain(row.name), row.verdict] = row
+    return list(found.values())
+
+
+def mention(names: list[str]) -> list[str]:
+    """The units with source that may hold one of these functions: its name, or that of its class or
+    namespace, stands in the unit's text or in a header it reaches."""
+    words = set()
+    for name in names:
+        words |= set(re.match(r"\??(?:\?_?.)?(?:\?\$)?(\w*)@?(?:\?\$)?(\w*)", name).groups()) - {""}
+    pattern, texts = re.compile(rf"\b(?:{'|'.join(sorted(words))})\b"), {}
+
+    def has(path: Path) -> bool:
+        if path not in texts:
+            texts[path] = bool(pattern.search(path.read_text("latin-1")))
+        return texts[path]
+
+    return [unit for unit, source in sources().items() if any(map(has, [source.path, *cc.headers(source.path)]))]
+
+
+def functions(selector: str) -> list[Row]:
+    """The functions of the debug map that a selector means, each from the first unit with source that holds it."""
+    if re.fullmatch(r"(?:0x|fn_)[0-9a-fA-F]+", selector):
+        index = Index()
+        rva = index.rva(selector)
+        selector = index.title(rva)
+        if selector.startswith("_$E"):
+            die(f"{selector} is an initializer, numbered anew in each unit: homm4 sema shape {tables.unit_of(rva)}")
+    meant = selects(selector)
+    open_ = [shape for shape in tables.shapes() if meant(shape.name)]
+    if not open_:
+        die(f"{selector}: no function of the debug map and no unit of config/units.toml has this name")
+    found = []
+
+    def search(units: list[str]) -> None:
+        make(units)
+        for unit in units:
+            for row in rows(unit):
+                if row.ours and row.debug in open_:
+                    open_.remove(row.debug)
+                    found.append(row)
+
+    search([unit for unit in sources() if any(unit == shape.unit for shape in open_)])
+    if open_:
+        search(mention([shape.name for shape in open_]))
+    # A template has an instance for each type, most with the same shape: one line for them.
+    alike = {}
+    for shape in open_:
+        alike.setdefault((shape.kind, shape.sizes, shape.calls), []).append(shape)
+    return found + [Row(first.unit, None, first, f"  [and {len(more)} of the same shape]" if more else "")
+                    for first, *more in alike.values()]
+
+
+def hexadecimal(offsets: Sequence[int]) -> str:
+    return " ".join(f"{at:x}" for at in offsets) or "none"
+
+
+def detail(row: Row, verbose: bool) -> None:
+    """The stretch of the function that differs, with our statements; --verbose lists all calls."""
+    print(f"[shape {row.name} [{row.unit}]: ours {f'{row.ours.size:#x}' if row.ours else '-'}, "
+          f"debug build {room(row.debug)}]")
+    if row.ours is None:
+        print(f"  {ABSENT}. The debug build has it as {row.debug.kind}; calls: {hexadecimal(row.debug.calls)}")
+        return
+    ours, debug = [at for at, _ in row.ours.calls], list(row.debug.calls)
+    # Calls agree from the front by their offset, and from the back by the distance to the call behind them.
+    front = next((i for i, (a, b) in enumerate(zip(ours, debug)) if a != b), min(len(ours), len(debug)))
+    back = 0
+    while back < min(len(ours), len(debug)) - front and ours[-1] - ours[-1 - back] == debug[-1] - debug[-1 - back]:
+        back += 1
+    lines = source_map(object_of(row.unit), row.name)
+    if verbose:
+        for at, (offset, name) in enumerate(row.ours.calls):
+            other = debug[at] if at < front else debug[at - len(ours)] if at >= len(ours) - back else None
+            print(f"  {offset:5x} {f'{other:x}' if other is not None else '-':>5}  {name}")
+    if row.verdict in (EQUAL, UNUSED):
+        print(f"  equal: the size, and {len(ours)} calls at the same offsets{row.note}")
+        return
+    first, last = front, len(ours) - back                   # our calls first..last-1 have no partner
+    start = ours[front - 1] if front else 0
+    ends = (ours[last] if back else row.ours.size, debug[len(debug) - back] if back else row.debug.sizes[-1])
+    if first < len(ours):
+        there = (f"call {first + 1} of the debug build's {len(debug)} at +{debug[first]:x}" if first < len(debug)
+                 else f"the debug build has only {len(debug)}")
+        print(f"  first difference: our call {first + 1} of {len(ours)} stands at +{ours[first]:x}, {there}: "
+              f"{row.ours.calls[first][1]}")
+    elif first < len(debug):
+        print(f"  first difference: the debug build has {len(debug) - first} more calls, the first at +{debug[first]:x}")
+    else:
+        print(f"  first difference: behind the last call at +{start:x}")
+    print(f"  +{start:x} to +{ends[0]:x} of ours ({ends[0] - start:#x} bytes, calls inside: {hexadecimal(ours[first:last])}) is "
+          f"+{start:x} to +{ends[1]:x} there ({ends[1] - start:#x} bytes, calls inside: "
+          f"{hexadecimal(debug[first:len(debug) - back])})")
+    show(lines, start, ends[0])
+    if back and row.ours.size - ours[-1] + debug[-1] not in row.debug.sizes:
+        print("  the code behind the last call differs too")
+
+
+def show(lines: SourceMap | None, start: int, end: int) -> None:
+    if lines is None:
+        print("  (no source line: the compiler or its library made this function)")
+        return
+    seen = {statement.line: statement for statement in lines.active_at(start)}
+    seen |= {statement.line: statement for statement in lines.statements if start < statement.offset < end}
+    for statement in seen.values():
+        print(f"  +{statement.offset:<4x} {lines.heading(statement)}")
+
+
+def run(args: argparse.Namespace) -> int:
+    known = sources()
+    units = [target for target in args.target if target in known] if args.target else list(known)
+    make(units)
+    if len(args.target) == 1:
+        found = rows(units[0]) if units else functions(args.target[0])
+        if len(found) == 1 and not units and found[0].debug:
+            detail(found[0], args.verbose)
+        else:
+            print("\n".join(row.text() for row in found))
+    else:
+        found = everything(units)
+        for target in args.target:
+            if target not in known:
+                own = functions(target)
+                print("\n".join(row.text() for row in own))
+                found += own
+    print(f"[shape: {counts(found)}]")
+    return 1 if any(row.verdict not in (EQUAL, NEW) for row in found) else 0

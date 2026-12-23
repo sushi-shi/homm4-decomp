@@ -1,0 +1,11 @@
+[package]
+name = "homm4-read"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Reads little-endian numbers and strings from a slice, for the Heroes IV format crates"
+
+[lints]
+workspace = true

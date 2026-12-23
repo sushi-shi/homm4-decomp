@@ -58,4 +58,67 @@ inline bool write_string16(std::streambuf& stream, std::string const& value)
 	    && write(stream, value.c_str(), length) == length;
 }
 
+inline std::streambuf& operator>>(std::streambuf& stream, unsigned char& value)
+{
+	if (read(stream, &value, sizeof(value)) != sizeof(value))
+		throw t_streambuf_read_failure();
+	return stream;
+}
+
+inline std::streambuf& operator>>(std::streambuf& stream, unsigned short& value)
+{
+	if (read(stream, &value, sizeof(value)) != sizeof(value))
+		throw t_streambuf_read_failure();
+	return stream;
+}
+
+inline std::streambuf& operator>>(std::streambuf& stream, int& value)
+{
+	if (read(stream, &value, sizeof(value)) != sizeof(value))
+		throw t_streambuf_read_failure();
+	return stream;
+}
+
+inline std::streambuf& operator>>(std::streambuf& stream, std::string& value)
+{
+	if (!read_string16(stream, value))
+		throw t_streambuf_read_failure();
+	return stream;
+}
+
+inline std::streambuf& operator<<(std::streambuf& stream, unsigned char const& value)
+{
+	if (write(stream, &value, sizeof(value)) != sizeof(value))
+		throw t_streambuf_write_failure();
+	return stream;
+}
+
+inline std::streambuf& operator<<(std::streambuf& stream, unsigned short const& value)
+{
+	if (write(stream, &value, sizeof(value)) != sizeof(value))
+		throw t_streambuf_write_failure();
+	return stream;
+}
+
+inline std::streambuf& operator<<(std::streambuf& stream, int const& value)
+{
+	if (write(stream, &value, sizeof(value)) != sizeof(value))
+		throw t_streambuf_write_failure();
+	return stream;
+}
+
+inline std::streambuf& operator<<(std::streambuf& stream, unsigned int const& value)
+{
+	if (write(stream, &value, sizeof(value)) != sizeof(value))
+		throw t_streambuf_write_failure();
+	return stream;
+}
+
+inline std::streambuf& operator<<(std::streambuf& stream, std::string const& value)
+{
+	if (!write_string16(stream, value))
+		throw t_streambuf_write_failure();
+	return stream;
+}
+
 #endif

@@ -18,6 +18,12 @@ when only one function has it.
                      --base shows ours, --source ours under its source lines, --blocks the blocks
   xref TARGET        who calls or refers to it; --callees what it refers to
   rva ADDR           what is at an address
+  shape [TARGET...]  our source against the debug build of October 2002: is it as long, and are its calls at the
+                     same offsets, when compiled with that build's flags? Evidence only: no score and no
+                     ledger knows of it. That build is older than Complete, so a difference can be a real change.
+                     TARGET is a unit or a function, inlined functions and members of class templates too;
+                     without one, every unit with source. One function shows the place of the first difference
+                     with our source lines, and with --verbose all calls
 
 rc: 0 = answered or equal, 1 = differs, 2 = error.
 """
@@ -27,7 +33,7 @@ import argparse
 
 
 def main(argv: list[str] | None = None) -> int:
-    from homm4.sema import diff, read
+    from homm4.sema import diff, read, shape
     parser = argparse.ArgumentParser(prog="homm4 sema", description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -60,6 +66,11 @@ def main(argv: list[str] | None = None) -> int:
     one = commands.add_parser("rva")
     one.add_argument("target")
     one.set_defaults(run=read.rva)
+
+    one = commands.add_parser("shape", description=shape.__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    one.add_argument("target", nargs="*")
+    one.add_argument("--verbose", action="store_true")
+    one.set_defaults(run=shape.run)
 
     args = parser.parse_args(argv)
     return args.run(args)

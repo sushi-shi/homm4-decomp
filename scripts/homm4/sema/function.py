@@ -11,6 +11,7 @@ import re
 import subprocess
 import sys
 import tempfile
+from collections.abc import Callable
 from dataclasses import dataclass
 from functools import cached_property
 from pathlib import Path
@@ -18,7 +19,7 @@ from pathlib import Path
 from homm4 import model
 from homm4.build import build, configure
 from homm4.compare import normalize, report
-from homm4.compile.claims import CLAIMS
+from homm4.compile import claims
 from homm4.core import coff, tables, tsv
 from homm4.core.pe import Pe
 from homm4.core.post_link import VIEW
@@ -52,6 +53,42 @@ class SourceMap:
 
     def heading(self, statement: Statement, changed: bool = False) -> str:
         return f"; {'!! ' if changed else ''}{self.source}:{statement.line} | {statement.text}"
+
+
+def source_map(object_: coff.Coff, name: str) -> SourceMap | None:
+    """None for a function without line records in the project's source: the compiler or its library made it."""
+    place = next(((symbol, path, line) for symbol, path, line in claims.functions(object_)
+                  if symbol.name == name and path is not None), None)
+    if place is None:
+        return None
+    symbol, path, first = place
+    text = path.read_text("latin-1").splitlines()
+    # The records of a section name a function (line 0) and then count from the line of its opening brace.
+    # 32767 stands for code without a line.
+    lines, inside = [(0, first)], False
+    for at, line in object_.sections[symbol.section - 1].lines:
+        if line == 0:
+            inside = object_.by_index[at] is symbol
+        elif inside and line < 0x7FFF:
+            lines.append((at - symbol.value, first + line))
+    return SourceMap(str(path.relative_to(ROOT)), [Statement(at, line, text[line - 1].strip())
+                                                   for at, line in sorted(lines) if line <= len(text)])
+
+
+def selects(selector: str) -> Callable[[str], bool]:
+    """Whether a decorated name is what the selector means: the same name, or that of `name`, `class::name`
+    or of a member of the class template `class`."""
+    *scopes, last = selector.split("::")
+    if scopes and last == scopes[-1]:
+        last = "?0"
+    elif scopes and last == f"~{scopes[-1]}":
+        last = "?1"
+    if scopes:
+        own = f"?{last}" + ("" if last in ("?0", "?1") else "@")
+        starts = (own + "".join(f"{scope}@" for scope in reversed(scopes)) + "@", f"{own}?${scopes[-1]}@")
+    else:
+        starts = (f"?{last}@", f"??${last}@", f"@{last}@", f"_{last}@")
+    return lambda name: name in (selector, f"_{last}") or name.startswith(starts)
 
 
 def disassemble(function: coff.Coff) -> str:
@@ -102,14 +139,8 @@ class Index:
             return value - self.image.base if value >= self.image.base else value
         if found := [rva for rva, name in self.names.items() if name == selector]:
             return found[0]
-        *scopes, last = selector.split("::")
-        if scopes and last == scopes[-1]:
-            last = "?0"
-        elif scopes and last == f"~{scopes[-1]}":
-            last = "?1"
-        start = f"?{last}" + ("" if last in ("?0", "?1") else "@") + "".join(f"{scope}@" for scope in reversed(scopes)) + "@"
-        starts = (start,) if scopes else (f"?{last}@", f"@{last}@", f"_{last}@")
-        found = [rva for rva, name in self.names.items() if name.startswith(starts) or name == f"_{last}"]
+        meant = selects(selector)
+        found = [rva for rva, name in self.names.items() if meant(name)]
         if len(found) != 1:
             die(f"{selector}: " + ("no function has this name" if not found else f"{len(found)} functions have this name:\n"
                 + "\n".join(f"  {rva + self.image.base:#x}  {self.names[rva]}" for rva in found[:20])))
@@ -162,24 +193,9 @@ class Function:
                 if row["function"] == self.name]
 
     def source_map(self) -> SourceMap | None:
-        """None for a function without line records: the compiler made it."""
-        object_ = coff.Coff.read(normalize.BASE / f"{self.unit}.obj")
-        names, start = model.Names(self.unit, self.index.image), None
-        for row in tsv.read(CLAIMS / f"{self.unit}.tsv"):
+        """The source lines of our compiled function; None when the compiler made it."""
+        names = model.Names(self.unit, self.index.image)
+        for row in tsv.read(claims.CLAIMS / f"{self.unit}.tsv"):
             if names.address(row["name"]) == self.rva and row["file"] != "-":
-                start = row
-        if start is None:
-            return None
-        first, section = None, None
-        for symbol in object_.symbols:
-            if symbol.name == start["name"] and symbol.section > 0:
-                section = symbol.section
-            elif symbol.name == ".bf" and symbol.section == section:
-                first = int.from_bytes(symbol.aux[4:6], "little")
-                break
-        text = (ROOT / start["file"]).read_text("latin-1").splitlines()
-        # A record counts from the line of the opening brace; the first one names the function,
-        # 32767 stands for code without a line.
-        lines = [(0, first)] + [(at, first + line) for at, line in object_.sections[section - 1].lines[1:] if line < 0x7FFF]
-        return SourceMap(start["file"], [Statement(at, line, text[line - 1].strip()) for at, line in sorted(lines)
-                                         if line <= len(text)])
+                return source_map(coff.Coff.read(normalize.BASE / f"{self.unit}.obj"), row["name"])
+        return None

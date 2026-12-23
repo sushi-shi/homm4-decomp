@@ -4,6 +4,9 @@
                                                        <unit>.obj.d     for ninja
                                                        <unit>.obj.key   what it was made from
 
+With --debug the flags are those of the debug build whose linker map we have, and the object goes to
+build/debug/. Only `homm4 sema shape` reads it.
+
 VC6 orders the functions of an object by heap addresses, which move with the
 length of every path it is given, and writes the source's path and the time
 into the names of unnamed namespaces. So it sees fixed paths, C:\\Work\\game\\x.cpp
@@ -23,6 +26,7 @@ from homm4.core import tsv, wine
 from homm4.core.project import ROOT, find_ci, includes, sources, toolchain
 
 BASE = ROOT / "build/objdiff/base"
+DEBUG = ROOT / "build/debug"
 TIMES = ROOT / "config/retail/source-times.tsv"
 #: The clock for a source whose own second is not known: 2002-12-24 00:00:00 UTC.
 CLOCK = 1040688000
@@ -65,27 +69,28 @@ def key(unit: str, inputs: list[Path], command: list[str], second: int) -> str:
     return "\n".join(lines) + "\n"
 
 
-def compile_unit(unit: str) -> bool:
+def compile_unit(unit: str, debug: bool) -> bool:
     """Bring the unit's object up to date; whether its bytes changed."""
     row = sources()[unit]
+    folder, flags = (DEBUG, [*row.debug_flags, "/Zd"]) if debug else (BASE, [*row.flags, "/Zd"])
     tree, second = toolchain(row.compiler), clock(unit)
-    out, record = BASE / f"{unit}.obj", BASE / f"{unit}.obj.key"
+    out, record = folder / f"{unit}.obj", folder / f"{unit}.obj.key"
     inputs = [row.path, *headers(row.path)]
     program = str(find_ci(tree / "bin", "cl.exe"))
     # The original headers stood beside the sources and so came first: the game has a signal.h, as the C library does.
     search = ";".join(map(wine.drive, [*includes(), tree / "include"]))
-    command = [program, *row.flags, "/Zd", f"INCLUDE={search}", wine.drive(row.path)]
+    command = [program, *flags, f"INCLUDE={search}", wine.drive(row.path)]
     wanted = key(unit, inputs, command, second)
-    BASE.mkdir(parents=True, exist_ok=True)
-    (BASE / f"{unit}.obj.d").write_text(f"{out.relative_to(ROOT)}: "
-                                        + " ".join(str(path.relative_to(ROOT)) for path in inputs) + "\n")
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / f"{unit}.obj.d").write_text(f"{out.relative_to(ROOT)}: "
+                                          + " ".join(str(path.relative_to(ROOT)) for path in inputs) + "\n")
     if out.is_file() and record.is_file() and record.read_text() == wanted:
         return False
-    fresh = BASE / f".{unit}.{os.getpid()}.obj"
+    fresh = folder / f".{unit}.{os.getpid()}.obj"
     fresh.unlink(missing_ok=True)
     try:
-        code, text = wine.run([program, *row.flags, "/Zd", f"/Fo{fresh.name}", wine.drive(row.path)],
-                              cwd=BASE, outputs=[fresh], clock=second, INCLUDE=search)
+        code, text = wine.run([program, *flags, f"/Fo{fresh.name}", wine.drive(row.path)],
+                              cwd=folder, outputs=[fresh], clock=second, INCLUDE=search)
         if code:
             raise SystemExit(f"[cc] {unit}:\n{text}")
         warnings = [line for line in text.splitlines() if line != row.path.name]
@@ -104,10 +109,11 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="homm4 cc", description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("unit")
-    unit = parser.parse_args(argv).unit
-    if unit not in sources():
-        raise SystemExit(f"[cc] config/units.toml has no unit {unit}")
-    compile_unit(unit)
+    parser.add_argument("--debug", action="store_true", help="with the flags of the debug build")
+    args = parser.parse_args(argv)
+    if args.unit not in sources():
+        raise SystemExit(f"[cc] config/units.toml has no unit {args.unit}")
+    compile_unit(args.unit, args.debug)
     return 0
 
 

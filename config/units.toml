@@ -30,6 +30,24 @@ zlib_o2_mt_fastcall_c = [
   "/TC",
 ]
 
+# The debug build of October 2002, whose linker map config/symbols/shapes.tsv
+# describes. Only `homm4 sema shape` compiles with it.
+game_od_gz_mtd_gx_gr = [
+  "/nologo",
+  "/c",
+  "/Od",
+  "/GZ",
+  "/GX",
+  "/GR",
+  "/MTd",
+  "/D_DEBUG",
+]
+
+# What the debug build used in place of each set of flags.
+[debug]
+game_o2_ob2_mt_gx_gr = "game_od_gz_mtd_gx_gr"
+zlib_o2_mt_fastcall_c = "zlib_o2_mt_fastcall_c"
+
 [[unit]]
 unit = "deflate"
 source = "vendor/zlib-1.1.3/deflate.c"
@@ -261,4 +279,34 @@ flags = "game_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "global_event"
 source = "src/game/global_event.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "string_vector"
+source = "src/game/string_vector.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "table"
+source = "src/game/table.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "string_table"
+source = "src/game/string_table.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "strip_resource_name"
+source = "src/game/strip_resource_name.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "standard_c_file"
+source = "src/game/standard_c_file.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "os_file"
+source = "src/game/os_file.cpp"
 flags = "game_o2_ob2_mt_gx_gr"

@@ -7,7 +7,7 @@ from __future__ import annotations
 import ast
 from pathlib import Path
 
-ORDER = ("layers", "core", "init", "census", "delink", "compile", "model", "compare", "match", "build", "sema",
+ORDER = ("layers", "core", "init", "census", "delink", "compile", "model", "compare", "match", "build", "sema", "parity",
          "worktree", "cli")
 
 

@@ -1,0 +1,192 @@
+// Prints what the game's own readers find in the files of the game.
+//
+//     parity                    the kinds it can read, one in a line
+//     parity MEMBERS FIELDS     reads the members of a pack and writes their fields
+//
+// MEMBERS is made by `homm4-oracle pack`, and `homm4-oracle fields` writes the same text from the Rust readers.
+// The program is linked from the objects that `homm4 build` compares with heroes4.exe. Only this file is not the
+// game's.
+//
+//     pack      member...
+//     member    size(2) kind  size(2) name  size(4) bytes
+//     fields    @ kind name    before each member
+//               label 12       a number
+//               label "a\0ab"  a string; bytes outside 0x20-0x7e, " and \ as two hexadecimal digits
+//               label #12 crc  a block of bytes: size and CRC-32
+//               rest 0         bytes the reader left, or "refused"
+#include <exception>
+#include <sstream>
+#include <stdexcept>
+#include <stdio.h>
+#include <string>
+#include <vector>
+
+// The fields of the readers' results are printed without help from the classes.
+#define private public
+#define protected public
+#include "streambuf_operators.h"
+#include "string_table.h"
+#include "table.h"
+#undef private
+#undef protected
+
+namespace
+{
+	FILE* g_fields;
+
+	void number(char const* label, int value)
+	{
+		fprintf(g_fields, "%s %d\n", label, value);
+	}
+
+	void text(char const* label, std::string const& value)
+	{
+		fprintf(g_fields, "%s \"", label);
+		for (int i = 0; i < value.length(); i++)
+		{
+			unsigned char byte = value[i];
+
+			if (byte < 0x20 || byte > 0x7e || byte == '"' || byte == '\\')
+				fprintf(g_fields, "\\%02x", byte);
+			else
+				fputc(byte, g_fields);
+		}
+		fprintf(g_fields, "\"\n");
+	}
+
+	void show(t_table const& table)
+	{
+		number("rows", table.size());
+		for (int row = 0; row < table.size(); row++)
+		{
+			t_string_vector const& cells = table[row];
+
+			number("cells", cells.size());
+			for (int cell = 0; cell < cells.size(); cell++)
+				text("cell", cells[cell]);
+		}
+	}
+
+	bool read_table(std::streambuf& stream)
+	{
+		t_table table;
+
+		if (!read(stream, table))
+			return false;
+		show(table);
+		return true;
+	}
+
+	bool read_strings(std::streambuf& stream)
+	{
+		t_string_table table;
+
+		if (!read(stream, table))
+			return false;
+		show(table.m_table);
+		number("order", table.m_index.size());
+		for (int i = 0; i < table.m_index.size(); i++)
+			number("row", table.m_index[i]);
+		return true;
+	}
+
+	struct t_reader
+	{
+		char const* kind;
+		bool (*read)(std::streambuf& stream);
+	};
+
+	t_reader const k_readers[] = {
+		{ "strings", read_strings },
+		{ "table", read_table },
+	};
+	int const k_reader_count = sizeof(k_readers) / sizeof(k_readers[0]);
+
+	t_reader const* find_reader(std::string const& kind)
+	{
+		for (int i = 0; i < k_reader_count; i++)
+		{
+			if (kind == k_readers[i].kind)
+				return &k_readers[i];
+		}
+		return NULL;
+	}
+
+	std::string get_bytes(FILE* members, int size)
+	{
+		std::string result(size, '\0');
+
+		if (size != 0 && fread(&result[0], 1, size, members) != size)
+			throw std::runtime_error("the pack ends inside a member");
+		return result;
+	}
+
+	bool read_member(FILE* members)
+	{
+		unsigned short kind_size;
+		unsigned short name_size;
+		int            size;
+
+		if (fread(&kind_size, 1, sizeof(kind_size), members) != sizeof(kind_size))
+			return false;
+
+		std::string     kind = get_bytes(members, kind_size);
+		t_reader const* reader = find_reader(kind);
+
+		if (reader == NULL)
+			throw std::runtime_error("no reader for the kind " + kind);
+		name_size = *(unsigned short const*)get_bytes(members, sizeof(name_size)).data();
+
+		std::string name = get_bytes(members, name_size);
+
+		size = *(int const*)get_bytes(members, sizeof(size)).data();
+
+		std::stringbuf stream(get_bytes(members, size), std::ios_base::in | std::ios_base::binary);
+		bool           accepted;
+
+		fprintf(g_fields, "@ %s %s\n", kind.c_str(), name.c_str());
+		try
+		{
+			accepted = reader->read(stream);
+		}
+		catch (std::exception const&)
+		{
+			accepted = false;
+		}
+		if (accepted)
+			number("rest", size - (int)stream.pubseekoff(0, std::ios_base::cur, std::ios_base::in));
+		else
+			fprintf(g_fields, "refused\n");
+		return true;
+	}
+}
+
+int main(int count, char** arguments)
+{
+	if (count == 1)
+	{
+		for (int i = 0; i < k_reader_count; i++)
+			printf("%s\n", k_readers[i].kind);
+		return 0;
+	}
+
+	FILE* members = count == 3 ? fopen(arguments[1], "rb") : NULL;
+
+	g_fields = members != NULL ? fopen(arguments[2], "wb") : NULL;
+	if (g_fields == NULL)
+	{
+		printf("usage: parity [MEMBERS FIELDS]\n");
+		return 2;
+	}
+	try
+	{
+		while (read_member(members))
+			;
+	}
+	catch (std::exception const& failure)
+	{
+		printf("%s\n", failure.what());
+		return 1;
+	}
+	return fclose(g_fields) == 0 ? 0 : 1;
+}

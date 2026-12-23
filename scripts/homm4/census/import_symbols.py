@@ -5,6 +5,7 @@
     homm4-symbols at C  -->  config/symbols/functions.tsv   functions of Complete
                         -->  config/symbols/data.tsv        vftables, RTTI records, data
                         -->  config/symbols/units.tsv       the debug map's objects in link order
+                        -->  config/symbols/shapes.tsv      sizes and calls of the debug build's functions
 
 DIR is read with `git show`, so uncommitted work there cannot slip in, and no
 other module knows it exists. A wrong name is corrected there and imported
@@ -24,20 +25,46 @@ import hashlib
 import json
 import re
 import subprocess
+from bisect import bisect_left
 from collections import Counter
 
-from homm4.core import tables, tsv
+from homm4.core import linker_map, tables, tsv
 from homm4.core.project import SPEC
 
 TARGET = "maps/complete-3.0"
+MAP = "symbols/heroes4_debug.map"
 SOURCES = (f"{TARGET}/target.json", f"{TARGET}/names.tsv",
-           "symbols/symbols.tsv", "symbols/objs.tsv", "symbols/dyninit.tsv")
+           "symbols/symbols.tsv", "symbols/objs.tsv", "symbols/dyninit.tsv", MAP)
+#: The game's own objects have no library in the debug map. These two libraries are the game's as well.
+OWN = ("", "zlib", "comm_library")
 INIT = re.compile(r"\$(init|ctor|atexit|dtor|tinit|tatexit|tdtor)\d*$|^_\$E\d+$")
 THUNK = re.compile(r"\$(jump|adjustor0x[0-9a-f]+)$")
 
 
 def unit(object_: str) -> str:
     return object_.removesuffix(".obj") or "-"
+
+
+def declared(row: dict[str, str]) -> str:
+    """ordinary, static or inline, as the debug map marks a function."""
+    return "inline" if row["inline"] == "1" else "static" if row["static"] == "1" else "ordinary"
+
+
+def shapes(symbols: list[dict[str, str]], fixups: list[int]) -> list[tuple[str, str, str, str, str]]:
+    """The rows of shapes.tsv: the game's functions in the order of the debug build."""
+    functions = sorted((row for row in symbols if row["kind"] == "func" and row["lib"] in OWN),
+                       key=lambda row: int(row["rva"], 16))
+    places = {(row["rva"], row["mangled"]) for row in functions}
+    found = []
+    for row in functions:
+        name, start = row["mangled"], int(row["rva"], 16)
+        if name.startswith("??_E") and (row["rva"], "??_G" + name[4:]) in places:
+            continue                        # a second name that no object defines: see model.destructor
+        size = int(row["size"], 16)
+        calls = fixups[bisect_left(fixups, start):bisect_left(fixups, start + size)]
+        found.append((unit(row["obj"]), "init" if INIT.search(name) else declared(row), f"{size:#x}",
+                      name, " ".join(f"{at - start:x}" for at in calls) or "-"))
+    return found
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -68,9 +95,9 @@ def main(argv: list[str] | None = None) -> int:
             return "thunk"
         if row is None:
             return "-"
-        if row["lib"] not in ("", "zlib", "comm_library"):
+        if row["lib"] not in OWN:
             return "library"
-        return "inline" if row["inline"] == "1" else "static" if row["static"] == "1" else "ordinary"
+        return declared(row)
 
     names = rows[f"{TARGET}/names.tsv"]
     found = {int(row["rva"], 16): (row["tier"], kind(row["name"], row["map_id"]), unit(row["obj"]), row["name"])
@@ -88,11 +115,17 @@ def main(argv: list[str] | None = None) -> int:
               ((f"{rva:#x}", *named[rva]) for rva in sorted(named)), banner)
     tsv.write(tables.SYMBOLS / "units.tsv", ["unit", "lib", "template_statics"], objects,
               banner + "\n\ntemplate_statics: the object ends with the initializer of <locale>'s template statics.")
+    debug = shapes(rows["symbols/symbols.tsv"], linker_map.relative_fixups(data[MAP].decode("ascii")))
+    tsv.write(tables.SYMBOLS / "shapes.tsv", ["unit", "kind", "size", "name", "calls"], debug,
+              banner + "\n\nThe game's functions of the debug build, by address. An inline function stands once, under the first"
+              "\nobject that holds it. size: up to the next function, padding included. calls: the offsets of the"
+              "\nrelative fields, hexadecimal.")
     for what, table in (("tiers", 0), ("kinds", 1)):
         count = Counter(row[table] for row in found.values())
         print(f"[import-symbols] {len(found):,} functions, {what}: "
               + ", ".join(f"{number:,} {key}" for key, number in sorted(count.items())))
-    print(f"[import-symbols] {len(named):,} data names, {len(objects)} objects, from {commit[:12]}")
+    print(f"[import-symbols] {len(named):,} data names, {len(objects)} objects, {len(debug):,} shapes of the debug build, "
+          f"from {commit[:12]}")
     return 0
 
 

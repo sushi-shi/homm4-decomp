@@ -1,11 +1,12 @@
-# Written by `homm4 import-symbols` from homm4-symbols at 2b346f89d2b04e982124f960c41cf3587b484e8d.
+# Written by `homm4 import-symbols` from homm4-symbols at 6d4c2c9f691e2f73f799f77c9f96986566201a16.
 # Do not edit: correct a name there and import again.
 #
 # 52903566c8c9d670  maps/complete-3.0/target.json
-# bd08f41c75cce416  maps/complete-3.0/names.tsv
+# 74608e7d43c0acc2  maps/complete-3.0/names.tsv
 # da670fe38f1b9361  symbols/symbols.tsv
 # 3b538da0544a3ca3  symbols/objs.tsv
 # 2a381c93fba35f38  symbols/dyninit.tsv
+# e00e0e87eac9e423  symbols/heroes4_debug.map
 rva	tier	name
 0x57037c	A	??_7t_animation_cache@@6B@
 0x570384	A	??_7?$t_conversion_cache_data@Vt_animation_24@@Vt_animation@@@@6Bt_abstract_resource_cache_base@@@
@@ -12441,6 +12442,8 @@ rva	tier	name
 0x68defc	C	?k_random_registration@?%C:\work\game\adv_altar.cpp2167414716@@3V?$t_object_registration@Vt_random_altar@@@@A
 0x68df00	C	?k_registration@?%C:\work\game\adv_altar.cpp2167414716@@3V?$t_register_with_type@Vt_adv_altar@@@@A
 0x68eed4	B	?k_registration@?%C:\work\game\adv_artifact_pile.cpp154613377@@3V?$t_object_registration@Vt_adv_artifact_pile@@@@A
+0x68efec	B	?g_random_dwelling_registration@?%C:\work\game\adv_dwelling.cpp2802913940@@3V?$t_object_registration@Vt_random_adv_dwelling@@@@A
+0x68eff0	B	?g_dwelling_registration@?%C:\work\game\adv_dwelling.cpp2802913940@@3V?$t_register_with_type@Vt_adv_dwelling@@@@A
 0x68f00c	B	?g_adv_ferry_registration@?%C:\work\game\adv_ferry.cpp2001918274@@3V?$t_object_registration@Vt_adv_ferry@@@@A
 0x68f024	B	?g_garrison_registration@?%C:\work\game\adv_garrison.cpp3568539@@3V?$t_object_registration@Vt_adv_garrison@@@@A
 0x68f05c	B	?g_adv_magi_eye_registration@?%C:\work\game\adv_magi_eye.cpp46149754@@3V?$t_object_registration@Vt_adv_magi_eye@@@@A
@@ -12460,6 +12463,8 @@ rva	tier	name
 0x697f78	C	?registration@?%C:\work\game\adv_tree_of_knowledge.cpp166307677@@3V?$t_object_registration@Vt_adv_tree_of_knowledge@@@@A
 0x697f84	B	?g_adv_whirlpool_registration@?%C:\work\game\adv_whirlpool.cpp239573938@@3V?$t_object_registration@Vt_adv_whirlpool@@@@A
 0x698860	C	?k_text_open_failure@@3Vt_external_string@@B
+0x699208	B	?g_underground_button@@3Vt_button_cache@@A
+0x699218	B	?g_surface_button@@3Vt_button_cache@@A
 0x699b60	B	?k_text_empty_ship_name@@3Vt_external_string@@B
 0x699c18	B	?k_text_infinity_abbreviation@@3Vt_external_string@@B
 0x699da0	C	?g_hide_potion_button@@3Vt_bitmap_group_cache@@A
@@ -12495,7 +12500,11 @@ rva	tier	name
 0x6a62c8	C	?k_icon_stats_27@@3Vt_bitmap_group_cache@@A
 0x6a62d0	C	?k_castle_background_bitmaps@@3Vt_bitmap_group_cache@@A
 0x6a68a0	C	?k_map@?%C:\work\game\combat_actor_action.cpp299278615@@3V?$t_enum_map@W4t_combat_actor_action_id@@@@A
+0x6a6f70	C	?k_combat_header_table_resource_name@@3V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@B
 0x6aa3c8	C	?k_frequency_keyword_map@?%C:\work\game\combat_obstacle_placer.cpp27301265@@3V?$t_enum_map@W4t_frequency_type@?%C:\work\game\combat_obstacle_placer.cpp27301265@@@@A
+0x6ae738	B	?k_text_spells_town_blocked@@3Vt_external_string@@B
+0x6ae750	C	?k_text_spells_town_blocked_by_enemy@@3Vt_external_string@@B
+0x6ae768	B	?k_text_spells_no_town@@3Vt_external_string@@B
 0x6ae798	B	?k_retribution_registration@?%C:\work\game\combat_spell_single_target.cpp3120931090@@3V?$t_combat_spell_registration@Vt_spell_retribution@?%C:\work\game\combat_spell_single_target.cpp3120931090@@@@A
 0x6ae7e4	B	?k_disrupting_ray_registration@?%C:\work\game\combat_spell_single_target.cpp3120931090@@3V?$t_combat_spell_registration@Vt_spell_disrupting_ray@?%C:\work\game\combat_spell_single_target.cpp3120931090@@@@A
 0x6ae7f0	C	?k_misfortune_registration@?%C:\work\game\combat_spell_single_target.cpp3120931090@@3V?$t_combat_spell_registration@Vt_spell_misfortune@?%C:\work\game\combat_spell_single_target.cpp3120931090@@@@A
@@ -12520,6 +12529,8 @@ rva	tier	name
 0x6ae874	B	?k_berserk_registration@?%C:\work\game\combat_spell_single_target.cpp3120931090@@3V?$t_combat_spell_registration@Vt_spell_berserk@?%C:\work\game\combat_spell_single_target.cpp3120931090@@@@A
 0x6ae878	B	?k_anti_magic_register@?%C:\work\game\combat_spell_single_target.cpp3120931090@@3V?$t_combat_spell_registration@Vt_spell_anti_magic@?%C:\work\game\combat_spell_single_target.cpp3120931090@@@@A
 0x6ae87c	C	?k_aging_register@?%C:\work\game\combat_spell_single_target.cpp3120931090@@3V?$t_combat_spell_registration@Vt_spell_aging@?%C:\work\game\combat_spell_single_target.cpp3120931090@@@@A
+0x6afcb0	B	?g_creature_rings@@3Vt_bitmap_group_cache@@A
+0x6afcb8	B	?g_divide_cursor@@3Vt_bitmap_group_cache@@A
 0x6b0ba0	B	?registration@?%C:\work\game\creature_bank.cpp67679585@@3V?$t_object_registration@Vt_creature_bank@@@@A
 0x6b0bb0	C	?k_bank_map@?%C:\work\game\creature_bank_type.cpp2666613622@@3V?$t_enum_map@W4t_creature_bank_type@@@@A
 0x6b0bd8	C	?k_text_movement@@3Vt_external_string@@B
@@ -12534,6 +12545,7 @@ rva	tier	name
 0x6b8290	C	?k_text_guards_dont_move@@3Vt_external_string@@B
 0x6b8d30	C	?k_choose_lord_title@@3Vt_external_string@@B
 0x6b9188	B	?k_text_read_failed@@3Vt_external_string@@B
+0x6b9208	B	?k_garrison_bitmaps@@3Vt_bitmap_group_cache@@A
 0x6b92f8	C	?g_difficulty_icons@?%C:\work\game\dialog_high_score.cpp2998016424@@3Vt_bitmap_group_cache@@A
 0x6b9300	C	?g_layout_cache@?%C:\work\game\dialog_high_score.cpp2998016424@@3Vt_bitmap_group_cache@@A
 0x6b9330	C	?k_kingdom_trade_bitmaps@@3Vt_bitmap_group_cache@@A
@@ -12545,6 +12557,8 @@ rva	tier	name
 0x6ba3a8	C	?g_layout_cache@?%C:\work\game\dialog_view_world.cpp2665922054@@3Vt_bitmap_group_cache@@A
 0x6ba5ec	B	?g_pixel_mask_viewer@?%C:\work\game\draw_adventure_tile.cpp1655614343@@3Vt_local_pixel_mask_viewer@1@A
 0x6bad0c	B	?g_gateway_registration@?%C:\work\game\gateway.cpp2645719698@@3V?$t_object_registration@Vt_gateway@@@@A
+0x6bae38	C	?k_max_level_reached_title@@3Vt_external_string@@B
+0x6bd788	C	?k_text_cinematic_sound_track@@3Vt_external_string@@B
 0x6bd7d0	B	?g_sample_cursor@@3Vt_animation_cache@@A
 0x6bd7e0	C	?g_checkbox@@3Vt_button_cache@@A
 0x6bd7f0	C	?g_cancel_button@@3Vt_button_cache@@A
@@ -12574,11 +12588,15 @@ rva	tier	name
 0x6c03a8	C	?k_text_play_this_map@@3Vt_external_string@@B
 0x6c03c0	C	?k_text_next@@3Vt_external_string@@B
 0x6c03f0	B	?k_text_parent_folder@@3Vt_external_string@@B
+0x6c0480	B	?g_difficulty_icons@@3Vt_bitmap_group_cache@@A
+0x6c0488	C	?k_new_map_bitmaps@@3Vt_bitmap_group_cache@@B
 0x6c0658	C	?k_text_begin@@3Vt_external_string@@B
 0x6c08a0	C	?g_banners_38@@3Vt_bitmap_group_cache@@A
 0x6c08b4	B	?k_registration@?%C:\work\game\obelisk_marker.cpp120888487@@3V?$t_object_registration@Vt_adv_obelisk_marker@@@@A
 0x6c08c0	C	?k_obelisk_reward_keywords@@3QBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@B
 0x6c1120	C	?k_keyword_map@?%C:\work\game\obstacle_type.cpp835117826@@3V?$t_enum_map@W4t_obstacle_type@@@@A
+0x6c133c	B	?g_pandoras_box_registration@?%C:\work\game\placed_event_trigger.cpp652812831@@3V?$t_object_registration@Vt_adv_object_pandoras_box@@@@A
+0x6c1340	B	?g_placed_event_trigger_registration@?%C:\work\game\placed_event_trigger.cpp652812831@@3V?$t_object_registration@Vt_placed_event_trigger@@@@A
 0x6c1400	B	?k_player_income_text@@3Vt_external_string@@B
 0x6c1608	C	?k_puzzle_background_bitmaps@?%C:\work\game\puzzle_window.cpp1027829170@@3Vt_bitmap_group_cache@@A
 0x6c1638	C	?k_quest_log_bitmaps@?%C:\work\game\quest_log_window.cpp2175516679@@3Vt_bitmap_group_cache@@A
@@ -12599,10 +12617,12 @@ rva	tier	name
 0x6c31fc	C	?k_school_of_war_registration@?%C:\work\game\school_of_magic.cpp323171294@@3V?$t_object_registration@Vt_school_of_war@@@@A
 0x6c3200	C	?k_registration@?%C:\work\game\school_of_magic.cpp323171294@@3V?$t_object_registration@Vt_school_of_magic@@@@A
 0x6c3b38	B	?g_horizontal_scroll@@3Vt_scrollbar_cache@@A
+0x6c3b48	B	?g_vertical_scroll@@3Vt_scrollbar_cache@@A
 0x6c3ba8	C	?k_magic_university_bitmaps@@3Vt_bitmap_group_cache@@B
 0x6c3c70	B	?k_text_visited@@3Vt_external_string@@B
 0x6c3c88	B	?k_text_dead_heroes_ineligible@@3Vt_external_string@@B
 0x6c3d28	C	?k_skeleton_transformer_bitmaps@?%C:\work\game\skeleton_transformer_window.cpp3005030242@@3Vt_bitmap_group_cache@@A
+0x6c3d38	B	?k_skill_frames@@3Vt_bitmap_group_cache@@B
 0x6c4280	B	?g_skill_table@?%C:\work\game\skill_properties.cpp117522421@@3V?$t_pointer_cache@Vt_table@@@@A
 0x6ce9f8	B	?g_spell_table@?%C:\work\game\spell_properties.cpp3053226518@@3V?$t_pointer_cache@Vt_table@@@@A
 0x6ced30	C	?g_font_36@?%C:\work\game\standard_fonts.cpp1093310886@@3V?$t_pointer_cache@Vt_font@@@@A
@@ -12638,3 +12658,5 @@ rva	tier	name
 0x6d2080	B	?k_registration@?%C:\work\game\war_institute.cpp288832962@@3V?$t_object_registration@Vt_war_institute@@@@A
 0x6d2094	C	?k_random_registration@?%C:\work\game\weekly_generator.cpp1103210746@@3V?$t_object_registration@Vt_random_weekly_generator@@@@A
 0x6d2098	C	?k_registration@?%C:\work\game\weekly_generator.cpp1103210746@@3V?$t_register_with_type@Vt_weekly_generator@@@@A
+0x6d3690	B	?cin@std@@3V?$basic_istream@DU?$char_traits@D@std@@@1@A
+0x6d37d8	B	?wcin@std@@3V?$basic_istream@GU?$char_traits@G@std@@@1@A

@@ -6,7 +6,7 @@
 //! homm4-oracle census  [--kind KIND] FILE|FOLDER...    everything through the reader of its kind
 //! homm4-oracle show    ARCHIVE NAME                    a member as text
 //! homm4-oracle show    FILE                            a file outside the archives as text
-//! homm4-oracle pack    KIND PACK ARCHIVE|FOLDER...     every member of a kind, for the game's own readers
+//! homm4-oracle pack    KIND PACK FILE|FOLDER...        every member and file of a kind, for the game's own readers
 //! homm4-oracle fields  PACK FIELDS                     what the readers here find in a pack
 //! ```
 //!
@@ -34,7 +34,7 @@ const USAGE: &str = "usage: homm4-oracle list ARCHIVE...
        homm4-oracle census [--kind KIND] FILE|FOLDER...
        homm4-oracle show ARCHIVE NAME
        homm4-oracle show FILE
-       homm4-oracle pack KIND PACK ARCHIVE|FOLDER...
+       homm4-oracle pack KIND PACK FILE|FOLDER...
        homm4-oracle fields PACK FIELDS";
 
 fn main() -> ExitCode {
@@ -59,12 +59,12 @@ fn main() -> ExitCode {
             .ok_or_else(|| format!("{path}: not a file of the game that has a reader"))
             .and_then(|file| show(file.kind, &file.bytes()?))
             .map(|()| true),
-        ["pack", kind, pack, ref paths @ ..] if !paths.is_empty() => {
-            Input::open(paths).and_then(|input| pack::write(&input.archives, kind, Path::new(pack))).map(|count| {
+        ["pack", kind, pack, ref paths @ ..] if !paths.is_empty() => Input::open(paths)
+            .and_then(|input| pack::write(&input.archives, &input.files, kind, Path::new(pack)))
+            .map(|count| {
                 println!("{count}");
                 count != 0
-            })
-        }
+            }),
         ["fields", pack, fields] => pack::read(Path::new(pack), Path::new(fields)).map(|()| true),
         _ => Err(USAGE.to_owned()),
     };

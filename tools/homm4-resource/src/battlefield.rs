@@ -51,6 +51,10 @@ impl<'a> Battlefield<'a> {
 pub struct Passability<'a> {
     /// The first number; the game reads it and throws it away.
     pub unused: i32,
+    /// Height of a cell in pixels; it is twice as wide.
+    pub cell_height: i32,
+    /// Width and height in pixels of the picture that cuts the shape.
+    pub picture: [i32; 2],
     /// The shape of the battlefield.
     pub shape: Isometric,
     cells: &'a [u8],
@@ -67,7 +71,8 @@ impl<'a> Passability<'a> {
         for row in 0..side {
             reader.take(shape.row(row).len())?;
         }
-        Ok(Self { unused, shape, cells: &start.rest()[..reader.at() - start.at()] })
+        let picture = [width, height];
+        Ok(Self { unused, cell_height, picture, shape, cells: &start.rest()[..reader.at() - start.at()] })
     }
 
     /// The rows as they are stored, the last one first, each with its number and its cells.

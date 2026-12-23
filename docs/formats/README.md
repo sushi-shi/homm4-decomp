@@ -37,7 +37,7 @@ each field has the right value. For that:
 
 `parity.exe` is `tools/parity/parity.cpp` linked with the objects that `homm4 build` compares with heroes4.exe, and
 runs under Wine. It must come from the original compiler: that way the bytes that read the file are the game's. To add
-a kind, print its fields in `parity.cpp` and in `homm4-oracle/src/fields.rs`, each from its own reader's result.
+a kind, print its fields in `parity.cpp` and in `homm4-oracle/src/fields/`, each from its own reader's result.
 
 DATA is `Data` of GOG Complete 3.0 (installer 76223). Its archives:
 

@@ -202,7 +202,7 @@ namespace
 			t_combat_castle_item const& item = castle.m_items[i];
 
 			text("model", item.model_name);
-			numbers("position", 2, &item.position.column);
+			numbers("position", 2, &item.position.row);
 		}
 		return true;
 	}
@@ -249,7 +249,7 @@ namespace
 		number("walk length", definition.m_walk_length);
 		number("postwalk length", definition.m_postwalk_length);
 		for (int direction = 0; direction < k_direction_count; direction++)
-			numbers("missile origin", 3, &definition.m_missile_origins[direction].column);
+			numbers("missile origin", 3, &definition.m_missile_origins[direction].row);
 		for (int i = 0; i < k_combat_actor_action_count; i++)
 		{
 			text("action", get_combat_actor_action_name(t_combat_actor_action_id(i)));

@@ -490,3 +490,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "scrollbar_bitmaps"
 source = "src/game/scrollbar_bitmaps.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "isometric_map"
+source = "src/game/isometric_map.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

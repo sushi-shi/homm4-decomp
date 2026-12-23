@@ -545,3 +545,33 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "script_give_spell"
 source = "src/game/script_give_spell.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_player_number"
+source = "src/game/script_player_number.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_hero_numeric_expression"
+source = "src/game/script_hero_numeric_expression.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_material_quantity"
+source = "src/game/script_material_quantity.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_player_action"
+source = "src/game/script_player_action.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_simple_action"
+source = "src/game/script_simple_action.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_increase_cur_movement"
+source = "src/game/script_increase_cur_movement.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

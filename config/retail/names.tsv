@@ -76,6 +76,9 @@ rva	kind	unit	name
 0x42ce70	function	-	?k_factory@?$t_script_numeric_expression_base@$04Vt_script_hero_skill_mastery@@@@$E
 0x42ce90	function	-	?k_factory@?$t_script_numeric_expression_base@$03Vt_script_hero_experience_level@@@@$E
 0x42d2b0	function	-	?k_factory@?$t_script_action_base@$0BJ@Vt_script_increase_cur_movement@@@@$E
+0x42d460	function	script_increase_cur_movement	?execute@?$t_script_army_adjustment_action@E@@MBEXABUt_script_context_army@@AAV?$t_counted_ptr@Vt_script_action_execution_context@@@@@Z
+0x42d490	function	script_increase_cur_movement	?execute@?$t_script_army_adjustment_action@E@@MBEXABUt_script_context_town@@AAV?$t_counted_ptr@Vt_script_action_execution_context@@@@@Z
+0x42d4c0	function	script_increase_cur_movement	?execute@?$t_script_army_adjustment_action@E@@MBEXABUt_script_context_hero@@AAV?$t_counted_ptr@Vt_script_action_execution_context@@@@@Z
 0x42e9c0	function	-	?k_factory@?$t_script_action_base@$0BN@Vt_script_increase_experience_level@@@@$E
 0x42e9e0	function	-	?k_factory@?$t_script_action_base@$0BM@Vt_script_increase_experience@@@@$E
 0x42ef00	function	-	?k_factory@?$t_script_boolean_expression_base@$0O@Vt_script_expression_or@@@@$E
@@ -136,6 +139,7 @@ rva	kind	unit	name
 0x591bfc	data	-	??_7t_script_action_execution_context@@6B@
 0x591cdc	data	-	??_7t_branch_execution_context@?%C:\Work\game\script_branch_action.cpp200219281@@6B@
 0x592374	data	-	??_7t_give_spell_execution_context@?%C:\Work\game\script_give_spell.cpp201331302@@6B@
+0x5924c4	data	-	??_7t_increase_movement_execution_context@?%C:\Work\game\script_increase_cur_movement.cpp146017142@@6B@
 0x598480	data	deflate	_configuration_table
 0x5984f8	data	crc32	_crc_table
 0x5988fc	data	trees	_extra_lbits
@@ -164,6 +168,7 @@ rva	kind	unit	name
 0x67b000	data	-	??_R0?AVt_adjust_attribute_execution_context@?%C:\Work\game\script_adjust_luck_or_morale.cpp207934936@@@8
 0x67c240	data	-	??_R0?AVt_branch_execution_context@?%C:\Work\game\script_branch_action.cpp200219281@@@8
 0x67d3d8	data	-	??_R0?AVt_give_spell_execution_context@?%C:\Work\game\script_give_spell.cpp201331302@@@8
+0x67d8b0	data	-	??_R0?AVt_increase_movement_execution_context@?%C:\Work\game\script_increase_cur_movement.cpp146017142@@@8
 0x687b08	data	deflate	_?my_version@?1??deflateInit2_@@9@9
 0x687b7c	data	-	_z_errmsg
 0x687c18	data	trees	_static_l_desc

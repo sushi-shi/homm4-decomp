@@ -40,13 +40,19 @@ public:
 	{
 		return m_known_spells;
 	}
+	int get_level() const
+	{
+		return m_level;
+	}
 	void set_spell_points(int spell_points)
 	{
 		m_spell_points = spell_points;
 	}
 
 private:
-	char                       m_unknown_74[0x70c];
+	char                       m_unknown_74[0x62c];
+	int                        m_level;
+	char                       m_unknown_6a4[0xdc];
 	std::bitset<k_spell_count> m_known_spells;
 	int                        m_spell_points;
 	char                       m_unknown_79c[0x50];

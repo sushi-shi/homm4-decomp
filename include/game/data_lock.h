@@ -19,4 +19,22 @@ private:
 	t_owned_ptr<t_data> m_data;
 };
 
+// Holds a lock as long as it lives.
+class t_data_locker
+{
+public:
+	t_data_locker(t_data_lock& lock)
+		: m_lock(lock)
+	{
+		m_lock.lock();
+	}
+	~t_data_locker()
+	{
+		m_lock.unlock();
+	}
+
+private:
+	t_data_lock& m_lock;
+};
+
 #endif

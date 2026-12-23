@@ -24,6 +24,8 @@
 // The fields of the readers' results are printed without help from the classes.
 #define private public
 #define protected public
+#include "memory_buffer.h"
+#include "resource_file_dir.h"
 #include "streambuf_operators.h"
 #include "string_table.h"
 #include "table.h"
@@ -67,6 +69,41 @@ namespace
 		}
 	}
 
+	// A whole archive; its rest is what stands behind the directory. The reader asks for the position without saying
+	// that it means the one for reading, which std::stringbuf refuses and the game's own streams do not.
+	bool read_archive(std::streambuf& stream)
+	{
+		t_resource_file_dir directory;
+		t_memory_buffer     file;
+		char                bytes[0x4000];
+		int                 size;
+
+		while ((size = stream.sgetn(bytes, sizeof(bytes))) != 0)
+			file.sputn(bytes, size);
+		file.merge_buffers_for_read();
+		if (!directory.read(file))
+			return false;
+		stream.pubseekpos(directory.m_offset + directory.m_length, std::ios_base::in);
+		number("version", directory.m_version);
+		number("offset", directory.m_offset);
+		number("length", directory.m_length);
+		number("entries", directory.m_entries.size());
+		for (int i = 0; i < directory.m_entries.size(); i++)
+		{
+			t_resource_dir_entry const& entry = directory.m_entries[i];
+
+			number("offset", entry.m_offset);
+			number("length", entry.m_length);
+			number("uncompressed_size", entry.m_uncompressed_size);
+			number("date", entry.m_date);
+			text("name", entry.m_name);
+			text("directory", entry.m_directory);
+			text("alias", entry.m_alias);
+			number("compression", entry.m_compression);
+		}
+		return true;
+	}
+
 	bool read_table(std::streambuf& stream)
 	{
 		t_table table;
@@ -97,6 +134,7 @@ namespace
 	};
 
 	t_reader const k_readers[] = {
+		{ "archive", read_archive },
 		{ "strings", read_strings },
 		{ "table", read_table },
 	};

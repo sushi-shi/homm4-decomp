@@ -42,6 +42,10 @@ rva	kind	unit	name
 0x5cf238	data	-	__TI2?AVt_streambuf_read_failure@@
 0x5cf2b0	data	-	__TI2?AVt_streambuf_write_failure@@
 0x5d0218	data	-	__TI3?AVout_of_range@std@@
+0x6016e0	data	-	__TI3?AV?$t_constructor_failure@Vt_deflate_filter@@Vruntime_error@std@@@@
+0x601870	data	-	__TI3?AVt_data_error@t_inflate_filter@@
+0x601880	data	-	__TI1_N
+0x663bf8	data	-	??_R0_N@8
 0x687b08	data	deflate	_?my_version@?1??deflateInit2_@@9@9
 0x687b7c	data	-	_z_errmsg
 0x687c18	data	trees	_static_l_desc
@@ -54,5 +58,7 @@ rva	kind	unit	name
 0x688f00	data	-	_inflate_mask
 0x68d738	data	-	??_C@_00A@?$AA@
 0x6a67a4	data	clip_list	_?$S14@?1??get_global_free_rect_list@@YA?AV?$t_counted_ptr@Vt_rect_list_cache@@@@XZ@4EA
+0x6d3540	data	-	?_Global@_Locimp@locale@std@@0PAV123@A
 0x6d4000	data	cache_base	??_B?1??get_free_list@?%C:\Work\game\cache_base.cpp2323912537@@YAAAVt_cache_base_list@@XZ@51
+0x6d417a	data	-	??_B?1???id@?$codecvt@DDH@std@@$D@@9@51
 0x6d4300	data	-	??_B?1???id@?$ctype@G@std@@$D@@9@51

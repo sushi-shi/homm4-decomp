@@ -1,3 +1,5 @@
+#include "precompiled.h"
+
 #include "game_time.h"
 
 #include <windows.h>

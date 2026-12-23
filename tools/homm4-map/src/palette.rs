@@ -145,8 +145,8 @@ pub struct Brush<'a> {
     pub name: &'a [u8],
     /// The text beside it.
     pub description: &'a [u8],
-    /// The layers, from the edge of the painted area inwards. The last one takes all that is left in the middle: the
-    /// brush "Placed Event Outline" has an empty one there.
+    /// The layers, from the edge of the painted area inwards. The last one seems to take all that is left in the
+    /// middle, since the brush "Placed Event Outline" ends with an empty one; the code that paints was not followed so far.
     ///
     /// ```text
     /// . . . . . . .

@@ -12,6 +12,8 @@ Lasting rules only: no assignments, queues, dates or percentages in this file.
   proposals: check them against the code before you use them.
 - The debug build is older than Complete. A function missing from it can be new; a function in it can
   be changed or gone.
+- `homm4 sema shape` compiles our source like the debug build and compares sizes and calls: it checks statements that
+  the release code cannot show, and inlined functions. It is evidence, not a score.
 - The debug map keeps some header names and the text of about 120 asserts, which name members and locals. Use
   them. All other names of headers, parameters, members and locals are ours.
 - The verdict is VC6 under Wine with the flags of `config/units.toml`. What proves each flag stands in

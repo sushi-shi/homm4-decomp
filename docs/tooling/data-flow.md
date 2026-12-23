@@ -37,6 +37,15 @@ and it is the only writer of its output.
  docs/scores.md      <-------------------+
 ```
 
+Beside it, and only when `homm4 sema shape` asks for it:
+
+```
+ src/  include/  vendor/
+ units.toml ---------------------- cc --debug --> debug/UNIT.obj
+                                                      |
+ symbols/shapes.tsv  symbols/units.tsv ----------> sema shape ----> text
+```
+
 `homm4 COMMAND --help` describes each step; the command has the name in the picture.
 
 ## What follows from it
@@ -58,6 +67,8 @@ and it is the only writer of its output.
 
   A reference that is not settled keeps two different names and costs score.
 - **Nothing reads the ledger** except `status`.
+- **`sema shape` ends in text.** It compares our source with the debug build of October 2002, and nothing reads its result
+  or the objects in `debug/`. `homm4 build` does not make them.
 - An output is written only when its bytes change, and ninja then stops there (`restat`).
 
 ## Two graphs

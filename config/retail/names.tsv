@@ -132,6 +132,7 @@ rva	kind	unit	name
 0x4d58f0	function	-	@compress2@20
 0x570368	data	-	?npos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@2IB
 0x57036c	data	-	?_C@?1??_Nullstr@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAPBDXZ@4DB
+0x57d640	data	-	?prefix@?$t_resource_traits@Vt_bitmap_group_24@@@@2QBDB
 0x59130c	data	-	??_7t_adjust_spell_points_execution_context@?%C:\Work\game\script_adjust_cur_spell_points.cpp14077997@@6B@
 0x591684	data	-	??_7t_adjust_attribute_execution_context@?%C:\Work\game\script_adjust_luck_or_morale.cpp207934936@@6B@
 0x591bfc	data	-	??_7t_script_action_execution_context@@6B@
@@ -187,7 +188,6 @@ rva	kind	unit	name
 0x6a6a40	data	combat_actor_model_definition	_k_battlefield_size
 0x6a6a48	data	combat_actor_model_definition	_k_tile_size
 0x6bdcf8	data	-	??_B?1???g_default_body_ref@?$t_copy_on_write_ptr@V?$vector@Ut_isometric_map_row_data@@$E@@9@51
-0x6d3fc8	data	-	??_B?1???g_default_body_ref@?$t_copy_on_write_ptr@V?$vector@Ut_isometric_map_row_data@@$D@@9@51
 0x6c16f8	data	-	?random@@3Vt_random_number_generator@@A
 0x6c35ec	data	-	?_Nilrefs@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_action_type@@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_action_type@@Ut_string_insensitive_less@@V?$allocator@W4t_script_action_type@@@2@@2@Ut_string_insensitive_less@@V?$allocator@W4t_script_action_type@@@2@@std@@1IA
 0x6c35f0	data	-	?_Nil@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_action_type@@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_action_type@@Ut_string_insensitive_less@@V?$allocator@W4t_script_action_type@@@2@@2@Ut_string_insensitive_less@@V?$allocator@W4t_script_action_type@@@2@@std@@1PAU_Node@12@A
@@ -400,6 +400,7 @@ rva	kind	unit	name
 0x6d3d98	data	-	?k_factory@?$t_script_boolean_expression_base@$0BG@Vt_script_expression_true@@@@0V?$t_script_boolean_expression_factory@$0BG@@@B
 0x6d3d9c	data	-	??_B?1???k_factory@?$t_script_boolean_expression_base@$04Vt_script_expression_false@@@@$D@@9@51
 0x6d3da0	data	-	?k_factory@?$t_script_boolean_expression_base@$04Vt_script_expression_false@@@@0V?$t_script_boolean_expression_factory@$04@@B
+0x6d3fc8	data	-	??_B?1???g_default_body_ref@?$t_copy_on_write_ptr@V?$vector@Ut_isometric_map_row_data@@$D@@9@51
 0x6d3fcc	data	-	?g_default_body_ref@?$t_copy_on_write_ptr@V?$vector@Ut_isometric_map_row_data@@V?$allocator@Ut_isometric_map_row_data@@@std@@@std@@@@0U?$t_default_body_ref@V?$vector@Ut_isometric_map_row_data@@V?$allocator@Ut_isometric_map_row_data@@@std@@@std@@@copy_on_write_ptr_details@@A
 0x6d3fe9	data	convert_16_bit	??_B?1??get_pixel_mask_viewer_ptrs@?%C:\Work\game\convert_16_bit.cpp2494427433@@YAAAV?$t_vector_set@PAVt_pixel_mask_viewer@@U?$less@PAVt_pixel_mask_viewer@@@std@@V?$allocator@PAVt_pixel_mask_viewer@@@3@@@XZ@51
 0x6d4000	data	cache_base	??_B?1??get_free_list@?%C:\Work\game\cache_base.cpp2323912537@@YAAAVt_cache_base_list@@XZ@51

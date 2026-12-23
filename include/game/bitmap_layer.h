@@ -47,7 +47,9 @@ protected:
 	std::string   m_name;
 	int           m_alpha_depth; // the bits of transparency for a pixel
 	t_screen_rect m_rect;
-	// More members follow.
+
+private:
+	int m_unknown_28[12]; // four t_shared_array, with the pixels and the lines
 };
 
 #endif

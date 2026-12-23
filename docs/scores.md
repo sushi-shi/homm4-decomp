@@ -1,16 +1,17 @@
 <!-- Written by `homm4 status update`; do not edit. -->
 # Scores
 
-**Heroes of Might and Magic IV Complete 3.0: 1.57% matched (MAX)**
+**Heroes of Might and Magic IV Complete 3.0: 1.75% matched (MAX)**
 
-- Functions exact: 423 / 23,570
-- Weighted by size over 4,898,595 bytes of code. CUR 423 exact (1.57%), HIST 423 exact (1.57%).
-- Units with source: 48 / 657
+- Functions exact: 484 / 23,570
+- Weighted by size over 4,898,595 bytes of code. CUR 484 exact (1.75%), HIST 484 exact (1.75%).
+- Units with source: 52 / 657
 
 | Unit | Functions exact MAX | Fuzzy MAX | Fuzzy CUR |
 |:---|---:|---:|---:|
 | `abbreviate_number` | 16 / 16 | 100.00% | 100.00% |
 | `abstract_grail_data_source` | 2 / 2 | 100.00% | 100.00% |
+| `abstract_script_action` | 26 / 26 | 100.00% | 100.00% |
 | `cache_base` | 11 / 11 | 100.00% | 100.00% |
 | `cached_grail_data_source` | 2 / 2 | 100.00% | 100.00% |
 | `clip_list` | 36 / 36 | 100.00% | 100.00% |
@@ -21,17 +22,20 @@
 | `drag_object` | 3 / 3 | 100.00% | 100.00% |
 | `footprint` | 4 / 4 | 100.00% | 100.00% |
 | `game_time` | 2 / 2 | 100.00% | 100.00% |
-| `game_window` | 94 / 95 | 100.00% | 100.00% |
+| `game_window` | 95 / 95 | 100.00% | 100.00% |
+| `global_event` | 13 / 13 | 100.00% | 100.00% |
 | `idle_processor` | 18 / 18 | 100.00% | 100.00% |
 | `mouse_window` | 5 / 5 | 100.00% | 100.00% |
 | `null_grail_data_source` | 5 / 5 | 100.00% | 100.00% |
 | `os_file` | 12 / 12 | 100.00% | 100.00% |
 | `override_input_handler` | 29 / 29 | 100.00% | 100.00% |
-| `popup_window` | 17 / 19 | 99.97% | 99.97% |
+| `ownable_event` | 13 / 13 | 100.00% | 100.00% |
+| `popup_window` | 19 / 19 | 100.00% | 100.00% |
 | `unit_3e7820` | 1 / 1 | 100.00% | 100.00% |
+| `script_event` | 6 / 7 | 90.53% | 90.53% |
 | `signal` | 5 / 5 | 100.00% | 100.00% |
 | `sound_configurations` | 4 / 4 | 100.00% | 100.00% |
-| `standard_c_file` | 10 / 11 | 36.77% | 36.77% |
+| `standard_c_file` | 10 / 10 | 100.00% | 100.00% |
 | `streambuf_operators` | 3 / 3 | 100.00% | 100.00% |
 | `string_insensitive_compare` | 3 / 3 | 100.00% | 100.00% |
 | `string_table` | 7 / 7 | 100.00% | 100.00% |

@@ -9,10 +9,8 @@
 //! `tools/parity/parity.cpp` reads the same file.
 
 use std::fs::File;
-use std::io::{BufWriter, Write};
+use std::io::{BufRead, BufReader, BufWriter, Read, Write};
 use std::path::Path;
-
-use homm4_read::{Ends, Reader};
 
 use crate::archive::{extent, latin1, Archive, Failure};
 use crate::census::kind;
@@ -51,23 +49,28 @@ pub fn write(archives: &[Archive], files: &[loose::File], wanted: &str, path: &P
     Ok(count)
 }
 
-/// Writes the fields of every member of a pack, as the Rust readers find them.
+/// Writes the fields of every member of a pack, as the Rust readers find them. Holds one member at a time.
 pub fn read(pack: &Path, path: &Path) -> Result<(), Failure> {
-    let fail = |error: &dyn std::fmt::Display| format!("{}: {error}", pack.display());
-    let bytes = std::fs::read(pack).map_err(|e| fail(&e))?;
-    let mut reader = Reader::new(&bytes);
-    let mut text = String::new();
-    while !reader.rest().is_empty() {
-        let (kind, name, bytes) = member(&mut reader).map_err(|e| fail(&e))?;
-        text += &format!("@ {} {}\n", latin1(kind), latin1(name));
-        text.push_str(&fields(&latin1(kind), bytes)?);
+    let fail = |error: std::io::Error| format!("{}: {error}", pack.display());
+    let fail_to_write = |error: std::io::Error| format!("{}: {error}", path.display());
+    let mut pack = BufReader::new(File::open(pack).map_err(fail)?);
+    let mut file = BufWriter::new(File::create(path).map_err(fail_to_write)?);
+    while !pack.fill_buf().map_err(fail)?.is_empty() {
+        let (kind, name, bytes) = member(&mut pack).map_err(fail)?;
+        let fields = fields(&latin1(&kind), &bytes)?;
+        write!(file, "@ {} {}\n{fields}", latin1(&kind), latin1(&name)).map_err(fail_to_write)?;
     }
-    std::fs::write(path, text).map_err(|e| format!("{}: {e}", path.display()))
+    file.flush().map_err(fail_to_write)
 }
 
-fn member<'a>(reader: &mut Reader<'a>) -> Result<(&'a [u8], &'a [u8], &'a [u8]), Ends> {
-    let kind = reader.string16()?;
-    let name = reader.string16()?;
-    let size = reader.u32()?;
-    Ok((kind, name, reader.take(size as usize)?))
+fn member(pack: &mut impl Read) -> std::io::Result<(Vec<u8>, Vec<u8>, Vec<u8>)> {
+    let mut take = |size: usize| {
+        let mut bytes = vec![0; size];
+        pack.read_exact(&mut bytes).map(|()| bytes)
+    };
+    let mut string = |size: usize| {
+        let size = take(size)?.iter().rev().fold(0, |size, byte| size << 8 | usize::from(*byte));
+        take(size)
+    };
+    Ok((string(2)?, string(2)?, string(4)?))
 }

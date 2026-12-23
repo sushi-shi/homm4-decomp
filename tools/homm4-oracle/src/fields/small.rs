@@ -83,7 +83,7 @@ impl Fields {
             self.number("row", row);
             self.numbers("cells", cells.iter().map(|cell| cell.cast_signed()));
         }
-        self.bytes("layers", layers);
+        self.block("layers", layers);
         Ok(())
     }
 
@@ -141,7 +141,7 @@ impl Fields {
         self.number("samples per second", sound.samples_per_second);
         self.number("size", sound.size);
         self.number("unknown", sound.unknown);
-        self.bytes("data", sound.data);
+        self.block("data", sound.data);
         Ok(())
     }
 }

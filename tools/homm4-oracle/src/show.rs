@@ -1,5 +1,7 @@
 //! Prints what a reader found, as text.
 
+mod image;
+
 use std::fmt::Write;
 
 use homm4_read::Reader;
@@ -69,7 +71,7 @@ pub fn show(kind: &str, bytes: &[u8]) -> Option<Result<String, Failure>> {
         "h4c" => return Some(campaign::show(reader)),
         "palette" => return Some(palette::palette(reader)),
         "brushes" => return Some(palette::brushes(reader)),
-        _ => return None,
+        _ => return image::image(out, kind, reader).map(|result| result.map(|()| text)),
     };
     Some(result.map(|()| text).map_err(|error| error.to_string()))
 }

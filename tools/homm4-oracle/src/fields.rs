@@ -1,7 +1,9 @@
 //! What a reader found, one field in a line: the text that is compared with the one of the game's own reader.
 //!
-//! `tools/parity/parity.cpp` describes it and writes the same.
+//! `tools/parity/parity.cpp` describes it and writes the same. [`image`] and [`map`] say how images and maps are
+//! written.
 
+mod image;
 mod map;
 mod small;
 
@@ -21,18 +23,18 @@ pub fn fields(kind: &str, bytes: &[u8]) -> Result<String, Failure> {
     let read = match kind {
         "adv_actor" => fields.adv_actor(&mut reader).is_ok(),
         "battlefield_preset_map" => fields.battlefield(&mut reader).is_ok(),
-        "brushes" => fields.brushes(&mut reader).is_ok(),
+        "brushes" => fields.editor_brushes(&mut reader).is_ok(),
         "castle" => fields.castle(&mut reader).is_ok(),
         "combat_actor" => fields.combat_actor(&mut reader).is_ok(),
         "combat_header_table_cache" => fields.obstacles(&mut reader).is_ok(),
         "game_maps" => fields.member(&mut reader).is_ok(),
         "h4c" => fields.campaign(&mut reader).is_ok(),
         "high_scores" => fields.high_scores(&mut reader).is_ok(),
-        "palette" => fields.palette(&mut reader).is_ok(),
+        "palette" => fields.editor_palette(&mut reader).is_ok(),
         "sound" => fields.sound(&mut reader).is_ok(),
         "strings" => fields.strings(&mut reader).is_ok(),
         "table" => fields.table(&mut reader).is_ok(),
-        _ => return Err(format!("no fields for the kind {kind}")),
+        _ => image::image(&mut fields, kind, &mut reader).ok_or_else(|| format!("no fields for the kind {kind}"))?,
     };
     if !read {
         return Ok("refused\n".to_owned());
@@ -71,10 +73,10 @@ impl Fields {
         self.0.push_str("\"\n");
     }
 
-    /// Bytes that another reader takes apart: how many, and their FNV-1a hash of 64 bits.
-    fn bytes(&mut self, label: &str, bytes: &[u8]) {
-        let hash = |hash: u64, &byte: &u8| (hash ^ u64::from(byte)).wrapping_mul(0x0100_0000_01b3);
-        let hash = bytes.iter().fold(0xcbf2_9ce4_8422_2325, hash);
-        self.numbers(label, [bytes.len().to_string(), format!("{hash:016x}")]);
+    /// Bytes that are not taken apart: how many, and their CRC.
+    fn block(&mut self, label: &str, bytes: &[u8]) {
+        let mut crc = flate2::Crc::new();
+        crc.update(bytes);
+        self.number(label, format_args!("#{} {:08x}", bytes.len(), crc.sum()));
     }
 }

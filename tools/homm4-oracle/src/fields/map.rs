@@ -824,7 +824,7 @@ impl Fields {
     }
 
     /// The objects the editor offers.
-    pub fn palette(&mut self, reader: &mut Reader<'_>) -> Result<(), Failure> {
+    pub fn editor_palette(&mut self, reader: &mut Reader<'_>) -> Result<(), Failure> {
         let Palette { level, pages } = text(Palette::read(reader))?;
         self.number("level", level);
         self.number("pages", pages.len());
@@ -844,7 +844,7 @@ impl Fields {
     }
 
     /// The brushes of the editor.
-    pub fn brushes(&mut self, reader: &mut Reader<'_>) -> Result<(), Failure> {
+    pub fn editor_brushes(&mut self, reader: &mut Reader<'_>) -> Result<(), Failure> {
         let Brushes { brushes } = text(Brushes::read(reader))?;
         self.number("brushes", brushes.len());
         for Brush { name, description, layers } in brushes.iter() {

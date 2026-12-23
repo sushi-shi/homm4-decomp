@@ -25,6 +25,7 @@ translating the other: a mistake would then be in both and never show.
     target/release/homm4-oracle census --kind font DATA      one kind
     target/release/homm4-oracle census MAPS                  the files outside the archives that have a reader
     target/release/homm4-oracle show DATA/text.h4r table.skills.h4d      one member as text
+    target/release/homm4-oracle dump DATA/heroes4.h4r terrain.grass.1.1.h4d grass.png        an image, drawn
 
 A reader passes when it accepts every member and stops at its last byte. That shows the layout is right, not that
 each field has the right value. For that:
@@ -58,24 +59,24 @@ those of `heroes4.exe`. Members that are only another name for a member are not 
 | kind | members | read by | Rust | compared |
 | --- | ---: | --- | --- | --- |
 | archive index | 9 | `t_resource_file_dir::read` 0x00801450 | `homm4-h4r` | |
-| `actor_sequence` | 14,450 | `t_actor_sequence_24::read` 0x0041bf80 | | |
-| `adv_object` | 2,511 | `t_adv_object_model_24::read` 0x0044d860 | | |
+| `actor_sequence` | 14,450 | `t_actor_sequence_24::read` 0x0041bf80 | `homm4-image` | |
+| `adv_object` | 2,511 | `t_adv_object_model_24::read` 0x0044d860 | `homm4-image` | |
 | `sound` | 1,061 | `t_sound_header::read` 0x0085b6c0 | `homm4-resource` | |
-| `combat_object` | 1,037 | `t_combat_object_model_24::read` 0x00606eb0 | | |
-| `layers` | 855 | `t_bitmap_group_24::read` 0x0058e2e0 | | |
-| `animation` | 250 | `t_animation_24::read` 0x0051f4e0 | | |
+| `combat_object` | 1,037 | `t_combat_object_model_24::read` 0x00606eb0 | `homm4-image` | |
+| `layers` | 855 | `t_bitmap_group_24::read` 0x0058e2e0 | `homm4-image` | |
+| `animation` | 250 | `t_animation_24::read` 0x0051f4e0 | `homm4-image` | |
 | `combat_actor` | 167 | `read(streambuf &, t_combat_actor_model_definition &)` 0x005defd0 | `homm4-resource` | |
 | `adv_actor` | 146 | `read(streambuf &, t_adv_actor_model_definition &)` 0x0042cfc0 | `homm4-resource` | |
-| `terrain` | 61 | not looked up yet | | |
+| `terrain` | 61 | `t_metatile_texture_24::read` 0x00797260 | `homm4-image` | |
 | `game_maps` | 25 | `t_multi_scenario_campaign_file_header::read` 0x005a9c30, `t_adventure_map::read_from_map` 0x004d12d0 | `homm4-map` | |
 | `battlefield_preset_map` | 23 | `t_battlefield_preset_map::read` 0x00584930 | `homm4-resource` | |
 | `bink` | 22 | `binkw32.dll` | outside the game | |
-| `font` | 21 | `t_font::read` 0x0071bee0 | | |
+| `font` | 21 | `t_font::read` 0x0071bee0 | `homm4-image` | |
 | `castle` | 19 | `t_combat_castle::read` 0x005e8b30 | `homm4-resource` | |
 | `table` | 17 | `t_table::read` 0x0087d820 | `homm4-resource` | yes |
-| `bitmap_raw` | 9 | `t_bitmap_raw_24::read` 0x00599710 | | |
+| `bitmap_raw` | 9 | `t_bitmap_raw_24::read` 0x00599710 | `homm4-image` | |
 | `strings` | 7 | `t_string_table::read` 0x008796e0 | `homm4-resource` | yes |
-| `transition` | 1 | `t_transition_mask::read` 0x008c4e70, `read(streambuf &, t_transition_set_array &)` 0x008c4f20 | | |
+| `transition` | 1 | `t_transition_mask::read` 0x008c4e70, `read(streambuf &, t_transition_set_array &)` 0x008c4f20 | `homm4-image` | |
 | `combat_header_table_cache` | 1 | `t_combat_header_table::read` 0x005ff650 | `homm4-resource` | |
 
 Outside the archives:
@@ -89,3 +90,27 @@ Outside the archives:
 | saved games | not looked up yet | |
 
 heroes4.exe does not name the files of the editor.
+
+## Images
+
+Every image but `bitmap_raw`, `font`, `terrain` and `transition` is made of layers, `t_bitmap_layer_24::read` 0x00595880.
+Layouts and the meaning of the fields stand with the types in `tools/homm4-image`. Versions in the files:
+
+| kind | versions |
+| --- | --- |
+| `actor_sequence` | 2; image sequence 2 and 3 |
+| `adv_object` | 6, and 19 members of 3, 4 and 5; image sequence 1, 2 and 3 |
+| `combat_object` | 2, and 6 members of 0; image sequence 2 and 3 |
+| `animation` | 1 and 2 |
+| `font` | 1 |
+
+- 32 pixels of a layer with alpha have a summary (clear, solid, keyed, mixed) that decides how the game draws them.
+  The census computes it again from the alpha: all files agree.
+- The game sorts the layers of an image by name. The frames of an `animation` count in that order; `actor_sequence`,
+  `adv_object` and `combat_object` find their frames by name. 57 members of `adv_object` are not sorted in the file.
+- 15 members of `layers` have a name twice, 14 of them with two different pictures, such as `cowl_of_resistance` in
+  `layers.icons.artifacts.armor`. All have more than 16 layers, where the `std::sort` of Visual C++ 6 does not keep the
+  order of the file. `homm4_image::sort` gives the order of the game.
+- `homm4-oracle fields` prints layers in that order. `tools/homm4-oracle/src/fields/image.rs` says what the lines mean;
+  labels that start with `file.` are values that the game does not keep.
+- Numbers and names of types in `adv_object` and `combat_object` do not always agree. The name wins.

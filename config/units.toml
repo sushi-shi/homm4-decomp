@@ -132,3 +132,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "unit_3e7820"
 source = "src/game/precompiled.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "signal"
+source = "src/game/signal.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

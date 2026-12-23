@@ -45,6 +45,7 @@ rva	name	reason
 0xe8550	?size@?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QBEIXZ	equal bodies and references; the copy that was kept stands in adventure_map
 0xea020	?_Buynode@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@IAEPAU_Node@12@PAU312@0@Z	equal bodies and references; the copy that was kept stands in adventure_map
 0xf2da0	?swap@?$vector@IV?$allocator@I@std@@@std@@QAEXAAV12@@Z	equal bodies and references; the copy that was kept stands in adventure_map
+0xf5850	??1t_data_error@t_inflate_filter@@UAE@XZ	equal bodies and references; the copy that was kept stands in adventure_map_window
 0x10dbf0	??H@YA?AUt_screen_point@@ABU0@0@Z	equal bodies and references; the copy that was kept stands in ai_combat_data_cache
 0x110210	??Econst_iterator@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@QAE?AV012@H@Z	equal bodies and references; the copy that was kept stands in ai_combat_data_cache
 0x110210	??Eiterator@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@QAE?AV012@H@Z	equal bodies and references; the copy that was kept stands in ai_combat_data_cache
@@ -71,6 +72,7 @@ rva	name	reason
 0x247be0	?erase@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@QAE?AViterator@12@V312@@Z	equal bodies and references; the copy that was kept stands in creature_array_window
 0x31e260	??0t_window_list@@QAE@XZ	equal bodies and references; the copy that was kept stands in game_window
 0x321de0	?insert@?$list@V?$t_counted_ptr@Vt_window@@@@V?$allocator@V?$t_counted_ptr@Vt_window@@@@@std@@@std@@QAEXViterator@12@Vconst_iterator@12@1@Z	equal bodies and references; the copy that was kept stands in game_window
+0x3b7a20	?build_msg@?$t_constructor_failure@Vt_deflate_filter@@Vruntime_error@std@@@@CA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ	equal bodies and references; the copy that was kept stands in new_map_dialog
 0x3ed010	?_Construct@std@@YAXPAPAVt_cache_base@@ABQAV2@@Z	equal bodies and references; the copy that was kept stands in quest_log_window
 0x3f31a0	??0?$t_counted_ptr@V?$t_handler_base_2@PADPA_N@@@@QAE@ABV0@@Z	equal bodies and references; the copy that was kept stands in quicksand
 0x3f31a0	??0?$t_counted_ptr@V?$t_handler_base_2@PAUt_mouse_event@@PA_N@@@@QAE@ABV0@@Z	equal bodies and references; the copy that was kept stands in quicksand
@@ -80,6 +82,7 @@ rva	name	reason
 0x425b10	??1t_counted_object@@UAE@XZ	equal bodies and references; the copy that was kept stands in script_creature_action
 0x42e940	?capacity@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIXZ	equal bodies and references; the copy that was kept stands in script_increase_experience
 0x4380e0	??1t_idle_processor_no_delay@@UAE@XZ	the linker took the copy of an earlier unit, army_mover, which only jumps to ~t_idle_processor; an equal one was kept in scroll_menu
+0x441a00	??1?$t_owned_array@D@@QAE@XZ	equal bodies and references; the copy that was kept stands in shared_file
 0x441a00	??1?$t_owned_ptr@D@@QAE@XZ	equal bodies and references; the copy that was kept stands in shared_file
 0x4467f0	??1t_window_list@@QAE@XZ	equal bodies and references; the copy that was kept stands in simulated_combat
 0x45a8e0	?clear@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@QAEXXZ	equal bodies and references; the copy that was kept stands in sorted_clip_list

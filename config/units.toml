@@ -305,3 +305,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "shared_file"
 source = "src/game/shared_file.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "compressed_filter"
+source = "src/game/compressed_filter.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

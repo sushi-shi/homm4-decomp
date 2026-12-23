@@ -1,3 +1,5 @@
+#include "precompiled.h"
+
 #include "sound_configurations.h"
 
 #include "configuration.h"

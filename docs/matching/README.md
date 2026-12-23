@@ -111,7 +111,8 @@ Commit the source. The coordinator banks the scores with `homm4 status update`.
 | `/Gr`, `/Gz` | no: the decorated names say `__cdecl` |
 | `/GF` | no: string literals stand in `.data`; `/GF` puts them in `.rdata` |
 | `/DNDEBUG` | needed. The game's source has asserts: the debug map lists the text of about 120, such as `m_cache != 0` in `C:\work\game\cached_ptr.h`. The executable holds none of these texts |
-| `/YX`, `/Yu` | no. The initializer of a constant that a header defines (`static const t_point k_origin(3, 4);`) stands in front of all functions of its unit in 325 of 331 units, for example at `0x0042d410` in `adv_altar`. With `/YX`, whether the header file is new or read again, this compiler writes it behind the last function, together with the deleting destructors of the header's classes |
+| `/YX` | no. The initializer of a constant that a header defines (`static const t_point k_origin(3, 4);`) stands in front of all functions of its unit in all 363 units that have one, for example at `0x0042d410` in `adv_altar`. With `/YX`, whether the header file is new or read again, this compiler writes it behind the last function, together with the deleting destructors of the header's classes |
+| `/Yu` | probably used, and of no effect: the objects are the same as with a plain include. See `include/game/precompiled.h` |
 
 zlib 1.1.3 was compiled by build 8447 (SP3) as C with `/O2 /MT /Gr`. All of its functions that the game contains
 match, which also checks the tools: they compare known source with the original.

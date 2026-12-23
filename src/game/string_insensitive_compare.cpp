@@ -1,3 +1,5 @@
+#include "precompiled.h"
+
 #include "string_insensitive_compare.h"
 
 #include "va.h"

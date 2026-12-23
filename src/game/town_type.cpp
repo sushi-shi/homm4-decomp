@@ -1,3 +1,5 @@
+#include "precompiled.h"
+
 #include "town_type.h"
 
 #include "va.h"

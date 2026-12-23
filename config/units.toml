@@ -127,3 +127,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "sound_configurations"
 source = "src/game/sound_configurations.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_3e7820"
+source = "src/game/precompiled.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

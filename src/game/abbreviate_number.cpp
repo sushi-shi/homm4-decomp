@@ -1,3 +1,5 @@
+#include "precompiled.h"
+
 #include "abbreviate_number.h"
 
 #include "font.h"

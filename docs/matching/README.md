@@ -79,6 +79,16 @@ homm4 sema diff insert_commas --why-bytes    # the first byte that differs, and 
 With the condition written as `result.empty() || number > 0`, the summary shows two different branches and
 names the source line. The original tests `number` first.
 
+When the statements look right and the code still differs, ask the compiler ([docs/vc6](../vc6/README.md)):
+
+```
+homm4 vc6 predict-inline 0x00401450    # a call too many or too few: every call, copied or not, and why
+homm4 vc6 flow 0x00401450              # an epilogue or the end of a block too many or too few
+```
+
+The second also tells when our function is the original's as soon as another function stands before it. Then
+nothing is wrong with its source: the unit lacks a function in front of it, often the initializer of a constant in a header.
+
 ## 4. Commit
 
 Commit the source. The coordinator banks the scores with `homm4 status update`.

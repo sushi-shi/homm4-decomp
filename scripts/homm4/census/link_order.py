@@ -13,8 +13,13 @@ first ordinary function that we can name, whichever comes first. The names say
 which object an ordinary function belongs to. An inline function's name says
 nothing: the first unit that needs it keeps the only copy.
 
+Template statics that need other template statics come in a later round of the
+compiler, so a second initializer (`unit$tinit2`) can follow the fence post. It
+only sets guards and calls atexit, and it still belongs to the object in front.
+
     basis  name    an ordinary function, static function or initializer is known
            order   no function is known, but as many objects as gaps are left here
+           moved   the unit stands out of the alphabet's order: all its known functions are of one object
            class   only Complete has the unit; a class of its unnamed namespace names it
            -       only Complete has the unit, and its name is not known: unit_<rva>
            lib     a library behind the game's objects
@@ -35,7 +40,9 @@ from homm4.core.post_link import VIEW
 
 #: mov cl, [guard]; mov al, 1; test al, cl; jne; or cl, al; mov [guard], cl; push offset; call atexit
 FENCE = re.compile(rb"\x8a\x0d(....)\xb0\x01\x84\xc8\x75\x08\x0a\xc8\x88\x0d\1\x68....\xe8....\x59\xc3", re.S)
-FENCE_SIZE = 0x20
+#: The same for several statics: mov al, [guard]; push ebx; mov bl, 1; test; jne; or; mov [guard], al; push; call; ...
+SEVERAL = re.compile(rb"\xa0....\x53\xb3\x01\x84.\x75\x07\x0a\xc3\xa2....\x68....\xe8....(?:\xa0....\x83\xc4\x04"
+                     rb"\x84.\x75\x07\x0a\xc3\xa2....\x68....\xe8....)*\x83\xc4\x04\x5b\xc3", re.S)
 #: The class names of an unnamed namespace hold the path of the source file.
 SCOPE = re.compile(rb"\.\?A[^\0]*?game\\(\w+)\.\w+?\d+@[^\0]*\0", re.I)
 
@@ -48,14 +55,12 @@ END = 0x4D3E70          # behind the last object of the game; zlib follows
 
 
 def fences(image: Pe) -> list[int]:
-    """The template-static initializers that the initializer table lists."""
-    text = image.read(image.text.rva, image.text.size)
-    guards = Counter(match[1] for match in FENCE.finditer(text))
+    """The initializers that set the guard of <locale>'s static first, by address. An object whose
+    other template statics are ready in the same round has them all in one: mov al, [guard]; push ebx; ..."""
+    code = {rva: image.read(rva, 0x20) for rva in initializers(image) if rva < END}
+    guards = Counter(match[1] for text in code.values() if (match := FENCE.fullmatch(text)))
     guard, _ = guards.most_common(1)[0]     # other statics have such code too, each with its own guard
-    found = [image.text.rva + match.start() for match in FENCE.finditer(text) if match[1] == guard]
-    if initializers(image).keys() < set(found):
-        raise SystemExit("[link-order] a template-static initializer is not in the initializer table")
-    return found
+    return sorted(rva for rva, text in code.items() if text.startswith((b"\x8a\x0d" + guard, b"\xa0" + guard)))
 
 
 def initializers(image: Pe) -> dict[int, int]:
@@ -67,6 +72,17 @@ def initializers(image: Pe) -> dict[int, int]:
         table[value - image.base] = len(table)
         at += 4
     return table
+
+
+def later_rounds(image: Pe, posts: list[int]) -> set[int]:
+    """The initializers of further template statics that stand behind an object's own fence post."""
+    table, sizes = list(initializers(image)), {function.rva: function.size for function in tables.functions()}
+    found: set[int] = set()
+    for before, rva in zip(table, table[1:]):
+        code = image.read(rva, sizes[rva])
+        if (before in posts or before in found) and rva not in posts and (FENCE.fullmatch(code) or SEVERAL.fullmatch(code)):
+            found.add(rva)
+    return found
 
 
 def in_order(places: list[int]) -> set[int]:
@@ -105,6 +121,7 @@ def unnamed_classes(image: Pe) -> dict[str, set[int]]:
 
 def derive(image: Pe) -> list[tuple[str, int, str, str]]:
     starts = [function.rva for function in tables.functions()]
+    sizes = {function.rva: function.size for function in tables.functions()}
     units = [unit for unit, lib, _ in tables.debug_units() if lib == "-"]
     place = {unit: index for index, unit in enumerate(units)}
     fenced = {unit for unit, _, fence in tables.debug_units() if fence}
@@ -122,11 +139,11 @@ def derive(image: Pe) -> list[tuple[str, int, str, str]]:
     for unit, at in segment.items():
         holds[at].append(unit)
     result = {unit: (rva, "name") for unit, rva in first.items()}
-    entries = sorted(table)
+    entries = sorted(table.keys() - later_rounds(image, posts))
 
     def opening(at: int, limit: int) -> int:
         """The first initializer behind fence post `at` - 1, or `limit` when none is in front of it."""
-        low = posts[at - 1] + FENCE_SIZE if at else image.text.rva
+        low = posts[at - 1] + sizes[posts[at - 1]] if at else image.text.rva
         found = bisect_left(entries, low)
         return min(limit, entries[found]) if found < len(entries) else limit
 
@@ -136,7 +153,7 @@ def derive(image: Pe) -> list[tuple[str, int, str, str]]:
 
     def behind(gap: int) -> list[int]:
         """The functions from fence post `gap` - 1 up to and with fence post `gap`."""
-        return starts[bisect_left(starts, posts[gap - 1] + FENCE_SIZE):bisect_right(starts, posts[gap])]
+        return starts[bisect_right(starts, posts[gap - 1]):bisect_right(starts, posts[gap])]
 
     def around(gap: int) -> tuple[int, int]:
         """The nearest units of the debug map on both sides of an empty gap."""
@@ -176,8 +193,20 @@ def derive(image: Pe) -> list[tuple[str, int, str, str]]:
                 extra.append((owner[gap], start, "-", "class"))
             else:
                 extra.append((f"unit_{start:x}", start, "-", "-"))
-    missing = [units[unit] for unit in range(len(units)) if unit not in result]
+    missing = [unit for unit in range(len(units)) if unit not in result]
     rows = [(units[unit], start, "-", basis) for unit, (start, basis) in result.items()] + extra
+    # An object may have moved: every function we can name in an unnamed unit belongs to one that has no other
+    # place. Initializers do not count: their names follow from the order.
+    begins = sorted(start for _, start, _, _ in rows)
+    inside = defaultdict(set)
+    for rva, unit in known:
+        if tables.names()[rva].kind == "init":
+            continue
+        inside[begins[bisect_right(begins, rva) - 1]].add(unit)
+    moved = {start: owners.pop() for start, owners in inside.items() if len(owners) == 1}
+    rows = [(units[moved[start]], start, lib, "moved") if basis == "-" and moved.get(start) in missing
+            else (unit, start, lib, basis) for unit, start, lib, basis in rows]
+    missing = [units[unit] for unit in missing if (units[unit], "moved") not in {(row[0], row[3]) for row in rows}]
     zlib = {name.unit: name.rva for _, name in sorted(tables.names().items(), reverse=True)
             if name.unit in {unit for unit, lib, _ in tables.debug_units() if lib == "zlib"}
             and END <= name.rva < LIBRARIES[0][0]} | ZLIB

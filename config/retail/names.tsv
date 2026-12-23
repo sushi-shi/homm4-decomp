@@ -12,6 +12,7 @@ rva	kind	unit	name
 0x348800	function	idle_processor	_$E15
 0x348960	function	idle_processor	_$E17
 0x348f80	function	-	??_Gt_idle_processor_no_delay@@UAEPAXI@Z
+0x3d3ab0	function	-	?test@?$bitset@$06@std@@QBE_NI@Z
 0x3e6680	function	-	??_9@$BCI@AE
 0x4cebc0	function	-	??0t_window_list@@QAE@ABV0@@Z
 0x4d3e70	function	-	@deflateInit_@16

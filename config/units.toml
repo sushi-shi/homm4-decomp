@@ -310,3 +310,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "os_file"
 source = "src/game/os_file.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_event"
+source = "src/game/script_event.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

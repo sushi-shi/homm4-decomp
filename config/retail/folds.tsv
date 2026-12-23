@@ -70,6 +70,7 @@ rva	name	reason
 0x207690	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ	the pair's destructor only destroys its string, and the string stands first
 0x220140	??0?$list@V?$t_counted_ptr@Vt_window@@@@V?$allocator@V?$t_counted_ptr@Vt_window@@@@@std@@@std@@QAE@ABV?$allocator@V?$t_counted_ptr@Vt_window@@@@@1@@Z	equal bodies and references; the copy that was kept stands in combat_spell_single_target
 0x247be0	?erase@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@QAE?AViterator@12@V312@@Z	equal bodies and references; the copy that was kept stands in creature_array_window
+0x313340	??1?$t_shared_ptr@V?$t_abstract_bitmap@G@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in external_resource
 0x31e260	??0t_window_list@@QAE@XZ	equal bodies and references; the copy that was kept stands in game_window
 0x321de0	?insert@?$list@V?$t_counted_ptr@Vt_window@@@@V?$allocator@V?$t_counted_ptr@Vt_window@@@@@std@@@std@@QAEXViterator@12@Vconst_iterator@12@1@Z	equal bodies and references; the copy that was kept stands in game_window
 0x3ed010	?_Construct@std@@YAXPAPAVt_cache_base@@ABQAV2@@Z	equal bodies and references; the copy that was kept stands in quest_log_window

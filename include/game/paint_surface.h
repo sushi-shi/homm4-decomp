@@ -22,7 +22,12 @@ public:
 	void         draw(t_screen_point const& point, t_abstract_bitmap<unsigned short> const& bitmap, t_screen_rect const& rect);
 	virtual void draw_direct(t_screen_point const& point, t_dib_section<unsigned short> const& bitmap, t_screen_rect const& rect);
 	virtual t_shared_ptr<t_abstract_bitmap<unsigned short> > get_bitmap() = 0;
-	t_screen_rect const&                                     get_screen_rect() const
+	// In the coordinates of the window.
+	t_screen_rect get_rect() const
+	{
+		return m_screen_rect - m_window_origin;
+	}
+	t_screen_rect const& get_screen_rect() const
 	{
 		return m_screen_rect;
 	}

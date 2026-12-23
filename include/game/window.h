@@ -141,7 +141,10 @@ private:
 	void          set_child_cursor(t_mouse_window* cursor);
 	void          set_visible_regions(t_clip_list& list, t_window_clip_list& windows, t_screen_rect const& rect);
 
-	t_transparency                m_transparency;
+protected:
+	t_transparency m_transparency;
+
+private:
 	int                           m_modal_result; // what run_modal returns
 	t_clip_list                   m_invalid_region;
 	t_window_list                 m_children;

@@ -10,6 +10,7 @@ translating the other: a mistake would then be in both and never show.
 
 - Rust: `homm4-read`, `homm4-h4r` and the crates of the formats have no dependencies, no allocation and no unsafe
   code. `homm4-oracle` has the files, gzip and reports.
+- `homm4-resource` has the small kinds and `high_scores.dat`.
 - C++: the usual matching loop. A decoder that is byte-exact is the retail decoder, so agreement with it is agreement
   with the game.
 
@@ -19,11 +20,22 @@ translating the other: a mistake would then be in both and never show.
     cargo build --release
     target/release/homm4-oracle census DATA                  every member of every archive in the folder DATA
     target/release/homm4-oracle census --kind font DATA      one kind
+    target/release/homm4-oracle census MAPS                  the files outside the archives that have a reader
+    target/release/homm4-oracle show DATA/text.h4r table.skills.h4d      one member as text
+    target/release/homm4-oracle dump DATA/heroes4.h4r terrain.grass.1.1.h4d grass.png        an image, drawn
 
-    target/release/homm4-oracle dump ARCHIVE NAME FILE.png   draws an image on a sheet, to look at
+A reader passes when it accepts every member and stops at its last byte. That shows the layout is right, not that
+each field has the right value. For that:
 
-A reader passes when it accepts every member and stops at its last byte. That shows the layout is right, not the
-meaning of each field: names of fields come from the C++ or from what the game does with them.
+    homm4 parity DATA                                        both readers of every kind that has both
+    homm4 parity --kind table DATA
+
+    archives --homm4-oracle pack--> <kind>.members --parity.exe-->          <kind>.cxx  \
+                                                   --homm4-oracle fields--> <kind>.rust /  equal, line for line?
+
+`parity.exe` is `tools/parity/parity.cpp` linked with the objects that `homm4 build` compares with heroes4.exe, and
+runs under Wine. It must come from the original compiler: that way the bytes that read the file are the game's. To add
+a kind, print its fields in `parity.cpp` and in `homm4-oracle/src/fields.rs`, each from its own reader's result.
 
 DATA is `Data` of GOG Complete 3.0 (installer 76223). Its archives:
 
@@ -41,28 +53,28 @@ DATA is `Data` of GOG Complete 3.0 (installer 76223). Its archives:
 The first word of a member's name is its kind. "Read by" is the function that takes the member's bytes; addresses are
 those of `heroes4.exe`. Members that are only another name for a member are not counted.
 
-| kind | members | read by | Rust |
-| --- | ---: | --- | --- |
-| archive index | 9 | `t_resource_file_dir::read` 0x00801450 | `homm4-h4r` |
-| `actor_sequence` | 14,450 | `t_actor_sequence_24::read` 0x0041bf80 | `homm4-image` `ActorSequence` |
-| `adv_object` | 2,511 | `t_adv_object_model_24::read` 0x0044d860 | `homm4-image` `AdvObject` |
-| `sound` | 1,061 | `t_sound_header::read` 0x0085b6c0 | |
-| `combat_object` | 1,037 | `t_combat_object_model_24::read` 0x00606eb0 | `homm4-image` `CombatObject` |
-| `layers` | 855 | `t_bitmap_group_24::read` 0x0058e2e0 | `homm4-image` `Layers` |
-| `animation` | 250 | `t_animation_24::read` 0x0051f4e0 | `homm4-image` `Animation` |
-| `combat_actor` | 167 | `read(streambuf &, t_combat_actor_model_definition &)` 0x005defd0 | |
-| `adv_actor` | 146 | `read(streambuf &, t_adv_actor_model_definition &)` 0x0042cfc0 | |
-| `terrain` | 61 | `t_metatile_texture_24::read` 0x00797260 | `homm4-image` `Terrain` |
-| `game_maps` | 25 | `t_multi_scenario_campaign_file_header::read` 0x005a9c30, `read(streambuf &, t_map_header &, ...)` 0x0077a420 | |
-| `battlefield_preset_map` | 23 | `t_battlefield_preset_map::read` 0x00584930 | |
-| `bink` | 22 | `binkw32.dll` | outside the game |
-| `font` | 21 | `t_font::read` 0x0071bee0 | `homm4-image` `Font` |
-| `castle` | 19 | `t_combat_castle::read` 0x005e8b30 | |
-| `table` | 17 | `t_table::read` 0x0087d820 | |
-| `bitmap_raw` | 9 | `t_bitmap_raw_24::read` 0x00599710 | `homm4-image` `RawBitmap` |
-| `strings` | 7 | `t_string_table::read` 0x008796e0 | |
-| `transition` | 1 | `t_transition_mask::read` 0x008c4e70, `read(streambuf &, t_transition_set_array &)` 0x008c4f20 | `homm4-image` `Transitions` |
-| `combat_header_table_cache` | 1 | `t_combat_header_table::read` 0x005ff650 | |
+| kind | members | read by | Rust | compared |
+| --- | ---: | --- | --- | --- |
+| archive index | 9 | `t_resource_file_dir::read` 0x00801450 | `homm4-h4r` | |
+| `actor_sequence` | 14,450 | `t_actor_sequence_24::read` 0x0041bf80 | `homm4-image` | |
+| `adv_object` | 2,511 | `t_adv_object_model_24::read` 0x0044d860 | `homm4-image` | |
+| `sound` | 1,061 | `t_sound_header::read` 0x0085b6c0 | `homm4-resource` | |
+| `combat_object` | 1,037 | `t_combat_object_model_24::read` 0x00606eb0 | `homm4-image` | |
+| `layers` | 855 | `t_bitmap_group_24::read` 0x0058e2e0 | `homm4-image` | |
+| `animation` | 250 | `t_animation_24::read` 0x0051f4e0 | `homm4-image` | |
+| `combat_actor` | 167 | `read(streambuf &, t_combat_actor_model_definition &)` 0x005defd0 | `homm4-resource` | |
+| `adv_actor` | 146 | `read(streambuf &, t_adv_actor_model_definition &)` 0x0042cfc0 | `homm4-resource` | |
+| `terrain` | 61 | `t_metatile_texture_24::read` 0x00797260 | `homm4-image` | |
+| `game_maps` | 25 | `t_multi_scenario_campaign_file_header::read` 0x005a9c30, `read(streambuf &, t_map_header &, ...)` 0x0077a420 | | |
+| `battlefield_preset_map` | 23 | `t_battlefield_preset_map::read` 0x00584930 | `homm4-resource` | |
+| `bink` | 22 | `binkw32.dll` | outside the game | |
+| `font` | 21 | `t_font::read` 0x0071bee0 | `homm4-image` | |
+| `castle` | 19 | `t_combat_castle::read` 0x005e8b30 | `homm4-resource` | |
+| `table` | 17 | `t_table::read` 0x0087d820 | `homm4-resource` | yes |
+| `bitmap_raw` | 9 | `t_bitmap_raw_24::read` 0x00599710 | `homm4-image` | |
+| `strings` | 7 | `t_string_table::read` 0x008796e0 | `homm4-resource` | yes |
+| `transition` | 1 | `t_transition_mask::read` 0x008c4e70, `read(streambuf &, t_transition_set_array &)` 0x008c4f20 | `homm4-image` | |
+| `combat_header_table_cache` | 1 | `t_combat_header_table::read` 0x005ff650 | `homm4-resource` | |
 
 Outside the archives: maps and campaigns (`maps/*.h4c`), saved games, options (`*.aop`), `default.pbg` and
 `high_scores.dat`.

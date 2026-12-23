@@ -102,6 +102,7 @@ dependencies = [
  "homm4-h4r",
  "homm4-image",
  "homm4-read",
+ "homm4-resource",
  "png",
  "rayon",
 ]
@@ -109,6 +110,13 @@ dependencies = [
 [[package]]
 name = "homm4-read"
 version = "0.1.0"
+
+[[package]]
+name = "homm4-resource"
+version = "0.1.0"
+dependencies = [
+ "homm4-read",
+]
 
 [[package]]
 name = "miniz_oxide"

@@ -93,10 +93,16 @@ class Ourselves:
             last = max((fixup.offset + 4 for fixup in section.relocations if fixup.offset < end), default=0)
             while section.data[end - 1] == 0x90 and end > last:
                 end -= 1
-        fixups = [Fixup(fixup.offset - symbol.value, fixup.kind, fixup.symbol, dword(section.data, fixup.offset))
-                  for fixup in sorted(section.relocations, key=lambda fixup: fixup.offset)
-                  if symbol.value <= fixup.offset < end and fixup.symbol.name != "__except_list"]
-        return Ours(symbol, section.data[symbol.value:end], fixups)
+        data, fixups = bytearray(section.data[symbol.value:end]), []
+        for fixup in sorted(section.relocations, key=lambda fixup: fixup.offset):
+            if not symbol.value <= fixup.offset < end or fixup.symbol.name == "__except_list":
+                continue
+            offset, addend = fixup.offset - symbol.value, dword(section.data, fixup.offset)
+            if fixup.kind == coff.REL32 and fixup.symbol is symbol:     # a call of itself, as the linker leaves it:
+                struct.pack_into("<i", data, offset, addend - offset - 4)   # the delinker makes no relocation for it
+            else:
+                fixups.append(Fixup(offset, fixup.kind, fixup.symbol, addend))
+        return Ours(symbol, bytes(data), fixups)
 
     def content(self, symbol: coff.Symbol) -> bytes | None:
         """The bytes of a constant without relocations."""

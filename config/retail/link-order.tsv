@@ -198,7 +198,7 @@ check_artifact_influence	0x1cfe80	-	name
 unit_1d1190	0x1d1190	-	-
 clip_list	0x1d11b0	-	name
 cloud_animation	0x1d3980	-	class
-unit_1d4550	0x1d4550	-	-
+unit_1d4570	0x1d4570	-	-
 unit_1d4590	0x1d4590	-	-
 unit_1d45b0	0x1d45b0	-	-
 combat_action_message	0x1d45d0	-	name
@@ -427,7 +427,7 @@ network_combat	0x3a57a0	-	class
 unit_3a6ea0	0x3a6ea0	-	-
 unit_3a74d0	0x3a74d0	-	-
 unit_3a7580	0x3a7580	-	-
-unit_3aa280	0x3aa280	-	-
+unit_3aa290	0x3aa290	-	-
 unit_3aa4a0	0x3aa4a0	-	-
 network_session	0x3acf20	-	name
 new_game_details	0x3ad7f0	-	name
@@ -460,7 +460,7 @@ unit_3d89a0	0x3d89a0	-	-
 unit_3da1a0	0x3da1a0	-	-
 unit_3db460	0x3db460	-	-
 path_arrow	0x3dbb30	-	name
-pathfinding_subject	0x3dc040	-	order
+pathfinding_subject	0x3dc070	-	order
 pixel_format	0x3dc2e0	-	name
 placed_event_trigger	0x3dc330	-	name
 play_combat_animation	0x3dcb90	-	name
@@ -632,7 +632,7 @@ transition_mask	0x4c4d60	-	name
 transitions	0x4c5e80	-	name
 translation_animation	0x4c6c00	-	name
 treasure_chest_window	0x4c7040	-	name
-triggerable_event	0x4c8d60	-	moved
+triggerable_event	0x4c8d70	-	moved
 unit_4c8e80	0x4c8e80	-	-
 underlay_adv_object_image	0x4c9540	-	name
 unit_4c9ac0	0x4c9ac0	-	-

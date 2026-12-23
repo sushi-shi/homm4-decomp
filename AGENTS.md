@@ -25,6 +25,8 @@ Each fact is stored once, and each step reads only the steps before it: `docs/to
 `config/README.md` says who writes each table.
 
 - Never edit `config/symbols/`. Correct homm4-symbols and import again.
+- `homm4 parity DATA` compares the game's readers with those in `tools/` over all files of the game; see
+  [docs/formats](docs/formats/README.md). Run it for the kinds whose reader a change touches.
 - `homm4 status update` alone writes `config/match_baseline.tsv` and `docs/scores.md`. No other step
   reads them to make a target or a comparison.
 - Everything else goes to `build/`, which can be deleted at any time.

@@ -230,3 +230,13 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "strip_resource_name"
 source = "src/game/strip_resource_name.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "standard_c_file"
+source = "src/game/standard_c_file.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "os_file"
+source = "src/game/os_file.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

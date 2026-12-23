@@ -90,28 +90,38 @@ struct Input {
 }
 
 impl Input {
-    /// Takes the files named, and those that are recognised in the folders named.
+    /// Takes the files named, and those that are recognised in the folders named and the folders inside them. Says
+    /// which files it leaves out.
     fn open(paths: &[&str]) -> Result<Self, Failure> {
         let mut input = Self::default();
         for path in paths.iter().map(Path::new) {
-            if !path.is_dir() {
-                if !input.add(path)? {
-                    return Err(format!("{}: not a file of the game that has a reader", path.display()));
+            if path.is_dir() {
+                let before = input.archives.len() + input.files.len();
+                input.add_folder(path)?;
+                if input.archives.len() + input.files.len() == before {
+                    return Err(format!("{}: no file of the game in this folder", path.display()));
                 }
-                continue;
-            }
-            let folder = path.read_dir().map_err(|e| format!("{}: {e}", path.display()))?;
-            let mut inside: Vec<PathBuf> = folder.filter_map(|entry| Some(entry.ok()?.path())).collect();
-            inside.sort();
-            let mut found = false;
-            for file in inside.iter().filter(|file| file.is_file()) {
-                found |= input.add(file)?;
-            }
-            if !found {
-                return Err(format!("{}: no file of the game in this folder", path.display()));
+            } else if !input.add(path)? {
+                return Err(format!("{}: not a file of the game that has a reader", path.display()));
             }
         }
         Ok(input)
+    }
+
+    fn add_folder(&mut self, folder: &Path) -> Result<(), Failure> {
+        let fail = |error: std::io::Error| format!("{}: {error}", folder.display());
+        let inside: Result<Vec<PathBuf>, _> =
+            folder.read_dir().map_err(fail)?.map(|entry| entry.map(|entry| entry.path())).collect();
+        let mut inside = inside.map_err(fail)?;
+        inside.sort();
+        for path in inside {
+            if path.is_dir() {
+                self.add_folder(&path)?;
+            } else if !self.add(&path)? {
+                eprintln!("no reader: {}", path.display());
+            }
+        }
+        Ok(())
     }
 
     /// Whether the file is one of the game.

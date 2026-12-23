@@ -420,3 +420,28 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "pixel_format"
 source = "src/game/pixel_format.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_actor_model_definition"
+source = "src/game/adv_actor_model_definition.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "combat_actor_model_definition"
+source = "src/game/combat_actor_model_definition.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "enum_map"
+source = "src/game/enum_map.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_actor_action"
+source = "src/game/adv_actor_action.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "combat_actor_action"
+source = "src/game/combat_actor_action.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

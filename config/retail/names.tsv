@@ -10,6 +10,7 @@ rva	kind	unit	name
 0x1d12a0	function	clip_list	_$E15
 0x1d3900	function	-	?_Splice@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@IAEXViterator@12@AAV12@00@Z
 0x1d3940	function	-	?_Distance@std@@YAXViterator@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@1@0AAH@Z
+0x1df530	function	-	?replace@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@IIABV12@II@Z
 0x348800	function	idle_processor	_$E15
 0x348960	function	idle_processor	_$E17
 0x348f80	function	-	??_Gt_idle_processor_no_delay@@UAEPAXI@Z
@@ -158,6 +159,8 @@ rva	kind	unit	name
 0x688d10	data	inftrees	_fixed_td
 0x688f00	data	-	_inflate_mask
 0x68d738	data	-	??_C@_00A@?$AA@
+0x68da50	data	-	?_Nilrefs@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HUt_string_insensitive_less@@V?$allocator@H@2@@2@Ut_string_insensitive_less@@V?$allocator@H@2@@std@@1IA
+0x68da54	data	-	?_Nil@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HUt_string_insensitive_less@@V?$allocator@H@2@@2@Ut_string_insensitive_less@@V?$allocator@H@2@@std@@1PAU_Node@12@A
 0x6a67a4	data	clip_list	_?$S14@?1??get_global_free_rect_list@@YA?AV?$t_counted_ptr@Vt_rect_list_cache@@@@XZ@4EA
 0x6c35ec	data	-	?_Nilrefs@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_action_type@@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_action_type@@Ut_string_insensitive_less@@V?$allocator@W4t_script_action_type@@@2@@2@Ut_string_insensitive_less@@V?$allocator@W4t_script_action_type@@@2@@std@@1IA
 0x6c35f0	data	-	?_Nil@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_action_type@@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_action_type@@Ut_string_insensitive_less@@V?$allocator@W4t_script_action_type@@@2@@2@Ut_string_insensitive_less@@V?$allocator@W4t_script_action_type@@@2@@std@@1PAU_Node@12@A

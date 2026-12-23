@@ -167,3 +167,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "null_grail_data_source"
 source = "src/game/null_grail_data_source.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "combat_object_registration"
+source = "src/game/combat_object_registration.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

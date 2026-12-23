@@ -85,10 +85,12 @@ Commit the source. The coordinator banks the scores with `homm4 status update`.
 
 ## References that need a reason
 
-- **A folded function.** The linker kept one copy of inline and template functions with equal bytes. A call to such
-  a function may go to an address with another name. If the bodies are equal *and* there is a reason why ours was
-  folded there, add a row to `config/retail/folds.tsv`. Ordinary functions with equal bytes were not folded: the
-  executable still has all of them.
+- **A folded function.** The linker kept one copy of functions with equal bytes and equal references, but it never
+  mixed the two kinds: ordinary functions were folded with ordinary ones, inline and template functions with their
+  like. 49 bodies stand in the executable exactly twice, once of each kind, for example `xor eax, eax; ret`. Of the
+  6,000 ordinary functions only five equal pairs are left. So the copy that a vftable or a call names also says
+  whether the function was ordinary or inline. A call to a folded function may go to an address with another name. If
+  the bodies are equal *and* there is a reason why ours was folded there, add a row to `config/retail/folds.tsv`.
 - **A tier C name** in `config/symbols/functions.tsv` may be wrong. A claim in the source replaces it.
 - **`missing`** in one unit and **`extra`** in its neighbour can mean that the border between the two units in
   `config/retail/link-order.tsv` is wrong. Units without ordinary functions have uncertain borders.

@@ -1,9 +1,8 @@
-# LINK /OPT:ICF keeps one copy of functions with equal bytes, but only of functions
-# that may stand in several objects: inline ones, templates, what the compiler makes.
-# Ordinary functions with equal bytes are all still there. `rva` is the copy that was
-# kept, `name` a further function that a caller in our source names. A row is added by
-# hand, with the reason. An identical body alone is no reason: without a row the call
-# costs score.
+# LINK /OPT:ICF keeps one copy of functions with equal bytes and equal references. Ordinary
+# functions are folded only with ordinary ones, inline and template functions and what the
+# compiler makes only with their like. `rva` is the copy that was kept, `name` a further
+# function that a caller in our source names. A row is added by hand, with the reason. An
+# identical body alone is no reason: without a row the call costs score.
 rva	name	reason
 0x24d0	??1t_adventure_tile_vertex@@QAE@XZ	an empty destructor; the copy that was kept stands in abbreviate_number, whose only empty function is ?id@?$ctype@G@std@@$E
 0x207690	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ	the pair's destructor only destroys its string, and the string stands first

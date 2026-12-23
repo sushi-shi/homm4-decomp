@@ -7,6 +7,7 @@ from __future__ import annotations
 import argparse
 import difflib
 
+from homm4.match import status
 from homm4.sema import compare, listing
 from homm4.sema.function import Function, Index, die
 
@@ -24,7 +25,7 @@ def hint(function: Function) -> None:
     """A masked view with nothing to show on a function below 100%."""
     score = function.score
     if score is not None and score < 100.0:
-        print(f"[but this function is {score:.2f}%, not 100: this view masks address operands and branch "
+        print(f"[but this function is {status.percent(score)}%, not 100: this view masks address operands and branch "
               f"displacements. Try `homm4 sema diff {function.rva + function.index.image.base:#x} --why-bytes`]")
 
 

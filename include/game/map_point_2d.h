@@ -5,70 +5,70 @@
 struct t_map_point_2d
 {
 	t_map_point_2d()
-		: column(0), row(0)
+		: row(0), column(0)
 	{
 	}
-	t_map_point_2d(int new_column, int new_row)
-		: column(new_column), row(new_row)
+	t_map_point_2d(int new_row, int new_column)
+		: row(new_row), column(new_column)
 	{
 	}
 
 	t_map_point_2d& operator+=(t_map_point_2d const& other)
 	{
-		column += other.column;
 		row += other.row;
+		column += other.column;
 		return *this;
 	}
 	t_map_point_2d& operator-=(t_map_point_2d const& other)
 	{
-		column -= other.column;
 		row -= other.row;
+		column -= other.column;
 		return *this;
 	}
 	t_map_point_2d& operator|=(t_map_point_2d const& other)
 	{
-		column |= other.column;
 		row |= other.row;
+		column |= other.column;
 		return *this;
 	}
 	t_map_point_2d& operator&=(int mask)
 	{
-		column &= mask;
 		row &= mask;
+		column &= mask;
 		return *this;
 	}
 	t_map_point_2d& operator*=(int factor)
 	{
-		column *= factor;
 		row *= factor;
+		column *= factor;
 		return *this;
 	}
 	t_map_point_2d& operator/=(int divisor)
 	{
-		column /= divisor;
 		row /= divisor;
+		column /= divisor;
 		return *this;
 	}
 	t_map_point_2d& operator<<=(int shift)
 	{
-		column <<= shift;
 		row <<= shift;
+		column <<= shift;
 		return *this;
 	}
 	t_map_point_2d& operator>>=(int shift)
 	{
-		column >>= shift;
 		row >>= shift;
+		column >>= shift;
 		return *this;
 	}
 
-	int column;
 	int row;
+	int column;
 };
 
 inline bool operator==(t_map_point_2d const& left, t_map_point_2d const& right)
 {
-	return left.column == right.column && left.row == right.row;
+	return left.row == right.row && left.column == right.column;
 }
 
 inline bool operator!=(t_map_point_2d const& left, t_map_point_2d const& right)
@@ -78,7 +78,7 @@ inline bool operator!=(t_map_point_2d const& left, t_map_point_2d const& right)
 
 inline bool operator<(t_map_point_2d const& left, t_map_point_2d const& right)
 {
-	return left.column < right.column || (!(right.column < left.column) && left.row < right.row);
+	return left.row < right.row || (!(right.row < left.row) && left.column < right.column);
 }
 
 inline t_map_point_2d operator+(t_map_point_2d const& left, t_map_point_2d const& right)

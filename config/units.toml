@@ -17,6 +17,22 @@ game_o2_ob2_mt_gx_gr = [
   "/GR",
   "/MT",
   "/DNDEBUG",
+  "/Yuprecompiled.h",
+  "/Fpprecompiled.pch",
+]
+
+# The same for the one source that makes the precompiled header.
+game_o2_ob2_mt_gx_gr_yc = [
+  "/nologo",
+  "/c",
+  "/O2",
+  "/Ob2",
+  "/GX",
+  "/GR",
+  "/MT",
+  "/DNDEBUG",
+  "/Ycprecompiled.h",
+  "/Fpprecompiled.pch",
 ]
 
 # zlib: build 8447 and __fastcall. `@inflate@8` takes ECX and EDX, and
@@ -46,6 +62,7 @@ game_od_gz_mtd_gx_gr = [
 # What the debug build used in place of each set of flags.
 [debug]
 game_o2_ob2_mt_gx_gr = "game_od_gz_mtd_gx_gr"
+game_o2_ob2_mt_gx_gr_yc = "game_od_gz_mtd_gx_gr"
 zlib_o2_mt_fastcall_c = "zlib_o2_mt_fastcall_c"
 
 [[unit]]
@@ -149,7 +166,7 @@ flags = "game_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "unit_3e7820"
 source = "src/game/precompiled.cpp"
-flags = "game_o2_ob2_mt_gx_gr"
+flags = "game_o2_ob2_mt_gx_gr_yc"
 
 [[unit]]
 unit = "signal"

@@ -57,6 +57,10 @@ temporary folder, the second reads and deletes them:
 | `sy` | locals and parameters |
 | `in` | initial values of data |
 
+A precompiled header (`/Yc`, `/Yu`) keeps the four streams of its own functions and data in the `.pch`. The files of a unit
+then hold only what is behind the header, and records with the flag 1 for the functions of the header that it uses. The
+second pass reads both.
+
 `homm4 vc6 il UNIT FUNCTION` shows the tuples of a function under its source lines.
 
 - **The operands of each opcode stand in a table of the first pass**, a string of codes for each opcode. The reader uses

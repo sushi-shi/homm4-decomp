@@ -142,3 +142,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "thread"
 source = "src/game/thread.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "data_lock"
+source = "src/game/data_lock.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

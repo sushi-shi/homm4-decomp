@@ -7,6 +7,7 @@
 #include <iostream>
 #include <stdlib.h>
 
+#include "adventure_map.h"
 #include "compressed_filter.h"
 #include "external_string.h"
 #include "format_string.h"

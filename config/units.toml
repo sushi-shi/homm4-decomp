@@ -495,3 +495,13 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "isometric_map"
 source = "src/game/isometric_map.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "abstract_bitmap"
+source = "src/game/abstract_bitmap.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "bitmap_raw"
+source = "src/game/bitmap_raw.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

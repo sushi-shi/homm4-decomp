@@ -117,3 +117,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "town_type"
 source = "src/game/town_type.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "string_insensitive_compare"
+source = "src/game/string_insensitive_compare.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

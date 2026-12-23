@@ -23,6 +23,7 @@ rva	kind	unit	name
 0x4d58f0	function	-	@compress2@20
 0x570368	data	-	?npos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@2IB
 0x57036c	data	-	?_C@?1??_Nullstr@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAPBDXZ@4DB
+0x57d640	data	-	?prefix@?$t_resource_traits@Vt_bitmap_group_24@@@@2QBDB
 0x598480	data	deflate	_configuration_table
 0x5984f8	data	crc32	_crc_table
 0x5988fc	data	trees	_extra_lbits

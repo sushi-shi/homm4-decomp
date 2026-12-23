@@ -1,0 +1,149 @@
+// Caches of data that come from the resource files.
+//
+// t_abstract_resource_cache_base finds a resource by its name and opens it. t_abstract_resource_cache_data adds the object that
+// is made of it. t_conversion_cache_data reads one type and makes another of it, for example the images as they are on the
+// disk and the layers of a scrollbar.
+#ifndef ABSTRACT_RESOURCE_CACHE_H
+#define ABSTRACT_RESOURCE_CACHE_H
+
+#include "abstract_cache.h"
+#include "abstract_resource_file.h"
+#include "cache_base.h"
+#include "counted_ptr.h"
+#include "resource_traits.h"
+
+#include <streambuf>
+#include <string>
+
+class t_progress_handler;
+class t_resource_directory;
+
+class t_abstract_resource_cache_base : public t_cache_base
+{
+public:
+	std::string get_name();
+
+protected:
+	t_abstract_resource_cache_base(std::string const& name);
+
+	// Opens the resource and lets read take its data.
+	bool                create(t_progress_handler* handler);
+	virtual int         get_size();
+	virtual char const* get_prefix() const = 0;
+	virtual bool        read(std::streambuf& stream, t_progress_handler* handler) = 0;
+
+private:
+	bool find_resource(t_resource_directory const* directory);
+
+	t_counted_ptr<t_abstract_resource_file> m_file; // 0 until the resource is looked for
+	int                                     m_offset;
+	std::string                             m_name;
+	int                                     m_data_size;
+	bool                                    m_is_valid; // false once the resource was missing or could not be read
+};
+
+template <class t_type>
+class t_abstract_resource_cache_data : public t_abstract_cache_data<t_type>, public t_abstract_resource_cache_base
+{
+public:
+	t_abstract_resource_cache_data(std::string const& name)
+		: t_abstract_resource_cache_base(name), m_data(0)
+	{
+	}
+	virtual ~t_abstract_resource_cache_data()
+	{
+		delete m_data;
+	}
+
+	virtual int get_load_cost()
+	{
+		if (m_data != 0)
+			return 0;
+		return get_size();
+	}
+
+protected:
+	virtual void add_reference()
+	{
+		t_abstract_resource_cache_base::add_reference();
+	}
+	virtual t_type* do_get(t_progress_handler* handler)
+	{
+		if (m_data == 0 && !create(handler))
+			return 0;
+		return m_data;
+	}
+	virtual t_type* do_read(std::streambuf& stream, t_progress_handler* handler) = 0;
+	virtual bool    read(std::streambuf& stream, t_progress_handler* handler)
+	{
+		m_data = do_read(stream, handler);
+		return m_data != 0;
+	}
+	virtual void release_memory()
+	{
+		delete m_data;
+		m_data = 0;
+	}
+	virtual void remove_reference()
+	{
+		t_abstract_resource_cache_base::remove_reference();
+	}
+
+	t_type* m_data;
+};
+
+template <class t_type>
+class t_resource_cache : public t_abstract_cache<t_type>
+{
+public:
+	t_resource_cache()
+		: m_resource_data(0)
+	{
+	}
+
+protected:
+	void set(t_abstract_resource_cache_data<t_type>* data)
+	{
+		t_abstract_cache<t_type>::set(data);
+		m_resource_data = data;
+	}
+
+	t_abstract_resource_cache_data<t_type>* m_resource_data;
+};
+
+template <class t_file_type, class t_type>
+class t_conversion_cache_data : public t_abstract_resource_cache_data<t_type>
+{
+public:
+	t_conversion_cache_data(std::string const& name)
+		: t_abstract_resource_cache_data<t_type>(name)
+	{
+	}
+
+private:
+	virtual char const* get_prefix() const
+	{
+		return t_resource_traits<t_file_type>::prefix;
+	}
+	virtual t_type* do_read(std::streambuf& stream, t_progress_handler* handler)
+	{
+		t_type*     result = 0;
+		t_file_type data;
+
+		if (data.read(stream))
+			result = new t_type(data);
+		return result;
+	}
+};
+
+template <class t_file_type, class t_type>
+class t_conversion_cache : public t_resource_cache<t_type>
+{
+public:
+	t_conversion_cache(std::string const& name)
+	{
+		set(new t_conversion_cache_data<t_file_type, t_type>(name));
+	}
+};
+
+#endif

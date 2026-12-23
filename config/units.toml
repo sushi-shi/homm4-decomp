@@ -257,3 +257,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "ownable_event"
 source = "src/game/ownable_event.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "global_event"
+source = "src/game/global_event.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

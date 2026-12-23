@@ -325,3 +325,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "memory_buffer"
 source = "src/game/memory_buffer.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "resource_file_dir"
+source = "src/game/resource_file_dir.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

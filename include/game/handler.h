@@ -82,6 +82,12 @@ public:
 	{
 	}
 
+	t_handler& operator=(t_handler const& other)
+	{
+		t_counted_ptr<t_handler_base>::operator=(other);
+		return *this;
+	}
+
 	// Does nothing without a handler.
 	void operator()() const
 	{
@@ -104,6 +110,12 @@ public:
 	t_handler_1(t_handler_base_1<t_arg_1>* handler)
 		: t_counted_ptr<t_handler_base_1<t_arg_1> >(handler)
 	{
+	}
+
+	t_handler_1& operator=(t_handler_1 const& other)
+	{
+		t_counted_ptr<t_handler_base_1<t_arg_1> >::operator=(other);
+		return *this;
 	}
 
 	// Does nothing without a handler.
@@ -130,6 +142,12 @@ public:
 	{
 	}
 
+	t_handler_2& operator=(t_handler_2 const& other)
+	{
+		t_counted_ptr<t_handler_base_2<t_arg_1, t_arg_2> >::operator=(other);
+		return *this;
+	}
+
 	// Does nothing without a handler.
 	void operator()(t_arg_1 arg_1, t_arg_2 arg_2) const
 	{
@@ -152,6 +170,12 @@ public:
 	t_handler_3(t_handler_base_3<t_arg_1, t_arg_2, t_arg_3>* handler)
 		: t_counted_ptr<t_handler_base_3<t_arg_1, t_arg_2, t_arg_3> >(handler)
 	{
+	}
+
+	t_handler_3& operator=(t_handler_3 const& other)
+	{
+		t_counted_ptr<t_handler_base_3<t_arg_1, t_arg_2, t_arg_3> >::operator=(other);
+		return *this;
 	}
 
 	// Does nothing without a handler.

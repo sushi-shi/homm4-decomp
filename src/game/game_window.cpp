@@ -799,10 +799,6 @@ void t_window::close_help_balloon()
 
 // Runs until the window is closed. Without `keep_handlers` the handlers of the mouse and the keyboard are put aside
 // meanwhile.
-//
-// Evidence: every instruction agrees but for the destructor of `char_handler`: retail expands t_counted_object::
-// remove_reference in it, ours calls it. Four more statements anywhere in the body would give the inliner the budget for
-// it; the 2002 build, which sets m_modal_result in front of the loop, does not show what Complete added.
 VA(0x00720c80, 0x486)
 int t_window::run_modal(bool keep_handlers)
 {

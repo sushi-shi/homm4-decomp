@@ -137,3 +137,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "signal"
 source = "src/game/signal.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "thread"
+source = "src/game/thread.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

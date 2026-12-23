@@ -30,9 +30,15 @@ void          paint_window_transparency(t_window* window, t_screen_point origin,
 void          process_message();
 void          set_char_pressed_handler(t_char_pressed_handler handler);
 void          set_key_pressed_handler(t_key_pressed_handler handler);
+void          set_left_button_double_clicked_handler(t_mouse_event_handler handler);
+void          set_left_button_down_handler(t_mouse_event_handler handler);
 void          set_left_button_handlers(t_mouse_event_handler const& down, t_mouse_event_handler const& up,
                                        t_mouse_event_handler const& double_clicked);
+void          set_left_button_up_handler(t_mouse_event_handler handler);
+void          set_right_button_double_clicked_handler(t_mouse_event_handler handler);
+void          set_right_button_down_handler(t_mouse_event_handler handler);
 void          set_right_button_handlers(t_mouse_event_handler const& down, t_mouse_event_handler const& up,
                                         t_mouse_event_handler const& double_clicked);
+void          set_right_button_up_handler(t_mouse_event_handler handler);
 
 #endif

@@ -4,7 +4,13 @@
 
 enum t_key_code;
 
-// The modifiers are 1 for the control key, 2 for the alt key and 4 for the shift key.
+enum t_key_modifier
+{
+	k_control_modifier = 1,
+	k_alt_modifier = 2,
+	k_shift_modifier = 4
+};
+
 struct t_key_event
 {
 	t_key_event(char character, unsigned int modifiers);

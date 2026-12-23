@@ -5,5 +5,16 @@
 # identical body alone is no reason: without a row the call costs score.
 rva	name	reason
 0x24d0	??1t_adventure_tile_vertex@@QAE@XZ	an empty destructor; the copy that was kept stands in abbreviate_number, whose only empty function is ?id@?$ctype@G@std@@$E
+0x24d0	??3@YAXPAX0@Z	equal bodies and references; the copy that was kept stands in abbreviate_number
+0x14670	?insert@?$vector@IV?$allocator@I@std@@@std@@QAEXPAIIABI@Z	equal bodies and references; the copy that was kept stands in abstract_tile
+0x14880	?_Destroy@?$vector@IV?$allocator@I@std@@@std@@IAEXPAI0@Z	equal bodies and references; the copy that was kept stands in abstract_tile
+0x2e870	??1?$vector@IV?$allocator@I@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in adv_altar
+0xe8550	?size@?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QBEIXZ	equal bodies and references; the copy that was kept stands in adventure_map
+0xf2da0	?swap@?$vector@IV?$allocator@I@std@@@std@@QAEXAAV12@@Z	equal bodies and references; the copy that was kept stands in adventure_map
+0x118600	?size@?$vector@IV?$allocator@I@std@@@std@@QBEIXZ	equal bodies and references; the copy that was kept stands in ai_combat_data_cache
 0x207690	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ	the pair's destructor only destroys its string, and the string stands first
+0x42e940	?capacity@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIXZ	equal bodies and references; the copy that was kept stands in script_increase_experience
+0x4798f0	?erase@?$vector@IV?$allocator@I@std@@@std@@QAEPAIPAI0@Z	equal bodies and references; the copy that was kept stands in string_table
+0x479b20	?size@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIXZ	equal bodies and references; the copy that was kept stands in string_table
+0x4c9a70	??8std@@YA_NABV?$allocator@D@0@0@Z	equal bodies and references; the copy that was kept stands in underlay_adv_object_image
 0x4dbd90	_free	zcfree calls free and every destructor calls operator delete; both calls go here

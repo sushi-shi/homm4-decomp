@@ -4,6 +4,7 @@
 # unit: the unit of a static, or `-` for a name that every unit may use.
 rva	kind	unit	name
 0x24d0	function	-	?id@?$ctype@G@std@@$E
+0x47de30	function	-	??4t_string_vector@@QAEAAV0@ABV0@@Z
 0x4d3e70	function	-	@deflateInit_@16
 0x4d5410	function	-	@inflateInit_@12
 0x4d5860	function	-	@uncompress@16
@@ -26,6 +27,7 @@ rva	kind	unit	name
 0x599424	data	inftrees	_cplext
 0x5994a0	data	inftrees	_cpdist
 0x599518	data	inftrees	_cpdext
+0x5cf238	data	-	__TI2?AVt_streambuf_read_failure@@
 0x687b08	data	deflate	_?my_version@?1??deflateInit2_@@9@9
 0x687b7c	data	-	_z_errmsg
 0x687c18	data	trees	_static_l_desc

@@ -240,3 +240,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "os_file"
 source = "src/game/os_file.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "shared_file"
+source = "src/game/shared_file.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

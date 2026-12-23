@@ -16,6 +16,7 @@
 #include "uncopyable.h"
 
 class t_adventure_frame;
+class t_adventure_map_window;
 class t_hero;
 class t_town;
 
@@ -32,6 +33,7 @@ public:
 	t_player const& get_current_player() const;
 	int             get_player_number(t_player_color color) const; // less than 0 if nobody plays the color
 	bool            get_boolean_script_variable(std::string const& name, bool& value) const;
+	t_adventure_map_window* get_map_window() const;
 	t_hero*         get_mapped_hero(std::string const& name); // 0 if the map has no hero of this name
 	t_hero const*   get_mapped_hero(std::string const& name) const;
 	t_town*         get_mapped_town(std::string const& name);
@@ -39,6 +41,8 @@ public:
 	bool            get_numeric_script_variable(std::string const& name, int& value) const;
 	bool            is_game_over();
 	void            process_continuous_events(t_adventure_frame* frame);
+	void            process_triggerable_events(std::string const& name, t_adventure_frame* frame);
+	void            remove_by_deletion_marker(std::string const& name); // removes the objects with this marker
 	void            set_boolean_script_variable(std::string const& name, bool value);
 	void            set_numeric_script_variable(std::string const& name, int value);
 

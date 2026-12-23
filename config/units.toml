@@ -595,3 +595,33 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "script_player_boolean_expression"
 source = "src/game/script_player_boolean_expression.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_army_boolean_expression"
+source = "src/game/script_army_boolean_expression.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_creatures_in_army"
+source = "src/game/script_creatures_in_army.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_delete_adv_objects"
+source = "src/game/script_delete_adv_objects.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_trigger_event"
+source = "src/game/script_trigger_event.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_question"
+source = "src/game/script_question.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_has_artifact"
+source = "src/game/script_has_artifact.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

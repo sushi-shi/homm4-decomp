@@ -524,6 +524,11 @@ source = "src/game/bitmap_raw.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "bitmap_layer"
+source = "src/game/bitmap_layer.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "script_target_type"
 source = "src/game/script_target_type.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
@@ -581,4 +586,9 @@ flags = "game_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "scrollbar"
 source = "src/game/scrollbar.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "bitmap_group"
+source = "src/game/bitmap_group.cpp"
 flags = "game_o2_ob2_mt_gx_gr"

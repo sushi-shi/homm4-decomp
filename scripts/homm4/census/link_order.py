@@ -1,0 +1,208 @@
+"""homm4.census.link_order - which object of the game every address came from.
+
+LINK placed the objects one behind the other, in the order of their names:
+
+    | unit A: its functions, inline copies, ... template statics | unit B: ... | unit C ...
+                                                                 ^
+    Every object that includes <locale> ends with the same 32-byte initializer
+    of its template statics (`unit$tinit`), and the initializer table of the
+    executable lists all of them in link order. They are the fence posts.
+
+A unit's first function is the first initializer behind the fence post, or its
+first ordinary function that we can name, whichever comes first. The names say
+which object an ordinary function belongs to. An inline function's name says
+nothing: the first unit that needs it keeps the only copy.
+
+    basis  name    an ordinary function, static function or initializer is known
+           order   no function is known, but as many objects as gaps are left here
+           class   only Complete has the unit; a class of its unnamed namespace names it
+           -       only Complete has the unit, and its name is not known: unit_<rva>
+           lib     a library behind the game's objects
+
+    homm4 link-order [--write]   -->  config/retail/link-order.tsv
+"""
+from __future__ import annotations
+
+import argparse
+import re
+import struct
+from bisect import bisect_left, bisect_right
+from collections import Counter, defaultdict
+
+from homm4.core import tables, tsv
+from homm4.core.pe import Pe
+from homm4.core.post_link import VIEW
+
+#: mov cl, [guard]; mov al, 1; test al, cl; jne; or cl, al; mov [guard], cl; push offset; call atexit
+FENCE = re.compile(rb"\x8a\x0d(....)\xb0\x01\x84\xc8\x75\x08\x0a\xc8\x88\x0d\1\x68....\xe8....\x59\xc3", re.S)
+FENCE_SIZE = 0x20
+#: The class names of an unnamed namespace hold the path of the source file.
+SCOPE = re.compile(rb"\.\?A[^\0]*?game\\(\w+)\.\w+?\d+@[^\0]*\0", re.I)
+
+#: What stands behind the game's objects, by the first function of each part.
+LIBRARIES = ((0x4D9850, "imports", "directx"), (0x4D9860, "mss_cleanup", "mss32"), (0x4D98A0, "smartheap", "haw32m"),
+             (0x4DF7B0, "runtime", "libcmt"))
+END = 0x4D3E90          # behind the last object of the game; zlib follows
+
+
+def fences(image: Pe) -> list[int]:
+    """The template-static initializers that the initializer table lists."""
+    text = image.read(image.text.rva, image.text.size)
+    guards = Counter(match[1] for match in FENCE.finditer(text))
+    guard, _ = guards.most_common(1)[0]     # other statics have such code too, each with its own guard
+    found = [image.text.rva + match.start() for match in FENCE.finditer(text) if match[1] == guard]
+    if initializers(image).keys() < set(found):
+        raise SystemExit("[link-order] a template-static initializer is not in the initializer table")
+    return found
+
+
+def initializers(image: Pe) -> dict[int, int]:
+    """The table of static initializers (.CRT$XC*) at the start of .data: function -> place."""
+    at, table = image.section(".data").rva, {}
+    while image.dword(at) == 0:
+        at += 4
+    while value := image.dword(at):
+        table[value - image.base] = len(table)
+        at += 4
+    return table
+
+
+def in_order(places: list[int]) -> set[int]:
+    """Indices of a longest subsequence that never falls."""
+    ends, last, before = [], [], []
+    for index, place in enumerate(places):
+        at = bisect_right(ends, place)
+        ends[at:at + 1], last[at:at + 1] = [place], [index]
+        before.append(last[at - 1] if at else None)
+    kept, index = set(), last[-1]
+    while index is not None:
+        kept.add(index)
+        index = before[index]
+    return kept
+
+
+def unnamed_classes(image: Pe) -> dict[str, set[int]]:
+    """unit -> the virtual functions of the classes in its unnamed namespace."""
+    words, result = defaultdict(list), defaultdict(set)
+    for name in (".rdata", ".data"):
+        section = image.section(name)
+        data = image.read(section.rva, section.stored // 4 * 4)
+        for index, (value,) in enumerate(struct.iter_unpack("<I", data)):
+            words[value - image.base].append(section.rva + 4 * index)
+    section = image.section(".data")
+    for match in SCOPE.finditer(image.read(section.rva, section.stored)):
+        descriptor = section.rva + match.start() - 8
+        for field in words[descriptor]:
+            for slot in words[field - 12]:      # the locator in front of a vftable
+                at = slot + 4
+                while image.in_text(function := image.dword(at) - image.base):
+                    result[match[1].decode().lower()].add(function)
+                    at += 4
+    return result
+
+
+def derive(image: Pe) -> list[tuple[str, int, str, str]]:
+    starts = [function.rva for function in tables.functions()]
+    units = [unit for unit, lib, _ in tables.debug_units() if lib == "-"]
+    place = {unit: index for index, unit in enumerate(units)}
+    fenced = {unit for unit, _, fence in tables.debug_units() if fence}
+    posts, table = fences(image), initializers(image)
+    known = [(name.rva, place[name.unit]) for _, name in sorted(tables.names().items())
+             if name.kind in ("ordinary", "static", "init") and name.unit in place and name.rva < END]
+    kept = in_order([unit for _, unit in known])
+    print(f"[link-order] {len(known):,} functions name their object; {len(known) - len(kept)} are out of order "
+          "(folded, or no longer ordinary)")
+    first, holds = {}, defaultdict(list)
+    for index in sorted(kept):
+        rva, unit = known[index]
+        first.setdefault(unit, rva)
+    segment = {unit: bisect_left(posts, rva) for unit, rva in first.items()}
+    for unit, at in segment.items():
+        holds[at].append(unit)
+    result = {unit: (rva, "name") for unit, rva in first.items()}
+    entries = sorted(table)
+
+    def opening(at: int, limit: int) -> int:
+        """The first initializer behind fence post `at` - 1, or `limit` when none is in front of it."""
+        low = posts[at - 1] + FENCE_SIZE if at else image.text.rva
+        found = bisect_left(entries, low)
+        return min(limit, entries[found]) if found < len(entries) else limit
+
+    for at, inside in holds.items():
+        unit = min(inside)
+        result[unit] = (opening(at, first[unit]), "name")
+
+    def behind(gap: int) -> list[int]:
+        """The functions from fence post `gap` - 1 up to and with fence post `gap`."""
+        return starts[bisect_left(starts, posts[gap - 1] + FENCE_SIZE):bisect_right(starts, posts[gap])]
+
+    def around(gap: int) -> tuple[int, int]:
+        """The nearest units of the debug map on both sides of an empty gap."""
+        return (max((unit for at, inside in holds.items() if at < gap for unit in inside), default=-1),
+                min((unit for at, inside in holds.items() if at > gap for unit in inside), default=len(units)))
+
+    empty = [at for at in range(len(posts)) if at not in holds]
+    classes = {unit: members for unit, members in unnamed_classes(image).items() if unit not in place}
+    owner = {}
+    for unit, members in classes.items():
+        # The first gap in the alphabet's place: inline functions may stand behind the unit's own fence post.
+        for gap in empty:
+            low, high = around(gap)
+            if units[low] < unit < units[high] and members & set(behind(gap)):
+                owner[gap] = unit
+                break
+    inline = {name.rva for name in tables.names().values() if name.kind == "inline"}
+    extra = []
+    for at in empty:
+        if at and at - 1 in empty:
+            continue
+        run = [at]
+        while run[-1] + 1 in empty:
+            run.append(run[-1] + 1)
+        low, high = around(at)
+        lost = [unit for unit in range(low + 1, high) if units[unit] in fenced]
+        for index, gap in enumerate(run):
+            start = opening(gap, posts[gap])
+            if start == posts[gap]:
+                # No initializer of its own. Inline functions behind a fence post still belong
+                # to the object in front of it.
+                before = classes.get(owner.get(gap - 1), set())
+                start = next(rva for rva in behind(gap) if rva not in inline and rva not in before)
+            if len(lost) == len(run):
+                result[lost[index]] = (start, "order")
+            elif gap in owner:
+                extra.append((owner[gap], start, "-", "class"))
+            else:
+                extra.append((f"unit_{start:x}", start, "-", "-"))
+    missing = [units[unit] for unit in range(len(units)) if unit not in result]
+    rows = [(units[unit], start, "-", basis) for unit, (start, basis) in result.items()] + extra
+    zlib = {name.unit: name.rva for _, name in sorted(tables.names().items(), reverse=True)
+            if name.unit in {unit for unit, lib, _ in tables.debug_units() if lib == "zlib"}
+            and END <= name.rva < LIBRARIES[0][0]}
+    rows += [(unit, start, "zlib", "name") for unit, start in zlib.items()]
+    rows += [(unit, start, lib, "lib") for start, unit, lib in LIBRARIES]
+    print(f"[link-order] {len(posts)} objects end with a fence post, {len(fenced)} did in the debug map")
+    print(f"[link-order] {len(missing)} objects of the debug map have no function here: {', '.join(missing)}")
+    return sorted(rows, key=lambda row: row[1])
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="homm4 link-order", description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--write", action="store_true", help="replace the table")
+    args = parser.parse_args(argv)
+    rows = derive(Pe(VIEW))
+    bases = Counter(basis for *_, basis in rows)
+    print(f"[link-order] {len(rows)} units: " + ", ".join(f"{count} {basis}" for basis, count in bases.items()))
+    new = [unit for unit, _, lib, basis in rows if basis in ("class", "-")]
+    print(f"[link-order] only Complete has {len(new)}: {', '.join(new)}")
+    if args.write:
+        tsv.write(tables.LINK_ORDER, ["unit", "start", "lib", "basis"],
+                  ((unit, f"{start:#x}", lib, basis) for unit, start, lib, basis in rows),
+                  "Written by `homm4 link-order --write`; do not edit. A unit owns every address\n"
+                  "from its start to the next start. basis: see `homm4 link-order --help`.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

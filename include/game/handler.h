@@ -98,6 +98,10 @@ public:
 	{
 		return t_counted_ptr<t_handler_base>::operator t_handler_base*();
 	}
+	t_handler_base* get() const
+	{
+		return t_counted_ptr<t_handler_base>::operator t_handler_base*();
+	}
 };
 
 template <class t_arg_1>
@@ -125,6 +129,10 @@ public:
 			(**this)(arg_1);
 	}
 	operator t_handler_base_1<t_arg_1>*() const
+	{
+		return t_counted_ptr<t_handler_base_1<t_arg_1> >::operator t_handler_base_1<t_arg_1>*();
+	}
+	t_handler_base_1<t_arg_1>* get() const
 	{
 		return t_counted_ptr<t_handler_base_1<t_arg_1> >::operator t_handler_base_1<t_arg_1>*();
 	}
@@ -158,6 +166,10 @@ public:
 	{
 		return t_counted_ptr<t_handler_base_2<t_arg_1, t_arg_2> >::operator t_handler_base_2<t_arg_1, t_arg_2>*();
 	}
+	t_handler_base_2<t_arg_1, t_arg_2>* get() const
+	{
+		return t_counted_ptr<t_handler_base_2<t_arg_1, t_arg_2> >::operator t_handler_base_2<t_arg_1, t_arg_2>*();
+	}
 };
 
 template <class t_arg_1, class t_arg_2, class t_arg_3>
@@ -185,6 +197,10 @@ public:
 			(**this)(arg_1, arg_2, arg_3);
 	}
 	operator t_handler_base_3<t_arg_1, t_arg_2, t_arg_3>*() const
+	{
+		return t_counted_ptr<t_handler_base_3<t_arg_1, t_arg_2, t_arg_3> >::operator t_handler_base_3<t_arg_1, t_arg_2, t_arg_3>*();
+	}
+	t_handler_base_3<t_arg_1, t_arg_2, t_arg_3>* get() const
 	{
 		return t_counted_ptr<t_handler_base_3<t_arg_1, t_arg_2, t_arg_3> >::operator t_handler_base_3<t_arg_1, t_arg_2, t_arg_3>*();
 	}

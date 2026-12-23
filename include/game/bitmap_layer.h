@@ -29,6 +29,10 @@ public:
 	{
 		return m_alpha_depth;
 	}
+	int get_height() const
+	{
+		return m_rect.height();
+	}
 	std::string const& get_name() const
 	{
 		return m_name;
@@ -36,6 +40,10 @@ public:
 	t_screen_rect get_rect() const
 	{
 		return m_rect;
+	}
+	int get_width() const
+	{
+		return m_rect.width();
 	}
 	virtual void set_block_alpha();
 

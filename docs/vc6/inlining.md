@@ -71,8 +71,7 @@ Here the source had `t_screen_point origin(0, 0);` where the original assigns th
 The last lines come from working out the decisions again, with up to 600 tuples more or fewer in the function itself and
 up to 12 sites more or fewer at its end:
 
-- **"One change gives all of them"**: every call that such a change can move is
-  then the original's. One missing statement is a likely reason.
+- **"One change gives all of them"**: every call that such a change can move is then the original's. One missing statement is a likely reason.
 - **"The first of them needs ..."**: there is more than one reason. Find the first one and run it again.
 - **"No change of its length or of its end alone gives the first of them"**: the reason stands before the mark.
 

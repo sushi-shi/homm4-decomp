@@ -6,6 +6,7 @@ use homm4_resource::{
 };
 
 use crate::archive::Failure;
+use crate::campaign;
 
 /// Reads one file of a kind and says how many bytes its reader used, or nothing if there is no reader.
 pub fn read(kind: &str, bytes: &[u8]) -> Option<Result<usize, Failure>> {
@@ -20,6 +21,8 @@ pub fn read(kind: &str, bytes: &[u8]) -> Option<Result<usize, Failure>> {
         "sound" => Sound::read(&mut reader).map(drop),
         "strings" => StringTable::read(&mut reader).map(drop),
         "table" => Table::read(&mut reader).map(drop),
+        "game_maps" => return Some(campaign::file(bytes).and_then(|file| campaign::read(&file)).map(|_| bytes.len())),
+        "h4c" => return Some(campaign::read(bytes)),
         _ => return None,
     };
     Some(result.map(|()| reader.at()).map_err(|error| error.to_string()))

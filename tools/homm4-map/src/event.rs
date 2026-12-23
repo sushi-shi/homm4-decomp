@@ -1,0 +1,291 @@
+//! Events: scripts, and when and for whom they happen.
+//!
+//! ```text
+//! script       version(2)  action
+//! discrete     script  text  materials(7 x 4)
+//! timed        discrete  text  day(2)  every(2)
+//! triggerable  discrete  name
+//! continuous   script  text
+//! ```
+//!
+//! An event of the whole map or of one object has a version(2) in front that must be 0, and behind it two bytes with
+//! the players it is for: one bit for each colour, and one each for humans and computers.
+
+use homm4_read::Reader;
+
+use crate::script::{materials, Place};
+use crate::{counted, flag, version16, Action, Colour, Error, Items};
+
+/// An action with the version that its whole tree was written with.
+///
+/// Follows `t_script_event::read_from_map` at `0x00827ef0`.
+#[derive(Clone, Copy, Debug)]
+pub struct Script<'a> {
+    /// The version. The game takes any number.
+    pub version: u16,
+    /// What happens.
+    pub action: Action<'a>,
+}
+
+impl<'a> Script<'a> {
+    pub(crate) fn read(reader: &mut Reader<'a>) -> Result<Self, Error> {
+        let version = reader.u16()?;
+        Ok(Self { version, action: Action::read(reader, Place::top(version))? })
+    }
+}
+
+/// An event that happens at one moment.
+///
+/// Follows `t_discrete_event::read_from_map` at `0x00705e20`; `execute_effects` at `0x00705ca0` uses text and materials.
+#[derive(Clone, Copy, Debug)]
+pub struct Discrete<'a> {
+    /// What happens.
+    pub script: Script<'a>,
+    /// Shown to a human together with the materials, unless it is empty.
+    pub text: &'a [u8],
+    /// What the player gets of each of the seven materials.
+    pub materials: [i32; 7],
+}
+
+impl<'a> Discrete<'a> {
+    fn read(reader: &mut Reader<'a>) -> Result<Self, Error> {
+        Ok(Self { script: Script::read(reader)?, text: reader.string16()?, materials: materials(reader)? })
+    }
+}
+
+/// An event of the calendar.
+///
+/// Follows `t_timed_event::read_from_map` at `0x0088c700` and `is_active_on_day` at `0x0088c630`.
+#[derive(Clone, Copy, Debug)]
+pub struct Timed<'a> {
+    /// The event.
+    pub event: Discrete<'a>,
+    /// The game reads this text and throws it away.
+    pub unused: &'a [u8],
+    /// The day it happens for the first time; the first day of a game is 1.
+    pub day: u16,
+    /// It happens again after so many days; 0 for never.
+    pub every: u16,
+}
+
+impl<'a> Timed<'a> {
+    fn read(reader: &mut Reader<'a>) -> Result<Self, Error> {
+        let event = Discrete::read(reader)?;
+        Ok(Self { event, unused: reader.string16()?, day: reader.u16()?, every: reader.u16()? })
+    }
+}
+
+/// An event that a script calls by its name.
+///
+/// Follows `t_triggerable_event::read_from_map` at `0x008c8db0`.
+#[derive(Clone, Copy, Debug)]
+pub struct Triggerable<'a> {
+    /// The event.
+    pub event: Discrete<'a>,
+    /// The name.
+    pub name: &'a [u8],
+}
+
+impl<'a> Triggerable<'a> {
+    fn read(reader: &mut Reader<'a>) -> Result<Self, Error> {
+        Ok(Self { event: Discrete::read(reader)?, name: reader.string16()? })
+    }
+}
+
+/// An event that is tried again and again, so its script begins with a condition.
+///
+/// Follows `t_continuous_event::read_from_map` at `0x0063bda0`.
+#[derive(Clone, Copy, Debug)]
+pub struct Continuous<'a> {
+    /// What happens.
+    pub script: Script<'a>,
+    /// Meaning unknown.
+    pub text: &'a [u8],
+}
+
+impl<'a> Continuous<'a> {
+    fn read(reader: &mut Reader<'a>) -> Result<Self, Error> {
+        Ok(Self { script: Script::read(reader)?, text: reader.string16()? })
+    }
+}
+
+/// Which players an event is for; `t_ownable_event::ownership_test` at `0x007d2d70`.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Players {
+    colours: u8,
+    minds: u8,
+}
+
+impl Players {
+    /// Everybody, as the game takes it where a file has no players.
+    const ALL: Self = Self { colours: 0x3f, minds: 3 };
+
+    fn read(reader: &mut Reader<'_>) -> Result<Self, Error> {
+        Ok(Self { colours: reader.u8()?, minds: reader.u8()? })
+    }
+
+    /// The colours.
+    pub fn colours(self) -> impl Iterator<Item = Colour> {
+        (0..6).filter(move |colour| self.colours >> colour & 1 != 0).filter_map(Colour::new)
+    }
+
+    /// Whether it is for objects of nobody. Events of the whole map do not have this.
+    #[must_use]
+    pub const fn nobody(self) -> bool {
+        self.colours & 0x40 != 0
+    }
+
+    /// Whether it is for humans.
+    #[must_use]
+    pub const fn humans(self) -> bool {
+        self.minds & 1 != 0
+    }
+
+    /// Whether it is for computers.
+    #[must_use]
+    pub const fn computers(self) -> bool {
+        self.minds & 2 != 0
+    }
+}
+
+/// An event of the calendar for players of the map; `t_global_timed_event::read_from_map` at `0x00726af0`.
+#[derive(Clone, Copy, Debug)]
+pub struct ForPlayers<'a> {
+    /// The event.
+    pub event: Timed<'a>,
+    /// The players.
+    pub players: Players,
+}
+
+impl<'a> ForPlayers<'a> {
+    pub(crate) fn read(reader: &mut Reader<'a>, (): ()) -> Result<Self, Error> {
+        version16(reader, "a timed event", 0)?;
+        Ok(Self { event: Timed::read(reader)?, players: Players::read(reader)? })
+    }
+}
+
+impl<'a> Triggerable<'a> {
+    /// Follows `t_global_triggerable_event::read_from_map` at `0x00726d70`.
+    pub(crate) fn global(reader: &mut Reader<'a>, (): ()) -> Result<Self, Error> {
+        version16(reader, "a triggerable event", 0)?;
+        Self::read(reader)
+    }
+}
+
+impl<'a> Continuous<'a> {
+    /// Follows `t_global_continuous_event::read_from_map` at `0x00726de0`.
+    pub(crate) fn global(reader: &mut Reader<'a>, (): ()) -> Result<Self, Error> {
+        version16(reader, "a continuous event", 0)?;
+        Self::read(reader)
+    }
+}
+
+/// An event for the place on the map with the same name, see [`Body::Named`](crate::Body::Named).
+///
+/// Follows `t_global_placed_event::read_from_map` at `0x00726f90`.
+#[derive(Clone, Copy, Debug)]
+pub struct GlobalPlaced<'a> {
+    /// The event.
+    pub event: Discrete<'a>,
+    /// The players; from version 1.
+    pub players: Players,
+    /// The name.
+    pub name: &'a [u8],
+}
+
+impl<'a> GlobalPlaced<'a> {
+    pub(crate) fn read(reader: &mut Reader<'a>, (): ()) -> Result<Self, Error> {
+        let version = version16(reader, "a placed event", 1)?;
+        let event = Discrete::read(reader)?;
+        let players = if version >= 1 { Players::read(reader)? } else { Players::ALL };
+        Ok(Self { event, players, name: reader.string16()? })
+    }
+}
+
+/// An event of an object, for some of its owners.
+#[derive(Clone, Copy, Debug)]
+pub struct ForOwners<T> {
+    /// The event.
+    pub event: T,
+    /// The owners.
+    pub owners: Players,
+}
+
+/// Reads an event of an object with the version in front and the owners behind it.
+fn for_owners<'a, T>(
+    reader: &mut Reader<'a>,
+    read: fn(&mut Reader<'a>) -> Result<T, Error>,
+) -> Result<ForOwners<T>, Error> {
+    version16(reader, "an event of an object", 0)?;
+    Ok(ForOwners { event: read(reader)?, owners: Players::read(reader)? })
+}
+
+/// A continuous event of an object; `t_ownable_continuous_event::read_from_map` at `0x007d37f0`.
+#[derive(Clone, Copy, Debug)]
+pub struct OwnedContinuous<'a> {
+    /// The event.
+    pub event: Continuous<'a>,
+    /// Meaning unknown.
+    pub flag: bool,
+    /// The owners.
+    pub owners: Players,
+}
+
+impl<'a> OwnedContinuous<'a> {
+    fn read(reader: &mut Reader<'a>, (): ()) -> Result<Self, Error> {
+        version16(reader, "an event of an object", 0)?;
+        Ok(Self { event: Continuous::read(reader)?, flag: flag(reader)?, owners: Players::read(reader)? })
+    }
+}
+
+/// An event of an object that a script calls; `t_ownable_triggerable_event::read_from_map` at `0x007d3530`.
+pub(crate) fn owned_triggerable<'a>(reader: &mut Reader<'a>, (): ()) -> Result<ForOwners<Triggerable<'a>>, Error> {
+    for_owners(reader, Triggerable::read)
+}
+
+/// The events of an army, a hero, a town, a mine or a garrison.
+#[derive(Clone, Copy, Debug)]
+pub struct Events<'a> {
+    /// Those that happen by themselves:
+    ///
+    /// | number | hero                | army         | town, mine, garrison              |
+    /// |--------|---------------------|--------------|-----------------------------------|
+    /// | 0      | before a combat     | is met       | is attacked                       |
+    /// | 1      | after a combat      | is defeated  | is taken                          |
+    /// | 2      | after a combat won  | wins         | the attack is beaten back         |
+    /// | 3      |                     |              | is visited by an army of its owner|
+    pub built_in: Items<'a, ForOwners<Discrete<'a>>>,
+    /// Those of the calendar.
+    pub timed: Items<'a, ForOwners<Timed<'a>>>,
+    /// Those that a script calls.
+    pub triggerable: Items<'a, ForOwners<Triggerable<'a>>>,
+    /// Those that are tried again and again.
+    pub continuous: Items<'a, OwnedContinuous<'a>>,
+}
+
+/// In which order the lists of an object lie in the file.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum Order {
+    /// Three events that happen by themselves, timed, triggerable, continuous: armies and heroes.
+    Army,
+    /// Four of them, timed, triggerable, continuous: towns.
+    Town,
+    /// Four of them, continuous, timed, triggerable: mines and garrisons.
+    Garrison,
+}
+
+impl<'a> Events<'a> {
+    pub(crate) fn read(reader: &mut Reader<'a>, order: Order) -> Result<Self, Error> {
+        let built_in = Items::read(reader, if order == Order::Army { 3 } else { 4 }, (), |reader, ()| {
+            for_owners(reader, Discrete::read)
+        })?;
+        let first = if order == Order::Garrison { Some(counted(reader, (), OwnedContinuous::read)?) } else { None };
+        let timed = counted(reader, (), |reader, ()| for_owners(reader, Timed::read))?;
+        let triggerable = counted(reader, (), owned_triggerable)?;
+        let continuous = match first {
+            Some(continuous) => continuous,
+            None => counted(reader, (), OwnedContinuous::read)?,
+        };
+        Ok(Self { built_in, timed, triggerable, continuous })
+    }
+}

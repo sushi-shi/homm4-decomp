@@ -13,6 +13,7 @@
 //! FILE is an archive or a file that the game keeps outside of them.
 
 mod archive;
+mod campaign;
 mod census;
 mod fields;
 mod loose;

@@ -22,6 +22,7 @@ impl File {
         let name = path.file_name()?.to_string_lossy().to_lowercase();
         let (kind, packed) = match name.rsplit_once('.')? {
             ("high_scores", "dat") => ("high_scores", true),
+            (_, "h4c") => ("h4c", false),
             _ => return None,
         };
         Some(Self { path: path.to_owned(), kind, packed })

@@ -364,6 +364,7 @@ rva	kind	unit	name
 0x6d3d98	data	-	?k_factory@?$t_script_boolean_expression_base@$0BG@Vt_script_expression_true@@@@0V?$t_script_boolean_expression_factory@$0BG@@@B
 0x6d3d9c	data	-	??_B?1???k_factory@?$t_script_boolean_expression_base@$04Vt_script_expression_false@@@@$D@@9@51
 0x6d3da0	data	-	?k_factory@?$t_script_boolean_expression_base@$04Vt_script_expression_false@@@@0V?$t_script_boolean_expression_factory@$04@@B
+0x6d3fe9	data	convert_16_bit	??_B?1??get_pixel_mask_viewer_ptrs@?%C:\Work\game\convert_16_bit.cpp2494427433@@YAAAV?$t_vector_set@PAVt_pixel_mask_viewer@@U?$less@PAVt_pixel_mask_viewer@@@std@@V?$allocator@PAVt_pixel_mask_viewer@@@3@@@XZ@51
 0x6d4000	data	cache_base	??_B?1??get_free_list@?%C:\Work\game\cache_base.cpp2323912537@@YAAAVt_cache_base_list@@XZ@51
 0x6d417a	data	-	??_B?1???id@?$codecvt@DDH@std@@$D@@9@51
 0x6d4200	data	-	?g_factory_ptr_table@?$t_expression_type_details@Vt_abstract_script_boolean_expression@@@?%C:\Work\game\abstract_script_expression.cpp183311773@@0PAPBV?$t_abstract_script_expression_factory@Vt_abstract_script_boolean_expression@@@@A

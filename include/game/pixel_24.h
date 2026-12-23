@@ -11,6 +11,11 @@ struct t_pixel_24
 		: blue(new_blue), green(new_green), red(new_red)
 	{
 	}
+	// Red stands in the bits 16 to 23, as in Direct Draw.
+	t_pixel_24(unsigned long color)
+		: blue(color), green(color >> 8), red(color >> 16)
+	{
+	}
 
 	unsigned char blue;
 	unsigned char green;

@@ -1,0 +1,203 @@
+"""homm4.compile.claims - which compiled function is which definition, and which address it claims.
+
+    VA(0x00401450, 0x20b)                       the claim: address and size
+    static std::string insert_commas(int n)
+    {                                           <- line 57 of the .bf record that /Zd puts
+        ...                                        into the object beside the function's name
+
+The compiler itself says which name a definition got: every function in the
+object has its source file and the line of its opening brace. So nothing here
+parses C++; it finds the brace on that line, the claim lines above the
+definition, and hashes the definition's tokens for the ledger.
+
+    build/objdiff/base/<unit>.obj + its sources  -->  build/gen/claims/<unit>.tsv
+
+    kind  function  a definition in our sources (`rva` is `-` when it claims none)
+          init      a static initializer, `_$E12`: the n-th of the object is the n-th that the
+                    executable's initializer table lists for the unit
+          data      DATA(0x...) above a variable
+"""
+from __future__ import annotations
+
+import argparse
+import re
+from bisect import bisect_right
+from collections import defaultdict
+from functools import cache
+from pathlib import Path
+from typing import NamedTuple
+
+from homm4.census.link_order import initializers
+from homm4.compile.cc import BASE
+from homm4.core import coff, cpp_tokens, tables, tsv, wine
+from homm4.core.pe import Pe
+from homm4.core.post_link import VIEW
+from homm4.core.project import ROOT, sources
+
+CLAIMS = ROOT / "build/gen/claims"
+HEADER = ["rva", "size", "name", "kind", "file", "line", "hash"]
+#: Macros of include/game/va.h that stand above a definition.
+MACROS = {"VA", "DATA"}
+
+
+class Definition(NamedTuple):
+    claims: tuple[tuple[str, ...], ...]     # (macro, argument, ...)
+    line: int
+    hash: str
+
+
+class Tokens:
+    """The tokens of one source file without comments and spaces."""
+
+    def __init__(self, path: Path):
+        self.path, self.text = path, path.read_text("latin-1")
+        self.items = [t for t in cpp_tokens.tokens(self.text) if t.kind not in ("comment", "space")]
+        self.starts = [0, *(match.end() for match in re.finditer("\n", self.text))]
+        self.lines = [bisect_right(self.starts, token.start) for token in self.items]
+
+    def claims(self, at: int) -> tuple[tuple[tuple[str, ...], ...], int]:
+        """The claim macros that start at token `at`, and the token behind them."""
+        found = []
+        while self.items[at].text in MACROS and self.items[at + 1].text == "(":
+            end = next(i for i in range(at, len(self.items)) if self.items[i].text == ")")
+            found.append(tuple(self.items[i].text for i in range(at, end) if self.items[i].text not in "(,"))
+            at = end + 1
+        return tuple(found), at
+
+    def directive(self, at: int) -> bool:
+        """Whether token `at` stands on a preprocessor line."""
+        return self.text[self.starts[self.lines[at] - 1]:].lstrip().startswith("#")
+
+    def definition(self, line: int) -> Definition | None:
+        """The function whose body opens on `line`."""
+        low, high = bisect_right(self.lines, line - 1), bisect_right(self.lines, line)
+        braces = [i for i in range(low, high) if self.items[i].text == "{"]
+        brace = next((i for i in braces if self.items[i - 1].text in (")", "const", "try")), None)
+        if brace is None:
+            # zlib's parameters are declared behind the parenthesis: `f(a) int a; {`.
+            if low not in braces:
+                return None
+            brace = low
+        start = brace
+        while start and not self.directive(start - 1) and self.items[start - 1].text not in (";", "{", "}"):
+            if self.items[start - 1].text == ":" and self.items[start - 2].text in ("public", "protected", "private"):
+                break
+            start -= 1
+        end = self.closing(brace)
+        claims, start = self.claims(start)
+        text = self.text[self.items[start].start:self.items[end].end]
+        return Definition(claims, self.lines[start], cpp_tokens.fingerprint(text))
+
+    def closing(self, brace: int) -> int:
+        depth = 0
+        for at in range(brace, len(self.items)):
+            depth += {"{": 1, "}": -1}.get(self.items[at].text, 0)
+            if not depth:
+                return at
+        # Both branches of an #if open a brace: take the first `}` that starts a line.
+        return next(at for at in range(brace, len(self.items))
+                    if self.items[at].text == "}" and self.items[at].start in self.starts)
+
+    def of(self, macro: str) -> list[int]:
+        """The tokens that open a claim of this kind; its #define is none."""
+        return [at for at, token in enumerate(self.items) if token.text == macro and not self.directive(at)]
+
+
+@cache
+def tokens(path: Path) -> Tokens:
+    return Tokens(path)
+
+
+def functions(object_: coff.Coff) -> list[tuple[coff.Symbol, Path | None, int]]:
+    """(symbol, project file or None, line of the opening brace) of each function."""
+    places = {wine.drive(path).lower(): path for folder in (ROOT / "src/game", ROOT / "include", ROOT / "vendor")
+              for path in folder.rglob("*") if path.is_file()}
+    file, waiting, found = None, None, []
+    for symbol in object_.symbols:
+        if symbol.storage == coff.FILE:
+            name = symbol.aux.rstrip(b"\0").decode("latin-1")
+            file = places.get(name.lower())
+        elif symbol.type == coff.FUNCTION_TYPE and symbol.section > 0:
+            waiting = symbol
+        elif symbol.name == ".bf" and waiting is not None:
+            found.append((waiting, file, int.from_bytes(symbol.aux[4:6], "little")))
+            waiting = None
+    return found
+
+
+def initializer_rows(unit: str, object_: coff.Coff) -> list[list[object]]:
+    ours = [fixup.symbol.name for section in object_.sections if section.name == ".CRT$XCU"
+            for fixup in sorted(section.relocations, key=lambda fixup: fixup.offset)]
+    retail = [rva for rva in initializers(Pe(VIEW)) if tables.unit_of(rva) == unit]
+    if len(ours) != len(retail):
+        print(f"[claims] {unit}: {len(ours)} static initializers, the executable has {len(retail)}: "
+              "they stay unpaired")
+        return []
+    sizes = {function.rva: function.size for function in tables.functions()}
+    return [[f"{rva:#x}", f"{sizes[rva]:#x}", name, "init", "-", "-", "-"] for rva, name in zip(retail, ours)]
+
+
+def data_rows(object_: coff.Coff, files: set[Path]) -> list[list[object]]:
+    """DATA(address) above a variable: the object's symbol with that identifier."""
+    names = defaultdict(set)
+    for symbol in object_.symbols:
+        if symbol.storage in (coff.EXTERNAL, coff.STATIC) and symbol.type != coff.FUNCTION_TYPE:
+            match = re.match(r"\?(\w+)@|_(\w+)$", symbol.name)
+            if match:
+                names[match[1] or match[2]].add(symbol.name)
+    rows = []
+    for path in sorted(files):
+        text = tokens(path)
+        for at in text.of("DATA"):
+            (_, address), = text.claims(at)[0]
+            words = []
+            for token in text.items[text.claims(at)[1]:]:
+                if token.text in (";", "=", "(", "["):
+                    break
+                words.append(token)
+            found = names.get(words[-1].text, set())
+            where = f"{path.relative_to(ROOT)}:{text.lines[at]}"
+            if len(found) > 1:
+                raise SystemExit(f"[claims] {where}: {words[-1].text} is several symbols: {', '.join(sorted(found))}")
+            if found:                       # an extern of a header may be unused in this unit
+                rows.append([f"{int(address, 16) - 0x400000:#x}", "-", *found, "data", path.relative_to(ROOT),
+                             text.lines[at], "-"])
+    return rows
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="homm4 claims", description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("unit")
+    unit = parser.parse_args(argv).unit
+    object_ = coff.Coff.read(BASE / f"{unit}.obj")
+    rows, files, used = [], {sources()[unit].path}, set()
+    for symbol, path, line in functions(object_):
+        if path is None:
+            continue                        # a header of the compiler
+        files.add(path)
+        found = tokens(path).definition(line)
+        if found is None:
+            rows.append(["-", "-", symbol.name, "function", path.relative_to(ROOT), line, "-"])
+            continue
+        rva = size = "-"
+        for macro, *arguments in found.claims:
+            if macro == "VA":
+                rva, size = f"{int(arguments[0], 16) - 0x400000:#x}", f"{int(arguments[1], 16):#x}"
+                if (path, line) in used:
+                    raise SystemExit(f"[claims] {path.relative_to(ROOT)}:{line}: VA stands above a template "
+                                     f"with several instances, {symbol.name} among them")
+                used.add((path, line))
+        rows.append([rva, size, symbol.name, "function", path.relative_to(ROOT), found.line, found.hash])
+    own = sources()[unit].path
+    claimed = sum(1 for path, _ in used if path == own)
+    if claimed != len(tokens(own).of("VA")):
+        raise SystemExit(f"[claims] {own.relative_to(ROOT)} has {len(tokens(own).of('VA'))} VA lines, but only "
+                         f"{claimed} stand directly above a function that the object holds")
+    rows += initializer_rows(unit, object_) + data_rows(object_, files)
+    tsv.write(CLAIMS / f"{unit}.tsv", HEADER, rows)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

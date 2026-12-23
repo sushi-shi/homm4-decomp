@@ -72,7 +72,8 @@ def compile_unit(unit: str) -> bool:
     out, record = BASE / f"{unit}.obj", BASE / f"{unit}.obj.key"
     inputs = [row.path, *headers(row.path)]
     program = str(find_ci(tree / "bin", "cl.exe"))
-    search = ";".join(map(wine.drive, [tree / "include", *includes()]))
+    # The original headers stood beside the sources and so came first: the game has a signal.h, as the C library does.
+    search = ";".join(map(wine.drive, [*includes(), tree / "include"]))
     command = [program, *row.flags, "/Zd", f"INCLUDE={search}", wine.drive(row.path)]
     wanted = key(unit, inputs, command, second)
     BASE.mkdir(parents=True, exist_ok=True)

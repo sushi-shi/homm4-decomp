@@ -64,6 +64,15 @@ public:
 	virtual bool has_ability(t_creature_ability ability) const = 0;
 	virtual bool knows_spell(t_spell spell) const = 0;
 	virtual t_artifact remove_backpack(int index) = 0;
+
+	t_hero* get_hero() // 0 for creatures
+	{
+		return const_cast<t_hero*>(get_const_hero());
+	}
+	t_hero const* get_hero() const
+	{
+		return get_const_hero();
+	}
 };
 
 #endif

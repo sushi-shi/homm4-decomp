@@ -528,13 +528,13 @@ script_give_skill	0x42aa40	-	name
 script_give_spell	0x42bda0	-	name
 script_has_artifact	0x42c260	-	name
 script_hero_numeric_expression	0x42cb70	-	name
-script_increase_cur_movement	0x42ce70	-	order
+script_increase_cur_movement	0x42d160	-	order
 script_increase_experience	0x42d550	-	name
 script_logical_expression	0x42ed80	-	name
 script_material_action	0x42fb70	-	name
 script_material_quantity	0x430320	-	name
 script_numeric_literal	0x430650	-	name
-script_player_action	0x4307a0	-	order
+script_player_action	0x4308c0	-	order
 script_player_boolean_expression	0x430e20	-	name
 script_player_number	0x432100	-	order
 script_question	0x432260	-	name

@@ -617,3 +617,88 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "battlefield_preset_map"
 source = "src/game/battlefield_preset_map.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_player_number"
+source = "src/game/script_player_number.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_hero_numeric_expression"
+source = "src/game/script_hero_numeric_expression.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_material_quantity"
+source = "src/game/script_material_quantity.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_player_action"
+source = "src/game/script_player_action.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_simple_action"
+source = "src/game/script_simple_action.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_increase_cur_movement"
+source = "src/game/script_increase_cur_movement.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_variable_expression"
+source = "src/game/script_variable_expression.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_set_variable"
+source = "src/game/script_set_variable.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_specific_hero_boolean_expression"
+source = "src/game/script_specific_hero_boolean_expression.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_player_boolean_expression"
+source = "src/game/script_player_boolean_expression.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_army_boolean_expression"
+source = "src/game/script_army_boolean_expression.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_creatures_in_army"
+source = "src/game/script_creatures_in_army.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_delete_adv_objects"
+source = "src/game/script_delete_adv_objects.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_trigger_event"
+source = "src/game/script_trigger_event.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_question"
+source = "src/game/script_question.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_has_artifact"
+source = "src/game/script_has_artifact.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_artifact_action"
+source = "src/game/script_artifact_action.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

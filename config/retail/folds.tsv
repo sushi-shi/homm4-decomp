@@ -41,6 +41,7 @@ rva	name	reason
 0x198f0	??0?$t_counted_ptr@Vt_abstract_script_numeric_expression@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in abstract_town
 0x198f0	??0?$t_counted_ptr@Vt_drag_object@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in abstract_town
 0x198f0	??0?$t_counted_ptr@Vt_help_balloon@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in abstract_town
+0x198f0	??0?$t_counted_ptr@Vt_memory_window@?%C:\Work\game\memory_window.cpp134425957@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in abstract_town
 0x198f0	??0?$t_counted_ptr@Vt_rect_list_cache@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in abstract_town
 0x198f0	??0?$t_counted_ptr@Vt_window@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in abstract_town
 0x198f0	??0?$t_handler_1@PAVt_button@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in abstract_town
@@ -73,6 +74,7 @@ rva	name	reason
 0x7a010	??1?$t_counted_ptr@Vt_high_scores@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x7a010	??1?$t_counted_ptr@Vt_idle_list@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x7a010	??1?$t_counted_ptr@Vt_memory_buffer_counted@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
+0x7a010	??1?$t_counted_ptr@Vt_memory_window@?%C:\Work\game\memory_window.cpp134425957@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x7a010	??1?$t_counted_ptr@Vt_mouse_window@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x7a010	??1?$t_counted_ptr@Vt_rect_list_cache@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x7a010	??1?$t_counted_ptr@Vt_script_action_execution_context@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai

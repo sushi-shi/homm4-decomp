@@ -88,12 +88,11 @@ impl Fields {
     }
 
     pub fn castle(&mut self, reader: &mut Reader<'_>) -> Result<(), Error> {
-        let Castle { version, items } = Castle::read(reader)?;
-        self.number("version", version);
+        let Castle { items, .. } = Castle::read(reader)?;
         self.number("items", items.len());
         for CastleItem { object, place } in items.iter() {
-            self.text("object", object);
-            self.numbers("place", place);
+            self.text("model", object);
+            self.numbers("position", place);
         }
         Ok(())
     }
@@ -135,13 +134,13 @@ impl Fields {
 
     pub fn sound(&mut self, reader: &mut Reader<'_>) -> Result<(), Error> {
         let sound = Sound::read(reader)?;
-        self.text("encoding", if sound.encoding == Encoding::Pcm { b"pcm" } else { b"mp3" });
+        self.flag("mp3", sound.encoding == Encoding::Mp3);
         self.number("bits per sample", sound.bits_per_sample);
         self.number("channels", sound.channels);
         self.number("samples per second", sound.samples_per_second);
         self.number("size", sound.size);
         self.number("unknown", sound.unknown);
-        self.block("data", sound.data);
+        self.block("samples", sound.data);
         Ok(())
     }
 }

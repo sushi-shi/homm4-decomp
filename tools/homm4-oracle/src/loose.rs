@@ -30,6 +30,11 @@ impl File {
         Some(Self { path: path.to_owned(), kind, packed })
     }
 
+    /// Where the file lies.
+    pub fn path(&self) -> &Path {
+        &self.path
+    }
+
     /// The name with its folders.
     pub fn name(&self) -> String {
         self.path.display().to_string()

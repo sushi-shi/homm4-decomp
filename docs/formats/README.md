@@ -33,11 +33,12 @@ each field has the right value. For that:
     homm4 parity DATA                                        both readers of every kind that has both
     homm4 parity --kind table DATA
 
-    archives --homm4-oracle pack--> <kind>.members --parity.exe-->          <kind>.cxx  \
-                                                   --homm4-oracle fields--> <kind>.rust /  equal, line for line?
+    archives --parity.exe-->          <kind>.cxx  \
+             --homm4-oracle fields--> <kind>.rust /  equal, line for line?
 
 `parity.exe` is `tools/parity/parity.cpp` linked with the objects that `homm4 build` compares with heroes4.exe, and
-runs under Wine. It must come from the original compiler: that way the bytes that read the file are the game's. To add
+runs under Wine. It must come from the original compiler: that way the code that opens an archive, unpacks a member
+and reads it is the game's, byte for byte. The kind `archive` is the directory of an archive itself. To add
 a kind, print its fields in `parity.cpp` and in `homm4-oracle/src/fields/`, each from its own reader's result.
 
 DATA is `Data` of GOG Complete 3.0 (installer 76223). Its archives:
@@ -58,10 +59,10 @@ those of `heroes4.exe`. Members that are only another name for a member are not 
 
 | kind | members | read by | Rust | compared |
 | --- | ---: | --- | --- | --- |
-| archive index | 9 | `t_resource_file_dir::read` 0x00801450 | `homm4-h4r` | |
+| archive index | 9 | `t_resource_file_dir::read` 0x00801450 | `homm4-h4r` | yes |
 | `actor_sequence` | 14,450 | `t_actor_sequence_24::read` 0x0041bf80 | `homm4-image` | |
 | `adv_object` | 2,511 | `t_adv_object_model_24::read` 0x0044d860 | `homm4-image` | |
-| `sound` | 1,061 | `t_sound_header::read` 0x0085b6c0 | `homm4-resource` | |
+| `sound` | 1,061 | `t_sound_header::read` 0x0085b6c0 | `homm4-resource` | yes |
 | `combat_object` | 1,037 | `t_combat_object_model_24::read` 0x00606eb0 | `homm4-image` | |
 | `layers` | 855 | `t_bitmap_group_24::read` 0x0058e2e0 | `homm4-image` | |
 | `animation` | 250 | `t_animation_24::read` 0x0051f4e0 | `homm4-image` | |
@@ -72,7 +73,7 @@ those of `heroes4.exe`. Members that are only another name for a member are not 
 | `battlefield_preset_map` | 23 | `t_battlefield_preset_map::read` 0x00584930 | `homm4-resource` | |
 | `bink` | 22 | `binkw32.dll` | outside the game | |
 | `font` | 21 | `t_font::read` 0x0071bee0 | `homm4-image` | |
-| `castle` | 19 | `t_combat_castle::read` 0x005e8b30 | `homm4-resource` | |
+| `castle` | 19 | `t_combat_castle::read` 0x005e8b30 | `homm4-resource` | yes |
 | `table` | 17 | `t_table::read` 0x0087d820 | `homm4-resource` | yes |
 | `bitmap_raw` | 9 | `t_bitmap_raw_24::read` 0x00599710 | `homm4-image` | |
 | `strings` | 7 | `t_string_table::read` 0x008796e0 | `homm4-resource` | yes |

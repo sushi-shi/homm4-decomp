@@ -1,17 +1,57 @@
 //! What a reader found, one field in a line: the text that is compared with the one of the game's own reader.
 //!
 //! `tools/parity/parity.cpp` describes it and writes the same. [`image`] and [`map`] say how images and maps are
-//! written.
+//! written. The kind `archive` is the directory of an archive itself.
 
 mod image;
 mod map;
 mod small;
 
-use std::fmt::{Display, Write};
+use std::fmt::{Display, Write as _};
+use std::fs::File;
+use std::io::{BufWriter, Write as _};
+use std::path::{Path, PathBuf};
 
+use homm4_h4r::{Content, Entry};
 use homm4_read::Reader;
 
-use crate::archive::Failure;
+use crate::archive::{extent, latin1, Archive, Failure};
+use crate::{census, loose};
+
+/// Writes the fields of every member and loose file of a kind. Holds one of them at a time. Gives the files that have
+/// one.
+pub fn write(archives: &[Archive], files: &[loose::File], kind: &str, path: &Path) -> Result<Vec<PathBuf>, Failure> {
+    let fail = |error: std::io::Error| format!("{}: {error}", path.display());
+    let mut out = BufWriter::new(File::create(path).map_err(fail)?);
+    let mut sources = Vec::new();
+    for archive in archives {
+        if kind == "archive" {
+            let mut fields = Fields(String::new());
+            fields.archive(archive);
+            write!(out, "@ archive {}\n{}", archive.name(), fields.0).map_err(fail)?;
+            sources.push(archive.path().to_owned());
+            continue;
+        }
+        let mut entries = archive.entries();
+        entries.retain(|entry| extent(entry).is_some() && census::kind(entry.name) == kind);
+        entries.sort_by_key(|entry| extent(entry).map(|extent| extent.offset));
+        for entry in &entries {
+            let bytes = archive.unpack(entry, archive.packed(entry)?)?.unwrap_or_default();
+            let fields = fields(kind, &bytes)?;
+            write!(out, "@ {kind} {}/{}\n{fields}", archive.name(), latin1(entry.name)).map_err(fail)?;
+        }
+        if !entries.is_empty() {
+            sources.push(archive.path().to_owned());
+        }
+    }
+    for file in files.iter().filter(|file| file.kind == kind) {
+        let name = file.path().file_name().unwrap_or_default().to_string_lossy();
+        write!(out, "@ {kind} {name}\n{}", fields(kind, &file.bytes()?)?).map_err(fail)?;
+        sources.push(file.path().to_owned());
+    }
+    out.flush().map_err(fail)?;
+    Ok(sources)
+}
 
 /// The fields of a file of a kind, or `refused`.
 ///
@@ -47,6 +87,29 @@ pub fn fields(kind: &str, bytes: &[u8]) -> Result<String, Failure> {
 struct Fields(String);
 
 impl Fields {
+    fn archive(&mut self, archive: &Archive) {
+        let entries = archive.entries();
+        self.number("version", archive.version());
+        self.number("directory", archive.directory());
+        self.number("entries", entries.len());
+        for Entry { name, source, modified, content } in entries {
+            self.text("name", name);
+            self.text("source", source);
+            self.number("date", modified);
+            let (alias, stored) = match content {
+                Content::Alias(target) => (target, None),
+                Content::Stored(extent) => (&b""[..], Some((extent, Some(extent.size), 1))),
+                Content::Gzip { extent, unpacked } => (&b""[..], Some((extent, unpacked, 3))),
+            };
+            self.text("alias", alias);
+            let Some((extent, unpacked, compression)) = stored else { continue };
+            self.number("offset", extent.offset);
+            self.number("length", extent.size);
+            self.number("unpacked", unpacked.map_or_else(|| "unknown".to_owned(), |size| size.to_string()));
+            self.number("compression", compression);
+        }
+    }
+
     fn number(&mut self, label: &str, value: impl Display) {
         self.numbers(label, [value]);
     }

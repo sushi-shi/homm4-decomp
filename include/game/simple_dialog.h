@@ -1,0 +1,15 @@
+#ifndef SIMPLE_DIALOG_H
+#define SIMPLE_DIALOG_H
+
+#include "screen_point.h"
+
+#include <string>
+
+class t_window;
+
+// Shows a text for as long as the right mouse button is down.
+void show_popup_text(std::string text, t_window const* window);
+void show_popup_text(std::string text, t_screen_point point);
+void show_popup_text(std::string text, t_window* parent, t_screen_point point);
+
+#endif

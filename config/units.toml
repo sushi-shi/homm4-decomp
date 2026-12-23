@@ -580,3 +580,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "combat_object_model"
 source = "src/game/combat_object_model.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "combat_header_table"
+source = "src/game/combat_header_table.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

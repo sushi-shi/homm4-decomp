@@ -104,6 +104,11 @@ protected:
 class t_combat_object_model_base : public t_combat_object_model_root
 {
 public:
+	t_combat_object_model_base()
+		: m_footprint_size(0, 0)
+	{
+	}
+
 	bool read(std::streambuf& stream);
 
 	t_map_point_2d const& get_footprint_size() const

@@ -1,0 +1,42 @@
+// The names and the properties of all obstacles of the battlefields, in one file. So the game can choose
+// obstacles without a look into the file of each one.
+//
+// Evidence: the debug map has the names of the classes, the functions and the constants. The names of the
+// members are ours.
+#ifndef COMBAT_HEADER_TABLE_H
+#define COMBAT_HEADER_TABLE_H
+
+#include <streambuf>
+#include <string>
+#include <vector>
+
+#include "combat_object_model_base.h"
+
+struct t_combat_header_obstacle_data
+{
+	std::string                name;
+	t_combat_object_model_base model;
+};
+
+class t_combat_header_table
+{
+public:
+	t_combat_header_table();
+	~t_combat_header_table();
+
+	void fill_obstacle_array(std::vector<t_combat_header_obstacle_data>& obstacles) const;
+	bool read(std::streambuf& stream);
+	// The length takes 32 bits here.
+	void read_string(std::streambuf& stream, std::string& text);
+	long size() const;
+
+private:
+	std::vector<t_combat_header_obstacle_data> m_obstacles;
+	// When the file was made.
+	long m_date[5];
+};
+
+extern std::string const k_combat_header_table_name;
+extern std::string const k_combat_header_table_resource_name;
+
+#endif

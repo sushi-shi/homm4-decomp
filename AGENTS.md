@@ -12,7 +12,8 @@ Lasting rules only: no assignments, queues, dates or percentages in this file.
   proposals: check them against the code before you use them.
 - The debug build is older than Complete. A function missing from it can be new; a function in it can
   be changed or gone.
-- Names of headers, parameters and locals survive nowhere. They are ours.
+- The debug map keeps some header names and the text of about 120 asserts, which name members and locals. Use
+  them. All other names of headers, parameters, members and locals are ours.
 - The verdict is VC6 under Wine with the flags of `config/units.toml`. What proves each flag stands in
   `docs/matching/README.md`.
 

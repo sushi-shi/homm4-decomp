@@ -160,6 +160,7 @@ rva	kind	unit	name
 0x5cf238	data	-	__TI2?AVt_streambuf_read_failure@@
 0x5cf2b0	data	-	__TI2?AVt_streambuf_write_failure@@
 0x5d0218	data	-	__TI3?AVout_of_range@std@@
+0x5e46b8	data	-	__TI3?AV?$t_constructor_failure@V?$t_dib_section@G@@Vruntime_error@std@@@@
 0x6016e0	data	-	__TI3?AV?$t_constructor_failure@Vt_deflate_filter@@Vruntime_error@std@@@@
 0x601870	data	-	__TI3?AVt_data_error@t_inflate_filter@@
 0x601880	data	-	__TI1_N

@@ -565,3 +565,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "scrollbar"
 source = "src/game/scrollbar.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "buffer_window"
+source = "src/game/buffer_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

@@ -15,9 +15,7 @@ template <class t_pixel>
 class t_abstract_bitmap : private t_uncopyable
 {
 public:
-	virtual ~t_abstract_bitmap()
-	{
-	}
+	virtual ~t_abstract_bitmap() = 0;
 
 	// The pixel one line, or a number of lines, below the given one.
 	t_pixel* advance_line(t_pixel* ptr) const
@@ -99,6 +97,11 @@ private:
 	int      m_pitch;
 	t_pixel* m_data_ptr;
 };
+
+template <class t_pixel>
+inline t_abstract_bitmap<t_pixel>::~t_abstract_bitmap()
+{
+}
 
 // A picture that owns its pixels.
 template <class t_pixel>

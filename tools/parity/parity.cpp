@@ -35,6 +35,7 @@
 #define private public
 #define protected public
 #include "adv_actor_model_definition.h"
+#include "bitmap_raw.h"
 #include "combat_actor_model_definition.h"
 #include "combat_castle.h"
 #include "compressed_filter.h"
@@ -127,6 +128,18 @@ namespace
 		fprintf(g_fields, "%s #%d %08x\n", label, size, crc32(0, (unsigned char const*)data, size));
 	}
 
+	// The pixels as the file has them: blue, green, red.
+	void show_rows(t_abstract_bitmap<t_pixel_24> const& bitmap)
+	{
+		t_pixel_24 const* row = bitmap.get_data_ptr();
+
+		for (int y = 0; y < bitmap.get_height(); y++)
+		{
+			block("row", row, bitmap.get_width() * sizeof(t_pixel_24));
+			row = bitmap.advance_line(row);
+		}
+	}
+
 	void show(t_table const& table)
 	{
 		number("rows", table.size());
@@ -187,6 +200,20 @@ namespace
 		}
 		samples.resize(size);
 		block("samples", samples.data(), read(stream, samples.begin(), size));
+		return true;
+	}
+
+	// The game drops two more numbers of the header: the first one, a version, and the size of the pixels in bytes, which
+	// it trusts.
+	bool read_bitmap_raw(std::streambuf& stream)
+	{
+		t_bitmap_raw_24 bitmap;
+
+		if (!bitmap.read(stream, NULL))
+			return false;
+		number("height", bitmap.get_height());
+		number("width", bitmap.get_width());
+		show_rows(bitmap);
 		return true;
 	}
 
@@ -291,6 +318,7 @@ namespace
 
 	t_reader const k_readers[] = {
 		{ "adv_actor", read_adv_actor },
+		{ "bitmap_raw", read_bitmap_raw },
 		{ "castle", read_castle },
 		{ "combat_actor", read_combat_actor },
 		{ "high_scores", read_high_scores },

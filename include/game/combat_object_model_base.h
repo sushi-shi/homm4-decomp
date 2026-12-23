@@ -1,0 +1,128 @@
+// What the battlefield has to know about an obstacle, whatever its pictures are.
+//
+// Evidence: the debug map has the names of the classes and of the functions that read and change the
+// members.
+#ifndef COMBAT_OBJECT_MODEL_BASE_H
+#define COMBAT_OBJECT_MODEL_BASE_H
+
+#include <streambuf>
+
+#include "map_point_2d.h"
+#include "obstacle_type.h"
+
+class t_combat_object_model_root
+{
+public:
+	t_combat_object_model_root()
+		: m_height(0), m_frames_per_second(10), m_ticks_per_frame(100), m_is_underlay(false)
+	{
+		m_blocks_movement = false;
+		m_can_be_destroyed = false;
+		m_can_be_summoned = false;
+		m_hinders_movement = false;
+		m_obscures_vision = false;
+		m_type = k_obstacle_special;
+	}
+	virtual ~t_combat_object_model_root();
+
+	bool blocks_movement() const
+	{
+		return m_blocks_movement;
+	}
+	bool can_be_destroyed() const
+	{
+		return m_can_be_destroyed;
+	}
+	bool can_be_summoned() const
+	{
+		return m_can_be_summoned;
+	}
+	int get_frames_per_second() const
+	{
+		return m_frames_per_second;
+	}
+	int get_height() const
+	{
+		return m_height;
+	}
+	int get_ticks_per_frame() const
+	{
+		return m_ticks_per_frame;
+	}
+	t_obstacle_type get_type() const
+	{
+		return m_type;
+	}
+	bool hinders_movement() const
+	{
+		return m_hinders_movement;
+	}
+	bool is_underlay() const
+	{
+		return m_is_underlay;
+	}
+	bool obscures_vision() const
+	{
+		return m_obscures_vision;
+	}
+	static void set_combat_has_changed(bool value)
+	{
+		m_combat_has_changed = value;
+	}
+	void set_frames_per_second(int frames_per_second)
+	{
+		set_combat_has_changed(true);
+		m_frames_per_second = frames_per_second;
+		m_ticks_per_frame = 1000 / frames_per_second;
+	}
+	void set_height(int height)
+	{
+		set_combat_has_changed(true);
+		m_height = height;
+	}
+	void set_is_underlay(bool is_underlay)
+	{
+		set_combat_has_changed(true);
+		m_is_underlay = is_underlay;
+	}
+
+protected:
+	static bool m_combat_has_changed;
+
+	bool            m_blocks_movement;
+	bool            m_can_be_destroyed;
+	bool            m_can_be_summoned;
+	bool            m_hinders_movement;
+	int             m_height;
+	int             m_frames_per_second;
+	bool            m_obscures_vision;
+	int             m_ticks_per_frame;
+	t_obstacle_type m_type;
+	bool            m_is_underlay;
+};
+
+class t_combat_object_model_base : public t_combat_object_model_root
+{
+public:
+	bool read(std::streambuf& stream);
+
+	t_map_point_2d const& get_footprint_size() const
+	{
+		return m_footprint_size;
+	}
+	void set_footprint_columns(int columns)
+	{
+		m_footprint_size.column = columns;
+		set_combat_has_changed(true);
+	}
+	void set_footprint_rows(int rows)
+	{
+		m_footprint_size.row = rows;
+		set_combat_has_changed(true);
+	}
+
+protected:
+	t_map_point_2d m_footprint_size;
+};
+
+#endif

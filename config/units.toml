@@ -570,3 +570,13 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "scrollbar"
 source = "src/game/scrollbar.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "obstacle_type"
+source = "src/game/obstacle_type.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "combat_object_model"
+source = "src/game/combat_object_model.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

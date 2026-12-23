@@ -126,8 +126,10 @@ def derive(image: Pe) -> list[tuple[str, int, str, str]]:
     place = {unit: index for index, unit in enumerate(units)}
     fenced = {unit for unit, _, fence in tables.debug_units() if fence}
     posts, table = fences(image), initializers(image)
+    # The name of a fence post was itself derived from an order of the units, so it proves nothing.
     known = [(name.rva, place[name.unit]) for _, name in sorted(tables.names().items())
-             if name.kind in ("ordinary", "static", "init") and name.unit in place and name.rva < END]
+             if name.kind in ("ordinary", "static", "init") and name.unit in place and name.rva < END
+             and name.rva not in posts]
     kept = in_order([unit for _, unit in known])
     print(f"[link-order] {len(known):,} functions name their object; {len(known) - len(kept)} are out of order "
           "(folded, or no longer ordinary)")

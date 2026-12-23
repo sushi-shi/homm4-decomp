@@ -24,6 +24,7 @@
 // The fields of the readers' results are printed without help from the classes.
 #define private public
 #define protected public
+#include "sound.h"
 #include "streambuf_operators.h"
 #include "string_table.h"
 #include "table.h"
@@ -52,6 +53,20 @@ namespace
 				fputc(byte, g_fields);
 		}
 		fprintf(g_fields, "\"\n");
+	}
+
+	void block(char const* label, void const* data, int size)
+	{
+		unsigned char const* bytes = (unsigned char const*)data;
+		unsigned int         crc = 0xffffffff;
+
+		for (int i = 0; i < size; i++)
+		{
+			crc ^= bytes[i];
+			for (int bit = 0; bit < 8; bit++)
+				crc = crc >> 1 ^ (crc & 1 ? 0xedb88320 : 0);
+		}
+		fprintf(g_fields, "%s #%d %08x\n", label, size, ~crc);
 	}
 
 	void show(t_table const& table)
@@ -90,6 +105,34 @@ namespace
 		return true;
 	}
 
+	// The first byte says how the samples are stored. The game takes them from the file while it plays, if they are long.
+	bool read_sound(std::streambuf& stream)
+	{
+		bool           is_mp3 = get<bool>(stream);
+		t_sound_header header;
+
+		number("mp3", is_mp3);
+		if (!header.read(stream))
+			return false;
+		number("bits_per_sample", header.m_bits_per_sample);
+		number("channels", header.m_channels);
+		number("samples_per_second", header.m_samples_per_second);
+		number("size", header.m_size);
+		number("unknown_c", header.m_unknown_c);
+
+		int         size = header.m_size;
+		std::string samples;
+
+		if (is_mp3)
+		{
+			size = get<int>(stream);
+			number("compressed_size", size);
+		}
+		samples.resize(size);
+		block("samples", samples.data(), read(stream, samples.begin(), size));
+		return true;
+	}
+
 	struct t_reader
 	{
 		char const* kind;
@@ -97,6 +140,7 @@ namespace
 	};
 
 	t_reader const k_readers[] = {
+		{ "sound", read_sound },
 		{ "strings", read_strings },
 		{ "table", read_table },
 	};

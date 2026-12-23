@@ -1,0 +1,9 @@
+/build/
+/build.ninja
+/objdiff.json
+/compile_commands.json
+/.direnv/
+/result*
+/scratchpad*/
+__pycache__/
+*.pyc

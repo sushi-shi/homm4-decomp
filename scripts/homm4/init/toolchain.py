@@ -1,0 +1,116 @@
+"""homm4 init - prepare this checkout: programs, Wine prefix, a proof that it compiles.
+
+    homm4 init [--exe FILE] [--chs-exe FILE] [--force]
+
+1. Copies each program of config/project.toml [inputs] to build/orig/ after
+   checking size and SHA-256. The option, then its environment variable, then
+   the copy that is there already.
+2. Creates build/wineprefix (--force: again). It holds no state a compile
+   depends on, but two links: C:\\Work\\game is this checkout's src/game and
+   C:\\Work\\include its include/. The first is the folder the game was compiled
+   in, and VC6 writes that path into names; fixed spellings also keep the length
+   of a checkout's path out of the order in which VC6 emits functions.
+3. Compiles one C++ file with each compiler and reads the build number that
+   the compiler wrote into the object.
+
+The compilers come with `nix develop` (HOMM4_TOOLCHAINS); nothing is downloaded here.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import os
+import shutil
+import struct
+import sys
+from pathlib import Path
+
+from homm4.core import wine
+from homm4.core.project import ROOT, SPEC, find_ci, toolchain
+
+
+def log(message: str) -> None:
+    print(f"[init] {message}", flush=True)
+
+
+def stage(row: dict, given: str | None) -> None:
+    target = ROOT / row["path"]
+    source = given or os.environ.get(row["env"]) or (target if target.is_file() else None)
+    if source is None:
+        if row.get("optional"):
+            return
+        raise SystemExit(f"[init] {row['name']}: give {row['option']} FILE or set {row['env']}")
+    data = Path(source).expanduser().read_bytes()
+    digest = hashlib.sha256(data).hexdigest()
+    if (len(data), digest) != (row["size"], row["sha256"]):
+        raise SystemExit(f"[init] {source} is not the {row['name']}: {len(data)} bytes, sha256 {digest}")
+    if not target.is_file() or target.read_bytes() != data:
+        target.parent.mkdir(parents=True, exist_ok=True)
+        fresh = target.with_suffix(".new")
+        fresh.write_bytes(data)
+        fresh.replace(target)
+    log(f"{row['name']}: {row['path']}")
+
+
+def create_prefix(force: bool) -> None:
+    if force and wine.PREFIX.exists():
+        wine.server("-k")
+        shutil.rmtree(wine.PREFIX)
+    if not (wine.PREFIX / "system.reg").is_file():
+        wine.PREFIX.mkdir(parents=True, exist_ok=True)
+        log("creating build/wineprefix")
+        wine.run(["wineboot", "--init"], cwd=ROOT, outputs=[wine.PREFIX / "drive_c/windows/system.ini"])
+        wine.server("--wait")
+    folder = wine.PREFIX / "drive_c/Work"
+    folder.mkdir(exist_ok=True)
+    for name, place in (("game", ROOT / "src/game"), ("include", ROOT / "include")):
+        link = folder / name
+        if not (link.is_symlink() and link.readlink() == place):
+            link.unlink(missing_ok=True)
+            link.symlink_to(place)
+
+
+def build_number(obj: bytes) -> int:
+    """The compiler build in the @comp.id symbol of a COFF object."""
+    table, count = struct.unpack_from("<II", obj, 8)
+    for at in range(table, table + 18 * count, 18):
+        if obj[at:at + 8] == b"@comp.id":
+            return struct.unpack_from("<I", obj, at + 8)[0] & 0xFFFF
+    raise SystemExit("[init] the probe object has no @comp.id")
+
+
+def prove(compiler: str, expected: int) -> None:
+    folder = ROOT / "build/probe"
+    folder.mkdir(parents=True, exist_ok=True)
+    source, obj = folder / "probe.cpp", folder / f"{compiler}.obj"
+    source.write_text("#include <string>\nstd::string probe() { return std::string(3, 'h'); }\n")
+    obj.unlink(missing_ok=True)
+    tree = toolchain(compiler)
+    code, text = wine.run([str(find_ci(tree / "bin", "cl.exe")), "/nologo", "/c", "/O2", "/GX", "/GR", "/MT",
+                           f"/Fo{obj.name}", source.name], cwd=folder, outputs=[obj],
+                          INCLUDE=wine.windows(tree / "include"))
+    if code:
+        raise SystemExit(f"[init] {compiler} does not compile:\n{text}")
+    actual = build_number(obj.read_bytes())
+    if actual != expected:
+        raise SystemExit(f"[init] {compiler} stamps build {actual}, config/project.toml says {expected}")
+    log(f"{compiler}: compiles, build {actual}")
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="homm4 init", description=__doc__.splitlines()[0])
+    for key, row in SPEC["inputs"].items():
+        parser.add_argument(row["option"], dest=key, metavar="FILE", help=row["name"])
+    parser.add_argument("--force", action="store_true", help="create the Wine prefix again")
+    args = vars(parser.parse_args(argv))
+    for key, row in SPEC["inputs"].items():
+        stage(row, args[key])
+    create_prefix(args["force"])
+    for compiler, row in SPEC["toolchain"]["compilers"].items():
+        prove(compiler, row["probe"])
+    log("done. Next: `homm4 configure`, then `homm4 build --fast TU`")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

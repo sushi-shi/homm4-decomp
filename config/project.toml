@@ -1,0 +1,73 @@
+# Facts from outside the repository. Each stands here once; everything else
+# reads it through homm4.core.project (and flake.nix, for [toolchain]).
+
+# No TOML dates: flake.nix reads this file too, and Nix has no type for them.
+# ---------------------------------------------------------------- programs
+# `homm4 init OPTION FILE` copies a program to build/orig/ after checking it.
+[inputs.retail]
+name = "Complete 3.0 executable (English GOG)"
+path = "build/orig/heroes4.exe"
+size = 6885376
+sha256 = "b7c2f6caeeba640b1c5f1d812b172938bb4dd4ec62e34ec93ad827bd1ffaec87"
+env = "HOMM4_EXE"
+option = "--exe"
+image_base = 0x400000
+# homm4-symbols describes this unwrapped disc copy of the same link.
+same_link_as = "2eb82f32ab744ad7c272e32a950adcef3f20d8ab27572023f1084fd6519f61f2"
+
+[inputs.chs-1_1]
+name = "Simplified Chinese 1.1 executable"
+optional = true
+path = "build/orig/chs-1.1/heroes4.exe"
+size = 6168576
+sha256 = "749411d9854988cbdf6e4a6d3d9b67fe9bb517cf95c32840e6eb6957bb7f3c18"
+env = "HOMM4_CHS_EXE"
+option = "--chs-exe"
+image_base = 0x400000
+
+# --------------------------------------------------------------- toolchain
+# scripts/create-toolchain-release.nix fetches the media and assembles one tree
+# for each compiler. config/units.toml chooses a compiler by its name here.
+[toolchain]
+default = "msvc6-sp5"
+
+[toolchain.media.vc6-sp3]
+file = "homm3-toolchain-vc6-sp3.tar.xz"
+url = "https://github.com/sushi-shi/homm3-decomp/releases/download/toolchain-vc6-sp3/homm3-toolchain-vc6-sp3.tar.xz"
+sha256 = "9fd1b3b3df143b03a5f9f50184058b9d2edfc02d0520a71164e9d1866ed61bc9"
+
+[toolchain.media.vc6-sp5]        # archive.org item vs6sp5, 136,410,832 bytes
+file = "vs6sp5.exe"
+url = "https://archive.org/download/vs6sp5/vs6sp5.exe"
+sha256 = "10a834041223ad21181c0e87c0a90930d976498556af2e8f959a044101e6a604"
+
+# Visual C++ 6.0 SP5: the 652 objects of the game that build 8966 stamped.
+# `probe` is the @comp.id build its C2.DLL must write (`homm4 init` compiles one
+# file with each compiler); `library_builds` is the build retail's rich header
+# counts for the C and C++ runtime.
+[toolchain.compilers.msvc6-sp5]
+probe = 8966
+library_builds = { "lib/LIBCMT.LIB" = 8047, "lib/LIBCPMT.LIB" = 8047 }
+
+[toolchain.compilers.msvc6-sp5.files]
+"bin/CL.EXE" = "1bf99f206271ecdbd13da2829192ea2c02e2a44c740b8d72935d5d9cb753b156"
+"bin/C1.DLL" = "0792033fc3d2fec262ff95478c6a9e70a06e836ed55f0a9710200fa06c204754"
+"bin/C1XX.DLL" = "f014b3bee650224adf6cb44e51f0eeac5abbf5da666fa299d5250b2f3d1937c6"
+"bin/C2.DLL" = "d50100ac2380d58f3f6f756961fb1319d35f5248e5fa6cafb866ca657e5dda4a"
+"bin/LINK.EXE" = "9672e578fdfaa43bdb8e9c16071682988665cb90bba2904bf02f6a5576d8ffbc"
+"bin/CVTRES.EXE" = "83b602ed8e69e979fc9557f482a4a4c6c9a97b4ad67b879aedeacd2b09e5b20b"
+"bin/RC.EXE" = "582d0e68739b1128199d0ffc12eb62f48a17a3216a791fd6be948ff9e2eb2ffa"
+"lib/LIBCMT.LIB" = "28b9f04962378ec4668072f37d7fd2835cd6cacc17b40cf22002c57bd8e76714"
+"lib/LIBCPMT.LIB" = "08cd1b3ba2eab087c2d2acabf7a6919362aff59ed87141f167cbe12bee6a732c"
+
+# Visual C++ 6.0 SP3: the 13 zlib objects (C, build 8447).
+[toolchain.compilers.msvc6-sp3]
+probe = 8447
+
+[toolchain.compilers.msvc6-sp3.files]
+"bin/C1.DLL" = "d1b25d84da1d3d0d460996ea298488cb183b857e1b90628147983114ac4ab55f"
+"bin/C2.DLL" = "a0cc45f83fd0ed009aa4f43df5598105a1049ad9675de0b1089be7cce7d3c153"
+
+# The runtime LINK.EXE loads: its qsort decides the order of the imports.
+[toolchain.linker_runtime.files]
+"runtime/MSVCRT.DLL" = "887eb5ce93edb7192ca3e9220f07f9ca0f94db02af5862ebcbdfcb852db99fd1"

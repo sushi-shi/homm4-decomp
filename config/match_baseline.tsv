@@ -22,7 +22,7 @@ abbreviate_number	??Hstd@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocato
 abbreviate_number	??Hstd@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z	100.0000	100.0000	100.0000	0x2380	-
 abbreviate_number	_$E19	100.0000	100.0000	100.0000	0x24b0	-
 abbreviate_number	?id@?$ctype@G@std@@$E	100.0000	100.0000	100.0000	0x24d0	-
-abstract_grail_data_source	?get_grail_spell_bonus@t_abstract_grail_data_source@@QBEHW4t_town_type@@@Z	100.0000	100.0000	100.0000	0x10040	tokens1:c05b8ddde86a
+abstract_grail_data_source	?get_grail_spell_bonus@t_abstract_grail_data_source@@QBEHW4t_town_type@@@Z	100.0000	100.0000	100.0000	0x10040	tokens1:af40d2d225f3
 abstract_grail_data_source	_$E19	100.0000	100.0000	100.0000	0x10060	-
 cached_grail_data_source	?gets_global_grail_effects@t_cached_grail_data_source@@UBE_NW4t_town_type@@@Z	100.0000	100.0000	100.0000	0x1a83b0	tokens1:18446a6b7ae8
 cached_grail_data_source	_$E19	100.0000	100.0000	100.0000	0x1a8470	-

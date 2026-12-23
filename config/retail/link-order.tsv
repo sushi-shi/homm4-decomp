@@ -126,7 +126,7 @@ army_list_window	0x13ffc0	-	name
 army_mover	0x1437b0	-	name
 artifact	0x1477e0	-	name
 artifact_ai_importance_map	0x1480b0	-	name
-artifact_cost	0x1486e0	-	class
+artifact_cost	0x1486c0	-	class
 artifact_effect	0x1487e0	-	name
 artifact_effect_visitor	0x14e5a0	-	name
 artifact_icon	0x14e5f0	-	name
@@ -255,7 +255,7 @@ combat_window	0x227940	-	name
 compound_object	0x2379e0	-	name
 compound_object_model	0x238930	-	name
 compressed_filter	0x239cc0	-	name
-configuration	0x23b640	-	name
+configuration	0x23b630	-	name
 unit_23bd80	0x23bd80	-	-
 continuous_event	0x23bda0	-	name
 convert_16_bit	0x23be00	-	name
@@ -512,7 +512,7 @@ script_adjust_luck_or_morale	0x41ed00	-	name
 script_adjust_population	0x41f680	-	name
 script_arithmetic_expression	0x41fbb0	-	name
 script_army_boolean_expression	0x421080	-	name
-script_artifact_action	0x421450	-	order
+script_artifact_action	0x421a90	-	name
 script_branch_action	0x422e70	-	name
 script_build_building	0x423980	-	name
 script_change_owner	0x423bb0	-	name

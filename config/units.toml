@@ -152,3 +152,18 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "game_time"
 source = "src/game/game_time.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "abstract_grail_data_source"
+source = "src/game/abstract_grail_data_source.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "cached_grail_data_source"
+source = "src/game/cached_grail_data_source.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "null_grail_data_source"
+source = "src/game/null_grail_data_source.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

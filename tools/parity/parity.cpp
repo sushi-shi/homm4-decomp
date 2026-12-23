@@ -24,12 +24,22 @@
 #include <utility>
 #include <vector>
 
+#include "external_string.h"
+#include "format_string.h"
+#include "keyword_replacer.h"
+#include "score_computer.h"
+#include "simple_dialog.h"
+#include "windows_game.h"
+
 // The fields of the readers' results are printed without help from the classes.
 #define private public
 #define protected public
+#include "adv_actor_model_definition.h"
+#include "combat_actor_model_definition.h"
 #include "combat_castle.h"
 #include "compressed_filter.h"
 #include "external_resource.h"
+#include "high_scores.h"
 #include "resource_file.h"
 #include "resource_file_dir.h"
 #include "shared_file.h"
@@ -39,6 +49,46 @@
 #include "table.h"
 #undef private
 #undef protected
+
+// high_scores.obj also holds what the game does with the scores, and that needs units without source yet. Only the first
+// scores come here, which the constructor writes and the reader replaces. A definition goes as soon as its unit is there:
+// the linker then finds it twice.
+t_external_string const k_text_open_failure("");
+
+t_external_string::t_external_string(std::string const& name)
+	: m_text(name), m_is_loaded(true), m_is_found(false)
+{
+}
+
+void t_external_string::load_string()
+{
+	throw std::logic_error("load_string");
+}
+
+std::string format_string(char const*, ...)
+{
+	return "";
+}
+
+std::string get_current_folder()
+{
+	throw std::logic_error("get_current_folder");
+}
+
+t_creature_type get_rank_creature(int, int)
+{
+	return k_creature_none;
+}
+
+void ok_dialog(std::string const&, bool, std::string const&, bool)
+{
+	throw std::logic_error("ok_dialog");
+}
+
+std::string replace_keywords(std::string const&, std::string const&, std::string const&)
+{
+	throw std::logic_error("replace_keywords");
+}
 
 namespace
 {
@@ -157,6 +207,82 @@ namespace
 		return true;
 	}
 
+	void show(t_actor_action_definition const& action)
+	{
+		number("frames per second", action.m_frames_per_second);
+		for (int direction = 0; direction < k_direction_count; direction++)
+			text("sequence", action.m_sequence_names[direction]);
+	}
+
+	// The game keeps the actions in its own order, not in that of the file. It drops those whose name it does not know,
+	// and leaves the others at 10 frames without sequences.
+	bool read_adv_actor(std::streambuf& stream)
+	{
+		t_adv_actor_model_definition definition;
+
+		if (!read(stream, definition))
+			return false;
+		number("footprint", definition.m_footprint_size);
+		number("prewalk length", definition.m_prewalk_length);
+		number("walk length", definition.m_walk_length);
+		number("postwalk length", definition.m_postwalk_length);
+		for (int i = 0; i < k_adv_actor_action_count; i++)
+		{
+			text("action", get_adv_action_name(t_adv_actor_action_id(i)));
+			show(definition.m_actions[i]);
+		}
+		numbers("offset", 2, &definition.m_offset.x);
+		numbers("flag offset", 2, &definition.m_flag_offset.x);
+		return true;
+	}
+
+	// As above. After the file is read, two actions become copies of others: wait_and_base of wait, full_walk of walk.
+	bool read_combat_actor(std::streambuf& stream)
+	{
+		t_combat_actor_model_definition definition;
+
+		if (!read(stream, definition))
+			return false;
+		number("footprint", definition.m_footprint_size);
+		number("height", definition.m_height);
+		number("prewalk length", definition.m_prewalk_length);
+		number("walk length", definition.m_walk_length);
+		number("postwalk length", definition.m_postwalk_length);
+		for (int direction = 0; direction < k_direction_count; direction++)
+			numbers("missile origin", 3, &definition.m_missile_origins[direction].column);
+		for (int i = 0; i < k_combat_actor_action_count; i++)
+		{
+			text("action", get_combat_actor_action_name(t_combat_actor_action_id(i)));
+			number("key frame", definition.m_key_frames[i]);
+			show(definition.m_actions[i]);
+		}
+		numbers("offset", 2, &definition.m_offset.x);
+		return true;
+	}
+
+	void show(t_high_score_entry const& entry)
+	{
+		number("creature", entry.m_portrait_type);
+		text("days", entry.m_days);
+		text("points", entry.m_score);
+		text("player", entry.m_player_name);
+		text("title", entry.m_map_name);
+	}
+
+	bool read_high_scores(std::streambuf& stream)
+	{
+		t_high_scores scores;
+		int           i;
+
+		if (!scores.read(stream))
+			return false;
+		for (i = 0; i < t_high_scores::k_entry_count; i++)
+			show(scores.m_standard_entries[i]);
+		for (i = 0; i < t_high_scores::k_entry_count; i++)
+			show(scores.m_campaign_entries[i]);
+		return true;
+	}
+
 	struct t_reader
 	{
 		char const* kind;
@@ -164,7 +290,10 @@ namespace
 	};
 
 	t_reader const k_readers[] = {
+		{ "adv_actor", read_adv_actor },
 		{ "castle", read_castle },
+		{ "combat_actor", read_combat_actor },
+		{ "high_scores", read_high_scores },
 		{ "sound", read_sound },
 		{ "strings", read_strings },
 		{ "table", read_table },

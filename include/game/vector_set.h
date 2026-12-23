@@ -1,0 +1,83 @@
+// A set that keeps its keys sorted in a vector.
+#ifndef VECTOR_SET_H
+#define VECTOR_SET_H
+
+#include <algorithm>
+#include <functional>
+#include <utility>
+#include <vector>
+
+template <class t_key, class t_less = std::less<t_key>, class t_allocator = std::allocator<t_key> >
+class t_vector_set : private t_less
+{
+	typedef std::vector<t_key, t_allocator> t_data;
+
+public:
+	typedef typename t_data::const_iterator const_iterator;
+	typedef const_iterator                  iterator;
+	typedef typename t_data::size_type      size_type;
+
+	explicit t_vector_set(t_less const& less = t_less(), t_allocator const& allocator = t_allocator())
+		: t_less(less),
+		  m_data(allocator)
+	{
+	}
+
+	const_iterator begin() const
+	{
+		return m_data.begin();
+	}
+	const_iterator end() const
+	{
+		return m_data.end();
+	}
+	std::pair<const_iterator, const_iterator> equal_range(t_key const& key) const
+	{
+		return std::equal_range(begin(), end(), key, key_comp());
+	}
+	size_type erase(t_key const& key)
+	{
+		std::pair<const_iterator, const_iterator> range = equal_range(key);
+		size_type                                 count = range.second - range.first;
+
+		erase(range.first, range.second);
+		return count;
+	}
+	iterator erase(iterator first, iterator last)
+	{
+		typename t_data::iterator begin = m_data.begin();
+		typename t_data::iterator data_first = begin + (first - begin);
+		typename t_data::iterator data_last = begin + (last - begin);
+
+		return m_data.erase(data_first, data_last);
+	}
+	std::pair<iterator, bool> insert(t_key const& key)
+	{
+		iterator i = lower_bound(key);
+		bool     is_new;
+
+		if (i == end() || key_comp()(key, *i))
+		{
+			typename t_data::iterator begin = m_data.begin();
+
+			i = m_data.insert(begin + (i - begin), key);
+			is_new = true;
+		}
+		else
+			is_new = false;
+		return std::pair<iterator, bool>(i, is_new);
+	}
+	t_less key_comp() const
+	{
+		return *this;
+	}
+	const_iterator lower_bound(t_key const& key) const
+	{
+		return std::lower_bound(begin(), end(), key, key_comp());
+	}
+
+private:
+	t_data m_data;
+};
+
+#endif

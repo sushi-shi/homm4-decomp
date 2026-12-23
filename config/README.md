@@ -5,7 +5,7 @@ Facts, each stored once. `build/` is made from them and from the source.
 | File | Holds | Written by |
 |---|---|---|
 | `project.toml` | the executable and the compiler media: sizes, hashes, paths | hand |
-| `units.toml` | the units that have source: file, compiler, flags | hand |
+| `units.toml` | the units that have source: file, compiler, flags; the flags of the debug build | hand |
 | `match_baseline.tsv` | the banked scores, one row for each address | `homm4 status update` |
 | `symbols/functions.tsv` | names from the debug map: `rva tier kind unit name` | `homm4 import-symbols` |
 | `symbols/data.tsv` | vftables, RTTI records and other data from the debug map | `homm4 import-symbols` |

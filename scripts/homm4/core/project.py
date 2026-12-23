@@ -27,6 +27,7 @@ class Source:
     unit: str
     path: Path
     flags: tuple[str, ...]
+    debug_flags: tuple[str, ...]        # those of the debug build of October 2002
     compiler: str
 
 
@@ -41,6 +42,7 @@ def sources() -> dict[str, Source]:
         if not path.is_file():
             raise SystemExit(f"config/units.toml: {row['source']} does not exist")
         found[row["unit"]] = Source(row["unit"], path, tuple(table["flags"][row["flags"]]),
+                                    tuple(table["flags"][table["debug"][row["flags"]]]),
                                     row.get("compiler", SPEC["toolchain"]["default"]))
     return found
 

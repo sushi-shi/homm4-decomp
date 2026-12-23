@@ -10,6 +10,8 @@
                                               |
                                           [report] --> report/U.json
 
+    source --[cc-debug]--> build/debug/U.obj      only when `homm4 sema shape` asks for it
+
 A stage is one command with its inputs and outputs here. It writes an output
 only when the bytes change, and ninja then stops there (`restat`).
 
@@ -35,8 +37,9 @@ from homm4.delink import targets
 GRAPH = ROOT / "build.ninja"
 FAST = ROOT / "build/fast.ninja"
 OBJDIFF = ROOT / "build/objdiff/objdiff.json"
-#: Rule -> the module whose command it runs.
+#: Rule -> the module whose command it runs, with its option.
 STAGES = {"link-view": "homm4.core.post_link", "delink": "homm4.delink.targets", "cc": "homm4.compile.cc",
+          "cc-debug": "homm4.compile.cc --debug",
           "claims": "homm4.compile.claims", "model": "homm4.model", "normalize": "homm4.compare.normalize",
           "report": "homm4.compare.report"}
 
@@ -48,12 +51,13 @@ def name(path: Path) -> str:
 def graph(units: list[str]) -> str:
     text = io.StringIO()
     ninja = ninja_syntax.Writer(text)
-    code = {rule: [name(file) for file in layers.files(module)] for rule, module in STAGES.items()}
+    code = {rule: [name(file) for file in layers.files(module.split()[0])] for rule, module in STAGES.items()}
+    folder = {"cc": cc.BASE, "cc-debug": cc.DEBUG}
 
     ninja.comment("Written by `homm4 configure`; do not edit.")
     ninja.variable("builddir", "build")
     for rule, module in STAGES.items():
-        extra = {"depfile": "build/objdiff/base/$unit.obj.d", "deps": "gcc"} if rule == "cc" else {}
+        extra = {"depfile": f"{name(folder[rule])}/$unit.obj.d", "deps": "gcc"} if rule in folder else {}
         ninja.rule(rule, f"PYTHONPATH=scripts python3 -m {module} $unit", description=f"{rule} $unit", restat=True, **extra)
 
     def stage(rule: str, outputs: list[Path], inputs: list[Path], unit: str = "") -> None:
@@ -66,8 +70,10 @@ def graph(units: list[str]) -> str:
     for unit in units:
         source = project.sources()[unit]
         object_, record = cc.BASE / f"{unit}.obj", cc.BASE / f"{unit}.obj.key"
-        stage("cc", [object_, record], [source.path, ROOT / "config/units.toml", ROOT / "config/project.toml", cc.TIMES,
-                                        ROOT / "flake.nix", ROOT / "flake.lock"], unit)
+        for rule, place in folder.items():
+            stage(rule, [place / f"{unit}.obj", place / f"{unit}.obj.key"],
+                  [source.path, ROOT / "config/units.toml", ROOT / "config/project.toml", cc.TIMES,
+                   ROOT / "flake.nix", ROOT / "flake.lock"], unit)
         stage("claims", [claims.CLAIMS / f"{unit}.tsv"],
               [object_, record, post_link.VIEW, tables.FUNCTIONS, tables.LINK_ORDER], unit)
     stage("model", [model.OUTPUT], [*(claims.CLAIMS / f"{unit}.tsv" for unit in project.sources()), post_link.VIEW,

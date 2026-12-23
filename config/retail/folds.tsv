@@ -29,6 +29,7 @@ rva	name	reason
 0x40b90	??1?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in adv_ferry
 0x7a010	??1?$t_counted_ptr@Vt_drag_object@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x7a010	??1?$t_counted_ptr@Vt_help_balloon@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
+0x7a010	??1?$t_counted_ptr@Vt_high_scores@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x7a010	??1?$t_counted_ptr@Vt_idle_list@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x7a010	??1?$t_counted_ptr@Vt_mouse_window@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x7a010	??1?$t_counted_ptr@Vt_rect_list_cache@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
@@ -39,6 +40,7 @@ rva	name	reason
 0x7a010	??1t_counted_ptr_base@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x7a010	??1t_handler@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x8bf90	?pop_back@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@QAEXXZ	equal bodies and references; the copy that was kept stands in adventure_ai
+0xa6590	?get@t_external_string@@QBEABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ	equal bodies and references; the copy that was kept stands in adventure_frame
 0xe69a0	??1?$list@V?$t_counted_ptr@Vt_window@@@@V?$allocator@V?$t_counted_ptr@Vt_window@@@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_map
 0xe8550	?size@?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QBEIXZ	equal bodies and references; the copy that was kept stands in adventure_map
 0xea020	?_Buynode@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@IAEPAU_Node@12@PAU312@0@Z	equal bodies and references; the copy that was kept stands in adventure_map

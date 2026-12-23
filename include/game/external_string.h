@@ -1,0 +1,41 @@
+// A text of the game. It starts as the name of the text, and the table of the texts replaces the name when it is first used.
+#ifndef EXTERNAL_STRING_H
+#define EXTERNAL_STRING_H
+
+#include <string>
+
+class t_string_table;
+
+class t_external_string
+{
+public:
+	t_external_string(std::string const& name);
+
+	static void add_table(t_string_table const& table);
+
+	char const* c_str() const
+	{
+		return get().c_str();
+	}
+	std::string const& get() const
+	{
+		if (!m_is_loaded)
+			const_cast<t_external_string*>(this)->load_string();
+		return m_text;
+	}
+	operator std::string const&() const
+	{
+		return get();
+	}
+
+private:
+	void load_string();
+
+	std::string m_text;
+	bool        m_is_loaded;
+	bool        m_is_found;
+};
+
+extern t_external_string const k_text_open_failure;
+
+#endif

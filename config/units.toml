@@ -305,3 +305,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "sound"
 source = "src/game/sound.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "high_scores"
+source = "src/game/high_scores.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

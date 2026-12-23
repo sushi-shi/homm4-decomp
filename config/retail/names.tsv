@@ -13,6 +13,7 @@ rva	kind	unit	name
 0x348960	function	idle_processor	_$E17
 0x348f80	function	-	??_Gt_idle_processor_no_delay@@UAEPAXI@Z
 0x3e6680	function	-	??_9@$BCI@AE
+0x444ce0	function	-	?ok_dialog@@YAXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N01@Z
 0x47de30	function	-	??4t_string_vector@@QAEAAV0@ABV0@@Z
 0x4cebc0	function	-	??0t_window_list@@QAE@ABV0@@Z
 0x4d3e70	function	-	@deflateInit_@16
@@ -51,5 +52,6 @@ rva	kind	unit	name
 0x688f00	data	-	_inflate_mask
 0x68d738	data	-	??_C@_00A@?$AA@
 0x6a67a4	data	clip_list	_?$S14@?1??get_global_free_rect_list@@YA?AV?$t_counted_ptr@Vt_rect_list_cache@@@@XZ@4EA
+0x6d3540	data	-	?_Global@_Locimp@locale@std@@0PAV123@A
 0x6d4000	data	cache_base	??_B?1??get_free_list@?%C:\Work\game\cache_base.cpp2323912537@@YAAAVt_cache_base_list@@XZ@51
 0x6d4300	data	-	??_B?1???id@?$ctype@G@std@@$D@@9@51

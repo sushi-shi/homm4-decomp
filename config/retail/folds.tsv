@@ -51,6 +51,7 @@ rva	name	reason
 0x198f0	??0t_cached_ptr_base@@QAE@XZ	equal bodies and references; the copy that was kept stands in abstract_town
 0x19a20	?g_default_body_ref@?$t_copy_on_write_ptr@V?$vector@Vt_shroud_transition@@$E	equal bodies and references; the copy that was kept stands in abstract_town
 0x1e5a0	??4?$t_shared_array@E@@QAEAAV0@ABV0@@Z	equal bodies and references; the copy that was kept stands in actor_sequence
+0x1e8f0	?assign@?$t_shared_array@Ut_bitmap_row@@@@IAEXPAUt_bitmap_row@@ABVt_shared_ptr_base@@@Z	equal bodies and references; the copy that was kept stands in actor_sequence
 0x22060	?add_link@?$t_shared_array@E@@IBEXABVt_shared_ptr_base@@@Z	equal bodies and references; the copy that was kept stands in actor_sequence_cache
 0x22060	?add_link@?$t_shared_array@Ut_bitmap_row@@@@IBEXABVt_shared_ptr_base@@@Z	equal bodies and references; the copy that was kept stands in actor_sequence_cache
 0x23340	??1t_bitmap_group_cache@@UAE@XZ	equal bodies and references; the copy that was kept stands in adjusted_bitmap_cache
@@ -80,6 +81,7 @@ rva	name	reason
 0x7a010	??1?$t_counted_ptr@Vt_abstract_script_action@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x7a010	??1?$t_counted_ptr@Vt_abstract_script_boolean_expression@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x7a010	??1?$t_counted_ptr@Vt_abstract_script_numeric_expression@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
+0x7a010	??1?$t_counted_ptr@Vt_battlefield_passablity_map@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x7a010	??1?$t_counted_ptr@Vt_drag_object@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x7a010	??1?$t_counted_ptr@Vt_help_balloon@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x7a010	??1?$t_counted_ptr@Vt_high_scores@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai

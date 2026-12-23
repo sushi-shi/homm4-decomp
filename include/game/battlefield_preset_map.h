@@ -1,0 +1,28 @@
+// A battlefield that was drawn as a whole: its picture, and where one can walk on it.
+//
+// Evidence: the debug map has the names of the class and its functions. The names of the members are ours.
+#ifndef BATTLEFIELD_PRESET_MAP_H
+#define BATTLEFIELD_PRESET_MAP_H
+
+#include <streambuf>
+
+#include "battlefield_passablity_map.h"
+#include "bitmap_group_24.h"
+#include "counted_ptr.h"
+
+class t_battlefield_preset_map
+{
+public:
+	t_battlefield_preset_map();
+	virtual ~t_battlefield_preset_map();
+
+	// Takes the picture of the whole battlefield.
+	void initialize_backdrop(t_bitmap_layer_24 const& layer);
+	bool read(std::streambuf& stream);
+
+private:
+	t_counted_ptr<t_battlefield_passablity_map> m_passability_map;
+	t_bitmap_group_24                           m_bitmap_group;
+};
+
+#endif

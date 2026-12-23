@@ -350,3 +350,18 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "abstract_script_action"
 source = "src/game/abstract_script_action.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "sound"
+source = "src/game/sound.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "high_scores"
+source = "src/game/high_scores.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "combat_castle"
+source = "src/game/combat_castle.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

@@ -172,7 +172,7 @@ def derive(image: Pe) -> list[tuple[str, int, str, str]]:
             if units[low] < unit < units[high] and members & set(behind(gap)):
                 owner[gap] = unit
                 break
-    inline = {name.rva for name in tables.names().values() if name.kind == "inline"}
+    inline = {name.rva for name in tables.names().values() if name.kind in ("inline", "thunk")}
     extra = []
     for at in empty:
         if at and at - 1 in empty:

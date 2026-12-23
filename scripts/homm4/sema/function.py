@@ -1,0 +1,185 @@
+"""homm4.sema.function - one function, found by address or name, with both of its sides.
+
+The retail side is the unit's raw target with the names of symbol_names.tsv, so
+it exists for every function. The candidate is our compiled function, when the
+unit has source and the object holds it.
+"""
+from __future__ import annotations
+
+import bisect
+import re
+import subprocess
+import sys
+import tempfile
+from dataclasses import dataclass
+from functools import cached_property
+from pathlib import Path
+
+from homm4 import model
+from homm4.build import build, configure
+from homm4.compare import normalize, report
+from homm4.compile.claims import CLAIMS
+from homm4.core import coff, tables, tsv
+from homm4.core.pe import Pe
+from homm4.core.post_link import VIEW
+from homm4.core.project import ROOT, sources
+
+
+def die(text: str) -> None:
+    print(f"[sema] {text}", file=sys.stderr)
+    raise SystemExit(2)
+
+
+@dataclass(frozen=True)
+class Statement:
+    offset: int
+    line: int
+    text: str
+
+
+class SourceMap:
+    """The source lines of a compiled function, from the /Zd records of its object."""
+
+    def __init__(self, source: str, statements: list[Statement]):
+        self.source, self.statements = source, statements
+
+    def active_at(self, offset: int) -> tuple[Statement, ...]:
+        at = bisect.bisect_right([statement.offset for statement in self.statements], offset) - 1
+        return tuple(s for s in self.statements if at >= 0 and s.offset == self.statements[at].offset)
+
+    def heads_at(self, offset: int) -> list[Statement]:
+        return [statement for statement in self.statements if statement.offset == offset]
+
+    def heading(self, statement: Statement, changed: bool = False) -> str:
+        return f"; {'!! ' if changed else ''}{self.source}:{statement.line} | {statement.text}"
+
+
+def disassemble(function: coff.Coff) -> str:
+    """llvm-objdump's text of an object that holds one function."""
+    with tempfile.TemporaryDirectory() as folder:
+        path = Path(folder) / "function.obj"
+        path.write_bytes(function.write())
+        done = subprocess.run(["llvm-objdump", "-dr", "--x86-asm-syntax=intel", str(path)],
+                              capture_output=True, text=True)
+    if done.returncode:
+        die(f"llvm-objdump failed:\n{done.stderr.strip()}")
+    return done.stdout[done.stdout.index("00000000 <"):]
+
+
+def single(object_: coff.Coff, name: str) -> coff.Coff | None:
+    """The one function `name` of a normalised object."""
+    for symbol in object_.symbols:
+        if symbol.name == name and symbol.section > 0:
+            section = object_.sections[symbol.section - 1]
+            used = {id(fixup.symbol): fixup.symbol for fixup in section.relocations}
+            return coff.Coff([section], [coff.Symbol(name, 0, 1, symbol.type, symbol.storage), *used.values()])
+    return None
+
+
+class Index:
+    """The functions of the executable by address and by name."""
+
+    def __init__(self):
+        self.image = Pe(VIEW)
+        self.functions = {function.rva: function for function in tables.functions()}
+        self.starts = sorted(self.functions)
+        self.names = {int(row["rva"], 16): row["name"] for row in tsv.read(model.OUTPUT) if row["kind"] == "function"}
+
+    def title(self, rva: int) -> str:
+        return self.names.get(rva) or f"fn_{rva + self.image.base:x}"
+
+    def owner(self, rva: int) -> int | None:
+        """The function that holds an address of .text."""
+        at = bisect.bisect_right(self.starts, rva) - 1
+        if at >= 0 and rva < self.starts[at] + self.functions[self.starts[at]].size:
+            return self.starts[at]
+        return None
+
+    def rva(self, selector: str) -> int:
+        """0x<va>, 0x<rva>, fn_<va>, a decorated name, or name, class::name when it is one function."""
+        if match := re.fullmatch(r"(?:0x|fn_)([0-9a-fA-F]+)", selector):
+            value = int(match[1], 16)
+            return value - self.image.base if value >= self.image.base else value
+        if found := [rva for rva, name in self.names.items() if name == selector]:
+            return found[0]
+        *scopes, last = selector.split("::")
+        if scopes and last == scopes[-1]:
+            last = "?0"
+        elif scopes and last == f"~{scopes[-1]}":
+            last = "?1"
+        start = f"?{last}" + ("" if last in ("?0", "?1") else "@") + "".join(f"{scope}@" for scope in reversed(scopes)) + "@"
+        starts = (start,) if scopes else (f"?{last}@", f"@{last}@", f"_{last}@")
+        found = [rva for rva, name in self.names.items() if name.startswith(starts) or name == f"_{last}"]
+        if len(found) != 1:
+            die(f"{selector}: " + ("no function has this name" if not found else f"{len(found)} functions have this name:\n"
+                + "\n".join(f"  {rva + self.image.base:#x}  {self.names[rva]}" for rva in found[:20])))
+        return found[0]
+
+
+class Function:
+    def __init__(self, index: Index, selector: str, refresh: bool):
+        rva = index.owner(index.rva(selector))
+        if rva is None:
+            die(f"{selector} is in no function (homm4 sema rva {selector})")
+        self.index, self.rva = index, rva
+        self.unit, self.size = tables.unit_of(rva), index.functions[rva].size
+        self.compiled = self.unit in sources()
+        if refresh and self.compiled:
+            build.ninja(configure.configure([self.unit]), [self.unit])
+            index.names = Index().names
+        self.name = index.title(rva)
+
+    @cached_property
+    def target(self) -> str:
+        if self.compiled:
+            object_ = coff.Coff.read(normalize.NORMALIZED / "target" / f"{self.unit}.obj")
+        else:
+            sizes = {rva: function.size for rva, function in self.index.functions.items()}
+            theirs = normalize.retail_functions(coff.Coff.read(normalize.RAW / f"{self.unit}.obj"), sizes,
+                                                self.index.image.base)
+            _, object_ = normalize.Comparison(coff.Coff(), {self.rva: theirs[self.rva]},
+                                              model.Names(self.unit, self.index.image), self.index.image, {}, {}).objects()
+        return disassemble(single(object_, self.name))
+
+    @cached_property
+    def base(self) -> str:
+        if not self.compiled:
+            die(f"{self.name} [{self.unit}] has no source: config/units.toml does not have the unit; "
+                f"view retail with `homm4 sema disasm {self.rva + self.index.image.base:#x}`")
+        function = single(coff.Coff.read(normalize.NORMALIZED / "base" / f"{self.unit}.obj"), self.name)
+        if function is None:
+            die(f"build/objdiff/base/{self.unit}.obj has no {self.name}: write it above VA("
+                f"{self.rva + self.index.image.base:#010x}, {self.size:#x}), or use it so that the compiler emits it")
+        return disassemble(function)
+
+    @property
+    def score(self) -> float | None:
+        return report.functions(self.unit).get(self.name) if self.compiled else None
+
+    @property
+    def findings(self) -> list[tuple[str, str]]:
+        return [(row["kind"], row["text"]) for row in tsv.read(normalize.FINDINGS / f"{self.unit}.tsv")
+                if row["function"] == self.name]
+
+    def source_map(self) -> SourceMap | None:
+        """None for a function without line records: the compiler made it."""
+        object_ = coff.Coff.read(normalize.BASE / f"{self.unit}.obj")
+        names, start = model.Names(self.unit, self.index.image), None
+        for row in tsv.read(CLAIMS / f"{self.unit}.tsv"):
+            if names.address(row["name"]) == self.rva and row["file"] != "-":
+                start = row
+        if start is None:
+            return None
+        first, section = None, None
+        for symbol in object_.symbols:
+            if symbol.name == start["name"] and symbol.section > 0:
+                section = symbol.section
+            elif symbol.name == ".bf" and symbol.section == section:
+                first = int.from_bytes(symbol.aux[4:6], "little")
+                break
+        text = (ROOT / start["file"]).read_text("latin-1").splitlines()
+        # A record counts from the line of the opening brace; the first one names the function,
+        # 32767 stands for code without a line.
+        lines = [(0, first)] + [(at, first + line) for at, line in object_.sections[section - 1].lines[1:] if line < 0x7FFF]
+        return SourceMap(start["file"], [Statement(at, line, text[line - 1].strip()) for at, line in sorted(lines)
+                                         if line <= len(text)])

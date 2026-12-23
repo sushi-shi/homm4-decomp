@@ -69,7 +69,7 @@ def disassemble(function: coff.Coff) -> str:
 def single(object_: coff.Coff, name: str) -> coff.Coff | None:
     """The one function `name` of a normalised object."""
     for symbol in object_.symbols:
-        if symbol.name == name and symbol.section > 0:
+        if symbol.section > 0 and model.plain(symbol.name) == model.plain(name):
             section = object_.sections[symbol.section - 1]
             used = {id(fixup.symbol): fixup.symbol for fixup in section.relocations}
             return coff.Coff([section], [coff.Symbol(name, 0, 1, symbol.type, symbol.storage), *used.values()])

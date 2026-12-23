@@ -2,8 +2,9 @@
 
 use homm4_read::Reader;
 use homm4_resource::{
-    Action, AdvActor, Battlefield, Castle, CastleItem, CombatActor, Encoding, Error, HighScores, MapPoint, Model,
-    Obstacle, ObstacleTable, Passability, Score, ScreenPoint, Sound, Steps, StringTable, Table,
+    Action, AdvAction, AdvActor, Battlefield, Castle, CastleItem, CombatAction, CombatActor, Encoding, Error,
+    HighScores, MapPoint, Model, Obstacle, ObstacleTable, Passability, Score, ScreenPoint, Sound, Steps, StringTable,
+    Table, DIRECTIONS,
 };
 
 use super::Fields;
@@ -30,13 +31,16 @@ impl Fields {
         }
     }
 
+    // The game keeps the actions in an order of its own. It drops a record with an unknown name, and an action
+    // without a record has 10 frames in a second and no sequences.
     pub fn adv_actor(&mut self, reader: &mut Reader<'_>) -> Result<(), Error> {
         let actor = AdvActor::read(reader)?;
-        self.number("version", actor.version);
         self.number("footprint", actor.footprint);
-        self.steps(actor.steps);
-        self.number("actions", actor.actions.len());
-        actor.actions.iter().for_each(|action| self.shown(&action));
+        self.steps(actor.steps.unwrap_or(Steps { prewalk: 16, walk: 32, postwalk: 16 }));
+        for (name, action) in AdvAction::ALL {
+            self.text("action", name.as_bytes());
+            self.shown(actor.actions.iter().filter(|record| AdvAction::named(record.name) == Some(action)).last());
+        }
         self.offset("offset", actor.offset);
         self.offset("flag offset", actor.flag_offset);
         Ok(())
@@ -44,29 +48,46 @@ impl Fields {
 
     pub fn combat_actor(&mut self, reader: &mut Reader<'_>) -> Result<(), Error> {
         let actor = CombatActor::read(reader)?;
-        self.number("version", actor.version);
-        self.number("footprint", actor.footprint);
+        self.number("footprint", if actor.version == 0 { 0 } else { actor.footprint });
         self.number("height", actor.height);
-        self.steps(actor.steps);
-        for MapPoint { row, column, height } in actor.missile_origins.iter().flatten() {
-            self.numbers("missile", [row, column, height]);
+        self.steps(actor.steps.unwrap_or(Steps { prewalk: 16, walk: 64, postwalk: 16 }));
+        let [side, height] = [actor.footprint, actor.height].map(|size| i32::from(size) / 2);
+        let origins = actor.missile_origins.unwrap_or([MapPoint { row: side, column: side, height }; DIRECTIONS]);
+        for MapPoint { row, column, height } in origins {
+            self.numbers("missile origin", [row, column, height]);
         }
-        self.number("actions", actor.actions.len());
-        actor.actions.iter().for_each(|action| self.shown(&action));
+        let record =
+            |action| actor.actions.iter().filter(|record| CombatAction::named(record.name) == Some(action)).last();
+        for (name, action) in CombatAction::ALL {
+            self.text("action", name.as_bytes());
+            if let Some((source_name, source)) = action.copy_of() {
+                self.number("key frame", 0);
+                self.frames(record(source));
+                for sequence in sequences(record(source)) {
+                    self.text("sequence", &replace(sequence, source_name.as_bytes(), name.as_bytes()));
+                }
+            } else {
+                self.number("key frame", record(action).and_then(|action| action.key_frame).unwrap_or(0));
+                self.shown(record(action));
+            }
+        }
         self.offset("offset", actor.offset);
         Ok(())
     }
 
-    fn steps(&mut self, steps: Option<Steps>) {
-        let Some(Steps { prewalk, walk, postwalk }) = steps else { return };
-        self.numbers("steps", [prewalk, walk, postwalk]);
+    fn steps(&mut self, Steps { prewalk, walk, postwalk }: Steps) {
+        self.number("prewalk length", prewalk);
+        self.number("walk length", walk);
+        self.number("postwalk length", postwalk);
     }
 
-    fn shown(&mut self, action: &Action<'_>) {
-        self.text("action", action.name);
-        self.number("frames per second", action.frames_per_second);
-        action.key_frame.iter().for_each(|frame| self.number("key frame", frame));
-        action.sequences.iter().for_each(|sequence| self.text("sequence", sequence));
+    fn shown(&mut self, action: Option<Action<'_>>) {
+        self.frames(action);
+        sequences(action).iter().for_each(|sequence| self.text("sequence", sequence));
+    }
+
+    fn frames(&mut self, action: Option<Action<'_>>) {
+        self.number("frames per second", action.map_or(10, |action| action.frames_per_second));
     }
 
     fn offset(&mut self, label: &str, ScreenPoint { x, y }: ScreenPoint) {
@@ -142,5 +163,17 @@ impl Fields {
         self.number("unknown", sound.unknown);
         self.block("samples", sound.data);
         Ok(())
+    }
+}
+
+fn sequences(action: Option<Action<'_>>) -> [&[u8]; DIRECTIONS] {
+    action.map_or([&[]; DIRECTIONS], |action| action.sequences)
+}
+
+/// The text with another word at the first place that has `word`.
+fn replace(text: &[u8], word: &[u8], with: &[u8]) -> Vec<u8> {
+    match text.windows(word.len()).position(|part| part == word) {
+        Some(at) => [&text[..at], with, &text[at + word.len()..]].concat(),
+        None => text.to_vec(),
     }
 }

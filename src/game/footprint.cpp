@@ -15,9 +15,9 @@ bool t_footprint::are_any_cells_flat() const
 	t_map_point_2d size = get_size();
 	t_map_point_2d point;
 
-	for (point.row = 0; point.row < size.row; point.row++)
+	for (point.column = 0; point.column < size.column; point.column++)
 	{
-		for (point.column = 0; point.column < size.column; point.column++)
+		for (point.row = 0; point.row < size.row; point.row++)
 		{
 			if (is_cell_flat(point))
 				return true;
@@ -32,9 +32,9 @@ bool t_footprint::are_any_cells_impassable() const
 	t_map_point_2d size = get_size();
 	t_map_point_2d point;
 
-	for (point.row = 0; point.row < size.row; point.row++)
+	for (point.column = 0; point.column < size.column; point.column++)
 	{
-		for (point.column = 0; point.column < size.column; point.column++)
+		for (point.row = 0; point.row < size.row; point.row++)
 		{
 			if (is_cell_impassable(point))
 				return true;

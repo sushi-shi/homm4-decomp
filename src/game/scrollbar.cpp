@@ -1,0 +1,386 @@
+#include "precompiled.h"
+
+#include "scrollbar.h"
+
+#include "abstract_resource_cache.h"
+#include "adventure_sounds.h"
+#include "bitmap_group_24.h"
+#include "bitmap_layer_window.h"
+#include "button.h"
+#include "mouse_event.h"
+#include "scrollbar_bitmaps.h"
+#include "sound.h"
+#include "sound_configurations.h"
+#include "windows_game.h"
+
+#include "va.h"
+
+class t_scrollbar_cache : public t_conversion_cache<t_bitmap_group_24, t_scrollbar_bitmaps>
+{
+public:
+	t_scrollbar_cache(char const* name)
+		: t_conversion_cache<t_bitmap_group_24, t_scrollbar_bitmaps>(name)
+	{
+	}
+};
+
+DATA(0x00ac3b48)
+t_scrollbar_cache g_vertical_scroll("vertical_scroll");
+
+DATA(0x00ac3b38)
+t_scrollbar_cache g_horizontal_scroll("horizontal_scroll");
+
+namespace
+{
+	unsigned long const k_first_delay = 500; // milliseconds
+	unsigned long const k_repeat_delay = 10;
+
+	// Tells when the mouse leaves it.
+	class t_scrollbar_button : public t_button
+	{
+	public:
+		t_scrollbar_button(t_window* parent)
+			: t_button(t_screen_point(0, 0), parent)
+		{
+		}
+
+		virtual void mouse_leaving(t_window* old_window, t_window* new_window, t_mouse_event const& event);
+		void         set_mouse_leaving_handler(t_handler_1<t_button*> const& handler)
+		{
+			m_mouse_leaving_handler = handler;
+		}
+
+	protected:
+		t_handler_1<t_button*> m_mouse_leaving_handler;
+	};
+
+	VA(0x0083abd0, 0x3f)
+	void t_scrollbar_button::mouse_leaving(t_window* old_window, t_window* new_window, t_mouse_event const& event)
+	{
+		t_button::mouse_leaving(old_window, new_window, event);
+		if (!is_child(new_window))
+			m_mouse_leaving_handler(this);
+	}
+}
+
+VA(0x0083ac10, 0x1a9)
+t_scrollbar::t_scrollbar(t_screen_point point, int length, t_window* parent, int min_value, int max_value, bool is_vertical)
+	: t_window(k_opaque, parent), t_idle_processor(1, k_first_delay), m_pressed_button(k_no_button)
+{
+	if (is_vertical)
+		init(point, length, min_value, max_value, is_vertical, g_vertical_scroll.get());
+	else
+		init(point, length, min_value, max_value, is_vertical, g_horizontal_scroll.get());
+}
+
+VA(0x0083aed0, 0x129)
+void t_scrollbar::left_button_down(t_mouse_event const& event)
+{
+	if (!is_point_in_rect(event.point, m_rect))
+		return;
+	if (m_thumb == 0)
+		return;
+	if (m_thumb->is_contained(m_thumb->to_client(event.screen_point)))
+	{
+		m_is_dragging = true;
+		m_drag_point = event.point;
+		return;
+	}
+	if (m_is_vertical)
+	{
+		if (event.screen_point.y < m_thumb->get_screen_rect().top)
+			set_position(m_position - m_page_size);
+		else
+			set_position(m_position + m_page_size);
+	}
+	else
+	{
+		if (event.screen_point.x < m_thumb->get_screen_rect().left)
+			set_position(m_position - m_page_size);
+		else
+			set_position(m_position + m_page_size);
+	}
+}
+
+VA(0x0083b000, 0x2a)
+void t_scrollbar::left_button_up(t_mouse_event const& event)
+{
+	if (m_is_dragging)
+		drag(event.point);
+	m_is_dragging = false;
+}
+
+VA(0x0083b030, 0x13)
+void t_scrollbar::mouse_leaving(t_window* old_window, t_window* new_window, t_mouse_event const& event)
+{
+	drag(event.point);
+}
+
+VA(0x0083b050, 0x82)
+void t_scrollbar::mouse_move(t_mouse_event const& event)
+{
+	if (!m_is_dragging)
+		return;
+	if (!event.left_button)
+	{
+		m_is_dragging = false;
+		return;
+	}
+	if (event.point != get_mouse_position(this))
+		return;
+	if (!is_point_in_rect(event.point, m_rect))
+		return;
+	drag(event.point);
+}
+
+VA(0x0083b0e0, 0x2d)
+void t_scrollbar::set_limits(int min_value, int max_value)
+{
+	m_min_value = min_value;
+	m_max_value = max_value;
+	if (m_max_value < min_value)
+		m_max_value = min_value;
+	set_position(m_position);
+}
+
+VA(0x0083b110, 0x1c2)
+void t_scrollbar::set_position(int position)
+{
+	int old_position = m_position;
+
+	if (position < m_min_value)
+		position = m_min_value;
+	if (position > m_max_value)
+		position = m_max_value;
+	m_position = position;
+	if (m_thumb != 0)
+	{
+		t_screen_point point = to_client(m_thumb->get_screen_rect().top_left());
+		int            range = m_max_value - m_min_value;
+
+		if (m_is_vertical)
+		{
+			int space = m_rect.height() - m_thumb->get_height();
+
+			if (space <= 0)
+				return;
+			if (range > 0)
+				point.y = ((position - m_min_value) * space + range / 2) / range + m_rect.top;
+			else
+				point.y = m_rect.top;
+		}
+		else
+		{
+			int space = m_rect.width() - m_thumb->get_width();
+
+			if (space <= 0)
+				return;
+			if (range > 0)
+				point.x = ((position - m_min_value) * space + range / 2) / range + m_rect.left;
+			else
+				point.x = m_rect.left;
+		}
+		m_thumb->move(m_thumb->get_client_rect() + point, true);
+	}
+	if (old_position != m_position)
+		m_handler(this, m_position);
+}
+
+VA(0x0083b2e0, 0x121)
+void t_scrollbar::up_button_down_clicked(t_button* button)
+{
+	if (!is_active())
+	{
+		set_delay(k_first_delay);
+		resume_idle_processing();
+	}
+	set_position(m_position - 1);
+	m_pressed_button = k_up_button;
+	get_dialog_sound(k_dialog_sound_button)->play(get_sound_volume(), false, false);
+}
+
+VA(0x0083b410, 0x121)
+void t_scrollbar::down_button_down_clicked(t_button* button)
+{
+	if (!is_active())
+	{
+		set_delay(k_first_delay);
+		resume_idle_processing();
+	}
+	set_position(m_position + 1);
+	m_pressed_button = k_down_button;
+	get_dialog_sound(k_dialog_sound_button)->play(get_sound_volume(), false, false);
+}
+
+VA(0x0083b540, 0x26)
+void t_scrollbar::button_released(t_button* button)
+{
+	if (is_active())
+		suspend_idle_processing();
+	m_pressed_button = k_no_button;
+}
+
+VA(0x0083b570, 0x198)
+void t_scrollbar::drag(t_screen_point point)
+{
+	if (!m_is_dragging)
+		return;
+
+	t_screen_point distance = point - m_drag_point;
+	t_screen_point old_position = to_client(m_thumb->get_screen_rect().top_left());
+	t_screen_point new_position = old_position + distance;
+	int            range = m_max_value - m_min_value;
+	int            position;
+
+	if (range <= 0)
+		return;
+	if (m_is_vertical)
+	{
+		int space = m_rect.height() - m_thumb->get_height();
+		int offset;
+
+		if (space <= 0)
+			return;
+		offset = new_position.y - m_rect.top;
+		if (offset < 0)
+			offset = 0;
+		if (offset > space)
+			offset = space;
+		position = (offset * range + space / 2) / space + m_min_value;
+	}
+	else
+	{
+		int space = m_rect.width() - m_thumb->get_width();
+		int offset;
+
+		if (space <= 0)
+			return;
+		offset = new_position.x - m_rect.left;
+		if (offset < 0)
+			offset = 0;
+		if (offset > space)
+			offset = space;
+		position = (offset * range + space / 2) / space + m_min_value;
+	}
+	set_position(position);
+	m_drag_point += to_client(m_thumb->get_screen_rect().top_left()) - old_position;
+}
+
+static void set_button_images(t_button* button, t_bitmap_layer const* released, t_bitmap_layer const* pressed,
+                              t_screen_point& origin);
+
+VA(0x0083b710, 0x8e7)
+void t_scrollbar::init(t_screen_point point, int length, int min_value, int max_value, bool is_vertical,
+                       t_cached_ptr<t_scrollbar_bitmaps>& bitmaps)
+{
+	t_screen_rect         rect;
+	t_bitmap_layer const* thumb = bitmaps->get_thumb();
+	t_bitmap_layer const* background = bitmaps->get_background();
+
+	m_bitmaps = bitmaps;
+	m_is_dragging = false;
+
+	t_scrollbar_button* up_button = new t_scrollbar_button(this);
+	t_scrollbar_button* down_button = new t_scrollbar_button(this);
+	t_screen_point      up_origin;
+	t_screen_point      down_origin;
+
+	set_button_images(up_button, bitmaps->get_up_released(), bitmaps->get_up_pressed(), up_origin);
+	set_button_images(down_button, bitmaps->get_down_released(), bitmaps->get_down_pressed(), down_origin);
+	up_button->set_click_handler(bound_handler(*this, &t_scrollbar::button_released));
+	up_button->set_down_click_handler(bound_handler(*this, &t_scrollbar::up_button_down_clicked));
+	up_button->set_mouse_leaving_handler(bound_handler(*this, &t_scrollbar::button_released));
+	down_button->set_click_handler(bound_handler(*this, &t_scrollbar::button_released));
+	down_button->set_down_click_handler(bound_handler(*this, &t_scrollbar::down_button_down_clicked));
+	down_button->set_mouse_leaving_handler(bound_handler(*this, &t_scrollbar::button_released));
+	if (up_button->get_transparency() != k_opaque || down_button->get_transparency() != k_opaque
+	    || background->get_alpha_depth() > 0)
+		m_transparency = k_invisible;
+
+	m_min_value = min_value;
+	m_max_value = max_value;
+	if (m_max_value < min_value)
+		m_max_value = min_value;
+	m_position = m_min_value;
+	m_is_vertical = is_vertical;
+	m_page_size = (m_max_value - m_min_value) / 10;
+
+	t_screen_rect background_rect = background->get_rect();
+
+	up_button->move(up_origin);
+	if (is_vertical)
+	{
+		int width = to_client(up_button->get_screen_rect()).right;
+		int other_width = to_client(down_button->get_screen_rect()).right;
+
+		if (other_width > width)
+			width = other_width;
+		other_width = background->get_rect().right;
+		if (other_width > width)
+			width = other_width;
+		m_transparency = k_invisible;
+		rect = t_screen_rect(point.x, point.y, point.x + width, point.y + length);
+		m_rect = t_screen_rect(background_rect.left, up_button->get_height(), background->get_rect().right,
+		                       rect.height() - down_button->get_height());
+
+		int       height = m_rect.height();
+		t_window* window = new t_window(m_rect, k_invisible, this);
+
+		for (int y = 0; y < height; y += background->get_rect().height())
+			new t_bitmap_layer_window(background, t_screen_point(0, y) - background_rect.top_left(), window, true);
+		if (thumb != 0 && m_rect.height() >= thumb->get_rect().height())
+			m_thumb = new t_bitmap_layer_window(thumb, m_rect.top_left() - background_rect.top_left(), this, true);
+		down_button->move(t_screen_point(down_origin.x, m_rect.bottom));
+	}
+	else
+	{
+		int height = up_button->get_height();
+		int other_height = down_button->get_height();
+
+		if (other_height > height)
+			height = other_height;
+		other_height = background->get_rect().height();
+		if (other_height > height)
+			height = other_height;
+		m_transparency = k_invisible;
+		rect = t_screen_rect(point.x, point.y, point.x + length, point.y + height);
+		m_rect = t_screen_rect(up_button->get_width(), background_rect.top, rect.width() - down_button->get_width(),
+		                       background->get_rect().bottom);
+
+		int       width = m_rect.width();
+		t_window* window = new t_window(m_rect, k_invisible, this);
+
+		for (int x = 0; x < width; x += background->get_rect().width())
+			new t_bitmap_layer_window(background, t_screen_point(x, 0) - background_rect.top_left(), window, true);
+		if (thumb != 0 && m_rect.width() >= thumb->get_rect().width())
+			m_thumb = new t_bitmap_layer_window(thumb, m_rect.top_left() - background_rect.top_left(), this, true);
+		down_button->move(t_screen_point(m_rect.right, down_origin.y));
+	}
+	up_button->move_to_front();
+	down_button->move_to_front();
+	t_window::init(rect);
+}
+
+VA(0x0083c210, 0x163)
+static void set_button_images(t_button* button, t_bitmap_layer const* released, t_bitmap_layer const* pressed,
+                              t_screen_point& origin)
+{
+	t_screen_rect rect = get_extent(released->get_rect(), pressed->get_rect());
+
+	origin = rect.top_left();
+	button->set_released_image(new t_bitmap_layer_window(released, -origin, button, true));
+	button->set_pressed_image(new t_bitmap_layer_window(pressed, -origin, button, true));
+}
+
+VA(0x0083c380, 0x52)
+void t_scrollbar::on_idle()
+{
+	if (is_open())
+	{
+		set_delay(k_repeat_delay);
+		if (m_pressed_button == k_up_button)
+			set_position(m_position - 1);
+		else if (m_pressed_button == k_down_button)
+			set_position(m_position + 1);
+	}
+}

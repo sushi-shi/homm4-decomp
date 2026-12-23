@@ -48,4 +48,26 @@ inline unsigned short convert_to_16_bit(int red, int green, int blue)
 	     | (blue >> g_blue_16_bit_shift);
 }
 
+inline unsigned short convert_to_16_bit(t_pixel_24 const& color)
+{
+	return ((color.red << g_red_16_bit_shift) & g_red_16_bit_mask)
+	     | ((color.green << g_green_16_bit_shift) & g_green_16_bit_mask) | (color.blue >> g_blue_16_bit_shift);
+}
+
+// Mixes a color into another one; an opacity of 15 covers it.
+inline int alpha_blend16(int background, int color, int opacity)
+{
+	if (opacity == 0)
+		return background;
+
+	opacity += (opacity >> 3) & 1;
+
+	int green = background & g_green_16_bit_mask;
+	int red_blue = background & g_red_blue_16_bit_mask;
+
+	green = ((color & g_green_16_bit_mask) - green) * opacity + (green << 4);
+	red_blue = ((color & g_red_blue_16_bit_mask) - red_blue) * opacity + (red_blue << 4);
+	return ((red_blue & g_red_blue_16_bit_mask_shifted) + (green & g_green_16_bit_mask_shifted)) >> 4;
+}
+
 #endif

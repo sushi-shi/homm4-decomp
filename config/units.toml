@@ -420,3 +420,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "pixel_format"
 source = "src/game/pixel_format.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "abstract_bitmap"
+source = "src/game/abstract_bitmap.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

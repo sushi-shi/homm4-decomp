@@ -1,0 +1,58 @@
+"""homm4.build.build - compile, compare and print scores. Writes only build/.
+
+  homm4 build --fast U [U...]   the named units: MAX movements and CUR dips against the ledger, and
+                                what keeps their functions from being compared
+  homm4 build                   every unit of config/units.toml, then the table of scores
+
+`homm4 configure --help` shows the stages.
+"""
+from __future__ import annotations
+
+import argparse
+import subprocess
+
+from homm4.build import configure
+from homm4.compare import normalize
+from homm4.core import tsv
+from homm4.core.project import ROOT
+from homm4.match import status
+
+#: The machine is shared, and more Wine processes than this do not finish sooner.
+JOBS = "6"
+
+
+def ninja(graph, targets: list[str]) -> None:
+    done = subprocess.run(["ninja", "-j", JOBS, "-f", str(graph.relative_to(ROOT)), *targets],
+                          cwd=ROOT, capture_output=True, text=True)
+    lines = [line for line in done.stdout.splitlines() if not line.startswith(("[", "ninja: no work")) or "FINDING" in line]
+    if done.returncode:
+        raise SystemExit("[build] FAILED\n" + "\n".join(lines) + done.stderr)
+    if lines:
+        print("\n".join(lines))
+
+
+def findings(unit: str) -> None:
+    """What normalisation could not settle. `extra` functions belong to other units, or were folded."""
+    rows = [row for row in tsv.read(normalize.FINDINGS / f"{unit}.tsv") if row["kind"] != "extra"]
+    for row in rows[:25]:
+        print(f"[build]   {row['kind']}: {row['function'] + ': ' if row['function'] != '-' else ''}{row['text']}")
+    if len(rows) > 25:
+        print(f"[build]   ... {len(rows) - 25} more in {(normalize.FINDINGS / unit).relative_to(ROOT)}.tsv")
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="homm4 build", description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--fast", nargs="+", metavar="U", help="only these units")
+    units = parser.parse_args(argv).fast
+    ninja(configure.configure(units), units or ["all"])
+    if units is None:
+        return status.summary()
+    status.movements(units)
+    for unit in units:
+        findings(unit)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

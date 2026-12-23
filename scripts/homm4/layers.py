@@ -11,23 +11,42 @@ ORDER = ("layers", "core", "init", "census", "delink", "compile", "model", "comp
          "worktree", "cli")
 
 
-def back_edges(package: Path) -> list[str]:
+PACKAGE = Path(__file__).parent
+
+
+def imports(file: Path) -> list[tuple[int, str]]:
+    """(line, dotted name) of everything the file takes from this package."""
+    found = []
+    for node in ast.walk(ast.parse(file.read_text())):
+        if isinstance(node, ast.Import):
+            found += [(node.lineno, alias.name) for alias in node.names]
+        elif isinstance(node, ast.ImportFrom):
+            if node.level:
+                raise SystemExit(f"{file}:{node.lineno}: relative import")
+            found += [(node.lineno, f"{node.module}.{alias.name}") for alias in node.names]
+    return [(line, name) for line, name in found if name.startswith(PACKAGE.name + ".")]
+
+
+def back_edges() -> list[str]:
     rank, found = {name: at for at, name in enumerate(ORDER)}, []
-    for file in sorted(package.glob("**/*.py")):
-        own = file.relative_to(package).parts[0].removesuffix(".py")
+    for file in sorted(PACKAGE.glob("**/*.py")):
+        own = file.relative_to(PACKAGE).parts[0].removesuffix(".py")
         if own.startswith("__"):
             continue
-        for node in ast.walk(ast.parse(file.read_text())):
-            names = []
-            if isinstance(node, ast.Import):
-                names = [alias.name for alias in node.names]
-            elif isinstance(node, ast.ImportFrom):
-                names = [f"{node.module}.{alias.name}" for alias in node.names]
-                if node.level:
-                    found.append(f"{file}:{node.lineno}: relative import")
-            for name in names:
-                head, _, rest = name.partition(".")
-                layer = rest.partition(".")[0]
-                if head == package.name and rank.get(layer, 99) > rank.get(own, -1):
-                    found.append(f"{file}:{node.lineno}: {own} imports {layer}")
+        for line, name in imports(file):
+            layer = name.split(".")[1]
+            if rank.get(layer, 99) > rank.get(own, -1):
+                found.append(f"{file}:{line}: {own} imports {layer}")
     return found
+
+
+def files(module: str) -> list[Path]:
+    """The module's file and every file of the package it imports: what a stage's result depends on."""
+    found, open_ = set(), [module]
+    while open_:
+        path = PACKAGE.joinpath(*open_.pop().split(".")[1:])
+        for file in (path.with_suffix(".py"), path / "__init__.py", path.parent.with_suffix(".py")):
+            if file.is_file() and file not in found and file != PACKAGE.with_suffix(".py"):
+                found.add(file)
+                open_ += [name for _, name in imports(file)]
+    return sorted(found)

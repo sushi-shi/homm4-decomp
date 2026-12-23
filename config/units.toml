@@ -222,3 +222,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "idle_processor"
 source = "src/game/idle_processor.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "popup_window"
+source = "src/game/popup_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

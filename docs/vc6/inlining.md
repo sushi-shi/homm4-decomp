@@ -1,0 +1,62 @@
+# Which calls the compiler replaces by a copy
+
+`C2.DLL` decides about inlining before anything else, function by function. `homm4 vc6 check` works out every
+decision from these rules and compares it with what the compiler did. Names in `code style` are places of `config/vc6/names.tsv`.
+
+## The rules
+
+1. **The budget of a function is twice its own cost**, at least 1000 (`inlineBudgetFloor`) and at most 35000
+   (`inlineBudgetCap`). The cost is the number of tuples that the first pass wrote ([README](README.md#cost)). So a function that is
+   itself longer than 500 tuples can take in more than a short one.
+2. **The calls of a body are listed first, then decided in their order.** Calls that can never be a copy are left out of the
+   list; see below.
+3. **A callee with a cost of at most 40 (`inlineFreeCost`) is always copied** and takes nothing from the budget.
+4. **A larger one is copied when its cost fits into what is left of the budget**, and then takes that much.
+5. **The calls inside a copy are decided at once, before the next call of the body.** They get `what is left / the
+   sites left in the body`, this one included. What they spend is taken from the body's budget too.
+6. Nothing is copied deeper than 8 levels, and nothing with a cost once the function has grown to more than 35000
+   (`inlineSizeCap`).
+
+`__forceinline` skips the budget. `inline`, a body in the class and a template do not: they only make the first pass keep the body
+whatever its cost. An ordinary function is kept below 175 (`inlineSaveLimit`), and then it is treated like an
+inline one.
+
+## What follows from them
+
+- **One more call late in a function changes the calls before it.** Rule 5 divides by the number of sites left, so every nested
+  budget of the earlier calls gets smaller. A call too many or too few shows up in nested copies first: `begin()` or
+  `_Buynode` is a call at one place and a copy at another.
+- A free call counts as a site. Three small accessors at the end of a function are three more parts to divide by.
+- A call that cannot be a copy (another unit, a pointer, a large function) is no site and changes nothing.
+- More statements in the function itself raise its budget once its cost is above 500.
+
+## Calls that are never replaced
+
+| `homm4 vc6 predict-inline` says | Meaning |
+|---|---|
+| defined in another unit | no body here. If the original has a copy, the body belongs into a header |
+| through a pointer | a virtual call or a call through a variable |
+| not inline, cost N of 175 or more | an ordinary function that is too large to be kept |
+| the first pass keeps no copy of it | it takes `...` |
+| has a try block, has a \_\_try block, is naked | |
+| has exception states, the caller has none | the callee owns an object with a destructor, and nothing in the calling function itself does |
+| has exception states, called from a copy | the same callee inside a copy |
+| recursive | the function is being copied already |
+| an argument is an object that is built in place | an object with a constructor is passed by value and built on the stack by a conversion or another constructor. Neither that call nor the calls among its arguments are copied |
+| returns an object and has exception states | **the copy is made, paid for and then thrown away.** `operator+` of `std::string` is the usual case: each costs the budget 73 |
+
+## SP3 and SP5
+
+The rules and all the numbers are the same. SP5 seems to copy more because its first pass writes fewer tuples
+for a returned object, which it builds directly in its place:
+
+| Source | SP5 has |
+|---|---|
+| `return T(...);` | 2 tuples less |
+| `T x = f();` | 5 tuples less |
+
+`list::begin()` costs 43 instead of 45, `end()` 38 instead of 40. Compiled by SP3, 73 of 787 functions of 35 units of this game
+get other decisions.
+
+SP5's second pass has one new reason to refuse a callee, a mark on functions that take `...`. The first pass keeps no
+such body in either build, so it changes nothing.

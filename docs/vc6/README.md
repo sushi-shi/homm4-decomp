@@ -85,6 +85,10 @@ changes the loaded DLL in memory: at a hook it writes a jump to a piece of code 
 handler, and runs the replaced instructions. It holds names only. The addresses and the bytes that must stand
 there come from `places.tsv`, and other bytes stop the compile.
 
+The trace has the events of the inline pass. `homm4.vc6.trace` describes them and works out the same decisions from the
+rules in [inlining.md](inlining.md).
+
 `homm4 vc6 check` proves for each unit that the traced compiler makes the same object as the untouched one, that a
-second pass fed with the saved files makes it too, and that every counted cost is the recorded one. As a control it leaves out
+second pass fed with the saved files makes it too, that every counted cost is the recorded one, and that every
+decision and budget of the inline pass is the one that the rules give. As a control it leaves out
 an option (`-Gy`) once, and then the objects must differ.

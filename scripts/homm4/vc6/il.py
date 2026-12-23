@@ -19,6 +19,7 @@ from functools import cache
 from itertools import groupby
 from pathlib import Path
 
+from homm4.compile import cc
 from homm4.core import tsv, wine
 from homm4.core.project import sources
 from homm4.sema import function
@@ -308,16 +309,14 @@ def chosen(unit: Unit, selector: str | None) -> list[Body]:
 
 
 def code_line(file: str, line: int) -> str:
-    """A source line; the headers of the compiler stand under their C: names."""
-    path = next((place / name for folder, place in wine.links().items()
-                 if (name := _below(file, folder)) is not None), None)
-    text = path.read_text("latin-1").splitlines() if path and path.is_file() else []
-    return text[line - 1].strip() if 0 < line <= len(text) else ""
-
-
-def _below(file: str, folder: str) -> str | None:
-    file, start = file.replace("\\", "/"), f"C:/{folder}/"
-    return file[len(start):] if file.lower().startswith(start.lower()) else None
+    """A line of a source file that the compiler knows under its C: name."""
+    folder, _, leaf = file.replace("\\", "/").rpartition("/")
+    for name, place in wine.links().items():
+        if (folder + "/").lower().startswith(f"c:/{name}/".lower()):
+            path = cc.entries(place / folder[len(name) + 4:]).get(leaf.lower())
+            text = path.read_text("latin-1").splitlines() if path else []
+            return text[line - 1].strip() if 0 < line <= len(text) else ""
+    return ""
 
 
 def by_line(unit: Unit, body: Body) -> list[tuple[str, int, list[Tuple]]]:

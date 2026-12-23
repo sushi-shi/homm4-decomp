@@ -40,17 +40,19 @@ typedef struct { Dword edi, esi, ebp, esp, ebx, edx, ecx, eax, flags, stack[1]; 
 
 #define STACK(r, offset) ((r)->stack[(offset) / 4])
 
-/* A function symbol: name, cost, two words of flags, whether its own body was compiled before. */
+/* A function symbol: name, cost, two words of flags. The record of a function of another unit ends before the cost. */
 static void symbol(Byte *s)
 {
-    fprintf(trace, "\t%s\t%d\t%lx\t%lx", *(char **)(s + 0x18), SHORT_AT(s, 0x6d), DWORD_AT(s, 0x73), DWORD_AT(s, 0x14));
+    fprintf(trace, "\t%s", *(char **)(s + 0x18));
+    if (DWORD_AT(s, 0x36) & 0x4000)
+        fprintf(trace, "\t%d\t%lx\t%lx", SHORT_AT(s, 0x6d), DWORD_AT(s, 0x73), DWORD_AT(s, 0x14));
 }
 
 static void __cdecl onRoot(Registers *r)
 {
-    fprintf(trace, "root");
+    fprintf(trace, "root\t%lx", DWORD_AT(r->esi, 0x34));
     symbol(*(Byte **)r->esi);
-    fprintf(trace, "\t%lx\n", DWORD_AT(r->esi, 0x34));
+    fprintf(trace, "\n");
 }
 
 static void __cdecl onCall(Registers *r)
@@ -64,11 +66,8 @@ static void __cdecl onCall(Registers *r)
         value = *(Byte **)value;
         if (value && value[4] == 4) callee = value;
     }
-    fprintf(trace, "call\t%lu\t%lu\t%d", DWORD_AT(real, PLACE_currentLine), STACK(r, 0x38), operand[8]);
-    if (callee) {
-        symbol(callee);
-        fprintf(trace, "\t%lx", DWORD_AT(callee, 0x36));
-    }
+    fprintf(trace, "call\t%lu\t%lu\t%lx", DWORD_AT(real, PLACE_currentLine), STACK(r, 0x38), STACK(r, 0x18));
+    if (callee) symbol(callee);
     fprintf(trace, "\n");
 }
 
@@ -79,15 +78,34 @@ static void __cdecl onListed(Registers *r)
 
 static void __cdecl onSite(Registers *r)
 {
-    fprintf(trace, "site\t%lu\t%ld\t%ld\t%ld\t%lu\t%lu\t%ld", STACK(r, 0x34), STACK(r, 0x30), STACK(r, 0x48),
-            DWORD_AT(real, PLACE_inlineRunningSize), r->ecx, DWORD_AT(r->ebx, 8) & 0xff, DWORD_AT(real, PLACE_currentLine));
+    fprintf(trace, "site\t%lu\t%ld\t%ld\t%ld\t%lu\t%lu", STACK(r, 0x34), STACK(r, 0x30), STACK(r, 0x48),
+            DWORD_AT(real, PLACE_inlineRunningSize), r->ecx, DWORD_AT(r->ebx, 8) & 0xff);
     symbol((Byte *)r->edi);
     fprintf(trace, "\n");
 }
 
-static void __cdecl onAccepted(Registers *r)
+static void __cdecl onStatement(Registers *r)
 {
-    fprintf(trace, "accepted\n");
+    fprintf(trace, "statement\n");
+}
+
+static void __cdecl onArgument(Registers *r)
+{
+    fprintf(trace, "argument\n");
+}
+
+/* The copy: its state, and whether it returns an object, for which one of the first two parameters stands. */
+static void __cdecl onCopy(Registers *r)
+{
+    Byte *tuple = *(Byte **)(**(Byte ***)(r->eax + 8) + 0x1c), *operand;
+    int i, object = 0;
+    while (tuple && tuple[8] != 0x17)
+        tuple = *(Byte **)tuple;
+    operand = tuple ? *(Byte **)(tuple + 0x18) : 0;
+    for (i = 0; operand && i < 2; ++i, operand = *(Byte **)operand)
+        if (!strcmp(*(char **)(**(Byte ***)(operand + 0x14) + 0x18), "___$ReturnUdt"))
+            object = 1;
+    fprintf(trace, "copy\t%lx\t%d\n", DWORD_AT(r->eax, 0x34), object);
 }
 
 static void __cdecl onExpanded(Registers *r)
@@ -109,8 +127,10 @@ static const Hook hooks[] = {
     {HOOK_inlineRoot, onRoot},
     {HOOK_inlineCallTuple, onCall},
     {HOOK_inlineCandidateListed, onListed},
+    {HOOK_inlineArgumentRefusal, onArgument},
     {HOOK_inlineSiteTest, onSite},
-    {HOOK_inlineAccepted, onAccepted},
+    {HOOK_inlineContextRefusal, onStatement},
+    {HOOK_inlineBodyFetched, onCopy},
     {HOOK_inlineExpanded, onExpanded},
 };
 

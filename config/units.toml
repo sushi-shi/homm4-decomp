@@ -382,6 +382,36 @@ source = "src/game/abstract_script_expression.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "script_simple_expression"
+source = "src/game/script_simple_expression.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_logical_expression"
+source = "src/game/script_logical_expression.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_relational_expression"
+source = "src/game/script_relational_expression.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_arithmetic_expression"
+source = "src/game/script_arithmetic_expression.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_numeric_literal"
+source = "src/game/script_numeric_literal.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_random_number"
+source = "src/game/script_random_number.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "bitmap_layer_window"
 source = "src/game/bitmap_layer_window.cpp"
 flags = "game_o2_ob2_mt_gx_gr"

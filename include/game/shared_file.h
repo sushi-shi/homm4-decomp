@@ -68,6 +68,7 @@ private:
 	unsigned int                 m_position;        // of the end of the buffer in the file
 	unsigned int                 m_size;
 	t_owned_ptr<char>            m_buffer;
+	int                          m_unknown_48;      // never used; the size of the class is 0x4c
 };
 
 #endif

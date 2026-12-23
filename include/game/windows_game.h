@@ -27,6 +27,7 @@ void get_left_button_handlers(t_mouse_event_handler& down, t_mouse_event_handler
 void get_right_button_handlers(t_mouse_event_handler& down, t_mouse_event_handler& up, t_mouse_event_handler& double_clicked);
 t_screen_rect get_main_window_rect();
 void          get_main_window_visible_rects(std::vector<t_screen_rect>& rects);
+t_screen_point get_mouse_position(t_window const* window); // in the window
 t_screen_point get_mouse_screen_position();
 void           paint_windows(); // paints what has changed, on the screen
 void          paint_window(t_window* window, t_screen_point origin, t_screen_rect const& rect);

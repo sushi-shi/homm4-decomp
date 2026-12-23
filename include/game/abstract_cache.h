@@ -20,6 +20,9 @@ public:
 	t_abstract_cache_data()
 	{
 	}
+	virtual ~t_abstract_cache_data()
+	{
+	}
 
 protected:
 	friend class t_abstract_cache<t_type>;
@@ -45,6 +48,11 @@ protected:
 	t_abstract_cache(t_abstract_cache_data<t_type>* data)
 		: m_data(data)
 	{
+	}
+
+	void set(t_abstract_cache_data<t_type>* data)
+	{
+		m_data = data;
 	}
 
 	t_counted_ptr<t_abstract_cache_data<t_type> > m_data;

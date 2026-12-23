@@ -66,8 +66,8 @@ those of `heroes4.exe`. Members that are only another name for a member are not 
 | `combat_object` | 1,037 | `t_combat_object_model_24::read` 0x00606eb0 | `homm4-image` | |
 | `layers` | 855 | `t_bitmap_group_24::read` 0x0058e2e0 | `homm4-image` | |
 | `animation` | 250 | `t_animation_24::read` 0x0051f4e0 | `homm4-image` | |
-| `combat_actor` | 167 | `read(streambuf &, t_combat_actor_model_definition &)` 0x005defd0 | `homm4-resource` | |
-| `adv_actor` | 146 | `read(streambuf &, t_adv_actor_model_definition &)` 0x0042cfc0 | `homm4-resource` | |
+| `combat_actor` | 167 | `read(streambuf &, t_combat_actor_model_definition &)` 0x005defd0 | `homm4-resource` | yes |
+| `adv_actor` | 146 | `read(streambuf &, t_adv_actor_model_definition &)` 0x0042cfc0 | `homm4-resource` | yes |
 | `terrain` | 61 | `t_metatile_texture_24::read` 0x00797260 | `homm4-image` | |
 | `game_maps` | 25 | `t_multi_scenario_campaign_file_header::read` 0x005a9c30, `t_adventure_map::read_from_map` 0x004d12d0 | `homm4-map` | |
 | `battlefield_preset_map` | 23 | `t_battlefield_preset_map::read` 0x00584930 | `homm4-resource` | |
@@ -82,13 +82,13 @@ those of `heroes4.exe`. Members that are only another name for a member are not 
 
 Outside the archives:
 
-| file | read by | Rust |
-| --- | --- | --- |
-| `maps/*.h4c`, `maps/Contest Maps/*.h4c` | as `game_maps`, without the buffer around the file | `homm4-map` |
-| `high_scores.dat` | `read_high_scores_file` 0x007433a0 | `homm4-resource` |
-| `*.aop` | the campaign editor, `campaign_editor.exe` 0x0042d5e0 | `homm4-map` |
-| `default.pbg` | the campaign editor, 0x0060d8d0 | `homm4-map` |
-| saved games | not looked up yet | |
+| file | read by | Rust | compared |
+| --- | --- | --- | --- |
+| `maps/*.h4c`, `maps/Contest Maps/*.h4c` | as `game_maps`, without the buffer around the file | `homm4-map` | |
+| `high_scores.dat` | `read_high_scores_file` 0x007433a0 | `homm4-resource` | yes |
+| `*.aop` | the campaign editor, `campaign_editor.exe` 0x0042d5e0 | `homm4-map` | |
+| `default.pbg` | the campaign editor, 0x0060d8d0 | `homm4-map` | |
+| saved games | not looked up yet | | |
 
 heroes4.exe does not name the files of the editor.
 

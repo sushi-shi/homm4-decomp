@@ -14,18 +14,27 @@ public:
 
 	void increment(int amount)
 	{
-		m_progress += amount;
-		update_progress();
+		if (amount != 0)
+		{
+			m_progress += amount;
+			update_progress();
+		}
 	}
 	void increment_maximum(int amount)
 	{
-		m_maximum += amount;
-		update_progress();
+		if (amount != 0)
+		{
+			m_maximum += amount;
+			update_progress();
+		}
 	}
 	void set_maximum(int maximum)
 	{
-		m_maximum = maximum;
-		update_progress();
+		if (m_maximum != maximum)
+		{
+			m_maximum = maximum;
+			update_progress();
+		}
 	}
 
 protected:

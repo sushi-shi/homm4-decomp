@@ -42,6 +42,7 @@ homm4 status functions --non-exact          # what is not finished
 | `vendor` | library sources that the game contains |
 | `config` | facts about the executable, imported names, compiler flags, scores: [config/README.md](config/README.md) |
 | `scripts/homm4` | the tools: [how data flows through them](docs/tooling/data-flow.md) |
+| `tools/` | readers of the [file formats](docs/formats/README.md) in Rust |
 | `docs` | documentation |
 | `nix`, `flake.nix` | the compilers and other programs |
 

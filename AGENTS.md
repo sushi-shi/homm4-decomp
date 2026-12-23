@@ -105,6 +105,19 @@ Each fact is stored once, and each step reads only the steps before it: `docs/to
 - A stage fails loudly on missing input, and reports counts, not only an exit code.
 - A mismatch disappears only when its cause is known.
 
+## File formats and Rust code
+
+- `docs/formats/README.md` lists the formats, their readers in the game and what is done. Each format gets the
+  game's C++ under `src/` and an independent Rust reader under `tools/`. Do not translate one from the other.
+- A format crate is `no_std`, without allocation, dependencies or unsafe code. Read numbers and strings with
+  `homm4-read`. Files, unpacking, PNG and reports belong to `homm4-oracle`.
+- Parse, do not validate: turn bytes into types that carry the guarantee, once. No `bool` fields that must agree
+  with other fields; use enums with data.
+- Where code works on something visual (rows, footprints, frames, tiles), draw the shape in a comment, in 7-bit ASCII.
+- No trait, generic parameter or layer without two real users.
+- The check is the census over all files of the game, then the comparison with the C++. Add a unit test only for a
+  case that no file of the game contains.
+
 ## Working together
 
 - One worktree for each worker: `homm4 worktree new PATH -b BRANCH`. Work on the SSD, under

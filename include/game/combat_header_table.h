@@ -32,8 +32,12 @@ public:
 
 private:
 	std::vector<t_combat_header_obstacle_data> m_obstacles;
-	// When the file was made.
-	long m_date[5];
+	// When the file was made. The game does not use it.
+	long m_day;
+	long m_month;
+	long m_year;
+	long m_hour;
+	long m_minute;
 };
 
 extern std::string const k_combat_header_table_name;

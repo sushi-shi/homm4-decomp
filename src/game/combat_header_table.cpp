@@ -48,11 +48,11 @@ bool t_combat_header_table::read(std::streambuf& stream)
 {
 	try
 	{
-		m_date[1] = get<long>(stream);
-		m_date[0] = get<long>(stream);
-		m_date[2] = get<long>(stream);
-		m_date[3] = get<long>(stream);
-		m_date[4] = get<long>(stream);
+		m_month = get<long>(stream);
+		m_day = get<long>(stream);
+		m_year = get<long>(stream);
+		m_hour = get<long>(stream);
+		m_minute = get<long>(stream);
 
 		long count = get<long>(stream);
 

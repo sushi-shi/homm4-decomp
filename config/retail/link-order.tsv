@@ -9,10 +9,10 @@ abstract_bitmap	0xb750	-	name
 abstract_combat_ai_spell_action	0xbab0	-	name
 abstract_combat_creature	0xbf80	-	name
 abstract_combat_object	0xf150	-	name
-abstract_file	0x10000	-	order
+abstract_file	0x10020	-	order
 abstract_grail_data_source	0x10040	-	name
 abstract_resource_cache	0x10080	-	name
-abstract_script_action	0x109a0	-	name
+abstract_script_action	0x10930	-	name
 abstract_script_expression	0x11230	-	name
 abstract_stationary_adv_object	0x11a20	-	name
 abstract_tile	0x13620	-	name
@@ -274,7 +274,7 @@ creature_info_window	0x24e3b0	-	name
 creature_select_window	0x24fcf0	-	name
 creature_stack	0x250d90	-	name
 creature_traits	0x2543f0	-	name
-creature_type	0x258230	-	moved
+creature_type	0x258230	-	name
 unit_2585b0	0x2585b0	-	-
 data_lock	0x258880	-	name
 unit_258900	0x258900	-	-
@@ -510,9 +510,9 @@ script_adjust_cur_spell_points	0x41d3f0	-	order
 script_adjust_hero_attribute	0x41dac0	-	name
 script_adjust_luck_or_morale	0x41ed00	-	name
 script_adjust_population	0x41f680	-	name
-script_arithmetic_expression	0x41fbb0	-	name
+script_arithmetic_expression	0x41fac0	-	name
 script_army_boolean_expression	0x421080	-	name
-script_artifact_action	0x421a90	-	name
+script_artifact_action	0x421840	-	name
 script_branch_action	0x422e70	-	name
 script_build_building	0x423980	-	name
 script_change_owner	0x423bb0	-	name
@@ -534,7 +534,7 @@ script_logical_expression	0x42ed80	-	name
 script_material_action	0x42fb70	-	name
 script_material_quantity	0x430320	-	name
 script_numeric_literal	0x430650	-	name
-script_player_action	0x4308c0	-	name
+script_player_action	0x4307a0	-	order
 script_player_boolean_expression	0x430e20	-	name
 script_player_number	0x431760	-	order
 script_question	0x432260	-	name
@@ -563,7 +563,7 @@ shared_file	0x4413d0	-	name
 shroud_removers	0x441a30	-	name
 signal	0x4441c0	-	name
 simple_adv_object_image	0x444260	-	name
-simple_dialog	0x444b80	-	name
+simple_dialog	0x444ec0	-	name
 simulated_combat	0x445360	-	name
 single_use_object	0x449290	-	name
 skeleton_transformer_window	0x44a5c0	-	name
@@ -590,7 +590,7 @@ spell_sparks	0x4660b0	-	name
 spellbook_window	0x467d40	-	name
 split_creatures_dialog	0x472cd0	-	name
 standard_c_file	0x474290	-	name
-standard_campaign_id	0x4748c0	-	name
+standard_campaign_id	0x474500	-	name
 standard_fonts	0x474980	-	name
 stationary_adventure_object	0x475c50	-	name
 stationary_combat_object	0x476410	-	name
@@ -603,7 +603,7 @@ string_vector	0x479b50	-	name
 strip_resource_name	0x479dd0	-	name
 summon_obstacle	0x47a380	-	name
 summoning_spell	0x47b8d0	-	name
-surface_description	0x47d790	-	name
+surface_description	0x47d770	-	name
 table	0x47d820	-	name
 teleport_ability	0x47e010	-	name
 teleport_spell	0x47e4c0	-	name
@@ -632,9 +632,9 @@ transition_mask	0x4c4d60	-	name
 transitions	0x4c5e80	-	name
 translation_animation	0x4c6c00	-	name
 treasure_chest_window	0x4c7040	-	name
-triggerable_event	0x4c8d70	-	moved
+triggerable_event	0x4c8d70	-	name
 unit_4c8e80	0x4c8e80	-	-
-underlay_adv_object_image	0x4c9540	-	name
+underlay_adv_object_image	0x4c9550	-	name
 unit_4c9ac0	0x4c9ac0	-	-
 war_institute	0x4c9ae0	-	name
 wave_stream	0x4cbb80	-	name

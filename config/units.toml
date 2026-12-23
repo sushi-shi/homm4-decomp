@@ -272,6 +272,16 @@ source = "src/game/override_input_handler.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "ownable_event"
+source = "src/game/ownable_event.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "global_event"
+source = "src/game/global_event.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "string_vector"
 source = "src/game/string_vector.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
@@ -299,4 +309,14 @@ flags = "game_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "os_file"
 source = "src/game/os_file.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_event"
+source = "src/game/script_event.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "abstract_script_action"
+source = "src/game/abstract_script_action.cpp"
 flags = "game_o2_ob2_mt_gx_gr"

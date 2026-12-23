@@ -13,7 +13,7 @@ enum t_key_modifier
 
 struct t_key_event
 {
-	t_key_event(char character, unsigned int modifiers);
+	t_key_event(char character, unsigned int modifiers = 0);
 	t_key_event(t_key_code code, unsigned int modifiers);
 	~t_key_event();
 

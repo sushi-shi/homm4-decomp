@@ -312,6 +312,36 @@ source = "src/game/os_file.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "shared_file"
+source = "src/game/shared_file.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "compressed_filter"
+source = "src/game/compressed_filter.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "external_resource"
+source = "src/game/external_resource.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "resource_file"
+source = "src/game/resource_file.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "memory_buffer"
+source = "src/game/memory_buffer.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "resource_file_dir"
+source = "src/game/resource_file_dir.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "script_event"
 source = "src/game/script_event.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
@@ -319,6 +349,21 @@ flags = "game_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "abstract_script_action"
 source = "src/game/abstract_script_action.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "sound"
+source = "src/game/sound.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "high_scores"
+source = "src/game/high_scores.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "combat_castle"
+source = "src/game/combat_castle.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
@@ -364,4 +409,29 @@ flags = "game_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "script_random_number"
 source = "src/game/script_random_number.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "bitmap_layer_window"
+source = "src/game/bitmap_layer_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "button_bitmaps"
+source = "src/game/button_bitmaps.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "button"
+source = "src/game/button.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "toggle_button"
+source = "src/game/toggle_button.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "button_group"
+source = "src/game/button_group.cpp"
 flags = "game_o2_ob2_mt_gx_gr"

@@ -51,6 +51,21 @@ impl Archive {
         self.path.file_name().map_or_else(String::new, |name| name.to_string_lossy().into_owned())
     }
 
+    /// Where the archive lies.
+    pub fn path(&self) -> &Path {
+        &self.path
+    }
+
+    /// Version of the format.
+    pub fn version(&self) -> u8 {
+        self.header.version as u8
+    }
+
+    /// Where the directory starts.
+    pub fn directory(&self) -> u32 {
+        self.header.directory
+    }
+
     /// The records in the order of the file.
     pub fn entries(&self) -> Vec<Entry<'_>> {
         Directory::parse(self.header, &self.directory, self.size).expect("checked when opened").entries().collect()

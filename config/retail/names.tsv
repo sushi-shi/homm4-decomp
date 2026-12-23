@@ -115,6 +115,7 @@ rva	kind	unit	name
 0x437c10	function	-	?k_factory@?$t_script_action_base@$0BB@Vt_script_action_disable_std_victory_condition@@@@$E
 0x437c30	function	-	?k_factory@?$t_script_action_base@$0CG@Vt_script_lose_game@@@@$E
 0x437c50	function	-	?k_factory@?$t_script_action_base@$0DF@Vt_script_win_game@@@@$E
+0x444ce0	function	-	?ok_dialog@@YAXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N01@Z
 0x47de30	function	-	??4t_string_vector@@QAEAAV0@ABV0@@Z
 0x4cebc0	function	-	??0t_window_list@@QAE@ABV0@@Z
 0x4d3e70	function	-	@deflateInit_@16
@@ -142,6 +143,10 @@ rva	kind	unit	name
 0x5cf238	data	-	__TI2?AVt_streambuf_read_failure@@
 0x5cf2b0	data	-	__TI2?AVt_streambuf_write_failure@@
 0x5d0218	data	-	__TI3?AVout_of_range@std@@
+0x6016e0	data	-	__TI3?AV?$t_constructor_failure@Vt_deflate_filter@@Vruntime_error@std@@@@
+0x601870	data	-	__TI3?AVt_data_error@t_inflate_filter@@
+0x601880	data	-	__TI1_N
+0x663bf8	data	-	??_R0_N@8
 0x687b08	data	deflate	_?my_version@?1??deflateInit2_@@9@9
 0x687b7c	data	-	_z_errmsg
 0x687c18	data	trees	_static_l_desc
@@ -162,6 +167,7 @@ rva	kind	unit	name
 0x6c39e4	data	-	?_Nilrefs@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_boolean_expression_type@@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_boolean_expression_type@@Ut_string_insensitive_less@@V?$allocator@W4t_script_boolean_expression_type@@@2@@2@Ut_string_insensitive_less@@V?$allocator@W4t_script_boolean_expression_type@@@2@@std@@1IA
 0x6c39e8	data	-	?_Nil@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_boolean_expression_type@@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_boolean_expression_type@@Ut_string_insensitive_less@@V?$allocator@W4t_script_boolean_expression_type@@@2@@2@Ut_string_insensitive_less@@V?$allocator@W4t_script_boolean_expression_type@@@2@@std@@1PAU_Node@12@A
 0x6c3ac8	data	script_simple_expression	_k_tile_size
+0x6d3540	data	-	?_Global@_Locimp@locale@std@@0PAV123@A
 0x6d3a8c	data	-	??_B?1???k_factory@?$t_script_action_base@$0DF@Vt_script_win_game@@@@$D@@9@51
 0x6d3a90	data	-	?k_factory@?$t_script_action_base@$0DF@Vt_script_win_game@@@@0V?$t_script_action_factory@$0DF@@@B
 0x6d3a94	data	-	??_B?1???k_factory@?$t_script_action_base@$0CG@Vt_script_lose_game@@@@$D@@9@51
@@ -361,6 +367,7 @@ rva	kind	unit	name
 0x6d3d9c	data	-	??_B?1???k_factory@?$t_script_boolean_expression_base@$04Vt_script_expression_false@@@@$D@@9@51
 0x6d3da0	data	-	?k_factory@?$t_script_boolean_expression_base@$04Vt_script_expression_false@@@@0V?$t_script_boolean_expression_factory@$04@@B
 0x6d4000	data	cache_base	??_B?1??get_free_list@?%C:\Work\game\cache_base.cpp2323912537@@YAAAVt_cache_base_list@@XZ@51
+0x6d417a	data	-	??_B?1???id@?$codecvt@DDH@std@@$D@@9@51
 0x6d41ec	data	-	??_B?1???g_default_body_ref@?$t_copy_on_write_ptr@V?$vector@Vt_shroud_transition@@$D@@9@51
 0x6d4200	data	-	?g_factory_ptr_table@?$t_expression_type_details@Vt_abstract_script_boolean_expression@@@?%C:\Work\game\abstract_script_expression.cpp183311773@@0PAPBV?$t_abstract_script_expression_factory@Vt_abstract_script_boolean_expression@@@@A
 0x6d4260	data	-	?g_factory_ptr_table@?$t_expression_type_details@Vt_abstract_script_numeric_expression@@@?%C:\Work\game\abstract_script_expression.cpp183311773@@0PAPBV?$t_abstract_script_expression_factory@Vt_abstract_script_numeric_expression@@@@A

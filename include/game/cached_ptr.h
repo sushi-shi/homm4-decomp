@@ -19,8 +19,8 @@ public:
 protected:
 	friend class t_cached_ptr_base;
 
-	virtual void add_reference() = 0;
 	virtual int  get_load_cost();
+	virtual void add_reference() = 0;
 	virtual void remove_reference() = 0;
 
 	t_data_lock m_lock;
@@ -94,6 +94,10 @@ public:
 	t_type* operator->() const
 	{
 		return m_data;
+	}
+	bool operator!=(t_type const* data) const
+	{
+		return m_data != data;
 	}
 
 private:

@@ -46,8 +46,8 @@ public:
 	void reset(t_type* new_ptr = 0)
 	{
 		assert(new_ptr == 0 || new_ptr != m_ptr);
-		delete m_ptr;
-		m_ptr = new_ptr;
+		std::swap(m_ptr, new_ptr);
+		delete new_ptr;
 	}
 	void swap(t_owned_ptr& other)
 	{

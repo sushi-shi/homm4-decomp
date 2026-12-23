@@ -98,6 +98,10 @@ public:
 	{
 		return t_counted_ptr<t_handler_base>::operator t_handler_base*();
 	}
+	t_handler_base* get() const
+	{
+		return t_counted_ptr<t_handler_base>::operator t_handler_base*();
+	}
 };
 
 template <class t_arg_1>
@@ -125,6 +129,10 @@ public:
 			(**this)(arg_1);
 	}
 	operator t_handler_base_1<t_arg_1>*() const
+	{
+		return t_counted_ptr<t_handler_base_1<t_arg_1> >::operator t_handler_base_1<t_arg_1>*();
+	}
+	t_handler_base_1<t_arg_1>* get() const
 	{
 		return t_counted_ptr<t_handler_base_1<t_arg_1> >::operator t_handler_base_1<t_arg_1>*();
 	}
@@ -158,6 +166,10 @@ public:
 	{
 		return t_counted_ptr<t_handler_base_2<t_arg_1, t_arg_2> >::operator t_handler_base_2<t_arg_1, t_arg_2>*();
 	}
+	t_handler_base_2<t_arg_1, t_arg_2>* get() const
+	{
+		return t_counted_ptr<t_handler_base_2<t_arg_1, t_arg_2> >::operator t_handler_base_2<t_arg_1, t_arg_2>*();
+	}
 };
 
 template <class t_arg_1, class t_arg_2, class t_arg_3>
@@ -185,6 +197,10 @@ public:
 			(**this)(arg_1, arg_2, arg_3);
 	}
 	operator t_handler_base_3<t_arg_1, t_arg_2, t_arg_3>*() const
+	{
+		return t_counted_ptr<t_handler_base_3<t_arg_1, t_arg_2, t_arg_3> >::operator t_handler_base_3<t_arg_1, t_arg_2, t_arg_3>*();
+	}
+	t_handler_base_3<t_arg_1, t_arg_2, t_arg_3>* get() const
 	{
 		return t_counted_ptr<t_handler_base_3<t_arg_1, t_arg_2, t_arg_3> >::operator t_handler_base_3<t_arg_1, t_arg_2, t_arg_3>*();
 	}
@@ -342,7 +358,7 @@ protected:
 };
 
 template <class t_arg_1>
-inline t_handler_1<t_arg_1> function_handler(void (*function)(t_arg_1))
+inline t_handler_1<t_arg_1> function_1_handler(void (*function)(t_arg_1))
 {
 	return new t_function_handler_1<void (*)(t_arg_1), t_arg_1>(function);
 }
@@ -366,7 +382,7 @@ protected:
 };
 
 template <class t_arg_1, class t_arg_2>
-inline t_handler_2<t_arg_1, t_arg_2> function_handler(void (*function)(t_arg_1, t_arg_2))
+inline t_handler_2<t_arg_1, t_arg_2> function_2_handler(void (*function)(t_arg_1, t_arg_2))
 {
 	return new t_function_handler_2<void (*)(t_arg_1, t_arg_2), t_arg_1, t_arg_2>(function);
 }
@@ -390,9 +406,203 @@ protected:
 };
 
 template <class t_arg_1, class t_arg_2, class t_arg_3>
-inline t_handler_3<t_arg_1, t_arg_2, t_arg_3> function_handler(void (*function)(t_arg_1, t_arg_2, t_arg_3))
+inline t_handler_3<t_arg_1, t_arg_2, t_arg_3> function_3_handler(void (*function)(t_arg_1, t_arg_2, t_arg_3))
 {
 	return new t_function_handler_3<void (*)(t_arg_1, t_arg_2, t_arg_3), t_arg_1, t_arg_2, t_arg_3>(function);
 }
+
+// Calls a handler with one argument more, which is kept here.
+template <class t_arg_1>
+class t_add_handler : public t_handler_base
+{
+public:
+	t_add_handler(t_handler_base_1<t_arg_1>* handler, t_arg_1 arg_1)
+		: m_arg_1(arg_1), m_handler(handler)
+	{
+	}
+
+	virtual void operator()()
+	{
+		m_handler(m_arg_1);
+	}
+
+protected:
+	t_arg_1              m_arg_1;
+	t_handler_1<t_arg_1> m_handler;
+};
+
+template <class t_arg_1>
+inline t_handler add_argument(t_handler_1<t_arg_1> handler, t_arg_1 arg_1)
+{
+	return new t_add_handler<t_arg_1>(handler, arg_1);
+}
+
+template <class t_arg_1, class t_arg_2>
+class t_add_1st_handler_1 : public t_handler_base_1<t_arg_2>
+{
+public:
+	t_add_1st_handler_1(t_handler_base_2<t_arg_1, t_arg_2>* handler, t_arg_1 arg_1)
+		: m_arg_1(arg_1), m_handler(handler)
+	{
+	}
+
+	virtual void operator()(t_arg_2 arg_2)
+	{
+		m_handler(m_arg_1, arg_2);
+	}
+
+protected:
+	t_arg_1                       m_arg_1;
+	t_handler_2<t_arg_1, t_arg_2> m_handler;
+};
+
+template <class t_arg_1, class t_arg_2>
+inline t_handler_1<t_arg_2> add_1st_argument(t_handler_2<t_arg_1, t_arg_2> handler, t_arg_1 arg_1)
+{
+	return new t_add_1st_handler_1<t_arg_1, t_arg_2>(handler, arg_1);
+}
+
+template <class t_arg_1, class t_arg_2, class t_arg_3>
+class t_add_1st_handler_2 : public t_handler_base_2<t_arg_2, t_arg_3>
+{
+public:
+	t_add_1st_handler_2(t_handler_base_3<t_arg_1, t_arg_2, t_arg_3>* handler, t_arg_1 arg_1)
+		: m_arg_1(arg_1), m_handler(handler)
+	{
+	}
+
+	virtual void operator()(t_arg_2 arg_2, t_arg_3 arg_3)
+	{
+		m_handler(m_arg_1, arg_2, arg_3);
+	}
+
+protected:
+	t_arg_1                                m_arg_1;
+	t_handler_3<t_arg_1, t_arg_2, t_arg_3> m_handler;
+};
+
+template <class t_arg_1, class t_arg_2, class t_arg_3>
+inline t_handler_2<t_arg_2, t_arg_3> add_1st_argument(t_handler_3<t_arg_1, t_arg_2, t_arg_3> handler, t_arg_1 arg_1)
+{
+	return new t_add_1st_handler_2<t_arg_1, t_arg_2, t_arg_3>(handler, arg_1);
+}
+
+template <class t_arg_1, class t_arg_2>
+class t_add_2nd_handler_1 : public t_handler_base_1<t_arg_1>
+{
+public:
+	t_add_2nd_handler_1(t_handler_base_2<t_arg_1, t_arg_2>* handler, t_arg_2 arg_2)
+		: m_arg_2(arg_2), m_handler(handler)
+	{
+	}
+
+	virtual void operator()(t_arg_1 arg_1)
+	{
+		m_handler(arg_1, m_arg_2);
+	}
+
+protected:
+	t_arg_2                       m_arg_2;
+	t_handler_2<t_arg_1, t_arg_2> m_handler;
+};
+
+template <class t_arg_1, class t_arg_2>
+inline t_handler_1<t_arg_1> add_2nd_argument(t_handler_2<t_arg_1, t_arg_2> handler, t_arg_2 arg_2)
+{
+	return new t_add_2nd_handler_1<t_arg_1, t_arg_2>(handler, arg_2);
+}
+
+template <class t_arg_1, class t_arg_2, class t_arg_3>
+class t_add_2nd_handler_2 : public t_handler_base_2<t_arg_1, t_arg_3>
+{
+public:
+	t_add_2nd_handler_2(t_handler_base_3<t_arg_1, t_arg_2, t_arg_3>* handler, t_arg_2 arg_2)
+		: m_arg_2(arg_2), m_handler(handler)
+	{
+	}
+
+	virtual void operator()(t_arg_1 arg_1, t_arg_3 arg_3)
+	{
+		m_handler(arg_1, m_arg_2, arg_3);
+	}
+
+protected:
+	t_arg_2                                m_arg_2;
+	t_handler_3<t_arg_1, t_arg_2, t_arg_3> m_handler;
+};
+
+template <class t_arg_1, class t_arg_2, class t_arg_3>
+inline t_handler_2<t_arg_1, t_arg_3> add_2nd_argument(t_handler_3<t_arg_1, t_arg_2, t_arg_3> handler, t_arg_2 arg_2)
+{
+	return new t_add_2nd_handler_2<t_arg_1, t_arg_2, t_arg_3>(handler, arg_2);
+}
+
+template <class t_arg_1, class t_arg_2, class t_arg_3>
+class t_add_3rd_handler_2 : public t_handler_base_2<t_arg_1, t_arg_2>
+{
+public:
+	t_add_3rd_handler_2(t_handler_base_3<t_arg_1, t_arg_2, t_arg_3>* handler, t_arg_3 arg_3)
+		: m_arg_3(arg_3), m_handler(handler)
+	{
+	}
+
+	virtual void operator()(t_arg_1 arg_1, t_arg_2 arg_2)
+	{
+		m_handler(arg_1, arg_2, m_arg_3);
+	}
+
+protected:
+	t_arg_3                                m_arg_3;
+	t_handler_3<t_arg_1, t_arg_2, t_arg_3> m_handler;
+};
+
+template <class t_arg_1, class t_arg_2, class t_arg_3>
+inline t_handler_2<t_arg_1, t_arg_2> add_3rd_argument(t_handler_3<t_arg_1, t_arg_2, t_arg_3> handler, t_arg_3 arg_3)
+{
+	return new t_add_3rd_handler_2<t_arg_1, t_arg_2, t_arg_3>(handler, arg_3);
+}
+
+// Calls a handler with one argument less.
+template <class t_arg_1>
+class t_discard_handler_1 : public t_handler_base_1<t_arg_1>
+{
+public:
+	t_discard_handler_1(t_handler_base* handler)
+		: m_handler(handler)
+	{
+	}
+
+	virtual void operator()(t_arg_1 arg_1)
+	{
+		m_handler();
+	}
+
+protected:
+	t_handler m_handler;
+};
+
+template <class t_arg_1>
+inline t_handler_1<t_arg_1> discard_argument(t_handler_base* handler)
+{
+	return new t_discard_handler_1<t_arg_1>(handler);
+}
+
+template <class t_arg_1, class t_arg_2, class t_arg_3>
+class t_discard_2nd_handler_3 : public t_handler_base_3<t_arg_1, t_arg_2, t_arg_3>
+{
+public:
+	t_discard_2nd_handler_3(t_handler_base_2<t_arg_1, t_arg_3>* handler)
+		: m_handler(handler)
+	{
+	}
+
+	virtual void operator()(t_arg_1 arg_1, t_arg_2 arg_2, t_arg_3 arg_3)
+	{
+		m_handler(arg_1, arg_3);
+	}
+
+protected:
+	t_handler_2<t_arg_1, t_arg_3> m_handler;
+};
 
 #endif

@@ -192,3 +192,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "mouse_window"
 source = "src/game/mouse_window.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "combat_spell_registration"
+source = "src/game/combat_spell_registration.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

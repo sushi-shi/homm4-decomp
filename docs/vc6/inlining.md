@@ -55,8 +55,8 @@ for a returned object, which it builds directly in its place:
 | `return T(...);` | 2 tuples less |
 | `T x = f();` | 5 tuples less |
 
-`list::begin()` costs 43 instead of 45, `end()` 38 instead of 40. Compiled by SP3, 73 of 787 functions of 35 units of this game
-get other decisions.
+`list::begin()` costs 43 instead of 45, `end()` 38 instead of 40. Compiled by SP3, 19 of 787 functions of 35 units of this game
+get another set of copies.
 
 SP5's second pass has one new reason to refuse a callee, a mark on functions that take `...`. The first pass keeps no
 such body in either build, so it changes nothing.

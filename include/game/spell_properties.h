@@ -1,0 +1,12 @@
+// The properties of the spells. This header has only the test that the scripts use.
+#ifndef SPELL_PROPERTIES_H
+#define SPELL_PROPERTIES_H
+
+#include "spell.h"
+
+// The property of the spells that a hero can learn from a script; the name is ours.
+int const k_spell_property_learnable = 0x10000000;
+
+bool spell_is(t_spell spell, int properties, bool all);
+
+#endif

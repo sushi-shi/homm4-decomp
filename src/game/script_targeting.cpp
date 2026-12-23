@@ -1,0 +1,213 @@
+#include "precompiled.h"
+
+#include "script_targeting.h"
+
+#include "adventure_frame.h"
+#include "adventure_map.h"
+#include "army.h"
+#include "creature_array.h"
+#include "owned_adv_object.h"
+#include "player.h"
+#include "va.h"
+
+VA(0x00836AA0, 0xd0)
+t_hero const* select_hero_by_target(t_script_hero_target target, t_creature_array const* garrison, t_hero const* hero,
+                                    t_creature_array const* army, t_creature_array const* other_army)
+{
+	if (garrison != 0 && army == 0)
+		army = other_army;
+	switch (target)
+	{
+		case k_script_hero_target_hero:
+			return hero;
+		case k_script_hero_target_any_in_army:
+			if (army != 0)
+				return army->get_any_hero();
+			if (garrison == 0)
+				return 0;
+			return other_army != 0 ? other_army->get_any_hero() : 0;
+		case k_script_hero_target_any_in_garrison:
+			return garrison != 0 ? garrison->get_any_hero() : 0;
+		case k_script_hero_target_any_in_other_army:
+			return other_army != 0 ? other_army->get_any_hero() : 0;
+		case k_script_hero_target_strongest_in_army:
+			return army != 0 ? army->get_strongest_hero() : 0;
+		case k_script_hero_target_strongest_in_garrison:
+			return garrison != 0 ? garrison->get_strongest_hero() : 0;
+		case k_script_hero_target_strongest_in_other_army:
+			return other_army != 0 ? other_army->get_strongest_hero() : 0;
+		case k_script_hero_target_weakest_in_army:
+			return army != 0 ? army->get_weakest_hero() : 0;
+		case k_script_hero_target_weakest_in_garrison:
+			return garrison != 0 ? garrison->get_weakest_hero() : 0;
+		case k_script_hero_target_weakest_in_other_army:
+			return other_army != 0 ? other_army->get_weakest_hero() : 0;
+		default:
+			assert(false);
+	}
+	return 0;
+}
+
+VA(0x00836B70, 0x22)
+t_hero* select_hero_by_target(t_script_hero_target target, t_creature_array* garrison, t_hero* hero,
+                              t_creature_array* army, t_creature_array* other_army)
+{
+	return const_cast<t_hero*>(select_hero_by_target(target, const_cast<t_creature_array const*>(garrison), hero, army,
+	                                                 other_army));
+}
+
+VA(0x00836BA0, 0x77)
+t_player const* select_player_by_target(t_script_player_target target, t_adventure_map const* map,
+                                        t_owned_adv_object const* object, t_player const* player,
+                                        t_player const* other_player)
+{
+	switch (target)
+	{
+		case k_script_player_target_owner:
+			if (player != 0)
+				return player;
+			return object != 0 ? object->get_owner() : 0;
+		case k_script_player_target_current:
+			return map != 0 ? &map->get_current_player() : 0;
+		case k_script_player_target_other:
+			return other_player;
+		default:
+			return map != 0 ? map->get_player(get_player_color(target)) : 0;
+	}
+}
+
+VA(0x00836C20, 0x75)
+t_player* select_player_by_target(t_script_player_target target, t_adventure_map* map, t_owned_adv_object* object,
+                                  t_player* player, t_player* other_player)
+{
+	return const_cast<t_player*>(select_player_by_target(target, const_cast<t_adventure_map const*>(map), object, player,
+	                                                     other_player));
+}
+
+VA(0x00836CA0, 0x44)
+t_creature_array const* select_creature_array_by_target(t_script_stack_target target, t_creature_array const* garrison,
+                                                        t_creature_array const* army,
+                                                        t_creature_array const* other_army)
+{
+	switch (target)
+	{
+		case k_script_stack_target_hero:
+			assert(false);
+			return 0;
+		case k_script_stack_target_garrison:
+			return garrison;
+		case k_script_stack_target_army:
+			if (army != 0)
+				return army;
+			return garrison != 0 ? other_army : 0;
+		case k_script_stack_target_other_army:
+			return other_army;
+		default:
+			assert(false);
+	}
+	return 0;
+}
+
+VA(0x00836CF0, 0x44)
+t_creature_array* select_creature_array_by_target(t_script_stack_target target, t_creature_array* garrison,
+                                                  t_creature_array* army, t_creature_array* other_army)
+{
+	return const_cast<t_creature_array*>(
+	    select_creature_array_by_target(target, const_cast<t_creature_array const*>(garrison), army, other_army));
+}
+
+VA(0x00836D40, 0x33)
+t_creature_array const* select_army_by_target(t_script_army_target target, t_creature_array const* garrison,
+                                              t_creature_array const* army, t_creature_array const* other_army)
+{
+	switch (target)
+	{
+		case k_script_army_target_army:
+			if (army != 0)
+				return army;
+			return garrison != 0 ? other_army : 0;
+		case k_script_army_target_garrison:
+			return garrison;
+		case k_script_army_target_other_army:
+			return other_army;
+		default:
+			assert(false);
+	}
+	return 0;
+}
+
+t_creature_array* select_army_by_target(t_script_army_target target, t_creature_array* garrison,
+                                        t_creature_array* army, t_creature_array* other_army)
+{
+	return const_cast<t_creature_array*>(
+	    select_army_by_target(target, const_cast<t_creature_array const*>(garrison), army, other_army));
+}
+
+VA(0x00836D80, 0x42)
+void post_execute_validate(t_creature_array* army)
+{
+	if (army != 0)
+	{
+		army->check_hero_levels(true);
+
+		t_army* adventure_army = army->get_army();
+
+		if (adventure_army != 0)
+			adventure_army->get_adventure_frame()->update_army(adventure_army);
+	}
+}
+
+VA(0x00836DD0, 0x1aa)
+void execute_hero_script(t_hero_scriptable_event event, t_script_context_hero const& context,
+                         t_creature_array const* losses)
+{
+	if (context.adventure_map->is_game_over())
+		return;
+
+	bool executed = false;
+	int  i;
+
+	for (i = 0; i < t_creature_array::k_size; i++)
+	{
+		t_hero* hero = const_cast<t_hero*>((*context.army)[i].get_const_hero());
+
+		if (hero == 0)
+			continue;
+		if (hero->is_dead())
+		{
+			// Those who were dead before the battle are left alone.
+			if (losses != 0)
+			{
+				bool was_dead = true;
+				int  j;
+
+				for (j = 0; was_dead && j < t_creature_array::k_size; j++)
+				{
+					if (losses[0][j].get_const_hero() == hero || losses[1][j].get_const_hero() == hero)
+						was_dead = false;
+				}
+				if (was_dead)
+					continue;
+			}
+		}
+		else if (event == k_hero_event_killed)
+			continue;
+
+		t_script_context_hero hero_context = context;
+
+		hero_context.hero = hero;
+		hero->execute_script(event, hero_context);
+		executed = true;
+		if (context.adventure_map->is_game_over())
+			return;
+	}
+	if (!executed)
+		return;
+
+	t_adventure_frame* frame = context.army->get_adventure_frame();
+
+	frame->update();
+	post_execute_validate(context.army);
+	post_execute_validate(context.other_army);
+	context.adventure_map->process_continuous_events(frame);
+}

@@ -500,3 +500,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "bitmap_raw"
 source = "src/game/bitmap_raw.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "bitmap_layer"
+source = "src/game/bitmap_layer.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

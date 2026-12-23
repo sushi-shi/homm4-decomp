@@ -15,6 +15,10 @@ public:
 	unsigned short get_color() const;
 	t_pixel_24     get_pixel_24() const;
 	void           set_color(int red, int green, int blue);
+	void           set_color(unsigned short color)
+	{
+		set_color(red_channel(color), green_channel(color), blue_channel(color));
+	}
 
 protected:
 	unsigned char m_brightness;

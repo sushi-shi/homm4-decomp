@@ -74,7 +74,7 @@ inline t_screen_point operator+(t_screen_point const& left, t_screen_point const
 
 inline t_screen_point operator-(t_screen_point const& left, t_screen_point const& right)
 {
-	t_screen_point result = left;
+	t_screen_point result(left);
 
 	result -= right;
 	return result;

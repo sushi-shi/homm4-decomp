@@ -120,3 +120,58 @@ impl<'a> Reader<'a> {
         self.take(usize::from(length)).inspect_err(|_| *self = start)
     }
 }
+
+/// A stored sequence whose items have all been read once.
+///
+/// It keeps where the items start and how to read one, and reads them again when asked: nothing is copied or
+/// allocated, and an item can itself hold lists.
+#[derive(Clone, Copy, Debug)]
+pub struct List<'a, T, E, C = ()> {
+    count: usize,
+    items: Reader<'a>,
+    context: C,
+    read: fn(&mut Reader<'a>, C) -> Result<T, E>,
+}
+
+impl<'a, T, E, C: Copy> List<'a, T, E, C> {
+    /// Reads `count` items; `context` is what their layout depends on, such as the version of the file.
+    ///
+    /// # Errors
+    /// The error of the first item that cannot be read.
+    pub fn read(
+        reader: &mut Reader<'a>,
+        count: usize,
+        context: C,
+        read: fn(&mut Reader<'a>, C) -> Result<T, E>,
+    ) -> Result<Self, E> {
+        let items = *reader;
+        for _ in 0..count {
+            read(reader, context)?;
+        }
+        Ok(Self { count, items, context, read })
+    }
+
+    /// Number of items.
+    #[must_use]
+    pub const fn len(&self) -> usize {
+        self.count
+    }
+
+    /// Whether there is no item.
+    #[must_use]
+    pub const fn is_empty(&self) -> bool {
+        self.count == 0
+    }
+
+    /// The items in the order of the file.
+    pub fn iter(&self) -> impl Iterator<Item = T> + 'a
+    where
+        T: 'a,
+        E: 'a,
+        C: 'a,
+    {
+        let Self { count, mut items, context, read } = *self;
+        // `read` accepted these bytes before and depends on nothing else.
+        (0..count).map_while(move |_| read(&mut items, context).ok())
+    }
+}

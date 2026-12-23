@@ -113,6 +113,17 @@ class References(unittest.TestCase):
         self.assertEqual(self.compare(callee="?folded@@YAXXZ", folds={"?folded@@YAXXZ": CALLEE}), 100.0)
 
 
+class Recursion(unittest.TestCase):
+    """call function ; ret: the delinked object has no relocation for a call of itself."""
+
+    def test_call_of_itself(self):
+        ours = Object()
+        text = ours.section(".text", b"\xe8\0\0\0\0\xc3", coff.CODE)
+        ours.fix(text, 1, ours.symbol("?function@@YAXXZ", text, 0, coff.FUNCTION_TYPE), coff.REL32)
+        theirs = normalize.Theirs(FUNCTION, b"\xe8\xfb\xff\xff\xff\xc3", [])
+        self.assertEqual(score(ours, theirs, names({"?function@@YAXXZ": FUNCTION}), Image()), 100.0)
+
+
 class Constants(unittest.TestCase):
     """push offset "text" ; ret"""
 

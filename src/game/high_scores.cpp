@@ -105,13 +105,13 @@ namespace
 	t_external_string const k_text_campaign_name_10("campaign_name_10.high_score");
 
 	DATA(0x00a6f810)
-	int k_standard_days[] = { 15, 22, 21, 37, 41, 29, 51, 44, 38, 55 };
+	int k_initial_days[] = { 15, 22, 21, 37, 41, 29, 51, 44, 38, 55 };
 	DATA(0x00a6f838)
-	int k_standard_scores[] = { 294, 278, 249, 228, 215, 186, 177, 156, 130, 118 };
+	int k_initial_score[] = { 294, 278, 249, 228, 215, 186, 177, 156, 130, 118 };
 	DATA(0x00a6f860)
-	int k_campaign_days[] = { 23, 27, 29, 31, 51, 28, 31, 52, 12, 57 };
+	int k_initial_camp_days[] = { 23, 27, 29, 31, 51, 28, 31, 52, 12, 57 };
 	DATA(0x00a6f888)
-	int k_campaign_scores[] = { 1455, 1380, 1265, 1185, 1070, 975, 845, 765, 685, 555 };
+	int k_initial_camp_score[] = { 1455, 1380, 1265, 1185, 1070, 975, 845, 765, 685, 555 };
 
 	VA(0x007413e0, 0x19f)
 	std::string const get_file_name()
@@ -179,72 +179,72 @@ void t_high_scores::build_default_scores_table()
 	int             i;
 
 	for (i = k_entry_count - 1; i >= 0; i--)
-		portraits[i] = get_rank_creature(k_standard_scores[i], 1000);
+		portraits[i] = get_rank_creature(k_initial_score[i], 1000);
 
-	std::string days = format_string("%d", k_standard_days[0]);
-	std::string score = format_string("%d", k_standard_scores[0]);
+	std::string days = format_string("%d", k_initial_days[0]);
+	std::string score = format_string("%d", k_initial_score[0]);
 
 	set_standard_entry(0, days, k_text_map_name_1, k_text_player_name_1, portraits[0], score);
-	days = format_string("%d", k_standard_days[1]);
-	score = format_string("%d", k_standard_scores[1]);
+	days = format_string("%d", k_initial_days[1]);
+	score = format_string("%d", k_initial_score[1]);
 	set_standard_entry(1, days, k_text_map_name_2, k_text_player_name_2, portraits[1], score);
-	days = format_string("%d", k_standard_days[2]);
-	score = format_string("%d", k_standard_scores[2]);
+	days = format_string("%d", k_initial_days[2]);
+	score = format_string("%d", k_initial_score[2]);
 	set_standard_entry(2, days, k_text_map_name_3, k_text_player_name_3, portraits[2], score);
-	days = format_string("%d", k_standard_days[3]);
-	score = format_string("%d", k_standard_scores[3]);
+	days = format_string("%d", k_initial_days[3]);
+	score = format_string("%d", k_initial_score[3]);
 	set_standard_entry(3, days, k_text_map_name_4, k_text_player_name_4, portraits[3], score);
-	days = format_string("%d", k_standard_days[4]);
-	score = format_string("%d", k_standard_scores[4]);
+	days = format_string("%d", k_initial_days[4]);
+	score = format_string("%d", k_initial_score[4]);
 	set_standard_entry(4, days, k_text_map_name_5, k_text_player_name_5, portraits[4], score);
-	days = format_string("%d", k_standard_days[5]);
-	score = format_string("%d", k_standard_scores[5]);
+	days = format_string("%d", k_initial_days[5]);
+	score = format_string("%d", k_initial_score[5]);
 	set_standard_entry(5, days, k_text_map_name_6, k_text_player_name_6, portraits[5], score);
-	days = format_string("%d", k_standard_days[6]);
-	score = format_string("%d", k_standard_scores[6]);
+	days = format_string("%d", k_initial_days[6]);
+	score = format_string("%d", k_initial_score[6]);
 	set_standard_entry(6, days, k_text_map_name_7, k_text_player_name_7, portraits[6], score);
-	days = format_string("%d", k_standard_days[7]);
-	score = format_string("%d", k_standard_scores[7]);
+	days = format_string("%d", k_initial_days[7]);
+	score = format_string("%d", k_initial_score[7]);
 	set_standard_entry(7, days, k_text_map_name_8, k_text_player_name_8, portraits[7], score);
-	days = format_string("%d", k_standard_days[8]);
-	score = format_string("%d", k_standard_scores[8]);
+	days = format_string("%d", k_initial_days[8]);
+	score = format_string("%d", k_initial_score[8]);
 	set_standard_entry(8, days, k_text_map_name_9, k_text_player_name_9, portraits[8], score);
-	days = format_string("%d", k_standard_days[9]);
-	score = format_string("%d", k_standard_scores[9]);
+	days = format_string("%d", k_initial_days[9]);
+	score = format_string("%d", k_initial_score[9]);
 	set_standard_entry(9, days, k_text_map_name_10, k_text_player_name_10, portraits[9], score);
 
 	for (i = k_entry_count - 1; i >= 0; i--)
-		portraits[i] = get_rank_creature(k_campaign_scores[i], 1000);
+		portraits[i] = get_rank_creature(k_initial_camp_score[i], 1000);
 
-	days = format_string("%d", k_campaign_days[0]);
-	score = format_string("%d", k_campaign_scores[0]);
+	days = format_string("%d", k_initial_camp_days[0]);
+	score = format_string("%d", k_initial_camp_score[0]);
 	set_campaign_entry(0, days, k_text_campaign_name_1, k_text_campaign_player_name_1, portraits[0], score);
-	days = format_string("%d", k_campaign_days[1]);
-	score = format_string("%d", k_campaign_scores[1]);
+	days = format_string("%d", k_initial_camp_days[1]);
+	score = format_string("%d", k_initial_camp_score[1]);
 	set_campaign_entry(1, days, k_text_campaign_name_2, k_text_campaign_player_name_2, portraits[1], score);
-	days = format_string("%d", k_campaign_days[2]);
-	score = format_string("%d", k_campaign_scores[2]);
+	days = format_string("%d", k_initial_camp_days[2]);
+	score = format_string("%d", k_initial_camp_score[2]);
 	set_campaign_entry(2, days, k_text_campaign_name_3, k_text_campaign_player_name_3, portraits[2], score);
-	days = format_string("%d", k_campaign_days[3]);
-	score = format_string("%d", k_campaign_scores[3]);
+	days = format_string("%d", k_initial_camp_days[3]);
+	score = format_string("%d", k_initial_camp_score[3]);
 	set_campaign_entry(3, days, k_text_campaign_name_4, k_text_campaign_player_name_4, portraits[3], score);
-	days = format_string("%d", k_campaign_days[4]);
-	score = format_string("%d", k_campaign_scores[4]);
+	days = format_string("%d", k_initial_camp_days[4]);
+	score = format_string("%d", k_initial_camp_score[4]);
 	set_campaign_entry(4, days, k_text_campaign_name_5, k_text_campaign_player_name_5, portraits[4], score);
-	days = format_string("%d", k_campaign_days[5]);
-	score = format_string("%d", k_campaign_scores[5]);
+	days = format_string("%d", k_initial_camp_days[5]);
+	score = format_string("%d", k_initial_camp_score[5]);
 	set_campaign_entry(5, days, k_text_campaign_name_6, k_text_campaign_player_name_6, portraits[5], score);
-	days = format_string("%d", k_campaign_days[6]);
-	score = format_string("%d", k_campaign_scores[6]);
+	days = format_string("%d", k_initial_camp_days[6]);
+	score = format_string("%d", k_initial_camp_score[6]);
 	set_campaign_entry(6, days, k_text_campaign_name_7, k_text_campaign_player_name_7, portraits[6], score);
-	days = format_string("%d", k_campaign_days[7]);
-	score = format_string("%d", k_campaign_scores[7]);
+	days = format_string("%d", k_initial_camp_days[7]);
+	score = format_string("%d", k_initial_camp_score[7]);
 	set_campaign_entry(7, days, k_text_campaign_name_8, k_text_campaign_player_name_8, portraits[7], score);
-	days = format_string("%d", k_campaign_days[8]);
-	score = format_string("%d", k_campaign_scores[8]);
+	days = format_string("%d", k_initial_camp_days[8]);
+	score = format_string("%d", k_initial_camp_score[8]);
 	set_campaign_entry(8, days, k_text_campaign_name_9, k_text_campaign_player_name_9, portraits[8], score);
-	days = format_string("%d", k_campaign_days[9]);
-	score = format_string("%d", k_campaign_scores[9]);
+	days = format_string("%d", k_initial_camp_days[9]);
+	score = format_string("%d", k_initial_camp_score[9]);
 	set_campaign_entry(9, days, k_text_campaign_name_10, k_text_campaign_player_name_10, portraits[9], score);
 }
 

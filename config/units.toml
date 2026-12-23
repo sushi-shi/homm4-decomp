@@ -315,3 +315,13 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "combat_castle"
 source = "src/game/combat_castle.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_actor_model_definition"
+source = "src/game/adv_actor_model_definition.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "combat_actor_model_definition"
+source = "src/game/combat_actor_model_definition.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

@@ -6,11 +6,13 @@ includes = ["include/game", "include", "vendor/zlib-1.1.3"]
 
 [flags]
 
-# The game's objects: build 8966, default calling convention.
-game_o2_mt_gx_gr = [
+# The game's objects: build 8966, default calling convention. What proves each
+# flag, and what is still open (/Op, NDEBUG, /YX), stands in docs/matching/README.md.
+game_o2_ob2_mt_gx_gr = [
   "/nologo",
   "/c",
   "/O2",
+  "/Ob2",
   "/GX",
   "/GR",
   "/MT",
@@ -104,3 +106,8 @@ unit = "compress"
 source = "vendor/zlib-1.1.3/compress.c"
 flags = "zlib_o2_mt_fastcall_c"
 compiler = "msvc6-sp3"
+
+[[unit]]
+unit = "abbreviate_number"
+source = "src/game/abbreviate_number.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

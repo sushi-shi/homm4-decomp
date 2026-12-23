@@ -1,0 +1,79 @@
+#include "abbreviate_number.h"
+
+#include "font.h"
+#include "format_string.h"
+#include "va.h"
+
+DATA(0x00970358)
+static char const* const k_suffixes[] = { "", "k", "M", "G" };
+
+int const k_suffix_count = sizeof(k_suffixes) / sizeof(k_suffixes[0]);
+
+VA(0x00401450, 0x20b)
+static std::string insert_commas(int number)
+{
+	std::string result;
+
+	while (number >= 1000)
+	{
+		result = "," + format_string("%03i", number % 1000) + result;
+		number /= 1000;
+	}
+	if (number > 0 || result.size() == 0)
+		result = format_string("%i", number) + result;
+	return result;
+}
+
+// Shortens the number until its text has at most max_length characters.
+VA(0x00401000, 0x446)
+std::string abbreviate_number(int number, int max_length)
+{
+	std::string sign;
+	std::string result;
+	int i;
+
+	if (number < 0)
+	{
+		sign = "-";
+		number = -number;
+	}
+	for (i = 0; i < k_suffix_count - 1; i++)
+	{
+		result = sign + insert_commas(number) + k_suffixes[i];
+		if (number < 1000 || result.size() <= max_length)
+			return result;
+		number /= 100;
+		result = sign + insert_commas(number / 10) + "." + format_string("%i", number % 10) + k_suffixes[i + 1];
+		if (result.size() <= max_length)
+			return result;
+		number /= 10;
+	}
+	return sign + insert_commas(number) + k_suffixes[i];
+}
+
+// Shortens the number until its text is at most max_width pixels wide.
+VA(0x00401660, 0x479)
+std::string abbreviate_number(int number, t_font const& font, int max_width)
+{
+	std::string sign;
+	std::string result;
+	int i;
+
+	if (number < 0)
+	{
+		sign = "-";
+		number = -number;
+	}
+	for (i = 0; i < k_suffix_count - 1; i++)
+	{
+		result = sign + insert_commas(number) + k_suffixes[i];
+		if (number < 1000 || font.get_width(result.c_str()) <= max_width)
+			return result;
+		number /= 100;
+		result = sign + insert_commas(number / 10) + "." + format_string("%i", number % 10) + k_suffixes[i + 1];
+		if (font.get_width(result.c_str()) <= max_width)
+			return result;
+		number /= 10;
+	}
+	return sign + insert_commas(number) + k_suffixes[i];
+}

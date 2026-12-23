@@ -6,6 +6,22 @@
 # src_hash    of the definition's tokens, without comments and layout; `-` when
 #             the function has no definition in our sources
 unit	fn	cur_fuzzy	max_fuzzy	hist_fuzzy	rva	src_hash
+abbreviate_number	?abbreviate_number@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HH@Z	100.0000	100.0000	100.0000	0x1000	tokens1:0e33202d0cf1
+abbreviate_number	?insert_commas@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z	100.0000	100.0000	100.0000	0x1450	tokens1:ca13816e1adc
+abbreviate_number	?abbreviate_number@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HABVt_font@@H@Z	100.0000	100.0000	100.0000	0x1660	tokens1:2d0ec28f8010
+abbreviate_number	?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z	100.0000	100.0000	100.0000	0x1ae0	-
+abbreviate_number	?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEX_N@Z	100.0000	100.0000	100.0000	0x1ce0	-
+abbreviate_number	?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z	100.0000	100.0000	100.0000	0x1d30	-
+abbreviate_number	?_Eos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXI@Z	100.0000	100.0000	100.0000	0x1dd0	-
+abbreviate_number	?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAE_NI_N@Z	100.0000	100.0000	100.0000	0x1df0	-
+abbreviate_number	?max_size@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIXZ	100.0000	100.0000	100.0000	0x1f10	-
+abbreviate_number	?_Copy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXI@Z	100.0000	100.0000	100.0000	0x1f20	-
+abbreviate_number	?_Split@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ	100.0000	100.0000	100.0000	0x2030	-
+abbreviate_number	??Hstd@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBDABV10@@Z	100.0000	100.0000	100.0000	0x2100	-
+abbreviate_number	??Hstd@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@0@Z	100.0000	100.0000	100.0000	0x2250	-
+abbreviate_number	??Hstd@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z	100.0000	100.0000	100.0000	0x2380	-
+abbreviate_number	_$E19	100.0000	100.0000	100.0000	0x24b0	-
+abbreviate_number	?id@?$ctype@G@std@@$E	100.0000	100.0000	100.0000	0x24d0	-
 deflate	@deflateInit_@16	100.0000	100.0000	100.0000	0x4d3e70	tokens1:8de2e527f11a
 deflate	@deflateInit2_@32	100.0000	100.0000	100.0000	0x4d3e90	tokens1:0860ef0ea89a
 deflate	@deflateReset@4	100.0000	100.0000	100.0000	0x4d4090	tokens1:a10d2e0ceea5

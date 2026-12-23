@@ -207,3 +207,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "timed_event"
 source = "src/game/timed_event.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "clip_list"
+source = "src/game/clip_list.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

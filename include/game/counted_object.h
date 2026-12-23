@@ -8,8 +8,8 @@ class t_counted_object
 {
 public:
 	t_counted_object()
-		: m_reference_count(0)
 	{
+		m_reference_count = 0;
 	}
 	// The pointers to the original do not point at the copy.
 	t_counted_object(t_counted_object const&)

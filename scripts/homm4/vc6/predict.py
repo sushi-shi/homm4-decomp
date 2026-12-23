@@ -73,26 +73,35 @@ def rows(replay: trace.Replay, address: Callable[[str], int | str]) -> list[Row]
 
 
 def align(found: list[Row], original: list[int]) -> set[int]:
-    """The rows that are calls in the original, when its calls keep their order: as many as possible, and of two ways
-    the one that keeps more of our own calls. A row whose copy we have cannot be a call and have calls inside it."""
+    """The rows that are calls in the original, when its calls keep their order. Of all ways the one that leaves the
+    fewest calls of both sides without a partner, and of those the one whose changed decisions were the closest: the
+    budget and the cost lie the least apart. A row that is a call in the original has no calls inside it there."""
     width = len(original) + 1
     best = [[(0, 0)] * width for _ in range(len(found) + 1)]
+    best[-1] = [(width - 1 - j, 0) for j in range(width)]
 
     def ways(i: int, j: int) -> list[tuple[tuple[int, int], int, int]]:
-        options = [(best[i + 1][j], i + 1, j)]
+        row = found[i]
+        apart = abs(row.decision.budget - row.decision.call.callee.cost) if row.site else 0
+
+        def way(next_i: int, next_j: int, alone: int, changed: int) -> tuple[tuple[int, int], int, int]:
+            before = best[next_i][next_j]
+            return (before[0] + alone, before[1] + changed), next_i, next_j
+
+        called = bool(row.decision.reason)
+        options = [way(i + 1, j, called, apart * called)]
         if j + 1 < width:
-            options.append((best[i][j + 1], i, j + 1))
-            if found[i].address == original[j]:
-                both, ours = best[found[i].end][j + 1]
-                options.append(((both + 1, ours + bool(found[i].decision.reason)), found[i].end, j + 1))
+            options.append(way(i, j + 1, 1, 0))
+            if row.address == original[j]:
+                options.insert(0, way(row.end, j + 1, 0, apart * (not called)))
         return options
 
     for i in range(len(found) - 1, -1, -1):
         for j in range(width - 1, -1, -1):
-            best[i][j] = max(way[0] for way in ways(i, j))
+            best[i][j] = min(way[0] for way in ways(i, j))
     i, j, calls = 0, 0, set()
     while i < len(found):
-        value, next_i, next_j = max(ways(i, j)[::-1], key=lambda way: way[0])
+        _, next_i, next_j = min(ways(i, j), key=lambda way: way[0])
         if next_i > i and next_j > j:
             calls.add(i)
         i, j = next_i, next_j

@@ -45,6 +45,34 @@ inline one.
 | an argument is an object that is built in place | an object with a constructor is passed by value and built on the stack by a conversion or another constructor. Neither that call nor the calls among its arguments are copied |
 | returns an object and has exception states | **the copy is made, paid for and then thrown away.** `operator+` of `std::string` is the usual case: each costs the budget 73 |
 
+## Against the original
+
+`homm4 vc6 predict-inline TARGET` shows each call of a function under its source line: `copy` or `call`, why, and a mark
+where the original has something else.
+
+```
+   27 | m_bitmaps = g_bitmaps.get();
+        t_cached_ptr<t_bitmap_group>::~t_cached_ptr<t_bitmap_group> copy  cost 60 of 1156
+          t_cached_ptr_base::remove_reference            call  cost 59, budget 57    <-- the original has a copy: budget 59 or more
+The budget of line 27 would be enough with 13 more tuples in the function itself or 1 fewer site after line 27.
+```
+
+Here a statement was missing. Ways to use it:
+
+- **Begin with the first mark** and run it again after each change: the decisions after it depend on it.
+- **A budget that is too small** asks for more code of the function itself, or for fewer calls after the place; one that is too
+  large for the opposite. `homm4 vc6 cb` counts the tuples of each line. What is missing is a statement or a helper
+  of the original, not a filler.
+- **"no call" at a function of another unit** is no inlining: the source has a call too many, or the compiler merged two equal ones.
+- **"no address is known for ours, but ... has the same code"** means that the linker may have kept another function in place of ours
+  ([folds.tsv](../../config/retail/folds.tsv)), or that the source should name the other one.
+- **"The calls agree"** and the function still differs: look elsewhere, at registers, the order of blocks or the source.
+
+The marks are worked out from the calls that both functions have, by address, and can be wrong. Units compiled with another
+`inlineBudgetFloor` (500 and 2000) stood for a wrong source once: of 187 exact functions whose decisions changed, the first
+mark was right in 165, and 560 of all 612 marks were; 3 functions had no mark although they differed. The 634
+functions whose decisions stayed the same had none.
+
 ## SP3 and SP5
 
 The rules and all the numbers are the same. SP5 seems to copy more because its first pass writes fewer tuples

@@ -22,6 +22,7 @@ from the running second pass.
         |
         v
  homm4 vc6 cb, il           text
+ homm4 vc6 predict-inline   text; reads our object and the original's code too
  homm4 vc6 check            the proof of all this, over every unit with source
 ```
 

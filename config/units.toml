@@ -570,3 +570,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "scrollbar"
 source = "src/game/scrollbar.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "bitmap_group"
+source = "src/game/bitmap_group.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

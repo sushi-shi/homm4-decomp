@@ -122,7 +122,7 @@ fn contents(lines: &mut Vec<String>, map: &Map<'_>) {
     ));
     for (number, obelisk) in obelisks.iter().enumerate() {
         let Some(rewards) = obelisk.rewards else { continue };
-        lines.push(format!("obelisk {number}: {} {:?}", obelisk.number, rewards.iter().collect::<Vec<_>>()));
+        lines.push(format!("obelisk {number}: {} {:?}", obelisk.needed, rewards.iter().collect::<Vec<_>>()));
     }
     limits.iter().for_each(|limit| lines.push(format!("{limit:?}")));
     let mut kinds: BTreeMap<&str, usize> = BTreeMap::new();

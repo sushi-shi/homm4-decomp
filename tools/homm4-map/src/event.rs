@@ -180,7 +180,7 @@ impl<'a> Continuous<'a> {
     }
 }
 
-/// An event for the place on the map with the same name, see [`Body::Named`](crate::Body::Named).
+/// An event for the place on the map with the same name, see [`Data::Named`](crate::Data::Named).
 ///
 /// Follows `t_global_placed_event::read_from_map` at `0x00726f90`.
 #[derive(Clone, Copy, Debug)]

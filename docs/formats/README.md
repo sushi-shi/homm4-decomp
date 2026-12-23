@@ -11,6 +11,8 @@ translating the other: a mistake would then be in both and never show.
 - Rust: `homm4-read`, `homm4-h4r` and the crates of the formats have no dependencies, no allocation and no unsafe
   code. `homm4-oracle` has the files, gzip and reports.
 - `homm4-resource` has the small kinds and `high_scores.dat`.
+- `homm4-map` has campaigns and the maps in them, from the header to the last height. It gives the packed maps as
+  bytes, and `homm4-oracle` unpacks them.
 - C++: the usual matching loop. A decoder that is byte-exact is the retail decoder, so agreement with it is agreement
   with the game.
 
@@ -64,7 +66,7 @@ those of `heroes4.exe`. Members that are only another name for a member are not 
 | `combat_actor` | 167 | `read(streambuf &, t_combat_actor_model_definition &)` 0x005defd0 | `homm4-resource` | |
 | `adv_actor` | 146 | `read(streambuf &, t_adv_actor_model_definition &)` 0x0042cfc0 | `homm4-resource` | |
 | `terrain` | 61 | not looked up yet | | |
-| `game_maps` | 25 | `t_multi_scenario_campaign_file_header::read` 0x005a9c30, `read(streambuf &, t_map_header &, ...)` 0x0077a420 | | |
+| `game_maps` | 25 | `t_multi_scenario_campaign_file_header::read` 0x005a9c30, `t_adventure_map::read_from_map` 0x004d12d0 | `homm4-map` | |
 | `battlefield_preset_map` | 23 | `t_battlefield_preset_map::read` 0x00584930 | `homm4-resource` | |
 | `bink` | 22 | `binkw32.dll` | outside the game | |
 | `font` | 21 | `t_font::read` 0x0071bee0 | | |

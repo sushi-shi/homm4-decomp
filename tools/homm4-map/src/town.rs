@@ -33,7 +33,7 @@ pub struct Town<'a> {
     pub events: Events<'a>,
     /// Two sets of skills for the town's own school, from version 7: see [`Data::Skills`](crate::Data::Skills).
     pub skills: Option<[Bits<'a>; 2]>,
-    /// From version 8; meaning unknown.
+    /// From version 8; meaning unknown. 0, 1 or 2 in the maps of the game.
     pub unknown: u8,
 }
 

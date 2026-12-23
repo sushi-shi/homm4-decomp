@@ -286,11 +286,11 @@ pub enum Data<'a> {
     Shrine(SpellSet<'a>, Option<Linkage<'a>>),
     /// A university or school: skills it can teach, and skills it teaches for sure.
     Skills([Bits<'a>; 2]),
-    /// A random teacher: a set of nine bits, whose meaning is unknown, and the kind.
+    /// A random teacher: one bit for each of the first nine skills, set if it can teach that one, and the kind.
     RandomTeacher(u16, Linkage<'a>),
     /// The kind of a random temple.
     RandomTemple(Linkage<'a>),
-    /// Number of the obelisk, or of the group of obelisks, that shows this mark.
+    /// How far from this mark, in cells, the reward of the obelisks can lie.
     ObeliskMarker(u16),
     /// Who sits in the prison.
     Prison(Hero<'a>),

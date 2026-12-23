@@ -9,7 +9,7 @@
 //! ```
 //!
 //! This crate does not unpack. [`Campaign`] says where the packed maps lie, and [`Map`] reads one that is unpacked.
-//! Each reader takes a [`Reader`](homm4_read::Reader) at its first byte and leaves it behind the last byte the game
+//! Each reader takes a [`Reader`] at its first byte and leaves it behind the last byte the game
 //! reads. Everything is checked once, when it is read; the types borrow the bytes.
 
 mod army;

@@ -96,15 +96,16 @@ fn events<'a, T>(
 /// One of the twelve kinds of obelisks.
 ///
 /// ```text
-/// version(2)  has rewards(1)  number(2)  { count(2) reward... }
+/// version(2)  has rewards(1)  needed(2)  { count(2) reward... }
 /// ```
 ///
 /// Follows `t_obelisk_data::read_from_map` at `0x007c6340`.
 #[derive(Clone, Copy, Debug)]
 pub struct Obelisk<'a> {
-    /// Meaning unknown.
-    pub number: u16,
-    /// What can lie at the marked place; nothing for the usual artifact.
+    /// How many obelisks of this kind a player must visit before the reward is put on the map. If there are fewer, all
+    /// of them; the maps of the game mostly have 65535.
+    pub needed: u16,
+    /// What can lie near the mark; nothing for the usual artifact.
     pub rewards: Option<Items<'a, Reward>>,
 }
 
@@ -112,9 +113,9 @@ impl<'a> Obelisk<'a> {
     fn read(reader: &mut Reader<'a>, (): ()) -> Result<Self, Error> {
         version16(reader, "an obelisk", 0)?;
         let has_rewards = flag(reader)?;
-        let number = reader.u16()?;
+        let needed = reader.u16()?;
         let rewards = has_rewards.then(|| counted(reader, (), Reward::read)).transpose()?;
-        Ok(Self { number, rewards })
+        Ok(Self { needed, rewards })
     }
 }
 
@@ -152,7 +153,8 @@ pub struct PlayerLimit {
     pub colour: Colour,
     /// The highest level of heroes, if there is one.
     pub level: Option<u16>,
-    /// From version 23 of maps; meaning unknown.
+    /// From version 23 of maps; meaning unknown. 0, 1 or 2 in the maps of the game, like the unknown numbers of armies,
+    /// heroes and towns.
     pub unknown: u8,
 }
 

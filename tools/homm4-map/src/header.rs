@@ -52,7 +52,8 @@ pub struct MapHeader<'a> {
     pub before: Option<CutScene<'a>>,
     /// Shown when it is won; from version 24.
     pub after: Option<CutScene<'a>>,
-    /// Text from version 27. The game copies it into the map; what for is unknown.
+    /// Text from version 27. In the campaigns of the game it says which heroes go on to the next map. Where the game
+    /// shows it is unknown.
     pub text: &'a [u8],
     /// Whether the map is meant for several people; from version 29. It chooses the picture in the list of maps.
     pub multiplayer: bool,

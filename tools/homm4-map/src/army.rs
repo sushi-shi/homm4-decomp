@@ -142,7 +142,7 @@ pub struct Hero<'a> {
     pub backpack: Items<'a, Artifact>,
     /// The events of the hero.
     pub events: Events<'a>,
-    /// From version 9. The game keeps and saves it, but no use was found.
+    /// From version 9. The game keeps and saves it, but no use was found. 0, 1 or 2 in the maps of the game.
     pub unknown: u8,
 }
 
@@ -275,7 +275,8 @@ pub struct Army<'a> {
     pub events: Option<Events<'a>>,
     /// A kind of town from 0 to 5; from version 7. An army of nobody gets its first creatures from there.
     pub town_kind: Option<u8>,
-    /// From version 8. The army keeps it, and hands it on to the army that comes back in its place.
+    /// From version 8. The army keeps it, and hands it on to the army that comes back in its place. 0, 1 or 2 in the
+    /// maps of the game.
     pub unknown: u8,
     /// Whether it gets the first two creatures of a kind of town at the start of the game; from version 9.
     pub start_creatures: bool,

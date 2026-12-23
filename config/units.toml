@@ -325,3 +325,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "script_action_type"
 source = "src/game/script_action_type.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_expression_type"
+source = "src/game/script_expression_type.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

@@ -63,19 +63,19 @@ def thunk(name: str, code: bytes) -> str | None:
     """
     name, _, _ = name.rpartition("$")
     name = name.replace("??_G", "??_E", 1)      # a deleting destructor is reached through ??_E
-    if code[:3] == b"\x83\xe9" + code[2:3] and code[3] == 0xE9:
-        change = lambda match: "@@" + {"E": "G", "M": "O", "U": "W"}[match[1]] + encoded(code[2])
-    elif code[:2] == b"\x81\xe9" and code[6] == 0xE9:
-        change = lambda match: "@@" + {"E": "G", "M": "O", "U": "W"}[match[1]] + encoded(
-            int.from_bytes(code[2:6], "little"))
-    elif code[:3] == b"\x2b\x49\xfc":
-        more = 0 if code[3] == 0xE9 else code[5] if code[3:5] == b"\x83\xe9" else None
-        if more is None:
-            return None
-        change = lambda match: f"@@${dict(E=0, M=2, U=4)[match[1]]}PPPPPPPM@{encoded(more)}"
+    by_table = code[:3] == b"\x2b\x49\xfc"
+    rest = code[3:] if by_table else code
+    if rest[:2] == b"\x83\xe9":
+        change, rest = rest[2], rest[3:]
+    elif rest[:2] == b"\x81\xe9":
+        change, rest = int.from_bytes(rest[2:6], "little"), rest[6:]
     else:
+        change = 0
+    if rest[:1] != b"\xe9" or not (by_table or change):
         return None
-    result, count = ACCESS.subn(change, name, count=1)
+    access = {"E": "$0", "M": "$2", "U": "$4"} if by_table else {"E": "G", "M": "O", "U": "W"}
+    table = "PPPPPPPM@" if by_table else ""
+    result, count = ACCESS.subn(lambda match: f"@@{access[match[1]]}{table}{encoded(change)}", name, count=1)
     return result if count else None
 
 

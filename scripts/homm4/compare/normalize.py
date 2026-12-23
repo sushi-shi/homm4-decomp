@@ -30,13 +30,13 @@ from typing import NamedTuple
 
 from homm4 import model
 from homm4.census import eh
+from homm4.compile.cc import BASE
 from homm4.core import coff, tables, tsv
 from homm4.core.pe import Pe
 from homm4.core.post_link import VIEW
 from homm4.core.project import ROOT
 from homm4.delink.targets import FUNCLETS, RAW
 
-BASE = ROOT / "build/objdiff/base"
 NORMALIZED = ROOT / "build/objdiff/normalized"
 FINDINGS = ROOT / "build/objdiff/findings"
 PRIVATE = re.compile(r"\$[EST]G?\d+")
@@ -130,10 +130,10 @@ class Ourselves:
             tries.append((*struct.unpack_from("<3i", data, entry), catches))
         return states, tries
 
-    def funclet(self, label: coff.Symbol) -> Ours:
+    def funclet(self, label: coff.Symbol, starts: list[int]) -> Ours:
+        """The code from the label to the next of `starts`: other labels are branches inside a funclet."""
         section = self.object.sections[label.section - 1]
-        end = min((other.value for other in self.object.symbols if other.section == label.section
-                   and other.storage == coff.LABEL and other.value > label.value), default=section.size)
+        end = min((start for start in starts if start > label.value), default=section.size)
         return Ours(label, section.data[label.value:end], [
             Fixup(fixup.offset - label.value, fixup.kind, fixup.symbol, dword(section.data, fixup.offset))
             for fixup in section.relocations if label.value <= fixup.offset < end])
@@ -270,9 +270,9 @@ class Comparison:
         if [(following, bool(funclet)) for following, funclet in states] \
                 != [(following, bool(funclet)) for following, funclet in retail_states]:
             return f"its unwind map has {len(retail_states)} states, ours {len(states)}, or they are chained otherwise"
-        shape = lambda tries: [(*limits, [(flags, displacement) for flags, _, displacement, _ in catches])
-                               for *limits, catches in tries]
-        if shape(tries) != shape(retail_tries):
+        shape, retail_shape = ([(*limits, [(flags, displacement) for flags, _, displacement, _ in catches])
+                                for *limits, catches in blocks] for blocks in (tries, retail_tries))
+        if shape != retail_shape:
             return "its try blocks have other states or catch parameters"
         for (*_, catches), (*_, retail_catches) in zip(tries, retail_tries):
             for (_, kind, _, block), (_, retail_kind, _, retail_block) in zip(catches, retail_catches):
@@ -281,9 +281,10 @@ class Comparison:
                     return f"a catch block takes {self.display(place) if place else '...'}, ours {kind and kind.name}"
                 if len(ours.data) == len(self.theirs[rva].data) and block.value - ours.symbol.value != retail_block - rva:
                     return f"a catch block starts at +{retail_block - rva:#x}, ours at +{block.value:#x}"
+        starts = [label.value, *(funclet.value for _, funclet in states if funclet is not None)]
         for (_, mine), (_, place) in zip(states, retail_states):
             if mine is not None:
-                if problem := self.same_code(self.ours.funclet(mine), place, self.funclets[place]):
+                if problem := self.same_code(self.ours.funclet(mine, starts), place, self.funclets[place]):
                     return problem
         return None
 

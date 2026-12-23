@@ -41,10 +41,13 @@ STAGES = {"link-view": "homm4.core.post_link", "delink": "homm4.delink.targets",
           "report": "homm4.compare.report"}
 
 
+def name(path: Path) -> str:
+    return str(Path(path).relative_to(ROOT))
+
+
 def graph(units: list[str]) -> str:
     text = io.StringIO()
     ninja = ninja_syntax.Writer(text)
-    name = lambda path: str(Path(path).relative_to(ROOT))
     code = {rule: [name(file) for file in layers.files(module)] for rule, module in STAGES.items()}
 
     ninja.comment("Written by `homm4 configure`; do not edit.")

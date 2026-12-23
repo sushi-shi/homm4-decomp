@@ -167,8 +167,8 @@ def diff(against: str | None) -> int:
                   else "regressed" if (new.cur or 0) < (old.cur or 0) - EPS or new.max < old.max - EPS else "equal")
         counts[change] += 1
         if change != "equal":
-            show = lambda row: "-" if row is None else f"{row.cur or 0:.2f}/{row.max:.2f}"
-            print(f"  {change:<9} {show(old):>13} -> {show(new):<13}  {(new or old).unit}  {(new or old).name}")
+            was, now = ("-" if row is None else f"{row.cur or 0:.2f}/{row.max:.2f}" for row in (old, new))
+            print(f"  {change:<9} {was:>13} -> {now:<13}  {(new or old).unit}  {(new or old).name}")
     print("[status] CUR/MAX: " + ", ".join(f"{count} {change}" for change, count in counts.items()))
     return 0
 

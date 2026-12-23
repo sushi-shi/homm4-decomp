@@ -23,6 +23,7 @@ rva	name	reason
 0xf610	?left_button_up@t_toggle_button@@UAEXABUt_mouse_event@@@Z	an empty function that takes one argument; slot 0x28 of the vtable
 0xfbd0	??B?$t_handler_2@PAVt_button@@V?$t_handler_1@PAVt_button@@@@@@QBEPAV?$t_handler_base_2@PAVt_button@@V?$t_handler_1@PAVt_button@@@@@@XZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
 0xfbd0	??D?$t_counted_ptr@V?$t_handler_base_2@PAVt_button@@V?$t_handler_1@PAVt_button@@@@@@@@QBEAAV?$t_handler_base_2@PAVt_button@@V?$t_handler_1@PAVt_button@@@@@@XZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
+0xfbd0	??D?$t_counted_ptr@Vt_abstract_script_action@@@@QBEAAVt_abstract_script_action@@XZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
 0x14670	?insert@?$vector@IV?$allocator@I@std@@@std@@QAEXPAIIABI@Z	equal bodies and references; the copy that was kept stands in abstract_tile
 0x14670	?insert@?$vector@PAVt_pixel_mask_viewer@@V?$allocator@PAVt_pixel_mask_viewer@@@std@@@std@@QAEXPAPAVt_pixel_mask_viewer@@IABQAV3@@Z	equal bodies and references; the copy that was kept stands in abstract_tile
 0x14880	?_Destroy@?$vector@IV?$allocator@I@std@@@std@@IAEXPAI0@Z	equal bodies and references; the copy that was kept stands in abstract_tile
@@ -32,6 +33,7 @@ rva	name	reason
 0x198f0	??0?$t_counted_ptr@V?$t_handler_base_2@PAUt_mouse_event@@PA_N@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in abstract_town
 0x198f0	??0?$t_counted_ptr@V?$t_handler_base_2@PAW4t_key_code@@PA_N@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in abstract_town
 0x198f0	??0?$t_counted_ptr@Vt_abstract_cache_base@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in abstract_town
+0x198f0	??0?$t_counted_ptr@Vt_abstract_script_action@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in abstract_town
 0x198f0	??0?$t_counted_ptr@Vt_abstract_script_boolean_expression@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in abstract_town
 0x198f0	??0?$t_counted_ptr@Vt_abstract_script_numeric_expression@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in abstract_town
 0x198f0	??0?$t_counted_ptr@Vt_drag_object@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in abstract_town
@@ -170,6 +172,7 @@ rva	name	reason
 0x3f31a0	??0?$t_counted_ptr@V?$t_handler_base_2@PADPA_N@@@@QAE@ABV0@@Z	equal bodies and references; the copy that was kept stands in quicksand
 0x3f31a0	??0?$t_counted_ptr@V?$t_handler_base_2@PAUt_mouse_event@@PA_N@@@@QAE@ABV0@@Z	equal bodies and references; the copy that was kept stands in quicksand
 0x3f31a0	??0?$t_counted_ptr@V?$t_handler_base_2@PAW4t_key_code@@PA_N@@@@QAE@ABV0@@Z	equal bodies and references; the copy that was kept stands in quicksand
+0x3f31a0	??0?$t_counted_ptr@Vt_abstract_script_action@@@@QAE@ABV0@@Z	equal bodies and references; the copy that was kept stands in quicksand
 0x3f31a0	??0t_counted_ptr_base@@QAE@ABV0@@Z	equal bodies and references; the copy that was kept stands in quicksand
 0x4004f0	?erase@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@QAE?AViterator@12@V312@0@Z	equal bodies and references; the copy that was kept stands in resource_dir
 0x425b10	??1t_abstract_resource_file@@UAE@XZ	equal bodies and references; the copy that was kept stands in script_creature_action
@@ -177,9 +180,11 @@ rva	name	reason
 0x425b10	??1t_abstract_script_boolean_expression@@UAE@XZ	equal bodies and references; the copy that was kept stands in script_creature_action
 0x425b10	??1t_abstract_script_numeric_expression@@UAE@XZ	equal bodies and references; the copy that was kept stands in script_creature_action
 0x425b10	??1t_counted_object@@UAE@XZ	equal bodies and references; the copy that was kept stands in script_creature_action
+0x425b10	??1t_script_action_execution_context@@UAE@XZ	equal bodies and references; the copy that was kept stands in script_creature_action
 0x42a640	?make_pair@std@@YA?AU?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_action_type@@@1@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@ABW4t_script_action_type@@@Z	equal bodies and references; the copy that was kept stands in script_expression_type
 0x42a640	?make_pair@std@@YA?AU?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_boolean_expression_type@@@1@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@ABW4t_script_boolean_expression_type@@@Z	equal bodies and references; the copy for numeric expressions, the first of script_expression_type, was kept
 0x42e940	?capacity@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIXZ	equal bodies and references; the copy that was kept stands in script_increase_experience
+0x434da0	??1?$t_script_action_factory@$06@@QAE@XZ	equal bodies and references; the copy that was kept stands in script_set_player_message
 0x4380e0	??1t_idle_processor_no_delay@@UAE@XZ	the linker took the copy of an earlier unit, army_mover, which only jumps to ~t_idle_processor; an equal one was kept in scroll_menu
 0x441a00	??1?$t_owned_array@D@@QAE@XZ	equal bodies and references; the copy that was kept stands in shared_file
 0x441a00	??1?$t_owned_ptr@D@@QAE@XZ	equal bodies and references; the copy that was kept stands in shared_file

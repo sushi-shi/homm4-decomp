@@ -50,6 +50,8 @@ rva	kind	unit	name
 0x421470	function	-	?k_factory@?$t_script_boolean_expression_base@$00Vt_script_army_has_alignment@@@@$E
 0x422a60	function	-	?k_factory@?$t_script_action_base@$0DB@Vt_script_take_artifact@@@@$E
 0x422a80	function	-	?k_factory@?$t_script_action_base@$0BE@Vt_script_give_artifact@@@@$E
+0x423340	function	script_branch_action	??_Gt_branch_execution_context@?%C:\Work\game\script_branch_action.cpp200219281@@UAEPAXI@Z
+0x423360	function	script_branch_action	??1t_branch_execution_context@?%C:\Work\game\script_branch_action.cpp200219281@@UAE@XZ
 0x423ad0	function	-	?k_factory@?$t_script_action_base@$0A@Vt_script_build_building@@@@$E
 0x423dd0	function	-	?k_factory@?$t_script_action_base@$00Vt_script_change_owner@@@@$E
 0x4245c0	function	-	?k_factory@?$t_script_action_base@$05Vt_script_combat@@@@$E
@@ -125,6 +127,8 @@ rva	kind	unit	name
 0x4d58f0	function	-	@compress2@20
 0x570368	data	-	?npos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@2IB
 0x57036c	data	-	?_C@?1??_Nullstr@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAPBDXZ@4DB
+0x591bfc	data	-	??_7t_script_action_execution_context@@6B@
+0x591cdc	data	-	??_7t_branch_execution_context@?%C:\Work\game\script_branch_action.cpp200219281@@6B@
 0x598480	data	deflate	_configuration_table
 0x5984f8	data	crc32	_crc_table
 0x5988fc	data	trees	_extra_lbits
@@ -148,6 +152,8 @@ rva	kind	unit	name
 0x601870	data	-	__TI3?AVt_data_error@t_inflate_filter@@
 0x601880	data	-	__TI1_N
 0x663bf8	data	-	??_R0_N@8
+0x67a520	data	-	??_R0?AVt_script_action_execution_context@@@8
+0x67c240	data	-	??_R0?AVt_branch_execution_context@?%C:\Work\game\script_branch_action.cpp200219281@@@8
 0x687b08	data	deflate	_?my_version@?1??deflateInit2_@@9@9
 0x687b7c	data	-	_z_errmsg
 0x687c18	data	trees	_static_l_desc
@@ -165,6 +171,8 @@ rva	kind	unit	name
 0x6c16f8	data	-	?random@@3Vt_random_number_generator@@A
 0x6c35ec	data	-	?_Nilrefs@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_action_type@@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_action_type@@Ut_string_insensitive_less@@V?$allocator@W4t_script_action_type@@@2@@2@Ut_string_insensitive_less@@V?$allocator@W4t_script_action_type@@@2@@std@@1IA
 0x6c35f0	data	-	?_Nil@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_action_type@@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_action_type@@Ut_string_insensitive_less@@V?$allocator@W4t_script_action_type@@@2@@2@Ut_string_insensitive_less@@V?$allocator@W4t_script_action_type@@@2@@std@@1PAU_Node@12@A
+0x6c3620	data	script_branch_action	_k_tile_size
+0x6c3658	data	script_conditional_action	_k_tile_size
 0x6c39dc	data	-	?_Nilrefs@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_numeric_expression_type@@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_numeric_expression_type@@Ut_string_insensitive_less@@V?$allocator@W4t_script_numeric_expression_type@@@2@@2@Ut_string_insensitive_less@@V?$allocator@W4t_script_numeric_expression_type@@@2@@std@@1IA
 0x6c39e0	data	-	?_Nil@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_numeric_expression_type@@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_numeric_expression_type@@Ut_string_insensitive_less@@V?$allocator@W4t_script_numeric_expression_type@@@2@@2@Ut_string_insensitive_less@@V?$allocator@W4t_script_numeric_expression_type@@@2@@std@@1PAU_Node@12@A
 0x6c39e4	data	-	?_Nilrefs@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_boolean_expression_type@@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_boolean_expression_type@@Ut_string_insensitive_less@@V?$allocator@W4t_script_boolean_expression_type@@@2@@2@Ut_string_insensitive_less@@V?$allocator@W4t_script_boolean_expression_type@@@2@@std@@1IA

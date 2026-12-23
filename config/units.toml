@@ -505,3 +505,13 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "script_sequence"
 source = "src/game/script_sequence.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_branch_action"
+source = "src/game/script_branch_action.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_conditional_action"
+source = "src/game/script_conditional_action.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

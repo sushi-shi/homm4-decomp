@@ -40,7 +40,7 @@ inline one.
 | the first pass keeps no copy of it | it takes `...` |
 | has a try block, has a \_\_try block, is naked | |
 | has exception states, the caller has none | the callee owns an object with a destructor, and nothing in the calling function itself does |
-| has exception states, called from a copy | the same callee inside a copy |
+| has exception states, called from a copy | the code of the pass has this case; no call of our units is one |
 | recursive | the function is being copied already |
 | an argument is an object that is built in place | an object with a constructor is passed by value and built on the stack by a conversion or another constructor. Neither that call nor the calls among its arguments are copied |
 | returns an object and has exception states | **the copy is made, paid for and then thrown away.** `operator+` of `std::string` is the usual case: each costs the budget 73 |
@@ -51,13 +51,13 @@ inline one.
 where the original has something else.
 
 ```
-   27 | m_bitmaps = g_bitmaps.get();
-        t_cached_ptr<t_bitmap_group>::~t_cached_ptr<t_bitmap_group> copy  cost 60 of 1156
-          t_cached_ptr_base::remove_reference            call  cost 59, budget 57    <-- the original has a copy: budget 59 or more
-The budget of line 27 would be enough with 13 more tuples in the function itself or 1 fewer site after line 27.
+   30 | m_bitmaps = g_bitmaps.get();
+        t_cached_ptr<t_bitmap_group>::~t_cached_ptr<t_bitmap_group> copy  cost 60 of 1164
+          t_cached_ptr_base::remove_reference            call  cost 59, budget 58    <-- the original has a copy: budget 59 or more
+One change gives all of them: 9 to 37 tuples more in the function itself.
 ```
 
-Here a statement was missing. Ways to use it:
+Here the source had `t_screen_point origin(0, 0);` where the original assigns the point in a statement. Ways to use it:
 
 - **Begin with the first mark** and run it again after each change: the decisions after it depend on it.
 - **A budget that is too small** asks for more code of the function itself, or for fewer calls after the place; one that is too
@@ -68,10 +68,19 @@ Here a statement was missing. Ways to use it:
   ([folds.tsv](../../config/retail/folds.tsv)), or that the source should name the other one.
 - **"The calls agree"** and the function still differs: look elsewhere, at registers, the order of blocks or the source.
 
+The last lines come from working out the decisions again, with up to 600 tuples more or fewer in the function itself and
+up to 12 sites more or fewer at its end:
+
+- **"One change gives all of them"**: every call that such a change can move is
+  then the original's. One missing statement is a likely reason.
+- **"The first of them needs ..."**: there is more than one reason. Find the first one and run it again.
+- **"No change of its length or of its end alone gives the first of them"**: the reason stands before the mark.
+
 The marks are worked out from the calls that both functions have, by address, and can be wrong. Units compiled with another
-`inlineBudgetFloor` (500 and 2000) stood for a wrong source once: of 187 exact functions whose decisions changed, the first
-mark was right in 165, and 560 of all 612 marks were; 3 functions had no mark although they differed. The 634
-functions whose decisions stayed the same had none.
+`inlineBudgetFloor` (500 and 2000) stood for a wrong source once. Of 476 exact functions whose decisions changed, all marks were
+right in 378 and the first one in 437; 6 had no mark although they differed. The 1,656 functions whose decisions stayed the
+same had none. The decisions worked out for the other floor, from the trace of the untouched compiler, were those of
+the changed compiler in 5,646 of 5,648 functions, 917 of which the floor had changed.
 
 ## SP3 and SP5
 

@@ -7,8 +7,10 @@ agrees. Of the others, the places are chosen that keep the calls in the order of
 A function of ours whose address is not known is compared by its code: when the original calls a function with the
 same code, it is taken for that one, and the text says so.
 
-Where the budget decided, the text says what the original must have had left there, and for the first such place how
-far away ours is: in tuples of the function itself (`homm4 vc6 cb` counts them), and in sites after the place.
+Where the budget decided, the text says what the original must have had left there. Then the decisions are worked out
+again with more and with fewer tuples in the function itself (`homm4 vc6 cb` counts them), and with more and fewer sites at
+its end. When one such change gives all calls of the original that a budget can change at all, the marks are taken
+from it. Otherwise the text says which change gives the first mark.
 """
 from __future__ import annotations
 
@@ -18,6 +20,7 @@ import subprocess
 from collections import Counter
 from collections.abc import Callable
 from dataclasses import dataclass
+from typing import NamedTuple
 
 from homm4.compare import normalize
 from homm4.core import coff
@@ -108,13 +111,13 @@ def align(found: list[Row], original: list[int]) -> set[int]:
     return calls
 
 
-def compare(found: list[Row], ours: list[int | str], original: list[int], inside: Callable[[str], set]) -> dict[int | str, int]:
-    """Mark the rows where the original differs; returns the calls that no row explains, by address. `inside` gives
+def compare(found: list[Row], ours: Counter, original: list[int], inside: Callable[[str], set]) -> dict[int | str, int]:
+    """Mark the other rows where the original differs; returns the calls that no row explains, by address. `inside` gives
     the addresses that a function's own code calls, with what it takes in."""
     more, calls = Counter(original), align(found, original)
-    more.subtract(Counter(ours))
+    more.subtract(ours)
     for i, row in enumerate(found):
-        if i in calls and not row.decision.reason and more[row.address] > 0:
+        if i in calls and not row.original and not row.decision.reason and more[row.address] > 0:
             row.original = "a call"
             more[row.address] -= 1
             for one in found[i + 1:row.end]:                    # the calls of our copy, which the original has not here
@@ -129,6 +132,73 @@ def compare(found: list[Row], ours: list[int | str], original: list[int], inside
     return {address: count for address, count in more.items() if count and not (count > 0 and address in copied)}
 
 
+class Attempt(NamedTuple):
+    """The decisions with this many more tuples in the function itself, or sites at its end."""
+    number: int
+    marks: dict[int, str]       # by row, what it is then instead
+    calls: Counter              # by address, how many more there are
+
+
+WAYS = {"tuples": (600, 1), "sites": (12, 20)}      # how many to try; how many tuples one counts for
+
+
+def changed(now: list[trace.Decision], then: list[trace.Decision]) -> dict[int, str]:
+    """The first of two different decisions counts; what is inside of a copy then has no partner."""
+    def end(some: list[trace.Decision], i: int) -> int:
+        return next((j for j in range(i + 1, len(some)) if some[j].depth <= some[i].depth), len(some))
+
+    marks, i, j = {}, 0, 0
+    while i < len(now):
+        if (now[i].reason is None) != (then[j].reason is None):
+            marks[i] = "a call" if now[i].reason is None else "a copy"
+            i, j = end(now, i), end(then, j)
+        else:
+            i, j = i + 1, j + 1
+    return marks
+
+
+class Attempts:
+    """What a function would become with a little more or less in it. `whole` is the change that gives the calls of the
+    original, as far as these changes move them; of several the one that agrees best with the `marks` found without it."""
+
+    def __init__(self, unit: Unit, root: trace.Root, more: dict[int | str, int], marks: dict[int, str]):
+        def calls(replay: trace.Replay) -> Counter:
+            return Counter(unit.address(one.call.callee.name) for one in replay.decisions if one.reason and one.call.callee)
+
+        now = trace.Replay(root, unit.known)
+        self.ways: dict[str, list[Attempt]] = {way: [] for way in WAYS}
+        for way, (most, _) in WAYS.items():
+            for number in sorted(range(-most, most + 1), key=abs):
+                then = trace.Replay(root, unit.known, unit.copies, **{way: number})
+                if number and root.function.cost + (number if way == "tuples" else 0) > 0 and then.complete:
+                    others = calls(then)
+                    others.subtract(calls(now))
+                    self.ways[way].append(Attempt(number, changed(now.decisions, then.decisions),
+                                                  Counter({address: n for address, n in others.items() if n})))
+        movable = {address for some in self.ways.values() for one in some for address in one.calls}
+        due = {address: count for address, count in more.items() if count and address in movable}
+        fit = [((len(one.marks.items() ^ marks.items()), abs(one.number) * WAYS[way][1]), one)
+               for way, some in self.ways.items() for one in some if one.marks and dict(one.calls) == due]
+        self.whole: Attempt | None = min(fit, key=lambda one: one[0])[1] if fit and due else None
+
+    def text(self, wanted: Callable[[Attempt], bool], line: int) -> str:
+        """The nearest numbers of each way that are wanted."""
+        found = []
+        for way, some in self.ways.items():
+            first = next((one.number for one in some if wanted(one)), None)
+            if first is None:
+                continue
+            last, sign = first, 1 if first > 0 else -1
+            fits = {one.number for one in some if wanted(one)}
+            while last + sign in fits:
+                last += sign
+            many = (f"{abs(first)}" if last == first else f"{abs(first)} or more" if abs(last) == WAYS[way][0]
+                    else f"{abs(first)} to {abs(last)}")
+            found.append(f"{many} {way if many != '1' else way[:-1]} {'more' if sign > 0 else 'fewer'} "
+                         + ("in the function itself" if way == "tuples" else f"after line {line}"))
+        return " or ".join(found)
+
+
 class Unit:
     """The three sides of a unit: the trace of our source, our object and the original's code."""
 
@@ -138,7 +208,9 @@ class Unit:
         self.symbols = {symbol.name: symbol for symbol in self.sides.ours.object.symbols}
         self.functions = {one.symbol.name: one for one in self.sides.ours.functions}
         self.same: dict[str, int] = {}                  # our function without an address -> one with the same code
-        self.roots = {self.address(root.function.name): root for root in trace.of(unit)}
+        roots = trace.of(unit)
+        self.roots = {self.address(root.function.name): root for root in roots}
+        self.copies = trace.bodies(roots)
         stream = il.of(unit)
         self.stream, self.bodies = stream, {}
         for body in stream.bodies:
@@ -178,13 +250,23 @@ class Unit:
                         open_.append(callee)
         return {self.address(callee) for callee in seen}
 
-    def compare(self, rva: int) -> tuple[trace.Replay, list[Row], dict[int | str, int]]:
+    def compare(self, rva: int) -> tuple[trace.Replay, list[Row], dict[int | str, int], Attempts | None]:
         replay = trace.Replay(self.roots[rva], self.known)
         if replay.wrong:
             raise SystemExit("[vc6] the rules do not give what the compiler did:\n  " + "\n  ".join(replay.wrong[:5]))
         ours, original = self.calls(rva)
-        found = rows(replay, self.address)
-        return replay, found, compare(found, ours, original, self.inside)
+        found, ours, attempts = rows(replay, self.address), Counter(ours), None
+        if ours != Counter(original):
+            more = Counter(original)
+            more.subtract(ours)
+            open_ = compare(found, ours, original, self.inside)
+            attempts = Attempts(self, replay.root, more, {i: row.original for i, row in enumerate(found) if row.original})
+            if not attempts.whole:
+                return replay, found, open_, attempts
+            for i, row in enumerate(found):
+                row.original = attempts.whole.marks.get(i, "")
+            ours.update(attempts.whole.calls)
+        return replay, found, compare(found, ours, original, self.inside), attempts
 
 
 # ---------------------------------------------------------------- the command
@@ -193,7 +275,7 @@ class Page:
 
     def __init__(self, unit: Unit, rva: int, everything: bool):
         self.unit, self.rva, self.everything = unit, rva, everything
-        self.replay, self.rows, self.open = unit.compare(rva)
+        self.replay, self.rows, self.open, self.attempts = unit.compare(rva)
         self.function = self.replay.root.function
         self.short = readable({row.decision.call.callee.name for row in self.rows if row.decision.call.callee}
                               | {address if isinstance(address, str) else unit.index.title(address) for address in self.open}
@@ -221,35 +303,18 @@ class Page:
         """Whether the original has something else here because it had another budget left."""
         return bool(row.original and row.site and row.decision.call.callee.cost > self.unit.known.free)
 
-    def distance(self) -> str | None:
-        """How far the first place that the budget decided is from the decision of the original."""
+    def way(self) -> str | None:
+        """Which change of the function would give the original's calls, or at least the first mark."""
         at = next((i for i, row in enumerate(self.rows) if self.by_budget(row)), None)
         if at is None:
             return None
-        row, known, cost = self.rows[at], self.unit.known, self.function.cost
-        path = [one for i, one in enumerate(self.rows[:at]) if one.end > at] + [row]        # the copies around it
-        steps, whole = [], min(max(2 * cost, known.floor), known.cap)
-        for one in path:
-            own = one.decision.call.callee.cost
-            steps.append((whole - one.decision.budget, own if own > known.free else 0, one.site.left))
-            whole = int((one.decision.budget - steps[-1][1]) / one.site.left)
-
-        def fits(tuples: int, sites: int) -> bool:
-            left = min(max(2 * (cost + tuples), known.floor), known.cap)
-            for i, (before, own, others) in enumerate(steps):
-                left -= before
-                if i + 1 < len(steps):
-                    left = int((left - own) / max(1, others + (sites if i == 0 else 0)))
-            return left >= row.decision.call.callee.cost
-
-        copy = row.original == "a copy"
-        tuples = next((n for n in range(1, 2000) if fits(n if copy else -n, 0) == copy), None)
-        sites = next((n for n in range(1, 60) if fits(0, -n if copy else n) == copy), None) if len(path) > 1 else None
-        ways = [f"{tuples} {'more' if copy else 'fewer'} tuples in the function itself" if tuples else "",
-                f"{sites} {'fewer' if copy else 'more'} site{'s' * (sites > 1)} after line {self.line(path[0])}" if sites else ""]
-        return (f"The budget of line {self.line(path[0])} would be enough" if copy else
-                f"The budget of line {self.line(path[0])} would be used up") + f" with {' or '.join(filter(None, ways))}." \
-            if any(ways) else None
+        outer = next(i for i in range(at, -1, -1) if self.rows[i].decision.depth == 1)
+        line, mark, whole = self.line(self.rows[outer]), self.rows[at].original, self.attempts.whole
+        if whole:
+            return f"One change gives all of them: {self.attempts.text(lambda one: one.marks == whole.marks, line)}."
+        text = self.attempts.text(lambda one: next(iter(one.marks.items()), None) == (at, mark), line)
+        return (f"The first of them needs {text}." if text else
+                f"No change of its length or of its end alone gives the first of them: compare what stands before line {line}.")
 
     def line(self, row: Row) -> int:
         return self.first + max(row.decision.call.line, 1) - 1
@@ -299,7 +364,7 @@ def run(args: argparse.Namespace) -> int:
           f"{min(max(2 * cost, known.floor), known.cap)}; {len(unit.sides.theirs[function.rva].data)} bytes in the original, "
           f"{len(unit.sides.pairs[function.rva].data)} in ours]")
     print("\n".join(page.lines() + page.unexplained()))
-    if way := page.distance():
+    if way := page.way():
         print(way)
     budget = sum(page.by_budget(row) for row in page.rows)
     print("The calls agree with the original." if not differ and not page.open else

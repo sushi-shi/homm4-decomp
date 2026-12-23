@@ -1,0 +1,113 @@
+# HoMM4 matching guide
+
+Recover C++ that reproduces Heroes of Might and Magic IV Complete's MSVC 6.0 object code.
+Lasting rules only: no assignments, queues, dates or percentages in this file.
+
+## Evidence
+
+- Retail bytes are authoritative: GOG Complete 3.0 `heroes4.exe`, base `0x00400000`. Size and
+  SHA-256 are in `config/project.toml`.
+- `config/symbols/` holds the names from the linker map of a debug build of October 2002, carried to
+  this executable by the homm4-symbols project. Tier A and B names are facts. Tier C names are
+  proposals: check them against the code before you use them.
+- The debug build is older than Complete. A function missing from it can be new; a function in it can
+  be changed or gone.
+- Names of headers, parameters and locals survive nowhere. They are ours.
+- The verdict is VC6 under Wine with the flags of `config/units.toml`. What proves each flag stands in
+  `docs/matching/README.md`.
+
+## Data flow
+
+Each fact is stored once, and each step reads only the steps before it: `docs/tooling/data-flow.md`.
+`config/README.md` says who writes each table.
+
+- Never edit `config/symbols/`. Correct homm4-symbols and import again.
+- `homm4 status update` alone writes `config/match_baseline.tsv` and `docs/scores.md`. No other step
+  reads them to make a target or a comparison.
+- Everything else goes to `build/`, which can be deleted at any time.
+- `scripts/homm4/layers.py` holds the order of the packages. Do not work around it with an import
+  inside a function or a new process.
+- One parser for each format, in `core`. If it lacks something, extend it.
+
+## Matching loop
+
+    homm4 sema disasm 0x00401000
+    homm4 build --fast abbreviate_number
+    homm4 sema diff 0x00401000 --summary
+    homm4 sema diff 0x00401000 --source
+
+1. Read the function's name, its unit, its callers and the functions it calls.
+2. Write the C++ a developer of 2002 would have written, with calls to the helpers the map names.
+3. Build the unit, compare, and start at the first difference.
+4. Commit the source.
+
+- The goal is CUR 100% for every function. CUR is what the tree compiles to now, MAX the best score of
+  this source text, HIST the best of any text. CUR <= MAX <= HIST.
+- An exact function stays exact. If an edit elsewhere in the unit lowers it, find the cause.
+- A lower score on a function that is not exact does not refute a proven helper, type or declaration.
+- `unnamed`, `handler` and `constant` lines of a build say why a reference does not match. Settle
+  them by a claim or a row with a reason. Never settle them by guessing.
+- Build only the units you change. Do not run whole builds or the tests as routine.
+- If the logic of a body is unproven, compare its behaviour with the retail code before you blame the
+  compiler.
+
+## Helpers and inlining
+
+- One body for each helper, in the header or source file where its callers could see it. The map shows
+  which object emitted it.
+- When a block looks like a helper that exists, call the helper. Never paste its body or replace the
+  call with field access for a better score.
+- A helper that the release build expanded everywhere still belongs in the source.
+- Write `inline` only where the map or the emission order shows it. Do not add it to force an expansion.
+- No inline pragmas, dummy statements, unused declarations, extra braces, `volatile` or
+  self-assignments to steer the compiler. There are no accepted tricks to reach 100%.
+- Do not split, reorder or rename headers only to change a score.
+- Do not invent a helper unless the code shows it and the map is silent.
+
+## Source
+
+- `src/game/` and `include/game/` mirror the original folders. Source files have the original object
+  names.
+- `config/units.toml` holds the units with source. The game's units were linked in alphabetical order.
+- Ordinary functions stand in address order. Static, inline and template functions are emitted after
+  their first user, so their address does not give their place.
+- A proven name always wins, with its spelling and case. Otherwise use the style of the original:
+  `snake_case`, classes `t_`, members `m_`, globals `g_`, constants `k_`.
+- A type is `bool` where the decorated name says so, and receives `true` or `false`.
+- No C-style casts. Use an enum type where the decorated name proves one.
+- `vendor/` holds original library sources, unchanged.
+
+## Claims and comments
+
+    // Shortens the number until its text has at most max_length characters.
+    VA(0x00401000, 0x446)
+    std::string abbreviate_number(int number, int max_length)
+
+- `VA(address, size)` stands above a function we wrote, `DATA(address)` above a variable. The claim owns
+  the name from then on. What no source line can claim (vendor data, compiler-made functions) gets a
+  row in `config/retail/names.tsv`.
+- Order: comment, claims, definition. `homm4 claim-comments --fix` repairs it; a build refuses otherwise.
+- Start the comment on a reproduced error with `Retail bug:`.
+- Head code that the original had and the game never runs with `Dead in retail (<why>):`.
+- Put addresses, scores and probes in a paragraph that starts with `Evidence:`. Describe behaviour as
+  what "the game" does.
+- Record a failed attempt beside the function only if it saves the next person work.
+
+## Tooling
+
+- Parse input once, at the boundary, into types that carry the guarantee. Later code does not check again.
+- Represent a state as a type or an enum, not as several flags that must agree.
+- No abstraction without two real users.
+- Tests only where a mistake would silently change a score or the ledger.
+- A stage fails loudly on missing input, and reports counts, not only an exit code.
+- A mismatch disappears only when its cause is known.
+
+## Working together
+
+- One worktree for each worker: `homm4 worktree new PATH -b BRANCH`. Work on the SSD, under
+  `/home/sheep/src`.
+- Workers commit source. The coordinator integrates and runs `homm4 status update`.
+- Name the files you add to a commit. Scratch files belong in `build/`.
+- Run long jobs with `nice` and at most six compile processes. The machine is shared.
+- This repository is local. Do not add a remote or push. Never commit executables, original game files
+  or SDK binaries.

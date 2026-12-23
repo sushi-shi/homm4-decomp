@@ -1,0 +1,85 @@
+# Data flow
+
+Every step is one command and one ninja edge. It reads files that earlier steps wrote or that Git tracks,
+and it is the only writer of its output.
+
+```
+ tracked by hand or by a census command          made in build/, never tracked
+ --------------------------------------          -----------------------------
+
+ heroes4.exe (not in Git)
+ post-link-edits.tsv ------------- link-view --> gen/link_view.exe
+                                                     |
+ functions.tsv  relocs.tsv                           |
+ link-order.tsv ------------------ delink <----------+
+                                     |
+                                     +---------> objdiff/raw/UNIT.obj      retail code, address names
+                                     +---------> gen/funclets.tsv              |
+                                                                               |
+ src/  include/  vendor/                                                       |
+ units.toml  source-times.tsv ---- cc ---------> objdiff/base/UNIT.obj         |
+                                     |                |                        |
+                                   claims ------> gen/claims/UNIT.tsv          |
+                                                      |                        |
+ symbols/*.tsv  names.tsv                             |                        |
+ folds.tsv  runtime-map.tsv ------ model <------------+                        |
+                                     |                                         |
+                                     +---------> gen/symbol_names.tsv          |
+                                                      |                        |
+                                   normalize <--------+--- base ---------------+
+                                     |
+                                     +---------> objdiff/normalized/{base,target}/UNIT.obj
+                                     +---------> objdiff/findings/UNIT.tsv
+                                     |
+                                   report -----> objdiff/report/UNIT.json
+                                                      |
+ match_baseline.tsv  <------------ status update <----+
+ docs/scores.md      <-------------------+
+```
+
+`homm4 COMMAND --help` describes each step; the command has the name in the picture.
+
+## What follows from it
+
+- **The retail half never depends on our source.** `raw/` is made from the executable and the retail
+  tables. Its symbols are addresses (`fn_401450`), so a name that changes does not remake it.
+- **Names meet in one place.** `model` joins claims, imported names and names given by hand. Two claims on one
+  address, a claim that is not the start of a function and a wrong size stop it. `normalize` reads only its
+  result.
+- **`normalize` gives both objects of a unit the same names** and writes down what it could not settle:
+
+  | Finding | Meaning |
+  |---|---|
+  | `unnamed` | our code refers to a symbol without an address; the text proposes the address that retail uses there |
+  | `constant` | a string or number whose bytes differ from those in the executable |
+  | `handler` | an exception handler whose tables or funclets differ |
+  | `missing` | a function of this unit that our object lacks |
+  | `extra` | a function of our object that stands in another unit or has no address |
+
+  A reference that is not settled keeps two different names and costs score.
+- **Nothing reads the ledger** except `status`.
+- An output is written only when its bytes change, and ninja then stops there (`restat`).
+
+## Two graphs
+
+`homm4 build` uses `build.ninja` with every unit. `homm4 build --fast UNIT` uses `build/fast.ninja`, where only
+the named units have rules; the claims of the others are files as the last build left them. An edited header
+therefore compiles the named units only.
+
+## Outside the graph
+
+These commands make tracked tables. They are run by hand, with `--write`, when their input changes:
+
+```
+ link_view.exe -- census ------------------> functions.tsv  relocs.tsv  runtime-map.tsv
+ homm4-symbols -- import-symbols ----------> symbols/*.tsv
+ functions.tsv, symbols/*.tsv, relocs -----> link-order --> link-order.tsv
+```
+
+`homm4 delink` checks the census: every byte of `.text` must lie in exactly one function, piece of padding,
+exception funclet, handler stub or switch table. It prints the sums and fails when a byte is left over.
+
+## Order of the packages
+
+`scripts/homm4/layers.py` holds one list. A package imports itself and those before it; `homm4 configure`
+refuses anything else. The same module tells ninja which Python files a step depends on.

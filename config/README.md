@@ -1,0 +1,34 @@
+# config
+
+Facts, each stored once. `build/` is made from them and from the source.
+
+| File | Holds | Written by |
+|---|---|---|
+| `project.toml` | the executable and the compiler media: sizes, hashes, paths | hand |
+| `units.toml` | the units that have source: file, compiler, flags | hand |
+| `match_baseline.tsv` | the banked scores, one row for each address | `homm4 status update` |
+| `symbols/functions.tsv` | names from the debug map: `rva tier kind unit name` | `homm4 import-symbols` |
+| `symbols/data.tsv` | vftables, RTTI records and other data from the debug map | `homm4 import-symbols` |
+| `symbols/units.tsv` | the debug map's objects in link order | `homm4 import-symbols` |
+| `retail/post-link-edits.tsv` | bytes that changed after linking: GOG's patches, SafeDisc's decoys | hand |
+| `retail/functions.tsv` | start and size of every function | `homm4 census --write` |
+| `retail/relocs.tsv` | every absolute address in `.text` | `homm4 census --write` |
+| `retail/runtime-map.tsv` | functions of the C and C++ runtime, found by their bytes | `homm4 census --write` |
+| `retail/link-order.tsv` | which unit owns which addresses | `homm4 link-order --write` |
+| `retail/names.tsv` | names that no source line can claim | hand |
+| `retail/folds.tsv` | further names of functions that the linker folded, with the reason | hand |
+| `retail/source-times.tsv` | compile times of the units with an unnamed namespace | hand, from RTTI names |
+
+Tables use RVAs. `VA()` and `DATA()` in the source use virtual addresses, which are `0x400000` higher.
+
+## A new import of names
+
+```sh
+homm4 import-symbols /home/sheep/src/homm4-symbols --commit origin/master
+homm4 link-order --write
+homm4 build
+```
+
+The import reads the commit with `git show` and writes its hash into the tables. `git diff config` shows
+what changed. The build then prints a `FINDING` for each claim in the source that differs from a tier A or B
+name.

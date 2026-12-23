@@ -320,3 +320,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "resource_file"
 source = "src/game/resource_file.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "memory_buffer"
+source = "src/game/memory_buffer.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

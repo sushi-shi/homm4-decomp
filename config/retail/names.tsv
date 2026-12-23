@@ -3,10 +3,13 @@
 # What stands in src/game is claimed there, with VA(address, size) or DATA(address).
 # unit: the unit of a static, or `-` for a name that every unit may use.
 rva	kind	unit	name
+0x24d0	function	-	?id@?$ctype@G@std@@$E
 0x4d3e70	function	-	@deflateInit_@16
 0x4d5410	function	-	@inflateInit_@12
 0x4d5860	function	-	@uncompress@16
 0x4d58f0	function	-	@compress2@20
+0x570368	data	-	?npos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@2IB
+0x57036c	data	-	?_C@?1??_Nullstr@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAPBDXZ@4DB
 0x598480	data	deflate	_configuration_table
 0x5984f8	data	crc32	_crc_table
 0x5988fc	data	trees	_extra_lbits
@@ -33,3 +36,4 @@ rva	kind	unit	name
 0x687d10	data	inftrees	_fixed_tl
 0x688d10	data	inftrees	_fixed_td
 0x688f00	data	-	_inflate_mask
+0x6d4300	data	-	??_B?1???id@?$ctype@G@std@@$D@@9@51

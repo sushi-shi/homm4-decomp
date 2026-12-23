@@ -17,7 +17,6 @@ class t_drag_object;
 class t_mouse_window;
 class t_paint_surface;
 class t_window;
-class t_window_list;
 struct t_key_event;
 struct t_mouse_event;
 

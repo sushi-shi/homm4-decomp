@@ -4,6 +4,7 @@
 
 #include "counted_ptr.h"
 #include "screen_rect.h"
+#include "window_rect.h"
 
 #include <list>
 
@@ -16,6 +17,7 @@ public:
 	t_clip_list();
 	t_clip_list(t_screen_rect const& rect);
 	t_clip_list(t_clip_list const& other);
+	t_clip_list(std::list<t_window_rect>::const_iterator first, std::list<t_window_rect>::const_iterator last);
 	~t_clip_list();
 
 	t_clip_list& operator=(t_clip_list const& other);

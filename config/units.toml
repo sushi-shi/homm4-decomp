@@ -212,3 +212,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "clip_list"
 source = "src/game/clip_list.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "window_clip_list"
+source = "src/game/window_clip_list.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

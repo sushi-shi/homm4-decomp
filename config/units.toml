@@ -355,3 +355,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "progress_bar"
 source = "src/game/progress_bar.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "scrollbar_bitmaps"
+source = "src/game/scrollbar_bitmaps.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

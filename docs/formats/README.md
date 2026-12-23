@@ -20,6 +20,8 @@ translating the other: a mistake would then be in both and never show.
     target/release/homm4-oracle census DATA                  every member of every archive in the folder DATA
     target/release/homm4-oracle census --kind font DATA      one kind
 
+    target/release/homm4-oracle dump ARCHIVE NAME FILE.png   draws an image on a sheet, to look at
+
 A reader passes when it accepts every member and stops at its last byte. That shows the layout is right, not the
 meaning of each field: names of fields come from the C++ or from what the game does with them.
 
@@ -42,25 +44,44 @@ those of `heroes4.exe`. Members that are only another name for a member are not 
 | kind | members | read by | Rust |
 | --- | ---: | --- | --- |
 | archive index | 9 | `t_resource_file_dir::read` 0x00801450 | `homm4-h4r` |
-| `actor_sequence` | 14,450 | `t_actor_sequence_24::read` 0x0041bf80 | |
-| `adv_object` | 2,511 | `t_adv_object_model_24::read` 0x0044d860 | |
+| `actor_sequence` | 14,450 | `t_actor_sequence_24::read` 0x0041bf80 | `homm4-image` `ActorSequence` |
+| `adv_object` | 2,511 | `t_adv_object_model_24::read` 0x0044d860 | `homm4-image` `AdvObject` |
 | `sound` | 1,061 | `t_sound_header::read` 0x0085b6c0 | |
-| `combat_object` | 1,037 | `t_combat_object_model_24::read` 0x00606eb0 | |
-| `layers` | 855 | `t_bitmap_group_24::read` 0x0058e2e0 | |
-| `animation` | 250 | `t_animation_24::read` 0x0051f4e0 | |
+| `combat_object` | 1,037 | `t_combat_object_model_24::read` 0x00606eb0 | `homm4-image` `CombatObject` |
+| `layers` | 855 | `t_bitmap_group_24::read` 0x0058e2e0 | `homm4-image` `Layers` |
+| `animation` | 250 | `t_animation_24::read` 0x0051f4e0 | `homm4-image` `Animation` |
 | `combat_actor` | 167 | `read(streambuf &, t_combat_actor_model_definition &)` 0x005defd0 | |
 | `adv_actor` | 146 | `read(streambuf &, t_adv_actor_model_definition &)` 0x0042cfc0 | |
-| `terrain` | 61 | not looked up yet | |
+| `terrain` | 61 | `t_metatile_texture_24::read` 0x00797260 | `homm4-image` `Terrain` |
 | `game_maps` | 25 | `t_multi_scenario_campaign_file_header::read` 0x005a9c30, `read(streambuf &, t_map_header &, ...)` 0x0077a420 | |
 | `battlefield_preset_map` | 23 | `t_battlefield_preset_map::read` 0x00584930 | |
 | `bink` | 22 | `binkw32.dll` | outside the game |
-| `font` | 21 | `t_font::read` 0x0071bee0 | |
+| `font` | 21 | `t_font::read` 0x0071bee0 | `homm4-image` `Font` |
 | `castle` | 19 | `t_combat_castle::read` 0x005e8b30 | |
 | `table` | 17 | `t_table::read` 0x0087d820 | |
-| `bitmap_raw` | 9 | `t_bitmap_raw_24::read` 0x00599710 | |
+| `bitmap_raw` | 9 | `t_bitmap_raw_24::read` 0x00599710 | `homm4-image` `RawBitmap` |
 | `strings` | 7 | `t_string_table::read` 0x008796e0 | |
-| `transition` | 1 | `t_transition_mask::read` 0x008c4e70, `read(streambuf &, t_transition_set_array &)` 0x008c4f20 | |
+| `transition` | 1 | `t_transition_mask::read` 0x008c4e70, `read(streambuf &, t_transition_set_array &)` 0x008c4f20 | `homm4-image` `Transitions` |
 | `combat_header_table_cache` | 1 | `t_combat_header_table::read` 0x005ff650 | |
 
 Outside the archives: maps and campaigns (`maps/*.h4c`), saved games, options (`*.aop`), `default.pbg` and
 `high_scores.dat`.
+
+## Images
+
+Every image but `bitmap_raw`, `font`, `terrain` and `transition` is made of layers, `t_bitmap_layer_24::read` 0x00595880.
+Layouts and the meaning of the fields stand with the types in `tools/homm4-image`. Versions in the files:
+
+| kind | versions |
+| --- | --- |
+| `actor_sequence` | 2; image sequence 2 and 3 |
+| `adv_object` | 6, and 19 members of 3, 4 and 5; image sequence 1, 2 and 3 |
+| `combat_object` | 2, and 6 members of 0; image sequence 2 and 3 |
+| `animation` | 1 and 2 |
+| `font` | 1 |
+
+- 32 pixels of a layer with alpha have a summary (clear, solid, keyed, mixed) that decides how the game draws them.
+  The census computes it again from the alpha: all files agree.
+- The game sorts the layers of an image by name. The frames of an `animation` count in that order; `actor_sequence`,
+  `adv_object` and `combat_object` find their frames by name. 57 members of `adv_object` are not sorted in the file.
+- Numbers and names of types in `adv_object` and `combat_object` do not always agree. The name wins.

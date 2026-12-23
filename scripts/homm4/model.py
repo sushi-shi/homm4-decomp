@@ -1,0 +1,189 @@
+"""homm4.model - every name of every address, joined once.
+
+    build/gen/claims/*.tsv          what our source says        origin  source
+    config/symbols/functions.tsv    what the debug map says             symbols
+    config/symbols/data.tsv         vftables, RTTI                      symbols
+    config/retail/runtime-map.tsv   the C and C++ runtime               runtime
+    config/retail/names.tsv         vendor code and data, by hand       retail
+    config/retail/folds.tsv         functions folded by the linker      retail
+                 |
+                 v
+    build/gen/symbol_names.tsv      rva kind scope origin name
+
+The source owns what is written: its name replaces an imported one, and where a
+tier A or B name differs that is printed as a finding, because signatures did
+change between the debug map and Complete. Two claims on one address, a claim
+that is not a function start, and a wrong size stop the stage.
+
+    kind   function, data       the name of the address
+           fold                 a further name of a function's address
+    scope  -                    any unit may use the name
+           <unit>               a static of that unit
+"""
+from __future__ import annotations
+
+import argparse
+import re
+from collections import Counter, defaultdict
+
+from homm4.compile.claims import CLAIMS
+from homm4.core import tables, tsv
+from homm4.core.pe import Pe
+from homm4.core.post_link import VIEW
+from homm4.core.project import ROOT, sources
+
+OUTPUT = ROOT / "build/gen/symbol_names.tsv"
+UNNAMED = re.compile(r"(\?%[^@]*?\.[a-z]+)\d+@", re.I)
+#: How a member's name spells its access: private, protected, public virtual.
+ACCESS = re.compile(r"@@([EMU])(?=[A-D]E)")
+
+
+def plain(name: str) -> str:
+    """The name without what changes from build to build: the number behind the source's
+    path in an unnamed namespace, `?%C:\\Work\\game\\x.cpp1234@`, and the case of that path."""
+    return UNNAMED.sub(lambda match: match[1].lower() + "@", name)
+
+
+def encoded(number: int) -> str:
+    """A number as decorated names write it: 1 is `0`, 16 is `BA@`."""
+    if 1 <= number <= 10:
+        return str(number - 1)
+    digits = ""
+    while number:
+        digits = chr(ord("A") + number % 16) + digits
+        number //= 16
+    return (digits or "A") + "@"
+
+
+def thunk(name: str, code: bytes) -> str | None:
+    """The compiler's name of a thunk that homm4-symbols calls name$adjustor0x10 or name$jump.
+
+        sub ecx, 16 ; jmp f                 ?f@c@@UAEXXZ -> ?f@c@@WBA@AEXXZ
+        sub ecx, [ecx - 4] ; jmp f          ?f@c@@UAEXXZ -> ?f@c@@$4PPPPPPPM@A@AEXXZ
+    """
+    name, _, _ = name.rpartition("$")
+    name = name.replace("??_G", "??_E", 1)      # a deleting destructor is reached through ??_E
+    if code[:3] == b"\x83\xe9" + code[2:3] and code[3] == 0xE9:
+        change = lambda match: "@@" + {"E": "G", "M": "O", "U": "W"}[match[1]] + encoded(code[2])
+    elif code[:2] == b"\x81\xe9" and code[6] == 0xE9:
+        change = lambda match: "@@" + {"E": "G", "M": "O", "U": "W"}[match[1]] + encoded(
+            int.from_bytes(code[2:6], "little"))
+    elif code[:3] == b"\x2b\x49\xfc":
+        more = 0 if code[3] == 0xE9 else code[5] if code[3:5] == b"\x83\xe9" else None
+        if more is None:
+            return None
+        change = lambda match: f"@@${dict(E=0, M=2, U=4)[match[1]]}PPPPPPPM@{encoded(more)}"
+    else:
+        return None
+    result, count = ACCESS.subn(change, name, count=1)
+    return result if count else None
+
+
+class Names:
+    """The table as one unit sees it: statics of other units carry their unit's name."""
+
+    def __init__(self, unit: str, image: Pe):
+        self.addresses: dict[str, int] = {}
+        self.names: dict[int, str] = {}
+        for row in tsv.read(OUTPUT):
+            rva, name = int(row["rva"], 16), plain(row["name"])
+            if row["scope"] in ("-", unit):
+                if row["scope"] == unit or name not in self.addresses:
+                    self.addresses[name] = rva
+            else:
+                name = f"{row['scope']}:{name}"
+            if row["kind"] != "fold":
+                self.names[rva] = name
+        for rva, (_, name) in image.imports().items():
+            self.names[rva] = f"__imp__{name}"
+            self.addresses[f"__imp__{name}"] = rva
+
+    def address(self, name: str) -> int | None:
+        if name.startswith("__imp__"):
+            name = re.sub(r"@\d+$", "", name)
+        return self.addresses.get(plain(name))
+
+    def main(self, rva: int) -> str | None:
+        return self.names.get(rva)
+
+
+def main(argv: list[str] | None = None) -> int:
+    argparse.ArgumentParser(prog="homm4 model", description=__doc__,
+                            formatter_class=argparse.RawDescriptionHelpFormatter).parse_args(argv)
+    image, functions = Pe(VIEW), {function.rva: function for function in tables.functions()}
+    claimed: dict[int, tuple[str, str, str]] = {}           # rva -> scope, name, where
+    data: dict[int, tuple[str, str, str]] = {}
+    for unit in sources():
+        for row in tsv.read(CLAIMS / f"{unit}.tsv"):
+            if row["rva"] == "-":
+                continue
+            rva, where = int(row["rva"], 16), f"{row['file']}:{row['line']}"
+            entry = (unit if row["kind"] == "init" or row["name"].startswith("_$") else "-", row["name"], where)
+            table = data if row["kind"] == "data" else claimed
+            if rva in table and table[rva] != entry:
+                raise SystemExit(f"[model] {rva + image.base:#x} is claimed twice: {table[rva][1]} at {table[rva][2]}, "
+                                 f"{row['name']} at {where}")
+            if row["kind"] != "data" and (rva not in functions or functions[rva].size != int(row["size"], 16)):
+                known = f"has size {functions[rva].size:#x}" if rva in functions else "is no function"
+                raise SystemExit(f"[model] {where}: VA({rva + image.base:#010x}, {row['size']}): the address {known}")
+            table[rva] = entry
+    imported, statics, untranslated = {}, set(), 0
+    for rva, name in tables.names().items():
+        text = name.name
+        if name.kind == "thunk":
+            text = thunk(text, image.read(rva, 16))
+        elif not re.match(r"[?_@]", text) or name.kind == "init":
+            text = None                     # a description, or a name of homm4-symbols' own
+        if text is None:
+            untranslated += 1
+        else:
+            imported[rva] = text
+            if name.kind == "static":
+                statics.add(rva)
+    rows = [(rva, "function", scope, "source", name) for rva, (scope, name, _) in claimed.items()]
+    rows += [(rva, "data", scope, "source", name) for rva, (scope, name, _) in data.items()]
+    taken = claimed.keys() | data.keys()
+    units = {"-"} | {unit.unit for unit in tables.link_order()}
+    for rva, kind, unit, name in tables.by_hand():
+        if rva in taken:
+            raise SystemExit(f"[model] {rva + image.base:#x} is claimed in the source and named in {tables.BY_HAND.name}")
+        if unit not in units:
+            raise SystemExit(f"[model] {tables.BY_HAND.name}: {name}: no unit {unit}")
+        rows.append((rva, kind, unit, "retail", name))
+    taken |= {rva for rva, *_ in rows}
+    rows += [(rva, "function", tables.unit_of(rva) if rva in statics else "-", "symbols", name)
+             for rva, name in imported.items() if rva in functions and rva not in taken]
+    taken |= imported.keys()
+    rows += [(rva, "function", "-", "runtime", name) for rva, name in tables.runtime().items() if rva not in taken]
+    rows += [(rva, "data", "-", "symbols", name) for rva, name in tables.data_names().items() if rva not in taken]
+    places = defaultdict(set)
+    for rva, _, scope, origin, name in rows:
+        places[scope, plain(name)].add((rva, origin))
+    # The linker keeps one copy of a name, so at most one of several addresses is right.
+    twice = {key for key, found in places.items() if len(found) > 1}
+    for scope, name in sorted(twice):
+        if any(origin in ("source", "retail") for _, origin in places[scope, name]):
+            raise SystemExit(f"[model] {name} is named at " + " and ".join(
+                f"{rva + image.base:#x} ({origin})" for rva, origin in sorted(places[scope, name])))
+    dropped = sum((scope, plain(name)) in twice for _, _, scope, _, name in rows)
+    rows = [row for row in rows if (row[2], plain(row[4])) not in twice]
+    rows += [(rva, "fold", "-", "retail", name) for rva, name in tables.folds()]
+    tsv.write(OUTPUT, ["rva", "kind", "scope", "origin", "name"],
+              ((f"{rva:#x}", *rest) for rva, *rest in sorted(rows)))
+
+    changed = [(rva, name, where) for rva, (_, name, where) in claimed.items()
+               if rva in imported and name != imported[rva] and tables.names()[rva].tier in "AB"]
+    for rva, name, where in sorted(changed):
+        print(f"[model] FINDING {rva + image.base:#x} {where}: the source says {name}, "
+              f"homm4-symbols (tier {tables.names()[rva].tier}) {imported[rva]}")
+    named = {rva for rva, kind, *_ in rows if kind == "function"}
+    origins = Counter(origin for _, kind, _, origin, _ in rows if kind == "function")
+    print(f"[model] {len(named):,} of {len(functions):,} functions have a name ("
+          + ", ".join(f"{count:,} {origin}" for origin, count in origins.most_common())
+          + f"); {untranslated:,} imported ones are descriptions; "
+          f"{dropped} stood at several addresses and are left out")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

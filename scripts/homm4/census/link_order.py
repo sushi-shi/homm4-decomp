@@ -39,10 +39,12 @@ FENCE_SIZE = 0x20
 #: The class names of an unnamed namespace hold the path of the source file.
 SCOPE = re.compile(rb"\.\?A[^\0]*?game\\(\w+)\.\w+?\d+@[^\0]*\0", re.I)
 
+#: Members of zlib whose first function homm4-symbols does not name.
+ZLIB = {"deflate": 0x4D3E70, "uncompr": 0x4D5860, "compress": 0x4D58F0}
 #: What stands behind the game's objects, by the first function of each part.
 LIBRARIES = ((0x4D9850, "imports", "directx"), (0x4D9860, "mss_cleanup", "mss32"), (0x4D98A0, "smartheap", "haw32m"),
              (0x4DF7B0, "runtime", "libcmt"))
-END = 0x4D3E90          # behind the last object of the game; zlib follows
+END = 0x4D3E70          # behind the last object of the game; zlib follows
 
 
 def fences(image: Pe) -> list[int]:
@@ -178,7 +180,7 @@ def derive(image: Pe) -> list[tuple[str, int, str, str]]:
     rows = [(units[unit], start, "-", basis) for unit, (start, basis) in result.items()] + extra
     zlib = {name.unit: name.rva for _, name in sorted(tables.names().items(), reverse=True)
             if name.unit in {unit for unit, lib, _ in tables.debug_units() if lib == "zlib"}
-            and END <= name.rva < LIBRARIES[0][0]}
+            and END <= name.rva < LIBRARIES[0][0]} | ZLIB
     rows += [(unit, start, "zlib", "name") for unit, start in zlib.items()]
     rows += [(unit, start, lib, "lib") for start, unit, lib in LIBRARIES]
     print(f"[link-order] {len(posts)} objects end with a fence post, {len(fenced)} did in the debug map")

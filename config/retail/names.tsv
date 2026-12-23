@@ -1,0 +1,35 @@
+# Names found by hand that no source line can claim: functions and data of
+# vendor code, and compiler-generated functions that homm4-symbols does not name.
+# What stands in src/game is claimed there, with VA(address, size) or DATA(address).
+# unit: the unit of a static, or `-` for a name that every unit may use.
+rva	kind	unit	name
+0x4d3e70	function	-	@deflateInit_@16
+0x4d5410	function	-	@inflateInit_@12
+0x4d5860	function	-	@uncompress@16
+0x4d58f0	function	-	@compress2@20
+0x598480	data	deflate	_configuration_table
+0x5984f8	data	crc32	_crc_table
+0x5988fc	data	trees	_extra_lbits
+0x598970	data	trees	_extra_dbits
+0x598a34	data	trees	_bl_order
+0x598a48	data	trees	_static_ltree
+0x598ec8	data	trees	_static_dtree
+0x598f40	data	-	__dist_code
+0x599140	data	-	__length_code
+0x599240	data	trees	_base_length
+0x5992b4	data	trees	_base_dist
+0x59932c	data	infblock	_border
+0x5993a8	data	inftrees	_cplens
+0x599424	data	inftrees	_cplext
+0x5994a0	data	inftrees	_cpdist
+0x599518	data	inftrees	_cpdext
+0x687b08	data	deflate	_?my_version@?1??deflateInit2_@@9@9
+0x687b7c	data	-	_z_errmsg
+0x687c18	data	trees	_static_l_desc
+0x687c30	data	trees	_static_d_desc
+0x687c48	data	trees	_static_bl_desc
+0x687d08	data	inftrees	_fixed_bl
+0x687d0c	data	inftrees	_fixed_bd
+0x687d10	data	inftrees	_fixed_tl
+0x688d10	data	inftrees	_fixed_td
+0x688f00	data	-	_inflate_mask

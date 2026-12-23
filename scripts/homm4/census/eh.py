@@ -32,6 +32,26 @@ class Stub:
     labels: tuple[int, ...]                 # its catch blocks
 
 
+def record(image: Pe, rva: int) -> tuple:
+    """(states, tries, labels) of the FuncInfo record at `rva`."""
+    _, count, unwind, tries, blocks = struct.unpack("<5I", image.read(rva, 20))
+    states = []
+    for i in range(count):
+        following, action = struct.unpack("<iI", image.read(unwind - image.base + 8 * i, 8))
+        states.append((following, action - image.base if action else 0))
+    found, labels = [], []
+    for i in range(tries):
+        low, high, last, catches, handlers = struct.unpack("<5I", image.read(blocks - image.base + 20 * i, 20))
+        catch = []
+        for j in range(catches):
+            flags, kind, displacement, block = struct.unpack(
+                "<IIiI", image.read(handlers - image.base + 16 * j, 16))
+            catch.append((flags, kind, displacement, block - image.base))
+            labels.append(block - image.base)
+        found.append((low, high, last, tuple(catch)))
+    return tuple(states), tuple(found), tuple(labels)
+
+
 class Band:
     def __init__(self, image: Pe):
         self.image = image
@@ -42,26 +62,7 @@ class Band:
             section = image.section_at(info) if info >= 0 else None
             if section and section.name in (".rdata", ".data") and image.dword(info) == MAGIC:
                 rva = image.text.rva + found.start()
-                self.stubs[rva] = Stub(rva, info, *self.record(info))
+                self.stubs[rva] = Stub(rva, info, *record(image, info))
         self.funclets = sorted({funclet for stub in self.stubs.values()
                                 for _, funclet in stub.states if funclet})
         self.start = min([*self.funclets, *self.stubs])
-
-    def record(self, rva: int) -> tuple:
-        image = self.image
-        _, count, unwind, tries, blocks = struct.unpack("<5I", image.read(rva, 20))
-        states = []
-        for i in range(count):
-            following, action = struct.unpack("<iI", image.read(unwind - image.base + 8 * i, 8))
-            states.append((following, action - image.base if action else 0))
-        found, labels = [], []
-        for i in range(tries):
-            low, high, last, catches, handlers = struct.unpack("<5I", image.read(blocks - image.base + 20 * i, 20))
-            catch = []
-            for j in range(catches):
-                flags, kind, displacement, block = struct.unpack(
-                    "<IIiI", image.read(handlers - image.base + 16 * j, 16))
-                catch.append((flags, kind, displacement, block - image.base))
-                labels.append(block - image.base)
-            found.append((low, high, last, tuple(catch)))
-        return tuple(states), tuple(found), tuple(labels)

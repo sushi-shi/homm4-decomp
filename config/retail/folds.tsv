@@ -1,0 +1,6 @@
+# LINK /OPT:ICF keeps one copy of functions with equal bytes. `rva` is the copy
+# that was kept, `name` a further function that a caller in our source names.
+# A row is added by hand, with the reason. An identical body alone is no reason:
+# without a row the call costs score.
+rva	name	reason
+0x4dbd90	_free	SmartHeap: free stands behind malloc, calloc and realloc, and operator delete has the same body

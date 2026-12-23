@@ -13,6 +13,8 @@ FUNCTIONS = RETAIL / "functions.tsv"
 RELOCS = RETAIL / "relocs.tsv"
 RUNTIME_MAP = RETAIL / "runtime-map.tsv"
 LINK_ORDER = RETAIL / "link-order.tsv"
+FOLDS = RETAIL / "folds.tsv"
+BY_HAND = RETAIL / "names.tsv"
 SYMBOLS = ROOT / "config/symbols"
 
 
@@ -66,6 +68,17 @@ def data_names() -> dict[int, str]:
 @cache
 def runtime() -> dict[int, str]:
     return {int(row["rva"], 16): row["name"] for row in tsv.read(RUNTIME_MAP)}
+
+
+@cache
+def folds() -> list[tuple[int, str]]:
+    return [(int(row["rva"], 16), row["name"]) for row in tsv.read(FOLDS)]
+
+
+@cache
+def by_hand() -> list[tuple[int, str, str, str]]:
+    """(rva, kind, unit of a static or `-`, name)"""
+    return [(int(row["rva"], 16), row["kind"], row["unit"], row["name"]) for row in tsv.read(BY_HAND)]
 
 
 @cache

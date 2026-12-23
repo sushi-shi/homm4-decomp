@@ -242,3 +242,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "cache_base"
 source = "src/game/cache_base.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "drag_object"
+source = "src/game/drag_object.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

@@ -18,8 +18,15 @@ public:
 	virtual bool read_from_map(std::streambuf& stream, int version);
 	virtual bool write(std::streambuf& stream) const;
 
-	t_abstract_script_action const& get_subaction(int index) const;
-	int                             get_subaction_count() const;
+	t_abstract_script_action const& get_subaction(int num) const
+	{
+		assert(num >= 0 && num < get_subaction_count());
+		return *m_subactions[num];
+	}
+	int get_subaction_count() const
+	{
+		return m_subactions.size();
+	}
 
 protected:
 	virtual void execute(t_script_context_hero const&                      context,

@@ -6,11 +6,14 @@
 `new` runs `git worktree add` and then the new checkout's own `homm4 init` and
 `homm4 configure` in the new checkout's own shell, so no variable of this one
 reaches it. The compilers are shared through the Nix store; build/ and the Wine
-prefix are the new checkout's own. `remove` refuses uncommitted or untracked files.
+prefix are the new checkout's own, except for Wine's copies of the Windows files:
+546 MB that are the same everywhere and become hard links to those of this
+checkout. `remove` refuses uncommitted or untracked files.
 """
 from __future__ import annotations
 
 import argparse
+import filecmp
 import os
 import subprocess
 import sys
@@ -36,12 +39,30 @@ def shell(tree: Path, *command: str) -> None:
         raise SystemExit(f"[worktree] failed in {tree}: {' '.join(command)}")
 
 
+def share(tree: Path) -> int:
+    """Replace the Windows files of the checkout's Wine prefix by links to equal ones of this checkout; the bytes saved.
+    A running program keeps the file that it has open."""
+    windows, saved = Path("build/wineprefix/drive_c/windows"), 0
+    for ours in (ROOT / windows).rglob("*"):
+        theirs = tree / windows / ours.relative_to(ROOT / windows)
+        if (ours.is_symlink() or theirs.is_symlink() or not ours.is_file() or not theirs.is_file()
+                or ours.stat().st_size < 16384 or ours.samefile(theirs) or not filecmp.cmp(ours, theirs, shallow=False)):
+            continue
+        saved += ours.stat().st_size
+        link = theirs.with_name(f".{theirs.name}.link")
+        link.unlink(missing_ok=True)
+        os.link(ours, link)
+        link.replace(theirs)
+    return saved
+
+
 def new(tree: Path, branch: str, start: str) -> None:
     git(ROOT, "worktree", "add", "-b", branch, str(tree), start)
     options = [part for row in SPEC["inputs"].values() if (ROOT / row["path"]).is_file()
                for part in (row["option"], str(ROOT / row["path"]))]
     shell(tree, "homm4", "init", *options)
     shell(tree, "homm4", "configure")
+    share(tree)
     print(f"[worktree] ready: cd {tree} && nix develop .#build")
 
 

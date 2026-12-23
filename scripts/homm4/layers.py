@@ -7,8 +7,8 @@ from __future__ import annotations
 import ast
 from pathlib import Path
 
-ORDER = ("layers", "core", "init", "census", "delink", "compile", "model", "compare", "match", "build", "sema", "parity",
-         "worktree", "cli")
+ORDER = ("layers", "core", "init", "census", "delink", "compile", "model", "compare", "match", "build", "sema", "vc6",
+         "parity", "worktree", "cli")
 
 
 PACKAGE = Path(__file__).parent

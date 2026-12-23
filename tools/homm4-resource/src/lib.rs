@@ -18,7 +18,7 @@ use core::fmt;
 use homm4_read::{Ends, List, Reader};
 
 pub use actor::{Action, AdvAction, AdvActor, CombatAction, CombatActor, MapPoint, Steps, DIRECTIONS};
-pub use battlefield::{Battlefield, Isometric, Passability, Row};
+pub use battlefield::{Battlefield, Passability};
 pub use castle::{Castle, CastleItem};
 pub use obstacle::{Behaviour, Dates, Model, Obstacle, ObstacleTable};
 pub use score::{HighScores, Score, SCORES};

@@ -10,15 +10,8 @@
 #define ZEXPORT __fastcall
 #include "zlib.h"
 
+#include "compression.h"
 #include "owned_array.h"
-
-enum
-{
-	k_uncompressed = 1,              // the bytes as they are, without header and trailer
-	k_fastest_compression = 2,
-	k_default_compression = 3,
-	k_best_compression = 4
-};
 
 class t_deflate_filter : public std::streambuf
 {

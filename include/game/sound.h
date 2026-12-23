@@ -2,7 +2,12 @@
 #ifndef SOUND_H
 #define SOUND_H
 
+#include "counted_object.h"
+#include "counted_ptr.h"
+
 #include <streambuf>
+
+class t_playing_sound;
 
 class t_sound_header
 {
@@ -35,6 +40,15 @@ protected:
 	int m_unknown_c;            // the last number of the header, which the game never uses
 	int m_samples_per_second;
 	int m_size;
+};
+
+// A sound that the game can play.
+class t_sound
+{
+public:
+	t_counted_ptr<t_playing_sound> play(int volume, bool unknown_2, bool unknown_3) const;
+
+	// More members follow.
 };
 
 #endif

@@ -138,11 +138,12 @@ def initializer_rows(unit: str, object_: coff.Coff) -> list[list[object]]:
 
 
 def data_rows(object_: coff.Coff, files: set[Path]) -> list[list[object]]:
-    """DATA(address) above a variable: the object's symbol with that identifier."""
+    """DATA(address) above a variable: the object's symbol with that identifier.
+    A static of a function is called _?s_instance@?1??get@...: the name, then the function's."""
     names = defaultdict(set)
     for symbol in object_.symbols:
         if symbol.storage in (coff.EXTERNAL, coff.STATIC) and symbol.type != coff.FUNCTION_TYPE:
-            match = re.match(r"\?(\w+)@|_(\w+)$", symbol.name)
+            match = re.match(r"_?\?(\w+)@|_(\w+)$", symbol.name)
             if match:
                 names[match[1] or match[2]].add(symbol.name)
     rows = []

@@ -4,6 +4,8 @@ Rules, each paid for in homm3-decomp:
 - output goes to a file: wineserver inherits a pipe and keeps it open for good;
 - the program has its own process group and a time limit;
 - wineserver leaves after 60 idle seconds (a bare -p never leaves);
+- a new wineserver starts the services of the prefix for its first program. That
+  one must not have a frozen clock, or the services wait forever;
 - every program runs in UTC: LINK's time() converts through the server's zone;
 - under load Wine sometimes loses a run without a word: success without the
   file, or failure without text. Only such a run is repeated;
@@ -11,6 +13,7 @@ Rules, each paid for in homm3-decomp:
 """
 from __future__ import annotations
 
+import fcntl
 import os
 import re
 import signal
@@ -19,7 +22,7 @@ import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
-from homm4.core.project import ROOT
+from homm4.core.project import ROOT, SPEC, toolchain
 
 PREFIX = ROOT / "build/wineprefix"
 SILENT = {
@@ -41,6 +44,25 @@ def windows(path: Path) -> str:
     return "Z:" + str(path).replace("/", "\\")
 
 
+def links() -> dict[str, Path]:
+    """Folder on drive C: -> what `homm4 init` links there. The compiler sees only
+    these names: the length of every path it is given moves its heap, and with it
+    the order of the functions it writes."""
+    table = {"Work/game": ROOT / "src/game", "Work/include": ROOT / "include", "Work/vendor": ROOT / "vendor"}
+    for compiler in SPEC["toolchain"]["compilers"]:
+        home = "Program Files/Microsoft Visual Studio" if compiler == SPEC["toolchain"]["default"] else compiler
+        table[f"{home}/VC98/Include"] = toolchain(compiler) / "include"
+    return table
+
+
+def drive(path: Path) -> str:
+    """The C: name of a file or folder below one of the links."""
+    for name, place in links().items():
+        if path.is_relative_to(place):
+            return "\\".join(["C:", *name.split("/"), *path.relative_to(place).parts])
+    raise SystemExit(f"[wine] {path} has no name on drive C:")
+
+
 def environment(clock: int | None = None, **extra: str) -> dict[str, str]:
     env = {**os.environ, **SILENT, "WINEPREFIX": str(PREFIX), "TZ": "UTC", **extra}
     if clock is not None:
@@ -50,16 +72,24 @@ def environment(clock: int | None = None, **extra: str) -> dict[str, str]:
     return env
 
 
-def server(option: str) -> None:
-    """`-p60` before a compile, `-k` to stop, `--wait` after setting up."""
-    subprocess.run(["wineserver", option], env=environment(), check=False,
-                   stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+def server(option: str) -> int:
+    """`-p60` before a compile, `-k` to stop, `--wait` after setting up. 2: one is running already."""
+    return subprocess.run(["wineserver", option], env=environment(), check=False, stdin=subprocess.DEVNULL,
+                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode
+
+
+def boot() -> None:
+    """Have a wineserver with its services; parallel compiles wait for the first of them."""
+    with (PREFIX / "boot.lock").open("w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        if server("-p60") != 2:
+            _once(["wine", "cmd", "/c", "exit"], ROOT, environment(), 120)
 
 
 def run(program: list[str], *, cwd: Path, outputs: list[Path] = (), clock: int | None = None,
         limit: float = 300, **extra: str) -> tuple[int, str]:
     """Run `wine PROGRAM`; its exit code and text. Success means every output exists."""
-    server("-p60")
+    boot()
     for _attempt in range(3):
         code, text = _once(["wine", *program], cwd, environment(clock, **extra), limit)
         written = all(path.is_file() and path.stat().st_size for path in outputs)

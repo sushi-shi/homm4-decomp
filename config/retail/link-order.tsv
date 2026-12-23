@@ -643,9 +643,11 @@ window_paint_surface	0x4cfe90	-	name
 windows_game	0x4d02f0	-	name
 unit_4d3e30	0x4d3e30	-	-
 unit_4d3e50	0x4d3e50	-	-
-deflate	0x4d3e90	zlib	name
+deflate	0x4d3e70	zlib	name
 crc32	0x4d5130	zlib	name
 inflate	0x4d5270	zlib	name
+uncompr	0x4d5860	zlib	name
+compress	0x4d58f0	zlib	name
 zutil	0x4d5990	zlib	name
 adler32	0x4d59c0	zlib	name
 trees	0x4d5af0	zlib	name

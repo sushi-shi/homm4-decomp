@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import os
 import tomllib
+from dataclasses import dataclass
+from functools import cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -17,6 +19,37 @@ def toolchain(compiler: str) -> Path:
     if not trees:
         raise SystemExit("HOMM4_TOOLCHAINS is not set: run inside `nix develop`")
     return Path(trees) / compiler
+
+
+@dataclass(frozen=True)
+class Source:
+    """A row of config/units.toml: a unit that has source."""
+    unit: str
+    path: Path
+    flags: tuple[str, ...]
+    compiler: str
+
+
+@cache
+def sources() -> dict[str, Source]:
+    table = tomllib.loads((ROOT / "config/units.toml").read_text())
+    found = {}
+    for row in table.get("unit", []):
+        if row["unit"] in found:
+            raise SystemExit(f"config/units.toml names {row['unit']} twice")
+        path = ROOT / row["source"]
+        if not path.is_file():
+            raise SystemExit(f"config/units.toml: {row['source']} does not exist")
+        found[row["unit"]] = Source(row["unit"], path, tuple(table["flags"][row["flags"]]),
+                                    row.get("compiler", SPEC["toolchain"]["default"]))
+    return found
+
+
+@cache
+def includes() -> list[Path]:
+    """The project's include directories, in the order the compiler searches them."""
+    table = tomllib.loads((ROOT / "config/units.toml").read_text())
+    return [ROOT / path for path in table["build"]["includes"]]
 
 
 def find_ci(directory: Path, name: str) -> Path:

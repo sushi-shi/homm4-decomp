@@ -6,6 +6,7 @@
 # da670fe38f1b9361  symbols/symbols.tsv
 # 3b538da0544a3ca3  symbols/objs.tsv
 # 2a381c93fba35f38  symbols/dyninit.tsv
+# e00e0e87eac9e423  symbols/heroes4_debug.map
 rva	tier	name
 0x57037c	A	??_7t_animation_cache@@6B@
 0x570384	A	??_7?$t_conversion_cache_data@Vt_animation_24@@Vt_animation@@@@6Bt_abstract_resource_cache_base@@@

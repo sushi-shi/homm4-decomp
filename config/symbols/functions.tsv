@@ -6,6 +6,7 @@
 # da670fe38f1b9361  symbols/symbols.tsv
 # 3b538da0544a3ca3  symbols/objs.tsv
 # 2a381c93fba35f38  symbols/dyninit.tsv
+# e00e0e87eac9e423  symbols/heroes4_debug.map
 rva	tier	kind	unit	name
 0x1000	A	ordinary	abbreviate_number	?abbreviate_number@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HH@Z
 0x1450	B	static	abbreviate_number	?insert_commas@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z

@@ -46,4 +46,7 @@ def main(argv: list[str] | None = None) -> int:
     if module is None:
         print(f"homm4: no command {argv[0]!r}; `homm4 --help` lists them", file=sys.stderr)
         return 2
-    return importlib.import_module(f"homm4.{module}").main(argv[1:])
+    try:
+        return importlib.import_module(f"homm4.{module}").main(argv[1:])
+    except FileNotFoundError as error:
+        raise SystemExit(f"homm4 {argv[0]}: {error.filename} is missing. `homm4 build` makes what lies in build/.")

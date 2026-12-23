@@ -96,4 +96,9 @@ Layouts and the meaning of the fields stand with the types in `tools/homm4-image
   The census computes it again from the alpha: all files agree.
 - The game sorts the layers of an image by name. The frames of an `animation` count in that order; `actor_sequence`,
   `adv_object` and `combat_object` find their frames by name. 57 members of `adv_object` are not sorted in the file.
+- 15 members of `layers` have a name twice, 14 of them with two different pictures, such as `cowl_of_resistance` in
+  `layers.icons.artifacts.armor`. All have more than 16 layers, where the `std::sort` of Visual C++ 6 does not keep the
+  order of the file. `homm4_image::sort` gives the order of the game.
+- `homm4-oracle fields` prints layers in that order. `tools/homm4-oracle/src/fields/image.rs` says what the lines mean;
+  labels that start with `file.` are values that the game does not keep.
 - Numbers and names of types in `adv_object` and `combat_object` do not always agree. The name wins.

@@ -1,6 +1,8 @@
 //! What a reader found, one field in a line: the text that is compared with the one of the game's own reader.
 //!
-//! `tools/parity/parity.cpp` describes it and writes the same.
+//! `tools/parity/parity.cpp` describes it and writes the same. [`image`] says how images are written.
+
+mod image;
 
 use std::fmt::Write;
 
@@ -16,16 +18,18 @@ use crate::archive::Failure;
 pub fn fields(kind: &str, bytes: &[u8]) -> Result<String, Failure> {
     let mut reader = Reader::new(bytes);
     let mut fields = Fields(String::new());
-    let result = match kind {
-        "strings" => StringTable::read(&mut reader).map(|strings| {
-            fields.table(&strings.table);
-            fields.number("order", strings.order.len());
-            strings.order.iter().for_each(|row| fields.number("row", row));
-        }),
-        "table" => Table::read(&mut reader).map(|table| fields.table(&table)),
-        _ => return Err(format!("no fields for the kind {kind}")),
+    let is_read = match kind {
+        "strings" => StringTable::read(&mut reader)
+            .map(|strings| {
+                fields.table(&strings.table);
+                fields.number("order", strings.order.len());
+                strings.order.iter().for_each(|row| fields.number("row", row));
+            })
+            .is_ok(),
+        "table" => Table::read(&mut reader).map(|table| fields.table(&table)).is_ok(),
+        _ => image::image(&mut fields, kind, &mut reader).ok_or_else(|| format!("no fields for the kind {kind}"))?,
     };
-    if result.is_err() {
+    if !is_read {
         return Ok("refused\n".to_owned());
     }
     fields.number("rest", bytes.len() - reader.at());
@@ -48,6 +52,12 @@ impl Fields {
             }
         }
         self.0.push_str("\"\n");
+    }
+
+    fn block(&mut self, label: &str, bytes: &[u8]) {
+        let mut crc = flate2::Crc::new();
+        crc.update(bytes);
+        self.number(label, format_args!("#{} {:08x}", bytes.len(), crc.sum()));
     }
 
     fn table(&mut self, table: &Table<'_>) {

@@ -1,5 +1,7 @@
 //! Prints what a reader found, as text.
 
+mod image;
+
 use std::fmt::Write;
 
 use homm4_read::Reader;
@@ -62,7 +64,7 @@ pub fn show(kind: &str, bytes: &[u8]) -> Option<Result<String, Failure>> {
             line(out, format_args!("order {:?}", strings.order.iter().collect::<Vec<_>>()));
         }),
         "table" => Table::read(reader).map(|table| table.rows.iter().for_each(|cells| row(out, cells))),
-        _ => return None,
+        _ => return image::image(out, kind, reader).map(|result| result.map(|()| text)),
     };
     Some(result.map(|()| text).map_err(|error| error.to_string()))
 }

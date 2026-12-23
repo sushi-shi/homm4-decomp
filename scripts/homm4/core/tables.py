@@ -1,0 +1,92 @@
+"""homm4.core.tables - the tracked tables, parsed here and nowhere else."""
+from __future__ import annotations
+
+from bisect import bisect_right
+from dataclasses import dataclass
+from functools import cache
+
+from homm4.core import tsv
+from homm4.core.project import ROOT
+
+RETAIL = ROOT / "config/retail"
+FUNCTIONS = RETAIL / "functions.tsv"
+RELOCS = RETAIL / "relocs.tsv"
+RUNTIME_MAP = RETAIL / "runtime-map.tsv"
+LINK_ORDER = RETAIL / "link-order.tsv"
+SYMBOLS = ROOT / "config/symbols"
+
+
+@dataclass(frozen=True, slots=True)
+class Function:
+    rva: int
+    size: int
+    code: int           # the instructions; its switch tables fill the rest
+
+
+@dataclass(frozen=True, slots=True)
+class Name:
+    rva: int
+    tier: str
+    kind: str
+    unit: str           # the object that holds it in the debug map
+    name: str
+
+
+@dataclass(frozen=True, slots=True)
+class Unit:
+    unit: str
+    start: int
+    lib: str
+    basis: str
+
+
+@cache
+def functions() -> list[Function]:
+    return [Function(int(row["rva"], 16), int(row["size"], 16), int(row["code"], 16)) for row in tsv.read(FUNCTIONS)]
+
+
+@cache
+def relocs() -> list[int]:
+    """The RVA of each absolute 4-byte field of .text, in order."""
+    return [int(row["site_rva"], 16) for row in tsv.read(RELOCS)]
+
+
+@cache
+def names() -> dict[int, Name]:
+    """The imported names of functions."""
+    return {int(row["rva"], 16): Name(int(row["rva"], 16), row["tier"], row["kind"], row["unit"], row["name"])
+            for row in tsv.read(SYMBOLS / "functions.tsv")}
+
+
+@cache
+def data_names() -> dict[int, str]:
+    return {int(row["rva"], 16): row["name"] for row in tsv.read(SYMBOLS / "data.tsv")}
+
+
+@cache
+def runtime() -> dict[int, str]:
+    return {int(row["rva"], 16): row["name"] for row in tsv.read(RUNTIME_MAP)}
+
+
+@cache
+def debug_units() -> list[tuple[str, str, bool]]:
+    """(unit, library, ends with the template statics) of the debug map, in link order."""
+    return [(row["unit"], row["lib"], row["template_statics"] == "yes") for row in tsv.read(SYMBOLS / "units.tsv")]
+
+
+@cache
+def link_order() -> list[Unit]:
+    units = [Unit(row["unit"], int(row["start"], 16), row["lib"], row["basis"]) for row in tsv.read(LINK_ORDER)]
+    for before, after in zip(units, units[1:]):
+        if after.start <= before.start:
+            raise SystemExit(f"{LINK_ORDER}: {after.unit} does not start behind {before.unit}")
+    return units
+
+
+def unit_of(rva: int) -> str:
+    """The unit whose interval holds an address of .text."""
+    units = link_order()
+    at = bisect_right(units, rva, key=lambda unit: unit.start) - 1
+    if at < 0:
+        raise ValueError(f"{rva:#x} lies in front of the first unit")
+    return units[at].unit

@@ -270,3 +270,33 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "override_input_handler"
 source = "src/game/override_input_handler.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "string_vector"
+source = "src/game/string_vector.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "table"
+source = "src/game/table.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "string_table"
+source = "src/game/string_table.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "strip_resource_name"
+source = "src/game/strip_resource_name.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "standard_c_file"
+source = "src/game/standard_c_file.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "os_file"
+source = "src/game/os_file.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

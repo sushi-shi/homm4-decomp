@@ -183,7 +183,8 @@ def main(argv: list[str] | None = None) -> int:
               ((f"{rva:#x}", *rest) for rva, *rest in sorted(rows)))
 
     changed = [(rva, name, where) for rva, (_, name, where) in claimed.items()
-               if rva in imported and name != imported[rva] and tables.names()[rva].tier in "AB"]
+               if rva in imported and tables.names()[rva].tier in "AB"
+               and plain(name) != plain(imported[rva]) and (rva, imported[rva]) not in tables.folds()]
     for rva, name, where in sorted(changed):
         print(f"[model] FINDING {rva + image.base:#x} {where}: the source says {name}, "
               f"homm4-symbols (tier {tables.names()[rva].tier}) {imported[rva]}")

@@ -37,14 +37,14 @@ public:
 template <class t_iterator, class t_key, class t_compare>
 t_iterator binary_find(t_iterator first, int count, t_key key, t_compare is_less)
 {
-	int low = 0;
 	int high = count;
+	int low = 0;
 
 	while (true)
 	{
 		int middle = (low + high) >> 1;
 
-		if (low >= high)
+		if (high <= low)
 			return first + middle;
 		if (is_less(first[middle], key))
 			low = middle + 1;

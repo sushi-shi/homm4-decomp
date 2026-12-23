@@ -58,6 +58,9 @@ protected:
 };
 
 template <class t_type>
+class t_abstract_cache;
+
+template <class t_type>
 class t_cached_ptr : public t_cached_ptr_base
 {
 public:
@@ -101,6 +104,15 @@ public:
 	}
 
 private:
+	friend class t_abstract_cache<t_type>;
+
+	t_cached_ptr(t_type* data, t_abstract_cache_base* cache)
+	{
+		m_data = data;
+		m_cache = cache;
+		add_reference(cache);
+	}
+
 	void assign(t_type* data, t_cached_ptr_base const& other)
 	{
 		t_abstract_cache_base* new_cache = other.get_cache();

@@ -345,3 +345,13 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "button_group"
 source = "src/game/button_group.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "progress_handler"
+source = "src/game/progress_handler.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "progress_bar"
+source = "src/game/progress_bar.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

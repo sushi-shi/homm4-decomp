@@ -132,6 +132,7 @@ rva	name	reason
 0x207690	??1?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_numeric_expression_type@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in combat_object_model_cache
 0x207690	??1t_adv_actor_action_properties@?%c:\work\game\adv_actor_action.cpp@@QAE@XZ	equal bodies and references; the copy that was kept stands in combat_object_model_cache
 0x207690	??1t_combat_castle_item@@QAE@XZ	equal bodies and references; the copy that was kept stands in combat_object_model_cache
+0x207690	??1t_external_string@@QAE@XZ	equal bodies and references; the copy that was kept stands in combat_object_model_cache
 0x220140	??0?$list@V?$t_counted_ptr@Vt_window@@@@V?$allocator@V?$t_counted_ptr@Vt_window@@@@@std@@@std@@QAE@ABV?$allocator@V?$t_counted_ptr@Vt_window@@@@@1@@Z	equal bodies and references; the copy that was kept stands in combat_spell_single_target
 0x247be0	?erase@?$list@Ut_empty_block@t_resource_file_dir@@V?$allocator@Ut_empty_block@t_resource_file_dir@@@std@@@std@@QAE?AViterator@12@V312@@Z	equal bodies and references; the copy that was kept stands in creature_array_window
 0x247be0	?erase@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@QAE?AViterator@12@V312@@Z	equal bodies and references; the copy that was kept stands in creature_array_window

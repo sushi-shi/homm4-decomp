@@ -24,6 +24,7 @@
 // The fields of the readers' results are printed without help from the classes.
 #define private public
 #define protected public
+#include "combat_castle.h"
 #include "sound.h"
 #include "streambuf_operators.h"
 #include "string_table.h"
@@ -133,6 +134,22 @@ namespace
 		return true;
 	}
 
+	bool read_castle(std::streambuf& stream)
+	{
+		t_combat_castle castle;
+
+		if (!castle.read(stream))
+			return false;
+		number("items", castle.m_items.size());
+		for (int i = 0; i < castle.m_items.size(); i++)
+		{
+			text("model_name", castle.m_items[i].model_name);
+			number("column", castle.m_items[i].position.column);
+			number("row", castle.m_items[i].position.row);
+		}
+		return true;
+	}
+
 	struct t_reader
 	{
 		char const* kind;
@@ -140,6 +157,7 @@ namespace
 	};
 
 	t_reader const k_readers[] = {
+		{ "castle", read_castle },
 		{ "sound", read_sound },
 		{ "strings", read_strings },
 		{ "table", read_table },

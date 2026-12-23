@@ -310,3 +310,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "high_scores"
 source = "src/game/high_scores.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "combat_castle"
+source = "src/game/combat_castle.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

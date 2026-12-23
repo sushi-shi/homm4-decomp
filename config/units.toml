@@ -335,3 +335,13 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "button"
 source = "src/game/button.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "toggle_button"
+source = "src/game/toggle_button.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "button_group"
+source = "src/game/button_group.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

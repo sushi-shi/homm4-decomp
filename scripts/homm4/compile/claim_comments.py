@@ -55,7 +55,8 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"{path.relative_to(ROOT)}:{line}: comment between a claim and its definition")
             if fix and moved:
                 path.write_bytes("\n".join(lines).encode("latin-1"))
-    print(f"[claim-comments] {count} misplaced" + (", moved up" if fix and count else ""))
+    if count or fix:
+        print(f"[claim-comments] {count} misplaced" + (", moved up" if fix and count else ""))
     return 1 if count and not fix else 0
 
 

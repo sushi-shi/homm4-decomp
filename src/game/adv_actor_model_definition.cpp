@@ -2,7 +2,7 @@
 
 #include "adv_actor_model_definition.h"
 
-#include "enum_incr.h"
+#include "enum_operators.h"
 #include "streambuf_operators.h"
 #include "streambuf_screen_point.h"
 #include "va.h"

@@ -22,7 +22,7 @@ import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
-from homm4.core.project import ROOT, SPEC, toolchain
+from homm4.core.project import ROOT, SPEC, find_ci, includes, toolchain
 
 PREFIX = ROOT / "build/wineprefix"
 SILENT = {
@@ -98,6 +98,16 @@ def run(program: list[str], *, cwd: Path, outputs: list[Path] = (), clock: int |
             return code, "\n".join(said)
     raise WineError(f"{program[0]} was lost three times (exit {code}, "
                     f"{'output' if written else 'no output'}); Wine said:\n{text[-2000:]}")
+
+
+def tool(name: str, arguments: list[str], output: Path) -> None:
+    """Run a program of the default Visual C++ that writes `output`, in the folder of `output`."""
+    tree = toolchain(SPEC["toolchain"]["default"])
+    output.unlink(missing_ok=True)
+    code, text = run([str(find_ci(tree / "bin", name)), "/nologo", *arguments], cwd=output.parent, outputs=[output],
+                     INCLUDE=";".join(map(windows, [*includes(), tree / "include"])), LIB=windows(tree / "lib"))
+    if code:
+        raise SystemExit(f"[{name}] {output.name}:\n{text}")
 
 
 def _once(command: list[str], cwd: Path, env: dict[str, str], limit: float) -> tuple[int, str]:

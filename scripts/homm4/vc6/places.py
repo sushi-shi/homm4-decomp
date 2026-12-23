@@ -37,6 +37,7 @@ class Place:
     rva: int
     how: str            # `reference`, or the rule of homm4.vc6.match
     bytes: str          # hex of whole instructions, at least as long as a jump; `-` for data
+    relative: bool      # one of these instructions is a call or jump, which cannot run elsewhere
     value: int | None
 
 
@@ -85,6 +86,15 @@ def pattern(text_: match.Code, item: int) -> str:
     return text
 
 
+def relative(text: match.Code, item: int) -> bool:
+    end = text.at[item] + JUMP
+    while text.at[item] < end:
+        if text.jumps[item] is not None:
+            return True
+        item += 1
+    return False
+
+
 def constant(text: match.Code, item: int) -> int:
     """The last number among the operands."""
     return int(re.findall(r"\b0x[0-9a-f]+|\b\d+\b", text.text[item])[-1], 0)
@@ -99,13 +109,13 @@ def find(pair: match.Match, row: dict[str, str]) -> Place:
         if there is None:
             raise SystemExit(f"[vc6] {where} {rva:#x}: " + (f"goes to several places, {dict(pair.split[rva])}"
                              if rva in pair.split else "no paired instruction refers to it"))
-        return Place(row["name"], row["dll"], kind, there, "operands", "-",
+        return Place(row["name"], row["dll"], kind, there, "operands", "-", False,
                      pair.b.pe.dword(there) if kind == "dword" else None)
     found = pair.code(rva)
     if found is None:
         raise SystemExit(f"[vc6] {where} {rva:#x}: no such instruction in {pair.b.pe.path}")
     ours, theirs = pair.a.index[rva], pair.b.index[found[0]]
-    place = Place(row["name"], row["dll"], kind, *found, pattern(pair.b, theirs),
+    place = Place(row["name"], row["dll"], kind, *found, pattern(pair.b, theirs), relative(pair.b, theirs),
                   constant(pair.b, theirs) if kind == "constant" else None)
     if kind == "hook":
         if place.bytes != pattern(pair.a, ours):
@@ -174,7 +184,7 @@ def make() -> None:
             if name == "C2.DLL":
                 print(f"[vc6]   {check_errors(pair)}")
         tsv.write(OUT / compiler / "places.tsv", [field.name for field in fields(Place)],
-                  [(p.name, p.dll, p.kind, f"{p.rva:#x}", p.how, p.bytes, "-" if p.value is None else p.value)
+                  [(p.name, p.dll, p.kind, f"{p.rva:#x}", p.how, p.bytes, int(p.relative), "-" if p.value is None else p.value)
                    for p in found], banner="Made by `homm4 vc6 places`.")
         (OUT / compiler / "places.key").write_text(key)
 
@@ -188,7 +198,7 @@ def places(compiler: str) -> dict[tuple[str, str], Place]:
     if not record.is_file() or record.read_text() != _key():
         make()
     return {(row["dll"], row["name"]): Place(row["name"], row["dll"], row["kind"], int(row["rva"], 16), row["how"],
-                                             row["bytes"], None if row["value"] == "-" else int(row["value"]))
+                                             row["bytes"], row["relative"] == "1", None if row["value"] == "-" else int(row["value"]))
             for row in tsv.read(OUT / compiler / "places.tsv")}
 
 

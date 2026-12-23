@@ -11,6 +11,18 @@ from the running second pass.
         |  the DLLs of the toolchains
         v
  homm4 vc6 places  ----->   build/vc6/<compiler>/places.tsv      the address of each name in each build
+        |
+        |  tools/vc6/shim.c
+        v
+ build/vc6/<compiler>/bin/  a copy of the compiler whose second pass tells what it does
+        |
+        |  the source of a unit
+        v
+ build/vc6/units/<unit>/    ilin ilgl ilsy ilex: what the first pass hands over;   trace.txt: what the second decides
+        |
+        v
+ homm4 vc6 cb, il           text
+ homm4 vc6 check            the proof of all this, over every unit with source
 ```
 
 - **No tool holds an address.** It asks for a name, and a name without an address stops it. Documents cite names too;
@@ -31,3 +43,48 @@ from the running second pass.
   names: each must stay in its file, and the lines of a file must keep their order.
 
 To name another place, add a row to `names.tsv` with its address in the reference build.
+
+## The two passes
+
+`CL.EXE` loads `C1XX.DLL` (or `C1.DLL` for C) and then `C2.DLL` into its own process. The first writes four files into the
+temporary folder, the second reads and deletes them:
+
+| File | Holds |
+|---|---|
+| `ex` | every function as a list of tuples: an opcode and its operands |
+| `gl` | the symbols; the record of a function holds the place of its tuples, its cost and its flags |
+| `sy` | locals and parameters |
+| `in` | initial values of data |
+
+`homm4 vc6 il UNIT FUNCTION` shows the tuples of a function under its source lines.
+
+- **The operands of each opcode stand in a table of the first pass**, a string of codes for each opcode. The reader uses
+  the table of the DLL that wrote the file. The tables of SP3 and SP5 are equal.
+- **The type operand differs.** SP3: kind in bits 0-3, size in bits 4-11, flags above. SP5: kind in bits 0-3, size in bits
+  4-8, log2 of the alignment + 1 in bits 9-11, flags above. A structure of 32 bytes or more has the size 0 and its real
+  size behind the code. A type with `__declspec(align)` takes a third byte; `C2.DLL` of SP5 refuses such types
+  (C1600, unsupported data type), so none of the game's code has one.
+- **Do not use `/d1il` to keep the files of a C++ unit.** It works, but it moves the heap of the first pass, and with it the order
+  of some data. The shim copies the files of an unchanged compile. `/d2il` and the like are not needed either: the shim
+  puts saved files in place of new ones.
+
+## Cost
+
+The cost of a function is the number of its tuples, without those that only tell lines, files and warnings
+(`4F`). The first pass counts them and writes the number into the record; the second reads it as a signed word.
+Nothing else enters: not the size of the machine code, not loops, not the number of locals. `homm4 vc6 cb UNIT FUNCTION
+--lines` shows what each source line adds.
+
+An ordinary function is kept for inlining only when its cost is below `inlineSaveLimit` (175). A function that is declared
+`inline`, defined in its class, `static`, or made from a template is kept at any size.
+
+## The shim
+
+`tools/vc6/shim.c` takes the place of `C2.DLL` in the copied toolchain and hands everything to the real one. For a trace it
+changes the loaded DLL in memory: at a hook it writes a jump to a piece of code that saves the registers, calls a
+handler, and runs the replaced instructions. It holds names only. The addresses and the bytes that must stand
+there come from `places.tsv`, and other bytes stop the compile.
+
+`homm4 vc6 check` proves for each unit that the traced compiler makes the same object as the untouched one, that a
+second pass fed with the saved files makes it too, and that every counted cost is the recorded one. As a control it leaves out
+an option (`-Gy`) once, and then the objects must differ.

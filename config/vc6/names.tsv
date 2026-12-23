@@ -16,8 +16,9 @@ inlineBudgetFloor	C2.DLL	constant	0x19969	the smallest budget of a function
 inlineBudgetCap	C2.DLL	constant	0x199da	the largest budget of a function
 expandInlineCalls	C2.DLL	function	0x199fa	decide and expand the sites of one body; calls itself for each expanded body
 collectInlineCandidates	C2.DLL	function	0x1a27c	list the sites of one body in the order of its tuples
-inlineCallTuple	C2.DLL	hook	0x1a3ac	a call tuple of the body: EBP the tuple, ESI its first operand, currentLine is set
+inlineCallTuple	C2.DLL	hook	0x1a3ac	a call tuple of a body before its sites are listed: EBP the tuple, ESI its first operand, [ESP+38] whether the body is a copy
 inlineCandidateTest	C2.DLL	hook	0x1a412	a direct call before the tests of the callee; EDI the callee
+inlineCandidateListed	C2.DLL	hook	0x1a521	the call becomes a site of the body: EBP the tuple, EDI the callee
 checkInlineCandidate	C2.DLL	function	0x16f04	whether the flags of a callee allow inlining; ECX the callee
 inlineSiteTest	C2.DLL	hook	0x19f70	a site before all tests: EBX the site, EDI the callee, ECX whether the arguments fit, [ESP+48] budget, [ESP+34] depth, [ESP+30] sites left, [ESP+1C] owner
 inlineBudgetTest	C2.DLL	hook	0x19f8c	the comparison of cost and budget; registers as in inlineSiteTest
@@ -25,6 +26,7 @@ inlineFreeCost	C2.DLL	constant	0x19a8a	a callee of at most this cost needs no bu
 inlineSizeCap	C2.DLL	constant	0x19f9f	no expansion once inlineRunningSize is larger
 inlineRefused	C2.DLL	site	0x19a94	the site stays a call
 inlineAccepted	C2.DLL	hook	0x19ff2	the site is expanded; EDI the callee
+inlineExpanded	C2.DLL	hook	0x1a10f	the copy stays and its own sites are done; EDI the callee, [ESP+34] depth
 inlineContextRefusal	C2.DLL	hook	0x93d62	the statement around the call forbids the expansion; EDI the callee
 fetchInlineBody	C2.DLL	function	0x1b973	read the tuples of a callee
 checkInlineSizeVeto	C2.DLL	function	0x94964	with /O1: undo an expansion that made the code longer

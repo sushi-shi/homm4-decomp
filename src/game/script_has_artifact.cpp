@@ -5,6 +5,7 @@
 #include "army_array.h"
 #include "creature_array.h"
 #include "default_artifacts.h"
+#include "enum_operators.h"
 #include "hero.h"
 #include "player.h"
 #include "script_context.h"
@@ -92,16 +93,14 @@ bool t_script_has_artifact::do_evaluate(t_creature_stack const* stack) const
 	if (stack == 0)
 		return false;
 
-	int i;
-
-	for (i = 0; i < stack->get_backpack_count(); i++)
+	for (int i = 0; i < stack->get_backpack_count(); i++)
 	{
 		if (stack->get_backpack_slot(i).get_icon() == m_artifact.get_icon())
 			return true;
 	}
-	for (i = 0; i < k_artifact_slot_count; i++)
+	for (t_artifact_slot slot = k_artifact_slot_bow; slot < k_artifact_slot_count; enum_incr(slot))
 	{
-		if (stack->get_artifact(static_cast<t_artifact_slot>(i)).get_icon() == m_artifact.get_icon())
+		if (stack->get_artifact(slot).get_icon() == m_artifact.get_icon())
 			return true;
 	}
 	return false;

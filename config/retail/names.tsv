@@ -4,6 +4,7 @@
 # unit: the unit of a static, or `-` for a name that every unit may use.
 rva	kind	unit	name
 0x24d0	function	-	?id@?$ctype@G@std@@$E
+0x33c80	function	-	?drop_graveyard_artifacts@t_adv_artifact_pile@@SAXAAVt_creature_array@@PAVt_player@@@Z
 0xc7290	function	-	?test@?$bitset@$05@std@@QBE_NI@Z
 0x182f60	function	-	??4?$list@V?$t_counted_ptr@Vt_stationary_combat_object@@@@V?$allocator@V?$t_counted_ptr@Vt_stationary_combat_object@@@@@std@@@std@@QAEAAV01@ABV01@@Z
 0x183580	function	-	??_9@$BCE@AE
@@ -52,8 +53,13 @@ rva	kind	unit	name
 0x41fde0	function	-	?k_factory@?$t_script_numeric_expression_base@$09Vt_script_expression_negate@@@@$E
 0x421450	function	-	?k_factory@?$t_script_boolean_expression_base@$01Vt_script_army_has_hero@@@@$E
 0x421470	function	-	?k_factory@?$t_script_boolean_expression_base@$00Vt_script_army_has_alignment@@@@$E
+0x421f70	function	script_artifact_action	??_Gt_artifact_execution_context@?%C:\Work\game\script_artifact_action.cpp2923925415@@UAEPAXI@Z
+0x421f90	function	script_artifact_action	??1t_artifact_execution_context@?%C:\Work\game\script_artifact_action.cpp2923925415@@UAE@XZ
 0x422a60	function	-	?k_factory@?$t_script_action_base@$0DB@Vt_script_take_artifact@@@@$E
 0x422a80	function	-	?k_factory@?$t_script_action_base@$0BE@Vt_script_give_artifact@@@@$E
+0x422b10	function	script_artifact_action	?execute@t_script_stack_action@@MBEXABUt_script_context_hero@@AAV?$t_counted_ptr@Vt_script_action_execution_context@@@@@Z
+0x422b60	function	script_artifact_action	?execute@t_script_stack_action@@MBEXABUt_script_context_town@@AAV?$t_counted_ptr@Vt_script_action_execution_context@@@@@Z
+0x422b90	function	script_artifact_action	?execute@t_script_stack_action@@MBEXABUt_script_context_army@@AAV?$t_counted_ptr@Vt_script_action_execution_context@@@@@Z
 0x423340	function	script_branch_action	??_Gt_branch_execution_context@?%C:\Work\game\script_branch_action.cpp200219281@@UAEPAXI@Z
 0x423360	function	script_branch_action	??1t_branch_execution_context@?%C:\Work\game\script_branch_action.cpp200219281@@UAE@XZ
 0x423ad0	function	-	?k_factory@?$t_script_action_base@$0A@Vt_script_build_building@@@@$E
@@ -136,6 +142,7 @@ rva	kind	unit	name
 0x57036c	data	-	?_C@?1??_Nullstr@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAPBDXZ@4DB
 0x59130c	data	-	??_7t_adjust_spell_points_execution_context@?%C:\Work\game\script_adjust_cur_spell_points.cpp14077997@@6B@
 0x591684	data	-	??_7t_adjust_attribute_execution_context@?%C:\Work\game\script_adjust_luck_or_morale.cpp207934936@@6B@
+0x591bf4	data	-	??_7t_artifact_execution_context@?%C:\Work\game\script_artifact_action.cpp2923925415@@6B@
 0x591bfc	data	-	??_7t_script_action_execution_context@@6B@
 0x591cdc	data	-	??_7t_branch_execution_context@?%C:\Work\game\script_branch_action.cpp200219281@@6B@
 0x592374	data	-	??_7t_give_spell_execution_context@?%C:\Work\game\script_give_spell.cpp201331302@@6B@
@@ -166,6 +173,7 @@ rva	kind	unit	name
 0x67a520	data	-	??_R0?AVt_script_action_execution_context@@@8
 0x67a550	data	-	??_R0?AVt_adjust_spell_points_execution_context@?%C:\Work\game\script_adjust_cur_spell_points.cpp14077997@@@8
 0x67b000	data	-	??_R0?AVt_adjust_attribute_execution_context@?%C:\Work\game\script_adjust_luck_or_morale.cpp207934936@@@8
+0x67c000	data	-	??_R0?AVt_artifact_execution_context@?%C:\Work\game\script_artifact_action.cpp2923925415@@@8
 0x67c240	data	-	??_R0?AVt_branch_execution_context@?%C:\Work\game\script_branch_action.cpp200219281@@@8
 0x67d3d8	data	-	??_R0?AVt_give_spell_execution_context@?%C:\Work\game\script_give_spell.cpp201331302@@@8
 0x67d8b0	data	-	??_R0?AVt_increase_movement_execution_context@?%C:\Work\game\script_increase_cur_movement.cpp146017142@@@8

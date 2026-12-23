@@ -21,9 +21,30 @@ enum t_artifact_level
 };
 
 // Where a hero wears an artifact.
+// The slots of a hero, then the kinds of slots that only the tables of artifacts name.
 enum t_artifact_slot
 {
-	k_artifact_slot_count = 14
+	k_artifact_slot_bow,
+	k_artifact_slot_feet,
+	k_artifact_slot_head,
+	k_artifact_slot_left_ring,
+	k_artifact_slot_misc_1,
+	k_artifact_slot_misc_2,
+	k_artifact_slot_misc_3,
+	k_artifact_slot_misc_4,
+	k_artifact_slot_neck,
+	k_artifact_slot_right_ring,
+	k_artifact_slot_left_hand,
+	k_artifact_slot_shoulders,
+	k_artifact_slot_torso,
+	k_artifact_slot_right_hand,
+	k_artifact_slot_count,
+	k_artifact_slot_invalid = k_artifact_slot_count,
+	k_artifact_slot_both_hands,
+	k_artifact_slot_backpack,
+	k_artifact_slot_potion,
+	k_artifact_slot_miscellaneous,
+	k_artifact_slot_ring
 };
 
 enum t_artifact_type
@@ -64,6 +85,10 @@ private:
 	std::string            m_name;
 	std::string            m_name_with_article;
 	std::string            m_pickup_text;
+};
+
+class t_artifact_list : public std::vector<t_artifact>
+{
 };
 
 #endif

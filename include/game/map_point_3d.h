@@ -10,8 +10,8 @@ struct t_map_point_3d : public t_map_point_2d
 		: height(0)
 	{
 	}
-	t_map_point_3d(int new_column, int new_row, int new_height)
-		: t_map_point_2d(new_column, new_row), height(new_height)
+	t_map_point_3d(int new_row, int new_column, int new_height)
+		: t_map_point_2d(new_row, new_column), height(new_height)
 	{
 	}
 	t_map_point_3d(t_map_point_2d const& point, int new_height)

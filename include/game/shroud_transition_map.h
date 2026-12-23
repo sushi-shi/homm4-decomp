@@ -8,6 +8,7 @@
 
 #include "copy_on_write_ptr.h"
 #include "isometric_map.h"
+#include "tile_size.h"
 
 class t_shroud_transition
 {

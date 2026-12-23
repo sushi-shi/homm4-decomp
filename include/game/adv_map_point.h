@@ -13,8 +13,8 @@ struct t_level_map_point_2d : public t_map_point_2d
 		: level(0)
 	{
 	}
-	t_level_map_point_2d(int new_column, int new_row, int new_level)
-		: t_map_point_2d(new_column, new_row), level(new_level)
+	t_level_map_point_2d(int new_row, int new_column, int new_level)
+		: t_map_point_2d(new_row, new_column), level(new_level)
 	{
 	}
 	t_level_map_point_2d(t_map_point_2d const& point, int new_level)

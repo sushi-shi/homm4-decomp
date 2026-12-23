@@ -112,3 +112,8 @@ compiler = "msvc6-sp3"
 unit = "abbreviate_number"
 source = "src/game/abbreviate_number.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "town_type"
+source = "src/game/town_type.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

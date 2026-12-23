@@ -35,7 +35,7 @@ static std::string insert_commas(int number)
 		result = "," + format_string("%03i", number % 1000) + result;
 		number /= 1000;
 	}
-	if (number > 0 || result.size() == 0)
+	if (number > 0 || result.empty())
 		result = format_string("%i", number) + result;
 	return result;
 }
@@ -76,7 +76,7 @@ homm4 sema diff insert_commas --source       # the same with our source lines
 homm4 sema diff insert_commas --why-bytes    # the first byte that differs, and its kind
 ```
 
-With the condition written as `result.size() == 0 || number > 0`, the summary shows two different branches and
+With the condition written as `result.empty() || number > 0`, the summary shows two different branches and
 names the source line. The original tests `number` first.
 
 ## 4. Commit
@@ -110,15 +110,25 @@ Commit the source. The coordinator banks the scores with `homm4 status update`.
 | `/G6`, `/Oa`, `/Ow` | no: other code. `/G5` gives the same code as the default |
 | `/Gr`, `/Gz` | no: the decorated names say `__cdecl` |
 | `/GF` | no: string literals stand in `.data`; `/GF` puts them in `.rdata` |
-| `NDEBUG` | open. No text of an `assert` is in the executable, so either `NDEBUG` was defined or the game used none |
-| `/YX`, `/Yu` | open. No difference in this unit, with or without |
+| `/DNDEBUG` | needed. The game's source has asserts: the debug map lists the text of about 120, such as `m_cache != 0` in `C:\work\game\cached_ptr.h`. The executable holds none of these texts |
+| `/YX`, `/Yu` | no. The initializer of a constant that a header defines (`static const t_point k_origin(3, 4);`) stands in front of all functions of its unit in 325 of 331 units, for example at `0x0042d410` in `adv_altar`. With `/YX`, whether the header file is new or read again, this compiler writes it behind the last function, together with the deleting destructors of the header's classes |
 
 zlib 1.1.3 was compiled by build 8447 (SP3) as C with `/O2 /MT /Gr`. All of its functions that the game contains
 match, which also checks the tools: they compare known source with the original.
 
-An open lead: the debug map calls the initializers of `abbreviate_number` `_$E20` and `_$E21`. Our file gives
-`_$E18` and `_$E19`, whatever the flags. The compiler counts these numbers through the whole unit, headers
-included, so the original included something more. The map has such numbers for most units.
+## What the numbers of `_$E` say
+
+The debug map gives most initializers as `_$E` and a number. The compiler draws these numbers from one counter for
+the whole unit, headers included. Measured with one-line sources:
+
+- A static data member declared in a class takes one number. A class template with static members takes them again for
+  each instance: `std::map<int, int>` takes two, `_Nil` and `_Nilrefs`.
+- A variable with a dynamic initializer takes three or more.
+- `<string>` alone takes 18, so a unit that includes nothing else of this kind has `_$E18` and `_$E19`. 49 units do.
+
+So `_$E20` and `_$E21` in `abbreviate_number` mean that one of its headers declares two more static members, or uses
+one `map` or `set`. The number checks our headers against the original ones, unit by unit. It says nothing about the
+code: all functions of `abbreviate_number` match without them.
 
 ## What is not compared
 

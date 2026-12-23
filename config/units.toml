@@ -7,7 +7,7 @@ includes = ["include/game", "include", "vendor/zlib-1.1.3"]
 [flags]
 
 # The game's objects: build 8966, default calling convention. What proves each
-# flag, and what is still open (/Op, NDEBUG, /YX), stands in docs/matching/README.md.
+# flag stands in docs/matching/README.md.
 game_o2_ob2_mt_gx_gr = [
   "/nologo",
   "/c",
@@ -16,6 +16,7 @@ game_o2_ob2_mt_gx_gr = [
   "/GX",
   "/GR",
   "/MT",
+  "/DNDEBUG",
 ]
 
 # zlib: build 8447 and __fastcall. `@inflate@8` takes ECX and EDX, and

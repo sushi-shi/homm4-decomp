@@ -19,7 +19,7 @@ static std::string insert_commas(int number)
 		result = "," + format_string("%03i", number % 1000) + result;
 		number /= 1000;
 	}
-	if (number > 0 || result.size() == 0)
+	if (number > 0 || result.empty())
 		result = format_string("%i", number) + result;
 	return result;
 }
@@ -40,11 +40,11 @@ std::string abbreviate_number(int number, int max_length)
 	for (i = 0; i < k_suffix_count - 1; i++)
 	{
 		result = sign + insert_commas(number) + k_suffixes[i];
-		if (number < 1000 || result.size() <= max_length)
+		if (number < 1000 || result.length() <= max_length)
 			return result;
 		number /= 100;
 		result = sign + insert_commas(number / 10) + "." + format_string("%i", number % 10) + k_suffixes[i + 1];
-		if (result.size() <= max_length)
+		if (result.length() <= max_length)
 			return result;
 		number /= 10;
 	}

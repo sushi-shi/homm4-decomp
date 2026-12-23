@@ -3,7 +3,8 @@
 The trace of tools/vc6/shim.c has a line for each event, its fields parted by tabs:
 
     root       flags of the body, FUNCTION                                 a function is about to be compiled
-    call       line, whether in a copy, inline_depth and _recursion, FUNCTION or nothing     each call of a body, in order
+    call       line, whether in a copy, inline_depth and _recursion, FUNCTION or nothing     each call of a body, in order;
+                                                                           line 1 has the opening brace, 0 is no line
     listed                                                                 the last call is a site of the body
     site       depth, sites left, budget, size so far, whether the arguments fit, depth allowed, FUNCTION
     argument                                                               the last call is none: an argument is in the way
@@ -21,7 +22,6 @@ A body first lists its sites and then decides them in order. The rules:
 """
 from __future__ import annotations
 
-from collections.abc import Iterator
 from dataclasses import dataclass, field
 
 from homm4.core.project import sources
@@ -241,10 +241,3 @@ class Replay:
     def given_up(state: int, object_: bool) -> str | None:
         """Why a copy is thrown away. Its cost is spent all the same."""
         return "returns an object and has exception states" if state & STATES and object_ else None
-
-
-def nested(calls: list[Call]) -> Iterator[Call]:
-    for call in calls:
-        yield call
-        if call.site:
-            yield from nested(call.site.calls)

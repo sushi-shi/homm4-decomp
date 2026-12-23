@@ -66,7 +66,7 @@ static void __cdecl onCall(Registers *r)
         value = *(Byte **)value;
         if (value && value[4] == 4) callee = value;
     }
-    fprintf(trace, "call\t%lu\t%lu\t%lx", DWORD_AT(real, PLACE_currentLine), STACK(r, 0x38), STACK(r, 0x18));
+    fprintf(trace, "call\t%lu\t%lu\t%lx", SHORT_AT(r->ebp, 0x10) & 0xffffUL, STACK(r, 0x38), STACK(r, 0x18));
     if (callee) symbol(callee);
     fprintf(trace, "\n");
 }

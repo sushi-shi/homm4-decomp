@@ -3,11 +3,13 @@
 //! ```text
 //! homm4-oracle list    ARCHIVE...              one line for each member
 //! homm4-oracle extract ARCHIVE NAME FILE       one member, unpacked
+//! homm4-oracle dump    ARCHIVE NAME FILE.png   one member, drawn
 //! homm4-oracle census  [--kind KIND] ARCHIVE|FOLDER...    every member through the reader of its kind
 //! ```
 
 mod archive;
 mod census;
+mod dump;
 
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
@@ -17,6 +19,7 @@ use homm4_h4r::Content;
 
 const USAGE: &str = "usage: homm4-oracle list ARCHIVE...
        homm4-oracle extract ARCHIVE NAME FILE
+       homm4-oracle dump ARCHIVE NAME FILE.png
        homm4-oracle census [--kind KIND] ARCHIVE|FOLDER...";
 
 fn main() -> ExitCode {
@@ -28,6 +31,7 @@ fn main() -> ExitCode {
             true
         }),
         ["extract", path, name, file] => extract(Path::new(path), name, Path::new(file)).map(|()| true),
+        ["dump", path, name, file] => dump(Path::new(path), name, Path::new(file)).map(|()| true),
         ["census", "--kind", kind, ref paths @ ..] if !paths.is_empty() => {
             archives(paths).map(|all| census::run(&all, Some(kind)))
         }
@@ -79,13 +83,21 @@ fn list(archive: &Archive) {
 }
 
 fn extract(path: &Path, name: &str, file: &Path) -> Result<(), Failure> {
+    std::fs::write(file, member(path, name)?).map_err(|e| format!("{}: {e}", file.display()))
+}
+
+fn dump(path: &Path, name: &str, file: &Path) -> Result<(), Failure> {
+    let picture = dump::draw(&census::kind(name.as_bytes()), &member(path, name)?)?;
+    picture.write(file).map_err(|e| format!("{}: {e}", file.display()))
+}
+
+/// The unpacked bytes of a member. Its name can be in capital or small letters.
+fn member(path: &Path, name: &str) -> Result<Vec<u8>, Failure> {
     let archive = Archive::open(path)?;
     let entries = archive.entries();
     let entry = entries
         .iter()
         .find(|entry| latin1(entry.name).eq_ignore_ascii_case(name))
         .ok_or_else(|| format!("{}: no member {name}", path.display()))?;
-    let bytes =
-        archive.unpack(entry, archive.packed(entry)?)?.ok_or_else(|| format!("{name} is an alias, see list"))?;
-    std::fs::write(file, bytes).map_err(|e| format!("{}: {e}", file.display()))
+    archive.unpack(entry, archive.packed(entry)?)?.ok_or_else(|| format!("{name} is an alias, see list"))
 }

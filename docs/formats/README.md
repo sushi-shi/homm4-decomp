@@ -12,7 +12,8 @@ translating the other: a mistake would then be in both and never show.
   code. `homm4-oracle` has the files, gzip and reports.
 - `homm4-resource` has the small kinds and `high_scores.dat`.
 - `homm4-map` has campaigns and the maps in them, from the header to the last height. It gives the packed maps as
-  bytes, and `homm4-oracle` unpacks them.
+  bytes, and `homm4-oracle` unpacks them. It also has the two files of the campaign editor, whose objects are stored
+  as on a map.
 - C++: the usual matching loop. A decoder that is byte-exact is the retail decoder, so agreement with it is agreement
   with the game.
 
@@ -77,5 +78,14 @@ those of `heroes4.exe`. Members that are only another name for a member are not 
 | `transition` | 1 | `t_transition_mask::read` 0x008c4e70, `read(streambuf &, t_transition_set_array &)` 0x008c4f20 | | |
 | `combat_header_table_cache` | 1 | `t_combat_header_table::read` 0x005ff650 | `homm4-resource` | |
 
-Outside the archives: maps and campaigns (`maps/*.h4c`), saved games, options (`*.aop`), `default.pbg` and
-`high_scores.dat`.
+Outside the archives:
+
+| file | read by | Rust |
+| --- | --- | --- |
+| `maps/*.h4c`, `maps/Contest Maps/*.h4c` | as `game_maps`, without the buffer around the file | `homm4-map` |
+| `high_scores.dat` | `read_high_scores_file` 0x007433a0 | `homm4-resource` |
+| `*.aop` | the campaign editor, `campaign_editor.exe` 0x0042d5e0 | `homm4-map` |
+| `default.pbg` | the campaign editor, 0x0060d8d0 | `homm4-map` |
+| saved games | not looked up yet | |
+
+heroes4.exe does not name the files of the editor.

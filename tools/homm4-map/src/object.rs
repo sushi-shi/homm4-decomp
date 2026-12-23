@@ -51,16 +51,18 @@ pub enum Body<'a> {
 impl<'a> Object<'a> {
     pub(crate) fn read(reader: &mut Reader<'a>, (): ()) -> Result<Self, Error> {
         let (row, column, level) = (reader.i32()?, reader.i32()?, reader.i32()?);
-        let body = if flag(reader)? {
-            Body::Army(Army::read(reader)?)
-        } else {
-            let model = Model::read(reader)?;
-            let at = reader.at();
-            let version = reader.u16()?;
-            let data = Data::read(reader, at, version, &model)?;
-            Body::Thing { model, version, data }
-        };
+        let body = if flag(reader)? { Body::Army(Army::read(reader)?) } else { Body::thing(reader)? };
         Ok(Self { row, column, level, body })
+    }
+}
+
+impl<'a> Body<'a> {
+    pub(crate) fn thing(reader: &mut Reader<'a>) -> Result<Self, Error> {
+        let model = Model::read(reader)?;
+        let at = reader.at();
+        let version = reader.u16()?;
+        let data = Data::read(reader, at, version, &model)?;
+        Ok(Self::Thing { model, version, data })
     }
 }
 

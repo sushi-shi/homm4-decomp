@@ -13,10 +13,8 @@ use homm4_read::Reader;
 use crate::archive::{latin1, Failure};
 
 /// The file of a campaign out of a member `game_maps`.
-pub fn file(member: &[u8]) -> Result<Vec<u8>, Failure> {
-    let mut reader = Reader::new(member);
-    let memory = Memory::read(&mut reader).map_err(|error| error.to_string())?;
-    all_read(&reader, member.len())?;
+pub fn member(reader: &mut Reader<'_>) -> Result<Vec<u8>, Failure> {
+    let memory = Memory::read(reader).map_err(|error| error.to_string())?;
     Ok(memory.parts.iter().collect::<Vec<_>>().concat())
 }
 
@@ -39,27 +37,27 @@ pub fn unpack(campaign: &Campaign<'_>) -> Result<Vec<Vec<u8>>, Failure> {
 }
 
 /// Reads a campaign and every map in it to the last byte.
-pub fn read(bytes: &[u8]) -> Result<usize, Failure> {
-    let mut reader = Reader::new(bytes);
-    let campaign = Campaign::read(&mut reader).map_err(|error| error.to_string())?;
+pub fn read(reader: &mut Reader<'_>) -> Result<(), Failure> {
+    let campaign = Campaign::read(reader).map_err(|error| error.to_string())?;
+    all_read(reader)?;
     for (number, map) in unpack(&campaign)?.iter().enumerate() {
         let mut reader = Reader::new(map);
-        let end = Map::read(&mut reader).map_err(|error| error.to_string());
-        end.and_then(|_| all_read(&reader, map.len())).map_err(|failure| format!("map {number}: {failure}"))?;
+        let result = Map::read(&mut reader).map_err(|error| error.to_string());
+        result.and_then(|_| all_read(&reader)).map_err(|failure| format!("map {number}: {failure}"))?;
     }
-    Ok(reader.at())
+    Ok(())
 }
 
-fn all_read(reader: &Reader<'_>, size: usize) -> Result<(), Failure> {
-    match reader.at() {
-        at if at == size => Ok(()),
-        at => Err(format!("{at} of {size} bytes read")),
+fn all_read(reader: &Reader<'_>) -> Result<(), Failure> {
+    match reader.rest().len() {
+        0 => Ok(()),
+        left => Err(format!("{left} bytes not read after {:#x}", reader.at())),
     }
 }
 
 /// What a campaign says about itself and its maps, and what the maps look like from far above.
-pub fn show(bytes: &[u8]) -> Result<String, Failure> {
-    let campaign = Campaign::read(&mut Reader::new(bytes)).map_err(|error| error.to_string())?;
+pub fn show(reader: &mut Reader<'_>) -> Result<String, Failure> {
+    let campaign = Campaign::read(reader).map_err(|error| error.to_string())?;
     let mut lines = vec![format!("campaign version {}", campaign.version)];
     if let Scenarios::Story { name, description, requires, saves_heroes, choice, .. } = campaign.scenarios {
         lines.push(format!("name {}\ndescription {}", latin1(name), latin1(description)));

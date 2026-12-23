@@ -6,6 +6,8 @@
 //! file .h4c               Campaign: one map, or a story with several; each map is packed with gzip
 //! member game_maps        Memory: the same bytes inside a buffer of the game
 //! a map, unpacked         Map: header, events, rules, objects, tiles, heights
+//! file .aop               Palette: the objects that the editor offers
+//! default.pbg, unpacked   Brushes: the brushes with which the editor scatters objects
 //! ```
 //!
 //! This crate does not unpack. [`Campaign`] says where the packed maps lie, and [`Map`] reads one that is unpacked.
@@ -19,6 +21,7 @@ mod header;
 mod map;
 mod number;
 mod object;
+mod palette;
 mod script;
 mod terrain;
 mod town;
@@ -37,6 +40,7 @@ pub use header::{CutScene, MapHeader, Player, Team, TownKinds};
 pub use map::{Importance, Importances, Map, Obelisk, PlayerLimit, Reward, Rules};
 pub use number::{ArtifactKind, Bits, Colour, CreatureKind, HeroKind, Mastery, Skill, Spell, SpellSet};
 pub use object::{Body, Data, Kind, Linkage, Model, Object, Quest, RandomMonster};
+pub use palette::{Boxed, Brush, Brushes, Group, Item, Layer, Page, Palette};
 pub use script::{Action, ArtifactTarget, Boolean, HeroAttribute, HeroTarget, Numeric, Pick, PlayerTarget, Side};
 pub use terrain::{Heights, Road, Row, Shape, Terrain, Tile, Tiles, Transition};
 pub use town::{Buildings, Town};

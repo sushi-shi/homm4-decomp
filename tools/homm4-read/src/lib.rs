@@ -54,6 +54,16 @@ impl<'a> Reader<'a> {
         &self.bytes[self.at..]
     }
 
+    /// A reader for the next `needed` bytes only. It counts its position from the same start.
+    ///
+    /// # Errors
+    /// When fewer are left.
+    pub fn part(&mut self, needed: usize) -> Result<Self, Ends> {
+        let at = self.at;
+        self.take(needed)?;
+        Ok(Self { bytes: &self.bytes[..self.at], at })
+    }
+
     /// The next `needed` bytes.
     ///
     /// # Errors
@@ -129,7 +139,7 @@ impl<'a> Reader<'a> {
 ///
 /// It keeps where the items start and how to read one, and reads them again when asked: nothing is copied or
 /// allocated, and an item can itself hold lists.
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Copy)]
 pub struct List<'a, T, E, C = ()> {
     count: usize,
     items: Reader<'a>,
@@ -191,5 +201,11 @@ impl<'a, T, E, C: Copy> List<'a, T, E, C> {
         let Self { count, mut items, context, read } = *self;
         // `read` accepted these bytes before and depends on nothing else.
         (0..count).map_while(move |_| read(&mut items, context).ok())
+    }
+}
+
+impl<'a, T: fmt::Debug + 'a, E: 'a, C: Copy + 'a> fmt::Debug for List<'a, T, E, C> {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_list().entries(self.iter()).finish()
     }
 }

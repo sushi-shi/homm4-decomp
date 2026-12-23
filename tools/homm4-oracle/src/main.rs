@@ -18,6 +18,7 @@ mod census;
 mod fields;
 mod loose;
 mod pack;
+mod palette;
 mod read;
 mod show;
 

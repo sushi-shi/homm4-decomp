@@ -1,7 +1,7 @@
 //! Armies, creatures, heroes and artifacts.
 //!
 //! ```text
-//! army       version(2)  owner(1)  creatures  patrol  events  kind(1) unknown(1) starts(1)
+//! army       version(2)  owner(1)  creatures  patrol  events  boat(1) unknown(1) starts(1)
 //! creatures  version(2)  seven stacks, in the order of the places in the window
 //! stack      kind(1): -1 nothing, 0 creature, 1 hero
 //! ```
@@ -257,7 +257,7 @@ impl Patrol {
 /// before 3: flag(1), 0: creatures, else version(2) and one stack; from 3: creatures
 /// from 5: flag(1), 0: no patrol; from 4: { stance(1) radius(1) }
 /// from 6: events
-/// from 7: kind of town(1)
+/// from 7: boat(1)
 /// from 8: unknown(1)
 /// from 9: start creatures(1)
 /// ```
@@ -273,12 +273,14 @@ pub struct Army<'a> {
     pub patrol: Patrol,
     /// Its events; from version 6.
     pub events: Option<Events<'a>>,
-    /// A kind of town from 0 to 5; from version 7. An army of nobody gets its first creatures from there.
-    pub town_kind: Option<u8>,
+    /// The boat it is in, one of six that look like the kinds of town; from version 7. An army with nobody in it is an
+    /// empty boat; `is_boat` at `0x00525b60`.
+    pub boat: Option<u8>,
     /// From version 8. The army keeps it, and hands it on to the army that comes back in its place. 0, 1 or 2 in the
     /// maps of the game.
     pub unknown: u8,
-    /// Whether it gets the first two creatures of a kind of town at the start of the game; from version 9.
+    /// Whether it gets the first two creatures of a kind of town at the start of the game: the kind of its owner's
+    /// towns, for an army of nobody that of its leader, and for an empty boat that of the boat. From version 9.
     pub start_creatures: bool,
 }
 
@@ -289,7 +291,7 @@ impl<'a> Army<'a> {
             stacks: None,
             patrol: Patrol::Usual,
             events: None,
-            town_kind: None,
+            boat: None,
             unknown: 0,
             start_creatures: false,
         };
@@ -313,7 +315,7 @@ impl<'a> Army<'a> {
             army.events = Some(Events::read(reader, Order::Army)?);
         }
         if version >= 7 {
-            army.town_kind = choice(reader, "a kind of town", 6)?;
+            army.boat = choice(reader, "a boat", 6)?;
         }
         if version >= 8 {
             army.unknown = reader.u8()?;

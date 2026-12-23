@@ -1,6 +1,6 @@
 //! A map or campaign that is cut off must give an error, never a panic. The game has no such file.
 
-use homm4_map::{Body, Campaign, Data, Error, Map, Scenarios};
+use homm4_map::{Body, Brushes, Campaign, Data, Error, Map, Palette, Scenarios};
 use homm4_read::Reader;
 
 /// Builds a file number by number.
@@ -41,9 +41,12 @@ impl File {
         (0..2).fold(first, |file, _| file.u16(0).discrete().bytes(&[0x7f, 3])).zeros(6)
     }
 
+    fn place(self) -> Self {
+        self.u32(0).u32(0).u32(0)
+    }
+
     fn thing(self, kind: u16, word: &str, version: u16) -> Self {
-        let place = self.u32(0).u32(0).u32(0).bytes(&[0]);
-        place.text("model").u16(0).u16(kind).text(word).u16(0).text("").u16(0).text("").u16(version)
+        self.bytes(&[0]).text("model").u16(0).u16(kind).text(word).u16(0).text("").u16(0).text("").u16(version)
     }
 
     /// The whole file is read to its end, and every shorter one is refused.
@@ -71,10 +74,11 @@ fn cut_maps_are_refused() {
     let hero = hero.u16(3).bytes(&[0xff; 2]).bytes(&[1, 0, 0, 0, 0]).text("hero").text("").bytes(&[0]);
     let hero = hero.bytes(&[1]).zeros(24).zeros(14).zeros(2).events().bytes(&[0]).bytes(&[0]).u16(1).u16(2).u16(3);
     let army = hero.u16(1).u16(9).bytes(&[0xff; 5]).bytes(&[1, 0, 3]).events().bytes(&[0xff, 0, 0]);
-    let objects = army.thing(22, "decorative", 0).thing(0, "Sign", 1).text("text");
+    let objects = army.place().thing(22, "decorative", 0).place().thing(0, "Sign", 1).text("text");
     let objects =
-        objects.thing(64, "random_monster", 4).bytes(&[0]).events().u16(0).text("town").text("a").u32(1).u32(2);
-    let objects = objects.thing(58, "quest_guard", 2).text("a").text("b").text("c").text("d").u16(2).text("seq").u16(0);
+        objects.place().thing(64, "random_monster", 4).bytes(&[0]).events().u16(0).text("town").text("a").u32(1).u32(2);
+    let objects =
+        objects.place().thing(58, "quest_guard", 2).text("a").text("b").text("c").text("d").u16(2).text("seq").u16(0);
     let objects = objects.u16(2).text("true").text("e").u16(2).text("seq").u16(0);
     let tile = objects.zeros(9).bytes(&[1, 1, 0, 0, 0, 1, 1, 2, 0, 3, 4]).bytes(&[1, 2, 3, 4]);
     tile.check(|reader| {
@@ -96,4 +100,19 @@ fn cut_campaigns_are_refused() {
         assert_eq!(maps.iter().collect::<Vec<_>>(), [&[1][..], &[2, 3]]);
         Ok(())
     });
+}
+
+#[test]
+fn cut_files_of_the_editor_are_refused() {
+    let sign = || File::default().thing(83, "sign", 1).text("text").0;
+    let army = File::default().bytes(&[1]).u16(1).bytes(&[0]).u16(0).bytes(&[0xff; 7]).0;
+    let group = File::default().u16(1).bytes(&[2]).u16(1).u16(0).text("page").u16(1).u16(3).text("group").u16(2);
+    let palette = [sign(), army].iter().fold(group, |file, entry| file.u16(entry.len() as u16).bytes(entry));
+    palette.check(|reader| {
+        let group = Palette::read(reader)?.pages.iter().next().unwrap().groups.iter().next().unwrap();
+        assert!(group.entries.iter().all(|entry| entry.unread.is_empty()));
+        Ok(())
+    });
+    let brush = File::default().zeros(8).u32(3).u32(1).text("brush").text("").u16(1).bytes(&[1]).u16(2).bytes(&[50]);
+    brush.u32(1).bytes(&sign()).u32(100).check(|reader| Brushes::read(reader).map(drop));
 }

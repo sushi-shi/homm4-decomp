@@ -7,6 +7,7 @@
 #include "actor_model_definition.h"
 #include "adv_actor_action.h"
 
+// Evidence: the largest footprint is not known; the debug build has a limit from 1 to 127.
 struct t_adv_actor_model_definition_traits
 {
 	typedef t_adv_actor_action_id t_action_id;

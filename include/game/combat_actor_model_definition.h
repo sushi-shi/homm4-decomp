@@ -9,6 +9,7 @@
 #include "combat_actor_action.h"
 #include "map_point_3d.h"
 
+// Evidence: the largest footprint is not known; the debug build has a limit from 0 to 127.
 struct t_combat_actor_model_definition_traits
 {
 	typedef t_combat_actor_action_id t_action_id;
@@ -24,10 +25,11 @@ struct t_combat_actor_model_definition_traits
 class t_combat_actor_model_definition : public t_actor_model_definition<t_combat_actor_model_definition_traits>
 {
 public:
+	// Evidence: the debug build compares with both limits, the upper one is above 127. The file has a byte for the height.
 	enum
 	{
 		k_min_height = 0,
-		k_max_height = 100
+		k_max_height = 255
 	};
 
 	t_combat_actor_model_definition()

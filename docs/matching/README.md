@@ -196,6 +196,23 @@ So `_$E20` and `_$E21` in `abbreviate_number` mean that one of its headers decla
 one `map` or `set`. The number checks our headers against the original ones, unit by unit. It says nothing about the
 code: all functions of `abbreviate_number` match without them.
 
+## Where the bodies of a template stand
+
+The game defines the member functions of its class templates behind the class, not in it. The code of a function is the
+same, but the initializers of static members of templates tell the two apart. Measured with small sources:
+
+- At the end of a unit the compiler works in rounds. It compiles the functions of templates that the code before
+  needed, and each round ends with one initializer that constructs all statics these functions named. What they
+  need themselves waits for the next round.
+- A body inside its class is compiled before the first round, with everything it needs. Its statics get an initializer
+  of their own in front of all others.
+- `<string>` names `ctype<wchar_t>::id` in the first round. So `ctype` comes first in an initializer only if no template
+  with a static has its body in the class.
+
+In all units of the game `ctype` comes first. The factories of the script classes follow it in the same initializer:
+virtual functions of a class template name them. The default bodies of `t_copy_on_write_ptr` stand one round later, and in
+`abstract_adventure_map` in three rounds, one for each class that holds another.
+
 ## What is not compared
 
 The contents of variables. A reference to a variable is checked by its address, but not that `k_suffixes` holds the

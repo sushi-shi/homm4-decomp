@@ -18,6 +18,14 @@ public:
 	virtual int               get_owner_number() const;
 	virtual bool              is_boat() const;
 
+	t_creature_array& get_creatures()
+	{
+		return *this;
+	}
+	t_creature_array const& get_creatures() const
+	{
+		return *this;
+	}
 	void set_owner(int player_number);
 
 private:

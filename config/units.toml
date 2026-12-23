@@ -575,3 +575,23 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "script_increase_cur_movement"
 source = "src/game/script_increase_cur_movement.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_variable_expression"
+source = "src/game/script_variable_expression.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_set_variable"
+source = "src/game/script_set_variable.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_specific_hero_boolean_expression"
+source = "src/game/script_specific_hero_boolean_expression.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_player_boolean_expression"
+source = "src/game/script_player_boolean_expression.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

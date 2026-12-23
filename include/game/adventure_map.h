@@ -5,6 +5,7 @@
 #ifndef ADVENTURE_MAP_H
 #define ADVENTURE_MAP_H
 
+#include <string>
 #include <vector>
 
 #include "abstract_adventure_map.h"
@@ -15,6 +16,8 @@
 #include "uncopyable.h"
 
 class t_adventure_frame;
+class t_hero;
+class t_town;
 
 class t_adventure_map : public t_abstract_adventure_map, public t_counted_object, private t_uncopyable
 {
@@ -28,8 +31,16 @@ public:
 	}
 	t_player const& get_current_player() const;
 	int             get_player_number(t_player_color color) const; // less than 0 if nobody plays the color
+	bool            get_boolean_script_variable(std::string const& name, bool& value) const;
+	t_hero*         get_mapped_hero(std::string const& name); // 0 if the map has no hero of this name
+	t_hero const*   get_mapped_hero(std::string const& name) const;
+	t_town*         get_mapped_town(std::string const& name);
+	t_town const*   get_mapped_town(std::string const& name) const;
+	bool            get_numeric_script_variable(std::string const& name, int& value) const;
 	bool            is_game_over();
 	void            process_continuous_events(t_adventure_frame* frame);
+	void            set_boolean_script_variable(std::string const& name, bool value);
+	void            set_numeric_script_variable(std::string const& name, int value);
 
 	t_player* get_player(t_player_color color) const
 	{

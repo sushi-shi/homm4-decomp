@@ -84,6 +84,7 @@ rva	name	reason
 0x8bf90	?pop_back@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@QAEXXZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0xa6590	?get@t_external_string@@QBEABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ	equal bodies and references; the copy that was kept stands in adventure_frame
 0xc7190	??0?$t_cached_ptr@Vt_bitmap_group@@@@QAE@ABV0@@Z	equal bodies and references; the copy that was kept stands in adventure_frame
+0xdf900	?get_mapped_hero@t_adventure_map@@QBEPBVt_hero@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	the overload for a constant object; equal bodies in one unit
 0xe69a0	??1?$list@V?$t_counted_ptr@Vt_window@@@@V?$allocator@V?$t_counted_ptr@Vt_window@@@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_map
 0xe8550	?size@?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QBEIXZ	equal bodies and references; the copy that was kept stands in adventure_map
 0xe9990	?_Destroy@?$vector@V?$t_counted_ptr@Vt_abstract_script_action@@@@V?$allocator@V?$t_counted_ptr@Vt_abstract_script_action@@@@@std@@@std@@IAEXPAV?$t_counted_ptr@Vt_abstract_script_action@@@@0@Z	equal bodies and references; the copy that was kept stands in adventure_map
@@ -149,6 +150,7 @@ rva	name	reason
 0x394650	??0?$pair@PBDPBD@std@@QAE@ABQBD0@Z	equal bodies and references; the copy that was kept stands in memory_buffer
 0x3a1330	??0?$t_vector_set@PAVt_pixel_mask_viewer@@U?$less@PAVt_pixel_mask_viewer@@@std@@V?$allocator@PAVt_pixel_mask_viewer@@@3@@@QAE@ABU?$less@PAVt_pixel_mask_viewer@@@std@@ABV?$allocator@PAVt_pixel_mask_viewer@@@2@@Z	equal bodies and references; the copy that was kept stands in mini_map_renderer
 0x3b7a20	?build_msg@?$t_constructor_failure@Vt_deflate_filter@@Vruntime_error@std@@@@CA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ	equal bodies and references; the copy that was kept stands in new_map_dialog
+0x3e1010	?get_armies@t_player@@QBEPBVt_army_array@@XZ	the overload for a constant object; equal bodies in one unit
 0x3e4fa0	?insert@?$vector@V?$t_counted_ptr@Vt_abstract_script_action@@@@V?$allocator@V?$t_counted_ptr@Vt_abstract_script_action@@@@@std@@@std@@QAEXPAV?$t_counted_ptr@Vt_abstract_script_action@@@@IABV3@@Z	equal bodies and references; the copy that was kept stands in player
 0x3e4fa0	?insert@?$vector@V?$t_counted_ptr@Vt_toggle_button@@@@V?$allocator@V?$t_counted_ptr@Vt_toggle_button@@@@@std@@@std@@QAEXPAV?$t_counted_ptr@Vt_toggle_button@@@@IABV3@@Z	equal bodies and references; the copy that was kept stands in player
 0x3ed010	?_Construct@std@@YAXPAPAVt_cache_base@@ABQAV2@@Z	equal bodies and references; the copy that was kept stands in quest_log_window
@@ -156,11 +158,20 @@ rva	name	reason
 0x3f0ba0	??1?$t_script_boolean_expression_factory@$03@@QAE@XZ	equal bodies and references; the copy that was kept stands in quest_site
 0x3f0ba0	??1?$t_script_boolean_expression_factory@$05@@QAE@XZ	equal bodies and references; the copy that was kept stands in quest_site
 0x3f0ba0	??1?$t_script_boolean_expression_factory@$06@@QAE@XZ	equal bodies and references; the copy that was kept stands in quest_site
+0x3f0ba0	??1?$t_script_boolean_expression_factory@$08@@QAE@XZ	equal bodies and references; the copy that was kept stands in quest_site
+0x3f0ba0	??1?$t_script_boolean_expression_factory@$09@@QAE@XZ	equal bodies and references; the copy that was kept stands in quest_site
 0x3f0ba0	??1?$t_script_boolean_expression_factory@$0A@@@QAE@XZ	equal bodies and references; the copy that was kept stands in quest_site
+0x3f0ba0	??1?$t_script_boolean_expression_factory@$0BA@@@QAE@XZ	equal bodies and references; the copy that was kept stands in quest_site
+0x3f0ba0	??1?$t_script_boolean_expression_factory@$0BB@@@QAE@XZ	equal bodies and references; the copy that was kept stands in quest_site
+0x3f0ba0	??1?$t_script_boolean_expression_factory@$0BC@@@QAE@XZ	equal bodies and references; the copy that was kept stands in quest_site
+0x3f0ba0	??1?$t_script_boolean_expression_factory@$0BD@@@QAE@XZ	equal bodies and references; the copy that was kept stands in quest_site
+0x3f0ba0	??1?$t_script_boolean_expression_factory@$0BE@@@QAE@XZ	equal bodies and references; the copy that was kept stands in quest_site
+0x3f0ba0	??1?$t_script_boolean_expression_factory@$0BF@@@QAE@XZ	equal bodies and references; the copy that was kept stands in quest_site
 0x3f0ba0	??1?$t_script_boolean_expression_factory@$0L@@@QAE@XZ	equal bodies and references; the copy that was kept stands in quest_site
 0x3f0ba0	??1?$t_script_boolean_expression_factory@$0M@@@QAE@XZ	equal bodies and references; the copy that was kept stands in quest_site
 0x3f0ba0	??1?$t_script_boolean_expression_factory@$0N@@@QAE@XZ	equal bodies and references; the copy that was kept stands in quest_site
 0x3f0ba0	??1?$t_script_boolean_expression_factory@$0O@@@QAE@XZ	equal bodies and references; the copy that was kept stands in quest_site
+0x3f0ba0	??1?$t_script_boolean_expression_factory@$0P@@@QAE@XZ	equal bodies and references; the copy that was kept stands in quest_site
 0x3f0d20	??1?$t_abstract_script_expression_factory@Vt_abstract_script_numeric_expression@@@@IAE@XZ	equal bodies and references; the copy that was kept stands in quest_site
 0x3f0d20	??1?$t_script_numeric_expression_factory@$02@@QAE@XZ	equal bodies and references; the copy that was kept stands in quest_site
 0x3f0d20	??1?$t_script_numeric_expression_factory@$03@@QAE@XZ	equal bodies and references; the copy that was kept stands in quest_site
@@ -185,6 +196,7 @@ rva	name	reason
 0x425b10	??1t_abstract_script_numeric_expression@@UAE@XZ	equal bodies and references; the copy that was kept stands in script_creature_action
 0x425b10	??1t_counted_object@@UAE@XZ	equal bodies and references; the copy that was kept stands in script_creature_action
 0x425b10	??1t_script_action_execution_context@@UAE@XZ	equal bodies and references; the copy that was kept stands in script_creature_action
+0x425b10	??1t_script_player_boolean_expression@@UAE@XZ	equal bodies and references; the copy that was kept stands in script_creature_action
 0x42a640	?make_pair@std@@YA?AU?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_action_type@@@1@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@ABW4t_script_action_type@@@Z	equal bodies and references; the copy that was kept stands in script_expression_type
 0x42a640	?make_pair@std@@YA?AU?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_boolean_expression_type@@@1@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@ABW4t_script_boolean_expression_type@@@Z	equal bodies and references; the copy for numeric expressions, the first of script_expression_type, was kept
 0x42e940	?capacity@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIXZ	equal bodies and references; the copy that was kept stands in script_increase_experience
@@ -206,6 +218,8 @@ rva	name	reason
 0x434da0	??1?$t_script_action_factory@$0CF@@@QAE@XZ	equal bodies and references; the copy that was kept stands in script_set_player_message
 0x434da0	??1?$t_script_action_factory@$0CI@@@QAE@XZ	equal bodies and references; the copy that was kept stands in script_set_player_message
 0x434da0	??1?$t_script_action_factory@$0CJ@@@QAE@XZ	equal bodies and references; the copy that was kept stands in script_set_player_message
+0x434da0	??1?$t_script_action_factory@$0CL@@@QAE@XZ	equal bodies and references; the copy that was kept stands in script_set_player_message
+0x434da0	??1?$t_script_action_factory@$0CO@@@QAE@XZ	equal bodies and references; the copy that was kept stands in script_set_player_message
 0x434da0	??1?$t_script_action_factory@$0N@@@QAE@XZ	equal bodies and references; the copy that was kept stands in script_set_player_message
 0x434da0	??1?$t_script_action_factory@$0O@@@QAE@XZ	equal bodies and references; the copy that was kept stands in script_set_player_message
 0x436d40	?select_army_by_target@@YAPAVt_creature_array@@W4t_script_army_target@@PAV1@11@Z	the overload without const; it has the same body once the compiler has copied the other one into it

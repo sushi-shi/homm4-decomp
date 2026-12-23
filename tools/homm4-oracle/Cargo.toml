@@ -9,6 +9,8 @@ description = "Runs the Heroes IV format crates over the game's own files"
 
 [dependencies]
 homm4-h4r.workspace = true
+homm4-read.workspace = true
+homm4-resource.workspace = true
 flate2.workspace = true
 rayon.workspace = true
 

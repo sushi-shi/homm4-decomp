@@ -46,10 +46,15 @@ impl<'a> RawBitmap<'a> {
         Ok(Self { unused, width, height, pixels: reader.take(size as usize)? })
     }
 
+    /// The rows from the top; blue, green and red of each pixel.
+    pub fn rows(&self) -> impl Iterator<Item = &'a [u8]> + 'a {
+        self.pixels.chunks_exact((self.width as usize * 3).max(1))
+    }
+
     /// Copies the picture onto a surface, its top left corner at the point `at`.
     pub fn draw(&self, surface: &mut Surface<'_>, at: Point) {
         let width = self.width as usize;
-        for (y, row) in (i64::from(at.y)..).zip(self.pixels.chunks_exact((width * 3).max(1))) {
+        for (y, row) in (i64::from(at.y)..).zip(self.rows()) {
             let (hidden, under) = surface.visible(i64::from(at.x), y, width);
             for (under, pixel) in under.iter_mut().zip(row.chunks_exact(3).skip(hidden)) {
                 if let &[blue, green, red] = pixel {

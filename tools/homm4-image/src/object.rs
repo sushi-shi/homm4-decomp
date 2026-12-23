@@ -127,8 +127,9 @@ impl<'a> Footprint<'a> {
         Some(place.is_some_and(|place| bits.get(place)))
     }
 
-    /// Whether the edge of a cell is blocked: `is_left_edge_blocked` and `is_right_edge_blocked`. The game keeps two answers for each edge and asks for one of them
-    /// with a `bool`; what that stands for is not known here. Both are false before version 6.
+    /// Whether the edge of a cell is blocked: `is_left_edge_blocked` and `is_right_edge_blocked`. The game
+    /// keeps two answers for each edge and asks for one of them with a `bool`; what that stands for is not known here.
+    /// Both are false before version 6.
     #[must_use]
     pub fn is_blocked(&self, edge: Edge, x: u16, y: u16) -> [bool; 2] {
         let (Some(Edges { left, right }), Some(place)) = (self.blocked, self.edge(edge, x, y)) else {
@@ -216,12 +217,17 @@ impl<'a> Depths<'a> {
         Ok(Self { first, offsets: offsets.get(skipped..skipped + wanted).unwrap_or_default() })
     }
 
+    /// The depth of each column, from the left.
+    pub fn columns(&self) -> impl Iterator<Item = i16> + 'a {
+        self.offsets.chunks_exact(2).filter_map(<[u8]>::first_chunk).map(|depth| i16::from_le_bytes(*depth))
+    }
+
     /// The depth at an x of the image. Outside the image it is that of the nearest column; 0 for an empty image.
     #[must_use]
     pub fn at(&self, x: i32) -> i16 {
         let last = (self.offsets.len() / 2).saturating_sub(1);
         let column = usize::try_from(x.div_euclid(32).saturating_sub(self.first)).unwrap_or(0).min(last);
-        self.offsets.get(column * 2..).and_then(<[u8]>::first_chunk).map_or(0, |depth| i16::from_le_bytes(*depth))
+        self.columns().nth(column).unwrap_or(0)
     }
 }
 

@@ -33,7 +33,7 @@ use homm4_read::{Ends, Reader};
 
 pub use animation::Animation;
 pub use font::{Font, Glyph};
-pub use layer::{Alpha, Block, Layer, Layers, Levels, Palette, Pixel, Row};
+pub use layer::{sort, Alpha, Block, Layer, Layers, Levels, Palette, Pixel, Row};
 pub use object::{AdvObject, CombatObject, Depths, Edge, Flatness, Footprint, Layering, Named, Obstacle};
 pub use raw::RawBitmap;
 pub use sequence::{ActorSequence, ImageSequence, Part};

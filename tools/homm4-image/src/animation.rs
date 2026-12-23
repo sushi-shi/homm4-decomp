@@ -28,7 +28,16 @@ pub struct Animation<'a> {
     /// The place in the picture that is put where the animation is played, as far as it is given. For what is not given
     /// `t_combat_creature::get_animation_position` takes the middle in x and the bottom in y.
     pub base: (Option<i32>, Option<i32>),
-    order: &'a [u8],
+    order: Order<'a>,
+}
+
+/// The layer of each frame.
+#[derive(Clone, Copy, Debug)]
+enum Order<'a> {
+    /// The file gives no order: each layer once.
+    Each(usize),
+    /// Four bytes for each frame. None when the version is above 10.
+    Given(&'a [u8]),
 }
 
 impl<'a> Animation<'a> {
@@ -39,13 +48,14 @@ impl<'a> Animation<'a> {
     pub fn read(reader: &mut Reader<'a>) -> Result<Self, Error> {
         let layers = Layers::read(reader)?;
         let version = reader.u16()?;
-        let mut animation = Self { layers, version, delay: 0, base: (None, None), order: &[] };
+        let mut animation = Self { layers, version, delay: 0, base: (None, None), order: Order::Given(&[]) };
         if version > 10 {
             return Ok(animation);
         }
         animation.delay = reader.u16()?;
         let count = usize::try_from(reader.u32()?).unwrap_or(usize::MAX);
-        animation.order = reader.take(count.saturating_mul(4))?;
+        let order = reader.take(count.saturating_mul(4))?;
+        animation.order = if order.is_empty() { Order::Each(layers.len()) } else { Order::Given(order) };
         if version >= 2 {
             let [has_x, has_y] = reader.array()?;
             let Point { x, y } = Point::read(reader)?;
@@ -57,25 +67,30 @@ impl<'a> Animation<'a> {
         Ok(animation)
     }
 
-    fn order(&self) -> impl Iterator<Item = usize> + 'a {
-        let numbers = self.order.chunks_exact(4).filter_map(|number| number.first_chunk());
-        numbers.map(|number| usize::try_from(u32::from_le_bytes(*number)).unwrap_or(usize::MAX))
+    /// The layer that each frame shows, as its place in the order of the names.
+    pub fn order(&self) -> impl Iterator<Item = usize> + 'a {
+        let order = self.order;
+        (0..self.frame_count()).map(move |frame| match order {
+            Order::Each(_) => frame,
+            Order::Given(order) => {
+                let layer = order[frame * 4..].first_chunk().map(|layer| u32::from_le_bytes(*layer));
+                layer.and_then(|layer| usize::try_from(layer).ok()).unwrap_or(usize::MAX)
+            }
+        })
     }
 
     /// Number of frames.
     #[must_use]
     pub const fn frame_count(&self) -> usize {
-        if self.order.is_empty() {
-            self.layers.len()
-        } else {
-            self.order.len() / 4
+        match self.order {
+            Order::Each(layers) => layers,
+            Order::Given(order) => order.len() / 4,
         }
     }
 
-    /// The picture of a frame, counted from 0. Without an order each layer is shown once.
+    /// The picture of a frame, counted from 0.
     #[must_use]
     pub fn frame(&self, number: usize) -> Option<Layer<'a>> {
-        let layer = if self.order.is_empty() { number } else { self.order().nth(number)? };
-        self.layers.by_name(layer)
+        self.layers.by_name(self.order().nth(number)?)
     }
 }

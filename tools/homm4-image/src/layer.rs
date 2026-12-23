@@ -79,6 +79,12 @@ pub enum Block {
 }
 
 impl Levels<'_> {
+    /// Whether the file holds the blocks.
+    #[must_use]
+    pub const fn has_blocks(&self) -> bool {
+        self.blocks.is_some()
+    }
+
     fn level(&self, pixel: usize) -> Opacity {
         let both = self.levels.get(pixel / 2).copied().unwrap_or(0);
         Opacity::low(if pixel % 2 == 0 { both } else { both >> 4 })
@@ -86,7 +92,7 @@ impl Levels<'_> {
 
     /// What the file says about the 32 pixels from `number * 32` on, if it says anything.
     ///
-    /// The game computes it with `t_bitmap_layer::set_block_alpha` when the file does not hold it.
+    /// The game computes it when the file does not hold it; see [`Layer::blocks`].
     #[must_use]
     pub fn block(&self, number: usize) -> Option<Block> {
         let four = self.blocks?.get(number / 4)?;
@@ -233,23 +239,54 @@ impl<'a> Layer<'a> {
         }
     }
 
-    /// Whether the blocks of the file say what the alpha says. The game trusts them.
+    /// The records of the rows as they are stored: left, right and start of each, also for rows without a pixel.
+    #[must_use]
+    pub const fn records(&self) -> &'a [u8] {
+        self.rows
+    }
+
+    /// The summary that the game draws by: that of the file, or else what the alpha says. Nothing without levels.
+    pub fn blocks(&self) -> impl Iterator<Item = Block> + 'a {
+        let layer = *self;
+        let levels = if let Alpha::Levels(levels) = self.alpha { Some(levels) } else { None };
+        let blocks = levels.into_iter().flat_map(move |levels| (0..layer.block_count()).map(move |n| (levels, n)));
+        blocks.map(move |(levels, number)| levels.block(number).unwrap_or_else(|| layer.sum_up(levels, number)))
+    }
+
+    const fn block_count(&self) -> usize {
+        self.indices.len().div_ceil(32)
+    }
+
+    /// The pixels that a block stands for.
+    fn block_pixels(&self, number: usize) -> core::ops::Range<usize> {
+        number * 32..self.indices.len().min(number * 32 + 32)
+    }
+
+    /// Follows `t_bitmap_layer::set_block_alpha` at `0x00590740`.
+    fn sum_up(&self, levels: Levels<'_>, number: usize) -> Block {
+        let mut pixels = self.block_pixels(number).map(|pixel| levels.level(pixel));
+        match pixels.next() {
+            Some(first @ (Opacity::NONE | Opacity::FULL)) => {
+                pixels.fold(if first == Opacity::NONE { Block::Clear } else { Block::Solid }, |block, level| {
+                    match (block, level) {
+                        (Block::Clear, Opacity::NONE) | (Block::Solid, Opacity::FULL) => block,
+                        (Block::Clear | Block::Solid | Block::Keyed, Opacity::NONE | Opacity::FULL) => Block::Keyed,
+                        _ => Block::Mixed,
+                    }
+                })
+            }
+            _ => Block::Mixed,
+        }
+    }
+
+    /// Whether the blocks of the file say what the alpha says, and colour 0 is what is not seen in a keyed block. The
+    /// game trusts both.
     #[must_use]
     pub fn blocks_are_right(&self) -> bool {
         let Alpha::Levels(levels) = self.alpha else { return true };
-        (0..self.indices.len().div_ceil(32)).all(|number| {
-            let pixels = number * 32..self.indices.len().min(number * 32 + 32);
-            let all = |level| pixels.clone().all(|pixel| levels.level(pixel) == level);
-            let sharp = |pixel| [Opacity::NONE, Opacity::FULL].contains(&levels.level(pixel));
-            let block = match () {
-                () if all(Opacity::NONE) => Block::Clear,
-                () if all(Opacity::FULL) => Block::Solid,
-                () if pixels.clone().all(sharp) => Block::Keyed,
-                () => Block::Mixed,
-            };
+        self.blocks().enumerate().all(|(number, block)| {
             let keyed = |pixel| (levels.level(pixel) == Opacity::NONE) == (self.indices[pixel] == 0);
-            levels.block(number).is_none_or(|stored| stored == block)
-                && (block != Block::Keyed || pixels.clone().all(keyed))
+            block == self.sum_up(levels, number) && (block != Block::Keyed || self.block_pixels(number).all(keyed))
         })
     }
 }
@@ -318,7 +355,7 @@ impl<'a> Row<'a> {
 
 /// The layers of an image: their number in two bytes, then one behind the other.
 ///
-/// Follows `t_bitmap_group_24::read` at `0x0058e2e0`. The game then sorts them by name.
+/// Follows `t_bitmap_group_24::read` at `0x0058e2e0`. The game then sorts them by name; see [`sort`].
 #[derive(Clone, Copy, Debug)]
 pub struct Layers<'a> {
     left: u16,
@@ -359,7 +396,8 @@ impl<'a> Layers<'a> {
 
     /// The layer at a place in the order of the names, where the numbers of the game count.
     ///
-    /// The game sorts with `strcmpi`; of two layers with one name the first in the file comes first here.
+    /// Of two layers with one name the first in the file comes first here. In the game that is so up to 16 layers;
+    /// [`sort`] has its order for more.
     #[must_use]
     pub fn by_name(&self, place: usize) -> Option<Layer<'a>> {
         self.iter().enumerate().find_map(|(number, layer)| {
@@ -367,6 +405,66 @@ impl<'a> Layers<'a> {
             let names = self.iter().map(|layer| layer.name).enumerate();
             (names.filter(|name| before(*name)).count() == place).then_some(layer)
         })
+    }
+}
+
+/// Puts all layers of an image in the order that they have in the game: that of their names.
+///
+/// This is the `std::sort` of Visual C++ 6. It matters when two layers have one name, as in
+/// `layers.icons.artifacts.armor`: above 16 layers their order is not that of the file.
+///
+/// ```text
+///   while there are more than 16
+///       +---------------+---------------+
+///       | not above     | not below     |     the middle one of the first, the middle and the last
+///       +---------------+---------------+     and each part again
+///   then each layer goes left to its place, but not past one with the same name
+/// ```
+///
+/// Follows the end of `t_bitmap_group_24::read` at `0x0058e2e0`, `std::_Sort` at `0x0058ed70`, `std::_Median` at
+/// `0x0058f3b0` and `std::_Unguarded_partition` at `0x0058f6d0`.
+pub fn sort(layers: &mut [Layer<'_>]) {
+    let is_below = |a: &Layer<'_>, b: &Layer<'_>| compare(a.name, b.name).is_lt();
+    divide(layers);
+    for from in 1..layers.len() {
+        let mut to = from;
+        while to > 0 && is_below(&layers[from], &layers[to - 1]) {
+            to -= 1;
+        }
+        layers[to..=from].rotate_right(1);
+    }
+}
+
+/// Divides until no part has more than 16 layers.
+fn divide(mut layers: &mut [Layer<'_>]) {
+    while layers.len() > 16 {
+        let is_below = |a: &[u8], b: &[u8]| compare(a, b).is_lt();
+        let [first, middle, last] = [0, layers.len() / 2, layers.len() - 1].map(|place| layers[place].name);
+        let pivot = match (is_below(first, middle), is_below(middle, last), is_below(first, last)) {
+            (true, true, _) | (false, false, false) => middle,
+            (true, false, true) | (false, true, false) => last,
+            (true, false, false) | (false, _, true) => first,
+        };
+        let (mut low, mut high) = (0, layers.len());
+        loop {
+            while is_below(layers[low].name, pivot) {
+                low += 1;
+            }
+            high -= 1;
+            while is_below(pivot, layers[high].name) {
+                high -= 1;
+            }
+            if high <= low {
+                break;
+            }
+            layers.swap(low, high);
+            low += 1;
+        }
+        // The larger part stays in this loop, so that the calls are never deep.
+        let (left, right) = layers.split_at_mut(low);
+        let (small, large) = if left.len() < right.len() { (left, right) } else { (right, left) };
+        divide(small);
+        layers = large;
     }
 }
 

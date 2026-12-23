@@ -161,7 +161,7 @@ void t_popup_window::add_child(t_window* child)
 VA(0x007e65a0, 0xc0)
 void t_popup_window::update_size()
 {
-	t_child_list::iterator child = get_children_begin();
+	t_window_list::iterator child = get_children_begin();
 	t_screen_rect          rect(0, 0, 0, 0);
 
 	if (child == get_children_end())

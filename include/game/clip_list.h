@@ -16,6 +16,7 @@ class t_clip_list
 public:
 	t_clip_list();
 	t_clip_list(t_screen_rect const& rect);
+	t_clip_list(t_screen_rect* first, t_screen_rect* last);
 	t_clip_list(t_clip_list const& other);
 	t_clip_list(std::list<t_window_rect>::const_iterator first, std::list<t_window_rect>::const_iterator last);
 	~t_clip_list();

@@ -20,8 +20,6 @@ class t_window;
 struct t_key_event;
 struct t_mouse_event;
 
-typedef std::list<t_counted_ptr<t_window> > t_child_list;
-
 class t_window : public t_counted_object, private t_uncopyable
 {
 public:
@@ -36,89 +34,90 @@ public:
 	virtual ~t_window();
 
 	// The functions stand in alphabetical order in the original: the order of the virtual ones is known.
-	static void                          begin_drag(t_drag_object* object);
-	static void                          cancel_drag();
-	bool                                 accept_drag(t_mouse_event const& event);
-	bool                                 capture_mouse();
-	void                                 close(bool flag);
-	static void                          close_help_balloon();
-	static void                          close_system();
-	virtual void                         drag_event(t_mouse_event const& event);
-	void                                 fit_to_parent_rect();
-	virtual t_window*                    get_child(t_screen_point point, bool flag);
-	t_child_list::iterator               get_children_begin();
-	t_child_list::iterator               get_children_end();
-	t_child_list::const_reverse_iterator get_children_rbegin() const;
-	t_child_list::const_reverse_iterator get_children_rend() const;
-	t_screen_rect                        get_client_rect() const;
-	t_mouse_window*                      get_cursor(bool flag) const;
-	static t_drag_object*                get_drag_object();
-	int                                  get_height() const;
-	std::string                          get_help_balloon_text() const;
-	virtual std::string                  get_help_text(t_screen_point point) const;
-	static t_window*                     get_keyboard_focus();
-	static t_window*                     get_main_window();
-	static t_window*                     get_modal_window();
-	static t_window*                     get_mouse_window(t_screen_point point);
-	t_window*                            get_parent() const;
-	std::string                          get_right_click_text() const;
-	t_screen_rect const&                 get_screen_rect() const;
-	t_transparency                       get_transparency() const;
-	int                                  get_width() const;
-	static t_window*                     get_window(t_screen_point point);
-	void                                 invalidate();
-	void                                 invalidate(t_screen_rect const& rect);
-	void                                 invalidate(t_clip_list const& list);
-	static void                          invalidate_main_window(t_screen_rect const& rect);
-	bool                                 is_child(t_window const* window) const;
-	virtual bool                         is_contained(t_screen_point point) const;
-	bool                                 is_open() const;
-	bool                                 is_visible() const;
-	virtual bool                         key_down(t_key_event event);
-	virtual bool                         key_press(char character);
-	virtual bool                         key_up(t_key_event event);
-	virtual void                         left_button_down(t_mouse_event const& event);
-	virtual void                         left_button_up(t_mouse_event const& event);
-	virtual void                         left_double_click(t_mouse_event const& event);
-	virtual bool                         menu_click(int item);
-	virtual void                         mouse_leaving(t_window* old_window, t_window* new_window, t_mouse_event const& event);
-	virtual void                         mouse_move(t_mouse_event const& event);
-	void                                 move(t_screen_point point);
-	void                                 move(t_screen_rect const& rect, bool flag);
-	void                                 move_before(t_window* window);
-	void                                 move_before(t_child_list::iterator position);
-	void                                 move_screen_rect(t_screen_rect const& rect, bool flag);
-	void                                 move_to_back();
-	void                                 move_to_front();
-	virtual void                         on_close();
-	virtual void                         on_keyboard_focus_lost();
-	virtual void                         on_size_change(t_screen_rect const& rect);
-	void                                 open(t_screen_rect const& rect, t_window* parent);
-	static void                          open_help_balloon(t_screen_point point);
-	virtual void                         paint(t_paint_surface& surface);
-	void                                 paint_transparency(t_paint_surface& surface, t_window_list& windows);
-	static void                          paint_windows(t_screen_rect& rect);
-	static bool                          painting_needed();
-	void                                 release_mouse();
-	virtual void                         right_button_down(t_mouse_event const& event);
-	virtual void                         right_button_up(t_mouse_event const& event);
-	virtual void                         right_double_click(t_mouse_event const& event);
-	int                                  run_modal(bool flag);
-	void                                 set_cursor(t_mouse_window* cursor, bool for_children);
-	void                                 set_drop_shadow(bool enabled);
-	void                                 set_help_balloon_text(std::string const& text);
-	void                                 set_keyboard_focus();
-	void                                 set_right_click_text(std::string const& text);
-	void                                 set_size_from_children();
-	void                                 set_visible(bool visible);
-	t_screen_point                       to_client(t_screen_point const& point) const;
-	t_screen_rect                        to_client(t_screen_rect const& rect) const;
-	t_screen_point                       to_parent(t_screen_point const& point) const;
-	t_screen_rect                        to_parent(t_screen_rect const& rect) const;
-	t_screen_point                       to_screen(t_screen_point const& point) const;
-	t_screen_rect                        to_screen(t_screen_rect const& rect) const;
-	virtual void                         update_size();
-	virtual void                         update_transparency();
+	static void                           begin_drag(t_drag_object* object);
+	static void                           cancel_drag();
+	bool                                  accept_drag(t_mouse_event const& event);
+	bool                                  capture_mouse();
+	static void                           clear_keyboard_focus();
+	void                                  close(bool for_children);
+	static void                           close_help_balloon();
+	static void                           close_system();
+	virtual void                          drag_event(t_mouse_event const& event);
+	void                                  fit_to_parent_rect();
+	virtual t_window*                     get_child(t_screen_point point, bool even_if_hidden);
+	t_window_list::iterator               get_children_begin();
+	t_window_list::iterator               get_children_end();
+	t_window_list::const_reverse_iterator get_children_rbegin() const;
+	t_window_list::const_reverse_iterator get_children_rend() const;
+	t_screen_rect                         get_client_rect() const;
+	t_mouse_window*                       get_cursor(bool even_if_dragging) const;
+	static t_drag_object*                 get_drag_object();
+	int                                   get_height() const;
+	std::string                           get_help_balloon_text() const;
+	virtual std::string                   get_help_text(t_screen_point point) const;
+	static t_window*                      get_keyboard_focus();
+	static t_window*                      get_main_window();
+	static t_window*                      get_modal_window();
+	static t_window*                      get_mouse_window(t_screen_point point);
+	t_window*                             get_parent() const;
+	std::string                           get_right_click_text() const;
+	t_screen_rect const&                  get_screen_rect() const;
+	t_transparency                        get_transparency() const;
+	int                                   get_width() const;
+	static t_window*                      get_window(t_screen_point point);
+	void                                  invalidate();
+	void                                  invalidate(t_screen_rect const& rect);
+	void                                  invalidate(t_clip_list const& list);
+	static void                           invalidate_main_window(t_screen_rect const& rect);
+	bool                                  is_child(t_window const* window) const;
+	virtual bool                          is_contained(t_screen_point point) const;
+	bool                                  is_open() const;
+	bool                                  is_visible() const;
+	virtual bool                          key_down(t_key_event event);
+	virtual bool                          key_press(char character);
+	virtual bool                          key_up(t_key_event event);
+	virtual void                          left_button_down(t_mouse_event const& event);
+	virtual void                          left_button_up(t_mouse_event const& event);
+	virtual void                          left_double_click(t_mouse_event const& event);
+	virtual bool                          menu_click(int item);
+	virtual void                          mouse_leaving(t_window* old_window, t_window* new_window, t_mouse_event const& event);
+	virtual void                          mouse_move(t_mouse_event const& event);
+	void                                  move(t_screen_point point);
+	void                                  move(t_screen_rect const& rect, bool move_children);
+	void                                  move_before(t_window* window);
+	void                                  move_before(t_window_list::iterator position);
+	void                                  move_screen_rect(t_screen_rect const& rect, bool move_children);
+	void                                  move_to_back();
+	void                                  move_to_front();
+	virtual void                          on_close();
+	virtual void                          on_keyboard_focus_lost();
+	virtual void                          on_size_change(t_screen_rect const& rect);
+	void                                  open(t_screen_rect const& rect, t_window* parent);
+	static void                           open_help_balloon(t_screen_point point);
+	virtual void                          paint(t_paint_surface& surface);
+	void                                  paint_transparency(t_paint_surface& surface, t_window_list& windows);
+	static void                           paint_windows(t_screen_rect& rect);
+	static bool                           painting_needed();
+	void                                  release_mouse();
+	virtual void                          right_button_down(t_mouse_event const& event);
+	virtual void                          right_button_up(t_mouse_event const& event);
+	virtual void                          right_double_click(t_mouse_event const& event);
+	int                                   run_modal(bool keep_handlers);
+	void                                  set_cursor(t_mouse_window* cursor, bool for_children);
+	void                                  set_drop_shadow(bool enabled);
+	void                                  set_help_balloon_text(std::string const& text);
+	void                                  set_keyboard_focus();
+	void                                  set_right_click_text(std::string const& text);
+	void                                  set_size_from_children();
+	void                                  set_visible(bool visible);
+	t_screen_point                        to_client(t_screen_point const& point) const;
+	t_screen_rect                         to_client(t_screen_rect const& rect) const;
+	t_screen_point                        to_parent(t_screen_point const& point) const;
+	t_screen_rect                         to_parent(t_screen_rect const& rect) const;
+	t_screen_point                        to_screen(t_screen_point const& point) const;
+	t_screen_rect                         to_screen(t_screen_rect const& rect) const;
+	virtual void                          update_size();
+	virtual void                          update_transparency();
 
 protected:
 	t_window(t_transparency transparency, t_window* parent);
@@ -134,7 +133,7 @@ private:
 	void          close_window();
 	t_screen_rect get_clipped_rect() const;
 	void          get_visible_regions(t_clip_list& list, t_window_clip_list& windows, t_screen_rect const& rect) const;
-	void          invalidate_screen_region(t_clip_list const& list, bool flag);
+	void          invalidate_screen_region(t_clip_list const& list, bool for_parent);
 	void          paint_changes(t_screen_rect& rect);
 	void          remove_child(t_window* child);
 	void          remove_from_drawing();
@@ -143,14 +142,14 @@ private:
 	void          set_visible_regions(t_clip_list& list, t_window_clip_list& windows, t_screen_rect const& rect);
 
 	t_transparency                m_transparency;
-	int                           m_unknown_c; // the constructors do not set it
+	int                           m_modal_result; // what run_modal returns
 	t_clip_list                   m_invalid_region;
-	t_child_list                  m_children;
+	t_window_list                 m_children;
 	t_counted_ptr<t_mouse_window> m_cursor;
 	t_counted_ptr<t_window>       m_drop_shadow;
 	std::string                   m_help_balloon_text;
 	bool                          m_is_invalid;
-	t_child_list::iterator        m_position; // among the children of the parent
+	t_window_list::iterator       m_position; // among the children of the parent
 	bool                          m_has_mouse;
 	bool                          m_is_open;
 	t_window_clip_list            m_transparent_regions;
@@ -161,22 +160,22 @@ private:
 	t_clip_list                   m_visible_regions;
 };
 
-inline t_child_list::iterator t_window::get_children_begin()
+inline t_window_list::iterator t_window::get_children_begin()
 {
 	return m_children.begin();
 }
 
-inline t_child_list::iterator t_window::get_children_end()
+inline t_window_list::iterator t_window::get_children_end()
 {
 	return m_children.end();
 }
 
-inline t_child_list::const_reverse_iterator t_window::get_children_rbegin() const
+inline t_window_list::const_reverse_iterator t_window::get_children_rbegin() const
 {
 	return m_children.rbegin();
 }
 
-inline t_child_list::const_reverse_iterator t_window::get_children_rend() const
+inline t_window_list::const_reverse_iterator t_window::get_children_rend() const
 {
 	return m_children.rend();
 }
@@ -219,6 +218,13 @@ inline t_window::t_transparency t_window::get_transparency() const
 inline int t_window::get_width() const
 {
 	return m_screen_rect.width();
+}
+
+inline t_window* t_window::get_window(t_screen_point point)
+{
+	t_window* window = get_main_window();
+
+	return window->get_child(window->to_client(point), false);
 }
 
 inline bool t_window::is_open() const

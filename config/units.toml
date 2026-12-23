@@ -147,3 +147,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "data_lock"
 source = "src/game/data_lock.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "game_time"
+source = "src/game/game_time.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

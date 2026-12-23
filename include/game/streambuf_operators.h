@@ -54,9 +54,8 @@ inline bool write_string16(std::streambuf& stream, std::string const& value)
 {
 	unsigned short length = value.length();
 
-	if (write(stream, &length, sizeof(length)) != sizeof(length))
-		return false;
-	return write(stream, value.c_str(), length) == length;
+	return write(stream, &length, sizeof(length)) == sizeof(length)
+	    && write(stream, value.c_str(), length) == length;
 }
 
 #endif

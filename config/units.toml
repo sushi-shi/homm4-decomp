@@ -197,3 +197,13 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "combat_spell_registration"
 source = "src/game/combat_spell_registration.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "triggerable_event"
+source = "src/game/triggerable_event.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "timed_event"
+source = "src/game/timed_event.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

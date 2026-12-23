@@ -33,7 +33,7 @@ void t_combat_spell_registration_base::register_spell(t_spell spell, t_spell_fac
 VA(0x00614270, 0x4c)
 void t_combat_spell_registration_base::register_spells(t_spell const* spells, int count, t_spell_factory_base* factory)
 {
-	while (count-- != 0)
+	while (count--)
 	{
 		assert(get_create_functions()[*spells] == 0);
 		get_create_functions()[*spells++] = factory;

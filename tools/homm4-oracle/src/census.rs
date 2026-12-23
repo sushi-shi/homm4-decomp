@@ -5,6 +5,8 @@ use std::collections::BTreeMap;
 use rayon::prelude::*;
 
 use homm4_h4r::Entry;
+use homm4_image::{ActorSequence, AdvObject, Animation, CombatObject, Font, Layers, RawBitmap, Terrain, Transitions};
+use homm4_read::Reader;
 
 use crate::archive::{extent, latin1, Archive, Failure};
 
@@ -33,10 +35,27 @@ struct Count {
 }
 
 /// Reads one member of a kind and says how many bytes its reader used, or nothing if there is no reader.
-fn read(kind: &str, _bytes: &[u8]) -> Option<Result<usize, Failure>> {
-    match kind {
-        _ => None,
-    }
+fn read(kind: &str, bytes: &[u8]) -> Option<Result<usize, Failure>> {
+    let reader = &mut Reader::new(bytes);
+    let layers = match kind {
+        "actor_sequence" => ActorSequence::read(reader).map(|actor| Some(actor.image.layers)),
+        "adv_object" => AdvObject::read(reader).map(|object| Some(object.image.layers)),
+        "animation" => Animation::read(reader).map(|animation| Some(animation.layers)),
+        "bitmap_raw" => RawBitmap::read(reader).map(|_| None),
+        "combat_object" => CombatObject::read(reader).map(|object| Some(object.image.layers)),
+        "font" => Font::read(reader).map(|_| None),
+        "layers" => Layers::read(reader).map(Some),
+        "terrain" => Terrain::read(reader).map(|_| None),
+        "transition" => Transitions::read(reader).map(|_| None),
+        _ => return None,
+    };
+    Some(match layers {
+        Err(error) => Err(error.to_string()),
+        Ok(Some(layers)) if !layers.iter().all(|layer| layer.blocks_are_right()) => {
+            Err("the blocks of a layer do not agree with its alpha".to_owned())
+        }
+        Ok(_) => Ok(reader.at()),
+    })
 }
 
 /// Prints one line for each kind, or for the one asked for, and every failure. False if a member failed or none was found.
@@ -106,6 +125,6 @@ fn check(archive: &Archive, entry: &Entry<'_>, packed: Vec<u8>) -> Outcome {
 }
 
 /// `actor_sequence` of `actor_sequence.Air_Elemental.combat.die.east.h4d`.
-fn kind(name: &[u8]) -> String {
+pub fn kind(name: &[u8]) -> String {
     latin1(name.split(|&c| c == b'.').next().unwrap_or_default()).to_lowercase()
 }

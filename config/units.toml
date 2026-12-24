@@ -2074,3 +2074,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "mass_spell"
 source = "src/game/mass_spell.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "steal_enchantment"
+source = "src/game/steal_enchantment.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

@@ -10,11 +10,13 @@ class t_battlefield;
 // What a number is for. The names are guesses, from the calls.
 enum t_combat_random_purpose
 {
-	k_combat_random_damage          = 0,
-	k_combat_random_block           = 17,
-	k_combat_random_chain_lightning = 24,
-	k_combat_random_luck            = 27,
-	k_combat_random_morale          = 28
+	k_combat_random_damage              = 0,
+	k_combat_random_steal_enchantment   = 13, // which of the spells
+	k_combat_random_receive_enchantment = 14, // and who gets it
+	k_combat_random_block               = 17,
+	k_combat_random_chain_lightning     = 24,
+	k_combat_random_luck                = 27,
+	k_combat_random_morale              = 28
 };
 
 class t_combat_random_number_generator

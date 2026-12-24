@@ -1226,6 +1226,7 @@ double t_spell_fear::ai_weight(t_combat_creature const& target) const
 	double                           best_value = 0.0;
 	int                              enemies = 0;
 	int                              frightened = 0;
+	int                              time;
 
 	for (; iterator != end; ++iterator)
 	{
@@ -1243,8 +1244,6 @@ double t_spell_fear::ai_weight(t_combat_creature const& target) const
 		if (target.get_attack_range() > creature->get_attack_range())
 			continue;
 		frightened++;
-
-		int time;
 
 		if (!cache.get_attack_time(target, *creature, time))
 			continue;
@@ -3484,8 +3483,8 @@ double t_spell_slayer::get_value(t_combat_creature const& target, bool ranged) c
 	t_battlefield&                   battlefield = m_battlefield;
 	t_combat_creature_list::iterator iterator = battlefield.creatures_begin();
 	t_combat_creature_list::iterator end = battlefield.creatures_end();
-	double                           total_bonus = 0.0;
 	double                           total_value = 0.0;
+	double                           total_bonus = 0.0;
 	int                              damage = (target.get_damage_low() + target.get_damage_high()) * (target.get_attacks(ranged) + 1)
 	                                          * target.get_number() / 4;
 	int                              new_damage = damage * 3 / 2;
@@ -3792,13 +3791,13 @@ double t_spell_vampiric_touch::ai_weight(t_combat_creature const& target) const
 		return 0.0;
 
 	double average = (target.get_damage_low() + target.get_damage_high()) * 0.5;
-	double value = target.get_attacks(false) + 1;
+	double damage = target.get_attacks(false) + 1;
 
-	value *= target.get_offense(false);
-	value *= target.get_number();
-	value *= target.get_ai_melee_reduction();
-	value *= average * 0.5;
+	damage *= target.get_offense(false);
+	damage *= target.get_number();
+	damage *= target.get_ai_melee_reduction();
 
+	double value = damage * average * 0.5;
 	double new_value = value * 1.5;
 	double own_value = target.get_ai_value_per_hit() * target.get_number() * target.get_hit_points();
 
@@ -3806,8 +3805,8 @@ double t_spell_vampiric_touch::ai_weight(t_combat_creature const& target) const
 		value = own_value;
 	if (new_value < value)
 		return 0.0;
-	value = new_value - value;
 
+	double                           gain = new_value - value;
 	t_combat_creature_list::iterator iterator = battlefield.creatures_begin();
 	t_combat_creature_list::iterator end = battlefield.creatures_end();
 	double                           total = 0.0;
@@ -3829,6 +3828,6 @@ double t_spell_vampiric_touch::ai_weight(t_combat_creature const& target) const
 			living += creature_value;
 	}
 	if (total > 0.0)
-		value = living / total * value;
-	return value;
+		gain = living / total * gain;
+	return gain;
 }

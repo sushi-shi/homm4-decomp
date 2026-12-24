@@ -47,7 +47,7 @@ t_network_manager::~t_network_manager()
 	disconnect();
 }
 
-// Not exact: at the end the original loads `description` again, ours copies it from ECX.
+// Evidence: not exact, at the end the original loads `description` again, ours copies it from ECX.
 VA(0x007a7ae0, 0xbf)
 void t_network_manager::set_accepting_players(bool accepting_players)
 {
@@ -242,7 +242,7 @@ void t_network_manager::destroy_player(unsigned long player_id, unsigned long re
 	add_message(message);
 }
 
-// Not exact: `bytes` begins in EAX, not EDI, and lower_bound is a copy in erase, where the original has a call.
+// Evidence: not exact, `bytes` begins in EAX, not EDI, and lower_bound is a copy in erase, where the original has a call.
 VA(0x007a83f0, 0x5e2)
 void t_network_manager::receive(unsigned long player_id, void* data, unsigned long size, unsigned long handle)
 {

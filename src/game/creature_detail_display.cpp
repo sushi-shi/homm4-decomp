@@ -81,7 +81,7 @@ void t_creature_detail_display::create(t_cached_ptr<t_bitmap_group> bitmaps, t_w
 	m_movement_text = create_text("creature_move", "move_text", k_text_movement, 12);
 	m_spell_points_text = create_text("creature_mana", "mana_text", k_text_spell_points, 12);
 
-	t_screen_point position; // never used
+	t_screen_point position; // Dead in retail (never used)
 
 	layer = bitmaps->find("morale");
 	if (layer == 0)

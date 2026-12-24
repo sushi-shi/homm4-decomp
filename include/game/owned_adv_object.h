@@ -35,7 +35,8 @@ public:
 	{
 	}
 
-	int get_major_subtype() const;
+	int                                get_major_subtype() const;
+	t_qualified_adv_object_type const& get_type() const;
 
 	virtual bool write_object(std::streambuf& stream) const;
 	virtual bool read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version);

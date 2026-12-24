@@ -34,6 +34,7 @@ class t_carryover_data : public t_counted_object
 {
 public:
 	bool append(std::streambuf& stream); // adds what another campaign has kept
+	void distribute_human_heroes();
 
 private:
 	std::vector<t_carryover_artifact>                   m_artifacts[k_artifact_type_count];

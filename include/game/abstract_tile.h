@@ -7,6 +7,7 @@
 #define ABSTRACT_TILE_H
 
 #include <assert.h>
+#include <streambuf>
 #include <vector>
 
 #include "copy_on_write_ptr.h"
@@ -50,6 +51,7 @@ public:
 		return m_transition_info->terrain_transitions.size();
 	}
 	t_tile_visibility get_visibility(int player_number) const;
+	bool              read(std::streambuf& stream, int version);
 
 protected:
 	~t_abstract_tile()
@@ -69,6 +71,21 @@ private:
 	unsigned                               m_terrain_data : 11;
 	unsigned                               m_visibility_data : 21;
 	t_copy_on_write_ptr<t_transition_info> m_transition_info;
+};
+
+class t_abstract_tile_vertex
+{
+public:
+	t_abstract_tile_vertex();
+
+	int get_height() const
+	{
+		return m_height;
+	}
+
+protected:
+	unsigned short m_height;
+	unsigned short m_light;
 };
 
 #endif

@@ -12,6 +12,7 @@
 #include "screen_point.h"
 #include "screen_rect.h"
 #include "shared_ptr.h"
+#include "uncopyable.h"
 #include "vector_set.h"
 
 class t_abstract_adv_object;
@@ -42,7 +43,7 @@ protected:
 	}
 };
 
-class t_map_renderer
+class t_map_renderer : private t_uncopyable
 {
 public:
 	// Tells which objects the mouse shall not find.

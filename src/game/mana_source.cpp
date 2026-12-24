@@ -1,0 +1,232 @@
+#include "precompiled.h"
+
+#include "mana_source.h"
+
+#include "adventure_frame.h"
+#include "adventure_sounds.h"
+#include "army.h"
+#include "basic_dialog.h"
+#include "bitmap_group_cache.h"
+#include "bitmap_group_window.h"
+#include "creature_icon_window.h"
+#include "external_string.h"
+#include "format_string.h"
+#include "hero.h"
+#include "hero_keyword_replacer.h"
+#include "mouse_event.h"
+#include "music.h"
+#include "object_registration.h"
+#include "player.h"
+#include "simple_dialog.h"
+#include "sound.h"
+#include "sound_configurations.h"
+#include "standard_fonts.h"
+#include "text_window.h"
+#include "va.h"
+
+namespace
+{
+	int const k_charge_rates[] = { 35, 50, 65, 80, 100 };
+
+	DATA(0x00abe5a4)
+	t_object_registration<t_mana_source> k_registration(k_adv_object_mana_recharger);
+}
+
+extern t_bitmap_group_cache    k_stat_icons_82;
+extern t_external_string const k_text_spell_points;
+
+VA(0x00778c10, 0x111)
+t_mana_source::t_mana_source(std::string const& model_name)
+	: t_stationary_adventure_object(model_name)
+{
+}
+
+// Puts the portrait of the hero with the points above it into the dialog.
+static void show_bonus(t_hero* hero, int bonus, t_basic_dialog* dialog)
+{
+	t_screen_point               point;
+	t_window*                    window = new t_window(t_screen_rect(0, 0, 0, 0), t_window::k_invisible, dialog);
+	t_cached_ptr<t_bitmap_group> bitmaps;
+	std::string                  text;
+
+	bitmaps = k_stat_icons_82.get();
+
+	t_bitmap_group_window* icon = new t_bitmap_group_window(bitmaps, t_screen_point(0, 0), "spell_points", window);
+
+	text = format_string("%+i %s", bonus, k_text_spell_points.c_str());
+	point.x = icon->get_width() / 2;
+	point.y = icon->get_height() + 5;
+
+	t_screen_rect rect(0, icon->get_height() + 5, icon->get_width(), icon->get_height() + 23);
+
+	text = format_string("+%i", bonus);
+
+	t_text_window* label = new t_text_window(get_font(rect.height()), rect, window, text,
+	                                         t_pixel_24(0, 0, 0), false, false);
+
+	label->set_drop_shadow(false, t_pixel_24(0, 0, 0));
+	label->set_center_horizontal(true);
+	point.y = rect.bottom + 5;
+	rect = t_screen_rect(0, 0, 52, 52);
+
+	t_creature_icon_window* portrait = new t_creature_icon_window(rect, window, hero, false);
+
+	rect = portrait->get_client_rect();
+	rect -= t_screen_point(rect.width() / 2, 0);
+	rect += point;
+	portrait->move(rect, true);
+	window->set_size_from_children();
+	dialog->add_display_window(window, hero->get_name(false, -1));
+}
+
+VA(0x00778dc0, 0xc33)
+void t_mana_source::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
+                                     t_adventure_frame* frame)
+{
+	t_creature_array&    creatures = army->get_creatures();
+	std::vector<t_hero*> heroes;
+	int                  charge_rate = get_charge_rate();
+	bool                 has_heroes = false;
+	t_basic_dialog*      dialog = 0;
+	int                  i;
+
+	if (!army->get_owner()->is_computer())
+	{
+		dialog = new t_basic_dialog(0);
+		dialog->add_ok_button();
+	}
+	for (i = 0; i < t_creature_array::k_size; i++)
+	{
+		t_hero* hero = creatures[i].get_hero();
+
+		if (hero == 0)
+			continue;
+		has_heroes = true;
+		if (hero->is_dead())
+			continue;
+
+		int spell_points = hero->get_spell_points();
+		int maximum = hero->get_maximum_spell_points();
+		int level = hero->get_well_recharge_level();
+
+		if (level >= charge_rate)
+			continue;
+
+		int bonus = (charge_rate - level) * maximum / 100;
+		int new_spell_points = spell_points + bonus;
+
+		if (new_spell_points > maximum)
+		{
+			new_spell_points = maximum;
+			bonus = maximum - spell_points;
+		}
+		if (bonus <= 0)
+			continue;
+		hero->set_spell_points(new_spell_points);
+		hero->set_well_recharge_level(level + bonus * 100 / maximum);
+		heroes.push_back(hero);
+		if (dialog != 0)
+			show_bonus(hero, bonus, dialog);
+	}
+	if (!army->get_owner()->is_computer())
+	{
+		t_sound_cache music = get_music_playing();
+
+		stop_music();
+		get_dialog_sound(k_dialog_sound_mana)->play(get_sound_volume(), false, false);
+		if (!has_heroes)
+		{
+			ok_dialog(replace_text(get_text("no_heroes")), get_dialog_bottom(point), "", false);
+			play_music(music);
+			return;
+		}
+		if (heroes.size() == 0)
+		{
+			ok_dialog(replace_text(get_text("full")), get_dialog_bottom(point), "", false);
+			play_music(music);
+			return;
+		}
+
+		std::string text;
+		std::string charge = format_string("%i%%", get_charge_rate());
+
+		text = replace_keywords(get_text("initial"), heroes);
+		text = replace_text(text);
+		get_adventure_frame()->update();
+		dialog->set_text(text, k_justify_center);
+		dialog->set_title(get_name());
+		dialog->open(get_dialog_bottom(point), true, k_align_bottom, false);
+		dialog->run_modal(false);
+		play_music(music);
+	}
+}
+
+int t_mana_source::get_charge_rate() const
+{
+	int type = get_major_subtype();
+
+	assert(type < sizeof(k_charge_rates) / sizeof(k_charge_rates[0]));
+	return k_charge_rates[type];
+}
+
+VA(0x00779a00, 0x8a)
+bool t_mana_source::benefits(t_army* army) const
+{
+	int i;
+
+	if (army == 0)
+		return false;
+
+	int               charge_rate = get_charge_rate();
+	t_creature_array& creatures = army->get_creatures();
+
+	for (i = 0; i < t_creature_array::k_size; i++)
+	{
+		t_hero* hero = creatures[i].get_hero();
+
+		if (hero == 0)
+			continue;
+
+		int spell_points = hero->get_spell_points();
+		int maximum = hero->get_maximum_spell_points();
+		int level = hero->get_well_recharge_level();
+
+		if (spell_points < maximum && level < get_charge_rate())
+			return true;
+	}
+	return false;
+}
+
+extern t_external_string const k_text_no_benefit("no_benefit.object");
+
+VA(0x00779ba0, 0x187)
+std::string t_mana_source::get_balloon_help() const
+{
+	t_adventure_frame* frame = get_adventure_frame();
+	std::string        result = t_stationary_adventure_object::get_name();
+
+	if (!benefits(frame->get_selected_army()))
+		result += " " + k_text_no_benefit.get();
+	return result;
+}
+
+VA(0x00779d30, 0x1e3)
+std::string t_mana_source::replace_text(std::string const& text) const
+{
+	std::string percentage = format_string("%i%%", get_charge_rate());
+
+	return replace_keywords(text, "%object_name", t_stationary_adventure_object::get_name(), "%percentage", percentage);
+}
+
+VA(0x00779f20, 0x225)
+void t_mana_source::right_click(t_mouse_event const& event, t_adventure_frame* frame)
+{
+	std::string text;
+
+	if (!benefits(frame->get_selected_army()))
+		text = get_text("help_visited");
+	else
+		text = get_text("help");
+	text = replace_text(text);
+	show_popup_text(text, event.screen_point);
+}

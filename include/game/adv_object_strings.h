@@ -1,6 +1,6 @@
 // The texts of the objects of the adventure map.
 //
-// Evidence: only what the towns use is described. The debug map has the function.
+// Evidence: the debug map has the functions.
 #ifndef ADV_OBJECT_STRINGS_H
 #define ADV_OBJECT_STRINGS_H
 
@@ -8,6 +8,8 @@
 
 class t_qualified_adv_object_type;
 
+// The name of the kind of object.
+std::string get_name(t_qualified_adv_object_type const& type);
 std::string get_string(t_qualified_adv_object_type const& type, std::string keyword);
 
 #endif

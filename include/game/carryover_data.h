@@ -25,8 +25,8 @@ private:
 
 struct t_scenario_score
 {
-	int m_unknown_0;
-	int m_unknown_4;
+	int score;
+	int days;
 };
 
 // Evidence: the constructor, a copy of which stands in create_carryover_data (0x005aa580), gives the size 0x1008 and the
@@ -44,6 +44,10 @@ public:
 	void add_for_human(t_counted_ptr<t_hero_carryover_data> hero);
 	bool append(std::streambuf& stream); // adds what another campaign has kept
 	void distribute_human_heroes();
+	t_scenario_score get_scenario_score(int map_number) const
+	{
+		return m_scenario_scores[map_number];
+	}
 	std::vector<t_carryover_artifact> retrieve_artifacts(t_artifact_set const& artifacts);
 	// The hero is no longer there afterwards; 0 if there is none.
 	t_counted_ptr<t_hero_carryover_data> retrieve_most_powerful_hero(t_player_color color);

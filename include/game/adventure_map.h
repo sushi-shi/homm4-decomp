@@ -29,6 +29,7 @@
 #include "difficulty.h"
 #include "global_event.h"
 #include "isometric_map.h"
+#include "map_size.h"
 #include "obelisk_data.h"
 #include "obelisk_marker.h"
 #include "path_search_type.h"
@@ -39,7 +40,12 @@
 #include "spell.h"
 #include "spell_ai_importance_map.h"
 #include "uncopyable.h"
+#include "vector_set.h"
 
+class t_adv_teleporter_exit;
+class t_adventure_object_cache_manager;
+class t_gateway;
+class t_visibility_point;
 class t_adventure_ai;
 class t_adventure_frame;
 class t_adventure_map_window;
@@ -77,7 +83,8 @@ public:
 	t_player const& get_current_player() const;
 	int             get_current_player_number() const;
 	t_player&       get_current_player();
-	t_adventure_ai& get_ai();
+	t_adventure_ai&       get_ai();
+	t_adventure_ai const& get_ai() const;
 	t_player& get_local_player() const
 	{
 		return *m_players[m_local_player];
@@ -151,7 +158,10 @@ public:
 	}
 	bool            can_place_new_boat(t_adv_map_point const& point, bool ignore_objects) const;
 	bool            is_game_over();
+	void            clear_saved_combat();
+	void            post_trigger(t_army* army, t_adventure_object* object, t_adventure_frame* frame);
 	void            process_continuous_events(t_adventure_frame* frame);
+	void            resume_turn(t_adventure_frame* frame); // after a combat
 	void            process_triggerable_events(std::string const& name, t_adventure_frame* frame);
 	void            remove_by_deletion_marker(std::string const& name); // removes the objects with this marker
 	void            set_boolean_script_variable(std::string const& name, bool value);
@@ -165,6 +175,31 @@ public:
 	                   bool is_multi_scenario, bool can_choose_position, t_progress_handler* handler, t_player_setup const* setups,
 	                   t_difficulty difficulty, int unknown_9f8, t_counted_ptr<t_carryover_data> carryover_data,
 	                   bool guards_can_move, bool unknown_618);
+	void                              add_gateway(t_counted_ptr<t_gateway> const& gateway);
+	void                              add_teleporter_exit(t_counted_ptr<t_adv_teleporter_exit> const& exit);
+	std::vector<t_counted_ptr<t_gateway> >             get_gateways(int color);
+	std::vector<t_counted_ptr<t_adv_teleporter_exit> > get_teleporter_exits(int color);
+	void                              remove_gateway(t_counted_ptr<t_gateway> const& gateway);
+	void                              remove_teleporter_exit(t_counted_ptr<t_adv_teleporter_exit> const& exit);
+	void                              activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
+	                                                   t_adventure_frame* frame);
+	t_adventure_object*               get_adventure_object_with_gid(unsigned int const& global_id);
+	t_adventure_object_cache_manager* get_cache_manager();
+	unsigned int    get_new_global_id()
+	{
+		return m_global_id_factory.get_new_id();
+	}
+	// The object that an army sets off when it comes to the point from the direction.
+	t_adventure_object* get_trigger_object(t_adv_map_point const& point, t_direction direction, t_creature_array const* army) const;
+	// The points whose visibility changes come into the set.
+	void increase_visibility(int team, t_level_map_point_2d const& point, t_map_point_2d const& size, int scouting_range,
+	                         int attack_range, t_skill_mastery anti_stealth, t_vector_set<t_visibility_point>& changes);
+	bool is_ramp_open(t_adv_map_point const& point, t_direction direction) const;
+	void on_visibility_changed(int team, int level, t_vector_set<t_visibility_point>& changes);
+	void remove_visibility(int team, t_level_map_point_2d const& point, t_map_point_2d const& size, int scouting_range,
+	                       t_vector_set<t_visibility_point>& changes);
+	void remove_object(t_adventure_object* object);
+	void remove_object(unsigned int const& global_id);
 	void            remove(t_army* army);
 	void            remove(t_ownable_garrisonable_adv_object* garrison);
 	void            remove(t_town* town);
@@ -221,6 +256,20 @@ public:
 
 		return !tile.is_land();
 	}
+	bool is_cheater() const
+	{
+		return m_is_cheater;
+	}
+	void set_cheater(bool is_cheater)
+	{
+		m_is_cheater = is_cheater;
+	}
+	t_campaign_file_ref const& get_file_ref() const
+	{
+		return m_campaign;
+	}
+	t_artifact_type             get_random_artifact(t_artifact_level level);
+	t_artifact_type             get_random_artifact(t_artifact_level const* levels, int count);
 	int get_local_player_number() const
 	{
 		return m_local_player;
@@ -232,6 +281,18 @@ public:
 	t_artifact_set const& get_carry_in_artifacts() const
 	{
 		return m_carry_in_artifacts;
+	}
+	t_map_size get_map_size_type() const
+	{
+		int size = get_size();
+
+		if (size <= 76)
+			return k_map_size_small;
+		if (size <= 152)
+			return k_map_size_medium;
+		if (size <= 228)
+			return k_map_size_large;
+		return k_map_size_extra_large;
 	}
 	bool is_multi_scenario() const // part of a campaign
 	{
@@ -272,6 +333,7 @@ public:
 	{
 		return m_players.size();
 	}
+	float        get_percent_explored(int team) const; // 1 for all of the map
 	int          get_team_lighthouse_count(int player_number) const;
 	bool         has_human_players(int team) const;
 	int          which_team_owns_all_towns() const; // -1 if there is none
@@ -319,6 +381,10 @@ protected:
 	void store_carry_out_data();
 
 private:
+	friend class t_adventure_object;
+
+	int place_object(t_adventure_object* object, t_adv_map_point point); // returns its number
+
 	typedef std::map<unsigned int, t_counted_ptr<t_adventure_object> > t_global_id_map;
 	typedef std::vector<t_counted_ptr<t_global_continuous_event> >  t_continuous_event_vector;
 	typedef std::vector<t_counted_ptr<t_global_placed_event> >      t_placed_event_vector;
@@ -348,7 +414,9 @@ private:
 	t_counted_ptr<t_carryover_data>       m_carry_in_data;  // as it came from the map before
 	t_counted_ptr<t_carryover_data>       m_carry_out_data; // what is left of it, and at the end what goes on
 	bool                                  m_is_carry_out_data_stored;
-	char                                  m_unknown_d9[0x13];
+	char                                  m_unknown_d9[7];
+	bool                                  m_is_cheater;
+	char                                  m_unknown_e1[0xb];
 	int                                   m_day;
 	t_default_hero_list                   m_default_heroes;
 	char                                  m_unknown_120[0x10];
@@ -391,8 +459,8 @@ private:
 	char                                  m_unknown_650[4];
 	t_scenario_cut_scene_info             m_prologue;
 	bool                                  m_is_recording_events;
-	char                                  m_unknown_66d[0x43];
-	int                                   m_next_single_use_id;
+	char                                  m_unknown_66d[0x40];
+	int                                   m_next_single_use_id; // at 0x6b0
 	t_spell_ai_importance_map             m_unknown_6b4;
 	int                                   m_spell_counts[k_spell_count]; // how many mage guilds have the spell
 	bool                                  m_standard_victory_condition;

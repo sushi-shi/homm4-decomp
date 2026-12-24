@@ -25,7 +25,15 @@ public:
 	int operator()(int maximum, int creature_id_1, int creature_id_2, int purpose);
 	int operator()(int minimum, int maximum, int creature_id_1, int creature_id_2, int purpose);
 
+	long get_seed() const
+	{
+		return m_seed;
+	}
 	void set_seed(long seed);
+
+private:
+	t_battlefield const* m_battlefield;
+	long                 m_seed;
 };
 
 #endif

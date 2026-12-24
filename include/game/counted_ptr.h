@@ -122,4 +122,54 @@ public:
 	}
 };
 
+// The same for an object that is not to be changed.
+//
+// Evidence: the debug build has the constructors, the assignments, get, operator-> and the conversion of six instances.
+template <class t_type>
+class t_counted_const_ptr : public t_counted_ptr_base
+{
+public:
+	t_counted_const_ptr()
+	{
+	}
+	t_counted_const_ptr(t_type const* object)
+		: t_counted_ptr_base(object)
+	{
+	}
+	t_counted_const_ptr(t_counted_ptr<t_type> const& other)
+		: t_counted_ptr_base(other)
+	{
+	}
+	t_counted_const_ptr(t_counted_const_ptr const& other)
+		: t_counted_ptr_base(other)
+	{
+	}
+
+	t_counted_const_ptr& operator=(t_type const* object)
+	{
+		return static_cast<t_counted_const_ptr&>(t_counted_ptr_base::operator=(object));
+	}
+	t_counted_const_ptr& operator=(t_counted_const_ptr const& other)
+	{
+		return static_cast<t_counted_const_ptr&>(t_counted_ptr_base::operator=(other));
+	}
+
+	t_type const* get() const
+	{
+		return (t_type const*)m_object;
+	}
+	t_type const& operator*() const
+	{
+		return *(t_type const*)m_object;
+	}
+	t_type const* operator->() const
+	{
+		return (t_type const*)m_object;
+	}
+	operator t_type const*() const
+	{
+		return (t_type const*)m_object;
+	}
+};
+
 #endif

@@ -843,7 +843,7 @@ float t_creature_stack::ai_value() const
 		modifier += ai_bonus_for_luck(m_bonuses[k_stat_luck]);
 	if (m_bonuses[k_stat_morale] != 0)
 		modifier += ai_bonus_for_morale(m_bonuses[k_stat_morale]);
-	return get_experience_value(get_number()) * k_ai_value_of_experience * modifier;
+	return get_experience_value(get_number()) * k_ai_creature_value_modifier * modifier;
 }
 
 VA(0x00652450, 0x98)
@@ -859,7 +859,7 @@ float t_creature_stack::ai_value(t_creature_array const* army) const
 
 		modifier += ai_bonus_for_morale(cache.get_alignment_modifier(army, get_alignment()) + m_bonuses[k_stat_morale]);
 	}
-	return get_experience_value(get_number()) * k_ai_value_of_experience * modifier;
+	return get_experience_value(get_number()) * k_ai_creature_value_modifier * modifier;
 }
 
 VA(0x006524f0, 0x148)

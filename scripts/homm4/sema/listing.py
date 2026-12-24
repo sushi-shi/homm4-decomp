@@ -14,6 +14,8 @@ import re
 
 _SYMBOL_TITLE = re.compile(r"^\s*[0-9a-fA-F]+ <(.+)>:$")
 
+_HEX_MNEMONICS = {"fadd"}        # which look like two bytes
+
 _HEAD = re.compile(r"^\s*([0-9a-f]+):\s*(?:[0-9a-f]{2} ?)*\s*$")
 
 
@@ -26,7 +28,7 @@ def parse_ins(ln: str):
         return None
     off = int(parts[0].split(":", 1)[0].strip(), 16)
     body = [part.strip() for part in parts[1:] if part.strip()]
-    if body and re.fullmatch(r"(?:[0-9a-fA-F]{2}\s*)+", body[0]):
+    if body and body[0] not in _HEX_MNEMONICS and re.fullmatch(r"(?:[0-9a-fA-F]{2}\s*)+", body[0]):
         body.pop(0)
     return (off, " ".join(body)) if body else None
 
@@ -95,7 +97,7 @@ def _parse_row(ln: str):
         return None
     raw = bytes.fromhex(re.sub(r"\s", "", match.group(2)))
     body = [part.strip() for part in rest if part.strip()]
-    if body and re.fullmatch(r"(?:[0-9a-fA-F]{2}\s*)+", body[0]):
+    if body and body[0] not in _HEX_MNEMONICS and re.fullmatch(r"(?:[0-9a-fA-F]{2}\s*)+", body[0]):
         body.pop(0)
     if not body:
         return None

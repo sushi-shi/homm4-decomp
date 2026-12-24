@@ -45,7 +45,9 @@ public:
 	void                    reset_pathfinder();
 	void                    select_army(t_army* army);
 	void                    select_town(t_town* town, bool unknown);
+	void                    set_in_combat(bool in_combat); // the name is that of homm4-symbols
 	void                    update();
+	void                    set_view_level(int level);
 	void                    update_armies();
 	void                    update_army();
 	bool                    update_army(t_army* army);

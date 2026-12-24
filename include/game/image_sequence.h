@@ -192,6 +192,14 @@ public:
 		m_base_shadow = -1;
 		m_draw_base_frame = true;
 	}
+	t_image_sequence_base(t_image_sequence_base_base const& sequence, t_group const& frames)
+		: t_image_sequence_base_base(sequence), m_frames(frames)
+	{
+		m_sequence_type = sequence.get_sequence_type();
+		m_base_frame = sequence.get_base_frame();
+		m_base_shadow = sequence.get_base_shadow();
+		m_draw_base_frame = true;
+	}
 
 	// 0 for a frame without a layer.
 	t_bitmap_layer const* get_frame_ptr(int frame_num) const
@@ -260,6 +268,11 @@ class t_image_sequence : public t_image_sequence_base<t_bitmap_group>
 {
 public:
 	t_image_sequence()
+	{
+	}
+	// The same frames, cut from the layers of another image.
+	t_image_sequence(t_image_sequence_base_base const& sequence, t_bitmap_group const& frames)
+		: t_image_sequence_base<t_bitmap_group>(sequence, frames)
 	{
 	}
 	t_image_sequence(t_image_sequence_24 const& sequence, t_screen_point const& offset);

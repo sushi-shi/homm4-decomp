@@ -84,6 +84,12 @@ inline int alpha_8(int color)
 	return (color & g_alpha_half_mask) >> 1;
 }
 
+// A color with a quarter of its brightness.
+inline int alpha_4(int color)
+{
+	return (color & g_alpha_4th_mask) >> 2;
+}
+
 // Mixes a color into another one; an opacity of 15 covers it.
 inline int alpha_blend16(int background, int color, int opacity)
 {

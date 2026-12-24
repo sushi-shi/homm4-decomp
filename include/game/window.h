@@ -156,7 +156,11 @@ private:
 	bool                          m_has_mouse;
 	bool                          m_is_open;
 	t_window_clip_list            m_transparent_regions;
-	t_window*                     m_parent;
+
+protected:
+	t_window*                     m_parent; // the dialog for the score of a campaign reads it
+
+private:
 	std::string                   m_right_click_text;
 	t_screen_rect                 m_screen_rect;
 	bool                          m_is_visible;

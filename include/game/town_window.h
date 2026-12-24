@@ -1,14 +1,15 @@
-// The screen of a town.
+// The window of a town.
 //
-// Evidence: only what the dialogs of a town use is described; the place of the frame comes from their constructors.
+// Evidence: partial, only what the dialogs of the town use. The functions are not written yet.
 #ifndef TOWN_WINDOW_H
 #define TOWN_WINDOW_H
 
+#include "adventure_frame_listener.h"
 #include "window.h"
 
 class t_adventure_frame;
 
-class t_town_window : public t_window
+class t_town_window : public t_window, public t_adventure_frame_listener
 {
 public:
 	t_adventure_frame* get_adventure_frame() const
@@ -16,8 +17,7 @@ public:
 		return m_adventure_frame;
 	}
 
-private:
-	char               m_unknown_c4[8];
+protected:
 	t_adventure_frame* m_adventure_frame;
 };
 

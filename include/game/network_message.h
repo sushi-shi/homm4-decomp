@@ -30,7 +30,10 @@ enum t_network_message_type
 	k_message_army_reduced = 38,   // followed by the two groups after the choice
 	k_message_town_lost = 39,       // followed by the name of the town
 	k_message_caravans_killed = 40, // followed by the name of the town, a flag and the heroes
-	k_message_player_funds = 41
+	k_message_player_funds = 41,
+	k_message_necromancy_results = 48,
+	k_message_gateway_battle = 52, // see gateway_base.h
+	k_message_cast_spell = 58
 };
 
 #endif

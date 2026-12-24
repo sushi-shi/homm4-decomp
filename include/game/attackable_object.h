@@ -22,8 +22,9 @@ class t_attackable_object : virtual public t_abstract_target, virtual public t_h
 {
 public:
 	t_attackable_object()
-		: m_is_elevated(false), m_new_damage(0)
 	{
+		m_is_elevated = false;
+		m_new_damage = 0;
 	}
 
 	// Returns the damage that the object can still take.
@@ -53,6 +54,10 @@ public:
 		return m_new_damage;
 	}
 	bool is_awake() const;
+	bool is_in_tower() const
+	{
+		return m_is_elevated;
+	}
 	void on_battlefield_destruction_attackable_object();
 
 protected:

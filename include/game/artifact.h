@@ -86,6 +86,10 @@ public:
 	{
 		return m_help_text;
 	}
+	t_artifact_level get_level() const
+	{
+		return m_level;
+	}
 	t_artifact_type get_icon() const
 	{
 		return m_icon;

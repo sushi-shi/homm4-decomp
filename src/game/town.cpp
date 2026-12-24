@@ -3007,37 +3007,37 @@ bool t_town::find_new_ship_position(t_adv_map_point& result, bool ignore_objects
 
 	result.level = get_position().level;
 	result.on_bridge = false;
-	rect.top = position.row + size.row;
-	rect.left = position.column - 3;
-	rect.bottom = rect.top + 3;
-	rect.right = position.column + size.column + 3;
+	rect.top_left.row = position.row + size.row;
+	rect.top_left.column = position.column - 3;
+	rect.bottom_right.row = rect.top() + 3;
+	rect.bottom_right.column = position.column + size.column + 3;
 	if (::find_new_ship_position(m_map, result, rect, ignore_objects))
 		return true;
-	rect.top = position.row - 3;
-	rect.left = position.column + size.column;
-	rect.bottom = position.row + size.row;
-	rect.right = rect.left + 3;
+	rect.top_left.row = position.row - 3;
+	rect.top_left.column = position.column + size.column;
+	rect.bottom_right.row = position.row + size.row;
+	rect.bottom_right.column = rect.left() + 3;
 	if (::find_new_ship_position(m_map, result, rect, ignore_objects))
 		return true;
-	rect.top = position.row;
-	rect.left = position.column - 3;
-	rect.bottom = position.row + size.row;
-	rect.right = position.column;
+	rect.top_left.row = position.row;
+	rect.top_left.column = position.column - 3;
+	rect.bottom_right.row = position.row + size.row;
+	rect.bottom_right.column = position.column;
 	if (::find_new_ship_position(m_map, result, rect, ignore_objects))
 		return true;
-	rect.top = position.row - 3;
-	rect.left = position.column - 3;
-	rect.bottom = position.row;
-	rect.right = position.column + size.column;
+	rect.top_left.row = position.row - 3;
+	rect.top_left.column = position.column - 3;
+	rect.bottom_right.row = position.row;
+	rect.bottom_right.column = position.column + size.column;
 	return ::find_new_ship_position(m_map, result, rect, ignore_objects);
 }
 
 static bool find_new_ship_position(t_adventure_map const* map, t_adv_map_point& result, t_map_rect_2d const& rect,
                                    bool ignore_objects)
 {
-	for (result.row = rect.top; result.row < rect.bottom; result.row++)
+	for (result.row = rect.top(); result.row < rect.bottom(); result.row++)
 	{
-		for (result.column = rect.left; result.column < rect.right; result.column++)
+		for (result.column = rect.left(); result.column < rect.right(); result.column++)
 		{
 			if (map->can_place_new_boat(result, ignore_objects))
 				return true;
@@ -3081,25 +3081,25 @@ void t_town::pathing_destination_query(t_adventure_path_point const& point, t_ad
 		t_level_map_point_2d position = get_position();
 		t_map_point_2d       size = get_footprint().get_size();
 
-		rect.top = position.row + size.row;
-		rect.left = position.column - 3;
-		rect.bottom = rect.top + 3;
-		rect.right = position.column + size.column + 3;
+		rect.top_left.row = position.row + size.row;
+		rect.top_left.column = position.column - 3;
+		rect.bottom_right.row = rect.top() + 3;
+		rect.bottom_right.column = position.column + size.column + 3;
 		add_pathing_destinations(m_map, position.level, point, finder, rect);
-		rect.top = position.row - 3;
-		rect.left = position.column + size.column;
-		rect.bottom = position.row + size.row;
-		rect.right = rect.left + 3;
+		rect.top_left.row = position.row - 3;
+		rect.top_left.column = position.column + size.column;
+		rect.bottom_right.row = position.row + size.row;
+		rect.bottom_right.column = rect.left() + 3;
 		add_pathing_destinations(m_map, position.level, point, finder, rect);
-		rect.top = position.row;
-		rect.left = position.column - 3;
-		rect.bottom = position.row + size.row;
-		rect.right = position.column;
+		rect.top_left.row = position.row;
+		rect.top_left.column = position.column - 3;
+		rect.bottom_right.row = position.row + size.row;
+		rect.bottom_right.column = position.column;
 		add_pathing_destinations(m_map, position.level, point, finder, rect);
-		rect.top = position.row - 3;
-		rect.left = position.column - 3;
-		rect.bottom = position.row;
-		rect.right = position.column + size.column;
+		rect.top_left.row = position.row - 3;
+		rect.top_left.column = position.column - 3;
+		rect.bottom_right.row = position.row;
+		rect.bottom_right.column = position.column + size.column;
 		add_pathing_destinations(m_map, position.level, point, finder, rect);
 	}
 }
@@ -3111,9 +3111,9 @@ static void add_pathing_destinations(t_adventure_map const* map, int level, t_ad
 
 	destination.level = level;
 	destination.on_bridge = false;
-	for (destination.row = rect.top; destination.row < rect.bottom; destination.row++)
+	for (destination.row = rect.top(); destination.row < rect.bottom(); destination.row++)
 	{
-		for (destination.column = rect.left; destination.column < rect.right; destination.column++)
+		for (destination.column = rect.left(); destination.column < rect.right(); destination.column++)
 		{
 			if (map->can_place_new_boat(destination, false))
 				finder.push(destination, point, point.unknown_2c, 0, 0, k_army_path_state_2);

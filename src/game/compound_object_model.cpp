@@ -1,0 +1,176 @@
+// The segments of an object of the battlefield.
+#include "precompiled.h"
+#include "compound_object_model.h"
+
+#include "battlefield_size.h"
+#include "bitmap_group.h"
+#include "bitmap_group_24.h"
+#include "bitmap_layer.h"
+#include "rational.h"
+#include "scale_bitmap.h"
+#include "va.h"
+
+t_object_segment::t_object_segment(t_combat_object_model_root const& model, int footprint_size, t_map_point_2d const& offset,
+                                   t_image_sequence_base_base const& sequence, t_bitmap_group const& frames)
+	: t_image_sequence(sequence, frames), t_combat_object_model_root(model)
+{
+	m_footprint_size = footprint_size;
+	m_segment_offset = offset;
+}
+
+VA(0x00638af0, 0x85)
+t_screen_point get_base_point(t_map_point_3d const& point, double scale)
+{
+	t_screen_point result;
+
+	result.x = (point.column << 4) * scale - (point.row << 4) * scale;
+	result.y = ((double)(point.row << 3) + (double)(point.column << 3)) * scale;
+	result.y = result.y - point.height * scale;
+	return result;
+}
+
+VA(0x00638b80, 0xb70)
+t_compound_object_model::t_compound_object_model(t_combat_object_model_24 const& model, double scale)
+{
+	t_bitmap_group frames;
+
+	m_type = model.get_type();
+	if (scale == 1.0)
+		frames = t_bitmap_group(model.get_frames());
+	else
+	{
+		t_bitmap_group_24 frames_24 = model.get_frames();
+
+		frames_24.offset(model.get_offset());
+		scale_group(frames_24, frames, scale);
+		frames.offset(-model.get_offset());
+	}
+	m_footprint_size = model.get_footprint_size();
+
+	int segment_size;
+
+	if (model.blocks_movement() || model.is_underlay() || model.get_type() == k_obstacle_special
+	    || model.get_type() == k_obstacle_castle_tower)
+		segment_size = greatest_common_divisor(m_footprint_size.row, m_footprint_size.column);
+	else
+		segment_size = 1;
+	if (segment_size == m_footprint_size.row && segment_size == m_footprint_size.column || m_footprint_size.row == 0
+	    || m_footprint_size.column == 0)
+	{
+		m_segments.push_back(new t_object_segment(model, segment_size, t_map_point_2d(0, 0), model, frames));
+		return;
+	}
+
+	t_map_point_3d             point;
+	t_screen_rect              rect = frames.get_rect();
+	t_screen_point             origin;
+	std::vector<t_bitmap_line> lines;
+	int                        width = rect.width();
+
+	point.height = model.get_height();
+	for (point.row = 0; point.row < m_footprint_size.row; point.row += segment_size)
+	{
+		for (point.column = 0; point.column < m_footprint_size.column; point.column += segment_size)
+		{
+			t_screen_point top_point = get_base_point(point, scale) - model.get_offset();
+			t_screen_point left_point = get_base_point(point + t_map_point_2d(segment_size, 0), scale) - model.get_offset();
+			t_screen_point right_point = get_base_point(point + t_map_point_2d(0, segment_size), scale) - model.get_offset();
+			t_screen_point bottom_point
+			    = get_base_point(point + t_map_point_2d(segment_size, segment_size), scale) - model.get_offset();
+			t_bitmap_line line;
+			int           top_x;
+			int           left_x;
+			int           right_x;
+			int           y;
+			int           i;
+
+			lines.clear();
+			origin.x = rect.left;
+			top_x = top_point.x - rect.left;
+			left_x = left_point.x - rect.left;
+			right_x = right_point.x - rect.left;
+			if (point.row == 0 && point.column == 0)
+			{
+				line.left = 0;
+				line.right = width;
+				origin.y = rect.top;
+				for (y = rect.top; y < top_point.y; y++)
+					lines.push_back(line);
+			}
+			else
+				origin.y = top_point.y;
+
+			int upper_height = left_point.y - top_point.y;
+
+			for (i = 0; i < upper_height; i++)
+			{
+				int distance = (i + 1) * 2 * scale;
+
+				if (point.column == 0)
+					line.left = 0;
+				else
+					line.left = top_x - distance;
+				if (point.row == 0)
+					line.right = width;
+				else
+					line.right = top_x + distance;
+				lines.push_back(line);
+			}
+
+			int lower_height = bottom_point.y - top_point.y - upper_height;
+
+			for (i = 0; i < lower_height; i++)
+			{
+				int distance = (i + 1) * 2 * scale;
+
+				if (point.row + segment_size != m_footprint_size.row)
+					line.left = left_x + distance;
+				else if (point.column != 0)
+					line.left = left_x;
+				else
+					line.left = 0;
+				if (point.column + segment_size != m_footprint_size.column)
+					line.right = right_x - distance;
+				else if (point.row != 0)
+					line.right = right_x;
+				else
+					line.right = width;
+				lines.push_back(line);
+			}
+			if (point.row + segment_size == m_footprint_size.row || point.column + segment_size == m_footprint_size.column)
+			{
+				if (point.row + segment_size != m_footprint_size.row)
+					line.left = top_x;
+				else if (point.column != 0)
+					line.left = left_x;
+				else
+					line.left = 0;
+				if (point.column + segment_size != m_footprint_size.column)
+					line.right = top_x;
+				else if (point.row != 0)
+					line.right = right_x;
+				else
+					line.right = width;
+				for (y = top_point.y + lower_height + upper_height; y < rect.bottom; y++)
+					lines.push_back(line);
+			}
+
+			t_bitmap_group segment_frames;
+
+			for (i = 0; i < frames.size(); i++)
+				segment_frames.push_back(frames[i].copy(origin, lines));
+			if (segment_frames.get_rect().width() != 0)
+			{
+				t_object_segment* segment = new t_object_segment(model, segment_size, point << 4, model, segment_frames);
+
+				segment->set_offset(t_screen_point(-top_point.x, -(int)(top_point.y + point.height * scale)));
+				m_segments.push_back(segment);
+			}
+		}
+	}
+}
+
+VA(0x00639740, 0x50)
+t_compound_object_model::~t_compound_object_model()
+{
+}

@@ -38,6 +38,7 @@ class t_pointer_cache : public t_abstract_cache<t_type>
 {
 public:
 	t_pointer_cache()
+		: t_abstract_cache<t_type>(0)
 	{
 	}
 	t_pointer_cache(std::string const& name)

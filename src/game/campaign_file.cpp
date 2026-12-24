@@ -5,8 +5,14 @@
 #include <fstream>
 #include <iostream>
 
+#include "resource_traits.h"
 #include "streambuf_operators.h"
 #include "va.h"
+
+DATA(0x0097e530)
+char const t_resource_traits<t_campaign_file>::prefix[] = "game_maps";
+DATA(0x0097e53c)
+char const t_resource_traits<t_campaign_file>::extension[] = "h4c";
 
 namespace
 {

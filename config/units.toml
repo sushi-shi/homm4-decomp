@@ -1333,3 +1333,13 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "map_header"
 source = "src/game/map_header.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_1ad520"
+source = "src/game/campaign_position_choice.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "campaign_file_header"
+source = "src/game/campaign_file_header.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

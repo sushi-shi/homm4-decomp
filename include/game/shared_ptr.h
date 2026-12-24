@@ -67,6 +67,27 @@ public:
 		assign(other.get(), other);
 		return *this;
 	}
+	t_shared_ptr& operator=(t_type* ptr)
+	{
+		if (get() == 0)
+			construct(ptr);
+		else
+		{
+			t_type*                  old_ptr = get();
+			t_shared_ptr_base const* previous = m_previous;
+			t_shared_ptr_base const* next = m_next;
+
+			construct(ptr);
+			if (next == this)
+				delete old_ptr;
+			else
+			{
+				previous->m_next = next;
+				next->m_previous = previous;
+			}
+		}
+		return *this;
+	}
 
 	t_type* get() const
 	{

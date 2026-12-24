@@ -6,6 +6,7 @@
 #ifndef ABSTRACT_COMBAT_OBJECT_H
 #define ABSTRACT_COMBAT_OBJECT_H
 
+#include <list>
 #include <streambuf>
 
 #include "battlefield_size.h"

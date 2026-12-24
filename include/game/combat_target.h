@@ -49,9 +49,9 @@ public:
 		return m_creature;
 	}
 	t_abstract_combat_object* get_object() const; // 0 for a cell
-	t_map_point_2d const&     get_position() const
+	t_map_point_2d const*     get_position() const // 0 for a creature or an object
 	{
-		return m_position;
+		return m_type == k_combat_target_position ? &m_position : 0;
 	}
 	t_combat_target_type get_type() const
 	{

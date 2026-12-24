@@ -84,6 +84,17 @@ public:
 	}
 
 	void                                add(t_combat_creature* creature);
+	void                                begin_spell(t_combat_creature const* target);
+	void                                begin_spell(t_combat_creature const* target, t_handler_1<t_combat_creature&> handler,
+	                                                t_handler_1<t_combat_creature&> end_handler, t_combat_action_message const& message);
+	void                                begin_spell(t_map_point_2d const& target);
+	bool                                cell_hit_test(t_screen_point const& point, t_map_point_2d& cell) const;
+	int                                 compute_terrain_height_under_object(t_abstract_combat_object const& object,
+	                                                                        t_map_point_2d const& position) const;
+	t_mouse_window*                     get_blocked_cursor() const;
+	t_mouse_window*                     get_spell_cannot_cast_cursor() const;
+	t_mouse_window*                     get_spell_cursor() const;
+	void                                select_target(t_combat_creature* target);
 	void                                add_action(t_handler action, bool unknown);
 	void                                add_damage_text(t_combat_creature const& creature, int damage, int losses);
 	void                                add_text(t_abstract_combat_object& object, std::string const& text, t_pixel_24 const& color,
@@ -187,6 +198,10 @@ public:
 	void                                left_button_down(t_screen_point const& point);
 	void                                left_click(t_screen_point const& point);
 	void                                move_object(t_abstract_combat_object& object, t_map_point_3d const& position);
+	void                                move_object(t_abstract_combat_object& object, t_map_point_2d const& position)
+	{
+		move_object(object, t_map_point_3d(position, compute_terrain_height_under_object(object, position)));
+	}
 	t_combat_object_list::iterator       objects_begin()
 	{
 		return m_objects.begin();
@@ -204,6 +219,7 @@ public:
 		return m_objects.end();
 	}
 	void                                place_object(t_counted_ptr<t_abstract_combat_object> object, t_map_point_3d const& position);
+	void                                place_object(t_counted_ptr<t_abstract_combat_object> object, t_map_point_2d const& position);
 	void                                preload(t_combat_actor& actor, t_combat_actor_action_id action, t_direction direction);
 	void                                remove(t_combat_creature* creature);
 	void                                launch_missile(t_missile_type type, t_combat_creature& creature, t_map_point_3d const& start,

@@ -5,6 +5,9 @@
 #ifndef COMBAT_RANDOM_NUMBER_GENERATOR_H
 #define COMBAT_RANDOM_NUMBER_GENERATOR_H
 
+#include <map>
+#include <vector>
+
 class t_battlefield;
 
 // What a number is for. The names are guesses, from the calls.
@@ -47,8 +50,21 @@ public:
 	void set_seed(long seed);
 
 private:
+	struct t_key
+	{
+		unsigned int creature_id_1;
+		int          purpose;
+		unsigned int creature_id_2;
+
+		bool operator<(t_key const& other) const;
+	};
+
+	typedef std::map<t_key, int> t_counts;
+
 	t_battlefield const* m_battlefield;
 	long                 m_seed;
+	t_counts             m_counts; // how many numbers were asked for
+	std::vector<long>    m_seeds;  // after every 128 numbers
 };
 
 #endif

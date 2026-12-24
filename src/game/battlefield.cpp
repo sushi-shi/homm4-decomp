@@ -55,6 +55,7 @@ int get_area_attack_radius(t_combat_creature const& creature)
 	case k_creature_catapult:
 		return 80;
 	case k_creature_cyclops:
+	case k_creature_gargantuan:
 	case k_creature_none:
 		return 128;
 	default:
@@ -67,19 +68,23 @@ bool is_hero_or_catapult(t_combat_creature const& creature)
 {
 	t_creature_type type = creature.get_creature_type();
 
-	return type == k_creature_none || type == k_creature_catapult;
+	if (type == k_creature_none || type == k_creature_catapult)
+		return true;
+	return false;
 }
 
 VA(0x0055e1b0, 0x28)
 t_attack_angle const* t_attack_angle_list::get_closest() const
 {
 	t_attack_angle const* result = 0;
+	const_iterator        angle = begin();
 	const_iterator        stop = end();
 
-	for (const_iterator angle = begin(); angle != stop; ++angle)
+	while (angle != stop)
 	{
 		if (result == 0 || angle->path_cost < result->path_cost)
 			result = angle;
+		++angle;
 	}
 	return result;
 }
@@ -88,12 +93,14 @@ VA(0x0055e1e0, 0x28)
 t_attack_angle const* t_attack_angle_list::get_farthest() const
 {
 	t_attack_angle const* result = 0;
+	const_iterator        angle = begin();
 	const_iterator        stop = end();
 
-	for (const_iterator angle = begin(); angle != stop; ++angle)
+	while (angle != stop)
 	{
 		if (result == 0 || angle->path_cost > result->path_cost)
 			result = angle;
+		++angle;
 	}
 	return result;
 }
@@ -222,8 +229,9 @@ static int find_castle_inside_row(t_combat_castle const& castle, std::vector<t_c
 
 VA(0x0055f840, 0x4b2)
 t_battlefield::t_battlefield(t_creature_array* attacker, t_creature_array* defender, t_combat_escape_data const& escape_data, int seed)
-	: t_idle_processor(0, 20), m_escape_data(&escape_data), m_view_size(k_battlefield_view_800)
+	: t_idle_processor(0, 20), m_escape_data(&escape_data)
 {
+	m_view_size = compute_view_size_id(t_window::get_main_window()->get_client_rect().bottom_right());
 	m_armies[0] = attacker;
 	m_armies[1] = defender;
 	initialize(seed);
@@ -457,21 +465,25 @@ void t_battlefield::initialize_map(t_combat_context& context, t_battlefield_terr
 VA(0x00561bc0, 0x9e)
 static void flatten_area(t_compound_object_model const& model, t_map_point_2d const& position, t_battlefield_terrain_map& map, int height)
 {
-	t_map_rect_2d rect;
-
-	rect.top_left = position;
-	rect.bottom_right = position + (model.get_footprint_size() << 4);
-	rect.top_left = rect.top_left >> 5;
-	rect.bottom_right = (rect.bottom_right + t_map_point_2d(31, 31)) >> 5;
-
+	t_map_point_2d size = model.get_footprint_size();
+	t_map_rect_2d  rect;
 	t_map_point_2d point;
 
-	for (point.row = rect.top_left.row; point.row <= rect.bottom_right.row; point.row++)
+	size <<= 4;
+	rect.top_left = position;
+	rect.bottom_right = position + size;
+	rect.top_left >>= 5;
+	rect.bottom_right.row += 31;
+	rect.bottom_right.column += 31;
+	rect.bottom_right >>= 5;
+
+	for (point.row = rect.top(); point.row <= rect.bottom(); point.row++)
 	{
-		for (point.column = rect.top_left.column; point.column <= rect.bottom_right.column; point.column++)
+		for (point.column = rect.left(); point.column <= rect.right(); point.column++)
 		{
-			if (map.is_valid(point))
-				map.reset_height(point, height);
+			if (!map.is_valid(point))
+				continue;
+			map.reset_height(point, height);
 		}
 	}
 }
@@ -538,21 +550,25 @@ t_combat_window* t_battlefield::get_combat_window() const
 
 static void mark_as_grass(t_compound_object_model const& model, t_map_point_2d const& position, t_battlefield& battlefield)
 {
-	t_map_rect_2d rect;
-
-	rect.top_left = position;
-	rect.bottom_right = position + (model.get_footprint_size() << 4);
-	rect.top_left = rect.top_left >> 4;
-	rect.bottom_right = (rect.bottom_right + t_map_point_2d(15, 15)) >> 4;
-
+	t_map_point_2d size = model.get_footprint_size();
+	t_map_rect_2d  rect;
 	t_map_point_2d point;
 
-	for (point.row = rect.top_left.row; point.row < rect.bottom_right.row; point.row++)
+	size <<= 4;
+	rect.top_left = position;
+	rect.bottom_right = position + size;
+	rect.top_left >>= 4;
+	rect.bottom_right.row += 15;
+	rect.bottom_right.column += 15;
+	rect.bottom_right >>= 4;
+
+	for (point.row = rect.top(); point.row < rect.bottom(); point.row++)
 	{
-		for (point.column = rect.top_left.column; point.column < rect.bottom_right.column; point.column++)
+		for (point.column = rect.left(); point.column < rect.right(); point.column++)
 		{
-			if (battlefield.is_valid(point))
-				battlefield.get_cell(point).set_terrain_type(k_terrain_grass, 0);
+			if (!battlefield.is_valid(point))
+				continue;
+			battlefield.get_cell(point).set_terrain_type(k_terrain_grass, 0);
 		}
 	}
 }
@@ -710,32 +726,39 @@ VA(0x00563010, 0x16c)
 void t_battlefield::set_creature_drawing_order(t_combat_creature& creature)
 {
 	int                              depth = creature.get_depth();
-	t_combat_creature_list::iterator position;
+	t_combat_creature_list::iterator position = m_creatures.begin();
+	t_combat_creature_list::iterator stop = m_creatures.end();
+	t_combat_creature_list::iterator place;
 
-	for (position = m_creatures.begin(); position != m_creatures.end(); ++position)
+	for (; position != stop; ++position)
 	{
 		if (position->get() == &creature)
 			break;
 	}
-	if (position == m_creatures.end())
+	if (position == stop)
 		return;
-	position = m_creatures.erase(position);
-	while (position != m_creatures.begin())
+	place = position;
+	++place;
+	m_creatures.erase(position);
+
+	t_combat_creature_list::iterator start = m_creatures.begin();
+
+	while (place != start)
 	{
-		--position;
-		if (depth <= (*position)->get_depth())
+		--place;
+		if (depth <= (*place)->get_depth())
 		{
-			++position;
+			++place;
 			break;
 		}
 	}
-	while (position != m_creatures.end())
+	stop = m_creatures.end();
+	for (; place != stop; ++place)
 	{
-		if (depth >= (*position)->get_depth())
+		if (depth >= (*place)->get_depth())
 			break;
-		++position;
 	}
-	m_creatures.insert(position, &creature);
+	m_creatures.insert(place, &creature);
 }
 
 VA(0x00563180, 0x56)
@@ -769,12 +792,14 @@ int t_battlefield::compute_terrain_height(t_map_point_2d const& position) const
 		return m_base_height;
 
 	t_quad<t_battlefield_cell_vertex const&> vertices = get_cell_vertex_quad(cell);
-	int                                      left = vertices.top.get_height();
+	int                                      top = vertices.top.get_height();
 	int                                      right = vertices.right.get_height();
+	int                                      left = vertices.left.get_height();
+	int                                      bottom = vertices.bottom.get_height();
 
-	left += (vertices.left.get_height() - left) * offset.row / 16;
-	right += (vertices.bottom.get_height() - right) * offset.row / 16;
-	return left + (right - left) * offset.column / 16;
+	left = (left - top) * offset.row / 16 + top;
+	right = (bottom - right) * offset.row / 16 + right;
+	return (right - left) * offset.column / 16 + left;
 }
 
 VA(0x00563430, 0x39)
@@ -887,7 +912,7 @@ void t_battlefield::on_idle()
 	int                              count = 0;
 	t_combat_creature_list::iterator creature;
 
-	for (creature = m_creatures.begin(); creature != m_creatures.end(); ++creature)
+	for (creature = m_creatures.begin(); creature != m_creatures.end(); creature++)
 	{
 		if ((*creature)->get_number() > 0 && (*creature)->get_current_action() == k_combat_actor_action_wait
 		    && !(*creature)->is_active(k_spell_frozen))
@@ -901,7 +926,7 @@ void t_battlefield::on_idle()
 
 	int index = random(count);
 
-	for (creature = m_creatures.begin(); creature != m_creatures.end(); ++creature)
+	for (creature = m_creatures.begin(); creature != m_creatures.end(); creature++)
 	{
 		if ((*creature)->get_number() > 0 && (*creature)->get_current_action() == k_combat_actor_action_wait
 		    && !(*creature)->is_active(k_spell_frozen))
@@ -927,20 +952,21 @@ void t_battlefield::invalidate(t_abstract_combat_object& object) const
 VA(0x00563a50, 0x9a)
 void t_battlefield::stamp(t_abstract_combat_object* object, t_combat_footprint const& footprint, t_map_point_2d const& position)
 {
-	int         size = footprint.get_size();
-	bool const* stamp = footprint.get();
+	int            size = footprint.get_size();
+	t_map_point_2d cell;
+	t_map_point_2d offset;
+	bool const*    stamp = footprint.get();
 
-	for (int row = 0; row < size; row++)
+	for (offset.row = 0; offset.row < size; offset.row++)
 	{
-		for (int column = 0; column < size; column++)
+		for (offset.column = 0; offset.column < size; offset.column++)
 		{
-			if (*stamp++)
-			{
-				t_map_point_2d cell(position.row + row, position.column + column);
-
-				if (is_valid(cell))
-					m_map.get(cell).add(object);
-			}
+			if (!*stamp++)
+				continue;
+			cell = position + offset;
+			if (!is_valid(cell))
+				continue;
+			m_map.get(cell).add(object);
 		}
 	}
 }
@@ -948,20 +974,21 @@ void t_battlefield::stamp(t_abstract_combat_object* object, t_combat_footprint c
 VA(0x00563af0, 0x9a)
 void t_battlefield::unstamp(t_abstract_combat_object* object, t_combat_footprint const& footprint, t_map_point_2d const& position)
 {
-	int         size = footprint.get_size();
-	bool const* stamp = footprint.get();
+	int            size = footprint.get_size();
+	t_map_point_2d cell;
+	t_map_point_2d offset;
+	bool const*    stamp = footprint.get();
 
-	for (int row = 0; row < size; row++)
+	for (offset.row = 0; offset.row < size; offset.row++)
 	{
-		for (int column = 0; column < size; column++)
+		for (offset.column = 0; offset.column < size; offset.column++)
 		{
-			if (*stamp++)
-			{
-				t_map_point_2d cell(position.row + row, position.column + column);
-
-				if (is_valid(cell))
-					m_map.get(cell).remove(object);
-			}
+			if (!*stamp++)
+				continue;
+			cell = position + offset;
+			if (!is_valid(cell))
+				continue;
+			m_map.get(cell).remove(object);
 		}
 	}
 }
@@ -969,12 +996,13 @@ void t_battlefield::unstamp(t_abstract_combat_object* object, t_combat_footprint
 VA(0x00563b90, 0x149)
 void t_battlefield::place_object(t_counted_ptr<t_abstract_combat_object> object, t_map_point_3d const& position)
 {
+	assert(object->get_list_position() == t_combat_object_list::iterator());
 	object->move(*this, position);
 
 	int                            depth = object->get_depth();
-	t_combat_object_list::iterator place;
+	t_combat_object_list::iterator place = m_objects.begin();
 
-	for (place = m_objects.begin(); place != m_objects.end(); ++place)
+	for (; place != m_objects.end(); ++place)
 	{
 		if (depth >= (*place)->get_depth())
 			break;
@@ -991,6 +1019,8 @@ void t_battlefield::place_object(t_counted_ptr<t_abstract_combat_object> object,
 VA(0x00563ce0, 0x172)
 void t_battlefield::set_drawing_order(t_abstract_combat_object& object)
 {
+	assert(object.get_list_position() != t_combat_object_list::iterator());
+
 	int                            depth = object.get_depth();
 	t_combat_object_list::iterator position = object.get_list_position();
 	t_combat_object_list::iterator place = position;
@@ -1020,6 +1050,7 @@ void t_battlefield::set_drawing_order(t_abstract_combat_object& object)
 VA(0x00563e60, 0x232)
 void t_battlefield::change_model(t_combat_creature& creature, t_cached_ptr<t_combat_actor_model> model)
 {
+	assert(creature.get_list_position() != t_combat_object_list::iterator());
 	invalidate(creature);
 
 	int old_size = creature.get_footprint_size();
@@ -1029,8 +1060,8 @@ void t_battlefield::change_model(t_combat_creature& creature, t_cached_ptr<t_com
 	{
 		t_map_point_3d position = creature.get_footprint_center();
 
-		position -= t_map_point_2d(new_size << 3, new_size << 3);
-		position &= ~15;
+		position.column = position.column - (new_size << 3) & ~15;
+		position.row = position.row - (new_size << 3) & ~15;
 		position.height = compute_terrain_height_under_object(creature, position);
 		creature.on_moving();
 		unstamp(&creature, creature.get_footprint(), creature.get_cell_position());
@@ -1076,11 +1107,9 @@ void t_battlefield::move_object(t_abstract_combat_object& object, t_map_point_3d
 VA(0x00564260, 0x168)
 void t_battlefield::remove_object(t_counted_ptr<t_abstract_combat_object> object)
 {
-	t_combat_object_list::iterator position = object->get_list_position();
-
-	if (position == t_combat_object_list::iterator())
+	if (object->get_list_position() == t_combat_object_list::iterator())
 		return;
-	m_objects.erase(position);
+	m_objects.erase(object->get_list_position());
 	object->set_list_position(t_combat_object_list::iterator());
 	unstamp(object, object->get_footprint(), object->get_position() >> 4);
 	object->on_removed();
@@ -1202,8 +1231,13 @@ t_screen_point t_battlefield::cell_to_screen_point(t_map_point_3d const& positio
 	t_screen_point                      result = convert_map_point_to_screen(position, 16, k_battlefield_size, m_map.get_size());
 	t_point_2d<t_rational<int> > const& ratio = get_view_ratio();
 
-	result.x = round_to_nearest(t_rational<int>(result.x) * ratio.x);
-	result.y = round_to_nearest(t_rational<int>(m_base_height - position.height + result.y) * ratio.y);
+	t_rational<int> x(result.x);
+
+	result.x = round_to_nearest(x * ratio.x);
+
+	t_rational<int> y(m_base_height - position.height + result.y);
+
+	result.y = round_to_nearest(y * ratio.y);
 	return result;
 }
 
@@ -1219,8 +1253,13 @@ t_screen_point t_battlefield::subcell_to_screen_point(t_map_point_3d const& posi
 	t_screen_point                      result = convert_map_point_to_screen(position, 1, k_battlefield_size, m_map.get_size() << 4);
 	t_point_2d<t_rational<int> > const& ratio = get_view_ratio();
 
-	result.x = round_toward_zero(t_rational<int>(result.x) * ratio.x);
-	result.y = round_toward_zero(t_rational<int>(m_base_height - position.height + result.y) * ratio.y);
+	t_rational<int> x(result.x);
+
+	result.x = round_toward_zero(x * ratio.x);
+
+	t_rational<int> y(m_base_height - position.height + result.y);
+
+	result.y = round_toward_zero(y * ratio.y);
 	return result;
 }
 
@@ -1276,34 +1315,22 @@ t_abstract_combat_object* t_battlefield::attackable_hit_test(t_screen_point cons
 VA(0x005652b0, 0xe4)
 bool t_battlefield::off_map(int size, t_map_point_2d const& position) const
 {
+	t_map_point_2d            start;
+	t_map_point_2d            end;
 	t_combat_footprint const& footprint = get_combat_footprint(size);
-	int                       width = footprint.get_size();
-	bool const*               first = footprint.get();
-	bool const*               last = first + size - 1;
 
 	for (int row = 0; row < size; row++)
 	{
-		t_map_point_2d point(position.row + row, position.column);
-		bool const*    stamp = first;
-
-		while (!*stamp)
-		{
-			stamp++;
-			point.column++;
-		}
-		if (!is_valid(point))
+		start = t_map_point_2d(position.row + row, position.column);
+		for (bool const* stamp = footprint[row]; !*stamp; stamp++)
+			start.column++;
+		if (!is_valid(start))
 			return true;
-		point = t_map_point_2d(position.row + row, position.column + size - 1);
-		stamp = last;
-		while (!*stamp)
-		{
-			stamp--;
-			point.column--;
-		}
-		if (!is_valid(point))
+		end = t_map_point_2d(position.row + row, position.column + size - 1);
+		for (stamp = footprint[row] + size - 1; !*stamp; stamp--)
+			end.column--;
+		if (!is_valid(end))
 			return true;
-		first += width;
-		last += width;
 	}
 	return false;
 }
@@ -1319,20 +1346,22 @@ bool t_battlefield::can_place(t_combat_object_base const& object, t_map_point_2d
 {
 	t_combat_footprint const& footprint = object.get_footprint();
 	int                       size = footprint.get_size();
+	t_map_point_2d            cell;
+	t_map_point_2d            offset;
 	bool const*               stamp = footprint.get();
 	bool                      is_creature = object.is_creature(); // never used
 
-	for (int row = 0; row < size; row++)
+	for (offset.row = 0; offset.row < size; offset.row++)
 	{
-		for (int column = 0; column < size; column++)
+		for (offset.column = 0; offset.column < size; offset.column++)
 		{
-			if (*stamp++)
-			{
-				t_map_point_2d cell(position.row + row, position.column + column);
-
-				if (!is_valid(cell) || m_map.get(cell).is_blocked(&object))
-					return false;
-			}
+			if (!*stamp++)
+				continue;
+			cell = position + offset;
+			if (!is_valid(cell))
+				return false;
+			if (m_map.get(cell).is_blocked(&object))
+				return false;
 		}
 	}
 	return true;
@@ -1341,21 +1370,30 @@ bool t_battlefield::can_place(t_combat_object_base const& object, t_map_point_2d
 VA(0x00565490, 0x149)
 bool t_battlefield::can_place(t_map_point_2d const& position, int size) const
 {
-	bool const*    stamp = get_combat_footprint(size).get();
-	t_map_point_2d offset;
+	t_combat_footprint const& footprint = get_combat_footprint(size);
+	t_map_point_2d            cell;
+	t_map_point_2d            offset;
+	bool const*               stamp = footprint.get();
 
 	for (offset.row = 0; offset.row < size; offset.row++)
 	{
-		if (!is_valid(t_map_point_2d(position.row + offset.row, position.column))
-		    || !is_valid(t_map_point_2d(position.row + offset.row, position.column + size)))
+		cell = t_map_point_2d(position.row + offset.row, position.column);
+		if (!is_valid(cell))
+			return false;
+		cell = t_map_point_2d(position.row + offset.row, position.column + size);
+		if (!is_valid(cell))
 			return false;
 		for (offset.column = 0; offset.column < size; offset.column++)
 		{
-			if (*stamp++ && m_map.get(position + offset).is_blocked(0))
+			if (!*stamp++)
+				continue;
+			cell = position + offset;
+			if (m_map.get(cell).is_blocked(0))
 				return false;
 		}
 	}
-	return is_valid(position + offset);
+	cell = position + offset;
+	return is_valid(cell);
 }
 
 VA(0x005655e0, 0x1c5)

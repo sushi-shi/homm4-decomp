@@ -1582,3 +1582,13 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "micro_map_window"
 source = "src/game/micro_map_window.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "battlefield_metrics"
+source = "src/game/battlefield_metrics.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "battlefield_cell"
+source = "src/game/battlefield_cell.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

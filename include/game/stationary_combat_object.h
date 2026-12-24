@@ -7,6 +7,7 @@
 
 #include "abstract_combat_object.h"
 #include "idle_processor.h"
+#include "obstacle_type.h"
 
 class t_battlefield;
 class t_combat_object_model_cache;
@@ -50,10 +51,17 @@ public:
 	virtual bool                 read(t_combat_reader& reader);
 	virtual bool                 write(t_combat_writer& writer) const;
 
+	t_obstacle_type get_obstacle_type() const;
+	int get_id() const
+	{
+		return m_id;
+	}
+
 protected:
 	virtual void on_idle();
 
 	unsigned char m_unknown_80[0x28];
+	int           m_id; // names it for the other player of a network game
 };
 
 #endif

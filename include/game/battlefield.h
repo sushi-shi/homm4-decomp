@@ -14,16 +14,20 @@
 #include "ai_combat_data_cache.h"
 #include "battlefield_cell.h"
 #include "battlefield_size.h"
+#include "combat_actor_action.h"
 #include "combat_creature_list.h"
 #include "combat_object_list.h"
 #include "counted_object.h"
 #include "counted_ptr.h"
 #include "combat_random_number_generator.h"
 #include "difficulty.h"
+#include "direction.h"
 #include "handler.h"
 #include "isometric_map.h"
+#include "missile_type.h"
 #include "owned_ptr.h"
 #include "player_color.h"
+#include "spell.h"
 
 class t_abstract_combat_object;
 class t_abstract_grail_data_source;
@@ -34,7 +38,9 @@ class t_combat_actor;
 class t_combat_creature;
 class t_combat_footprint;
 class t_combat_object_base;
+class t_combat_spell;
 class t_combat_window;
+class t_creature_array;
 class t_mouse_window;
 class t_stationary_combat_object;
 class t_window;
@@ -55,6 +61,7 @@ enum t_message_icon
 	k_message_icon_killed         = 1,
 	k_message_icon_resurrected    = 2,
 	k_message_icon_guardian_angel = 4,
+	k_message_icon_spell_points   = 5,
 	k_message_icon_absorbed       = 8
 };
 
@@ -118,6 +125,8 @@ public:
 	}
 	t_combat_window*                    get_combat_window() const;
 	t_combat_creature*                  get_creature(t_map_point_2d const& position) const;
+	t_combat_creature*                  get_creature(int id) const;              // 0 if there is none
+	t_counted_ptr<t_stationary_combat_object> get_stationary_object(int id) const; // 0 if there is none
 	t_ai_combat_data_cache&             get_data_cache() const
 	{
 		return m_data_cache;
@@ -197,6 +206,10 @@ public:
 	void                                place_object(t_counted_ptr<t_abstract_combat_object> object, t_map_point_3d const& position);
 	void                                preload(t_combat_actor& actor, t_combat_actor_action_id action, t_direction direction);
 	void                                remove(t_combat_creature* creature);
+	void                                launch_missile(t_missile_type type, t_combat_creature& creature, t_map_point_3d const& start,
+	                                                   t_map_point_3d const& end,
+	                                                   t_handler_2<t_counted_ptr<t_combat_creature>, t_map_point_2d> handler,
+	                                                   t_combat_action_message const& message);
 	void                                remove_object(t_counted_ptr<t_abstract_combat_object> object);
 	void                                remove_threat(t_combat_creature* creature);
 	void                                remove_viewer(t_battlefield_window* window)
@@ -209,6 +222,10 @@ public:
 	void                                sanctuary_ended(bool defender);
 	void                                set_creature_drawing_order(t_combat_creature& creature);
 	void                                set_drawing_order(t_abstract_combat_object& object);
+	void                                set_spell(t_counted_ptr<t_combat_spell> spell)
+	{
+		m_spell = spell;
+	}
 	void                                stamp(t_abstract_combat_object* object, t_combat_footprint const& footprint,
 	                                          t_map_point_2d const& position);
 	void                                start_animation(t_combat_creature& creature, t_spell spell, t_combat_action_message const& message);
@@ -239,7 +256,9 @@ private:
 	int                                           m_magic_dampener_bonus[2]; // in percent, for the attacker and the defender
 	unsigned char                                 m_unknown_38c[0x448 - 0x38c];
 	t_combat_object_list                          m_objects; // those with a smaller depth stand behind
-	unsigned char                                 m_unknown_454[0x524 - 0x454];
+	unsigned char                                 m_unknown_454[0x4e0 - 0x454];
+	t_counted_ptr<t_combat_spell>                 m_spell; // that the player casts now
+	unsigned char                                 m_unknown_4e4[0x524 - 0x4e4];
 	t_battlefield_window*                         m_window; // 0 if the player does not watch
 };
 

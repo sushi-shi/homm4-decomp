@@ -9,7 +9,10 @@
 #include "screen_point.h"
 #include "tile_size.h"
 
-static t_screen_point const k_battlefield_size(1180, 1024);
+int const k_battlefield_width = 1180;
+int const k_battlefield_height = 1024;
+
+static t_screen_point const k_battlefield_size(k_battlefield_width, k_battlefield_height);
 static t_screen_point const k_unknown_battlefield_size_1(64, 32);
 static t_screen_point const k_unknown_battlefield_size_2(32, 16);
 static t_map_point_2d const k_half_battlefield_cell(8, 8); // in parts of a cell, 16 for each

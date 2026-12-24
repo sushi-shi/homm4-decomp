@@ -72,11 +72,8 @@ public:
 
 protected:
 	t_abstract_bitmap()
+		: m_width(0), m_height(0), m_pitch(0), m_data_ptr(0)
 	{
-		m_width = 0;
-		m_height = 0;
-		m_pitch = 0;
-		m_data_ptr = 0;
 	}
 	t_abstract_bitmap(int width, int height, int pitch, t_pixel* data_ptr)
 		: m_width(width), m_height(height), m_pitch(pitch), m_data_ptr(data_ptr)

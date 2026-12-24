@@ -996,7 +996,6 @@ rva	kind	unit	name
 0x440d80	function	-	??_E?$t_bound_handler_2@Vt_seminary_window@@PAVt_creature_array_window@@H@@W7AEPAXI@Z
 0x440d90	function	-	??_E?$t_bound_handler_1@Vt_seminary_window@@PAVt_button@@@@W7AEPAXI@Z
 0x440da0	function	-	??_E?$t_bound_handler_2@Vt_seminary_window@@PAVt_button@@H@@W7AEPAXI@Z
-0x4488d0	function	-	?set_keeps_artifacts@t_simulated_combat@@QAEX_N@Z
 0x44d560	function	-	??_E?$t_bound_handler_1@Vt_skeleton_transformer_window@@PAVt_button@@@@W7AEPAXI@Z
 0x451960	function	-	??_E?$t_bound_handler_2@Vt_skill_choice_dialog@@PAVt_button@@H@@W7AEPAXI@Z
 0x451970	function	-	??_E?$t_bound_handler_1@Vt_skill_choice_dialog@@PAVt_button@@@@W7AEPAXI@Z

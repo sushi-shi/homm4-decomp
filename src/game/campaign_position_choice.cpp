@@ -4,12 +4,8 @@
 
 #include "enum_operators.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
-namespace
-{
-	int const k_current_version = 1;
-}
+#include "va.h"
 
 VA(0x005ad520, 0x19b)
 t_campaign_position_choice::t_campaign_position_choice()
@@ -24,47 +20,59 @@ bool t_campaign_position_choice::read(std::streambuf& stream)
 
 	unsigned short version = get<unsigned short>(stream);
 
-	if (version > k_current_version)
+	if (version > 1)
 		return false;
-	is_enabled = get<unsigned char>(stream) != 0;
+	is_enabled = get<char>(stream) != 0;
 	if (!is_enabled)
 		return true;
 	if (!read_string16(stream, text))
 		return false;
-	count = get<unsigned char>(stream);
-
-	for (t_player_color i = t_player_color(0); i < k_player_color_count; enum_incr(i))
+	maximum_count = get<unsigned char>(stream);
+	for (t_player_color color = k_player_red; color < k_player_color_count; enum_incr(color))
 	{
-		positions[i].clear_text();
-		positions[i].can_be_chosen = get<unsigned char>(stream) != 0;
-		if (!positions[i].can_be_chosen)
-			continue;
-		positions[i].portrait = get<int>(stream);
-		if (version >= 1)
+		t_position& position = positions[color];
+
+		position.clear_custom_text();
+		position.is_enabled = get<char>(stream) != 0;
+		if (position.is_enabled)
 		{
-			positions[i].has_own_text = get<unsigned char>(stream) != 0;
-			if (positions[i].has_own_text)
+			position.portrait = get<int>(stream);
+			if (version >= 1)
 			{
-				if (!read_string16(stream, positions[i].biography))
-					return false;
-				if (!read_string16(stream, positions[i].name))
-					return false;
+				position.has_custom_text = get<char>(stream) != 0;
+				if (position.has_custom_text)
+				{
+					if (!read_string16(stream, position.name))
+						return false;
+					if (!read_string16(stream, position.biography))
+						return false;
+				}
 			}
 		}
 	}
 	return true;
 }
 
+// Evidence: 92.96%. The inline budget says that the original spends 20 tuples or more besides clear_custom_text (54) here.
+// With them only the operands of one address stand the other way round, as they do in the constructor (99.76%). In read
+// (98.86%) every call agrees, but the first loop counts with the address of the portrait, ours with that of the name.
 VA(0x005ad9e0, 0x195)
 void t_campaign_position_choice::clear()
 {
 	is_enabled = false;
 	text.erase();
-	count = 1;
-	for (t_player_color i = t_player_color(0); i < k_player_color_count; enum_incr(i))
+	maximum_count = 1;
+	for (t_player_color color = k_player_red; color < k_player_color_count; enum_incr(color))
 	{
-		positions[i].can_be_chosen = false;
-		positions[i].portrait = -1;
-		positions[i].clear_text();
+		positions[color].is_enabled = false;
+		positions[color].portrait = -1;
+		positions[color].clear_custom_text();
 	}
+}
+
+void t_campaign_position_choice::t_position::clear_custom_text()
+{
+	has_custom_text = false;
+	name = "";
+	biography = "";
 }

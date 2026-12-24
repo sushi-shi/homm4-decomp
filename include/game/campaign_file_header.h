@@ -97,6 +97,10 @@ public:
 	virtual bool                            is_multi_scenario() const;
 
 	std::string const& get_description() const;
+	t_campaign_position_choice const& get_position_choice() const
+	{
+		return m_position_choice;
+	}
 	bool               read(std::streambuf& stream, t_progress_handler* handler);
 	void               save_carryover_data(t_counted_ptr<t_carryover_data> data) const;
 
@@ -130,5 +134,8 @@ create_single_scenario_campaign_file_header(t_campaign_file_ref const& ref, t_pr
 t_counted_ptr<t_multi_scenario_campaign_file_header>
 create_multi_scenario_campaign_file_header(t_campaign_file_ref const& ref, t_progress_handler* handler);
 std::auto_ptr<std::streambuf> open_campaign_file(t_campaign_file_ref const& ref);
+
+// Asks what the campaign gets from the campaigns before it. Returns false if it cannot be played.
+bool check_carryin_data(t_campaign_file_header& header);
 
 #endif

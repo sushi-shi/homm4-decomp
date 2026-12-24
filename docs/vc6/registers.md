@@ -88,6 +88,9 @@ references comes first; a long one through large blocks that do not use it comes
 
 **Order** (`nextGroup`). The largest priority first. Equal: the group whose last definition stands in a later block. Still equal:
 the one with the higher number, the one that the compiler met later.
+The compiler meets constants and the addresses of variables through a table with 64 lists, by the value or by the number of the
+variable. So a few declarations more in front can turn the order of two equal groups, and 64 more turn it back.
+`set_requirements` of `skill_properties` is exact with 57 of 64 numbers.
 A group that would not save anything (its weight is 0 or less) goes to the end, and stays in memory when it comes again. A
 constant has one chance more: a register that it is copied to, if that is still free.
 

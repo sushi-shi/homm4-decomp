@@ -12,8 +12,8 @@ class t_abstract_target
 {
 public:
 	t_abstract_target()
-		: m_wounds(0)
 	{
+		m_wounds = 0;
 	}
 
 	virtual bool belongs_to(bool defender) const;

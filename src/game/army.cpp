@@ -2,6 +2,7 @@
 
 #include "army.h"
 
+#include <assert.h>
 #include <algorithm>
 
 #include "abstract_script_action.h"
@@ -136,9 +137,13 @@ t_army::~t_army()
 VA(0x005209c0, 0x48)
 void t_army::add_to_owner_army_list()
 {
+	assert(!m_is_graveyard);
+
 	t_player* owner = get_owner();
 
-	if (owner != 0 && !m_in_owner_army_list && !empty())
+	if (owner == 0)
+		return;
+	if (!m_in_owner_army_list && !empty())
 	{
 		m_in_owner_army_list = true;
 		owner->add_army(this);
@@ -148,9 +153,13 @@ void t_army::add_to_owner_army_list()
 VA(0x00520a10, 0x48)
 void t_army::add_to_owner_graveyard_list()
 {
+	assert(m_is_graveyard);
+
 	t_player* owner = get_owner();
 
-	if (owner != 0 && !m_in_owner_graveyard_list && !empty())
+	if (owner == 0)
+		return;
+	if (!m_in_owner_graveyard_list && !empty())
 	{
 		m_in_owner_graveyard_list = true;
 		owner->add_graveyard(this);
@@ -161,7 +170,9 @@ void t_army::add_to_owner_object_list()
 {
 	t_player* owner = get_owner();
 
-	if (owner != 0 && !m_in_owner_object_list)
+	if (owner == 0)
+		return;
+	if (!m_in_owner_object_list)
 	{
 		m_in_owner_object_list = true;
 		owner->add_object(this);
@@ -171,40 +182,43 @@ void t_army::add_to_owner_object_list()
 VA(0x00520a60, 0x32)
 void t_army::remove_from_owner_army_list()
 {
-	if (!m_in_owner_army_list)
-		return;
-	m_in_owner_army_list = false;
+	if (m_in_owner_army_list)
+	{
+		m_in_owner_army_list = false;
 
-	t_player* owner = get_owner();
+		t_player* owner = get_owner();
 
-	if (owner != 0)
-		owner->remove_army(this);
+		if (owner != 0)
+			owner->remove_army(this);
+	}
 }
 
 VA(0x00520aa0, 0x32)
 void t_army::remove_from_owner_graveyard_list()
 {
-	if (!m_in_owner_graveyard_list)
-		return;
-	m_in_owner_graveyard_list = false;
+	if (m_in_owner_graveyard_list)
+	{
+		m_in_owner_graveyard_list = false;
 
-	t_player* owner = get_owner();
+		t_player* owner = get_owner();
 
-	if (owner != 0)
-		owner->remove_graveyard(this);
+		if (owner != 0)
+			owner->remove_graveyard(this);
+	}
 }
 
 VA(0x00520ae0, 0x45)
 void t_army::remove_from_owner_object_list()
 {
-	if (!m_in_owner_object_list)
-		return;
-	m_in_owner_object_list = false;
+	if (m_in_owner_object_list)
+	{
+		m_in_owner_object_list = false;
 
-	t_player* owner = get_owner();
+		t_player* owner = get_owner();
 
-	if (owner != 0)
-		owner->remove_object(this);
+		if (owner != 0)
+			owner->remove_object(this);
+	}
 }
 
 void t_army::add_to_owner_lists()
@@ -223,8 +237,11 @@ void t_army::remove_from_owner_lists()
 	remove_from_owner_object_list();
 }
 
-// Evidence: 98.25%. In the ship of an army with creatures the compiler of the game leaves the destructor of the first
-// temporary model a call; ours expands it. Everything before and after agrees.
+// Evidence: 97.63%. In the ship of an army with creatures the original calls the destructor of the first temporary model and
+// expands the assignment of the second; ours does the reverse. There the original has 25 to 39 tuples less to expand with
+// (`homm4 vc6 predict-inline`). The debug build has the same shape up to add_to_owner_army_list(). Behind it, it returns where
+// Complete reports `changed`, and makes the model from the creature or the hero itself. update_model of t_town at 0x0089ae70
+// has the same end, and shows that `changed` goes to record_update_event without a helper.
 VA(0x00520b30, 0x5c0)
 void t_army::update_state()
 {
@@ -236,13 +253,14 @@ void t_army::update_state()
 
 	for (i = 0; i < k_size; i++)
 	{
-		if ((*this)[i].get_number() <= 0)
-			continue;
-		is_empty = false;
-		if (!(*this)[i].is_dead())
+		if ((*this)[i].get_number() > 0)
 		{
-			m_is_graveyard = false;
-			break;
+			is_empty = false;
+			if (!(*this)[i].is_dead())
+			{
+				m_is_graveyard = false;
+				break;
+			}
 		}
 	}
 
@@ -276,7 +294,7 @@ void t_army::update_state()
 		{
 			remove_from_owner_army_list();
 			add_to_owner_graveyard_list();
-			set_boat_type(k_town_none);
+			m_boat_type = k_town_none;
 
 			std::string name = "tombstones.";
 
@@ -1617,6 +1635,8 @@ namespace
 template <class t_event>
 bool read_events(std::streambuf& stream, int version, int script_version, std::vector<t_counted_ptr<t_event> >& events)
 {
+	assert(version >= 4);
+
 	int                                  count = get<unsigned short>(stream);
 	std::vector<t_counted_ptr<t_event> > new_events;
 

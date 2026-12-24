@@ -44,10 +44,6 @@ static t_external_string const k_text_map_difficulty("scene_info_map_difficulty.
 DATA(0x00ac3118)
 static t_bitmap_group_cache k_scenario_info_bitmaps("dialog.scenario_information");
 
-// Evidence: 99.18%. One inline choice differs: in the second set_help with a difficulty the original calls string::_Eos and
-// ours copies it. The original's inline budget is 10 to 59 tuples smaller there. The statements agree call by call with the
-// debug build of October 2002, which only lacks the listener. Ruled out by other exact units: a dearer t_abstract_cache::get
-// and asserts that leave an __assume.
 VA(0x00817a20, 0xfdf)
 t_scenario_info_window::t_scenario_info_window(t_adventure_frame* frame, t_adventure_map* map)
 	: t_window(k_invisible, frame), t_adventure_frame_listener(frame)
@@ -84,11 +80,11 @@ t_scenario_info_window::t_scenario_info_window(t_adventure_frame* frame, t_adven
 	rect = m_bitmaps->find("victory_condition")->get_rect();
 	text_window = new t_text_window(get_font(18), rect, this, "", t_pixel_24(0, 0, 0), false, false);
 	text_window->set_text(map->get_victory_condition_string(player.get_color()));
-	text_window->set_justification(k_justify_center);
+	text_window->set_center_horizontal(true);
 	rect = m_bitmaps->find("loss_condition")->get_rect();
 	text_window = new t_text_window(get_font(18), rect, this, "", t_pixel_24(0, 0, 0), false, false);
 	text_window->set_text(map->get_loss_condition_string(player.get_color()));
-	text_window->set_justification(k_justify_center);
+	text_window->set_center_horizontal(true);
 
 	t_help_block const& help = get_help_block("scenario_information");
 	t_help_block const& shared_help = get_help_block("shared");

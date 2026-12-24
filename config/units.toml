@@ -1652,3 +1652,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "saved_combat"
 source = "src/game/saved_combat.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "combat_label"
+source = "src/game/combat_label.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

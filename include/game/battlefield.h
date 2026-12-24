@@ -125,6 +125,7 @@ public:
 	bool                                check_resistance(t_combat_creature const& caster, t_combat_creature& target, t_spell spell);
 	t_combat_creature*                  creature_hit_test(t_screen_point const& point) const;
 	bool                                cell_hit_test(t_screen_point const& point, t_map_point_2d& cell) const;
+	t_map_point_3d                      compute_label_position(t_abstract_combat_object const* label, t_map_point_3d const& position) const;
 	int                                 compute_terrain_height_under_object(t_abstract_combat_object const& object,
 	                                                                        t_map_point_2d const& position) const;
 	t_mouse_window*                     get_blocked_cursor() const;
@@ -140,6 +141,7 @@ public:
 	{
 		m_window = window;
 	}
+	void                                add_creature_label(t_abstract_combat_object* label);
 	bool                                can_place(t_combat_object_base const& object, t_map_point_2d const& position) const;
 	bool                                can_see(t_combat_creature const& creature, t_combat_creature const& target) const;
 	bool                                can_see_cell(t_combat_creature const& creature, t_map_point_2d const& position) const;
@@ -283,6 +285,7 @@ public:
 	long                                get_new_stationary_object_id();
 	void                                remove_object(t_counted_ptr<t_abstract_combat_object> object);
 	bool                                read(std::streambuf& stream, t_combat_context* context);
+	void                                remove_creature_label(t_abstract_combat_object* label);
 	void                                remove_threat(t_combat_creature* creature);
 	void                                remove_viewer(t_battlefield_window* window)
 	{

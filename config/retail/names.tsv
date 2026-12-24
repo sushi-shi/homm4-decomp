@@ -100,6 +100,8 @@ rva	kind	unit	name
 0x1e8a70	function	-	?set@t_combat_area_shader_map@@QAEXABUt_map_point_2d@@E@Z
 0x1e9a30	function	-	??0t_combat_context_coliseum@@QAE@XZ
 0x1ff120	function	-	?get_combat_grid_colors@@YAABUt_combat_grid_colors@@W4t_terrain_type@@_N@Z
+0x200e00	function	combat_label	_$E45
+0x200e10	function	combat_label	_$E42
 0x203690	function	-	??Rt_combat_random_number_generator@@QAEHHHH@Z
 0x210450	function	-	??0t_combat_results_listener@@QAE@AAVt_combat_context@@KABUt_combat_escape_data@@@Z
 0x2105a0	function	-	??1t_combat_results_listener@@QAE@XZ
@@ -689,6 +691,18 @@ rva	kind	unit	name
 0x6a6e98	data	combat_footprint	?_Nil@?$_Tree@HU?$pair@$$CBHVt_combat_footprint@@@std@@U_Kfn@?$map@HVt_combat_footprint@@U?$less@H@std@@V?$allocator@Vt_combat_footprint@@@3@@2@U?$less@H@2@V?$allocator@Vt_combat_footprint@@@2@@std@@1PAU_Node@12@A
 0x6a6e9c	data	combat_footprint	?_Nilrefs@?$_Tree@Ut_footprint_key@?%C:\Work\game\combat_footprint.cpp959732017@@U?$pair@$$CBUt_footprint_key@?%C:\Work\game\combat_footprint.cpp959732017@@Vt_combat_footprint@@@std@@U_Kfn@?$map@Ut_footprint_key@?%C:\Work\game\combat_footprint.cpp959732017@@Vt_combat_footprint@@U?$less@Ut_footprint_key@?%C:\Work\game\combat_footprint.cpp959732017@@@std@@V?$allocator@Vt_combat_footprint@@@5@@4@U?$less@Ut_footprint_key@?%C:\Work\game\combat_footprint.cpp959732017@@@4@V?$allocator@Vt_combat_footprint@@@4@@std@@1IA
 0x6a6ea0	data	combat_footprint	?_Nil@?$_Tree@Ut_footprint_key@?%C:\Work\game\combat_footprint.cpp959732017@@U?$pair@$$CBUt_footprint_key@?%C:\Work\game\combat_footprint.cpp959732017@@Vt_combat_footprint@@@std@@U_Kfn@?$map@Ut_footprint_key@?%C:\Work\game\combat_footprint.cpp959732017@@Vt_combat_footprint@@U?$less@Ut_footprint_key@?%C:\Work\game\combat_footprint.cpp959732017@@@std@@V?$allocator@Vt_combat_footprint@@@5@@4@U?$less@Ut_footprint_key@?%C:\Work\game\combat_footprint.cpp959732017@@@4@V?$allocator@Vt_combat_footprint@@@4@@std@@1PAU_Node@12@A
+0x6a6f80	data	combat_label	_?status_caches@?6??set_creature@t_combat_label@@AAEXPBVt_combat_creature@@W4t_player_color@@N@Z@4V?$map@NVt_bitmap_group_cache@@U?$less@N@std@@V?$allocator@Vt_bitmap_group_cache@@@3@@std@@A
+0x6a6f90	data	combat_label	_?caches_by_scale@?1??set_creature@t_combat_label@@AAEXPBVt_combat_creature@@W4t_player_color@@N@Z@4V?$map@NUt_bitmap_array@?%C:\Work\game\combat_label.cpp3212816307@@U?$less@N@std@@V?$allocator@Ut_bitmap_array@?%C:\Work\game\combat_label.cpp3212816307@@@4@@std@@A
+0x6a6fa8	data	combat_label	_k_unknown_battlefield_size_4
+0x6a6fb0	data	combat_label	_k_half_battlefield_cell
+0x6a6fb8	data	combat_label	_k_unknown_battlefield_size_2
+0x6a6fc0	data	combat_label	_k_unknown_battlefield_size_1
+0x6a6fc8	data	combat_label	_k_battlefield_size
+0x6a6fd0	data	combat_label	_k_tile_size
+0x6a6fd8	data	combat_label	?_Nilrefs@?$_Tree@NU?$pair@$$CBNUt_bitmap_array@?%C:\Work\game\combat_label.cpp3212816307@@@std@@U_Kfn@?$map@NUt_bitmap_array@?%C:\Work\game\combat_label.cpp3212816307@@U?$less@N@std@@V?$allocator@Ut_bitmap_array@?%C:\Work\game\combat_label.cpp3212816307@@@4@@2@U?$less@N@2@V?$allocator@Ut_bitmap_array@?%C:\Work\game\combat_label.cpp3212816307@@@2@@std@@1IA
+0x6a6fdc	data	combat_label	?_Nil@?$_Tree@NU?$pair@$$CBNUt_bitmap_array@?%C:\Work\game\combat_label.cpp3212816307@@@std@@U_Kfn@?$map@NUt_bitmap_array@?%C:\Work\game\combat_label.cpp3212816307@@U?$less@N@std@@V?$allocator@Ut_bitmap_array@?%C:\Work\game\combat_label.cpp3212816307@@@4@@2@U?$less@N@2@V?$allocator@Ut_bitmap_array@?%C:\Work\game\combat_label.cpp3212816307@@@2@@std@@1PAU_Node@12@A
+0x6a6fe0	data	combat_label	?_Nilrefs@?$_Tree@NU?$pair@$$CBNVt_bitmap_group_cache@@@std@@U_Kfn@?$map@NVt_bitmap_group_cache@@U?$less@N@std@@V?$allocator@Vt_bitmap_group_cache@@@3@@2@U?$less@N@2@V?$allocator@Vt_bitmap_group_cache@@@2@@std@@1IA
+0x6a6fe4	data	combat_label	?_Nil@?$_Tree@NU?$pair@$$CBNVt_bitmap_group_cache@@@std@@U_Kfn@?$map@NVt_bitmap_group_cache@@U?$less@N@std@@V?$allocator@Vt_bitmap_group_cache@@@3@@2@U?$less@N@2@V?$allocator@Vt_bitmap_group_cache@@@2@@std@@1PAU_Node@12@A
 0x6a7068	data	combat_object_fader	_k_unknown_battlefield_size_4
 0x6a7070	data	combat_object_fader	_k_half_battlefield_cell
 0x6a7078	data	combat_object_fader	_k_unknown_battlefield_size_2

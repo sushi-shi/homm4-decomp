@@ -1819,16 +1819,7 @@ void t_adventure_frame::process_arriving_caravans_generate_external_armies(t_tow
 			else
 				can_create_army = true;
 
-			if (!place_outside_town(*map, (*i).get(), town, player_number, army, can_create_army, no_space, armies))
-			{
-				has_waiting = true;
-				if (no_space)
-				{
-					is_blocked = true;
-					continue;
-				}
-			}
-			else
+			if (place_outside_town(*map, (*i).get(), town, player_number, army, can_create_army, no_space, armies))
 			{
 				player.remove((*i).get());
 				map->remove_caravan(*i);
@@ -1840,8 +1831,16 @@ void t_adventure_frame::process_arriving_caravans_generate_external_armies(t_tow
 					is_listed = true;
 				}
 				update_army(army.get());
+				finished = false;
 			}
-			finished = false;
+			else
+			{
+				has_waiting = true;
+				if (no_space)
+					is_blocked = true;
+				else
+					finished = false;
+			}
 		}
 	}
 }
@@ -2431,16 +2430,6 @@ static t_external_string const k_text_auto_save_last_turn("auto_save_last_turn.m
 DATA(0x00a987e8)
 static t_external_string const k_text_autosaving("autosaving.dialog");
 
-static bool file_exists(char const* name)
-{
-	FILE* file = fopen(name, "r");
-
-	if (file == 0)
-		return false;
-	fclose(file);
-	return true;
-}
-
 VA(0x004b5060, 0x5c8)
 void t_adventure_frame::autosave_game()
 {
@@ -2448,16 +2437,27 @@ void t_adventure_frame::autosave_game()
 	std::string  this_turn = directory + k_text_auto_save_this_turn.c_str();
 	std::string  last_turn = directory + k_text_auto_save_last_turn.c_str();
 	std::filebuf file;
+	FILE*        old_file;
 
-	if (file_exists(last_turn.c_str()) && ::remove(last_turn.c_str()) != 0)
+	old_file = fopen(last_turn.c_str(), "r");
+	if (old_file != 0)
 	{
-		ok_dialog(k_text_auto_save_failed);
-		return;
+		fclose(old_file);
+		if (::remove(last_turn.c_str()) != 0)
+		{
+			ok_dialog(k_text_auto_save_failed);
+			return;
+		}
 	}
-	if (file_exists(this_turn.c_str()) && rename(this_turn.c_str(), last_turn.c_str()) != 0)
+	old_file = fopen(this_turn.c_str(), "r");
+	if (old_file != 0)
 	{
-		ok_dialog(k_text_auto_save_failed);
-		return;
+		fclose(old_file);
+		if (rename(this_turn.c_str(), last_turn.c_str()) != 0)
+		{
+			ok_dialog(k_text_auto_save_failed);
+			return;
+		}
 	}
 	if (file.open(this_turn.c_str(), std::ios::out | std::ios::binary) == 0)
 	{

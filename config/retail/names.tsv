@@ -2425,6 +2425,7 @@ rva	kind	unit	name
 0x6c0255	data	network_session	__Ios_init
 0x6c036c	data	new_map_dialog	_k_title_height
 0x6c0370	data	new_map_dialog	_k_title_margin
+0x6c0490	data	new_map_dialog	_k_tile_size
 0x6c08b8	data	obelisk_marker	_k_tile_size
 0x6c1148	data	open_gate_animation	_k_unknown_battlefield_size_4
 0x6c1150	data	open_gate_animation	_k_half_battlefield_cell

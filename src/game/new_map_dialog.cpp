@@ -432,7 +432,8 @@ void t_new_map_item::init(t_screen_point point, t_window* parent, t_button_group
                           int index, t_handler_1<int> click_handler, t_handler_1<int> double_click_handler,
                           int column_width)
 {
-	t_screen_rect         window_rect(0, 0, rect.width(), rect.height());
+	int                   width = rect.width();
+	t_screen_rect         window_rect(0, 0, width, rect.height());
 	t_cached_ptr<t_font>  font = get_font(rect.height());
 	t_help_block const&   help_block = get_help_block("campaign");
 
@@ -449,7 +450,7 @@ void t_new_map_item::init(t_screen_point point, t_window* parent, t_button_group
 	m_button->set_released_image(m_normal_window.get());
 	m_button->set_pressed_image(m_highlighted_window.get());
 
-	t_screen_rect name_rect(name_x, 0, rect.width() - 8, rect.height());
+	t_screen_rect name_rect(name_x, 0, width - 8, rect.height());
 
 	new t_blend_window(t_pixel_24(0, 0, 200), 8, window_rect, m_highlighted_window.get());
 
@@ -831,7 +832,7 @@ void t_new_map_dialog::read_directory(std::string const& path)
 				{
 					char const* extension = strrchr(data.name, '.');
 
-					if (extension != 0 && _stricmp(extension, ".h4c") == 0)
+					if (extension != 0 && _strcmpi(extension, ".h4c") == 0)
 					{
 						t_counted_ptr<t_campaign_file_header> header
 							= create_campaign_file_header(std::string(data.name), 0);

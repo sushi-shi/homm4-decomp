@@ -82,7 +82,7 @@ public:
 
 	t_bitmap_layer const* get_frame(int frame) const
 	{
-		return (*this)[m_frame_order[frame]].get();
+		return begin()[m_frame_order[frame]].get();
 	}
 };
 

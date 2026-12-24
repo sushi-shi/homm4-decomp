@@ -337,6 +337,8 @@ rva	kind	unit	name
 0x699b34	data	-	?_Nil@?$_Tree@W4t_spell@@W41@U_Kfn@?$set@W4t_spell@@U?$less@W4t_spell@@@std@@V?$allocator@W4t_spell@@@3@@std@@U?$less@W4t_spell@@@4@V?$allocator@W4t_spell@@@4@@std@@1PAU_Node@12@A
 0x699b74	data	army	_s_initializer
 0x699b78	data	army	_k_tile_size
+0x6a5acc	data	campaign_file	__Wios_init
+0x6a5acd	data	campaign_file	__Ios_init
 0x6a67a4	data	clip_list	_?$S14@?1??get_global_free_rect_list@@YA?AV?$t_counted_ptr@Vt_rect_list_cache@@@@XZ@4EA
 0x6a6a20	data	combat_actor_model_definition	_k_unknown_battlefield_size_4
 0x6a6a28	data	combat_actor_model_definition	_k_unknown_battlefield_size_3

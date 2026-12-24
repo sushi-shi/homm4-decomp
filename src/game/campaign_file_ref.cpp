@@ -2,8 +2,6 @@
 
 #include "campaign_file_ref.h"
 
-#include <assert.h>
-
 #include "streambuf_operators.h"
 #include "va.h"
 
@@ -153,7 +151,7 @@ bool t_campaign_file_ref::read(std::streambuf& stream)
 VA(0x005ad490, 0x53)
 bool t_campaign_file_ref::write(std::streambuf& stream) const
 {
-	assert(m_body);
+	assert(m_body.get());
 
 	t_write_helper helper(stream);
 

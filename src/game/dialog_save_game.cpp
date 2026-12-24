@@ -47,7 +47,7 @@ t_dialog_save_game::t_dialog_save_game(t_window* parent) : t_dialog_file(k_bitma
 	m_edit_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	handler = bound_handler(*this, &t_dialog_save_game::name_change);
 	m_edit_window->set_change_handler(handler);
-	handler = bound_handler(*this, &t_dialog_save_game::end_edit);
+	handler = bound_handler(*this, &t_dialog_save_game::name_finished);
 	m_edit_window->set_end_edit_handler(handler);
 	read_directory("games");
 	m_edit_window->begin_edit();
@@ -116,7 +116,7 @@ void t_dialog_save_game::save_click(t_button* button)
 	finish();
 }
 
-void t_dialog_save_game::end_edit(t_text_edit_window* window)
+void t_dialog_save_game::name_finished(t_text_edit_window* window)
 {
 	finish();
 }

@@ -101,10 +101,9 @@ void t_material_pile::activate_trigger(t_army* army, t_adv_map_point const& poin
 		t_adventure_map_window* window = frame->get_map_window();
 		t_screen_point          screen_point;
 		std::string             text;
-		t_screen_point          map_point = get_screen_point(*map, *this, get_position());
 		t_timed_window*         timed_window;
 
-		screen_point = map_point - window->get_view_pos();
+		screen_point = get_screen_point(*map, *this, get_position()) - window->get_view_pos();
 		timed_window = new t_timed_window(screen_point, window, k_text_duration, t_screen_point(0, -1), k_text_drift_delay);
 		text = format_string("+%i ", m_contents.amount) + get_material_name(m_contents.material);
 
@@ -115,7 +114,7 @@ void t_material_pile::activate_trigger(t_army* army, t_adv_map_point const& poin
 		frame->update_funds();
 
 		t_adventure_sound_type sound
-			= t_adventure_sound_type(random(k_adventure_sound_pick_up, k_adventure_sound_pick_up + 5));
+			= t_adventure_sound_type(k_adventure_sound_pick_up + random(0, 5));
 
 		get_adventure_sound(sound)->play(get_sound_volume(), false, false);
 	}

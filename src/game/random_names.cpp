@@ -11,6 +11,8 @@
 #include "town_type.h"
 #include "va.h"
 
+#include <assert.h>
+
 namespace
 {
 	DATA(0x00ac18b8)
@@ -88,5 +90,6 @@ t_string_vector const& get_random_name_list(int index)
 			}
 		}
 	}
+	assert(index >= 0 && index < k_type_string_count);
 	return s_lists[index];
 }

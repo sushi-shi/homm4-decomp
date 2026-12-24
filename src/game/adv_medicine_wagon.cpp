@@ -131,7 +131,7 @@ bool t_adv_medicine_wagon::read(std::streambuf& stream, t_qualified_adv_object_t
 	int i;
 
 	for (i = 0; i < count; i++)
-		m_potions.push_back(static_cast<t_artifact_type>(get<int>(stream)));
+		m_potions.push_back(get<t_artifact_type>(stream));
 	return true;
 }
 

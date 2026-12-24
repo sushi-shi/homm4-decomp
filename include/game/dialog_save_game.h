@@ -16,7 +16,7 @@ public:
 	std::string get_file_name() const;
 
 protected:
-	void         end_edit(t_text_edit_window* window);
+	void         name_finished(t_text_edit_window* window);
 	virtual void finish();
 	void         name_change(t_text_edit_window* window);
 	void         save_click(t_button* button);

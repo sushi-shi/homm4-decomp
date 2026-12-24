@@ -156,7 +156,7 @@ void t_combat_results_dialog::create_icons()
 	t_screen_point               origin(0, 0);
 	t_screen_rect                rect;
 	t_bitmap_layer*              layer;
-	t_bitmap_layer_window*       window;
+	t_window*                    window;
 	t_bitmap_layer_cache_window* portrait;
 	t_creature_select_window*    creatures;
 	bool                         winner = false;

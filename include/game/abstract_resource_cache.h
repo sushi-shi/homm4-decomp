@@ -96,13 +96,6 @@ t_type* t_abstract_resource_cache_data<t_type>::do_get(t_progress_handler* handl
 }
 
 template <class t_type>
-bool t_abstract_resource_cache_data<t_type>::read(std::streambuf& stream, t_progress_handler* handler)
-{
-	m_data = do_read(stream, handler);
-	return m_data != 0;
-}
-
-template <class t_type>
 void t_abstract_resource_cache_data<t_type>::release_memory()
 {
 	delete m_data;
@@ -113,6 +106,13 @@ template <class t_type>
 void t_abstract_resource_cache_data<t_type>::remove_reference()
 {
 	t_abstract_resource_cache_base::remove_reference();
+}
+
+template <class t_type>
+bool t_abstract_resource_cache_data<t_type>::read(std::streambuf& stream, t_progress_handler* handler)
+{
+	m_data = do_read(stream, handler);
+	return m_data != 0;
 }
 
 template <class t_type>

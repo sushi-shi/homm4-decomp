@@ -2947,7 +2947,7 @@ static void adjust_ai_income(t_player& player, t_difficulty difficulty, int day)
 		double amount = income[material] * (multiplier - 1.0);
 		int    change = amount;
 		int    days = amount * 7.0 - change * 7.0 + 0.5; // of the week that bring one more
-		int    day_of_week = (day - 1 - material + 7) % 7;
+		int    day_of_week = (day - material + 6) % 7;
 
 		if (day_of_week < days)
 			change++;
@@ -3542,7 +3542,10 @@ void t_adventure_map::add(t_army* army)
 VA(0x004da910, 0xbc)
 void t_adventure_map::remove(t_army* army)
 {
-	m_armies.remove(army);
+	t_counted_ptr<t_army> pointer = army;
+
+	assert(std::find(m_armies.begin(), m_armies.end(), pointer) != m_armies.end());
+	m_armies.remove(pointer);
 }
 
 VA(0x004da9d0, 0xba)
@@ -3554,7 +3557,10 @@ void t_adventure_map::add(t_ownable_garrisonable_adv_object* garrison)
 VA(0x004daa90, 0xb4)
 void t_adventure_map::remove(t_ownable_garrisonable_adv_object* garrison)
 {
-	m_garrisons.remove(garrison);
+	t_counted_ptr<t_ownable_garrisonable_adv_object> pointer = garrison;
+
+	assert(std::find(m_garrisons.begin(), m_garrisons.end(), pointer) != m_garrisons.end());
+	m_garrisons.remove(pointer);
 }
 
 VA(0x004dab50, 0xba)
@@ -3566,7 +3572,10 @@ void t_adventure_map::add(t_town* town)
 VA(0x004dac10, 0xb4)
 void t_adventure_map::remove(t_town* town)
 {
-	m_towns.remove(town);
+	t_counted_ptr<t_town> pointer = town;
+
+	assert(std::find(m_towns.begin(), m_towns.end(), pointer) != m_towns.end());
+	m_towns.remove(pointer);
 }
 
 VA(0x004dacd0, 0xf6)
@@ -3731,7 +3740,15 @@ void t_adventure_map::add_gateway(t_counted_ptr<t_gateway> const& gateway)
 
 	assert(type >= 0 && type < k_gateway_type_count);
 	if (type >= 0 && type < k_gateway_type_count)
+	{
+#ifndef NDEBUG
+		std::vector<t_counted_ptr<t_gateway> >::iterator i;
+
+		for (i = m_gateways[type].begin(); i != m_gateways[type].end(); i++)
+			assert(gateway != *i);
+#endif
 		m_gateways[type].push_back(gateway);
+	}
 }
 
 VA(0x004dbc00, 0x1f6)
@@ -3743,6 +3760,12 @@ void t_adventure_map::add_magi_eye(t_adv_magi_eye& eye)
 VA(0x004dbe00, 0x6c)
 void t_adventure_map::add_subterranean_gate(t_counted_ptr<t_adv_subterranean_gate> gate)
 {
+#ifndef NDEBUG
+	std::vector<t_counted_ptr<t_adv_subterranean_gate> >::iterator i;
+
+	for (i = m_subterranean_gates.begin(); i != m_subterranean_gates.end(); i++)
+		assert(gate != *i);
+#endif
 	m_subterranean_gates.push_back(gate);
 }
 
@@ -3753,12 +3776,26 @@ void t_adventure_map::add_teleporter_exit(t_counted_ptr<t_adv_teleporter_exit> c
 
 	assert(type >= 0 && type < k_gateway_type_count);
 	if (type >= 0 && type < k_gateway_type_count)
+	{
+#ifndef NDEBUG
+		std::vector<t_counted_ptr<t_adv_teleporter_exit> >::iterator i;
+
+		for (i = m_teleporter_exits[type].begin(); i != m_teleporter_exits[type].end(); i++)
+			assert(exit != *i);
+#endif
 		m_teleporter_exits[type].push_back(exit);
+	}
 }
 
 VA(0x004dc030, 0x19f)
 void t_adventure_map::add_whirlpool(t_counted_ptr<t_adv_whirlpool> const& whirlpool)
 {
+#ifndef NDEBUG
+	std::vector<t_counted_ptr<t_adv_whirlpool> >::iterator i;
+
+	for (i = m_whirlpools.begin(); i != m_whirlpools.end(); i++)
+		assert(whirlpool != *i);
+#endif
 	m_whirlpools.push_back(whirlpool);
 }
 
@@ -4662,7 +4699,7 @@ void t_adventure_map::add_shipyard(t_adv_shipyard& shipyard)
 VA(0x004dfdb0, 0xb4)
 void t_adventure_map::remove_shipyard(t_adv_shipyard& shipyard)
 {
-	m_shipyards.remove(&shipyard);
+	m_shipyards.remove(t_counted_ptr<t_adv_shipyard>(&shipyard));
 }
 
 // The game has only the copies in its callers.

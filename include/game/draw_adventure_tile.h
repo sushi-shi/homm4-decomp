@@ -90,6 +90,17 @@ void draw_adventure_tile(t_composite_tile_texture const& source, t_composite_til
 void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short const* palette,
                          t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& pos,
                          t_screen_rect const& clip_rect, t_quad<int> const& heights, t_quad<int> const& light);
+// The same through a mask, and for a tile that is already mixed. A composite mask holds several masks at once.
+void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short const* palette,
+                         t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& pos,
+                         t_screen_rect const& clip_rect, t_quad<int> const& heights, t_quad<int> const& light,
+                         t_transition_mask const& mask);
+void draw_adventure_tile(t_composite_tile_texture const& source, t_abstract_bitmap<unsigned short>& bitmap,
+                         t_screen_point const& pos, t_screen_rect const& clip_rect, t_quad<int> const& heights,
+                         t_quad<int> const& light, t_transition_mask const& mask);
+void draw_adventure_tile(t_composite_tile_texture const& source, t_abstract_bitmap<unsigned short>& bitmap,
+                         t_screen_point const& pos, t_screen_rect const& clip_rect, t_quad<int> const& heights,
+                         t_quad<int> const& light, t_composite_transition_mask const& mask);
 
 // Darkens a tile that lies under the shroud: mixes the color into every pixel, half and half.
 void shade_adventure_tile(unsigned short color, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& pos,

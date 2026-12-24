@@ -92,10 +92,10 @@ t_combat_results_dialog::t_combat_results_dialog(t_window* window, t_creature_ar
                                                  t_combat_escape_data const& escape_data)
 	: t_bitmap_layer_window(0, t_screen_point(0, 0), 0, true)
 {
-	m_is_defender = defender;
 	m_window = window;
-	m_result = result;
+	m_is_defender = defender;
 	m_losses = losses;
+	m_result = result;
 	m_in_town = in_town;
 	for (int i = 0; i < 2; i++)
 	{
@@ -147,10 +147,15 @@ static void set_creature(t_bitmap_layer_cache_window* window, t_abstract_creatur
 	window->set_right_click_text(creature->get_name(false, -1));
 }
 
+inline bool is_defense_won(t_combat_result result)
+{
+	return result >= k_combat_result_0 && defender_won(result);
+}
+
 VA(0x006aa620, 0x841)
 void t_combat_results_dialog::create_icons()
 {
-	bool                         winner = m_result >= k_combat_result_0 && defender_won(m_result);
+	bool                         winner = is_defense_won(m_result);
 	t_bitmap_layer*              layer;
 	t_bitmap_layer_cache_window* portrait;
 	t_creature_select_window*    creatures;
@@ -169,14 +174,16 @@ void t_combat_results_dialog::create_icons()
 	new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
 	layer = m_bitmaps->find("loser_frame");
 	new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
-	rect = m_bitmaps->find("winner_rings")->get_rect();
+	layer = m_bitmaps->find("winner_rings");
+	rect = layer->get_rect();
 	creatures = new t_creature_select_window(rect.top_left(), false, this);
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
 		if (m_losses[winner][i].get_number() != 0)
 			creatures->add(&m_losses[winner][i], true, true);
 	}
-	rect = m_bitmaps->find("loser_rings")->get_rect();
+	layer = m_bitmaps->find("loser_rings");
+	rect = layer->get_rect();
 	creatures = new t_creature_select_window(rect.top_left(), false, this);
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
@@ -229,8 +236,9 @@ void t_combat_results_dialog::create_text(t_combat_escape_data const& escape_dat
 {
 	std::string               text;
 	std::string               victor_text;
-	t_screen_rect             rect = m_bitmaps->find("cut_scene")->get_rect();
-	bool                      won = m_is_defender ? m_result >= k_combat_result_0 && defender_won(m_result) : attacker_won(m_result);
+	t_bitmap_layer*           layer = m_bitmaps->find("cut_scene");
+	t_screen_rect             rect = layer->get_rect();
+	bool                      won = !m_is_defender && attacker_won(m_result) || m_is_defender && is_defense_won(m_result);
 	std::string               town_name;
 	t_combat_cinematic_result cinematic;
 
@@ -325,8 +333,8 @@ void t_combat_results_dialog::create_text(t_combat_escape_data const& escape_dat
 VA(0x006acaa0, 0x1ae)
 static std::string format_hero_list(t_creature_array const& army, std::string const& single, std::string const& several)
 {
-	t_hero_keyword_replacer replacer;
 	int                     count = 0;
+	t_hero_keyword_replacer replacer;
 
 	for (int i = 0; i < t_creature_array::k_size; i++)
 	{
@@ -334,8 +342,8 @@ static std::string format_hero_list(t_creature_array const& army, std::string co
 
 		if (hero != 0)
 		{
-			replacer.add_hero(hero);
 			count++;
+			replacer.add_hero(hero);
 		}
 	}
 	if (count == 0)
@@ -351,13 +359,12 @@ static t_external_string const k_text_title("combat_results_title.combat");
 VA(0x006acd60, 0x369)
 void t_combat_results_dialog::initialize(t_combat_escape_data const& escape_data)
 {
-	t_bitmap_layer* layer;
-	t_screen_rect   rect;
-
 	m_bitmaps = k_bitmaps.get();
 	m_creature_bitmaps = k_creature_select_bitmaps.get();
-	layer = m_bitmaps->find("background");
-	rect = layer->get_rect();
+
+	t_bitmap_layer* layer = m_bitmaps->find("background");
+	t_screen_rect   rect = layer->get_rect();
+
 	set_bitmap(layer, false);
 	rect += t_screen_point((get_parent()->get_width() - rect.width()) / 2, (get_parent()->get_height() - rect.height()) / 2);
 	move(rect, true);
@@ -365,7 +372,8 @@ void t_combat_results_dialog::initialize(t_combat_escape_data const& escape_data
 
 	std::string text;
 
-	rect = m_bitmaps->find("title")->get_rect();
+	layer = m_bitmaps->find("title");
+	rect = layer->get_rect();
 	m_title = new t_text_window(get_font(rect.height()), rect, this, k_text_title, t_pixel_24(0, 0, 0), false, false);
 	m_title->set_justification(k_justify_center);
 	m_title->set_center_vertical(true);

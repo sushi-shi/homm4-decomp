@@ -69,7 +69,11 @@ t_dialog_combat_creature::t_dialog_combat_creature(t_combat_creature const* crea
 
 	m_bitmaps = k_bitmaps.get();
 	rect = m_bitmaps->get_rect();
-	rect += t_screen_point((area.right - rect.right) / 3, (area.bottom - rect.bottom) / 2);
+
+	int x = (area.right - rect.right) / 3;
+	int y = (area.bottom - rect.bottom) / 2;
+
+	rect += t_screen_point(x, y);
 	init(rect);
 	m_background = create_bitmap("background");
 	m_origin = m_bitmaps->find("background")->get_rect().top_left();
@@ -183,9 +187,10 @@ void t_dialog_combat_creature::create_stats_icons()
 	set_help(window, creature_help, "blessed_spells");
 	for (int i = 0; i < k_skill_count; i++)
 	{
-		rect = t_screen_rect(0, 0, 52, 52);
-		rect += m_bitmaps->find(format_string("skill_%i", i + 1))->get_rect().top_left();
-		m_skill_icons[i] = new t_skill_icon(rect, this);
+		t_screen_rect skill_rect(0, 0, 52, 52);
+
+		skill_rect += m_bitmaps->find(format_string("skill_%i", i + 1))->get_rect().top_left();
+		m_skill_icons[i] = new t_skill_icon(skill_rect, this);
 	}
 	create_bitmap("abilities_frame");
 }
@@ -442,8 +447,9 @@ void t_dialog_combat_creature::create_text_window(char const* name, std::string 
 	if (height == 0)
 		height = rect.height();
 
-	t_text_window* window = new t_text_window(get_font(height), rect, this, text, t_pixel_24(0, 0, 0), false, false);
+	t_text_window* window;
 
+	window = new t_text_window(get_font(height), rect, this, text, t_pixel_24(0, 0, 0), false, false);
 	window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	window->set_justification(justification);
 	window->set_center_vertical(true);

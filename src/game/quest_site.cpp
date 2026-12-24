@@ -459,8 +459,9 @@ VA(0x007eeee0, 0x1af)
 bool t_quest_gate::trigger_event(t_army& army)
 {
 	t_counted_ptr<t_quest_gate> self = this;
+	t_player*                   owner = army.get_owner();
 
-	if (army.get_owner() == 0)
+	if (owner == 0)
 		return false;
 	get_triggered_script().execute(
 		t_script_context_army(army.get_map(), &army, army.get_owner(), 0, 0, &army.get_position(), 0));

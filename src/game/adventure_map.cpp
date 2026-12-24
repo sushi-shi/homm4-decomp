@@ -3366,46 +3366,48 @@ std::string t_adventure_map::get_random_name(t_qualified_adv_object_type const& 
 
 	if (index == -1)
 		return "";
-
-	t_string_vector const& names = get_random_name_list(index);
-
-	if (m_used_names.size() <= index)
-		m_used_names.resize(index + 1);
-
-	t_bool_array& used = m_used_names[index];
-
-	assert(used.size() == 0 || used.size() == names.size());
-	if (used.size() < names.size())
-		used.resize(names.size());
-
-	t_bool_array::iterator i;
-	int                    count = 0;
-
-	for (i = used.begin(); i != used.end(); i++)
+	else
 	{
-		if (!*i)
-			count++;
-	}
-	if (count == 0)
-	{
+		t_string_vector const& names = get_random_name_list(index);
+
+		if (m_used_names.size() <= index)
+			m_used_names.resize(index + 1);
+
+		t_bool_array& used = m_used_names[index];
+
+		assert(used.size() == 0 || used.size() == names.size());
+		if (used.size() < names.size())
+			used.resize(names.size());
+
+		t_bool_array::iterator i;
+		int                    count = 0;
+
 		for (i = used.begin(); i != used.end(); i++)
-			*i = false;
-		count = used.size();
-	}
-
-	int                             number = random(1, count);
-	t_string_vector::const_iterator name = names.begin();
-
-	for (i = used.begin(); i != used.end(); i++, name++)
-	{
-		if (!*i && --number == 0)
 		{
-			*i = true;
-			return *name;
+			if (!*i)
+				count++;
 		}
+		if (count == 0)
+		{
+			for (i = used.begin(); i != used.end(); i++)
+				*i = false;
+			count = used.size();
+		}
+
+		int                             number = random(1, count);
+		t_string_vector::const_iterator name = names.begin();
+
+		for (i = used.begin(); i != used.end(); i++, name++)
+		{
+			if (!*i && --number == 0)
+			{
+				*i = true;
+				return *name;
+			}
+		}
+		assert(false);
+		return get_string(type, "name");
 	}
-	assert(false);
-	return get_string(type, "name");
 }
 
 VA(0x004da1c0, 0x18d)

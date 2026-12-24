@@ -2113,7 +2113,7 @@ t_adventure_ai::t_wander_target t_adventure_ai::select_wandering_destination(t_a
 		int column_offset = point.column - start.column;
 		int row_offset = point.row - start.row;
 
-		if (column_offset * column_offset + row_offset * row_offset > 36)
+		if (row_offset * row_offset + column_offset * column_offset > 36)
 			continue;
 
 		int patrol_radius = army.get_patrol_radius();
@@ -2247,7 +2247,7 @@ t_adventure_ai::t_wander_target t_adventure_ai::select_wandering_destination(t_a
 	int direction_count = directions.size();
 
 	if (direction_count != 0)
-		new_direction = directions[direction_count > 1 ? random(direction_count) : 0];
+		new_direction = directions[direction_count > 1 ? random(0, direction_count - 1) : 0];
 	else
 		new_direction = 0;
 	if (enemy_cost != -1)
@@ -2261,27 +2261,29 @@ t_adventure_ai::t_wander_target t_adventure_ai::select_wandering_destination(t_a
 		army.set_path(path);
 		return k_wander_enemy;
 	}
-
-	std::vector<t_adv_map_point>* candidates;
-
-	if (direction == -1 && !any_direction)
-		candidates = &direction_destinations[new_direction];
 	else
-		candidates = &destinations;
+	{
+		std::vector<t_adv_map_point>* candidates;
 
-	int count = candidates->size();
+		if (direction == -1 && !any_direction)
+			candidates = &direction_destinations[new_direction];
+		else
+			candidates = &destinations;
 
-	if (count == 0)
-		return k_wander_nowhere;
+		int count = candidates->size();
 
-	t_adventure_path path;
+		if (count == 0)
+			return k_wander_nowhere;
 
-	if (count == 1)
-		path_finder.get_path((*candidates)[0], path);
-	else
-		path_finder.get_path((*candidates)[random(count)], path);
-	army.set_path(path);
-	return k_wander_free_cell;
+		t_adventure_path path;
+
+		if (count == 1)
+			path_finder.get_path((*candidates)[0], path);
+		else
+			path_finder.get_path((*candidates)[random(0, count - 1)], path);
+		army.set_path(path);
+		return k_wander_free_cell;
+	}
 }
 
 namespace

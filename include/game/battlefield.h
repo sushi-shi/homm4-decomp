@@ -551,6 +551,14 @@ public:
 	bool                                is_computer_controlled(bool defender) const;
 	bool                                is_computer_controlled(t_combat_creature const& creature) const;
 	bool                                is_remote_controlled(t_combat_creature const& creature) const;
+	bool                                has_creature_dialog() const
+	{
+		return m_creature_dialog != 0;
+	}
+	bool                                is_dialog_delay() const // whether the dialog of a creature has only just been closed
+	{
+		return m_is_dialog_delay;
+	}
 	bool                                is_sea_battle() const
 	{
 		return m_is_sea_battle;

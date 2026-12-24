@@ -24,14 +24,11 @@ public:
 	t_saved_combat(t_combat_window& window);
 	t_saved_combat(t_counted_ptr<t_combat_context> context, t_combat_escape_data const& escape_data, int seed); // of another player
 
-	t_battlefield* get_battlefield() const
+	t_counted_ptr<t_battlefield> get_battlefield()
 	{
-		return m_battlefield.get();
+		return m_battlefield;
 	}
-	t_combat_context* get_context() const
-	{
-		return m_context.get();
-	}
+	t_combat_context* get_context() const;
 	t_combat_escape_data const& get_escape_data() const
 	{
 		return m_escape_data;
@@ -40,10 +37,7 @@ public:
 	{
 		return m_seed;
 	}
-	t_battlefield_terrain_map* get_terrain_map()
-	{
-		return m_terrain_map.get();
-	}
+	t_battlefield_terrain_map* get_terrain_map();
 	bool is_remote() const
 	{
 		return m_is_remote;

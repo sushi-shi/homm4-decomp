@@ -1,18 +1,22 @@
-// The model of an obstacle or a shadow on the battlefield, read when it is needed.
+// The models of the obstacles and other objects of the battlefield, scaled, by name.
 //
-// Evidence: the debug map has the class and get_combat_object_model_cache; set_shadow (0x005F4220) copies one, it has
-// no members of its own.
+// Evidence: the class is a t_resource_cache<t_compound_object_model> in the debug build; t_compound_object::read (0x00638360)
+// shows its virtual table and get_name.
 #ifndef COMBAT_OBJECT_MODEL_CACHE_H
 #define COMBAT_OBJECT_MODEL_CACHE_H
 
 #include <string>
 
-#include "cached_ptr.h"
+#include "abstract_resource_cache.h"
+#include "compound_object_model.h"
 
-class t_compound_object_model;
-
-class t_combat_object_model_cache : public t_abstract_cache<t_compound_object_model>
+class t_combat_object_model_cache : public t_resource_cache<t_compound_object_model>
 {
+public:
+	t_combat_object_model_cache()
+	{
+	}
+	t_combat_object_model_cache(std::string const& name, double scale);
 };
 
 t_combat_object_model_cache get_combat_object_model_cache(std::string const& name, double scale);

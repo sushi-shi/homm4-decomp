@@ -1,0 +1,175 @@
+#include "precompiled.h"
+
+#include "dialog_adv_spell_target.h"
+
+#include "bitmap_group_cache.h"
+#include "button_cache.h"
+#include "create_creature_button.h"
+#include "creature_select_window.h"
+#include "external_string.h"
+#include "format_string.h"
+#include "hero.h"
+#include "interface_help.h"
+#include "keyword_replacer.h"
+#include "spell_properties.h"
+#include "standard_fonts.h"
+#include "text_window.h"
+#include "toggle_button.h"
+
+#include "va.h"
+
+DATA(0x00ab7fc0)
+static t_bitmap_group_cache const k_bitmaps("dialog.healing_target");
+DATA(0x00ab7fa8)
+static t_external_string const k_text_title("cast_spell.misc");
+DATA(0x00ab7f90)
+static t_external_string const k_text_health("current_health.misc");
+DATA(0x00ab7f78)
+static t_external_string const k_text_spell_points("current_spell_points.misc");
+
+VA(0x0066aee0, 0x13f3)
+void t_dialog_adv_spell_target::init(std::vector<t_hero*> const& heroes, t_spell spell)
+{
+	std::string    text;
+	t_screen_rect  rect;
+	t_screen_point origin;
+	t_hero*        hero;
+	t_button*      button;
+
+	m_portrait_bitmaps = k_creature_select_bitmaps.get();
+	m_bitmaps = k_bitmaps.get();
+	m_heroes = heroes;
+	m_spell = spell;
+	origin.x = get_left_border();
+	origin.y = get_top_border();
+	m_hero = m_heroes.front();
+
+	text = replace_keywords(k_text_title, "%spell_name", get_spell_name(spell), "%hero_name",
+	                        m_hero->get_name(false, -1));
+	rect = m_bitmaps->find("title")->get_rect() + origin;
+	m_title_window = new t_text_window(get_font(rect.height()), rect, this, text, t_pixel_24(0, 0, 0), false, false);
+	m_title_window->set_justification(k_justify_center);
+	m_title_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
+
+	t_screen_point          position = origin;
+	int                     bottom = origin.y;
+	t_screen_rect           portrait_rect;
+	t_screen_rect           name_rect;
+	t_screen_rect           status_rect;
+	int                     line_height;
+	int                     column_width;
+	t_text_window*          text_window;
+	t_toggle_button*        toggle_button;
+	t_handler_1<t_button*>  handler;
+	int                     column = 0;
+
+	portrait_rect = m_bitmaps->find("portrait")->get_rect();
+	name_rect = m_bitmaps->find("name")->get_rect();
+	status_rect = m_bitmaps->find("health")->get_rect();
+	line_height = m_bitmaps->find("next_line")->get_rect().top - portrait_rect.top;
+	column_width = m_bitmaps->find("next_column")->get_rect().left - portrait_rect.left;
+
+	for (int i = 0; i < m_heroes.size(); i++)
+	{
+		hero = m_heroes[i];
+		toggle_button = new t_toggle_button(portrait_rect.top_left() + position, this, true);
+		create_creature_button(toggle_button, m_portrait_bitmaps.get(), hero->get_portrait(portrait_rect.height(), false), "",
+		                       false, 0);
+		if (i == 0)
+			toggle_button->set_pressed(true);
+		handler = add_2nd_argument(bound_handler(*this, &t_dialog_adv_spell_target::select_hero), hero);
+		toggle_button->set_click_handler(handler);
+		m_buttons.add(toggle_button);
+
+		text_window = new t_text_window(get_font(name_rect.height()), name_rect + position, this,
+		                                hero->get_name(false, -1), t_pixel_24(0, 0, 0), false, false);
+		text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
+		text = get_status_text(hero);
+		if (!text.empty())
+		{
+			text_window = new t_text_window(get_font(status_rect.height()), status_rect + position, this, text,
+			                                t_pixel_24(0, 0, 0), false, false);
+			text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
+		}
+		if (position.y > bottom)
+			bottom = position.y;
+		if (column == 0)
+			position.x += column_width;
+		else
+		{
+			position.x = origin.x;
+			position.y += line_height;
+		}
+		column = 1 - column;
+	}
+
+	t_help_block const& help = get_help_block("shared");
+
+	position.x = origin.x;
+	position.y = bottom;
+	rect = m_bitmaps->find("ok_button")->get_rect();
+	button = new t_button(g_ok_button.get(), position + rect.top_left(), this, "");
+	set_help(button, help, "ok");
+	add_close_button(button, 1);
+	rect = m_bitmaps->find("cancel_button")->get_rect();
+	button = new t_button(g_cancel_button.get(), position + rect.top_left(), this, "");
+	set_help(button, help, "cancel");
+	add_close_button(button, 0);
+
+	t_window_list::iterator ptr = get_children_begin();
+
+	rect = (*ptr)->get_screen_rect();
+	while (++ptr != get_children_end())
+		rect = get_extent(rect, (*ptr)->get_screen_rect());
+	rect = rect - get_screen_rect().top_left();
+	rect.left = 0;
+	rect.top = 0;
+	rect.right += get_right_border();
+	rect.bottom += get_bottom_border();
+	rect += (get_parent()->get_screen_rect().size() - rect.size()) / 2;
+	t_window_background::init(rect);
+}
+
+VA(0x0066c2f0, 0x1e)
+std::string t_dialog_adv_spell_target::get_status_text(t_hero const* hero) const
+{
+	return std::string();
+}
+
+VA(0x0066c310, 0x2b7)
+void t_dialog_adv_spell_target::select_hero(t_button* button, t_hero* hero)
+{
+	if (!button->is_pressed())
+		return;
+
+	std::string text;
+
+	m_hero = hero;
+	text = replace_keywords(k_text_title, "%spell_name", get_spell_name(m_spell), "%hero_name",
+	                        m_hero->get_name(false, -1));
+	m_title_window->set_text(text);
+}
+
+VA(0x0066c5d0, 0x22)
+void t_dialog_adv_spell_target::close_dialog()
+{
+	if (!is_open())
+		return;
+	m_modal_result = 0;
+	close(true);
+}
+
+VA(0x0066c600, 0x222)
+std::string t_dialog_healing_target::get_status_text(t_hero const* hero) const
+{
+	return replace_keywords(k_text_health, "%current_hits",
+	                        format_string("%i", hero->get_hit_points() - hero->get_wounds()), "%total_hits",
+	                        format_string("%i", hero->get_hit_points()));
+}
+
+VA(0x0066c830, 0x214)
+std::string t_dialog_mana_target::get_status_text(t_hero const* hero) const
+{
+	return replace_keywords(k_text_spell_points, "%spell_points", format_string("%i", hero->get_spell_points()),
+	                        "%maximum_spell_points", format_string("%i", hero->get_maximum_spell_points()));
+}

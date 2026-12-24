@@ -22,6 +22,17 @@
 #include "streambuf_operators.h"
 #include "va.h"
 
+// Evidence: only adv_obelisk uses the two in the debug build.
+inline int const& minimum(int const& left, int const& right)
+{
+	return left < right ? left : right;
+}
+
+inline int t_adventure_map::get_required_obelisks(t_obelisk_color color) const
+{
+	return minimum(m_obelisk_data[color].get_needed_count(), m_obelisk_counts[color]);
+}
+
 namespace
 {
 	int const k_version = 1;

@@ -223,9 +223,9 @@ public:
 	{
 		return m_nobility_priority;
 	}
-	t_abstract_town* get_nobility_town() const // that the hero governs
+	t_counted_ptr<t_abstract_town> get_nobility_town() const // that the hero governs
 	{
-		return m_nobility_town.get();
+		return m_nobility_town;
 	}
 	int get_portrait_id() const
 	{

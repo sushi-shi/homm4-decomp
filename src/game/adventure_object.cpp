@@ -537,14 +537,14 @@ void t_adventure_object::mark_visibility(int level, t_map_segment_overlay<t_tile
 	if (intersect(rect, overlay.get_extent()))
 	{
 		rect = intersection(rect, overlay.get_extent());
-		for (point.row = rect.top; point.row < rect.bottom; point.row++)
+		for (point.row = rect.top(); point.row < rect.bottom(); point.row++)
 		{
 			point.column = m_map->get_row_start(point.row);
-			if (point.column < rect.left)
-				point.column = rect.left;
+			if (point.column < rect.left())
+				point.column = rect.left();
 			end = m_map->get_row_end(point.row);
-			if (end > rect.right)
-				end = rect.right;
+			if (end > rect.right())
+				end = rect.right();
 			for (; point.column < end; point.column++)
 			{
 				t_map_point_2d distance = point * 2 - center + t_map_point_2d(1, 1);
@@ -566,33 +566,33 @@ void t_adventure_object::mark_visibility(int level, t_map_segment_overlay<t_tile
 		return;
 	if (anti_stealth < k_mastery_grandmaster)
 		anti_stealth = static_cast<t_skill_mastery>(anti_stealth + 1);
-	rect.top = m_position.row;
-	rect.left = m_position.column;
-	rect.bottom = rect.top + size.row;
-	rect.right = rect.left + size.column;
-	rect.top -= attack_range;
-	rect.left -= attack_range;
-	if (rect.top < 0)
-		rect.top = 0;
-	if (rect.left < 0)
-		rect.left = 0;
-	rect.bottom += attack_range;
-	rect.right += attack_range;
-	if (rect.bottom > m_map->get_size())
-		rect.bottom = m_map->get_size();
-	if (rect.right > m_map->get_size())
-		rect.right = m_map->get_size();
+	rect.top_left.row = m_position.row;
+	rect.top_left.column = m_position.column;
+	rect.bottom_right.row = rect.top() + size.row;
+	rect.bottom_right.column = rect.left() + size.column;
+	rect.top_left.row -= attack_range;
+	rect.top_left.column -= attack_range;
+	if (rect.top() < 0)
+		rect.top_left.row = 0;
+	if (rect.left() < 0)
+		rect.top_left.column = 0;
+	rect.bottom_right.row += attack_range;
+	rect.bottom_right.column += attack_range;
+	if (rect.bottom() > m_map->get_size())
+		rect.bottom_right.row = m_map->get_size();
+	if (rect.right() > m_map->get_size())
+		rect.bottom_right.column = m_map->get_size();
 	if (!intersect(rect, overlay.get_extent()))
 		return;
 	rect = intersection(rect, overlay.get_extent());
-	for (point.row = rect.top; point.row < rect.bottom; point.row++)
+	for (point.row = rect.top(); point.row < rect.bottom(); point.row++)
 	{
 		point.column = m_map->get_row_start(point.row);
-		if (point.column < rect.left)
-			point.column = rect.left;
+		if (point.column < rect.left())
+			point.column = rect.left();
 		end = m_map->get_row_end(point.row);
-		if (end > rect.right)
-			end = rect.right;
+		if (end > rect.right())
+			end = rect.right();
 		for (; point.column < end; point.column++)
 		{
 			t_tile_visibility_data& data = overlay[point];

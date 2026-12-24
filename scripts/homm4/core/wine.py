@@ -20,6 +20,7 @@ import signal
 import subprocess
 import tempfile
 from datetime import datetime, timezone
+from functools import cache
 from pathlib import Path
 
 from homm4.core.project import ROOT, SPEC, find_ci, includes, toolchain
@@ -44,6 +45,7 @@ def windows(path: Path) -> str:
     return "Z:" + str(path).replace("/", "\\")
 
 
+@cache
 def links() -> dict[str, Path]:
     """Folder on drive C: -> what `homm4 init` links there. The compiler sees only
     these names: the length of every path it is given moves its heap, and with it

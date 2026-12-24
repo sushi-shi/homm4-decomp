@@ -29,7 +29,7 @@ public:
 	virtual bool const*           get_are_real_armies() const;
 	virtual t_combat_context_type get_type() const;
 	virtual void                  on_combat_end(t_combat_result result);
-	virtual bool                  read(std::streambuf& stream, t_adventure_map& map, int version);
+	virtual bool                  read(std::streambuf& stream, t_adventure_map& map, t_saved_combat& saved_combat);
 	virtual bool                  write(std::streambuf& stream) const;
 
 	t_combat_result get_result() const;
@@ -144,7 +144,7 @@ t_combat_context_type t_combat_context_script::get_type() const
 	return k_combat_context_script;
 }
 
-bool t_combat_context_script::read(std::streambuf& stream, t_adventure_map& map, int version)
+bool t_combat_context_script::read(std::streambuf& stream, t_adventure_map& map, t_saved_combat& saved_combat)
 {
 	assert(false);
 	return false;

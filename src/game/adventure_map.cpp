@@ -414,13 +414,8 @@ t_map_rect_2d get_visibility_rect(t_map_point_2d const& point, int size, int map
 	int bottom = (point.row + 2 * size + 1) / 2 + 1;
 	int right = (point.column + 2 * size + 1) / 2 + 1;
 
-	t_map_rect_2d result;
-
-	result.right = right < map_size ? right : map_size;
-	result.bottom = bottom < map_size ? bottom : map_size;
-	result.left = left > 0 ? left : 0;
-	result.top = top > 0 ? top : 0;
-	return result;
+	return t_map_rect_2d(top > 0 ? top : 0, left > 0 ? left : 0, bottom < map_size ? bottom : map_size,
+	                     right < map_size ? right : map_size);
 }
 
 namespace

@@ -13,6 +13,7 @@
 class t_abstract_creature;
 class t_abstract_grail_data_source;
 class t_artifact;
+class t_creature_array;
 class t_hero;
 
 // Knows the heroes, creatures, skills and artifacts that a text can name, too.
@@ -30,6 +31,7 @@ public:
 	}
 
 	void add_artifact(t_artifact const& artifact);
+	void add_creatures(t_creature_array const& army, bool approximate);
 	void add_hero(t_hero const* hero);
 
 	virtual void add_material(int amount, t_material material);

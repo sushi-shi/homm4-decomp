@@ -26,6 +26,10 @@ public:
 	{
 		return m_dest_count;
 	}
+	void set_unknown_100(bool value)
+	{
+		m_unknown_100 = value;
+	}
 
 protected:
 	t_text_window* add_text(std::string const& text, std::string const& layer_name);

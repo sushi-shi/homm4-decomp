@@ -12,7 +12,7 @@ enum t_path_search_type
 	k_path_search_3, // no army blocks
 	k_path_search_4, // every army blocks
 	k_path_search_5, // every army blocks
-	k_path_search_7 = 7,   // a player that has no ship yet can buy one
+	k_path_search_7 = 7,   // the armies of the computer on the way to a town; they can buy a ship
 	k_path_search_9 = 9,   // no army blocks
 	k_path_search_12 = 12, // every army blocks
 	k_path_search_13,      // every army blocks

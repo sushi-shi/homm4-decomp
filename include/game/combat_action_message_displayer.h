@@ -5,10 +5,11 @@
 #define COMBAT_ACTION_MESSAGE_DISPLAYER_H
 
 #include "combat_action_message.h"
+#include "uncopyable.h"
 
 class t_battlefield;
 
-class t_combat_action_message_displayer
+class t_combat_action_message_displayer : private t_uncopyable
 {
 public:
 	t_combat_action_message_displayer(t_battlefield& battlefield);

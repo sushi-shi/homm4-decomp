@@ -156,9 +156,9 @@ void t_adv_shipyard::left_double_click(t_mouse_event const& event, t_adventure_f
 
 static bool find_new_ship_position(t_adventure_map const* map, t_adv_map_point& result, t_map_rect_2d const& rect)
 {
-	for (result.row = rect.top; result.row < rect.bottom; result.row++)
+	for (result.row = rect.top(); result.row < rect.bottom(); result.row++)
 	{
-		for (result.column = rect.left; result.column < rect.right; result.column++)
+		for (result.column = rect.left(); result.column < rect.right(); result.column++)
 		{
 			if (map->can_place_new_boat(result, false))
 				return true;
@@ -220,12 +220,12 @@ static void add_pathing_destinations(t_adventure_map const* map, int level, t_ad
 
 	position.level = level;
 	position.on_bridge = false;
-	for (position.row = rect.top; position.row < rect.bottom; position.row++)
+	for (position.row = rect.top(); position.row < rect.bottom(); position.row++)
 	{
-		for (position.column = rect.left; position.column < rect.right; position.column++)
+		for (position.column = rect.left(); position.column < rect.right(); position.column++)
 		{
 			if (map->can_place_new_boat(position, false))
-				finder.push(position, point, point.m_unknown_2c, 0, 0, k_army_path_state_2);
+				finder.push(position, point, point.unknown_2c, 0, 0, k_army_path_state_2);
 		}
 	}
 }
@@ -247,12 +247,12 @@ void t_adv_shipyard::pathing_destination_query(t_adventure_path_point const& poi
 
 		if (!find_new_ship_position(position))
 			return;
-		finder.push(position, point, point.m_unknown_2c, 0, get_ai()->get_ship_construction_barrier(), k_army_path_state_2);
+		finder.push(position, point, point.unknown_2c, 0, get_ai()->get_ship_construction_barrier(), k_army_path_state_2);
 		return;
 	}
 	if (type != k_path_search_2)
 		return;
-	if (point.m_unknown_30 != 0)
+	if (point.unknown_30 != 0)
 		return;
 	if (!same_team(finder.get_army()->get_owner(), get_owner()))
 		return;

@@ -1,42 +1,55 @@
-// The dialog of a magic gem: the player selects the hero who takes it. Only what the units matched so far use.
-//
-// Evidence: the constructor 0x006c00b0 has the bases; t_adv_magic_gem::activate_trigger has the size, 0xf8.
+// The dialog of a magic gem, which gives a hero of the player's choice a bonus for good.
 #ifndef DIALOG_MAGIC_GEM_H
 #define DIALOG_MAGIC_GEM_H
 
+#include <string>
 #include <vector>
 
 #include "adventure_frame_listener.h"
+#include "bitmap_group.h"
+#include "cached_ptr.h"
 #include "window.h"
 
+class t_adventure_frame;
 class t_basic_dialog;
+class t_button;
+class t_creature_select_window;
+class t_creature_stack;
 class t_hero;
 class t_stationary_adventure_object;
 
-// What the gem gives. The names of the constants are ours, after the bonuses.
+// The names are those of the kinds of the adventure object.
 enum t_magic_gem_type
 {
-	k_magic_gem_spell_points,
-	k_magic_gem_hit_points,
-	k_magic_gem_damage,
-	k_magic_gem_speed
+	k_opal_of_magic,
+	k_sapphire_of_health,
+	k_ruby_of_offense,
+	k_emerald_of_speed
 };
 
 class t_dialog_magic_gem : public t_window, public t_adventure_frame_listener
 {
 public:
-	t_dialog_magic_gem(t_window* parent);
+	t_dialog_magic_gem(t_adventure_frame* frame);
 
-	int init_dialog(std::vector<t_hero*> const& heroes, t_magic_gem_type type, t_stationary_adventure_object& gem);
+	void init_dialog(std::vector<t_hero*> const& heroes, t_magic_gem_type type, t_stationary_adventure_object& object);
 
 protected:
-	virtual ~t_dialog_magic_gem();
+	void cancel_click(t_button* button);
+	void close_click(t_button* button);
+	void hero_selection_change(t_creature_select_window* window, t_creature_stack* creature);
+	void update_hero(); // takes the one that is selected
 
-private:
-	char m_unknown_cc[0x2c];
+	t_cached_ptr<t_bitmap_group> m_bitmaps;
+	t_magic_gem_type             m_type;
+	t_creature_select_window*    m_hero_window;
+	t_hero*                      m_hero;
+	std::string                  m_text;
+	int                          m_unknown_f0;
+	int                          m_hero_index;
 };
 
-void add_to_spell_points(t_hero* hero, int amount);
+void add_to_spell_points(t_hero* hero, int amount); // to the highest number that the hero can have
 void give_hero_gem_bonus(t_hero* hero, t_magic_gem_type type, t_basic_dialog* dialog);
 
 #endif

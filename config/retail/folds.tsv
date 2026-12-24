@@ -1011,6 +1011,7 @@ rva	name	reason
 0x157c30	?capacity@?$vector@Ut_skill@@V?$allocator@Ut_skill@@@std@@@std@@QBEIXZ	equal bodies and references; the copy that was kept stands in town_prison_window
 0x157c50	?copy@std@@YAPAUt_skill@@PAU2@00@Z	equal bodies and references; the copy that was kept stands in automatic_spells
 0x1582d0	?close_click_result@t_window_background@@QAEXPAVt_button@@H@Z	equal bodies and references; the copy that was kept stands in basic_dialog
+0x1582d0	?close_click@t_dialog_sanctuary@?%C:\Work\game\sanctuary.cpp67757216@@IAEXPAVt_button@@H@Z	equal bodies and references; the copy that was kept stands in basic_dialog
 0x15d8c0	?end@?$list@V?$t_counted_ptr@Vt_window@@@@V?$allocator@V?$t_counted_ptr@Vt_window@@@@@std@@@std@@QAE?AViterator@12@XZ	equal bodies and references; the copy that was kept stands in basic_dialog
 0x15d8d0	??0const_iterator@?$list@Ut_window_rect@@V?$allocator@Ut_window_rect@@@std@@@std@@QAE@ABViterator@12@@Z	equal bodies and references; the copy that was kept stands in basic_dialog
 0x15dbc0	??1?$t_abstract_cache@Vt_dialog_box_bitmaps@@@@UAE@XZ	equal bodies and references; the copy that was kept stands in basic_dialog
@@ -1444,6 +1445,8 @@ rva	name	reason
 0x4004f0	?erase@?$list@Viterator@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@V?$allocator@Viterator@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@@3@@std@@QAE?AViterator@12@V312@0@Z	equal bodies and references; the copy that was kept stands in resource_dir
 0x4004f0	?erase@?$list@Ut_map_point_2d@@V?$allocator@Ut_map_point_2d@@@std@@@std@@QAE?AViterator@12@V312@0@Z	equal bodies and references; the copy that was kept stands in resource_dir
 0x409970	??_9@$BFI@AE	equal bodies and references; the copy that was kept stands in resurrection_spell
+0x40b610	?is_triggered_by@t_sanctuary@@UBE_NABVt_creature_array@@@Z	equal bodies and references; the claim stands in ownable_garrisonable_adv_object
+0x40bc70	?compute_scouting_range@t_sanctuary@@MBEHXZ	equal bodies and references; the claim stands in ownable_garrisonable_adv_object
 0x416970	?read_from_map@t_scenario_cut_scene_info@@QAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	equal bodies and references; the copy that was kept stands beside it, in scenario_cut_scene_info
 0x4191d0	?cancel_clicked@t_campaign_selection_dialog@@IAEXPAVt_button@@@Z	equal bodies and references; the copy that was kept stands in scenario_info_window
 0x4191d0	?close_click@t_town_prison_window@@AAEXPAVt_button@@@Z	equal bodies and references; the copy that was kept stands in scenario_info_window
@@ -1653,6 +1656,8 @@ rva	name	reason
 0x4a8d60	??_E?$t_bound_handler_2@Vt_options_dialog@@PAVt_button@@H@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window
 0x4a8d60	??_G?$t_bound_handler_2@Vt_spellbook_window@@PAVt_button@@H@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window
 0x4a8d60	??_G?$t_bound_handler_2@Vt_window_background@@PAVt_button@@H@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window
+0x4a8d60	??_G?$t_bound_handler_2@Vt_dialog_sanctuary@?%C:\Work\game\sanctuary.cpp67757216@@PAVt_button@@H@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window
+0x4a8d60	??_E?$t_bound_handler_2@Vt_dialog_sanctuary@?%C:\Work\game\sanctuary.cpp67757216@@PAVt_button@@H@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window
 0x4b5ea0	?get_garrison@t_abstract_town@@QBEABVt_creature_array@@XZ	equal bodies and references; the copy that was kept stands in town_window
 0x4b5ea0	?get_garrison@t_ownable_garrisonable_adv_object@@QBEABVt_creature_array@@XZ	equal bodies and references; the copy that was kept stands in town_window
 0x4c06c0	?_Buynode@?$_Tree@HHU_Kfn@?$set@HU?$less@H@std@@V?$allocator@H@2@@std@@U?$less@H@3@V?$allocator@H@3@@std@@IAEPAU_Node@12@PAU312@W4_Redbl@12@@Z	equal bodies and references; the copy that was kept stands in town_window

@@ -2054,3 +2054,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "unit_48c4f0"
 source = "src/game/timed_callback.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "sanctuary"
+source = "src/game/sanctuary.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

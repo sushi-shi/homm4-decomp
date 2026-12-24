@@ -2339,7 +2339,10 @@ void t_battlefield::begin_ranged_attack(t_combat_creature* target)
 	bool target_is_first = target->has_ability(k_ability_ranged_first_strike);
 
 	if (!target->is_awake())
+	{
+		is_first = true;
 		target_is_first = false;
+	}
 	get_ranged_target(*target, *creature);
 	if (!is_first || target_is_first)
 	{

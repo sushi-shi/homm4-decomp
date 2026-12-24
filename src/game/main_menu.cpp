@@ -32,6 +32,7 @@
 #include "dialog_password.h"
 #include "expansion_version.h"
 #include "external_string.h"
+#include "format_string.h"
 #include "handler.h"
 #include "high_scores.h"
 #include "host_game.h"
@@ -80,7 +81,7 @@ extern t_external_string const k_text_intro_movie;
 extern t_external_string const k_text_new_campaigns[k_expansion_version_count];
 extern t_external_string const k_text_storm_intro_movie;
 extern t_external_string const k_text_wow_intro_movie;
-extern t_external_string const k_text_wrong_password;
+extern t_external_string const k_text_password_incorrect;
 
 // The lines of the menu bar that the main menu knows.
 enum
@@ -481,18 +482,17 @@ void file_open_failure(t_campaign_file_ref const& file)
 	ok_dialog(replace_keywords(k_text_open_failure, "%file_name", file_name), true, "", false);
 }
 
-// Not exact: the original inlines the ends of both texts; what is dead in it was larger.
 VA(0x0076c800, 0x144)
 void verify_external_strings()
 {
-	bool is_complete = true;
+	int missing_count = 0;
 
-	// Dead in retail (debug build only): what looks for missing texts, and with it a second message. The
-	// original has the states of its two texts; the words are ours.
-	if (is_complete)
+	// Dead in retail (debug build only): t_external_string::load_all() counts the texts that no table has. The words of
+	// the second message are ours.
+	if (missing_count == 0)
 		ok_dialog("All external strings loaded.", true, "", false);
 	else
-		ok_dialog("External strings are missing.", true, "", false);
+		ok_dialog(format_string("%i external strings are missing.", missing_count), true, "", false);
 }
 
 namespace
@@ -507,7 +507,7 @@ public:
 		for (int i = 0; i < t_main_menu::k_item_count; i++)
 		{
 			items[i].set_selected(i == index);
-			items[i].set_locked(true);
+			items[i].lock(true);
 		}
 	}
 	~t_item_locker();
@@ -521,7 +521,7 @@ t_item_locker::~t_item_locker()
 {
 	for (int i = 0; i < t_main_menu::k_item_count; i++)
 	{
-		m_items[i].set_locked(false);
+		m_items[i].lock(false);
 		m_items[i].set_selected(false);
 	}
 }
@@ -575,8 +575,9 @@ t_main_menu::t_item::t_item()
 VA(0x0076cbd0, 0x1b)
 void t_main_menu::t_item::set_selected(bool is_selected)
 {
-	if (!m_is_locked && m_button != 0)
-		m_button->set_highlighted(is_selected);
+	if (m_is_locked || m_button == 0)
+		return;
+	m_button->set_highlighted(is_selected);
 }
 
 VA(0x0076cdf0, 0x5e)
@@ -586,13 +587,13 @@ void t_menu_button::mouse_move(t_mouse_event const& event)
 
 	t_button::mouse_move(event);
 	if (!was_highlighted && m_is_highlighted)
-		m_menu->select_item(m_index);
+		m_menu->select(m_index);
 }
 
 VA(0x0076ce50, 0x51)
 void t_menu_button::mouse_leaving(t_window* old_window, t_window* new_window, t_mouse_event const& event)
 {
-	m_menu->select_item(-1);
+	m_menu->select(-1);
 	t_button::mouse_leaving(old_window, new_window, event);
 }
 
@@ -682,11 +683,12 @@ void t_main_menu::process_command_line(t_game_application::t_argument_map const&
 	}
 }
 
-// Not exact: the original keeps the iterator in another register.
 VA(0x0076d9b0, 0x252)
 void t_main_menu::set_resolution(int width)
 {
-	for (t_window_list::iterator it = get_children_begin(); it != get_children_end(); it = get_children_begin())
+	t_window_list::iterator it;
+
+	while (it = get_children_begin(), it != get_children_end())
 		(*it)->close(true);
 
 	switch (width)
@@ -704,7 +706,10 @@ void t_main_menu::set_resolution(int width)
 		m_background = k_background_1280.get();
 		break;
 	}
-	new t_bitmap_raw_window(m_background, t_screen_point(0, 0), this, true);
+
+	t_screen_point       origin(0, 0);
+	t_bitmap_raw_window* window = new t_bitmap_raw_window(m_background, origin, this, true);
+
 	create_buttons(width);
 }
 
@@ -730,7 +735,7 @@ t_button* t_main_menu::create_group(std::string const& button_name, std::string 
 	window->set_center_horizontal(true);
 	window->set_center_vertical(true);
 	window->set_drop_shadow(true, drop_shadow_color);
-	item.set_windows(button, window);
+	item.set(button, window);
 	return button;
 }
 
@@ -834,7 +839,6 @@ void t_main_menu::start_scenario()
 	start_new_game(false);
 }
 
-// Not exact: the pointer to the carried data is one to const in the original.
 VA(0x0076ec60, 0x691)
 void t_main_menu::start_tutorial()
 {
@@ -889,7 +893,6 @@ void t_main_menu::start_tutorial()
 	launch_game(map);
 }
 
-// Not exact: the pointer to the carried data is one to const in the original.
 VA(0x0076f320, 0x2ee)
 bool start_new_campaign(t_counted_ptr<t_adventure_map>& map, t_expansion_version version)
 {
@@ -934,7 +937,6 @@ void t_main_menu::launch_game(t_counted_ptr<t_adventure_map> map)
 	launch_new_game(map);
 }
 
-// Not exact: the original calls set_selected in the locker's constructor and inlines it in the destructor; ours calls it in both.
 VA(0x0076f7a0, 0x1a3)
 void t_main_menu::start_new_game(bool unknown)
 {
@@ -951,7 +953,6 @@ void t_main_menu::start_new_game(bool unknown)
 	launch_game(map);
 }
 
-// Not exact: the pointer to the carried data is one to const in the original.
 VA(0x0076f950, 0x57b)
 t_counted_ptr<t_adventure_map> read_game_file(t_window* parent, t_campaign_file_header& header,
                                               t_campaign_file_ref const& file, int scenario, t_difficulty difficulty,
@@ -1197,7 +1198,7 @@ t_counted_ptr<t_adventure_map> read_restarted_game(t_window* parent, t_adventure
 	                      map->get_turn_duration_index(), map->get_carry_in_data(), map->guards_can_move(), false);
 }
 
-// Not exact: the pointer to the carried data is one to const in the original, and the address of the epilogue is taken earlier.
+// Not exact: the address of the epilogue is taken earlier in the original.
 VA(0x00771070, 0x6d1)
 t_counted_ptr<t_adventure_map> read_next_scenario(t_window* parent, t_adventure_map& map, bool* is_finished)
 {
@@ -1292,7 +1293,6 @@ void launch_saved_game(t_counted_ptr<t_adventure_map> map)
 	frame->start_saved_game();
 }
 
-// Not exact: the budgets of the locker differ, as in start_new_game.
 VA(0x00771850, 0x1f7)
 void t_main_menu::load_game_clicked(t_button* button)
 {
@@ -1487,7 +1487,7 @@ void t_main_menu::host_game(bool is_lan)
 	net_host(result == t_host_game::k_result_new_game);
 }
 
-// Not exact: the pointer to the carried data is one to const in the original, and the exits are joined otherwise.
+// Not exact: three budgets, and the exits are joined otherwise.
 VA(0x00772a20, 0xb91)
 void t_main_menu::net_host(bool is_new_game)
 {
@@ -1784,37 +1784,44 @@ bool t_main_menu::key_press(char key)
 	return true;
 }
 
-// Not exact: the budgets are five or more inlined calls too large from the second get on.
+void t_main_menu::net_async_connected(long result)
+{
+	if (m_message_dialog != 0)
+	{
+		get_network_manager()->suspend_messages(true);
+		if (result == 0)
+			m_message_dialog->close_click_result(0, k_result_connected);
+		else
+		{
+			m_message_dialog->close_click_result(
+				0, result == DPNERR_INVALIDPASSWORD ? k_result_invalid_password : k_result_failed);
+		}
+	}
+}
+
+void t_main_menu::net_async_disconnected(long reason)
+{
+	if (m_message_dialog != 0)
+		m_message_dialog->close_click_result(0, 0);
+}
+
+void t_main_menu::net_wrong_password(t_network_message* message)
+{
+	ok_dialog(k_text_password_incorrect, true, "", false);
+	net_enter_password(message);
+}
+
 VA(0x00774560, 0x346)
 bool t_main_menu::process_message(t_counted_ptr<t_network_message> message)
 {
 	switch (get<int>(*message))
 	{
 	case k_message_connected:
-	{
-		int result = get<int>(*message);
-
-		if (m_message_dialog != 0)
-		{
-			get_network_manager()->suspend_messages(true);
-			if (result == 0)
-				m_message_dialog->close_click_result(0, k_result_connected);
-			else
-			{
-				m_message_dialog->close_click_result(
-					0, result == DPNERR_INVALIDPASSWORD ? k_result_invalid_password : k_result_failed);
-			}
-		}
+		net_async_connected(get<int>(*message));
 		return true;
-	}
 	case k_message_disconnected:
-	{
-		int reason = get<int>(*message);
-
-		if (m_message_dialog != 0)
-			m_message_dialog->close_click_result(0, 0);
+		net_async_disconnected(get<int>(*message));
 		return true;
-	}
 	case k_message_map_replaced:
 		net_start_receive_game(message);
 		return true;
@@ -1829,14 +1836,14 @@ bool t_main_menu::process_message(t_counted_ptr<t_network_message> message)
 		net_enter_password(message.get());
 		return true;
 	case k_message_wrong_password:
-		ok_dialog(k_text_wrong_password, true, "", false);
-		net_enter_password(message.get());
+		net_wrong_password(message.get());
 		return true;
 	case k_message_password_canceled:
 		net_password_cancelled(message.get());
 		return true;
+	default:
+		return false;
 	}
-	return false;
 }
 
 VA(0x007748b0, 0x2f8)

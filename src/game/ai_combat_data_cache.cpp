@@ -240,10 +240,9 @@ void t_ai_combat_data_cache::generate_attack_angles(t_combat_creature const& cre
 	t_combat_object_list           objects = target.get_objects();
 	t_attack_angle                 angle;
 	t_map_point_2d                 vector;
-	t_map_point_2d                 position;
-	t_map_point_2d                 center;
-	t_map_point_2d                 start;
 	t_map_point_2d                 offset;
+	t_map_point_2d                 point;
+	t_map_point_2d                 half;
 	t_combat_object_list::iterator iter;
 
 	if (target.is_gate())
@@ -255,19 +254,16 @@ void t_ai_combat_data_cache::generate_attack_angles(t_combat_creature const& cre
 
 	int half_size = creature.get_half_footprint_size();
 
-	half_footprint.row = half_size;
-	half_footprint.column = half_size;
-
+	half.row = half_size;
+	half.column = half_size;
 	for (iter = objects.begin(); iter != objects.end(); ++iter)
 	{
 		t_abstract_combat_object& object = **iter;
-
-		position = object.get_cell_position();
-		center = object.get_footprint_center();
-
-		int stop = object.get_footprint_size() + range * 2 + 1;
-		int half_object_size = object.get_half_footprint_size();
-		int maximum_distance = range * 16 + half_size + 8 + half_object_size;
+		t_map_point_2d            position = object.get_cell_position();
+		t_map_point_2d            center = object.get_footprint_center();
+		int                       stop = object.get_footprint_size() + range * 2 + 1;
+		int                       half_object_size = object.get_half_footprint_size();
+		int                       maximum_distance = range * 16 + half_size + 8 + half_object_size;
 
 		if (target.is_in_tower())
 		{
@@ -275,24 +271,29 @@ void t_ai_combat_data_cache::generate_attack_angles(t_combat_creature const& cre
 			t_stationary_combat_object* tower = cell.get_obstacle(k_obstacle_castle_tower);
 			int                         object_size = object.get_footprint_size();
 
-			stop += tower->get_footprint_size() - object_size;
+			assert(tower != 0);
+			assert(tower->get_obstacle_type() == k_obstacle_castle_tower);
+			stop += tower->get_footprint_size() - object.get_footprint_size();
 			maximum_distance += tower->get_half_footprint_size() - half_object_size;
 		}
 		if (creature.is_in_tower())
 		{
-			t_map_point_2d              creature_center = creature.get_footprint_center();
+			point = creature.get_footprint_center();
+
 			t_stationary_combat_object* tower = creature.get_tower();
 
-			vector = center - creature_center;
+			assert(tower->get_obstacle_type() == k_obstacle_castle_tower);
+			vector = center - point;
 
-			int edge_distance = (int)(sqrt(double(vector.row * vector.row + vector.column * vector.column)) + 0.5);
+			int distance = vector.row * vector.row + vector.column * vector.column;
 
-			edge_distance += half_size - tower->get_half_footprint_size();
-			if (edge_distance <= maximum_distance)
+			distance = sqrt(double(distance)) + 0.5;
+			distance -= tower->get_half_footprint_size() - half_size;
+			if (distance <= maximum_distance)
 			{
 				angle.position = creature.get_cell_position();
 				angle.angle = get_angle(vector);
-				angle.distance = edge_distance;
+				angle.distance = distance;
 				angle.path_cost = 0;
 				result.push_back(angle);
 			}
@@ -304,8 +305,7 @@ void t_ai_combat_data_cache::generate_attack_angles(t_combat_creature const& cre
 		{
 			for (offset.column = start.column; offset.column < stop; offset.column++)
 			{
-				t_map_point_2d point = position + offset;
-
+				point = position + offset;
 				if (!battlefield.is_valid(point))
 					continue;
 
@@ -313,18 +313,17 @@ void t_ai_combat_data_cache::generate_attack_angles(t_combat_creature const& cre
 
 				if (!data.is_reached || data.is_obstacle)
 					continue;
+				vector = (point << 4) + half;
+				vector = center - vector;
 
-				t_map_point_2d creature_center = (point << 4) + half_footprint;
+				int distance = vector.row * vector.row + vector.column * vector.column;
 
-				vector = center - creature_center;
-
-				int edge_distance = (int)(sqrt(double(vector.row * vector.row + vector.column * vector.column)) + 0.5);
-
-				if (edge_distance > maximum_distance)
+				distance = sqrt(double(distance)) + 0.5;
+				if (distance > maximum_distance)
 					continue;
 				angle.position = point;
 				angle.angle = get_angle(vector);
-				angle.distance = edge_distance;
+				angle.distance = distance;
 				angle.path_cost = data.cost;
 				result.push_back(angle);
 			}
@@ -416,7 +415,7 @@ namespace
 	void add_creatures_for_point(t_battlefield& battlefield, t_map_point_2d center, int radius, bool is_fire,
 	                             t_area_effect_point& result)
 	{
-		t_combat_creature_list           targets = battlefield.get_area_targets(center, radius * 8, is_fire);
+		t_combat_creature_list           targets = battlefield.get_area_targets(center, radius, is_fire);
 		t_combat_creature_list::iterator iter;
 		t_combat_creature_list::iterator end = targets.end();
 
@@ -483,22 +482,29 @@ void t_ai_combat_data_cache::generate_base_area_effect_point_set(t_area_effect_s
 			radius = 16;
 			break;
 		default:
+			assert(false);
 			return;
 	}
 
-	int                              size = battlefield.get_size();
-	std::vector<bool>                is_done;
-	t_combat_creature_list::iterator creature;
+	int               size = battlefield.get_size();
+	std::vector<bool> is_done;
 
 	is_done.resize(size * size, false);
+
+	t_combat_creature_list::iterator creature;
+
 	for (creature = battlefield.creatures_begin(); creature != battlefield.creatures_end(); creature++)
 	{
 		t_combat_creature* target = *creature;
 
 		if (target->get_number() <= 0)
+		{
 			continue;
+		}
 		if (target->is_active(k_spell_sanctuary))
+		{
 			continue;
+		}
 
 		t_map_point_2d            origin = target->get_cell_position();
 		t_combat_footprint const& footprint = target->get_footprint();
@@ -511,12 +517,16 @@ void t_ai_combat_data_cache::generate_base_area_effect_point_set(t_area_effect_s
 			for (offset.column = 0; offset.column < footprint_size; offset.column++)
 			{
 				if (!*cell++)
+				{
 					continue;
+				}
 
 				t_map_point_2d point = origin + offset;
 
 				if (point.row < size && point.column < size)
+				{
 					is_done[point.row * size + point.column] = true;
+				}
 			}
 		}
 		if (shape == k_area_effect_shape_fire_ring)
@@ -524,13 +534,18 @@ void t_ai_combat_data_cache::generate_base_area_effect_point_set(t_area_effect_s
 			t_combat_creature_list targets;
 
 			t_fire_ring::get_basic_target_list(*m_battlefield, target, targets);
-			if (targets.size() != 0)
+
+			int count = targets.size();
+
+			if (count != 0)
 			{
 				t_counted_ptr<t_area_effect_point> area_point = new t_area_effect_point;
 				t_combat_creature_list::iterator   iter;
 
 				for (iter = targets.begin(); iter != targets.end(); iter++)
+				{
 					area_point->add_creature(*iter);
+				}
 
 				std::pair<t_area_effect_point_set::iterator, bool> insertion = result.insert(area_point);
 
@@ -544,20 +559,26 @@ void t_ai_combat_data_cache::generate_base_area_effect_point_set(t_area_effect_s
 				for (offset.column = 0; offset.column < footprint_size; offset.column++)
 				{
 					if (!footprint[offset.row][offset.column])
+					{
 						continue;
+					}
 					// Only the edge counts.
-					if (offset.row != 0 && offset.row != footprint_size - 1 && offset.column != 0
+					int is_inside = offset.row != 0 && offset.row != footprint_size - 1 && offset.column != 0
 					    && offset.column != footprint_size - 1 && footprint[offset.row - 1][offset.column - 1]
 					    && footprint[offset.row - 1][offset.column] && footprint[offset.row - 1][offset.column + 1]
 					    && footprint[offset.row][offset.column - 1] && footprint[offset.row][offset.column + 1]
 					    && footprint[offset.row + 1][offset.column - 1] && footprint[offset.row + 1][offset.column]
-					    && footprint[offset.row + 1][offset.column + 1])
+					    && footprint[offset.row + 1][offset.column + 1];
+
+					if (is_inside)
+					{
 						continue;
+					}
 
 					t_counted_ptr<t_area_effect_point> area_point = new t_area_effect_point;
 					t_map_point_2d                     point = origin + offset;
 
-					add_creatures_for_point(*m_battlefield, get_cell_center(point), radius, is_fire, *area_point);
+					add_creatures_for_point(*m_battlefield, get_cell_center(point), radius * 8, is_fire, *area_point);
 					if (!area_point->get_affected_list().empty())
 					{
 						std::pair<t_area_effect_point_set::iterator, bool> insertion = result.insert(area_point);
@@ -570,15 +591,20 @@ void t_ai_combat_data_cache::generate_base_area_effect_point_set(t_area_effect_s
 	}
 	for (creature = battlefield.creatures_begin(); creature != battlefield.creatures_end(); creature++)
 	{
-		t_circle_point_generator generator(*m_battlefield, **creature, radius);
+		t_combat_creature*       target = *creature;
+		t_circle_point_generator generator(*m_battlefield, *target, radius);
 		t_map_point_2d           point;
 
 		while (generator.get_next_point(point))
 		{
+			assert(point.row < size && point.column < size);
+
 			int index = point.row * size + point.column;
 
 			if (is_done[index])
+			{
 				continue;
+			}
 			is_done[index] = true;
 
 			t_counted_ptr<t_area_effect_point> area_point = new t_area_effect_point;
@@ -592,12 +618,18 @@ void t_ai_combat_data_cache::generate_base_area_effect_point_set(t_area_effect_s
 				t_combat_creature_list::iterator iter;
 
 				for (iter = targets.begin(); iter != targets.end(); iter++)
+				{
 					area_point->add_creature(*iter);
+				}
 			}
 			else
-				add_creatures_for_point(*m_battlefield, get_cell_center(point), radius, is_fire, *area_point);
+			{
+				add_creatures_for_point(*m_battlefield, get_cell_center(point), radius * 8, is_fire, *area_point);
+			}
 			if (area_point->get_affected_list().empty())
+			{
 				continue;
+			}
 
 			std::pair<t_area_effect_point_set::iterator, bool> insertion = result.insert(area_point);
 

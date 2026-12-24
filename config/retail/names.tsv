@@ -111,6 +111,7 @@ rva	kind	unit	name
 0x266e50	function	-	??1t_combined_effect@t_artifact_prop@@UAE@XZ
 0x26ebb0	function	-	??_E?$t_bound_handler_1@Vt_dialog_altar@@PAVt_button@@@@W7AEPAXI@Z
 0x26ebc0	function	-	??_E?$t_bound_handler_2@Vt_dialog_altar@@PAVt_creature_select_window@@PAVt_creature_stack@@@@W7AEPAXI@Z
+0x270b60	function	-	??_E?$t_bound_handler_1@Vt_dialog_beastmaster@@PAVt_button@@@@W7AEPAXI@Z
 0x274b50	function	-	??0t_turn_duration_timer_suspender@@QAE@V?$t_counted_ptr@Vt_turn_duration_timer@@@@@Z
 0x274bd0	function	-	??1t_turn_duration_timer_suspender@@QAE@XZ
 0x282240	function	-	?bound_handler@@YA?AV?$t_handler_1@W4t_standard_campaign_id@@@@AAVt_campaign_selection_dialog@@P82@AEXW4t_standard_campaign_id@@@Z@Z
@@ -990,3 +991,5 @@ rva	kind	unit	name
 0x270b50	function	-	??_E?$t_bound_handler_2@Vt_dialog_beastmaster@@PAVt_creature_select_window@@PAVt_creature_stack@@@@W7AEPAXI@Z
 0x2a2210	function	-	??_E?$t_handler_base_2@PAVt_creature_select_window@@PAVt_creature_stack@@@@W7AEPAXI@Z
 0x2f28a0	function	-	??_E?$t_bound_handler_2@Vt_dialog_school_of_magic@@PAVt_creature_select_window@@PAVt_creature_stack@@@@W7AEPAXI@Z
+0x585a58	data	-	??_7t_dialog_beastmaster@@6Bt_window@@@
+0x585a3c	data	-	??_7t_dialog_beastmaster@@6Bt_adventure_frame_listener@@@

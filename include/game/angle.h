@@ -1,0 +1,21 @@
+// Angles in degrees, and the eight directions of the isometric map.
+//
+// Evidence: get_direction (0x0051EDD0) rounds an angle to a multiple of 45.
+#ifndef ANGLE_H
+#define ANGLE_H
+
+#include "direction.h"
+
+struct t_map_point_2d;
+
+int         get_angle(t_map_point_2d const& vector);
+int         get_angle(t_map_point_2d const& start, t_map_point_2d const& end);
+inline int  get_angle(t_direction direction)
+{
+	return direction * 45;
+}
+int         get_difference(int angle_1, int angle_2);
+t_direction get_direction(int angle);
+t_direction get_direction(t_map_point_2d const& start, t_map_point_2d const& end);
+
+#endif

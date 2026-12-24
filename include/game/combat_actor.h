@@ -69,7 +69,7 @@ public:
 	int            get_walk_distance() const;
 	bool           has_action(t_combat_actor_action_id action, t_direction direction) const;
 	void           set_animation(t_counted_idle_processor* animation);
-	void           set_color(int brightness, int saturation, int hue_1, int hue_2); // the order is a guess
+	void           set_color(int unknown, int hue_delta, int saturation, int brightness);
 	void           set_current_action(t_combat_actor_action_id action, int frame);
 	void           set_current_direction(t_direction direction);
 	void           set_current_frame_num(int frame);
@@ -80,15 +80,14 @@ protected:
 	virtual bool read(t_combat_reader& reader);
 	virtual bool write(t_combat_writer& writer) const;
 
-private:
 	t_counted_ptr<t_counted_idle_processor> m_animation;
 	int                                     m_brightness; // 256 for the colors of the model
 	t_combat_actor_action_id                m_current_action;
 	t_direction                             m_current_direction;
 	int                                     m_current_frame;
 	int                                     m_unknown_74[3]; // the first points to an object that the actor owns
-	int                                     m_unknown_80;    // two numbers of set_color, 0 for the colors of the model
-	int                                     m_unknown_84;
+	int                                     m_hue_delta;     // 0 for the colors of the model
+	int                                     m_unknown_84;    // of the color as well
 	t_cached_ptr<t_combat_actor_model>      m_model;
 	int                                     m_saturation; // 256 for the colors of the model
 	bool                                    m_is_shadow_enabled;

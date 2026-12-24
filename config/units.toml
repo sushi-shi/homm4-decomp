@@ -1543,3 +1543,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "obelisk_marker"
 source = "src/game/obelisk_marker.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "combat_creature"
+source = "src/game/combat_creature.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

@@ -730,8 +730,8 @@ void t_basic_dialog::add_hit_points(int amount, bool is_percentage)
 VA(0x0055c300, 0x448)
 void t_basic_dialog::add_artifact(t_artifact const& artifact, int count, bool show_frame)
 {
-	t_counted_ptr<t_window> icon;
-	std::string             name;
+	t_counted_ptr<t_artifact_icon> icon;
+	std::string                    name;
 
 	if (count == 1)
 		name = artifact.get_name(false);

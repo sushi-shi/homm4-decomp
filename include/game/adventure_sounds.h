@@ -43,6 +43,13 @@ enum t_dialog_sound_type
 	k_dialog_sound_button // miscellaneous.button
 };
 
+// Evidence: only the one that the mines play is known.
+enum t_adventure_sound_type
+{
+	k_adventure_sound_flag_mine = 2
+};
+
+t_cached_ptr<t_sound> get_adventure_sound(t_adventure_sound_type type);
 t_cached_ptr<t_sound> get_dialog_sound(t_dialog_sound_type type);
 void                  handle_adventure_sound_minimization(bool minimized);
 

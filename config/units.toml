@@ -1573,3 +1573,13 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "town"
 source = "src/game/town.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "random_town"
+source = "src/game/random_town.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "mine"
+source = "src/game/mine.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

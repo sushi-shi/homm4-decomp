@@ -16,10 +16,6 @@ public:
 	t_bool_array()
 	{
 	}
-	t_bool_array(int size, bool value)
-		: std::vector<bool>(size, value)
-	{
-	}
 
 	// The array grows until it has the element.
 	VA(0x00432d10, 0x1eb)

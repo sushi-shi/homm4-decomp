@@ -1919,6 +1919,7 @@ t_creature_influence_bonus::t_creature_influence_bonus()
 t_creature_influence::t_creature_influence(t_creature_influence_bonus const& bonus, t_combat_creature* new_creature)
 	: t_creature_influence_bonus(bonus), creature(new_creature)
 {
+	position = 0;
 }
 
 VA(0x005f0b50, 0x1b1)

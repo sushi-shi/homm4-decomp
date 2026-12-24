@@ -161,4 +161,36 @@ inline t_rational<int> operator/(t_rational<int> const& left, t_rational<int> co
 	return result;
 }
 
+inline int round_down(t_rational<int> const& value)
+{
+	int result = value.numerator() / value.denominator();
+
+	if (value.numerator() < 0 && value.numerator() % value.denominator() != 0)
+		result--;
+	return result;
+}
+
+inline int round_to_nearest(t_rational<int> const& value)
+{
+	int result = value.numerator() / value.denominator();
+	int remainder = value.numerator() % value.denominator();
+
+	if (value.numerator() < 0)
+	{
+		if (-remainder * 2 > value.denominator())
+			result--;
+	}
+	else
+	{
+		if (remainder * 2 >= value.denominator())
+			result++;
+	}
+	return result;
+}
+
+inline int round_toward_zero(t_rational<int> const& value)
+{
+	return value.numerator() / value.denominator();
+}
+
 #endif

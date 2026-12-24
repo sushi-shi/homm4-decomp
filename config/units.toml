@@ -2044,3 +2044,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "combat_obstacle_placer"
 source = "src/game/combat_obstacle_placer.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "battlefield"
+source = "src/game/battlefield.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

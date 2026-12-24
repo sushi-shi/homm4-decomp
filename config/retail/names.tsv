@@ -39,7 +39,6 @@ rva	kind	unit	name
 0x14de00	function	-	?get_effect@?$t_effect@Vt_combined_effect@t_artifact_prop@@$0DL@@t_artifact_prop@@UBE?AW4t_artifact_effect_type@@XZ
 0x14deb0	function	-	??_G?$t_effect@Vt_combined_effect@t_artifact_prop@@$0DL@@t_artifact_prop@@UAEPAXI@Z
 0x14e4f0	function	-	??1?$t_effect@Vt_combined_effect@t_artifact_prop@@$0DL@@t_artifact_prop@@UAE@XZ
-0x15f840	function	-	??0t_battlefield@@QAE@PAVt_creature_array@@0ABUt_combat_escape_data@@H@Z
 0x170f30	function	-	?get_creature@t_battlefield@@QBEPAVt_combat_creature@@H@Z
 0x170f70	function	-	?get_stationary_object@t_battlefield@@QBE?AV?$t_counted_ptr@Vt_stationary_combat_object@@@@H@Z
 0x1769b0	function	-	?get_area_targets@t_battlefield@@QBE?AVt_combat_creature_list@@ABUt_map_point_2d@@H_N@Z
@@ -929,6 +928,14 @@ rva	kind	unit	name
 0x6a0c18	data	attackable_obstacle	_k_unknown_battlefield_size_1
 0x6a0c20	data	attackable_obstacle	_k_battlefield_size
 0x6a0c28	data	attackable_obstacle	_k_tile_size
+0x6a1160	data	battlefield	_?s_castles@?3??get_castle@@YA?AV?$t_cached_ptr@Vt_combat_castle@@@@W4t_town_image_level@@W4t_town_type@@@Z@4PAY02V?$t_pointer_cache@Vt_combat_castle@@@@A
+0x6a12c8	data	battlefield	_k_unknown_battlefield_size_4
+0x6a12d0	data	battlefield	_k_half_battlefield_cell
+0x6a12d8	data	battlefield	_k_unknown_battlefield_size_2
+0x6a12e0	data	battlefield	_k_unknown_battlefield_size_1
+0x6a12e8	data	battlefield	_k_battlefield_size
+0x6a12f0	data	battlefield	_k_tile_size
+0x6a12f8	data	battlefield	_?s_is_initialized@?3??get_castle@@YA?AV?$t_cached_ptr@Vt_combat_castle@@@@W4t_town_image_level@@W4t_town_type@@@Z@4_NA
 0x6a12fc	data	combat_reader	?_Nil@?$_Tree@V?$t_counted_const_ptr@Vt_combat_saveable_object@@@@U?$pair@$$CBV?$t_counted_const_ptr@Vt_combat_saveable_object@@@@H@std@@U_Kfn@?$map@V?$t_counted_const_ptr@Vt_combat_saveable_object@@@@HU?$less@V?$t_counted_const_ptr@Vt_combat_saveable_object@@@@@std@@V?$allocator@H@3@@3@U?$less@V?$t_counted_const_ptr@Vt_combat_saveable_object@@@@@3@V?$allocator@H@3@@std@@1PAU_Node@12@A
 0x6a1318	data	battlefield_cell	_k_unknown_battlefield_size_4
 0x6a1320	data	battlefield_cell	_k_half_battlefield_cell

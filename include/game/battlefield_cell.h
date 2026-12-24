@@ -71,6 +71,22 @@ public:
 	bool read(std::streambuf& stream, unsigned short version);
 	void remove(t_abstract_combat_object* object);
 	void remove_threat(t_combat_creature* creature);
+	void set_bridge(bool is_bridge)
+	{
+		m_is_bridge = is_bridge;
+	}
+	void set_forbidden(bool is_forbidden)
+	{
+		m_is_forbidden = is_forbidden;
+	}
+	void set_has_gate(bool has_gate)
+	{
+		m_has_gate = has_gate;
+	}
+	void set_obstacle_allowed(bool is_allowed)
+	{
+		m_is_obstacle_allowed = is_allowed;
+	}
 	void set_terrain_type(t_terrain_type type, int subtype);
 	bool write(std::streambuf& stream) const;
 

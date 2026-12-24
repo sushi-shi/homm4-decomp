@@ -133,41 +133,42 @@ void t_adv_coliseum::activate_trigger(t_army* army, t_adv_map_point const& point
 				text = get_text("visited");
 			ok_dialog(text, get_dialog_bottom(point), "", false);
 		}
-		return;
-	}
-
-	t_hero* selected_hero = 0;
-
-	if (owner != 0 && !owner->is_computer())
-	{
-		t_sound_cache music = get_music_playing();
-
-		stop_music();
-		get_dialog_sound(k_dialog_sound_combat_start)->play(get_sound_volume(), false, false);
-
-		t_counted_ptr<t_dialog_coliseum> dialog = new t_dialog_coliseum(frame, this, heroes);
-
-		if (dialog->run_modal(false))
-			selected_hero = dialog->get_hero();
-		else
-			play_music(music);
 	}
 	else
 	{
-		int j;
+		t_hero* selected_hero = 0;
 
-		for (j = 0; j < heroes.size(); j++)
+		if (owner != 0 && !owner->is_computer())
 		{
-			if (heroes[j].can_fight
-			    && (selected_hero == 0 || heroes[j].hero->get_level() > selected_hero->get_level()))
-				selected_hero = heroes[j].hero;
-		}
-	}
-	if (selected_hero != 0)
-	{
-		t_counted_ptr<t_combat_context_coliseum> context = new t_combat_context_coliseum(army, selected_hero, this);
+			t_sound_cache music = get_music_playing();
 
-		run_combat(*context, false, false);
+			stop_music();
+			get_dialog_sound(k_dialog_sound_combat_start)->play(get_sound_volume(), false, false);
+
+			t_counted_ptr<t_dialog_coliseum> dialog = new t_dialog_coliseum(frame, this, heroes);
+
+			if (dialog->run_modal(false))
+				selected_hero = dialog->get_hero();
+			else
+				play_music(music);
+		}
+		else
+		{
+			int j;
+
+			for (j = 0; j < heroes.size(); j++)
+			{
+				if (heroes[j].can_fight
+				    && (selected_hero == 0 || heroes[j].hero->get_level() > selected_hero->get_level()))
+					selected_hero = heroes[j].hero;
+			}
+		}
+		if (selected_hero != 0)
+		{
+			t_counted_ptr<t_combat_context_coliseum> context = new t_combat_context_coliseum(army, selected_hero, this);
+
+			run_combat(*context, false, false);
+		}
 	}
 }
 

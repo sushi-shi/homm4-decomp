@@ -844,6 +844,11 @@ source = "src/game/terrain.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "transition_coordinates"
+source = "src/game/transition_coordinates.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "transition_mask"
 source = "src/game/transition_mask.cpp"
 flags = "game_o2_ob2_mt_gx_gr"

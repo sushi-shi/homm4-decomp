@@ -11,6 +11,7 @@ rva	kind	unit	name
 0x430a0	function	adv_garrison	?get_castle_level@t_adv_garrison@@$4PPPPPPPM@A@BE?AW4t_town_image_level@@XZ
 0x430b0	function	adv_garrison	?get_creature_array@t_creature_array@@WEM@AEPAV1@XZ
 0x0b6aa0	function	-	?update_materials@t_adventure_frame@@QAEXXZ
+0xbe050	function	-	?set_in_combat@t_adventure_frame@@QAEX_N@Z
 0xc5df0	function	-	?game_over@t_adventure_frame@@QAEXW4t_game_over_result@@H_N@Z
 0xc6700	function	-	?get_turn_duration_timer@t_adventure_frame@@QBE?AV?$t_counted_ptr@Vt_turn_duration_timer@@@@XZ
 0xc7290	function	-	?test@?$bitset@$05@std@@QBE_NI@Z
@@ -36,7 +37,9 @@ rva	kind	unit	name
 0x14de00	function	-	?get_effect@?$t_effect@Vt_combined_effect@t_artifact_prop@@$0DL@@t_artifact_prop@@UBE?AW4t_artifact_effect_type@@XZ
 0x14deb0	function	-	??_G?$t_effect@Vt_combined_effect@t_artifact_prop@@$0DL@@t_artifact_prop@@UAEPAXI@Z
 0x14e4f0	function	-	??1?$t_effect@Vt_combined_effect@t_artifact_prop@@$0DL@@t_artifact_prop@@UAE@XZ
+0x15f840	function	-	??0t_battlefield@@QAE@PAVt_creature_array@@0ABUt_combat_escape_data@@H@Z
 0x177f50	function	-	?get_new_stationary_object_id@t_battlefield@@QAEJXZ
+0x1780a0	function	-	?read@t_battlefield@@QAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@PAVt_combat_context@@@Z
 0x17bdf0	function	-	??1t_combat_area_shader_map@@QAE@XZ
 0x17bf80	function	-	?sanctuary_ended@t_battlefield@@QAEX_N@Z
 0x182f60	function	-	??4?$list@V?$t_counted_ptr@Vt_stationary_combat_object@@@@V?$allocator@V?$t_counted_ptr@Vt_stationary_combat_object@@@@@std@@@std@@QAEAAV01@ABV01@@Z
@@ -95,9 +98,14 @@ rva	kind	unit	name
 0x1e8660	function	-	?clear@t_combat_area_shader@@QAEXAAVt_battlefield@@@Z
 0x1e8940	function	-	??0t_combat_area_shader_map@@QAE@H@Z
 0x1e8a70	function	-	?set@t_combat_area_shader_map@@QAEXABUt_map_point_2d@@E@Z
+0x1e9a30	function	-	??0t_combat_context_coliseum@@QAE@XZ
 0x1ff120	function	-	?get_combat_grid_colors@@YAABUt_combat_grid_colors@@W4t_terrain_type@@_N@Z
 0x203690	function	-	??Rt_combat_random_number_generator@@QAEHHHH@Z
+0x210450	function	-	??0t_combat_results_listener@@QAE@AAVt_combat_context@@KABUt_combat_escape_data@@@Z
+0x2105a0	function	-	??1t_combat_results_listener@@QAE@XZ
+0x210720	function	-	?wait_for_results@t_combat_results_listener@@QAEXXZ
 0x232400	function	-	?save_game@t_combat_window@@QAE_NXZ
+0x233b20	function	-	?show_communications_failure@t_combat_window@@QAEXXZ
 0x23e940	function	-	?_Xran@?$bitset@$0FG@@std@@ABEXXZ
 0x23eab0	function	creature	?get_defense_basic@t_creature_stack@@$4PPPPPPPM@A@BEM_N@Z
 0x23eac0	function	creature	?get_defense_bonus@t_creature_stack@@$4PPPPPPPM@A@BEM_N@Z
@@ -168,6 +176,7 @@ rva	kind	unit	name
 0x388640	function	map_renderer	?enumerate_tile_points_within_screen_rect@@YAXVt_draw_terrain_map_adapter@t_impl@t_map_renderer@@HABUt_screen_rect@@ABUt_screen_point@@Vt_draw_tile_color_func@23@@Z
 0x3a4f10	function	-	?get_network_manager@@YA?AV?$t_counted_ptr@Vt_network_manager@@@@XZ
 0x3a4f40	function	-	?destroy_network_manager@@YAXXZ
+0x3a59c0	function	-	?send_combat_start@@YA_NKABVt_combat_context@@ABUt_combat_escape_data@@HPBVt_saved_combat@@@Z
 0x3a7cf0	function	-	?send@t_network_manager@@QAE_NKV?$t_counted_ptr@Vt_network_message@@@@_N1@Z
 0x3a8db0	function	-	?add_message_processor@t_network_manager@@QAEXPAVt_network_message_processor@@@Z
 0x3a8e10	function	-	?remove_message_processor@t_network_manager@@QAEXPAVt_network_message_processor@@@Z
@@ -180,6 +189,10 @@ rva	kind	unit	name
 0x3d3ab0	function	-	?test@?$bitset@$06@std@@QBE_NI@Z
 0x3d8e40	function	-	??1t_string_pair@@QAE@XZ
 0x3e6680	function	-	??_9@$BCI@AE
+0x3e66d0	function	-	??0t_combat_escape_data@@QAE@XZ
+0x3e6740	function	-	?find_towns@t_combat_escape_data@@QAEXPAVt_adventure_map@@PBQAVt_creature_array@@ABUt_adv_map_point@@PBVt_town@@PBVt_ownable_garrisonable_adv_object@@@Z
+0x3e6e10	function	-	?read@t_combat_escape_data@@QAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z
+0x3e7310	function	-	?write@t_combat_escape_data@@QBE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z
 0x3f0aa0	function	-	?k_factory@?$t_script_boolean_expression_base@$04Vt_script_expression_false@@@@$E
 0x3f0ac0	function	-	?k_factory@?$t_script_boolean_expression_base@$0BG@Vt_script_expression_true@@@@$E
 0x3f0ae0	function	-	?k_factory@?$t_script_numeric_expression_base@$08Vt_script_expression_month@@@@$E
@@ -189,6 +202,9 @@ rva	kind	unit	name
 0x3f0b60	function	-	?k_factory@?$t_script_numeric_expression_base@$00Vt_script_expression_day@@@@$E
 0x3f0b80	function	-	?k_factory@?$t_script_action_base@$0CK@Vt_script_sequence@@@@$E
 0x3ff930	function	campaign_file_header	?add_resource_file@@YA_NPBDAAUt_resource_directory@@@Z
+0x40ab70	function	-	?get_new_army_ptr@t_combat_results_listener@@QBE?AV?$t_counted_ptr@Vt_army@@@@XZ
+0x40d470	function	-	??_Gt_saved_combat@@UAEPAXI@Z
+0x40d490	function	-	??1t_saved_combat@@UAE@XZ
 0x40fee0	function	-	?convert_to_16_bit@@YAGABUt_pixel_24@@@Z
 0x41d690	function	-	?k_factory@?$t_script_action_base@$0BK@Vt_script_increase_cur_spell_points@@@@$E
 0x41d6b0	function	-	?k_factory@?$t_script_action_base@$07Vt_script_decrease_cur_spell_points@@@@$E
@@ -475,6 +491,7 @@ rva	kind	unit	name
 0x58fecc	data	-	??_7t_random_monster@@6B@
 0x590010	data	-	??_8t_random_monster@@7Bt_adventure_object@@@
 0x59001c	data	-	??_8t_random_monster@@7Bt_abstract_stationary_adv_object@@@
+0x590bd8	data	-	??_7t_saved_combat@@6B@
 0x590cb4	data	-	??_7t_scenario_info_window@@6Bt_adventure_frame_listener@@@
 0x590cd0	data	-	??_7t_scenario_info_window@@6Bt_window@@@
 0x59130c	data	-	??_7t_adjust_spell_points_execution_context@?%C:\Work\game\script_adjust_cur_spell_points.cpp14077997@@6B@
@@ -807,6 +824,14 @@ rva	kind	unit	name
 0x6c1704	data	-	_?peasant_experience@?4??place@t_random_monster_base@@UAEXAAVt_adventure_map@@ABUt_adv_map_point@@@Z@4HB
 0x6c1708	data	-	_?$S43@?4??place@t_random_monster_base@@UAEXAAVt_adventure_map@@ABUt_adv_map_point@@@Z@4EA
 0x6c1718	data	random_monster	_k_tile_size
+0x6c1c14	data	saved_combat	__Wios_init
+0x6c1c15	data	saved_combat	__Ios_init
+0x6c1c18	data	saved_combat	_k_unknown_battlefield_size_4
+0x6c1c20	data	saved_combat	_k_half_battlefield_cell
+0x6c1c28	data	saved_combat	_k_unknown_battlefield_size_2
+0x6c1c30	data	saved_combat	_k_unknown_battlefield_size_1
+0x6c1c38	data	saved_combat	_k_battlefield_size
+0x6c1c40	data	saved_combat	_k_tile_size
 0x6c1c50	data	scaled_adventure_map_drawer	_k_buffer_size
 0x6c1c58	data	scaled_adventure_map_drawer	_k_tile_size
 0x6c31f0	data	scenario_info_window	_k_tile_size

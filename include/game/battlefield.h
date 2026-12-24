@@ -9,6 +9,7 @@
 #define BATTLEFIELD_H
 
 #include <list>
+#include <streambuf>
 #include <string>
 
 #include "ai_combat_data_cache.h"
@@ -38,6 +39,7 @@ class t_attackable_obstacle;
 class t_battlefield_window;
 class t_combat_action_message;
 class t_combat_actor;
+class t_combat_context;
 class t_combat_creature;
 class t_combat_footprint;
 class t_combat_object_base;
@@ -100,7 +102,10 @@ public:
 		t_combat_action_message m_message;
 	};
 
+	t_battlefield(t_creature_array* attacker, t_creature_array* defender, t_combat_escape_data const& escape_data, int seed);
 	virtual ~t_battlefield();
+
+	virtual void on_idle();
 
 	static void                         adjust_for_charging_bonus(int& damage, int distance)
 	{
@@ -202,6 +207,10 @@ public:
 	t_mouse_window*                     get_new_cursor(t_screen_point point);
 	t_player_color                      get_player_color(bool defender) const;
 	// New functions of the game, the name is a guess. Both players of a network game get the same numbers.
+	long                                get_random_seed() const
+	{
+		return m_random->get_seed();
+	}
 	int                                 get_random(int creature_id_1, int creature_id_2, int purpose) const
 	{
 		return (*m_random)(creature_id_1, creature_id_2, purpose);
@@ -273,6 +282,7 @@ public:
 	                                                   t_combat_action_message const& message);
 	long                                get_new_stationary_object_id();
 	void                                remove_object(t_counted_ptr<t_abstract_combat_object> object);
+	bool                                read(std::streambuf& stream, t_combat_context* context);
 	void                                remove_threat(t_combat_creature* creature);
 	void                                remove_viewer(t_battlefield_window* window)
 	{
@@ -303,6 +313,7 @@ public:
 	                                            t_map_point_2d const& position);
 	void                                update_state();
 	void                                use_town_gate();
+	bool                                write(std::streambuf& stream) const;
 
 private:
 	unsigned char                                 m_unknown_024[0x50 - 0x24];
@@ -330,6 +341,7 @@ private:
 	t_counted_ptr<t_combat_spell>                 m_spell; // that the player casts now
 	unsigned char                                 m_unknown_4e4[0x524 - 0x4e4];
 	t_battlefield_window*                         m_window; // 0 if the player does not watch
+	unsigned char                                 m_unknown_528[0x540 - 0x528];
 };
 
 t_direction get_direction(t_combat_object_base const& object, t_map_point_2d position, t_combat_object_base const& target,

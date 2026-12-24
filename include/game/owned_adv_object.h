@@ -86,7 +86,7 @@ public:
 		: t_stationary_adventure_object(model_name)
 	{
 		m_owner_number = -1;
-		m_initial_color = k_player_neutral;
+		m_initial_color = k_player_gray;
 		m_scouting_range = 0;
 	}
 

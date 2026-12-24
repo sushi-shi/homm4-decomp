@@ -57,7 +57,7 @@ namespace
 
 VA(0x005beb70, 0x25a)
 t_carryover_hero::t_carryover_hero(std::string const& model_name)
-	: t_stationary_adventure_object(model_name), m_owner_color(k_player_neutral), m_patrol_radius(-1),
+	: t_stationary_adventure_object(model_name), m_owner_color(k_player_gray), m_patrol_radius(-1),
 	  m_patrol_type(k_patrol_none)
 {
 	std::fill_n(m_built_in_events, sizeof(m_built_in_events) / sizeof(m_built_in_events[0]),

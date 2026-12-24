@@ -470,13 +470,13 @@ bool t_adventure_map::read_carryover_artifacts_from_map(std::streambuf& stream, 
 {
 	if (header.version >= 22)
 	{
-		if (!m_carryover_artifacts.read(stream, false) || !m_unknown_b0.read(stream, false))
+		if (!m_carry_in_artifacts.read(stream, false) || !m_carry_out_artifacts.read(stream, false))
 			return false;
 	}
 	else
 	{
-		m_carryover_artifacts.reset();
-		m_unknown_b0.reset();
+		m_carry_in_artifacts.reset();
+		m_carry_out_artifacts.reset();
 	}
 	return true;
 }
@@ -530,7 +530,7 @@ void t_adventure_map::read_tile(std::streambuf& stream, t_adventure_tile& tile, 
 // The block around the list "waiting" stands in the debug build too: the list is destroyed there before the objects are placed.
 VA(0x004d12d0, 0xca8)
 bool t_adventure_map::read_from_map(std::streambuf& stream, t_campaign_file_ref const& campaign, int map_number,
-                                    bool unknown_399, bool unknown_398, t_progress_handler* handler,
+                                    bool is_multi_scenario, bool can_choose_position, t_progress_handler* handler,
                                     t_player_setup const* setups, t_difficulty difficulty, int unknown_9f8,
                                     t_counted_ptr<t_carryover_data> carryover_data, bool guards_can_move,
                                     bool unknown_618)
@@ -547,15 +547,15 @@ bool t_adventure_map::read_from_map(std::streambuf& stream, t_campaign_file_ref 
 	initialize(header.size, header.level_count, header.unknown_30, difficulty, unknown_9f8, header.expansion);
 	m_victory_condition = header.victory_condition;
 	m_loss_condition = header.loss_condition;
-	m_old_carryover_data = carryover_data;
-	if (m_old_carryover_data != 0)
+	m_carry_in_data = carryover_data;
+	if (m_carry_in_data != 0)
 	{
-		m_carryover_data = new t_carryover_data(*m_old_carryover_data);
-		if (unknown_399 && unknown_398)
-			m_carryover_data->distribute_human_heroes();
+		m_carry_out_data = new t_carryover_data(*m_carry_in_data);
+		if (is_multi_scenario && can_choose_position)
+			m_carry_out_data->distribute_human_heroes();
 	}
 	else
-		m_carryover_data = 0;
+		m_carry_out_data = 0;
 	m_is_reading_map = true;
 	if (!set_players(header, setups) || !read_timed_events_from_map(stream, header)
 	    || !read_triggerable_events_from_map(stream, header) || !read_continuous_events_from_map(stream, header)
@@ -575,8 +575,8 @@ bool t_adventure_map::read_from_map(std::streambuf& stream, t_campaign_file_ref 
 
 	m_campaign = campaign;
 	m_map_number = map_number;
-	m_unknown_399 = unknown_399;
-	m_unknown_398 = unknown_398;
+	m_is_multi_scenario = is_multi_scenario;
+	m_can_choose_position = can_choose_position;
 	m_unknown_36c = header.unknown_30;
 	m_day = 0;
 	set_map_name(header.name);
@@ -675,8 +675,8 @@ bool t_adventure_map::read_from_map(std::streambuf& stream, t_campaign_file_ref 
 	choose_next_month_creature();
 	start_event_record();
 	t_adv_subterranean_gate::calculate_pairs(this);
-	if (m_carryover_data != 0)
-		distribute_artifacts(*m_carryover_data, *this, unknown_399 && unknown_398);
+	if (m_carry_out_data != 0)
+		distribute_artifacts(*m_carry_out_data, *this, is_multi_scenario && can_choose_position);
 	m_is_reading_map = false;
 	return true;
 }

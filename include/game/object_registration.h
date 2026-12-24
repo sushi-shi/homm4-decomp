@@ -36,6 +36,23 @@ public:
 	                           t_object_factory_base const* factory);
 };
 
+template <class t_object>
+class t_object_registration : public t_object_registration_base
+{
+public:
+	t_object_registration(t_adv_object_type type)
+		: t_object_registration_base(type, &m_factory)
+	{
+	}
+	t_object_registration(t_adv_object_type type, int major_subtype)
+		: t_object_registration_base(type, major_subtype, &m_factory)
+	{
+	}
+
+private:
+	t_object_factory<t_object> m_factory;
+};
+
 t_stationary_adventure_object* create_adv_object(std::string const& model_name);
 t_stationary_adventure_object* create_adv_object(std::string const& model_name, t_qualified_adv_object_type const& type);
 

@@ -1468,3 +1468,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "scenario_info_window"
 source = "src/game/scenario_info_window.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "carryover_hero"
+source = "src/game/carryover_hero.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

@@ -12,10 +12,14 @@
 //     label "a\0ab"          a string; bytes outside 0x20-0x7e, " and \ as two hexadecimal digits
 //     label #12 crc          a block of bytes: size and CRC-32
 //     rest 0                 bytes the reader left, or "refused"
+// std::numeric_limits has functions of the names min and max.
+#define NOMINMAX
 #include <algorithm>
 #include <exception>
 #include <fstream>
+#include <limits>
 #include <list>
+#include <map>
 #include <stdexcept>
 #include <stdio.h>
 #include <streambuf>
@@ -27,6 +31,7 @@
 #include "external_string.h"
 #include "format_string.h"
 #include "keyword_replacer.h"
+#include "operating_system_interface.h"
 #include "score_computer.h"
 #include "simple_dialog.h"
 #include "windows_game.h"
@@ -34,6 +39,7 @@
 // The fields of the readers' results are printed without help from the classes.
 #define private public
 #define protected public
+#include "actor_sequence.h"
 #include "adv_actor_model_definition.h"
 #include "animation.h"
 #include "battlefield_preset_map.h"
@@ -44,7 +50,9 @@
 #include "combat_header_table.h"
 #include "compressed_filter.h"
 #include "external_resource.h"
+#include "font.h"
 #include "high_scores.h"
+#include "metatile_texture.h"
 #include "resource_file.h"
 #include "resource_file_dir.h"
 #include "shared_file.h"
@@ -52,6 +60,7 @@
 #include "streambuf_operators.h"
 #include "string_table.h"
 #include "table.h"
+#include "transition_mask.h"
 #undef private
 #undef protected
 
@@ -83,6 +92,51 @@ std::string get_current_folder()
 t_creature_type get_rank_creature(int, int)
 {
 	return k_creature_none;
+}
+
+// sound.obj has the player next to the header of a sound, and mp3_stream.obj has Miles. No sound is played here, and
+// neither of the two libraries is linked.
+extern "C"
+{
+	long __stdcall AIL_startup()
+	{
+		throw std::logic_error("AIL_startup");
+	}
+
+	void __stdcall AIL_shutdown()
+	{
+		throw std::logic_error("AIL_shutdown");
+	}
+
+	void* __stdcall RIB_find_files_provider(char const*, char const*, char const*, char const*, char const*)
+	{
+		throw std::logic_error("RIB_find_files_provider");
+	}
+
+	long __stdcall RIB_request_interface(void*, char const*, long, void const*)
+	{
+		throw std::logic_error("RIB_request_interface");
+	}
+
+	int MSS_auto_cleanup()
+	{
+		throw std::logic_error("MSS_auto_cleanup");
+	}
+
+	long __stdcall DirectSoundCreate(void*, void**, void*)
+	{
+		throw std::logic_error("DirectSoundCreate");
+	}
+
+	DWORD __stdcall timeGetTime()
+	{
+		throw std::logic_error("timeGetTime");
+	}
+}
+
+HWND t_operating_system_interface::get_game_windows_handle()
+{
+	throw std::logic_error("get_game_windows_handle");
 }
 
 void ok_dialog(std::string const&, bool, std::string const&, bool)
@@ -289,6 +343,39 @@ namespace
 		return true;
 	}
 
+	// The numbers in front of the layers are lost: the game finds them out again from the names of the layers. A frame
+	// has the place of its layer among the layers that are left, or -1. The owners come in the order of the game.
+	bool read_actor_sequence(std::streambuf& stream)
+	{
+		t_actor_sequence_24 sequence;
+
+		if (!sequence.read(stream))
+			return false;
+		number("sequence type", sequence.m_sequence_type);
+		number("base frame", sequence.m_base_frame);
+		number("base shadow", sequence.m_base_shadow);
+		show(sequence.m_frames);
+		numbers("offset", 2, &sequence.m_offset.x);
+		number("frames", sequence.m_frame_info.size());
+		for (int i = 0; i < sequence.m_frame_info.size(); i++)
+		{
+			number("frame", sequence.m_frame_info[i].frame);
+			number("shadow", sequence.m_frame_info[i].shadow);
+		}
+		numbers("frame extent", 4, &sequence.m_frame_extent.left);
+		numbers("shadow extent", 4, &sequence.m_shadow_extent.left);
+
+		t_actor_sequence_24::t_owner_map const& owners = sequence.m_impl.get_const()->m_owners;
+
+		number("owners", owners.size());
+		for (t_actor_sequence_24::t_owner_map::const_iterator owner = owners.begin(); owner != owners.end(); ++owner)
+		{
+			text("owner", (*owner).first);
+			number("uses", (*owner).second);
+		}
+		return true;
+	}
+
 	bool read_castle(std::streambuf& stream)
 	{
 		t_combat_castle castle;
@@ -442,6 +529,78 @@ namespace
 		return true;
 	}
 
+	// The pixels as the game keeps them: the opacity of the character in the upper four bits, that of its shadow in the
+	// lower four. The oldest version of the file has other numbers for them.
+	bool read_font(std::streambuf& stream)
+	{
+		t_font font;
+
+		if (!font.read(stream))
+			return false;
+		number("first character", font.m_first_character);
+		number("height", font.m_height);
+		number("unknown 10", font.m_unknown_10);
+		number("unknown 4", font.m_unknown_4);
+		number("characters", font.m_character_count);
+		for (int i = 0; i < font.m_character_count; i++)
+		{
+			t_font_bitmap const& character = font.m_characters[i];
+
+			number("width", character.get_width());
+			number("height", character.get_height());
+			number("leading space", character.m_leading_space);
+			number("trailing space", character.m_trailing_space);
+			block("pixels", character.m_data.begin(), character.m_data.size());
+		}
+		return true;
+	}
+
+	// The pixels as the file has them: the columns of the tile, each from a new byte on, with 1 or 4 bits for a pixel.
+	bool read_transitions(std::streambuf& stream)
+	{
+		t_transition_set_array sets;
+
+		if (!read(stream, sets))
+			return false;
+		number("sets", sets.size());
+		for (int i = 0; i < sets.size(); i++)
+		{
+			t_transition_set const& set = sets[i];
+
+			text("name", set.m_name);
+			number("masks", set.size());
+			for (int mask = 0; mask < set.size(); mask++)
+			{
+				number("code", set[mask].m_code);
+				number("bits", set[mask].m_bits);
+				block("pixels", set[mask].m_data, set[mask].m_bits == 4 ? 0x220 : 0xa0);
+			}
+		}
+		return true;
+	}
+
+	// The tiles row by row. The runs of a tile are bytes: a length, and behind every second length that many pixels.
+	bool read_terrain(std::streambuf& stream)
+	{
+		t_metatile_texture_24 texture;
+		int const             tile_count = sizeof(texture.m_tiles) / sizeof(texture.m_tiles[0]);
+
+		if (!texture.read(stream))
+			return false;
+		number("tiles", tile_count);
+		for (int i = 0; i < tile_count; i++)
+		{
+			t_adventure_tile_texture const& tile = texture.m_tiles[i];
+
+			number("size", tile.m_data.size());
+			block("runs", tile.m_data.begin(), tile.m_data.size());
+			numbers("columns", k_adventure_tile_width, tile.m_offsets);
+		}
+		number("colors", texture.m_palette.size());
+		block("palette", texture.m_palette.begin(), texture.m_palette.size() * sizeof(t_pixel_24));
+		return true;
+	}
+
 	struct t_reader
 	{
 		char const* kind;
@@ -449,6 +608,7 @@ namespace
 	};
 
 	t_reader const k_readers[] = {
+		{ "actor_sequence", read_actor_sequence },
 		{ "adv_actor", read_adv_actor },
 		{ "animation", read_animation },
 		{ "battlefield_preset_map", read_battlefield_preset_map },
@@ -456,11 +616,14 @@ namespace
 		{ "castle", read_castle },
 		{ "combat_actor", read_combat_actor },
 		{ "combat_header_table_cache", read_combat_header_table },
+		{ "font", read_font },
 		{ "high_scores", read_high_scores },
 		{ "layers", read_layers },
 		{ "sound", read_sound },
 		{ "strings", read_strings },
 		{ "table", read_table },
+		{ "terrain", read_terrain },
+		{ "transition", read_transitions },
 	};
 	int const k_reader_count = sizeof(k_readers) / sizeof(k_readers[0]);
 

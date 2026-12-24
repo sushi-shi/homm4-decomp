@@ -8,6 +8,7 @@
 #include "abstract_grail_data_source.h"
 #include "creature_array.h"
 #include "owned_adv_object.h"
+#include "town_type.h"
 
 class t_abstract_town : public t_owned_adv_object, public t_creature_array, public t_abstract_grail_data_source
 {
@@ -20,9 +21,14 @@ public:
 	{
 		return *this;
 	}
+	t_town_type get_type() const
+	{
+		return m_type;
+	}
 
 private:
-	char m_unknown_a0[0x7c];
+	char        m_unknown_a0[0x78];
+	t_town_type m_type;
 };
 
 #endif

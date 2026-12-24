@@ -38,7 +38,6 @@ public:
 	static void                           cancel_drag();
 	bool                                  accept_drag(t_mouse_event const& event);
 	bool                                  capture_mouse();
-	static void                           clear_keyboard_focus();
 	void                                  close(bool for_children);
 	static void                           close_help_balloon();
 	static void                           close_system();
@@ -98,6 +97,7 @@ public:
 	void                                  paint_transparency(t_paint_surface& surface, t_window_list& windows);
 	static void                           paint_windows(t_screen_rect& rect);
 	static bool                           painting_needed();
+	void                                  release_keyboard_focus();
 	void                                  release_mouse();
 	virtual void                          right_button_down(t_mouse_event const& event);
 	virtual void                          right_button_up(t_mouse_event const& event);
@@ -143,9 +143,9 @@ private:
 
 protected:
 	t_transparency m_transparency;
+	int            m_modal_result; // what run_modal returns
 
 private:
-	int                           m_modal_result; // what run_modal returns
 	t_clip_list                   m_invalid_region;
 	t_window_list                 m_children;
 	t_counted_ptr<t_mouse_window> m_cursor;

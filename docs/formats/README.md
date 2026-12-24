@@ -72,12 +72,12 @@ those of `heroes4.exe`. Members that are only another name for a member are not 
 | `game_maps` | 25 | `t_multi_scenario_campaign_file_header::read` 0x005a9c30, `t_adventure_map::read_from_map` 0x004d12d0 | `homm4-map` | |
 | `battlefield_preset_map` | 23 | `t_battlefield_preset_map::read` 0x00584930 | `homm4-resource` | yes |
 | `bink` | 22 | `binkw32.dll` | outside the game | |
-| `font` | 21 | `t_font::read` 0x0071bee0 | `homm4-image` | |
+| `font` | 21 | `t_font::read` 0x0071bee0 | `homm4-image` | yes |
 | `castle` | 19 | `t_combat_castle::read` 0x005e8b30 | `homm4-resource` | yes |
 | `table` | 17 | `t_table::read` 0x0087d820 | `homm4-resource` | yes |
 | `bitmap_raw` | 9 | `t_bitmap_raw_24::read` 0x00599710 | `homm4-image` | yes |
 | `strings` | 7 | `t_string_table::read` 0x008796e0 | `homm4-resource` | yes |
-| `transition` | 1 | `t_transition_mask::read` 0x008c4e70, `read(streambuf &, t_transition_set_array &)` 0x008c4f20 | `homm4-image` | |
+| `transition` | 1 | `t_transition_mask::read` 0x008c4e70, `read(streambuf &, t_transition_set_array &)` 0x008c4f20 | `homm4-image` | yes |
 | `combat_header_table_cache` | 1 | `t_combat_header_table::read` 0x005ff650 | `homm4-resource` | yes |
 
 Outside the archives:

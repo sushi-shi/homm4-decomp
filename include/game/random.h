@@ -2,7 +2,7 @@
 // can save and set.
 //
 // Evidence: the debug map has the class and the object `random`. It has more overloads than these:
-// for unsigned numbers, for one argument, and for t_town_type and t_material.
+// for real numbers, and for t_town_type, t_material, t_player_color, t_hero_class and t_town_building.
 #ifndef RANDOM_H
 #define RANDOM_H
 
@@ -28,6 +28,15 @@ public:
 	{
 		m_seed = m_seed * 214013 + 2531011;
 		return (m_seed >> 16) & 0x7fff;
+	}
+	// 0 to count - 1
+	int operator()(int count)
+	{
+		return (*this)() % count;
+	}
+	unsigned int operator()(unsigned int count)
+	{
+		return (*this)() % count;
 	}
 	// Both limits are possible results.
 	int operator()(int minimum, int maximum)

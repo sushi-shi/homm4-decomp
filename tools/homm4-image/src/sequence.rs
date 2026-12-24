@@ -65,11 +65,10 @@ impl<'a> Role<'a> {
             let (head, rest) = name.split_at_checked(start.len())?;
             head.eq_ignore_ascii_case(start).then_some(rest)
         };
-        if let Some(rest) = after(b"frame") {
-            return Self::Frames(Part::Image, rest);
-        }
-        if let Some(rest) = after(b"shadow") {
-            return Self::Frames(Part::Shadow, rest);
+        for (start, part) in [(b"frame ".as_slice(), Part::Image), (b"shadow ", Part::Shadow)] {
+            if let Some(words) = after(start).filter(|words| numbers(words).next().is_some()) {
+                return Self::Frames(part, words);
+            }
         }
         if after(b"base_shadow").is_some() {
             return Self::Base(Part::Shadow);
@@ -154,16 +153,22 @@ impl<'a> ImageSequence<'a> {
         base.max_by(|a, b| compare(a.name, b.name))
     }
 
+    /// Whether the name of a layer says what it is for. The game drops the others.
+    #[must_use]
+    pub fn is_used(layer: &Layer<'_>) -> bool {
+        !matches!(Role::of(layer.name), Role::Unused)
+    }
+
     /// The rectangle around the pictures or shadows of all frames, moved by the offset.
+    ///
+    /// It begins with the first frame that has a width or a height. Of the later ones only those count that have both.
     #[must_use]
     pub fn rect(&self, part: Part) -> Rect {
-        let frames = self.layers.iter().filter(|layer| match Role::of(layer.name) {
-            Role::Frames(of, words) => of == part && numbers(words).next().is_some(),
-            _ => false,
-        });
-        let rects = frames.map(|layer| layer.rect);
+        let rects = (0..self.frames).filter_map(|number| Some(self.frame(part, number)?.rect));
+        let mut rects = rects.skip_while(|rect| rect.left == rect.right && rect.top == rect.bottom);
+        let first = rects.next().unwrap_or_default();
         let seen = rects.filter(|rect| rect.left != rect.right && rect.top != rect.bottom);
-        let all = seen.reduce(|a, b| a.around(&b)).unwrap_or_default();
+        let all = seen.fold(first, |all, rect| all.around(&rect));
         self.base(part).map_or(all, |base| all.around(&base.rect)).moved(self.offset)
     }
 
@@ -213,7 +218,7 @@ impl<'a> ActorSequence<'a> {
         let left = reader.u16()?;
         let owners = *reader;
         for _ in 0..left {
-            if reader.string16()?.is_empty() || reader.i16()? <= 0 {
+            if reader.string16()?.is_empty() || reader.u16()? == 0 {
                 return refuse(reader, Refusal::OwnerWithoutUse);
             }
         }

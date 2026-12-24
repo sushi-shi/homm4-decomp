@@ -10,6 +10,7 @@
 
 enum t_spell
 {
+	k_spell_none = -1,
 	k_spell_acid,
 	k_spell_aging,
 	k_spell_animate_dead,
@@ -229,7 +230,8 @@ enum t_spell
 	k_spell_restoration_potion,
 	k_spell_smoke_potion,
 	k_spell_speed_potion,
-	k_spell_strength_potion
+	k_spell_strength_potion,
+	k_spell_effect_count
 };
 
 #endif

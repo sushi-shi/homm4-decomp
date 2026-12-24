@@ -110,12 +110,12 @@ void t_adv_shrine::activate_trigger(t_army* army, t_adv_map_point const& point, 
 	bool                 is_known = false;
 	std::vector<t_hero*> heroes;
 	t_creature_array&    creatures = army->get_creatures();
+	t_hero*              hero;
 	int                  i;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
-		t_hero* hero = creatures[i].get_hero();
-
+		hero = creatures[i].get_hero();
 		if (hero == 0 || hero->is_dead())
 			continue;
 		if (hero->in_spellbook(m_spell))
@@ -137,7 +137,7 @@ void t_adv_shrine::activate_trigger(t_army* army, t_adv_map_point const& point, 
 	title = replace_text(title);
 	dialog->set_title(title);
 	dialog->add_spell(m_spell, true);
-	if (heroes.size() != 0)
+	if (heroes.size() > 0)
 	{
 		text = get_text("initial");
 		for (i = 0; i < heroes.size(); i++)

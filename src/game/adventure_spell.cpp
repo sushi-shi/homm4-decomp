@@ -65,7 +65,7 @@ t_army* find_nearest_owned_boat(t_adventure_map& map, int player_number, t_level
 			continue;
 
 		t_adv_map_point offset = army->get_position() - point;
-		int             distance = offset.row * offset.row + offset.column * offset.column;
+		int             distance = distance_squared(offset);
 		int             level_distance = offset.level >= 0 ? offset.level : -offset.level;
 
 		if (result == 0 || level_distance < best_level_distance
@@ -318,7 +318,7 @@ bool t_adventure_frame::cast_healing(t_creature_array& army, int caster, t_spell
 		dialog = new t_dialog_healing_target(this, heroes, data.spell, this);
 		if (!dialog->run_modal(false))
 			return false;
-		target = dialog->get_hero();
+		target = dialog->get_target();
 	}
 
 	int power = stack.get_spell_power(data.spell, army.get_grail_data(), -1);
@@ -369,7 +369,7 @@ bool t_adventure_frame::cast_mana(t_creature_array& army, int caster, t_spellboo
 		dialog = new t_dialog_mana_target(this, heroes, data.spell, this);
 		if (!dialog->run_modal(false))
 			return false;
-		target = dialog->get_hero();
+		target = dialog->get_target();
 	}
 
 	int power = get_basic_spell_power(k_spell_mana, 0, 100);
@@ -497,7 +497,7 @@ bool t_adventure_frame::cast_targeted_adventure_spell(t_creature_array& army, in
 		dialog = new t_dialog_adv_spell_target(this, heroes, data.spell, this);
 		if (!dialog->run_modal(false))
 			return false;
-		target = dialog->get_hero();
+		target = dialog->get_target();
 	}
 	target->set_spell(spell, true);
 	pay_cost(stack, data);

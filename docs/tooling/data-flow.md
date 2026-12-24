@@ -46,6 +46,13 @@ Beside it, and only when `homm4 sema shape` asks for it:
  symbols/shapes.tsv  symbols/units.tsv ----------> sema shape ----> text
 ```
 
+The order of the functions is compared without a link, by `homm4 order`:
+
+```
+ objdiff/normalized/  gen/symbol_names.tsv
+ objdiff/raw/  link-order.tsv -------------------> order ----> text
+```
+
 What the cleanup reads, `homm4 debt`: one line for each kind of thing that a reconstruction leaves in the source and its authors
 would not have written. No step reads its result.
 
@@ -98,6 +105,9 @@ And what `homm4 vc6` makes to look into the compiler ([its documents](../vc6/REA
   calls that early (`extra`), and which of its functions have fewer calls than there. One of those has the helper written out.
 - **`vc6` ends in text too.** The objects of the copied compiler are compared with those of the untouched one and
   deleted; none of them reaches `objdiff/`. `vc6 predict-inline` also reads our object and `raw/`, as `sema` does.
+- **`order` ends in text.** A function of ours that stands elsewhere than in the executable was defined in another place, or
+  an inline function has another first user. Without a unit it prints one line for each unit that differs and the sums
+  by cause; with units it shows each function and its neighbours in both.
 - An output is written only when its bytes change, and ninja then stops there (`restat`).
 
 ## Two graphs

@@ -376,7 +376,9 @@ public:
 	bool                                can_shoot(t_combat_creature const& creature) const;
 	bool                                enemy_adjacent(t_combat_creature const& creature) const
 	{
-		return m_data_cache.get_interferes_with_creature_list(creature).size() != 0;
+		t_combat_creature_list const& creatures = m_data_cache.get_interferes_with_creature_list(creature);
+
+		return !creatures.empty();
 	}
 	t_combat_creature_list::const_iterator creatures_begin() const
 	{

@@ -270,7 +270,7 @@ What the headers add in front of `<string>`, measured with those of our toolchai
 | the same with `_WIN32_WINNT` 0x0400, 0x0500, or with `_WIN32_DCOM` | 45,044, 45,758, 41,465 | one of them: `windows_game` calls `CoInitializeEx`, which is declared only then |
 | `<windowsx.h>`, `<mmsystem.h>`, `<winsock.h>`, `<ole2.h>` | 0 or 1 | `<windows.h>` includes the last three |
 | `<ddraw.h>` | 2,024 | yes: `DirectDrawCreateEx` |
-| `<dsound.h>` | 4,181 | yes: `DirectSoundCreate`, in one unit |
+| `<dsound.h>` | 4,181 with those of `<ddraw.h>`, which it includes | yes: `DirectSoundCreate`, in one unit |
 | `<vector>`, `<list>`, `<map>`, `<set>`, `<deque>`, `<algorithm>`, `<functional>`, `<memory>`, `<bitset>` | 4,056 | yes, but what a unit includes itself does not count twice |
 | `<dinput.h>` | 1,489 | no: nothing of DirectInput is imported |
 | `<commctrl.h>`, `<shlobj.h>` | 2,132, 9,589 | no: neither library is imported |

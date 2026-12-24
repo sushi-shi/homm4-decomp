@@ -74,10 +74,15 @@ t_mine::t_mine(t_material material, t_two_way_facing facing)
 {
 }
 
+int t_mine::get_production(t_material material) const
+{
+	return get_mine_production(material);
+}
+
 VA(0x0079c6e0, 0xd)
 int t_mine::get_production() const
 {
-	return get_mine_production(get_material());
+	return get_production(get_material());
 }
 
 VA(0x0079c6f0, 0xa8)
@@ -400,7 +405,7 @@ void t_adv_vein::activate_trigger(t_army* army, t_adv_map_point const& point, t_
 	{
 		dialog = new t_basic_dialog(0);
 		missing = player->get_funds();
-		if (!(missing >= m_cost))
+		if (missing < m_cost)
 		{
 			for (int i = 0; i < k_material_count; i++)
 			{
@@ -432,7 +437,7 @@ void t_adv_vein::activate_trigger(t_army* army, t_adv_map_point const& point, t_
 	{
 		t_material_array const& funds = player->ai_get_discretionary_funds();
 
-		if (!(funds >= m_cost))
+		if (funds < m_cost)
 			return;
 		player->ai_set_discretionary_funds(funds - m_cost);
 	}
@@ -464,7 +469,7 @@ float t_adv_vein::ai_value(t_adventure_ai const& ai, t_creature_array const& arm
 	t_player*               player = army.get_owner();
 	t_material_array const& funds = player->ai_get_discretionary_funds();
 
-	if (!(funds >= m_cost))
+	if (funds < m_cost)
 		return 0.0f;
 
 	t_material_array cost = player->get_material_values() * m_cost;

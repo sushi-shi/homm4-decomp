@@ -5,6 +5,7 @@
 #ifndef ABSTRACT_ADVENTURE_MAP_H
 #define ABSTRACT_ADVENTURE_MAP_H
 
+#include <map>
 #include <string>
 
 #include "abstract_tile.h"
@@ -15,6 +16,7 @@
 #include "quad.h"
 #include "screen_point.h"
 #include "screen_rect.h"
+#include "vector_set.h"
 
 class t_abstract_adv_object;
 class t_abstract_adventure_tile;
@@ -38,6 +40,13 @@ public:
 	t_abstract_adventure_map(t_params const& params);
 	t_abstract_adventure_map(int size, int num_levels, long terrain_random_seed);
 	t_abstract_adventure_map(t_abstract_adventure_map const& other);
+	// What a new ground changes.
+	struct t_apply_height_map_result
+	{
+		t_vector_set<t_map_point_2d> points;         // the corners whose light can have changed
+		std::map<int, int>           height_changes; // of the objects, by their number
+	};
+
 	virtual ~t_abstract_adventure_map();
 
 	virtual int compute_height(t_abstract_adv_object const& object, t_level_map_point_2d const& point) const;
@@ -75,6 +84,7 @@ public:
 	{
 		return get_tile_vertex(point);
 	}
+	t_apply_height_map_result        apply_height_map(int level, std::map<t_map_point_2d, int> const& heights);
 	void                             apply_height_map(t_isometric_vertex_map<int> const& heights);
 	t_map_point_2d                   get_map_point(t_screen_point point) const;
 	std::string const&               get_map_description() const;

@@ -1,21 +1,22 @@
-// The table of the best results.
+// The table of the best results, once for single maps and once for campaigns.
 #ifndef DIALOG_HIGH_SCORE_H
 #define DIALOG_HIGH_SCORE_H
 
-#include "window.h"
+#include "bitmap_layer_window.h"
+#include "owned_ptr.h"
 
 class t_high_scores;
 
-class t_high_score_dialog : public t_window
+class t_high_score_dialog : public t_bitmap_layer_window
 {
 public:
-	class t_impl;
-
-	t_high_score_dialog(t_window* parent, t_high_scores& scores, bool show_standard);
-	~t_high_score_dialog();
+	t_high_score_dialog(t_window* parent, t_high_scores& high_scores, bool show_standard);
+	virtual ~t_high_score_dialog();
 
 private:
-	std::auto_ptr<t_impl> m_impl;
+	class t_impl;
+
+	t_owned_ptr<t_impl> m_impl;
 };
 
 #endif

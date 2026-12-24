@@ -461,6 +461,8 @@ rva	kind	unit	name
 0x586840	data	-	??_7?$t_abstract_function_2@XPAVt_basic_dialog@@PAVt_button@@@@6B@
 0x58684c	data	-	??_7?$t_add_1st_handler_1@PAVt_basic_dialog@@PAVt_button@@@@6B?$t_abstract_function_1@XPAVt_button@@@@@
 0x586858	data	-	??_7?$t_add_1st_handler_1@PAVt_basic_dialog@@PAVt_button@@@@6Bt_counted_object@@@
+0x586d5c	data	-	??_7?$t_bound_handler_1@Vt_impl@t_high_score_dialog@@PAVt_text_edit_window@@@@6B?$t_abstract_function_1@XPAVt_text_edit_window@@@@@
+0x586d68	data	-	??_7?$t_bound_handler_1@Vt_impl@t_high_score_dialog@@PAVt_text_edit_window@@@@6Bt_counted_object@@@
 0x586ee4	data	-	??_7t_dialog_magic_gem@@6Bt_window@@@
 0x586f50	data	-	??_7t_dialog_magic_gem@@6Bt_adventure_frame_listener@@@
 0x586fa4	data	-	??_7t_dialog_mana_vortex@@6Bt_adventure_frame_listener@@@
@@ -1018,3 +1020,7 @@ rva	kind	unit	name
 0x5864c0	data	-	??_7t_dialog_choose_lord@@6Bt_window@@@
 0x5864a4	data	-	??_7t_dialog_choose_lord@@6Bt_adventure_frame_listener@@@
 0x29eef0	function	-	??_E?$t_bound_handler_2@Vt_dialog_choose_lord@@PAVt_scrollbar@@H@@W7AEPAXI@Z
+0x2bc150	function	-	?bound_handler@@YA?AV?$t_handler_1@PAVt_text_edit_window@@@@AAVt_impl@t_high_score_dialog@@P823@AEXPAVt_text_edit_window@@@Z@Z
+0x2bc250	function	-	??_E?$t_bound_handler_1@Vt_impl@t_high_score_dialog@@PAVt_button@@@@W7AEPAXI@Z
+0x2bc260	function	-	??_E?$t_bound_handler_2@Vt_impl@t_high_score_dialog@@PAVt_scrollbar@@H@@W7AEPAXI@Z
+0x2bc270	function	-	??_E?$t_bound_handler_1@Vt_impl@t_high_score_dialog@@PAVt_text_edit_window@@@@W7AEPAXI@Z

@@ -121,7 +121,7 @@ public:
 	// The rock covers only a part of the tile.
 	bool has_rock_terrain_transition() const
 	{
-		return m_has_rock_terrain_transition;
+		return m_has_rock_terrain_transition != 0;
 	}
 
 protected:

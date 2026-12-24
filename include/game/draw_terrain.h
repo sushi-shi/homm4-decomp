@@ -384,19 +384,19 @@ namespace draw_terrain_details
 		t_quad<int> light(vertices.left.get_light(), vertices.top.get_light(), vertices.right.get_light(),
 		                  vertices.bottom.get_light());
 
-		if (tile.get_rock_terrain_type() != k_rock_none && !tile.has_rock_terrain_transition())
+		if (tile.get_rock_terrain_type() == k_rock_none || tile.has_rock_terrain_transition())
 		{
+			if (tile.get_road_type() == k_road_none || tile.get_road_transition_count() > 0)
+			{
+				draw_tile_layer(map, point, tile.get_terrain(), tile.get_terrain_subtype(), heights, light, dest, pos, clip_rect);
+				draw_terrain_transitions(map, point, tile, heights, light, dest, pos, clip_rect);
+			}
+			draw_road(map, point, tile, heights, light, dest, pos, clip_rect);
+			if (grid)
+				draw_grid(heights, dest, pos, clip_rect);
+		}
+		else
 			fill_adventure_tile(static_cast<unsigned short>(0), dest, pos, clip_rect, heights);
-			return;
-		}
-		if (tile.get_road_type() == k_road_none || tile.get_road_transition_count() > 0)
-		{
-			draw_tile_layer(map, point, tile.get_terrain(), tile.get_terrain_subtype(), heights, light, dest, pos, clip_rect);
-			draw_terrain_transitions(map, point, tile, heights, light, dest, pos, clip_rect);
-		}
-		draw_road(map, point, tile, heights, light, dest, pos, clip_rect);
-		if (grid)
-			draw_grid(heights, dest, pos, clip_rect);
 	}
 
 	template <class t_map>

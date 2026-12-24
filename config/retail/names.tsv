@@ -341,6 +341,10 @@ rva	kind	unit	name
 0x576414	data	-	??_7t_adv_object_deletion_marker@@6B@
 0x576550	data	-	??_8t_adv_object_deletion_marker@@7Bt_abstract_stationary_adv_object@@@
 0x57655c	data	-	??_8t_adv_object_deletion_marker@@7Bt_adventure_object@@@
+0x576a64	data	-	??_7t_adv_prison@@6Bt_adv_object_map_info@@@
+0x576aa4	data	-	??_7t_adv_prison@@6B@
+0x576be0	data	-	??_8t_adv_prison@@7Bt_adventure_object@@@
+0x576bec	data	-	??_8t_adv_prison@@7Bt_abstract_stationary_adv_object@@@
 0x577474	data	-	??_7t_adv_sign@@6Bt_adv_object_map_info@@@
 0x5774b4	data	-	??_7t_adv_sign@@6B@
 0x5775f0	data	-	??_8t_adv_sign@@7Bt_adventure_object@@@
@@ -416,6 +420,10 @@ rva	kind	unit	name
 0x58941c	data	-	??_8t_hero@@7B@
 0x589438	data	-	??_8t_stack_with_backpack@@7B@
 0x58c3a0	data	-	?k_material_value@@3QBHB
+0x58d73c	data	-	??_7t_adv_obelisk_marker@@6Bt_adv_object_map_info@@@
+0x58d77c	data	-	??_7t_adv_obelisk_marker@@6B@
+0x58d8b8	data	-	??_8t_adv_obelisk_marker@@7Bt_abstract_stationary_adv_object@@@
+0x58d8c4	data	-	??_8t_adv_obelisk_marker@@7Bt_adventure_object@@@
 0x58e06c	data	-	??_7t_ownable_garrisonable_adv_object@@6Bt_adv_object_map_info@@@
 0x58e0ac	data	-	??_7t_ownable_garrisonable_adv_object@@6B@
 0x58e22c	data	-	??_8t_ownable_garrisonable_adv_object@@7B@
@@ -529,6 +537,7 @@ rva	kind	unit	name
 0x68f4e0	data	adv_object_model	_k_tile_size
 0x697e6c	data	-	?_Nilrefs@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_adv_object_type@@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_adv_object_type@@Ut_string_insensitive_less@@V?$allocator@W4t_adv_object_type@@@2@@2@Ut_string_insensitive_less@@V?$allocator@W4t_adv_object_type@@@2@@std@@1IA
 0x697e70	data	-	?_Nil@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_adv_object_type@@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_adv_object_type@@Ut_string_insensitive_less@@V?$allocator@W4t_adv_object_type@@@2@@2@Ut_string_insensitive_less@@V?$allocator@W4t_adv_object_type@@@2@@std@@1PAU_Node@12@A
+0x697e80	data	adv_prison	_k_tile_size
 0x697ed0	data	-	_k_default_text
 0x697ee8	data	adv_sign	_k_tile_size
 0x6982a4	data	-	?_Nil@?$_Tree@V?$t_counted_ptr@Vt_caravan@@@@V1@U_Kfn@?$multiset@V?$t_counted_ptr@Vt_caravan@@@@Vt_caravan_sorting_predicate@@V?$allocator@V?$t_counted_ptr@Vt_caravan@@@@@std@@@std@@Vt_caravan_sorting_predicate@@V?$allocator@V?$t_counted_ptr@Vt_caravan@@@@@4@@std@@1PAU_Node@12@A
@@ -537,6 +546,7 @@ rva	kind	unit	name
 0x6990f8	data	-	?k_text_cancel@@3Vt_external_string@@B
 0x699110	data	-	?k_text_save@@3Vt_external_string@@B
 0x699330	data	adventure_map	_?result@?1??get_respawn_as_water_creature@?%c:\work\game\adventure_map.cpp@@YAABV?$bitset@$0EK@@std@@XZ@4V34@A
+0x699368	data	adventure_map	_k_tile_size
 0x699370	data	adventure_map	_?is_initialized@?1??get_respawn_as_water_creature@?%c:\work\game\adventure_map.cpp@@YAABV?$bitset@$0EK@@std@@XZ@4_NA
 0x699378	data	-	?_Nil@?$_Tree@W4t_artifact_type@@U?$pair@$$CBW4t_artifact_type@@W4t_ai_importance@@@std@@U_Kfn@?$map@W4t_artifact_type@@W4t_ai_importance@@U?$less@W4t_artifact_type@@@std@@V?$allocator@W4t_ai_importance@@@4@@3@U?$less@W4t_artifact_type@@@3@V?$allocator@W4t_ai_importance@@@3@@std@@1PAU_Node@12@A
 0x6993ac	data	-	?_Nil@?$_Tree@W4t_spell@@U?$pair@$$CBW4t_spell@@W4t_ai_importance@@@std@@U_Kfn@?$map@W4t_spell@@W4t_ai_importance@@U?$less@W4t_spell@@@std@@V?$allocator@W4t_ai_importance@@@4@@3@U?$less@W4t_spell@@@3@V?$allocator@W4t_ai_importance@@@3@@std@@1PAU_Node@12@A
@@ -571,6 +581,7 @@ rva	kind	unit	name
 0x6af150	data	creature	_k_tile_size
 0x6af158	data	creature	_s_initializer
 0x6afc78	data	creature_array	_k_tile_size
+0x6b0bf0	data	-	?k_text_hero_level@@3Vt_external_string@@B
 0x6b60c4	data	debug_message	__Wios_init
 0x6b60c5	data	debug_message	__Ios_init
 0x6b8370	data	dialog_campaign_selection	_?caches@?1??get_grayed_splashscreen_cache@@YAAAVt_bitmap_group_cache@@HW4t_expansion_version@@@Z@4PAY05V2@A
@@ -619,6 +630,7 @@ rva	kind	unit	name
 0x6bfe78	data	metatile_texture_cache	_k_tile_size
 0x6c03d8	data	-	?k_text_cancel_button@@3Vt_external_string@@B
 0x6c0670	data	-	?k_text_player@@3Vt_external_string@@B
+0x6c08b8	data	obelisk_marker	_k_tile_size
 0x6c12c0	data	overlay_adv_object_image	_k_tile_size
 0x6c12d0	data	ownable_garrisonable_adv_object	_k_tile_size
 0x6c12e0	data	owned_adv_object	_k_tile_size
@@ -877,6 +889,7 @@ rva	kind	unit	name
 0x6d3f60	data	map_renderer	?inner_composite_buffer@?CE@??draw_road@draw_terrain_details@@YAXVt_draw_terrain_map_adapter@t_impl@t_map_renderer@@ABUt_level_map_point_2d@@ABVt_abstract_tile@@ABV?$t_quad@H@@3AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@ABUt_screen_rect@@@Z@4Vt_composite_tile_texture@@A
 0x6d3f70	data	map_renderer	??_B?M@??draw_terrain_transitions@draw_terrain_details@@YAXVt_draw_terrain_map_adapter@t_impl@t_map_renderer@@ABUt_level_map_point_2d@@ABVt_abstract_tile@@ABV?$t_quad@H@@3AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@ABUt_screen_rect@@@Z@5M@
 0x6d3f80	data	map_renderer	?composite_buffer@?M@??draw_terrain_transitions@draw_terrain_details@@YAXVt_draw_terrain_map_adapter@t_impl@t_map_renderer@@ABUt_level_map_point_2d@@ABVt_abstract_tile@@ABV?$t_quad@H@@3AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@ABUt_screen_rect@@@Z@4Vt_composite_tile_texture@@A
+0x6d3fa0	data	map_renderer	_?instance@?1??get_shroud_texture@?%C:\Work\game\map_renderer.cpp1786729068@@YAABVt_shroud_bitmap@2@XZ@4V32@A
 0x6d3fb8	data	map_renderer	_?$S47@?1??get_margin_column_shroud_mask@?%C:\Work\game\map_renderer.cpp1786729068@@YAAAV?$t_bitmap_1d@E@2@XZ@4EA
 0x6d3fc0	data	map_renderer	_?instance@?1??get_margin_column_shroud_mask@?%C:\Work\game\map_renderer.cpp1786729068@@YAAAV?$t_bitmap_1d@E@2@XZ@4V32@A
 0x6d3fc8	data	-	??_B?1???g_default_body_ref@?$t_copy_on_write_ptr@V?$vector@Ut_isometric_map_row_data@@$D@@9@51

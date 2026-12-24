@@ -1533,3 +1533,13 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "battlefield_preset_map_in_game"
 source = "src/game/battlefield_preset_map_in_game.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_prison"
+source = "src/game/adv_prison.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "obelisk_marker"
+source = "src/game/obelisk_marker.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

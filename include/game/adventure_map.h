@@ -30,6 +30,7 @@
 #include "global_event.h"
 #include "isometric_map.h"
 #include "obelisk_data.h"
+#include "obelisk_marker.h"
 #include "path_search_type.h"
 #include "player.h"
 #include "scenario_cut_scene_info.h"
@@ -82,6 +83,10 @@ public:
 	}
 	void            add(t_army* army);
 	void            add(t_ownable_garrisonable_adv_object* garrison);
+	void            add_obelisk_marker(t_obelisk_color color, t_obelisk_marker const& marker)
+	{
+		m_obelisk_markers[color].push_back(marker);
+	}
 	void            add_respawn_point(t_respawn_point const& point);
 	void            cache_adventure_object_state(t_adventure_object* object);
 	void            add_mapped_name(std::string const& name, t_hero* hero);
@@ -345,7 +350,8 @@ private:
 	bool                                  m_is_multi_scenario;
 	char                                  m_unknown_39a[0xda];
 	t_obelisk_data                        m_obelisk_data[k_obelisk_color_count];
-	char                                  m_unknown_564[0x94];
+	std::list<t_obelisk_marker>           m_obelisk_markers[k_obelisk_color_count];
+	char                                  m_unknown_5f4[4];
 	std::vector<t_object_node>            m_objects;
 	t_spell_ai_importance_map             m_spell_importance;
 	bool                                  m_unknown_618;

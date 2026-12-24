@@ -64,7 +64,7 @@ void t_adventure_event_mover::undo_event(t_adventure_map* map, t_saved_game_head
 	t_army*             army = dynamic_cast<t_army*>(object);
 
 	if (army != 0)
-		army->t_adventure_object::move(m_start);
+		army->teleport(m_start);
 }
 
 void t_adventure_event_mover::preprocess_path(t_adventure_path const& path, t_level_map_point_2d position)
@@ -124,7 +124,7 @@ bool t_adventure_event_mover::read(std::streambuf& stream, int version)
 		stream >> destination;
 	}
 	m_last_direction = get<int>(stream);
-	m_direction = static_cast<t_direction>(get<int>(stream));
+	m_direction = get<t_direction>(stream);
 	if (version >= 42)
 		m_path.read(stream);
 	else

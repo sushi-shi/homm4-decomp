@@ -11,7 +11,7 @@
 namespace
 {
 	DATA(0x00a63c80)
-	t_char_ptr_pair const k_ability_keywords[] = {
+	t_char_ptr_pair k_ability_keywords[] = {
 		{ k_ability_3_headed_attack, "3_headed_attack" },
 		{ k_ability_aging, "aging" },
 		{ k_ability_area_effect, "area_effect" },

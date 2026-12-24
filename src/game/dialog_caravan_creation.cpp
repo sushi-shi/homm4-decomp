@@ -192,8 +192,8 @@ bool t_dialog_caravan_creation::init_dialog()
 	}
 	if (!is_allied)
 	{
-		std::list<t_counted_ptr<t_adv_dwelling> >&          dwellings = player->get_dwellings();
-		std::list<t_counted_ptr<t_adv_dwelling> >::iterator dwelling;
+		std::list<t_counted_ptr<t_adv_dwelling> > const&          dwellings = player->get_dwellings();
+		std::list<t_counted_ptr<t_adv_dwelling> >::const_iterator dwelling;
 
 		for (dwelling = dwellings.begin(); dwelling != dwellings.end(); dwelling++)
 			m_locations[k_to_town].push_back(*dwelling);
@@ -1062,7 +1062,7 @@ void t_dialog_caravan_creation::update_location(int index)
 	m_visible_locations[index].highlighted_frame->set_visible(m_visible_locations[index].index == m_selection[m_location_type]);
 }
 
-// Not exact: the inliner stops at another place; the statements agree with the debug build.
+
 VA(0x0068f1f0, 0x184f)
 void t_dialog_caravan_creation::update_text_and_creators()
 {
@@ -1094,12 +1094,16 @@ void t_dialog_caravan_creation::update_text_and_creators()
 		{
 			case k_reachable:
 				if (days == 1)
+				{
 					m_text->set_text(replace_keywords(k_text_reachable_1_day, "%origin", origin->get_name(), "%destination",
 					                                  destination->get_name()));
+				}
 				else
+				{
 					m_text->set_text(replace_keywords(k_text_reachable_multiple_days, "%origin", origin->get_name(),
 					                                  "%destination", destination->get_name(), "%days",
 					                                  format_string("%d", days)));
+				}
 				is_reachable = true;
 				break;
 			case k_blocked_by_enemy:
@@ -1199,7 +1203,7 @@ void t_dialog_caravan_creation::update_text_and_creators()
 		result = get_travel_time_from_origin(m_selection[m_location_type], days);
 
 		int                     count = dwelling->get_population();
-		t_creature_type         type = static_cast<t_creature_type>(dwelling->get_major_subtype());
+		t_creature_type         type = dwelling->get_creature_type();
 		t_creature              creature(type, count);
 		t_hero_keyword_replacer replacer;
 		bool                    can_buy;

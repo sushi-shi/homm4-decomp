@@ -1058,7 +1058,7 @@ void t_town_window::close_click(t_button* button)
 	cancel_drag();
 	create_army();
 	m_town->update_state();
-	m_frame->update_materials();
+	m_frame->update_funds();
 	close(true);
 }
 
@@ -1690,7 +1690,7 @@ void t_town_window::hire_hero(t_button* button)
 	if (dialog->run_modal(false) == 0)
 		return;
 
-	t_default_hero hero = dialog->get_hero();
+	t_default_hero hero = dialog->get_data();
 	t_hero*        new_hero = map->create_hero(hero, get_alignment(hero.hero_class));
 
 	player->spend(k_gold, costs[hero.hero_class]);
@@ -2036,9 +2036,7 @@ VA(0x008b7dd0, 0x179)
 void t_town_window::mage_guild(t_button* button)
 {
 	if (m_town->has(k_building_mage_guild_1))
-	{
 		(new t_mage_guild_window(m_town, m_army.get(), this, m_frame))->run_modal(false);
-	}
 	else
 		ok_dialog(k_no_mage_guild, true, "", true);
 }

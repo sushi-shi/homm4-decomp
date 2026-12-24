@@ -89,7 +89,7 @@ t_linkage_data::t_link_alignment t_linkage_data::get_link_alignment(t_adventure_
 		{
 			t_town_type type = town->get_type();
 
-			if (type == -1 || type >= k_town_type_count)
+			if (type == k_town_none || type >= k_town_type_count)
 				return k_link_random;
 			return town_type_to_link_alignment(type);
 		}

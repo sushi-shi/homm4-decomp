@@ -93,6 +93,7 @@ void t_treasure_chest_window::create_buttons(t_screen_point origin)
 	set_help(m_experience_button, shared_help, "experience");
 	m_buttons.add(m_experience_button);
 
+	// Retail bug: the gold is pressed, but the result is that of the experience until the player clicks.
 	m_buttons.select(0);
 	m_modal_result = 1;
 }

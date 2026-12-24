@@ -16,9 +16,8 @@ namespace
 	public:
 		t_combat_object_model_cache_data(std::string const& name, double scale);
 
-		virtual char const* get_prefix() const;
-
-	protected:
+	private:
+		virtual char const*              get_prefix() const;
 		virtual t_compound_object_model* do_read(std::streambuf& stream, t_progress_handler* handler);
 
 		double m_scale;

@@ -54,10 +54,6 @@ public:
 	// The path is empty if there is none.
 	bool                         get_path(t_adv_map_point point, t_adventure_path& path,
 	                                      unsigned int limit = std::numeric_limits<unsigned int>::max());
-	t_path_search_type           get_search_type() const
-	{
-		return m_path_type;
-	}
 	// Calls the handler for each cell, the nearest first, until it says that this is enough.
 	void handler_based_search(t_handler_2<t_adventure_path_point const&, bool&> handler);
 	void initialize();

@@ -16,7 +16,7 @@ char const t_resource_traits<t_campaign_file>::extension[] = "h4c";
 
 namespace
 {
-	int const k_current_version = 1;
+	unsigned short const k_campaign_file_version = 1;
 }
 
 VA(0x005a84f0, 0x6d)
@@ -42,7 +42,7 @@ bool t_campaign_file::read(std::streambuf& stream)
 // Dead in retail (never called):
 bool t_campaign_file::write(std::streambuf& stream) const
 {
-	int version = k_current_version;
+	int version = k_campaign_file_version;
 
 	put<int>(stream, version);
 	m_data_buffer->write(stream);
@@ -56,15 +56,9 @@ t_counted_ptr<t_memory_buffer_counted> t_campaign_file::get_data_buffer()
 }
 
 // Dead in retail (never called):
-void t_campaign_file::save_campaign_file(std::streambuf& stream) const
-{
-	m_data_buffer->dump_memory(stream);
-}
-
-// Dead in retail (never called):
 void t_campaign_file::load_campaign_file(std::string& name)
 {
-	if (name.empty() == true)
+	if (name.empty())
 		return;
 
 	std::filebuf file;
@@ -94,4 +88,10 @@ void t_campaign_file::load_campaign_file(std::streambuf& stream)
 	}
 	m_data_buffer->pubsync();
 	m_data_buffer->reset_for_read();
+}
+
+// Dead in retail (never called):
+void t_campaign_file::save_campaign_file(std::streambuf& stream) const
+{
+	m_data_buffer->dump_memory(stream);
 }

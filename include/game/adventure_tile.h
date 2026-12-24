@@ -136,7 +136,9 @@ public:
 	}
 	void remove_trigger(int object_id, bool on_bridge)
 	{
-		m_triggers[on_bridge].erase(std::find(m_triggers[on_bridge].begin(), m_triggers[on_bridge].end(), object_id));
+		std::vector<int>::iterator i = std::find(m_triggers[on_bridge].begin(), m_triggers[on_bridge].end(), object_id);
+
+		m_triggers[on_bridge].erase(i);
 	}
 	void set_dangerous(bool on_bridge, bool is_dangerous)
 	{

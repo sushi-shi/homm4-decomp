@@ -25,6 +25,8 @@
 
 #include "va.h"
 
+#include <assert.h>
+
 namespace
 {
 	int const k_price = 2000;
@@ -134,6 +136,9 @@ VA(0x00766830, 0x244)
 void t_magic_university::set_available_skills()
 {
 	t_adventure_map* map = get_map();
+
+	assert(map != 0);
+
 	t_skill_set      used_skills;
 	t_skill_set      skills = m_allowed_skills & map->get_allowed_skills();
 	t_skill_set      preferred_skills = m_preferred_skills;

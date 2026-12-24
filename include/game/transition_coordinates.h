@@ -7,6 +7,9 @@
 
 int const k_transition_code_count = 260;
 
+// The masks in the pictures of a set: the column and the row of the upper left corner, and the code. The last one has -1.
+extern int const k_transition_coordinates[][3];
+
 int  translate_transition_code(int code);
 bool is_land_transition_code(int code);
 bool is_ocean_transition_code(int code);

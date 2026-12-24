@@ -11,6 +11,8 @@ Facts, each stored once. `build/` is made from them and from the source.
 | `symbols/data.tsv` | vftables, RTTI records and other data from the debug map | `homm4 import-symbols` |
 | `symbols/units.tsv` | the debug map's objects in link order | `homm4 import-symbols` |
 | `symbols/shapes.tsv` | sizes of the debug build's functions and the offsets of their calls: `unit kind size name calls` | `homm4 import-symbols` |
+| `symbols/variables.tsv` | the debug build's variables, and the conditions of the asserts in its headers: `unit kind size name` | `homm4 import-symbols` |
+| `reviews/debt.tsv` | places that `homm4 debt` finds and that stay, with the reason: `kind file text reason` | hand |
 | `retail/post-link-edits.tsv` | bytes that changed after linking: GOG's patches, SafeDisc's decoys | hand |
 | `retail/functions.tsv` | start and size of every function | `homm4 census --write` |
 | `retail/relocs.tsv` | every absolute address in `.text` | `homm4 census --write` |

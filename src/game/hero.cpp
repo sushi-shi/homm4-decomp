@@ -339,8 +339,6 @@ t_hero::t_hero(t_default_hero const& hero, t_town_type alignment)
 	m_ai_spell_offense = 0;
 }
 
-static int get_level_of_experience(int experience);
-
 VA(0x00728db0, 0x6c8)
 t_hero::t_hero(t_hero_carryover_data const& data)
 {
@@ -354,7 +352,7 @@ t_hero::t_hero(t_hero_carryover_data const& data)
 	m_portrait_id = data.get_portrait_id();
 	m_gender = data.is_male() ? k_gender_male : k_gender_female;
 	m_experience = data.get_experience();
-	m_level = get_level_of_experience(m_experience);
+	m_level = get_level(m_experience);
 	m_known_spells = data.get_spellbook();
 	m_uses_spellcaster_model = data.use_spellcaster_model();
 	if (m_biography_id >= 0)
@@ -475,6 +473,16 @@ int t_hero::get_spell_points() const
 	return m_spell_points;
 }
 
+bool t_hero::can_add(t_creature_type type) const
+{
+	return false;
+}
+
+bool t_hero::can_add(t_creature_stack const& stack) const
+{
+	return false;
+}
+
 VA(0x00729fa0, 0x33)
 bool t_hero::can_cast(t_spell spell) const
 {
@@ -485,6 +493,11 @@ VA(0x00729fe0, 0x4)
 t_hero const* t_hero::get_const_hero() const
 {
 	return this;
+}
+
+int t_hero::get_number() const
+{
+	return 1;
 }
 
 VA(0x00729ff0, 0x4d)
@@ -697,7 +710,7 @@ int t_hero::get_primary_skill_count() const
 {
 	int result = 0;
 
-	for (int i = 0; i < k_primary_skill_count; i++)
+	for (t_skill_type i = t_skill_type(0); i < k_primary_skill_count; enum_incr(i))
 	{
 		if (m_skills[i] >= k_mastery_basic)
 			result++;
@@ -950,13 +963,13 @@ int t_hero::get_experience(int level)
 }
 
 // The level that belongs to this experience.
-static int get_level_of_experience(int experience)
+int t_hero::get_level(int experience)
 {
 	int level = k_experience_table.size();
 
 	if (level == 0)
 		level = 10;
-	while (t_hero::get_experience(level) < experience && k_experience_table.size() < k_max_level - 1)
+	while (get_experience(level) < experience && k_experience_table.size() < k_max_level - 1)
 		level *= 2;
 
 	std::vector<int>::iterator next = std::lower_bound(k_experience_table.begin(), k_experience_table.end(), experience);
@@ -1073,7 +1086,7 @@ static inline t_skill ai_choose_skill(t_hero const& hero, std::vector<t_skill> c
 VA(0x0072bca0, 0x700)
 void t_hero::check_level(t_adventure_map const& map, t_window* window, t_adventure_frame* frame, t_player* player)
 {
-	int level = get_level_of_experience(m_experience);
+	int level = get_level(m_experience);
 
 	if (player != 0 && player->has_max_level() && level > player->get_max_level())
 		level = player->get_max_level();
@@ -1109,8 +1122,10 @@ void t_hero::check_level(t_adventure_map const& map, t_window* window, t_adventu
 						choose = true;
 					else
 					{
-						if (listener.get_dialog()->is_open())
-							listener.get_dialog()->run_modal(false);
+						t_basic_dialog* dialog = listener.get_dialog();
+
+						if (dialog->is_open())
+							dialog->run_modal(false);
 						if (listener.has_failed())
 							choose = true;
 						else
@@ -1297,7 +1312,7 @@ void t_hero::get_income(int days, t_material_array& result) const
 
 	if (mining <= k_mastery_none)
 		return;
-	for (int i = 1; i < k_material_count; i++)
+	for (t_material i = k_wood; i < k_material_count; enum_incr(i))
 	{
 		int amount = k_mining_income[i][mining + 1] * (m_level + 9);
 
@@ -1471,9 +1486,9 @@ bool t_hero::learn_spell(t_spell spell)
 VA(0x0072ddd0, 0x53)
 void t_hero::learn_all_spells_cheat()
 {
-	for (int i = 0; i < k_spell_count; i++)
+	for (t_spell i = t_spell(0); i < k_spell_count; enum_incr(i))
 	{
-		if (spell_is(t_spell(i), 0x10000000, false))
+		if (spell_is(i, 0x10000000, false))
 			m_known_spells.set(i);
 	}
 }
@@ -2359,64 +2374,43 @@ t_skill_mastery t_hero::get_skill(t_skill_type skill) const
 	return m_skills[skill];
 }
 
-VA(0x00731930, 0x3e)
-int t_hero::get_tactics_defense_bonus(bool at_sea) const
+// At sea a hero can lead with the knowledge of ships instead.
+static t_skill_mastery get_tactics_skill(t_hero const& hero, t_skill_type skill, bool at_sea)
 {
-	int mastery = get_skill(k_skill_defense);
+	t_skill_mastery result = hero.get_skill(skill);
 
 	if (at_sea)
 	{
-		int seamanship = get_skill(k_skill_seamanship);
+		t_skill_mastery seamanship = hero.get_skill(k_skill_seamanship);
 
-		if (mastery < seamanship)
-			mastery = seamanship;
+		if (result < seamanship)
+			result = seamanship;
 	}
-	return k_tactics_defense_bonus[mastery + 1];
+	return result;
+}
+
+VA(0x00731930, 0x3e)
+int t_hero::get_tactics_defense_bonus(bool at_sea) const
+{
+	return k_tactics_defense_bonus[get_tactics_skill(*this, k_skill_defense, at_sea) + 1];
 }
 
 VA(0x00731970, 0x3e)
 int t_hero::get_tactics_offense_bonus(bool at_sea) const
 {
-	int mastery = get_skill(k_skill_offense);
-
-	if (at_sea)
-	{
-		int seamanship = get_skill(k_skill_seamanship);
-
-		if (mastery < seamanship)
-			mastery = seamanship;
-	}
-	return k_tactics_offense_bonus[mastery + 1];
+	return k_tactics_offense_bonus[get_tactics_skill(*this, k_skill_offense, at_sea) + 1];
 }
 
 VA(0x007319b0, 0x3e)
 int t_hero::get_tactics_speed_bonus(bool at_sea) const
 {
-	int mastery = get_skill(k_skill_tactics);
-
-	if (at_sea)
-	{
-		int seamanship = get_skill(k_skill_seamanship);
-
-		if (mastery < seamanship)
-			mastery = seamanship;
-	}
-	return k_tactics_speed_bonus[mastery + 1];
+	return k_tactics_speed_bonus[get_tactics_skill(*this, k_skill_tactics, at_sea) + 1];
 }
 
 VA(0x007319f0, 0x3e)
 int t_hero::get_tactics_move_bonus(bool at_sea) const
 {
-	int mastery = get_skill(k_skill_tactics);
-
-	if (at_sea)
-	{
-		int seamanship = get_skill(k_skill_seamanship);
-
-		if (mastery < seamanship)
-			mastery = seamanship;
-	}
-	return k_tactics_move_bonus[mastery + 1];
+	return k_tactics_move_bonus[get_tactics_skill(*this, k_skill_tactics, at_sea) + 1];
 }
 
 VA(0x00731a30, 0x13)
@@ -2539,6 +2533,11 @@ bool t_hero::accept(t_artifact_effect_visitor& visitor) const
 			return true;
 	}
 	return m_class_ability.accept(visitor);
+}
+
+float t_hero::get_defense_basic(bool ranged) const
+{
+	return 1.0f;
 }
 
 VA(0x00731ff0, 0x6c)
@@ -2837,11 +2836,7 @@ void t_hero::visit_town(t_abstract_town* town, t_creature_array const& army)
 		}
 	}
 	set_nobility_town(town);
-	if (m_nobility_town != 0)
-	{
-		m_nobility_priority = 0;
-		m_nobility_priority = m_nobility_town->get_lowest_nobility_priority() - 1;
-	}
+	lower_nobility_priority();
 }
 
 VA(0x00732ee0, 0x59)
@@ -2859,10 +2854,22 @@ void t_hero::set_nobility_town(t_abstract_town* town)
 VA(0x00732f40, 0x25)
 void t_hero::raise_nobility_priority()
 {
-	if (m_nobility_town == 0)
-		return;
-	m_nobility_priority = 0;
-	m_nobility_priority = m_nobility_town->get_highest_nobility_priority() + 1;
+	assert(m_nobility_town.get() != 0);
+	if (m_nobility_town.get() != 0)
+	{
+		m_nobility_priority = 0;
+		m_nobility_priority = m_nobility_town->get_highest_nobility_priority() + 1;
+	}
+}
+
+void t_hero::lower_nobility_priority()
+{
+	assert(m_nobility_town.get() != 0);
+	if (m_nobility_town.get() != 0)
+	{
+		m_nobility_priority = 0;
+		m_nobility_priority = m_nobility_town->get_lowest_nobility_priority() - 1;
+	}
 }
 
 VA(0x00732f70, 0xd)

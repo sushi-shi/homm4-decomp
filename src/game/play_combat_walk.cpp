@@ -9,10 +9,12 @@
 #include "options.h"
 #include "va.h"
 
+#include <assert.h>
+
 VA(0x007de960, 0x1f4)
 t_play_combat_walk::t_play_combat_walk(t_combat_creature& creature, t_combat_path const& path,
                                        t_handler_1<t_combat_creature&> handler)
-	: t_counted_idle_processor(0, 20), t_counted_animation(creature.get_battlefield()), m_creature(creature), m_path(path)
+	: t_counted_idle_processor(20), t_counted_animation(creature.get_battlefield()), m_creature(creature), m_path(path)
 {
 	m_handler = handler;
 	m_path_index = m_path.size() - 1;
@@ -97,6 +99,10 @@ void t_play_combat_walk::calculate_threshold(t_combat_actor_action_id action)
 		case k_combat_actor_action_postwalk:
 			m_step = m_creature.get_postwalk_distance() * m_path_distance;
 			m_threshold = m_animation_distance * (frame_count + 1);
+			break;
+
+		default:
+			assert(false);
 			break;
 	}
 	if (m_threshold == 0)

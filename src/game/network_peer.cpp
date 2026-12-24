@@ -131,7 +131,7 @@ bool t_network_peer::send(unsigned long player_id, t_counted_ptr<t_network_messa
 
 	if (in_one_piece)
 	{
-		*data = false;
+		*reinterpret_cast<bool*>(data) = false;
 		data++;
 		*reinterpret_cast<int*>(data) = size;
 		data += sizeof(int);

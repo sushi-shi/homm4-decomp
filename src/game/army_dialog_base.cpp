@@ -650,8 +650,8 @@ VA(0x005319f0, 0x2128)
 void t_army_dialog_base::create_text_boxes()
 {
 	t_screen_rect rect;
-	t_pixel_24    color(200, 200, 200);
-	t_pixel_24    shadow_color(0, 0, 0);
+	t_pixel_24    color(0, 0, 0);
+	t_pixel_24    shadow_color(200, 200, 200);
 
 	rect = m_bitmaps->find("name_text")->get_rect();
 	m_name_text = new t_text_window(get_font(16), rect, this, "", color, false, false);
@@ -905,8 +905,10 @@ void t_army_dialog_base::select(t_creature_array_window* window, int slot)
 		int needed_experience = hero->get_experience_needed_for_next_level();
 
 		if (needed_experience != 0)
+		{
 			help_text = replace_keywords(get_element_help("shared", "show_experience"), "%amount",
 			                             format_string("%d", hero->get_experience_needed_for_next_level()));
+		}
 		else
 			help_text = get_element_help("shared", "show_experience_full");
 		m_experience_icon->set_right_click_text(help_text);

@@ -28,24 +28,26 @@ namespace
 				valid = false;
 				return;
 			}
-			if (creature->get_source_window() != data.window)
+			if (creature->get_source_window() == data.window)
 			{
-				if (creature->get_data()->get_const_hero() != 0)
-				{
-					valid = false;
-					return;
-				}
-
-				t_creature_stack& stack = (*data.window->get_army())[data.slot];
-
-				if (stack.get_number() > 0 && creature->get_data()->get_creature_type() != stack.get_creature_type())
-				{
-					valid = false;
-					return;
-				}
 				valid = true;
 				return;
 			}
+			if (creature->get_data()->get_hero() != 0)
+			{
+				valid = false;
+				return;
+			}
+
+			t_creature_stack& stack = (*data.window->get_army())[data.slot];
+
+			if (stack.get_number() > 0 && stack.get_creature_type() != creature->get_data()->get_creature_type())
+			{
+				valid = false;
+				return;
+			}
+			valid = true;
+			return;
 		}
 		valid = true;
 	}

@@ -19,6 +19,7 @@
 
 namespace
 {
+	DATA(0x00aa5b20)
 	t_object_registration<t_campfire> k_registration(k_adv_object_campfire);
 }
 
@@ -54,7 +55,7 @@ void t_campfire::activate_trigger(t_army* army, t_adv_map_point const& point, t_
 		dialog->set_text(text, k_justify_center);
 		dialog->add_materials(materials, true);
 		dialog->add_ok_button();
-		frame->update_materials();
+		frame->update_funds();
 		dialog->set_title(get_name());
 		dialog->open(get_dialog_bottom(point), true, k_align_bottom, false);
 

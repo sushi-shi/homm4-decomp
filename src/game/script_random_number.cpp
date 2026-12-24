@@ -14,13 +14,13 @@ bool t_script_random_number::read_values(std::streambuf& stream)
 	return m_max_value >= m_min_value;
 }
 
-bool t_script_random_number::read(std::streambuf& stream, int version)
+VA(0x00832780, 0x8d)
+bool t_script_random_number::read_from_map(std::streambuf& stream, int version)
 {
 	return read_values(stream);
 }
 
-VA(0x00832780, 0x8d)
-bool t_script_random_number::read_from_map(std::streambuf& stream, int version)
+bool t_script_random_number::read(std::streambuf& stream, int version)
 {
 	return read_values(stream);
 }

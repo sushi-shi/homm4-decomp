@@ -12,6 +12,8 @@
 #include "streambuf_operators.h"
 #include "va.h"
 
+#include <assert.h>
+
 namespace
 {
 	int const k_combat_actor_version = 0;
@@ -29,6 +31,7 @@ t_combat_actor::t_combat_actor(t_battlefield* battlefield, t_cached_ptr<t_combat
                                t_combat_actor_action_id action, t_direction direction)
 	: t_abstract_combat_object(battlefield), m_model(model)
 {
+	assert(m_model.get() != 0);
 	m_current_action = action;
 	m_current_direction = direction;
 	initialize();

@@ -83,7 +83,7 @@ bool t_adv_border_gate::is_triggered_by(t_creature_array const& army) const
 
 bool t_adv_border_gate::write(std::streambuf& stream) const
 {
-	put<int>(stream, 0); // not used
+	put<int>(stream, 0); // nothing reads it back
 	return true;
 }
 

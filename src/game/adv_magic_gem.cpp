@@ -67,8 +67,8 @@ void t_adv_magic_gem::activate_trigger(t_army* army, t_adv_map_point const& poin
 	bool                 is_human = !player->is_computer();
 	t_hero*              best_hero = 0;
 	std::vector<t_hero*> heroes;
-	float                best_value = 0.0f;
 	bool                 has_heroes = false;
+	float                best_value = 0.0f;
 	int                  i;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
@@ -94,11 +94,10 @@ void t_adv_magic_gem::activate_trigger(t_army* army, t_adv_map_point const& poin
 	}
 	if (!is_human)
 	{
-		if (best_hero != 0)
-		{
-			give_hero_gem_bonus(best_hero, m_type, 0);
-			destroy();
-		}
+		if (best_hero == 0)
+			return;
+		give_hero_gem_bonus(best_hero, m_type, 0);
+		destroy();
 		return;
 	}
 	if (!has_heroes)

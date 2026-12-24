@@ -120,66 +120,66 @@ namespace
 	int const k_charm_surrender_percentages[k_skill_mastery_count + 1] = { 100, 90, 80, 75, 70, 65 };
 	DATA(0x009946d8)
 	int const k_diplomacy_surrender_percentages[k_skill_mastery_count + 1] = { 100, 80, 70, 60, 55, 50 };
+
+	DATA(0x00ac6fb0)
+	t_enum_map<t_skill_type> k_skill_type_keywords(k_skill_keywords, k_skill_keywords + k_skill_keyword_count,
+	                                                  k_skill_type_count, k_skill_none);
+	DATA(0x00ac6f88)
+	t_enum_map<t_skill_mastery> k_skill_mastery_keywords(k_mastery_keywords, k_mastery_keywords + k_mastery_keyword_count,
+	                                                       k_skill_mastery_count, k_mastery_none);
+	DATA(0x00ac4288)
+	t_skill_properties k_skill_properties[k_skill_type_count][k_skill_mastery_count];
+
+	DATA(0x00ac4280)
+	t_pointer_cache<t_table> g_skill_table("skills");
+
+	DATA(0x00ac4238)
+	t_bitmap_group_cache g_skill_82_image_caches[k_primary_skill_count] =
+	{
+		t_bitmap_group_cache("icons.skills.tactics.82"),
+		t_bitmap_group_cache("icons.skills.combat.82"),
+		t_bitmap_group_cache("icons.skills.scouting.82"),
+		t_bitmap_group_cache("icons.skills.nobility.82"),
+		t_bitmap_group_cache("icons.skills.life.82"),
+		t_bitmap_group_cache("icons.skills.order.82"),
+		t_bitmap_group_cache("icons.skills.death.82"),
+		t_bitmap_group_cache("icons.skills.chaos.82"),
+		t_bitmap_group_cache("icons.skills.nature.82"),
+	};
+	DATA(0x00ac41f0)
+	t_bitmap_group_cache g_skill_52_image_caches[k_primary_skill_count] =
+	{
+		t_bitmap_group_cache("icons.skills.tactics.52"),
+		t_bitmap_group_cache("icons.skills.combat.52"),
+		t_bitmap_group_cache("icons.skills.scouting.52"),
+		t_bitmap_group_cache("icons.skills.nobility.52"),
+		t_bitmap_group_cache("icons.skills.life.52"),
+		t_bitmap_group_cache("icons.skills.order.52"),
+		t_bitmap_group_cache("icons.skills.death.52"),
+		t_bitmap_group_cache("icons.skills.chaos.52"),
+		t_bitmap_group_cache("icons.skills.nature.52"),
+	};
+	DATA(0x00ac41a8)
+	t_bitmap_group_cache g_skill_27_image_caches[k_primary_skill_count] =
+	{
+		t_bitmap_group_cache("icons.skills.tactics.27"),
+		t_bitmap_group_cache("icons.skills.combat.27"),
+		t_bitmap_group_cache("icons.skills.scouting.27"),
+		t_bitmap_group_cache("icons.skills.nobility.27"),
+		t_bitmap_group_cache("icons.skills.life.27"),
+		t_bitmap_group_cache("icons.skills.order.27"),
+		t_bitmap_group_cache("icons.skills.death.27"),
+		t_bitmap_group_cache("icons.skills.chaos.27"),
+		t_bitmap_group_cache("icons.skills.nature.27"),
+	};
+
+	DATA(0x00ac4118)
+	t_skill_type k_primary_skill[k_skill_type_count];
+	DATA(0x00ac40f4)
+	bool         k_is_magic_skill[k_skill_type_count];
+	DATA(0x00ac4064)
+	t_town_type  k_skill_alignments[k_skill_type_count];
 }
-
-DATA(0x00ac6fb0)
-static t_enum_map<t_skill_type> const g_skill_map(k_skill_keywords, k_skill_keywords + k_skill_keyword_count,
-                                                  k_skill_type_count, k_skill_none);
-DATA(0x00ac6f88)
-static t_enum_map<t_skill_mastery> const g_mastery_map(k_mastery_keywords, k_mastery_keywords + k_mastery_keyword_count,
-                                                       k_skill_mastery_count, k_mastery_none);
-DATA(0x00ac4288)
-static t_skill_properties g_skill_properties[k_skill_type_count][k_skill_mastery_count];
-
-DATA(0x00ac4280)
-static t_pointer_cache<t_table> g_skill_table("skills");
-
-DATA(0x00ac4238)
-static t_bitmap_group_cache const g_icons_82[k_primary_skill_count] =
-{
-	t_bitmap_group_cache("icons.skills.tactics.82"),
-	t_bitmap_group_cache("icons.skills.combat.82"),
-	t_bitmap_group_cache("icons.skills.scouting.82"),
-	t_bitmap_group_cache("icons.skills.nobility.82"),
-	t_bitmap_group_cache("icons.skills.life.82"),
-	t_bitmap_group_cache("icons.skills.order.82"),
-	t_bitmap_group_cache("icons.skills.death.82"),
-	t_bitmap_group_cache("icons.skills.chaos.82"),
-	t_bitmap_group_cache("icons.skills.nature.82"),
-};
-DATA(0x00ac41f0)
-static t_bitmap_group_cache const g_icons_52[k_primary_skill_count] =
-{
-	t_bitmap_group_cache("icons.skills.tactics.52"),
-	t_bitmap_group_cache("icons.skills.combat.52"),
-	t_bitmap_group_cache("icons.skills.scouting.52"),
-	t_bitmap_group_cache("icons.skills.nobility.52"),
-	t_bitmap_group_cache("icons.skills.life.52"),
-	t_bitmap_group_cache("icons.skills.order.52"),
-	t_bitmap_group_cache("icons.skills.death.52"),
-	t_bitmap_group_cache("icons.skills.chaos.52"),
-	t_bitmap_group_cache("icons.skills.nature.52"),
-};
-DATA(0x00ac41a8)
-static t_bitmap_group_cache const g_icons_27[k_primary_skill_count] =
-{
-	t_bitmap_group_cache("icons.skills.tactics.27"),
-	t_bitmap_group_cache("icons.skills.combat.27"),
-	t_bitmap_group_cache("icons.skills.scouting.27"),
-	t_bitmap_group_cache("icons.skills.nobility.27"),
-	t_bitmap_group_cache("icons.skills.life.27"),
-	t_bitmap_group_cache("icons.skills.order.27"),
-	t_bitmap_group_cache("icons.skills.death.27"),
-	t_bitmap_group_cache("icons.skills.chaos.27"),
-	t_bitmap_group_cache("icons.skills.nature.27"),
-};
-
-DATA(0x00ac4118)
-static t_skill_type g_primary_skills[k_skill_type_count];
-DATA(0x00ac40f4)
-static bool         g_is_magic[k_skill_type_count];
-DATA(0x00ac4064)
-static t_town_type  g_alignments[k_skill_type_count];
 
 static void read_data();
 static void set_requirements();
@@ -193,7 +193,7 @@ static void set_properties(std::vector<t_skill_properties>& properties);
 t_town_type get_skill_alignment(t_skill_type skill)
 {
 	read_data();
-	return g_alignments[skill];
+	return k_skill_alignments[skill];
 }
 
 static void read_data()
@@ -205,11 +205,11 @@ static void read_data()
 		return;
 	s_data_read = true;
 	read_table();
-	g_alignments[k_skill_life] = k_town_life;
-	g_alignments[k_skill_order] = k_town_order;
-	g_alignments[k_skill_death] = k_town_death;
-	g_alignments[k_skill_chaos] = k_town_chaos;
-	g_alignments[k_skill_nature] = k_town_nature;
+	k_skill_alignments[k_skill_life] = k_town_life;
+	k_skill_alignments[k_skill_order] = k_town_order;
+	k_skill_alignments[k_skill_death] = k_town_death;
+	k_skill_alignments[k_skill_chaos] = k_town_chaos;
+	k_skill_alignments[k_skill_nature] = k_town_nature;
 	set_requirements();
 }
 
@@ -238,8 +238,8 @@ static void set_requirements()
 		set_magic_requirements(magic_skills[i][0], magic_skills[i] + 1);
 
 	// Stealth alone needs the same mastery of its primary skill.
-	for (i = k_mastery_basic; i <= k_mastery_grandmaster; i++)
-		g_skill_properties[k_skill_stealth][i].requirements.clear();
+	for (t_skill_mastery mastery = k_mastery_basic; mastery <= k_mastery_grandmaster; enum_incr(mastery))
+		k_skill_properties[k_skill_stealth][mastery].requirements.clear();
 	set_requirements(k_skill_stealth, k_skill_scouting, k_stealth_masteries);
 
 	t_skill_mastery const masteries[] =
@@ -266,20 +266,20 @@ static void set_requirements(t_skill_type skill, t_skill_type required, t_skill_
 		if (masteries[i] == k_mastery_none)
 			continue;
 		requirement.mastery = masteries[i];
-		g_skill_properties[skill][i].requirements.push_back(requirement);
+		k_skill_properties[skill][i].requirements.push_back(requirement);
 	}
 }
 
 static void set_secular_requirements(t_skill_type primary, t_skill_type const* secondary)
 {
-	g_primary_skills[primary] = primary;
-	g_is_magic[primary] = false;
-	g_alignments[primary] = k_town_might;
+	k_primary_skill[primary] = primary;
+	k_is_magic_skill[primary] = false;
+	k_skill_alignments[primary] = k_town_might;
 	for (int i = 0; i < k_secondary_skill_count; i++)
 	{
-		g_primary_skills[secondary[i]] = primary;
-		g_is_magic[secondary[i]] = false;
-		g_alignments[secondary[i]] = k_town_might;
+		k_primary_skill[secondary[i]] = primary;
+		k_is_magic_skill[secondary[i]] = false;
+		k_skill_alignments[secondary[i]] = k_town_might;
 		set_requirements(secondary[i], primary, k_secondary_masteries);
 	}
 }
@@ -288,13 +288,13 @@ static void set_magic_requirements(t_skill_type primary, t_skill_type const* sec
 {
 	int i;
 
-	g_primary_skills[primary] = primary;
-	g_is_magic[primary] = true;
+	k_primary_skill[primary] = primary;
+	k_is_magic_skill[primary] = true;
 	for (i = 0; i < k_secondary_skill_count; i++)
 	{
-		g_primary_skills[secondary[i]] = primary;
-		g_is_magic[secondary[i]] = true;
-		g_alignments[secondary[i]] = g_alignments[primary];
+		k_primary_skill[secondary[i]] = primary;
+		k_is_magic_skill[secondary[i]] = true;
+		k_skill_alignments[secondary[i]] = k_skill_alignments[primary];
 	}
 	for (i = 0; i < k_required_magic_count; i++)
 	{
@@ -342,11 +342,11 @@ static void set_properties(std::vector<t_skill_properties>& properties)
 		mastery_keywords[k_mastery_keywords[i].value] = k_mastery_keywords[i].name;
 	for (t_skill_type type = t_skill_type(0); type < k_skill_type_count; enum_incr(type))
 	{
-		skill_keyword = g_skill_map[type];
+		skill_keyword = k_skill_type_keywords[type];
 		for (i = 0; i < k_skill_mastery_count; i++)
 		{
 			keyword = skill_keyword + "_" + mastery_keywords[i];
-			g_skill_properties[type][i].keyword = keyword;
+			k_skill_properties[type][i].keyword = keyword;
 
 			std::vector<t_skill_properties>::iterator place =
 				std::lower_bound(properties.begin(), properties.end(), keyword, t_find_properties());
@@ -355,7 +355,7 @@ static void set_properties(std::vector<t_skill_properties>& properties)
 				continue;
 			if (string_insensitive_compare(keyword, place->keyword) != 0)
 				continue;
-			g_skill_properties[type][i] = *place;
+			k_skill_properties[type][i] = *place;
 		}
 	}
 }
@@ -364,39 +364,39 @@ VA(0x00853b60, 0x39d)
 t_skill_type get_primary_skill(t_skill_type skill)
 {
 	read_data();
-	return g_primary_skills[skill];
+	return k_primary_skill[skill];
 }
 
 // Dead in retail (never called):
 std::string get_keyword(t_skill const& skill)
 {
 	read_data();
-	return g_skill_properties[skill.type][skill.mastery].keyword;
+	return k_skill_properties[skill.type][skill.mastery].keyword;
 }
 
 VA(0x00854320, 0x13a)
 t_skill_type get_skill_type(std::string const& keyword)
 {
-	return g_skill_map[keyword];
+	return k_skill_type_keywords[keyword];
 }
 
 VA(0x00854460, 0x23)
 std::string get_keyword(t_skill_type skill)
 {
-	return g_skill_map[skill];
+	return k_skill_type_keywords[skill];
 }
 
 VA(0x00854490, 0x23)
 std::string get_mastery_keyword(t_skill_mastery mastery)
 {
-	return g_mastery_map[mastery];
+	return k_skill_mastery_keywords[mastery];
 }
 
 VA(0x008544c0, 0x2fd)
 std::string get_name(t_skill const& skill)
 {
 	read_data();
-	return g_skill_properties[skill.type][skill.mastery].name;
+	return k_skill_properties[skill.type][skill.mastery].name;
 }
 
 VA(0x008547c0, 0xe17)
@@ -452,7 +452,7 @@ VA(0x00855600, 0x2fd)
 std::string get_help_text(t_skill const& skill)
 {
 	read_data();
-	return g_skill_properties[skill.type][skill.mastery].help_text;
+	return k_skill_properties[skill.type][skill.mastery].help_text;
 }
 
 VA(0x00855900, 0xeb)
@@ -461,24 +461,24 @@ t_cached_ptr<t_bitmap_group> get_skill_icons(t_skill_type skill, int size)
 	read_data();
 	skill = get_primary_skill(skill);
 	if (size < 52)
-		return g_icons_27[skill].get();
+		return g_skill_27_image_caches[skill].get();
 	if (size < 82)
-		return g_icons_52[skill].get();
-	return g_icons_82[skill].get();
+		return g_skill_52_image_caches[skill].get();
+	return g_skill_82_image_caches[skill].get();
 }
 
 VA(0x008559f0, 0x393)
 std::vector<t_skill> const& get_requirements(t_skill const& skill)
 {
 	read_data();
-	return g_skill_properties[skill.type][skill.mastery].requirements;
+	return k_skill_properties[skill.type][skill.mastery].requirements;
 }
 
 VA(0x00855d90, 0x39b)
 bool is_magic_skill(t_skill_type skill)
 {
 	read_data();
-	return g_is_magic[skill];
+	return k_is_magic_skill[skill];
 }
 
 VA(0x00856130, 0x38f)

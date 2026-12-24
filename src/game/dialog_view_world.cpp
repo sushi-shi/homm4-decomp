@@ -75,8 +75,10 @@ namespace
 	};
 
 	VA(0x006fd070, 0xa24)
-	t_abstract_cache<t_bitmap_layer>& get_cache(t_icon_layer_id id)
+	t_abstract_cache<t_bitmap_layer>& get_cache(t_icon_layer_id layer_id)
 	{
+		assert(layer_id >= 0 && layer_id < k_icon_layer_count);
+
 		DATA(0x00aba390)
 		static t_bitmap_group_cache group("icons.view_world");
 		DATA(0x00aba290)
@@ -104,17 +106,21 @@ namespace
 			t_bitmap_layer_cache(group, "wood"),
 		};
 
-		return caches[id];
+		return caches[layer_id];
 	}
 
 	class t_simple_icon_window : public t_bitmap_layer_cache_window
 	{
 	public:
-		t_simple_icon_window(t_screen_point const& point, t_window* parent, t_icon_layer_id layer_id, t_player_color color)
-			: t_bitmap_layer_cache_window(get_cache(layer_id).get(), point, parent, true)
-		{
-		}
+		t_simple_icon_window(t_screen_point const& point, t_window* parent, t_icon_layer_id layer_id, t_player_color color);
 	};
+
+	// Evidence: an ordinary function in the debug build. It is expanded everywhere.
+	t_simple_icon_window::t_simple_icon_window(t_screen_point const& point, t_window* parent, t_icon_layer_id layer_id,
+	                                           t_player_color color)
+		: t_bitmap_layer_cache_window(get_cache(layer_id).get(), point, parent, true)
+	{
+	}
 
 	// An icon before a flag in the color of the player who owns the object.
 	class t_flagged_icon_window : public t_window
@@ -123,16 +129,7 @@ namespace
 		t_flagged_icon_window(t_screen_point const& point, t_window* parent, t_icon_layer_id layer_id, t_player_color color);
 
 	private:
-		static t_icon_layer_id get_flag_layer_id(t_player_color color)
-		{
-			DATA(0x00987af0)
-			static t_icon_layer_id const flag_layer_ids[k_player_color_count + 1] = {
-				k_icon_layer_red,    k_icon_layer_blue, k_icon_layer_green, k_icon_layer_orange,
-				k_icon_layer_purple, k_icon_layer_teal, k_icon_layer_grey,
-			};
-
-			return flag_layer_ids[color];
-		}
+		static t_icon_layer_id get_flag_layer_id(t_player_color color);
 	};
 
 	VA(0x006fdc30, 0x25a)
@@ -150,6 +147,19 @@ namespace
 		new t_simple_icon_window(t_screen_point(0, 0), this, layer_id, k_player_none);
 	}
 
+	t_icon_layer_id t_flagged_icon_window::get_flag_layer_id(t_player_color color)
+	{
+		assert(color >= 0 && color <= k_player_color_count);
+
+		DATA(0x00987af0)
+		static t_icon_layer_id const flag_layer_ids[k_player_color_count + 1] = {
+			k_icon_layer_red,    k_icon_layer_blue, k_icon_layer_green, k_icon_layer_orange,
+			k_icon_layer_purple, k_icon_layer_teal, k_icon_layer_grey,
+		};
+
+		return flag_layer_ids[color];
+	}
+
 	class t_abstract_icon_window_factory
 	{
 	public:
@@ -165,19 +175,26 @@ namespace
 	class t_icon_window_factory : public t_abstract_icon_window_factory
 	{
 	public:
-		t_icon_window_factory(t_icon_layer_id layer_id)
-			: m_layer_id(layer_id)
-		{
-		}
+		t_icon_window_factory(t_icon_layer_id layer_id);
 
-		virtual t_counted_ptr<t_window> create(t_screen_point const& point, t_window* parent, t_player_color color) const
-		{
-			return new t_icon_window(point, parent, m_layer_id, color);
-		}
+		virtual t_counted_ptr<t_window> create(t_screen_point const& point, t_window* parent, t_player_color color) const;
 
 	private:
 		t_icon_layer_id m_layer_id;
 	};
+
+	template <class t_icon_window>
+	t_icon_window_factory<t_icon_window>::t_icon_window_factory(t_icon_layer_id layer_id)
+		: m_layer_id(layer_id)
+	{
+	}
+
+	template <class t_icon_window>
+	t_counted_ptr<t_window> t_icon_window_factory<t_icon_window>::create(t_screen_point const& point, t_window* parent,
+	                                                                     t_player_color color) const
+	{
+		return new t_icon_window(point, parent, m_layer_id, color);
+	}
 
 	typedef t_abstract_icon_window_factory const* const t_icon_window_factory_ptr_table[k_icon_type_count];
 
@@ -239,6 +256,8 @@ namespace
 	t_counted_ptr<t_window> create_icon_window(t_screen_point const& point, t_window* parent, t_adv_object_icon_type type,
 	                                           t_player_color color)
 	{
+		assert(type >= 0 && type < k_icon_type_count);
+
 		DATA(0x00aba1cc)
 		static t_icon_window_factory_ptr_table& factories = get_icon_window_factory_ptr_table();
 
@@ -337,7 +356,12 @@ namespace
 			int                     level;
 		};
 
-		static t_scaled_adventure_map_drawer::t_scale const k_scale[k_zoom_level_count];
+		struct t_zoom_level_properties
+		{
+			t_scaled_adventure_map_drawer::t_scale scale;
+		};
+
+		static t_zoom_level_properties const k_zoom_level_properties_array[k_zoom_level_count];
 
 		void create_icons();
 		void drag(t_screen_point const& point);
@@ -360,16 +384,17 @@ namespace
 	};
 
 	DATA(0x00987b5c)
-	t_scaled_adventure_map_drawer::t_scale const t_map_pane::k_scale[k_zoom_level_count] = {
-		t_scaled_adventure_map_drawer::k_scale_2, t_scaled_adventure_map_drawer::k_scale_4,
-		t_scaled_adventure_map_drawer::k_scale_8,
+	t_map_pane::t_zoom_level_properties const t_map_pane::k_zoom_level_properties_array[k_zoom_level_count] = {
+		{ t_scaled_adventure_map_drawer::k_scale_2 },
+		{ t_scaled_adventure_map_drawer::k_scale_4 },
+		{ t_scaled_adventure_map_drawer::k_scale_8 },
 	};
 
 	VA(0x006fe460, 0x23)
 	t_screen_point t_map_pane::get_viewport_size(t_screen_point const& size, t_zoom_level zoom_level)
 	{
 		assert(zoom_level >= 0 && zoom_level < k_zoom_level_count);
-		return unscale(size, k_scale[zoom_level]);
+		return unscale(size, k_zoom_level_properties_array[zoom_level].scale);
 	}
 
 	VA(0x006fe490, 0x19c)
@@ -442,8 +467,8 @@ namespace
 		if (point == m_viewport_pos)
 			return;
 
-		t_screen_point old_pos = scale(m_viewport_pos, k_scale[m_zoom_level]);
-		t_screen_point new_pos = scale(point, k_scale[m_zoom_level]);
+		t_screen_point old_pos = scale(m_viewport_pos, k_zoom_level_properties_array[m_zoom_level].scale);
+		t_screen_point new_pos = scale(point, k_zoom_level_properties_array[m_zoom_level].scale);
 
 		m_viewport_pos = point;
 		if (new_pos == old_pos)
@@ -668,7 +693,7 @@ namespace
 	// The user pulls the map with the mouse.
 	void t_map_pane::drag(t_screen_point const& point)
 	{
-		t_scaled_adventure_map_drawer::t_scale map_scale = k_scale[m_zoom_level];
+		t_scaled_adventure_map_drawer::t_scale map_scale = k_zoom_level_properties_array[m_zoom_level].scale;
 		t_screen_point viewport_pos = unscale(scale(m_viewport_pos, map_scale) + (m_drag_point - point), map_scale);
 
 		m_drag_point = point;
@@ -678,7 +703,7 @@ namespace
 	VA(0x006ff670, 0x3d1)
 	void t_map_pane::draw_map_to_buffer(t_screen_rect const& rect)
 	{
-		t_scaled_adventure_map_drawer::t_scale map_scale = k_scale[m_zoom_level];
+		t_scaled_adventure_map_drawer::t_scale map_scale = k_zoom_level_properties_array[m_zoom_level].scale;
 		t_screen_point                         viewport_pos = scale(m_viewport_pos, map_scale);
 		t_screen_point                         size(m_buffer->get_width(), m_buffer->get_height());
 
@@ -759,7 +784,7 @@ namespace
 	void t_map_pane::place_icon(t_window& window, t_screen_point point)
 	{
 		point -= m_viewport_pos;
-		point = scale(point, k_scale[m_zoom_level]);
+		point = scale(point, k_zoom_level_properties_array[m_zoom_level].scale);
 
 		t_screen_point size = window.get_screen_rect().size();
 
@@ -868,6 +893,8 @@ namespace
 	VA(0x006fffa0, 0x2c)
 	t_shared_ptr<t_abstract_bitmap<unsigned short> > t_mini_map_pane::create_back_buffer(t_screen_point const& size)
 	{
+		assert(size.x == m_back_buffer->get_width());
+		assert(size.y == m_back_buffer->get_height());
 		return m_back_buffer;
 	}
 
@@ -885,6 +912,8 @@ namespace
 
 	char const* get_text_layout_name(t_adv_object_icon_type type)
 	{
+		assert(type >= 0 && type < k_icon_type_count);
+
 		DATA(0x00987b68)
 		static char const* const text_layout_names[k_icon_type_count] = {
 			"alchemist's_lab", "army", "artifact", "dwelling", "crystal", "crystal_mine", "gem_mine", "gems", "gold",
@@ -944,6 +973,8 @@ namespace
 
 	char const* get_icon_layout_name(t_adv_object_icon_type type)
 	{
+		assert(type >= 0 && type < k_icon_type_count);
+
 		DATA(0x00987bb8)
 		static char const* const icon_layout_names[k_icon_type_count] = {
 			"alchemist's_lab", "armies", "artifacts", "dwellings", "crystal", "crystal_mine", "gem_mine", "gems",
@@ -1029,6 +1060,8 @@ void t_view_world_dialog::t_impl::clamp_viewport_pos(t_screen_point& point, t_ma
 VA(0x00700700, 0x28b)
 void t_view_world_dialog::t_impl::create_close_button(t_help_block const& help)
 {
+	assert(m_bitmaps->find("close_button") != 0);
+
 	t_screen_rect           rect = m_bitmaps->find("close_button")->get_rect();
 	t_counted_ptr<t_button> button = new t_button(g_ok_button.get(), rect.top_left(), &m_dialog, "");
 

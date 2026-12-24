@@ -79,7 +79,7 @@ void t_adv_tree_of_knowledge::activate_trigger(t_army* army, t_adv_map_point con
 		play_music(music);
 		return;
 	}
-	if (are_dead == true)
+	else if (are_dead == true)
 	{
 		text = get_text("heroes_dead");
 		if (text == "")
@@ -88,7 +88,7 @@ void t_adv_tree_of_knowledge::activate_trigger(t_army* army, t_adv_map_point con
 		play_music(music);
 		return;
 	}
-	if (!has_buyer)
+	else if (!has_buyer)
 	{
 		if (heroes.size() > 0)
 		{
@@ -103,8 +103,11 @@ void t_adv_tree_of_knowledge::activate_trigger(t_army* army, t_adv_map_point con
 		play_music(music);
 		return;
 	}
-	select_heroes_dialog(heroes, point, frame, army);
-	play_music(music);
+	else
+	{
+		select_heroes_dialog(heroes, point, frame, army);
+		play_music(music);
+	}
 }
 
 VA(0x00476350, 0xa8b)
@@ -119,7 +122,7 @@ void t_adv_tree_of_knowledge::select_heroes_dialog(std::vector<t_hero*> const& h
 	else
 		text = replace_keywords(get_text("Initial"), k_gems_cost, k_gems);
 	dialog = new t_dialog_tree_of_knowledge(frame);
-	dialog->init_dialog(heroes, get_text("name"), get_text("help.rejected"), text, *this, army, m_cost_type);
+	dialog->init_dialog(heroes, get_text("name"), text, get_text("help.rejected"), *this, army, m_cost_type);
 	dialog->run_modal(false);
 
 	std::vector<t_hero*> buyers;
@@ -130,7 +133,8 @@ void t_adv_tree_of_knowledge::select_heroes_dialog(std::vector<t_hero*> const& h
 	buyers = dialog->get_selected_heroes();
 	if (buyers.size() == 0)
 		return;
-	experience = dialog->get_gained_experience();
+	else
+		experience = dialog->get_gained_experience();
 
 	t_basic_dialog* result_dialog = new t_basic_dialog(0);
 

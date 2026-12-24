@@ -166,7 +166,7 @@ private:
 	void net_drop_player(t_network_message* message);
 	void net_first_action_received(t_network_message* message);
 	void net_move_to_attack(t_network_message* message);
-	void net_retreat();
+	void net_retreat(t_network_message* message);
 	void net_send_first_action_received();
 	void net_surrender_requested(t_network_message* message);
 	void options_click(t_button* button);

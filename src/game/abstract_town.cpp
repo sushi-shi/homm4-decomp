@@ -20,7 +20,6 @@
 
 t_external_string const k_named_object_balloon_help("named_object_balloon_help");
 
-static int const k_minimum_scouting_range = 15;
 static int const k_oldest_map_version = 6;
 static int const k_map_version = 8;
 
@@ -202,6 +201,7 @@ t_hero* t_abstract_town::get_best_nobility_hero() const
 	{
 		t_hero* hero = *i;
 
+		assert(hero->get_nobility_town().get() == this);
 		if (hero->is_dead() || hero->is_imprisoned())
 			continue;
 
@@ -275,7 +275,7 @@ bool t_abstract_town::gets_global_grail_effects(t_town_type town_type) const
 VA(0x00416600, 0x1e0)
 bool t_abstract_town::write(std::streambuf& stream) const
 {
-	get_towndwelling_count(); // the number is not used
+	get_towndwelling_count(); // Dead in retail (never used)
 	t_owned_adv_object::write(stream);
 	put_bitset(stream, m_buildings);
 	put_bitset(stream, m_legal_buildings);
@@ -301,12 +301,12 @@ bool t_abstract_town::read(std::streambuf& stream, t_qualified_adv_object_type c
 	else
 		t_creature_array::read(stream);
 	read_string16(stream, m_name);
-	get_towndwelling_count(); // the number is not used
+	get_towndwelling_count(); // Dead in retail (never used)
 	if (version < 10)
 		m_name_is_custom = !m_name.empty();
 	else
 		m_name_is_custom = get<bool>(stream);
-	m_type = (t_town_type)get<int>(stream);
+	m_type = get<t_town_type>(stream);
 	read_events(stream, version);
 	if (version < 16)
 		m_ai_importance = 0;
@@ -533,16 +533,18 @@ bool t_abstract_town::read_buildings_from_map(std::streambuf& stream, int versio
 	else
 	{
 		m_buildings.reset();
-		m_buildings.set(k_building_fort, get<bool>(stream));
+		m_buildings.set(k_building_fort, get<unsigned char>(stream) != 0);
 		m_legal_buildings.set();
 	}
-	get_towndwelling_count(); // the number is not used
+	get_towndwelling_count(); // Dead in retail (never used)
 	return true;
 }
 
 VA(0x00417e40, 0x125)
 bool t_abstract_town::read_built_in_events_from_map(std::streambuf& stream, int version)
 {
+	assert(version >= k_oldest_map_version);
+
 	t_town_scriptable_event event_type;
 
 	for (event_type = k_town_event_attacked; event_type < k_town_scriptable_event_count; enum_incr(event_type))
@@ -594,13 +596,14 @@ bool t_abstract_town::read_player_color_from_map(std::streambuf& stream, int ver
 	}
 	else
 		color = k_player_gray;
-	set_initial_color((t_player_color)color);
+	set_initial_color(t_player_color(color));
 	return true;
 }
 
 VA(0x00418080, 0x266)
 bool t_abstract_town::read_timed_events_from_map(std::streambuf& stream, int version)
 {
+	assert(version >= k_oldest_map_version);
 	int                                                     count = get<unsigned short>(stream);
 	std::vector<t_counted_ptr<t_ownable_timed_event> > events;
 
@@ -621,6 +624,7 @@ bool t_abstract_town::read_timed_events_from_map(std::streambuf& stream, int ver
 VA(0x004182f0, 0x260)
 bool t_abstract_town::read_triggerable_events_from_map(std::streambuf& stream, int version)
 {
+	assert(version >= k_oldest_map_version);
 	int                                                     count = get<unsigned short>(stream);
 	std::vector<t_counted_ptr<t_ownable_triggerable_event> > events;
 
@@ -641,6 +645,7 @@ bool t_abstract_town::read_triggerable_events_from_map(std::streambuf& stream, i
 VA(0x00418550, 0x266)
 bool t_abstract_town::read_continuous_events_from_map(std::streambuf& stream, int version)
 {
+	assert(version >= k_oldest_map_version);
 	int                                                     count = get<unsigned short>(stream);
 	std::vector<t_counted_ptr<t_ownable_continuous_event> > events;
 
@@ -710,7 +715,8 @@ void t_abstract_town::post_change()
 VA(0x00418890, 0x13)
 int t_abstract_town::compute_scouting_range() const
 {
-	int result = t_creature_array::compute_scouting_range();
+	int const k_minimum_scouting_range = 15;
+	int       result = t_creature_array::compute_scouting_range();
 
 	if (result <= k_minimum_scouting_range)
 		result = k_minimum_scouting_range;

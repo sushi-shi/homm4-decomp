@@ -35,6 +35,10 @@ public:
 
 	bool add_caravan_to_army(t_creature_array& army); // true if nothing is left
 	void assign_id();
+	int  get_id() const
+	{
+		return m_id;
+	}
 	int  get_arrival_day() const
 	{
 		return m_arrival_day;

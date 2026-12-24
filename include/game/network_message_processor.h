@@ -21,4 +21,15 @@ public:
 	virtual bool process_message(t_counted_ptr<t_network_message> message) = 0; // true when nobody else has to see it
 };
 
+// Shows the messages to a processor as long as it lives.
+class t_network_message_processor_registration
+{
+public:
+	t_network_message_processor_registration(t_network_message_processor* processor);
+	~t_network_message_processor_registration();
+
+private:
+	t_network_message_processor* m_processor;
+};
+
 #endif

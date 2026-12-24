@@ -245,6 +245,10 @@ public:
 	{
 		return m_sphinx_count;
 	}
+	void visit_sphinx()
+	{
+		m_sphinx_count++;
+	}
 	std::vector<t_skill> get_upgradable_skills() const;
 	int                  get_well_recharge_level() const
 	{

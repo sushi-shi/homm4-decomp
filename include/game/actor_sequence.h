@@ -44,4 +44,18 @@ private:
 	t_copy_on_write_ptr<t_impl> m_impl;
 };
 
+// In the colors of the screen.
+class t_actor_sequence : public t_image_sequence
+{
+public:
+	t_actor_sequence(t_actor_sequence_24 const& sequence, t_screen_point const& offset)
+		: t_image_sequence(sequence, offset)
+	{
+	}
+	t_actor_sequence(t_actor_sequence_24 const& sequence, double scale, t_screen_point const& offset)
+		: t_image_sequence(sequence, scale, offset)
+	{
+	}
+};
+
 #endif

@@ -18,7 +18,8 @@ struct t_combat_actor_model_definition_traits
 	{
 		k_action_count = k_combat_actor_action_count,
 		k_min_footprint_size = 0,
-		k_max_footprint_size = 100
+		k_max_footprint_size = 100,
+		k_cell_height = 16 // in pixels
 	};
 };
 

@@ -1,21 +1,26 @@
 // The computer player looks here for the best thing that a creature can do in its turn.
-//
-// Evidence: partial, the functions of generate_* are missing.
 #ifndef COMBAT_AI_H
 #define COMBAT_AI_H
+
+#include <list>
 
 #include "abstract_combat_ai_action.h"
 #include "counted_ptr.h"
 
+class t_area_effect_point;
+class t_battlefield;
 class t_combat_creature;
-
-bool threatens_enemies(t_combat_creature const& creature);
 
 class t_combat_ai
 {
 public:
-	// What it is worth that the target loses its hold on the places around it.
-	static double get_zoc_change_weight(int damage, t_combat_creature const& target, bool ranged, int unknown);
+	t_combat_ai(t_combat_creature& actor);
+
+	// What it is worth that the target loses its hold on the places around it. If the attack is a melee attack from this angle,
+	// a creature that the attacker does not keep near counts more.
+	static double get_zoc_change_weight(int damage, t_combat_creature const& target, bool is_melee, int angle);
+	// Whether the creature, when it looks in the direction of the angle, hinders the target.
+	static double would_interfere(t_combat_creature const& creature, t_combat_creature const& target, int angle, bool ignore_blindness);
 
 	void                                       consider_action(t_abstract_combat_ai_action* action);
 	t_combat_creature&                         get_actor()
@@ -29,8 +34,21 @@ public:
 	t_counted_ptr<t_abstract_combat_ai_action> get_best_action();
 
 private:
+	typedef std::list< t_counted_ptr<t_abstract_combat_ai_action> > t_action_list;
+
+	// Whether the first one hits no friend that the second one spares, and no enemy less.
+	bool                                       area_effect_point_is_better(t_area_effect_point const& left,
+	                                                                       t_area_effect_point const& right) const;
+	void                                       generate_ranged();
+	void                                       generate_spell();
+	t_counted_ptr<t_abstract_combat_ai_action> get_best_of_list(t_action_list& list);
+
 	t_combat_creature&                         m_actor;
 	t_counted_ptr<t_abstract_combat_ai_action> m_best_action;
 };
+
+// Lets the side that has to act retreat or surrender if it is about to lose. A human player is asked.
+bool ai_check_retreat(t_battlefield& battlefield);
+bool threatens_enemies(t_combat_creature const& creature);
 
 #endif

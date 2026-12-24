@@ -13,6 +13,9 @@ class t_adventure_frame;
 class t_army;
 class t_external_string;
 class t_town;
+class t_external_string;
+
+extern t_external_string const k_buy_building_not_owner;
 
 extern t_external_string const k_buy_building_not_owner;
 extern t_external_string const k_buy_creatures_not_owner;

@@ -957,7 +957,7 @@ void t_adventure_map::start_event_record()
 {
 	m_is_recording_events = true;
 	for (int id = m_first_object_id; id != -1; id = m_objects[id].next)
-		get_adv_object(id).unknown_64();
+		get_adv_object(id).on_event_record_start();
 }
 
 VA(0x004e4c90, 0x8)

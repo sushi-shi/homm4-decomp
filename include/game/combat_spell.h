@@ -47,6 +47,10 @@ public:
 	virtual bool            left_click(t_screen_point const& point);
 
 	std::string                      get_action_text(bool mirrored) const;
+	t_spell                          get_spell() const
+	{
+		return m_cast_spell;
+	}
 	t_artifact_type                  get_artifact_type() const
 	{
 		return m_artifact_type;
@@ -62,7 +66,7 @@ public:
 	void                             set_artifact(t_artifact_slot slot, int backpack_index);
 	void                             set_cast_spell(t_spell spell)
 	{
-		m_cast_spell = spell;
+		m_spell = spell;
 	}
 	void                             set_caster(t_counted_ptr<t_combat_creature> caster)
 	{

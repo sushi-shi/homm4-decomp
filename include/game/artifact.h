@@ -86,6 +86,10 @@ public:
 	{
 		return m_help_text;
 	}
+	std::string get_pickup_text() const
+	{
+		return m_pickup_text;
+	}
 	t_artifact_level get_level() const
 	{
 		return m_level;

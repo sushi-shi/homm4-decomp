@@ -1,57 +1,59 @@
-// The picture of a town or of a dwelling in the lists of the dialogs, with the bar of its castle or its creatures.
+// The picture of a town or a dwelling for the lists of the kingdom, with bars for how much of a town is built, and the
+// small map around it.
 //
-// Evidence: the constructor (0x0044b9b0), the copy (0x008a6030) and the destructor have the types of the members.
+// Evidence: the debug map has the class.
 #ifndef ADV_OBJECT_LIST_IMAGE_H
 #define ADV_OBJECT_LIST_IMAGE_H
 
 #include <bitset>
 #include <string>
 
+#include "adventure_map.h"
 #include "bitmap_group.h"
-#include "bitmap_layer.h"
 #include "buffer_window.h"
 #include "cached_ptr.h"
 #include "counted_ptr.h"
 #include "micro_map_window.h"
+#include "terrain_type.h"
 #include "town_building.h"
 
 class t_adv_dwelling;
-class t_adventure_map;
+class t_adventure_object;
 class t_town;
-struct t_screen_point;
 
 class t_adv_object_list_image
 {
 public:
-	enum t_mode // the names are missing
+	enum t_mode // the names are ours
 	{
-		k_mode_0,
-		k_mode_1
+		k_mode_small,
+		k_mode_large
 	};
 
 	t_adv_object_list_image(t_mode mode);
 
 	t_image_buffer const& get_bitmap();
 	t_micro_map_renderer& get_map_renderer(t_adventure_map const& map, int team, t_screen_point const& size,
-	                                       t_cached_ptr<t_bitmap_layer> marker);
+	                                       t_cached_ptr<t_bitmap_layer> frame);
 	void                  set_dwelling(t_adv_dwelling* dwelling);
 	void                  set_town(t_town* town);
 
 protected:
-	void create_renderer(t_adventure_map const& map, int team, t_screen_point const& size,
-	                     t_cached_ptr<t_bitmap_layer> marker);
-	void draw_bar(std::string bar, std::string name, t_town* town, t_town_building const* buildings, int count,
-	              int unknown);
+	void create_renderer(t_adventure_map const& map, int team, t_screen_point const& size, t_cached_ptr<t_bitmap_layer> frame);
+	// How many of the buildings the town has, of those that it can have, but no more than the maximum.
+	void draw_bar(std::string area_name, std::string bar_name, t_town* town, t_town_building const* buildings, int count,
+	              int maximum);
 
-	t_cached_ptr<t_bitmap_group>        m_bitmaps;
-	std::string                         m_bar;
-	std::bitset<k_town_building_count>  m_buildings;
-	t_image_buffer                      m_image;
-	t_counted_ptr<t_micro_map_renderer> m_map_renderer;
-	t_mode                              m_mode;
-	t_counted_ptr<t_counted_object>     m_object;
-	t_cached_ptr<t_bitmap_group>        m_town_bitmaps;
-	int                                 m_terrain;
+private:
+	t_cached_ptr<t_bitmap_group>       m_bars;
+	std::string                        m_layer_name; // of the picture on the ground
+	std::bitset<k_town_building_count> m_buildings;  // what the town had when the picture was made
+	t_image_buffer                     m_bitmap;
+	t_counted_ptr<t_micro_map_renderer> m_renderer;
+	t_mode                             m_mode;
+	t_counted_ptr<t_adventure_object>  m_object;
+	t_cached_ptr<t_bitmap_group>       m_thumbnail;
+	t_terrain_type                     m_terrain;
 };
 
 #endif

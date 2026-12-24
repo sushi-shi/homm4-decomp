@@ -1318,3 +1318,13 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "campaign_file"
 source = "src/game/campaign_file.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "scenario_cut_scene_id"
+source = "src/game/scenario_cut_scene_id.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "scenario_cut_scene_info"
+source = "src/game/scenario_cut_scene_info.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

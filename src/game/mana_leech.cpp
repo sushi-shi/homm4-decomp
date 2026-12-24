@@ -62,7 +62,7 @@ static t_combat_creature* find_leech_target(t_battlefield& battlefield, t_combat
 	{
 		t_combat_creature* target = *iterator;
 
-		if (target->get_controller() == creature.get_controller())
+		if (creature.get_controller() == target->get_controller())
 			continue;
 		if (target->get_number() == 0)
 			continue;
@@ -83,9 +83,9 @@ static t_combat_creature* find_leech_target(t_battlefield& battlefield, t_combat
 			if (resistance == result_resistance && distance > result_distance)
 				continue;
 		}
-		result = target;
 		result_resistance = resistance;
 		result_distance = distance;
+		result = target;
 	}
 	return result;
 }
@@ -93,9 +93,9 @@ static t_combat_creature* find_leech_target(t_battlefield& battlefield, t_combat
 VA(0x00776e90, 0x2b1)
 static void execute_leech(t_combat_creature& creature, t_combat_creature* target, t_combat_action_message message)
 {
+	t_battlefield&                                                battlefield = creature.get_battlefield();
 	t_handler_2<t_counted_ptr<t_combat_creature>, t_map_point_2d> handler;
-	t_battlefield& battlefield = creature.get_battlefield();
-	int            amount = creature.get_spell_power(k_spell_mana_leech, -1);
+	int                                                           amount = creature.get_spell_power(k_spell_mana_leech, -1);
 
 	if (!battlefield.check_resistance(creature, *target, k_spell_mana_leech))
 	{
@@ -165,15 +165,14 @@ static t_combat_creature* find_leech_recipient(t_battlefield& battlefield, t_com
 
 		if (result != 0)
 		{
-			// Retail bug: the comparison is the wrong way round, so the creature with the largest part gets them.
-			if (ratio <= result_ratio)
+			if (ratio > result_ratio)
 				continue;
 			if (ratio == result_ratio && distance > result_distance)
 				continue;
 		}
-		result = recipient;
 		result_ratio = ratio;
 		result_distance = distance;
+		result = recipient;
 	}
 	return result;
 }

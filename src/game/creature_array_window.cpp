@@ -383,6 +383,12 @@ t_creature_array_window::~t_creature_array_window()
 		m_linked_windows->on_destroy_window(this);
 }
 
+// Folded with t_army_dialog_base::on_close.
+void t_creature_array_window::on_close()
+{
+	cancel_drag();
+}
+
 VA(0x00644cb0, 0x15)
 int t_creature_array_window::get_frame_height() const
 {

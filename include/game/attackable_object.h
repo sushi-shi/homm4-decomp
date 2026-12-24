@@ -42,7 +42,7 @@ public:
 	virtual t_combat_object_list            get_objects() const = 0;
 	virtual int                             get_total_hits(bool permanent, t_spell spell) const = 0;
 	virtual bool                            has_ability(t_creature_ability ability) const;
-	virtual bool                            is_alive() const;
+	virtual bool                            is_alive() const = 0;
 	virtual bool                            is_blocking_attack() const;
 	virtual bool                            is_gate() const;
 	virtual bool                            is_giant() const;

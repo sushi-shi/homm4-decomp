@@ -31,7 +31,11 @@ namespace
 	public:
 		t_portrait_window(t_screen_rect const& rect, t_creature_info_window* window, int slot);
 
+		virtual void left_button_down(t_mouse_event const& event);
 		virtual void left_button_up(t_mouse_event const& event);
+		virtual void left_double_click(t_mouse_event const& event);
+		virtual void mouse_leaving(t_window* old_window, t_window* new_window, t_mouse_event const& event);
+		virtual void mouse_move(t_mouse_event const& event);
 
 	protected:
 		void select();
@@ -63,9 +67,28 @@ t_portrait_window::t_portrait_window(t_screen_rect const& rect, t_creature_info_
 }
 
 VA(0x0064e3b0, 0x91)
+void t_portrait_window::left_button_down(t_mouse_event const& event)
+{
+	select();
+}
+
+// Folded with left_button_down.
 void t_portrait_window::left_button_up(t_mouse_event const& event)
 {
 	select();
+}
+
+// Nothing of the mouse goes on to the window behind. The next three are folded with other empty functions.
+void t_portrait_window::left_double_click(t_mouse_event const& event)
+{
+}
+
+void t_portrait_window::mouse_leaving(t_window* old_window, t_window* new_window, t_mouse_event const& event)
+{
+}
+
+void t_portrait_window::mouse_move(t_mouse_event const& event)
+{
 }
 
 void t_portrait_window::select()

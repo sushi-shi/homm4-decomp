@@ -379,6 +379,11 @@ source = "src/game/script_event.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "abstract_town"
+source = "src/game/abstract_town.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "abstract_script_action"
 source = "src/game/abstract_script_action.cpp"
 flags = "game_o2_ob2_mt_gx_gr"

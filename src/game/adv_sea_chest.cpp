@@ -166,7 +166,9 @@ float t_adv_sea_chest::ai_value(t_adventure_ai const& ai, t_creature_array const
 VA(0x004698d0, 0x242)
 void t_adv_sea_chest::right_click(t_mouse_event const& event, t_adventure_frame* frame)
 {
-	if (get_information_level() < k_mastery_basic)
+	t_skill_mastery level = get_information_level();
+
+	if (level < k_mastery_basic)
 	{
 		t_stationary_adventure_object::right_click(event, frame);
 		return;

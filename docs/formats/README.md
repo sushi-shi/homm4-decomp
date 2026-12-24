@@ -68,7 +68,7 @@ those of `heroes4.exe`. Members that are only another name for a member are not 
 | `animation` | 250 | `t_animation_24::read` 0x0051f4e0 | `homm4-image` | yes |
 | `combat_actor` | 167 | `read(streambuf &, t_combat_actor_model_definition &)` 0x005defd0 | `homm4-resource` | yes |
 | `adv_actor` | 146 | `read(streambuf &, t_adv_actor_model_definition &)` 0x0042cfc0 | `homm4-resource` | yes |
-| `terrain` | 61 | `t_metatile_texture_24::read` 0x00797260 | `homm4-image` | |
+| `terrain` | 61 | `t_metatile_texture_24::read` 0x00797260 | `homm4-image` | yes |
 | `game_maps` | 25 | `t_multi_scenario_campaign_file_header::read` 0x005a9c30, `t_adventure_map::read_from_map` 0x004d12d0 | `homm4-map` | |
 | `battlefield_preset_map` | 23 | `t_battlefield_preset_map::read` 0x00584930 | `homm4-resource` | yes |
 | `bink` | 22 | `binkw32.dll` | outside the game | |

@@ -242,22 +242,13 @@ impl Fields {
     }
 
     /// The pixels stand in columns here, as in the file.
+    /// The tiles as they lie in the file. That their runs are read rightly is seen only when a tile is drawn.
     fn terrain(&mut self, terrain: &Terrain<'_>) {
-        for ((x, y), tile) in terrain.tiles() {
-            self.number("tile.x", x);
-            self.number("tile.y", y);
-            for x in 0..tile::WIDTH {
-                // Four bytes for each pixel of the column: its colour and 1, or zeros if it is left out.
-                let (top, rows) = tile::column(x);
-                let mut pixels = vec![[0; 4]; rows.into()];
-                for run in tile.column(x) {
-                    for (pixel, index) in pixels[usize::from(run.top - top)..].iter_mut().zip(run.indices) {
-                        let [blue, green, red] = bytes(terrain.palette.color(*index));
-                        *pixel = [blue, green, red, 1];
-                    }
-                }
-                self.block("pixels", pixels.as_flattened());
-            }
+        self.number("tiles", terrain.tiles().count());
+        for (_, tile) in terrain.tiles() {
+            self.number("size", tile.bytes().len());
+            self.block("runs", tile.bytes());
+            self.numbers("columns", tile.starts());
         }
         self.palette(terrain.palette);
     }

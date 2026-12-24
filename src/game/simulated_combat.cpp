@@ -987,6 +987,7 @@ void t_simulated_combat::initialize()
 	t_simulated_combat_creature_list::iterator creature;
 	int                                        i;
 	t_town_image_level                         level;
+	bool                                       defender;
 
 	m_result = (t_combat_result)-1;
 	m_turns = 1;
@@ -1000,8 +1001,8 @@ void t_simulated_combat::initialize()
 	{
 		t_simulated_combat_creature* other = *creature;
 		t_creature_stack*            stack = other->get_creature_stack();
-		bool                         defender = other->belongs_to_defender();
 
+		defender = other->belongs_to_defender();
 		if (other->casts_spells())
 			m_has_casters[defender] = true;
 
@@ -1024,9 +1025,7 @@ void t_simulated_combat::initialize()
 
 		if (other->get_creature_type() == k_creature_none)
 			continue;
-
-		bool defender = other->belongs_to_defender();
-
+		defender = other->belongs_to_defender();
 		other->set_offense(m_offense[defender]);
 		other->set_defense(m_defense[defender]);
 	}

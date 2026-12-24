@@ -111,88 +111,98 @@ VA(0x006a3490, 0x1bcd)
 void t_dialog_combat_creature::create_stats_icons()
 {
 	t_screen_rect       rect;
+	t_screen_point      position(0, 0);
+	t_screen_point      origin(0, 0);
+	t_screen_point      offset(0, 0);
 	t_help_block const& shared_help = get_help_block("shared");
 	t_help_block const& army_help = get_help_block("army_screen");
 	t_help_block const& creature_help = get_help_block("combat_creature");
 	t_bitmap_layer*     value_background = m_bitmaps->find("value_background");
 	t_bitmap_layer*     layer = m_bitmaps->find("shots");
-	t_screen_point      origin = -layer->get_rect().top_left();
-	t_screen_point      position;
 	t_window*           window;
 
+	offset = -layer->get_rect().top_left();
 	layer = m_bitmaps->find("damage");
 	position = layer->get_rect().top_left();
-	window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	window = new t_bitmap_layer_window(layer, origin, this, true);
 	set_help(window, shared_help, "damage");
-	new t_bitmap_layer_window(value_background, position + origin, this, true);
+	window = new t_bitmap_layer_window(value_background, position + offset, this, true);
 	layer = m_bitmaps->find("melee_attack");
 	position = layer->get_rect().top_left();
-	window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	window = new t_bitmap_layer_window(layer, origin, this, true);
 	set_help(window, army_help, "melee_attack");
-	new t_bitmap_layer_window(value_background, position + origin, this, true);
+	window = new t_bitmap_layer_window(value_background, position + offset, this, true);
 	layer = m_bitmaps->find("melee_defense");
 	position = layer->get_rect().top_left();
-	window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	window = new t_bitmap_layer_window(layer, origin, this, true);
 	set_help(window, army_help, "melee_defense");
-	new t_bitmap_layer_window(value_background, position + origin, this, true);
+	window = new t_bitmap_layer_window(value_background, position + offset, this, true);
 	layer = m_bitmaps->find("hit_points");
 	position = layer->get_rect().top_left();
-	window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	window = new t_bitmap_layer_window(layer, origin, this, true);
 	set_help(window, shared_help, "hit_points");
-	new t_bitmap_layer_window(value_background, position + origin, this, true);
+	window = new t_bitmap_layer_window(value_background, position + offset, this, true);
 	layer = m_bitmaps->find("hits_left");
 	position = layer->get_rect().top_left();
-	window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	window = new t_bitmap_layer_window(layer, origin, this, true);
 	set_help(window, shared_help, "hits_left");
-	new t_bitmap_layer_window(value_background, position + origin, this, true);
+	window = new t_bitmap_layer_window(value_background, position + offset, this, true);
 	rect = m_bitmaps->find("morale")->get_rect();
+	position = rect.top_left();
 	m_morale_icon = new t_morale_icon_window(rect, this);
-	new t_bitmap_layer_window(value_background, rect.top_left() + origin, this, true);
+	window = new t_bitmap_layer_window(value_background, position + offset, this, true);
 	rect = m_bitmaps->find("luck")->get_rect();
+	position = rect.top_left();
 	m_luck_icon = new t_luck_icon_window(rect, this);
-	new t_bitmap_layer_window(value_background, rect.top_left() + origin, this, true);
+	window = new t_bitmap_layer_window(value_background, position + offset, this, true);
 	layer = m_bitmaps->find("ranged_attack");
 	position = layer->get_rect().top_left();
-	window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	window = new t_bitmap_layer_window(layer, origin, this, true);
 	set_help(window, army_help, "ranged_attack");
-	new t_bitmap_layer_window(value_background, position + origin, this, true);
+	window = new t_bitmap_layer_window(value_background, position + offset, this, true);
 	layer = m_bitmaps->find("ranged_defense");
 	position = layer->get_rect().top_left();
-	window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	window = new t_bitmap_layer_window(layer, origin, this, true);
 	set_help(window, army_help, "ranged_defense");
-	new t_bitmap_layer_window(value_background, position + origin, this, true);
+	window = new t_bitmap_layer_window(value_background, position + offset, this, true);
 	layer = m_bitmaps->find("shots");
 	position = layer->get_rect().top_left();
-	window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	window = new t_bitmap_layer_window(layer, origin, this, true);
 	set_help(window, shared_help, "shots");
-	new t_bitmap_layer_window(value_background, position + origin, this, true);
+	window = new t_bitmap_layer_window(value_background, position + offset, this, true);
 	layer = m_bitmaps->find("spell_points");
 	position = layer->get_rect().top_left();
-	window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	window = new t_bitmap_layer_window(layer, origin, this, true);
 	set_help(window, shared_help, "spell_points");
-	new t_bitmap_layer_window(value_background, position + origin, this, true);
+	window = new t_bitmap_layer_window(value_background, position + offset, this, true);
 	layer = m_bitmaps->find("movement");
 	position = layer->get_rect().top_left();
-	window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	window = new t_bitmap_layer_window(layer, origin, this, true);
 	set_help(window, shared_help, "movement");
-	new t_bitmap_layer_window(value_background, position + origin, this, true);
+	window = new t_bitmap_layer_window(value_background, position + offset, this, true);
 	layer = m_bitmaps->find("speed");
 	position = layer->get_rect().top_left();
-	window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	window = new t_bitmap_layer_window(layer, origin, this, true);
 	set_help(window, shared_help, "speed");
-	new t_bitmap_layer_window(value_background, position + origin, this, true);
-	window = create_bitmap("curse_icon");
+	window = new t_bitmap_layer_window(value_background, position + offset, this, true);
+	layer = m_bitmaps->find("curse_icon");
+	position = layer->get_rect().top_left();
+	window = new t_bitmap_layer_window(layer, origin, this, true);
 	set_help(window, creature_help, "cursed_spells");
-	window = create_bitmap("bless_icon");
+	layer = m_bitmaps->find("bless_icon");
+	position = layer->get_rect().top_left();
+	window = new t_bitmap_layer_window(layer, origin, this, true);
 	set_help(window, creature_help, "blessed_spells");
 	for (int i = 0; i < k_skill_count; i++)
 	{
-		t_screen_rect skill_rect(0, 0, 52, 52);
-
-		skill_rect += m_bitmaps->find(format_string("skill_%i", i + 1))->get_rect().top_left();
-		m_skill_icons[i] = new t_skill_icon(skill_rect, this);
+		rect = t_screen_rect(0, 0, 52, 52);
+		position = m_bitmaps->find(format_string("skill_%i", i + 1))->get_rect().top_left();
+		rect += position;
+		rect += origin;
+		m_skill_icons[i] = new t_skill_icon(rect, this);
 	}
-	create_bitmap("abilities_frame");
+	layer = m_bitmaps->find("abilities_frame");
+	window = new t_bitmap_layer_window(layer, origin, this, true);
 }
 
 VA(0x006a5060, 0x16e1)
@@ -203,7 +213,7 @@ void t_dialog_combat_creature::create_stats_text(t_combat_creature const* creatu
 
 	text = capitalize_words(creature->get_name(false, -1));
 
-	t_hero const* hero = creature->get_const_hero();
+	t_hero const* hero = creature->get_hero();
 
 	if (hero != 0)
 	{
@@ -211,7 +221,10 @@ void t_dialog_combat_creature::create_stats_text(t_combat_creature const* creatu
 		text = replace_keywords(k_text_class_level, "%level", format_string("%i", hero->get_level()));
 		create_text_window("level", text, 0, k_justify_center, "");
 		text = hero->get_class_name();
-		create_text_window("class", text, 0, k_justify_center, hero->get_class_description());
+
+		std::string description = hero->get_class_description();
+
+		create_text_window("class", text, 0, k_justify_center, description);
 	}
 	else
 	{
@@ -277,8 +290,8 @@ void t_dialog_combat_creature::create_stats_text(t_combat_creature const* creatu
 		create_text_window("shots_value", k_text_not_applicable, 16, k_justify_center, "");
 	}
 
-	float melee_defense = creature->get_defense(false);
-	float ranged_defense = creature->get_defense(true);
+	float melee_defense = creature->get_defense_basic(false) * creature->get_defense_bonus(false);
+	float ranged_defense = creature->get_defense_basic(true) * creature->get_defense_bonus(true);
 
 	text = format_string("%i", static_cast<int>(melee_defense * 10.0f + 0.5f));
 	create_text_window("melee_defense_value", text, 0, k_justify_center, "");
@@ -301,7 +314,10 @@ void t_dialog_combat_creature::create_stats_text(t_combat_creature const* creatu
 	else
 		text = format_string("%i", speed);
 	create_text_window("speed_value", text, 0, k_justify_center, "");
-	text = format_string("%i", creature->get_spell_points());
+
+	int spell_points = creature->get_spell_points();
+
+	text = format_string("%i", spell_points);
 	create_text_window("spell_points_value", text, 0, k_justify_center, "");
 
 	int morale = creature->get_morale();
@@ -331,7 +347,9 @@ void t_dialog_combat_creature::create_stats_text(t_combat_creature const* creatu
 	}
 	else
 	{
-		std::vector<t_creature_ability> abilities = stack->get_const_creature()->get_traits().ability_list;
+		t_creature const*               stack_creature = stack->get_creature();
+		t_creature_traits const&        traits = stack_creature->get_traits();
+		std::vector<t_creature_ability> abilities = traits.ability_list;
 
 		for (int i = 0; i < abilities.size(); i++)
 			m_skill_icons[i]->set_ability(abilities[i]);
@@ -394,8 +412,11 @@ void t_dialog_combat_creature::create_spells(t_combat_creature const* creature)
 		rect = m_bitmaps->find(name)->get_rect() - m_origin;
 		m_cursed_icons[i] = new t_spell_icon_window(m_cursed_spells[i], rect, m_background);
 	}
-	for (; i < k_spell_icon_count; i++)
+	while (i < k_spell_icon_count)
+	{
 		m_cursed_icons[i] = 0;
+		i++;
+	}
 	if (m_cursed_spells.size() > k_spell_icon_count)
 	{
 		t_handler_2<t_scrollbar*, int> handler;
@@ -422,8 +443,11 @@ void t_dialog_combat_creature::create_spells(t_combat_creature const* creature)
 		rect = m_bitmaps->find(name)->get_rect() - m_origin;
 		m_blessed_icons[i] = new t_spell_icon_window(m_blessed_spells[i], rect, m_background);
 	}
-	for (; i < k_spell_icon_count; i++)
+	while (i < k_spell_icon_count)
+	{
 		m_blessed_icons[i] = 0;
+		i++;
+	}
 	if (m_blessed_spells.size() > k_spell_icon_count)
 	{
 		t_handler_2<t_scrollbar*, int> handler;
@@ -441,15 +465,16 @@ VA(0x006a7020, 0x2e8)
 void t_dialog_combat_creature::create_text_window(char const* name, std::string const& text, int height,
                                                   t_justification justification, std::string const& help)
 {
-	t_screen_rect rect;
-
-	rect = m_bitmaps->find(name)->get_rect();
-	if (height == 0)
-		height = rect.height();
-
+	t_screen_rect  rect;
+	int            font_height;
 	t_text_window* window;
 
-	window = new t_text_window(get_font(height), rect, this, text, t_pixel_24(0, 0, 0), false, false);
+	rect = m_bitmaps->find(name)->get_rect();
+	if (height != 0)
+		font_height = height;
+	else
+		font_height = rect.height();
+	window = new t_text_window(get_font(font_height), rect, this, text, t_pixel_24(0, 0, 0), false, false);
 	window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	window->set_justification(justification);
 	window->set_center_vertical(true);

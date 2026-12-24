@@ -538,7 +538,7 @@ static t_button* create_color_button(t_screen_point origin, t_window* parent, st
 {
 	t_screen_point        point;
 	t_screen_point        image_origin;
-	t_screen_rect         rect; // not used, but the debug build of 2002 constructs a third variable here
+	t_screen_point        offset; // not used, but the debug build of 2002 constructs a third variable here
 	t_bitmap_layer const* released = bitmaps->find(name + "_released");
 	t_bitmap_layer const* pressed = bitmaps->find(name + "_pressed");
 	t_bitmap_layer const* highlighted = bitmaps->find(name + "_highlighted");
@@ -571,6 +571,8 @@ void t_new_map_options_dialog::create_controls()
 	t_screen_point          point;
 	t_text_window*          text_window;
 	t_bitmap_layer const*   layer;
+	t_bitmap_layer_window*  player_box;
+	t_toggle_button*        guard_button;
 
 	rect = m_bitmaps->find("name_title")->get_rect() + origin;
 	text_window = new t_text_window(get_font(rect.height()), rect, m_background.get(), k_text_name, t_pixel_24(0, 0, 0),
@@ -610,8 +612,7 @@ void t_new_map_options_dialog::create_controls()
 
 	m_turn_duration = k_turn_duration_unlimited;
 
-	t_screen_point         player_box_point; // not used, but the debug build of 2002 constructs it here
-	t_bitmap_layer_window* player_box;
+	t_screen_point player_box_point;
 
 	layer = m_bitmaps->find("player_box_top");
 	player_box = new t_bitmap_layer_window(layer, origin, m_background.get(), true);
@@ -628,9 +629,7 @@ void t_new_map_options_dialog::create_controls()
 
 	m_guards_move = get_guard_move_preference();
 
-	t_toggle_button* guard_button
-		= new t_toggle_button(find_location("creature_guard_released"), m_background.get(), false);
-
+	guard_button = new t_toggle_button(find_location("creature_guard_released"), m_background.get(), false);
 	set_button_layers(guard_button, m_bitmaps, "creature_guard");
 	guard_button->set_pressed(m_guards_move);
 	if (m_guards_move)

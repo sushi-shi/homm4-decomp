@@ -75,6 +75,7 @@ VA(0x0042d680, 0x1a6)
 t_adv_altar::t_adv_altar(t_skill_type skill)
 	: t_stationary_adventure_object(k_model_names[skill]), m_skill(skill)
 {
+	assert(get_major_subtype() == skill);
 }
 
 VA(0x0042d830, 0x6f7)
@@ -165,9 +166,9 @@ void t_adv_altar::activate_trigger(t_army* army, t_adv_map_point const& point, t
 VA(0x0042df30, 0x1ee)
 void t_adv_altar::select_skill_for_computer(t_army& army)
 {
+	t_skill_type best_skill = k_skill_none;
 	float        best_value = 0.0f;
 	t_hero*      best_hero = 0;
-	t_skill_type best_skill = k_skill_none;
 	int          i;
 
 	for (i = 0; i < t_creature_array::k_size; i++)

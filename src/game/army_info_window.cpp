@@ -484,7 +484,7 @@ void t_army_info_window::show_stats()
 	m_movement_text->set_text(format_string("%i\n(%i)", movement, maximum_movement));
 	m_speed_text->set_text(format_string("%i", stack->get_speed(*army)));
 
-	t_hero const* hero = stack->get_const_hero();
+	t_hero const* hero = stack->get_hero();
 
 	if (hero == 0)
 	{

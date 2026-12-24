@@ -96,7 +96,7 @@ bool t_respawn_point::respawn(t_adventure_map& map)
 	}
 
 	t_creature_type creature = map.get_next_month_creature();
-	bool            in_water = !map.get_adv_tile(m_location).is_land();
+	bool            in_water = map.is_ocean(m_location);
 	int             experience = get_current_xp(0);
 	int             creature_experience;
 

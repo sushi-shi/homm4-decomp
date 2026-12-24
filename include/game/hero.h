@@ -225,8 +225,9 @@ public:
 	}
 	t_university_diploma const* get_diploma(int university) const // 0 if the hero has learned nothing there
 	{
-		t_university_diploma_array::const_iterator diploma = m_diplomas.find(university);
+		t_university_diploma_array::const_iterator diploma;
 
+		diploma = m_diplomas.find(university);
 		if (diploma == m_diplomas.end())
 			return 0;
 		return &(*diploma).second;

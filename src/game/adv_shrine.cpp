@@ -137,7 +137,7 @@ void t_adv_shrine::activate_trigger(t_army* army, t_adv_map_point const& point, 
 	title = replace_text(title);
 	dialog->set_title(title);
 	dialog->add_spell(m_spell, true);
-	if (!heroes.empty())
+	if (heroes.size() != 0)
 	{
 		text = get_text("initial");
 		for (i = 0; i < heroes.size(); i++)
@@ -295,7 +295,7 @@ float t_adv_shrine::ai_value(t_adventure_ai const& ai, t_creature_array const& a
 	{
 		for (i = 0; i < t_creature_array::k_size; i++)
 		{
-			t_hero const* hero = army[i].get_hero();
+			t_hero const* hero = army[i].get_const_hero();
 
 			if (hero != 0)
 				value += ai_value_of_generic_spell(hero, &army, get_alignment(), get_spell_level());

@@ -36,7 +36,7 @@ VA(0x00722270, 0x9e6)
 void t_gateway::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                  t_adventure_frame* frame)
 {
-	std::vector<t_counted_ptr<t_gateway> > exits = m_map->get_gateways(get_major_subtype());
+	std::vector<t_counted_ptr<t_gateway> > exits = m_map->get_gateways(get_gateway_type());
 
 	if (army->get_owner()->is_computer())
 	{
@@ -106,7 +106,7 @@ void t_gateway::place(t_adventure_map& map, t_adv_map_point const& point)
 VA(0x00722d70, 0x106)
 void t_gateway::pathing_destination_query(t_adventure_path_point const& point, t_adventure_path_finder& finder) const
 {
-	std::vector<t_counted_ptr<t_gateway> > exits = m_map->get_gateways(get_major_subtype());
+	std::vector<t_counted_ptr<t_gateway> > exits = m_map->get_gateways(get_gateway_type());
 	int i;
 
 	for (i = 0; i < exits.size(); i++)

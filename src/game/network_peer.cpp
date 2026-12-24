@@ -66,15 +66,17 @@ bool t_network_peer::cancel_async_operation(unsigned long operation)
 	return SUCCEEDED(m_peer->CancelAsyncOperation(operation, DPNCANCEL_ALL_OPERATIONS));
 }
 
-// Not exact, as host and set_session_description: the original loads m_peer once more, before the arguments, and keeps it.
 VA(0x007aac00, 0x4e)
 bool t_network_peer::connect(t_network_application_description const& description, t_network_address const& address,
                              unsigned long* operation) const
 {
 	if (m_peer == 0)
 		return false;
-	return SUCCEEDED(m_peer->Connect(description.get_description(), address.get_address(), 0, 0, 0, 0, 0, 0, 0, operation,
-	                                 DPNCONNECT_OKTOQUERYFORADDRESSING));
+
+	HRESULT result = m_peer->Connect(description.get_description(), address.get_address(), 0, 0, 0, 0, 0, 0, 0, operation,
+	                                 DPNCONNECT_OKTOQUERYFORADDRESSING);
+
+	return SUCCEEDED(result);
 }
 
 VA(0x007aac50, 0xb8)
@@ -103,8 +105,11 @@ bool t_network_peer::host(t_network_application_description const& description, 
 {
 	if (m_peer == 0)
 		return false;
-	return SUCCEEDED(m_peer->Host(description.get_description(), address.get_address_list(), 1, 0, 0, 0,
-	                              DPNHOST_OKTOQUERYFORADDRESSING));
+
+	HRESULT result = m_peer->Host(description.get_description(), address.get_address_list(), 1, 0, 0, 0,
+	                              DPNHOST_OKTOQUERYFORADDRESSING);
+
+	return SUCCEEDED(result);
 }
 
 // Retail bug: compress2 may fill the whole buffer behind the five bytes in front of the message.
@@ -309,7 +314,10 @@ bool t_network_peer::set_session_description(t_network_application_description c
 {
 	if (m_peer == 0)
 		return false;
-	return SUCCEEDED(m_peer->SetApplicationDesc(description.get_description(), 0));
+
+	HRESULT result = m_peer->SetApplicationDesc(description.get_description(), 0);
+
+	return SUCCEEDED(result);
 }
 
 VA(0x007abaf0, 0xfe)

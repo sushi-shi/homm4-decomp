@@ -217,15 +217,15 @@ void t_army_mover::initialize(t_adventure_map_window* window, t_army* army, bool
 	m_is_done = false;
 	m_path_index = -1;
 	m_distance = compute_overall_distance(m_path, 0);
-	if (m_path.empty())
+	if (m_path.size() == 0)
 	{
-		m_step = t_screen_point(0, 0);
-		m_offset = t_screen_point(0, 0);
 		m_square_distance = 0;
 		m_half_distance = -1;
 		m_distance = 0;
 		m_steps_left = 0;
 		m_scale = 1;
+		m_step = t_screen_point(0, 0);
+		m_offset = t_screen_point(0, 0);
 		m_speed = 0;
 		m_is_visible = !m_army->hidden_by_fog_of_war(map.get_local_player().get_team());
 	}

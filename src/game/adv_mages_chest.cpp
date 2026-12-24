@@ -95,7 +95,9 @@ bool t_adv_mages_chest::write(std::streambuf& stream) const
 VA(0x004444d0, 0x22d)
 void t_adv_mages_chest::right_click(t_mouse_event const& event, t_adventure_frame* frame)
 {
-	if (get_information_level() < k_mastery_basic)
+	t_skill_mastery level = get_information_level();
+
+	if (level < k_mastery_basic)
 	{
 		t_stationary_adventure_object::right_click(event, frame);
 		return;

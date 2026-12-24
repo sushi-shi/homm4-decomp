@@ -69,15 +69,15 @@ namespace
 		{
 			int start_row;
 
-		if (column < 32)
-			start_row = 31 - column;
-		else
-			start_row = column - 32;
-		start_row /= 2;
+			if (column < 32)
+				start_row = 31 - column;
+			else
+				start_row = column - 32;
+			start_row /= 2;
 
-		int height = 31 - start_row;
+			int height = 31 - start_row;
 
-		height -= start_row;
+			height -= start_row;
 
 			unsigned char const* source_ptr = source.get_column_ptr(column);
 			unsigned char const* mask_ptr = mask.get_column(column);
@@ -131,15 +131,15 @@ namespace
 		{
 			int start_row;
 
-		if (column < 32)
-			start_row = 31 - column;
-		else
-			start_row = column - 32;
-		start_row /= 2;
+			if (column < 32)
+				start_row = 31 - column;
+			else
+				start_row = column - 32;
+			start_row /= 2;
 
-		int height = 31 - start_row;
+			int height = 31 - start_row;
 
-		height -= start_row;
+			height -= start_row;
 
 			unsigned short const* source_ptr = source.get_column_ptr(column);
 			unsigned char const*  mask_ptr = mask.get_column(column);
@@ -177,6 +177,457 @@ namespace
 	inline unsigned short light_16th(unsigned short color)
 	{
 		return (color >> 4) & (g_alpha_16th_mask >> 4);
+	}
+
+	VA(0x00709820, 0x6f0)
+	inline unsigned short do_apply_lighting(unsigned short color, int light, bool is_odd_row, bool is_odd_column)
+	{
+		light += 0x100;
+
+		int remainder = (light >> 9) & 3;
+
+		light >>= 11;
+		switch (remainder)
+		{
+		case 1:
+			light += is_odd_row & is_odd_column;
+			break;
+		case 2:
+			light += (is_odd_row + is_odd_column) & 1;
+			break;
+		case 3:
+			light += is_odd_row | is_odd_column;
+			break;
+		}
+
+		if (light <= 16)
+		{
+			switch (light)
+			{
+			case 0:
+				return 0;
+			case 1:
+				return color - light_half(color) - light_4th(color) - light_8th(color) - light_16th(color);
+			case 2:
+				return color - light_half(color) - light_4th(color) - light_8th(color);
+			case 3:
+				return color - light_half(color) - light_4th(color) - light_16th(color);
+			case 4:
+				return color - light_half(color) - light_4th(color);
+			case 5:
+				return color - light_half(color) - light_8th(color) - light_16th(color);
+			case 6:
+				return color - light_half(color) - light_8th(color);
+			case 7:
+				return color - light_half(color) - light_16th(color);
+			case 8:
+				return color - light_half(color);
+			case 9:
+				return color - light_4th(color) - light_8th(color) - light_16th(color);
+			case 10:
+				return color - light_4th(color) - light_8th(color);
+			case 11:
+				return color - light_4th(color) - light_16th(color);
+			case 12:
+				return color - light_4th(color);
+			case 13:
+				return color - light_8th(color) - light_16th(color);
+			case 14:
+				return color - light_8th(color);
+			case 15:
+				return color - light_16th(color);
+			case 16:
+				return color;
+#ifdef NDEBUG
+			default:
+				__assume(0);
+#endif
+			}
+			return 0;
+		}
+
+		int more;
+
+		switch (light)
+		{
+		case 17:
+			more = light_16th(color);
+			break;
+		case 18:
+			more = light_8th(color);
+			break;
+		case 19:
+			more = light_8th(color) + light_16th(color);
+			break;
+		case 20:
+			more = light_4th(color);
+			break;
+		case 21:
+			more = light_4th(color) + light_16th(color);
+			break;
+		case 22:
+			more = light_4th(color) + light_8th(color);
+			break;
+		case 23:
+			more = light_4th(color) + light_8th(color) + light_16th(color);
+			break;
+		case 24:
+			more = light_half(color);
+			break;
+		case 25:
+			more = light_half(color) + light_16th(color);
+			break;
+		case 26:
+			more = light_half(color) + light_8th(color);
+			break;
+		case 27:
+			more = light_half(color) + light_8th(color) + light_16th(color);
+			break;
+		case 28:
+			more = light_half(color) + light_4th(color);
+			break;
+		case 29:
+			more = light_half(color) + light_4th(color) + light_16th(color);
+			break;
+		case 30:
+			more = light_half(color) + light_4th(color) + light_8th(color);
+			break;
+		case 31:
+			more = light_half(color) + light_4th(color) + light_8th(color) + light_16th(color);
+			break;
+		case 32:
+			more = color;
+			break;
+		}
+
+		int low_bits = color & g_low_bit_mask;
+		int result = (color & g_inverted_low_bit_mask) + (more & g_inverted_low_bit_mask);
+
+		if (result & g_overflow_mask)
+		{
+			if (result & g_blue_overflow_mask)
+			{
+				result &= g_inverted_blue_overflow_mask;
+				result |= g_blue_16_bit_mask;
+			}
+			if (result & g_green_overflow_mask)
+			{
+				result &= g_inverted_green_overflow_mask;
+				result |= g_green_16_bit_mask;
+			}
+			if (result & g_red_overflow_mask)
+			{
+				result &= g_inverted_red_overflow_mask;
+				result |= g_red_16_bit_mask;
+			}
+		}
+		return result | low_bits;
+	}
+
+	VA(0x00707a90, 0x18e0)
+	void draw_adventure_tile_4_bit_mask(t_adventure_tile_texture const& source, unsigned short const* palette,
+	                                    t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& pos,
+	                                    t_screen_rect const& clip_rect, t_quad<int> const& heights, t_quad<int> const& light,
+	                                    t_transition_mask const& mask)
+	{
+		assert(mask.get_bits() == 4);
+
+		int left_y = pos.y - heights.left + 16;
+		int top_y = pos.y - heights.top;
+		int right_y = pos.y - heights.right + 16;
+		int bottom_y = pos.y - heights.bottom + 32;
+
+		t_screen_rect draw_rect;
+
+		draw_rect.left = pos.x;
+		draw_rect.top = top_y < left_y ? top_y : left_y;
+		draw_rect.right = pos.x + 32;
+		draw_rect.bottom = bottom_y > left_y ? bottom_y : left_y;
+		if (intersect(draw_rect, clip_rect))
+		{
+			draw_rect = intersection(draw_rect, clip_rect);
+
+			int start_column = draw_rect.left - pos.x;
+			int stop_column = draw_rect.right - pos.x;
+			int top_light_step = (light.top - light.left) / 32;
+			int bottom_light_step = (light.bottom - light.left) / 32;
+			int top_light = light.left + top_light_step * start_column;
+			int bottom_light = light.left + bottom_light_step * start_column;
+			bool is_odd_column = ((draw_rect.left - pos.x) & 1) != 0;
+
+			for (int column = start_column; column < stop_column; column++)
+			{
+				int start_y = top_y + (left_y - top_y) * (32 - column - 1) / 32;
+				int stop_y = left_y + (bottom_y - left_y) * column / 32;
+				int height = stop_y - start_y;
+
+				if (start_y < draw_rect.bottom && stop_y > draw_rect.top && height > 0)
+				{
+					int start_row = (32 - column - 1) / 2;
+					int texture_height = 32 - start_row * 2 - 1;
+
+					unsigned char const* source_ptr = source.get_column_ptr(column);
+					unsigned char const* mask_ptr = mask.get_column(column);
+					int mask_shift = 0;
+					bool is_transparent = true;
+					int light_step = (bottom_light - top_light) / height;
+					int pixel_light = top_light;
+					int count = *source_ptr++;
+					int y;
+					int error;
+
+					if (start_y > draw_rect.top)
+					{
+						y = start_y;
+						error = height;
+					}
+					else
+					{
+						y = draw_rect.top;
+
+						int skipped = y - start_y;
+
+						pixel_light += skipped * light_step;
+
+						int source_skipped = skipped * texture_height / height;
+
+						error = (source_skipped + 1) * height - skipped * texture_height;
+						mask_ptr += source_skipped >> 1;
+						if (source_skipped & 1)
+						{
+							mask_shift = 4 - mask_shift;
+							if (mask_shift == 0)
+								mask_ptr++;
+						}
+						while (true)
+						{
+							if (count > source_skipped)
+							{
+								if (!is_transparent)
+									source_ptr += source_skipped;
+								count -= source_skipped;
+								break;
+							}
+							if (!is_transparent)
+								source_ptr += count;
+							source_skipped -= count;
+							count = *source_ptr++;
+							is_transparent = !is_transparent;
+						}
+					}
+
+					bool is_odd_row = ((y - pos.y) & 1) != 0;
+					unsigned short* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column;
+					int row_stop = stop_y < draw_rect.bottom ? stop_y : draw_rect.bottom;
+					int row_count = row_stop - y;
+
+					while (true)
+					{
+						if (is_transparent)
+						{
+							mask_ptr += count >> 1;
+							if (count & 1)
+							{
+								mask_shift = 4 - mask_shift;
+								if (mask_shift == 0)
+									mask_ptr++;
+							}
+							error += count * height;
+							if (error > height)
+							{
+								int rows = (error - height + texture_height - 1) / texture_height;
+
+								if (rows > 0)
+								{
+									error -= rows * texture_height;
+									dest_ptr = bitmap.advance_line(dest_ptr, rows);
+									pixel_light += rows * light_step;
+									is_odd_row = ((rows + is_odd_row) & 1) != 0;
+									row_count -= rows;
+								}
+							}
+						}
+						else
+						{
+							for (int i = count; i > 0; i--)
+							{
+								while (error > 0)
+								{
+									*dest_ptr = alpha_blend16(*dest_ptr, do_apply_lighting(palette[*source_ptr], pixel_light, is_odd_row, is_odd_column),
+									                          (*mask_ptr >> mask_shift) & 15);
+									row_count--;
+									if (row_count <= 0)
+										break;
+									dest_ptr = bitmap.advance_line(dest_ptr);
+									pixel_light += light_step;
+									is_odd_row = !is_odd_row;
+									error -= texture_height;
+								}
+								if (row_count <= 0)
+									break;
+								source_ptr++;
+								mask_shift = 4 - mask_shift;
+								if (mask_shift == 0)
+									mask_ptr++;
+								error += height;
+							}
+						}
+						if (row_count <= 0)
+							break;
+						count = *source_ptr++;
+						is_transparent = !is_transparent;
+					}
+				}
+				top_light += top_light_step;
+				bottom_light += bottom_light_step;
+				is_odd_column = !is_odd_column;
+			}
+		}
+
+		draw_rect.left = pos.x + 32;
+		draw_rect.top = top_y < right_y ? top_y : right_y;
+		draw_rect.right = pos.x + 64;
+		draw_rect.bottom = bottom_y > right_y ? bottom_y : right_y;
+		if (intersect(draw_rect, clip_rect))
+		{
+			draw_rect = intersection(draw_rect, clip_rect);
+
+			int start_column = draw_rect.left - pos.x - 32;
+			int stop_column = draw_rect.right - pos.x - 32;
+			int top_light_step = (light.right - light.top) / 32;
+			int bottom_light_step = (light.right - light.bottom) / 32;
+			int top_light = light.top + top_light_step * start_column;
+			int bottom_light = light.bottom + bottom_light_step * start_column;
+			bool is_odd_column = ((draw_rect.left - pos.x) & 1) != 0;
+
+			for (int column = start_column; column < stop_column; column++)
+			{
+				int start_y = top_y + (right_y - top_y) * column / 32;
+				int stop_y = right_y + (bottom_y - right_y) * (32 - column - 1) / 32;
+				int height = stop_y - start_y;
+
+				if (start_y < draw_rect.bottom && stop_y > draw_rect.top && height > 0)
+				{
+					int start_row = column / 2;
+					int texture_height = 32 - start_row * 2 - 1;
+
+					unsigned char const* source_ptr = source.get_column_ptr(column + 32);
+					unsigned char const* mask_ptr = mask.get_column(column + 32);
+					int mask_shift = 0;
+					bool is_transparent = true;
+					int light_step = (bottom_light - top_light) / height;
+					int pixel_light = top_light;
+					int count = *source_ptr++;
+					int y;
+					int error;
+
+					if (start_y > draw_rect.top)
+					{
+						y = start_y;
+						error = height;
+					}
+					else
+					{
+						y = draw_rect.top;
+
+						int skipped = y - start_y;
+
+						pixel_light += skipped * light_step;
+
+						int source_skipped = skipped * texture_height / height;
+
+						error = (source_skipped + 1) * height - skipped * texture_height;
+						mask_ptr += source_skipped >> 1;
+						if (source_skipped & 1)
+						{
+							mask_shift = 4 - mask_shift;
+							if (mask_shift == 0)
+								mask_ptr++;
+						}
+						while (true)
+						{
+							if (count > source_skipped)
+							{
+								if (!is_transparent)
+									source_ptr += source_skipped;
+								count -= source_skipped;
+								break;
+							}
+							if (!is_transparent)
+								source_ptr += count;
+							source_skipped -= count;
+							count = *source_ptr++;
+							is_transparent = !is_transparent;
+						}
+					}
+
+					bool is_odd_row = ((y - pos.y) & 1) != 0;
+					unsigned short* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column + 32;
+					int row_stop = stop_y < draw_rect.bottom ? stop_y : draw_rect.bottom;
+					int row_count = row_stop - y;
+
+					while (true)
+					{
+						if (is_transparent)
+						{
+							mask_ptr += count >> 1;
+							if (count & 1)
+							{
+								mask_shift = 4 - mask_shift;
+								if (mask_shift == 0)
+									mask_ptr++;
+							}
+							error += count * height;
+							if (error > height)
+							{
+								int rows = (error - height + texture_height - 1) / texture_height;
+
+								if (rows > 0)
+								{
+									error -= rows * texture_height;
+									dest_ptr = bitmap.advance_line(dest_ptr, rows);
+									pixel_light += rows * light_step;
+									is_odd_row = ((rows + is_odd_row) & 1) != 0;
+									row_count -= rows;
+								}
+							}
+						}
+						else
+						{
+							for (int i = count; i > 0; i--)
+							{
+								while (error > 0)
+								{
+									*dest_ptr = alpha_blend16(*dest_ptr, do_apply_lighting(palette[*source_ptr], pixel_light, is_odd_row, is_odd_column),
+									                          (*mask_ptr >> mask_shift) & 15);
+									row_count--;
+									if (row_count <= 0)
+										break;
+									dest_ptr = bitmap.advance_line(dest_ptr);
+									pixel_light += light_step;
+									is_odd_row = !is_odd_row;
+									error -= texture_height;
+								}
+								if (row_count <= 0)
+									break;
+								source_ptr++;
+								mask_shift = 4 - mask_shift;
+								if (mask_shift == 0)
+									mask_ptr++;
+								error += height;
+							}
+						}
+						if (row_count <= 0)
+							break;
+						count = *source_ptr++;
+						is_transparent = !is_transparent;
+					}
+				}
+				top_light += top_light_step;
+				bottom_light += bottom_light_step;
+				is_odd_column = !is_odd_column;
+			}
+		}
 	}
 
 	VA(0x00709370, 0x3c1)
@@ -392,154 +843,6 @@ t_composite_transition_mask& t_composite_transition_mask::operator&=(t_transitio
 	for (int i = 0; i < k_adventure_tile_width; i++)
 		m_columns[i] &= mask.get_column_mask(i);
 	return *this;
-}
-
-namespace
-{
-	VA(0x00709820, 0x6f0)
-	inline unsigned short do_apply_lighting(unsigned short color, int light, bool is_odd_row, bool is_odd_column)
-	{
-		light += 0x100;
-
-		int remainder = (light >> 9) & 3;
-
-		light >>= 11;
-		switch (remainder)
-		{
-		case 1:
-			light += is_odd_row & is_odd_column;
-			break;
-		case 2:
-			light += (is_odd_row + is_odd_column) & 1;
-			break;
-		case 3:
-			light += is_odd_row | is_odd_column;
-			break;
-		}
-
-		if (light <= 16)
-		{
-			switch (light)
-			{
-			case 0:
-				return 0;
-			case 1:
-				return color - light_half(color) - light_4th(color) - light_8th(color) - light_16th(color);
-			case 2:
-				return color - light_half(color) - light_4th(color) - light_8th(color);
-			case 3:
-				return color - light_half(color) - light_4th(color) - light_16th(color);
-			case 4:
-				return color - light_half(color) - light_4th(color);
-			case 5:
-				return color - light_half(color) - light_8th(color) - light_16th(color);
-			case 6:
-				return color - light_half(color) - light_8th(color);
-			case 7:
-				return color - light_half(color) - light_16th(color);
-			case 8:
-				return color - light_half(color);
-			case 9:
-				return color - light_4th(color) - light_8th(color) - light_16th(color);
-			case 10:
-				return color - light_4th(color) - light_8th(color);
-			case 11:
-				return color - light_4th(color) - light_16th(color);
-			case 12:
-				return color - light_4th(color);
-			case 13:
-				return color - light_8th(color) - light_16th(color);
-			case 14:
-				return color - light_8th(color);
-			case 15:
-				return color - light_16th(color);
-			case 16:
-				return color;
-#ifdef NDEBUG
-			default:
-				__assume(0);
-#endif
-			}
-			return 0;
-		}
-
-		int more;
-
-		switch (light)
-		{
-		case 17:
-			more = light_16th(color);
-			break;
-		case 18:
-			more = light_8th(color);
-			break;
-		case 19:
-			more = light_8th(color) + light_16th(color);
-			break;
-		case 20:
-			more = light_4th(color);
-			break;
-		case 21:
-			more = light_4th(color) + light_16th(color);
-			break;
-		case 22:
-			more = light_4th(color) + light_8th(color);
-			break;
-		case 23:
-			more = light_4th(color) + light_8th(color) + light_16th(color);
-			break;
-		case 24:
-			more = light_half(color);
-			break;
-		case 25:
-			more = light_half(color) + light_16th(color);
-			break;
-		case 26:
-			more = light_half(color) + light_8th(color);
-			break;
-		case 27:
-			more = light_half(color) + light_8th(color) + light_16th(color);
-			break;
-		case 28:
-			more = light_half(color) + light_4th(color);
-			break;
-		case 29:
-			more = light_half(color) + light_4th(color) + light_16th(color);
-			break;
-		case 30:
-			more = light_half(color) + light_4th(color) + light_8th(color);
-			break;
-		case 31:
-			more = light_half(color) + light_4th(color) + light_8th(color) + light_16th(color);
-			break;
-		case 32:
-			more = color;
-			break;
-		}
-
-		int low_bits = color & g_low_bit_mask;
-		int result = (color & g_inverted_low_bit_mask) + (more & g_inverted_low_bit_mask);
-
-		if (result & g_overflow_mask)
-		{
-			if (result & g_blue_overflow_mask)
-			{
-				result &= g_inverted_blue_overflow_mask;
-				result |= g_blue_16_bit_mask;
-			}
-			if (result & g_green_overflow_mask)
-			{
-				result &= g_inverted_green_overflow_mask;
-				result |= g_green_16_bit_mask;
-			}
-			if (result & g_red_overflow_mask)
-			{
-				result &= g_inverted_red_overflow_mask;
-				result |= g_red_16_bit_mask;
-			}
-		}
-		return result | low_bits;
-	}
 }
 
 VA(0x00709800, 0x1d)
@@ -980,6 +1283,702 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 	}
 }
 
+VA(0x0070bb20, 0x17b8)
+void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short const* palette,
+                         t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& pos,
+                         t_screen_rect const& clip_rect, t_quad<int> const& heights, t_quad<int> const& light,
+                         t_transition_mask const& mask)
+{
+	assert(is_normalized(clip_rect));
+
+	if (mask.get_bits() != 1)
+	{
+		draw_adventure_tile_4_bit_mask(source, palette, bitmap, pos, clip_rect, heights, light, mask);
+		return;
+	}
+
+	int left_y = pos.y - heights.left + 16;
+	int top_y = pos.y - heights.top;
+	int right_y = pos.y - heights.right + 16;
+	int bottom_y = pos.y - heights.bottom + 32;
+
+	t_screen_rect draw_rect;
+
+	draw_rect.left = pos.x;
+	draw_rect.top = top_y < left_y ? top_y : left_y;
+	draw_rect.right = pos.x + 32;
+	draw_rect.bottom = bottom_y > left_y ? bottom_y : left_y;
+	if (intersect(draw_rect, clip_rect))
+	{
+		draw_rect = intersection(draw_rect, clip_rect);
+
+		int start_column = draw_rect.left - pos.x;
+		int stop_column = draw_rect.right - pos.x;
+		int top_light_step = (light.top - light.left) / 32;
+		int bottom_light_step = (light.bottom - light.left) / 32;
+		int top_light = light.left + top_light_step * start_column;
+		int bottom_light = light.left + bottom_light_step * start_column;
+		bool is_odd_column = ((draw_rect.left - pos.x) & 1) != 0;
+
+		for (int column = start_column; column < stop_column; column++)
+		{
+			unsigned long column_mask = mask.get_column_mask(column);
+
+			if (column_mask != 0)
+			{
+				int start_y = top_y + (left_y - top_y) * (32 - column - 1) / 32;
+				int stop_y = left_y + (bottom_y - left_y) * column / 32;
+				int height = stop_y - start_y;
+
+				if (start_y < draw_rect.bottom && stop_y > draw_rect.top && height > 0)
+				{
+					int start_row = (32 - column - 1) / 2;
+					int texture_height = 32 - start_row * 2 - 1;
+
+					unsigned char const* source_ptr = source.get_column_ptr(column);
+					bool is_transparent = true;
+					int light_step = (bottom_light - top_light) / height;
+					int pixel_light = top_light;
+					int count = *source_ptr++;
+					int y;
+					int error;
+
+					if (start_y > draw_rect.top)
+					{
+						y = start_y;
+						error = height;
+					}
+					else
+					{
+						y = draw_rect.top;
+
+						int skipped = y - start_y;
+
+						pixel_light += skipped * light_step;
+
+						int source_skipped = skipped * texture_height / height;
+
+						error = (source_skipped + 1) * height - skipped * texture_height;
+						column_mask >>= source_skipped;
+						while (true)
+						{
+							if (count > source_skipped)
+							{
+								if (!is_transparent)
+									source_ptr += source_skipped;
+								count -= source_skipped;
+								break;
+							}
+							if (!is_transparent)
+								source_ptr += count;
+							source_skipped -= count;
+							count = *source_ptr++;
+							is_transparent = !is_transparent;
+						}
+					}
+					if (column_mask != 0)
+					{
+						bool is_odd_row = ((y - pos.y) & 1) != 0;
+						unsigned short* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column;
+						int row_stop = stop_y < draw_rect.bottom ? stop_y : draw_rect.bottom;
+						int row_count = row_stop - y;
+
+						while (true)
+						{
+							if (is_transparent)
+							{
+								column_mask >>= count;
+								error += count * height;
+								if (error > height)
+								{
+									int rows = (error - height + texture_height - 1) / texture_height;
+
+									if (rows > 0)
+									{
+										error -= rows * texture_height;
+										dest_ptr = bitmap.advance_line(dest_ptr, rows);
+										pixel_light += rows * light_step;
+										is_odd_row = ((rows + is_odd_row) & 1) != 0;
+										row_count -= rows;
+									}
+								}
+							}
+							else
+							{
+								for (int i = count; i > 0; i--)
+								{
+									while (error > 0)
+									{
+										if (column_mask & 1)
+											*dest_ptr = do_apply_lighting(palette[*source_ptr], pixel_light, is_odd_row, is_odd_column);
+										row_count--;
+										if (row_count <= 0)
+											break;
+										dest_ptr = bitmap.advance_line(dest_ptr);
+										pixel_light += light_step;
+										is_odd_row = !is_odd_row;
+										error -= texture_height;
+									}
+									if (row_count <= 0)
+										break;
+									source_ptr++;
+									column_mask >>= 1;
+									error += height;
+								}
+							}
+							if (row_count <= 0 || column_mask == 0)
+								break;
+							count = *source_ptr++;
+							is_transparent = !is_transparent;
+						}
+					}
+				}
+			}
+			top_light += top_light_step;
+			bottom_light += bottom_light_step;
+			is_odd_column = !is_odd_column;
+		}
+	}
+
+	draw_rect.left = pos.x + 32;
+	draw_rect.top = top_y < right_y ? top_y : right_y;
+	draw_rect.right = pos.x + 64;
+	draw_rect.bottom = bottom_y > right_y ? bottom_y : right_y;
+	if (intersect(draw_rect, clip_rect))
+	{
+		draw_rect = intersection(draw_rect, clip_rect);
+
+		int start_column = draw_rect.left - pos.x - 32;
+		int stop_column = draw_rect.right - pos.x - 32;
+		int top_light_step = (light.right - light.top) / 32;
+		int bottom_light_step = (light.right - light.bottom) / 32;
+		int top_light = light.top + top_light_step * start_column;
+		int bottom_light = light.bottom + bottom_light_step * start_column;
+		bool is_odd_column = ((draw_rect.left - pos.x) & 1) != 0;
+
+		for (int column = start_column; column < stop_column; column++)
+		{
+			unsigned long column_mask = mask.get_column_mask(column + 32);
+
+			if (column_mask != 0)
+			{
+				int start_y = top_y + (right_y - top_y) * column / 32;
+				int stop_y = right_y + (bottom_y - right_y) * (32 - column - 1) / 32;
+				int height = stop_y - start_y;
+
+				if (start_y < draw_rect.bottom && stop_y > draw_rect.top && height > 0)
+				{
+					int start_row = column / 2;
+					int texture_height = 32 - start_row * 2 - 1;
+
+					unsigned char const* source_ptr = source.get_column_ptr(column + 32);
+					bool is_transparent = true;
+					int light_step = (bottom_light - top_light) / height;
+					int pixel_light = top_light;
+					int count = *source_ptr++;
+					int y;
+					int error;
+
+					if (start_y > draw_rect.top)
+					{
+						y = start_y;
+						error = height;
+					}
+					else
+					{
+						y = draw_rect.top;
+
+						int skipped = y - start_y;
+
+						pixel_light += skipped * light_step;
+
+						int source_skipped = skipped * texture_height / height;
+
+						error = (source_skipped + 1) * height - skipped * texture_height;
+						column_mask >>= source_skipped;
+						while (true)
+						{
+							if (count > source_skipped)
+							{
+								if (!is_transparent)
+									source_ptr += source_skipped;
+								count -= source_skipped;
+								break;
+							}
+							if (!is_transparent)
+								source_ptr += count;
+							source_skipped -= count;
+							count = *source_ptr++;
+							is_transparent = !is_transparent;
+						}
+					}
+					if (column_mask != 0)
+					{
+						bool is_odd_row = ((y - pos.y) & 1) != 0;
+						unsigned short* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column + 32;
+						int row_stop = stop_y < draw_rect.bottom ? stop_y : draw_rect.bottom;
+						int row_count = row_stop - y;
+
+						while (true)
+						{
+							if (is_transparent)
+							{
+								column_mask >>= count;
+								error += count * height;
+								if (error > height)
+								{
+									int rows = (error - height + texture_height - 1) / texture_height;
+
+									if (rows > 0)
+									{
+										error -= rows * texture_height;
+										dest_ptr = bitmap.advance_line(dest_ptr, rows);
+										pixel_light += rows * light_step;
+										is_odd_row = ((rows + is_odd_row) & 1) != 0;
+										row_count -= rows;
+									}
+								}
+							}
+							else
+							{
+								for (int i = count; i > 0; i--)
+								{
+									while (error > 0)
+									{
+										if (column_mask & 1)
+											*dest_ptr = do_apply_lighting(palette[*source_ptr], pixel_light, is_odd_row, is_odd_column);
+										row_count--;
+										if (row_count <= 0)
+											break;
+										dest_ptr = bitmap.advance_line(dest_ptr);
+										pixel_light += light_step;
+										is_odd_row = !is_odd_row;
+										error -= texture_height;
+									}
+									if (row_count <= 0)
+										break;
+									source_ptr++;
+									column_mask >>= 1;
+									error += height;
+								}
+							}
+							if (row_count <= 0 || column_mask == 0)
+								break;
+							count = *source_ptr++;
+							is_transparent = !is_transparent;
+						}
+					}
+				}
+			}
+			top_light += top_light_step;
+			bottom_light += bottom_light_step;
+			is_odd_column = !is_odd_column;
+		}
+	}
+}
+
+VA(0x0070d2e0, 0x15d8)
+void draw_adventure_tile(t_composite_tile_texture const& source,
+                         t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& pos,
+                         t_screen_rect const& clip_rect, t_quad<int> const& heights, t_quad<int> const& light,
+                         t_transition_mask const& mask)
+{
+	assert(is_normalized(clip_rect));
+
+	int left_y = pos.y - heights.left + 16;
+	int top_y = pos.y - heights.top;
+	int right_y = pos.y - heights.right + 16;
+	int bottom_y = pos.y - heights.bottom + 32;
+
+	t_screen_rect draw_rect;
+
+	draw_rect.left = pos.x;
+	draw_rect.top = top_y < left_y ? top_y : left_y;
+	draw_rect.right = pos.x + 32;
+	draw_rect.bottom = bottom_y > left_y ? bottom_y : left_y;
+	if (intersect(draw_rect, clip_rect))
+	{
+		draw_rect = intersection(draw_rect, clip_rect);
+
+		int start_column = draw_rect.left - pos.x;
+		int stop_column = draw_rect.right - pos.x;
+		int top_light_step = (light.top - light.left) / 32;
+		int bottom_light_step = (light.bottom - light.left) / 32;
+		int top_light = light.left + top_light_step * start_column;
+		int bottom_light = light.left + bottom_light_step * start_column;
+		bool is_odd_column = ((draw_rect.left - pos.x) & 1) != 0;
+
+		for (int column = start_column; column < stop_column; column++)
+		{
+			int start_y = top_y + (left_y - top_y) * (32 - column - 1) / 32;
+			int stop_y = left_y + (bottom_y - left_y) * column / 32;
+			int height = stop_y - start_y;
+
+			if (start_y < draw_rect.bottom && stop_y > draw_rect.top && height > 0)
+			{
+				int start_row = (32 - column - 1) / 2;
+				int texture_height = 32 - start_row * 2 - 1;
+
+				unsigned short const* source_ptr = source.get_column_ptr(column);
+				unsigned char const* mask_ptr = mask.get_column(column);
+				int mask_shift = 0;
+				int light_step = (bottom_light - top_light) / height;
+				int pixel_light = top_light;
+				int y;
+				int error;
+
+				if (start_y > draw_rect.top)
+				{
+					y = start_y;
+					error = 0;
+				}
+				else
+				{
+					y = draw_rect.top;
+
+					int skipped = y - start_y;
+
+					pixel_light += skipped * light_step;
+
+					int source_skipped = skipped * texture_height / height;
+
+					error = skipped * texture_height % height;
+					source_ptr += source_skipped;
+					mask_ptr += source_skipped >> 1;
+					if (source_skipped & 1)
+					{
+						mask_shift = 4 - mask_shift;
+						if (mask_shift == 0)
+							mask_ptr++;
+					}
+				}
+
+				bool is_odd_row = ((y - pos.y) & 1) != 0;
+				unsigned short* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column;
+				int row_stop = stop_y < draw_rect.bottom ? stop_y : draw_rect.bottom;
+				int row_count = row_stop - y;
+
+				while (true)
+				{
+					*dest_ptr = alpha_blend16(*dest_ptr, do_apply_lighting(*source_ptr, pixel_light, is_odd_row, is_odd_column),
+					                          (*mask_ptr >> mask_shift) & 15);
+					row_count--;
+					if (row_count <= 0)
+						break;
+					dest_ptr = bitmap.advance_line(dest_ptr);
+					pixel_light += light_step;
+					is_odd_row = !is_odd_row;
+					error += texture_height;
+					while (error >= height)
+					{
+						source_ptr++;
+						mask_shift = 4 - mask_shift;
+						if (mask_shift == 0)
+							mask_ptr++;
+						error -= height;
+					}
+				}
+			}
+			top_light += top_light_step;
+			bottom_light += bottom_light_step;
+			is_odd_column = !is_odd_column;
+		}
+	}
+
+	draw_rect.left = pos.x + 32;
+	draw_rect.top = top_y < right_y ? top_y : right_y;
+	draw_rect.right = pos.x + 64;
+	draw_rect.bottom = bottom_y > right_y ? bottom_y : right_y;
+	if (intersect(draw_rect, clip_rect))
+	{
+		draw_rect = intersection(draw_rect, clip_rect);
+
+		int start_column = draw_rect.left - pos.x - 32;
+		int stop_column = draw_rect.right - pos.x - 32;
+		int top_light_step = (light.right - light.top) / 32;
+		int bottom_light_step = (light.right - light.bottom) / 32;
+		int top_light = light.top + top_light_step * start_column;
+		int bottom_light = light.bottom + bottom_light_step * start_column;
+		bool is_odd_column = ((draw_rect.left - pos.x) & 1) != 0;
+
+		for (int column = start_column; column < stop_column; column++)
+		{
+			int start_y = top_y + (right_y - top_y) * column / 32;
+			int stop_y = right_y + (bottom_y - right_y) * (32 - column - 1) / 32;
+			int height = stop_y - start_y;
+
+			if (start_y < draw_rect.bottom && stop_y > draw_rect.top && height > 0)
+			{
+				int start_row = column / 2;
+				int texture_height = 32 - start_row * 2 - 1;
+
+				unsigned short const* source_ptr = source.get_column_ptr(column + 32);
+				unsigned char const* mask_ptr = mask.get_column(column + 32);
+				int mask_shift = 0;
+				int light_step = (bottom_light - top_light) / height;
+				int pixel_light = top_light;
+				int y;
+				int error;
+
+				if (start_y > draw_rect.top)
+				{
+					y = start_y;
+					error = 0;
+				}
+				else
+				{
+					y = draw_rect.top;
+
+					int skipped = y - start_y;
+
+					pixel_light += skipped * light_step;
+
+					int source_skipped = skipped * texture_height / height;
+
+					error = skipped * texture_height % height;
+					source_ptr += source_skipped;
+					mask_ptr += source_skipped >> 1;
+					if (source_skipped & 1)
+					{
+						mask_shift = 4 - mask_shift;
+						if (mask_shift == 0)
+							mask_ptr++;
+					}
+				}
+
+				bool is_odd_row = ((y - pos.y) & 1) != 0;
+				unsigned short* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column + 32;
+				int row_stop = stop_y < draw_rect.bottom ? stop_y : draw_rect.bottom;
+				int row_count = row_stop - y;
+
+				while (true)
+				{
+					*dest_ptr = alpha_blend16(*dest_ptr, do_apply_lighting(*source_ptr, pixel_light, is_odd_row, is_odd_column),
+					                          (*mask_ptr >> mask_shift) & 15);
+					row_count--;
+					if (row_count <= 0)
+						break;
+					dest_ptr = bitmap.advance_line(dest_ptr);
+					pixel_light += light_step;
+					is_odd_row = !is_odd_row;
+					error += texture_height;
+					while (error >= height)
+					{
+						source_ptr++;
+						mask_shift = 4 - mask_shift;
+						if (mask_shift == 0)
+							mask_ptr++;
+						error -= height;
+					}
+				}
+			}
+			top_light += top_light_step;
+			bottom_light += bottom_light_step;
+			is_odd_column = !is_odd_column;
+		}
+	}
+}
+
+VA(0x0070e8c0, 0x1430)
+void draw_adventure_tile(t_composite_tile_texture const& source,
+                         t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& pos,
+                         t_screen_rect const& clip_rect, t_quad<int> const& heights, t_quad<int> const& light,
+                         t_composite_transition_mask const& mask)
+{
+	assert(is_normalized(clip_rect));
+
+	int left_y = pos.y - heights.left + 16;
+	int top_y = pos.y - heights.top;
+	int right_y = pos.y - heights.right + 16;
+	int bottom_y = pos.y - heights.bottom + 32;
+
+	t_screen_rect draw_rect;
+
+	draw_rect.left = pos.x;
+	draw_rect.top = top_y < left_y ? top_y : left_y;
+	draw_rect.right = pos.x + 32;
+	draw_rect.bottom = bottom_y > left_y ? bottom_y : left_y;
+	if (intersect(draw_rect, clip_rect))
+	{
+		draw_rect = intersection(draw_rect, clip_rect);
+
+		int start_column = draw_rect.left - pos.x;
+		int stop_column = draw_rect.right - pos.x;
+		int top_light_step = (light.top - light.left) / 32;
+		int bottom_light_step = (light.bottom - light.left) / 32;
+		int top_light = light.left + top_light_step * start_column;
+		int bottom_light = light.left + bottom_light_step * start_column;
+		bool is_odd_column = ((draw_rect.left - pos.x) & 1) != 0;
+
+		for (int column = start_column; column < stop_column; column++)
+		{
+			unsigned long column_mask = mask.get_column_mask(column);
+
+			if (column_mask != 0)
+			{
+				int start_y = top_y + (left_y - top_y) * (32 - column - 1) / 32;
+				int stop_y = left_y + (bottom_y - left_y) * column / 32;
+				int height = stop_y - start_y;
+
+				if (start_y < draw_rect.bottom && stop_y > draw_rect.top && height > 0)
+				{
+					int start_row = (32 - column - 1) / 2;
+					int texture_height = 32 - start_row * 2 - 1;
+
+					unsigned short const* source_ptr = source.get_column_ptr(column);
+					int light_step = (bottom_light - top_light) / height;
+					int pixel_light = top_light;
+					int y;
+					int error;
+
+					if (start_y > draw_rect.top)
+					{
+						y = start_y;
+						error = 0;
+					}
+					else
+					{
+						y = draw_rect.top;
+
+						int skipped = y - start_y;
+
+						pixel_light += skipped * light_step;
+
+						int source_skipped = skipped * texture_height / height;
+
+						error = skipped * texture_height % height;
+						source_ptr += source_skipped;
+						column_mask >>= source_skipped;
+					}
+					if (column_mask != 0)
+					{
+						bool is_odd_row = ((y - pos.y) & 1) != 0;
+						unsigned short* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column;
+						int row_stop = stop_y < draw_rect.bottom ? stop_y : draw_rect.bottom;
+						int row_count = row_stop - y;
+
+						while (true)
+						{
+							if (column_mask & 1)
+								*dest_ptr = do_apply_lighting(*source_ptr, pixel_light, is_odd_row, is_odd_column);
+							row_count--;
+							if (row_count <= 0)
+								break;
+							dest_ptr = bitmap.advance_line(dest_ptr);
+							pixel_light += light_step;
+							is_odd_row = !is_odd_row;
+							error += texture_height;
+							while (error >= height)
+							{
+								source_ptr++;
+								column_mask >>= 1;
+								error -= height;
+							}
+							if (column_mask == 0)
+								break;
+						}
+					}
+				}
+			}
+			top_light += top_light_step;
+			bottom_light += bottom_light_step;
+			is_odd_column = !is_odd_column;
+		}
+	}
+
+	draw_rect.left = pos.x + 32;
+	draw_rect.top = top_y < right_y ? top_y : right_y;
+	draw_rect.right = pos.x + 64;
+	draw_rect.bottom = bottom_y > right_y ? bottom_y : right_y;
+	if (intersect(draw_rect, clip_rect))
+	{
+		draw_rect = intersection(draw_rect, clip_rect);
+
+		int start_column = draw_rect.left - pos.x - 32;
+		int stop_column = draw_rect.right - pos.x - 32;
+		int top_light_step = (light.right - light.top) / 32;
+		int bottom_light_step = (light.right - light.bottom) / 32;
+		int top_light = light.top + top_light_step * start_column;
+		int bottom_light = light.bottom + bottom_light_step * start_column;
+		bool is_odd_column = ((draw_rect.left - pos.x) & 1) != 0;
+
+		for (int column = start_column; column < stop_column; column++)
+		{
+			unsigned long column_mask = mask.get_column_mask(column + 32);
+
+			if (column_mask != 0)
+			{
+				int start_y = top_y + (right_y - top_y) * column / 32;
+				int stop_y = right_y + (bottom_y - right_y) * (32 - column - 1) / 32;
+				int height = stop_y - start_y;
+
+				if (start_y < draw_rect.bottom && stop_y > draw_rect.top && height > 0)
+				{
+					int start_row = column / 2;
+					int texture_height = 32 - start_row * 2 - 1;
+
+					unsigned short const* source_ptr = source.get_column_ptr(column + 32);
+					int light_step = (bottom_light - top_light) / height;
+					int pixel_light = top_light;
+					int y;
+					int error;
+
+					if (start_y > draw_rect.top)
+					{
+						y = start_y;
+						error = 0;
+					}
+					else
+					{
+						y = draw_rect.top;
+
+						int skipped = y - start_y;
+
+						pixel_light += skipped * light_step;
+
+						int source_skipped = skipped * texture_height / height;
+
+						error = skipped * texture_height % height;
+						source_ptr += source_skipped;
+						column_mask >>= source_skipped;
+					}
+					if (column_mask != 0)
+					{
+						bool is_odd_row = ((y - pos.y) & 1) != 0;
+						unsigned short* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column + 32;
+						int row_stop = stop_y < draw_rect.bottom ? stop_y : draw_rect.bottom;
+						int row_count = row_stop - y;
+
+						while (true)
+						{
+							if (column_mask & 1)
+								*dest_ptr = do_apply_lighting(*source_ptr, pixel_light, is_odd_row, is_odd_column);
+							row_count--;
+							if (row_count <= 0)
+								break;
+							dest_ptr = bitmap.advance_line(dest_ptr);
+							pixel_light += light_step;
+							is_odd_row = !is_odd_row;
+							error += texture_height;
+							while (error >= height)
+							{
+								source_ptr++;
+								column_mask >>= 1;
+								error -= height;
+							}
+							if (column_mask == 0)
+								break;
+						}
+					}
+				}
+			}
+			top_light += top_light_step;
+			bottom_light += bottom_light_step;
+			is_odd_column = !is_odd_column;
+		}
+	}
+}
+
 VA(0x0070fcf0, 0x748)
 void fill_adventure_tile_alpha_mask(unsigned char alpha, unsigned char background, t_abstract_bitmap<unsigned char>& bitmap,
                                     t_screen_point const& pos, t_screen_rect const& clip_rect,
@@ -1370,7 +2369,7 @@ void shade_adventure_tile_quarter(unsigned short color, t_abstract_bitmap<unsign
 						unsigned short* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column;
 
 						int row_stop = stop_y < draw_rect.bottom ? stop_y : draw_rect.bottom;
-							int row_count = row_stop - y;
+						int row_count = row_stop - y;
 
 						while (row_count > 0)
 						{
@@ -1417,7 +2416,7 @@ void shade_adventure_tile_quarter(unsigned short color, t_abstract_bitmap<unsign
 						unsigned short* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column + 32;
 
 						int row_stop = stop_y < draw_rect.bottom ? stop_y : draw_rect.bottom;
-							int row_count = row_stop - y;
+						int row_count = row_stop - y;
 
 						while (row_count > 0)
 						{

@@ -665,11 +665,6 @@ rva	kind	unit	name
 0x3d3ab0	function	-	?test@?$bitset@$06@std@@QBE_NI@Z
 0x3d8950	function	-	??Rt_combat_random_number_generator@@QAEIIHHH@Z
 0x3d8e40	function	-	??1t_string_pair@@QAE@XZ
-0x3da1a0	function	-	??0t_password_entry_listener@@QAE@XZ
-0x3da3b0	function	-	??1t_password_entry_listener@@QAE@XZ
-0x3da510	function	-	?add_player@t_password_entry_listener@@QAEXPAVt_player@@W4t_player_color@@@Z
-0x3da5f0	function	-	?remove_player@t_password_entry_listener@@QAEXW4t_player_color@@@Z
-0x3da6f0	function	-	?wait_for_passwords@t_password_entry_listener@@QAE_NXZ
 0x3dcb50	function	-	?get_subimage_count@t_placed_event_trigger@@$4PPPPPPPM@A@BEHXZ
 0x3e5c20	function	-	??1t_player_scroll_window@@UAE@XZ
 0x3e5f90	function	-	?bound_handler@@YA?AVt_handler@@AAVt_player_scroll_window@@P82@AEXXZ@Z
@@ -2444,7 +2439,6 @@ rva	kind	unit	name
 0x6aecd0	data	combat_user_action	_k_unknown_battlefield_size_1
 0x6aecd8	data	combat_user_action	_k_battlefield_size
 0x6aece0	data	combat_user_action	_k_tile_size
-0x6aed20	data	-	?k_text_communications_failure@@3Vt_external_string@@B
 0x6af010	data	combat_window	_k_unknown_battlefield_size_4
 0x6af018	data	combat_window	_k_half_battlefield_cell
 0x6af020	data	combat_window	_k_unknown_battlefield_size_2

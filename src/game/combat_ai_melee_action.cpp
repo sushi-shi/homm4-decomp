@@ -664,10 +664,11 @@ static void mark_path_area(t_isometric_map<bool>& map, t_combat_creature const& 
 {
 	t_combat_path_finder& path_finder = creature.get_path_finder(true);
 	t_combat_path         path;
+	int                   i;
 
 	if (!path_finder.get_path(position, path))
 		return;
-	for (int i = 0; i < path.size(); i++)
+	for (i = 0; i < path.size(); i++)
 		mark_path_cell(map, creature, path[i]);
 }
 

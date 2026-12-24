@@ -1533,6 +1533,7 @@ rva	name	reason
 0xf0ac0	??1?$t_copy_on_write_ptr@V?$vector@Ut_object_subimage_info@t_adventure_map_view_cell@@V?$allocator@Ut_object_subimage_info@t_adventure_map_view_cell@@@std@@@std@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_map
 0xf0ac0	??1?$t_copy_on_write_ptr@V?$vector@Vt_shroud_transition@@V?$allocator@Vt_shroud_transition@@@std@@@std@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_map
 0xf0af0	?get@?$t_basic_isometric_map@Vt_isometric_tile_map_base@@V?$t_copy_on_write_ptr@V?$vector@Vt_shroud_transition@@V?$allocator@Vt_shroud_transition@@@std@@@std@@@@@@QBEABV?$t_copy_on_write_ptr@V?$vector@Vt_shroud_transition@@V?$allocator@Vt_shroud_transition@@@std@@@std@@@@ABUt_level_map_point_2d@@@Z	equal bodies and references; the copy that was kept stands in adventure_map
+0xf0af0	?get@?$t_basic_isometric_map@Vt_isometric_vertex_map_base@@Vt_battlefield_terrain_tile_vertex@@@@QAEAAVt_battlefield_terrain_tile_vertex@@ABUt_level_map_point_2d@@@Z	equal bodies and references; the copy that was kept stands in adventure_map
 0xf0d70	??4?$t_copy_on_write_ptr@V?$vector@Vt_shroud_transition@@V?$allocator@Vt_shroud_transition@@@std@@@std@@@@QAEAAV0@ABV0@@Z	equal bodies and references; the copy that was kept stands in adventure_map
 0xf0ec0	?get@@YADAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	equal bodies and references; the copy that was kept stands in adventure_map
 0xf0ec0	?get@@YA_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	equal bodies and references; the copy that was kept stands in adventure_map
@@ -2250,6 +2251,7 @@ rva	name	reason
 0x184570	?resize@?$vector@_NV?$allocator@_N@std@@@std@@QAEXIAB_N@Z	equal bodies and references; the copy that was kept stands in battlefield_passablity_map
 0x185150	??1?$t_abstract_cache@Vt_battlefield_preset_map_in_game@@@@UAE@XZ	equal bodies and references; the copy that was kept stands here under the name of battlefield_preset_map_cache
 0x1857e0	??0t_abstract_tile@@QAE@XZ	equal bodies and references; the copy that was kept stands in battlefield_terrain_map
+0x185860	??0t_isometric_vertex_map_base@@IAE@XZ	equal bodies and references; the copy that was kept is the one of t_isometric_tile_map_base
 0x185da0	?get_tile@t_battlefield_terrain_map@@QBEABVt_battlefield_terrain_tile@@ABUt_map_point_2d@@@Z	equal bodies and references; the copy that was kept stands in battlefield_terrain_map
 0x185e10	?get_tile_vertex@t_battlefield_terrain_map@@QAEAAVt_battlefield_terrain_tile_vertex@@ABUt_map_point_2d@@@Z	equal bodies and references; the copy that was kept stands in battlefield_terrain_map
 0x186840	??1?$t_terrain_map_adapter@Vt_impl@t_battlefield_terrain_map@@@transition_calculator_details@@QAE@XZ	equal bodies and references; the copy that was kept stands in battlefield_terrain_map

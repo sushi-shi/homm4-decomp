@@ -25,6 +25,7 @@ public:
 	{
 		return static_cast<t_material>(get_major_subtype());
 	}
+	int get_production(t_material material) const;
 	int get_production() const;
 
 	virtual void  activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction, t_adventure_frame* frame);

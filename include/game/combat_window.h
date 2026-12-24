@@ -6,7 +6,6 @@
 
 #include <list>
 
-#include "battlefield.h"
 #include "bitmap_group.h"
 #include "cached_ptr.h"
 #include "combat_action_message.h"
@@ -20,6 +19,7 @@
 #include "window.h"
 
 class t_army;
+class t_battlefield;
 class t_battlefield_creator;
 class t_battlefield_terrain_map;
 class t_battlefield_window;
@@ -27,6 +27,7 @@ class t_bitmap_layer_window;
 class t_button;
 class t_chat_window;
 class t_combat_action_message_displayer;
+class t_combat_creature;
 class t_combat_creature_icon;
 class t_combat_target;
 class t_combat_termination_listener;
@@ -35,6 +36,7 @@ class t_saved_combat;
 class t_spell_icon_window;
 class t_text_window;
 class t_toggle_button;
+struct t_map_point_2d;
 struct t_combat_escape_data;
 
 class t_combat_window : public t_window, public t_network_message_processor
@@ -101,6 +103,10 @@ public:
 	{
 		return defender ? m_is_defender || !m_is_network_game : !m_is_defender;
 	}
+	bool is_defender() const
+	{
+		return m_is_defender;
+	}
 	// Whether the side is played on another computer. The name is a guess.
 	bool is_remote(bool defender) const
 	{
@@ -152,8 +158,15 @@ private:
 	void create_displays(t_window* background);
 	void defend_click(t_button* button);
 	void initialize();
+	void net_action_started(t_network_message* message);
+	void net_auto_combat_off(t_network_message* message);
+	void net_begin_move(t_network_message* message);
+	void net_begin_ranged_attack(t_network_message* message);
 	void net_cast_spell(t_network_message* message);
 	void net_drop_player(t_network_message* message);
+	void net_first_action_received(t_network_message* message);
+	void net_move_to_attack(t_network_message* message);
+	void net_retreat();
 	void net_send_first_action_received();
 	void net_surrender_requested(t_network_message* message);
 	void options_click(t_button* button);

@@ -73,20 +73,6 @@ t_dialog_magic_gem::t_dialog_magic_gem(t_adventure_frame* frame)
 {
 }
 
-// Evidence: the first dialog calls the functions of the window that it copies in the handler below, so it takes the loop
-// from a function of its own.
-inline void t_dialog_magic_gem::update_hero()
-{
-	for (int i = 0; i < m_hero_window->get_count(); i++)
-	{
-		if (m_hero_window->is_enabled(i) && m_hero_window->is_selected(i))
-		{
-			m_hero = m_hero_window->get_creature(i)->get_hero();
-			m_hero_index = i;
-		}
-	}
-}
-
 VA(0x006c0250, 0x1320)
 void t_dialog_magic_gem::init_dialog(std::vector<t_hero*> const& heroes, t_magic_gem_type type,
                                      t_stationary_adventure_object& object)
@@ -119,10 +105,12 @@ void t_dialog_magic_gem::init_dialog(std::vector<t_hero*> const& heroes, t_magic
 
 	t_screen_rect ring_rect = m_bitmaps->find("hero_rings")->get_rect();
 
-	position = ring_rect.top_left() + t_screen_point(ring_rect.width() / 2 - m_hero_window->get_width() / 2, 0);
-	m_hero_window->move(position);
+	int window_width = m_hero_window->get_width();
+	int ring_width = ring_rect.width();
+
+	m_hero_window->move(ring_rect.top_left() + t_screen_point(ring_width / 2 - window_width / 2, 0));
 	m_hero_index = 0;
-	update_hero();
+	hero_selection_change(0, 0);
 
 	rect = m_bitmaps->find("title")->get_rect() + origin;
 	text_window = new t_text_window(get_font(18), rect, this, object.get_text("name"), t_pixel_24(0, 0, 0), false, false);
@@ -190,7 +178,14 @@ void t_dialog_magic_gem::init_dialog(std::vector<t_hero*> const& heroes, t_magic
 VA(0x006c1570, 0x6e)
 void t_dialog_magic_gem::hero_selection_change(t_creature_select_window* window, t_creature_stack* creature)
 {
-	update_hero();
+	for (int i = 0; i < m_hero_window->get_count(); i++)
+	{
+		if (m_hero_window->is_enabled(i) && m_hero_window->is_selected(i))
+		{
+			m_hero = m_hero_window->get_creature(i)->get_hero();
+			m_hero_index = i;
+		}
+	}
 }
 
 // Only the bonus counts: neither the dialog nor the text is ever shown.
@@ -209,4 +204,11 @@ void t_dialog_magic_gem::cancel_click(t_button* button)
 {
 	m_modal_result = 0;
 	close(true);
+}
+
+// Folded with t_dialog_choose_lord::close_dialog.
+void t_dialog_magic_gem::close_dialog()
+{
+	if (is_open())
+		cancel_click(0);
 }

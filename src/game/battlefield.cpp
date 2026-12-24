@@ -226,7 +226,7 @@ t_combat_action_message const& t_battlefield::t_missile_strike_data::get_message
 }
 
 DATA(0x00aa12b8)
-static t_animation_cache const k_spell_cursor("cursor.combat.cast_spell");
+extern t_animation_cache const k_spell_cursor("cursor.combat.cast_spell");
 DATA(0x00aa12b0)
 static t_bitmap_group_cache const k_spell_cannot_cast_cursor("cursor.combat.no_cast");
 DATA(0x00aa12a8)

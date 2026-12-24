@@ -117,13 +117,15 @@ bool t_single_use_object::are_all_heroes_ineligible(t_army* army) const
 VA(0x00849eb0, 0x81)
 bool t_single_use_object::visited() const
 {
-	t_army* army = get_adventure_frame()->get_selected_army();
-	bool    has_visitor = false;
-	bool    has_all = true;
+	t_adventure_frame* frame = get_adventure_frame();
+	t_army*            army = frame->get_selected_army();
+	bool               has_visitor = false;
+	bool               has_all = true;
+	int                i;
 
 	if (army == 0)
 		return false;
-	for (int i = 0; i < t_creature_array::k_size; i++)
+	for (i = 0; i < t_creature_array::k_size; i++)
 	{
 		t_hero* hero = (*army)[i].get_hero();
 

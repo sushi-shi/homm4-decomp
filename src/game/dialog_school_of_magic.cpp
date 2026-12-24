@@ -96,12 +96,12 @@ void t_dialog_school_of_magic::init_dialog(std::vector<t_hero*> const& heroes, t
 	text = object.get_text("name");
 	rect = m_bitmaps->find("text_title")->get_rect();
 	text_window = new t_text_window(get_font(22), rect, this, text, t_pixel_24(0, 0, 0), false, false);
-	text_window->set_justification(k_justify_center);
+	text_window->set_center_horizontal(true);
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	text = object.get_text("initial");
 	rect = m_bitmaps->find("text_dialog")->get_rect() + origin;
 	text_window = new t_text_window(get_font(18), rect, background, text, t_pixel_24(0, 0, 0), false, false);
-	text_window->set_justification(k_justify_center);
+	text_window->set_center_horizontal(true);
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	rect = m_bitmaps->find("text_gold")->get_rect() + origin;
 	m_price_window = new t_text_window(get_font(rect.height()), rect, background, format_string("%i", m_price),
@@ -109,8 +109,8 @@ void t_dialog_school_of_magic::init_dialog(std::vector<t_hero*> const& heroes, t
 	m_price_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	m_price_window->set_justification(k_justify_center);
 
-	t_counted_ptr<t_button> held_button; // keeps the last button until the end of the function
-	t_skill                 skill;
+	t_skill                skill;
+	t_handler_1<t_button*> handler;
 
 	skill.type = m_skills[0];
 	skill.mastery = k_mastery_basic;
@@ -119,7 +119,7 @@ void t_dialog_school_of_magic::init_dialog(std::vector<t_hero*> const& heroes, t
 	text = get_name(skill);
 	rect = m_bitmaps->find("text_icon_1")->get_rect() + origin;
 	text_window = new t_text_window(get_font(rect.height() / 2), rect, background, text, t_pixel_24(0, 0, 0), false, false);
-	text_window->set_justification(k_justify_center);
+	text_window->set_center_horizontal(true);
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	skill.type = m_skills[1];
 	skill.mastery = k_mastery_basic;
@@ -128,7 +128,7 @@ void t_dialog_school_of_magic::init_dialog(std::vector<t_hero*> const& heroes, t
 	text = get_name(skill);
 	rect = m_bitmaps->find("text_icon_2")->get_rect() + origin;
 	text_window = new t_text_window(get_font(rect.height() / 2), rect, background, text, t_pixel_24(0, 0, 0), false, false);
-	text_window->set_justification(k_justify_center);
+	text_window->set_center_horizontal(true);
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 
 	position = m_bitmaps->find("hero_portraits")->get_rect().top_left() + origin;
@@ -143,14 +143,14 @@ void t_dialog_school_of_magic::init_dialog(std::vector<t_hero*> const& heroes, t
 
 	position = m_bitmaps->find("purchase_icon")->get_rect().top_left() + origin;
 	m_buy_button = new t_button(k_learn_button.get(), position, background, "");
-	m_buy_button->set_click_handler(bound_handler(*this, &t_dialog_school_of_magic::buy_clicked));
-	held_button = m_buy_button;
+	handler = bound_handler(*this, &t_dialog_school_of_magic::buy_clicked);
+	m_buy_button->set_click_handler(handler);
 	set_help(m_buy_button, help, "learn");
 	m_buy_button->add_hotkey(t_key_event(k_hotkey_buy.c_str()[0], 0));
 	position = m_bitmaps->find("close_button")->get_rect().top_left() + origin;
 	button = new t_button(g_ok_button.get(), position, background, "");
-	button->set_click_handler(bound_handler(*this, &t_dialog_school_of_magic::close_clicked));
-	held_button = button;
+	handler = bound_handler(*this, &t_dialog_school_of_magic::close_clicked);
+	button->set_click_handler(handler);
 	set_help(button, help, "ok");
 	button->add_hotkey(t_key_event(k_key_enter, 0));
 
@@ -270,4 +270,11 @@ void t_dialog_school_of_magic::close_clicked(t_button* button)
 {
 	m_modal_result = 0;
 	close(true);
+}
+
+// Folded with t_dialog_choose_lord::close_dialog.
+void t_dialog_school_of_magic::close_dialog()
+{
+	if (is_open())
+		close_clicked(0);
 }

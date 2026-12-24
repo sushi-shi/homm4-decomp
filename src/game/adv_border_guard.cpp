@@ -24,6 +24,9 @@ namespace
 {
 	DATA(0x00a8ef3c)
 	t_register_with_type<t_adv_border_guard> k_registration(k_adv_object_border_guard);
+
+	DATA(0x00973bc0)
+	float const k_value_with_key = 1500.0f;
 }
 
 VA(0x00439530, 0x11b)
@@ -100,28 +103,25 @@ VA(0x00439d70, 0x34a)
 void remove_chains(t_adventure_object& object)
 {
 	t_adventure_map*                              map = object.get_map();
+	t_level_map_point_2d                          position;
+	t_map_point_2d                                size;
+	t_map_point_2d                                offset;
+	t_level_map_point_2d                          neighbor;
 	std::list<t_counted_ptr<t_adventure_object> > objects;
 
 	objects.push_back(&object);
 	while (!objects.empty())
 	{
-		t_level_map_point_2d position = objects.back()->get_position();
-		t_map_point_2d       size = objects.back()->get_footprint().get_size();
-		int                  row;
-		int                  column;
-
+		position = objects.back()->get_position();
+		size = objects.back()->get_footprint().get_size();
 		objects.pop_back();
-		for (row = -1; row <= size.row; row++)
+		for (offset.row = -1; offset.row <= size.row; offset.row++)
 		{
-			for (column = -1; column <= size.column; column++)
+			for (offset.column = -1; offset.column <= size.column; offset.column++)
 			{
-				if ((row == -1 || row == size.row) && (column == -1 || column == size.column))
+				if ((offset.row == -1 || offset.row == size.row) && (offset.column == -1 || offset.column == size.column))
 					continue;
-
-				t_level_map_point_2d neighbor = position;
-
-				neighbor.row += row;
-				neighbor.column += column;
+				neighbor = position + offset;
 				if (!map->is_valid(neighbor))
 					continue;
 
@@ -130,10 +130,13 @@ void remove_chains(t_adventure_object& object)
 
 				while (i--)
 				{
-					t_adventure_object&            adv_object = map->get_adv_object(tile.get_intersecting_object_id(i));
+					int                            id = tile.get_intersecting_object_id(i);
+					t_adventure_object&            adv_object = map->get_adv_object(id);
 					t_stationary_adventure_object* link = dynamic_cast<t_stationary_adventure_object*>(&adv_object);
 
-					if (link != 0 && link->get_type().get() == k_adv_object_chain)
+					if (link == 0)
+						continue;
+					if (link->get_type().get() == k_adv_object_chain)
 					{
 						objects.push_back(link);
 						link->destroy();
@@ -162,6 +165,6 @@ VA(0x0043a140, 0x34)
 float t_adv_border_guard::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
 {
 	if (army.get_owner()->has_key(m_color))
-		return 1500;
+		return k_value_with_key;
 	return 0;
 }

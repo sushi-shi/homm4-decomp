@@ -11,8 +11,11 @@
 #include "external_string.h"
 #include "footprint.h"
 #include "isometric_map.h"
-#include "metatile_texture.h"
 #include "static_vector.h"
+#include "tile_size.h"
+#include "transition_coordinates.h"
+#include "transition_mask.h"
+#include "transitions.h"
 #include "va.h"
 
 // The objects are found by the part of the view that they are drawn in: the view is divided into cells, and each cell has a
@@ -126,7 +129,7 @@ namespace
 
 			if ((m_count & k_level_2_mask) == 0)
 				level_2.push_back(t_obj_info_vector_ptr());
-			infos = &*level_2.back();
+			infos = level_2.back().get();
 		}
 		else
 		{
@@ -135,7 +138,7 @@ namespace
 			std::vector<t_obj_info_vector_ptr>& level_2 = *level_1.back();
 
 			level_2.push_back(t_obj_info_vector_ptr());
-			infos = &*level_2.back();
+			infos = level_2.back().get();
 		}
 		infos->push_back(t_object_info());
 		m_count++;
@@ -195,17 +198,20 @@ namespace
 	VA(0x004052a0, 0xa1)
 	t_adventure_map_view_cell& t_adventure_map_view_cell_grid::get(t_screen_point const& point)
 	{
-		t_screen_point block;
+		t_screen_point block(point);
 		t_screen_point cell;
-		int            x = point.x - m_top_left.x;
-		int            y = point.y - m_top_left.y;
 
-		cell.x = x % k_block_size;
-		cell.y = y % k_block_size;
-		block.x = x / k_block_size;
-		block.y = y / k_block_size;
-		assert(x >= 0 && y >= 0);
-		return (*(*m_blocks)[block.y * m_width + block.x])[cell.y][cell.x];
+		block -= m_top_left;
+		cell.x = block.x % k_block_size;
+		cell.y = block.y % k_block_size;
+		block.x /= k_block_size;
+		block.y /= k_block_size;
+		assert(block.x >= 0 && block.y >= 0 && block.x < m_width);
+
+		int index = block.y * m_width + block.x;
+
+		assert(index < m_blocks->size());
+		return (*(*m_blocks)[index])[cell.y][cell.x];
 	}
 
 	t_adventure_map_view_cell const& t_adventure_map_view_cell_grid::get(t_screen_point const& point) const
@@ -248,22 +254,34 @@ namespace
 	inline bool is_under_fog_of_war_helper(t_abstract_adventure_map const& adventure_map, int team,
 	                                       t_level_map_point_2d const& point, t_map_point_2d const& size, t_test test)
 	{
-		if (team < 0)
-			return false;
+		int first_row = 0;
 
-		int                  first_row = std::_cpp_max(point.row, 0);
-		int                  last_row = std::_cpp_min(point.row + size.row, adventure_map.get_size());
-		t_level_map_point_2d cell;
+		if (point.row > first_row)
+			first_row = point.row;
 
-		cell.level = point.level;
+		int last_row = adventure_map.get_size();
+
+		if (point.row + size.row < last_row)
+			last_row = point.row + size.row;
+
+		t_map_point_2d cell;
+
 		for (cell.row = first_row; cell.row < last_row; cell.row++)
 		{
-			int first_column = std::_cpp_max(point.column, adventure_map.get_row_start(cell.row));
-			int last_column = std::_cpp_min(point.column + size.column, adventure_map.get_row_end(cell.row));
+			int first_column = adventure_map.get_row_start(cell.row);
 
+			if (point.column > first_column)
+				first_column = point.column;
+
+			int last_column = adventure_map.get_row_end(cell.row);
+
+			if (point.column + size.column < last_column)
+				last_column = point.column + size.column;
 			for (cell.column = first_column; cell.column < last_column; cell.column++)
 			{
-				if (test(adventure_map.get_tile(cell).get_visibility(team)))
+				t_abstract_adventure_tile const& tile = adventure_map.get_tile(t_level_map_point_2d(cell, point.level));
+
+				if (test(tile.get_visibility(team)))
 					return false;
 			}
 		}
@@ -301,6 +319,33 @@ int const* t_adventure_map_view_cell::shadow_insert(int object_id)
 	std::vector<int>& new_shadows = *m_shadows;
 
 	return new_shadows.insert(new_shadows.begin() + index, object_id);
+}
+
+// A tile of water is land too if the land next to it reaches far enough into it.
+VA(0x00405350, 0x96)
+bool t_abstract_adventure_tile::is_land() const
+{
+	if (get_terrain() != k_terrain_water && get_terrain() != k_terrain_river)
+		return true;
+
+	std::vector<t_terrain_transition> const& transitions = get_terrain_transition_vector();
+	int                                      sides = 0;
+	int                                      i = transitions.size();
+
+	while (i--)
+	{
+		t_terrain_type terrain = transitions[i].get_terrain();
+
+		if (terrain != k_terrain_water && terrain != k_terrain_river)
+		{
+			t_terrain_transition transition = transitions[i];
+			int                  code = translate_transition_code(g_transition_masks[transition.get_mask_set()][transition.get_id()].get_code());
+
+			if (code <= 255) // no corner
+				sides |= code;
+		}
+	}
+	return is_land_transition_code(sides);
 }
 
 VA(0x004053f0, 0x9b)
@@ -398,7 +443,7 @@ void t_abstract_adventure_map::init(t_params const& params)
 
 	properties.m_size = params.size;
 	properties.m_num_levels = params.num_levels;
-	properties.m_view_size.x = properties.m_size * k_adventure_tile_height * 2 / 2;
+	properties.m_view_size.x = properties.m_size * k_adventure_tile_width / 2;
 	properties.m_view_size.y = properties.m_size * k_adventure_tile_height / 2;
 	properties.m_terrain_random_seed = params.terrain_random_seed;
 	properties.m_map_name = k_default_map_name;
@@ -426,9 +471,9 @@ void t_abstract_adventure_map::init(t_params const& params)
 		}
 	}
 
-	t_screen_point const& view_size = m_impl.get_const()->m_properties.get_const()->m_view_size;
-	t_screen_rect         view_cell_rect(0, k_view_cell_top, (view_size.x + k_view_cell_size - 1) / k_view_cell_size,
-	                                     (view_size.y + k_view_cell_size - 1) / k_view_cell_size);
+	t_screen_point view_size = get_view_size();
+	t_screen_rect  view_cell_rect(0, k_view_cell_top, (view_size.x + k_view_cell_size - 1) / k_view_cell_size,
+	                              (view_size.y + k_view_cell_size - 1) / k_view_cell_size);
 
 	impl.m_view_cell_grids->resize(get_num_levels(), t_adventure_map_view_cell_grid(view_cell_rect));
 }
@@ -454,7 +499,7 @@ void t_abstract_adventure_map::apply_height_map(t_isometric_vertex_map<int> cons
 
 	for (point.level = 0; point.level < num_levels; point.level++)
 	{
-		for (point.row = 0; point.row <= size; point.row++)
+		for (point.row = 0; point.row < size + 1; point.row++)
 		{
 			int row_end = get_vertex_row_end(point.row);
 
@@ -464,7 +509,7 @@ void t_abstract_adventure_map::apply_height_map(t_isometric_vertex_map<int> cons
 	}
 	for (point.level = 0; point.level < num_levels; point.level++)
 	{
-		for (point.row = 0; point.row <= size; point.row++)
+		for (point.row = 0; point.row < size + 1; point.row++)
 		{
 			int row_end = get_vertex_row_end(point.row);
 
@@ -509,8 +554,10 @@ int t_abstract_adventure_map::get_num_levels() const
 VA(0x00405e80, 0x33)
 int t_abstract_adventure_map::get_object_height(int object_id) const
 {
-	assert(object_id >= 0 && object_id < m_impl->m_object_infos.get_count());
-	return m_impl->m_object_infos[object_id].height;
+	t_impl const& impl = *m_impl;
+
+	assert(object_id >= 0 && object_id < impl.m_object_infos.get_count());
+	return impl.m_object_infos[object_id].height;
 }
 
 VA(0x00405ec0, 0x13)
@@ -609,17 +656,13 @@ bool t_abstract_adventure_map::is_vertex_valid(t_level_map_point_2d const& point
 VA(0x00406190, 0x5b)
 t_map_point_2d t_abstract_adventure_map::get_map_point(t_screen_point point) const
 {
-	t_impl::t_properties const& properties = *m_impl->m_properties;
-
-	return convert_screen_point_to_map(point, k_adventure_tile_height, properties.m_view_size, properties.m_size);
+	return convert_screen_point_to_map(point, k_adventure_tile_height, get_view_size(), get_size());
 }
 
 VA(0x004061f0, 0x4d)
 t_screen_point t_abstract_adventure_map::get_screen_point(t_map_point_2d point) const
 {
-	t_impl::t_properties const& properties = *m_impl->m_properties;
-
-	return convert_map_point_to_screen(point, k_adventure_tile_height, properties.m_view_size, properties.m_size);
+	return convert_map_point_to_screen(point, k_adventure_tile_height, get_view_size(), get_size());
 }
 
 VA(0x00406240, 0x83)
@@ -778,8 +821,10 @@ int t_abstract_adventure_map::compute_vertex_light(t_level_map_point_2d const& p
 
 unsigned t_abstract_adventure_map::get_object_placement_num(int object_id) const
 {
-	assert(object_id >= 0 && object_id < m_impl->m_object_infos.get_count());
-	return m_impl->m_object_infos[object_id].placement_num;
+	t_impl const& impl = *m_impl;
+
+	assert(object_id >= 0 && object_id < impl.m_object_infos.get_count());
+	return impl.m_object_infos[object_id].placement_num;
 }
 
 t_adventure_map_view_cell& t_abstract_adventure_map::get_view_cell(int level, t_screen_point point)
@@ -813,9 +858,9 @@ void t_abstract_adventure_map::set_num_levels(int level_count)
 		return;
 	m_impl->m_properties->m_num_levels = level_count;
 
-	t_screen_point const& view_size = m_impl.get_const()->m_properties.get_const()->m_view_size;
-	t_screen_rect         view_cell_rect(0, k_view_cell_top, (view_size.x + k_view_cell_size - 1) / k_view_cell_size,
-	                                     (view_size.y + k_view_cell_size - 1) / k_view_cell_size);
+	t_screen_point view_size = get_view_size();
+	t_screen_rect  view_cell_rect(0, k_view_cell_top, (view_size.x + k_view_cell_size - 1) / k_view_cell_size,
+	                              (view_size.y + k_view_cell_size - 1) / k_view_cell_size);
 
 	m_impl->m_view_cell_grids->resize(level_count, t_adventure_map_view_cell_grid(view_cell_rect));
 }
@@ -865,7 +910,7 @@ void t_abstract_adventure_map::stamp_object_image(int object_id)
 	{
 		subimage--;
 
-		int  subimage_depth = object.get_subimage_depth_offset(subimage) + depth;
+		int  subimage_depth = depth + object.get_subimage_depth_offset(subimage);
 		bool is_underlay = object.subimage_is_underlay(subimage);
 
 		t_screen_rect subimage_extent
@@ -883,9 +928,10 @@ void t_abstract_adventure_map::stamp_object_image(int object_id)
 				{
 					while (position != view_cell.object_subimage_begin())
 					{
-						t_adventure_map_view_cell::t_object_subimage_info const& other = position[-1];
+						int other_id = position[-1].object_id;
+						int other_subimage = position[-1].subimage;
 
-						if (get_const_object(other.object_id).subimage_is_underlay(other.subimage))
+						if (get_const_object(other_id).subimage_is_underlay(other_subimage))
 							break;
 						position--;
 					}
@@ -947,10 +993,12 @@ void t_abstract_adventure_map::unstamp_object_image(int object_id)
 				t_adventure_map_view_cell&                         view_cell = get_view_cell(object_pos.level, cell);
 				t_adventure_map_view_cell::t_object_subimage_info* position = view_cell.object_subimage_begin();
 
-				while (position->object_id != object_id || position->subimage != subimage)
+				for (;;)
 				{
-					position++;
 					assert(position != view_cell.object_subimage_end());
+					if (position->object_id == object_id && position->subimage == subimage)
+						break;
+					position++;
 				}
 				view_cell.object_subimage_erase(position);
 			}
@@ -1045,30 +1093,36 @@ int t_abstract_adventure_map::compute_height(t_abstract_adv_object const& object
 bool is_under_fog_of_war(t_abstract_adventure_map const& adventure_map, int team, t_level_map_point_2d const& point,
                          t_map_point_2d const& size)
 {
-	return is_under_fog_of_war_helper(adventure_map, team, point, size, t_test_visible());
+	return team >= 0 && is_under_fog_of_war_helper(adventure_map, team, point, size, t_test_visible());
 }
 
 VA(0x00407d10, 0x11c)
 bool is_under_fog_of_war(t_abstract_adventure_map const& adventure_map, int team, int object_id)
 {
-	t_level_map_point_2d point = adventure_map.get_object_pos(object_id);
-	t_map_point_2d       size = adventure_map.get_object(object_id).get_footprint().get_size();
+	if (team < 0)
+		return false;
 
-	return is_under_fog_of_war(adventure_map, team, point, size);
+	t_level_map_point_2d point = adventure_map.get_object_pos(object_id);
+	t_map_point_2d       size = adventure_map.get_const_object(object_id).get_footprint().get_size();
+
+	return is_under_fog_of_war_helper(adventure_map, team, point, size, t_test_visible());
 }
 
 VA(0x00407e30, 0xfb)
 bool is_under_shroud(t_abstract_adventure_map const& adventure_map, int team, t_level_map_point_2d const& point,
                      t_map_point_2d const& size)
 {
-	return is_under_fog_of_war_helper(adventure_map, team, point, size, t_test_explored());
+	return team >= 0 && is_under_fog_of_war_helper(adventure_map, team, point, size, t_test_explored());
 }
 
 // Dead in retail (never called).
 bool is_under_shroud(t_abstract_adventure_map const& adventure_map, int team, int object_id)
 {
-	t_level_map_point_2d point = adventure_map.get_object_pos(object_id);
-	t_map_point_2d       size = adventure_map.get_object(object_id).get_footprint().get_size();
+	if (team < 0)
+		return false;
 
-	return is_under_shroud(adventure_map, team, point, size);
+	t_level_map_point_2d point = adventure_map.get_object_pos(object_id);
+	t_map_point_2d       size = adventure_map.get_const_object(object_id).get_footprint().get_size();
+
+	return is_under_fog_of_war_helper(adventure_map, team, point, size, t_test_explored());
 }

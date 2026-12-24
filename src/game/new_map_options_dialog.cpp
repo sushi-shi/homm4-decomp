@@ -108,7 +108,7 @@ int t_new_map_options_dialog::get_turn_duration() const
 	return get_turn_time_limit(m_turn_duration);
 }
 
-DATA(0x00ac0640) static t_external_string const k_text_computer("Computer.new_game");
+DATA(0x00ac0640) extern t_external_string const k_text_computer("Computer.new_game");
 
 VA(0x007bf6d0, 0x341)
 void t_new_map_options_dialog::set_human(int player, bool human)
@@ -186,21 +186,26 @@ void t_new_map_options_dialog::set_color(int player, t_player_color color)
 	m_controls[player].team_banner->set_frame(k_player_color_keyword[color]);
 	m_controls[player].team_number->set_frame(format_string("team_%d", team_number + 1));
 
-	std::string           name = k_player_color_keyword[color];
-	t_bitmap_layer const* layer;
+	t_player_setup_controls& controls = m_controls[player];
+	std::string              name;
+	t_color_button_images*   images;
+	t_bitmap_layer const*    layer;
 
+	name = k_player_color_keyword[color];
+	images = &controls.color_up_images;
 	layer = m_arrow_bitmaps->find(name + "_up_released");
-	m_controls[player].color_up_images.released->set_bitmap(layer, false);
+	images->released->set_bitmap(layer, false);
 	layer = m_arrow_bitmaps->find(name + "_up_pressed");
-	m_controls[player].color_up_images.pressed->set_bitmap(layer, false);
+	images->pressed->set_bitmap(layer, false);
 	layer = m_arrow_bitmaps->find(name + "_up_highlighted");
-	m_controls[player].color_up_images.highlighted->set_bitmap(layer, false);
+	images->highlighted->set_bitmap(layer, false);
+	images = &controls.color_down_images;
 	layer = m_arrow_bitmaps->find(name + "_down_released");
-	m_controls[player].color_down_images.released->set_bitmap(layer, false);
+	images->released->set_bitmap(layer, false);
 	layer = m_arrow_bitmaps->find(name + "_down_pressed");
-	m_controls[player].color_down_images.pressed->set_bitmap(layer, false);
+	images->pressed->set_bitmap(layer, false);
 	layer = m_arrow_bitmaps->find(name + "_down_highlighted");
-	m_controls[player].color_down_images.highlighted->set_bitmap(layer, false);
+	images->highlighted->set_bitmap(layer, false);
 }
 
 DATA(0x00ac0628) static t_external_string const k_text_random_alignment("new_map_random_alignment.misc");
@@ -326,7 +331,7 @@ void t_new_map_options_dialog::change_color(t_button* button, int player, int ch
 // Retail bug: these loops look at the gray of no player too, and so behind the arrays.
 static bool has_human_members(t_map_header const& header, int team)
 {
-	for (t_player_color color = k_player_red; color <= k_player_gray; enum_incr(color))
+	for (t_player_color color = k_player_red; color < k_player_color_count + 1; enum_incr(color))
 	{
 		if (header.is_present[color] && header.can_be_human[color] && header.team[color] == team)
 			return true;
@@ -338,7 +343,7 @@ static t_player_color get_first_color(t_map_header const& header, int team)
 {
 	t_player_color color;
 
-	for (color = k_player_red; color <= k_player_gray; enum_incr(color))
+	for (color = k_player_red; color < k_player_color_count + 1; enum_incr(color))
 	{
 		if (header.is_present[color] && header.team[color] == team)
 			break;
@@ -367,25 +372,27 @@ private:
 VA(0x007c0b10, 0x12e)
 bool t_compare_setups::operator()(t_player_setup const& left, t_player_setup const& right) const
 {
-	int left_team = m_header.team[left.color];
-	int right_team = m_header.team[right.color];
+	t_player_color left_color = left.color;
+	t_player_color right_color = right.color;
+	int            left_team = m_header.team[left_color];
+	int            right_team = m_header.team[right_color];
 
 	if (left_team != right_team)
 	{
-		if (has_human_members(m_header, left_team))
+		if (!has_human_members(m_header, left_team))
 		{
-			if (!has_human_members(m_header, right_team))
-				return true;
+			if (has_human_members(m_header, right_team))
+				return false;
 		}
-		else if (has_human_members(m_header, right_team))
-			return false;
+		else if (!has_human_members(m_header, right_team))
+			return true;
 		return get_first_color(m_header, left_team) < get_first_color(m_header, right_team);
 	}
-	if (m_header.can_be_human[left.color] && !m_header.can_be_human[right.color])
+	if (m_header.can_be_human[left_color] && !m_header.can_be_human[right_color])
 		return true;
-	if (!m_header.can_be_human[left.color] && m_header.can_be_human[right.color])
+	if (!m_header.can_be_human[left_color] && m_header.can_be_human[right_color])
 		return false;
-	return left.color < right.color;
+	return left_color < right_color;
 }
 
 } // namespace
@@ -412,8 +419,9 @@ void t_new_map_options_dialog::set_controls()
 
 	for (color = k_player_red; color < k_player_color_count; enum_incr(color))
 	{
-		if (m_header->is_present[color])
-			m_setups[count++].color = color;
+		if (!m_header->is_present[color])
+			continue;
+		m_setups[count++].color = color;
 	}
 	std::sort(m_setups, m_setups + count, t_compare_setups(*m_header));
 
@@ -423,7 +431,9 @@ void t_new_map_options_dialog::set_controls()
 		m_team_numbers[i] = -1;
 	for (i = 0; i < count; i++)
 	{
-		int team = m_header->team[m_setups[i].color];
+		color = m_setups[i].color;
+
+		int team = m_header->team[color];
 
 		if (m_team_numbers[team] < 0)
 			m_team_numbers[team] = team_count++;
@@ -460,11 +470,8 @@ void t_new_map_options_dialog::set_controls()
 				if (m_header->alignments[color].test(setup.alignment))
 					break;
 			}
-		}
-		else
-		{
-			controls.alignment_down_button->enable(true);
-			controls.alignment_up_button->enable(true);
+			controls.alignment_down_button->enable(false);
+			controls.alignment_up_button->enable(false);
 		}
 		controls.name_window->set_text(setup.name);
 		controls.name_window->enable(setup.is_human);
@@ -531,7 +538,7 @@ static t_button* create_color_button(t_screen_point origin, t_window* parent, st
 {
 	t_screen_point        point;
 	t_screen_point        image_origin;
-	t_screen_rect         rect; // not used
+	t_screen_rect         rect; // not used, but the debug build of 2002 constructs a third variable here
 	t_bitmap_layer const* released = bitmaps->find(name + "_released");
 	t_bitmap_layer const* pressed = bitmaps->find(name + "_pressed");
 	t_bitmap_layer const* highlighted = bitmaps->find(name + "_highlighted");
@@ -602,8 +609,12 @@ void t_new_map_options_dialog::create_controls()
 	std::string text; // not used, but the original constructs it
 
 	m_turn_duration = k_turn_duration_unlimited;
+
+	t_screen_point         player_box_point; // not used, but the debug build of 2002 constructs it here
+	t_bitmap_layer_window* player_box;
+
 	layer = m_bitmaps->find("player_box_top");
-	new t_bitmap_layer_window(layer, origin, m_background.get(), true);
+	player_box = new t_bitmap_layer_window(layer, origin, m_background.get(), true);
 	layer = m_bitmaps->find("player_difficulty_box");
 	m_difficulty_box = new t_bitmap_layer_window(layer, origin, m_background.get(), true);
 	point = m_bitmaps->find("player_difficulty")->get_rect().top_left() - layer->get_rect().top_left();
@@ -649,13 +660,19 @@ void t_new_map_options_dialog::create_controls()
 		bound_handler(*this, &t_new_map_options_dialog::options_increase_difficulty));
 	set_help(m_difficulty_right_button.get(), campaign_help_block, "player_difficulty_right");
 
+	// The debug build of 2002 constructs fourteen rectangles and points here; the five without a use have our names.
 	t_screen_rect                name_rect;
+	t_screen_rect                name_text_rect; // not used
 	t_screen_rect                checkbox_rect;
+	t_screen_rect                difficulty_rect; // not used
+	t_screen_rect                guard_rect;      // not used
 	t_screen_point               background_point;
 	t_screen_rect                banner_rect;
 	t_screen_rect                color_rect;
 	t_screen_rect                alignment_rect;
+	t_screen_rect                alignment_banner_rect; // not used
 	t_screen_rect                team_rect;
+	t_screen_rect                team_number_rect; // not used
 	t_screen_rect                window_rect;
 	t_screen_point               player_point;
 	t_cached_ptr<t_bitmap_group> small_banners;

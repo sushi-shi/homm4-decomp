@@ -388,22 +388,13 @@ void t_carryover_data::add_for_human(t_counted_ptr<t_hero_carryover_data> hero)
 VA(0x005bbd20, 0x183)
 void t_carryover_data::add(t_artifact const& artifact, t_player_color color)
 {
-	t_carryover_artifact entry(artifact, color);
-
-	m_artifacts[entry.get_icon()].push_back(entry);
+	add(t_carryover_artifact(artifact, color));
 }
 
 VA(0x005bbeb0, 0x150)
 bool t_carryover_data::read(std::streambuf& stream)
 {
-	int i;
-
-	for (i = 0; i < k_artifact_type_count; i++)
-		m_artifacts[i].clear();
-	m_scenario_scores.clear();
-	for (i = 0; i < k_player_color_count; i++)
-		m_heroes[i].clear();
-	m_human_heroes.clear();
+	clear();
 	return append(stream);
 }
 
@@ -435,7 +426,7 @@ bool t_carryover_data::append(std::streambuf& stream)
 				return false;
 			artifact = old_artifact;
 		}
-		m_artifacts[artifact.get_icon()].push_back(artifact);
+		add(artifact);
 		count--;
 	}
 	hero_version = -1;

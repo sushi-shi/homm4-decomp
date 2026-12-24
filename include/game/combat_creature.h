@@ -537,6 +537,8 @@ public:
 	void                     set_cheating(t_cheating_state state)
 	{
 		m_cheating_state = state;
+		if (state != k_cheating_none && m_shots < 10)
+			m_shots = 10;
 	}
 	void                     set_default_spell(t_spell spell)
 	{

@@ -49,7 +49,6 @@ class t_network_join : public t_window, public t_network_message_processor
 {
 public:
 	t_network_join(t_window* parent);
-	virtual ~t_network_join();
 
 	std::string const& get_password() const;
 	bool               get_selected_address(t_network_address& address) const;
@@ -74,7 +73,6 @@ private:
 	t_screen_point find_location(std::string const& name) const;
 	t_screen_rect  find_rect(std::string const& name) const;
 	t_server_info  get_server(int id) const;
-	bool           has_server(GUID const& session_id) const;
 	void           internet_clicked(t_button* button);
 	void           join_clicked(t_button* button);
 	void           lan_clicked(t_button* button);

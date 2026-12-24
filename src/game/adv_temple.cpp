@@ -3,7 +3,6 @@
 #include "adv_temple.h"
 
 #include "adventure_frame.h"
-#include "adventure_map.h"
 #include "adventure_sounds.h"
 #include "alignment_relationship.h"
 #include "army.h"

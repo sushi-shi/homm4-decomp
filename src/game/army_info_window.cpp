@@ -54,6 +54,8 @@ VA(0x0053a1c0, 0x41d)
 t_army_info_window::t_army_info_window(t_creature_array* army, t_skill_mastery information_level, t_window* parent)
 	: t_window(k_invisible, parent), t_adventure_frame_listener(static_cast<t_adventure_frame*>(parent))
 {
+	t_screen_rect rect;
+
 	m_bitmaps = k_army_info_bitmaps.get();
 	m_army = army;
 	m_army_layout = g_army_layout.get();
@@ -61,26 +63,27 @@ t_army_info_window::t_army_info_window(t_creature_array* army, t_skill_mastery i
 	m_is_boat = army->is_boat();
 	m_army_object = dynamic_cast<t_counted_object*>(m_army);
 
+	t_screen_point  origin(0, 0);
+	t_screen_point  point(0, 0);
 	t_bitmap_layer* layer = m_bitmaps->find("background");
 
-	m_background = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	m_background = new t_bitmap_layer_window(layer, origin, this, true);
 	create_icons();
 	create_text_windows();
 	create_buttons();
-
-	t_screen_rect  rect = m_bitmaps->find("creature_circles")->get_rect();
-	t_screen_point point = rect.top_left();
-
+	rect = m_bitmaps->find("creature_circles")->get_rect();
+	point = rect.top_left();
 	m_creatures = new t_creature_info_window(point, army, m_information_level, t_creature_info_window::k_layout_single,
 	                                         m_background);
 	m_creatures->set_select_handler(bound_handler(*this, &t_army_info_window::army_select));
 	m_selected = -1;
 	m_creatures->select_first();
 
-	t_screen_point size = get_parent()->get_client_rect().size();
+	t_screen_rect parent_rect;
 
+	parent_rect = get_parent()->get_client_rect();
 	rect = m_bitmaps->get_rect();
-	rect += (size - rect.size()) / 2;
+	rect += (parent_rect.size() - rect.size()) / 2;
 	init(rect);
 }
 
@@ -88,6 +91,7 @@ VA(0x0053a7d0, 0x11da)
 void t_army_info_window::create_icons()
 {
 	t_screen_rect          rect;
+	t_screen_point         origin(0, 0);
 	t_help_block const&    help = get_help_block("shared");
 	t_help_block const&    army_help = get_help_block("army_screen");
 	t_bitmap_layer*        layer;
@@ -95,53 +99,55 @@ void t_army_info_window::create_icons()
 	int                    i;
 
 	layer = m_bitmaps->find("damage");
-	window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), m_background, true);
+	window = new t_bitmap_layer_window(layer, origin, m_background, true);
 	set_help(window, help, "damage");
 	layer = m_bitmaps->find("melee_attack");
-	window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), m_background, true);
+	window = new t_bitmap_layer_window(layer, origin, m_background, true);
 	set_help(window, army_help, "melee_attack");
 	layer = m_bitmaps->find("melee_defense");
-	window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), m_background, true);
+	window = new t_bitmap_layer_window(layer, origin, m_background, true);
 	set_help(window, army_help, "melee_defense");
 	layer = m_bitmaps->find("hit_points");
-	window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), m_background, true);
+	window = new t_bitmap_layer_window(layer, origin, m_background, true);
 	set_help(window, help, "hit_points");
 	rect = m_bitmaps->find("morale")->get_rect();
 	m_morale_icon = new t_morale_icon_window(rect, m_background);
 	layer = m_bitmaps->find("speed");
-	window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), m_background, true);
+	window = new t_bitmap_layer_window(layer, origin, m_background, true);
 	set_help(window, help, "speed");
 	layer = m_bitmaps->find("movement");
-	window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), m_background, true);
+	window = new t_bitmap_layer_window(layer, origin, m_background, true);
 	set_help(window, help, "adventure_movement");
 	layer = m_bitmaps->find("ranged_attack");
-	window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), m_background, true);
+	window = new t_bitmap_layer_window(layer, origin, m_background, true);
 	set_help(window, army_help, "ranged_attack");
 	layer = m_bitmaps->find("ranged_defense");
-	window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), m_background, true);
+	window = new t_bitmap_layer_window(layer, origin, m_background, true);
 	set_help(window, army_help, "ranged_defense");
 	layer = m_bitmaps->find("shots");
-	window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), m_background, true);
+	window = new t_bitmap_layer_window(layer, origin, m_background, true);
 	set_help(window, help, "shots");
 	layer = m_bitmaps->find("spell_points");
-	window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), m_background, true);
+	window = new t_bitmap_layer_window(layer, origin, m_background, true);
 	set_help(window, help, "spell_points");
 	rect = m_bitmaps->find("luck")->get_rect();
 	m_luck_icon = new t_luck_icon_window(rect, m_background);
 	layer = m_bitmaps->find("experience");
-	m_experience_icon = new t_bitmap_layer_window(layer, t_screen_point(0, 0), m_background, true);
+	m_experience_icon = new t_bitmap_layer_window(layer, origin, m_background, true);
 	set_help(m_experience_icon, help, "experience");
 
 	t_screen_point size(52, 52);
 
 	for (i = 0; i < k_skill_count; i++)
 	{
-		rect = t_screen_rect(t_screen_point(0, 0), size);
-		rect += m_bitmaps->find(format_string("skill_%i", i + 1))->get_rect().top_left();
+		rect = t_screen_rect(origin, size);
+		t_screen_point position = m_bitmaps->find(format_string("skill_%i", i + 1))->get_rect().top_left();
+		position += origin;
+		rect += position;
 		m_skills[i] = new t_skill_icon(rect, m_background);
 	}
 	layer = m_bitmaps->find("skills_frame");
-	new t_bitmap_layer_window(layer, t_screen_point(0, 0), m_background, true);
+	window = new t_bitmap_layer_window(layer, origin, m_background, true);
 }
 
 VA(0x0053b9b0, 0x793)
@@ -149,10 +155,12 @@ void t_army_info_window::create_buttons()
 {
 	t_help_block const&    help = get_help_block("shared");
 	t_help_block const&    army_help = get_help_block("army_info");
+	t_button*              button;
+	t_screen_rect          rect;
 	t_handler_1<t_button*> handler;
-	t_screen_rect          rect = m_bitmaps->find("close_button")->get_rect();
-	t_button*              button = new t_button(g_ok_button.get(), rect.top_left(), m_background, "");
 
+	rect = m_bitmaps->find("close_button")->get_rect();
+	button = new t_button(g_ok_button.get(), rect.top_left(), m_background, "");
 	handler = bound_handler(*this, &t_army_info_window::close_click);
 	button->set_click_handler(handler);
 	set_help(button, help, "ok");
@@ -193,8 +201,8 @@ VA(0x0053c480, 0x2226)
 void t_army_info_window::create_text_windows()
 {
 	t_pixel_24     shadow_color(200, 200, 200);
-	t_pixel_24     color(0, 0, 0);
 	t_screen_rect  rect;
+	t_pixel_24     color(0, 0, 0);
 	std::string    title;
 	t_army*        army = m_army->get_army();
 	t_text_window* window;
@@ -225,7 +233,7 @@ void t_army_info_window::create_text_windows()
 	rect = m_bitmaps->find("title")->get_rect();
 	window = new t_text_window(get_font(rect.height()), rect, m_background, title, color, false, false);
 	window->set_drop_shadow(true, shadow_color);
-	window->set_justification(k_justify_center);
+	window->set_center_horizontal(true);
 	rect = m_bitmaps->find("level")->get_rect();
 	m_level_text = new t_text_window(get_font(rect.height()), rect, m_background, "", color, false, false);
 	m_level_text->set_drop_shadow(true, shadow_color);
@@ -242,57 +250,57 @@ void t_army_info_window::create_text_windows()
 	m_outcome_text->set_drop_shadow(true, shadow_color);
 	rect = m_bitmaps->find("damage_text")->get_rect();
 	m_damage_text = new t_text_window(get_font(14), rect, m_background, "", t_pixel_24(0, 0, 0), false, false);
-	m_damage_text->set_justification(k_justify_center);
+	m_damage_text->set_center_horizontal(true);
 	rect = m_bitmaps->find("melee_attack_text")->get_rect();
 	m_melee_attack_text = new t_text_window(get_font(rect.height()), rect, m_background, "", t_pixel_24(0, 0, 0), false,
 	                                        false);
-	m_melee_attack_text->set_justification(k_justify_center);
+	m_melee_attack_text->set_center_horizontal(true);
 	rect = m_bitmaps->find("melee_defense_text")->get_rect();
 	m_melee_defense_text = new t_text_window(get_font(rect.height()), rect, m_background, "", t_pixel_24(0, 0, 0), false,
 	                                         false);
-	m_melee_defense_text->set_justification(k_justify_center);
+	m_melee_defense_text->set_center_horizontal(true);
 	rect = m_bitmaps->find("hit_points_text")->get_rect();
 	m_hit_points_text = new t_text_window(get_font(rect.height()), rect, m_background, "", t_pixel_24(0, 0, 0), false,
 	                                      false);
-	m_hit_points_text->set_justification(k_justify_center);
+	m_hit_points_text->set_center_horizontal(true);
 	rect = m_bitmaps->find("morale_text")->get_rect();
 	m_morale_text = new t_text_window(get_font(rect.height()), rect, m_background, "", t_pixel_24(0, 0, 0), false, false);
-	m_morale_text->set_justification(k_justify_center);
+	m_morale_text->set_center_horizontal(true);
 	rect = m_bitmaps->find("luck_text")->get_rect();
 	m_luck_text = new t_text_window(get_font(rect.height()), rect, m_background, "", t_pixel_24(0, 0, 0), false, false);
-	m_luck_text->set_justification(k_justify_center);
+	m_luck_text->set_center_horizontal(true);
 	rect = m_bitmaps->find("speed_text")->get_rect();
 	m_speed_text = new t_text_window(get_font(rect.height()), rect, m_background, "", t_pixel_24(0, 0, 0), false, false);
-	m_speed_text->set_justification(k_justify_center);
+	m_speed_text->set_center_horizontal(true);
 	rect = m_bitmaps->find("movement_text")->get_rect();
 	m_movement_text = new t_text_window(get_font(rect.height()), rect, m_background, "", t_pixel_24(0, 0, 0), false,
 	                                    false);
-	m_movement_text->set_justification(k_justify_center);
+	m_movement_text->set_center_horizontal(true);
 	rect = m_bitmaps->find("ranged_attack_text")->get_rect();
 	m_ranged_attack_text = new t_text_window(get_font(rect.height()), rect, m_background, "", t_pixel_24(0, 0, 0), false,
 	                                         false);
-	m_ranged_attack_text->set_justification(k_justify_center);
+	m_ranged_attack_text->set_center_horizontal(true);
 	rect = m_bitmaps->find("ranged_defense_text")->get_rect();
 	m_ranged_defense_text = new t_text_window(get_font(rect.height()), rect, m_background, "", t_pixel_24(0, 0, 0), false,
 	                                          false);
-	m_ranged_defense_text->set_justification(k_justify_center);
+	m_ranged_defense_text->set_center_horizontal(true);
 	rect = m_bitmaps->find("shots_text")->get_rect();
 	m_shots_text = new t_text_window(get_font(rect.height()), rect, m_background, "", t_pixel_24(0, 0, 0), false, false);
-	m_shots_text->set_justification(k_justify_center);
+	m_shots_text->set_center_horizontal(true);
 	rect = m_bitmaps->find("spell_points_text")->get_rect();
 	m_spell_points_text = new t_text_window(get_font(rect.height()), rect, m_background, "", t_pixel_24(0, 0, 0), false,
 	                                        false);
-	m_spell_points_text->set_justification(k_justify_center);
+	m_spell_points_text->set_center_horizontal(true);
 	rect = m_bitmaps->find("experience_text")->get_rect();
 	m_experience_text = new t_text_window(get_font(rect.height()), rect, m_background, "", t_pixel_24(0, 0, 0), false,
 	                                      false);
-	m_experience_text->set_justification(k_justify_center);
+	m_experience_text->set_center_horizontal(true);
 }
 
 VA(0x0053e6b0, 0x3a9)
 void t_army_info_window::army_select(t_creature_info_window* window, int slot)
 {
-	if (slot == m_selected)
+	if (m_selected == slot)
 		return;
 	m_selected = slot;
 	if (slot == -1)
@@ -305,7 +313,7 @@ void t_army_info_window::army_select(t_creature_info_window* window, int slot)
 	if (hero != 0)
 	{
 		text = hero->get_class_name();
-		text = text + " " + replace_keywords(k_text_class_level, "%level", format_string("%i", hero->get_level()));
+		text = replace_keywords(k_text_class_level, "%level", format_string("%i", hero->get_level())) + " " + text;
 	}
 	else
 	{
@@ -359,7 +367,8 @@ void t_army_info_window::show_skills()
 		if (creature == 0)
 			return;
 
-		std::vector<t_creature_ability> abilities = creature->get_traits().ability_list;
+		t_creature_traits const&        traits = creature->get_traits();
+		std::vector<t_creature_ability> abilities = traits.ability_list;
 
 		for (i = 0; i < abilities.size(); i++)
 			m_skills[i]->set_ability(abilities[i]);
@@ -428,7 +437,8 @@ void t_army_info_window::show_stats()
 
 	float melee_offense = stack->get_offense(false, *army);
 	float ranged_offense = stack->get_offense(true, *army);
-	int   artifact_damage = get_artifact_damage(*stack, stack->has_ability(k_ability_ranged));
+	bool  is_ranged = stack->has_ability(k_ability_ranged);
+	int   artifact_damage = get_artifact_damage(*stack, is_ranged);
 	int   low_damage = stack->get_damage_low() + artifact_damage;
 	int   high_damage = stack->get_damage_high() + artifact_damage;
 
@@ -467,7 +477,11 @@ void t_army_info_window::show_stats()
 		m_ranged_attack_text->set_text(k_text_not_applicable);
 		m_shots_text->set_text(k_text_not_applicable);
 	}
-	m_movement_text->set_text(format_string("%i\n(%i)", army->get_movement(*stack), army->get_max_movement(*stack)));
+
+	int maximum_movement = army->get_max_movement(*stack) / 100;
+	int movement = army->get_movement(*stack) / 100;
+
+	m_movement_text->set_text(format_string("%i\n(%i)", movement, maximum_movement));
 	m_speed_text->set_text(format_string("%i", stack->get_speed(*army)));
 
 	t_hero const* hero = stack->get_const_hero();
@@ -483,15 +497,16 @@ void t_army_info_window::show_stats()
 		m_experience_text->set_text(text);
 
 		std::string help_text;
+		int         needed = hero->get_experience_needed_for_next_level();
 
-		if (hero->get_experience_needed_for_next_level() != 0)
+		if (needed != 0)
 			help_text = replace_keywords(get_element_help("shared", "show_experience"), "%amount",
-			                             format_string("%d", hero->get_experience_needed_for_next_level()));
+			                             format_string("%d", needed));
 		else
 			help_text = get_element_help("shared", "show_experience_full");
 		m_experience_icon->set_right_click_text(help_text);
 	}
-	m_spell_points_text->set_text(format_string("%i", stack->get_maximum_spell_points()));
+	m_spell_points_text->set_text(format_string("%i", stack->get_spell_points()));
 
 	int luck = stack->get_luck(*army);
 

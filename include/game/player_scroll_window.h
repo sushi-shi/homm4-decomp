@@ -1,6 +1,4 @@
-// The small scroll on the adventure screen with the name of the player whose turn it is.
-//
-// Evidence: only what the frame uses is declared; the calls are at 0x004a71c0.
+// The small scroll on the adventure screen with the name of the player whose turn it is. A click opens or closes it.
 #ifndef PLAYER_SCROLL_WINDOW_H
 #define PLAYER_SCROLL_WINDOW_H
 
@@ -15,6 +13,9 @@ public:
 
 	void init(t_screen_point point, t_window* parent, t_player const* player);
 	void set_player(t_player const* player);
+
+protected:
+	void clicked();
 };
 
 #endif

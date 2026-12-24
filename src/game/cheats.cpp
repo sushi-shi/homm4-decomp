@@ -102,9 +102,9 @@ VA(0x005cede0, 0x358)
 t_dialog_cheat::t_dialog_cheat(t_window* window, t_adventure_map* map)
 	: t_window(k_invisible, window), m_window(window), m_map(map)
 {
-	t_handler_1<t_text_edit_window*> handler;
 	t_screen_rect                    rect;
 	t_screen_point                   center;
+	t_handler_1<t_text_edit_window*> handler;
 
 	if (window == 0)
 		window = get_main_window();

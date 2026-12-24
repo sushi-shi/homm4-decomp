@@ -8,6 +8,7 @@
 #include "adv_actor_model_definition.h"
 #include "footprint.h"
 #include "map_point_2d.h"
+#include "tile_size.h"
 
 class t_adv_actor_model : public t_actor_model<t_adv_actor_model_definition>, public t_footprint
 {
@@ -35,8 +36,8 @@ private:
 	struct t_sequence_info
 	{
 		t_sequence_info()
+			: is_loaded(false)
 		{
-			is_loaded = false;
 		}
 
 		bool                           is_loaded;

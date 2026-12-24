@@ -67,13 +67,13 @@ bool t_adv_actor_model::is_cell_impassable(t_map_point_2d const& point) const
 VA(0x00428d60, 0x20)
 bool t_adv_actor_model::is_left_edge_trigger(t_map_point_2d const& point) const
 {
-	return point.row == 0 || point.row == get_footprint_size();
+	return point.column == 0 || point.column == get_footprint_size();
 }
 
 VA(0x00428d80, 0x1f)
 bool t_adv_actor_model::is_right_edge_trigger(t_map_point_2d const& point) const
 {
-	return point.column == 0 || point.column == get_footprint_size();
+	return point.row == 0 || point.row == get_footprint_size();
 }
 
 VA(0x00428da0, 0x5)

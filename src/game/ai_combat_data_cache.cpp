@@ -242,7 +242,6 @@ void t_ai_combat_data_cache::generate_attack_angles(t_combat_creature const& cre
 	t_map_point_2d                 vector;
 	t_map_point_2d                 position;
 	t_map_point_2d                 center;
-	t_map_point_2d                 point;
 	t_combat_object_list::iterator iter;
 
 	if (target.is_gate())
@@ -277,7 +276,7 @@ void t_ai_combat_data_cache::generate_attack_angles(t_combat_creature const& cre
 
 			vector = center - creature_center;
 
-			int edge_distance = (int)(distance(vector) + 0.5);
+			int edge_distance = (int)(sqrt(double(vector.row * vector.row + vector.column * vector.column)) + 0.5);
 
 			edge_distance += half_size - tower->get_half_footprint_size();
 			if (edge_distance <= maximum_distance)
@@ -296,7 +295,7 @@ void t_ai_combat_data_cache::generate_attack_angles(t_combat_creature const& cre
 		{
 			for (int column = start; column < stop; column++)
 			{
-				point = t_map_point_2d(position.row + row, position.column + column);
+				t_map_point_2d point = position + t_map_point_2d(row, column);
 
 				if (!battlefield.is_valid(point))
 					continue;
@@ -307,7 +306,7 @@ void t_ai_combat_data_cache::generate_attack_angles(t_combat_creature const& cre
 					continue;
 				vector = center - ((point << 4) + t_map_point_2d(half_size, half_size));
 
-				int edge_distance = (int)(distance(vector) + 0.5);
+				int edge_distance = (int)(sqrt(double(vector.row * vector.row + vector.column * vector.column)) + 0.5);
 
 				if (edge_distance > maximum_distance)
 					continue;

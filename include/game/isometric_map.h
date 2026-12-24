@@ -21,12 +21,12 @@ inline t_map_point_2d convert_screen_point_to_map(t_screen_point point, int tile
 {
 	t_map_point_2d result;
 	int            x = point.x * 2 - view_size.x;
-	int            y = point.y * 2 - view_size.y;
+	int            y = (point.y * 2 - view_size.y) * 2;
 	int            tile_width = tile_height * 2;
 	int            center = map_size * tile_width;
 
-	result.column = (center + y * 2 + x + 1) / (tile_height * 4);
-	result.row = (center - x + y * 2 + 2) / (tile_height * 4);
+	result.column = (center + y + x + 1) / (tile_height * 4);
+	result.row = (center - x + y + 2) / (tile_height * 4);
 	return result;
 }
 
@@ -188,7 +188,7 @@ public:
 	{
 		m_levels = levels;
 		t_base::initialize(size, tile_height);
-		m_values.resize(m_cell_count * m_levels, value);
+		m_values.resize(m_cell_count * levels, value);
 	}
 	void initialize(int size, int tile_height, t_screen_point const& view_size, t_type const& value)
 	{
@@ -208,7 +208,7 @@ protected:
 		: m_levels(0)
 	{
 	}
-	t_basic_isometric_map(int size, int tile_height, int levels, t_type const& value)
+	t_basic_isometric_map(int size, int levels, int tile_height, t_type const& value)
 	{
 		initialize(size, tile_height, levels, value);
 	}
@@ -237,8 +237,8 @@ public:
 	t_isometric_map()
 	{
 	}
-	t_isometric_map(int size, int tile_height, int levels, t_type const& value)
-		: t_base(size, tile_height, levels, value)
+	t_isometric_map(int size, int levels, int tile_height, t_type const& value)
+		: t_base(size, levels, tile_height, value)
 	{
 	}
 	t_isometric_map(int size, int tile_height, t_screen_point const& view_size, t_type const& value)
@@ -260,8 +260,8 @@ public:
 	t_isometric_vertex_map()
 	{
 	}
-	t_isometric_vertex_map(int size, int tile_height, int levels, t_type const& value)
-		: t_base(size, tile_height, levels, value)
+	t_isometric_vertex_map(int size, int levels, int tile_height, t_type const& value)
+		: t_base(size, levels, tile_height, value)
 	{
 	}
 	t_isometric_vertex_map(int size, int tile_height, t_screen_point const& view_size, t_type const& value)

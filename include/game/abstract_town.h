@@ -37,7 +37,11 @@ class t_hero;
 class t_progress_handler;
 class t_skill_set;
 
+bool is_legal(t_town_type town, t_town_building building); // whether such a town can have the building
+
 extern t_external_string const k_named_object_balloon_help; // "%name" and "%type" of a town
+
+bool is_legal(t_town_type town, t_town_building building); // whether such a town can have the building
 
 class t_abstract_town : public t_owned_adv_object, public t_creature_array, public t_abstract_grail_data_source
 {
@@ -73,7 +77,7 @@ public:
 	}
 	bool is_legal(t_town_building building) const
 	{
-		return m_legal_buildings.test(building);
+		return ::is_legal(m_type, building);
 	}
 	void remove_hero_from_nobility_list(t_hero* hero);
 

@@ -28,4 +28,11 @@ enum t_terrain_type
 	k_terrain_count
 };
 
+// Where an army needs a boat.
+inline bool is_water_terrain(t_terrain_type terrain)
+{
+	return terrain == k_terrain_water || terrain == k_terrain_river || terrain == k_terrain_lava
+	       || terrain == k_terrain_ice;
+}
+
 #endif

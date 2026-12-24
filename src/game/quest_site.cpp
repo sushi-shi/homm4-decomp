@@ -289,12 +289,6 @@ void t_quest_origin_site::right_click(t_mouse_event const& event, t_adventure_fr
 		show_popup_text(get_text("completed"), event.screen_point);
 }
 
-VA(0x007ee290, 0x4)
-std::string const& t_quest_origin_site::get_quest_log_entry() const
-{
-	return m_quest_log_entry;
-}
-
 VA(0x007ee2a0, 0x3c8)
 void t_quest_origin_site::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                            t_adventure_frame* frame)
@@ -403,6 +397,14 @@ void t_quest_origin_site::update_state()
 	t_stationary_adventure_object::update_state();
 	if (m_map != 0)
 		m_map->record_update_event(this, false);
+}
+
+// Folded with t_creature_bank::on_event_record_start.
+void t_quest_origin_site::on_event_record_start()
+{
+	t_stationary_adventure_object::on_event_record_start();
+	if (m_map != 0 && m_map->get_saved_game_version() >= 0 && m_map->get_saved_game_version() < 54)
+		m_map->cache_adventure_object_state(this);
 }
 
 int t_quest_gate::get_version() const

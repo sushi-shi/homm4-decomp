@@ -381,3 +381,9 @@ t_combat_object_type t_unsaved_combat_actor::get_object_type() const
 {
 	return k_combat_object_unsaved;
 }
+
+// Folded with other functions that return false.
+bool t_unsaved_combat_actor::write(t_combat_writer& writer) const
+{
+	return false;
+}

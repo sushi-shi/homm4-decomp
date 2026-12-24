@@ -45,7 +45,8 @@ VA(0x008a68c0, 0x1337)
 t_town_prison_window::t_town_prison_window(t_town* town, t_adventure_frame* frame, t_window* parent)
 	: t_window(k_invisible, parent), t_adventure_frame_listener(frame), m_town(town)
 {
-	t_screen_rect rect;
+	t_screen_rect  rect;
+	t_screen_point origin(0, 0);
 
 	m_prisoners = town->get_prisoner_list();
 	if (m_prisoners.size() == 0)
@@ -59,7 +60,7 @@ t_town_prison_window::t_town_prison_window(t_town* town, t_adventure_frame* fram
 	m_banners = g_banners_38.get(0);
 
 	t_bitmap_layer*        layer = m_bitmaps->find("background");
-	t_bitmap_layer_window* background = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	t_bitmap_layer_window* background = new t_bitmap_layer_window(layer, origin, this, true);
 
 	rect = m_bitmaps->find("hero_portrait")->get_rect();
 	m_portrait = new t_bitmap_layer_window(t_cached_ptr<t_bitmap_layer>(), rect.top_left(), this, true);
@@ -107,18 +108,16 @@ t_town_prison_window::t_town_prison_window(t_town* town, t_adventure_frame* fram
 
 	rect = m_bitmaps->find("Close_Button")->get_rect();
 
-	t_button* button = new t_button(g_ok_button.get(0), rect.top_left(), this, "");
+	t_button* button = new t_button(g_ok_button.get(0), rect.top_left(), background, "");
 
 	button->set_click_handler(bound_handler(*this, &t_town_prison_window::close_click));
 	set_help(button, help, "ok");
 	button->add_hotkey(t_key_event(k_key_enter, 0));
 
-	t_screen_point offset(get_parent()->get_width(), get_parent()->get_height());
+	t_screen_rect parent_rect = get_parent()->get_client_rect();
 
 	rect = m_bitmaps->get_rect();
-	offset.x -= rect.width();
-	offset.y -= rect.height();
-	rect += offset / 2;
+	rect += (parent_rect.size() - rect.size()) / 2;
 	init(rect);
 }
 
@@ -179,7 +178,9 @@ void t_town_prison_window::create_frames(t_screen_point const& point, int count,
 	for (i = 0; i < m_prisoners.size(); i++)
 	{
 		t_window*       window = new t_window(flag_rect, k_invisible, this);
-		t_player_color  color = map->get_player(m_prisoners[i].player_number).get_color();
+		int             player_number = m_prisoners[i].player_number;
+		t_player&       player = map->get_player(player_number);
+		t_player_color  color = player.get_color();
 		t_bitmap_layer* layer = m_banners->find(k_player_color_keyword[color]);
 
 		new t_bitmap_layer_window(layer, t_screen_point(0, 0), window, true);
@@ -235,7 +236,9 @@ void t_town_prison_window::set_highlight(int frame)
 	m_level->set_text(replace_keywords(k_text_class_level, "%level", format_string("%i", hero->get_level())));
 
 	t_adventure_map* map = m_frame->get_map();
-	t_player_color   color = map->get_player(m_prisoners[m_selected_prisoner].player_number).get_color();
+	int              player_number = m_prisoners[m_selected_prisoner].player_number;
+	t_player&        player = map->get_player(player_number);
+	t_player_color   color = player.get_color();
 
 	m_flag->set_bitmap(m_banners->find(k_player_color_keyword[color]), false);
 }
@@ -243,6 +246,13 @@ void t_town_prison_window::set_highlight(int frame)
 void t_town_prison_window::close_click(t_button* button)
 {
 	close(true);
+}
+
+// Folded with t_scenario_info_window::close_dialog.
+void t_town_prison_window::close_dialog()
+{
+	if (is_open())
+		close_click(0);
 }
 
 VA(0x008a8b50, 0x1b)

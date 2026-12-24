@@ -115,7 +115,7 @@ protected:
 	void           divide_clicked(t_button* button);
 	void           enter_town();
 	void           fade_in(t_town_building building, bool at_once);
-	t_screen_point get_background_origin() const; // in this window
+	t_screen_point get_interface_origin() const; // in this window
 	int            get_load_time(t_town* town);
 	int            get_recruitment_discount() const; // in percent
 	void           hire_hero(t_button* button);
@@ -180,7 +180,7 @@ protected:
 	t_counted_ptr<t_army>                             m_temporary_army; // takes the creatures that leave the garrison
 	t_cached_ptr<t_bitmap_group>                      m_backdrop;
 	t_counted_ptr<t_bitmap_layer_window>              m_backdrop_window;
-	std::list<t_counted_ptr<t_bitmap_layer_window> >  m_backdrop_layers;
+	t_window_list                                     m_backdrop_layers;
 	t_town*                                           m_town;
 	t_town_list_window*                               m_town_list;
 	t_counted_ptr<t_text_window>                      m_name_window;

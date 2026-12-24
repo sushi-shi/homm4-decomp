@@ -20,10 +20,16 @@ class t_quest_origin_site : public t_stationary_adventure_object
 public:
 	t_quest_origin_site(t_stationary_adventure_object const& other);
 
-	std::string const& get_quest_log_entry() const;
+	VA(0x007ee290, 0x4)
+	std::string const& get_quest_log_entry() const
+	{
+		return m_quest_log_entry;
+	}
 
 	virtual std::string get_name() const;
+	virtual int         get_version() const = 0;
 	virtual void        initialize(t_adventure_map& map);
+	virtual void        on_event_record_start();
 	virtual void        right_click(t_mouse_event const& event, t_adventure_frame* frame);
 	virtual void        update_state();
 

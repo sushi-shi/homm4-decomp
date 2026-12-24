@@ -14,6 +14,7 @@
 #include "hero.h"
 #include "interface_help.h"
 #include "key_event.h"
+#include "material_icons.h"
 #include "player.h"
 #include "single_use_object.h"
 #include "standard_fonts.h"
@@ -29,7 +30,7 @@ static int const k_price_in_gold = 2500;
 static int const k_price_in_gems = 5;
 
 DATA(0x00aba078)
-static t_bitmap_group_cache const k_material_icons("icons.materials.64");
+t_bitmap_group_cache g_material_icons_64("icons.materials.64");
 DATA(0x00aba070)
 static t_bitmap_group_cache const k_bitmaps("dialog.tree_of_knowledge");
 DATA(0x00aba058)
@@ -55,7 +56,7 @@ void t_dialog_tree_of_knowledge::init_dialog(std::vector<t_hero*> const& heroes,
 	t_window*                    window;
 	t_text_window*               text_window;
 	t_button*                    button;
-	t_cached_ptr<t_bitmap_group> materials = k_material_icons.get();
+	t_cached_ptr<t_bitmap_group> materials = g_material_icons_64.get();
 	t_help_block const&          material_help = get_help_block("material_display");
 	t_help_block const&          help = get_help_block("shared");
 
@@ -108,17 +109,17 @@ void t_dialog_tree_of_knowledge::init_dialog(std::vector<t_hero*> const& heroes,
 	window_text = title;
 	rect = m_bitmaps->find("text_title")->get_rect() + origin;
 	text_window = new t_text_window(get_font(22), rect, background, window_text, t_pixel_24(0, 0, 0), false, false);
-	text_window->set_justification(k_justify_center);
+	text_window->set_center_horizontal(true);
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	window_text = text;
 	rect = m_bitmaps->find("text_dialog")->get_rect() + origin;
 	text_window = new t_text_window(get_font(22), rect, background, window_text, t_pixel_24(0, 0, 0), false, false);
-	text_window->set_justification(k_justify_center);
+	text_window->set_center_horizontal(true);
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	rect = m_bitmaps->find("text_icon_2")->get_rect() + origin;
 	text_window = new t_text_window(get_font(rect.height()), rect, background, k_text_plus_1_level, t_pixel_24(0, 0, 0),
 	                                false, false);
-	text_window->set_justification(k_justify_center);
+	text_window->set_center_horizontal(true);
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 
 	position = m_bitmaps->find("hero_portraits")->get_rect().top_left() + origin;
@@ -149,20 +150,20 @@ void t_dialog_tree_of_knowledge::init_dialog(std::vector<t_hero*> const& heroes,
 	m_price_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	m_price_window->set_justification(k_justify_center);
 
-	t_counted_ptr<t_button> held_button; // keeps the last button until the end of the function
-	t_help_block const&     button_help = get_help_block("shared");
+	t_handler_1<t_button*> handler;
+	t_help_block const&    button_help = get_help_block("shared");
 
 	position = m_bitmaps->find("purchase_icon")->get_rect().top_left() + origin;
 	m_buy_button = new t_button(k_buy_button.get(), position, background, "");
-	m_buy_button->set_click_handler(bound_handler(*this, &t_dialog_tree_of_knowledge::buy_clicked));
-	held_button = m_buy_button;
+	handler = bound_handler(*this, &t_dialog_tree_of_knowledge::buy_clicked);
+	m_buy_button->set_click_handler(handler);
 	set_help(m_buy_button, button_help, "buy");
 	m_buy_button->add_hotkey(t_key_event(k_hotkey_buy.c_str()[0], 0));
 
 	position = m_bitmaps->find("close_button")->get_rect().top_left() + origin;
 	button = new t_button(g_cancel_button.get(), position, background, "");
-	button->set_click_handler(bound_handler(*this, &t_dialog_tree_of_knowledge::close_clicked));
-	held_button = button;
+	handler = bound_handler(*this, &t_dialog_tree_of_knowledge::close_clicked);
+	button->set_click_handler(handler);
 	set_help(button, button_help, "cancel");
 	button->add_hotkey(t_key_event(k_key_escape, 0));
 	selection_change(0, 0);
@@ -223,6 +224,13 @@ void t_dialog_tree_of_knowledge::close_clicked(t_button* button)
 {
 	m_modal_result = 0;
 	close(true);
+}
+
+// Folded with t_dialog_choose_lord::close_dialog.
+void t_dialog_tree_of_knowledge::close_dialog()
+{
+	if (is_open())
+		close_clicked(0);
 }
 
 VA(0x006fcbf0, 0x7d)

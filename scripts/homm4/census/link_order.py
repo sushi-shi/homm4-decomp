@@ -45,6 +45,10 @@ SEVERAL = re.compile(rb"\xa0....\x53\xb3\x01\x84.\x75\x07\x0a\xc3\xa2....\x68...
                      rb"\x84.\x75\x07\x0a\xc3\xa2....\x68....\xe8....)*\x83\xc4\x04\x5b\xc3", re.S)
 #: The same of creature_array, the one object of /Ob1: there the calls of atexit stand in functions of their own.
 CALLED = re.compile(rb"\xa0....\x53\xb3\x01(?:(?:\xa0....)?\x84.\x75\x07\x0a.\xa2....\xe8....)+\x5b\xc3", re.S)
+#: A thunk: it moves `this` and jumps, or jumps through a slot of the virtual table (`vcall').
+THUNK = re.compile(rb"(?:\x83\xe9.|\x81\xe9....)\xe9....|\x8b\x01\xff(?:\x60.|\xa0....)", re.S)
+#: A function of the unnamed namespace, or a member of a class there: only its own object can hold it.
+PRIVATE = re.compile(r"\?{1,2}\w+@\?%C:\\work\\game\\", re.I)
 #: The class names of an unnamed namespace hold the path of the source file.
 SCOPE = re.compile(rb"\.\?A[^\0]*?game\\(\w+)\.\w+?\d+@[^\0]*\0", re.I)
 
@@ -131,7 +135,7 @@ def derive(image: Pe) -> list[tuple[str, int, str, str]]:
     posts, table = fences(image), initializers(image)
     # The name of a fence post was itself derived from an order of the units, so it proves nothing.
     known = [(name.rva, place[name.unit]) for _, name in sorted(tables.names().items())
-             if name.kind in ("ordinary", "static", "init") and name.unit in place and name.rva < END
+             if (name.kind in ("ordinary", "static", "init") or PRIVATE.match(name.name)) and name.unit in place and name.rva < END
              and name.rva not in posts]
     kept = in_order([unit for _, unit in known])
     print(f"[link-order] {len(known):,} functions name their object; {len(known) - len(kept)} are out of order "
@@ -164,9 +168,18 @@ def derive(image: Pe) -> list[tuple[str, int, str, str]]:
         found = bisect_right(orphans, low)
         return min(limit, orphans[found]) if found < len(orphans) else limit
 
+    def with_inline(unit: int, at: int, start: int) -> int:
+        """`start`, or the inline functions right in front of it that the debug map first finds in this unit."""
+        while (rva := starts[bisect_left(starts, start) - 1]) > (posts[at - 1] if at else 0):
+            name = tables.names().get(rva)
+            if name is None or name.kind != "inline" or name.unit != units[unit] or THUNK.fullmatch(image.read(rva, sizes[rva])):
+                break
+            start = rva
+        return start
+
     for at, inside in holds.items():
         unit = min(inside)
-        result[unit] = (opening(at, orphan(at, first[unit])), "name")
+        result[unit] = (with_inline(unit, at, opening(at, orphan(at, first[unit]))), "name")
 
     def behind(gap: int) -> list[int]:
         """The functions from fence post `gap` - 1 up to and with fence post `gap`."""
@@ -188,6 +201,7 @@ def derive(image: Pe) -> list[tuple[str, int, str, str]]:
                 owner[gap] = unit
                 break
     inline = {name.rva for name in tables.names().values() if name.kind in ("inline", "thunk")}
+    inline |= {rva for rva in starts if THUNK.fullmatch(image.read(rva, sizes[rva]))}
     destructors = {rva for rva, name in tables.names().items() if name.name.endswith("$dtor")}
     extra = []
     for at in empty:
@@ -197,8 +211,9 @@ def derive(image: Pe) -> list[tuple[str, int, str, str]]:
         while run[-1] + 1 in empty:
             run.append(run[-1] + 1)
         low, high = around(at)
-        lost = [unit for unit in range(low + 1, high) if units[unit] in fenced]
-        for index, gap in enumerate(run):
+        lost = [unit for unit in range(low + 1, high) if units[unit] in fenced] or list(range(low + 1, high))
+        free = [gap for gap in run if gap not in owner]
+        for gap in run:
             start = opening(gap, posts[gap])
             if start == posts[gap]:
                 # No initializer of its own. Inline functions behind a fence post still belong to the object
@@ -209,10 +224,10 @@ def derive(image: Pe) -> list[tuple[str, int, str, str]]:
                 last = max((index + 1 for index, rva in enumerate(between) if rva in later and rva < posts[gap]), default=0)
                 start = next(rva for rva in between[last:] if rva not in inline and rva not in destructors
                              and rva not in before)
-            if len(lost) == len(run):
-                result[lost[index]] = (start, "order")
-            elif gap in owner:
+            if gap in owner:
                 extra.append((owner[gap], start, "-", "class"))
+            elif len(lost) == len(free):
+                result[lost[free.index(gap)]] = (start, "order")
             else:
                 extra.append((f"unit_{start:x}", start, "-", "-"))
     missing = [unit for unit in range(len(units)) if unit not in result]

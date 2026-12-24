@@ -65,7 +65,7 @@ void t_beastmaster_hut::activate_trigger(t_army* army, t_adv_map_point const& po
                                          t_adventure_frame* frame)
 {
 	int                  learner_count = 0;
-	t_creature_array*    creatures = army;
+	t_creature_array*    creatures = &army->get_creatures();
 	bool                 is_known = false;
 	std::vector<t_hero*> heroes;
 	std::vector<t_hero*> selected_heroes;
@@ -74,10 +74,14 @@ void t_beastmaster_hut::activate_trigger(t_army* army, t_adv_map_point const& po
 	t_hero*              hero;
 	int                  i;
 
-	if (player < 0)
+	if (player >= 0)
+		m_visited_players[player] = true;
+	else
 		return;
-	m_visited_players[player] = true;
-	if (army->get_owner()->is_computer())
+
+	t_player* owner = army->get_owner();
+
+	if (owner->is_computer())
 	{
 		for (i = 0; i < t_creature_array::k_size; i++)
 		{
@@ -128,8 +132,11 @@ void t_beastmaster_hut::activate_trigger(t_army* army, t_adv_map_point const& po
 		return;
 	}
 
-	t_counted_ptr<t_dialog_beastmaster> dialog = new t_dialog_beastmaster(heroes, m_skill, get_text("initial"), frame, *this);
-	t_sound_cache                       music = get_music_playing();
+	t_counted_ptr<t_dialog_beastmaster> dialog;
+
+	dialog = new t_dialog_beastmaster(heroes, m_skill, get_text("initial"), frame, *this);
+
+	t_sound_cache music = get_music_playing();
 
 	stop_music();
 	get_dialog_sound(k_dialog_sound_university)->play(get_sound_volume(), false, false);

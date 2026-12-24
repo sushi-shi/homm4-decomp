@@ -563,32 +563,32 @@ void post_process_apply_combat_surrender(t_creature_array** armies, t_player** p
 	{
 	case k_combat_result_1:
 		point = escape_data.positions[0];
-		town_id = escape_data.unknown_8c[0];
+		town_id = escape_data.town_ids[0];
 		retreat_army(map, *armies[0], players[0], point, town_id, new_army);
 		break;
 	case k_combat_result_5:
 		point = escape_data.positions[1];
-		town_id = escape_data.unknown_8c[1];
+		town_id = escape_data.town_ids[1];
 		retreat_army(map, *armies[1], players[1], point, town_id, new_army);
 		break;
 	case k_combat_result_2:
 		point = escape_data.positions[2];
-		town_id = escape_data.unknown_8c[2];
+		town_id = escape_data.town_ids[2];
 		transfer_army_to_nearest_town(map, armies[0], players[0], point, town_id, new_army);
 		break;
 	case k_combat_result_6:
 		point = escape_data.positions[3];
-		town_id = escape_data.unknown_8c[3];
+		town_id = escape_data.town_ids[3];
 		transfer_army_to_nearest_town(map, armies[1], players[1], point, town_id, new_army);
 		break;
 	case k_combat_result_3:
 		point = escape_data.positions[4];
-		town_id = escape_data.unknown_8c[4];
+		town_id = escape_data.town_ids[4];
 		transfer_army_to_nearest_town(map, armies[0], players[0], point, town_id, new_army);
 		break;
 	case k_combat_result_7:
 		point = escape_data.positions[5];
-		town_id = escape_data.unknown_8c[5];
+		town_id = escape_data.town_ids[5];
 		transfer_army_to_nearest_town(map, armies[1], players[1], point, town_id, new_army);
 		break;
 	case k_combat_result_0:

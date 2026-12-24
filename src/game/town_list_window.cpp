@@ -10,6 +10,7 @@
 #include "external_string.h"
 #include "keyword_replacer.h"
 #include "town.h"
+#include "town_list_bitmaps.h"
 #include "va.h"
 
 t_bitmap_group_cache        g_small_town_list_bitmaps("town.small_list");
@@ -17,7 +18,7 @@ DATA(0x00ad01d8)
 static t_bitmap_layer_cache k_small_marker(g_small_town_list_bitmaps, "marker");
 t_bitmap_group_cache        g_town_list_bitmaps("town.list");
 DATA(0x00ad01c0)
-static t_bitmap_layer_cache k_marker(g_town_list_bitmaps, "marker");
+t_bitmap_layer_cache        g_town_list_marker(g_town_list_bitmaps, "marker");
 
 DATA(0x00ad01a8)
 static t_external_string const k_text_location("location.town");
@@ -34,7 +35,7 @@ t_town_list_window::t_town_list_window(t_screen_rect const& rect, t_window* pare
 	else
 	{
 		m_bitmaps = g_town_list_bitmaps.get(0);
-		m_marker = k_marker.get(0);
+		m_marker = g_town_list_marker.get(0);
 	}
 	m_map = 0;
 	m_towns = 0;

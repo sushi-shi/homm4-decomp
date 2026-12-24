@@ -15,12 +15,12 @@ class t_turn_duration_timer : public t_idle_processor, public t_counted_object
 public:
 	explicit t_turn_duration_timer(t_adventure_frame* frame);
 
-	void suspend(bool is_suspended); // each call with true needs one with false
-
-protected:
 	virtual ~t_turn_duration_timer();
 
 	virtual void on_idle();
+	void suspend(bool is_suspended); // each call with true needs one with false
+
+protected:
 	void         on_time_expired();
 	void         update_text();
 

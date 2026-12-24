@@ -90,6 +90,7 @@ void t_adv_tavern::activate_trigger(t_army* army, t_adv_map_point const& point, 
 	player->spend(k_gold, costs[data.hero_class]);
 	army->get_creatures().add(hero, -1);
 	frame->update();
+	m_is_empty = true;
 }
 
 VA(0x00470df0, 0x1a)

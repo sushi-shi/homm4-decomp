@@ -32,7 +32,8 @@ public:
 	// 0 to 32767
 	int operator()()
 	{
-		return ((m_seed = m_seed * 214013 + 2531011) >> 16) & 0x7fff;
+		m_seed = m_seed * 214013 + 2531011;
+		return (m_seed >> 16) & 0x7fff;
 	}
 	// 0 to count - 1
 	int operator()(int count)
@@ -43,8 +44,16 @@ public:
 	{
 		return (*this)() % count;
 	}
+	unsigned int operator()(int minimum, unsigned int maximum)
+	{
+		return (*this)() % (maximum - minimum + 1) + minimum;
+	}
 	// Both limits are possible results.
 	int operator()(int minimum, int maximum)
+	{
+		return (*this)() % (maximum - minimum + 1) + minimum;
+	}
+	unsigned int operator()(int minimum, unsigned int maximum)
 	{
 		return (*this)() % (maximum - minimum + 1) + minimum;
 	}

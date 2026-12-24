@@ -26,7 +26,7 @@ public:
 	bool& operator[](int index)
 	{
 		if (index >= size())
-			insert(end(), index + 1 - size(), false);
+			insert(end(), index - size() + 1, false);
 		return begin()[index];
 	}
 	bool operator[](int index) const // false for what it does not have

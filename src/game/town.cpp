@@ -1104,38 +1104,38 @@ void t_town::set_terrain()
 	// Retail bug: the row has been counted up once more when a trigger was found.
 	if (found)
 		position += point;
-	m_terrain = m_map->get_tile(position).get_terrain();
+
+	t_abstract_tile const& tile = m_map->get_tile(position);
+
+	m_terrain = tile.get_terrain();
 	if (m_terrain >= k_terrain_grass && m_terrain <= k_terrain_subterranean)
 		return;
 
 	t_level_map_point_2d corner = get_position();
+	t_map_point_2d       delta;
 	int                  best_distance = 1000;
-	int                  row;
-	int                  column;
 
-	for (row = 0; row < size.row; row++)
+	for (delta.row = 0; delta.row < size.row; delta.row++)
 	{
-		for (column = 0; column < size.column; column++)
+		for (delta.column = 0; delta.column < size.column; delta.column++)
 		{
-			t_level_map_point_2d cell = corner + t_map_point_2d(row, column);
+			t_level_map_point_2d cell = corner + delta;
 
 			if (!m_map->is_valid(cell))
 				continue;
 
-			t_terrain_type terrain = m_map->get_tile(cell).get_terrain();
+			t_abstract_tile const& tile = m_map->get_tile(cell);
 
-			if (terrain < k_terrain_grass || terrain > k_terrain_subterranean)
+			if (tile.get_terrain() < k_terrain_grass || tile.get_terrain() > k_terrain_subterranean)
 				continue;
 
-			t_map_point_2d offset = position;
-
-			offset -= cell;
-
-			int distance = distance_squared(offset);
+			int column = position.column - cell.column;
+			int row = position.row - cell.row;
+			int distance = row * row + column * column;
 
 			if (distance <= best_distance)
 			{
-				m_terrain = terrain;
+				m_terrain = tile.get_terrain();
 				best_distance = distance;
 			}
 		}
@@ -1168,6 +1168,7 @@ void t_town::visit_single_use(bool visit_garrison, t_army* army, int id, t_town_
 	bool                 is_shown = false;
 	t_creature_array*    arrays[2];
 	int                  i;
+	t_hero*              hero;
 
 	if (visit_garrison)
 		arrays[0] = this;
@@ -1190,8 +1191,7 @@ void t_town::visit_single_use(bool visit_garrison, t_army* army, int id, t_town_
 			}
 			for (i = 0; i < t_creature_array::k_size; i++)
 			{
-				t_hero* hero = (*arrays[index])[i].get_hero();
-
+				hero = (*arrays[index])[i].get_hero();
 				if (hero == 0)
 					continue;
 				if (hero->is_dead())
@@ -1674,12 +1674,13 @@ void t_town::free_prisoners()
 		if (team != player.get_team())
 			continue;
 
+		int  new_owner = player_number;
 		bool is_placed;
 
 		if (player.is_eliminated())
-			player_number = get_owner_number();
+			new_owner = get_owner_number();
 		hero = m_prisoners[i].hero;
-		if (get_owner_number() == player_number && can_add_hero())
+		if (get_owner_number() == new_owner && can_add_hero())
 		{
 			add(hero, -1);
 			is_placed = true;
@@ -1695,7 +1696,7 @@ void t_town::free_prisoners()
 				{
 					t_army* army = (*armies)[j].get();
 
-					if (player_number != army->get_owner_number())
+					if (new_owner != army->get_owner_number())
 						continue;
 					if (army->can_add_hero())
 					{
@@ -1706,7 +1707,7 @@ void t_town::free_prisoners()
 				}
 			}
 			if (!is_placed)
-				is_placed = create_nearby_army_with_hero(armies.get(), map, this, player_number, hero);
+				is_placed = create_nearby_army_with_hero(armies.get(), map, this, new_owner, hero);
 		}
 		if (is_placed)
 		{
@@ -1854,7 +1855,7 @@ void t_town::display_growth_breakdown_window(t_town_building building, t_window*
 	int             nobility_growth;
 	int             breeding_growth;
 	int             grail_growth;
-	int             growth;
+	int             total_growth;
 
 	if (building == k_building_creature_portal)
 	{
@@ -1864,10 +1865,11 @@ void t_town::display_growth_breakdown_window(t_town_building building, t_window*
 		nobility_growth = 0;
 		breeding_growth = 0;
 		grail_growth = 0;
-		growth = base_growth;
+		total_growth = base_growth;
 	}
 	else
 	{
+		int growth;
 		int previous_growth;
 
 		creature = get_traits(m_type, building).creature;
@@ -1877,9 +1879,10 @@ void t_town::display_growth_breakdown_window(t_town_building building, t_window*
 		hero = get_best_nobility_hero();
 		if (hero != 0)
 		{
-			growth = (hero->get_skill_power(k_skill_nobility) + 100) * base_growth / 100;
+			growth *= hero->get_skill_power(k_skill_nobility) + 100;
+			growth /= 100;
 			nobility_growth = growth - previous_growth;
-			needs_decimal = number_needs_decimal(nobility_growth);
+			needs_decimal = needs_decimal || number_needs_decimal(nobility_growth);
 			previous_growth = growth;
 		}
 		else
@@ -1905,6 +1908,7 @@ void t_town::display_growth_breakdown_window(t_town_building building, t_window*
 		}
 		else
 			grail_growth = 0;
+		total_growth = growth;
 	}
 
 	std::string       title;
@@ -1939,7 +1943,7 @@ void t_town::display_growth_breakdown_window(t_town_building building, t_window*
 		                         format_string(format, grail_growth * k_creatures_per_population), "%Building", grail_name);
 	}
 
-	double             number = growth * k_creatures_per_population;
+	double             number = total_growth * k_creatures_per_population;
 	std::string const& name = number > 1.0 ? traits.plural_name : traits.name;
 
 	label = replace_keywords(k_icon_label, "%growth", format_string(format, number), "%creatures", name);
@@ -2500,9 +2504,11 @@ VA(0x0089b010, 0x480)
 void t_town::create_spells(std::bitset<k_spell_count> const& required_spells,
                            std::bitset<k_spell_count> const& allowed_spells, t_adventure_map& map)
 {
+	assert(m_spells.empty());
 	if (m_type == k_town_might)
 		return;
 
+	std::bitset<k_spell_count> const& map_spells = map.get_allowed_spells();
 	std::bitset<k_spell_count> chosen_spells;
 	std::vector<t_guild_spell> spells;
 	int                        level;
@@ -2530,36 +2536,34 @@ void t_town::create_spells(std::bitset<k_spell_count> const& required_spells,
 						break;
 				}
 			}
+			assert(count >= 0);
 
 			std::bitset<k_spell_count> possible_spells;
 			std::bitset<k_spell_count> candidates;
 
 			get_spells_of_level(possible_spells, alignment, level);
-
-			std::bitset<k_spell_count> const& map_spells = map.get_allowed_spells();
-
 			candidates = possible_spells;
 			candidates &= allowed_spells;
 			candidates &= map_spells;
 			if (count > 0 && add_high_priority_spell(spells, chosen_spells, candidates, map))
 				count--;
-			while (count != 0)
+			while (count)
 			{
 				if (!select_new_spell(spells, chosen_spells, candidates, map))
 					break;
 				count--;
 			}
-			if (count != 0)
+			if (count)
 			{
 				candidates = possible_spells;
 				candidates &= allowed_spells;
-				while (count != 0)
+				while (count)
 				{
 					if (!select_new_spell(spells, chosen_spells, candidates, map))
 						break;
 					count--;
 				}
-				while (count != 0)
+				while (count)
 				{
 					if (!select_new_spell(spells, chosen_spells, possible_spells, map))
 						break;
@@ -2788,8 +2792,9 @@ int t_town::get_version() const
 VA(0x0089bf40, 0xb83)
 bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
 {
-	int count;
-	int i;
+	int           count;
+	int           i;
+	t_guild_spell spell;
 
 	init();
 	t_abstract_town::read(stream, type, version);
@@ -2809,8 +2814,6 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 	m_spells.clear();
 	while (count--)
 	{
-		t_guild_spell spell;
-
 		::read(stream, &spell, sizeof(spell));
 		m_spells.push_back(spell);
 	}
@@ -2861,8 +2864,12 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 		}
 		if (get_type() == k_town_life || get_type() == k_town_order)
 		{
-			bool needs_skills = !(get_type() == k_town_life ? has_abbey_skills : has_seminary_skills);
+			bool needs_skills;
 
+			if (get_type() == k_town_life)
+				needs_skills = !has_abbey_skills;
+			else
+				needs_skills = !has_seminary_skills;
 			if (needs_skills)
 			{
 				t_skill_set allowed_skills;
@@ -3587,45 +3594,51 @@ float t_town::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i
 	t_player* owner = get_owner();
 	t_player* army_owner = army.get_owner();
 
-	if (owner != 0 && owner == army_owner)
+	if (owner == 0 || owner != army_owner)
 	{
-		bool has_dead_heroes = false;
-		int  i;
+		if (owner != 0 && army_owner != 0 && owner->get_team() == army_owner->get_team())
+			return 0;
+		if (army.get_living_hero_count() == 0)
+			return 0;
+		if (get_garrison().empty() || ai.impending_defeat())
+			return k_ai_town_value;
 
-		for (i = 0; i < t_creature_array::k_size; i++)
-		{
-			if (army[i].get_const_hero() != 0 && army[i].is_dead())
-			{
-				value += army[i].get_const_hero()->ai_value_including_dead() * 3.0f;
-				has_dead_heroes = true;
-			}
-		}
-		if (has_dead_heroes)
-			value += army.ai_value_including_dead() - army.ai_value();
-		if (m_ai_data_cache->is_threatened() && m_ai_data_cache->get_value_drop() >= 1.0f)
-		{
-			if (owner->get_town_count() == 1)
-				return k_ai_town_value;
-			return k_ai_town_value / owner->get_town_count() + value_of_reinforcement(this, get_garrison(), army) + value;
-		}
+		float result = value_of_combat(&army, &get_garrison());
 
+		if (result >= 0)
+			result = k_ai_town_value;
+		return result;
+	}
+
+	bool has_dead_heroes = false;
+	int  i;
+
+	for (i = 0; i < t_creature_array::k_size; i++)
+	{
+		if (army[i].get_const_hero() != 0 && army[i].is_dead())
+		{
+			value += army[i].get_const_hero()->ai_value_including_dead() * 3.0f;
+			has_dead_heroes = true;
+		}
+	}
+	if (has_dead_heroes)
+		value += army.ai_value_including_dead() - army.ai_value();
+	if (m_ai_data_cache->is_threatened() && m_ai_data_cache->get_value_drop() >= 1.0f)
+	{
+		if (owner->get_town_count() == 1)
+			value = k_ai_town_value;
+		else
+			value += k_ai_town_value / owner->get_town_count() + value_of_reinforcement(this, get_garrison(), army);
+	}
+	else
+	{
 		float reinforcement = value_of_reinforcement(this, army, get_garrison());
 
 		if (army.ai_value() * 0.25f > reinforcement)
-			reinforcement *= 0.05f;
+			return reinforcement * 0.05f + value;
 		return reinforcement + value;
 	}
-	if (owner != 0 && army_owner != 0 && owner->get_team() == army_owner->get_team())
-		return 0;
-	if (army.get_living_hero_count() == 0)
-		return 0;
-	if (!get_garrison().empty() && !ai.impending_defeat())
-	{
-		float result = value_of_combat(&army, &get_garrison());
-
-		return result >= 0 ? k_ai_town_value : result;
-	}
-	return k_ai_town_value;
+	return value;
 }
 
 // What the buildings of the town have cost, by the standard values of the materials or by those of the owner.

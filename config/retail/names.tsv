@@ -1086,7 +1086,6 @@ rva	kind	unit	name
 0x5707ac	data	-	??_8t_abstract_combat_creature@@7B@
 0x5709b8	data	-	??_8t_abstract_stationary_adv_object@@7B@
 0x5709d0	data	-	_k_pi
-0x5709d8	data	-	?k_subtype_count_array@?1??get_terrain_subtype_count@@YAHW4t_terrain_type@@@Z@4QBHB
 0x570a70	data	-	__real@8@c00ed556000000000000
 0x570a78	data	-	__real@8@3ffec000000000000000
 0x570a80	data	-	__real@8@40058000000000000000
@@ -2076,6 +2075,8 @@ rva	kind	unit	name
 0x5966bc	data	-	??_7t_town_window@@6Bt_adventure_frame_listener@@@
 0x5966d8	data	-	??_7t_town_window@@6Bt_network_message_processor@@@
 0x5966e4	data	-	??_7t_town_window@@6Bt_window@@@
+0x596874	data	transition_calculator	??_8t_impl@t_transition_calculator@@7B?$t_calculator_base@Ut_road_transition_traits@?%C:\Work\game\transition_calculator.cpp62883336@@@?%C:\Work\game\transition_calculator.cpp62883336@@@
+0x59687c	data	transition_calculator	??_8t_impl@t_transition_calculator@@7B?$t_calculator_base@Ut_terrain_transition_traits@?%C:\Work\game\transition_calculator.cpp62883336@@@?%C:\Work\game\transition_calculator.cpp62883336@@@
 0x59691c	data	transition_calculator	??_8t_impl@t_shroud_transition_calculator@@7B@
 0x597d2c	data	-	??_7t_turn_duration_timer@@6Bt_counted_object@@@
 0x597d34	data	-	??_7t_turn_duration_timer@@6Bt_idle_processor@@@
@@ -2133,6 +2134,7 @@ rva	kind	unit	name
 0x626018	data	-	__TI3?AV?$t_constructor_failure@Vt_network_peer@@Vruntime_error@std@@@@
 0x6275c8	data	-	__TI3?AV?$t_constructor_failure@Vt_directory_changer@@Vruntime_error@std@@@@
 0x64964c	data	-	??_C@_01KMAE@?0?$AA@
+0x64a188	data	-	??_C@_0BL@HMNC@invalid?5bitset?$DMN?$DO?5position?$AA@
 0x64c988	data	-	??_R0?AVt_read_failure_no_message@t_adventure_map@@@8
 0x64cb88	data	-	??_R0?AVt_adv_coliseum@@@8
 0x64d704	data	-	??_C@_02GIEM@?0?5?$AA@
@@ -3430,6 +3432,8 @@ rva	kind	unit	name
 0x6d354c	data	-	?id@?$codecvt@DDH@std@@2V0locale@2@A
 0x6d3558	data	-	?id@?$numpunct@D@std@@2V0locale@2@A
 0x6d355c	data	-	?id@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@2V0locale@2@A
+0x6d3a78	data	transition_calculator	?types@?1??get_evaluation_type_count@t_terrain_transition_traits@?%C:\Work\game\transition_calculator.cpp62883336@@SAHXZ@4ABV?$vector@Vt_full_terrain_type@@V?$allocator@Vt_full_terrain_type@@@std@@@std@@B
+0x6d3a80	data	transition_calculator	?types@?1??get_evaluation_type@t_terrain_transition_traits@?%C:\Work\game\transition_calculator.cpp62883336@@SA?AVt_full_terrain_type@@H@Z@4ABV?$vector@Vt_full_terrain_type@@V?$allocator@Vt_full_terrain_type@@@std@@@std@@B
 0x6d3a84	data	terrain	??_B?1??get_rock_terrain_type_properties@?%C:\Work\game\terrain.cpp1032423120@@YAABUt_terrain_type_properties_base@1@W4t_rock_terrain_type@@@Z@51
 0x6d3a85	data	terrain	??_B?1??get_road_type_properties@?%C:\Work\game\terrain.cpp1032423120@@YAABUt_terrain_type_properties_base@1@W4t_road_type@@@Z@51
 0x6d3a86	data	terrain	??_B?1??get_terrain_type_properties@?%C:\Work\game\terrain.cpp1032423120@@YAABUt_terrain_type_properties@1@W4t_terrain_type@@@Z@51
@@ -3654,7 +3658,6 @@ rva	kind	unit	name
 0x6d3fd4	data	-	?k_invalid_index@?1??compute_extents@?%C:\Work\game\image_sequence.cpp302297367@@YAXABVt_bitmap_group@@ABV?$vector@Vt_image_sequence_frame_info@@V?$allocator@Vt_image_sequence_frame_info@@@std@@@std@@AAUt_screen_rect@@2@Z@4KB
 0x6d3fd8	data	-	??_B?1??compute_extents@?%C:\Work\game\image_sequence.cpp302297367@@YAXABVt_bitmap_group_24@@ABV?$vector@Vt_image_sequence_frame_info@@V?$allocator@Vt_image_sequence_frame_info@@@std@@@std@@AAUt_screen_rect@@2@Z@51
 0x6d3fdc	data	-	?k_invalid_index@?1??compute_extents@?%C:\Work\game\image_sequence.cpp302297367@@YAXABVt_bitmap_group_24@@ABV?$vector@Vt_image_sequence_frame_info@@V?$allocator@Vt_image_sequence_frame_info@@@std@@@std@@AAUt_screen_rect@@2@Z@4KB
-0x6d3fe4	data	-	?column_offset_array@?1??get_column_offset@t_composite_tile_texture@@CAHH@Z@4AAY0EA@$$CBHA
 0x6d3fe8	data	-	??_B?1??get_direction_properties@?%C:\Work\game\direction.cpp68769177@@YAABUt_direction_properties@1@W4t_direction@@@Z@51
 0x6d3fe9	data	convert_16_bit	??_B?1??get_pixel_mask_viewer_ptrs@?%C:\Work\game\convert_16_bit.cpp2494427433@@YAAAV?$t_vector_set@PAVt_pixel_mask_viewer@@U?$less@PAVt_pixel_mask_viewer@@@std@@V?$allocator@PAVt_pixel_mask_viewer@@@3@@@XZ@51
 0x6d4000	data	cache_base	??_B?1??get_free_list@?%C:\Work\game\cache_base.cpp2323912537@@YAAAVt_cache_base_list@@XZ@51

@@ -143,7 +143,8 @@ void t_thieves_guild_window::draw_bar(t_window* parent, t_screen_point point, in
 	bars.push_back(window);
 	clip_window = new t_window(rect - rect.top_left(), k_invisible, window);
 	bars.push_back(clip_window);
-	bars.push_back(new t_bitmap_layer_window(black_outline, t_screen_point(0, 0), clip_window, false));
+	window = new t_bitmap_layer_window(black_outline, t_screen_point(0, 0), clip_window, false);
+	bars.push_back(window);
 	height = bar_height * value / maximum;
 	set_bar_height(clip_window, height, bar_height, 8);
 
@@ -152,7 +153,8 @@ void t_thieves_guild_window::draw_bar(t_window* parent, t_screen_point point, in
 	bars.push_back(window);
 	clip_window = new t_window(rect - rect.top_left(), k_invisible, window);
 	bars.push_back(clip_window);
-	bars.push_back(new t_bitmap_layer_window(gold_border, t_screen_point(0, 0), clip_window, false));
+	window = new t_bitmap_layer_window(gold_border, t_screen_point(0, 0), clip_window, false);
+	bars.push_back(window);
 	set_bar_height(clip_window, height, bar_height, 6);
 
 	rect = inner_outline->get_rect();
@@ -160,7 +162,8 @@ void t_thieves_guild_window::draw_bar(t_window* parent, t_screen_point point, in
 	bars.push_back(window);
 	clip_window = new t_window(rect - rect.top_left(), k_invisible, window);
 	bars.push_back(clip_window);
-	bars.push_back(new t_bitmap_layer_window(inner_outline, t_screen_point(0, 0), clip_window, false));
+	window = new t_bitmap_layer_window(inner_outline, t_screen_point(0, 0), clip_window, false);
+	bars.push_back(window);
 	set_bar_height(clip_window, height, bar_height, 2);
 
 	rect = bar->get_rect();
@@ -168,7 +171,8 @@ void t_thieves_guild_window::draw_bar(t_window* parent, t_screen_point point, in
 	bars.push_back(window);
 	clip_window = new t_window(rect - rect.top_left(), k_invisible, window);
 	bars.push_back(clip_window);
-	bars.push_back(new t_bitmap_layer_window(bar, t_screen_point(0, 0), clip_window, false));
+	window = new t_bitmap_layer_window(bar, t_screen_point(0, 0), clip_window, false);
+	bars.push_back(window);
 	set_bar_height(clip_window, height, bar_height, 0);
 }
 

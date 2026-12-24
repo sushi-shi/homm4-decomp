@@ -31,6 +31,7 @@ rva	kind	unit	name
 0x127af0	function	army	?can_be_hidden@t_army@@$4PPPPPPPM@A@BE_NXZ
 0x127ca0	function	army	?get_army@t_army@@$4PPPPPPPM@A@AEPAV1@XZ
 0x127cb0	function	army	?get_army@t_army@@$4PPPPPPPM@A@BEPBV1@XZ
+0x1486c0	function	-	??_Gt_cost_visitor@?%C:\Work\game\artifact_cost.cpp898915957@@UAEPAXI@Z
 0x14dbc0	function	-	?create@?$t_effect@Vt_cast_once_in_combat_base@t_artifact_prop@@$0DK@@t_artifact_prop@@SAPAVt_artifact_effect@@XZ
 0x14dbf0	function	-	?clone@?$t_effect@Vt_cast_once_in_combat_base@t_artifact_prop@@$0DK@@t_artifact_prop@@UBEPAVt_artifact_effect@@XZ
 0x14dc40	function	-	?get_effect@?$t_effect@Vt_cast_once_in_combat_base@t_artifact_prop@@$0DK@@t_artifact_prop@@UBE?AW4t_artifact_effect_type@@XZ
@@ -123,6 +124,8 @@ rva	kind	unit	name
 0x23eac0	function	creature	?get_defense_bonus@t_creature_stack@@$4PPPPPPPM@A@BEM_N@Z
 0x23eb10	function	creature	?get_defense_basic@t_creature_stack@@$4PPPPPPPM@CI@BEM_N@Z
 0x244960	function	creature_array_window	??0t_creature_windows@t_creature_array_window@@QAE@XZ
+0x45f2f0	function	-	?get_spell_artifact_cost@@YAHW4t_artifact_type@@H@Z
+0x4d98c0	function	-	_MemInitDefaultPool@0
 0x247c20	data	-	?discard_argument@@YA?AV?$t_handler_1@H@@PAVt_handler_base@@@Z
 0x247c90	function	creature_array_window	??_G?$t_discard_handler_1@H@@UAEPAXI@Z
 0x247cb0	function	creature_array_window	??1?$t_discard_handler_1@H@@UAE@XZ
@@ -555,6 +558,7 @@ rva	kind	unit	name
 0x57ac7c	data	-	??_8t_army@@7B@
 0x57ac84	data	-	??_8t_army@@7Bt_adventure_object@@@
 0x57ac90	data	-	??_8t_army@@7Bt_abstract_adv_actor@@@
+0x57b410	data	-	??_7t_cost_visitor@?%C:\Work\game\artifact_cost.cpp898915957@@6B@
 0x57bc34	data	-	??_7?$t_effect@Vt_cast_once_in_combat_base@t_artifact_prop@@$0DK@@t_artifact_prop@@6B@
 0x57bc54	data	-	??_7?$t_effect@Vt_combined_effect@t_artifact_prop@@$0DL@@t_artifact_prop@@6B@
 0x57c9d0	data	attackable_obstacle	??_8t_attackable_obstacle@@7B@
@@ -1218,7 +1222,6 @@ rva	kind	unit	name
 0x6c1414	data	player	__Wios_init
 0x6c1415	data	player	__Ios_init
 0x6c1418	data	player	_k_tile_size
-0x6c16f8	data	-	?random@@3Vt_random_number_generator@@A
 0x6c1704	data	-	_?peasant_experience@?4??place@t_random_monster_base@@UAEXAAVt_adventure_map@@ABUt_adv_map_point@@@Z@4HB
 0x6c1708	data	-	_?$S43@?4??place@t_random_monster_base@@UAEXAAVt_adventure_map@@ABUt_adv_map_point@@@Z@4EA
 0x6c1718	data	random_monster	_k_tile_size
@@ -1317,6 +1320,7 @@ rva	kind	unit	name
 0x6d20a0	data	weekly_generator	_k_tile_size
 0x6d2524	data	windows_game	__Wios_init
 0x6d2525	data	windows_game	__Ios_init
+0x6d3098	data	-	_MemDefaultPool
 0x6d3540	data	-	?_Global@_Locimp@locale@std@@0PAV123@A
 0x6d3a84	data	terrain	??_B?1??get_rock_terrain_type_properties@?%C:\Work\game\terrain.cpp1032423120@@YAABUt_terrain_type_properties_base@1@W4t_rock_terrain_type@@@Z@51
 0x6d3a85	data	terrain	??_B?1??get_road_type_properties@?%C:\Work\game\terrain.cpp1032423120@@YAABUt_terrain_type_properties_base@1@W4t_road_type@@@Z@51
@@ -1542,6 +1546,7 @@ rva	kind	unit	name
 0x6d3fd4	data	-	?k_invalid_index@?1??compute_extents@?%C:\Work\game\image_sequence.cpp302297367@@YAXABVt_bitmap_group@@ABV?$vector@Vt_image_sequence_frame_info@@V?$allocator@Vt_image_sequence_frame_info@@@std@@@std@@AAUt_screen_rect@@2@Z@4KB
 0x6d3fd8	data	-	??_B?1??compute_extents@?%C:\Work\game\image_sequence.cpp302297367@@YAXABVt_bitmap_group_24@@ABV?$vector@Vt_image_sequence_frame_info@@V?$allocator@Vt_image_sequence_frame_info@@@std@@@std@@AAUt_screen_rect@@2@Z@51
 0x6d3fdc	data	-	?k_invalid_index@?1??compute_extents@?%C:\Work\game\image_sequence.cpp302297367@@YAXABVt_bitmap_group_24@@ABV?$vector@Vt_image_sequence_frame_info@@V?$allocator@Vt_image_sequence_frame_info@@@std@@@std@@AAUt_screen_rect@@2@Z@4KB
+0x6d3fe8	data	-	??_B?1??get_direction_properties@?%C:\Work\game\direction.cpp68769177@@YAABUt_direction_properties@1@W4t_direction@@@Z@51
 0x6d3fe9	data	convert_16_bit	??_B?1??get_pixel_mask_viewer_ptrs@?%C:\Work\game\convert_16_bit.cpp2494427433@@YAAAV?$t_vector_set@PAVt_pixel_mask_viewer@@U?$less@PAVt_pixel_mask_viewer@@@std@@V?$allocator@PAVt_pixel_mask_viewer@@@3@@@XZ@51
 0x6d4000	data	cache_base	??_B?1??get_free_list@?%C:\Work\game\cache_base.cpp2323912537@@YAAAVt_cache_base_list@@XZ@51
 0x6d4020	data	battlefield_window	??_B?BF@??draw_road@draw_terrain_details@@YAXABVt_battlefield_terrain_map@@ABUt_level_map_point_2d@@ABVt_abstract_tile@@ABV?$t_quad@H@@3AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@ABUt_screen_rect@@@Z@5BF@

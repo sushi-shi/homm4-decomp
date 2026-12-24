@@ -2004,3 +2004,38 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "score_computer"
 source = "src/game/score_computer.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "random"
+source = "src/game/random.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "angle"
+source = "src/game/angle.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "direction"
+source = "src/game/direction.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "artifact_cost"
+source = "src/game/artifact_cost.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "format_string"
+source = "src/game/format_string.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "memory_manager"
+source = "src/game/memory_manager.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "diff"
+source = "src/game/diff.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

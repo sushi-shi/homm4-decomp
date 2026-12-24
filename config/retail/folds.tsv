@@ -871,6 +871,7 @@ rva	name	reason
 0x11bf70	??1t_spell_power_visitor@?%C:\Work\game\get_artifact_damage_modifier.cpp2573526081@@UAE@XZ	equal bodies and references; the copy that was kept stands in ai_value
 0x11bf70	??1t_sum_visitor@?%C:\Work\game\get_artifact_damage_modifier.cpp2573526081@@UAE@XZ	equal bodies and references; the copy that was kept stands in ai_value
 0x11bf70	??1t_terrain_visitor@?%C:\Work\game\get_artifact_damage_modifier.cpp2573526081@@UAE@XZ	equal bodies and references; the copy that was kept stands in ai_value
+0x11bf70	??1t_cost_visitor@?%C:\Work\game\artifact_cost.cpp898915957@@UAE@XZ	equal bodies and references; the copy that was kept stands in ai_value
 0x11e470	?_Ucopy@?$vector@HV?$allocator@H@std@@@std@@IAEPAHPBH0PAH@Z	equal bodies and references; the copy that was kept stands in battlefield_terrain_map
 0x11e470	?_Ucopy@?$vector@KV?$allocator@K@std@@@std@@IAEPAKPBK0PAK@Z	equal bodies and references; the copy that was kept stands in battlefield_terrain_map
 0x11e470	?_Ucopy@?$vector@PAVt_creature_stack@@V?$allocator@PAVt_creature_stack@@@std@@@std@@IAEPAPAVt_creature_stack@@PBQAV3@0PAPAV3@@Z	equal bodies and references; the copy that was kept stands in ai_value
@@ -1094,6 +1095,7 @@ rva	name	reason
 0x207690	??1t_external_string@@QAE@XZ	equal bodies and references; the copy that was kept stands in combat_object_model_cache
 0x207690	??1t_player_setup@@QAE@XZ	equal bodies and references; the copy that was kept stands in combat_object_model_cache
 0x207690	??1t_scenario_cut_scene_info@@QAE@XZ	equal bodies and references; the copy that was kept stands in combat_object_model_cache
+0x207690	??1t_direction_properties@?%C:\Work\game\direction.cpp68769177@@QAE@XZ	the destructor only destroys its string, and the string stands first
 0x2084b0	?set@?$t_resource_cache@Vt_metatile_texture@@@@IAEXPAV?$t_abstract_resource_cache_data@Vt_metatile_texture@@@@@Z	equal bodies and references; the copy that was kept stands in combat_object_model_cache
 0x20b880	?get_ai@t_adventure_map@@QAEAAVt_adventure_ai@@XZ	equal bodies; the copy that was kept stands in combat_obstruction_finder
 0x20e140	?_Construct@std@@YAXPAU?$pair@$$CBHUt_university_diploma@@@1@ABU21@@Z	equal bodies and references; the copy that was kept stands in combat_path_finder

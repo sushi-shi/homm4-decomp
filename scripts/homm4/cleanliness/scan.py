@@ -103,14 +103,18 @@ def destroys(type_) -> bool:
     return any(part.kind == K.DESTRUCTOR or part.kind == K.CXX_BASE_SPECIFIER and destroys(part.type) for part in parts)
 
 
-def leaves_code(cursor) -> bool:
+def leaves_code(cursor, inside: tuple = ()) -> bool:
+    """A `new` or a call is in it, also in the body of a function that could be inlined, whose body is out of sight."""
     if cursor.kind == K.CXX_NEW_EXPR:
         return True
-    if cursor.kind == K.CALL_EXPR and (called := cursor.referenced) is not None:
-        called = called.specialized_template or called
-        if called.kind != K.CONSTRUCTOR and called.get_definition() is None:
+    called = cursor.referenced if cursor.kind == K.CALL_EXPR else None
+    if cursor.kind == K.CALL_EXPR and called is None and inside:                # what it calls depends on a template
+        return True
+    if called is not None and called.kind != K.CONSTRUCTOR:
+        body = (called.specialized_template or called).get_definition()
+        if called.is_virtual_method() or body is None or body.hash not in inside and leaves_code(body, (*inside, body.hash)):
             return True
-    return any(map(leaves_code, cursor.get_children()))
+    return any(leaves_code(child, inside) for child in cursor.get_children())
 
 
 def needless(cursor) -> str | None:
@@ -300,7 +304,7 @@ class Scan:
     def braces(self, block, only, owner) -> None:
         """One simple statement in braces, where neither it nor the head of its `if` or loop needs a second line."""
         text = self.text(block)
-        if only.kind in NESTED or not text or "//" in text or text.count("\n") > 2:
+        if only.kind in NESTED or only.kind == K.DECL_STMT or not text or "//" in text or text.count("\n") > 2:
             return
         first = next(iter(owner.get_children()))
         head = owner.extent.start.line if first.extent.end.line >= block.extent.start.line else first.extent.end.line

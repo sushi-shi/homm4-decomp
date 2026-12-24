@@ -1168,6 +1168,7 @@ void t_town::visit_single_use(bool visit_garrison, t_army* army, int id, t_town_
 	bool                 is_shown = false;
 	t_creature_array*    arrays[2];
 	int                  i;
+	t_hero*              hero;
 
 	if (visit_garrison)
 		arrays[0] = this;
@@ -1190,8 +1191,7 @@ void t_town::visit_single_use(bool visit_garrison, t_army* army, int id, t_town_
 			}
 			for (i = 0; i < t_creature_array::k_size; i++)
 			{
-				t_hero* hero = (*arrays[index])[i].get_hero();
-
+				hero = (*arrays[index])[i].get_hero();
 				if (hero == 0)
 					continue;
 				if (hero->is_dead())
@@ -1879,9 +1879,7 @@ void t_town::display_growth_breakdown_window(t_town_building building, t_window*
 		hero = get_best_nobility_hero();
 		if (hero != 0)
 		{
-			int power = hero->get_skill_power(k_skill_nobility);
-
-			growth *= power + 100;
+			growth *= hero->get_skill_power(k_skill_nobility) + 100;
 			growth /= 100;
 			nobility_growth = growth - previous_growth;
 			needs_decimal = needs_decimal || number_needs_decimal(nobility_growth);

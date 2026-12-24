@@ -68,6 +68,7 @@ rva	kind	unit	name
 0xca8f0	function	-	??0t_adventure_frame_listener@@QAE@PAVt_adventure_frame@@@Z
 0xca940	function	-	??1t_adventure_frame_listener@@UAE@XZ
 0xce030	function	adventure_map	?initialize@t_adventure_map@@IAEXHHHW4t_difficulty@@HH@Z
+0xd2190	function	-	?write@t_adventure_map@@QAEXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@PAVt_progress_handler@@V?$t_counted_ptr@Vt_saved_combat@@@@@Z
 0xd44a0	function	-	?read@t_adventure_map@@QAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@PAVt_progress_handler@@PBVt_network_player_map@@@Z
 0xd5d20	function	-	?read_replay_events@t_adventure_map@@QAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z
 0xe2590	function	-	?record_replay_shroud@t_adventure_map@@QAE_NAAVt_memory_buffer@@0@Z
@@ -1065,6 +1066,19 @@ rva	kind	unit	name
 0x57937c	data	-	??_7t_adventure_event_update_caravan@@6Bt_adventure_object_memory_cache_refrence@@@
 0x579384	data	-	??_7t_adventure_event_update_caravan@@6Bt_counted_object@@@
 0x57978c	data	-	??_7t_network_message_processor@@6B@
+0x579800	data	-	??_7?$t_bound_handler_1@Vt_adventure_frame@@W4t_expansion_version@@@@6B?$t_abstract_function_1@XW4t_expansion_version@@@@@
+0x57980c	data	-	??_7?$t_bound_handler_1@Vt_adventure_frame@@W4t_expansion_version@@@@6Bt_counted_object@@@
+0x579814	data	-	??_7?$t_abstract_function_1@XW4t_expansion_version@@@@6B@
+0x579820	data	-	??_7?$t_add_handler@W4t_expansion_version@@@@6B?$t_abstract_function_0@X@@@
+0x57982c	data	-	??_7?$t_add_handler@W4t_expansion_version@@@@6Bt_counted_object@@@
+0x579890	data	-	??_7?$t_bound_handler_2@Vt_adventure_frame@@PAVt_town@@_N@@6B?$t_abstract_function_2@XPAVt_town@@_N@@@
+0x57989c	data	-	??_7?$t_bound_handler_2@Vt_adventure_frame@@PAVt_town@@_N@@6Bt_counted_object@@@
+0x5798a4	data	-	??_7?$t_abstract_function_2@XPAVt_town@@_N@@6B@
+0x5798b0	data	-	??_7?$t_add_2nd_handler_1@PAVt_town@@_N@@6B?$t_abstract_function_1@XPAVt_town@@@@@
+0x5798bc	data	-	??_7?$t_add_2nd_handler_1@PAVt_town@@_N@@6Bt_counted_object@@@
+0x579918	data	-	??_7?$t_bound_handler_1@Vt_adventure_frame@@W4t_creature_array_window_change_type@@@@6B?$t_abstract_function_1@XW4t_creature_array_window_change_type@@@@@
+0x579924	data	-	??_7?$t_bound_handler_1@Vt_adventure_frame@@W4t_creature_array_window_change_type@@@@6Bt_counted_object@@@
+0x57992c	data	-	??_7?$t_abstract_function_1@XW4t_creature_array_window_change_type@@@@6B@
 0x579b90	data	-	??_8t_adventure_object@@7B@
 0x579da8	data	adventure_path_finder	_k_barrier_weight
 0x579dac	data	adventure_path_finder	_k_danger_weight
@@ -1731,6 +1745,9 @@ rva	kind	unit	name
 0x6983f0	data	adventure_events_update	_k_tile_size
 0x698400	data	unit_9e190	_k_tile_size
 0x698410	data	adventure_events_visiblity	_k_tile_size
+0x6992cc	data	-	?_Nilrefs@?$_Tree@KU?$pair@$$CBKV?$list@V?$t_counted_ptr@Vt_network_message@@@@V?$allocator@V?$t_counted_ptr@Vt_network_message@@@@@std@@@std@@@std@@U_Kfn@?$map@KV?$list@V?$t_counted_ptr@Vt_network_message@@@@V?$allocator@V?$t_counted_ptr@Vt_network_message@@@@@std@@@std@@U?$less@K@2@V?$allocator@V?$list@V?$t_counted_ptr@Vt_network_message@@@@V?$allocator@V?$t_counted_ptr@Vt_network_message@@@@@std@@@std@@@2@@2@U?$less@K@2@V?$allocator@V?$list@V?$t_counted_ptr@Vt_network_message@@@@V?$allocator@V?$t_counted_ptr@Vt_network_message@@@@@std@@@std@@@2@@std@@1IA
+0x6992d0	data	-	?_Nil@?$_Tree@KU?$pair@$$CBKV?$list@V?$t_counted_ptr@Vt_network_message@@@@V?$allocator@V?$t_counted_ptr@Vt_network_message@@@@@std@@@std@@@std@@U_Kfn@?$map@KV?$list@V?$t_counted_ptr@Vt_network_message@@@@V?$allocator@V?$t_counted_ptr@Vt_network_message@@@@@std@@@std@@U?$less@K@2@V?$allocator@V?$list@V?$t_counted_ptr@Vt_network_message@@@@V?$allocator@V?$t_counted_ptr@Vt_network_message@@@@@std@@@std@@@2@@2@U?$less@K@2@V?$allocator@V?$list@V?$t_counted_ptr@Vt_network_message@@@@V?$allocator@V?$t_counted_ptr@Vt_network_message@@@@@std@@@std@@@2@@std@@1PAU_Node@12@A
+0x6992d4	data	-	?_Nilrefs@?$_Tree@V?$t_counted_ptr@Vt_caravan@@@@V1@U_Kfn@?$multiset@V?$t_counted_ptr@Vt_caravan@@@@Vt_caravan_sorting_predicate@@V?$allocator@V?$t_counted_ptr@Vt_caravan@@@@@std@@@std@@Vt_caravan_sorting_predicate@@V?$allocator@V?$t_counted_ptr@Vt_caravan@@@@@4@@std@@1IA
 0x699330	data	adventure_map	_?result@?1??get_respawn_as_water_creature@?%c:\work\game\adventure_map.cpp@@YAABV?$bitset@$0EK@@std@@XZ@4V34@A
 0x699368	data	adventure_map	_k_tile_size
 0x699370	data	adventure_map	_?is_initialized@?1??get_respawn_as_water_creature@?%c:\work\game\adventure_map.cpp@@YAABV?$bitset@$0EK@@std@@XZ@4_NA
@@ -2952,6 +2969,7 @@ rva	kind	unit	name
 0x6d4160	data	battlefield_window	?composite_buffer@?M@??draw_terrain_transitions@draw_terrain_details@@YAXABVt_battlefield_terrain_map@@ABUt_level_map_point_2d@@ABVt_abstract_tile@@ABV?$t_quad@H@@3AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@ABUt_screen_rect@@@Z@4Vt_composite_tile_texture@@A
 0x6d4174	data	battlefield_terrain_map	?light@?1??get_default_light@t_abstract_tile_vertex@@KAHXZ@4HA
 0x6d417a	data	-	??_B?1???id@?$codecvt@DDH@std@@$D@@9@51
+0x6d4180	data	-	?_Stinit@?1??_Init@?$basic_filebuf@DU?$char_traits@D@std@@@std@@IAEXPAU_iobuf@@W4_Initfl@23@@Z@4HA
 0x6d41e0	data	-	??_B?1???g_default_body_ref@?$t_copy_on_write_ptr@Vt_impl@t_actor_sequence_24@@@@$D@@9@51
 0x6d41e4	data	-	?g_default_body_ref@?$t_copy_on_write_ptr@Vt_impl@t_actor_sequence_24@@@@0V?$t_default_body_ref@Vt_impl@t_actor_sequence_24@@@copy_on_write_ptr_details@@A
 0x6d41e8	data	-	?g_default_body_ref@?$t_copy_on_write_ptr@V?$vector@Vt_shroud_transition@@V?$allocator@Vt_shroud_transition@@@std@@@std@@@@0V?$t_default_body_ref@V?$vector@Vt_shroud_transition@@V?$allocator@Vt_shroud_transition@@@std@@@std@@@copy_on_write_ptr_details@@A

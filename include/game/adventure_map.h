@@ -245,7 +245,7 @@ public:
 	// Without a map of the players everybody keeps his number.
 	bool read(std::streambuf& stream, t_progress_handler* handler, t_network_player_map const* players);
 	bool read_replay_events(std::streambuf& stream);
-	void write(std::streambuf& stream, t_progress_handler* handler, t_saved_combat* combat);
+	void write(std::streambuf& stream, t_progress_handler* handler, t_counted_ptr<t_saved_combat> combat);
 	std::list<t_counted_ptr<t_adventure_event_base> > const& get_events_list();
 	void                 set_event_header(t_saved_game_header const& header);
 	t_level_map_point_2d get_obelisk_artifact_position(t_obelisk_color color) const;

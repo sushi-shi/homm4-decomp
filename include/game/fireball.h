@@ -47,11 +47,6 @@ protected:
 	// What the missile takes along.
 	struct t_impact_data
 	{
-		t_impact_data(int new_power, bool new_mirrored)
-			: power(new_power), mirrored(new_mirrored)
-		{
-		}
-
 		int  power;
 		bool mirrored;
 	};

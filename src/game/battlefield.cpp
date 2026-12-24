@@ -1334,14 +1334,14 @@ bool t_battlefield::raw_cell_hit_test(t_point_2d<t_rational<int> > const& point,
 	if (point.x >= corner.x)
 	{
 		distance = corner.x + s_half_cell_width - point.x;
-		is_left = false;
 		vertex.column++;
+		is_left = false;
 	}
 	else
 	{
 		distance = point.x - (corner.x - s_half_cell_width);
-		is_left = true;
 		vertex.row++;
+		is_left = true;
 	}
 
 	t_battlefield_cell_vertex const& top = get_cell_vertex(vertex);

@@ -17,8 +17,6 @@
 
 namespace
 {
-	int const k_map_version = 2;
-
 	t_object_registration<t_carryover_hero> g_registration(k_adv_object_carryover_hero);
 
 	// Keeps the artifacts that do not come along for a later map.
@@ -132,7 +130,8 @@ bool t_carryover_hero::preplacement(t_adventure_map& map, int pass)
 VA(0x005bf4a0, 0x1ba)
 bool t_carryover_hero::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 {
-	int version = get<unsigned short>(stream);
+	int const k_map_version = 2;
+	int       version = get<unsigned short>(stream);
 
 	if (version < 0 || version > k_map_version)
 		return false;

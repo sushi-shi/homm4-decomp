@@ -17,8 +17,6 @@ namespace
 	DATA(0x00abde3c)
 	t_object_registration<t_lighthouse> g_lighthouse_registration(k_adv_object_lighthouse);
 
-	int const k_map_version = 2;
-
 	inline int to_base_map_format_version(int version)
 	{
 		return version;
@@ -27,7 +25,8 @@ namespace
 
 bool t_lighthouse::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 {
-	int version = get<unsigned short>(stream);
+	int const k_map_version = 2;
+	int       version = get<unsigned short>(stream);
 
 	if (version < 0 || version > k_map_version)
 		return false;

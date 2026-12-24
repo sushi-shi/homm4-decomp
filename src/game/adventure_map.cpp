@@ -596,22 +596,21 @@ void t_adventure_map::initialize()
 VA(0x004cdf40, 0xe6)
 float t_adventure_map::get_percent_explored(int team) const
 {
-	int tile_count = 0;
-	int explored_count = 0;
-	int level = get_num_levels();
+	t_level_map_point_2d point;
+	int                  explored_count = 0;
+	int                  tile_count = 0;
 
-	while (level--)
+	point.level = get_num_levels();
+	while (point.level--)
 	{
-		int row = get_size();
-
-		while (row--)
+		point.row = get_size();
+		while (point.row--)
 		{
-			int column = m_tiles.get_row_end(row);
-
-			while (column-- > m_tiles.get_row_start(row))
+			point.column = m_tiles.get_row_end(point.row);
+			while (point.column-- > m_tiles.get_row_start(point.row))
 			{
 				tile_count++;
-				if (m_tiles.get(t_level_map_point_2d(row, column, level)).get_visibility(team) != 0)
+				if (m_tiles.get(point).get_visibility(team) != 0)
 					explored_count++;
 			}
 		}
@@ -1830,7 +1829,7 @@ bool t_adventure_map::check_player_passwords(t_network_player_map const* players
 			t_counted_ptr<t_network_message> message = new t_network_message(k_message_enter_password);
 
 			put<char>(*message, color);
-			if (!get_network_manager()->send(players->get_network_id(color), message, false, false))
+			if (!get_network_manager()->send(players->get_network_id(color), message, false, true))
 			{
 				ok_dialog(k_text_communications_failure, true, "", false);
 				throw t_read_failure_no_message();

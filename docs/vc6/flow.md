@@ -53,6 +53,9 @@ list of references stands still, and each later one is compared with it; then th
 4. Otherwise a jump has to be paid for. The bytes of the equal instructions and of the jump are added up, up to the
    instruction that reaches 20, and then the larger of the two amounts that A and B carry from earlier joins. More than 20
    bytes: A's end goes. B then carries these bytes and those it carried before, at least 20: the next join with B is easier.
+   So what B carries more than doubles with each join. The compiler keeps it in 16 bits without a sign and drops the rest: in
+   `check_spell` of `can_cast` one jump carries 35,808 bytes after 11 joins and 6,092 after the twelfth. Where the rest is
+   small, the next join is as hard as the first.
 5. With 20 bytes or less nothing happens, unless there is an unconditional jump among the equal instructions. Then the
    part behind it is joined.
 

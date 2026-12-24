@@ -784,6 +784,7 @@ rva	name	reason
 0x1e0a70	??1?$t_artifact_trait@W4t_artifact_type@@@?%C:\Work\game\default_artifacts.cpp293284950@@QAE@XZ	equal bodies and references; the copy that was kept stands in combat_ai
 0x1e0a70	??1?$t_artifact_trait@W4t_hero_class@@@?%C:\Work\game\default_artifacts.cpp293284950@@QAE@XZ	equal bodies and references; the copy that was kept stands in combat_ai
 0x1e0a70	??1t_trait_base@?%C:\Work\game\default_artifacts.cpp293284950@@QAE@XZ	equal bodies and references; the copy that was kept stands in combat_ai
+0x1e0a70	??1?$pair@QAVt_creature_array@@Ut_threat_element@t_ai_town_data_cache@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in combat_ai
 0x1e5e90	?size@?$vector@Ut_quadtree_node@@V?$allocator@Ut_quadtree_node@@@std@@@std@@QBEIXZ	equal bodies and references; the copy that was kept stands in battlefield
 0x1fb500	??1?$vector@Ut_string_pair@@V?$allocator@Ut_string_pair@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in combat_creature
 0x1fb630	?_Destroy@?$vector@Ut_string_pair@@V?$allocator@Ut_string_pair@@@std@@@std@@IAEXPAUt_string_pair@@0@Z	equal bodies and references; the copy that was kept stands in check_artifact_influence

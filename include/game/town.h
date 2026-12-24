@@ -100,6 +100,10 @@ public:
 		return m_portal_creature;
 	}
 	int                   get_portal_population() const;
+	int                   get_tavern_delay() const // in days, until there is a new hero
+	{
+		return m_tavern_delay;
+	}
 	t_terrain_type get_terrain() const
 	{
 		return m_terrain;
@@ -132,6 +136,10 @@ public:
 	void set_portal_creature(t_creature_type creature)
 	{
 		m_portal_creature = creature;
+	}
+	void set_tavern_delay(int delay)
+	{
+		m_tavern_delay = delay;
 	}
 	int  use_portal(int count, int gold_cost);
 	void use_up_mana_vortex();

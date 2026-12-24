@@ -22,6 +22,8 @@ class t_abstract_adv_object_visitor;
 class t_adventure_path_finder;
 struct t_adventure_path_point;
 class t_adventure_map_window;
+class t_adventure_object_cache_manager;
+class t_adventure_object_memory_cache;
 struct t_bitmap_cursor;
 class t_footprint;
 class t_mouse_event;
@@ -79,19 +81,28 @@ public:
 	virtual bool               visible_through_obstacles(int subimage) const;
 };
 
+// What a player remembers of the object: 0x004fbc50 and 0x004fbc90 set the members, 0x004f25e0 copies them.
 class t_adventure_object_memory_cache_refrence
 {
 public:
+	t_adventure_object_memory_cache_refrence();
 	virtual ~t_adventure_object_memory_cache_refrence();
 
+	void set_adventure_manager_for_memory_cache(t_adventure_map* map);
+	void set_cache_for_memory_cache(t_adventure_object_memory_cache* cache);
+	void set_global_id_for_memory_cache(unsigned int global_id);
+
 private:
-	char m_unknown_4[0xc];
+	t_counted_ptr<t_adventure_object_memory_cache>  m_cache;
+	t_counted_ptr<t_adventure_object_cache_manager> m_cache_manager;
+	unsigned int                                    m_global_id_for_cache;
 };
 
 class t_adventure_object : virtual public t_abstract_adv_object, virtual public t_adv_object_map_info,
                        public t_counted_object, public t_adventure_object_memory_cache_refrence
 {
 public:
+	t_adventure_object();
 	virtual ~t_adventure_object();
 
 	virtual std::auto_ptr<t_abstract_adv_object> clone() const;
@@ -108,8 +119,14 @@ public:
 	virtual std::string                get_balloon_help() const;
 	virtual void                   activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
 	                                                t_adventure_frame* frame);
-	virtual float                      ai_value(t_adventure_ai const& ai, t_creature_array const& army, int unknown) const;
-	virtual float                      ai_activation_value_drop(t_creature_array const& army) const;
+	virtual float                      ai_value(t_adventure_ai const& ai, t_creature_array const& army, int unknown) const
+	{
+		return 0;
+	}
+	virtual float                      ai_activation_value_drop(t_creature_array const& army) const
+	{
+		return 0;
+	}
 	virtual bool                   blocks_army(t_creature_array const& army, t_path_search_type search_type) const;
 	virtual void                   destroy();
 	virtual t_bitmap_cursor const&     get_cursor(t_adventure_map_window const& window, t_army const* army) const;
@@ -140,7 +157,9 @@ public:
 	virtual bool                   process_timed_events(t_adventure_map& map, bool unknown);
 	virtual bool                   process_continuous_events(t_adventure_map& map);
 	virtual bool                   process_triggerable_events(t_adventure_map& map, std::string const& name);
-	virtual void                   read_postplacement(t_adventure_map& map);
+	virtual void                   read_postplacement(t_adventure_map& map)
+	{
+	}
 	virtual bool                   read_from_map(std::streambuf& stream, t_progress_handler* handler);
 	virtual void                   right_click(t_mouse_event const& event, t_adventure_frame* frame);
 	virtual void                   set_event_recordable(bool recordable);

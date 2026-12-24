@@ -242,4 +242,27 @@ public:
 	}
 };
 
+template <class t_type>
+class t_isometric_vertex_map : public t_basic_isometric_map<t_isometric_vertex_map_base, t_type>
+{
+	typedef t_basic_isometric_map<t_isometric_vertex_map_base, t_type> t_base;
+
+public:
+	t_isometric_vertex_map()
+	{
+	}
+	t_isometric_vertex_map(int size, int tile_height, int levels, t_type const& value)
+		: t_base(size, tile_height, levels, value)
+	{
+	}
+	t_isometric_vertex_map(int size, int tile_height, t_screen_point const& view_size, t_type const& value)
+		: t_base(size, tile_height, view_size, value)
+	{
+	}
+	t_isometric_vertex_map(t_screen_point const& view_size, int tile_height, t_type const& value)
+		: t_base(view_size, tile_height, value)
+	{
+	}
+};
+
 #endif

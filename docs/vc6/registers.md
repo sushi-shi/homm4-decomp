@@ -24,9 +24,12 @@ shift) is not decided here. It bars its register for all values that live there.
 
 ## The order of operands
 
-Before the registers, the compiler puts the operands of `+`, `*`, `&` and `|` in the order of their ranks, the largest first
-(`rankAndSortOperands`). `-`, `<` and the like keep the order of the source, but of two calls the one with the larger rank is still
-made first (`cutExpression`). So to swap the operands of a `+` in the source changes nothing.
+Before the registers, the compiler gives every operand a rank (`compareOperandRanks`) and decides with it:
+
+- The operands of `+`, `*`, `&` and `|` are sorted, the largest rank first (`rankAndSortOperands`). To swap them in the
+  source changes nothing.
+- `-`, `<` and the like keep the order of the source, but of their two operands the one with the larger rank is evaluated
+  first. With equal ranks, and for floating point, that is the first one.
 
 A rank has three parts, the first is the most important:
 
@@ -37,10 +40,14 @@ A rank has three parts, the first is the most important:
 | operand | hash |
 |:---|:---|
 | a local or a parameter | its number x 32. Numbers are given where the function mentions a variable first: the later one is the larger one and goes first (up to number 2,047). `int i;` alone mentions nothing |
-| the result of a call | the number of the called function + the hashes of the arguments, each shifted, modulo 65,536. The first pass numbers all symbols of the unit in the order in which it meets them, so everything that the headers declare in front of the function counts |
+| the value of an expression that the function uses again | its number x 64. Each distinct expression gets the next number, in the order of the code, with the calls that were replaced by a copy |
+| a load from memory | the hash of its address x 256, and a little for the kind of the load. So only the last two bits of an expression's number count |
+| the address of a variable; a function | its number. The first pass numbers all functions of the unit in the order in which it meets them, so everything that the headers declare in front counts |
+| an expression, also the result of a call | the sum of the hashes of its operands, each shifted by its place, and a number for the operation |
+| a constant | its value |
 
-When the first difference stands in a line with such a pair, `homm4 vc6 registers` names the two operands, and for calls
-how many symbols more or fewer in front of them turn them round. Two cases:
+When the first difference stands in a line with such a pair, `homm4 vc6 registers` names the two operands, and how many
+expressions or symbols more or fewer in front of them turn them round. Three cases:
 
 - `t_paletted_16_layer::copy` had `lea ebx, [edi + ecx]` for `[ecx + edi]`, in `right = i + next`. Both are locals of the
   same cost, so the original mentions `i` before `next`, although it sets `next` first: `i` is an older variable of the function.
@@ -48,6 +55,22 @@ how many symbols more or fewer in front of them turn them round. Two cases:
   command asks for 1,454 symbols more; by trial with empty declarations it took 1,452. The standard headers of
   `image_sequence.h` stood behind those of the game; in front of them they add 1,754. Anything else that adds as many in front
   does the same, such as a larger precompiled header.
+- `get_class_name` and `get_class_description` end with `[ecx + eax]` for `[eax + ecx]`: a loaded pointer and a length. The
+  original has one distinct expression more in front of them, or three fewer. Other spellings of the loop, the
+  index, the copy or the locals leave the number as it is, since the compiler reduces them to the same expressions. What
+  changes it is another structure: a base class for the first two members takes one away. The right one is not found.
+
+### How many symbols stood in front
+
+A function whose code depends on the numbers of the functions that it calls is a witness for the size of the original's
+headers. `homm4 vc6 symbols` works out every hash of the units, finds such functions, compiles each of them in every form
+that these numbers can give it, and tells for which numbers of further symbols it is the original's. What it says about the
+precompiled header stands in [the matching guide](../matching/README.md#the-precompiled-header).
+
+- One declaration of a function, a variable or a type in front moves the numbers by one. Functions that the compiler knows by
+  itself keep theirs, and headers behind `<string>` do not move the functions of `<string>`.
+- The number is that of the precompiled header and of the headers of the unit together. A unit with incomplete headers is a
+  poor witness.
 
 ## Groups
 
@@ -128,7 +151,8 @@ the life of one of them, or from the order in which the constructors run.
 | was not possible | a call or a copied function inside of the life of the value in ours that stands behind it in the original |
 | EAX, ECX and EDX go in turn | a getter for a field, or a field for a getter, before the line; then a temporary more in an expression |
 | another place in the frame | an object more or fewer, a reference more, a copy instead of a reference to it |
-| X is evaluated before Y: they cost the same | for locals, which of the two the function mentions first; for calls, the order of the headers |
+| X is evaluated before Y: they cost the same | for locals, which of the two the function mentions first; for calls, the order of the headers; for values and loads, an expression more or fewer earlier in the function |
+| a size or an offset is computed once more, or once less | the spelling. `offset * 2` and `offset * sizeof(short)` are one expression with the size in `new unsigned short[offset]`, `offset << 1` is another one |
 | the code first has another form | begin there, and try each such place before the registers: a value computed one statement earlier can also set right a register further down. Leave out a `mov` between registers or from the frame: these follow from the registers |
 
 ## What is not worked out

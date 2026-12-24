@@ -2,6 +2,7 @@
 #ifndef CAMPAIGN_FILE_REF_H
 #define CAMPAIGN_FILE_REF_H
 
+#include <assert.h>
 #include <streambuf>
 #include <string>
 
@@ -39,6 +40,7 @@ public:
 
 	void accept(t_campaign_file_ref_accessor& accessor) const
 	{
+		assert(m_body.get());
 		m_body->accept(accessor);
 	}
 	bool read(std::streambuf& stream);

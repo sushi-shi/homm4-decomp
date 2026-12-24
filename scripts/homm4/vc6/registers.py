@@ -27,13 +27,14 @@ import capstone
 from capstone import x86
 
 from homm4.vc6 import allocation, flow, il
-from homm4.vc6.allocation import BYTE, NAMES, Choice, Function, Operand, Request, Split, Value, folded
+from homm4.vc6.allocation import BYTE, NAMES, Choice, Function, Operand, Request, Split, Value
 from homm4.vc6.predict import readable
 
 WHOLE = {name: number for number, names in {1: "eax ax al ah", 2: "ecx cx cl ch", 3: "edx dx dl dh", 4: "ebx bx bl bh",
                                             5: "esp sp", 6: "ebp bp", 7: "esi si", 8: "edi di"}.items() for name in names.split()}
 SAVED = {4, 6, 7, 8}                    # registers that a function gives back as it found them
 AGREE = "Registers and places in the frame agree."
+FEW = 33                                # an edit of the source adds or removes fewer expressions than this
 ARGUMENTS = 8                           # place of the first parameter; the places of locals are below 0
 
 
@@ -314,20 +315,26 @@ class Page:
                 if len(set(self.homes.get(value.variable.symbol, (0,)))) > 1]
 
     def ties(self, line: int) -> list[str]:
-        """The operations of a line whose operands have only the hash to go by."""
+        """The operations of a line whose operands have only the hash to go by, if the source can turn them round."""
         found = {}
         for one in self.one.pairs:
             first, second = sorted((one.first, one.second), key=lambda side: -side.rank)
-            if (one.line == line and first.rank >> 16 == second.rank >> 16 and first.rank != second.rank
-                    and first.what == second.what in ("v", "c") and first.name and second.name):
-                found[first.name, second.name] = first, second
-        names = readable({side.name for pair in found.values() for side in pair if side.what == "c"})
+            if one.line == line and first.rank >> 16 == second.rank >> 16 and first.rank != second.rank \
+                    and all(side.name if side.what in ("v", "c") else side.what in ("e", "l") for side in (first, second)):
+                found[first, second] = {first.what, second.what}
+        names = readable({side.name for pair in found for side in pair if side.what == "c"})
         lines = []
-        for pair in found.values():
-            first, second = (f"`{names.get(side.name, side.name)}` (number {side.number:,})" for side in pair)
-            lines.append(f"  {first} is evaluated before {second}: they cost the same, and the larger hash goes first")
-            lines.append("    a variable gets its number where the function mentions it first" if pair[0].what == "v" else
-                         f"    a function gets its number from the headers in front. The other order needs {_turn(*pair)}")
+        for (first, second), kinds in found.items():
+            if kinds == {"v"}:
+                why = "a variable gets its number where the function mentions it first"
+            elif "c" in kinds:
+                why = f"a function gets its number from the headers in front. The other order needs {_turn(first, second, 'symbol')}"
+            elif turn := _turn(first, second, "expression", FEW):
+                why = f"each distinct expression of a function gets the next number, in the order of the code. The other order needs {turn} in front"
+            else:
+                continue
+            lines += [f"  {_operand(first, names)} is evaluated before {_operand(second, names)}: "
+                      "they cost the same, and the larger hash goes first", f"    {why}"]
         return lines
 
     def lines(self, order: tuple[int, ...]) -> list[str]:
@@ -370,19 +377,23 @@ class Page:
         return lines + [AGREE[:-1] + " where the code has the same form." if lines else AGREE]
 
 
-def _turn(first: Operand, second: Operand) -> str:
-    """How many symbols more or fewer in front of two functions turn the calls of them round."""
+def _operand(side: Operand, names: dict[str, str]) -> str:
+    what = {"e": "the value of an expression", "l": "a load through the value of an expression"}.get(side.what)
+    return f"{what or '`' + names.get(side.name, side.name) + '`'} (number {side.number:,})"
+
+
+def _turn(first: Operand, second: Operand, what: str, most: int = 0x10000) -> str:
+    """How many symbols of their kind more or fewer in front of two operands turn them round."""
     def turned(more: int) -> bool:
-        one, other = (side.rank - folded(side.number) + folded(side.number + more) & 0xFFFF for side in (first, second))
-        return one < other
+        return first.hash(more) < second.hash(more)
 
     found = []
     for sign, word in ((1, "more"), (-1, "fewer")):
-        most = 0x10000 if sign > 0 else min(first.number, second.number)
-        if near := next((count for count in range(1, most) if turned(sign * count)), 0):
-            far = next((count for count in range(near, most) if not turned(sign * count)), most) - 1
-            found.append(f"{near:,} to {far:,} symbols {word}")
-    return " or ".join(found) or "something else"
+        end = most if sign > 0 else min(most, *(side.number for side in (first, second) if side.what != "v"), 0x10000)
+        if near := next((count for count in range(1, end) if turned(sign * count)), 0):
+            far = next((count for count in range(near, end) if not turned(sign * count)), end) - 1
+            found.append((f"{near:,} to {far:,}" if near < far else f"{near:,}") + f" {what}{'s' * (far > 1)} {word}")
+    return " or ".join(found)
 
 
 def _share(votes: Counter) -> str:

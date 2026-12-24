@@ -5,9 +5,12 @@
 #ifndef ABSTRACT_ADVENTURE_MAP_H
 #define ABSTRACT_ADVENTURE_MAP_H
 
+#include <string>
+
 #include "abstract_tile.h"
 #include "adv_map_point.h"
 #include "copy_on_write_ptr.h"
+#include "difficulty.h"
 #include "map_point_2d.h"
 #include "quad.h"
 #include "screen_point.h"
@@ -17,6 +20,9 @@ class t_abstract_adventure_tile;
 class t_abstract_adventure_tile_vertex;
 class t_adventure_map_view_cell;
 class t_shroud_transition_map;
+struct t_level_map_point_2d;
+template <class t_type>
+class t_isometric_vertex_map;
 
 class t_abstract_adventure_map
 {
@@ -50,7 +56,11 @@ public:
 	{
 		return get_tile_vertex(point);
 	}
+	void                             apply_height_map(t_isometric_vertex_map<int> const& heights);
 	t_map_point_2d                   get_map_point(t_screen_point point) const;
+	std::string const&               get_map_description() const;
+	t_difficulty                     get_map_difficulty() const;
+	std::string const&               get_map_name() const;
 	int                              get_num_levels() const;
 	int                              get_object_height(int object_id) const;
 	int                              get_row_end(int row) const;
@@ -58,6 +68,8 @@ public:
 	t_screen_point                   get_screen_point(t_map_point_2d point) const;
 	int                              get_size() const;
 	long                             get_terrain_random_seed() const;
+	int                              get_vertex_row_end(int row) const;
+	int                              get_vertex_row_start(int row) const;
 	t_adventure_map_view_cell const& get_view_cell(int level, t_screen_point point) const;
 	t_screen_point                   get_view_size() const;
 	bool                             is_valid(t_map_point_2d const& point) const;
@@ -68,6 +80,9 @@ protected:
 	t_abstract_adventure_map();
 	t_abstract_adventure_map(t_abstract_adventure_map const& other);
 
+	void set_map_description(std::string const& description);
+	void set_map_difficulty(t_difficulty difficulty);
+	void set_map_name(std::string const& name);
 	virtual void set_num_levels(int level_count);
 	virtual void stamp_object(int object_id);
 	virtual void unstamp_object(int object_id);

@@ -32,6 +32,14 @@ public:
 	{
 		return m_triggers[on_bridge].size() > 0;
 	}
+	void change_edge_block_count(bool is_second_edge, bool on_bridge, int change)
+	{
+		m_edge_block_counts[is_second_edge][on_bridge] += change;
+	}
+	void increment_block()
+	{
+		m_block_count++;
+	}
 	int const* triggers_begin(bool on_bridge) const // the numbers of the objects that an army here sets off
 	{
 		return m_triggers[on_bridge].begin();
@@ -45,10 +53,33 @@ private:
 	char             m_unknown_c[8];
 	unsigned char    m_block_count;
 	unsigned char    m_bridge_count;
-	char             m_unknown_16[6];
+	unsigned char    m_edge_block_counts[2][2]; // by edge, on the ground and on a bridge
+	char             m_unknown_1a[2];
 	unsigned char    m_ramp_count;
 	char             m_unknown_1d[7];
 	std::vector<int> m_triggers[2]; // on the ground and on a bridge
+};
+
+// A corner of the tiles.
+class t_adventure_tile_vertex : public t_abstract_tile_vertex
+{
+public:
+	t_adventure_tile_vertex()
+		: m_bridge_height(0)
+	{
+	}
+
+	int get_bridge_height() const
+	{
+		return m_bridge_height;
+	}
+	void set_bridge_height(int height)
+	{
+		m_bridge_height = height;
+	}
+
+private:
+	unsigned short m_bridge_height; // of the ground where there is no bridge
 };
 
 #endif

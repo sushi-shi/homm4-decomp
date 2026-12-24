@@ -79,14 +79,19 @@ def places(unit: str, count: Counter) -> list[str]:
 
 def run(args: argparse.Namespace) -> int:
     units = args.unit or list(sources())
-    count, failed = Counter(), 0
+    count, failed, unread = Counter(), 0, []
     for compiler in sorted({sources()[unit].compiler for unit in units}):
         control(compiler, next(unit for unit in units if sources()[unit].compiler == compiler))
     for unit in units:
-        found, roots = il.of(unit), trace.of(unit)
-        wrong = replay(unit) + costs(found, roots, count) + decisions(unit, roots, count) \
-            + jumps(unit, count) + places(unit, count)
-        count["units"] += 1
+        try:
+            found, roots = il.of(unit), trace.of(unit)
+            wrong = replay(unit) + costs(found, roots, count) + decisions(unit, roots, count) \
+                + jumps(unit, count) + places(unit, count)
+            count["units"] += 1
+        except (Exception, SystemExit) as error:        # the other units are checked all the same
+            unread.append(unit)
+            print(f"[vc6] {unit} cannot be read: {error if isinstance(error, SystemExit) else repr(error)}")
+            continue
         failed += bool(wrong)
         for text in wrong[:5]:
             print(f"[vc6] {unit}: {text}")
@@ -104,7 +109,9 @@ def run(args: argparse.Namespace) -> int:
 [vc6]   decisions  {count['calls']:,} calls, {count['copies']:,} replaced by a copy; {count['budgets']:,} budgets
 [vc6]   ends       {sum(ends.values()):,} pairs of jumps, {ends['joined']} joined, {ends['too small']} left for their size; {count['fall joined'] + count['fall different']:,} jumps with the code in front of their label, {count['fall joined']:,} joined
 [vc6]   exits      {count['exit copied'] + count['exit left'] + count['exit moved']:,} blocks, {count['exit copied']:,} copied, {count['exit moved']} moved; {count['depends']} of all these depend on the frame of the function before
-[vc6]   operands   {count['pairs']:,} pairs in order, {count['pairs by hash']:,} by their hashes; {count['variables ranked']:,} hashes of variables
+[vc6]   operands   {count['pairs']:,} pairs in order, {count['pairs by hash']:,} by their hashes; {count['variables ranked']:,} hashes of variables, {count['values ranked']:,} of values
 [vc6]   registers  {count['groups']:,} groups by the cost of {8 * count['groups']:,} registers, their priorities from {count['blocks']:,} blocks, {count['sets']:,} sets of registers left; {count['temporaries']:,} temporaries, {count['in turn']:,} in turn, {count['wanted']:,} where wanted; {count['split']:,} values taken out of an instruction
 [vc6]   frames     {count['values']:,} values in {count['bins']:,} places""")
+    if unread:
+        raise SystemExit(f"[vc6] {len(unread)} of {len(units)} units cannot be read: {', '.join(unread)}")
     return int(bool(failed))

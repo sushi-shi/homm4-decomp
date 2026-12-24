@@ -7,6 +7,7 @@
 #define ABSTRACT_TILE_H
 
 #include <assert.h>
+#include <streambuf>
 #include <vector>
 
 #include "copy_on_write_ptr.h"
@@ -118,10 +119,11 @@ public:
 		return m_transition_info->terrain_transitions.size();
 	}
 	t_tile_visibility get_visibility(int player_number) const;
+	bool              read(std::streambuf& stream, int version);
 	// The rock covers only a part of the tile.
 	bool has_rock_terrain_transition() const
 	{
-		return m_has_rock_terrain_transition != 0;
+		return m_has_rock_terrain_transition;
 	}
 
 protected:
@@ -150,6 +152,11 @@ private:
 class t_abstract_tile_vertex
 {
 public:
+	t_abstract_tile_vertex()
+		: m_height(0), m_light(get_default_light())
+	{
+	}
+
 	int get_height() const
 	{
 		return m_height;
@@ -160,6 +167,14 @@ public:
 	}
 
 protected:
+	static int compute_default_light();
+	static int get_default_light()
+	{
+		static int light = compute_default_light();
+
+		return light;
+	}
+
 	unsigned short m_height;
 	unsigned short m_light;
 };

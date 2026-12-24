@@ -174,3 +174,65 @@ first eight rows are the part of everything that moves: `t_actor::write_object` 
 | `bool` | from 9: the army gets start creatures of its town |
 
 If the way of patrol is "within a radius", the game always sets the radius to 3.
+
+## Hero
+
+`t_hero::write` 0x0072E230, `t_hero::read` 0x0072E990.
+The version, now 23, stands in the part that the stacks share.
+
+| Type | Meaning |
+|---|---|
+| stack part | the part that creatures and heroes share, with the backpack |
+| `int32` | alignment |
+| 14 × artifact | what the hero wears, by slot |
+| `uint16`, characters | biography |
+| `int16` | from 15: number of the biography, -1 for none |
+| `int32` | class |
+| `uint8` | from 16: 1 for the model of a spell caster |
+| `int32` | experience |
+| `uint8` | 1: male |
+| `uint16` | level |
+| `uint16`, characters | name |
+| `uint16` | portrait |
+| 36 × `int32` | mastery of each skill, -1 for none |
+| `uint16`, each `int32` + 32 bytes | from 17: diplomas of the universities, by the number of the university |
+| spell set | known spells |
+| `uint16` | spell points |
+| `uint16` | from 21: summoning points |
+| `uint8`, `uint16` | from 3: 1 for a dead hero; wounds |
+| `int32`, bytes | places that the hero has used, one byte for each number |
+| `int32`, each `int32` | from 19: numbers of the armies that the hero has eluded |
+| `uint8` | level of the last well |
+| `uint8` | how many sphinxes the hero has visited; each gives 500 experience more than the one before |
+| `uint8` | from 20: 1 for a prisoner |
+| `uint8` | from 8: 1 if the map gave the name |
+| `uint32` | from 14: number of the town with the hero's title, 0 for none; 9 to 13: its place, three `int32` |
+| `int32` | from 11: priority of the title |
+| `uint16` | from 12: level at which the hero was last offered toughness |
+| events | from 4: from 5 `uint16` version of the scripts, then 3 built-in events and, each with a `uint16` count, the timed, triggerable and continuous events; older forms before 10 |
+| `uint8` | from 14: importance for the computer player |
+| `uint8` | from 22: 1 if the player has heard that the hero is at the highest level |
+| 2 × (`uint16`, characters) | from 23: name of the model with a ranged weapon, name of the other model |
+
+## Hero in a map
+
+`t_hero::read_from_map` 0x0072F4E0. The source is not exact yet, but reads the same. It takes the versions 8 to 10.
+
+| Type | Meaning |
+|---|---|
+| `uint16` | version |
+| `int16` | portrait, -1 for a random hero |
+| `int8` | class, -1 for a random one |
+| `int8` | 1: male, 0: female, -1: random |
+| `uint8` | level, 0 for the level that fits the skills |
+| 2 × (`uint16`; from 10 `uint8`) | bonus on attack, bonus on defence |
+| `uint8` | bonus on speed |
+| `uint8` | bonus on spell points |
+| `uint16`, characters | biography, empty for the usual one |
+| `uint16`, characters | name, empty for the usual one |
+| `uint8`, 36 × `int8` | 1 if skills follow: mastery of each skill |
+| spell set | known spells |
+| 14 × (`uint8`, artifact) | 1 if the slot has an artifact, then the artifact |
+| artifacts | backpack |
+| events | built-in, timed, triggerable and continuous |
+| `uint8` | from 9: importance for the computer player |

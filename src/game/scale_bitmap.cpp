@@ -146,17 +146,16 @@ static void compute_rows(t_bitmap_layer_24 const& layer, std::vector<t_bitmap_ro
 	t_screen_rect rect = layer.get_rect();
 	int           height = layer.get_height();
 	int           max_width = (rect.right * scale + k_scale_unit - 1) >> k_scale_shift;
-
-	dest_rect.top = (rect.top * scale) >> k_scale_shift;
-
-	int           fraction = (rect.top * scale) & (k_scale_unit - 1);
+	int           start_fraction = (rect.top * scale) & (k_scale_unit - 1);
 
 	dest_rect.left = (rect.left * scale) >> k_scale_shift;
+	dest_rect.top = (rect.top * scale) >> k_scale_shift;
 	dest_rect.right = dest_rect.left;
 	rows.clear();
 	rows.reserve(height);
 
 	int          y = 0;
+	int          fraction = start_fraction;
 	int          remaining = scale;
 	t_bitmap_row row;
 
@@ -165,10 +164,12 @@ static void compute_rows(t_bitmap_layer_24 const& layer, std::vector<t_bitmap_ro
 	row.offset = 0;
 	while (y < height)
 	{
-		int amount = remaining;
+		int amount;
 
-		if (amount + fraction > k_scale_unit)
+		if (remaining + fraction > k_scale_unit)
 			amount = k_scale_unit - fraction;
+		else
+			amount = remaining;
 
 		t_bitmap_row const* source = layer.get_row(y);
 		int                 x = source->left + rect.left;
@@ -283,11 +284,6 @@ static void convert_line(t_int_pixel const* source, unsigned short* dest, unsign
 }
 
 // A layer with one bit of transparency gets four, because of its edges.
-//
-// Evidence: open. The original differs only at the start and in compute_rows, which is expanded here: it keeps
-// the height in edi and the fraction in esi, and stores the amount after the comparison (lea edx, [eax + esi]).
-// In the debug build compute_rows has the size of the if/else form of the clip, as below, plus one copy of an int
-// (6 bytes) between reserve() and get_row(); copies of single variables there change nothing in the release build.
 VA(0x0080f0c0, 0x7ef)
 t_bitmap_layer* scale_bitmap_layer(t_bitmap_layer_24 const& layer, double scale)
 {

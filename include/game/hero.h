@@ -325,14 +325,20 @@ private:
 		k_built_in_event_count = 3
 	};
 
+	bool read_ai_importance_from_map(std::streambuf& stream, int version);
 	bool read_artifacts_from_map(std::streambuf& stream, int version);
 	bool read_bonuses_from_map(std::streambuf& stream, int version);
+	bool read_built_in_events_from_map(std::streambuf& stream, int version);
+	bool read_continuous_events_from_map(std::streambuf& stream, int version);
 	bool read_events(std::streambuf& stream, int version);
 	bool read_gender_from_map(std::streambuf& stream);
 	bool read_hero_class_from_map(std::streambuf& stream);
 	bool read_level_from_map(std::streambuf& stream, int version);
 	bool read_name_from_map(std::streambuf& stream, int version);
 	bool read_portrait_id_from_map(std::streambuf& stream);
+	bool read_spellbook_from_map(std::streambuf& stream, int version);
+	bool read_timed_events_from_map(std::streambuf& stream, int version);
+	bool read_triggerable_events_from_map(std::streambuf& stream, int version);
 	bool write_events(std::streambuf& stream) const;
 
 	int                                                     m_unknown_9c;       // for the computer player
@@ -354,7 +360,7 @@ private:
 	t_hero_class                                            m_class;
 	t_artifact                                              m_class_ability;
 	bool                                                    m_is_imprisoned;
-	int                                                     m_sphinx_count; // the level at the last choice of skills
+	int                                                     m_last_toughness_offer; // the level at which the hero could last choose that skill; our name
 	int                                                     m_level;
 	bool                                                    m_max_experience_flag; // the player knows about it
 	std::string                                             m_name;
@@ -369,7 +375,7 @@ private:
 	std::bitset<k_spell_count>                              m_known_spells;
 	int                                                     m_spell_points;
 	int                                                     m_summoning_points;
-	int                                                     m_unknown_7a0;
+	int                                                     m_sphinx_count;
 	std::vector<t_counted_ptr<t_ownable_timed_event> >      m_timed_events;
 	std::vector<t_counted_ptr<t_ownable_triggerable_event> > m_triggerable_events;
 	t_university_diploma_array                              m_diplomas;

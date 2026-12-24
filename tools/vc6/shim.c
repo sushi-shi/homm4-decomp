@@ -6,6 +6,8 @@
  *   VC6_TRACE=file    write what the inline pass does, a line for each event (homm4.vc6.trace reads it)
  *   VC6_FLOW=file     the same for the passes over jumps (homm4.vc6.flow reads it)
  *   VC6_REGISTERS=file   and for registers and places in the frame (homm4.vc6.allocation reads it)
+ *   VC6_RANKS=file    each rank of an operand, and each comparison of two that a hash decides (homm4.vc6.symbols reads it)
+ *   VC6_MORE=number   with VC6_RANKS: the hashes are those of a unit with so many more symbols in front
  *   VC6_OTHER=name    with VC6_FLOW: this function finds the other kind of frame left by the function before it
  *   VC6_BREAK=1       leave out an option: the object must then differ
  *
@@ -15,6 +17,7 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include "places.h"
 
@@ -24,7 +27,8 @@ typedef unsigned char Byte;
 typedef unsigned long Dword;
 
 static Byte *real;
-static FILE *trace, *flow, *registers;
+static FILE *trace, *flow, *registers, *ranks;
+static Dword more;
 
 #define DWORD_AT(base, offset) (*(Dword *)((Byte *)(base) + (offset)))
 #define SHORT_AT(base, offset) (*(short *)((Byte *)(base) + (offset)))
@@ -518,10 +522,12 @@ static void __cdecl onInstruction(Registers *r)
 }
 
 /* An operand of an expression: its rank, what it is, the number of its symbol, a name. `v` is a variable or parameter,
- * `a` the address of one, `c` the result of a call, with the function, `-` something else. */
+ * `a` the address of one, `c` the result of a call, with the function, `e` the value of an expression that the function
+ * uses again, `l` a load through such a value, `-` something else. */
 static void ranked(const Byte *t)
 {
     const Byte *symbol = t[8] >= 1 && t[8] <= 3 ? *(Byte **)(t + 0x14) : 0, *made;
+    const Byte *base = (t[8] == 5 || t[8] == 6) && !DWORD_AT(t, 0x2c) ? *(Byte **)(t + 0x28) : t;
     const char *name;
     char what = '-';
     if (symbol && (symbol[4] == 4 || symbol[4] == 5))
@@ -532,7 +538,11 @@ static void ranked(const Byte *t)
         symbol = *(Byte **)(made + 0x14);
         what = 'c';
     }
-    name = what == 'c' ? *(char **)(symbol + 0x18) : what != '-' && *(Byte **)symbol ? *(char **)(*(Byte **)symbol + 0x18) : 0;
+    else if (base && (base[8] == 1 || base[8] == 2) && (made = *(Byte **)(base + 0x14))[4] == 3 && !DWORD_AT(made, 0x14)) {
+        symbol = made;
+        what = base == t ? 'e' : 'l';
+    }
+    name = what == 'c' ? *(char **)(symbol + 0x18) : (what == 'v' || what == 'a') && *(Byte **)symbol ? *(char **)(*(Byte **)symbol + 0x18) : 0;
     fprintf(registers, "\t%lx\t%c\t%lu\t%s", DWORD_AT(t, 0x0c), what,
             what == '-' ? 0 : DWORD_AT(symbol, what == 'c' ? 0x28 : 0x1c), name ? name : "");
 }
@@ -547,6 +557,72 @@ static void __cdecl onOperands(Registers *r)
     ranked(first);
     ranked(NEXT(first));
     fprintf(registers, "\n");
+}
+
+/* ---- the events of the ranks ----------------------------------------------------------------------------------- */
+
+/* Where the rank of an operand comes from: the tuple that makes its value, or the value that it is reached by. */
+static const Byte *ranking(const Byte *t)
+{
+    const Byte *symbol, *base;
+    if (t[8] == 1 || t[8] == 2) {
+        symbol = *(Byte **)(t + 0x14);
+        if (*(Byte **)(symbol + 0x14)) return *(Byte **)(symbol + 0x14);
+    }
+    if ((t[8] == 5 || t[8] == 6) && !DWORD_AT(t, 0x2c) && (base = *(Byte **)(t + 0x28)) != 0 && (base[8] == 1 || base[8] == 2)) {
+        symbol = *(Byte **)(base + 0x14);
+        if (*(Byte **)(symbol + 0x14)) return *(Byte **)(symbol + 0x14);
+    }
+    return t;
+}
+
+#define FIRST_DECLARED 300                      /* functions with a smaller number are known to the compiler */
+
+/* The function at hand, before its first event. */
+static void rankedIn(void)
+{
+    static const Byte *last;
+    const Byte *body = *(Byte **)(real + PLACE_currentFunctionBody);
+    if (body == last) return;
+    last = body;
+    fprintf(ranks, "function\t%s\n", *(char **)(*(Byte **)body + 0x18));
+}
+
+static void __cdecl onLeafRanked(Registers *r)
+{
+    const Byte *t = (Byte *)r->ebp, *base;
+    Dword number;
+    rankedIn();
+    if (more && t[8] == 4 && (number = DWORD_AT(*(Byte **)(t + 0x14), 0x28)) >= FIRST_DECLARED) {
+        number += more;
+        r->eax = (number & 0xffff) ^ (number >> 16);
+    }
+    fprintf(ranks, "leaf\t%lx\t%lx\t%d", (Dword)t, r->eax & 0xffff, t[8]);
+    if (t[8] <= 4)
+        fprintf(ranks, "\t%d\t%lu", (*(Byte **)(t + 0x14))[4], DWORD_AT(*(Byte **)(t + 0x14), t[8] == 4 ? 0x28 : 0x1c));
+    else if (t[8] <= 6 && (base = *(Byte **)(t + 0x28)) != 0)
+        fprintf(ranks, "\t%lx\t%d\t%d\t%lu", (Dword)ranking(base), base[8], base[8] <= 4 ? (*(Byte **)(base + 0x14))[4] : 0,
+                base[8] <= 4 ? DWORD_AT(*(Byte **)(base + 0x14), base[8] == 4 ? 0x28 : 0x1c) : 0);
+    fprintf(ranks, "\n");
+}
+
+static void __cdecl onExpressionRanked(Registers *r)
+{
+    const Byte *t = (Byte *)r->ebp, *operand;
+    rankedIn();
+    fprintf(ranks, "expression\t%lx\t%lx\t%x", (Dword)t, r->eax & 0xffff, SHORT_AT(t, 4) & 0xffff);
+    for (operand = *(Byte **)(t + 0x18); operand; operand = NEXT(operand))
+        fprintf(ranks, "\t%lx %lx", (Dword)ranking(operand), DWORD_AT(operand, 0x0c));
+    fprintf(ranks, "\n");
+}
+
+static void __cdecl onCompared(Registers *r)
+{
+    const Byte *first = (Byte *)r->ecx, *second = (Byte *)r->edx;
+    Dword one = DWORD_AT(first, 0x0c), other = DWORD_AT(second, 0x0c);
+    rankedIn();
+    if (one >> 16 == other >> 16)
+        fprintf(ranks, "compare\t%lx %lx\t%lx %lx\n", (Dword)ranking(first), one, (Dword)ranking(second), other);
 }
 
 /* ---- hooks --------------------------------------------------------------------------------------------------- */
@@ -603,6 +679,12 @@ static const Hook registerHooks[] = {
     {HOOK_stackBinsReady, onBins},
     {HOOK_instructionWritten, onInstruction},
     {HOOK_operandsEvaluated, onOperands},
+};
+
+static const Hook rankHooks[] = {
+    {HOOK_leafRanked, onLeafRanked},
+    {HOOK_expressionRanked, onExpressionRanked},
+    {HOOK_compareOperandRanks, onCompared},
 };
 
 static void relative(Byte *at, Byte opcode, const Byte *to)
@@ -702,12 +784,16 @@ int __stdcall InvokeCompilerPass(int argc, char **argv, int last)
     }
     if (start("VC6_TRACE", &trace, inlineHooks, sizeof inlineHooks / sizeof *inlineHooks)
         || start("VC6_FLOW", &flow, flowHooks, sizeof flowHooks / sizeof *flowHooks)
-        || start("VC6_REGISTERS", &registers, registerHooks, sizeof registerHooks / sizeof *registerHooks))
+        || start("VC6_REGISTERS", &registers, registerHooks, sizeof registerHooks / sizeof *registerHooks)
+        || start("VC6_RANKS", &ranks, rankHooks, sizeof rankHooks / sizeof *rankHooks))
         return 2;
+    if (GetEnvironmentVariableA("VC6_MORE", name, sizeof name))
+        more = strtoul(name, 0, 10);
     code = ((Invoke)GetProcAddress((HMODULE)real, "_InvokeCompilerPass@12"))(argc, argv, last);
     finish(trace);
     finish(flow);
     finish(registers);
+    finish(ranks);
     return code;
 }
 

@@ -5,6 +5,7 @@
                                                   trace.txt             the events of the inline pass
                                                   flow.txt              the events of the passes over jumps
                                                   registers.txt         those of registers and the frame
+                                                  ranks.txt             the ranks of operands and their comparisons
 
 The object of such a run is compared with that of the untouched compiler and thrown away.
 """
@@ -88,7 +89,7 @@ def capture(unit: str) -> Path:
         return folder
     record.unlink(missing_ok=True)
     data = compile_with(unit, folder / "traced.obj", VC6_SAVE="il", VC6_TRACE="trace.txt",
-                        VC6_FLOW="flow.txt", VC6_REGISTERS="registers.txt")
+                        VC6_FLOW="flow.txt", VC6_REGISTERS="registers.txt", VC6_RANKS="ranks.txt")
     if data != direct(unit):
         raise SystemExit(f"[vc6] {unit}: the traced compiler makes another object")
     record.write_text(key)

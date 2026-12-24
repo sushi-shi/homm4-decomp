@@ -19,14 +19,15 @@ from the running second pass.
         |  the source of a unit
         v
  build/vc6/units/<unit>/    ilin ilgl ilsy ilex: what the first pass hands over
-        |                   trace.txt, flow.txt, registers.txt: what the second decides about calls, about jumps,
-        |                   and about registers and the frame
+        |                   trace.txt, flow.txt, registers.txt, ranks.txt: what the second decides about calls,
+        |                   about jumps, about registers and the frame, and about the order of operands
         |
         v
  homm4 vc6 cb, il           text
  homm4 vc6 predict-inline   text; reads our object and the original's code too
  homm4 vc6 flow             the same for equal ends of blocks and for exits
  homm4 vc6 registers        the same for registers and places in the frame
+ homm4 vc6 symbols          text: how many symbols stood in front of the original's units
  homm4 vc6 check            the proof of all this, over every unit with source
 ```
 
@@ -98,9 +99,10 @@ changes the loaded DLL in memory: at a hook it writes a jump to a piece of code 
 handler, and runs the replaced instructions. It holds names only. The addresses and the bytes that must stand
 there come from `places.tsv`, and other bytes stop the compile.
 
-There are three traces. That of the inline pass is described in `homm4.vc6.trace`, which works out the same decisions from the
+There are four traces. That of the inline pass is described in `homm4.vc6.trace`, which works out the same decisions from the
 rules in [inlining.md](inlining.md). That of the passes over jumps belongs to `homm4.vc6.flow` and to [flow.md](flow.md),
-that of registers and the frame to `homm4.vc6.allocation` and to [registers.md](registers.md).
+that of registers and the frame to `homm4.vc6.allocation` and to [registers.md](registers.md), that of the ranks to
+`homm4.vc6.symbols`.
 
 `homm4 vc6 check` proves for each unit that the traced compiler makes the same object as the untouched one, that a
 second pass fed with the saved files makes it too, that every counted cost is the recorded one, and that every

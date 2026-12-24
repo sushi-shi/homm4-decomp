@@ -375,7 +375,7 @@ int t_creature::get_spell_power(t_spell spell, t_abstract_grail_data_source cons
 
 	if (spell == k_spell_rebirth)
 		return get_basic_spell_power(spell, 0, m_number * percentage);
-	if (!spell_is(spell, 0x4002000, false) && spell != k_spell_resurrection)
+	if (!spell_is(spell, k_spell_property_damage | k_spell_property_summoning, false) && spell != k_spell_resurrection)
 		return get_basic_spell_power(spell, 0, percentage);
 	return get_basic_spell_power(spell, 0, ::get_traits(m_type).spell_power * percentage * base / 100);
 }
@@ -491,7 +491,7 @@ bool t_creature::preplacement(t_adventure_map& map, int player_number, t_player*
 	{
 		int number = (m_number << 8) + m_fraction;
 
-		number = number * get_monster_difficulty(map.get_difficulty());
+		number = number * get_monster_difficulty(map.get_player_difficulty());
 		if (number < 256)
 			number = 256;
 		m_number = number >> 8;

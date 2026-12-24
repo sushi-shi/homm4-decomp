@@ -128,15 +128,14 @@ t_toggle_button* t_scenario_dialog::add_tab(char const* name, std::string const&
 {
 	t_screen_rect         rect;
 	std::string           base_name = name;
+	t_screen_point        origin;
 	t_help_block const&   help = get_help_block("campaign");
 	t_bitmap_layer const* layer = m_bitmaps->find((base_name + "_pressed").c_str());
 
 	if (layer == 0)
 		return 0;
 	rect = layer->get_rect();
-
-	t_screen_point origin = rect.top_left();
-
+	origin = rect.top_left();
 	rect -= origin;
 	rect.top = 14;
 

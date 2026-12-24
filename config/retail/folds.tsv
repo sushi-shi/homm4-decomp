@@ -973,6 +973,7 @@ rva	name	reason
 0x7a010	??1?$t_handler_2@V?$t_counted_ptr@Vt_combat_creature@@@@H@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x7a010	??1?$t_handler_2@V?$t_counted_ptr@Vt_combat_creature@@@@V1@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x7a010	??1?$t_handler_3@V?$t_counted_ptr@Vt_combat_creature@@@@V1@H@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
+0x7a010	??1?$t_handler_2@PAVt_button@@PAVt_hero@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x89b20	??1t_combat_escape_data@@QAE@XZ	equal bodies and references; the copy that was kept stands here
 0x8bf90	?pop_back@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@QAEXXZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x8c060	??4?$list@Viterator@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@V?$allocator@Viterator@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@@3@@std@@QAEAAV01@ABV01@@Z	equal bodies and references; the copy that was kept stands in adventure_ai
@@ -1535,6 +1536,7 @@ rva	name	reason
 0x1c1270	?copy@std@@YAPAPAVt_stationary_combat_object@@PAPAV2@00@Z	equal bodies and references; the copy that was kept stands in sound
 0x1c1270	?copy@std@@YAPAW4t_artifact_type@@PBW42@0PAW42@@Z	equal bodies and references; the copy that was kept stands in sound
 0x1c1270	?copy@std@@YAPAW4t_creature_ability@@PBW42@0PAW42@@Z	equal bodies and references; the copy that was kept stands in sound
+0x1c1270	?copy@std@@YAPAPAVt_hero@@PBQAV2@0PAPAV2@@Z	equal bodies and references; the copy that was kept stands in sound
 0x1d3820	?insert@?$list@Ut_adv_map_point@@V?$allocator@Ut_adv_map_point@@@std@@@std@@QAE?AViterator@12@V312@ABUt_adv_map_point@@@Z	equal bodies and references; the copy that was kept stands in actor_sequence
 0x1d3940	?_Distance@std@@YAXViterator@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@1@0AAHUbidirectional_iterator_tag@1@@Z	the empty tag parameter leaves no trace in the code; both forms of _Distance have equal bodies
 0x1d4a30	?get_address@t_network_address@@QBEPAUIDirectPlay8Address@@XZ	equal bodies and references; the copy that was kept stands in -

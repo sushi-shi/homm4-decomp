@@ -3071,13 +3071,14 @@ t_combat_creature_list t_battlefield::get_breath_targets(t_combat_creature const
 	t_map_point_2d                  remainder(0, 0);
 	t_map_point_2d                  offset;
 	t_map_point_2d                  cell;
+	t_map_point_2d                  target_center; // never used, but the debug build has it too
 	std::list<t_attackable_object*> checked;
 	int                             limit;
 	int                             length;
 
-	start = attacker.get_footprint_center(position);
-	point = start;
-	distance = target.get_object()->get_footprint_center(target_position) - start;
+	point = attacker.get_footprint_center(position);
+	start = point;
+	distance = target.get_object()->get_footprint_center(target_position) - point;
 	limit = (attacker.get_attack_range() * 2 + attacker.get_footprint_size() + 18) * 8;
 	sign = sign_of(distance);
 	distance = abs(distance);
@@ -3087,6 +3088,7 @@ t_combat_creature_list t_battlefield::get_breath_targets(t_combat_creature const
 	distance <<= 4;
 	checked.push_back(const_cast<t_combat_creature*>(&attacker));
 	checked.push_back(const_cast<t_attackable_object*>(&target));
+	assert(length != 0);
 	if (length == 0)
 		return result;
 	while (true)
@@ -3111,8 +3113,9 @@ t_combat_creature_list t_battlefield::get_breath_targets(t_combat_creature const
 		if (std::find(checked.begin(), checked.end(), creature) != checked.end())
 			continue;
 		checked.push_back(creature);
-		if (ignores_fire_resistance && creature->has_ability(k_ability_fire_resistance))
-			continue;
+		if (ignores_fire_resistance)
+			if (creature->has_ability(k_ability_fire_resistance))
+				continue;
 		if (creature->is_active(k_spell_sanctuary))
 			continue;
 		result.push_back(creature);

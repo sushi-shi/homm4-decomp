@@ -108,16 +108,16 @@ t_high_score_dialog::t_impl::t_impl(t_high_score_dialog& dialog, t_high_scores& 
 	m_dialog->set_bitmap(layer, false);
 	initialize();
 
-	t_screen_rect  rect = m_layout->get_rect();
-	t_screen_point position = m_dialog->get_parent()->get_screen_rect().size();
+	t_screen_rect rect = m_layout->get_rect();
+	t_screen_rect parent_rect = m_dialog->get_parent()->get_client_rect();
 
-	position = (position - rect.size()) / 2;
-	m_dialog->move(t_screen_rect(position, rect.size()), true);
+	m_dialog->move(t_screen_rect((parent_rect.size() - rect.size()) / 2, rect.size()), true);
 }
 
 VA(0x006b9b00, 0x1785)
 void t_high_score_dialog::t_impl::initialize()
 {
+	t_screen_point      offset(0, 0);
 	t_screen_rect       rect;
 	t_help_block const& shared_help = get_help_block("shared");
 	t_help_block const& help = get_help_block("high_score");
@@ -151,20 +151,26 @@ void t_high_score_dialog::t_impl::initialize()
 
 	t_screen_point first_position;
 	t_screen_point position;
-	int            i;
 
 	m_standard_window = new t_window(m_layout->get_rect(), t_window::k_invisible, m_dialog);
 	m_campaign_window = new t_window(m_layout->get_rect(), t_window::k_invisible, m_dialog);
 	m_campaign_window->set_visible(false);
+
+	t_line*                      line = 0;
+	t_window*                    parent = 0;
+	t_bitmap_layer_cache_window* portrait = 0;
+	t_window*                    window;
+	int                          i;
+
 	first_position = m_layout->find("position_1")->get_rect().top_left();
 	layer = m_layout->find("creature_ring");
 	for (i = 0; i < k_line_count; i++)
 	{
 		rect = m_layout->find(format_string("position_%d", i + 1))->get_rect();
-		t_screen_point offset = rect.top_left() - first_position;
-
-		position = layer->get_rect().top_left() + offset;
-		new t_bitmap_layer_window(layer, position, m_dialog, false);
+		offset = rect.top_left();
+		offset -= first_position;
+		position = offset + layer->get_rect().top_left();
+		window = new t_bitmap_layer_window(layer, position, m_dialog, false);
 	}
 	for (i = 0; i < k_entry_count; i++)
 	{
@@ -179,52 +185,49 @@ void t_high_score_dialog::t_impl::initialize()
 	}
 	for (i = 0; i < k_entry_count; i++)
 	{
-		t_line*   line;
-		t_window* window;
-		int       line_number;
+		int line_number;
 
 		if (i < k_line_count)
 		{
 			line_number = i;
 			line = &m_standard_lines[line_number];
-			window = m_standard_window;
+			parent = m_standard_window;
 		}
 		else
 		{
 			line_number = i % k_line_count;
 			line = &m_campaign_lines[line_number];
-			window = m_campaign_window;
+			parent = m_campaign_window;
 		}
 		rect = m_layout->find(format_string("position_%d", line_number + 1))->get_rect();
-		position = rect.top_left();
-
-		t_screen_point offset = position - first_position;
-
+		offset = rect.top_left();
+		offset -= first_position;
 		layer = m_layout->find("creature_portrait");
-		position = layer->get_rect().top_left() + offset;
-		line->portrait = new t_bitmap_layer_cache_window(t_cached_ptr<t_bitmap_layer>(), position, window, false);
+		position = offset + layer->get_rect().top_left();
+		portrait = new t_bitmap_layer_cache_window(t_cached_ptr<t_bitmap_layer>(), position, parent, false);
+		line->portrait = portrait;
 
 		std::string text = "";
 
-		line->rank = add_text(text, "rank_text", offset, true, true, window, 1);
-		line->days = add_text(text, "days_text", offset, true, true, window, 1);
-		line->score = add_text(text, "score_text", offset, true, true, window, 1);
-		line->highlight = new t_blend_window(t_pixel_24(0, 0, 200), 3, rect, window);
+		line->rank = add_text(text, "rank_text", offset, true, true, parent, 1);
+		line->days = add_text(text, "days_text", offset, true, true, parent, 1);
+		line->score = add_text(text, "score_text", offset, true, true, parent, 1);
+		line->highlight = new t_blend_window(t_pixel_24(0, 0, 200), 3, rect, parent);
 		line->highlight->set_visible(false);
 
 		t_handler_1<t_text_edit_window*> handler;
 		t_screen_rect                    player_rect = m_layout->find("player_text")->get_rect();
 
 		player_rect += offset;
-		line->player_name = new t_text_edit_window(get_font(player_rect.height()), player_rect, window, "", t_pixel_24(0, 0, 0));
+		line->player_name = new t_text_edit_window(get_font(player_rect.height()), player_rect, parent, "", t_pixel_24(0, 0, 0));
 		line->player_name->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-		line->player_name->set_justification(k_justify_center);
+		line->player_name->set_center_horizontal(true);
 		line->player_name->set_center_vertical(true);
 		handler = bound_handler(*this, &t_impl::player_name_change);
 		line->player_name->set_change_handler(handler);
 		handler = bound_handler(*this, &t_impl::player_name_end_edit);
 		line->player_name->set_end_edit_handler(handler);
-		line->map_name = add_text(text, "map_text", offset, true, true, window, 1);
+		line->map_name = add_text(text, "map_text", offset, true, true, parent, 1);
 	}
 	show_scores(true);
 	m_scrollbar->set_position(m_position);

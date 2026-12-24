@@ -342,8 +342,10 @@ void t_buy_building_window::create_buttons(t_window* parent)
 		t_window*                window;
 		t_text_window*           text_window;
 
-		position = rows[i / k_button_columns]->get_rect().top_left();
-		position.x += row_steps[i / k_button_columns] * (i % k_button_columns) + row_starts[i / k_button_columns];
+		int row = i / k_button_columns;
+
+		position = rows[row]->get_rect().top_left();
+		position.x += row_steps[row] * (i % k_button_columns) + row_starts[row];
 		button = new t_button(position, parent);
 		rect = frame->get_rect() - frame->get_rect().top_left();
 		image = new t_window(rect, k_invisible, button);

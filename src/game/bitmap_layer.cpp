@@ -1162,10 +1162,9 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 					offset += count;
 					while (count--)
 					{
-						int pixel = *source++;
-
-						if (pixel != 0)
-							*dest_ptr = palette[pixel];
+						if (*source != 0)
+							*dest_ptr = palette[*source];
+						source++;
 						dest_ptr++;
 					}
 					break;
@@ -1183,20 +1182,102 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 
 					offset += count;
 
+					DATA(0x00aa1460)
+					static unsigned long        background;
+					DATA(0x00aa1464)
+					static unsigned long        source_high;
+					DATA(0x00aa1468)
+					static unsigned long        source_low;
+					DATA(0x00aa146c)
+					static unsigned long        alpha;
+					DATA(0x00aa1470)
+					static unsigned long        pixels;
+					DATA(0x00aa1474)
+					static unsigned long*       dest_pair;
+					DATA(0x00aa1478)
+					static unsigned long const* source_long;
+					DATA(0x00aa147c)
+					static unsigned long const* alpha_long;
+
 					int odd = count & 1;
 
 					count >>= 1;
-					while (count--)
-					{
-						int alpha = *alpha_ptr++;
+					alpha_long = reinterpret_cast<unsigned long const*>(alpha_ptr);
+					source_long = reinterpret_cast<unsigned long const*>(source);
+					dest_pair = reinterpret_cast<unsigned long*>(dest_ptr);
+					pixels = 0;
 
-						*dest_ptr = alpha_blend16(*dest_ptr, palette[*source++], alpha & 0xf);
-						dest_ptr++;
-						*dest_ptr = alpha_blend16(*dest_ptr, palette[*source++], alpha >> 4);
+					int pairs = count;
+
+					// A pass blends up to four pairs: eight pixels, with four bytes of alpha.
+					while (count)
+					{
+						if (count < 4)
+						{
+							alpha = 0;
+							memcpy(&alpha, alpha_long, count);
+							if (count <= 2)
+							{
+								source_low = 0;
+								memcpy(&source_low, source_long, count << 1);
+							}
+							else
+							{
+								source_low = *source_long++;
+								source_high = *reinterpret_cast<unsigned short const*>(source_long);
+							}
+						}
+						else
+						{
+							alpha = *alpha_long++;
+							source_low = *source_long++;
+							source_high = *source_long++;
+						}
+
+						background = *dest_pair;
+						pixels = alpha_blend16(background & 0xffff, palette[source_low & 0xff], alpha & 0xf);
+						pixels |= alpha_blend16(background >> 16, palette[(source_low >> 8) & 0xff], (alpha >> 4) & 0xf) << 16;
+						*dest_pair = pixels;
+						count--;
+						if (count <= 0)
+							break;
+						dest_pair++;
+
+						background = *dest_pair;
+						pixels = alpha_blend16(background & 0xffff, palette[(source_low >> 16) & 0xff], (alpha >> 8) & 0xf);
+						pixels |= alpha_blend16(background >> 16, palette[(source_low >> 24) & 0xff], (alpha >> 12) & 0xf) << 16;
+						*dest_pair = pixels;
+						count--;
+						if (count <= 0)
+							break;
+						dest_pair++;
+
+						background = *dest_pair;
+						pixels = alpha_blend16(background & 0xffff, palette[source_high & 0xff], (alpha >> 16) & 0xf);
+						pixels |= alpha_blend16(background >> 16, palette[(source_high >> 8) & 0xff], (alpha >> 20) & 0xf) << 16;
+						*dest_pair = pixels;
+						count--;
+						if (count <= 0)
+							break;
+						dest_pair++;
+
+						background = *dest_pair;
+						pixels = alpha_blend16(background & 0xffff, palette[(source_high >> 16) & 0xff], (alpha >> 24) & 0xf);
+						pixels |= alpha_blend16(background >> 16, palette[source_high >> 24], alpha >> 28) << 16;
+						*dest_pair = pixels;
+						count--;
+						if (count <= 0)
+							break;
+						dest_pair++;
+					}
+					dest_ptr += pairs << 1;
+					source += pairs << 1;
+					alpha_ptr += pairs;
+					if (odd)
+					{
+						*dest_ptr = alpha_blend16(*dest_ptr, palette[*source++], *alpha_ptr & 0xf);
 						dest_ptr++;
 					}
-					if (odd)
-						*dest_ptr = alpha_blend16(*dest_ptr, palette[*source], *alpha_ptr & 0xf);
 					break;
 				}
 				}

@@ -3692,6 +3692,7 @@ void t_adventure_map::add_gateway(t_counted_ptr<t_gateway> const& gateway)
 {
 	int type = gateway->get_gateway_type();
 
+	assert(type >= 0 && type < k_gateway_type_count);
 	if (type < 0 || type >= k_gateway_type_count)
 		return;
 	m_gateways[type].push_back(gateway);
@@ -3714,6 +3715,7 @@ void t_adventure_map::add_teleporter_exit(t_counted_ptr<t_adv_teleporter_exit> c
 {
 	int type = exit->get_teleporter_type();
 
+	assert(type >= 0 && type < k_gateway_type_count);
 	if (type < 0 || type >= k_gateway_type_count)
 		return;
 	m_teleporter_exits[type].push_back(exit);
@@ -3734,6 +3736,7 @@ std::vector<t_counted_const_ptr<t_adv_ferry> > t_adventure_map::get_ferries_in_g
 
 	t_ferry_group_map::const_iterator i = m_ferry_group_numbers.find(ferry);
 
+	assert(i != m_ferry_group_numbers.end());
 	if (i == m_ferry_group_numbers.end())
 	{
 		t_ferry_group result;
@@ -3742,15 +3745,16 @@ std::vector<t_counted_const_ptr<t_adv_ferry> > t_adventure_map::get_ferries_in_g
 		return result;
 	}
 
-	int group = i->second;
+	assert(i->second >= 0 && i->second < m_ferry_groups.size());
+	if (i->second >= 0 && i->second < m_ferry_groups.size())
+		return m_ferry_groups[i->second];
+	else
+	{
+		t_ferry_group result;
 
-	if (group >= 0 && group < m_ferry_groups.size())
-		return m_ferry_groups[group];
-
-	t_ferry_group result;
-
-	result.push_back(ferry);
-	return result;
+		result.push_back(ferry);
+		return result;
+	}
 }
 
 VA(0x004dc470, 0xa0)
@@ -3788,20 +3792,21 @@ void t_adventure_map::remove_gateway(t_counted_ptr<t_gateway> const& gateway)
 {
 	int type = gateway->get_gateway_type();
 
+	assert(type >= 0 && type < k_gateway_type_count);
 	if (type < 0 || type >= k_gateway_type_count)
 		return;
 
-	std::vector<t_counted_ptr<t_gateway> >&          gateways = m_gateways[type];
 	std::vector<t_counted_ptr<t_gateway> >::iterator i;
 
-	for (i = gateways.begin(); i != gateways.end(); i++)
+	for (i = m_gateways[type].begin(); i != m_gateways[type].end(); i++)
 	{
 		if (gateway == *i)
 		{
-			gateways.erase(i);
+			m_gateways[type].erase(i);
 			return;
 		}
 	}
+	assert(false);
 }
 
 VA(0x004dc7f0, 0x9c)
@@ -3824,20 +3829,21 @@ void t_adventure_map::remove_teleporter_exit(t_counted_ptr<t_adv_teleporter_exit
 {
 	int type = exit->get_teleporter_type();
 
+	assert(type >= 0 && type < k_gateway_type_count);
 	if (type < 0 || type >= k_gateway_type_count)
 		return;
 
-	std::vector<t_counted_ptr<t_adv_teleporter_exit> >&          exits = m_teleporter_exits[type];
 	std::vector<t_counted_ptr<t_adv_teleporter_exit> >::iterator i;
 
-	for (i = exits.begin(); i != exits.end(); i++)
+	for (i = m_teleporter_exits[type].begin(); i != m_teleporter_exits[type].end(); i++)
 	{
 		if (exit == *i)
 		{
-			exits.erase(i);
+			m_teleporter_exits[type].erase(i);
 			return;
 		}
 	}
+	assert(false);
 }
 
 VA(0x004dc940, 0x9c)
@@ -5388,6 +5394,7 @@ void t_adventure_map::send_event(t_adventure_event_base* event)
 VA(0x004e3440, 0x133)
 void t_adventure_map::attach_event_to_adventure_map(t_adventure_object* object, t_adventure_event_base* event)
 {
+	assert(event != 0);
 	if (!event->is_valid())
 		return;
 	event->set_players_turn_on(m_current_player);
@@ -5402,6 +5409,7 @@ void t_adventure_map::attach_event_to_adventure_map(t_adventure_object* object, 
 // Evidence: every caller has it inline, so the linker dropped its own copy; the name is that of the function above.
 void t_adventure_map::attach_event_to_adventure_map(t_adventure_event_base* event)
 {
+	assert(event != 0);
 	if (!event->is_valid())
 		return;
 	event->set_players_turn_on(m_current_player);

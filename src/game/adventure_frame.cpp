@@ -563,7 +563,7 @@ t_adventure_frame::t_adventure_frame(t_adventure_map* map, t_window* parent)
 	get_network_manager()->add_message_processor(this);
 	move_memory_window_to_front();
 	set_resolution(parent->get_width());
-	init(t_screen_rect(0, 0, parent->get_width(), parent->get_height()));
+	init(parent->get_client_rect());
 	m_scroll_cursor.create(k_scroll_cursor.get());
 	m_sample_cursor = new t_mouse_window(t_screen_point(0, 0));
 	new t_animated_window(g_sample_cursor.get(), t_screen_point(0, 0), 100, m_sample_cursor);
@@ -4410,7 +4410,8 @@ static unsigned long const k_any_computer = 0; // the messages of the connection
 VA(0x004c0920, 0x524)
 bool t_adventure_frame::process_message(t_counted_ptr<t_network_message> message)
 {
-	int type = message->get_type();
+	int                     type = message->get_type();
+	t_message_map::iterator position;
 
 	switch (type)
 	{
@@ -4425,7 +4426,8 @@ bool t_adventure_frame::process_message(t_counted_ptr<t_network_message> message
 		net_map_replace(message);
 		break;
 	case k_message_player_left:
-		m_messages.insert(t_message_map::value_type(k_any_computer, t_message_list())).first->second.push_back(message);
+		position = m_messages.insert(t_message_map::value_type(k_any_computer, t_message_list())).first;
+		position->second.push_back(message);
 		return true;
 	case k_message_map_changed:
 	{
@@ -4446,7 +4448,8 @@ bool t_adventure_frame::process_message(t_counted_ptr<t_network_message> message
 			player = &m_map->get_current_player();
 		else
 			player = &m_map->get_player(i);
-		m_messages.insert(t_message_map::value_type(message->get_sender_id(), t_message_list())).first->second.push_back(message);
+		position = m_messages.insert(t_message_map::value_type(message->get_sender_id(), t_message_list())).first;
+		position->second.push_back(message);
 		return true;
 	}
 	case k_message_game_over:
@@ -4477,7 +4480,8 @@ bool t_adventure_frame::process_message(t_counted_ptr<t_network_message> message
 	case k_message_booty:
 	case k_message_prisoners:
 	case k_message_gateway_battle:
-		m_messages.insert(t_message_map::value_type(message->get_sender_id(), t_message_list())).first->second.push_back(message);
+		position = m_messages.insert(t_message_map::value_type(message->get_sender_id(), t_message_list())).first;
+		position->second.push_back(message);
 		return true;
 	}
 	return false;

@@ -281,6 +281,7 @@ void t_ai_combat_data_cache::generate_attack_angles(t_combat_creature const& cre
 
 			t_stationary_combat_object* tower = creature.get_tower();
 
+			// The debug build of 2002 has one more assert here, on a bool method of the tower; which one is not known.
 			assert(tower->get_obstacle_type() == k_obstacle_castle_tower);
 			vector = center - point;
 
@@ -613,6 +614,7 @@ void t_ai_combat_data_cache::generate_base_area_effect_point_set(t_area_effect_s
 			(*insertion.first)->add_point(point);
 		}
 	}
+	assert(!result.empty());
 }
 
 VA(0x0050e0f0, 0x68)

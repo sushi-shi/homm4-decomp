@@ -18,7 +18,7 @@ import argparse
 import re
 import subprocess
 from collections import Counter
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass
 from typing import NamedTuple
 
@@ -158,6 +158,26 @@ def changed(now: list[trace.Decision], then: list[trace.Decision]) -> dict[int, 
     return marks
 
 
+def alike(numbers: range, replay: Callable[[int], trace.Replay]) -> Iterator[tuple[range, trace.Replay]]:
+    """The numbers in groups with the same decisions, with one replay for each group. As long as the decisions stay the
+    same, each budget, cost and size only grows or only shrinks with the number, and so each comparison changes at most
+    once. When the same rules decide at the first and at the last of some numbers, they do at all between them."""
+    known: dict[int, trace.Replay] = {}
+
+    def at(number: int) -> trace.Replay:
+        if number not in known:
+            known[number] = replay(number)
+        return known[number]
+
+    open_ = [numbers] if numbers else []
+    while open_:
+        some = open_.pop()
+        if at(some[0]).path == at(some[-1]).path:
+            yield some, at(some[0])
+        else:
+            open_ += [some[len(some) // 2:], some[:len(some) // 2]]
+
+
 class Attempts:
     """What a function would become with a little more or less in it. `whole` is the change that gives the calls of the
     original, as far as these changes move them; of several the one that agrees best with the `marks` found without it."""
@@ -172,16 +192,14 @@ class Attempts:
         for way, (most, _) in {**WAYS, **dict.fromkeys(self.costs, CALLEE)}.items():
             self.ways[way] = []
             whole = root.function.cost if way == "tuples" else self.costs.get(way, most + 1)
-            for number in sorted(range(-most, most + 1), key=abs):
-                if not number or whole + number <= 0:
-                    continue
-                change = {way: number} if way in WAYS else {"longer": {way: number}}
-                then = trace.Replay(root, unit.known, unit.copies, **change)
+            for numbers, then in alike(range(max(-most, 1 - whole), most + 1), lambda number: trace.Replay(
+                    root, unit.known, unit.copies, **({way: number} if way in WAYS else {"longer": {way: number}}))):
                 if then.complete:
                     others = calls(then)
                     others.subtract(calls(now))
-                    self.ways[way].append(Attempt(number, changed(now.decisions, then.decisions),
-                                                  Counter({address: n for address, n in others.items() if n})))
+                    marks, others = changed(now.decisions, then.decisions), Counter({a: n for a, n in others.items() if n})
+                    self.ways[way] += [Attempt(number, marks, others) for number in numbers if number]
+            self.ways[way].sort(key=lambda one: (abs(one.number), one.number))
         movable = {address for some in self.ways.values() for one in some for address in one.calls}
         due = {address: count for address, count in more.items() if count and address in movable}
         fit = [((len(one.marks.items() ^ marks.items()), abs(one.number) * WAYS.get(way, CALLEE)[1]), one)

@@ -3807,7 +3807,7 @@ void t_creature_purchaser::calculate_tavern_options(t_town const& town)
 			option.cost[k_gold] = cost;
 			option.building_cost = building_cost;
 			option.building = k_building_tavern;
-			m_heroes.push_back(t_counted_ptr<t_hero>(hero));
+			m_heroes.push_back(hero.get());
 			m_default_heroes.push_back(default_hero);
 			m_options.push_back(option);
 		}

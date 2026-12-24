@@ -49,9 +49,7 @@ public:
 	t_shared_array& operator=(t_type* ptr)
 	{
 		if (get() == 0)
-		{
 			construct(ptr);
-		}
 		else
 		{
 			t_shared_ptr_base const* next = m_next;
@@ -60,9 +58,7 @@ public:
 
 			construct(ptr);
 			if (next == this)
-			{
 				delete[] old_ptr;
-			}
 			else
 			{
 				previous->m_next = next;
@@ -116,9 +112,7 @@ protected:
 					m_next->m_previous = m_previous;
 				}
 				else
-				{
 					is_last = true;
-				}
 				old_ptr = get();
 				set(ptr);
 				add_link(other);

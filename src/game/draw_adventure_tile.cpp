@@ -693,7 +693,7 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 		int bottom_light_step = (light.bottom - light.left) / 32;
 		int top_light = light.left + top_light_step * start_column;
 		int bottom_light = light.left + bottom_light_step * start_column;
-		bool is_odd_column = (draw_rect.left - pos.x) & 1;
+		bool is_odd_column = ((draw_rect.left - pos.x) & 1) != 0;
 
 		for (int column = start_column; column < stop_column; column++)
 		{
@@ -704,7 +704,11 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 			if (start_y < draw_rect.bottom && stop_y > draw_rect.top && height > 0)
 			{
 				bool                 is_transparent = true;
-				int                  texture_height = 31 - (31 - column) / 2 * 2;
+				int start_row = (31 - column) / 2;
+				int texture_height = 31 - start_row;
+
+				texture_height -= start_row;
+
 				unsigned char const* source_ptr = source.get_column_ptr(column);
 				int                  light_step = (bottom_light - top_light) / height;
 				int                  pixel_light = top_light;
@@ -742,9 +746,10 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 					count -= source_skipped;
 				}
 
-				bool            is_odd_row = (y - draw_rect.top) & 1;
+				bool            is_odd_row = ((y - draw_rect.top) & 1) != 0;
 				unsigned short* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column;
-				int             row_count = (stop_y < draw_rect.bottom ? stop_y : draw_rect.bottom) - y;
+				int             row_stop = stop_y < draw_rect.bottom ? stop_y : draw_rect.bottom;
+				int             row_count = row_stop - y;
 
 				while (true)
 				{
@@ -760,7 +765,7 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 								error -= rows * texture_height;
 								dest_ptr = bitmap.advance_line(dest_ptr, rows);
 								pixel_light += rows * light_step;
-								is_odd_row = ((is_odd_row + rows) & 1) != 0;
+								is_odd_row = ((rows + is_odd_row) & 1) != 0;
 								row_count -= rows;
 							}
 						}
@@ -812,7 +817,7 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 		int bottom_light_step = (light.right - light.bottom) / 32;
 		int top_light = light.top + top_light_step * start_column;
 		int bottom_light = light.bottom + bottom_light_step * start_column;
-		bool is_odd_column = (draw_rect.left - pos.x) & 1;
+		bool is_odd_column = ((draw_rect.left - pos.x) & 1) != 0;
 
 		for (int column = start_column; column < stop_column; column++)
 		{
@@ -823,7 +828,11 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 			if (start_y < draw_rect.bottom && stop_y > draw_rect.top && height > 0)
 			{
 				bool                 is_transparent = true;
-				int                  texture_height = 31 - column / 2 * 2;
+				int start_row = column / 2;
+				int texture_height = 31 - start_row;
+
+				texture_height -= start_row;
+
 				unsigned char const* source_ptr = source.get_column_ptr(column + 32);
 				int                  light_step = (bottom_light - top_light) / height;
 				int                  pixel_light = top_light;
@@ -861,9 +870,10 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 					count -= source_skipped;
 				}
 
-				bool            is_odd_row = (y - pos.y) & 1;
+				bool            is_odd_row = ((y - pos.y) & 1) != 0;
 				unsigned short* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column + 32;
-				int             row_count = (stop_y < draw_rect.bottom ? stop_y : draw_rect.bottom) - y;
+				int             row_stop = stop_y < draw_rect.bottom ? stop_y : draw_rect.bottom;
+				int             row_count = row_stop - y;
 
 				while (true)
 				{
@@ -879,7 +889,7 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 								error -= rows * texture_height;
 								dest_ptr = bitmap.advance_line(dest_ptr, rows);
 								pixel_light += rows * light_step;
-								is_odd_row = ((is_odd_row + rows) & 1) != 0;
+								is_odd_row = ((rows + is_odd_row) & 1) != 0;
 								row_count -= rows;
 							}
 						}

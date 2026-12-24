@@ -1548,3 +1548,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "combat_creature"
 source = "src/game/combat_creature.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "ai_value"
+source = "src/game/ai_value.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

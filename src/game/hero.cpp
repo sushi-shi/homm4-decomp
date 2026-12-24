@@ -1999,11 +1999,13 @@ void t_hero::derandomize(t_adventure_map& map, t_player* player)
 {
 	if (m_portrait_id >= 0)
 		return;
-	if (m_class == k_hero_class_none)
+	if (get_class() == k_hero_class_none)
 	{
 		if (player != 0)
 		{
-			t_town_type               alignment = player->get_alignment();
+			t_town_type alignment = player->get_alignment();
+			assert(alignment >= 0 && alignment < k_town_type_count);
+
 			std::vector<t_hero_class> classes;
 
 			for (t_hero_class i = t_hero_class(0); i < k_hero_class_basic_count; enum_incr(i))
@@ -2011,19 +2013,22 @@ void t_hero::derandomize(t_adventure_map& map, t_player* player)
 				if (::get_alignment(i) == alignment)
 					classes.push_back(i);
 			}
+			assert(!classes.empty());
 			set_class(classes[random(classes.size())]);
 		}
 		else
-			set_class(t_hero_class(random(k_hero_class_basic_count)));
+			set_class(random(k_hero_class_basic_count));
 	}
 	if (m_gender == k_gender_random)
 		m_gender = t_gender(random(2));
 
-	t_default_hero              hero;
-	std::vector<t_default_hero> heroes;
+	t_default_hero hero;
+	{
+		std::vector<t_default_hero> heroes;
 
-	heroes.swap(map.get_unused_heroes(m_class, m_gender == k_gender_male));
-	hero = heroes[random(heroes.size())];
+		map.get_unused_heroes(get_class(), is_male()).swap(heroes);
+		hero = heroes[random(heroes.size())];
+	}
 	initialize(map, hero);
 }
 
@@ -2039,9 +2044,9 @@ void t_hero::initialize(t_adventure_map& map, t_default_hero const& hero)
 		m_gender = k_gender_female;
 	if (m_portrait_id < 0)
 		m_portrait_id = hero.portrait_id;
-	if (m_biography.size() == 0)
+	if (m_biography.empty())
 		m_biography = hero.biography;
-	if (m_name.size() == 0)
+	if (m_name.empty())
 		m_name = hero.name;
 	map.record_hero_usage(hero.biography_id, hero.portrait_id);
 	m_biography_id = hero.biography_id;
@@ -2066,7 +2071,7 @@ void t_hero::initialize(t_adventure_map& map, t_default_hero const& hero)
 	if (m_level == 0)
 	{
 		m_level = level;
-		m_experience = get_experience(level);
+		m_experience = get_experience(m_level);
 	}
 	else
 	{
@@ -2076,8 +2081,8 @@ void t_hero::initialize(t_adventure_map& map, t_default_hero const& hero)
 		check_level(map, 0, 0, 0);
 	}
 	update_class();
-	set_spell_points(get_maximum_spell_points());
-	m_raw_adventure_movement_left = get_raw_adventure_movement();
+	m_spell_points = get_maximum_spell_points();
+	set_raw_adventure_movement(get_raw_adventure_movement());
 }
 
 VA(0x007318d0, 0x7)

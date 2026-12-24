@@ -138,6 +138,7 @@ rva	name	reason
 0x14880	?_Destroy@?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@IAEXPAW4t_artifact_type@@0@Z	equal bodies and references; the copy that was kept stands in adventure_map
 0x14880	?_Destroy@?$vector@W4t_creature_ability@@V?$allocator@W4t_creature_ability@@@std@@@std@@IAEXPAW4t_creature_ability@@0@Z	equal bodies and references; the copy that was kept stands in adventure_map
 0x14880	?_Destroy@?$vector@W4t_creature_type@@V?$allocator@W4t_creature_type@@@std@@@std@@IAEXPAW4t_creature_type@@0@Z	equal bodies and references; the copy that was kept stands in adventure_map
+0x14880	?_Destroy@?$vector@W4t_hero_class@@V?$allocator@W4t_hero_class@@@std@@@std@@IAEXPAW4t_hero_class@@0@Z	equal bodies and references; the copy that was kept stands in abstract_tile
 0x14880	?_Destroy@?$vector@W4t_skill_type@@V?$allocator@W4t_skill_type@@@std@@@std@@IAEXPAW4t_skill_type@@0@Z	equal bodies and references; the copy that was kept stands in adventure_map
 0x14880	?_Destroy@?$vector@W4t_spell@@V?$allocator@W4t_spell@@@std@@@std@@IAEXPAW4t_spell@@0@Z	equal bodies and references; the copy that was kept stands in adventure_map
 0x14880	?_Destroy@?$vector@_NV?$allocator@_N@std@@@std@@IAEXPA_N0@Z	equal bodies and references; the copy that was kept stands in abstract_tile
@@ -675,6 +676,7 @@ rva	name	reason
 0x334110	??0?$vector@V?$t_counted_ptr@Vt_ownable_timed_event@@@@V?$allocator@V?$t_counted_ptr@Vt_ownable_timed_event@@@@@std@@@std@@QAE@ABV01@@Z	equal bodies and references; the copy that was kept stands in hero
 0x334110	??0?$vector@V?$t_counted_ptr@Vt_ownable_triggerable_event@@@@V?$allocator@V?$t_counted_ptr@Vt_ownable_triggerable_event@@@@@std@@@std@@QAE@ABV01@@Z	equal bodies and references; the copy that was kept stands in hero
 0x334c80	?insert@?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@QAEPAW4t_artifact_type@@PAW43@ABW43@@Z	equal bodies and references; the copy that was kept stands in town_prison_window
+0x334c80	?insert@?$vector@W4t_hero_class@@V?$allocator@W4t_hero_class@@@std@@@std@@QAEPAW4t_hero_class@@PAW43@ABW43@@Z	equal bodies and references; the copy that was kept stands in town_prison_window
 0x334c80	?insert@?$vector@W4t_skill_type@@V?$allocator@W4t_skill_type@@@std@@@std@@QAEPAW4t_skill_type@@PAW43@ABW43@@Z	equal bodies and references; the copy that was kept stands in town_prison_window
 0x335570	?_Buynode@?$_Tree@HU?$pair@$$CBHUt_university_diploma@@@std@@U_Kfn@?$map@HUt_university_diploma@@U?$less@H@std@@V?$allocator@Ut_university_diploma@@@3@@2@U?$less@H@2@V?$allocator@Ut_university_diploma@@@2@@std@@IAEPAU_Node@12@PAU312@W4_Redbl@12@@Z	equal bodies and references; the copy that was kept stands in hero
 0x347f60	??_E?$t_bound_handler_2@Vt_dialog_options_base@@PAVt_scrollbar@@H@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in hire_hero_dialog

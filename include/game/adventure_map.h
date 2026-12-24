@@ -71,7 +71,10 @@ public:
 	{
 		return m_default_heroes.get_generic(portrait_id);
 	}
-	std::vector<t_default_hero> get_unused_heroes(t_hero_class hero_class, bool is_male) const;
+	std::vector<t_default_hero> get_unused_heroes(t_hero_class hero_class, bool is_male) const
+	{
+		return m_default_heroes.get_unused(hero_class, is_male);
+	}
 	bool            is_hero_portrait_used(int portrait_id) const
 	{
 		return m_default_heroes.is_portrait_used(portrait_id);

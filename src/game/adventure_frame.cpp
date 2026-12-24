@@ -518,14 +518,14 @@ void t_win_lose_window::init_bink(t_game_over_result result, t_window* parent, t
 	m_bink_window->set_end_handler(handler);
 	switch (parent->get_width())
 	{
-	default:
-		return;
-	case 1280:
-		bitmaps = k_win_lose_bitmaps_1280.get();
-		break;
 	case 1024:
 		bitmaps = k_win_lose_bitmaps_1024.get();
 		break;
+	case 1280:
+		bitmaps = k_win_lose_bitmaps_1280.get();
+		break;
+	default:
+		return;
 	}
 
 	layer = bitmaps->find("top");
@@ -1423,7 +1423,9 @@ void t_adventure_frame::dig()
 	hole->place(*m_map, position);
 	for (t_obelisk_color color = t_obelisk_color(0); color < k_obelisk_color_count; enum_incr(color))
 	{
-		if (position == m_map->get_obelisk_artifact_position(color))
+		t_level_map_point_2d artifact_position = m_map->get_obelisk_artifact_position(color);
+
+		if (artifact_position == position)
 		{
 			std::vector<t_counted_ptr<t_obelisk_reward> > rewards = m_map->get_obelisk_reward_list(color);
 			t_counted_ptr<t_basic_dialog>                 dialog;
@@ -1769,16 +1771,16 @@ static bool place_outside_town(t_adventure_map& map, t_caravan* caravan, t_town*
 	{
 		t_adv_map_point point;
 
-		if (!can_create_army || !town->find_nearby_space(point, *caravan))
+		if (can_create_army && town->find_nearby_space(point, *caravan))
 		{
-			is_blocked = true;
-			return false;
+			army = new t_army(caravan);
+			army->set_owner(player_number);
+			army->place(map, point);
+			armies.push_back(army);
+			return true;
 		}
-		army = new t_army(caravan);
-		army->set_owner(player_number);
-		army->place(map, point);
-		armies.push_back(army);
-		return true;
+		is_blocked = true;
+		return false;
 	}
 	if (!can_combine(*caravan, *army))
 		return false;
@@ -1837,8 +1839,13 @@ void t_adventure_frame::process_arriving_caravans_generate_external_armies(t_tow
 				continue;
 			}
 
-			bool can_create_army = town->get_owner_number() != player_number || player.can_create_army();
+			bool can_create_army;
 			bool no_space;
+
+			if (town->get_owner_number() == player_number)
+				can_create_army = player.can_create_army();
+			else
+				can_create_army = true;
 
 			if (!place_outside_town(*map, (*i).get(), town, player_number, army, can_create_army, no_space, armies))
 			{
@@ -2169,8 +2176,10 @@ void t_adventure_frame::set_day(int day)
 VA(0x004b2ce0, 0x4cb)
 void t_adventure_frame::do_end_turn(bool is_resumed)
 {
-	while (!m_map->is_game_over())
+	while (true)
 	{
+		if (m_map->is_game_over())
+			return;
 		discard_free_memory();
 		m_turn_duration_timer = 0;
 		if (!is_resumed)
@@ -2192,26 +2201,15 @@ void t_adventure_frame::do_end_turn(bool is_resumed)
 		if (player.is_local())
 		{
 			net_send_begin_turn(m_map->get_current_player_number());
-			if (player.is_computer())
-			{
-				process_arriving_caravans();
-				m_map->process_timed_events(this);
-				update();
-				if (!m_map->is_game_over())
-					m_map->get_ai().do_turn(this);
-				if (get_enable_auto_play())
-					autosave_game();
-			}
-			else
-			{
-				if (m_map->is_game_over())
-					return;
-				start_human_turn();
-				if (m_map->is_game_over())
-					return;
+			if (!player.is_computer())
+				break;
+			process_arriving_caravans();
+			m_map->process_timed_events(this);
+			update();
+			if (!m_map->is_game_over())
+				m_map->get_ai().do_turn(this);
+			if (get_enable_auto_play())
 				autosave_game();
-				return;
-			}
 		}
 		else
 		{
@@ -2231,6 +2229,12 @@ void t_adventure_frame::do_end_turn(bool is_resumed)
 			return;
 		}
 	}
+	if (m_map->is_game_over())
+		return;
+	start_human_turn();
+	if (m_map->is_game_over())
+		return;
+	autosave_game();
 }
 
 VA(0x004b31b0, 0x11c)
@@ -3525,7 +3529,7 @@ static t_creature_cheat const k_creature_cheats[] = {
 	{ 0x8093, k_creature_frenzied_gnasher },
 };
 
-int const k_creature_cheat_count = sizeof(k_creature_cheats) / sizeof(k_creature_cheats[0]);
+unsigned int const k_creature_cheat_count = sizeof(k_creature_cheats) / sizeof(k_creature_cheats[0]);
 
 VA(0x004bb8e0, 0x231)
 void t_adventure_frame::replay_turn_finish()
@@ -3553,12 +3557,10 @@ std::string t_adventure_frame::get_cannot_act_text() const
 VA(0x004bbc10, 0x3d)
 void disable_newer_creature_cheats()
 {
-	t_creature_cheat const* end = k_creature_cheats + k_creature_cheat_count;
-
-	for (t_creature_cheat const* cheat = k_creature_cheats; cheat < end; cheat++)
+	for (int i = 0; i < k_creature_cheat_count; i++)
 	{
-		if (get_traits(cheat->type).expansion > get_installed_expansion())
-			enable_menu_item(cheat->menu_item, false);
+		if (get_traits(k_creature_cheats[i].type).expansion > get_installed_expansion())
+			enable_menu_item(k_creature_cheats[i].menu_item, false);
 	}
 }
 
@@ -4088,7 +4090,7 @@ bool t_adventure_frame::key_down(t_key_event event)
 		s_enter_is_down = true;
 	if (event.check_key_event(k_hotkeys_overview.c_str()[0], 0))
 	{
-		kingdom_overview();
+		kingdom_overview_click(0);
 	}
 	else if (event.check_key_event(k_hotkeys_cast_spell.c_str()[0], 0))
 	{
@@ -4850,8 +4852,10 @@ void t_adventure_frame::net_drop_player(unsigned long player_id)
 			return;
 		m_unknown_1cc[i] = true;
 
-		t_player&                        current_player = m_map->get_current_player();
-		t_counted_ptr<t_network_manager> manager = get_network_manager();
+		t_player& current_player = m_map->get_current_player();
+
+		// Dead in retail (never used):
+		unsigned long this_id = get_network_manager()->get_local_player_id();
 
 		if (current_player.is_local())
 		{

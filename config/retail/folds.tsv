@@ -1109,6 +1109,7 @@ rva	name	reason
 0xc8ab0	?get@?$t_counted_ptr@Vt_adventure_map@@@@QBEPAVt_adventure_map@@XZ	equal bodies and references; the copy that was kept stands in adventure_frame
 0xc98f0	??1?$t_resource_cache@Vt_button_bitmaps@@@@UAE@XZ	equal bodies and references; the copy that was kept stands in adventure_frame
 0xc98f0	??1t_button_cache@@UAE@XZ	equal bodies and references; the copy that was kept stands in adventure_frame
+0xc9950	??R?$t_add_2nd_handler_1@PAVt_button@@_N@@UAEXPAVt_button@@@Z	equal bodies and references; the copy that was kept stands in adventure_frame
 0xc9cc0	??1?$t_bound_handler_1@Vt_battlefield@@PAVt_window@@@@UAE@XZ	equal bodies and references; the copy that was kept stands in adventure_frame
 0xc9cc0	??1?$t_handler_base_1@PAVt_window@@@@UAE@XZ	equal bodies and references; the copy that was kept stands in adventure_frame
 0xca350	??1t_bitmap_group_24@@QAE@XZ	equal bodies and references; the copy that was kept stands in abstract_adv_actor

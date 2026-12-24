@@ -201,6 +201,10 @@ public:
 	}
 	int             get_or_add_player_number(t_player_color color);
 	std::string     get_random_name(t_qualified_adv_object_type const& type); // for an object of the type
+	t_creature_type get_month_creature() const
+	{
+		return m_month_creature;
+	}
 	t_creature_type get_next_month_creature()
 	{
 		return m_next_month_creature;
@@ -742,7 +746,7 @@ private:
 	t_placed_event_vector                 m_placed_events;
 	std::vector<t_counted_ptr<t_player> > m_players;
 	t_difficulty                          m_difficulty;
-	char                                  m_unknown_650[4];
+	t_creature_type                       m_month_creature; // the wandering armies of this month
 	t_scenario_cut_scene_info             m_prologue;
 	bool                                  m_is_recording_events;
 	char                                  m_unknown_66d[0x17];

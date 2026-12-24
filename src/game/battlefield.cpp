@@ -1406,7 +1406,7 @@ bool t_battlefield::off_map(int size, t_map_point_2d const& position) const
 			stamp++;
 			cell.column++;
 		}
-		if (!is_valid(cell))
+		if (!m_map.is_valid(cell))
 			return true;
 		cell = t_map_point_2d(position.row + offset.row, position.column + size - 1);
 		stamp = footprint[offset.row] + size - 1;
@@ -1415,7 +1415,7 @@ bool t_battlefield::off_map(int size, t_map_point_2d const& position) const
 			stamp--;
 			cell.column--;
 		}
-		if (!is_valid(cell))
+		if (!m_map.is_valid(cell))
 			return true;
 	}
 	return false;
@@ -1464,10 +1464,10 @@ bool t_battlefield::can_place(t_map_point_2d const& position, int size) const
 	for (offset.row = 0; offset.row < size; offset.row++)
 	{
 		cell = t_map_point_2d(position.row + offset.row, position.column);
-		if (!is_valid(cell))
+		if (!m_map.is_valid(cell))
 			return false;
 		cell = t_map_point_2d(position.row + offset.row, position.column + size);
-		if (!is_valid(cell))
+		if (!m_map.is_valid(cell))
 			return false;
 		for (offset.column = 0; offset.column < size; offset.column++)
 		{
@@ -1479,7 +1479,7 @@ bool t_battlefield::can_place(t_map_point_2d const& position, int size) const
 		}
 	}
 	cell = position + offset;
-	if (!is_valid(cell))
+	if (!m_map.is_valid(cell))
 		return false;
 	return true;
 }
@@ -2099,13 +2099,15 @@ void t_battlefield::begin_ranged_attack(t_combat_creature& creature, t_combat_cr
 VA(0x00568e10, 0xac)
 void t_battlefield::preload_flinch(t_combat_creature& creature, t_direction direction)
 {
-	// Retail bug: the direction that the creature turns to is not used.
-	t_direction              current_direction = creature.get_current_direction();
-	t_combat_actor_action_id action = creature.get_new_damage() >= creature.get_total_hits(false, k_spell_none)
-	                                      ? k_combat_actor_action_die
-	                                      : k_combat_actor_action_flinch;
+	t_combat_actor_action_id action;
 
-	m_sequence_loader.add(creature.get_cache(action, current_direction));
+	// Retail bug: the direction that the creature turns to is lost here.
+	direction = creature.get_current_direction();
+	if (creature.get_new_damage() >= creature.get_total_hits(false, k_spell_none))
+		action = k_combat_actor_action_die;
+	else
+		action = k_combat_actor_action_flinch;
+	m_sequence_loader.add(creature.get_cache(action, direction));
 }
 
 VA(0x00568ec0, 0x11)
@@ -3356,11 +3358,16 @@ bool t_battlefield::get_attack_angle(t_screen_point point, t_attackable_object* 
 		return false;
 
 	t_abstract_combat_object const* object = target->get_const_object();
-	t_screen_point                  center = subcell_to_screen_point(object->get_footprint_center());
-	int                             y = (center.y - point.y) / 2;
-	int                             x = center.x - point.x;
-	int                             mouse_angle = 45 - int(atan2(double(y), double(x)) * 180.0 / 3.14159265358979323846);
-	int                             best = 500;
+	t_screen_point                  center;
+	int                             x;
+	int                             y;
+
+	center = subcell_to_screen_point(object->get_footprint_center());
+	y = (center.y - point.y) / 2;
+	x = center.x - point.x;
+
+	int mouse_angle = 45 - int(atan2(double(y), double(x)) * 180.0 / 3.14159265358979323846);
+	int best = 500;
 
 	for (int i = 0; i < angles.size(); i++)
 	{
@@ -3529,8 +3536,14 @@ t_wall_bonus t_battlefield::crosses_wall(t_map_point_2d const& start, t_map_poin
 	int            length;
 	int            steps;
 
-	sign.row = distance.row < 0 ? -1 : 1;
-	sign.column = distance.column < 0 ? -1 : 1;
+	if (distance.row < 0)
+		sign.row = -1;
+	else
+		sign.row = 1;
+	if (distance.column < 0)
+		sign.column = -1;
+	else
+		sign.column = 1;
 	distance.row = abs(distance.row);
 	distance.column = abs(distance.column);
 	length = distance.row;
@@ -3904,15 +3917,13 @@ void t_battlefield::add_threat(t_combat_creature* creature)
 {
 	t_threat_footprint const& footprint = creature->get_threat_footprint();
 	int                       size = footprint.get_size();
+	t_map_point_2d            position = creature->get_cell_position();
 	bool const*               cell = footprint.get();
-	t_map_point_2d            offset(0, 0);
-	t_map_point_2d            position;
+	t_map_point_2d            offset;
 	t_map_point_2d            point;
 	t_direction const*        angle = footprint.get_angles();
-	int                       border;
+	int                       border = (size - creature->get_footprint_size()) / 2;
 
-	position = creature->get_cell_position();
-	border = (size - creature->get_footprint_size()) / 2;
 	position.row -= border;
 	position.column -= border;
 	for (offset.row = 0; offset.row < size; offset.row++)
@@ -3922,8 +3933,8 @@ void t_battlefield::add_threat(t_combat_creature* creature)
 			if (!*cell++)
 				continue;
 			point = position + offset;
-			if (is_valid(point))
-				get_cell(point).add_threat(creature);
+			if (m_map.is_valid(point))
+				m_map.get(point).add_threat(creature);
 		}
 	}
 }
@@ -3950,8 +3961,8 @@ void t_battlefield::remove_threat(t_combat_creature* creature)
 			if (!*cell++)
 				continue;
 			point = position + offset;
-			if (is_valid(point))
-				get_cell(point).remove_threat(creature);
+			if (m_map.is_valid(point))
+				m_map.get(point).remove_threat(creature);
 		}
 	}
 }
@@ -4138,11 +4149,11 @@ static void reset_wands(t_combat_creature_list& creatures)
 VA(0x00572f90, 0x5d6)
 void t_battlefield::end_combat()
 {
+	t_combat_creature_list::iterator position;
 	t_combat_context*                context = m_combat_window->get_context();
 	t_creature_array*                losses = context->get_losses();
-	t_counted_ptr<t_creature_stack>  leaders[2];
 	bool                             keeps_artifacts = context->keeps_artifacts();
-	t_combat_creature_list::iterator position;
+	t_counted_ptr<t_creature_stack>  leaders[2];
 	int                              i;
 
 	leaders[0] = &m_armies[0]->get_leader();
@@ -4152,7 +4163,7 @@ void t_battlefield::end_combat()
 
 	t_artifact_list artifacts;
 
-	for (position = m_creatures.begin(); position != m_creatures.end(); ++position)
+	for (position = m_creatures.begin(); position != m_creatures.end(); position++)
 	{
 		t_combat_creature* creature = *position;
 
@@ -4161,7 +4172,7 @@ void t_battlefield::end_combat()
 		creature->record_losses(losses);
 		creature->update_original_army(m_armies);
 	}
-	for (position = m_removed_creatures.begin(); position != m_removed_creatures.end(); ++position)
+	for (position = m_removed_creatures.begin(); position != m_removed_creatures.end(); position++)
 	{
 		t_combat_creature* creature = *position;
 
@@ -4353,7 +4364,7 @@ void t_battlefield::choose_berserk_ranged_action()
 
 		int distance = m_acting_creature->get_edge_distance(*target);
 
-		if (targets.size() > 0)
+		if (!targets.empty())
 		{
 			if (best_distance < distance)
 				continue;
@@ -4881,13 +4892,13 @@ void t_battlefield::initialize_morale()
 VA(0x00576390, 0x11e)
 void t_battlefield::update_morale()
 {
-	t_combat_creature_list::iterator position;
+	t_combat_creature_list::iterator position = m_creatures.begin();
 	t_combat_creature_list::iterator stop = m_creatures.end();
 	int                              hits[2] = { 0, 0 };
 	int                              losses[2];
 	int                              i;
 
-	for (position = m_creatures.begin(); position != stop; ++position)
+	for (; position != stop; position++)
 		hits[(*position)->belongs_to_defender()] += (*position)->get_total_hits(false, k_spell_none);
 	for (i = 0; i < 2; i++)
 	{
@@ -4907,7 +4918,7 @@ void t_battlefield::update_morale()
 		m_morale_changes[i] = change;
 		if (difference == 0)
 			continue;
-		for (position = m_creatures.begin(); position != stop; ++position)
+		for (position = m_creatures.begin(); position != stop; position++)
 		{
 			if ((*position)->belongs_to_defender() == (i == 1))
 				(*position)->change_morale(difference);

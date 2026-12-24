@@ -1,7 +1,7 @@
 // A cell of the adventure map.
 //
-// Evidence: the debug map has the names of the classes and their constructors; the bool is only
-// known from the constructors, and its meaning is open.
+// Evidence: the debug map has the names of the classes and their constructors. The name of the bool is ours: with it a cell
+// counts as free if it has a bridge, and without it if nothing blocks the ground.
 #ifndef ADV_MAP_POINT_H
 #define ADV_MAP_POINT_H
 
@@ -32,13 +32,18 @@ struct t_level_map_point_2d : public t_map_point_2d
 	int level;
 };
 
+inline bool operator==(t_level_map_point_2d const& left, t_level_map_point_2d const& right)
+{
+	return (t_map_point_2d const&)left == right && left.level == right.level;
+}
+
 struct t_adv_map_point : public t_level_map_point_2d
 {
 	t_adv_map_point()
 	{
 	}
-	t_adv_map_point(t_level_map_point_2d const& point, bool new_unknown_c)
-		: t_level_map_point_2d(point), unknown_c(new_unknown_c)
+	t_adv_map_point(t_level_map_point_2d const& point, bool new_on_bridge)
+		: t_level_map_point_2d(point), on_bridge(new_on_bridge)
 	{
 	}
 
@@ -48,8 +53,18 @@ struct t_adv_map_point : public t_level_map_point_2d
 		return *this;
 	}
 
-	bool unknown_c;
+	bool on_bridge;
 };
+
+inline bool operator==(t_adv_map_point const& left, t_adv_map_point const& right)
+{
+	return left.row == right.row && left.column == right.column && left.level == right.level && left.on_bridge == right.on_bridge;
+}
+
+inline bool operator!=(t_adv_map_point const& left, t_adv_map_point const& right)
+{
+	return !(left == right);
+}
 
 inline t_adv_map_point operator-(t_adv_map_point const& left, t_level_map_point_2d const& right)
 {

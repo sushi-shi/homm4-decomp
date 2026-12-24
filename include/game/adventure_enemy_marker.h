@@ -1,14 +1,13 @@
 // Marks the cells of the adventure map that the enemies of an army guard.
 //
-// Evidence: the constructors, clear() and get_sector() fix the members; the debug map has the names of the functions. The
-// meaning of most members of t_adventure_path_data is open, because nothing matched so far uses them.
+// Evidence: the constructors, clear() and get_sector() fix the members; the debug map has the names of the functions.
 #ifndef ADVENTURE_ENEMY_MARKER_H
 #define ADVENTURE_ENEMY_MARKER_H
 
-#include <string.h>
 #include <vector>
 
 #include "adv_map_point.h"
+#include "adventure_path.h"
 #include "counted_object.h"
 #include "counted_ptr.h"
 
@@ -17,21 +16,6 @@ class t_adventure_map;
 class t_creature_array;
 
 enum t_path_search_type;
-
-struct t_adventure_path_data
-{
-	t_adventure_path_data()
-	{
-		memset(this, 0, sizeof(*this));
-	}
-
-	unsigned             unknown_0 : 8;
-	unsigned             enemy_near : 1; // an army that comes here can be attacked
-	unsigned             unknown_9 : 23;
-	char                 m_unknown_4[0x14];
-	t_level_map_point_2d m_unknown_18;
-	char                 m_unknown_24[0x18];
-};
 
 // 16 rows and 16 columns of the map.
 class t_adv_path_sector : public t_counted_object

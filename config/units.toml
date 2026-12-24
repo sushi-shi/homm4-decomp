@@ -1128,3 +1128,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "owned_scriptable_adv_object"
 source = "src/game/owned_scriptable_adv_object.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "army"
+source = "src/game/army.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

@@ -30,14 +30,14 @@ int const k_version = 3;
 
 VA(0x0063f3c0, 0x1bd)
 t_creature_array::t_creature_array()
-	: m_importance(k_ai_importance_normal), m_patrol_type(k_patrol_0), m_patrol_radius(-1)
+	: m_importance(k_ai_importance_normal), m_patrol_type(k_patrol_none), m_patrol_radius(-1)
 {
 	for (int i = 0; i < k_size; i++)
 		m_stacks[i] = new t_creature_stack;
 	m_initial_location.row = -1;
 	m_initial_location.column = -1;
 	m_initial_location.level = -1;
-	m_initial_location.unknown_c = false;
+	m_initial_location.on_bridge = false;
 	m_formation = k_formation_0;
 	m_ai_data_cache = new t_ai_army_data_cache;
 }
@@ -558,7 +558,7 @@ bool t_creature_array::write(std::streambuf& stream) const
 	put<long>(stream, m_initial_location.row);
 	put<long>(stream, m_initial_location.column);
 	put<char>(stream, m_initial_location.level);
-	put<char>(stream, m_initial_location.unknown_c);
+	put<char>(stream, m_initial_location.on_bridge);
 	put<char>(stream, m_patrol_type);
 	put<char>(stream, m_patrol_radius);
 	put<char>(stream, m_formation);
@@ -601,7 +601,7 @@ bool t_creature_array::read_version(std::streambuf& stream, int version)
 		m_initial_location.row = get<int>(stream);
 		m_initial_location.column = get<int>(stream);
 		m_initial_location.level = get<char>(stream);
-		m_initial_location.unknown_c = get<char>(stream) != 0;
+		m_initial_location.on_bridge = get<char>(stream) != 0;
 		m_patrol_type = t_patrol_type(get<unsigned char>(stream));
 		m_patrol_radius = get<char>(stream);
 	}
@@ -610,7 +610,7 @@ bool t_creature_array::read_version(std::streambuf& stream, int version)
 		m_initial_location.row = -1;
 		m_initial_location.column = -1;
 		m_initial_location.level = -1;
-		m_initial_location.unknown_c = false;
+		m_initial_location.on_bridge = false;
 	}
 	if (version < 2)
 		m_formation = k_formation_0;

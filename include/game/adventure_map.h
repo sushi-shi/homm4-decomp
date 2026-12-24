@@ -9,9 +9,12 @@
 #include <vector>
 
 #include "abstract_adventure_map.h"
+#include "adventure_tile.h"
 #include "counted_object.h"
 #include "counted_ptr.h"
 #include "difficulty.h"
+#include "isometric_map.h"
+#include "path_search_type.h"
 #include "player.h"
 #include "shroud_transition_map.h"
 #include "uncopyable.h"
@@ -19,8 +22,11 @@
 class t_adventure_ai;
 class t_adventure_frame;
 class t_adventure_map_window;
+class t_adventure_object;
+class t_army;
 class t_hero;
 class t_owned_adv_object;
+class t_respawn_point;
 class t_town;
 
 class t_adventure_map : public t_abstract_adventure_map, public t_counted_object, private t_uncopyable
@@ -44,6 +50,9 @@ public:
 	{
 		return *m_players[m_local_player];
 	}
+	void            add(t_army* army);
+	void            add_respawn_point(t_respawn_point const& point);
+	void            cache_adventure_object_state(t_adventure_object* object);
 	int             get_or_add_player_number(t_player_color color);
 	int             get_player_number(t_player_color color) const; // less than 0 if nobody plays the color
 	bool            get_boolean_script_variable(std::string const& name, bool& value) const;
@@ -59,6 +68,9 @@ public:
 	void            remove_by_deletion_marker(std::string const& name); // removes the objects with this marker
 	void            set_boolean_script_variable(std::string const& name, bool value);
 	bool            record_set_owner_event(t_owned_adv_object* object, int player_number);
+	bool            record_update_event(t_adventure_object* object, bool unknown);
+	bool            record_teleport_event(t_adventure_object* object, t_adv_map_point from, t_level_map_point_2d to);
+	void            remove(t_army* army);
 	void            set_loss_condition_string(t_player_color color, std::string const& text)
 	{
 		m_loss_condition_strings[color] = text;
@@ -73,6 +85,38 @@ public:
 		m_victory_condition_strings[color] = text;
 	}
 
+	t_adventure_object& get_adv_object(int number)
+	{
+		return *m_objects[number].object;
+	}
+	t_adventure_tile& get_adv_tile(t_level_map_point_2d const& point)
+	{
+		return m_tiles.get(point);
+	}
+	t_adventure_tile const& get_adv_tile(t_level_map_point_2d const& point) const
+	{
+		return m_tiles.get(point);
+	}
+	bool is_open(t_adv_map_point const& point, t_creature_array const& army) const // to the army
+	{
+		t_adventure_tile const& tile = get_adv_tile(point);
+
+		return !tile.blocks_army(army, *this, point.on_bridge, k_path_search_5);
+	}
+	bool is_ocean(t_level_map_point_2d const& point) const
+	{
+		t_adventure_tile const& tile = get_adv_tile(point);
+
+		return !tile.is_land();
+	}
+	int get_local_player_number() const
+	{
+		return m_local_player;
+	}
+	bool guards_can_move() const
+	{
+		return m_guards_can_move;
+	}
 	t_player* get_player(t_player_color color) const
 	{
 		int number = get_player_number(color);
@@ -96,12 +140,28 @@ public:
 	}
 
 private:
+	struct t_object_node
+	{
+		t_object_node();
+		~t_object_node();
+
+		t_counted_ptr<t_adventure_object> object;
+		int                               m_unknown_4;
+		int                               m_unknown_8;
+	};
+
 	char                                  m_unknown_10[0xdc];
 	int                                   m_day;
-	char                                  m_unknown_f0[0x188];
+	char                                  m_unknown_f0[0x180];
+	bool                                  m_guards_can_move;
+	char                                  m_unknown_271[7];
 	int                                   m_local_player; // the player at this computer
 	std::string                           m_loss_condition_strings[k_player_color_count];
-	char                                  m_unknown_2dc[0x360];
+	char                                  m_unknown_2dc[0x10];
+	t_isometric_map<t_adventure_tile>     m_tiles;
+	char                                  m_unknown_318[0x2e0];
+	std::vector<t_object_node>            m_objects;
+	char                                  m_unknown_608[0x34];
 	std::vector<t_counted_ptr<t_player> > m_players;
 	t_difficulty                          m_difficulty;
 	char                                  m_unknown_650[0x364];

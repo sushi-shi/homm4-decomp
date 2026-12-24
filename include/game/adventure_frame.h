@@ -5,6 +5,7 @@
 #ifndef ADVENTURE_FRAME_H
 #define ADVENTURE_FRAME_H
 
+#include "counted_ptr.h"
 #include "idle_processor.h"
 #include "window.h"
 
@@ -21,10 +22,17 @@ class t_adventure_frame : public t_window, public t_idle_processor
 {
 public:
 	void                    game_over(t_game_over_result result, int team, bool unknown);
+	void                    destroy_army(t_counted_ptr<t_army> army);
 	void                    evaluate_victory_condition();
 	t_adventure_map*        get_map() const;
 	t_adventure_map_window* get_map_window() const;
+	t_army*                 get_selected_army() const;
+	void                    refresh_path();
+	void                    reset_pathfinder();
+	void                    select_army(t_army* army);
 	void                    update();
+	void                    update_armies();
+	void                    update_army();
 	bool                    update_army(t_army* army);
 	void                    update_materials();
 };

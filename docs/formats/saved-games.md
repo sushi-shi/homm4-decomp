@@ -123,3 +123,54 @@ names.
 | with owner filter | bits | the colors that it happens for, bit 6 for nobody |
 | with owner filter | `bool` | happens for human players |
 | with owner filter | `bool` | happens for computer players |
+
+## Army on the adventure map
+
+`write_object` 0x005232E0, `read` 0x00523640. The version, now 9, stands in front of the object with the map's data. The
+first eight rows are the part of everything that moves: `t_actor::write_object` 0x0041B310, `t_actor::read` 0x0041B490.
+
+| Type | Meaning |
+|---|---|
+| `uint8` | 1: the object moves; the map reads this byte |
+| `uint32` | time when the action began; in version 0 another 4 bytes stand before it |
+| `int32` | milliseconds from one frame to the next |
+| `uint16` | number of frames |
+| `uint16` | frame |
+| 2 × `int32` | place of the picture beside its cell, x and y; in version 0 twice |
+| `int32` | direction |
+| `int32` | action |
+| `int8` | number of the owner, -1 for nobody |
+| `int8` | from 2: alignment of the ship, -1 on land |
+| creature array | before 5 its version 0 without the version, before 9 its version 1 without the version |
+| 3 × `int32`, 4 bytes | from 3: where the army goes, row, column and level, and whether over a bridge; row -1 for nowhere. Before 3 without the last part |
+| `uint16` | from 4: version of the scripts |
+| 3 × event | from 4: built-in events; the second is defeat, the third victory |
+| `uint16`, events | from 4: timed events with owner filter |
+| `uint16`, events | from 4: triggerable events with owner filter |
+| `uint16`, events | from 4: continuous events with owner filter |
+| `int8` | from 5: alignment with which the army comes back |
+| `int32` | from 5: experience of the creatures that come back |
+| `int32` | from 5: how much that experience grows in a week |
+| `int32` | from 5: experience of the heroes that come back |
+| `int8` | from 6: direction in which the computer player lets the army wander, -1 for none |
+| `uint8` | from 8: importance for the computer player at the start |
+
+## Army in a map
+
+`t_army::read_from_map` 0x00523A30.
+
+| Type | Meaning |
+|---|---|
+| `uint16` | version, at most 9; 0 for an army without data |
+| `uint8` | from 2: color of the owner, 6 for nobody |
+| `uint8` | only 1 and 2: not 0 if only the first stack follows |
+| creature array | in the form of the map |
+| `uint8` | from 5: 0 if nothing is set for patrols: then an army without an owner goes 3 cells far and others do not patrol |
+| `int8` | from 4, unless the byte above is 0: way of patrol, less 1 |
+| `int8` | from 4, unless the byte above is 0: how far; less than 0 for no patrol |
+| events | from 6: 3 built-in, then lists of timed, triggerable and continuous events |
+| `int8` | from 7: alignment of the ship, -1 on land |
+| `uint8` | from 8: importance for the computer player |
+| `bool` | from 9: the army gets start creatures of its town |
+
+If the way of patrol is "within a radius", the game always sets the radius to 3.

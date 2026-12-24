@@ -22,7 +22,7 @@ class t_abstract_adv_object_visitor;
 class t_adventure_path_finder;
 struct t_adventure_path_point;
 class t_adventure_map_window;
-class t_bitmap_cursor;
+struct t_bitmap_cursor;
 class t_footprint;
 class t_mouse_event;
 class t_progress_handler;
@@ -94,7 +94,17 @@ class t_adventure_object : virtual public t_abstract_adv_object, virtual public 
 public:
 	virtual ~t_adventure_object();
 
+	virtual std::auto_ptr<t_abstract_adv_object> clone() const;
+	virtual t_adventure_ai const*      get_ai() const;
+	virtual t_adventure_frame*         get_adventure_frame() const;
+	virtual t_adventure_object*        get_adventure_object();
+	virtual t_adventure_map*           get_map() const;
 	virtual std::string                get_name() const = 0;
+	virtual t_adv_map_point            get_position() const
+	{
+		return m_position;
+	}
+	virtual bool                       uses_bridge_heights() const;
 	virtual std::string                get_balloon_help() const;
 	virtual void                   activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
 	                                                t_adventure_frame* frame);
@@ -136,6 +146,7 @@ public:
 	virtual void                   set_event_recordable(bool recordable);
 	virtual bool                   trigger_event(t_army& army);
 	virtual void                   update_state();
+	virtual bool                   write_object(std::streambuf& stream) const = 0;
 
 	// A number that the map gives each of its objects, in the order in which they come to it.
 	unsigned int get_global_id() const
@@ -154,6 +165,7 @@ public:
 	{
 		return m_map_id >= 0;
 	}
+	void move(t_adv_map_point const& point);
 	// The object is drawn anew when as many moves have ended as were begun.
 	void on_move_begin();
 	void on_move_end();

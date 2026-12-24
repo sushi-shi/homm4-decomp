@@ -23,6 +23,10 @@ public:
 	{
 	}
 
+	float get_bounty() const
+	{
+		return m_bounty;
+	}
 	void start_turn()
 	{
 		m_unknown_e = false;

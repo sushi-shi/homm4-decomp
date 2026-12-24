@@ -28,7 +28,8 @@ enum t_formation_type
 // What an army of the computer player does while it waits. A number from 0.
 enum t_patrol_type
 {
-	k_patrol_0
+	k_patrol_none,
+	k_patrol_radius // stays near the place where it was put
 };
 
 class t_creature_array : virtual public t_adv_object_map_info, private t_uncopyable
@@ -53,7 +54,7 @@ public:
 	virtual int                                 get_magic_dampener_bonus() const;
 	virtual int                                 get_movement(bool at_sea) const;
 	virtual int                                 get_max_movement(bool at_sea) const;
-	virtual bool                                unknown_2c() const;
+	virtual bool                                select_on_map();
 	virtual void                                set_in_combat(bool in_combat);
 
 	virtual t_creature_array* get_creature_array();
@@ -191,14 +192,17 @@ protected:
 	int           get_move_bonus(bool at_sea) const;
 	float         get_move_multiplier(bool at_sea) const;
 
-private:
 	t_counted_ptr<t_ai_army_data_cache> m_ai_data_cache;
+
+private:
 	t_ai_importance                     m_importance;
 	t_counted_ptr<t_creature_stack>     m_stacks[k_size]; // an empty place holds an empty stack
 	t_formation_type                    m_formation;
-	t_adv_map_point                     m_initial_location;
-	t_patrol_type                       m_patrol_type;
-	signed char                         m_patrol_radius; // -1 without a limit
+
+protected:
+	t_adv_map_point m_initial_location;
+	t_patrol_type   m_patrol_type;
+	signed char     m_patrol_radius; // -1 without a limit
 };
 
 // Would the creatures of the two fit into one army?

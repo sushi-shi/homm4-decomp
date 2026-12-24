@@ -4,6 +4,7 @@
 # unit: the unit of a static, or `-` for a name that every unit may use.
 rva	kind	unit	name
 0x24d0	function	-	?id@?$ctype@G@std@@$E
+0x005350	function	-	?is_land@t_abstract_adventure_tile@@QBE_NXZ
 0x31b40	function	-	?_Xran@?$bitset@$0PI@@std@@ABEXXZ
 0x33c80	function	-	?drop_graveyard_artifacts@t_adv_artifact_pile@@SAXAAVt_creature_array@@PAVt_player@@@Z
 0x0b6aa0	function	-	?update_materials@t_adventure_frame@@QAEXXZ
@@ -11,9 +12,13 @@ rva	kind	unit	name
 0xc7290	function	-	?test@?$bitset@$05@std@@QBE_NI@Z
 0x0c8d20	function	-	??C?$t_counted_ptr@Vt_network_manager@@@@QBEPAVt_network_manager@@XZ
 0x0e2590	function	-	?record_replay_shroud@t_adventure_map@@QAE_NAAVt_memory_buffer@@0@Z
+0x0e3fd0	function	-	?record_update_event@t_adventure_map@@QAE_NPAVt_adventure_object@@_N@Z
 0x0e4b70	function	-	?update_event_buffer@t_adventure_map@@QAEXXZ
 0x0e4cb0	function	-	?get_event_tick@t_adventure_map@@QBEIXZ
 0x0e9ee0	function	-	?_Xran@?$bitset@$0EK@@std@@ABEXXZ
+0x127af0	function	army	?can_be_hidden@t_army@@$4PPPPPPPM@A@BE_NXZ
+0x127ca0	function	army	?get_army@t_army@@$4PPPPPPPM@A@AEPAV1@XZ
+0x127cb0	function	army	?get_army@t_army@@$4PPPPPPPM@A@BEPBV1@XZ
 0x14dbc0	function	-	?create@?$t_effect@Vt_cast_once_in_combat_base@t_artifact_prop@@$0DK@@t_artifact_prop@@SAPAVt_artifact_effect@@XZ
 0x14dbf0	function	-	?clone@?$t_effect@Vt_cast_once_in_combat_base@t_artifact_prop@@$0DK@@t_artifact_prop@@UBEPAVt_artifact_effect@@XZ
 0x14dc40	function	-	?get_effect@?$t_effect@Vt_cast_once_in_combat_base@t_artifact_prop@@$0DK@@t_artifact_prop@@UBE?AW4t_artifact_effect_type@@XZ
@@ -198,6 +203,9 @@ rva	kind	unit	name
 0x5709d8	data	-	?k_subtype_count_array@?1??get_terrain_subtype_count@@YAHW4t_terrain_type@@@Z@4QBHB
 0x570e6c	data	-	__real@4@00000000000000000000
 0x57a7a0	data	-	?k_ai_value_of_experience@@3MB
+0x57ac7c	data	-	??_8t_army@@7B@
+0x57ac84	data	-	??_8t_army@@7Bt_adventure_object@@@
+0x57ac90	data	-	??_8t_army@@7Bt_abstract_adv_actor@@@
 0x57bc34	data	-	??_7?$t_effect@Vt_cast_once_in_combat_base@t_artifact_prop@@$0DK@@t_artifact_prop@@6B@
 0x57bc54	data	-	??_7?$t_effect@Vt_combined_effect@t_artifact_prop@@$0DL@@t_artifact_prop@@6B@
 0x57d640	data	-	?prefix@?$t_resource_traits@Vt_bitmap_group_24@@@@2QBDB
@@ -288,6 +296,8 @@ rva	kind	unit	name
 0x6993ac	data	-	?_Nil@?$_Tree@W4t_spell@@U?$pair@$$CBW4t_spell@@W4t_ai_importance@@@std@@U_Kfn@?$map@W4t_spell@@W4t_ai_importance@@U?$less@W4t_spell@@@std@@V?$allocator@W4t_ai_importance@@@4@@3@U?$less@W4t_spell@@@3@V?$allocator@W4t_ai_importance@@@3@@std@@1PAU_Node@12@A
 0x699b30	data	-	?_Nilrefs@?$_Tree@W4t_spell@@W41@U_Kfn@?$set@W4t_spell@@U?$less@W4t_spell@@@std@@V?$allocator@W4t_spell@@@3@@std@@U?$less@W4t_spell@@@4@V?$allocator@W4t_spell@@@4@@std@@1IA
 0x699b34	data	-	?_Nil@?$_Tree@W4t_spell@@W41@U_Kfn@?$set@W4t_spell@@U?$less@W4t_spell@@@std@@V?$allocator@W4t_spell@@@3@@std@@U?$less@W4t_spell@@@4@V?$allocator@W4t_spell@@@4@@std@@1PAU_Node@12@A
+0x699b74	data	army	_s_initializer
+0x699b78	data	army	_k_tile_size
 0x6a67a4	data	clip_list	_?$S14@?1??get_global_free_rect_list@@YA?AV?$t_counted_ptr@Vt_rect_list_cache@@@@XZ@4EA
 0x6a6a20	data	combat_actor_model_definition	_k_unknown_battlefield_size_4
 0x6a6a28	data	combat_actor_model_definition	_k_unknown_battlefield_size_3

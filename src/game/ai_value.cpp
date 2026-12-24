@@ -1867,7 +1867,7 @@ float ai_give_artifact_to_army(t_creature_array& army, t_artifact const& artifac
 	{
 		count++;
 
-		t_artifact current = artifacts.back();
+		t_artifact current(artifacts.back());
 
 		artifacts.pop_back();
 

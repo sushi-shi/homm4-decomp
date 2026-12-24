@@ -175,12 +175,15 @@ t_compound_object_model::t_compound_object_model(t_combat_object_model_24 const&
 			copy_bitmaps(frames, segment_frames, origin, lines);
 			if (segment_frames.get_rect().width() == 0)
 				continue;
+			else
+			{
+				t_object_segment* segment
+				    = new t_object_segment(model, segment_size, point << 4, model, segment_frames);
 
-			t_object_segment* segment = new t_object_segment(model, segment_size, point << 4, model, segment_frames);
-
-			top_point.y += point.height * scale;
-			segment->set_offset(-top_point);
-			m_segments.push_back(segment);
+				top_point.y += point.height * scale;
+				segment->set_offset(-top_point);
+				m_segments.push_back(segment);
+			}
 		}
 	}
 }

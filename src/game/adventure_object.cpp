@@ -242,7 +242,7 @@ void t_adventure_object::move(t_adv_map_point const& point)
 		t_vector_set<t_visibility_point> changes;
 
 		m_map->remove_visibility(team, old_position, size, get_scouting_range(), changes);
-		if (old_position.level != m_position.level && !changes.empty())
+		if (m_position.level != old_position.level && !changes.empty())
 		{
 			m_map->on_visibility_changed(team, old_position.level, changes);
 			changes.clear();
@@ -488,16 +488,16 @@ t_adventure_map* t_adventure_object::get_map() const
 VA(0x004fa720, 0x18)
 void t_adventure_object::float_object()
 {
-	if (m_is_floating)
+	if (is_floating())
 		return;
 	m_is_floating = true;
-	m_map->on_floating_object(m_map_id);
+	m_map->on_floating_object(get_map_id());
 }
 
 VA(0x004fa740, 0x18)
 void t_adventure_object::sink_object()
 {
-	if (!m_is_floating)
+	if (!is_floating())
 		return;
 	m_is_floating = false;
 	m_map->on_object_placed(m_map_id);

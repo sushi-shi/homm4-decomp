@@ -135,7 +135,7 @@ void t_recruit_dialog::add_cost_icons(std::string const& name, t_window_list& ic
                                       std::vector<t_text_window*>& texts, std::string const& keyword)
 {
 	t_material_array const& cost = m_traits->cost;
-	int                     count = cost.get_count();
+	int                     count = cost.get_count(); // Dead in retail (never read)
 	t_cached_ptr<t_font>    font = get_font(16);
 	t_screen_rect           material_rect = m_material_icons->get_rect();
 	t_help_block const&     help = get_help_block("creature_purchase");
@@ -166,9 +166,9 @@ void t_recruit_dialog::add_cost_icons(std::string const& name, t_window_list& ic
 		if (cost[i] == 0 && i != 0)
 			continue;
 		layer = m_material_icons->find(g_material_keywords[i]);
-
 		point.x = (icon_rects[place].width() - layer->get_width()) / 2 + icon_rects[place].left;
 		point.y = (icon_rects[place].height() - layer->get_height()) / 2 + icon_rects[place].top;
+
 		t_bitmap_layer_window* window = new t_bitmap_layer_window(layer, point, this, true);
 
 		set_help(window, help, keyword);
@@ -179,8 +179,8 @@ void t_recruit_dialog::add_cost_icons(std::string const& name, t_window_list& ic
 		window->set_right_click_text(text);
 		icons.push_back(window);
 
-		t_text_window* text_window =
-			new t_text_window(font, text_rects[place], this, "", t_pixel_24(0, 0, 0), false, false);
+		t_text_window* text_window
+			= new t_text_window(font, text_rects[place], this, "", t_pixel_24(0, 0, 0), false, false);
 
 		text_window->set_justification(k_justify_center);
 		text_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
@@ -352,7 +352,7 @@ void t_recruit_dialog::initialize(t_creature_type type, int available, t_materia
 	move(rect, true);
 	set_drop_shadow(true);
 
-	std::string text;
+	std::string text; // Dead in retail (never used)
 
 	layer = m_bitmaps->find("title");
 	rect = layer->get_rect();

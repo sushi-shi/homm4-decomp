@@ -374,7 +374,12 @@ void t_area_spell::launch(t_missile_type type, t_counted_ptr<t_combat_creature> 
 	end <<= 4;
 	end += k_half_battlefield_cell;
 	end.height = m_battlefield.compute_terrain_height(end);
-	handler = add_3rd_argument(bound_handler(*this, &t_area_spell::impact), t_impact_data(power, mirrored));
+
+	t_impact_data data;
+
+	data.power = power;
+	data.mirrored = mirrored;
+	handler = add_3rd_argument(bound_handler(*this, &t_area_spell::impact), data);
 	m_battlefield.launch_missile(type, *caster, start, end, handler, message);
 }
 
@@ -868,7 +873,11 @@ double t_cloud_of_confusion::get_cancel_weight(t_combat_creature const& target) 
 VA(0x00719b20, 0x9f)
 void t_cloud_of_confusion::cast(t_counted_ptr<t_combat_creature> caster, t_map_point_2d position, int power, bool mirrored)
 {
-	impact(caster, get_cell_center(position), t_impact_data(power, mirrored));
+	t_impact_data data;
+
+	data.power = power;
+	data.mirrored = mirrored;
+	impact(caster, get_cell_center(position), data);
 }
 
 t_combat_actor_model_cache_set s_cloud_cache("spells.cloud of confusion");

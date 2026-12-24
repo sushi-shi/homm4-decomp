@@ -110,7 +110,11 @@ def leaves_code(cursor, inside: tuple = ()) -> bool:
     called = cursor.referenced if cursor.kind == K.CALL_EXPR else None
     if cursor.kind == K.CALL_EXPR and called is None and inside:                # what it calls depends on a template
         return True
-    if called is not None and called.kind != K.CONSTRUCTOR:
+    if called is not None and called.kind == K.CONSTRUCTOR:             # one the compiler made stands where its class does
+        written = called.location != called.semantic_parent.location
+        if written and called.get_definition() is None and called.semantic_parent.semantic_parent.spelling != "std":
+            return True
+    elif called is not None:
         body = (called.specialized_template or called).get_definition()
         if called.is_virtual_method() or body is None or body.hash not in inside and leaves_code(body, (*inside, body.hash)):
             return True
@@ -315,6 +319,8 @@ class Scan:
         inner, text = strip(cursor), self.text(cursor)
         if not cursor.kind.is_expression() or not text or re.match(r"assert\b", text):
             return
+        if inner.kind in (K.DECL_REF_EXPR, K.MEMBER_REF_EXPR) and "(" in text:       # a call that clang could not resolve
+            return
         idle = inner.kind in NO_EFFECT or (inner.kind == K.UNARY_OPERATOR and "++" not in text and "--" not in text)
         if idle or (inner.kind == K.BINARY_OPERATOR and inner.binary_operator.name not in ("Assign", "Comma")):
             self.site(DEVICE, "no effect", cursor)
@@ -350,14 +356,18 @@ class Scan:
     def only_set(self, variable, function, values: list) -> None:
         """A local that nothing reads and that leaves nothing in the code. A `new` and the call of a function whose body is out of
         sight stay there and prove the statement; an object with a value and a destructor can be there for what that does at the end."""
-        line = self.lines[variable.location.file.name][variable.location.line - 1]
+        lines, at = self.lines[variable.location.file.name], variable.location.line - 1
+        said = lines[at]
+        while at and lines[at - 1].strip().startswith("//"):
+            at -= 1
+            said += lines[at]
         code = re.sub(r'"(\\.|[^"\\\n])*"|//[^\n]*', "", self.text(function))
         # An assert is empty here, and clang drops what it cannot resolve: the name in the text without a place in the tree.
         seen = sum(1 + len(reads) + len(sets) for other, body, reads, sets in self.locals.values()
                    if other.spelling == variable.spelling and body == function)
         guard = (variable.type.get_canonical().kind == T.RECORD and not bare(variable.type).startswith("std::")
                  and re.search(r"[(=]", self.text(variable)) is not None and destroys(variable.type))
-        if guard or any(map(leaves_code, [variable, *values])) or "Dead in retail" in line:
+        if guard or any(map(leaves_code, [variable, *values])) or "Dead in retail" in said:
             return
         if len(re.findall(rf"(?<![.\w])(?<!->){variable.spelling}\b", code)) > seen:
             return

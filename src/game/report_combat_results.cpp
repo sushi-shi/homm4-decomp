@@ -471,9 +471,9 @@ void post_process_combat_results(t_creature_array** armies, t_player** players, 
 }
 
 // Gives the artifacts to the winner, or leaves them on the map when nobody is there to take them.
-static void distribute_booty(t_window* window, t_creature_array* winner, t_player* winner_player, t_player* loser_player,
-                             bool is_real_army, t_adv_map_point location, t_adv_map_point army_location,
-                             t_artifact_list& artifacts, t_adventure_map* map)
+static void distribute_booty(t_window* window, t_creature_array* winner, t_player* winner_player, t_creature_array* loser,
+                             t_player* loser_player, bool is_real_army, t_adv_map_point location,
+                             t_adv_map_point army_location, t_artifact_list& artifacts, t_adventure_map* map)
 {
 	if (artifacts.empty())
 		return;
@@ -511,8 +511,9 @@ static void distribute_booty(t_window* window, t_creature_array* winner, t_playe
 			point = location;
 			t_adv_artifact_pile::is_good_creation_point(point, pile, map);
 		}
-		else if (!t_adv_artifact_pile::is_good_creation_point(location, pile, map)
-		         && t_adv_artifact_pile::is_good_creation_point(army_location, pile, map))
+		else if (t_adv_artifact_pile::is_good_creation_point(location, pile, map))
+			point = location;
+		else if (t_adv_artifact_pile::is_good_creation_point(army_location, pile, map))
 			point = army_location;
 		else
 			point = location;
@@ -532,22 +533,14 @@ static void grab_artifacts(t_creature_array** armies, t_artifact_list& artifacts
 static void retreat_army(t_adventure_map* map, t_creature_array& army, t_player* player, t_adv_map_point const& point,
                          unsigned int const& town_id, t_counted_ptr<t_army>& new_army);
 static void surrender_army(t_adventure_map* map, t_creature_array& army, t_player* player, t_adv_map_point const& point,
-                           unsigned int const& town_id, bool is_real_army, t_counted_ptr<t_army>& new_army);
+                           unsigned int const& town_id, t_counted_ptr<t_army>& new_army);
 static void transfer_army_to_nearest_town(t_adventure_map* map, t_creature_array* army, t_player* player,
                                           t_adv_map_point const& point, unsigned int const& town_id,
                                           t_counted_ptr<t_army>& new_army);
 
 // Brings the army that got away to its town, takes the prisoners, and shares out the artifacts.
 //
-// Not exact: the ends of the cases are joined in another way.
-// Evidence: retail has no such function. The four calls of transfer_army_to_nearest_town here take their arguments as those of an
-// inline function are taken, other than the two calls of retreat_army.
-static void surrender_army(t_adventure_map* map, t_creature_array& army, t_player* player, t_adv_map_point const& point,
-                           unsigned int const& town_id, t_counted_ptr<t_army>& new_army)
-{
-	transfer_army_to_nearest_town(map, &army, player, point, town_id, new_army);
-}
-
+// Not exact: only the order in which the winner's data is loaded, and one push before the pile is made.
 VA(0x007fd530, 0x918)
 void post_process_apply_combat_surrender(t_creature_array** armies, t_player** players, t_creature_array* losses,
                                          t_combat_result result, t_adv_map_point const& location, t_window* window, t_town* town,
@@ -592,12 +585,12 @@ void post_process_apply_combat_surrender(t_creature_array** armies, t_player** p
 	case k_combat_result_2:
 		point = escape_data.get_position(2);
 		town_id = escape_data.town_ids[2];
-		surrender_army(map, *armies[0], players[0], point, town_id, are_real_armies[0], new_army);
+		surrender_army(map, *armies[0], players[0], point, town_id, new_army);
 		break;
 	case k_combat_result_6:
 		point = escape_data.get_position(3);
 		town_id = escape_data.town_ids[3];
-		surrender_army(map, *armies[1], players[1], point, town_id, are_real_armies[1], new_army);
+		surrender_army(map, *armies[1], players[1], point, town_id, new_army);
 		break;
 	case k_combat_result_3:
 		point = escape_data.get_position(4);
@@ -620,11 +613,13 @@ void post_process_apply_combat_surrender(t_creature_array** armies, t_player** p
 			grab_artifacts(armies, artifacts);
 		break;
 	default:
+		assert(false);
 		return;
 	}
 
 	t_creature_array* winner_army;
 	t_player*         winner_player;
+	t_creature_array* loser_army; // not used
 	t_player*         loser_player;
 	bool              is_real_army;
 
@@ -632,6 +627,7 @@ void post_process_apply_combat_surrender(t_creature_array** armies, t_player** p
 	{
 		winner_army = 0;
 		winner_player = players[0];
+		loser_army = 0;
 		loser_player = players[1];
 		is_real_army = false;
 	}
@@ -639,11 +635,13 @@ void post_process_apply_combat_surrender(t_creature_array** armies, t_player** p
 	{
 		winner_army = armies[winner];
 		winner_player = players[winner];
+		loser_army = armies[other_side(winner)];
 		loser_player = players[other_side(winner)];
 		is_real_army = are_real_armies[winner];
 	}
 	if (!keeps_artifacts)
-		distribute_booty(window, winner_army, winner_player, loser_player, is_real_army, location, army_location, artifacts, map);
+		distribute_booty(window, winner_army, winner_player, loser_army, loser_player, is_real_army, location, army_location,
+		                 artifacts, map);
 }
 
 static void send_prisoner_message(t_player* player, std::string const& heroes, std::string const& town);
@@ -814,8 +812,12 @@ static void retreat_army(t_adventure_map* map, t_creature_array& army, t_player*
 }
 
 // An army that has paid keeps all that it has.
+//
+// Evidence: the executable has no such function. The 2002 build has it, with a bool that nothing in it reads; with that bool the
+// destructors after the call are no longer expanded as in the game. The four calls above take their arguments as those of an inline
+// function are taken, other than the two calls of retreat_army.
 static void surrender_army(t_adventure_map* map, t_creature_array& army, t_player* player, t_adv_map_point const& point,
-                           unsigned int const& town_id, bool is_real_army, t_counted_ptr<t_army>& new_army)
+                           unsigned int const& town_id, t_counted_ptr<t_army>& new_army)
 {
 	transfer_army_to_nearest_town(map, &army, player, point, town_id, new_army);
 }

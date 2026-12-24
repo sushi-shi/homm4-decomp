@@ -13,6 +13,7 @@
 #include "combat_creature_list.h"
 #include "combat_spell_registration.h"
 #include "combat_spell_single_target.h"
+#include "enum_operators.h"
 #include "external_string.h"
 #include "format_string.h"
 #include "handler.h"
@@ -325,15 +326,12 @@ double t_divine_intervention::ai_weight(t_combat_creature const& target) const
 	double       value = target.get_ai_value_per_hit() * power;
 	t_spell_list spells;
 
-	for (int i = 0; i < k_spell_count; i++)
+	for (t_spell spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 	{
-		t_spell spell = static_cast<t_spell>(i);
-
 		if (target.is_active(spell) && is_curse(spell))
 			spells.push_back(spell);
 	}
-	value += get_cancel_value(m_battlefield, target, spells);
-	return value;
+	return value + get_cancel_value(m_battlefield, target, spells);
 }
 
 double t_divine_intervention::get_cancel_weight(t_combat_creature const&) const

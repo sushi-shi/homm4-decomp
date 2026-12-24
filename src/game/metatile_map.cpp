@@ -39,7 +39,7 @@ public:
 
 	struct t_metatile_data
 	{
-		t_metatile_info                                                           metatile_info;
+		t_metatile_info                                                                           metatile_info;
 		t_static_vector<t_static_vector<t_tile_info, k_tiles_per_metatile>, k_tiles_per_metatile> tile_infos;
 	};
 
@@ -178,7 +178,6 @@ void t_metatile_map::t_impl::randomize_metatile_data(long seed)
 				int              index = compute_metatile_index(metatile_point);
 				t_metatile_data& metatile_data = m_metatile_data_vector[index];
 				int              ordinal = ordinals[index];
-
 				t_map_point_2d   tile;
 
 				for (tile.column = 0; tile.column < k_tiles_per_metatile; tile.column++)
@@ -200,10 +199,10 @@ void t_metatile_map::t_impl::randomize_metatile_data(long seed)
 
 								if (neighbor_point.column >= neighbor_row_data.start && neighbor_point.column < neighbor_row_data.stop)
 								{
-									int                   neighbor_index = compute_metatile_index(neighbor_point);
-									t_metatile_data&      neighbor_data = m_metatile_data_vector[neighbor_index];
-									int                   neighbor_ordinal = ordinals[neighbor_index];
-									t_map_point_2d        offset = neighbor_data.metatile_info.get_offset();
+									int              neighbor_index = compute_metatile_index(neighbor_point);
+									t_metatile_data& neighbor_data = m_metatile_data_vector[neighbor_index];
+									int              neighbor_ordinal = ordinals[neighbor_index];
+									t_map_point_2d   offset = neighbor_data.metatile_info.get_offset();
 
 									if (neighbor_ordinal > ordinal && tile.row < offset.row + 2)
 										metatiles.push_back(t_intersecting_metatile_info(neighbor_point, neighbor_ordinal, tile.row < offset.row));
@@ -222,10 +221,10 @@ void t_metatile_map::t_impl::randomize_metatile_data(long seed)
 
 								if (neighbor_point.column >= neighbor_row_data.start && neighbor_point.column < neighbor_row_data.stop)
 								{
-									int                   neighbor_index = compute_metatile_index(neighbor_point);
-									t_metatile_data&      neighbor_data = m_metatile_data_vector[neighbor_index];
-									int                   neighbor_ordinal = ordinals[neighbor_index];
-									t_map_point_2d        offset = neighbor_data.metatile_info.get_offset();
+									int              neighbor_index = compute_metatile_index(neighbor_point);
+									t_metatile_data& neighbor_data = m_metatile_data_vector[neighbor_index];
+									int              neighbor_ordinal = ordinals[neighbor_index];
+									t_map_point_2d   offset = neighbor_data.metatile_info.get_offset();
 
 									if (neighbor_ordinal > ordinal && tile.row >= offset.row)
 										metatiles.push_back(t_intersecting_metatile_info(neighbor_point, neighbor_ordinal, tile.row >= offset.row + 2));
@@ -240,10 +239,10 @@ void t_metatile_map::t_impl::randomize_metatile_data(long seed)
 							neighbor_point.column--;
 							if (neighbor_point.column >= row_data.start)
 							{
-								int                   neighbor_index = compute_metatile_index(neighbor_point);
-								t_metatile_data&      neighbor_data = m_metatile_data_vector[neighbor_index];
-								int                   neighbor_ordinal = ordinals[neighbor_index];
-								t_map_point_2d        offset = neighbor_data.metatile_info.get_offset();
+								int              neighbor_index = compute_metatile_index(neighbor_point);
+								t_metatile_data& neighbor_data = m_metatile_data_vector[neighbor_index];
+								int              neighbor_ordinal = ordinals[neighbor_index];
+								t_map_point_2d   offset = neighbor_data.metatile_info.get_offset();
 
 								if (neighbor_ordinal > ordinal && tile.column < offset.column + 2)
 									metatiles.push_back(t_intersecting_metatile_info(neighbor_point, neighbor_ordinal, tile.column < offset.column));
@@ -257,10 +256,10 @@ void t_metatile_map::t_impl::randomize_metatile_data(long seed)
 							neighbor_point.column++;
 							if (neighbor_point.column < row_data.stop)
 							{
-								int                   neighbor_index = compute_metatile_index(neighbor_point);
-								t_metatile_data&      neighbor_data = m_metatile_data_vector[neighbor_index];
-								int                   neighbor_ordinal = ordinals[neighbor_index];
-								t_map_point_2d        offset = neighbor_data.metatile_info.get_offset();
+								int              neighbor_index = compute_metatile_index(neighbor_point);
+								t_metatile_data& neighbor_data = m_metatile_data_vector[neighbor_index];
+								int              neighbor_ordinal = ordinals[neighbor_index];
+								t_map_point_2d   offset = neighbor_data.metatile_info.get_offset();
 
 								if (neighbor_ordinal > ordinal && tile.column >= offset.column)
 									metatiles.push_back(t_intersecting_metatile_info(neighbor_point, neighbor_ordinal, tile.column >= offset.column + 2));
@@ -279,10 +278,10 @@ void t_metatile_map::t_impl::randomize_metatile_data(long seed)
 
 								if (neighbor_point.column >= neighbor_row_data.start && neighbor_point.column < neighbor_row_data.stop)
 								{
-									int                   neighbor_index = compute_metatile_index(neighbor_point);
-									t_metatile_data&      neighbor_data = m_metatile_data_vector[neighbor_index];
-									int                   neighbor_ordinal = ordinals[neighbor_index];
-									t_map_point_2d        offset = neighbor_data.metatile_info.get_offset();
+									int              neighbor_index = compute_metatile_index(neighbor_point);
+									t_metatile_data& neighbor_data = m_metatile_data_vector[neighbor_index];
+									int              neighbor_ordinal = ordinals[neighbor_index];
+									t_map_point_2d   offset = neighbor_data.metatile_info.get_offset();
 
 									if (neighbor_ordinal > ordinal && tile.row < offset.row + 2 && tile.column < offset.column + 2)
 										metatiles.push_back(t_intersecting_metatile_info(neighbor_point, neighbor_ordinal, tile.row < offset.row && tile.column < offset.column));
@@ -302,10 +301,10 @@ void t_metatile_map::t_impl::randomize_metatile_data(long seed)
 
 								if (neighbor_point.column >= neighbor_row_data.start && neighbor_point.column < neighbor_row_data.stop)
 								{
-									int                   neighbor_index = compute_metatile_index(neighbor_point);
-									t_metatile_data&      neighbor_data = m_metatile_data_vector[neighbor_index];
-									int                   neighbor_ordinal = ordinals[neighbor_index];
-									t_map_point_2d        offset = neighbor_data.metatile_info.get_offset();
+									int              neighbor_index = compute_metatile_index(neighbor_point);
+									t_metatile_data& neighbor_data = m_metatile_data_vector[neighbor_index];
+									int              neighbor_ordinal = ordinals[neighbor_index];
+									t_map_point_2d   offset = neighbor_data.metatile_info.get_offset();
 
 									if (neighbor_ordinal > ordinal && tile.row < offset.row + 2 && tile.column >= offset.column)
 										metatiles.push_back(t_intersecting_metatile_info(neighbor_point, neighbor_ordinal, tile.row < offset.row && tile.column >= offset.column + 2));
@@ -325,10 +324,10 @@ void t_metatile_map::t_impl::randomize_metatile_data(long seed)
 
 								if (neighbor_point.column >= neighbor_row_data.start && neighbor_point.column < neighbor_row_data.stop)
 								{
-									int                   neighbor_index = compute_metatile_index(neighbor_point);
-									t_metatile_data&      neighbor_data = m_metatile_data_vector[neighbor_index];
-									int                   neighbor_ordinal = ordinals[neighbor_index];
-									t_map_point_2d        offset = neighbor_data.metatile_info.get_offset();
+									int              neighbor_index = compute_metatile_index(neighbor_point);
+									t_metatile_data& neighbor_data = m_metatile_data_vector[neighbor_index];
+									int              neighbor_ordinal = ordinals[neighbor_index];
+									t_map_point_2d   offset = neighbor_data.metatile_info.get_offset();
 
 									if (neighbor_ordinal > ordinal && tile.row >= offset.row && tile.column < offset.column + 2)
 										metatiles.push_back(t_intersecting_metatile_info(neighbor_point, neighbor_ordinal, tile.row >= offset.row + 2 && tile.column < offset.column));
@@ -348,10 +347,10 @@ void t_metatile_map::t_impl::randomize_metatile_data(long seed)
 
 								if (neighbor_point.column >= neighbor_row_data.start && neighbor_point.column < neighbor_row_data.stop)
 								{
-									int                   neighbor_index = compute_metatile_index(neighbor_point);
-									t_metatile_data&      neighbor_data = m_metatile_data_vector[neighbor_index];
-									int                   neighbor_ordinal = ordinals[neighbor_index];
-									t_map_point_2d        offset = neighbor_data.metatile_info.get_offset();
+									int              neighbor_index = compute_metatile_index(neighbor_point);
+									t_metatile_data& neighbor_data = m_metatile_data_vector[neighbor_index];
+									int              neighbor_ordinal = ordinals[neighbor_index];
+									t_map_point_2d   offset = neighbor_data.metatile_info.get_offset();
 
 									if (neighbor_ordinal > ordinal && tile.row >= offset.row && tile.column >= offset.column)
 										metatiles.push_back(t_intersecting_metatile_info(neighbor_point, neighbor_ordinal, tile.row >= offset.row + 2 && tile.column >= offset.column + 2));

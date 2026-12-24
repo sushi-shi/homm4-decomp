@@ -39,7 +39,10 @@ void t_adv_move_booster::show_dialog(t_army* army, int amount, int days, t_level
 	t_counted_ptr<t_basic_dialog> dialog;
 
 	dialog = new t_basic_dialog(0);
-	if (army->get_creatures().add_move_bonus(amount, get_type(), days))
+
+	bool is_moved = army->get_creatures().add_move_bonus(amount, get_type(), days);
+
+	if (is_moved)
 	{
 		dialog->add_movement(amount / 100);
 		dialog->set_text(get_text("initial"), k_justify_center);

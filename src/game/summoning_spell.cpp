@@ -1,6 +1,8 @@
 #include "precompiled.h"
 #include "summoning_spell.h"
 
+#include <assert.h>
+
 #include <stdlib.h>
 
 #include "abstract_combat_ai_spell_action.h"
@@ -125,6 +127,9 @@ bool t_summoning_spell::begin_casting()
 	t_creature_type    type = get_summoned_creature(m_spell);
 	int                number = caster->get_spell_power(m_spell, -1);
 	t_battlefield&     battlefield = m_battlefield;
+
+	assert(type != k_creature_none);
+
 	t_combat_creature* summoned = battlefield.find_summoned_creature(m_spell, type, caster->get_controller());
 
 	if (summoned != 0)
@@ -259,6 +264,8 @@ t_combat_spell::t_action_list t_summoning_spell::generate_combat_ai_action_list(
 		return list;
 	if (get_approximate_battle_length(m_battlefield) < 2)
 		return list;
+
+	assert(type != k_creature_none);
 
 	double             weight;
 	t_combat_creature* summoned = battlefield.find_summoned_creature(m_spell, type, caster->get_controller());

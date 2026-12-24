@@ -399,10 +399,10 @@ void t_network_setup::set_saved_game_header(t_saved_game_header const& header)
 	std::string text;
 
 	text = k_text_loss_condition;
-	text += header.unknown_20; // that for the loss
+	text += header.loss_condition; // that for the loss
 	text += "\n\n";
 	text += k_text_win_condition;
-	text += header.unknown_30; // that for the victory
+	text += header.victory_condition; // that for the victory
 	m_conditions_window->set_text(text);
 
 	int count = 0;
@@ -448,7 +448,7 @@ void t_network_setup::set_saved_game_header(t_saved_game_header const& header)
 		panel.reset();
 		panel.set_visible(true);
 		panel.set_color(t_player_color(color));
-		panel.set_can_be_human(header.unknown_18[color]);
+		panel.set_can_be_human(header.can_be_human[color]);
 		panel.set_team(header.teams[color]);
 		panel.clear_alignments();
 		panel.add_alignment(header.alignments[color]);
@@ -460,13 +460,13 @@ void t_network_setup::set_saved_game_header(t_saved_game_header const& header)
 		m_panels[i].set_visible(false);
 	for (i = 0; i < k_turn_limit_count; i++)
 	{
-		if (k_turn_times[i] == header.unknown_a8)
+		if (k_turn_times[i] == header.turn_duration_index)
 		{
 			set_turn_limit(i);
 			break;
 		}
 	}
-	m_password_button->set_pressed(header.unknown_7d);
+	m_password_button->set_pressed(header.is_password_protected);
 	set_panel_handlers();
 }
 

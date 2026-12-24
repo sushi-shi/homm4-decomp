@@ -76,22 +76,22 @@ void t_hero_keyword_replacer::add_spell(t_abstract_creature const* caster, t_spe
 	int             power = caster->get_spell_power(spell, grail_data, -1);
 
 	power_text = format_string("%i", power);
-	add("%power", power_text);
+	add_keyword("%power", power_text);
 	if (spell_is(spell, k_spell_property_summoning, false) && creature != k_creature_none)
 	{
 		std::string name = get_creature_name(creature, power, false, false);
 
 		name = power_text + " " + name;
-		add("%creatures", name);
+		add_keyword("%creatures", name);
 	}
 	else if (power == 1)
-		add("%creatures", "1 " + k_text_creature.get());
+		add_keyword("%creatures", "1 " + k_text_creature.get());
 	else
-		add("%creatures", power_text + " " + k_text_creatures.get());
+		add_keyword("%creatures", power_text + " " + k_text_creatures.get());
 	if (power == 1)
-		add("%lives", "1 " + k_text_life.get());
+		add_keyword("%lives", "1 " + k_text_life.get());
 	else
-		add("%lives", power_text + " " + k_text_lives.get());
+		add_keyword("%lives", power_text + " " + k_text_lives.get());
 	add_spell(caster, spell, artifact);
 }
 
@@ -103,7 +103,7 @@ void t_hero_keyword_replacer::add_spell(t_abstract_creature const* caster, t_spe
 
 	if (hero != 0)
 		add_hero(hero);
-	add("%spell_name", name);
+	add_keyword("%spell_name", name);
 	m_spell_count++;
 	add_to_list("%spell_list", m_spell_count, name);
 }
@@ -113,7 +113,7 @@ void t_hero_keyword_replacer::add_skill(t_skill const& skill)
 {
 	std::string name = ::get_name(skill);
 
-	add("%skill_name", name);
+	add_keyword("%skill_name", name);
 	m_skill_count++;
 	add_to_list("%skill_list", m_skill_count, name);
 }

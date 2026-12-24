@@ -18,7 +18,7 @@ public:
 
 	void set_enemy_attack_handler(t_handler handler);
 	void trigger_events();
-	virtual void unknown_c();
+	virtual void on_armies_changed();
 
 protected:
 	void         army_down_clicked(t_button* button);

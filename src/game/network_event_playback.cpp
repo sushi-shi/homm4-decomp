@@ -73,7 +73,7 @@ void t_network_event_playback::add_event(t_counted_ptr<t_adventure_event_base> e
 	}
 }
 
-bool t_network_event_playback::unknown_10() const
+bool t_network_event_playback::can_be_stopped() const
 {
 	return false;
 }
@@ -84,7 +84,7 @@ bool t_network_event_playback::is_playing() const
 	return !m_events.empty();
 }
 
-bool t_network_event_playback::unknown_18() const
+bool t_network_event_playback::can_be_paused() const
 {
 	return false;
 }

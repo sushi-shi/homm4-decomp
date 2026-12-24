@@ -26,7 +26,7 @@ public:
 	void init_dialog(std::string const& title, std::string const& text);
 
 	virtual void close_dialog();
-	virtual void unknown_10();
+	virtual void on_materials_changed();
 
 protected:
 	void close_click(t_button* button);

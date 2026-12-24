@@ -226,7 +226,7 @@ void t_dialog_choose_lord::ok_clicked(t_button* button)
 	t_hero_keyword_replacer replacer;
 
 	replacer.add_hero(hero);
-	replacer.add("%town_name", m_town->get_name());
+	replacer.add_keyword("%town_name", m_town->get_name());
 
 	t_hero* lord = m_town->get_best_nobility_hero();
 
@@ -234,7 +234,7 @@ void t_dialog_choose_lord::ok_clicked(t_button* button)
 		ok_dialog(replacer(k_text_succeeded));
 	else
 	{
-		replacer.add("%governer", lord->get_name(false, -1));
+		replacer.add_keyword("%governer", lord->get_name(false, -1));
 		ok_dialog(replacer(k_text_failed));
 	}
 	m_modal_result = 1;

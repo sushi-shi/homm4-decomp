@@ -307,7 +307,7 @@ public:
 	{
 		return m_victory_timer;
 	}
-	int get_victory_team() const
+	int get_winning_team() const
 	{
 		return m_victory_team;
 	}
@@ -356,7 +356,7 @@ public:
 	}
 	std::vector<t_counted_ptr<t_obelisk_reward> > const& get_obelisk_reward_list(t_obelisk_color color) const
 	{
-		return m_obelisk_data[color].get_rewards();
+		return m_obelisk_data[color].get_reward_list();
 	}
 	bool                              get_obelisk_treasure_placed(t_obelisk_color color) const;
 	// How many of them a player must have seen before the treasure gets its place.
@@ -831,7 +831,7 @@ private:
 	std::string                           m_loss_condition; // of the map
 	int                                   m_map_number;     // in the campaign
 	t_numeric_variable_map                m_numeric_script_variables;
-	int                                   m_unknown_36c;   // t_map_header::unknown_30
+	int                                   m_terrain_random_seed;   // t_map_header::unknown_30
 	t_mapped_town_map                     m_mapped_towns;
 	t_adventure_map_window*               m_map_window; // 0 while nobody sees the map
 	std::string                           m_victory_condition; // of the map
@@ -849,7 +849,7 @@ private:
 	std::bitset<k_obelisk_color_count>    m_obelisk_treasures_placed;
 	std::vector<t_object_node>            m_objects;
 	t_spell_ai_importance_map             m_spell_importance;
-	bool                                  m_unknown_618;
+	bool                                  m_is_password_protected;
 	std::vector<t_counted_ptr<t_path_arrow> > m_path_arrows; // of the path that is shown
 	t_placed_event_vector                 m_placed_events;
 	std::vector<t_counted_ptr<t_player> > m_players;

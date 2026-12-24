@@ -47,9 +47,9 @@ struct t_adventure_path_data
 	t_creature_array* enemy;              // that has to be fought here, for the computer player
 	float             danger;             // the value of the creatures that the way costs
 	t_adv_map_point   previous;
-	unsigned int      move_cost;  // from the start to this cell
-	unsigned int      unknown_2c; // the movement that is left when the army comes here
-	t_army_path_state unknown_30; // a ship can only be boarded where it is 0
+	unsigned int      move_cost;     // from the start to this cell
+	unsigned int      movement_left; // the movement that is left when the army comes here
+	t_army_path_state state;         // a ship can only be boarded where it is 0
 	unsigned short    step_count;
 	float             value;              // what the cell is worth for the computer player
 };

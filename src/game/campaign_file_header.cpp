@@ -580,7 +580,7 @@ void t_multi_scenario_campaign_file_header::save_carryover_data(t_counted_ptr<t_
 {
 	t_keyword_replacer replacer;
 
-	replacer.add("%filename", k_carryover_file_name);
+	replacer.add_keyword("%filename", k_carryover_file_name);
 	try
 	{
 		create_empty_file(k_carryover_file_name);

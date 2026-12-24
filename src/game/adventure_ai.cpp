@@ -1752,7 +1752,7 @@ void t_adventure_ai::log_path(int trimmed_step)
 		float                         danger = (*m_danger_map)[get_map_index(m_map, step)];
 
 		m_log << format_string("[(%d,%d,%d) MC:%u AMC:%u MR:%u DV:%.2f MDV:%.2f)] ", step.row, step.column, step.level,
-		                       step.move_cost, step.adjusted_move_cost, step.unknown_2c, danger, step.danger);
+		                       step.move_cost, step.adjusted_move_cost, step.movement_left, danger, step.danger);
 	}
 	m_log << '\n';
 	if (trimmed_step != -1)
@@ -2904,7 +2904,7 @@ bool t_adventure_ai::impending_defeat() const
 				return true;
 		}
 	}
-	return m_map.get_victory_team() != -1;
+	return m_map.get_winning_team() != -1;
 }
 
 VA(0x00484890, 0x4)
@@ -3362,7 +3362,7 @@ std::list<t_adv_map_point> const& t_adv_ai_data_cache::get_value_points(t_advent
 	start.adjusted_move_cost = 0;
 	start.blocked_by_enemy = false;
 	start.step_count = 0;
-	start.unknown_2c = std::numeric_limits<unsigned int>::max();
+	start.movement_left = std::numeric_limits<unsigned int>::max();
 	if (result.second)
 	{
 		t_value_pathfinding_subject subject(map, object, map->get_player_number(player->get_color()));
@@ -3396,7 +3396,7 @@ std::list<t_adv_map_point> const& t_adv_ai_data_cache::get_value_points(t_advent
 							continue;
 						if (map->get_trigger_object(neighbor, t_direction((direction - 4) & 7), 0) == 0)
 							continue;
-						start.unknown_30 = map->is_land(neighbor) ? k_army_path_state_0 : k_army_path_state_2;
+						start.state = map->is_land(neighbor) ? k_army_path_state_0 : k_army_path_state_2;
 						path_finder.push(neighbor, start, 0, 0, 0, k_army_path_state_4);
 						result.first->second.push_back(neighbor);
 					}

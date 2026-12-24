@@ -307,8 +307,8 @@ public:
 		if (left_expansion > right_expansion)
 			return true;
 
-		bool left_value = left_header.unknown_d4;
-		bool right_value = right_header.unknown_d4;
+		bool left_value = left_header.is_multiplayer;
+		bool right_value = right_header.is_multiplayer;
 
 		return left_value < right_value || left_value == right_value && t_sort_name::operator()(left, right);
 	}
@@ -389,7 +389,7 @@ static std::string get_map_type_help_name(t_map_header const& header)
 	std::string name = "map_type_";
 
 	name += k_map_type_names[header.expansion];
-	if (header.unknown_d4)
+	if (header.is_multiplayer)
 		name += k_multiplayer_suffix;
 	return name;
 }
@@ -549,7 +549,7 @@ inline t_bitmap_layer const* t_new_map_item::get_map_type_icon(t_map_header cons
 {
 	std::string name = k_map_type_names[header.expansion];
 
-	if (header.unknown_d4)
+	if (header.is_multiplayer)
 		name += k_multiplayer_suffix;
 	return m_map_type_icons->find(name);
 }
@@ -857,19 +857,19 @@ void t_new_map_dialog::read_directory(std::string const& path)
 				}
 			} while (_findnext(handle, &data) == 0);
 		}
-		m_files.swap(files);
+		m_folder_entries.swap(files);
 	}
-	m_scrollbar->set_limits(0, m_files.size() - m_items.size());
+	m_scrollbar->set_limits(0, m_folder_entries.size() - m_items.size());
 	m_top_line = 0;
-	m_selected = 0;
+	m_selected_item = 0;
 	set_top_line(0);
 	m_scrollbar->set_position(m_top_line);
 	m_items[0].set_highlighted(true);
 	m_last_sort_order = k_sort_order_count;
 	sort_maps(0, m_sort_order);
-	for (int i = 0; i < m_files.size(); i++)
+	for (int i = 0; i < m_folder_entries.size(); i++)
 	{
-		if (m_files[i]->is_folder())
+		if (m_folder_entries[i]->is_folder())
 			continue;
 		if (i >= m_items.size())
 		{
@@ -879,7 +879,7 @@ void t_new_map_dialog::read_directory(std::string const& path)
 		}
 		else
 			m_items[i].set_highlighted(true);
-		m_selected = i;
+		m_selected_item = i;
 		break;
 	}
 }
@@ -946,16 +946,16 @@ void t_new_map_dialog::set_columns()
 VA(0x007b6590, 0x1fb)
 void t_new_map_dialog::set_top_line(int line)
 {
-	int highlighted = m_selected - m_top_line;
+	int highlighted = m_selected_item - m_top_line;
 	int i;
 
 	if (highlighted >= 0 && highlighted < m_items.size())
 		m_items[highlighted].set_highlighted(false);
 	m_top_line = line;
 	i = 0;
-	for (int index = line; index < m_files.size() && i < m_items.size(); index++, i++)
+	for (int index = line; index < m_folder_entries.size() && i < m_items.size(); index++, i++)
 	{
-		m_items[i].set(*m_files[index]);
+		m_items[i].set(*m_folder_entries[index]);
 		m_items[i].set_visible(true);
 	}
 	while (i < m_items.size())
@@ -963,7 +963,7 @@ void t_new_map_dialog::set_top_line(int line)
 		m_items[i].set_visible(false);
 		i++;
 	}
-	highlighted = m_selected - m_top_line;
+	highlighted = m_selected_item - m_top_line;
 	if (highlighted >= 0 && highlighted < m_items.size())
 		m_items[highlighted].set_highlighted(true);
 }
@@ -976,18 +976,18 @@ void t_new_map_dialog::file_scroll(t_scrollbar* scrollbar, int position)
 VA(0x007b67a0, 0xce)
 void t_new_map_dialog::set_highlight(int line)
 {
-	int old_selected = m_selected;
+	int old_selected = m_selected_item;
 
-	m_selected = m_top_line + line;
-	if (m_selected == old_selected)
+	m_selected_item = m_top_line + line;
+	if (m_selected_item == old_selected)
 		return;
-	if (m_selected >= 0 && m_selected < m_files.size())
+	if (m_selected_item >= 0 && m_selected_item < m_folder_entries.size())
 	{
-		if (m_files[m_selected]->is_folder())
+		if (m_folder_entries[m_selected_item]->is_folder())
 			m_begin_button->enable(false);
 		else
 		{
-			get_map_header(*m_files[m_selected]);
+			get_map_header(*m_folder_entries[m_selected_item]);
 			m_begin_button->enable(true);
 		}
 	}
@@ -1000,16 +1000,16 @@ void t_new_map_dialog::file_clicked(int line)
 {
 	int index = m_top_line + line;
 
-	if (index >= m_files.size())
+	if (index >= m_folder_entries.size())
 		return;
 	set_highlight(line);
-	if (m_files[index]->is_folder())
+	if (m_folder_entries[index]->is_folder())
 		return;
 
 	std::string text;
 
 	text = k_text_map_description_title.get() + ":\n";
-	text += m_files[index]->get_description();
+	text += m_folder_entries[index]->get_description();
 	m_description_window->set_text(text);
 }
 
@@ -1018,19 +1018,19 @@ void t_new_map_dialog::file_double_clicked(int line)
 {
 	int index = m_top_line + line;
 
-	if (index >= m_files.size())
+	if (index >= m_folder_entries.size())
 		return;
-	if (m_files[index]->is_folder())
+	if (m_folder_entries[index]->is_folder())
 	{
 		std::string old_folder = get_current_folder();
 
 		_chdir(m_folder.c_str());
-		read_directory(m_files[index]->get_name());
+		read_directory(m_folder_entries[index]->get_name());
 		_chdir(old_folder.c_str());
 		return;
 	}
 
-	int expansion = get_map_header(*m_files[m_selected]).expansion;
+	int expansion = get_map_header(*m_folder_entries[m_selected_item]).expansion;
 
 	if (expansion > get_installed_expansion())
 	{
@@ -1056,7 +1056,7 @@ void t_new_map_dialog::file_double_clicked(int line)
 VA(0x007b6d80, 0x2a9)
 void t_new_map_dialog::begin(t_button* button)
 {
-	int expansion = get_map_header(*m_files[m_selected]).expansion;
+	int expansion = get_map_header(*m_folder_entries[m_selected_item]).expansion;
 
 	if (expansion > get_installed_expansion())
 	{
@@ -1100,7 +1100,7 @@ void t_new_map_dialog::scenario_details(t_button* button)
 	m_show_players = dialog->players_checked();
 	m_show_humans = dialog->humans_checked();
 	m_show_allies = dialog->allies_checked();
-	m_show_map_type = dialog->map_type_checked();
+	m_show_map_type = dialog->number_of_maps_checked();
 	set_columns();
 }
 
@@ -1109,55 +1109,55 @@ void t_new_map_dialog::sort_maps(t_button* button, t_sort_order order)
 {
 	t_counted_ptr<t_new_map_file_info> selected;
 
-	if (m_selected >= 0)
-		selected = m_files[m_selected];
+	if (m_selected_item >= 0)
+		selected = m_folder_entries[m_selected_item];
 	else
-		selected = m_files[m_top_line];
+		selected = m_folder_entries[m_top_line];
 	switch (order)
 	{
 	case k_sort_allies:
-		std::sort(m_files.begin(), m_files.end(), t_sort_allies());
+		std::sort(m_folder_entries.begin(), m_folder_entries.end(), t_sort_allies());
 		break;
 	case k_sort_difficulty:
-		std::sort(m_files.begin(), m_files.end(), t_sort_difficulty());
+		std::sort(m_folder_entries.begin(), m_folder_entries.end(), t_sort_difficulty());
 		break;
 	case k_sort_humans:
-		std::sort(m_files.begin(), m_files.end(), t_sort_humans());
+		std::sort(m_folder_entries.begin(), m_folder_entries.end(), t_sort_humans());
 		break;
 	case k_sort_name:
-		std::sort(m_files.begin(), m_files.end(), t_sort_name());
+		std::sort(m_folder_entries.begin(), m_folder_entries.end(), t_sort_name());
 		break;
 	case k_sort_players:
-		std::sort(m_files.begin(), m_files.end(), t_sort_players());
+		std::sort(m_folder_entries.begin(), m_folder_entries.end(), t_sort_players());
 		break;
 	case k_sort_size:
-		std::sort(m_files.begin(), m_files.end(), t_sort_size());
+		std::sort(m_folder_entries.begin(), m_folder_entries.end(), t_sort_size());
 		break;
 	case k_sort_map_type:
-		std::sort(m_files.begin(), m_files.end(), t_sort_map_type());
+		std::sort(m_folder_entries.begin(), m_folder_entries.end(), t_sort_map_type());
 		break;
 	}
 	if (m_last_sort_order == order)
 	{
-		std::reverse(m_files.begin(), m_files.end());
+		std::reverse(m_folder_entries.begin(), m_folder_entries.end());
 		m_last_sort_order = k_sort_order_count;
 	}
 	else
 		m_last_sort_order = order;
 
 	std::string const& name = selected->get_file_name();
-	int                count = m_files.size();
+	int                count = m_folder_entries.size();
 	int                i;
 
 	for (i = 0; i < count; i++)
 	{
-		if (string_insensitive_compare(name, m_files[i]->get_file_name()) == 0)
+		if (string_insensitive_compare(name, m_folder_entries[i]->get_file_name()) == 0)
 			break;
 	}
-	if (m_selected >= 0)
+	if (m_selected_item >= 0)
 	{
-		m_top_line += i - m_selected;
-		m_selected = i;
+		m_top_line += i - m_selected_item;
+		m_selected_item = i;
 	}
 	else
 		m_top_line = i;

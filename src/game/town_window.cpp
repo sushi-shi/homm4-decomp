@@ -2456,7 +2456,7 @@ void t_town_window::check_for_grail()
 	t_hero_keyword_replacer replacer;
 
 	replacer.add_artifact(*artifact);
-	replacer.add("%building_name", get_traits(m_town->get_type(), k_building_grail).name);
+	replacer.add_keyword("%building_name", get_traits(m_town->get_type(), k_building_grail).name);
 
 	bool was_asked = m_grail_towns.find(m_town) != m_grail_towns.end();
 
@@ -2521,8 +2521,8 @@ void t_town_window::update_nobility_display()
 	t_hero_keyword_replacer replacer;
 
 	replacer.add_hero(hero);
-	replacer.add("%skill", get_name(t_skill(k_skill_nobility, hero->get_skill(k_skill_nobility))));
-	replacer.add("%town_name", m_town->get_name());
+	replacer.add_keyword("%skill", get_name(t_skill(k_skill_nobility, hero->get_skill(k_skill_nobility))));
+	replacer.add_keyword("%town_name", m_town->get_name());
 	m_lord_button->set_help_balloon_text(replacer(k_lord_portrait_help_balloon));
 	m_lord_button->set_visible(true);
 }
@@ -2836,7 +2836,7 @@ bool t_town_window::process_message(t_counted_ptr<t_network_message> message)
 }
 
 VA(0x008bd2e0, 0x13)
-void t_town_window::unknown_10()
+void t_town_window::on_materials_changed()
 {
 	if (is_open())
 		m_material_display.update();
@@ -2855,7 +2855,7 @@ void t_town_window::update_town_window()
 }
 
 VA(0x008bd3b0, 0x36)
-void t_town_window::unknown_14()
+void t_town_window::on_towns_changed()
 {
 	if (is_open())
 	{

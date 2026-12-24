@@ -59,7 +59,7 @@ VA(0x008cbd10, 0x1c9)
 t_weekly_generator::t_weekly_generator(t_material material, t_player_color color)
 	: t_owned_scriptable_adv_object(k_model_names[material])
 {
-	set_initial_color(color);
+	set_player_color(color);
 	m_days_left = 0;
 	reset(material);
 }

@@ -264,6 +264,7 @@ public:
 	                                                             bool unknown_2) const;
 	std::list<t_attackable_object*>     get_multi_attack_targets(t_combat_creature const& attacker, t_attackable_object const& target,
 	                                                             t_attack_angle const& angle, bool unknown_1, bool unknown_2) const;
+	long                                get_last_battlefield_id() const;
 	long                                get_new_battlefield_id();
 	t_mouse_window*                     get_new_cursor(t_screen_point point);
 	t_player*                           get_player(bool defender) const;

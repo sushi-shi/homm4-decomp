@@ -48,6 +48,7 @@ rva	kind	unit	name
 0x170f70	function	-	?get_stationary_object@t_battlefield@@QBE?AV?$t_counted_ptr@Vt_stationary_combat_object@@@@H@Z
 0x1769b0	function	-	?get_area_targets@t_battlefield@@QBE?AVt_combat_creature_list@@ABUt_map_point_2d@@H_N@Z
 0x176ca0	function	-	?select_targets@t_battlefield@@QAEXABUt_map_point_2d@@ABVt_combat_creature@@@Z
+0x177f40	function	-	?get_last_battlefield_id@t_battlefield@@QBEJXZ
 0x177f50	function	-	?get_new_stationary_object_id@t_battlefield@@QAEJXZ
 0x1780a0	function	-	?read@t_battlefield@@QAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@PAVt_combat_context@@@Z
 0x17bdf0	function	-	??1t_combat_area_shader_map@@QAE@XZ
@@ -149,7 +150,11 @@ rva	kind	unit	name
 0x1fae80	function	-	?has_area_effect_attack@t_combat_creature@@QBE_NXZ
 0x200e00	function	combat_label	_$E45
 0x200e10	function	combat_label	_$E42
-0x203690	function	-	??Rt_combat_random_number_generator@@QAEHHHH@Z
+0x203960	function	-	?insert@?$_Tree@Ut_key@t_combat_random_number_generator@@U?$pair@$$CBUt_key@t_combat_random_number_generator@@H@std@@U_Kfn@?$map@Ut_key@t_combat_random_number_generator@@HU?$less@Ut_key@t_combat_random_number_generator@@@std@@V?$allocator@H@4@@4@U?$less@Ut_key@t_combat_random_number_generator@@@4@V?$allocator@H@4@@std@@QAE?AU?$pair@Viterator@?$_Tree@Ut_key@t_combat_random_number_generator@@U?$pair@$$CBUt_key@t_combat_random_number_generator@@H@std@@U_Kfn@?$map@Ut_key@t_combat_random_number_generator@@HU?$less@Ut_key@t_combat_random_number_generator@@@std@@V?$allocator@H@4@@4@U?$less@Ut_key@t_combat_random_number_generator@@@4@V?$allocator@H@4@@std@@_N@2@ABU?$pair@$$CBUt_key@t_combat_random_number_generator@@H@2@@Z
+0x203ba0	function	-	?_Insert@?$_Tree@Ut_key@t_combat_random_number_generator@@U?$pair@$$CBUt_key@t_combat_random_number_generator@@H@std@@U_Kfn@?$map@Ut_key@t_combat_random_number_generator@@HU?$less@Ut_key@t_combat_random_number_generator@@@std@@V?$allocator@H@4@@4@U?$less@Ut_key@t_combat_random_number_generator@@@4@V?$allocator@H@4@@std@@IAE?AViterator@12@PAU_Node@12@0ABU?$pair@$$CBUt_key@t_combat_random_number_generator@@H@2@@Z
+0x203e10	function	-	?_Lrotate@?$_Tree@Ut_key@t_combat_random_number_generator@@U?$pair@$$CBUt_key@t_combat_random_number_generator@@H@std@@U_Kfn@?$map@Ut_key@t_combat_random_number_generator@@HU?$less@Ut_key@t_combat_random_number_generator@@@std@@V?$allocator@H@4@@4@U?$less@Ut_key@t_combat_random_number_generator@@@4@V?$allocator@H@4@@std@@IAEXPAU_Node@12@@Z
+0x203e70	function	-	?_Rrotate@?$_Tree@Ut_key@t_combat_random_number_generator@@U?$pair@$$CBUt_key@t_combat_random_number_generator@@H@std@@U_Kfn@?$map@Ut_key@t_combat_random_number_generator@@HU?$less@Ut_key@t_combat_random_number_generator@@@std@@V?$allocator@H@4@@4@U?$less@Ut_key@t_combat_random_number_generator@@@4@V?$allocator@H@4@@std@@IAEXPAU_Node@12@@Z
+0x203ed0	function	-	?_Dec@const_iterator@?$_Tree@Ut_key@t_combat_random_number_generator@@U?$pair@$$CBUt_key@t_combat_random_number_generator@@H@std@@U_Kfn@?$map@Ut_key@t_combat_random_number_generator@@HU?$less@Ut_key@t_combat_random_number_generator@@@std@@V?$allocator@H@4@@4@U?$less@Ut_key@t_combat_random_number_generator@@@4@V?$allocator@H@4@@std@@QAEXXZ
 0x210450	function	-	??0t_combat_results_listener@@QAE@AAVt_combat_context@@KABUt_combat_escape_data@@@Z
 0x2105a0	function	-	??1t_combat_results_listener@@QAE@XZ
 0x210720	function	-	?wait_for_results@t_combat_results_listener@@QAEXXZ
@@ -973,6 +978,8 @@ rva	kind	unit	name
 0x6a0c20	data	attackable_obstacle	_k_battlefield_size
 0x6a0c28	data	attackable_obstacle	_k_tile_size
 0x6a12fc	data	combat_reader	?_Nil@?$_Tree@V?$t_counted_const_ptr@Vt_combat_saveable_object@@@@U?$pair@$$CBV?$t_counted_const_ptr@Vt_combat_saveable_object@@@@H@std@@U_Kfn@?$map@V?$t_counted_const_ptr@Vt_combat_saveable_object@@@@HU?$less@V?$t_counted_const_ptr@Vt_combat_saveable_object@@@@@std@@V?$allocator@H@3@@3@U?$less@V?$t_counted_const_ptr@Vt_combat_saveable_object@@@@@3@V?$allocator@H@3@@std@@1PAU_Node@12@A
+0x6a1304	data	-	?_Nilrefs@?$_Tree@Ut_key@t_combat_random_number_generator@@U?$pair@$$CBUt_key@t_combat_random_number_generator@@H@std@@U_Kfn@?$map@Ut_key@t_combat_random_number_generator@@HU?$less@Ut_key@t_combat_random_number_generator@@@std@@V?$allocator@H@4@@4@U?$less@Ut_key@t_combat_random_number_generator@@@4@V?$allocator@H@4@@std@@1IA
+0x6a1308	data	-	?_Nil@?$_Tree@Ut_key@t_combat_random_number_generator@@U?$pair@$$CBUt_key@t_combat_random_number_generator@@H@std@@U_Kfn@?$map@Ut_key@t_combat_random_number_generator@@HU?$less@Ut_key@t_combat_random_number_generator@@@std@@V?$allocator@H@4@@4@U?$less@Ut_key@t_combat_random_number_generator@@@4@V?$allocator@H@4@@std@@1PAU_Node@12@A
 0x6a1318	data	battlefield_cell	_k_unknown_battlefield_size_4
 0x6a1320	data	battlefield_cell	_k_half_battlefield_cell
 0x6a1328	data	battlefield_cell	_k_unknown_battlefield_size_2
@@ -1107,6 +1114,12 @@ rva	kind	unit	name
 0x6a6fdc	data	combat_label	?_Nil@?$_Tree@NU?$pair@$$CBNUt_bitmap_array@?%C:\Work\game\combat_label.cpp3212816307@@@std@@U_Kfn@?$map@NUt_bitmap_array@?%C:\Work\game\combat_label.cpp3212816307@@U?$less@N@std@@V?$allocator@Ut_bitmap_array@?%C:\Work\game\combat_label.cpp3212816307@@@4@@2@U?$less@N@2@V?$allocator@Ut_bitmap_array@?%C:\Work\game\combat_label.cpp3212816307@@@2@@std@@1PAU_Node@12@A
 0x6a6fe0	data	combat_label	?_Nilrefs@?$_Tree@NU?$pair@$$CBNVt_bitmap_group_cache@@@std@@U_Kfn@?$map@NVt_bitmap_group_cache@@U?$less@N@std@@V?$allocator@Vt_bitmap_group_cache@@@3@@2@U?$less@N@2@V?$allocator@Vt_bitmap_group_cache@@@2@@std@@1IA
 0x6a6fe4	data	combat_label	?_Nil@?$_Tree@NU?$pair@$$CBNVt_bitmap_group_cache@@@std@@U_Kfn@?$map@NVt_bitmap_group_cache@@U?$less@N@std@@V?$allocator@Vt_bitmap_group_cache@@@3@@2@U?$less@N@2@V?$allocator@Vt_bitmap_group_cache@@@2@@std@@1PAU_Node@12@A
+0x6a6fe8	data	unit_2034c0	_k_unknown_battlefield_size_4
+0x6a6ff0	data	unit_2034c0	_k_half_battlefield_cell
+0x6a6ff8	data	unit_2034c0	_k_unknown_battlefield_size_2
+0x6a7000	data	unit_2034c0	_k_unknown_battlefield_size_1
+0x6a7008	data	unit_2034c0	_k_battlefield_size
+0x6a7010	data	unit_2034c0	_k_tile_size
 0x6a7068	data	combat_object_fader	_k_unknown_battlefield_size_4
 0x6a7070	data	combat_object_fader	_k_half_battlefield_cell
 0x6a7078	data	combat_object_fader	_k_unknown_battlefield_size_2

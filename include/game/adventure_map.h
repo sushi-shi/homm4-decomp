@@ -47,6 +47,8 @@ class t_adventure_object_cache_manager;
 class t_gateway;
 class t_visibility_point;
 class t_adventure_ai;
+class t_adventure_event_base;
+struct t_saved_game_header;
 class t_adventure_frame;
 class t_adventure_map_window;
 class t_adventure_object;
@@ -201,6 +203,15 @@ public:
 	void            remove(t_ownable_garrisonable_adv_object* garrison);
 	void            remove(t_town* town);
 	void            remove_caravan(t_counted_ptr<t_caravan> caravan);
+	void            add_caravan(t_counted_ptr<t_caravan> caravan);
+	// The record of the events, for a player who sees the turns of the others again.
+	void                       attach_event_to_state_cache(t_adventure_object* object, t_adventure_event_base* event);
+	t_saved_game_header const& get_event_header();
+	std::list<t_counted_ptr<t_adventure_event_base> > const& get_events_list();
+	bool                       read_and_place_adventure_object(std::streambuf& stream, t_saved_game_header const& header,
+	                                                           t_counted_ptr<t_adventure_object>& object);
+	bool                       write_adventure_object(std::streambuf& stream, t_saved_game_header const& header,
+	                                                  t_adventure_object* object) const;
 	// The ones that the fewest mage guilds have.
 	std::bitset<k_spell_count> select_spells(std::bitset<k_spell_count> const& spells) const;
 	void            set_loss_condition_string(t_player_color color, std::string const& text)

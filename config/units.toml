@@ -2059,3 +2059,85 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "placed_event_trigger"
 source = "src/game/placed_event_trigger.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+# The object is named after t_adventure_event_playback_base. link-order.tsv gives it the name of the object behind it, which
+# stands at unit_99000.
+[[unit]]
+unit = "adventure_events_base"
+source = "src/game/adventure_event_playback_base.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_99000"
+source = "src/game/adventure_events_base.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_99ca0"
+source = "src/game/adventure_events_create_caravan.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_9a170"
+source = "src/game/adventure_events_destroy_caravan.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_9e190"
+source = "src/game/adventure_events_update_caravan.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adventure_events_look_trigger"
+source = "src/game/adventure_events_look_trigger.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adventure_events_mover"
+source = "src/game/adventure_events_mover.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adventure_events_place"
+source = "src/game/adventure_events_place.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adventure_events_playback"
+source = "src/game/adventure_events_playback.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adventure_events_remove"
+source = "src/game/adventure_events_remove.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adventure_events_set_action"
+source = "src/game/adventure_events_set_action.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adventure_events_set_owner"
+source = "src/game/adventure_events_set_owner.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adventure_events_spells_effect"
+source = "src/game/adventure_events_spells_effect.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adventure_events_teleport"
+source = "src/game/adventure_events_teleport.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adventure_events_update"
+source = "src/game/adventure_events_update.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adventure_events_visiblity"
+source = "src/game/adventure_events_visiblity.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

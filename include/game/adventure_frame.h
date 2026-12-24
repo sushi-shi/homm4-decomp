@@ -48,6 +48,7 @@ public:
 	void                    update();
 	void                    set_view_level(int level);
 	void                    update_armies();
+	void                    update_after_event(); // of the record of the events
 	void                    update_army();
 	bool                    update_army(t_army* army);
 	void                    update_materials();

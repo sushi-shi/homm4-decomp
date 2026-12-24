@@ -264,7 +264,7 @@ public:
 	{
 		m_is_game_over = is_game_over;
 	}
-	void add_turn_time(unsigned long time)
+	void add_turn_time(int time)
 	{
 		m_turn_time += time;
 	}

@@ -129,8 +129,8 @@ rva	kind	unit	name
 0x1bda30	function	-	?insert@?$vector@Vt_carryover_artifact@@V?$allocator@Vt_carryover_artifact@@@std@@@std@@QAEXPAVt_carryover_artifact@@IABV3@@Z
 0x1bdd20	function	-	?_Ufill@?$vector@Vt_carryover_artifact@@V?$allocator@Vt_carryover_artifact@@@std@@@std@@IAEXPAVt_carryover_artifact@@IABV3@@Z
 0x1be180	function	-	?_Construct@std@@YAXPAVt_carryover_artifact@@ABV2@@Z
-0x1c7870	function	-	??_E?$t_bound_handler_2@Vt_castle_window@@PAVt_button@@H@@W7AEPAXI@Z
 0x1c7860	function	-	??_E?$t_bound_handler_1@Vt_castle_window@@PAVt_button@@@@W7AEPAXI@Z
+0x1c7870	function	-	??_E?$t_bound_handler_2@Vt_castle_window@@PAVt_button@@H@@W7AEPAXI@Z
 0x1c9300	function	-	??_Gt_hidden_button@?%C:\Work\game\chat_window.cpp631729958@@UAEPAXI@Z
 0x1c9320	function	-	??1t_hidden_button@?%C:\Work\game\chat_window.cpp631729958@@UAE@XZ
 0x1c9500	function	-	??_Gt_custom_edit_window@?%C:\Work\game\chat_window.cpp631729958@@UAEPAXI@Z
@@ -742,6 +742,7 @@ rva	kind	unit	name
 0x5707ac	data	-	??_8t_abstract_combat_creature@@7B@
 0x5709b8	data	-	??_8t_abstract_stationary_adv_object@@7B@
 0x5709d0	data	-	_k_pi
+0x5709d8	data	-	?k_subtype_count_array@?1??get_terrain_subtype_count@@YAHW4t_terrain_type@@@Z@4QBHB
 0x570a90	data	-	__real@8@bffe8000000000000000
 0x570c88	data	-	??_7t_owned_adv_object@@6Bt_adv_object_map_info@@@
 0x570cc8	data	-	??_7t_owned_adv_object@@6B@
@@ -1521,8 +1522,8 @@ rva	kind	unit	name
 0x5961c4	data	-	??_8t_outpost@@7Bt_abstract_stationary_adv_object@@@
 0x596574	data	-	??_7t_town_prison_window@@6Bt_window@@@
 0x5965e0	data	-	??_7t_town_prison_window@@6Bt_adventure_frame_listener@@@
-0x597d2c	data	-	??_7t_turn_duration_timer@@6Bt_counted_object@@@
 0x59691c	data	transition_calculator	??_8t_impl@t_shroud_transition_calculator@@7B@
+0x597d2c	data	-	??_7t_turn_duration_timer@@6Bt_counted_object@@@
 0x597e34	data	-	??_7t_war_institute@@6B@
 0x598020	data	-	??_7t_weekly_generator@@6Bt_adv_object_map_info@@@
 0x598060	data	-	??_7t_weekly_generator@@6B@
@@ -1558,6 +1559,7 @@ rva	kind	unit	name
 0x59a830	data	-	__Nan
 0x5cf238	data	-	__TI2?AVt_streambuf_read_failure@@
 0x5cf2b0	data	-	__TI2?AVt_streambuf_write_failure@@
+0x5cfb58	data	-	__TI1?AUt_out_of_range@?%C:\Work\game\abstract_tile.cpp1521619996@@
 0x5d0218	data	-	__TI3?AVout_of_range@std@@
 0x5d0290	data	-	__TI2?AVlogic_error@std@@
 0x5d2f68	data	-	__TI2?AVt_read_failure_no_message@t_adventure_map@@
@@ -2961,8 +2963,10 @@ rva	kind	unit	name
 0x6d42bc	data	-	?g_default_body_ref@?$t_copy_on_write_ptr@V?$vector@HV?$allocator@H@std@@@std@@@@0V?$t_default_body_ref@V?$vector@HV?$allocator@H@std@@@std@@@copy_on_write_ptr_details@@A
 0x6d42c0	data	battlefield_terrain_map	?g_default_body_ref@?$t_copy_on_write_ptr@Ut_transition_info@t_abstract_tile@@@@0V?$t_default_body_ref@Ut_transition_info@t_abstract_tile@@@copy_on_write_ptr_details@@A
 0x6d42c4	data	-	??_B?1???g_default_body_ref@?$t_copy_on_write_ptr@Ut_transition_info@t_abstract_tile@@@@$D@@9@51
+0x6d42cc	data	-	?g_default_body_ref@?$t_copy_on_write_ptr@V?$vector@Vt_obj_info_vector_ptr@t_object_info_array@?%C:\Work\game\abstract_adventure_map.cpp1751428636@@V?$allocator@Vt_obj_info_vector_ptr@t_object_info_array@?%C:\Work\game\abstract_adventure_map.cpp1751428636@@@std@@@std@@@@0V?$t_default_body_ref@V?$vector@Vt_obj_info_vector_ptr@t_object_info_array@?%C:\Work\game\abstract_adventure_map.cpp1751428636@@V?$allocator@Vt_obj_info_vector_ptr@t_object_info_array@?%C:\Work\game\abstract_adventure_map.cpp1751428636@@@std@@@std@@@copy_on_write_ptr_details@@A
 0x6d42d0	data	-	?g_default_body_ref@?$t_copy_on_write_ptr@V?$vector@V?$t_copy_on_write_ptr@V?$t_static_vector@V?$t_static_vector@Vt_adventure_map_view_cell@@$03@@$03@@@@V?$allocator@V?$t_copy_on_write_ptr@V?$t_static_vector@V?$t_static_vector@Vt_adventure_map_view_cell@@$03@@$03@@@@@std@@@std@@@@0V?$t_default_body_ref@V?$vector@V?$t_copy_on_write_ptr@V?$t_static_vector@V?$t_static_vector@Vt_adventure_map_view_cell@@$03@@$03@@@@V?$allocator@V?$t_copy_on_write_ptr@V?$t_static_vector@V?$t_static_vector@Vt_adventure_map_view_cell@@$03@@$03@@@@@std@@@std@@@copy_on_write_ptr_details@@A
 0x6d42e4	data	-	?g_default_body_ref@?$t_copy_on_write_ptr@V?$t_static_vector@V?$t_static_vector@Vt_adventure_map_view_cell@@$03@@$03@@@@0V?$t_default_body_ref@V?$t_static_vector@V?$t_static_vector@Vt_adventure_map_view_cell@@$03@@$03@@@copy_on_write_ptr_details@@A
+0x6d42e8	data	-	?g_default_body_ref@?$t_copy_on_write_ptr@V?$vector@Ut_object_info@?%C:\Work\game\abstract_adventure_map.cpp1751428636@@V?$allocator@Ut_object_info@?%C:\Work\game\abstract_adventure_map.cpp1751428636@@@std@@@std@@@@0V?$t_default_body_ref@V?$vector@Ut_object_info@?%C:\Work\game\abstract_adventure_map.cpp1751428636@@V?$allocator@Ut_object_info@?%C:\Work\game\abstract_adventure_map.cpp1751428636@@@std@@@std@@@copy_on_write_ptr_details@@A
 0x6d42ec	data	-	??_B?1???g_default_body_ref@?$t_copy_on_write_ptr@Vt_impl@abstract_adv_actor_details@@@@$D@@9@51
 0x6d42f0	data	-	?g_default_body_ref@?$t_copy_on_write_ptr@Vt_impl@abstract_adv_actor_details@@@@0V?$t_default_body_ref@Vt_impl@abstract_adv_actor_details@@@copy_on_write_ptr_details@@A
 0x6d4300	data	-	??_B?1???id@?$ctype@G@std@@$D@@9@51

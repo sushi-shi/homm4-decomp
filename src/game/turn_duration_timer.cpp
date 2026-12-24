@@ -14,22 +14,28 @@
 #include "text_window.h"
 #include "va.h"
 
+namespace
+{
+	t_screen_rect get_window_rect(t_adventure_frame const& frame)
+	{
+		if (frame.get_parent()->get_width() == 800)
+			return t_screen_rect(25, 25, 200, 200);
+		return t_screen_rect(70, 25, 300, 225);
+	}
+}
+
 VA(0x008c8f00, 0x30c)
 t_turn_duration_timer::t_turn_duration_timer(t_adventure_frame* frame)
 	: t_idle_processor(0, 250), m_frame(frame), m_seconds(0), m_suspend_count(0)
 {
-	if (m_frame == 0)
+	if (frame == 0)
 		return;
-	m_map = m_frame->get_map();
+	m_map = frame->get_map();
 	m_last_time = get_time();
 
-	t_screen_rect rect;
+	t_screen_rect rect = get_window_rect(*frame);
 
-	if (m_frame->get_parent()->get_width() == 800)
-		rect = t_screen_rect(25, 25, 200, 200);
-	else
-		rect = t_screen_rect(70, 25, 300, 225);
-	m_window = new t_text_window(get_font(rect.height()), rect, m_frame->get_map_window(), "", t_pixel_24(0, 0, 0), false, false);
+	m_window = new t_text_window(get_font(rect.height()), rect, frame->get_map_window(), "", t_pixel_24(0, 0, 0), false, false);
 	m_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	update_text();
 }
@@ -51,11 +57,12 @@ void t_turn_duration_timer::on_idle()
 		return;
 
 	unsigned long time = get_time();
+	unsigned long turn_time = m_map->get_turn_time() + (time - m_last_time);
 
-	m_map->add_turn_time(time - m_last_time);
 	m_last_time = time;
+	m_map->set_turn_time(turn_time);
 	update_text();
-	if (m_map->get_turn_time() > m_map->get_turn_duration_index())
+	if (turn_time > m_map->get_turn_duration_index())
 		on_time_expired();
 }
 
@@ -101,6 +108,9 @@ void t_turn_duration_timer::update_text()
 		seconds = (duration - time) / 1000;
 	if (m_seconds == seconds)
 		return;
-	m_window->set_text(format_string("%d:%02d", seconds / 60, seconds % 60));
+
+	unsigned long minutes = seconds / 60;
+
+	m_window->set_text(format_string("%d:%02d", minutes, seconds % 60));
 	m_seconds = seconds;
 }

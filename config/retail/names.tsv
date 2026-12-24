@@ -70,6 +70,7 @@ rva	kind	unit	name
 0x3aa370	function	-	??0t_network_message@@QAE@H@Z
 0x3ad090	function	-	?show_new_class@@YAXPAVt_hero@@@Z
 0x3ad5a0	function	-	?send_new_class@@YAXPAVt_player@@PAVt_hero@@@Z
+0x3c8510	function	-	?build_tile_color_table@@YAXHAAV?$vector@GV?$allocator@G@std@@@std@@@Z
 0x3c8f10	function	-	?get_show_combat_grid@@YA_NXZ
 0x3c8f20	function	-	?get_show_combat_movement_shading@@YA_NXZ
 0x3c9080	function	-	?set_show_combat_grid@@YAX_N@Z
@@ -370,6 +371,15 @@ rva	kind	unit	name
 0x6bdc29	data	high_scores	__Ios_init
 0x6bdcf8	data	-	??_B?1???g_default_body_ref@?$t_copy_on_write_ptr@V?$vector@Ut_isometric_map_row_data@@$E@@9@51
 0x6bde50	data	-	_k_tile_size
+0x6be5e0	data	map_renderer	_?rects@?3??dirty@t_impl@t_map_renderer@@QAEXABVt_clip_list@@@Z@4V?$vector@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@A
+0x6be5f8	data	map_renderer	_?rects@?1??dirty@t_impl@t_map_renderer@@QAEXABUt_screen_rect@@@Z@4V?$vector@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@A
+0x6be628	data	map_renderer	_?cache@?1???0t_margin_texture_layers@?%C:\Work\game\map_renderer.cpp1786729068@@QAE@XZ@4Vt_bitmap_group_cache@@A
+0x6be638	data	map_renderer	_?cache@?1???0t_border_frame_layers@?%C:\Work\game\map_renderer.cpp1786729068@@QAE@XZ@4Vt_bitmap_group_cache@@A
+0x6be648	data	map_renderer	_?cache@?1??init@t_shroud_bitmap@?%C:\Work\game\map_renderer.cpp1786729068@@AAEXXZ@4Vt_bitmap_group_cache@@A
+0x6be658	data	map_renderer	_k_metatile_size
+0x6be660	data	map_renderer	_k_tile_size
+0x6be668	data	map_renderer	?_Nilrefs@?$_Tree@PBVt_abstract_adventure_map@@U?$pair@QBVt_abstract_adventure_map@@V?$t_counted_ptr@Vt_internal_map_data@map_renderer_details@@@@@std@@U_Kfn@?$map@PBVt_abstract_adventure_map@@V?$t_counted_ptr@Vt_internal_map_data@map_renderer_details@@@@U?$less@PBVt_abstract_adventure_map@@@std@@V?$allocator@V?$t_counted_ptr@Vt_internal_map_data@map_renderer_details@@@@@4@@3@U?$less@PBVt_abstract_adventure_map@@@3@V?$allocator@V?$t_counted_ptr@Vt_internal_map_data@map_renderer_details@@@@@3@@std@@1IA
+0x6be66c	data	map_renderer	?_Nil@?$_Tree@PBVt_abstract_adventure_map@@U?$pair@QBVt_abstract_adventure_map@@V?$t_counted_ptr@Vt_internal_map_data@map_renderer_details@@@@@std@@U_Kfn@?$map@PBVt_abstract_adventure_map@@V?$t_counted_ptr@Vt_internal_map_data@map_renderer_details@@@@U?$less@PBVt_abstract_adventure_map@@@std@@V?$allocator@V?$t_counted_ptr@Vt_internal_map_data@map_renderer_details@@@@@4@@3@U?$less@PBVt_abstract_adventure_map@@@3@V?$allocator@V?$t_counted_ptr@Vt_internal_map_data@map_renderer_details@@@@@3@@std@@1PAU_Node@12@A
 0x6bf888	data	metatile_map	_k_metatile_size
 0x6bf890	data	metatile_map	_k_tile_size
 0x6bf898	data	metatile_texture	_k_metatile_size

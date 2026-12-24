@@ -17,7 +17,9 @@
 #include "artifact_spell_immunity.h"
 #include "attackable_object.h"
 #include "cached_ptr.h"
+#include "can_cast.h"
 #include "combat_actor.h"
+#include "combat_creature_list.h"
 #include "counted_object.h"
 #include "counted_ptr.h"
 #include "creature_ability.h"
@@ -32,7 +34,6 @@
 class t_animated_window;
 class t_animation;
 class t_combat_ai_melee_action;
-class t_combat_creature_list;
 class t_combat_label;
 class t_combat_path_finder;
 class t_spell_effect_window;
@@ -94,7 +95,9 @@ struct t_creature_influence_bonus
 // One end of an influence. Both creatures keep one in a list, and each knows its counterpart there.
 struct t_creature_influence : public t_counted_object, public t_creature_influence_bonus
 {
-	typedef std::list< t_counted_ptr<t_creature_influence> > t_list;
+	class t_list : public std::list< t_counted_ptr<t_creature_influence> >
+	{
+	};
 
 	t_creature_influence(t_creature_influence_bonus const& bonus, t_combat_creature* new_creature);
 
@@ -111,6 +114,7 @@ struct t_combat_creature_ai_data
 {
 	t_combat_creature_ai_data()
 	{
+		is_nudged = false;
 		approximate_lifespan = -1;
 		clear();
 	}
@@ -221,7 +225,15 @@ public:
 	void                     animate_death(bool show, t_combat_action_message const& message);
 	void                     append_handler(t_handler_1<t_combat_creature&> handler);
 	void                     apply_damage(bool show);
-	bool                     can_use_rebirth() const;
+	bool                     can_use_rebirth() const
+	{
+		if (is_active(k_spell_clone) || get_salvageable_bodies() == 0)
+			return false;
+		if (is_active(k_spell_guardian_angel))
+			return true;
+		return has_ability(k_ability_rebirth) && get_spell_points() >= get_spell_cost(k_spell_rebirth)
+		       && can_affect(k_spell_rebirth, *this);
+	}
 	void                     change_active_spell_effect();
 	void                     change_morale(int amount);
 	void                     change_spell_points(int amount);
@@ -395,7 +407,10 @@ public:
 	bool                     is_busy() const;
 	bool                     is_flying() const;
 	bool                     is_incapacitated() const;
-	bool                     is_ranged() const;
+	bool                     is_ranged() const
+	{
+		return has_ability(k_ability_ranged) && get_shots() > 0;
+	}
 	bool                     is_selected() const;
 	bool                     is_waiting() const
 	{
@@ -432,6 +447,11 @@ public:
 	void                     set_animation(t_combat_actor_action_id action);
 	void                     set_animation(t_combat_actor_action_id action, t_combat_action_message const& message);
 	void                     set_animation(t_combat_actor_action_id action, t_direction direction);
+	void                     set_animation(t_combat_actor_action_id action, t_handler_1<t_combat_creature&> handler,
+	                                       t_combat_action_message const& message)
+	{
+		set_animation(action, m_current_direction, handler, message);
+	}
 	void                     set_animation(t_combat_actor_action_id action, t_direction direction,
 	                                       t_combat_action_message const& message);
 	void                     set_animation(t_combat_actor_action_id action, t_direction direction,
@@ -507,7 +527,6 @@ public:
 	void                     use_guardian_angel();
 
 private:
-	typedef std::list< t_counted_ptr<t_combat_creature> > t_creature_list;
 
 	void add_influence(t_combat_creature* target, t_creature_influence_bonus const& bonus);
 	void begin_rebirth();
@@ -568,7 +587,7 @@ private:
 	int                                     m_luck_bonus;
 	t_counted_ptr<t_combat_creature>        m_magic_leech_client;
 	int                                     m_magic_resistance_bonus;
-	t_creature_list                         m_martyr_clients;
+	t_combat_creature_list                  m_martyr_clients;
 	t_counted_ptr<t_combat_creature>        m_martyr_protector;
 	int                                     m_morale; // that of the army
 	int                                     m_morale_bonus;

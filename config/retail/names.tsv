@@ -413,6 +413,7 @@ rva	kind	unit	name
 0x43c020	function	scrollbar	??1t_scrollbar_button@?%C:\Work\game\scrollbar.cpp1417215272@@UAE@XZ
 0x44d570	function	-	?read@@YA_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@AAUt_skill@@@Z
 0x4566e0	function	skill_properties	?size@?$vector@Ut_skill_properties@?%C:\Work\game\skill_properties.cpp284942587@@V?$allocator@Ut_skill_properties@?%C:\Work\game\skill_properties.cpp284942587@@@std@@@std@@QBEIXZ
+0x47b620	function	summon_obstacle	_$E70
 0x47de30	function	-	??4t_string_vector@@QAEAAV0@ABV0@@Z
 0x4a8e30	function	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
 0x4a8e40	function	town_prison_window	??_E?$t_bound_handler_2@Vt_town_prison_window@@PAVt_button@@H@@W7AEPAXI@Z
@@ -1304,6 +1305,14 @@ rva	kind	unit	name
 0x6cede8	data	stationary_combat_object	_k_unknown_battlefield_size_1
 0x6cedf0	data	stationary_combat_object	_k_battlefield_size
 0x6cedf8	data	stationary_combat_object	_k_tile_size
+0x6cee80	data	summon_obstacle	_?models@?1??impact@t_summon_smoke@?%C:\Work\game\summon_obstacle.cpp224705972@@IAEXV?$t_counted_ptr@Vt_combat_creature@@@@Ut_map_point_2d@@@Z@4Vt_combat_actor_model_cache_set@@A
+0x6ceeb0	data	summon_obstacle	_?$S69@?1??impact@t_summon_smoke@?%C:\Work\game\summon_obstacle.cpp224705972@@IAEXV?$t_counted_ptr@Vt_combat_creature@@@@Ut_map_point_2d@@@Z@4EA
+0x6ceed0	data	summon_obstacle	_k_unknown_battlefield_size_4
+0x6ceed8	data	summon_obstacle	_k_half_battlefield_cell
+0x6ceee0	data	summon_obstacle	_k_unknown_battlefield_size_2
+0x6ceee8	data	summon_obstacle	_k_unknown_battlefield_size_1
+0x6ceef0	data	summon_obstacle	_k_battlefield_size
+0x6ceef8	data	summon_obstacle	_k_tile_size
 0x6cef20	data	summoning_spell	_k_unknown_battlefield_size_4
 0x6cef28	data	summoning_spell	_k_half_battlefield_cell
 0x6cef30	data	summoning_spell	_k_unknown_battlefield_size_2

@@ -2009,3 +2009,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "summoning_spell"
 source = "src/game/summoning_spell.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "summon_obstacle"
+source = "src/game/summon_obstacle.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

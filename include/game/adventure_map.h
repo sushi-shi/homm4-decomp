@@ -7,12 +7,8 @@
 
 #include <bitset>
 #include <exception>
-<<<<<<< HEAD
 #include <map>
-||||||| 577da2a
-=======
 #include <streambuf>
->>>>>>> lane/codecs
 #include <string>
 #include <vector>
 
@@ -231,17 +227,12 @@ protected:
 	bool set_players(t_map_header const& header, t_player_setup const* setups);
 
 private:
-<<<<<<< HEAD
 	typedef std::map<unsigned int, t_counted_ptr<t_adventure_object> > t_global_id_map;
-
-||||||| 577da2a
-=======
 	typedef std::vector<t_counted_ptr<t_global_continuous_event> >  t_continuous_event_vector;
 	typedef std::vector<t_counted_ptr<t_global_placed_event> >      t_placed_event_vector;
 	typedef std::vector<t_counted_ptr<t_global_timed_event> >       t_timed_event_vector;
 	typedef std::vector<t_counted_ptr<t_global_triggerable_event> > t_triggerable_event_vector;
 
->>>>>>> lane/codecs
 	struct t_object_node
 	{
 		t_object_node();
@@ -268,12 +259,6 @@ private:
 	char                                  m_unknown_d9[0x13];
 	int                                   m_day;
 	t_default_hero_list                   m_default_heroes;
-<<<<<<< HEAD
-	char                                  m_unknown_120[0x140];
-	t_global_id_map                       m_global_ids;
-||||||| 577da2a
-	char                                  m_unknown_120[0x150];
-=======
 	char                                  m_unknown_120[0x10];
 	t_scenario_cut_scene_info             m_epilogue;
 	char                                  m_unknown_148[0xc8];
@@ -282,8 +267,7 @@ private:
 	int                                   m_first_object_id;
 	char                                  m_unknown_21c[0x40];
 	t_adventure_global_id_factory         m_global_id_factory;
-	char                                  m_unknown_260[0x10];
->>>>>>> lane/codecs
+	t_global_id_map                       m_global_ids;
 	bool                                  m_guards_can_move;
 	char                                  m_unknown_271[7];
 	int                                   m_local_player; // the player at this computer

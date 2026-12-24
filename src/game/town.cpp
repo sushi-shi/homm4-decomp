@@ -712,7 +712,7 @@ std::string t_and::get_text(t_town const* town, bool& found, t_town_building bui
 		if (result.empty())
 			result = text;
 		else if (dynamic_cast<t_requires_building*>(m_requirements[i].get()) != 0)
-			result += "," + text;
+			result += ", " + text;
 		else
 			result += "\n" + text;
 	}
@@ -1905,11 +1905,13 @@ void t_town::display_growth_breakdown_window(t_town_building building, t_window*
 			grail_growth = growth - previous_growth;
 			grail_name = get_traits(k_town_might, k_building_grail).name;
 			needs_decimal = needs_decimal || number_needs_decimal(grail_growth);
+			previous_growth = growth;
 		}
 		else
 			grail_growth = 0;
 		total_growth = growth;
 	}
+	assert(get_growth(building) == total_growth);
 
 	std::string       title;
 	std::string       text;
@@ -3172,7 +3174,10 @@ void t_town::pathing_destination_query(t_adventure_path_point const& point, t_ad
 {
 	if (!has(k_building_shipyard))
 		return;
-	if (finder.get_search_type() == k_path_search_7)
+
+	t_path_search_type type = finder.get_search_type();
+
+	if (type == k_path_search_7)
 	{
 		if (same_team(get_owner(), finder.get_army()->get_owner()))
 			return;
@@ -3186,7 +3191,7 @@ void t_town::pathing_destination_query(t_adventure_path_point const& point, t_ad
 		finder.push(position, point, point.unknown_2c, 0, get_ai()->get_ship_construction_barrier(),
 		            k_army_path_state_2);
 	}
-	else if (finder.get_search_type() == k_path_search_2)
+	else if (type == k_path_search_2)
 	{
 		if (point.unknown_30 != 0)
 			return;
@@ -3199,13 +3204,13 @@ void t_town::pathing_destination_query(t_adventure_path_point const& point, t_ad
 
 		rect.top_left.row = position.row + size.row;
 		rect.top_left.column = position.column - 3;
-		rect.bottom_right.row = rect.top() + 3;
+		rect.bottom_right.row = rect.top_left.row + 3;
 		rect.bottom_right.column = position.column + size.column + 3;
 		add_pathing_destinations(m_map, position.level, point, finder, rect);
 		rect.top_left.row = position.row - 3;
 		rect.top_left.column = position.column + size.column;
 		rect.bottom_right.row = position.row + size.row;
-		rect.bottom_right.column = rect.left() + 3;
+		rect.bottom_right.column = rect.top_left.column + 3;
 		add_pathing_destinations(m_map, position.level, point, finder, rect);
 		rect.top_left.row = position.row;
 		rect.top_left.column = position.column - 3;
@@ -3225,8 +3230,8 @@ static void add_pathing_destinations(t_adventure_map const* map, int level, t_ad
 {
 	t_adv_map_point destination;
 
-	destination.level = level;
 	destination.on_bridge = false;
+	destination.level = level;
 	for (destination.row = rect.top(); destination.row < rect.bottom(); destination.row++)
 	{
 		for (destination.column = rect.left(); destination.column < rect.right(); destination.column++)

@@ -57,8 +57,8 @@ VA(0x0044bae0, 0x15a)
 void t_adv_object_list_image::create_renderer(t_adventure_map const& map, int team, t_screen_point const& size,
                                               t_cached_ptr<t_bitmap_layer> frame)
 {
-	t_adv_map_point position = m_object->get_position();
-	t_map_point_2d  extent = m_object->get_footprint().get_size();
+	t_adv_map_point const& position = m_object->get_position();
+	t_map_point_2d const&  extent = m_object->get_footprint().get_size();
 
 	m_renderer = new t_micro_map_renderer(map, position.level, team, size, frame, t_map_rect_2d(position, extent));
 }
@@ -86,10 +86,12 @@ void t_adv_object_list_image::draw_bar(std::string area_name, std::string bar_na
 
 	for (i = 0; i < count; i++)
 	{
-		if (town->is_legal(buildings[i]))
+		t_town_building building = buildings[i];
+
+		if (town->is_legal(building))
 		{
 			legal_count++;
-			if (town->has(buildings[i]))
+			if (town->has(building))
 				built_count++;
 		}
 	}

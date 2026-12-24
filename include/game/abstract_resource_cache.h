@@ -16,7 +16,7 @@
 #include <string>
 
 class t_progress_handler;
-class t_resource_directory;
+struct t_resource_directory;
 
 class t_abstract_resource_cache_base : public t_cache_base
 {

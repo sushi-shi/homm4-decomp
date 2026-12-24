@@ -35,7 +35,7 @@ public:
 	unsigned char             team[k_player_color_count];       // 255 for a color that is not present
 	t_scenario_cut_scene_info prologue;           // from 24
 	t_scenario_cut_scene_info epilogue;           // from 24
-	std::string               unknown_c4;         // from 27
+	std::string               carryover_description; // from 27
 	bool                      unknown_d4;         // from 29
 };
 

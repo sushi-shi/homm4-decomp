@@ -79,11 +79,12 @@ bool t_dialog_caravan_arrivals::init_dialog(t_creature_array* visiting_army)
 	t_help_block const& shared_help = get_help_block("shared");
 	t_bitmap_layer*     layer = m_bitmaps->find("background");
 	t_window*           background = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	t_window*           window;
 
 	layer = m_bitmaps->find("text scroll");
-	new t_bitmap_layer_window(layer, t_screen_point(0, 0), background, true);
+	window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), background, true);
 	layer = m_bitmaps->find("title scroll");
-	new t_bitmap_layer_window(layer, t_screen_point(0, 0), background, true);
+	window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), background, true);
 
 	t_text_window* text_window;
 
@@ -91,12 +92,12 @@ bool t_dialog_caravan_arrivals::init_dialog(t_creature_array* visiting_army)
 	text_window = new t_text_window(get_font(20), layer->get_rect(), background, replacer(k_text_title),
 	                                t_pixel_24(0, 0, 0), false, false);
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
-	text_window->set_justification(k_justify_center);
+	text_window->set_center_horizontal(true);
 	layer = m_bitmaps->find("text");
 	text_window = new t_text_window(get_font(16), layer->get_rect(), background, replacer(k_text_arrivals),
 	                                t_pixel_24(0, 0, 0), false, false);
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
-	text_window->set_justification(k_justify_center);
+	text_window->set_center_horizontal(true);
 
 	t_button* button;
 
@@ -121,7 +122,7 @@ bool t_dialog_caravan_arrivals::init_dialog(t_creature_array* visiting_army)
 		rings = m_bitmaps->find("single_garrison_rings");
 		layout = t_creature_array_window::k_layout_single;
 	}
-	new t_bitmap_layer_window(layer, t_screen_point(0, 0), background, true);
+	window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), background, true);
 	m_garrison_window = new t_creature_array_window(rings->get_rect().top_left(), m_town.get(), layout, 0, background,
 	                                                m_frame, true, true);
 	if (is_foreign)
@@ -198,7 +199,7 @@ bool t_dialog_caravan_arrivals::init_dialog(t_creature_array* visiting_army)
 
 		t_screen_point offset = point - origin;
 
-		new t_bitmap_layer_window(caravan_background, offset, background, true);
+		window = new t_bitmap_layer_window(caravan_background, offset, background, true);
 		button = new t_button(k_move_to_garrison_button.get(0), point + garrison_offset, background, "");
 		button->set_click_handler(discard_argument<t_button*>(
 			add_argument(bound_handler(*this, &t_dialog_caravan_arrivals::move_to_garrison_clicked), i)));

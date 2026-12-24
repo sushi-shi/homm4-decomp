@@ -4,8 +4,12 @@
 
 #include <streambuf>
 #include <string>
+#include <vector>
 
 #include "player_color.h"
+
+class t_map_header;
+struct t_player_setup;
 
 struct t_campaign_position_choice
 {
@@ -35,5 +39,9 @@ struct t_campaign_position_choice
 	unsigned char count;             // how many can be chosen
 	t_position    positions[k_player_color_count];
 };
+
+// Returns false if the player has cancelled the dialog.
+bool do_campaign_position_choice_dialog(t_campaign_position_choice const& choice, t_map_header const& header,
+                                        std::vector<t_player_setup>& setups);
 
 #endif

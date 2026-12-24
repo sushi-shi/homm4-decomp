@@ -14,6 +14,11 @@ class t_combat_path_finder : public t_combat_path_finder_base
 public:
 	t_combat_path_finder(t_combat_creature const& creature, bool gate_is_open);
 
+	void set_teleporting(bool value)
+	{
+		m_ignores_obstacles = value;
+	}
+
 protected:
 	virtual void generate_paths();
 

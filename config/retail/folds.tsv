@@ -1040,6 +1040,7 @@ rva	name	reason
 0x180ff0	??_E?$t_bound_handler_1@Vt_cinematic_window@@PAVt_window@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in battlefield
 0x1810b0	??_E?$t_bound_handler_1@Vt_dialog_caravan_arrivals@@H@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in battlefield
 0x181400	??1?$t_handler_base_1@AAVt_combat_creature@@@@UAE@XZ	equal bodies and references; the copy that was kept stands in battlefield
+0x181750	??_E?$t_bound_handler_2@Vt_summon_smoke@?%C:\Work\game\summon_obstacle.cpp224705972@@V?$t_counted_ptr@Vt_combat_creature@@@@Ut_map_point_2d@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in battlefield
 0x182f60	??4t_window_list@@QAEAAV0@ABV0@@Z	equal bodies and references; the copy that was kept stands in battlefield
 0x183060	??4?$list@V?$t_counted_ptr@Vt_abstract_combat_object@@@@V?$allocator@V?$t_counted_ptr@Vt_abstract_combat_object@@@@@std@@@std@@QAEAAV01@ABV01@@Z	equal bodies and references; the copy that was kept stands in battlefield
 0x183060	??4?$list@V?$t_counted_ptr@Vt_window@@@@V?$allocator@V?$t_counted_ptr@Vt_window@@@@@std@@@std@@QAEAAV01@ABV01@@Z	equal bodies and references; the copy that was kept stands in battlefield
@@ -1523,6 +1524,8 @@ rva	name	reason
 0x441a00	??1t_tile_info@t_metatile_map@@QAE@XZ	equal bodies and references; the copy that was kept stands in metatile_map
 0x444050	??_E?$t_bound_handler@Vt_cinematic_window@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in shroud_removers
 0x444050	??_E?$t_bound_handler@Vt_dialog_caravan_arrivals@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in shroud_removers
+0x444050	??_E?$t_bound_handler@Vt_teleport_spell@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in shroud_removers
+0x444050	??_E?$t_bound_handler@Vt_summon_smoke@?%C:\Work\game\summon_obstacle.cpp224705972@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in shroud_removers
 0x444070	??1t_delayed_effect@@UAE@XZ	equal bodies and references; the copy that was kept stands in shroud_removers
 0x444070	??1t_handler_base@@UAE@XZ	equal bodies and references; the copy that was kept stands in shroud_removers
 0x4459d0	??0?$map@W4t_spell@@Ut_artifact_spell_immunity@@U?$less@W4t_spell@@@std@@V?$allocator@Ut_artifact_spell_immunity@@@4@@std@@QAE@ABV01@@Z	equal bodies and references; the copy that was kept stands in simulated_combat

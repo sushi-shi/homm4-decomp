@@ -337,7 +337,6 @@ public:
 	// Returns false if the target has resisted.
 	bool                                cast_spell(t_combat_creature const& caster, t_combat_creature& target, t_spell spell,
 	                                               t_combat_action_message const& message, int power);
-	void                                check_gate_close();
 	void                                check_ranged_retaliation(t_combat_creature* attacker, t_combat_creature* target);
 	bool                                check_resistance(t_combat_creature const& caster, t_combat_creature& target, t_spell spell);
 	t_combat_creature*                  creature_hit_test(t_screen_point const& point) const;
@@ -358,7 +357,6 @@ public:
 		return m_spell_cursor_animation;
 	}
 	void                                select_target(t_combat_creature* target);
-	void                                select_targets(t_combat_creature_list const& targets);
 	void                                add_action(t_handler action, bool unknown);
 	void                                add_damage_text(t_combat_creature const& creature, int damage, int losses);
 	void                                add_gate(t_stationary_combat_object* object);
@@ -370,17 +368,10 @@ public:
 		m_window = window;
 	}
 	void                                add_creature_label(t_abstract_combat_object* label);
-	int                                 calculate_surrender_cost(bool defender) const;
-	// Whether the heroes of a side are so much better in diplomacy that the other one has to accept. The name is a guess.
-	bool                                can_force_surrender(bool defender, t_hero*& hero, t_skill& skill) const;
 	bool                                can_place(t_combat_object_base const& object, t_map_point_2d const& position) const;
-	bool                                can_retreat(bool defender, std::string* reason) const;
 	bool                                can_see(t_combat_creature const& creature, t_combat_creature const& target) const;
 	bool                                can_see_cell(t_combat_creature const& creature, t_map_point_2d const& position) const;
-	bool                                can_see_cell(t_combat_creature const& creature, t_map_point_2d const& position,
-	                                                 t_ranged_result& result) const;
 	bool                                can_shoot(t_combat_creature const& creature) const;
-	bool                                can_surrender(bool defender, std::string* reason) const;
 	t_combat_creature_list::iterator    creatures_begin()
 	{
 		return m_creatures.begin();
@@ -390,7 +381,6 @@ public:
 		return m_creatures.end();
 	}
 	void                                end_animation(t_combat_creature& creature);
-	void                                end_walk(t_combat_creature& creature);
 	void                                added(t_attackable_obstacle* obstacle);
 	int                                 compute_terrain_height(t_map_point_2d const& position) const; // in parts of a cell
 	int                                 compute_terrain_height(t_map_point_2d const& position, t_map_point_2d const& size) const;
@@ -403,9 +393,6 @@ public:
 	{
 		return m_stationary_objects.end();
 	}
-	// What the wall does between two points in parts of a cell.
-	t_wall_bonus                        crosses_wall(t_map_point_2d const& start, t_map_point_2d const& end) const;
-	void                                defend(); // ends the turn of the creature
 	bool                                gate_is_blocked() const; // by a creature that stands in it
 	bool                                gate_is_open() const;
 	t_combat_creature*                  get_acting_creature() const;
@@ -433,7 +420,6 @@ public:
 		return m_castle_row;
 	}
 	double                              get_castle_wall_bonus() const;
-	int                                 get_wall_thickness() const; // in cells
 	t_counted_ptr<t_castle_gate>        get_gate() const
 	{
 		return m_gate;
@@ -459,15 +445,6 @@ public:
 	{
 		return *m_escape_data;
 	}
-	// Whether a spell for the cells around one can begin there. The position may change to that of the creature under the mouse.
-	bool                                get_area_range_target(t_combat_creature* creature, t_map_point_2d& position, int radius) const;
-	t_map_point_3d                      get_cell_center(t_map_point_2d const& position) const
-	{
-		t_map_point_3d result(::get_cell_center(position), 0);
-
-		result.height = compute_terrain_height(result);
-		return result;
-	}
 	t_abstract_grail_data_source const& get_grail_data(bool defender) const;
 	std::string                         get_help_text() const
 	{
@@ -483,10 +460,8 @@ public:
 	                                                             bool unknown_2) const;
 	std::list<t_attackable_object*>     get_multi_attack_targets(t_combat_creature const& attacker, t_attackable_object const& target,
 	                                                             t_attack_angle const& angle, bool unknown_1, bool unknown_2) const;
-	long                                get_last_battlefield_id() const;
 	long                                get_new_battlefield_id();
 	t_mouse_window*                     get_new_cursor(t_screen_point point);
-	t_mouse_window*                     get_normal_cursor() const;
 	t_player_color                      get_player_color(bool defender) const;
 	t_player**                          get_players()
 	{
@@ -515,8 +490,6 @@ public:
 	{
 		return (*m_random)(creature_id_1, creature_id_2, purpose) % (maximum - minimum + 1) + minimum;
 	}
-	// The cells near a point where the creature can stand. `radius` is in parts of a cell.
-	t_map_point_2d_list                 get_placement_points(t_map_point_2d const& center, t_combat_creature& creature, int radius);
 	int                                 get_range_factor(t_combat_creature const& creature, t_combat_creature const& target) const;
 	// Who is hit if the creature shoots at the target.
 	t_combat_creature*                  get_ranged_target(t_combat_creature const& creature, t_combat_creature const& target) const;
@@ -540,10 +513,6 @@ public:
 	{
 		return m_map.get_size();
 	}
-	int                                 get_row_end(int row) const
-	{
-		return m_map.get_row_end(row);
-	}
 	t_stationary_combat_object*         get_tower(t_map_point_2d const& position, t_combat_footprint const& footprint) const;
 	t_point_2d<t_rational<int> > const& get_view_ratio() const
 	{
@@ -559,30 +528,18 @@ public:
 		return m_window;
 	}
 	void                                invalidate(t_abstract_combat_object& object) const;
-	bool                                gate_is_blocked() const; // by a creature that stands in it
-	bool                                gate_is_open() const;
 	t_map_point_2d                      get_gate_position() const;
 	t_map_rect_2d                       get_gate_rect() const;
 	// In which directions a creature cannot go from a cell without a fight.
 	void                                get_impeded_angles(t_combat_creature const& creature, t_map_point_2d const& position,
 	                                                       bool* result) const;
-	t_town_image_level                  get_castle_level() const
-	{
-		return m_castle_level;
-	}
-	int                                 get_castle_row() const
-	{
-		return m_castle_row;
-	}
 	bool                                has_gate() const;
 	bool                                is_computer_controlled(bool defender) const;
 	bool                                is_computer_controlled(t_combat_creature const& creature) const;
-	bool                                is_sanctuary_blocked(bool defender) const; // it was cast too short ago
 	bool                                is_sea_battle() const
 	{
 		return m_is_sea_battle;
 	}
-	bool                                is_in_castle(t_map_point_2d const& position) const;
 	bool                                is_valid(t_map_point_2d const& position) const
 	{
 		return m_map.is_valid(position);
@@ -619,15 +576,12 @@ public:
 	void                                place_object(t_counted_ptr<t_abstract_combat_object> object, t_map_point_2d const& position);
 	void                                place_obstacle(t_combat_object_model_cache const& model, t_map_point_2d const& position);
 	void                                preload(t_combat_actor& actor, t_combat_actor_action_id action, t_direction direction);
-	void                                preload_flinch(t_combat_creature& creature);
-	void                                preload_flinch(t_combat_creature& creature, t_direction direction);
 	void                                remove(t_combat_creature* creature);
 	void                                launch_missile(t_missile_type type, t_combat_creature& creature, t_map_point_3d const& start,
 	                                                   t_map_point_3d const& end,
 	                                                   t_handler_2<t_counted_ptr<t_combat_creature>, t_map_point_2d> handler,
 	                                                   t_combat_action_message const& message);
 	long                                get_new_stationary_object_id();
-	void                                place_obstacle(t_combat_object_model_cache const& model, t_map_point_2d const& position);
 	void                                remove_object(t_counted_ptr<t_abstract_combat_object> object);
 	bool                                read(std::streambuf& stream, t_combat_context* context);
 	void                                remove_creature_label(t_abstract_combat_object* label);
@@ -639,13 +593,11 @@ public:
 	}
 	void                                resolve_attacks();
 	void                                right_click(t_screen_point const& point);
-	void                                sanctuary_cast(bool defender);
 	void                                sanctuary_ended(bool defender);
 	void                                set_creature_drawing_order(t_combat_creature& creature);
 	void                                remove_gate(t_stationary_combat_object* object);
 	void                                removed(t_attackable_obstacle* obstacle);
 	void                                set_drawing_order(t_abstract_combat_object& object);
-	void                                move_to_attack(t_abstract_combat_object* target, t_map_point_2d const& position, bool returns);
 	void                                set_retreat_checked(bool defender, bool checked)
 	{
 		m_retreat_checked[defender] = checked;
@@ -672,15 +624,11 @@ public:
 		return m_stationary_objects.end();
 	}
 	t_screen_point                      subcell_to_screen_point(t_map_point_3d const& position) const;
-	void                                surrender(); // of the side that has to act
-	void                                wait_action(); // lets the creature act later in the turn
 	void                                unstamp(t_abstract_combat_object* object, t_combat_footprint const& footprint,
 	                                            t_map_point_2d const& position);
 	void                                update_state();
 	void                                use_town_gate();
 	bool                                write(std::streambuf& stream) const;
-	bool                                begin_move(t_combat_creature& creature, t_combat_path& path, t_map_point_2d position,
-	                                               t_handler_1<t_combat_creature&> handler, t_combat_action_message const& message);
 
 protected:
 	// An action that waits until all animations have ended.
@@ -713,8 +661,6 @@ protected:
 	void                                end_pre_action_animation(t_window* window, t_combat_creature& creature);
 	void                                end_ranged_attack(int unknown);
 	void                                end_strike_and_return(t_combat_creature& creature, t_direction direction);
-	bool                                begin_move(t_combat_creature& creature, t_combat_path& path, t_map_point_2d position,
-	                                               t_handler_1<t_combat_creature&> handler, t_combat_action_message const& message);
 	int                                 get_ranged_damage(t_combat_creature const& creature, t_combat_creature const& target) const;
 	t_map_point_2d                      get_waypoint(t_map_point_2d const& position) const;
 	void                                initialize(int seed);

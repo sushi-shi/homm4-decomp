@@ -3039,20 +3039,18 @@ t_combat_creature_list t_battlefield::get_breath_targets(t_combat_creature const
 	t_map_point_2d                  start;
 	t_map_point_2d                  point;
 	t_map_point_2d                  distance;
-	std::list<t_attackable_object*> checked;
 	t_map_point_2d                  sign;
+	t_map_point_2d                  remainder(0, 0);
 	t_map_point_2d                  offset;
 	t_map_point_2d                  cell;
-	t_map_point_2d                  remainder(0, 0);
-	int                             range;
+	std::list<t_attackable_object*> checked;
 	int                             limit;
 	int                             length;
 
 	start = attacker.get_footprint_center(position);
 	point = start;
 	distance = target.get_object()->get_footprint_center(target_position) - start;
-	range = attacker.get_attack_range();
-	limit = (attacker.get_footprint_size() + range * 2 + 18) * 8;
+	limit = (attacker.get_attack_range() * 2 + attacker.get_footprint_size() + 18) * 8;
 	sign = sign_of(distance);
 	distance = abs(distance);
 	length = distance.column;

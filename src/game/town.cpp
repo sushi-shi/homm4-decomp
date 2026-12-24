@@ -866,7 +866,7 @@ bool t_town::can_buy(t_town_building building) const
 	t_player*               owner = get_owner();
 	t_material_array const& cost = get_traits(m_type, building).cost;
 
-	if (!(owner->get_funds() >= cost))
+	if (owner->get_funds() < cost)
 		return false;
 	return can_build(building);
 }
@@ -880,7 +880,7 @@ bool t_town::can_afford(t_town_building building) const
 	t_player*               owner = get_owner();
 	t_material_array const& cost = get_traits(m_type, building).cost;
 
-	if (!(owner->get_funds() >= cost))
+	if (owner->get_funds() < cost)
 		return false;
 	return true;
 }

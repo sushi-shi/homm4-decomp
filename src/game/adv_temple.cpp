@@ -36,7 +36,7 @@ namespace
 	{
 		k_temple_negative, // nobody can pray here
 		k_temple_empty,    // all have done it
-		k_temple_some,
+		k_temple_some,     // the army also has creatures that cannot
 		k_temple_positive
 	};
 

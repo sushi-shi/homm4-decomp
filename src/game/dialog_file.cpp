@@ -274,7 +274,7 @@ inline bool operator<(t_file_dialog_data const& left, t_file_dialog_data const& 
 	return left.time > right.time;
 }
 
-// Retail bug: the search is never closed.
+// The search is never closed.
 VA(0x006b1280, 0x7b9)
 void t_dialog_file::read_directory(std::string const& path)
 {

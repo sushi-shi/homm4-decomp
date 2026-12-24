@@ -52,7 +52,7 @@ t_town_type t_linkage_data::link_alignment_to_town_type(t_link_alignment alignme
 	case k_link_might:
 		return k_town_might;
 	}
-	return t_town_type(-1);
+	return k_town_none;
 }
 
 VA(0x0075c890, 0x143)

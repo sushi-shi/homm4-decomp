@@ -58,6 +58,8 @@ class t_adventure_object_cache_manager;
 class t_gateway;
 class t_visibility_point;
 class t_adventure_ai;
+class t_adventure_event_base;
+struct t_saved_game_header;
 class t_adventure_frame;
 class t_adventure_map_window;
 class t_adventure_object;
@@ -204,6 +206,7 @@ public:
 	void            process_timed_events(t_adventure_frame* frame);
 	void            resume_turn(t_adventure_frame* frame); // after a combat
 	void            process_triggerable_events(std::string const& name, t_adventure_frame* frame);
+	void            process_placed_events(std::string const& name, t_army& army, t_counted_ptr<t_adventure_object> object);
 	void            remove_by_deletion_marker(std::string const& name); // removes the objects with this marker
 	void            set_boolean_script_variable(std::string const& name, bool value);
 	bool            record_set_owner_event(t_owned_adv_object* object, int player_number);
@@ -307,6 +310,15 @@ public:
 	void            remove(t_town* town);
 	void            add_caravan(t_counted_ptr<t_caravan> caravan);
 	void            remove_caravan(t_counted_ptr<t_caravan> caravan);
+	void            add_caravan(t_counted_ptr<t_caravan> caravan);
+	// The record of the events, for a player who sees the turns of the others again.
+	void                       attach_event_to_state_cache(t_adventure_object* object, t_adventure_event_base* event);
+	t_saved_game_header const& get_event_header();
+	std::list<t_counted_ptr<t_adventure_event_base> > const& get_events_list();
+	bool                       read_and_place_adventure_object(std::streambuf& stream, t_saved_game_header const& header,
+	                                                           t_counted_ptr<t_adventure_object>& object);
+	bool                       write_adventure_object(std::streambuf& stream, t_saved_game_header const& header,
+	                                                  t_adventure_object* object) const;
 	// The ones that the fewest mage guilds have.
 	void add_subterranean_gate(t_counted_ptr<t_adv_subterranean_gate> gate);
 	std::vector<t_counted_ptr<t_adv_subterranean_gate> > const& get_subterranean_gates();

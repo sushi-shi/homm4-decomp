@@ -27,7 +27,8 @@ enum t_combat_random_purpose
 	k_combat_random_block               = 17,
 	k_combat_random_chain_lightning     = 24,
 	k_combat_random_luck                = 27,
-	k_combat_random_morale              = 28
+	k_combat_random_morale              = 28,
+	k_combat_random_panic               = 29
 };
 
 class t_combat_random_number_generator

@@ -374,6 +374,7 @@ public:
 		return m_creatures.end();
 	}
 	void                                end_animation(t_combat_creature& creature);
+	void                                end_walk(t_combat_creature& creature);
 	void                                added(t_attackable_obstacle* obstacle);
 	int                                 compute_terrain_height(t_map_point_2d const& position) const; // in parts of a cell
 	int                                 compute_terrain_height(t_map_point_2d const& position, t_map_point_2d const& size) const;
@@ -654,6 +655,8 @@ public:
 	void                                update_state();
 	void                                use_town_gate();
 	bool                                write(std::streambuf& stream) const;
+	bool                                begin_move(t_combat_creature& creature, t_combat_path& path, t_map_point_2d position,
+	                                               t_handler_1<t_combat_creature&> handler, t_combat_action_message const& message);
 
 protected:
 	// An action that waits until all animations have ended.

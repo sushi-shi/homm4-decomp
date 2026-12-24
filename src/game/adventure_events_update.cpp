@@ -1,0 +1,99 @@
+#include "precompiled.h"
+
+#include "adventure_events_update.h"
+
+#include "adventure_event_functions.h"
+#include "adventure_map.h"
+#include "game_time.h"
+#include "streambuf_operators.h"
+#include "tile_size.h"
+#include "va.h"
+
+VA(0x0049da40, 0x109)
+t_adventure_event_update::t_adventure_event_update()
+	: t_adventure_event_base(k_adventure_event_update)
+{
+	m_old_state = new t_memory_buffer_counted(0);
+	m_new_state = new t_memory_buffer_counted(0);
+}
+
+VA(0x0049dc00, 0x167)
+t_adventure_event_update::t_adventure_event_update(t_adventure_object* object, t_level_map_point_2d position,
+                                                   t_counted_ptr<t_memory_buffer_counted> old_state, bool unknown)
+	: t_adventure_event_base(k_adventure_event_update)
+{
+	m_object_id = object->get_global_id();
+	m_old_state = old_state->clone();
+	m_new_state = t_adventure_event_functions::create_state_cahce_buffer(object);
+	m_position = position;
+	m_unknown_48 = unknown;
+}
+
+VA(0x0049dd70, 0x3f)
+void t_adventure_event_update::execute_event(t_adventure_map* map, t_saved_game_header const& header)
+{
+	t_adventure_object* object = map->get_adventure_object_with_gid(m_object_id);
+
+	if (object == 0)
+		return;
+	t_adventure_event_functions::read_object_from_state_cache(object, m_new_state);
+	// Differs: the game also reads m_unknown_48 here, and does nothing with it.
+	m_end_time = get_time();
+}
+
+VA(0x0049ddb0, 0x34)
+void t_adventure_event_update::undo_event(t_adventure_map* map, t_saved_game_header const& header)
+{
+	t_adventure_object* object = map->get_adventure_object_with_gid(m_object_id);
+
+	if (object == 0)
+		return;
+	t_adventure_event_functions::read_object_from_state_cache(object, m_old_state);
+}
+
+VA(0x0049ddf0, 0x67)
+bool t_adventure_event_update::is_unchanged() const
+{
+	if (m_old_state.get() == 0)
+		return m_new_state.get() == 0;
+	if (m_new_state.get() == 0)
+		return false;
+	return *m_old_state == *m_new_state;
+}
+
+VA(0x0049de60, 0x123)
+bool t_adventure_event_update::read(std::streambuf& stream, int version)
+{
+	m_old_state->clear_buffer();
+	m_new_state->clear_buffer();
+	if (get<int>(stream) != 0)
+		m_old_state->read(stream);
+	if (get<int>(stream) != 0)
+		m_new_state->read(stream);
+	if (version < 55)
+		m_unknown_48 = true;
+	else
+		m_unknown_48 = get<bool>(stream);
+	return t_adventure_event_base::read(stream, version);
+}
+
+VA(0x0049df90, 0x169)
+bool t_adventure_event_update::write(std::streambuf& stream)
+{
+	if (m_old_state.get() != 0)
+	{
+		put<int>(stream, 1);
+		m_old_state->write(stream);
+	}
+	else
+		put<int>(stream, 0);
+	if (m_new_state.get() != 0)
+	{
+		put<int>(stream, 1);
+		m_new_state->write(stream);
+	}
+	else
+		put<int>(stream, 0);
+	put(stream, m_unknown_48);
+	return t_adventure_event_base::write(stream);
+}

@@ -7,7 +7,6 @@
 #define ADVENTURE_PATH_H
 
 #include <streambuf>
-#include <string.h>
 #include <vector>
 
 #include "adv_map_point.h"

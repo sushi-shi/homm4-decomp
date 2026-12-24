@@ -1143,3 +1143,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "creature_icon_window"
 source = "src/game/creature_icon_window.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "skill_button"
+source = "src/game/skill_button.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

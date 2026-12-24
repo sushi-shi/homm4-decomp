@@ -254,7 +254,7 @@ void t_play_combat_flight::compute_distances(int frame)
 	int distance; // that the pictures of the action show
 
 	if (action == k_combat_actor_action_prewalk && frame < frame_count)
-		prewalk_distance = (frame_count - frame) * m_creature.get_prewalk_distance() / frame_count;
+		prewalk_distance = m_creature.get_prewalk_distance() * (frame_count - frame) / frame_count;
 
 	int postwalk_distance = m_creature.get_postwalk_distance();
 

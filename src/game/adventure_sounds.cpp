@@ -293,10 +293,8 @@ t_cached_ptr<t_sound> get_adventure_sound(t_qualified_adv_object_type const& typ
 	return object_sounds.get_sound(type);
 }
 
-// Retail bug: the game never notes that the music plays again. After the first time each return to the game starts the music
-// that played at the first minimization.
-// Retail bug: the two flags are never cleared, so each later return to the game starts again the music that was
-// playing when the window was minimized for the first time.
+// Stops the music and turns the sounds down while another window is active, and undoes both afterwards. The two flags are
+// never cleared, which does no harm: the music is noted anew each time the game stops being active.
 VA(0x00503220, 0x217)
 void handle_adventure_sound_minimization(bool minimized)
 {
@@ -397,7 +395,7 @@ int update_sound(t_level_map_point_2d point, t_managed_sound* sound, bool at_onc
 	return distance;
 }
 
-// An empty pointer in the list would stop the game here and in close_active_sounds; nothing puts one in.
+// With an empty pointer in the list the loop here and the one in close_active_sounds would never end; nothing puts one in.
 VA(0x005039f0, 0x1dc)
 void update_active_sounds(t_level_map_point_2d point, t_adventure_map const& map)
 {

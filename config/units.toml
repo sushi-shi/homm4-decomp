@@ -1588,3 +1588,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "dialog_war_institute"
 source = "src/game/dialog_war_institute.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_altar"
+source = "src/game/dialog_altar.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

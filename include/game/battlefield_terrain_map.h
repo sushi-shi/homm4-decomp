@@ -15,6 +15,12 @@ class t_metatile_map;
 
 class t_battlefield_terrain_tile : public t_abstract_tile
 {
+public:
+	t_battlefield_terrain_tile()
+	{
+		set_terrain(k_terrain_grass);
+		set_terrain_subtype(0);
+	}
 };
 
 class t_battlefield_terrain_tile_vertex : public t_abstract_tile_vertex

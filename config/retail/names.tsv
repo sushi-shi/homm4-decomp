@@ -940,6 +940,12 @@ rva	kind	unit	name
 0x6a13b0	data	battlefield_metrics	_k_unknown_battlefield_size_1
 0x6a13b8	data	battlefield_metrics	_k_battlefield_size
 0x6a13c0	data	battlefield_metrics	_k_tile_size
+0x6a13d0	data	battlefield_terrain_map	_k_unknown_battlefield_size_4
+0x6a13d8	data	battlefield_terrain_map	_k_half_battlefield_cell
+0x6a13e0	data	battlefield_terrain_map	_k_unknown_battlefield_size_2
+0x6a13e8	data	battlefield_terrain_map	_k_unknown_battlefield_size_1
+0x6a13f0	data	battlefield_terrain_map	_k_battlefield_size
+0x6a13f8	data	battlefield_terrain_map	_k_tile_size
 0x6a1408	data	battlefield_window	_k_metatile_size
 0x6a1410	data	battlefield_window	_k_unknown_battlefield_size_4
 0x6a1418	data	battlefield_window	_k_half_battlefield_cell
@@ -1583,6 +1589,7 @@ rva	kind	unit	name
 0x6d4140	data	battlefield_window	?inner_composite_buffer@?CE@??draw_road@draw_terrain_details@@YAXABVt_battlefield_terrain_map@@ABUt_level_map_point_2d@@ABVt_abstract_tile@@ABV?$t_quad@H@@3AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@ABUt_screen_rect@@@Z@4Vt_composite_tile_texture@@A
 0x6d4150	data	battlefield_window	??_B?M@??draw_terrain_transitions@draw_terrain_details@@YAXABVt_battlefield_terrain_map@@ABUt_level_map_point_2d@@ABVt_abstract_tile@@ABV?$t_quad@H@@3AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@ABUt_screen_rect@@@Z@5M@
 0x6d4160	data	battlefield_window	?composite_buffer@?M@??draw_terrain_transitions@draw_terrain_details@@YAXABVt_battlefield_terrain_map@@ABUt_level_map_point_2d@@ABVt_abstract_tile@@ABV?$t_quad@H@@3AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@ABUt_screen_rect@@@Z@4Vt_composite_tile_texture@@A
+0x6d4174	data	battlefield_terrain_map	?light@?1??get_default_light@t_abstract_tile_vertex@@KAHXZ@4HA
 0x6d417a	data	-	??_B?1???id@?$codecvt@DDH@std@@$D@@9@51
 0x6d41e0	data	-	??_B?1???g_default_body_ref@?$t_copy_on_write_ptr@Vt_impl@t_actor_sequence_24@@@@$D@@9@51
 0x6d41e4	data	-	?g_default_body_ref@?$t_copy_on_write_ptr@Vt_impl@t_actor_sequence_24@@@@0V?$t_default_body_ref@Vt_impl@t_actor_sequence_24@@@copy_on_write_ptr_details@@A
@@ -1593,5 +1600,6 @@ rva	kind	unit	name
 0x6d4200	data	-	?g_factory_ptr_table@?$t_expression_type_details@Vt_abstract_script_boolean_expression@@@?%C:\Work\game\abstract_script_expression.cpp183311773@@0PAPBV?$t_abstract_script_expression_factory@Vt_abstract_script_boolean_expression@@@@A
 0x6d4260	data	-	?g_factory_ptr_table@?$t_expression_type_details@Vt_abstract_script_numeric_expression@@@?%C:\Work\game\abstract_script_expression.cpp183311773@@0PAPBV?$t_abstract_script_expression_factory@Vt_abstract_script_numeric_expression@@@@A
 0x6d42b5	data	-	??_B?1???g_default_body_ref@?$t_copy_on_write_ptr@V?$vector@HV?$allocator@H@std@@@$D@@9@51
+0x6d42c0	data	battlefield_terrain_map	?g_default_body_ref@?$t_copy_on_write_ptr@Ut_transition_info@t_abstract_tile@@@@0V?$t_default_body_ref@Ut_transition_info@t_abstract_tile@@@copy_on_write_ptr_details@@A
 0x6d42c4	data	-	??_B?1???g_default_body_ref@?$t_copy_on_write_ptr@Ut_transition_info@t_abstract_tile@@@@$D@@9@51
 0x6d4300	data	-	??_B?1???id@?$ctype@G@std@@$D@@9@51

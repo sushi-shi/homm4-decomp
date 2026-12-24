@@ -2034,3 +2034,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "castle_gate"
 source = "src/game/castle_gate.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "battlefield_terrain_map"
+source = "src/game/battlefield_terrain_map.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

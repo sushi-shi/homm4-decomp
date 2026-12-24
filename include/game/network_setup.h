@@ -140,6 +140,12 @@ private:
 		}
 	};
 
+	// 16 bytes with a string in front, which its destructor shows.
+	struct t_unknown_item
+	{
+		std::string text;
+	};
+
 	enum
 	{
 		k_last_panel = k_player_color_count, // the first one is not used
@@ -214,7 +220,7 @@ private:
 	t_counted_ptr<t_toggle_button>       m_password_button;
 	std::vector<t_player_panel>          m_panels;
 	int                                  m_player_count; // of the map
-	std::vector<std::string>             m_unknown_14c;  // nothing uses these two
+	std::vector<t_unknown_item>          m_unknown_14c;  // nothing uses these two
 	std::map<unsigned long, std::string> m_unknown_15c;
 	std::vector<t_button*>               m_kick_buttons;
 	std::vector<t_text_window*>          m_player_windows; // the names of the other players

@@ -6,6 +6,7 @@
 #ifndef ADVENTURE_PATH_FINDER_H
 #define ADVENTURE_PATH_FINDER_H
 
+#include <limits>
 #include <list>
 #include <queue>
 #include <vector>
@@ -52,7 +53,7 @@ public:
 	t_adventure_path_data const& get_data(t_adv_map_point const& point);
 	// The path is empty if there is none.
 	bool                         get_path(t_adv_map_point point, t_adventure_path& path,
-	                                      unsigned int limit = -1);
+	                                      unsigned int limit = std::numeric_limits<unsigned int>::max());
 	t_path_search_type           get_search_type() const
 	{
 		return m_path_type;

@@ -52,22 +52,27 @@ void t_adv_tree_of_knowledge::activate_trigger(t_army* army, t_adv_map_point con
 	{
 		t_hero* hero = creatures[i].get_hero();
 
-		if (hero == 0 || hero->is_dead())
+		if (hero == 0)
+			continue;
+		if (hero->is_dead())
 			continue;
 		are_dead = false;
 		heroes.push_back(hero);
 		if (!hero->can_add_experience(player))
 			continue;
 		has_learner = true;
-		if (!hero->has_visited(*this))
-			has_buyer = true;
+		if (hero->has_visited(*this))
+			continue;
+		has_buyer = true;
 	}
 
 	t_sound_cache music = get_music_playing();
-	std::string   text;
 
 	stop_music();
 	get_dialog_sound(k_dialog_sound_experience)->play(get_sound_volume(), false, false);
+
+	std::string text;
+
 	if (heroes.size() != 0 && !has_learner)
 	{
 		text = get_text("heroes_full");
@@ -179,8 +184,7 @@ bool t_adv_tree_of_knowledge::write(std::streambuf& stream) const
 {
 	t_single_use_object::write(stream);
 	put<char>(stream, m_cost_type);
-	m_unknown_50.write(stream);
-	return true;
+	return m_unknown_50.write(stream);
 }
 
 void t_adv_tree_of_knowledge::visit(t_hero* hero)

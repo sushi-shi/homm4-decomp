@@ -50,7 +50,7 @@ void t_dialog_mana_vortex::init_dialog(t_creature_array* army, t_creature_array*
 	if (second_army != 0)
 	{
 		layer = m_bitmaps->find("double_ring_background");
-		window = new t_bitmap_layer_window(layer, origin, this, true);
+		new t_bitmap_layer_window(layer, origin, this, true);
 
 		t_screen_point position = m_bitmaps->find("hero_rings_double")->get_rect().top_left() + origin;
 
@@ -70,7 +70,7 @@ void t_dialog_mana_vortex::init_dialog(t_creature_array* army, t_creature_array*
 	else
 	{
 		layer = m_bitmaps->find("single_ring_background");
-		window = new t_bitmap_layer_window(layer, origin, this, true);
+		new t_bitmap_layer_window(layer, origin, this, true);
 
 		t_screen_point position = m_bitmaps->find("hero_rings_single")->get_rect().top_left() + origin;
 
@@ -81,13 +81,13 @@ void t_dialog_mana_vortex::init_dialog(t_creature_array* army, t_creature_array*
 
 	rect = m_bitmaps->find("title")->get_rect() + origin;
 	text_window = new t_text_window(get_font(20), rect, this, title, t_pixel_24(0, 0, 0), false, false);
-	text_window->set_justification(k_justify_center);
+	text_window->set_center_horizontal(true);
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 
 	m_text = text;
 	rect = m_bitmaps->find("text")->get_rect() + origin;
 	text_window = new t_text_window(get_font(16), rect, this, m_text, t_pixel_24(0, 0, 0), false, false);
-	text_window->set_justification(k_justify_center);
+	text_window->set_center_horizontal(true);
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	m_result_text = result_text;
 
@@ -98,7 +98,7 @@ void t_dialog_mana_vortex::init_dialog(t_creature_array* army, t_creature_array*
 	window = new t_bitmap_layer_window(layer, rect.top_left(), this, true);
 	rect = m_bitmaps->find("icon_text")->get_rect() + origin;
 	m_gain_window = new t_text_window(get_font(16), rect, this, "", t_pixel_24(0, 0, 0), false, false);
-	m_gain_window->set_justification(k_justify_center);
+	m_gain_window->set_center_horizontal(true);
 	m_gain_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 
 	t_help_block const& help = get_help_block("shared");
@@ -143,7 +143,8 @@ void t_dialog_mana_vortex::init_dialog(t_creature_array* army, t_creature_array*
 		}
 		if (second_army != 0)
 		{
-			hero = (*second_army)[i].get_hero();
+			t_hero* hero = (*second_army)[i].get_hero();
+
 			if (hero != 0)
 			{
 				int gain = hero->get_maximum_spell_points() * 2 - hero->get_spell_points();
@@ -179,23 +180,22 @@ void t_dialog_mana_vortex::close_click(t_button* button)
 	{
 		m_modal_result = 0;
 		close(true);
+		return;
 	}
-	else
-	{
-		t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(0);
-		int                           spell_points = hero->get_maximum_spell_points() * 2;
-		int                           gain = spell_points - hero->get_spell_points();
 
-		hero->set_spell_points(spell_points);
-		dialog->set_text(m_result_text, k_justify_center);
-		dialog->add_ok_button();
-		dialog->add_spell_points(gain);
-		dialog->add_creature(*hero, false);
-		dialog->open(false);
-		dialog->run_modal(false);
-		m_modal_result = 1;
-		close(true);
-	}
+	t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(0);
+	int                           maximum = hero->get_maximum_spell_points();
+	int                           gain = maximum * 2 - hero->get_spell_points();
+
+	hero->set_spell_points(maximum * 2);
+	dialog->set_text(m_result_text, k_justify_center);
+	dialog->add_ok_button();
+	dialog->add_spell_points(gain);
+	dialog->add_creature(*hero, false);
+	dialog->open(false);
+	dialog->run_modal(false);
+	m_modal_result = 1;
+	close(true);
 }
 
 void t_dialog_mana_vortex::cancel_click(t_button* button)

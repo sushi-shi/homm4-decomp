@@ -40,6 +40,7 @@
 #include "dialog_choose_lord.h"
 #include "dialog_creature_portal.h"
 #include "dialog_mana_vortex.h"
+#include "enum_operators.h"
 #include "external_string.h"
 #include "font.h"
 #include "foreign_creature_array_window_controls.h"
@@ -310,14 +311,14 @@ namespace
 VA(0x008ab0d0, 0x270)
 t_backdrop_caches::t_backdrop_caches(double scale)
 {
-	std::string name;
-	int         town;
-	int         terrain;
+	std::string    name;
+	t_town_type    town;
+	t_terrain_type terrain;
 
 	m_scale = scale;
-	for (town = 0; town < k_town_type_count; town++)
+	for (town = t_town_type(0); town < k_town_type_count; enum_incr(town))
 	{
-		for (terrain = k_terrain_grass; terrain <= k_terrain_subterranean; terrain++)
+		for (terrain = k_terrain_grass; terrain <= k_terrain_subterranean; enum_incr(terrain))
 		{
 			name = "town.";
 			name += k_town_keyword[town];
@@ -325,7 +326,11 @@ t_backdrop_caches::t_backdrop_caches(double scale)
 			name += k_terrain_keyword[terrain];
 			m_caches[town][terrain] = t_bitmap_group_cache(name, scale);
 		}
-		std::fill_n(&m_caches[town][k_terrain_river], k_terrain_count - k_terrain_river, m_caches[town][k_terrain_grass]);
+		while (terrain < k_terrain_count)
+		{
+			m_caches[town][terrain] = m_caches[town][k_terrain_grass];
+			enum_incr(terrain);
+		}
 		m_caches[town][k_terrain_water] = m_caches[town][k_terrain_sand];
 		m_caches[town][k_terrain_river] = m_caches[town][k_terrain_sand];
 		m_caches[town][k_terrain_lava] = m_caches[town][k_terrain_volcanic];
@@ -337,10 +342,10 @@ VA(0x008ab340, 0x276)
 t_layout_array::t_layout_array(double scale)
 {
 	std::string name;
-	int         town;
+	t_town_type town;
 
 	m_scale = scale;
-	for (town = 0; town < k_town_type_count; town++)
+	for (town = t_town_type(0); town < k_town_type_count; enum_incr(town))
 	{
 		name = "town.";
 		name += k_town_keyword[town];
@@ -353,26 +358,23 @@ t_layout_array::t_layout_array(double scale)
 VA(0x008ab800, 0x2ef)
 t_town_animation_array::t_town_animation_array(double scale)
 {
-	std::string name;
-	std::string prefix;
-	int         town;
-	int         building;
+	std::string     name;
+	std::string     prefix;
+	t_town_type     town;
+	t_town_building building;
 
 	m_scale = scale;
-	for (town = 0; town < k_town_type_count; town++)
+	for (town = t_town_type(0); town < k_town_type_count; enum_incr(town))
 	{
 		prefix = "town.";
 		prefix += k_town_keyword[town];
 		prefix += ".";
-		for (building = 0; building < k_town_building_count; building++)
+		for (building = t_town_building(0); building < k_town_building_count; enum_incr(building))
 		{
-			t_town_type     type = static_cast<t_town_type>(town);
-			t_town_building town_building = static_cast<t_town_building>(building);
-
-			if (!is_legal(type, town_building) && building != k_building_grail)
+			if (!is_legal(town, building) && building != k_building_grail)
 				continue;
 			name = prefix;
-			name += get_traits(type, town_building).layer_name;
+			name += get_traits(town, building).layer_name;
 			m_caches[town][building] = t_scaled_animation_cache(name, scale);
 			m_highlights[town][building] = t_adjusted_animation_cache(m_caches[town][building], k_highlight_brightness);
 		}
@@ -490,7 +492,7 @@ inline void t_town_window::update_creature_windows()
 		m_army_window->update(false);
 }
 
-inline t_screen_point t_town_window::get_background_origin() const
+inline t_screen_point t_town_window::get_interface_origin() const
 {
 	return to_client(m_background->get_screen_rect().top_left());
 }
@@ -531,7 +533,10 @@ t_town_window::t_town_window(t_town* town, t_army* army, t_adventure_frame* fram
 
 		army = selector.choose_visiting_army(town);
 	}
-	set_town_music(town->get_type());
+
+	t_town_type type = town->get_type();
+
+	set_town_music(type);
 	m_army = army;
 	dialog = new t_progress_bar_dialog(frame, "");
 	handler = dialog->get_handler();
@@ -552,6 +557,9 @@ t_town_window::t_town_window(t_town* town, t_army* army, t_adventure_frame* fram
 	handler->increment_maximum(get_load_time(town));
 	m_bitmaps = interface_cache->get(handler);
 
+	// Evidence: the debug build of 2002 constructs a point here that nothing reads.
+	t_screen_point position;
+
 	layer = m_bitmaps->find("background");
 
 	t_screen_point origin = layer->get_rect().top_left();
@@ -563,6 +571,7 @@ t_town_window::t_town_window(t_town* town, t_army* army, t_adventure_frame* fram
 	m_material_display.init(m_bitmaps, &town->get_map()->get_local_player(), origin, m_background);
 
 	t_screen_rect rect;
+	t_screen_rect frame_rect;
 
 	rect = m_bitmaps->find("town_name")->get_rect();
 	m_name_window = new t_text_window(get_font(rect.height()), rect, this, "", t_pixel_24(0, 0, 0), false, false);
@@ -582,9 +591,7 @@ t_town_window::t_town_window(t_town* town, t_army* army, t_adventure_frame* fram
 
 	m_town_list->set_town_list(player.get_towns(), player.get_team());
 	m_town_list->attach(scrollbar);
-
-	t_screen_rect frame_rect = g_small_town_list_bitmaps.get()->find("frame")->get_rect();
-
+	frame_rect = g_small_town_list_bitmaps.get()->find("frame")->get_rect();
 	scrollbar->set_page_size(rect.height() / frame_rect.height());
 	create_creature_detail();
 	set_detail_mode(true);
@@ -625,17 +632,16 @@ VA(0x008ad9d0, 0xe84)
 void t_town_window::create_buttons()
 {
 	t_handler_1<t_button*> handler;
-	t_screen_point         origin = get_background_origin();
+	t_screen_point         position;
+	t_screen_point         origin = get_interface_origin();
 	t_help_block const&    shared_help = get_help_block("shared");
 	t_help_block const&    help = get_help_block("town_screen");
 	t_bitmap_layer const*  layer;
-	t_screen_rect          rect;
-	t_screen_point         position;
 	t_button*              button;
 
 	layer = m_bitmaps->find("ok_button");
-	rect = layer->get_rect();
-	button = new t_button(g_ok_button.get(), rect.top_left() - origin, m_background, "");
+	position = layer->get_rect().top_left();
+	button = new t_button(g_ok_button.get(), position - origin, m_background, "");
 	button->set_click_handler(bound_handler(*this, &t_town_window::close_click));
 	button->add_hotkey(t_key_event(k_key_enter, 0));
 	set_help(button, shared_help, "ok");
@@ -672,8 +678,8 @@ void t_town_window::create_buttons()
 	set_help(m_move_down_button, shared_help, "move_garrison_to_adjacent");
 
 	layer = m_bitmaps->find("lord_portrait");
-	rect = layer->get_rect();
-	m_lord_button = new t_button(rect.top_left(), this);
+	position = layer->get_rect().top_left();
+	m_lord_button = new t_button(position, this);
 	m_lord_button->set_click_handler(
 		discard_argument<t_button*>(bound_handler(*this, &t_town_window::choose_lord).get()));
 	m_lord_button->add_hotkey(t_key_event(k_hotkeys_lordship.c_str()[0], 0));
@@ -689,7 +695,8 @@ void t_town_window::create_buttons()
 VA(0x008ae890, 0x4be)
 void t_town_window::create_building_image(t_town_building building, int index)
 {
-	t_building_traits const& traits = get_traits(m_town->get_type(), building);
+	t_town_type              type = m_town->get_type();
+	t_building_traits const& traits = get_traits(type, building);
 
 	if (traits.layer_name == 0)
 		return;
@@ -713,16 +720,15 @@ void t_town_window::create_building_image(t_town_building building, int index)
 	if (highlight != 0)
 		rect = get_extent(rect, highlight->get_rect());
 
+	t_screen_point position = rect.top_left();
 	// Evidence: the function computes this point and does nothing with it.
-	t_screen_point           origin = to_client(m_backdrop_window->get_screen_rect().top_left());
-	t_button*                button = new t_button(rect.top_left(), m_backdrop_window);
-	t_blended_bitmap_window* image;
+	t_screen_point origin = to_client(m_backdrop_window->get_screen_rect().top_left());
+	t_button*      button = new t_button(position, m_backdrop_window);
 
 	button->set_visible(false);
 	m_building_buttons[building] = button;
-	image = new t_blended_bitmap_window(layer, -rect.top_left(), button, true, 15);
-	m_building_images[building] = image;
-	button->set_released_image(image);
+	m_building_images[building] = new t_blended_bitmap_window(layer, -position, button, true, 15);
+	button->set_released_image(m_building_images[building]);
 	button->set_help_balloon_text(traits.name);
 	if (shadow != 0)
 	{
@@ -732,7 +738,7 @@ void t_town_window::create_building_image(t_town_building building, int index)
 	}
 	if (highlight != 0)
 	{
-		m_highlights[building] = new t_bitmap_layer_window(highlight, -rect.top_left(), button, true);
+		m_highlights[building] = new t_bitmap_layer_window(highlight, -position, button, true);
 		button->set_highlighted_image(m_highlights[building]);
 	}
 }
@@ -746,15 +752,14 @@ void t_town_window::create_building_windows()
 
 	for (i = 0; i < k_town_building_count; i++)
 	{
-		if (m_building_buttons[i] != 0)
-		{
-			m_building_buttons[i]->close(true);
-			if (m_shadows[i] != 0)
-				m_shadows[i]->close(true);
-			m_animations[i] = 0;
-			m_building_buttons[i] = 0;
-			m_shadows[i] = 0;
-		}
+		if (m_building_buttons[i] == 0)
+			continue;
+		m_building_buttons[i]->close(true);
+		if (m_shadows[i] != 0)
+			m_shadows[i]->close(true);
+		m_animations[i] = 0;
+		m_building_buttons[i] = 0;
+		m_shadows[i] = 0;
 	}
 
 	t_town_drawing_order const& order = get_drawing_order(type);
@@ -768,12 +773,10 @@ void t_town_window::create_building_windows()
 	{
 		if (m_building_buttons[i] != 0)
 		{
-			t_town_building building = static_cast<t_town_building>(i);
-
-			m_building_buttons[i]->set_click_handler(
-				add_2nd_argument(bound_handler(*this, &t_town_window::describe_building), building));
-			m_building_buttons[i]->set_right_click_handler(
-				add_2nd_argument(bound_handler(*this, &t_town_window::describe_building), building));
+			m_building_buttons[i]->set_click_handler(add_2nd_argument(
+				bound_handler(*this, &t_town_window::describe_building), static_cast<t_town_building>(i)));
+			m_building_buttons[i]->set_right_click_handler(add_2nd_argument(
+				bound_handler(*this, &t_town_window::describe_building), static_cast<t_town_building>(i)));
 		}
 	}
 	for (i = k_building_village_hall; i <= k_building_city_hall; i++)
@@ -854,7 +857,7 @@ void t_town_window::create_buildings()
 	m_vanishing_buildings.clear();
 	for (i = 0; i < k_town_building_count; i++)
 	{
-		if (m_visible_buildings.test(i))
+		if (m_visible_buildings[i])
 			m_visible_buildings &= ~get_replaced_buildings(static_cast<t_town_building>(i));
 	}
 	for (i = 0; i < k_town_building_count; i++)
@@ -863,7 +866,7 @@ void t_town_window::create_buildings()
 
 		if (button == 0)
 			continue;
-		if (m_visible_buildings.test(i))
+		if (m_visible_buildings[i])
 			fade_in(static_cast<t_town_building>(i), true);
 		else
 		{
@@ -879,7 +882,7 @@ void t_town_window::create_buildings()
 VA(0x008af750, 0x80f)
 void t_town_window::create_creature_detail()
 {
-	t_screen_point        origin = get_background_origin();
+	t_screen_point        origin = get_interface_origin();
 	t_screen_point        text_origin;
 	t_screen_point        icon_origin;
 	t_bitmap_layer const* layer;
@@ -967,7 +970,7 @@ void t_town_window::create_garrison_window()
 	t_screen_rect                     rect;
 	t_handler                         handler;
 	t_adventure_map*                  map = m_town->get_map();
-	t_screen_point                    origin = get_background_origin();
+	t_screen_point                    origin = get_interface_origin();
 	t_bitmap_layer const*             display_layer = m_bitmaps->find("army_display");
 	int                               player_number = map->get_local_player_number();
 	bool                              is_foreign = m_town->get_owner_number() != player_number || !m_frame->can_act();
@@ -1188,7 +1191,10 @@ void t_town_window::build_all()
 	if (m_army != 0)
 		m_army->get_creatures().learn_spells(m_town);
 	m_town->check_bonus_buildings(m_army, this, true);
-	update_creature_windows();
+	if (m_garrison_window != 0)
+		m_garrison_window->update(false);
+	if (m_army_window != 0)
+		m_army_window->update(false);
 	update_nobility_display();
 }
 
@@ -1328,10 +1334,7 @@ void t_town_window::town_menu(t_button* button)
 		handler = bound_handler(*this, &t_town_window::build_all);
 		menu->add_item(k_menu_build_all_buildings, handler, "");
 	}
-
-	t_screen_rect rect = button->get_screen_rect();
-
-	menu->open(to_client(rect.top_left()));
+	menu->open(to_client(button->get_screen_rect()).top_left());
 }
 
 VA(0x008b3c40, 0x1b)
@@ -1351,7 +1354,7 @@ inline t_layout_array& get_layout_array()
 {
 	DATA(0x00ad0858)
 	static std::vector<t_layout_array> layout_arrays;
-	double                             scale = get_main_window_rect().width() * k_scale_per_pixel;
+	double                             scale = get_scale_factor();
 	int                                i;
 
 	for (i = 0; i < layout_arrays.size(); i++)
@@ -1381,10 +1384,10 @@ static t_town_animation_array& get_animation_array()
 {
 	DATA(0x00ad0830)
 	static std::list<t_town_animation_array>    animation_arrays;
-	double                                      scale = get_main_window_rect().width() * k_scale_per_pixel;
+	double                                      scale = get_scale_factor();
 	std::list<t_town_animation_array>::iterator array;
 
-	for (array = animation_arrays.begin(); array != animation_arrays.end(); ++array)
+	for (array = animation_arrays.begin(); array != animation_arrays.end(); array++)
 	{
 		if (array->get_scale() == scale)
 			break;
@@ -1392,7 +1395,7 @@ static t_town_animation_array& get_animation_array()
 	if (array == animation_arrays.end())
 	{
 		animation_arrays.push_front(t_town_animation_array(scale));
-		return animation_arrays.front();
+		array = animation_arrays.begin();
 	}
 	return *array;
 }
@@ -1417,10 +1420,11 @@ static t_window* create_animation_window(t_abstract_cache<t_animation>* cache, t
 {
 	t_cached_ptr<t_animation> animation = cache->get();
 	t_bitmap_layer const&     first_layer = (*animation)[0];
+	t_screen_point            offset; // Evidence: the debug build of 2002 constructs it; nothing reads it.
 	t_bitmap_layer const*     frame = animation->get_frame(0);
 	t_screen_rect             animation_rect = animation->get_rect();
-	t_screen_rect             rect;
 	t_window*                 window = old_window;
+	t_screen_rect             rect;
 
 	rect = animation_rect - first_layer.get_rect().top_left();
 	rect = old_window->to_screen(rect);
@@ -1445,8 +1449,7 @@ static t_window* create_animation_window(t_abstract_cache<t_animation>* cache, t
 			t_screen_rect extent = get_extent(old_rect, rect);
 
 			window = new t_window(rect, t_window::k_invisible, button);
-			origin = -animation_rect.top_left();
-			origin = origin - extent.top_left() + rect.top_left();
+			origin = -animation_rect.top_left() - extent.top_left() + rect.top_left();
 			old_window->set_visible(false);
 			new t_bitmap_layer_window(old_window->get_bitmap(), origin, window, true);
 		}
@@ -1464,7 +1467,8 @@ bool t_town_window::add_animation(t_town_building building)
 	t_scaled_animation_cache  cache;
 	t_town_type               type = m_town->get_type();
 	t_layout_cache            layout = get_layout_cache(type);
-	t_screen_point            origin = layout.get_unscaled_origin(get_traits(type, building).layer_name);
+	t_building_traits const&  traits = get_traits(type, building);
+	t_screen_point            origin = layout.get_unscaled_origin(traits.layer_name);
 	t_cached_ptr<t_animation> animation;
 
 	cache = get_animation(type, building);
@@ -1475,10 +1479,12 @@ bool t_town_window::add_animation(t_town_building building)
 	if (animation == 0)
 		return false;
 
-	t_button*      button = m_building_buttons[building];
-	t_screen_point position = m_backdrop_window->to_client(m_building_images[building]->get_screen_rect().top_left());
-	t_window*      window;
+	t_button*                button = m_building_buttons[building];
+	t_blended_bitmap_window* image = m_building_images[building];
+	t_screen_point           position = image->get_screen_rect().top_left();
+	t_window*                window;
 
+	position = m_backdrop_window->to_client(position);
 	window = create_animation_window(&cache, button, m_building_images[building], -position);
 	m_animations[building] = window;
 	if (window != m_building_images[building])
@@ -1494,13 +1500,10 @@ VA(0x008b4a80, 0x207)
 void t_town_window::buy_building(t_button* button)
 {
 	t_counted_ptr<t_buy_building_window> window = new t_buy_building_window(m_town, this, m_frame);
-	int                                  result = window->run_modal(false);
+	t_town_building                      building = static_cast<t_town_building>(window->run_modal(false));
 
-	if (result == k_building_none)
+	if (building == k_building_none)
 		return;
-
-	t_town_building building = static_cast<t_town_building>(result);
-
 	get_adventure_sound(k_adventure_sound_town_build)->play(get_sound_volume(), false, false);
 	m_town->buy_building(building);
 	if (m_army != 0)
@@ -1536,30 +1539,28 @@ void t_town_window::fade_in(t_town_building building, bool at_once)
 		m_shadows[building]->set_visible(true);
 	}
 	m_appearing_buildings.insert(building);
-	for (i = k_building_village_hall; i < k_town_building_count; i = static_cast<t_town_building>(i + 1))
+	for (i = k_building_village_hall; i < k_town_building_count; enum_incr(i))
 	{
-		if (!get_replaced_buildings(building).test(i))
-			continue;
-		if (!m_visible_buildings.test(i))
-			continue;
-
-		t_blended_bitmap_window* shadow = m_shadows[i];
-
-		if (at_once)
+		if (get_replaced_buildings(building).test(i) && m_visible_buildings[i])
 		{
-			m_building_buttons[i]->set_visible(false);
-			if (shadow != 0)
-				shadow->set_visible(false);
-		}
-		else
-			m_vanishing_buildings.insert(i);
-		m_visible_buildings.reset(i);
-		if (m_appearing_buildings.count(i) != 0)
-		{
-			m_appearing_buildings.erase(i);
-			m_building_buttons[i]->set_visible(false);
-			if (shadow != 0)
-				shadow->set_visible(false);
+			t_blended_bitmap_window* shadow = m_shadows[i];
+
+			if (at_once)
+			{
+				m_building_buttons[i]->set_visible(false);
+				if (shadow != 0)
+					shadow->set_visible(false);
+			}
+			else
+				m_vanishing_buildings.insert(i);
+			m_visible_buildings.reset(i);
+			if (m_appearing_buildings.count(i) != 0)
+			{
+				m_appearing_buildings.erase(i);
+				m_building_buttons[i]->set_visible(false);
+				if (shadow != 0)
+					shadow->set_visible(false);
+			}
 		}
 	}
 }
@@ -1568,18 +1569,21 @@ VA(0x008b4f30, 0x194)
 void t_town_window::do_fade()
 {
 	bool                                animation_added = false; // one in each step, because it takes time
-	std::set<t_town_building>::iterator iterator;
+	std::set<t_town_building>::iterator iterator = m_appearing_buildings.begin();
 
-	for (iterator = m_appearing_buildings.begin(); iterator != m_appearing_buildings.end();)
+	while (iterator != m_appearing_buildings.end())
 	{
 		t_town_building          building = *iterator++;
 		t_blended_bitmap_window* image = m_building_images[building];
 
 		if (image->get_alpha() < 15)
 		{
+			t_blended_bitmap_window* shadow;
+
 			image->set_alpha(image->get_alpha() + 1);
-			if (m_shadows[building] != 0)
-				m_shadows[building]->set_alpha(m_shadows[building]->get_alpha() + 1);
+			shadow = m_shadows[building];
+			if (shadow != 0)
+				shadow->set_alpha(shadow->get_alpha() + 1);
 		}
 		if (image->get_alpha() == 15 && !animation_added)
 		{
@@ -1613,7 +1617,8 @@ VA(0x008b50d0, 0x39d)
 void t_town_window::buy_creatures(t_button* button, t_creature_type type)
 {
 	t_counted_ptr<t_recruit_dialog> dialog;
-	t_material_array const&         funds = m_town->get_map()->get_local_player().get_funds();
+	t_player&                       player = m_town->get_map()->get_local_player();
+	t_material_array const&         funds = player.get_funds();
 	int                             available = m_town->get_population(type);
 
 	if (!m_frame->can_act())
@@ -1626,22 +1631,23 @@ void t_town_window::buy_creatures(t_button* button, t_creature_type type)
 		ok_dialog(k_buy_creatures_not_owner, true, "", false);
 		return;
 	}
-	if (check_garrison_space(m_town, type))
-	{
-		int discount = get_recruitment_discount();
-		int cost = ((100 - discount) * get_traits(type).cost[k_gold] + 50) / 100;
+	if (!check_garrison_space(m_town, type))
+		return;
 
-		dialog = new t_recruit_dialog(this, m_frame, type, available, funds, cost);
-		if (dialog->run_modal(false) == 0)
-			return;
-		m_town->hire_creatures(type, dialog->get_amount(), cost);
-		m_garrison_window->update(false);
-		m_town->check_bonus_buildings(m_army, this, true);
-		m_garrison_window->update(false);
-		m_material_display.update();
-		set_dwelling_icons();
-		m_garrison_window->select_creature(m_town->get_garrison().find(type));
-	}
+	int discount = get_recruitment_discount();
+	int cost = get_traits(type).cost[k_gold];
+
+	cost = ((100 - discount) * cost + 50) / 100;
+	dialog = new t_recruit_dialog(this, m_frame, type, available, funds, cost);
+	if (dialog->run_modal(false) == 0)
+		return;
+	m_town->hire_creatures(type, dialog->get_amount(), cost);
+	m_garrison_window->update(false);
+	m_town->check_bonus_buildings(m_army, this, true);
+	m_garrison_window->update(false);
+	m_material_display.update();
+	set_dwelling_icons();
+	m_garrison_window->select_creature(m_town->get_garrison().find(type));
 }
 
 DATA(0x00ad0698)
@@ -1852,32 +1858,37 @@ void t_town_window::set_new_town(t_town* town, t_progress_handler* handler)
 		t_bitmap_group::iterator layer_ptr = m_backdrop->begin();
 		t_bitmap_layer*          layer = (*layer_ptr).get();
 		t_bitmap_layer*          town_image;
-		t_screen_rect            rect;
-		int                      top;
+		t_screen_point           origin;
 
 		layer_ptr++;
 		town_image = m_bitmaps->find("town_image");
-		rect = town_image->get_rect();
-		top = rect.bottom - layer->get_height();
+		origin.y = town_image->get_rect().bottom - layer->get_height();
+		origin.x = 0;
 
 		if (m_backdrop_window != 0)
 			m_backdrop_window->set_bitmap(layer, false);
 		else
 		{
-			m_backdrop_window = new t_bitmap_layer_window(layer, t_screen_point(0, top), this, true);
+			m_backdrop_window = new t_bitmap_layer_window(layer, origin, this, true);
 			m_backdrop_window->move_to_back();
 		}
 		if (old_type != type)
 			create_building_windows();
 
-		t_window_list::iterator window;
+		t_window_list::iterator window = m_backdrop_layers.begin();
 
-		for (window = m_backdrop_layers.begin(); window != m_backdrop_layers.end(); window++)
+		while (window != m_backdrop_layers.end())
+		{
 			(*window)->close(true);
+			window++;
+		}
 		m_backdrop_layers.clear();
-		for (; layer_ptr != m_backdrop->end(); layer_ptr++)
+		while (layer_ptr != m_backdrop->end())
+		{
 			m_backdrop_layers.push_back(
 				new t_bitmap_layer_window((*layer_ptr).get(), t_screen_point(0, 0), m_backdrop_window, true));
+			layer_ptr++;
+		}
 	}
 	create_buildings();
 }
@@ -1902,15 +1913,16 @@ void t_town_window::set_town(t_town* town)
 VA(0x008b6d90, 0x77a)
 void t_town_window::create_dwelling_icons()
 {
-	t_screen_point  origin = get_background_origin();
+	t_screen_point  origin = get_interface_origin();
 	t_screen_rect   text_rect;
-	t_screen_rect   portrait_rect;
+	t_screen_point  portrait_origin;
+	t_screen_point  position;
 	t_bitmap_layer* inset_layer;
 	t_bitmap_layer* layer;
 	int             i;
 
 	m_creature_rings = g_creature_rings.get();
-	portrait_rect = m_creature_rings->find("portrait")->get_rect();
+	portrait_origin = m_creature_rings->find("portrait")->get_rect().top_left();
 	inset_layer = m_creature_rings->find("inset");
 	layer = m_creature_rings->find("inset_text");
 	text_rect = layer->get_rect() - inset_layer->get_rect().top_left();
@@ -1920,26 +1932,25 @@ void t_town_window::create_dwelling_icons()
 		if (layer == 0)
 			continue;
 
-		t_screen_point point = layer->get_rect().top_left() - origin;
+		t_dwelling_icon& icon = m_dwelling_icons[i];
 
-		m_dwelling_icons[i].button = new t_button(point, m_background);
-		m_dwelling_icons[i].portrait
-			= new t_bitmap_layer_cache_window(t_cached_ptr<t_bitmap_layer>(), t_screen_point(0, 0),
-			                                  m_dwelling_icons[i].button, true);
-		m_dwelling_icons[i].button->set_released_image(m_dwelling_icons[i].portrait);
+		position = layer->get_rect().top_left() - origin;
+		icon.button = new t_button(position, m_background);
+		icon.portrait
+			= new t_bitmap_layer_cache_window(t_cached_ptr<t_bitmap_layer>(), t_screen_point(0, 0), icon.button, true);
+		icon.button->set_released_image(icon.portrait);
 	}
 	layer = m_bitmaps->find("creature_portrait_rings");
 	if (layer != 0)
 		new t_bitmap_layer_window(layer, -origin, m_background, true);
 	for (i = 0; i < k_dwelling_icon_count; i++)
 	{
-		if (m_dwelling_icons[i].portrait == 0)
-			continue;
-
 		t_dwelling_icon& icon = m_dwelling_icons[i];
-		t_screen_point   point = m_background->to_client(icon.button->get_screen_rect().top_left());
 
-		icon.inset = new t_bitmap_layer_window(inset_layer, point - portrait_rect.top_left(), m_background, true);
+		if (icon.portrait == 0)
+			continue;
+		position = m_background->to_client(icon.button->get_screen_rect().top_left());
+		icon.inset = new t_bitmap_layer_window(inset_layer, position - portrait_origin, m_background, true);
 		icon.inset->set_visible(false);
 		icon.text = new t_text_window(get_font(text_rect.height()), text_rect, icon.inset, "", t_pixel_24(0, 0, 0), false,
 		                              false);

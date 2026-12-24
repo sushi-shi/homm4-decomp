@@ -25,7 +25,10 @@ inline bool t_password_challenge_listener::is_finished()
 {
 	if (m_is_canceled)
 		return true;
-	for (t_entry_map::iterator entry = m_entries.begin(); entry != m_entries.end(); entry++)
+
+	t_entry_map::iterator entry;
+
+	for (entry = m_entries.begin(); entry != m_entries.end(); entry++)
 	{
 		if (!entry->second.has_answered)
 			return false;
@@ -52,8 +55,8 @@ void t_password_challenge_listener::add_player(t_player_color color, unsigned lo
 	t_entry entry;
 
 	entry.network_id = network_id;
-	entry.password = password;
 	entry.has_answered = false;
+	entry.password = password;
 	m_entries.insert(t_entry_map::value_type(color, entry));
 }
 
@@ -68,7 +71,9 @@ bool t_password_challenge_listener::wait_for_passwords()
 		m_dialog->open(false);
 		m_dialog->run_modal(false);
 	}
-	return !m_is_canceled && is_finished();
+	if (is_canceled())
+		return false;
+	return is_finished();
 }
 
 VA(0x007d8fe0, 0x494)
@@ -85,15 +90,15 @@ bool t_password_challenge_listener::process_message(t_counted_ptr<t_network_mess
 			break;
 		case k_message_password_entered:
 		{
-			t_player_color color = t_player_color(get<unsigned char>(*message));
+			t_player_color        color = t_player_color(get<unsigned char>(*message));
+			t_entry_map::iterator entry;
 
 			*message >> password;
-
-			t_entry_map::iterator entry = m_entries.find(color);
+			entry = m_entries.find(color);
 
 			if (entry == m_entries.end())
 				return true;
-			if (password == entry->second.password)
+			if (entry->second.password == password)
 			{
 				entry->second.has_answered = true;
 				if (is_finished())
@@ -110,9 +115,10 @@ bool t_password_challenge_listener::process_message(t_counted_ptr<t_network_mess
 		}
 		case k_message_player_left:
 		{
-			unsigned long player_id = get<unsigned long>(*message);
+			unsigned long         player_id = get<unsigned long>(*message);
+			t_entry_map::iterator entry;
 
-			for (t_entry_map::iterator entry = m_entries.begin(); entry != m_entries.end(); entry++)
+			for (entry = m_entries.begin(); entry != m_entries.end(); entry++)
 			{
 				if (entry->second.network_id == player_id)
 				{

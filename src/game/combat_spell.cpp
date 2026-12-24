@@ -253,7 +253,7 @@ void t_combat_spell::net_send_spell(t_spell spell, t_combat_target_list const& t
 			target->write(*message);
 		get_network_manager()->send(window->get_remote_opponent_player_id(), message, false, true);
 	}
-	catch (std::exception&)
+	catch (std::exception& error)
 	{
 	}
 }

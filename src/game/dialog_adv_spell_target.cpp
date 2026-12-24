@@ -51,8 +51,8 @@ void t_dialog_adv_spell_target::init(std::vector<t_hero*> const& heroes, t_spell
 	m_title_window->set_justification(k_justify_center);
 	m_title_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 
-	t_screen_point          position = origin;
 	int                     bottom = origin.y;
+	t_screen_point          position = origin;
 	t_screen_rect           portrait_rect;
 	t_screen_rect           name_rect;
 	t_screen_rect           status_rect;
@@ -119,14 +119,18 @@ void t_dialog_adv_spell_target::init(std::vector<t_hero*> const& heroes, t_spell
 	t_window_list::iterator ptr = get_children_begin();
 
 	rect = (*ptr)->get_screen_rect();
-	while (++ptr != get_children_end())
-		rect = get_extent(rect, (*ptr)->get_screen_rect());
-	rect = rect - get_screen_rect().top_left();
+	ptr++;
+	while (ptr != get_children_end())
+	{
+		rect = get_extent((*ptr)->get_screen_rect(), rect);
+		ptr++;
+	}
+	rect = to_client(rect);
 	rect.left = 0;
 	rect.top = 0;
 	rect.right += get_right_border();
 	rect.bottom += get_bottom_border();
-	rect += (get_parent()->get_screen_rect().size() - rect.size()) / 2;
+	rect += (get_parent()->get_client_rect().size() - rect.size()) / 2;
 	t_window_background::init(rect);
 }
 

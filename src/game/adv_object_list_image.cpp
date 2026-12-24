@@ -86,7 +86,7 @@ void t_adv_object_list_image::draw_bar(std::string area_name, std::string bar_na
 
 	for (i = 0; i < count; i++)
 	{
-		if (is_legal(town->get_type(), buildings[i]))
+		if (town->is_legal(buildings[i]))
 		{
 			legal_count++;
 			if (town->has(buildings[i]))

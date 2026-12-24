@@ -36,6 +36,10 @@ private:
 
 	void cancel();
 	void close_dialog();
+	bool is_canceled() const
+	{
+		return m_is_cancelled;
+	}
 	bool is_finished();
 
 	bool                          m_is_cancelled;

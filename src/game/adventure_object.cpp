@@ -14,6 +14,7 @@
 #include "army.h"
 #include "army_array.h"
 #include "creature_array.h"
+#include "creature_array_wrapper.h"
 #include "creature_stack.h"
 #include "direction.h"
 #include "footprint.h"
@@ -23,7 +24,6 @@
 #include "map_segment_overlay.h"
 #include "mini_map_renderer.h"
 #include "options.h"
-#include "pathfinding_subject.h"
 #include "player.h"
 #include "streambuf_operators.h"
 #include "tile_visibility_data.h"
@@ -387,8 +387,10 @@ bool t_adventure_object::find_adjacent_space(t_adv_map_point& result, t_creature
 	    = function_3_handler(find_adjacent_space_helper);
 	t_handler_2<t_adv_map_point const&, bool&> handler = add_3rd_argument<t_adv_map_point const&, bool&, t_find_adjacent_space_helper_data&>(helper, data);
 
-	return scan_adjacent_spaces(new t_discard_2nd_handler_3<t_adv_map_point const&, t_adv_map_point const&, bool&>(handler),
-	                            result);
+	t_handler_3<t_adv_map_point const&, t_adv_map_point const&, bool&> scan_handler
+	    = new t_discard_2nd_handler_3<t_adv_map_point const&, t_adv_map_point const&, bool&>(handler);
+
+	return scan_adjacent_spaces(scan_handler, result);
 }
 
 bool t_find_nearby_space_scanner::find_nearby_space(t_adv_map_point& result, t_adventure_path_finder& finder,
@@ -428,13 +430,13 @@ bool t_adventure_object::find_nearby_space(t_adv_map_point& result, t_creature_a
 		return false;
 
 	t_adventure_path_finder              finder(*m_map);
-	t_counted_ptr<t_pathfinding_subject> subject = new t_pathfinding_subject(m_map, army.get_owner_number(), 1000);
+	t_counted_ptr<t_creature_array_wrapper> subject = new t_creature_array_wrapper(m_map, army.get_owner_number(), 1000);
 	int                                  i;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 		subject->add(army[i].clone(), -1);
 	if (!start_object_adjacent_pathfind(finder, *this, *subject, k_path_search_3,
-	                                    bound_handler(*subject, &t_pathfinding_subject::set_position)))
+	                                    bound_handler(*subject, &t_creature_array_wrapper::set_position)))
 		return false;
 
 	t_find_nearby_space_scanner scanner;

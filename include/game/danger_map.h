@@ -1,4 +1,4 @@
-// How dangerous the cells of the adventure map are for an army.
+// How dangerous the cells of the adventure map are for an army, by get_map_index().
 #ifndef DANGER_MAP_H
 #define DANGER_MAP_H
 
@@ -6,10 +6,8 @@
 
 #include "counted_object.h"
 
-class t_danger_map : public t_counted_object
+class t_danger_map : public std::vector<float>, public t_counted_object
 {
-public:
-	std::vector<float> values; // by get_map_index()
 };
 
 #endif

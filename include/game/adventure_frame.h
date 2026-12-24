@@ -155,7 +155,7 @@ public:
 	void                    run_army_dialog(t_army* left_army, t_army* right_army, int selected, bool triggers_events,
 	                                        t_handler handler);
 	void                    select_army(t_army* army);
-	void                    select_town(t_town* town, bool without_music);
+	void                    select_town(t_town* town, bool with_music);
 	void                    set_day(int day);
 	void                    set_in_combat(bool in_combat);
 	void                    set_team_view();

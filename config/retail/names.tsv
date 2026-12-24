@@ -994,7 +994,7 @@ rva	kind	unit	name
 0x58ce0c	data	-	??_7t_adv_vein@@6B@
 0x6bfea0	data	mine	_k_tile_size
 0x6c18d0	data	random_town	_k_tile_size
-0x6afcc8	data	creature_array_window	_k_tile_size
+0x6afcc8	data	unit_247db0	_k_tile_size
 0x247c20	data	-	?discard_argument@@YA?AV?$t_handler_1@H@@PAVt_handler_base@@@Z
 0x247c90	function	creature_array_window	??_G?$t_discard_handler_1@H@@UAEPAXI@Z
 0x247cb0	function	creature_array_window	??1?$t_discard_handler_1@H@@UAE@XZ
@@ -1035,3 +1035,13 @@ rva	kind	unit	name
 0x348280	function	hire_hero_dialog	??_E?$t_bound_handler_2@Vt_hire_hero_dialog@@PAVt_scrollbar@@H@@W7AEPAXI@Z
 0x58a5dc	data	-	??_7t_hire_hero_dialog@@6Bt_adventure_frame_listener@@@
 0x58a5f8	data	-	??_7t_hire_hero_dialog@@6Bt_dialog_box@@@
+0x584d44	data	-	??_7t_creature_array_wrapper@@6Bt_adv_object_map_info@@@
+0x584d84	data	-	??_7t_creature_array_wrapper@@6B@
+0x584d8c	data	-	??_7t_creature_array_wrapper@@6Bt_creature_array@@@
+0x584dc4	data	-	??_8t_creature_array_wrapper@@7B@
+0x247e90	function	unit_247db0	??_Gt_creature_array_wrapper@@UAEPAXI@Z
+0x247ec0	function	unit_247db0	??1t_creature_array_wrapper@@UAE@XZ
+0x248040	function	unit_247db0	??_Et_creature_array_wrapper@@WEI@AEPAXI@Z
+0x248050	function	unit_247db0	?get_adventure_frame@t_creature_array_wrapper@@$4PPPPPPPM@A@BEPAVt_adventure_frame@@XZ
+0x248060	function	unit_247db0	?get_position@t_creature_array_wrapper@@$4PPPPPPPM@A@BE?AUt_adv_map_point@@XZ
+0x248070	function	unit_247db0	?get_virtual_position@t_creature_array_wrapper@@$4PPPPPPPM@A@BE_NAAUt_adv_map_point@@@Z

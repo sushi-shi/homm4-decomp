@@ -1623,3 +1623,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "hire_hero_dialog"
 source = "src/game/hire_hero_dialog.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_247db0"
+source = "src/game/creature_array_wrapper.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

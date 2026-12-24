@@ -332,7 +332,10 @@ public:
 	{
 		return m_martyr_protector;
 	}
-	t_counted_ptr<t_combat_ai_melee_action> get_melee_action() const;
+	t_counted_ptr<t_combat_ai_melee_action> get_melee_action() const
+	{
+		return m_ai_melee_action;
+	}
 	int                      get_melee_damage(t_attackable_object const& target, int distance) const;
 	void                     get_melee_effect(t_combat_creature const& target, int distance, t_effect_map& result) const;
 	void                     get_melee_effect(t_combat_creature const& target, int distance, t_effect_map& result,

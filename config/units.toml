@@ -2010,3 +2010,7 @@ unit = "score_computer"
 source = "src/game/score_computer.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
+[[unit]]
+unit = "combat_ai_melee_action"
+source = "src/game/combat_ai_melee_action.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

@@ -997,12 +997,12 @@ rva	kind	unit	name
 0x6a6b10	data	combat_ai	_k_tile_size
 0x6a6b18	data	-	?_Nilrefs@?$_Tree@HU?$pair@$$CBHV?$t_counted_ptr@Vt_area_effect_point@@@@@std@@U_Kfn@?$map@HV?$t_counted_ptr@Vt_area_effect_point@@@@U?$less@H@std@@V?$allocator@V?$t_counted_ptr@Vt_area_effect_point@@@@@3@@2@U?$less@H@2@V?$allocator@V?$t_counted_ptr@Vt_area_effect_point@@@@@2@@std@@1IA
 0x6a6b1c	data	-	?_Nil@?$_Tree@HU?$pair@$$CBHV?$t_counted_ptr@Vt_area_effect_point@@@@@std@@U_Kfn@?$map@HV?$t_counted_ptr@Vt_area_effect_point@@@@U?$less@H@std@@V?$allocator@V?$t_counted_ptr@Vt_area_effect_point@@@@@3@@2@U?$less@H@2@V?$allocator@V?$t_counted_ptr@Vt_area_effect_point@@@@@2@@std@@1PAU_Node@12@A
-0x6a6b38	data	combat_ai_melee_action	_k_tile_size
 0x6a6b58	data	combat_ai_melee_action	_k_unknown_battlefield_size_4
 0x6a6b60	data	combat_ai_melee_action	_k_half_battlefield_cell
 0x6a6b68	data	combat_ai_melee_action	_k_unknown_battlefield_size_2
 0x6a6b70	data	combat_ai_melee_action	_k_unknown_battlefield_size_1
 0x6a6b78	data	combat_ai_melee_action	_k_battlefield_size
+0x6a6b80	data	combat_ai_melee_action	_k_tile_size
 0x6a6d44	data	combat_creature	_?colors@?1??get_message_color@t_combat_creature@@QBEABUt_pixel_24@@XZ@4QBU3@B
 0x6a6dd8	data	combat_creature	_k_unknown_battlefield_size_4
 0x6a6de0	data	combat_creature	_k_half_battlefield_cell

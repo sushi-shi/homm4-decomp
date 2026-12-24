@@ -3296,10 +3296,11 @@ VA(0x005f6a60, 0x5f)
 t_map_point_3d t_combat_creature::get_position_in_tower(t_stationary_combat_object* tower) const
 {
 	t_map_point_3d position = tower->get_position();
-	int            offset = tower->get_half_footprint_size() + 1 - get_half_footprint_size();
+	int            offset = tower->get_half_footprint_size() + 1;
 
-	position.row += offset;
-	position.column += offset;
+	position += t_map_point_2d(offset, offset);
+	offset = get_half_footprint_size();
+	position -= t_map_point_2d(offset, offset);
 	position.height += tower->get_height();
 	return position;
 }

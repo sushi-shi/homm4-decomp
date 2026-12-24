@@ -24,6 +24,7 @@ from homm4.core import coff, tables
 from homm4.core.project import ROOT, sources
 from homm4.core.tables import Shape
 from homm4.model import plain
+from homm4.sema.brief import short, undecorated
 from homm4.sema.function import Index, SourceMap, die, selects, source_map
 
 EQUAL, SIZE, CALLS, UNUSED, NEW, ABSENT = VERDICTS = (
@@ -218,6 +219,34 @@ def functions(selector: str) -> list[Row]:
                     for first, *more in alike.values()]
 
 
+def helpers(unit: str) -> bool:
+    """The inline functions by which our unit and the map's differ, and where the calls can be missing.
+
+    An object of the debug build holds each inline function it uses, and the linker keeps the first copy. So the map
+    names the first unit that used one: this unit has a call of it, and no unit in front has one."""
+    own = rows(unit)
+    full = undecorated(sorted({row.name for row in own}))
+    text = {name: short(spelling) for name, spelling in full.items()}
+    inline = [row for row in own if (row.ours or row.debug).kind == "inline"            # and written by the game's authors
+              and not re.match(r"std::|\[thunk\]|.*`(?:vector|scalar) deleting", full[row.name])]
+    lost = [row for row in inline if row.verdict == ABSENT]
+    extra = [row for row in inline if row.verdict == NEW or not row.used]
+    print(f"[{unit}: {len(lost)} inline functions used first here in 2002 and not by ours, {len(extra)} the other way]")
+    for row in lost:
+        print(f"  lost    {text[row.name]}")
+    for row in extra:
+        callers = [text[other.name] for other in own if other.ours and any(call == row.name for _, call in other.ours.calls)]
+        print(f"  extra   {text[row.name]}  [{f'first in {row.debug.unit}' if row.debug else 'nowhere in 2002'}]"
+              f"  called by {', '.join(callers[:4]) or 'none'}")
+    for row in own:
+        if row.verdict == ABSENT and row.debug.kind in ("ordinary", "static"):
+            print(f"  absent  {text[row.name]}")
+    for row in own:
+        if row.ours and row.debug and len(row.ours.calls) < len(row.debug.calls):
+            print(f"  calls   {text[row.name]}  {len(row.ours.calls)}, {len(row.debug.calls)} in 2002")
+    return bool(lost or extra)
+
+
 def hexadecimal(offsets: Sequence[int]) -> str:
     return " ".join(f"{at:x}" for at in offsets) or "none"
 
@@ -287,6 +316,10 @@ def run(args: argparse.Namespace) -> int:
     known = sources()
     units = [target for target in args.target if target in known] if args.target else list(known)
     make(units)
+    if args.helpers:
+        if unknown := [target for target in args.target if target not in known]:
+            die(f"--helpers wants units with source, not {', '.join(unknown)}")
+        return 1 if sum([helpers(unit) for unit in units]) else 0
     if len(args.target) == 1:
         found = rows(units[0]) if units else functions(args.target[0])
         if len(found) == 1 and not units and found[0].debug:

@@ -5,6 +5,7 @@
  *   VC6_FEED=il       put such copies in place of what the first pass wrote
  *   VC6_TRACE=file    write what the inline pass does, a line for each event (homm4.vc6.trace reads it)
  *   VC6_FLOW=file     the same for the passes over jumps (homm4.vc6.flow reads it)
+ *   VC6_REGISTERS=file   and for registers and places in the frame (homm4.vc6.allocation reads it)
  *   VC6_OTHER=name    with VC6_FLOW: this function finds the other kind of frame left by the function before it
  *   VC6_BREAK=1       leave out an option: the object must then differ
  *
@@ -23,7 +24,7 @@ typedef unsigned char Byte;
 typedef unsigned long Dword;
 
 static Byte *real;
-static FILE *trace, *flow;
+static FILE *trace, *flow, *registers;
 
 #define DWORD_AT(base, offset) (*(Dword *)((Byte *)(base) + (offset)))
 #define SHORT_AT(base, offset) (*(short *)((Byte *)(base) + (offset)))
@@ -267,6 +268,254 @@ static void __cdecl onExitCopied(Registers *r)
     fprintf(flow, "copied\n");
 }
 
+/* ---- the events of the register allocator --------------------------------------------------------------------- */
+
+#define RECORD_HANDLE(r) DWORD_AT(r, 0x1c)
+
+/* A set: chunks of first member, next chunk, 32 bits. */
+static void members(const Byte *set)
+{
+    const Byte *chunk;
+    int bit;
+    for (chunk = set ? *(Byte **)set : 0; chunk; chunk = *(Byte **)(chunk + 4))
+        for (bit = 0; bit < 32; ++bit)
+            if (DWORD_AT(chunk, 8) & (1UL << bit))
+                fprintf(registers, "%lu ", DWORD_AT(chunk, 0) + bit);
+}
+
+static const Byte *record(Dword handle)
+{
+    const Byte *found = *(Byte **)(real + PLACE_liveRangeTable + (handle & 0x3ff) * 4);
+    while (found && RECORD_HANDLE(found) != handle)
+        found = *(Byte **)(found + 0x2c);
+    return found;
+}
+
+/* A symbol: address, kind, name. The kinds: 3 a value without a name, 4 a local, 5 a parameter, 13 a constant, with its
+ * number or the name of what it is the address of. */
+static void variable(const Byte *symbol)
+{
+    const char *name = 0;
+    const Byte *operand;
+    fprintf(registers, "\t%lx\t%u\t", (Dword)symbol, symbol[4]);
+    if (symbol[4] == 13) {
+        operand = *(Byte **)(symbol + 0x28);
+        if (operand[8] == 7) {
+            fprintf(registers, "%ld", DWORD_AT(operand, 0x18));
+            return;
+        }
+        symbol = operand[8] == 3 ? *(Byte **)(*(Byte **)(operand + 0x14) + 8) : 0;
+    } else if (symbol[4] != 4 && symbol[4] != 5)
+        symbol = 0;
+    if (symbol && *(Byte **)symbol)
+        name = *(char **)(*(Byte **)symbol + 0x18);
+    fprintf(registers, "%s", name && !IsBadStringPtrA(name, 64) ? name : "");
+}
+
+/* A group: handle, weight, the registers it may have, those it prefers. */
+static void group(const Byte *g)
+{
+    const Byte *preference;
+    fprintf(registers, "\t%lu\t%ld\t", RECORD_HANDLE(g), DWORD_AT(g, 0x3c));
+    members(*(Byte **)(g + 0x20));
+    fprintf(registers, "\t");
+    for (preference = *(Byte **)(g + 0x34); preference; preference = NEXT(preference))
+        fprintf(registers, "%lu:%ld ", DWORD_AT(*(Byte **)(preference + 4), 0x1c), DWORD_AT(preference, 8));
+}
+
+/* The function at hand, before its first event. */
+static void here(void)
+{
+    static const Byte *last;
+    const Byte *body = *(Byte **)(real + PLACE_currentFunctionBody);
+    if (body == last) return;
+    last = body;
+    fprintf(registers, "function\t%d\t%s\n", DWORD_AT(real, PLACE_optionFast) != 0, *(char **)(*(Byte **)body + 0x18));
+}
+
+/* The group EAX lives in the block EBP: priority so far, factor of the block, references or -1 for none,
+ * line of the block. */
+static void __cdecl onBlock(Registers *r)
+{
+    const Byte *tuple = *(Byte **)(r->ebp + 0x1c), *last = *(Byte **)(r->ebp + 0x20);
+    here();
+    while (tuple && tuple != last && !SHORT_AT(tuple, 0x10)) tuple = *(Byte **)tuple;
+    fprintf(registers, "block\t%lu\t%ld\t%ld\t%ld\t%u\n", RECORD_HANDLE(r->eax), DWORD_AT(r->eax, 0x0c), r->esi,
+            ((Byte *)r->eax)[6] & 0x10 ? DWORD_AT(r->eax, 0x18) : -1, tuple ? SHORT_AT(tuple, 0x10) & 0xffff : 0);
+}
+
+/* A group loses the byte registers, because of a tuple at a line. */
+static void kept(Dword group_, Dword tuple)
+{
+    fprintf(registers, "kept\t%lu\t%u\n", RECORD_HANDLE(group_), SHORT_AT(tuple, 0x10) & 0xffff);
+}
+
+static void __cdecl onByteKept(Registers *r)
+{
+    kept(STACK(r, 0x30), STACK(r, 0x2c));
+}
+
+static void __cdecl onByteLeft(Registers *r)
+{
+    kept(r->esi, r->ebp);
+}
+
+static void __cdecl onNextGroup(Registers *r)
+{
+    const Byte *g = (Byte *)r->ecx;
+    here();
+    fprintf(registers, "next\t%lu\t%ld\t%lu\t%ld\t%x\n", RECORD_HANDLE(g), DWORD_AT(g, 0x0c), DWORD_AT(g, 0x40),
+            DWORD_AT(g, 0x3c), g[5]);
+}
+
+static void __cdecl onChoice(Registers *r)
+{
+    const Byte *g = (Byte *)r->ecx, *chunk, *neighbour;
+    int bit;
+    fprintf(registers, "group\t%lu\t%ld\t%lu\t%lu", r->edx, DWORD_AT(g, 0x0c), DWORD_AT(g, 0x40), DWORD_AT(g, 0x24));
+    group(g);
+    variable(*(Byte **)g);
+    fprintf(registers, "\n");
+    for (chunk = *(Byte **)STACK(r, 4); chunk; chunk = *(Byte **)(chunk + 4))
+        for (bit = 0; bit < 32; ++bit)
+            if (DWORD_AT(chunk, 8) & (1UL << bit)) {
+                neighbour = record(DWORD_AT(chunk, 0) + bit);
+                fprintf(registers, "near");
+                group(neighbour);
+                fprintf(registers, "\n");
+            }
+}
+
+static void __cdecl onChosen(Registers *r)
+{
+    int i;
+    fprintf(registers, "chosen\t%lu\t%lu\t", RECORD_HANDLE(r->ebx), r->edi);
+    for (i = 0; i < 9; ++i)
+        fprintf(registers, "%ld ", DWORD_AT(real, PLACE_registerCosts + 4 * i));
+    fprintf(registers, "\n");
+}
+
+static void __cdecl onRequest(Registers *r)
+{
+    const Byte *wanted = *(Byte **)(r->edi + 0x2c);
+    int i;
+    here();
+    fprintf(registers, "request\t%lx\t%lu\t%lu\t%ld\t", DWORD_AT(STACK(r, 0x20), 0x14), RECORD_HANDLE(r->edi), wanted ? RECORD_HANDLE(wanted) : 0,
+            (DWORD_AT(real, PLACE_scratchCursor) - (Dword)(real + PLACE_registerPreferenceOrder)) / 4);
+    for (i = 1; i < 9; ++i)
+        if (DWORD_AT(real, PLACE_registerBindings + 4 * i)) fprintf(registers, "%d ", i);
+    fprintf(registers, "\t");
+    for (i = 1; i < 9; ++i)
+        if (((int (__fastcall *)(const Byte *, Dword))(real + PLACE_setHas))(
+                *(Byte **)(real + PLACE_registerConflictSets + 4 * i), RECORD_HANDLE(r->edi)))
+            fprintf(registers, "%d ", i);
+    fprintf(registers, "\n");
+}
+
+static void __cdecl onBound(Registers *r)
+{
+    fprintf(registers, "bound\t%lu\t%lu\n", RECORD_HANDLE(r->edx), r->esi);
+}
+
+/* A register is looked for: for a byte or not, place of the last one found, places to look at, registers of the order
+ * that the function has used so far, registers in use here. */
+static void __cdecl onFree(Registers *r)
+{
+    int i;
+    here();
+    fprintf(registers, "free\t%lu\t%lu\t%lu\t", r->edx, DWORD_AT(real, PLACE_freeRegisterCursor), DWORD_AT(real, PLACE_freeRegisterCount));
+    for (i = 1; i < 9; ++i)
+        if (real[PLACE_registerDescriptors + i * 0x54 + 5] & 0x10) fprintf(registers, "%d ", i);
+    fprintf(registers, "\t");
+    members((Byte *)r->ecx);
+    fprintf(registers, "\n");
+}
+
+/* A value of memory has a register of its own: the register, the symbol of the value. */
+static void takenOut(const Byte *operand_)
+{
+    fprintf(registers, "split\t%lu\t%lx\n", RECORD_HANDLE(*(Byte **)(*(Byte **)(operand_ + 0x18) + 8)), DWORD_AT(operand_, 0x14));
+}
+
+static void __cdecl onLoadTaken(Registers *r)
+{
+    takenOut((Byte *)r->ebp);
+}
+
+static void __cdecl onStoreTaken(Registers *r)
+{
+    takenOut((Byte *)r->ebx);
+}
+
+static void __cdecl onStackValues(Registers *r)
+{
+    const Byte *value;
+    Dword index;
+    here();
+    for (value = *(Byte **)(real + PLACE_stackSymbolList); value; value = *(Byte **)(value + 0x2c)) {
+        index = DWORD_AT(value, 0x38);
+        fprintf(registers, "value\t%lu\t%x\t%lu\t%lu\t", index, value[6], DWORD_AT(value, 0x20), DWORD_AT(value, 0x34));
+        members(*(Byte **)(*(Byte **)(real + PLACE_stackInterference) + 4 * index));
+        variable(value);
+        fprintf(registers, "\n");
+    }
+}
+
+static void __cdecl onBins(Registers *r)
+{
+    const Byte *bin = *(Byte **)(real + PLACE_stackBins);
+    Dword i;
+    fprintf(registers, "bins\t%lx\t%lu\t%lu\n", DWORD_AT(STACK(r, 0x20), 0x34), DWORD_AT(real, PLACE_fixedStackBins),
+            STACK(r, 0x10));
+    for (i = 0; i < DWORD_AT(real, PLACE_stackBinCount); ++i, bin += 20) {
+        fprintf(registers, "bin\t%lu\t%ld\t", DWORD_AT(bin, 8), DWORD_AT(bin, 12));
+        members(*(Byte **)bin);
+        fprintf(registers, "\n");
+    }
+}
+
+/* An operand of a written instruction: D or S for one that it sets or reads, B and I for base and index of an address.
+ * `r` a register: its number and the symbol of the value in it, 0 when the instruction or a call wants this register.
+ * `s` a value on the stack: its place in the frame and its symbol. */
+static void operand(const Byte *o, char side)
+{
+    const Byte *symbol = 0, *of;
+    if (o[8] == 1) {
+        symbol = *(Byte **)(o + 0x18);
+        of = *(Byte **)(o + 0x14);
+        if (symbol[4] == 1 && RECORD_HANDLE(*(Byte **)(symbol + 8)) < 9)
+            fprintf(registers, "\t%c r %lu %lx", side, RECORD_HANDLE(*(Byte **)(symbol + 8)), of && of[4] != 1 ? (Dword)of : 0);
+        return;
+    }
+    if (o[8] == 2 || o[8] == 3)
+        symbol = *(Byte **)(o + 0x14);
+    else if (o[8] == 5 || o[8] == 6) {
+        if (*(Byte **)(o + 0x28)) operand(*(Byte **)(o + 0x28), 'B');
+        if (*(Byte **)(o + 0x2c)) operand(*(Byte **)(o + 0x2c), 'I');
+        symbol = *(Byte **)(o + 0x20);
+    }
+    if (symbol) symbol = *(Byte **)(symbol + 8);
+    if (symbol && symbol[4] >= 3 && symbol[4] <= 5)
+        fprintf(registers, "\t%c s %ld %lx", side, symbol[4] == 3 ? DWORD_AT(symbol, 0x28) : DWORD_AT(*(Byte **)symbol, 0x0c),
+                (Dword)symbol);
+}
+
+static void operands(const Byte *list, char side)
+{
+    for (; list; list = NEXT(list))
+        operand(list, side);
+}
+
+static void __cdecl onInstruction(Registers *r)
+{
+    const Byte *t = (Byte *)r->ebx;
+    here();
+    fprintf(registers, "code\t%lu\t%u\t%lx", r->ebp - DWORD_AT(r->esi, 0x0c), SHORT_AT(t, 0x10) & 0xffff, DWORD_AT(t, 4));
+    operands(*(Byte **)(t + 0x18), 'S');
+    operands(*(Byte **)(t + 0x1c), 'D');
+    fprintf(registers, "\n");
+}
+
 /* ---- hooks --------------------------------------------------------------------------------------------------- */
 
 typedef struct {
@@ -302,6 +551,24 @@ static const Hook flowHooks[] = {
     {HOOK_exitCopyTest, onExitTest},
     {HOOK_exitMoved, onExitMoved},
     {HOOK_exitCopied, onExitCopied},
+};
+
+static const Hook registerHooks[] = {
+    {HOOK_priorityOfReference, onBlock},
+    {HOOK_priorityOfBlock, onBlock},
+    {HOOK_nextGroup, onNextGroup},
+    {HOOK_byteRegisterKept, onByteKept},
+    {HOOK_byteRegisterLeft, onByteLeft},
+    {HOOK_chooseGroupRegister, onChoice},
+    {HOOK_groupRegisterChosen, onChosen},
+    {HOOK_scratchRequest, onRequest},
+    {HOOK_storeTemporaryBinding, onBound},
+    {HOOK_freeRegister, onFree},
+    {HOOK_loadTakenOut, onLoadTaken},
+    {HOOK_storeTakenOut, onStoreTaken},
+    {HOOK_assignStackBins, onStackValues},
+    {HOOK_stackBinsReady, onBins},
+    {HOOK_instructionWritten, onInstruction},
 };
 
 static void relative(Byte *at, Byte opcode, const Byte *to)
@@ -400,11 +667,13 @@ int __stdcall InvokeCompilerPass(int argc, char **argv, int last)
         argc = k;
     }
     if (start("VC6_TRACE", &trace, inlineHooks, sizeof inlineHooks / sizeof *inlineHooks)
-        || start("VC6_FLOW", &flow, flowHooks, sizeof flowHooks / sizeof *flowHooks))
+        || start("VC6_FLOW", &flow, flowHooks, sizeof flowHooks / sizeof *flowHooks)
+        || start("VC6_REGISTERS", &registers, registerHooks, sizeof registerHooks / sizeof *registerHooks))
         return 2;
     code = ((Invoke)GetProcAddress((HMODULE)real, "_InvokeCompilerPass@12"))(argc, argv, last);
     finish(trace);
     finish(flow);
+    finish(registers);
     return code;
 }
 

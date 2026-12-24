@@ -132,11 +132,14 @@ weightOfLoad	C2.DLL	hook	0x226cc	EAX the cost of a load, ESI the group
 weightOfOtherLoad	C2.DLL	hook	0x2285b	EAX the cost of a load by opcode 163, ESI the group
 weightOfUse	C2.DLL	hook	0x229b5	EDX the saving of a use, ESI the group
 weightOfOtherUse	C2.DLL	hook	0x22c1e	EAX the saving of a use, ESI the group
-priorityOfReference	C2.DLL	hook	0x22d4c	the value EAX is used in the block EBP
-priorityOfOtherReference	C2.DLL	hook	0x22d6b	the value EAX is used in the block EBP
-priorityOfPassage	C2.DLL	hook	0x22d99	the value EAX only lives through the block EBP
+priorityOfReference	C2.DLL	hook	0x22d4c	the group EAX is defined and used in the block EBP: ESI its factor, [EAX+18] the references
+priorityOfBlock	C2.DLL	hook	0x22d91	the group EAX lives when the block EBP begins: ESI its factor, bit 4 of [EAX+6] whether the block refers to it
+priorityOfOtherReference	C2.DLL	hook	0x22d6b	the group EAX comes into the block EBP and is used there
+priorityOfPassage	C2.DLL	hook	0x22d99	the group EAX only lives through the block EBP
 nextGroup	C2.DLL	hook	0x2d681	ECX the next group to colour
-chooseGroupRegister	C2.DLL	function	0x245c3	choose the register of a group
+byteRegisterKept	C2.DLL	hook	0x242c6	the last free byte register at a tuple is kept for a value that needs one: ESI the candidates of a group, [ESP+30] the group, [ESP+2C] the tuple
+byteRegisterLeft	C2.DLL	hook	0x4c684	no byte register is free at a tuple: ESI another group there that can do without one, EBP the tuple
+chooseGroupRegister	C2.DLL	hook	0x245c3	choose the register of a group: ECX the group, EDX the class, [ESP+4] the set of the groups that live at the same time
 groupRegisterChosen	C2.DLL	hook	0x24748	EDI the register, EBX the group
 registerCosts	C2.DLL	data	0x9d868	cost of each register for the group at hand
 setHas	C2.DLL	function	0x19b5	whether the set ECX holds the member EDX
@@ -145,9 +148,15 @@ chooseCandidateRegister	C2.DLL	site	0x8c1dc	first register of the candidates in 
 initialRegisterPreferenceOrder	C2.DLL	data	0xa09f0	EAX ECX EDX ESI EDI EBX EBP as 1 2 3 7 8 4 6
 registerPreferenceOrder	C2.DLL	data	0xadff4	the order in use
 chooseScratchRegister	C2.DLL	function	0x33273	a register for a temporary
+scratchRequest	C2.DLL	hook	0x332bd	a temporary with its preferred register known: EDI the temporary, EBX the tuple, [ESP+20] the operand
 rotateScratchRegister	C2.DLL	hook	0x332d5	the next of EAX, ECX, EDX; EBX the temporary
 scratchCursor	C2.DLL	data	0x9d710	place in registerPreferenceOrder of the next scratch register
 bindTemporaryRegister	C2.DLL	function	0x3356b	bind a temporary to a register
+freeRegister	C2.DLL	hook	0x32fbc	a register that is free at a tuple, to take a value of memory out of the instruction: ECX the registers in use, EDX whether it must hold a byte
+freeRegisterCursor	C2.DLL	data	0xac2dc	place in registerPreferenceOrder of the register found last
+freeRegisterCount	C2.DLL	data	0xac2e0	the places in registerPreferenceOrder that are looked at
+loadTakenOut	C2.DLL	hook	0x33171	the value of memory is loaded into a register before: EBP the operand of the register
+storeTakenOut	C2.DLL	hook	0x33224	the value is stored from a register behind: EBX the operand of the register
 storeTemporaryBinding	C2.DLL	hook	0x3356e	ESI the register, EDX the temporary
 storeIndexedTemporaryBinding	C2.DLL	hook	0x323fe	EAX the register, EDX the temporary
 registerBindings	C2.DLL	data	0x9d6ec	what each register holds, 1 to 8
@@ -186,6 +195,7 @@ optimizeFlow	C2.DLL	hook	0x3465c	the passes over labels and jumps start, once be
 frameByEsp	C2.DLL	data	0xac384	1: the encoder writes a slot of the frame as [ESP+x], 0: as [EBP+x]. Set for a function just before it is written, so the passes over jumps find what the function before it left
 slotsByEsp	C2.DLL	data	0xac388	1 for a slot by ESP in a function that has an EBP frame
 frameAddressed	C2.DLL	hook	0x68739	the two are set for this function; ESI the body, bit 4 of [ESI+34] is an ESP frame
+instructionWritten	C2.DLL	hook	0x3d590	an instruction is written: EBX the tuple, EBP the place in the section, ESI the symbol of the function, the place of its start at +0C
 instructionSize	C2.DLL	function	0x37083	bytes of an instruction; ECX the tuple
 sameInstruction	C2.DLL	function	0x36877	whether two tuples are the same instruction with the same operands; ECX and EDX
 jumpsToLabel	C2.DLL	hook	0x3672b	merge the equal ends of the blocks that jump to one label; ECX the label, [ECX+1C] its references
@@ -213,7 +223,8 @@ stackValues	C2.DLL	data	0x9f218	the values on the stack
 stackSymbolList	C2.DLL	data	0x9f220	their symbols, linked by +2C
 fixedStackBins	C2.DLL	data	0x9f21c	bins that keep their place
 stackBinCount	C2.DLL	data	0x9f224	number of bins
-stackBins	C2.DLL	data	0x9f228	bins of five dwords: members, interference, size, references
+stackBins	C2.DLL	data	0x9f228	bins of five dwords: members, interference, size, references, place
+stackInterference	C2.DLL	data	0x9f204	for each value on the stack the set of the values that live at the same time
 emitTuple	C1XX.DLL	function	0x17042	write one tuple and count it
 countTuple	C1XX.DLL	site	0x17082	the only place that raises tupleCount
 tupleCount	C1XX.DLL	data	0xdde7c	tuples of the body at hand

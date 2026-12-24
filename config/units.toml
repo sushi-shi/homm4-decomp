@@ -1563,3 +1563,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "adv_windmill"
 source = "src/game/adv_windmill.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_cinematic"
+source = "src/game/dialog_cinematic.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

@@ -41,7 +41,7 @@ rva	kind	unit	name
 0x182f60	function	-	??4?$list@V?$t_counted_ptr@Vt_stationary_combat_object@@@@V?$allocator@V?$t_counted_ptr@Vt_stationary_combat_object@@@@@std@@@std@@QAEAAV01@ABV01@@Z
 0x183580	function	-	??_9@$BCE@AE
 0x187c30	function	battlefield_window	??1t_battle_view_cells@@QAE@XZ
-0x1a9740	function	campaign_file_header	??1t_position@t_campaign_position_choice@@QAE@XZ
+0x18d420	function	-	?bink_exists@@YA_NV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
 0x1a9740	function	-	??1t_position@t_campaign_position_choice@@QAE@XZ
 0x1a9a40	function	campaign_file_header	??1t_resource_directory@@QAE@XZ
 0x1a9c10	function	campaign_file_header	??1?$t_abstract_cache@Vt_cross_campaign_carryover@@@@UAE@XZ
@@ -128,6 +128,8 @@ rva	kind	unit	name
 0x282690	function	-	??_E?$t_add_2nd_handler_1@PAVt_button@@W4t_standard_campaign_id@@@@W7AEPAXI@Z
 0x2826a0	function	-	??_E?$t_handler_base_2@PAVt_button@@W4t_standard_campaign_id@@@@W7AEPAXI@Z
 0x2826b0	function	-	??_E?$t_discard_1st_handler_2@PAVt_button@@W4t_standard_campaign_id@@@@W7AEPAXI@Z
+0x2a0900	function	-	??_E?$t_bound_handler@Vt_cinematic_window@@@@W7AEPAXI@Z
+0x2a0910	function	-	??_E?$t_bound_handler_1@Vt_cinematic_window@@PAVt_window@@@@W7AEPAXI@Z
 0x2a97a0	function	-	?bound_handler@@YA?AV?$t_handler_2@PAVt_basic_dialog@@PAVt_button@@@@AAVt_dialog_combat_options@@P82@AEXPAVt_basic_dialog@@PAVt_button@@@Z@Z
 0x2a9800	function	-	?add_1st_argument@@YA?AV?$t_handler_1@PAVt_button@@@@V?$t_handler_2@PAVt_basic_dialog@@PAVt_button@@@@PAVt_basic_dialog@@@Z
 0x2a98c0	function	-	??_G?$t_bound_handler_2@Vt_dialog_combat_options@@PAVt_basic_dialog@@PAVt_button@@@@UAEPAXI@Z

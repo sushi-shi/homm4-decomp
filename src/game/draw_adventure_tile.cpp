@@ -178,6 +178,105 @@ namespace
 	{
 		return (color >> 4) & (g_alpha_16th_mask >> 4);
 	}
+
+	VA(0x00709370, 0x3c1)
+	void shade_adventure_tile_helper(unsigned short color, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& pos,
+	                               t_screen_rect const& clip_rect, t_quad<int> const& heights, bool left, bool right)
+	{
+		assert(is_normalized(clip_rect));
+		assert(left || right);
+		unsigned short half_color = alpha_8(color);
+
+		int left_y = pos.y - heights.left + 16;
+		int top_y = pos.y - heights.top;
+		int right_y = pos.y - heights.right + 16;
+		int bottom_y = pos.y - heights.bottom + 32;
+
+		t_screen_rect draw_rect;
+
+		if (left)
+		{
+			draw_rect.left = pos.x;
+			draw_rect.top = top_y < left_y ? top_y : left_y;
+			draw_rect.right = pos.x + 32;
+			draw_rect.bottom = bottom_y > left_y ? bottom_y : left_y;
+			if (intersect(draw_rect, clip_rect))
+			{
+				draw_rect = intersection(draw_rect, clip_rect);
+
+				int start_column = draw_rect.left - pos.x;
+				int stop_column = draw_rect.right - pos.x;
+
+				for (int column = start_column; column < stop_column; column++)
+				{
+					int start_y = top_y + (left_y - top_y) * (31 - column) / 32;
+					int stop_y = left_y + (bottom_y - left_y) * column / 32;
+
+					if (start_y < draw_rect.bottom && stop_y > draw_rect.top)
+					{
+						int height = stop_y - start_y;
+
+						if (height > 0)
+						{
+							int             y = start_y > draw_rect.top ? start_y : draw_rect.top;
+							unsigned short* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column;
+
+							int row_stop = stop_y < draw_rect.bottom ? stop_y : draw_rect.bottom;
+							int row_count = row_stop - y;
+
+							while (row_count > 0)
+							{
+								*dest_ptr = alpha_8(*dest_ptr) + half_color;
+								dest_ptr = bitmap.advance_line(dest_ptr);
+								row_count--;
+							}
+						}
+					}
+				}
+			}
+		}
+		if (right)
+		{
+			draw_rect.left = pos.x + 32;
+			draw_rect.top = top_y < right_y ? top_y : right_y;
+			draw_rect.right = pos.x + 64;
+			draw_rect.bottom = bottom_y > right_y ? bottom_y : right_y;
+			if (intersect(draw_rect, clip_rect))
+			{
+				draw_rect = intersection(draw_rect, clip_rect);
+
+				int start_column = draw_rect.left - pos.x - 32;
+				int stop_column = draw_rect.right - pos.x - 32;
+
+				for (int column = start_column; column < stop_column; column++)
+				{
+					int start_y = top_y + (right_y - top_y) * column / 32;
+					int stop_y = right_y + (bottom_y - right_y) * (31 - column) / 32;
+
+					if (start_y < draw_rect.bottom && stop_y > draw_rect.top)
+					{
+						int height = stop_y - start_y;
+
+						if (height > 0)
+						{
+							int             y = start_y > draw_rect.top ? start_y : draw_rect.top;
+							unsigned short* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column + 32;
+
+							int row_stop = stop_y < draw_rect.bottom ? stop_y : draw_rect.bottom;
+							int row_count = row_stop - y;
+
+							while (row_count > 0)
+							{
+								*dest_ptr = alpha_8(*dest_ptr) + half_color;
+								dest_ptr = bitmap.advance_line(dest_ptr);
+								row_count--;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
 }
 
 VA(0x00709740, 0x6e)
@@ -628,8 +727,10 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 					int source_skipped = skipped * texture_height / height;
 
 					error = (source_skipped + 1) * height - skipped * texture_height;
-					while (count <= source_skipped)
+					while (true)
 					{
+						if (count > source_skipped)
+							break;
 						if (!is_transparent)
 							source_ptr += count;
 						source_skipped -= count;
@@ -659,14 +760,14 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 								error -= rows * texture_height;
 								dest_ptr = bitmap.advance_line(dest_ptr, rows);
 								pixel_light += rows * light_step;
-								is_odd_row = (is_odd_row + rows) & 1;
+								is_odd_row = ((is_odd_row + rows) & 1) != 0;
 								row_count -= rows;
 							}
 						}
 					}
 					else
 					{
-						while (count > 0)
+						for (int i = count; i > 0; i--)
 						{
 							while (error > 0)
 							{
@@ -683,7 +784,6 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 								break;
 							source_ptr++;
 							error += height;
-							count--;
 						}
 					}
 					if (row_count <= 0)
@@ -746,8 +846,10 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 					int source_skipped = skipped * texture_height / height;
 
 					error = (source_skipped + 1) * height - skipped * texture_height;
-					while (count <= source_skipped)
+					while (true)
 					{
+						if (count > source_skipped)
+							break;
 						if (!is_transparent)
 							source_ptr += count;
 						source_skipped -= count;
@@ -777,14 +879,14 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 								error -= rows * texture_height;
 								dest_ptr = bitmap.advance_line(dest_ptr, rows);
 								pixel_light += rows * light_step;
-								is_odd_row = (is_odd_row + rows) & 1;
+								is_odd_row = ((is_odd_row + rows) & 1) != 0;
 								row_count -= rows;
 							}
 						}
 					}
 					else
 					{
-						while (count > 0)
+						for (int i = count; i > 0; i--)
 						{
 							while (error > 0)
 							{
@@ -801,7 +903,6 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 								break;
 							source_ptr++;
 							error += height;
-							count--;
 						}
 					}
 					if (row_count <= 0)
@@ -813,6 +914,130 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 			top_light += top_light_step;
 			bottom_light += bottom_light_step;
 			is_odd_column = !is_odd_column;
+		}
+	}
+}
+
+VA(0x00710b50, 0x26)
+void shade_adventure_tile(unsigned short color, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& pos,
+                               t_screen_rect const& clip_rect, t_quad<int> const& heights)
+{
+	shade_adventure_tile_helper(color, bitmap, pos, clip_rect, heights, true, true);
+}
+
+VA(0x00710b80, 0x2d)
+void shade_adventure_tile_half(unsigned short color, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& pos,
+                               t_screen_rect const& clip_rect, t_quad<int> const& heights, bool left)
+{
+	shade_adventure_tile_helper(color, bitmap, pos, clip_rect, heights, left, !left);
+}
+
+VA(0x00710bb0, 0x3c5)
+void shade_adventure_tile_quarter(unsigned short color, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& pos,
+                               t_screen_rect const& clip_rect, t_quad<int> const& heights, bool left, bool top)
+{
+	assert(is_normalized(clip_rect));
+	unsigned short half_color = alpha_8(color);
+
+	int left_y = pos.y - heights.left + 16;
+	int top_y = pos.y - heights.top;
+	int right_y = pos.y - heights.right + 16;
+	int bottom_y = pos.y - heights.bottom + 32;
+
+	t_screen_rect draw_rect;
+
+	if (left)
+	{
+		draw_rect.left = pos.x;
+		draw_rect.top = top_y < left_y ? top_y : left_y;
+		draw_rect.right = pos.x + 32;
+		draw_rect.bottom = bottom_y > left_y ? bottom_y : left_y;
+		if (intersect(draw_rect, clip_rect))
+		{
+			draw_rect = intersection(draw_rect, clip_rect);
+
+			int start_column = draw_rect.left - pos.x;
+			int stop_column = draw_rect.right - pos.x;
+
+			for (int column = start_column; column < stop_column; column++)
+			{
+				int start_y = top_y + (left_y - top_y) * (31 - column) / 32;
+				int stop_y = left_y + (bottom_y - left_y) * column / 32;
+				int middle_y = start_y + (stop_y - start_y) / 2;
+
+				if (top)
+					stop_y = middle_y;
+				else
+					start_y = middle_y;
+
+				if (start_y < draw_rect.bottom && stop_y > draw_rect.top)
+				{
+					int height = stop_y - start_y;
+
+					if (height > 0)
+					{
+						int             y = start_y > draw_rect.top ? start_y : draw_rect.top;
+						unsigned short* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column;
+
+						int row_stop = stop_y < draw_rect.bottom ? stop_y : draw_rect.bottom;
+							int row_count = row_stop - y;
+
+						while (row_count > 0)
+						{
+							*dest_ptr = alpha_8(*dest_ptr) + half_color;
+							dest_ptr = bitmap.advance_line(dest_ptr);
+							row_count--;
+						}
+					}
+				}
+			}
+		}
+	}
+	else
+	{
+		draw_rect.left = pos.x + 32;
+		draw_rect.top = top_y < right_y ? top_y : right_y;
+		draw_rect.right = pos.x + 64;
+		draw_rect.bottom = bottom_y > right_y ? bottom_y : right_y;
+		if (intersect(draw_rect, clip_rect))
+		{
+			draw_rect = intersection(draw_rect, clip_rect);
+
+			int start_column = draw_rect.left - pos.x - 32;
+			int stop_column = draw_rect.right - pos.x - 32;
+
+			for (int column = start_column; column < stop_column; column++)
+			{
+				int start_y = top_y + (right_y - top_y) * column / 32;
+				int stop_y = right_y + (bottom_y - right_y) * (31 - column) / 32;
+				int middle_y = start_y + (stop_y - start_y) / 2;
+
+				if (top)
+					stop_y = middle_y;
+				else
+					start_y = middle_y;
+
+				if (start_y < draw_rect.bottom && stop_y > draw_rect.top)
+				{
+					int height = stop_y - start_y;
+
+					if (height > 0)
+					{
+						int             y = start_y > draw_rect.top ? start_y : draw_rect.top;
+						unsigned short* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column + 32;
+
+						int row_stop = stop_y < draw_rect.bottom ? stop_y : draw_rect.bottom;
+							int row_count = row_stop - y;
+
+						while (row_count > 0)
+						{
+							*dest_ptr = alpha_8(*dest_ptr) + half_color;
+							dest_ptr = bitmap.advance_line(dest_ptr);
+							row_count--;
+						}
+					}
+				}
+			}
 		}
 	}
 }

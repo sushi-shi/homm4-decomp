@@ -379,6 +379,11 @@ source = "src/game/script_event.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "ownable_garrisonable_adv_object"
+source = "src/game/ownable_garrisonable_adv_object.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "abstract_town"
 source = "src/game/abstract_town.cpp"
 flags = "game_o2_ob2_mt_gx_gr"

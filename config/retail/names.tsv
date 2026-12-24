@@ -60,6 +60,8 @@ rva	kind	unit	name
 0x2a99e0	function	-	??_E?$t_add_1st_handler_1@PAVt_basic_dialog@@PAVt_button@@@@W7AEPAXI@Z
 0x2a9a00	function	-	??_E?$t_bound_handler_2@Vt_dialog_combat_options@@PAVt_basic_dialog@@PAVt_button@@@@W7AEPAXI@Z
 0x2b5dc0	function	-	?run_full_army_dialog@@YAXPAVt_player@@PAVt_adventure_frame@@AAVt_creature_array@@2@Z
+0x2b6a60	function	-	??0t_dialog_garrison@@QAE@PAVt_adventure_frame@@@Z
+0x2b6c60	function	-	?init_dialog@t_dialog_garrison@@QAEXPAVt_army@@PAVt_ownable_garrisonable_adv_object@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@2@Z
 0x2bef30	function	-	?show_learned_spells@@YAXPAVt_window@@PAVt_hero@@ABUt_skill@@ABV?$vector@W4t_spell@@V?$allocator@W4t_spell@@@std@@@std@@@Z
 0x2bf1b0	function	-	?send_learned_spells@@YAXPAVt_player@@PAVt_hero@@ABUt_skill@@ABV?$vector@W4t_spell@@V?$allocator@W4t_spell@@@std@@@std@@@Z
 0x32fb30	function	hero	??0t_read_failure_no_message@t_adventure_map@@QAE@XZ
@@ -291,6 +293,11 @@ rva	kind	unit	name
 0x58941c	data	-	??_8t_hero@@7B@
 0x589438	data	-	??_8t_stack_with_backpack@@7B@
 0x58c3a0	data	-	?k_material_value@@3QBHB
+0x58e06c	data	-	??_7t_ownable_garrisonable_adv_object@@6Bt_adv_object_map_info@@@
+0x58e0ac	data	-	??_7t_ownable_garrisonable_adv_object@@6B@
+0x58e22c	data	-	??_8t_ownable_garrisonable_adv_object@@7B@
+0x58e234	data	-	??_8t_ownable_garrisonable_adv_object@@7Bt_adventure_object@@@
+0x58e240	data	-	??_8t_ownable_garrisonable_adv_object@@7Bt_abstract_stationary_adv_object@@@
 0x58eb54	data	player	??_7t_player@@6Bt_counted_object@@@
 0x58eb5c	data	player	??_7t_player@@6Bt_abstract_grail_data_source@@@
 0x59130c	data	-	??_7t_adjust_spell_points_execution_context@?%C:\Work\game\script_adjust_cur_spell_points.cpp14077997@@6B@
@@ -440,6 +447,7 @@ rva	kind	unit	name
 0x6bfe70	data	metatile_texture_cache	_k_metatile_size
 0x6bfe78	data	metatile_texture_cache	_k_tile_size
 0x6c12c0	data	overlay_adv_object_image	_k_tile_size
+0x6c12d0	data	ownable_garrisonable_adv_object	_k_tile_size
 0x6c12e0	data	owned_adv_object	_k_tile_size
 0x6c13e8	data	player	_?k_no_password@?1??get_password@t_player@@QBEABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ@4V34@B
 0x6c13f8	data	player	_?$S31@?1??get_password@t_player@@QBEABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ@4EA

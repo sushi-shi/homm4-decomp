@@ -23,6 +23,7 @@ private:
 class t_adventure_map_window_base
 {
 public:
+	void               center_view(t_level_map_point_2d const& point);
 	t_adventure_frame* get_frame() const
 	{
 		return m_frame;

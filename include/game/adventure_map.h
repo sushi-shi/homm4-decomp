@@ -28,6 +28,7 @@ class t_adventure_frame;
 class t_adventure_map_window;
 class t_adventure_object;
 class t_army;
+class t_ownable_garrisonable_adv_object;
 class t_hero;
 class t_owned_adv_object;
 class t_respawn_point;
@@ -60,6 +61,7 @@ public:
 		return *m_players[m_local_player];
 	}
 	void            add(t_army* army);
+	void            add(t_ownable_garrisonable_adv_object* garrison);
 	void            add_respawn_point(t_respawn_point const& point);
 	void            cache_adventure_object_state(t_adventure_object* object);
 	void            add_mapped_name(std::string const& name, t_hero* hero);
@@ -102,6 +104,7 @@ public:
 	bool            record_update_event(t_adventure_object* object, bool unknown);
 	bool            record_teleport_event(t_adventure_object* object, t_adv_map_point from, t_level_map_point_2d to);
 	void            remove(t_army* army);
+	void            remove(t_ownable_garrisonable_adv_object* garrison);
 	void            set_loss_condition_string(t_player_color color, std::string const& text)
 	{
 		m_loss_condition_strings[color] = text;

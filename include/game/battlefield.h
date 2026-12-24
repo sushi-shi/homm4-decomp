@@ -34,6 +34,7 @@
 #include "owned_ptr.h"
 #include "player_color.h"
 #include "spell.h"
+#include "town_image_level.h"
 
 class t_abstract_combat_object;
 class t_abstract_grail_data_source;
@@ -195,6 +196,15 @@ public:
 	void                                added(t_attackable_obstacle* obstacle);
 	int                                 compute_terrain_height(t_map_point_2d const& position) const; // in parts of a cell
 	int                                 compute_terrain_height(t_map_point_2d const& position, t_map_point_2d const& size) const;
+	// The gate, the towers and the walls.
+	t_stationary_combat_object_list::iterator castle_begin()
+	{
+		return m_stationary_objects.begin();
+	}
+	t_stationary_combat_object_list::iterator castle_end()
+	{
+		return m_stationary_objects.end();
+	}
 	// What the wall does between two points in parts of a cell.
 	t_wall_bonus                        crosses_wall(t_map_point_2d const& start, t_map_point_2d const& end) const;
 	void                                defend(); // ends the turn of the creature
@@ -218,11 +228,16 @@ public:
 	{
 		return m_base_height;
 	}
-	int                                 get_castle_level() const
+	t_town_image_level                  get_castle_level() const
 	{
 		return m_castle_level;
 	}
+	int                                 get_castle_row() const
+	{
+		return m_castle_row;
+	}
 	double                              get_castle_wall_bonus() const;
+	int                                 get_wall_thickness() const; // in cells
 	t_counted_ptr<t_castle_gate>        get_gate() const
 	{
 		return m_gate;
@@ -298,6 +313,14 @@ public:
 	bool                                get_retreat_checked(bool defender) const
 	{
 		return m_retreat_checked[defender];
+	}
+	int                                 get_row_end(int row) const
+	{
+		return m_map.get_row_end(row);
+	}
+	int                                 get_row_start(int row) const
+	{
+		return m_map.get_row_start(row);
 	}
 	int                                 get_size() const
 	{
@@ -417,8 +440,8 @@ private:
 	unsigned char                                 m_unknown_034[0x50 - 0x34];
 	int                                           m_base_height;
 	unsigned char                                 m_unknown_054[0x60 - 0x54];
-	int                                           m_castle_level;
-	int                                           m_wall_row;
+	t_town_image_level                            m_castle_level;
+	int                                           m_castle_row;
 	t_isometric_map<t_battlefield_cell>           m_map;
 	unsigned char                                 m_unknown_08c[0xd0 - 0x68 - sizeof(t_isometric_map<t_battlefield_cell>)];
 	t_combat_creature_list                        m_creatures;

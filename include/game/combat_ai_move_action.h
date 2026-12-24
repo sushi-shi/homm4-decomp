@@ -11,7 +11,7 @@ class t_combat_creature;
 class t_combat_ai_move_action : public t_abstract_combat_ai_action
 {
 public:
-	t_combat_ai_move_action(t_battlefield& battlefield, t_map_point_2d const& point, double weight, int creature_id)
+	t_combat_ai_move_action(t_battlefield& battlefield, t_map_point_2d point, double weight, int creature_id)
 		: t_abstract_combat_ai_action(battlefield, false, weight, point.column ^ point.row, creature_id, 3), m_point(point)
 	{
 	}

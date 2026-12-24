@@ -55,11 +55,6 @@ public:
 		return (*this)() % (maximum - minimum + 1) + minimum;
 	}
 
-	unsigned int operator()(int minimum, unsigned int maximum)
-	{
-		return (*this)() % (maximum - minimum + 1) + minimum;
-	}
-
 	t_material operator()(t_material count)
 	{
 		return (t_material)((*this)() % count);

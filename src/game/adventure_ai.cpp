@@ -3795,8 +3795,7 @@ void t_creature_purchaser::calculate_tavern_options(t_town const& town)
 
 			std::vector<t_default_hero> heroes =
 				random(2) == 0 ? m_map->get_unused_heroes(hero_class, true) : m_map->get_unused_heroes(hero_class, false);
-			int                   number = random(0, heroes.size() - 1);
-			t_default_hero const& default_hero = heroes[number];
+			t_default_hero const& default_hero = heroes[random(0, heroes.size() - 1)];
 			t_counted_ptr<t_hero> hero = m_map->create_hero(default_hero, get_alignment(hero_class));
 			t_production_option   option;
 
@@ -3808,7 +3807,7 @@ void t_creature_purchaser::calculate_tavern_options(t_town const& town)
 			option.cost[k_gold] = cost;
 			option.building_cost = building_cost;
 			option.building = k_building_tavern;
-			m_heroes.push_back(option.hero);
+			m_heroes.push_back(t_counted_ptr<t_hero>(hero));
 			m_default_heroes.push_back(default_hero);
 			m_options.push_back(option);
 		}

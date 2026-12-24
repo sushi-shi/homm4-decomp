@@ -1,0 +1,17 @@
+// What the game knows about each kind of town.
+#ifndef TOWN_PROPERTIES_H
+#define TOWN_PROPERTIES_H
+
+#include <string>
+
+#include "bitmap_group.h"
+#include "cached_ptr.h"
+#include "town_type.h"
+
+// The name of the alignment, "Life" for the towns of Life.
+std::string get_alignment_name(t_town_type type);
+
+// A picture for a list with rows of this height. -1 is a random town.
+t_cached_ptr<t_bitmap_group> get_town_thumbnail(t_town_type type, int size);
+
+#endif

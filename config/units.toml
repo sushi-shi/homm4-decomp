@@ -927,3 +927,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "linkage_data"
 source = "src/game/linkage_data.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "town_properties"
+source = "src/game/town_properties.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

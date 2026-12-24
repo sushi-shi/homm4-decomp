@@ -312,6 +312,14 @@ public:
 	{
 		m_is_cheater = is_cheater;
 	}
+	void set_player_difficulty(t_difficulty difficulty)
+	{
+		if (difficulty < k_difficulty_novice)
+			difficulty = k_difficulty_novice;
+		else if (difficulty > k_difficulty_heroic)
+			difficulty = k_difficulty_heroic;
+		m_difficulty = difficulty;
+	}
 	t_campaign_file_ref const& get_file_ref() const
 	{
 		return m_campaign;

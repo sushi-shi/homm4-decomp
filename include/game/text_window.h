@@ -122,6 +122,10 @@ public:
 	{
 		m_end_handler = handler;
 	}
+	void set_elapsed_time(int time)
+	{
+		m_unknown_148 = time;
+	}
 
 protected:
 	virtual void on_idle();

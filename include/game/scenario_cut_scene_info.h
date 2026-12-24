@@ -18,6 +18,18 @@ public:
 	{
 	}
 
+	t_scenario_cut_scene_image_id get_image_id() const
+	{
+		return image_id;
+	}
+	std::string const& get_text() const
+	{
+		return text;
+	}
+	t_scenario_cut_scene_voice_over_id get_voice_over_id() const
+	{
+		return voice_over_id;
+	}
 	bool read(std::streambuf& stream);
 	bool read_from_map(std::streambuf& stream);
 	bool write(std::streambuf& stream) const;

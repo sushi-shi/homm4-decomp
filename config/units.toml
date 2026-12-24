@@ -2044,3 +2044,13 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "network_combat"
 source = "src/game/network_combat.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_3a6ea0"
+source = "src/game/network_event_playback.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "network_session"
+source = "src/game/network_session.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

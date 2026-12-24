@@ -8,10 +8,13 @@
 #include "screen_rect.h"
 #include "window.h"
 
+class t_hero;
+
 class t_combat_model_window : public t_window
 {
 public:
 	t_combat_model_window(t_screen_rect const& rect, t_window* parent, t_creature_type type);
+	t_combat_model_window(t_screen_rect const& rect, t_window* parent, t_hero const& hero);
 	virtual ~t_combat_model_window();
 
 private:

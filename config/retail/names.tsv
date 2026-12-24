@@ -249,8 +249,6 @@ rva	kind	unit	name
 0x36c110	function	-	?check_carryin_data@@YA_NAAVt_campaign_file_header@@@Z
 0x388640	function	map_renderer	?enumerate_tile_points_within_screen_rect@@YAXVt_draw_terrain_map_adapter@t_impl@t_map_renderer@@HABUt_screen_rect@@ABUt_screen_point@@Vt_draw_tile_color_func@23@@Z
 0x3abd90	function	-	??1t_linkage_data@@QAE@XZ
-0x3ad090	function	-	?show_new_class@@YAXPAVt_hero@@@Z
-0x3ad5a0	function	-	?send_new_class@@YAXPAVt_player@@PAVt_hero@@@Z
 0x3c8510	function	-	?build_tile_color_table@@YAXHAAV?$vector@GV?$allocator@G@std@@@std@@@Z
 0x3d3ab0	function	-	?test@?$bitset@$06@std@@QBE_NI@Z
 0x3d8e40	function	-	??1t_string_pair@@QAE@XZ
@@ -1656,3 +1654,12 @@ rva	kind	unit	name
 0x3a6e80	function	-	?get_position@t_creature_array_wrapper@@$4PPPPPPPM@3BE?AUt_adv_map_point@@XZ
 0x3a6e90	function	-	?get_virtual_position@t_creature_array_wrapper@@$4PPPPPPPM@3BE_NAAUt_adv_map_point@@@Z
 0x58d320	data	-	??_7t_persistant_grail_data_source@@6B@
+0x6c0100	data	unit_3a6ea0	_k_tile_size
+0x58d340	data	-	??_7t_network_event_playback@@6Bt_counted_object@@@
+0x58d334	data	-	??_7t_network_event_playback@@6Bt_idle_processor@@@
+0x3a7080	function	-	??_Gt_network_event_playback@@UAEPAXI@Z
+0x3a70a0	function	-	??1t_network_event_playback@@UAE@XZ
+0x3a7530	function	-	??_Et_network_event_playback@@W7AEPAXI@Z
+0x205260	function	-	??0t_combat_model_window@@QAE@ABUt_screen_rect@@PAVt_window@@ABVt_hero@@@Z
+0x6c0255	data	network_session	__Ios_init
+0x6c0254	data	network_session	__Wios_init

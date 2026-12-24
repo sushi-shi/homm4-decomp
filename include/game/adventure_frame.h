@@ -6,6 +6,7 @@
 #define ADVENTURE_FRAME_H
 
 #include "counted_ptr.h"
+#include "handler.h"
 #include "idle_processor.h"
 #include "window.h"
 
@@ -28,6 +29,7 @@ class t_adventure_frame : public t_window, public t_idle_processor
 public:
 	void                    do_town_dialog(t_town* town, t_army* army);
 	t_army*                 create_army(t_adventure_object* source, t_army* army, t_army* old_army); // puts it next to the source
+	void                    check_for_event_triggers();
 	void                    do_quit(t_button* button);
 	void                    game_over(t_game_over_result result, int team, bool unknown);
 	void                    destroy_army(t_counted_ptr<t_army> army);
@@ -49,6 +51,8 @@ public:
 	t_counted_ptr<t_turn_duration_timer> get_turn_duration_timer() const; // 0 without a limit
 	void                    refresh_path();
 	void                    reset_pathfinder();
+	void                    run_army_dialog(t_army* army, t_army* other_army, int slot, bool is_other_army,
+	                                        t_handler enemy_attack_handler);
 	void                    select_army(t_army* army);
 	void                    select_town(t_town* town, bool unknown);
 	void                    set_in_combat(bool in_combat); // the name is that of homm4-symbols

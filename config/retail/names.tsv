@@ -1583,3 +1583,13 @@ rva	kind	unit	name
 0x586190	data	-	??_7t_dialog_caravan_creation@@6Bt_window@@@
 0x6b8990	data	dialog_caravan_creation	_k_tile_size
 0x6d01c0	data	-	?g_town_list_marker@@3Vt_bitmap_layer_cache@@A
+0x585b60	data	-	??_7t_dialog_blacksmith@@6Bt_adventure_frame_listener@@@
+0x148710	data	-	?get_artifact_cost@@YAHABVt_artifact@@@Z
+0x274790	function	dialog_blacksmith	??_E?$t_bound_handler_1@Vt_dialog_blacksmith@@PAVt_button@@@@W7AEPAXI@Z
+0x6a14c0	data	-	?k_layout@@3Vt_bitmap_group_cache@@B
+0x6a1488	data	-	?k_town_bitmaps@@3QBVt_bitmap_group_cache@@B
+0x151de0	function	artifact_spell_icon	?get_artifact_spell_icon@@YA?AV?$t_cached_ptr@Vt_bitmap_layer@@@@ABVt_artifact@@H@Z
+0x585af4	data	-	??_7t_dialog_blacksmith@@6Bt_window@@@
+0x274770	function	dialog_blacksmith	??_E?$t_bound_handler@Vt_dialog_blacksmith@@@@W7AEPAXI@Z
+0x274780	function	dialog_blacksmith	??_E?$t_bound_handler_2@Vt_dialog_blacksmith@@PAVt_button@@PAUt_blacksmith_item_struct@@@@W7AEPAXI@Z
+0x2747b0	function	dialog_blacksmith	??_E?$t_bound_handler_2@Vt_dialog_blacksmith@@PAVt_creature_array_window@@H@@W7AEPAXI@Z

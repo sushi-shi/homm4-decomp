@@ -948,6 +948,21 @@ unit = "spell_icon_window"
 source = "src/game/spell_icon_window.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
+[[unit]]
+unit = "luck_icon_window"
+source = "src/game/luck_icon_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "morale_icon_window"
+source = "src/game/morale_icon_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "material_icons"
+source = "src/game/material_icons.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
 
 [[unit]]
 unit = "material_values"

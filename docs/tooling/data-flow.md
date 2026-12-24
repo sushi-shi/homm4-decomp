@@ -94,6 +94,8 @@ And what `homm4 vc6` makes to look into the compiler ([its documents](../vc6/REA
 - **Nothing reads the ledger** except `status`.
 - **`sema shape` ends in text.** It compares our source with the debug build of October 2002, and nothing reads its result
   or the objects in `debug/`. `homm4 build` does not make them.
+  `--helpers` turns it into the search for lost helpers: which inline functions a unit used first in 2002 (`lost`), which only ours
+  calls that early (`extra`), and which of its functions have fewer calls than there. One of those has the helper written out.
 - **`vc6` ends in text too.** The objects of the copied compiler are compared with those of the untouched one and
   deleted; none of them reaches `objdiff/`. `vc6 predict-inline` also reads our object and `raw/`, as `sema` does.
 - An output is written only when its bytes change, and ninja then stops there (`restat`).

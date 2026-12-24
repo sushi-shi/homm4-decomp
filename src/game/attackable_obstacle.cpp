@@ -135,7 +135,9 @@ void t_attackable_obstacle::remove(t_battlefield& battlefield)
 VA(0x005569c0, 0x119)
 void t_attackable_obstacle::apply_damage(t_battlefield& battlefield, bool show)
 {
-	if (m_new_damage == 0)
+	int damage = get_new_damage();
+
+	if (damage == 0)
 		return;
 
 	std::string text = format_string("-%i", m_new_damage);

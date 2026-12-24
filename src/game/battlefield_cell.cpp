@@ -11,6 +11,8 @@
 #include "streambuf_operators.h"
 #include "va.h"
 
+#include <assert.h>
+
 VA(0x00583880, 0x85)
 t_battlefield_cell::t_battlefield_cell()
 	: m_terrain_type(k_terrain_grass), m_terrain_subtype(0)
@@ -73,6 +75,8 @@ void t_battlefield_cell::update_obstacles()
 VA(0x00583aa0, 0x1d)
 void t_battlefield_cell::set_terrain_type(t_terrain_type type, int subtype)
 {
+	assert(type >= 0 && type < k_terrain_count);
+	assert(subtype >= 0 && subtype < get_terrain_subtype_count(type));
 	m_terrain_type = type;
 	m_terrain_subtype = subtype;
 }
@@ -225,5 +229,6 @@ t_battlefield_cell_vertex::t_battlefield_cell_vertex()
 VA(0x00583fe0, 0x9)
 void t_battlefield_cell_vertex::set_height(int height)
 {
+	assert(height >= 0 && height < 256);
 	m_height = height;
 }

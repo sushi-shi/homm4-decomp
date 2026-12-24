@@ -14,6 +14,7 @@ namespace
 
 t_cached_ptr<t_animation> get_flag_animation(t_player_color color)
 {
+	assert(color >= 0 && color <= k_player_gray);
 	DATA(0x00a8f108)
 	static t_animation_cache animations[] = { t_animation_cache("flags.red"),    t_animation_cache("flags.blue"),
 		                                      t_animation_cache("flags.green"),  t_animation_cache("flags.orange"),
@@ -152,6 +153,7 @@ bool t_adv_object_flag::is_underlay() const
 VA(0x0044b530, 0x157)
 void t_adv_object_flag::set_color(t_player_color color)
 {
+	assert(color >= 0 && color <= k_player_gray);
 	if (color != m_color)
 	{
 		m_animation = get_flag_animation(color);

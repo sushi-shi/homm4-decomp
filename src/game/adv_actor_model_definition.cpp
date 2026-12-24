@@ -74,3 +74,34 @@ bool read(std::streambuf& stream, t_adv_actor_model_definition& definition)
 	}
 	return true;
 }
+
+// Dead in retail (never called): the editor that made the files.
+bool write(std::streambuf& stream, t_adv_actor_model_definition const& definition)
+{
+	try
+	{
+		put<unsigned short>(stream, 3);
+		put<unsigned char>(stream, definition.get_footprint_size());
+		put<unsigned short>(stream, definition.get_prewalk_length());
+		put<unsigned short>(stream, definition.get_walk_length());
+		put<unsigned short>(stream, definition.get_postwalk_length());
+		put<unsigned short>(stream, k_adv_actor_action_count);
+
+		t_adv_actor_action_id action;
+		t_direction           direction;
+
+		for (action = t_adv_actor_action_id(0); action < k_adv_actor_action_count; enum_incr(action))
+		{
+			stream << get_adv_action_name(action);
+			put<unsigned char>(stream, definition.get_frames_per_second(action));
+			for (direction = t_direction(0); direction < k_direction_count; enum_incr(direction))
+				stream << definition.get_sequence_name(action, direction);
+		}
+		stream << definition.get_offset() << definition.get_flag_offset();
+	}
+	catch (t_streambuf_write_failure const&)
+	{
+		return false;
+	}
+	return true;
+}

@@ -9,7 +9,7 @@
 
 VA(0x00606740, 0xa9)
 t_combat_object_fader::t_combat_object_fader(t_battlefield& battlefield, t_abstract_combat_object* object, bool is_fading_in)
-	: t_counted_idle_processor(0, 75), t_counted_animation(battlefield), m_object(object)
+	: t_counted_idle_processor(75), t_counted_animation(battlefield), m_object(object)
 {
 	m_is_fading_in = is_fading_in;
 }

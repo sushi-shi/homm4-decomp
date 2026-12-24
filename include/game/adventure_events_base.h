@@ -52,7 +52,23 @@ public:
 	{
 		return m_player_number;
 	}
+	unsigned int get_event_tick()
+	{
+		return m_event_tick;
+	}
+	int get_type() const
+	{
+		return m_type;
+	}
+	void set_event_tick(unsigned int tick)
+	{
+		m_event_tick = tick;
+	}
 	void set_playback(t_adventure_event_playback_base* playback);
+	void set_players_turn_on(int player_number)
+	{
+		m_player_number = player_number;
+	}
 
 protected:
 	t_adventure_event_playback_base* m_playback;

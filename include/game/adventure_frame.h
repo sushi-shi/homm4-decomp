@@ -79,7 +79,6 @@ public:
 	virtual ~t_adventure_frame();
 
 	void                    add_listener(t_adventure_frame_listener* listener);
-	void                    add_to_non_permanent_windows_list(t_counted_ptr<t_window> window);
 	bool                    ai_cast_summon_boat(t_creature_array& army, t_hero& hero, t_adv_map_point const& point);
 	bool                    attach_normal_adventure_map();
 	bool                    attach_replay_adventure_map();
@@ -218,9 +217,11 @@ protected:
 	void        materials_cheat();
 	void        net_adventure_event(t_counted_ptr<t_network_message> message);
 	void        net_connection_lost();
+	void        net_disconnected(long reason);
 	void        net_drop(char const* text);
 	void        net_drop_player(unsigned long player_id);
 	void        net_game_over(t_counted_ptr<t_network_message> message);
+	void        net_hold_updates(t_network_message* message);
 	void        net_map_delta(t_counted_ptr<t_network_message> message);
 	void        net_map_replace(t_counted_ptr<t_network_message> message);
 	void        net_player_eliminated(t_counted_ptr<t_network_message> message);

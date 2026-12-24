@@ -24,6 +24,7 @@
 #include "building_traits.h"
 #include "caravan.h"
 #include "combat_escape_data.h"
+#include "creature_array_wrapper.h"
 #include "creature.h"
 #include "creature_purchaser.h"
 #include "creature_traits.h"
@@ -40,7 +41,6 @@
 #include "override_input_handler.h"
 #include "ownable_garrisonable_adv_object.h"
 #include "owned_ptr.h"
-#include "pathfinding_subject.h"
 #include "player.h"
 #include "player_color.h"
 #include "production_option.h"
@@ -2740,10 +2740,10 @@ void t_adventure_ai::consider_town_caravans(t_town_list& towns)
 		if ((t_town*)town == destination || town->get_ai_town_data_cache()->is_threatened() || town->empty())
 			continue;
 
-		t_counted_ptr<t_pathfinding_subject> subject = new t_pathfinding_subject(&m_map, player_number, k_caravan_movement);
+		t_counted_ptr<t_creature_array_wrapper> subject = new t_creature_array_wrapper(&m_map, player_number, k_caravan_movement);
 
 		if (!start_object_adjacent_pathfind(path_finder, *town, *subject, k_path_search_2,
-		                                    bound_handler(*subject, &t_pathfinding_subject::set_position)))
+		                                    bound_handler(*subject, &t_creature_array_wrapper::set_position)))
 			continue;
 		path_finder.get_path(destination_point, path);
 		if (path.size() == 0)
@@ -2775,10 +2775,10 @@ void t_adventure_ai::consider_dwelling_caravan(t_counted_ptr<t_adv_dwelling> dwe
 {
 	int                                  player_number = m_map.get_player_number(m_player->get_color());
 	t_adventure_path_finder              path_finder(m_map);
-	t_counted_ptr<t_pathfinding_subject> subject = new t_pathfinding_subject(&m_map, player_number, k_caravan_movement);
+	t_counted_ptr<t_creature_array_wrapper> subject = new t_creature_array_wrapper(&m_map, player_number, k_caravan_movement);
 
 	if (!start_object_adjacent_pathfind(path_finder, *dwelling, *subject, k_path_search_2,
-	                                    bound_handler(*subject, &t_pathfinding_subject::set_position)))
+	                                    bound_handler(*subject, &t_creature_array_wrapper::set_position)))
 		return;
 
 	t_town_list::iterator iter = towns.begin();

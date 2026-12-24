@@ -2061,7 +2061,7 @@ bool t_battlefield::set_acting(t_combat_creature* creature)
 	m_state = k_combat_state_automatic_turn;
 	m_cursor_mode = creature->get_preferred_action();
 	creature->set_melee_action(0);
-	m_next_side_is_defender = creature->belongs_to_defender();
+	m_next_side_is_defender = creature->get_controller();
 
 	t_combat_label* label = creature->get_label();
 
@@ -2082,16 +2082,13 @@ bool t_battlefield::set_acting(t_combat_creature* creature)
 	t_counted_ptr<t_battlefield> reference = this;
 
 	choose_action();
-	for (position = m_creatures.end(); position != m_creatures.begin();)
-	{
-		--position;
-		(*position)->refresh_label_position(false);
-	}
-	for (position = m_creatures.end(); position != m_creatures.begin();)
-	{
-		--position;
-		(*position)->refresh_label_position(true);
-	}
+
+	t_combat_creature_list::reverse_iterator label_position;
+
+	for (label_position = m_creatures.rbegin(); label_position != m_creatures.rend(); ++label_position)
+		(*label_position)->refresh_label_position(false);
+	for (label_position = m_creatures.rbegin(); label_position != m_creatures.rend(); ++label_position)
+		(*label_position)->refresh_label_position(true);
 	return true;
 }
 

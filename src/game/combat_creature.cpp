@@ -2899,7 +2899,7 @@ void t_combat_creature::append_handler(t_handler_1<t_combat_creature&> handler)
 
 	t_handler_1<t_combat_creature&> old_handler = animation->get_end_handler();
 
-	if (old_handler)
+	if (old_handler.get() != 0)
 		handler = new t_sequence_actions(old_handler, handler);
 	animation->set_end_handler(handler);
 }

@@ -56,7 +56,9 @@ void t_network_manager::set_accepting_players(bool accepting_players)
 	{
 		t_owned_ptr<t_network_application_description> description(m_peer->get_session_description());
 
-		if (description.get() != 0)
+		if (description.get() == 0)
+			return;
+		else
 		{
 			t_network_application_data* data = description->get_application_data();
 
@@ -246,19 +248,18 @@ void t_network_manager::destroy_player(unsigned long player_id, unsigned long re
 VA(0x007a83f0, 0x5e2)
 void t_network_manager::receive(unsigned long player_id, void* data, unsigned long size, unsigned long handle)
 {
-	char const* bytes = static_cast<char const*>(data);
-	bool        in_pieces = *reinterpret_cast<bool const*>(bytes);
+	bool in_pieces = *static_cast<bool const*>(data);
 
-	bytes++;
+	data = static_cast<char*>(data) + sizeof(bool);
 	if (!in_pieces)
 	{
-		unsigned long message_size = *reinterpret_cast<unsigned long const*>(bytes);
+		unsigned long message_size = *static_cast<unsigned long const*>(data);
 
-		bytes += sizeof(message_size);
+		data = static_cast<char*>(data) + sizeof(message_size);
 
 		t_owned_array<char> buffer(new char[message_size]);
 
-		uncompress(reinterpret_cast<unsigned char*>(buffer.get()), &message_size, reinterpret_cast<unsigned char const*>(bytes),
+		uncompress(reinterpret_cast<unsigned char*>(buffer.get()), &message_size, static_cast<unsigned char const*>(data),
 		           size - 1);
 		if (g_network_log_enabled)
 		{
@@ -282,10 +283,10 @@ void t_network_manager::receive(unsigned long player_id, void* data, unsigned lo
 
 		if (position.second == true)
 		{
-			partial_message.bytes_left = *reinterpret_cast<int const*>(bytes);
-			bytes += sizeof(int);
-			partial_message.size = *reinterpret_cast<unsigned long const*>(bytes);
-			bytes += sizeof(unsigned long);
+			partial_message.bytes_left = *static_cast<int const*>(data);
+			data = static_cast<char*>(data) + sizeof(int);
+			partial_message.size = *static_cast<unsigned long const*>(data);
+			data = static_cast<char*>(data) + sizeof(unsigned long);
 			partial_message.buffer = std::auto_ptr<t_memory_buffer>(new t_memory_buffer);
 			if (g_network_log_enabled)
 			{
@@ -299,7 +300,7 @@ void t_network_manager::receive(unsigned long player_id, void* data, unsigned lo
 
 		if (count > m_max_payload)
 			count = m_max_payload;
-		partial_message.buffer->sputn(bytes, count);
+		partial_message.buffer->sputn(static_cast<char const*>(data), count);
 		if (g_network_log_enabled)
 		{
 			g_network_receive_log << format_string("Received bytes *%d*: (%d)-%d %d\n", get_time() / 100, player_id, count,

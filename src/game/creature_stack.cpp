@@ -659,7 +659,7 @@ int t_creature_stack::get_morale(t_creature_array const& army) const
 		if (best_bonus < bonus)
 			best_bonus = bonus;
 	}
-	return best_bonus + army.get_morale(get_alignment()) + get_morale();
+	return army.get_morale(get_alignment()) + get_morale() + best_bonus;
 }
 
 VA(0x006518c0, 0x10)
@@ -854,11 +854,8 @@ float t_creature_stack::ai_value(t_creature_array const* army) const
 	if (m_bonuses[k_stat_luck] != 0)
 		modifier += ai_bonus_for_luck(m_bonuses[k_stat_luck]);
 	if (m_bonuses[k_stat_morale] != 0)
-	{
-		t_adv_ai_data_cache& cache = army->get_ai()->get_cache();
-
-		modifier += ai_bonus_for_morale(cache.get_alignment_modifier(army, get_alignment()) + m_bonuses[k_stat_morale]);
-	}
+		modifier += ai_bonus_for_morale(m_bonuses[k_stat_morale]
+		                                + army->get_ai()->get_cache().get_alignment_modifier(army, get_alignment()));
 	return get_experience_value(get_number()) * k_ai_creature_value_modifier * modifier;
 }
 
@@ -1083,7 +1080,7 @@ void t_stack_with_backpack::on_begin_turn(t_player* player, t_creature_array* ar
 	t_creature_stack::on_begin_turn(player, army);
 	if (is_spell_active(k_spell_mire))
 	{
-		m_raw_adventure_movement_left = get_raw_adventure_movement() * 0.5f;
+		set_raw_adventure_movement(get_raw_adventure_movement() * 0.5f);
 		set_spell(k_spell_mire, false);
 	}
 }
@@ -1091,10 +1088,10 @@ void t_stack_with_backpack::on_begin_turn(t_player* player, t_creature_array* ar
 VA(0x00653a80, 0x35)
 void t_stack_with_backpack::on_end_turn(t_player* player, t_creature_array* army)
 {
-	t_creature_stack::on_end_turn(player, army);
 	set_spell(k_spell_endurance, false);
 	set_spell(k_spell_pathfinding, false);
 	set_spell(k_spell_visions, false);
+	t_creature_stack::on_end_turn(player, army);
 }
 
 VA(0x00653ac0, 0x62)

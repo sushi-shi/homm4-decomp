@@ -556,7 +556,6 @@ t_adventure_map::t_adventure_map()
 VA(0x004ccf40, 0x6c7)
 t_adventure_map::t_adventure_map(int size, int level_count, int terrain_random_seed, t_difficulty difficulty, int turn_duration,
                                  bool guards_can_move, int expansion)
-	: m_guards_can_move(guards_can_move)
 {
 	initialize();
 	initialize(size, level_count, terrain_random_seed, difficulty, turn_duration, expansion);

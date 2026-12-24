@@ -3,6 +3,7 @@
 #include "default_heroes.h"
 
 #include <algorithm>
+#include <assert.h>
 #include <ctype.h>
 #include <limits.h>
 #include <string.h>
@@ -142,7 +143,10 @@ t_default_hero_list::t_default_hero_list()
 VA(0x00667f10, 0x2c3)
 t_default_hero t_default_hero_list::get_generic(int portrait_id) const
 {
-	t_hero_biography const& original = g_biographies[g_portrait_biographies[portrait_id]];
+	assert(portrait_id >= 0 && portrait_id < g_portrait_biographies.size());
+
+	int                     original_id = g_portrait_biographies[portrait_id];
+	t_hero_biography const& original = g_biographies[original_id];
 	t_hero_class            hero_class = original.hero_class;
 	bool                    is_male = original.is_male;
 	int                     minimum = INT_MAX;
@@ -311,6 +315,7 @@ VA(0x00668c00, 0x30)
 int get_default_biography_id_from_portrait_id(int portrait_id)
 {
 	read_table();
+	assert(portrait_id >= 0 && portrait_id < g_portrait_biographies.size());
 	return g_portrait_biographies[portrait_id];
 }
 
@@ -318,6 +323,7 @@ VA(0x00668c30, 0x252)
 t_default_hero get_default_hero(int biography_id)
 {
 	read_table();
+	assert(biography_id >= 0 && biography_id < g_biographies.size());
 
 	t_hero_biography const& biography = g_biographies[biography_id];
 	t_default_hero          result;
@@ -337,6 +343,7 @@ VA(0x00668e90, 0x149)
 std::string get_default_name(int biography_id)
 {
 	read_table();
+	assert(biography_id >= 0 && biography_id < g_biographies.size());
 	return g_biographies[biography_id].name;
 }
 

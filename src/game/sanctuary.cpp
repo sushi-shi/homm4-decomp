@@ -243,9 +243,12 @@ bool t_sanctuary::is_deleted_by_deletion_marker() const
 	return false;
 }
 
+// Evidence: folded with t_ownable_garrisonable_adv_object::read_postplacement at 0x007d5240, to which the table of virtual
+// functions points.
 void t_sanctuary::read_postplacement(t_adventure_map& map)
 {
 	t_owned_adv_object::read_postplacement(map);
+	t_creature_array::read_postplacement(map);
 }
 
 VA(0x0080bcc0, 0x14)

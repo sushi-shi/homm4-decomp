@@ -159,7 +159,7 @@ namespace
 	}
 }
 
-// Not exact: the original copies the constructor of the exception into the last put, and calls it in the two before it.
+// Not exact: the byte with the bonus of the dampener has another stack slot.
 VA(0x007a59c0, 0x632)
 bool send_combat_start(unsigned long player_id, t_combat_context const& context, t_combat_escape_data const& escape_data, int seed,
                        t_saved_combat const* saved_combat)
@@ -167,12 +167,13 @@ bool send_combat_start(unsigned long player_id, t_combat_context const& context,
 	t_network_message*               message = new t_network_message(k_message_combat_start);
 	t_counted_ptr<t_network_message> message_ptr = message;
 	t_creature_array*                armies[2] = {context.get_attacker(), context.get_defender()};
+	int                              i;
 
 	write_position(*message, context.get_location());
 	put(*message, context.keeps_artifacts());
 	if (!escape_data.write(*message))
 		return false;
-	for (int i = 0; i < 2; i++)
+	for (i = 0; i < 2; i++)
 	{
 		t_creature_array* army = armies[i];
 
@@ -223,7 +224,7 @@ bool send_combat_start(unsigned long player_id, t_combat_context const& context,
 	return get_network_manager()->send(player_id, message, false, true);
 }
 
-// Not exact: the original calls remove_reference where the copies of the two early returns are here.
+// Not exact: 40 more has to be left at the first return of the saved combat, where the original copies the release of `context`.
 VA(0x007a6000, 0x749)
 bool receive_combat_start(t_adventure_frame* frame, std::streambuf& stream)
 {

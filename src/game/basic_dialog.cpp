@@ -3,6 +3,7 @@
 #include "basic_dialog.h"
 
 #include "bitmap_group_cache.h"
+#include "bitmap_group_window.h"
 #include "bitmap_layer_cache_window.h"
 #include "button_cache.h"
 #include "dialog_box_cache.h"
@@ -10,13 +11,21 @@
 #include "format_string.h"
 #include "interface_help.h"
 #include "key_event.h"
+#include "luck_icon_window.h"
+#include "material_array.h"
 #include "material_icons.h"
+#include "material_keywords.h"
+#include "material_names.h"
+#include "morale_icon_window.h"
 #include "standard_fonts.h"
 
 #include "va.h"
 
 #include <algorithm>
 #include <vector>
+
+extern t_external_string const k_text_day;
+extern t_external_string const k_text_movement;
 
 DATA(0x00aa0d40)
 static t_dialog_box_cache small_text_background("text_background.small");
@@ -504,6 +513,180 @@ void t_basic_dialog::add_cancel_button()
 
 	set_help(button, help, "cancel");
 	add_close_button(button, 0);
+}
+
+VA(0x0055a040, 0x39f)
+void t_basic_dialog::add_material(t_material material, int count, bool show_sign, bool per_day)
+{
+	t_cached_ptr<t_bitmap_layer> icon = get_material_icon(material);
+	std::string                  text;
+	t_window*                    window = new t_bitmap_layer_cache_window(icon, t_screen_point(0, 0), this, true);
+
+	set_help(window, get_help_block("material_display"), g_material_keywords[material]);
+	if (show_sign)
+		text = format_string("%+i %s", count, k_material_name[material].c_str());
+	else
+		text = format_string("%i %s", count, k_material_name[material].c_str());
+	if (per_day)
+		text = text + format_string("/%s", k_text_day.c_str()).c_str();
+	add_display_window(window, text);
+}
+
+VA(0x0055a3e0, 0x32)
+void t_basic_dialog::add_materials(t_material_array const& materials, bool show_sign)
+{
+	for (int i = 0; i < k_material_count; i++)
+	{
+		if (materials[i] != 0)
+			add_material(t_material(i), materials[i], show_sign, false);
+	}
+}
+
+DATA(0x00aa0ce8)
+t_external_string k_text_experience("experience.dialog");
+
+DATA(0x00aa0ce0)
+t_bitmap_group_cache k_stat_icons_82("icons.stats.82");
+
+VA(0x0055a640, 0xf7)
+void t_basic_dialog::add_experience(int amount)
+{
+	add_statistic("experience", amount, k_text_experience, false);
+}
+
+DATA(0x00aa0cd8)
+t_bitmap_group_cache k_stat_icons_44("icons.stats.44");
+
+VA(0x0055aec0, 0x241)
+void t_basic_dialog::add_experience_icon()
+{
+	t_cached_ptr<t_bitmap_group> icons;
+	std::string                  text;
+
+	icons = k_stat_icons_82.get();
+
+	t_bitmap_group_window* window = new t_bitmap_group_window(icons, t_screen_point(0, 0), "experience", this);
+
+	window->set_size_from_frame();
+	add_display_window(window, "");
+}
+
+DATA(0x00aa0cc0)
+extern t_external_string const k_text_speed("speed.dialog");
+
+VA(0x0055b220, 0xf7)
+void t_basic_dialog::add_speed(int amount)
+{
+	add_statistic("speed", amount, k_text_speed, false);
+}
+
+VA(0x0055b320, 0xf7)
+void t_basic_dialog::add_movement(int amount)
+{
+	add_statistic("movement", amount, k_text_movement, false);
+}
+
+DATA(0x00aa0ca8)
+extern t_external_string const k_text_damage("damage.dialog");
+
+VA(0x0055b530, 0x31f)
+void t_basic_dialog::add_damage(int minimum, int maximum, bool is_percentage)
+{
+	t_cached_ptr<t_bitmap_group> icons;
+	std::string                  text;
+
+	icons = k_stat_icons_82.get();
+
+	t_bitmap_group_window* window = new t_bitmap_group_window(icons, t_screen_point(0, 0), "damage", this);
+
+	window->set_size_from_frame();
+	if (is_percentage)
+	{
+		if (minimum == maximum)
+			text = format_string("%+i%% %s", minimum, k_text_damage.c_str());
+		else
+			text = format_string("%+i%% : %+i%% %s", minimum, maximum, k_text_damage.c_str());
+	}
+	else
+		text = format_string("%+i : %+i %s", minimum, maximum, k_text_damage.c_str());
+	add_display_window(window, text);
+}
+
+VA(0x0055b850, 0x262)
+void t_basic_dialog::add_statistic(std::string const& icon_name, int amount, std::string const& name, bool is_percentage)
+{
+	t_cached_ptr<t_bitmap_group> icons;
+	std::string                  text;
+
+	icons = k_stat_icons_82.get();
+
+	t_bitmap_group_window* window = new t_bitmap_group_window(icons, t_screen_point(0, 0), icon_name, this);
+
+	window->set_size_from_frame();
+	if (is_percentage)
+		text = format_string("%+i%%", amount);
+	else
+		text = format_string("%+i", amount);
+	if (!name.empty())
+	{
+		text += ' ';
+		text += name;
+	}
+	add_display_window(window, text);
+}
+
+DATA(0x00aa0c90)
+static t_external_string const k_text_attack("attack.misc");
+
+VA(0x0055bbd0, 0xf7)
+void t_basic_dialog::add_attack(int amount)
+{
+	add_statistic("melee_attack", amount, k_text_attack, false);
+}
+
+DATA(0x00aa0c78)
+static t_external_string const k_text_defense("defense.misc");
+
+VA(0x0055bde0, 0xf7)
+void t_basic_dialog::add_defense(int amount)
+{
+	add_statistic("melee_defense", amount, k_text_defense, false);
+}
+
+DATA(0x00aa0c60)
+extern t_external_string const k_text_spell_points("spell_points.dialog");
+
+VA(0x0055bff0, 0xf7)
+void t_basic_dialog::add_spell_points(int amount)
+{
+	add_statistic("spell_points", amount, k_text_spell_points, false);
+}
+
+DATA(0x00aa0c48)
+extern t_external_string const k_text_hit_points("hit_points.dialog");
+
+VA(0x0055c200, 0xfb)
+void t_basic_dialog::add_hit_points(int amount, bool is_percentage)
+{
+	add_statistic("hit_points", amount, k_text_hit_points, is_percentage);
+}
+
+VA(0x0055d680, 0xe3)
+void t_basic_dialog::add_luck(int amount)
+{
+	t_screen_rect rect(0, 0, 52, 52);
+	t_window*     window = new t_luck_icon_display(rect, this, amount);
+
+	add_display_window(window, format_string("%+i", amount));
+}
+
+VA(0x0055d770, 0xe3)
+void t_basic_dialog::add_morale(int amount)
+{
+	t_screen_rect rect(0, 0, 52, 52);
+	t_window*     window = new t_morale_icon_display(rect, this, amount);
+
+	add_display_window(window, format_string("%+i", amount));
 }
 
 VA(0x0055d860, 0x22)

@@ -105,6 +105,7 @@ rva	kind	unit	name
 0x348960	function	idle_processor	_$E17
 0x348f80	function	-	??_Gt_idle_processor_no_delay@@UAEPAXI@Z
 0x34e320	function	-	?g_default_body_ref@?$t_copy_on_write_ptr@V?$vector@Ut_isometric_map_row_data@@$E
+0x388640	function	map_renderer	?enumerate_tile_points_within_screen_rect@@YAXVt_draw_terrain_map_adapter@t_impl@t_map_renderer@@HABUt_screen_rect@@ABUt_screen_point@@Vt_draw_tile_color_func@23@@Z
 0x3a4f10	function	-	?get_network_manager@@YA?AV?$t_counted_ptr@Vt_network_manager@@@@XZ
 0x3a4f40	function	-	?destroy_network_manager@@YAXXZ
 0x3a7cf0	function	-	?send@t_network_manager@@QAE_NKV?$t_counted_ptr@Vt_network_message@@@@_N1@Z
@@ -114,6 +115,7 @@ rva	kind	unit	name
 0x3aa410	function	-	?get_type@t_network_message@@QAEHXZ
 0x3ad090	function	-	?show_new_class@@YAXPAVt_hero@@@Z
 0x3ad5a0	function	-	?send_new_class@@YAXPAVt_player@@PAVt_hero@@@Z
+0x3c8510	function	-	?build_tile_color_table@@YAXHAAV?$vector@GV?$allocator@G@std@@@std@@@Z
 0x3d3ab0	function	-	?test@?$bitset@$06@std@@QBE_NI@Z
 0x3d79b0	function	owned_scriptable_adv_object	_$E33
 0x3d79d0	function	owned_scriptable_adv_object	_$E47
@@ -454,6 +456,15 @@ rva	kind	unit	name
 0x6bdcf8	data	-	??_B?1???g_default_body_ref@?$t_copy_on_write_ptr@V?$vector@Ut_isometric_map_row_data@@$E@@9@51
 0x6bde50	data	-	_k_tile_size
 0x6be000	data	-	?k_spell_frames@@3Vt_bitmap_group_cache@@A
+0x6be5e0	data	map_renderer	_?rects@?3??dirty@t_impl@t_map_renderer@@QAEXABVt_clip_list@@@Z@4V?$vector@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@A
+0x6be5f8	data	map_renderer	_?rects@?1??dirty@t_impl@t_map_renderer@@QAEXABUt_screen_rect@@@Z@4V?$vector@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@A
+0x6be628	data	map_renderer	_?cache@?1???0t_margin_texture_layers@?%C:\Work\game\map_renderer.cpp1786729068@@QAE@XZ@4Vt_bitmap_group_cache@@A
+0x6be638	data	map_renderer	_?cache@?1???0t_border_frame_layers@?%C:\Work\game\map_renderer.cpp1786729068@@QAE@XZ@4Vt_bitmap_group_cache@@A
+0x6be648	data	map_renderer	_?cache@?1??init@t_shroud_bitmap@?%C:\Work\game\map_renderer.cpp1786729068@@AAEXXZ@4Vt_bitmap_group_cache@@A
+0x6be658	data	map_renderer	_k_metatile_size
+0x6be660	data	map_renderer	_k_tile_size
+0x6be668	data	map_renderer	?_Nilrefs@?$_Tree@PBVt_abstract_adventure_map@@U?$pair@QBVt_abstract_adventure_map@@V?$t_counted_ptr@Vt_internal_map_data@map_renderer_details@@@@@std@@U_Kfn@?$map@PBVt_abstract_adventure_map@@V?$t_counted_ptr@Vt_internal_map_data@map_renderer_details@@@@U?$less@PBVt_abstract_adventure_map@@@std@@V?$allocator@V?$t_counted_ptr@Vt_internal_map_data@map_renderer_details@@@@@4@@3@U?$less@PBVt_abstract_adventure_map@@@3@V?$allocator@V?$t_counted_ptr@Vt_internal_map_data@map_renderer_details@@@@@3@@std@@1IA
+0x6be66c	data	map_renderer	?_Nil@?$_Tree@PBVt_abstract_adventure_map@@U?$pair@QBVt_abstract_adventure_map@@V?$t_counted_ptr@Vt_internal_map_data@map_renderer_details@@@@@std@@U_Kfn@?$map@PBVt_abstract_adventure_map@@V?$t_counted_ptr@Vt_internal_map_data@map_renderer_details@@@@U?$less@PBVt_abstract_adventure_map@@@std@@V?$allocator@V?$t_counted_ptr@Vt_internal_map_data@map_renderer_details@@@@@4@@3@U?$less@PBVt_abstract_adventure_map@@@3@V?$allocator@V?$t_counted_ptr@Vt_internal_map_data@map_renderer_details@@@@@3@@std@@1PAU_Node@12@A
 0x6bf888	data	metatile_map	_k_metatile_size
 0x6bf890	data	metatile_map	_k_tile_size
 0x6bf898	data	metatile_texture	_k_metatile_size
@@ -707,6 +718,12 @@ rva	kind	unit	name
 0x6d3e18	data	-	??_B?1??get_terrain_texture_ptr@?%C:\Work\game\metatile_texture_cache.cpp1667115996@@YAAAV?$t_cached_ptr@Vt_metatile_texture@@@@W4t_terrain_type@@HH@Z@51
 0x6d3e20	data	-	??_B?1??get_road_texture_ptr@?%C:\Work\game\metatile_texture_cache.cpp1667115996@@YAAAV?$t_cached_ptr@Vt_metatile_texture@@@@W4t_road_type@@H@Z@51
 0x6d3e28	data	-	??_B?1??get_terrain_texture_info@?%C:\Work\game\metatile_texture_cache.cpp1667115996@@YAABUt_texture_info@1@W4t_terrain_type@@H@Z@51
+0x6d3e30	data	map_renderer	??_B?BF@??draw_road@draw_terrain_details@@YAXVt_draw_terrain_map_adapter@t_impl@t_map_renderer@@ABUt_level_map_point_2d@@ABVt_abstract_tile@@ABV?$t_quad@H@@3AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@ABUt_screen_rect@@@Z@5BF@
+0x6d3e40	data	map_renderer	?composite_buffer@?BF@??draw_road@draw_terrain_details@@YAXVt_draw_terrain_map_adapter@t_impl@t_map_renderer@@ABUt_level_map_point_2d@@ABVt_abstract_tile@@ABV?$t_quad@H@@3AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@ABUt_screen_rect@@@Z@4Vt_composite_tile_texture@@A
+0x6d3e60	data	map_renderer	?composite_mask@?BF@??draw_road@draw_terrain_details@@YAXVt_draw_terrain_map_adapter@t_impl@t_map_renderer@@ABUt_level_map_point_2d@@ABVt_abstract_tile@@ABV?$t_quad@H@@3AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@ABUt_screen_rect@@@Z@4Vt_composite_transition_mask@@A
+0x6d3f60	data	map_renderer	?inner_composite_buffer@?CE@??draw_road@draw_terrain_details@@YAXVt_draw_terrain_map_adapter@t_impl@t_map_renderer@@ABUt_level_map_point_2d@@ABVt_abstract_tile@@ABV?$t_quad@H@@3AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@ABUt_screen_rect@@@Z@4Vt_composite_tile_texture@@A
+0x6d3f70	data	map_renderer	??_B?M@??draw_terrain_transitions@draw_terrain_details@@YAXVt_draw_terrain_map_adapter@t_impl@t_map_renderer@@ABUt_level_map_point_2d@@ABVt_abstract_tile@@ABV?$t_quad@H@@3AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@ABUt_screen_rect@@@Z@5M@
+0x6d3f80	data	map_renderer	?composite_buffer@?M@??draw_terrain_transitions@draw_terrain_details@@YAXVt_draw_terrain_map_adapter@t_impl@t_map_renderer@@ABUt_level_map_point_2d@@ABVt_abstract_tile@@ABV?$t_quad@H@@3AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@ABUt_screen_rect@@@Z@4Vt_composite_tile_texture@@A
 0x6d3fc8	data	-	??_B?1???g_default_body_ref@?$t_copy_on_write_ptr@V?$vector@Ut_isometric_map_row_data@@$D@@9@51
 0x6d3fcc	data	-	?g_default_body_ref@?$t_copy_on_write_ptr@V?$vector@Ut_isometric_map_row_data@@V?$allocator@Ut_isometric_map_row_data@@@std@@@std@@@@0V?$t_default_body_ref@V?$vector@Ut_isometric_map_row_data@@V?$allocator@Ut_isometric_map_row_data@@@std@@@std@@@copy_on_write_ptr_details@@A
 0x6d3fd0	data	-	??_B?1??compute_extents@?%C:\Work\game\image_sequence.cpp302297367@@YAXABVt_bitmap_group@@ABV?$vector@Vt_image_sequence_frame_info@@V?$allocator@Vt_image_sequence_frame_info@@@std@@@std@@AAUt_screen_rect@@2@Z@51

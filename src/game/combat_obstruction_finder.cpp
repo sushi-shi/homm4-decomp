@@ -21,8 +21,8 @@ class t_potential_creature : public t_combat_object_base
 {
 public:
 	t_potential_creature(int footprint_size)
-		: m_footprint_size(footprint_size)
 	{
+		m_footprint_size = footprint_size;
 	}
 
 	virtual int  get_footprint_size() const;

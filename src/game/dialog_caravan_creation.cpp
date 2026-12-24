@@ -383,10 +383,12 @@ bool t_dialog_caravan_creation::init_dialog()
 	m_single_window = new t_creature_array_window(layer->get_rect().top_left(), 0, t_creature_array_window::k_layout_single,
 	                                              0, background, m_frame, true, true);
 	m_single_window->link_selection(m_caravan_window);
-	point.y = layer->get_rect().top_left().y
-	          + (m_garrison_window->get_frame_height() - m_single_window->get_frame_height()
-	             + m_visiting_window->get_frame_height()) / 2;
-	m_single_window->move(point);
+
+	t_screen_point single_point = layer->get_rect().top_left();
+
+	single_point.y += (m_garrison_window->get_frame_height() - m_single_window->get_frame_height()
+	                   + m_visiting_window->get_frame_height()) / 2;
+	m_single_window->move(single_point);
 	m_single_window->set_allow_drags(m_frame->can_act());
 	m_visiting_window->set_allow_drags(m_frame->can_act());
 	m_garrison_window->set_allow_drags(m_frame->can_act());
@@ -457,10 +459,10 @@ bool t_dialog_caravan_creation::init_dialog()
 
 	dialog_rect += (m_town_window->get_client_rect().size() - dialog_rect.size()) / 2;
 	init(dialog_rect);
-	if (m_locations[k_to_town].empty())
-		set_location_type(k_from_town);
-	else
+	if (!m_locations[k_to_town].empty())
 		set_location_type(k_to_town);
+	else
+		set_location_type(k_from_town);
 	return true;
 }
 

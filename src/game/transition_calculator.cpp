@@ -182,9 +182,10 @@ void initialize_transition_ids()
 	if (!is_first_call)
 		return;
 
+	int i = 0;
 	int id = 0;
 
-	for (int i = 0; k_transition_masks[i].x >= 0; i++)
+	while (k_transition_masks[i].x >= 0)
 	{
 		int code = translate_transition_code(k_transition_masks[i].code);
 
@@ -192,6 +193,7 @@ void initialize_transition_ids()
 			g_corner_transitions[code - k_tile_code_count] = id++;
 		else if (g_transition_ids[code].size() == 0)
 			g_transition_ids[code].push_back(id++);
+		i++;
 	}
 	is_first_call = false;
 }
@@ -261,9 +263,9 @@ int choose_set(t_tile_visibility center, t_tile_visibility neighbor)
 VA(0x008c19f0, 0x112)
 void clamp_to_map(int size, t_screen_point const& view_size, t_map_point_2d& point)
 {
-	int top = (size * 32 - view_size.y) / 2;
 	int sum = point.row + point.column;
 	int difference = point.column - point.row;
+	int top = (size * 32 - view_size.y) / 2;
 	int first = top / 16 - 1;
 
 	if (sum < first)
@@ -568,7 +570,9 @@ t_shroud_tile t_shroud_transition_traits::get_tile(t_shroud_map const& map, t_le
 	t_level_map_point_2d neighbor = point + get_direction_offset(direction);
 
 	clamp_to_map(map.map, neighbor);
-	return t_shroud_tile(&map.map.get_const_tile(neighbor), map.team);
+	int team = map.team;
+
+	return t_shroud_tile(&map.map.get_const_tile(neighbor), team);
 }
 
 VA(0x008c2300, 0x16)
@@ -864,7 +868,8 @@ void t_calculator_base<t_traits>::write_transitions(std::vector<t_transition>& t
 		if (m_mask_codes[type] == 0)
 			continue;
 
-		std::vector<unsigned char> const& ids = g_transition_ids[m_mask_codes[type]];
+		int                               code = m_mask_codes[type];
+		std::vector<unsigned char> const& ids = g_transition_ids[code];
 
 		result.push_back(t_transition());
 
@@ -930,7 +935,10 @@ bool t_transition_calculator::t_impl::set_transitions(t_abstract_terrain_map& ma
 		t_road_calculator::merge_equivalent_transitions(old_road_transitions, road_transitions);
 	else
 		std::copy(old_road_transitions.begin(), old_road_transitions.end(), road_transitions.begin());
-	map.get_tile(point).swap_transition_vectors(terrain_transitions, road_transitions);
+
+	t_abstract_tile& tile = map.get_tile(point);
+
+	tile.swap_transition_vectors(terrain_transitions, road_transitions);
 	return true;
 }
 

@@ -491,7 +491,10 @@ public:
 	{
 		t_point_2d<t_rational<int> > const& ratio = get_view_ratio();
 
-		return t_point_2d<t_rational<int> >(t_rational<int>(point.x) / ratio.x, t_rational<int>(point.y) / ratio.y);
+		t_rational<int>                     y(point.y);
+		t_rational<int>                     x(point.x);
+
+		return t_point_2d<t_rational<int> >(x / ratio.x, y / ratio.y);
 	}
 	int                                 get_random(int creature_id_1, int creature_id_2, int purpose) const
 	{
@@ -576,7 +579,9 @@ public:
 	void                                move_object(t_abstract_combat_object& object, t_map_point_3d const& position);
 	void                                move_object(t_abstract_combat_object& object, t_map_point_2d const& position)
 	{
-		move_object(object, t_map_point_3d(position, compute_terrain_height_under_object(object, position)));
+		int height = compute_terrain_height_under_object(object, position);
+
+		move_object(object, t_map_point_3d(position, height));
 	}
 	t_combat_object_list::iterator       objects_begin()
 	{

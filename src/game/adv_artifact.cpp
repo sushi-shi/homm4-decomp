@@ -2,6 +2,7 @@
 
 #include "adv_artifact.h"
 
+#include "adv_object_model.h"
 #include "adventure_frame.h"
 #include "adventure_map.h"
 #include "adventure_map_window.h"
@@ -363,6 +364,7 @@ VA(0x0042f6c0, 0x26e)
 t_adv_artifact::t_adv_artifact(t_artifact_type type)
 	: t_stationary_adventure_object(get_artifact_model_name(type))
 {
+	get_model(); // Evidence: 0x0042f7e8 and the debug build call it, nothing uses the result
 	m_artifact = get_default_artifact(type);
 }
 
@@ -420,6 +422,8 @@ void t_adv_artifact::right_click(t_mouse_event const& event, t_adventure_frame* 
 	std::string text;
 
 	text = format_string("%s: %s", m_artifact.get_name(false).c_str(), m_artifact.get_help_text().c_str());
+	if (text.empty())
+		return;
 	show_popup_text(text, event.screen_point);
 }
 

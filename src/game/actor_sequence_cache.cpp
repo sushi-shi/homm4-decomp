@@ -136,9 +136,7 @@ namespace
 		{
 			int result = compare_sequence_cache_key(left, right);
 
-			if (result != 0)
-				return result < 0;
-			return left.scale < right.scale;
+			return result < 0 || (result == 0 && left.scale < right.scale);
 		}
 	};
 

@@ -25,11 +25,6 @@ namespace
 
 	struct t_object_pile_scanner_data
 	{
-		t_object_pile_scanner_data()
-			: found(false), found_open(false)
-		{
-		}
-
 		t_counted_ptr<t_adv_artifact_pile> pile;
 		t_adventure_map*                   map;
 		t_adv_map_point                    point;
@@ -193,6 +188,8 @@ bool t_adv_artifact_pile::scan_for_good_creation_point(t_adventure_object const&
 {
 	t_object_pile_scanner_data data;
 
+	data.found = false;
+	data.found_open = false;
 	data.point = object.get_position();
 	data.pile = pile;
 	data.map = object.get_map();

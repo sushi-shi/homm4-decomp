@@ -198,20 +198,24 @@ namespace
 	VA(0x004052a0, 0xa1)
 	t_adventure_map_view_cell& t_adventure_map_view_cell_grid::get(t_screen_point const& point)
 	{
-		t_screen_point block(point);
+		t_screen_point offset = point - m_top_left;
 		t_screen_point cell;
 
-		block -= m_top_left;
-		cell.x = block.x % k_block_size;
-		cell.y = block.y % k_block_size;
-		block.x /= k_block_size;
-		block.y /= k_block_size;
-		assert(block.x >= 0 && block.y >= 0 && block.x < m_width);
+		cell.x = offset.x % k_block_size;
+		cell.y = offset.y % k_block_size;
+		offset.x /= k_block_size;
+		offset.y /= k_block_size;
 
-		int index = block.y * m_width + block.x;
+		int row_start = offset.y * m_width;
 
-		assert(index < m_blocks->size());
-		return (*(*m_blocks)[index])[cell.y][cell.x];
+		assert(offset.x >= 0);
+		assert(row_start >= 0);
+		assert(offset.x < m_width);
+		assert(row_start < m_blocks->size());
+		assert(cell.x >= 0);
+		assert(cell.y >= 0);
+
+		return (*(*m_blocks)[row_start + offset.x])[cell.y][cell.x];
 	}
 
 	t_adventure_map_view_cell const& t_adventure_map_view_cell_grid::get(t_screen_point const& point) const
@@ -321,14 +325,16 @@ int const* t_adventure_map_view_cell::shadow_insert(int object_id)
 	return new_shadows.insert(new_shadows.begin() + index, object_id);
 }
 
-// A tile of water is land too if the land next to it reaches far enough into it.
-VA(0x00405350, 0x96)
-bool t_abstract_adventure_tile::is_land() const
+// Which sides and corners of the tile the other terrain reaches into.
+inline int get_transition_code(t_terrain_transition const& transition)
 {
-	if (get_terrain() != k_terrain_water && get_terrain() != k_terrain_river)
-		return true;
+	return g_transition_masks[transition.get_mask_set()][transition.get_id()].get_code();
+}
 
-	std::vector<t_terrain_transition> const& transitions = get_terrain_transition_vector();
+// The sides of a tile of water that the land next to it reaches into, together.
+static int sum_land_transitions(t_abstract_adventure_tile const& tile)
+{
+	std::vector<t_terrain_transition> const& transitions = tile.get_terrain_transition_vector();
 	int                                      sides = 0;
 	int                                      i = transitions.size();
 
@@ -338,14 +344,25 @@ bool t_abstract_adventure_tile::is_land() const
 
 		if (terrain != k_terrain_water && terrain != k_terrain_river)
 		{
-			t_terrain_transition transition = transitions[i];
-			int                  code = translate_transition_code(g_transition_masks[transition.get_mask_set()][transition.get_id()].get_code());
+			int code = get_transition_code(transitions[i]);
 
+			code = translate_transition_code(code);
 			if (code <= 255) // no corner
 				sides |= code;
 		}
 	}
-	return is_land_transition_code(sides);
+	return sides;
+}
+
+// A tile of water is land too if the land next to it reaches far enough into it.
+VA(0x00405350, 0x96)
+bool t_abstract_adventure_tile::is_land() const
+{
+	t_terrain_type terrain = get_terrain();
+
+	if (terrain != k_terrain_water && terrain != k_terrain_river)
+		return true;
+	return is_land_transition_code(sum_land_transitions(*this));
 }
 
 VA(0x004053f0, 0x9b)
@@ -385,11 +402,6 @@ public:
 		std::string             m_map_description;
 		t_difficulty            m_map_difficulty;
 	};
-
-	t_impl()
-		: m_next_placement_num(0)
-	{
-	}
 
 	t_adventure_map_view_cell_grid& get_view_cell_grid(int level)
 	{
@@ -451,7 +463,7 @@ void t_abstract_adventure_map::init(t_params const& params)
 	impl.m_next_placement_num = 0;
 
 	{
-		t_isometric_map<unsigned char> map(properties.m_size, k_adventure_tile_height, 1, 0);
+		t_isometric_map<unsigned char> map(properties.m_size, 1, k_adventure_tile_height, 0);
 
 		properties.m_rows.resize(properties.m_size);
 		for (row = 0; row < properties.m_size; row++)
@@ -461,7 +473,7 @@ void t_abstract_adventure_map::init(t_params const& params)
 		}
 	}
 	{
-		t_isometric_vertex_map<unsigned char> vertex_map(properties.m_size, k_adventure_tile_height, 1, 0);
+		t_isometric_vertex_map<unsigned char> vertex_map(properties.m_size, 1, k_adventure_tile_height, 0);
 
 		properties.m_vertex_rows.resize(properties.m_size + 1);
 		for (row = 0; row <= properties.m_size; row++)
@@ -490,12 +502,97 @@ t_abstract_adventure_map& t_abstract_adventure_map::operator=(t_abstract_adventu
 	return *this;
 }
 
+// Puts new heights on some corners of a level.
+//
+// Dead in retail (never called).
+//
+// Evidence: the 2002 map has the function, and the distances of its calls gave the statements. Four calls between the lights and the
+// objects are not explained. The object of Complete still had it: the first copies of its helpers stand in this unit.
+t_abstract_adventure_map::t_apply_height_map_result
+t_abstract_adventure_map::apply_height_map(int level, std::map<t_map_point_2d, int> const& heights)
+{
+	assert(level >= 0 && level < get_num_levels());
+
+	t_apply_height_map_result result;
+	t_vector_set<int>         object_ids;
+
+	for (std::map<t_map_point_2d, int>::const_iterator i = heights.begin(); i != heights.end(); ++i)
+	{
+		t_map_point_2d const& point = i->first;
+
+		assert(is_vertex_valid(i->first));
+
+		int height = i->second;
+
+		get_tile_vertex(t_level_map_point_2d(point, level)).set_height(height);
+		result.points.insert(point);
+		// The light of a corner comes from the heights to its left and to its right.
+		if (point.column > get_vertex_row_start(point.row))
+			result.points.insert(point + t_map_point_2d(0, -1));
+		if (point.column < get_vertex_row_end(point.row) - 1)
+			result.points.insert(point + t_map_point_2d(0, 1));
+
+		static t_map_point_2d const k_tile_offset[4]
+			= { t_map_point_2d(0, 0), t_map_point_2d(0, 1), t_map_point_2d(1, 0), t_map_point_2d(1, 1) };
+
+		for (int j = 0; j < 4; j++)
+		{
+			t_map_point_2d tile_point = point - k_tile_offset[j];
+
+			if (!is_valid(tile_point))
+				continue;
+
+			t_abstract_adventure_tile const& tile = get_tile(t_level_map_point_2d(tile_point, level));
+			int                              count = tile.get_intersecting_object_count();
+
+			for (int k = 0; k < count; k++)
+				object_ids.insert(tile.get_intersecting_object_id(k));
+		}
+	}
+
+	t_vector_set<t_map_point_2d>::iterator point = result.points.begin();
+	t_vector_set<t_map_point_2d>::iterator points_end = result.points.end();
+
+	for (; point != points_end; ++point)
+	{
+		assert(is_vertex_valid(*point));
+
+		t_abstract_adventure_tile_vertex const& vertex = get_const_tile_vertex(t_level_map_point_2d(*point, level));
+		int                                     light = compute_vertex_light(t_level_map_point_2d(*point, level));
+
+		if (light != vertex.get_light())
+			get_tile_vertex(t_level_map_point_2d(*point, level)).set_light(light);
+	}
+
+	t_impl& impl = *m_impl;
+
+	for (t_vector_set<int>::iterator id = object_ids.begin(); id != object_ids.end(); ++id)
+	{
+		int                          old_height = get_object_height(*id);
+		t_level_map_point_2d         position = get_object_pos(*id);
+		t_abstract_adv_object const& object = get_const_object(*id);
+		int                          height = compute_height(object, position);
+
+		if (height != old_height)
+		{
+			unstamp_object_image(*id);
+			impl.m_object_infos[*id].height = height;
+			stamp_object_image(*id);
+			result.height_changes.insert(std::make_pair(*id, height - old_height));
+		}
+	}
+	return result;
+}
+
 VA(0x00405bb0, 0x2a9)
 void t_abstract_adventure_map::apply_height_map(t_isometric_vertex_map<int> const& heights)
 {
 	int                  num_levels = get_num_levels();
 	int                  size = get_size();
 	t_level_map_point_2d point;
+
+	assert(heights.get_levels() == num_levels);
+	assert(heights.get_size() == size + 1);
 
 	for (point.level = 0; point.level < num_levels; point.level++)
 	{

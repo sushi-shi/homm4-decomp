@@ -37,7 +37,7 @@ VA(0x00471280, 0x8f1)
 void t_adv_teleporter_entrance::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                                  t_adventure_frame* frame)
 {
-	std::vector<t_counted_ptr<t_adv_teleporter_exit> > exits = m_map->get_teleporter_exits(get_major_subtype());
+	std::vector<t_counted_ptr<t_adv_teleporter_exit> > exits = m_map->get_teleporter_exits(get_teleporter_type());
 
 	if (army->get_owner()->is_computer())
 	{
@@ -87,7 +87,7 @@ void t_adv_teleporter_entrance::activate_trigger(t_army* army, t_adv_map_point c
 VA(0x00471b80, 0x101)
 void t_adv_teleporter_entrance::pathing_destination_query(t_adventure_path_point const& point, t_adventure_path_finder& finder) const
 {
-	std::vector<t_counted_ptr<t_adv_teleporter_exit> > exits = m_map->get_teleporter_exits(get_major_subtype());
+	std::vector<t_counted_ptr<t_adv_teleporter_exit> > exits = m_map->get_teleporter_exits(get_teleporter_type());
 	int i;
 
 	for (i = 0; i < exits.size(); i++)

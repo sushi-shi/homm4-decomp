@@ -28,6 +28,7 @@
 #include "creature_stack.h"
 #include "creature_traits.h"
 #include "dib_section.h"
+#include "enum_operators.h"
 #include "external_string.h"
 #include "font.h"
 #include "format_string.h"
@@ -155,7 +156,9 @@ t_town_creature_window::t_town_creature_window(t_screen_point const& point, std:
 
 	for (i = 0; i < k_ring_count; i++)
 	{
-		layer = layers[k_ring_positions[i].row][k_ring_positions[i].column];
+		row = k_ring_positions[i].row;
+		column = k_ring_positions[i].column;
+		layer = layers[row][column];
 		offset = -layer->get_rect().top_left();
 		position = origin + portrait_rect.top_left() + offset;
 		window = new t_bitmap_layer_window(t_cached_ptr<t_bitmap_layer>(), position, this, true);
@@ -435,6 +438,7 @@ void t_kingdom_overview_window::create_army_leader_frame(t_window* frame, t_army
 	t_hero*           hero = leader.get_hero();
 	t_screen_rect     rect;
 	t_screen_point    origin(0, 0);
+	t_screen_point    position; // never used
 	int               movement = army->get_movement();
 
 	if (movement < army->get_next_step_cost())
@@ -450,8 +454,7 @@ void t_kingdom_overview_window::create_army_leader_frame(t_window* frame, t_army
 
 	set_bar_height(movement, 1500, bar, image, window);
 
-	int experience = army->get_creatures().get_experience_value();
-	int strength = (log(experience) - log(100.0)) * 1000.0;
+	int strength = (log(army->get_creatures().get_experience_value()) - log(100.0)) * 1000.0;
 	int maximum = (log(18000.0) - log(100.0)) * 1000.0;
 
 	layer = m_army_layout->find("mana_bar");
@@ -590,6 +593,7 @@ void t_kingdom_overview_window::create_hero_list_screen()
 	int           index = 0;
 	int           i;
 	int           slot;
+	t_hero*       hero;
 
 	for (i = 0; i < armies.size(); i++)
 	{
@@ -598,12 +602,11 @@ void t_kingdom_overview_window::create_hero_list_screen()
 
 		for (slot = 0; slot < t_creature_array::k_size; slot++)
 		{
-			t_hero* hero = creatures[slot].get_hero();
-
+			hero = creatures[slot].get_hero();
 			if (hero == 0)
 				continue;
 			m_heroes.push_back(hero);
-			m_hero_armies.push_back(&creatures);
+			m_hero_armies.push_back(&army->get_creatures());
 
 			t_level_map_point_2d position = army->get_position();
 
@@ -621,8 +624,7 @@ void t_kingdom_overview_window::create_hero_list_screen()
 
 		for (slot = 0; slot < t_creature_array::k_size; slot++)
 		{
-			t_hero* hero = creatures[slot].get_hero();
-
+			hero = creatures[slot].get_hero();
 			if (hero == 0)
 				continue;
 			m_heroes.push_back(hero);
@@ -644,8 +646,7 @@ void t_kingdom_overview_window::create_hero_list_screen()
 
 		for (slot = 0; slot < t_creature_array::k_size; slot++)
 		{
-			t_hero* hero = creatures[slot].get_hero();
-
+			hero = creatures[slot].get_hero();
 			if (hero == 0)
 				continue;
 			m_heroes.push_back(hero);
@@ -663,16 +664,15 @@ void t_kingdom_overview_window::create_hero_list_screen()
 
 	for (caravan = caravans.begin(); caravan != caravans.end(); caravan++)
 	{
-		t_creature_array* creatures = *caravan;
+		t_creature_array& creatures = **caravan;
 
 		for (slot = 0; slot < t_creature_array::k_size; slot++)
 		{
-			t_hero* hero = (*creatures)[slot].get_hero();
-
+			hero = creatures[slot].get_hero();
 			if (hero == 0)
 				continue;
 			m_heroes.push_back(hero);
-			m_hero_armies.push_back(creatures);
+			m_hero_armies.push_back(&creatures);
 
 			t_level_map_point_2d position(-1, -1, 0);
 
@@ -823,37 +823,41 @@ void t_kingdom_overview_window::clear_hero_list()
 VA(0x00757fe0, 0x103)
 void t_kingdom_overview_window::show_skill_frames(t_hero const* hero)
 {
-	int counts[k_skill_rows];
-	int rows[k_primary_skill_count];
-	int row_count = 0;
-	int skill;
-	int row;
-	int column;
+	int          counts[k_skill_rows];
+	int          rows[k_primary_skill_count];
+	int          row;
+	int          column;
+	t_skill_type type;
 
 	memset(counts, 0, sizeof(counts));
-	memset(rows, -1, sizeof(rows));
-	for (skill = 0; skill < k_skill_type_count; skill++)
+	for (type = t_skill_type(0); type < k_primary_skill_count; enum_incr(type))
+		rows[type] = -1;
+
+	int row_count = 0;
+
+	for (type = t_skill_type(0); type < k_skill_type_count; enum_incr(type))
 	{
-		t_skill_mastery mastery = hero->get_skill(t_skill_type(skill));
+		t_skill_mastery mastery = hero->get_skill(type);
 
 		if (mastery == k_mastery_none)
 			continue;
 
-		int& skill_row = rows[get_primary_skill(t_skill_type(skill))];
+		t_skill_type primary = get_primary_skill(type);
 
-		if (skill_row == -1)
+		if (rows[primary] == -1)
 		{
 			if (row_count == k_skill_rows)
 				continue;
-			skill_row = row_count++;
-			counts[skill_row] = 0;
+			rows[primary] = row_count;
+			counts[row_count] = 0;
+			row_count++;
 		}
-		column = counts[skill_row]++;
+		row = rows[primary];
+		column = counts[row]++;
 		if (column >= k_skill_columns)
 			continue;
-
-		m_skill_icons[skill_row][column]->set_skill(t_skill(t_skill_type(skill), mastery));
-		m_skill_icons[skill_row][column]->set_visible(true);
+		m_skill_icons[row][column]->set_skill(t_skill(type, mastery));
+		m_skill_icons[row][column]->set_visible(true);
 	}
 	for (row = 0; row < k_skill_rows; row++)
 	{
@@ -999,7 +1003,7 @@ void t_kingdom_overview_window::create_town_frame(t_town* town)
 	t_window*                    window;
 	t_button*                    button;
 	t_text_window*               text_window;
-	int                          building;
+	t_town_building              building;
 
 	image.set_town(town);
 
@@ -1022,7 +1026,7 @@ void t_kingdom_overview_window::create_town_frame(t_town* town)
 
 	rect = bitmaps->find("map")->get_rect();
 	point = rect.top_left();
-	button = new t_button(point + origin, frame);
+	button = new t_button(origin + point, frame);
 
 	t_micro_map_window* map_window = new t_micro_map_window(t_screen_point(0, 0), button);
 
@@ -1058,12 +1062,12 @@ void t_kingdom_overview_window::create_town_frame(t_town* town)
 	layer = m_town_layout->find("ring_background");
 	window = new t_bitmap_layer_window(layer, origin, frame, true);
 
-	t_creature_array& garrison = town->get_garrison();
+	t_creature_array& garrison = town->get_garrison(); // never used
 
 	rect = m_town_layout->find("garrison_rings")->get_rect();
 
 	t_creature_array_window* creature_window = new t_creature_array_window(
-		rect.top_left(), &garrison, t_creature_array_window::k_layout_single, 0, frame, m_frame, false, true);
+		rect.top_left(), &town->get_garrison(), t_creature_array_window::k_layout_single, 0, frame, m_frame, false, true);
 
 	creature_window->set_allow_drags(m_frame->can_act());
 	layer = m_town_layout->find("hire_scroll");
@@ -1076,10 +1080,14 @@ void t_kingdom_overview_window::create_town_frame(t_town* town)
 	std::vector<t_creature_type> creatures;
 	t_town_type                  type = town->get_type();
 
-	for (building = k_building_dwelling_1; building <= k_building_dwelling_8; building++)
+	for (building = k_building_dwelling_1; building <= k_building_dwelling_8; enum_incr(building))
 	{
-		if (town->has(t_town_building(building)))
-			creatures.push_back(get_traits(type, t_town_building(building)).creature);
+		if (!town->has(building))
+			continue;
+
+		t_building_traits const& traits = get_traits(type, building);
+
+		creatures.push_back(traits.creature);
 	}
 	rect = m_town_layout->find("hire_rings")->get_rect();
 	window = new t_town_creature_window(rect.top_left(), creatures, frame);
@@ -1226,7 +1234,8 @@ void t_kingdom_overview_window::army_leader_clicked(t_button* button, t_army* ar
 	t_screen_point offset = m_army_layout->find("army_frame_highlight")->get_rect().top_left()
 	                      - m_army_layout->find("army_1")->get_rect().top_left();
 
-	offset += m_army_layout->find(format_string("army_%d", index - m_first_visible_army + 1))->get_rect().top_left();
+	index -= m_first_visible_army;
+	offset += m_army_layout->find(format_string("army_%d", index + 1))->get_rect().top_left();
 	m_army_highlight->move(offset);
 }
 

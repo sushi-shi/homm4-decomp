@@ -295,7 +295,7 @@ void run_combat(t_combat_context& context, bool defender_gives_up, bool is_quick
 				if (!send_combat_start(defending_player->get_network_id(), context, escape_data, seed, 0))
 					is_quick_combat = true;
 			}
-			catch (std::exception& error)
+			catch (...)
 			{
 				is_quick_combat = true;
 			}

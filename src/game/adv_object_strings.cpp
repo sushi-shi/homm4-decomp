@@ -74,9 +74,11 @@ namespace
 
 	void t_minor_type_strings::add(std::string const& minor_keyword, std::string const& keyword, std::string const& text)
 	{
-		int subtype;
+		int subtype = -1;
 
-		if (minor_keyword.empty() || (subtype = m_properties->get_subtype_value(minor_keyword)) < 0)
+		if (!minor_keyword.empty())
+			subtype = m_properties->get_subtype_value(minor_keyword);
+		if (subtype < 0)
 			m_strings[keyword] = text;
 		else
 			m_subtype_strings[subtype][keyword] = text;
@@ -116,9 +118,11 @@ namespace
 	void t_major_type_strings::add(std::string const& major_keyword, std::string const& minor_keyword,
 	                               std::string const& keyword, std::string const& text)
 	{
-		int subtype;
+		int subtype = -1;
 
-		if (major_keyword.empty() || (subtype = get_adv_object_type_properties(m_type).get_subtype_value(major_keyword)) < 0)
+		if (!major_keyword.empty())
+			subtype = get_adv_object_type_properties(m_type).get_subtype_value(major_keyword);
+		if (subtype < 0)
 			m_strings[keyword] = text;
 		else
 			m_subtype_strings[subtype].add(minor_keyword, keyword, text);

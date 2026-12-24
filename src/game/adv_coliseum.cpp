@@ -107,65 +107,67 @@ void t_adv_coliseum::activate_trigger(t_army* army, t_adv_map_point const& point
 		heroes.push_back(entry);
 	}
 
-	if (!no_heroes && !all_dead && !none_can_add_experience && !all_visited)
+	if (no_heroes || all_dead || none_can_add_experience || all_visited)
 	{
-		t_hero* selected_hero = 0;
-
 		if (owner != 0 && !owner->is_computer())
 		{
-			t_sound_cache music = get_music_playing();
+			std::string text;
 
-			stop_music();
-			get_dialog_sound(k_dialog_sound_combat_start)->play(get_sound_volume(), false, false);
-
-			t_counted_ptr<t_dialog_coliseum> dialog = new t_dialog_coliseum(frame, this, heroes);
-
-			if (dialog->run_modal(false))
-				selected_hero = dialog->get_hero();
-			else
-				play_music(music);
-		}
-		else
-		{
-			int j;
-
-			for (j = 0; j < heroes.size(); j++)
+			if (no_heroes)
+				text = get_text("no hero");
+			else if (all_dead)
+				text = get_text("dead_heroes");
+			else if (none_can_add_experience)
 			{
-				if (heroes[j].can_fight
-				    && (selected_hero == 0 || heroes[j].hero->get_experience() > selected_hero->get_experience()))
-					selected_hero = heroes[j].hero;
-			}
-		}
-		if (selected_hero != 0)
-		{
-			t_counted_ptr<t_combat_context_coliseum> context = new t_combat_context_coliseum(army, selected_hero, this);
+				t_hero_keyword_replacer                       replacer;
+				std::vector<t_counted_ptr<t_hero> >::iterator hero;
 
-			run_combat(*context, false, false);
+				for (hero = ineligible_heroes.begin(); hero != ineligible_heroes.end(); ++hero)
+					replacer.add_hero(hero->get());
+				if (ineligible_heroes.size() == 1)
+					text = replacer(get_text("cant_add_experience_singular"));
+				else
+					text = replacer(get_text("cant_add_experience_plural"));
+			}
+			else
+				text = get_text("visited");
+			ok_dialog(text, get_dialog_bottom(point), "", false);
+		}
+		return;
+	}
+
+	t_hero* selected_hero = 0;
+
+	if (owner != 0 && !owner->is_computer())
+	{
+		t_sound_cache music = get_music_playing();
+
+		stop_music();
+		get_dialog_sound(k_dialog_sound_combat_start)->play(get_sound_volume(), false, false);
+
+		t_counted_ptr<t_dialog_coliseum> dialog = new t_dialog_coliseum(frame, this, heroes);
+
+		if (dialog->run_modal(false))
+			selected_hero = dialog->get_hero();
+		else
+			play_music(music);
+	}
+	else
+	{
+		int j;
+
+		for (j = 0; j < heroes.size(); j++)
+		{
+			if (heroes[j].can_fight
+			    && (selected_hero == 0 || heroes[j].hero->get_experience() > selected_hero->get_experience()))
+				selected_hero = heroes[j].hero;
 		}
 	}
-	else if (owner != 0 && !owner->is_computer())
+	if (selected_hero != 0)
 	{
-		std::string text;
+		t_counted_ptr<t_combat_context_coliseum> context = new t_combat_context_coliseum(army, selected_hero, this);
 
-		if (no_heroes)
-			text = get_text("no hero");
-		else if (all_dead)
-			text = get_text("dead_heroes");
-		else if (none_can_add_experience)
-		{
-			t_hero_keyword_replacer                       replacer;
-			std::vector<t_counted_ptr<t_hero> >::iterator hero;
-
-			for (hero = ineligible_heroes.begin(); hero != ineligible_heroes.end(); ++hero)
-				replacer.add_hero(hero->get());
-			if (ineligible_heroes.size() == 1)
-				text = replacer(get_text("cant_add_experience_singular"));
-			else
-				text = replacer(get_text("cant_add_experience_plural"));
-		}
-		else
-			text = get_text("visited");
-		ok_dialog(text, get_dialog_bottom(point), "", false);
+		run_combat(*context, false, false);
 	}
 }
 

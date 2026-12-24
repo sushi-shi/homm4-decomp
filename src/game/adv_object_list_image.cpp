@@ -57,8 +57,8 @@ VA(0x0044bae0, 0x15a)
 void t_adv_object_list_image::create_renderer(t_adventure_map const& map, int team, t_screen_point const& size,
                                               t_cached_ptr<t_bitmap_layer> frame)
 {
-	t_adv_map_point position = m_object->get_position();
-	t_map_point_2d  extent = m_object->get_footprint().get_size();
+	t_adv_map_point const& position = m_object->get_position();
+	t_map_point_2d const&  extent = m_object->get_footprint().get_size();
 
 	m_renderer = new t_micro_map_renderer(map, position.level, team, size, frame, t_map_rect_2d(position, extent));
 }
@@ -67,7 +67,7 @@ VA(0x0044bc40, 0xef)
 t_micro_map_renderer& t_adv_object_list_image::get_map_renderer(t_adventure_map const& map, int team,
                                                                 t_screen_point const& size, t_cached_ptr<t_bitmap_layer> frame)
 {
-	if (m_renderer == 0)
+	if (m_renderer.get() == 0)
 		create_renderer(map, team, size, frame);
 	return *m_renderer;
 }
@@ -86,10 +86,12 @@ void t_adv_object_list_image::draw_bar(std::string area_name, std::string bar_na
 
 	for (i = 0; i < count; i++)
 	{
-		if (town->is_legal(buildings[i]))
+		t_town_building building = buildings[i];
+
+		if (town->is_legal(building))
 		{
 			legal_count++;
-			if (town->has(buildings[i]))
+			if (town->has(building))
 				built_count++;
 		}
 	}
@@ -144,44 +146,45 @@ void t_adv_object_list_image::set_dwelling(t_adv_dwelling* dwelling)
 {
 	if (m_object.get() != dwelling)
 	{
-	m_bitmap = t_image_buffer();
-	m_renderer = 0;
-	m_object = dwelling;
-	m_layer_name = get_keyword(static_cast<t_creature_type>(dwelling->get_major_subtype()));
+		m_bitmap = t_image_buffer();
+		m_renderer = 0;
+		m_object = dwelling;
+		m_layer_name = get_keyword(static_cast<t_creature_type>(dwelling->get_major_subtype()));
 
-	t_town_type alignment = get_traits(static_cast<t_creature_type>(dwelling->get_major_subtype())).alignment;
+		t_town_type alignment = get_traits(static_cast<t_creature_type>(dwelling->get_major_subtype())).alignment;
 
-	m_thumbnail = get_town_thumbnail(alignment, m_mode == k_mode_small ? k_small_size : k_large_size);
+		m_thumbnail = get_town_thumbnail(alignment, m_mode == k_mode_small ? k_small_size : k_large_size);
 
-	t_adv_map_point position;
+		t_adv_map_point position;
 
-	if (dwelling->get_trigger_cell(position))
-		m_terrain = dwelling->get_map()->get_adv_tile(position).get_terrain();
-	else
-		m_terrain = k_terrain_grass;
-	m_terrain = get_basic_terrain(m_terrain);
+		if (dwelling->get_trigger_cell(position))
+			m_terrain = (*dwelling->get_map())[position].get_terrain();
+		else
+			m_terrain = k_terrain_grass;
+		m_terrain = get_basic_terrain(m_terrain);
 	}
 }
 
 VA(0x0044c460, 0x294)
 void t_adv_object_list_image::set_town(t_town* town)
 {
-	if (m_object.get() == town && m_buildings == town->get_buildings())
-		return;
-	m_bitmap = t_image_buffer();
-	if (town->has(k_building_castle))
-		m_layer_name = "castle";
-	else if (town->has(k_building_citadel))
-		m_layer_name = "citadel";
-	else if (town->has(k_building_fort))
-		m_layer_name = "fort";
-	else
-		m_layer_name = "village";
-	if (m_object.get() != town)
+	if (m_object.get() != town || m_buildings != town->get_buildings())
 	{
-		m_renderer = 0;
-		m_object = town;
-		m_thumbnail = get_town_thumbnail(town->get_type(), m_mode == k_mode_small ? k_small_size : k_large_size);
-		m_terrain = get_basic_terrain(town->get_terrain());
+		m_bitmap = t_image_buffer();
+		if (town->has(k_building_castle))
+			m_layer_name = "castle";
+		else if (town->has(k_building_citadel))
+			m_layer_name = "citadel";
+		else if (town->has(k_building_fort))
+			m_layer_name = "fort";
+		else
+			m_layer_name = "village";
+		if (m_object.get() != town)
+		{
+			m_renderer = 0;
+			m_object = town;
+			m_thumbnail = get_town_thumbnail(town->get_type(), m_mode == k_mode_small ? k_small_size : k_large_size);
+			m_terrain = get_basic_terrain(town->get_terrain());
+		}
 	}
 }

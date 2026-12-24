@@ -16,12 +16,14 @@
 
 namespace
 {
+	DATA(0x00a78cb4)
+	char g_read_mode[] = "rb"; // not the string of add_resource_file
+
 	DATA(0x00ac1a00)
 	t_resource_directory g_directory;
 }
 
 // Null for a resource that does not exist or is not in a file.
-// Differs in the address of "rb" only: this one and that of add_resource_file are two strings in the game.
 VA(0x007feda0, 0x1dd)
 t_counted_ptr<t_abstract_file> find_resource_file_handle(std::string name)
 {
@@ -38,7 +40,7 @@ t_counted_ptr<t_abstract_file> find_resource_file_handle(std::string name)
 
 	t_counted_ptr<t_os_file> file(new t_os_file);
 
-	if (!file->open(file_name.c_str(), "rb"))
+	if (!file->open(file_name.c_str(), g_read_mode))
 		return no_file;
 	return file;
 }

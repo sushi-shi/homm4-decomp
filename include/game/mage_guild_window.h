@@ -61,6 +61,7 @@ protected:
 	void change_spell_set_visibility(bool visible); // of the page m_page
 	void close_click(t_button* button);
 	void create_buttons(t_screen_point origin);
+	void create_detail_page();
 	void create_hero_icons();
 	void create_labels();
 	void create_spell_icons();

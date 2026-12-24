@@ -956,7 +956,7 @@ VA(0x0076f950, 0x57b)
 t_counted_ptr<t_adventure_map> read_game_file(t_window* parent, t_campaign_file_header& header,
                                               t_campaign_file_ref const& file, int scenario, t_difficulty difficulty,
                                               t_player_setup const* setups, int turn_duration,
-                                              t_counted_ptr<t_carryover_data> carryover, bool guards_can_move,
+                                              t_counted_const_ptr<t_carryover_data> carryover, bool guards_can_move,
                                               bool is_password_protected)
 {
 	close_active_sounds();

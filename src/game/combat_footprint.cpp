@@ -85,8 +85,6 @@ bool t_combat_footprint::overlaps(t_map_point_2d const& position, t_combat_footp
 	int            size = get_size();
 	int            other_size = other.get_size();
 	t_map_point_2d point;
-	bool const*    cells;
-	bool const*    other_cells;
 
 	start.column = -position.column;
 	if (start.column < 0)
@@ -102,17 +100,16 @@ bool t_combat_footprint::overlaps(t_map_point_2d const& position, t_combat_footp
 	end.row = other_size - position.row;
 	if (end.row > size)
 		end.row = size;
-	cells = (*this)[start.row];
-	other_cells = other[start.row + position.row];
 	for (point.row = start.row; point.row < end.row; point.row++)
 	{
+		bool const* cells = (*this)[point.row];
+		bool const* other_cells = other[point.row + position.row] + position.column;
+
 		for (point.column = start.column; point.column < end.column; point.column++)
 		{
-			if (cells[point.column] && other_cells[point.column + position.column])
+			if (cells[point.column] && other_cells[point.column])
 				return true;
 		}
-		cells += size;
-		other_cells += other_size;
 	}
 	return false;
 }

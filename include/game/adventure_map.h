@@ -203,9 +203,10 @@ public:
 			return 0;
 		return m_players[number].get();
 	}
-	t_player& get_player(int number) const
+	t_player& get_player(int id) const
 	{
-		return *m_players[number];
+		assert(id < m_players.size());
+		return *m_players[id];
 	}
 	std::vector<t_counted_ptr<t_player> > const& get_players() const
 	{

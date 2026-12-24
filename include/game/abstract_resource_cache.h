@@ -6,7 +6,7 @@
 #ifndef ABSTRACT_RESOURCE_CACHE_H
 #define ABSTRACT_RESOURCE_CACHE_H
 
-#include "abstract_cache.h"
+#include "cached_ptr.h"
 #include "abstract_resource_file.h"
 #include "cache_base.h"
 #include "counted_ptr.h"

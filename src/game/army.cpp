@@ -1635,6 +1635,8 @@ namespace
 template <class t_event>
 bool read_events(std::streambuf& stream, int version, int script_version, std::vector<t_counted_ptr<t_event> >& events)
 {
+	assert(version >= 4);
+
 	int                                  count = get<unsigned short>(stream);
 	std::vector<t_counted_ptr<t_event> > new_events;
 

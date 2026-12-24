@@ -14,6 +14,7 @@
 #include "alignment_relationship.h"
 #include "army.h"
 #include "army_array.h"
+#include "army_info_window.h"
 #include "basic_dialog.h"
 #include "building_traits.h"
 #include "caravan_set.h"
@@ -1604,6 +1605,12 @@ void t_town::army_visits_town(t_army* army, t_adventure_frame* frame, bool scrip
 		frame->do_town_dialog(this, army);
 }
 
+// Folded with t_ownable_garrisonable_adv_object::is_triggered_by.
+bool t_town::is_triggered_by(t_creature_array const& army) const
+{
+	return !army.is_boat();
+}
+
 VA(0x00897230, 0xb9)
 void t_town::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction, t_adventure_frame* frame)
 {
@@ -2662,6 +2669,12 @@ t_town_type t_town::get_library_type(t_town_building building) const
 	if (building >= k_building_mage_guild_1 && building <= k_building_mage_guild_5)
 		return m_type;
 	return k_town_neutral;
+}
+
+// Folded with t_adv_garrison::right_click.
+void t_town::right_click(t_mouse_event const& event, t_adventure_frame* frame)
+{
+	run_army_info_window(this, frame);
 }
 
 VA(0x0089b780, 0x162)

@@ -120,6 +120,12 @@ bool player_can_afford(t_creature_array const* army, int gold)
 	return funds[k_gold] >= gold;
 }
 
+// Folded with t_combat_object_base::is_permanent.
+bool ai_wants_primary_skill(t_hero const* hero, t_skill_type skill, t_creature_array const* army)
+{
+	return true;
+}
+
 VA(0x00519030, 0x35)
 int get_player_number(t_creature_array const& army)
 {

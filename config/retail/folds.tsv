@@ -305,6 +305,9 @@ rva	name	reason
 0xf380	?select_on_map@t_creature_array@@UAE_NXZ	a body that only returns false, by its slot of the virtual table
 0xf380	?save_allowed@t_combat_context@@UBE_NXZ	a body that only returns false, by its slot of the virtual table
 0xf380	?keeps_artifacts@t_combat_context@@UBE_NXZ	a body that only returns false, by its slot of the virtual table
+0xf390	?save_allowed@t_combat_context_adv_object@@UBE_NXZ	a body that only returns true, by its slot of the virtual table
+0xf390	?keeps_artifacts@t_combat_context_coliseum@@UBE_NXZ	a body that only returns true, by its slot of the virtual table
+0xf390	?save_allowed@t_combat_context_coliseum@@UBE_NXZ	a body that only returns true, by its slot of the virtual table
 0xf390	?ai_wants_primary_skill@@YA_NPBVt_hero@@W4t_skill_type@@PBVt_creature_array@@@Z	a body that only returns true; the copy that was kept stands in abstract_combat_object
 0xf390	?can_be_hidden@t_army@@UBE_NXZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
 0xf390	?get_building_delay@t_player@@QBEEXZ	a function that returns 1, called by t_town::buy_building; the copy that was kept stands in combat_object_base

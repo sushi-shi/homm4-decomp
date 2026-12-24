@@ -532,12 +532,12 @@ namespace
 		if (size.x <= 0 || size.y <= 0)
 			return;
 
-		t_pixel* dest_line;
+		t_pixel*       dest_line;
 		t_pixel const* source_line;
-		int source_x;
-		int source_y;
-		int dest_x;
-		int dest_y;
+		int            source_x;
+		int            source_y;
+		int            dest_x;
+		int            dest_y;
 
 		if (distance.x >= 0)
 		{
@@ -2615,11 +2615,14 @@ void t_map_renderer::t_impl::draw_terrain(t_screen_rect const& rect)
 VA(0x007810b0, 0x313)
 void t_map_renderer::t_impl::draw_to_shroud_mask(t_screen_rect const& rect, t_screen_point const& dest_point)
 {
-	t_screen_point offset = rect.top_left() + m_view_pos - dest_point;
+	assert(m_team_view >= 0);
+
+	t_screen_point offset = m_view_pos + rect.top_left() - dest_point;
 	t_screen_rect  dest_rect(dest_point, rect.size());
 	t_screen_point map_view_size = m_map.get_view_size();
-	t_screen_rect  map_rect(-offset.x, -k_max_tile_height - offset.y, map_view_size.x - offset.x, map_view_size.y - offset.y);
+	t_screen_rect  map_rect(0, -k_max_tile_height, map_view_size.x, map_view_size.y);
 
+	map_rect -= offset;
 	if (!intersect(dest_rect, map_rect))
 	{
 		fill(*m_shroud_mask, dest_rect, 0);
@@ -2627,33 +2630,29 @@ void t_map_renderer::t_impl::draw_to_shroud_mask(t_screen_rect const& rect, t_sc
 	}
 	if (dest_rect.left < map_rect.left)
 	{
-		t_screen_rect fill_rect = dest_rect;
+		t_screen_rect fill_rect(dest_rect.left, dest_rect.top, map_rect.left, dest_rect.bottom);
 
-		fill_rect.right = map_rect.left;
 		fill(*m_shroud_mask, fill_rect, 0);
 		dest_rect.left = map_rect.left;
 	}
 	if (dest_rect.right > map_rect.right)
 	{
-		t_screen_rect fill_rect = dest_rect;
+		t_screen_rect fill_rect(map_rect.right, dest_rect.top, dest_rect.right, dest_rect.bottom);
 
-		fill_rect.left = map_rect.right;
 		fill(*m_shroud_mask, fill_rect, 0);
 		dest_rect.right = map_rect.right;
 	}
 	if (dest_rect.top < map_rect.top)
 	{
-		t_screen_rect fill_rect = dest_rect;
+		t_screen_rect fill_rect(dest_rect.left, dest_rect.top, dest_rect.right, map_rect.top);
 
-		fill_rect.bottom = map_rect.top;
 		fill(*m_shroud_mask, fill_rect, 0);
 		dest_rect.top = map_rect.top;
 	}
 	if (dest_rect.bottom > map_rect.bottom)
 	{
-		t_screen_rect fill_rect = dest_rect;
+		t_screen_rect fill_rect(dest_rect.left, map_rect.bottom, dest_rect.right, dest_rect.bottom);
 
-		fill_rect.top = map_rect.bottom;
 		fill(*m_shroud_mask, fill_rect, 0);
 		dest_rect.bottom = map_rect.bottom;
 	}

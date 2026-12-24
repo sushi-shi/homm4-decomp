@@ -1608,3 +1608,13 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "dialog_enemy_runs"
 source = "src/game/dialog_enemy_runs.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_necromancy"
+source = "src/game/dialog_necromancy.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_247db0"
+source = "src/game/creature_array_wrapper.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

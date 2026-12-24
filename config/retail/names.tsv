@@ -434,6 +434,9 @@ rva	kind	unit	name
 0x5849a4	data	-	??_7t_creature_stack@@6B@
 0x584a98	data	-	??_8t_creature_stack@@7B@
 0x584b40	data	creature_array	??_8t_creature_array@@7B@
+0x584d44	data	-	??_7t_creature_array_wrapper@@6Bt_adv_object_map_info@@@
+0x584d84	data	-	??_7t_creature_array_wrapper@@6B@
+0x584d8c	data	-	??_7t_creature_array_wrapper@@6Bt_creature_array@@@
 0x5857c0	data	campaign_file_header	?prefix@?$t_resource_traits@Vt_cross_campaign_carryover@@@@2QBDB
 0x5858c8	data	-	??_7t_combined_effect@t_artifact_prop@@6B@
 0x585974	data	-	??_7t_dialog_altar@@6Bt_window@@@
@@ -998,3 +1001,12 @@ rva	kind	unit	name
 0x585a3c	data	-	??_7t_dialog_beastmaster@@6Bt_adventure_frame_listener@@@
 0x587770	data	-	??_7t_dialog_school_of_magic@@6Bt_window@@@
 0x587754	data	-	??_7t_dialog_school_of_magic@@6Bt_adventure_frame_listener@@@
+0x247e90	function	-	??_Gt_creature_array_wrapper@@UAEPAXI@Z
+0x247ec0	function	-	??1t_creature_array_wrapper@@UAE@XZ
+0x248040	function	-	??_Et_creature_array_wrapper@@WEI@AEPAXI@Z
+0x248050	function	-	?get_adventure_frame@t_creature_array_wrapper@@$4PPPPPPPM@A@BEPAVt_adventure_frame@@XZ
+0x248060	function	-	?get_position@t_creature_array_wrapper@@$4PPPPPPPM@A@BE?AUt_adv_map_point@@XZ
+0x248070	function	-	?get_virtual_position@t_creature_array_wrapper@@$4PPPPPPPM@A@BE_NAAUt_adv_map_point@@@Z
+0x584dc4	data	-	??_8t_creature_array_wrapper@@7B@
+0x6b9420	data	dialog_necromancy	__Wios_init
+0x6b9421	data	dialog_necromancy	__Ios_init

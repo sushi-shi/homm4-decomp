@@ -136,8 +136,9 @@ float t_adv_move_booster::ai_value(t_adventure_ai const& ai, t_creature_array co
 		return 0;
 
 	float value = army.ai_value();
+	int   max_movement = army.get_max_movement();
 
-	return 0.3f * (days / 14.0f) * (static_cast<float>(amount) / army.get_max_movement()) * value;
+	return days / 14.0f * 0.3f * (static_cast<float>(amount) / max_movement) * value;
 }
 
 namespace

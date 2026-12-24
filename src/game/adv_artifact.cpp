@@ -2,6 +2,7 @@
 
 #include "adv_artifact.h"
 
+#include "adv_object_model.h"
 #include "adventure_frame.h"
 #include "adventure_map.h"
 #include "adventure_map_window.h"
@@ -363,8 +364,7 @@ VA(0x0042f6c0, 0x26e)
 t_adv_artifact::t_adv_artifact(t_artifact_type type)
 	: t_stationary_adventure_object(get_artifact_model_name(type))
 {
-	t_adv_object_model const& model = get_model(); // not used; Evidence: 0x0042f88f calls it, as in t_material_pile
-
+	get_model(); // Evidence: 0x0042f7e8 and the debug build call it, nothing uses the result
 	m_artifact = get_default_artifact(type);
 }
 

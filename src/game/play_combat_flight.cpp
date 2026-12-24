@@ -1,0 +1,377 @@
+// Lets a creature fly to another place of the battlefield, over the objects that stand in its way.
+#include "precompiled.h"
+
+#include <algorithm>
+
+#include "play_combat_flight.h"
+
+#include "angle.h"
+#include "battlefield.h"
+#include "battlefield_cell.h"
+#include "combat_creature.h"
+#include "combat_footprint.h"
+#include "combat_object_model_cache.h"
+#include "format_string.h"
+#include "options.h"
+#include "stationary_combat_object.h"
+#include "va.h"
+
+VA(0x007dd400, 0x281)
+t_play_combat_flight::t_play_combat_flight(t_combat_creature& creature, t_map_point_3d const& end,
+                                           t_handler_1<t_combat_creature&> handler)
+	: t_counted_idle_processor(0, 20), t_counted_animation(creature.get_battlefield()), m_creature(creature), m_handler(handler),
+	  m_end(end)
+{
+	t_battlefield& battlefield = m_battlefield;
+	t_direction    direction = get_direction(get_angle(creature.get_position(), m_end));
+
+	if (m_creature.has_action(k_combat_actor_action_base_frame))
+		battlefield.set_current_direction_and_action(m_creature, direction, k_combat_actor_action_base_frame, 0);
+	else
+		battlefield.set_current_direction_and_action(m_creature, direction, k_combat_actor_action_wait, 0);
+	battlefield.preload(m_creature, k_combat_actor_action_prewalk, direction);
+	battlefield.preload(m_creature, k_combat_actor_action_walk, direction);
+	battlefield.preload(m_creature, k_combat_actor_action_postwalk, direction);
+	m_sound = m_creature.play_sound(k_combat_actor_action_walk, true);
+	m_creature.clear_influence();
+	set_delay(100000 / (m_creature.get_frames_per_second() * get_combat_animation_speed()));
+}
+
+VA(0x007dd6b0, 0x148)
+t_play_combat_flight::~t_play_combat_flight()
+{
+}
+
+VA(0x007dd800, 0xc2)
+t_map_point_3d t_play_combat_flight::advance()
+{
+	t_map_point_3d result;
+
+	m_remainder += m_distance;
+	if (m_remainder.column >= m_steps)
+	{
+		result.column = m_sign.column * m_remainder.column / m_steps;
+		m_remainder.column %= m_steps;
+	}
+	if (m_remainder.row >= m_steps)
+	{
+		result.row = m_sign.row * m_remainder.row / m_steps;
+		m_remainder.row %= m_steps;
+	}
+	if (m_remainder.height >= m_steps)
+	{
+		result.height = m_sign.height * m_remainder.height / m_steps;
+		m_remainder.height %= m_steps;
+	}
+	return result;
+}
+
+VA(0x007dd8d0, 0x582)
+void t_play_combat_flight::on_idle()
+{
+	unsigned long  now = get_time();
+	unsigned long  time = get_next_time() - get_delay();
+	t_battlefield& battlefield = m_battlefield;
+
+	while (elapsed_time(now, time) >= 0)
+	{
+		t_combat_actor_action_id action = m_creature.get_current_action();
+		int                      frame = m_creature.get_current_frame_num();
+		int                      frame_count = m_creature.get_frame_count();
+		t_map_point_3d           position = m_creature.get_position();
+
+		time += get_delay();
+		set_next_time(time);
+		if (action == k_combat_actor_action_wait || action == k_combat_actor_action_base_frame)
+		{
+			if (position == m_end)
+			{
+				m_creature.set_shadow_displacement(0, battlefield);
+				m_creature.set_influence();
+				suspend_idle_processing();
+				animation_ended();
+				battlefield.check_gate_close();
+				if (battlefield.get_tower(position >> 4, m_creature.get_footprint()) != 0)
+					m_creature.place_in_tower();
+				m_handler(m_creature);
+				return;
+			}
+			battlefield.set_current_action(m_creature, k_combat_actor_action_prewalk, 0);
+			compute_next_waypoint();
+			compute_distances(0);
+			if (!m_creature.has_ability(k_ability_flying))
+			{
+				std::string                 name;
+				t_combat_object_model_cache cache;
+
+				name = "flight.";
+				name += format_string("%i", m_creature.get_footprint_size());
+				cache = get_combat_object_model_cache(name, m_battlefield.get_model_scale());
+				m_creature.enable_shadow(false);
+				m_shadow = new t_stationary_combat_object(battlefield, cache, false);
+				battlefield.place_object(m_shadow, m_creature.get_position() + t_map_point_2d(1, 1));
+			}
+			return;
+		}
+		position += advance();
+		m_battlefield.move_object(m_creature, position);
+		if (m_shadow != 0)
+			battlefield.move_object(*m_shadow, m_creature.get_footprint_center() + t_map_point_2d(2, 2));
+		m_frames_left--;
+		frame++;
+		if (action == k_combat_actor_action_walk && frame == frame_count)
+			frame = 0;
+		if (frame < frame_count)
+			battlefield.set_current_frame_num(m_creature, frame);
+		if (m_frames_left == 0)
+		{
+			if (position == m_end)
+			{
+				if (m_creature.has_action(k_combat_actor_action_base_frame))
+					battlefield.set_current_action(m_creature, k_combat_actor_action_base_frame, 0);
+				else
+					battlefield.set_current_action(m_creature, k_combat_actor_action_wait, 0);
+				if (m_shadow != 0)
+					battlefield.remove_object(m_shadow);
+				m_creature.enable_shadow(true);
+				if (m_sound != 0)
+				{
+					m_sound->stop(true);
+					m_sound = 0;
+				}
+			}
+			else
+			{
+				compute_next_waypoint();
+				compute_distances(frame);
+			}
+			set_delay(100000 / (m_creature.get_frames_per_second() * get_combat_animation_speed()));
+		}
+	}
+}
+
+VA(0x007dde60, 0x437)
+void t_play_combat_flight::compute_next_waypoint()
+{
+	std::vector<t_map_point_3d> points;
+	t_abstract_combat_object*   obstacle = 0;
+	t_map_point_3d              position = m_creature.get_position();
+	t_map_point_3d              start = m_creature.get_position();
+	int                         first_step;
+
+	m_distance = m_end - position;
+	m_sign = sign_of(m_distance);
+	m_distance = abs(m_distance);
+	m_steps = m_distance.column;
+	if (m_steps < m_distance.row)
+		m_steps = m_distance.row;
+
+	int step_count = m_steps >> 4;
+	int waypoint_step = step_count;
+
+	m_waypoint = m_end;
+	m_distance <<= 4;
+	points.push_back(position);
+	m_obstacle = 0;
+	for (int i = 0; i < step_count; i++)
+	{
+		position += advance();
+		points.push_back(position);
+
+		int height = m_battlefield.compute_terrain_height_under_object(m_creature, position);
+
+		if (height > position.height) // the ground is in the way
+		{
+			m_distance.height = (height - start.height) * m_steps / (i + 1);
+			m_sign.height = sign_of(m_distance.height);
+			position.height = height;
+			waypoint_step = i + 1;
+			m_distance.height = abs(m_distance.height);
+			m_waypoint = position;
+			m_obstacle = 0;
+		}
+
+		t_abstract_combat_object* tallest = get_tallest_object(position >> 4);
+
+		if (tallest != obstacle || i + 1 == step_count)
+		{
+			std::list<t_counted_ptr<t_abstract_combat_object> >::iterator iterator = m_passed_obstacles.begin();
+			std::list<t_counted_ptr<t_abstract_combat_object> >::iterator end = m_passed_obstacles.end();
+
+			for (; iterator != end; iterator++)
+			{
+				if (obstacle == *iterator)
+					break;
+			}
+			if (obstacle != 0 && iterator == end)
+			{
+				int middle;
+
+				if (tallest != obstacle)
+					middle = (i + first_step) >> 1;
+				else
+					middle = (i + 1 + first_step) >> 1;
+
+				t_map_point_3d point = points[middle];
+				int            top = obstacle->get_height() + obstacle->get_position().height;
+				int            rise = top - start.height;
+
+				if (rise * waypoint_step / middle + start.height > m_waypoint.height)
+				{
+					m_distance.height = rise * m_steps / middle;
+					position.height = m_distance.height * (i + 1) / m_steps + start.height;
+					m_sign.height = sign_of(m_distance.height);
+					waypoint_step = middle;
+					m_distance.height = abs(m_distance.height);
+					point.height = top;
+					m_waypoint = point;
+					m_obstacle = obstacle;
+				}
+			}
+			obstacle = tallest;
+			first_step = i + 1;
+		}
+	}
+}
+
+VA(0x007de2a0, 0x4c8)
+void t_play_combat_flight::compute_distances(int frame)
+{
+	int                      prewalk_distance = 0;
+	int                      walk_distance = m_creature.get_walk_distance();
+	t_combat_actor_action_id action = m_creature.get_current_action();
+	int                      frame_count = m_creature.get_frame_count();
+
+	if (m_creature.is_active(k_spell_flight) && walk_distance < 80)
+		walk_distance = 80;
+	m_distance = m_end - m_creature.get_position();
+
+	int total_distance = sqrt(m_distance.row * m_distance.row + m_distance.column * m_distance.column);
+
+	m_distance = m_waypoint - m_creature.get_position();
+
+	int waypoint_distance = sqrt(m_distance.row * m_distance.row + m_distance.column * m_distance.column);
+	int distance; // that the pictures of the action show
+
+	if (action == k_combat_actor_action_prewalk && frame < frame_count)
+		prewalk_distance = m_creature.get_prewalk_distance() * (frame_count - frame) / frame_count;
+
+	int postwalk_distance = m_creature.get_postwalk_distance();
+
+	if (action == k_combat_actor_action_postwalk)
+	{
+		m_frames_left = frame_count - frame;
+		distance = m_frames_left * postwalk_distance / frame_count;
+	}
+	else
+	{
+		int rest = total_distance - postwalk_distance - prewalk_distance;
+
+		if (action == k_combat_actor_action_walk)
+			rest += walk_distance * frame / frame_count;
+
+		int walk_count = rest / walk_distance;
+
+		if (walk_count < 0)
+			walk_count = 0;
+		if (rest - walk_count * walk_distance > (prewalk_distance + postwalk_distance) * 2)
+			walk_count++;
+
+		int animation_distance = walk_count * walk_distance + postwalk_distance + prewalk_distance;
+
+		if (action == k_combat_actor_action_walk && walk_count > 0)
+			animation_distance -= walk_distance * frame / frame_count;
+		if (action == k_combat_actor_action_prewalk && frame < frame_count)
+		{
+			distance = prewalk_distance * total_distance / animation_distance;
+			m_frames_left = frame_count - frame;
+		}
+		else if (walk_count > 0)
+		{
+			distance = walk_count * walk_distance;
+			if (action == k_combat_actor_action_walk)
+				distance -= walk_distance * frame / frame_count;
+			else
+			{
+				m_battlefield.set_current_action(m_creature, k_combat_actor_action_walk, 0);
+				frame_count = m_creature.get_frame_count();
+				frame = 0;
+			}
+			distance = distance * total_distance / animation_distance;
+			m_frames_left = walk_count * frame_count - frame;
+		}
+		else
+		{
+			action = k_combat_actor_action_postwalk;
+			m_battlefield.set_current_action(m_creature, action, 0);
+			m_frames_left = m_creature.get_frame_count();
+			distance = postwalk_distance;
+		}
+	}
+	if (action == k_combat_actor_action_postwalk)
+	{
+		if (m_waypoint == m_end)
+			distance = waypoint_distance;
+		if (m_frames_left < 1)
+			m_frames_left = 1;
+	}
+	if (distance < 0)
+		distance = 0;
+	if (distance < waypoint_distance)
+	{
+		if (distance > 0)
+			m_distance = m_distance * distance / waypoint_distance;
+		m_waypoint = m_distance + m_creature.get_position();
+	}
+	else
+	{
+		if (m_obstacle != 0)
+			m_passed_obstacles.push_back(m_obstacle);
+		if (m_waypoint != m_end && distance > waypoint_distance)
+			m_frames_left = (m_frames_left * waypoint_distance + distance - 1) / distance;
+	}
+	m_steps = m_frames_left;
+	m_sign = sign_of(m_distance);
+	m_distance = abs(m_distance);
+	set_delay(100000 / (m_creature.get_frames_per_second() * get_combat_animation_speed()));
+	m_remainder = t_map_point_3d(0, 0, 0);
+}
+
+VA(0x007de770, 0xf9)
+t_abstract_combat_object* t_play_combat_flight::get_tallest_object(t_map_point_2d const& position) const
+{
+	t_combat_footprint const& footprint = m_creature.get_footprint();
+	int                       size = footprint.get_size();
+	bool const*               covered = footprint.get();
+	t_abstract_combat_object* result = 0;
+	int                       result_height;
+	t_map_point_2d            offset;
+
+	for (offset.row = 0; offset.row < size; offset.row++)
+	{
+		for (offset.column = 0; offset.column < size; offset.column++)
+		{
+			if (!*covered++)
+				continue;
+
+			t_battlefield_cell const&            cell = m_battlefield.get_cell(position + offset);
+			t_combat_object_list::const_iterator iterator = cell.get_objects().begin();
+			t_combat_object_list::const_iterator end = cell.get_objects().end();
+
+			for (; iterator != end; iterator++)
+			{
+				if (iterator->get() == &m_creature || (*iterator)->is_underlay())
+					continue;
+
+				int height = (*iterator)->get_height() + (*iterator)->get_position().height;
+
+				if (result == 0 || height >= result_height)
+				{
+					result = *iterator;
+					result_height = height;
+				}
+			}
+		}
+	}
+	return result;
+}

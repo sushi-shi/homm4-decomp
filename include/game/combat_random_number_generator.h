@@ -13,18 +13,22 @@ class t_battlefield;
 // What a number is for. The names are guesses, from the calls.
 enum t_combat_random_purpose
 {
-	k_combat_random_damage       = 0,
-	k_combat_random_ai_melee        = 2, // 2 to 9: see t_abstract_combat_ai_action::set_weight
-	k_combat_random_ai_move         = 3,
-	k_combat_random_ai_ranged_area  = 4,
-	k_combat_random_ai_ranged       = 5,
-	k_combat_random_ai_spell        = 8,
-	k_combat_random_ai_spell_target = 9,
-	k_combat_random_ai_retreat      = 10,
-	k_combat_random_ai_point        = 11,
-	k_combat_random_block        = 17,
-	k_combat_random_luck         = 27,
-	k_combat_random_morale       = 28
+	k_combat_random_damage              = 0,
+	k_combat_random_ai_melee            = 2, // 2 to 9: see t_abstract_combat_ai_action::set_weight
+	k_combat_random_ai_move             = 3,
+	k_combat_random_ai_ranged_area      = 4,
+	k_combat_random_ai_ranged           = 5,
+	k_combat_random_ai_spell            = 8,
+	k_combat_random_ai_spell_target     = 9,
+	k_combat_random_ai_retreat          = 10,
+	k_combat_random_ai_point            = 11,
+	k_combat_random_steal_enchantment   = 13, // which of the spells
+	k_combat_random_receive_enchantment = 14, // and who gets it
+	k_combat_random_block               = 17,
+	k_combat_random_chain_lightning     = 24,
+	k_combat_random_luck                = 27,
+	k_combat_random_morale              = 28,
+	k_combat_random_panic               = 29
 };
 
 class t_combat_random_number_generator
@@ -52,11 +56,16 @@ public:
 private:
 	struct t_key
 	{
-		unsigned int creature_id_1;
-		int          purpose;
-		unsigned int creature_id_2;
+		t_key(unsigned int new_creature_id_1, unsigned int new_creature_id_2, int new_purpose)
+			: creature_id_2(new_creature_id_2), purpose(new_purpose), creature_id_1(new_creature_id_1)
+		{
+		}
 
 		bool operator<(t_key const& other) const;
+
+		unsigned int creature_id_2;
+		int          purpose;
+		unsigned int creature_id_1;
 	};
 
 	typedef std::map<t_key, int> t_counts;

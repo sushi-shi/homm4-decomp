@@ -87,6 +87,10 @@ public:
 	{
 		m_is_obstacle_allowed = is_allowed;
 	}
+	void set_quicksand(bool value)
+	{
+		m_is_quicksand = value;
+	}
 	void set_terrain_type(t_terrain_type type, int subtype);
 	bool write(std::streambuf& stream) const;
 

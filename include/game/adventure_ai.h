@@ -38,7 +38,7 @@ public:
 	float get_land_coverage() const;  // the part of the map that is land
 	float get_rough_coverage() const; // the part of the map where an army moves slowly
 	int   get_spell_immunity_levels() const;
-	float get_ship_construction_barrier() const; // what a new ship costs a path
+	float get_ship_construction_barrier() const;
 	void  do_turn(t_adventure_frame* frame);
 	void  halt_movement();
 	bool  impending_defeat() const;

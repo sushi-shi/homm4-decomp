@@ -114,6 +114,10 @@ public:
 	{
 		return m_battles_won;
 	}
+	std::list<t_counted_ptr<t_adv_dwelling> >& get_dwellings()
+	{
+		return m_dwellings;
+	}
 	t_caravan_set const& get_caravans() const
 	{
 		return m_caravans;

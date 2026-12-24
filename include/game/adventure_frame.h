@@ -25,7 +25,6 @@
 #include "idle_processor.h"
 #include "material_display.h"
 #include "memory_buffer.h"
-#include "mini_map_window.h"
 #include "mouse_window.h"
 #include "network_message_processor.h"
 #include "owned_ptr.h"
@@ -36,8 +35,12 @@
 #include "turn_duration_timer.h"
 #include "window.h"
 
+class t_mini_map_window;
 class t_adventure_frame_listener;
 class t_adventure_map;
+class t_turn_duration_timer;
+class t_button;
+class t_artifact;
 class t_adventure_map_window;
 class t_adventure_object;
 class t_adventure_path_finder;
@@ -316,5 +319,8 @@ private:
 	t_game_over_result                        m_game_over_result;
 	int                                       m_winning_team;
 };
+
+// Asks for the artifact that a menu command of the cheats gives.
+bool create_artifact_cheat(int command, t_artifact& artifact);
 
 #endif

@@ -9,7 +9,11 @@
 #include "counted_ptr.h"
 
 class t_adventure_map;
+class t_campaign_file_ref;
 class t_memory_buffer;
+class t_sound_cache;
+
+extern t_sound_cache const k_main_menu_music;
 class t_window;
 template <class t_type>
 class t_owned_ptr;

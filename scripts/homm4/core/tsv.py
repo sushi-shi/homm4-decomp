@@ -1,6 +1,7 @@
 """homm4.core.tsv - the one table format: `#` banner lines, a header row, tab-separated rows."""
 from __future__ import annotations
 
+import os
 from collections.abc import Iterable
 from pathlib import Path
 
@@ -41,7 +42,7 @@ def write_if_changed(path: Path, data: bytes) -> bool:
     if path.is_file() and path.read_bytes() == data:
         return False
     path.parent.mkdir(parents=True, exist_ok=True)
-    fresh = path.with_name(f".{path.name}.new")
+    fresh = path.with_name(f".{path.name}.{os.getpid()}.new")     # `homm4 sema` may run beside a build
     fresh.write_bytes(data)
     fresh.replace(path)
     return True

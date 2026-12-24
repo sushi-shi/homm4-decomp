@@ -11,25 +11,29 @@ static unsigned short const k_artifact_map_version = 0;
 VA(0x005480b0, 0x213)
 bool t_artifact_ai_importance_map::read(std::streambuf& stream)
 {
-	if (get<unsigned short>(stream) > k_artifact_map_version)
+	unsigned short version = get<unsigned short>(stream);
+
+	if (version > k_artifact_map_version)
 		return false;
 
 	unsigned short count = get<unsigned short>(stream);
 
 	while (count != 0)
 	{
-		int artifact = get<unsigned short>(stream);
+		t_artifact_type artifact = t_artifact_type(get<unsigned short>(stream));
 
 		if (artifact < 0 || artifact >= k_artifact_type_count)
 			return false;
 
-		int importance = get<unsigned char>(stream);
+		t_ai_importance importance = t_ai_importance(get<unsigned char>(stream));
 
 		if (importance < 0 || importance >= k_ai_importance_count)
 			return false;
 		if (importance == k_ai_importance_normal)
 			return false;
-		if (!insert(value_type(t_artifact_type(artifact), t_ai_importance(importance))).second)
+		std::pair<iterator, bool> result = insert(value_type(artifact, importance));
+
+		if (!result.second)
 			return false;
 		count--;
 	}

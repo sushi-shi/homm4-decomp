@@ -9,6 +9,10 @@
 
 #include <vector>
 
+// Evidence: the map of 2002 has this table here, as k_material_keyword.
+DATA(0x00a73074)
+char const* g_material_keywords[] = { "gold", "wood", "ore", "crystal", "sulfur", "mercury", "gems" };
+
 DATA(0x00abe7c0)
 t_bitmap_group_cache g_material_icons("materials");
 

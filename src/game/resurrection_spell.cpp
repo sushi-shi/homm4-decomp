@@ -667,12 +667,14 @@ void t_acid::potion_impact(t_counted_ptr<t_combat_creature> attacker, t_map_poin
 	m_battlefield.start_animation(*m_target, m_spell, message);
 	if (m_target->get_number() == 0)
 	{
-		m_target->remove_bodies(m_target->get_salvageable_bodies());
+		int bodies = m_target->get_salvageable_bodies();
+
+		m_target->remove_bodies(bodies);
 		m_target->fade_out(message);
 		return;
 	}
 	m_target->set_spell(m_spell, message, 0, k_spell_source_cast);
-	m_target->set_animation(k_combat_actor_action_flinch, m_target->get_current_direction());
+	m_target->set_animation(k_combat_actor_action_flinch);
 }
 
 double t_acid::get_cancel_weight(t_combat_creature const& target) const

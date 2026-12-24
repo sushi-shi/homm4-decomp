@@ -111,7 +111,7 @@ t_dialog_caravan_creation::t_location_ptr::operator t_adventure_object*()
 	return dwelling;
 }
 
-t_adventure_object* t_dialog_caravan_creation::t_location_ptr::operator->()
+t_owned_adv_object* t_dialog_caravan_creation::t_location_ptr::operator->()
 {
 	if (is_town)
 		return town;

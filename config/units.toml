@@ -2154,11 +2154,6 @@ source = "src/game/unit_3c87d0.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "owned_creature_array"
-source = "src/game/owned_creature_array.cpp"
-flags = "game_o2_ob2_mt_gx_gr"
-
-[[unit]]
 unit = "adv_border_gate"
 source = "src/game/adv_border_gate.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
@@ -3349,8 +3344,8 @@ source = "src/game/combat_object_visitor.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "unit_1d1190"
-source = "src/game/unit_1d1190.cpp"
+unit = "circle_calculator"
+source = "src/game/circle_calculator.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]

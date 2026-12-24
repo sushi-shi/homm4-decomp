@@ -28,8 +28,8 @@ t_adv_sphinx::t_adv_sphinx(std::string const& model_name)
 bool t_adv_sphinx::are_all_heroes_ineligible(t_army* army) const
 {
 	t_creature_array& creatures = army->get_creatures();
-	t_player*         player = army->get_owner();
 	bool              has_heroes = false;
+	t_player*         player = army->get_owner();
 	bool              has_learner = false;
 	int               i;
 
@@ -40,8 +40,9 @@ bool t_adv_sphinx::are_all_heroes_ineligible(t_army* army) const
 		if (hero == 0)
 			continue;
 		has_heroes = true;
-		if (hero->can_add_experience(player))
-			has_learner = true;
+		if (!hero->can_add_experience(player))
+			continue;
+		has_learner = true;
 	}
 	if (!has_heroes)
 		return false;

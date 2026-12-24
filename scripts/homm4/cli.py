@@ -15,6 +15,7 @@ VERBS = (
     ("sema",           "sema",                     "read and compare functions: diff, disasm, ...",  "build/"),
     ("status",         "match.status",             "scores; `update` banks them",                    "build/; update: config/, docs/"),
     ("configure",      "build.configure",          "write build.ninja from config/units.toml",       "build.ninja"),
+    ("link",           "build.link",               "link our objects as the original was linked",    "build/link/"),
     ("link-view",      "core.post_link",           "undo the edits made after linking",              "build/gen/"),
     ("delink",         "delink.targets",           "cut the executable into one object per unit",    "build/objdiff/raw/"),
     ("cc",             "compile.cc",               "compile one unit",                               "build/objdiff/base/"),

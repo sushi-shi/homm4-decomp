@@ -1323,3 +1323,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "can_cast"
 source = "src/game/can_cast.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "spellbook_window"
+source = "src/game/spellbook_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

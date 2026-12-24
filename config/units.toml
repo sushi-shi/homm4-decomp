@@ -3106,3 +3106,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "thieves_guild_window"
 source = "src/game/thieves_guild_window.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adventure_ai"
+source = "src/game/adventure_ai.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

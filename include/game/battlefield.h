@@ -351,6 +351,10 @@ public:
 	bool                                can_see(t_combat_creature const& creature, t_combat_creature const& target) const;
 	bool                                can_see_cell(t_combat_creature const& creature, t_map_point_2d const& position) const;
 	bool                                can_shoot(t_combat_creature const& creature) const;
+	bool                                enemy_adjacent(t_combat_creature const& creature) const
+	{
+		return m_data_cache.get_interferes_with_creature_list(creature).size() != 0;
+	}
 	t_combat_creature_list::iterator    creatures_begin()
 	{
 		return m_creatures.begin();

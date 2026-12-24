@@ -57,6 +57,10 @@ public:
 	{
 		return m_result;
 	}
+	void set_result(t_combat_result result)
+	{
+		m_result = result;
+	}
 	t_battlefield_window* get_battlefield_window() const
 	{
 		return m_battlefield_window;

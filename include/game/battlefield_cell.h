@@ -45,6 +45,10 @@ public:
 	{
 		return m_has_brush;
 	}
+	bool is_obscured() const
+	{
+		return m_is_obscured;
+	}
 	bool has_gate() const
 	{
 		return m_has_gate;

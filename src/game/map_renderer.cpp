@@ -682,18 +682,19 @@ namespace
 	void wrap_draw_helper(t_abstract_bitmap<unsigned short>& dest, t_screen_point dest_point, t_source const& source,
 	                      t_screen_point source_point, t_screen_point size, t_func func)
 	{
-		int source_width = source.get_width();
-		int source_height = source.get_height();
+		t_screen_point source_size(source.get_width(), source.get_height());
 
-		source_point.x = positive_modulo(source_point.x, source_width);
-		source_point.y = positive_modulo(source_point.y, source_height);
+		assert(source_size.x > 0);
+		assert(source_size.y > 0);
+		source_point.x = positive_modulo(source_point.x, source_size.x);
+		source_point.y = positive_modulo(source_point.y, source_size.y);
 
 		while (true)
 		{
 			int height = size.y;
 
-			if (height > source_height - source_point.y)
-				height = source_height - source_point.y;
+			if (height > source_size.y - source_point.y)
+				height = source_size.y - source_point.y;
 
 			int dest_x = dest_point.x;
 			int width_left = size.x;
@@ -703,8 +704,8 @@ namespace
 			{
 				int width = width_left;
 
-				if (width > source_width - source_x)
-					width = source_width - source_x;
+				if (width > source_size.x - source_x)
+					width = source_size.x - source_x;
 				func(source, t_screen_rect(t_screen_point(source_x, source_point.y), t_screen_point(width, height)), dest,
 				     t_screen_point(dest_x, dest_point.y));
 				width_left -= width;

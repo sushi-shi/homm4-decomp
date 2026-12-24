@@ -200,11 +200,7 @@ std::vector<t_default_hero> t_default_hero_list::get_unused(t_hero_class hero_cl
 	{
 		t_hero_biography const& biography = g_biographies[i];
 
-		if (biography.hero_class != hero_class)
-			continue;
-		if (biography.is_male != is_male)
-			continue;
-		if (biography.is_generic)
+		if (biography.hero_class != hero_class || biography.is_male != is_male || biography.is_generic)
 			continue;
 		if (!biography.is_available)
 			continue;
@@ -213,20 +209,14 @@ std::vector<t_default_hero> t_default_hero_list::get_unused(t_hero_class hero_cl
 		if (biography.portrait_id < m_allowed_portraits.size() && !m_allowed_portraits[biography.portrait_id])
 			continue;
 
-		int use_count = m_portrait_use_counts[biography.portrait_id];
-
-		if (use_count < minimum)
-			minimum = use_count;
+		if (m_portrait_use_counts[biography.portrait_id] < minimum)
+			minimum = m_portrait_use_counts[biography.portrait_id];
 	}
 	for (i = 0; i < g_biographies.size(); i++)
 	{
 		t_hero_biography const& biography = g_biographies[i];
 
-		if (biography.hero_class != hero_class)
-			continue;
-		if (biography.is_male != is_male)
-			continue;
-		if (biography.is_generic)
+		if (biography.hero_class != hero_class || biography.is_male != is_male || biography.is_generic)
 			continue;
 		if (!biography.is_available)
 			continue;
@@ -257,9 +247,7 @@ std::vector<t_default_hero> t_default_hero_list::get_unused(t_hero_class hero_cl
 	{
 		t_hero_biography const& biography = g_biographies[i];
 
-		if (biography.is_male != is_male)
-			continue;
-		if (!biography.is_generic)
+		if (biography.is_male != is_male || !biography.is_generic)
 			continue;
 		if (!biography.is_available)
 			continue;
@@ -272,10 +260,9 @@ std::vector<t_default_hero> t_default_hero_list::get_unused(t_hero_class hero_cl
 	next = 0;
 	for (i = 0; i < result.size(); i++)
 	{
-		int                     biography_id = generic[next];
-		t_hero_biography const& biography = g_biographies[biography_id];
+		t_hero_biography const& biography = g_biographies[generic[next]];
 
-		result[i].biography_id = biography_id;
+		result[i].biography_id = generic[next];
 		result[i].name = biography.name;
 		result[i].biography = biography.text;
 		result[i].ranged_model_name = biography.ranged_model_name;

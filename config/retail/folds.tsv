@@ -781,6 +781,7 @@ rva	name	reason
 0x2d3d0	??_F?$vector@V?$t_cached_ptr@Vt_metatile_texture@@@@V?$allocator@V?$t_cached_ptr@Vt_metatile_texture@@@@@std@@@std@@QAEXXZ	equal bodies and references; the copy that was kept stands in adv_actor_model_definition
 0x2d3d0	??_F?$vector@V?$t_counted_ptr@Vt_hero_carryover_data@@@@V?$allocator@V?$t_counted_ptr@Vt_hero_carryover_data@@@@@std@@@std@@QAEXXZ	equal bodies and references; the copy that was kept stands in adv_actor_model_definition
 0x2d3d0	??_F?$vector@Vt_carryover_artifact@@V?$allocator@Vt_carryover_artifact@@@std@@@std@@QAEXXZ	equal bodies and references; the copy that was kept stands in adv_actor_model_definition
+0x2d3d0	??_F?$vector@Ut_adv_map_point@@V?$allocator@Ut_adv_map_point@@@std@@@std@@QAEXXZ	equal bodies and references; the copy that was kept stands in adv_actor_model_definition
 0x2e870	??1?$t_vector_set@HU?$less@H@std@@V?$allocator@H@2@@@QAE@XZ	equal bodies and references; the copy that was kept stands in combat_path_finder
 0x2e870	??1?$t_vector_set@PAVt_creature_stack@@U?$less@PAVt_creature_stack@@@std@@V?$allocator@PAVt_creature_stack@@@3@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adv_altar
 0x2e870	??1?$t_vector_set@PAVt_map_renderer@@U?$less@PAVt_map_renderer@@@std@@V?$allocator@PAVt_map_renderer@@@3@@@QAE@XZ	equal bodies and references; the copy that was kept stands in combat_path_finder

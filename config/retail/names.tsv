@@ -53,9 +53,9 @@ rva	kind	unit	name
 0x430a0	function	adv_garrison	?get_castle_level@t_adv_garrison@@$4PPPPPPPM@A@BE?AW4t_town_image_level@@XZ
 0x430b0	function	adv_garrison	?get_creature_array@t_creature_array@@WEM@AEPAV1@XZ
 0x4a550	function	-	?_Ucopy@?$vector@Ut_level_map_point_2d@@V?$allocator@Ut_level_map_point_2d@@@std@@@std@@IAEPAUt_level_map_point_2d@@PBU3@0PAU3@@Z
-0x7bd00	function	adventure_ai	_$E116
-0x7f110	function	adventure_ai	_$E125
-0x7f120	function	adventure_ai	_$E124
+0x7bd00	function	adventure_ai	_$E115
+0x7f110	function	adventure_ai	_$E124
+0x7f120	function	adventure_ai	_$E123
 0x93990	function	adventure_ai	?_Ucopy@?$vector@Ut_adv_map_point@@V?$allocator@Ut_adv_map_point@@@std@@@std@@IAEPAUt_adv_map_point@@PBU3@0PAU3@@Z
 0x939e0	function	adventure_ai	?_Ufill@?$vector@Ut_adv_map_point@@V?$allocator@Ut_adv_map_point@@@std@@@std@@IAEXPAUt_adv_map_point@@IABU3@@Z
 0x94830	function	adventure_ai	?bound_handler@@YA?AV?$t_handler_3@ABUt_adv_map_point@@ABU1@AA_N@@AAVt_recruitment_discount_scanner@?%C:\Work\game\adventure_ai.cpp441431180@@P823@AEXABUt_adv_map_point@@1AA_N@Z@Z
@@ -2316,7 +2316,7 @@ rva	kind	unit	name
 0x698038	data	adventure_ai	_?profile_marker@?1??build_danger_map@t_adventure_ai@@IAEXXZ@4Vt_profile_marker@@A
 0x698068	data	adventure_ai	_?profile_marker@?4??find_potential_destinations@t_adventure_ai@@IAEXAAV?$vector@Ut_adv_map_point@@V?$allocator@Ut_adv_map_point@@@std@@@std@@H_N@Z@4Vt_profile_marker@@A
 0x698090	data	adventure_ai	_?profile_marker@?1??find_potential_destinations@t_adventure_ai@@IAEXAAV?$vector@Ut_adv_map_point@@V?$allocator@Ut_adv_map_point@@@std@@@std@@H_N@Z@4Vt_profile_marker@@A
-0x6980b8	data	adventure_ai	_?$S123@?1??find_potential_destinations@t_adventure_ai@@IAEXAAV?$vector@Ut_adv_map_point@@V?$allocator@Ut_adv_map_point@@@std@@@std@@H_N@Z@4EA
+0x6980b8	data	adventure_ai	_?$S122@?1??find_potential_destinations@t_adventure_ai@@IAEXAAV?$vector@Ut_adv_map_point@@V?$allocator@Ut_adv_map_point@@@std@@@std@@H_N@Z@4EA
 0x6980c0	data	adventure_ai	_?profile_marker@?1??choose_destination@t_adventure_ai@@IAE_NHAAUt_adv_map_point@@AAM@Z@4Vt_profile_marker@@A
 0x6980f0	data	adventure_ai	_?profile_marker@?1??clear_danger_map@t_adventure_ai@@IAEXXZ@4Vt_profile_marker@@A
 0x698120	data	adventure_ai	_?profile_marker@?1??start_turn@t_adventure_ai@@IAEXXZ@4Vt_profile_marker@@A

@@ -2753,56 +2753,33 @@ bool t_battlefield::begin_move(t_combat_creature& creature, t_combat_path& path,
 		return true;
 	}
 	m_data_cache.clear_paths();
-	if (!creature.has_ability(k_ability_teleport) && !creature.is_flying())
+	if (creature.has_ability(k_ability_teleport) || creature.is_flying())
 	{
-		m_sequence_loader.add(creature.get_cache(k_combat_actor_action_prewalk, t_direction(path.back().direction)));
-		for (unsigned int i = path.size() - 1; i-- != 0;)
-			m_sequence_loader.add(creature.get_cache(k_combat_actor_action_walk, t_direction(path[i].direction)));
-		m_sequence_loader.add(creature.get_cache(k_combat_actor_action_postwalk, t_direction(path.front().direction)));
-		if (!gate_is_open() && crosses_gate(*this, path, creature.get_footprint_size()))
-		{
-			t_counted_ptr<t_open_gate_animation> animation;
+		t_map_point_3d end(position, 0);
 
-			animation = new t_open_gate_animation(creature, path, position, handler);
+		end <<= 4;
+
+		int            half_size = creature.get_half_footprint_size();
+		t_map_point_2d center(end.row + half_size, end.column + half_size);
+
+		end.height = compute_terrain_height(center);
+
+		t_stationary_combat_object* tower = get_tower(end, creature.get_footprint());
+
+		if (tower != 0)
+			end = creature.get_position_in_tower(tower);
+		if (creature.is_in_tower())
+			creature.remove_from_tower();
+		if (creature.has_ability(k_ability_teleport))
+		{
+			t_counted_ptr<t_teleport_ability> animation;
+
+			animation = new t_teleport_ability(creature, end, handler);
 			animation->display_action_message(message);
-			open_gate(animation.get());
+			creature.t_combat_actor::set_animation(animation);
 			return true;
 		}
 
-		t_counted_ptr<t_play_combat_walk> animation;
-
-		animation = new t_play_combat_walk(creature, path, handler);
-		animation->display_action_message(message);
-		creature.t_combat_actor::set_animation(animation);
-		return true;
-	}
-
-	t_map_point_3d end(position, 0);
-
-	end <<= 4;
-
-	int            half_size = creature.get_half_footprint_size();
-	t_map_point_2d center(end.row + half_size, end.column + half_size);
-
-	end.height = compute_terrain_height(center);
-
-	t_stationary_combat_object* tower = get_tower(end, creature.get_footprint());
-
-	if (tower != 0)
-		end = creature.get_position_in_tower(tower);
-	if (creature.is_in_tower())
-		creature.remove_from_tower();
-	if (creature.has_ability(k_ability_teleport))
-	{
-		t_counted_ptr<t_teleport_ability> animation;
-
-		animation = new t_teleport_ability(creature, end, handler);
-		animation->display_action_message(message);
-		creature.t_combat_actor::set_animation(animation);
-		return true;
-	}
-	else
-	{
 		t_counted_ptr<t_play_combat_flight> animation;
 
 		animation = new t_play_combat_flight(creature, end, handler);
@@ -2810,6 +2787,26 @@ bool t_battlefield::begin_move(t_combat_creature& creature, t_combat_path& path,
 		creature.t_combat_actor::set_animation(animation);
 		return true;
 	}
+	m_sequence_loader.add(creature.get_cache(k_combat_actor_action_prewalk, t_direction(path.back().direction)));
+	for (unsigned int i = path.size() - 1; i-- != 0;)
+		m_sequence_loader.add(creature.get_cache(k_combat_actor_action_walk, t_direction(path[i].direction)));
+	m_sequence_loader.add(creature.get_cache(k_combat_actor_action_postwalk, t_direction(path.front().direction)));
+	if (!gate_is_open() && crosses_gate(*this, path, creature.get_footprint_size()))
+	{
+		t_counted_ptr<t_open_gate_animation> animation;
+
+		animation = new t_open_gate_animation(creature, path, position, handler);
+		animation->display_action_message(message);
+		open_gate(animation.get());
+		return true;
+	}
+
+	t_counted_ptr<t_play_combat_walk> animation;
+
+	animation = new t_play_combat_walk(creature, path, handler);
+	animation->display_action_message(message);
+	creature.t_combat_actor::set_animation(animation);
+	return true;
 }
 
 VA(0x0056c3d0, 0x8a)

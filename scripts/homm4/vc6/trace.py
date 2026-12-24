@@ -211,10 +211,13 @@ class Decision:
 class Replay:
     """The decisions about a function, worked out from its calls, their costs and flags. Only that an argument is in the
     way is taken from the trace. With `bodies` it also works out what the compiler would do if the function itself had
-    some `tuples` more or fewer, or some `sites` behind its last one."""
+    some `tuples` more or fewer, or some `sites` behind its last one, or if the bodies of some callees were longer or
+    shorter (`longer`, by name)."""
 
-    def __init__(self, root: Root, known: Rules, bodies: Bodies | None = None, tuples: int = 0, sites: int = 0):
+    def __init__(self, root: Root, known: Rules, bodies: Bodies | None = None, tuples: int = 0, sites: int = 0,
+                 longer: dict[str, int] | None = None):
         self.root, self.known, self.bodies, self.size = root, known, bodies or {}, root.function.cost + tuples
+        self.longer = longer or {}
         self.decisions: list[Decision] = []
         self.complete = True                            # false: a copy is needed whose calls nobody has seen
         self.body(root.calls, min(max(2 * self.size, known.floor), known.cap), 1, sites)
@@ -227,7 +230,7 @@ class Replay:
             if reason:
                 self.decisions.append(Decision(call, depth, 0, reason))
                 continue
-            cost, forced = call.callee.cost, bool(call.callee.flags & FORCED)
+            cost, forced = call.callee.cost + self.longer.get(call.callee.name, 0), bool(call.callee.flags & FORCED)
             decision = Decision(call, depth, budget, self.refusal(call.site, depth, cost, budget, forced), left, self.size)
             self.decisions.append(decision)
             if not decision.reason:

@@ -54,7 +54,8 @@ where the original has something else.
    30 | m_bitmaps = g_bitmaps.get();
         t_cached_ptr<t_bitmap_group>::~t_cached_ptr<t_bitmap_group> copy  cost 60 of 1164
           t_cached_ptr_base::remove_reference            call  cost 59, budget 58    <-- the original has a copy: budget 59 or more
-One change gives all of them: 9 to 37 tuples more in the function itself.
+One of these changes gives all of them:
+  9 to 37 tuples more in the function itself
 ```
 
 Here the source had `t_screen_point origin(0, 0);` where the original assigns the point in a statement. Ways to use it:
@@ -63,16 +64,20 @@ Here the source had `t_screen_point origin(0, 0);` where the original assigns th
 - **A budget that is too small** asks for more code of the function itself, or for fewer calls after the place; one that is too
   large for the opposite. `homm4 vc6 cb` counts the tuples of each line. What is missing is a statement or a helper
   of the original, not a filler.
+- **"spent for nothing"**: the function was paid for and then not copied, because it returns an object and has exception
+  states. A shorter body of it leaves more for the calls after it.
 - **"no call" at a function of another unit** is no inlining: the source has a call too many, or the compiler merged two equal ones.
 - **"no address is known for ours, but ... has the same code"** means that the linker may have kept another function in place of ours
   ([folds.tsv](../../config/retail/folds.tsv)), or that the source should name the other one.
 - **"The calls agree"** and the function still differs: look elsewhere, at registers, the order of blocks or the source.
 
 The last lines come from working out the decisions again, with up to 600 tuples more or fewer in the function itself and
-up to 12 sites more or fewer at its end:
+up to 12 sites more or fewer at its end, or with up to 60 tuples more or fewer in one of the functions that it calls:
 
-- **"One change gives all of them"**: every call that such a change can move is then the original's. One missing statement is a likely reason.
-- **"The first of them needs ..."**: there is more than one reason. Find the first one and run it again.
+- **"One of these changes gives all of them"**: every call that such a change can move is then the original's. One missing
+  statement is a likely reason. When a few tuples in a small helper are enough, compare that helper first: with its size
+  in the debug build (`homm4 sema shape`) and with other functions of the original that contain it.
+- **"The first of them needs one of these"**: there is more than one reason. Find the first one and run it again.
 - **"No change of its length or of its end alone gives the first of them"**: the reason stands before the mark.
 
 The marks are worked out from the calls that both functions have, by address, and can be wrong. Units compiled with another
@@ -80,6 +85,9 @@ The marks are worked out from the calls that both functions have, by address, an
 right in 378 and the first one in 437; 6 had no mark although they differed. The 1,656 functions whose decisions stayed the
 same had none. The decisions worked out for the other floor, from the trace of the untouched compiler, were those of
 the changed compiler in 5,646 of 5,648 functions, 917 of which the floor had changed.
+
+These numbers were measured before the lengths of called functions were tried too. In 145 such functions (46 units, a floor of
+2000) all marks were right in 89 with them and in 90 without; the first one was right in 123 both times.
 
 ## SP3 and SP5
 

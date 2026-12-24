@@ -10,6 +10,11 @@
 #include "string_insensitive_compare.h"
 #include "va.h"
 
+std::string const& t_script_army_has_hero::get_hero_name() const
+{
+	return m_hero_name;
+}
+
 VA(0x00821080, 0xa8)
 bool t_script_army_has_alignment::read_from_map(std::streambuf& stream, int version)
 {
@@ -83,11 +88,6 @@ bool t_script_army_has_alignment::do_evaluate(t_creature_array const* army) cons
 			return true;
 	}
 	return false;
-}
-
-std::string const& t_script_army_has_hero::get_hero_name() const
-{
-	return m_hero_name;
 }
 
 VA(0x00821280, 0x71)

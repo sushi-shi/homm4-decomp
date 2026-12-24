@@ -913,6 +913,7 @@ rva	name	reason
 0x7a010	??1t_sound@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x7a010	??1t_threat_element@t_ai_town_data_cache@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x7a010	??1t_town_prisoner@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
+0x7a010	??1?$t_counted_ptr@Vt_combat_actor_display@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x89b20	??1t_combat_escape_data@@QAE@XZ	equal bodies and references; the copy that was kept stands here
 0x8bf90	?pop_back@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@QAEXXZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x8c060	??4?$list@Viterator@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@V?$allocator@Viterator@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@@3@@std@@QAEAAV01@ABV01@@Z	equal bodies and references; the copy that was kept stands in adventure_ai
@@ -1259,6 +1260,7 @@ rva	name	reason
 0x12a0b0	??1?$vector@V?$t_counted_ptr@Vt_town@@@@V?$allocator@V?$t_counted_ptr@Vt_town@@@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in army_dialog
 0x12a0b0	??1?$vector@V?$t_counted_ptr@Vt_window@@@@V?$allocator@V?$t_counted_ptr@Vt_window@@@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_spell
 0x12a0b0	??1?$vector@Vt_handler@@V?$allocator@Vt_handler@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in army_dialog
+0x12a0b0	??1?$vector@V?$t_counted_ptr@Vt_combat_actor_display@@@@V?$allocator@V?$t_counted_ptr@Vt_combat_actor_display@@@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in army_dialog
 0x12a250	?insert@?$map@V?$t_counted_ptr@Vt_army@@@@V1@U?$less@V?$t_counted_ptr@Vt_army@@@@@std@@V?$allocator@V?$t_counted_ptr@Vt_army@@@@@3@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$t_counted_ptr@Vt_army@@@@U?$pair@$$CBV?$t_counted_ptr@Vt_army@@@@V1@@std@@U_Kfn@?$map@V?$t_counted_ptr@Vt_army@@@@V1@U?$less@V?$t_counted_ptr@Vt_army@@@@@std@@V?$allocator@V?$t_counted_ptr@Vt_army@@@@@3@@3@U?$less@V?$t_counted_ptr@Vt_army@@@@@3@V?$allocator@V?$t_counted_ptr@Vt_army@@@@@3@@std@@_N@2@ABU?$pair@$$CBV?$t_counted_ptr@Vt_army@@@@V1@@2@@Z	equal bodies and references; the copy that was kept stands in army_dialog
 0x12af00	??B?$t_counted_ptr@Vt_army@@@@QBEPAVt_army@@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x12b4c0	??_E?$t_bound_handler_2@Vt_dialog_full_army@?%C:\Work\game\dialog_full_army.cpp663117815@@ABUt_drag_drop_validate_data@t_creature_array_window@@AA_N@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in army_dialog
@@ -1836,6 +1838,7 @@ rva	name	reason
 0x3f0d20	??1?$t_script_numeric_expression_factory@$0N@@@QAE@XZ	equal bodies and references; the copy that was kept stands in quest_site
 0x3f0d20	??1?$t_script_numeric_expression_factory@$0O@@@QAE@XZ	equal bodies and references; the copy that was kept stands in quest_site
 0x3f0d20	??1?$t_script_numeric_expression_factory@$0P@@@QAE@XZ	equal bodies and references; the copy that was kept stands in quest_site
+0x3f17c0	??1t_unsaved_combat_actor@@UAE@XZ	equal bodies and references; the copy that was kept stands in quicksand
 0x3f31a0	??0?$t_counted_ptr@Ut_artifact_definition@?%C:\Work\game\default_artifacts.cpp293284950@@@@QAE@ABV0@@Z	equal bodies and references; the copy that was kept stands in quicksand
 0x3f31a0	??0?$t_counted_ptr@V?$t_abstract_cache_data@Vt_sound@@@@@@QAE@ABV0@@Z	equal bodies and references; the copy that was kept stands in quicksand
 0x3f31a0	??0?$t_counted_ptr@V?$t_handler_base_1@PAVt_text_edit_window@@@@@@QAE@ABV0@@Z	equal bodies and references; the copy that was kept stands in -

@@ -2306,6 +2306,11 @@ source = "src/game/adv_abandoned_mine.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "combat_model_window"
+source = "src/game/combat_model_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "combat_path_finder"
 source = "src/game/combat_path_finder.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
@@ -2900,6 +2905,16 @@ flags = "game_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "adventure_spell_effect"
 source = "src/game/adventure_spell_effect.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_combat_creature"
+source = "src/game/dialog_combat_creature.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_combat_results"
+source = "src/game/dialog_combat_results.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]

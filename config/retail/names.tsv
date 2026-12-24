@@ -227,7 +227,6 @@ rva	kind	unit	name
 0x203e10	function	-	?_Lrotate@?$_Tree@Ut_key@t_combat_random_number_generator@@U?$pair@$$CBUt_key@t_combat_random_number_generator@@H@std@@U_Kfn@?$map@Ut_key@t_combat_random_number_generator@@HU?$less@Ut_key@t_combat_random_number_generator@@@std@@V?$allocator@H@4@@4@U?$less@Ut_key@t_combat_random_number_generator@@@4@V?$allocator@H@4@@std@@IAEXPAU_Node@12@@Z
 0x203e70	function	-	?_Rrotate@?$_Tree@Ut_key@t_combat_random_number_generator@@U?$pair@$$CBUt_key@t_combat_random_number_generator@@H@std@@U_Kfn@?$map@Ut_key@t_combat_random_number_generator@@HU?$less@Ut_key@t_combat_random_number_generator@@@std@@V?$allocator@H@4@@4@U?$less@Ut_key@t_combat_random_number_generator@@@4@V?$allocator@H@4@@std@@IAEXPAU_Node@12@@Z
 0x203ed0	function	-	?_Dec@const_iterator@?$_Tree@Ut_key@t_combat_random_number_generator@@U?$pair@$$CBUt_key@t_combat_random_number_generator@@H@std@@U_Kfn@?$map@Ut_key@t_combat_random_number_generator@@HU?$less@Ut_key@t_combat_random_number_generator@@@std@@V?$allocator@H@4@@4@U?$less@Ut_key@t_combat_random_number_generator@@@4@V?$allocator@H@4@@std@@QAEXXZ
-0x205260	function	-	??0t_combat_model_window@@QAE@ABUt_screen_rect@@PAVt_window@@ABVt_hero@@@Z
 0x208d00	function	combat_obstacle_placer	_$E67
 0x208d10	function	combat_obstacle_placer	_$E66
 0x20aaf0	function	combat_obstacle_placer	_$E69
@@ -331,7 +330,8 @@ rva	kind	unit	name
 0x2a2200	function	unit_2a0920	??_E?$t_bound_handler_1@Vt_dialog_coliseum@@PAVt_creature_stack@@@@W7AEPAXI@Z
 0x2a2210	function	-	??_E?$t_handler_base_2@PAVt_creature_select_window@@PAVt_creature_stack@@@@W7AEPAXI@Z
 0x2a2220	function	unit_2a0920	??_Et_dialog_coliseum@@WME@AEPAXI@Z
-0x2a2940	function	-	??0t_dialog_combat_creature@@QAE@PBVt_combat_creature@@V?$t_counted_ptr@Vt_battlefield@@@@ABUt_screen_point@@PAVt_window@@ABUt_screen_rect@@@Z
+0x2a73f0	function	-	??_E?$t_bound_handler_1@Vt_dialog_combat_creature@@PAVt_button@@@@W7AEPAXI@Z
+0x2a7400	function	-	??_E?$t_bound_handler_2@Vt_dialog_combat_creature@@PAVt_scrollbar@@H@@W7AEPAXI@Z
 0x2a97a0	function	-	?bound_handler@@YA?AV?$t_handler_2@PAVt_basic_dialog@@PAVt_button@@@@AAVt_dialog_combat_options@@P82@AEXPAVt_basic_dialog@@PAVt_button@@@Z@Z
 0x2a9800	function	-	?add_1st_argument@@YA?AV?$t_handler_1@PAVt_button@@@@V?$t_handler_2@PAVt_basic_dialog@@PAVt_button@@@@PAVt_basic_dialog@@@Z
 0x2a98c0	function	-	??_G?$t_bound_handler_2@Vt_dialog_combat_options@@PAVt_basic_dialog@@PAVt_button@@@@UAEPAXI@Z
@@ -341,6 +341,7 @@ rva	kind	unit	name
 0x2a9950	function	-	??1?$t_add_1st_handler_1@PAVt_basic_dialog@@PAVt_button@@@@UAE@XZ
 0x2a99e0	function	-	??_E?$t_add_1st_handler_1@PAVt_basic_dialog@@PAVt_button@@@@W7AEPAXI@Z
 0x2a9a00	function	-	??_E?$t_bound_handler_2@Vt_dialog_combat_options@@PAVt_basic_dialog@@PAVt_button@@@@W7AEPAXI@Z
+0x2ad1f0	function	-	??_E?$t_bound_handler_1@Vt_combat_results_dialog@@PAVt_button@@@@W7AEPAXI@Z
 0x2aeec0	function	-	??_E?$t_bound_handler_1@Vt_dialog_enemy_runs@@PAVt_button@@@@W7AEPAXI@Z
 0x2b4840	function	dialog_full_army	??_Gt_dialog_full_army@?%C:\Work\game\dialog_full_army.cpp663117815@@UAEPAXI@Z
 0x2b4860	function	dialog_full_army	??1t_dialog_full_army@?%C:\Work\game\dialog_full_army.cpp663117815@@UAE@XZ
@@ -1920,6 +1921,14 @@ rva	kind	unit	name
 0x6a7000	data	unit_2034c0	_k_unknown_battlefield_size_1
 0x6a7008	data	unit_2034c0	_k_battlefield_size
 0x6a7010	data	unit_2034c0	_k_tile_size
+0x6a7018	data	combat_model_window	_layout_cache
+0x6a7020	data	combat_model_window	_?cache_sets@?1??get_backdrop@@YA?AV?$t_cached_ptr@Vt_bitmap_group@@@@W4t_town_type@@N@Z@4V?$vector@Vt_backdrop_cache_set@?%C:\Work\game\combat_model_window.cpp2276314803@@V?$allocator@Vt_backdrop_cache_set@?%C:\Work\game\combat_model_window.cpp2276314803@@@std@@@std@@A
+0x6a7038	data	combat_model_window	_k_unknown_battlefield_size_4
+0x6a7040	data	combat_model_window	_k_half_battlefield_cell
+0x6a7048	data	combat_model_window	_k_unknown_battlefield_size_2
+0x6a7050	data	combat_model_window	_k_unknown_battlefield_size_1
+0x6a7058	data	combat_model_window	_k_battlefield_size
+0x6a7060	data	combat_model_window	_k_tile_size
 0x6a7068	data	combat_object_fader	_k_unknown_battlefield_size_4
 0x6a7070	data	combat_object_fader	_k_half_battlefield_cell
 0x6a7078	data	combat_object_fader	_k_unknown_battlefield_size_2
@@ -2105,6 +2114,12 @@ rva	kind	unit	name
 0x6b8990	data	dialog_caravan_creation	_k_tile_size
 0x6b8bc0	data	dialog_caravan_view	_k_tile_size
 0x6b8d98	data	dialog_cinematic	_k_tile_size
+0x6b8e28	data	dialog_combat_creature	_k_unknown_battlefield_size_4
+0x6b8e30	data	dialog_combat_creature	_k_half_battlefield_cell
+0x6b8e38	data	dialog_combat_creature	_k_unknown_battlefield_size_2
+0x6b8e40	data	dialog_combat_creature	_k_unknown_battlefield_size_1
+0x6b8e48	data	dialog_combat_creature	_k_battlefield_size
+0x6b8e50	data	dialog_combat_creature	_k_tile_size
 0x6b91a0	data	dialog_file	_k_tile_size
 0x6b91f4	data	dialog_full_army	__Wios_init
 0x6b91f5	data	dialog_full_army	__Ios_init

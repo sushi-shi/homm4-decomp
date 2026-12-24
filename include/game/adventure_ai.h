@@ -126,6 +126,10 @@ public:
 		return m_cache;
 	}
 	t_adventure_path const& get_current_path() const; // of the army that it moves
+	int                     get_hero_count() const
+	{
+		return m_hero_count;
+	}
 	float                   get_land_coverage() const;  // the part of the map that is land
 	float                   get_rough_coverage() const; // the part of the map where an army moves slowly
 	t_material_array const& get_ship_cost() const

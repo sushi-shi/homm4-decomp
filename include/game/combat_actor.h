@@ -43,12 +43,21 @@ public:
 	virtual bool          is_underlay() const;
 	virtual bool          needs_redrawing(unsigned long old_time, unsigned long new_time) const;
 
+	void                                    enable_shadow(bool enabled)
+	{
+		m_is_shadow_enabled = enabled;
+	}
 	t_counted_ptr<t_counted_idle_processor> get_animation() const;
 	t_map_point_3d                          get_body_center() const;
+	int                                     get_brightness() const
+	{
+		return m_brightness;
+	}
 	t_combat_actor_action_id                get_current_action() const
 	{
 		return m_current_action;
 	}
+	t_abstract_cache<t_actor_sequence>      get_cache(t_combat_actor_action_id action, t_direction direction) const;
 	t_direction get_current_direction() const
 	{
 		return m_current_direction;
@@ -61,13 +70,25 @@ public:
 	int            get_frame_count(t_combat_actor_action_id action) const;
 	int            get_frames_per_second() const;
 	int            get_frames_per_second(t_combat_actor_action_id action) const;
+	int            get_hue_delta() const
+	{
+		return m_hue_delta;
+	}
 	int            get_key_frame(t_combat_actor_action_id action) const;
 	t_map_point_3d get_missile_offset() const;
 	int            get_postwalk_distance() const;
 	int            get_prewalk_distance() const;
+	int            get_saturation() const
+	{
+		return m_saturation;
+	}
 	t_map_point_3d get_spell_origin() const;
 	int            get_walk_distance() const;
 	bool           has_action(t_combat_actor_action_id action, t_direction direction) const;
+	bool                                    has_action(t_combat_actor_action_id action) const
+	{
+		return has_action(action, m_current_direction);
+	}
 	void           set_animation(t_counted_idle_processor* animation);
 	void           set_color(int unknown, int hue_delta, int saturation, int brightness);
 	void           set_current_action(t_combat_actor_action_id action, int frame);
@@ -91,6 +112,19 @@ protected:
 	t_cached_ptr<t_combat_actor_model>      m_model;
 	int                                     m_saturation; // 256 for the colors of the model
 	bool                                    m_is_shadow_enabled;
+};
+
+// One that lives only for a short time: it does not go into a saved game.
+class t_unsaved_combat_actor : public t_combat_actor
+{
+public:
+	t_unsaved_combat_actor(t_battlefield* battlefield, t_cached_ptr<t_combat_actor_model> model, t_combat_actor_action_id action,
+	                       t_direction direction)
+		: t_combat_actor(battlefield, model, action, direction)
+	{
+	}
+
+	virtual t_combat_object_type get_object_type() const;
 };
 
 #endif

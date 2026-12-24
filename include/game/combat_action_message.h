@@ -12,6 +12,7 @@ class t_combat_creature;
 
 enum t_combat_action_message_priority
 {
+	k_combat_action_message_priority_1 = 1, // of an attack
 	k_combat_action_message_priority_2 = 2 // of the text of a spell that an artifact casts
 };
 

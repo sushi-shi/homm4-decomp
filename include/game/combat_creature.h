@@ -225,6 +225,12 @@ public:
 	void                     animate_death(bool show, t_combat_action_message const& message);
 	void                     append_handler(t_handler_1<t_combat_creature&> handler);
 	void                     apply_damage(bool show);
+	bool                     is_flying() const
+	{
+		if (is_active(k_spell_bind_flyer))
+			return false;
+		return has_ability(k_ability_flying) || is_active(k_spell_flight);
+	}
 	bool                     can_use_rebirth() const
 	{
 		if (is_active(k_spell_clone) || get_salvageable_bodies() == 0)
@@ -249,7 +255,11 @@ public:
 	void                     clear_martyr_clients();
 	void                     clear_spell(t_spell spell, t_combat_action_message const& message);
 	void                     decrement_durations();
-	void                     expend_shot();
+	void                     expend_shot()
+	{
+		if (!has_ability(k_ability_unlimited_shots))
+			m_shots--;
+	}
 	void                     fade_in(t_combat_action_message const& message);
 	void                     fade_out(t_combat_action_message const& message);
 	void                     fade_out(t_handler handler, t_combat_action_message const& message);
@@ -431,7 +441,6 @@ public:
 	                                    t_map_point_2d const& target_position) const;
 	bool                     interferes(t_combat_creature const& target) const;
 	bool                     is_busy() const;
-	bool                     is_flying() const;
 	bool                     is_incapacitated() const;
 	bool                     is_ranged() const
 	{

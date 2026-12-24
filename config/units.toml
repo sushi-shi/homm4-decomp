@@ -2225,3 +2225,48 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "adv_abandoned_mine"
 source = "src/game/adv_abandoned_mine.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "combat_path_finder"
+source = "src/game/combat_path_finder.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "combat_obstruction_finder"
+source = "src/game/combat_obstruction_finder.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "combat_flinch"
+source = "src/game/combat_flinch.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "delay_effect"
+source = "src/game/delay_effect.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "counted_animation"
+source = "src/game/counted_animation.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "castle_gate"
+source = "src/game/castle_gate.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "battlefield_terrain_map"
+source = "src/game/battlefield_terrain_map.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "combat_obstacle_placer"
+source = "src/game/combat_obstacle_placer.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "battlefield"
+source = "src/game/battlefield.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

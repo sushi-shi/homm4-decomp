@@ -113,6 +113,10 @@ public:
 	{
 		return m_spells;
 	}
+	t_town_type get_town_type() const
+	{
+		return m_type;
+	}
 	bool has_built() const; // on this day
 	// Whether the town can ever have the building, or with the requirements, whether it can come to it by building.
 	bool is_enabled(t_town_building building, bool check_requirements = true) const;

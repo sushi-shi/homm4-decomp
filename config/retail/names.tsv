@@ -1221,7 +1221,7 @@ rva	kind	unit	name
 0x574a48	data	-	??_8t_adv_ferry@@7Bt_adventure_object@@@
 0x574a54	data	-	??_8t_adv_ferry@@7Bt_abstract_stationary_adv_object@@@
 0x574a70	data	-	__real@4@3ffccccccd0000000000
-0x574a78	data	adv_fountain	_k_bonus
+0x574a78	data	-	__real@8@3ffcccccccccccccd000
 0x574a84	data	-	??_7t_adv_fountain@@6Bt_adv_object_map_info@@@
 0x574ac4	data	-	??_7t_adv_fountain@@6B@
 0x574c00	data	-	??_8t_adv_fountain@@7Bt_adventure_object@@@

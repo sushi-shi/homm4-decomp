@@ -1301,6 +1301,7 @@ rva	name	reason
 0x7a010	??1t_sound@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x7a010	??1t_threat_element@t_ai_town_data_cache@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x7a010	??1t_town_prisoner@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
+0x7a010	??1?$t_counted_ptr@Vt_dialog_beastmaster@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x7a3f0	??1t_ai_army@@UAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x89b20	??1t_combat_escape_data@@QAE@XZ	equal bodies and references; the copy that was kept stands here
 0x8bf90	?pop_back@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@QAEXXZ	equal bodies and references; the copy that was kept stands in adventure_ai
@@ -1313,6 +1314,7 @@ rva	name	reason
 0x96a30	??1?$t_bound_handler_3@Vt_visiting_army_selector@?%C:\Work\game\town_window.cpp2264030838@@ABUt_adv_map_point@@ABU3@AA_N@@UAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x96a30	??1?$t_handler_base_3@ABUt_adv_map_point@@ABU1@AA_N@@UAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x96a60	??1?$t_bound_handler_1@Vt_pathfinding_subject@@ABUt_adv_map_point@@@@UAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
+0x96a60	??1?$t_bound_handler_1@Vt_creature_array_wrapper@@ABUt_adv_map_point@@@@UAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x97240	?get_map@t_creature_array_wrapper@@$4PPPPPPPM@A@BEPAVt_adventure_map@@XZ	equal bodies and references; the copy that was kept stands in another unit
 0x97280	?get_owner_number@t_creature_array_wrapper@@$4PPPPPPPM@A@BEHXZ	equal bodies and references; the copy that was kept stands in another unit
 0x98810	??1t_actual_enemy_data_view@?%C:\Work\game\adventure_enemy_marker.cpp1553129283@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_enemy_marker

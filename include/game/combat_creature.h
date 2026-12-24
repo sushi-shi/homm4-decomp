@@ -317,6 +317,10 @@ public:
 	void                     get_interfered_by_list(t_combat_creature_list& result) const;
 	void                     get_interfered_by_list(t_combat_creature_list& result, t_map_point_2d const& position) const;
 	double                   get_interference_bonus() const;
+	int                      get_effect_duration(t_spell spell) const
+	{
+		return m_spell_effects[spell].duration;
+	}
 	t_combat_label*          get_label() const;
 	int                      get_luck_without_spells() const;
 	t_counted_ptr<t_combat_creature> get_magic_leech_client() const
@@ -397,14 +401,23 @@ public:
 	{
 		return m_has_leeched;
 	}
-	bool                     has_magic_mirror() const;
+	bool                     has_magic_mirror() const
+	{
+		return has_ability(k_ability_magic_mirror) || is_active(k_spell_magic_mirror);
+	}
 	bool                     has_missile_spells() const;
 	bool                     has_nonmissile_damage_spells() const;
 	bool                     has_regenerated() const
 	{
 		return m_has_regenerated;
 	}
-	int                      heal(int amount);
+	int                      heal(int amount) // returns how much of it was needed
+	{
+		if (amount > m_wounds)
+			amount = m_wounds;
+		m_wounds -= amount;
+		return amount;
+	}
 	bool                     interferes(t_map_point_2d const& position, int size, t_combat_creature const& target,
 	                                    t_map_point_2d const& target_position) const;
 	bool                     interferes(t_combat_creature const& target) const;
@@ -432,7 +445,10 @@ public:
 	int                      project_ranged_damage(t_combat_creature const& target, int& damage,
 	                                               t_combat_creature const*& retaliation_target) const;
 	void                     refresh_label_position(bool moved);
-	void                     remove_bodies(int count);
+	void                     remove_bodies(int count)
+	{
+		m_permanent_deaths += count;
+	}
 	void                     remove_from_map();
 	void                     remove_from_tower();
 	void                     remove_martyr_client(t_counted_ptr<t_combat_creature> client);
@@ -478,6 +494,7 @@ public:
 	void                     set_default_spell(t_spell spell)
 	{
 		m_default_spell = spell;
+		m_preferred_action = t_combat_cursor_mode(3);
 	}
 	void                     set_defending(bool defending)
 	{
@@ -617,5 +634,8 @@ private:
 	int                                     m_terrain_bonus; // of the defense, 25 on the native terrain
 	bool                                    m_waiting;
 };
+
+// What the effects are worth to a side.
+double get_total_weight(t_combat_creature::t_effect_map const& effects, bool defender);
 
 #endif

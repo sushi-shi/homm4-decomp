@@ -435,6 +435,12 @@ namespace t_artifact_prop
 			m_recharge_days = recharge_days;
 			m_spell_points = get_max_spell_points();
 		}
+		void use_spell_points(int amount)
+		{
+			m_spell_points -= amount;
+			if (m_spell_points < 0)
+				m_spell_points = 0;
+		}
 		void recharge()
 		{
 			m_spell_points += m_recharge_days;

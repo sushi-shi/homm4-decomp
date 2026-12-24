@@ -128,7 +128,7 @@ bool t_script_player_is_color::do_evaluate(t_adventure_map const* map, t_player 
 	t_player_color color = get_color();
 
 	if (player == 0)
-		return color == k_player_neutral;
+		return color == k_player_gray;
 	return player->get_color() == color;
 }
 

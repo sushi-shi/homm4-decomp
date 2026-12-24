@@ -122,7 +122,7 @@ bool t_linkage_data::read_from_map(std::streambuf& stream)
 	switch (m_link_type)
 	{
 	case k_link_none:
-		m_player_color = k_player_neutral;
+		m_player_color = k_player_gray;
 		m_town_name.erase();
 		break;
 
@@ -134,7 +134,7 @@ bool t_linkage_data::read_from_map(std::streambuf& stream)
 	case k_link_town:
 		if (!m_allow_town)
 			return false;
-		m_player_color = k_player_neutral;
+		m_player_color = k_player_gray;
 		if (!read_string16(stream, m_town_name))
 			return false;
 		break;
@@ -147,5 +147,5 @@ void t_linkage_data::reset()
 {
 	m_link_type = k_link_none;
 	m_town_name.erase();
-	m_player_color = k_player_neutral;
+	m_player_color = k_player_gray;
 }

@@ -1583,3 +1583,18 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "mine"
 source = "src/game/mine.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "creature_array_window"
+source = "src/game/creature_array_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "drag_artifact"
+source = "src/game/drag_artifact.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "drag_creature"
+source = "src/game/drag_creature.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

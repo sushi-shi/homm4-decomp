@@ -994,3 +994,14 @@ rva	kind	unit	name
 0x58ce0c	data	-	??_7t_adv_vein@@6B@
 0x6bfea0	data	mine	_k_tile_size
 0x6c18d0	data	random_town	_k_tile_size
+0x6afcc8	data	creature_array_window	_k_tile_size
+0x247c20	data	-	?discard_argument@@YA?AV?$t_handler_1@H@@PAVt_handler_base@@@Z
+0x247c90	function	creature_array_window	??_G?$t_discard_handler_1@H@@UAEPAXI@Z
+0x247cb0	function	creature_array_window	??1?$t_discard_handler_1@H@@UAE@XZ
+0x247d20	function	creature_array_window	??1?$t_handler_base_1@H@@UAE@XZ
+0x247d50	function	creature_array_window	??_G?$t_handler_base_1@H@@UAEPAXI@Z
+0x247d90	function	creature_array_window	??_E?$t_discard_handler_1@H@@W7AEPAXI@Z
+0x247da0	function	creature_array_window	??_E?$t_handler_base_1@H@@W7AEPAXI@Z
+0x244960	function	creature_array_window	??0t_creature_windows@t_creature_array_window@@QAE@XZ
+0x584d14	data	-	??_7?$t_discard_handler_1@H@@6B?$t_abstract_function_1@XH@@@
+0x584d20	data	-	??_7?$t_discard_handler_1@H@@6Bt_counted_object@@@

@@ -2009,3 +2009,43 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "score_computer"
 source = "src/game/score_computer.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "cloud_animation"
+source = "src/game/cloud_animation.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "move_missile"
+source = "src/game/move_missile.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "open_gate_animation"
+source = "src/game/open_gate_animation.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "play_combat_animation"
+source = "src/game/play_combat_animation.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "play_combat_flight"
+source = "src/game/play_combat_flight.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "play_combat_walk"
+source = "src/game/play_combat_walk.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "stoning_animation"
+source = "src/game/stoning_animation.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "translation_animation"
+source = "src/game/translation_animation.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

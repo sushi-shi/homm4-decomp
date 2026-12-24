@@ -32,7 +32,7 @@ struct t_combat_path_data
 	unsigned int is_wall         : 1;
 	unsigned int is_attack_only  : 1; // near enough for an attack
 	unsigned int attack_distance : 5;
-	unsigned int direction       : 5; // of the last step
+	int          direction       : 5; // of the last step
 
 	t_map_point_2d last_point; // from which the way leads here, -1 at the start
 	t_map_point_2d landing_point;

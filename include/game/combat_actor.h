@@ -43,8 +43,16 @@ public:
 	virtual bool          is_underlay() const;
 	virtual bool          needs_redrawing(unsigned long old_time, unsigned long new_time) const;
 
+	void                                    enable_shadow(bool enabled)
+	{
+		m_is_shadow_enabled = enabled;
+	}
 	t_counted_ptr<t_counted_idle_processor> get_animation() const;
 	t_map_point_3d                          get_body_center() const;
+	int                                     get_brightness() const
+	{
+		return m_brightness;
+	}
 	t_combat_actor_action_id                get_current_action() const
 	{
 		return m_current_action;
@@ -61,13 +69,25 @@ public:
 	int            get_frame_count(t_combat_actor_action_id action) const;
 	int            get_frames_per_second() const;
 	int            get_frames_per_second(t_combat_actor_action_id action) const;
+	int            get_hue_delta() const
+	{
+		return m_hue_delta;
+	}
 	int            get_key_frame(t_combat_actor_action_id action) const;
 	t_map_point_3d get_missile_offset() const;
 	int            get_postwalk_distance() const;
 	int            get_prewalk_distance() const;
+	int            get_saturation() const
+	{
+		return m_saturation;
+	}
 	t_map_point_3d get_spell_origin() const;
 	int            get_walk_distance() const;
 	bool           has_action(t_combat_actor_action_id action, t_direction direction) const;
+	bool                                    has_action(t_combat_actor_action_id action) const
+	{
+		return has_action(action, m_current_direction);
+	}
 	void           set_animation(t_counted_idle_processor* animation);
 	void           set_color(int unknown, int hue_delta, int saturation, int brightness);
 	void           set_current_action(t_combat_actor_action_id action, int frame);

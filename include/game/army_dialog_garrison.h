@@ -16,6 +16,9 @@ public:
 	                       t_creature_array* creatures, int slot);
 
 protected:
+	virtual void get_artifact_pile_position(t_adv_map_point& point, t_counted_ptr<t_adv_artifact_pile>& pile);
+	virtual bool is_restricted(bool army) const;
+
 	t_ownable_garrisonable_adv_object* m_garrison;
 };
 

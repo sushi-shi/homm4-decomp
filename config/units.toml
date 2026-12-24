@@ -2039,3 +2039,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "dialog_garrison"
 source = "src/game/dialog_garrison.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "army_dialog_base"
+source = "src/game/army_dialog_base.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

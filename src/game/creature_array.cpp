@@ -38,7 +38,7 @@ t_creature_array::t_creature_array()
 	m_initial_location.column = -1;
 	m_initial_location.level = -1;
 	m_initial_location.on_bridge = false;
-	m_formation = k_formation_0;
+	m_formation = k_formation_loose;
 	m_ai_data_cache = new t_ai_army_data_cache;
 }
 
@@ -614,7 +614,7 @@ bool t_creature_array::read_version(std::streambuf& stream, int version)
 		m_initial_location.on_bridge = false;
 	}
 	if (version < 2)
-		m_formation = k_formation_0;
+		m_formation = k_formation_loose;
 	else
 		m_formation = t_formation_type(get<char>(stream));
 	if (version < 3)

@@ -14,7 +14,10 @@ class t_adventure_map;
 class t_adventure_map_window;
 class t_adventure_object;
 class t_army;
+class t_artifact;
+class t_creature_array;
 class t_town;
+struct t_spellbook_window_data;
 class t_button;
 class t_turn_duration_timer;
 
@@ -34,6 +37,8 @@ public:
 	void                    game_over(t_game_over_result result, int team, bool unknown);
 	void                    destroy_army(t_counted_ptr<t_army> army);
 	void                    evaluate_victory_condition();
+	bool                    cast_adventure_spell(t_creature_array& army, int slot, t_spellbook_window_data const& data,
+	                                             t_town* town);
 	bool                    can_act() const // false while the turn of another player is shown again
 	{
 		return m_replay_map == 0;
@@ -67,5 +72,8 @@ private:
 	char             m_unknown_90[0xa8];
 	t_adventure_map* m_replay_map;
 };
+
+// Asks for the artifact that a menu command of the cheats gives.
+bool create_artifact_cheat(int command, t_artifact& artifact);
 
 #endif

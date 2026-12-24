@@ -19,10 +19,12 @@
 
 class t_abstract_town;
 
-// How the army stands at the begin of a battle. A number from 0; what each looks like is not known.
+// How the army stands at the begin of a battle. The names are those of the buttons in the dialog of the army.
 enum t_formation_type
 {
-	k_formation_0
+	k_formation_loose,
+	k_formation_tight,
+	k_formation_square
 };
 
 // What an army of the computer player does while it waits. A number from 0.
@@ -120,6 +122,23 @@ public:
 	int get_movement() const
 	{
 		return get_movement(is_boat());
+	}
+	// Of one stack.
+	int get_max_movement(t_creature_stack const& stack, bool at_sea) const
+	{
+		return int(stack.get_raw_adventure_movement() * get_movement_modifier(stack, at_sea)) / 100;
+	}
+	int get_max_movement(t_creature_stack const& stack) const
+	{
+		return get_max_movement(stack, is_boat());
+	}
+	int get_movement(t_creature_stack const& stack, bool at_sea) const
+	{
+		return int(stack.get_raw_adventure_movement_left() * get_movement_modifier(stack, at_sea)) / 100;
+	}
+	int get_movement(t_creature_stack const& stack) const
+	{
+		return get_movement(stack, is_boat());
 	}
 	float       get_movement_modifier(t_creature_stack const& stack, bool at_sea) const;
 	signed char get_patrol_radius() const

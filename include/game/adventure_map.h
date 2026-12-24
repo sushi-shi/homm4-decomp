@@ -266,6 +266,7 @@ public:
 	{
 		return m_is_cheater;
 	}
+	bool is_network() const;
 	void set_cheater(bool is_cheater)
 	{
 		m_is_cheater = is_cheater;

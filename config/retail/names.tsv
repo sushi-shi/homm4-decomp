@@ -1604,3 +1604,13 @@ rva	kind	unit	name
 0x586be0	data	-	??_7t_dialog_garrison@@6Bt_window@@@
 0x2b8e60	function	dialog_garrison	??_E?$t_bound_handler_1@Vt_dialog_garrison@@AAUt_split_min_max_data@t_creature_array_window@@@@W7AEPAXI@Z
 0x2b8ea0	function	dialog_garrison	??_E?$t_bound_handler@Vt_dialog_garrison@@@@W7AEPAXI@Z
+0x139840	function	army_dialog_base	??_E?$t_bound_handler_2@Vt_army_dialog_base@@PAVt_creature_array_window@@H@@W7AEPAXI@Z
+0x139850	function	army_dialog_base	??_E?$t_bound_handler_2@Vt_army_dialog_base@@PAVt_scrollbar@@H@@W7AEPAXI@Z
+0x139890	function	army_dialog_base	??_E?$t_bound_handler_1@Vt_army_dialog_base@@PAVt_button@@@@W7AEPAXI@Z
+0x57aecc	data	-	??_7t_army_dialog_base@@6Bt_bitmap_layer_window@@@
+0x57ae94	data	-	??_7t_army_dialog_base@@6Bt_adventure_frame_listener@@@
+0x57aeb0	data	-	??_7t_army_dialog_base@@6Bt_drag_artifact_source_holder@@@
+0x57afc8	data	-	??_7t_army_dialog_town@@6Bt_adventure_frame_listener@@@
+0x57afe4	data	-	??_7t_army_dialog_town@@6Bt_drag_artifact_source_holder@@@
+0x57b000	data	-	??_7t_army_dialog_town@@6Bt_bitmap_layer_window@@@
+0x699e08	data	army_dialog_base	_k_tile_size

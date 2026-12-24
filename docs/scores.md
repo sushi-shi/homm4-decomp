@@ -1,11 +1,11 @@
 <!-- Written by `homm4 status update`; do not edit. -->
 # Scores
 
-**Heroes of Might and Magic IV Complete 3.0: 6.25% matched (MAX)**
+**Heroes of Might and Magic IV Complete 3.0: 6.86% matched (MAX)**
 
-- Functions exact: 1,892 / 23,570
-- Weighted by size over 4,898,595 bytes of code. CUR 1,892 exact (6.25%), HIST 1,892 exact (6.25%).
-- Units with source: 136 / 657
+- Functions exact: 2,130 / 23,570
+- Weighted by size over 4,898,595 bytes of code. CUR 2,130 exact (6.86%), HIST 2,130 exact (6.86%).
+- Units with source: 144 / 657
 
 | Unit | Functions exact MAX | Fuzzy MAX | Fuzzy CUR |
 |:---|---:|---:|---:|
@@ -74,6 +74,7 @@
 | `resource_file_dir` | 22 / 22 | 100.00% | 100.00% |
 | `script_action_type` | 19 / 19 | 100.00% | 100.00% |
 | `script_adjust_cur_spell_points` | 19 / 19 | 100.00% | 100.00% |
+| `script_adjust_hero_attribute` | 50 / 50 | 100.00% | 100.00% |
 | `script_adjust_luck_or_morale` | 26 / 26 | 100.00% | 100.00% |
 | `script_adjust_population` | 13 / 13 | 100.00% | 100.00% |
 | `script_arithmetic_expression` | 61 / 61 | 100.00% | 100.00% |
@@ -82,19 +83,24 @@
 | `script_branch_action` | 17 / 17 | 100.00% | 100.00% |
 | `script_build_building` | 8 / 8 | 100.00% | 100.00% |
 | `script_change_owner` | 13 / 13 | 100.00% | 100.00% |
+| `script_combat` | 24 / 24 | 100.00% | 100.00% |
 | `script_conditional_action` | 17 / 17 | 100.00% | 100.00% |
+| `script_creature_action` | 26 / 26 | 100.00% | 100.00% |
 | `script_creatures_in_army` | 26 / 26 | 100.00% | 100.00% |
 | `script_delete_adv_objects` | 13 / 13 | 100.00% | 100.00% |
+| `script_display_text` | 17 / 17 | 100.00% | 100.00% |
 | `script_event` | 7 / 7 | 100.00% | 100.00% |
 | `script_expression_type` | 38 / 38 | 100.00% | 100.00% |
+| `script_give_skill` | 37 / 37 | 100.00% | 100.00% |
 | `script_give_spell` | 10 / 10 | 100.00% | 100.00% |
 | `script_has_artifact` | 17 / 17 | 100.00% | 100.00% |
 | `script_hero_numeric_expression` | 18 / 18 | 100.00% | 100.00% |
 | `script_increase_cur_movement` | 12 / 12 | 100.00% | 100.00% |
+| `script_increase_experience` | 35 / 35 | 100.00% | 100.00% |
 | `script_logical_expression` | 38 / 38 | 100.00% | 100.00% |
 | `script_material_action` | 21 / 21 | 100.00% | 100.00% |
 | `script_material_quantity` | 10 / 10 | 100.00% | 100.00% |
-| `script_numeric_literal` | 7 / 8 | 99.97% | 99.97% |
+| `script_numeric_literal` | 8 / 8 | 100.00% | 100.00% |
 | `script_player_action` | 21 / 21 | 100.00% | 100.00% |
 | `script_player_boolean_expression` | 51 / 51 | 100.00% | 100.00% |
 | `script_player_number` | 5 / 5 | 100.00% | 100.00% |
@@ -102,6 +108,7 @@
 | `script_random_number` | 8 / 8 | 100.00% | 100.00% |
 | `script_relational_expression` | 40 / 40 | 100.00% | 100.00% |
 | `script_sequence` | 12 / 12 | 100.00% | 100.00% |
+| `script_set_player_message` | 25 / 25 | 100.00% | 100.00% |
 | `script_set_variable` | 30 / 30 | 100.00% | 100.00% |
 | `script_simple_action` | 13 / 13 | 100.00% | 100.00% |
 | `script_simple_expression` | 8 / 8 | 100.00% | 100.00% |
@@ -110,6 +117,7 @@
 | `script_targeting` | 12 / 12 | 100.00% | 100.00% |
 | `script_trigger_event` | 12 / 12 | 100.00% | 100.00% |
 | `script_variable_expression` | 16 / 16 | 100.00% | 100.00% |
+| `script_victory` | 23 / 23 | 100.00% | 100.00% |
 | `scrollbar` | 42 / 43 | 98.44% | 98.44% |
 | `scrollbar_bitmaps` | 4 / 4 | 100.00% | 100.00% |
 | `shared_file` | 10 / 10 | 100.00% | 100.00% |

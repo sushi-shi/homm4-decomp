@@ -114,22 +114,30 @@ inline bool operator>=(t_rational<int> const& left, t_rational<int> const& right
 
 inline t_rational<int> operator+(t_rational<int> const& left, t_rational<int> const& right)
 {
-	return t_rational<int>(left) += right;
+	t_rational<int> result(left);
+
+	return result += right;
 }
 
 inline t_rational<int> operator-(t_rational<int> const& left, t_rational<int> const& right)
 {
-	return t_rational<int>(left) -= right;
+	t_rational<int> result(left);
+
+	return result -= right;
 }
 
 inline t_rational<int> operator*(t_rational<int> const& left, t_rational<int> const& right)
 {
-	return t_rational<int>(left) *= right;
+	t_rational<int> result(left);
+
+	return result *= right;
 }
 
 inline t_rational<int> operator/(t_rational<int> const& left, t_rational<int> const& right)
 {
-	return t_rational<int>(left) /= right;
+	t_rational<int> result(left);
+
+	return result /= right;
 }
 
 inline int round_down(t_rational<int> const& value)

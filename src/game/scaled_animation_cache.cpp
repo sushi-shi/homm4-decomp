@@ -34,8 +34,7 @@ t_animation* t_scaled_animation_cache_data::do_read(std::streambuf& stream, t_pr
 			result->set_frame_delay(animation.get_frame_delay());
 			result->set_frame_order(animation.get_frame_order());
 			result->set_base_point(base_point);
-			result->set_x_is_valid(animation.x_is_valid());
-			result->set_y_is_valid(animation.y_is_valid());
+			result->set_is_valid(animation.x_is_valid(), animation.y_is_valid());
 			scale_group(animation, *result, m_scale);
 		}
 	}

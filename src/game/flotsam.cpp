@@ -19,6 +19,7 @@
 
 namespace
 {
+	DATA(0x00aba898)
 	t_object_registration<t_flotsam> k_registration(k_adv_object_flotsam);
 }
 
@@ -45,8 +46,8 @@ void t_flotsam::activate_trigger(t_army* army, t_adv_map_point const& point, t_d
 		t_basic_dialog*  dialog = new t_basic_dialog(0);
 
 		text = get_text("initial");
-		materials[k_gold] = m_gold;
 		materials[k_wood] = m_wood;
+		materials[k_gold] = m_gold;
 		text = replace_keywords(text, materials);
 		dialog->add_materials(materials, true);
 		dialog->set_text(text, k_justify_center);

@@ -2758,11 +2758,7 @@ bool t_battlefield::begin_move(t_combat_creature& creature, t_combat_path& path,
 		t_map_point_3d end(position, 0);
 
 		end <<= 4;
-
-		int            half_size = creature.get_half_footprint_size();
-		t_map_point_2d center(end.row + half_size, end.column + half_size);
-
-		end.height = compute_terrain_height(center);
+		end.height = compute_terrain_height_under_object(creature, end);
 
 		t_stationary_combat_object* tower = get_tower(end, creature.get_footprint());
 

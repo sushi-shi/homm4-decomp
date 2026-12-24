@@ -4,6 +4,7 @@
 #ifndef MAP_SEGMENT_OVERLAY_H
 #define MAP_SEGMENT_OVERLAY_H
 
+#include <assert.h>
 #include <cassert>
 #include <vector>
 

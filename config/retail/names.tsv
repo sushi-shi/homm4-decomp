@@ -187,6 +187,10 @@ rva	kind	unit	name
 0x3f0b40	function	-	?k_factory@?$t_script_numeric_expression_base@$01Vt_script_expression_day_of_week@@@@$E
 0x3f0b60	function	-	?k_factory@?$t_script_numeric_expression_base@$00Vt_script_expression_day@@@@$E
 0x3f0b80	function	-	?k_factory@?$t_script_action_base@$0CK@Vt_script_sequence@@@@$E
+0x3fc440	function	-	?report_combat_results@@YAXPAPAVt_creature_array@@PAPAVt_player@@PAV1@W4t_combat_result@@PAVt_window@@_NAAY01V?$t_counted_ptr@Vt_creature_stack@@@@ABVt_combat_town_info@@@Z
+0x3fc5b0	function	-	?send_combat_report@@YAXPAPAVt_creature_array@@PBHPBV1@W4t_combat_result@@PBVt_town@@AAY01V?$t_counted_ptr@Vt_creature_stack@@@@ABVt_combat_town_info@@@Z
+0x3fcdb0	function	-	?post_process_combat_results@@YAXPAPAVt_creature_array@@PAPAVt_player@@PAV1@W4t_combat_result@@PAVt_window@@PBVt_town@@ABVt_combat_town_info@@@Z
+0x3fd530	function	-	?post_process_apply_combat_surrender@@YAXPAPAVt_creature_array@@PAPAVt_player@@PAV1@W4t_combat_result@@ABUt_adv_map_point@@PAVt_window@@PAVt_town@@Vt_artifact_list@@_NPB_NAAV?$t_counted_ptr@Vt_army@@@@ABVt_combat_town_info@@@Z
 0x3ff930	function	campaign_file_header	?add_resource_file@@YA_NPBDAAUt_resource_directory@@@Z
 0x40fee0	function	-	?convert_to_16_bit@@YAGABUt_pixel_24@@@Z
 0x41d690	function	-	?k_factory@?$t_script_action_base@$0BK@Vt_script_increase_cur_spell_points@@@@$E
@@ -488,6 +492,10 @@ rva	kind	unit	name
 0x5924c4	data	-	??_7t_increase_movement_execution_context@?%C:\Work\game\script_increase_cur_movement.cpp146017142@@6B@
 0x592554	data	-	??_7t_increase_experience_execution_context@?%C:\Work\game\script_increase_experience.cpp3127915469@@6B@
 0x593670	data	scrollbar	??_7t_scrollbar_button@?%C:\Work\game\scrollbar.cpp1417215272@@6B@
+0x594134	data	-	??_7t_simulated_combat_creature@@6Bt_abstract_combat_creature@@@
+0x594144	data	-	??_7t_simulated_combat_creature@@6Bt_abstract_creature@@@
+0x5941d4	data	-	??_8t_simulated_combat_creature@@7B@
+0x5941e0	data	-	??_8t_abstract_creature@@7B@
 0x5952a4	data	-	??_7t_spellbook_window@@6Bt_adventure_frame_listener@@@
 0x5952c0	data	-	??_7t_spellbook_window@@6Bt_window@@@
 0x595444	data	-	??_7t_split_creatures_dialog@@6Bt_dialog_box@@@
@@ -633,6 +641,7 @@ rva	kind	unit	name
 0x6a6df0	data	combat_creature	_k_unknown_battlefield_size_1
 0x6a6df8	data	combat_creature	_k_battlefield_size
 0x6a6e00	data	combat_creature	_k_tile_size
+0x6ae8b8	data	-	?k_combat_start_position@@3QAY116$$CBUt_map_point_2d@@A
 0x6af150	data	creature	_k_tile_size
 0x6af158	data	creature	_s_initializer
 0x6afc78	data	creature_array	_k_tile_size
@@ -727,6 +736,12 @@ rva	kind	unit	name
 0x6c3af8	data	script_trigger_event	_k_tile_size
 0x6c3b08	data	script_variable_expression	_k_tile_size
 0x6c3b20	data	script_victory	_k_tile_size
+0x6c3c38	data	simulated_combat	_k_unknown_battlefield_size_4
+0x6c3c40	data	simulated_combat	_k_half_battlefield_cell
+0x6c3c48	data	simulated_combat	_k_unknown_battlefield_size_2
+0x6c3c50	data	simulated_combat	_k_unknown_battlefield_size_1
+0x6c3c58	data	simulated_combat	_k_battlefield_size
+0x6c3c60	data	simulated_combat	_k_tile_size
 0x6c705c	data	sorted_clip_list	__Wios_init
 0x6c705d	data	sorted_clip_list	__Ios_init
 0x6d1d60	data	transition_mask	_k_tile_size

@@ -1579,3 +1579,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "ai_town_data_cache"
 source = "src/game/ai_town_data_cache.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "simulated_combat"
+source = "src/game/simulated_combat.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

@@ -4,10 +4,11 @@
 
 #include <memory>
 
+#include "creature_array.h"
 #include "town_type.h"
 
 class t_adventure_ai;
-class t_creature_array;
+class t_adventure_map;
 class t_player;
 
 // What the computer player has worked out about armies and stacks.
@@ -45,6 +46,21 @@ private:
 };
 
 // The computer player tries changes on a copy.
+// An army that only the computer thinks of: it is of a player, but does not stand on the map.
+class t_ai_army : public t_creature_array
+{
+public:
+	t_ai_army(t_adventure_map* map, t_player* player);
+
+	virtual t_adventure_ai const* get_ai() const;
+	virtual t_adventure_map*      get_map() const;
+	virtual int                   get_owner_number() const;
+
+private:
+	t_adventure_map* m_map;
+	t_player*        m_player;
+};
+
 std::auto_ptr<t_creature_array> ai_copy_of_creature_array(t_creature_array const& army);
 // Gives the best creatures to one of the two armies; true if it can be done. The flag tells if anything has changed.
 bool  shuffle_armies(t_adventure_ai const& ai, t_creature_array& left, t_creature_array& right, bool& changed, bool unknown);

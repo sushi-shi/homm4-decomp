@@ -54,18 +54,27 @@ struct t_map_rect_2d
 	}
 	void merge(t_map_rect_2d const& other)
 	{
-		if (other.top_left.row < top_left.row)
-			top_left.row = other.top_left.row;
-		if (other.top_left.column < top_left.column)
+		if (top_left.column > other.top_left.column)
 			top_left.column = other.top_left.column;
-		if (other.bottom_right.row > bottom_right.row)
-			bottom_right.row = other.bottom_right.row;
-		if (other.bottom_right.column > bottom_right.column)
+		if (top_left.row > other.top_left.row)
+			top_left.row = other.top_left.row;
+		if (bottom_right.column < other.bottom_right.column)
 			bottom_right.column = other.bottom_right.column;
+		if (bottom_right.row < other.bottom_right.row)
+			bottom_right.row = other.bottom_right.row;
 	}
 
 	t_map_point_2d top_left;
 	t_map_point_2d bottom_right;
 };
+
+// Around both.
+inline t_map_rect_2d get_extent(t_map_rect_2d const& left, t_map_rect_2d const& right)
+{
+	t_map_rect_2d result = left;
+
+	result.merge(right);
+	return result;
+}
 
 #endif

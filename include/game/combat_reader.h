@@ -28,6 +28,10 @@ public:
 	{
 		return m_stream;
 	}
+	unsigned short get_version() const
+	{
+		return m_version;
+	}
 	t_abstract_combat_object*   read_abstract_object();
 	t_attackable_obstacle*      read_attackable_obstacle();
 	t_compound_object*          read_compound_object();
@@ -39,7 +43,7 @@ public:
 private:
 	t_combat_saveable_object* read_object();
 
-	int             m_unknown_00;
+	unsigned short  m_version; // of the saved combat
 	t_battlefield&  m_battlefield;
 	unsigned char   m_unknown_08[0x18 - 8];
 	std::streambuf& m_stream;

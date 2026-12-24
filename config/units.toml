@@ -1607,3 +1607,28 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "combat_object_fader"
 source = "src/game/combat_object_fader.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "compound_object_model"
+source = "src/game/compound_object_model.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "compound_object"
+source = "src/game/compound_object.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "stationary_combat_object"
+source = "src/game/stationary_combat_object.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "attackable_obstacle"
+source = "src/game/attackable_obstacle.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "attackable_object"
+source = "src/game/attackable_object.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

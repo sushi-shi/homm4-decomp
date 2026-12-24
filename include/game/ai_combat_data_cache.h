@@ -11,6 +11,7 @@ class t_combat_creature;
 class t_ai_combat_data_cache
 {
 public:
+	void                       clear_paths();
 	// How many creatures the enemy can kill in a turn.
 	int                        get_approximate_losses(t_combat_creature const& creature);
 	t_attack_angle_list const& get_attack_angles(t_combat_creature const& creature, t_attackable_object const& target,

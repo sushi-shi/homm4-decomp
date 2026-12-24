@@ -25,7 +25,8 @@ enum t_network_message_type
 	k_message_choose_skill = 32,
 	k_message_skill_chosen = 33,
 	k_message_max_level_reached = 34,
-	k_message_player_funds = 41
+	k_message_player_funds = 41,
+	k_message_cast_spell = 58
 };
 
 #endif

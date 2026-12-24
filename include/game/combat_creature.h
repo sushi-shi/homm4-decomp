@@ -282,6 +282,10 @@ public:
 	int                      get_attack_range() const;
 	int                      get_attacks(bool ranged) const;
 	int                      get_base_luck() const;
+	long                     get_creature_id() const
+	{
+		return m_creature_id;
+	}
 	t_battlefield&           get_battlefield() const
 	{
 		return m_battlefield;

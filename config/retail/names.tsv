@@ -36,6 +36,8 @@ rva	kind	unit	name
 0x14de00	function	-	?get_effect@?$t_effect@Vt_combined_effect@t_artifact_prop@@$0DL@@t_artifact_prop@@UBE?AW4t_artifact_effect_type@@XZ
 0x14deb0	function	-	??_G?$t_effect@Vt_combined_effect@t_artifact_prop@@$0DL@@t_artifact_prop@@UAEPAXI@Z
 0x14e4f0	function	-	??1?$t_effect@Vt_combined_effect@t_artifact_prop@@$0DL@@t_artifact_prop@@UAE@XZ
+0x170f30	function	-	?get_creature@t_battlefield@@QBEPAVt_combat_creature@@H@Z
+0x170f70	function	-	?get_stationary_object@t_battlefield@@QBE?AV?$t_counted_ptr@Vt_stationary_combat_object@@@@H@Z
 0x17bdf0	function	-	??1t_combat_area_shader_map@@QAE@XZ
 0x17bf80	function	-	?sanctuary_ended@t_battlefield@@QAEX_N@Z
 0x182f60	function	-	??4?$list@V?$t_counted_ptr@Vt_stationary_combat_object@@@@V?$allocator@V?$t_counted_ptr@Vt_stationary_combat_object@@@@@std@@@std@@QAEAAV01@ABV01@@Z
@@ -89,6 +91,7 @@ rva	kind	unit	name
 0x1d3940	function	-	?_Distance@std@@YAXViterator@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@1@0AAH@Z
 0x1d9140	function	-	?get_combat_actor_model@@YA?AV?$t_cached_ptr@Vt_combat_actor_model@@@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@N@Z
 0x1df530	function	-	?replace@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@IIABV12@II@Z
+0x1e2760	function	-	?get_remote_opponent_player_id@t_combat_window@@QBEKXZ
 0x1e79a0	function	-	??0t_combat_area_shader@@QAE@PAVt_battlefield@@@Z
 0x1e7ad0	function	-	?set_area@t_combat_area_shader@@QAEXABVt_combat_area_shader_map@@AAVt_battlefield@@@Z
 0x1e8660	function	-	?clear@t_combat_area_shader@@QAEXAAVt_battlefield@@@Z
@@ -626,6 +629,20 @@ rva	kind	unit	name
 0x6a6df0	data	combat_creature	_k_unknown_battlefield_size_1
 0x6a6df8	data	combat_creature	_k_battlefield_size
 0x6a6e00	data	combat_creature	_k_tile_size
+0x6ae38c	data	combat_spell	__Wios_init
+0x6ae38d	data	combat_spell	__Ios_init
+0x6ae390	data	combat_spell	_k_unknown_battlefield_size_4
+0x6ae398	data	combat_spell	_k_half_battlefield_cell
+0x6ae3a0	data	combat_spell	_k_unknown_battlefield_size_2
+0x6ae3a8	data	combat_spell	_k_unknown_battlefield_size_1
+0x6ae3b0	data	combat_spell	_k_battlefield_size
+0x6ae3b8	data	combat_spell	_k_tile_size
+0x6aeb58	data	combat_start_position	_k_unknown_battlefield_size_4
+0x6aeb60	data	combat_start_position	_k_half_battlefield_cell
+0x6aeb68	data	combat_start_position	_k_unknown_battlefield_size_2
+0x6aeb70	data	combat_start_position	_k_unknown_battlefield_size_1
+0x6aeb78	data	combat_start_position	_k_battlefield_size
+0x6aeb80	data	combat_start_position	_k_tile_size
 0x6af150	data	creature	_k_tile_size
 0x6af158	data	creature	_s_initializer
 0x6afc78	data	creature_array	_k_tile_size

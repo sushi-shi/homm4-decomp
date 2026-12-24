@@ -1555,6 +1555,18 @@ source = "src/game/combat_creature.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "combat_spell"
+source = "src/game/combat_spell.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+# The object is combat_target. link-order.tsv gives it the name of the object in front of it, which stands at unit_2246e0:
+# 0x006246f0 fills the table of combat_start_position.
+[[unit]]
+unit = "combat_start_position"
+source = "src/game/combat_target.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "weekly_generator"
 source = "src/game/weekly_generator.cpp"
 flags = "game_o2_ob2_mt_gx_gr"

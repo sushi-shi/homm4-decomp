@@ -34,7 +34,7 @@ public:
 	virtual void            begin_remote_casting(std::list<t_combat_target> const& targets) = 0;
 	virtual bool            can_cast(t_screen_point const& point) const;
 	virtual bool            can_cast_on(t_combat_creature* target, std::string* reason) const;
-	virtual bool            cast_on(t_counted_ptr<t_combat_creature> target, t_counted_ptr<t_combat_creature> caster, int power, bool unknown);
+	virtual bool            cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power, bool unknown);
 	virtual void            cast_and_mirror(t_counted_ptr<t_combat_creature> target, int power);
 	virtual void            execute(t_combat_creature& target) = 0;
 	virtual void            execute_mirror_spell(t_counted_ptr<t_combat_creature> target, int power);
@@ -42,10 +42,10 @@ public:
 	virtual double          get_cancel_weight(t_combat_creature const& target) const = 0;
 	virtual void            initiate_remote_casting() = 0;
 	virtual t_mouse_window* mouse_move(t_screen_point const& point, std::string& help_text);
-	virtual void            mouse_exit(bool unknown); // the name is a guess, no spell has its own
+	virtual void            left_button_down(t_screen_point const& point);
 	virtual bool            left_click(t_screen_point const& point);
 
-	std::string                      get_action_text(bool plural) const;
+	std::string                      get_action_text(bool mirrored) const;
 	t_artifact_type                  get_artifact_type() const
 	{
 		return m_artifact_type;
@@ -54,6 +54,9 @@ public:
 	{
 		return m_caster;
 	}
+	// Tell the other player of a network game about it.
+	void                             net_send_spell(t_spell spell, std::list<t_combat_target> const& targets);
+	void                             net_send_spell(std::list<t_combat_target> const& targets);
 	void                             play_sound() const;
 	void                             set_artifact(t_artifact_slot slot, int backpack_index);
 	void                             set_cast_spell(t_spell spell)

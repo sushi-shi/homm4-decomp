@@ -9,6 +9,7 @@
 
 #include <bitset>
 #include <exception>
+#include <list>
 #include <map>
 #include <streambuf>
 #include <string>
@@ -49,6 +50,7 @@ class t_owned_adv_object;
 class t_progress_handler;
 class t_respawn_point;
 class t_town;
+struct t_map_rect_2d;
 struct t_player_setup;
 
 class t_adventure_map : public t_abstract_adventure_map, public t_counted_object, private t_uncopyable
@@ -102,7 +104,7 @@ public:
 		m_default_heroes.use(biography_id, portrait_id);
 	}
 	// What is left of the data of the map before while the map is read, later the data for the next map.
-	t_counted_ptr<t_carryover_data> build_carry_out_data();
+	t_counted_ptr<t_carryover_data> build_carry_out_data(); // stores it first if that has not happened
 	t_counted_ptr<t_carryover_data> get_carry_in_data();
 	int             get_or_add_player_number(t_player_color color);
 	std::string     get_random_name(t_qualified_adv_object_type const& type); // for an object of the type
@@ -237,6 +239,22 @@ public:
 	{
 		return m_difficulty;
 	}
+	std::list<t_counted_ptr<t_town> >::iterator get_towns_begin()
+	{
+		return m_towns.begin();
+	}
+	std::list<t_counted_ptr<t_town> >::const_iterator get_towns_begin() const
+	{
+		return m_towns.begin();
+	}
+	std::list<t_counted_ptr<t_town> >::iterator get_towns_end()
+	{
+		return m_towns.end();
+	}
+	std::list<t_counted_ptr<t_town> >::const_iterator get_towns_end() const
+	{
+		return m_towns.end();
+	}
 
 protected:
 	void choose_next_month_creature();
@@ -258,6 +276,7 @@ protected:
 	void read_tile(std::streambuf& stream, t_adventure_tile& tile, t_level_map_point_2d const& point,
 	               t_map_header const& header);
 	bool set_players(t_map_header const& header, t_player_setup const* setups);
+	void store_carry_out_data();
 
 private:
 	typedef std::map<unsigned int, t_counted_ptr<t_adventure_object> > t_global_id_map;
@@ -288,7 +307,7 @@ private:
 	t_artifact_set                        m_carry_out_artifacts;
 	t_counted_ptr<t_carryover_data>       m_carry_in_data;  // as it came from the map before
 	t_counted_ptr<t_carryover_data>       m_carry_out_data; // what is left of it, and at the end what goes on
-	bool                                  m_is_reading_map;
+	bool                                  m_is_carry_out_data_stored;
 	char                                  m_unknown_d9[0x13];
 	int                                   m_day;
 	t_default_hero_list                   m_default_heroes;
@@ -336,12 +355,17 @@ private:
 	bool                                  m_standard_victory_condition;
 	char                                  m_unknown_9b5[0x23];
 	t_timed_event_vector                  m_timed_events;
-	char                                  m_unknown_9e8[0x18];
+	char                                  m_unknown_9e8[4];
+	std::list<t_counted_ptr<t_town> >     m_towns;
+	char                                  m_unknown_9f8[8];
 	t_triggerable_event_vector            m_triggerable_events;
 	t_continuous_event_vector             m_continuous_events;
 	char                                  m_unknown_a20[0x48];
 	t_isometric_vertex_map<t_adventure_tile_vertex> m_vertices;
 	std::string                           m_victory_condition_strings[k_player_color_count];
 };
+
+// The cells that something of the size covers at the point, and one more on each side, inside a map of map_size.
+t_map_rect_2d get_visibility_rect(t_map_point_2d const& point, int size, int map_size);
 
 #endif

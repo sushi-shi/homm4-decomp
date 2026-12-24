@@ -13,6 +13,7 @@
 #include "artifact.h"
 #include "counted_object.h"
 #include "hero_class.h"
+#include "player_color.h"
 #include "skill.h"
 #include "spell.h"
 #include "stat_type.h"
@@ -135,6 +136,10 @@ public:
 	{
 		m_name = name;
 	}
+	void set_player_color(t_player_color player_color)
+	{
+		m_player_color = player_color;
+	}
 	void set_portrait_id(int portrait_id)
 	{
 		m_portrait_id = portrait_id;
@@ -164,7 +169,7 @@ private:
 	bool                       m_is_male;
 	std::string                m_name;
 	bool                       m_is_named_by_map;
-	int                        m_unknown_598;
+	t_player_color             m_player_color; // of the player that had the hero
 	int                        m_portrait_id;
 	t_skill_mastery            m_skills[k_skill_type_count];
 	std::bitset<k_spell_count> m_spellbook;

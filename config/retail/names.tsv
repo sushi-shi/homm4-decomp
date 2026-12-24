@@ -15,13 +15,13 @@ rva	kind	unit	name
 0x0c8d20	function	-	??C?$t_counted_ptr@Vt_network_manager@@@@QBEPAVt_network_manager@@XZ
 0xca8f0	function	-	??0t_adventure_frame_listener@@QAE@PAVt_adventure_frame@@@Z
 0xca940	function	-	??1t_adventure_frame_listener@@UAE@XZ
-0xcb680	function	adventure_map	?distribute_artifacts@?%c:\work\game\adventure_map.cpp@@YAXAAVt_carryover_data@@AAVt_adventure_map@@_N@Z
 0xce030	function	adventure_map	?initialize@t_adventure_map@@IAEXHHHW4t_difficulty@@HH@Z
 0x0e2590	function	-	?record_replay_shroud@t_adventure_map@@QAE_NAAVt_memory_buffer@@0@Z
 0x0e3fd0	function	-	?record_update_event@t_adventure_map@@QAE_NPAVt_adventure_object@@_N@Z
 0x0e4b70	function	-	?update_event_buffer@t_adventure_map@@QAEXXZ
 0x0e4cb0	function	-	?get_event_tick@t_adventure_map@@QBEIXZ
 0xe79e0	function	-	?_Tidy@?$bitset@$0PI@@std@@AAEXK@Z
+0xe9e10	function	-	?_Destroy@?$vector@Vt_carryover_artifact@@V?$allocator@Vt_carryover_artifact@@@std@@@std@@IAEXPAVt_carryover_artifact@@0@Z
 0x0e9ee0	function	-	?_Xran@?$bitset@$0EK@@std@@ABEXXZ
 0x127af0	function	army	?can_be_hidden@t_army@@$4PPPPPPPM@A@BE_NXZ
 0x127ca0	function	army	?get_army@t_army@@$4PPPPPPPM@A@AEPAV1@XZ
@@ -55,7 +55,10 @@ rva	kind	unit	name
 0x1acf10	function	campaign_file_header	??0?$t_abstract_resource_cache_data@Vt_cross_campaign_carryover@@@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
 0x1ad4f0	function	campaign_file_ref	??1t_write_helper@?%C:\Work\game\campaign_file_ref.cpp290208003@@QAE@XZ
 0x1ad6c0	function	unit_1ad520	??0t_position@t_campaign_position_choice@@QAE@XZ
+0x1bb990	function	-	?get_player_color@t_carryover_artifact@@QBE?AW4t_player_color@@XZ
 0x1bbd20	function	-	?add@t_carryover_data@@QAEXABVt_artifact@@W4t_player_color@@@Z
+0x1bc780	function	-	?take_artifacts_from_heroes@t_carryover_data@@QAEXABVt_artifact_set@@@Z
+0x1bcb20	function	-	?retrieve_artifacts@t_carryover_data@@QAE?AV?$vector@Vt_carryover_artifact@@V?$allocator@Vt_carryover_artifact@@@std@@@std@@ABVt_artifact_set@@@Z
 0x1bd290	function	carryover_data	?distribute_human_heroes@t_carryover_data@@QAEXXZ
 0x1d12a0	function	clip_list	_$E15
 0x1d3900	function	-	?_Splice@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@IAEXViterator@12@AAV12@00@Z
@@ -425,6 +428,8 @@ rva	kind	unit	name
 0x6990e0	data	-	?k_text_quit@@3Vt_external_string@@B
 0x6990f8	data	-	?k_text_cancel@@3Vt_external_string@@B
 0x699110	data	-	?k_text_save@@3Vt_external_string@@B
+0x699330	data	adventure_map	_?result@?1??get_respawn_as_water_creature@?%c:\work\game\adventure_map.cpp@@YAABV?$bitset@$0EK@@std@@XZ@4V34@A
+0x699370	data	adventure_map	_?is_initialized@?1??get_respawn_as_water_creature@?%c:\work\game\adventure_map.cpp@@YAABV?$bitset@$0EK@@std@@XZ@4_NA
 0x699378	data	-	?_Nil@?$_Tree@W4t_artifact_type@@U?$pair@$$CBW4t_artifact_type@@W4t_ai_importance@@@std@@U_Kfn@?$map@W4t_artifact_type@@W4t_ai_importance@@U?$less@W4t_artifact_type@@@std@@V?$allocator@W4t_ai_importance@@@4@@3@U?$less@W4t_artifact_type@@@3@V?$allocator@W4t_ai_importance@@@3@@std@@1PAU_Node@12@A
 0x6993ac	data	-	?_Nil@?$_Tree@W4t_spell@@U?$pair@$$CBW4t_spell@@W4t_ai_importance@@@std@@U_Kfn@?$map@W4t_spell@@W4t_ai_importance@@U?$less@W4t_spell@@@std@@V?$allocator@W4t_ai_importance@@@4@@3@U?$less@W4t_spell@@@3@V?$allocator@W4t_ai_importance@@@3@@std@@1PAU_Node@12@A
 0x699b30	data	-	?_Nilrefs@?$_Tree@W4t_spell@@W41@U_Kfn@?$set@W4t_spell@@U?$less@W4t_spell@@@std@@V?$allocator@W4t_spell@@@3@@std@@U?$less@W4t_spell@@@4@V?$allocator@W4t_spell@@@4@@std@@1IA

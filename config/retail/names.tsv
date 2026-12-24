@@ -723,6 +723,12 @@ rva	kind	unit	name
 0x6a70a0	data	combat_object_model_cache	_?caches@?1??get_combat_object_model_cache@@YA?AVt_combat_object_model_cache@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@N@Z@4V?$map@Ut_key@?%C:\Work\game\combat_object_model_cache.cpp1946416014@@Vt_combat_object_model_cache@@U?$less@Ut_key@?%C:\Work\game\combat_object_model_cache.cpp1946416014@@@std@@V?$allocator@Vt_combat_object_model_cache@@@5@@4@A
 0x6a70b4	data	combat_object_model_cache	?_Nilrefs@?$_Tree@Ut_key@?%C:\Work\game\combat_object_model_cache.cpp1946416014@@U?$pair@$$CBUt_key@?%C:\Work\game\combat_object_model_cache.cpp1946416014@@Vt_combat_object_model_cache@@@std@@U_Kfn@?$map@Ut_key@?%C:\Work\game\combat_object_model_cache.cpp1946416014@@Vt_combat_object_model_cache@@U?$less@Ut_key@?%C:\Work\game\combat_object_model_cache.cpp1946416014@@@std@@V?$allocator@Vt_combat_object_model_cache@@@5@@4@U?$less@Ut_key@?%C:\Work\game\combat_object_model_cache.cpp1946416014@@@4@V?$allocator@Vt_combat_object_model_cache@@@4@@std@@1IA
 0x6a70b8	data	combat_object_model_cache	?_Nil@?$_Tree@Ut_key@?%C:\Work\game\combat_object_model_cache.cpp1946416014@@U?$pair@$$CBUt_key@?%C:\Work\game\combat_object_model_cache.cpp1946416014@@Vt_combat_object_model_cache@@@std@@U_Kfn@?$map@Ut_key@?%C:\Work\game\combat_object_model_cache.cpp1946416014@@Vt_combat_object_model_cache@@U?$less@Ut_key@?%C:\Work\game\combat_object_model_cache.cpp1946416014@@@std@@V?$allocator@Vt_combat_object_model_cache@@@5@@4@U?$less@Ut_key@?%C:\Work\game\combat_object_model_cache.cpp1946416014@@@4@V?$allocator@Vt_combat_object_model_cache@@@4@@std@@1PAU_Node@12@A
+0x6aa428	data	combat_obstruction_finder	_k_unknown_battlefield_size_4
+0x6aa430	data	combat_obstruction_finder	_k_half_battlefield_cell
+0x6aa438	data	combat_obstruction_finder	_k_unknown_battlefield_size_2
+0x6aa440	data	combat_obstruction_finder	_k_unknown_battlefield_size_1
+0x6aa448	data	combat_obstruction_finder	_k_battlefield_size
+0x6aa450	data	combat_obstruction_finder	_k_tile_size
 0x6aa460	data	combat_path_finder	_k_unknown_battlefield_size_4
 0x6aa468	data	combat_path_finder	_k_half_battlefield_cell
 0x6aa470	data	combat_path_finder	_k_unknown_battlefield_size_2

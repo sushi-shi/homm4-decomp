@@ -1694,3 +1694,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "combat_path_finder"
 source = "src/game/combat_path_finder.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "combat_obstruction_finder"
+source = "src/game/combat_obstruction_finder.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

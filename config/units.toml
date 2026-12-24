@@ -2907,8 +2907,23 @@ unit = "adventure_spell_effect"
 source = "src/game/adventure_spell_effect.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
-
 [[unit]]
 unit = "transition_calculator"
 source = "src/game/transition_calculator.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "spell_sparks"
+source = "src/game/spell_sparks.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "mana_leech"
+source = "src/game/mana_leech.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "martyr"
+source = "src/game/martyr.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+

@@ -38,6 +38,7 @@ from homm4.sema.function import Index
 from homm4.vc6 import il, predict, shim
 
 LIMIT = {True: 20, False: 2}            # bytes that are cheaper as a copy than as a jump, with /Ot and without
+CARRIED = 0xFFFF                        # a jump keeps the bytes of its joins in 16 bits
 JUMP, RETURN, LABEL = 0x11, 0x0F, 0x1A
 TABLE_JUMP, PSEUDO = 0x18B, 0x144        # opcodes; from PSEUDO on they are no instructions of the processor
 ESP_FRAME, REALIGNED = 0x10, 0x600000   # flags of a body
@@ -202,7 +203,7 @@ class Replay:
             elif inner != "0":
                 goes, start = "joined", inner
             if goes:
-                own[b] = tuple(max(limit, size + mine) for size, mine in zip(decision.bytes, own[b]))
+                own[b] = tuple(max(limit, size + mine) & CARRIED for size, mine in zip(decision.bytes, own[b]))
         if equal:
             decision.outcome = "joined" if goes else "too small"
         self.note(decision)

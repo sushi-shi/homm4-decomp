@@ -30,7 +30,7 @@ public:
 	{
 		return m_can_remove_garrison;
 	}
-	void copy_events(t_counted_ptr<t_ownable_built_in_event> const* const                   built_in_events,
+	void copy_events(t_counted_ptr<t_ownable_built_in_event>                   built_in_events[k_garrison_scriptable_event_count],
 	                 std::vector<t_counted_ptr<t_ownable_continuous_event> > const&  continuous_events,
 	                 std::vector<t_counted_ptr<t_ownable_timed_event> > const&       timed_events,
 	                 std::vector<t_counted_ptr<t_ownable_triggerable_event> > const& triggerable_events);

@@ -34,9 +34,11 @@ public:
 		m_object = object;
 		return *this;
 	}
+	// Evidence: the calls of 575 exact functions want a cost of exactly 58 for the inliner. The debug build proves the local, the
+	// order and that nothing else is called. Of 35 forms only the cast fits both; without it the cost is 57.
 	t_counted_ptr_base& operator=(t_counted_ptr_base const& other)
 	{
-		t_counted_object const* object = other.m_object;
+		t_counted_object* object = const_cast<t_counted_object*>(other.m_object);
 
 		object->add_reference();
 		m_object->remove_reference();

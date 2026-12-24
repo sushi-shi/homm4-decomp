@@ -710,10 +710,33 @@ t_abstract_adventure_tile const& t_adventure_map::get_tile(t_level_map_point_2d 
 	return m_tiles.get(point);
 }
 
+// Folded with the one above.
+t_abstract_adventure_tile& t_adventure_map::get_tile(t_level_map_point_2d point)
+{
+	return m_tiles.get(point);
+}
+
 VA(0x004ce790, 0x37)
 t_abstract_adventure_tile_vertex const& t_adventure_map::get_tile_vertex(t_level_map_point_2d point) const
 {
 	return m_vertices.get(point);
+}
+
+// Folded with the one above.
+t_abstract_adventure_tile_vertex& t_adventure_map::get_tile_vertex(t_level_map_point_2d point)
+{
+	return m_vertices.get(point);
+}
+
+// Folded with the one below.
+t_quad<t_abstract_adventure_tile_vertex const&> t_adventure_map::get_tile_vertex_quad(t_level_map_point_2d point) const
+{
+	t_adventure_tile_vertex const& left = m_vertices.get(t_level_map_point_2d(point.row + 1, point.column, point.level));
+	t_adventure_tile_vertex const& top = m_vertices.get(point);
+	t_adventure_tile_vertex const& right = m_vertices.get(t_level_map_point_2d(point.row, point.column + 1, point.level));
+	t_adventure_tile_vertex const& bottom = m_vertices.get(t_level_map_point_2d(point.row + 1, point.column + 1, point.level));
+
+	return t_quad<t_abstract_adventure_tile_vertex const&>(left, top, right, bottom);
 }
 
 VA(0x004ce7d0, 0xe1)
@@ -2831,6 +2854,12 @@ int t_adventure_map::get_next_object_id(int object_id) const
 	return m_objects[object_id].next;
 }
 
+// Folded with the one below.
+t_abstract_adv_object& t_adventure_map::get_object(int object_id)
+{
+	return *m_objects[object_id].object;
+}
+
 VA(0x004d8690, 0x24)
 t_abstract_adv_object const& t_adventure_map::get_object(int object_id) const
 {
@@ -2841,6 +2870,16 @@ VA(0x004d86c0, 0x49)
 t_level_map_point_2d t_adventure_map::get_object_pos(int object_id) const
 {
 	return m_objects[object_id].object->get_position();
+}
+
+// Retail bug: it gives the next object, not the one before. Nobody calls it, so no player sees it.
+// Folded with get_next_object_id.
+int t_adventure_map::get_prev_object_id(int object_id) const
+{
+	if (object_id == -1)
+		return -1;
+	assert(object_id < m_objects.size() && object_id >= 0);
+	return m_objects[object_id].next;
 }
 
 VA(0x004d8710, 0x16)
@@ -4597,6 +4636,26 @@ t_hero* t_adventure_map::get_mapped_hero(std::string const& name)
 	return i->second;
 }
 
+// Folded with the one above.
+t_hero const* t_adventure_map::get_mapped_hero(std::string const& name) const
+{
+	t_mapped_hero_map::const_iterator i = m_mapped_heroes.find(name);
+
+	if (i == m_mapped_heroes.end())
+		return 0;
+	return i->second;
+}
+
+// Folded with the one below.
+t_town* t_adventure_map::get_mapped_town(std::string const& name)
+{
+	t_mapped_town_map::iterator i = m_mapped_towns.find(name);
+
+	if (i == m_mapped_towns.end())
+		return 0;
+	return i->second;
+}
+
 VA(0x004df970, 0x61)
 t_town const* t_adventure_map::get_mapped_town(std::string const& name) const
 {
@@ -5094,6 +5153,13 @@ void t_adventure_map::on_visibility_changed(int team, int level, t_vector_set<t_
 	}
 	t_map_renderer::on_visibility_changed(*this, team, level, changes, points);
 	t_mini_map_renderer::on_visibility_changed(*this, team, level, points);
+}
+
+// Folded with the one below.
+t_shroud_transition_map* t_adventure_map::get_shroud_transition_map_ptr(int team)
+{
+	assert(team >= 0 && team < k_player_color_count);
+	return m_shroud_transition_maps[team].get();
 }
 
 VA(0x004e15e0, 0xe)

@@ -3810,6 +3810,12 @@ bool t_adventure_frame::menu_click(int item)
 	return t_window::menu_click(item);
 }
 
+// Folded with t_network_setup::get_difficulty.
+t_adventure_map_window* t_adventure_frame::get_map_window() const
+{
+	return m_map_window;
+}
+
 VA(0x004bdf30, 0x11e)
 void t_adventure_frame::set_army_mode(bool army_mode)
 {

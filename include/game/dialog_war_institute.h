@@ -40,13 +40,13 @@ protected:
 	t_button*                    m_buy_button;
 	t_text_window*               m_price_window;
 	int                          m_price;
-	std::vector<t_hero*>         m_heroes; // never used
+	std::vector<t_hero*>         m_heroes; // Dead in retail (never used)
 	t_creature_select_window*    m_hero_window;
 	int                          m_funds; // the gold of the player
 	t_player*                    m_player;
 	t_single_use_object const*   m_object;
 	std::vector<t_hero*>         m_selected_heroes;
-	std::vector<t_hero*>         m_rejected_heroes; // never used
+	std::vector<t_hero*>         m_rejected_heroes; // Dead in retail (never used)
 };
 
 #endif

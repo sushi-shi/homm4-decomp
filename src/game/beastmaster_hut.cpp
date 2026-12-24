@@ -26,6 +26,7 @@
 
 #include "va.h"
 
+#include <assert.h>
 #include <ctype.h>
 
 namespace
@@ -191,6 +192,7 @@ void t_beastmaster_hut::right_click(t_mouse_event const& event, t_adventure_fram
 	popup->set_cursor(frame->get_cursor(false), true);
 	dialog = new t_basic_dialog(popup);
 	dialog->add_skill(t_skill(m_skill, k_mastery_basic), false);
+	assert(!text.empty());
 	text[0] = toupper(text[0]);
 	dialog->set_text(text, k_justify_center);
 	dialog->open(t_screen_point(0, 0), main_window->get_client_rect() - point, true, k_align_top, false);

@@ -80,6 +80,7 @@ t_host_game::t_host_game(t_window* parent, bool hide_port)
 
 void t_host_game::cancel_clicked(t_button* button)
 {
+	m_modal_result = 0;
 	close(true);
 }
 

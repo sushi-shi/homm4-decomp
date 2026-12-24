@@ -860,9 +860,13 @@ void t_army_dialog_base::select(t_creature_array_window* window, int slot)
 	if (army == 0 || slot < 0)
 	{
 		for (it = m_hero_windows.begin(); it != m_hero_windows.end(); it++)
+		{
 			(*it)->set_visible(false);
+		}
 		for (it = m_creature_windows.begin(); it != m_creature_windows.end(); it++)
+		{
 			(*it)->set_visible(false);
+		}
 		m_portrait_button->set_click_handler(0);
 		m_portrait_button->reset_hotkeys();
 		set_skill_icons(static_cast<t_hero const*>(0));
@@ -884,9 +888,13 @@ void t_army_dialog_base::select(t_creature_array_window* window, int slot)
 	t_hero const* hero = stack.get_hero();
 
 	for (it = m_hero_windows.begin(); it != m_hero_windows.end(); it++)
+	{
 		(*it)->set_visible(hero != 0);
+	}
 	for (it = m_creature_windows.begin(); it != m_creature_windows.end(); it++)
+	{
 		(*it)->set_visible(hero == 0);
+	}
 	if (hero != 0)
 	{
 		std::string text;
@@ -905,8 +913,10 @@ void t_army_dialog_base::select(t_creature_array_window* window, int slot)
 		int needed_experience = hero->get_experience_needed_for_next_level();
 
 		if (needed_experience != 0)
+		{
 			help_text = replace_keywords(get_element_help("shared", "show_experience"), "%amount",
 			                             format_string("%d", hero->get_experience_needed_for_next_level()));
+		}
 		else
 			help_text = get_element_help("shared", "show_experience_full");
 		m_experience_icon->set_right_click_text(help_text);

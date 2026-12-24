@@ -195,6 +195,11 @@ bool t_battlefield_cell::is_blocked(t_combat_object_base const* object) const
 	return false;
 }
 
+unsigned short t_battlefield_cell::get_version()
+{
+	return 1;
+}
+
 VA(0x00583d90, 0x142)
 bool t_battlefield_cell::read(std::streambuf& stream, unsigned short version)
 {

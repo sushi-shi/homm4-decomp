@@ -32,10 +32,10 @@ KINDS = {
     "number for an enum": "a case or a comparison with a bare number although the other side is an enum",
     "enum kept as int": "an int that receives a value of an enum",
     "bare number": "3 or more, outside of constants, tables and enums",
-    "static_cast": "",
+    "needless cast": "to the type that the value has already, or a step of an enum without enum_add or enum_incr",
     "reinterpret_cast": "",
     "const_cast": "",
-    "C cast": "(type)x and type(x)",
+    "C cast": "(type)x",
     "placeholder": "a declaration whose name says that its meaning is not known",
     "same class twice": "a class of this name with a body in several files",
     "same enum twice": "two enumerators of these names in another enum too",
@@ -107,6 +107,20 @@ def known() -> set[str]:
                 found.add(f"{owner}::" + (owner if name == "?0" else "~" + owner if name == "?1" else
                                           "operator" + operators[name] if name in operators else name.strip("@")))
     return found
+
+
+def written(sites: dict[str, list]) -> None:
+    """Leaves out the copy functions that the debug build has as ordinary functions of a source: the original wrote them out."""
+    ordinary = set()
+    for row in tsv.read(tables.SYMBOLS / "shapes.tsv"):
+        if row["kind"] == "ordinary" and (parts := re.match(r"\?\?([04])(\w+)@@", row["name"])):
+            ordinary.add((parts[1], parts[2]))
+
+    def original(detail: str, text: str) -> bool:
+        name = re.search(r"(\w+)::(?:\1|operator=)\(", text)
+        return name is not None and ("4" if detail == "assignment operator" else "0", name[1]) in ordinary
+
+    sites["compiler expansion"] = [site for site in sites["compiler expansion"] if not original(site[0], site[3])]
 
 
 def twice(records: dict[str, list], sites: dict[str, list]) -> None:
@@ -191,6 +205,7 @@ def proven(sites: dict[str, list]) -> None:
 
 def measure(names: list[str]) -> tuple[dict[str, list], list[str]]:
     sites, records, errors = scan.gather(names)
+    written(sites)
     twice(records, sites)
     proven(sites)
     for path in dict.fromkeys(path for name in names for path in scan.owners()[name]):

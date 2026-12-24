@@ -72,11 +72,6 @@ t_sanctuary::t_sanctuary(std::string const& model_name)
 	memset(m_paid, 0, sizeof(m_paid));
 }
 
-int t_sanctuary::get_version() const
-{
-	return k_version;
-}
-
 static t_external_string const k_text_resurrects_heroes("sanctuary_resurrects_heroes.misc");
 
 VA(0x0080b120, 0x4eb)
@@ -131,6 +126,11 @@ void t_sanctuary::activate_trigger(t_army* army, t_adv_map_point const& point, t
 bool t_sanctuary::is_triggered_by(t_creature_array const& army) const
 {
 	return !army.is_boat();
+}
+
+int t_sanctuary::get_version() const
+{
+	return k_version;
 }
 
 VA(0x0080b630, 0x187)
@@ -285,7 +285,7 @@ t_skill_mastery t_sanctuary::get_anti_stealth_level() const
 }
 
 static t_bitmap_group_cache const k_bitmaps("dialog.sanctuary");
-static t_external_string const    k_text_resurrect("sanctuary_resurrect.misc"); // never used
+static t_external_string const    k_text_resurrect("sanctuary_resurrect.misc"); // Dead in retail (never used)
 static t_external_string const    k_text_entry("sanctuary_entry.misc");
 
 VA(0x0080c0d0, 0xb3b)

@@ -100,7 +100,7 @@ void t_adventure_map_window::on_size_change(t_screen_rect const& rect)
 		t_screen_point view_point = get_view_pos();
 
 		t_map_renderer::move_view(view_point, t_screen_point(rect.width(), rect.height()));
-		m_frame->resize_view(rect);
+		get_frame()->resize_view(rect);
 	}
 }
 
@@ -121,7 +121,7 @@ void t_adventure_map_window::on_rects_dirtied(std::vector<t_screen_rect> const& 
 VA(0x004f5c10, 0x40)
 void t_adventure_map_window::on_view_moved(int level, t_screen_point const& pos, t_screen_point const& size)
 {
-	m_frame->resize_view(t_screen_rect(pos, size));
+	get_frame()->resize_view(t_screen_rect(pos, size));
 }
 
 void t_adventure_map_window::drag(t_screen_point point)
@@ -379,14 +379,16 @@ bool t_adventure_map_window::get_bridge_point(t_screen_point const& point, t_adv
 	if (!object.is_bridge() && !position.on_bridge)
 		return false;
 
-	t_map_point_2d size = object.get_footprint().get_size();
+	t_footprint const& footprint = object.get_footprint();
+	t_map_point_2d     size = footprint.get_size();
 
 	result = position;
 	result.on_bridge = true;
 	if (size.column > 1 || size.row > 1)
 	{
-		t_adv_map_point next = result;
+		t_adv_map_point next;
 
+		next = result;
 		if (size.column > 1)
 			next.column++;
 		else
@@ -697,7 +699,7 @@ bool t_adventure_map_window::halt_movement()
 		t_counted_ptr<t_army_mover> mover = m_object_mover;
 
 		m_object_mover = 0;
-		m_frame->refresh_path();
+		get_frame()->refresh_path();
 		mover->cancel_move();
 	}
 	m_frame->update_buttons();
@@ -760,7 +762,7 @@ void t_adventure_map_window::check_enemy_attack(t_army* army, t_handler handler)
 	assert(enemy != 0);
 	if (enemy == 0)
 		return;
-	// Evidence: the debug build returns here for certain positions; of that check the game has only this call.
+	// Evidence: in 2002 the enemy could retreat here (attempt_retreat, then return); of that the game has only this call.
 	enemy->get_position();
 	if (enemy->get_owner_number() >= 0
 	    && !enemy->is_visible_to(army->get_owner_number() < 0 ? -1 : army->get_owner()->get_team()))

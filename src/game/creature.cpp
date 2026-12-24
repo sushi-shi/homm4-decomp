@@ -283,11 +283,11 @@ std::string t_creature::get_army_name() const
 }
 
 VA(0x0063dbc0, 0x3b)
-std::string t_creature::get_name(bool unknown, int count) const
+std::string t_creature::get_name(bool with_article, int count) const
 {
 	if (count < 0)
 		count = m_number;
-	return get_creature_name(m_type, count, unknown, false);
+	return get_creature_name(m_type, count, with_article, false);
 }
 
 VA(0x0063dc00, 0x7)
@@ -483,9 +483,9 @@ bool t_creature::read_from_map(std::streambuf& stream)
 }
 
 VA(0x0063e240, 0x80)
-bool t_creature::preplacement(t_adventure_map& map, int player_number, t_player* player)
+bool t_creature::preplacement(t_adventure_map& map, int pass, t_player* player)
 {
-	if (t_creature_stack::preplacement(map, player_number, player))
+	if (t_creature_stack::preplacement(map, pass, player))
 		return true;
 	if (player == 0)
 	{

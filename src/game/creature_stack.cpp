@@ -307,7 +307,7 @@ int t_creature_stack::get_move_cost(t_terrain_type terrain) const
 	return get_terrain_cost(terrain);
 }
 
-bool t_creature_stack::add(t_artifact const& artifact, bool unknown)
+bool t_creature_stack::add(t_artifact const& artifact, bool equip_it)
 {
 	return false;
 }
@@ -511,17 +511,17 @@ t_skill_mastery t_creature_stack::get_skill(t_skill_type skill) const
 	return k_mastery_none;
 }
 
-int t_creature_stack::get_tactics_defense_bonus(bool ranged) const
+int t_creature_stack::get_tactics_defense_bonus(bool at_sea) const
 {
 	return 0;
 }
 
-int t_creature_stack::get_tactics_offense_bonus(bool ranged) const
+int t_creature_stack::get_tactics_offense_bonus(bool at_sea) const
 {
 	return 0;
 }
 
-int t_creature_stack::get_tactics_speed_bonus(bool ranged) const
+int t_creature_stack::get_tactics_speed_bonus(bool at_sea) const
 {
 	return 0;
 }
@@ -536,7 +536,7 @@ int t_creature_stack::get_leadership_morale_bonus() const
 	return 0;
 }
 
-int t_creature_stack::get_tactics_move_bonus(bool ranged) const
+int t_creature_stack::get_tactics_move_bonus(bool at_sea) const
 {
 	return 0;
 }
@@ -823,7 +823,7 @@ t_cached_ptr<t_sound> t_creature_stack::get_sound(t_adv_actor_action_id action)
 }
 
 VA(0x00652390, 0x4c)
-bool t_creature_stack::preplacement(t_adventure_map& map, int player_number, t_player* player)
+bool t_creature_stack::preplacement(t_adventure_map& map, int pass, t_player* player)
 {
 	m_raw_adventure_movement_left = get_raw_adventure_movement();
 	return false;
@@ -910,7 +910,7 @@ t_skill_mastery t_creature_stack::get_stealth_level() const
 }
 
 VA(0x00652850, 0x1fa)
-bool t_stack_with_backpack::add(t_artifact const& artifact, bool unknown)
+bool t_stack_with_backpack::add(t_artifact const& artifact, bool equip_it)
 {
 	m_backpack.insert(m_backpack.begin(), artifact);
 	return true;

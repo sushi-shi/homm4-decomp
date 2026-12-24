@@ -93,7 +93,7 @@ public:
 	virtual void                                initialize(t_adventure_map& map);
 	virtual bool                                is_deleted_by_deletion_marker() const;
 	virtual void                                on_adventure_map_destruction();
-	virtual bool                                preplacement(t_adventure_map& map, int player_number);
+	virtual bool                                preplacement(t_adventure_map& map, int pass);
 	virtual bool read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version);
 	virtual void read_postplacement(t_adventure_map& map);
 	virtual void set_owner(int player_number);

@@ -499,9 +499,9 @@ bool t_abstract_town::read_map_data(std::streambuf& stream, t_progress_handler* 
 }
 
 VA(0x00417ba0, 0x61)
-bool t_abstract_town::preplacement(t_adventure_map& map, int player_number)
+bool t_abstract_town::preplacement(t_adventure_map& map, int pass)
 {
-	return t_creature_array::preplacement(map, player_number, map.get_player(get_player_color()));
+	return t_creature_array::preplacement(map, pass, map.get_player(get_player_color()));
 }
 
 bool t_abstract_town::read_ai_importance_from_map(std::streambuf& stream, int version)

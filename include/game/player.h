@@ -215,7 +215,7 @@ public:
 	void mark_visibility(int player_number, t_map_segment_overlay<t_tile_visibility_data>& overlay) const;
 	void on_begin_turn();
 	void on_end_turn();
-	bool read(std::streambuf& stream, int version);
+	bool read(std::streambuf& stream, int map_version);
 	void record_replay_shroud();
 	bool seen_town_booster(t_town_building building) const
 	{

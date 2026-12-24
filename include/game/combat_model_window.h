@@ -35,7 +35,7 @@ public:
 
 protected:
 	void initialize();
-	void set(t_cached_ptr<t_combat_actor_model> model, int maximum);
+	void set(t_cached_ptr<t_combat_actor_model> model, int count);
 
 	std::vector<t_counted_ptr<t_combat_actor_display> > m_actors;
 	t_cached_ptr<t_bitmap_group>                        m_backdrop;

@@ -52,9 +52,9 @@ bool t_random_town::read_from_map(std::streambuf& stream, t_progress_handler* ha
 }
 
 VA(0x007f53a0, 0x2ad)
-bool t_random_town::preplacement(t_adventure_map& map, int player_number)
+bool t_random_town::preplacement(t_adventure_map& map, int pass)
 {
-	if (player_number == 0)
+	if (pass == 0)
 	{
 		t_linkage_data::t_link_alignment alignment = m_linkage_data.get_link_alignment(map, 0);
 
@@ -83,7 +83,7 @@ bool t_random_town::preplacement(t_adventure_map& map, int player_number)
 		}
 		m_town->setup_school_skills(m_allowed_skills, m_required_skills, map.get_allowed_skills());
 	}
-	return m_town->preplacement(map, player_number);
+	return m_town->preplacement(map, pass);
 }
 
 VA(0x007f5650, 0x1c)

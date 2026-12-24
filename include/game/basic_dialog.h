@@ -72,13 +72,13 @@ public:
 	void close_click(t_button* button);
 	void close_click_result(t_button* button, int result);
 	void close_with_default_result();
-	void open(bool unknown);
-	void open(t_screen_point point, bool center_horizontal, t_vertical_alignment vertical_alignment, bool unknown)
+	void open(bool with_sizes);
+	void open(t_screen_point point, bool center_horizontal, t_vertical_alignment vertical_alignment, bool with_sizes)
 	{
-		open(point, get_parent()->get_client_rect(), center_horizontal, vertical_alignment, unknown);
+		open(point, get_parent()->get_client_rect(), center_horizontal, vertical_alignment, with_sizes);
 	}
 	void open(t_screen_point point, t_screen_rect const& limits, bool center_horizontal,
-	          t_vertical_alignment vertical_alignment, bool unknown);
+	          t_vertical_alignment vertical_alignment, bool with_sizes);
 	void set_color(t_pixel_24 color);
 	void set_default_result(int result);
 	void set_drop_shadow(bool enabled, t_pixel_24 color);

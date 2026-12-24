@@ -76,11 +76,11 @@ public:
 	virtual int               get_damage_high() const;
 	virtual int               get_damage_low() const;
 	virtual float             get_defense_reduction(bool ranged) const;
-	virtual int               get_experience_value(int level) const;
+	virtual int               get_experience_value(int count) const;
 	virtual int               get_hit_points() const;
 	virtual int               get_luck() const;
 	virtual int               get_maximum_spell_points() const;
-	virtual std::string       get_name(bool capitalize, int count) const;
+	virtual std::string       get_name(bool with_article, int count) const;
 	virtual int               get_number() const;
 	virtual float             get_offense(bool ranged) const;
 	virtual t_cached_ptr<t_bitmap_layer> get_portrait(int size, bool living) const;

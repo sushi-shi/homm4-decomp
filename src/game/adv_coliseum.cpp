@@ -24,7 +24,7 @@
 #include "va.h"
 
 DATA(0x00a8ef58)
-t_external_string const k_map_needs_addition("gathering_storm_required_error");
+extern t_external_string const k_map_needs_addition("gathering_storm_required_error");
 
 namespace
 {
@@ -178,7 +178,7 @@ t_counted_ptr<t_creature> t_adv_coliseum::get_opponent(t_creature_stack const& h
 	if (is_human)
 		count *= get_monster_difficulty(get_map()->get_player_difficulty());
 
-	int number = static_cast<int>(count - 0.5);
+	int number = static_cast<int>(count + 0.5);
 
 	if (number < 1)
 		number = 1;

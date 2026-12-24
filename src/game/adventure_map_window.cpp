@@ -432,7 +432,7 @@ bool t_adventure_map_window::get_path_point(t_adv_map_point const& point, t_adve
 
 		t_army*             enemy = dynamic_cast<t_army*>(object);
 
-		if (enemy == 0)
+		if (enemy != 0)
 		{
 			destination += get_direction_offset(direction);
 			data = &path_finder->get_data(destination);
@@ -581,7 +581,7 @@ bool t_adventure_map_window::is_visible(t_screen_point const& point) const
 	rect.left += k_view_margin;
 	if (rect.height() < k_minimum_view_size)
 	{
-		int middle = (rect.top + rect.bottom) / 2;
+		int middle = (rect.bottom + rect.top) / 2;
 
 		rect.top = middle - k_minimum_view_size / 2;
 		rect.bottom = middle + k_minimum_view_size / 2;

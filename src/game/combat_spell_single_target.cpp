@@ -2879,9 +2879,7 @@ void t_self_target_spell::begin_remote_casting(t_combat_target_list const& targe
 VA(0x0061d170, 0xb2)
 void t_self_target_spell::initiate_remote_casting()
 {
-	t_combat_target_list targets;
-
-	net_send_spell(targets);
+	net_send_spell(t_combat_target_list());
 }
 
 VA(0x0061d230, 0x125)

@@ -802,3 +802,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "skill_set"
 source = "src/game/skill_set.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "spell_set"
+source = "src/game/spell_set.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

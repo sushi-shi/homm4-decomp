@@ -2907,3 +2907,33 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "adventure_spell_effect"
 source = "src/game/adventure_spell_effect.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "army_info_window"
+source = "src/game/army_info_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "quest_log_window"
+source = "src/game/quest_log_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "puzzle_window"
+source = "src/game/puzzle_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "treasure_chest_window"
+source = "src/game/treasure_chest_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "skill_choice_dialog"
+source = "src/game/skill_choice_dialog.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "hero_portrait"
+source = "src/game/hero_portrait.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

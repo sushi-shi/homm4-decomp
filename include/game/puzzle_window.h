@@ -1,22 +1,51 @@
 // Shows the pieces of the map that the obelisks have given to a player.
 //
-// Evidence: only the constructor and the size are described.
+// Evidence: the constructor describes every member; the debug map has the names of the functions.
 #ifndef PUZZLE_WINDOW_H
 #define PUZZLE_WINDOW_H
 
 #include "adventure_frame_listener.h"
+#include "bitmap_group.h"
+#include "cached_ptr.h"
+#include "counted_ptr.h"
+#include "obelisk_color.h"
 #include "window.h"
 
-class t_adventure_frame;
+#include <vector>
+
+class t_adventure_map;
+class t_adventure_treasure_map;
+class t_blended_bitmap_window;
+class t_button;
+class t_idle_processor;
 class t_player;
+class t_text_window;
 
 class t_puzzle_window : public t_window, public t_adventure_frame_listener
 {
 public:
 	t_puzzle_window(t_window* parent, t_adventure_frame* frame, t_player* player, int color);
+	virtual ~t_puzzle_window();
 
-private:
-	char m_unknown[0x118 - sizeof(t_window) - sizeof(t_adventure_frame_listener)];
+	virtual void close_dialog();
+	void         on_idle(); // lets the pieces fade away when the player has found all of them
+
+protected:
+	void close_click(t_button* button);
+	void display_artifact_location();
+	void obelisk_clicked(t_button* button, t_obelisk_color color); // the button is 0 for the first color
+
+	t_cached_ptr<t_bitmap_group>          m_bitmaps;
+	int                                   m_alpha; // of the pieces on the map; 0 if they do not fade
+	t_idle_processor*                     m_fader;
+	t_adventure_map*                      m_map;
+	t_cached_ptr<t_bitmap_group>          m_piece_bitmaps;
+	std::vector<t_counted_ptr<t_window> > m_pieces;
+	std::vector<t_blended_bitmap_window*> m_fading_pieces;
+	t_player*                             m_player;
+	int                                   m_color; // that is shown
+	t_adventure_treasure_map*             m_treasure_map; // 0 until the place of the artifact is known
+	t_text_window*                        m_text_window;
 };
 
 #endif

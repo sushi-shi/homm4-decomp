@@ -78,7 +78,6 @@ rva	kind	unit	name
 0x14de00	function	-	?get_effect@?$t_effect@Vt_combined_effect@t_artifact_prop@@$0DL@@t_artifact_prop@@UBE?AW4t_artifact_effect_type@@XZ
 0x14deb0	function	-	??_G?$t_effect@Vt_combined_effect@t_artifact_prop@@$0DL@@t_artifact_prop@@UAEPAXI@Z
 0x14e4f0	function	-	??1?$t_effect@Vt_combined_effect@t_artifact_prop@@$0DL@@t_artifact_prop@@UAE@XZ
-0x151de0	function	artifact_spell_icon	?get_artifact_spell_icon@@YA?AV?$t_cached_ptr@Vt_bitmap_layer@@@@ABVt_artifact@@H@Z
 0x16e110	function	-	?show_multi_attack_targets@t_battlefield@@QAEXAAVt_combat_creature@@AAVt_attackable_object@@ABUt_screen_point@@_N@Z
 0x16ff60	function	-	?get_ranged_target@t_battlefield@@QBEPAVt_combat_creature@@ABV2@ABUt_map_point_2d@@AAW4t_ranged_result@@_NPBV2@@Z
 0x170f30	function	-	?get_creature@t_battlefield@@QBEPAVt_combat_creature@@H@Z
@@ -96,7 +95,6 @@ rva	kind	unit	name
 0x182f60	function	-	??4?$list@V?$t_counted_ptr@Vt_stationary_combat_object@@@@V?$allocator@V?$t_counted_ptr@Vt_stationary_combat_object@@@@@std@@@std@@QAEAAV01@ABV01@@Z
 0x183580	function	-	??_9@$BCE@AE
 0x187c30	function	battlefield_window	??1t_battle_view_cells@@QAE@XZ
-0x18d420	function	-	?bink_exists@@YA_NV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
 0x19eb90	function	-	??_E?$t_bound_handler_2@Vt_blacksmith_window@@PAVt_creature_array_window@@H@@W7AEPAXI@Z
 0x19eba0	function	-	??_E?$t_bound_handler_1@Vt_blacksmith_window@@PAVt_button@@@@W7AEPAXI@Z
 0x1a5390	function	-	??_E?$t_bound_handler_1@Vt_buy_building_detail@@PAVt_button@@@@W7AEPAXI@Z
@@ -417,7 +415,6 @@ rva	kind	unit	name
 0x336760	function	hero	?find@std@@YAPAW4t_artifact_type@@PAW42@0ABW42@@Z
 0x336780	function	hero	?_Construct@std@@YAXPAU?$pair@$$CBHV?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@@1@ABU21@@Z
 0x336820	function	hero	??_G?$pair@$$CBHV?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@@std@@QAEPAXI@Z
-0x33bc40	function	-	?is_hero_portrait_available@@YA_NH@Z
 0x348230	function	hire_hero_dialog	??_E?$t_bound_handler_1@Vt_hire_hero_dialog@@PAVt_text_edit_window@@@@W7AEPAXI@Z
 0x348280	function	hire_hero_dialog	??_E?$t_bound_handler_2@Vt_hire_hero_dialog@@PAVt_scrollbar@@H@@W7AEPAXI@Z
 0x348800	function	idle_processor	_$E15
@@ -497,10 +494,6 @@ rva	kind	unit	name
 0x3d8e40	function	-	??1t_string_pair@@QAE@XZ
 0x3dcb50	function	-	?get_subimage_count@t_placed_event_trigger@@$4PPPPPPPM@A@BEHXZ
 0x3e6680	function	-	??_9@$BCI@AE
-0x3e66d0	function	-	??0t_combat_escape_data@@QAE@XZ
-0x3e6740	function	-	?find_towns@t_combat_escape_data@@QAEXPAVt_adventure_map@@PBQAVt_creature_array@@ABUt_adv_map_point@@PBVt_town@@PBVt_ownable_garrisonable_adv_object@@@Z
-0x3e6e10	function	-	?read@t_combat_escape_data@@QAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z
-0x3e7310	function	-	?write@t_combat_escape_data@@QBE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z
 0x3f0aa0	function	-	?k_factory@?$t_script_boolean_expression_base@$04Vt_script_expression_false@@@@$E
 0x3f0ac0	function	-	?k_factory@?$t_script_boolean_expression_base@$0BG@Vt_script_expression_true@@@@$E
 0x3f0ae0	function	-	?k_factory@?$t_script_numeric_expression_base@$08Vt_script_expression_month@@@@$E
@@ -2457,7 +2450,6 @@ rva	kind	unit	name
 0x6d0038	data	-	?_Nil@?$_Tree@PAVt_player@@PAV1@U_Kfn@?$set@PAVt_player@@U?$less@PAVt_player@@@std@@V?$allocator@PAVt_player@@@3@@std@@U?$less@PAVt_player@@@4@V?$allocator@PAVt_player@@@4@@std@@1PAU_Node@12@A
 0x6d003c	data	-	?_Nilrefs@?$_Tree@PAVt_player@@PAV1@U_Kfn@?$set@PAVt_player@@U?$less@PAVt_player@@@std@@V?$allocator@PAVt_player@@@3@@std@@U?$less@PAVt_player@@@4@V?$allocator@PAVt_player@@@4@@std@@1IA
 0x6d0040	data	town_drawing	_?replacements@?1??get_replaced_buildings@@YAABV?$bitset@$0CL@@std@@W4t_town_building@@@Z@4Vt_replacement_array@?%C:\Work\game\town_drawing.cpp2768712833@@B
-0x6d01c0	data	-	?g_town_list_marker@@3Vt_bitmap_layer_cache@@A
 0x6d01f0	data	town_drawing	_k_tile_size
 0x6d01f0	data	town_list_window	_k_tile_size
 0x6d0250	data	town_prison_window	_k_tile_size
@@ -2721,3 +2713,8 @@ rva	kind	unit	name
 0x6d42c0	data	battlefield_terrain_map	?g_default_body_ref@?$t_copy_on_write_ptr@Ut_transition_info@t_abstract_tile@@@@0V?$t_default_body_ref@Ut_transition_info@t_abstract_tile@@@copy_on_write_ptr_details@@A
 0x6d42c4	data	-	??_B?1???g_default_body_ref@?$t_copy_on_write_ptr@Ut_transition_info@t_abstract_tile@@@@$D@@9@51
 0x6d4300	data	-	??_B?1???id@?$ctype@G@std@@$D@@9@51
+0x18d420	function	-	?bink_exists@@YA_NV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+0x3e66d0	function	-	??0t_combat_escape_data@@QAE@XZ
+0x3e6740	function	-	?find_towns@t_combat_escape_data@@QAEXPAVt_adventure_map@@PBQAVt_creature_array@@ABUt_adv_map_point@@PBVt_town@@PBVt_ownable_garrisonable_adv_object@@@Z
+0x3e6e10	function	-	?read@t_combat_escape_data@@QAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z
+0x3e7310	function	-	?write@t_combat_escape_data@@QBE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z

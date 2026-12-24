@@ -30,6 +30,7 @@
 #include "global_event.h"
 #include "isometric_map.h"
 #include "map_size.h"
+#include "minimum_maximum.h"
 #include "obelisk_data.h"
 #include "obelisk_marker.h"
 #include "path_search_type.h"
@@ -670,6 +671,11 @@ private:
 	t_isometric_vertex_map<t_adventure_tile_vertex> m_vertices;
 	std::string                           m_victory_condition_strings[k_player_color_count];
 };
+
+inline int t_adventure_map::get_required_obelisks(t_obelisk_color color) const
+{
+	return minimum<int>(m_obelisk_counts[color], m_obelisk_data[color].get_needed_count());
+}
 
 // The cells that something of the size covers at the point, and one more on each side, inside a map of map_size.
 t_map_rect_2d get_visibility_rect(t_map_point_2d const& point, int size, int map_size);

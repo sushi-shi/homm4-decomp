@@ -21,9 +21,7 @@ t_actor::t_actor()
 VA(0x0041aa80, 0x1f)
 bool t_actor::do_animates() const
 {
-	t_adv_actor_model const& model = get_model();
-
-	return model.get_frame_count(m_action, m_direction) > 1;
+	return get_model().get_frame_count(m_action, m_direction) > 1;
 }
 
 VA(0x0041aaa0, 0x1c)

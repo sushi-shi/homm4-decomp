@@ -43,6 +43,11 @@ t_adv_coliseum::t_adv_coliseum(std::string const& model_name)
 	}
 }
 
+VA(0x0043a860, 0x99)
+t_adv_coliseum::~t_adv_coliseum()
+{
+}
+
 // One hero may fight. The player chooses among those who have not been here and can still learn something; the computer
 // sends the one with the most experience.
 VA(0x0043a900, 0xc83)

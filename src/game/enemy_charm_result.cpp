@@ -1,6 +1,8 @@
 #include "precompiled.h"
 
-#include "show_enemy_charm_result.h"
+#include "enemy_charm_result.h"
+
+#include <iostream>
 
 #include "basic_dialog.h"
 #include "counted_ptr.h"
@@ -35,15 +37,22 @@ void show_enemy_charm_result(t_player* player, bool is_charm, t_hero* hero, t_cr
 		return;
 	}
 
-	t_counted_ptr<t_network_message> message = new t_network_message(k_message_enemy_charm_result);
+	try
+	{
+		t_counted_ptr<t_network_message> message = new t_network_message(k_message_enemy_charm_result);
+		t_network_message&               buffer = *message;
 
-	put(*message, is_charm);
-	if (!hero->write(*message))
-		return;
-	if (!creatures.write(*message))
-		return;
-	if (!get_network_manager()->send(player->get_network_id(), message, false, true))
-		return;
+		put(buffer, is_charm);
+		if (!hero->write(buffer))
+			return;
+		if (!creatures.write(buffer))
+			return;
+		if (!get_network_manager()->send(player->get_network_id(), message, false, true))
+			return;
+	}
+	catch (t_streambuf_write_failure const&)
+	{
+	}
 }
 
 VA(0x00711e50, 0x1f8)
@@ -71,4 +80,27 @@ void show_enemy_charm_result(bool is_charm, t_hero* hero, t_creature_array const
 	dialog->add_ok_button();
 	dialog->open(false);
 	dialog->run_modal(false);
+}
+
+VA(0x00712050, 0x1a9)
+void receive_enemy_charm_result(t_counted_ptr<t_network_message> message, t_window* window)
+{
+	try
+	{
+		t_network_message&    buffer = *message;
+		bool                  is_charm = get<bool>(buffer);
+		t_counted_ptr<t_hero> hero = new t_hero;
+
+		if (!hero->read(buffer))
+			return;
+
+		t_creature_array creatures;
+
+		if (!creatures.read(buffer))
+			return;
+		show_enemy_charm_result(is_charm, hero.get(), creatures, window);
+	}
+	catch (t_streambuf_read_failure const&)
+	{
+	}
 }

@@ -176,7 +176,9 @@ protected:
 	void  apply_trim(int step, int last_step, t_adv_map_point const& destination);
 	void  attempt_move(t_adv_map_point const& destination, bool can_change);
 	void  build_danger_map();
+	void  build_damage_spell_list();
 	void  calculate_land_coverage();
+	void  calculate_spell_immunity_levels();
 	void  calculate_threat();
 	int   calculate_value_of_alt_location(t_adv_map_point const& point, float& value);
 	float calculate_value_of_location(t_adv_map_point const& point);
@@ -193,10 +195,12 @@ protected:
 	void  consider_town_caravans(t_town_list& towns);
 	void  convert_town_values_to_scaling_factors(int count, std::vector<float>& values);
 	void  count_assets();
+	void  end_turn();
 	void  find_potential_destinations(std::vector<t_adv_map_point>& destinations, int movement, bool keep_values);
 	bool  get_next_army(); // the most valuable that can still move
 	void  get_point_indices(t_adv_map_point const& point, int& danger_index, int& value_index); // for the two maps
 	float get_product_value(t_town* town, t_town_building building);
+	void  apply_value_of_building_prerequisites(t_town* town, float* values);
 	void  log_path(int trimmed_step);
 	void  mark_army_on_danger_map(t_creature_array* army, bool count_bounty);
 	void  mark_object_on_value_map(t_adventure_object const& object, float value);

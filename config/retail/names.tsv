@@ -1089,6 +1089,7 @@ rva	kind	unit	name
 0x574574	data	-	??_8t_owned_adv_object@@7Bt_adventure_object@@@
 0x574580	data	-	??_8t_owned_adv_object@@7Bt_abstract_stationary_adv_object@@@
 0x574590	data	-	__real@4@3ffd8000000000000000
+0x574594	data	adventure_ai	_k_danger_limit
 0x57459c	data	-	??_7t_random_adv_dwelling@@6Bt_adv_object_map_info@@@
 0x5745dc	data	-	??_7t_random_adv_dwelling@@6B@
 0x574720	data	-	??_8t_random_adv_dwelling@@7Bt_adventure_object@@@
@@ -1890,6 +1891,8 @@ rva	kind	unit	name
 0x6275c8	data	-	__TI3?AV?$t_constructor_failure@Vt_directory_changer@@Vruntime_error@std@@@@
 0x64cb88	data	-	??_R0?AVt_adv_coliseum@@@8
 0x64d704	data	-	??_C@_01KMAE@?0?$AA@
+0x6504b4	data	-	??_C@_0BG@KCMP@Sleep?9?$CINo?5safe?5step?$CJ?6?$AA@
+0x650694	data	-	??_C@_0CA@CIAH@?$DM?5?$CI?$CF3d?0?$CF3d?0?$CF3d?$CJ?9?$CD?$CFd?5?$CIMPs?3?5?$CFd?$CJ?$DO?6?$AA@
 0x650c38	data	-	??_R0?AVt_adventure_event_playback_base@@@8
 0x652008	data	-	??_R0?AVt_adventure_frame_listener@@@8
 0x652440	data	-	??_R0?AVt_network_event_playback@@@8
@@ -2022,6 +2025,8 @@ rva	kind	unit	name
 0x697f38	data	adv_teleporter_exit	_k_tile_size
 0x697f70	data	adv_treasure_chest	_k_tile_size
 0x697f88	data	adv_whirlpool	_k_tile_size
+0x697fa8	data	adventure_ai	_?profile_marker@?7??get_danger_points@t_adv_ai_data_cache@@QAEABV?$list@Ut_adv_map_point@@V?$allocator@Ut_adv_map_point@@@std@@@std@@PAVt_adventure_map@@PAVt_creature_array@@@Z@4Vt_profile_marker@@A
+0x698120	data	adventure_ai	_?profile_marker@?1??start_turn@t_adventure_ai@@IAEXXZ@4Vt_profile_marker@@A
 0x698180	data	adventure_ai	_?profile_marker@?1??on_starting_new_square@t_ai_army_mover@@MAEXXZ@4Vt_profile_marker@@A
 0x6981ac	data	adventure_ai	_?offsets@?3??get_adjacent_space@?%C:\Work\game\adventure_ai.cpp441431180@@YA_NAAVt_adventure_map@@PBVt_adventure_object@@AAUt_adv_map_point@@@Z@4PBUt_map_point_2d@@B
 0x698200	data	adventure_ai	_k_tile_size

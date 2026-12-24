@@ -1318,3 +1318,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "keyword_replacer"
 source = "src/game/keyword_replacer.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "can_cast"
+source = "src/game/can_cast.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

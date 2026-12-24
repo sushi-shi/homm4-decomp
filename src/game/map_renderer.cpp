@@ -3574,25 +3574,30 @@ bool t_map_renderer::tile_hit_test(t_screen_point const& point, t_map_point_2d& 
 		return false;
 	if (map_pos.y < 0 && map_pos.y < -impl->get_internal_map_data().get_top_margin_height(impl->m_view_level, map_pos.x))
 		return false;
-	if (map_pos.y >= map_view_size.y - k_max_tile_height
+
+	int bottom_y = map_view_size.y - k_max_tile_height;
+
+	if (map_pos.y >= bottom_y
 	    && map_pos.y
 	           >= map_view_size.y - impl->get_internal_map_data().get_bottom_margin_height(impl->m_view_level, map_pos.x))
 		return false;
 
-	t_map_point_2d tile_point = impl->m_map.get_map_point(t_screen_point(map_pos.x, map_pos.y < 0 ? 0 : map_pos.y));
+	int            y = map_pos.y < 0 ? 0 : map_pos.y;
+	t_map_point_2d tile_point = impl->m_map.get_map_point(t_screen_point(map_pos.x, y));
 	t_screen_point tile_pos = impl->m_map.get_screen_point(tile_point) - impl->m_view_pos;
 	t_map_point_2d vertex_point = tile_point;
+	int            half_width = k_adventure_tile_width / 2;
 	int            x;
 
 	// From here on tile after tile below, until the point lies above the lower edge.
 	if (point.x >= tile_pos.x)
 	{
-		x = tile_pos.x - point.x + k_adventure_tile_width / 2 - 1;
+		x = tile_pos.x - point.x + half_width - 1;
 		vertex_point.column++;
 	}
 	else
 	{
-		x = point.x - tile_pos.x + k_adventure_tile_width / 2;
+		x = point.x - tile_pos.x + half_width;
 		vertex_point.row++;
 	}
 
@@ -3602,30 +3607,30 @@ bool t_map_renderer::tile_hit_test(t_screen_point const& point, t_map_point_2d& 
 
 	while (true)
 	{
-		int bottom_y = tile_pos.y
+		int next_side_y = tile_pos.y
 		               - impl->m_map
 		                     .get_tile_vertex(t_level_map_point_2d(tile_point + t_map_point_2d(1, 1), impl->m_view_level))
 		                     .get_height()
 		               + k_adventure_tile_height;
 
-		if ((bottom_y - side_y) * x / (k_adventure_tile_width / 2) + side_y > point.y)
+		if ((next_side_y - side_y) * x / half_width + side_y > point.y)
 		{
 			map_point = tile_point;
 			return true;
 		}
-		x = k_adventure_tile_width / 2 - 1 - x;
-		side_y = bottom_y;
+		x = half_width - 1 - x;
+		side_y = next_side_y;
 		if (point.x >= tile_pos.x)
 		{
-			tile_pos.x += k_adventure_tile_width / 2;
-			tile_point.column++;
 			tile_pos.y += k_adventure_tile_height / 2;
+			tile_pos.x += half_width;
+			tile_point.column++;
 		}
 		else
 		{
-			tile_pos.x -= k_adventure_tile_width / 2;
-			tile_point.row++;
 			tile_pos.y += k_adventure_tile_height / 2;
+			tile_pos.x -= half_width;
+			tile_point.row++;
 		}
 	}
 }

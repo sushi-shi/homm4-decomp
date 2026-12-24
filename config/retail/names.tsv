@@ -367,6 +367,7 @@ rva	kind	unit	name
 0x6afc78	data	creature_array	_k_tile_size
 0x6b60c4	data	debug_message	__Wios_init
 0x6b60c5	data	debug_message	__Ios_init
+0x6b91a0	data	dialog_file	_k_tile_size
 0x6ba618	data	draw_adventure_tile	_k_metatile_size
 0x6ba620	data	draw_adventure_tile	_k_tile_size
 0x6ba630	data	draw_terrain	_k_metatile_size
@@ -392,6 +393,7 @@ rva	kind	unit	name
 0x6bfab8	data	-	??_B?1??get_road_texture_info@?%C:\Work\game\metatile_texture_cache.cpp1667115996@@YAABUt_texture_info@1@W4t_road_type@@@Z@51
 0x6bfe70	data	metatile_texture_cache	_k_metatile_size
 0x6bfe78	data	metatile_texture_cache	_k_tile_size
+0x6c03d8	data	-	?k_text_cancel_button@@3Vt_external_string@@B
 0x6c12c0	data	overlay_adv_object_image	_k_tile_size
 0x6c12e0	data	owned_adv_object	_k_tile_size
 0x6c13e8	data	player	_?k_no_password@?1??get_password@t_player@@QBEABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ@4V34@B

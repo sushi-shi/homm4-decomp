@@ -1388,3 +1388,18 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "keyword_replacer"
 source = "src/game/keyword_replacer.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_file"
+source = "src/game/dialog_file.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_load_game"
+source = "src/game/dialog_load_game.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_save_game"
+source = "src/game/dialog_save_game.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

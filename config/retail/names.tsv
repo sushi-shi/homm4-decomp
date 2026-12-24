@@ -3229,3 +3229,7 @@ rva	kind	unit	name
 0x6d42f0	data	-	?g_default_body_ref@?$t_copy_on_write_ptr@Vt_impl@abstract_adv_actor_details@@@@0V?$t_default_body_ref@Vt_impl@abstract_adv_actor_details@@@copy_on_write_ptr_details@@A
 0x6d42f8	data	-	?k_offset@?1??get_offset@t_highlight_subimage@?%C:\Work\game\abstract_adv_actor.cpp27919566@@CAABUt_screen_point@@XZ@4U4@B
 0x6d4300	data	-	??_B?1???id@?$ctype@G@std@@$D@@9@51
+0x4c1680	function	town_window	??_E?$t_bound_handler_2@Vt_creature_detail_display@@PAVt_creature_array_window@@H@@W7AEPAXI@Z
+0x4c16e0	function	town_window	??_E?$t_bound_handler_2@Vt_town_window@@PAVt_creature_array_window@@H@@W7AEPAXI@Z
+0x4ab0b0	function	town_window	_$E157
+0x4b4210	function	town_window	?layout_arrays@?1??get_layout_array@@YAAAVt_layout_array@?%C:\Work\game\town_window.cpp2264030838@@XZ@$AV?$vector@Vt_layout_array@?%C:\Work\game\town_window.cpp2264030838@@V?$allocator@Vt_layout_array@?%C:\Work\game\town_window.cpp2264030838@@@std@@@std@@A

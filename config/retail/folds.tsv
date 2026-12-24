@@ -7,6 +7,8 @@ rva	name	reason
 0x24d0	??1t_adventure_tile_vertex@@QAE@XZ	an empty destructor; the copy that was kept stands in abbreviate_number, whose only empty function is ?id@?$ctype@G@std@@$E
 0x24d0	??3@YAXPAX0@Z	the empty placement delete; the copy that was kept stands in abbreviate_number, whose only empty function is ?id@?$ctype@G@std@@$E
 0x24d0	?id@?$codecvt@DDH@std@@$E	equal bodies and references; the copy that was kept stands in abbreviate_number
+0x24d0	?k_properties_array@?1??get_road_type_properties@?%C:\Work\game\terrain.cpp1032423120@@YAABUt_terrain_type_properties_base@1@W4t_road_type@@@Z@$AQBU21@B	equal bodies and references; the copy that was kept stands in abbreviate_number
+0x24d0	?k_rock_properties_array@?1??get_rock_terrain_type_properties@?%C:\Work\game\terrain.cpp1032423120@@YAABUt_terrain_type_properties_base@1@W4t_rock_terrain_type@@@Z@$AQBU21@B	equal bodies and references; the copy that was kept stands in abbreviate_number
 0x8ed0	?deallocate@?$allocator@D@std@@QAEXPAXI@Z	equal bodies and references; the copy that was kept stands in abstract_adventure_map
 0x8ed0	?deallocate@?$allocator@H@std@@QAEXPAXI@Z	equal bodies and references; the copy that was kept stands in abstract_adventure_map
 0x8ed0	?deallocate@?$allocator@Ut_isometric_map_row_data@@@std@@QAEXPAXI@Z	equal bodies and references; the copy that was kept stands in abstract_adventure_map

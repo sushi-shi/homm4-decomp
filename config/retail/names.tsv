@@ -319,6 +319,9 @@ rva	kind	unit	name
 0x6d1d60	data	transition_mask	_k_tile_size
 0x6d2000	data	transitions	_k_tile_size
 0x6d3540	data	-	?_Global@_Locimp@locale@std@@0PAV123@A
+0x6d3a84	data	terrain	??_B?1??get_rock_terrain_type_properties@?%C:\Work\game\terrain.cpp1032423120@@YAABUt_terrain_type_properties_base@1@W4t_rock_terrain_type@@@Z@51
+0x6d3a85	data	terrain	??_B?1??get_road_type_properties@?%C:\Work\game\terrain.cpp1032423120@@YAABUt_terrain_type_properties_base@1@W4t_road_type@@@Z@51
+0x6d3a86	data	terrain	??_B?1??get_terrain_type_properties@?%C:\Work\game\terrain.cpp1032423120@@YAABUt_terrain_type_properties@1@W4t_terrain_type@@@Z@51
 0x6d3a8c	data	-	??_B?1???k_factory@?$t_script_action_base@$0DF@Vt_script_win_game@@@@$D@@9@51
 0x6d3a90	data	-	?k_factory@?$t_script_action_base@$0DF@Vt_script_win_game@@@@0V?$t_script_action_factory@$0DF@@@B
 0x6d3a94	data	-	??_B?1???k_factory@?$t_script_action_base@$0CG@Vt_script_lose_game@@@@$D@@9@51

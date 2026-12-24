@@ -263,6 +263,7 @@ rva	name	reason
 0x14880	?_Destroy@?$vector@_NV?$allocator@_N@std@@@std@@IAEXPA_N0@Z	equal bodies and references; the copy that was kept stands in abstract_tile
 0x15260	?destroy@?$allocator@PBVt_object_factory_base@@@std@@QAEXPAPBVt_object_factory_base@@@Z	equal bodies and references; the copy that was kept stands in abstract_town
 0x15260	?destroy@?$allocator@Ut_combat_path_point@@@std@@QAEXPAUt_combat_path_point@@@Z	equal bodies and references; the copy that was kept stands in abstract_town
+0x15260	?destroy@?$allocator@Ut_isometric_map_row_data@@@std@@QAEXPAUt_isometric_map_row_data@@@Z	equal bodies and references; the copy that was kept stands in abstract_town
 0x155e0	??1t_discrete_event@@UAE@XZ	equal bodies and references; the copy that was kept stands in abstract_town
 0x155e0	??1t_timed_event@@UAE@XZ	equal bodies and references; the copy that was kept stands in abstract_town
 0x15970	??4t_counted_ptr_base@@QAEAAV0@ABV0@@Z	equal bodies and references; the copy that was kept stands in abstract_town

@@ -13,6 +13,7 @@
 
 class t_army;
 class t_battlefield_terrain_map;
+class t_battlefield_window;
 class t_combat_action_message;
 class t_combat_action_message_displayer;
 class t_combat_target;
@@ -54,6 +55,10 @@ public:
 	{
 		return m_result;
 	}
+	t_battlefield_window* get_battlefield_window() const
+	{
+		return m_battlefield_window;
+	}
 	t_battlefield_terrain_map* get_terrain_map();
 	bool is_network_game() const
 	{
@@ -89,7 +94,8 @@ public:
 private:
 	unsigned char                   m_unknown_c4[0x104 - 0xc4];
 	t_counted_ptr<t_battlefield>    m_battlefield;
-	unsigned char                   m_unknown_108[0x140 - 0x108];
+	t_battlefield_window*           m_battlefield_window;
+	unsigned char                   m_unknown_10c[0x140 - 0x10c];
 	t_counted_ptr<t_combat_context> m_context;
 	unsigned char                   m_unknown_144[0x14c - 0x144];
 	bool                            m_declined_retreat;

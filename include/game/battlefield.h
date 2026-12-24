@@ -422,6 +422,16 @@ public:
 	t_mouse_window*                     get_melee_cursor(t_screen_point point, t_attackable_object* target, std::string& help_text);
 	t_mouse_window*                     get_move_cursor(t_map_point_2d const& position, std::string& help_text);
 	t_mouse_window*                     get_normal_cursor() const;
+	t_screen_point                      cell_to_screen_point(t_map_point_3d const& position) const;
+	// Of the upper corner of a cell.
+	t_screen_point                      cell_to_screen_point(t_map_point_2d const& position) const
+	{
+		return cell_to_screen_point(t_map_point_3d(position, get_cell_vertex(position).get_height()));
+	}
+	t_battlefield_cell_vertex const&    get_cell_vertex(t_map_point_2d const& position) const
+	{
+		return m_vertices.get(t_level_map_point_2d(position, 0));
+	}
 	t_combat_cursor_mode                get_preferred_action() const
 	{
 		return m_preferred_action;
@@ -442,7 +452,8 @@ private:
 	int                                           m_castle_level;
 	int                                           m_wall_row;
 	t_isometric_map<t_battlefield_cell>           m_map;
-	unsigned char                                 m_unknown_08c[0xd0 - 0x68 - sizeof(t_isometric_map<t_battlefield_cell>)];
+	t_isometric_vertex_map<t_battlefield_cell_vertex> m_vertices;
+	unsigned char                                 m_unknown_0c0[0xd0 - 0xc0];
 	t_combat_creature_list                        m_creatures;
 	t_combat_cursor_mode                          m_preferred_action;
 	unsigned char                                 m_unknown_0e0[0xe8 - 0xe0];

@@ -1148,3 +1148,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "skill_button"
 source = "src/game/skill_button.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "create_creature_button"
+source = "src/game/create_creature_button.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

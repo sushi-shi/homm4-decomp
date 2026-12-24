@@ -600,3 +600,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "battlefield_preset_map"
 source = "src/game/battlefield_preset_map.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "sound_cache"
+source = "src/game/sound_cache.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

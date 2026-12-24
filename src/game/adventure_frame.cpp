@@ -492,6 +492,9 @@ void t_win_lose_window::init_bink(t_game_over_result result, t_window* parent, t
 	t_bitmap_layer const*        layer;
 	t_window*                    window;
 	t_screen_point               position;
+	// Dead in retail (never used): the debug build makes one more object here and stores a byte.
+	t_screen_rect                rect;
+	bool                         has_bitmaps = false;
 	t_handler_1<t_window*>       handler = bound_handler(*this, &t_win_lose_window::end);
 
 	m_bink_window->set_end_handler(handler);
@@ -2920,20 +2923,25 @@ void t_adventure_frame::quit()
 	m_map_window->clear_spell_targeter();
 
 	t_help_block const& help = get_help_block("adventure_map");
-	t_button*           button;
 
 	s_quit_dialog = new t_basic_dialog(0);
-	button = new t_button(g_large_button.get(), t_screen_point(0, 0), s_quit_dialog.get(), k_text_quit);
-	button->set_click_handler(bound_handler(*this, &t_adventure_frame::do_quit));
-	set_help(button, help, "quit");
-	s_quit_dialog->add_button(button);
-	button = new t_button(g_large_button.get(), t_screen_point(0, 0), s_quit_dialog.get(), k_text_save);
-	button->set_click_handler(bound_handler(*this, &t_adventure_frame::do_save_and_quit));
-	set_help(button, help, "save_on_quit");
-	s_quit_dialog->add_button(button);
-	button = new t_button(g_large_button.get(), t_screen_point(0, 0), s_quit_dialog.get(), k_text_cancel);
-	s_quit_dialog->add_close_button(button, 0);
-	set_help(button, help, "cancel_quit");
+
+	t_button* quit_button = new t_button(g_large_button.get(), t_screen_point(0, 0), s_quit_dialog.get(), k_text_quit);
+
+	quit_button->set_click_handler(bound_handler(*this, &t_adventure_frame::do_quit));
+	set_help(quit_button, help, "quit");
+	s_quit_dialog->add_button(quit_button);
+
+	t_button* save_button = new t_button(g_large_button.get(), t_screen_point(0, 0), s_quit_dialog.get(), k_text_save);
+
+	save_button->set_click_handler(bound_handler(*this, &t_adventure_frame::do_save_and_quit));
+	set_help(save_button, help, "save_on_quit");
+	s_quit_dialog->add_button(save_button);
+
+	t_button* cancel_button = new t_button(g_large_button.get(), t_screen_point(0, 0), s_quit_dialog.get(), k_text_cancel);
+
+	s_quit_dialog->add_close_button(cancel_button, 0);
+	set_help(cancel_button, help, "cancel_quit");
 	s_quit_dialog->set_title(k_text_quit_title);
 	s_quit_dialog->open(false);
 	s_quit_dialog->run_modal(false);
@@ -3245,9 +3253,14 @@ void t_adventure_frame::game_menu(t_button* button)
 
 		int slot = m_army_window->get_selected_slot();
 
-		if (slot != -1 && m_selected_army->get_creatures()[slot].get_hero() != 0)
-			menu->add_item("Increase Level", bound_handler(*this, &t_adventure_frame::free_experience),
-			               "Gain a level of experience");
+		if (slot != -1)
+		{
+			t_hero* hero = m_selected_army->get_creatures()[slot].get_hero();
+
+			if (hero != 0)
+				menu->add_item("Increase Level", bound_handler(*this, &t_adventure_frame::free_experience),
+				               "Gain a level of experience");
+		}
 	}
 	menu->open(to_client(button->get_screen_rect()).top_left());
 }
@@ -4506,7 +4519,9 @@ void t_adventure_frame::net_disconnected(long reason)
 
 void t_adventure_frame::net_hold_updates(t_network_message* message)
 {
-	hold_updates(get<bool>(*message));
+	bool held = get<bool>(*message);
+
+	hold_updates(held);
 }
 
 VA(0x004c0eb0, 0x8a8)

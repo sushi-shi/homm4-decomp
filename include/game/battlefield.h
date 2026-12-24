@@ -235,6 +235,7 @@ public:
 	void                                close_creature_dialog();
 	void                                creature_dialog_closed();
 	t_wall_bonus                        crosses_wall(t_map_point_2d const& start, t_map_point_2d const& end) const;
+	t_wall_bonus                        crosses_wall(t_combat_creature const& attacker, t_attackable_object const& target) const;
 	void                                cursor_mode_menu(t_button* button);
 	void                                defend();
 	void                                end_combat();
@@ -433,6 +434,7 @@ public:
 		return m_castle_row;
 	}
 	double                              get_castle_wall_bonus() const;
+	t_combat_path_finder&               get_current_path_finder() const;
 	t_counted_ptr<t_castle_gate>        get_gate() const
 	{
 		return m_gate;

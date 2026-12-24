@@ -33,7 +33,8 @@ public:
 	virtual bool            left_click(t_screen_point const& point);
 
 	static void get_basic_target_list(t_battlefield& battlefield, t_map_point_2d const& cell, t_combat_creature_list& targets);
-	static void get_basic_target_list(t_battlefield& battlefield, t_combat_creature const* center, t_combat_creature_list& targets);
+	static void get_basic_target_list(t_battlefield& battlefield, t_combat_creature const* center,
+	                                  t_combat_creature_list& targets);
 
 protected:
 	static void get_basic_target_list(t_battlefield& battlefield, t_map_point_2d const& position, t_combat_creature const* center,

@@ -984,6 +984,13 @@ rva	kind	unit	name
 0x6a6100	data	can_cast	_k_battlefield_size
 0x6a6108	data	can_cast	_k_tile_size
 0x6a6140	data	carryover_hero	_k_tile_size
+0x6a62e0	data	chain_lightning	_k_registration
+0x6a62e8	data	chain_lightning	_k_unknown_battlefield_size_4
+0x6a62f0	data	chain_lightning	_k_half_battlefield_cell
+0x6a62f8	data	chain_lightning	_k_unknown_battlefield_size_2
+0x6a6300	data	chain_lightning	_k_unknown_battlefield_size_1
+0x6a6308	data	chain_lightning	_k_battlefield_size
+0x6a6310	data	chain_lightning	_k_tile_size
 0x6a6770	data	check_artifact_influence	_k_unknown_battlefield_size_4
 0x6a6778	data	check_artifact_influence	_k_half_battlefield_cell
 0x6a6780	data	check_artifact_influence	_k_unknown_battlefield_size_2
@@ -1222,6 +1229,12 @@ rva	kind	unit	name
 0x6bdcf8	data	-	??_B?1???g_default_body_ref@?$t_copy_on_write_ptr@V?$vector@Ut_isometric_map_row_data@@$E@@9@51
 0x6bde50	data	-	_k_tile_size
 0x6be000	data	-	?k_spell_frames@@3Vt_bitmap_group_cache@@A
+0x6be018	data	magic_mirror	_k_unknown_battlefield_size_4
+0x6be020	data	magic_mirror	_k_half_battlefield_cell
+0x6be028	data	magic_mirror	_k_unknown_battlefield_size_2
+0x6be030	data	magic_mirror	_k_unknown_battlefield_size_1
+0x6be038	data	magic_mirror	_k_battlefield_size
+0x6be040	data	magic_mirror	_k_tile_size
 0x6be070	data	-	?k_text_human@@3Vt_external_string@@B
 0x6be5e0	data	map_renderer	_?rects@?3??dirty@t_impl@t_map_renderer@@QAEXABVt_clip_list@@@Z@4V?$vector@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@A
 0x6be5f8	data	map_renderer	_?rects@?1??dirty@t_impl@t_map_renderer@@QAEXABUt_screen_rect@@@Z@4V?$vector@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@A

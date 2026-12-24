@@ -2059,3 +2059,13 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "fire_ring"
 source = "src/game/fire_ring.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "magic_mirror"
+source = "src/game/magic_mirror.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "chain_lightning"
+source = "src/game/chain_lightning.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

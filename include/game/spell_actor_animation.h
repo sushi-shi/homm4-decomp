@@ -16,7 +16,8 @@ class t_combat_actor;
 class t_spell_actor_animation : public t_counted_idle_processor, public t_counted_animation
 {
 public:
-	t_spell_actor_animation(t_battlefield& battlefield, t_combat_actor& actor, t_counted_ptr<t_combat_spell> spell, t_handler handler);
+	t_spell_actor_animation(t_battlefield& battlefield, t_combat_actor& actor, t_counted_ptr<t_combat_spell> spell,
+	                        t_handler handler);
 
 	virtual void on_idle();
 

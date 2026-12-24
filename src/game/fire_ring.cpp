@@ -75,7 +75,8 @@ bool t_fire_ring::can_cast(t_screen_point const& point) const
 }
 
 VA(0x00714b50, 0x15e)
-bool t_fire_ring::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power, bool mirrored)
+bool t_fire_ring::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power,
+                          bool mirrored)
 {
 	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_2);
 	int                     damage = target->modify_spell_damage(caster, power, m_cast_spell);
@@ -282,8 +283,8 @@ t_combat_creature_list t_fire_ring::get_targets(t_map_point_2d const& cell) cons
 }
 
 VA(0x00715f00, 0x150)
-void t_fire_ring::get_basic_target_list(t_battlefield& battlefield, t_map_point_2d const& position, t_combat_creature const* center,
-                                        int size, t_combat_creature_list& targets)
+void t_fire_ring::get_basic_target_list(t_battlefield& battlefield, t_map_point_2d const& position,
+                                        t_combat_creature const* center, int size, t_combat_creature_list& targets)
 {
 	t_combat_creature_list::iterator iterator = battlefield.creatures_begin();
 	t_combat_creature_list::iterator end = battlefield.creatures_end();
@@ -313,7 +314,8 @@ void t_fire_ring::get_basic_target_list(t_battlefield& battlefield, t_map_point_
 }
 
 VA(0x007160a0, 0x5c)
-void t_fire_ring::get_basic_target_list(t_battlefield& battlefield, t_combat_creature const* center, t_combat_creature_list& targets)
+void t_fire_ring::get_basic_target_list(t_battlefield& battlefield, t_combat_creature const* center,
+                                        t_combat_creature_list& targets)
 {
 	t_map_point_2d position = center->get_footprint_center();
 

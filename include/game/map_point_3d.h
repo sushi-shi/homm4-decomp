@@ -89,6 +89,14 @@ inline t_map_point_3d operator+(t_map_point_3d const& left, t_map_point_3d const
 	return result;
 }
 
+inline t_map_point_3d operator-(t_map_point_3d const& left, t_map_point_2d const& right)
+{
+	t_map_point_3d result = left;
+
+	result -= right;
+	return result;
+}
+
 inline t_map_point_3d operator-(t_map_point_3d const& left, t_map_point_3d const& right)
 {
 	t_map_point_3d result(left);

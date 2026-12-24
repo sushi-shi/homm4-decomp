@@ -199,11 +199,8 @@ double get_summoning_value(t_combat_creature const& caster, t_combat_creature co
 	creature = new t_combat_creature(battlefield, stack, -1, 0, scale, defender);
 
 	double                           damage = (creature->get_damage_low() + creature->get_damage_high()) * 0.5;
-	double                           offense = creature->get_offense(false);
-	int                              attacks = creature->get_attacks(false) + 1;
-	double                           value = attacks * offense * damage * 0.5;
-	t_map_point_2d                   cell = target.get_cell_position();
-	int                              nearest = get_closest_enemy(*creature, cell);
+	double                           value = (creature->get_attacks(false) + 1) * damage * creature->get_offense(false) * 0.5;
+	int                              nearest = get_closest_enemy(*creature, target.get_cell_position());
 	int                              movement = creature->get_combat_movement();
 	int                              turns = (nearest * 100 + movement - 1) / movement;
 
@@ -211,10 +208,7 @@ double get_summoning_value(t_combat_creature const& caster, t_combat_creature co
 		value /= turns;
 	if (creature->has_ability(k_ability_ranged) && nearest > 2)
 	{
-		offense = creature->get_offense(true);
-		attacks = creature->get_attacks(true) + 1;
-
-		double ranged_value = attacks * offense * damage * 0.5;
+		double ranged_value = (creature->get_attacks(true) + 1) * damage * creature->get_offense(true) * 0.5;
 
 		ranged_value /= creature->get_range_effect(nearest, false);
 		if (value < ranged_value)

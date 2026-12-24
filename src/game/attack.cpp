@@ -316,8 +316,8 @@ void t_attack::resolve()
 		}
 		if (target->is_active(k_spell_holy_retribution) && can_affect(k_spell_holy_retribution, *m_attacker))
 		{
-			int damage
-				= m_attacker->modify_spell_damage(0, target->get_effect_power(k_spell_holy_retribution), k_spell_holy_retribution);
+			int power = target->get_effect_power(k_spell_holy_retribution);
+			int damage = m_attacker->modify_spell_damage(0, power, k_spell_holy_retribution);
 
 			if (damage > 0)
 				m_battlefield->add_action(new t_fire_shield(*m_battlefield, m_attacker, target, damage, k_spell_holy_retribution),
@@ -377,7 +377,8 @@ void t_attack::resolve()
 				    == 0)
 					count++;
 			}
-			count = m_attacker_count * count / 100;
+			count *= m_attacker_count;
+			count /= 100;
 		}
 		else
 		{
@@ -408,22 +409,24 @@ void t_attack::resolve()
 	if (m_attacker->has_ability(k_ability_binding) && m_attacker->get_number() > 0
 	    && !target->has_ability(k_ability_insubstantial))
 	{
-		t_combat_action_message message(*m_attacker, get_effect_text(k_spell_binding), k_combat_action_message_priority_2);
+		t_combat_action_message message(*m_attacker,
+		                                replace_keywords(k_combat_action_cause_effect, "%spell", get_short_spell_name(k_spell_binding)),
+		                                k_combat_action_message_priority_2);
 
 		m_attacker->set_binding(*target, message);
 	}
 	if (m_attacker->has_ability(k_ability_lightning) && can_affect(k_spell_lightning, *target))
 	{
-		t_counted_ptr<t_combat_spell> spell;
 		int                           damage = m_attacker_count * 30;
+		t_counted_ptr<t_combat_spell> spell;
 
 		spell = create_combat_spell(*m_battlefield, k_spell_lightning);
 		spell->cast_and_mirror(target, damage);
 	}
 	if (m_attacker->is_active(k_spell_firebreathing) && can_affect(k_spell_fire_aura_effect, *target))
 	{
-		int damage
-			= target->modify_spell_damage(0, m_attacker->get_effect_power(k_spell_firebreathing), k_spell_fire_aura_effect);
+		int power = m_attacker->get_effect_power(k_spell_firebreathing);
+		int damage = target->modify_spell_damage(0, power, k_spell_fire_aura_effect);
 
 		m_battlefield->add_action(new t_fire_shield(*m_battlefield, target, m_attacker, damage, k_spell_firebreathing), true);
 	}

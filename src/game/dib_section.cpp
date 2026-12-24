@@ -17,7 +17,6 @@ void construct_dib_section16(int width, int height, int red_mask, int green_mask
 
 	BITMAPV4HEADER header;
 
-
 	header.bV4Size = sizeof(header);
 	header.bV4Width = width;
 	header.bV4Height = -height; // the first line is the upper one
@@ -34,7 +33,6 @@ void construct_dib_section16(int width, int height, int red_mask, int green_mask
 	header.bV4BlueMask = blue_mask;
 
 	t_client_dc dc(0);
-
 
 	handle = CreateDIBSection(dc, reinterpret_cast<BITMAPINFO*>(&header), DIB_RGB_COLORS, &data_ptr, 0, 0);
 

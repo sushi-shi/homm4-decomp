@@ -11,6 +11,8 @@
 
 #include "va.h"
 
+#include <assert.h>
+
 DATA(0x00ab9388)
 static t_bitmap_group_cache const k_bitmaps("dialog.load_game");
 DATA(0x00ab9370)
@@ -46,6 +48,7 @@ std::string t_dialog_load_game::get_full_name() const
 VA(0x006bfeb0, 0x1b)
 t_saved_game_header const& t_dialog_load_game::get_header() const
 {
+	assert(m_selected_file < m_files.size());
 	return m_files[m_selected_file].header;
 }
 

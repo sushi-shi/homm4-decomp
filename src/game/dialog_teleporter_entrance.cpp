@@ -78,7 +78,7 @@ t_dialog_teleporter_entrance::t_dialog_teleporter_entrance(t_adventure_frame* fr
 {
 }
 
-// Still open: the constructor of the unused handler, which the original copies; its budget is one unit larger.
+// Evidence: not exact, the original copies the constructor of the unused handler; its budget is one unit larger.
 VA(0x006f89e0, 0x1706)
 void t_dialog_teleporter_entrance::init_dialog(t_level_map_point_2d_list exits, std::vector<std::string> names, int selected,
                                                std::string const& title, std::string const& text)

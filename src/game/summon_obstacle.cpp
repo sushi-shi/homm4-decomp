@@ -261,6 +261,8 @@ void t_summon_smoke::impact(t_counted_ptr<t_combat_creature> caster, t_map_point
 {
 	t_counted_ptr<t_unsaved_combat_actor>  actor;
 	t_cached_ptr<t_combat_actor_model>     model;
+	// Dead in retail (never used): the constructor of a point is called here in the debug map.
+	t_map_point_2d                         cell;
 	t_battlefield&                         battlefield = m_battlefield;
 	t_handler                              handler;
 	static t_combat_actor_model_cache_set  models("spells.smoke");
@@ -270,7 +272,9 @@ void t_summon_smoke::impact(t_counted_ptr<t_combat_creature> caster, t_map_point
 	t_counted_ptr<t_spell_actor_animation> animation;
 
 	model = models.get(battlefield.get_model_scale());
-	corner = t_map_point_2d(m_target_cell.row - half_size, m_target_cell.column - half_size);
+	corner = m_target_cell;
+	corner.row -= half_size;
+	corner.column -= half_size;
 	actor = new t_unsaved_combat_actor(&m_battlefield, model, k_combat_actor_action_cast_spell, k_direction_northeast);
 	if (battlefield.off_map(*actor, corner))
 		return;

@@ -228,7 +228,7 @@ t_cached_ptr<t_sound> t_major_type_sounds::get_sound(t_qualified_adv_object_type
                                                      t_sound_cache const&                default_sound)
 {
 	t_adv_object_major_subtype_properties const& major_properties = properties.get_subtype_properties(type.major_subtype());
-	t_sound_cache                                unused; // as in the original
+	t_sound_cache                                sound; // Dead in retail (never used)
 
 	if (major_properties.has_subtypes())
 	{

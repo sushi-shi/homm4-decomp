@@ -41,14 +41,17 @@ namespace
 class t_holding_drag_artifact : public t_drag_artifact
 {
 public:
-	t_holding_drag_artifact(t_artifact const& artifact, t_drag_artifact_source* source, t_dialog_booty* dialog)
-		: t_drag_artifact(artifact, source), m_dialog(dialog)
-	{
-	}
+	t_holding_drag_artifact(t_artifact const& artifact, t_drag_artifact_source* source, t_dialog_booty* dialog);
 
 private:
 	t_counted_ptr<t_dialog_booty> m_dialog;
 };
+
+// Evidence: an ordinary function in the debug build. It is expanded everywhere.
+t_holding_drag_artifact::t_holding_drag_artifact(t_artifact const& artifact, t_drag_artifact_source* source, t_dialog_booty* dialog)
+	: t_drag_artifact(artifact, source), m_dialog(dialog)
+{
+}
 
 // Waits until a player at another computer has distributed the booty.
 class t_booty_answer_listener : public t_network_message_processor

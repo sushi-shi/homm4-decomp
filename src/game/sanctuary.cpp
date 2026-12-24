@@ -72,11 +72,6 @@ t_sanctuary::t_sanctuary(std::string const& model_name)
 	memset(m_paid, 0, sizeof(m_paid));
 }
 
-int t_sanctuary::get_version() const
-{
-	return k_version;
-}
-
 static t_external_string const k_text_resurrects_heroes("sanctuary_resurrects_heroes.misc");
 
 VA(0x0080b120, 0x4eb)
@@ -131,6 +126,11 @@ void t_sanctuary::activate_trigger(t_army* army, t_adv_map_point const& point, t
 bool t_sanctuary::is_triggered_by(t_creature_array const& army) const
 {
 	return !army.is_boat();
+}
+
+int t_sanctuary::get_version() const
+{
+	return k_version;
 }
 
 VA(0x0080b630, 0x187)
@@ -243,9 +243,12 @@ bool t_sanctuary::is_deleted_by_deletion_marker() const
 	return false;
 }
 
+// Evidence: folded with t_ownable_garrisonable_adv_object::read_postplacement at 0x007d5240, to which the table of virtual
+// functions points.
 void t_sanctuary::read_postplacement(t_adventure_map& map)
 {
 	t_owned_adv_object::read_postplacement(map);
+	t_creature_array::read_postplacement(map);
 }
 
 VA(0x0080bcc0, 0x14)

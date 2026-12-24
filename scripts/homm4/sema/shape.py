@@ -251,6 +251,12 @@ def helpers(unit: str) -> bool:
     for row in own:
         if row.verdict == ABSENT and row.debug.kind in ("ordinary", "static"):
             print(f"  absent  {text[row.name]}")
+    # ?name@class@@signature: the same behind the name, with the same calls, is one function under two names.
+    for row in own:
+        for other in own if row.verdict == NEW and not row.name.startswith(("_", "??")) else ():
+            if other.verdict == ABSENT and plain(other.name).partition("@")[2] == plain(row.name).partition("@")[2] \
+                    and row.ours.size in other.debug.sizes and [at for at, _ in row.ours.calls] == list(other.debug.calls):
+                print(f"  name    {text[row.name]}  [{text[other.name]} in 2002]")
     for row in own:
         if row.ours and row.debug and len(row.ours.calls) < len(row.debug.calls):
             print(f"  calls   {text[row.name]}  {len(row.ours.calls)}, {len(row.debug.calls)} in 2002")

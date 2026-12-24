@@ -479,17 +479,19 @@ float ai_value_of_nobility_increase(t_hero const* hero, t_skill_mastery mastery,
 	if (town == 0)
 		return 0;
 
-	float experience = 0;
+	float           experience = 0;
+	t_town_building building = k_building_dwelling_1;
 
-	for (t_town_building building = k_building_dwelling_1; building <= k_building_dwelling_8; enum_incr(building))
+	while (building <= k_building_dwelling_8)
 	{
-		if (!town->has(building))
-			continue;
+		if (town->has(building))
+		{
+			t_creature_type creature = get_traits(town->get_type(), building).creature;
+			int             growth = get_traits(creature).growth;
 
-		t_creature_type          creature = get_traits(town->get_type(), building).creature;
-		t_creature_traits const& traits = get_traits(creature);
-
-		experience += get_traits(creature).experience;
+			experience += get_traits(creature).experience;
+		}
+		enum_incr(building, 1);
 	}
 
 	float bonus = hero->get_skill_power(t_skill(k_skill_nobility, mastery)) - town->get_nobility_bonus();
@@ -1649,10 +1651,10 @@ bool t_artifact_value_visitor::visit_spell_list(t_artifact_prop::t_spell_list_ef
 	case k_artifact_effect_immunity:
 	{
 		std::set<t_spell>                 spells = effect.get_spells();
-		std::set<t_spell>::const_iterator spell;
+		std::set<t_spell>::const_iterator spell = spells.begin();
 		int                               levels = 0;
 
-		for (spell = spells.begin(); spell != spells.end();)
+		while (spell != spells.end())
 		{
 			t_spell         current = *spell++;
 			t_ai_spell_type type = get_ai_spell_type(current);
@@ -1675,12 +1677,13 @@ bool t_artifact_value_visitor::visit_spell_list(t_artifact_prop::t_spell_list_ef
 	case k_artifact_effect_spell_book:
 	{
 		std::set<t_spell>                 spells = effect.get_spells();
-		std::set<t_spell>::const_iterator spell;
+		std::set<t_spell>::const_iterator spell = spells.begin();
 		float                             best = 0;
 
-		for (spell = spells.begin(); spell != spells.end();)
+		while (spell != spells.end())
 		{
-			float value = ai_value_of_spell(hero, *spell++, m_army, false);
+			t_spell current = *spell++;
+			float   value = ai_value_of_spell(hero, current, m_army, false);
 
 			if (value > best)
 				best = value;
@@ -1691,13 +1694,14 @@ bool t_artifact_value_visitor::visit_spell_list(t_artifact_prop::t_spell_list_ef
 	case k_artifact_effect_spell_power:
 	{
 		std::set<t_spell>                 spells = effect.get_spells();
-		std::set<t_spell>::const_iterator spell;
+		std::set<t_spell>::const_iterator spell = spells.begin();
 		float                             best = 0;
 
 		// Retail bug: the best value is not added.
-		for (spell = spells.begin(); spell != spells.end();)
+		while (spell != spells.end())
 		{
-			float value = ai_value_of_spell(hero, *spell++, m_army, false);
+			t_spell current = *spell++;
+			float   value = ai_value_of_spell(hero, current, m_army, false);
 
 			if (value > best)
 				best = value;
@@ -1855,6 +1859,7 @@ float ai_give_artifact_to_army(t_creature_array& army, t_artifact const& artifac
 {
 	float                   result = 0;
 	int                     count = 0;
+	int                     loop_count = 0;
 	std::vector<t_artifact> artifacts;
 
 	artifacts.push_back(artifact);
@@ -1904,6 +1909,7 @@ float ai_give_artifact_to_army(t_creature_array& army, t_artifact const& artifac
 		if (hero == 0 || current.get_slot() == -1 || current.get_slot() == k_artifact_slot_potion || best_query.is_rejected
 		    || !hero->equip(current))
 			best_stack->add_to_backpack(artifact, 32000);
+		assert(loop_count++ < 100);
 	}
 
 	t_creature_stack* strongest = 0;

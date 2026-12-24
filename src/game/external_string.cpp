@@ -3,6 +3,7 @@
 #include "external_string.h"
 
 #include <algorithm>
+#include <assert.h>
 #include <utility>
 #include <vector>
 
@@ -58,6 +59,7 @@ t_external_string::t_external_string(std::string const& name)
 VA(0x00713bf0, 0x1dc)
 void t_external_string::load_string()
 {
+	assert(!m_is_found);
 	t_key_and_text_vector&          strings = get_string_vector();
 	t_key_and_text_vector::iterator position
 	    = std::lower_bound(strings.begin(), strings.end(), m_text, t_compare_keys());

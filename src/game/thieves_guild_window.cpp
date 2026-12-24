@@ -216,6 +216,7 @@ void t_thieves_guild_window::show_town_bars(t_adventure_map& map)
 	}
 }
 
+// Retail bug: a material is divided by its worth in gold instead of multiplied, so the bar shows hardly more than the gold.
 static int get_player_total_gold_income(t_player* player, t_adventure_map& map)
 {
 	int              result = 0;
@@ -270,12 +271,12 @@ void t_thieves_guild_window::show_army_bars(t_adventure_map& map)
 {
 	std::vector<t_counted_ptr<t_player> > const& players = map.get_players();
 	int                                          player_count = players.size();
-	t_screen_point spacing;
-	t_screen_point offset(0, 0);
-	t_screen_point point(0, 0);
-	std::string    name;
-	int            bar_width = m_bitmaps->find("red_bar")->get_rect().width();
-	t_screen_rect  rect;
+	t_screen_point                               spacing;
+	t_screen_point                               offset(0, 0);
+	t_screen_point                               point(0, 0);
+	std::string                                  name;
+	int                                          bar_width = m_bitmaps->find("red_bar")->get_rect().width();
+	t_screen_rect                                rect;
 
 	offset = m_bitmaps->find("town_graph")->get_rect().top_left() - m_bitmaps->find("red_bar")->get_rect().top_left();
 	spacing = m_bitmaps->find("green_bar")->get_rect().top_left() - m_bitmaps->find("red_bar")->get_rect().top_left();

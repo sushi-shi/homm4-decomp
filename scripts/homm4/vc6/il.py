@@ -59,7 +59,7 @@ def formats(compiler: str, dll: str) -> Formats:
 class Reader:
     def __init__(self, data: bytes, at: int, compiler: str):
         self.data, self.at = data, at
-        self.type: Callable[[], tuple[int, int, int]] = {"msvc6-sp3": self._type_sp3, "msvc6-sp5": self._type_sp5}[compiler]
+        self.code: Callable[[], tuple[int, int]] = {"msvc6-sp3": self._code_sp3, "msvc6-sp5": self._code_sp5}[compiler]
 
     def byte(self) -> int:
         if self.at >= len(self.data):
@@ -88,27 +88,29 @@ class Reader:
         value = self.word()
         return (value & 0x7FFF) | self.word() << 15 if value & 0x8000 else value
 
-    # A type operand is a code: the kind in bits 0-3 and the size from bit 4 on. A code above 7F takes more bytes,
-    # the highest first, each with 80 added. A structure (kind 6) without a size has it behind the code.
-    def _type_sp3(self) -> tuple[int, int, int]:
+    # A type is a code: the kind in bits 0-3 and the size from bit 4 on. A code above 7F takes more bytes, the
+    # highest first, each with 80 added.
+    def _code_sp3(self) -> tuple[int, int]:
         """The size takes bits 4-11, flags lie above."""
         first = self.byte()
         code = (first & 0x7F) << 8 | self.byte() if first & 0x80 else first
-        return self._sized(code, code >> 4 & 0xFF)
+        return code, code >> 4 & 0xFF
 
-    def _type_sp5(self) -> tuple[int, int, int]:
+    def _code_sp5(self) -> tuple[int, int]:
         """The size takes bits 4-8, log2 of the alignment + 1 bits 9-11, flags lie above; bit 14 announces a third
         byte, which holds bits 16-22 and stands in the middle. Only a declared alignment needs it."""
         first = self.byte()
         if not first & 0x80:
-            return self._sized(first, first >> 4)
+            return first, first >> 4
         code = (first & 0x7F) << 8
         if code & 0x4000:
             code |= (self.byte() & 0x7F) << 16
         code |= self.byte()
-        return self._sized(code, code >> 4 & 0x1F)
+        return code, code >> 4 & 0x1F
 
-    def _sized(self, code: int, size: int) -> tuple[int, int, int]:
+    def type(self) -> tuple[int, int, int]:
+        """The type of an operand: code, kind, size. A structure (kind 6) without a size has it behind the code."""
+        code, size = self.code()
         kind = code & 0xF
         return code, kind, self.number() if kind == 6 and size == 0 else size
 
@@ -250,10 +252,16 @@ def _symbols(gl: bytes) -> dict[int, tuple[str, int]]:
 
 
 def _record(reader: Reader, start: int, in_header: bool) -> tuple[int, int] | None:
-    """Cost and flags of the function whose record is read from behind its name, if its tuples stand at `start`: a
-    type and five bytes, the place in ilex, that in ilsy, the cost, the flags."""
-    reader.type()
-    reader.at += 5
+    """Cost and flags of the function whose record is read from behind its name, if its tuples stand at `start`. The
+    record: the code of the type that it returns, a byte for the storage, the size of that type, flags of the symbol,
+    a number; then the place in ilex, that in ilsy, the cost, the flags of the function. A class that is returned in
+    memory counts as a pointer, a plain structure as itself, and its size stands only here, never behind the code."""
+    reader.code()
+    reader.byte()
+    reader.number()
+    if (symbol := reader.handle()) & 0x200 or symbol & 0xC == 0xC:
+        raise Desync(f"the record that ends at {reader.at:#x} has more fields: flags {symbol:#x}")
+    reader.number()
     place, _, cost, flags = reader.number(), reader.number(), reader.short(), reader.handle()
     return (cost, flags) if place == start and bool(flags & IN_HEADER) == in_header else None
 

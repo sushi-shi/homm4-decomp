@@ -21,6 +21,13 @@ enum t_hero_scriptable_event
 class t_adventure_frame;
 struct t_skill;
 
+// The names are ours.
+enum t_gender
+{
+	k_gender_female,
+	k_gender_male
+};
+
 class t_hero : public t_stack_with_backpack
 {
 public:
@@ -63,9 +70,17 @@ public:
 		update_artifact_spells();
 		return result;
 	}
+	bool is_male() const
+	{
+		return m_gender == k_gender_male;
+	}
 	void set_spell_points(int spell_points)
 	{
 		m_spell_points = spell_points;
+	}
+	bool uses_spellcaster_model() const
+	{
+		return m_uses_spellcaster_model;
 	}
 
 protected:
@@ -76,12 +91,15 @@ private:
 	t_artifact                 m_artifacts[k_artifact_slot_count]; // what the hero wears
 	char                       m_unknown_5b4[0x7c];
 	int                        m_experience;
-	char                       m_unknown_634[0x6c];
+	t_gender                   m_gender;
+	char                       m_unknown_638[0x68];
 	int                        m_level;
 	char                       m_unknown_6a4[0xdc];
 	std::bitset<k_spell_count> m_known_spells;
 	int                        m_spell_points;
-	char                       m_unknown_79c[0x50];
+	char                       m_unknown_79c[0x38];
+	bool                       m_uses_spellcaster_model;
+	char                       m_unknown_7d5[0x17];
 };
 
 #endif

@@ -25,15 +25,6 @@ public:
 	t_bitmap_group(t_bitmap_group_24 const& group);
 	virtual ~t_bitmap_group();
 
-	t_bitmap_layer& operator[](int index)
-	{
-		return *begin()[index];
-	}
-	t_bitmap_layer const& operator[](int index) const
-	{
-		return *begin()[index];
-	}
-
 	// The layer with that name, without regard to case, or 0.
 	t_bitmap_layer*       find(std::string const& name);
 	t_bitmap_layer const* find(std::string const& name) const;
@@ -47,6 +38,15 @@ public:
 	void                  push_back(t_bitmap_layer* layer)
 	{
 		t_bitmap_group_base::push_back(layer);
+	}
+
+	t_bitmap_layer& operator[](int index)
+	{
+		return *begin()[index];
+	}
+	t_bitmap_layer const& operator[](int index) const
+	{
+		return *begin()[index];
 	}
 };
 

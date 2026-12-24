@@ -296,7 +296,7 @@ def _text(one: Decision, line: Callable[[int], str]) -> str:
     return what
 
 
-def _same(ours: normalize.Ours, theirs: normalize.Theirs) -> bool:
+def same(ours: normalize.Ours, theirs: normalize.Theirs) -> bool:
     """The same bytes, with references at the same places."""
     mine, retail = bytearray(ours.data), bytearray(theirs.data)
     for data, fixups in ((mine, ours.fixups), (retail, theirs.fixups)):
@@ -311,29 +311,52 @@ def with_other_frame(unit: str, name: str) -> normalize.Ours:
     return next(one for one in normalize.Ourselves(coff.Coff.parse(data, unit)).functions if one.symbol.name == name)
 
 
-def run(args: argparse.Namespace) -> int:
-    compiled = Compiled(Index(), args.target, True)
+@dataclass
+class Pair:
+    """A function in ours and in the original."""
+    unit: str
+    name: str                               # with decoration, as our object has it
+    title: str
+    score: float | None
+    ours: normalize.Ours
+    theirs: normalize.Theirs
+
+
+def pair(target: str) -> Pair:
+    compiled = Compiled(Index(), target, True)
     if not compiled.compiled:
         raise SystemExit(f"[vc6] {compiled.name} [{compiled.unit}] has no source")
     sides = normalize.of(compiled.unit, compiled.index.image)
     if compiled.rva not in sides.pairs:
         raise SystemExit(f"[vc6] the object of {compiled.unit} has no {compiled.name}")
     ours, theirs = sides.pairs[compiled.rva], sides.theirs[compiled.rva]
-    name, replay, stream = ours.symbol.name, of(compiled.unit), il.of(compiled.unit)
-    found = next((one for one in replay.functions if one.name == name), None)
+    name = ours.symbol.name
+    return Pair(compiled.unit, name, f"{predict.readable({name})[name]} [{compiled.unit}]", compiled.score, ours, theirs)
+
+
+def first_line(stream: il.Unit, name: str) -> int:
+    """The source line that the trace counts from."""
     body = next((one for one in stream.bodies if one.name and name in (one.name, "_" + one.name, "@" + one.name)), None)
-    if found is None or body is None:
-        raise SystemExit(f"[vc6] the trace of {compiled.unit} has no {name}")
-    first = stream.lines(body)[0][1]
-    short = predict.readable({name, found.before or name})
-    print(f"[{short[name]} [{compiled.unit}] {compiled.score}%: compiled after "
-          f"{short[found.before] + ', frame ' + FRAMES[found.state] if found.before else 'nothing: it is the first'}]")
+    if body is None:
+        raise SystemExit(f"[vc6] the first pass wrote no {name}")
+    return stream.lines(body)[0][1]
+
+
+def run(args: argparse.Namespace) -> int:
+    two = pair(args.target)
+    replay, name = of(two.unit), two.name
+    first = first_line(il.of(two.unit), name)
+    found = next((one for one in replay.functions if one.name == name), None)
+    if found is None:
+        raise SystemExit(f"[vc6] the trace of {two.unit} has no {name}")
+    print(f"[{two.title} {two.score}%: compiled after "
+          f"{predict.readable({found.before})[found.before] + ', frame ' + FRAMES[found.state] if found.before else 'nothing: it is the first'}]")
     shown = dict.fromkeys(_text(one, lambda line: f"line {first + line - 1}" if line else "no line")
                           for one in found.decisions if one.outcome != "different")
     print("\n".join(f"  {text}" for text in shown) or "  no equal ends, no exits")
-    same, depends = _same(ours, theirs), any(one.depends for one in found.decisions)
-    if depends and not same:
-        other = _same(with_other_frame(compiled.unit, name), theirs)
+    agrees, depends = same(two.ours, two.theirs), any(one.depends for one in found.decisions)
+    if depends and not agrees:
+        other = same(with_other_frame(two.unit, name), two.theirs)
         print("After a function with the other kind of frame it "
               + ("is the original's code: look for what the original compiled before it." if other else
                  "is not the original's code either."))

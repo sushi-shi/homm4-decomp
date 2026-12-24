@@ -774,6 +774,16 @@ source = "src/game/wave_stream.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "mp3_stream"
+source = "src/game/mp3_stream.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "music"
+source = "src/game/music.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "bitmap_layer_cache_window"
 source = "src/game/bitmap_layer_cache_window.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
@@ -796,6 +806,86 @@ flags = "game_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "animated_window"
 source = "src/game/animated_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "combat_sounds"
+source = "src/game/combat_sounds.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "font"
+source = "src/game/font.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "standard_fonts"
+source = "src/game/standard_fonts.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "transition_mask"
+source = "src/game/transition_mask.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "transitions"
+source = "src/game/transitions.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "image_sequence"
+source = "src/game/image_sequence.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "blend_window"
+source = "src/game/blend_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "paint_surface"
+source = "src/game/paint_surface.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "help_balloon"
+source = "src/game/help_balloon.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "text_window"
+source = "src/game/text_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "text_edit_window"
+source = "src/game/text_edit_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "scroll_menu"
+source = "src/game/scroll_menu.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "surface_description"
+source = "src/game/surface_description.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "direct_surface_16"
+source = "src/game/direct_surface_16.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "direct_paint_surface"
+source = "src/game/direct_paint_surface.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "window_paint_surface"
+source = "src/game/window_paint_surface.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]

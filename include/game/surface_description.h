@@ -1,0 +1,40 @@
+// Descriptions that Direct Draw makes a surface from.
+#ifndef SURFACE_DESCRIPTION_H
+#define SURFACE_DESCRIPTION_H
+
+#include <string.h>
+
+#include <windows.h>
+#include <ddraw.h>
+
+inline void clear(DDSURFACEDESC2& description)
+{
+	memset(&description, 0, sizeof(description));
+	description.dwSize = sizeof(description);
+}
+
+struct t_surface_description : public DDSURFACEDESC2
+{
+	t_surface_description()
+	{
+		clear(*this);
+	}
+};
+
+struct t_pixel_format : public DDPIXELFORMAT
+{
+	t_pixel_format()
+	{
+		dwSize = sizeof(DDPIXELFORMAT);
+	}
+};
+
+// A surface in the memory of the computer.
+void set_bitmap_mode(DDSURFACEDESC2& description);
+void set_capabilities(DDSURFACEDESC2& description, int capabilities);
+void set_pixel_format(DDSURFACEDESC2& description, DDPIXELFORMAT& format);
+void set_primary_surface(DDSURFACEDESC2& description);
+void set_size(DDSURFACEDESC2& description, int width, int height);
+void set_surface(DDSURFACEDESC2& description, void* data_ptr, int width, int height, int pitch, DDPIXELFORMAT& format);
+
+#endif

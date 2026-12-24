@@ -62,8 +62,8 @@ VA(0x00590230, 0xf4)
 void t_bitmap_group_window::paint(t_paint_surface& surface)
 {
 	t_shared_ptr<t_abstract_bitmap<unsigned short> > bitmap = surface.get_bitmap();
-	t_screen_point                                   point(0, 0);
 	t_screen_rect                                    window_rect = surface.get_rect();
+	t_screen_point                                   point(0, 0);
 	t_screen_rect                                    rect = window_rect + m_origin;
 
 	m_bitmap->draw_to(rect, *bitmap, point);

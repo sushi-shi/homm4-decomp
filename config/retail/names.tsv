@@ -1406,7 +1406,7 @@ rva	kind	unit	name
 0x5995d0	data	-	_IID_IDirectPlay8Address
 0x5995e0	data	-	_CLSID_DirectPlay8Address
 0x5995f0	data	-	_IID_IDirectDraw7
-0x59a830	data	combat_ai_melee_action	__Nan
+0x59a830	data	-	__Nan
 0x5cf238	data	-	__TI2?AVt_streambuf_read_failure@@
 0x5cf2b0	data	-	__TI2?AVt_streambuf_write_failure@@
 0x5d0218	data	-	__TI3?AVout_of_range@std@@

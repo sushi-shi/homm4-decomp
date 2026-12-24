@@ -11,8 +11,6 @@
 #include "combat_spell.h"
 #include "counted_ptr.h"
 
-extern double const k_never_use_weight; // the name is a guess
-
 class t_abstract_combat_ai_spell_action : public t_abstract_combat_ai_action
 {
 public:

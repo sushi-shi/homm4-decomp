@@ -1,6 +1,7 @@
 // Waits until the players at the other computers have chosen the passwords for a new game.
 //
-// Partial: the names of the members are ours.
+// Evidence: the names of the class and of its functions are those of homm4-symbols, except for the private ones; the
+// members are those of the constructor (0x007da1a0) and of add_player, their names are ours.
 #ifndef PASSWORD_ENTRY_LISTENER_H
 #define PASSWORD_ENTRY_LISTENER_H
 
@@ -31,9 +32,15 @@ private:
 		bool      is_done;
 	};
 
-	bool                              m_is_cancelled;
-	std::map<t_player_color, t_entry> m_entries;
-	t_counted_ptr<t_basic_dialog>     m_dialog;
+	typedef std::map<t_player_color, t_entry> t_entry_map;
+
+	void cancel();
+	void close_dialog();
+	bool is_finished();
+
+	bool                          m_is_cancelled;
+	t_entry_map                   m_entries;
+	t_counted_ptr<t_basic_dialog> m_dialog;
 };
 
 #endif

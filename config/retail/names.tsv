@@ -25,12 +25,11 @@ rva	kind	unit	name
 0x9e2c0	function	-	??_Gt_adventure_event_update_caravan@@UAEPAXI@Z
 0x9e9f0	function	-	??_Et_adventure_event_update_caravan@@W7AEPAXI@Z
 0x13ff50	function	-	??_E?$t_bound_handler_1@Vt_army_info_window@@PAVt_button@@@@W7AEPAXI@Z
-0x18d420	function	-	?bink_exists@@YA_NV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
 0x33bdc0	function	-	?_Xran@?$bitset@$0BDI@@std@@ABEXXZ
-0x3e66d0	function	-	??0t_combat_escape_data@@QAE@XZ
-0x3e6740	function	-	?find_towns@t_combat_escape_data@@QAEXPAVt_adventure_map@@PBQAVt_creature_array@@ABUt_adv_map_point@@PBVt_town@@PBVt_ownable_garrisonable_adv_object@@@Z
-0x3e6e10	function	-	?read@t_combat_escape_data@@QAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z
-0x3e7310	function	-	?write@t_combat_escape_data@@QBE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z
+0x3e5c20	function	-	??1t_player_scroll_window@@UAE@XZ
+0x3e5f90	function	-	?bound_handler@@YA?AVt_handler@@AAVt_player_scroll_window@@P82@AEXXZ@Z
+0x3e6010	function	-	??_Et_player_scroll_window@@WBM@AEPAXI@Z
+0x3e6020	function	-	??_E?$t_bound_handler@Vt_player_scroll_window@@@@W7AEPAXI@Z
 0x3eacd0	function	-	??_E?$t_bound_handler_1@Vt_puzzle_window@@PAVt_button@@@@W7AEPAXI@Z
 0x3ed0f0	function	-	??_E?$t_bound_handler_2@Vt_quest_log_window@@PAVt_button@@H@@W7AEPAXI@Z
 0x3ed110	function	-	??_E?$t_bound_handler_2@Vt_quest_log_window@@PAVt_scrollbar@@H@@W7AEPAXI@Z
@@ -1075,6 +1074,7 @@ rva	kind	unit	name
 0x57b410	data	-	??_7t_cost_visitor@?%C:\Work\game\artifact_cost.cpp898915957@@6B@
 0x57bc34	data	-	??_7?$t_effect@Vt_cast_once_in_combat_base@t_artifact_prop@@$0DK@@t_artifact_prop@@6B@
 0x57bc54	data	-	??_7?$t_effect@Vt_combined_effect@t_artifact_prop@@$0DL@@t_artifact_prop@@6B@
+0x57c6fc	data	-	??_7t_icon_visitor@?%C:\Work\game\artifact_spell_icon.cpp2949619787@@6B@
 0x57c9d0	data	attackable_obstacle	??_8t_attackable_obstacle@@7B@
 0x57d254	data	-	??_7t_beastmaster_hut@@6B@
 0x57d3f0	data	-	??_7t_witch_hut@@6B@
@@ -1347,6 +1347,14 @@ rva	kind	unit	name
 0x58bdf4	data	-	??_8t_mana_source@@7Bt_adventure_object@@@
 0x58be00	data	-	??_8t_mana_source@@7Bt_abstract_stationary_adv_object@@@
 0x58c3a0	data	-	?k_material_value@@3QBHB
+0x58c3dc	data	-	??_7t_material_pile@@6Bt_adv_object_map_info@@@
+0x58c41c	data	-	??_7t_material_pile@@6B@
+0x58c558	data	-	??_8t_material_pile@@7Bt_adventure_object@@@
+0x58c564	data	-	??_8t_material_pile@@7Bt_abstract_stationary_adv_object@@@
+0x58c574	data	-	??_7t_random_material_pile@@6Bt_adv_object_map_info@@@
+0x58c5b4	data	-	??_7t_random_material_pile@@6B@
+0x58c6f0	data	-	??_8t_random_material_pile@@7Bt_adventure_object@@@
+0x58c6fc	data	-	??_8t_random_material_pile@@7Bt_abstract_stationary_adv_object@@@
 0x58cbe8	data	-	??_7t_mine@@6Bt_adv_object_map_info@@@
 0x58cc28	data	-	??_7t_mine@@6B@
 0x58cda8	data	-	??_8t_mine@@7B@
@@ -1404,6 +1412,8 @@ rva	kind	unit	name
 0x58e9d0	data	-	??_7t_play_combat_walk@@6B@
 0x58eb54	data	player	??_7t_player@@6Bt_counted_object@@@
 0x58eb5c	data	player	??_7t_player@@6Bt_abstract_grail_data_source@@@
+0x58ebe4	data	-	??_7t_player_scroll_window@@6Bt_counted_object@@@
+0x58ebec	data	-	??_7t_player_scroll_window@@6Bt_idle_processor@@@
 0x58edb8	data	-	??_7t_puzzle_window@@6Bt_adventure_frame_listener@@@
 0x58ee94	data	-	??_7t_quest_log_window@@6Bt_adventure_frame_listener@@@
 0x58f1f4	data	-	??_7t_quest_site@@6Bt_adv_object_map_info@@@
@@ -2268,6 +2278,7 @@ rva	kind	unit	name
 0x6ba030	data	dialog_score	_k_tile_size
 0x6ba050	data	dialog_teleporter_entrance	_k_tile_size
 0x6ba3b0	data	dialog_view_world	_k_tile_size
+0x6ba4e0	data	discrete_event	_k_tile_size
 0x6ba618	data	draw_adventure_tile	_k_metatile_size
 0x6ba620	data	draw_adventure_tile	_k_tile_size
 0x6ba630	data	draw_terrain	_k_metatile_size
@@ -2316,6 +2327,10 @@ rva	kind	unit	name
 0x6bdc28	data	high_scores	__Wios_init
 0x6bdc29	data	high_scores	__Ios_init
 0x6bdc88	data	hire_hero_dialog	_k_tile_size
+0x6bdce8	data	-	?_Nilrefs@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$t_counted_ptr@Vt_help_block@@@@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$t_counted_ptr@Vt_help_block@@@@Ut_string_insensitive_less@@V?$allocator@V?$t_counted_ptr@Vt_help_block@@@@@2@@2@Ut_string_insensitive_less@@V?$allocator@V?$t_counted_ptr@Vt_help_block@@@@@2@@std@@1IA
+0x6bdcec	data	-	?_Nil@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$t_counted_ptr@Vt_help_block@@@@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$t_counted_ptr@Vt_help_block@@@@Ut_string_insensitive_less@@V?$allocator@V?$t_counted_ptr@Vt_help_block@@@@@2@@2@Ut_string_insensitive_less@@V?$allocator@V?$t_counted_ptr@Vt_help_block@@@@@2@@std@@1PAU_Node@12@A
+0x6bdcf0	data	-	?_Nilrefs@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$t_counted_ptr@Ut_item_help@@@@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$t_counted_ptr@Ut_item_help@@@@Ut_string_insensitive_less@@V?$allocator@V?$t_counted_ptr@Ut_item_help@@@@@2@@2@Ut_string_insensitive_less@@V?$allocator@V?$t_counted_ptr@Ut_item_help@@@@@2@@std@@1IA
+0x6bdcf4	data	-	?_Nil@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$t_counted_ptr@Ut_item_help@@@@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$t_counted_ptr@Ut_item_help@@@@Ut_string_insensitive_less@@V?$allocator@V?$t_counted_ptr@Ut_item_help@@@@@2@@2@Ut_string_insensitive_less@@V?$allocator@V?$t_counted_ptr@Ut_item_help@@@@@2@@std@@1PAU_Node@12@A
 0x6bdcf8	data	-	??_B?1???g_default_body_ref@?$t_copy_on_write_ptr@V?$vector@Ut_isometric_map_row_data@@$E@@9@51
 0x6bde28	data	kingdom_overview_window	_k_tile_size
 0x6bde40	data	lighthouse	_k_tile_size
@@ -2375,6 +2390,7 @@ rva	kind	unit	name
 0x6be790	data	mass_spell	_k_unknown_battlefield_size_1
 0x6be798	data	mass_spell	_k_battlefield_size
 0x6be7a0	data	mass_spell	_k_tile_size
+0x6be868	data	material_pile	_k_tile_size
 0x6bf888	data	metatile_map	_k_metatile_size
 0x6bf890	data	metatile_map	_k_tile_size
 0x6bf898	data	metatile_texture	_k_metatile_size
@@ -2942,3 +2958,4 @@ rva	kind	unit	name
 0x6d42c0	data	battlefield_terrain_map	?g_default_body_ref@?$t_copy_on_write_ptr@Ut_transition_info@t_abstract_tile@@@@0V?$t_default_body_ref@Ut_transition_info@t_abstract_tile@@@copy_on_write_ptr_details@@A
 0x6d42c4	data	-	??_B?1???g_default_body_ref@?$t_copy_on_write_ptr@Ut_transition_info@t_abstract_tile@@@@$D@@9@51
 0x6d4300	data	-	??_B?1???id@?$ctype@G@std@@$D@@9@51
+0x6aed20	data	-	?k_text_communications_failure@@3Vt_external_string@@B

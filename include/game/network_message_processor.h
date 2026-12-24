@@ -11,6 +11,7 @@ class t_external_string;
 class t_network_message;
 
 extern t_external_string const k_waiting_for_remote_player; // the text of a dialog that waits for the answer
+extern t_external_string const k_text_communications_failure;
 
 class t_network_message_processor
 {

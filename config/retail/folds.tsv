@@ -1631,6 +1631,7 @@ rva	name	reason
 0x110220	??1?$t_basic_isometric_map@Vt_isometric_tile_map_base@@Ut_combat_path_blockage@@@@IAE@XZ	equal bodies and references; the copy that was kept stands in battlefield
 0x110220	??1?$t_basic_isometric_map@Vt_isometric_tile_map_base@@Ut_combat_path_data@@@@IAE@XZ	equal bodies and references; the copy that was kept stands in ai_combat_data_cache
 0x110220	??1?$t_basic_isometric_map@Vt_isometric_tile_map_base@@_N@@IAE@XZ	equal bodies and references; the copy that was kept stands in battlefield
+0x110220	??1?$t_basic_isometric_map@Vt_isometric_tile_map_base@@Ut_obstacle_placer_data@@@@IAE@XZ	equal bodies and references; the copy that was kept stands in battlefield
 0x110900	?insert@?$list@Ut_map_point_2d@@V?$allocator@Ut_map_point_2d@@@std@@@std@@QAE?AViterator@12@V312@ABUt_map_point_2d@@@Z	equal bodies and references; the copy that was kept stands in adventure_frame
 0x110900	?insert@?$list@Ut_obstacle_weight@@V?$allocator@Ut_obstacle_weight@@@std@@@std@@QAE?AViterator@12@V312@ABUt_obstacle_weight@@@Z	equal bodies and references; the copy that was kept stands in adventure_frame
 0x110900	?insert@?$list@Ut_skill@@V?$allocator@Ut_skill@@@std@@@std@@QAE?AViterator@12@V312@ABUt_skill@@@Z	equal bodies and references; the copy that was kept stands in adventure_frame
@@ -2135,6 +2136,7 @@ rva	name	reason
 0x1801a0	?insert@?$list@V?$t_counted_ptr@Vt_stationary_adventure_object@@@@V?$allocator@V?$t_counted_ptr@Vt_stationary_adventure_object@@@@@std@@@std@@QAE?AViterator@12@V312@ABV?$t_counted_ptr@Vt_stationary_adventure_object@@@@@Z	equal bodies and references; the copy that was kept stands in battlefield
 0x1801a0	?insert@?$list@V?$t_counted_ptr@Vt_stationary_combat_object@@@@V?$allocator@V?$t_counted_ptr@Vt_stationary_combat_object@@@@@std@@@std@@QAE?AViterator@12@V312@ABV?$t_counted_ptr@Vt_stationary_combat_object@@@@@Z	equal bodies and references; the copy that was kept stands in battlefield
 0x1801a0	?insert@?$list@V?$t_counted_ptr@Vt_window@@@@V?$allocator@V?$t_counted_ptr@Vt_window@@@@@std@@@std@@QAE?AViterator@12@V312@ABV?$t_counted_ptr@Vt_window@@@@@Z	equal bodies and references; the copy that was kept stands in battlefield
+0x1801a0	?insert@?$list@V?$t_counted_ptr@Ut_creature_influence@@@@V?$allocator@V?$t_counted_ptr@Ut_creature_influence@@@@@std@@@std@@QAE?AViterator@12@V312@ABV?$t_counted_ptr@Ut_creature_influence@@@@@Z	equal bodies and references; the copy that was kept stands in battlefield
 0x180200	?_Construct@std@@YAXPAU?$pair@$$CBUt_key@t_combat_random_number_generator@@H@1@ABU21@@Z	equal bodies and references; the copy that was kept stands in battlefield
 0x180200	?_Construct@std@@YAXPAU?$pair@$$CBUt_level_map_point_2d@@PBVt_adv_ferry@@@1@ABU21@@Z	equal bodies and references; the copy that was kept stands in battlefield
 0x180200	?_Construct@std@@YAXPAUt_adv_map_point@@ABU2@@Z	equal bodies and references; the copy that was kept stands in actor_sequence
@@ -2699,6 +2701,7 @@ rva	name	reason
 0x39b290	??4?$t_cached_ptr@Vt_dialog_box_bitmaps@@@@QAEAAV0@ABV0@@Z	equal bodies and references; the copy that was kept stands in combat_window
 0x39b290	??4?$t_cached_ptr@Vt_metatile_texture@@@@QAEAAV0@ABV0@@Z	equal bodies and references; the copy that was kept stands in metatile_texture_cache
 0x39b290	??4?$t_cached_ptr@Vt_sound@@@@QAEAAV0@ABV0@@Z	equal bodies and references; the copy that was kept stands in combat_window
+0x39b290	??4?$t_cached_ptr@Vt_compound_object_model@@@@QAEAAV0@ABV0@@Z	equal bodies and references; the copy that was kept stands in combat_window
 0x39b660	??1t_metatile_texture_24@@QAE@XZ	equal bodies and references; the copy that was kept stands in metatile_texture_cache
 0x39f700	??1t_local_pixel_mask_viewer@?%C:\Work\game\draw_adventure_tile.cpp2052412997@@UAE@XZ	equal bodies and references; the copy that was kept stands in mini_map_renderer
 0x39f700	??1t_passability_color_maintainer@?%C:\Work\game\map_renderer.cpp1786729068@@UAE@XZ	equal bodies and references; the copy that was kept stands in mini_map_renderer

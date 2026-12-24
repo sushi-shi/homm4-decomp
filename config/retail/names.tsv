@@ -1015,6 +1015,9 @@ rva	kind	unit	name
 0x578bdc	data	-	??_8t_adv_windmill@@7Bt_abstract_stationary_adv_object@@@
 0x578bf0	data	adventure_ai	_k_pi
 0x578bf8	data	adventure_ai	_k_forbidden_value
+0x578c10	data	adventure_ai	_k_hero_bonus
+0x578c14	data	adventure_ai	_k_attacker_effectiveness
+0x578c18	data	adventure_ai	_k_defender_effectiveness
 0x578c1c	data	adventure_ai	__real@4@3ffe8000000000000000
 0x578dd4	data	-	??_8t_ai_army@@7B@
 0x578df4	data	-	??_8?$basic_ofstream@DU?$char_traits@D@std@@@std@@7B@

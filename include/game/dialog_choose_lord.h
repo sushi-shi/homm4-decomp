@@ -17,6 +17,7 @@
 
 class t_abstract_town;
 class t_button;
+class t_external_string;
 class t_hero;
 class t_town_window;
 
@@ -57,5 +58,7 @@ private:
 	t_counted_ptr<t_scrollbar>   m_scrollbar;
 	t_abstract_town*             m_town;
 };
+
+extern t_external_string const k_choose_lord_title;
 
 #endif

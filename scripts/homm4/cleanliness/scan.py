@@ -195,6 +195,10 @@ class Scan:
             self.site("0 or 1 as bool", "", cursor)
         elif kind in NUMBERS and inner.kind == K.CXX_BOOL_LITERAL_EXPR:
             equal = above and above[-1].kind == K.BINARY_OPERATOR and above[-1].binary_operator.name in COMPARE
+            if above and above[-1].kind == K.BINARY_OPERATOR and not equal:
+                target = next(iter(above[-1].get_children())).referenced
+                if target and target.kind == K.FIELD_DECL and target.is_bitfield() and target.get_bitfield_width() == 1:
+                    return
             self.site("true or false as number", "compared" if equal else "stored", cursor)
         elif kind in NUMBERS and is_enum(inner.type) and above and not self.is_count(inner):
             parent = above[-1]

@@ -91,7 +91,32 @@ def several(rows: list[tuple], what) -> list[list[tuple]]:
     return [list(group.values()) for group in groups.values() if len(group) > 1]
 
 
+def claimed(file: str, line: int) -> bool:
+    """The declaration has an address of its own in the game: a claim stands right above it."""
+    return line > 1 and re.match(r"\s*(VA|DATA)\(", scan.texts()[ROOT / file].split("\n")[line - 2]) is not None
+
+
+def known() -> set[str]:
+    """`class::function` for every function of the debug build, constructors as `class::class`, others as `unit::function`."""
+    operators = {"?4": "=", "?5": ">>", "?6": "<<", "?8": "==", "?9": "!=", "?R": "()", "?Y": "+=", "?Z": "-="}
+    found = set()
+    for table in ("shapes.tsv", "functions.tsv"):
+        for row in tsv.read(tables.SYMBOLS / table):
+            if parts := re.match(r"\?(\?[0-9A-Z]|\w+@)(?:(?:\?\$)?(\w+)@)?", row["name"]):
+                name, owner = parts[1], parts[2] or row["unit"]
+                found.add(f"{owner}::" + (owner if name == "?0" else "~" + owner if name == "?1" else
+                                          "operator" + operators[name] if name in operators else name.strip("@")))
+    return found
+
+
 def twice(records: dict[str, list], sites: dict[str, list]) -> None:
+    ours = known()
+
+    def original(row: tuple) -> bool:
+        """The game or the debug build has this copy, so the original wrote it twice as well."""
+        owner, _, name = re.sub(r"<.*?>", "", row[0]).rpartition("::")
+        return claimed(row[2], row[3]) or f"{owner.split('::')[-1].strip('-') or Path(row[2]).stem}::{name}" in ours
+
     def add(kind: str, detail: str, group: list[tuple]) -> None:
         files = ", ".join(sorted({f"{Path(file).name}:{line}" for _, _, file, line in group}))
         for name, _, file, line in sorted(group, key=lambda row: row[2:])[1:]:
@@ -109,13 +134,19 @@ def twice(records: dict[str, list], sites: dict[str, list]) -> None:
             if len({name for name, _ in json.loads(one[1])} & {name for name, _ in json.loads(other[1])}) > 1:
                 add("same enum twice", "", [one, other])
     for group in several(records["constant"], lambda row: (row[0].split("::")[-1], row[1]) if "version" not in row[0] else None):
+        if all(claimed(*row[2:]) for row in group):
+            continue
         add("same constant twice", "text" if '"' in group[0][1] else "value", group)
     for group in several(records["table"], lambda row: row[1]):
+        if all(claimed(*row[2:]) for row in group):
+            continue
         add("same table twice", "", group)
     for group in several(records["function"], lambda row: row[1] if row[1].count(" ") >= 14 else None):
         owners, names = zip(*(re.sub(r"<.*?>", "", row[0]).rpartition("::")[::2] for row in group))
-        if len(set(zip(owners, names))) == 1 and owners[0] not in ("", "-"):
+        if len(set(zip(owners, names))) == 1 and (owners[0] not in ("", "-") or len({row[2] for row in group}) == 1):
             continue                                        # overloads, for const and not const above all
+        if all(map(original, group)):
+            continue
         free = all(owner in ("", "-") for owner in owners)
         add("same function twice", ("free" if free else "member") + (", same name" if len(set(names)) == 1 else ""), group)
     sites["declared in a source"] += [("variable" if "extern" in text and "(" not in text else "function", file, line, name)

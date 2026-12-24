@@ -5,6 +5,8 @@
 #include "button_group.h"
 #include "dialog_options_base.h"
 
+class t_external_string;
+
 class t_options_dialog : public t_dialog_options_base
 {
 public:
@@ -46,5 +48,7 @@ protected:
 	bool           m_show_coordinates;
 	bool           m_show_move_path;
 };
+
+extern t_external_string const k_text_ok;
 
 #endif

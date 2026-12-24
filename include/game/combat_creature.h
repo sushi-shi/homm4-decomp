@@ -353,7 +353,12 @@ public:
 	bool                     get_poison_checked() const;
 	t_map_point_3d           get_position_in_tower(t_stationary_combat_object* tower) const;
 	t_combat_cursor_mode     get_preferred_action() const;
-	int                      get_range_factor(t_map_point_2d const& target) const;
+	int                      get_range_factor(t_map_point_2d const& target) const
+	{
+		int distance = get_edge_distance(target) >> 4;
+
+		return get_range_effect(distance, false);
+	}
 	int                      get_ranged_damage(t_combat_creature const& target, int damage_taken, int previous_damage) const;
 	int                      get_remaining_hitpoints() const;
 	double                   get_retaliation_weight_reduction(bool ranged) const

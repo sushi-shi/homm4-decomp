@@ -37,9 +37,11 @@
 
 class t_abstract_combat_object;
 class t_abstract_grail_data_source;
+class t_attack_angle_list;
 class t_attackable_object;
 class t_attackable_obstacle;
 class t_battlefield_window;
+class t_castle_gate;
 class t_combat_action_message;
 class t_combat_actor;
 class t_combat_context;
@@ -134,6 +136,7 @@ public:
 	void                                add(t_combat_creature* creature);
 	void                                add_prompt(t_combat_creature& creature, std::string const& text);
 	void                                begin_action(bool);
+	bool                                begin_move(t_map_point_2d const& position); // of the creature that has to act
 	void                                begin_ranged_attack(t_combat_creature* target);
 	void                                begin_ranged_attack(t_map_point_2d const& target);
 	void                                begin_spell(t_combat_creature const* target);
@@ -192,8 +195,15 @@ public:
 	void                                added(t_attackable_obstacle* obstacle);
 	int                                 compute_terrain_height(t_map_point_2d const& position) const; // in parts of a cell
 	int                                 compute_terrain_height(t_map_point_2d const& position, t_map_point_2d const& size) const;
+	// What the wall does between two points in parts of a cell.
+	t_wall_bonus                        crosses_wall(t_map_point_2d const& start, t_map_point_2d const& end) const;
+	void                                defend(); // ends the turn of the creature
+	bool                                gate_is_blocked() const; // by a creature that stands in it
+	bool                                gate_is_open() const;
 	t_combat_creature*                  get_acting_creature() const;
 	bool                                get_acting_side() const; // true for the defender
+	void                                get_attack_angles(t_combat_creature const& creature, t_attackable_object const& target,
+	                                                      t_attack_angle_list& result) const;
 	t_combat_creature_list              get_area_targets(t_map_point_2d const& point, int radius, bool is_fire) const;
 	t_creature_array**                  get_armies()
 	{
@@ -208,7 +218,15 @@ public:
 	{
 		return m_base_height;
 	}
+	int                                 get_castle_level() const
+	{
+		return m_castle_level;
+	}
 	double                              get_castle_wall_bonus() const;
+	t_counted_ptr<t_castle_gate>        get_gate() const
+	{
+		return m_gate;
+	}
 	t_battlefield_cell&                 get_cell(t_map_point_2d const& position)
 	{
 		return m_map.get(t_level_map_point_2d(position, 0));
@@ -262,13 +280,9 @@ public:
 	{
 		return (*m_random)(creature_id_1, creature_id_2, purpose);
 	}
-	int                                 get_random(int maximum, int creature_id_1, int creature_id_2, int purpose) const
+	t_combat_random_number_generator&   get_random() const
 	{
-		return (*m_random)(maximum, creature_id_1, creature_id_2, purpose);
-	}
-	double                              get_random(double maximum, int id_1, int id_2, int purpose) const
-	{
-		return (*m_random)(maximum, id_1, id_2, purpose);
+		return *m_random;
 	}
 	int                                 get_random(int minimum, int maximum, int creature_id_1, int creature_id_2, int purpose) const
 	{
@@ -302,6 +316,7 @@ public:
 	void                                invalidate(t_abstract_combat_object& object) const;
 	bool                                is_computer_controlled(bool defender) const;
 	bool                                is_computer_controlled(t_combat_creature const& creature) const;
+	bool                                is_in_castle(t_map_point_2d const& position) const;
 	bool                                is_sea_battle() const
 	{
 		return m_is_sea_battle;
@@ -361,6 +376,7 @@ public:
 	void                                set_creature_drawing_order(t_combat_creature& creature);
 	void                                removed(t_attackable_obstacle* obstacle);
 	void                                set_drawing_order(t_abstract_combat_object& object);
+	void                                move_to_attack(t_abstract_combat_object* target, t_map_point_2d const& position, bool returns);
 	void                                set_retreat_checked(bool defender, bool checked)
 	{
 		m_retreat_checked[defender] = checked;
@@ -388,6 +404,7 @@ public:
 	}
 	t_screen_point                      subcell_to_screen_point(t_map_point_3d const& position) const;
 	void                                surrender(); // of the side that has to act
+	void                                wait_action(); // lets the creature act later in the turn
 	void                                unstamp(t_abstract_combat_object* object, t_combat_footprint const& footprint,
 	                                            t_map_point_2d const& position);
 	void                                update_state();
@@ -399,13 +416,17 @@ private:
 	t_creature_array*                             m_armies[2];
 	unsigned char                                 m_unknown_034[0x50 - 0x34];
 	int                                           m_base_height;
-	unsigned char                                 m_unknown_054[0x68 - 0x54];
+	unsigned char                                 m_unknown_054[0x60 - 0x54];
+	int                                           m_castle_level;
+	int                                           m_wall_row;
 	t_isometric_map<t_battlefield_cell>           m_map;
 	unsigned char                                 m_unknown_08c[0xd0 - 0x68 - sizeof(t_isometric_map<t_battlefield_cell>)];
 	t_combat_creature_list                        m_creatures;
 	unsigned char                                 m_unknown_0dc[0xe8 - 0xdc];
 	mutable t_ai_combat_data_cache                m_data_cache;
-	unsigned char                                 m_unknown_0ec[0x350 - 0xe8 - sizeof(t_ai_combat_data_cache)];
+	unsigned char                                 m_unknown_0ec[0x340 - 0xe8 - sizeof(t_ai_combat_data_cache)];
+	t_counted_ptr<t_castle_gate>                  m_gate;
+	unsigned char                                 m_unknown_344[0x350 - 0x344];
 	std::string                                   m_help_text;
 	unsigned char                                 m_unknown_360[0x36c - 0x360];
 	bool                                          m_is_sea_battle;

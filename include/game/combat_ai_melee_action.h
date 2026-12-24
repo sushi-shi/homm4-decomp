@@ -32,8 +32,8 @@ public:
 		return m_unreachable;
 	}
 
-protected:
-	double get_action_weight(t_combat_ai const& ai, bool target_retaliates) const;
+private:
+	double get_action_weight(t_combat_ai const& ai, bool target_retaliates);
 
 	t_attack_angle                          m_attack_angle;
 	bool                                    m_is_obstructed; // something that stands in the way has to go first

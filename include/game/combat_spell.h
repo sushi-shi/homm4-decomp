@@ -49,7 +49,7 @@ public:
 	std::string                      get_action_text(bool mirrored) const;
 	t_spell                          get_spell() const
 	{
-		return m_spell;
+		return m_cast_spell;
 	}
 	t_artifact_type                  get_artifact_type() const
 	{

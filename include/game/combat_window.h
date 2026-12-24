@@ -53,12 +53,10 @@ public:
 	{
 		return m_is_network_game;
 	}
-	// Whether the side is played on another computer. The name is a guess.
-	bool is_remote(bool defender) const
+	// Whether the side is played on this computer. The name is a guess.
+	bool is_local(bool defender) const
 	{
-		if (defender)
-			return !m_remote_is_attacker && m_is_network_game;
-		return m_remote_is_attacker;
+		return defender ? m_is_defender || !m_is_network_game : !m_is_defender;
 	}
 	void load_game();
 	bool net_request_surrender(); // true if the other player accepts
@@ -79,7 +77,7 @@ private:
 	bool                            m_declined_retreat;
 	unsigned char                   m_unknown_14d[0x158 - 0x14d];
 	bool                            m_is_network_game;
-	bool                            m_remote_is_attacker; // of a network game
+	bool                            m_is_defender; // the player of this computer, in a network game
 	t_counted_ptr<t_army>           m_new_army;
 	unsigned char                   m_unknown_160[0x174 - 0x160];
 	unsigned long                   m_remote_opponent_player_id;

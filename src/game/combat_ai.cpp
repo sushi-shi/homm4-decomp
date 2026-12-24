@@ -47,14 +47,18 @@ public:
 	t_suggest_retreat_done_listener(t_battlefield& battlefield, t_combat_window* window);
 	~t_suggest_retreat_done_listener();
 
-	bool wait() // false if the combat goes on
+	bool get_result() const // false if the combat goes on
 	{
-		while (!m_done)
-		{
-			::process_message();
-			m_window->process_retreat_messages();
-		}
 		return m_result;
+	}
+	bool is_done() const
+	{
+		return m_done;
+	}
+	void process()
+	{
+		::process_message();
+		m_window->process_retreat_messages();
 	}
 
 	virtual void on_combat_terminated();
@@ -70,11 +74,9 @@ private:
 
 VA(0x005df850, 0x103)
 t_suggest_retreat_done_listener::t_suggest_retreat_done_listener(t_battlefield& battlefield, t_combat_window* window)
-	: m_battlefield(battlefield), m_window(window)
+	: m_result(false), m_battlefield(battlefield), m_window(window), m_done(false),
+	  m_player_id(window->get_remote_opponent_player_id())
 {
-	m_result = false;
-	m_done = false;
-	m_player_id = window->get_remote_opponent_player_id();
 	get_network_manager()->add_message_processor(this);
 	window->add_termination_listener(this);
 	if (window->declined_retreat())
@@ -112,7 +114,7 @@ bool t_suggest_retreat_done_listener::process_message(t_counted_ptr<t_network_me
 			m_result = true;
 			m_done = true;
 		}
-		break;
+		return false;
 	}
 	return false;
 }
@@ -133,7 +135,7 @@ void t_abstract_combat_ai_action::set_weight(double weight, int id_1, int id_2, 
 	if (weight == std::numeric_limits<double>::quiet_NaN())
 		m_random_weight = 0.0;
 	else
-		m_random_weight = m_battlefield.get_random(weight * 0.15, id_1, id_2, purpose);
+		m_random_weight = m_battlefield.get_random()(weight * 0.15, id_1, id_2, purpose);
 }
 
 VA(0x005dfc30, 0x125)
@@ -172,119 +174,128 @@ void t_combat_ai::generate_ranged()
 
 	bool has_large_area = m_actor.has_ability(k_ability_large_area_effect);
 
-	if (!m_actor.has_ability(k_ability_area_effect) && !has_large_area)
+	if (m_actor.has_ability(k_ability_area_effect) || has_large_area)
 	{
-		t_combat_creature_list::iterator iter;
+		typedef std::map<int, t_counted_ptr<t_area_effect_point> > t_range_map;
 
-		for (iter = battlefield.creatures_begin(); iter != battlefield.creatures_end(); iter++)
+		t_area_effect_shape                     shape
+			= has_large_area ? k_area_effect_shape_large_ranged_attack : k_area_effect_shape_ranged_attack;
+		t_area_effect_point_set const&          base_set
+			= battlefield.get_data_cache().get_base_area_effect_point_set(shape, is_hero_or_catapult(m_actor));
+		t_area_effect_point_set                 best_set;
+		t_area_effect_point_set::const_iterator base_iter;
+		t_area_effect_point_set::iterator       best_iter;
+
+		for (base_iter = base_set.begin(); base_iter != base_set.end(); base_iter++)
 		{
-			t_counted_ptr<t_combat_creature> target = *iter;
+			t_area_effect_point const&            base_point = **base_iter;
+			t_combat_creature_set const&          creatures = base_point.get_affected_list();
+			t_combat_creature_set::const_iterator creature_iter;
+			bool                                  has_enemies = false;
 
-			if (target->belongs_to_defender() == m_actor.get_controller() || target->get_number() == 0)
+			for (creature_iter = creatures.begin(); !has_enemies && creature_iter != creatures.end(); creature_iter++)
+			{
+				if ((*creature_iter)->belongs_to_defender() != m_actor.get_controller())
+					has_enemies = true;
+			}
+			if (!has_enemies)
 				continue;
-			if (target->is_active(k_spell_sanctuary) || m_actor.check_cowardice(*target))
-				continue;
 
-			int range_factor = battlefield.get_range_factor(m_actor, *target);
+			t_range_map                         points_by_range;
+			t_map_point_2d_list const&          points = base_point.get_point_list();
+			t_map_point_2d_list::const_iterator point_iter;
 
-			if (range_factor == 0)
-				continue;
+			for (point_iter = points.begin(); point_iter != points.end(); point_iter++)
+			{
+				t_map_point_2d const& point = *point_iter;
+				t_ranged_result       result;
 
-			t_counted_ptr<t_abstract_combat_ai_action> action
-				= new t_combat_ai_ranged_single_action(battlefield, target, range_factor);
+				if (!battlefield.can_see_cell(m_actor, point, result))
+					continue;
+
+				int range_factor = m_actor.get_range_factor(point);
+
+				if (result == k_ranged_result_behind_wall)
+					range_factor *= 2;
+
+				t_range_map::value_type                entry(range_factor, t_counted_ptr<t_area_effect_point>());
+				std::pair<t_range_map::iterator, bool> insertion = points_by_range.insert(entry);
+				t_counted_ptr<t_area_effect_point>&    new_point = insertion.first->second;
+
+				if (new_point == 0)
+				{
+					new_point = new t_area_effect_point;
+					new_point->set_range_factor(range_factor);
+				}
+				new_point->add_point(point);
+			}
+
+			t_range_map::iterator range_iter = points_by_range.begin();
+
+			for (; range_iter != points_by_range.end(); range_iter++)
+			{
+				t_counted_ptr<t_area_effect_point> new_point = range_iter->second;
+
+				best_iter = best_set.begin();
+
+				bool is_worse = false;
+
+				while (!is_worse && best_iter != best_set.end())
+				{
+					t_area_effect_point const& best_point = **best_iter;
+
+					if (best_point.get_range_factor() != new_point->get_range_factor())
+					{
+						best_iter++;
+						continue;
+					}
+					if (area_effect_point_is_better(best_point, base_point))
+					{
+						is_worse = true;
+						continue;
+					}
+					if (area_effect_point_is_better(base_point, best_point))
+						best_iter = best_set.erase(best_iter);
+					else
+						best_iter++;
+				}
+				if (is_worse)
+					continue;
+				for (creature_iter = creatures.begin(); creature_iter != creatures.end(); creature_iter++)
+					new_point->add_creature(*creature_iter);
+				best_set.insert(new_point);
+			}
+		}
+		for (best_iter = best_set.begin(); best_iter != best_set.end(); best_iter++)
+		{
+			t_counted_ptr<t_abstract_combat_ai_action> action = new t_combat_ai_ranged_area_action(battlefield, *best_iter);
 
 			consider_action(action);
 		}
 		return;
 	}
 
-	t_area_effect_shape            shape = has_large_area ? k_area_effect_shape_large_ranged_attack : k_area_effect_shape_ranged_attack;
-	bool                           is_fire = is_hero_or_catapult(m_actor);
-	t_area_effect_point_set const& base_points = battlefield.get_data_cache().get_base_area_effect_point_set(shape, is_fire);
-	t_area_effect_point_set        points;
-	t_area_effect_point_set::const_iterator base_iter;
+	t_combat_creature_list::iterator iter;
 
-	for (base_iter = base_points.begin(); base_iter != base_points.end(); ++base_iter)
+	for (iter = battlefield.creatures_begin(); iter != battlefield.creatures_end(); iter++)
 	{
-		t_area_effect_point const&            base_point = **base_iter;
-		bool                                  has_enemies = false;
-		t_combat_creature_set::const_iterator creature;
+		t_counted_ptr<t_combat_creature> target = *iter;
 
-		for (creature = base_point.get_affected_list().begin();
-		     !has_enemies && creature != base_point.get_affected_list().end(); ++creature)
-		{
-			if ((*creature)->belongs_to_defender() != m_actor.get_controller())
-				has_enemies = true;
-		}
-		if (!has_enemies)
+		if (target->belongs_to_defender() == m_actor.get_controller())
+			continue;
+		if (target->get_number() == 0)
+			continue;
+		if (target->is_active(k_spell_sanctuary))
+			continue;
+		if (m_actor.check_cowardice(*target))
 			continue;
 
-		typedef std::map<int, t_counted_ptr<t_area_effect_point> > t_range_map;
+		int range_factor = battlefield.get_range_factor(m_actor, *target);
 
-		t_range_map                         points_by_range;
-		t_map_point_2d_list::const_iterator cell;
+		if (range_factor == 0)
+			continue;
 
-		for (cell = base_point.get_point_list().begin(); cell != base_point.get_point_list().end(); ++cell)
-		{
-			t_ranged_result result;
-
-			if (!battlefield.can_see_cell(m_actor, *cell, result))
-				continue;
-
-			int range_factor = m_actor.get_range_effect(m_actor.get_edge_distance(*cell) >> 4, false);
-
-			if (result == k_ranged_result_behind_wall)
-				range_factor *= 2;
-
-			t_range_map::value_type                entry(range_factor, t_counted_ptr<t_area_effect_point>());
-			std::pair<t_range_map::iterator, bool> insertion = points_by_range.insert(entry);
-			t_counted_ptr<t_area_effect_point>&    point = insertion.first->second;
-
-			if (point == 0)
-			{
-				point = new t_area_effect_point;
-				point->set_range_factor(range_factor);
-			}
-			point->add_point(*cell);
-		}
-
-		t_range_map::iterator range_iter;
-
-		for (range_iter = points_by_range.begin(); range_iter != points_by_range.end(); ++range_iter)
-		{
-			t_counted_ptr<t_area_effect_point> point = range_iter->second;
-			t_area_effect_point_set::iterator  other = points.begin();
-
-			while (other != points.end())
-			{
-				t_area_effect_point const& other_point = **other;
-
-				if (other_point.get_range_factor() == point->get_range_factor())
-				{
-					if (area_effect_point_is_better(other_point, base_point))
-						break;
-					if (area_effect_point_is_better(base_point, other_point))
-					{
-						other = points.erase(other);
-						continue;
-					}
-				}
-				++other;
-			}
-			if (other == points.end())
-			{
-				for (creature = base_point.get_affected_list().begin(); creature != base_point.get_affected_list().end(); ++creature)
-					point->add_creature(*creature);
-				points.insert(point);
-			}
-		}
-	}
-
-	t_area_effect_point_set::iterator iter;
-
-	for (iter = points.begin(); iter != points.end(); ++iter)
-	{
-		t_counted_ptr<t_abstract_combat_ai_action> action = new t_combat_ai_ranged_area_action(battlefield, *iter);
+		t_counted_ptr<t_abstract_combat_ai_action> action = new t_combat_ai_ranged_single_action(battlefield, target, range_factor);
 
 		consider_action(action);
 	}
@@ -308,9 +319,8 @@ void t_combat_ai::generate_spell()
 		t_action_list actions;
 
 		actions = combat_spell->generate_combat_ai_action_list(*this);
-		if (actions.empty())
-			continue;
-		consider_action(get_best_of_list(actions));
+		if (!actions.empty())
+			consider_action(get_best_of_list(actions));
 	}
 }
 
@@ -329,13 +339,11 @@ t_counted_ptr<t_abstract_combat_ai_action> t_combat_ai::get_best_of_list(t_actio
 	t_counted_ptr<t_abstract_combat_ai_action> best;
 	t_action_list::iterator                    iter;
 
-	for (iter = list.begin(); iter != list.end(); ++iter)
+	for (iter = list.begin(); iter != list.end(); iter++)
 	{
 		t_counted_ptr<t_abstract_combat_ai_action> action = *iter;
 
-		if (action->get_never_use(*this))
-			continue;
-		if (best == 0 || action->get_weight(*this) > best->get_weight(*this))
+		if (!action->get_never_use(*this) && (best == 0 || action->get_weight(*this) > best->get_weight(*this)))
 			best = action;
 	}
 	return best;
@@ -414,16 +422,16 @@ double t_combat_ai::would_interfere(t_combat_creature const& creature, t_combat_
 
 	int half_size = target.get_half_footprint_size();
 
-	center = target.get_footprint_center(position);
+	center = position;
+	center <<= 4;
+	center.row += half_size;
+	center.column += target.get_half_footprint_size();
 	if (creature.is_friendly(target))
 		return 0.0;
 	if (!creature.is_alive())
 		return 0.0;
-	if (creature.is_active(k_spell_frozen))
-		return 0.0;
-	if (creature.is_active(k_spell_stun))
-		return 0.0;
-	if (!ignore_blindness && creature.is_active(k_spell_blind))
+	if (creature.is_active(k_spell_frozen) || creature.is_active(k_spell_stun)
+	    || !ignore_blindness && creature.is_active(k_spell_blind))
 		return 0.0;
 
 	int distance = creature.get_edge_subcell_distance(center);
@@ -431,29 +439,29 @@ double t_combat_ai::would_interfere(t_combat_creature const& creature, t_combat_
 	if (distance > ((creature.get_attack_range() + 1) << 4) + half_size)
 		return 0.0;
 
-	int difference = get_difference(get_angle(creature.get_footprint_center(), center), angle);
+	int creature_angle = get_angle(creature.get_footprint_center(), center);
 
-	return difference * 2 <= creature.get_arc_threat();
+	return get_difference(creature_angle, angle) * 2 <= creature.get_arc_threat();
 }
 
 VA(0x005e13f0, 0x140)
 double t_combat_ai::get_zoc_change_weight(int damage, t_combat_creature const& target, bool is_melee, int angle)
 {
-	t_ai_combat_data_cache&                cache = target.get_battlefield().get_data_cache();
+	t_battlefield&                         battlefield = target.get_battlefield();
 	double                                 weight = 0.0;
 	int                                    hits = target.get_total_hits(false, k_spell_none);
-	t_combat_creature_list const&          creatures = cache.get_creature_interferes_with_list(target);
+	t_combat_creature_list const&          creatures = battlefield.get_data_cache().get_creature_interferes_with_list(target);
 	t_combat_creature_list::const_iterator iter;
 	int                                    remaining; // Retail bug: nothing sets it to 0.
 
-	for (iter = creatures.begin(); iter != creatures.end(); ++iter)
+	for (iter = creatures.begin(); iter != creatures.end(); iter++)
 	{
 		t_combat_creature&                     creature = **iter;
 		double                                 bonus = creature.get_interference_bonus();
-		t_combat_creature_list const&          others = cache.get_interferes_with_creature_list(creature);
+		t_combat_creature_list const&          others = battlefield.get_data_cache().get_interferes_with_creature_list(creature);
 		t_combat_creature_list::const_iterator other;
 
-		for (other = others.begin(); other != others.end(); ++other)
+		for (other = others.begin(); other != others.end(); other++)
 		{
 			t_combat_creature const* other_creature = *other;
 
@@ -481,9 +489,9 @@ bool threatens_enemies(t_combat_creature const& creature)
 	if (creature.has_damage_spells())
 		return true;
 
-	t_ai_combat_data_cache&          cache = battlefield.get_data_cache();
 	t_combat_creature_list::iterator iter = battlefield.creatures_begin();
 	t_combat_creature_list::iterator end = battlefield.creatures_end();
+	t_ai_combat_data_cache&          cache = battlefield.get_data_cache();
 
 	for (; iter != end; ++iter)
 	{
@@ -498,10 +506,7 @@ bool threatens_enemies(t_combat_creature const& creature)
 
 		if (angles.empty())
 			continue;
-
-		int movement = creature.get_combat_movement();
-
-		if (angles.get_closest()->path_cost <= movement)
+		if (angles.get_closest()->path_cost <= creature.get_combat_movement())
 			return true;
 	}
 	return false;
@@ -564,36 +569,38 @@ bool ai_check_retreat(t_battlefield& battlefield)
 
 	if (!player->is_computer())
 	{
-		if (window->is_remote(defender))
+		if (window->is_local(defender))
 		{
-			t_suggest_retreat_done_listener listener(battlefield, window);
+			bool result = suggest_retreat(battlefield, defender);
 
-			return listener.wait();
+			if (!result && window->is_network_game())
+			{
+				t_counted_ptr<t_network_message> message = new t_network_message(k_message_no_retreat);
+
+				get_network_manager()->send(window->get_remote_opponent_player_id(), message, false, true);
+			}
+			return result;
 		}
 
-		bool result = suggest_retreat(battlefield, defender);
+		t_suggest_retreat_done_listener listener(battlefield, window);
 
-		if (!result && window->is_network_game())
-		{
-			t_counted_ptr<t_network_message> message = new t_network_message(k_message_no_retreat);
-
-			get_network_manager()->send(window->get_remote_opponent_player_id(), message, false, true);
-		}
-		return result;
+		while (!listener.is_done())
+			listener.process();
+		return listener.get_result();
 	}
-	if (battlefield.can_surrender(defender, 0))
-	{
-		bool was_forced;
+	bool was_forced;
 
-		if (request_surrender(battlefield, defender, was_forced))
-		{
-			battlefield.surrender();
-			return true;
-		}
+	if (battlefield.can_surrender(defender, 0) && request_surrender(battlefield, defender, was_forced))
+	{
+		battlefield.surrender();
+		return true;
 	}
 	if (!battlefield.can_retreat(defender, 0))
 		return false;
-	window->force_combat_termination(defender ? k_combat_result_5 : k_combat_result_1);
+	if (defender)
+		window->force_combat_termination(k_combat_result_5);
+	else
+		window->force_combat_termination(k_combat_result_1);
 	return true;
 }
 
@@ -605,15 +612,17 @@ static bool should_retreat(t_battlefield& battlefield, bool defender)
 		return false;
 	if (player->is_computer())
 	{
-		t_combat_context const& context = *battlefield.get_combat_window()->get_context();
+		t_combat_window*        window = battlefield.get_combat_window();
+		t_combat_context const& context = *window->get_context();
+		t_adventure_map*        map = context.get_adventure_map();
 
-		switch (context.get_adventure_map()->get_player_difficulty())
+		switch (map->get_player_difficulty())
 		{
 		case k_difficulty_novice:
 			return false;
 
 		case k_difficulty_intermediate:
-			if (battlefield.get_random(100, 0, defender, k_combat_random_ai_retreat) >= 50)
+			if (battlefield.get_random()(100, 0, defender, k_combat_random_ai_retreat) >= 50)
 				return false;
 			break;
 		}
@@ -681,16 +690,16 @@ static bool suggest_retreat(t_battlefield& battlefield, bool defender)
 	}
 	else
 		text = k_text_suggest_retreat;
-	if (battlefield.can_retreat(defender, 0))
-	{
-		text = replace_keywords(text, "%town_name", data.town_names[defender]);
-		if (yes_no_dialog(text, true))
-		{
-			if (window->is_network_game())
-				window->net_send_retreat();
-			window->force_combat_termination(defender ? k_combat_result_5 : k_combat_result_1);
-			return true;
-		}
-	}
-	return false;
+	if (!battlefield.can_retreat(defender, 0))
+		return false;
+	text = replace_keywords(text, "%town_name", data.town_names[defender]);
+	if (!yes_no_dialog(text, true))
+		return false;
+	if (window->is_network_game())
+		window->net_send_retreat();
+	if (defender)
+		window->force_combat_termination(k_combat_result_5);
+	else
+		window->force_combat_termination(k_combat_result_1);
+	return true;
 }

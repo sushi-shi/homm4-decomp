@@ -45,6 +45,10 @@ public:
 	{
 		return m_has_brush;
 	}
+	bool is_obscured() const
+	{
+		return m_is_obscured;
+	}
 	bool has_gate() const
 	{
 		return m_has_gate;
@@ -68,6 +72,7 @@ public:
 	{
 		return m_is_quicksand;
 	}
+	static unsigned short get_version(); // of the saved cells
 	bool read(std::streambuf& stream, unsigned short version);
 	void remove(t_abstract_combat_object* object);
 	void remove_threat(t_combat_creature* creature);

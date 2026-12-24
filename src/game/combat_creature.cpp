@@ -1520,7 +1520,9 @@ int t_combat_creature::get_tactics_speed_bonus() const
 VA(0x005efa30, 0x1c)
 int t_combat_creature::get_attack_range() const
 {
-	return has_ability(k_ability_long_weapon) ? 6 : 2;
+	if (has_ability(k_ability_long_weapon))
+		return 6;
+	return 2;
 }
 
 VA(0x005efa50, 0x1d)

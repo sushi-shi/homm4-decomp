@@ -797,3 +797,13 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "animated_window"
 source = "src/game/animated_window.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "creature_stack"
+source = "src/game/creature_stack.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "creature"
+source = "src/game/creature.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

@@ -1,0 +1,27 @@
+// The models of what walks over the adventure map.
+//
+// Evidence: only the functions that the units matched so far use are declared.
+#ifndef ADV_ACTOR_MODEL_CACHE_H
+#define ADV_ACTOR_MODEL_CACHE_H
+
+#include "cached_ptr.h"
+#include "creature_type.h"
+#include "tile_size.h"
+
+class t_adv_actor_model;
+
+namespace adv_actor_model_cache_details
+{
+	// Each source that includes this header constructs one, so the cache exists before anything uses it.
+	class t_initializer
+	{
+	public:
+		t_initializer();
+	};
+
+	static t_initializer s_initializer;
+}
+
+t_cached_ptr<t_adv_actor_model> get_adv_model(t_creature_type type);
+
+#endif

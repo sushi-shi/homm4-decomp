@@ -72,7 +72,7 @@ protected:
 	void update_artifact_spells();
 
 private:
-	char                       m_unknown_74[0x38];
+	char                       m_unknown_9c[0x10];
 	t_artifact                 m_artifacts[k_artifact_slot_count]; // what the hero wears
 	char                       m_unknown_5b4[0x7c];
 	int                        m_experience;

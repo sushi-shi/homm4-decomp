@@ -113,6 +113,8 @@ public:
 	bool            record_update_event(t_adventure_object* object, bool unknown);
 	bool            record_teleport_event(t_adventure_object* object, t_adv_map_point from, t_level_map_point_2d to);
 	// map_number: which of the maps of the campaign it is.
+	void start_event_record();
+	void stop_event_record();
 	bool read_from_map(std::streambuf& stream, t_campaign_file_ref const& campaign, int map_number, bool unknown_399,
 	                   bool unknown_398, t_progress_handler* handler, t_player_setup const* setups,
 	                   t_difficulty difficulty, int unknown_9f8, t_counted_ptr<t_carryover_data> carryover_data,
@@ -205,6 +207,8 @@ protected:
 	bool read_player_data_body_from_map(std::streambuf& stream, t_map_header const& header);
 	bool read_timed_events_from_map(std::streambuf& stream, t_map_header const& header);
 	bool read_triggerable_events_from_map(std::streambuf& stream, t_map_header const& header);
+	void read_tile(std::streambuf& stream, t_adventure_tile& tile, t_level_map_point_2d const& point,
+	               t_map_header const& header);
 	bool set_players(t_map_header const& header, t_player_setup const* setups);
 
 private:
@@ -276,7 +280,7 @@ private:
 	t_difficulty                          m_difficulty;
 	char                                  m_unknown_650[4];
 	t_scenario_cut_scene_info             m_prologue;
-	bool                                  m_unknown_66c;
+	bool                                  m_is_recording_events;
 	char                                  m_unknown_66d[0x47];
 	t_spell_ai_importance_map             m_unknown_6b4;
 	char                                  m_unknown_6c4[0x2f0];

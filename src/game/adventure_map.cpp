@@ -516,6 +516,18 @@ bool t_adventure_map::read_ai_importance_maps_from_map(std::streambuf& stream, t
 	return m_artifact_importance.read(stream) && m_spell_importance.read(stream) && m_unknown_6b4.read(stream);
 }
 
+void t_adventure_map::read_tile(std::streambuf& stream, t_adventure_tile& tile, t_level_map_point_2d const& point,
+                                t_map_header const& header)
+{
+	tile.read(stream, get_tile_version_from_map_version(header.version));
+}
+
+// Evidence: 98.22%. Every statement agrees; only the budget for copying the destructors at the last return is about 40 too
+// high, so ours copies list::erase and one string::_Tidy more. The debug build has nine more bytes before the first ++object
+// of the loop that places the objects, which nothing in the release build explains. With a constructor of t_adv_map_point that
+// costs more than 40 all calls agree, but its copy of the point is then in the wrong order.
+//
+// The block around the list "waiting" stands in the debug build too: the list is destroyed there before the objects are placed.
 VA(0x004d12d0, 0xca8)
 bool t_adventure_map::read_from_map(std::streambuf& stream, t_campaign_file_ref const& campaign, int map_number,
                                     bool unknown_399, bool unknown_398, t_progress_handler* handler,
@@ -582,7 +594,7 @@ bool t_adventure_map::read_from_map(std::streambuf& stream, t_campaign_file_ref 
 
 			while (count-- != 0)
 			{
-				tile->read(stream, get_tile_version_from_map_version(header.version));
+				read_tile(stream, *tile, point, header);
 				tile++;
 			}
 		}
@@ -612,7 +624,9 @@ bool t_adventure_map::read_from_map(std::streambuf& stream, t_campaign_file_ref 
 
 			while (current != waiting_end)
 			{
-				if (!(*current)->preplacement(*this, pass))
+				t_adventure_object* waiting_object = *current;
+
+				if (!waiting_object->preplacement(*this, pass))
 					current = waiting.erase(current);
 				else
 					++current;
@@ -626,8 +640,8 @@ bool t_adventure_map::read_from_map(std::streambuf& stream, t_campaign_file_ref 
 	int id;
 
 	for (id = get_first_object_id(); id != -1; id = get_next_object_id(id))
-		m_objects[id].object->initialize(*this);
-	for (int color = 0; color < k_player_color_count; color++)
+		get_adv_object(id).initialize(*this);
+	for (t_player_color color = t_player_color(0); color < k_player_color_count; enum_incr(color))
 	{
 		m_loss_condition_strings[color] = header.loss_condition;
 		m_victory_condition_strings[color] = header.victory_condition;
@@ -659,12 +673,24 @@ bool t_adventure_map::read_from_map(std::streambuf& stream, t_campaign_file_ref 
 			m_players[i]->eliminate();
 	}
 	choose_next_month_creature();
-	m_unknown_66c = true;
-	for (id = m_first_object_id; id != -1; id = m_objects[id].next)
-		m_objects[id].object->unknown_64();
+	start_event_record();
 	t_adv_subterranean_gate::calculate_pairs(this);
 	if (m_carryover_data != 0)
 		distribute_artifacts(*m_carryover_data, *this, unknown_399 && unknown_398);
 	m_is_reading_map = false;
 	return true;
+}
+
+VA(0x004e4c50, 0x3e)
+void t_adventure_map::start_event_record()
+{
+	m_is_recording_events = true;
+	for (int id = m_first_object_id; id != -1; id = m_objects[id].next)
+		get_adv_object(id).unknown_64();
+}
+
+VA(0x004e4c90, 0x8)
+void t_adventure_map::stop_event_record()
+{
+	m_is_recording_events = false;
 }

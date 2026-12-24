@@ -366,6 +366,7 @@ rva	name	reason
 0xd8740	?get_current_player@t_adventure_map@@QAEAAVt_player@@XZ	the one for a map that may be changed; the same code as the const one
 0xdf900	?get_mapped_hero@t_adventure_map@@QBEPBVt_hero@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	the overload for a constant object; equal bodies in one unit
 0xdf970	?get_mapped_town@t_adventure_map@@QAEPAVt_town@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	the overload for a variable object; equal bodies in one unit
+0xe69a0	??1?$list@Ut_object_position@?%C:\Work\game\adventure_map.cpp2581117314@@V?$allocator@Ut_object_position@?%C:\Work\game\adventure_map.cpp2581117314@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_map
 0xe69a0	??1?$list@V?$t_counted_ptr@Vt_adv_dwelling@@@@V?$allocator@V?$t_counted_ptr@Vt_adv_dwelling@@@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_map
 0xe69a0	??1?$list@V?$t_counted_ptr@Vt_ownable_garrisonable_adv_object@@@@V?$allocator@V?$t_counted_ptr@Vt_ownable_garrisonable_adv_object@@@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_map
 0xe69a0	??1?$list@V?$t_counted_ptr@Vt_sanctuary@@@@V?$allocator@V?$t_counted_ptr@Vt_sanctuary@@@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_map

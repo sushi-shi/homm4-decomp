@@ -39,6 +39,9 @@ namespace
 	int const k_map_version = 1;
 	int const k_version = 4;
 
+	DATA(0x00971968)
+	float const k_maximum_loss = 0.95f;
+
 	t_object_registration<t_adv_abandoned_mine> registration(k_adv_object_abandoned_mine);
 }
 
@@ -226,19 +229,19 @@ void t_adv_abandoned_mine::default_garrison()
 	switch (get_material())
 	{
 	case k_gold:
-		switch (random(0, 3))
+		switch (random(1, 4))
 		{
-		case 0:
+		case 1:
 			add(k_creature_skeleton, random(100, 120), -1);
 			add(k_creature_ghost, random(26, 34), -1);
 			break;
-		case 1:
+		case 2:
 			add(k_creature_troglodyte, random(325, 395), -1);
 			break;
-		case 2:
+		case 3:
 			add(k_creature_troll, random(40, 48), -1);
 			break;
-		case 3:
+		case 4:
 			add(k_creature_gargoyle, random(58, 70), -1);
 			break;
 		}
@@ -259,19 +262,19 @@ void t_adv_abandoned_mine::default_garrison()
 		}
 		break;
 	case k_ore:
-		switch (random(0, 3))
+		switch (random(1, 4))
 		{
-		case 0:
+		case 1:
 			add(k_creature_skeleton, random(30, 40), -1);
 			add(k_creature_ghost, random(5, 7), -1);
 			break;
-		case 1:
+		case 2:
 			add(k_creature_troglodyte, random(80, 100), -1);
 			break;
-		case 2:
+		case 3:
 			add(k_creature_troll, random(9, 12), -1);
 			break;
-		case 3:
+		case 4:
 			add(k_creature_gargoyle, random(14, 18), -1);
 			break;
 		}
@@ -279,19 +282,19 @@ void t_adv_abandoned_mine::default_garrison()
 	case k_crystal:
 	case k_sulfur:
 	case k_gems:
-		switch (random(0, 3))
+		switch (random(1, 4))
 		{
-		case 0:
+		case 1:
 			add(k_creature_skeleton, random(54, 66), -1);
 			add(k_creature_ghost, random(12, 16), -1);
 			break;
-		case 1:
+		case 2:
 			add(k_creature_troglodyte, random(160, 200), -1);
 			break;
-		case 2:
+		case 3:
 			add(k_creature_troll, random(20, 24), -1);
 			break;
-		case 3:
+		case 4:
 			add(k_creature_gargoyle, random(28, 36), -1);
 			break;
 		}
@@ -312,6 +315,7 @@ void t_adv_abandoned_mine::default_garrison()
 		}
 		break;
 	}
+	assert(!empty());
 }
 
 VA(0x00425a00, 0x39)
@@ -577,7 +581,7 @@ float t_adv_abandoned_mine::ai_value(t_adventure_ai const& ai, t_creature_array 
 	float lost = value_lost_in_combat(&army, this, false);
 	float value = army.ai_value() * lost;
 
-	if (lost >= 0.95f)
+	if (lost >= k_maximum_loss)
 		return 0.0f;
 	return player->get_material_value(get_material()) * get_mine_production(get_material()) * k_ai_mine_value_multiplier - value;
 }
@@ -767,6 +771,22 @@ void t_adv_abandoned_mine::on_end_turn()
 {
 	t_creature_array::on_end_turn();
 	t_stationary_adventure_object::on_end_turn();
+}
+
+// Folded with t_quest_origin_site::update_state.
+void t_adv_abandoned_mine::update_state()
+{
+	t_stationary_adventure_object::update_state();
+	if (m_map != 0)
+		m_map->record_update_event(this, false);
+}
+
+// Folded with t_creature_bank::on_event_record_start.
+void t_adv_abandoned_mine::on_event_record_start()
+{
+	t_stationary_adventure_object::on_event_record_start();
+	if (m_map != 0 && m_map->get_saved_game_version() >= 0 && m_map->get_saved_game_version() < 54)
+		m_map->cache_adventure_object_state(this);
 }
 
 VA(0x00427770, 0x2e)

@@ -75,6 +75,7 @@ VA(0x0042d680, 0x1a6)
 t_adv_altar::t_adv_altar(t_skill_type skill)
 	: t_stationary_adventure_object(k_model_names[skill]), m_skill(skill)
 {
+	assert(get_major_subtype() == skill);
 }
 
 VA(0x0042d830, 0x6f7)

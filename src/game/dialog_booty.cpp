@@ -317,6 +317,12 @@ void t_dialog_booty::artifact_accepted(t_drag_artifact_source* source, t_window*
 	update_booty_display();
 }
 
+// Folded with t_army_dialog_base::on_close.
+void t_dialog_booty::on_close()
+{
+	cancel_drag();
+}
+
 VA(0x00676660, 0x3bf)
 bool send_booty(t_player* player, t_creature_array& creatures, t_artifact_list& artifacts, t_adventure_frame* frame)
 {

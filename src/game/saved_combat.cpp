@@ -7,6 +7,7 @@
 #include "adventure_object.h"
 #include "adventure_object_global_id.h"
 #include "army.h"
+#include "battlefield.h"
 #include "combat_context_adv_object.h"
 #include "combat_context_army.h"
 #include "combat_context_coliseum.h"

@@ -541,9 +541,11 @@ int t_creature_bank::create_artifacts(int value)
 			if (count >= maximum_count)
 				continue;
 		}
+		// Retail bug: the comparison with the maximum is the wrong way round. No kind has more than its maximum, so
+		// nothing is given for the ones taken away.
 		for (i = k_reward_artifact_type_count - 1; i >= 0; i--)
 		{
-			if (k_reward_artifact_value[i] <= rest && traits.maximum[i] > counts[i])
+			if (k_reward_artifact_value[i] <= rest && traits.maximum[i] < counts[i])
 				break;
 		}
 		if (i < 0)
@@ -586,52 +588,70 @@ void t_creature_bank::create_artifacts(int* counts)
 	{
 		while (current[i] < counts[i])
 		{
+			t_artifact_type artifact;
+			t_spell         spell;
+
 			switch (i)
 			{
 				case k_reward_potion:
-					m_artifacts.push_back(get_default_artifact(get_map()->get_random_potion()));
+					artifact = get_map()->get_random_potion();
+					m_artifacts.push_back(get_default_artifact(artifact));
 					break;
 				case k_reward_item:
-					m_artifacts.push_back(get_default_artifact(get_map()->get_random_artifact(k_artifact_item)));
+					artifact = get_map()->get_random_artifact(k_artifact_item);
+					m_artifacts.push_back(get_default_artifact(artifact));
 					break;
 				case k_reward_treasure:
-					m_artifacts.push_back(get_default_artifact(get_map()->get_random_artifact(k_artifact_treasure)));
+					artifact = get_map()->get_random_artifact(k_artifact_treasure);
+					m_artifacts.push_back(get_default_artifact(artifact));
 					break;
 				case k_reward_minor:
-					m_artifacts.push_back(get_default_artifact(get_map()->get_random_artifact(k_artifact_minor)));
+					artifact = get_map()->get_random_artifact(k_artifact_minor);
+					m_artifacts.push_back(get_default_artifact(artifact));
 					break;
 				case k_reward_major:
-					m_artifacts.push_back(get_default_artifact(get_map()->get_random_artifact(k_artifact_major)));
+					artifact = get_map()->get_random_artifact(k_artifact_major);
+					m_artifacts.push_back(get_default_artifact(artifact));
 					break;
 				case k_reward_parchment_1:
-					m_artifacts.push_back(get_parchment(get_map()->get_random_parchment(1)));
+					spell = get_map()->get_random_parchment(1);
+					m_artifacts.push_back(get_parchment(spell));
 					break;
 				case k_reward_parchment_2:
-					m_artifacts.push_back(get_parchment(get_map()->get_random_parchment(2)));
+					spell = get_map()->get_random_parchment(2);
+					m_artifacts.push_back(get_parchment(spell));
 					break;
 				case k_reward_parchment_3:
-					m_artifacts.push_back(get_parchment(get_map()->get_random_parchment(3)));
+					spell = get_map()->get_random_parchment(3);
+					m_artifacts.push_back(get_parchment(spell));
 					break;
 				case k_reward_parchment_4:
-					m_artifacts.push_back(get_parchment(get_map()->get_random_parchment(4)));
+					spell = get_map()->get_random_parchment(4);
+					m_artifacts.push_back(get_parchment(spell));
 					break;
 				case k_reward_parchment_5:
-					m_artifacts.push_back(get_parchment(get_map()->get_random_parchment(5)));
+					spell = get_map()->get_random_parchment(5);
+					m_artifacts.push_back(get_parchment(spell));
 					break;
 				case k_reward_scroll_1:
-					m_artifacts.push_back(get_scroll_artifact(get_map()->get_random_parchment(1)));
+					spell = get_map()->get_random_parchment(1);
+					m_artifacts.push_back(get_scroll_artifact(spell));
 					break;
 				case k_reward_scroll_2:
-					m_artifacts.push_back(get_scroll_artifact(get_map()->get_random_parchment(2)));
+					spell = get_map()->get_random_parchment(2);
+					m_artifacts.push_back(get_scroll_artifact(spell));
 					break;
 				case k_reward_scroll_3:
-					m_artifacts.push_back(get_scroll_artifact(get_map()->get_random_parchment(3)));
+					spell = get_map()->get_random_parchment(3);
+					m_artifacts.push_back(get_scroll_artifact(spell));
 					break;
 				case k_reward_scroll_4:
-					m_artifacts.push_back(get_scroll_artifact(get_map()->get_random_parchment(4)));
+					spell = get_map()->get_random_parchment(4);
+					m_artifacts.push_back(get_scroll_artifact(spell));
 					break;
 				case k_reward_scroll_5:
-					m_artifacts.push_back(get_scroll_artifact(get_map()->get_random_parchment(5)));
+					spell = get_map()->get_random_parchment(5);
+					m_artifacts.push_back(get_scroll_artifact(spell));
 					break;
 			}
 			current[i]++;

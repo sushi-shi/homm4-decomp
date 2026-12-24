@@ -24,6 +24,8 @@ public:
 	void init_dialog(t_creature_array* army, t_creature_array* second_army, std::string const& title,
 	                 std::string const& text, std::string const& result_text);
 
+	virtual void close_dialog();
+
 protected:
 	void cancel_click(t_button* button);
 	void close_click(t_button* button);

@@ -31,7 +31,7 @@ extern t_external_string const k_text_spell_points;
 DATA(0x00ab0bf0)
 extern t_external_string const k_text_hero_level("hero_level.dialog");
 DATA(0x00ab0bd8)
-static t_external_string const k_text_movement("movement.dialog");
+extern t_external_string const k_text_movement("movement.dialog");
 
 namespace
 {
@@ -55,8 +55,9 @@ VA(0x0064c470, 0x788)
 void t_creature_detail_display::create(t_cached_ptr<t_bitmap_group> bitmaps, t_window* parent, t_screen_point origin,
                                        t_window* icon_parent, t_screen_point icon_origin)
 {
-	t_bitmap_layer const* layer;
-	int                   i;
+	t_bitmap_layer const*  layer;
+	t_bitmap_layer_window* window;
+	int                    i;
 
 	m_bitmaps = bitmaps;
 	m_parent = parent;
@@ -68,6 +69,9 @@ void t_creature_detail_display::create(t_cached_ptr<t_bitmap_group> bitmaps, t_w
 	m_damage_text = create_text("creature_damage", "damage_text", k_text_damage, 0);
 	m_movement_text = create_text("creature_move", "move_text", k_text_movement, 12);
 	m_spell_points_text = create_text("creature_mana", "mana_text", k_text_spell_points, 12);
+
+	t_screen_point position; // never used
+
 	layer = bitmaps->find("morale");
 	if (layer == 0)
 		m_morale_icon = 0;
@@ -94,7 +98,7 @@ void t_creature_detail_display::create(t_cached_ptr<t_bitmap_group> bitmaps, t_w
 	}
 	layer = bitmaps->find("creature icon holders");
 	if (layer != 0)
-		new t_bitmap_layer_window(layer, -icon_origin, icon_parent, true);
+		window = new t_bitmap_layer_window(layer, -icon_origin, icon_parent, true);
 }
 
 VA(0x0064cc00, 0x87c)
@@ -180,10 +184,15 @@ t_text_window* t_creature_detail_display::create_text(std::string name, std::str
 	if (layer == 0)
 		return 0;
 	rect = layer->get_rect() - m_origin;
-	if (height == 0)
-		height = rect.height();
 
-	t_text_window* window = new t_text_window(get_font(height), rect, m_parent, text, t_pixel_24(0, 0, 0), false, false);
+	int font_height;
+
+	if (height != 0)
+		font_height = height;
+	else
+		font_height = rect.height();
+
+	t_text_window* window = new t_text_window(get_font(font_height), rect, m_parent, text, t_pixel_24(0, 0, 0), false, false);
 
 	window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	return window;

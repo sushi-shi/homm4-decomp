@@ -36,6 +36,8 @@ public:
 	// The army may be 0.
 	t_skeleton_transformer_window(t_town_window* parent, t_town* town, t_army* army);
 
+	virtual void close_dialog();
+
 protected:
 	void close_click(t_button* button);
 	void do_transform(t_creature_array* army, int index, std::vector<t_transformer_window_item>& items);

@@ -2,8 +2,6 @@
 
 #include "turn_duration_timer.h"
 
-#include <iostream>
-
 #include "adventure_frame.h"
 #include "adventure_map.h"
 #include "adventure_map_window.h"
@@ -13,6 +11,8 @@
 #include "standard_fonts.h"
 #include "text_window.h"
 #include "va.h"
+
+#include <iostream>
 
 VA(0x008c8f00, 0x30c)
 t_turn_duration_timer::t_turn_duration_timer(t_adventure_frame* frame)
@@ -65,7 +65,11 @@ void t_turn_duration_timer::suspend(bool is_suspended)
 	if (is_suspended)
 	{
 		if (m_suspend_count++ == 0 && m_map != 0)
-			m_map->add_turn_time(m_last_time - get_time());
+		{
+			unsigned long time = get_time();
+
+			m_map->add_turn_time(m_last_time - time);
+		}
 	}
 	else if (m_suspend_count > 0)
 	{

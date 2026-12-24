@@ -104,7 +104,7 @@ void t_abstract_tile::set_anti_stealth(int player_number, t_skill_mastery level)
 
 	player_number *= k_visibility_bits;
 
-	int state = (m_visibility_data >> player_number) & k_visibility_mask;
+	char state = (m_visibility_data >> player_number) & k_visibility_mask;
 
 	if (state >= k_tile_visible)
 		m_visibility_data = (m_visibility_data & ~(k_visibility_mask << player_number))
@@ -268,7 +268,7 @@ int t_abstract_tile_vertex::compute_default_light()
 VA(0x00414390, 0xcb)
 int compute_edge_light(int left_height, int right_height)
 {
-	static double const k_minimum_angle = k_pi * -0.5;
+	static double const k_minimum_angle = k_pi * 0.5;
 	static double const k_full_angle = k_pi * 2.0;
 	static double const k_edge_length = 64.0 / sqrt(2.0);
 

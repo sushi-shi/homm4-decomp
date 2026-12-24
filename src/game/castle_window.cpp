@@ -16,6 +16,7 @@
 #include "creature.h"
 #include "creature_traits.h"
 #include "dialog_creature_portal.h"
+#include "enum_operators.h"
 #include "external_string.h"
 #include "font.h"
 #include "format_string.h"
@@ -32,13 +33,13 @@
 #include "sound_configurations.h"
 #include "standard_fonts.h"
 #include "text_window.h"
+#include "tile_size.h"
 #include "town.h"
 #include "town_window.h"
 #include "windows_game.h"
 
 #include "va.h"
 
-#include <iostream>
 
 extern t_external_string const k_hotkey_buy;
 extern t_external_string const k_text_infinity_abbreviation;
@@ -86,11 +87,10 @@ t_castle_window::t_castle_window(t_town* town, t_town_window* town_window, int d
 	rect = m_bitmaps->get_rect();
 	rect += (parent_rect.size() - rect.size()) / 2;
 
-	t_screen_point origin(0, 0);
-
 	init(rect);
 
-	std::string name;
+	t_screen_point origin(0, 0);
+	std::string    name;
 
 	layer = m_bitmaps->find("background");
 	new t_bitmap_layer_window(layer, origin, this, true);
@@ -606,4 +606,11 @@ void t_castle_window::purchase_all_click(t_button* button)
 void t_castle_window::close_click(t_button* button)
 {
 	close(true);
+}
+
+// Folded with t_scenario_info_window::close_dialog.
+void t_castle_window::close_dialog()
+{
+	if (is_open())
+		close_click(0);
 }

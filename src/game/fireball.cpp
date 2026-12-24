@@ -152,19 +152,16 @@ static t_map_rect_2d get_target_extent(t_combat_creature const& creature, int ra
 
 	center = creature.get_footprint_center();
 
-	int top = center.row - reach;
-	int left = center.column - reach;
-	int bottom = center.row + reach + 15;
-	int right = center.column + reach + 15;
-
-	top >>= 4;
-	left >>= 4;
-	bottom >>= 4;
-	right >>= 4;
-	extent.top_left.row = top;
-	extent.top_left.column = left;
-	extent.bottom_right.row = bottom;
-	extent.bottom_right.column = right;
+	extent.top_left = center;
+	extent.bottom_right = center;
+	extent.top_left.column -= reach;
+	extent.top_left.row -= reach;
+	extent.bottom_right.column += reach;
+	extent.bottom_right.row += reach;
+	extent.top_left.column >>= 4;
+	extent.top_left.row >>= 4;
+	extent.bottom_right.column = (extent.bottom_right.column + 15) >> 4;
+	extent.bottom_right.row = (extent.bottom_right.row + 15) >> 4;
 	return extent;
 }
 
@@ -674,9 +671,7 @@ void t_armageddon::begin_remote_casting(t_combat_target_list const& targets)
 VA(0x00718ca0, 0xb2)
 void t_armageddon::initiate_remote_casting()
 {
-	t_combat_target_list targets;
-
-	net_send_spell(targets);
+	net_send_spell(t_combat_target_list());
 }
 
 VA(0x00718d60, 0x162)

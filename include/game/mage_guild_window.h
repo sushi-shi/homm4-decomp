@@ -42,6 +42,8 @@ class t_mage_guild_window : public t_window, public t_adventure_frame_listener
 public:
 	t_mage_guild_window(t_town const* town, t_army const* army, t_window* parent, t_adventure_frame* frame);
 
+	virtual void close_dialog();
+
 protected:
 	enum
 	{
@@ -59,6 +61,7 @@ protected:
 	void change_spell_set_visibility(bool visible); // of the page m_page
 	void close_click(t_button* button);
 	void create_buttons(t_screen_point origin);
+	void create_detail_page();
 	void create_hero_icons();
 	void create_labels();
 	void create_spell_icons();

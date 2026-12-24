@@ -372,9 +372,9 @@ t_hero::t_hero(t_hero_carryover_data const& data)
 	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_count; enum_incr(slot))
 		m_artifacts[slot] = data.get_artifact(slot);
 
-	t_artifact_list const&          backpack = data.get_backpack();
-	t_artifact_list::const_iterator end = backpack.end();
-	t_artifact_list::const_iterator artifact = backpack.begin();
+	std::vector<t_artifact> const&          backpack = data.get_backpack();
+	std::vector<t_artifact>::const_iterator end = backpack.end();
+	std::vector<t_artifact>::const_iterator artifact = backpack.begin();
 
 	for (; artifact != end; ++artifact)
 		add_to_backpack(*artifact, k_last_backpack_place);

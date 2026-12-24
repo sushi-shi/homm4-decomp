@@ -135,7 +135,7 @@ inline t_map_point_3d operator>>(t_map_point_3d const& point, int shift)
 
 inline bool operator==(t_map_point_3d const& left, t_map_point_3d const& right)
 {
-	return left.row == right.row && left.column == right.column && left.height == right.height;
+	return static_cast<t_map_point_2d const&>(left) == right && left.height == right.height;
 }
 
 inline bool operator!=(t_map_point_3d const& left, t_map_point_3d const& right)

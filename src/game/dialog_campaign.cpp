@@ -136,7 +136,7 @@ t_toggle_button* t_scenario_dialog::add_tab(char const* name, std::string const&
 	rect.top = 14;
 
 	t_toggle_button*     button = new t_toggle_button(origin, this, true);
-	t_cached_ptr<t_font> font = get_font(rect.width() - 10);
+	t_cached_ptr<t_font> font = get_font(rect.height() - 10);
 	t_window*            image = new t_bitmap_layer_window(layer, -origin, button, true);
 	t_text_window*       text_window
 		= new t_text_window(font, rect, image, text.c_str(), t_pixel_24(0, 0, 0), false, false);
@@ -279,12 +279,10 @@ void t_scenario_dialog::create_icons()
 	t_map_header const&           map_header = m_header->get_map_header(m_scenario);
 	t_bitmap_layer const*         layer;
 	t_window*                     window;
+	t_screen_point                origin = -m_background->get_screen_rect().top_left();
 	t_scenario_cut_scene_image_id image_id;
 
-	if (m_is_prologue)
-		image_id = map_header.prologue.get_image_id();
-	else
-		image_id = map_header.epilogue.get_image_id();
+	image_id = m_is_prologue ? map_header.prologue.get_image_id() : map_header.epilogue.get_image_id();
 	if (image_id >= 0 && image_id < k_scenario_cut_scene_image_count && is_available(image_id))
 	{
 		m_picture_bitmaps = get_cache(image_id).get();

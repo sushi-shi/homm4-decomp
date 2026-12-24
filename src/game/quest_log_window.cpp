@@ -119,6 +119,7 @@ void t_quest_log_window::create_quests_windows()
 	t_bitmap_layer*         marker;
 	t_bitmap_layer const*   background;
 	t_bitmap_layer const*   layer;
+	t_text_window*          text_window;
 	int                     i;
 
 	marker = m_bitmaps->find("marker");
@@ -152,17 +153,12 @@ void t_quest_log_window::create_quests_windows()
 		rect = m_bitmaps->find("quest_text")->get_rect();
 		rect -= m_bitmaps->find("quest_text")->get_rect().top_left();
 		rect += position;
-
-		t_text_window* text_window = new t_text_window(get_font(20), rect, this, "", t_pixel_24(0, 0, 0), false, false);
-
+		text_window = new t_text_window(get_font(20), rect, this, "", t_pixel_24(0, 0, 0), false, false);
 		text_window->set_justification(k_justify_center);
 		m_text_windows.push_back(text_window);
 
-		t_screen_point frame_position;
-		t_screen_point map_position;
-
-		frame_position = point + frame_offset;
-		map_position = point + map_offset;
+		t_screen_point map_position = point + map_offset;
+		t_screen_point frame_position = point + frame_offset;
 
 		t_button* button = new t_button(map_position, this);
 
@@ -185,7 +181,6 @@ void t_quest_log_window::create_quests_windows()
 	if (m_quests.size() > k_visible_quests)
 	{
 		int maximum = m_quests.size() - k_visible_quests;
-
 		rect = m_bitmaps->find("scrollbar")->get_rect();
 		m_scrollbar = new t_scrollbar(rect.top_left(), rect.height(), this, 0, 0, true);
 		m_scrollbar->set_position(0);

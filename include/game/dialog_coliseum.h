@@ -29,11 +29,16 @@ class t_dialog_coliseum : public t_window, public t_adventure_frame_listener
 {
 public:
 	t_dialog_coliseum(t_adventure_frame* frame, t_adv_coliseum* coliseum, std::vector<t_coliseum_hero> const& heroes);
+	~t_dialog_coliseum() // written out; Evidence: 0x006a1cd0 sets the virtual tables, a generated one does not
+	{
+	}
 
 	t_hero* get_hero() const
 	{
 		return m_hero;
 	}
+
+	virtual void close_dialog();
 
 protected:
 	void cancel_clicked();

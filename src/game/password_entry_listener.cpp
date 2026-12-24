@@ -91,6 +91,23 @@ bool t_password_entry_listener::process_message(t_counted_ptr<t_network_message>
 
 		switch (message->get_type())
 		{
+		case k_message_player_left:
+		{
+			unsigned long         player_id = get<unsigned long>(*message);
+			t_entry_map::iterator entry;
+
+			for (entry = m_entries.begin(); entry != m_entries.end(); entry++)
+			{
+				if (entry->second.player->get_network_id() == player_id)
+				{
+					m_entries.erase(entry);
+					if (is_finished())
+						close_dialog();
+					break;
+				}
+			}
+			break;
+		}
 		case k_message_password_chosen:
 		{
 			t_player_color        color = t_player_color(get<unsigned char>(*message));
@@ -110,23 +127,6 @@ bool t_password_entry_listener::process_message(t_counted_ptr<t_network_message>
 			if (is_finished())
 				close_dialog();
 			return true;
-		}
-		case k_message_player_left:
-		{
-			unsigned long         player_id = get<unsigned long>(*message);
-			t_entry_map::iterator entry;
-
-			for (entry = m_entries.begin(); entry != m_entries.end(); entry++)
-			{
-				if (entry->second.player->get_network_id() == player_id)
-				{
-					m_entries.erase(entry);
-					if (is_finished())
-						close_dialog();
-					break;
-				}
-			}
-			break;
 		}
 		}
 	}

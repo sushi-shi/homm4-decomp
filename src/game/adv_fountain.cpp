@@ -16,8 +16,6 @@
 
 namespace
 {
-	double const k_bonus = 0.2;
-
 	// The subtypes of the object. The names are ours, after the spells.
 	enum t_fountain_type
 	{
@@ -41,12 +39,12 @@ namespace
 
 	float ai_additional_damage_value(t_hero const* hero)
 	{
-		float ranged = hero->get_damage_low(1) * k_bonus;
-		float melee = hero->get_damage_low(0) * k_bonus;
+		float ranged = hero->get_damage_low(1) * 0.2;
+		float melee = hero->get_damage_low(0) * 0.2;
 
 		if (ranged > melee)
-			return ai_value_of_additional_damage(hero, true, ranged, hero->get_damage_high(1) * k_bonus);
-		return ai_value_of_additional_damage(hero, false, melee, hero->get_damage_high(0) * k_bonus);
+			return ai_value_of_additional_damage(hero, true, ranged, hero->get_damage_high(1) * 0.2);
+		return ai_value_of_additional_damage(hero, false, melee, hero->get_damage_high(0) * 0.2);
 	}
 }
 
@@ -176,6 +174,8 @@ float t_adv_fountain::ai_value(t_adventure_ai const& ai, t_creature_array const&
 				if (!hero->is_spell_active(k_spell_health_boost))
 					result += ai_additional_hit_point_value(hero);
 				break;
+			default:
+				assert(false);
 		}
 	}
 	return result;

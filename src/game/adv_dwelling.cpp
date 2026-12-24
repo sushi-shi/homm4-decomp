@@ -124,9 +124,6 @@ namespace
 	DATA(0x00a4cc28)
 	int g_guard_experience[k_creature_level_count - 1] = {0, 166, 750, 2000}; // by the level of the creatures
 
-	DATA(0x00a8ef80)
-	t_external_string k_text_no_room("no_room.dwelling");
-
 	DATA(0x00a8eff0)
 	t_register_with_type<t_adv_dwelling> g_dwelling_registration(k_adv_object_creature_dwelling);
 	DATA(0x00a8efec)
@@ -305,6 +302,12 @@ void t_adv_dwelling::process_new_day()
 		t_creature_array::process_new_day(true);
 	else
 		grow(get_traits(get_creature_type()).growth);
+}
+
+namespace
+{
+	DATA(0x00a8ef80)
+	t_external_string k_text_no_room("no_room.dwelling");
 }
 
 VA(0x0043cf10, 0x987)
@@ -548,6 +551,14 @@ void t_adv_dwelling::update_state()
 		m_map->record_update_event(this, false);
 }
 
+// Folded with t_creature_bank::on_event_record_start.
+void t_adv_dwelling::on_event_record_start()
+{
+	t_owned_scriptable_adv_object::on_event_record_start();
+	if (m_map != 0 && m_map->get_saved_game_version() >= 0 && m_map->get_saved_game_version() < 54)
+		m_map->cache_adventure_object_state(this);
+}
+
 VA(0x0043ec80, 0x10)
 void t_adv_dwelling::read_postplacement(t_adventure_map& map)
 {
@@ -610,11 +621,13 @@ float t_adv_dwelling::ai_value(t_adventure_ai const& ai, t_creature_array const&
 	}
 	else
 	{
+		float                value;
 		t_creature_purchaser purchaser(*this, army);
-		float                value = purchaser.query_shopping_value();
+
+		value = purchaser.query_shopping_value();
 
 		if (army.ai_value() * 0.25f > value)
-			return ai.moving_last_army() ? value * 0.1f : 0.0f;
+			return ai.moving_last_army() ? value * 0.05f : 0.0f;
 		return value;
 	}
 }
@@ -622,7 +635,7 @@ float t_adv_dwelling::ai_value(t_adventure_ai const& ai, t_creature_array const&
 VA(0x0043f100, 0x66)
 float t_adv_dwelling::ai_activation_value_drop(t_creature_array const& army) const
 {
-	if (get_owner() == army.get_owner())
+	if (army.get_owner() == get_owner())
 		return 0.0f;
 	return value_lost_in_combat(&army, this, true);
 }

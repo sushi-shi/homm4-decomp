@@ -401,5 +401,8 @@ rva	name	reason
 0x4a8d40	??_E?$t_bound_handler_1@Vt_scrollbar@@PAVt_button@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window
 0x4c49e0	?_Construct@std@@YAXPAGABG@Z	equal bodies and references; the copy that was kept stands in transition_calculator
 0x4c4a00	?insert@?$vector@GV?$allocator@G@std@@@std@@QAEXPAGIABG@Z	equal bodies and references; the copy that was kept stands in transition_calculator
+0x4c6090	??1?$t_pointer_cache@Vt_transition_set_array@@@@UAE@XZ	equal bodies and references; the copy that was kept stands in adventure_frame
+0x4c6620	?do_get@?$t_abstract_resource_cache_data@Vt_transition_set_array@@@@MAEPAVt_transition_set_array@@PAVt_progress_handler@@@Z	equal bodies and references; the copy that was kept stands in transitions, though homm4-symbols gives it the name of combat_obstacle_placer
+0x4c6680	?read@?$t_abstract_resource_cache_data@Vt_transition_set_array@@@@MAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@PAVt_progress_handler@@@Z	equal bodies and references; the copy that was kept stands in transitions, though homm4-symbols gives it the name of combat_obstacle_placer
 0x4c9a70	??8std@@YA_NABV?$allocator@D@0@0@Z	equal bodies and references; the copy that was kept stands in underlay_adv_object_image
 0x4dbd90	_free	zcfree calls free and every destructor calls operator delete; both calls go here

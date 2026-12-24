@@ -10,6 +10,11 @@
 #include "string_vector.h"
 #include "va.h"
 
+DATA(0x00988780)
+char const t_resource_traits<t_font>::prefix[] = "font";
+DATA(0x00988788)
+char const t_resource_traits<t_font>::extension[] = "fnt";
+
 VA(0x0071b820, 0x280)
 void t_font_bitmap::draw_to(t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point, unsigned short color,
                             bool has_drop_shadow, unsigned short drop_shadow_color) const

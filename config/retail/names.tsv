@@ -268,6 +268,8 @@ rva	kind	unit	name
 0x6c3af8	data	script_trigger_event	_k_tile_size
 0x6c3b08	data	script_variable_expression	_k_tile_size
 0x6c3b20	data	script_victory	_k_tile_size
+0x6d1d60	data	transition_mask	_k_tile_size
+0x6d2000	data	transitions	_k_tile_size
 0x6d3540	data	-	?_Global@_Locimp@locale@std@@0PAV123@A
 0x6d3a8c	data	-	??_B?1???k_factory@?$t_script_action_base@$0DF@Vt_script_win_game@@@@$D@@9@51
 0x6d3a90	data	-	?k_factory@?$t_script_action_base@$0DF@Vt_script_win_game@@@@0V?$t_script_action_factory@$0DF@@@B

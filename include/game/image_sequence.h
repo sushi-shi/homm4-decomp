@@ -5,17 +5,19 @@
 #ifndef IMAGE_SEQUENCE_H
 #define IMAGE_SEQUENCE_H
 
-#include "bitmap_group.h"
-#include "bitmap_group_24.h"
-#include "screen_point.h"
-#include "screen_rect.h"
-
+// These stand first. In copy_backward of t_bitmap_layer_24, the compiler evaluates size() before capacity() only if
+// at least 1452 more symbols come before them than with the headers of the game in front (docs/vc6/registers.md).
 #include <assert.h>
 #include <list>
 #include <limits>
 #include <streambuf>
 #include <string>
 #include <vector>
+
+#include "bitmap_group.h"
+#include "bitmap_group_24.h"
+#include "screen_point.h"
+#include "screen_rect.h"
 
 // The layers of a frame. The greatest number stands for none.
 class t_image_sequence_frame_info

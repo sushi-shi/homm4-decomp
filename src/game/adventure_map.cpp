@@ -2697,7 +2697,9 @@ static void mark_attack_area(t_army& army, t_adventure_map& map, t_adventure_pat
 VA(0x004d7e90, 0x3b7)
 void t_adventure_map::mark_danger()
 {
-	if (m_danger_is_valid || m_map_window == 0)
+	if (m_danger_is_valid)
+		return;
+	if (m_map_window == 0)
 		return;
 	clear_danger(*this);
 	m_danger_is_valid = true;
@@ -3076,7 +3078,7 @@ void t_adventure_map::choose_next_month_creature()
 		// Nobody was defeated yet: the armies that stand on the map tell what there is.
 		std::list<t_counted_ptr<t_army> >::iterator i;
 
-		for (i = m_armies.begin(); i != m_armies.end(); i++)
+		for (i = get_armies_begin(); i != get_armies_end(); i++)
 		{
 			if ((*i)->get_owner_color() == k_player_gray)
 				army_points.push_back((*i)->get_respawn_data());
@@ -3190,7 +3192,7 @@ void t_adventure_map::choose_next_month_creature()
 		{
 			t_creature_traits const& traits = get_traits(creature);
 
-			if (traits.level == 1 && get_expansion_version() >= traits.expansion)
+			if (traits.level == 1 && m_expansion >= traits.expansion)
 				creatures.push_back(creature);
 		}
 	}

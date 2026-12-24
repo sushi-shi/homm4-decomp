@@ -1028,6 +1028,7 @@ rva	name	reason
 0x441a00	??1?$t_owned_array@E@@QAE@XZ	equal bodies and references; the copy that was kept stands in metatile_map
 0x441a00	??1?$t_owned_ptr@D@@QAE@XZ	equal bodies and references; the copy that was kept stands in shared_file
 0x441a00	??1t_tile_info@t_metatile_map@@QAE@XZ	equal bodies and references; the copy that was kept stands in metatile_map
+0x441a00	??1?$t_bitmap_1d@E@?%C:\Work\game\map_renderer.cpp1786729068@@QAE@XZ	equal bodies and references; the copy that was kept stands in metatile_map
 0x4467f0	??1t_window_list@@QAE@XZ	equal bodies and references; the copy that was kept stands in simulated_combat
 0x452350	??1?$t_enum_map@W4t_ai_spell_type@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in skill_properties
 0x452350	??1?$t_enum_map@W4t_artifact_level@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in skill_properties

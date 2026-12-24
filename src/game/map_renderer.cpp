@@ -113,8 +113,10 @@ namespace
 	VA(0x0077ad70, 0x25)
 	t_map_point_2d compute_top_margin_column_tile_point(t_abstract_adventure_map const& adventure_map, int column)
 	{
-		assert(column >= 0 && column < adventure_map.get_size());
-		return t_map_point_2d(adventure_map.get_size() / 2 - (column >> 1) - 1, column >> 1);
+		int half_size = adventure_map.get_size() / 2;
+		int row = column >> 1;
+
+		return t_map_point_2d(half_size - row - 1, row);
 	}
 
 	t_map_point_2d compute_bottom_margin_column_tile_point(t_abstract_adventure_map const& adventure_map, int column)

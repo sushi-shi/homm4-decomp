@@ -5,12 +5,18 @@
 #define TOWN_WINDOW_H
 
 #include "adventure_frame_listener.h"
+#include "counted_ptr.h"
 #include "window.h"
 
 class t_adventure_frame;
+class t_army;
 class t_external_string;
+class t_town;
 
 extern t_external_string const k_buy_building_not_owner;
+extern t_external_string const k_buy_creatures_not_owner;
+
+bool check_garrison_space(t_town* town, t_creature_type creature); // tells the player if there is none
 
 class t_town_window : public t_window, public t_adventure_frame_listener
 {
@@ -19,6 +25,9 @@ public:
 	{
 		return m_adventure_frame;
 	}
+	t_counted_ptr<t_army> get_trading_army(t_town* town); // the visiting one
+	void                  set_trading_army(t_town* town, t_counted_ptr<t_army> army);
+	void                  update_materials();
 
 protected:
 	t_adventure_frame* m_adventure_frame;

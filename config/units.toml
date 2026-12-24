@@ -2044,3 +2044,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "recruit_dialog"
 source = "src/game/recruit_dialog.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "castle_window"
+source = "src/game/castle_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

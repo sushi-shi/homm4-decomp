@@ -757,3 +757,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "help_balloon"
 source = "src/game/help_balloon.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "text_window"
+source = "src/game/text_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

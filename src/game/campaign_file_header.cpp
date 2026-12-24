@@ -559,7 +559,7 @@ t_counted_ptr<t_carryover_data> t_multi_scenario_campaign_file_header::create_ca
 		t_pointer_cache<t_cross_campaign_carryover> cache(k_internal_prefix + *name, directory);
 		t_cached_ptr<t_cross_campaign_carryover>    file = cache.get();
 
-		if (file == 0)
+		if (file.get_cache() == 0)
 			return 0;
 		if (!file->has_data())
 			return 0;

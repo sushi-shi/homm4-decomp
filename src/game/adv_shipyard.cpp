@@ -242,7 +242,7 @@ static void add_pathing_destinations(t_adventure_map const* map, int level, t_ad
 VA(0x0046a9d0, 0x3ca)
 void t_adv_shipyard::pathing_destination_query(t_adventure_path_point const& point, t_adventure_path_finder& finder) const
 {
-	t_path_search_type type = finder.get_search_type();
+	t_path_search_type type = finder.get_path_type();
 
 	if (type == k_path_search_7)
 	{

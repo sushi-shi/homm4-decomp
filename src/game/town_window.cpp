@@ -1690,7 +1690,7 @@ void t_town_window::hire_hero(t_button* button)
 	if (dialog->run_modal(false) == 0)
 		return;
 
-	t_default_hero hero = dialog->get_hero();
+	t_default_hero hero = dialog->get_data();
 	t_hero*        new_hero = map->create_hero(hero, get_alignment(hero.hero_class));
 
 	player->spend(k_gold, costs[hero.hero_class]);

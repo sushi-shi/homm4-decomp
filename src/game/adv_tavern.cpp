@@ -84,7 +84,7 @@ void t_adv_tavern::activate_trigger(t_army* army, t_adv_map_point const& point, 
 	if (!dialog->run_modal(false))
 		return;
 
-	t_default_hero data = dialog->get_hero();
+	t_default_hero data = dialog->get_data();
 	t_hero*        hero = get_map()->create_hero(data, get_alignment(data.hero_class));
 
 	player->spend(k_gold, costs[data.hero_class]);

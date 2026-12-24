@@ -813,8 +813,7 @@ void t_combat_creature::set_animation(t_combat_actor_action_id action, t_directi
 
 	if (action == k_combat_actor_action_wait)
 	{
-		if (get_number() != 0)
-			set_animation(action, get_wait_direction(m_current_direction), t_handler_1<t_combat_creature&>());
+		set_wait_animation();
 		return;
 	}
 	if (action != k_combat_actor_action_fidget)

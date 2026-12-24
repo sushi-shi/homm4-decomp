@@ -82,10 +82,6 @@ public:
 		m_pickup_text = text;
 	}
 
-	t_artifact_effect_list const& get_effects() const
-	{
-		return m_effects;
-	}
 	std::string get_help_text() const
 	{
 		return m_help_text;

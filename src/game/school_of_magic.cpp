@@ -227,20 +227,20 @@ void t_school_of_magic::place(t_adventure_map& map, t_adv_map_point const& point
 		}
 	}
 	m_first_skill = select_skill_from_set(skills, m_preferred_skills);
-	skills.reset(m_first_skill);
-	m_preferred_skills.reset(m_first_skill);
+	skills[m_first_skill] = false;
+	m_preferred_skills[m_first_skill] = false;
 	if (skills.none())
 	{
 		skills = m_allowed_skills;
-		skills.reset(m_first_skill);
+		skills[m_first_skill] = false;
 		if (skills.none())
 		{
 			skills = map.get_allowed_skills();
-			skills.reset(m_first_skill);
+			skills[m_first_skill] = false;
 			if (skills.none())
 			{
 				skills = get_default_available_skill_set();
-				skills.reset(m_first_skill);
+				skills[m_first_skill] = false;
 			}
 		}
 	}

@@ -114,7 +114,7 @@ static void set_bar_height(t_window* window, int height, int maximum, int border
 // what is above the height of the bar.
 VA(0x00888b30, 0x1072)
 void t_thieves_guild_window::draw_bar(t_window* parent, t_screen_point point, int value, int maximum, t_player_color color,
-                                      t_bar_list& bars)
+                                      t_window_list& bars)
 {
 	t_bitmap_layer const* black_outline = m_bitmaps->find("black_outline");
 	t_screen_point        black_offset;
@@ -279,19 +279,22 @@ void t_thieves_guild_window::show_army_bars(t_adventure_map& map)
 	}
 }
 
+static void close_bars(t_window_list& bars)
+{
+	t_window_list::iterator bar;
+
+	for (bar = bars.begin(); bar != bars.end(); bar++)
+		(*bar)->close(true);
+	bars.clear();
+}
+
 VA(0x0088aa80, 0xf8)
 void t_thieves_guild_window::unknown_c()
 {
-	t_bar_list::iterator bar;
-
 	if (!is_open() || m_frame == 0)
 		return;
-	for (bar = m_army_bars.begin(); bar != m_army_bars.end(); bar++)
-		(*bar)->close(true);
-	m_army_bars.clear();
-	for (bar = m_income_bars.begin(); bar != m_income_bars.end(); bar++)
-		(*bar)->close(true);
-	m_income_bars.clear();
+	close_bars(m_army_bars);
+	close_bars(m_income_bars);
 	show_army_bars(*m_frame->get_map());
 	show_income_bars(*m_frame->get_map());
 }
@@ -299,16 +302,10 @@ void t_thieves_guild_window::unknown_c()
 VA(0x0088ab80, 0xf8)
 void t_thieves_guild_window::unknown_14()
 {
-	t_bar_list::iterator bar;
-
 	if (!is_open() || m_frame == 0)
 		return;
-	for (bar = m_town_bars.begin(); bar != m_town_bars.end(); bar++)
-		(*bar)->close(true);
-	m_town_bars.clear();
-	for (bar = m_income_bars.begin(); bar != m_income_bars.end(); bar++)
-		(*bar)->close(true);
-	m_income_bars.clear();
+	close_bars(m_town_bars);
+	close_bars(m_income_bars);
 	show_town_bars(*m_frame->get_map());
 	show_income_bars(*m_frame->get_map());
 }

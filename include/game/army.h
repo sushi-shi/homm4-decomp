@@ -212,4 +212,7 @@ private:
 	t_triggerable_event_vector              m_triggerable_events;
 };
 
+// Moves the creatures of the second army that have a place in the first one.
+void merge(t_creature_array& destination, t_creature_array& source);
+
 #endif

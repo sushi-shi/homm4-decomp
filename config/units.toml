@@ -3063,6 +3063,11 @@ source = "src/game/dialog_learned_spells.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "town_window"
+source = "src/game/town_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "adventure_path_finder"
 source = "src/game/adventure_path_finder.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
@@ -3205,4 +3210,34 @@ flags = "game_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "thieves_guild_window"
 source = "src/game/thieves_guild_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "report_combat_results"
+source = "src/game/report_combat_results.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "attack"
+source = "src/game/attack.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adventure_ai"
+source = "src/game/adventure_ai.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "heroes4"
+source = "src/game/heroes4.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "new_map_dialog"
+source = "src/game/new_map_dialog.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "new_map_options_dialog"
+source = "src/game/new_map_options_dialog.cpp"
 flags = "game_o2_ob2_mt_gx_gr"

@@ -24,7 +24,11 @@ enum t_formation_type
 {
 	k_formation_loose,
 	k_formation_tight,
-	k_formation_square
+	k_formation_square,
+	// Only in a combat, by the place of it:
+	k_formation_fort, // of the defender of a fort or citadel
+	k_formation_castle,
+	k_formation_bridge
 };
 
 // What an army of the computer player does while it waits. A number from 0.

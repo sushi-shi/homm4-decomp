@@ -132,7 +132,7 @@ bool t_mass_spell_base::begin_casting()
 
 	if (iterator == end)
 	{
-		text = replace_keywords(k_text_no_effect, "%spell_name", get_spell_name(m_cast_spell));
+		text = replace_keywords(k_text_no_effect, "%spell_name", get_spell_name(m_spell));
 		ok_dialog(text);
 		return false;
 	}
@@ -160,7 +160,7 @@ void t_mass_spell_base::execute(t_combat_creature&)
 	m_battlefield.set_spell(0);
 
 	std::string                      reason; // never used, but the original constructs and destroys it
-	int                              power = m_caster->get_spell_power(m_cast_spell, -1);
+	int                              power = m_caster->get_spell_power(m_spell, -1);
 	t_combat_creature_list::iterator iterator = m_battlefield.creatures_begin();
 	t_combat_creature_list::iterator end = m_battlefield.creatures_end();
 
@@ -175,7 +175,7 @@ void t_mass_spell_base::execute(t_combat_creature&)
 VA(0x0078cfa0, 0x19)
 bool t_mass_spell_base::spell_can_affect(t_combat_creature const& caster, t_combat_creature const& target) const
 {
-	return can_affect(caster, m_cast_spell, target);
+	return can_affect(caster, m_spell, target);
 }
 
 VA(0x0078cfc0, 0x388)
@@ -184,7 +184,7 @@ t_combat_spell::t_action_list t_mass_spell_base::generate_combat_ai_action_list(
 	t_action_list                    list;
 	double                           weight = 0.0;
 	t_combat_creature*               caster = get_caster();
-	int                              power = caster->get_spell_power(m_cast_spell, -1); // never used
+	int                              power = caster->get_spell_power(m_spell, -1); // never used
 	t_battlefield&                   battlefield = m_battlefield;
 	t_combat_creature_list::iterator iterator = battlefield.creatures_begin();
 	t_combat_creature_list::iterator end = battlefield.creatures_end();
@@ -275,7 +275,7 @@ bool t_divine_intervention::cast_on(t_counted_ptr<t_combat_creature> caster, t_c
 {
 	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_2);
 
-	m_battlefield.start_animation(*target, m_cast_spell, message);
+	m_battlefield.start_animation(*target, m_spell, message);
 	for (int i = 0; i < k_spell_count; i++)
 	{
 		t_spell spell = static_cast<t_spell>(i);
@@ -303,7 +303,7 @@ double t_divine_intervention::ai_weight(t_combat_creature const& target) const
 	if (get_approximate_losses(m_battlefield, target) < 1)
 		return 0.0;
 
-	int power = m_caster->get_spell_power(m_cast_spell, -1);
+	int power = m_caster->get_spell_power(m_spell, -1);
 	int wounds = target.get_wounds();
 
 	if (target.get_number() == 0)
@@ -359,7 +359,7 @@ bool t_mass_only_spell::cast_on(t_counted_ptr<t_combat_creature> caster, t_count
 {
 	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_2);
 
-	return m_battlefield.cast_spell(*caster, *target, m_cast_spell, message, power);
+	return m_battlefield.cast_spell(*caster, *target, m_spell, message, power);
 }
 
 namespace
@@ -401,7 +401,7 @@ bool t_spell_sanctuary::begin_casting()
 {
 	if (m_battlefield.is_sanctuary_blocked(m_caster->get_controller()))
 	{
-		ok_dialog(replace_keywords(k_text_sanctuary_in_timeout, "%spell_name", get_spell_name(m_cast_spell)));
+		ok_dialog(replace_keywords(k_text_sanctuary_in_timeout, "%spell_name", get_spell_name(m_spell)));
 		return false;
 	}
 	return t_mass_spell_base::begin_casting();
@@ -486,7 +486,7 @@ double t_spell_affects_all::ai_weight(t_combat_creature const& target) const
 
 	if (target.belongs_to_defender() != m_caster->get_controller())
 		value = -value;
-	return m_caster->get_spell_chance(target, m_cast_spell) * value * 0.01;
+	return m_caster->get_spell_chance(target, m_spell) * value * 0.01;
 }
 
 VA(0x0078dff0, 0x41)
@@ -566,14 +566,14 @@ t_combat_spell_registration<t_spell_plague> const k_plague_registration(k_spell_
 VA(0x0078e240, 0xd5)
 double t_spell_plague::ai_weight(t_combat_creature const& target) const
 {
-	int power = m_caster->get_spell_power(m_cast_spell, -1);
+	int power = m_caster->get_spell_power(m_spell, -1);
 
 	if (!spellcasting_is_worthwhile(m_battlefield, m_caster->get_controller()))
 		return 0.0;
 
-	int poison = target.modify_spell_damage(m_caster, power, m_cast_spell);
+	int poison = target.modify_spell_damage(m_caster, power, m_spell);
 
-	poison -= target.get_effect_power(m_cast_spell);
+	poison -= target.get_effect_power(m_spell);
 	if (poison <= 0)
 		return 0.0;
 
@@ -589,16 +589,16 @@ bool t_spell_plague::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_
                              bool mirrored)
 {
 	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_2);
-	int                     poison = target->modify_spell_damage(caster, power, m_cast_spell);
+	int                     poison = target->modify_spell_damage(caster, power, m_spell);
 
-	target->set_spell(m_cast_spell, message, poison, k_spell_source_cast);
-	m_battlefield.start_animation(*target, m_cast_spell, message);
+	target->set_spell(m_spell, message, poison, k_spell_source_cast);
+	m_battlefield.start_animation(*target, m_spell, message);
 	return true;
 }
 
 double t_spell_plague::get_cancel_weight(t_combat_creature const& target) const
 {
-	double value = get_poison_value(target, target.get_effect_power(m_cast_spell));
+	double value = get_poison_value(target, target.get_effect_power(m_spell));
 
 	if (target.belongs_to_defender() != m_caster->get_controller())
 		value = -value;
@@ -864,7 +864,7 @@ VA(0x0078ec60, 0x2e5)
 bool t_life_drain::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power,
                            bool mirrored)
 {
-	int damage = target->modify_spell_damage(caster, power, m_cast_spell);
+	int damage = target->modify_spell_damage(caster, power, m_spell);
 
 	if (damage == 0)
 		return false;
@@ -907,7 +907,7 @@ void t_life_drain::receive_life(t_counted_ptr<t_combat_creature>, t_map_point_2d
 		int rest = m_life - m_caster->heal(m_life);
 
 		if (rest > 0)
-			m_caster->set_spell(m_cast_spell, message, rest, k_spell_source_cast);
+			m_caster->set_spell(m_spell, message, rest, k_spell_source_cast);
 		battlefield.add_text(*m_caster, format_string("+%i", m_life), m_caster->get_message_color(), k_message_icon_resurrected);
 		m_life = 0;
 	}

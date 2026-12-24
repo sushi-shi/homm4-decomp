@@ -66,6 +66,10 @@ public:
 	{
 		return m_is_elevated;
 	}
+	bool is_living_creature() const
+	{
+		return !has_ability(k_ability_undead) && !has_ability(k_ability_mechanical) && !has_ability(k_ability_elemental);
+	}
 	void on_battlefield_destruction_attackable_object();
 
 protected:

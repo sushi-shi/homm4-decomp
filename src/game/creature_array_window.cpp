@@ -173,7 +173,7 @@ void t_drop_target::drag_event(t_mouse_event const& event)
 		dragged = new t_creature_stack;
 		army->swap(dragged, m_slot);
 		m_window->update(true);
-		m_window->changed(t_creature_array_window::k_change_dragged);
+		m_window->changed(k_creature_array_change_dragged);
 	}
 
 	t_drag_creature* drag =
@@ -740,7 +740,7 @@ void t_creature_array_window::add(t_counted_ptr<t_creature_stack> stack, int slo
 		}
 	}
 	m_army->add(stack, slot);
-	changed(k_change_added);
+	changed(k_creature_array_change_added);
 }
 
 VA(0x006467f0, 0x43a)
@@ -836,7 +836,7 @@ void t_creature_array_window::accept_artifact_drag(t_drag_artifact* drag, int sl
 
 	(*m_army)[slot].add(artifact, true);
 	drag->accepted(this);
-	changed(k_change_artifact);
+	changed(k_creature_array_change_artifact);
 }
 
 VA(0x00646c50, 0xe5)
@@ -932,7 +932,7 @@ void t_creature_array_window::accept_creature_drag(t_drag_creature* drag, int sl
 	set_highlight(slot, false);
 	select_creature(slot);
 	update(false);
-	changed(k_change_dropped);
+	changed(k_creature_array_change_dropped);
 }
 
 VA(0x00647280, 0x3d6)
@@ -1065,5 +1065,5 @@ void t_creature_array_window::link_selection(t_creature_array_window* other)
 VA(0x00647ad0, 0xb8)
 void t_creature_array_window::set_change_handler(t_handler handler)
 {
-	m_change_handler = discard_argument<int>(handler);
+	m_change_handler = discard_argument<t_creature_array_window_change_type>(handler);
 }

@@ -11,6 +11,11 @@ public:
 	t_blended_bitmap_window(t_bitmap_layer const* bitmap, t_screen_point point, t_window* parent, bool use_layer_origin,
 	                        int alpha);
 
+	int get_alpha() const
+	{
+		return m_alpha;
+	}
+
 	virtual void paint(t_paint_surface& surface);
 	void         set_alpha(int alpha);
 

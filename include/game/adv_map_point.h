@@ -43,6 +43,12 @@ inline bool operator==(t_level_map_point_2d const& left, t_level_map_point_2d co
 	return (t_map_point_2d const&)left == right && left.level == right.level;
 }
 
+inline bool operator<(t_level_map_point_2d const& left, t_level_map_point_2d const& right)
+{
+	return left.level < right.level
+	       || (!(right.level < left.level) && (t_map_point_2d const&)left < right);
+}
+
 inline t_level_map_point_2d operator+(t_level_map_point_2d const& left, t_map_point_2d const& right)
 {
 	t_level_map_point_2d result = left;

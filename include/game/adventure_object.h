@@ -172,6 +172,11 @@ public:
 	{
 		return m_global_id;
 	}
+	void set_global_id(unsigned int global_id)
+	{
+		m_global_id = global_id;
+		set_global_id_for_memory_cache(global_id);
+	}
 	int get_map_id() const // less than 0 if the object is not on the map
 	{
 		return m_map_id;

@@ -33,13 +33,17 @@
 #include "minimum_maximum.h"
 #include "obelisk_data.h"
 #include "obelisk_marker.h"
+#include "owned_ptr.h"
 #include "path_search_type.h"
 #include "player.h"
+#include "respawn_point.h"
+#include "saved_game_header.h"
 #include "scenario_cut_scene_info.h"
 #include "shroud_transition_map.h"
 #include "skill_set.h"
 #include "spell.h"
 #include "spell_ai_importance_map.h"
+#include "string_insensitive_compare.h"
 #include "uncopyable.h"
 #include "vector_set.h"
 
@@ -50,28 +54,28 @@ class t_adv_obelisk;
 class t_adv_shipyard;
 class t_adv_subterranean_gate;
 class t_adventure_event_base;
+class t_caravan_cache_manager;
 class t_network_player_map;
 class t_saved_combat;
-struct t_saved_game_header;
 class t_adv_teleporter_exit;
 class t_adv_whirlpool;
 class t_adventure_object_cache_manager;
 class t_gateway;
 class t_visibility_point;
 class t_adventure_ai;
-class t_adventure_event_base;
-struct t_saved_game_header;
 class t_adventure_frame;
 class t_adventure_map_window;
 class t_adventure_object;
 class t_adventure_path;
 class t_army;
 class t_ownable_garrisonable_adv_object;
+class t_path_arrow;
+class t_selection_marker;
 class t_hero;
+class t_level_map_point_2d_list;
 class t_map_header;
 class t_owned_adv_object;
 class t_progress_handler;
-class t_respawn_point;
 class t_town;
 struct t_map_rect_2d;
 struct t_player_setup;
@@ -125,6 +129,7 @@ public:
 	unsigned int    get_event_tick() const; // counts the turns of the players
 	void            increment_event_tick();
 	bool            record_replay_shroud(t_memory_buffer& terrain, t_memory_buffer& shroud);
+	bool            use_replay_shroud(); // false if none was recorded
 	void            update_event_buffer();
 	t_player const& get_current_player() const;
 	int             get_current_player_number() const;
@@ -242,6 +247,8 @@ public:
 	void            process_placed_events(std::string const& name, t_army& army, t_counted_ptr<t_adventure_object> object);
 	void            remove_by_deletion_marker(std::string const& name); // removes the objects with this marker
 	void            set_boolean_script_variable(std::string const& name, bool value);
+	void            attach_event_to_adventure_map(t_adventure_object* object, t_adventure_event_base* event);
+	bool            record_remove_event(t_adventure_object* object);
 	bool            record_set_owner_event(t_owned_adv_object* object, int player_number);
 	bool            record_update_event(t_adventure_object* object, bool unknown);
 	bool            record_update_event(t_caravan* caravan);
@@ -250,6 +257,15 @@ public:
 	bool            record_mover_event(t_army* army, t_adventure_path const& path, bool only_today, t_adv_map_point start);
 	bool            record_teleport_event(t_adventure_object* object, t_adv_map_point from, t_level_map_point_2d to);
 	// map_number: which of the maps of the campaign it is.
+	void decrement_victory_timer() // after the day of the last player
+	{
+		if (m_victory_team != -1)
+			m_victory_timer--;
+	}
+	void set_is_replay_map(bool is_replay_map)
+	{
+		m_is_replay_map = is_replay_map;
+	}
 	void start_event_record();
 	void stop_event_record();
 	// Without a map of the players everybody keeps his number.
@@ -262,6 +278,7 @@ public:
 	void                 set_obelisk_artifact_position(t_obelisk_color color, t_level_map_point_2d const& position);
 	void                 set_obelisk_completed(t_obelisk_color color, bool completed);
 	void                 set_current_player(int number);
+	void                 process_day_end(t_adventure_frame* frame);
 	void                 set_next_player(t_adventure_frame* frame);
 	void                 store_map_score(int score, int days);
 	void                 update_shroud_transition_maps();
@@ -314,9 +331,9 @@ public:
 	{
 		m_day = day;
 	}
-	bool is_unknown_273() const
+	bool is_replay_map() const
 	{
-		return m_unknown_273;
+		return m_is_replay_map;
 	}
 	bool read_from_map(std::streambuf& stream, t_campaign_file_ref const& campaign, int map_number,
 	                   bool is_multi_scenario, bool can_choose_position, t_progress_handler* handler, t_player_setup const* setups,
@@ -368,6 +385,9 @@ public:
 	void increase_visibility(int team, t_level_map_point_2d const& point, t_map_point_2d const& size, int scouting_range,
 	                         t_tile_visibility visibility, t_vector_set<t_visibility_point>& changes,
 	                         t_increase_visibility_type type);
+	void increase_visibility(int team, t_level_map_point_2d const& point, t_map_point_2d const& size, int scouting_range,
+	                         int attack_range, t_tile_visibility visibility, t_skill_mastery anti_stealth,
+	                         t_vector_set<t_visibility_point>& changes, t_increase_visibility_type type);
 	// The army has set off an object that shows a part of the map.
 	bool record_adv_spell_effect(t_army* army, k_spell_effects_event_id effect, bool run_modal);
 	bool record_visiblity_event(t_army* army, t_adv_map_point const& point, t_direction direction, t_adventure_object* object);
@@ -590,9 +610,9 @@ public:
 	int          get_team_lighthouse_count(int player_number) const;
 	bool         has_human_players(int team) const;
 	int          which_team_owns_all_towns() const; // -1 if there is none
-	int get_unknown_394() const
+	int get_saved_game_version() const
 	{
-		return m_unknown_394;
+		return m_saved_game_version;
 	}
 	t_difficulty get_player_difficulty() const
 	{
@@ -637,8 +657,43 @@ public:
 	}
 
 protected:
+	bool check_player_passwords(t_network_player_map const* players); // throws if one of them gives up
 	void choose_next_month_creature();
+	void create_shroud_transition_maps();
+	bool read_shroud_transition_maps(std::streambuf& stream, int version);
+	void rebuild_shroud_transitions(int team);
+	bool write_shroud_transition_maps(std::streambuf& stream) const;
+	void do_new_month();
+	void calculate_ferry_groups() const; // again, after a ferry has been added or removed
+	void calculate_ferry_groups_add_ferry(t_adv_ferry const* ferry, t_level_map_point_2d_list& points, t_bool_array& tested,
+	                                      int group_number, std::vector<t_counted_const_ptr<t_adv_ferry> >& group,
+	                                      std::map<t_adv_ferry const*, t_level_map_point_2d_list> const& ferry_points) const;
+	void initialize();
 	void initialize(int size, int level_count, int unknown_36c, t_difficulty difficulty, int unknown_9f8, int expansion);
+	void process_new_day();
+	bool is_permanently_blocked(t_adv_map_point const& point) const;
+	bool read_deletion_marker_map(std::streambuf& stream, int version);
+	bool read_events(std::streambuf& stream, int version);
+	bool read_obelisk_data(std::streambuf& stream, int version);
+	bool read_script_variable_maps(std::streambuf& stream, int version);
+	void send_event(t_adventure_event_base* event);
+	bool write_deletion_marker_map(std::streambuf& stream) const;
+	bool write_events(std::streambuf& stream) const;
+	bool write_obelisk_data(std::streambuf& stream) const;
+	bool write_script_variable_maps(std::streambuf& stream) const;
+	bool read_allowed_heroes(std::streambuf& stream, int version);
+	bool read_allowed_spells(std::streambuf& stream, int version);
+	bool read_caravans(std::streambuf& stream, int version);
+	bool read_carryover_data(std::streambuf& stream, int version);
+	bool read_defeated_heroes(std::streambuf& stream, int version);
+	bool read_replay_events(std::streambuf& stream, int version);
+	bool read_terrain_map(std::streambuf& stream, int version);
+	bool read_winloss_strings(std::streambuf& stream, int version);
+	bool write_allowed_spells(std::streambuf& stream) const;
+	bool write_caravans(std::streambuf& stream) const;
+	bool write_monthly_creatures(std::streambuf& stream) const;
+	bool write_replay_events(std::streambuf& stream) const;
+	bool write_terrain_map(std::streambuf& stream) const;
 	bool read_ai_importance_maps_from_map(std::streambuf& stream, t_map_header const& header);
 	bool read_allowed_artifacts_from_map(std::streambuf& stream, t_map_header const& header);
 	bool read_allowed_heroes_from_map(std::streambuf& stream, t_map_header const& header);
@@ -655,15 +710,26 @@ protected:
 	bool read_triggerable_events_from_map(std::streambuf& stream, t_map_header const& header);
 	void read_tile(std::streambuf& stream, t_adventure_tile& tile, t_level_map_point_2d const& point,
 	               t_map_header const& header);
+	void mark_danger(); // for the selected army
 	bool set_players(t_map_header const& header, t_player_setup const* setups);
+	virtual void stamp_object(int object_id);
+	void stamp_object_height(t_adventure_object const& object);
 	void store_carry_out_data();
+	virtual void unstamp_object(int object_id);
 
 private:
 	friend class t_adventure_object;
 
 	int place_object(t_adventure_object* object, t_adv_map_point point); // returns its number
 
+	typedef std::map<t_counted_const_ptr<t_adv_ferry>, int>         t_ferry_group_map;
+	typedef std::vector<t_counted_const_ptr<t_adv_ferry> >          t_ferry_group;
 	typedef std::map<unsigned int, t_counted_ptr<t_adventure_object> > t_global_id_map;
+	typedef std::map<std::string, bool, t_string_insensitive_less> t_boolean_variable_map;
+	typedef std::map<std::string, std::list<t_adv_map_point>, t_string_insensitive_less> t_deletion_marker_map;
+	typedef std::map<std::string, t_hero*, t_string_insensitive_less> t_mapped_hero_map;
+	typedef std::map<std::string, t_town*, t_string_insensitive_less> t_mapped_town_map;
+	typedef std::map<std::string, int, t_string_insensitive_less> t_numeric_variable_map;
 	typedef std::vector<t_counted_ptr<t_global_continuous_event> >  t_continuous_event_vector;
 	typedef std::vector<t_counted_ptr<t_global_placed_event> >      t_placed_event_vector;
 	typedef std::vector<t_counted_ptr<t_global_timed_event> >       t_timed_event_vector;
@@ -675,11 +741,11 @@ private:
 		~t_object_node();
 
 		t_counted_ptr<t_adventure_object> object;
-		int                               next; // -1 for none
-		int                               m_unknown_8;
+		int                               next; // -1 for none; of a free node: the next free one
+		int                               previous;
 	};
 
-	int                                   m_unknown_10;
+	t_owned_ptr<t_adventure_ai>           m_ai;
 	t_artifact_set                        m_allowed_artifacts;
 	t_bool_array                          m_allowed_heroes; // by portrait
 	t_skill_set                           m_allowed_skills;
@@ -692,71 +758,86 @@ private:
 	t_counted_ptr<t_carryover_data>       m_carry_in_data;  // as it came from the map before
 	t_counted_ptr<t_carryover_data>       m_carry_out_data; // what is left of it, and at the end what goes on
 	bool                                  m_is_carry_out_data_stored;
-	char                                  m_unknown_d9[7];
+	std::bitset<k_obelisk_color_count>    m_obelisk_completed; // the puzzles
 	bool                                  m_is_cheater;
-	char                                  m_unknown_e1[7];
+	char                                  m_unknown_e1[3];
+	int                                   m_current_player;
 	bool                                  m_danger_is_valid;
 	char                                  m_unknown_e9[3];
 	int                                   m_day;
-	t_default_hero_list                   m_default_heroes;
-	char                                  m_unknown_120[0x10];
+	mutable t_default_hero_list           m_default_heroes;
+	std::vector<t_counted_ptr<t_hero> >   m_defeated_heroes;
 	t_scenario_cut_scene_info             m_epilogue;
-	char                                  m_unknown_148[0xc4];
+	std::list<t_counted_ptr<t_adventure_event_base> > m_events;
+	t_saved_game_header                   m_event_header;
+	unsigned int                          m_event_tick;
 	int                                   m_expansion; // that the map needs: 0 for none, else 1 or 2
 	t_campaign_file_ref                   m_campaign;
-	char                                  m_unknown_214[4];
+	int                                   m_first_free_node; // of the objects
 	int                                   m_first_object_id;
-	char                                  m_unknown_21c[0x21];
+	mutable t_ferry_group_map             m_ferry_group_numbers;
+	mutable std::vector<t_ferry_group>    m_ferry_groups; // the ferries between which an army can travel
+	mutable bool                          m_ferry_groups_valid;
 	bool                                  m_is_game_over;
 	char                                  m_unknown_23e[2];
 	std::list<t_counted_ptr<t_ownable_garrisonable_adv_object> > m_garrisons;
-	char                                  m_unknown_24c[0x10];
+	std::vector<std::vector<t_counted_ptr<t_gateway> > > m_gateways; // by color
 	t_adventure_global_id_factory         m_global_id_factory;
 	t_global_id_map                       m_global_ids;
 	bool                                  m_guards_can_move;
-	char                                  m_unknown_271[2];
-	bool                                  m_unknown_273;
-	char                                  m_unknown_274[4];
+	bool                                  m_unknown_271;
+	bool                                  m_unknown_272;
+	bool                                  m_is_replay_map;
+	int                                   m_last_object_id;
 	int                                   m_local_player; // the player at this computer
 	std::string                           m_loss_condition_strings[k_player_color_count];
 	std::vector<t_adv_magi_eye>           m_magi_eyes;
 	t_isometric_map<t_adventure_tile>     m_tiles;
-	char                                  m_unknown_318[0x30];
+	t_boolean_variable_map                m_boolean_script_variables;
+	t_deletion_marker_map                 m_deletion_markers;
+	t_mapped_hero_map                     m_mapped_heroes; // by the names that the map gives them
 	std::string                           m_loss_condition; // of the map
 	int                                   m_map_number;     // in the campaign
-	char                                  m_unknown_35c[0x10];
+	t_numeric_variable_map                m_numeric_script_variables;
 	int                                   m_unknown_36c;   // t_map_header::unknown_30
-	char                                  m_unknown_370[0x14];
+	t_mapped_town_map                     m_mapped_towns;
+	t_adventure_map_window*               m_map_window; // 0 while nobody sees the map
 	std::string                           m_victory_condition; // of the map
-	int                                   m_unknown_394; // -1 or 0 to 53, by a use in creature_bank
+	int                                   m_saved_game_version; // of the file that the map comes from; -1 for none
 	bool                                  m_can_choose_position;
 	bool                                  m_is_multi_scenario;
 	char                                  m_unknown_39a[2];
 	int                                   m_next_caravan_id;
 	t_creature_type                       m_next_month_creature; // the wandering armies of the next month
-	char                                  m_unknown_3a4[0xa0];
+	std::vector<t_adv_obelisk>            m_obelisks;
+	t_level_map_point_2d                  m_obelisk_artifact_positions[k_obelisk_color_count];
 	int                                   m_obelisk_counts[k_obelisk_color_count]; // on the map
 	t_obelisk_data                        m_obelisk_data[k_obelisk_color_count];
 	std::list<t_obelisk_marker>           m_obelisk_markers[k_obelisk_color_count];
-	char                                  m_unknown_5f4[4];
+	std::bitset<k_obelisk_color_count>    m_obelisk_treasures_placed;
 	std::vector<t_object_node>            m_objects;
 	t_spell_ai_importance_map             m_spell_importance;
 	bool                                  m_unknown_618;
-	char                                  m_unknown_619[0x13];
+	std::vector<t_counted_ptr<t_path_arrow> > m_path_arrows; // of the path that is shown
 	t_placed_event_vector                 m_placed_events;
 	std::vector<t_counted_ptr<t_player> > m_players;
 	t_difficulty                          m_difficulty;
 	t_creature_type                       m_month_creature; // the wandering armies of this month
 	t_scenario_cut_scene_info             m_prologue;
 	bool                                  m_is_recording_events;
-	char                                  m_unknown_66d[0x17];
+	t_counted_ptr<t_caravan_cache_manager> m_caravan_caches;
+	t_counted_ptr<t_adventure_object_cache_manager> m_object_caches;
+	std::list<t_respawn_point>            m_respawn_points;
 	t_counted_ptr<t_saved_combat>         m_saved_combat;
-	char                                  m_unknown_688[0x28];
+	t_counted_ptr<t_selection_marker>     m_selection_marker;
+	std::list<t_counted_ptr<t_adv_shipyard> > m_shipyards;
+	t_owned_ptr<t_shroud_transition_map>  m_shroud_transition_maps[k_player_color_count]; // by team; 0 for the computer's
 	int                                   m_next_single_use_id; // at 0x6b0
 	t_spell_ai_importance_map             m_unknown_6b4;
 	int                                   m_spell_counts[k_spell_count]; // how many mage guilds have the spell
 	bool                                  m_standard_victory_condition;
-	char                                  m_unknown_9b5[0x23];
+	std::vector<t_counted_ptr<t_adv_subterranean_gate> > m_subterranean_gates;
+	std::vector<std::vector<t_counted_ptr<t_adv_teleporter_exit> > > m_teleporter_exits; // by color
 	t_timed_event_vector                  m_timed_events;
 	int                                   m_total_income; // of the best player
 	std::list<t_counted_ptr<t_town> >     m_towns;
@@ -765,11 +846,12 @@ private:
 	t_triggerable_event_vector            m_triggerable_events;
 	t_continuous_event_vector             m_continuous_events;
 	t_artifact_set                        m_used_artifacts; // they are not found again before all others were
-	char                                  m_unknown_a40[0x28];
+	std::bitset<k_spell_count>            m_used_parchments; // the same for the spells of parchments and scrolls
+	std::vector<t_bool_array>             m_used_names; // of the lists in random_names
 	t_isometric_vertex_map<t_adventure_tile_vertex> m_vertices;
 	std::string                           m_victory_condition_strings[k_player_color_count];
 	int                                   m_victory_timer; // days until the team wins that holds the place of the victory condition
-	char                                  m_unknown_af8[0x10];
+	std::vector<t_counted_ptr<t_adv_whirlpool> > m_whirlpools;
 	int                                   m_victory_team; // -1 for none
 };
 

@@ -2,6 +2,7 @@
 #ifndef CARRYOVER_DATA_H
 #define CARRYOVER_DATA_H
 
+#include <assert.h>
 #include <streambuf>
 #include <vector>
 
@@ -63,9 +64,10 @@ public:
 	}
 	bool append(std::streambuf& stream); // adds what another campaign has kept
 	void distribute_human_heroes();
-	t_scenario_score get_scenario_score(int map_number) const
+	t_scenario_score get_scenario_score(int scenario_num) const
 	{
-		return m_scenario_scores[map_number];
+		assert(scenario_num >= 0 && scenario_num < m_scenario_scores.size());
+		return m_scenario_scores[scenario_num];
 	}
 	std::vector<t_carryover_artifact> retrieve_artifacts(t_artifact_set const& artifacts);
 	// The hero is no longer there afterwards; 0 if there is none.

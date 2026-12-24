@@ -5,6 +5,7 @@
 #ifndef AI_COMBAT_DATA_CACHE_H
 #define AI_COMBAT_DATA_CACHE_H
 
+#include <assert.h>
 #include <map>
 #include <set>
 
@@ -49,6 +50,8 @@ public:
 	bool                          get_attack_time(t_combat_creature const& creature, t_combat_creature const& target, int& time);
 	t_area_effect_point_set const& get_base_area_effect_point_set(t_area_effect_shape shape, bool is_fire)
 	{
+		assert(shape >= 0);
+		assert(shape < k_num_area_effect_shapes);
 		if (m_area_effect_points[shape][is_fire].empty())
 			generate_base_area_effect_point_set(shape, is_fire, m_area_effect_points[shape][is_fire]);
 		return m_area_effect_points[shape][is_fire];
@@ -139,7 +142,7 @@ private:
 	void generate_total_combat_values();
 
 	int                                     m_approximate_battle_length; // -1 if it is not known
-	t_area_effect_point_set                 m_area_effect_points[k_area_effect_shape_count][2];
+	t_area_effect_point_set                 m_area_effect_points[k_num_area_effect_shapes][2];
 	t_attack_angle_map                      m_attack_angles;
 	double                                  m_unknown_0f8[2];
 	t_battlefield*                          m_battlefield;

@@ -187,7 +187,7 @@ protected:
 	t_owned_ptr<t_abstract_grail_data_source> m_grail_data[2];
 	bool                                      m_has_casters[2];
 	t_counted_ptr<t_creature_stack>           m_leaders[2];
-	bool                                      m_unknown_38; // post_process_apply_combat_surrender gets it
+	bool                                      m_keeps_artifacts; // those who lose do
 	t_adv_map_point                           m_location;
 	t_creature_array                          m_losses[2];
 	int                                       m_magic_dampener[2];

@@ -3544,8 +3544,8 @@ void t_adventure_map::add_ferry(t_counted_const_ptr<t_adv_ferry> const& ferry)
 	m_ferry_groups_valid = false;
 }
 
-// Evidence: the game has only the copies in its callers. The form is that of the 2002 build; in calculate_ferry_groups
-// is_ocean would not be copied any more, is_land is.
+// Evidence: the game has only the copies in its callers. The form is that of the 2002 build. The test is is_land: is_ocean
+// leaves too little for the copies that the game has behind it in calculate_ferry_groups.
 void t_adventure_map::calculate_ferry_groups_push(t_level_map_point_2d const& point, t_level_map_point_2d_list& points,
                                                   t_bool_array& tested) const
 {
@@ -3587,6 +3587,7 @@ void t_adventure_map::calculate_ferry_groups_add_ferry(t_adv_ferry const* ferry,
 		assert(number->second == group_number);
 }
 
+// Not exact: about 20 tuples are missing before the last call of calculate_ferry_groups_push.
 VA(0x004daff0, 0x806)
 void t_adventure_map::calculate_ferry_groups() const
 {

@@ -142,9 +142,11 @@ t_dialog_choose_lord::t_dialog_choose_lord(std::vector<t_hero*> const& heroes, t
 	layer = m_bitmaps->find("town_name");
 
 	t_screen_rect town_rect = layer->get_rect() - hero_origin;
-	int           count = std::_cpp_min<int>(m_heroes.size(), k_display_count);
+	int           count = k_display_count;
 	int           i;
 
+	if (m_heroes.size() < count)
+		count = m_heroes.size();
 	for (i = 0; i < count; i++)
 	{
 		t_screen_point origin;
@@ -158,23 +160,23 @@ t_dialog_choose_lord::t_dialog_choose_lord(std::vector<t_hero*> const& heroes, t
 		}
 		m_displays[i].hero = i;
 		layer = m_bitmaps->find("text_background");
-		window = new t_bitmap_layer_window(layer, origin - hero_origin, this, true);
+		new t_bitmap_layer_window(layer, origin - hero_origin, this, true);
 		m_displays[i].button = new t_toggle_button(origin + portrait_rect.top_left(), this, true);
 		m_displays[i].button->set_click_handler(add_2nd_argument(bound_handler(*this, &t_dialog_choose_lord::hero_clicked), i));
 		set_help(m_displays[i].button.get(), help, "portrait");
 		create_creature_button(m_displays[i].button.get(), k_creature_select_bitmaps.get().get(),
 		                       m_heroes[i]->get_portrait(52, false), "", false, &m_displays[i].portraits);
-		m_displays[i].name = new t_text_window(get_font(16), name_rect + origin, this, "", t_pixel_24(0, 0, 0),
+		m_displays[i].name = new t_text_window(get_font(16), origin + name_rect, this, "", t_pixel_24(0, 0, 0),
 		                                 false, false);
 		m_displays[i].name->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 		m_displays[i].name->set_justification(k_justify_center);
 		set_help(m_displays[i].name.get(), help, "name");
-		m_displays[i].skill = new t_text_window(get_font(16), skill_rect + origin, this, "",
+		m_displays[i].skill = new t_text_window(get_font(16), origin + skill_rect, this, "",
 		                                  t_pixel_24(0, 0, 0), false, false);
 		m_displays[i].skill->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 		m_displays[i].skill->set_justification(k_justify_center);
 		set_help(m_displays[i].skill.get(), help, "skill_level");
-		m_displays[i].town = new t_text_window(get_font(16), town_rect + origin, this, "", t_pixel_24(0, 0, 0),
+		m_displays[i].town = new t_text_window(get_font(16), origin + town_rect, this, "", t_pixel_24(0, 0, 0),
 		                                 false, false);
 		m_displays[i].town->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 		m_displays[i].town->set_justification(k_justify_center);

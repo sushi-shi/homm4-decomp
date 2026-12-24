@@ -218,6 +218,7 @@ rva	name	reason
 0x14670	?insert@?$vector@W4t_creature_ability@@V?$allocator@W4t_creature_ability@@@std@@@std@@QAEXPAW4t_creature_ability@@IABW43@@Z	equal bodies and references; the copy that was kept stands in abstract_tile
 0x14670	?insert@?$vector@W4t_creature_type@@V?$allocator@W4t_creature_type@@@std@@@std@@QAEXPAW4t_creature_type@@IABW43@@Z	equal bodies and references; the copy that was kept stands in abstract_tile
 0x14670	?insert@?$vector@W4t_spell@@V?$allocator@W4t_spell@@@std@@@std@@QAEXPAW4t_spell@@IABW43@@Z	equal bodies and references; the copy that was kept stands in abstract_tile
+0x014670	?insert@?$vector@PAVt_text_window@@V?$allocator@PAVt_text_window@@@std@@@std@@QAEXPAPAVt_text_window@@IABQAV3@@Z	equal bodies and references; the copy that was kept stands in abstract_tile
 0x14880	?_Destroy@?$vector@CV?$allocator@C@std@@@std@@IAEXPAC0@Z	equal bodies and references; the copy that was kept stands in adventure_map
 0x14880	?_Destroy@?$vector@EV?$allocator@E@std@@@std@@IAEXPAE0@Z	equal bodies and references; the copy that was kept stands in adventure_map
 0x14880	?_Destroy@?$vector@GV?$allocator@G@std@@@std@@IAEXPAG0@Z	equal bodies and references; the copy that was kept stands in abstract_tile
@@ -299,6 +300,7 @@ rva	name	reason
 0x198f0	??0t_cached_ptr_base@@QAE@XZ	equal bodies and references; the copy that was kept stands in abstract_town
 0x198f0	??0t_campaign_file_ref@@QAE@XZ	equal bodies and references; the copy that was kept stands in abstract_town
 0x0198f0	??0?$t_counted_ptr@Vt_text_window@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in abstract_town
+0x0198f0	??0?$t_counted_ptr@Vt_skill_icon@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in abstract_town
 0x19900	?copy_backward@std@@YAPAV?$t_counted_ptr@Vt_adventure_object@@@@PAV2@00@Z	equal bodies and references; the copy that was kept stands in abstract_town
 0x19900	?copy_backward@std@@YAPAV?$t_counted_ptr@Vt_ownable_timed_event@@@@PAV2@00@Z	equal bodies and references; the copy that was kept stands in abstract_town
 0x19900	?copy_backward@std@@YAPAV?$t_counted_ptr@Vt_ownable_triggerable_event@@@@PAV2@00@Z	equal bodies and references; the copy that was kept stands in abstract_town
@@ -411,6 +413,7 @@ rva	name	reason
 0x2e870	??1t_combat_path_queue@@QAE@XZ	equal bodies and references; the copy that was kept stands in adv_altar
 0x2e870	??1t_composite_tile_texture@@QAE@XZ	equal bodies and references; the copy that was kept stands in combat_path_finder
 0x2e870	??1t_hero_class_keyword_list@?%C:\Work\game\hero_class_properties.cpp317120639@@QAE@XZ	equal bodies and references; the copy that was kept stands in combat_path_finder
+0x02e870	??1?$vector@PAVt_text_window@@V?$allocator@PAVt_text_window@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in adv_altar
 0x34770	?erase@?$vector@EV?$allocator@E@std@@@std@@QAEPAEPAE0@Z	equal bodies and references; the copy that was kept stands in adv_artifact_pile
 0x35290	?_Construct@std@@YAXPACABC@Z	equal bodies and references; the copy that was kept stands in abstract_adventure_map
 0x35c80	?get_attack_range@t_army@@UBEHXZ	equal bodies and references; the copy that was kept stands in adv_blacksmith
@@ -1233,6 +1236,7 @@ rva	name	reason
 0x347f60	??_E?$t_bound_handler_2@Vt_split_creatures_dialog@@PAVt_scrollbar@@H@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in hire_hero_dialog
 0x347f60	??_E?$t_bound_handler_2@Vt_text_window@@PAVt_scrollbar@@H@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in hire_hero_dialog
 0x347f60	??_E?$t_bound_handler_2@Vt_town_prison_window@@PAVt_scrollbar@@H@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in hire_hero_dialog
+0x347f60	??_E?$t_bound_handler_2@Vt_recruit_dialog@@PAVt_scrollbar@@H@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in hire_hero_dialog
 0x347fe0	??_E?$t_bound_handler_1@Vt_dialog_cheat@@PAVt_text_edit_window@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in hire_hero_dialog
 0x347fe0	??_E?$t_bound_handler_1@Vt_dialog_save_game@@PAVt_text_edit_window@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in hire_hero_dialog
 0x347fe0	??_E?$t_bound_handler_1@Vt_impl@t_high_score_dialog@@PAVt_text_edit_window@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in hire_hero_dialog
@@ -1292,6 +1296,7 @@ rva	name	reason
 0x3b7030	?close_clicked@t_dialog_tree_of_knowledge@@IAEXPAVt_button@@@Z	equal bodies and references; the copy that was kept stands in new_map_dialog
 0x3b7030	?close_clicked@t_dialog_war_institute@@IAEXPAVt_button@@@Z	equal bodies and references; the copy that was kept stands in new_map_dialog
 0x3b7030	?cancel@t_buy_building_detail@@IAEXPAVt_button@@@Z	equal bodies and references; the copy that was kept stands in new_map_dialog
+0x3b7030	?cancel_clicked@t_recruit_dialog@@IAEXPAVt_button@@@Z	equal bodies and references; the copy that was kept stands in new_map_dialog
 0x3b75f0	?insert@?$vector@V?$t_counted_ptr@Vt_adventure_object@@@@V?$allocator@V?$t_counted_ptr@Vt_adventure_object@@@@@std@@@std@@QAEPAV?$t_counted_ptr@Vt_adventure_object@@@@PAV3@ABV3@@Z	equal bodies and references; the copy that was kept stands in new_map_dialog
 0x3b75f0	?insert@?$vector@V?$t_counted_ptr@Vt_artifact_effect@@@@V?$allocator@V?$t_counted_ptr@Vt_artifact_effect@@@@@std@@@std@@QAEPAV?$t_counted_ptr@Vt_artifact_effect@@@@PAV3@ABV3@@Z	equal bodies and references; the copy that was kept stands in adventure_ai
 0x3b75f0	?insert@?$vector@V?$t_counted_ptr@Vt_global_placed_event@@@@V?$allocator@V?$t_counted_ptr@Vt_global_placed_event@@@@@std@@@std@@QAEPAV?$t_counted_ptr@Vt_global_placed_event@@@@PAV3@ABV3@@Z	equal bodies and references; the copy that was kept stands in new_map_dialog
@@ -1566,6 +1571,7 @@ rva	name	reason
 0x4798f0	?erase@?$vector@HV?$allocator@H@std@@@std@@QAEPAHPAH0@Z	equal bodies and references; the copy that was kept stands in string_table
 0x4798f0	?erase@?$vector@IV?$allocator@I@std@@@std@@QAEPAIPAI0@Z	equal bodies and references; the copy that was kept stands in string_table
 0x4798f0	?erase@?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@QAEPAW4t_artifact_type@@PAW43@0@Z	equal bodies and references; the copy that was kept stands in sound
+0x4798f0	?erase@?$vector@PAVt_text_window@@V?$allocator@PAVt_text_window@@@std@@@std@@QAEPAPAVt_text_window@@PAPAV3@0@Z	equal bodies and references; the copy that was kept stands in string_table
 0x479b20	??C?$t_shared_ptr@V?$basic_filebuf@DU?$char_traits@D@std@@@std@@@@QBEPAV?$basic_filebuf@DU?$char_traits@D@std@@@std@@XZ	equal bodies and references; the copy that was kept stands in string_table
 0x479b20	??D?$t_shared_ptr@V?$t_abstract_bitmap@G@@@@QBEAAV?$t_abstract_bitmap@G@@XZ	equal bodies and references; the copy that was kept stands in resource_dir
 0x479b20	?size@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIXZ	equal bodies and references; the copy that was kept stands in string_table
@@ -1625,6 +1631,7 @@ rva	name	reason
 0x4a8d40	??_E?$t_bound_handler_1@Vt_buy_building_detail@@PAVt_button@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window
 0x4a8d40	??_E?$t_bound_handler_1@Vt_buy_building_window@@PAVt_button@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window
 0x4a8d40	??_E?$t_bound_handler_1@Vt_blacksmith_window@@PAVt_button@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window
+0x4a8d40	??_E?$t_bound_handler_1@Vt_recruit_dialog@@PAVt_button@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window
 0x4a8d60	??_E?$t_bound_handler_2@Vt_basic_dialog@@PAVt_button@@H@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window
 0x4a8d60	??_E?$t_bound_handler_2@Vt_dialog_choose_lord@@PAVt_button@@H@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window
 0x4a8d60	??_E?$t_bound_handler_2@Vt_dialog_file@@PAVt_button@@H@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window

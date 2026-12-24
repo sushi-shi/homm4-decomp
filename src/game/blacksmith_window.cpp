@@ -153,7 +153,7 @@ namespace
 }
 
 DATA(0x00aa14f0)
-static t_external_string const    k_hotkey_buy("buy.hot_keys");
+extern t_external_string const    k_hotkey_buy("buy.hot_keys");
 DATA(0x00aa14e0)
 static t_button_cache const       k_l_arrow("dialog.blacksmith.l_arrow");
 DATA(0x00aa14d0)

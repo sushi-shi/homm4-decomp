@@ -2039,3 +2039,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "unit_2585b0"
 source = "src/game/unit_2585b0.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "recruit_dialog"
+source = "src/game/recruit_dialog.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

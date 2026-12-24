@@ -7,7 +7,6 @@
 
 #include "va.h"
 
-#include <fstream>
 #include <iostream>
 
 DATA(0x009857c0)

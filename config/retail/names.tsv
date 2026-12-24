@@ -283,6 +283,9 @@ rva	kind	unit	name
 0x3f0b40	function	-	?k_factory@?$t_script_numeric_expression_base@$01Vt_script_expression_day_of_week@@@@$E
 0x3f0b60	function	-	?k_factory@?$t_script_numeric_expression_base@$00Vt_script_expression_day@@@@$E
 0x3f0b80	function	-	?k_factory@?$t_script_action_base@$0CK@Vt_script_sequence@@@@$E
+0x3faff0	function	-	?test@?$bitset@$0FG@@std@@QBE_NI@Z
+0x3fb120	function	-	??_E?$t_bound_handler_2@Vt_recruit_dialog@@PAVt_scrollbar@@H@@W7AEPAXI@Z
+0x3fb130	function	-	??_E?$t_bound_handler_1@Vt_recruit_dialog@@PAVt_button@@@@W7AEPAXI@Z
 0x3fc440	function	-	?report_combat_results@@YAXPAPAVt_creature_array@@PAPAVt_player@@PAV1@W4t_combat_result@@PAVt_window@@_NAAY01V?$t_counted_ptr@Vt_creature_stack@@@@ABUt_combat_escape_data@@@Z
 0x3fc5b0	function	-	?send_combat_report@@YAXPAPAVt_creature_array@@PBHPBV1@W4t_combat_result@@PBVt_town@@AAY01V?$t_counted_ptr@Vt_creature_stack@@@@ABUt_combat_escape_data@@@Z
 0x3fcdb0	function	-	?post_process_combat_results@@YAXPAPAVt_creature_array@@PAPAVt_player@@PAV1@W4t_combat_result@@PAVt_window@@PBVt_town@@ABUt_combat_escape_data@@@Z
@@ -746,6 +749,8 @@ rva	kind	unit	name
 0x590270	data	-	??_8t_random_town@@7B@
 0x590278	data	-	??_8t_random_town@@7Bt_adventure_object@@@
 0x590284	data	-	??_8t_random_town@@7Bt_abstract_stationary_adv_object@@@
+0x59029c	data	-	??_7t_recruit_dialog@@6Bt_adventure_frame_listener@@@
+0x5902b8	data	-	??_7t_recruit_dialog@@6Bt_bitmap_layer_window@@@
 0x590bd8	data	-	??_7t_saved_combat@@6B@
 0x590cb4	data	-	??_7t_scenario_info_window@@6Bt_adventure_frame_listener@@@
 0x590cd0	data	-	??_7t_scenario_info_window@@6Bt_window@@@

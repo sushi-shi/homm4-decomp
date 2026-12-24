@@ -1,0 +1,56 @@
+// What a combat needs from the place where it began, and what the place learns about its end.
+//
+// Evidence: the constructor 0x0080E6C0 stores the armies, the garrison, the place and the town, and builds the two armies of
+// the losses. The table of virtual functions of t_combat_context_army is in the order of the alphabet, so the two functions
+// without a name begin with a letter up to g and with one between g and o.
+#ifndef COMBAT_CONTEXT_H
+#define COMBAT_CONTEXT_H
+
+#include <streambuf>
+
+#include "adv_map_point.h"
+#include "counted_object.h"
+#include "creature_array.h"
+
+class t_adventure_map;
+class t_ownable_garrisonable_adv_object;
+class t_town;
+
+enum t_combat_result;
+
+enum t_combat_context_type
+{
+	k_combat_context_adv_object,
+	k_combat_context_army,
+	k_combat_context_script = 4
+};
+
+class t_combat_context : public t_counted_object
+{
+public:
+	virtual ~t_combat_context();
+
+	virtual bool                  unknown_04(bool unknown) const;
+	virtual bool const*           get_are_real_armies() const; // for the attacker and for the defender
+	virtual t_combat_context_type get_type() const = 0;
+	virtual bool                  unknown_10() const;
+	virtual void                  on_combat_end(t_combat_result result) = 0;
+	virtual bool                  read(std::streambuf& stream, t_adventure_map& map, int version) = 0;
+	virtual bool                  save_allowed() const;
+	virtual bool                  write(std::streambuf& stream) const = 0;
+
+protected:
+	t_combat_context(t_creature_array* attacker, t_creature_array* defender, t_adv_map_point const& location, t_town* town,
+	                 t_ownable_garrisonable_adv_object const* garrison);
+
+private:
+	t_creature_array*                        m_attacker;
+	t_creature_array*                        m_defender;
+	t_ownable_garrisonable_adv_object const* m_garrison;
+	t_adv_map_point                          m_location;
+	t_creature_array                         m_losses[2];
+	t_town*                                  m_town;
+	bool                                     m_was_cursor_visible;
+};
+
+#endif

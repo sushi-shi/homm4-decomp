@@ -73,7 +73,7 @@ impl Fields {
     }
 
     /// Gives the layers back in the order in which they were written.
-    fn layers<'a>(&mut self, layers: &Layers<'a>) -> Vec<Layer<'a>> {
+    pub(super) fn layers<'a>(&mut self, layers: &Layers<'a>) -> Vec<Layer<'a>> {
         let mut layers: Vec<Layer<'a>> = layers.iter().collect();
         sort(&mut layers);
         self.number("layers", layers.len());

@@ -240,6 +240,18 @@ In all units of the game `ctype` comes first. The factories of the script classe
 virtual functions of a class template name them. The default bodies of `t_copy_on_write_ptr` stand one round later, and in
 `abstract_adventure_map` in three rounds, one for each class that holds another.
 
+## What 995 functions of the scripts showed
+
+All `script_*` units are exact. What decided about their code again and again:
+
+- The factories in one initializer stand in the order of the specializations `template <> class t_script_action<...>`.
+- A getter among the arguments of a call that builds an object in place stays a call. A local reference in front of the
+  call lets it be copied in.
+- A callee that stands earlier in the unit and is known not to throw takes exception states away from its callers.
+- Overloads of a virtual function that stand side by side are laid out in reverse order.
+- A static function defined behind its user is compiled behind it.
+- The operands of a comparison and the declarations of locals keep the order of the source.
+
 ## What is not compared
 
 The contents of variables. A reference to a variable is checked by its address, but not that `k_suffixes` holds the

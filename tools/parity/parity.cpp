@@ -377,6 +377,7 @@ namespace
 		for (point.row = cells.get_size() - 1; point.row >= 0; point.row--)
 		{
 			point.column = cells.get_row_start(point.row);
+			number("row start", point.column);
 			block("row", &cells.get(point), cells.get_row_size(point.row));
 		}
 		show(map.m_bitmap_group);

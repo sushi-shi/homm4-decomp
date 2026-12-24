@@ -99,7 +99,7 @@ t_counted_ptr<t_abstract_combat_ai_action> generate_hide_in_castle_action(t_comb
 	if (has_creatures_in_castle(battlefield, !creature.get_controller()))
 		return 0;
 
-	t_ai_combat_data_cache& cache = battlefield.get_data_cache();
+	t_ai_combat_data_cache& cache = battlefield.get_data_cache(); // Dead in retail (never read)
 	t_combat_path_finder&   path_finder = creature.get_path_finder(false);
 	t_map_point_2d          point;
 	t_map_point_2d          best_point;
@@ -225,7 +225,7 @@ t_counted_ptr<t_abstract_combat_ai_action> generate_move_to_wall_action(t_combat
 	if (has_creatures_in_castle(battlefield, !creature.get_controller()))
 		return 0;
 
-	t_ai_combat_data_cache& cache = battlefield.get_data_cache();
+	t_ai_combat_data_cache& cache = battlefield.get_data_cache(); // Dead in retail (never read)
 	t_combat_path_finder&   path_finder = creature.get_path_finder(false);
 	t_map_point_2d          point;
 	t_map_point_2d          best_point;

@@ -53,7 +53,7 @@ void t_school_of_magic::activate_trigger(t_army* army, t_adv_map_point const& po
 	bool                 can_buy = false;
 	bool                 are_dead = true;
 	t_creature_array*    creatures = &army->get_creatures();
-	std::string          name;
+	std::string          name; // Dead in retail (never used)
 	t_hero*              hero;
 	bool                 has_heroes;
 	int                  i;

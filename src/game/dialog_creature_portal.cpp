@@ -22,7 +22,7 @@
 DATA(0x00ab9110)
 static t_bitmap_group_cache const k_bitmaps("dialog.creature_portal");
 
-static inline int get_discounted_cost(t_creature_type type, int discount)
+static int get_discount_price(t_creature_type type, int discount)
 {
 	return ((100 - discount) * get_traits(type).cost[k_gold] + 50) / 100;
 }
@@ -31,7 +31,7 @@ VA(0x006ad310, 0x4a8)
 t_dialog_creature_portal::t_dialog_creature_portal(t_window* parent, t_adventure_frame* frame, t_town* town,
                                                    t_material_array const& funds, int discount)
 	: t_recruit_dialog(parent, frame, town->get_portal_creature(), town->get_portal_population(), funds, k_bitmaps.get(),
-	                   get_discounted_cost(town->get_portal_creature(), discount))
+	                   get_discount_price(town->get_portal_creature(), discount))
 {
 	m_button_bitmaps = k_creature_select_bitmaps.get();
 	m_town = town;
@@ -65,5 +65,5 @@ void t_dialog_creature_portal::select_creature(t_button* button, t_creature_type
 	if (!button->is_pressed())
 		return;
 	m_town->set_portal_creature(type);
-	set_creature(type, m_town->get_portal_population(), get_discounted_cost(type, m_discount));
+	set_creature(type, m_town->get_portal_population(), get_discount_price(type, m_discount));
 }

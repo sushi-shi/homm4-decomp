@@ -2110,8 +2110,8 @@ t_adventure_ai::t_wander_target t_adventure_ai::select_wandering_destination(t_a
 		if (start.level != point.level)
 			continue;
 
-		int column_offset = point.column - start.column;
 		int row_offset = point.row - start.row;
+		int column_offset = point.column - start.column;
 
 		if (row_offset * row_offset + column_offset * column_offset > 36)
 			continue;
@@ -2211,8 +2211,8 @@ t_adventure_ai::t_wander_target t_adventure_ai::select_wandering_destination(t_a
 			         && enemy->get_stealth_level() <= army.get_anti_stealth_level() && !enemy->is_graveyard()
 			         && !enemy->is_boat())
 			{
-				enemy_cost = data.move_cost;
 				enemy_point = point;
+				enemy_cost = data.move_cost;
 				enemy_player = enemy->get_owner();
 			}
 		}
@@ -3991,6 +3991,10 @@ float t_creature_purchaser::do_best_purchase()
 				bool              is_empty = place.get_creature_type() == k_creature_none && place.get_const_hero() == 0;
 				bool              can_add = place.can_add(option->type);
 
+				// What stands there goes to the other army.
+				if (!is_empty && !can_add
+				    && (m_other.get() == 0 || !m_other->can_add(place.get_creature_type())))
+					continue;
 				if (is_empty || !can_add)
 				{
 					if (is_empty)
@@ -3999,9 +4003,6 @@ float t_creature_purchaser::do_best_purchase()
 							continue;
 						tried_empty_place = true;
 					}
-					// What stands there goes to the other army.
-					else if (m_other.get() == 0 || !m_other->can_add(place.get_creature_type()))
-						continue;
 					m_army->swap(stack, i);
 
 					float value = m_army->ai_value() - old_value;

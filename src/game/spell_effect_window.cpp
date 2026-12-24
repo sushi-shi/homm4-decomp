@@ -4,6 +4,7 @@
 
 #include "battlefield.h"
 #include "combat_creature.h"
+#include "enum_operators.h"
 #include "scaled_animation_cache.h"
 #include "spell_properties.h"
 
@@ -36,11 +37,11 @@ t_spell_effect_cache::t_spell_effect_cache(double scale)
 
 	std::string name;
 
-	for (int i = 0; i < k_spell_effect_count; i++)
+	for (t_spell spell = t_spell(0); spell < k_spell_effect_count; enum_incr(spell))
 	{
 		name = "spell.";
-		name += get_spell_keyword(t_spell(i));
-		m_effects[i] = t_scaled_animation_cache(name, scale);
+		name += get_spell_keyword(spell);
+		m_effects[spell] = t_scaled_animation_cache(name, scale);
 	}
 }
 

@@ -78,7 +78,7 @@ VA(0x0080b120, 0x4eb)
 void t_sanctuary::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction, t_adventure_frame* frame)
 {
 	t_player*   player = army->get_owner();
-	std::string text;
+	std::string text; // Dead in retail (never used)
 
 	resurrect_heroes(*army, k_text_resurrects_heroes, frame);
 
@@ -243,9 +243,12 @@ bool t_sanctuary::is_deleted_by_deletion_marker() const
 	return false;
 }
 
+// Evidence: folded with t_ownable_garrisonable_adv_object::read_postplacement at 0x007d5240, to which the table of virtual
+// functions points.
 void t_sanctuary::read_postplacement(t_adventure_map& map)
 {
 	t_owned_adv_object::read_postplacement(map);
+	t_creature_array::read_postplacement(map);
 }
 
 VA(0x0080bcc0, 0x14)

@@ -51,6 +51,10 @@ inline one.
   `t_screen_point`, `t_map_point_2d` and `t_map_point_3d` (its 312 exact users of `+` and `-` on `t_screen_point` allow no other
   cost than 53), and `result = left` in those of `t_rational` (49 to 51 only, by `raw_cell_hit_test` 0x00564540).
 
+- **An `operator=` made by the compiler costs 42 when it assigns one base class, and 39 when it assigns one member.** One written
+  by hand for a base (`base::operator=(other); return *this;`) costs 40. As 40 is free, the cost can tell a member from a base.
+  Example: `t_handler_1`.
+
 ## Calls that are never replaced
 
 | `homm4 vc6 predict-inline` says | Meaning |

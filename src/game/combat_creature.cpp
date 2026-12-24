@@ -2057,13 +2057,15 @@ void t_combat_creature::check_influences()
 	}
 	for (spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 	{
-		if (m_spell_effects[spell].is_active && m_spell_effects[spell].sources[k_spell_source_influence] && !spells[spell])
+		t_spell_effect& effect = m_spell_effects[spell];
+
+		if (effect.is_active && effect.sources[k_spell_source_influence] && !spells[spell])
 		{
-			m_spell_effects[spell].sources[k_spell_source_influence] = false;
-			if (!m_spell_effects[spell].sources[k_spell_source_cast] && !m_spell_effects[spell].sources[k_spell_source_artifact])
+			effect.sources[k_spell_source_influence] = false;
+			if (!effect.sources[k_spell_source_cast] && !effect.sources[k_spell_source_artifact])
 				clear_spell(spell, t_combat_action_message());
 		}
-		if (!m_spell_effects[spell].is_active && spells[spell])
+		if (!effect.is_active && spells[spell])
 			set_spell(spell, t_combat_action_message(), 0, k_spell_source_influence);
 	}
 	m_defense_bonus += defense;
@@ -2115,8 +2117,8 @@ int t_combat_creature::get_edge_distance(t_combat_object_base const& object, t_m
 	int length = sqrt(delta.row + delta.column) + 0.5;
 
 	length -= get_footprint_size() << 3;
-	length += 8 - (object.get_footprint_size() << 3);
-	return length >> 4;
+	length -= object.get_footprint_size() << 3;
+	return (length + 8) >> 4;
 }
 
 static bool check_water(t_combat_creature const& creature)
@@ -4239,7 +4241,11 @@ static bool read_abilities(std::streambuf& stream, bool* abilities)
 	int count = get<unsigned short>(stream);
 
 	while (count-- != 0)
-		abilities[get<short>(stream)] = true;
+	{
+		t_creature_ability ability = t_creature_ability(get<short>(stream));
+
+		abilities[ability] = true;
+	}
 	return true;
 }
 
@@ -4334,10 +4340,10 @@ bool t_combat_creature::read(t_combat_reader& reader)
 	m_speed_bonus = get<short>(stream);
 	m_terrain_bonus = 0;
 	m_waiting = get<unsigned char>(stream) != 0;
-	if (version < 1)
-		m_is_elevated = false;
-	else
+	if (version >= 1)
 		m_is_elevated = get<bool>(stream);
+	else
+		m_is_elevated = false;
 	// In an older game the sanctuary had no end.
 	if (version < 3 && m_spell_effects[k_spell_sanctuary].is_active && m_spell_effects[k_spell_sanctuary].duration <= 0)
 		m_spell_effects[k_spell_sanctuary].duration = 6;
@@ -4349,10 +4355,10 @@ bool t_combat_creature::read(t_combat_reader& reader)
 	set_sounds();
 	change_active_spell_effect();
 
-	int brightness = m_brightness;
-	int saturation = m_saturation;
 	int hue = m_hue;
 	int hue_amount = m_hue_amount;
+	int saturation = m_saturation;
+	int brightness = m_brightness;
 
 	m_hue = 0;
 	m_hue_amount = 0;
@@ -4518,11 +4524,13 @@ void t_pain_mirror_action::execute(t_window* window)
 VA(0x005fb2d0, 0x138)
 void t_pain_mirror_action::operator()()
 {
-	m_battlefield.resolve_attacks();
+	t_battlefield& battlefield = m_battlefield;
+
+	battlefield.resolve_attacks();
 	if (m_attacker->get_number() == 0 || m_damage <= 0)
 		return;
 
 	t_combat_action_message message(*m_creature, k_combat_action_pain_mirror_effect, k_combat_action_message_priority_2);
 
-	m_battlefield.start_animation(*m_creature, k_spell_pain_mirror, new t_delay_effect(this), message);
+	battlefield.start_animation(*m_creature, k_spell_pain_mirror, new t_delay_effect(this), message);
 }

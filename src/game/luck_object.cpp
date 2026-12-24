@@ -98,7 +98,7 @@ VA(0x0075dbe0, 0x409)
 void t_luck_object::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction, t_adventure_frame* frame)
 {
 	bool              has_effect = false;
-	t_creature_array& creatures = *army;
+	t_creature_array& creatures = army->get_creatures();
 
 	for (int i = 0; i < t_creature_array::k_size; i++)
 	{
@@ -141,7 +141,7 @@ bool t_luck_object::visited(t_army const* army) const
 	if (army == 0)
 		return false;
 
-	t_creature_array const& creatures = *army;
+	t_creature_array const& creatures = army->get_creatures();
 
 	for (int i = 0; i < t_creature_array::k_size; i++)
 	{

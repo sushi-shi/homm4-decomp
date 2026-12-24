@@ -317,6 +317,7 @@ void t_button::add_text(std::string const& text, t_cached_ptr<t_font>& font, t_p
 {
 	t_screen_rect rect;
 
+	assert(m_released_image != 0);
 	rect = m_released_image->get_screen_rect();
 	if (m_disabled_image != 0)
 	{

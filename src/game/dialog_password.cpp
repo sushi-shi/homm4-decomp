@@ -21,7 +21,7 @@ static t_external_string const k_text_enter_password("enter_password_instruction
 DATA(0x00ab9c00)
 static t_bitmap_group_cache const k_bitmaps("dialog.password");
 
-// Not exact: the function needs 12 tuples more, so that the text "cancel_existing" is copied and not assigned.
+// Evidence: not exact, the function needs 14 tuples more, so that the text "cancel_existing" is copied and not assigned.
 VA(0x006ed2f0, 0xd22)
 t_dialog_password::t_dialog_password(bool is_new, t_player_color color, t_window* parent)
 	: t_window(k_invisible, parent)
@@ -67,10 +67,7 @@ t_dialog_password::t_dialog_password(bool is_new, t_player_color color, t_window
 	else
 		set_help(button, help, "cancel_existing");
 	rect = m_bitmaps->get_rect();
-
-	t_screen_point offset = (get_parent()->get_client_rect().size() - rect.size()) / 2;
-
-	rect += offset;
+	rect += (get_parent()->get_client_rect().size() - rect.size()) / 2;
 	init(rect);
 }
 

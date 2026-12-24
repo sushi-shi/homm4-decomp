@@ -547,8 +547,6 @@ bool t_abstract_town::read_built_in_events_from_map(std::streambuf& stream, int 
 
 	t_town_scriptable_event event_type;
 
-
-
 	for (event_type = k_town_event_attacked; event_type < k_town_scriptable_event_count; enum_incr(event_type))
 	{
 		t_counted_ptr<t_ownable_built_in_event> event = new t_ownable_built_in_event;

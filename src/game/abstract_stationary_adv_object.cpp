@@ -2,8 +2,10 @@
 
 #include "abstract_stationary_adv_object.h"
 
+#include <assert.h>
 #include <limits>
 #include <stdlib.h>
+#include <string.h>
 
 #include "abstract_adv_object_visitor.h"
 #include "abstract_resource_cache.h"
@@ -17,7 +19,7 @@
 namespace
 {
 
-unsigned long pick_time_offset(int frame_count, int frames_per_second)
+unsigned long pick_time_offset(int frames_per_second, int frame_count)
 {
 	return rand() % (1000 / frames_per_second * frame_count);
 }
@@ -29,9 +31,9 @@ std::auto_ptr<t_adv_object_flag> create_flag_subimage(t_adv_object_model const& 
 
 	t_screen_point            position = model.get_flag_offset();
 	t_screen_rect             rect = t_adv_object_flag::get_flag_extent() + position;
-	t_adv_object_image const& image = model.get_image();
 	bool                      is_covered = false;
 	int                       depth_offset = std::numeric_limits<int>::max();
+	t_adv_object_image const& image = model.get_image();
 	int                       count = image.get_subimage_count();
 	int                       i;
 
@@ -39,9 +41,7 @@ std::auto_ptr<t_adv_object_flag> create_flag_subimage(t_adv_object_model const& 
 	{
 		t_adv_object_subimage const& subimage = image.get_subimage(i);
 
-		if (subimage.is_underlay())
-			continue;
-		if (!intersect(rect, subimage.get_rect()))
+		if (subimage.is_underlay() || !intersect(rect, subimage.get_rect()))
 			continue;
 		is_covered = true;
 
@@ -110,12 +110,15 @@ VA(0x00411d60, 0x16c)
 void t_impl::set_model(t_resource_cache<t_adv_object_model> const& model)
 {
 	t_cached_ptr<t_adv_object_model> new_model = model.get();
-	t_owned_ptr<t_adv_object_flag>   flag(create_flag_subimage(*new_model, m_flag_color));
+
+	assert(new_model.get() != 0);
+
+	t_owned_ptr<t_adv_object_flag> flag(create_flag_subimage(*new_model, m_flag_color));
 
 	m_model_name = model.get_name();
 	m_model = new_model;
 	m_flag_subimage = m_model->get_image().get_subimage_count();
-	m_time_offset = pick_time_offset(new_model->get_image().get_frame_count(), new_model->get_frames_per_second());
+	m_time_offset = pick_time_offset(new_model->get_frames_per_second(), new_model->get_image().get_frame_count());
 	m_flag.swap(flag);
 }
 
@@ -245,6 +248,7 @@ std::string t_abstract_stationary_adv_object::get_model_name() const
 {
 	std::string result = m_impl->m_model_name;
 
+	assert(strncmp(result.c_str(), k_prefix.c_str(), k_prefix.size()) == 0);
 	result = strip_prefix(result);
 	result = strip_extension(result);
 	return result;
@@ -268,7 +272,11 @@ t_screen_rect t_abstract_stationary_adv_object::get_rect(unsigned long time) con
 	t_screen_rect result = impl.m_model->get_image().get_rect(impl.compute_frame(time));
 
 	if (impl.m_flag.get() != 0)
-		result = get_extent(result, impl.m_flag->get_rect(impl.m_flag->compute_frame(time)));
+	{
+		t_adv_object_flag const& flag = *impl.m_flag;
+
+		result = get_extent(result, flag.get_rect(flag.compute_frame(time)));
+	}
 	return result;
 }
 
@@ -321,7 +329,11 @@ bool t_abstract_stationary_adv_object::hit_test(unsigned long time, t_screen_poi
 	if (impl.m_model->get_image().hit_test(impl.compute_frame(time), point))
 		return true;
 	if (impl.m_flag.get() != 0)
-		return impl.m_flag->hit_test(impl.m_flag->compute_frame(time), point);
+	{
+		t_adv_object_flag const& flag = *impl.m_flag;
+
+		return flag.hit_test(flag.compute_frame(time), point);
+	}
 	return false;
 }
 
@@ -342,7 +354,8 @@ bool t_abstract_stationary_adv_object::needs_redrawing(unsigned long old_time, u
 VA(0x00412cf0, 0xca)
 void t_abstract_stationary_adv_object::set_model(std::string const& name)
 {
-	set_model(get_adv_object_model_cache(name));
+	assert(strncmp(name.c_str(), k_prefix.c_str(), k_prefix.size()) == 0);
+	m_impl->set_model(get_adv_object_model_cache(name));
 }
 
 void t_abstract_stationary_adv_object::set_model(t_resource_cache<t_adv_object_model> const& model)
@@ -355,8 +368,12 @@ bool t_abstract_stationary_adv_object::subimage_animates(int subimage) const
 {
 	t_impl const& impl = *m_impl;
 
+	assert(subimage >= 0 && subimage < impl.get_subimage_count());
 	if (subimage == impl.m_flag_subimage)
+	{
+		assert(impl.m_flag.get() != 0);
 		return impl.m_flag->get_frame_count() > 1;
+	}
 	return impl.m_model->get_image().get_frame_count() > 1;
 }
 
@@ -372,8 +389,15 @@ bool t_abstract_stationary_adv_object::subimage_needs_redrawing(int subimage, un
 {
 	t_impl const& impl = *m_impl;
 
+	assert(subimage >= 0 && subimage < impl.get_subimage_count());
 	if (subimage == impl.m_flag_subimage)
-		return impl.m_flag->compute_frame(new_time) != impl.m_flag->compute_frame(old_time);
+	{
+		assert(impl.m_flag.get() != 0);
+
+		t_adv_object_flag const& flag = *impl.m_flag;
+
+		return flag.compute_frame(new_time) != flag.compute_frame(old_time);
+	}
 	return impl.compute_frame(new_time) != impl.compute_frame(old_time);
 }
 

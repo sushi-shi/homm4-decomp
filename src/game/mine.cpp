@@ -183,6 +183,10 @@ void t_mine::on_combat_end(t_army* army, t_combat_result result, t_creature_arra
 }
 
 // Dead in retail (never used): the caller still finds out who takes the mine and from whom, but nothing is done with it.
+//
+// Evidence: retail code. At 0x0079d6b7 to 0x0079d6f0, where the message to the player is skipped, visit() calls get_owner()
+// of the army (after a test for 0), get_owner() of the mine and get_map(), last argument first, and drops all three
+// results; no call follows. The name of the function is ours.
 static inline void report_capture(t_adventure_map* map, t_player* old_owner, t_player* new_owner)
 {
 }

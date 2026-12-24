@@ -1799,7 +1799,7 @@ static bool number_needs_decimal(int population);
 VA(0x00898930, 0xffe)
 void t_town::display_growth_breakdown_window(t_town_building building, t_window* window)
 {
-	t_player*       owner = get_owner(); // not used
+	t_player*       owner = get_owner(); // not used; retail calls get_owner() at 0x00898964 and drops the result
 	std::string     grail_name;
 	t_creature_type creature;
 	t_hero const*   hero;
@@ -3061,7 +3061,7 @@ void t_town::pathing_destination_query(t_adventure_path_point const& point, t_ad
 		if (same_team(get_owner(), finder.get_army()->get_owner()))
 			return;
 
-		t_adventure_map* map = get_map(); // not used
+		t_adventure_map* map = get_map(); // not used; retail calls get_map() at 0x0089da0c and drops the result
 		t_adv_map_point  position;
 
 		position.on_bridge = false;

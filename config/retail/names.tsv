@@ -74,6 +74,7 @@ rva	kind	unit	name
 0x336760	function	hero	?find@std@@YAPAW4t_artifact_type@@PAW42@0ABW42@@Z
 0x336780	function	hero	?_Construct@std@@YAXPAU?$pair@$$CBHV?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@@1@ABU21@@Z
 0x336820	function	hero	??_G?$pair@$$CBHV?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@@std@@QAEPAXI@Z
+0x33bc40	function	-	?is_hero_portrait_available@@YA_NH@Z
 0x348800	function	idle_processor	_$E15
 0x348960	function	idle_processor	_$E17
 0x348f80	function	-	??_Gt_idle_processor_no_delay@@UAEPAXI@Z
@@ -308,6 +309,7 @@ rva	kind	unit	name
 0x5cf238	data	-	__TI2?AVt_streambuf_read_failure@@
 0x5cf2b0	data	-	__TI2?AVt_streambuf_write_failure@@
 0x5d0218	data	-	__TI3?AVout_of_range@std@@
+0x5d2f68	data	-	__TI2?AVt_read_failure_no_message@t_adventure_map@@
 0x5e46b8	data	-	__TI3?AV?$t_constructor_failure@V?$t_dib_section@G@@Vruntime_error@std@@@@
 0x6016e0	data	-	__TI3?AV?$t_constructor_failure@Vt_deflate_filter@@Vruntime_error@std@@@@
 0x601870	data	-	__TI3?AVt_data_error@t_inflate_filter@@

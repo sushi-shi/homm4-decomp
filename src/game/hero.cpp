@@ -1512,7 +1512,7 @@ inline bool t_hero::read_portrait_id_from_map(std::streambuf& stream)
 inline bool t_hero::read_hero_class_from_map(std::streambuf& stream)
 {
 	set_class(t_hero_class(get<char>(stream)));
-	return m_class == k_hero_class_none || (m_class >= 0 && m_class < k_hero_class_count);
+	return get_class() == k_hero_class_none || (get_class() >= 0 && get_class() < k_hero_class_count);
 }
 
 inline bool t_hero::read_gender_from_map(std::streambuf& stream)
@@ -1532,30 +1532,30 @@ inline bool t_hero::read_level_from_map(std::streambuf& stream, int version)
 
 inline bool t_hero::read_bonuses_from_map(std::streambuf& stream, int version)
 {
-	if (version < 5)
-		return true;
-
-	int attack;
-	int defense;
-
-	if (version >= 10)
+	if (version >= 5)
 	{
-		attack = get<unsigned char>(stream);
-		defense = get<unsigned char>(stream);
-	}
-	else
-	{
-		attack = get<unsigned short>(stream);
-		defense = get<unsigned short>(stream);
-	}
+		int attack;
+		int defense;
 
-	int speed = get<unsigned char>(stream);
-	int spell_points = get<unsigned char>(stream);
+		if (version >= 10)
+		{
+			attack = get<unsigned char>(stream);
+			defense = get<unsigned char>(stream);
+		}
+		else
+		{
+			attack = get<unsigned short>(stream);
+			defense = get<unsigned short>(stream);
+		}
 
-	add_bonus(k_stat_attack, attack);
-	add_bonus(k_stat_defense, defense);
-	add_bonus(k_stat_speed, speed);
-	add_bonus(k_stat_maximum_spell_points, spell_points);
+		int speed = get<unsigned char>(stream);
+		int spell_points = get<unsigned char>(stream);
+
+		add_bonus(k_stat_attack, attack);
+		add_bonus(k_stat_defense, defense);
+		add_bonus(k_stat_speed, speed);
+		add_bonus(k_stat_maximum_spell_points, spell_points);
+	}
 	return true;
 }
 
@@ -1563,7 +1563,65 @@ inline bool t_hero::read_name_from_map(std::streambuf& stream, int version)
 {
 	if (!read_string16(stream, m_name))
 		return false;
-	m_was_named_by_map = m_name.size() != 0;
+	m_was_named_by_map = !m_name.empty();
+	return true;
+}
+
+static inline bool read_skills_from_map(std::streambuf& stream, int version, std::vector<t_skill>& skills)
+{
+	if (version < 3 || !get<bool>(stream))
+		return true;
+	for (t_skill_type skill = t_skill_type(0); skill < k_skill_type_count; enum_incr(skill))
+	{
+		t_skill_mastery mastery = t_skill_mastery(get<char>(stream));
+
+		if (mastery == k_mastery_none)
+			continue;
+		if (mastery < 0)
+			return false;
+		if (mastery >= k_skill_mastery_count)
+			return false;
+		skills.push_back(t_skill(skill, mastery));
+	}
+	return true;
+}
+
+inline bool t_hero::read_spellbook_from_map(std::streambuf& stream, int version)
+{
+	if (version < 4)
+	{
+		m_known_spells.reset();
+		return true;
+	}
+	return ::read(stream, m_known_spells);
+}
+
+inline bool t_hero::read_built_in_events_from_map(std::streambuf& stream, int version)
+{
+	return read_hero_built_in_events_from_map(stream, m_built_in_events);
+}
+
+inline bool t_hero::read_timed_events_from_map(std::streambuf& stream, int version)
+{
+	return read_hero_timed_events_from_map(stream, m_timed_events);
+}
+
+inline bool t_hero::read_triggerable_events_from_map(std::streambuf& stream, int version)
+{
+	return read_hero_triggerable_events_from_map(stream, m_triggerable_events);
+}
+
+inline bool t_hero::read_continuous_events_from_map(std::streambuf& stream, int version)
+{
+	return read_hero_continuous_events_from_map(stream, m_continuous_events);
+}
+
+inline bool t_hero::read_ai_importance_from_map(std::streambuf& stream, int version)
+{
+	if (version < 9)
+		m_ai_importance = 0;
+	else
+		m_ai_importance = get<unsigned char>(stream);
 	return true;
 }
 
@@ -1578,47 +1636,22 @@ bool t_hero::read_from_map(std::streambuf& stream)
 		get<unsigned short>(stream);
 
 	std::vector<t_skill> skills;
-	int                  i;
 
 	m_is_dead = false;
 	m_wounds = 0;
 	m_experience = 0;
 	if (!read_portrait_id_from_map(stream) || !read_hero_class_from_map(stream) || !read_gender_from_map(stream)
 	    || !read_level_from_map(stream, version) || !read_bonuses_from_map(stream, version)
-	    || !read_string16(stream, m_biography) || !read_name_from_map(stream, version))
+	    || !read_string16(stream, m_biography) || !read_name_from_map(stream, version)
+	    || !read_skills_from_map(stream, version, skills) || !read_spellbook_from_map(stream, version)
+	    || !read_artifacts_from_map(stream, version)
+	    || version >= 1 && !t_stack_with_backpack::read_from_map(stream)
+	    || !read_built_in_events_from_map(stream, version) || !read_timed_events_from_map(stream, version)
+	    || !read_triggerable_events_from_map(stream, version) || !read_continuous_events_from_map(stream, version)
+	    || !read_ai_importance_from_map(stream, version))
 		return false;
-	if (version >= 3 && get<bool>(stream))
-	{
-		for (i = 0; i < k_skill_type_count; i++)
-		{
-			t_skill_mastery mastery = t_skill_mastery(get<char>(stream));
-
-			if (mastery == k_mastery_none)
-				continue;
-			if (mastery < 0 || mastery >= k_skill_mastery_count)
-				return false;
-			skills.push_back(t_skill(t_skill_type(i), mastery));
-		}
-	}
-	if (version < 4)
-		m_known_spells.reset();
-	else if (!::read(stream, m_known_spells))
-		return false;
-	if (!read_artifacts_from_map(stream, version))
-		return false;
-	if (version >= 1 && !t_stack_with_backpack::read_from_map(stream))
-		return false;
-	if (!read_hero_built_in_events_from_map(stream, m_built_in_events)
-	    || !read_hero_timed_events_from_map(stream, m_timed_events)
-	    || !read_hero_triggerable_events_from_map(stream, m_triggerable_events)
-	    || !read_hero_continuous_events_from_map(stream, m_continuous_events))
-		return false;
-	if (version < 9)
-		m_ai_importance = 0;
-	else
-		m_ai_importance = get<unsigned char>(stream);
 	std::fill(m_skills, m_skills + k_skill_type_count, k_mastery_none);
-	for (i = 0; i < skills.size(); i++)
+	for (int i = 0; i < skills.size(); i++)
 		learn_skill(skills[i]);
 	update_artifact_spells();
 	return true;
@@ -1628,13 +1661,12 @@ VA(0x0072f940, 0x1e1)
 bool t_hero::read_artifacts_from_map(std::streambuf& stream, int version)
 {
 	std::fill(m_artifacts, m_artifacts + k_artifact_slot_count, t_artifact());
-	if (version >= k_map_version_artifacts)
+	if (version < k_map_version_artifacts)
+		return true;
+	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_count; enum_incr(slot))
 	{
-		for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_count; enum_incr(slot))
-		{
-			if (get<bool>(stream) && !::read_from_map(stream, m_artifacts[slot]))
-				return false;
-		}
+		if (get<bool>(stream) && !::read_from_map(stream, m_artifacts[slot]))
+			return false;
 	}
 	return true;
 }

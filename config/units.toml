@@ -2029,3 +2029,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "adventure_enemy_marker"
 source = "src/game/adventure_enemy_marker.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "shroud_removers"
+source = "src/game/shroud_removers.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

@@ -43,6 +43,7 @@
 #include "vector_set.h"
 
 class t_actor;
+class t_adv_magi_eye;
 class t_adv_teleporter_exit;
 class t_adventure_object_cache_manager;
 class t_gateway;
@@ -62,6 +63,14 @@ class t_respawn_point;
 class t_town;
 struct t_map_rect_2d;
 struct t_player_setup;
+
+// Which of the points increase_visibility() shows.
+enum t_increase_visibility_type
+{
+	k_increase_visibility_0, // the eyes of the magi and the towers
+	k_increase_visibility_1, // the cartographers, for the nearer points
+	k_increase_visibility_2  // the cartographers, for the points farther away
+};
 
 class t_adventure_map : public t_abstract_adventure_map, public t_counted_object, private t_uncopyable
 {
@@ -200,6 +209,11 @@ public:
 	// The points whose visibility changes come into the set.
 	void increase_visibility(int team, t_level_map_point_2d const& point, t_map_point_2d const& size, int scouting_range,
 	                         int attack_range, t_skill_mastery anti_stealth, t_vector_set<t_visibility_point>& changes);
+	void increase_visibility(int team, t_level_map_point_2d const& point, t_map_point_2d const& size, int scouting_range,
+	                         t_tile_visibility visibility, t_vector_set<t_visibility_point>& changes,
+	                         t_increase_visibility_type type);
+	// The army has set off an object that shows a part of the map.
+	bool record_visiblity_event(t_army* army, t_adv_map_point const& point, t_direction direction, t_adventure_object* object);
 	bool is_ramp_open(t_adv_map_point const& point, t_direction direction) const;
 	void on_visibility_changed(int team, int level, t_vector_set<t_visibility_point>& changes);
 	void remove_visibility(int team, t_level_map_point_2d const& point, t_map_point_2d const& size, int scouting_range,
@@ -366,6 +380,10 @@ public:
 	{
 		return m_difficulty;
 	}
+	std::vector<t_adv_magi_eye> const& get_magi_eyes() const
+	{
+		return m_magi_eyes;
+	}
 	std::list<t_counted_ptr<t_army> >::iterator get_armies_begin()
 	{
 		return m_armies.begin();
@@ -466,7 +484,7 @@ private:
 	char                                  m_unknown_271[7];
 	int                                   m_local_player; // the player at this computer
 	std::string                           m_loss_condition_strings[k_player_color_count];
-	char                                  m_unknown_2dc[0x10];
+	std::vector<t_adv_magi_eye>           m_magi_eyes;
 	t_isometric_map<t_adventure_tile>     m_tiles;
 	char                                  m_unknown_318[0x30];
 	std::string                           m_loss_condition; // of the map

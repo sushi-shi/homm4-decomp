@@ -399,17 +399,17 @@ t_spell_properties const& get_properties(t_spell spell)
 			{ k_column_high_priority,     k_spell_property_high_priority },
 			{ k_column_line_of_sight,     k_spell_property_line_of_sight },
 			{ k_column_mind,              k_spell_property_mind },
-			{ k_column_not_dispelled,     k_spell_property_not_dispelled },
+			{ k_column_not_dispelled,     k_spell_property_physical },
 			{ k_column_resisted,          k_spell_property_resisted },
 			{ k_column_resisted_if_enemy, k_spell_property_resisted_if_enemy },
-			{ k_column_default,           k_spell_property_default },
+			{ k_column_default,           k_spell_property_single_target },
 			{ k_column_summoning,         k_spell_property_summoning },
 			{ k_column_bodies,            k_spell_property_targets_bodies },
 			{ k_column_teachable,         k_spell_property_teachable },
-			{ k_column_ai_defense,        k_spell_property_ai_defense },
-			{ k_column_ai_magic,          k_spell_property_ai_magic },
+			{ k_column_ai_defense,        k_spell_property_affects_defense },
+			{ k_column_ai_magic,          k_spell_property_affects_magic },
 			{ k_column_mass_effect,       k_spell_property_mass_effect },
-			{ k_column_ai_offense,        k_spell_property_ai_offense },
+			{ k_column_ai_offense,        k_spell_property_affects_offense },
 		};
 
 		s_properties_read = true;
@@ -451,7 +451,7 @@ t_spell_properties const& get_properties(t_spell spell)
 					properties.properties |= columns[i].property;
 			}
 			if (properties.base_power > 0)
-				properties.properties |= k_spell_property_has_power;
+				properties.properties |= k_spell_property_has_strength;
 			properties.help_text = (*row)[k_column_help_text];
 			properties.short_name = (*row)[k_column_short_name];
 			properties.flavor_text = (*row)[k_column_flavor_text];
@@ -540,7 +540,7 @@ int get_basic_spell_power(t_spell spell, int skill_power, int percentage)
 		result = properties.base_power * percentage / 100;
 
 	// The power of a summoning is the experience that the creatures are worth.
-	if (spell_is(spell, k_spell_property_summoning, false) && properties.summoned_creature != k_creature_none)
+	if (is_summoning(spell) && properties.summoned_creature != k_creature_none)
 	{
 		result /= get_traits(properties.summoned_creature).experience;
 		if (result < 1)

@@ -44,13 +44,13 @@ void t_paint_surface::draw_direct(t_screen_point const& point, t_dib_section<uns
 	t_screen_rect  dest_rect = rect + offset;
 
 	dest_rect = intersection(dest_rect, m_screen_rect - m_surface_origin);
-	if (dest_rect.width() <= 0 || dest_rect.height() <= 0)
-		return;
+	if (dest_rect.width() > 0 && dest_rect.height() > 0)
+	{
+		t_direct_device_context surface_dc(m_surface);
+		t_compatible_dc         bitmap_dc(surface_dc);
+		t_gdi_selector<HBITMAP> selector(bitmap_dc, bitmap.get_handle());
 
-	t_direct_device_context surface_dc(m_surface);
-	t_compatible_dc         bitmap_dc(surface_dc);
-	t_gdi_selector<HBITMAP> selector(bitmap_dc, bitmap.get_handle());
-
-	BitBlt(surface_dc, dest_rect.left, dest_rect.top, dest_rect.width(), dest_rect.height(), bitmap_dc,
-	       dest_rect.left - offset.x, dest_rect.top - offset.y, SRCCOPY);
+		BitBlt(surface_dc, dest_rect.left, dest_rect.top, dest_rect.width(), dest_rect.height(), bitmap_dc,
+		       dest_rect.left - offset.x, dest_rect.top - offset.y, SRCCOPY);
+	}
 }

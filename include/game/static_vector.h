@@ -2,6 +2,7 @@
 #ifndef STATIC_VECTOR_H
 #define STATIC_VECTOR_H
 
+#include <algorithm>
 #include <new>
 #include <stddef.h>
 
@@ -53,6 +54,27 @@ public:
 			throw;
 		}
 	}
+	t_static_vector(t_static_vector const& other)
+		: m_first(other.m_first)
+	{
+		const_iterator source = other.begin() + 1;
+		iterator       element = begin() + 1;
+
+		try
+		{
+			for (; element != end(); element++)
+				new (element) t_type(*source++);
+		}
+		catch (...)
+		{
+			while (element != begin() + 1)
+			{
+				element--;
+				element->~t_type();
+			}
+			throw;
+		}
+	}
 	~t_static_vector()
 	{
 		iterator element = end();
@@ -62,6 +84,13 @@ public:
 			element--;
 			element->~t_type();
 		}
+	}
+
+	t_static_vector const& operator=(t_static_vector const& other)
+	{
+		if (this != &other)
+			std::copy(other.begin(), other.end(), begin());
+		return *this;
 	}
 
 	static size_t size()

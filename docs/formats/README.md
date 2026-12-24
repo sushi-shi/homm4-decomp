@@ -61,9 +61,9 @@ those of `heroes4.exe`. Members that are only another name for a member are not 
 | --- | ---: | --- | --- | --- |
 | archive index | 9 | `t_resource_file_dir::read` 0x00801450 | `homm4-h4r` | yes |
 | `actor_sequence` | 14,450 | `t_actor_sequence_24::read` 0x0041bf80 | `homm4-image` | yes |
-| `adv_object` | 2,511 | `t_adv_object_model_24::read` 0x0044d860 | `homm4-image` | |
+| `adv_object` | 2,511 | `t_adv_object_model_24::read` 0x0044d860 | `homm4-image` | yes |
 | `sound` | 1,061 | `t_sound_header::read` 0x0085b6c0 | `homm4-resource` | yes |
-| `combat_object` | 1,037 | `t_combat_object_model_24::read` 0x00606eb0 | `homm4-image` | |
+| `combat_object` | 1,037 | `t_combat_object_model_24::read` 0x00606eb0 | `homm4-image` | yes |
 | `layers` | 855 | `t_bitmap_group_24::read` 0x0058e2e0 | `homm4-image` | yes |
 | `animation` | 250 | `t_animation_24::read` 0x0051f4e0 | `homm4-image` | yes |
 | `combat_actor` | 167 | `read(streambuf &, t_combat_actor_model_definition &)` 0x005defd0 | `homm4-resource` | yes |
@@ -93,6 +93,17 @@ Outside the archives:
 heroes4.exe does not name the files of the editor.
 
 ## Images
+
+The kind `terrain_drawn` compares pixels: the game's own code draws every tile of the 61 terrains into memory, once whole
+and once through the next of the transition masks, on a ground of one color of 16 bits. Rust draws the same with colors cut
+to 5, 6 and 5 bits. All rows are equal.
+`layers_drawn` does it for the layers of the kind `layers`: each one by itself, with full opacity and with 7 of 15. In the
+game all of them become `t_paletted_16_layer`.
+
+The kind `layers_drawn` does the same for each layer of the kind `layers`, alone in a bitmap of its own size on the same
+ground: once at full opacity (`row`), once with an opacity of 7 of 15 (`faint row`). `t_bitmap_group`'s constructor
+0x0058e510 turns every layer of a file into a `t_paletted_16_layer`, whatever its alpha depth; the game makes a
+`t_bitmap_layer_16` only when it scales a layer. A layer without width or height has no rows. Not compared yet.
 
 Every image but `bitmap_raw`, `font`, `terrain` and `transition` is made of layers, `t_bitmap_layer_24::read` 0x00595880.
 Layouts and the meaning of the fields stand with the types in `tools/homm4-image`. Versions in the files:

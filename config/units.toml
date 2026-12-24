@@ -1633,3 +1633,13 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "dialog_choose_lord"
 source = "src/game/dialog_choose_lord.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "cheats"
+source = "src/game/cheats.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_campaign_score"
+source = "src/game/dialog_campaign_score.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

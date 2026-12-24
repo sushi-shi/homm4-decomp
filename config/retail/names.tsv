@@ -84,6 +84,7 @@ rva	kind	unit	name
 0x1bc780	function	-	?take_artifacts_from_heroes@t_carryover_data@@QAEXABVt_artifact_set@@@Z
 0x1bcb20	function	-	?retrieve_artifacts@t_carryover_data@@QAE?AV?$vector@Vt_carryover_artifact@@V?$allocator@Vt_carryover_artifact@@@std@@@std@@ABVt_artifact_set@@@Z
 0x1bd290	function	carryover_data	?distribute_human_heroes@t_carryover_data@@QAEXXZ
+0x1cfe70	function	-	??_E?$t_bound_handler_1@Vt_dialog_cheat@@PAVt_text_edit_window@@@@W7AEPAXI@Z
 0x1d12a0	function	clip_list	_$E15
 0x1d3900	function	-	?_Splice@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@IAEXViterator@12@AAV12@00@Z
 0x1d3940	function	-	?_Distance@std@@YAXViterator@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@1@0AAH@Z
@@ -114,6 +115,7 @@ rva	kind	unit	name
 0x270b60	function	-	??_E?$t_bound_handler_1@Vt_dialog_beastmaster@@PAVt_button@@@@W7AEPAXI@Z
 0x274b50	function	-	??0t_turn_duration_timer_suspender@@QAE@V?$t_counted_ptr@Vt_turn_duration_timer@@@@@Z
 0x274bd0	function	-	??1t_turn_duration_timer_suspender@@QAE@XZ
+0x280550	function	-	??_E?$t_bound_handler_1@Vt_dialog_campaign_score@@PAVt_button@@@@W7AEPAXI@Z
 0x282240	function	-	?bound_handler@@YA?AV?$t_handler_1@W4t_standard_campaign_id@@@@AAVt_campaign_selection_dialog@@P82@AEXW4t_standard_campaign_id@@@Z@Z
 0x2822a0	function	-	?discard_1st_argument@@YA?AV?$t_handler_2@PAVt_button@@W4t_standard_campaign_id@@@@PAV?$t_handler_base_1@W4t_standard_campaign_id@@@@@Z
 0x282310	function	-	?add_2nd_argument@@YA?AV?$t_handler_1@PAVt_button@@@@V?$t_handler_2@PAVt_button@@W4t_standard_campaign_id@@@@W4t_standard_campaign_id@@@Z

@@ -37,7 +37,9 @@ namespace
 
 	int to_gateway_base_save_version(int version)
 	{
-		return version >= 1 ? 1 : 0;
+		if (version == 0)
+			return 0;
+		return 1;
 	}
 
 	DATA(0x00a97efc)
@@ -180,7 +182,7 @@ void t_adv_subterranean_gate::pathing_destination_query(t_adventure_path_point c
 VA(0x0046f190, 0x52)
 bool t_adv_subterranean_gate::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
 {
-	if (!t_gateway_base::read(stream, type, version != 0))
+	if (!t_gateway_base::read(stream, type, to_gateway_base_save_version(version)))
 		return false;
 	if (version >= 2)
 		m_exit_id = read_adventure_global_id(stream);

@@ -227,8 +227,8 @@ static void add_pathing_destinations(t_adventure_map const* map, int level, t_ad
 {
 	t_adv_map_point position;
 
-	position.level = level;
 	position.on_bridge = false;
+	position.level = level;
 	for (position.row = rect.top(); position.row < rect.bottom(); position.row++)
 	{
 		for (position.column = rect.left(); position.column < rect.right(); position.column++)

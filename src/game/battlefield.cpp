@@ -3694,8 +3694,9 @@ bool t_battlefield::can_see_subcell(t_combat_creature const& creature, t_map_poi
 	t_map_point_2d end = target->get_footprint_center();
 	t_map_point_2d distance = end - start;
 	t_map_point_2d offset = position - end;
+	int            product = offset.row * distance.row + offset.column * distance.column;
 
-	return offset.row * distance.row + offset.column * distance.column <= 0;
+	return product <= 0;
 }
 
 VA(0x00570610, 0xe2)
@@ -4288,6 +4289,7 @@ void t_battlefield::end_combat()
 	t_creature_array*                losses = context->get_losses();
 	t_counted_ptr<t_creature_stack>  leaders[2];
 	bool                             keeps_artifacts = context->keeps_artifacts();
+	t_creature_array**               armies = m_armies;
 	int                              i;
 
 	leaders[0] = &m_armies[0]->get_leader();
@@ -4302,29 +4304,29 @@ void t_battlefield::end_combat()
 		t_combat_creature* creature = *position;
 
 		if (!keeps_artifacts)
-			creature->redistribute_artifacts(m_armies, artifacts);
+			creature->redistribute_artifacts(armies, artifacts);
 		creature->record_losses(losses);
-		creature->update_original_army(m_armies);
+		creature->update_original_army(armies);
 	}
 	for (position = m_removed_creatures.begin(); position != m_removed_creatures.end(); position++)
 	{
 		t_combat_creature* creature = *position;
 
 		if (!keeps_artifacts)
-			creature->redistribute_artifacts(m_armies, artifacts);
+			creature->redistribute_artifacts(armies, artifacts);
 		creature->record_losses(losses);
-		creature->update_original_army(m_armies);
+		creature->update_original_army(armies);
 	}
 	for (i = 0; i < 2; i++)
 	{
 		if (m_players[i] == 0 || m_players[i]->is_computer())
-			m_armies[i]->consolidate();
+			armies[i]->consolidate();
 	}
 
 	t_combat_result result = m_combat_window->get_result();
 
-	post_process_combat_results(m_armies, m_players, losses, result, m_combat_window, context->get_town(), *m_escape_data);
-	report_combat_results(m_armies, m_players, losses, m_combat_window->get_result(), m_combat_window, m_is_town_battle, leaders,
+	post_process_combat_results(armies, m_players, losses, result, m_combat_window, context->get_town(), *m_escape_data);
+	report_combat_results(armies, m_players, losses, m_combat_window->get_result(), m_combat_window, m_is_town_battle, leaders,
 	                      *m_escape_data);
 
 	t_counted_ptr<t_battlefield> self = this;
@@ -4337,7 +4339,7 @@ void t_battlefield::end_combat()
 		{
 			try
 			{
-				send_combat_results(m_combat_window->get_remote_opponent_player_id(), m_armies, losses, result, artifacts);
+				send_combat_results(m_combat_window->get_remote_opponent_player_id(), armies, losses, result, artifacts);
 			}
 			catch (std::exception& error)
 			{
@@ -4352,7 +4354,7 @@ void t_battlefield::end_combat()
 		t_adventure_map* map = context->get_adventure_map();
 		t_adv_map_point  location = context->get_location();
 
-		post_process_apply_combat_results(m_armies, m_players, losses, result, context->get_location(), context->get_adventure_frame(),
+		post_process_apply_combat_results(armies, m_players, losses, result, context->get_location(), context->get_adventure_frame(),
 		                                  context->get_town());
 		run_result_scripts(*context, losses, result);
 		if (!map->is_game_over())
@@ -4360,12 +4362,12 @@ void t_battlefield::end_combat()
 			for (i = 0; i < 2; i++)
 			{
 				for (int place = 0; place < t_creature_array::k_size; place++)
-					(*m_armies[i])[place].clear_temporary_bonuses();
+					(*armies[i])[place].clear_temporary_bonuses();
 			}
 
 			t_counted_ptr<t_army> prisoners;
 
-			post_process_apply_combat_surrender(m_armies, m_players, losses, result, location, context->get_adventure_frame(),
+			post_process_apply_combat_surrender(armies, m_players, losses, result, location, context->get_adventure_frame(),
 			                                    context->get_town(), artifacts, keeps_artifacts, context->get_are_real_armies(),
 			                                    prisoners, *m_escape_data);
 			m_combat_window->set_new_army_ptr(prisoners);
@@ -4726,8 +4728,8 @@ static t_direction get_spell_direction(t_combat_creature const& caster, t_map_po
 {
 	int angle = get_angle(caster.get_footprint_center(), target);
 
-	angle = (angle + 45) / 90 & 3;
-	return t_direction(angle * 2);
+	angle = (angle + 45) / 90 << 1;
+	return t_direction(angle & 7);
 }
 
 VA(0x00574c60, 0x3a7)
@@ -4930,7 +4932,7 @@ bool t_battlefield::check_resistance(t_combat_creature const& caster, t_combat_c
 
 	if (can_resist(spell))
 		may_resist = true;
-	else if (can_resist_if_enemy(spell) && target.controlled_by(false) != caster.controlled_by(false))
+	else if (can_resist_if_enemy(spell) && caster.controlled_by(false) != target.controlled_by(false))
 		may_resist = true;
 	else
 		may_resist = false;
@@ -5611,7 +5613,7 @@ t_combat_creature* t_battlefield::find_summoned_creature(t_spell spell, t_creatu
 			continue;
 		if (!creature->is_active(spell) && !creature->is_active(other_spell))
 			continue;
-		if (creature->get_const_hero() != 0)
+		if (creature->get_hero() != 0)
 			continue;
 		if (creature->get_creature_type() == type)
 			return creature;
@@ -5980,18 +5982,19 @@ int t_battlefield::calculate_surrender_cost(bool defender) const
 
 		if (creature->is_summoned())
 			continue;
-		if (creature->get_number() == 0 && creature->get_const_hero() == 0)
+		if (creature->get_number() == 0 && creature->get_hero() == 0)
 			continue;
 		if (creature->belongs_to_defender() != defender)
 			continue;
 
-		t_hero const* hero = creature->get_const_hero();
+		t_hero const* hero = creature->get_hero();
 
 		if (hero == 0)
 		{
-			int price = creature->get_creature_stack()->get_creature()->get_traits().cost[k_gold];
+			t_creature_stack*        stack = creature->get_creature_stack();
+			t_creature_traits const& traits = stack->get_creature()->get_traits();
 
-			cost += creature->get_number() * price;
+			cost += creature->get_number() * traits.cost[k_gold];
 		}
 		else
 		{
@@ -6040,7 +6043,7 @@ bool t_battlefield::shackles_of_war_present(std::string* text) const
 		if (creature->get_number() == 0)
 			continue;
 
-		t_hero const*     hero = creature->get_const_hero();
+		t_hero const*     hero = creature->get_hero();
 		t_artifact const* artifact;
 
 		if (hero != 0 && has_shackles_of_war(*hero, artifact))
@@ -6097,7 +6100,7 @@ bool t_battlefield::can_retreat(bool defender, std::string* text) const
 				continue;
 			if (creature->belongs_to_defender() != defender)
 				continue;
-			if (creature->get_const_hero() != 0)
+			if (creature->get_hero() != 0)
 				break;
 		}
 		if (position == stop)

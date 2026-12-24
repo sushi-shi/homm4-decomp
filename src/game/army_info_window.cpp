@@ -308,7 +308,7 @@ void t_army_info_window::army_select(t_creature_info_window* window, int slot)
 
 	t_creature_stack const* stack = m_creatures->get_selected_army();
 	std::string             text;
-	t_hero const*           hero = stack->get_const_hero();
+	t_hero const*           hero = stack->get_hero();
 
 	if (hero != 0)
 	{

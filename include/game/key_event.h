@@ -2,7 +2,7 @@
 #ifndef KEY_EVENT_H
 #define KEY_EVENT_H
 
-enum t_key_code;
+#include "key_code.h"
 
 enum t_key_modifier
 {

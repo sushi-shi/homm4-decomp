@@ -2079,3 +2079,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "unit_2246e0"
 source = "src/game/combat_start_position.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_2103d0"
+source = "src/game/combat_results_listener.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

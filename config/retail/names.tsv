@@ -155,9 +155,6 @@ rva	kind	unit	name
 0x203e10	function	-	?_Lrotate@?$_Tree@Ut_key@t_combat_random_number_generator@@U?$pair@$$CBUt_key@t_combat_random_number_generator@@H@std@@U_Kfn@?$map@Ut_key@t_combat_random_number_generator@@HU?$less@Ut_key@t_combat_random_number_generator@@@std@@V?$allocator@H@4@@4@U?$less@Ut_key@t_combat_random_number_generator@@@4@V?$allocator@H@4@@std@@IAEXPAU_Node@12@@Z
 0x203e70	function	-	?_Rrotate@?$_Tree@Ut_key@t_combat_random_number_generator@@U?$pair@$$CBUt_key@t_combat_random_number_generator@@H@std@@U_Kfn@?$map@Ut_key@t_combat_random_number_generator@@HU?$less@Ut_key@t_combat_random_number_generator@@@std@@V?$allocator@H@4@@4@U?$less@Ut_key@t_combat_random_number_generator@@@4@V?$allocator@H@4@@std@@IAEXPAU_Node@12@@Z
 0x203ed0	function	-	?_Dec@const_iterator@?$_Tree@Ut_key@t_combat_random_number_generator@@U?$pair@$$CBUt_key@t_combat_random_number_generator@@H@std@@U_Kfn@?$map@Ut_key@t_combat_random_number_generator@@HU?$less@Ut_key@t_combat_random_number_generator@@@std@@V?$allocator@H@4@@4@U?$less@Ut_key@t_combat_random_number_generator@@@4@V?$allocator@H@4@@std@@QAEXXZ
-0x210450	function	-	??0t_combat_results_listener@@QAE@AAVt_combat_context@@KABUt_combat_escape_data@@@Z
-0x2105a0	function	-	??1t_combat_results_listener@@QAE@XZ
-0x210720	function	-	?wait_for_results@t_combat_results_listener@@QAEXXZ
 0x2148e0	function	combat_spell_single_target	??0t_combat_target@@QAE@V?$t_counted_ptr@Vt_combat_creature@@@@@Z
 0x2240b0	function	combat_spell_single_target	??0t_combat_target@@QAE@ABV0@@Z
 0x232400	function	-	?save_game@t_combat_window@@QAE_NXZ
@@ -298,6 +295,7 @@ rva	kind	unit	name
 0x3a4f10	function	-	?get_network_manager@@YA?AV?$t_counted_ptr@Vt_network_manager@@@@XZ
 0x3a4f40	function	-	?destroy_network_manager@@YAXXZ
 0x3a59c0	function	-	?send_combat_start@@YA_NKABVt_combat_context@@ABUt_combat_escape_data@@HPBVt_saved_combat@@@Z
+0x3a6a70	function	-	?receive_combat_results@@YA_NAAVt_combat_context@@AAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@AAW4t_combat_result@@AAVt_artifact_list@@@Z
 0x3a7cf0	function	-	?send@t_network_manager@@QAE_NKV?$t_counted_ptr@Vt_network_message@@@@_N1@Z
 0x3a8db0	function	-	?add_message_processor@t_network_manager@@QAEXPAVt_network_message_processor@@@Z
 0x3a8e10	function	-	?remove_message_processor@t_network_manager@@QAEXPAVt_network_message_processor@@@Z
@@ -327,6 +325,7 @@ rva	kind	unit	name
 0x3fc5b0	function	-	?send_combat_report@@YAXPAPAVt_creature_array@@PBHPBV1@W4t_combat_result@@PBVt_town@@AAY01V?$t_counted_ptr@Vt_creature_stack@@@@ABUt_combat_escape_data@@@Z
 0x3fcdb0	function	-	?post_process_combat_results@@YAXPAPAVt_creature_array@@PAPAVt_player@@PAV1@W4t_combat_result@@PAVt_window@@PBVt_town@@ABUt_combat_escape_data@@@Z
 0x3fd530	function	-	?post_process_apply_combat_surrender@@YAXPAPAVt_creature_array@@PAPAVt_player@@PAV1@W4t_combat_result@@ABUt_adv_map_point@@PAVt_window@@PAVt_town@@Vt_artifact_list@@_NPB_NAAV?$t_counted_ptr@Vt_army@@@@ABUt_combat_escape_data@@@Z
+0x3fe790	function	-	?post_process_apply_combat_results@@YAXPAPAVt_creature_array@@PAPAVt_player@@PBV1@W4t_combat_result@@ABUt_adv_map_point@@PAVt_adventure_frame@@PAVt_town@@@Z
 0x3ff930	function	campaign_file_header	?add_resource_file@@YA_NPBDAAUt_resource_directory@@@Z
 0x40ab70	function	-	?get_new_army_ptr@t_combat_results_listener@@QBE?AV?$t_counted_ptr@Vt_army@@@@XZ
 0x40d470	function	-	??_Gt_saved_combat@@UAEPAXI@Z
@@ -649,6 +648,7 @@ rva	kind	unit	name
 0x58298c	data	combat_object_fader	??_7t_combat_object_fader@@6Bt_idle_processor@@@
 0x582c24	data	-	??_7t_stationary_combat_object@@6Bt_combat_saveable_object@@@
 0x582cb4	data	-	??_7t_stationary_combat_object@@6B@
+0x582ccc	data	-	??_7t_combat_results_listener@@6B@
 0x582df0	data	combat_spell_single_target	_k_simple_spells
 0x582e1c	data	combat_spell_single_target	_k_missile_spells
 0x582e2c	data	combat_spell_single_target	_k_damage_spells
@@ -1147,6 +1147,9 @@ rva	kind	unit	name
 0x6aa4f0	data	combat_reader	_k_unknown_battlefield_size_1
 0x6aa4f8	data	combat_reader	_k_battlefield_size
 0x6aa500	data	combat_reader	_k_tile_size
+0x6aa50b	data	unit_2103d0	__Wios_init
+0x6aa50c	data	unit_2103d0	__Ios_init
+0x6aa510	data	unit_2103d0	_k_tile_size
 0x6ae38c	data	combat_spell	__Wios_init
 0x6ae38d	data	combat_spell	__Ios_init
 0x6ae390	data	combat_spell	_k_unknown_battlefield_size_4

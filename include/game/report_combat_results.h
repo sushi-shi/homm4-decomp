@@ -8,6 +8,7 @@
 #include "combat_result.h"
 #include "counted_ptr.h"
 
+class t_adventure_frame;
 class t_army;
 struct t_combat_escape_data;
 class t_creature_array;
@@ -21,6 +22,9 @@ struct t_adv_map_point;
 void    do_necromancy(t_creature_array& losses, t_player* player, t_creature_array const& army, t_hero** hero,
                       t_creature_array& raised);
 t_hero* do_resurrection(t_creature_array& army, t_creature_array const& losses, t_creature_array& resurrected, bool unknown);
+void    post_process_apply_combat_results(t_creature_array** armies, t_player** players, t_creature_array const* losses,
+                                          t_combat_result result, t_adv_map_point const& location, t_adventure_frame* frame,
+                                          t_town* town);
 void    post_process_apply_combat_surrender(t_creature_array** armies, t_player** players, t_creature_array* losses,
                                             t_combat_result result, t_adv_map_point const& location, t_window* window,
                                             t_town* town, t_artifact_list artifacts, bool unknown, bool const* are_real_armies,

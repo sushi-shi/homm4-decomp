@@ -1,0 +1,827 @@
+#include "precompiled.h"
+
+#include "adventure_map_window.h"
+
+#include "adventure_frame.h"
+#include "adventure_map.h"
+#include "adventure_object.h"
+#include "adventure_path_finder.h"
+#include "adventure_spell_targeter.h"
+#include "animated_window.h"
+#include "animation_cache.h"
+#include "army.h"
+#include "army_mover.h"
+#include "bitmap_group_cache.h"
+#include "convert_16_bit.h"
+#include "dib_section.h"
+#include "external_string.h"
+#include "footprint.h"
+#include "format_string.h"
+#include "options.h"
+#include "override_input_handler.h"
+#include "owned_ptr.h"
+#include "paint_surface.h"
+#include "simple_dialog.h"
+#include "terrain.h"
+#include "windows_game.h"
+
+#include "va.h"
+
+extern t_animation_cache const k_spell_cursor;
+
+int const k_view_margin = 256;      // what is nearer to the edge of the window does not count as visible
+int const k_minimum_view_size = 64; // that is left of a small window
+
+DATA(0x00a99458)
+static t_bitmap_group_cache const k_boat_activate_cursor("cursor.boat_activate");
+DATA(0x00a99450)
+static t_bitmap_group_cache const k_activate_cursor("cursor.activate");
+DATA(0x00a99448)
+static t_bitmap_group_cache const k_anchor_cursor("cursor.anchor");
+DATA(0x00a99440)
+static t_bitmap_group_cache const k_attack_cursor("cursor.attack");
+DATA(0x00a99438)
+static t_bitmap_group_cache const k_boat_move_cursor("cursor.boat_move");
+DATA(0x00a99430)
+static t_bitmap_group_cache const k_move_cursor("cursor.move");
+DATA(0x00a99428)
+static t_bitmap_group_cache const k_exchange_cursor("cursor.exchange");
+
+VA(0x004f4b60, 0x4c9)
+t_adventure_map_window::t_adventure_map_window(t_screen_rect const& rect, t_adventure_frame* frame)
+	: t_adventure_map_window_base(rect, frame, frame)
+{
+	m_is_dragging = false;
+	enable_animation(show_adventure_animations());
+	m_move_cursor.create(k_move_cursor.get());
+	m_boat_move_cursor.create(k_boat_move_cursor.get());
+	m_anchor_cursor.create(k_anchor_cursor.get());
+	m_activate_cursor.create(k_activate_cursor.get());
+	m_boat_activate_cursor.create(k_boat_activate_cursor.get());
+	m_transfer_cursor.create(k_exchange_cursor.get());
+	m_attack_cursor.create(k_attack_cursor.get());
+	m_normal_cursor.window = frame->get_cursor(false);
+	m_spell_animation = k_spell_cursor.get();
+
+	t_screen_rect cursor_rect = m_spell_animation->get_rect();
+
+	m_spell_cursor = new t_mouse_window(t_screen_point(0, 0));
+	m_spell_cursor->set_visible(false);
+	m_spell_cursor->set_hot_spot(cursor_rect.size() / 2);
+	new t_animated_window(m_spell_animation, t_screen_point(0, 0), 100, m_spell_cursor);
+	init(rect);
+	t_map_renderer::move_view(t_screen_point(0, 0), get_screen_rect().size());
+	update_cursor();
+}
+
+VA(0x004f5160, 0x281)
+t_adventure_map_window::~t_adventure_map_window()
+{
+	if (m_map != 0)
+		m_map->attach(0);
+}
+
+VA(0x004f53f0, 0x8d)
+void t_adventure_map_window::paint(t_paint_surface& surface)
+{
+	update(surface.get_rect());
+	surface.draw_direct(t_screen_point(0, 0), *m_back_buffer, m_back_buffer->get_rect());
+}
+
+VA(0x004f5480, 0x9d)
+void t_adventure_map_window::on_size_change(t_screen_rect const& rect)
+{
+	bool is_new = m_back_buffer == 0;
+
+	if (get_screen_rect().height() != rect.height() || get_screen_rect().width() != rect.width() || is_new)
+	{
+		t_screen_point view_point = get_view_pos();
+
+		t_map_renderer::move_view(view_point, t_screen_point(rect.width(), rect.height()));
+		m_frame->resize_view(rect);
+	}
+}
+
+VA(0x004f5520, 0x1b1)
+t_shared_ptr<t_abstract_bitmap<unsigned short> > t_adventure_map_window::create_back_buffer(t_screen_point const& size)
+{
+	m_back_buffer = new t_dib_section<unsigned short>(size.x, size.y, g_red_16_bit_mask, g_green_16_bit_mask, g_blue_16_bit_mask);
+	return m_back_buffer;
+}
+
+VA(0x004f5bd0, 0x3d)
+void t_adventure_map_window::on_rects_dirtied(std::vector<t_screen_rect> const& rects)
+{
+	for (int i = 0; i < rects.size(); i++)
+		invalidate(rects[i]);
+}
+
+VA(0x004f5c10, 0x40)
+void t_adventure_map_window::on_view_moved(int level, t_screen_point const& pos, t_screen_point const& size)
+{
+	m_frame->resize_view(t_screen_rect(pos, size));
+}
+
+void t_adventure_map_window::drag(t_screen_point point)
+{
+	t_screen_point delta = m_drag_point - point;
+
+	t_screen_point view_point = get_view_pos() + delta;
+
+	m_drag_point = point;
+	move_view(view_point);
+}
+
+VA(0x004f5c50, 0x2d)
+void t_adventure_map_window::left_button_down(t_mouse_event const& event)
+{
+	if (capture_mouse())
+	{
+		m_is_dragging = true;
+		m_drag_point = event.screen_point;
+	}
+}
+
+VA(0x004f5c80, 0x3d3)
+void t_adventure_map_window::left_button_up(t_mouse_event const& event)
+{
+	if (m_is_dragging)
+	{
+		drag(event.screen_point);
+		release_mouse();
+		m_is_dragging = false;
+	}
+	if (!m_frame->can_act())
+		return;
+	if (m_object_mover != 0)
+	{
+		halt_movement();
+		return;
+	}
+	if (m_spell_targeter != 0)
+	{
+		m_spell_targeter->cast_spell(*this, event.point);
+		clear_spell_targeter();
+		return;
+	}
+
+	t_army* army = m_frame->get_selected_army();
+
+	if (army == 0)
+		return;
+
+	t_adventure_path_point point;
+	t_adventure_path       path;
+
+	if (!get_path_point(event.point, point))
+		return;
+	if (!show_move_path())
+	{
+		m_frame->get_path_finder()->get_path(point, path);
+		army->set_path(path);
+	}
+	if (army->get_destination() == point)
+	{
+		m_frame->start_army_moving(army);
+		return;
+	}
+	if (!m_frame->get_path_finder()->get_path(point, path))
+	{
+		army->set_path(path);
+		return;
+	}
+	army->set_path(path);
+	m_map->display_path(path, army->get_movement());
+	m_frame->update_buttons();
+}
+
+VA(0x004f6060, 0x22c)
+void t_adventure_map_window::left_double_click(t_mouse_event const& event)
+{
+	if (m_is_dragging)
+		return;
+
+	t_army*             army = m_frame->get_selected_army();
+	t_adventure_object* object = get_object(event.point);
+
+	if (army != 0)
+	{
+		if (m_object_mover != 0)
+			return;
+		if (army == object)
+		{
+			army->left_double_click(event, m_frame);
+			return;
+		}
+
+		t_level_map_point_2d point;
+
+		if (tile_hit_test(event.point, point))
+		{
+			point.level = get_view_level();
+			if (!army->get_path().empty() && army->get_destination() == point
+			    && army->get_movement() >= army->get_next_step_cost())
+				return;
+		}
+	}
+	if (object != 0 && object->is_visible_to(get_team_view()))
+		object->left_double_click(event, m_frame);
+}
+
+DATA(0x00a99410)
+static t_external_string const k_off_the_map("off_the_map.description");
+DATA(0x00a993f8)
+static t_external_string const k_unexplored_text("unexplored.description");
+
+VA(0x004f64b0, 0x2ad)
+void t_adventure_map_window::right_button_up(t_mouse_event const& event)
+{
+	t_adventure_object* object = get_object(event.point);
+
+	if (object != 0 && object->is_visible_to(get_team_view()))
+	{
+		object->right_click(event, m_frame);
+		return;
+	}
+
+	std::string     text;
+	t_adv_map_point point;
+
+	point.level = get_view_level();
+	point.on_bridge = false;
+	if (!tile_hit_test(event.point, point))
+		text = k_off_the_map;
+	else
+	{
+		t_adventure_tile const& tile = m_map->get_adv_tile(point);
+
+		if (tile.get_visibility(get_team_view()) == k_tile_unexplored)
+			text = k_unexplored_text;
+		else if (tile.get_road_type() != k_road_none)
+			text = get_road_type_description(tile.get_road_type());
+		else if (tile.get_rock_terrain_type() != k_rock_none)
+			text = get_rock_terrain_type_description(tile.get_rock_terrain_type());
+		else
+			text = get_terrain_type_description(tile.get_terrain(), tile.get_terrain_subtype());
+	}
+	show_popup_text(text, event.screen_point);
+}
+
+VA(0x004f6780, 0x13c)
+t_bitmap_cursor const& t_adventure_map_window::get_move_cursor(t_adventure_path_point const& point) const
+{
+	t_army*             army = m_frame->get_selected_army();
+	t_adventure_object* object = m_map->get_trigger_object(point.previous, point.direction, army);
+
+	if (object != 0 && !hidden_by_fog_of_war(*object))
+		return object->get_cursor(*this, army);
+	if (point.visible_enemy_near)
+		return m_attack_cursor;
+	if (use_boat_cursors() && get_map().get_adv_tile(point).is_land())
+		return m_anchor_cursor;
+	return get_move_cursor();
+}
+
+VA(0x004f68c0, 0x177)
+t_mouse_window* t_adventure_map_window::get_new_cursor(t_screen_point point) const
+{
+	if (m_object_mover != 0)
+		return m_normal_cursor.window;
+	if (m_spell_targeter != 0)
+	{
+		if (m_spell_targeter->is_valid_target(*this, point))
+			return m_spell_cursor;
+		return m_normal_cursor.window;
+	}
+
+	t_army* army = m_frame->get_selected_army();
+
+	if (army == 0)
+		return m_normal_cursor.window;
+
+	int max_movement = army->get_max_movement();
+
+	if (max_movement == 0)
+		return m_normal_cursor.window;
+
+	t_adventure_path_point path_point;
+
+	if (!get_path_point(point, path_point))
+		return m_normal_cursor.window;
+
+	int turns;
+
+	if (path_point.move_cost > army->get_movement())
+		turns = (path_point.move_cost - army->get_movement() + max_movement - 1) / max_movement;
+	else
+		turns = 0;
+
+	t_bitmap_cursor const& cursor = get_move_cursor(path_point);
+
+	if (turns >= cursor.bitmap_window->get_frame_count() - 1)
+		turns = cursor.bitmap_window->get_frame_count() - 2;
+	if (turns < 0)
+		turns = 0;
+	cursor.bitmap_window->set_frame(turns);
+	return cursor.window;
+}
+
+void t_adventure_map_window::update_cursor(t_screen_point point)
+{
+	t_mouse_window* cursor = get_new_cursor(point);
+
+	if (cursor != get_cursor(false))
+		set_cursor(cursor, true);
+}
+
+VA(0x004f6a40, 0x71)
+void t_adventure_map_window::update_cursor()
+{
+	t_screen_point point = get_mouse_position(this);
+
+	if (!is_point_in_rect(point, get_client_rect()))
+		return;
+	update_cursor(point);
+}
+
+VA(0x004f6ac0, 0x108)
+void t_adventure_map_window::mouse_move(t_mouse_event const& event)
+{
+	if (!m_is_dragging)
+	{
+		if (get_mouse_position(this) == event.point)
+			update_cursor(event.point);
+		return;
+	}
+	if (!event.left_button)
+	{
+		release_mouse();
+		m_is_dragging = false;
+		return;
+	}
+	if (get_mouse_position(this) == event.point)
+		drag(event.screen_point);
+}
+
+VA(0x004f6bd0, 0x159)
+bool t_adventure_map_window::get_bridge_point(t_screen_point const& point, t_adv_map_point& result) const
+{
+	int id = adv_object_hit_test(point);
+
+	if (id == -1)
+		return false;
+
+	t_adventure_object const& object = m_map->get_adv_object(id);
+	t_adv_map_point           position = object.get_position();
+
+	if (!object.is_bridge() && !position.on_bridge)
+		return false;
+
+	t_map_point_2d size = object.get_footprint().get_size();
+
+	result = position;
+	result.on_bridge = true;
+	if (size.column > 1 || size.row > 1)
+	{
+		t_adv_map_point next = result;
+
+		if (size.column > 1)
+			next.column++;
+		else
+			next.row++;
+
+		int x = m_map->get_screen_point(next).x;
+
+		x -= get_view_pos().x;
+		if (size.column > 1)
+		{
+			if (point.x >= x)
+				result = next;
+		}
+		else
+		{
+			if (point.x < x)
+				result = next;
+		}
+	}
+	return true;
+}
+
+VA(0x004f6d30, 0x3a7)
+bool t_adventure_map_window::get_path_point(t_adv_map_point const& point, t_adventure_path_point& result) const
+{
+	t_army* army = m_frame->get_selected_army();
+
+	if (army == 0)
+		return false;
+	if (!m_map->is_valid(point))
+		return false;
+	if (m_map->is_blocked(point) && !m_map->is_trigger(point))
+		return false;
+	if (!army->is_boat() && !point.on_bridge && m_map->is_ocean(point) && !m_map->is_trigger(point))
+		return false;
+
+	t_adventure_path_finder*     path_finder = m_frame->get_path_finder();
+	t_adventure_path_data const* data = &path_finder->get_data(point);
+	t_adv_map_point              destination = point;
+
+	if (data->visible_enemy_near && !m_map->is_trigger(point))
+	{
+		t_direction         direction = data->visible_enemy_direction;
+		t_adventure_object* object = m_map->get_trigger_object(point, direction, army);
+
+		t_army*             enemy = dynamic_cast<t_army*>(object);
+
+		if (enemy == 0)
+		{
+			destination += get_direction_offset(direction);
+			data = &path_finder->get_data(destination);
+		}
+	}
+	result = t_adventure_path_point(destination, *data);
+	return result.is_reached && result.move_cost > 0;
+}
+
+VA(0x004f70e0, 0x165)
+int t_adventure_map_window::adv_object_hit_test(t_screen_point const& point) const
+{
+	int result = t_map_renderer::adv_object_hit_test(point);
+
+	if (result != -1)
+		return result;
+
+	t_adv_map_point map_point;
+
+	map_point.level = get_view_level();
+	map_point.on_bridge = false;
+	if (!tile_hit_test(point, map_point))
+		return -1;
+
+	t_adventure_tile const& tile = m_map->get_adv_tile(map_point);
+
+	if (tile.get_visibility(get_team_view()) == k_tile_unexplored)
+		return -1;
+
+	int             count = tile.get_intersecting_object_count();
+	t_adv_map_point trigger_cell;
+
+	for (int i = 0; i < count; i++)
+	{
+		int                       id = tile.get_intersecting_object_id(i);
+		t_adventure_object const& object = m_map->get_adv_object(id);
+
+		if (object.get_trigger_cell(trigger_cell) && !object.get_position().on_bridge)
+			return id;
+	}
+	return -1;
+}
+
+VA(0x004f7300, 0x30e)
+bool t_adventure_map_window::get_path_point(t_screen_point const& point, t_adventure_path_point& result) const
+{
+	t_army* army = m_frame->get_selected_army();
+
+	if (army == 0)
+		return false;
+
+	t_adv_map_point map_point;
+
+	map_point.level = get_view_level();
+	map_point.on_bridge = false;
+	if (!army->is_boat() && get_bridge_point(point, map_point) || tile_hit_test(point, map_point))
+	{
+		if (get_path_point(map_point, result))
+			return true;
+	}
+
+	int id = adv_object_hit_test(point);
+
+	if (id == -1)
+		return false;
+
+	t_adventure_object& object = m_map->get_adv_object(id);
+	t_map_point_2d      start = object.get_position();
+	t_map_point_2d      end = start + object.get_footprint().get_size();
+
+	if (start.row < 0)
+		start.row = 0;
+	if (start.column < 0)
+		start.column = 0;
+
+	int size = m_map->get_size();
+
+	if (end.row > size)
+		end.row = size;
+	if (end.column > size)
+		end.column = size;
+
+	bool is_found = false;
+
+	map_point.on_bridge = false;
+	for (map_point.row = start.row; map_point.row < end.row; map_point.row++)
+	{
+		int first = m_map->get_row_start(map_point.row);
+
+		if (first < start.column)
+			first = start.column;
+
+		int last = m_map->get_row_end(map_point.row);
+
+		if (last > end.column)
+			last = end.column;
+		for (map_point.column = first; map_point.column < last; map_point.column++)
+		{
+			if (m_map->get_trigger_object(map_point, army) != &object)
+				continue;
+
+			t_adventure_path_point path_point;
+
+			if (!get_path_point(map_point, path_point))
+				continue;
+			if (is_found && path_point.move_cost >= result.move_cost)
+				continue;
+			is_found = true;
+			result = path_point;
+		}
+	}
+	return is_found;
+}
+
+VA(0x004f7610, 0xe6)
+t_adventure_object* t_adventure_map_window::get_object(t_screen_point point) const
+{
+	t_adventure_path_point path_point;
+
+	if (get_path_point(point, path_point))
+	{
+		t_adventure_object* object = m_map->get_trigger_object(path_point.previous, path_point.direction,
+		                                                       m_frame->get_selected_army());
+
+		if (object != 0 && !hidden_by_fog_of_war(*object))
+			return object;
+	}
+
+	int id = adv_object_hit_test(point);
+
+	if (id == -1)
+		return 0;
+	return &m_map->get_adv_object(id);
+}
+
+VA(0x004f7700, 0xb1)
+bool t_adventure_map_window::is_visible(t_screen_point const& point) const
+{
+	t_screen_point size = get_view_size();
+	t_screen_point view_point = get_view_pos();
+	t_screen_rect  rect(view_point, size);
+
+	rect.right -= k_view_margin;
+	rect.bottom -= k_view_margin;
+	rect.top += k_view_margin;
+	rect.left += k_view_margin;
+	if (rect.height() < k_minimum_view_size)
+	{
+		int middle = (rect.top + rect.bottom) / 2;
+
+		rect.top = middle - k_minimum_view_size / 2;
+		rect.bottom = middle + k_minimum_view_size / 2;
+	}
+	if (rect.width() < k_minimum_view_size)
+	{
+		int middle = (rect.left + rect.right) / 2;
+
+		rect.left = middle - k_minimum_view_size / 2;
+		rect.right = middle + k_minimum_view_size / 2;
+	}
+	return is_point_in_rect(point, rect);
+}
+
+VA(0x004f77c0, 0x7d)
+bool t_adventure_map_window::is_visible(t_level_map_point_2d const& point) const
+{
+	t_screen_point screen_point = m_map->get_screen_point(point);
+
+	screen_point.y -= m_map->get_tile_vertex(point).get_height();
+	return is_visible(screen_point);
+}
+
+VA(0x004f7840, 0x667)
+std::string t_adventure_map_window::get_help_text(t_screen_point point) const
+{
+	DATA(0x00a993e0)
+	static t_external_string const k_coordinates("adventure_coordinates.misc");
+	DATA(0x00a993c8)
+	static t_external_string const k_unexplored("unexplored.misc");
+	std::string                    result;
+	std::string                    coordinates;
+	bool                           show_coordinates = show_adventure_coordinates();
+	t_adv_map_point                map_point;
+	bool                           is_explored = false;
+	int                            team = get_team_view();
+	t_army*                        army = m_frame->get_selected_army();
+
+	map_point.level = get_view_level();
+	map_point.on_bridge = false;
+	if ((army == 0 || !army->is_boat()) && get_bridge_point(point, map_point) || tile_hit_test(point, map_point))
+	{
+		if (team < 0 || m_map->get_tile(map_point).get_visibility(team) != k_tile_unexplored)
+			is_explored = true;
+	}
+	coordinates = format_string(k_coordinates, map_point.row, map_point.column);
+
+	t_adventure_object* object = get_object(point);
+
+	if (object != 0 && object->is_visible_to(team))
+	{
+		std::string help_text = object->get_balloon_help();
+
+		if (!help_text.empty())
+		{
+			if (show_coordinates)
+				result = coordinates;
+			result += help_text;
+			return result;
+		}
+	}
+	if (!is_explored)
+		result = k_unexplored;
+	else
+	{
+		if (show_coordinates)
+			result = coordinates;
+
+		t_adventure_tile const& tile = m_map->get_adv_tile(map_point);
+
+		if (tile.get_road_type() != k_road_none)
+			result += get_road_type_name(tile.get_road_type());
+		else if (tile.get_rock_terrain_type() != k_rock_none)
+			result += get_rock_terrain_type_name(tile.get_rock_terrain_type());
+		else
+			result += get_terrain_type_name(tile.get_terrain(), tile.get_terrain_subtype());
+	}
+	return result;
+}
+
+VA(0x004f7ed0, 0x74)
+void t_adventure_map_window::on_close()
+{
+	if (m_map != 0)
+		m_map->attach(0);
+	m_object_mover = 0;
+	m_map = 0;
+	enable_animation(false);
+}
+
+VA(0x004f7f50, 0xcc)
+bool t_adventure_map_window::halt_movement()
+{
+	if (m_enemy_army != 0)
+		return false;
+	if (m_object_mover != 0)
+	{
+		t_counted_ptr<t_army_mover> mover = m_object_mover;
+
+		m_object_mover = 0;
+		m_frame->refresh_path();
+		mover->cancel_move();
+	}
+	m_frame->update_buttons();
+	return true;
+}
+
+VA(0x004f8020, 0x1bd)
+void t_adventure_map_window::run_object_mover(t_counted_ptr<t_army_mover> mover, bool can_cancel)
+{
+	t_counted_ptr<t_adventure_map_window> window = this; // both live until the army has arrived
+	t_counted_ptr<t_adventure_map>        map = m_map;
+
+	clear_spell_targeter();
+	m_object_mover = mover;
+	m_frame->reset_pathfinder();
+
+	t_override_input input;
+
+	if (can_cancel)
+	{
+		t_handler handler = bound_handler(*mover, &t_army_mover::cancel_move);
+
+		input.set_input_handler(handler);
+	}
+	mover->on_idle();
+	while (!map->is_game_over() && !mover->is_done())
+		process_message();
+}
+
+VA(0x004f81e0, 0x52b)
+void t_adventure_map_window::check_enemy_attack(t_army* army, t_handler handler)
+{
+	if (m_enemy_army != 0)
+		return;
+	if (army->empty() || army->is_graveyard())
+		return;
+
+	t_owned_ptr<t_adventure_path_finder> new_path_finder;
+	t_adv_map_point                      position;
+
+	position = army->get_position();
+
+	t_adventure_path_finder* frame_path_finder = m_frame->get_path_finder();
+	t_adventure_path_finder* path_finder;
+
+	if (frame_path_finder->get_army() == army)
+		path_finder = frame_path_finder;
+	else
+	{
+		new_path_finder.reset(new t_adventure_path_finder(*m_map));
+		path_finder = new_path_finder.get();
+		path_finder->set_army(army);
+	}
+	if (!path_finder->get_data(position).enemy_near)
+		return;
+
+	t_direction direction;
+	t_army*     enemy = find_enemy(*m_map, *path_finder, position, *army, &direction);
+
+	if (enemy == 0)
+		return;
+
+	t_adv_map_point enemy_position = enemy->get_position();
+
+	if (enemy->get_owner_number() >= 0
+	    && !enemy->is_visible_to(army->get_owner_number() < 0 ? -1 : army->get_owner()->get_team()))
+		return;
+
+	t_adventure_path path;
+
+	new_path_finder.reset(new t_adventure_path_finder(*m_map));
+	new_path_finder->set_army(enemy);
+	new_path_finder->set_path_type(k_path_search_1);
+	if (!new_path_finder->get_path(army->get_position(), path))
+		return;
+	if (handler != 0)
+		handler();
+
+	t_counted_ptr<t_adventure_map_window> window = this;
+
+	m_enemy_army = enemy;
+	enemy->set_path(path);
+	m_map->clear_path();
+	m_map->clear_selection();
+	enemy->set_in_combat(true);
+	run_object_mover(new t_enemy_army_attack(this, enemy, army), false);
+}
+
+VA(0x004f8710, 0x28)
+void t_adventure_map_window::clear_enemy_attack()
+{
+	m_enemy_army = 0;
+}
+
+VA(0x004f8740, 0x2ac)
+void t_adventure_map_window::move_enemy_army(t_army* army, t_adv_map_point const& point)
+{
+	t_adventure_path        path;
+	t_adventure_path_finder path_finder(*m_map);
+
+	path_finder.set_army(army);
+	path_finder.set_path_type(k_path_search_1);
+	if (!path_finder.get_path(point, path))
+		return;
+	m_enemy_army = army;
+	army->set_path(path);
+	m_map->clear_path();
+	m_map->clear_selection();
+	run_object_mover(new t_enemy_army_mover(this, army), false);
+}
+
+bool t_adventure_map_window::hidden_by_fog_of_war(t_adventure_object const& object) const
+{
+	return object.hidden_by_fog_of_war(get_team_view());
+}
+
+VA(0x004f89f0, 0x9e)
+void t_adventure_map_window::clear_spell_targeter()
+{
+	if (m_spell_targeter != 0)
+	{
+		m_spell_targeter = 0;
+		update_cursor();
+	}
+}
+
+VA(0x004f8a90, 0xe4)
+void t_adventure_map_window::set_spell_targeter(t_counted_ptr<t_adventure_spell_targeter> targeter)
+{
+	m_spell_targeter = targeter;
+	update_cursor();
+}
+
+VA(0x004f8b80, 0x23)
+bool t_adventure_map_window::use_boat_cursors() const
+{
+	t_army* army = m_frame->get_selected_army();
+
+	if (army == 0)
+		return false;
+	return army->is_boat();
+}

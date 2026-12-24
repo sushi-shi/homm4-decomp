@@ -16,9 +16,14 @@
 // for those that the player sees.
 struct t_adventure_path_data
 {
+	t_adventure_path_data()
+	{
+		memset(this, 0, sizeof(*this));
+	}
+
 	unsigned        is_reached : 1;
 	t_direction     direction : 5; // of the last step
-	unsigned        unknown_6 : 1;
+	unsigned        blocked_by_enemy : 1;
 	unsigned        unknown_7 : 1;
 	unsigned        enemy_near : 1;      // an army that comes here can be attacked
 	t_direction     enemy_direction : 5; // the last step of the enemy

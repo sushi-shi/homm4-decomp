@@ -2,22 +2,7 @@
 #ifndef RATIONAL_H
 #define RATIONAL_H
 
-inline int greatest_common_divisor(int left, int right)
-{
-	int remainder;
-
-	if (left < 0)
-		left = -left;
-	if (right < 0)
-		right = -right;
-	while (right != 0)
-	{
-		remainder = left % right;
-		left = right;
-		right = remainder;
-	}
-	return left;
-}
+#include "greatest_common_divisor.h"
 
 template <class t_type>
 class t_rational
@@ -159,6 +144,38 @@ inline t_rational<int> operator/(t_rational<int> const& left, t_rational<int> co
 
 	result /= right;
 	return result;
+}
+
+inline int round_down(t_rational<int> const& value)
+{
+	int result = value.numerator() / value.denominator();
+
+	if (value.numerator() < 0 && value.numerator() % value.denominator() != 0)
+		result--;
+	return result;
+}
+
+inline int round_to_nearest(t_rational<int> const& value)
+{
+	int result = value.numerator() / value.denominator();
+	int remainder = value.numerator() % value.denominator();
+
+	if (value.numerator() < 0)
+	{
+		if (-remainder * 2 > value.denominator())
+			result--;
+	}
+	else
+	{
+		if (remainder * 2 >= value.denominator())
+			result++;
+	}
+	return result;
+}
+
+inline int round_toward_zero(t_rational<int> const& value)
+{
+	return value.numerator() / value.denominator();
 }
 
 #endif

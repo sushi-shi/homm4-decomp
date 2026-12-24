@@ -51,6 +51,10 @@ public:
 	{
 		return m_segments;
 	}
+	int get_frame_count() const
+	{
+		return m_segments[0]->get_frame_count();
+	}
 	t_obstacle_type get_type() const
 	{
 		return m_type;

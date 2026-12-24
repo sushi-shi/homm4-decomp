@@ -10,6 +10,10 @@
 class t_counted_idle_processor : public t_counted_object, public t_idle_processor
 {
 public:
+	t_counted_idle_processor(unsigned long delay)
+		: t_idle_processor(0, delay)
+	{
+	}
 	t_counted_idle_processor(unsigned long suspend_count, unsigned long delay)
 		: t_idle_processor(suspend_count, delay)
 	{

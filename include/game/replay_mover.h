@@ -9,6 +9,12 @@ class t_replay_mover : public t_army_mover
 public:
 	t_replay_mover(t_adventure_map_window* window, t_army* army, t_adventure_path const& path, bool unknown);
 	virtual ~t_replay_mover();
+
+protected:
+	virtual void activate_trigger();
+	virtual void mark_eluded_armies();
+	virtual void on_end();
+	virtual void trigger_event();
 };
 
 #endif

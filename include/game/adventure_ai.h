@@ -5,8 +5,10 @@
 #include <memory>
 
 #include "creature_array.h"
+#include "material_array.h"
 #include "town_type.h"
 
+class t_adventure_frame;
 class t_adventure_path;
 class t_adventure_ai;
 class t_adventure_map;
@@ -24,6 +26,10 @@ public:
 class t_adventure_ai
 {
 public:
+	t_material_array const& get_boat_cost() const
+	{
+		return m_boat_cost;
+	}
 	t_adventure_path const& get_current_path() const; // of the army that it moves
 	t_adv_ai_data_cache& get_cache() const
 	{
@@ -33,6 +39,7 @@ public:
 	float get_rough_coverage() const; // the part of the map where an army moves slowly
 	int   get_spell_immunity_levels() const;
 	float get_ship_construction_barrier() const;
+	void  do_turn(t_adventure_frame* frame);
 	void  halt_movement();
 	bool  impending_defeat() const;
 	bool  moving_last_army() const
@@ -40,12 +47,15 @@ public:
 		return m_moving_last_army;
 	}
 	void  reset_danger();
+	void  start_game();
 	void  visit_town(t_town& town, t_creature_array& army);
 	float scale_for_aggression(t_player const* player, t_player const* victim) const; // 0 for an ally
 	float scale_for_combat_aggression(t_player const* attacker, t_player const* defender) const;
 
 private:
-	char                        m_unknown_0[0x9c];
+	char                        m_unknown_0[0x1c];
+	t_material_array            m_boat_cost;
+	char                        m_unknown_38[0x64];
 	mutable t_adv_ai_data_cache m_cache;
 	char                        m_unknown_9d[0x20b];
 	bool                        m_moving_last_army;
@@ -74,5 +84,8 @@ bool  shuffle_armies(t_adventure_ai const& ai, t_creature_array& left, t_creatur
 float value_of_reinforcement(t_town const* town, t_creature_array const& army, t_creature_array const& other);
 float value_of_combat(t_creature_array const* attacker, t_creature_array const* defender);
 float value_lost_in_combat(t_creature_array const* attacker, t_creature_array const* defender, bool unknown);
+
+// Asks the other players to pass the computer to this one.
+void request_player(t_adventure_map& map, t_player const* player, bool unknown);
 
 #endif

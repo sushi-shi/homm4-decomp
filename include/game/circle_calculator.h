@@ -15,6 +15,11 @@ public:
 	bool get_next_point(t_map_point_2d& point);
 
 protected:
+	enum
+	{
+		k_offset_count = 5356
+	};
+
 	struct t_offset // the smaller number is the second
 	{
 		unsigned char row;
@@ -32,6 +37,13 @@ protected:
 	int             m_point_count;
 	t_map_point_2d* m_next_point;
 };
+
+inline t_circle_calculator::t_circle_calculator(t_map_point_2d const& center)
+	: m_stop_point(k_offset_count), m_center(center), m_offset(k_offsets - 1)
+{
+	m_point_count = 0;
+	m_next_point = m_points;
+}
 
 inline t_circle_calculator::t_circle_calculator(t_map_point_2d const& center, short stop_point)
 	: m_stop_point(stop_point), m_center(center), m_offset(k_offsets - 1)

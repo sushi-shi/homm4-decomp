@@ -12,7 +12,12 @@ struct t_map_rect_2d;
 class t_combat_path_finder : public t_combat_path_finder_base
 {
 public:
-	t_combat_path_finder(t_combat_creature const& creature, bool gate_is_open);
+	t_combat_path_finder(t_combat_creature const& creature, bool ignores_targets);
+
+	void set_teleporting(bool value)
+	{
+		m_ignores_obstacles = value;
+	}
 
 protected:
 	virtual void generate_paths();
@@ -25,7 +30,7 @@ protected:
 
 	t_combat_creature const* m_creature;
 	bool                     m_ignores_obstacles;
-	bool                     m_gate_is_open; // whatever the battlefield says
+	bool                     m_ignores_targets; // as if those who can be attacked were dead already
 };
 
 #endif

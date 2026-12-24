@@ -1,6 +1,6 @@
-// A message from one computer of a network game to another.
+// A message from one computer of a network game to another, or from the connection to the game.
 //
-// Evidence: only what the players use is described.
+// Evidence: the layout is that of the constructors (0x007aa290, 0x007aa370).
 #ifndef NETWORK_MESSAGE_H
 #define NETWORK_MESSAGE_H
 
@@ -10,30 +10,45 @@
 class t_network_message : public t_counted_object, public t_memory_buffer
 {
 public:
+	t_network_message(void const* data, int size); // one that has arrived
 	t_network_message(int type);
 
-	int get_type(); // reads it from the message
+	int           get_type(); // reads it from the message
 	unsigned long get_sender_id() const; // the number of the computer
+	void          set_sender_id(unsigned long sender_id);
 
 private:
 	unsigned long m_sender_id;
 };
 
-// The names are ours.
+// The names are ours. The first six come from the connection.
 enum t_network_message_type
 {
-	k_message_player_left = 3, // followed by the number of the player
+	k_message_connected = 0,     // followed by the result
+	k_message_disconnected = 1,  // followed by the reason
+	k_message_player_joined = 2, // followed by the number of the player
+	k_message_player_left = 3,   // followed by the number of the player and the reason
+	k_message_host_found = 4,
+	k_message_host_search_finished = 5,
+	k_message_chat = 6,          // followed by the text and a flag for a whisper
 	k_message_choose_skill = 32,
 	k_message_skill_chosen = 33,
 	k_message_max_level_reached = 34,
+	k_message_new_class = 35,      // followed by the hero
 	k_message_full_army = 37,      // followed by a flag and two groups of creatures
 	k_message_army_reduced = 38,   // followed by the two groups after the choice
 	k_message_town_lost = 39,       // followed by the name of the town
 	k_message_caravans_killed = 40, // followed by the name of the town, a flag and the heroes
 	k_message_player_funds = 41,
+	k_message_combat_start = 45,
+	k_message_combat_results = 46,
 	k_message_necromancy_results = 48,
+	k_message_booty = 49,             // followed by the creatures and the artifacts
+	k_message_booty_distributed = 50, // followed by the creatures with their artifacts
 	k_message_gateway_battle = 52, // see gateway_base.h
-	k_message_cast_spell = 58
+	k_message_cast_spell = 58,
+	k_message_retreat = 63,
+	k_message_no_retreat = 67      // the other computer player goes on with the combat
 };
 
 #endif

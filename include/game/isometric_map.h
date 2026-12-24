@@ -83,8 +83,9 @@ public:
 	}
 	bool is_valid(t_map_point_2d const& point) const
 	{
-		return point.row >= 0 && point.row < m_size && point.column >= get_row_start(point.row)
-		       && point.column < get_row_end(point.row);
+		if (point.row < 0 || point.row >= m_size)
+			return false;
+		return point.column >= get_row_start(point.row) && point.column < get_row_end(point.row);
 	}
 
 protected:
@@ -173,6 +174,14 @@ public:
 	int get_levels() const
 	{
 		return m_levels;
+	}
+	bool is_valid(t_map_point_2d const& point) const
+	{
+		return t_base::is_valid(point);
+	}
+	bool is_valid(t_level_map_point_2d const& point) const
+	{
+		return point.level >= 0 && point.level < m_levels && t_base::is_valid(point);
 	}
 
 	void initialize(int size, int tile_height, int levels, t_type const& value)

@@ -296,7 +296,7 @@ static void flatten_castle(t_combat_castle const& castle, std::vector<t_cached_p
 // The first row before the castle.
 static int find_castle_row(t_combat_castle const& castle, std::vector<t_cached_ptr<t_compound_object_model> > const& models)
 {
-	std::vector<t_combat_castle_item> const& items = castle.get_items();
+	std::vector<t_combat_castle_item> const& items = castle.get_objects();
 	t_map_point_2d                           position;
 	int                                      result = 0;
 	t_cached_ptr<t_compound_object_model>    model;
@@ -317,7 +317,7 @@ static int find_castle_row(t_combat_castle const& castle, std::vector<t_cached_p
 
 static int find_castle_inside_row(t_combat_castle const& castle, std::vector<t_cached_ptr<t_compound_object_model> > const& models)
 {
-	std::vector<t_combat_castle_item> const& items = castle.get_items();
+	std::vector<t_combat_castle_item> const& items = castle.get_objects();
 	t_map_point_2d                           position;
 	int                                      result = 0;
 

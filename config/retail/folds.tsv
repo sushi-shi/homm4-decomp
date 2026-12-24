@@ -285,6 +285,7 @@ rva	name	reason
 0xf390	?get_building_delay@t_player@@QBEEXZ	a function that returns 1, called by t_town::buy_building; the copy that was kept stands in combat_object_base
 0xf390	?is_actor@t_actor@@UBE_NXZ	a function that returns true, called by the table of t_army; the copy that was kept stands in combat_object_base
 0xf390	?is_removable@t_army@@UBE_NXZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
+0xf390	?ai_wants_primary_skill@@YA_NPBVt_hero@@W4t_skill_type@@PBVt_creature_array@@@Z	a body that only returns true; the copy that was kept stands in abstract_combat_object
 0xf470	?get_subimage_count@t_placed_event_trigger@@UBEHXZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
 0xf470	?get_version@t_adventure_object@@UBEHXZ	returns 0; the copy that was kept stands in abstract_combat_object
 0xf600	??1t_key_event@@QAE@XZ	an empty function; the copy that was kept stands in abstract_combat_object
@@ -2360,6 +2361,7 @@ rva	name	reason
 0x347fe0	??_E?$t_handler_base_1@PAVt_text_edit_window@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in hire_hero_dialog
 0x350b70	?find@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@Ut_string_insensitive_less@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@2@Ut_string_insensitive_less@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE?AViterator@12@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z	equal bodies and references; the copy that was kept stands in adv_object_strings
 0x35e510	?write@t_owned_adv_object@@UBE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	equal bodies and references; the copy that was kept stands in -
+0x364b30	??1?$t_abstract_cache@Vt_font@@@@UAE@XZ	equal bodies and references; the copy that was kept stands in mage_guild_window
 0x370710	??1?$map@W4t_player_color@@KU?$less@W4t_player_color@@@std@@V?$allocator@K@3@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in main_menu
 0x3755a0	??A?$vector@Ut_player_setup@@V?$allocator@Ut_player_setup@@@std@@@std@@QBEABUt_player_setup@@I@Z	equal bodies and references; the copy that was kept stands in main_menu
 0x376790	??_E?$t_bound_handler_1@Vt_adventure_frame@@W4t_expansion_version@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in main_menu
@@ -2692,6 +2694,9 @@ rva	name	reason
 0x4191d0	?close_clicked@t_dialog_caravan_view@@AAEXPAVt_button@@@Z	equal bodies and references; the copy that was kept stands in scenario_info_window
 0x4191d0	?close_clicked@t_quest_log_window@@IAEXPAVt_button@@@Z	equal bodies and references; the copy that was kept stands in scenario_info_window
 0x4191d0	?close_clicked@t_seminary_window@@IAEXPAVt_button@@@Z	equal bodies and references; the copy that was kept stands in scenario_info_window
+0x4191d0	?close_click@t_dialog_combat_creature@@IAEXPAVt_button@@@Z	equal bodies and references; the copy that was kept stands in scenario_info_window
+0x4191d0	?ok_clicked@t_thieves_guild_window@@IAEXPAVt_button@@@Z	equal bodies and references; the copy that was kept stands in scenario_info_window
+0x4191d0	?close_click@t_skeleton_transformer_window@@IAEXPAVt_button@@@Z	equal bodies and references; the copy that was kept stands in scenario_info_window
 0x4192c0	??_E?$t_bound_handler_1@Vt_scenario_info_window@@PAVt_button@@@@W7AEPAXI@Z	equal bodies and references; the copy that was kept stands here under the name of scenario_info_window
 0x425b10	??1?$t_script_targeted_boolean_expression@W4t_script_army_target@@@@UAE@XZ	equal bodies and references; the copy that was kept stands in script_creature_action
 0x425b10	??1t_abstract_combat_ai_action@@UAE@XZ	equal bodies and references; the copy that was kept stands in script_creature_action
@@ -3060,6 +3065,7 @@ rva	name	reason
 0x4ce750	??_E?$t_bound_handler_2@Vt_window_background@@PAVt_button@@H@@W7AEPAXI@Z	equal bodies and references; the copy that was kept stands here under the name of town_prison_window
 0x4d3df0	??R?$t_handler_2@ABUt_drag_drop_validate_data@t_creature_array_window@@AA_N@@QBEXABUt_drag_drop_validate_data@t_creature_array_window@@AA_N@Z	same code as the operator for a mouse event
 0x4d3df0	??R?$t_handler_2@PAVt_creature_array_window@@H@@QBEXPAVt_creature_array_window@@H@Z	same code as the operator for a mouse event
+0x4d3df0	??R?$t_handler_2@PAVt_creature_info_window@@H@@QBEXPAVt_creature_info_window@@H@Z	equal bodies and references; the copy that was kept stands in windows_game
 0x4dbd90	_free	zcfree calls free and every destructor calls operator delete; both calls go here
 0x4e1740	__chkstk	one function with two names: chkstk.obj of the runtime defines both at its start
 0x4e2fe0	_stricmp	equal bodies and references; the copy that was kept stands in stricmp

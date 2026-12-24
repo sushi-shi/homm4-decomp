@@ -52,14 +52,15 @@ void t_school_of_magic::activate_trigger(t_army* army, t_adv_map_point const& po
 	std::vector<t_hero*> heroes;
 	bool                 can_buy = false;
 	bool                 are_dead = true;
-	t_creature_array*    creatures = army;
+	t_creature_array*    creatures = &army->get_creatures();
 	std::string          name;
 	bool                 has_heroes;
 	int                  i;
 
-	if (army->get_owner_number() < 0)
+	if (army->get_owner_number() >= 0)
+		m_visited_players[army->get_owner_number()] = true;
+	else
 		return;
-	m_visited_players[army->get_owner_number()] = true;
 	if (army->get_owner()->is_computer())
 	{
 		for (i = 0; i < t_creature_array::k_size; i++)
@@ -278,7 +279,7 @@ float t_school_of_magic::sum_available_skill_values(t_creature_array const& army
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
-		t_hero const* hero = army[i].get_const_hero();
+		t_hero const* hero = army[i].get_hero();
 
 		if (hero == 0)
 			continue;

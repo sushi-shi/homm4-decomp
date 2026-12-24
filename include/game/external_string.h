@@ -23,6 +23,13 @@ public:
 			const_cast<t_external_string*>(this)->load_string();
 		return m_text;
 	}
+	// False if no table has the text.
+	bool is_found() const
+	{
+		if (!m_is_loaded)
+			const_cast<t_external_string*>(this)->load_string();
+		return m_is_found;
+	}
 	operator std::string const&() const
 	{
 		return get();

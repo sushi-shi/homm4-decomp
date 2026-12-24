@@ -109,6 +109,61 @@ alignment as an `int32`.
 A map gives the color of the owner (`uint8`, 6 for nobody) in place of the number, no version of the scripts, and the
 events in the form of the map (0x007D7270).
 
+## Mine or garrison: what they share
+
+`t_ownable_garrisonable_adv_object::write` 0x007D4F20, `read_version` 0x007D4850.
+
+| Type | Meaning |
+|---|---|
+| `uint16` | version, 5 |
+| `int8` | number of the owner, as above |
+| creature array | from 1: the garrison; before 4 in its oldest form without a version, 4 in the next one |
+| events | from 2: `uint16` version of the scripts, then 4 built-in events (attacked, captured, defended, visited) and, each with a `uint16` count, the timed, triggerable and continuous events |
+| `bool` | from 3: the owner may take the garrison away; before that always |
+
+A garrison (`t_adv_garrison::read` 0x004423A0) has the version 6 of its own in front. Below 6 this part has no version:
+it is the garrison's less 1, and a garrison of version 0 has no data.
+
+In a map (`read_from_map` 0x007D3F60, `read_data_from_map` 0x007D3FB0):
+
+| Type | Meaning |
+|---|---|
+| `uint16` | version, at most 2 |
+| `uint8` | from 1: color of the owner, 6 for nobody |
+| `bool` | from 2, unless nobody owns it: the owner may take the garrison away |
+| events | from 2: 4 built-in, then lists of continuous, timed and triggerable events |
+| `bool`, creature array | from 2: 1 if a garrison follows |
+
+## Town: the part that placed and random towns share
+
+`t_abstract_town::write` 0x00416600, `t_abstract_town::read` 0x004167E0. The version is that of the town.
+
+| Type | Meaning |
+|---|---|
+| `int8` | number of the owner, as above |
+| 6 bytes | bits of the buildings that stand |
+| 6 bytes | bits of the buildings that may be built |
+| creature array | the garrison; before 14 in its oldest form without a version, 14 to 18 in the next one |
+| `uint16`, characters | name |
+| `bool` | from 10: the map gave the name; before that, if the name is not empty |
+| `int32` | alignment |
+| events | from 5: from 6 `uint16` version of the scripts, then 4 built-in events (attacked, captured, defended, visited) and, each with a `uint16` count, the timed, triggerable and continuous events; older forms before 9 |
+| `uint8` | from 16: importance for the computer player |
+
+The game takes a town over although a part of it cannot be read: it does not look at the results.
+
+In a map (`t_abstract_town::read_map_data` 0x00417990; versions 6 to 8):
+
+| Type | Meaning |
+|---|---|
+| `uint8` | color of the owner, 6 for nobody |
+| `uint16`, characters | name, empty for a name that the game chooses |
+| `bool`, creature array | 1 if a garrison follows |
+| `bool` | 1 if the buildings are set: then 6 bytes for those that stand and 6 bytes for those that may be built; otherwise a `bool` for a fort |
+| events | 4 built-in, then lists of timed, triggerable and continuous events |
+| `bool`, 2 × skill set | from 7: 1 if the skills of the school are set: then the skills it must teach and those it may not, each as `uint8` version and one bit for a skill |
+| `uint8` | from 8: importance for the computer player |
+
 ## Events
 
 Every event begins with its script. The parts follow each other in this order; a class has only the parts that its row
@@ -236,3 +291,33 @@ The version, now 23, stands in the part that the stacks share.
 | artifacts | backpack |
 | events | built-in, timed, triggerable and continuous |
 | `uint8` | from 9: importance for the computer player |
+
+## What the obelisks of a color give
+
+`t_obelisk_data::read` 0x007C60A0; the version is that of the saved game. Before 10 the game takes the usual artifact of the
+color and wants all obelisks.
+
+| Type | Meaning |
+|---|---|
+| `uint16` | from 10: version, 0 |
+| `uint16` | from 10: how many obelisks must be seen, 65535 for all |
+| `uint16` n | from 10: rewards |
+| n × reward | |
+
+A reward, `t_obelisk_reward::read` 0x007C7040, `write` 0x007C7450 and 0x007C7600:
+
+| Type | Meaning |
+|---|---|
+| `uint16` | version, 0 |
+| text | `artifact` or `material` |
+| artifact, `uint32` | an artifact and how many of it |
+| `uint8`, `uint32` | or a material and how much of it |
+
+## Smaller parts of the state of a game
+
+| Part | Type | Meaning |
+|---|---|---|
+| `t_bool_array` | `uint16` n, n × `bool` | the heroes that are allowed, by portrait |
+| `t_scenario_cut_scene_info` | `uint16`, text, text, text | version 0, the text, the keywords of the picture and of the voice; an empty keyword and an unknown one both mean none |
+| `t_campaign_file_ref` | `bool`, text | 1 and the keyword of a campaign of the game, or 0 and the name of a file |
+| old timed event, 0x004CAB30 | `uint16`, `uint16`, script | first day and interval; from version 1 two `bool` before the script, which are skipped. For saved games in which the events had no version of their own |

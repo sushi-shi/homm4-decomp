@@ -6,9 +6,12 @@
 #define PLAYER_SETUP_H
 
 #include <string>
+#include <vector>
 
 #include "player_color.h"
 #include "town_type.h"
+
+class t_map_header;
 
 struct t_player_setup
 {
@@ -18,5 +21,7 @@ struct t_player_setup
 	t_town_type    alignment; // -1 for a random one
 	int            m_unknown_1c;
 };
+
+std::vector<t_player_setup> create_default_player_setup_vector(t_map_header const& header);
 
 #endif

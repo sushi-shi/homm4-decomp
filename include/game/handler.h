@@ -587,6 +587,30 @@ inline t_handler_1<t_arg_1> discard_argument(t_handler_base* handler)
 	return new t_discard_handler_1<t_arg_1>(handler);
 }
 
+template <class t_arg_1, class t_arg_2>
+class t_discard_1st_handler_2 : public t_handler_base_2<t_arg_1, t_arg_2>
+{
+public:
+	t_discard_1st_handler_2(t_handler_base_1<t_arg_2>* handler)
+		: m_handler(handler)
+	{
+	}
+
+	virtual void operator()(t_arg_1 arg_1, t_arg_2 arg_2)
+	{
+		m_handler(arg_2);
+	}
+
+protected:
+	t_handler_1<t_arg_2> m_handler;
+};
+
+template <class t_arg_1, class t_arg_2>
+inline t_handler_2<t_arg_1, t_arg_2> discard_1st_argument(t_handler_base_1<t_arg_2>* handler)
+{
+	return new t_discard_1st_handler_2<t_arg_1, t_arg_2>(handler);
+}
+
 template <class t_arg_1, class t_arg_2, class t_arg_3>
 class t_discard_2nd_handler_3 : public t_handler_base_3<t_arg_1, t_arg_2, t_arg_3>
 {

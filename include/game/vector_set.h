@@ -102,6 +102,11 @@ public:
 	{
 		return m_data.size();
 	}
+	void swap(t_vector_set& other)
+	{
+		std::swap(static_cast<t_less&>(*this), static_cast<t_less&>(other));
+		m_data.swap(other.m_data);
+	}
 
 private:
 	t_data m_data;

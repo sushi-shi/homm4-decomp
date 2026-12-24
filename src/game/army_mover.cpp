@@ -123,7 +123,7 @@ void t_army_mover::initialize(t_adventure_map_window* window, t_army* army, bool
 					if (enemy != 0)
 						enemy_has_seen_army = true;
 				}
-				guarded_point = point + get_direction_offset(point.direction);
+				guarded_point = point + get_direction_offset(point.enemy_direction);
 			}
 			if (point.move_cost > movement && only_today)
 			{
@@ -147,7 +147,7 @@ void t_army_mover::initialize(t_adventure_map_window* window, t_army* army, bool
 			}
 			else if (is_computer && !m_has_trigger && !map.is_land(point) && !m_is_multiple_turn_move)
 			{
-				t_adventure_tile const& tile = map.get_adv_tile(point);
+				t_adventure_tile const& tile = map[point];
 				t_hero*                 caster = 0;
 
 				if (!map.has_empty_boat(*m_army->get_owner()))
@@ -197,7 +197,7 @@ void t_army_mover::initialize(t_adventure_map_window* window, t_army* army, bool
 					}
 					if (builds_ship)
 					{
-						t_army* ship = new t_army(army->get_leader().get_alignment());
+						t_army* ship = new t_army(m_army->get_leader().get_alignment());
 
 						ship->set_owner(army->get_owner_number());
 						ship->place(map, ship_point);
@@ -205,7 +205,7 @@ void t_army_mover::initialize(t_adventure_map_window* window, t_army* army, bool
 					}
 				}
 			}
-			if (map.get_adv_tile(point).blocks_army(*army, map, point.on_bridge, k_path_search_4))
+			if (map[point].blocks_army(*army, map, point.on_bridge, k_path_search_4))
 				break;
 			if (point.enemy_near && point.enemy_distance == 0)
 				break;
@@ -266,6 +266,8 @@ VA(0x00544720, 0x463)
 void t_army_mover::prepare_move(int frame)
 {
 	t_adventure_map&                    map = *m_army->get_map();
+	t_screen_point                      start;
+	t_screen_point                      end;
 	int                                 distance = m_distance + m_square_distance;
 	t_adv_actor_model const&            model = m_army->get_model();
 	t_adv_actor_model_definition const& definition = model.get_definition();
@@ -274,13 +276,15 @@ void t_army_mover::prepare_move(int frame)
 	int                                 postwalk_length = definition.get_postwalk_length();
 	t_adv_actor_action_id               action = m_army->get_action();
 	int                                 frame_count = m_army->get_frame_count();
-	int                                 walk_count = 0;
-	int                                 walk_distance = 0;
-	int                                 total = 0;
-	int                                 length;
 
 	if (action == k_adv_actor_action_prewalk && frame < frame_count)
 		prewalk_length = definition.get_prewalk_length() * (frame_count - frame) / frame_count;
+
+	int walk_count = 0;
+	int walk_distance;
+	int total;
+	int length;
+
 	if (action != k_adv_actor_action_postwalk)
 	{
 		walk_distance = distance - postwalk_length - prewalk_length;
@@ -332,9 +336,9 @@ void t_army_mover::prepare_move(int frame)
 	}
 
 	t_adventure_path_point const& point = m_path[m_path_index];
-	t_screen_point                start = get_screen_point(map, *m_army, m_army->get_position()) + m_army->get_frame_offset();
-	t_screen_point                end = get_screen_point(map, *m_army, point);
 
+	start = get_screen_point(map, *m_army, m_army->get_position()) + m_army->get_frame_offset();
+	end = get_screen_point(map, *m_army, point);
 	m_step = end - start;
 	m_speed = m_square_distance;
 	if (length < 0)
@@ -354,14 +358,12 @@ void t_army_mover::prepare_move(int frame)
 	m_half_distance *= m_steps_left;
 	m_offset = m_army->get_frame_offset() * m_steps_left;
 
-	int           frame_delay = m_army->get_frame_delay();
-	unsigned long speed;
+	int frame_delay = m_army->get_frame_delay();
 
-	if (m_army->get_owner_number() != map.get_local_player_number())
-		speed = get_enemy_animation_speed();
+	if (m_army->get_owner_number() == map.get_local_player_number())
+		set_delay(frame_delay * 100 / get_army_animation_speed());
 	else
-		speed = get_army_animation_speed();
-	set_delay(frame_delay * 100 / speed);
+		set_delay(frame_delay * 100 / get_enemy_animation_speed());
 }
 
 VA(0x00544b90, 0x3a)
@@ -665,7 +667,7 @@ void t_army_mover::mark_eluded_armies()
 			if (!map.is_valid(point))
 				continue;
 
-			t_adventure_tile const& tile = map.get_adv_tile(point);
+			t_adventure_tile const& tile = map[point];
 
 			if (!tile.is_trigger(point.on_bridge))
 				continue;

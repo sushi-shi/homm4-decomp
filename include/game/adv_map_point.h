@@ -5,6 +5,7 @@
 #ifndef ADV_MAP_POINT_H
 #define ADV_MAP_POINT_H
 
+#include <functional>
 #include "map_point_2d.h"
 #include "map_point_3d.h"
 
@@ -43,10 +44,18 @@ inline bool operator==(t_level_map_point_2d const& left, t_level_map_point_2d co
 	return (t_map_point_2d const&)left == right && left.level == right.level;
 }
 
-inline bool operator<(t_level_map_point_2d const& left, t_level_map_point_2d const& right)
+namespace std
 {
-	return left.level < right.level
-	       || (!(right.level < left.level) && (t_map_point_2d const&)left < right);
+// Evidence: the debug map has this functor and no operator< of the class.
+template <>
+struct less<t_level_map_point_2d> : public binary_function<t_level_map_point_2d, t_level_map_point_2d, bool>
+{
+	bool operator()(t_level_map_point_2d const& left, t_level_map_point_2d const& right) const
+	{
+		return left.level < right.level
+		       || (!(right.level < left.level) && less<t_map_point_2d>()(left, right));
+	}
+};
 }
 
 inline t_level_map_point_2d operator+(t_level_map_point_2d const& left, t_map_point_2d const& right)

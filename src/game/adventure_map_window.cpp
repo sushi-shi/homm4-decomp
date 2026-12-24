@@ -179,7 +179,7 @@ void t_adventure_map_window::left_button_up(t_mouse_event const& event)
 		return;
 	if (!show_move_path())
 	{
-		get_frame()->get_path_finder()->get_path(point, path);
+		m_frame->get_path_finder()->get_path(point, path);
 		army->set_path(path);
 	}
 	if (army->get_destination() == point)
@@ -187,7 +187,7 @@ void t_adventure_map_window::left_button_up(t_mouse_event const& event)
 		m_frame->start_army_moving(army);
 		return;
 	}
-	if (!get_frame()->get_path_finder()->get_path(point, path))
+	if (!m_frame->get_path_finder()->get_path(point, path))
 	{
 		army->set_path(path);
 		return;
@@ -431,10 +431,9 @@ bool t_adventure_map_window::get_path_point(t_adv_map_point const& point, t_adve
 	{
 		t_direction         direction = data->visible_enemy_direction;
 		t_adventure_object* object = m_map->get_trigger_object(point, direction, army);
-
 		t_army*             enemy = dynamic_cast<t_army*>(object);
 
-		if (enemy == 0)
+		if (enemy != 0)
 		{
 			destination += get_direction_offset(direction);
 			data = &path_finder->get_data(destination);
@@ -758,11 +757,11 @@ void t_adventure_map_window::check_enemy_attack(t_army* army, t_handler handler)
 	t_direction direction;
 	t_army*     enemy = find_enemy(*m_map, *path_finder, position, *army, &direction);
 
+	assert(enemy != 0);
 	if (enemy == 0)
 		return;
-
-	t_adv_map_point enemy_position = enemy->get_position();
-
+	// Evidence: the debug build returns here for certain positions; of that check the game has only this call.
+	enemy->get_position();
 	if (enemy->get_owner_number() >= 0
 	    && !enemy->is_visible_to(army->get_owner_number() < 0 ? -1 : army->get_owner()->get_team()))
 		return;

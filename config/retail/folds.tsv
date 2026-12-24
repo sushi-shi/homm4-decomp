@@ -1690,6 +1690,7 @@ rva	name	reason
 0x117070	??0?$t_counted_ptr@Vt_town@@@@QAE@PAVt_town@@@Z	equal bodies and references; the copy that was kept stands in ai_combat_data_cache
 0x117070	??0?$t_counted_ptr@Vt_window@@@@QAE@PAVt_window@@@Z	equal bodies and references; the copy that was kept stands in ai_combat_data_cache
 0x117070	??0t_handler@@QAE@PAVt_handler_base@@@Z	equal bodies and references; the copy that was kept stands in ai_combat_data_cache
+0x117070	??0?$t_counted_ptr@Vt_carryover_data@@@@QAE@PAVt_carryover_data@@@Z	equal bodies and references; the copy that was kept stands in artifact_effect
 0x117100	??0?$t_basic_isometric_map@Vt_isometric_tile_map_base@@Vt_adventure_tile@@@@IAE@XZ	equal bodies and references; the copy that was kept stands in ai_combat_data_cache
 0x117390	?_Construct@std@@YAXPAU?$pair@$$CBV?$t_counted_ptr@Vt_army@@@@V1@@1@ABU21@@Z	equal bodies and references; the copy that was kept stands in ai_combat_data_cache
 0x117390	?_Construct@std@@YAXPAUt_caravaning_hero@?%C:\Work\game\town.cpp3169729071@@ABU23@@Z	equal bodies and references; the copy that was kept stands in ai_combat_data_cache
@@ -2216,6 +2217,7 @@ rva	name	reason
 0x19f4f0	?get_alignment@t_player_panel@t_network_setup@@QBEHXZ	equal bodies and references; the copy that was kept stands in -
 0x19f4f0	?get_script@t_script_event@@QBEABVt_abstract_script_action@@XZ	returns a reference to what the pointer at 8 points to; the copy that was kept stands in buffer_window
 0x1a6500	??0t_skill@@QAE@W4t_skill_type@@W4t_skill_mastery@@@Z	equal bodies and references; the copy that was kept stands in abstract_adv_actor
+0x1a8610	?get_data_buffer@t_cross_campaign_carryover@@QAE?AV?$t_counted_ptr@Vt_memory_buffer_counted@@@@XZ	equal bodies and references; the copy that was kept stands in campaign_file
 0x1a9180	??1?$t_pointer_cache@Vt_campaign_file@@@@UAE@XZ	equal bodies and references; the copy that was kept stands in campaign_file_header
 0x1a9840	?get_description@t_multi_scenario_campaign_file_header@@QBEABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ	equal bodies and references; the copy that was kept stands in campaign_file_header
 0x1a9840	?get_player_name@t_high_score_entry@@QBEABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ	equal bodies; the copy that was kept has another name

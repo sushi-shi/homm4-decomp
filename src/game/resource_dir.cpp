@@ -60,7 +60,6 @@ static void add_alias(std::string name, std::string alias, t_resource_directory&
 // Adds the files of a folder that hold one resource each. They do not take the place of resources that are there already.
 //
 // Retail bug: the search is never closed.
-// The ways out of the loop share their ends differently: the destructor of the last stream is expanded otherwise.
 VA(0x007ff070, 0x671)
 void add_resource_folder(char const* folder)
 {
@@ -100,9 +99,12 @@ void add_resource_folder(char const* folder)
 				add_alias(file_dir[0].m_alias, find_data.name, g_directory);
 				continue;
 			}
-			entry.m_offset = file_dir[0].m_offset;
-			file.pubseekpos(entry.m_offset + file_dir[0].get_length() - 4);
-			entry.m_length = get<int>(file);
+			else
+			{
+				entry.m_offset = file_dir[0].m_offset;
+				file.pubseekpos(entry.m_offset + file_dir[0].get_length() - 4);
+				entry.m_length = get<int>(file);
+			}
 		}
 		entry.m_file = new t_external_resource(folder, find_data.name);
 

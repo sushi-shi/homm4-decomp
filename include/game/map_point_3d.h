@@ -64,8 +64,8 @@ struct t_map_point_3d : public t_map_point_2d
 	}
 	t_map_point_3d& operator>>=(int shift)
 	{
-		row >>= shift;
 		column >>= shift;
+		row >>= shift;
 		height >>= shift;
 		return *this;
 	}

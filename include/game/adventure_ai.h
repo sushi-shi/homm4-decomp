@@ -4,11 +4,12 @@
 
 #include <memory>
 
+#include "creature_array.h"
 #include "town_type.h"
 
 class t_adventure_path;
 class t_adventure_ai;
-class t_creature_array;
+class t_adventure_map;
 class t_player;
 class t_town;
 
@@ -28,6 +29,9 @@ public:
 	{
 		return m_cache;
 	}
+	float get_land_coverage() const;  // the part of the map that is land
+	float get_rough_coverage() const; // the part of the map where an army moves slowly
+	int   get_spell_immunity_levels() const;
 	float get_ship_construction_barrier() const;
 	void  halt_movement();
 	bool  impending_defeat() const;
@@ -45,6 +49,21 @@ private:
 	mutable t_adv_ai_data_cache m_cache;
 	char                        m_unknown_9d[0x20b];
 	bool                        m_moving_last_army;
+};
+
+// An army that only the computer thinks of: it is of a player, but does not stand on the map.
+class t_ai_army : public t_creature_array
+{
+public:
+	t_ai_army(t_adventure_map* map, t_player* player);
+
+	virtual t_adventure_ai const* get_ai() const;
+	virtual t_adventure_map*      get_map() const;
+	virtual int                   get_owner_number() const;
+
+private:
+	t_adventure_map* m_map;
+	t_player*        m_player;
 };
 
 // The computer player tries changes on a copy.

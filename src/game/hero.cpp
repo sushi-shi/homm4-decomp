@@ -41,6 +41,7 @@
 #include "network_manager.h"
 #include "network_message.h"
 #include "network_message_processor.h"
+#include "offense_type.h"
 #include "player.h"
 #include "random.h"
 #include "script_targeting.h"
@@ -2072,7 +2073,7 @@ float t_hero::ai_value(t_creature_array const* army) const
 VA(0x00730940, 0x2a)
 float t_hero::ai_value_including_dead() const
 {
-	return sqrt(float(ai_get_total_offense() * ai_get_total_defense())) * k_ai_value_of_experience;
+	return sqrt(float(ai_get_total_offense() * ai_get_total_defense())) * k_ai_creature_value_modifier;
 }
 
 VA(0x00730970, 0x20)
@@ -2080,14 +2081,6 @@ int t_hero::ai_get_total_defense() const
 {
 	return (t_creature_stack::ai_get_total_defense(true) + t_creature_stack::ai_get_total_defense(false)) / 2;
 }
-
-// The names are ours.
-enum t_offense_type
-{
-	k_offense_melee,
-	k_offense_ranged,
-	k_offense_spell
-};
 
 VA(0x00730990, 0x33)
 int t_hero::ai_get_total_offense(t_offense_type type) const

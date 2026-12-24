@@ -88,7 +88,7 @@ void t_dialog_altar::init_dialog(std::vector<t_hero*> const& heroes, t_player* p
 	t_cached_ptr<t_bitmap_group> frames = k_skill_frames.get();
 
 	icon_origin = frames->find("icon")->get_rect().top_left();
-	rect = m_bitmaps->find("icon")->get_rect() + origin;
+	rect = m_bitmaps->find("icon")->get_rect() + icon_origin;
 	window = new t_skill_icon(primary_skill, rect, this);
 	rect = m_bitmaps->find("icon")->get_rect();
 	layer = frames->find("released");

@@ -73,6 +73,7 @@ rva	kind	unit	name
 0x14de00	function	-	?get_effect@?$t_effect@Vt_combined_effect@t_artifact_prop@@$0DL@@t_artifact_prop@@UBE?AW4t_artifact_effect_type@@XZ
 0x14deb0	function	-	??_G?$t_effect@Vt_combined_effect@t_artifact_prop@@$0DL@@t_artifact_prop@@UAEPAXI@Z
 0x14e4f0	function	-	??1?$t_effect@Vt_combined_effect@t_artifact_prop@@$0DL@@t_artifact_prop@@UAE@XZ
+0x151de0	function	-	?get_artifact_spell_icon@@YA?AV?$t_cached_ptr@Vt_bitmap_layer@@@@ABVt_artifact@@H@Z
 0x155d30	function	attack	??_Et_vampirism@?%C:\Work\game\attack.cpp230963665@@W7AEPAXI@Z
 0x155d50	function	attack	??_Et_delayed_effect@@W7AEPAXI@Z
 0x155d80	function	attack	??_E?$t_handler_base_1@V?$t_counted_ptr@Vt_combat_creature@@@@@@W7AEPAXI@Z
@@ -310,6 +311,8 @@ rva	kind	unit	name
 0x285390	function	dialog_caravan_arrivals	??_E?$t_bound_handler_1@Vt_dialog_caravan_arrivals@@PAVt_button@@@@W7AEPAXI@Z
 0x2853b0	function	dialog_caravan_arrivals	??_E?$t_bound_handler_1@Vt_dialog_caravan_arrivals@@H@@W7AEPAXI@Z
 0x2853c0	function	dialog_caravan_arrivals	??_E?$t_bound_handler@Vt_dialog_caravan_arrivals@@@@W7AEPAXI@Z
+0x28c630	function	-	?can_act@t_adventure_frame@@QBE_NXZ
+0x291ab0	function	-	?_Stable_sort@std@@YAXPAUt_location_ptr@t_dialog_caravan_creation@@0PAH0P6A_NABU23@2@Z@Z
 0x298c70	function	dialog_caravan_view	??_E?$t_handler_base_2@PAVt_creature_info_window@@H@@W7AEPAXI@Z
 0x298c80	function	dialog_caravan_view	??_E?$t_bound_handler_2@Vt_dialog_caravan_view@@PAVt_scrollbar@@H@@W7AEPAXI@Z
 0x298c90	function	dialog_caravan_view	??_E?$t_bound_handler_1@Vt_dialog_caravan_view@@PAVt_button@@@@W7AEPAXI@Z

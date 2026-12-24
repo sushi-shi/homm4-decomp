@@ -143,7 +143,8 @@ void t_dialog_mana_vortex::init_dialog(t_creature_array* army, t_creature_array*
 		}
 		if (second_army != 0)
 		{
-			hero = (*second_army)[i].get_hero();
+			t_hero* hero = (*second_army)[i].get_hero();
+
 			if (hero != 0)
 			{
 				int gain = hero->get_maximum_spell_points() * 2 - hero->get_spell_points();

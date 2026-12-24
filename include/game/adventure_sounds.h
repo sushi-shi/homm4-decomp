@@ -6,10 +6,41 @@
 
 class t_sound;
 
+// Evidence: the names are those of the table 0x00A996B0, "dialogue.abandoned_mine" and so on. Two more follow the button.
 enum t_dialog_sound_type
 {
-	k_dialog_sound_military = 10, // dialogue.military
-	k_dialog_sound_button = 31 // miscellaneous.button
+	k_dialog_sound_abandoned_mine,
+	k_dialog_sound_artifact,
+	k_dialog_sound_creature_bank,
+	k_dialog_sound_experience,
+	k_dialog_sound_kingdom_overview,
+	k_dialog_sound_level_up,
+	k_dialog_sound_luck,
+	k_dialog_sound_magi,
+	k_dialog_sound_mana,
+	k_dialog_sound_marketplace,
+	k_dialog_sound_military,
+	k_dialog_sound_morale,
+	k_dialog_sound_new_class,
+	k_dialog_sound_new_month,
+	k_dialog_sound_portal,
+	k_dialog_sound_power_up,
+	k_dialog_sound_puzzle,
+	k_dialog_sound_quest,
+	k_dialog_sound_recruit,
+	k_dialog_sound_sanctuary,
+	k_dialog_sound_shipyard,
+	k_dialog_sound_shrine,
+	k_dialog_sound_sign,
+	k_dialog_sound_stables,
+	k_dialog_sound_tavern,
+	k_dialog_sound_thieves_guild,
+	k_dialog_sound_tower,
+	k_dialog_sound_treasure,
+	k_dialog_sound_treasure_chest,
+	k_dialog_sound_university,
+	k_dialog_sound_view_world,
+	k_dialog_sound_button // miscellaneous.button
 };
 
 t_cached_ptr<t_sound> get_dialog_sound(t_dialog_sound_type type);

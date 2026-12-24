@@ -1708,3 +1708,5 @@ rva	name	reason
 0x347fe0	??_E?$t_bound_handler_1@Vt_chat_window@@PAVt_text_edit_window@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in -
 0x180ff0	??_E?$t_bound_handler_1@Vt_chat_window@@PAVt_window@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in -
 0x3f31a0	??0?$t_counted_ptr@V?$t_handler_base_1@PAVt_text_edit_window@@@@@@QAE@ABV0@@Z	equal bodies and references; the copy that was kept stands in -
+0x2a1d90	?cancel_clicked@t_dialog_password@@AAEXXZ	equal bodies and references; the copy that was kept stands in dialog_coliseum
+0x444050	??_E?$t_bound_handler@Vt_dialog_password@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in -

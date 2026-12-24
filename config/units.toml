@@ -2059,3 +2059,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "chat_window"
 source = "src/game/chat_window.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_2ecfc0"
+source = "src/game/dialog_password.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

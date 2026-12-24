@@ -153,8 +153,8 @@ t_chat_window::~t_chat_window()
 VA(0x005c9c50, 0xa5f)
 void t_chat_window::initialize()
 {
-	t_help_block const& help = get_help_block("multiplayer_chat");
-	t_screen_rect       rect;
+	t_help_block const&  help = get_help_block("multiplayer_chat");
+	t_screen_rect        rect;
 	t_screen_rect const& limits = get_parent()->get_client_rect();
 
 	m_bitmaps = k_bitmaps.get();

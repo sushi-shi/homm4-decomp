@@ -138,8 +138,8 @@ rva	name	reason
 0xf610	?cheat_input_change@t_dialog_cheat@@AAEXPAVt_text_edit_window@@@Z	equal bodies and references; the copy that was kept stands in abstract_combat_object
 0xf610	?initialize@t_adventure_object@@UAEXAAVt_adventure_map@@@Z	an empty function with one argument; the copy that was kept stands in abstract_combat_object
 0xf610	?left_button_up@t_toggle_button@@UAEXABUt_mouse_event@@@Z	an empty function that takes one argument; slot 0x28 of the vtable
-0xf610	?read_postplacement@t_creature_stack@@UAEXAAVt_adventure_map@@@Z	equal bodies and references; the copy that was kept stands in abstract_combat_object
 0xf610	?player_name_change@t_impl@t_high_score_dialog@@QAEXPAVt_text_edit_window@@@Z	equal bodies; the copy that was kept has another name
+0xf610	?read_postplacement@t_creature_stack@@UAEXAAVt_adventure_map@@@Z	equal bodies and references; the copy that was kept stands in abstract_combat_object
 0xfbd0	??B?$t_counted_ptr@Vt_button@@@@QBEPAVt_button@@XZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
 0xfbd0	??B?$t_counted_ptr@Vt_combat_creature@@@@QBEPAVt_combat_creature@@XZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
 0xfbd0	??B?$t_handler_1@V?$t_counted_ptr@Vt_abstract_combat_object@@@@@@QBEPAV?$t_handler_base_1@V?$t_counted_ptr@Vt_abstract_combat_object@@@@@@XZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
@@ -178,10 +178,10 @@ rva	name	reason
 0xfbd0	??D?$t_counted_ptr@Vt_combat_creature@@@@QBEAAVt_combat_creature@@XZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
 0xfbd0	??D?$t_counted_ptr@Vt_tile_color_map@@@@QBEAAVt_tile_color_map@@XZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
 0xfbd0	?get@?$t_counted_ptr@Vt_basic_dialog@@@@QBEPAVt_basic_dialog@@XZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
-0xfbd0	?get@?$t_counted_ptr@Vt_hero@@@@QBEPAVt_hero@@XZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
 0xfbd0	?get@?$t_counted_ptr@Vt_button@@@@QBEPAVt_button@@XZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
 0xfbd0	?get@?$t_counted_ptr@Vt_combat_area_shader@@@@QBEPAVt_combat_area_shader@@XZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
 0xfbd0	?get@?$t_counted_ptr@Vt_combat_creature@@@@QBEPAVt_combat_creature@@XZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
+0xfbd0	?get@?$t_counted_ptr@Vt_hero@@@@QBEPAVt_hero@@XZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
 0xfbd0	?get_army@t_adventure_path_finder@@QBEPBVt_creature_array@@XZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
 0x12550	?get_model@t_abstract_stationary_adv_object@@QBEABVt_adv_object_model@@XZ	mov eax,[ecx+4]; ret: the unit abstract_stationary_adv_object stands here in the order of the units
 0x130e0	??D?$t_cached_ptr@Vt_adv_object_model@@@@QBEAAVt_adv_object_model@@XZ	equal bodies and references; the copy that was kept stands in abstract_stationary_adv_object
@@ -205,9 +205,9 @@ rva	name	reason
 0x14880	?_Destroy@?$vector@GV?$allocator@G@std@@@std@@IAEXPAG0@Z	equal bodies and references; the copy that was kept stands in abstract_tile
 0x14880	?_Destroy@?$vector@HV?$allocator@H@std@@@std@@IAEXPAH0@Z	equal bodies and references; the copy that was kept stands in adventure_map
 0x14880	?_Destroy@?$vector@IV?$allocator@I@std@@@std@@IAEXPAI0@Z	equal bodies and references; the copy that was kept stands in abstract_tile
-0x14880	?_Destroy@?$vector@PAVt_hero@@V?$allocator@PAVt_hero@@@std@@@std@@IAEXPAPAVt_hero@@0@Z	equal bodies and references; the copy that was kept stands in adventure_map
 0x14880	?_Destroy@?$vector@KV?$allocator@K@std@@@std@@IAEXPAK0@Z	equal bodies and references; the copy that was kept stands in adventure_map
 0x14880	?_Destroy@?$vector@PAVt_bitmap_layer_window@@V?$allocator@PAVt_bitmap_layer_window@@@std@@@std@@IAEXPAPAVt_bitmap_layer_window@@0@Z	equal bodies and references; the copy that was kept stands in abstract_tile
+0x14880	?_Destroy@?$vector@PAVt_hero@@V?$allocator@PAVt_hero@@@std@@@std@@IAEXPAPAVt_hero@@0@Z	equal bodies and references; the copy that was kept stands in adventure_map
 0x14880	?_Destroy@?$vector@PAVt_profile_marker@@V?$allocator@PAVt_profile_marker@@@std@@@std@@IAEXPAPAVt_profile_marker@@0@Z	equal bodies and references; the copy that was kept stands in abstract_tile
 0x14880	?_Destroy@?$vector@PAVt_stationary_combat_object@@V?$allocator@PAVt_stationary_combat_object@@@std@@@std@@IAEXPAPAVt_stationary_combat_object@@0@Z	equal bodies and references; the copy that was kept stands in adventure_map
 0x14880	?_Destroy@?$vector@PAXV?$allocator@PAX@std@@@std@@IAEXPAPAX0@Z	equal bodies and references; the copy that was kept stands in adventure_map
@@ -764,8 +764,8 @@ rva	name	reason
 0x1177c0	??_G?$pair@$$CBUt_footprint_key@?%C:\Work\game\combat_footprint.cpp959732017@@Vt_combat_footprint@@@std@@QAEPAXI@Z	equal bodies and references; the copy that was kept stands in ai_combat_data_cache
 0x118600	?size@?$vector@HV?$allocator@H@std@@@std@@QBEIXZ	equal bodies and references; the copy that was kept stands in ai_combat_data_cache
 0x118600	?size@?$vector@IV?$allocator@I@std@@@std@@QBEIXZ	equal bodies and references; the copy that was kept stands in ai_combat_data_cache
-0x118600	?size@?$vector@PAVt_hero@@V?$allocator@PAVt_hero@@@std@@@std@@QBEIXZ	equal bodies and references; the copy that was kept stands in adv_blacksmith
 0x118600	?size@?$vector@KV?$allocator@K@std@@@std@@QBEIXZ	equal bodies and references; the copy that was kept stands in adv_blacksmith
+0x118600	?size@?$vector@PAVt_hero@@V?$allocator@PAVt_hero@@@std@@@std@@QBEIXZ	equal bodies and references; the copy that was kept stands in adv_blacksmith
 0x118600	?size@?$vector@PAVt_map_renderer@@V?$allocator@PAVt_map_renderer@@@std@@@std@@QBEIXZ	equal bodies and references; the copy that was kept stands in adv_blacksmith
 0x118600	?size@?$vector@PAVt_profile_marker@@V?$allocator@PAVt_profile_marker@@@std@@@std@@QBEIXZ	equal bodies and references; the copy that was kept stands in ai_combat_data_cache
 0x118600	?size@?$vector@PAVt_toggle_button@@V?$allocator@PAVt_toggle_button@@@std@@@std@@QBEIXZ	equal bodies and references; the copy that was kept stands in adv_blacksmith
@@ -1525,9 +1525,9 @@ rva	name	reason
 0x4a8d60	??_E?$t_bound_handler_2@Vt_basic_dialog@@PAVt_button@@H@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window
 0x4a8d60	??_E?$t_bound_handler_2@Vt_dialog_choose_lord@@PAVt_button@@H@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window
 0x4a8d60	??_E?$t_bound_handler_2@Vt_dialog_file@@PAVt_button@@H@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window
-0x4a8d60	??_E?$t_bound_handler_2@Vt_dialog_school_of_magic@@PAVt_button@@H@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window
 0x4a8d60	??_E?$t_bound_handler_2@Vt_dialog_kingdom_trade@@PAVt_button@@H@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window
 0x4a8d60	??_E?$t_bound_handler_2@Vt_dialog_marketplace@@PAVt_button@@H@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window
+0x4a8d60	??_E?$t_bound_handler_2@Vt_dialog_school_of_magic@@PAVt_button@@H@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window
 0x4a8d60	??_E?$t_bound_handler_2@Vt_options_dialog@@PAVt_button@@H@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window
 0x4a8d60	??_G?$t_bound_handler_2@Vt_spellbook_window@@PAVt_button@@H@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window
 0x4a8d60	??_G?$t_bound_handler_2@Vt_window_background@@PAVt_button@@H@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window

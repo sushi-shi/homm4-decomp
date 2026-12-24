@@ -1629,91 +1629,6 @@ source = "src/game/dialog_cinematic.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "dialog_magic_gem"
-source = "src/game/dialog_magic_gem.cpp"
-flags = "game_o2_ob2_mt_gx_gr"
-
-[[unit]]
-unit = "dialog_mana_vortex"
-source = "src/game/dialog_mana_vortex.cpp"
-flags = "game_o2_ob2_mt_gx_gr"
-
-[[unit]]
-unit = "dialog_tree_of_knowledge"
-source = "src/game/dialog_tree_of_knowledge.cpp"
-flags = "game_o2_ob2_mt_gx_gr"
-
-[[unit]]
-unit = "dialog_war_institute"
-source = "src/game/dialog_war_institute.cpp"
-flags = "game_o2_ob2_mt_gx_gr"
-
-[[unit]]
-unit = "dialog_altar"
-source = "src/game/dialog_altar.cpp"
-flags = "game_o2_ob2_mt_gx_gr"
-
-[[unit]]
-unit = "dialog_beastmaster"
-source = "src/game/dialog_beastmaster.cpp"
-flags = "game_o2_ob2_mt_gx_gr"
-
-[[unit]]
-unit = "dialog_school_of_magic"
-source = "src/game/dialog_school_of_magic.cpp"
-flags = "game_o2_ob2_mt_gx_gr"
-
-[[unit]]
-unit = "dialog_enemy_runs"
-source = "src/game/dialog_enemy_runs.cpp"
-flags = "game_o2_ob2_mt_gx_gr"
-
-[[unit]]
-unit = "dialog_necromancy"
-source = "src/game/dialog_necromancy.cpp"
-flags = "game_o2_ob2_mt_gx_gr"
-
-[[unit]]
-unit = "unit_247db0"
-source = "src/game/creature_array_wrapper.cpp"
-flags = "game_o2_ob2_mt_gx_gr"
-
-[[unit]]
-unit = "dialog_adv_spell_target"
-source = "src/game/dialog_adv_spell_target.cpp"
-flags = "game_o2_ob2_mt_gx_gr"
-
-[[unit]]
-unit = "dialog_charm"
-source = "src/game/dialog_charm.cpp"
-flags = "game_o2_ob2_mt_gx_gr"
-
-[[unit]]
-unit = "dialog_choose_lord"
-source = "src/game/dialog_choose_lord.cpp"
-flags = "game_o2_ob2_mt_gx_gr"
-
-[[unit]]
-unit = "cheats"
-source = "src/game/cheats.cpp"
-flags = "game_o2_ob2_mt_gx_gr"
-
-[[unit]]
-unit = "dialog_campaign_score"
-source = "src/game/dialog_campaign_score.cpp"
-flags = "game_o2_ob2_mt_gx_gr"
-
-[[unit]]
-unit = "dialog_high_score"
-source = "src/game/dialog_high_score.cpp"
-flags = "game_o2_ob2_mt_gx_gr"
-
-[[unit]]
-unit = "score_computer"
-source = "src/game/score_computer.cpp"
-flags = "game_o2_ob2_mt_gx_gr"
-
-[[unit]]
 unit = "adv_mages_chest"
 source = "src/game/adv_mages_chest.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
@@ -1956,6 +1871,11 @@ source = "src/game/hire_hero_dialog.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "unit_247db0"
+source = "src/game/creature_array_wrapper.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "dialog_full_army"
 source = "src/game/dialog_full_army.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
@@ -1968,4 +1888,84 @@ flags = "game_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "army_list"
 source = "src/game/army_list.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_magic_gem"
+source = "src/game/dialog_magic_gem.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_mana_vortex"
+source = "src/game/dialog_mana_vortex.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_tree_of_knowledge"
+source = "src/game/dialog_tree_of_knowledge.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_war_institute"
+source = "src/game/dialog_war_institute.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_altar"
+source = "src/game/dialog_altar.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_beastmaster"
+source = "src/game/dialog_beastmaster.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_school_of_magic"
+source = "src/game/dialog_school_of_magic.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_enemy_runs"
+source = "src/game/dialog_enemy_runs.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_necromancy"
+source = "src/game/dialog_necromancy.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_adv_spell_target"
+source = "src/game/dialog_adv_spell_target.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_charm"
+source = "src/game/dialog_charm.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_choose_lord"
+source = "src/game/dialog_choose_lord.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "cheats"
+source = "src/game/cheats.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_campaign_score"
+source = "src/game/dialog_campaign_score.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_high_score"
+source = "src/game/dialog_high_score.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "score_computer"
+source = "src/game/score_computer.cpp"
 flags = "game_o2_ob2_mt_gx_gr"

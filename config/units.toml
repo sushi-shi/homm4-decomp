@@ -1398,3 +1398,13 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "adventure_map"
 source = "src/game/adventure_map.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "obelisk_data"
+source = "src/game/obelisk_data.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "bool_array"
+source = "src/game/bool_array.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

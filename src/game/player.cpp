@@ -1362,7 +1362,11 @@ void enemy_point_filterer(t_adv_map_point const& point, bool& is_blocked, t_enem
 
 }
 
-// Evidence: 99.88%. Three loads at the end of the loop stand in another order.
+// Evidence: 98.92%. The original calls remove_reference for the empty `filter` that is assigned to; ours has a copy. The
+// function itself has 10 to 120 tuples too many for the inliner. The debug build has both asserts and computes the
+// distance with one call instead of two. With "this != 0" in t_counted_object::remove_reference it would be 99.88%, but
+// ~t_player, the constructor of t_bitmap_pool and t_scrollbar::init are exact only with "this"; without the operator= of
+// t_handler_2 as well, but then run_modal and two more are not exact. Three loads stand in another order in any case.
 VA(0x007e4410, 0x45a)
 t_town* find_nearest_town(t_adventure_map* map, t_player* player, t_adv_map_point const& start, t_adv_map_point& destination,
                           t_creature_array* army, t_town const* excluded_town, bool* enemy_near, bool* no_space,
@@ -1374,6 +1378,8 @@ t_town* find_nearest_town(t_adventure_map* map, t_player* player, t_adv_map_poin
 	int                      best_distance;
 	int                      i;
 
+	assert(map != 0);
+	assert(player != 0);
 	minimum_distance *= minimum_distance;
 	if (army != 0)
 	{

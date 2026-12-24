@@ -5,6 +5,8 @@
 from __future__ import annotations
 
 import ast
+from collections.abc import Iterator
+from functools import cache
 from pathlib import Path
 
 ORDER = ("layers", "core", "init", "census", "delink", "compile", "model", "compare", "match", "build", "sema", "vc6",
@@ -14,10 +16,19 @@ ORDER = ("layers", "core", "init", "census", "delink", "compile", "model", "comp
 PACKAGE = Path(__file__).parent
 
 
+def statements(body: list[ast.stmt]) -> Iterator[ast.stmt]:
+    """Every statement, also inside others. An import is one, so expressions need no visit."""
+    for statement in body:
+        yield statement
+        for part in ("body", "orelse", "finalbody", "handlers", "cases"):
+            yield from statements(getattr(statement, part, ()))
+
+
+@cache
 def imports(file: Path) -> list[tuple[int, str]]:
     """(line, dotted name) of everything the file takes from this package."""
     found = []
-    for node in ast.walk(ast.parse(file.read_text())):
+    for node in statements(ast.parse(file.read_text()).body):
         if isinstance(node, ast.Import):
             found += [(node.lineno, alias.name) for alias in node.names]
         elif isinstance(node, ast.ImportFrom):

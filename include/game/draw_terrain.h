@@ -94,8 +94,6 @@ namespace draw_terrain_details
 	                     t_quad<int> const& heights, t_quad<int> const& light, t_abstract_bitmap<unsigned short>& dest,
 	                     t_screen_point const& pos, t_screen_rect const& clip_rect)
 	{
-		unsigned short const* palette;
-
 		if (is_terrain_type_overlapped(terrain))
 		{
 		t_metatile_map const&              metatile_map = map.get_metatile_map();
@@ -104,6 +102,7 @@ namespace draw_terrain_details
 
 			for (int i = 0; i < metatile_count; i++)
 			{
+				unsigned short const*           palette;
 				t_map_point_2d                  metatile_point = tile_info.get_intersecting_metatile_point(i);
 				t_adventure_tile_texture const& texture = get_terrain_texture(map, terrain, terrain_subtype, point, metatile_point, palette);
 
@@ -112,6 +111,7 @@ namespace draw_terrain_details
 		}
 		else
 		{
+			unsigned short const*           palette;
 			t_map_point_2d                  metatile_point = point / k_tiles_per_metatile;
 			t_adventure_tile_texture const& texture =
 				get_terrain_texture(map, terrain, terrain_subtype, point, metatile_point, palette);
@@ -125,14 +125,14 @@ namespace draw_terrain_details
 	                     t_composite_tile_texture& dest, t_screen_point const& pos, t_screen_rect const& clip_rect)
 	{
 		int start_column = clip_rect.left - pos.x;
-		int stop_column = clip_rect.right - pos.x;
 
 		if (start_column < 0)
 			start_column = 0;
+
+		int stop_column = clip_rect.right - pos.x;
+
 		if (stop_column > k_adventure_tile_width)
 			stop_column = k_adventure_tile_width;
-
-		unsigned short const* palette;
 
 		if (is_terrain_type_overlapped(terrain))
 		{
@@ -142,6 +142,7 @@ namespace draw_terrain_details
 
 			for (int i = 0; i < metatile_count; i++)
 			{
+				unsigned short const*           palette;
 				t_map_point_2d                  metatile_point = tile_info.get_intersecting_metatile_point(i);
 				t_adventure_tile_texture const& texture = get_terrain_texture(map, terrain, terrain_subtype, point, metatile_point, palette);
 
@@ -150,6 +151,7 @@ namespace draw_terrain_details
 		}
 		else
 		{
+			unsigned short const*           palette;
 			t_map_point_2d                  metatile_point = point / k_tiles_per_metatile;
 			t_adventure_tile_texture const& texture =
 				get_terrain_texture(map, terrain, terrain_subtype, point, metatile_point, palette);
@@ -163,20 +165,22 @@ namespace draw_terrain_details
 	                     t_screen_point const& pos, t_screen_rect const& clip_rect)
 	{
 		int start_column = clip_rect.left - pos.x;
-		int stop_column = clip_rect.right - pos.x;
 
 		if (start_column < 0)
 			start_column = 0;
+
+		int stop_column = clip_rect.right - pos.x;
+
 		if (stop_column > k_adventure_tile_width)
 			stop_column = k_adventure_tile_width;
 
-		unsigned short const*              palette;
 		t_metatile_map const&              metatile_map = map.get_metatile_map();
 		t_metatile_map::t_tile_info const& tile_info = metatile_map.get_tile_info(point);
 		int                                metatile_count = tile_info.get_intersecting_metatile_count();
 
 		for (int i = 0; i < metatile_count; i++)
 		{
+			unsigned short const*           palette;
 			t_map_point_2d                  metatile_point = tile_info.get_intersecting_metatile_point(i);
 			t_adventure_tile_texture const& texture =
 				get_road_texture(map, road_type, point, metatile_point, palette);
@@ -306,10 +310,12 @@ namespace draw_terrain_details
 				static t_composite_transition_mask composite_mask;
 
 				int start_column = clip_rect.left - pos.x;
-				int stop_column = clip_rect.right - pos.x;
 
 				if (start_column < 0)
 					start_column = 0;
+
+				int stop_column = clip_rect.right - pos.x;
+
 				if (stop_column > k_adventure_tile_width)
 					stop_column = k_adventure_tile_width;
 

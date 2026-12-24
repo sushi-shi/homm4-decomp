@@ -778,7 +778,7 @@ void t_spellbook_window::add_artifact(t_artifact const& artifact, t_artifact_slo
 				return;
 			}
 		}
-		if (slot != -1)
+		if (slot != k_artifact_slot_none)
 			m_spells.push_back(t_spellbook_window_data(spell, spell_points, max_spell_points, slot));
 		else
 			m_spells.push_back(t_spellbook_window_data(spell, spell_points, max_spell_points, backpack_index));
@@ -975,7 +975,7 @@ void t_spellbook_window::scroll_spells(int index)
 		}
 		if (data.is_artifact)
 		{
-			if (data.slot != -1)
+			if (data.slot != k_artifact_slot_none)
 				artifact = &m_creature->get_artifact(data.slot);
 			else
 				artifact = &m_creature->get_backpack_slot(data.backpack_index);
@@ -1148,7 +1148,7 @@ void t_spellbook_detail_window::set_spell(t_spellbook_window_data const& data)
 	{
 		t_artifact const* artifact;
 
-		if (data.slot != -1)
+		if (data.slot != k_artifact_slot_none)
 			artifact = &m_creature->get_artifact(data.slot);
 		else
 			artifact = &m_creature->get_backpack_slot(data.backpack_index);

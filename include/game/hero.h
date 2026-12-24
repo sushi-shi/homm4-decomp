@@ -65,6 +65,8 @@ public:
 	virtual float                              ai_value(t_creature_array const* army) const;
 	virtual int                                ai_get_total_defense() const;
 	virtual int                                ai_get_total_offense() const;
+	virtual bool                               can_add(t_creature_type type) const;
+	virtual bool                               can_add(t_creature_stack const& stack) const;
 	virtual bool                               can_cast(t_spell spell) const;
 	virtual t_counted_ptr<t_creature_stack>    clone() const;
 	virtual int                                compute_scouting_range() const;
@@ -86,6 +88,7 @@ public:
 	virtual t_hero const*                      get_const_hero() const;
 	virtual int                                get_damage_high() const;
 	virtual int                                get_damage_low() const;
+	virtual float                              get_defense_basic(bool ranged) const;
 	virtual float                              get_defense_bonus(bool ranged) const;
 	virtual float                              get_defense_reduction(bool ranged) const;
 	virtual int                                get_experience_value(int level) const;
@@ -98,6 +101,7 @@ public:
 	virtual t_missile_type                     get_missile_type() const;
 	virtual int                                get_morale(t_creature_array const& army) const;
 	virtual std::string                        get_name(bool capitalize, int count) const;
+	virtual int                                get_number() const;
 	virtual float                              get_offense(bool ranged) const;
 	virtual t_cached_ptr<t_bitmap_layer>       get_portrait(int size, bool living) const;
 	virtual std::string                        get_right_click_text() const;
@@ -196,6 +200,7 @@ public:
 	int         get_damage_high(int level) const;
 	int         get_damage_low(int level) const;
 	static int  get_experience(int level); // that a hero of the level has
+	static int  get_level(int experience); // that belongs to the experience
 	int         get_experience() const
 	{
 		return m_experience;
@@ -267,6 +272,7 @@ public:
 	bool has_visited(t_single_use_object const& object) const;
 	bool is_male() const
 	{
+		assert(m_gender != k_gender_random);
 		return m_gender == k_gender_male;
 	}
 	void learn_all_spells_cheat();
@@ -274,6 +280,7 @@ public:
 	void learn_skill(t_skill const& skill, t_player* player); // tells the player about a new class
 	void learn_skill(t_skill const& skill, t_player* player, bool update);
 	bool mark_eluded(t_army const& army); // false if the hero has eluded the army before
+	void lower_nobility_priority();
 	void raise_nobility_priority();
 	t_artifact remove(t_artifact_slot slot)
 	{

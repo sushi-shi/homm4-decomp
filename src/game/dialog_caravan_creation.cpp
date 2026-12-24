@@ -192,8 +192,8 @@ bool t_dialog_caravan_creation::init_dialog()
 	}
 	if (!is_allied)
 	{
-		std::list<t_counted_ptr<t_adv_dwelling> >&          dwellings = player->get_dwellings();
-		std::list<t_counted_ptr<t_adv_dwelling> >::iterator dwelling;
+		std::list<t_counted_ptr<t_adv_dwelling> > const&          dwellings = player->get_dwellings();
+		std::list<t_counted_ptr<t_adv_dwelling> >::const_iterator dwelling;
 
 		for (dwelling = dwellings.begin(); dwelling != dwellings.end(); dwelling++)
 			m_locations[k_to_town].push_back(*dwelling);

@@ -21,11 +21,11 @@ t_override_input::t_override_input(std::vector<bool> const& flags)
 
 	int size = flags.size();
 
-	if (size > 0 && flags[0] != true)
+	if (size > 0 && !flags[0])
 		m_keys_call_handler = false;
-	if (size > 1 && flags[1] != true)
+	if (size > 1 && !flags[1])
 		m_mouse_calls_handler = false;
-	if (size > 2 && flags[2] != true)
+	if (size > 2 && !flags[2])
 		m_characters_call_handler = false;
 }
 

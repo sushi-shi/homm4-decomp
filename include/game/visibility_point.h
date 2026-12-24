@@ -2,6 +2,8 @@
 #ifndef VISIBILITY_POINT_H
 #define VISIBILITY_POINT_H
 
+#include <cassert>
+
 #include "abstract_tile.h"
 #include "map_point_2d.h"
 

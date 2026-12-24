@@ -19,7 +19,7 @@ class t_ai_army_data_cache : public t_counted_object
 public:
 	t_ai_army_data_cache()
 		: m_bounty(0), m_is_sleeping(false), m_has_target(false), m_has_moved_once(false), m_nearest_town(0),
-		  m_nearest_town_distance(-1), m_urgent_target(false), m_target_move_cost(-1), m_unknown_40(false)
+		  m_nearest_town_distance(-1), m_unknown_18(false), m_target_move_cost(-1), m_urgent_target(false)
 	{
 	}
 
@@ -51,13 +51,9 @@ public:
 	{
 		return m_target;
 	}
-	bool get_urgent_target() const // a town that it must reach
+	bool get_urgent_target() const // is never set
 	{
 		return m_urgent_target;
-	}
-	bool get_unknown_40() const // is never set
-	{
-		return m_unknown_40;
 	}
 	bool has_moved_once() const
 	{
@@ -98,8 +94,8 @@ public:
 		m_target_move_cost = -1;
 		m_target_value = 0;
 		m_threats.clear();
+		m_unknown_18 = false;
 		m_urgent_target = false;
-		m_unknown_40 = false;
 		m_nearest_town = 0;
 		m_nearest_town_distance = std::numeric_limits<int>::max();
 		m_bounty = 0;
@@ -112,12 +108,12 @@ private:
 	bool               m_has_moved_once;
 	t_town*            m_nearest_town;
 	int                m_nearest_town_distance;
-	bool               m_urgent_target;
+	bool               m_unknown_18;
 	t_adv_map_point    m_target;
 	int                m_target_move_cost;
 	float              m_target_value;
 	std::list<t_town*> m_threats; // the towns that the army threatens
-	bool               m_unknown_40;
+	bool               m_urgent_target;
 };
 
 #endif

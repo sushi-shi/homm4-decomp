@@ -5,6 +5,7 @@
 #include "adv_map_point.h"
 #include "owned_ptr.h"
 #include "screen_point.h"
+#include "uncopyable.h"
 
 class t_abstract_adventure_map;
 class t_abstract_tile;
@@ -84,7 +85,7 @@ protected:
 
 } // namespace transition_calculator_details
 
-class t_transition_calculator
+class t_transition_calculator : private t_uncopyable
 {
 public:
 	t_transition_calculator();
@@ -107,7 +108,7 @@ private:
 	t_owned_ptr<t_impl> m_impl;
 };
 
-class t_shroud_transition_calculator
+class t_shroud_transition_calculator : private t_uncopyable
 {
 public:
 	t_shroud_transition_calculator();

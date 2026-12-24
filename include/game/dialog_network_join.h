@@ -86,6 +86,7 @@ private:
 	void           server_double_clicked(int row);
 	void           server_name_clicked(int id);
 	void           show_server(t_server_info const& server, int row);
+	void           show_password(bool is_visible);
 	void           show_servers(int first);
 	void           specific_ip_clicked(t_button* button);
 	void           update_servers();

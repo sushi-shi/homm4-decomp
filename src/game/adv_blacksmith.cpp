@@ -63,7 +63,7 @@ void t_adv_blacksmith_base::activate_trigger(t_army* army, t_adv_map_point const
 	get_dialog_sound(k_dialog_sound_marketplace)->play(get_sound_volume(), false, false);
 	dialog->run_modal(false);
 	play_music(music);
-	frame->update_materials();
+	frame->update_funds();
 }
 
 VA(0x00435c80, 0x6)
@@ -191,9 +191,9 @@ void t_adv_blacksmith::create_items_list()
 		k_artifact_longsword,
 		k_artifact_mages_staff,
 	};
-	static std::vector<t_artifact_type> potion_vector = get_potion_vector();
-	static std::vector<t_artifact_type> item_vector(items, items + sizeof(items) / sizeof(items[0]));
-	static std::vector<t_artifact_type> weapon_vector(weapons, weapons + sizeof(weapons) / sizeof(weapons[0]));
+	static std::vector<t_artifact_type> const potion_vector = get_potion_vector();
+	static std::vector<t_artifact_type> const item_vector(items, items + sizeof(items) / sizeof(items[0]));
+	static std::vector<t_artifact_type> const weapon_vector(weapons, weapons + sizeof(weapons) / sizeof(weapons[0]));
 
 	if (m_potions[0].get_icon() != k_artifact_none)
 		return;

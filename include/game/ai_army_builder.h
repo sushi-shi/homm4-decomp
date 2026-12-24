@@ -37,6 +37,7 @@ protected:
 	void add_creature(t_creature_stack const& stack);
 	void build_initial_armies(t_creature_array const& army, t_creature_array const& other);
 	bool find_best_swap(int& weak_index, int& strong_index);
+	void init(t_creature_array const& army, t_creature_array const& other);
 	bool merge_with_existing_data(t_creature_stack const& stack);
 	void transfer_armies(t_creature_array const& army, t_creature_array const& other);
 

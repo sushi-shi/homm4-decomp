@@ -20,7 +20,7 @@ namespace
 }
 
 DATA(0x00a5b5c8)
-static char const* const k_town_image_keywords[k_town_image_level_count] = {
+static char const* k_town_image_keywords[k_town_image_level_count] = {
 	"village",
 	"fort",
 	"citadel",
@@ -28,7 +28,7 @@ static char const* const k_town_image_keywords[k_town_image_level_count] = {
 };
 
 DATA(0x00a5b5d8)
-static char const* const k_town_model_names[k_town_type_count][k_town_image_level_count][k_two_way_facing_count] = {
+static char const* k_town_model_names[k_town_type_count][k_town_image_level_count][k_two_way_facing_count] = {
 	{
 		{ "castle.haven.village", "castle.haven.village R" },
 		{ "castle.haven.fort", "castle.haven.fort R" },

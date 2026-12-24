@@ -20,7 +20,7 @@ t_adventure_treasure_map::t_adventure_treasure_map(t_screen_rect const& rect, t_
 	init(rect);
 	frame->set_view_level(point.level);
 	set_view_level(point.level);
-	t_map_renderer::move_view(t_screen_point(0, 0), get_screen_rect().size());
+	t_map_renderer::move_view(t_screen_point(0, 0), t_screen_point(get_width(), get_height()));
 
 	t_adventure_map* map = frame->get_map();
 	t_adv_map_point  position(point, true);
@@ -34,12 +34,12 @@ t_adventure_treasure_map::t_adventure_treasure_map(t_screen_rect const& rect, t_
 VA(0x0050a9e0, 0x239)
 void t_adventure_treasure_map::draw_grayscale()
 {
-	t_screen_rect                                rect = m_back_buffer->get_rect();
-	t_shared_ptr<t_dib_section<unsigned short> > source = m_back_buffer;
-	t_shared_ptr<t_dib_section<unsigned short> > dest = m_gray_buffer;
-	int                                          pitch = source->get_pitch() - rect.width() * sizeof(unsigned short);
-	unsigned short const*                        source_ptr = source->get_data_ptr();
-	unsigned short*                              dest_ptr = dest->get_data_ptr();
+	t_screen_rect                                    rect = m_back_buffer->get_rect();
+	t_shared_ptr<t_abstract_bitmap<unsigned short> > source = m_back_buffer;
+	t_shared_ptr<t_abstract_bitmap<unsigned short> > dest = m_gray_buffer;
+	int                                              pitch = source->get_pitch() - rect.width() * sizeof(unsigned short);
+	unsigned short const*                            source_ptr = source->get_data_ptr();
+	unsigned short*                                  dest_ptr = dest->get_data_ptr();
 
 	for (int y = 0; y < rect.height(); y++)
 	{

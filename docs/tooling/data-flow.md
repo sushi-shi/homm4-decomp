@@ -46,6 +46,16 @@ Beside it, and only when `homm4 sema shape` asks for it:
  symbols/shapes.tsv  symbols/units.tsv ----------> sema shape ----> text
 ```
 
+What the cleanup reads, `homm4 debt`: one line for each kind of thing that a reconstruction leaves in the source and its authors
+would not have written. No step reads its result.
+
+```
+ src/  include/ ---------- scan, with libclang --> debt/UNIT.json
+                                                      |
+ symbols/variables.tsv  symbols/shapes.tsv            |
+ reviews/debt.tsv -------------------------------> debt ----> text
+```
+
 And what `homm4 vc6` makes to look into the compiler ([its documents](../vc6/README.md)):
 
 ```

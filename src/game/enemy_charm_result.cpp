@@ -50,7 +50,7 @@ void show_enemy_charm_result(t_player* player, bool is_charm, t_hero* hero, t_cr
 		if (!get_network_manager()->send(player->get_network_id(), message, false, true))
 			return;
 	}
-	catch (t_streambuf_write_failure const&)
+	catch (std::exception& error)
 	{
 	}
 }
@@ -100,7 +100,7 @@ void receive_enemy_charm_result(t_counted_ptr<t_network_message> message, t_wind
 			return;
 		show_enemy_charm_result(is_charm, hero.get(), creatures, window);
 	}
-	catch (t_streambuf_read_failure const&)
+	catch (std::exception& error)
 	{
 	}
 }

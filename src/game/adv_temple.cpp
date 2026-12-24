@@ -40,7 +40,7 @@ namespace
 	int const k_random_map_version = 1;
 
 	DATA(0x00a4f9a4)
-	char const* const k_model_names[] =
+	char const* k_model_name[] =
 	{
 		"moral-luck boosters.Temple of Light",
 		"moral-luck boosters.Temple of Order",
@@ -66,7 +66,7 @@ t_adv_temple::t_adv_temple(std::string const& model_name)
 
 VA(0x00472640, 0x19f)
 t_adv_temple::t_adv_temple(t_town_type alignment)
-	: t_stationary_adventure_object(k_model_names[alignment])
+	: t_stationary_adventure_object(k_model_name[alignment])
 {
 }
 

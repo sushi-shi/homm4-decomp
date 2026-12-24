@@ -69,11 +69,11 @@ public:
 	{
 		m_combat_has_changed = value;
 	}
-	void set_frames_per_second(int frames_per_second)
+	void set_frames_per_second(int new_frames_per_second)
 	{
 		set_combat_has_changed(true);
-		m_frames_per_second = frames_per_second;
-		m_ticks_per_frame = 1000 / frames_per_second;
+		m_frames_per_second = new_frames_per_second;
+		m_ticks_per_frame = 1000 / new_frames_per_second;
 	}
 	void set_height(int height)
 	{
@@ -118,14 +118,14 @@ public:
 	{
 		return m_footprint_size;
 	}
-	void set_footprint_columns(int columns)
+	void set_footprint_columns(int size)
 	{
-		m_footprint_size.column = columns;
+		m_footprint_size.column = size;
 		set_combat_has_changed(true);
 	}
-	void set_footprint_rows(int rows)
+	void set_footprint_rows(int size)
 	{
-		m_footprint_size.row = rows;
+		m_footprint_size.row = size;
 		set_combat_has_changed(true);
 	}
 

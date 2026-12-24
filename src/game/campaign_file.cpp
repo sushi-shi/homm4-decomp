@@ -16,7 +16,7 @@ char const t_resource_traits<t_campaign_file>::extension[] = "h4c";
 
 namespace
 {
-	int const k_current_version = 1;
+	unsigned short const k_campaign_file_version = 1;
 }
 
 VA(0x005a84f0, 0x6d)
@@ -42,7 +42,7 @@ bool t_campaign_file::read(std::streambuf& stream)
 // Dead in retail (never called):
 bool t_campaign_file::write(std::streambuf& stream) const
 {
-	int version = k_current_version;
+	int version = k_campaign_file_version;
 
 	put<int>(stream, version);
 	m_data_buffer->write(stream);

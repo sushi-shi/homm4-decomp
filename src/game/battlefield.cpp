@@ -297,6 +297,7 @@ static void flatten_castle(t_combat_castle const& castle, std::vector<t_cached_p
 static int find_castle_row(t_combat_castle const& castle, std::vector<t_cached_ptr<t_compound_object_model> > const& models)
 {
 	std::vector<t_combat_castle_item> const& items = castle.get_items();
+	t_map_point_2d                           position;
 	int                                      result = 0;
 	t_cached_ptr<t_compound_object_model>    model;
 
@@ -304,8 +305,9 @@ static int find_castle_row(t_combat_castle const& castle, std::vector<t_cached_p
 	{
 		model = models[i];
 
-		t_map_point_2d position = items[i].position;
-		int            row = (position.row >> 4) + model->get_footprint_size().row;
+		position = items[i].position;
+
+		int row = model->get_footprint_size().row + (position.row >> 4);
 
 		if (row > result)
 			result = row;
@@ -316,12 +318,14 @@ static int find_castle_row(t_combat_castle const& castle, std::vector<t_cached_p
 static int find_castle_inside_row(t_combat_castle const& castle, std::vector<t_cached_ptr<t_compound_object_model> > const& models)
 {
 	std::vector<t_combat_castle_item> const& items = castle.get_items();
+	t_map_point_2d                           position;
 	int                                      result = 0;
 
 	for (int i = 0; i < items.size(); i++)
 	{
-		t_map_point_2d position = items[i].position;
-		int            row = position.row >> 4;
+		position = items[i].position;
+
+		int row = position.row >> 4;
 
 		if (row > result)
 			result = row;

@@ -140,12 +140,14 @@ def initializer_rows(unit: str, object_: coff.Coff) -> list[list[object]]:
 def data_rows(object_: coff.Coff, files: set[Path]) -> list[list[object]]:
     """DATA(address) above a variable: the object's symbol with that identifier.
     A static of a function is called _?s_instance@?1??get@...: the name, then the function's."""
-    names = defaultdict(set)
+    names, private = defaultdict(set), set()
     for symbol in object_.symbols:
         if symbol.storage in (coff.EXTERNAL, coff.STATIC) and symbol.type != coff.FUNCTION_TYPE:
             match = re.match(r"_?\?(\w+)@|_(\w+)$", symbol.name)
             if match:
                 names[match[1] or match[2]].add(symbol.name)
+                if symbol.storage == coff.STATIC:
+                    private.add(symbol.name)
     rows = []
     for path in sorted(files):
         text = tokens(path)
@@ -161,7 +163,8 @@ def data_rows(object_: coff.Coff, files: set[Path]) -> list[list[object]]:
             if len(found) > 1:
                 raise SystemExit(f"[claims] {where}: {words[-1].text} is several symbols: {', '.join(sorted(found))}")
             if found:                       # an extern of a header may be unused in this unit
-                rows.append([f"{int(address, 16) - 0x400000:#x}", "-", *found, "data", path.relative_to(ROOT),
+                kind = "static" if found <= private else "data"
+                rows.append([f"{int(address, 16) - 0x400000:#x}", "-", *found, kind, path.relative_to(ROOT),
                              text.lines[at], "-"])
     return rows
 

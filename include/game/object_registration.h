@@ -28,8 +28,8 @@ public:
 };
 
 template <class t_object>
-t_stationary_adventure_object* t_object_factory<t_object>::create(std::string const&                 model_name,
-                                              t_qualified_adv_object_type const& type) const
+t_stationary_adventure_object* t_object_factory<t_object>::create(std::string const& model_name,
+                                                                  t_qualified_adv_object_type const& type) const
 {
 	return new t_object(model_name);
 }
@@ -44,8 +44,8 @@ public:
 };
 
 template <class t_object>
-t_stationary_adventure_object* t_object_factory_with_type<t_object>::create(std::string const&                 model_name,
-                                              t_qualified_adv_object_type const& type) const
+t_stationary_adventure_object* t_object_factory_with_type<t_object>::create(std::string const& model_name,
+                                                                            t_qualified_adv_object_type const& type) const
 {
 	return new t_object(model_name, type);
 }

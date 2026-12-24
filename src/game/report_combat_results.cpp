@@ -434,27 +434,27 @@ void post_process_combat_results(t_creature_array** armies, t_player** players, 
 	{
 	case k_combat_result_1:
 		resurrects[0] = true;
-		texts[0] = replace_keywords(k_text_retreat, "%town", escape_data.town_names[0]);
+		texts[0] = replace_keywords(k_text_retreat, "%town", escape_data.get_town_name(0));
 		break;
 	case k_combat_result_2:
 		resurrects[0] = true;
-		texts[0] = replace_keywords(k_text_retreat, "%town", escape_data.town_names[2]);
+		texts[0] = replace_keywords(k_text_retreat, "%town", escape_data.get_town_name(2));
 		break;
 	case k_combat_result_3:
 		resurrects[0] = true;
-		texts[0] = replace_keywords(k_text_retreat, "%town", escape_data.town_names[4]);
+		texts[0] = replace_keywords(k_text_retreat, "%town", escape_data.get_town_name(4));
 		break;
 	case k_combat_result_5:
 		resurrects[1] = true;
-		texts[1] = replace_keywords(k_text_retreat, "%town", escape_data.town_names[1]);
+		texts[1] = replace_keywords(k_text_retreat, "%town", escape_data.get_town_name(1));
 		break;
 	case k_combat_result_6:
 		resurrects[1] = true;
-		texts[1] = replace_keywords(k_text_retreat, "%town", escape_data.town_names[3]);
+		texts[1] = replace_keywords(k_text_retreat, "%town", escape_data.get_town_name(3));
 		break;
 	case k_combat_result_7:
 		resurrects[1] = true;
-		texts[1] = replace_keywords(k_text_retreat, "%town", escape_data.town_names[5]);
+		texts[1] = replace_keywords(k_text_retreat, "%town", escape_data.get_town_name(5));
 		break;
 	}
 	for (i = 0; i < 2; i++)
@@ -518,7 +518,7 @@ static void distribute_booty(t_window* window, t_creature_array* winner, t_playe
 			point = location;
 		if (pile == 0)
 		{
-			pile = new t_adv_artifact_pile(!map->get_adv_tile(point).is_land());
+			pile = new t_adv_artifact_pile(!map->is_land(point));
 			pile->place(*map, point);
 		}
 		pile->add_artifacts(artifacts, winner_player, loser_player);

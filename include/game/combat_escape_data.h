@@ -55,6 +55,10 @@ struct t_combat_escape_data
 	{
 		return positions[index];
 	}
+	std::string const& get_town_name(int index) const
+	{
+		return town_names[index];
+	}
 
 	t_adv_map_point             positions[6]; // of the towns: for a retreat of each side, for a surrender and for the town gate
 	t_qualified_adv_object_type object_type;  // of the place of the combat

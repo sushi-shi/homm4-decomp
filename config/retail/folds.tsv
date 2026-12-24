@@ -2210,6 +2210,7 @@ rva	name	reason
 0x196ca0	??1?$t_shared_array@Ut_bitmap_row@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in bitmap_layer
 0x197450	?copy@std@@YAPAVt_road_transition@@PBV2@0PAV2@@Z	equal bodies and references; the copy that was kept stands in bitmap_layer
 0x199bb0	??1t_bitmap_raw_cache@@UAE@XZ	equal bodies and references; the copy that was kept stands in bitmap_raw_cache
+0x199d20	??_G?$t_abstract_cache@Vt_bitmap_raw_16@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in bitmap_raw_cache under the name of the derived class
 0x19e9f0	??_E?$t_bound_handler_2@Vt_dialog_blacksmith@@PAVt_button@@PAUt_blacksmith_item_struct@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in shroud_removers
 0x19ea50	??1?$t_bound_handler_2@Vt_dialog_blacksmith@@PAVt_button@@PAUt_blacksmith_item_struct@@@@UAE@XZ	equal bodies and references; the copy that was kept stands in blacksmith_window
 0x19f4f0	?get_ai_data_cache@t_creature_array@@QBEPAVt_ai_army_data_cache@@XZ	equal bodies and references; the copy that was kept stands in buffer_window
@@ -2569,6 +2570,7 @@ rva	name	reason
 0x2fe340	??1?$t_icon_window_factory@Vt_flagged_icon_window@?%C:\Work\game\dialog_view_world.cpp17134505@@@?%C:\Work\game\dialog_view_world.cpp17134505@@QAE@XZ	equal bodies and references; the copy that was kept stands in dialog_view_world
 0x2fe340	??1?$t_icon_window_factory@Vt_simple_icon_window@?%C:\Work\game\dialog_view_world.cpp17134505@@@?%C:\Work\game\dialog_view_world.cpp17134505@@QAE@XZ	equal bodies and references; the copy that was kept stands in dialog_view_world
 0x3052e0	??1t_buffered_direct_paint_surface@@UAE@XZ	equal bodies and references; the copy that was kept stands in direct_paint_surface
+0x3054e0	??_Gt_buffered_direct_paint_surface@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in direct_paint_surface
 0x313340	??1?$t_shared_ptr@V?$basic_streambuf@DU?$char_traits@D@std@@@std@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in external_resource
 0x313340	??1?$t_shared_ptr@V?$t_abstract_bitmap@G@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in external_resource
 0x313340	??1?$t_shared_ptr@V?$t_dib_section@G@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in external_resource

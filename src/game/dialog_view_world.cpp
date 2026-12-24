@@ -173,19 +173,26 @@ namespace
 	class t_icon_window_factory : public t_abstract_icon_window_factory
 	{
 	public:
-		t_icon_window_factory(t_icon_layer_id layer_id)
-			: m_layer_id(layer_id)
-		{
-		}
+		t_icon_window_factory(t_icon_layer_id layer_id);
 
-		virtual t_counted_ptr<t_window> create(t_screen_point const& point, t_window* parent, t_player_color color) const
-		{
-			return new t_icon_window(point, parent, m_layer_id, color);
-		}
+		virtual t_counted_ptr<t_window> create(t_screen_point const& point, t_window* parent, t_player_color color) const;
 
 	private:
 		t_icon_layer_id m_layer_id;
 	};
+
+	template <class t_icon_window>
+	t_icon_window_factory<t_icon_window>::t_icon_window_factory(t_icon_layer_id layer_id)
+		: m_layer_id(layer_id)
+	{
+	}
+
+	template <class t_icon_window>
+	t_counted_ptr<t_window> t_icon_window_factory<t_icon_window>::create(t_screen_point const& point, t_window* parent,
+	                                                                     t_player_color color) const
+	{
+		return new t_icon_window(point, parent, m_layer_id, color);
+	}
 
 	typedef t_abstract_icon_window_factory const* const t_icon_window_factory_ptr_table[k_icon_type_count];
 

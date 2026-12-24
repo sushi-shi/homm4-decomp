@@ -68,12 +68,12 @@ void t_combat_path_finder::initialize_tower(t_map_rect_2d const& rect, t_map_poi
 
 			t_combat_path_point first(point);
 
+			first.move_cost = k_step_cost;
+			first.cost = k_tower_cost;
 			first.is_reached = true;
 			first.can_land = true;
 			first.is_blocked = false;
 			first.is_off_map = false;
-			first.move_cost = k_step_cost;
-			first.cost = k_tower_cost;
 			first.blocked_cost = 0;
 			first.landing_point = first;
 			first.is_obstacle = false;

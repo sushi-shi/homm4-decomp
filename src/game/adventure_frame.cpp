@@ -1247,7 +1247,7 @@ t_button* t_adventure_frame::create_button(char const* name, t_button_cache cons
 	return button;
 }
 
-VA(0x004aa200, 0x1d60)
+VA(0x004aa200, 0x1a9d)
 void t_adventure_frame::create_buttons()
 {
 	t_help_block const&   help = get_help_block("adventure_map");
@@ -3875,7 +3875,8 @@ void t_adventure_frame::mouse_move(t_mouse_event const& event)
 	if (m_scroll_direction != k_direction_count)
 	{
 		m_mouse_scrolls = true;
-		resume_idle_processing();
+		if (!is_active())
+			resume_idle_processing();
 		on_idle();
 	}
 }
@@ -4215,7 +4216,8 @@ bool t_adventure_frame::key_down(t_key_event event)
 		{
 			m_keys_scroll = true;
 			m_key_scroll_direction = direction;
-			resume_idle_processing();
+			if (!is_active())
+				resume_idle_processing();
 		}
 		else
 		{
@@ -4391,7 +4393,7 @@ bool t_adventure_frame::process_message(t_counted_ptr<t_network_message> message
 	switch (type)
 	{
 	case k_message_chat:
-		if (m_chat_window == 0)
+		if (type == k_message_chat && m_chat_window == 0)
 			get_dialog_sound(k_dialog_sound_cyclops_melee)->play(get_sound_volume(), false, false);
 		return false;
 	case k_message_quick_combat_question:
@@ -4504,7 +4506,9 @@ void t_adventure_frame::process_queued_messages(unsigned long player_id)
 		case k_message_gateway_battle:
 			if (!close_modal_dialog())
 			{
-				m_unknown_2a0.start(0, bound_handler(*this, &t_adventure_frame::process_queued_messages));
+				void (t_adventure_frame::*function)() = &t_adventure_frame::process_queued_messages;
+
+				m_unknown_2a0.start(0, bound_handler(*this, function));
 				return;
 			}
 			break;

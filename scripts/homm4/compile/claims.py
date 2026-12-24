@@ -125,21 +125,29 @@ def functions(object_: coff.Coff) -> list[tuple[coff.Symbol, Path | None, int]]:
     return found
 
 
-def common(ours: list, retail: list, same: Callable[[object, object], bool]) -> int:
-    """How many can be paired in order."""
-    row = [0] * (len(retail) + 1)
-    for left in ours:
-        above, row = row, [0]
-        for at, right in enumerate(retail):
-            row.append(above[at] + 1 if same(left, right) else max(above[at + 1], row[at]))
-    return row[-1]
+def common(equal: list[list[bool]]) -> list[list[int]]:
+    """How many pairs in order the first i lines and the first j columns allow, for every i and j."""
+    rows = [[0] * (len(equal[0]) + 1)]
+    for line in equal:
+        above, row = rows[-1], [0]
+        for at, match in enumerate(line):
+            row.append(above[at] + 1 if match else max(above[at + 1], row[at]))
+        rows.append(row)
+    return rows
 
 
 def certain(ours: list, retail: list, same: Callable[[object, object], bool]) -> list[tuple[object, object]]:
-    """The pairs that stand in every longest pairing in order."""
-    most = common(ours, retail, same)
-    return [(left, right) for left in ours for right in retail if same(left, right)
-            and common(ours, retail, lambda a, b, pair=(left, right): (a, b) != pair and same(a, b)) < most]
+    """The pairs that stand in every longest pairing in order: those on a longest one that share their place with no other."""
+    if not ours or not retail:
+        return []
+    equal = [[same(left, right) for right in retail] for left in ours]
+    before, behind = common(equal), common([line[::-1] for line in equal[::-1]])
+    places = defaultdict(list)
+    for i, line in enumerate(equal):
+        for j, match in enumerate(line):
+            if match and before[i][j] + 1 + behind[len(ours) - 1 - i][len(retail) - 1 - j] == before[-1][-1]:
+                places[before[i][j]].append((ours[i], retail[j]))
+    return [pairs[0] for _, pairs in sorted(places.items()) if len(pairs) == 1]
 
 
 def initializer_rows(unit: str, object_: coff.Coff) -> list[list[object]]:

@@ -53,6 +53,7 @@ enum t_network_message_type
 	k_message_skill_chosen = 33,
 	k_message_max_level_reached = 34,
 	k_message_new_class = 35,      // followed by the hero
+	k_message_learned_spells = 36, // followed by the hero, the skill and the spells
 	k_message_full_army = 37,      // followed by a flag and two groups of creatures
 	k_message_army_reduced = 38,   // followed by the two groups after the choice
 	k_message_town_lost = 39,       // followed by the name of the town

@@ -55,7 +55,7 @@ public:
 	{
 		return m_alpha_depth;
 	}
-	unsigned char const* get_alpha_mask() const
+	unsigned char* get_alpha_mask() const
 	{
 		return m_alpha_mask.get();
 	}
@@ -127,7 +127,7 @@ protected:
 class t_paletted_layer : public t_bitmap_layer
 {
 public:
-	unsigned char const* get_data() const
+	unsigned char* get_data() const
 	{
 		return m_data.get();
 	}

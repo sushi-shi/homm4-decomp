@@ -26,6 +26,7 @@ rva	kind	unit	name
 0x3f0b40	function	-	?k_factory@?$t_script_numeric_expression_base@$01Vt_script_expression_day_of_week@@@@$E
 0x3f0b60	function	-	?k_factory@?$t_script_numeric_expression_base@$00Vt_script_expression_day@@@@$E
 0x3f0b80	function	-	?k_factory@?$t_script_action_base@$0CK@Vt_script_sequence@@@@$E
+0x40fee0	function	-	?convert_to_16_bit@@YAGABUt_pixel_24@@@Z
 0x41d690	function	-	?k_factory@?$t_script_action_base@$0BK@Vt_script_increase_cur_spell_points@@@@$E
 0x41d6b0	function	-	?k_factory@?$t_script_action_base@$07Vt_script_decrease_cur_spell_points@@@@$E
 0x41d8e0	function	script_adjust_cur_spell_points	?execute@?$t_script_hero_adjustment_action@G@@MBEXABUt_script_context_army@@AAV?$t_counted_ptr@Vt_script_action_execution_context@@@@@Z

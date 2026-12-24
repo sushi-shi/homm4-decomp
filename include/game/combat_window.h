@@ -62,6 +62,10 @@ public:
 	{
 		return m_result;
 	}
+	void set_result(t_combat_result result)
+	{
+		m_result = result;
+	}
 	t_battlefield_window* get_battlefield_window() const
 	{
 		return m_battlefield_window;
@@ -94,6 +98,7 @@ public:
 	void show_communications_failure();
 	void start();
 
+	void net_send_action_started(unsigned int action_id);
 	void net_send_begin_move(t_map_point_2d const& position);
 	void net_send_begin_ranged_attack(t_combat_target const& target);
 	void net_send_move_to_attack(t_combat_target const& target, t_map_point_2d const& position, bool returns);
@@ -106,6 +111,8 @@ public:
 	void enable_options(bool enabled);
 	void enable_wait(bool enabled);
 	void process_action_messages();
+	void process_start_messages();
+	void set_new_army_ptr(t_counted_ptr<t_army>& army);
 	void set_cursor_mode(t_combat_cursor_mode mode);
 	void show_cancel_spell_button(bool is_shown);
 

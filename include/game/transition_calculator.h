@@ -1,7 +1,4 @@
-// Finds which terrains and roads reach into a tile from its neighbors.
-//
-// Evidence: partial, for the maps of a combat. The debug build has the adapter and set_transitions; do_set_transitions is
-// 0x008C24D0.
+// Finds which terrains and roads reach into a tile from its neighbors, and which part of it the shroud covers.
 #ifndef TRANSITION_CALCULATOR_H
 #define TRANSITION_CALCULATOR_H
 
@@ -9,6 +6,7 @@
 #include "owned_ptr.h"
 #include "screen_point.h"
 
+class t_abstract_adventure_map;
 class t_abstract_tile;
 
 namespace transition_calculator_details
@@ -21,11 +19,16 @@ public:
 	virtual int                    get_row_end(int row) const = 0;
 	virtual int                    get_row_start(int row) const = 0;
 	virtual int                    get_size() const = 0;
-	virtual t_abstract_tile const& get_tile(t_level_map_point_2d const& point) const = 0;
 	virtual t_abstract_tile&       get_tile(t_level_map_point_2d const& point) = 0;
+	virtual t_abstract_tile const& get_tile(t_level_map_point_2d const& point) const = 0;
 	virtual t_screen_point         get_view_size() const = 0;
-	virtual bool                   is_valid(t_level_map_point_2d const& point) const = 0;
 	virtual bool                   is_valid(t_map_point_2d const& point) const = 0;
+	virtual bool                   is_valid(t_level_map_point_2d const& point) const = 0;
+
+	t_abstract_tile const& get_const_tile(t_level_map_point_2d const& point) const
+	{
+		return get_tile(point);
+	}
 
 protected:
 	~t_abstract_terrain_map()
@@ -100,6 +103,21 @@ private:
 	class t_impl;
 
 	bool do_set_transitions(transition_calculator_details::t_abstract_terrain_map& map, t_level_map_point_2d const& point);
+
+	t_owned_ptr<t_impl> m_impl;
+};
+
+class t_shroud_transition_calculator
+{
+public:
+	t_shroud_transition_calculator();
+	~t_shroud_transition_calculator();
+
+	// Returns whether something has changed for the team.
+	bool set_transitions(t_abstract_adventure_map& map, int team, t_level_map_point_2d const& point);
+
+private:
+	class t_impl;
 
 	t_owned_ptr<t_impl> m_impl;
 };

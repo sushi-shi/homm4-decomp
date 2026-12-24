@@ -8,6 +8,7 @@
 #include <algorithm>
 #include <assert.h>
 #include <bitset>
+#include <streambuf>
 #include <string>
 
 #include "artifact.h"
@@ -23,6 +24,9 @@ class t_hero_carryover_data : public t_counted_object
 {
 public:
 	t_hero_carryover_data();
+
+	bool read(std::streambuf& stream, int forced_version); // the file's own version counts if it is negative
+	bool write(std::streambuf& stream) const;
 
 	t_town_type get_alignment() const
 	{
@@ -66,6 +70,10 @@ public:
 	std::string const& get_name() const
 	{
 		return m_name;
+	}
+	t_player_color get_player_color() const
+	{
+		return m_player_color;
 	}
 	int get_portrait_id() const
 	{

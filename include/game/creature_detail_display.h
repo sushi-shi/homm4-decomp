@@ -33,6 +33,10 @@ public:
 	void create(t_cached_ptr<t_bitmap_group> bitmaps, t_window* parent, t_screen_point origin, t_window* icon_parent,
 	            t_screen_point icon_origin);
 	void select_creature(t_creature_array_window* window, int slot); // shows nothing if nobody is there
+	void set_boat(bool is_boat)
+	{
+		m_is_boat = is_boat;
+	}
 
 protected:
 	// The height of the text is that of the layer if none is given. 0 without a layer.
@@ -51,7 +55,7 @@ protected:
 	t_counted_ptr<t_text_window> m_name_text;
 	t_counted_ptr<t_skill_icon>  m_skill_icons[k_skill_icon_count];
 	t_counted_ptr<t_text_window> m_class_text;
-	bool                         m_unknown_48;
+	bool                         m_is_boat;
 	t_counted_ptr<t_window>      m_parent;
 	t_screen_point               m_origin;
 };

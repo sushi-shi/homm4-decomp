@@ -68,6 +68,8 @@ protected:
 class t_abstract_combat_object : public t_combat_saveable_object, public t_combat_object_base
 {
 public:
+	static unsigned short get_version();
+
 	typedef std::list<t_counted_ptr<t_abstract_combat_object> > t_list;
 
 	t_abstract_combat_object(t_battlefield* battlefield);
@@ -173,7 +175,6 @@ public:
 	}
 
 protected:
-	static unsigned short get_version();
 
 	bool read_data(std::streambuf& stream, unsigned short version);
 	bool write_data(std::streambuf& stream) const;

@@ -328,7 +328,7 @@ void send_combat_report(t_creature_array** armies, int const* player_numbers, t_
 }
 
 VA(0x007fc8d0, 0x3c8)
-void receive_combat_report(t_window* window, t_adventure_map* map, std::streambuf& stream)
+void receive_combat_report(t_adventure_frame* frame, t_adventure_map* map, std::streambuf& stream)
 {
 	try
 	{
@@ -358,7 +358,7 @@ void receive_combat_report(t_window* window, t_adventure_map* map, std::streambu
 
 		if (!escape_data.read(stream))
 			return;
-		show_combat_results(armies, true, losses, result, window, in_town, leaders, escape_data);
+		show_combat_results(armies, true, losses, result, frame, in_town, leaders, escape_data);
 	}
 	catch (std::exception& error)
 	{

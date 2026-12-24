@@ -42,6 +42,7 @@
 #include "actor_sequence.h"
 #include "adv_actor_model_definition.h"
 #include "adv_object_model.h"
+#include "adv_object_type_properties.h"
 #include "animation.h"
 #include "battlefield_preset_map.h"
 #include "bitmap_group_24.h"
@@ -417,9 +418,19 @@ namespace
 		flags("blocked left edges", model.m_left_edges_blocked);
 		flags("blocked right edges", model.m_right_edges_blocked);
 		block("vertex heights", model.m_vertex_heights.begin(), model.m_vertex_heights.size());
-		number("type", model.m_type.m_type);
-		number("major subtype", model.m_type.m_major_subtype);
-		number("minor subtype", model.m_type.m_minor_subtype);
+
+		// The files have numbers and names, and the game goes by the names that it knows. So the names are shown.
+		t_adv_object_type_properties const& type = get_adv_object_type_properties(model.m_type.get());
+
+		text("type", type.get_keyword());
+		if (type.has_subtypes())
+		{
+			t_adv_object_major_subtype_properties const& major = type.get_subtype_properties(model.m_type.major_subtype());
+
+			text("major subtype", major.get_keyword());
+			if (major.has_subtypes())
+				text("minor subtype", major.get_subtype_properties(model.m_type.minor_subtype()).get_keyword());
+		}
 		number("flatness", model.m_flatness);
 		flag("has flag", model.m_has_flag);
 		if (model.m_has_flag)

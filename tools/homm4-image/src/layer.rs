@@ -11,6 +11,12 @@ use crate::{refuse, Error, Opacity, Point, Rect, Refusal, Rgb, Surface};
 pub struct Palette<'a>(&'a [u8]);
 
 impl<'a> Palette<'a> {
+    /// Bytes of colours: blue, green, red. Bytes behind the last whole colour are left alone.
+    #[must_use]
+    pub const fn new(colors: &'a [u8]) -> Self {
+        Self(colors)
+    }
+
     /// Takes `count` colours.
     pub(crate) fn read(reader: &mut Reader<'a>, count: usize) -> Result<Self, Ends> {
         reader.take(count.saturating_mul(3)).map(Self)

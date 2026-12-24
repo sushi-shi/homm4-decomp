@@ -37,21 +37,6 @@
 int const k_paint_buffer_width = 400;
 int const k_paint_buffer_height = 300;
 
-enum t_game_key
-{
-	k_game_key_up,
-	k_game_key_down,
-	k_game_key_left,
-	k_game_key_right,
-	k_game_key_down_left,
-	k_game_key_down_right,
-	k_game_key_up_left,
-	k_game_key_up_right,
-	k_game_key_page_up,
-	k_game_key_page_down,
-	k_game_key_count
-};
-
 struct t_key_code_pair
 {
 	int        windows_key;

@@ -16,6 +16,23 @@
 
 class t_window;
 
+enum t_game_key
+{
+	k_game_key_up,
+	k_game_key_down,
+	k_game_key_left,
+	k_game_key_right,
+	k_game_key_down_left,
+	k_game_key_down_right,
+	k_game_key_up_left,
+	k_game_key_up_right,
+	k_game_key_page_up,
+	k_game_key_page_down,
+	k_game_key_count
+};
+
+extern bool g_game_keys[k_game_key_count];
+
 // The program as Windows sees it. The game has one object of a class that is derived from it.
 class t_windows_game : public t_game_application
 {

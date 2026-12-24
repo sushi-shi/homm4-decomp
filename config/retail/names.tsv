@@ -533,7 +533,6 @@ rva	kind	unit	name
 0x6c705d	data	sorted_clip_list	__Ios_init
 0x6d1d60	data	transition_mask	_k_tile_size
 0x6d2000	data	transitions	_k_tile_size
-0x6d24dc	data	-	?g_game_keys@@3Ut_game_keys@@A
 0x6d2524	data	windows_game	__Wios_init
 0x6d2525	data	windows_game	__Ios_init
 0x6d3540	data	-	?_Global@_Locimp@locale@std@@0PAV123@A

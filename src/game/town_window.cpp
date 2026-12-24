@@ -1058,7 +1058,7 @@ void t_town_window::close_click(t_button* button)
 	cancel_drag();
 	create_army();
 	m_town->update_state();
-	m_frame->update_materials();
+	m_frame->update_funds();
 	close(true);
 }
 

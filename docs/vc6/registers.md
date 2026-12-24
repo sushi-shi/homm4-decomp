@@ -93,13 +93,13 @@ the life of one of them, or from the order in which the constructors run.
 
 | The command says | Look for |
 |---|---|
-| was free and costs the same; X has it in the original, *it came first* | the priority of X. It needs a reference more, a shorter life, or other values in its blocks; or the value named has one reference too many. With equal priorities: which of the two is set in a later block, or stands first in the expression |
+| was free and costs the same; X has it in the original, *it came first* | the priority of X. It needs a reference more, a shorter life, or other values in its blocks; or the value named has one reference too many. With equal priorities: which of the two is set in a later block. To swap the operands of a `+` changed nothing in the three places where it was tried |
 | was taken, there the two do not live at the same time | the scope or the last use of one of them; a value computed again instead of kept |
 | was free, but dearer | an argument or a result that goes through that register, in a call that ours has in another order |
 | was not possible | a call or a copied function inside of the life of the value in ours that stands behind it in the original |
 | EAX, ECX and EDX go in turn | a getter for a field, or a field for a getter, before the line; then a temporary more in an expression |
 | another place in the frame | an object more or fewer, a reference more, a copy instead of a reference to it |
-| the code first has another form | begin there if it is not a `mov` between registers or from the frame: these follow from the registers |
+| the code first has another form | begin there, and try each such place before the registers: a value computed one statement earlier can also set right a register further down. Leave out a `mov` between registers or from the frame: these follow from the registers |
 
 ## What is not worked out
 

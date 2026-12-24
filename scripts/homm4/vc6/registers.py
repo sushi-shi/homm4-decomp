@@ -19,6 +19,7 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass
 from difflib import SequenceMatcher
 from functools import cached_property
+from itertools import takewhile
 
 import capstone
 from capstone import x86
@@ -29,6 +30,7 @@ from homm4.vc6.allocation import BYTE, NAMES, Choice, Function, Request, Split, 
 WHOLE = {name: number for number, names in {1: "eax ax al ah", 2: "ecx cx cl ch", 3: "edx dx dl dh", 4: "ebx bx bl bh",
                                             5: "esp sp", 6: "ebp bp", 7: "esi si", 8: "edi di"}.items() for name in names.split()}
 SAVED = {4, 6, 7, 8}                    # registers that a function gives back as it found them
+AGREE = "Registers and places in the frame agree."
 ARGUMENTS = 8                           # place of the first parameter; the places of locals are below 0
 
 
@@ -50,9 +52,10 @@ class Instruction:
 def instructions(data: bytes, fixups: list) -> list[Instruction]:
     decoder = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
     decoder.detail = True
-    decoded = list(decoder.disasm(data, 0))
-    frames = {"esp", "ebp"} if any(one.mnemonic == "mov" and one.op_str == "ebp, esp" for one in decoded[:12]) else {"esp"}
+    # A word with a fixup is an operand, never the start of an instruction: there the tables of the switches begin.
     bound = {fixup[0] for fixup in fixups}
+    decoded = list(takewhile(lambda one: one.address not in bound, decoder.disasm(data, 0)))
+    frames = {"esp", "ebp"} if any(one.mnemonic == "mov" and one.op_str == "ebp, esp" for one in decoded[:12]) else {"esp"}
     return [_instruction(one, frames, not bound.isdisjoint(range(one.address, one.address + one.size))) for one in decoded]
 
 
@@ -342,7 +345,7 @@ class Page:
             lines.append(f"No value has another register, but {len(odd)} instruction{'s use' if len(odd) > 1 else ' uses'} others, "
                          f"the first at {self.line(self.rows.get(mine.offset, (0,))[0])}:")
             return lines + [f"  ours      {mine.text}", f"  original  {other.text}"]
-        return lines + ["Registers and places in the frame agree" + (" where the code has the same form." if lines else ".")]
+        return lines + [AGREE[:-1] + " where the code has the same form." if lines else AGREE]
 
 
 def _share(votes: Counter) -> str:
@@ -369,5 +372,9 @@ def run(args: argparse.Namespace) -> int:
     calls = [sum(one.text.startswith("call") for one in side) for side in (ours, theirs)]
     if calls[0] != calls[1]:
         print(f"{calls[0]} calls, {calls[1]} in the original: begin with `homm4 vc6 predict-inline`.")
+    agrees = flow.same(pair.ours, pair.theirs)
+    if lines == [AGREE] and not agrees:
+        lines.append(f"What differs is no instruction: a table, a reference, or the length, {len(pair.ours.data)} bytes "
+                     f"and {len(pair.theirs.data)} in the original.")
     print("\n".join(lines))
-    return int(not flow.same(pair.ours, pair.theirs))
+    return int(not agrees)

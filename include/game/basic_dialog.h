@@ -1,13 +1,21 @@
 // The base of the dialogs with a text, buttons and icons. This header has only the functions that the units matched
-// so far use; the members are not known yet.
+// so far use.
 #ifndef BASIC_DIALOG_H
 #define BASIC_DIALOG_H
 
+#include "bitmap_group.h"
+#include "bitmap_layer_window.h"
+#include "button.h"
+#include "cached_ptr.h"
+#include "counted_ptr.h"
 #include "creature_type.h"
+#include "dialog_box.h"
+#include "font.h"
+#include "pixel_24.h"
 #include "spell.h"
 #include "text_window.h"
-#include "window.h"
 
+#include <list>
 #include <string>
 
 class t_artifact;
@@ -15,15 +23,22 @@ class t_hero;
 class t_material_array;
 struct t_skill;
 
-// The original has two more classes between the window and this one, t_window_background and t_dialog_box.
-class t_basic_dialog : public t_window
+// The side of a dialog that lies at the point where it opens.
+enum t_vertical_alignment
+{
+	k_align_top,
+	k_align_center,
+	k_align_bottom
+};
+
+class t_basic_dialog : public t_dialog_box
 {
 public:
 	explicit t_basic_dialog(t_window* parent);
-	virtual ~t_basic_dialog();
 
 	void add_artifact(t_artifact const& artifact, int count, bool flag);
 	void add_attack(int amount);
+	void add_cancel_button();
 	void add_creature(t_creature_type type, int count, bool flag);
 	void add_defense(int amount);
 	void add_experience(int experience, t_hero* hero);
@@ -36,11 +51,29 @@ public:
 	void add_speed(int amount);
 	void add_spell(t_spell spell, bool show_text);
 	void add_spell_points(int amount);
+	void clear_default_result();
 	void open(bool unknown);
+	void open(t_screen_point point, t_screen_rect const& limits, bool center_horizontal,
+	          t_vertical_alignment vertical_alignment, bool unknown);
+	void set_default_result(int result);
 	void set_text(std::string const& text, t_justification justification);
+	void set_title(std::string const& title);
 
 private:
-	char m_unknown_c4[0x88];
+	bool                                      m_has_default_result;
+	int                                       m_default_result;
+	std::list<t_counted_ptr<t_button> >      m_buttons;
+	t_pixel_24                                m_color;
+	t_pixel_24                                m_drop_shadow_color;
+	bool                                      m_has_drop_shadow;
+	std::list<t_counted_ptr<t_window> >      m_display_windows;
+	t_cached_ptr<t_font>                      m_font;
+	std::list<t_counted_ptr<t_text_window> > m_captions;
+	t_counted_ptr<t_text_window>              m_title;
+	t_counted_ptr<t_bitmap_layer_window>      m_title_window;
+	t_cached_ptr<t_bitmap_group>              m_title_bitmaps;
+	t_counted_ptr<t_window_background>        m_text_background;
+	t_counted_ptr<t_text_window>              m_text;
 };
 
 #endif

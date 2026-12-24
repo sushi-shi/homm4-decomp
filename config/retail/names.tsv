@@ -7,6 +7,8 @@ rva	kind	unit	name
 0x33c80	function	-	?drop_graveyard_artifacts@t_adv_artifact_pile@@SAXAAVt_creature_array@@PAVt_player@@@Z
 0xc5df0	function	-	?game_over@t_adventure_frame@@QAEXW4t_game_over_result@@H_N@Z
 0xc7290	function	-	?test@?$bitset@$05@std@@QBE_NI@Z
+0x15d890	function	-	?set_default_result@t_basic_dialog@@QAEXH@Z
+0x15d8b0	function	-	?clear_default_result@t_basic_dialog@@QAEXXZ
 0x182f60	function	-	??4?$list@V?$t_counted_ptr@Vt_stationary_combat_object@@@@V?$allocator@V?$t_counted_ptr@Vt_stationary_combat_object@@@@@std@@@std@@QAEAAV01@ABV01@@Z
 0x183580	function	-	??_9@$BCE@AE
 0x1d12a0	function	clip_list	_$E15
@@ -156,7 +158,6 @@ rva	kind	unit	name
 0x437c50	function	-	?k_factory@?$t_script_action_base@$0DF@Vt_script_win_game@@@@$E
 0x43c000	function	scrollbar	??_Gt_scrollbar_button@?%C:\Work\game\scrollbar.cpp1417215272@@UAEPAXI@Z
 0x43c020	function	scrollbar	??1t_scrollbar_button@?%C:\Work\game\scrollbar.cpp1417215272@@UAE@XZ
-0x444ce0	function	-	?ok_dialog@@YAXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N01@Z
 0x47de30	function	-	??4t_string_vector@@QAEAAV0@ABV0@@Z
 0x4cebc0	function	-	??0t_window_list@@QAE@ABV0@@Z
 0x4d3e70	function	-	@deflateInit_@16

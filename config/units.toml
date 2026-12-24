@@ -862,3 +862,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "window_background"
 source = "src/game/window_background.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "simple_dialog"
+source = "src/game/simple_dialog.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

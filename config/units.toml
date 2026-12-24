@@ -2150,3 +2150,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "adv_abandoned_mine"
 source = "src/game/adv_abandoned_mine.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "quest_site"
+source = "src/game/quest_site.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

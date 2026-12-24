@@ -5,6 +5,9 @@
 #include "cached_ptr.h"
 
 class t_bitmap_layer;
+class t_external_string;
+
+extern t_external_string const k_map_needs_addition; // our name; it stands beside the texts of the map
 
 t_cached_ptr<t_bitmap_layer> get_dead_portrait(int size); // the stone that stands for every dead hero
 t_cached_ptr<t_bitmap_layer> get_hero_portrait(int portrait_id, int size);

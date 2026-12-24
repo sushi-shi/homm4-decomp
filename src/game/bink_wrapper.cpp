@@ -14,22 +14,25 @@ namespace
 {
 	// The volumes of Bink.
 	DATA(0x00a5abbc)
-	int k_volume_range = 32768;
+	int k_bink_range = 32768;
 	DATA(0x00a5abc0)
-	int k_maximum_volume = 32768;
+	int k_bink_max = 32768;
+	// Dead in retail (never read).
+	DATA(0x00a5abc4)
+	int k_sound_vol_count = 11;
 	DATA(0x00aa1458)
-	int k_minimum_volume = 0;
+	int k_bink_min = 0;
 
 	VA(0x0058d4f0, 0x45)
 	int convert_voulme_to_bink_volume(int volume)
 	{
 		int linear_volume = get_linear_volume(volume);
-	int result = static_cast<float>(k_volume_range) * linear_volume * 0.01f + k_minimum_volume;
+		int result = static_cast<float>(k_bink_range) * linear_volume * 0.01f + k_bink_min;
 
-		if (result < k_minimum_volume)
-			result = k_minimum_volume;
-		if (result > k_maximum_volume)
-			result = k_maximum_volume;
+		if (result < k_bink_min)
+			result = k_bink_min;
+		if (result > k_bink_max)
+			result = k_bink_max;
 		return result;
 	}
 }

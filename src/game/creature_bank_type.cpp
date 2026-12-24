@@ -8,7 +8,7 @@
 namespace
 {
 	DATA(0x00a646b8)
-	t_char_ptr_pair const k_bank_keywords[] = {
+	t_char_ptr_pair k_keywords[] = {
 		{ k_bank_pirate_islands, "pirate_islands" },
 		{ k_bank_dragon_city, "dragon_city" },
 		{ k_bank_keep, "keep" },
@@ -31,11 +31,11 @@ namespace
 		{ k_bank_crypt, "crypt" },
 		{ k_bank_harpy_nest, "harpy_nest" },
 	};
-	int const k_bank_keyword_count = sizeof(k_bank_keywords) / sizeof(k_bank_keywords[0]);
+	int const k_keyword_count = sizeof(k_keywords) / sizeof(k_keywords[0]);
 
 	DATA(0x00ab0bb0)
 	t_enum_map<t_creature_bank_type> const k_bank_map(
-		k_bank_keywords, k_bank_keywords + k_bank_keyword_count, k_bank_type_count, t_creature_bank_type(-1));
+		k_keywords, k_keywords + k_keyword_count, k_bank_type_count, t_creature_bank_type(-1));
 }
 
 VA(0x0064bf40, 0x13a)

@@ -41,14 +41,6 @@ int const k_population_scale = 700;
 // A spell of a mage guild.
 struct t_guild_spell
 {
-	t_guild_spell()
-	{
-	}
-	t_guild_spell(t_spell new_spell, bool new_is_available)
-		: spell(new_spell), is_available(new_is_available)
-	{
-	}
-
 	t_spell spell;
 	bool    is_available; // the guild has the level for it
 };
@@ -60,7 +52,6 @@ struct t_town_prisoner
 	int                   player_number; // whom the hero belongs to
 };
 
-bool is_legal(t_town_type town, t_town_building building); // whether such a town can have the building
 void ai_distribute_value_to_requirements(t_town* town, t_town_building building, float const* values, float* result);
 
 class t_town : public t_abstract_town

@@ -397,6 +397,7 @@ rva	kind	unit	name
 0x2fa6f0	function	-	??_E?$t_bound_handler_2@Vt_dialog_teleporter_entrance@@PAVt_button@@H@@W7AEPAXI@Z
 0x2fce00	function	-	??_E?$t_bound_handler_2@Vt_dialog_tree_of_knowledge@@PAVt_creature_select_window@@PAVt_creature_stack@@@@W7AEPAXI@Z
 0x2fce10	function	-	??_E?$t_bound_handler_1@Vt_dialog_tree_of_knowledge@@PAVt_button@@@@W7AEPAXI@Z
+0x302e00	function	dialog_view_world	??_E?$t_bound_handler_1@Vt_impl@t_view_world_dialog@@PAVt_button@@@@W7AEPAXI@Z
 0x304bc0	function	-	??_E?$t_bound_handler_1@Vt_dialog_war_institute@@PAVt_button@@@@W7AEPAXI@Z
 0x304be0	function	-	??_E?$t_bound_handler_2@Vt_dialog_war_institute@@PAVt_creature_select_window@@PAVt_creature_stack@@@@W7AEPAXI@Z
 0x3135e0	function	-	?s_strings@?1??get_string_vector@?%C:\Work\game\external_string.cpp1046215982@@YAAAV?$vector@U?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@V?$allocator@U?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@@2@@std@@XZ@$AV23@A
@@ -1208,6 +1209,8 @@ rva	kind	unit	name
 0x58798c	data	-	??_7t_dialog_teleporter_entrance@@6Bt_window@@@
 0x587a3c	data	-	??_7t_dialog_tree_of_knowledge@@6Bt_adventure_frame_listener@@@
 0x587a58	data	-	??_7t_dialog_tree_of_knowledge@@6Bt_window@@@
+0x587df0	data	-	??_7t_view_world_dialog@@6Bt_bitmap_layer_window@@@
+0x587e60	data	-	??_7t_view_world_dialog@@6Bt_adventure_frame_listener@@@
 0x587efc	data	-	??_7t_dialog_war_institute@@6Bt_adventure_frame_listener@@@
 0x587f18	data	-	??_7t_dialog_war_institute@@6Bt_window@@@
 0x5882a0	data	fire_ring	_k_pi
@@ -2146,6 +2149,7 @@ rva	kind	unit	name
 0x6ba029	data	dialog_score	__Ios_init
 0x6ba030	data	dialog_score	_k_tile_size
 0x6ba050	data	dialog_teleporter_entrance	_k_tile_size
+0x6ba3b0	data	dialog_view_world	_k_tile_size
 0x6ba618	data	draw_adventure_tile	_k_metatile_size
 0x6ba620	data	draw_adventure_tile	_k_tile_size
 0x6ba630	data	draw_terrain	_k_metatile_size

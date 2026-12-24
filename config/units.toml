@@ -3011,3 +3011,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "hero_portrait"
 source = "src/game/hero_portrait.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_view_world"
+source = "src/game/dialog_view_world.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

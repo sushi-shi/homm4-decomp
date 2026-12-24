@@ -16,12 +16,6 @@ class t_creature_stack;
 class t_hero;
 class t_material_array;
 
-int get_artifact_creature_attack_bonus(t_hero const& hero);
-int get_artifact_creature_defense_bonus(t_hero const& hero, bool ranged);
-int get_artifact_luck(t_hero const& hero);
-int get_artifact_morale(t_hero const& hero);
-int get_artifact_recruitment_discount(t_hero const& hero); // in percent
-int get_artifact_speed_modifier(t_hero const& hero, t_artifact_target target);
 // Each function adds up what the artifacts give that the hero wears.
 bool artifact_gives_ability(t_hero const& hero, t_creature_ability ability);
 int  get_artifact_adventure_move_bonus(t_hero const& hero, bool at_sea);
@@ -51,7 +45,5 @@ bool has_terrain_artifact(t_hero const& hero, t_terrain_type terrain);
 void set_artifact_spells(t_hero& hero);
 // Teaches the hero the spells of the parchment. False if there was none that the hero could learn.
 bool use_parchment(t_hero& hero, t_artifact const& artifact, std::string* message);
-
-bool has_seamans_hat(t_hero const& hero);
 
 #endif

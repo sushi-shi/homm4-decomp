@@ -21,14 +21,14 @@ enum t_hero_scriptable_event
 };
 
 class t_abstract_town;
-class t_external_string;
 class t_adventure_frame;
+class t_artifact_effect_visitor;
+class t_external_string;
+struct t_skill;
 
 // When a hero has all the experience that a map allows.
 extern t_external_string const k_max_level_reached;
 extern t_external_string const k_max_level_reached_title;
-class t_artifact_effect_visitor;
-struct t_skill;
 
 // The names are ours.
 enum t_gender
@@ -54,9 +54,6 @@ public:
 	virtual bool  process_triggerable_events(t_adventure_map& map, std::string const& name, t_creature_array* army,
 	                                         t_player* player, t_adv_map_point const* location);
 
-	// With a player and a map the hero may choose skills for the levels that it reaches.
-	void add_experience(int experience, t_adventure_map const* map = 0, t_player* player = 0,
-	                    t_adventure_frame* frame = 0)
 	// The visitor gets the effects of all artifacts that the hero wears. True if it ended the visit.
 	bool accept(t_artifact_effect_visitor& visitor) const;
 
@@ -64,7 +61,9 @@ public:
 	{
 		m_book_spells.set(spell);
 	}
-	void add_experience(int experience)
+	// With a player and a map the hero may choose skills for the levels that it reaches.
+	void add_experience(int experience, t_adventure_map const* map = 0, t_player* player = 0,
+	                    t_adventure_frame* frame = 0)
 	{
 		m_experience += experience;
 		if (frame != 0 && player != 0 && map != 0)
@@ -95,7 +94,7 @@ public:
 	bool                 update_class();
 	bool                 update_class(t_player* player); // tells the player about it
 	void                 visit_town(t_abstract_town* town, t_creature_array const& army);
-	void execute_script(t_hero_scriptable_event event, t_script_context_hero const& context);
+	void                 execute_script(t_hero_scriptable_event event, t_script_context_hero const& context);
 
 	bool in_spellbook(t_spell spell) const
 	{
@@ -146,8 +145,7 @@ private:
 	char                       m_unknown_638[0x68];
 	int                        m_level;
 	bool                       m_max_experience_flag; // the player knows that the hero has all the experience of the map
-	char                       m_unknown_6a5[0xdb];
-	char                       m_unknown_6a4[0x34];
+	char                       m_unknown_6a5[0x33];
 	std::bitset<k_spell_count> m_scroll_spells; // from the scrolls among the artifacts
 	char                       m_unknown_6f0[0x90];
 	std::bitset<k_spell_count> m_known_spells;

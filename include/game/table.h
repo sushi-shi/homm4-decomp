@@ -3,8 +3,6 @@
 #define TABLE_H
 
 #include <assert.h>
-#include <assert.h>
-
 #include <streambuf>
 #include <string>
 #include <vector>

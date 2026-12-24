@@ -395,8 +395,6 @@ static void read_traits()
 
 // Evidence: 99.80%, and the debug build has the same size and the same seven calls. In the vector's assignment the original
 // asks for capacity() before size(); a hash decides that (docs/matching/README.md, The precompiled header).
-// Evidence: the vector assignment asks for the capacity first and then for the size in the original, ours the other
-// way. The statements are those of the debug build (equal size and call offsets).
 VA(0x00655f90, 0x18f)
 static void set_abilities()
 {

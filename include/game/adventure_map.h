@@ -43,6 +43,10 @@
 #include "vector_set.h"
 
 class t_actor;
+class t_adventure_event_base;
+class t_network_player_map;
+class t_saved_combat;
+struct t_saved_game_header;
 class t_adv_magi_eye;
 class t_adv_teleporter_exit;
 class t_adventure_object_cache_manager;
@@ -106,7 +110,10 @@ public:
 	void            attach(t_adventure_map_window* window); // 0 when it closes
 	void            clear_path();
 	void            clear_selection();
+	t_counted_ptr<t_adventure_map> create_replay_map(t_progress_handler* handler);
+	void            display_selection(t_adventure_object* object);
 	void            display_path(t_adventure_path const& path, int movement); // that the army still has
+	void            add_free_materials(); // to the current player
 	void            add_to_total_income(int amount); // of gold in a day, from all towns
 	void            add_obelisk_marker(t_obelisk_color color, t_obelisk_marker const& marker)
 	{
@@ -162,6 +169,7 @@ public:
 	t_hero const*   get_mapped_hero(std::string const& name) const;
 	t_town*         get_mapped_town(std::string const& name);
 	t_town const*   get_mapped_town(std::string const& name) const;
+	int             get_next_human_player() const;
 	bool            get_numeric_script_variable(std::string const& name, int& value) const;
 	void            increment_spell_count(t_spell spell) // of the spells that the mage guilds have
 	{
@@ -170,9 +178,17 @@ public:
 	bool            can_place_new_boat(t_adv_map_point const& point, bool ignore_objects) const;
 	bool            has_empty_boat(t_player const& player);
 	bool            is_game_over();
+	bool            is_hotseat() const; // several players at one computer
+	bool            is_multiplayer() const;
+	bool            is_network() const;
 	void            clear_saved_combat();
+	t_counted_ptr<t_saved_combat> get_saved_combat() const
+	{
+		return m_saved_combat;
+	}
 	void            post_trigger(t_army* army, t_adventure_object* object, t_adventure_frame* frame);
 	void            process_continuous_events(t_adventure_frame* frame);
+	void            process_timed_events(t_adventure_frame* frame);
 	void            resume_turn(t_adventure_frame* frame); // after a combat
 	void            process_triggerable_events(std::string const& name, t_adventure_frame* frame);
 	void            remove_by_deletion_marker(std::string const& name); // removes the objects with this marker
@@ -185,6 +201,38 @@ public:
 	// map_number: which of the maps of the campaign it is.
 	void start_event_record();
 	void stop_event_record();
+	// Without a map of the players everybody keeps his number.
+	bool read(std::streambuf& stream, t_progress_handler* handler, t_network_player_map const* players);
+	bool read_replay_events(std::streambuf& stream);
+	void write(std::streambuf& stream, t_progress_handler* handler, t_saved_combat* combat);
+	std::list<t_counted_ptr<t_adventure_event_base> > const& get_events_list();
+	void                 set_event_header(t_saved_game_header const& header);
+	t_level_map_point_2d get_obelisk_artifact_position(t_obelisk_color color) const;
+	void                 set_obelisk_artifact_position(t_obelisk_color color, t_level_map_point_2d const& position);
+	void                 set_obelisk_completed(t_obelisk_color color, bool completed);
+	void                 set_current_player(int number);
+	void                 set_next_player(t_adventure_frame* frame);
+	void                 store_map_score(int team, int score);
+	void                 reset_danger() // the path finder has to look for the enemies again
+	{
+		m_danger_is_valid = false;
+	}
+	void set_game_over(bool is_game_over)
+	{
+		m_is_game_over = is_game_over;
+	}
+	int get_turn_duration_index() const // 0 without a limit
+	{
+		return m_turn_duration_index;
+	}
+	void set_day(int day)
+	{
+		m_day = day;
+	}
+	bool is_unknown_273() const
+	{
+		return m_unknown_273;
+	}
 	bool read_from_map(std::streambuf& stream, t_campaign_file_ref const& campaign, int map_number,
 	                   bool is_multi_scenario, bool can_choose_position, t_progress_handler* handler, t_player_setup const* setups,
 	                   t_difficulty difficulty, int unknown_9f8, t_counted_ptr<t_carryover_data> carryover_data,
@@ -467,7 +515,9 @@ private:
 	bool                                  m_is_carry_out_data_stored;
 	char                                  m_unknown_d9[7];
 	bool                                  m_is_cheater;
-	char                                  m_unknown_e1[0xb];
+	char                                  m_unknown_e1[7];
+	bool                                  m_danger_is_valid;
+	char                                  m_unknown_e9[3];
 	int                                   m_day;
 	t_default_hero_list                   m_default_heroes;
 	char                                  m_unknown_120[0x10];
@@ -477,11 +527,15 @@ private:
 	t_campaign_file_ref                   m_campaign;
 	char                                  m_unknown_214[4];
 	int                                   m_first_object_id;
-	char                                  m_unknown_21c[0x40];
+	char                                  m_unknown_21c[0x21];
+	bool                                  m_is_game_over;
+	char                                  m_unknown_23e[0x1e];
 	t_adventure_global_id_factory         m_global_id_factory;
 	t_global_id_map                       m_global_ids;
 	bool                                  m_guards_can_move;
-	char                                  m_unknown_271[7];
+	char                                  m_unknown_271[2];
+	bool                                  m_unknown_273;
+	char                                  m_unknown_274[4];
 	int                                   m_local_player; // the player at this computer
 	std::string                           m_loss_condition_strings[k_player_color_count];
 	std::vector<t_adv_magi_eye>           m_magi_eyes;
@@ -510,7 +564,9 @@ private:
 	char                                  m_unknown_650[4];
 	t_scenario_cut_scene_info             m_prologue;
 	bool                                  m_is_recording_events;
-	char                                  m_unknown_66d[0x40];
+	char                                  m_unknown_66d[0x17];
+	t_counted_ptr<t_saved_combat>         m_saved_combat;
+	char                                  m_unknown_688[0x28];
 	int                                   m_next_single_use_id; // at 0x6b0
 	t_spell_ai_importance_map             m_unknown_6b4;
 	int                                   m_spell_counts[k_spell_count]; // how many mage guilds have the spell
@@ -519,7 +575,8 @@ private:
 	t_timed_event_vector                  m_timed_events;
 	char                                  m_unknown_9e8[4];
 	std::list<t_counted_ptr<t_town> >     m_towns;
-	char                                  m_unknown_9f8[8];
+	int                                   m_turn_duration_index;
+	char                                  m_unknown_9fc[4];
 	t_triggerable_event_vector            m_triggerable_events;
 	t_continuous_event_vector             m_continuous_events;
 	char                                  m_unknown_a20[0x48];

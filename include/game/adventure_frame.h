@@ -38,6 +38,7 @@ public:
 	void                    reset_pathfinder();
 	void                    select_army(t_army* army);
 	void                    update();
+	void                    set_view_level(int level);
 	void                    update_armies();
 	void                    update_army();
 	bool                    update_army(t_army* army);

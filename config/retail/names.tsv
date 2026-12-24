@@ -147,6 +147,8 @@ rva	kind	unit	name
 0x2b6c60	function	-	?init_dialog@t_dialog_garrison@@QAEXPAVt_army@@PAVt_ownable_garrisonable_adv_object@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@2@Z
 0x2bef30	function	-	?show_learned_spells@@YAXPAVt_window@@PAVt_hero@@ABUt_skill@@ABV?$vector@W4t_spell@@V?$allocator@W4t_spell@@@std@@@std@@@Z
 0x2bf1b0	function	-	?send_learned_spells@@YAXPAVt_player@@PAVt_hero@@ABUt_skill@@ABV?$vector@W4t_spell@@V?$allocator@W4t_spell@@@std@@@std@@@Z
+0x2f8690	function	-	??0t_dialog_teleporter_entrance@@QAE@PAVt_window@@@Z
+0x2f89e0	function	-	?init_dialog@t_dialog_teleporter_entrance@@QAEXVt_level_map_point_2d_list@@V?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@HABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@4@2@Z
 0x32fb30	function	hero	??0t_read_failure_no_message@t_adventure_map@@QAE@XZ
 0x331ef0	function	hero	??1?$map@HV?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@U?$less@H@2@V?$allocator@V?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@@2@@std@@QAE@XZ
 0x334260	function	hero	?insert@?$map@HV?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@U?$less@H@2@V?$allocator@V?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@@2@@std@@QAE?AU?$pair@Viterator@?$_Tree@HU?$pair@$$CBHV?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@@std@@U_Kfn@?$map@HV?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@U?$less@H@2@V?$allocator@V?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@@2@@2@U?$less@H@2@V?$allocator@V?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBHV?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@@2@@Z
@@ -366,6 +368,8 @@ rva	kind	unit	name
 0x5736c4	data	hero	??_7t_read_failure_no_message@t_adventure_map@@6B@
 0x5743d0	data	-	??_7t_owned_scriptable_adv_object@@6Bt_adv_object_map_info@@@
 0x574410	data	-	??_7t_owned_scriptable_adv_object@@6B@
+0x5748cc	data	-	??_7t_gateway_base@@6Bt_adv_object_map_info@@@
+0x57490c	data	-	??_7t_gateway_base@@6B@
 0x574a84	data	-	??_7t_adv_fountain@@6Bt_adv_object_map_info@@@
 0x574ac4	data	-	??_7t_adv_fountain@@6B@
 0x574c00	data	-	??_8t_adv_fountain@@7Bt_adventure_object@@@
@@ -419,6 +423,14 @@ rva	kind	unit	name
 0x5774b4	data	-	??_7t_adv_sign@@6B@
 0x5775f0	data	-	??_8t_adv_sign@@7Bt_adventure_object@@@
 0x5775fc	data	-	??_8t_adv_sign@@7Bt_abstract_stationary_adv_object@@@
+0x577b24	data	-	??_7t_adv_teleporter_entrance@@6Bt_adv_object_map_info@@@
+0x577b64	data	-	??_7t_adv_teleporter_entrance@@6B@
+0x577ca0	data	-	??_8t_adv_teleporter_entrance@@7Bt_adventure_object@@@
+0x577cac	data	-	??_8t_adv_teleporter_entrance@@7Bt_abstract_stationary_adv_object@@@
+0x577ccc	data	-	??_7t_adv_teleporter_exit@@6Bt_adv_object_map_info@@@
+0x577d0c	data	-	??_7t_adv_teleporter_exit@@6B@
+0x577e48	data	-	??_8t_adv_teleporter_exit@@7Bt_adventure_object@@@
+0x577e54	data	-	??_8t_adv_teleporter_exit@@7Bt_abstract_stationary_adv_object@@@
 0x578364	data	-	??_7t_adv_training_grounds@@6Bt_adv_object_map_info@@@
 0x5783a4	data	-	??_7t_adv_training_grounds@@6B@
 0x5784ec	data	-	??_8t_adv_training_grounds@@7Bt_adventure_object@@@
@@ -513,6 +525,10 @@ rva	kind	unit	name
 0x588624	data	-	??_7t_flotsam@@6B@
 0x588760	data	-	??_8t_flotsam@@7Bt_adventure_object@@@
 0x58876c	data	-	??_8t_flotsam@@7Bt_abstract_stationary_adv_object@@@
+0x5888e4	data	-	??_7t_gateway@@6Bt_adv_object_map_info@@@
+0x588924	data	-	??_7t_gateway@@6B@
+0x588a60	data	-	??_8t_gateway@@7Bt_adventure_object@@@
+0x588a6c	data	-	??_8t_gateway@@7Bt_abstract_stationary_adv_object@@@
 0x58927c	data	-	??_7t_level_up_listener@?%C:\Work\game\hero.cpp220431084@@6B@
 0x589288	data	-	??_7t_hero@@6Bt_has_defense@@@
 0x589298	data	-	??_7t_hero@@6Bt_abstract_creature@@@
@@ -663,6 +679,8 @@ rva	kind	unit	name
 0x697e98	data	adv_sea_chest	_k_tile_size
 0x697ed0	data	-	_k_default_text
 0x697ee8	data	adv_sign	_k_tile_size
+0x697f28	data	adv_teleporter_entrance	_k_tile_size
+0x697f38	data	adv_teleporter_exit	_k_tile_size
 0x697f70	data	adv_treasure_chest	_k_tile_size
 0x6982a4	data	-	?_Nil@?$_Tree@V?$t_counted_ptr@Vt_caravan@@@@V1@U_Kfn@?$multiset@V?$t_counted_ptr@Vt_caravan@@@@Vt_caravan_sorting_predicate@@V?$allocator@V?$t_counted_ptr@Vt_caravan@@@@@std@@@std@@Vt_caravan_sorting_predicate@@V?$allocator@V?$t_counted_ptr@Vt_caravan@@@@@4@@std@@1PAU_Node@12@A
 0x698b98	data	-	?k_text_quit_title@@3Vt_external_string@@B
@@ -738,6 +756,8 @@ rva	kind	unit	name
 0x6ba630	data	draw_terrain	_k_metatile_size
 0x6ba638	data	draw_terrain	_k_tile_size
 0x6ba648	data	dump_entire_map_image	_k_tile_size
+0x6bad10	data	gateway	_k_tile_size
+0x6bad20	data	gateway_base	_k_tile_size
 0x6baebc	data	hero	__Wios_init
 0x6baebd	data	hero	__Ios_init
 0x6baebe	data	hero	_s_initializer

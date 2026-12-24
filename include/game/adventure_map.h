@@ -41,7 +41,9 @@
 #include "uncopyable.h"
 #include "vector_set.h"
 
+class t_adv_teleporter_exit;
 class t_adventure_object_cache_manager;
+class t_gateway;
 class t_visibility_point;
 class t_adventure_ai;
 class t_adventure_frame;
@@ -145,6 +147,14 @@ public:
 	                   bool is_multi_scenario, bool can_choose_position, t_progress_handler* handler, t_player_setup const* setups,
 	                   t_difficulty difficulty, int unknown_9f8, t_counted_ptr<t_carryover_data> carryover_data,
 	                   bool guards_can_move, bool unknown_618);
+	void                              add_gateway(t_counted_ptr<t_gateway> const& gateway);
+	void                              add_teleporter_exit(t_counted_ptr<t_adv_teleporter_exit> const& exit);
+	std::vector<t_counted_ptr<t_gateway> >             get_gateways(int color);
+	std::vector<t_counted_ptr<t_adv_teleporter_exit> > get_teleporter_exits(int color);
+	void                              remove_gateway(t_counted_ptr<t_gateway> const& gateway);
+	void                              remove_teleporter_exit(t_counted_ptr<t_adv_teleporter_exit> const& exit);
+	void                              activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
+	                                                   t_adventure_frame* frame);
 	t_adventure_object*               get_adventure_object_with_gid(unsigned int const& global_id);
 	t_adventure_object_cache_manager* get_cache_manager();
 	unsigned int    get_new_global_id()

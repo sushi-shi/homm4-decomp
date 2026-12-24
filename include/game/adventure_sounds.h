@@ -43,6 +43,17 @@ enum t_dialog_sound_type
 	k_dialog_sound_button // miscellaneous.button
 };
 
+enum t_adventure_sound_type
+{
+	k_adventure_sound_town_build,
+	k_adventure_sound_dig,
+	k_adventure_sound_flag_mine,
+	k_adventure_sound_pick_up, // the first of six
+	k_adventure_sound_teleport_in = 9,
+	k_adventure_sound_teleport_out
+};
+
+t_cached_ptr<t_sound> get_adventure_sound(t_adventure_sound_type type);
 t_cached_ptr<t_sound> get_dialog_sound(t_dialog_sound_type type);
 void                  handle_adventure_sound_minimization(bool minimized);
 

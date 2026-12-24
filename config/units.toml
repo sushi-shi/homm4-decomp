@@ -1678,3 +1678,23 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "adventure_object_memory_cache"
 source = "src/game/adventure_object_memory_cache.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "gateway_base"
+source = "src/game/gateway_base.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "gateway"
+source = "src/game/gateway.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_teleporter_entrance"
+source = "src/game/adv_teleporter_entrance.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_teleporter_exit"
+source = "src/game/adv_teleporter_exit.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

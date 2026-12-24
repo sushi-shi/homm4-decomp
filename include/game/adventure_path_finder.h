@@ -24,7 +24,9 @@ enum t_army_path_state
 {
 	k_army_path_state_0,
 	k_army_path_state_1,
-	k_army_path_state_2 // it goes on board of a ship there
+	k_army_path_state_2, // it goes on board of a ship there
+	k_army_path_state_3,
+	k_army_path_state_4 // it comes out of a gateway there
 };
 
 class t_adventure_path_finder

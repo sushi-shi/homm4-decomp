@@ -1188,7 +1188,10 @@ void t_town_window::build_all()
 	if (m_army != 0)
 		m_army->get_creatures().learn_spells(m_town);
 	m_town->check_bonus_buildings(m_army, this, true);
-	update_creature_windows();
+	if (m_garrison_window != 0)
+		m_garrison_window->update(false);
+	if (m_army_window != 0)
+		m_army_window->update(false);
 	update_nobility_display();
 }
 
@@ -1351,7 +1354,7 @@ inline t_layout_array& get_layout_array()
 {
 	DATA(0x00ad0858)
 	static std::vector<t_layout_array> layout_arrays;
-	double                             scale = get_main_window_rect().width() * k_scale_per_pixel;
+	double                             scale = get_scale_factor();
 	int                                i;
 
 	for (i = 0; i < layout_arrays.size(); i++)
@@ -1381,7 +1384,7 @@ static t_town_animation_array& get_animation_array()
 {
 	DATA(0x00ad0830)
 	static std::list<t_town_animation_array>    animation_arrays;
-	double                                      scale = get_main_window_rect().width() * k_scale_per_pixel;
+	double                                      scale = get_scale_factor();
 	std::list<t_town_animation_array>::iterator array;
 
 	for (array = animation_arrays.begin(); array != animation_arrays.end(); ++array)

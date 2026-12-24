@@ -1,4 +1,6 @@
 // One layer of a group of images, taken from the group when it is needed.
+//
+// Evidence: partial. The debug map has the constructor and the functions, the pool of images (0x00598870) the size.
 #ifndef BITMAP_LAYER_CACHE_H
 #define BITMAP_LAYER_CACHE_H
 
@@ -23,11 +25,11 @@ protected:
 	virtual t_bitmap_layer* do_get(t_progress_handler* handler);
 	virtual void            remove_reference();
 
-	t_abstract_cache<t_bitmap_group> m_group_cache;
+	t_abstract_cache<t_bitmap_group> m_group;
 	std::string                      m_name;
-	t_cached_ptr<t_bitmap_group>     m_group; // keeps the layer in the memory while it is used
-	int                              m_index; // of the layer in its group, -1 until it is looked for
-	int                              m_reference_count; // of the pointers to the layer
+	t_cached_ptr<t_bitmap_group>     m_bitmaps; // only while the layer is in use
+	int                              m_index;   // of the layer in the group, -1 until it is known
+	int                              m_reference_count;
 	t_bitmap_layer*                  m_layer;
 };
 

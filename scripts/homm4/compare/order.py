@@ -183,6 +183,14 @@ def in_place(found: list[Body]) -> set[int]:
     return kept
 
 
+def copy_in_place(rva: int, ours: list[Body], kept: set[int]) -> bool:
+    """LINK kept one of several functions of the same bytes. Whether any of them stands between the neighbours that stay."""
+    at = {body.rva: place for place, body in enumerate(ours) if body.rva in kept and not body.folded}
+    low = max((at[other] for other in kept if other < rva), default=-1)
+    high = min((at[other] for other in kept if other > rva), default=len(ours))
+    return any(body.rva == rva and body.folded and low < place < high for place, body in enumerate(ours))
+
+
 def moved(unit: str, comparison: normalize.Comparison, ours: list[Body]) -> list[Finding]:
     """The functions that both sides have and that stand elsewhere. Neighbours that move together are one finding."""
     there, theirs = retail(), sorted(comparison.theirs)
@@ -207,6 +215,9 @@ def moved(unit: str, comparison: normalize.Comparison, ours: list[Body]) -> list
             elif body.rva not in kept and body.kind != "ordinary":
                 cause, text = "first user", f"there {title(user)}, here " + (
                     title(ours_user.rva) if known else f"{ours_user.name}, which the executable lacks" if ours_user else "nothing")
+        if body.rva not in kept and copy_in_place(body.rva, ours, kept):
+            before = body.rva
+            continue
         if body.rva not in kept or cause == "no user there":
             place = (cause, rank[body.rva])
             if last is not None and place == (last[0], last[1] + 1) and before == found[-1].rva:

@@ -774,10 +774,12 @@ void t_creature_array::add_experience(int experience, t_adventure_frame* frame, 
 	int       gains[k_size];
 	t_hero*   heroes[k_size];
 
-	memset(at_limit, 0, sizeof(at_limit));
-	memset(gains, 0, sizeof(gains));
 	for (i = 0; i < k_size; i++)
+	{
+		at_limit[i] = false;
+		gains[i] = 0;
 		heroes[i] = (*this)[i].get_hero();
+	}
 
 	bool again = true;
 
@@ -804,7 +806,7 @@ void t_creature_array::add_experience(int experience, t_adventure_frame* frame, 
 				if (heroes[i] != 0 && !heroes[i]->is_dead() && !at_limit[i])
 				{
 					int limit = t_hero::get_experience(owner->get_max_level());
-					int new_experience = heroes[i]->get_experience() + gains[i];
+					int new_experience = gains[i] + heroes[i]->get_experience();
 
 					if (new_experience > limit)
 					{
@@ -838,7 +840,7 @@ void t_creature_array::add_experience(int experience, t_adventure_frame* frame, 
 				heroes[i]->set_max_experience_flag();
 			}
 		}
-		if (limited_heroes.size() != 0)
+		if (!limited_heroes.empty())
 		{
 			t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(frame);
 
@@ -847,7 +849,7 @@ void t_creature_array::add_experience(int experience, t_adventure_frame* frame, 
 			std::string text;
 
 			if (limited_heroes.size() == 1)
-				text = replace_keywords(k_max_level_reached, limited_heroes[0]);
+				text = replace_keywords(k_max_level_reached, limited_heroes.front());
 			else
 				text = replace_keywords(k_max_level_reached_multiple, limited_heroes);
 			dialog->set_text(text, k_justify_center);

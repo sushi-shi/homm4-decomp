@@ -143,83 +143,29 @@ protected:
 	void initialize(int size, int tile_height, t_screen_point const& view_size);
 };
 
+// Evidence: only the destructor is defined in the class. The executable has it among the destructors of the maps, in front of what it
+// calls, and so it has an exception frame that it does not need; the other members come behind.
 template <class t_base, class t_type>
 class t_basic_isometric_map : public t_base
 {
 public:
-	t_type& get(t_map_point_2d const& point)
-	{
-		assert(point.row >= 0 && point.row < get_size() && point.column >= get_row_start( point.row ) && point.column < get_row_end( point.row ));
-		assert(m_levels == 1);
-		return m_values[point.column + get_row_offset(point.row)];
-	}
-	t_type const& get(t_map_point_2d const& point) const
-	{
-		assert(point.row >= 0 && point.row < get_size() && point.column >= get_row_start( point.row ) && point.column < get_row_end( point.row ));
-		assert(m_levels == 1);
-		return m_values[point.column + get_row_offset(point.row)];
-	}
-	t_type& get(t_level_map_point_2d const& point)
-	{
-		assert(point.row >= 0 && point.row < get_size() && point.column >= get_row_start( point.row ) && point.column < get_row_end( point.row ));
-		assert(point.level >= 0 && point.level < m_levels);
-		return m_values[point.column + get_row_offset(point.row) + point.level * m_cell_count];
-	}
-	t_type const& get(t_level_map_point_2d const& point) const
-	{
-		assert(point.row >= 0 && point.row < get_size() && point.column >= get_row_start( point.row ) && point.column < get_row_end( point.row ));
-		assert(point.level >= 0 && point.level < m_levels);
-		return m_values[point.column + get_row_offset(point.row) + point.level * m_cell_count];
-	}
-	int get_levels() const
-	{
-		return m_levels;
-	}
-	bool is_valid(t_map_point_2d const& point) const
-	{
-		return t_base::is_valid(point);
-	}
-	bool is_valid(t_level_map_point_2d const& point) const
-	{
-		return point.level >= 0 && point.level < m_levels && t_base::is_valid(point);
-	}
+	t_type& get(t_map_point_2d const& point);
+	t_type const& get(t_map_point_2d const& point) const;
+	t_type& get(t_level_map_point_2d const& point);
+	t_type const& get(t_level_map_point_2d const& point) const;
+	int get_levels() const;
+	bool is_valid(t_map_point_2d const& point) const;
+	bool is_valid(t_level_map_point_2d const& point) const;
 
-	void initialize(int size, int tile_height, int levels, t_type const& value)
-	{
-		m_levels = levels;
-		t_base::initialize(size, tile_height);
-		m_values.resize(m_cell_count * levels, value);
-	}
-	void initialize(int size, int tile_height, t_screen_point const& view_size, t_type const& value)
-	{
-		m_levels = 1;
-		t_base::initialize(size, tile_height, view_size);
-		m_values.resize(m_cell_count, value);
-	}
-	void initialize(t_screen_point const& view_size, int tile_height, t_type const& value)
-	{
-		m_levels = 1;
-		t_base::initialize(view_size, tile_height);
-		m_values.resize(m_cell_count, value);
-	}
+	void initialize(int size, int tile_height, int levels, t_type const& value);
+	void initialize(int size, int tile_height, t_screen_point const& view_size, t_type const& value);
+	void initialize(t_screen_point const& view_size, int tile_height, t_type const& value);
 
 protected:
-	t_basic_isometric_map()
-		: m_levels(0)
-	{
-	}
-	t_basic_isometric_map(int size, int levels, int tile_height, t_type const& value)
-	{
-		initialize(size, tile_height, levels, value);
-	}
-	t_basic_isometric_map(int size, int tile_height, t_screen_point const& view_size, t_type const& value)
-	{
-		initialize(size, tile_height, view_size, value);
-	}
-	t_basic_isometric_map(t_screen_point const& view_size, int tile_height, t_type const& value)
-	{
-		initialize(view_size, tile_height, value);
-	}
+	t_basic_isometric_map();
+	t_basic_isometric_map(int size, int levels, int tile_height, t_type const& value);
+	t_basic_isometric_map(int size, int tile_height, t_screen_point const& view_size, t_type const& value);
+	t_basic_isometric_map(t_screen_point const& view_size, int tile_height, t_type const& value);
 	~t_basic_isometric_map()
 	{
 	}
@@ -228,28 +174,138 @@ protected:
 	std::vector<t_type> m_values;
 };
 
+template <class t_base, class t_type>
+t_type& t_basic_isometric_map<t_base, t_type>::get(t_map_point_2d const& point)
+{
+	assert(point.row >= 0 && point.row < get_size() && point.column >= get_row_start( point.row ) && point.column < get_row_end( point.row ));
+	assert(m_levels == 1);
+	return m_values[point.column + get_row_offset(point.row)];
+}
+
+template <class t_base, class t_type>
+t_type const& t_basic_isometric_map<t_base, t_type>::get(t_map_point_2d const& point) const
+{
+	assert(point.row >= 0 && point.row < get_size() && point.column >= get_row_start( point.row ) && point.column < get_row_end( point.row ));
+	assert(m_levels == 1);
+	return m_values[point.column + get_row_offset(point.row)];
+}
+
+template <class t_base, class t_type>
+t_type& t_basic_isometric_map<t_base, t_type>::get(t_level_map_point_2d const& point)
+{
+	assert(point.row >= 0 && point.row < get_size() && point.column >= get_row_start( point.row ) && point.column < get_row_end( point.row ));
+	assert(point.level >= 0 && point.level < m_levels);
+	return m_values[point.column + get_row_offset(point.row) + point.level * m_cell_count];
+}
+
+template <class t_base, class t_type>
+t_type const& t_basic_isometric_map<t_base, t_type>::get(t_level_map_point_2d const& point) const
+{
+	assert(point.row >= 0 && point.row < get_size() && point.column >= get_row_start( point.row ) && point.column < get_row_end( point.row ));
+	assert(point.level >= 0 && point.level < m_levels);
+	return m_values[point.column + get_row_offset(point.row) + point.level * m_cell_count];
+}
+
+template <class t_base, class t_type>
+int t_basic_isometric_map<t_base, t_type>::get_levels() const
+{
+	return m_levels;
+}
+
+template <class t_base, class t_type>
+bool t_basic_isometric_map<t_base, t_type>::is_valid(t_map_point_2d const& point) const
+{
+	return t_base::is_valid(point);
+}
+
+template <class t_base, class t_type>
+bool t_basic_isometric_map<t_base, t_type>::is_valid(t_level_map_point_2d const& point) const
+{
+	return point.level >= 0 && point.level < m_levels && t_base::is_valid(point);
+}
+
+template <class t_base, class t_type>
+void t_basic_isometric_map<t_base, t_type>::initialize(int size, int tile_height, int levels, t_type const& value)
+{
+	m_levels = levels;
+	t_base::initialize(size, tile_height);
+	m_values.resize(m_cell_count * levels, value);
+}
+
+template <class t_base, class t_type>
+void t_basic_isometric_map<t_base, t_type>::initialize(int size, int tile_height, t_screen_point const& view_size, t_type const& value)
+{
+	m_levels = 1;
+	t_base::initialize(size, tile_height, view_size);
+	m_values.resize(m_cell_count, value);
+}
+
+template <class t_base, class t_type>
+void t_basic_isometric_map<t_base, t_type>::initialize(t_screen_point const& view_size, int tile_height, t_type const& value)
+{
+	m_levels = 1;
+	t_base::initialize(view_size, tile_height);
+	m_values.resize(m_cell_count, value);
+}
+
+template <class t_base, class t_type>
+t_basic_isometric_map<t_base, t_type>::t_basic_isometric_map()
+	: m_levels(0)
+{
+}
+
+template <class t_base, class t_type>
+t_basic_isometric_map<t_base, t_type>::t_basic_isometric_map(int size, int levels, int tile_height, t_type const& value)
+{
+	initialize(size, tile_height, levels, value);
+}
+
+template <class t_base, class t_type>
+t_basic_isometric_map<t_base, t_type>::t_basic_isometric_map(int size, int tile_height, t_screen_point const& view_size, t_type const& value)
+{
+	initialize(size, tile_height, view_size, value);
+}
+
+template <class t_base, class t_type>
+t_basic_isometric_map<t_base, t_type>::t_basic_isometric_map(t_screen_point const& view_size, int tile_height, t_type const& value)
+{
+	initialize(view_size, tile_height, value);
+}
+
 template <class t_type>
 class t_isometric_map : public t_basic_isometric_map<t_isometric_tile_map_base, t_type>
 {
 	typedef t_basic_isometric_map<t_isometric_tile_map_base, t_type> t_base;
 
 public:
-	t_isometric_map()
-	{
-	}
-	t_isometric_map(int size, int levels, int tile_height, t_type const& value)
-		: t_base(size, levels, tile_height, value)
-	{
-	}
-	t_isometric_map(int size, int tile_height, t_screen_point const& view_size, t_type const& value)
-		: t_base(size, tile_height, view_size, value)
-	{
-	}
-	t_isometric_map(t_screen_point const& view_size, int tile_height, t_type const& value)
-		: t_base(view_size, tile_height, value)
-	{
-	}
+	t_isometric_map();
+	t_isometric_map(int size, int levels, int tile_height, t_type const& value);
+	t_isometric_map(int size, int tile_height, t_screen_point const& view_size, t_type const& value);
+	t_isometric_map(t_screen_point const& view_size, int tile_height, t_type const& value);
 };
+
+template <class t_type>
+t_isometric_map<t_type>::t_isometric_map()
+{
+}
+
+template <class t_type>
+t_isometric_map<t_type>::t_isometric_map(int size, int levels, int tile_height, t_type const& value)
+	: t_base(size, levels, tile_height, value)
+{
+}
+
+template <class t_type>
+t_isometric_map<t_type>::t_isometric_map(int size, int tile_height, t_screen_point const& view_size, t_type const& value)
+	: t_base(size, tile_height, view_size, value)
+{
+}
+
+template <class t_type>
+t_isometric_map<t_type>::t_isometric_map(t_screen_point const& view_size, int tile_height, t_type const& value)
+	: t_base(view_size, tile_height, value)
+{
+}
 
 template <class t_type>
 class t_isometric_vertex_map : public t_basic_isometric_map<t_isometric_vertex_map_base, t_type>
@@ -257,21 +313,33 @@ class t_isometric_vertex_map : public t_basic_isometric_map<t_isometric_vertex_m
 	typedef t_basic_isometric_map<t_isometric_vertex_map_base, t_type> t_base;
 
 public:
-	t_isometric_vertex_map()
-	{
-	}
-	t_isometric_vertex_map(int size, int levels, int tile_height, t_type const& value)
-		: t_base(size, levels, tile_height, value)
-	{
-	}
-	t_isometric_vertex_map(int size, int tile_height, t_screen_point const& view_size, t_type const& value)
-		: t_base(size, tile_height, view_size, value)
-	{
-	}
-	t_isometric_vertex_map(t_screen_point const& view_size, int tile_height, t_type const& value)
-		: t_base(view_size, tile_height, value)
-	{
-	}
+	t_isometric_vertex_map();
+	t_isometric_vertex_map(int size, int levels, int tile_height, t_type const& value);
+	t_isometric_vertex_map(int size, int tile_height, t_screen_point const& view_size, t_type const& value);
+	t_isometric_vertex_map(t_screen_point const& view_size, int tile_height, t_type const& value);
 };
+
+template <class t_type>
+t_isometric_vertex_map<t_type>::t_isometric_vertex_map()
+{
+}
+
+template <class t_type>
+t_isometric_vertex_map<t_type>::t_isometric_vertex_map(int size, int levels, int tile_height, t_type const& value)
+	: t_base(size, levels, tile_height, value)
+{
+}
+
+template <class t_type>
+t_isometric_vertex_map<t_type>::t_isometric_vertex_map(int size, int tile_height, t_screen_point const& view_size, t_type const& value)
+	: t_base(size, tile_height, view_size, value)
+{
+}
+
+template <class t_type>
+t_isometric_vertex_map<t_type>::t_isometric_vertex_map(t_screen_point const& view_size, int tile_height, t_type const& value)
+	: t_base(view_size, tile_height, value)
+{
+}
 
 #endif

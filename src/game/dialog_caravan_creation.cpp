@@ -1062,7 +1062,7 @@ void t_dialog_caravan_creation::update_location(int index)
 	m_visible_locations[index].highlighted_frame->set_visible(m_visible_locations[index].index == m_selection[m_location_type]);
 }
 
-// Not exact: the inliner stops at another place; the statements agree with the debug build.
+
 VA(0x0068f1f0, 0x184f)
 void t_dialog_caravan_creation::update_text_and_creators()
 {
@@ -1094,12 +1094,16 @@ void t_dialog_caravan_creation::update_text_and_creators()
 		{
 			case k_reachable:
 				if (days == 1)
+				{
 					m_text->set_text(replace_keywords(k_text_reachable_1_day, "%origin", origin->get_name(), "%destination",
 					                                  destination->get_name()));
+				}
 				else
+				{
 					m_text->set_text(replace_keywords(k_text_reachable_multiple_days, "%origin", origin->get_name(),
 					                                  "%destination", destination->get_name(), "%days",
 					                                  format_string("%d", days)));
+				}
 				is_reachable = true;
 				break;
 			case k_blocked_by_enemy:
@@ -1138,7 +1142,9 @@ void t_dialog_caravan_creation::update_text_and_creators()
 				m_visiting_army->place(*m_map, point);
 			}
 			else
+			{
 				m_new_army = 0;
+			}
 		}
 
 		bool has_two_armies = m_visiting_army.get() != 0 && origin->get_owner_number() == player_number;
@@ -1199,7 +1205,7 @@ void t_dialog_caravan_creation::update_text_and_creators()
 		result = get_travel_time_from_origin(m_selection[m_location_type], days);
 
 		int                     count = dwelling->get_population();
-		t_creature_type         type = static_cast<t_creature_type>(dwelling->get_major_subtype());
+		t_creature_type         type = dwelling->get_creature_type();
 		t_creature              creature(type, count);
 		t_hero_keyword_replacer replacer;
 		bool                    can_buy;
@@ -1215,9 +1221,13 @@ void t_dialog_caravan_creation::update_text_and_creators()
 				if (count <= 0)
 				{
 					if (days == 1)
+					{
 						m_buy_text->set_text(replacer(k_text_buy_none_1_day));
+					}
 					else
+					{
 						m_buy_text->set_text(replacer(k_text_buy_none_multiple_days));
+					}
 					can_buy = false;
 				}
 				else
@@ -1225,36 +1235,56 @@ void t_dialog_caravan_creation::update_text_and_creators()
 					if (count == 1)
 					{
 						if (days == 1)
+						{
 							m_buy_text->set_text(replacer(k_text_buy_one_1_day));
+						}
 						else
+						{
 							m_buy_text->set_text(replacer(k_text_buy_one_multiple_days));
+						}
 					}
 					else
 					{
 						if (days == 1)
+						{
 							m_buy_text->set_text(replacer(k_text_buy_multiple_1_day));
+						}
 						else
+						{
 							m_buy_text->set_text(replacer(k_text_buy_multiple_multiple_days));
+						}
 					}
 					can_buy = true;
 				}
 				break;
 			case k_blocked_by_enemy:
 				if (count <= 0)
+				{
 					m_buy_text->set_text(replacer(k_text_buy_none_blocked_by_enemy));
+				}
 				else if (count == 1)
+				{
 					m_buy_text->set_text(replacer(k_text_buy_one_blocked_by_enemy));
+				}
 				else
+				{
 					m_buy_text->set_text(replacer(k_text_buy_multiple_blocked_by_enemy));
+				}
 				can_buy = false;
 				break;
 			case k_unreachable:
 				if (count <= 0)
+				{
 					m_buy_text->set_text(replacer(k_text_buy_none_permanently_blocked));
+				}
 				else if (count == 1)
+				{
 					m_buy_text->set_text(replacer(k_text_buy_one_permanently_blocked));
+				}
 				else
+				{
 					m_buy_text->set_text(replacer(k_text_buy_multiple_permanently_blocked));
+				}
 				can_buy = false;
 				break;
 			default:

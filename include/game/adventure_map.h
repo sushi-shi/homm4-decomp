@@ -668,6 +668,7 @@ protected:
 	void choose_next_month_creature();
 	void create_shroud_transition_maps();
 	bool read_shroud_transition_maps(std::streambuf& stream, int version);
+	void rebuild_shroud_transitions(); // creates the maps too
 	void rebuild_shroud_transitions(int team);
 	bool write_shroud_transition_maps(std::streambuf& stream) const;
 	void do_new_month();

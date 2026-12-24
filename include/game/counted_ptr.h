@@ -75,13 +75,16 @@ protected:
 	t_counted_object const* m_object;
 };
 
-// Evidence: the members are defined behind the class. Inside it the compiler would complete t_type, and write the virtual members of
-// a handler, before the function templates that the executable has in front of them.
+// Evidence: only the default constructor is defined in the class. With the others in it the compiler would complete t_type, and write
+// the virtual members of a handler, before the function templates that the executable has in front of them. The clone functions of
+// the script actions know already that the default constructor throws nothing.
 template <class t_type>
 class t_counted_ptr : public t_counted_ptr_base
 {
 public:
-	t_counted_ptr();
+	t_counted_ptr()
+	{
+	}
 	t_counted_ptr(t_type* object);
 	// This compiler takes the template only in front of the copy constructor.
 	template <class t_other_type>
@@ -99,11 +102,6 @@ public:
 	t_type* operator->() const;
 	operator t_type*() const;
 };
-
-template <class t_type>
-t_counted_ptr<t_type>::t_counted_ptr()
-{
-}
 
 template <class t_type>
 t_counted_ptr<t_type>::t_counted_ptr(t_type* object)
@@ -160,7 +158,9 @@ template <class t_type>
 class t_counted_const_ptr : public t_counted_ptr_base
 {
 public:
-	t_counted_const_ptr();
+	t_counted_const_ptr()
+	{
+	}
 	t_counted_const_ptr(t_type const* object);
 	t_counted_const_ptr(t_counted_ptr<t_type> const& other);
 	t_counted_const_ptr(t_counted_const_ptr const& other);
@@ -174,11 +174,6 @@ public:
 	t_type const* operator->() const;
 	operator t_type const*() const;
 };
-
-template <class t_type>
-t_counted_const_ptr<t_type>::t_counted_const_ptr()
-{
-}
 
 template <class t_type>
 t_counted_const_ptr<t_type>::t_counted_const_ptr(t_type const* object)

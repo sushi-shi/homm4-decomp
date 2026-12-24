@@ -68,9 +68,10 @@ namespace
 
 		if (left_name < right_name)
 			return k_less;
-		if (left_name > right_name)
+		else if (left_name > right_name)
 			return k_greater;
-		return k_equal;
+		else
+			return k_equal;
 	}
 }
 

@@ -27,6 +27,8 @@
 #include "text_window.h"
 #include "va.h"
 
+#include <assert.h>
+
 namespace
 {
 	enum t_temple_result
@@ -293,6 +295,7 @@ bool t_random_temple::preplacement(t_adventure_map& map, int pass)
 		case t_linkage_data::k_link_unknown:
 			return true;
 		default:
+			assert(false);
 			m_alignment = random(k_town_might);
 			break;
 	}

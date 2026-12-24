@@ -122,8 +122,8 @@ void t_high_score_dialog::t_impl::initialize()
 	t_screen_rect       rect;
 	t_help_block const& shared_help = get_help_block("shared");
 	t_help_block const& help = get_help_block("high_score");
-	t_bitmap_layer*     layer;
-	t_button*           button;
+	t_bitmap_layer const* layer;
+	t_button*             button;
 
 	layer = m_layout->find("reset_button");
 	button = new t_button(g_large_button.get(), layer->get_rect().top_left(), m_dialog, k_text_reset);

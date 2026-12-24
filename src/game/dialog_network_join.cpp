@@ -219,7 +219,7 @@ inline void t_network_join::move_selection()
 		m_selection->move(m_row_positions[m_selected_row]);
 }
 
-// Not exact: the original calls the second assignment of a counted pointer that we inline.
+// Not exact: one more call below m_selection is needed, and the limits end early as in t_network_setup::initialize.
 VA(0x006cf720, 0x6cd)
 t_network_join::t_network_join(t_window* parent)
 	: t_window(k_invisible, parent)

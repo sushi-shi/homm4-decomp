@@ -2391,24 +2391,24 @@ void t_battlefield::end_ranged_attack(int attacks)
 		t_combat_creature_list targets = get_area_targets(m_target_position, *m_acting_creature);
 
 		if (targets.empty())
-			m_acting_creature->clear_spell(k_spell_berserk, t_combat_action_message());
-		else
 		{
-			add_action(handler, false);
-			begin_area_effect_attack(*m_acting_creature, m_target_position, false);
+			m_acting_creature->clear_spell(k_spell_berserk, t_combat_action_message());
+			return;
 		}
+		add_action(handler, false);
+		begin_area_effect_attack(*m_acting_creature, m_target_position, false);
 		return;
 	}
 
 	t_combat_creature* target = dynamic_cast<t_combat_creature*>(m_target.get());
 
 	if (target->get_number() <= 0)
-		m_acting_creature->clear_spell(k_spell_berserk, t_combat_action_message());
-	else
 	{
-		add_action(handler, false);
-		begin_ranged_attack(*m_acting_creature, *target, false);
+		m_acting_creature->clear_spell(k_spell_berserk, t_combat_action_message());
+		return;
 	}
+	add_action(handler, false);
+	begin_ranged_attack(*m_acting_creature, *target, false);
 }
 
 VA(0x00569e80, 0xb6)

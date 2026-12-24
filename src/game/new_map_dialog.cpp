@@ -389,20 +389,19 @@ static std::string get_map_type_help_name(t_map_header const& header)
 static void move_column(t_window* window, int x, int width, bool is_centered)
 {
 	if (x < 0)
-	{
 		window->set_visible(false);
-		return;
+	else
+	{
+		t_window*     parent = window->get_parent();
+		t_screen_rect rect = parent->to_client(window->get_screen_rect());
+
+		if (is_centered)
+			x += (width - rect.width()) / 2;
+		rect.right = x + rect.width();
+		rect.left = x;
+		window->move(rect, true);
+		window->set_visible(true);
 	}
-
-	t_window*     parent = window->get_parent();
-	t_screen_rect rect = parent->to_client(window->get_screen_rect());
-
-	if (is_centered)
-		x += (width - rect.width()) / 2;
-	rect.right = x + rect.width();
-	rect.left = x;
-	window->move(rect, true);
-	window->set_visible(true);
 }
 
 VA(0x007b0680, 0x242)
@@ -617,9 +616,9 @@ void t_new_map_item::set(t_new_map_file_info const& info)
 	}
 
 	// The new pictures have the same middle.
-	difficulty_point += t_screen_point(-(m_difficulty_window->get_width() / 2), 0);
+	difficulty_point.x += -(m_difficulty_window->get_width() / 2);
 	m_difficulty_window->move(m_difficulty_window->to_parent(difficulty_point));
-	map_type_point += t_screen_point(-(m_map_type_window->get_width() / 2), 0);
+	map_type_point.x += -(m_map_type_window->get_width() / 2);
 	m_map_type_window->move(m_map_type_window->to_parent(map_type_point));
 }
 

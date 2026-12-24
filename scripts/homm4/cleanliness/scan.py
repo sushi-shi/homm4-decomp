@@ -103,6 +103,16 @@ def destroys(type_) -> bool:
     return any(part.kind == K.DESTRUCTOR or part.kind == K.CXX_BASE_SPECIFIER and destroys(part.type) for part in parts)
 
 
+def leaves_code(cursor) -> bool:
+    if cursor.kind == K.CXX_NEW_EXPR:
+        return True
+    if cursor.kind == K.CALL_EXPR and (called := cursor.referenced) is not None:
+        called = called.specialized_template or called
+        if called.kind != K.CONSTRUCTOR and called.get_definition() is None:
+            return True
+    return any(map(leaves_code, cursor.get_children()))
+
+
 def needless(cursor) -> str | None:
     """Why this cast could go: the value has the type already, or enum_operators.h has a function for the step."""
     inner = [strip(child) for child in cursor.get_children() if child.kind.is_expression()]
@@ -127,9 +137,9 @@ class Scan:
         for cursor in self.unit.cursor.get_children():
             if cursor.location.file and cursor.location.file.name in self.files:
                 self.walk(cursor, [])
-        for variable, function, reads in self.locals.values():
+        for variable, function, reads, values in self.locals.values():
             if not reads:
-                self.only_set(variable, function)
+                self.only_set(variable, function, values)
 
     def text(self, cursor) -> str:
         """The source between the ends of a cursor."""
@@ -329,15 +339,23 @@ class Scan:
             if strip(target) == cursor and above[-2 if above[-1] == parent else -3].kind in NESTED:
                 if self.text(target) == self.text(value):
                     self.site(DEVICE, "self-assignment", parent)
+                found[3].append(value)
                 return
         found[2].append(cursor)
 
-    def only_set(self, variable, function) -> None:
-        """A local that nothing reads. One that gets a value and has a destructor can be there for what that does at the end."""
-        text, line = self.text(function), self.lines[variable.location.file.name][variable.location.line - 1]
+    def only_set(self, variable, function, values: list) -> None:
+        """A local that nothing reads and that leaves nothing in the code. A `new` and the call of a function whose body is out of
+        sight stay there and prove the statement; an object with a value and a destructor can be there for what that does at the end."""
+        line = self.lines[variable.location.file.name][variable.location.line - 1]
+        code = re.sub(r'"(\\.|[^"\\\n])*"|//[^\n]*', "", self.text(function))
+        # An assert is empty here, and clang drops what it cannot resolve: the name in the text without a place in the tree.
+        seen = sum(1 + len(reads) + len(sets) for other, body, reads, sets in self.locals.values()
+                   if other.spelling == variable.spelling and body == function)
         guard = (variable.type.get_canonical().kind == T.RECORD and not bare(variable.type).startswith("std::")
                  and re.search(r"[(=]", self.text(variable)) is not None and destroys(variable.type))
-        if guard or "Dead in retail" in line or re.search(rf"\bassert\([^;]*\b{variable.spelling}\b", text):
+        if guard or any(map(leaves_code, [variable, *values])) or "Dead in retail" in line:
+            return
+        if len(re.findall(rf"(?<![.\w])(?<!->){variable.spelling}\b", code)) > seen:
             return
         self.site(DEVICE, "only set", variable)
 
@@ -439,7 +457,7 @@ class Scan:
         inside = any(parent.kind == K.COMPOUND_STMT for parent in above)
         if inside and cursor.spelling and above[-1].kind != K.CXX_CATCH_STMT and cursor.storage_class not in (cindex.StorageClass.STATIC, cindex.StorageClass.EXTERN):
             owner = next(parent for parent in above if parent.kind == K.COMPOUND_STMT)
-            self.locals[cursor.hash] = (cursor, owner, [])
+            self.locals[cursor.hash] = (cursor, owner, [], [])
         start = next((child for child in cursor.get_children() if child.kind.is_expression()), None)
         in_source = cursor.location.file.name.endswith(".cpp")
         if cursor.storage_class == cindex.StorageClass.EXTERN and in_source and start is None:

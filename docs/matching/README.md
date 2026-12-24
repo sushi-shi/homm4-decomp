@@ -178,7 +178,7 @@ of a `memset` were `dest_shift = 0;`. A loop further down had 14 bytes more ther
 | Flag | Result |
 |---|---|
 | `/O2` | needed; with `/O1` nearly every function differs |
-| `/Ob2` | needed: the initializer at `0x004024b0` contains the function it would otherwise jump to |
+| `/Ob2` | needed: the initializer at `0x004024b0` contains the function it would otherwise jump to. `creature_array` alone has `/Ob1`: its initializer at `0x00642bf0` jumps to that function, no call of an ordinary function is replaced by a copy, and its functions agree only so. No other initializer of the game has such a jump |
 | `/GX`, `/GR` | needed: exception handlers; type records in front of the vftables |
 | `/MT` | the static runtime is in the executable; `/MD` gives other code. `/ML` gives the same code here |
 | `/Oi` (part of `/O2`) | needed: `strlen` is expanded |

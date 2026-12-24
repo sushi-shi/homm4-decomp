@@ -11,6 +11,15 @@
 
 class t_adventure_frame;
 
+struct t_bitmap_cursor
+{
+	t_bitmap_cursor();
+	~t_bitmap_cursor();
+
+private:
+	char m_unknown_0[8]; // two references that are counted
+};
+
 class t_adventure_map_window_base
 {
 public:
@@ -27,7 +36,41 @@ private:
 class t_adventure_map_window : public t_adventure_map_window_base
 {
 public:
+	t_bitmap_cursor const& get_activate_cursor() const
+	{
+		return use_boat_cursors() ? m_boat_activate_cursor : m_activate_cursor;
+	}
+	t_bitmap_cursor const& get_attack_cursor() const
+	{
+		return m_attack_cursor;
+	}
+	t_bitmap_cursor const& get_move_cursor() const
+	{
+		return use_boat_cursors() ? m_boat_move_cursor : m_move_cursor;
+	}
+	t_bitmap_cursor const& get_normal_cursor() const
+	{
+		return m_normal_cursor;
+	}
+	t_bitmap_cursor const& get_transfer_cursor() const
+	{
+		return m_transfer_cursor;
+	}
 	bool halt_movement();
+	bool use_boat_cursors() const;
+
+private:
+	char            m_unknown_e0[4];
+	t_bitmap_cursor m_activate_cursor;
+	t_bitmap_cursor m_boat_activate_cursor;
+	char            m_unknown_f4[8];
+	t_bitmap_cursor m_attack_cursor;
+	char            m_unknown_104[0x20];
+	t_bitmap_cursor m_normal_cursor;
+	t_bitmap_cursor m_move_cursor;
+	t_bitmap_cursor m_boat_move_cursor;
+	char            m_unknown_13c[0x10];
+	t_bitmap_cursor m_transfer_cursor;
 };
 
 #endif

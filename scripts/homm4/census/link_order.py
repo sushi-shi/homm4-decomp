@@ -43,6 +43,8 @@ FENCE = re.compile(rb"\x8a\x0d(....)\xb0\x01\x84\xc8\x75\x08\x0a\xc8\x88\x0d\1\x
 #: The same for several statics: mov al, [guard]; push ebx; mov bl, 1; test; jne; or; mov [guard], al; push; call; ...
 SEVERAL = re.compile(rb"\xa0....\x53\xb3\x01\x84.\x75\x07\x0a\xc3\xa2....\x68....\xe8....(?:\xa0....\x83\xc4\x04"
                      rb"\x84.\x75\x07\x0a\xc3\xa2....\x68....\xe8....)*\x83\xc4\x04\x5b\xc3", re.S)
+#: The same of creature_array, the one object of /Ob1: there the calls of atexit stand in functions of their own.
+CALLED = re.compile(rb"\xa0....\x53\xb3\x01(?:(?:\xa0....)?\x84.\x75\x07\x0a.\xa2....\xe8....)+\x5b\xc3", re.S)
 #: The class names of an unnamed namespace hold the path of the source file.
 SCOPE = re.compile(rb"\.\?A[^\0]*?game\\(\w+)\.\w+?\d+@[^\0]*\0", re.I)
 
@@ -80,7 +82,8 @@ def later_rounds(image: Pe, posts: list[int]) -> set[int]:
     found: set[int] = set()
     for before, rva in zip(table, table[1:]):
         code = image.read(rva, sizes[rva])
-        if (before in posts or before in found) and rva not in posts and (FENCE.fullmatch(code) or SEVERAL.fullmatch(code)):
+        if (before in posts or before in found) and rva not in posts and any(
+                form.fullmatch(code) for form in (FENCE, SEVERAL, CALLED)):
             found.add(rva)
     return found
 

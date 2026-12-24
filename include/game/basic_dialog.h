@@ -46,6 +46,7 @@ public:
 	void add_defense(int amount);
 	void add_display_window(t_window* window, std::string const& caption);
 	void add_experience(int experience, t_hero* hero);
+	void add_experience_icon();
 	void add_luck(int amount);
 	void add_material(t_material material, int count, bool flag, bool per_day);
 	void add_materials(t_material_array const& materials, bool flag);

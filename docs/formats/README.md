@@ -88,7 +88,7 @@ Outside the archives:
 | `high_scores.dat` | `read_high_scores_file` 0x007433a0 | `homm4-resource` | yes |
 | `*.aop` | the campaign editor, `campaign_editor.exe` 0x0042d5e0 | `homm4-map` | |
 | `default.pbg` | the campaign editor, 0x0060d8d0 | `homm4-map` | |
-| saved games | not looked up yet | | |
+| saved games | the `read` functions of the objects; [the first classes](saved-games.md) | | |
 
 heroes4.exe does not name the files of the editor.
 

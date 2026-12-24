@@ -21,6 +21,20 @@ game_o2_ob2_mt_gx_gr = [
   "/Fpprecompiled.pch",
 ]
 
+# The same without copies of functions that are not inline.
+game_o2_ob1_mt_gx_gr = [
+  "/nologo",
+  "/c",
+  "/O2",
+  "/Ob1",
+  "/GX",
+  "/GR",
+  "/MT",
+  "/DNDEBUG",
+  "/Yuprecompiled.h",
+  "/Fpprecompiled.pch",
+]
+
 # The same for the one source that makes the precompiled header.
 game_o2_ob2_mt_gx_gr_yc = [
   "/nologo",
@@ -62,6 +76,7 @@ game_od_gz_mtd_gx_gr = [
 # What the debug build used in place of each set of flags.
 [debug]
 game_o2_ob2_mt_gx_gr = "game_od_gz_mtd_gx_gr"
+game_o2_ob1_mt_gx_gr = "game_od_gz_mtd_gx_gr"
 game_o2_ob2_mt_gx_gr_yc = "game_od_gz_mtd_gx_gr"
 zlib_o2_mt_fastcall_c = "zlib_o2_mt_fastcall_c"
 
@@ -1132,4 +1147,29 @@ flags = "game_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "adv_object_type"
 source = "src/game/adv_object_type.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "creature_array"
+source = "src/game/creature_array.cpp"
+flags = "game_o2_ob1_mt_gx_gr"
+
+[[unit]]
+unit = "player"
+source = "src/game/player.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "owned_adv_object"
+source = "src/game/owned_adv_object.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "owned_scriptable_adv_object"
+source = "src/game/owned_scriptable_adv_object.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "army"
+source = "src/game/army.cpp"
 flags = "game_o2_ob2_mt_gx_gr"

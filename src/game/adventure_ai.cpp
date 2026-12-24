@@ -3991,6 +3991,10 @@ float t_creature_purchaser::do_best_purchase()
 				bool              is_empty = place.get_creature_type() == k_creature_none && place.get_const_hero() == 0;
 				bool              can_add = place.can_add(option->type);
 
+				// What stands there goes to the other army.
+				if (!is_empty && !can_add
+				    && (m_other.get() == 0 || !m_other->can_add(place.get_creature_type())))
+					continue;
 				if (is_empty || !can_add)
 				{
 					if (is_empty)
@@ -3999,9 +4003,6 @@ float t_creature_purchaser::do_best_purchase()
 							continue;
 						tried_empty_place = true;
 					}
-					// What stands there goes to the other army.
-					else if (m_other.get() == 0 || !m_other->can_add(place.get_creature_type()))
-						continue;
 					m_army->swap(stack, i);
 
 					float value = m_army->ai_value() - old_value;

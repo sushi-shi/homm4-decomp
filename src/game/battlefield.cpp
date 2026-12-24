@@ -136,11 +136,11 @@ int get_area_attack_radius(t_combat_creature const& creature)
 	switch (creature.get_creature_type())
 	{
 	case k_creature_catapult:
-		return 80;
+		return 128;
 	case k_creature_cyclops:
 	case k_creature_gargantuan:
 	case k_creature_none:
-		return 128;
+		return 80;
 	default:
 		return 0;
 	}
@@ -4261,7 +4261,7 @@ static void reset_wands(t_combat_creature& creature)
 			t_artifact_prop::t_spell_charges_base* charges = dynamic_cast<t_artifact_prop::t_spell_charges_base*>(effect->get());
 
 			if (charges != 0)
-				charges->reset();
+				charges->reset_spell_points();
 		}
 	}
 }
@@ -4408,10 +4408,11 @@ bool t_battlefield::is_computer_controlled(t_combat_creature const& creature) co
 VA(0x005738a0, 0x1d7)
 void t_battlefield::get_berserk_targets(t_combat_creature const& creature, t_combat_creature_list& result) const
 {
+	t_attack_angle                         angle;
 	t_combat_creature_list::const_iterator position;
 	int                                    best_cost;
 
-	for (position = m_creatures.begin(); position != m_creatures.end(); ++position)
+	for (position = m_creatures.begin(); position != m_creatures.end(); position++)
 	{
 		t_combat_creature* target = *position;
 
@@ -4426,9 +4427,7 @@ void t_battlefield::get_berserk_targets(t_combat_creature const& creature, t_com
 
 		if (angles.empty())
 			continue;
-
-		t_attack_angle angle = *angles.get_closest();
-
+		angle = *angles.get_closest();
 		if (!result.empty())
 		{
 			if (best_cost < angle.path_cost)
@@ -4997,9 +4996,9 @@ void t_battlefield::resolve_attacks()
 {
 	std::list<t_attack>::iterator attack;
 
-	for (attack = m_attacks.begin(); attack != m_attacks.end(); ++attack)
+	for (attack = m_attacks.begin(); attack != m_attacks.end(); attack++)
 		attack->resolve();
-	for (attack = m_attacks.begin(); attack != m_attacks.end(); ++attack)
+	for (attack = m_attacks.begin(); attack != m_attacks.end(); attack++)
 		attack->check_vampirism();
 	m_attacks.clear();
 }
@@ -5174,9 +5173,8 @@ t_player_color t_battlefield::get_player_color(bool defender) const
 VA(0x005768d0, 0xd9)
 t_combat_creature_list t_battlefield::get_area_targets(t_map_point_2d const& point, t_combat_creature const& attacker) const
 {
-	int             radius = attacker.get_area_attack_radius();
-	t_creature_type type = attacker.get_creature_type();
-	bool            is_fire = type == k_creature_none || type == k_creature_catapult;
+	int  radius = get_area_attack_radius(attacker);
+	bool is_fire = is_hero_or_catapult(attacker);
 
 	return get_area_targets(point, radius, is_fire);
 }
@@ -5211,13 +5209,13 @@ VA(0x00576bd0, 0xc7)
 void t_battlefield::select_targets(t_combat_creature_list const& targets)
 {
 	t_combat_creature_list::iterator       position = m_selected_creatures.begin();
+	t_combat_creature_list::iterator       current;
 	t_combat_creature_list::iterator       stop = m_selected_creatures.end();
 	t_combat_creature_list::const_iterator target;
 
 	while (position != stop)
 	{
-		t_combat_creature_list::iterator current = position++;
-
+		current = position++;
 		if (std::find(targets.begin(), targets.end(), *current) != targets.end())
 			continue;
 		(*current)->set_selection_shadow(false);
@@ -5258,13 +5256,13 @@ t_combat_creature_list t_battlefield::get_resurrection_targets(t_screen_point co
 {
 	t_combat_creature_list           result;
 	t_combat_creature_list::iterator position;
+	t_combat_creature_list::iterator current;
 
 	result = get_creatures_with_casualties(point, !defender, defender);
 	position = result.begin();
 	while (position != result.end())
 	{
-		t_combat_creature_list::iterator current = position++;
-
+		current = position++;
 		if (!can_place(**current, (*current)->get_cell_position()) || !can_affect(*m_acting_creature, spell, **current))
 			result.erase(current);
 	}
@@ -5340,7 +5338,11 @@ void t_battlefield::place_obstacle(t_combat_object_model_cache const& model, t_m
 	bool is_single = model.get()->get_segments().size() == 1;
 
 	if (is_single)
-		place_object(new t_stationary_combat_object(*this, model, true), position);
+	{
+		t_stationary_combat_object* object = new t_stationary_combat_object(*this, model, true);
+
+		place_object(object, position);
+	}
 	else
 	{
 		t_counted_ptr<t_compound_object> object = new t_compound_object(model);
@@ -5406,9 +5408,10 @@ t_combat_creature_list t_battlefield::get_creatures_with_casualties(t_screen_poi
 VA(0x00577960, 0x9d)
 t_stationary_combat_object* t_battlefield::get_tower(t_map_point_2d const& position, t_combat_footprint const& footprint) const
 {
+	t_map_point_2d offset;
 	int            size = footprint.get_size();
 	bool const*    cell = footprint.get();
-	t_map_point_2d offset;
+	t_map_point_2d point;
 
 	for (offset.row = 0; offset.row < size; offset.row++)
 	{
@@ -5416,9 +5419,7 @@ t_stationary_combat_object* t_battlefield::get_tower(t_map_point_2d const& posit
 		{
 			if (!*cell++)
 				continue;
-
-			t_map_point_2d point = position + offset;
-
+			point = position + offset;
 			if (!is_valid(point))
 				continue;
 
@@ -5445,7 +5446,7 @@ bool t_battlefield::gate_is_blocked() const
 	{
 		for (cell.column = rect.left(); cell.column < rect.right(); cell.column++)
 		{
-			if (get_creature(cell) != 0)
+			if (m_map.get(cell).get_creature() != 0)
 				return true;
 		}
 	}
@@ -5570,10 +5571,10 @@ VA(0x00577f60, 0x5d)
 int t_battlefield::get_active_creature_count(bool defender) const
 {
 	t_combat_creature_list::const_iterator stop = m_creatures.end();
-	t_combat_creature_list::const_iterator position;
+	t_combat_creature_list::const_iterator position = m_creatures.begin();
 	int                                    result = 0;
 
-	for (position = m_creatures.begin(); position != stop; ++position)
+	for (; position != stop; ++position)
 	{
 		t_combat_creature const* creature = *position;
 
@@ -6079,10 +6080,10 @@ bool t_battlefield::can_retreat(bool defender, std::string* text) const
 		if (shackles_of_war_present(text))
 			return false;
 
+		t_combat_creature_list::const_iterator position;
 		t_combat_creature_list::const_iterator stop = m_creatures.end();
-		t_combat_creature_list::const_iterator position = m_creatures.begin();
 
-		for (; position != stop; ++position)
+		for (position = m_creatures.begin(); position != stop; ++position)
 		{
 			t_combat_creature* creature = *position;
 
@@ -6226,12 +6227,12 @@ bool t_battlefield::is_in_castle(t_map_point_2d const& position) const
 VA(0x0057b820, 0x83)
 int t_battlefield::get_wall_thickness() const
 {
-	t_stationary_combat_object_list::const_iterator position;
+	t_stationary_combat_object_list::const_iterator position = m_stationary_objects.begin();
 	t_stationary_combat_object_list::const_iterator stop = m_stationary_objects.end();
 	bool                                            is_found = false;
 	int                                             result;
 
-	for (position = m_stationary_objects.begin(); position != stop; ++position)
+	for (; position != stop; ++position)
 	{
 		t_stationary_combat_object* object = *position;
 
@@ -6240,7 +6241,7 @@ int t_battlefield::get_wall_thickness() const
 
 		t_compound_object* compound_object = object->get_compound_object();
 		int                thickness
-			= (compound_object != 0 ? compound_object->get_cell_rect() : object->get_cell_rect()).height();
+			= compound_object != 0 ? compound_object->get_cell_rect().height() : object->get_cell_rect().height();
 
 		if (!is_found || thickness <= result)
 		{
@@ -6278,8 +6279,9 @@ VA(0x0057ba40, 0x41)
 t_difficulty t_battlefield::get_difficulty() const
 {
 	t_combat_context* context = m_combat_window->get_context();
+	t_adventure_map*  map = context->get_adventure_map();
 
-	return context->get_adventure_map()->get_player_difficulty();
+	return map->get_player_difficulty();
 }
 
 VA(0x0057ba90, 0x43)

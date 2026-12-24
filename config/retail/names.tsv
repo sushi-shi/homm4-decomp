@@ -65,7 +65,7 @@ rva	kind	unit	name
 0x187c30	function	battlefield_window	??1t_battle_view_cells@@QAE@XZ
 0x18d420	function	-	?bink_exists@@YA_NV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
 0x1a9740	function	-	??1t_position@t_campaign_position_choice@@QAE@XZ
-0x1a9a40	function	campaign_file_header	??1t_resource_directory@@QAE@XZ
+0x1a9a40	function	-	??1t_resource_directory@@QAE@XZ
 0x1a9c10	function	campaign_file_header	??1?$t_abstract_cache@Vt_cross_campaign_carryover@@@@UAE@XZ
 0x1ac0c0	function	campaign_file_header	?get@?$t_abstract_cache@Vt_cross_campaign_carryover@@@@QBE?AV?$t_cached_ptr@Vt_cross_campaign_carryover@@@@PAVt_progress_handler@@@Z
 0x1ac260	function	campaign_file_header	??1?$t_cached_ptr@Vt_cross_campaign_carryover@@@@QAE@XZ
@@ -139,6 +139,7 @@ rva	kind	unit	name
 0x244960	function	creature_array_window	??0t_creature_windows@t_creature_array_window@@QAE@XZ
 0x3135e0	function	-	?s_strings@?1??get_string_vector@?%C:\Work\game\external_string.cpp1046215982@@YAAAV?$vector@U?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@V?$allocator@U?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@@2@@std@@XZ@$AV23@A
 0x3dcb50	function	-	?get_subimage_count@t_placed_event_trigger@@$4PPPPPPPM@A@BEHXZ
+0x3fec30	function	-	??0t_resource_directory@@QAE@XZ
 0x45f2f0	function	-	?get_spell_artifact_cost@@YAHW4t_artifact_type@@H@Z
 0x4d98c0	function	-	_MemInitDefaultPool@0
 0x247c20	data	-	?discard_argument@@YA?AV?$t_handler_1@H@@PAVt_handler_base@@@Z
@@ -298,7 +299,6 @@ rva	kind	unit	name
 0x3fc5b0	function	-	?send_combat_report@@YAXPAPAVt_creature_array@@PBHPBV1@W4t_combat_result@@PBVt_town@@AAY01V?$t_counted_ptr@Vt_creature_stack@@@@ABUt_combat_escape_data@@@Z
 0x3fcdb0	function	-	?post_process_combat_results@@YAXPAPAVt_creature_array@@PAPAVt_player@@PAV1@W4t_combat_result@@PAVt_window@@PBVt_town@@ABUt_combat_escape_data@@@Z
 0x3fd530	function	-	?post_process_apply_combat_surrender@@YAXPAPAVt_creature_array@@PAPAVt_player@@PAV1@W4t_combat_result@@ABUt_adv_map_point@@PAVt_window@@PAVt_town@@Vt_artifact_list@@_NPB_NAAV?$t_counted_ptr@Vt_army@@@@ABUt_combat_escape_data@@@Z
-0x3ff930	function	campaign_file_header	?add_resource_file@@YA_NPBDAAUt_resource_directory@@@Z
 0x40ab70	function	-	?get_new_army_ptr@t_combat_results_listener@@QBE?AV?$t_counted_ptr@Vt_army@@@@XZ
 0x40d470	function	-	??_Gt_saved_combat@@UAEPAXI@Z
 0x40d490	function	-	??1t_saved_combat@@UAE@XZ
@@ -831,8 +831,10 @@ rva	kind	unit	name
 0x6016e0	data	-	__TI3?AV?$t_constructor_failure@Vt_deflate_filter@@Vruntime_error@std@@@@
 0x601870	data	-	__TI3?AVt_data_error@t_inflate_filter@@
 0x601880	data	-	__TI1_N
+0x6275c8	data	-	__TI3?AV?$t_constructor_failure@Vt_directory_changer@@Vruntime_error@std@@@@
 0x663bf8	data	-	??_R0_N@8
 0x673074	data	-	?g_material_keywords@@3PAPBDA
+0x678cb4	data	resource_dir	??_C@_02JKAF@rb?$AA@
 0x67a520	data	-	??_R0?AVt_script_action_execution_context@@@8
 0x67a550	data	-	??_R0?AVt_adjust_spell_points_execution_context@?%C:\Work\game\script_adjust_cur_spell_points.cpp14077997@@@8
 0x67a850	data	-	??_R0?AVt_adjust_attribute_execution_context@?%C:\Work\game\script_adjust_hero_attribute.cpp165677264@@@8

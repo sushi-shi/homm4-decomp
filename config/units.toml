@@ -2156,3 +2156,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "default_heroes"
 source = "src/game/default_heroes.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "resource_dir"
+source = "src/game/resource_dir.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

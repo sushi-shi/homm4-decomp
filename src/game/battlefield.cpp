@@ -3452,7 +3452,10 @@ bool t_battlefield::get_attack_angle(t_screen_point point, t_attackable_object* 
 
 	t_abstract_combat_object const* object = target->get_object();
 	t_map_point_3d                  position = object->get_footprint_center();
-	t_screen_point                  center = subcell_to_screen_point(position);
+	t_screen_point                  center;
+
+	center = subcell_to_screen_point(position);
+
 	int                             y = (center.y - point.y) / 2;
 	int                             x = center.x - point.x;
 	int                             mouse_angle = 45 - int(atan2(double(y), double(x)) * -180.0 / k_pi);
@@ -3526,13 +3529,13 @@ t_combat_creature* t_battlefield::get_ranged_target(t_combat_creature const& cre
 
 	distance = position - start;
 
-	t_combat_creature* found = 0;
 	t_combat_creature* previous = 0;
 	int                own_step = 0;
 	int                previous_step = 0;
-	bool               has_wall = false;
 	int                first_wall_step = 0;
+	bool               has_wall = false;
 	int                last_wall_step = 0;
+	t_combat_creature* found = 0;
 	t_map_point_2d     cell;
 
 	length = abs(distance.row);
@@ -3558,10 +3561,8 @@ t_combat_creature* t_battlefield::get_ranged_target(t_combat_creature const& cre
 			        || obstacle->get_obstacle_type() == k_obstacle_castle_gate && !gate_is_open()))
 			{
 				if (!has_wall)
-				{
-					has_wall = true;
 					first_wall_step = i;
-				}
+				has_wall = true;
 				last_wall_step = i;
 			}
 			else if (result == k_ranged_result_clear)
@@ -4103,6 +4104,7 @@ void t_battlefield::get_impeded_angles(t_combat_creature const& creature, t_map_
 	t_combat_creature_list::const_iterator threat;
 	bool const*                            cell = footprint.get();
 	t_map_point_2d                         center;
+	t_map_point_2d                         other_center; // never used
 	bool                                   is_flying = creature.is_flying();
 	int                                    half_size;
 
@@ -4586,7 +4588,10 @@ void t_battlefield::choose_action()
 
 			if (ai_check_retreat(*this))
 				return;
-			ai.get_best_action()->perform_action();
+
+			t_counted_ptr<t_abstract_combat_ai_action> action = ai.get_best_action();
+
+			action->perform_action();
 		}
 	}
 	else if (m_state == k_combat_state_remote_turn)
@@ -4721,7 +4726,8 @@ static t_direction get_spell_direction(t_combat_creature const& caster, t_map_po
 {
 	int angle = get_angle(caster.get_footprint_center(), target);
 
-	return t_direction(((angle + 45) / 90 & 3) * 2);
+	angle = (angle + 45) / 90 & 3;
+	return t_direction(angle * 2);
 }
 
 VA(0x00574c60, 0x3a7)

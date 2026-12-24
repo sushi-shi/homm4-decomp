@@ -200,9 +200,9 @@ static t_external_string const k_text_other_army("right_click_title.other_army")
 VA(0x0053c480, 0x2226)
 void t_army_info_window::create_text_windows()
 {
-	t_pixel_24     shadow_color(200, 200, 200);
 	t_screen_rect  rect;
 	t_pixel_24     color(0, 0, 0);
+	t_pixel_24     shadow_color(200, 200, 200);
 	std::string    title;
 	t_army*        army = m_army->get_army();
 	t_text_window* window;
@@ -233,7 +233,7 @@ void t_army_info_window::create_text_windows()
 	rect = m_bitmaps->find("title")->get_rect();
 	window = new t_text_window(get_font(rect.height()), rect, m_background, title, color, false, false);
 	window->set_drop_shadow(true, shadow_color);
-	window->set_center_horizontal(true);
+	window->set_justification(k_justify_center);
 	rect = m_bitmaps->find("level")->get_rect();
 	m_level_text = new t_text_window(get_font(rect.height()), rect, m_background, "", color, false, false);
 	m_level_text->set_drop_shadow(true, shadow_color);

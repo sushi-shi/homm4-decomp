@@ -53,24 +53,6 @@ void t_adventure_event_set_owner::undo_event(t_adventure_map* map, t_saved_game_
 	set_owner(object, m_old_owner);
 }
 
-VA(0x0049cca0, 0xb6)
-bool t_adventure_event_set_owner::read(std::streambuf& stream, int version)
-{
-	m_kind = static_cast<t_object_kind>(get<int>(stream));
-	m_new_owner = get<int>(stream);
-	m_old_owner = get<int>(stream);
-	return t_adventure_event_base::read(stream, version);
-}
-
-VA(0x0049cd60, 0x99)
-bool t_adventure_event_set_owner::write(std::streambuf& stream)
-{
-	put(stream, m_kind);
-	put(stream, m_new_owner);
-	put(stream, m_old_owner);
-	return t_adventure_event_base::write(stream);
-}
-
 void t_adventure_event_set_owner::set_owner(t_adventure_object* object, int player_number)
 {
 	if (object == 0)
@@ -96,4 +78,22 @@ void t_adventure_event_set_owner::set_owner(t_adventure_object* object, int play
 			break;
 		}
 	}
+}
+
+VA(0x0049cca0, 0xb6)
+bool t_adventure_event_set_owner::read(std::streambuf& stream, int version)
+{
+	m_kind = static_cast<t_object_kind>(get<int>(stream));
+	m_new_owner = get<int>(stream);
+	m_old_owner = get<int>(stream);
+	return t_adventure_event_base::read(stream, version);
+}
+
+VA(0x0049cd60, 0x99)
+bool t_adventure_event_set_owner::write(std::streambuf& stream)
+{
+	put(stream, m_kind);
+	put(stream, m_new_owner);
+	put(stream, m_old_owner);
+	return t_adventure_event_base::write(stream);
 }

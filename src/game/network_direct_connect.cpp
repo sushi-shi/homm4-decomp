@@ -84,7 +84,6 @@ t_screen_point t_network_direct_connect::find_location(std::string const& name) 
 {
 	t_bitmap_layer const* layer = m_bitmaps->find(name.c_str());
 
-
 	return m_background->to_client(layer->get_rect().top_left());
 }
 

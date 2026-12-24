@@ -209,7 +209,7 @@ float t_adv_garrison::ai_value(t_adventure_ai const& ai, t_creature_array const&
 	if (scale == 0.0f)
 		return 0.0f;
 
-	float value = value_of_combat(&army, this) * scale;
+	float value = value_of_combat(&army, &get_garrison()) * scale;
 
 	if (!same_team(army.get_owner(), get_owner()) && value >= 0.0f)
 		value += 5000.0f;

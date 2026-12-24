@@ -49,7 +49,7 @@ void t_dialog_war_institute::init_dialog(std::vector<t_hero*> const& heroes, std
 	t_window*                    window;
 	t_text_window*               text_window;
 	t_button*                    button;
-	std::vector<t_hero*>         rejected_heroes;
+	std::vector<t_hero*>         rejected_heroes; // Dead in retail (never used)
 	t_cached_ptr<t_bitmap_group> materials = k_material_icons.get();
 	t_help_block const&          help = get_help_block("shared");
 

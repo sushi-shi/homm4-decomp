@@ -84,9 +84,7 @@ std::streampos t_shared_file_buffer::seekoff(std::streamoff offset, std::ios_bas
 		m_position = position;
 	}
 	else
-	{
 		setg(m_buffer.get(), m_buffer.get() + (position - start), m_buffer.get() + length);
-	}
 	return position;
 }
 
@@ -108,9 +106,7 @@ std::streampos t_shared_file_buffer::seekpos(std::streampos position, std::ios_b
 		m_position = position;
 	}
 	else
-	{
 		setg(m_buffer.get(), m_buffer.get() + position - start, m_buffer.get() + length);
-	}
 	return position;
 }
 

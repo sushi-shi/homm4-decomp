@@ -143,7 +143,7 @@ void t_creature_detail_display::select_creature(t_creature_array_window* window,
 	}
 
 	t_creature_stack& stack = (*army)[slot];
-	t_hero const*     hero = stack.get_const_hero();
+	t_hero const*     hero = stack.get_hero();
 
 	m_class_text->set_visible(hero != 0);
 	if (hero == 0)

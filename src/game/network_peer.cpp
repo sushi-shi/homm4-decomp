@@ -43,13 +43,17 @@ t_network_peer::t_network_peer(t_message_handler handler, void* context)
 	g_network_receive_log.open("net_receive.log");
 }
 
-// Not exact: the first setstate has a copy of basic_ios::clear, where the original has a call.
 VA(0x007aaa20, 0x1a4)
 t_network_peer::~t_network_peer()
 {
 	g_network_log_enabled = false;
 	g_network_send_log.close();
 	g_network_receive_log.close();
+	close();
+}
+
+void t_network_peer::close()
+{
 	if (m_peer != 0)
 	{
 		m_peer->Close(0);
@@ -139,10 +143,11 @@ bool t_network_peer::send(unsigned long player_id, t_counted_ptr<t_network_messa
 	          reinterpret_cast<unsigned char*>(message->get_buffer()), size, Z_BEST_COMPRESSION);
 
 	DPN_BUFFER_DESC description;
-	DPNHANDLE       operation;
 
 	if (in_one_piece)
 	{
+		DPNHANDLE operation;
+
 		description.dwBufferSize = compressed_size + sizeof(bool) + sizeof(int);
 		description.pBufferData = reinterpret_cast<BYTE*>(buffer.get());
 		if (g_network_log_enabled)
@@ -195,7 +200,8 @@ bool t_network_peer::send(unsigned long player_id, t_counted_ptr<t_network_messa
 		description.dwBufferSize = piece.size();
 		description.pBufferData = reinterpret_cast<BYTE*>(piece.get_buffer());
 
-		HRESULT result;
+		DPNHANDLE operation;
+		HRESULT   result;
 
 		if (returns_at_once)
 			result = m_peer->SendTo(player_id, &description, 1, 0, 0, &operation, DPNSEND_GUARANTEED | DPNSEND_NOLOOPBACK);
@@ -217,7 +223,6 @@ bool t_network_peer::send(unsigned long player_id, t_counted_ptr<t_network_messa
 	return true;
 }
 
-// Not exact: `this` and `player_id` have each other's registers.
 VA(0x007ab530, 0x16f)
 bool t_network_peer::get_player_info(unsigned long player_id, t_network_player_info& result) const
 {
@@ -226,7 +231,9 @@ bool t_network_peer::get_player_info(unsigned long player_id, t_network_player_i
 
 	DWORD size = 0;
 
-	if (m_peer->GetPeerInfo(player_id, 0, &size, 0) != DPNERR_BUFFERTOOSMALL)
+	HRESULT hresult = m_peer->GetPeerInfo(player_id, 0, &size, 0);
+
+	if (hresult != DPNERR_BUFFERTOOSMALL)
 		return false;
 
 	t_owned_array<char> buffer(new char[size]);
@@ -234,7 +241,8 @@ bool t_network_peer::get_player_info(unsigned long player_id, t_network_player_i
 
 	memset(info, 0, size);
 	info->dwSize = sizeof(DPN_PLAYER_INFO);
-	if (FAILED(m_peer->GetPeerInfo(player_id, info, &size, 0)))
+	hresult = m_peer->GetPeerInfo(player_id, info, &size, 0);
+	if (FAILED(hresult))
 		return false;
 	result.is_local = (info->dwPlayerFlags & DPNPLAYER_LOCAL) != 0;
 	result.is_host = (info->dwPlayerFlags & DPNPLAYER_HOST) != 0;
@@ -248,7 +256,6 @@ bool t_network_peer::get_player_info(unsigned long player_id, t_network_player_i
 	return true;
 }
 
-// Not exact: from `info.name =` on other calls are replaced by copies.
 // Retail bug: an answer from a game that has started removes the first game of the list, not that game.
 VA(0x007ab6a0, 0x409)
 void t_network_peer::add_host(DPNMSG_ENUM_HOSTS_RESPONSE const* message)
@@ -259,11 +266,10 @@ void t_network_peer::add_host(DPNMSG_ENUM_HOSTS_RESPONSE const* message)
 
 	t_network_application_data const* data
 		= static_cast<t_network_application_data const*>(description->pvApplicationReservedData);
-	t_host_list::iterator position;
 
-	for (position = m_hosts.begin(); position != m_hosts.end(); position++)
+	for (t_host_list::iterator position = m_hosts.begin(); position != m_hosts.end(); position++)
 	{
-		if (data != 0 && data->is_started || (*position).id == description->guidInstance)
+		if (data != 0 && data->is_started || memcmp(&position->id, &description->guidInstance, sizeof(GUID)) == 0)
 		{
 			m_hosts.erase(position);
 			break;

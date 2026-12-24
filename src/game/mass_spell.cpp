@@ -285,7 +285,7 @@ bool t_divine_intervention::cast_on(t_counted_ptr<t_combat_creature> caster, t_c
 	}
 	if (target->get_wounds() > 0 || target->get_number() == 0)
 	{
-		if (target->get_const_hero() == 0)
+		if (target->get_hero() == 0)
 			target->heal(power);
 		else
 		{
@@ -797,14 +797,15 @@ double t_spell_necromancy_ward::ai_weight(t_combat_creature const& target) const
 	if (get_approximate_battle_length(m_battlefield) < 2)
 		return 0.0;
 
-	t_combat_creature_list::iterator iterator = m_battlefield.creatures_begin();
-	t_combat_creature_list::iterator end = m_battlefield.creatures_end();
+	t_battlefield&                   battlefield = m_battlefield;
+	t_combat_creature_list::iterator iterator = battlefield.creatures_begin();
+	t_combat_creature_list::iterator end = battlefield.creatures_end();
 	double                           friendly_value = 0.0;
 	double                           enemy_value = 0.0;
 	int                              bodies = target.get_salvageable_bodies();
 	double                           maximum = target.get_hit_points() * target.get_ai_value_per_hit() * bodies;
 
-	for (; iterator != end; iterator++)
+	for (; iterator != end; ++iterator)
 	{
 		t_combat_creature const& creature = **iterator;
 

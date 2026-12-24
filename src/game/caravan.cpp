@@ -42,9 +42,9 @@ bool t_caravan::add_caravan_to_army(t_creature_array& army)
 			if ((*source)[i].get_number() == 0)
 				continue;
 
-			int slot = i;
+			int slot;
 
-			if (!army[slot].can_add((*source)[i]))
+			if (!army[i].can_add((*source)[i]))
 			{
 				for (slot = 0; slot < k_size; slot++)
 				{
@@ -54,6 +54,8 @@ bool t_caravan::add_caravan_to_army(t_creature_array& army)
 				if (slot == k_size)
 					continue;
 			}
+			else
+				slot = i;
 
 			t_counted_ptr<t_creature_stack> stack = new t_creature_stack;
 
@@ -129,14 +131,13 @@ bool t_caravan::read(std::streambuf& stream, unsigned short version)
 	m_owner_number = get<unsigned char>(stream);
 	if (version == 0)
 	{
-		t_level_map_point_2d point;
-		t_level_map_point_2d town_point;
+		t_level_map_point_2d map_point;
 
-		town_point.row = get<int>(stream);
-		town_point.column = get<int>(stream);
-		town_point.level = get<unsigned char>(stream);
-		point = town_point;
+		map_point.row = get<int>(stream);
+		map_point.column = get<int>(stream);
+		map_point.level = get<unsigned char>(stream);
 
+		t_level_map_point_2d    point = map_point;
 		t_adventure_tile const* tile = &m_map->get_adv_tile(point);
 		int const*              trigger;
 
@@ -153,11 +154,12 @@ bool t_caravan::read(std::streambuf& stream, unsigned short version)
 
 		t_adventure_object* origin = 0;
 
-		t_level_map_point_2d origin_point;
+		map_point.row = get<int>(stream);
+		map_point.column = get<int>(stream);
+		map_point.level = get<unsigned char>(stream);
 
-		origin_point.row = get<int>(stream);
-		origin_point.column = get<int>(stream);
-		origin_point.level = get<unsigned char>(stream);
+		t_level_map_point_2d origin_point = map_point;
+
 		tile = &m_map->get_adv_tile(origin_point);
 
 		bool is_town = false;

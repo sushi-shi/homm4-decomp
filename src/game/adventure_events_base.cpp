@@ -53,7 +53,7 @@ namespace t_adventure_event_functions
 
 		{
 			t_deflate_filter    filter(*buffer, k_compression);
-			t_saved_game_header header;
+			t_saved_game_header header; // Dead in retail (never used)
 
 			object->write_object(filter);
 			filter.pubsync();
@@ -95,10 +95,13 @@ namespace t_adventure_event_functions
 			read_string16(filter, model_name);
 			if (!read(filter, type))
 				return;
-			stationary_object->read(filter, type, version);
-			stationary_object->read_postplacement(*stationary_object->get_map());
-			stationary_object->update_state();
-			return;
+			else
+			{
+				stationary_object->read(filter, type, version);
+				stationary_object->read_postplacement(*stationary_object->get_map());
+				stationary_object->update_state();
+				return;
+			}
 		}
 	}
 

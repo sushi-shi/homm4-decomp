@@ -108,7 +108,7 @@ void t_adv_windmill::activate_trigger(t_army* army, t_adv_map_point const& point
 	if (!army->get_owner()->is_computer())
 	{
 		std::string                   text;
-		std::string                   title;
+		std::string                   title; // Dead in retail (never used)
 		t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(0);
 
 		if (m_days_left == 0)

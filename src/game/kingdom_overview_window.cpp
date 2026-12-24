@@ -270,11 +270,10 @@ t_kingdom_overview_window::t_kingdom_overview_window(t_window* parent, t_adventu
 	int                     day = map->get_day();
 	std::string             name;
 	t_material_array const& funds = player->get_funds();
-	t_material_array        income = player->get_income(day);
+	t_material_array const  income = player->get_income(day);
 	t_help_block const&     material_help = get_help_block("material_display");
-	int                     i;
 
-	for (i = 0; i < k_material_count; i++)
+	for (int i = 0; i < k_material_count; i++)
 	{
 		std::string income_text;
 
@@ -439,10 +438,10 @@ void t_kingdom_overview_window::create_army_leader_frame(t_window* frame, t_army
 	t_screen_rect     rect;
 	t_screen_point    origin(0, 0);
 	t_screen_point    position; // never used
-	int               movement = army->get_movement();
+	int               value = army->get_movement();
 
-	if (movement < army->get_next_step_cost())
-		movement = 0;
+	if (value < army->get_next_step_cost())
+		value = 0;
 
 	t_bitmap_layer const* layer = m_army_layout->find("move_bar");
 
@@ -452,9 +451,10 @@ void t_kingdom_overview_window::create_army_leader_frame(t_window* frame, t_army
 	t_window* bar = new t_window(rect - rect.top_left(), k_invisible, window);
 	t_window* image = new t_bitmap_layer_window(layer, origin, bar, false);
 
-	set_bar_height(movement, 1500, bar, image, window);
+	set_bar_height(value, 1500, bar, image, window);
 
-	int strength = (log(army->get_creatures().get_experience_value()) - log(100.0)) * 1000.0;
+	value = army->get_creatures().get_experience_value();
+	value = (log(value) - log(100.0)) * 1000.0;
 	int maximum = (log(18000.0) - log(100.0)) * 1000.0;
 
 	layer = m_army_layout->find("mana_bar");
@@ -462,7 +462,7 @@ void t_kingdom_overview_window::create_army_leader_frame(t_window* frame, t_army
 	window = new t_window(rect, k_transparent, frame);
 	bar = new t_window(rect - rect.top_left(), k_invisible, window);
 	image = new t_bitmap_layer_window(layer, origin, bar, false);
-	set_bar_height(strength, maximum, bar, image, window);
+	set_bar_height(value, maximum, bar, image, window);
 }
 
 VA(0x00754cd0, 0x1f3)

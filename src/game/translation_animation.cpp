@@ -33,10 +33,7 @@ void t_translation_animation::on_idle()
 	m_battlefield.move_object(m_creature, position);
 	if (--m_steps_left <= 0)
 	{
-		position = m_creature.get_position();
-		if (m_battlefield.get_tower(t_map_point_3d(position.row >> 4, position.column >> 4, position.height),
-		                            m_creature.get_footprint())
-		    != 0)
+		if (m_battlefield.get_tower(m_creature.get_cell_position(), m_creature.get_footprint()) != 0)
 			m_creature.place_in_tower();
 
 		t_counted_ptr<t_translation_animation> self(this); // the creature lets it go

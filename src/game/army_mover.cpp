@@ -464,7 +464,7 @@ void t_army_mover::do_hidden_move()
 	{
 		t_adventure_path_point const& point = m_path[m_path_index];
 
-		m_army->t_adventure_object::move(point);
+		m_army->teleport(point);
 		expend_movement(point.move_cost);
 		mark_eluded_armies();
 		if (m_path_index == m_path.size() - 1)
@@ -590,7 +590,7 @@ void t_army_mover::enter_new_square()
 	t_screen_point end = get_screen_point(map, *m_army, point);
 
 	m_offset -= (end - start) * m_scale;
-	m_army->t_adventure_object::move(point);
+	m_army->teleport(point);
 	expend_movement(point.move_cost);
 	mark_eluded_armies();
 	if (m_is_visible && !map.get_map_window()->is_visible(point))

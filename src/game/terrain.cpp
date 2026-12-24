@@ -324,10 +324,7 @@ namespace
 
 		return k_terrain_properties_array;
 	}
-}
 
-namespace
-{
 	inline t_terrain_type_properties const& get_terrain_type_properties(t_terrain_type terrain)
 	{
 		assert(terrain >= 0 && terrain < k_terrain_count);
@@ -398,13 +395,13 @@ namespace
 		assert(type >= 0 && type < k_rock_terrain_count);
 
 		DATA(0x00acf848)
-		static t_terrain_type_properties_base const k_rock_properties_array[k_rock_terrain_count] = {
+		static t_terrain_type_properties_base const k_properties_array[k_rock_terrain_count] = {
 			t_terrain_type_properties_base(k_no_rock_name, k_no_rock_description),
 			t_terrain_type_properties_base(k_cave_rock_name, k_cave_rock_description),
 			t_terrain_type_properties_base(k_stone_rock_name, k_stone_rock_description)
 		};
 
-		return k_rock_properties_array[type];
+		return k_properties_array[type];
 	}
 }
 

@@ -46,9 +46,7 @@ void t_combat_path_map::init_map(t_battlefield const& battlefield, t_combat_path
 		{
 			data->is_off_map = battlefield.off_map(size, point);
 			if (data->is_off_map)
-			{
 				data->is_obstacle = true;
-			}
 			else
 			{
 				blockage = blockage_map.can_place(point, footprint);

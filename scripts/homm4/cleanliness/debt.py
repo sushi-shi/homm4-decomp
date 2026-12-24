@@ -45,6 +45,7 @@ KINDS = {
     "declared in a source": "a function or variable of another file, declared outside of its header",
     "goto": "",
     "bare block": "braces that belong to no statement",
+    scan.DEVICE: "a form that costs units of its budget and that nobody writes for its own sake",
     "assignment in a condition": "",
     "comma operator": "outside of the head of a for",
     "condition as statement": "c ? f() : g();",
@@ -54,6 +55,8 @@ KINDS = {
     "score in a comment": "a percentage, or what makes a function exact",
     "said to be unused": "a comment that calls something unused, without the heading Dead in retail",
 }
+#: What `homm4 build --fast` shows at once: kind -> details, or all of them. These forms cost units of the inliner's budget.
+WATCHED = {scan.DEVICE: (), "bare block": (), "true or false as number": ("compared",)}
 ADDRESS = re.compile(r"\b0x00[0-9a-f]{6}\b|\b0x[4-9a][0-9a-f]{5}\b", re.I)
 SCORE = re.compile(r"\b\d+(\.\d+)?%|\b(stays?|makes?|keeps?|is|are|becomes?) (not )?exact\b|\bbyte[- ]exact\b", re.I)
 UNUSED = re.compile(r"\b(not|never|un)[ -]?(used|read)\b", re.I)
@@ -203,6 +206,29 @@ def proven(sites: dict[str, list]) -> None:
             add("type", unit, name)
 
 
+def devices(names: list[str]) -> list[str]:
+    """One line for each of these units that has a place of WATCHED which nobody has reviewed. `homm4 build --fast` prints it."""
+    headers = {path: unit for unit, paths in scan.owners().items() for path in paths}
+    rows, lines = [row for row in tsv.read(REVIEWS) if row["kind"] in WATCHED], []
+    for name in names:
+        if name not in scan.units():
+            continue
+        header = ROOT / f"include/game/{name}.h"
+        read = {name, headers.get(header, name)}
+        own = {str(path.relative_to(ROOT)) for path in (scan.units()[name], header)}
+        found = [site for unit in sorted(read) for site in scan.read(unit)["sites"]
+                 if site[2] in own and (site[1] in WATCHED.get(site[0], ()) or WATCHED.get(site[0]) == ())
+                 and not any(row["kind"] == site[0] and stays(row, site[2], site[4]) for row in rows)]
+        if found:
+            groups = defaultdict(list)
+            for kind, detail, file, line, _ in found:
+                groups[detail or kind].append(str(line) if file.endswith(".cpp") else f"{Path(file).name}:{line}")
+            lines.append(f"{name}: not reviewed, and it only moves the inliner (`homm4 debt`): " + "; ".join(
+                f"{what} {', '.join(places[:4])}" + (f" and {len(places) - 4} more" if len(places) > 4 else "")
+                for what, places in groups.items()))
+    return lines
+
+
 def measure(names: list[str]) -> tuple[dict[str, list], list[str]]:
     sites, records, errors = scan.gather(names)
     written(sites)
@@ -210,15 +236,21 @@ def measure(names: list[str]) -> tuple[dict[str, list], list[str]]:
     proven(sites)
     for path in dict.fromkeys(path for name in names for path in scan.owners()[name]):
         comments(str(path.relative_to(ROOT)), scan.texts()[path], sites)
+    # A local that nobody reads is counted once, also when a comment says so.
+    unread = {site[1:3] for site in sites[scan.DEVICE] if site[0] == "only set"}
+    sites["said to be unused"] = [site for site in sites["said to be unused"] if site[1:3] not in unread]
     return {kind: sorted(set(sites[kind]), key=lambda site: site[1:3]) for kind in KINDS}, errors
+
+
+def stays(row: dict[str, str], file: str, text: str) -> bool:
+    return fnmatchcase(file, row["file"]) and fnmatchcase(text, row["text"])
 
 
 def reviewed(sites: dict[str, list]) -> dict[str, int]:
     """Take out what config/reviews/debt.tsv keeps; how many of each kind. A row that keeps nothing is an error."""
     kept = Counter()
     for row in tsv.read(REVIEWS) if REVIEWS.is_file() else []:
-        left = [site for site in sites[row["kind"]]
-                if not (fnmatchcase(site[1], row["file"]) and fnmatchcase(site[3], row["text"]))]
+        left = [site for site in sites[row["kind"]] if not stays(row, site[1], site[3])]
         if len(left) == len(sites[row["kind"]]):
             raise SystemExit(f"[debt] {REVIEWS.relative_to(ROOT)} keeps nothing: {row['kind']} {row['file']} {row['text']}")
         kept[row["kind"]] += len(sites[row["kind"]]) - len(left)

@@ -215,7 +215,7 @@ t_network_setup::~t_network_setup()
 {
 }
 
-// Not exact: only the stack slot of the picture's name differs.
+// Not exact: one stack slot; the original's limits are gone before the name of the picture is built, as in a block of their own.
 VA(0x006dd4c0, 0x2f0)
 void t_network_setup::initialize(t_window* parent)
 {
@@ -251,7 +251,7 @@ void t_network_setup::initialize(t_window* parent)
 
 void t_network_setup::back_clicked(t_button* button)
 {
-	close(false);
+	close(true);
 }
 
 // Those that are not ready have to go.
@@ -388,12 +388,9 @@ void t_network_setup::set_map_header(t_map_header const& header)
 	set_panel_handlers();
 }
 
-// Not exact: only the choice of registers differs.
 VA(0x006de060, 0x3e8)
 void t_network_setup::set_saved_game_header(t_saved_game_header const& header)
 {
-	int count = 0;
-
 	m_local_panel = 0;
 	m_map_name_window->set_text(header.map_name);
 	set_difficulty(header.difficulty);
@@ -408,6 +405,7 @@ void t_network_setup::set_saved_game_header(t_saved_game_header const& header)
 	text += header.unknown_30; // that for the victory
 	m_conditions_window->set_text(text);
 
+	int count = 0;
 	int i;
 
 	for (i = 0; i < k_player_color_count; i++)
@@ -923,18 +921,20 @@ void t_network_setup::set_guards_move(bool guards_move)
 	}
 }
 
-VA(0x006e2c10, 0x182)
-void t_network_setup::kick_player(int index)
+void t_network_setup::drop_player(unsigned long id)
 {
-	get_network_manager()->kick_player(m_player_ids[index]);
-
-	unsigned long id = m_player_ids[index];
-
 	if (!is_local_player(id))
 	{
 		remove_player(id);
 		update_player_list();
 	}
+}
+
+VA(0x006e2c10, 0x182)
+void t_network_setup::kick_player(int index)
+{
+	get_network_manager()->kick_player(m_player_ids[index]);
+	drop_player(m_player_ids[index]);
 }
 
 VA(0x006e2da0, 0x15d)
@@ -1042,7 +1042,7 @@ void t_network_setup::create_text()
 	set_help(m_turn_limit_window, help, "turn_time");
 }
 
-// Not exact: the original calls remove_player, which we inline here.
+// Not exact: about 115 is spent too little in front of the message for the difficulty, so four releases differ.
 VA(0x006e48e0, 0x76c)
 bool t_network_setup::process_message(t_counted_ptr<t_network_message> message)
 {
@@ -1058,7 +1058,9 @@ bool t_network_setup::process_message(t_counted_ptr<t_network_message> message)
 		int index = get<int>(*message);
 		int alignment = get<int>(*message);
 
-		m_panels[index].select_alignment(alignment);
+		t_player_panel& panel = m_panels[index];
+
+		panel.select_alignment(alignment);
 		return true;
 	}
 
@@ -1090,11 +1092,7 @@ bool t_network_setup::process_message(t_counted_ptr<t_network_message> message)
 	{
 		unsigned long id = get<unsigned long>(*message);
 
-		if (!is_local_player(id))
-		{
-			remove_player(id);
-			update_player_list();
-		}
+		drop_player(id);
 		if (id == m_host_id)
 		{
 			ok_dialog(k_text_host_dropped, true, "", false);
@@ -1280,7 +1278,11 @@ bool t_network_setup::send_setup(unsigned long id)
 	put(*message, m_is_saved_game);
 	put(*message, m_player_count);
 	for (int i = 0; i < m_player_count; i++)
-		m_panels[i + 1].write(*message);
+	{
+		t_player_panel const& panel = m_panels[i + 1];
+
+		panel.write(*message);
+	}
 	return get_network_manager()->send(id, message_ptr, false, true);
 }
 

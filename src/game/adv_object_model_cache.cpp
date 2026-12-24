@@ -15,6 +15,7 @@ namespace
 
 	t_cache_map& get_cache_map()
 	{
+		DATA(0x00a8f510)
 		static t_cache_map cache_map;
 
 		return cache_map;
@@ -25,7 +26,7 @@ namespace
 VA(0x0044e2d0, 0x434)
 t_resource_cache<t_adv_object_model> get_adv_object_model_cache(std::string const& name)
 {
-	static std::string const prefix("adv_object");
+	static std::string const prefix(t_resource_traits<t_adv_object_model_24>::prefix);
 	static std::string const extension(".h4d");
 
 	t_cache_map&          cache_map = get_cache_map();

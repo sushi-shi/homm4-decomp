@@ -13,6 +13,7 @@ import re
 import subprocess
 
 from homm4.build import configure
+from homm4.cleanliness import debt
 from homm4.compare import normalize
 from homm4.compile import claim_comments
 from homm4.core import hold, tsv
@@ -64,6 +65,8 @@ def main(argv: list[str] | None = None) -> int:
     status.movements(units)
     for unit in units:
         findings(unit)
+    for line in debt.devices(units):
+        print(f"[build] {line}")
     return 0
 
 

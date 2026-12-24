@@ -1313,3 +1313,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "check_artifact_influence"
 source = "src/game/check_artifact_influence.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "keyword_replacer"
+source = "src/game/keyword_replacer.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

@@ -10,6 +10,15 @@ class t_options_dialog : public t_dialog_options_base
 public:
 	explicit t_options_dialog(t_window* parent);
 
+	int get_resolution() const // the width
+	{
+		return m_resolution;
+	}
+	bool is_full_screen() const
+	{
+		return m_full_screen;
+	}
+
 protected:
 	void         adventure_animations_clicked(t_button* button);
 	void         army_speed_change(t_scrollbar* scrollbar, int position);

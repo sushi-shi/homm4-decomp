@@ -92,6 +92,9 @@ public:
 	{
 	};
 
+	t_adventure_map();
+	t_adventure_map(int size, int level_count, int unknown_36c, t_difficulty difficulty, int unknown_9f8, bool guards_can_move,
+	                int expansion);
 	virtual ~t_adventure_map();
 
 	// The number of days since the start of the game.
@@ -230,6 +233,7 @@ public:
 	void                 set_obelisk_completed(t_obelisk_color color, bool completed);
 	void                 set_current_player(int number);
 	void                 set_next_player(t_adventure_frame* frame);
+	void                 update_shroud_transition_maps();
 	void                 store_map_score(int team, int score);
 	void                 reset_danger() // the path finder has to look for the enemies again
 	{
@@ -436,6 +440,10 @@ public:
 		m_used_artifacts.set(artifact);
 	}
 	t_artifact_type             get_random_artifact(t_artifact_type const* artifacts, int count);
+	void set_local_player(int number)
+	{
+		m_local_player = number;
+	}
 	int get_local_player_number() const
 	{
 		return m_local_player;
@@ -463,6 +471,11 @@ public:
 	bool is_multi_scenario() const // part of a campaign
 	{
 		return m_is_multi_scenario;
+	}
+	bool is_password_protected() const;
+	int get_map_number() const // in the campaign
+	{
+		return m_map_number;
 	}
 	bool guards_can_move() const
 	{

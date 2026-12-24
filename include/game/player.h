@@ -234,6 +234,10 @@ public:
 		m_color = color;
 	}
 	void set_funds(t_material_array const& funds);
+	void set_is_computer(bool is_computer)
+	{
+		m_is_computer = is_computer;
+	}
 	void set_key(int color, bool value);
 	void set_local_flag(bool is_local)
 	{

@@ -2626,6 +2626,21 @@ source = "src/game/network_player_panel.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "unit_2daef0"
+source = "src/game/network_setup.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_network_join"
+source = "src/game/dialog_network_join.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "main_menu"
+source = "src/game/main_menu.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "buy_building_detail"
 source = "src/game/buy_building_detail.cpp"
 flags = "game_o2_ob2_mt_gx_gr"

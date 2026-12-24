@@ -13,7 +13,7 @@
 VA(0x007a37f0, 0x241)
 t_move_missile::t_move_missile(t_combat_actor& missile, t_combat_creature& creature, t_map_point_3d const& end, bool is_arcing,
                                t_handler_2<t_counted_ptr<t_combat_creature>, t_map_point_2d> handler)
-	: t_counted_idle_processor(0, 5000 / get_combat_animation_speed()), t_counted_animation(creature.get_battlefield()),
+	: t_counted_idle_processor(5000 / get_combat_animation_speed()), t_counted_animation(creature.get_battlefield()),
 	  m_creature(&creature), m_missile(missile)
 {
 	t_map_point_3d start = missile.get_position();

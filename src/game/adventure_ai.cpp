@@ -1572,13 +1572,8 @@ void t_adventure_ai::mark_army_on_danger_map(t_creature_array* army, bool count_
 
 		t_adventure_object* object = m_map.get_trigger_object(point, army);
 
-		if (object == 0)
-			continue;
-		if (object->get_owner() != m_player)
-			continue;
-		if (army->get_owner() == 0)
-			continue;
-		army->get_ai_data_cache()->increment_bounty(object->ai_value(*this, *army, 1));
+		if (object != 0 && object->get_owner() == m_player && army->get_owner() != 0)
+			army->get_ai_data_cache()->increment_bounty(object->ai_value(*this, *army, 1));
 	}
 }
 
@@ -1727,7 +1722,7 @@ void t_adventure_ai::apply_trim(int step, int last_step, t_adv_map_point const& 
 
 			t_town* town = object->get_town();
 
-			if ((town != 0 && town->get_ai_town_data_cache()->is_threatened()) || m_army_data->get_unknown_40())
+			if ((town != 0 && town->get_ai_town_data_cache()->is_threatened()) || m_army_data->get_urgent_target())
 				return;
 			// Retail bug: the step is -1 here, so the path grows by whatever stands before it.
 		}
@@ -2481,7 +2476,7 @@ void t_adventure_ai::consider_building_options()
 
 		std::fill(costs, costs + k_town_building_count, 0.0f);
 		std::fill(values, values + k_town_building_count, 0.0f);
-		for (building = (t_town_building)0; building < k_town_building_count; enum_incr(building))
+		for (building = t_town_building(0); building < k_town_building_count; enum_incr(building))
 		{
 			// Retail bug: this leaves out only what the town cannot have and yet allows, that is, nothing.
 			if (!town->is_legal(building) && town->is_enabled(building))
@@ -2497,7 +2492,7 @@ void t_adventure_ai::consider_building_options()
 				town_values[town_index] += values[building];
 		}
 		apply_value_of_building_prerequisites(town, values);
-		for (building = (t_town_building)0; building < k_town_building_count; enum_incr(building))
+		for (building = t_town_building(0); building < k_town_building_count; enum_incr(building))
 		{
 			if (!town->is_legal(building) || town->has(building))
 				continue;
@@ -2506,7 +2501,7 @@ void t_adventure_ai::consider_building_options()
 
 			option.town = town;
 			option.town_index = town_index;
-			option.building = (t_town_building)building;
+			option.building = building;
 			option.value = values[building] / costs[building];
 			options.push_back(option);
 		}
@@ -2630,7 +2625,7 @@ void t_adventure_ai::apply_value_of_building_prerequisites(t_town* town, float* 
 	for (i = 0; i < k_town_building_count; i++)
 		new_values[i] = values[i];
 
-	for (building = (t_town_building)0; building < k_town_building_count; enum_incr(building))
+	for (building = t_town_building(0); building < k_town_building_count; enum_incr(building))
 		ai_distribute_value_to_requirements(town, building, values, new_values);
 }
 
@@ -2747,9 +2742,9 @@ void t_adventure_ai::consider_caravans()
 		if (caravan_towns.size() == 0)
 			return;
 
-		std::list<t_counted_ptr<t_adv_dwelling> >&          dwellings = m_player->get_dwellings();
-		std::list<t_counted_ptr<t_adv_dwelling> >::iterator dwelling_iter = dwellings.begin();
-		std::list<t_counted_ptr<t_adv_dwelling> >::iterator dwelling_end = dwellings.end();
+		std::list<t_counted_ptr<t_adv_dwelling> > const&          dwellings = m_player->get_dwellings();
+		std::list<t_counted_ptr<t_adv_dwelling> >::const_iterator dwelling_iter = dwellings.begin();
+		std::list<t_counted_ptr<t_adv_dwelling> >::const_iterator dwelling_end = dwellings.end();
 
 		while (dwelling_iter != dwelling_end)
 		{
@@ -3018,6 +3013,13 @@ t_ai_army_builder::t_ai_army_builder(t_adventure_ai const& ai, t_creature_array 
 	: m_ai(ai), m_cannot_change(false), m_prefers_first(prefers_first), m_strong_army(other.get_map(), other.get_owner()),
 	  m_weak_army(army.get_map(), army.get_owner())
 {
+	init(army, other);
+	build_initial_armies(army, other);
+}
+
+// Finds out which of the two armies gets the best creatures.
+void t_ai_army_builder::init(t_creature_array const& army, t_creature_array const& other)
+{
 	if (m_prefers_first)
 	{
 		m_old_value = army.ai_value();
@@ -3039,7 +3041,6 @@ t_ai_army_builder::t_ai_army_builder(t_adventure_ai const& ai, t_creature_array 
 			m_is_target_stronger = false;
 		}
 	}
-	build_initial_armies(army, other);
 }
 
 VA(0x00484da0, 0x239)

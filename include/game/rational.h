@@ -120,28 +120,28 @@ inline bool operator>=(t_rational<int> const& left, t_rational<int> const& right
 
 inline t_rational<int> operator+(t_rational<int> const& left, t_rational<int> const& right)
 {
-	t_rational<int> result = left;
+	t_rational<int> result(left);
 
 	return result += right;
 }
 
 inline t_rational<int> operator-(t_rational<int> const& left, t_rational<int> const& right)
 {
-	t_rational<int> result = left;
+	t_rational<int> result(left);
 
 	return result -= right;
 }
 
 inline t_rational<int> operator*(t_rational<int> const& left, t_rational<int> const& right)
 {
-	t_rational<int> result = left;
+	t_rational<int> result(left);
 
 	return result *= right;
 }
 
 inline t_rational<int> operator/(t_rational<int> const& left, t_rational<int> const& right)
 {
-	t_rational<int> result = left;
+	t_rational<int> result(left);
 
 	return result /= right;
 }

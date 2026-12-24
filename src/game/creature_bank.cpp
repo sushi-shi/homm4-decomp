@@ -145,14 +145,14 @@ namespace
 
 			for (i = 0; i < k_creature_kinds; i++)
 			{
-				int             column = k_column_creatures + i * k_columns_of_creature;
-				t_creature_type creature = get_creature((*row).begin()[column + 2]);
+				int             column = i * k_columns_of_creature;
+				t_creature_type creature = get_creature((*row).begin()[k_column_creatures + column + 2]);
 
 				if (creature == k_creature_none)
 					continue;
 				traits.creatures.push_back(creature);
-				traits.counts.push_back(atoi((*row).begin()[column].c_str()));
-				traits.growth.push_back(atof((*row).begin()[column + 1].c_str()) * k_growth_scale);
+				traits.counts.push_back(atoi((*row).begin()[k_column_creatures + column].c_str()));
+				traits.growth.push_back(atof((*row).begin()[k_column_creatures + column + 1].c_str()) * k_growth_scale);
 			}
 			for (i = 0; i < k_material_count; i++)
 			{
@@ -254,9 +254,8 @@ void t_creature_bank::activate_trigger(t_army* army, t_adv_map_point const& poin
 	if (is_human)
 	{
 		t_skill_mastery level = get_information_level();
-		bool            approximate = level < k_mastery_advanced;
 
-		replacer.add_creatures(*this, approximate);
+		replacer.add_creatures(*this, level < k_mastery_advanced);
 		text = replacer(get_text("initial"));
 
 		t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(0);
@@ -264,7 +263,7 @@ void t_creature_bank::activate_trigger(t_army* army, t_adv_map_point const& poin
 		if (level >= k_mastery_expert)
 			text += "  " + get_outcome_text(*this);
 		dialog->set_text(text, k_justify_center);
-		dialog->add_creatures(*this, approximate);
+		dialog->add_creatures(*this, level < k_mastery_advanced);
 		dialog->add_cancel_button();
 		dialog->add_ok_button();
 		dialog->set_default_result(0);
@@ -280,8 +279,9 @@ void t_creature_bank::activate_trigger(t_army* army, t_adv_map_point const& poin
 			play_music(music);
 	}
 
-	t_counted_ptr<t_combat_context_adv_object> context = new t_combat_context_adv_object(army, this, point, 0, 0);
+	t_counted_ptr<t_combat_context_adv_object> context;
 
+	context = new t_combat_context_adv_object(army, this, point, 0, 0);
 	run_combat(*context, false, false);
 }
 

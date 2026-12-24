@@ -5412,12 +5412,15 @@ void t_battlefield::use_town_gate()
 
 	assert(!m_used_town_gate[defender]);
 
-	t_combat_creature_list::iterator position = m_creatures.begin();
+	t_combat_creature_list::iterator current;
+	t_combat_creature_list::iterator next;
 
-	while (position != m_creatures.end())
+	for (current = m_creatures.begin(); current != m_creatures.end(); current = next)
 	{
-		t_combat_creature_list::iterator current = position++;
-		t_combat_creature const*         creature = *current;
+		next = current;
+		++next;
+
+		t_combat_creature const* creature = *current;
 
 		if (creature->belongs_to_defender() == defender && !creature->is_summoned())
 		{

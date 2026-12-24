@@ -211,8 +211,9 @@ void t_adv_obelisk::place_artifact(t_adventure_map* map, t_army* army)
 							continue;
 
 						t_qualified_adv_object_type type = object->get_type();
+						int                         subtype = object->get_major_subtype();
 
-						if (type.get() == k_adv_object_decorative && object->get_major_subtype() == 6)
+						if (type.get() == k_adv_object_decorative && subtype == 6)
 						{
 							decoration_positions.push_back(map->get_object_pos(id));
 							decorations.push_back(object);

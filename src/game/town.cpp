@@ -1674,13 +1674,12 @@ void t_town::free_prisoners()
 		if (team != player.get_team())
 			continue;
 
-		int  new_owner = player_number;
 		bool is_placed;
 
 		if (player.is_eliminated())
-			new_owner = get_owner_number();
+			player_number = get_owner_number();
 		hero = m_prisoners[i].hero;
-		if (get_owner_number() == new_owner && can_add_hero())
+		if (get_owner_number() == player_number && can_add_hero())
 		{
 			add(hero, -1);
 			is_placed = true;
@@ -1696,7 +1695,7 @@ void t_town::free_prisoners()
 				{
 					t_army* army = (*armies)[j].get();
 
-					if (new_owner != army->get_owner_number())
+					if (player_number != army->get_owner_number())
 						continue;
 					if (army->can_add_hero())
 					{
@@ -1707,7 +1706,7 @@ void t_town::free_prisoners()
 				}
 			}
 			if (!is_placed)
-				is_placed = create_nearby_army_with_hero(armies.get(), map, this, new_owner, hero);
+				is_placed = create_nearby_army_with_hero(armies.get(), map, this, player_number, hero);
 		}
 		if (is_placed)
 		{

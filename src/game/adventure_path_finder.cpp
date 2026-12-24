@@ -463,7 +463,7 @@ bool t_adventure_path_finder::check_danger(t_path_step& step) const
 	}
 	step.to.enemy = enemy;
 
-	float danger = m_danger_map->values[get_map_index(*m_map, step.to)];
+	float danger = (*m_danger_map)[get_map_index(*m_map, step.to)];
 
 	step.to.is_dangerous = danger > 0;
 	if (step.from.is_dangerous == false && step.to.is_dangerous == true)

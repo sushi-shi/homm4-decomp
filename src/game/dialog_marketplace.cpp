@@ -387,3 +387,10 @@ void t_dialog_marketplace::close_click(t_button* button)
 	m_modal_result = 0;
 	close(true);
 }
+
+// Folded with t_dialog_choose_lord::close_dialog.
+void t_dialog_marketplace::close_dialog()
+{
+	if (is_open())
+		close_click(0);
+}

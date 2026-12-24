@@ -210,7 +210,6 @@ t_blacksmith_window::t_blacksmith_window(t_town const* town, t_army const* army,
 	t_window*             window;
 	t_text_window*        text_window;
 	t_button*             button;
-	t_screen_rect parent_rect;
 	int                   i;
 
 	m_town = town;
@@ -228,10 +227,11 @@ t_blacksmith_window::t_blacksmith_window(t_town const* town, t_army const* army,
 	m_player = &m_town->get_map()->get_local_player();
 	m_gold = m_player->get_funds()[k_gold];
 	m_total_cost = 0;
+
+	t_screen_rect parent_rect;
+
 	m_bitmaps = k_layout.get();
-
 	parent_rect = get_parent()->get_client_rect();
-
 	rect = m_bitmaps->get_rect();
 	rect += (parent_rect.size() - rect.size()) / 2;
 	init(rect);
@@ -239,20 +239,20 @@ t_blacksmith_window::t_blacksmith_window(t_town const* town, t_army const* army,
 	t_screen_point point(0, 0);
 
 	layer = m_bitmaps->find("top");
-	new t_bitmap_layer_window(layer, point, this, true);
+	window = new t_bitmap_layer_window(layer, point, this, true);
 	layer = m_bitmaps->find("left");
-	new t_bitmap_layer_window(layer, point, this, true);
+	window = new t_bitmap_layer_window(layer, point, this, true);
 	layer = m_bitmaps->find("bottom");
-	new t_bitmap_layer_window(layer, point, this, true);
+	window = new t_bitmap_layer_window(layer, point, this, true);
 	layer = m_bitmaps->find("right");
-	new t_bitmap_layer_window(layer, point, this, true);
+	window = new t_bitmap_layer_window(layer, point, this, true);
 	layer = m_bitmaps->find("background");
 	window = new t_bitmap_layer_window(layer, point, this, true);
 	point = -layer->get_rect().top_left();
 	if (m_army == 0)
 	{
 		layer = m_bitmaps->find("border");
-		new t_bitmap_layer_window(layer, point, window, true);
+		window = new t_bitmap_layer_window(layer, point, window, true);
 	}
 	m_town_bitmaps = k_town_bitmaps[town->get_type()].get();
 	layer = m_town_bitmaps->find("bg_picture");
@@ -263,7 +263,7 @@ t_blacksmith_window::t_blacksmith_window(t_town const* town, t_army const* army,
 	text_window = new t_text_window(get_font(rect.height()), rect, this,
 	                                get_traits(m_town->get_type(), k_building_blacksmith).name, t_pixel_24(0, 0, 0), false,
 	                                false);
-	text_window->set_justification(k_justify_center);
+	text_window->set_center_horizontal(true);
 
 	t_artifact_type const* artifact = k_stock[m_town->get_type()].arms;
 
@@ -286,12 +286,13 @@ t_blacksmith_window::t_blacksmith_window(t_town const* town, t_army const* army,
 	rect = m_bitmaps->find("kingdom_gold_text")->get_rect();
 	m_gold_window = new t_text_window(get_font(16), rect, this, abbreviate_number(m_gold, rect.width()),
 	                                  t_pixel_24(0, 0, 0), false, false);
-	m_gold_window->set_justification(k_justify_center);
+	m_gold_window->set_center_horizontal(true);
 	rect = m_bitmaps->find("total_spent_text")->get_rect();
 	m_total_cost_window = new t_text_window(get_font(22), rect, this, format_string("%i", m_total_cost),
 	                                        t_pixel_24(0, 0, 0), false, false);
-	m_total_cost_window->set_justification(k_justify_center);
+	m_total_cost_window->set_center_horizontal(true);
 
+	t_screen_point      buy_position;
 	t_help_block const& help = get_help_block("shared");
 
 	rect = m_bitmaps->find("close_button")->get_rect();
@@ -300,9 +301,8 @@ t_blacksmith_window::t_blacksmith_window(t_town const* town, t_army const* army,
 	set_help(button, help, "ok");
 	button->add_hotkey(t_key_event(k_key_enter, 0));
 
-	t_screen_rect buy_rect = m_bitmaps->find("purchase_button_pressed")->get_rect();
-
-	m_buy_button = new t_button(k_buy_button.get(), buy_rect.top_left(), this, "");
+	buy_position = m_bitmaps->find("purchase_button_pressed")->get_rect().top_left();
+	m_buy_button = new t_button(k_buy_button.get(), buy_position, this, "");
 	m_buy_button->set_click_handler(bound_handler(*this, &t_blacksmith_window::buy_click));
 	m_buy_button->enable(false);
 	set_help(m_buy_button, help, "buy");
@@ -526,15 +526,16 @@ void t_blacksmith_window::buy_click(t_button* button)
 
 t_creature_stack* t_blacksmith_window::get_selected_creature()
 {
+	t_creature_stack* stack = 0;
 	t_creature_array* army = m_selected_window->get_army();
 
 	if (m_selected_window->get_selected_slot() < 0)
 		return 0;
 	if (m_selected_window == m_town_window)
-		return &(*army)[m_town_window->get_selected_slot()];
-	if (m_selected_window == m_army_window)
-		return &(*army)[m_army_window->get_selected_slot()];
-	return 0;
+		stack = &(*army)[m_town_window->get_selected_slot()];
+	else if (m_selected_window == m_army_window)
+		stack = &(*army)[m_army_window->get_selected_slot()];
+	return stack;
 }
 
 VA(0x0059dee0, 0x201)
@@ -598,6 +599,13 @@ bool t_blacksmith_window::check_buy_button_disable()
 void t_blacksmith_window::close_click(t_button* button)
 {
 	close(true);
+}
+
+// Folded with t_scenario_info_window::close_dialog.
+void t_blacksmith_window::close_dialog()
+{
+	if (is_open())
+		close_click(0);
 }
 
 VA(0x0059e300, 0xc3)

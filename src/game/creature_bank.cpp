@@ -368,7 +368,7 @@ VA(0x00649850, 0x26)
 void t_creature_bank::on_event_record_start()
 {
 	t_stationary_adventure_object::on_event_record_start();
-	if (m_map != 0 && m_map->get_unknown_394() >= 0 && m_map->get_unknown_394() < 54)
+	if (m_map != 0 && m_map->get_saved_game_version() >= 0 && m_map->get_saved_game_version() < 54)
 		m_map->cache_adventure_object_state(this);
 }
 
@@ -541,9 +541,11 @@ int t_creature_bank::create_artifacts(int value)
 			if (count >= maximum_count)
 				continue;
 		}
+		// Retail bug: the comparison with the maximum is the wrong way round. No kind has more than its maximum, so
+		// nothing is given for the ones taken away.
 		for (i = k_reward_artifact_type_count - 1; i >= 0; i--)
 		{
-			if (k_reward_artifact_value[i] <= rest && traits.maximum[i] > counts[i])
+			if (k_reward_artifact_value[i] <= rest && traits.maximum[i] < counts[i])
 				break;
 		}
 		if (i < 0)

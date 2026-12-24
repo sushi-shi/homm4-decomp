@@ -48,8 +48,9 @@ t_hire_hero_dialog::t_hire_hero_dialog(int const* costs, int gold, t_adventure_m
 	m_bitmaps = k_hire_hero_bitmaps.get(0);
 
 	t_bitmap_layer* layer = m_bitmaps->find("background");
+	t_window*       window;
 
-	new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
 
 	t_screen_rect rect;
 
@@ -63,19 +64,19 @@ t_hire_hero_dialog::t_hire_hero_dialog(int const* costs, int gold, t_adventure_m
 	m_male_button->set_click_handler(add_2nd_argument(bound_handler(*this, &t_hire_hero_dialog::sex_selected), true));
 	m_sex_buttons.add(m_male_button);
 
-	t_text_window* window;
+	t_text_window* text_window;
 
 	rect = m_bitmaps->find("male_text")->get_rect();
-	window = new t_text_window(get_font(18), rect, this, k_text_male, t_pixel_24(0, 0, 0), false, false);
-	window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
+	text_window = new t_text_window(get_font(18), rect, this, k_text_male, t_pixel_24(0, 0, 0), false, false);
+	text_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	rect = m_bitmaps->find("female_checkbox")->get_rect();
 	m_female_button = new t_toggle_button(g_checkbox.get(0), rect.top_left(), this, true, "");
 	m_female_button->set_click_handler(
 		add_2nd_argument(bound_handler(*this, &t_hire_hero_dialog::sex_selected), false));
 	m_sex_buttons.add(m_female_button);
 	rect = m_bitmaps->find("female_text")->get_rect();
-	window = new t_text_window(get_font(18), rect, this, k_text_female, t_pixel_24(0, 0, 0), false, false);
-	window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
+	text_window = new t_text_window(get_font(18), rect, this, k_text_female, t_pixel_24(0, 0, 0), false, false);
+	text_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 
 	t_handler_1<t_text_edit_window*> handler;
 
@@ -90,9 +91,9 @@ t_hire_hero_dialog::t_hire_hero_dialog(int const* costs, int gold, t_adventure_m
 	m_class_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	m_class_window->set_center_horizontal(true);
 	rect = m_bitmaps->find("title")->get_rect();
-	window = new t_text_window(get_font(rect.height()), rect, this, k_text_title, t_pixel_24(0, 0, 0), false, false);
-	window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
-	window->set_center_horizontal(true);
+	text_window = new t_text_window(get_font(rect.height()), rect, this, k_text_title, t_pixel_24(0, 0, 0), false, false);
+	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
+	text_window->set_center_horizontal(true);
 
 	std::string name;
 
@@ -137,11 +138,11 @@ t_hire_hero_dialog::t_hire_hero_dialog(int const* costs, int gold, t_adventure_m
 	m_magic_highlight->set_visible(false);
 	create_class_buttons();
 	layer = m_bitmaps->find("foreground");
-	new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
 	layer = m_bitmaps->find("selected_ring");
-	new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
 	layer = m_bitmaps->find("skill_frame");
-	new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
 	m_might_highlight->move_to_front();
 	m_magic_highlight->move_to_front();
 

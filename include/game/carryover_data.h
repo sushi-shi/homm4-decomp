@@ -53,6 +53,14 @@ public:
 	void add(t_artifact const& artifact, t_player_color color);
 	void add(t_counted_ptr<t_hero_carryover_data> hero, t_player_color color);
 	void add_for_human(t_counted_ptr<t_hero_carryover_data> hero);
+	void add_scenario_score(int score, int days)
+	{
+		t_scenario_score scenario_score;
+
+		scenario_score.score = score;
+		scenario_score.days = days;
+		m_scenario_scores.push_back(scenario_score);
+	}
 	bool append(std::streambuf& stream); // adds what another campaign has kept
 	void distribute_human_heroes();
 	t_scenario_score get_scenario_score(int map_number) const
@@ -70,6 +78,21 @@ public:
 	bool                              write_without_scores(std::streambuf& stream) const;
 
 private:
+	void add(t_carryover_artifact const& artifact)
+	{
+		m_artifacts[artifact.get_icon()].push_back(artifact);
+	}
+	void clear()
+	{
+		int i;
+
+		for (i = 0; i < k_artifact_type_count; i++)
+			m_artifacts[i].clear();
+		m_scenario_scores.clear();
+		for (i = 0; i < k_player_color_count; i++)
+			m_heroes[i].clear();
+		m_human_heroes.clear();
+	}
 	bool write(std::streambuf& stream, bool with_scores) const;
 
 	std::vector<t_carryover_artifact>                   m_artifacts[k_artifact_type_count];

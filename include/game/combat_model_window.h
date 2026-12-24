@@ -6,13 +6,10 @@
 #ifndef COMBAT_MODEL_WINDOW_H
 #define COMBAT_MODEL_WINDOW_H
 
-#include "actor_sequence.h"
 #include "bitmap_group.h"
 #include "cached_ptr.h"
-#include "combat_actor.h"
 #include "counted_ptr.h"
 #include "creature_type.h"
-#include "idle_processor.h"
 #include "screen_point.h"
 #include "screen_rect.h"
 #include "town_type.h"
@@ -20,30 +17,9 @@
 
 #include <vector>
 
+class t_combat_actor_display;
+class t_combat_actor_model;
 class t_hero;
-
-// One creature of the window.
-class t_combat_actor_display : public t_unsaved_combat_actor, public t_idle_processor
-{
-public:
-	t_combat_actor_display(t_cached_ptr<t_combat_actor_model> model, t_screen_point position, t_window* window);
-
-	t_screen_point get_screen_point() const
-	{
-		return m_position;
-	}
-	virtual void on_idle();
-
-protected:
-	void invalidate();
-	void set_action(t_combat_actor_action_id action);
-
-	t_combat_actor_action_id       m_action;
-	int                            m_repeat_count; // how often the images of the action are still to be shown
-	t_screen_point                 m_position;
-	t_window*                      m_window;
-	t_cached_ptr<t_actor_sequence> m_sequences[k_combat_actor_action_count]; // those shown so far, so they stay in memory
-};
 
 class t_combat_model_window : public t_window
 {

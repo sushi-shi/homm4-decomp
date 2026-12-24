@@ -70,7 +70,7 @@ t_adventure_map_window::t_adventure_map_window(t_screen_rect const& rect, t_adve
 	m_spell_cursor->set_hot_spot(cursor_rect.size() / 2);
 	new t_animated_window(m_spell_animation, t_screen_point(0, 0), 100, m_spell_cursor);
 	init(rect);
-	t_map_renderer::move_view(t_screen_point(0, 0), get_screen_rect().size());
+	t_map_renderer::move_view(t_screen_point(0, 0), t_screen_point(get_width(), get_height()));
 	update_cursor();
 }
 
@@ -91,9 +91,11 @@ void t_adventure_map_window::paint(t_paint_surface& surface)
 VA(0x004f5480, 0x9d)
 void t_adventure_map_window::on_size_change(t_screen_rect const& rect)
 {
-	bool is_new = m_back_buffer == 0;
+	bool is_changed = m_back_buffer == 0;
 
-	if (get_screen_rect().height() != rect.height() || get_screen_rect().width() != rect.width() || is_new)
+	if (get_screen_rect().height() != rect.height() || get_screen_rect().width() != rect.width())
+		is_changed = true;
+	if (is_changed)
 	{
 		t_screen_point view_point = get_view_pos();
 
@@ -429,10 +431,9 @@ bool t_adventure_map_window::get_path_point(t_adv_map_point const& point, t_adve
 	{
 		t_direction         direction = data->visible_enemy_direction;
 		t_adventure_object* object = m_map->get_trigger_object(point, direction, army);
-
 		t_army*             enemy = dynamic_cast<t_army*>(object);
 
-		if (enemy == 0)
+		if (enemy != 0)
 		{
 			destination += get_direction_offset(direction);
 			data = &path_finder->get_data(destination);
@@ -581,7 +582,7 @@ bool t_adventure_map_window::is_visible(t_screen_point const& point) const
 	rect.left += k_view_margin;
 	if (rect.height() < k_minimum_view_size)
 	{
-		int middle = (rect.top + rect.bottom) / 2;
+		int middle = (rect.bottom + rect.top) / 2;
 
 		rect.top = middle - k_minimum_view_size / 2;
 		rect.bottom = middle + k_minimum_view_size / 2;
@@ -622,10 +623,24 @@ std::string t_adventure_map_window::get_help_text(t_screen_point point) const
 
 	map_point.level = get_view_level();
 	map_point.on_bridge = false;
-	if ((army == 0 || !army->is_boat()) && get_bridge_point(point, map_point) || tile_hit_test(point, map_point))
+
+	bool is_on_map = false;
+
+	if (army == 0 || !army->is_boat())
+		is_on_map = get_bridge_point(point, map_point);
+	if (!is_on_map)
+		is_on_map = tile_hit_test(point, map_point);
+	if (is_on_map)
 	{
-		if (team < 0 || m_map->get_tile(map_point).get_visibility(team) != k_tile_unexplored)
+		if (team < 0)
 			is_explored = true;
+		else
+		{
+			t_abstract_adventure_tile const& tile = m_map->get_tile(map_point);
+
+			if (tile.get_visibility(team) != k_tile_unexplored)
+				is_explored = true;
+		}
 	}
 	coordinates = format_string(k_coordinates, map_point.row, map_point.column);
 
@@ -742,11 +757,11 @@ void t_adventure_map_window::check_enemy_attack(t_army* army, t_handler handler)
 	t_direction direction;
 	t_army*     enemy = find_enemy(*m_map, *path_finder, position, *army, &direction);
 
+	assert(enemy != 0);
 	if (enemy == 0)
 		return;
-
-	t_adv_map_point enemy_position = enemy->get_position();
-
+	// Evidence: the debug build returns here for certain positions; of that check the game has only this call.
+	enemy->get_position();
 	if (enemy->get_owner_number() >= 0
 	    && !enemy->is_visible_to(army->get_owner_number() < 0 ? -1 : army->get_owner()->get_team()))
 		return;
@@ -754,13 +769,14 @@ void t_adventure_map_window::check_enemy_attack(t_army* army, t_handler handler)
 	t_adventure_path path;
 
 	new_path_finder.reset(new t_adventure_path_finder(*m_map));
-	new_path_finder->set_army(enemy);
-	new_path_finder->set_path_type(k_path_search_1);
-	if (!new_path_finder->get_path(army->get_position(), path))
+	path_finder = new_path_finder.get();
+	path_finder->set_army(enemy);
+	path_finder->set_path_type(k_path_search_1);
+	if (!path_finder->get_path(army->get_position(), path))
 		return;
-	if (handler != 0)
-		handler();
+	handler();
 
+	t_counted_ptr<t_army_mover>           mover; // never used
 	t_counted_ptr<t_adventure_map_window> window = this;
 
 	m_enemy_army = enemy;

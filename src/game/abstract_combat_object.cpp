@@ -75,12 +75,13 @@ bool t_combat_object_base::in_footprint(t_map_point_2d const& position) const
 VA(0x0040f420, 0x42)
 t_map_rect_2d t_combat_object_base::get_cell_rect() const
 {
-	int            size = get_footprint_size();
-	t_map_point_2d position = get_cell_position();
-	int            bottom = position.row + size;
-	int            right = position.column + size;
+	t_map_rect_2d rect;
+	int           size = get_footprint_size();
 
-	return t_map_rect_2d(position.row, position.column, bottom, right);
+	rect.top_left = get_cell_position();
+	rect.bottom_right.row = rect.top_left.row + size;
+	rect.bottom_right.column = rect.top_left.column + size;
+	return rect;
 }
 
 VA(0x0040f470, 0x3)
@@ -97,8 +98,12 @@ t_attackable_object* t_abstract_combat_object::get_attackable_object()
 VA(0x0040f480, 0x33)
 int t_abstract_combat_object::get_depth() const
 {
-	int size = get_footprint_size() << 4;
-	int depth = -(m_position.row + m_position.column + size);
+	int size = get_footprint_size();
+
+	size <<= 4;
+
+	t_map_point_2d position = get_position();
+	int            depth = -(position.row + position.column + size);
 
 	if (is_underlay())
 		depth += 20000;

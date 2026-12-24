@@ -45,12 +45,12 @@ t_dialog_beastmaster::t_dialog_beastmaster(std::vector<t_hero*> const& heroes, t
 	t_screen_rect                rect;
 	t_screen_point               origin(0, 0);
 	t_screen_point               position;
+	t_cached_ptr<t_bitmap_group> frames;
 	t_bitmap_layer const*        layer;
 	t_window*                    background;
 	t_window*                    window;
 	t_text_window*               text_window;
 	t_button*                    button;
-	t_cached_ptr<t_bitmap_group> frames;
 	t_help_block const&          help = get_help_block("shared");
 
 	m_bitmaps = k_bitmaps.get();
@@ -96,8 +96,10 @@ t_dialog_beastmaster::t_dialog_beastmaster(std::vector<t_hero*> const& heroes, t
 	text_window->set_center_vertical(true);
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 
-	position = m_bitmaps->find("hero_portraits")->get_rect().top_left() + origin;
-	m_hero_window = new t_creature_select_window(position, false, background);
+	t_screen_point point;
+
+	point = m_bitmaps->find("hero_portraits")->get_rect().top_left() + origin;
+	m_hero_window = new t_creature_select_window(point, false, background);
 	for (int i = 0; i < heroes.size(); i++)
 	{
 		m_hero_window->add(heroes[i], false, false);
@@ -121,13 +123,13 @@ t_dialog_beastmaster::t_dialog_beastmaster(std::vector<t_hero*> const& heroes, t
 
 	t_handler_1<t_button*> handler;
 
-	position = m_bitmaps->find("learn_button")->get_rect().top_left() + origin;
-	m_learn_button = new t_button(k_learn_button.get(), position, background, "");
+	point = m_bitmaps->find("learn_button")->get_rect().top_left() + origin;
+	m_learn_button = new t_button(k_learn_button.get(), point, background, "");
 	handler = bound_handler(*this, &t_dialog_beastmaster::learn_clicked);
 	m_learn_button->set_click_handler(handler);
 	set_help(m_learn_button, help, "learn");
-	position = m_bitmaps->find("close_button")->get_rect().top_left() + origin;
-	button = new t_button(g_ok_button.get(), position, background, "");
+	point = m_bitmaps->find("close_button")->get_rect().top_left() + origin;
+	button = new t_button(g_ok_button.get(), point, background, "");
 	handler = bound_handler(*this, &t_dialog_beastmaster::close_clicked);
 	button->set_click_handler(handler);
 	button->add_hotkey(t_key_event(k_key_enter, 0));
@@ -144,6 +146,13 @@ void t_dialog_beastmaster::close_clicked(t_button* button)
 {
 	m_modal_result = 0;
 	close(true);
+}
+
+// Folded with t_dialog_choose_lord::close_dialog.
+void t_dialog_beastmaster::close_dialog()
+{
+	if (is_open())
+		close_clicked(0);
 }
 
 VA(0x00670940, 0xaf)

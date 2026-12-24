@@ -24,6 +24,8 @@ public:
 	t_dialog_kingdom_trade(t_window* parent);
 
 	void init_dialog(std::string const& title, std::string const& text);
+
+	virtual void close_dialog();
 	virtual void unknown_10();
 
 protected:

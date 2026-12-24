@@ -75,6 +75,8 @@ public:
 		return m_selected_spell;
 	}
 
+	virtual void close_dialog();
+
 protected:
 	enum
 	{

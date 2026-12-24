@@ -37,10 +37,10 @@ public:
 
 		while (count--)
 		{
-			if (*ptr++ > *other_ptr++)
-				return false;
+			if (*ptr++ <= *other_ptr++)
+				return true;
 		}
-		return true;
+		return false;
 	}
 	bool operator>(t_material_array const& other) const
 	{
@@ -49,16 +49,7 @@ public:
 	// True if it is at least as much for every material.
 	bool operator>=(t_material_array const& other) const
 	{
-		int const* ptr = m_data;
-		int const* other_ptr = other.get();
-		int        count = k_material_count;
-
-		while (count--)
-		{
-			if (*ptr++ < *other_ptr++)
-				return false;
-		}
-		return true;
+		return !(*this < other);
 	}
 
 	// How many times other can be paid with this.

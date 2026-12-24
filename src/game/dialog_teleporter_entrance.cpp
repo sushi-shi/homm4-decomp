@@ -83,15 +83,14 @@ VA(0x006f89e0, 0x1706)
 void t_dialog_teleporter_entrance::init_dialog(t_level_map_point_2d_list exits, std::vector<std::string> names, int selected,
                                                std::string const& title, std::string const& text)
 {
+	t_screen_point          offset(0, 0);
+	t_bitmap_layer*         layer = 0;
 	t_screen_point          point;
-	t_screen_rect           rect;
 	t_screen_point          position;
-	t_screen_point          offset;
-	t_screen_point          origin(0, 0);
-	t_bitmap_layer*         layer;
-	t_window*               window;
+	t_screen_rect           rect;
 	t_button*               button;
 	t_text_window*          text_window;
+	t_window*               window;
 	t_adventure_map*        map = m_frame->get_map();
 	t_adventure_map_window* map_window = map->get_map_window(); // not used, but the original has the call
 	t_help_block const&     help = get_help_block("shared");
@@ -112,16 +111,15 @@ void t_dialog_teleporter_entrance::init_dialog(t_level_map_point_2d_list exits, 
 	m_names = names;
 
 	t_screen_point text_origin(0, 0);
-
-
+	t_screen_point origin(0, 0);
 
 	m_bitmaps = k_teleporter_bitmaps.get();
 	layer = m_bitmaps->find("background");
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, offset, this, true);
 	layer = m_bitmaps->find("text_scroll");
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, offset, this, true);
 	layer = m_bitmaps->find("title_scroll");
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, offset, this, true);
 
 	m_frame_layer = m_bitmaps->find("mini_map_frame");
 	rect = m_frame_layer->get_rect();

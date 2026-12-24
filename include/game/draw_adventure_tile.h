@@ -9,12 +9,14 @@
 #include <vector>
 
 #include "abstract_bitmap.h"
-#include "metatile_texture.h"
 #include "quad.h"
 #include "screen_point.h"
 #include "screen_rect.h"
+#include "tile_size.h"
 #include "transition_mask.h"
 #include "va.h"
+
+class t_adventure_tile_texture;
 
 // A tile that several textures are mixed in. It has all pixels of the diamond, column after column.
 class t_composite_tile_texture

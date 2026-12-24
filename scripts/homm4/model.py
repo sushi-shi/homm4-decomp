@@ -144,9 +144,10 @@ def main(argv: list[str] | None = None) -> int:
             private = row["kind"] in ("init", "static") or row["name"].startswith("_$") or rva in own
             entry = (unit if private else "-", row["name"], where)
             table = data if row["kind"] in ("data", "static") else claimed
-            if rva in table and table[rva] != entry:
+            # Only the line differs: a header has changed since one of the two tables was made.
+            if rva in table and (*table[rva][:2], table[rva][2].split(":")[0]) != (*entry[:2], row["file"]):
                 raise SystemExit(f"[model] {rva + image.base:#x} is claimed twice: {table[rva][1]} at {table[rva][2]}, "
-                                 f"{row['name']} at {where}")
+                                 f"{row['name']} at {where}, of {unit}. If its table is old, build {unit} again")
             if table is claimed and (rva not in functions or functions[rva].size != int(row["size"], 16)):
                 known = f"has size {functions[rva].size:#x}" if rva in functions else "is no function"
                 raise SystemExit(f"[model] {where}: VA({rva + image.base:#010x}, {row['size']}): the address {known}")
@@ -170,7 +171,12 @@ def main(argv: list[str] | None = None) -> int:
     rows += [(rva, "data", scope, "source", name) for rva, (scope, name, _) in data.items()]
     taken = claimed.keys() | data.keys()
     units = {"-"} | {unit.unit for unit in tables.link_order()}
+    numbered = {(scope, name) for scope, name, _ in claimed.values() if re.match(r"_\$E\d+$", name)}
     for rva, kind, unit, name in tables.by_hand():
+        if (unit, name) in numbered:        # VC6 counts these on: another number since a header of the unit changed
+            print(f"[model] {tables.BY_HAND.name}: {unit}: {name} is another function now, "
+                  f"the row of {rva + image.base:#x} needs its new number")
+            continue
         if rva in taken:
             raise SystemExit(f"[model] {rva + image.base:#x} is claimed in the source and named in {tables.BY_HAND.name}")
         if unit not in units:

@@ -79,7 +79,6 @@ public:
 	virtual ~t_adventure_frame();
 
 	void                    add_listener(t_adventure_frame_listener* listener);
-	void                    add_to_non_permanent_windows_list(t_counted_ptr<t_window> window);
 	bool                    ai_cast_summon_boat(t_creature_array& army, t_hero& hero, t_adv_map_point const& point);
 	bool                    attach_normal_adventure_map();
 	bool                    attach_replay_adventure_map();
@@ -218,9 +217,11 @@ protected:
 	void        materials_cheat();
 	void        net_adventure_event(t_counted_ptr<t_network_message> message);
 	void        net_connection_lost();
+	void        net_disconnected(long reason);
 	void        net_drop(char const* text);
 	void        net_drop_player(unsigned long player_id);
 	void        net_game_over(t_counted_ptr<t_network_message> message);
+	void        net_hold_updates(t_network_message* message);
 	void        net_map_delta(t_counted_ptr<t_network_message> message);
 	void        net_map_replace(t_counted_ptr<t_network_message> message);
 	void        net_player_eliminated(t_counted_ptr<t_network_message> message);
@@ -294,7 +295,7 @@ private:
 	bool                                      m_in_combat;
 	bool                                      m_is_replaying;
 	t_cached_ptr<t_bitmap_group>              m_bitmaps;        // of the frame, for the resolution
-	std::list<t_counted_ptr<t_window> >       m_non_permanent_windows; // made again for each resolution
+	t_window_list                             m_non_permanent_windows; // made again for each resolution
 	int                                       m_key_scroll_direction;
 	std::bitset<6>                            m_unknown_1cc;
 	t_listener_list                           m_listeners;
@@ -315,7 +316,7 @@ private:
 	t_counted_ptr<t_button>                   m_resources_bar;
 	bool                                      m_unknown_2c8;
 	t_counted_ptr<t_text_window>              m_replay_text;    // says that the game replays a turn
-	t_counted_ptr<t_bitmap_layer_window>      m_right_window;   // the parent of the controls
+	t_counted_ptr<t_window>                   m_right_window;   // the parent of the controls
 	t_counted_ptr<t_army>                     m_selected_army;
 	t_counted_ptr<t_town>                     m_selected_town;
 	t_bitmap_cursor                           m_scroll_cursor;
@@ -325,7 +326,7 @@ private:
 	bool                                      m_keys_scroll;
 	bool                                      m_full_update_needed; // the others have to get the whole map
 	t_counted_ptr<t_button>                   m_spell_button;
-	std::list<t_counted_ptr<t_window> >       m_icons;          // beside the creature details
+	t_window_list                             m_icons;          // beside the creature details
 	t_owned_ptr<t_memory_buffer>              m_map_image;      // the last state of the map that the others know
 	t_counted_ptr<t_button>                   m_surface_button;
 	bool                                      m_updates_held;

@@ -7,6 +7,7 @@
 #define ADVENTURE_MAP_WINDOW_H
 
 #include "abstract_tile.h"
+#include "adv_map_point.h"
 #include "bitmap_cursor.h"
 #include "cached_ptr.h"
 #include "counted_ptr.h"
@@ -23,9 +24,7 @@ class t_adventure_spell_targeter;
 class t_animation;
 class t_army;
 class t_army_mover;
-struct t_adv_map_point;
 struct t_adventure_path_point;
-struct t_level_map_point_2d;
 template <class t_pixel>
 class t_dib_section;
 
@@ -51,6 +50,8 @@ public:
 
 protected:
 	virtual t_shared_ptr<t_abstract_bitmap<unsigned short> > create_back_buffer(t_screen_point const& size);
+	virtual void                                             on_rects_dirtied(std::vector<t_screen_rect> const& rects);
+	virtual void on_view_moved(int level, t_screen_point const& pos, t_screen_point const& size);
 
 	t_shared_ptr<t_dib_section<unsigned short> > m_back_buffer;
 	t_adventure_frame*                           m_frame;

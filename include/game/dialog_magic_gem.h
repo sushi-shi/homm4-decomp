@@ -34,11 +34,12 @@ public:
 
 	void init_dialog(std::vector<t_hero*> const& heroes, t_magic_gem_type type, t_stationary_adventure_object& object);
 
+	virtual void close_dialog();
+
 protected:
 	void cancel_click(t_button* button);
 	void close_click(t_button* button);
 	void hero_selection_change(t_creature_select_window* window, t_creature_stack* creature);
-	void update_hero(); // takes the one that is selected
 
 	t_cached_ptr<t_bitmap_group> m_bitmaps;
 	t_magic_gem_type             m_type;

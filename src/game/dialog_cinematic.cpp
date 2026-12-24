@@ -143,7 +143,7 @@ void t_cinematic_window::init_bink(t_window* parent, std::string name, std::stri
 		int line_count = rect.height() / k_line_height;
 
 		m_text_window = new t_scrolling_text_window(get_font(rect.height() / line_count), rect, this, text,
-		                                            t_pixel_24(0, 0, 0), m_bink_window->get_total_time());
+		                                            t_pixel_24(0, 0, 0), m_bink_window->get_bink_wrapper()->get_total_time());
 	}
 }
 

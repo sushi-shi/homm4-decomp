@@ -49,8 +49,8 @@ t_dialog_campaign_score::t_dialog_campaign_score(t_adventure_map* map, std::stri
 
 	set_bitmap(layer, false);
 	rect = layer->get_rect();
-	rect += t_screen_point((m_parent->get_screen_rect().width() - rect.width()) / 2,
-	                       (m_parent->get_screen_rect().height() - rect.height()) / 2);
+	rect += t_screen_point((get_parent()->get_width() - rect.width()) / 2,
+	                       (get_parent()->get_height() - rect.height()) / 2);
 	move(rect, true);
 	set_drop_shadow(true);
 	create_title();
@@ -131,19 +131,20 @@ void t_dialog_campaign_score::create_buttons()
 	t_screen_rect         name_rect = m_bitmaps->find("map_name")->get_rect() - origin;
 	t_screen_rect         score_rect = m_bitmaps->find("map_score")->get_rect() - origin;
 	t_pixel_24            color(0, 0, 0);
+	t_pixel_24            shadow_color(200, 200, 200); // not used; the debug build has it too
+	t_window*             window = 0;
+	t_text_window*        text_window = 0;
 	t_screen_point        position = m_bitmaps->find("map_average")->get_rect().top_left();
-	t_window*             window;
-	t_text_window*        text_window;
 
 	window = new t_bitmap_layer_window(background, position - origin, this, true);
 	text_window = new t_text_window(get_font(name_rect.height()), name_rect, window, k_text_average, color, false, false);
 	text_window = new t_text_window(get_font(score_rect.height()), score_rect, window, format_string("%i", m_average),
 	                                color, false, false);
-	text_window->set_justification(k_justify_right);
+	text_window->set_right_justified(true);
 	position = m_bitmaps->find("multiplier")->get_rect().top_left();
 	window = new t_bitmap_layer_window(background, position - origin, this, true);
 	text_window = new t_text_window(get_font(score_rect.height()), score_rect, window, "x5", color, false, false);
-	text_window->set_justification(k_justify_right);
+	text_window->set_right_justified(true);
 
 	t_screen_point campaign_position = m_bitmaps->find("Campaign")->get_rect().top_left();
 
@@ -153,7 +154,7 @@ void t_dialog_campaign_score::create_buttons()
 	std::string text = format_string("%0d", m_score);
 
 	text_window = new t_text_window(get_font(score_rect.height()), score_rect, window, text, color, false, false);
-	text_window->set_justification(k_justify_right);
+	text_window->set_right_justified(true);
 	for (int i = 0; i < m_bitmaps->size(); i++)
 	{
 		t_bitmap_layer const& layer = (*m_bitmaps)[i];
@@ -167,7 +168,7 @@ void t_dialog_campaign_score::create_buttons()
 		display.window = new t_bitmap_layer_window(background, line_position - origin, this, true);
 		display.name = new t_text_window(get_font(name_rect.height()), name_rect, display.window, "", color, false, false);
 		display.score = new t_text_window(get_font(score_rect.height()), score_rect, display.window, "", color, false, false);
-		display.score->set_justification(k_justify_right);
+		display.score->set_right_justified(true);
 		m_displays.push_back(display);
 	}
 }

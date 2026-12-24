@@ -51,7 +51,7 @@ t_dialog_enemy_runs::t_dialog_enemy_runs(t_window* parent)
 
 	rect = m_bitmaps->find("text")->get_rect();
 	text_window = new t_text_window(get_font(20), rect, background, k_text_question, t_pixel_24(0, 0, 0), false, false);
-	text_window->set_justification(k_justify_center);
+	text_window->set_center_horizontal(true);
 	text_window->set_center_vertical(true);
 	rect = m_bitmaps->find("run_text")->get_rect();
 	text_window = new t_text_window(get_font(rect.height()), rect, background, k_text_run, t_pixel_24(0, 0, 0), false, false);

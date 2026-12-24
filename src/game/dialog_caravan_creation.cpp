@@ -156,6 +156,7 @@ static bool is_location_before(t_dialog_caravan_creation::t_location_ptr const& 
 	return left_type < right_type;
 }
 
+// Not exact: from the garrison on `layer` is in another register; the calls agree.
 VA(0x00688220, 0x40e7)
 bool t_dialog_caravan_creation::init_dialog()
 {
@@ -182,20 +183,22 @@ bool t_dialog_caravan_creation::init_dialog()
 
 	for (town = towns->begin(); town != towns->end(); town++)
 	{
-		if ((*town).get() == m_town || !(*town)->has(k_building_caravan))
-			continue;
-		m_locations[k_from_town].push_back(*town);
-		if (!is_allied)
-			m_locations[k_to_town].push_back(*town);
+		if ((*town).get() != m_town && (*town)->has(k_building_caravan))
+		{
+			m_locations[k_from_town].push_back(*town);
+			if (!is_allied)
+				m_locations[k_to_town].push_back(*town);
+		}
 	}
 	if (!is_allied)
 	{
+		std::list<t_counted_ptr<t_adv_dwelling> >&          dwellings = player->get_dwellings();
 		std::list<t_counted_ptr<t_adv_dwelling> >::iterator dwelling;
 
-		for (dwelling = player->get_dwellings().begin(); dwelling != player->get_dwellings().end(); ++dwelling)
+		for (dwelling = dwellings.begin(); dwelling != dwellings.end(); dwelling++)
 			m_locations[k_to_town].push_back(*dwelling);
 	}
-	if (m_locations[k_to_town].empty() && m_locations[k_from_town].empty())
+	if (m_locations[k_to_town].size() == 0 && m_locations[k_from_town].size() == 0)
 	{
 		if (m_town->get_owner_number() != player_number)
 			ok_dialog(k_text_no_other_locations_allied, true, "", true);
@@ -380,10 +383,12 @@ bool t_dialog_caravan_creation::init_dialog()
 	m_single_window = new t_creature_array_window(layer->get_rect().top_left(), 0, t_creature_array_window::k_layout_single,
 	                                              0, background, m_frame, true, true);
 	m_single_window->link_selection(m_caravan_window);
-	point = layer->get_rect().top_left();
-	point.y += (m_garrison_window->get_frame_height() - m_single_window->get_frame_height()
-	            + m_visiting_window->get_frame_height()) / 2;
-	m_single_window->move(point);
+
+	t_screen_point single_point = layer->get_rect().top_left();
+
+	single_point.y += (m_garrison_window->get_frame_height() - m_single_window->get_frame_height()
+	                   + m_visiting_window->get_frame_height()) / 2;
+	m_single_window->move(single_point);
 	m_single_window->set_allow_drags(m_frame->can_act());
 	m_visiting_window->set_allow_drags(m_frame->can_act());
 	m_garrison_window->set_allow_drags(m_frame->can_act());
@@ -424,7 +429,12 @@ bool t_dialog_caravan_creation::init_dialog()
 		if (i == 0)
 			position = location_rect.top_left();
 		else
-			position = m_bitmaps->find(format_string("location_%d", i + 1))->get_rect().top_left();
+		{
+			std::string name = format_string("location_%d", i + 1);
+
+			layer = m_bitmaps->find(name);
+			position = layer->get_rect().top_left();
+		}
 
 		t_visible_location& visible = m_visible_locations[i];
 		t_screen_point      offset = position - location_rect.top_left();
@@ -449,8 +459,30 @@ bool t_dialog_caravan_creation::init_dialog()
 
 	dialog_rect += (m_town_window->get_client_rect().size() - dialog_rect.size()) / 2;
 	init(dialog_rect);
-	set_location_type(m_locations[k_to_town].empty() ? k_from_town : k_to_town);
+	if (!m_locations[k_to_town].empty())
+		set_location_type(k_to_town);
+	else
+		set_location_type(k_from_town);
 	return true;
+}
+
+// The name is a guess. Every caller expands it.
+inline void t_dialog_caravan_creation::cancel()
+{
+	if (!m_caravan.empty() && !remerge_caravan())
+		return;
+	if (unselect())
+	{
+		m_modal_result = 0;
+		close(true);
+	}
+}
+
+VA(0x0068c880, 0x45)
+void t_dialog_caravan_creation::close_dialog()
+{
+	if (is_open())
+		cancel();
 }
 
 VA(0x0068c8d0, 0x639)
@@ -572,6 +604,95 @@ void t_dialog_caravan_creation::move_visiting_to_caravan_clicked(t_button* butto
 		ok_dialog(m_frame->get_cannot_act_text(), true, "", true);
 	else
 		m_caravan_window->merge(m_visiting_window, true, true, true);
+}
+
+// Takes the places out of the lists that do not belong to the player any more.
+VA(0x0068d570, 0x4dd)
+void t_dialog_caravan_creation::unknown_14()
+{
+	if (!is_open())
+		return;
+	if (m_town->get_information_level() < k_mastery_grandmaster)
+	{
+		cancel();
+		return;
+	}
+
+	int  position = m_visible_locations[0].index;
+	bool changed = false;
+
+	for (int type = 0; type < k_location_type_count; type++)
+	{
+		std::vector<t_location_ptr>::iterator i;
+
+		for (i = m_locations[type].begin(); i != m_locations[type].end(); i++)
+		{
+			if (m_map->get_local_player_number() == (*i)->get_owner_number())
+				continue;
+
+			int index = i - m_locations[type].begin();
+
+			changed = true;
+			if (m_location_type == type && position > index)
+				position--;
+			m_locations[type].erase(i);
+			if (type == k_to_town)
+				m_origin_path_finders.erase(m_origin_path_finders.begin() + index);
+			if (m_selection[type] > index || m_selection[type] >= m_locations[type].size())
+				m_selection[type]--;
+			if (m_location_type == type && position > 0 && position + k_visible_count > m_locations[type].size())
+				position--;
+			i--;
+		}
+	}
+	if (m_locations[k_to_town].empty() && m_locations[k_from_town].empty())
+	{
+		cancel();
+		return;
+	}
+	if (m_locations[k_to_town].empty())
+	{
+		m_to_town_button->enable(false);
+		if (m_location_type == k_to_town)
+		{
+			set_location_type(k_from_town);
+			return;
+		}
+	}
+	else if (m_locations[k_from_town].empty())
+	{
+		m_from_town_button->enable(false);
+		if (m_location_type == k_from_town)
+		{
+			set_location_type(k_to_town);
+			return;
+		}
+	}
+
+	int location_count = m_locations[m_location_type].size();
+
+	if (!changed)
+		return;
+
+	int count = std::_cpp_min<int>(k_visible_count, location_count - position);
+	int i;
+
+	for (i = 0; i < count; i++)
+	{
+		m_visible_locations[i].index = position + i;
+		update_location(i);
+	}
+	for (; i < k_visible_count; i++)
+		show_location(i, false);
+	update_text_and_creators();
+	if (location_count <= k_visible_count)
+		m_scrollbar->set_visible(false);
+	else
+	{
+		m_scrollbar->set_visible(true);
+		m_scrollbar->set_limits(0, location_count - k_visible_count);
+		m_scrollbar->set_position(position);
+	}
 }
 
 VA(0x0068da50, 0x38)
@@ -827,19 +948,21 @@ void t_dialog_caravan_creation::set_location_type(t_location_type type)
 	if (count <= k_visible_count)
 	{
 		m_scrollbar->set_visible(false);
-		scroll(m_scrollbar, 0);
+		scroll(0, 0);
 	}
 	else
 	{
 		m_scrollbar->set_visible(true);
 		m_scrollbar->set_limits(0, count - k_visible_count);
 
-		int position = m_selection[m_location_type];
+		int position;
 
-		if (position + k_visible_count > count)
+		if (m_selection[m_location_type] + k_visible_count > count)
 			position = count - k_visible_count;
+		else
+			position = m_selection[m_location_type];
 		m_scrollbar->set_position(position);
-		scroll(m_scrollbar, position);
+		scroll(0, position);
 	}
 	m_from_town_button->set_pressed(m_location_type == k_from_town);
 	m_to_town_button->set_pressed(m_location_type == k_to_town);
@@ -939,6 +1062,7 @@ void t_dialog_caravan_creation::update_location(int index)
 	m_visible_locations[index].highlighted_frame->set_visible(m_visible_locations[index].index == m_selection[m_location_type]);
 }
 
+// Not exact: the inliner stops at another place; the statements agree with the debug build.
 VA(0x0068f1f0, 0x184f)
 void t_dialog_caravan_creation::update_text_and_creators()
 {
@@ -989,6 +1113,7 @@ void t_dialog_caravan_creation::update_text_and_creators()
 				is_reachable = false;
 				break;
 			default:
+				assert(false);
 				return;
 		}
 		m_buy_button->set_visible(false);
@@ -1018,12 +1143,12 @@ void t_dialog_caravan_creation::update_text_and_creators()
 
 		bool has_two_armies = m_visiting_army.get() != 0 && origin->get_owner_number() == player_number;
 		m_visiting_window->set_army(m_visiting_army);
-		m_garrison_window->set_army(origin);
+		m_garrison_window->set_army(&origin->get_garrison());
 		if (!has_two_armies)
 		{
 			if (origin->get_owner_number() == player_number)
 			{
-				m_single_window->set_army(origin);
+				m_single_window->set_army(&origin->get_garrison());
 				m_move_single_button->set_help_balloon_text(m_move_garrison_button->get_help_balloon_text());
 				m_move_single_button->set_right_click_text(m_move_garrison_button->get_right_click_text());
 			}
@@ -1066,6 +1191,8 @@ void t_dialog_caravan_creation::update_text_and_creators()
 	}
 	else
 	{
+		assert(!location.is_town);
+
 		t_adv_dwelling* dwelling = location.dwelling;
 		t_town*         destination = m_town;
 
@@ -1131,6 +1258,7 @@ void t_dialog_caravan_creation::update_text_and_creators()
 				can_buy = false;
 				break;
 			default:
+				assert(false);
 				return;
 		}
 		m_buy_portrait->set_visible(true);
@@ -1160,4 +1288,43 @@ void t_dialog_caravan_creation::update_text_and_creators()
 		m_move_caravan_button->set_visible(false);
 	}
 	m_transport_button->enable(false);
+}
+
+// Page up and page down go to the next place.
+VA(0x00690ca0, 0x171)
+bool t_dialog_caravan_creation::key_down(t_key_event event)
+{
+	if (event.check_key_event(k_key_page_up, 0) || event.check_key_event(k_key_page_down, 0))
+	{
+		int  index;
+		bool is_valid;
+
+		if (event.check_key_event(k_key_page_up, 0))
+		{
+			index = m_selection[m_location_type] - 1;
+			is_valid = index >= 0;
+		}
+		else
+		{
+			index = m_selection[m_location_type] + 1;
+			is_valid = index < m_locations[m_location_type].size();
+		}
+		if (is_valid)
+		{
+			if (m_visible_locations[0].index > index)
+				m_scrollbar->set_position(index);
+			else if (m_visible_locations[k_visible_count - 1].index < index)
+				m_scrollbar->set_position(index - (k_visible_count - 1));
+			for (int i = 0; i < k_visible_count; i++)
+			{
+				if (m_visible_locations[i].index == index)
+				{
+					location_clicked(0, i);
+					break;
+				}
+			}
+			return true;
+		}
+	}
+	return t_window::key_down(event);
 }

@@ -26,7 +26,10 @@ inline bool t_password_entry_listener::is_finished()
 {
 	if (m_is_cancelled)
 		return true;
-	for (t_entry_map::iterator entry = m_entries.begin(); entry != m_entries.end(); entry++)
+
+	t_entry_map::iterator entry;
+
+	for (entry = m_entries.begin(); entry != m_entries.end(); entry++)
 	{
 		if (!entry->second.is_done)
 			return false;
@@ -74,7 +77,9 @@ bool t_password_entry_listener::wait_for_passwords()
 		m_dialog->open(false);
 		m_dialog->run_modal(false);
 	}
-	return !m_is_cancelled && is_finished();
+	if (is_canceled())
+		return false;
+	return is_finished();
 }
 
 VA(0x007da850, 0x31e)
@@ -89,8 +94,9 @@ bool t_password_entry_listener::process_message(t_counted_ptr<t_network_message>
 		case k_message_password_chosen:
 		{
 			t_player_color        color = t_player_color(get<unsigned char>(*message));
-			t_entry_map::iterator entry = m_entries.find(color);
+			t_entry_map::iterator entry;
 
+			entry = m_entries.find(color);
 			if (entry == m_entries.end())
 				return false;
 			if (get<bool>(*message))
@@ -107,9 +113,10 @@ bool t_password_entry_listener::process_message(t_counted_ptr<t_network_message>
 		}
 		case k_message_player_left:
 		{
-			unsigned long player_id = get<unsigned long>(*message);
+			unsigned long         player_id = get<unsigned long>(*message);
+			t_entry_map::iterator entry;
 
-			for (t_entry_map::iterator entry = m_entries.begin(); entry != m_entries.end(); entry++)
+			for (entry = m_entries.begin(); entry != m_entries.end(); entry++)
 			{
 				if (entry->second.player->get_network_id() == player_id)
 				{

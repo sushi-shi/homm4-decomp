@@ -86,7 +86,7 @@ t_seminary_window::t_seminary_window(t_creature_array* army, t_creature_array* o
 
 	rect = m_bitmaps->find("text_title")->get_rect();
 	title = new t_text_window(get_font(rect.height()), rect, this, name, t_pixel_24(0, 0, 0), false, false);
-	title->set_justification(k_justify_center);
+	title->set_center_horizontal(true);
 
 	t_screen_point origin;
 
@@ -94,7 +94,7 @@ t_seminary_window::t_seminary_window(t_creature_array* army, t_creature_array* o
 	origin = -to_client(origin);
 	rect = m_bitmaps->find("text_dialog")->get_rect() + origin;
 	m_text = new t_text_window(get_font(20), rect, m_background, "", t_pixel_24(0, 0, 0), false, false);
-	m_text->set_justification(k_justify_center);
+	m_text->set_center_horizontal(true);
 	m_army_window->select_first();
 	choose_skill(0, 0);
 }
@@ -117,7 +117,9 @@ void t_seminary_window::create_skill_buttons()
 VA(0x0083e2f0, 0x177)
 t_skill t_seminary_window::get_learnable_skill(t_hero& hero, t_skill skill)
 {
-	if (hero.get_skill(get_primary_skill(skill.type)) == k_mastery_none
+	t_skill_type primary_skill = get_primary_skill(skill.type);
+
+	if (hero.get_skill(primary_skill) == k_mastery_none
 	    && hero.get_primary_skill_count() == k_maximum_primary_skills)
 		return skill;
 	while (!hero.can_learn(skill) && hero.get_skill(skill.type) < skill.mastery)
@@ -182,22 +184,24 @@ void t_seminary_window::select_skills(t_hero& hero)
 VA(0x0083e5d0, 0x413)
 void t_seminary_window::create_background()
 {
+	t_screen_point        origin(0, 0);
 	t_bitmap_layer const* layer;
+	t_window*             window;
 
 	m_bitmaps = k_magic_university_bitmaps.get();
 	m_skill_frames = k_skill_frames.get();
 	m_funds = m_player->get_funds()[k_gold];
 	m_price = 0;
 	layer = m_bitmaps->find("top");
-	new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	window = new t_bitmap_layer_window(layer, origin, this, true);
 	layer = m_bitmaps->find("left");
-	new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	window = new t_bitmap_layer_window(layer, origin, this, true);
 	layer = m_bitmaps->find("bottom");
-	new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	window = new t_bitmap_layer_window(layer, origin, this, true);
 	layer = m_bitmaps->find("right");
-	new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	window = new t_bitmap_layer_window(layer, origin, this, true);
 	layer = m_bitmaps->find("background");
-	m_background = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	m_background = new t_bitmap_layer_window(layer, origin, this, true);
 }
 
 VA(0x0083e9f0, 0x4b4)
@@ -327,7 +331,8 @@ void t_seminary_window::set_text()
 	{
 		if (m_hero->get_skill(skill.type) >= skill.mastery)
 		{
-			t_university_diploma const* diploma = m_hero->get_diploma(m_object->get_global_id());
+			int                         university = m_object->get_global_id();
+			t_university_diploma const* diploma = m_hero->get_diploma(university);
 
 			if (diploma == 0 || diploma->skills[m_skill_index] != skill)
 				text = m_object->get_text("university_skill_known");
@@ -447,4 +452,11 @@ void t_seminary_window::buy_clicked(t_button* button)
 void t_seminary_window::close_clicked(t_button* button)
 {
 	close(true);
+}
+
+VA(0x00840b10, 0x15)
+void t_seminary_window::close_dialog()
+{
+	if (is_open())
+		close_clicked(0);
 }

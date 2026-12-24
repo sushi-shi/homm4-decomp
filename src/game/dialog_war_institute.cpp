@@ -83,12 +83,12 @@ void t_dialog_war_institute::init_dialog(std::vector<t_hero*> const& heroes, std
 	text = m_object->get_text("name");
 	rect = m_bitmaps->find("text_title")->get_rect();
 	text_window = new t_text_window(get_font(22), rect, this, text, t_pixel_24(0, 0, 0), false, false);
-	text_window->set_justification(k_justify_center);
+	text_window->set_center_horizontal(true);
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	text = m_object->get_text("initial");
 	rect = m_bitmaps->find("text_dialog")->get_rect() + origin;
 	text_window = new t_text_window(get_font(18), rect, background, text, t_pixel_24(0, 0, 0), false, false);
-	text_window->set_justification(k_justify_center);
+	text_window->set_center_horizontal(true);
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 
 	position = m_bitmaps->find("hero_portraits")->get_rect().top_left() + origin;
@@ -180,6 +180,13 @@ void t_dialog_war_institute::close_clicked(t_button* button)
 {
 	m_modal_result = 0;
 	close(true);
+}
+
+// Folded with t_dialog_choose_lord::close_dialog.
+void t_dialog_war_institute::close_dialog()
+{
+	if (is_open())
+		close_clicked(0);
 }
 
 VA(0x00704a60, 0x7d)

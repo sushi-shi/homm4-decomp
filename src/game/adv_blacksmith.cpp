@@ -138,8 +138,9 @@ void t_adv_blacksmith_base::right_click(t_mouse_event const& event, t_adventure_
 	t_artifact              artifact; // unused; Evidence: 0x004361ca constructs it
 	int                     player_number = get_map()->get_local_player_number();
 	int                     i;
+	t_skill_mastery         information_level = get_information_level();
 
-	if (get_information_level() >= 0)
+	if (information_level >= k_mastery_basic)
 		m_visited[player_number] = true;
 	if (!m_visited[player_number])
 	{

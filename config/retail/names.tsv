@@ -145,6 +145,8 @@ rva	kind	unit	name
 0x3dcb50	function	-	?get_subimage_count@t_placed_event_trigger@@$4PPPPPPPM@A@BEHXZ
 0x3fec30	function	-	??0t_resource_directory@@QAE@XZ
 0x45f2f0	function	-	?get_spell_artifact_cost@@YAHW4t_artifact_type@@H@Z
+0x4a6440	function	town_list_window	??_E?$t_bound_handler_2@Vt_town_list_window@@PAVt_scrollbar@@H@@W7AEPAXI@Z
+0x4a6450	function	town_list_window	??_E?$t_bound_handler_2@Vt_town_list_window@@PAVt_button@@H@@W7AEPAXI@Z
 0x4d98c0	function	-	_MemInitDefaultPool@0
 0x247c20	data	-	?discard_argument@@YA?AV?$t_handler_1@H@@PAVt_handler_base@@@Z
 0x247c90	function	creature_array_window	??_G?$t_discard_handler_1@H@@UAEPAXI@Z
@@ -1377,6 +1379,7 @@ rva	kind	unit	name
 0x6d003c	data	-	?_Nilrefs@?$_Tree@PAVt_player@@PAV1@U_Kfn@?$set@PAVt_player@@U?$less@PAVt_player@@@std@@V?$allocator@PAVt_player@@@3@@std@@U?$less@PAVt_player@@@4@V?$allocator@PAVt_player@@@4@@std@@1IA
 0x6d0040	data	town_drawing	_?replacements@?1??get_replaced_buildings@@YAABV?$bitset@$0CL@@std@@W4t_town_building@@@Z@4Vt_replacement_array@?%C:\Work\game\town_drawing.cpp2768712833@@B
 0x6d01f0	data	town_drawing	_k_tile_size
+0x6d01f0	data	town_list_window	_k_tile_size
 0x6d0250	data	town_prison_window	_k_tile_size
 0x6d1d60	data	transition_mask	_k_tile_size
 0x6d2000	data	transitions	_k_tile_size

@@ -892,3 +892,13 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "artifact_set"
 source = "src/game/artifact_set.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "artifact_ai_importance_map"
+source = "src/game/artifact_ai_importance_map.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "spell_ai_importance_map"
+source = "src/game/spell_ai_importance_map.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

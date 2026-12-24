@@ -29,6 +29,7 @@ public:
 		m_unknown_24 = 0;
 	}
 
+	void add_artifact(t_artifact const& artifact);
 	void add_hero(t_hero const* hero);
 
 	virtual void add_material(int amount, t_material material);
@@ -40,6 +41,7 @@ private:
 	int m_unknown_28;
 };
 
+std::string replace_keywords(std::string const& text, t_artifact const& artifact);
 std::string replace_keywords(std::string const& text, t_hero const* hero);
 std::string replace_keywords(std::string const& text, std::vector<t_hero*> const& heroes);
 std::string replace_keywords(std::string const& text, t_abstract_creature const* caster, t_spell spell,

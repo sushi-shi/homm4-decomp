@@ -37,6 +37,7 @@ float ai_value_of_additional_damage(t_creature_stack const* stack, int low, int 
 float ai_value_of_additional_hit_points(t_creature_stack const* stack, int amount);
 float ai_value_of_additional_speed(t_creature_stack const* stack, int amount);
 float ai_value_of_additional_spell_points(t_hero const* hero, int amount);
+float ai_give_artifact_to_army(t_creature_array& army, t_artifact const& artifact);
 float ai_value_of_xp(t_creature_array const* army, int experience);
 
 float ai_bonus_for_luck(int luck);

@@ -389,29 +389,31 @@ void t_summon_phantom::cast_and_mirror(t_counted_ptr<t_combat_creature> target, 
 		summoned->resurrect(power, true);
 		return;
 	}
+	else
+	{
+		t_creature_stack* stack = target->get_creature_stack();
 
-	t_creature_stack* stack = target->get_creature_stack();
+		if (stack->get_const_hero() == 0)
+			stack = new t_creature(stack->get_creature_type(), (power + stack->get_hit_points() - 1) / stack->get_hit_points());
+		creature = new t_combat_creature(m_battlefield, stack, -1, 0, scale, defender);
+		creature->set_current_direction(target->get_current_direction());
+		creature->set_spell_points(0);
+		creature->set_number(0);
+		if (!place_summoned_creature(*caster, creature))
+			return;
 
-	if (stack->get_const_hero() == 0)
-		stack = new t_creature(stack->get_creature_type(), (power + stack->get_hit_points() - 1) / stack->get_hit_points());
-	creature = new t_combat_creature(m_battlefield, stack, -1, 0, scale, defender);
-	creature->set_current_direction(target->get_current_direction());
-	creature->set_spell_points(0);
-	creature->set_number(0);
-	if (!place_summoned_creature(*caster, creature))
-		return;
+		t_map_point_3d position = creature->get_position();
 
-	t_map_point_3d position = creature->get_position();
-
-	creature->set_alpha(m_battlefield, 10);
-	creature->set_normal_alpha(10);
-	creature->set_maximum_alpha(10);
-	m_battlefield.place_object(creature, target->get_position());
-	creature->resurrect(power, false);
-	animation = new t_translation_animation(*creature, position);
-	animation->display_action_message(message);
-	creature->set_animation(animation);
-	creature->set_influence();
-	play_sound();
-	creature->set_spell(m_spell, message, 0, k_spell_source_cast);
+		creature->set_alpha(m_battlefield, 10);
+		creature->set_normal_alpha(10);
+		creature->set_maximum_alpha(10);
+		m_battlefield.place_object(creature, target->get_position());
+		creature->resurrect(power, false);
+		animation = new t_translation_animation(*creature, position);
+		animation->display_action_message(message);
+		creature->set_animation(animation);
+		creature->set_influence();
+		play_sound();
+		creature->set_spell(m_spell, message, 0, k_spell_source_cast);
+	}
 }

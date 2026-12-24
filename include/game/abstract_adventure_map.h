@@ -58,6 +58,9 @@ public:
 	}
 	void                             apply_height_map(t_isometric_vertex_map<int> const& heights);
 	t_map_point_2d                   get_map_point(t_screen_point point) const;
+	std::string const&               get_map_description() const;
+	t_difficulty                     get_map_difficulty() const;
+	std::string const&               get_map_name() const;
 	int                              get_num_levels() const;
 	int                              get_object_height(int object_id) const;
 	int                              get_row_end(int row) const;

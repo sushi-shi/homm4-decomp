@@ -19,9 +19,8 @@
 
 #include "va.h"
 
-// Dead in retail (never used):
 DATA(0x00ac12a8)
-static t_external_string const k_text_options_ok("Ok");
+extern t_external_string const k_text_ok("Ok");
 DATA(0x00ac12a0)
 static t_bitmap_group_cache const k_options_bitmaps("dialog.options");
 DATA(0x00ac1288)

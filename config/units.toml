@@ -1433,3 +1433,33 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "obelisk_reward"
 source = "src/game/obelisk_reward.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "windows_game"
+source = "src/game/windows_game.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_file"
+source = "src/game/dialog_file.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_load_game"
+source = "src/game/dialog_load_game.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_save_game"
+source = "src/game/dialog_save_game.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "new_game_details"
+source = "src/game/new_game_details.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "scenario_info_window"
+source = "src/game/scenario_info_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

@@ -78,7 +78,7 @@ public:
 	int            get_frames_per_second(t_combat_actor_action_id action) const;
 	int            get_hue_delta() const
 	{
-		return m_hue_delta;
+		return m_hue_amount;
 	}
 	int            get_key_frame(t_combat_actor_action_id action) const;
 	t_map_point_3d get_missile_offset() const;

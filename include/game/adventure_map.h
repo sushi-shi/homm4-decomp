@@ -270,8 +270,7 @@ public:
 	}
 	bool                              get_obelisk_treasure_placed(t_obelisk_color color) const;
 	// How many of them a player must have seen before the treasure gets its place.
-	int                               get_required_obelisks(t_obelisk_color color) const; // inline in adv_obelisk.cpp
-	void                              set_obelisk_artifact_position(t_obelisk_color color, t_level_map_point_2d const& position);
+	int                               get_required_obelisks(t_obelisk_color color) const;
 	void                              set_obelisk_treasure_placed(t_obelisk_color color, bool placed);
 
 	void                              add_teleporter_exit(t_counted_ptr<t_adv_teleporter_exit> const& exit);
@@ -310,11 +309,9 @@ public:
 	void            remove(t_town* town);
 	void            add_caravan(t_counted_ptr<t_caravan> caravan);
 	void            remove_caravan(t_counted_ptr<t_caravan> caravan);
-	void            add_caravan(t_counted_ptr<t_caravan> caravan);
 	// The record of the events, for a player who sees the turns of the others again.
 	void                       attach_event_to_state_cache(t_adventure_object* object, t_adventure_event_base* event);
 	t_saved_game_header const& get_event_header();
-	std::list<t_counted_ptr<t_adventure_event_base> > const& get_events_list();
 	bool                       read_and_place_adventure_object(std::streambuf& stream, t_saved_game_header const& header,
 	                                                           t_counted_ptr<t_adventure_object>& object);
 	bool                       write_adventure_object(std::streambuf& stream, t_saved_game_header const& header,
@@ -409,7 +406,6 @@ public:
 	{
 		return m_is_cheater;
 	}
-	bool is_network() const;
 	void set_cheater(bool is_cheater)
 	{
 		m_is_cheater = is_cheater;

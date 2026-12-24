@@ -25,7 +25,6 @@
 #include "idle_processor.h"
 #include "material_display.h"
 #include "memory_buffer.h"
-#include "mini_map_window.h"
 #include "mouse_window.h"
 #include "network_message_processor.h"
 #include "owned_ptr.h"
@@ -36,6 +35,7 @@
 #include "turn_duration_timer.h"
 #include "window.h"
 
+class t_mini_map_window;
 class t_adventure_frame_listener;
 class t_adventure_map;
 class t_turn_duration_timer;
@@ -163,13 +163,7 @@ public:
 	void                    update();
 	void                    update_after_event(); // later if the updates are held
 	void                    update_armies();
-	void                    update_after_event(); // of the record of the events
 	void                    update_army();
-	bool                    can_act() const // not while the game replays the turns of the others
-	{
-		return m_replay_map == 0;
-	}
-	std::string get_cannot_act_text() const;
 	bool                    update_army(t_army* army);
 	void                    update_buttons();
 	void                    update_materials();

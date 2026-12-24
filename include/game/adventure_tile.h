@@ -59,12 +59,6 @@ public:
 	{
 		return m_ramp_count > 0;
 	}
-	bool is_blocked(bool on_bridge) const
-	{
-		if (on_bridge)
-			return !has_bridge();
-		return m_block_count > 0;
-	}
 	bool is_trigger(bool on_bridge) const
 	{
 		return m_triggers[on_bridge].size() > 0;

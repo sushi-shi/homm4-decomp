@@ -157,6 +157,7 @@ public:
 	void  report_results(t_adventure_frame* frame);
 	void  run();
 	void  set_effectiveness(bool defender, double effectiveness);
+	void  set_keeps_artifacts(bool keeps_artifacts); // of those who lose; else the winner gets them
 	void  update_attacking_force();
 
 protected:

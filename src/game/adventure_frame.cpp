@@ -203,8 +203,11 @@ DATA(0x00a99138)
 static t_button_cache const k_view_world_button("button.view_world");
 DATA(0x00a99128)
 static t_button_cache const k_thieves_guild_button("button.thieves_guild");
+DATA(0x00a99110)
 extern t_external_string const k_text_save("save.dialog");
+DATA(0x00a990f8)
 extern t_external_string const k_text_cancel("cancel");
+DATA(0x00a990e0)
 extern t_external_string const k_text_quit("quit");
 DATA(0x00a990c8)
 static t_external_string const k_text_game_menu("game_menu");
@@ -609,6 +612,7 @@ DATA(0x00a98bc8)
 static t_external_string const k_text_main_menu("main_menu");
 DATA(0x00a98bb0)
 static t_external_string const k_text_options("options");
+DATA(0x00a98b98)
 extern t_external_string const k_text_quit_title("quit");
 
 VA(0x004a5910, 0x55)

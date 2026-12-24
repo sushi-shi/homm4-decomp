@@ -76,6 +76,8 @@ class t_town;
 struct t_map_rect_2d;
 struct t_player_setup;
 
+enum k_spell_effects_event_id;
+
 // Which of the points increase_visibility() shows.
 enum t_increase_visibility_type
 {
@@ -93,6 +95,8 @@ public:
 	};
 
 	t_adventure_map();
+	t_adventure_map(int size, int level_count, int unknown_36c, t_difficulty difficulty, int unknown_9f8, bool guards_can_move,
+	                int expansion);
 	virtual ~t_adventure_map();
 
 	virtual int                          compute_height(t_abstract_adv_object const& object, t_level_map_point_2d const& point) const;
@@ -250,6 +254,7 @@ public:
 	void                 set_current_player(int number);
 	void                 set_next_player(t_adventure_frame* frame);
 	void                 store_map_score(int score, int days);
+	void                 update_shroud_transition_maps();
 	void                 reset_danger() // the path finder has to look for the enemies again
 	{
 		m_danger_is_valid = false;
@@ -274,6 +279,14 @@ public:
 	{
 		m_victory_team = team;
 		m_victory_timer = 3;
+	}
+	int get_total_income() const
+	{
+		return m_total_income;
+	}
+	int get_town_count() const
+	{
+		return m_towns.size();
 	}
 	int get_turn_duration_index() const // 0 without a limit
 	{
@@ -338,6 +351,7 @@ public:
 	                         t_tile_visibility visibility, t_vector_set<t_visibility_point>& changes,
 	                         t_increase_visibility_type type);
 	// The army has set off an object that shows a part of the map.
+	bool record_adv_spell_effect(t_army* army, k_spell_effects_event_id effect, bool run_modal);
 	bool record_visiblity_event(t_army* army, t_adv_map_point const& point, t_direction direction, t_adventure_object* object);
 	bool is_ramp_open(t_adv_map_point const& point, t_direction direction) const;
 	void on_visibility_changed(int team, int level, t_vector_set<t_visibility_point>& changes);
@@ -480,6 +494,10 @@ public:
 		m_used_artifacts.set(artifact);
 	}
 	t_artifact_type             get_random_artifact(t_artifact_type const* artifacts, int count);
+	void set_local_player(int number)
+	{
+		m_local_player = number;
+	}
 	int get_local_player_number() const
 	{
 		return m_local_player;
@@ -507,6 +525,11 @@ public:
 	bool is_multi_scenario() const // part of a campaign
 	{
 		return m_is_multi_scenario;
+	}
+	bool is_password_protected() const;
+	int get_map_number() const // in the campaign
+	{
+		return m_map_number;
 	}
 	bool guards_can_move() const
 	{
@@ -704,7 +727,7 @@ private:
 	bool                                  m_standard_victory_condition;
 	char                                  m_unknown_9b5[0x23];
 	t_timed_event_vector                  m_timed_events;
-	char                                  m_unknown_9e8[4];
+	int                                   m_total_income; // of the best player
 	std::list<t_counted_ptr<t_town> >     m_towns;
 	int                                   m_turn_duration_index;
 	int                                   m_turn_time; // what the player has used of it

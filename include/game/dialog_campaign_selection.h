@@ -33,9 +33,13 @@ public:
 	{
 		return m_difficulty;
 	}
-	t_counted_ptr<t_multi_scenario_campaign_file_header> get_file_header_ptr()
+	t_counted_ptr<t_multi_scenario_campaign_file_header> get_file_header_ptr() const
 	{
 		return m_file_header;
+	}
+	std::vector<t_player_setup> const& get_player_setups() const
+	{
+		return m_player_setups;
 	}
 
 protected:

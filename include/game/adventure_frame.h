@@ -252,6 +252,7 @@ protected:
 	void        unlimited_move();
 	void        view_caravan();
 	void        view_world();
+	bool        cast_visions(t_creature_array& army, int caster, t_spellbook_window_data const& data);
 
 private:
 	typedef std::list<t_adventure_frame_listener*>                                        t_listener_list;
@@ -271,7 +272,7 @@ private:
 	t_counted_ptr<t_chat_processor>           m_chat_processor;
 	t_counted_ptr<t_chat_window>              m_chat_window;
 	t_creature_detail_display                 m_creature_details;
-	int                                       m_unknown_168;    // never set
+	int                                       m_unknown_168;    // never used
 	t_counted_ptr<t_day_scroll_window>        m_day_window;
 	int                                       m_scroll_speed;
 	bool                                      m_shroud_turned_on; // by this object, for a network game

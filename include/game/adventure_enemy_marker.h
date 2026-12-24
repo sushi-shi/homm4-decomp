@@ -65,6 +65,17 @@ public:
 		return get_sector(point, mark_enemies)->get(point.row & (t_adv_path_sector::k_size - 1),
 		                                            point.column & (t_adv_path_sector::k_size - 1));
 	}
+	t_adventure_path_data const& get(t_adv_map_point const& point, bool mark_enemies) const
+	{
+		int index = calculate_data_index(point);
+
+		return get_sector(point, mark_enemies)->get(point.row & (t_adv_path_sector::k_size - 1),
+		                                            point.column & (t_adv_path_sector::k_size - 1));
+	}
+	bool point_exists(t_adv_map_point const& point) const // whether somebody has asked for it
+	{
+		return m_data[calculate_data_index(point)] != 0;
+	}
 	void set_parent(t_adventure_enemy_marker* parent)
 	{
 		m_parent = parent;
@@ -126,6 +137,10 @@ public:
 		return m_army;
 	}
 	t_adventure_path_data& get_existing_data(t_adv_map_point const& point)
+	{
+		return m_path_map.get(point, true);
+	}
+	t_adventure_path_data const& get_existing_data(t_adv_map_point const& point) const
 	{
 		return m_path_map.get(point, true);
 	}

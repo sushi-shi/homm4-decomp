@@ -230,7 +230,10 @@ public:
 	}
 	bool                     can_use_rebirth() const;
 	void                     change_active_spell_effect();
-	void                     change_morale(int amount);
+	void                     change_morale(int amount)
+	{
+		m_morale_bonus += amount;
+	}
 	void                     change_spell_points(int amount);
 	bool                     check_cowardice(t_combat_creature const& target) const;
 	bool                     check_flinch(t_combat_action_message const& message);
@@ -347,6 +350,10 @@ public:
 	                                                   bool attacker_first, bool target_first) const;
 	t_pixel_24 const&        get_message_color() const;
 	t_missile_type           get_missile_type() const;
+	int                      get_guardian_robe() const // how many blows it still takes
+	{
+		return m_guardian_robe;
+	}
 	int                      get_morale() const;
 	int                      get_morale_without_spells() const;
 	int                      get_new_poison() const;
@@ -354,7 +361,10 @@ public:
 	bool                     get_plague_checked() const;
 	bool                     get_poison_checked() const;
 	t_map_point_3d           get_position_in_tower(t_stationary_combat_object* tower) const;
-	t_combat_cursor_mode     get_preferred_action() const;
+	t_combat_cursor_mode     get_preferred_action() const
+	{
+		return m_preferred_action;
+	}
 	int                      get_range_factor(t_map_point_2d const& target) const
 	{
 		int distance = get_edge_distance(target) >> 4;
@@ -403,6 +413,19 @@ public:
 		return m_got_good_luck;
 	}
 	bool                     got_good_morale() const;
+	int                      get_area_attack_radius() const // in parts of a cell; the name is a guess
+	{
+		switch (get_creature_type())
+		{
+		case k_creature_catapult:
+			return 128;
+		case k_creature_none:
+		case k_creature_cyclops:
+		case k_creature_gargantuan:
+			return 80;
+		}
+		return 0;
+	}
 	bool                     has_area_effect_attack() const;
 	bool                     has_damage_spells() const;
 	bool                     has_leeched() const
@@ -441,7 +464,10 @@ public:
 	{
 		return has_ability(k_ability_ranged) && get_shots() > 0;
 	}
-	bool                     is_selected() const;
+	bool                     is_selected() const
+	{
+		return m_is_selected;
+	}
 	bool                     is_waiting() const
 	{
 		return m_waiting;
@@ -545,7 +571,10 @@ public:
 	}
 	void                     set_plague_checked(bool checked);
 	void                     set_poison_checked(bool checked);
-	void                     set_preferred_action(t_combat_cursor_mode action);
+	void                     set_preferred_action(t_combat_cursor_mode action)
+	{
+		m_preferred_action = action;
+	}
 	void                     set_regenerated(bool regenerated)
 	{
 		m_has_regenerated = regenerated;
@@ -555,7 +584,10 @@ public:
 	{
 		m_ai_retaliation_weight_reduction[ranged] = reduction;
 	}
-	void                     set_selected(bool selected);
+	void                     set_selected(bool selected)
+	{
+		m_is_selected = selected;
+	}
 	void                     set_selection_shadow(bool visible);
 	void                     set_spell_animation(t_counted_ptr<t_spell_effect_window> window);
 	void                     set_underlay(bool underlay);

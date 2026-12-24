@@ -405,11 +405,6 @@ public:
 		t_difficulty            m_map_difficulty;
 	};
 
-	t_impl()
-		: m_next_placement_num(0)
-	{
-	}
-
 	t_adventure_map_view_cell_grid& get_view_cell_grid(int level)
 	{
 		return (*m_view_cell_grids)[level];
@@ -509,12 +504,97 @@ t_abstract_adventure_map& t_abstract_adventure_map::operator=(t_abstract_adventu
 	return *this;
 }
 
+// Puts new heights on some corners of a level.
+//
+// Dead in retail (never called).
+//
+// Evidence: the 2002 map has the function, and the distances of its calls gave the statements. Four calls between the lights and the
+// objects are not explained. The object of Complete still had it: the first copies of its helpers stand in this unit.
+t_abstract_adventure_map::t_apply_height_map_result
+t_abstract_adventure_map::apply_height_map(int level, std::map<t_map_point_2d, int> const& heights)
+{
+	assert(level >= 0 && level < get_num_levels());
+
+	t_apply_height_map_result result;
+	t_vector_set<int>         object_ids;
+
+	for (std::map<t_map_point_2d, int>::const_iterator i = heights.begin(); i != heights.end(); ++i)
+	{
+		t_map_point_2d const& point = i->first;
+
+		assert(is_vertex_valid(i->first));
+
+		int height = i->second;
+
+		get_tile_vertex(t_level_map_point_2d(point, level)).set_height(height);
+		result.points.insert(point);
+		// The light of a corner comes from the heights to its left and to its right.
+		if (point.column > get_vertex_row_start(point.row))
+			result.points.insert(point + t_map_point_2d(0, -1));
+		if (point.column < get_vertex_row_end(point.row) - 1)
+			result.points.insert(point + t_map_point_2d(0, 1));
+
+		static t_map_point_2d const k_tile_offset[4]
+			= { t_map_point_2d(0, 0), t_map_point_2d(0, 1), t_map_point_2d(1, 0), t_map_point_2d(1, 1) };
+
+		for (int j = 0; j < 4; j++)
+		{
+			t_map_point_2d tile_point = point - k_tile_offset[j];
+
+			if (!is_valid(tile_point))
+				continue;
+
+			t_abstract_adventure_tile const& tile = get_tile(t_level_map_point_2d(tile_point, level));
+			int                              count = tile.get_intersecting_object_count();
+
+			for (int k = 0; k < count; k++)
+				object_ids.insert(tile.get_intersecting_object_id(k));
+		}
+	}
+
+	t_vector_set<t_map_point_2d>::iterator point = result.points.begin();
+	t_vector_set<t_map_point_2d>::iterator points_end = result.points.end();
+
+	for (; point != points_end; ++point)
+	{
+		assert(is_vertex_valid(*point));
+
+		t_abstract_adventure_tile_vertex const& vertex = get_const_tile_vertex(t_level_map_point_2d(*point, level));
+		int                                     light = compute_vertex_light(t_level_map_point_2d(*point, level));
+
+		if (light != vertex.get_light())
+			get_tile_vertex(t_level_map_point_2d(*point, level)).set_light(light);
+	}
+
+	t_impl& impl = *m_impl;
+
+	for (t_vector_set<int>::iterator id = object_ids.begin(); id != object_ids.end(); ++id)
+	{
+		int                          old_height = get_object_height(*id);
+		t_level_map_point_2d         position = get_object_pos(*id);
+		t_abstract_adv_object const& object = get_const_object(*id);
+		int                          height = compute_height(object, position);
+
+		if (height != old_height)
+		{
+			unstamp_object_image(*id);
+			impl.m_object_infos[*id].height = height;
+			stamp_object_image(*id);
+			result.height_changes.insert(std::make_pair(*id, height - old_height));
+		}
+	}
+	return result;
+}
+
 VA(0x00405bb0, 0x2a9)
 void t_abstract_adventure_map::apply_height_map(t_isometric_vertex_map<int> const& heights)
 {
 	int                  num_levels = get_num_levels();
 	int                  size = get_size();
 	t_level_map_point_2d point;
+
+	assert(heights.get_levels() == num_levels);
+	assert(heights.get_size() == size + 1);
 
 	for (point.level = 0; point.level < num_levels; point.level++)
 	{

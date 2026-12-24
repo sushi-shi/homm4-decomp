@@ -4485,9 +4485,10 @@ bool t_adventure_map::read_allowed_heroes(std::streambuf& stream, int version)
 
 		if (m_allowed_heroes.size() < get_hero_portrait_count())
 		{
-			i = m_allowed_heroes.size();
+			int count = m_allowed_heroes.size();
+
 			m_allowed_heroes.resize(get_hero_portrait_count());
-			for (; i < get_hero_portrait_count(); i++)
+			for (i = count; i < get_hero_portrait_count(); i++)
 				m_allowed_heroes[i] = hero_allowed_by_default(i);
 		}
 		else if (m_allowed_heroes.size() > get_hero_portrait_count())
@@ -4957,8 +4958,8 @@ bool t_adventure_map::read_terrain_map(std::streambuf& stream, int version)
 {
 	t_adv_map_point point;
 	int             tile_version = get_tile_version_from_saved_game_version(version);
-	int             size = m_tiles.get_size();
 	int             level_count = m_tiles.get_levels();
+	int             size = m_tiles.get_size();
 
 	for (point.level = 0; point.level < level_count; point.level++)
 	{
@@ -5384,9 +5385,9 @@ void t_adventure_map::update_event_buffer()
 			first_tick = (*i)->get_last_event_tick();
 	}
 
-	std::list<t_counted_ptr<t_adventure_event_base> >::iterator first = m_events.begin();
+	std::list<t_counted_ptr<t_adventure_event_base> >::iterator event = m_events.begin();
+	std::list<t_counted_ptr<t_adventure_event_base> >::iterator first = event;
 	std::list<t_counted_ptr<t_adventure_event_base> >::iterator last = m_events.end();
-	std::list<t_counted_ptr<t_adventure_event_base> >::iterator event = first;
 
 	if (event != m_events.end() && (*event)->get_event_tick() >= first_tick)
 		return;
@@ -5446,8 +5447,8 @@ VA(0x004e4cc0, 0xd7)
 bool t_adventure_map::write_terrain_map(std::streambuf& stream) const
 {
 	t_adv_map_point point;
-	int             size = m_tiles.get_size();
 	int             level_count = m_tiles.get_levels();
+	int             size = m_tiles.get_size();
 
 	for (point.level = 0; point.level < level_count; point.level++)
 	{
@@ -5684,7 +5685,7 @@ int t_adventure_map::get_next_player() const
 
 	do
 	{
-		number = (number + 1) % get_player_count();
+		number = (number + 1) % m_players.size();
 	} while (m_players[number]->is_eliminated() && number != m_current_player);
 	return number;
 }

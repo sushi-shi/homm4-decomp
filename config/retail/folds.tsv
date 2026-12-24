@@ -2150,3 +2150,10 @@ rva	name	reason
 0x4a8d40	??_E?$t_bound_handler_1@Vt_network_setup@@PAVt_button@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window
 0x347f60	??_E?$t_bound_handler_2@Vt_network_setup@@PAVt_scrollbar@@H@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in hire_hero_dialog
 0x347fe0	??_E?$t_bound_handler_1@Vt_network_setup@@PAVt_text_edit_window@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in hire_hero_dialog
+0xde90	?begin@?$_Tree@KU?$pair@$$CBKV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@U_Kfn@?$map@KV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$less@K@2@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@2@U?$less@K@2@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE?AViterator@12@XZ	equal bodies and references; the copy that was kept stands in -
+0x2e870	??1?$vector@Ut_player_position@t_network_setup@@V?$allocator@Ut_player_position@t_network_setup@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in -
+0x7a010	??1?$t_handler_2@HPAVt_button@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
+0x7a010	??1?$t_handler_2@HPAVt_text_edit_window@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
+0x43a9e0	?get_name_window@t_player_panel@t_network_setup@@QBEPAVt_text_edit_window@@XZ	equal bodies and references; the copy that was kept stands in unit_439cd0
+0x2f7fd0	??1?$t_handler_base_1@PAVt_text_edit_window@@@@UAE@XZ	equal bodies and references; the copy that was kept stands in -
+0x347fe0	??_E?$t_handler_base_1@PAVt_text_edit_window@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in hire_hero_dialog

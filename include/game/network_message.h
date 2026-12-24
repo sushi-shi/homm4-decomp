@@ -31,6 +31,7 @@ enum t_network_message_type
 	k_message_host_found = 4,
 	k_message_host_search_finished = 5,
 	k_message_chat = 6,          // followed by the text and a flag for a whisper
+	k_message_map_replaced = 7,        // followed by the size and the map
 	k_message_setup = 13,            // followed by what the dialog for the setup shows
 	k_message_turn_limit = 14,       // followed by its number in the list
 	k_message_position = 15,         // followed by the number of the line, a flag and the number of the player
@@ -42,6 +43,12 @@ enum t_network_message_type
 	k_message_password = 21,         // followed by a flag
 	k_message_begin_game = 22,
 	k_message_player_name = 23,      // followed by the name
+	k_message_choose_password = 24,   // followed by the color of the player
+	k_message_password_chosen = 25,   // followed by the color of the player, a flag and the password if there is one
+	k_message_enter_password = 26,    // followed by the color of the player
+	k_message_password_entered = 27,  // followed by the color of the player and the password
+	k_message_wrong_password = 28,    // followed by the color of the player
+	k_message_password_canceled = 29,
 	k_message_choose_skill = 32,
 	k_message_skill_chosen = 33,
 	k_message_max_level_reached = 34,

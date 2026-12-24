@@ -420,7 +420,6 @@ rva	kind	unit	name
 0x348960	function	idle_processor	_$E17
 0x348f80	function	-	??_Gt_idle_processor_no_delay@@UAEPAXI@Z
 0x34e320	function	-	?g_default_body_ref@?$t_copy_on_write_ptr@V?$vector@Ut_isometric_map_row_data@@$E
-0x36c110	function	-	?check_carryin_data@@YA_NAAVt_campaign_file_header@@@Z
 0x372820	function	-	??1t_network_application_description@@QAE@XZ
 0x388640	function	map_renderer	?enumerate_tile_points_within_screen_rect@@YAXVt_draw_terrain_map_adapter@t_impl@t_map_renderer@@HABUt_screen_rect@@ABUt_screen_point@@Vt_draw_tile_color_func@23@@Z
 0x3a5050	function	-	??0?$t_constructor_failure@Vt_network_address@@Vruntime_error@std@@@@QAE@ABV0@@Z
@@ -2147,8 +2146,6 @@ rva	kind	unit	name
 0x6be030	data	magic_mirror	_k_unknown_battlefield_size_1
 0x6be038	data	magic_mirror	_k_battlefield_size
 0x6be040	data	magic_mirror	_k_tile_size
-0x6be068	data	-	?k_main_menu_music@@3Vt_sound_cache@@B
-0x6be070	data	-	?k_text_human@@3Vt_external_string@@B
 0x6be5e0	data	map_renderer	_?rects@?3??dirty@t_impl@t_map_renderer@@QAEXABVt_clip_list@@@Z@4V?$vector@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@A
 0x6be5f8	data	map_renderer	_?rects@?1??dirty@t_impl@t_map_renderer@@QAEXABUt_screen_rect@@@Z@4V?$vector@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@A
 0x6be628	data	map_renderer	_?cache@?1???0t_margin_texture_layers@?%C:\Work\game\map_renderer.cpp1786729068@@QAE@XZ@4Vt_bitmap_group_cache@@A
@@ -2716,9 +2713,6 @@ rva	kind	unit	name
 0x6d42c0	data	battlefield_terrain_map	?g_default_body_ref@?$t_copy_on_write_ptr@Ut_transition_info@t_abstract_tile@@@@0V?$t_default_body_ref@Ut_transition_info@t_abstract_tile@@@copy_on_write_ptr_details@@A
 0x6d42c4	data	-	??_B?1???g_default_body_ref@?$t_copy_on_write_ptr@Ut_transition_info@t_abstract_tile@@@@$D@@9@51
 0x6d4300	data	-	??_B?1???id@?$ctype@G@std@@$D@@9@51
-0x3dc070	function	-	??0t_persistant_grail_data_source@@QAE@ABVt_abstract_grail_data_source@@@Z
-0x3dc210	function	-	?read@t_persistant_grail_data_source@@QAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z
-0x3dc270	function	-	?write@t_persistant_grail_data_source@@QBE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z
 0x2e6600	function	-	??1?$_Tree@KU?$pair@$$CBKV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@U_Kfn@?$map@KV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$less@K@2@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@2@U?$less@K@2@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE@XZ
 0x587428	data	-	??_7t_network_setup@@6Bt_network_message_processor@@@
 0x587434	data	-	??_7t_network_setup@@6Bt_window@@@
@@ -2729,7 +2723,6 @@ rva	kind	unit	name
 0x2e73f0	function	-	?add_1st_argument@@YA?AV?$t_handler_1@PAVt_text_edit_window@@@@V?$t_handler_2@HPAVt_text_edit_window@@@@H@Z
 0x2e7270	function	-	?bound_handler@@YA?AV?$t_handler_2@HPAVt_button@@@@AAVt_network_setup@@P82@AEXHPAVt_button@@@Z@Z
 0x2e7390	function	-	?bound_handler@@YA?AV?$t_handler_2@HPAVt_text_edit_window@@@@AAVt_network_setup@@P82@AEXHPAVt_text_edit_window@@@Z@Z
-0x43a9e0	function	-	?get_name_window@t_player_panel@t_network_setup@@QBEPAVt_text_edit_window@@XZ
 0x2e6810	function	-	?insert@?$vector@Vt_player_panel@t_network_setup@@V?$allocator@Vt_player_panel@t_network_setup@@@std@@@std@@QAEXPAVt_player_panel@t_network_setup@@IABV34@@Z
 0x2e6af0	function	-	?erase@?$vector@Vt_player_panel@t_network_setup@@V?$allocator@Vt_player_panel@t_network_setup@@@std@@@std@@QAEPAVt_player_panel@t_network_setup@@PAV34@0@Z
 0x2e67e0	function	-	?size@?$vector@Vt_player_panel@t_network_setup@@V?$allocator@Vt_player_panel@t_network_setup@@@std@@@std@@QBEIXZ

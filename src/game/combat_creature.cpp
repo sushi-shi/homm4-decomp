@@ -3330,7 +3330,9 @@ bool t_combat_creature::interferes(t_map_point_2d const& center, int angle, t_co
 
 	int target_angle = get_angle(center, target_center);
 
-	return get_difference(target_angle, angle) * 2 <= get_arc_threat();
+	if (get_difference(target_angle, angle) * 2 > get_arc_threat())
+		return false;
+	return true;
 }
 
 VA(0x005f6750, 0x7a)
@@ -3883,7 +3885,10 @@ double t_combat_creature::get_damage_decrease_ai_value(double amount, bool range
 	double damage = (get_damage_low() + get_damage_high()) * 0.5;
 	double factor = (get_attacks(ranged) + 1) * get_offense(ranged) * get_number() * 0.5;
 
-	factor *= ranged ? get_ai_ranged_reduction() : get_ai_melee_reduction();
+	if (ranged)
+		factor *= get_ai_ranged_reduction();
+	else
+		factor *= get_ai_melee_reduction();
 
 	double old_value = factor * damage;
 	double new_value = factor * (damage - amount);

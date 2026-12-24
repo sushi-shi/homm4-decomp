@@ -10,27 +10,40 @@
 #include "adv_actor_model_cache.h"
 #include "adv_object_icon_type.h"
 #include "adventure_ai.h"
+#include "ai_army_builder.h"
 #include "ai_army_data_cache.h"
+#include "ai_value.h"
+#include "alignment_relationship.h"
 #include "adventure_frame.h"
 #include "adventure_map.h"
 #include "adventure_map_window.h"
+#include "angle.h"
 #include "army_info_window.h"
+#include "combat_context_army.h"
 #include "combat_result.h"
 #include "creature.h"
 #include "creature_traits.h"
+#include "dialog_charm.h"
+#include "dialog_enemy_runs.h"
+#include "dialog_full_army.h"
+#include "enemy_charm_result.h"
 #include "external_string.h"
 #include "float_object.h"
 #include "footprint.h"
 #include "hero.h"
 #include "options.h"
+#include "path_search_type.h"
 #include "player.h"
 #include "random.h"
 #include "respawn_point.h"
+#include "run_combat.h"
 #include "script_context.h"
 #include "script_targeting.h"
+#include "simple_dialog.h"
 #include "streambuf_operators.h"
 #include "string_insensitive_compare.h"
 #include "va.h"
+#include "windows_game.h"
 
 DATA(0x00a99b60)
 static t_external_string const k_text_empty_ship_name("empty_ship_name.misc");
@@ -478,7 +491,7 @@ void merge(t_creature_array& destination, t_creature_array& source)
 
 // Takes the losses out of the army.
 VA(0x00522470, 0xaa)
-void remove(t_creature_array& army, t_creature_array const& losses)
+static void remove(t_creature_array& army, t_creature_array const& losses)
 {
 	int i;
 	int j;
@@ -507,10 +520,370 @@ void remove(t_creature_array& army, t_creature_array const& losses)
 	}
 }
 
+namespace
+{
+
+// How many experience points of creatures a hero of the first level charms or, for gold, wins over; the first place is for no
+// skill.
+DATA(0x0097aa68)
+int const k_charm_experience[k_skill_mastery_count + 1] = {60, 60, 120, 180, 240, 300};
+DATA(0x0097aa80)
+int const k_diplomacy_experience[k_skill_mastery_count + 1] = {120, 120, 240, 360, 480, 600};
+
+} // namespace
+
+inline int get_skill_power(t_hero const* hero, t_skill_type skill)
+{
+	if (hero == 0)
+		return 0;
+	return hero->get_skill_power(skill);
+}
+
+inline t_skill_mastery get_charm_skill_level(t_hero const* hero, t_skill_type skill)
+{
+	if (hero == 0)
+		return k_mastery_basic;
+	if (hero->get_skill(skill) < k_mastery_basic)
+		return k_mastery_basic;
+	return hero->get_skill(skill);
+}
+
+// What of the creatures a hero with so much more power than the other side wins through charm.
+static void get_charmed_creatures(t_creature_array& result, t_creature_array const& creatures, int power, t_hero const& hero)
+{
+	int experience = k_charm_experience[hero.get_skill(k_skill_charm) + 1];
+	int i;
+
+	experience += (hero.get_level() - 1) * experience / 10;
+	for (i = 0; i < t_creature_array::k_size; i++)
+	{
+		t_creature const* creature = creatures[i].get_creature();
+
+		if (creature == 0)
+			continue;
+		if (creature->has_ability(k_ability_undead))
+			continue;
+		if (creature->has_ability(k_ability_mechanical))
+			continue;
+		if (creature->get_creature_type() == k_creature_mermaid)
+			continue;
+		if (creature->get_creature_type() == k_creature_sea_monster)
+			continue;
+
+		int count = creature->get_number() * power / 100;
+
+		if (count == 0)
+			continue;
+
+		int value = creature->get_experience_value(1);
+
+		if (count > experience / value)
+			count = experience / value;
+		if (count == 0)
+			continue;
+		experience -= count * value;
+		result.add(creature->get_creature_type(), count, -1);
+	}
+}
+
+// The same through diplomacy: creatures come only if no creature of the army is of a town that is opposed to theirs.
+static void get_diplomacy_creatures(t_creature_array& result, t_creature_array const& creatures, t_creature_array const& army,
+                                    int power, t_hero const& hero)
+{
+	int  experience = k_diplomacy_experience[hero.get_skill(k_skill_diplomacy) + 1];
+	bool is_possible[k_town_type_count];
+	int  i;
+	int  j;
+
+	experience += (hero.get_level() - 1) * experience / 10;
+	for (i = 0; i < k_town_type_count; i++)
+		is_possible[i] = true;
+	for (i = 0; i < t_creature_array::k_size; i++)
+	{
+		if (army[i].get_number() == 0)
+			continue;
+
+		t_town_type alignment = army[i].get_alignment();
+
+		for (j = 0; j < k_town_type_count; j++)
+		{
+			if (get_alignment_relationship(alignment, t_town_type(j)) == k_alignment_opposed)
+				is_possible[j] = false;
+		}
+	}
+	for (i = 0; i < t_creature_array::k_size; i++)
+	{
+		t_creature const* creature = creatures[i].get_creature();
+
+		if (creature == 0)
+			continue;
+		if (!is_possible[creature->get_alignment()])
+			continue;
+		if (creature->get_creature_type() == k_creature_mermaid)
+			continue;
+		if (creature->get_creature_type() == k_creature_sea_monster)
+			continue;
+
+		int count = creature->get_number() * power / 100;
+
+		if (count == 0)
+			continue;
+
+		int value = creature->get_experience_value(1);
+
+		if (count > experience / value)
+			count = experience / value;
+		if (count == 0)
+			continue;
+		experience -= count * value;
+		result.add(creature->get_creature_type(), count, -1);
+	}
+}
+
+// The heroes of an army that is three times as strong win creatures of this one over. What they charm comes for nothing;
+// what comes through diplomacy costs half of its price.
+VA(0x00521780, 0xcec)
+void t_army::do_charm(t_army* army, t_adventure_frame* frame)
+{
+	t_player* player = army->get_owner();
+
+	if (player == 0)
+		return;
+
+	t_creature_array& army_creatures = army->get_creatures();
+
+	if (army_creatures.get_experience_value() < get_experience_value() * 3)
+		return;
+
+	t_creature_array creatures;
+	t_ai_army        charmed_creatures(army->get_map(), get_owner());
+	t_ai_army        diplomacy_creatures(army->get_map(), get_owner());
+	int              i;
+
+	for (i = 0; i < k_size; i++)
+	{
+		if ((*this)[i].get_number() != 0 && (*this)[i].get_creature() != 0)
+			creatures.add((*this)[i].get_creature_type(), (*this)[i].get_number(), -1);
+	}
+
+	t_hero* charm_hero = army_creatures.get_most_powerful_skill(k_skill_charm);
+	int     charm_power = ::get_skill_power(charm_hero, k_skill_charm);
+	t_hero* diplomacy_hero = army_creatures.get_most_powerful_skill(k_skill_diplomacy);
+	int     diplomacy_power = ::get_skill_power(diplomacy_hero, k_skill_diplomacy);
+	int     charm_resistance = get_most_powerful_skill_power(k_skill_charm);
+	int     diplomacy_resistance = get_most_powerful_skill_power(k_skill_diplomacy);
+
+	if (diplomacy_resistance < charm_resistance * 2)
+		diplomacy_resistance = charm_resistance * 2;
+	charm_resistance = diplomacy_resistance / 2;
+	if (charm_power > charm_resistance)
+		get_charmed_creatures(charmed_creatures, creatures, charm_power - charm_resistance, *charm_hero);
+	if (diplomacy_power > diplomacy_resistance)
+	{
+		get_diplomacy_creatures(diplomacy_creatures, creatures, *army, diplomacy_power - diplomacy_resistance,
+		                        *diplomacy_hero);
+	}
+	if (charmed_creatures.empty() && diplomacy_creatures.empty())
+		return;
+	if (player->is_computer())
+	{
+		float             diplomacy_value = 0.0f;
+		float             charm_value = 0.0f;
+		int               cost = 0;
+		t_ai_army_builder diplomacy_builder(*army->get_ai(), army->get_creatures(), diplomacy_creatures, false);
+		t_ai_army_builder charm_builder(*army->get_ai(), army->get_creatures(), charmed_creatures, false);
+
+		if (!diplomacy_creatures.empty())
+		{
+			for (i = 0; i < k_size; i++)
+			{
+				if (diplomacy_creatures[i].get_number() != 0)
+				{
+					cost += diplomacy_creatures[i].get_creature()->get_traits().cost[k_gold]
+						* diplomacy_creatures[i].get_number();
+				}
+			}
+			cost >>= 1;
+			if (player->ai_get_discretionary_amount(k_gold) > cost)
+			{
+				float experience_value = ai_value_of_xp(army, diplomacy_creatures.get_experience_value());
+				float gain = diplomacy_builder.shuffle_armies();
+
+				diplomacy_value = gain - player->get_material_value(k_gold) * cost - experience_value;
+			}
+		}
+		if (!charmed_creatures.empty())
+		{
+			float experience_value = ai_value_of_xp(army, charmed_creatures.get_experience_value());
+
+			charm_value = charm_builder.shuffle_armies() - experience_value;
+		}
+		if (charm_value <= 0.0 && diplomacy_value <= 0.0)
+			return;
+		if (diplomacy_value > charm_value)
+		{
+			show_enemy_charm_result(get_owner(), false, diplomacy_hero, diplomacy_creatures, get_adventure_frame());
+			::remove(*this, diplomacy_creatures);
+
+			t_material_array materials;
+
+			materials[k_gold] = cost;
+			player->ai_spend_discretionary(materials);
+			diplomacy_builder.build_armies(army->get_creatures(), diplomacy_creatures);
+			if (!diplomacy_creatures.empty())
+				create_army(*army, diplomacy_creatures);
+		}
+		else
+		{
+			show_enemy_charm_result(get_owner(), true, charm_hero, charmed_creatures, get_adventure_frame());
+			::remove(*this, charmed_creatures);
+			charm_builder.build_armies(army->get_creatures(), charmed_creatures);
+			if (!charmed_creatures.empty())
+				create_army(*army, charmed_creatures);
+		}
+		return;
+	}
+
+	t_counted_ptr<t_dialog_charm> dialog;
+	t_skill_mastery               charm_mastery = get_charm_skill_level(charm_hero, k_skill_charm);
+	t_skill_mastery               diplomacy_mastery = get_charm_skill_level(diplomacy_hero, k_skill_diplomacy);
+
+	dialog = new t_dialog_charm(diplomacy_creatures, charmed_creatures, diplomacy_mastery, charm_mastery,
+	                            player->get_funds()[k_gold], frame);
+	switch (dialog->run_modal(false))
+	{
+		case t_dialog_charm::k_result_close:
+			return;
+		case t_dialog_charm::k_result_buy:
+			if (get_owner() != 0 && !get_owner()->is_local())
+				show_enemy_charm_result(get_owner(), false, diplomacy_hero, diplomacy_creatures, get_adventure_frame());
+			player->spend(k_gold, dialog->get_diplomacy_cost());
+			::remove(*this, diplomacy_creatures);
+			merge(army_creatures, diplomacy_creatures);
+			charmed_creatures.clear();
+			merge(charmed_creatures, diplomacy_creatures);
+			break;
+		case t_dialog_charm::k_result_ok:
+			if (get_owner() != 0 && !get_owner()->is_local())
+				show_enemy_charm_result(get_owner(), true, charm_hero, charmed_creatures, get_adventure_frame());
+			::remove(*this, charmed_creatures);
+			merge(army_creatures, charmed_creatures);
+			break;
+	}
+	if (!charmed_creatures.empty())
+		run_full_army_dialog(player, frame, army_creatures, charmed_creatures);
+}
+
 VA(0x00522520, 0x40)
 void t_army::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction, t_adventure_frame* frame)
 {
 	touch_armies(army, point, direction, frame, get_position());
+}
+
+// The army has walked into this one: it boards the empty ship, fights the enemy, or the two exchange creatures.
+VA(0x00522560, 0x8aa)
+void t_army::touch_armies(t_army* army, t_adv_map_point const& point, t_direction direction, t_adventure_frame* frame,
+                          t_adv_map_point const& origin)
+{
+	if (empty() && is_boat())
+	{
+		if (army->is_boat())
+		{
+			set_owner(army->get_owner_number());
+			update_state();
+		}
+		else
+		{
+			t_level_map_point_2d position = get_position();
+			t_town_type          boat_type = m_boat_type;
+			t_adv_map_point      old_position = army->get_position();
+
+			if (m_map != 0)
+				m_map->record_teleport_event(army, old_position, position);
+			destroy();
+			army->move(position);
+			army->set_boat_type(boat_type);
+			if (!army->has_seamans_hat())
+				army->expend_all_movement();
+			army->update_state();
+			frame->reset_pathfinder();
+			frame->refresh_path();
+
+			t_adventure_frame* army_frame = army->get_adventure_frame();
+
+			if (army_frame->get_selected_army() == army)
+			{
+				army_frame->update_armies();
+				army_frame->update_army();
+			}
+			army->trigger_events();
+			return;
+		}
+	}
+	if (!same_team(army->get_owner(), get_owner()))
+	{
+		if (m_is_graveyard)
+			return;
+		execute_script(k_army_event_0, army);
+		if (get_map()->is_game_over())
+			return;
+		army->execute_script(k_army_event_0, this);
+		if (get_map()->is_game_over())
+			return;
+		if (army->has_action(k_adv_actor_action_attack))
+			army->set_action(k_adv_actor_action_attack);
+		army->set_in_combat(true);
+		set_direction(::get_direction(get_angle(get_position(), army->get_position())));
+		set_in_combat(true);
+		paint_windows();
+
+		bool gives_up = false;
+
+		do_charm(army, frame);
+		frame->update_army(army);
+		frame->update_army(this);
+
+		bool is_quick_combat = false;
+
+		if (!use_quick_combat() && get_owner() == 0 && army->is_local_human() && ai_value() * 2.5 <= army->ai_value())
+		{
+			t_counted_ptr<t_dialog_enemy_runs> dialog = new t_dialog_enemy_runs(frame);
+
+			dialog->run_modal(false);
+			gives_up = dialog->enemy_ran();
+			is_quick_combat = dialog->use_quick_combat();
+		}
+
+		t_counted_ptr<t_adventure_object>    self = this;
+		t_counted_ptr<t_combat_context_army> context;
+
+		context = new t_combat_context_army(army, this, origin);
+		run_combat(*context, gives_up, is_quick_combat);
+		return;
+	}
+	if ((get_owner() == 0 || get_owner()->is_computer()) && army->get_owner() == get_owner())
+	{
+		if (m_is_graveyard)
+			reinforce_army(get_map()->get_ai(), *army, *this);
+		else if (army->is_graveyard())
+			reinforce_army(get_map()->get_ai(), *this, *army);
+		else
+		{
+			bool changed;
+
+			shuffle_armies(get_map()->get_ai(), *this, *army, changed, true);
+		}
+		return;
+	}
+	if (get_map()->is_open(get_position(), *this) && get_map()->is_open(army->get_position(), *army))
+	{
+		frame->run_army_dialog(this, army, -1, true, 0);
+		return;
+	}
+
+	static t_external_string const k_text_gate_present("gate_present.army");
+
+	ok_dialog(k_text_gate_present);
 }
 
 VA(0x00522e20, 0x3c1)

@@ -29,31 +29,25 @@ namespace
 
 	DATA(0x00a8f018)
 	t_object_registration<t_adv_fountain> k_registration(k_adv_object_fountain);
-}
 
-static float ai_additional_hit_point_value(t_hero const* hero)
-{
-	if (hero->is_spell_active(k_spell_health_boost))
-		return 0.0f;
+	float ai_additional_hit_point_value(t_hero const* hero)
+	{
+		int amount = hero->get_hit_points() * 0.2f;
 
-	int amount = hero->get_hit_points() * 0.2f;
+		if (amount < 12)
+			amount = 12;
+		return ai_value_of_additional_hit_points(hero, amount);
+	}
 
-	if (amount < 12)
-		amount = 12;
-	return ai_value_of_additional_hit_points(hero, amount);
-}
+	float ai_additional_damage_value(t_hero const* hero)
+	{
+		float ranged = hero->get_damage_low(1) * k_bonus;
+		float melee = hero->get_damage_low(0) * k_bonus;
 
-static float ai_additional_damage_value(t_hero const* hero)
-{
-	if (hero->is_spell_active(k_spell_strength))
-		return 0.0f;
-
-	float ranged = hero->get_damage_low(1) * k_bonus;
-	float melee = hero->get_damage_low(0) * k_bonus;
-
-	if (ranged > melee)
-		return ai_value_of_additional_damage(hero, true, ranged, hero->get_damage_high(1) * k_bonus);
-	return ai_value_of_additional_damage(hero, false, melee, hero->get_damage_high(0) * k_bonus);
+		if (ranged > melee)
+			return ai_value_of_additional_damage(hero, true, ranged, hero->get_damage_high(1) * k_bonus);
+		return ai_value_of_additional_damage(hero, false, melee, hero->get_damage_high(0) * k_bonus);
+	}
 }
 
 VA(0x004417a0, 0x111)
@@ -135,8 +129,9 @@ void t_adv_fountain::activate_trigger(t_army* army, t_adv_map_point const& point
 	stop_music();
 	get_dialog_sound(k_dialog_sound_mana)->play(get_sound_volume(), false, false);
 
-	std::string text = get_text("initial");
+	std::string text;
 
+	text = get_text("initial");
 	if (!has_heroes)
 		text = get_text("no_heroes");
 	else if (!is_new)
@@ -157,25 +152,29 @@ float t_adv_fountain::ai_value(t_adventure_ai const& ai, t_creature_array const&
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
-		t_hero const* hero = army[i].get_hero();
+		t_hero const* hero = army[i].get_const_hero();
 
 		if (hero == 0)
 			continue;
 		switch (type)
 		{
 			case k_fountain_strength:
-				result += ai_additional_damage_value(hero);
+				if (!hero->is_spell_active(k_spell_strength))
+					result += ai_additional_damage_value(hero);
 				break;
 			case k_fountain_speed:
 				if (!hero->is_spell_active(k_spell_speed))
 					result += ai_value_of_additional_speed(hero, 2);
 				break;
 			case k_fountain_health:
-				result += ai_additional_hit_point_value(hero);
+				if (!hero->is_spell_active(k_spell_health_boost))
+					result += ai_additional_hit_point_value(hero);
 				break;
 			case k_fountain_strength_and_health:
-				result += ai_additional_damage_value(hero);
-				result += ai_additional_hit_point_value(hero);
+				if (!hero->is_spell_active(k_spell_strength))
+					result += ai_additional_damage_value(hero);
+				if (!hero->is_spell_active(k_spell_health_boost))
+					result += ai_additional_hit_point_value(hero);
 				break;
 		}
 	}

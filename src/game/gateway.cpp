@@ -49,10 +49,11 @@ void t_gateway::activate_trigger(t_army* army, t_adv_map_point const& point, t_d
 		return;
 	}
 
+	int                                    selected = -1;
 	std::vector<t_counted_ptr<t_gateway> > choices;
 	t_level_map_point_2d_list              points;
 	std::vector<std::string>               names;
-	int                                    i;
+	int                                    i = 0;
 
 	for (i = 0; i < exits.size(); i++)
 	{
@@ -82,8 +83,7 @@ void t_gateway::activate_trigger(t_army* army, t_adv_map_point const& point, t_d
 	dialog->run_modal(false);
 	play_music(music);
 
-	int selected = dialog->get_selected_exit();
-
+	selected = dialog->get_selected_exit();
 	if (selected == -1)
 		return;
 	teleport_army(*choices[selected], army, frame, true);

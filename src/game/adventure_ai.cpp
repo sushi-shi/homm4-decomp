@@ -14,6 +14,7 @@
 #include "adventure_frame.h"
 #include "adventure_map.h"
 #include "adventure_map_window.h"
+#include "ai_army_builder.h"
 #include "ai_army_data_cache.h"
 #include "ai_town_data_cache.h"
 #include "alignment_relationship.h"
@@ -2975,48 +2976,6 @@ private:
 };
 
 } // namespace
-
-// Divides the creatures of two armies so that the stronger one becomes as strong as it can. It works with copies.
-class t_ai_army_builder
-{
-public:
-	// If the first army is preferred, it gets the best creatures even if it is the weaker one.
-	t_ai_army_builder(t_adventure_ai const& ai, t_creature_array const& army, t_creature_array const& other,
-	                  bool prefers_first);
-
-	void build_armies(t_creature_array& army, t_creature_array& other);
-	bool cannot_change() const
-	{
-		return m_cannot_change;
-	}
-	bool is_target_stronger() const // the first army gets the best creatures
-	{
-		return m_is_target_stronger;
-	}
-	float shuffle_armies(); // returns what the stronger army gains
-
-protected:
-	void add_army(t_creature_array const& army);
-	void add_creature(t_creature_stack const& stack);
-	void build_initial_armies(t_creature_array const& army, t_creature_array const& other);
-	bool find_best_swap(int& weak_index, int& strong_index);
-	bool merge_with_existing_data(t_creature_stack const& stack);
-	void transfer_armies(t_creature_array const& army, t_creature_array const& other);
-
-private:
-	typedef std::vector<t_counted_ptr<t_creature_stack> > t_creature_list;
-
-	t_adventure_ai const&                 m_ai;
-	bool                                  m_cannot_change;
-	t_creature_list                       m_creatures; // of both armies, the best first
-	bool                                  m_prefers_first;
-	t_ai_army                             m_strong_army;
-	std::bitset<t_creature_array::k_size> m_strong_locks;
-	float                                 m_old_value; // of the stronger army
-	t_ai_army                             m_weak_army;
-	std::bitset<t_creature_array::k_size> m_weak_locks;
-	bool                                  m_is_target_stronger;
-};
 
 VA(0x00484bb0, 0x1e4)
 t_ai_army_builder::t_ai_army_builder(t_adventure_ai const& ai, t_creature_array const& army, t_creature_array const& other,

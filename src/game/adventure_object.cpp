@@ -17,6 +17,7 @@
 #include "creature_array_wrapper.h"
 #include "creature_stack.h"
 #include "direction.h"
+#include "enum_operators.h"
 #include "footprint.h"
 #include "handler.h"
 #include "hero.h"
@@ -533,25 +534,31 @@ void t_adventure_object::mark_visibility(int level, t_map_segment_overlay<t_tile
 	t_map_point_2d  size = get_footprint().get_size();
 	t_map_point_2d  center = m_position * 2 + size;
 	t_map_rect_2d   rect = get_visibility_rect(center, scouting_range, m_map->get_size());
-	t_map_point_2d  point;
-	int             end;
 
-	if (intersect(rect, overlay.get_extent()))
+	t_map_rect_2d const& extent = overlay.get_extent();
+	int                  start;
+	int                  end;
+
+	if (intersect(rect, extent))
 	{
-		rect = intersection(rect, overlay.get_extent());
-		for (point.row = rect.top(); point.row < rect.bottom(); point.row++)
-		{
-			point.column = m_map->get_row_start(point.row);
-			if (point.column < rect.left())
-				point.column = rect.left();
-			end = m_map->get_row_end(point.row);
-			if (end > rect.right())
-				end = rect.right();
-			for (; point.column < end; point.column++)
-			{
-				t_map_point_2d distance = point * 2 - center + t_map_point_2d(1, 1);
+		rect = intersection(rect, extent);
 
-				if (distance.row * distance.row + distance.column * distance.column > range_squared)
+		t_map_point_2d point;
+
+		for (point.row = rect.top_left.row; point.row < rect.bottom_right.row; point.row++)
+		{
+			start = m_map->get_row_start(point.row);
+			if (start < rect.top_left.column)
+				start = rect.top_left.column;
+			end = m_map->get_row_end(point.row);
+			if (end > rect.bottom_right.column)
+				end = rect.bottom_right.column;
+			for (point.column = start; point.column < end; point.column++)
+			{
+				int row_distance = point.row * 2 - center.row + 1;
+				int column_distance = point.column * 2 - center.column + 1;
+
+				if (row_distance * row_distance + column_distance * column_distance > range_squared)
 					continue;
 
 				t_tile_visibility_data& data = overlay[point];
@@ -567,40 +574,42 @@ void t_adventure_object::mark_visibility(int level, t_map_segment_overlay<t_tile
 	if (attack_range == 0)
 		return;
 	if (anti_stealth < k_mastery_grandmaster)
-		anti_stealth = static_cast<t_skill_mastery>(anti_stealth + 1);
-	rect.top_left.row = m_position.row;
-	rect.top_left.column = m_position.column;
-	rect.bottom_right.row = rect.top() + size.row;
-	rect.bottom_right.column = rect.left() + size.column;
-	rect.top_left.row -= attack_range;
-	rect.top_left.column -= attack_range;
-	if (rect.top() < 0)
+		enum_incr(anti_stealth);
+	rect = t_map_rect_2d(m_position, size);
+	rect.top_left -= t_map_point_2d(attack_range, attack_range);
+	if (rect.top_left.row < 0)
 		rect.top_left.row = 0;
-	if (rect.left() < 0)
+	if (rect.top_left.column < 0)
 		rect.top_left.column = 0;
-	rect.bottom_right.row += attack_range;
-	rect.bottom_right.column += attack_range;
-	if (rect.bottom() > m_map->get_size())
-		rect.bottom_right.row = m_map->get_size();
-	if (rect.right() > m_map->get_size())
-		rect.bottom_right.column = m_map->get_size();
-	if (!intersect(rect, overlay.get_extent()))
-		return;
-	rect = intersection(rect, overlay.get_extent());
-	for (point.row = rect.top(); point.row < rect.bottom(); point.row++)
-	{
-		point.column = m_map->get_row_start(point.row);
-		if (point.column < rect.left())
-			point.column = rect.left();
-		end = m_map->get_row_end(point.row);
-		if (end > rect.right())
-			end = rect.right();
-		for (; point.column < end; point.column++)
-		{
-			t_tile_visibility_data& data = overlay[point];
+	rect.bottom_right += t_map_point_2d(attack_range, attack_range);
 
-			if (!data.is_visible() || data.get_anti_stealth() < anti_stealth)
-				data = t_tile_visibility_data(anti_stealth);
+	int map_size = m_map->get_size();
+
+	if (rect.bottom_right.row > map_size)
+		rect.bottom_right.row = map_size;
+	if (rect.bottom_right.column > map_size)
+		rect.bottom_right.column = map_size;
+	if (intersect(rect, extent))
+	{
+		rect = intersection(rect, extent);
+
+		t_map_point_2d point;
+
+		for (point.row = rect.top_left.row; point.row < rect.bottom_right.row; point.row++)
+		{
+			start = m_map->get_row_start(point.row);
+			if (start < rect.top_left.column)
+				start = rect.top_left.column;
+			end = m_map->get_row_end(point.row);
+			if (end > rect.bottom_right.column)
+				end = rect.bottom_right.column;
+			for (point.column = start; point.column < end; point.column++)
+			{
+				t_tile_visibility_data& data = overlay[point];
+
+				if (!data.is_visible() || data.get_anti_stealth() < anti_stealth)
+					data = t_tile_visibility_data(anti_stealth);
+			}
 		}
 	}
 }
@@ -765,12 +774,16 @@ VA(0x004faf40, 0x2b9)
 t_skill_mastery t_adventure_object::get_information_level() const
 {
 	t_adventure_map* map = get_map();
-	t_player&        player = map->get_player(map->get_local_player_number());
+	t_player&        player = map->get_local_player();
 	t_adv_map_point  position;
 
 	if (!get_trigger_cell(position))
 		return k_mastery_none;
-	if (map->get_adv_tile(position).get_visibility(player.get_team()) < k_tile_visible)
+
+	t_adventure_tile& tile = map->get_adv_tile(position);
+	int               team = player.get_team();
+
+	if (tile.get_visibility(team) < k_tile_visible)
 		return k_mastery_none;
 	if (same_team(&player, get_owner()))
 		return k_mastery_grandmaster;
@@ -788,25 +801,22 @@ t_skill_mastery t_adventure_object::get_information_level() const
 		if (army_position.level != position.level)
 			continue;
 
-		t_map_point_2d offset = army_position - position;
-		double         distance = sqrt(offset.row * offset.row + offset.column * offset.column);
+		double army_distance = distance(army_position - position);
 
 		for (j = 0; j < t_creature_array::k_size; j++)
 		{
-			t_hero const* hero = army.get_creatures()[j].get_hero();
+			t_hero const* hero = army[j].get_hero();
 
-			if (hero == 0)
+			if (hero == 0 || hero->is_dead())
 				continue;
-			if (hero->is_dead())
-				continue;
-			if (hero->compute_scouting_range() < distance)
+			if (hero->compute_scouting_range() < army_distance)
 				continue;
 
 			t_skill_mastery level = hero->get_skill(k_skill_scouting);
 
 			if (level < k_mastery_master && hero->is_spell_active(k_spell_visions))
 				level = k_mastery_master;
-			if (level > result)
+			if (result < level)
 				result = level;
 		}
 	}

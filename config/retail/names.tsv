@@ -737,6 +737,11 @@ rva	kind	unit	name
 0x584d84	data	-	??_7t_creature_array_wrapper@@6B@
 0x584d8c	data	-	??_7t_creature_array_wrapper@@6Bt_creature_array@@@
 0x584dc4	data	-	??_8t_creature_array_wrapper@@7B@
+0x584e3c	data	-	??_7t_creature_bank@@6Bt_adv_object_map_info@@@
+0x584e7c	data	-	??_7t_creature_bank@@6B@
+0x584ff4	data	-	??_8t_creature_bank@@7B@
+0x584ffc	data	-	??_8t_creature_bank@@7Bt_adventure_object@@@
+0x585008	data	-	??_8t_creature_bank@@7Bt_abstract_stationary_adv_object@@@
 0x5857c0	data	campaign_file_header	?prefix@?$t_resource_traits@Vt_cross_campaign_carryover@@@@2QBDB
 0x5858c8	data	-	??_7t_combined_effect@t_artifact_prop@@6B@
 0x585974	data	-	??_7t_dialog_altar@@6Bt_window@@@
@@ -1258,6 +1263,7 @@ rva	kind	unit	name
 0x6af158	data	creature	_s_initializer
 0x6afc78	data	creature_array	_k_tile_size
 0x6afcc8	data	unit_247db0	_k_tile_size
+0x6b0ba8	data	creature_bank	_k_tile_size
 0x6b0bf0	data	-	?k_text_hero_level@@3Vt_external_string@@B
 0x6b60c4	data	debug_message	__Wios_init
 0x6b60c5	data	debug_message	__Ios_init

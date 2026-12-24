@@ -307,6 +307,8 @@ public:
 	}
 	t_artifact_type             get_random_artifact(t_artifact_level level);
 	t_artifact_type             get_random_potion();
+	t_spell                     get_random_parchment(int level); // the spell of a parchment or a scroll
+	void                        reuse(t_artifact_type artifact); // it can be found again
 	t_artifact_type             get_random_artifact(t_artifact_level const* levels, int count);
 	int get_local_player_number() const
 	{
@@ -375,6 +377,10 @@ public:
 	int          get_team_lighthouse_count(int player_number) const;
 	bool         has_human_players(int team) const;
 	int          which_team_owns_all_towns() const; // -1 if there is none
+	int get_unknown_394() const
+	{
+		return m_unknown_394;
+	}
 	t_difficulty get_player_difficulty() const
 	{
 		return m_difficulty;
@@ -480,7 +486,7 @@ private:
 	int                                   m_unknown_36c;   // t_map_header::unknown_30
 	char                                  m_unknown_370[0x14];
 	std::string                           m_victory_condition; // of the map
-	char                                  m_unknown_394[4];
+	int                                   m_unknown_394; // -1 or 0 to 53, by a use in creature_bank
 	bool                                  m_can_choose_position;
 	bool                                  m_is_multi_scenario;
 	char                                  m_unknown_39a[6];

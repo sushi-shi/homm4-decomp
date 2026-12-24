@@ -2124,3 +2124,9 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "adv_object_list_image"
 source = "src/game/adv_object_list_image.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "creature_bank"
+source = "src/game/creature_bank.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+

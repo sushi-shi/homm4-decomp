@@ -2681,9 +2681,9 @@ void t_battlefield::move_to_attack(t_abstract_combat_object* target, t_map_point
 		t_direction direction = get_direction(*m_acting_creature, position, *m_target);
 
 		m_sequence_loader.add(m_acting_creature->get_cache(k_combat_actor_action_melee, direction));
+		return;
 	}
-	else
-		begin_attack(*m_acting_creature, returns);
+	begin_attack(*m_acting_creature, returns);
 }
 
 static bool touches_gate(t_battlefield& battlefield, t_map_point_2d const& position, t_combat_footprint const& footprint);

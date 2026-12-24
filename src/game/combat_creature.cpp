@@ -1979,7 +1979,7 @@ void t_combat_creature::check_influences()
 	int                        offense = 0;
 	int                        speed = 0;
 	std::bitset<k_spell_count> spells;
-	t_hero const*              hero = get_const_hero();
+	t_hero*                    hero = get_hero();
 	t_spell                    spell;
 	int                        i;
 
@@ -2007,9 +2007,10 @@ void t_combat_creature::check_influences()
 			m_abilities[influence.abilities[i]] = true;
 		for (i = 0; i < influence.immunities.size(); i++)
 		{
-			t_artifact_spell_immunity const&                          immunity = influence.immunities[i];
-			std::map<t_spell, t_artifact_spell_immunity>::iterator position = m_influence_immunities.find(immunity.spell);
+			std::map<t_spell, t_artifact_spell_immunity>::iterator position;
+			t_artifact_spell_immunity const&                       immunity = influence.immunities[i];
 
+			position = m_influence_immunities.find(immunity.spell);
 			if (position == m_influence_immunities.end())
 				m_influence_immunities[immunity.spell] = immunity;
 		}
@@ -2043,7 +2044,7 @@ void t_combat_creature::check_influences()
 			m_luck_bonus = influence.leadership_luck;
 		if (influence.magic_resistance > m_magic_resistance_bonus)
 			m_magic_resistance_bonus = influence.magic_resistance;
-		if (influence.is_binding && get_controller() != influence.creature->get_controller())
+		if (influence.is_binding && influence.creature->get_controller() != get_controller())
 			set_spell(k_spell_binding, t_combat_action_message(), 0, k_spell_source_cast);
 	}
 	for (spell = t_spell(0); spell < k_spell_count; enum_incr(spell))

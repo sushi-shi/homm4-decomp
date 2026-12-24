@@ -46,7 +46,7 @@
 #include "town.h"
 #include "va.h"
 
-static int const k_map_version_artifacts = 7;
+static int const k_map_version_artifacts = 2;
 static int const k_max_level = 70;
 static int const k_archery_shots = 12;
 static int const k_last_backpack_place = 32000;
@@ -188,17 +188,17 @@ t_hero::t_hero(t_default_hero const& hero, t_town_type alignment)
 	set_class(hero.hero_class);
 	m_portrait_id = hero.portrait_id;
 	m_gender = hero.is_male ? k_gender_male : k_gender_female;
-	m_uses_spellcaster_model = is_spellcaster(m_class);
+	m_uses_spellcaster_model = is_spellcaster(get_class());
 	m_ranged_model_name = hero.ranged_model_name;
 	m_model_name = hero.model_name;
-	if (m_class < k_hero_class_basic_count)
+	if (get_class() < k_hero_class_basic_count)
 	{
-		std::vector<t_skill> const& skills = get_starting_skills(m_class);
+		std::vector<t_skill> const& skills = get_starting_skills(get_class());
 
 		for (int i = 0; i < skills.size(); i++)
-			learn_skill(skills[i], 0, false);
+			learn_skill(skills[i]);
 	}
-	m_spell_points = get_maximum_spell_points();
+	set_spell_points(get_maximum_spell_points());
 	m_unknown_9c = -1;
 	m_ai_spell_offense = 0;
 }
@@ -238,8 +238,8 @@ t_hero::t_hero(t_hero_carryover_data const& data)
 	for (i = 0; i < k_artifact_slot_count; i++)
 		m_artifacts[i] = data.get_artifact(t_artifact_slot(i));
 
-	t_artifact_list::const_iterator artifact = data.get_backpack().begin();
 	t_artifact_list::const_iterator end = data.get_backpack().end();
+	t_artifact_list::const_iterator artifact = data.get_backpack().begin();
 
 	for (; artifact != end; ++artifact)
 		add_to_backpack(*artifact, k_last_backpack_place);
@@ -462,6 +462,8 @@ bool t_hero::equip(t_artifact const& artifact, t_artifact_slot slot)
 	return true;
 }
 
+// Evidence: the compiler copies equip() and read_artifacts_from_map() as the original only if the loops over the slots call
+// a small function here.
 inline t_artifact_slot& operator++(t_artifact_slot& slot)
 {
 	return slot = t_artifact_slot(slot + 1);
@@ -528,7 +530,7 @@ t_skill t_hero::choose_skill(std::vector<t_skill> const& choices) const
 
 	for (; choice != choices.end(); ++choice)
 	{
-		int weight = get_skill_weight(m_class, choice->type);
+		int weight = get_skill_weight(get_class(), choice->type);
 
 		if (m_skills[choice->type] > k_mastery_none && weight < 2)
 			weight = 2;
@@ -540,7 +542,7 @@ t_skill t_hero::choose_skill(std::vector<t_skill> const& choices) const
 
 		for (choice = choices.begin(); choice != choices.end(); ++choice)
 		{
-			int weight = get_skill_weight(m_class, choice->type);
+			int weight = get_skill_weight(get_class(), choice->type);
 
 			if (m_skills[choice->type] > k_mastery_none && weight < 2)
 				weight = 2;
@@ -1022,7 +1024,7 @@ t_cached_ptr<t_combat_actor_model> t_hero::get_combat_model(double scale) const
 		if (model.get() != 0)
 			return model;
 	}
-	return get_combat_actor_model(m_alignment, m_gender == k_gender_male, is_ranged, m_uses_spellcaster_model, scale);
+	return get_combat_actor_model(m_alignment, is_male(), is_ranged, m_uses_spellcaster_model, scale);
 }
 
 VA(0x0072e080, 0x19b)
@@ -1035,7 +1037,7 @@ t_cached_ptr<t_adv_actor_model> t_hero::get_adv_model() const
 		if (model.get() != 0)
 			return model;
 	}
-	return ::get_adv_model(m_alignment, m_gender == k_gender_male, m_uses_spellcaster_model);
+	return ::get_adv_model(m_alignment, is_male(), m_uses_spellcaster_model);
 }
 
 VA(0x0072e220, 0xf)
@@ -1092,7 +1094,10 @@ bool t_hero::write(std::streambuf& stream) const
 	write_events(stream);
 	put<char>(stream, m_ai_importance);
 	put<char>(stream, m_max_experience_flag);
-	return write_string16(stream, m_ranged_model_name) && write_string16(stream, m_model_name);
+
+	bool result = write_string16(stream, m_ranged_model_name) && write_string16(stream, m_model_name);
+
+	return result;
 }
 
 VA(0x0072e990, 0xb46)
@@ -1236,9 +1241,7 @@ bool t_hero::read(std::streambuf& stream)
 	}
 	else
 	{
-		if (!read_string16(stream, m_ranged_model_name))
-			return false;
-		if (!read_string16(stream, m_model_name))
+		if (!read_string16(stream, m_ranged_model_name) || !read_string16(stream, m_model_name))
 			return false;
 	}
 	update_artifact_spells();
@@ -1251,9 +1254,9 @@ bool t_hero::read_artifacts_from_map(std::streambuf& stream, int version)
 	std::fill(m_artifacts, m_artifacts + k_artifact_slot_count, t_artifact());
 	if (version >= k_map_version_artifacts)
 	{
-		for (int i = 0; i < k_artifact_slot_count; i++)
+		for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_count; ++slot)
 		{
-			if (get<bool>(stream) && !::read_from_map(stream, m_artifacts[i]))
+			if (get<bool>(stream) && !::read_from_map(stream, m_artifacts[slot]))
 				return false;
 		}
 	}
@@ -1417,15 +1420,16 @@ void t_hero::learn_skill(t_skill const& skill, t_player* player, bool update)
 	m_skills[skill.type] = skill.mastery;
 	for (int k = 0; k < spells.size(); k++)
 		learn_spell(spells[k]);
-	if (!update)
-		return;
-	update_class(player);
-	if (player != 0 && spells.size() != 0 && !player->is_computer())
+	if (update)
 	{
-		if (player->is_local())
-			show_learned_spells(0, this, skill, spells);
-		else
-			send_learned_spells(player, this, skill, spells);
+		update_class(player);
+		if (player != 0 && spells.size() > 0 && !player->is_computer())
+		{
+			if (player->is_local())
+				show_learned_spells(0, this, skill, spells);
+			else
+				send_learned_spells(player, this, skill, spells);
+		}
 	}
 }
 
@@ -1518,11 +1522,11 @@ void t_hero::initialize(t_adventure_map& map, t_default_hero const& hero)
 		m_biography = hero.biography;
 	if (m_name.size() == 0)
 		m_name = hero.name;
-	map.record_hero_usage(hero.portrait_id, hero.biography_id);
+	map.record_hero_usage(hero.biography_id, hero.portrait_id);
 	m_biography_id = hero.biography_id;
 	m_ranged_model_name = hero.ranged_model_name;
 	m_model_name = hero.model_name;
-	m_alignment = ::get_alignment(m_class);
+	m_alignment = ::get_alignment(get_class());
 
 	bool has_skills = std::find_if(m_skills, m_skills + k_skill_type_count,
 	                               std::bind2nd(std::not_equal_to<t_skill_mastery>(), k_mastery_none))
@@ -1530,13 +1534,13 @@ void t_hero::initialize(t_adventure_map& map, t_default_hero const& hero)
 
 	if (!has_skills)
 	{
-		std::vector<t_skill> const& skills = get_starting_skills(m_class);
+		std::vector<t_skill> const& skills = get_starting_skills(get_class());
 
 		for (int i = 0; i < skills.size(); i++)
-			learn_skill(skills[i], 0, false);
+			learn_skill(skills[i]);
 	}
 
-	int level = compute_default_experience_level(m_class, get_skills());
+	int level = compute_default_experience_level(get_class(), get_skills());
 
 	if (m_level == 0)
 	{
@@ -1551,7 +1555,7 @@ void t_hero::initialize(t_adventure_map& map, t_default_hero const& hero)
 		check_level(map, 0, 0, 0);
 	}
 	update_class();
-	m_spell_points = t_abstract_creature::get_maximum_spell_points();
+	set_spell_points(get_maximum_spell_points());
 	m_raw_adventure_movement_left = get_raw_adventure_movement();
 }
 
@@ -1945,7 +1949,7 @@ void t_hero::clear_nobility_town()
 VA(0x00732d70, 0x16b)
 void t_hero::visit_town(t_abstract_town* town, t_creature_array const& army)
 {
-	if (m_nobility_town_location != k_not_read || m_nobility_town_id != 0)
+	if (!(m_nobility_town_location == k_not_read) || m_nobility_town_id != 0)
 		return;
 	if (town->get_owner_number() != army.get_owner_number())
 		return;
@@ -1959,7 +1963,7 @@ void t_hero::visit_town(t_abstract_town* town, t_creature_array const& army)
 		{
 			t_hero* best = town->get_best_nobility_hero();
 
-			if (get_skill_power(k_skill_nobility) <= best->get_skill_power(k_skill_nobility))
+			if (best->get_skill_power(k_skill_nobility) >= get_skill_power(k_skill_nobility))
 				return;
 		}
 	}
@@ -2030,8 +2034,8 @@ void t_hero::store(t_hero_carryover_data& data) const
 	data.set_is_male(is_male());
 	data.set_spellbook(m_known_spells);
 	data.set_use_spellcaster_model(m_uses_spellcaster_model);
-	for (i = 0; i < k_artifact_slot_count; i++)
-		data.set_artifact(t_artifact_slot(i), m_artifacts[i]);
+	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_count; ++slot)
+		data.set_artifact(slot, m_artifacts[slot]);
 
 	std::vector<t_artifact> backpack;
 	int                     count = get_backpack_count();

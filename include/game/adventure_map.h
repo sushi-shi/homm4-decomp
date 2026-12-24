@@ -69,9 +69,9 @@ public:
 	{
 		return m_default_heroes.is_portrait_used(portrait_id);
 	}
-	void            record_hero_usage(int portrait_id, int biography_id)
+	void            record_hero_usage(int biography_id, int portrait_id)
 	{
-		m_default_heroes.use(portrait_id, biography_id);
+		m_default_heroes.use(biography_id, portrait_id);
 	}
 	int             get_or_add_player_number(t_player_color color);
 	int             get_player_number(t_player_color color) const; // less than 0 if nobody plays the color

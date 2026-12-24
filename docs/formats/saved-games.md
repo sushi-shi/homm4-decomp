@@ -177,7 +177,7 @@ If the way of patrol is "within a radius", the game always sets the radius to 3.
 
 ## Hero
 
-`t_hero::write` 0x0072E230, `t_hero::read` 0x0072E990 (the read function is read from the disassembly, not matched yet).
+`t_hero::write` 0x0072E230, `t_hero::read` 0x0072E990.
 The version, now 23, stands in the part that the stacks share.
 
 | Type | Meaning |

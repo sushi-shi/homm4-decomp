@@ -1,0 +1,108 @@
+"""homm4.core.clang - read a source of the game with libclang, for tools that ask what an expression is.
+
+The verdict on code is Visual C++'s; clang only finds places in the source. It reads the headers of VC6 from
+build/gen/clang-include: links to them by lower-case names, and patched copies of those that break the rules of C++ in a way
+that clang does not allow. No patch changes what a name means.
+"""
+from __future__ import annotations
+
+import os
+import re
+import shutil
+from functools import cache
+from pathlib import Path
+
+from homm4.core.project import ROOT, SPEC, includes, toolchain
+
+MIRROR = ROOT / "build/gen/clang-include"
+#: Part of the mirror's stamp: raise it when a patch changes.
+VERSION = "1"
+
+DEFAULT_TRAITS = ("class _Tr = char_traits<_E> >", "class _Tr >")               # a default given twice
+
+
+def manipulators(text: str, *names: str) -> str:
+    """ios_base has enumerators with the names of functions of std; VC6 finds the enumerator, clang the function."""
+    for name in names:
+        text = re.sub(rf"(flags\(\) & |== ){name}\b", rf"\1ios_base::{name}", text)
+    return text
+
+
+def declared(text: str, caller: str, *helpers: str) -> str:
+    """The signatures of helpers in front of the template that calls them: VC6 looks them up where it is used."""
+    before, found, rest = text.partition("// TEMPLATE FUNCTION " + caller)
+    names = "|".join(helpers)
+    signatures = re.findall(rf"^template<[^\n]+> inline\s+[^(){{}};]+?\b(?:{names})\([^;{{}}]*?\)(?=\s*{{)", rest, re.M)
+    start = before.rfind("\n") + 1
+    return text[:start] + "".join(line + ";\n" for line in signatures) + text[start:] if found else text
+
+
+def string_streams(text: str) -> str:
+    text = text.replace("\tclass _Tr = char_traits<_E>,\n\tclass _A = allocator<_E> >", "\tclass _Tr,\n\tclass _A >")
+    return re.sub(r"(?<=_M = |_W = |_M \| )(in|out)\b( \| out)?",
+                  lambda m: f"ios_base::{m[1]}" + (" | ios_base::out" if m[2] else ""), text)
+
+
+def file_streams(text: str) -> str:
+    """The modes of a stream, but not the functions in() and out() of a codecvt."""
+    return re.sub(r"(?<![\w:.>])(in|out|failbit|trunc)(?![\w:])", r"ios_base::\1", text.replace(*DEFAULT_TRAITS))
+
+
+def deque(text: str) -> str:
+    """The iterator uses members of a base that depends on the template; without `this->` clang takes the deque's."""
+    start = text.index("\tclass iterator : public const_iterator {")
+    end = text.index("\n\t\t};", start)
+    return text[:start] + re.sub(r"(?<![.>\w])(_Next|_First|_Last|_Map|_Add)\b", r"this->\1", text[start:end]) + text[end:]
+
+
+def vector(text: str) -> str:
+    text = text.replace("\nclass vector<_Bool, _Bool_allocator> {", "\ntemplate<> class vector<_Bool, _Bool_allocator> {")
+    return text.replace("\t\tconst_iterator(const iterator& _X)\n\t\t\t: _Off(_X._Off), _Ptr(_X._Ptr) {}\n", "")
+
+
+PATCHES = {
+    "algorithm": lambda text: declared(declared(declared(declared(
+        text, "iter_swap", "_Iter_swap"), "sort", "_Sort_0", "_Sort", "_Unguarded_partition", "_Insertion_sort",
+        "_Insertion_sort_1", "_Unguarded_insert"), "lower_bound", "_Lower_bound"), "upper_bound", "_Upper_bound"),
+    "xutility": lambda text: declared(text, "equal", "mismatch"),
+    "utility": lambda text: text.replace(*DEFAULT_TRAITS),
+    "streambuf": lambda text: text.replace(*DEFAULT_TRAITS),
+    "ios": lambda text: text.replace(*DEFAULT_TRAITS),
+    "ostream": lambda text: manipulators(text.replace(*DEFAULT_TRAITS), "unitbuf", "oct", "hex", "dec"),
+    "istream": lambda text: manipulators(text.replace(*DEFAULT_TRAITS), "skipws", "oct", "hex", "dec"),
+    "xlocale": lambda text: re.sub(r"^class _CRTIMP (codecvt<wchar_t, char, mbstate_t>|ctype<char>)",
+                                   r"template<> class _CRTIMP \1", text, flags=re.M),
+    "limits": lambda text: re.sub(r"^class _CRTIMP numeric_limits<", "template<> class _CRTIMP numeric_limits<", text,
+                                  flags=re.M),
+    "functional": lambda text: re.sub(r"(?<!typename )\b_Bfn::(first_argument_type|second_argument_type|result_type)\b",
+                                      r"typename _Bfn::\1", text),
+    "sstream": string_streams, "fstream": file_streams, "deque": deque, "vector": vector,
+}
+
+
+@cache
+def mirror() -> Path:
+    source = toolchain(SPEC["toolchain"]["default"]) / "include"
+    stamp, wanted = MIRROR / ".stamp", f"{source}\n{VERSION}\n"
+    if stamp.is_file() and stamp.read_text() == wanted:
+        return MIRROR
+    fresh = MIRROR.with_name(f".{MIRROR.name}.{os.getpid()}")
+    for file in source.rglob("*"):
+        if file.is_file():
+            target = fresh / file.relative_to(source).as_posix().lower()
+            target.parent.mkdir(parents=True, exist_ok=True)
+            if patch := PATCHES.get(target.relative_to(fresh).as_posix()):
+                target.write_text(patch(file.read_text("latin-1").replace("\r\n", "\n")), "latin-1")
+            else:
+                target.symlink_to(file)
+    (fresh / stamp.name).write_text(wanted)
+    shutil.rmtree(MIRROR, ignore_errors=True)
+    fresh.rename(MIRROR)
+    return MIRROR
+
+
+def arguments() -> list[str]:
+    """What makes clang read a source as VC6 does with the flags of the game."""
+    return ["-x", "c++", "-std=c++98", "--target=i686-pc-windows-msvc", "-fms-extensions", "-fms-compatibility",
+            "-fms-compatibility-version=12.00", "-fno-delayed-template-parsing", "-ferror-limit=0", "-w", "-DNDEBUG", "-D_MT",
+            *(part for path in includes() for part in ("-I", str(path))), "-isystem", str(mirror())]

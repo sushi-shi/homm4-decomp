@@ -1,0 +1,2 @@
+# Places that `homm4 debt` finds and that stay as they are. file and text are patterns (fnmatch) over the file and the shown text.
+kind	file	text	reason

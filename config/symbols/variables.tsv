@@ -1,0 +1,793 @@
+# Written by `homm4 import-symbols` from homm4-symbols at 6d4c2c9f691e2f73f799f77c9f96986566201a16.
+# Do not edit: correct a name there and import again.
+#
+# 52903566c8c9d670  maps/complete-3.0/target.json
+# 74608e7d43c0acc2  maps/complete-3.0/names.tsv
+# da670fe38f1b9361  symbols/symbols.tsv
+# 3b538da0544a3ca3  symbols/objs.tsv
+# 2a381c93fba35f38  symbols/dyninit.tsv
+# e00e0e87eac9e423  symbols/heroes4_debug.map
+#
+# The game's variables of the debug build, by address, and the conditions of the asserts in its headers.
+# A condition is cut after 32 characters and ends with `...` then. size: up to the next symbol.
+unit	kind	size	name
+actor_sequence	variable	0x10	?prefix@?$t_resource_traits@Vt_actor_sequence_24@@@@2QBDB
+actor_sequence	variable	0x8	?extension@?$t_resource_traits@Vt_actor_sequence_24@@@@2QBDB
+adv_actor_model_definition	variable	0xc	?prefix@?$t_resource_traits@Vt_adv_actor_model_definition@@@@2QBDB
+adv_actor_model_definition	variable	0x38	?extension@?$t_resource_traits@Vt_adv_actor_model_definition@@@@2QBDB
+adv_object_model	variable	0xc	?prefix@?$t_resource_traits@Vt_adv_object_model_24@@@@2QBDB
+adv_object_model	variable	0x8	?extension@?$t_resource_traits@Vt_adv_object_model_24@@@@2QBDB
+ai_value	variable	0x4	?k_ai_creature_value_modifier@@3MB
+ai_value	variable	0x148	?k_ai_mine_value_multiplier@@3HB
+animation	variable	0xc	?prefix@?$t_resource_traits@Vt_animation_24@@@@2QBDB
+animation	variable	0x40	?extension@?$t_resource_traits@Vt_animation_24@@@@2QBDB
+battlefield_preset_map	variable	0x18	?prefix@?$t_resource_traits@Vt_battlefield_preset_map@@@@2QBDB
+battlefield_preset_map	variable	0xc	?extension@?$t_resource_traits@Vt_battlefield_preset_map@@@@2QBDB
+bink_wrapper	variable	0x8	?prefix@?$t_resource_traits@Vt_bink_wrapper@@@@2QBDB
+bink_wrapper	variable	0x8	?extension@?$t_resource_traits@Vt_bink_wrapper@@@@2QBDB
+bitmap_group	variable	0x8	?prefix@?$t_resource_traits@Vt_bitmap_group_24@@@@2QBDB
+bitmap_group	variable	0x14	?extension@?$t_resource_traits@Vt_bitmap_group_24@@@@2QBDB
+bitmap_raw	variable	0xc	?prefix@?$t_resource_traits@Vt_bitmap_raw_24@@@@2QBDB
+bitmap_raw	variable	0x8	?extension@?$t_resource_traits@Vt_bitmap_raw_24@@@@2QBDB
+campaign_file	variable	0xc	?prefix@?$t_resource_traits@Vt_campaign_file@@@@2QBDB
+campaign_file	variable	0x8	?extension@?$t_resource_traits@Vt_campaign_file@@@@2QBDB
+circle_calculator	variable	0x29d8	?k_offsets@t_circle_calculator@@1QBUt_offset@1@B
+circle_calculator	variable	0x19c	?k_start_points@t_ring_calculator@@0QBFB
+circle_calculator	variable	0x1a8	?k_stop_points@t_ring_calculator@@0QBFB
+combat_actor_model_definition	variable	0x10	?prefix@?$t_resource_traits@Vt_combat_actor_model_definition@@@@2QBDB
+combat_actor_model_definition	variable	0x10	?extension@?$t_resource_traits@Vt_combat_actor_model_definition@@@@2QBDB
+combat_castle	variable	0x8	?prefix@?$t_resource_traits@Vt_combat_castle@@@@2QBDB
+combat_castle	variable	0x14	?extension@?$t_resource_traits@Vt_combat_castle@@@@2QBDB
+combat_header_table	variable	0x1c	?prefix@?$t_resource_traits@Vt_combat_header_table@@@@2QBDB
+combat_header_table	variable	0x8	?extension@?$t_resource_traits@Vt_combat_header_table@@@@2QBDB
+combat_object_model	variable	0x10	?prefix@?$t_resource_traits@Vt_combat_object_model_base@@@@2QBDB
+combat_object_model	variable	0x10	?prefix@?$t_resource_traits@Vt_combat_object_model_24@@@@2QBDB
+combat_object_model	variable	0x14	?extension@?$t_resource_traits@Vt_combat_object_model_24@@@@2QBDB
+default_obelisk_rewards	variable	0x34	?k_default_obelisk_artifact@@3QBW4t_artifact_type@@B
+dialog_score	variable	0x14	?k_difficulty_icon_names@@3QBQBDB
+dialog_score	variable	0x18	?k_difficulty_help_names@@3QBQBDB
+dialog_view_world	variable	0xb0	?k_zoom_level_properties_array@t_map_pane@?%C:\work\game\dialog_view_world.cpp2665922054@@0QBUt_zoom_level_properties@12@B
+font	variable	0x8	?prefix@?$t_resource_traits@Vt_font@@@@2QBDB
+font	variable	0x8	?extension@?$t_resource_traits@Vt_font@@@@2QBDB
+hero	variable	0x18	?k_tactics_defense_bonus@@3QBHB
+hero	variable	0x18	?k_tactics_offense_bonus@@3QBHB
+hero	variable	0x18	?k_tactics_speed@@3QBHB
+hero	variable	0x18	?k_leadership_morale_bonus@@3QBHB
+hero	variable	0x18	?k_tactics_move_bonus@@3QBHB
+hero	variable	0x294	?k_leadership_luck_bonus@@3QBHB
+link_type	variable	0x24	?k_link_type_keyword@@3QBQBDB
+material_names	variable	0x2c	?k_material_value@@3QBHB
+metatile_texture	variable	0x8	?prefix@?$t_resource_traits@Vt_metatile_texture_24@@@@2QBDB
+metatile_texture	variable	0x24c	?extension@?$t_resource_traits@Vt_metatile_texture_24@@@@2QBDB
+player_color	variable	0x28	?k_player_color_keyword@@3QBQBDB
+resource_file_dir	variable	0x24	?k_version@t_resource_file_dir@@2HB
+scenario_cut_scene_info	variable	0x4	?k_image_none@t_scenario_cut_scene_info@@2W4t_scenario_cut_scene_image_id@@B
+scenario_cut_scene_info	variable	0x14	?k_voice_over_none@t_scenario_cut_scene_info@@2W4t_scenario_cut_scene_voice_over_id@@B
+sound	variable	0x8	?prefix@?$t_resource_traits@Vt_sound@@@@2QBDB
+sound	variable	0x4	?wave_extension@?$t_resource_traits@Vt_sound@@@@2QBDB
+sound	variable	0x10	?mp3_extension@?$t_resource_traits@Vt_sound@@@@2QBDB
+string_table	variable	0x8	?prefix@?$t_resource_traits@Vt_string_table@@@@2QBDB
+string_table	variable	0x4	?extension@?$t_resource_traits@Vt_string_table@@@@2QBDB
+string_vector	variable	0x8	?prefix@?$t_resource_traits@Vt_string_vector@@@@2QBDB
+string_vector	variable	0x10	?extension@?$t_resource_traits@Vt_string_vector@@@@2QBDB
+table	variable	0x8	?prefix@?$t_resource_traits@Vt_table@@@@2QBDB
+table	variable	0x10	?extension@?$t_resource_traits@Vt_table@@@@2QBDB
+terrain	variable	0x5c	?k_terrain_keyword@@3QBQBDB
+town_type	variable	0x20	?k_town_keyword@@3QBQBDB
+transition_coordinates	variable	0xe9c	?k_transition_coordinates@@3QAY02$$CBHA
+transition_mask	variable	0xc	?prefix@?$t_resource_traits@Vt_transition_set_array@@@@2QBDB
+transition_mask	variable	0x4	?extension@?$t_resource_traits@Vt_transition_set_array@@@@2QBDB
+transition_mask	variable	0x200	?k_offsets@t_transition_mask@@1QAY0EA@$$CBHA
+transition_mask	variable	0x100	?k_column_start@t_transition_mask@@2QBHB
+transition_mask	variable	0x10c	?k_column_stop@t_transition_mask@@2QBHB
+CommMsgBuffer	assert	0x10	maxPayload > 0
+CommMsgBuffer	assert	0x10	refCount == 0
+CommMsgBuffer	assert	0x10	refCount > 0
+CommSession	assert	0x24	sizeof(GUID) == sizeof(Comm::GUI...
+CommSession	assert	0x24	strlen(message) < sizeof(message...
+CommSession	assert	0x14	!asyncJoinHandle
+CommSession	assert	0x14	!FAILED( result )
+CommSession	assert	0x10	!FAILED(result)
+CommSession	assert	0x14	SUCCEEDED(result)
+CommSession	assert	0x20	result == DPNERR_BUFFERTOOSMALL
+Logger	assert	0x28	strlen(timestamp) < sizeof(times...
+Logger	assert	0x24	strlen(filename) < sizeof(filena...
+abstract_adv_actor	assert	0x10	m_cache != 0
+abstract_adv_actor	assert	0x24	new_ptr == 0 || new_ptr != m_ptr...
+abstract_adventure_map	assert	0x1c	row >= 0 && row < m_size
+abstract_adventure_map	assert	0x3c	new_height >= 0 && new_height <=...
+abstract_adventure_map	assert	0x34	arg >= 0 && arg < get_intersecti...
+abstract_adventure_map	assert	0x2c	point.level >= 0 && point.level ...
+abstract_adventure_map	assert	0x84	point.row >= 0 && point.row < ge...
+abstract_adventure_map	assert	0x10	team_num >= 0
+abstract_script_expression	assert	0x24	g_factory_ptr_table[ type ] == 0...
+abstract_script_expression	assert	0x2c	type >= 0 && type < k_expression...
+abstract_script_expression	assert	0x2c	!has_missing_entries( g_factory_...
+abstract_script_expression	assert	0x3a0	table[type] != 0
+abstract_stationary_adv_object	assert	0x18	m_image_ptr.get() != 0
+abstract_stationary_adv_object	assert	0x30	new_ptr.get() == 0 || new_ptr.ge...
+abstract_tile	assert	0x34	team_num >= 0 && team_num < k_pl...
+abstract_tile	assert	0x54	transition_num >= 0 && transitio...
+abstract_tile	assert	0x58	transition_num >= 0 && transitio...
+abstract_tile	assert	0x2c	terrain >= 0 && terrain < k_terr...
+abstract_tile	assert	0x34	new_terrain >= 0 && new_terrain ...
+abstract_tile	assert	0x38	new_subtype >= 0 && new_subtype ...
+abstract_tile	assert	0x38	new_road_type >= 0 && new_road_t...
+abstract_tile	assert	0x50	new_rock_terrain_type >= 0 && ne...
+abstract_tile	assert	0x214	old_type >= 0 && old_type < k_ol...
+abstract_town	assert	0x1c	new_first_occurrence >= 1
+abstract_town	assert	0x24	new_recurrence_interval >= 0
+abstract_town	assert	0xc	m_owner < 0
+abstract_town	assert	0x44	new_player_color >= 0 && new_pla...
+abstract_town	assert	0x20	invalid bitset<N> position
+actor_sequence	assert	0x34	layer_index >= 0 && layer_index ...
+adv_actor_action	assert	0x38	action_id >= 0 && action_id < k_...
+adv_actor_model	assert	0x20	m_base_frame < m_frames.size()
+adv_actor_model	assert	0x3c	frame_num >= 0 && frame_num < m_...
+adv_actor_model	assert	0x20	m_base_shadow < m_frames.size()
+adv_actor_model	assert	0x30	direction >= 0 && direction < k_...
+adv_actor_model	assert	0x30	action_id >= 0 && action_id < k_...
+adv_actor_model_definition	assert	0x5c	new_footprint_size >= k_min_foot...
+adv_actor_model_definition	assert	0x1c0	new_frames_per_second >= 1 && ne...
+adv_object_map_info	assert	0x18	id < m_players.size()
+adv_object_model	assert	0x34	point.column >= 0 && point.colum...
+adv_object_model	assert	0x2c	point.row >= 0 && point.row < m_...
+adv_object_model	assert	0x34	point.column >= 0 && point.colum...
+adv_object_model	assert	0x2c	point.row >= 0 && point.row <= m...
+adv_object_strings	assert	0x2c	subtype >= 0 && subtype < m_subt...
+adv_object_strings	assert	0xc	arg >= 0
+adv_temple	variable	0x184	?k_model_name@?%C:\work\game\adv_temple.cpp779520395@@3PAPBDA
+adventure_ai	assert	0x18	index < m_data.size()
+adventure_ai	assert	0x20	column >= 0 && column < m_size
+adventure_events_base	variable	0xbc	?k_memory_event_buffer_size@t_adventure_event_functions@@3HA
+adventure_frame	variable	0x2028	?bink_info_array@?%C:\work\game\adventure_frame.cpp860316671@@3PAUt_bink_info@1@A
+adventure_frame	assert	0x1c	m_comm_session.GetLocalID()
+adventure_map	assert	0x30	slot >= 0 && slot < k_artifact_s...
+adventure_map	assert	0x48	anti_stealth >= k_mastery_none &...
+adventure_map	assert	0x38	visibility >= 0 && visibility < ...
+adventure_map	assert	0x24	type >= 0 && type < k_terrain_co...
+adventure_map	assert	0x1c	m_impl.is_valid( point )
+adventure_map	assert	0x40	new_visibility >= 0 && new_visib...
+adventure_map	assert	0x2c	point.column < m_extent.bottom_r...
+adventure_map	assert	0x28	point.row < m_extent.bottom_righ...
+adventure_map	assert	0x2c	point.column >= m_extent.top_lef...
+adventure_map	assert	0x24	point.row >= m_extent.top_left.r...
+adventure_map_window	assert	0x28	construct_dib_section16() failed...
+adventure_map_window	assert	0x10	data_ptr != 0
+adventure_map_window	assert	0x44	static_cast< unsigned int >( pit...
+adventure_map_window	assert	0xc	height > 0
+adventure_map_window	assert	0xc	width > 0
+adventure_spell_effect	assert	0x8	!m_done
+ai_combat_data_cache	assert	0x7c	sqrt(square((int)(k_offsets[m_st...
+ai_combat_data_cache	assert	0xac	k_stop_points[outer_diameter] ==...
+ai_combat_data_cache	assert	0x78	sqrt(square((int)((m_cur_offset ...
+ai_combat_data_cache	assert	0x8c	m_cur_offset == k_offsets - 1 ||...
+ai_combat_data_cache	assert	0x24	outer_diameter >= inner_diameter...
+ai_combat_data_cache	assert	0x14	outer_diameter >= 0
+ai_combat_data_cache	assert	0x2c	outer_diameter < ELEMENTS_OF(k_s...
+ai_combat_data_cache	assert	0x14	inner_diameter >= 0
+ai_combat_data_cache	assert	0x2c	inner_diameter < ELEMENTS_OF(k_s...
+ai_combat_data_cache	assert	0x40	k_offsets[ELEMENTS_OF(k_offsets)...
+ai_combat_data_cache	assert	0x40	k_offsets[ELEMENTS_OF(k_offsets)...
+ai_combat_data_cache	assert	0x12c	m_levels == 1
+army	assert	0x20	m_gender != k_gender_unknown
+army	assert	0x10	version >= 4
+army_dialog	variable	0x144	?k_max_army_windows@?%C:\work\game\army_dialog.cpp1610827197@@3HA
+army_dialog_base	variable	0xb70	?k_max_army_windows@?%C:\work\game\army_dialog_base.cpp707231695@@3HA
+artifact_effect	variable	0x124	?k_create_funcs@?%C:\work\game\artifact_effect.cpp96679872@@3PAP6APAVt_artifact_effect@@XZA
+artifact_properties	variable	0x4a0	?k_file_keywords@?%C:\work\game\artifact_properties.cpp3720832@@3PAPBDA
+battlefield	assert	0x18	other.m_numerator != 0
+battlefield	assert	0x10	remainder <= 0
+battlefield	assert	0x14	remainder >= 0
+battlefield	assert	0x18	m_denominator != 0
+battlefield_passablity_map	variable	0x8	?k_version@?%C:\work\game\battlefield_passablity_map.cpp1801310080@@3HA
+battlefield_preset_map	variable	0x44	?k_bitmap_24_version@?%C:\work\game\battlefield_preset_map.cpp2236023549@@3GA
+battlefield_preset_map	assert	0x28	new_array == 0 || new_array != m...
+battlefield_window	assert	0x3c	metatile_num >= 0 && metatile_nu...
+battlefield_window	assert	0x18	mask.get_bits() == 1
+battlefield_window	assert	0x24	transition_road_type != k_road_n...
+battlefield_window	assert	0x30	column >= 0 && column < k_advent...
+battlefield_window	assert	0x1c	is_normalized( clip_rect )
+battlefield_window	assert	0x50	terrain_subtype >= 0 && terrain_...
+battlefield_window	assert	0x40	pos.column >= 0 && pos.column < ...
+battlefield_window	assert	0x38	pos.row >= 0 && pos.row < k_meta...
+battlefield_window	assert	0x1c	road_type != k_road_none
+battlefield_window	assert	0x30	road_type >= 0 && road_type < k_...
+bink_wrapper	variable	0x4	?k_bink_range@?%C:\work\game\bink_wrapper.cpp451122008@@3HA
+bink_wrapper	variable	0x4	?k_bink_max@?%C:\work\game\bink_wrapper.cpp451122008@@3HA
+bink_wrapper	variable	0x54	?k_sound_vol_count@?%C:\work\game\bink_wrapper.cpp451122008@@3HA
+bitmap_raw	variable	0x4	?k_bitmap_24_version@?%C:\work\game\bitmap_raw.cpp3162015802@@3GA
+blacksmith_window	variable	0x338	?g_blacksmith_table@@3PAUt_blacksmith_table@@A
+buy_building_window	variable	0x1d8	?g_building_thumbnails@@3PAPAVt_bitmap_group_cache@@A
+campaign_file	variable	0x8	?k_campaign_file_version@?%C:\work\game\campaign_file.cpp312053301@@3GA
+campaign_file_header	assert	0x18	m_body_ptr.get() != 0
+carryover_data	assert	0x128	skill >= 0 && skill < k_skill_ty...
+carryover_data	assert	0x1c	begin <= iter && iter < end
+carryover_data	assert	0x10	begin <= iter
+combat_actor_action	variable	0xf8	?k_definitions@?%C:\work\game\combat_actor_action.cpp299278615@@3PAUt_char_ptr_pair@@A
+combat_actor_model_definition	assert	0x3c	new_height >= k_min_height && ne...
+combat_ai	assert	0xc	div >= 0.0
+combat_ai	assert	0xc	div <= 1.0
+combat_ai	assert	0x24	shape < k_num_area_effect_shapes...
+combat_ai	assert	0xc	shape >= 0
+combat_object_model	assert	0x68	new_frames_per_second >= k_min_f...
+combat_object_model	assert	0x40	size >= k_min_footprint_size && ...
+creature_bank_type	variable	0x2f0	?k_keywords@?%C:\work\game\creature_bank_type.cpp2666613622@@3PAUt_char_ptr_pair@@A
+dialog_campaign	variable	0x10	?k_map_size_keywords@?%C:\work\game\dialog_campaign.cpp1285718236@@3PAPBDA
+dialog_campaign	variable	0x540	?k_map_size_icon_names@?%C:\work\game\dialog_campaign.cpp1285718236@@3PAPBDA
+dialog_campaign_score	assert	0x40	scenario_num >= 0 && scenario_nu...
+dialog_combat_results	variable	0x4d0	?bink_info_array@?%C:\work\game\dialog_combat_results.cpp1713632593@@3PAUt_bink_info@1@A
+dialog_view_world	assert	0x30	layer_id >= 0 && layer_id < k_ic...
+hero	assert	0x30	stat_type >= 0 && stat_type < k_...
+hero	assert	0x3c	portrait_id >= 0 && portrait_id ...
+hero	assert	0x38	new_alignment >= 0 && new_alignm...
+hero	assert	0x34	new_class >= 0 && new_class < k_...
+hero	assert	0x48	new_mastery >= k_mastery_none &&...
+high_scores	variable	0x28	?k_initial_days@?%C:\work\game\high_scores.cpp2140528697@@3PAHA
+high_scores	variable	0x28	?k_initial_score@?%C:\work\game\high_scores.cpp2140528697@@3PAHA
+high_scores	variable	0x28	?k_initial_camp_days@?%C:\work\game\high_scores.cpp2140528697@@3PAHA
+high_scores	variable	0x6ec	?k_initial_camp_score@?%C:\work\game\high_scores.cpp2140528697@@3PAHA
+map_renderer	assert	0x48	margin_point_num >= 0 && margin_...
+map_renderer	assert	0x38	level >= 0 && level < m_adventur...
+map_renderer	assert	0x14	m_team_view >= 0
+map_renderer	assert	0x4c	margin_column_num >= 0 && margin...
+map_renderer	assert	0x14	source_size.y > 0
+map_renderer	assert	0x14	source_size.x > 0
+map_renderer	assert	0x1c	source.get_rect().top == 0
+map_renderer	assert	0x20	source.get_rect().left == 0
+map_renderer	assert	0x10	&src != &dest
+map_renderer	assert	0x24	pitch >= width * sizeof( t_pixel...
+map_renderer	assert	0xe0	size >= 0
+material_icons	variable	0x210	?k_material_keyword@@3PAPBDA
+metatile_map	assert	0x50	metatile_point.column >= row_dat...
+metatile_map	assert	0x4c	metatile_point.row >= 0 && metat...
+metatile_map	assert	0x44	metatile_point.level >= 0 && met...
+mini_map_renderer	assert	0x3c	subtype >= 0 && subtype < get_te...
+mini_map_renderer	assert	0x2c	color >= 0 && color < k_player_c...
+mp3_stream	variable	0x10	?ASICODEC@?%C:\work\game\mp3_stream.cpp2170927471@@3PAURIB_INTERFACE_ENTRY@@A
+mp3_stream	variable	0x1d8	?miles_function_table@?%C:\work\game\mp3_stream.cpp2170927471@@3PAURIB_INTERFACE_ENTRY@@A
+network_session	assert	0x18	m_reference_count == 0
+overlay_adv_object_image	assert	0x40	subimage_num >= 0 && subimage_nu...
+quest_site	assert	0x30	dynamic_cast< t_actual const * >...
+run_combat	assert	0xc	score >= 0
+scenario_info_window	assert	0x38	(color > k_player_none) && (colo...
+score_computer	variable	0x474	?k_map_difficulty_score_percentages@?%C:\work\game\score_computer.cpp3218114155@@3PAHA
+script_arithmetic_expression	assert	0x20	m_subexpression_ptr.get() != 0
+script_arithmetic_expression	assert	0x24	m_left_subexpression_ptr.get() !...
+script_arithmetic_expression	assert	0x28	m_right_subexpression_ptr.get() ...
+script_combat	assert	0x20	m_true_subaction_ptr.get() != 0
+script_combat	assert	0x24	m_false_subaction_ptr.get() != 0...
+script_conditional_action	assert	0x1c	m_condition_ptr.get() != 0
+script_sequence	assert	0x28	num >= 0 && num < get_subaction_...
+script_set_variable	assert	0x1c	m_expression_ptr.get() != 0
+script_targeting	assert	0x74	target >= k_script_player_target...
+sorted_clip_list	variable	0x2b0	?g_enable_flag@?%C:\work\game\sorted_clip_list.cpp311079126@@3_NA
+sound	variable	0x4	?k_sample_rate@?%C:\work\game\sound.cpp3050522799@@3HA
+sound	variable	0x4	?k_bit_per_sample@?%C:\work\game\sound.cpp3050522799@@3HA
+sound	variable	0x4	?k_number_of_channels@?%C:\work\game\sound.cpp3050522799@@3HA
+sound	variable	0x2c0	?k_miles_open_ditital_driver_flags@?%C:\work\game\sound.cpp3050522799@@3HA
+standard_fonts	variable	0x248	?g_fonts@?%C:\work\game\standard_fonts.cpp1093310886@@3PAUt_sized_font@1@A
+terrain	assert	0x28	type >= 0 && type < k_road_type_...
+terrain	assert	0x30	type >= 0 && type < k_rock_terra...
+town_drawing	variable	0xf0	?k_replacement_list@?%C:\work\game\town_drawing.cpp776918110@@3PAW4t_town_building@@A
+transition_calculator	assert	0x44	m_subtype >= 0 && m_subtype < ge...
+transition_calculator	assert	0x28	m_type >= 0 && m_type < k_terrai...
+transition_calculator	assert	0xc	tile != 0
+transition_calculator	assert	0x14	tile.tile_ptr != 0
+transition_calculator	assert	0x40	evaluation_num >= 0 && evaluatio...
+transition_calculator	assert	0x28	index >= 0 && index < k_road_typ...
+transition_calculator	assert	0x3c	evaluation_num >= 0 && evaluatio...
+transition_calculator	assert	0x30	index >= 0 && index < k_tile_vis...
+transition_calculator	assert	0x18c	evaluation_num >= 0 && evaluatio...
+underlay_adv_object_image	assert	0x14	subimage_num == 0
+windows_game	variable	0x3d0	?g_game_graphics_modes@@3PAUt_graphics_mode@@A
+abstract_script_action	variable	0xd8	?g_factory_ptr_table@?%C:\work\game\abstract_script_action.cpp1771524896@@3PAPBVt_factory@t_abstract_script_action@@A
+abstract_script_action	variable	0x70	?m_removal_flag@t_abstract_script_action@@0_NA
+abstract_town	variable	0x28	?k_named_object_balloon_help@@3Vt_external_string@@B
+adv_abandoned_mine	variable	0xc	?registration@?%C:\work\game\adv_abandoned_mine.cpp301222371@@3V?$t_object_registration@Vt_adv_abandoned_mine@@@@A
+adv_altar	variable	0x4	?k_registration@?%C:\work\game\adv_altar.cpp2167414716@@3V?$t_register_with_type@Vt_adv_altar@@@@A
+adv_altar	variable	0xee4	?k_random_registration@?%C:\work\game\adv_altar.cpp2167414716@@3V?$t_object_registration@Vt_random_altar@@@@A
+adv_artifact_pile	variable	0x58	?k_registration@?%C:\work\game\adv_artifact_pile.cpp154613377@@3V?$t_object_registration@Vt_adv_artifact_pile@@@@A
+adv_dwelling	variable	0x4	?g_random_dwelling_registration@?%C:\work\game\adv_dwelling.cpp2802913940@@3V?$t_object_registration@Vt_random_adv_dwelling@@@@A
+adv_dwelling	variable	0x40	?g_dwelling_registration@?%C:\work\game\adv_dwelling.cpp2802913940@@3V?$t_register_with_type@Vt_adv_dwelling@@@@A
+adv_ferry	variable	0x34	?g_adv_ferry_registration@?%C:\work\game\adv_ferry.cpp2001918274@@3V?$t_object_registration@Vt_adv_ferry@@@@A
+adv_garrison	variable	0x48	?g_garrison_registration@?%C:\work\game\adv_garrison.cpp3568539@@3V?$t_object_registration@Vt_adv_garrison@@@@A
+adv_magi_eye	variable	0x10	?g_adv_magi_eye_registration@?%C:\work\game\adv_magi_eye.cpp46149754@@3V?$t_object_registration@Vt_adv_magi_eye@@@@A
+adv_magic_gem	variable	0x28	?k_pick_hero_bitmaps@@3Vt_bitmap_group_cache@@A
+adv_mana_vortex	variable	0x58	?k_registration@?%C:\work\game\adv_mana_vortex.cpp2914830988@@3V?$t_object_registration@Vt_adv_mana_vortex@@@@A
+adv_obelisk	variable	0x18	?k_registration@?%C:\work\game\adv_obelisk.cpp361110940@@3V?$t_object_registration@Vt_adv_obelisk@@@@A
+adv_object_deletion_marker	variable	0x440	?g_registration@?%C:\work\game\adv_object_deletion_marker.cpp28572235@@3V?$t_object_registration@Vt_adv_object_deletion_marker@@@@A
+adv_prison	variable	0x40	?k_registration@?%C:\work\game\adv_prison.cpp86165507@@3V?$t_object_registration@Vt_adv_prison@@@@A
+adv_shipyard	variable	0x14	?g_shipyard_registration@?%C:\work\game\adv_shipyard.cpp1351215119@@3V?$t_object_registration@Vt_adv_shipyard@@@@A
+adv_shrine	variable	0x4	?k_shrine_registration@?%C:\work\game\adv_shrine.cpp5752949@@3V?$t_register_with_type@Vt_adv_shrine@@@@A
+adv_shrine	variable	0x48	?k_random_shrine_registration@?%C:\work\game\adv_shrine.cpp5752949@@3V?$t_object_registration@Vt_random_adv_shrine@@@@A
+adv_sign	variable	0x18	?k_registration@?%C:\work\game\adv_sign.cpp284397245@@3V?$t_object_registration@Vt_adv_sign@@@@A
+adv_subterranean_gate	variable	0xc	?g_adv_subterranean_gate_registration@?%C:\work\game\adv_subterranean_gate.cpp318926884@@3V?$t_object_registration@Vt_adv_subterranean_gate@@@@A
+adv_temple	variable	0x4	?k_registration@?%C:\work\game\adv_temple.cpp779520395@@3V?$t_object_registration@Vt_adv_temple@@@@A
+adv_temple	variable	0x8	?k_random_registration@?%C:\work\game\adv_temple.cpp779520395@@3V?$t_object_registration@Vt_random_temple@@@@A
+adv_trading_post	variable	0x48	?k_registration@?%C:\work\game\adv_trading_post.cpp2027622604@@3V?$t_object_registration@Vt_adv_trading_post@@@@A
+adv_tree_of_knowledge	variable	0x28	?registration@?%C:\work\game\adv_tree_of_knowledge.cpp166307677@@3V?$t_object_registration@Vt_adv_tree_of_knowledge@@@@A
+adv_whirlpool	variable	0x2ac	?g_adv_whirlpool_registration@?%C:\work\game\adv_whirlpool.cpp239573938@@3V?$t_object_registration@Vt_adv_whirlpool@@@@A
+adventure_frame	variable	0x80	?k_text_marketplace@@3Vt_external_string@@B
+adventure_frame	variable	0x20	?k_text_open_failure@@3Vt_external_string@@B
+adventure_frame	variable	0x4d0	?g_text@@3PAVt_text_window@@A
+adventure_frame	variable	0x88	?g_cheats_window@?%C:\work\game\adventure_frame.cpp860316671@@3V?$t_counted_ptr@Vt_dialog_cheat@@@@A
+adventure_frame	variable	0x170	?g_quit_dialog@?%C:\work\game\adventure_frame.cpp860316671@@3V?$t_counted_ptr@Vt_basic_dialog@@@@A
+adventure_frame	variable	0x100	?g_underground_button@@3Vt_button_cache@@A
+adventure_frame	variable	0x624	?g_surface_button@@3Vt_button_cache@@A
+adventure_frame	variable	0x118	?g_enter_down_was_pressed@?%C:\work\game\adventure_frame.cpp860316671@@3_NA
+adventure_sounds	variable	0x10	?active_sounds@?%C:\work\game\adventure_sounds.cpp65347676@@3V?$vector@V?$t_counted_ptr@Vt_managed_sound@@@@V?$allocator@V?$t_counted_ptr@Vt_managed_sound@@@@@std@@@std@@A
+adventure_sounds	variable	0x210	?dialog_sounds@?%C:\work\game\adventure_sounds.cpp65347676@@3PAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A
+adventure_sounds	variable	0x244	?adventure_sounds@?%C:\work\game\adventure_sounds.cpp65347676@@3PAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A
+army	variable	0x68	?k_text_empty_ship_name@@3Vt_external_string@@B
+army_dialog_base	variable	0x128	?g_dismiss_button@@3Vt_button_cache@@A
+army_dialog_base	variable	0x8	?g_hide_potion_button@@3Vt_bitmap_group_cache@@A
+army_dialog_base	variable	0x20	?k_text_infinity_abbreviation@@3Vt_external_string@@B
+army_dialog_base	variable	0x48	?g_army_layout@@3Vt_bitmap_group_cache@@A
+army_dialog_base	variable	0x98	?k_text_not_applicable@@3Vt_external_string@@B
+army_info_window	variable	0x20	?k_text_shots@@3Vt_external_string@@B
+army_info_window	variable	0xd8	?k_army_info_bitmaps@@3Vt_bitmap_group_cache@@A
+army_list_window	variable	0x1e4	?g_army_rings@@3Vt_bitmap_group_cache@@A
+artifact_effect	variable	0x6454	?k_create_table@?%C:\work\game\artifact_effect.cpp96679872@@3PAP6APAVt_artifact_effect@@XZA
+attack	variable	0x118	?k_combat_action_cause_effect@@3Vt_external_string@@B
+basic_dialog	variable	0x8	?k_frame_52@@3Vt_bitmap_group_cache@@B
+basic_dialog	variable	0x8	?k_spell_frames@@3Vt_bitmap_group_cache@@B
+basic_dialog	variable	0x28	?k_text_hit_points@@3Vt_external_string@@B
+basic_dialog	variable	0x48	?k_text_spell_points@@3Vt_external_string@@B
+basic_dialog	variable	0x58	?k_text_experience@@3Vt_external_string@@A
+basic_dialog	variable	0x20	?k_text_damage@@3Vt_external_string@@B
+basic_dialog	variable	0x18	?k_stat_icons_82@@3Vt_bitmap_group_cache@@A
+basic_dialog	variable	0x8	?k_stat_icons_44@@3Vt_bitmap_group_cache@@A
+basic_dialog	variable	0x1a0	?k_text_speed@@3Vt_external_string@@B
+battlefield	variable	0x534	?k_spell_cursor@@3Vt_animation_cache@@B
+beastmaster_hut	variable	0x4	?k_registration@?%C:\work\game\beastmaster_hut.cpp2392226359@@3V?$t_object_registration@Vt_beastmaster_hut@@@@A
+beastmaster_hut	variable	0x20	?k_witch_registration@?%C:\work\game\beastmaster_hut.cpp2392226359@@3V?$t_object_registration@Vt_witch_hut@@@@A
+bink_wrapper	variable	0x34	?k_bink_min@?%C:\work\game\bink_wrapper.cpp451122008@@3HA
+blacksmith_window	variable	0x18	?k_r_arrow@@3Vt_button_cache@@A
+blacksmith_window	variable	0x10	?k_blacksmith_background_bitmaps@@3Vt_bitmap_group_cache@@A
+blacksmith_window	variable	0x10	?k_l_arrow@@3Vt_button_cache@@A
+blacksmith_window	variable	0x20	?k_hotkey_buy@@3Vt_external_string@@B
+blacksmith_window	variable	0x38	?k_blacksmith_picture_bitmaps@@3PAVt_bitmap_group_cache@@A
+blacksmith_window	variable	0x38	?k_center_box@@3Vt_bitmap_group_cache@@A
+building_traits	variable	0x4488	?k_building_traits@?%C:\work\game\building_traits.cpp1579132359@@3PAY0CL@Ut_building_traits@@A
+building_traits	variable	0x38	?g_building_table@?%C:\work\game\building_traits.cpp1579132359@@3V?$t_pointer_cache@Vt_table@@@@A
+buy_building_detail	variable	0x120	?k_buy_button@@3Vt_button_cache@@B
+cache_base	variable	0x4	?g_free_list_cache_size@?%C:\work\game\cache_base.cpp1578615699@@3IA
+cache_base	variable	0x1b4	?g_list_destroyed@?%C:\work\game\cache_base.cpp1578615699@@3_NA
+can_cast	variable	0x128	?k_text_cannot_see_cell@@3Vt_external_string@@B
+can_cast	variable	0x20	?k_text_cast_spell@@3Vt_external_string@@B
+can_cast	variable	0x310	?k_text_cannot_see@@3Vt_external_string@@B
+can_cast	variable	0x1d8	?k_text_no_enemies@@3Vt_external_string@@B
+carryover_hero	variable	0x118	?g_registration@?%C:\work\game\carryover_hero.cpp133123459@@3V?$t_object_registration@Vt_carryover_hero@@@@A
+castle_window	variable	0x10	?k_castle_background_bitmaps@@3Vt_bitmap_group_cache@@A
+castle_window	variable	0x760	?k_icon_stats_27@@3Vt_bitmap_group_cache@@A
+combat_actor_action	variable	0x138	?k_map@?%C:\work\game\combat_actor_action.cpp299278615@@3V?$t_enum_map@W4t_combat_actor_action_id@@@@A
+combat_header_table	variable	0x10	?k_combat_header_table_name@@3V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@B
+combat_header_table	variable	0x68	?k_combat_header_table_resource_name@@3V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@B
+combat_object_model	variable	0x1c	?m_combat_has_changed@t_combat_object_model_root@@1_NA
+combat_obstacle_placer	variable	0x3920	?k_frequency_keyword_map@?%C:\work\game\combat_obstacle_placer.cpp27301265@@3V?$t_enum_map@W4t_frequency_type@?%C:\work\game\combat_obstacle_placer.cpp27301265@@@@A
+combat_spell_single_target	variable	0x3c	?k_text_spells_town_blocked_by_enemy@@3Vt_external_string@@B
+combat_spell_single_target	variable	0x4	?k_fear_registration@?%C:\work\game\combat_spell_single_target.cpp3120931090@@3V?$t_combat_spell_registration@Vt_spell_fear@?%C:\work\game\combat_spell_single_target.cpp3120931090@@@@A
+combat_spell_single_target	variable	0x4	?k_immortality_registration@?%C:\work\game\combat_spell_single_target.cpp3120931090@@3V?$t_combat_spell_registration@Vt_spell_guardian_angel@?%C:\work\game\combat_spell_single_target.cpp3120931090@@@@A
+combat_spell_single_target	variable	0x8	?k_song_of_peace_registration@?%C:\work\game\combat_spell_single_target.cpp3120931090@@3V?$t_combat_spell_registration@Vt_spell_song_of_peace@?%C:\work\game\combat_spell_single_target.cpp3120931090@@@@A
+combat_spell_single_target	variable	0x8	?k_bless_registration@?%C:\work\game\combat_spell_single_target.cpp3120931090@@3V?$t_combat_spell_registration@Vt_spell_bless@?%C:\work\game\combat_spell_single_target.cpp3120931090@@@@A
+combat_spell_single_target	variable	0x4	?k_dispel_registration@?%C:\work\game\combat_spell_single_target.cpp3120931090@@3V?$t_combat_spell_registration@Vt_spell_dispel@?%C:\work\game\combat_spell_single_target.cpp3120931090@@@@A
+combat_spell_single_target	variable	0x24	?k_berserk_registration@?%C:\work\game\combat_spell_single_target.cpp3120931090@@3V?$t_combat_spell_registration@Vt_spell_berserk@?%C:\work\game\combat_spell_single_target.cpp3120931090@@@@A
+combat_spell_single_target	variable	0x8	?k_giant_strength_registration@?%C:\work\game\combat_spell_single_target.cpp3120931090@@3V?$t_combat_spell_registration@Vt_spell_giant_strength@?%C:\work\game\combat_spell_single_target.cpp3120931090@@@@A
+combat_spell_single_target	variable	0x4	?k_retribution_registration@?%C:\work\game\combat_spell_single_target.cpp3120931090@@3V?$t_combat_spell_registration@Vt_spell_retribution@?%C:\work\game\combat_spell_single_target.cpp3120931090@@@@A
+combat_spell_single_target	variable	0x4	?k_haste_registration@?%C:\work\game\combat_spell_single_target.cpp3120931090@@3V?$t_combat_spell_registration@Vt_spell_haste@?%C:\work\game\combat_spell_single_target.cpp3120931090@@@@A
+combat_spell_single_target	variable	0x4	?k_guardian_angel_registration@?%C:\work\game\combat_spell_single_target.cpp3120931090@@3V?$t_combat_spell_registration@Vt_spell_guardian_angel@?%C:\work\game\combat_spell_single_target.cpp3120931090@@@@A
+combat_spell_single_target	variable	0x8	?k_snake_strike_registration@?%C:\work\game\combat_spell_single_target.cpp3120931090@@3V?$t_combat_spell_registration@Vt_spell_first_strike@?%C:\work\game\combat_spell_single_target.cpp3120931090@@@@A
+combat_spell_single_target	variable	0x10	?k_short_hypnotize_registration@?%C:\work\game\combat_spell_single_target.cpp3120931090@@3V?$t_combat_spell_registration@Vt_spell_hypnotize@?%C:\work\game\combat_spell_single_target.cpp3120931090@@@@A
+combat_spell_single_target	variable	0x4	?k_cowardice_registration@?%C:\work\game\combat_spell_single_target.cpp3120931090@@3V?$t_combat_spell_registration@Vt_spell_cowardice@?%C:\work\game\combat_spell_single_target.cpp3120931090@@@@A
+combat_spell_single_target	variable	0x14	?k_bloodlust_registration@?%C:\work\game\combat_spell_single_target.cpp3120931090@@3V?$t_combat_spell_registration@Vt_spell_bloodlust@?%C:\work\game\combat_spell_single_target.cpp3120931090@@@@A
+combat_spell_single_target	variable	0x4	?k_weakness_registration@?%C:\work\game\combat_spell_single_target.cpp3120931090@@3V?$t_combat_spell_registration@Vt_spell_weakness@?%C:\work\game\combat_spell_single_target.cpp3120931090@@@@A
+combat_spell_single_target	variable	0x4	?k_fortune_registration@?%C:\work\game\combat_spell_single_target.cpp3120931090@@3V?$t_combat_spell_registration@Vt_spell_fortune@?%C:\work\game\combat_spell_single_target.cpp3120931090@@@@A
+combat_spell_single_target	variable	0x4	?k_cancellation_registration@?%C:\work\game\combat_spell_single_target.cpp3120931090@@3V?$t_combat_spell_registration@Vt_spell_cancellation@?%C:\work\game\combat_spell_single_target.cpp3120931090@@@@A
+combat_spell_single_target	variable	0xc	?k_flight_registration@?%C:\work\game\combat_spell_single_target.cpp3120931090@@3V?$t_combat_spell_registration@Vt_spell_flight@?%C:\work\game\combat_spell_single_target.cpp3120931090@@@@A
+combat_spell_single_target	variable	0x4	?k_forgetfulness_registration@?%C:\work\game\combat_spell_single_target.cpp3120931090@@3V?$t_combat_spell_registration@Vt_spell_forgetfulness@?%C:\work\game\combat_spell_single_target.cpp3120931090@@@@A
+combat_spell_single_target	variable	0x4	?k_order_slow_registration@?%C:\work\game\combat_spell_single_target.cpp3120931090@@3V?$t_combat_spell_registration@Vt_spell_slow@?%C:\work\game\combat_spell_single_target.cpp3120931090@@@@A
+combat_spell_single_target	variable	0x4	?k_first_strike_registration@?%C:\work\game\combat_spell_single_target.cpp3120931090@@3V?$t_combat_spell_registration@Vt_spell_first_strike@?%C:\work\game\combat_spell_single_target.cpp3120931090@@@@A
+combat_spell_single_target	variable	0x8	?k_holy_armor_registration@?%C:\work\game\combat_spell_single_target.cpp3120931090@@3V?$t_combat_spell_registration@Vt_spell_toughness@?%C:\work\game\combat_spell_single_target.cpp3120931090@@@@A
+combat_spell_single_target	variable	0x4	?k_blind_registration@?%C:\work\game\combat_spell_single_target.cpp3120931090@@3V?$t_combat_spell_registration@Vt_spell_blind@?%C:\work\game\combat_spell_single_target.cpp3120931090@@@@A
+combat_spell_single_target	variable	0x4	?k_aging_register@?%C:\work\game\combat_spell_single_target.cpp3120931090@@3V?$t_combat_spell_registration@Vt_spell_aging@?%C:\work\game\combat_spell_single_target.cpp3120931090@@@@A
+combat_spell_single_target	variable	0x4	?k_toughness_registration@?%C:\work\game\combat_spell_single_target.cpp3120931090@@3V?$t_combat_spell_registration@Vt_spell_toughness@?%C:\work\game\combat_spell_single_target.cpp3120931090@@@@A
+combat_spell_single_target	variable	0xc	?k_curse_registration@?%C:\work\game\combat_spell_single_target.cpp3120931090@@3V?$t_combat_spell_registration@Vt_spell_curse@?%C:\work\game\combat_spell_single_target.cpp3120931090@@@@A
+combat_spell_single_target	variable	0x4	?k_slow_registration@?%C:\work\game\combat_spell_single_target.cpp3120931090@@3V?$t_combat_spell_registration@Vt_spell_slow@?%C:\work\game\combat_spell_single_target.cpp3120931090@@@@A
+combat_spell_single_target	variable	0x4	?k_hypnotize_registration@?%C:\work\game\combat_spell_single_target.cpp3120931090@@3V?$t_combat_spell_registration@Vt_spell_hypnotize@?%C:\work\game\combat_spell_single_target.cpp3120931090@@@@A
+combat_spell_single_target	variable	0x4	?k_dragon_strength_registration@?%C:\work\game\combat_spell_single_target.cpp3120931090@@3V?$t_combat_spell_registration@Vt_spell_dragon_strength@?%C:\work\game\combat_spell_single_target.cpp3120931090@@@@A
+combat_spell_single_target	variable	0x4	?k_freezing_attack_registration@?%C:\work\game\combat_spell_single_target.cpp3120931090@@3V?$t_combat_spell_registration@Vt_spell_freezing_attack@?%C:\work\game\combat_spell_single_target.cpp3120931090@@@@A
+combat_spell_single_target	variable	0x24	?k_stoneskin_registration@?%C:\work\game\combat_spell_single_target.cpp3120931090@@3V?$t_combat_spell_registration@Vt_spell_toughness@?%C:\work\game\combat_spell_single_target.cpp3120931090@@@@A
+combat_spell_single_target	variable	0x4	?k_anti_magic_register@?%C:\work\game\combat_spell_single_target.cpp3120931090@@3V?$t_combat_spell_registration@Vt_spell_anti_magic@?%C:\work\game\combat_spell_single_target.cpp3120931090@@@@A
+combat_spell_single_target	variable	0x4	?k_disrupting_ray_registration@?%C:\work\game\combat_spell_single_target.cpp3120931090@@3V?$t_combat_spell_registration@Vt_spell_disrupting_ray@?%C:\work\game\combat_spell_single_target.cpp3120931090@@@@A
+combat_spell_single_target	variable	0x8	?k_nature_haste_registration@?%C:\work\game\combat_spell_single_target.cpp3120931090@@3V?$t_combat_spell_registration@Vt_spell_haste@?%C:\work\game\combat_spell_single_target.cpp3120931090@@@@A
+combat_spell_single_target	variable	0x4	?k_blur_registration@?%C:\work\game\combat_spell_single_target.cpp3120931090@@3V?$t_combat_spell_registration@Vt_spell_blur@?%C:\work\game\combat_spell_single_target.cpp3120931090@@@@A
+combat_spell_single_target	variable	0x4	?k_misfortune_registration@?%C:\work\game\combat_spell_single_target.cpp3120931090@@3V?$t_combat_spell_registration@Vt_spell_misfortune@?%C:\work\game\combat_spell_single_target.cpp3120931090@@@@A
+combat_spell_single_target	variable	0x8	?k_fire_aura_registration@?%C:\work\game\combat_spell_single_target.cpp3120931090@@3V?$t_combat_spell_registration@Vt_spell_fire_aura@?%C:\work\game\combat_spell_single_target.cpp3120931090@@@@A
+combat_spell_single_target	variable	0x20	?k_text_spells_no_town@@3Vt_external_string@@B
+combat_spell_single_target	variable	0x88	?k_text_spells_town_blocked@@3Vt_external_string@@B
+combat_start_position	variable	0x5c8	?k_combat_start_position@@3QAY116$$CBUt_map_point_2d@@A
+combat_window	variable	0x264	?g_cheats_window@?%C:\work\game\combat_window.cpp115404648@@3V?$t_counted_ptr@Vt_dialog_cheat@@@@A
+convert_16_bit	variable	0x4	?g_red_blue_16_bit_mask@@3HA
+convert_16_bit	variable	0x4	?g_green_16_bit_shift@@3HA
+convert_16_bit	variable	0x4	?g_num_reg_green_backward_shift@@3HA
+convert_16_bit	variable	0x8	?g_red_blue_16_bit_mask_shifted@@3HA
+convert_16_bit	variable	0x4	?g_inverse_green_16_bit_mask@@3HA
+convert_16_bit	variable	0x4	?g_blue_16_bit_mask@@3HA
+convert_16_bit	variable	0x4	?g_num_red_green_forward_shift@@3HA
+convert_16_bit	variable	0x4	?g_alpha_16th_mask@@3HA
+convert_16_bit	variable	0x4	?g_red_16_bit_mask@@3HA
+convert_16_bit	variable	0x4	?g_alpha_half_mask@@3HA
+convert_16_bit	variable	0x4	?g_alpha_4th_mask@@3HA
+convert_16_bit	variable	0x8	?g_green_16_bit_mask@@3HA
+convert_16_bit	variable	0x4	?g_green_red_blue_16_bit_mask@@3HA
+convert_16_bit	variable	0x4	?g_green_red_blue_16_bit_mask_shifted@@3HA
+convert_16_bit	variable	0x4	?g_blue_16_bit_shift@@3HA
+convert_16_bit	variable	0x4	?g_alpha_8th_mask@@3HA
+convert_16_bit	variable	0x4	?g_inverse_green_16_bit_mask_shifted@@3HA
+convert_16_bit	variable	0x4	?g_red_16_bit_mask_shifted@@3HA
+convert_16_bit	variable	0x4	?g_blue_16_bit_mask_shifted@@3HA
+convert_16_bit	variable	0x4	?g_red_16_bit_shift@@3HA
+convert_16_bit	variable	0xaec	?g_green_16_bit_mask_shifted@@3HA
+creature_array_window	variable	0x48	?g_creature_rings@@3Vt_bitmap_group_cache@@A
+creature_array_window	variable	0xef0	?g_divide_cursor@@3Vt_bitmap_group_cache@@A
+creature_bank	variable	0x10	?registration@?%C:\work\game\creature_bank.cpp67679585@@3V?$t_object_registration@Vt_creature_bank@@@@A
+creature_bank_type	variable	0x28	?k_bank_map@?%C:\work\game\creature_bank_type.cpp2666613622@@3V?$t_enum_map@W4t_creature_bank_type@@@@A
+creature_detail_display	variable	0x20	?k_text_movement@@3Vt_external_string@@B
+creature_detail_display	variable	0x48	?k_text_hero_level@@3Vt_external_string@@B
+creature_select_window	variable	0xdb0	?k_creature_select_bitmaps@@3Vt_bitmap_group_cache@@B
+creature_traits	variable	0x3888	?k_creature_traits@?%C:\work\game\creature_traits.cpp1734630553@@3PAUt_creature_traits@@A
+creature_traits	variable	0x580	?g_creature_table@?%C:\work\game\creature_traits.cpp1734630553@@3V?$t_pointer_cache@Vt_table@@@@A
+creature_type	variable	0x28	?k_creature_keyword_map@?%C:\work\game\creature_type.cpp396432267@@3V?$t_enum_map@W4t_creature_type@@@@A
+debug_message	variable	0x1d50	?debug_logfile@@3V?$basic_ofstream@DU?$char_traits@D@std@@@std@@A
+default_heroes	variable	0x8	?g_hero_table@?%C:\work\game\default_heroes.cpp148814803@@3V?$t_pointer_cache@Vt_table@@@@A
+default_heroes	variable	0x10	?g_default_heroes@?%C:\work\game\default_heroes.cpp148814803@@3V?$vector@Ut_hero_biography@?%C:\work\game\default_heroes.cpp148814803@@V?$allocator@Ut_hero_biography@?%C:\work\game\default_heroes.cpp148814803@@@std@@@std@@A
+default_heroes	variable	0x10	?g_portrait_to_biography_id_table@?%C:\work\game\default_heroes.cpp148814803@@3V?$vector@HV?$allocator@H@std@@@std@@A
+dialog_altar	variable	0x38	?k_altars_bitmaps@@3Vt_bitmap_group_cache@@A
+dialog_beastmaster	variable	0x38	?k_learn_button@@3Vt_button_cache@@B
+dialog_beastmaster	variable	0x1d0	?k_close_button@@3Vt_button_cache@@B
+dialog_campaign	variable	0x28	?k_text_guards_move@@3Vt_external_string@@B
+dialog_campaign	variable	0x64	?k_text_guards_dont_move@@3Vt_external_string@@B
+dialog_campaign	variable	0xb14	?g_old_music_volume@?%C:\work\game\dialog_campaign.cpp1285718236@@3HA
+dialog_choose_lord	variable	0x5b8	?k_choose_lord_title@@3Vt_external_string@@B
+dialog_file	variable	0xe0	?k_text_read_failed@@3Vt_external_string@@B
+dialog_garrison	variable	0x30	?k_garrison_bitmaps@@3Vt_bitmap_group_cache@@A
+dialog_high_score	variable	0x8	?g_layout_cache@?%C:\work\game\dialog_high_score.cpp2998016424@@3Vt_bitmap_group_cache@@A
+dialog_high_score	variable	0x118	?g_difficulty_icons@?%C:\work\game\dialog_high_score.cpp2998016424@@3Vt_bitmap_group_cache@@A
+dialog_kingdom_trade	variable	0xc0	?k_kingdom_trade_bitmaps@@3Vt_bitmap_group_cache@@A
+dialog_mana_vortex	variable	0x28	?k_mana_vortex_bitmaps@@3Vt_bitmap_group_cache@@A
+dialog_marketplace	variable	0x6d0	?k_marketplace_bitmaps@@3Vt_bitmap_group_cache@@A
+dialog_teleporter_entrance	variable	0x8	?k_teleporter_bitmaps@?%C:\work\game\dialog_teleporter_entrance.cpp168441472@@3Vt_bitmap_group_cache@@A
+dialog_teleporter_entrance	variable	0x40	?k_teleporter_icons@?%C:\work\game\dialog_teleporter_entrance.cpp168441472@@3Vt_bitmap_group_cache@@A
+dialog_tree_of_knowledge	variable	0x48	?k_large_material_bitmaps@@3Vt_bitmap_group_cache@@B
+dialog_view_world	variable	0x8	?g_layout_cache@?%C:\work\game\dialog_view_world.cpp2665922054@@3Vt_bitmap_group_cache@@A
+dialog_view_world	variable	0x330	?g_zoom_button_cache@?%C:\work\game\dialog_view_world.cpp2665922054@@3Vt_bitmap_group_cache@@A
+draw_adventure_tile	variable	0x4	?g_overflow_mask@?%C:\work\game\draw_adventure_tile.cpp1655614343@@3HA
+draw_adventure_tile	variable	0x4	?g_red_overflow_mask@?%C:\work\game\draw_adventure_tile.cpp1655614343@@3HA
+draw_adventure_tile	variable	0x4	?g_inverted_red_overflow_mask@?%C:\work\game\draw_adventure_tile.cpp1655614343@@3HA
+draw_adventure_tile	variable	0x4	?g_blue_overflow_mask@?%C:\work\game\draw_adventure_tile.cpp1655614343@@3HA
+draw_adventure_tile	variable	0x4	?g_inverted_blue_overflow_mask@?%C:\work\game\draw_adventure_tile.cpp1655614343@@3HA
+draw_adventure_tile	variable	0x4	?g_inverted_low_bit_mask@?%C:\work\game\draw_adventure_tile.cpp1655614343@@3HA
+draw_adventure_tile	variable	0x4	?g_low_bit_mask@?%C:\work\game\draw_adventure_tile.cpp1655614343@@3HA
+draw_adventure_tile	variable	0x4	?g_inverted_green_overflow_mask@?%C:\work\game\draw_adventure_tile.cpp1655614343@@3HA
+draw_adventure_tile	variable	0x4	?g_pixel_mask_viewer@?%C:\work\game\draw_adventure_tile.cpp1655614343@@3Vt_local_pixel_mask_viewer@1@A
+draw_adventure_tile	variable	0x380	?g_green_overflow_mask@?%C:\work\game\draw_adventure_tile.cpp1655614343@@3HA
+game_window	variable	0x14	?g_window_count@@3HA
+gateway	variable	0x198	?g_gateway_registration@?%C:\work\game\gateway.cpp2645719698@@3V?$t_object_registration@Vt_gateway@@@@A
+hero	variable	0x70	?k_nobility_town_position_not_in_use@t_hero@@1Ut_level_map_point_2d@@B
+hero	variable	0x20	?k_max_level_reached@@3Vt_external_string@@B
+hero	variable	0x10	?k_nobility_town_position_none@t_hero@@1Ut_level_map_point_2d@@B
+hero	variable	0x28	?k_max_level_reached_title@@3Vt_external_string@@B
+hero_class_properties	variable	0xa80	?k_class_properties@?%C:\work\game\hero_class_properties.cpp2323315726@@3PAUt_class_properties@1@A
+hero_class_properties	variable	0x1c70	?k_class_name@?%C:\work\game\hero_class_properties.cpp2323315726@@3PAPBDA
+hero_portrait	variable	0x50	?g_bitmap_82_cache@?%C:\work\game\hero_portrait.cpp2111710319@@3PAVt_bitmap_group_cache@@A
+hero_portrait	variable	0x60	?g_bitmap_cache@?%C:\work\game\hero_portrait.cpp2111710319@@3PAVt_bitmap_group_cache@@A
+heroes4	variable	0x88	?g_sample_cursor@@3Vt_animation_cache@@A
+heroes4	variable	0x28	?k_text_cinematic_voice_over@@3Vt_external_string@@B
+heroes4	variable	0x20	?k_text_cinematic_sound_track@@3Vt_external_string@@B
+heroes4	variable	0x10	?g_large_button@@3Vt_button_cache@@A
+heroes4	variable	0x10	?g_cancel_button@@3Vt_button_cache@@A
+heroes4	variable	0x10	?g_checkbox@@3Vt_button_cache@@A
+heroes4	variable	0x608	?g_ok_button@@3Vt_button_cache@@A
+image_sequence	variable	0x1	?g_disable_base_frames_drawing@@3_NA
+image_sequence	variable	0x1	?g_disable_base_shadow_drawing@@3_NA
+image_sequence	variable	0x1	?g_disable_shadow_drawing@@3_NA
+image_sequence	variable	0x55	?g_disable_frames_drwaing@@3_NA
+keyword_replacer	variable	0x58	?k_text_and@@3Vt_external_string@@B
+kingdom_overview_window	variable	0x40	?k_text_day@@3Vt_external_string@@B
+kingdom_overview_window	variable	0x68	?k_kingdom_overview_hero_list_bitmaps@?%C:\work\game\kingdom_overview_window.cpp2681117587@@3Vt_bitmap_group_cache@@A
+kingdom_overview_window	variable	0x8	?k_kingdom_overview_town_list_bitmaps@?%C:\work\game\kingdom_overview_window.cpp2681117587@@3Vt_bitmap_group_cache@@A
+kingdom_overview_window	variable	0x28	?k_kingdom_overview_layout_bitmaps@?%C:\work\game\kingdom_overview_window.cpp2681117587@@3Vt_bitmap_group_cache@@A
+kingdom_overview_window	variable	0x90	?k_kingdom_overview_army_list_bitmaps@?%C:\work\game\kingdom_overview_window.cpp2681117587@@3Vt_bitmap_group_cache@@A
+lighthouse	variable	0xe0	?g_lighthouse_registration@?%C:\work\game\lighthouse.cpp2781622112@@3V?$t_object_registration@Vt_lighthouse@@@@A
+mage_guild_window	variable	0x30	?k_text_hero_list@@3Vt_external_string@@A
+mage_guild_window	variable	0x40	?k_text_cost@@3Vt_external_string@@A
+mage_guild_window	variable	0xc8	?k_script_font@@3V?$t_pointer_cache@Vt_font@@@@A
+mage_guild_window	variable	0x8	?k_frame_bitmaps@@3Vt_bitmap_group_cache@@B
+mage_guild_window	variable	0x70	?k_spellbook_index_button@@3Vt_button_cache@@A
+magic_university	variable	0x4	?k_war_university_registration@?%C:\work\game\magic_university.cpp1969215296@@3V?$t_object_registration@Vt_war_college@@@@A
+magic_university	variable	0x194	?k_registration@?%C:\work\game\magic_university.cpp1969215296@@3V?$t_object_registration@Vt_magic_university@@@@A
+main_menu	variable	0x1e0	?k_text_do_you_want_to_quit@@3Vt_external_string@@B
+mana_source	variable	0x30	?k_text_no_benefit@@3Vt_external_string@@B
+map_header	variable	0x20	?k_default_loss_condition@@3Vt_external_string@@B
+map_header	variable	0x22	?k_default_victory_condition@@3Vt_external_string@@B
+map_renderer	variable	0x2	?g_trigger_color@?%C:\work\game\map_renderer.cpp259823810@@3GA
+map_renderer	variable	0x7c	?g_impassable_color@?%C:\work\game\map_renderer.cpp259823810@@3GA
+mass_spell	variable	0x40	?k_text_no_effect@@3Vt_external_string@@B
+mass_spell	variable	0x48	?k_mass_registration@?%C:\work\game\mass_spell.cpp2055018784@@3Vt_mass_spell_register@1@A
+material_icons	variable	0x18	?g_material_icons@@3Vt_bitmap_group_cache@@A
+material_names	variable	0x110	?k_material_name@@3QBVt_external_string@@B
+memory_window	variable	0x61c	?g_memory_window@?%C:\work\game\memory_window.cpp327032181@@3V?$t_counted_ptr@Vt_memory_window@?%C:\work\game\memory_window.cpp327032181@@@@A
+mine	variable	0x4	?k_vein_registration@?%C:\work\game\mine.cpp161987224@@3V?$t_object_registration@Vt_adv_vein@@@@A
+mine	variable	0xb8	?k_mine_registration@?%C:\work\game\mine.cpp161987224@@3V?$t_object_registration@Vt_mine@@@@A
+morale_icon_window	variable	0x8	?k_morale_icons_34@@3Vt_bitmap_group_cache@@B
+morale_icon_window	variable	0x78	?k_morale_icons_44@@3Vt_bitmap_group_cache@@B
+mp3_stream	variable	0x4	?ASI_stream_open@?%C:\work\game\mp3_stream.cpp2170927471@@3P6GJKP6GJKPAXJJ@ZK@ZA
+mp3_stream	variable	0x4	?mp3_decoder@?%C:\work\game\mp3_stream.cpp2170927471@@3KA
+mp3_stream	variable	0x4	?request_layer_function@?%C:\work\game\mp3_stream.cpp2170927471@@3KA
+mp3_stream	variable	0x4	?ASI_stream_seek@?%C:\work\game\mp3_stream.cpp2170927471@@3P6GJJJ@ZA
+mp3_stream	variable	0x4	?ASI_error@?%C:\work\game\mp3_stream.cpp2170927471@@3P6GPADXZA
+mp3_stream	variable	0x4	?request_sample_bits_function@?%C:\work\game\mp3_stream.cpp2170927471@@3KA
+mp3_stream	variable	0x4	?request_rate_function@?%C:\work\game\mp3_stream.cpp2170927471@@3KA
+mp3_stream	variable	0x4	?ASI_stream_set_preference@?%C:\work\game\mp3_stream.cpp2170927471@@3P6GJJKPBX@ZA
+mp3_stream	variable	0x4	?ASI_stream_process@?%C:\work\game\mp3_stream.cpp2170927471@@3P6GJJPAXJ@ZA
+mp3_stream	variable	0x4	?ASI_stream_close@?%C:\work\game\mp3_stream.cpp2170927471@@3P6GJJ@ZA
+mp3_stream	variable	0x4	?ASI_stream_attribute@?%C:\work\game\mp3_stream.cpp2170927471@@3P6GJJK@ZA
+mp3_stream	variable	0x4	?request_channels_function@?%C:\work\game\mp3_stream.cpp2170927471@@3KA
+mp3_stream	variable	0x1	?g_Miles_is_initialized@t_mp3_stream@@0_NA
+mp3_stream	variable	0x17	?g_ASI_is_intitalized@t_mp3_stream@@0_NA
+music	variable	0x208	?g_playing_music@?%C:\work\game\music.cpp278327104@@3Ut_sound_pair@1@A
+new_map_dialog	variable	0x40	?k_text_parent_folder@@3Vt_external_string@@B
+new_map_dialog	variable	0x28	?k_text_play_this_map@@3Vt_external_string@@B
+new_map_dialog	variable	0x20	?k_text_cancel_help@@3Vt_external_string@@B
+new_map_dialog	variable	0x20	?k_text_cancel@@3Vt_external_string@@B
+new_map_dialog	variable	0x8	?g_difficulty_icons@@3Vt_bitmap_group_cache@@A
+new_map_dialog	variable	0x8	?k_new_map_bitmaps@@3Vt_bitmap_group_cache@@B
+new_map_dialog	variable	0xc8	?k_text_next@@3Vt_external_string@@B
+new_map_options_dialog	variable	0x68	?k_text_begin@@3Vt_external_string@@B
+new_map_options_dialog	variable	0x228	?k_difficult_balloon_help@@3QBVt_external_string@@B
+new_map_options_dialog	variable	0xa0	?k_difficulty_help@@3QBVt_external_string@@B
+new_map_options_dialog	variable	0x228	?k_text_back_button@@3Vt_external_string@@B
+new_map_options_dialog	variable	0x8	?g_banners_38@@3Vt_bitmap_group_cache@@A
+new_map_options_dialog	variable	0x48	?k_text_computer_player@@3Vt_external_string@@B
+obelisk_marker	variable	0x10	?k_registration@?%C:\work\game\obelisk_marker.cpp120888487@@3V?$t_object_registration@Vt_adv_obelisk_marker@@@@A
+obelisk_reward_type	variable	0x828	?k_obelisk_reward_keywords@@3QBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@B
+obstacle_type	variable	0x60	?k_keyword_map@?%C:\work\game\obstacle_type.cpp835117826@@3V?$t_enum_map@W4t_obstacle_type@@@@A
+options_dialog	variable	0x248	?k_text_ok@@3Vt_external_string@@B
+placed_event_trigger	variable	0x4	?g_placed_event_trigger_registration@?%C:\work\game\placed_event_trigger.cpp652812831@@3V?$t_object_registration@Vt_placed_event_trigger@@@@A
+placed_event_trigger	variable	0xac	?g_pandoras_box_registration@?%C:\work\game\placed_event_trigger.cpp652812831@@3V?$t_object_registration@Vt_adv_object_pandoras_box@@@@A
+player	variable	0x258	?k_player_income_text@@3Vt_external_string@@B
+puzzle_window	variable	0x60	?k_puzzle_background_bitmaps@?%C:\work\game\puzzle_window.cpp1027829170@@3Vt_bitmap_group_cache@@A
+quest_log_window	variable	0x38	?k_quest_log_bitmaps@?%C:\work\game\quest_log_window.cpp2175516679@@3Vt_bitmap_group_cache@@A
+quest_site	variable	0x4	?g_seers_hut_registration@?%C:\work\game\quest_site.cpp1591116257@@3V?$t_object_registration@Vt_seers_hut@@@@A
+quest_site	variable	0x4	?g_quest_gate_registration@?%C:\work\game\quest_site.cpp1591116257@@3V?$t_object_registration@Vt_quest_gate@@@@A
+quest_site	variable	0xac	?g_quest_guard_registration@?%C:\work\game\quest_site.cpp1591116257@@3V?$t_object_registration@Vt_quest_guard@@@@A
+random	variable	0x1c	?random@@3Vt_random_number_generator@@A
+random_monster	variable	0x4	?k_registration@?%C:\work\game\random_monster.cpp1852217834@@3V?$t_object_registration@Vt_random_random_monster@@@@A
+random_monster	variable	0xfc	?k_level_registration@?%C:\work\game\random_monster.cpp1852217834@@3V?$t_object_registration@Vt_random_monster@@@@A
+random_names	variable	0xc4	?g_random_names_table@?%C:\work\game\random_names.cpp349425908@@3V?$t_pointer_cache@Vt_table@@@@A
+random_town	variable	0x2c	?k_registration@?%C:\work\game\random_town.cpp2261030295@@3V?$t_object_registration@Vt_random_town@@@@A
+recruit_dialog	variable	0x37c	?g_max_button@@3Vt_button_cache@@A
+run_combat	variable	0xc	?g_waiting_attacker_ptr@@3PAVt_creature_array@@A
+run_combat	variable	0x4	?g_waiting_dialog_ptr@@3V?$t_counted_ptr@Vt_basic_dialog@@@@A
+run_combat	variable	0x5c	?g_waiting_defender_ptr@@3PAVt_creature_array@@A
+sanctuary	variable	0x4	?k_sea_sanctuary_registration@?%C:\work\game\sanctuary.cpp190720989@@3V?$t_object_registration@Vt_sea_sanctuary@@@@A
+sanctuary	variable	0x884	?k_registration@?%C:\work\game\sanctuary.cpp190720989@@3V?$t_object_registration@Vt_sanctuary@@@@A
+scenario_info_window	variable	0x40	?k_text_map_description_title@@3Vt_external_string@@B
+scenario_info_window	variable	0xc8	?k_scenario_info_bitmaps@?%C:\work\game\scenario_info_window.cpp2471232604@@3Vt_bitmap_group_cache@@A
+scenario_info_window	variable	0x8	?g_difficulty_60_icons@@3Vt_bitmap_group_cache@@A
+scenario_info_window	variable	0x20	?g_banners_55@@3Vt_bitmap_group_cache@@A
+school_of_magic	variable	0x4	?k_school_of_war_registration@?%C:\work\game\school_of_magic.cpp323171294@@3V?$t_object_registration@Vt_school_of_war@@@@A
+school_of_magic	variable	0x3dc	?k_registration@?%C:\work\game\school_of_magic.cpp323171294@@3V?$t_object_registration@Vt_school_of_magic@@@@A
+scrollbar	variable	0x10	?g_horizontal_scroll@@3Vt_scrollbar_cache@@A
+scrollbar	variable	0x10	?g_vertical_scroll@@3Vt_scrollbar_cache@@A
+seminary_window	variable	0x170	?k_magic_university_bitmaps@@3Vt_bitmap_group_cache@@B
+single_use_object	variable	0x20	?k_text_dead_heroes_ineligible@@3Vt_external_string@@B
+single_use_object	variable	0xd0	?k_text_visited@@3Vt_external_string@@B
+skeleton_transformer_window	variable	0x40	?k_skeleton_transformer_bitmaps@?%C:\work\game\skeleton_transformer_window.cpp3005030242@@3Vt_bitmap_group_cache@@A
+skill_button	variable	0x68	?k_skill_frames@@3Vt_bitmap_group_cache@@B
+skill_properties	variable	0x28	?k_skill_type_keywords@?%C:\work\game\skill_properties.cpp117522421@@3V?$t_enum_map@W4t_skill_type@@@@A
+skill_properties	variable	0x28	?k_skill_mastery_keywords@?%C:\work\game\skill_properties.cpp117522421@@3V?$t_enum_map@W4t_skill_mastery@@@@A
+skill_properties	variable	0x48	?g_skill_27_image_caches@?%C:\work\game\skill_properties.cpp117522421@@3PAVt_bitmap_group_cache@@A
+skill_properties	variable	0x48	?g_skill_52_image_caches@?%C:\work\game\skill_properties.cpp117522421@@3PAVt_bitmap_group_cache@@A
+skill_properties	variable	0x24	?k_is_magic_skill@?%C:\work\game\skill_properties.cpp117522421@@3PA_NA
+skill_properties	variable	0x94	?k_primary_skill@?%C:\work\game\skill_properties.cpp117522421@@3PAW4t_skill_type@@A
+skill_properties	variable	0x48	?g_skill_82_image_caches@?%C:\work\game\skill_properties.cpp117522421@@3PAVt_bitmap_group_cache@@A
+skill_properties	variable	0x8	?g_skill_table@?%C:\work\game\skill_properties.cpp117522421@@3V?$t_pointer_cache@Vt_table@@@@A
+skill_properties	variable	0x2d00	?k_skill_properties@?%C:\work\game\skill_properties.cpp117522421@@3PAY04Ut_skill_properties@1@A
+skill_properties	variable	0x5a4	?k_skill_alignments@?%C:\work\game\skill_properties.cpp117522421@@3PAW4t_town_type@@A
+sorted_clip_list	variable	0x4	?g_node_searched@@3HA
+sorted_clip_list	variable	0xc	?g_rects_seached@@3HA
+sound_configurations	variable	0x4	?g_sound_volume@@3HA
+sound_configurations	variable	0x75e8	?g_bink_volume@@3HA
+spell_properties	variable	0x640	?g_spell_table@?%C:\work\game\spell_properties.cpp3053226518@@3V?$t_pointer_cache@Vt_table@@@@A
+standard_fonts	variable	0x8	?g_font_22@?%C:\work\game\standard_fonts.cpp1093310886@@3V?$t_pointer_cache@Vt_font@@@@A
+standard_fonts	variable	0x8	?g_font_16@?%C:\work\game\standard_fonts.cpp1093310886@@3V?$t_pointer_cache@Vt_font@@@@A
+standard_fonts	variable	0x8	?g_font_30@?%C:\work\game\standard_fonts.cpp1093310886@@3V?$t_pointer_cache@Vt_font@@@@A
+standard_fonts	variable	0x8	?g_font_24@?%C:\work\game\standard_fonts.cpp1093310886@@3V?$t_pointer_cache@Vt_font@@@@A
+standard_fonts	variable	0x8	?g_font_18@?%C:\work\game\standard_fonts.cpp1093310886@@3V?$t_pointer_cache@Vt_font@@@@A
+standard_fonts	variable	0x8	?g_font_32@?%C:\work\game\standard_fonts.cpp1093310886@@3V?$t_pointer_cache@Vt_font@@@@A
+standard_fonts	variable	0x8	?g_font_26@?%C:\work\game\standard_fonts.cpp1093310886@@3V?$t_pointer_cache@Vt_font@@@@A
+standard_fonts	variable	0x8	?g_font_34@?%C:\work\game\standard_fonts.cpp1093310886@@3V?$t_pointer_cache@Vt_font@@@@A
+standard_fonts	variable	0x8	?g_font_28@?%C:\work\game\standard_fonts.cpp1093310886@@3V?$t_pointer_cache@Vt_font@@@@A
+standard_fonts	variable	0x8	?g_font_11@?%C:\work\game\standard_fonts.cpp1093310886@@3V?$t_pointer_cache@Vt_font@@@@A
+standard_fonts	variable	0x8	?g_font_12@?%C:\work\game\standard_fonts.cpp1093310886@@3V?$t_pointer_cache@Vt_font@@@@A
+standard_fonts	variable	0x8	?g_font_20@?%C:\work\game\standard_fonts.cpp1093310886@@3V?$t_pointer_cache@Vt_font@@@@A
+standard_fonts	variable	0x8	?g_font_14@?%C:\work\game\standard_fonts.cpp1093310886@@3V?$t_pointer_cache@Vt_font@@@@A
+standard_fonts	variable	0x8	?g_font_36@?%C:\work\game\standard_fonts.cpp1093310886@@3V?$t_pointer_cache@Vt_font@@@@A
+standard_fonts	variable	0xd00	?g_font_9@?%C:\work\game\standard_fonts.cpp1093310886@@3V?$t_pointer_cache@Vt_font@@@@A
+text_window	variable	0x70	?k_arrow_button_bitmaps@@3Vt_bitmap_group_cache@@B
+thieves_guild_window	variable	0x84	?k_thieves_guild_bitmaps@?%C:\work\game\thieves_guild_window.cpp64594289@@3Vt_bitmap_group_cache@@A
+town	variable	0xa0	?k_town_default_potential_spells@@3V?$bitset@$0LM@@std@@B
+town	variable	0x10c	?k_text_resurrect_heroes@@3Vt_external_string@@B
+town	variable	0x414	?k_requirements@?%C:\work\game\town.cpp133794036@@3PAY0CL@V?$t_counted_ptr@Vt_requires@?%C:\work\game\town.cpp133794036@@@@A
+town	variable	0x30	?k_legal@?%C:\work\game\town.cpp133794036@@3PAV?$bitset@$0CL@@std@@A
+town	variable	0x4	?outpost_registration@?%C:\work\game\town.cpp133794036@@3V?$t_object_registration@Vt_outpost@@@@A
+town	variable	0x1e4	?town_registration@?%C:\work\game\town.cpp133794036@@3V?$t_register_with_type@Vt_town@@@@A
+town	variable	0x48	?k_town_default_required_spells@@3V?$bitset@$0LM@@std@@B
+town_list_window	variable	0x10	?g_small_town_marker@@3Vt_bitmap_layer_cache@@A
+town_list_window	variable	0x8	?g_town_list_bitmaps@@3Vt_bitmap_group_cache@@A
+town_list_window	variable	0x10	?g_small_town_list_bitmaps@@3Vt_bitmap_group_cache@@A
+town_list_window	variable	0x10	?g_town_marker@@3Vt_bitmap_layer_cache@@A
+town_list_window	variable	0x70	?k_micro_map_help@?%C:\work\game\town_list_window.cpp2145624453@@3Vt_external_string@@A
+town_prison_window	variable	0x8	?k_prison_bitmaps@?%C:\work\game\town_prison_window.cpp3432720@@3Vt_bitmap_group_cache@@A
+town_prison_window	variable	0x1d8	?k_text_class_level@@3Vt_external_string@@B
+town_window	variable	0x28	?g_interface_1024@@3Vt_bitmap_group_cache@@A
+town_window	variable	0x2d0	?g_divide_single_button@@3Vt_button_cache@@A
+town_window	variable	0x70	?k_move_up_button@@3Vt_button_cache@@B
+town_window	variable	0x88	?g_interface_1280@@3Vt_bitmap_group_cache@@A
+town_window	variable	0x88	?g_current_music@?%C:\work\game\town_window.cpp204632565@@3Vt_sound_cache@@A
+town_window	variable	0x148	?g_cheats_window@?%C:\work\game\town_window.cpp204632565@@3V?$t_counted_ptr@Vt_dialog_cheat@@@@A
+town_window	variable	0x90	?k_buy_creatures_not_owner@@3Vt_external_string@@B
+town_window	variable	0x130	?k_buy_building_not_owner@@3Vt_external_string@@B
+town_window	variable	0x8	?g_interface_800@@3Vt_bitmap_group_cache@@A
+town_window	variable	0x10	?k_move_garrison_down_button@@3Vt_button_cache@@B
+town_window	variable	0xb4	?g_divide_button@@3Vt_button_cache@@A
+transition_calculator	variable	0x4	?g_corner_transitions@?%C:\work\game\transition_calculator.cpp226539826@@3PAEA
+transition_calculator	variable	0x1348	?g_transition_ids@?%C:\work\game\transition_calculator.cpp226539826@@3PAV?$vector@EV?$allocator@E@std@@@std@@A
+transitions	variable	0x288	?transition_masks@?%C:\work\game\transitions.cpp107214207@@3PAVt_transition_set@@A
+transitions	variable	0x2	?g_transition_masks@@3Vt_transition_set_group@@A
+transitions	variable	0x3e	?g_initialized@?%C:\work\game\transitions.cpp107214207@@3_NA
+treasure_chest_window	variable	0x30	?k_text_gold@@3Vt_external_string@@A
+war_institute	variable	0x38	?k_registration@?%C:\work\game\war_institute.cpp288832962@@3V?$t_object_registration@Vt_war_institute@@@@A
+weekly_generator	variable	0x4	?k_registration@?%C:\work\game\weekly_generator.cpp1103210746@@3V?$t_register_with_type@Vt_weekly_generator@@@@A
+weekly_generator	variable	0x414	?k_random_registration@?%C:\work\game\weekly_generator.cpp1103210746@@3V?$t_object_registration@Vt_random_weekly_generator@@@@A
+windows_game	variable	0x50	?g_game_keys@@3PA_NA
+windows_game	variable	0x4	?g_right_button_down_handler@?%C:\work\game\windows_game.cpp245521051@@3V?$t_handler_2@PAUt_mouse_event@@PA_N@@A
+windows_game	variable	0x4	?g_key_pressed_handler@?%C:\work\game\windows_game.cpp245521051@@3V?$t_handler_2@PAW4t_key_code@@PA_N@@A
+windows_game	variable	0x4	?g_left_button_double_clicked_handler@?%C:\work\game\windows_game.cpp245521051@@3V?$t_handler_2@PAUt_mouse_event@@PA_N@@A
+windows_game	variable	0x4	?g_left_button_down_handler@?%C:\work\game\windows_game.cpp245521051@@3V?$t_handler_2@PAUt_mouse_event@@PA_N@@A
+windows_game	variable	0x4	?g_right_button_up_handler@?%C:\work\game\windows_game.cpp245521051@@3V?$t_handler_2@PAUt_mouse_event@@PA_N@@A
+windows_game	variable	0x4	?g_char_pressed_handler@?%C:\work\game\windows_game.cpp245521051@@3V?$t_handler_2@PADPA_N@@A
+windows_game	variable	0x4	?g_left_button_up_handler@?%C:\work\game\windows_game.cpp245521051@@3V?$t_handler_2@PAUt_mouse_event@@PA_N@@A
+windows_game	variable	0x104	?g_right_button_double_clicked_handler@?%C:\work\game\windows_game.cpp245521051@@3V?$t_handler_2@PAUt_mouse_event@@PA_N@@A
+Logger	variable	0x24	?TheLog@@3VLogger@@A
+<common>	variable	0x4	?k_factory@?$t_script_action_base@$0BD@Vt_script_action_enable_std_victory_condition@@@@0V?$t_script_action_factory@$0BD@@@B
+<common>	variable	0x4	?k_factory@?$t_script_action_base@$0BB@Vt_script_action_disable_std_victory_condition@@@@0V?$t_script_action_factory@$0BB@@@B
+<common>	variable	0x4	?k_factory@?$t_script_action_base@$0CG@Vt_script_lose_game@@@@0V?$t_script_action_factory@$0CG@@@B
+<common>	variable	0x4	?k_factory@?$t_script_action_base@$0DF@Vt_script_win_game@@@@0V?$t_script_action_factory@$0DF@@@B
+<common>	variable	0x4	?k_factory@?$t_script_boolean_expression_base@$0BH@Vt_script_boolean_variable@@@@0V?$t_script_boolean_expression_factory@$0BH@@@B
+<common>	variable	0x4	?k_factory@?$t_script_numeric_expression_base@$0BC@Vt_script_numeric_variable@@@@0V?$t_script_numeric_expression_factory@$0BC@@@B
+<common>	variable	0x4	?k_factory@?$t_script_action_base@$0DE@Vt_script_trigger_event@@@@0V?$t_script_action_factory@$0DE@@@B
+<common>	variable	0x4	?k_factory@?$t_script_boolean_expression_base@$09Vt_script_hero_is_imprisoned@@@@0V?$t_script_boolean_expression_factory@$09@@B
+<common>	variable	0x4	?k_factory@?$t_script_boolean_expression_base@$08Vt_script_hero_is_dead@@@@0V?$t_script_boolean_expression_factory@$08@@B
+<common>	variable	0x4	?k_factory@?$t_script_action_base@$0CJ@Vt_script_remove_this_adv_object@@@@0V?$t_script_action_factory@$0CJ@@@B
+<common>	variable	0x4	?k_factory@?$t_script_action_base@$0CI@Vt_script_remove@@@@0V?$t_script_action_factory@$0CI@@@B
+<common>	variable	0x4	?k_factory@?$t_script_action_base@$0CF@Vt_script_no_op@@@@0V?$t_script_action_factory@$0CF@@@B
+<common>	variable	0x4	?k_factory@?$t_script_action_base@$0CL@Vt_script_set_boolean_variable@@@@0V?$t_script_action_factory@$0CL@@@B
+<common>	variable	0x4	?k_factory@?$t_script_action_base@$0CO@Vt_script_set_numeric_variable@@@@0V?$t_script_action_factory@$0CO@@@B
+<common>	variable	0x4	?k_factory@?$t_script_action_base@$0DA@Vt_script_set_player_message@@@@0V?$t_script_action_factory@$0DA@@@B
+<common>	variable	0x4	?k_factory@?$t_script_action_base@$0CP@Vt_script_set_win_condition_text@@@@0V?$t_script_action_factory@$0CP@@@B
+<common>	variable	0x4	?k_factory@?$t_script_action_base@$0CN@Vt_script_set_player_message@@@@0V?$t_script_action_factory@$0CN@@@B
+<common>	variable	0x4	?k_factory@?$t_script_action_base@$0CM@Vt_script_set_loss_condition_text@@@@0V?$t_script_action_factory@$0CM@@@B
+<common>	variable	0x4	?k_factory@?$t_script_boolean_expression_base@$06Vt_script_expression_greater_than_or_equals@@@@0V?$t_script_boolean_expression_factory@$06@@B
+<common>	variable	0x4	?k_factory@?$t_script_boolean_expression_base@$0M@Vt_script_expression_less_than_or_equals@@@@0V?$t_script_boolean_expression_factory@$0M@@@B
+<common>	variable	0x4	?k_factory@?$t_script_boolean_expression_base@$05Vt_script_expression_greater_than@@@@0V?$t_script_boolean_expression_factory@$05@@B
+<common>	variable	0x4	?k_factory@?$t_script_boolean_expression_base@$0L@Vt_script_expression_less_than@@@@0V?$t_script_boolean_expression_factory@$0L@@@B
+<common>	variable	0x4	?k_factory@?$t_script_boolean_expression_base@$03Vt_script_expression_equals@@@@0V?$t_script_boolean_expression_factory@$03@@B
+<common>	variable	0x4	?k_factory@?$t_script_numeric_expression_base@$0N@Vt_script_random_number@@@@0V?$t_script_numeric_expression_factory@$0N@@@B
+<common>	variable	0x4	?k_factory@?$t_script_action_base@$0CH@Vt_script_question@@@@0V?$t_script_action_factory@$0CH@@@B
+<common>	variable	0x4	?k_factory@?$t_script_numeric_expression_base@$0L@Vt_script_player_number@@@@0V?$t_script_numeric_expression_factory@$0L@@@B
+<common>	variable	0x4	?k_factory@?$t_script_boolean_expression_base@$0BF@Vt_script_player_owns_town@@@@0V?$t_script_boolean_expression_factory@$0BF@@@B
+<common>	variable	0x4	?k_factory@?$t_script_boolean_expression_base@$0BE@Vt_script_player_owns_hero@@@@0V?$t_script_boolean_expression_factory@$0BE@@@B
+<common>	variable	0x4	?k_factory@?$t_script_boolean_expression_base@$0BA@Vt_script_player_is_color@@@@0V?$t_script_boolean_expression_factory@$0BA@@@B
+<common>	variable	0x4	?k_factory@?$t_script_boolean_expression_base@$0P@Vt_script_player_is_alignment@@@@0V?$t_script_boolean_expression_factory@$0P@@@B
+<common>	variable	0x4	?k_factory@?$t_script_boolean_expression_base@$0BC@Vt_script_player_is_eliminated@@@@0V?$t_script_boolean_expression_factory@$0BC@@@B
+<common>	variable	0x4	?k_factory@?$t_script_boolean_expression_base@$0BD@Vt_script_player_is_human@@@@0V?$t_script_boolean_expression_factory@$0BD@@@B
+<common>	variable	0x4	?k_factory@?$t_script_boolean_expression_base@$0BB@Vt_script_player_is_computer@@@@0V?$t_script_boolean_expression_factory@$0BB@@@B
+<common>	variable	0x4	?k_factory@?$t_script_action_base@$04Vt_script_player_action@@@@0V?$t_script_action_factory@$04@@B
+<common>	variable	0x4	?k_factory@?$t_script_action_base@$03Vt_script_player_action@@@@0V?$t_script_action_factory@$03@@B
+<common>	variable	0x4	?k_factory@?$t_script_action_base@$02Vt_script_player_action@@@@0V?$t_script_action_factory@$02@@B
+<common>	variable	0x4	?k_factory@?$t_script_action_base@$01Vt_script_player_action@@@@0V?$t_script_action_factory@$01@@B
+<common>	variable	0x4	?k_factory@?$t_script_numeric_expression_base@$05Vt_script_numeric_literal@@@@0V?$t_script_numeric_expression_factory@$05@@B
+<common>	variable	0x4	?k_factory@?$t_script_numeric_expression_base@$06Vt_script_material_quantity@@@@0V?$t_script_numeric_expression_factory@$06@@B
+<common>	variable	0x4	?k_factory@?$t_script_action_base@$0DD@Vt_script_take_material@@@@0V?$t_script_action_factory@$0DD@@@B
+<common>	variable	0x4	?k_factory@?$t_script_action_base@$0BG@Vt_script_give_material@@@@0V?$t_script_action_factory@$0BG@@@B
+<common>	variable	0x4	?k_factory@?$t_script_boolean_expression_base@$0O@Vt_script_expression_or@@@@0V?$t_script_boolean_expression_factory@$0O@@@B
+<common>	variable	0x4	?k_factory@?$t_script_boolean_expression_base@$0A@Vt_script_expression_and@@@@0V?$t_script_boolean_expression_factory@$0A@@@B
+<common>	variable	0x4	?k_factory@?$t_script_boolean_expression_base@$0N@Vt_script_expression_not@@@@0V?$t_script_boolean_expression_factory@$0N@@@B
+<common>	variable	0x4	?k_factory@?$t_script_action_base@$0BN@Vt_script_increase_experience_level@@@@0V?$t_script_action_factory@$0BN@@@B
+<common>	variable	0x4	?k_factory@?$t_script_action_base@$0BM@Vt_script_increase_experience@@@@0V?$t_script_action_factory@$0BM@@@B
+<common>	variable	0x4	?k_factory@?$t_script_action_base@$0BJ@Vt_script_increase_cur_movement@@@@0V?$t_script_action_factory@$0BJ@@@B
+<common>	variable	0x4	?k_factory@?$t_script_numeric_expression_base@$04Vt_script_hero_skill_mastery@@@@0V?$t_script_numeric_expression_factory@$04@@B
+<common>	variable	0x4	?k_factory@?$t_script_numeric_expression_base@$03Vt_script_hero_experience_level@@@@0V?$t_script_numeric_expression_factory@$03@@B
+<common>	variable	0x4	?k_factory@?$t_script_boolean_expression_base@$07Vt_script_has_artifact@@@@0V?$t_script_boolean_expression_factory@$07@@B
+<common>	variable	0x4	?k_factory@?$t_script_action_base@$0BI@Vt_script_give_spell@@@@0V?$t_script_action_factory@$0BI@@@B
+<common>	variable	0x4	?k_factory@?$t_script_action_base@$0CD@Vt_script_increase_skill@@@@0V?$t_script_action_factory@$0CD@@@B
+<common>	variable	0x4	?k_factory@?$t_script_boolean_expression_base@$02Vt_script_can_give_skill@@@@0V?$t_script_boolean_expression_factory@$02@@B
+<common>	variable	0x4	?k_factory@?$t_script_action_base@$0BH@Vt_script_give_skill@@@@0V?$t_script_action_factory@$0BH@@@B
+<common>	variable	0x4	?k_factory@?$t_script_action_base@$0BC@Vt_script_display_text@@@@0V?$t_script_action_factory@$0BC@@@B
+<common>	variable	0x4	?k_factory@?$t_script_action_base@$0BA@Vt_script_delete_adv_objects@@@@0V?$t_script_action_factory@$0BA@@@B
+<common>	variable	0x4	?k_factory@?$t_script_numeric_expression_base@$0BB@Vt_script_total_heroes_in_army@@@@0V?$t_script_numeric_expression_factory@$0BB@@@B
+<common>	variable	0x4	?k_factory@?$t_script_numeric_expression_base@$0BA@Vt_script_total_creatures_in_army@@@@0V?$t_script_numeric_expression_factory@$0BA@@@B
+<common>	variable	0x4	?k_factory@?$t_script_numeric_expression_base@$0A@Vt_script_creatures_in_army@@@@0V?$t_script_numeric_expression_factory@$0A@@@B
+<common>	variable	0x4	?k_factory@?$t_script_action_base@$0DC@Vt_script_take_creatures@@@@0V?$t_script_action_factory@$0DC@@@B
+<common>	variable	0x4	?k_factory@?$t_script_action_base@$0BF@Vt_script_give_creatures@@@@0V?$t_script_action_factory@$0BF@@@B
+<common>	variable	0x4	?k_factory@?$t_script_action_base@$06Vt_script_conditional_action@@@@0V?$t_script_action_factory@$06@@B
+<common>	variable	0x4	?k_factory@?$t_script_action_base@$05Vt_script_combat@@@@0V?$t_script_action_factory@$05@@B
+<common>	variable	0x4	?k_factory@?$t_script_action_base@$00Vt_script_change_owner@@@@0V?$t_script_action_factory@$00@@B
+<common>	variable	0x4	?k_factory@?$t_script_action_base@$0A@Vt_script_build_building@@@@0V?$t_script_action_factory@$0A@@@B
+<common>	variable	0x4	?k_factory@?$t_script_action_base@$0DB@Vt_script_take_artifact@@@@0V?$t_script_action_factory@$0DB@@@B
+<common>	variable	0x4	?k_factory@?$t_script_action_base@$0BE@Vt_script_give_artifact@@@@0V?$t_script_action_factory@$0BE@@@B
+<common>	variable	0x4	?k_factory@?$t_script_boolean_expression_base@$01Vt_script_army_has_hero@@@@0V?$t_script_boolean_expression_factory@$01@@B
+<common>	variable	0x4	?k_factory@?$t_script_boolean_expression_base@$00Vt_script_army_has_alignment@@@@0V?$t_script_boolean_expression_factory@$00@@B
+<common>	variable	0x4	?k_factory@?$t_script_numeric_expression_base@$0O@Vt_script_expression_remainder@@@@0V?$t_script_numeric_expression_factory@$0O@@@B
+<common>	variable	0x4	?k_factory@?$t_script_numeric_expression_base@$02Vt_script_expression_divided_by@@@@0V?$t_script_numeric_expression_factory@$02@@B
+<common>	variable	0x4	?k_factory@?$t_script_numeric_expression_base@$0P@Vt_script_expression_times@@@@0V?$t_script_numeric_expression_factory@$0P@@@B
+<common>	variable	0x4	?k_factory@?$t_script_numeric_expression_base@$07Vt_script_expression_minus@@@@0V?$t_script_numeric_expression_factory@$07@@B
+<common>	variable	0x4	?k_factory@?$t_script_numeric_expression_base@$0M@Vt_script_expression_plus@@@@0V?$t_script_numeric_expression_factory@$0M@@@B
+<common>	variable	0x4	?k_factory@?$t_script_numeric_expression_base@$09Vt_script_expression_negate@@@@0V?$t_script_numeric_expression_factory@$09@@B
+<common>	variable	0x4	?k_factory@?$t_script_action_base@$0CC@Vt_script_increase_population@@@@0V?$t_script_action_factory@$0CC@@@B
+<common>	variable	0x4	?k_factory@?$t_script_action_base@$0O@Vt_script_decrease_population@@@@0V?$t_script_action_factory@$0O@@@B
+<common>	variable	0x4	?k_factory@?$t_script_action_base@$0CB@Vt_script_increase_morale@@@@0V?$t_script_action_factory@$0CB@@@B
+<common>	variable	0x4	?k_factory@?$t_script_action_base@$0N@Vt_script_decrease_morale@@@@0V?$t_script_action_factory@$0N@@@B
+<common>	variable	0x4	?k_factory@?$t_script_action_base@$0BO@Vt_script_increase_luck@@@@0V?$t_script_action_factory@$0BO@@@B
+<common>	variable	0x4	?k_factory@?$t_script_action_base@$09Vt_script_decrease_luck@@@@0V?$t_script_action_factory@$09@@B
+<common>	variable	0x4	?k_factory@?$t_script_action_base@$0CE@Vt_script_hero_increase_speed@@@@0V?$t_script_action_factory@$0CE@@@B
+<common>	variable	0x4	?k_factory@?$t_script_action_base@$0CA@Vt_script_hero_increase_max_spell_points@@@@0V?$t_script_action_factory@$0CA@@@B
+<common>	variable	0x4	?k_factory@?$t_script_action_base@$0BP@Vt_script_hero_increase_attack@@@@0V?$t_script_action_factory@$0BP@@@B
+<common>	variable	0x4	?k_factory@?$t_script_action_base@$0BL@Vt_script_hero_increase_attack@@@@0V?$t_script_action_factory@$0BL@@@B
+<common>	variable	0x4	?k_factory@?$t_script_action_base@$0P@Vt_script_hero_decrease_speed@@@@0V?$t_script_action_factory@$0P@@@B
+<common>	variable	0x4	?k_factory@?$t_script_action_base@$0M@Vt_script_hero_decrease_max_spell_points@@@@0V?$t_script_action_factory@$0M@@@B
+<common>	variable	0x4	?k_factory@?$t_script_action_base@$0L@Vt_script_hero_decrease_defense@@@@0V?$t_script_action_factory@$0L@@@B
+<common>	variable	0x4	?k_factory@?$t_script_action_base@$08Vt_script_hero_decrease_attack@@@@0V?$t_script_action_factory@$08@@B
+<common>	variable	0x4	?k_factory@?$t_script_action_base@$0BK@Vt_script_increase_cur_spell_points@@@@0V?$t_script_action_factory@$0BK@@@B
+<common>	variable	0x4	?k_factory@?$t_script_action_base@$07Vt_script_decrease_cur_spell_points@@@@0V?$t_script_action_factory@$07@@B
+<common>	variable	0x4	?k_factory@?$t_script_boolean_expression_base@$04Vt_script_expression_false@@@@0V?$t_script_boolean_expression_factory@$04@@B
+<common>	variable	0x4	?k_factory@?$t_script_boolean_expression_base@$0BG@Vt_script_expression_true@@@@0V?$t_script_boolean_expression_factory@$0BG@@@B
+<common>	variable	0x4	?k_factory@?$t_script_numeric_expression_base@$08Vt_script_expression_month@@@@0V?$t_script_numeric_expression_factory@$08@@B
+<common>	variable	0x4	?k_factory@?$t_script_numeric_expression_base@$0BE@Vt_script_expression_week_of_month@@@@0V?$t_script_numeric_expression_factory@$0BE@@@B
+<common>	variable	0x4	?k_factory@?$t_script_numeric_expression_base@$0BD@Vt_script_expression_week@@@@0V?$t_script_numeric_expression_factory@$0BD@@@B
+<common>	variable	0x4	?k_factory@?$t_script_numeric_expression_base@$01Vt_script_expression_day_of_week@@@@0V?$t_script_numeric_expression_factory@$01@@B
+<common>	variable	0x4	?k_factory@?$t_script_numeric_expression_base@$00Vt_script_expression_day@@@@0V?$t_script_numeric_expression_factory@$00@@B
+<common>	variable	0x4	?k_factory@?$t_script_action_base@$0CK@Vt_script_sequence@@@@0V?$t_script_action_factory@$0CK@@@B
+<common>	variable	0x20	?composite_buffer@?BF@??draw_road@draw_terrain_details@@YAXVt_draw_terrain_map_adapter@t_impl@t_map_renderer@@ABUt_level_map_point_2d@@ABVt_abstract_tile@@ABV?$t_quad@H@@3AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@ABUt_screen_rect@@@Z@4Vt_composite_tile_texture@@A
+<common>	variable	0x100	?composite_mask@?BF@??draw_road@draw_terrain_details@@YAXVt_draw_terrain_map_adapter@t_impl@t_map_renderer@@ABUt_level_map_point_2d@@ABVt_abstract_tile@@ABV?$t_quad@H@@3AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@ABUt_screen_rect@@@Z@4Vt_composite_transition_mask@@A
+<common>	variable	0x10	?inner_composite_buffer@?CE@??draw_road@draw_terrain_details@@YAXVt_draw_terrain_map_adapter@t_impl@t_map_renderer@@ABUt_level_map_point_2d@@ABVt_abstract_tile@@ABV?$t_quad@H@@3AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@ABUt_screen_rect@@@Z@4Vt_composite_tile_texture@@A
+<common>	variable	0x10	?composite_buffer@?M@??draw_terrain_transitions@draw_terrain_details@@YAXVt_draw_terrain_map_adapter@t_impl@t_map_renderer@@ABUt_level_map_point_2d@@ABVt_abstract_tile@@ABV?$t_quad@H@@3AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@ABUt_screen_rect@@@Z@4Vt_composite_tile_texture@@A
+<common>	variable	0x4	?g_default_body_ref@?$t_copy_on_write_ptr@V?$vector@Ut_isometric_map_row_data@@V?$allocator@Ut_isometric_map_row_data@@@std@@@std@@@@0V?$t_default_body_ref@V?$vector@Ut_isometric_map_row_data@@V?$allocator@Ut_isometric_map_row_data@@@std@@@std@@@copy_on_write_ptr_details@@A
+<common>	variable	0x4	?k_invalid_index@?1??compute_extents@?%C:\work\game\image_sequence.cpp55832527@@YAXABVt_bitmap_group@@ABV?$vector@Vt_image_sequence_frame_info@@V?$allocator@Vt_image_sequence_frame_info@@@std@@@std@@AAUt_screen_rect@@2@Z@4KB
+<common>	variable	0x4	?k_invalid_index@?1??compute_extents@?%C:\work\game\image_sequence.cpp55832527@@YAXABVt_bitmap_group_24@@ABV?$vector@Vt_image_sequence_frame_info@@V?$allocator@Vt_image_sequence_frame_info@@@std@@@std@@AAUt_screen_rect@@2@Z@4KB
+<common>	variable	0x10	?instance@?1??get_pixel_mask_viewer_ptrs@?%C:\work\game\convert_16_bit.cpp1475021441@@YAAAV?$t_vector_set@PAVt_pixel_mask_viewer@@U?$less@PAVt_pixel_mask_viewer@@@std@@V?$allocator@PAVt_pixel_mask_viewer@@@3@@@XZ@4V3@A
+<common>	variable	0x10	?composite_buffer@?BF@??draw_road@draw_terrain_details@@YAXABVt_battlefield_terrain_map@@ABUt_level_map_point_2d@@ABVt_abstract_tile@@ABV?$t_quad@H@@3AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@ABUt_screen_rect@@@Z@4Vt_composite_tile_texture@@A
+<common>	variable	0x100	?composite_mask@?BF@??draw_road@draw_terrain_details@@YAXABVt_battlefield_terrain_map@@ABUt_level_map_point_2d@@ABVt_abstract_tile@@ABV?$t_quad@H@@3AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@ABUt_screen_rect@@@Z@4Vt_composite_transition_mask@@A
+<common>	variable	0x10	?inner_composite_buffer@?CE@??draw_road@draw_terrain_details@@YAXABVt_battlefield_terrain_map@@ABUt_level_map_point_2d@@ABVt_abstract_tile@@ABV?$t_quad@H@@3AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@ABUt_screen_rect@@@Z@4Vt_composite_tile_texture@@A
+<common>	variable	0x10	?composite_buffer@?M@??draw_terrain_transitions@draw_terrain_details@@YAXABVt_battlefield_terrain_map@@ABUt_level_map_point_2d@@ABVt_abstract_tile@@ABV?$t_quad@H@@3AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@ABUt_screen_rect@@@Z@4Vt_composite_tile_texture@@A
+<common>	variable	0x10	?cache_ptr_map@?1??get_cache_ptr_map@?%C:\work\game\adv_actor_model_cache.cpp198741735@@YAAAV?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$t_shared_ptr@Vt_cache@?%C:\work\game\adv_actor_model_cache.cpp198741735@@@@Ut_string_insensitive_less@@V?$allocator@V?$t_shared_ptr@Vt_cache@?%C:\work\game\adv_actor_model_cache.cpp198741735@@@@@2@@std@@XZ@4V34@A
+<common>	variable	0x4	?g_default_body_ref@?$t_copy_on_write_ptr@Vt_impl@t_actor_sequence_24@@@@0V?$t_default_body_ref@Vt_impl@t_actor_sequence_24@@@copy_on_write_ptr_details@@A
+<common>	variable	0x4	?g_default_body_ref@?$t_copy_on_write_ptr@V?$vector@Vt_shroud_transition@@V?$allocator@Vt_shroud_transition@@@std@@@std@@@@0V?$t_default_body_ref@V?$vector@Vt_shroud_transition@@V?$allocator@Vt_shroud_transition@@@std@@@std@@@copy_on_write_ptr_details@@A
+<common>	variable	0x10	?g_default_body_ref@?$t_copy_on_write_ptr@Vt_impl@abstract_stationary_adv_object_details@@@@0V?$t_default_body_ref@Vt_impl@abstract_stationary_adv_object_details@@@copy_on_write_ptr_details@@A
+<common>	variable	0x60	?g_factory_ptr_table@?$t_expression_type_details@Vt_abstract_script_boolean_expression@@@?%C:\work\game\abstract_script_expression.cpp1421332302@@0PAPBV?$t_abstract_script_expression_factory@Vt_abstract_script_boolean_expression@@@@A
+<common>	variable	0x54	?g_factory_ptr_table@?$t_expression_type_details@Vt_abstract_script_numeric_expression@@@?%C:\work\game\abstract_script_expression.cpp1421332302@@0PAPBV?$t_abstract_script_expression_factory@Vt_abstract_script_numeric_expression@@@@A
+<common>	variable	0x4	?g_default_body_ref@?$t_copy_on_write_ptr@V?$vector@HV?$allocator@H@std@@@std@@@@0V?$t_default_body_ref@V?$vector@HV?$allocator@H@std@@@std@@@copy_on_write_ptr_details@@A
+<common>	variable	0x4	?g_default_body_ref@?$t_copy_on_write_ptr@V?$vector@Ut_object_subimage_info@t_adventure_map_view_cell@@V?$allocator@Ut_object_subimage_info@t_adventure_map_view_cell@@@std@@@std@@@@0V?$t_default_body_ref@V?$vector@Ut_object_subimage_info@t_adventure_map_view_cell@@V?$allocator@Ut_object_subimage_info@t_adventure_map_view_cell@@@std@@@std@@@copy_on_write_ptr_details@@A
+<common>	variable	0x4	?g_default_body_ref@?$t_copy_on_write_ptr@V?$vector@Vt_adventure_map_view_cell_grid@?%C:\work\game\abstract_adventure_map.cpp23622840@@V?$allocator@Vt_adventure_map_view_cell_grid@?%C:\work\game\abstract_adventure_map.cpp23622840@@@std@@@std@@@@0V?$t_default_body_ref@V?$vector@Vt_adventure_map_view_cell_grid@?%C:\work\game\abstract_adventure_map.cpp23622840@@V?$allocator@Vt_adventure_map_view_cell_grid@?%C:\work\game\abstract_adventure_map.cpp23622840@@@std@@@std@@@copy_on_write_ptr_details@@A
+<common>	variable	0x4	?g_default_body_ref@?$t_copy_on_write_ptr@Ut_properties@t_impl@t_abstract_adventure_map@@@@0V?$t_default_body_ref@Ut_properties@t_impl@t_abstract_adventure_map@@@copy_on_write_ptr_details@@A
+<common>	variable	0x4	?g_default_body_ref@?$t_copy_on_write_ptr@Ut_transition_info@t_abstract_tile@@@@0V?$t_default_body_ref@Ut_transition_info@t_abstract_tile@@@copy_on_write_ptr_details@@A
+<common>	variable	0x4	?g_default_body_ref@?$t_copy_on_write_ptr@V?$vector@Vt_obj_info_vector_ptr_vector_ptr@t_object_info_array@?%C:\work\game\abstract_adventure_map.cpp23622840@@V?$allocator@Vt_obj_info_vector_ptr_vector_ptr@t_object_info_array@?%C:\work\game\abstract_adventure_map.cpp23622840@@@std@@@std@@@@0V?$t_default_body_ref@V?$vector@Vt_obj_info_vector_ptr_vector_ptr@t_object_info_array@?%C:\work\game\abstract_adventure_map.cpp23622840@@V?$allocator@Vt_obj_info_vector_ptr_vector_ptr@t_object_info_array@?%C:\work\game\abstract_adventure_map.cpp23622840@@@std@@@std@@@copy_on_write_ptr_details@@A
+<common>	variable	0x4	?g_default_body_ref@?$t_copy_on_write_ptr@V?$t_static_vector@V?$t_static_vector@Vt_adventure_map_view_cell@@$03@@$03@@@@0V?$t_default_body_ref@V?$t_static_vector@V?$t_static_vector@Vt_adventure_map_view_cell@@$03@@$03@@@copy_on_write_ptr_details@@A
+<common>	variable	0x4	?g_default_body_ref@?$t_copy_on_write_ptr@V?$vector@V?$t_copy_on_write_ptr@V?$t_static_vector@V?$t_static_vector@Vt_adventure_map_view_cell@@$03@@$03@@@@V?$allocator@V?$t_copy_on_write_ptr@V?$t_static_vector@V?$t_static_vector@Vt_adventure_map_view_cell@@$03@@$03@@@@@std@@@std@@@@0V?$t_default_body_ref@V?$vector@V?$t_copy_on_write_ptr@V?$t_static_vector@V?$t_static_vector@Vt_adventure_map_view_cell@@$03@@$03@@@@V?$allocator@V?$t_copy_on_write_ptr@V?$t_static_vector@V?$t_static_vector@Vt_adventure_map_view_cell@@$03@@$03@@@@@std@@@std@@@copy_on_write_ptr_details@@A
+<common>	variable	0x4	?g_default_body_ref@?$t_copy_on_write_ptr@V?$vector@Vt_obj_info_vector_ptr@t_object_info_array@?%C:\work\game\abstract_adventure_map.cpp23622840@@V?$allocator@Vt_obj_info_vector_ptr@t_object_info_array@?%C:\work\game\abstract_adventure_map.cpp23622840@@@std@@@std@@@@0V?$t_default_body_ref@V?$vector@Vt_obj_info_vector_ptr@t_object_info_array@?%C:\work\game\abstract_adventure_map.cpp23622840@@V?$allocator@Vt_obj_info_vector_ptr@t_object_info_array@?%C:\work\game\abstract_adventure_map.cpp23622840@@@std@@@std@@@copy_on_write_ptr_details@@A
+<common>	variable	0x4	?g_default_body_ref@?$t_copy_on_write_ptr@V?$vector@Ut_object_info@?%C:\work\game\abstract_adventure_map.cpp23622840@@V?$allocator@Ut_object_info@?%C:\work\game\abstract_adventure_map.cpp23622840@@@std@@@std@@@@0V?$t_default_body_ref@V?$vector@Ut_object_info@?%C:\work\game\abstract_adventure_map.cpp23622840@@V?$allocator@Ut_object_info@?%C:\work\game\abstract_adventure_map.cpp23622840@@@std@@@std@@@copy_on_write_ptr_details@@A
+<common>	variable	0x4	?g_default_body_ref@?$t_copy_on_write_ptr@Vt_impl@t_abstract_adventure_map@@@@0V?$t_default_body_ref@Vt_impl@t_abstract_adventure_map@@@copy_on_write_ptr_details@@A
+<common>	variable	0x4	?g_default_body_ref@?$t_copy_on_write_ptr@Vt_impl@abstract_adv_actor_details@@@@0V?$t_default_body_ref@Vt_impl@abstract_adv_actor_details@@@copy_on_write_ptr_details@@A

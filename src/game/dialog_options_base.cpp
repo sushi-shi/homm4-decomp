@@ -190,7 +190,6 @@ void t_dialog_options_base::ok_clicked(t_button* button)
 	close(true);
 }
 
-// Dead in retail (never called):
 VA(0x006ecb80, 0x331)
 t_toggle_button* t_dialog_options_base::add_checkbox(std::string const& name, t_handler_1<t_button*> handler,
                                                      bool pressed, std::string const& text, t_help_block const* help)

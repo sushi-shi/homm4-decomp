@@ -10,6 +10,7 @@
 #include "cached_ptr.h"
 #include "creature_type.h"
 #include "tile_size.h"
+#include "town_type.h"
 
 class t_adv_actor_model;
 
@@ -27,5 +28,6 @@ namespace adv_actor_model_cache_details
 
 t_abstract_cache<t_adv_actor_model>& get_adv_actor_model_cache(std::string const& name);
 t_cached_ptr<t_adv_actor_model>      get_adv_model(t_creature_type type);
+t_cached_ptr<t_adv_actor_model>      get_adv_model(t_town_type alignment, bool is_male, bool is_spellcaster); // of a hero
 
 #endif

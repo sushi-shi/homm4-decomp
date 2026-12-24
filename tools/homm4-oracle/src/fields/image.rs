@@ -14,8 +14,8 @@
 
 use homm4_image::{
     on_screen, sort, tile, tile::Mask, ActorSequence, AdvObject, Alpha, Animation, CombatObject, Edge, Error, Flatness,
-    Font, Footprint, ImageSequence, Layer, Layering, Layers, Palette, Part, Point, RawBitmap, Rect, Rgb, Surface,
-    Terrain, Transitions,
+    Font, Footprint, ImageSequence, Layer, Layering, Layers, Opacity, Palette, Part, Point, RawBitmap, Rect, Rgb,
+    Surface, Terrain, Transitions,
 };
 use homm4_read::Reader;
 
@@ -46,6 +46,7 @@ pub fn image(fields: &mut Fields, kind: &str, reader: &mut Reader<'_>) -> Option
         "combat_object" => CombatObject::read(reader).map(|object| fields.combat_object(&object)),
         "font" => Font::read(reader).map(|font| fields.font(&font)),
         "layers" => Layers::read(reader).map(|layers| drop(fields.layers(&layers))),
+        "layers_drawn" => Layers::read(reader).map(|layers| fields.drawn_layers(&layers)),
         "terrain" => Terrain::read(reader).map(|terrain| fields.terrain(&terrain)),
         "transition" => Transitions::read(reader).map(|transitions| fields.transitions(&transitions)),
         _ => return None,
@@ -53,15 +54,22 @@ pub fn image(fields: &mut Fields, kind: &str, reader: &mut Reader<'_>) -> Option
     Some(result.is_ok())
 }
 
+/// The ground below everything that is drawn: 0x2d14 on a screen of 16 bits.
+const GROUND: Rgb = [5, 40, 20];
+
+/// The colours of a palette as the screen has them.
+fn screen_colors(palette: Palette<'_>) -> Vec<u8> {
+    let colors = (0..=u8::MAX).take(palette.len());
+    colors.flat_map(|index| bytes(on_screen(palette.color(index)))).collect()
+}
+
 /// What the game draws of the tiles of a terrain: each one whole, and through a mask that is the next one each time.
 ///
-/// `drawn` counts the tiles of all files. The ground below them has one colour, 0x2d14 on a screen of 16 bits.
+/// `drawn` counts the tiles of all files.
 pub fn drawn_terrain(fields: &mut Fields, reader: &mut Reader<'_>, masks: &[Vec<Mask<'_>>], drawn: &mut usize) -> bool {
-    const GROUND: Rgb = [5, 40, 20];
     const WIDTH: usize = tile::WIDTH as usize;
     let (Ok(terrain), Some(first)) = (Terrain::read(reader), masks.first()) else { return false };
-    let colors = (0..=u8::MAX).take(terrain.palette.len());
-    let colors: Vec<u8> = colors.flat_map(|index| bytes(on_screen(terrain.palette.color(index)))).collect();
+    let colors = screen_colors(terrain.palette);
     let mut terrain = terrain;
     terrain.palette = Palette::new(&colors);
     fields.number("tiles", terrain.tiles().count());
@@ -76,12 +84,7 @@ pub fn drawn_terrain(fields: &mut Fields, reader: &mut Reader<'_>, masks: &[Vec<
             }
             let mut pixels = [GROUND; WIDTH * 32];
             terrain.draw(&tile, mask, &mut Surface::new(&mut pixels, WIDTH), Point::default());
-            for row in pixels.chunks(WIDTH) {
-                let row = row.iter().flat_map(|&[red, green, blue]| {
-                    (u16::from(red) << 11 | u16::from(green) << 5 | u16::from(blue)).to_le_bytes()
-                });
-                fields.block(label, &row.collect::<Vec<u8>>());
-            }
+            fields.screen(label, &pixels, WIDTH);
         }
     }
     true
@@ -113,6 +116,38 @@ impl Fields {
         self.number("layers", layers.len());
         layers.iter().for_each(|layer| self.layer(layer));
         layers
+    }
+
+    /// The rows of a drawing, as a screen of 16 bits has them.
+    fn screen(&mut self, label: &str, pixels: &[Rgb], width: usize) {
+        for row in pixels.chunks(width) {
+            let row = row.iter().flat_map(|&[red, green, blue]| {
+                (u16::from(red) << 11 | u16::from(green) << 5 | u16::from(blue)).to_le_bytes()
+            });
+            self.block(label, &row.collect::<Vec<u8>>());
+        }
+    }
+
+    /// Each layer by itself, once as it is and once with an opacity of 7.
+    fn drawn_layers(&mut self, layers: &Layers<'_>) {
+        let mut layers: Vec<Layer<'_>> = layers.iter().collect();
+        sort(&mut layers);
+        self.number("layers", layers.len());
+        for mut layer in layers {
+            let Rect { left, top, right, bottom } = layer.rect;
+            self.text("name", layer.name);
+            self.numbers("size", [right.wrapping_sub(left), bottom.wrapping_sub(top)]);
+            let colors = screen_colors(layer.palette);
+            layer.palette = Palette::new(&colors);
+            let (width, height) = (layer.rect.width() as usize, layer.rect.height() as usize);
+            for (label, opacity) in [("row", 15), ("faint row", 7)] {
+                let opacity = Opacity::new(opacity).unwrap_or(Opacity::FULL);
+                let mut pixels = vec![GROUND; width * height];
+                let surface = &mut Surface::new(&mut pixels, width);
+                layer.draw(surface, layer.rect, Point::default(), opacity);
+                self.screen(label, &pixels, width.max(1));
+            }
+        }
     }
 
     fn layer(&mut self, layer: &Layer<'_>) {
@@ -238,12 +273,10 @@ impl Fields {
     }
 
     fn combat_object(&mut self, object: &CombatObject<'_>) {
-        self.number("file.version", object.version);
-        self.number("footprint.x", object.footprint.0);
-        self.number("footprint.y", object.footprint.1);
+        self.numbers("footprint", [object.footprint.0, object.footprint.1]);
         self.number("height", object.height);
-        self.number("frames_per_second", object.frames_per_second);
-        self.number("underlay", u8::from(object.is_underlay));
+        self.number("frames per second", object.frames_per_second);
+        self.flag("underlay", object.is_underlay);
         let answers = object.obstacle.map_or([false; 5], |obstacle| {
             [
                 obstacle.blocks_movement,
@@ -253,12 +286,10 @@ impl Fields {
                 obstacle.obscures_vision,
             ]
         });
-        let labels = ["blocks_movement", "can_be_destroyed", "can_be_summoned", "hinders_movement", "obscures_vision"];
-        labels.iter().zip(answers).for_each(|(label, answer)| self.number(label, u8::from(answer)));
-        if let Some(obstacle) = object.obstacle {
-            self.number("file.type", obstacle.kind.number);
-            self.text("type", obstacle.kind.name);
-        }
+        let labels = ["blocks movement", "can be destroyed", "can be summoned", "hinders movement", "obscures vision"];
+        labels.iter().zip(answers).for_each(|(label, answer)| self.flag(label, answer));
+        // A file of version 0 has no type, and the game takes the last one.
+        self.text("type", object.obstacle.map_or(b"special", |obstacle| obstacle.kind.name));
         self.sequence(&object.image);
     }
 

@@ -864,6 +864,16 @@ source = "src/game/transition_coordinates.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "scaled_adventure_map_drawer"
+source = "src/game/scaled_adventure_map_drawer.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dump_entire_map_image"
+source = "src/game/dump_entire_map_image.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "transition_mask"
 source = "src/game/transition_mask.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
@@ -1307,6 +1317,61 @@ flags = "game_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "default_artifacts"
 source = "src/game/default_artifacts.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "campaign_file_ref"
+source = "src/game/campaign_file_ref.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "hero"
+source = "src/game/hero.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "game_application"
+source = "src/game/game_application.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "profile"
+source = "src/game/profile.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "configuration"
+source = "src/game/configuration.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "campaign_file"
+source = "src/game/campaign_file.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "scenario_cut_scene_id"
+source = "src/game/scenario_cut_scene_id.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "scenario_cut_scene_info"
+source = "src/game/scenario_cut_scene_info.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "map_header"
+source = "src/game/map_header.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "options"
+source = "src/game/options.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "debug_message"
+source = "src/game/debug_message.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]

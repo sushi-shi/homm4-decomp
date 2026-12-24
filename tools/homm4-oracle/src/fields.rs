@@ -25,8 +25,8 @@ pub fn write(archives: &[Archive], files: &[loose::File], kind: &str, path: &Pat
     let mut out = BufWriter::new(File::create(path).map_err(fail)?);
     let mut sources = Vec::new();
     let mut drawn = 0;
-    // Drawn tiles are a second look at the terrains.
-    let member = if kind == "terrain_drawn" { "terrain" } else { kind };
+    // What is drawn is a second look at the same members.
+    let member = kind.strip_suffix("_drawn").unwrap_or(kind);
     for archive in archives {
         if kind == "archive" {
             let mut fields = Fields(String::new());
@@ -38,7 +38,8 @@ pub fn write(archives: &[Archive], files: &[loose::File], kind: &str, path: &Pat
         let mut entries = archive.entries();
         let unpack =
             |entry: &Entry<'_>| Ok::<_, Failure>(archive.unpack(entry, archive.packed(entry)?)?.unwrap_or_default());
-        let transitions = entries.iter().find(|entry| kind != member && census::kind(entry.name) == "transition");
+        let transitions =
+            entries.iter().find(|entry| kind == "terrain_drawn" && census::kind(entry.name) == "transition");
         let transitions = transitions.map(unpack).transpose()?;
         let masks = transitions.as_deref().map(image::masks).transpose().map_err(|error| error.to_string())?;
         entries.retain(|entry| extent(entry).is_some() && census::kind(entry.name) == member);

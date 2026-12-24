@@ -69,9 +69,11 @@ storeSortedOperands	C2.DLL	site	0xd008	store the ordered list
 sortNestedOperands	C2.DLL	hook	0xd189	before the sort of a nested tuple; EBX the tuple
 storeRecomputedOperandRank	C2.DLL	site	0xcf2a	store a rank that was computed again
 sortOperandList	C2.DLL	function	0xe725	sort a list of operands
-compareOperandRanks	C2.DLL	function	0xe12f	compare two operands, larger rank first
+compareOperandRanks	C2.DLL	hook	0xe12f	compare two operands, larger rank first; ECX and EDX the operands
 computeOperandRank	C2.DLL	function	0xd19e	rank: demand, cost, hash
 hashOperand	C2.DLL	function	0xd25d	the hash in a rank
+leafRanked	C2.DLL	hook	0xd1ba	the hash of an operand that is no expression is ready; EBP the operand, EAX the hash
+expressionRanked	C2.DLL	hook	0xd234	the hash of an expression is ready; EBP the tuple, EAX the hash
 cutExpression	C2.DLL	function	0xd818	make steps of an expression, the innermost first
 operandsEvaluated	C2.DLL	hook	0xd892	the operands of a step that is cut: of two, the one with the larger rank is evaluated first; EBX the tuple
 sameTreeTest	C2.DLL	hook	0xe2ff	whether two operands of a commutative tuple are the same

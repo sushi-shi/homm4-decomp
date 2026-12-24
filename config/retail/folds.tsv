@@ -733,6 +733,7 @@ rva	name	reason
 0x23340	??1t_adjusted_bitmap_cache@@UAE@XZ	equal bodies and references; the copy that was kept stands in adjusted_bitmap_cache
 0x23340	??1t_bitmap_group_cache@@UAE@XZ	equal bodies and references; the copy that was kept stands in adjusted_bitmap_cache
 0x23340	??1t_layout_cache@?%C:\Work\game\town_window.cpp2264030838@@UAE@XZ	equal bodies and references; the copy that was kept stands in adjusted_bitmap_cache
+0x23500	??1?$t_cached_ptr@Vt_font@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adjusted_bitmap_cache
 0x23580	?construct@?$t_shared_array@E@@IAEXPAE@Z	equal bodies and references; the copy that was kept stands in adjusted_bitmap_cache
 0x23580	?construct@?$t_shared_array@G@@IAEXPAG@Z	equal bodies and references; the copy that was kept stands in adjusted_bitmap_cache
 0x23580	?construct@?$t_shared_array@Ut_bitmap_row@@@@IAEXPAUt_bitmap_row@@@Z	equal bodies and references; the copy that was kept stands in adjusted_bitmap_cache
@@ -1363,6 +1364,8 @@ rva	name	reason
 0x7a010	??1t_sound@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x7a010	??1t_threat_element@t_ai_town_data_cache@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x7a010	??1t_town_prisoner@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
+0x7a010	??1?$t_counted_ptr@Vt_open_gate_animation@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
+0x7a010	??1?$t_counted_ptr@Vt_teleport_ability@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x7a3f0	??1t_ai_army@@UAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x89b20	??1t_combat_escape_data@@QAE@XZ	equal bodies and references; the copy that was kept stands here
 0x8bf90	?pop_back@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@QAEXXZ	equal bodies and references; the copy that was kept stands in adventure_ai
@@ -1716,6 +1719,8 @@ rva	name	reason
 0x117070	??0?$t_counted_ptr@Vt_town@@@@QAE@PAVt_town@@@Z	equal bodies and references; the copy that was kept stands in ai_combat_data_cache
 0x117070	??0?$t_counted_ptr@Vt_window@@@@QAE@PAVt_window@@@Z	equal bodies and references; the copy that was kept stands in ai_combat_data_cache
 0x117070	??0t_handler@@QAE@PAVt_handler_base@@@Z	equal bodies and references; the copy that was kept stands in ai_combat_data_cache
+0x117070	??0?$t_handler_1@AAVt_combat_creature@@@@QAE@PAV?$t_handler_base_1@AAVt_combat_creature@@@@@Z	equal bodies and references; the copy that was kept stands in artifact_effect
+0x117070	??0?$t_handler_1@PAVt_window@@@@QAE@PAV?$t_handler_base_1@PAVt_window@@@@@Z	equal bodies and references; the copy that was kept stands in artifact_effect
 0x117070	??0?$t_counted_ptr@Vt_carryover_data@@@@QAE@PAVt_carryover_data@@@Z	equal bodies and references; the copy that was kept stands in artifact_effect
 0x117100	??0?$t_basic_isometric_map@Vt_isometric_tile_map_base@@Vt_adventure_tile@@@@IAE@XZ	equal bodies and references; the copy that was kept stands in ai_combat_data_cache
 0x117100	??0?$t_basic_isometric_map@Vt_isometric_vertex_map_base@@Vt_adventure_tile_vertex@@@@IAE@XZ	equal bodies and references; the copy that was kept stands in ai_combat_data_cache
@@ -2079,6 +2084,7 @@ rva	name	reason
 0x154ca0	?insert@?$list@PAVt_town@@V?$allocator@PAVt_town@@@std@@@std@@QAE?AViterator@12@V312@ABQAVt_town@@@Z	equal bodies and references; the copy that was kept stands in attack
 0x154ca0	?insert@?$list@Viterator@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@V?$allocator@Viterator@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@@3@@std@@QAE?AViterator@12@V312@ABV3?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@2@@Z	equal bodies and references; the copy that was kept stands in attack
 0x154ca0	?insert@?$list@W4t_player_color@@V?$allocator@W4t_player_color@@@std@@@std@@QAE?AViterator@12@V312@ABW4t_player_color@@@Z	equal bodies and references; the copy that was kept stands in attack
+0x154ca0	?insert@?$list@PAVt_attackable_object@@V?$allocator@PAVt_attackable_object@@@std@@@std@@QAE?AViterator@12@V312@ABQAVt_attackable_object@@@Z	equal bodies and references; the copy that was kept stands in attack
 0x157630	?size@?$vector@Ut_player_setup@@V?$allocator@Ut_player_setup@@@std@@@std@@QBEIXZ	equal bodies and references; the copy that was kept stands in automatic_spells
 0x157a90	??4?$vector@Ut_map_margin_point_heights@t_internal_map_data@map_renderer_details@@V?$allocator@Ut_map_margin_point_heights@t_internal_map_data@map_renderer_details@@@std@@@std@@QAEAAV01@ABV01@@Z	equal bodies and references; the copy that was kept stands in automatic_spells
 0x157c30	?capacity@?$vector@Ut_skill@@V?$allocator@Ut_skill@@@std@@@std@@QBEIXZ	equal bodies and references; the copy that was kept stands in town_prison_window
@@ -2917,6 +2923,7 @@ rva	name	reason
 0x3ed010	?_Construct@std@@YAXPAW4t_skill_type@@ABW42@@Z	equal bodies and references; the copy that was kept stands in quest_log_window
 0x3ed010	?_Construct@std@@YAXPAW4t_spell@@ABW42@@Z	equal bodies and references; the copy that was kept stands in quest_log_window
 0x3ed010	?_Construct@std@@YAXPAW4t_town_building@@ABW42@@Z	equal bodies and references; the copy that was kept stands in quest_log_window
+0x3ed010	?_Construct@std@@YAXPAPAVt_attackable_object@@ABQAV2@@Z	equal bodies and references; the copy that was kept stands in quest_log_window
 0x3ed030	??R?$t_bound_handler_1@Vt_network_setup@@PAVt_button@@@@UAEXPAVt_button@@@Z	equal bodies and references; the copy that was kept stands in -
 0x3ed030	??R?$t_bound_handler_1@Vt_network_setup@@PAVt_text_edit_window@@@@UAEXPAVt_text_edit_window@@@Z	equal bodies and references; the copy that was kept stands in -
 0x3ed050	??R?$t_bound_handler_2@Vt_network_setup@@HPAVt_button@@@@UAEXHPAVt_button@@@Z	equal bodies and references; the copy that was kept stands in -

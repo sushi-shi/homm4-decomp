@@ -107,6 +107,11 @@ def debug_shapes() -> tuple[dict[str, dict[str, Shape]], dict[str, Shape]]:
     return units, common
 
 
+def original(unit: str) -> str:
+    """The name of its object in the debug build: that of our source file. config/units.toml has some names off by one unit."""
+    return sources()[unit].path.stem
+
+
 def object_of(unit: str) -> coff.Coff:
     return coff.Coff.read(cc.DEBUG / f"{unit}.obj")
 
@@ -122,11 +127,12 @@ def rows(unit: str) -> list[Row]:
     """Every function of our object in its order, then what only the map's object has."""
     order = {name: at for at, (name, _, _) in enumerate(tables.debug_units())}
     units, common = debug_shapes()
-    theirs, ours = units.get(unit, {}), compiled(object_of(unit))
+    there = original(unit)
+    theirs, ours = units.get(there, {}), compiled(object_of(unit))
     # The compiler numbers initializers from a counter that every header moves. So the n-th of ours is the
     # n-th of the map, if there are as many.
     init = [one.name for one in ours if one.kind == "init"]
-    later = set() if any(name == unit and ends for name, _, ends in tables.debug_units()) else set(init[-2:])
+    later = set() if any(name == there and ends for name, _, ends in tables.debug_units()) else set(init[-2:])
     init = [name for name in init if name not in later]
     debug_init = [shape for shape in theirs.values() if shape.kind == "init"]
     pairs = dict(zip(init, debug_init)) if len(init) == len(debug_init) else {}
@@ -141,9 +147,9 @@ def rows(unit: str) -> list[Row]:
                 notes.append(f"{one.kind} here, {shape.kind} there")
             if one.kind == "init" and shape.name != one.name:
                 notes.append(f"{shape.name} there")
-            if shape.kind == "ordinary" and shape.unit != unit:
+            if shape.kind == "ordinary" and shape.unit != there:
                 notes.append(f"in {shape.unit} there")
-            elif order.get(shape.unit, len(order)) > order.get(unit, len(order)):
+            elif order.get(shape.unit, len(order)) > order.get(there, len(order)):
                 # Without optimization an object holds each inline function it uses, and the linker keeps the first.
                 used = False
                 notes.append(f"{shape.unit} is the first object that holds it")
@@ -208,7 +214,7 @@ def functions(selector: str) -> list[Row]:
                     open_.remove(row.debug)
                     found.append(row)
 
-    search([unit for unit in sources() if any(unit == shape.unit for shape in open_)])
+    search([unit for unit in sources() if any(original(unit) == shape.unit for shape in open_)])
     if open_:
         search(mention([shape.name for shape in open_]))
     # A template has an instance for each type, most with the same shape: one line for them.

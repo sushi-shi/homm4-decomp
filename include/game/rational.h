@@ -2,22 +2,7 @@
 #ifndef RATIONAL_H
 #define RATIONAL_H
 
-inline int greatest_common_divisor(int left, int right)
-{
-	int remainder;
-
-	if (left < 0)
-		left = -left;
-	if (right < 0)
-		right = -right;
-	while (right != 0)
-	{
-		remainder = left % right;
-		left = right;
-		right = remainder;
-	}
-	return left;
-}
+#include "greatest_common_divisor.h"
 
 template <class t_type>
 class t_rational

@@ -732,3 +732,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "mp3_stream"
 source = "src/game/mp3_stream.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "music"
+source = "src/game/music.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

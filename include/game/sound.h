@@ -90,6 +90,11 @@ public:
 	virtual void set_volume(int volume, bool fade) = 0;
 	virtual void stop(bool release) = 0;
 
+	bool is_playing() const
+	{
+		return m_is_playing;
+	}
+
 protected:
 	bool                          m_release;
 	bool                          m_loop;

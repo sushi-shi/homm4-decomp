@@ -51,6 +51,11 @@ public:
 	void                    update_army();
 	bool                    update_army(t_army* army);
 	void                    update_materials();
+	bool                    can_act() const // not while the game replays the turns of the others
+	{
+		return m_replay_map == 0;
+	}
+	std::string get_cannot_act_text() const;
 
 private:
 	char             m_unknown_90[0xa8];

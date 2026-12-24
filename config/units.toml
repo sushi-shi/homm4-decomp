@@ -1991,6 +1991,11 @@ source = "src/game/combat_path_finder_base.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "combat_ai"
+source = "src/game/combat_ai.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "dialog_caravan_arrivals"
 source = "src/game/dialog_caravan_arrivals.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
@@ -2083,4 +2088,220 @@ flags = "game_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "unit_2103d0"
 source = "src/game/combat_results_listener.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "combat_ai_melee_action"
+source = "src/game/combat_ai_melee_action.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "abstract_combat_ai_spell_action"
+source = "src/game/abstract_combat_ai_spell_action.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "combat_ai_defend_action"
+source = "src/game/combat_ai_defend_action.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "combat_ai_move_action"
+source = "src/game/combat_ai_move_action.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "combat_ai_ranged_area_action"
+source = "src/game/combat_ai_ranged_area_action.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "combat_ai_ranged_single_action"
+source = "src/game/combat_ai_ranged_single_action.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "combat_ai_spell_single_action"
+source = "src/game/combat_ai_spell_single_action.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "combat_ai_wait_action"
+source = "src/game/combat_ai_wait_action.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "pathfinding_subject"
+source = "src/game/persistant_grail_data_source.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_3c8510"
+source = "src/game/tile_color_table.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_35cec0"
+source = "src/game/unit_35cec0.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_392110"
+source = "src/game/unit_392110.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_3c87d0"
+source = "src/game/unit_3c87d0.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "owned_creature_array"
+source = "src/game/owned_creature_array.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_border_gate"
+source = "src/game/adv_border_gate.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_border_guard"
+source = "src/game/adv_border_guard.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_keymaster_tent"
+source = "src/game/adv_keymaster_tent.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_magi_eye"
+source = "src/game/adv_magi_eye.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_chain_link"
+source = "src/game/adv_chain_link.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_tavern"
+source = "src/game/adv_tavern.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_mercenary_camp"
+source = "src/game/adv_mercenary_camp.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_sphinx"
+source = "src/game/adv_sphinx.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_trading_post"
+source = "src/game/adv_trading_post.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "lighthouse"
+source = "src/game/lighthouse.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "respawn_point"
+source = "src/game/respawn_point.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_shipyard"
+source = "src/game/adv_shipyard.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_obelisk"
+source = "src/game/adv_obelisk.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_whirlpool"
+source = "src/game/adv_whirlpool.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_mana_vortex"
+source = "src/game/adv_mana_vortex.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_medicine_wagon"
+source = "src/game/adv_medicine_wagon.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_move_booster"
+source = "src/game/adv_move_booster.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_ferry"
+source = "src/game/adv_ferry.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_temple"
+source = "src/game/adv_temple.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_shrine"
+source = "src/game/adv_shrine.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_blacksmith"
+source = "src/game/adv_blacksmith.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_subterranean_gate"
+source = "src/game/adv_subterranean_gate.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_object_icon_type"
+source = "src/game/adv_object_icon_type.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_object_list_image"
+source = "src/game/adv_object_list_image.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "creature_bank"
+source = "src/game/creature_bank.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+
+[[unit]]
+unit = "adv_dwelling"
+source = "src/game/adv_dwelling.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_artifact"
+source = "src/game/adv_artifact.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_artifact_pile"
+source = "src/game/adv_artifact_pile.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_abandoned_mine"
+source = "src/game/adv_abandoned_mine.cpp"
 flags = "game_o2_ob2_mt_gx_gr"

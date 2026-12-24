@@ -121,6 +121,10 @@ public:
 	{
 		return get_movement(is_boat());
 	}
+	int get_max_movement() const
+	{
+		return get_max_movement(is_boat());
+	}
 	float       get_movement_modifier(t_creature_stack const& stack, bool at_sea) const;
 	signed char get_patrol_radius() const
 	{

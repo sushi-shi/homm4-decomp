@@ -13,12 +13,19 @@ class t_army;
 struct t_combat_escape_data;
 class t_creature_array;
 class t_creature_stack;
+class t_external_string;
 class t_hero;
 class t_player;
 class t_town;
 class t_window;
 struct t_adv_map_point;
 
+// The texts of the booty's dialog. Their names are ours.
+extern t_external_string const k_text_booty_title;
+extern t_external_string const k_text_booty_singular;
+extern t_external_string const k_text_booty_plural;
+
+void    auto_distribute_booty(t_creature_array& creatures, t_artifact_list& artifacts);
 void    do_necromancy(t_creature_array& losses, t_player* player, t_creature_array const& army, t_hero** hero,
                       t_creature_array& raised);
 t_hero* do_resurrection(t_creature_array& army, t_creature_array const& losses, t_creature_array& resurrected, bool unknown);

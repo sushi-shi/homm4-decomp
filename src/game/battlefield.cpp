@@ -1326,14 +1326,18 @@ bool t_battlefield::raw_cell_hit_test(t_point_2d<t_rational<int> > const& point,
 	}
 
 	t_battlefield_cell_vertex const& top = get_cell_vertex(vertex);
-	int                              height = m_base_height - top.get_height() + corner.y + 8;
+	int                              height = corner.y + 8 - top.get_height() + m_base_height;
 
-	while (m_map.is_valid(t_level_map_point_2d(cell, 0)))
+	for (;;)
 	{
-		t_battlefield_cell_vertex const& next = get_cell_vertex(cell + t_map_point_2d(1, 1));
-		int                              bottom = m_base_height - next.get_height() + corner.y + 16;
+		if (!m_map.is_valid(t_level_map_point_2d(cell, 0)))
+			return false;
 
-		if (point.y < height + (bottom - height) * distance / s_half_cell_width)
+		t_battlefield_cell_vertex const& next = get_cell_vertex(cell + t_map_point_2d(1, 1));
+		int                              bottom = corner.y + 16 - next.get_height() + m_base_height;
+		t_rational<int>                  edge = height + (bottom - height) * distance / s_half_cell_width;
+
+		if (point.y < edge)
 		{
 			result = cell;
 			return true;
@@ -1343,11 +1347,10 @@ bool t_battlefield::raw_cell_hit_test(t_point_2d<t_rational<int> > const& point,
 		else
 			cell.column++;
 		height = bottom;
-		distance = s_half_cell_width - distance;
 		is_left = !is_left;
+		distance = s_half_cell_width - distance;
 		corner.y += 8;
 	}
-	return false;
 }
 
 VA(0x00564b80, 0x180)

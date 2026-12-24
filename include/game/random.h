@@ -44,10 +44,6 @@ public:
 	{
 		return (*this)() % count;
 	}
-	unsigned int operator()(int minimum, unsigned int maximum)
-	{
-		return (*this)() % (maximum - minimum + 1) + minimum;
-	}
 	// Both limits are possible results.
 	int operator()(int minimum, int maximum)
 	{

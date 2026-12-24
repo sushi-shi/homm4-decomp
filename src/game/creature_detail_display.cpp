@@ -160,8 +160,8 @@ void t_creature_detail_display::select_creature(t_creature_array_window* window,
 	m_health_text->set_text(format_string("%i", stack.get_hit_points()));
 	m_damage_text->set_text(format_string("%i-%i", damage_low, damage_high));
 
-	int maximum = army->get_max_movement(stack);
-	int movement = army->get_movement(stack);
+	int maximum = army->get_max_movement(stack) / 100;
+	int movement = army->get_movement(stack) / 100;
 
 	m_movement_text->set_text(format_string("%i / %i", movement, maximum));
 	m_spell_points_text->set_text(format_string("%i / %i", stack.get_spell_points(), stack.get_maximum_spell_points()));

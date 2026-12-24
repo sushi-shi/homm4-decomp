@@ -751,7 +751,7 @@ void t_army_dialog_base::update_statistics()
 	int max_movement = army.get_max_movement(stack);
 	int movement = army.get_movement(stack);
 
-	m_move_text->set_text(format_string("%i\n(%i)", movement, max_movement));
+	m_move_text->set_text(format_string("%i\n(%i)", movement / 100, max_movement / 100));
 	m_speed_text->set_text(format_string("%i", stack.get_speed(army)));
 
 	int shots = stack.get_shots();

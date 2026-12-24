@@ -25,6 +25,8 @@ enum t_network_message_type
 	k_message_choose_skill = 32,
 	k_message_skill_chosen = 33,
 	k_message_max_level_reached = 34,
+	k_message_town_lost = 39,       // followed by the name of the town
+	k_message_caravans_killed = 40, // followed by the name of the town, a flag and the heroes
 	k_message_player_funds = 41
 };
 

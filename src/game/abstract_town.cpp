@@ -469,20 +469,20 @@ bool t_abstract_town::write_events(std::streambuf& stream) const
 VA(0x00417900, 0x82)
 bool t_abstract_town::read_map_data(std::streambuf& stream, t_progress_handler* handler, bool& has_custom_garrison,
                                     bool& has_custom_buildings, bool& has_custom_school_skills,
-                                    t_skill_set& required_skills, t_skill_set& excluded_skills)
+                                    t_skill_set& allowed_skills, t_skill_set& required_skills)
 {
 	int version = get<unsigned short>(stream);
 
 	if (version < k_oldest_map_version || version > k_map_version)
 		return false;
 	return read_map_data(stream, handler, has_custom_garrison, has_custom_buildings, has_custom_school_skills,
-	                     required_skills, excluded_skills, version);
+	                     allowed_skills, required_skills, version);
 }
 
 VA(0x00417990, 0x210)
 bool t_abstract_town::read_map_data(std::streambuf& stream, t_progress_handler* handler, bool& has_custom_garrison,
                                     bool& has_custom_buildings, bool& has_custom_school_skills,
-                                    t_skill_set& required_skills, t_skill_set& excluded_skills, int version)
+                                    t_skill_set& allowed_skills, t_skill_set& required_skills, int version)
 {
 	if (version < k_oldest_map_version || version > k_map_version)
 		return false;
@@ -494,7 +494,7 @@ bool t_abstract_town::read_map_data(std::streambuf& stream, t_progress_handler* 
 	       && read_timed_events_from_map(stream, version)
 	       && read_triggerable_events_from_map(stream, version)
 	       && read_continuous_events_from_map(stream, version)
-	       && read_school_skills_from_map(stream, version, has_custom_school_skills, required_skills, excluded_skills)
+	       && read_school_skills_from_map(stream, version, has_custom_school_skills, allowed_skills, required_skills)
 	       && read_ai_importance_from_map(stream, version);
 }
 
@@ -659,7 +659,7 @@ bool t_abstract_town::read_continuous_events_from_map(std::streambuf& stream, in
 }
 
 bool t_abstract_town::read_school_skills_from_map(std::streambuf& stream, int version, bool& is_custom,
-                                                  t_skill_set& required_skills, t_skill_set& excluded_skills)
+                                                  t_skill_set& allowed_skills, t_skill_set& required_skills)
 {
 	if (version < 7)
 	{
@@ -667,7 +667,7 @@ bool t_abstract_town::read_school_skills_from_map(std::streambuf& stream, int ve
 		return true;
 	}
 	is_custom = get<bool>(stream);
-	if (is_custom && (!required_skills.read(stream) || !excluded_skills.read(stream)))
+	if (is_custom && (!allowed_skills.read(stream) || !required_skills.read(stream)))
 		return false;
 	return true;
 }

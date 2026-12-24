@@ -108,6 +108,7 @@ public:
 	{
 		return m_battle_score;
 	}
+	unsigned char       get_building_delay() const; // in days, after a town has built
 	unsigned int get_battles_won() const
 	{
 		return m_battles_won;

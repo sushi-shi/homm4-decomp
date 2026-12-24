@@ -1070,6 +1070,12 @@ void t_player::ai_calculate_artifact_values(t_creature_array const& army, int* c
 	}
 }
 
+// Folded with t_combat_object_base::is_permanent (0x0040f390).
+unsigned char t_player::get_building_delay() const
+{
+	return 1;
+}
+
 VA(0x007e3940, 0x15)
 void t_player::ai_set_discretionary_funds(t_material_array const& funds)
 {

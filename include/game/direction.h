@@ -4,6 +4,8 @@
 
 #include <string>
 
+struct t_map_point_2d;
+
 enum t_direction
 {
 	k_direction_northeast,
@@ -18,6 +20,7 @@ enum t_direction
 	k_direction_count
 };
 
-std::string const& get_direction_name(t_direction direction);
+std::string const&    get_direction_name(t_direction direction);
+t_map_point_2d const& get_direction_offset(t_direction direction); // to the next cell
 
 #endif

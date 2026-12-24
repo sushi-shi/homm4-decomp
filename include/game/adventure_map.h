@@ -72,6 +72,7 @@ public:
 	bool            record_replay_shroud(t_memory_buffer& terrain, t_memory_buffer& shroud);
 	void            update_event_buffer();
 	t_player const& get_current_player() const;
+	int             get_current_player_number() const;
 	t_player&       get_current_player();
 	t_adventure_ai& get_ai();
 	t_player& get_local_player() const
@@ -80,12 +81,23 @@ public:
 	}
 	void            add(t_army* army);
 	void            add(t_ownable_garrisonable_adv_object* garrison);
+	void            add(t_town* town);
+	void            add_to_total_income(int amount); // of gold in a day, from all towns
 	void            add_respawn_point(t_respawn_point const& point);
 	void            cache_adventure_object_state(t_adventure_object* object);
 	void            add_mapped_name(std::string const& name, t_hero* hero);
+	void            add_mapped_name(std::string const& name, t_town* town);
 	t_skill_set const& get_allowed_skills() const
 	{
 		return m_allowed_skills;
+	}
+	std::bitset<k_spell_count> const& get_allowed_spells() const
+	{
+		return m_allowed_spells;
+	}
+	t_caravan_set const& get_caravans() const
+	{
+		return m_caravans;
 	}
 	t_default_hero  get_generic_hero(int portrait_id) const
 	{
@@ -106,6 +118,10 @@ public:
 	// What is left of the data of the map before while the map is read, later the data for the next map.
 	t_counted_ptr<t_carryover_data> build_carry_out_data();
 	t_counted_ptr<t_carryover_data> get_carry_in_data();
+	int             get_new_single_use_id()
+	{
+		return m_next_single_use_id++;
+	}
 	int             get_or_add_player_number(t_player_color color);
 	std::string     get_random_name(t_qualified_adv_object_type const& type); // for an object of the type
 	int             get_player_number(t_player_color color) const; // less than 0 if nobody plays the color
@@ -116,6 +132,11 @@ public:
 	t_town*         get_mapped_town(std::string const& name);
 	t_town const*   get_mapped_town(std::string const& name) const;
 	bool            get_numeric_script_variable(std::string const& name, int& value) const;
+	void            increment_spell_count(t_spell spell) // of the spells that the mage guilds have
+	{
+		m_spell_counts[spell]++;
+	}
+	bool            can_place_new_boat(t_adv_map_point const& point, bool ignore_objects) const;
 	bool            is_game_over();
 	void            process_continuous_events(t_adventure_frame* frame);
 	void            process_triggerable_events(std::string const& name, t_adventure_frame* frame);
@@ -133,6 +154,10 @@ public:
 	                   bool guards_can_move, bool unknown_618);
 	void            remove(t_army* army);
 	void            remove(t_ownable_garrisonable_adv_object* garrison);
+	void            remove(t_town* town);
+	void            remove_caravan(t_counted_ptr<t_caravan> caravan);
+	// The ones that the fewest mage guilds have.
+	std::bitset<k_spell_count> select_spells(std::bitset<k_spell_count> const& spells) const;
 	void            set_loss_condition_string(t_player_color color, std::string const& text)
 	{
 		assert((color > k_player_none) && (color < k_player_gray));
@@ -286,7 +311,7 @@ private:
 	std::bitset<k_spell_count>            m_allowed_spells;
 	char                                  m_unknown_64[0xc];
 	t_artifact_ai_importance_map          m_artifact_importance;
-	char                                  m_unknown_80[0x10];
+	t_caravan_set                         m_caravans;
 	t_artifact_set                        m_carry_in_artifacts; // that the heroes of the map before may keep
 	t_artifact_set                        m_carry_out_artifacts;
 	t_counted_ptr<t_carryover_data>       m_carry_in_data;  // as it came from the map before
@@ -333,9 +358,10 @@ private:
 	char                                  m_unknown_650[4];
 	t_scenario_cut_scene_info             m_prologue;
 	bool                                  m_is_recording_events;
-	char                                  m_unknown_66d[0x47];
+	char                                  m_unknown_66d[0x43];
+	int                                   m_next_single_use_id;
 	t_spell_ai_importance_map             m_unknown_6b4;
-	char                                  m_unknown_6c4[0x2f0];
+	int                                   m_spell_counts[k_spell_count]; // how many mage guilds have the spell
 	bool                                  m_standard_victory_condition;
 	char                                  m_unknown_9b5[0x23];
 	t_timed_event_vector                  m_timed_events;

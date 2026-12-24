@@ -8,7 +8,13 @@ class t_sound;
 
 enum t_dialog_sound_type
 {
-	k_dialog_sound_military = 10, // dialogue.military
+	k_dialog_sound_experience = 3, // the number of "dialogue.experience" in the list of the keywords
+	k_dialog_sound_luck = 6,
+	k_dialog_sound_mana = 8,
+	k_dialog_sound_military = 10,
+	k_dialog_sound_morale = 11,
+	k_dialog_sound_stables = 23,
+	k_dialog_sound_thieves_guild = 25,
 	k_dialog_sound_button = 31 // miscellaneous.button
 };
 

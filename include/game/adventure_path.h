@@ -26,7 +26,9 @@ struct t_adventure_path_data
 	t_level_map_point_2d m_unknown_18;
 	char                 m_unknown_24[4];
 	int                  move_cost; // from the start to this cell
-	char                 m_unknown_2c[0x10];
+	int                  unknown_2c;
+	int                  unknown_30; // a ship can only be boarded where it is 0
+	char                 m_unknown_34[8];
 };
 
 struct t_adventure_path_point : public t_adventure_path_data, public t_adv_map_point

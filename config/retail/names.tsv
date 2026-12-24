@@ -403,6 +403,12 @@ rva	kind	unit	name
 0x5952c0	data	-	??_7t_spellbook_window@@6Bt_window@@@
 0x595444	data	-	??_7t_split_creatures_dialog@@6Bt_dialog_box@@@
 0x5954b0	data	-	??_7t_split_creatures_dialog@@6Bt_adventure_frame_listener@@@
+0x596008	data	-	??_8t_town@@7B@
+0x596010	data	-	??_8t_town@@7Bt_adventure_object@@@
+0x59601c	data	-	??_8t_town@@7Bt_abstract_stationary_adv_object@@@
+0x596034	data	-	??_8t_outpost@@7B@
+0x5961b8	data	-	??_8t_outpost@@7Bt_adventure_object@@@
+0x5961c4	data	-	??_8t_outpost@@7Bt_abstract_stationary_adv_object@@@
 0x598480	data	deflate	_configuration_table
 0x5984f8	data	crc32	_crc_table
 0x5988fc	data	trees	_extra_lbits
@@ -477,6 +483,7 @@ rva	kind	unit	name
 0x68f4e0	data	adv_object_model	_k_tile_size
 0x697e6c	data	-	?_Nilrefs@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_adv_object_type@@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_adv_object_type@@Ut_string_insensitive_less@@V?$allocator@W4t_adv_object_type@@@2@@2@Ut_string_insensitive_less@@V?$allocator@W4t_adv_object_type@@@2@@std@@1IA
 0x697e70	data	-	?_Nil@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_adv_object_type@@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_adv_object_type@@Ut_string_insensitive_less@@V?$allocator@W4t_adv_object_type@@@2@@2@Ut_string_insensitive_less@@V?$allocator@W4t_adv_object_type@@@2@@std@@1PAU_Node@12@A
+0x69829c	data	-	?_Nil@?$_Tree@PAVt_creature_array@@U?$pair@QAVt_creature_array@@Ut_threat_element@t_ai_town_data_cache@@@std@@U_Kfn@?$map@PAVt_creature_array@@Ut_threat_element@t_ai_town_data_cache@@U?$less@PAVt_creature_array@@@std@@V?$allocator@Ut_threat_element@t_ai_town_data_cache@@@5@@3@U?$less@PAVt_creature_array@@@3@V?$allocator@Ut_threat_element@t_ai_town_data_cache@@@3@@std@@1PAU_Node@12@A
 0x6982a4	data	-	?_Nil@?$_Tree@V?$t_counted_ptr@Vt_caravan@@@@V1@U_Kfn@?$multiset@V?$t_counted_ptr@Vt_caravan@@@@Vt_caravan_sorting_predicate@@V?$allocator@V?$t_counted_ptr@Vt_caravan@@@@@std@@@std@@Vt_caravan_sorting_predicate@@V?$allocator@V?$t_counted_ptr@Vt_caravan@@@@@4@@std@@1PAU_Node@12@A
 0x698b98	data	-	?k_text_quit_title@@3Vt_external_string@@B
 0x6990e0	data	-	?k_text_quit@@3Vt_external_string@@B
@@ -601,6 +608,12 @@ rva	kind	unit	name
 0x6c3b20	data	script_victory	_k_tile_size
 0x6c705c	data	sorted_clip_list	__Wios_init
 0x6c705d	data	sorted_clip_list	__Ios_init
+0x6d0020	data	town	__Wios_init
+0x6d0021	data	town	__Ios_init
+0x6d0028	data	town	_k_tile_size
+0x6d0034	data	-	?_Nilrefs@?$_Tree@PAVt_creature_array@@U?$pair@QAVt_creature_array@@Ut_threat_element@t_ai_town_data_cache@@@std@@U_Kfn@?$map@PAVt_creature_array@@Ut_threat_element@t_ai_town_data_cache@@U?$less@PAVt_creature_array@@@std@@V?$allocator@Ut_threat_element@t_ai_town_data_cache@@@5@@3@U?$less@PAVt_creature_array@@@3@V?$allocator@Ut_threat_element@t_ai_town_data_cache@@@3@@std@@1IA
+0x6d0038	data	-	?_Nil@?$_Tree@PAVt_player@@PAV1@U_Kfn@?$set@PAVt_player@@U?$less@PAVt_player@@@std@@V?$allocator@PAVt_player@@@3@@std@@U?$less@PAVt_player@@@4@V?$allocator@PAVt_player@@@4@@std@@1PAU_Node@12@A
+0x6d003c	data	-	?_Nilrefs@?$_Tree@PAVt_player@@PAV1@U_Kfn@?$set@PAVt_player@@U?$less@PAVt_player@@@std@@V?$allocator@PAVt_player@@@3@@std@@U?$less@PAVt_player@@@4@V?$allocator@PAVt_player@@@4@@std@@1IA
 0x6d1d60	data	transition_mask	_k_tile_size
 0x6d2000	data	transitions	_k_tile_size
 0x6d2524	data	windows_game	__Wios_init

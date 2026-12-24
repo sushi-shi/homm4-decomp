@@ -18,6 +18,8 @@ public:
 	virtual ~t_abstract_stationary_adv_object();
 
 	t_adv_object_model const& get_model() const;
+	std::string               get_model_name() const;
+	void                      set_model(std::string const& name);
 
 	virtual void               accept(t_abstract_adv_object_visitor& visitor);
 	virtual void               accept(t_abstract_adv_object_visitor& visitor) const;
@@ -64,6 +66,7 @@ public:
 	}
 
 	int                                get_major_subtype() const;
+	int                                get_minor_subtype() const;
 	std::string                        get_text(std::string const& key) const; // from the table of the kind of object
 	t_qualified_adv_object_type const& get_type() const;
 

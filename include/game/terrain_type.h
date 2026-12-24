@@ -1,0 +1,31 @@
+// The kinds of terrain, in the order in which maps number them.
+//
+// Evidence: the table of keywords at 0x009958d8. The names of the constants are ours, after the keywords.
+#ifndef TERRAIN_TYPE_H
+#define TERRAIN_TYPE_H
+
+enum t_terrain_type
+{
+	k_terrain_water,
+	k_terrain_grass,
+	k_terrain_rough,
+	k_terrain_swamp,
+	k_terrain_volcanic,
+	k_terrain_snow,
+	k_terrain_sand,
+	k_terrain_dirt,
+	k_terrain_subterranean,
+	k_terrain_river,
+	k_terrain_lava,
+	k_terrain_ice,
+	k_terrain_special_all,
+	k_terrain_special_life,
+	k_terrain_special_order,
+	k_terrain_special_death,
+	k_terrain_special_chaos,
+	k_terrain_special_nature,
+	k_terrain_special_combat,
+	k_terrain_type_count
+};
+
+#endif

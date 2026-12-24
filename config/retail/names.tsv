@@ -175,6 +175,7 @@ rva	kind	unit	name
 0x4f1a44	function	-	??1_Winit@std@@QAE@XZ
 0x570368	data	-	?npos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@2IB
 0x57036c	data	-	?_C@?1??_Nullstr@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAPBDXZ@4DB
+0x5709d8	data	-	?k_subtype_count_array@?1??get_terrain_subtype_count@@YAHW4t_terrain_type@@@Z@4QBHB
 0x57bc34	data	-	??_7?$t_effect@Vt_cast_once_in_combat_base@t_artifact_prop@@$0DK@@t_artifact_prop@@6B@
 0x57bc54	data	-	??_7?$t_effect@Vt_combined_effect@t_artifact_prop@@$0DL@@t_artifact_prop@@6B@
 0x57d640	data	-	?prefix@?$t_resource_traits@Vt_bitmap_group_24@@@@2QBDB
@@ -259,6 +260,9 @@ rva	kind	unit	name
 0x6bde50	data	-	_k_tile_size
 0x6bf898	data	metatile_texture	_k_metatile_size
 0x6bf8a0	data	metatile_texture	_k_tile_size
+0x6bfab8	data	-	??_B?1??get_road_texture_info@?%C:\Work\game\metatile_texture_cache.cpp1667115996@@YAABUt_texture_info@1@W4t_road_type@@@Z@51
+0x6bfe70	data	metatile_texture_cache	_k_metatile_size
+0x6bfe78	data	metatile_texture_cache	_k_tile_size
 0x6c16f8	data	-	?random@@3Vt_random_number_generator@@A
 0x6c35ec	data	-	?_Nilrefs@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_action_type@@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_action_type@@Ut_string_insensitive_less@@V?$allocator@W4t_script_action_type@@@2@@2@Ut_string_insensitive_less@@V?$allocator@W4t_script_action_type@@@2@@std@@1IA
 0x6c35f0	data	-	?_Nil@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_action_type@@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_action_type@@Ut_string_insensitive_less@@V?$allocator@W4t_script_action_type@@@2@@2@Ut_string_insensitive_less@@V?$allocator@W4t_script_action_type@@@2@@std@@1PAU_Node@12@A
@@ -487,6 +491,9 @@ rva	kind	unit	name
 0x6d3d98	data	-	?k_factory@?$t_script_boolean_expression_base@$0BG@Vt_script_expression_true@@@@0V?$t_script_boolean_expression_factory@$0BG@@@B
 0x6d3d9c	data	-	??_B?1???k_factory@?$t_script_boolean_expression_base@$04Vt_script_expression_false@@@@$D@@9@51
 0x6d3da0	data	-	?k_factory@?$t_script_boolean_expression_base@$04Vt_script_expression_false@@@@0V?$t_script_boolean_expression_factory@$04@@B
+0x6d3e18	data	-	??_B?1??get_terrain_texture_ptr@?%C:\Work\game\metatile_texture_cache.cpp1667115996@@YAAAV?$t_cached_ptr@Vt_metatile_texture@@@@W4t_terrain_type@@HH@Z@51
+0x6d3e20	data	-	??_B?1??get_road_texture_ptr@?%C:\Work\game\metatile_texture_cache.cpp1667115996@@YAAAV?$t_cached_ptr@Vt_metatile_texture@@@@W4t_road_type@@H@Z@51
+0x6d3e28	data	-	??_B?1??get_terrain_texture_info@?%C:\Work\game\metatile_texture_cache.cpp1667115996@@YAABUt_texture_info@1@W4t_terrain_type@@H@Z@51
 0x6d3fc8	data	-	??_B?1???g_default_body_ref@?$t_copy_on_write_ptr@V?$vector@Ut_isometric_map_row_data@@$D@@9@51
 0x6d3fcc	data	-	?g_default_body_ref@?$t_copy_on_write_ptr@V?$vector@Ut_isometric_map_row_data@@V?$allocator@Ut_isometric_map_row_data@@@std@@@std@@@@0U?$t_default_body_ref@V?$vector@Ut_isometric_map_row_data@@V?$allocator@Ut_isometric_map_row_data@@@std@@@std@@@copy_on_write_ptr_details@@A
 0x6d3fd0	data	-	??_B?1??compute_extents@?%C:\Work\game\image_sequence.cpp302297367@@YAXABVt_bitmap_group@@ABV?$vector@Vt_image_sequence_frame_info@@V?$allocator@Vt_image_sequence_frame_info@@@std@@@std@@AAUt_screen_rect@@2@Z@51

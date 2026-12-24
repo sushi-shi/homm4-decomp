@@ -47,6 +47,7 @@
 #include "external_resource.h"
 #include "font.h"
 #include "high_scores.h"
+#include "metatile_texture.h"
 #include "resource_file.h"
 #include "resource_file_dir.h"
 #include "shared_file.h"
@@ -540,6 +541,28 @@ namespace
 		return true;
 	}
 
+	// The tiles row by row. The runs of a tile are bytes: a length, and behind every second length that many pixels.
+	bool read_terrain(std::streambuf& stream)
+	{
+		t_metatile_texture_24 texture;
+		int const             tile_count = sizeof(texture.m_tiles) / sizeof(texture.m_tiles[0]);
+
+		if (!texture.read(stream))
+			return false;
+		number("tiles", tile_count);
+		for (int i = 0; i < tile_count; i++)
+		{
+			t_adventure_tile_texture const& tile = texture.m_tiles[i];
+
+			number("size", tile.m_data.size());
+			block("runs", tile.m_data.begin(), tile.m_data.size());
+			numbers("columns", k_adventure_tile_width, tile.m_offsets);
+		}
+		number("colors", texture.m_palette.size());
+		block("palette", texture.m_palette.begin(), texture.m_palette.size() * sizeof(t_pixel_24));
+		return true;
+	}
+
 	struct t_reader
 	{
 		char const* kind;
@@ -560,6 +583,7 @@ namespace
 		{ "sound", read_sound },
 		{ "strings", read_strings },
 		{ "table", read_table },
+		{ "terrain", read_terrain },
 		{ "transition", read_transitions },
 	};
 	int const k_reader_count = sizeof(k_readers) / sizeof(k_readers[0]);

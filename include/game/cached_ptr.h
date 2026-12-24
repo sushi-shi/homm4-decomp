@@ -85,7 +85,7 @@ public:
 	}
 	~t_cached_ptr()
 	{
-		remove_reference(get_cache());
+		remove_reference(m_cache);
 	}
 
 	t_cached_ptr& operator=(t_cached_ptr const& other)

@@ -98,8 +98,8 @@ class t_resource_cache : public t_abstract_cache<t_type>
 {
 public:
 	t_resource_cache()
-		: m_resource_data(0)
 	{
+		m_resource_data = 0;
 	}
 
 protected:
@@ -131,7 +131,7 @@ private:
 		t_type*     result = 0;
 		t_file_type data;
 
-		if (data.read(stream))
+		if (::read(stream, data))
 			result = new t_type(data);
 		return result;
 	}

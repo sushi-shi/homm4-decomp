@@ -1108,3 +1108,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "skill_properties"
 source = "src/game/skill_properties.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "spell_properties"
+source = "src/game/spell_properties.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

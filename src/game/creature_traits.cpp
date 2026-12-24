@@ -338,6 +338,7 @@ static void read_traits()
 
 		if (type == k_creature_none)
 			continue;
+		assert(type < k_creature_count);
 		traits.name = (*row)[k_column_name];
 		traits.name_with_article = (*row)[k_column_name_with_article];
 		traits.plural_name = (*row)[k_column_plural_name];
@@ -561,7 +562,7 @@ t_creature_spell_library::t_creature_spell_library()
 		t_spell         spell = k_creature_spells[i].spell;
 
 		m_spells[creature].set(spell);
-		if (m_default_spells[creature] == k_spell_none && spell_is(spell, k_spell_property_2000000, false))
+		if (m_default_spells[creature] == k_spell_none && spell_is(spell, k_spell_property_default, false))
 			m_default_spells[creature] = spell;
 	}
 }

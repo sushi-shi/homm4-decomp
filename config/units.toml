@@ -2004,3 +2004,38 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "score_computer"
 source = "src/game/score_computer.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_3a4f90"
+source = "src/game/network_address.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_3a53f0"
+source = "src/game/network_application_description.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_3a4e80"
+source = "src/game/network.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_3a7540"
+source = "src/game/network_lobby.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_3a7580"
+source = "src/game/network_manager.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_3aa290"
+source = "src/game/network_message.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_3aa4a0"
+source = "src/game/network_peer.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

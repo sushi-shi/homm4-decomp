@@ -29,4 +29,8 @@ t_abstract_cache<t_adv_actor_model>& get_adv_actor_model_cache(std::string const
 t_cached_ptr<t_adv_actor_model>      get_adv_model(t_creature_type type);
 t_cached_ptr<t_adv_actor_model>      get_adv_model(t_town_type alignment, bool is_male, bool is_spellcaster); // of a hero
 
+// The names of these models.
+std::string get_adv_model_name(t_creature_type type);
+std::string get_adv_model_name(t_town_type alignment, bool is_male, bool is_spellcaster);
+
 #endif

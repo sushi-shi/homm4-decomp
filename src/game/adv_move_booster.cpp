@@ -11,6 +11,7 @@
 #include "creature_array.h"
 #include "creature_stack.h"
 #include "external_string.h"
+#include "mana_source.h"
 #include "music.h"
 #include "object_registration.h"
 #include "player.h"
@@ -30,8 +31,6 @@ t_adv_move_booster::t_adv_move_booster(std::string const& model_name)
 	: t_stationary_adventure_object(model_name)
 {
 }
-
-extern t_external_string const k_text_no_benefit;
 
 VA(0x00448610, 0x331)
 void t_adv_move_booster::show_dialog(t_army* army, int amount, int days, t_level_map_point_2d const& point) const

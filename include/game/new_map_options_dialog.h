@@ -120,4 +120,6 @@ private:
 	int                                  m_turn_duration;
 };
 
+extern t_external_string const k_text_player;
+
 #endif

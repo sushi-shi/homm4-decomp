@@ -13,6 +13,7 @@
 #include "interface_help.h"
 #include "key_code.h"
 #include "keyword_replacer.h"
+#include "new_map_dialog.h"
 #include "scrollbar.h"
 #include "simple_dialog.h"
 #include "standard_fonts.h"
@@ -29,9 +30,6 @@
 #include <fstream>
 #include <io.h>
 #include <string.h>
-
-extern t_external_string const k_text_cancel_button;
-extern t_external_string const k_text_parent_folder;
 
 DATA(0x00ab9188)
 extern t_external_string const k_text_read_failed("file.file_bad");

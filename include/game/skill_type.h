@@ -8,6 +8,7 @@
 // The first nine are the primary skills; each of the others belongs to one of them, three to each.
 enum t_skill_type
 {
+	k_skill_none = -1,
 	k_skill_tactics,
 	k_skill_toughness,
 	k_skill_scouting,

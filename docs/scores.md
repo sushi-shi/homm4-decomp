@@ -1,11 +1,11 @@
 <!-- Written by `homm4 status update`; do not edit. -->
 # Scores
 
-**Heroes of Might and Magic IV Complete 3.0: 6.01% matched (MAX)**
+**Heroes of Might and Magic IV Complete 3.0: 6.25% matched (MAX)**
 
-- Functions exact: 1,798 / 23,570
-- Weighted by size over 4,898,595 bytes of code. CUR 1,798 exact (6.01%), HIST 1,798 exact (6.01%).
-- Units with source: 127 / 657
+- Functions exact: 1,892 / 23,570
+- Weighted by size over 4,898,595 bytes of code. CUR 1,892 exact (6.25%), HIST 1,892 exact (6.25%).
+- Units with source: 136 / 657
 
 | Unit | Functions exact MAX | Fuzzy MAX | Fuzzy CUR |
 |:---|---:|---:|---:|
@@ -16,12 +16,18 @@
 | `abstract_script_expression` | 13 / 13 | 100.00% | 100.00% |
 | `adv_actor_action` | 2 / 2 | 100.00% | 100.00% |
 | `adv_actor_model_definition` | 4 / 4 | 100.00% | 100.00% |
+| `animated_window` | 7 / 7 | 100.00% | 100.00% |
+| `animation` | 4 / 4 | 100.00% | 100.00% |
 | `battlefield_passablity_map` | 6 / 6 | 100.00% | 100.00% |
 | `battlefield_preset_map` | 9 / 9 | 100.00% | 100.00% |
 | `bitmap_group` | 22 / 22 | 100.00% | 100.00% |
+| `bitmap_group_window` | 9 / 10 | 97.89% | 97.89% |
 | `bitmap_layer` | 51 / 54 | 92.71% | 92.71% |
+| `bitmap_layer_cache_window` | 5 / 5 | 100.00% | 100.00% |
 | `bitmap_layer_window` | 6 / 6 | 100.00% | 100.00% |
 | `bitmap_raw` | 11 / 11 | 100.00% | 100.00% |
+| `bitmap_raw_window` | 5 / 5 | 100.00% | 100.00% |
+| `blended_bitmap_window` | 5 / 5 | 100.00% | 100.00% |
 | `buffer_window` | 12 / 12 | 100.00% | 100.00% |
 | `button` | 24 / 24 | 100.00% | 100.00% |
 | `button_bitmaps` | 2 / 2 | 100.00% | 100.00% |
@@ -86,6 +92,7 @@
 | `script_hero_numeric_expression` | 18 / 18 | 100.00% | 100.00% |
 | `script_increase_cur_movement` | 12 / 12 | 100.00% | 100.00% |
 | `script_logical_expression` | 38 / 38 | 100.00% | 100.00% |
+| `script_material_action` | 21 / 21 | 100.00% | 100.00% |
 | `script_material_quantity` | 10 / 10 | 100.00% | 100.00% |
 | `script_numeric_literal` | 7 / 8 | 99.97% | 99.97% |
 | `script_player_action` | 21 / 21 | 100.00% | 100.00% |
@@ -108,6 +115,7 @@
 | `shared_file` | 10 / 10 | 100.00% | 100.00% |
 | `signal` | 5 / 5 | 100.00% | 100.00% |
 | `sound` | 3 / 41 | 4.81% | 4.81% |
+| `sound_cache` | 33 / 33 | 100.00% | 100.00% |
 | `sound_configurations` | 4 / 4 | 100.00% | 100.00% |
 | `standard_c_file` | 10 / 10 | 100.00% | 100.00% |
 | `streambuf_operators` | 3 / 3 | 100.00% | 100.00% |
@@ -122,6 +130,7 @@
 | `toggle_button` | 10 / 10 | 100.00% | 100.00% |
 | `town_type` | 2 / 2 | 100.00% | 100.00% |
 | `triggerable_event` | 4 / 4 | 100.00% | 100.00% |
+| `wave_stream` | 5 / 5 | 100.00% | 100.00% |
 | `window_clip_list` | 23 / 23 | 100.00% | 100.00% |
 | `deflate` | 14 / 14 | 100.00% | 100.00% |
 | `crc32` | 1 / 1 | 100.00% | 100.00% |

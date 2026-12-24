@@ -729,6 +729,46 @@ source = "src/game/memory_window.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "script_creature_action"
+source = "src/game/script_creature_action.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_combat"
+source = "src/game/script_combat.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_victory"
+source = "src/game/script_victory.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_display_text"
+source = "src/game/script_display_text.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_set_player_message"
+source = "src/game/script_set_player_message.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_increase_experience"
+source = "src/game/script_increase_experience.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_give_skill"
+source = "src/game/script_give_skill.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_adjust_hero_attribute"
+source = "src/game/script_adjust_hero_attribute.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "wave_stream"
 source = "src/game/wave_stream.cpp"
 flags = "game_o2_ob2_mt_gx_gr"

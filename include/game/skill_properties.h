@@ -18,6 +18,7 @@ std::string                 get_name(t_skill const& skill);
 std::string                 get_name(t_skill_type skill);
 std::string                 get_help_text(t_skill const& skill);
 t_cached_ptr<t_bitmap_group> get_skill_icons(t_skill_type skill, int size);
+// What a hero must have before learning the skill.
 std::vector<t_skill> const& get_requirements(t_skill const& skill);
 bool                        is_magic_skill(t_skill_type skill);
 bool                        is_primary_skill(t_skill_type skill);

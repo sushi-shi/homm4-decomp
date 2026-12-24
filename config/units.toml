@@ -1328,3 +1328,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "scenario_cut_scene_info"
 source = "src/game/scenario_cut_scene_info.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "map_header"
+source = "src/game/map_header.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

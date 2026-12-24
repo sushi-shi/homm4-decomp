@@ -569,6 +569,7 @@ rva	name	reason
 0x207690	??1t_adv_object_minor_subtype_properties@@QAE@XZ	equal bodies and references; the copy that was kept stands in combat_object_model_cache
 0x207690	??1t_combat_castle_item@@QAE@XZ	equal bodies and references; the copy that was kept stands in combat_object_model_cache
 0x207690	??1t_external_string@@QAE@XZ	equal bodies and references; the copy that was kept stands in combat_object_model_cache
+0x207690	??1t_scenario_cut_scene_info@@QAE@XZ	equal bodies and references; the copy that was kept stands in combat_object_model_cache
 0x2084b0	?set@?$t_resource_cache@Vt_metatile_texture@@@@IAEXPAV?$t_abstract_resource_cache_data@Vt_metatile_texture@@@@@Z	equal bodies and references; the copy that was kept stands in combat_object_model_cache
 0x20b880	?get_ai@t_adventure_map@@QAEAAVt_adventure_ai@@XZ	equal bodies; the copy that was kept stands in combat_obstruction_finder
 0x220140	??0?$list@V?$t_counted_ptr@Vt_window@@@@V?$allocator@V?$t_counted_ptr@Vt_window@@@@@std@@@std@@QAE@ABV?$allocator@V?$t_counted_ptr@Vt_window@@@@@1@@Z	equal bodies and references; the copy that was kept stands in combat_spell_single_target
@@ -730,6 +731,7 @@ rva	name	reason
 0x3f5000	??0t_bitmap_group_base@@QAE@XZ	equal bodies and references; the copy that was kept stands in random_names
 0x4004f0	?erase@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@QAE?AViterator@12@V312@0@Z	equal bodies and references; the copy that was kept stands in resource_dir
 0x4004f0	?erase@?$list@Viterator@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@V?$allocator@Viterator@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@@3@@std@@QAE?AViterator@12@V312@0@Z	equal bodies and references; the copy that was kept stands in resource_dir
+0x416970	?read_from_map@t_scenario_cut_scene_info@@QAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	equal bodies and references; the copy that was kept stands beside it, in scenario_cut_scene_info
 0x425b10	??1?$t_script_targeted_boolean_expression@W4t_script_army_target@@@@UAE@XZ	equal bodies and references; the copy that was kept stands in script_creature_action
 0x425b10	??1t_abstract_resource_file@@UAE@XZ	equal bodies and references; the copy that was kept stands in script_creature_action
 0x425b10	??1t_abstract_script_action@@UAE@XZ	equal bodies and references; the copy that was kept stands in script_creature_action

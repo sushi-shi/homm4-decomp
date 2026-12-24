@@ -492,6 +492,9 @@ void t_win_lose_window::init_bink(t_game_over_result result, t_window* parent, t
 	t_bitmap_layer const*        layer;
 	t_window*                    window;
 	t_screen_point               position;
+	// Dead in retail (never used): the debug build makes one more object of this size here and stores a byte.
+	t_screen_point               offset;
+	bool                         has_bitmaps = false;
 	t_handler_1<t_window*>       handler = bound_handler(*this, &t_win_lose_window::end);
 
 	m_bink_window->set_end_handler(handler);
@@ -563,7 +566,7 @@ t_adventure_frame::t_adventure_frame(t_adventure_map* map, t_window* parent)
 	get_network_manager()->add_message_processor(this);
 	move_memory_window_to_front();
 	set_resolution(parent->get_width());
-	init(t_screen_rect(0, 0, parent->get_width(), parent->get_height()));
+	init(parent->get_client_rect());
 	m_scroll_cursor.create(k_scroll_cursor.get());
 	m_sample_cursor = new t_mouse_window(t_screen_point(0, 0));
 	new t_animated_window(g_sample_cursor.get(), t_screen_point(0, 0), 100, m_sample_cursor);
@@ -2920,20 +2923,25 @@ void t_adventure_frame::quit()
 	m_map_window->clear_spell_targeter();
 
 	t_help_block const& help = get_help_block("adventure_map");
-	t_button*           button;
 
 	s_quit_dialog = new t_basic_dialog(0);
-	button = new t_button(g_large_button.get(), t_screen_point(0, 0), s_quit_dialog.get(), k_text_quit);
-	button->set_click_handler(bound_handler(*this, &t_adventure_frame::do_quit));
-	set_help(button, help, "quit");
-	s_quit_dialog->add_button(button);
-	button = new t_button(g_large_button.get(), t_screen_point(0, 0), s_quit_dialog.get(), k_text_save);
-	button->set_click_handler(bound_handler(*this, &t_adventure_frame::do_save_and_quit));
-	set_help(button, help, "save_on_quit");
-	s_quit_dialog->add_button(button);
-	button = new t_button(g_large_button.get(), t_screen_point(0, 0), s_quit_dialog.get(), k_text_cancel);
-	s_quit_dialog->add_close_button(button, 0);
-	set_help(button, help, "cancel_quit");
+
+	t_button* quit_button = new t_button(g_large_button.get(), t_screen_point(0, 0), s_quit_dialog.get(), k_text_quit);
+
+	quit_button->set_click_handler(bound_handler(*this, &t_adventure_frame::do_quit));
+	set_help(quit_button, help, "quit");
+	s_quit_dialog->add_button(quit_button);
+
+	t_button* save_button = new t_button(g_large_button.get(), t_screen_point(0, 0), s_quit_dialog.get(), k_text_save);
+
+	save_button->set_click_handler(bound_handler(*this, &t_adventure_frame::do_save_and_quit));
+	set_help(save_button, help, "save_on_quit");
+	s_quit_dialog->add_button(save_button);
+
+	t_button* cancel_button = new t_button(g_large_button.get(), t_screen_point(0, 0), s_quit_dialog.get(), k_text_cancel);
+
+	s_quit_dialog->add_close_button(cancel_button, 0);
+	set_help(cancel_button, help, "cancel_quit");
 	s_quit_dialog->set_title(k_text_quit_title);
 	s_quit_dialog->open(false);
 	s_quit_dialog->run_modal(false);
@@ -3245,9 +3253,14 @@ void t_adventure_frame::game_menu(t_button* button)
 
 		int slot = m_army_window->get_selected_slot();
 
-		if (slot != -1 && m_selected_army->get_creatures()[slot].get_hero() != 0)
-			menu->add_item("Increase Level", bound_handler(*this, &t_adventure_frame::free_experience),
-			               "Gain a level of experience");
+		if (slot != -1)
+		{
+			t_hero* hero = m_selected_army->get_creatures()[slot].get_hero();
+
+			if (hero != 0)
+				menu->add_item("Increase Level", bound_handler(*this, &t_adventure_frame::free_experience),
+				               "Gain a level of experience");
+		}
 	}
 	menu->open(to_client(button->get_screen_rect()).top_left());
 }
@@ -3529,7 +3542,9 @@ void disable_newer_creature_cheats()
 {
 	for (int i = 0; i < k_creature_cheat_count; i++)
 	{
-		if (get_traits(k_creature_cheats[i].type).expansion > get_installed_expansion())
+		t_creature_type type = k_creature_cheats[i].type;
+
+		if (get_traits(type).expansion > get_installed_expansion())
 			enable_menu_item(k_creature_cheats[i].menu_item, false);
 	}
 }
@@ -4425,8 +4440,13 @@ bool t_adventure_frame::process_message(t_counted_ptr<t_network_message> message
 		net_map_replace(message);
 		break;
 	case k_message_player_left:
-		m_messages.insert(t_message_map::value_type(k_any_computer, t_message_list())).first->second.push_back(message);
+	{
+		std::pair<t_message_map::iterator, bool> result =
+		    m_messages.insert(t_message_map::value_type(k_any_computer, t_message_list()));
+
+		result.first->second.push_back(message);
 		return true;
+	}
 	case k_message_map_changed:
 	{
 		int       count = m_map->get_player_count();
@@ -4446,7 +4466,11 @@ bool t_adventure_frame::process_message(t_counted_ptr<t_network_message> message
 			player = &m_map->get_current_player();
 		else
 			player = &m_map->get_player(i);
-		m_messages.insert(t_message_map::value_type(message->get_sender_id(), t_message_list())).first->second.push_back(message);
+
+		std::pair<t_message_map::iterator, bool> result =
+		    m_messages.insert(t_message_map::value_type(message->get_sender_id(), t_message_list()));
+
+		result.first->second.push_back(message);
 		return true;
 	}
 	case k_message_game_over:
@@ -4477,8 +4501,13 @@ bool t_adventure_frame::process_message(t_counted_ptr<t_network_message> message
 	case k_message_booty:
 	case k_message_prisoners:
 	case k_message_gateway_battle:
-		m_messages.insert(t_message_map::value_type(message->get_sender_id(), t_message_list())).first->second.push_back(message);
+	{
+		std::pair<t_message_map::iterator, bool> result =
+		    m_messages.insert(t_message_map::value_type(message->get_sender_id(), t_message_list()));
+
+		result.first->second.push_back(message);
 		return true;
+	}
 	}
 	return false;
 }
@@ -4492,7 +4521,9 @@ void t_adventure_frame::net_disconnected(long reason)
 
 void t_adventure_frame::net_hold_updates(t_network_message* message)
 {
-	hold_updates(get<bool>(*message));
+	bool held = get<bool>(*message);
+
+	hold_updates(held);
 }
 
 VA(0x004c0eb0, 0x8a8)
@@ -4791,15 +4822,15 @@ void t_adventure_frame::net_connection_lost()
 	{
 		ok_dialog(k_text_multiplayer_dropped_player_non_host);
 
-		t_adventure_map* map = m_map.get();
-		int              count = map->get_player_count();
+		std::vector<t_counted_ptr<t_player> > const& players = m_map->get_players();
+		int                                          count = players.size();
 
 		for (int i = 0; i < count; i++)
 		{
-			if (map->get_player(i).get_network_id() != player_id)
+			if (players[i]->get_network_id() != player_id)
 			{
-				map->get_player(i).set_to_player(true, true, 0);
-				map->get_player(i).set_network_player_id(player_id);
+				players[i]->set_to_player(true, true, 0);
+				players[i]->set_network_player_id(player_id);
 			}
 		}
 	}
@@ -4812,15 +4843,15 @@ void t_adventure_frame::net_connection_lost()
 		get_network_manager()->terminate();
 		restore_map_image();
 
-		t_adventure_map* map = m_map.get();
-		int              count = map->get_player_count();
+		std::vector<t_counted_ptr<t_player> > const& players = m_map->get_players();
+		int                                          count = players.size();
 
 		for (int i = 0; i < count; i++)
 		{
-			if (!map->get_player(i).is_computer() && !map->get_player(i).is_local())
+			if (!players[i]->is_computer() && !players[i]->is_local())
 			{
-				map->get_player(i).set_to_player(true, true, 0);
-				map->get_player(i).set_network_player_id(player_id);
+				players[i]->set_to_player(true, true, 0);
+				players[i]->set_network_player_id(player_id);
 			}
 		}
 		end_turn_click(0);
@@ -4830,13 +4861,13 @@ void t_adventure_frame::net_connection_lost()
 VA(0x004c23e0, 0x6a8)
 void t_adventure_frame::net_drop_player(unsigned long player_id)
 {
-	t_adventure_map* map = m_map.get();
-	int              count = map->get_player_count();
-	int              j;
+	std::vector<t_counted_ptr<t_player> > const& players = m_map->get_players();
+	int                                          count = players.size();
+	int                                          j;
 
 	for (int i = 0; i < count; i++)
 	{
-		if (map->get_player(i).is_computer() || map->get_player(i).get_network_id() != player_id)
+		if (players[i]->is_computer() || players[i]->get_network_id() != player_id)
 			continue;
 		if (m_unknown_1cc[i])
 			return;
@@ -4857,10 +4888,10 @@ void t_adventure_frame::net_drop_player(unsigned long player_id)
 				return;
 			for (j = 0; j < count; j++)
 			{
-				if (map->get_player(j).get_network_id() == player_id)
+				if (players[j]->get_network_id() == player_id)
 				{
-					map->get_player(j).set_to_player(true, true, 0);
-					map->get_player(j).set_network_player_id(map->get_player(next).get_network_id());
+					players[j]->set_to_player(true, true, 0);
+					players[j]->set_network_player_id(players[next]->get_network_id());
 				}
 			}
 			return;
@@ -4873,10 +4904,10 @@ void t_adventure_frame::net_drop_player(unsigned long player_id)
 				return;
 			for (j = 0; j < count; j++)
 			{
-				if (map->get_player(j).get_network_id() == player_id)
+				if (players[j]->get_network_id() == player_id)
 				{
-					map->get_player(j).set_to_player(true, true, 0);
-					map->get_player(j).set_network_player_id(map->get_player(next).get_network_id());
+					players[j]->set_to_player(true, true, 0);
+					players[j]->set_network_player_id(players[next]->get_network_id());
 				}
 			}
 			ok_dialog(k_text_multiplayer_dropped_player_non_host);
@@ -4900,12 +4931,14 @@ void t_adventure_frame::net_drop_player(unsigned long player_id)
 			// This computer goes on with the turn that the other one did not finish.
 			ok_dialog(k_text_multiplayer_dropped_player_host);
 			restore_map_image();
-			map = m_map.get();
-			count = map->get_player_count();
+
+			std::vector<t_counted_ptr<t_player> > const& new_players = m_map->get_players();
+			int                                          new_count = new_players.size();
+
 			m_map->get_current_player();
-			for (j = 0; j < count; j++)
+			for (j = 0; j < new_count; j++)
 			{
-				t_player& player = map->get_player(j);
+				t_player& player = *new_players[j];
 
 				if (player.get_network_id() == player_id)
 					player.set_to_player(true, true, local_id);
@@ -5039,29 +5072,29 @@ void t_adventure_frame::net_player_retired(t_network_message* message)
 	int       player_number = get<unsigned char>(*message);
 	t_player& player = m_map->get_player(player_number);
 
-	if (!player.is_local())
+	if (player.is_local())
+		return;
+
+	int           next_player_number = m_map->get_next_human_player();
+	t_player&     next_player = m_map->get_player(next_player_number);
+	unsigned long player_id = player.get_network_id();
+
+	for (int i = 0; i < m_map->get_player_count(); i++)
 	{
-		int           next_player_number = m_map->get_next_human_player();
-		t_player&     next_player = m_map->get_player(next_player_number);
-		unsigned long player_id = player.get_network_id();
+		t_player& other = m_map->get_player(i);
 
-		for (int i = 0; i < m_map->get_player_count(); i++)
+		if (other.get_network_id() == player_id)
 		{
-			t_player& other = m_map->get_player(i);
-
-			if (other.get_network_id() == player_id)
-			{
-				other.set_to_player(true, true, 0);
-				other.set_network_player_id(next_player.get_network_id());
-			}
+			other.set_to_player(true, true, 0);
+			other.set_network_player_id(next_player.get_network_id());
 		}
-		m_unknown_1cc[player_number] = true;
-
-		std::string text = replace_keywords(k_text_player_retired_message, "%name", player.get_name(), "%color",
-		                                    get_player_color_name(player.get_color()));
-
-		ok_dialog(text);
 	}
+	m_unknown_1cc[player_number] = true;
+
+	std::string text = replace_keywords(k_text_player_retired_message, "%name", player.get_name(), "%color",
+	                                    get_player_color_name(player.get_color()));
+
+	ok_dialog(text);
 }
 
 VA(0x004c3a50, 0x331)
@@ -5426,16 +5459,7 @@ void t_adventure_frame::play_win_lose_cinematic()
 	window->run_modal(true);
 }
 
-// Evidence: game_over has the first message in it; the name of the function is ours.
-static void send_game_over_result(int team)
-{
-	t_counted_ptr<t_network_message> message = new t_network_message(k_message_game_over);
-
-	put<bool>(*message, true);
-	put<int>(*message, team);
-	get_network_manager()->send(0, message, false, true);
-}
-
+// Evidence: the first message of game_over is gone before the second one is made.
 VA(0x004c5df0, 0x705)
 void t_adventure_frame::game_over(t_game_over_result result, int team, bool notifies_others)
 {
@@ -5455,7 +5479,14 @@ void t_adventure_frame::game_over(t_game_over_result result, int team, bool noti
 			t_progress_bar_dialog* dialog = new t_progress_bar_dialog(this, "");
 			t_progress_handler*    handler = dialog->get_handler();
 
-			send_game_over_result(team);
+			// The others hear at once that the game is over; the map follows.
+			{
+				t_counted_ptr<t_network_message> message = new t_network_message(k_message_game_over);
+
+				put<bool>(*message, true);
+				put<int>(*message, team);
+				get_network_manager()->send(0, message, false, true);
+			}
 
 			t_counted_ptr<t_network_message> message = new t_network_message(k_message_game_over);
 

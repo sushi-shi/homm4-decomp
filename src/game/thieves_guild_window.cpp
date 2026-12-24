@@ -98,17 +98,21 @@ t_thieves_guild_window::t_thieves_guild_window(t_adventure_frame* frame, t_adven
 	show_income_bars(map);
 }
 
-// Lowers the top of a part of a bar. The border is what the part shows above the colored one.
-static void set_bar_height(t_window* window, int height, int maximum, int border)
+// Shows the part of a bar that the value makes of the maximum. The border is what the part shows above the colored one. The
+// image is not used.
+static void set_bar_height(int value, int maximum, int bar_height, t_window* bar, t_window* image, int minimum, int border)
 {
-	t_screen_rect rect = window->get_screen_rect();
+	int           limit = bar_height;
+	int           height = value * limit / maximum;
+	t_screen_rect rect = bar->get_screen_rect();
 
-	if (height > maximum)
-		height = maximum;
-	if (height < 1)
-		height = 1;
-	rect.top = rect.bottom - (height + border);
-	window->move_screen_rect(rect, false);
+	if (height > limit)
+		height = limit;
+	if (height < minimum)
+		height = minimum;
+	height += border;
+	rect.top = rect.bottom - height;
+	bar->move_screen_rect(rect, false);
 }
 
 // A bar consists of four parts, one upon the other. Each has a window with the size of its picture, and in it one that hides
@@ -129,7 +133,6 @@ void t_thieves_guild_window::draw_bar(t_window* parent, t_screen_point point, in
 	t_window*             window;
 	t_window*             clip_window;
 	int                   bar_height;
-	int                   height;
 
 	name = format_string("%s_bar", k_player_color_keyword[color]);
 	bar = m_bitmaps->find(name);
@@ -145,8 +148,7 @@ void t_thieves_guild_window::draw_bar(t_window* parent, t_screen_point point, in
 	bars.push_back(clip_window);
 	window = new t_bitmap_layer_window(black_outline, t_screen_point(0, 0), clip_window, false);
 	bars.push_back(window);
-	height = bar_height * value / maximum;
-	set_bar_height(clip_window, height, bar_height, 8);
+	set_bar_height(value, maximum, bar_height, clip_window, window, 1, 8);
 
 	rect = gold_border->get_rect();
 	window = new t_window(rect - rect.top_left() + point + gold_offset, k_transparent, parent);
@@ -155,7 +157,7 @@ void t_thieves_guild_window::draw_bar(t_window* parent, t_screen_point point, in
 	bars.push_back(clip_window);
 	window = new t_bitmap_layer_window(gold_border, t_screen_point(0, 0), clip_window, false);
 	bars.push_back(window);
-	set_bar_height(clip_window, height, bar_height, 6);
+	set_bar_height(value, maximum, bar_height, clip_window, window, 1, 6);
 
 	rect = inner_outline->get_rect();
 	window = new t_window(rect - rect.top_left() + point + inner_offset, k_transparent, parent);
@@ -164,7 +166,7 @@ void t_thieves_guild_window::draw_bar(t_window* parent, t_screen_point point, in
 	bars.push_back(clip_window);
 	window = new t_bitmap_layer_window(inner_outline, t_screen_point(0, 0), clip_window, false);
 	bars.push_back(window);
-	set_bar_height(clip_window, height, bar_height, 2);
+	set_bar_height(value, maximum, bar_height, clip_window, window, 1, 2);
 
 	rect = bar->get_rect();
 	window = new t_window(rect - rect.top_left() + point, k_transparent, parent);
@@ -173,7 +175,7 @@ void t_thieves_guild_window::draw_bar(t_window* parent, t_screen_point point, in
 	bars.push_back(clip_window);
 	window = new t_bitmap_layer_window(bar, t_screen_point(0, 0), clip_window, false);
 	bars.push_back(window);
-	set_bar_height(clip_window, height, bar_height, 0);
+	set_bar_height(value, maximum, bar_height, clip_window, window, 1, 0);
 }
 
 VA(0x00889bb0, 0x51c)

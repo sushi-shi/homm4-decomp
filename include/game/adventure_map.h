@@ -350,7 +350,7 @@ public:
 	void                              remove_whirlpool(t_counted_ptr<t_adv_whirlpool> const& whirlpool);
 
 	bool                              get_obelisk_completed(t_obelisk_color color) const; // its puzzle
-	std::list<t_obelisk_marker> const& get_obelisk_markers(t_obelisk_color color) const
+	std::list<t_obelisk_marker> const& get_obelisk_marker_list(t_obelisk_color color) const
 	{
 		return m_obelisk_markers[color];
 	}
@@ -374,7 +374,7 @@ public:
 	t_adventure_object*               get_adventure_object_with_gid(unsigned int const& global_id);
 	t_adventure_object_cache_manager* get_cache_manager();
 	t_hero*         create_hero(t_default_hero const& hero, t_town_type alignment) const;
-	unsigned int    get_new_global_id()
+	unsigned int    get_new_global_adventure_id()
 	{
 		return m_global_id_factory.get_new_id();
 	}
@@ -472,7 +472,7 @@ public:
 	}
 	t_adventure_tile const& operator[](t_level_map_point_2d point) const
 	{
-		return get_adv_tile(point);
+		return m_tiles.get(point);
 	}
 	bool is_blocked(t_adv_map_point const& point) const
 	{
@@ -495,9 +495,11 @@ public:
 	{
 		return get_adv_tile(point).is_land();
 	}
+	// Evidence: in the 2002 build it has one call. is_land had the tile in a local there and made the two tests that
+	// t_abstract_adventure_tile::is_land makes now.
 	bool is_ocean(t_level_map_point_2d const& point) const
 	{
-		return !get_adv_tile(point).is_land();
+		return !is_land(point);
 	}
 	bool is_cheater() const
 	{

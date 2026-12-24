@@ -19,7 +19,7 @@ public:
 
 protected:
 
-	t_counted_ptr<t_combat_creature const> m_creature; // 0 while the ring is empty
+	t_counted_const_ptr<t_combat_creature> m_creature; // 0 while the ring is empty
 	t_combat_window*                       m_combat_window;
 };
 

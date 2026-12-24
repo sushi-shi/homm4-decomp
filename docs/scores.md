@@ -1,11 +1,11 @@
 <!-- Written by `homm4 status update`; do not edit. -->
 # Scores
 
-**Heroes of Might and Magic IV Complete 3.0: 18.12% matched (MAX)**
+**Heroes of Might and Magic IV Complete 3.0: 18.92% matched (MAX)**
 
-- Functions exact: 4,654 / 23,570
-- Weighted by size over 4,898,594 bytes of code. CUR 4,654 exact (18.12%), HIST 4,654 exact (18.12%).
-- Units with source: 237 / 657
+- Functions exact: 4,999 / 23,570
+- Weighted by size over 4,898,594 bytes of code. CUR 4,999 exact (18.92%), HIST 4,999 exact (18.92%).
+- Units with source: 242 / 657
 
 | Unit | Functions exact MAX | Fuzzy MAX | Fuzzy CUR |
 |:---|---:|---:|---:|
@@ -32,7 +32,7 @@
 | `artifact_prop_ability` | 7 / 7 | 100.00% | 100.00% |
 | `artifact_properties` | 32 / 32 | 100.00% | 100.00% |
 | `artifact_set` | 5 / 5 | 100.00% | 100.00% |
-| `basic_dialog` | 107 / 108 | 99.97% | 99.97% |
+| `basic_dialog` | 108 / 108 | 100.00% | 100.00% |
 | `battlefield_passablity_map` | 6 / 6 | 100.00% | 100.00% |
 | `battlefield_preset_map` | 9 / 9 | 100.00% | 100.00% |
 | `bitmap_cursor` | 4 / 4 | 100.00% | 100.00% |
@@ -85,6 +85,7 @@
 | `direct_surface_16` | 6 / 6 | 100.00% | 100.00% |
 | `drag_object` | 3 / 3 | 100.00% | 100.00% |
 | `draw_adventure_tile` | 19 / 28 | 98.84% | 98.84% |
+| `draw_terrain` | 5 / 5 | 100.00% | 100.00% |
 | `enum_map` | 3 / 3 | 100.00% | 100.00% |
 | `external_resource` | 12 / 12 | 100.00% | 100.00% |
 | `font` | 17 / 17 | 100.00% | 100.00% |
@@ -108,6 +109,7 @@
 | `material_values` | 5 / 5 | 100.00% | 100.00% |
 | `memory_buffer` | 35 / 35 | 100.00% | 100.00% |
 | `memory_window` | 12 / 12 | 100.00% | 100.00% |
+| `metatile_map` | 30 / 30 | 100.00% | 100.00% |
 | `metatile_texture` | 9 / 9 | 100.00% | 100.00% |
 | `metatile_texture_cache` | 114 / 114 | 100.00% | 100.00% |
 | `missile_type` | 4 / 4 | 100.00% | 100.00% |
@@ -118,13 +120,14 @@
 | `null_grail_data_source` | 5 / 5 | 100.00% | 100.00% |
 | `obelisk_reward_type` | 4 / 4 | 100.00% | 100.00% |
 | `obstacle_type` | 7 / 7 | 100.00% | 100.00% |
+| `options_dialog` | 64 / 64 | 100.00% | 100.00% |
 | `os_file` | 12 / 12 | 100.00% | 100.00% |
 | `overlay_adv_object_image` | 121 / 121 | 100.00% | 100.00% |
 | `override_input_handler` | 29 / 29 | 100.00% | 100.00% |
 | `ownable_event` | 13 / 13 | 100.00% | 100.00% |
 | `owned_adv_object` | 13 / 13 | 100.00% | 100.00% |
 | `owned_scriptable_adv_object` | 9 / 9 | 100.00% | 100.00% |
-| `paint_surface` | 10 / 11 | 95.90% | 95.90% |
+| `paint_surface` | 11 / 11 | 100.00% | 100.00% |
 | `pixel_format` | 2 / 2 | 100.00% | 100.00% |
 | `player` | 119 / 125 | 99.26% | 99.26% |
 | `player_color` | 3 / 3 | 100.00% | 100.00% |
@@ -184,7 +187,7 @@
 | `script_variable_expression` | 16 / 16 | 100.00% | 100.00% |
 | `script_victory` | 23 / 23 | 100.00% | 100.00% |
 | `scroll_menu` | 29 / 29 | 100.00% | 100.00% |
-| `scrollbar` | 42 / 43 | 97.88% | 97.88% |
+| `scrollbar` | 43 / 43 | 100.00% | 100.00% |
 | `scrollbar_bitmaps` | 4 / 4 | 100.00% | 100.00% |
 | `select_skill_from_set` | 2 / 2 | 100.00% | 100.00% |
 | `shared_file` | 10 / 10 | 100.00% | 100.00% |
@@ -215,6 +218,7 @@
 | `strip_resource_name` | 5 / 5 | 100.00% | 100.00% |
 | `surface_description` | 5 / 5 | 100.00% | 100.00% |
 | `table` | 5 / 5 | 100.00% | 100.00% |
+| `terrain` | 240 / 242 | 99.42% | 99.42% |
 | `text_edit_window` | 16 / 16 | 100.00% | 100.00% |
 | `text_window` | 30 / 30 | 100.00% | 100.00% |
 | `thread` | 8 / 8 | 100.00% | 100.00% |
@@ -225,6 +229,7 @@
 | `town_school_skills` | 5 / 5 | 100.00% | 100.00% |
 | `town_type` | 2 / 2 | 100.00% | 100.00% |
 | `town_type_set` | 3 / 3 | 100.00% | 100.00% |
+| `transition_coordinates` | 3 / 3 | 100.00% | 100.00% |
 | `transition_mask` | 21 / 21 | 100.00% | 100.00% |
 | `transitions` | 35 / 35 | 100.00% | 100.00% |
 | `triggerable_event` | 4 / 4 | 100.00% | 100.00% |

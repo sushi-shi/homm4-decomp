@@ -2135,3 +2135,13 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "adv_dwelling"
 source = "src/game/adv_dwelling.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_artifact"
+source = "src/game/adv_artifact.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_artifact_pile"
+source = "src/game/adv_artifact_pile.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

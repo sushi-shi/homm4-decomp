@@ -277,6 +277,10 @@ public:
 	{
 		return m_tiles.get(point);
 	}
+	t_adventure_tile const& operator[](t_level_map_point_2d point) const
+	{
+		return get_adv_tile(point);
+	}
 	bool is_open(t_adv_map_point const& point, t_creature_array const& army) const // to the army
 	{
 		t_adventure_tile const& tile = get_adv_tile(point);
@@ -309,7 +313,11 @@ public:
 	t_artifact_type             get_random_potion();
 	t_spell                     get_random_parchment(int level); // the spell of a parchment or a scroll
 	void                        reuse(t_artifact_type artifact); // it can be found again
-	t_artifact_type             get_random_artifact(t_artifact_level const* levels, int count);
+	void                        use_artifact(t_artifact_type artifact)
+	{
+		m_used_artifacts.set(artifact);
+	}
+	t_artifact_type             get_random_artifact(t_artifact_type const* artifacts, int count);
 	int get_local_player_number() const
 	{
 		return m_local_player;
@@ -518,7 +526,8 @@ private:
 	char                                  m_unknown_9f8[8];
 	t_triggerable_event_vector            m_triggerable_events;
 	t_continuous_event_vector             m_continuous_events;
-	char                                  m_unknown_a20[0x48];
+	t_artifact_set                        m_used_artifacts; // they are not found again before all others were
+	char                                  m_unknown_a40[0x28];
 	t_isometric_vertex_map<t_adventure_tile_vertex> m_vertices;
 	std::string                           m_victory_condition_strings[k_player_color_count];
 };

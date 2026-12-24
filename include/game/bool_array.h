@@ -31,7 +31,9 @@ public:
 	}
 	bool operator[](int index) const // false for what it does not have
 	{
-		return index < size() && begin()[index];
+		if (index >= size())
+			return false;
+		return begin()[index];
 	}
 
 	bool read(std::streambuf& stream);

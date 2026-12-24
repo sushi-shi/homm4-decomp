@@ -252,21 +252,25 @@ void t_quest_origin_site::place(t_adventure_map& map, t_adv_map_point const& poi
 
 inline void t_quest_origin_site::set_visited(t_player_color color, bool visited)
 {
+	assert(color >= 0 && color < k_player_color_count);
 	m_visited.set(color, visited);
 }
 
 inline bool t_quest_origin_site::get_visited(t_player_color color) const
 {
+	assert(color >= 0 && color < k_player_color_count);
 	return m_visited.test(color);
 }
 
 inline void t_quest_origin_site::set_completed(t_player_color color, bool completed)
 {
+	assert(color >= 0 && color < k_player_color_count);
 	m_completed.set(color, completed);
 }
 
 inline bool t_quest_origin_site::get_completed(t_player_color color) const
 {
+	assert(color >= 0 && color < k_player_color_count);
 	return m_completed.test(color);
 }
 

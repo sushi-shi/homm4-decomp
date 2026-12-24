@@ -54,6 +54,7 @@ void t_school_of_magic::activate_trigger(t_army* army, t_adv_map_point const& po
 	bool                 are_dead = true;
 	t_creature_array*    creatures = &army->get_creatures();
 	std::string          name;
+	t_hero*              hero;
 	bool                 has_heroes;
 	int                  i;
 
@@ -100,7 +101,7 @@ void t_school_of_magic::activate_trigger(t_army* army, t_adv_map_point const& po
 	has_heroes = false;
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
-		t_hero* hero = (*creatures)[i].get_hero();
+		hero = (*creatures)[i].get_hero();
 
 		if (hero == 0)
 			continue;

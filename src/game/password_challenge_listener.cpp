@@ -85,9 +85,21 @@ bool t_password_challenge_listener::process_message(t_counted_ptr<t_network_mess
 
 		switch (message->get_type())
 		{
-		case k_message_password_canceled:
-			cancel();
+		case k_message_player_left:
+		{
+			unsigned long         player_id = get<unsigned long>(*message);
+			t_entry_map::iterator entry;
+
+			for (entry = m_entries.begin(); entry != m_entries.end(); entry++)
+			{
+				if (entry->second.network_id == player_id)
+				{
+					cancel();
+					break;
+				}
+			}
 			break;
+		}
 		case k_message_password_entered:
 		{
 			t_player_color        color = t_player_color(get<unsigned char>(*message));
@@ -113,21 +125,9 @@ bool t_password_challenge_listener::process_message(t_counted_ptr<t_network_mess
 			}
 			return true;
 		}
-		case k_message_player_left:
-		{
-			unsigned long         player_id = get<unsigned long>(*message);
-			t_entry_map::iterator entry;
-
-			for (entry = m_entries.begin(); entry != m_entries.end(); entry++)
-			{
-				if (entry->second.network_id == player_id)
-				{
-					cancel();
-					break;
-				}
-			}
+		case k_message_password_canceled:
+			cancel();
 			break;
-		}
 		}
 	}
 	catch (...)

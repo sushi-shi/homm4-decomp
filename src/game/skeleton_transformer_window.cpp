@@ -306,7 +306,9 @@ void t_skeleton_transformer_window::do_transform(t_creature_array* army, int ind
 		new_number = number;
 	if (new_number > 0)
 	{
-		get_combat_sound(*creature, k_combat_actor_action_die)->play(get_sound_volume(), false, false);
+		t_cached_ptr<t_sound> sound = get_combat_sound(*creature, k_combat_actor_action_die);
+
+		sound->play(get_sound_volume(), false, false);
 		army->clear(index);
 		army->add(new_type, new_number, index);
 
@@ -360,4 +362,11 @@ void t_skeleton_transformer_window::max_click(t_button* button)
 void t_skeleton_transformer_window::close_click(t_button* button)
 {
 	close(true);
+}
+
+// Folded with t_scenario_info_window::close_dialog.
+void t_skeleton_transformer_window::close_dialog()
+{
+	if (is_open())
+		close_click(0);
 }

@@ -96,6 +96,7 @@ t_quest_origin_site::t_quest_origin_site(t_stationary_adventure_object const& ot
 	: t_stationary_adventure_object(other), m_triggered_script(new t_script_action<k_script_sequence>),
 	  m_completion_condition(new t_script_boolean_expression<k_expression_false>)
 {
+	m_visited.reset();
 }
 
 inline t_abstract_script_boolean_expression const& t_quest_origin_site::get_completion_condition() const
@@ -397,6 +398,14 @@ void t_quest_origin_site::update_state()
 	t_stationary_adventure_object::update_state();
 	if (m_map != 0)
 		m_map->record_update_event(this, false);
+}
+
+// Folded with t_creature_bank::on_event_record_start.
+void t_quest_origin_site::on_event_record_start()
+{
+	t_stationary_adventure_object::on_event_record_start();
+	if (m_map != 0 && m_map->get_saved_game_version() >= 0 && m_map->get_saved_game_version() < 54)
+		m_map->cache_adventure_object_state(this);
 }
 
 int t_quest_gate::get_version() const

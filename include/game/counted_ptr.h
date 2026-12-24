@@ -149,6 +149,10 @@ public:
 	{
 		return static_cast<t_counted_const_ptr&>(t_counted_ptr_base::operator=(object));
 	}
+	t_counted_const_ptr& operator=(t_counted_ptr<t_type> const& other)
+	{
+		return static_cast<t_counted_const_ptr&>(t_counted_ptr_base::operator=(other));
+	}
 	t_counted_const_ptr& operator=(t_counted_const_ptr const& other)
 	{
 		return static_cast<t_counted_const_ptr&>(t_counted_ptr_base::operator=(other));

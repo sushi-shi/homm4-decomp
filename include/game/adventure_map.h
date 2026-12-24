@@ -199,7 +199,7 @@ public:
 	// What is left of the data of the map before while the map is read, later the data for the next map.
 	void                            add_deletion_marker(std::string const& name, t_adv_map_point const& point);
 	t_counted_ptr<t_carryover_data> build_carry_out_data(); // stores it first if that has not happened
-	t_counted_ptr<t_carryover_data> get_carry_in_data();
+	t_counted_const_ptr<t_carryover_data> get_carry_in_data();
 	int             get_new_single_use_id()
 	{
 		return m_next_single_use_id++;
@@ -338,7 +338,7 @@ public:
 	}
 	bool read_from_map(std::streambuf& stream, t_campaign_file_ref const& campaign, int map_number,
 	                   bool is_multi_scenario, bool can_choose_position, t_progress_handler* handler, t_player_setup const* setups,
-	                   t_difficulty difficulty, int unknown_9f8, t_counted_ptr<t_carryover_data> carryover_data,
+	                   t_difficulty difficulty, int unknown_9f8, t_counted_const_ptr<t_carryover_data> carryover_data,
 	                   bool guards_can_move, bool unknown_618);
 	void                              add_magi_eye(t_adv_magi_eye& eye);
 	void                              add_gateway(t_counted_ptr<t_gateway> const& gateway);
@@ -472,7 +472,7 @@ public:
 	}
 	t_adventure_tile const& operator[](t_level_map_point_2d point) const
 	{
-		return get_adv_tile(point);
+		return m_tiles.get(point);
 	}
 	bool is_blocked(t_adv_map_point const& point) const
 	{
@@ -778,7 +778,7 @@ private:
 	t_caravan_set                         m_caravans;
 	t_artifact_set                        m_carry_in_artifacts; // that the heroes of the map before may keep
 	t_artifact_set                        m_carry_out_artifacts;
-	t_counted_ptr<t_carryover_data>       m_carry_in_data;  // as it came from the map before
+	t_counted_const_ptr<t_carryover_data> m_carry_in_data;  // as it came from the map before
 	t_counted_ptr<t_carryover_data>       m_carry_out_data; // what is left of it, and at the end what goes on
 	bool                                  m_is_carry_out_data_stored;
 	std::bitset<k_obelisk_color_count>    m_obelisk_completed; // the puzzles

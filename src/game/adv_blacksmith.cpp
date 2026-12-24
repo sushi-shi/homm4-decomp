@@ -163,7 +163,7 @@ void t_adv_blacksmith_base::visit(t_hero* hero)
 }
 
 VA(0x00436750, 0x9)
-float t_adv_blacksmith::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_adv_blacksmith_base::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
 {
 	return 0;
 }

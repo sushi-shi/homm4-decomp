@@ -601,6 +601,13 @@ void t_blacksmith_window::close_click(t_button* button)
 	close(true);
 }
 
+// Folded with t_scenario_info_window::close_dialog.
+void t_blacksmith_window::close_dialog()
+{
+	if (is_open())
+		close_click(0);
+}
+
 VA(0x0059e300, 0xc3)
 void t_blacksmith_window::unknown_10()
 {

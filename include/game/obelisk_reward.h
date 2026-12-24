@@ -22,7 +22,7 @@ class t_obelisk_reward : public t_counted_object, private t_uncopyable
 public:
 	virtual void add_to_basic_dialog(t_basic_dialog& dialog);
 	virtual void give_reward(t_army* army);
-	virtual bool write(std::streambuf& stream) const;
+	virtual bool write(std::streambuf& stream) const = 0;
 
 	static t_counted_ptr<t_obelisk_reward> read(std::streambuf& stream);
 	static t_counted_ptr<t_obelisk_reward> read_from_map(std::streambuf& stream);

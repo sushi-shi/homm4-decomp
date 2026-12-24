@@ -38,6 +38,8 @@ public:
 		return m_hero;
 	}
 
+	virtual void close_dialog();
+
 protected:
 	void cancel_clicked();
 	void hero_selection_change(t_creature_stack* stack);

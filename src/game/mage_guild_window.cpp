@@ -121,6 +121,7 @@ t_mage_guild_window::t_mage_guild_window(t_town const* town, t_army const* army,
 	create_buttons(position);
 	create_spell_icons();
 	create_labels();
+	create_detail_page();
 	create_hero_icons();
 	m_page = 1;
 	change_spell_set_visibility(false);
@@ -136,6 +137,13 @@ t_mage_guild_window::t_mage_guild_window(t_town const* town, t_army const* army,
 void t_mage_guild_window::close_click(t_button* button)
 {
 	close(true);
+}
+
+// Folded with t_scenario_info_window::close_dialog.
+void t_mage_guild_window::close_dialog()
+{
+	if (is_open())
+		close_click(0);
 }
 
 DATA(0x00abdfa0)
@@ -255,6 +263,11 @@ void t_mage_guild_window::create_labels()
 	text_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 }
 
+// Dead in retail (never reached): it is empty, as in the debug build of 2002.
+void t_mage_guild_window::create_detail_page()
+{
+}
+
 VA(0x00762350, 0x559)
 void t_mage_guild_window::create_hero_icons()
 {
@@ -266,8 +279,7 @@ void t_mage_guild_window::create_hero_icons()
 	int             i;
 
 	layer = m_frame_bitmaps->find("hero_frame");
-	rect = layer->get_rect();
-	origin = rect.top_left();
+	origin = layer->get_rect().top_left();
 	rect = m_frame_bitmaps->find("hero_portrait")->get_rect();
 	portrait_origin = rect.top_left() - origin;
 	text_rect = m_frame_bitmaps->find("hero_text")->get_rect() - origin;
@@ -329,8 +341,9 @@ void t_mage_guild_window::create_spell_icons()
 			column = 2;
 
 		int index = counts[level - 1][column]++;
+		int position = k_spell_positions[level - 1][column][index];
 
-		name = format_string("level_%i_frame_%i", level, k_spell_positions[level - 1][column][index]);
+		name = format_string("level_%i_frame_%i", level, position);
 		layer = m_bitmaps->find(name);
 		if (layer == 0)
 			continue;

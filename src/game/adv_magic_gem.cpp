@@ -3,6 +3,7 @@
 #include "adv_magic_gem.h"
 
 #include "adventure_frame.h"
+#include "adventure_map.h"
 #include "adventure_sounds.h"
 #include "ai_value.h"
 #include "army.h"
@@ -36,7 +37,7 @@ static float value_of_gem(t_creature_stack const& stack, t_magic_gem_type type)
 			case k_opal_of_magic:
 				return ai_value_of_additional_spell_points(hero, 6);
 			case k_sapphire_of_health:
-				return ai_value_of_additional_hit_points(&stack, 12);
+				return ai_value_of_additional_hit_points(hero, 12);
 			case k_ruby_of_offense:
 				return ai_value_of_additional_damage(&stack, 2, 4);
 			case k_emerald_of_speed:
@@ -64,8 +65,8 @@ void t_adv_magic_gem::activate_trigger(t_army* army, t_adv_map_point const& poin
 		return;
 
 	bool                 is_human = !player->is_computer();
-	std::vector<t_hero*> heroes;
 	t_hero*              best_hero = 0;
+	std::vector<t_hero*> heroes;
 	float                best_value = 0.0f;
 	bool                 has_heroes = false;
 	int                  i;
@@ -102,8 +103,9 @@ void t_adv_magic_gem::activate_trigger(t_army* army, t_adv_map_point const& poin
 	}
 	if (!has_heroes)
 	{
-		std::string text = get_text("no heroes");
+		std::string text;
 
+		text = get_text("no heroes");
 		if (yes_no_dialog(text, get_dialog_bottom(point), false))
 			destroy();
 		return;
@@ -144,7 +146,8 @@ float t_adv_magic_gem::ai_value(t_adventure_ai const& ai, t_creature_array const
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
-		float value = value_of_gem(army[i], m_type);
+		t_creature_stack const& stack = army[i];
+		float                   value = value_of_gem(stack, m_type);
 
 		if (value > best_value)
 			best_value = value;

@@ -671,9 +671,7 @@ void t_armageddon::begin_remote_casting(t_combat_target_list const& targets)
 VA(0x00718ca0, 0xb2)
 void t_armageddon::initiate_remote_casting()
 {
-	t_combat_target_list targets;
-
-	net_send_spell(targets);
+	net_send_spell(t_combat_target_list());
 }
 
 VA(0x00718d60, 0x162)

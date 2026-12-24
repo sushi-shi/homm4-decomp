@@ -56,6 +56,7 @@ public:
 	virtual bool            is_triggered_by(t_creature_array const& army) const;
 	virtual void            on_combat_end(t_army* army, t_combat_result result, t_creature_array* losses,
 	                                      t_adventure_frame* frame);
+	virtual void            on_event_record_start();
 	virtual void            place(t_adventure_map& map, t_adv_map_point const& point);
 	virtual bool            preplacement(t_adventure_map& map, int pass);
 	virtual void            process_new_day();

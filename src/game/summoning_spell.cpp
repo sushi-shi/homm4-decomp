@@ -1,7 +1,6 @@
 #include "precompiled.h"
 #include "summoning_spell.h"
 
-#include <iostream>
 #include <stdlib.h>
 
 #include "abstract_combat_ai_spell_action.h"
@@ -299,9 +298,7 @@ double t_summoning_spell::get_cancel_weight(t_combat_creature const& target) con
 VA(0x0087caf0, 0xb2)
 void t_summoning_spell::initiate_remote_casting()
 {
-	t_combat_target_list targets;
-
-	net_send_spell(targets);
+	net_send_spell(t_combat_target_list());
 }
 
 namespace

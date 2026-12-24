@@ -16,6 +16,7 @@
 #include "creature.h"
 #include "creature_traits.h"
 #include "dialog_creature_portal.h"
+#include "enum_operators.h"
 #include "external_string.h"
 #include "font.h"
 #include "format_string.h"
@@ -32,13 +33,13 @@
 #include "sound_configurations.h"
 #include "standard_fonts.h"
 #include "text_window.h"
+#include "tile_size.h"
 #include "town.h"
 #include "town_window.h"
 #include "windows_game.h"
 
 #include "va.h"
 
-#include <iostream>
 
 extern t_external_string const k_hotkey_buy;
 extern t_external_string const k_text_infinity_abbreviation;
@@ -606,4 +607,11 @@ void t_castle_window::purchase_all_click(t_button* button)
 void t_castle_window::close_click(t_button* button)
 {
 	close(true);
+}
+
+// Folded with t_scenario_info_window::close_dialog.
+void t_castle_window::close_dialog()
+{
+	if (is_open())
+		close_click(0);
 }

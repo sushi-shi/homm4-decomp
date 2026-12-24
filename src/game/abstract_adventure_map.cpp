@@ -11,8 +11,11 @@
 #include "external_string.h"
 #include "footprint.h"
 #include "isometric_map.h"
-#include "metatile_texture.h"
 #include "static_vector.h"
+#include "tile_size.h"
+#include "transition_coordinates.h"
+#include "transition_mask.h"
+#include "transitions.h"
 #include "va.h"
 
 // The objects are found by the part of the view that they are drawn in: the view is divided into cells, and each cell has a
@@ -195,20 +198,26 @@ namespace
 	VA(0x004052a0, 0xa1)
 	t_adventure_map_view_cell& t_adventure_map_view_cell_grid::get(t_screen_point const& point)
 	{
-		t_screen_point block(point);
+		t_screen_point offset = point - m_top_left;
 		t_screen_point cell;
 
-		block -= m_top_left;
-		cell.x = block.x % k_block_size;
-		cell.y = block.y % k_block_size;
-		block.x /= k_block_size;
-		block.y /= k_block_size;
-		assert(block.x >= 0 && block.y >= 0 && block.x < m_width);
+		cell.x = offset.x % k_block_size;
+		cell.y = offset.y % k_block_size;
+		offset.x /= k_block_size;
+		offset.y /= k_block_size;
 
-		int index = block.y * m_width + block.x;
+		int row_start = offset.y * m_width;
 
-		assert(index < m_blocks->size());
-		return (*(*m_blocks)[index])[cell.y][cell.x];
+		assert(offset.x >= 0);
+		assert(row_start >= 0);
+		assert(offset.x < m_width);
+		assert(row_start < m_blocks->size());
+		assert(cell.x >= 0);
+		assert(cell.y >= 0);
+
+		t_block& block = *(*m_blocks)[row_start + offset.x];
+
+		return block[cell.y][cell.x];
 	}
 
 	t_adventure_map_view_cell const& t_adventure_map_view_cell_grid::get(t_screen_point const& point) const
@@ -316,6 +325,33 @@ int const* t_adventure_map_view_cell::shadow_insert(int object_id)
 	std::vector<int>& new_shadows = *m_shadows;
 
 	return new_shadows.insert(new_shadows.begin() + index, object_id);
+}
+
+// A tile of water is land too if the land next to it reaches far enough into it.
+VA(0x00405350, 0x96)
+bool t_abstract_adventure_tile::is_land() const
+{
+	if (get_terrain() != k_terrain_water && get_terrain() != k_terrain_river)
+		return true;
+
+	std::vector<t_terrain_transition> const& transitions = get_terrain_transition_vector();
+	int                                      sides = 0;
+	int                                      i = transitions.size();
+
+	while (i--)
+	{
+		t_terrain_type terrain = transitions[i].get_terrain();
+
+		if (terrain != k_terrain_water && terrain != k_terrain_river)
+		{
+			t_terrain_transition transition = transitions[i];
+			int                  code = translate_transition_code(g_transition_masks[transition.get_mask_set()][transition.get_id()].get_code());
+
+			if (code <= 255) // no corner
+				sides |= code;
+		}
+	}
+	return is_land_transition_code(sides);
 }
 
 VA(0x004053f0, 0x9b)

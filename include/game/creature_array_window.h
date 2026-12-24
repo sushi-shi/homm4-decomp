@@ -149,6 +149,8 @@ public:
 	void toggle_highlight(int slot);
 	void update(bool dragging);
 
+	virtual void on_close();
+
 protected:
 	// A bar with a border.
 	struct t_bar_graph

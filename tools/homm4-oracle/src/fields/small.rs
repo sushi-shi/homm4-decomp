@@ -124,9 +124,9 @@ impl Fields {
         self.number("obstacles", obstacles.len());
         for Obstacle { name, model } in obstacles.iter() {
             self.text("name", name);
-            let Model { version, rows, columns, height, frames_per_second, underlay, behaviour } = model;
-            self.number("version", version);
-            self.numbers("size", [rows, columns, height]);
+            let Model { rows, columns, height, frames_per_second, underlay, behaviour, .. } = model;
+            self.numbers("footprint", [rows, columns]);
+            self.number("height", height);
             self.number("frames per second", frames_per_second);
             self.flag("underlay", underlay);
             let Some(behaviour) = behaviour else { continue };
@@ -135,7 +135,7 @@ impl Fields {
             self.flag("can be summoned", behaviour.can_be_summoned);
             self.flag("hinders movement", behaviour.hinders_movement);
             self.flag("obscures vision", behaviour.obscures_vision);
-            self.number("kind", behaviour.kind);
+            self.number("type", behaviour.kind);
             self.text("keyword", behaviour.keyword);
         }
         Ok(())

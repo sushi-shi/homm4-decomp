@@ -614,6 +614,11 @@ source = "src/game/bitmap_group.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "animation"
+source = "src/game/animation.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "battlefield_preset_map"
 source = "src/game/battlefield_preset_map.cpp"
 flags = "game_o2_ob2_mt_gx_gr"

@@ -21,7 +21,7 @@ use crate::{refuse, Error, Layer, Layers, Point, Refusal};
 pub struct Animation<'a> {
     /// The pictures.
     pub layers: Layers<'a>,
-    /// The number of its version. Above 10 the game reads nothing behind it, and accepts the animation.
+    /// The number of its version. Above 10 the game reads nothing behind it, and shows each layer once.
     pub version: u16,
     /// Milliseconds that a frame is shown. 0 when the version is above 10.
     pub delay: u16,
@@ -36,7 +36,7 @@ pub struct Animation<'a> {
 enum Order<'a> {
     /// The file gives no order: each layer once.
     Each(usize),
-    /// Four bytes for each frame. None when the version is above 10.
+    /// Four bytes for each frame.
     Given(&'a [u8]),
 }
 
@@ -48,7 +48,7 @@ impl<'a> Animation<'a> {
     pub fn read(reader: &mut Reader<'a>) -> Result<Self, Error> {
         let layers = Layers::read(reader)?;
         let version = reader.u16()?;
-        let mut animation = Self { layers, version, delay: 0, base: (None, None), order: Order::Given(&[]) };
+        let mut animation = Self { layers, version, delay: 0, base: (None, None), order: Order::Each(layers.len()) };
         if version > 10 {
             return Ok(animation);
         }

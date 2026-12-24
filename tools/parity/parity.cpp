@@ -35,6 +35,7 @@
 #define private public
 #define protected public
 #include "adv_actor_model_definition.h"
+#include "animation.h"
 #include "battlefield_preset_map.h"
 #include "bitmap_group_24.h"
 #include "bitmap_raw.h"
@@ -109,6 +110,12 @@ namespace
 		for (int i = 0; i < count; i++)
 			fprintf(g_fields, " %d", values[i]);
 		fprintf(g_fields, "\n");
+	}
+
+	// The game reads a bool as the byte that the file has and only asks whether it is 0.
+	void flag(char const* label, bool const& value)
+	{
+		number(label, *reinterpret_cast<unsigned char const*>(&value) != 0);
 	}
 
 	void text(char const* label, std::string const& value)
@@ -221,7 +228,8 @@ namespace
 	}
 
 	// The rows as the file has them: two numbers of 16 bits, left and right, and one of 32 bits, the offset. A layer
-	// without rows has none of the blocks; one with less than 4 bits of transparency only the first two.
+	// without rows has none of the blocks; one with less than 4 bits of transparency only the first two. The game may keep
+	// one more byte of the last one, which it neither uses nor always sets.
 	void show(t_bitmap_layer_24 const& layer)
 	{
 		int height = layer.get_height();
@@ -239,7 +247,7 @@ namespace
 		if (layer.m_alpha_depth < 4)
 			return;
 		block("alpha", layer.m_alpha_mask.get(), (size + 1) >> 1);
-		block("block alpha", layer.m_block_alpha.get(), (size + 0x83) >> 7);
+		block("block alpha", layer.m_block_alpha.get(), (size + 0x7f) >> 7);
 	}
 
 	// In the order of the game, which sorts the layers by name.
@@ -257,6 +265,27 @@ namespace
 		if (!group.read(stream))
 			return false;
 		show(group);
+		return true;
+	}
+
+	// Without version the file has only the delay behind the layers, and the game loses it. The rest is what the game
+	// sets for it. The same goes for the place in version 1.
+	bool read_animation(std::streambuf& stream)
+	{
+		t_animation_24 animation;
+
+		if (!animation.read(stream))
+			return false;
+		show(animation);
+		number("frame delay", animation.m_frame_delay);
+		number("frames", animation.m_frame_order.size());
+		numbers("order", animation.m_frame_order.size(), animation.m_frame_order.begin());
+		flag("base x is valid", animation.m_x_is_valid);
+		if (animation.m_x_is_valid)
+			number("base x", animation.m_base_point.x);
+		flag("base y is valid", animation.m_y_is_valid);
+		if (animation.m_y_is_valid)
+			number("base y", animation.m_base_point.y);
 		return true;
 	}
 
@@ -360,12 +389,12 @@ namespace
 		numbers("footprint", 2, &model.m_footprint_size.row);
 		number("height", model.m_height);
 		number("frames per second", model.m_frames_per_second);
-		number("underlay", model.m_is_underlay);
-		number("blocks movement", model.m_blocks_movement);
-		number("can be destroyed", model.m_can_be_destroyed);
-		number("can be summoned", model.m_can_be_summoned);
-		number("hinders movement", model.m_hinders_movement);
-		number("obscures vision", model.m_obscures_vision);
+		flag("underlay", model.m_is_underlay);
+		flag("blocks movement", model.m_blocks_movement);
+		flag("can be destroyed", model.m_can_be_destroyed);
+		flag("can be summoned", model.m_can_be_summoned);
+		flag("hinders movement", model.m_hinders_movement);
+		flag("obscures vision", model.m_obscures_vision);
 		number("type", model.m_type);
 		text("keyword", get_obstacle_keyword(model.m_type));
 	}
@@ -420,6 +449,7 @@ namespace
 
 	t_reader const k_readers[] = {
 		{ "adv_actor", read_adv_actor },
+		{ "animation", read_animation },
 		{ "battlefield_preset_map", read_battlefield_preset_map },
 		{ "bitmap_raw", read_bitmap_raw },
 		{ "castle", read_castle },

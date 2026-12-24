@@ -1328,108 +1328,109 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 
 				if (start_y < draw_rect.bottom && stop_y > draw_rect.top && height > 0)
 				{
-					int start_row = (32 - column - 1) / 2;
-					int texture_height = 32 - start_row * 2 - 1;
+				int start_row = (32 - column - 1) / 2;
+				int texture_height = 32 - start_row * 2 - 1;
 
-					unsigned char const* source_ptr = source.get_column_ptr(column);
-					bool is_transparent = true;
-					int light_step = (bottom_light - top_light) / height;
-					int pixel_light = top_light;
-					int count = *source_ptr++;
-					int y;
-					int error;
+				unsigned char const* source_ptr = source.get_column_ptr(column);
+				bool is_transparent = true;
+				int light_step = (bottom_light - top_light) / height;
+				int pixel_light = top_light;
+				int count = *source_ptr++;
+				int y;
+				int error;
 
-					if (start_y > draw_rect.top)
+				if (start_y > draw_rect.top)
+				{
+					y = start_y;
+					error = height;
+				}
+				else
+				{
+					y = draw_rect.top;
+
+					int skipped = y - start_y;
+
+					pixel_light += skipped * light_step;
+
+					int source_skipped = skipped * texture_height / height;
+
+					column_mask >>= source_skipped;
+					if (column_mask == 0)
+						goto next_left_column;
+					error = (source_skipped + 1) * height - skipped * texture_height;
+					while (true)
 					{
-						y = start_y;
-						error = height;
+						if (count > source_skipped)
+						{
+							if (!is_transparent)
+								source_ptr += source_skipped;
+							count -= source_skipped;
+							break;
+						}
+						if (!is_transparent)
+							source_ptr += count;
+						source_skipped -= count;
+						count = *source_ptr++;
+						is_transparent = !is_transparent;
+					}
+				}
+				bool is_odd_row = ((y - pos.y) & 1) != 0;
+				unsigned short* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column;
+				int row_stop = stop_y < draw_rect.bottom ? stop_y : draw_rect.bottom;
+				int row_count = row_stop - y;
+
+				while (true)
+				{
+					if (is_transparent)
+					{
+						column_mask >>= count;
+						error += count * height;
+						if (error > height)
+						{
+							int rows = (error - height + texture_height - 1) / texture_height;
+
+							if (rows > 0)
+							{
+								error -= rows * texture_height;
+								dest_ptr = bitmap.advance_line(dest_ptr, rows);
+								pixel_light += rows * light_step;
+								is_odd_row = ((rows + is_odd_row) & 1) != 0;
+								row_count -= rows;
+							}
+						}
 					}
 					else
 					{
-						y = draw_rect.top;
-
-						int skipped = y - start_y;
-
-						pixel_light += skipped * light_step;
-
-						int source_skipped = skipped * texture_height / height;
-
-						error = (source_skipped + 1) * height - skipped * texture_height;
-						column_mask >>= source_skipped;
-						while (true)
+						for (int i = count; i > 0; i--)
 						{
-							if (count > source_skipped)
+							while (error > 0)
 							{
-								if (!is_transparent)
-									source_ptr += source_skipped;
-								count -= source_skipped;
-								break;
+								if (column_mask & 1)
+									*dest_ptr = do_apply_lighting(palette[*source_ptr], pixel_light, is_odd_row, is_odd_column);
+								row_count--;
+								if (row_count <= 0)
+									break;
+								dest_ptr = bitmap.advance_line(dest_ptr);
+								pixel_light += light_step;
+								is_odd_row = !is_odd_row;
+								error -= texture_height;
 							}
-							if (!is_transparent)
-								source_ptr += count;
-							source_skipped -= count;
-							count = *source_ptr++;
-							is_transparent = !is_transparent;
+							if (row_count <= 0)
+								break;
+							source_ptr++;
+							column_mask >>= 1;
+							error += height;
 						}
 					}
-					if (column_mask != 0)
-					{
-						bool is_odd_row = ((y - pos.y) & 1) != 0;
-						unsigned short* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column;
-						int row_stop = stop_y < draw_rect.bottom ? stop_y : draw_rect.bottom;
-						int row_count = row_stop - y;
-
-						while (true)
-						{
-							if (is_transparent)
-							{
-								column_mask >>= count;
-								error += count * height;
-								if (error > height)
-								{
-									int rows = (error - height + texture_height - 1) / texture_height;
-
-									if (rows > 0)
-									{
-										error -= rows * texture_height;
-										dest_ptr = bitmap.advance_line(dest_ptr, rows);
-										pixel_light += rows * light_step;
-										is_odd_row = ((rows + is_odd_row) & 1) != 0;
-										row_count -= rows;
-									}
-								}
-							}
-							else
-							{
-								for (int i = count; i > 0; i--)
-								{
-									while (error > 0)
-									{
-										if (column_mask & 1)
-											*dest_ptr = do_apply_lighting(palette[*source_ptr], pixel_light, is_odd_row, is_odd_column);
-										row_count--;
-										if (row_count <= 0)
-											break;
-										dest_ptr = bitmap.advance_line(dest_ptr);
-										pixel_light += light_step;
-										is_odd_row = !is_odd_row;
-										error -= texture_height;
-									}
-									if (row_count <= 0)
-										break;
-									source_ptr++;
-									column_mask >>= 1;
-									error += height;
-								}
-							}
-							if (row_count <= 0 || column_mask == 0)
-								break;
-							count = *source_ptr++;
-							is_transparent = !is_transparent;
-						}
-					}
+					if (row_count <= 0 || column_mask == 0)
+						break;
+					count = *source_ptr++;
+					is_transparent = !is_transparent;
+				}
 				}
 			}
+
+		next_left_column:
 			top_light += top_light_step;
 			bottom_light += bottom_light_step;
 			is_odd_column = !is_odd_column;
@@ -1464,108 +1465,109 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 
 				if (start_y < draw_rect.bottom && stop_y > draw_rect.top && height > 0)
 				{
-					int start_row = column / 2;
-					int texture_height = 32 - start_row * 2 - 1;
+				int start_row = column / 2;
+				int texture_height = 32 - start_row * 2 - 1;
 
-					unsigned char const* source_ptr = source.get_column_ptr(column + 32);
-					bool is_transparent = true;
-					int light_step = (bottom_light - top_light) / height;
-					int pixel_light = top_light;
-					int count = *source_ptr++;
-					int y;
-					int error;
+				unsigned char const* source_ptr = source.get_column_ptr(column + 32);
+				bool is_transparent = true;
+				int light_step = (bottom_light - top_light) / height;
+				int pixel_light = top_light;
+				int count = *source_ptr++;
+				int y;
+				int error;
 
-					if (start_y > draw_rect.top)
+				if (start_y > draw_rect.top)
+				{
+					y = start_y;
+					error = height;
+				}
+				else
+				{
+					y = draw_rect.top;
+
+					int skipped = y - start_y;
+
+					pixel_light += skipped * light_step;
+
+					int source_skipped = skipped * texture_height / height;
+
+					column_mask >>= source_skipped;
+					if (column_mask == 0)
+						goto next_right_column;
+					error = (source_skipped + 1) * height - skipped * texture_height;
+					while (true)
 					{
-						y = start_y;
-						error = height;
+						if (count > source_skipped)
+						{
+							if (!is_transparent)
+								source_ptr += source_skipped;
+							count -= source_skipped;
+							break;
+						}
+						if (!is_transparent)
+							source_ptr += count;
+						source_skipped -= count;
+						count = *source_ptr++;
+						is_transparent = !is_transparent;
+					}
+				}
+				bool is_odd_row = ((y - pos.y) & 1) != 0;
+				unsigned short* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column + 32;
+				int row_stop = stop_y < draw_rect.bottom ? stop_y : draw_rect.bottom;
+				int row_count = row_stop - y;
+
+				while (true)
+				{
+					if (is_transparent)
+					{
+						column_mask >>= count;
+						error += count * height;
+						if (error > height)
+						{
+							int rows = (error - height + texture_height - 1) / texture_height;
+
+							if (rows > 0)
+							{
+								error -= rows * texture_height;
+								dest_ptr = bitmap.advance_line(dest_ptr, rows);
+								pixel_light += rows * light_step;
+								is_odd_row = ((rows + is_odd_row) & 1) != 0;
+								row_count -= rows;
+							}
+						}
 					}
 					else
 					{
-						y = draw_rect.top;
-
-						int skipped = y - start_y;
-
-						pixel_light += skipped * light_step;
-
-						int source_skipped = skipped * texture_height / height;
-
-						error = (source_skipped + 1) * height - skipped * texture_height;
-						column_mask >>= source_skipped;
-						while (true)
+						for (int i = count; i > 0; i--)
 						{
-							if (count > source_skipped)
+							while (error > 0)
 							{
-								if (!is_transparent)
-									source_ptr += source_skipped;
-								count -= source_skipped;
-								break;
+								if (column_mask & 1)
+									*dest_ptr = do_apply_lighting(palette[*source_ptr], pixel_light, is_odd_row, is_odd_column);
+								row_count--;
+								if (row_count <= 0)
+									break;
+								dest_ptr = bitmap.advance_line(dest_ptr);
+								pixel_light += light_step;
+								is_odd_row = !is_odd_row;
+								error -= texture_height;
 							}
-							if (!is_transparent)
-								source_ptr += count;
-							source_skipped -= count;
-							count = *source_ptr++;
-							is_transparent = !is_transparent;
+							if (row_count <= 0)
+								break;
+							source_ptr++;
+							column_mask >>= 1;
+							error += height;
 						}
 					}
-					if (column_mask != 0)
-					{
-						bool is_odd_row = ((y - pos.y) & 1) != 0;
-						unsigned short* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column + 32;
-						int row_stop = stop_y < draw_rect.bottom ? stop_y : draw_rect.bottom;
-						int row_count = row_stop - y;
-
-						while (true)
-						{
-							if (is_transparent)
-							{
-								column_mask >>= count;
-								error += count * height;
-								if (error > height)
-								{
-									int rows = (error - height + texture_height - 1) / texture_height;
-
-									if (rows > 0)
-									{
-										error -= rows * texture_height;
-										dest_ptr = bitmap.advance_line(dest_ptr, rows);
-										pixel_light += rows * light_step;
-										is_odd_row = ((rows + is_odd_row) & 1) != 0;
-										row_count -= rows;
-									}
-								}
-							}
-							else
-							{
-								for (int i = count; i > 0; i--)
-								{
-									while (error > 0)
-									{
-										if (column_mask & 1)
-											*dest_ptr = do_apply_lighting(palette[*source_ptr], pixel_light, is_odd_row, is_odd_column);
-										row_count--;
-										if (row_count <= 0)
-											break;
-										dest_ptr = bitmap.advance_line(dest_ptr);
-										pixel_light += light_step;
-										is_odd_row = !is_odd_row;
-										error -= texture_height;
-									}
-									if (row_count <= 0)
-										break;
-									source_ptr++;
-									column_mask >>= 1;
-									error += height;
-								}
-							}
-							if (row_count <= 0 || column_mask == 0)
-								break;
-							count = *source_ptr++;
-							is_transparent = !is_transparent;
-						}
-					}
+					if (row_count <= 0 || column_mask == 0)
+						break;
+					count = *source_ptr++;
+					is_transparent = !is_transparent;
+				}
 				}
 			}
+
+		next_right_column:
 			top_light += top_light_step;
 			bottom_light += bottom_light_step;
 			is_odd_column = !is_odd_column;
@@ -1822,66 +1824,67 @@ void draw_adventure_tile(t_composite_tile_texture const& source,
 
 				if (start_y < draw_rect.bottom && stop_y > draw_rect.top && height > 0)
 				{
-					int start_row = (32 - column - 1) / 2;
-					int texture_height = 32 - start_row * 2 - 1;
+				int start_row = (32 - column - 1) / 2;
+				int texture_height = 32 - start_row * 2 - 1;
 
-					unsigned short const* source_ptr = source.get_column_ptr(column);
-					int light_step = (bottom_light - top_light) / height;
-					int pixel_light = top_light;
-					int y;
-					int error;
+				unsigned short const* source_ptr = source.get_column_ptr(column);
+				int light_step = (bottom_light - top_light) / height;
+				int pixel_light = top_light;
+				int y;
+				int error;
 
-					if (start_y > draw_rect.top)
+				if (start_y > draw_rect.top)
+				{
+					y = start_y;
+					error = 0;
+				}
+				else
+				{
+					y = draw_rect.top;
+
+					int skipped = y - start_y;
+
+					pixel_light += skipped * light_step;
+
+					error = skipped * texture_height;
+
+					int source_skipped = error / height;
+
+					column_mask >>= source_skipped;
+					if (column_mask == 0)
+						goto next_left_column;
+					error %= height;
+					source_ptr += source_skipped;
+				}
+				bool is_odd_row = ((y - pos.y) & 1) != 0;
+				unsigned short* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column;
+				int row_stop = stop_y < draw_rect.bottom ? stop_y : draw_rect.bottom;
+				int row_count = row_stop - y;
+
+				while (true)
+				{
+					if (column_mask & 1)
+						*dest_ptr = do_apply_lighting(*source_ptr, pixel_light, is_odd_row, is_odd_column);
+					row_count--;
+					if (row_count <= 0)
+						break;
+					dest_ptr = bitmap.advance_line(dest_ptr);
+					pixel_light += light_step;
+					is_odd_row = !is_odd_row;
+					error += texture_height;
+					while (error >= height)
 					{
-						y = start_y;
-						error = 0;
+						source_ptr++;
+						column_mask >>= 1;
+						error -= height;
 					}
-					else
-					{
-						y = draw_rect.top;
-
-						int skipped = y - start_y;
-
-						pixel_light += skipped * light_step;
-
-						error = skipped * texture_height;
-
-						int source_skipped = error / height;
-
-						error %= height;
-						source_ptr += source_skipped;
-						column_mask >>= source_skipped;
-					}
-					if (column_mask != 0)
-					{
-						bool is_odd_row = ((y - pos.y) & 1) != 0;
-						unsigned short* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column;
-						int row_stop = stop_y < draw_rect.bottom ? stop_y : draw_rect.bottom;
-						int row_count = row_stop - y;
-
-						while (true)
-						{
-							if (column_mask & 1)
-								*dest_ptr = do_apply_lighting(*source_ptr, pixel_light, is_odd_row, is_odd_column);
-							row_count--;
-							if (row_count <= 0)
-								break;
-							dest_ptr = bitmap.advance_line(dest_ptr);
-							pixel_light += light_step;
-							is_odd_row = !is_odd_row;
-							error += texture_height;
-							while (error >= height)
-							{
-								source_ptr++;
-								column_mask >>= 1;
-								error -= height;
-							}
-							if (column_mask == 0)
-								break;
-						}
-					}
+					if (column_mask == 0)
+						break;
+				}
 				}
 			}
+
+		next_left_column:
 			top_light += top_light_step;
 			bottom_light += bottom_light_step;
 			is_odd_column = !is_odd_column;
@@ -1916,66 +1919,67 @@ void draw_adventure_tile(t_composite_tile_texture const& source,
 
 				if (start_y < draw_rect.bottom && stop_y > draw_rect.top && height > 0)
 				{
-					int start_row = column / 2;
-					int texture_height = 32 - start_row * 2 - 1;
+				int start_row = column / 2;
+				int texture_height = 32 - start_row * 2 - 1;
 
-					unsigned short const* source_ptr = source.get_column_ptr(column + 32);
-					int light_step = (bottom_light - top_light) / height;
-					int pixel_light = top_light;
-					int y;
-					int error;
+				unsigned short const* source_ptr = source.get_column_ptr(column + 32);
+				int light_step = (bottom_light - top_light) / height;
+				int pixel_light = top_light;
+				int y;
+				int error;
 
-					if (start_y > draw_rect.top)
+				if (start_y > draw_rect.top)
+				{
+					y = start_y;
+					error = 0;
+				}
+				else
+				{
+					y = draw_rect.top;
+
+					int skipped = y - start_y;
+
+					pixel_light += skipped * light_step;
+
+					error = skipped * texture_height;
+
+					int source_skipped = error / height;
+
+					column_mask >>= source_skipped;
+					if (column_mask == 0)
+						goto next_right_column;
+					error %= height;
+					source_ptr += source_skipped;
+				}
+				bool is_odd_row = ((y - pos.y) & 1) != 0;
+				unsigned short* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column + 32;
+				int row_stop = stop_y < draw_rect.bottom ? stop_y : draw_rect.bottom;
+				int row_count = row_stop - y;
+
+				while (true)
+				{
+					if (column_mask & 1)
+						*dest_ptr = do_apply_lighting(*source_ptr, pixel_light, is_odd_row, is_odd_column);
+					row_count--;
+					if (row_count <= 0)
+						break;
+					dest_ptr = bitmap.advance_line(dest_ptr);
+					pixel_light += light_step;
+					is_odd_row = !is_odd_row;
+					error += texture_height;
+					while (error >= height)
 					{
-						y = start_y;
-						error = 0;
+						source_ptr++;
+						column_mask >>= 1;
+						error -= height;
 					}
-					else
-					{
-						y = draw_rect.top;
-
-						int skipped = y - start_y;
-
-						pixel_light += skipped * light_step;
-
-						error = skipped * texture_height;
-
-						int source_skipped = error / height;
-
-						error %= height;
-						source_ptr += source_skipped;
-						column_mask >>= source_skipped;
-					}
-					if (column_mask != 0)
-					{
-						bool is_odd_row = ((y - pos.y) & 1) != 0;
-						unsigned short* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column + 32;
-						int row_stop = stop_y < draw_rect.bottom ? stop_y : draw_rect.bottom;
-						int row_count = row_stop - y;
-
-						while (true)
-						{
-							if (column_mask & 1)
-								*dest_ptr = do_apply_lighting(*source_ptr, pixel_light, is_odd_row, is_odd_column);
-							row_count--;
-							if (row_count <= 0)
-								break;
-							dest_ptr = bitmap.advance_line(dest_ptr);
-							pixel_light += light_step;
-							is_odd_row = !is_odd_row;
-							error += texture_height;
-							while (error >= height)
-							{
-								source_ptr++;
-								column_mask >>= 1;
-								error -= height;
-							}
-							if (column_mask == 0)
-								break;
-						}
-					}
+					if (column_mask == 0)
+						break;
+				}
 				}
 			}
+
+		next_right_column:
 			top_light += top_light_step;
 			bottom_light += bottom_light_step;
 			is_odd_column = !is_odd_column;

@@ -1390,7 +1390,7 @@ public:
 };
 }
 
-// Not exact: the original has the state of one more empty text that is never used, and with it smaller budgets.
+// Not exact: four budgets; the end that is never reached was longer.
 VA(0x00772240, 0x5df)
 void t_main_menu::net_join(std::string const& player_name, t_network_address const& address, std::string const& password)
 {
@@ -1407,52 +1407,58 @@ void t_main_menu::net_join(std::string const& player_name, t_network_address con
 		ok_dialog(k_text_failed_connection, true, "", false);
 		return;
 	}
-	m_message_dialog = new t_basic_dialog(0);
-	m_message_dialog->set_text(k_text_establishing, k_justify_center);
-	m_message_dialog->add_cancel_button();
-	m_message_dialog->open(false);
-
-	int                                     result = m_message_dialog->run_modal(false);
-	t_owned_ptr<t_connection_result_holder> holder(new t_connection_result_holder);
-
-	switch (result)
+	else
 	{
-	case 0:
-		get_network_manager()->terminate();
-		return;
-	case k_result_invalid_password:
-		ok_dialog(k_text_invalid_password, true, "", false);
-		get_network_manager()->terminate();
-		return;
-	case k_result_failed:
-		ok_dialog(k_text_failed_connection, true, "", false);
-		get_network_manager()->terminate();
-		return;
-	default:
-		m_message_dialog = 0;
-		if (!manager->is_active())
-			return;
+		m_message_dialog = new t_basic_dialog(0);
+		m_message_dialog->set_text(k_text_establishing, k_justify_center);
+		m_message_dialog->add_cancel_button();
+		m_message_dialog->open(false);
 
-		t_counted_ptr<t_network_setup> setup = new t_network_setup(this);
+		int                                     result = m_message_dialog->run_modal(false);
+		t_owned_ptr<t_connection_result_holder> holder(new t_connection_result_holder);
 
-		holder.reset(0);
-		if (m_setup_message != 0)
+		switch (result)
 		{
-			setup->process_message(m_setup_message);
-			m_setup_message = 0;
-		}
-		if (!setup->run_modal(false))
-		{
+		case 0:
 			get_network_manager()->terminate();
 			return;
+		case k_result_invalid_password:
+			ok_dialog(k_text_invalid_password, true, "", false);
+			get_network_manager()->terminate();
+			return;
+		case k_result_failed:
+			ok_dialog(k_text_failed_connection, true, "", false);
+			get_network_manager()->terminate();
+			return;
+		default:
+			m_message_dialog = 0;
+			if (!manager->is_active())
+				return;
+
+			t_counted_ptr<t_network_setup> setup = new t_network_setup(this);
+
+			holder.reset(0);
+			if (m_setup_message != 0)
+			{
+				setup->process_message(m_setup_message);
+				m_setup_message = 0;
+			}
+			if (!setup->run_modal(false))
+			{
+				get_network_manager()->terminate();
+				return;
+			}
+			m_message_dialog = new t_basic_dialog(0);
+			m_message_dialog->set_text(k_text_awaiting_state, k_justify_center);
+			m_message_dialog->open(false);
+			m_message_dialog->run_modal(false);
+			m_message_dialog = 0;
+			return;
 		}
-		m_message_dialog = new t_basic_dialog(0);
-		m_message_dialog->set_text(k_text_awaiting_state, k_justify_center);
-		m_message_dialog->open(false);
-		m_message_dialog->run_modal(false);
-		m_message_dialog = 0;
-		return;
 	}
+
+	// Dead in retail (never reached): the exception states show an end with one object, and nothing more of it.
+	ok_dialog(k_text_failed_connection, true, "", false);
 }
 
 VA(0x00772850, 0x8)

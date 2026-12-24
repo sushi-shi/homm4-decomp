@@ -2972,24 +2972,25 @@ std::list<t_attackable_object*> t_battlefield::get_multi_attack_targets(t_combat
                                                                         int range, bool hits_friends, bool ignores_fire_resistance) const
 {
 	int                             size = attacker.get_footprint_size() + range * 2;
+	t_map_point_2d                  offset;
+	t_map_point_2d                  cell;
 	t_map_point_2d                  position = angle.position;
 	int                             arc = attacker.get_arc_attack();
 	std::list<t_attackable_object*> result;
 
 	result.push_back(const_cast<t_attackable_object*>(&target));
 
-	t_threat_footprint const& footprint = get_threat_footprint(size, get_direction(angle.angle), arc);
+	t_direction               direction = get_direction(angle.angle);
+	t_threat_footprint const& footprint = get_threat_footprint(size, direction, arc);
 
 	position -= t_map_point_2d(range, range);
-	for (int row = 0; row < size; row++)
+	for (offset.row = 0; offset.row < size; offset.row++)
 	{
-		for (int column = 0; column < size; column++)
+		for (offset.column = 0; offset.column < size; offset.column++)
 		{
-			if (!footprint[row][column])
+			if (!footprint[offset.row][offset.column])
 				continue;
-
-			t_map_point_2d cell(position.row + row, position.column + column);
-
+			cell = position + offset;
 			if (!is_valid(cell))
 				continue;
 
@@ -3000,19 +3001,25 @@ std::list<t_attackable_object*> t_battlefield::get_multi_attack_targets(t_combat
 
 			t_attackable_object* other = object->get_attackable_object();
 
-			if (!other->is_alive() || other == static_cast<t_attackable_object const*>(&attacker))
+			if (!other->is_alive())
 				continue;
-			if (!hits_friends && attacker.is_friendly(*other))
+			if (other == static_cast<t_attackable_object const*>(&attacker))
 				continue;
-			if (!ignores_fire_resistance && other->has_ability(k_ability_fire_resistance))
-				continue;
+			if (!hits_friends)
+				if (attacker.is_friendly(*other))
+					continue;
+			if (!ignores_fire_resistance)
+				if (other->has_ability(k_ability_fire_resistance))
+					continue;
 			if (other->is_active(k_spell_sanctuary))
 				continue;
-			if (std::find(result.begin(), result.end(), other) == result.end())
-				result.push_back(other);
+			if (std::find(result.begin(), result.end(), other) != result.end())
+				continue;
+			result.push_back(other);
 		}
 	}
 	return result;
+
 }
 
 VA(0x0056d0b0, 0x45)

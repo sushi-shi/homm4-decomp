@@ -1153,3 +1153,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "create_creature_button"
 source = "src/game/create_creature_button.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "creature_select_window"
+source = "src/game/creature_select_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

@@ -515,7 +515,6 @@ namespace
 
 	t_shroud_bitmap const& get_shroud_texture()
 	{
-		DATA(0x00ad3fa0)
 		static t_shroud_bitmap instance;
 
 		return instance;
@@ -1193,6 +1192,187 @@ namespace
 		int                    m_size;
 	};
 
+	// Copies a line into each row of a rectangle.
+	template <class t_pixel>
+	void bit_blt_horizontal_source(t_abstract_bitmap<t_pixel>& dest, t_screen_point dest_point, t_bitmap_1d<t_pixel> const& source,
+	                               int source_x, t_screen_point size)
+	{
+		clip_horizontal_source(t_screen_point(dest.get_width(), dest.get_height()), source.get_size(), dest_point, source_x, size);
+		if (size.x <= 0 || size.y <= 0)
+			return;
+
+		int            byte_count = size.x * sizeof(t_pixel);
+		t_pixel*       dest_line = dest.advance_line(dest.get_data_ptr(), dest_point.y) + dest_point.x;
+		t_pixel const* source_line = source.get_data_ptr() + source_x;
+
+		for (int row = 0; row < size.y; row++)
+		{
+			memcpy(dest_line, source_line, byte_count);
+			dest_line = dest.advance_line(dest_line, 1);
+		}
+	}
+
+	// The same for the triangles of wrap_draw_top_left_helper and the three others.
+	template <class t_pixel>
+	void bit_blt_horizontal_source_top_left_helper(t_abstract_bitmap<t_pixel>& dest, t_screen_rect const& dest_rect,
+	                                            t_bitmap_1d<t_pixel> const& source, int source_x, t_screen_rect const& clip_rect,
+	                                            int shift)
+	{
+		t_screen_rect rect = dest_rect >> shift;
+
+		if (rect.width() <= 0 || rect.height() <= 0 || !intersect(clip_rect, rect))
+			return;
+
+		int           x_sum = dest_rect.left + dest_rect.right;
+		int           y_sum = dest_rect.top + dest_rect.bottom;
+		t_screen_rect draw_rect(rect.left, rect.top, x_sum >> (shift + 1), y_sum >> (shift + 1));
+
+		if (intersect(draw_rect, clip_rect))
+		{
+			t_screen_rect visible_rect = intersection(draw_rect, clip_rect);
+			int           visible_source_x = (source_x >> shift) - draw_rect.left + visible_rect.left;
+
+			bit_blt_horizontal_source(dest, visible_rect.top_left(), source, visible_source_x, visible_rect.size());
+		}
+		draw_rect.left = x_sum;
+		draw_rect.top = dest_rect.top << 1;
+		draw_rect.right = dest_rect.right << 1;
+		draw_rect.bottom = y_sum;
+		bit_blt_horizontal_source_top_left_helper(dest, draw_rect, source, (source_x << 1) + dest_rect.width(), clip_rect, shift + 1);
+		draw_rect.left = dest_rect.left << 1;
+		draw_rect.top = y_sum;
+		draw_rect.right = x_sum;
+		draw_rect.bottom = dest_rect.bottom << 1;
+		bit_blt_horizontal_source_top_left_helper(dest, draw_rect, source, source_x << 1, clip_rect, shift + 1);
+	}
+
+	template <class t_pixel>
+	void bit_blt_horizontal_source_top_left(t_abstract_bitmap<t_pixel>& dest, t_screen_rect const& dest_rect,
+	                                     t_bitmap_1d<t_pixel> const& source, int source_x, t_screen_rect const& clip_rect)
+	{
+		bit_blt_horizontal_source_top_left_helper(dest, dest_rect, source, source_x, clip_rect, 0);
+	}
+
+	template <class t_pixel>
+	void bit_blt_horizontal_source_top_right_helper(t_abstract_bitmap<t_pixel>& dest, t_screen_rect const& dest_rect,
+	                                            t_bitmap_1d<t_pixel> const& source, int source_x, t_screen_rect const& clip_rect,
+	                                            int shift)
+	{
+		t_screen_rect rect = dest_rect >> shift;
+
+		if (rect.width() <= 0 || rect.height() <= 0 || !intersect(clip_rect, rect))
+			return;
+
+		int           x_sum = dest_rect.left + dest_rect.right;
+		int           y_sum = dest_rect.top + dest_rect.bottom;
+		t_screen_rect draw_rect(x_sum >> (shift + 1), rect.top, rect.right, y_sum >> (shift + 1));
+
+		if (intersect(draw_rect, clip_rect))
+		{
+			t_screen_rect visible_rect = intersection(draw_rect, clip_rect);
+			int           visible_source_x = (((dest_rect.width() >> 1) + source_x) >> shift) - draw_rect.left + visible_rect.left;
+
+			bit_blt_horizontal_source(dest, visible_rect.top_left(), source, visible_source_x, visible_rect.size());
+		}
+		draw_rect.left = dest_rect.left << 1;
+		draw_rect.top = dest_rect.top << 1;
+		draw_rect.right = x_sum;
+		draw_rect.bottom = y_sum;
+		bit_blt_horizontal_source_top_right_helper(dest, draw_rect, source, source_x << 1, clip_rect, shift + 1);
+		draw_rect.left = x_sum;
+		draw_rect.top = y_sum;
+		draw_rect.right = dest_rect.right << 1;
+		draw_rect.bottom = dest_rect.bottom << 1;
+		bit_blt_horizontal_source_top_right_helper(dest, draw_rect, source, (source_x << 1) + dest_rect.width(), clip_rect, shift + 1);
+	}
+
+	template <class t_pixel>
+	void bit_blt_horizontal_source_top_right(t_abstract_bitmap<t_pixel>& dest, t_screen_rect const& dest_rect,
+	                                     t_bitmap_1d<t_pixel> const& source, int source_x, t_screen_rect const& clip_rect)
+	{
+		bit_blt_horizontal_source_top_right_helper(dest, dest_rect, source, source_x, clip_rect, 0);
+	}
+
+	template <class t_pixel>
+	void bit_blt_horizontal_source_bottom_left_helper(t_abstract_bitmap<t_pixel>& dest, t_screen_rect const& dest_rect,
+	                                            t_bitmap_1d<t_pixel> const& source, int source_x, t_screen_rect const& clip_rect,
+	                                            int shift)
+	{
+		t_screen_rect rect = dest_rect >> shift;
+
+		if (rect.width() <= 0 || rect.height() <= 0 || !intersect(clip_rect, rect))
+			return;
+
+		int           x_sum = dest_rect.left + dest_rect.right;
+		int           y_sum = dest_rect.top + dest_rect.bottom;
+		t_screen_rect draw_rect(rect.left, y_sum >> (shift + 1), x_sum >> (shift + 1), rect.bottom);
+
+		if (intersect(draw_rect, clip_rect))
+		{
+			t_screen_rect visible_rect = intersection(draw_rect, clip_rect);
+			int           visible_source_x = (source_x >> shift) - draw_rect.left + visible_rect.left;
+
+			bit_blt_horizontal_source(dest, visible_rect.top_left(), source, visible_source_x, visible_rect.size());
+		}
+		draw_rect.left = dest_rect.left << 1;
+		draw_rect.top = dest_rect.top << 1;
+		draw_rect.right = x_sum;
+		draw_rect.bottom = y_sum;
+		bit_blt_horizontal_source_bottom_left_helper(dest, draw_rect, source, source_x << 1, clip_rect, shift + 1);
+		draw_rect.left = x_sum;
+		draw_rect.top = y_sum;
+		draw_rect.right = dest_rect.right << 1;
+		draw_rect.bottom = dest_rect.bottom << 1;
+		bit_blt_horizontal_source_bottom_left_helper(dest, draw_rect, source, (source_x << 1) + dest_rect.width(), clip_rect, shift + 1);
+	}
+
+	template <class t_pixel>
+	void bit_blt_horizontal_source_bottom_left(t_abstract_bitmap<t_pixel>& dest, t_screen_rect const& dest_rect,
+	                                     t_bitmap_1d<t_pixel> const& source, int source_x, t_screen_rect const& clip_rect)
+	{
+		bit_blt_horizontal_source_bottom_left_helper(dest, dest_rect, source, source_x, clip_rect, 0);
+	}
+
+	template <class t_pixel>
+	void bit_blt_horizontal_source_bottom_right_helper(t_abstract_bitmap<t_pixel>& dest, t_screen_rect const& dest_rect,
+	                                            t_bitmap_1d<t_pixel> const& source, int source_x, t_screen_rect const& clip_rect,
+	                                            int shift)
+	{
+		t_screen_rect rect = dest_rect >> shift;
+
+		if (rect.width() <= 0 || rect.height() <= 0 || !intersect(clip_rect, rect))
+			return;
+
+		int           x_sum = dest_rect.left + dest_rect.right;
+		int           y_sum = dest_rect.top + dest_rect.bottom;
+		t_screen_rect draw_rect(x_sum >> (shift + 1), y_sum >> (shift + 1), rect.right, rect.bottom);
+
+		if (intersect(draw_rect, clip_rect))
+		{
+			t_screen_rect visible_rect = intersection(draw_rect, clip_rect);
+			int           visible_source_x = (((dest_rect.width() >> 1) + source_x) >> shift) - draw_rect.left + visible_rect.left;
+
+			bit_blt_horizontal_source(dest, visible_rect.top_left(), source, visible_source_x, visible_rect.size());
+		}
+		draw_rect.left = x_sum;
+		draw_rect.top = dest_rect.top << 1;
+		draw_rect.right = dest_rect.right << 1;
+		draw_rect.bottom = y_sum;
+		bit_blt_horizontal_source_bottom_right_helper(dest, draw_rect, source, (source_x << 1) + dest_rect.width(), clip_rect, shift + 1);
+		draw_rect.left = dest_rect.left << 1;
+		draw_rect.top = y_sum;
+		draw_rect.right = x_sum;
+		draw_rect.bottom = dest_rect.bottom << 1;
+		bit_blt_horizontal_source_bottom_right_helper(dest, draw_rect, source, source_x << 1, clip_rect, shift + 1);
+	}
+
+	template <class t_pixel>
+	void bit_blt_horizontal_source_bottom_right(t_abstract_bitmap<t_pixel>& dest, t_screen_rect const& dest_rect,
+	                                     t_bitmap_1d<t_pixel> const& source, int source_x, t_screen_rect const& clip_rect)
+	{
+		bit_blt_horizontal_source_bottom_right_helper(dest, dest_rect, source, source_x, clip_rect, 0);
+	}
+
 	// Lets the drawing functions draw into a line.
 	template <class t_pixel>
 	class t_bitmap_1d_to_2d_horizontal_adapter : public t_abstract_bitmap<t_pixel>
@@ -1203,6 +1383,13 @@ namespace
 		{
 		}
 	};
+
+	t_bitmap_1d<unsigned char>& get_margin_column_shroud_mask()
+	{
+		static t_bitmap_1d<unsigned char> instance(32);
+
+		return instance;
+	}
 
 	// What the darkness of a tile at the border looks like at its middle, from one side to the other. The margin goes on with it.
 	VA(0x0077d780, 0xb9)
@@ -1927,6 +2114,51 @@ void t_map_renderer::t_impl::draw_bottom_margin_column(t_screen_rect const& rect
 		wrap_draw_bottom_right(*m_back_buffer, column_rect, layer, offset, rect);
 	else
 		wrap_draw_bottom_left(*m_back_buffer, column_rect, layer, offset, rect);
+}
+
+VA(0x0077f470, 0x33a)
+void t_map_renderer::t_impl::draw_bottom_margin_column_shroud_mask(int column, t_screen_rect const& rect, t_screen_point const& offset)
+{
+	assert(m_team_view >= 0);
+
+	t_internal_map_data const& internal_map_data = get_internal_map_data();
+	int                        left_height = internal_map_data.get_bottom_margin_point_height(m_view_level, column);
+	int                        right_height = internal_map_data.get_bottom_margin_point_height(m_view_level, column + 1);
+	int                        view_size_y = m_map.get_view_size().y;
+	t_screen_rect              column_rect;
+
+	column_rect.left = column * 32;
+	column_rect.right = column_rect.left + 32;
+	column_rect.bottom = view_size_y;
+	column_rect.top = view_size_y - (left_height < right_height ? right_height : left_height);
+	column_rect -= offset;
+	if (!intersect(column_rect, rect))
+		return;
+
+	t_level_map_point_2d        point(compute_bottom_margin_column_tile_point(m_map, column), m_view_level);
+	bool                        left_half = (column & 1) == 0;
+	t_bitmap_1d<unsigned char>& mask = get_margin_column_shroud_mask();
+
+	draw_tile_half_horizontal_shroud_mask(m_map, m_team_view, point, left_half, mask);
+	column_rect.top += left_height < right_height ? right_height - left_height : left_height - right_height;
+	if (intersect(column_rect, rect))
+	{
+		t_screen_rect visible_rect = intersection(column_rect, rect);
+
+		bit_blt_horizontal_source(*m_shroud_mask, visible_rect.top_left(), mask, visible_rect.left - column_rect.left,
+		                          visible_rect.size());
+	}
+	column_rect.bottom = column_rect.top;
+	if (left_height < right_height)
+	{
+		column_rect.top += left_height - right_height;
+		bit_blt_horizontal_source_bottom_right(*m_shroud_mask, column_rect, mask, 0, rect);
+	}
+	else if (left_height > right_height)
+	{
+		column_rect.top += right_height - left_height;
+		bit_blt_horizontal_source_bottom_left(*m_shroud_mask, column_rect, mask, 0, rect);
+	}
 }
 
 VA(0x0077f7c0, 0x13e)
@@ -2686,6 +2918,50 @@ void t_map_renderer::t_impl::draw_tile_colors(t_screen_rect const& rect)
 {
 	enumerate_tile_points_within_screen_rect(t_draw_terrain_map_adapter(*this), m_view_level, rect + m_view_pos, rect.top_left(),
 	                                         t_draw_tile_color_func(m_map, *m_back_buffer, *m_tile_color_map));
+}
+
+VA(0x00781a40, 0x2e4)
+void t_map_renderer::t_impl::draw_top_margin_column_shroud_mask(int column, t_screen_rect const& rect, t_screen_point const& offset)
+{
+	assert(m_team_view >= 0);
+
+	t_internal_map_data const& internal_map_data = get_internal_map_data();
+	int                        left_height = internal_map_data.get_top_margin_point_height(m_view_level, column);
+	int                        right_height = internal_map_data.get_top_margin_point_height(m_view_level, column + 1);
+	t_screen_rect              column_rect;
+
+	column_rect.left = column * 32;
+	column_rect.right = column_rect.left + 32;
+	column_rect.top = -k_max_tile_height;
+	column_rect.bottom = -(left_height > right_height ? right_height : left_height);
+	column_rect -= offset;
+	if (!intersect(column_rect, rect))
+		return;
+
+	t_level_map_point_2d        point(compute_top_margin_column_tile_point(m_map, column), m_view_level);
+	bool                        left_half = (column & 1) == 0;
+	t_bitmap_1d<unsigned char>& mask = get_margin_column_shroud_mask();
+
+	draw_tile_half_horizontal_shroud_mask(m_map, m_team_view, point, left_half, mask);
+	column_rect.bottom -= left_height > right_height ? left_height - right_height : right_height - left_height;
+	if (intersect(column_rect, rect))
+	{
+		t_screen_rect visible_rect = intersection(column_rect, rect);
+
+		bit_blt_horizontal_source(*m_shroud_mask, visible_rect.top_left(), mask, visible_rect.left - column_rect.left,
+		                          visible_rect.size());
+	}
+	column_rect.top = column_rect.bottom;
+	if (left_height > right_height)
+	{
+		column_rect.bottom += left_height - right_height;
+		bit_blt_horizontal_source_top_right(*m_shroud_mask, column_rect, mask, 0, rect);
+	}
+	else
+	{
+		column_rect.bottom += right_height - left_height;
+		bit_blt_horizontal_source_top_left(*m_shroud_mask, column_rect, mask, 0, rect);
+	}
 }
 
 VA(0x00781e90, 0x65)
@@ -3622,15 +3898,15 @@ bool t_map_renderer::tile_hit_test(t_screen_point const& point, t_map_point_2d& 
 		side_y = next_side_y;
 		if (point.x >= tile_pos.x)
 		{
-			tile_pos.y += k_adventure_tile_height / 2;
 			tile_pos.x += half_width;
 			tile_point.column++;
+			tile_pos.y += k_adventure_tile_height / 2;
 		}
 		else
 		{
-			tile_pos.y += k_adventure_tile_height / 2;
 			tile_pos.x -= half_width;
 			tile_point.row++;
+			tile_pos.y += k_adventure_tile_height / 2;
 		}
 	}
 }

@@ -35,17 +35,15 @@ bool t_fire_ring::begin_casting()
 VA(0x00714730, 0x1bb)
 void t_fire_ring::begin_remote_casting(t_combat_target_list const& targets)
 {
-	t_combat_target const& target = targets.front();
-
-	if (target.get_type() == k_combat_target_position)
+	if (targets.front().get_type() == k_combat_target_position)
 	{
 		m_creature = 0;
-		m_cell = *target.get_position();
+		m_cell = *targets.front().get_position();
 		m_targets = get_targets(m_cell);
 		m_battlefield.begin_spell(m_cell);
 		return;
 	}
-	m_creature = target.get_creature();
+	m_creature = targets.front().get_creature();
 	// Retail bug: this is a position in parts of a cell. Nothing uses it, because there is a creature.
 	m_cell = m_creature->get_footprint_center();
 	m_targets = get_targets(m_creature);

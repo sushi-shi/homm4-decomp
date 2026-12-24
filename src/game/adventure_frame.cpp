@@ -835,6 +835,7 @@ extern t_external_string const k_text_new_campaigns[k_expansion_version_count] =
 	t_external_string("new_campaign_x2"),
 };
 
+// Not exact: new_expansion_campaign or replay_turn_finish has to cost 8 tuples less.
 VA(0x004a7870, 0x30b)
 void t_adventure_frame::new_campaign()
 {
@@ -2163,6 +2164,7 @@ void t_adventure_frame::set_day(int day)
 	m_day_window->new_day(day);
 }
 
+// Not exact: the original costs 18 to 24 tuples more and has one call more after the second update().
 VA(0x004b2ce0, 0x4cb)
 void t_adventure_frame::do_end_turn(bool is_resumed)
 {
@@ -2249,6 +2251,7 @@ static t_external_string const k_text_defeat_pending_plural("defeat_pending_plur
 DATA(0x00a98878)
 static t_external_string const k_text_defeat_pending_singular("defeat_pending_singular.adventure_map");
 
+// Not exact: the original costs 14 to 38 tuples less and has two calls more at the end.
 VA(0x004b3710, 0xa96)
 void t_adventure_frame::start_human_turn()
 {
@@ -3715,6 +3718,7 @@ bool create_creature_cheat(int command, t_creature_array& army)
 	return false;
 }
 
+// Not exact: the original costs 20 to 22 tuples less.
 VA(0x004bd620, 0x903)
 bool t_adventure_frame::menu_click(int item)
 {

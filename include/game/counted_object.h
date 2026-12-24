@@ -36,7 +36,7 @@ private:
 	}
 	void remove_reference() const
 	{
-		if (this != 0 && --m_reference_count == 0)
+		if (this && --m_reference_count == 0)
 			delete this;
 	}
 

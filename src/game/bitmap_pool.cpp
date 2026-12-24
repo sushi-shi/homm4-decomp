@@ -67,8 +67,6 @@ t_bitmap_pool::t_bitmap_pool(t_bitmap_group_cache const* groups, t_char_ptr_pair
 	std::sort(m_sorted.begin(), m_sorted.end(), t_sort(*this));
 }
 
-// Evidence: the original has a copy of t_sort::operator() inside std::sort. It lacks 2 of the budget: with
-// "this && --m_reference_count == 0" in t_counted_object::remove_reference (59 instead of 61) the function is exact.
 VA(0x00598870, 0x3a8)
 t_bitmap_pool::t_bitmap_pool(t_bitmap_group_cache const* groups, t_string_pair const* begin, t_string_pair const* end)
 {

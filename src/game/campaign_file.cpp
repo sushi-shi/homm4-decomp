@@ -61,8 +61,37 @@ void t_campaign_file::save_campaign_file(std::streambuf& stream) const
 	m_data_buffer->dump_memory(stream);
 }
 
-// The debug build of 2002 has two functions more, void load_campaign_file(std::string&) and
-// void load_campaign_file(std::streambuf&), which the game never calls.
-//
-// Evidence: one of them uses a std::filebuf, because the initializer of the unit's template statics (0x005a8630) also
-// constructs std::codecvt<char, char, int>::id. Their statements are unknown.
+// Dead in retail (never called):
+void t_campaign_file::load_campaign_file(std::string& name)
+{
+	if (name.empty() == true)
+		return;
+
+	std::filebuf file;
+
+	if (file.open(name.c_str(), std::ios_base::in | std::ios_base::binary) == 0)
+		return;
+	load_campaign_file(file);
+	file.close();
+}
+
+// Dead in retail (never called):
+void t_campaign_file::load_campaign_file(std::streambuf& stream)
+{
+	m_data_buffer->clear_buffer();
+
+	int  size = 4096;
+	int  count = 0;
+	char buffer[4097] = "";
+
+	m_data_buffer->resize_working_buffer(size);
+	while (true)
+	{
+		count = stream.sgetn(buffer, size);
+		m_data_buffer->sputn(buffer, count);
+		if (count < size)
+			break;
+	}
+	m_data_buffer->pubsync();
+	m_data_buffer->reset_for_read();
+}

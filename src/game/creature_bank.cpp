@@ -368,7 +368,7 @@ VA(0x00649850, 0x26)
 void t_creature_bank::on_event_record_start()
 {
 	t_stationary_adventure_object::on_event_record_start();
-	if (m_map != 0 && m_map->get_unknown_394() >= 0 && m_map->get_unknown_394() < 54)
+	if (m_map != 0 && m_map->get_saved_game_version() >= 0 && m_map->get_saved_game_version() < 54)
 		m_map->cache_adventure_object_state(this);
 }
 

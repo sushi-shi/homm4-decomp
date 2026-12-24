@@ -6,11 +6,15 @@
 #include <string>
 
 #include "difficulty.h"
+#include "external_string.h"
 #include "player_color.h"
 #include "scenario_cut_scene_info.h"
 #include "town_type_set.h"
 
 class t_progress_handler;
+
+extern t_external_string const k_default_loss_condition;
+extern t_external_string const k_default_victory_condition;
 
 class t_map_header
 {

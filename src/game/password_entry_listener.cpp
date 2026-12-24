@@ -77,7 +77,7 @@ bool t_password_entry_listener::wait_for_passwords()
 		m_dialog->open(false);
 		m_dialog->run_modal(false);
 	}
-	if (m_is_cancelled)
+	if (is_canceled())
 		return false;
 	return is_finished();
 }
@@ -113,7 +113,7 @@ bool t_password_entry_listener::process_message(t_counted_ptr<t_network_message>
 		}
 		case k_message_player_left:
 		{
-			unsigned long player_id = get<unsigned long>(*message);
+			unsigned long         player_id = get<unsigned long>(*message);
 			t_entry_map::iterator entry;
 
 			for (entry = m_entries.begin(); entry != m_entries.end(); entry++)

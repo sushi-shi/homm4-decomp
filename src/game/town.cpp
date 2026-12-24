@@ -56,7 +56,7 @@
 
 #include <assert.h>
 #include <iostream>
-#include <limits.h>
+#include <limits>
 #include <math.h>
 #include <set>
 #include <string.h>
@@ -97,9 +97,11 @@ double const k_creatures_per_population = 1.0 / k_population_scale;
 DATA(0x00995d10)
 float const k_ai_town_value = 1000000;
 
-// A treasury pays 10 percent in a week.
+// What a treasury pays in a week.
+DATA(0x00995d18)
+double const k_weekly_interest = 0.1;
 DATA(0x00acffe8)
-double const k_daily_interest = pow(1.0 + 0.1, 1.0 / 7.0) - 1.0;
+double const k_daily_interest = pow(1.0 + k_weekly_interest, 1.0 / 7.0) - 1.0;
 
 // The towns whose magic each library teaches.
 DATA(0x00995d38)
@@ -125,10 +127,6 @@ public:
 	virtual std::string get_text(t_town const* town, bool& found, t_town_building building) const = 0;
 	virtual bool        test(t_town const* town) const = 0;
 };
-
-static t_counted_ptr<t_requires> not(t_town_building building);
-static t_counted_ptr<t_requires> operator||(t_counted_ptr<t_requires> left, t_counted_ptr<t_requires> right);
-static t_counted_ptr<t_requires> operator&&(t_counted_ptr<t_requires> left, t_counted_ptr<t_requires> right);
 
 DATA(0x00acfbe0)
 t_counted_ptr<t_requires> k_requirements[k_town_type_count][k_town_building_count];
@@ -244,6 +242,12 @@ private:
 	t_counted_ptr<t_requires> m_library_2;
 };
 
+} // namespace
+
+static t_counted_ptr<t_requires> not(t_town_building building);
+static t_counted_ptr<t_requires> operator||(t_counted_ptr<t_requires> left, t_counted_ptr<t_requires> right);
+static t_counted_ptr<t_requires> operator&&(t_counted_ptr<t_requires> left, t_counted_ptr<t_requires> right);
+
 VA(0x0088d500, 0x4e9)
 t_initializer::t_initializer()
 {
@@ -305,24 +309,25 @@ void t_initializer::life()
 	t_counted_ptr<t_requires> dwelling_4 = new t_requires_building(k_building_dwelling_4);
 	t_counted_ptr<t_requires> dwelling_6 = new t_requires_building(k_building_dwelling_6);
 	t_counted_ptr<t_requires> dwelling_5 = new t_requires_building(k_building_dwelling_5);
+	t_counted_ptr<t_requires>* requirements = k_requirements[k_town_life];
 
-	common(k_requirements[k_town_life]);
-	magic_guild(k_requirements[k_town_life]);
-	k_requirements[k_town_life][k_building_abbey] = m_fort;
-	k_requirements[k_town_life][k_building_seminary] = abbey;
-	k_requirements[k_town_life][k_building_stables] = m_village_hall;
-	k_requirements[k_town_life][k_building_dwelling_3] =
+	common(requirements);
+	magic_guild(requirements);
+	requirements[k_building_abbey] = m_fort;
+	requirements[k_building_seminary] = abbey;
+	requirements[k_building_stables] = m_village_hall;
+	requirements[k_building_dwelling_3] =
 		m_fort && m_tavern && (dwelling_1 || dwelling_2) && not(k_building_dwelling_4);
-	k_requirements[k_town_life][k_building_dwelling_4] = m_fort && dwelling_2 && not(k_building_dwelling_3);
-	k_requirements[k_town_life][k_building_dwelling_6] =
+	requirements[k_building_dwelling_4] = m_fort && dwelling_2 && not(k_building_dwelling_3);
+	requirements[k_building_dwelling_6] =
 		m_fort && abbey && (dwelling_3 || dwelling_4) && not(k_building_dwelling_5);
-	k_requirements[k_town_life][k_building_dwelling_5] =
+	requirements[k_building_dwelling_5] =
 		m_fort && m_blacksmith && (dwelling_3 || dwelling_4) && not(k_building_dwelling_6);
-	k_requirements[k_town_life][k_building_dwelling_7] =
+	requirements[k_building_dwelling_7] =
 		m_fort && stables && m_blacksmith && (dwelling_6 || dwelling_5) && not(k_building_dwelling_8);
-	k_requirements[k_town_life][k_building_dwelling_8] =
+	requirements[k_building_dwelling_8] =
 		m_fort && seminary && (dwelling_6 || dwelling_5) && not(k_building_dwelling_7);
-	set_legal(k_legal_buildings[k_town_life], k_requirements[k_town_life]);
+	set_legal(k_legal_buildings[k_town_life], requirements);
 }
 
 VA(0x0088e6a0, 0xdc)
@@ -334,7 +339,9 @@ static t_counted_ptr<t_requires> operator||(t_counted_ptr<t_requires> left, t_co
 VA(0x0088e780, 0xc5)
 static t_counted_ptr<t_requires> operator&&(t_counted_ptr<t_requires> left, t_counted_ptr<t_requires> right)
 {
-	return left->clone()->and(right);
+	t_counted_ptr<t_requires> result = left->clone();
+
+	return result->and(right);
 }
 
 VA(0x0088e850, 0x40)
@@ -354,24 +361,25 @@ void t_initializer::order()
 	t_counted_ptr<t_requires> dwelling_4 = new t_requires_building(k_building_dwelling_4);
 	t_counted_ptr<t_requires> dwelling_6 = new t_requires_building(k_building_dwelling_6);
 	t_counted_ptr<t_requires> dwelling_5 = new t_requires_building(k_building_dwelling_5);
+	t_counted_ptr<t_requires>* requirements = k_requirements[k_town_order];
 
-	common(k_requirements[k_town_order]);
-	magic_guild(k_requirements[k_town_order]);
-	k_requirements[k_town_order][k_building_university] = m_fort;
-	k_requirements[k_town_order][k_building_treasury] = m_town_hall && m_fort;
-	k_requirements[k_town_order][k_building_dwelling_3] =
+	common(requirements);
+	magic_guild(requirements);
+	requirements[k_building_university] = m_fort;
+	requirements[k_building_treasury] = m_town_hall && m_fort;
+	requirements[k_building_dwelling_3] =
 		m_fort && m_mage_guild_1 && (dwelling_1 || dwelling_2) && not(k_building_dwelling_4);
-	k_requirements[k_town_order][k_building_dwelling_4] =
+	requirements[k_building_dwelling_4] =
 		m_fort && m_mage_guild_1 && (dwelling_1 || dwelling_2) && not(k_building_dwelling_3);
-	k_requirements[k_town_order][k_building_dwelling_6] =
+	requirements[k_building_dwelling_6] =
 		m_fort && m_library_1 && (dwelling_4 || dwelling_3) && not(k_building_dwelling_5);
-	k_requirements[k_town_order][k_building_dwelling_5] =
+	requirements[k_building_dwelling_5] =
 		m_fort && treasury && (dwelling_4 || dwelling_3) && not(k_building_dwelling_6);
-	k_requirements[k_town_order][k_building_dwelling_7] =
+	requirements[k_building_dwelling_7] =
 		m_fort && m_blacksmith && university && (dwelling_6 || dwelling_5) && not(k_building_dwelling_8);
-	k_requirements[k_town_order][k_building_dwelling_8] =
+	requirements[k_building_dwelling_8] =
 		m_castle && (dwelling_6 || dwelling_5) && not(k_building_dwelling_7);
-	set_legal(k_legal_buildings[k_town_order], k_requirements[k_town_order]);
+	set_legal(k_legal_buildings[k_town_order], requirements);
 }
 
 VA(0x0088f2e0, 0xaf4)
@@ -385,23 +393,24 @@ void t_initializer::death()
 	t_counted_ptr<t_requires> dwelling_6 = new t_requires_building(k_building_dwelling_6);
 	t_counted_ptr<t_requires> skeleton_transformer = new t_requires_building(k_building_skeleton_transformer);
 	t_counted_ptr<t_requires> necromancy_amplifier = new t_requires_building(k_building_necromancy_amplifier);
+	t_counted_ptr<t_requires>* requirements = k_requirements[k_town_death];
 
-	common(k_requirements[k_town_death]);
-	magic_guild(k_requirements[k_town_death]);
-	k_requirements[k_town_death][k_building_skeleton_transformer] = dwelling_1;
-	k_requirements[k_town_death][k_building_necromancy_amplifier] = m_fort && m_mage_guild_1;
-	k_requirements[k_town_death][k_building_dwelling_3] =
+	common(requirements);
+	magic_guild(requirements);
+	requirements[k_building_skeleton_transformer] = dwelling_1;
+	requirements[k_building_necromancy_amplifier] = m_fort && m_mage_guild_1;
+	requirements[k_building_dwelling_3] =
 		m_fort && skeleton_transformer && (dwelling_1 || dwelling_2) && not(k_building_dwelling_4);
-	k_requirements[k_town_death][k_building_dwelling_4] = m_fort && dwelling_2 && not(k_building_dwelling_3);
-	k_requirements[k_town_death][k_building_dwelling_5] =
+	requirements[k_building_dwelling_4] = m_fort && dwelling_2 && not(k_building_dwelling_3);
+	requirements[k_building_dwelling_5] =
 		m_fort && m_tavern && (dwelling_3 || dwelling_4) && not(k_building_dwelling_6);
-	k_requirements[k_town_death][k_building_dwelling_6] =
+	requirements[k_building_dwelling_6] =
 		m_fort && m_mage_guild_1 && (dwelling_3 || dwelling_4) && not(k_building_dwelling_5);
-	k_requirements[k_town_death][k_building_dwelling_7] =
+	requirements[k_building_dwelling_7] =
 		m_fort && necromancy_amplifier && (dwelling_5 || dwelling_6) && not(k_building_dwelling_8);
-	k_requirements[k_town_death][k_building_dwelling_8] =
+	requirements[k_building_dwelling_8] =
 		m_fort && m_library_2 && (dwelling_5 || dwelling_6) && not(k_building_dwelling_7);
-	set_legal(k_legal_buildings[k_town_death], k_requirements[k_town_death]);
+	set_legal(k_legal_buildings[k_town_death], requirements);
 }
 
 VA(0x0088fde0, 0xabb)
@@ -414,25 +423,26 @@ void t_initializer::chaos()
 	t_counted_ptr<t_requires> dwelling_5 = new t_requires_building(k_building_dwelling_5);
 	t_counted_ptr<t_requires> dwelling_6 = new t_requires_building(k_building_dwelling_6);
 	t_counted_ptr<t_requires> training_grounds = new t_requires_building(k_building_training_grounds);
+	t_counted_ptr<t_requires>* requirements = k_requirements[k_town_chaos];
 
-	common(k_requirements[k_town_chaos]);
-	magic_guild(k_requirements[k_town_chaos]);
-	k_requirements[k_town_chaos][k_building_academy] = m_fort;
-	k_requirements[k_town_chaos][k_building_training_grounds] = m_fort;
-	k_requirements[k_town_chaos][k_building_mana_vortex] = m_mage_guild_2;
-	k_requirements[k_town_chaos][k_building_dwelling_3] =
+	common(requirements);
+	magic_guild(requirements);
+	requirements[k_building_academy] = m_fort;
+	requirements[k_building_training_grounds] = m_fort;
+	requirements[k_building_mana_vortex] = m_mage_guild_2;
+	requirements[k_building_dwelling_3] =
 		m_fort && m_mage_guild_1 && (dwelling_1 || dwelling_2) && not(k_building_dwelling_4);
-	k_requirements[k_town_chaos][k_building_dwelling_4] =
+	requirements[k_building_dwelling_4] =
 		m_fort && training_grounds && (dwelling_1 || dwelling_2) && not(k_building_dwelling_3);
-	k_requirements[k_town_chaos][k_building_dwelling_5] =
+	requirements[k_building_dwelling_5] =
 		m_fort && m_caravan && (dwelling_3 || dwelling_4) && not(k_building_dwelling_6);
-	k_requirements[k_town_chaos][k_building_dwelling_6] =
+	requirements[k_building_dwelling_6] =
 		m_fort && m_blacksmith && (dwelling_3 || dwelling_4) && not(k_building_dwelling_5);
-	k_requirements[k_town_chaos][k_building_dwelling_7] =
+	requirements[k_building_dwelling_7] =
 		m_fort && m_library_2 && (dwelling_5 || dwelling_6) && not(k_building_dwelling_8);
-	k_requirements[k_town_chaos][k_building_dwelling_8] =
+	requirements[k_building_dwelling_8] =
 		m_fort && m_library_1 && (dwelling_5 || dwelling_6) && not(k_building_dwelling_7);
-	set_legal(k_legal_buildings[k_town_chaos], k_requirements[k_town_chaos]);
+	set_legal(k_legal_buildings[k_town_chaos], requirements);
 }
 
 VA(0x008908a0, 0xad3)
@@ -447,25 +457,26 @@ void t_initializer::nature()
 	t_counted_ptr<t_requires> grove = new t_requires_building(k_building_grove);
 	t_counted_ptr<t_requires> rainbow = new t_requires_building(k_building_rainbow);
 	t_counted_ptr<t_requires> creature_portal = new t_requires_building(k_building_creature_portal);
+	t_counted_ptr<t_requires>* requirements = k_requirements[k_town_nature];
 
-	common(k_requirements[k_town_nature]);
-	magic_guild(k_requirements[k_town_nature]);
-	k_requirements[k_town_nature][k_building_rainbow] = m_village_hall;
-	k_requirements[k_town_nature][k_building_grove] = m_village_hall;
-	k_requirements[k_town_nature][k_building_dwelling_3] =
+	common(requirements);
+	magic_guild(requirements);
+	requirements[k_building_rainbow] = m_village_hall;
+	requirements[k_building_grove] = m_village_hall;
+	requirements[k_building_dwelling_3] =
 		m_fort && grove && (dwelling_1 || dwelling_2) && not(k_building_dwelling_4);
-	k_requirements[k_town_nature][k_building_dwelling_4] =
+	requirements[k_building_dwelling_4] =
 		m_fort && m_blacksmith && (dwelling_1 || dwelling_2) && not(k_building_dwelling_3);
-	k_requirements[k_town_nature][k_building_dwelling_6] =
+	requirements[k_building_dwelling_6] =
 		m_fort && rainbow && (dwelling_3 || dwelling_4) && not(k_building_dwelling_5);
-	k_requirements[k_town_nature][k_building_dwelling_5] =
+	requirements[k_building_dwelling_5] =
 		m_fort && m_citadel && (dwelling_3 || dwelling_4) && not(k_building_dwelling_6);
-	k_requirements[k_town_nature][k_building_creature_portal] = m_mage_guild_1 && (dwelling_6 || dwelling_5);
-	k_requirements[k_town_nature][k_building_dwelling_7] =
+	requirements[k_building_creature_portal] = m_mage_guild_1 && (dwelling_6 || dwelling_5);
+	requirements[k_building_dwelling_7] =
 		m_fort && creature_portal && (dwelling_6 || dwelling_5) && not(k_building_dwelling_8);
-	k_requirements[k_town_nature][k_building_dwelling_8] =
+	requirements[k_building_dwelling_8] =
 		m_fort && m_library_1 && (dwelling_6 || dwelling_5) && not(k_building_dwelling_7);
-	set_legal(k_legal_buildings[k_town_nature], k_requirements[k_town_nature]);
+	set_legal(k_legal_buildings[k_town_nature], requirements);
 }
 
 VA(0x00891380, 0xb3d)
@@ -479,25 +490,26 @@ void t_initializer::might()
 	t_counted_ptr<t_requires> dwelling_6 = new t_requires_building(k_building_dwelling_6);
 	t_counted_ptr<t_requires> training_grounds = new t_requires_building(k_building_training_grounds);
 	t_counted_ptr<t_requires> arena = new t_requires_building(k_building_arena);
+	t_counted_ptr<t_requires>* requirements = k_requirements[k_town_might];
 
-	common(k_requirements[k_town_might]);
-	k_requirements[k_town_might][k_building_breeding_pit] = dwelling_5 || dwelling_6;
-	k_requirements[k_town_might][k_building_magic_dampener] = m_fort;
-	k_requirements[k_town_might][k_building_arena] = m_fort;
-	k_requirements[k_town_might][k_building_training_grounds] = m_village_hall;
-	k_requirements[k_town_might][k_building_dwelling_3] =
+	common(requirements);
+	requirements[k_building_breeding_pit] = dwelling_5 || dwelling_6;
+	requirements[k_building_magic_dampener] = m_fort;
+	requirements[k_building_arena] = m_fort;
+	requirements[k_building_training_grounds] = m_village_hall;
+	requirements[k_building_dwelling_3] =
 		m_fort && m_caravan && (dwelling_1 || dwelling_2) && not(k_building_dwelling_4);
-	k_requirements[k_town_might][k_building_dwelling_4] =
+	requirements[k_building_dwelling_4] =
 		m_fort && m_citadel && (dwelling_1 || dwelling_2) && not(k_building_dwelling_3);
-	k_requirements[k_town_might][k_building_dwelling_5] =
+	requirements[k_building_dwelling_5] =
 		m_fort && m_tavern && (dwelling_3 || dwelling_4) && not(k_building_dwelling_6);
-	k_requirements[k_town_might][k_building_dwelling_6] =
+	requirements[k_building_dwelling_6] =
 		m_fort && training_grounds && (dwelling_3 || dwelling_4) && not(k_building_dwelling_5);
-	k_requirements[k_town_might][k_building_dwelling_7] =
+	requirements[k_building_dwelling_7] =
 		m_castle && (dwelling_5 || dwelling_6) && not(k_building_dwelling_8);
-	k_requirements[k_town_might][k_building_dwelling_8] =
+	requirements[k_building_dwelling_8] =
 		m_fort && arena && m_blacksmith && (dwelling_5 || dwelling_6) && not(k_building_dwelling_7);
-	set_legal(k_legal_buildings[k_town_might], k_requirements[k_town_might]);
+	set_legal(k_legal_buildings[k_town_might], requirements);
 }
 
 void t_initializer::set_legal(std::bitset<k_town_building_count>& legal,
@@ -508,7 +520,7 @@ void t_initializer::set_legal(std::bitset<k_town_building_count>& legal,
 	legal.reset();
 	for (i = 0; i < k_town_building_count; i++)
 	{
-		if (requirements[i].get() != 0)
+		if (requirements[i] != 0)
 			legal.set(i);
 	}
 }
@@ -532,7 +544,7 @@ void t_requires::ai_distribute_value(t_town const* town, float value, float* val
 VA(0x008920d0, 0x3b)
 t_counted_ptr<t_requires> t_requires_nothing::clone() const
 {
-	return new t_requires_nothing(*this);
+	return new t_requires_nothing;
 }
 
 bool t_requires_nothing::enabled(t_town const* town) const
@@ -558,8 +570,8 @@ t_counted_ptr<t_requires> t_requires_nothing::and(t_requires* other)
 }
 
 t_requires_building::t_requires_building(t_town_building building)
-	: m_building(building)
 {
+	m_building = building;
 }
 
 VA(0x00892200, 0x45)
@@ -577,14 +589,15 @@ bool t_requires_building::enabled(t_town const* town) const
 VA(0x008922f0, 0x107)
 void t_requires_building::ai_distribute_value(t_town const* town, float value, float* values)
 {
-	if (town->has(m_building))
-		return;
-	values[m_building] += value;
+	if (!town->has(m_building))
+	{
+		values[m_building] += value;
 
-	t_counted_ptr<t_requires> requires = k_requirements[town->get_type()][m_building];
+		t_counted_ptr<t_requires> requires = k_requirements[town->get_type()][m_building];
 
-	if (requires.get() != 0)
-		requires->ai_distribute_value(town, value, values);
+		if (requires)
+			requires->ai_distribute_value(town, value, values);
+	}
 }
 
 VA(0x00892400, 0x15b)
@@ -592,8 +605,11 @@ std::string t_requires_building::get_text(t_town const* town, bool& found, t_tow
 {
 	if (town->has(m_building))
 		return "";
+
+	t_building_traits const& traits = get_traits(town->get_type(), m_building);
+
 	found = true;
-	return get_traits(town->get_type(), m_building).name;
+	return traits.name;
 }
 
 VA(0x00892560, 0x3a)
@@ -624,12 +640,10 @@ std::string t_or::get_text(t_town const* town, bool& found, t_town_building buil
 	std::string left_text = m_left->get_text(town, is_missing, building);
 	std::string right_text = m_right->get_text(town, is_missing, building);
 
-	if (!left_text.empty() && !right_text.empty())
-	{
-		found = true;
-		return left_text + " " + k_or.get() + " " + right_text;
-	}
-	return "";
+	if (left_text.empty() || right_text.empty())
+		return "";
+	found = true;
+	return left_text + " " + k_or.get() + " " + right_text;
 }
 
 VA(0x00892ad0, 0x33)
@@ -764,21 +778,18 @@ bool t_not::test(t_town const* town) const
 {
 	return !town->has(m_building);
 }
-} // namespace
 
 static void init_requirements();
 
 VA(0x00893390, 0x11a)
 void ai_distribute_value_to_requirements(t_town* town, t_town_building building, float const* values, float* result)
 {
-	if (!is_legal(town->get_type(), building))
-		return;
-	if (town->has(building))
+	if (!town->is_legal(building) || town->has(building))
 		return;
 
 	t_counted_ptr<t_requires> requires = k_requirements[town->get_type()][building];
 
-	if (requires.get() != 0)
+	if (requires != 0)
 		requires->ai_distribute_value(town, values[building], result);
 }
 
@@ -851,7 +862,11 @@ bool t_town::can_buy(t_town_building building) const
 {
 	if (get_owner_number() < 0 || has_built())
 		return false;
-	if (!(get_owner()->get_funds() >= get_traits(m_type, building).cost))
+
+	t_player*               owner = get_owner();
+	t_material_array const& cost = get_traits(m_type, building).cost;
+
+	if (!(owner->get_funds() >= cost))
 		return false;
 	return can_build(building);
 }
@@ -861,7 +876,11 @@ bool t_town::can_afford(t_town_building building) const
 {
 	if (get_owner_number() < 0)
 		return false;
-	if (!(get_owner()->get_funds() >= get_traits(m_type, building).cost))
+
+	t_player*               owner = get_owner();
+	t_material_array const& cost = get_traits(m_type, building).cost;
+
+	if (!(owner->get_funds() >= cost))
 		return false;
 	return true;
 }
@@ -869,14 +888,12 @@ bool t_town::can_afford(t_town_building building) const
 VA(0x00894090, 0x144)
 bool t_town::can_build(t_town_building building) const
 {
-	if (!::is_legal(m_type, building))
-		return false;
-	if (has(building))
+	if (!is_legal(building) || m_buildings[building])
 		return false;
 
 	t_counted_ptr<t_requires> requires = k_requirements[m_type][building];
 
-	if (requires.get() == 0)
+	if (requires == 0)
 		return true;
 	return requires->test(this);
 }
@@ -887,7 +904,10 @@ void t_town::buy_building(t_town_building building)
 	if (get_owner_number() >= 0)
 	{
 		apply_building_delay();
-		get_owner()->spend(get_traits(m_type, building).cost);
+
+		t_material_array const& cost = get_traits(m_type, building).cost;
+
+		get_owner()->spend(cost);
 	}
 	create_building(building);
 }
@@ -1048,18 +1068,15 @@ std::string t_town::get_requirements_text(t_town_building building) const
 VA(0x00894b10, 0xab)
 bool t_town::is_enabled(t_town_building building, bool check_requirements) const
 {
-	if (has(building))
+	if (m_buildings[building])
 		return true;
-	if (!m_legal_buildings.test(building))
+	if (!m_legal_buildings[building])
 		return false;
 	if (!check_requirements)
 		return true;
-
-	t_requires* requires = k_requirements[m_type][building];
-
-	if (requires == 0)
+	if (k_requirements[m_type][building] == 0)
 		return true;
-	return requires->enabled(this);
+	return k_requirements[m_type][building]->enabled(this);
 }
 
 // The ground on which the town stands: that of its gate, or else of the cell next to the gate that is land.
@@ -1110,7 +1127,8 @@ void t_town::set_terrain()
 			if (terrain < k_terrain_grass || terrain > k_terrain_subterranean)
 				continue;
 
-			int distance = distance_squared(position - cell);
+			t_map_point_2d offset = position - cell;
+			int            distance = distance_squared(offset);
 
 			if (distance <= best_distance)
 			{
@@ -1504,7 +1522,7 @@ void t_town::captured(t_army* army, t_adventure_frame* frame)
 				if (write_string16(*message, get_name()))
 					get_network_manager()->send(old_owner->get_network_id(), message, false, true);
 			}
-			catch (...)
+			catch (std::exception& error)
 			{
 			}
 		}
@@ -1549,7 +1567,7 @@ void receive_town_lost(t_network_message* message)
 			ok_dialog(text);
 		}
 	}
-	catch (...)
+	catch (std::exception& error)
 	{
 	}
 }
@@ -1729,30 +1747,34 @@ t_army_array* t_town::get_adjacent_armies()
 {
 	t_adventure_map*     map = get_map();
 	t_level_map_point_2d position = m_map->get_object_pos(m_map_id);
+	t_level_map_point_2d point;
 	t_map_point_2d       size = get_footprint().get_size();
+	t_map_point_2d       cell;
+	t_map_point_2d       offset;
 	t_army_array*        result = new t_army_array;
-	int                  row;
-	int                  column;
 	t_direction          direction;
-	int                  i;
 
-	for (row = 0; row < size.row; row++)
+	for (cell.row = 0; cell.row < size.row; cell.row++)
 	{
-		for (column = 0; column < size.column; column++)
+		for (cell.column = 0; cell.column < size.column; cell.column++)
 		{
 			for (direction = k_direction_northeast; direction < k_direction_count; enum_incr(direction))
 			{
-				t_level_map_point_2d point = position + t_map_point_2d(row, column) + get_direction_offset(direction);
-
+				offset = get_direction_offset(direction);
+				point = position + cell + offset;
 				if (!map->is_valid(point))
 					continue;
 
-				t_adventure_tile const& tile = map->get_adv_tile(point);
+				t_adventure_tile const& tile = map->get_adv_tile(t_level_map_point_2d(point, position.level));
+				int                     i = tile.get_intersecting_object_count();
 
-				i = tile.get_intersecting_object_count();
-				while (i--)
+				while (i != 0)
 				{
-					t_army* army = dynamic_cast<t_army*>(&map->get_adv_object(tile.get_intersecting_object_id(i)));
+					i--;
+
+					int                 id = tile.get_intersecting_object_id(i);
+					t_adventure_object& object = map->get_adv_object(id);
+					t_army*             army = dynamic_cast<t_army*>(&object);
 
 					if (army != 0)
 						result->push_back(army);
@@ -1767,11 +1789,18 @@ VA(0x00898310, 0xd0)
 int t_town::get_growth(t_town_building building) const
 {
 	t_player* owner = get_owner();
+	int       growth;
 
 	if (building == k_building_creature_portal)
-		return 700 * k_population_scale / get_traits(m_portal_creature).experience;
+	{
+		growth = 700 * k_population_scale / get_traits(m_portal_creature).experience;
+		return growth;
+	}
 
-	int growth = get_traits(get_traits(m_type, building).creature).growth * k_population_scale;
+	t_creature_type creature = get_traits(m_type, building).creature;
+
+	growth = get_traits(creature).growth * k_population_scale;
+
 	int bonus = get_nobility_bonus();
 
 	if (has(k_building_breeding_pit))
@@ -1780,7 +1809,8 @@ int t_town::get_growth(t_town_building building) const
 		bonus += 100;
 	else if (gets_global_grail_effects(k_town_might))
 		bonus += 25;
-	return growth * (bonus + 100) / 100;
+	growth = growth * (bonus + 100) / 100;
+	return growth;
 }
 
 DATA(0x00acfaa0)
@@ -1799,11 +1829,11 @@ static bool number_needs_decimal(int population);
 VA(0x00898930, 0xffe)
 void t_town::display_growth_breakdown_window(t_town_building building, t_window* window)
 {
+	bool            needs_decimal = false;
 	t_player*       owner = get_owner(); // not used; retail calls get_owner() at 0x00898964 and drops the result
 	std::string     grail_name;
 	t_creature_type creature;
 	t_hero const*   hero;
-	bool            needs_decimal = false;
 	int             base_growth;
 	int             nobility_growth;
 	int             breeding_growth;
@@ -1814,11 +1844,11 @@ void t_town::display_growth_breakdown_window(t_town_building building, t_window*
 	{
 		creature = m_portal_creature;
 		base_growth = 700 * k_population_scale / get_traits(creature).experience;
-		growth = base_growth;
-		needs_decimal = number_needs_decimal(growth);
-		grail_growth = 0;
-		breeding_growth = 0;
+		needs_decimal = number_needs_decimal(base_growth);
 		nobility_growth = 0;
+		breeding_growth = 0;
+		grail_growth = 0;
+		growth = base_growth;
 	}
 	else
 	{
@@ -1915,7 +1945,9 @@ static bool number_needs_decimal(int population)
 	if (population > 5 * k_population_scale)
 		return false;
 	population %= k_population_scale;
-	return population >= k_population_scale / 20 && population <= k_population_scale - k_population_scale / 20 - 1;
+	if (population < k_population_scale / 20 || population > k_population_scale - k_population_scale / 20)
+		return false;
+	return true;
 }
 
 VA(0x00899930, 0x2d)
@@ -1931,21 +1963,26 @@ void t_town::preprocess_new_day()
 {
 	t_town_building building;
 
-	if (get_owner_number() < 0)
-		return;
-	if (m_building_delay > 0)
-		m_building_delay--;
-	for (building = k_building_dwelling_1; building <= k_building_dwelling_8; enum_incr(building))
+	if (get_owner_number() >= 0)
 	{
-		if (has(building))
+		if (m_building_delay > 0)
+			m_building_delay--;
+		for (building = k_building_dwelling_1; building <= k_building_dwelling_8; enum_incr(building))
+		{
+			if (!has(building))
+				continue;
 			m_population[building - k_building_dwelling_1] += get_growth(building) / 7;
-	}
-	if (has(k_building_treasury))
-	{
-		int gold = get_owner()->get_funds()[k_gold] << 8;
+		}
+		if (has(k_building_treasury))
+		{
+			int gold = get_owner()->get_funds()[k_gold];
 
-		gold += get_owner()->get_fractional_funds()[k_gold];
-		m_treasury_income = gold * k_daily_interest + 0.5;
+			gold = get_owner()->get_fractional_funds()[k_gold] + (gold << 8);
+
+			double income = gold * k_daily_interest;
+
+			m_treasury_income = income + 0.5;
+		}
 	}
 }
 
@@ -2034,31 +2071,49 @@ static int get_creature_count(t_creature_array const& army, t_creature_type type
 VA(0x00899d50, 0x436)
 void t_town::process_new_day()
 {
-	int restored;
-	int maximum;
-
 	t_creature_array::process_new_day(false);
 	t_owned_adv_object::process_new_day();
 	if (m_tavern_delay > 0)
 		m_tavern_delay--;
 	if (m_mana_vortex_delay > 0)
 		m_mana_vortex_delay--;
-	maximum = 100;
-	if (has(k_building_mage_guild_1))
-		restored = 100;
-	else
-		restored = 0;
+
+	int restored = 0;
+	int maximum; // has no value if a town of Order has no mage guild, but then nothing is restored
+
 	if (m_type == k_town_order && gets_global_grail_effects(k_town_order))
 	{
-		restored = 100;
 		if (has(k_building_mage_guild_5))
+		{
+			restored = 100;
 			maximum = 200;
+		}
 		else if (has(k_building_mage_guild_4))
+		{
+			restored = 100;
 			maximum = 175;
+		}
 		else if (has(k_building_mage_guild_3))
+		{
+			restored = 100;
 			maximum = 150;
+		}
 		else if (has(k_building_mage_guild_2))
+		{
+			restored = 100;
 			maximum = 125;
+		}
+		else if (has(k_building_mage_guild_1))
+		{
+			restored = 100;
+			maximum = 100;
+		}
+	}
+	else
+	{
+		maximum = 100;
+		if (has(k_building_mage_guild_1))
+			restored = 100;
 	}
 	give_spell_points(*this, restored, maximum);
 	aid_adjacent_armies(this, restored, maximum);
@@ -2092,7 +2147,7 @@ static void give_spell_points(t_creature_array& army, int restored, int maximum)
 			continue;
 
 		int limit = hero->get_maximum_spell_points() * maximum / 100;
-		int points = hero->get_spell_points() + limit * restored / 100;
+		int points = limit * restored / 100 + hero->get_spell_points();
 
 		if (points > limit)
 			points = limit;
@@ -2248,8 +2303,11 @@ void t_town::set_start_population()
 		if (!has(building))
 			m_population[building - k_building_dwelling_1] = 0;
 		else
-			m_population[building - k_building_dwelling_1] =
-				get_traits(get_traits(m_type, building).creature).growth * k_population_scale;
+		{
+			t_creature_type creature = get_traits(m_type, building).creature;
+
+			m_population[building - k_building_dwelling_1] = get_traits(creature).growth * k_population_scale;
+		}
 	}
 	m_portal_population = 700;
 }
@@ -2269,12 +2327,10 @@ bool t_town::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 	m_temp_read_from_map_data = std::auto_ptr<t_temp_read_from_map_data>(new t_temp_read_from_map_data);
 	if (version >= 4)
 	{
-		if (!::read(stream, m_temp_read_from_map_data->required_spells))
-			return false;
-		if (!::read(stream, m_temp_read_from_map_data->allowed_spells))
-			return false;
-		if (!read_map_data(stream, handler, has_custom_garrison, has_custom_buildings, has_custom_school_skills,
-		                   m_temp_read_from_map_data->allowed_skills, m_temp_read_from_map_data->required_skills))
+		if (!::read(stream, m_temp_read_from_map_data->required_spells)
+		    || !::read(stream, m_temp_read_from_map_data->allowed_spells)
+		    || !read_map_data(stream, handler, has_custom_garrison, has_custom_buildings, has_custom_school_skills,
+		                      m_temp_read_from_map_data->allowed_skills, m_temp_read_from_map_data->required_skills))
 			return false;
 	}
 	else
@@ -2298,7 +2354,7 @@ bool t_town::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 		m_temp_read_from_map_data->required_skills.reset();
 	}
 
-	t_skill_set const& possible_skills = get_possible_town_school_skills(m_type);
+	t_skill_set const& possible_skills = get_possible_town_school_skills(get_type());
 
 	m_temp_read_from_map_data->allowed_skills &= possible_skills;
 	m_temp_read_from_map_data->required_skills &= possible_skills;
@@ -2372,7 +2428,7 @@ void t_town::initialize(t_adventure_map& map)
 		m_temp_read_from_map_data.reset();
 	}
 	update_spells();
-	if (m_legal_buildings.test(k_building_shipyard))
+	if (m_legal_buildings[k_building_shipyard])
 	{
 		t_adv_map_point point;
 
@@ -2413,6 +2469,8 @@ bool t_town::update_model()
 }
 
 static void get_spells_of_level(std::bitset<k_spell_count>& result, t_town_type alignment, int level);
+static void add_spell(t_spell spell, std::vector<t_guild_spell>& spells, std::bitset<k_spell_count>& chosen_spells,
+                      t_adventure_map& map);
 static void add_random_spell(std::vector<t_guild_spell>& spells, std::bitset<k_spell_count>& possible_spells,
                              std::bitset<k_spell_count>& chosen_spells, t_adventure_map& map);
 static bool select_new_spell(std::vector<t_guild_spell>& spells, std::bitset<k_spell_count>& chosen_spells,
@@ -2451,9 +2509,7 @@ void t_town::create_spells(std::bitset<k_spell_count> const& required_spells,
 			{
 				if (required_spells[spell] && get_spell_alignment(spell) == alignment && get_spell_level(spell) == level)
 				{
-					spells.push_back(t_guild_spell(spell, false));
-					chosen_spells.set(spell);
-					map.increment_spell_count(spell);
+					add_spell(spell, spells, chosen_spells, map);
 					if (--count == 0)
 						break;
 				}
@@ -2468,20 +2524,45 @@ void t_town::create_spells(std::bitset<k_spell_count> const& required_spells,
 			candidates &= map.get_allowed_spells();
 			if (count > 0 && add_high_priority_spell(spells, chosen_spells, candidates, map))
 				count--;
-			while (count != 0 && select_new_spell(spells, chosen_spells, candidates, map))
+			while (count != 0)
+			{
+				if (!select_new_spell(spells, chosen_spells, candidates, map))
+					break;
 				count--;
+			}
 			if (count != 0)
 			{
 				candidates = possible_spells;
 				candidates &= allowed_spells;
-				while (count != 0 && select_new_spell(spells, chosen_spells, candidates, map))
+				while (count != 0)
+				{
+					if (!select_new_spell(spells, chosen_spells, candidates, map))
+						break;
 					count--;
+				}
+				while (count != 0)
+				{
+					if (!select_new_spell(spells, chosen_spells, possible_spells, map))
+						break;
+					count--;
+				}
 			}
-			while (count != 0 && select_new_spell(spells, chosen_spells, possible_spells, map))
-				count--;
 		}
 	}
 	m_spells.swap(spells);
+}
+
+static void add_spell(t_spell spell, std::vector<t_guild_spell>& spells, std::bitset<k_spell_count>& chosen_spells,
+                      t_adventure_map& map)
+{
+	t_guild_spell guild_spell;
+
+	assert(!chosen_spells[spell]);
+	guild_spell.spell = spell;
+	guild_spell.is_available = false;
+	spells.push_back(guild_spell);
+	chosen_spells[spell] = true;
+	map.increment_spell_count(spell);
 }
 
 // One of the important spells, when the town has none of them yet.
@@ -2493,12 +2574,11 @@ static bool add_high_priority_spell(std::vector<t_guild_spell>& spells, std::bit
 
 	for (spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 	{
-		if (possible_spells.test(spell) && is_high_priority(spell))
-		{
-			if (chosen_spells.test(spell))
-				return false;
-			important_spells.set(spell);
-		}
+		if (!possible_spells[spell] || !is_high_priority(spell))
+			continue;
+		if (chosen_spells[spell])
+			return false;
+		important_spells[spell] = true;
 	}
 	if (!important_spells.any())
 		return false;
@@ -2511,8 +2591,8 @@ static void get_spells_of_level(std::bitset<k_spell_count>& result, t_town_type 
 	t_spell spell;
 
 	for (spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
-		result.set(spell, get_spell_alignment(spell) == alignment && get_spell_level(spell) == level
-		                      && spell_is(spell, k_spell_property_teachable, false));
+		result[spell] = get_spell_alignment(spell) == alignment && get_spell_level(spell) == level
+		                && is_teachable(spell);
 }
 
 VA(0x0089b490, 0xfd)
@@ -2524,12 +2604,12 @@ static void add_random_spell(std::vector<t_guild_spell>& spells, std::bitset<k_s
 
 	for (spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 	{
-		if (possible_spells[spell] && number-- == 0)
+		if (!possible_spells[spell])
+			continue;
+		if (number-- == 0)
 			break;
 	}
-	spells.push_back(t_guild_spell(spell, false));
-	chosen_spells.set(spell);
-	map.increment_spell_count(spell);
+	add_spell(spell, spells, chosen_spells, map);
 }
 
 static bool select_new_spell(std::vector<t_guild_spell>& spells, std::bitset<k_spell_count>& chosen_spells,
@@ -2597,7 +2677,7 @@ void t_town::setup_school_skills(t_skill_set allowed_skills, t_skill_set require
 
 	m_school_skills.clear();
 
-	t_skill_set possible_skills = get_possible_town_school_skills(m_type);
+	t_skill_set possible_skills = get_possible_town_school_skills(get_type());
 
 	if (possible_skills.none())
 		return;
@@ -2607,12 +2687,10 @@ void t_town::setup_school_skills(t_skill_set allowed_skills, t_skill_set require
 
 	t_skill_set preferred_skills = allowed_skills & map_skills;
 
-	for (; i < 4; i++)
+	while (i < 4 && possible_skills.any())
 	{
-		t_skill_set* skills;
+		t_skill_set const* skills;
 
-		if (!possible_skills.any())
-			return;
 		if (required_skills.any())
 			skills = &required_skills;
 		else if (preferred_skills.any())
@@ -2627,22 +2705,25 @@ void t_town::setup_school_skills(t_skill_set allowed_skills, t_skill_set require
 		unsigned int number = random(skills->count());
 		t_skill_type skill = static_cast<t_skill_type>(0);
 
-		while (!skills->at(skill))
+		while (!(*skills)[skill])
 			enum_incr(skill);
 		while (number != 0)
 		{
-			do
+			enum_incr(skill);
+			while (!(*skills)[skill])
 				enum_incr(skill);
-			while (!skills->at(skill));
 			number--;
 		}
 		m_school_skills.push_back(skill);
-		required_skills.reset(skill);
-		allowed_skills.reset(skill);
-		preferred_skills.reset(skill);
-		map_skills.reset(skill);
-		possible_skills.reset(skill);
+		required_skills[skill] = false;
+		allowed_skills[skill] = false;
+		preferred_skills[skill] = false;
+		map_skills[skill] = false;
+		possible_skills[skill] = false;
+		i++;
 	}
+	assert(required_skills.none());
+	assert(i == 4);
 }
 
 VA(0x0089bb60, 0x3c3)
@@ -2760,7 +2841,9 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 		}
 		if (m_type == k_town_life || m_type == k_town_order)
 		{
-			if (!(m_type == k_town_life ? has_abbey_skills : has_seminary_skills))
+			bool needs_skills = !(m_type == k_town_life ? has_abbey_skills : has_seminary_skills);
+
+			if (needs_skills)
 			{
 				t_skill_set allowed_skills;
 				t_skill_set required_skills;
@@ -2770,7 +2853,7 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 				map_skills.set();
 				setup_school_skills(allowed_skills, required_skills, map_skills);
 			}
-			else if (m_type == k_town_life)
+			else if (get_type() == k_town_life)
 				m_school_skills = abbey_skills;
 			else
 				m_school_skills = seminary_skills;
@@ -2779,11 +2862,13 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 	else
 	{
 		count = get<unsigned char>(stream);
-		m_school_skills.clear();
 		m_school_skills.reserve(count);
 		while (count--)
 			m_school_skills.push_back(static_cast<t_skill_type>(get<unsigned char>(stream)));
 	}
+	assert(!has(k_building_grove) || !has(k_building_arena));
+	assert(!has(k_building_grove) || !has(k_building_academy));
+	assert(!has(k_building_arena) || !has(k_building_academy));
 	if (version < 7)
 	{
 		m_single_use_id = -1;
@@ -2796,8 +2881,10 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 		if (has(k_building_training_grounds))
 			m_training_grounds_id = get<int>(stream);
 	}
-	if (version >= 8 && version < 10)
-		get<unsigned char>(stream);
+	if (version == 8 || version == 9)
+	{
+		unsigned char unused = get<unsigned char>(stream);
+	}
 	if (version < 12)
 		m_prisoners.clear();
 	else
@@ -3204,53 +3291,55 @@ struct t_caravaning_hero
 VA(0x0089e810, 0xdc1)
 void t_town::kill_arrived_caravans(t_army* army)
 {
-	std::vector<t_caravaning_hero>           heroes;
-	std::set<t_player*>                      losers;
-	bool                                     killed_creatures = false;
-	t_caravan_set                            caravans = m_map->get_caravans();
-	t_caravan_set::iterator                  caravan;
-	std::set<t_player*>::iterator            loser;
-	std::vector<t_caravaning_hero>::iterator hero;
-	int                                      i;
+	std::vector<t_caravaning_hero> heroes;
+	bool                           killed_creatures = false;
+	std::set<t_player*>            losers;
+	t_caravan_set                  caravans = m_map->get_caravans();
+	t_caravan_set::iterator        caravan;
+	int                            i;
 
 	for (caravan = caravans.get_lower_bound_of_destination(this);
 	     caravan != caravans.end() && (*caravan)->get_destination().get() == this; caravan++)
 	{
 		if (!(*caravan)->has_arrived())
 			continue;
-		if (same_team((*caravan)->get_owner(), get_owner()))
-			continue;
-		losers.insert((*caravan)->get_owner());
-
-		t_creature_array* creatures = (*caravan).get();
-
-		for (i = 0; i < t_creature_array::k_size; i++)
+		if (!same_team((*caravan)->get_owner(), get_owner()))
 		{
-			t_creature* creature = (*creatures)[i].get_creature();
-			t_hero*     dead_hero = (*creatures)[i].get_hero();
+			losers.insert((*caravan)->get_owner());
 
-			if (creature != 0)
-				killed_creatures = true;
-			else if (dead_hero != 0)
+			t_creature_array* creatures = (*caravan).get();
+
+			for (i = 0; i < t_creature_array::k_size; i++)
 			{
-				heroes.push_back(t_caravaning_hero(dead_hero, *caravan));
+				t_creature* creature = (*creatures)[i].get_creature();
+				t_hero*     dead_hero = (*creatures)[i].get_hero();
 
-				t_town_prisoner prisoner;
+				if (creature != 0)
+					killed_creatures = true;
+				else if (dead_hero != 0)
+				{
+					heroes.push_back(t_caravaning_hero(dead_hero, *caravan));
 
-				prisoner.hero = dead_hero;
-				prisoner.player_number = (*caravan)->get_owner_number();
-				add_prisoner(&prisoner);
+					t_town_prisoner prisoner;
+
+					prisoner.hero = dead_hero;
+					prisoner.player_number = (*caravan)->get_owner_number();
+					add_prisoner(&prisoner);
+				}
 			}
+			m_map->remove_caravan(*caravan);
+			(*caravan)->get_owner()->remove((*caravan).get());
 		}
-		m_map->remove_caravan(*caravan);
-		(*caravan)->get_owner()->remove((*caravan).get());
 	}
 
-	bool victor_is_local = get_owner() != 0 && !get_owner()->is_computer() && get_owner()->is_local();
-	bool loser_is_local = false;
+	bool                                     victor_is_local = get_owner() != 0 && !get_owner()->is_computer() && get_owner()->is_local();
+	bool                                     loser_is_local = false;
+	std::vector<t_caravaning_hero>::iterator hero;
 
 	if (!victor_is_local)
 	{
+		std::set<t_player*>::iterator loser;
+
 		for (loser = losers.begin(); !loser_is_local && loser != losers.end(); loser++)
 		{
 			if (!(*loser)->is_computer() && (*loser)->is_local())
@@ -3293,6 +3382,9 @@ void t_town::kill_arrived_caravans(t_army* army)
 			}
 			ok_dialog(text);
 		}
+
+		std::set<t_player*>::iterator loser;
+
 		for (loser = losers.begin(); loser != losers.end(); loser++)
 		{
 			if ((*loser)->is_computer() || (*loser)->is_local())
@@ -3314,7 +3406,7 @@ void t_town::kill_arrived_caravans(t_army* army)
 				if (!failed)
 					get_network_manager()->send((*loser)->get_network_id(), message, false, true);
 			}
-			catch (...)
+			catch (std::exception& error)
 			{
 			}
 		}
@@ -3371,7 +3463,7 @@ void receive_killed_caravans(t_network_message* message)
 			text = replacer(k_killed_creatures_loser);
 		ok_dialog(text);
 	}
-	catch (...)
+	catch (std::exception& error)
 	{
 	}
 }
@@ -3395,48 +3487,55 @@ void t_town::warn_of_approaching_caravans()
 {
 	t_player* owner = get_owner();
 
-	if (owner == 0 || !owner->is_local() || owner->is_computer())
-		return;
-
-	int                           count = 0;
-	int                           day = INT_MAX;
-	t_caravan_set const&          caravans = m_map->get_caravans();
-	t_caravan_set::const_iterator i;
-
-	for (i = caravans.get_lower_bound_of_destination(this); i != caravans.end() && (*i)->get_destination().get() == this; i++)
+	if (owner != 0 && owner->is_local() && !owner->is_computer())
 	{
-		if ((*i)->get_owner() == owner)
-			continue;
-		count++;
-		if ((*i)->get_arrival_day() < day)
-			day = (*i)->get_arrival_day();
-	}
-	if (count == 0)
-		return;
+		t_caravan_set const&          caravans = m_map->get_caravans();
+		t_caravan_set::const_iterator i;
+		int                           count = 0;
+		int                           day = std::numeric_limits<int>::max();
 
-	std::string text;
+		for (i = caravans.get_lower_bound_of_destination(this); i != caravans.end() && (*i)->get_destination().get() == this; i++)
+		{
+			if ((*i)->get_owner() != owner)
+			{
+				count++;
+				if ((*i)->get_arrival_day() < day)
+					day = (*i)->get_arrival_day();
+			}
+		}
+		if (count != 0)
+		{
+			std::string text;
 
-	if (count == 1)
-	{
-		if (day == m_map->get_day())
-			text = replace_keywords(k_one_caravan_today, "%town", get_name());
-		else if (day == m_map->get_day() + 1)
-			text = replace_keywords(k_one_caravan_tomorrow, "%town", get_name());
-		else
-			text = replace_keywords(k_one_caravan_later, "%town", get_name(), "%days",
-			                        format_string("%d", day - m_map->get_day()));
+			if (count == 1)
+			{
+				if (day == m_map->get_day())
+					text = replace_keywords(k_one_caravan_today, "%town", get_name());
+				else if (day == m_map->get_day() + 1)
+					text = replace_keywords(k_one_caravan_tomorrow, "%town", get_name());
+				else
+				{
+					assert(day > m_map->get_day());
+					text = replace_keywords(k_one_caravan_later, "%town", get_name(), "%days",
+					                        format_string("%d", day - m_map->get_day()));
+				}
+			}
+			else
+			{
+				if (day == m_map->get_day())
+					text = replace_keywords(k_caravans_today, "%town", get_name(), "%count", format_string("%d", count));
+				else if (day == m_map->get_day() + 1)
+					text = replace_keywords(k_caravans_tomorrow, "%town", get_name(), "%count", format_string("%d", count));
+				else
+				{
+					assert(day > m_map->get_day());
+					text = replace_keywords(k_caravans_later, "%town", get_name(), "%count", format_string("%d", count), "%days",
+					                        format_string("%d", day - m_map->get_day()));
+				}
+			}
+			ok_dialog(text);
+		}
 	}
-	else
-	{
-		if (day == m_map->get_day())
-			text = replace_keywords(k_caravans_today, "%town", get_name(), "%count", format_string("%d", count));
-		else if (day == m_map->get_day() + 1)
-			text = replace_keywords(k_caravans_tomorrow, "%town", get_name(), "%count", format_string("%d", count));
-		else
-			text = replace_keywords(k_caravans_later, "%town", get_name(), "%count", format_string("%d", count), "%days",
-			                        format_string("%d", day - m_map->get_day()));
-	}
-	ok_dialog(text);
 }
 
 VA(0x008a0d80, 0x79)

@@ -496,6 +496,7 @@ t_shroud_tile t_shroud_transition_traits::get_tile(t_shroud_map const& map, t_le
 	t_level_map_point_2d neighbor = point + get_direction_offset(direction);
 
 	clamp_to_map(map.map, neighbor);
+
 	int team = map.team;
 
 	return t_shroud_tile(&map.map.get_const_tile(neighbor), team);

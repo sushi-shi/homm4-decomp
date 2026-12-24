@@ -61,7 +61,7 @@ VA(0x00441950, 0x6ac)
 void t_adv_fountain::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                       t_adventure_frame* frame)
 {
-	std::vector<t_hero*>          heroes;
+	std::vector<t_hero*>          heroes; // Dead in retail (never used)
 	bool                          has_heroes = false;
 	bool                          is_new = false;
 	bool                          has_icons = false;

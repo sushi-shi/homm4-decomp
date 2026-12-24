@@ -76,7 +76,7 @@ namespace
 			k_level_2_mask = 0x3f
 		};
 
-		// Evidence: the debug map has both classes. They keep the names of the vectors short enough for the compiler.
+		// Evidence: the debug map has the three classes. They keep the names of the vectors short enough for the compiler.
 		class t_obj_info_vector_ptr : public t_copy_on_write_ptr<std::vector<t_object_info> >
 		{
 		};
@@ -84,8 +84,12 @@ namespace
 		{
 		};
 
-		int                                                                 m_count;
-		t_copy_on_write_ptr<std::vector<t_obj_info_vector_ptr_vector_ptr> > m_infos;
+		class t_obj_info_vector_ptr_vector_ptr_vector_ptr : public t_copy_on_write_ptr<std::vector<t_obj_info_vector_ptr_vector_ptr> >
+		{
+		};
+
+		int                                         m_count;
+		t_obj_info_vector_ptr_vector_ptr_vector_ptr m_infos;
 	};
 
 	t_object_info& t_object_info_array::get(int index)
@@ -162,11 +166,10 @@ namespace
 
 			if (offset.x < 0 || offset.y < 0)
 				return false;
-
-			int column = offset.x / k_block_size;
-			int row_start = offset.y / k_block_size * m_width;
-
-			return column >= 0 && row_start >= 0 && column < m_width && row_start < m_blocks->size();
+			offset.x /= k_block_size;
+			offset.y /= k_block_size;
+			offset.y *= m_width;
+			return offset.x >= 0 && offset.y >= 0 && offset.x < m_width && offset.y < m_blocks->size();
 		}
 		void resize(t_screen_rect const& rect);
 
@@ -205,17 +208,15 @@ namespace
 		cell.y = offset.y % k_block_size;
 		offset.x /= k_block_size;
 		offset.y /= k_block_size;
-
-		int row_start = offset.y * m_width;
-
+		offset.y *= m_width;
 		assert(offset.x >= 0);
-		assert(row_start >= 0);
+		assert(offset.y >= 0);
 		assert(offset.x < m_width);
-		assert(row_start < m_blocks->size());
+		assert(offset.y < m_blocks->size());
 		assert(cell.x >= 0);
 		assert(cell.y >= 0);
 
-		return (*(*m_blocks)[row_start + offset.x])[cell.y][cell.x];
+		return (*(*m_blocks)[offset.y + offset.x])[cell.y][cell.x];
 	}
 
 	t_adventure_map_view_cell const& t_adventure_map_view_cell_grid::get(t_screen_point const& point) const

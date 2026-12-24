@@ -71,139 +71,132 @@ class t_handler_base_3 : public t_counted_object, public t_abstract_function_3<v
 {
 };
 
-class t_handler : public t_counted_ptr<t_handler_base>
+// The pointer to a handler, and its call. t_handler_1 to t_handler_3 do the same for handlers with arguments.
+//
+// Evidence: the pointer is a member and not a base. The debug build has get and the conversion in the handlers themselves, needless
+// with a base, and the compiler wrote operator=. For a base the compiler's operator= costs its inliner 42, for a member 39, and 105
+// exact functions allow no more than 40.
+class t_handler
 {
 public:
 	t_handler()
 	{
 	}
 	t_handler(t_handler_base* handler)
-		: t_counted_ptr<t_handler_base>(handler)
+		: m_handler(handler)
 	{
-	}
-
-	t_handler& operator=(t_handler const& other)
-	{
-		t_counted_ptr<t_handler_base>::operator=(other);
-		return *this;
 	}
 
 	// Does nothing without a handler.
 	void operator()() const
 	{
-		if (*this != 0)
-			(**this)();
+		if (m_handler != 0)
+			(*m_handler)();
 	}
 	operator t_handler_base*() const
 	{
-		return t_counted_ptr<t_handler_base>::operator t_handler_base*();
+		return m_handler;
 	}
 	t_handler_base* get() const
 	{
-		return t_counted_ptr<t_handler_base>::operator t_handler_base*();
+		return m_handler;
 	}
+
+protected:
+	t_counted_ptr<t_handler_base> m_handler;
 };
 
 template <class t_arg_1>
-class t_handler_1 : public t_counted_ptr<t_handler_base_1<t_arg_1> >
+class t_handler_1
 {
 public:
 	t_handler_1()
 	{
 	}
 	t_handler_1(t_handler_base_1<t_arg_1>* handler)
-		: t_counted_ptr<t_handler_base_1<t_arg_1> >(handler)
+		: m_handler(handler)
 	{
-	}
-
-	t_handler_1& operator=(t_handler_1 const& other)
-	{
-		t_counted_ptr<t_handler_base_1<t_arg_1> >::operator=(other);
-		return *this;
 	}
 
 	// Does nothing without a handler.
 	void operator()(t_arg_1 arg_1) const
 	{
-		if (*this != 0)
-			(**this)(arg_1);
+		if (m_handler != 0)
+			(*m_handler)(arg_1);
 	}
 	operator t_handler_base_1<t_arg_1>*() const
 	{
-		return t_counted_ptr<t_handler_base_1<t_arg_1> >::operator t_handler_base_1<t_arg_1>*();
+		return m_handler;
 	}
 	t_handler_base_1<t_arg_1>* get() const
 	{
-		return t_counted_ptr<t_handler_base_1<t_arg_1> >::operator t_handler_base_1<t_arg_1>*();
+		return m_handler;
 	}
+
+protected:
+	t_counted_ptr<t_handler_base_1<t_arg_1> > m_handler;
 };
 
 template <class t_arg_1, class t_arg_2>
-class t_handler_2 : public t_counted_ptr<t_handler_base_2<t_arg_1, t_arg_2> >
+class t_handler_2
 {
 public:
 	t_handler_2()
 	{
 	}
 	t_handler_2(t_handler_base_2<t_arg_1, t_arg_2>* handler)
-		: t_counted_ptr<t_handler_base_2<t_arg_1, t_arg_2> >(handler)
+		: m_handler(handler)
 	{
-	}
-
-	t_handler_2& operator=(t_handler_2 const& other)
-	{
-		t_counted_ptr<t_handler_base_2<t_arg_1, t_arg_2> >::operator=(other);
-		return *this;
 	}
 
 	// Does nothing without a handler.
 	void operator()(t_arg_1 arg_1, t_arg_2 arg_2) const
 	{
-		if (*this != 0)
-			(**this)(arg_1, arg_2);
+		if (m_handler != 0)
+			(*m_handler)(arg_1, arg_2);
 	}
 	operator t_handler_base_2<t_arg_1, t_arg_2>*() const
 	{
-		return t_counted_ptr<t_handler_base_2<t_arg_1, t_arg_2> >::operator t_handler_base_2<t_arg_1, t_arg_2>*();
+		return m_handler;
 	}
 	t_handler_base_2<t_arg_1, t_arg_2>* get() const
 	{
-		return t_counted_ptr<t_handler_base_2<t_arg_1, t_arg_2> >::operator t_handler_base_2<t_arg_1, t_arg_2>*();
+		return m_handler;
 	}
+
+protected:
+	t_counted_ptr<t_handler_base_2<t_arg_1, t_arg_2> > m_handler;
 };
 
 template <class t_arg_1, class t_arg_2, class t_arg_3>
-class t_handler_3 : public t_counted_ptr<t_handler_base_3<t_arg_1, t_arg_2, t_arg_3> >
+class t_handler_3
 {
 public:
 	t_handler_3()
 	{
 	}
 	t_handler_3(t_handler_base_3<t_arg_1, t_arg_2, t_arg_3>* handler)
-		: t_counted_ptr<t_handler_base_3<t_arg_1, t_arg_2, t_arg_3> >(handler)
+		: m_handler(handler)
 	{
-	}
-
-	t_handler_3& operator=(t_handler_3 const& other)
-	{
-		t_counted_ptr<t_handler_base_3<t_arg_1, t_arg_2, t_arg_3> >::operator=(other);
-		return *this;
 	}
 
 	// Does nothing without a handler.
 	void operator()(t_arg_1 arg_1, t_arg_2 arg_2, t_arg_3 arg_3) const
 	{
-		if (*this != 0)
-			(**this)(arg_1, arg_2, arg_3);
+		if (m_handler != 0)
+			(*m_handler)(arg_1, arg_2, arg_3);
 	}
 	operator t_handler_base_3<t_arg_1, t_arg_2, t_arg_3>*() const
 	{
-		return t_counted_ptr<t_handler_base_3<t_arg_1, t_arg_2, t_arg_3> >::operator t_handler_base_3<t_arg_1, t_arg_2, t_arg_3>*();
+		return m_handler;
 	}
 	t_handler_base_3<t_arg_1, t_arg_2, t_arg_3>* get() const
 	{
-		return t_counted_ptr<t_handler_base_3<t_arg_1, t_arg_2, t_arg_3> >::operator t_handler_base_3<t_arg_1, t_arg_2, t_arg_3>*();
+		return m_handler;
 	}
+
+protected:
+	t_counted_ptr<t_handler_base_3<t_arg_1, t_arg_2, t_arg_3> > m_handler;
 };
 
 // Calls a member function of an object.

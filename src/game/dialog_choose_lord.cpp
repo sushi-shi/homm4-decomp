@@ -83,7 +83,6 @@ t_dialog_choose_lord::t_dialog_choose_lord(std::vector<t_hero*> const& heroes, t
 	m_selected_hero = 0;
 
 	t_bitmap_layer const* layer;
-	t_window*             window;
 	t_window*             background;
 	t_text_window*        text_window;
 	t_button*             button;

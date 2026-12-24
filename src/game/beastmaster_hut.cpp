@@ -70,7 +70,7 @@ void t_beastmaster_hut::activate_trigger(t_army* army, t_adv_map_point const& po
 	bool                 is_known = false;
 	std::vector<t_hero*> heroes;
 	std::vector<t_hero*> selected_heroes;
-	std::string          name;
+	std::string          name; // Dead in retail (never used)
 	int                  player = army->get_owner_number();
 	t_hero*              hero;
 	int                  i;

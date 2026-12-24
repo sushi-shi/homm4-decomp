@@ -200,8 +200,8 @@ void t_combat_terrain_map::refresh(t_map_rect_2d const& rect, t_combat_creature 
 {
 	t_map_rect_2d area;
 
-	area.top_left.column = rect.left() - m_footprint_size + 1;
-	area.top_left.row = rect.top() - m_footprint_size + 1;
+	area.top_left.column = rect.top_left.column - m_footprint_size + 1;
+	area.top_left.row = rect.top_left.row - m_footprint_size + 1;
 	area.bottom_right = rect.bottom_right;
 	set_points(area, creature);
 }

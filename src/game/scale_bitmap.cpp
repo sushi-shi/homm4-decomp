@@ -235,7 +235,7 @@ VA(0x0080fb10, 0x3c4)
 static void convert_line(t_int_pixel const* source, unsigned short* dest, unsigned char* alpha_mask, int width,
                          int alpha_depth, int offset)
 {
-	t_pixel_24 color;
+	t_pixel_24 color; // Dead in retail (never used)
 
 	dest += offset;
 	switch (alpha_depth)
@@ -289,7 +289,7 @@ t_bitmap_layer* scale_bitmap_layer(t_bitmap_layer_24 const& layer, double scale)
 {
 	int                       int_scale = scale * k_scale_unit;
 	std::vector<t_bitmap_row> rows;
-	t_pixel_24 const*         palette = layer.get_palette().begin();
+	t_pixel_24 const*         palette = layer.get_palette().begin(); // Dead in retail (never read)
 	std::vector<t_int_pixel>  scan_line;
 	t_screen_rect             rect = layer.get_rect();
 	int                       height = layer.get_height();

@@ -252,21 +252,25 @@ void t_quest_origin_site::place(t_adventure_map& map, t_adv_map_point const& poi
 
 inline void t_quest_origin_site::set_visited(t_player_color color, bool visited)
 {
+	assert(color >= 0 && color < k_player_color_count);
 	m_visited.set(color, visited);
 }
 
 inline bool t_quest_origin_site::get_visited(t_player_color color) const
 {
+	assert(color >= 0 && color < k_player_color_count);
 	return m_visited.test(color);
 }
 
 inline void t_quest_origin_site::set_completed(t_player_color color, bool completed)
 {
+	assert(color >= 0 && color < k_player_color_count);
 	m_completed.set(color, completed);
 }
 
 inline bool t_quest_origin_site::get_completed(t_player_color color) const
 {
+	assert(color >= 0 && color < k_player_color_count);
 	return m_completed.test(color);
 }
 
@@ -459,8 +463,9 @@ VA(0x007eeee0, 0x1af)
 bool t_quest_gate::trigger_event(t_army& army)
 {
 	t_counted_ptr<t_quest_gate> self = this;
+	t_player*                   owner = army.get_owner();
 
-	if (army.get_owner() == 0)
+	if (owner == 0)
 		return false;
 	get_triggered_script().execute(
 		t_script_context_army(army.get_map(), &army, army.get_owner(), 0, 0, &army.get_position(), 0));

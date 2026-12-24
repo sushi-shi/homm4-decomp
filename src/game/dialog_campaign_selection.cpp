@@ -226,7 +226,7 @@ void t_campaign_selection_dialog::create_buttons()
 void t_campaign_selection_dialog::create_icons()
 {
 	t_screen_point        position(0, 0);
-	t_screen_rect         rect;
+	t_screen_rect         rect; // Dead in retail (never used)
 	t_bitmap_layer const* layer = m_bitmaps->find("frame");
 	t_window*             window = new t_bitmap_layer_window(layer, position, this, true);
 }
@@ -242,7 +242,7 @@ void t_campaign_selection_dialog::initialize()
 	m_bitmaps = k_bitmaps[m_version].get();
 	m_campaign_id = k_standard_campaign_none;
 
-	t_screen_point        position(0, 0);
+	t_screen_point        position(0, 0); // Dead in retail (never read)
 	t_bitmap_layer const* layer = m_bitmaps->find("background");
 
 	t_screen_rect rect = layer->get_rect();

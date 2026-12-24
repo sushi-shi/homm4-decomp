@@ -53,7 +53,7 @@ void t_magic_university::activate_trigger(t_army* army, t_adv_map_point const& p
 {
 	std::vector<t_hero*> heroes;
 	t_creature_array*    creatures = &army->get_creatures();
-	std::string          name;
+	std::string          name; // Dead in retail (never used)
 	t_hero*              hero;
 	int                  i;
 

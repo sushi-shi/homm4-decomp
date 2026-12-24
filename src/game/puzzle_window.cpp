@@ -98,11 +98,10 @@ t_puzzle_window::t_puzzle_window(t_window* parent, t_adventure_frame* frame, t_p
 	m_alpha = 0;
 	m_fader = new t_fader(this);
 
-	t_screen_rect parent_rect;
-
 	m_bitmaps = k_puzzle_background_bitmaps.get();
 
-	parent_rect = get_parent()->get_client_rect();
+	t_screen_rect parent_rect = get_parent()->get_client_rect();
+
 	rect = m_bitmaps->get_rect();
 	rect += (parent_rect.size() - rect.size()) / 2;
 	init(rect);

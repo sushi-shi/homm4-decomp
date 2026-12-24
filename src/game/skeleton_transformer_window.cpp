@@ -135,6 +135,7 @@ t_creature_select_array_window::t_creature_select_array_window(t_screen_rect con
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
 		t_creature_stack*            creature = &(*army)[i];
+		// Retail bug: the list gets a copy, and nothing deletes this one.
 		t_transformer_window_item*   item = new t_transformer_window_item;
 		t_cached_ptr<t_bitmap_layer> portrait = creature->get_portrait(52, false);
 		t_toggle_button*             button = new t_toggle_button(point, this, false);

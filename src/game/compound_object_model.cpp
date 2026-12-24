@@ -23,18 +23,23 @@ t_screen_point get_base_point(t_map_point_3d const& point, double scale)
 {
 	t_screen_point result;
 
-	result.x = (point.column << 4) * scale - (point.row << 4) * scale;
-	result.y = ((double)(point.row << 3) + (double)(point.column << 3)) * scale;
+	result.x = point.column * 16 * scale - point.row * 16 * scale;
+	result.y = ((double)(point.row * 8) + (double)(point.column * 8)) * scale;
 	result.y = result.y - point.height * scale;
 	return result;
 }
 
 // Cuts the area of the lines out of every picture.
-static void copy_bitmaps(t_bitmap_group const& source, t_bitmap_group& dest, t_screen_point const& origin,
+static void copy_bitmaps(t_bitmap_group const& source, t_bitmap_group& result, t_screen_point const& origin,
                          std::vector<t_bitmap_line> const& lines)
 {
 	for (int i = 0; i < source.size(); i++)
-		dest.push_back(source[i].copy(origin, lines));
+	{
+		t_bitmap_layer const& layer = source[i];
+		t_bitmap_layer*       copy = layer.copy(origin, lines);
+
+		result.push_back(copy);
+	}
 }
 
 VA(0x00638b80, 0xb70)
@@ -81,6 +86,13 @@ t_compound_object_model::t_compound_object_model(t_combat_object_model_24 const&
 	t_map_point_2d             left_offset(segment_size, 0);
 	t_map_point_2d             right_offset(0, segment_size);
 	t_map_point_2d             bottom_offset(segment_size, segment_size);
+	t_bitmap_line              line;
+	int                        top_x;
+	int                        upper_height;
+	int                        lower_height;
+	int                        distance;
+	int                        y;
+	int                        i;
 
 	point.height = model.get_height();
 	for (point.row = 0; point.row < m_footprint_size.row; point.row += segment_size)
@@ -91,36 +103,26 @@ t_compound_object_model::t_compound_object_model(t_combat_object_model_24 const&
 			left_point = get_base_point(point + left_offset, scale) - model.get_offset();
 			right_point = get_base_point(point + right_offset, scale) - model.get_offset();
 			bottom_point = get_base_point(point + bottom_offset, scale) - model.get_offset();
-
-			t_bitmap_line line;
-			int           top_x;
-			int           left_x;
-			int           right_x;
-			int           y;
-			int           i;
-
 			lines.clear();
 			origin.x = rect.left;
 			top_x = top_point.x - rect.left;
-			left_x = left_point.x - rect.left;
-			right_x = right_point.x - rect.left;
+			left_point.x -= rect.left;
+			right_point.x -= rect.left;
 			if (point.row == 0 && point.column == 0)
 			{
+				origin.y = rect.top;
 				line.left = 0;
 				line.right = width;
-				origin.y = rect.top;
 				for (y = rect.top; y < top_point.y; y++)
 					lines.push_back(line);
 			}
 			else
 				origin.y = top_point.y;
 
-			int upper_height = left_point.y - top_point.y;
-
+			upper_height = left_point.y - top_point.y;
 			for (i = 0; i < upper_height; i++)
 			{
-				int distance = (i + 1) * 2 * scale;
-
+				distance = (i + 1) * 2 * scale;
 				if (point.column == 0)
 					line.left = 0;
 				else
@@ -132,40 +134,38 @@ t_compound_object_model::t_compound_object_model(t_combat_object_model_24 const&
 				lines.push_back(line);
 			}
 
-			int lower_height = bottom_point.y - top_point.y - upper_height;
-
+			lower_height = bottom_point.y - top_point.y - upper_height;
 			for (i = 0; i < lower_height; i++)
 			{
-				int distance = (i + 1) * 2 * scale;
-
+				distance = (i + 1) * 2 * scale;
 				if (point.row + segment_size != m_footprint_size.row)
-					line.left = left_x + distance;
-				else if (point.column != 0)
-					line.left = left_x;
-				else
+					line.left = left_point.x + distance;
+				else if (point.column == 0)
 					line.left = 0;
+				else
+					line.left = left_point.x;
 				if (point.column + segment_size != m_footprint_size.column)
-					line.right = right_x - distance;
+					line.right = right_point.x - distance;
 				else if (point.row == 0)
 					line.right = width;
 				else
-					line.right = right_x;
+					line.right = right_point.x;
 				lines.push_back(line);
 			}
 			if (point.row + segment_size == m_footprint_size.row || point.column + segment_size == m_footprint_size.column)
 			{
 				if (point.row + segment_size != m_footprint_size.row)
 					line.left = top_x;
-				else if (point.column != 0)
-					line.left = left_x;
-				else
+				else if (point.column == 0)
 					line.left = 0;
+				else
+					line.left = left_point.x;
 				if (point.column + segment_size != m_footprint_size.column)
 					line.right = top_x;
 				else if (point.row == 0)
 					line.right = width;
 				else
-					line.right = right_x;
+					line.right = right_point.x;
 				for (y = top_point.y + lower_height + upper_height; y < rect.bottom; y++)
 					lines.push_back(line);
 			}

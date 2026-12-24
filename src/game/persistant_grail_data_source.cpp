@@ -12,7 +12,7 @@ VA(0x007dc070, 0x15c)
 t_persistant_grail_data_source::t_persistant_grail_data_source(t_abstract_grail_data_source const& source)
 {
 	for (int i = 0; i < k_town_type_count; i++)
-		m_values[i] = source.gets_global_grail_effects((t_town_type)i);
+		m_values[i] = source.gets_global_grail_effects(t_town_type(i));
 }
 
 VA(0x007dc1d0, 0x34)

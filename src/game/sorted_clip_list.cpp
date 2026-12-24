@@ -4,6 +4,7 @@
 
 #include "va.h"
 
+#include <assert.h>
 #include <iostream>
 #include <math.h>
 
@@ -102,7 +103,11 @@ bool t_sorted_clip_list::preallocate_quadtree_nodes(int levels, t_screen_rect ar
 	int level = 0;
 
 	if (!assign_nodes(&m_root, next, level))
+	{
+		assert(false);
 		return false;
+	}
+
 
 	clear(area);
 	m_intersect_limit = float(area.width()) * area.height() * k_intersect_limit;
@@ -675,6 +680,7 @@ void t_sorted_clip_list::offset(t_screen_point const& distance)
 {
 	std::list<t_screen_rect>::iterator position;
 
+	check_m_rects();
 	for (position = m_rects.begin(); position != m_rects.end(); position++)
 		*position += distance;
 	resort_all();

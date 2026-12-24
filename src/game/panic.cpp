@@ -53,9 +53,8 @@ void t_panic_move::operator()(t_window* window)
 }
 
 // The cell that lies away from the attacker and costs the most to reach, but no more than one turn. One of several is drawn.
-static bool find_panic_destination(t_battlefield& battlefield, t_combat_creature const& creature, t_combat_creature const& attacker,
-                                   t_combat_path_finder& path_finder, int angle, t_map_point_2d const& position,
-                                   t_map_point_2d& destination)
+static bool find_panic_destination(t_battlefield& battlefield, t_combat_path_finder& path_finder, int angle,
+                                   t_map_point_2d const& position, t_map_point_2d& destination, int creature_id, int attacker_id)
 {
 	t_map_point_2d              point;
 	std::vector<t_map_point_2d> points;
@@ -104,14 +103,12 @@ static bool find_panic_destination(t_battlefield& battlefield, t_combat_creature
 
 	if (count == 0)
 		return false;
-	int index = battlefield.get_random()(points.size(), creature.get_creature_id(), attacker.get_creature_id(),
-	                                            k_combat_random_panic);
+	int index = battlefield.get_random()(points.size(), creature_id, attacker_id, k_combat_random_panic);
 
 	destination = points[index];
 	return true;
 }
 
-// The game expands less of the inline functions at the beginning, as if two more of them followed: the budget is shared out otherwise.
 VA(0x007d83a0, 0x57b)
 bool t_combat_creature::begin_panic(t_combat_creature const& attacker)
 {
@@ -122,7 +119,8 @@ bool t_combat_creature::begin_panic(t_combat_creature const& attacker)
 	t_map_point_2d       destination;
 	int                  angle = get_angle(attacker.get_footprint_center(), get_footprint_center());
 
-	if (!find_panic_destination(get_battlefield(), *this, attacker, path_finder, angle, get_position() >> 4, destination))
+	if (!find_panic_destination(get_battlefield(), path_finder, angle, get_position() >> 4, destination, get_creature_id(),
+	                            attacker.get_creature_id()))
 		return false;
 
 	t_combat_path path;

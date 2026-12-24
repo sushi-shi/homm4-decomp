@@ -917,3 +917,13 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "standard_campaign_id"
 source = "src/game/standard_campaign_id.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "link_type"
+source = "src/game/link_type.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "linkage_data"
+source = "src/game/linkage_data.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

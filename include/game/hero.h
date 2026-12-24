@@ -18,6 +18,7 @@ enum t_hero_scriptable_event
 	k_hero_event_battle_won
 };
 
+class t_adventure_frame;
 class t_skill;
 
 class t_hero : public t_stack_with_backpack
@@ -35,6 +36,12 @@ public:
 	virtual bool  process_triggerable_events(t_adventure_map& map, std::string const& name, t_creature_array* army,
 	                                         t_player* player, t_adv_map_point const* location);
 
+	void add_experience(int experience)
+	{
+		m_experience += experience;
+	}
+	int  add_experience_level(); // returns the experience that the hero got for it
+	void check_level(t_adventure_map const& map, t_adventure_frame* frame, t_player* player);
 	void execute_script(t_hero_scriptable_event event, t_script_context_hero const& context);
 
 	std::bitset<k_spell_count> const& get_known_spells() const
@@ -64,7 +71,9 @@ protected:
 private:
 	char                       m_unknown_74[0x38];
 	t_artifact                 m_artifacts[k_artifact_slot_count]; // what the hero wears
-	char                       m_unknown_5b4[0xec];
+	char                       m_unknown_5b4[0x7c];
+	int                        m_experience;
+	char                       m_unknown_634[0x6c];
 	int                        m_level;
 	char                       m_unknown_6a4[0xdc];
 	std::bitset<k_spell_count> m_known_spells;

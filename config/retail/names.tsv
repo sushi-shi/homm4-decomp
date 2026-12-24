@@ -14,6 +14,8 @@ rva	kind	unit	name
 0x1d3940	function	-	?_Distance@std@@YAXViterator@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@1@0AAH@Z
 0x1df530	function	-	?replace@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@IIABV12@II@Z
 0x2b5dc0	function	-	?run_full_army_dialog@@YAXPAVt_player@@PAVt_adventure_frame@@AAVt_creature_array@@2@Z
+0x32bc80	function	-	?check_level@t_hero@@QAEXABVt_adventure_map@@PAVt_adventure_frame@@PAVt_player@@@Z
+0x32c420	function	-	?add_experience_level@t_hero@@QAEHXZ
 0x348800	function	idle_processor	_$E15
 0x348960	function	idle_processor	_$E17
 0x348f80	function	-	??_Gt_idle_processor_no_delay@@UAEPAXI@Z
@@ -92,6 +94,13 @@ rva	kind	unit	name
 0x42d460	function	script_increase_cur_movement	?execute@?$t_script_army_adjustment_action@E@@MBEXABUt_script_context_army@@AAV?$t_counted_ptr@Vt_script_action_execution_context@@@@@Z
 0x42d490	function	script_increase_cur_movement	?execute@?$t_script_army_adjustment_action@E@@MBEXABUt_script_context_town@@AAV?$t_counted_ptr@Vt_script_action_execution_context@@@@@Z
 0x42d4c0	function	script_increase_cur_movement	?execute@?$t_script_army_adjustment_action@E@@MBEXABUt_script_context_hero@@AAV?$t_counted_ptr@Vt_script_action_execution_context@@@@@Z
+0x42d780	function	script_increase_experience	?get_hero@t_increase_experience_execution_context@?%C:\Work\game\script_increase_experience.cpp3127915469@@QBE?AV?$t_counted_ptr@Vt_hero@@@@XZ
+0x42d7a0	function	script_increase_experience	?set_player@t_increase_experience_execution_context@?%C:\Work\game\script_increase_experience.cpp3127915469@@QAEXV?$t_counted_ptr@Vt_player@@@@@Z
+0x42db90	function	script_increase_experience	??0t_increase_experience_execution_context@?%C:\Work\game\script_increase_experience.cpp3127915469@@QAE@V?$t_counted_ptr@Vt_hero@@@@HV?$t_counted_ptr@Vt_adventure_map@@@@@Z
+0x42dc40	function	script_increase_experience	??_Gt_increase_experience_execution_context@?%C:\Work\game\script_increase_experience.cpp3127915469@@UAEPAXI@Z
+0x42dc60	function	script_increase_experience	??1t_increase_experience_execution_context@?%C:\Work\game\script_increase_experience.cpp3127915469@@UAE@XZ
+0x42e070	function	script_increase_experience	?get_adventure_map@t_increase_experience_execution_context@?%C:\Work\game\script_increase_experience.cpp3127915469@@QBE?AV?$t_counted_ptr@Vt_adventure_map@@@@XZ
+0x42e090	function	script_increase_experience	?get_player@t_increase_experience_execution_context@?%C:\Work\game\script_increase_experience.cpp3127915469@@QBE?AV?$t_counted_ptr@Vt_player@@@@XZ
 0x42e9c0	function	-	?k_factory@?$t_script_action_base@$0BN@Vt_script_increase_experience_level@@@@$E
 0x42e9e0	function	-	?k_factory@?$t_script_action_base@$0BM@Vt_script_increase_experience@@@@$E
 0x42ef00	function	-	?k_factory@?$t_script_boolean_expression_base@$0O@Vt_script_expression_or@@@@$E
@@ -160,6 +169,7 @@ rva	kind	unit	name
 0x591f04	data	-	??_7t_remove_creature_action_context@?%C:\Work\game\script_creature_action.cpp169381405@@6B@
 0x592374	data	-	??_7t_give_spell_execution_context@?%C:\Work\game\script_give_spell.cpp201331302@@6B@
 0x5924c4	data	-	??_7t_increase_movement_execution_context@?%C:\Work\game\script_increase_cur_movement.cpp146017142@@6B@
+0x592554	data	-	??_7t_increase_experience_execution_context@?%C:\Work\game\script_increase_experience.cpp3127915469@@6B@
 0x593670	data	scrollbar	??_7t_scrollbar_button@?%C:\Work\game\scrollbar.cpp1417215272@@6B@
 0x598480	data	deflate	_configuration_table
 0x5984f8	data	crc32	_crc_table
@@ -194,6 +204,7 @@ rva	kind	unit	name
 0x67c668	data	-	??_R0?AVt_remove_creature_action_context@?%C:\Work\game\script_creature_action.cpp169381405@@@8
 0x67d3d8	data	-	??_R0?AVt_give_spell_execution_context@?%C:\Work\game\script_give_spell.cpp201331302@@@8
 0x67d8b0	data	-	??_R0?AVt_increase_movement_execution_context@?%C:\Work\game\script_increase_cur_movement.cpp146017142@@@8
+0x67da80	data	-	??_R0?AVt_increase_experience_execution_context@?%C:\Work\game\script_increase_experience.cpp3127915469@@@8
 0x687b08	data	deflate	_?my_version@?1??deflateInit2_@@9@9
 0x687b7c	data	-	_z_errmsg
 0x687c18	data	trees	_static_l_desc
@@ -233,6 +244,7 @@ rva	kind	unit	name
 0x6c39e0	data	-	?_Nil@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_numeric_expression_type@@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_numeric_expression_type@@Ut_string_insensitive_less@@V?$allocator@W4t_script_numeric_expression_type@@@2@@2@Ut_string_insensitive_less@@V?$allocator@W4t_script_numeric_expression_type@@@2@@std@@1PAU_Node@12@A
 0x6c39e4	data	-	?_Nilrefs@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_boolean_expression_type@@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_boolean_expression_type@@Ut_string_insensitive_less@@V?$allocator@W4t_script_boolean_expression_type@@@2@@2@Ut_string_insensitive_less@@V?$allocator@W4t_script_boolean_expression_type@@@2@@std@@1IA
 0x6c39e8	data	-	?_Nil@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_boolean_expression_type@@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_boolean_expression_type@@Ut_string_insensitive_less@@V?$allocator@W4t_script_boolean_expression_type@@@2@@2@Ut_string_insensitive_less@@V?$allocator@W4t_script_boolean_expression_type@@@2@@std@@1PAU_Node@12@A
+0x6c3a08	data	script_increase_experience	_k_tile_size
 0x6c3a20	data	script_material_action	_k_tile_size
 0x6c3a48	data	script_player_boolean_expression	_k_tile_size
 0x6c3a60	data	script_question	_k_tile_size

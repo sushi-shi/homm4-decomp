@@ -11,6 +11,7 @@
 #include <string>
 
 class t_artifact;
+class t_hero;
 class t_material_array;
 
 // The original has two more classes between the window and this one, t_window_background and t_dialog_box.
@@ -24,6 +25,7 @@ public:
 	void add_attack(int amount);
 	void add_creature(t_creature_type type, int count, bool flag);
 	void add_defense(int amount);
+	void add_experience(int experience, t_hero* hero);
 	void add_luck(int amount);
 	void add_materials(t_material_array const& materials, bool flag);
 	void add_morale(int amount);

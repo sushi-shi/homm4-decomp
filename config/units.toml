@@ -2059,3 +2059,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "sanctuary"
 source = "src/game/sanctuary.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "luck_object"
+source = "src/game/luck_object.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

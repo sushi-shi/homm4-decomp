@@ -113,9 +113,9 @@ protected:
 
 // The dialog of the blacksmith on the map uses them, too.
 extern t_external_string const    k_hotkey_buy;
-extern t_button_cache             k_l_arrow;
-extern t_button_cache             k_r_arrow;
-extern t_bitmap_group_cache       k_center_box;
+extern t_button_cache const       k_l_arrow;
+extern t_button_cache const       k_r_arrow;
+extern t_bitmap_group_cache const k_center_box;
 extern t_bitmap_group_cache const k_layout;
 extern t_bitmap_group_cache const k_town_bitmaps[]; // the last one is not that of a town
 

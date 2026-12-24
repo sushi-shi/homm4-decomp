@@ -39,9 +39,16 @@ public:
 	}
 	t_carryover_data(t_carryover_data const& other);
 
+	void add(t_artifact const& artifact, t_player_color color);
+	void add(t_counted_ptr<t_hero_carryover_data> hero, t_player_color color);
+	void add_for_human(t_counted_ptr<t_hero_carryover_data> hero);
 	bool append(std::streambuf& stream); // adds what another campaign has kept
 	void distribute_human_heroes();
 	std::vector<t_carryover_artifact> retrieve_artifacts(t_artifact_set const& artifacts);
+	// The hero is no longer there afterwards; 0 if there is none.
+	t_counted_ptr<t_hero_carryover_data> retrieve_most_powerful_hero(t_player_color color);
+	t_counted_ptr<t_hero_carryover_data> retrieve_most_powerful_hero_for_human();
+	t_counted_ptr<t_hero_carryover_data> retrieve_named_hero(std::string const& name);
 	void                              take_artifacts_from_heroes(t_artifact_set const& artifacts);
 
 private:

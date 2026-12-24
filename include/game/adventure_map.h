@@ -101,6 +101,9 @@ public:
 	{
 		m_default_heroes.use(biography_id, portrait_id);
 	}
+	// What is left of the data of the map before while the map is read, later the data for the next map.
+	t_counted_ptr<t_carryover_data> build_carry_out_data();
+	t_counted_ptr<t_carryover_data> get_carry_in_data();
 	int             get_or_add_player_number(t_player_color color);
 	std::string     get_random_name(t_qualified_adv_object_type const& type); // for an object of the type
 	int             get_player_number(t_player_color color) const; // less than 0 if nobody plays the color
@@ -122,8 +125,8 @@ public:
 	// map_number: which of the maps of the campaign it is.
 	void start_event_record();
 	void stop_event_record();
-	bool read_from_map(std::streambuf& stream, t_campaign_file_ref const& campaign, int map_number, bool unknown_399,
-	                   bool unknown_398, t_progress_handler* handler, t_player_setup const* setups,
+	bool read_from_map(std::streambuf& stream, t_campaign_file_ref const& campaign, int map_number,
+	                   bool is_multi_scenario, bool can_choose_position, t_progress_handler* handler, t_player_setup const* setups,
 	                   t_difficulty difficulty, int unknown_9f8, t_counted_ptr<t_carryover_data> carryover_data,
 	                   bool guards_can_move, bool unknown_618);
 	void            remove(t_army* army);
@@ -180,6 +183,18 @@ public:
 	int get_local_player_number() const
 	{
 		return m_local_player;
+	}
+	bool can_choose_position() const // of the campaign: whether the player chose the color
+	{
+		return m_can_choose_position;
+	}
+	t_artifact_set const& get_carry_in_artifacts() const
+	{
+		return m_carry_in_artifacts;
+	}
+	bool is_multi_scenario() const // part of a campaign
+	{
+		return m_is_multi_scenario;
 	}
 	bool guards_can_move() const
 	{
@@ -269,10 +284,10 @@ private:
 	char                                  m_unknown_64[0xc];
 	t_artifact_ai_importance_map          m_artifact_importance;
 	char                                  m_unknown_80[0x10];
-	t_artifact_set                        m_carryover_artifacts; // that the heroes of the map before give away
-	t_artifact_set                        m_unknown_b0;
-	t_counted_ptr<t_carryover_data>       m_old_carryover_data; // as it came from the map before
-	t_counted_ptr<t_carryover_data>       m_carryover_data;
+	t_artifact_set                        m_carry_in_artifacts; // that the heroes of the map before may keep
+	t_artifact_set                        m_carry_out_artifacts;
+	t_counted_ptr<t_carryover_data>       m_carry_in_data;  // as it came from the map before
+	t_counted_ptr<t_carryover_data>       m_carry_out_data; // what is left of it, and at the end what goes on
 	bool                                  m_is_reading_map;
 	char                                  m_unknown_d9[0x13];
 	int                                   m_day;
@@ -300,8 +315,8 @@ private:
 	char                                  m_unknown_370[0x14];
 	std::string                           m_victory_condition; // of the map
 	char                                  m_unknown_394[4];
-	bool                                  m_unknown_398;
-	bool                                  m_unknown_399;
+	bool                                  m_can_choose_position;
+	bool                                  m_is_multi_scenario;
 	char                                  m_unknown_39a[0xda];
 	t_obelisk_data                        m_obelisk_data[k_obelisk_color_count];
 	char                                  m_unknown_564[0x94];

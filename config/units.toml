@@ -1478,3 +1478,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "abstract_combat_creature"
 source = "src/game/abstract_combat_creature.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "carryover_hero"
+source = "src/game/carryover_hero.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

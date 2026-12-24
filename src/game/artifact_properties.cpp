@@ -1,0 +1,364 @@
+// What the game knows about each artifact: its texts, its picture, its price and where a hero wears it.
+#include "precompiled.h"
+
+#include "artifact_properties.h"
+
+#include <ctype.h>
+#include <stdlib.h>
+#include <string.h>
+
+#include "artifact_keyword.h"
+#include "bitmap_group_cache.h"
+#include "bitmap_pool.h"
+#include "external_string.h"
+#include "enum_operators.h"
+#include "installed_expansion.h"
+#include "pointer_cache.h"
+#include "string_pair.h"
+#include "table.h"
+#include "va.h"
+
+namespace
+{
+	// The resource files with the pictures of the artifacts.
+	enum t_artifact_file
+	{
+		k_file_none = -1,
+		k_file_armor,
+		k_file_item,
+		k_file_special,
+		k_file_weapon,
+		k_file_count
+	};
+
+	struct t_artifact_properties
+	{
+		t_artifact_file  file;
+		std::string      name;
+		std::string      name_with_article;
+		t_artifact_slot  slot;
+		int              cost;
+		t_artifact_level level;
+		std::string      help_text;
+		std::string      pickup_text;
+		std::string      history_text; // read, but nothing asks for it: get_history_text is only in the debug build
+		bool             allowed_by_default;
+		bool             is_cut;
+		int              expansion; // 0: the first game, 1: The Gathering Storm
+	};
+
+	DATA(0x00a58038)
+	char const* const k_file_keywords[k_file_count] = { "armor", "item", "special", "weapon" };
+}
+
+static t_artifact_properties const& get_properties(t_artifact_type artifact);
+static t_artifact_file              read_file_id(std::string keyword);
+
+// Artifacts that have a name, but are no part of the finished game.
+DATA(0x0097c608)
+static t_artifact_type const k_cut_artifacts[] =
+{
+	k_artifact_holy_crown,
+	k_artifact_crown,
+	k_artifact_ruby,
+	k_artifact_sapphire,
+	k_artifact_vampiric_amulet,
+	k_artifact_chain,
+	k_artifact_setting,
+	k_artifact_left_onyx,
+	k_artifact_right_onyx,
+	k_artifact_dark_ruby,
+	k_artifact_book_of_enchantment,
+	k_artifact_chapter_one,
+	k_artifact_chapter_two,
+	k_artifact_chapter_three,
+	k_artifact_chapter_four,
+	k_artifact_binding,
+	k_artifact_rod_of_chaos,
+	k_artifact_rams_horn,
+	k_artifact_crown_of_dragon_teeth,
+	k_artifact_infant_dragon_wings,
+	k_artifact_vial_of_sulfur,
+	k_artifact_fire_snake,
+	k_artifact_orb_of_summoning,
+	k_artifact_sandalwood_key,
+	k_artifact_ebony_key,
+	k_artifact_ivory_key,
+	k_artifact_mahogany_key,
+	k_artifact_shield_of_resistance,
+	k_artifact_blank_shield,
+	k_artifact_left_elephant_tusk,
+	k_artifact_right_elephant_tusk,
+	k_artifact_rhino_horn,
+	k_artifact_rising_sun,
+	k_artifact_arms_of_legion,
+	k_artifact_head_of_legion,
+	k_artifact_legs_of_legion,
+	k_artifact_statue_of_legion,
+	k_artifact_torso_of_legion,
+	k_artifact_victory_banner,
+	k_artifact_boots_of_levitation,
+};
+DATA(0x0097c6a8)
+static t_artifact_type const k_gathering_storm_artifacts[] =
+{
+	k_artifact_cloak_of_darkness,
+	k_artifact_ring_of_light,
+	k_artifact_tiger_armor,
+	k_artifact_tiger_helm,
+	k_artifact_frost_hammer,
+	k_artifact_harmonic_chainmail,
+	k_artifact_necklace_of_muses,
+	k_artifact_aiffes_mandolin,
+	k_artifact_necklace_of_balance,
+	k_artifact_flame_of_chaos,
+	k_artifact_ice_scales,
+	k_artifact_archmages_hat,
+	k_artifact_staff_of_disruption,
+	k_artifact_wayfaring_boots,
+	k_artifact_ring_of_flares,
+	k_artifact_angelfeather_cloak,
+};
+
+// Dead in retail (never used): two texts for the names of scrolls and parchments.
+DATA(0x00aa0af8)
+static t_external_string const k_scroll_text("scroll.artifact");
+DATA(0x00aa0ae0)
+static t_external_string const k_parchment_text("parchment.artifact");
+
+VA(0x0054fee0, 0x3ba)
+t_cached_ptr<t_bitmap_layer> get_icon(t_artifact_type artifact)
+{
+	DATA(0x00a9a5f0)
+	static t_bitmap_pool        s_icons;
+	DATA(0x00a9a5d0)
+	static t_bitmap_group_cache s_icon_groups[k_file_count] =
+	{
+		t_bitmap_group_cache("icons.artifacts.armor"),
+		t_bitmap_group_cache("icons.artifacts.item"),
+		t_bitmap_group_cache("icons.artifacts.special"),
+		t_bitmap_group_cache("icons.artifacts.weapon")
+	};
+	DATA(0x00aa0b0d)
+	static bool s_icons_ready = false;
+
+	if (!s_icons_ready)
+	{
+		std::vector<t_string_pair> names(k_artifact_type_count);
+
+		s_icons_ready = true;
+		for (t_artifact_type type = t_artifact_type(0); type < k_artifact_type_count; enum_incr(type))
+		{
+			t_string_pair& pair = names[type];
+
+			if (!is_cut(type))
+			{
+				pair.value = get_properties(type).file;
+				pair.name = get_keyword(type);
+			}
+			else
+				pair.value = 0;
+		}
+		s_icons = t_bitmap_pool(s_icon_groups, names.begin(), names.end());
+	}
+	return s_icons.get(artifact);
+}
+
+VA(0x005502a0, 0x575)
+static t_artifact_properties const& get_properties(t_artifact_type artifact)
+{
+	DATA(0x00a9a618)
+	static t_artifact_properties s_properties[k_artifact_type_count];
+	DATA(0x00aa0b0c)
+	static bool                  s_properties_read = false;
+
+	if (!s_properties_read)
+	{
+		t_pointer_cache<t_table> cache("artifacts");
+		t_cached_ptr<t_table>    table = cache.get();
+
+		s_properties_read = true;
+		for (t_artifact_type type = t_artifact_type(0); type < k_artifact_type_count; enum_incr(type))
+		{
+			t_artifact_properties& properties = s_properties[type];
+
+			properties.file = k_file_none;
+			properties.level = k_artifact_level_count;
+			properties.cost = 0;
+			properties.slot = t_artifact_slot(-1);
+			properties.is_cut = false;
+			properties.expansion = 0;
+		}
+
+		unsigned int i;
+
+		for (i = 0; i < sizeof(k_cut_artifacts) / sizeof(k_cut_artifacts[0]); i++)
+			s_properties[k_cut_artifacts[i]].is_cut = true;
+		for (i = 0; i < sizeof(k_gathering_storm_artifacts) / sizeof(k_gathering_storm_artifacts[0]); i++)
+		{
+			s_properties[k_gathering_storm_artifacts[i]].expansion = 1;
+			if (get_installed_expansion() == 0)
+				s_properties[k_gathering_storm_artifacts[i]].is_cut = true;
+		}
+
+		std::string       keyword;
+		t_table::iterator row = table->begin();
+
+		row++; // the table has two rows of headings
+		for (row++; row != table->end(); row++)
+		{
+			if (row->size() == 0)
+				continue;
+			keyword = (*row)[0];
+			if (keyword.empty())
+				continue;
+
+			t_artifact_type type = get_artifact_type(keyword);
+
+			if (type == k_artifact_none)
+				continue;
+
+			t_artifact_properties& properties = s_properties[type];
+
+			if (properties.is_cut)
+				continue;
+			properties.file = read_file_id((*row)[1]);
+			properties.name = (*row)[2];
+			properties.name_with_article = (*row)[3];
+			properties.slot = get_artifact_slot((*row)[4]);
+			properties.cost = atoi((*row)[5].c_str());
+			properties.level = get_artifact_level((*row)[6]);
+			properties.help_text = (*row)[7];
+			properties.pickup_text = (*row)[8];
+			properties.history_text = (*row)[9];
+
+			// Any mark in the last column allows it.
+			std::string  text = (*row)[10];
+			unsigned int position = 0;
+
+			while (position < text.size() && isspace(text[position]))
+				position++;
+			properties.allowed_by_default = position < text.size();
+		}
+	}
+	return s_properties[artifact];
+}
+
+VA(0x00550820, 0x8b)
+static t_artifact_file read_file_id(std::string keyword)
+{
+	for (t_artifact_file i = t_artifact_file(0); i < sizeof(k_file_keywords) / sizeof(k_file_keywords[0]); enum_incr(i))
+	{
+		if (_strcmpi(k_file_keywords[i], keyword.c_str()) == 0)
+			return i;
+	}
+	return k_file_none;
+}
+
+VA(0x00550ac0, 0x11)
+t_artifact_slot get_slot(t_artifact_type artifact)
+{
+	return get_properties(artifact).slot;
+}
+
+VA(0x00550ae0, 0x11)
+t_artifact_level get_level(t_artifact_type artifact)
+{
+	return get_properties(artifact).level;
+}
+
+VA(0x00550b00, 0x11)
+int get_cost(t_artifact_type artifact)
+{
+	return get_properties(artifact).cost;
+}
+
+VA(0x00550b20, 0x12c)
+std::string get_name(t_artifact_type artifact, bool with_article)
+{
+	if (with_article)
+		return get_properties(artifact).name_with_article;
+	return get_properties(artifact).name;
+}
+
+VA(0x00550c50, 0x12f)
+std::string get_help_text(t_artifact_type artifact)
+{
+	return get_properties(artifact).help_text;
+}
+
+VA(0x00550d80, 0x12f)
+std::string get_pickup_text(t_artifact_type artifact)
+{
+	return get_properties(artifact).pickup_text;
+}
+
+VA(0x00550eb0, 0x11)
+bool allowed_by_default(t_artifact_type artifact)
+{
+	return get_properties(artifact).allowed_by_default;
+}
+
+VA(0x00550ed0, 0x1df)
+t_spell get_potion_effect(t_artifact_type artifact)
+{
+	struct t_potion
+	{
+		t_artifact_type artifact;
+		t_spell         effect;
+	};
+
+	DATA(0x00a9a1f0)
+	static t_spell s_effects[k_artifact_type_count];
+	DATA(0x00aa0b0e)
+	static bool    s_effects_ready = false;
+
+	if (!s_effects_ready)
+	{
+		t_potion const potions[] =
+		{
+			{ k_artifact_vial_of_acid,              k_spell_acid_potion },
+			{ k_artifact_binding_liquid,            k_spell_binding_potion },
+			{ k_artifact_potion_of_cold,            k_spell_cold_potion },
+			{ k_artifact_cloud_of_despair,          k_spell_despair_potion },
+			{ k_artifact_potion_of_endurance,       k_spell_endurance_potion },
+			{ k_artifact_kreegan_fire,              k_spell_fire_potion },
+			{ k_artifact_potion_of_fire_resistance, k_spell_fire_resistance_potion },
+			{ k_artifact_vial_of_choking_gas,       k_spell_gas_potion },
+			{ k_artifact_potion_of_healing,         k_spell_healing_potion },
+			{ k_artifact_potion_of_health,          k_spell_health_potion },
+			{ k_artifact_holy_water,                k_spell_holy_water_potion },
+			{ k_artifact_potion_of_luck,            k_spell_luck_potion },
+			{ k_artifact_potion_of_mana,            k_spell_mana_potion },
+			{ k_artifact_potion_of_mirth,           k_spell_mirth_potion },
+			{ k_artifact_vial_of_poison,            k_spell_poison_potion },
+			{ k_artifact_potion_of_quickness,       k_spell_quickness_potion },
+			{ k_artifact_potion_of_resistance,      k_spell_resistance_potion },
+			{ k_artifact_potion_of_restoration,     k_spell_restoration_potion },
+			{ k_artifact_vial_of_blinding_smoke,    k_spell_smoke_potion },
+			{ k_artifact_potion_of_speed,           k_spell_speed_potion },
+			{ k_artifact_potion_of_strength,        k_spell_strength_potion },
+		};
+		int const potion_count = sizeof(potions) / sizeof(potions[0]);
+		int       i;
+
+		s_effects_ready = true;
+		for (i = 0; i < k_artifact_type_count; i++)
+			s_effects[i] = k_spell_acid_potion;
+		for (i = 0; i < potion_count; i++)
+			s_effects[potions[i].artifact] = potions[i].effect;
+	}
+	return s_effects[artifact];
+}
+
+VA(0x005510b0, 0x11)
+bool is_cut(t_artifact_type artifact)
+{
+	return get_properties(artifact).is_cut;
+}
+
+VA(0x005510d0, 0x11)
+int get_expansion_version(t_artifact_type artifact)
+{
+	return get_properties(artifact).expansion;
+}

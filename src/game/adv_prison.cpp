@@ -53,7 +53,7 @@ void t_adv_prison::activate_trigger(t_army* army, t_adv_map_point const& point, 
 		t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(0);
 		std::string                   text;
 
-		text = replace_keywords(get_text("Initial"), m_hero.get());
+		text = replace_keywords(get_text("Initial"), m_hero);
 		dialog->set_text(text, k_justify_center);
 		dialog->add_ok_button();
 		dialog->add_creature(*m_hero, false);

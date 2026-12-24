@@ -84,7 +84,7 @@ void t_adv_mages_chest::initialize(t_adventure_map& map)
 
 bool t_adv_mages_chest::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
 {
-	m_artifact = static_cast<t_artifact_type>(get<int>(stream));
+	m_artifact = get<t_artifact_type>(stream);
 	return true;
 }
 
@@ -132,7 +132,7 @@ VA(0x00444740, 0x4b)
 bool t_adv_shipwreck_survivor::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
 {
 	if (version > 0)
-		m_artifact = static_cast<t_artifact_type>(get<int>(stream));
+		m_artifact = get<t_artifact_type>(stream);
 	return true;
 }
 

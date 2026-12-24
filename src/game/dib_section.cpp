@@ -2,13 +2,21 @@
 
 #include "dib_section.h"
 
+#include "device_context.h"
+
 #include "va.h"
+
+#include <assert.h>
 
 VA(0x00704bf0, 0xb3)
 void construct_dib_section16(int width, int height, int red_mask, int green_mask, int blue_mask, HBITMAP& handle,
                              void*& data_ptr, int& pitch)
 {
+	assert(width > 0);
+	assert(height > 0);
+
 	BITMAPV4HEADER header;
+
 
 	header.bV4Size = sizeof(header);
 	header.bV4Width = width;
@@ -25,12 +33,12 @@ void construct_dib_section16(int width, int height, int red_mask, int green_mask
 	header.bV4GreenMask = green_mask;
 	header.bV4BlueMask = blue_mask;
 
-	HDC dc = GetDC(0);
+	t_client_dc dc(0);
+
 
 	handle = CreateDIBSection(dc, reinterpret_cast<BITMAPINFO*>(&header), DIB_RGB_COLORS, &data_ptr, 0, 0);
 
 	unsigned int size = width * sizeof(unsigned short) + 3;
 
 	pitch = size - size % 4;
-	ReleaseDC(0, dc);
 }

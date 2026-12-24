@@ -2,6 +2,8 @@
 #ifndef VISIBILITY_POINT_H
 #define VISIBILITY_POINT_H
 
+#include <cassert>
+
 #include "abstract_tile.h"
 #include "map_point_2d.h"
 
@@ -11,6 +13,8 @@ public:
 	t_visibility_point(t_map_point_2d const& point, t_tile_visibility visibility, t_skill_mastery anti_stealth)
 		: t_map_point_2d(point), m_visibility(visibility), m_anti_stealth(anti_stealth)
 	{
+		assert(m_visibility == visibility);
+		assert(m_anti_stealth == anti_stealth);
 	}
 
 	t_skill_mastery get_anti_stealth() const

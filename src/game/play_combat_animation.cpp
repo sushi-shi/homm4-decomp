@@ -11,7 +11,7 @@
 VA(0x007dcc40, 0x1e8)
 t_play_combat_animation::t_play_combat_animation(t_combat_creature& creature, t_direction direction,
                                                  t_combat_actor_action_id action, bool play_sound)
-	: t_counted_idle_processor(0, 20), t_counted_animation(creature.get_battlefield()), m_creature(&creature)
+	: t_counted_idle_processor(20), t_counted_animation(creature.get_battlefield()), m_creature(&creature)
 {
 	m_action = action;
 	m_has_begun = false;

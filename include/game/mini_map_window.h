@@ -15,6 +15,8 @@ class t_mini_map_window : public t_window, public t_mini_map_renderer
 {
 public:
 	t_mini_map_window(t_abstract_adventure_map const& adventure_map, t_screen_rect const& rect,
+	                  t_adventure_map_window* adventure_map_window, t_window* parent);
+	t_mini_map_window(t_abstract_adventure_map const& adventure_map, t_screen_rect const& rect,
 	                  t_adventure_map_window* adventure_map_window, t_window* parent, int team);
 
 	virtual void left_button_down(t_mouse_event const& event);

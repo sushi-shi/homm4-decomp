@@ -75,8 +75,9 @@ void t_adv_keymaster_tent::activate_trigger(t_army* army, t_adv_map_point const&
 VA(0x00443730, 0x220)
 std::string t_adv_keymaster_tent::get_balloon_help() const
 {
-	std::string   text = get_name();
-	t_army const* army = get_adventure_frame()->get_selected_army();
+	std::string        text = t_stationary_adventure_object::get_name();
+	t_adventure_frame* frame = get_adventure_frame();
+	t_army const*      army = frame->get_selected_army();
 
 	if (army == 0)
 		return text;

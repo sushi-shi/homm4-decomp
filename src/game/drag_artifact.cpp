@@ -72,15 +72,15 @@ t_drag_artifact::~t_drag_artifact()
 	m_source->drag_ended();
 }
 
-VA(0x00706c90, 0x7)
-t_window* t_drag_artifact::get_drag_source() const
-{
-	return m_source;
-}
-
 VA(0x00706b20, 0x163)
 void t_drag_artifact::accepted(t_window* window)
 {
 	m_artifact = t_artifact();
 	m_source->drag_accepted(window);
+}
+
+VA(0x00706c90, 0x7)
+t_window* t_drag_artifact::get_drag_source() const
+{
+	return m_source;
 }

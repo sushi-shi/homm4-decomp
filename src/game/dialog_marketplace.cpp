@@ -372,7 +372,7 @@ void t_dialog_marketplace::buy_clicked(t_button* button)
 	m_market_frame->set_visible(false);
 	reset_market_rate_text();
 	show_exchange_items();
-	m_frame->update_materials();
+	m_frame->update_funds();
 	show_player_material_amount();
 }
 

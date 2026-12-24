@@ -355,10 +355,9 @@ bool t_random_altar::preplacement(t_adventure_map& map, int pass)
 		enum_incr(m_skill);
 	for (; count != 0; count--)
 	{
-		do
-		{
+		enum_incr(m_skill);
+		while (!choices[m_skill])
 			enum_incr(m_skill);
-		} while (!choices[m_skill]);
 	}
 	return false;
 }

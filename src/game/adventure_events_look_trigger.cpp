@@ -50,7 +50,7 @@ void t_adventure_event_look_trigger::undo_event(t_adventure_map* map, t_saved_ga
 VA(0x0049a8d0, 0x52)
 bool t_adventure_event_look_trigger::read(std::streambuf& stream, int version)
 {
-	m_direction = static_cast<t_direction>(get<int>(stream));
+	m_direction = get<t_direction>(stream);
 	return t_adventure_event_base::read(stream, version);
 }
 

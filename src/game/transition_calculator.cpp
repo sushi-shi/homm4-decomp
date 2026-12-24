@@ -479,6 +479,8 @@ VA(0x008c1cc0, 0xb3)
 t_abstract_tile const* t_terrain_transition_traits_base::get_tile(t_abstract_terrain_map const& map,
                                                                   t_level_map_point_2d const& point, t_direction direction)
 {
+	assert(direction >= 0 && direction < k_direction_count);
+
 	t_level_map_point_2d neighbor = point + get_direction_offset(direction);
 
 	clamp_to_map(map, neighbor);
@@ -489,6 +491,8 @@ VA(0x008c1d80, 0xd8)
 t_shroud_tile t_shroud_transition_traits::get_tile(t_shroud_map const& map, t_level_map_point_2d const& point,
                                                    t_direction direction)
 {
+	assert(direction >= 0 && direction < k_direction_count);
+
 	t_level_map_point_2d neighbor = point + get_direction_offset(direction);
 
 	clamp_to_map(map.map, neighbor);

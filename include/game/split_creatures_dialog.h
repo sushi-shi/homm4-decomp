@@ -22,7 +22,7 @@ public:
 	                         int source_minimum, int dest_minimum);
 
 	virtual void close_dialog();
-	int          get_dest_count() const
+	int          get_amount() const
 	{
 		return m_dest_count;
 	}

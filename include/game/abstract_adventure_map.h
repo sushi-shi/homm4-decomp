@@ -4,8 +4,11 @@
 #ifndef ABSTRACT_ADVENTURE_MAP_H
 #define ABSTRACT_ADVENTURE_MAP_H
 
+#include <string>
+
 #include "abstract_tile.h"
 #include "copy_on_write_ptr.h"
+#include "difficulty.h"
 #include "screen_point.h"
 
 class t_abstract_adventure_map
@@ -13,7 +16,10 @@ class t_abstract_adventure_map
 public:
 	virtual ~t_abstract_adventure_map();
 
-	t_screen_point get_view_size() const;
+	std::string const& get_map_description() const;
+	t_difficulty       get_map_difficulty() const;
+	std::string const& get_map_name() const;
+	t_screen_point     get_view_size() const;
 
 protected:
 	t_abstract_adventure_map();

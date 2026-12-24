@@ -254,6 +254,8 @@ rva	kind	unit	name
 0x586840	data	-	??_7?$t_abstract_function_2@XPAVt_basic_dialog@@PAVt_button@@@@6B@
 0x58684c	data	-	??_7?$t_add_1st_handler_1@PAVt_basic_dialog@@PAVt_button@@@@6B?$t_abstract_function_1@XPAVt_button@@@@@
 0x586858	data	-	??_7?$t_add_1st_handler_1@PAVt_basic_dialog@@PAVt_button@@@@6Bt_counted_object@@@
+0x587820	data	-	?k_difficulty_icon_names@@3QBQBDB
+0x587834	data	-	?k_difficulty_help_names@@3QBQBDB
 0x589288	data	-	??_7t_hero@@6Bt_has_defense@@@
 0x589298	data	-	??_7t_hero@@6Bt_abstract_creature@@@
 0x589310	data	-	??_7t_hero@@6B@
@@ -404,6 +406,7 @@ rva	kind	unit	name
 0x6c16f8	data	-	?random@@3Vt_random_number_generator@@A
 0x6c1c50	data	scaled_adventure_map_drawer	_k_buffer_size
 0x6c1c58	data	scaled_adventure_map_drawer	_k_tile_size
+0x6c31f0	data	scenario_info_window	_k_tile_size
 0x6c35ec	data	-	?_Nilrefs@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_action_type@@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_action_type@@Ut_string_insensitive_less@@V?$allocator@W4t_script_action_type@@@2@@2@Ut_string_insensitive_less@@V?$allocator@W4t_script_action_type@@@2@@std@@1IA
 0x6c35f0	data	-	?_Nil@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_action_type@@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_action_type@@Ut_string_insensitive_less@@V?$allocator@W4t_script_action_type@@@2@@2@Ut_string_insensitive_less@@V?$allocator@W4t_script_action_type@@@2@@std@@1PAU_Node@12@A
 0x6c3620	data	script_branch_action	_k_tile_size

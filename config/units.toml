@@ -1408,3 +1408,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "new_game_details"
 source = "src/game/new_game_details.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "scenario_info_window"
+source = "src/game/scenario_info_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

@@ -491,7 +491,7 @@ bool t_creature::preplacement(t_adventure_map& map, int player_number, t_player*
 	{
 		int number = (m_number << 8) + m_fraction;
 
-		number = number * get_monster_difficulty(map.get_difficulty());
+		number = number * get_monster_difficulty(map.get_player_difficulty());
 		if (number < 256)
 			number = 256;
 		m_number = number >> 8;

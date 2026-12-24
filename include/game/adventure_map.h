@@ -42,6 +42,7 @@
 #include "uncopyable.h"
 #include "vector_set.h"
 
+class t_actor;
 class t_adv_teleporter_exit;
 class t_adventure_object_cache_manager;
 class t_gateway;
@@ -158,6 +159,7 @@ public:
 		m_spell_counts[spell]++;
 	}
 	bool            can_place_new_boat(t_adv_map_point const& point, bool ignore_objects) const;
+	bool            has_empty_boat(t_player const& player);
 	bool            is_game_over();
 	void            clear_saved_combat();
 	void            post_trigger(t_army* army, t_adventure_object* object, t_adventure_frame* frame);
@@ -168,6 +170,8 @@ public:
 	void            set_boolean_script_variable(std::string const& name, bool value);
 	bool            record_set_owner_event(t_owned_adv_object* object, int player_number);
 	bool            record_update_event(t_adventure_object* object, bool unknown);
+	bool            record_look_trigger_event(t_actor* actor, t_direction direction);
+	bool            record_mover_event(t_army* army, t_adventure_path const& path, bool only_today, t_adv_map_point start);
 	bool            record_teleport_event(t_adventure_object* object, t_adv_map_point from, t_level_map_point_2d to);
 	// map_number: which of the maps of the campaign it is.
 	void start_event_record();
@@ -182,7 +186,7 @@ public:
 	std::vector<t_counted_ptr<t_adv_teleporter_exit> > get_teleporter_exits(int color);
 	void                              remove_gateway(t_counted_ptr<t_gateway> const& gateway);
 	void                              remove_teleporter_exit(t_counted_ptr<t_adv_teleporter_exit> const& exit);
-	void                              activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
+	bool                              activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
 	                                                   t_adventure_frame* frame);
 	t_adventure_object*               get_adventure_object_with_gid(unsigned int const& global_id);
 	t_adventure_object_cache_manager* get_cache_manager();
@@ -264,6 +268,10 @@ public:
 		t_adventure_tile const& tile = get_adv_tile(point);
 
 		return !tile.blocks_army(army, *this, point.on_bridge, k_path_search_5);
+	}
+	bool is_land(t_level_map_point_2d const& point) const
+	{
+		return get_adv_tile(point).is_land();
 	}
 	bool is_ocean(t_level_map_point_2d const& point) const
 	{

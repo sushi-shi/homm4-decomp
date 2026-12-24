@@ -2019,3 +2019,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "adventure_sounds"
 source = "src/game/adventure_sounds.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "army_mover"
+source = "src/game/army_mover.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

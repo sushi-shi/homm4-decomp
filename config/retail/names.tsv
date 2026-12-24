@@ -915,6 +915,15 @@ rva	kind	unit	name
 0x699b34	data	-	?_Nil@?$_Tree@W4t_spell@@W41@U_Kfn@?$set@W4t_spell@@U?$less@W4t_spell@@@std@@V?$allocator@W4t_spell@@@3@@std@@U?$less@W4t_spell@@@4@V?$allocator@W4t_spell@@@4@@std@@1PAU_Node@12@A
 0x699b74	data	army	_s_initializer
 0x699b78	data	army	_k_tile_size
+0x699ed0	data	army_mover	_?profile_marker@?3??end_move@t_army_mover@@IAEXXZ@4Vt_profile_marker@@A
+0x699f30	data	army_mover	_?profile_marker@?1??mark_eluded_army@t_army_mover@@IAEXABVt_army@@@Z@4Vt_profile_marker@@A
+0x699f70	data	army_mover	_?profile_marker@?CA@??do_movement@t_army_mover@@IAEXXZ@4Vt_profile_marker@@A
+0x699f98	data	army_mover	_?profile_marker@?1??do_movement@t_army_mover@@IAEXXZ@4Vt_profile_marker@@A
+0x699fc8	data	army_mover	_?profile_marker@?BA@??do_hidden_move@t_army_mover@@IAEXXZ@4Vt_profile_marker@@A
+0x699ff0	data	army_mover	_?profile_marker@?6??do_hidden_move@t_army_mover@@IAEXXZ@4Vt_profile_marker@@A
+0x69a020	data	army_mover	_?profile_marker@?9??finish_path@t_army_mover@@IAEXXZ@4Vt_profile_marker@@A
+0x69a048	data	army_mover	_?profile_marker@?1??finish_path@t_army_mover@@IAEXXZ@4Vt_profile_marker@@A
+0x69a078	data	army_mover	_k_tile_size
 0x6a0bb8	data	attackable_object	_k_unknown_battlefield_size_4
 0x6a0bc0	data	attackable_object	_k_half_battlefield_cell
 0x6a0bc8	data	attackable_object	_k_unknown_battlefield_size_2

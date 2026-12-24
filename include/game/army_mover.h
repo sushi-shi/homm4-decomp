@@ -20,10 +20,18 @@ class t_army;
 class t_hero;
 class t_managed_sound;
 
+// What a hero has earned with stealth.
+struct t_stealth_experience
+{
+	t_hero* hero;
+	int     experience;
+};
+
 class t_army_mover : public t_idle_processor_no_delay, public t_counted_object
 {
 public:
-	t_army_mover(t_adventure_map_window* window, t_army* army, bool unknown, t_adventure_path_finder const* path_finder);
+	// With only_today the army stops where its movement ends. The path finder knows the enemies near the way; it may be 0.
+	t_army_mover(t_adventure_map_window* window, t_army* army, bool only_today, t_adventure_path_finder const* path_finder);
 	virtual ~t_army_mover();
 
 	void                   cancel_move();
@@ -35,6 +43,8 @@ public:
 	bool                   is_done() const;
 	bool                   is_multiple_turn_move() const; // the way is longer than the army can go today
 	virtual void           on_idle();
+	void                   pause();
+	void                   unpause();
 
 protected:
 	t_army_mover();
@@ -46,25 +56,20 @@ protected:
 	void         enter_new_square();
 	virtual void expend_movement(int amount);
 	void         finish_path();
-	void         initialize(t_adventure_map_window* window, t_army* army, bool unknown, t_adventure_path_finder const* path_finder,
-	                        bool unknown_2);
+	// Without find_path the way that the mover already has is used.
+	void         initialize(t_adventure_map_window* window, t_army* army, bool only_today,
+	                        t_adventure_path_finder const* path_finder, bool find_path);
 	virtual void mark_eluded_armies();
 	void         mark_eluded_army(t_army const& army);
 	virtual void on_end();
 	virtual void on_starting_new_square()
 	{
 	}
+	void         play_walking_sound();
 	void         prepare_move(int index);
 	void         report_stealth();
 	virtual void start_new_square();
 	virtual void trigger_event();
-
-	// What a hero has earned with stealth.
-	struct t_stealth_experience
-	{
-		t_hero* hero;
-		int     experience;
-	};
 
 	t_adv_map_point                       m_actual_destination;
 	t_counted_ptr<t_army>                 m_army;
@@ -81,13 +86,13 @@ protected:
 	bool                                  m_in_event;
 	bool                                  m_is_visible;
 	bool                                  m_leaves_boat;
-	bool                                  m_unknown_61;
+	bool                                  m_only_today;
 	int                                   m_movement_used;
 	t_counted_ptr<t_managed_sound>        m_sound;
 	t_screen_point                        m_offset;
 	t_adv_map_point                       m_start;
 	t_adventure_path                      m_path;
-	t_counted_ptr<t_counted_object>       m_unknown_98;
+	t_counted_ptr<t_counted_object>       m_unknown_98; // is never set
 	std::vector<t_stealth_experience>     m_stealth_experience;
 	int                                   m_path_index;
 	t_adventure_path_point                m_trigger_point;
@@ -99,6 +104,7 @@ class t_enemy_army_mover : public t_army_mover
 {
 public:
 	t_enemy_army_mover(t_adventure_map_window* window, t_army* army);
+	virtual ~t_enemy_army_mover();
 
 protected:
 	virtual void expend_movement(int amount)
@@ -115,6 +121,7 @@ class t_enemy_army_attack : public t_enemy_army_mover
 {
 public:
 	t_enemy_army_attack(t_adventure_map_window* window, t_army* army, t_army* target);
+	virtual ~t_enemy_army_attack();
 
 protected:
 	virtual void activate_trigger();

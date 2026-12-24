@@ -30,12 +30,20 @@ public:
 		m_ramp_count = 0;
 		m_unknown_1f = 0;
 		m_unknown_20 = 0;
-		m_unknown_c = 0;
-		m_unknown_10 = -1;
+		m_can_build_ship = false;
+		m_shipyard_id = -1;
 		memset(m_edge_block_counts, 0, sizeof(m_edge_block_counts));
 		memset(m_unknown_1d, 0, sizeof(m_unknown_1d));
 	}
 
+	bool ai_can_build_ship() const // a player's town or shipyard can put a ship here
+	{
+		return m_can_build_ship;
+	}
+	int ai_get_shipyard_id() const // the number of the town or shipyard
+	{
+		return m_shipyard_id;
+	}
 	bool blocks_army(t_creature_array const& army, t_adventure_map const& map, bool on_bridge, t_path_search_type search_type) const;
 	bool is_blocked(bool on_bridge) const
 	{
@@ -73,10 +81,10 @@ public:
 	}
 
 private:
-	char             m_unknown_c;
+	bool             m_can_build_ship;
 	char             m_unknown_d;
 	char             m_unknown_e;
-	int              m_unknown_10;
+	int              m_shipyard_id;
 	unsigned char    m_block_count;
 	unsigned char    m_bridge_count;
 	unsigned char    m_edge_block_counts[2][2]; // by edge, on the ground and on a bridge

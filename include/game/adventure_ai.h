@@ -5,6 +5,7 @@
 #include <memory>
 
 #include "creature_array.h"
+#include "material_array.h"
 #include "town_type.h"
 
 class t_adventure_path;
@@ -24,6 +25,10 @@ public:
 class t_adventure_ai
 {
 public:
+	t_material_array const& get_boat_cost() const
+	{
+		return m_boat_cost;
+	}
 	t_adventure_path const& get_current_path() const; // of the army that it moves
 	t_adv_ai_data_cache& get_cache() const
 	{
@@ -45,7 +50,9 @@ public:
 	float scale_for_combat_aggression(t_player const* attacker, t_player const* defender) const;
 
 private:
-	char                        m_unknown_0[0x9c];
+	char                        m_unknown_0[0x1c];
+	t_material_array            m_boat_cost;
+	char                        m_unknown_38[0x64];
 	mutable t_adv_ai_data_cache m_cache;
 	char                        m_unknown_9d[0x20b];
 	bool                        m_moving_last_army;

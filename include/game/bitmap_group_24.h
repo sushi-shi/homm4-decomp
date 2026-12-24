@@ -20,4 +20,9 @@ public:
 	bool          write(std::streambuf& stream) const;
 };
 
+inline bool read(std::streambuf& stream, t_bitmap_group_24& group)
+{
+	return group.read(stream);
+}
+
 #endif

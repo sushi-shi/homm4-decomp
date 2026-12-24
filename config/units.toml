@@ -824,6 +824,16 @@ source = "src/game/standard_fonts.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "metatile_texture"
+source = "src/game/metatile_texture.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "metatile_texture_cache"
+source = "src/game/metatile_texture_cache.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "transition_mask"
 source = "src/game/transition_mask.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
@@ -836,6 +846,11 @@ flags = "game_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "image_sequence"
 source = "src/game/image_sequence.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "scale_bitmap"
+source = "src/game/scale_bitmap.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
@@ -1052,4 +1067,29 @@ flags = "game_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "town_properties"
 source = "src/game/town_properties.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "actor_sequence"
+source = "src/game/actor_sequence.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "creature_stack"
+source = "src/game/creature_stack.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "creature"
+source = "src/game/creature.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "building_traits"
+source = "src/game/building_traits.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "creature_traits"
+source = "src/game/creature_traits.cpp"
 flags = "game_o2_ob2_mt_gx_gr"

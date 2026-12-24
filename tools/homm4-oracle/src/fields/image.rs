@@ -24,10 +24,13 @@ use super::Fields;
 pub fn image(fields: &mut Fields, kind: &str, reader: &mut Reader<'_>) -> Option<bool> {
     let result: Result<(), Error> = match kind {
         "actor_sequence" => ActorSequence::read(reader).map(|actor| {
-            fields.number("file.version", actor.version);
             fields.sequence(&actor.image);
-            fields.number("owners", actor.owners().count());
-            for (name, uses) in actor.owners() {
+            // The game has them in the order of their names, small and capital letters alike, and the first of two.
+            let mut owners: Vec<_> = actor.owners().collect();
+            owners.sort_by_key(|(name, _)| name.to_ascii_lowercase());
+            owners.dedup_by(|(name, _), (before, _)| name.eq_ignore_ascii_case(before));
+            fields.number("owners", owners.len());
+            for (name, uses) in owners {
                 fields.text("owner", name);
                 fields.number("uses", uses);
             }
@@ -59,11 +62,6 @@ impl Fields {
     fn point(&mut self, label: &str, point: Point) {
         self.number(&format!("{label}.x"), point.x);
         self.number(&format!("{label}.y"), point.y);
-    }
-
-    fn rect(&mut self, label: &str, rect: Rect) {
-        self.point(label, Point { x: rect.left, y: rect.top });
-        self.point(&format!("{label}.end"), Point { x: rect.right, y: rect.bottom });
     }
 
     fn palette(&mut self, palette: Palette<'_>) {
@@ -108,24 +106,31 @@ impl Fields {
     }
 
     fn sequence(&mut self, sequence: &ImageSequence<'_>) {
-        self.number("file.image_version", sequence.version);
-        let layers = self.layers(&sequence.layers);
+        let mut layers: Vec<Layer<'_>> = sequence.layers.iter().collect();
+        sort(&mut layers);
+        layers.retain(ImageSequence::is_used);
         // Two layers can have the same name, but not the same place in the file.
         let place = |layer: Option<Layer<'_>>| {
             let place =
                 layer.and_then(|layer| layers.iter().position(|other| other.name.as_ptr() == layer.name.as_ptr()));
             place.map_or_else(|| "-1".to_owned(), |place| place.to_string())
         };
-        self.point("offset", sequence.offset);
+        let bases = [sequence.base(Part::Image), sequence.base(Part::Shadow)];
+        self.number("sequence type", if bases.iter().any(Option::is_some) { 2 } else { 1 });
+        self.number("base frame", place(bases[0]));
+        self.number("base shadow", place(bases[1]));
+        self.number("layers", layers.len());
+        layers.iter().for_each(|layer| self.layer(layer));
+        self.numbers("offset", [sequence.offset.x, sequence.offset.y]);
         self.number("frames", sequence.frame_count());
         for number in 0..sequence.frame_count() {
-            self.number("image", place(sequence.frame(Part::Image, number)));
+            self.number("frame", place(sequence.frame(Part::Image, number)));
             self.number("shadow", place(sequence.frame(Part::Shadow, number)));
         }
-        self.number("base_image", place(sequence.base(Part::Image)));
-        self.number("base_shadow", place(sequence.base(Part::Shadow)));
-        self.rect("image_rect", sequence.rect(Part::Image));
-        self.rect("shadow_rect", sequence.rect(Part::Shadow));
+        for (label, part) in [("frame extent", Part::Image), ("shadow extent", Part::Shadow)] {
+            let Rect { left, top, right, bottom } = sequence.rect(part);
+            self.numbers(label, [left, top, right, bottom]);
+        }
     }
 
     fn animation(&mut self, animation: &Animation<'_>) {

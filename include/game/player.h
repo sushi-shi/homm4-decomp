@@ -39,6 +39,7 @@ public:
 		return m_materials;
 	}
 	void force_elimination();
+	void gain(t_material material, int amount);
 	void gain(t_material_array const& materials);
 	bool is_eliminated() const;
 	bool is_local() const

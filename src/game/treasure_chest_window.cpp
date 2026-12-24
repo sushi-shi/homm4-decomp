@@ -109,14 +109,14 @@ void t_treasure_chest_window::create_labels(t_screen_point origin)
 	text_window =
 		new t_text_window(get_font(20), rect, this, m_chest->get_text("name"), t_pixel_24(0, 0, 0), false, false);
 	text_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-	text_window->set_justification(k_justify_center);
+	text_window->set_center_horizontal(true);
 
 	layer = m_bitmaps->find("dialog_text");
 	rect = layer->get_rect();
 	text_window =
 		new t_text_window(get_font(20), rect, this, m_chest->get_text("Initial"), t_pixel_24(0, 0, 0), false, false);
 	text_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-	text_window->set_justification(k_justify_center);
+	text_window->set_center_horizontal(true);
 
 	layer = m_bitmaps->find("ok_button");
 
@@ -126,7 +126,7 @@ void t_treasure_chest_window::create_labels(t_screen_point origin)
 	text = replace_keywords(text, m_chest->get_gold(), k_gold);
 	text_window = new t_text_window(get_font(14), rect, this, text, t_pixel_24(0, 0, 0), false, false);
 	text_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-	text_window->set_justification(k_justify_center);
+	text_window->set_center_horizontal(true);
 
 	layer = m_bitmaps->find("experience_label");
 	rect = layer->get_rect();
@@ -135,7 +135,7 @@ void t_treasure_chest_window::create_labels(t_screen_point origin)
 	text = replace_keywords(text, "%experience", amount);
 	text_window = new t_text_window(get_font(14), rect, this, text, t_pixel_24(0, 0, 0), false, false);
 	text_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-	text_window->set_justification(k_justify_center);
+	text_window->set_center_horizontal(true);
 }
 
 VA(0x008c8c80, 0x22)

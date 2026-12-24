@@ -906,7 +906,7 @@ bool t_choking_gas::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_p
 	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_2);
 
 	m_battlefield.start_animation(*target, m_spell, message);
-	target->set_animation(k_combat_actor_action_flinch, target->get_current_direction(), message);
+	target->set_animation(k_combat_actor_action_flinch, message);
 	target->set_spell(m_spell, message, power, k_spell_source_cast);
 	return true;
 }

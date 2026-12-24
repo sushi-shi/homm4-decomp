@@ -272,9 +272,8 @@ t_kingdom_overview_window::t_kingdom_overview_window(t_window* parent, t_adventu
 	t_material_array const& funds = player->get_funds();
 	t_material_array const  income = player->get_income(day);
 	t_help_block const&     material_help = get_help_block("material_display");
-	int                     i;
 
-	for (i = 0; i < k_material_count; i++)
+	for (int i = 0; i < k_material_count; i++)
 	{
 		std::string income_text;
 

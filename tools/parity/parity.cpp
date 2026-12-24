@@ -27,6 +27,7 @@
 #include "external_string.h"
 #include "format_string.h"
 #include "keyword_replacer.h"
+#include "operating_system_interface.h"
 #include "score_computer.h"
 #include "simple_dialog.h"
 #include "windows_game.h"
@@ -36,6 +37,7 @@
 #define protected public
 #include "adv_actor_model_definition.h"
 #include "animation.h"
+#include "battlefield_preset_map.h"
 #include "bitmap_group_24.h"
 #include "bitmap_raw.h"
 #include "combat_actor_model_definition.h"
@@ -43,6 +45,7 @@
 #include "combat_header_table.h"
 #include "compressed_filter.h"
 #include "external_resource.h"
+#include "font.h"
 #include "high_scores.h"
 #include "resource_file.h"
 #include "resource_file_dir.h"
@@ -51,6 +54,7 @@
 #include "streambuf_operators.h"
 #include "string_table.h"
 #include "table.h"
+#include "transition_mask.h"
 #undef private
 #undef protected
 
@@ -84,6 +88,51 @@ t_creature_type get_rank_creature(int, int)
 	return k_creature_none;
 }
 
+// sound.obj has the player next to the header of a sound, and mp3_stream.obj has Miles. No sound is played here, and
+// neither of the two libraries is linked.
+extern "C"
+{
+	long __stdcall AIL_startup()
+	{
+		throw std::logic_error("AIL_startup");
+	}
+
+	void __stdcall AIL_shutdown()
+	{
+		throw std::logic_error("AIL_shutdown");
+	}
+
+	void* __stdcall RIB_find_files_provider(char const*, char const*, char const*, char const*, char const*)
+	{
+		throw std::logic_error("RIB_find_files_provider");
+	}
+
+	long __stdcall RIB_request_interface(void*, char const*, long, void const*)
+	{
+		throw std::logic_error("RIB_request_interface");
+	}
+
+	int MSS_auto_cleanup()
+	{
+		throw std::logic_error("MSS_auto_cleanup");
+	}
+
+	long __stdcall DirectSoundCreate(void*, void**, void*)
+	{
+		throw std::logic_error("DirectSoundCreate");
+	}
+
+	DWORD __stdcall timeGetTime()
+	{
+		throw std::logic_error("timeGetTime");
+	}
+}
+
+HWND t_operating_system_interface::get_game_windows_handle()
+{
+	throw std::logic_error("get_game_windows_handle");
+}
+
 void ok_dialog(std::string const&, bool, std::string const&, bool)
 {
 	throw std::logic_error("ok_dialog");
@@ -109,6 +158,12 @@ namespace
 		for (int i = 0; i < count; i++)
 			fprintf(g_fields, " %d", values[i]);
 		fprintf(g_fields, "\n");
+	}
+
+	// The game reads a bool as the byte that the file has and only asks whether it is 0.
+	void flag(char const* label, bool const& value)
+	{
+		number(label, *reinterpret_cast<unsigned char const*>(&value) != 0);
 	}
 
 	void text(char const* label, std::string const& value)
@@ -221,7 +276,8 @@ namespace
 	}
 
 	// The rows as the file has them: two numbers of 16 bits, left and right, and one of 32 bits, the offset. A layer
-	// without rows has none of the blocks; one with less than 4 bits of transparency only the first two.
+	// without rows has none of the blocks; one with less than 4 bits of transparency only the first two. The game may keep
+	// one more byte of the last one, which it neither uses nor always sets.
 	void show(t_bitmap_layer_24 const& layer)
 	{
 		int height = layer.get_height();
@@ -239,7 +295,7 @@ namespace
 		if (layer.m_alpha_depth < 4)
 			return;
 		block("alpha", layer.m_alpha_mask.get(), (size + 1) >> 1);
-		block("block alpha", layer.m_block_alpha.get(), (size + 0x83) >> 7);
+		block("block alpha", layer.m_block_alpha.get(), (size + 0x7f) >> 7);
 	}
 
 	// In the order of the game, which sorts the layers by name.
@@ -272,9 +328,12 @@ namespace
 		number("frame delay", animation.m_frame_delay);
 		number("frames", animation.m_frame_order.size());
 		numbers("order", animation.m_frame_order.size(), animation.m_frame_order.begin());
-		number("x is valid", animation.m_x_is_valid);
-		number("y is valid", animation.m_y_is_valid);
-		numbers("base point", 2, &animation.m_base_point.x);
+		flag("base x is valid", animation.m_x_is_valid);
+		if (animation.m_x_is_valid)
+			number("base x", animation.m_base_point.x);
+		flag("base y is valid", animation.m_y_is_valid);
+		if (animation.m_y_is_valid)
+			number("base y", animation.m_base_point.y);
 		return true;
 	}
 
@@ -348,18 +407,43 @@ namespace
 		return true;
 	}
 
+	// The rows as the file has them, from the last to the first, a byte for each cell. The game drops the two numbers in
+	// front of them. It takes the map without its picture if the layers cannot be read.
+	bool read_battlefield_preset_map(std::streambuf& stream)
+	{
+		t_battlefield_preset_map map;
+
+		if (!map.read(stream))
+			return false;
+
+		t_battlefield_passablity_map const& cells = *map.m_passability_map;
+		t_map_point_2d                      point;
+
+		number("size", cells.m_size);
+		number("tile height", cells.m_tile_height);
+		numbers("view size", 2, &cells.m_view_size.x);
+		for (point.row = cells.get_size() - 1; point.row >= 0; point.row--)
+		{
+			point.column = cells.get_row_start(point.row);
+			number("row start", point.column);
+			block("row", &cells.get(point), cells.get_row_size(point.row));
+		}
+		show(map.m_bitmap_group);
+		return true;
+	}
+
 	// The game drops the version, and prefers the keyword to the number of the type if they do not fit.
 	void show(t_combat_object_model_base const& model)
 	{
 		numbers("footprint", 2, &model.m_footprint_size.row);
 		number("height", model.m_height);
 		number("frames per second", model.m_frames_per_second);
-		number("underlay", model.m_is_underlay);
-		number("blocks movement", model.m_blocks_movement);
-		number("can be destroyed", model.m_can_be_destroyed);
-		number("can be summoned", model.m_can_be_summoned);
-		number("hinders movement", model.m_hinders_movement);
-		number("obscures vision", model.m_obscures_vision);
+		flag("underlay", model.m_is_underlay);
+		flag("blocks movement", model.m_blocks_movement);
+		flag("can be destroyed", model.m_can_be_destroyed);
+		flag("can be summoned", model.m_can_be_summoned);
+		flag("hinders movement", model.m_hinders_movement);
+		flag("obscures vision", model.m_obscures_vision);
 		number("type", model.m_type);
 		text("keyword", get_obstacle_keyword(model.m_type));
 	}
@@ -406,6 +490,56 @@ namespace
 		return true;
 	}
 
+	// The pixels as the game keeps them: the opacity of the character in the upper four bits, that of its shadow in the
+	// lower four. The oldest version of the file has other numbers for them.
+	bool read_font(std::streambuf& stream)
+	{
+		t_font font;
+
+		if (!font.read(stream))
+			return false;
+		number("first character", font.m_first_character);
+		number("height", font.m_height);
+		number("unknown 10", font.m_unknown_10);
+		number("unknown 4", font.m_unknown_4);
+		number("characters", font.m_character_count);
+		for (int i = 0; i < font.m_character_count; i++)
+		{
+			t_font_bitmap const& character = font.m_characters[i];
+
+			number("width", character.get_width());
+			number("height", character.get_height());
+			number("leading space", character.m_leading_space);
+			number("trailing space", character.m_trailing_space);
+			block("pixels", character.m_data.begin(), character.m_data.size());
+		}
+		return true;
+	}
+
+	// The pixels as the file has them: the columns of the tile, each from a new byte on, with 1 or 4 bits for a pixel.
+	bool read_transitions(std::streambuf& stream)
+	{
+		t_transition_set_array sets;
+
+		if (!read(stream, sets))
+			return false;
+		number("sets", sets.size());
+		for (int i = 0; i < sets.size(); i++)
+		{
+			t_transition_set const& set = sets[i];
+
+			text("name", set.m_name);
+			number("masks", set.size());
+			for (int mask = 0; mask < set.size(); mask++)
+			{
+				number("code", set[mask].m_code);
+				number("bits", set[mask].m_bits);
+				block("pixels", set[mask].m_data, set[mask].m_bits == 4 ? 0x220 : 0xa0);
+			}
+		}
+		return true;
+	}
+
 	struct t_reader
 	{
 		char const* kind;
@@ -415,15 +549,18 @@ namespace
 	t_reader const k_readers[] = {
 		{ "adv_actor", read_adv_actor },
 		{ "animation", read_animation },
+		{ "battlefield_preset_map", read_battlefield_preset_map },
 		{ "bitmap_raw", read_bitmap_raw },
 		{ "castle", read_castle },
 		{ "combat_actor", read_combat_actor },
 		{ "combat_header_table_cache", read_combat_header_table },
+		{ "font", read_font },
 		{ "high_scores", read_high_scores },
 		{ "layers", read_layers },
 		{ "sound", read_sound },
 		{ "strings", read_strings },
 		{ "table", read_table },
+		{ "transition", read_transitions },
 	};
 	int const k_reader_count = sizeof(k_readers) / sizeof(k_readers[0]);
 

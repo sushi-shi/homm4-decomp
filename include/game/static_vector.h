@@ -20,11 +20,28 @@ public:
 
 		try
 		{
-			while (element != end())
-			{
+			for (; element != end(); element++)
 				new (element) t_type;
-				element++;
+		}
+		catch (...)
+		{
+			while (element != begin() + 1)
+			{
+				element--;
+				element->~t_type();
 			}
+			throw;
+		}
+	}
+	explicit t_static_vector(t_type const& value)
+		: m_first(value)
+	{
+		iterator element = begin() + 1;
+
+		try
+		{
+			for (; element != end(); element++)
+				new (element) t_type(value);
 		}
 		catch (...)
 		{

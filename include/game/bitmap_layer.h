@@ -51,6 +51,16 @@ public:
 	{
 		draw(rect, bitmap, point);
 	}
+	// An opacity of 15 covers what is there.
+	void draw_to(t_screen_rect rect, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point, int opacity) const
+	{
+		if (opacity == 0)
+			return;
+		if (opacity == 15)
+			draw(rect, bitmap, point);
+		else
+			draw(rect, bitmap, point, opacity);
+	}
 	int get_alpha_depth() const
 	{
 		return m_alpha_depth;

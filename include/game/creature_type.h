@@ -1,6 +1,10 @@
 // The kinds of creatures.
+//
+// Evidence: the values and the names of the constants follow the table of keywords in creature_type.cpp.
 #ifndef CREATURE_TYPE_H
 #define CREATURE_TYPE_H
+
+#include <string>
 
 enum t_creature_type
 {
@@ -11,7 +15,6 @@ enum t_creature_type
 	k_creature_bandit,
 	k_creature_behemoth,
 	k_creature_beholder,
-	k_creature_berserker,
 	k_creature_black_dragon,
 	k_creature_bone_dragon,
 	k_creature_centaur,
@@ -32,6 +35,7 @@ enum t_creature_type
 	k_creature_gargoyle,
 	k_creature_genie,
 	k_creature_ghost,
+	k_creature_berserker,
 	k_creature_gold_golem,
 	k_creature_griffin,
 	k_creature_halfling,
@@ -67,11 +71,11 @@ enum t_creature_type
 	k_creature_troll,
 	k_creature_unicorn,
 	k_creature_vampire,
-	k_creature_waspwort,
 	k_creature_water_elemental,
 	k_creature_white_tiger,
 	k_creature_wolf,
 	k_creature_zombie,
+	k_creature_waspwort,
 	k_creature_goblin_knight,
 	k_creature_evil_sorceress,
 	k_creature_gargantuan,
@@ -81,5 +85,9 @@ enum t_creature_type
 	k_creature_mega_dragon,
 	k_creature_count
 };
+
+// k_creature_none if there is no such keyword. Case does not matter.
+t_creature_type get_creature(std::string const& keyword);
+std::string     get_keyword(t_creature_type type);
 
 #endif

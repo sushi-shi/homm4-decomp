@@ -167,7 +167,7 @@ a parameter, three arguments and a call. That is `assert(town_type >= 0 && town_
 | `/GF` | no: string literals stand in `.data`; `/GF` puts them in `.rdata` |
 | `/DNDEBUG` | needed. The game's source has asserts: the debug map lists the text of about 120 that stand in inline functions, such as `m_cache != 0` in `C:\work\game\cached_ptr.h`. The executable holds none of these texts |
 | `/YX` | no. The initializer of a constant that a header defines (`static const t_point k_origin(3, 4);`) stands in front of all functions of its unit in all 363 units that have one, for example at `0x0042d410` in `adv_altar`. With `/YX`, whether the header file is new or read again, this compiler writes it behind the last function, together with the deleting destructors of the header's classes |
-| `/Yu`, `/Yc` | needed: with a plain include of `precompiled.h` the copy constructor at `0x0063afa0` differs. The functions of a precompiled header are compiled in another order, and what a function becomes can depend on the one compiled before it ([flow.md](../vc6/flow.md)). In the 73 units with source that was the only function that changed |
+| `/Yu`, `/Yc` | proven twice, see [the precompiled header](#the-precompiled-header) |
 
 The debug build used `/nologo /c /Od /GZ /GX /GR /MTd`. The numbers are functions that agree with its linker map, of 184
 in seven units unless the table says otherwise (an inline function counts in each unit):
@@ -206,6 +206,34 @@ So `_$E20` and `_$E21` in `abbreviate_number` mean that one of its headers decla
 one `map` or `set`. The number checks our headers against the original ones, unit by unit. It says nothing about the
 code: all functions of `abbreviate_number` match without them.
 
+## The precompiled header
+
+**That there was one.**
+
+- Uninitialized statics. With `/Yu` they stand in memory in the reverse order of their declarations; without it, also with
+  `/Yc` or `/YX`, in the order of a table that is sorted by a hash of the names. 124 units of the original have three or more
+  statics that an initializer fills: in 119 the addresses fall from first to last, in 5 one of them stands apart, and none
+  has the order of the table. In the units with source the order fits better with `/Yu` in 31, without it in one, which has
+  two statics.
+- The copy constructor at `0x0063afa0` differs without it ([flow.md](../vc6/flow.md) says why).
+
+**What it held.** The object `0x007e7820` is its `/Yc` compile. It holds one initializer, that of `ctype<wchar_t>::id`, and
+nothing else. So:
+
+| header | in it | evidence |
+|:---|:---|:---|
+| `<istream>` | yes | the initializer. Of the headers tried, it comes from `<istream>` and what includes it: `<string>`, `<fstream>`, `<sstream>`, `<strstream>`, `<iomanip>`, `<bitset>`, `<complex>`. `<ostream>`, `<ios>`, `<streambuf>`, `<stdexcept>`, `<vector>`, `<list>`, `<map>` and `<windows.h>` alone leave the object empty |
+| `<string>` | yes, or one of the others just named | they cannot be told apart. `<string>` is the plainest |
+| `<locale>` | no | a second initializer, for `collate<char>::id` |
+| `<iostream>` | no | the initializers of `ios_base::Init`, which only 43 units have |
+| `tile_size.h`, `battlefield_size.h`, every header with a constant that has a constructor | no | they would leave an initializer in that object and none in the units |
+| `combat_object_model_base.h`, `compressed_buffer.h`, `abstract_file.h`, `compressed_filter.h`, `resource_file_dir.h`, `bitmap_group.h` | not behind `<string>` | the original compiles an inline function of theirs in front of a function of the unit whose place in `ex` is lower than the end of `<string>` |
+| `<vector>`, `<list>`, `<map>`, `<set>`, `<deque>`, `<bitset>`, `<algorithm>`, `<memory>`, `<functional>`, `<limits>`, `<fstream>`, `<sstream>`, `<streambuf>`, `<windows.h>`, `<ddraw.h>`, `<assert.h>`, `<math.h>`, `<stdio.h>` | cannot be told | in front of `<string>` or behind it, each leaves the `/Yc` object, all functions of the units with source and their order as they are (tried on the 37 units where a function of the header or the frame before a function matters) |
+| other headers of the game | cannot be told | a header without an initializer whose functions are templates or always expanded leaves no trace |
+
+Our `precompiled.h` holds only what is proven. If a function resists and `homm4 vc6 flow` or `homm4 vc6 registers` names the
+state before it as the reason, a further header is one possible cause: it moves the places of the header's functions.
+
 ## What the initializers say about the headers
 
 A constant with a constructor in a header, such as `static t_screen_point const k_tile_size(64, 32);`, gives every unit
@@ -239,6 +267,18 @@ same, but the initializers of static members of templates tell the two apart. Me
 In all units of the game `ctype` comes first. The factories of the script classes follow it in the same initializer:
 virtual functions of a class template name them. The default bodies of `t_copy_on_write_ptr` stand one round later, and in
 `abstract_adventure_map` in three rounds, one for each class that holds another.
+
+## What 995 functions of the scripts showed
+
+All `script_*` units are exact. What decided about their code again and again:
+
+- The factories in one initializer stand in the order of the specializations `template <> class t_script_action<...>`.
+- A getter among the arguments of a call that builds an object in place stays a call. A local reference in front of the
+  call lets it be copied in.
+- A callee that stands earlier in the unit and is known not to throw takes exception states away from its callers.
+- Overloads of a virtual function that stand side by side are laid out in reverse order.
+- A static function defined behind its user is compiled behind it.
+- The operands of a comparison and the declarations of locals keep the order of the source.
 
 ## What is not compared
 

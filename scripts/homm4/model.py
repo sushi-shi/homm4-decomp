@@ -39,6 +39,8 @@ DELETING = re.compile(r"\?\?_E.*@@[A-Z]AEPAXI@Z$")
 ARRAYS = re.compile(rb"\xf6(?:[\xc0-\xc7]|\x44\x24.)\x02", re.S)
 #: How a member's name spells its access: private, protected, public virtual.
 ACCESS = re.compile(r"@@([EMU])(?=[A-D]E)")
+#: How a DLL names a __stdcall function that it exports without a .def file: _AIL_startup@0.
+DECORATED = re.compile(r"^_(\w+)@\d+$")
 
 
 def plain(name: str) -> str:
@@ -104,8 +106,9 @@ class Names:
             if row["kind"] != "fold":
                 self.names[rva] = name
         for rva, (_, name) in image.imports().items():
-            self.names[rva] = f"__imp__{name}"
-            self.addresses[f"__imp__{name}"] = rva
+            name = "_" + DECORATED.sub(r"\1", name)
+            self.names[rva] = f"__imp_{name}"
+            self.addresses[f"__imp_{name}"] = rva
 
     def address(self, name: str) -> int | None:
         if name.startswith("__imp__"):

@@ -1,11 +1,11 @@
 <!-- Written by `homm4 status update`; do not edit. -->
 # Scores
 
-**Heroes of Might and Magic IV Complete 3.0: 18.92% matched (MAX)**
+**Heroes of Might and Magic IV Complete 3.0: 20.91% matched (MAX)**
 
-- Functions exact: 4,999 / 23,570
-- Weighted by size over 4,898,594 bytes of code. CUR 4,999 exact (18.92%), HIST 4,999 exact (18.92%).
-- Units with source: 242 / 657
+- Functions exact: 5,357 / 23,570
+- Weighted by size over 4,898,594 bytes of code. CUR 5,357 exact (20.91%), HIST 5,357 exact (20.91%).
+- Units with source: 250 / 657
 
 | Unit | Functions exact MAX | Fuzzy MAX | Fuzzy CUR |
 |:---|---:|---:|---:|
@@ -54,16 +54,18 @@
 | `button_group` | 20 / 20 | 100.00% | 100.00% |
 | `cache_base` | 11 / 11 | 100.00% | 100.00% |
 | `cached_grail_data_source` | 2 / 2 | 100.00% | 100.00% |
+| `campaign_file_ref` | 10 / 10 | 100.00% | 100.00% |
 | `clip_list` | 36 / 36 | 100.00% | 100.00% |
 | `combat_actor_action` | 7 / 7 | 100.00% | 100.00% |
 | `combat_actor_model_definition` | 11 / 11 | 100.00% | 100.00% |
 | `combat_castle` | 7 / 7 | 100.00% | 100.00% |
 | `combat_header_table` | 22 / 22 | 100.00% | 100.00% |
-| `combat_object_model` | 3 / 4 | 96.23% | 96.23% |
+| `combat_object_model` | 4 / 4 | 100.00% | 100.00% |
 | `combat_object_registration` | 3 / 3 | 100.00% | 100.00% |
 | `combat_sounds` | 9 / 9 | 100.00% | 100.00% |
 | `combat_spell_registration` | 4 / 4 | 100.00% | 100.00% |
 | `compressed_filter` | 21 / 21 | 100.00% | 100.00% |
+| `configuration` | 10 / 10 | 100.00% | 100.00% |
 | `continuous_event` | 2 / 2 | 100.00% | 100.00% |
 | `convert_16_bit` | 8 / 8 | 100.00% | 100.00% |
 | `create_creature_button` | 2 / 2 | 100.00% | 100.00% |
@@ -77,6 +79,7 @@
 | `creature_traits` | 43 / 44 | 99.99% | 99.99% |
 | `creature_type` | 7 / 7 | 100.00% | 100.00% |
 | `data_lock` | 5 / 5 | 100.00% | 100.00% |
+| `default_artifacts` | 145 / 145 | 100.00% | 100.00% |
 | `dialog_box` | 9 / 9 | 100.00% | 100.00% |
 | `dialog_box_bitmaps` | 2 / 2 | 100.00% | 100.00% |
 | `dialog_combat_options` | 56 / 56 | 100.00% | 100.00% |
@@ -86,15 +89,18 @@
 | `drag_object` | 3 / 3 | 100.00% | 100.00% |
 | `draw_adventure_tile` | 19 / 28 | 98.84% | 98.84% |
 | `draw_terrain` | 5 / 5 | 100.00% | 100.00% |
+| `dump_entire_map_image` | 11 / 11 | 100.00% | 100.00% |
 | `enum_map` | 3 / 3 | 100.00% | 100.00% |
 | `external_resource` | 12 / 12 | 100.00% | 100.00% |
 | `font` | 17 / 17 | 100.00% | 100.00% |
 | `footprint` | 4 / 4 | 100.00% | 100.00% |
+| `game_application` | 19 / 19 | 100.00% | 100.00% |
 | `game_time` | 2 / 2 | 100.00% | 100.00% |
 | `game_window` | 95 / 95 | 100.00% | 100.00% |
 | `get_artifact_damage_modifier` | 60 / 60 | 100.00% | 100.00% |
 | `global_event` | 13 / 13 | 100.00% | 100.00% |
 | `help_balloon` | 6 / 6 | 100.00% | 100.00% |
+| `hero` | 136 / 243 | 50.49% | 50.49% |
 | `hero_class_properties` | 27 / 29 | 99.99% | 99.99% |
 | `high_scores` | 151 / 151 | 100.00% | 100.00% |
 | `hue_pixel` | 7 / 7 | 100.00% | 100.00% |
@@ -133,6 +139,7 @@
 | `player_color` | 3 / 3 | 100.00% | 100.00% |
 | `popup_window` | 19 / 19 | 100.00% | 100.00% |
 | `unit_3e7820` | 1 / 1 | 100.00% | 100.00% |
+| `profile` | 10 / 10 | 100.00% | 100.00% |
 | `progress_bar` | 10 / 10 | 100.00% | 100.00% |
 | `progress_bar_dialog` | 5 / 5 | 100.00% | 100.00% |
 | `progress_handler` | 2 / 2 | 100.00% | 100.00% |
@@ -140,6 +147,7 @@
 | `resource_file` | 7 / 7 | 100.00% | 100.00% |
 | `resource_file_dir` | 22 / 22 | 100.00% | 100.00% |
 | `scale_bitmap` | 7 / 8 | 98.19% | 98.19% |
+| `scaled_adventure_map_drawer` | 16 / 16 | 100.00% | 100.00% |
 | `script_action_type` | 19 / 19 | 100.00% | 100.00% |
 | `script_adjust_cur_spell_points` | 19 / 19 | 100.00% | 100.00% |
 | `script_adjust_hero_attribute` | 50 / 50 | 100.00% | 100.00% |

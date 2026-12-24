@@ -1032,3 +1032,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "town_properties"
 source = "src/game/town_properties.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "draw_adventure_tile"
+source = "src/game/draw_adventure_tile.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

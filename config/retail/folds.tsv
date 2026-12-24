@@ -385,8 +385,8 @@ rva	name	reason
 0x14880	?_Destroy@?$vector@Ut_temporary_bonus@@V?$allocator@Ut_temporary_bonus@@@std@@@std@@IAEXPAUt_temporary_bonus@@0@Z	equal bodies and references; the copy that was kept stands in abstract_tile
 0x14880	?_Destroy@?$vector@Ut_timed_bonus@@V?$allocator@Ut_timed_bonus@@@std@@@std@@IAEXPAUt_timed_bonus@@0@Z	equal bodies and references; the copy that was kept stands in abstract_tile
 0x14880	?_Destroy@?$vector@Vt_image_sequence_frame_info@@V?$allocator@Vt_image_sequence_frame_info@@@std@@@std@@IAEXPAVt_image_sequence_frame_info@@0@Z	equal bodies and references; the copy that was kept stands in abstract_tile
-0x14880	?_Destroy@?$vector@Vt_road_transition@@V?$allocator@Vt_road_transition@@@std@@@std@@IAEXPAVt_road_transition@@0@Z	equal bodies and references; the copy that was kept stands in abstract_tile
 0x14880	?_Destroy@?$vector@Vt_road_transition@@V?$allocator@Vt_road_transition@@@std@@@std@@IAEXPAVt_road_transition@@0@Z	equal bodies and references; the copy that was kept stands in adventure_map
+0x14880	?_Destroy@?$vector@Vt_road_transition@@V?$allocator@Vt_road_transition@@@std@@@std@@IAEXPAVt_road_transition@@0@Z	equal bodies and references; the copy that was kept stands in abstract_tile
 0x14880	?_Destroy@?$vector@Vt_shroud_transition@@V?$allocator@Vt_shroud_transition@@@std@@@std@@IAEXPAVt_shroud_transition@@0@Z	equal bodies and references; the copy that was kept stands in adventure_map
 0x14880	?_Destroy@?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@IAEXPAW4t_artifact_type@@0@Z	equal bodies and references; the copy that was kept stands in adventure_map
 0x14880	?_Destroy@?$vector@W4t_creature_ability@@V?$allocator@W4t_creature_ability@@@std@@@std@@IAEXPAW4t_creature_ability@@0@Z	equal bodies and references; the copy that was kept stands in adventure_map
@@ -609,8 +609,8 @@ rva	name	reason
 0x2e870	??1?$vector@Vt_full_terrain_type@@V?$allocator@Vt_full_terrain_type@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in combat_path_finder
 0x2e870	??1?$vector@Vt_image_sequence_frame_info@@V?$allocator@Vt_image_sequence_frame_info@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in adv_altar
 0x2e870	??1?$vector@Vt_mass_spell_factory@?%C:\Work\game\mass_spell.cpp659616748@@V?$allocator@Vt_mass_spell_factory@?%C:\Work\game\mass_spell.cpp659616748@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in adv_altar
-0x2e870	??1?$vector@Vt_road_transition@@V?$allocator@Vt_road_transition@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in combat_path_finder
 0x2e870	??1?$vector@Vt_road_transition@@V?$allocator@Vt_road_transition@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in adv_altar
+0x2e870	??1?$vector@Vt_road_transition@@V?$allocator@Vt_road_transition@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in combat_path_finder
 0x2e870	??1?$vector@Vt_shroud_transition@@V?$allocator@Vt_shroud_transition@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in combat_path_finder
 0x2e870	??1?$vector@Vt_terrain_transition@@V?$allocator@Vt_terrain_transition@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in combat_path_finder
 0x2e870	??1?$vector@W4t_artifact_slot@@V?$allocator@W4t_artifact_slot@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in combat_path_finder
@@ -639,6 +639,7 @@ rva	name	reason
 0x35c80	?get_installed_expansion@@YAHXZ	equal bodies; the copy that was kept is a get_version of adv_blacksmith
 0x35c80	?get_version@t_magic_university@@UBEHXZ	returns 2; the copy that was kept stands in adv_blacksmith
 0x35c80	?get_version@t_school_of_magic@@UBEHXZ	returns 2; the copy that was kept stands in adv_blacksmith
+0x3b8b0	?size@?$vector@Ut_coliseum_hero@@V?$allocator@Ut_coliseum_hero@@@std@@@std@@QBEIXZ	equal bodies and references; the copy that was kept stands in unit_3a510
 0x3b8b0	?size@?$vector@Ut_combat_castle_item@@V?$allocator@Ut_combat_castle_item@@@std@@@std@@QBEIXZ	equal bodies and references; the copy that was kept stands in creature
 0x3b8b0	?size@?$vector@Vt_adv_object_sound@?%C:\Work\game\adventure_sounds.cpp441214927@@V?$allocator@Vt_adv_object_sound@?%C:\Work\game\adventure_sounds.cpp441214927@@@std@@@std@@QBEIXZ	equal bodies and references; the copy that was kept stands in creature
 0x3b8b0	?size@?$vector@Vt_major_type_sounds@?%C:\Work\game\adventure_sounds.cpp441214927@@V?$allocator@Vt_major_type_sounds@?%C:\Work\game\adventure_sounds.cpp441214927@@@std@@@std@@QBEIXZ	equal bodies and references; the copy that was kept stands in creature
@@ -1848,6 +1849,7 @@ rva	name	reason
 0x3abd90	??1?$pair@$$CBKUt_network_player_info@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in -
 0x3abd90	??1?$pair@$$CBW4t_spell@@Ut_artifact_spell_immunity@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in unit_3aa4a0
 0x3abd90	??1?$pair@W4t_spell@@Ut_artifact_spell_immunity@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in unit_3aa4a0
+0x3abd90	??1t_coliseum_hero@@QAE@XZ	equal bodies and references; the copy that was kept stands in unit_3aa4a0
 0x3abd90	??1t_type_string@?%C:\Work\game\random_names.cpp11667955@@QAE@XZ	the destructor only destroys its string, which stands at the same place
 0x3abe60	?get_map_name@t_high_score_entry@@QBEABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ	equal bodies; the copy that was kept has another name
 0x3abf90	?set_host_player_id@t_network_peer@@QAEXK@Z	equal bodies and references; the copy that was kept stands in -

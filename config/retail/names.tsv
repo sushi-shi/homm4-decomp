@@ -9,6 +9,18 @@ rva	kind	unit	name
 0x13410	function	-	?g_default_body_ref@?$t_copy_on_write_ptr@Vt_impl@abstract_stationary_adv_object_details@@@@$E
 0x31b40	function	-	?_Xran@?$bitset@$0PI@@std@@ABEXXZ
 0x38350	function	-	?test@?$bitset@$0PI@@std@@QBE_NI@Z
+0x3a830	function	unit_3a510	??_Gt_adv_coliseum@@UAEPAXI@Z
+0x3b690	function	unit_3a510	??1?$vector@Ut_coliseum_hero@@V?$allocator@Ut_coliseum_hero@@@std@@@std@@QAE@XZ
+0x3b6d0	function	unit_3a510	?insert@?$vector@Ut_coliseum_hero@@V?$allocator@Ut_coliseum_hero@@@std@@@std@@QAEPAUt_coliseum_hero@@PAU3@ABU3@@Z
+0x3b8e0	function	unit_3a510	?_Destroy@?$vector@Ut_coliseum_hero@@V?$allocator@Ut_coliseum_hero@@@std@@@std@@IAEXPAUt_coliseum_hero@@0@Z
+0x3b910	function	unit_3a510	?_Ucopy@?$vector@Ut_coliseum_hero@@V?$allocator@Ut_coliseum_hero@@@std@@@std@@IAEPAUt_coliseum_hero@@PBU3@0PAU3@@Z
+0x3b950	function	unit_3a510	?_Ufill@?$vector@Ut_coliseum_hero@@V?$allocator@Ut_coliseum_hero@@@std@@@std@@IAEXPAUt_coliseum_hero@@IABU3@@Z
+0x3b980	function	unit_3a510	?create@?$t_object_factory@Vt_adv_coliseum@@@@UBEPAVt_stationary_adventure_object@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABVt_qualified_adv_object_type@@@Z
+0x3b9f0	function	unit_3a510	?fill@std@@YAXPAUt_coliseum_hero@@0ABU2@@Z
+0x3bb60	function	unit_3a510	?copy_backward@std@@YAPAUt_coliseum_hero@@PAU2@00@Z
+0x3bcf0	function	unit_3a510	?_Construct@std@@YAXPAUt_coliseum_hero@@ABU2@@Z
+0x3bef0	function	unit_3a510	??_Et_adv_coliseum@@W7AEPAXI@Z
+0x3bf00	function	unit_3a510	??_Et_adv_coliseum@@$4PPPPPPPM@FA@AEPAXI@Z
 0x430a0	function	adv_garrison	?get_castle_level@t_adv_garrison@@$4PPPPPPPM@A@BE?AW4t_town_image_level@@XZ
 0x430b0	function	adv_garrison	?get_creature_array@t_creature_array@@WEM@AEPAV1@XZ
 0x79710	function	-	?request_player@@YAXAAVt_adventure_map@@PBVt_player@@_N@Z
@@ -742,7 +754,6 @@ rva	kind	unit	name
 0x5707ac	data	-	??_8t_abstract_combat_creature@@7B@
 0x5709b8	data	-	??_8t_abstract_stationary_adv_object@@7B@
 0x5709d0	data	-	_k_pi
-0x5709d8	data	-	?k_subtype_count_array@?1??get_terrain_subtype_count@@YAHW4t_terrain_type@@@Z@4QBHB
 0x570a90	data	-	__real@8@bffe8000000000000000
 0x570c88	data	-	??_7t_owned_adv_object@@6Bt_adv_object_map_info@@@
 0x570cc8	data	-	??_7t_owned_adv_object@@6B@

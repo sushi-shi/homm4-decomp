@@ -40,7 +40,10 @@ enum t_dialog_sound_type
 	k_dialog_sound_treasure_chest,
 	k_dialog_sound_university,
 	k_dialog_sound_view_world,
-	k_dialog_sound_button // miscellaneous.button
+	k_dialog_sound_button, // miscellaneous.button
+	k_dialog_sound_combat_start,
+	k_dialog_sound_cyclops_melee,
+	k_dialog_sound_count
 };
 
 enum t_adventure_sound_type

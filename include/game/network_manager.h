@@ -44,6 +44,10 @@ public:
 	bool enumerate_hosts(t_network_address const& address);
 	unsigned long get_host_player_id() const;
 	bool get_local_ip_address(std::string& result) const;
+	unsigned long get_local_player_id() const
+	{
+		return m_local_player_id;
+	}
 	int  get_max_payload() const
 	{
 		return m_max_payload;

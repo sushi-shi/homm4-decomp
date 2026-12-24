@@ -2054,3 +2054,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "network_session"
 source = "src/game/network_session.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "chat_window"
+source = "src/game/chat_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

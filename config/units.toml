@@ -1623,3 +1623,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "dialog_adv_spell_target"
 source = "src/game/dialog_adv_spell_target.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_charm"
+source = "src/game/dialog_charm.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

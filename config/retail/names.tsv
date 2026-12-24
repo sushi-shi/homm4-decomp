@@ -132,6 +132,7 @@ rva	kind	unit	name
 0x282690	function	-	??_E?$t_add_2nd_handler_1@PAVt_button@@W4t_standard_campaign_id@@@@W7AEPAXI@Z
 0x2826a0	function	-	??_E?$t_handler_base_2@PAVt_button@@W4t_standard_campaign_id@@@@W7AEPAXI@Z
 0x2826b0	function	-	??_E?$t_discard_1st_handler_2@PAVt_button@@W4t_standard_campaign_id@@@@W7AEPAXI@Z
+0x29b8e0	function	-	??_E?$t_bound_handler_1@Vt_dialog_charm@@PAVt_button@@@@W7AEPAXI@Z
 0x2a0900	function	-	??_E?$t_bound_handler@Vt_cinematic_window@@@@W7AEPAXI@Z
 0x2a0910	function	-	??_E?$t_bound_handler_1@Vt_cinematic_window@@PAVt_window@@@@W7AEPAXI@Z
 0x2a97a0	function	-	?bound_handler@@YA?AV?$t_handler_2@PAVt_basic_dialog@@PAVt_button@@@@AAVt_dialog_combat_options@@P82@AEXPAVt_basic_dialog@@PAVt_button@@@Z@Z

@@ -34,8 +34,9 @@ public:
 		m_object = object;
 		return *this;
 	}
-	// Evidence: the calls of its users in the executable want a cost of exactly 58 for the inliner, and this body has 57. The
-	// debug build proves the local and the order. Only a cast of the const, or a call that the debug build does not have, gave 58.
+	// Evidence: the calls of its users in the executable want a cost of exactly 58 for the inliner, and this body has 57.
+	// The debug build proves the local and the order. Only a cast of the const, or a call that the debug build does not
+	// have, gave 58.
 	t_counted_ptr_base& operator=(t_counted_ptr_base const& other)
 	{
 		t_counted_object const* object = other.m_object;

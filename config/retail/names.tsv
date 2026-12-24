@@ -3055,3 +3055,5 @@ rva	kind	unit	name
 0x4c16a0	function	town_window	??_E?$t_bound_handler_1@Vt_town_window@@PAVt_button@@@@W7AEPAXI@Z
 0x4c16b0	function	town_window	??_E?$t_bound_handler_3@Vt_visiting_army_selector@?%C:\Work\game\town_window.cpp2264030838@@ABUt_adv_map_point@@ABU3@AA_N@@W7AEPAXI@Z
 0x4c16f0	function	town_window	??_E?$t_bound_handler_1@Vt_town_window@@PAVt_town@@@@W7AEPAXI@Z
+0x5966bc	data	-	??_7t_town_window@@6Bt_adventure_frame_listener@@@
+0x5966d8	data	-	??_7t_town_window@@6Bt_network_message_processor@@@

@@ -464,6 +464,11 @@ inline void t_town_window::update_creature_windows()
 		m_army_window->update(false);
 }
 
+inline t_screen_point t_town_window::get_background_origin() const
+{
+	return to_client(m_background->get_screen_rect().top_left());
+}
+
 inline bool t_town_window::local_player_owns_town() const
 {
 	return m_town->get_map()->get_local_player_number() == m_town->get_owner_number();
@@ -477,7 +482,7 @@ inline int t_town_window::get_recruitment_discount() const
 	{
 		int army_discount = m_army->get_creatures().get_recruitment_discount();
 
-		if (army_discount > result)
+		if (result < army_discount)
 			result = army_discount;
 	}
 	return result;
@@ -591,14 +596,16 @@ VA(0x008ad9d0, 0xe84)
 void t_town_window::create_buttons()
 {
 	t_handler_1<t_button*> handler;
-	t_screen_point         origin = to_client(m_background->get_screen_rect().top_left());
+	t_screen_point         origin = get_background_origin();
 	t_help_block const&    shared_help = get_help_block("shared");
 	t_help_block const&    help = get_help_block("town_screen");
+	t_bitmap_layer const*  layer;
 	t_screen_rect          rect;
 	t_screen_point         position;
 	t_button*              button;
 
-	rect = m_bitmaps->find("ok_button")->get_rect();
+	layer = m_bitmaps->find("ok_button");
+	rect = layer->get_rect();
 	button = new t_button(g_ok_button.get(), rect.top_left() - origin, m_background, "");
 	button->set_click_handler(bound_handler(*this, &t_town_window::close_click));
 	button->add_hotkey(t_key_event(k_key_enter, 0));
@@ -635,7 +642,8 @@ void t_town_window::create_buttons()
 	m_move_down_button->add_hotkey(t_key_event(k_key_down, 0));
 	set_help(m_move_down_button, shared_help, "move_garrison_to_adjacent");
 
-	rect = m_bitmaps->find("lord_portrait")->get_rect();
+	layer = m_bitmaps->find("lord_portrait");
+	rect = layer->get_rect();
 	m_lord_button = new t_button(rect.top_left(), this);
 	m_lord_button->set_click_handler(
 		discard_argument<t_button*>(bound_handler(*this, &t_town_window::choose_lord).get()));
@@ -644,8 +652,7 @@ void t_town_window::create_buttons()
 	m_lord_button->set_released_image(m_lord_portrait);
 	set_help(m_lord_button, help, "governer");
 
-	t_bitmap_layer const* layer = m_bitmaps->find("lord_border");
-
+	layer = m_bitmaps->find("lord_border");
 	m_lord_border = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
 	create_dwelling_icons();
 }
@@ -843,7 +850,7 @@ void t_town_window::create_buildings()
 VA(0x008af750, 0x80f)
 void t_town_window::create_creature_detail()
 {
-	t_screen_point        origin = to_client(m_background->get_screen_rect().top_left());
+	t_screen_point        origin = get_background_origin();
 	t_screen_point        text_origin;
 	t_screen_point        icon_origin;
 	t_bitmap_layer const* layer;
@@ -931,7 +938,7 @@ void t_town_window::create_garrison_window()
 	t_screen_rect                     rect;
 	t_handler                         handler;
 	t_adventure_map*                  map = m_town->get_map();
-	t_screen_point                    origin = to_client(m_background->get_screen_rect().top_left());
+	t_screen_point                    origin = get_background_origin();
 	t_bitmap_layer const*             display_layer = m_bitmaps->find("army_display");
 	int                               player_number = map->get_local_player_number();
 	bool                              is_foreign = m_town->get_owner_number() != player_number || !m_frame->can_act();
@@ -1032,7 +1039,9 @@ void t_town_window::close_click(t_button* button)
 VA(0x008b0e90, 0xe5)
 void t_town_window::creature_double_click(t_creature_array_window* window, int slot)
 {
-	if (m_army == 0 && m_garrison_window->get_army() == 0)
+	t_army* army = m_army;
+
+	if (army == 0 && m_garrison_window->get_army() == 0)
 		return;
 
 	t_army_dialog_town* dialog = new t_army_dialog_town(&m_town->get_garrison(), m_army, m_frame, window->get_army(),
@@ -1377,12 +1386,12 @@ static t_window* create_animation_window(t_abstract_cache<t_animation>* cache, t
 	t_bitmap_layer const*     frame = animation->get_frame(0);
 	t_screen_rect             animation_rect = animation->get_rect();
 	t_screen_rect             rect;
-	t_window*                 window;
+	t_window*                 window = old_window;
 
 	rect = animation_rect - first_layer.get_rect().top_left();
 	rect = old_window->to_screen(rect);
 	rect = button->to_client(rect);
-	if (frame->get_rect().height() > 0)
+	if (frame->get_height() > 0)
 	{
 		t_bitmap_layer const* background = &(*animation)[1];
 
@@ -1395,9 +1404,7 @@ static t_window* create_animation_window(t_abstract_cache<t_animation>* cache, t
 	{
 		t_screen_rect old_rect = button->to_client(old_window->get_screen_rect());
 
-		if (old_rect.contains(rect))
-			window = old_window;
-		else
+		if (!old_rect.contains(rect))
 		{
 			// Retail bug: the window gets the size of the animation alone, not that of both.
 			t_screen_rect extent = get_extent(old_rect, rect);
@@ -1479,11 +1486,17 @@ void t_town_window::fade_in(t_town_building building, bool at_once)
 	t_town_building i;
 
 	m_visible_buildings.set(building);
-	m_building_images[building]->set_alpha(at_once ? 15 : 0);
+	if (at_once)
+		m_building_images[building]->set_alpha(15);
+	else
+		m_building_images[building]->set_alpha(0);
 	m_building_buttons[building]->set_visible(true);
 	if (m_shadows[building] != 0)
 	{
-		m_shadows[building]->set_alpha(at_once ? 15 : 0);
+		if (at_once)
+			m_shadows[building]->set_alpha(15);
+		else
+			m_shadows[building]->set_alpha(0);
 		m_shadows[building]->set_visible(true);
 	}
 	m_appearing_buildings.insert(building);
@@ -1519,9 +1532,8 @@ VA(0x008b4f30, 0x194)
 void t_town_window::do_fade()
 {
 	bool                                animation_added = false; // one in each step, because it takes time
-	std::set<t_town_building>::iterator iterator;
+	std::set<t_town_building>::iterator iterator = m_appearing_buildings.begin();
 
-	iterator = m_appearing_buildings.begin();
 	while (iterator != m_appearing_buildings.end())
 	{
 		t_town_building          building = *iterator++;
@@ -1577,20 +1589,20 @@ void t_town_window::buy_creatures(t_button* button, t_creature_type type)
 		ok_dialog(k_buy_creatures_not_owner, true, "", false);
 		return;
 	}
-	if (!check_garrison_space(m_town, type))
-		return;
+	if (check_garrison_space(m_town, type))
+	{
+		int discount = get_recruitment_discount();
+		int cost = ((100 - discount) * get_traits(type).cost[k_gold] + 50) / 100;
 
-	int discount = get_recruitment_discount();
-	int cost = ((100 - discount) * get_traits(type).cost[k_gold] + 50) / 100;
-
-	dialog = new t_recruit_dialog(this, m_frame, type, available, funds, cost);
-	if (dialog->run_modal(false) == 0)
-		return;
-	m_town->hire_creatures(type, dialog->get_amount(), cost);
-	m_garrison_window->update(false);
-	m_town->check_bonus_buildings(m_army, this, true);
-	m_garrison_window->update(false);
-	m_material_display.update();
-	set_dwelling_icons();
-	m_garrison_window->select_creature(m_town->get_garrison().find(type));
+		dialog = new t_recruit_dialog(this, m_frame, type, available, funds, cost);
+		if (dialog->run_modal(false) == 0)
+			return;
+		m_town->hire_creatures(type, dialog->get_amount(), cost);
+		m_garrison_window->update(false);
+		m_town->check_bonus_buildings(m_army, this, true);
+		m_garrison_window->update(false);
+		m_material_display.update();
+		set_dwelling_icons();
+		m_garrison_window->select_creature(m_town->get_garrison().find(type));
+	}
 }

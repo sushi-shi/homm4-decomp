@@ -1356,7 +1356,7 @@ inline t_layout_array& get_layout_array()
 
 	for (i = 0; i < layout_arrays.size(); i++)
 	{
-		if (layout_arrays[i].get_scale() == scale)
+		if (scale == layout_arrays[i].get_scale())
 			break;
 	}
 	if (i == layout_arrays.size())
@@ -1858,7 +1858,7 @@ void t_town_window::set_new_town(t_town* town, t_progress_handler* handler)
 		layer_ptr++;
 		town_image = m_bitmaps->find("town_image");
 		rect = town_image->get_rect();
-		top = rect.bottom - layer->get_rect().height();
+		top = rect.bottom - layer->get_height();
 
 		if (m_backdrop_window != 0)
 			m_backdrop_window->set_bitmap(layer, false);
@@ -1924,7 +1924,8 @@ void t_town_window::create_dwelling_icons()
 
 		m_dwelling_icons[i].button = new t_button(point, m_background);
 		m_dwelling_icons[i].portrait
-			= new t_bitmap_layer_cache_window(t_cached_ptr<t_bitmap_layer>(), t_screen_point(0, 0), m_dwelling_icons[i].button, true);
+			= new t_bitmap_layer_cache_window(t_cached_ptr<t_bitmap_layer>(), t_screen_point(0, 0),
+			                                  m_dwelling_icons[i].button, true);
 		m_dwelling_icons[i].button->set_released_image(m_dwelling_icons[i].portrait);
 	}
 	layer = m_bitmaps->find("creature_portrait_rings");
@@ -1935,14 +1936,15 @@ void t_town_window::create_dwelling_icons()
 		if (m_dwelling_icons[i].portrait == 0)
 			continue;
 
-		t_screen_point point = m_background->to_client(m_dwelling_icons[i].button->get_screen_rect().top_left());
+		t_dwelling_icon& icon = m_dwelling_icons[i];
+		t_screen_point   point = m_background->to_client(icon.button->get_screen_rect().top_left());
 
-		m_dwelling_icons[i].inset = new t_bitmap_layer_window(inset_layer, point - portrait_rect.top_left(), m_background, true);
-		m_dwelling_icons[i].inset->set_visible(false);
-		m_dwelling_icons[i].text = new t_text_window(get_font(text_rect.height()), text_rect, m_dwelling_icons[i].inset, "", t_pixel_24(0, 0, 0), false,
+		icon.inset = new t_bitmap_layer_window(inset_layer, point - portrait_rect.top_left(), m_background, true);
+		icon.inset->set_visible(false);
+		icon.text = new t_text_window(get_font(text_rect.height()), text_rect, icon.inset, "", t_pixel_24(0, 0, 0), false,
 		                              false);
-		m_dwelling_icons[i].text->set_justification(k_justify_center);
-		m_dwelling_icons[i].text->set_drop_shadow(true, t_pixel_24(200, 200, 200));
+		icon.text->set_justification(k_justify_center);
+		icon.text->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	}
 }
 
@@ -2102,17 +2104,12 @@ void t_town_window::skeleton_transformer(t_button* button)
 	update_creature_windows();
 }
 
-static void close_cheat_dialog()
-{
-	if (g_cheat_dialog != 0 && g_cheat_dialog->is_open())
-		g_cheat_dialog->close(true);
-}
-
 VA(0x008b8630, 0x47)
 void t_town_window::on_close()
 {
 	stop_listening();
-	close_cheat_dialog();
+	if (g_cheat_dialog && g_cheat_dialog->is_open())
+		g_cheat_dialog->close(true);
 	g_cheat_dialog = 0;
 }
 
@@ -2708,7 +2705,8 @@ bool t_town_window::key_down(t_key_event event)
 	}
 	if (event.check_key_event(k_key_tab, 0))
 	{
-		close_cheat_dialog();
+		if (g_cheat_dialog != 0 && g_cheat_dialog->is_open())
+			g_cheat_dialog->close(true);
 		if (!m_frame->get_map()->is_network())
 		{
 			g_cheat_dialog = 0;

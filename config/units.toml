@@ -722,3 +722,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "memory_window"
 source = "src/game/memory_window.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "wave_stream"
+source = "src/game/wave_stream.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

@@ -1,5 +1,6 @@
 //! The fields of the small kinds.
 
+use homm4_image::Layers;
 use homm4_read::Reader;
 use homm4_resource::{
     Action, AdvAction, AdvActor, Battlefield, Castle, CastleItem, CombatAction, CombatActor, Encoding, Error,
@@ -94,18 +95,20 @@ impl Fields {
         self.numbers(label, [x, y]);
     }
 
-    pub fn battlefield(&mut self, reader: &mut Reader<'_>) -> Result<(), Error> {
-        let Battlefield { version, passability, layers } = Battlefield::read(reader)?;
-        self.number("version", version);
-        let Passability { unused, cell_height, picture: [width, height], shape, .. } = passability;
-        self.number("unused", unused);
-        self.numbers("shape", [shape.side, cell_height, width, height]);
+    /// The game drops the version and the number behind it. Nothing if it is refused.
+    pub fn battlefield(&mut self, reader: &mut Reader<'_>) -> Option<()> {
+        let Battlefield { passability, layers, .. } = Battlefield::read(reader).ok()?;
+        let Passability { cell_height, picture: [width, height], shape, .. } = passability;
+        self.number("size", shape.side);
+        self.number("tile height", cell_height);
+        self.numbers("view size", [width, height]);
         for (row, cells) in passability.rows() {
-            self.number("row", row);
-            self.numbers("cells", cells.iter().map(|cell| cell.cast_signed()));
+            self.number("row start", shape.row(row).first);
+            self.block("row", cells);
         }
-        self.block("layers", layers);
-        Ok(())
+        let mut picture = Reader::new(layers);
+        self.layers(&Layers::read(&mut picture).ok()?);
+        (picture.at() == layers.len()).then_some(())
     }
 
     pub fn castle(&mut self, reader: &mut Reader<'_>) -> Result<(), Error> {

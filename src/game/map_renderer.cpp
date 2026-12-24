@@ -3237,14 +3237,17 @@ int t_map_renderer::adv_object_hit_test_helper(t_screen_point const& point, t_ab
 		return -1;
 	if (impl->m_team_view >= 0)
 	{
+		t_tile_visibility visibility = k_tile_visible;
+
+		assert(impl->m_shroud_mask.get() != 0);
+
 		t_map_point_2d map_point;
 
 		if (tile_hit_test(point, map_point))
 		{
 			t_abstract_adventure_tile const& tile = impl->m_map.get_tile(t_level_map_point_2d(map_point, impl->m_view_level));
 
-			if (tile.get_visibility(impl->m_team_view) == k_tile_unexplored)
-				return -1;
+			visibility = tile.get_visibility(impl->m_team_view);
 		}
 		else
 		{
@@ -3256,8 +3259,10 @@ int t_map_renderer::adv_object_hit_test_helper(t_screen_point const& point, t_ab
 			if (mask_point.y >= mask_size.y)
 				mask_point.y -= mask_size.y;
 			if (impl->m_shroud_mask->advance_line(impl->m_shroud_mask->get_data_ptr(), mask_point.y)[mask_point.x] >= 15)
-				return -1;
+				visibility = k_tile_unexplored;
 		}
+		if (visibility == k_tile_unexplored)
+			return -1;
 	}
 
 	t_screen_point cell_point = (impl->m_view_pos + point) >> 5;
@@ -3285,9 +3290,7 @@ int t_map_renderer::adv_object_hit_test_helper(t_screen_point const& point, t_ab
 
 		pos.y -= impl->m_map.get_object_height(object_id);
 
-		t_screen_point object_point = point - pos;
-
-		if (object.hit_test(impl->get_last_update_time(object_id, object), object_point))
+		if (object.hit_test(impl->get_last_update_time(object_id, object), point - pos))
 			return object_id;
 	}
 	return -1;
@@ -3306,28 +3309,28 @@ void t_map_renderer::set_team_view(int team)
 
 	if (impl->m_team_view == team)
 		return;
-	if (impl->m_view_size.x <= 0 || impl->m_view_size.y <= 0)
+	if (impl->m_view_size.x > 0 && impl->m_view_size.y > 0)
 	{
+		impl->clear_animating_object_ids();
+
+		std::swap(impl->m_team_view, team);
+
+		t_screen_rect view_rect(t_screen_point(0, 0), impl->m_view_size);
+
+		if (impl->m_team_view >= 0)
+		{
+			if (team < 0)
+				impl->m_shroud_mask.reset(new t_memory_bitmap<unsigned char>(impl->m_view_size.x, impl->m_view_size.y));
+			impl->update_shroud_mask(view_rect);
+		}
+		else if (team >= 0)
+			impl->m_shroud_mask.reset(0);
+		impl->record_animating_object_ids_in_rect(view_rect);
+		impl->m_sorted_dirty_list.clear(view_rect);
+		on_rects_dirtied(std::vector<t_screen_rect>(1, view_rect));
+	}
+	else
 		impl->m_team_view = team;
-		return;
-	}
-	impl->clear_animating_object_ids();
-
-	std::swap(impl->m_team_view, team);
-
-	t_screen_rect view_rect(t_screen_point(0, 0), impl->m_view_size);
-
-	if (impl->m_team_view >= 0)
-	{
-		if (team < 0)
-			impl->m_shroud_mask.reset(new t_memory_bitmap<unsigned char>(impl->m_view_size.x, impl->m_view_size.y));
-		impl->update_shroud_mask(view_rect);
-	}
-	else if (team >= 0)
-		impl->m_shroud_mask.reset(0);
-	impl->record_animating_object_ids_in_rect(view_rect);
-	impl->m_sorted_dirty_list.clear(view_rect);
-	on_rects_dirtied(std::vector<t_screen_rect>(1, view_rect));
 }
 
 VA(0x00784400, 0x7)

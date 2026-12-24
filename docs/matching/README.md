@@ -254,13 +254,40 @@ nothing else. So:
 | other headers of the game | cannot be told | a header without an initializer whose functions are templates or always expanded leaves no trace |
 
 **An open lead: it may have held the Windows headers.** Which of two calls of equal cost comes first depends on the number of
-symbols in front ([registers.md](../vc6/registers.md#the-order-of-operands)). For `set_abilities` at `0x00655f90`, whose
-statements the debug build confirms, the original must have had 52,422 to 54,933 symbols more than ours. In our units a
-called function has at most the number 22,733, but up to 55,878 in `sound`, which includes the Windows headers. In front of
-`<string>`, `<windows.h>` adds 40,955 symbols, with `<ddraw.h>` 42,979, and with `<dsound.h>` and twelve library headers 48,015. The former order of the headers in `image_sequence.h`, which needed at least
-1,454, would be explained too. The ten such pairs in eight exact functions do not speak against it: from 53,632 to 54,272
-symbols more, all of them stay as they are. It is no proof: ten pairs are few, one function alone asks for the number, and no
-set of headers that was tried reaches it.
+symbols in front ([registers.md](../vc6/registers.md#the-order-of-operands)), and `homm4 vc6 symbols` measures for which numbers
+each function is the original's. Over 237 units, 16 functions are witnesses. All of them hold with 53,419 to 53,437, 53,518 to
+54,335 or 54,569 to 54,952 symbols more than ours: 1.2% of the numbers up to 100,000, by chance 0.6%.
+
+This is one strong witness and not sixteen. `set_abilities` at `0x00655f90`, whose statements the debug build confirms, asks for
+52,441 to 54,952 and misses three instructions without them. The other 15 also hold with 0 to 5,135, and by chance with 22%
+of all numbers. They do not contradict a large header, and prove none.
+
+What the headers add in front of `<string>`, measured with those of our toolchain, and what in the game asks for them:
+
+| header | symbols | the game needs it |
+|:---|---:|:---|
+| `<windows.h>` | 40,955 | yes: 25 units call the system. With `WIN32_LEAN_AND_MEAN` 15,724, and `sound` does not compile |
+| the same with `_WIN32_WINNT` 0x0400, 0x0500, or with `_WIN32_DCOM` | 45,044, 45,758, 41,465 | one of them: `windows_game` calls `CoInitializeEx`, which is declared only then |
+| `<windowsx.h>`, `<mmsystem.h>`, `<winsock.h>`, `<ole2.h>` | 0 or 1 | `<windows.h>` includes the last three |
+| `<ddraw.h>` | 2,024 | yes: `DirectDrawCreateEx` |
+| `<dsound.h>` | 4,181 | yes: `DirectSoundCreate`, in one unit |
+| `<vector>`, `<list>`, `<map>`, `<set>`, `<deque>`, `<algorithm>`, `<functional>`, `<memory>`, `<bitset>` | 4,056 | yes, but what a unit includes itself does not count twice |
+| `<dinput.h>` | 1,489 | no: nothing of DirectInput is imported |
+| `<commctrl.h>`, `<shlobj.h>` | 2,132, 9,589 | no: neither library is imported |
+| `<winsock2.h>` | - | no: the game imports `wsock32.dll`. It does not compile behind `<windows.h>` |
+
+- `<windows.h>` needs `NOMINMAX`, since the game uses `std::numeric_limits<>::max()`. No name of the debug map is a macro of these
+  headers, except `min` and `max`.
+- The needed ones together (`_WIN32_WINNT` 0x0500, `<ddraw.h>`, `<dsound.h>`, the containers) make `set_abilities` exact and
+  keep 5,000 of the 5,002 functions that were exact. `fill` in `image_sequence` and the reading of a
+  `t_qualified_adv_object_type` at `0x00465e50` are lost. Units compile as fast as before.
+- With `<dinput.h>` too, or with `<shlobj.h>` instead of DirectX, all of the 15 witnesses known at that time hold. Nothing else
+  speaks for these headers, so this is a fit and no finding.
+- The team had the SDK of DirectX 8: the units that begin at `0x007a4f90` and `0x007aa4a0` create objects of DirectPlay 8.
+  Ours is that of DirectX 7, so `<ddraw.h>` and `<dsound.h>` of the original had another number of symbols. With them the needed
+  headers could well reach the window. That is the next thing to measure.
+- The standard headers at the front of `image_sequence.h` are not explained by a larger precompiled header. With the headers
+  of the game in front, `copy_backward` holds from 1,434 symbols on, but `fill` asks for 55,178 or more, and `set_abilities` for at most 54,952.
 
 Our `precompiled.h` holds only what is proven. If a function resists and `homm4 vc6 flow` or `homm4 vc6 registers` names the
 state before it as the reason, a further header is one possible cause: it moves the places of the header's functions.
@@ -309,6 +336,7 @@ All `script_*` units are exact. What decided about their code again and again:
 - A callee that stands earlier in the unit and is known not to throw takes exception states away from its callers.
 - Overloads of a virtual function that stand side by side are laid out in reverse order.
 - A static function defined behind its user is compiled behind it.
+- Statics inside of functions lie in `.bss` in the order of their declarations.
 - The operands of a comparison and the declarations of locals keep the order of the source.
 
 ## What is not compared

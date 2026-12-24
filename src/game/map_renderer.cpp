@@ -270,7 +270,7 @@ namespace map_renderer_details
 		int get_bottom_margin_height(int level, int x) const;
 		int get_top_margin_height(int level, int x) const;
 		int remove_map_renderer(t_map_renderer* map_renderer);
-		void on_visibility_changed(int level, int team, t_vector_set<t_visibility_point> const& visibility_points,
+		void on_visibility_changed(int team, int level, t_vector_set<t_visibility_point> const& visibility_points,
 		                           t_vector_set<t_map_point_2d> const& shroud_points);
 
 		void on_adv_object_moved(int object_id);
@@ -1368,7 +1368,7 @@ public:
 	virtual void   on_idle();
 	void           on_moving_adv_object(int object_id);
 	void           on_removing_adv_object(int object_id);
-	void           on_visibility_changed(int level, int team, t_vector_set<t_visibility_point> const& visibility_points,
+	void           on_visibility_changed(int team, int level, t_vector_set<t_visibility_point> const& visibility_points,
 	                                     t_vector_set<t_map_point_2d> const& shroud_points);
 	void           record_animating_object_ids_in_rect(t_screen_rect const& rect);
 	bool           record_if_animating(int object_id);
@@ -2535,8 +2535,8 @@ void t_map_renderer::t_impl::draw_shroud(t_screen_rect const& rect)
 		                         mask_point, visible_rect.size());
 	}
 	part.left = 0;
-	part.top = part.bottom;
 	part.right = m_view_size.x - m_origin.x;
+	part.top = part.bottom;
 	part.bottom = m_view_size.y;
 	if (intersect(part, rect))
 	{
@@ -2585,8 +2585,8 @@ void t_map_renderer::t_impl::draw_terrain(t_screen_rect const& rect)
 		bit_blt(*m_back_buffer, visible_rect.top_left(), *m_terrain_buffer, source_point, visible_rect.size());
 	}
 	part.left = 0;
-	part.top = part.bottom;
 	part.right = m_view_size.x - m_origin.x;
+	part.top = part.bottom;
 	part.bottom = m_view_size.y;
 	if (intersect(part, rect))
 	{
@@ -2853,7 +2853,7 @@ void t_map_renderer::t_impl::on_removing_adv_object(int object_id)
 }
 
 VA(0x00782bb0, 0x132)
-void t_map_renderer::t_impl::on_visibility_changed(int level, int team, t_vector_set<t_visibility_point> const& visibility_points,
+void t_map_renderer::t_impl::on_visibility_changed(int team, int level, t_vector_set<t_visibility_point> const& visibility_points,
                                                    t_vector_set<t_map_point_2d> const& shroud_points)
 {
 	if (team != m_team_view || level != m_view_level)
@@ -2944,7 +2944,9 @@ void t_map_renderer::t_impl::record_animating_object_ids_in_rect(t_screen_rect c
 VA(0x00783190, 0x1f3)
 bool t_map_renderer::t_impl::record_if_animating(int object_id)
 {
-	if (m_map.get_object_pos(object_id).level != m_view_level)
+	t_level_map_point_2d object_pos = m_map.get_object_pos(object_id);
+
+	if (object_pos.level != m_view_level)
 		return false;
 
 	t_abstract_adv_object const& object = m_map.get_object(object_id);
@@ -3039,8 +3041,8 @@ void t_map_renderer::t_impl::update_shroud_mask(t_screen_rect const& rect)
 		draw_to_shroud_mask(visible_rect, dest_point);
 	}
 	part.left = 0;
-	part.top = part.bottom;
 	part.right = m_view_size.x - m_origin.x;
+	part.top = part.bottom;
 	part.bottom = m_view_size.y;
 	if (intersect(part, rect))
 	{
@@ -3090,8 +3092,8 @@ void t_map_renderer::t_impl::update_terrain_buffer(t_screen_rect const& rect)
 		::draw_terrain(t_draw_terrain_map_adapter(*this), m_view_level, visible_rect + m_view_pos, *m_terrain_buffer, dest_point, m_view_grid);
 	}
 	part.left = 0;
-	part.top = part.bottom;
 	part.right = m_view_size.x - m_origin.x;
+	part.top = part.bottom;
 	part.bottom = m_view_size.y;
 	if (intersect(part, rect))
 	{
@@ -3151,12 +3153,12 @@ void t_internal_map_data::on_removing_adv_object(int object_id)
 		(*iterator)->m_impl->on_removing_adv_object(object_id);
 }
 
-void t_internal_map_data::on_visibility_changed(int level, int team, t_vector_set<t_visibility_point> const& visibility_points, t_vector_set<t_map_point_2d> const& shroud_points)
+void t_internal_map_data::on_visibility_changed(int team, int level, t_vector_set<t_visibility_point> const& visibility_points, t_vector_set<t_map_point_2d> const& shroud_points)
 {
 	t_vector_set<t_map_renderer*>::const_iterator iterator;
 
 	for (iterator = m_map_renderers.begin(); iterator != m_map_renderers.end(); ++iterator)
-		(*iterator)->m_impl->on_visibility_changed(level, team, visibility_points, shroud_points);
+		(*iterator)->m_impl->on_visibility_changed(team, level, visibility_points, shroud_points);
 }
 
 // How far the ground reaches into the lower margin at the given place, between two points of the border.
@@ -3406,12 +3408,12 @@ void t_map_renderer::on_removing_adv_object(t_abstract_adventure_map const& adve
 }
 
 VA(0x00784640, 0x4e)
-void t_map_renderer::on_visibility_changed(t_abstract_adventure_map const& adventure_map, int level, int team, t_vector_set<t_visibility_point> const& visibility_points, t_vector_set<t_map_point_2d> const& shroud_points)
+void t_map_renderer::on_visibility_changed(t_abstract_adventure_map const& adventure_map, int team, int level, t_vector_set<t_visibility_point> const& visibility_points, t_vector_set<t_map_point_2d> const& shroud_points)
 {
 	t_internal_map_data* internal_map_data = get_internal_map_data_ptr(adventure_map);
 
 	if (internal_map_data != 0)
-		internal_map_data->on_visibility_changed(level, team, visibility_points, shroud_points);
+		internal_map_data->on_visibility_changed(team, level, visibility_points, shroud_points);
 }
 
 VA(0x00784690, 0x5ee)

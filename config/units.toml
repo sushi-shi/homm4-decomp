@@ -2039,3 +2039,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "unit_3aa4a0"
 source = "src/game/network_peer.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "network_combat"
+source = "src/game/network_combat.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

@@ -1679,3 +1679,16 @@ rva	name	reason
 0x4de00	??1?$auto_ptr@Vt_memory_buffer@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in -
 0xde90	?begin@?$_Tree@KU?$pair@$$CBKUt_partial_message@t_network_manager@@@std@@U_Kfn@?$map@KUt_partial_message@t_network_manager@@U?$less@K@std@@V?$allocator@Ut_partial_message@t_network_manager@@@4@@2@U?$less@K@2@V?$allocator@Ut_partial_message@t_network_manager@@@2@@std@@QAE?AViterator@12@XZ	equal bodies and references; the copy that was kept stands in -
 0x40b90	??1?$list@PAVt_network_message_processor@@V?$allocator@PAVt_network_message_processor@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in -
+0x117070	??0?$t_counted_ptr@Vt_network_message@@@@QAE@PAVt_network_message@@@Z	equal bodies and references; the copy that was kept stands in -
+0x117070	??0?$t_counted_ptr@Vt_combat_context@@@@QAE@PAVt_combat_context@@@Z	equal bodies and references; the copy that was kept stands in -
+0x3c5f60	??1t_persistant_grail_data_source@@UAE@XZ	equal bodies and references; the copy that was kept stands in null_grail_data_source
+0x101430	?put@@YAXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABJ@Z	equal bodies and references; the copy that was kept stands in -
+0x3a67e0	??_Gt_persistant_grail_data_source@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in network_combat
+0xfbd0	?get@?$t_counted_ptr@Vt_combat_context_remote@?%C:\Work\game\network_combat.cpp731931284@@@@QBEPAVt_combat_context_remote@?%C:\Work\game\network_combat.cpp731931284@@XZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
+0x7a010	??1?$t_counted_ptr@Vt_creature_array_wrapper_with_grail_data@?%C:\Work\game\network_combat.cpp731931284@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
+0x198f0	??0?$t_counted_ptr@Vt_creature_array_wrapper_with_grail_data@?%C:\Work\game\network_combat.cpp731931284@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in abstract_town
+0x7a010	??1?$t_counted_ptr@Vt_combat_context_remote@?%C:\Work\game\network_combat.cpp731931284@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
+0x7a010	??1?$t_counted_ptr@Vt_creature_array_wrapper@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
+0x7a010	??1?$t_counted_ptr@Vt_saved_combat@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
+0x247ec0	??1t_creature_array_wrapper_with_grail_data@?%C:\Work\game\network_combat.cpp731931284@@UAE@XZ	equal bodies and references; the copy that was kept stands in unit_247db0
+0x7a010	??1?$t_counted_ptr@Vt_combat_window@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai

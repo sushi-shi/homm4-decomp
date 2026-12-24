@@ -2375,18 +2375,17 @@ void t_battlefield::end_ranged_attack(int attacks)
 			add_action(handler, false);
 			begin_area_effect_attack(*m_acting_creature, m_target_position, false);
 		}
+		return;
 	}
+
+	t_combat_creature* target = dynamic_cast<t_combat_creature*>(m_target.get());
+
+	if (target->get_number() <= 0)
+		m_acting_creature->clear_spell(k_spell_berserk, t_combat_action_message());
 	else
 	{
-		t_combat_creature* target = dynamic_cast<t_combat_creature*>(m_target.get());
-
-		if (target->get_number() <= 0)
-			m_acting_creature->clear_spell(k_spell_berserk, t_combat_action_message());
-		else
-		{
-			add_action(handler, false);
-			begin_ranged_attack(*m_acting_creature, *target, false);
-		}
+		add_action(handler, false);
+		begin_ranged_attack(*m_acting_creature, *target, false);
 	}
 }
 

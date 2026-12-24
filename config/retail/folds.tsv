@@ -2466,6 +2466,7 @@ rva	name	reason
 0x313340	??1?$t_shared_ptr@Vt_sequence_cache@?%C:\Work\game\actor_sequence_cache.cpp640922876@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in external_resource
 0x313340	??1t_compressed_buffer_base@@QAE@XZ	equal bodies and references; the copy that was kept stands in external_resource
 0x313340	??1t_scaled_sequence_cache_ptr@?%C:\Work\game\actor_sequence_cache.cpp640922876@@QAE@XZ	equal bodies and references; the copy that was kept stands in external_resource
+0x313340	??1?$t_shared_ptr@Vt_metatile_map@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in external_resource
 0x31a240	??1?$list@Ut_ai_area_target@@V?$allocator@Ut_ai_area_target@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in fireball
 0x31ad70	??1?$t_bound_handler_3@Vt_acid@?%C:\Work\game\resurrection_spell.cpp3157725743@@V?$t_counted_ptr@Vt_combat_creature@@@@Ut_map_point_2d@@_N@@UAE@XZ	equal bodies and references; the copy that was kept stands in fireball
 0x31d240	??_E?$t_bound_handler_1@Vt_dialog_garrison@@AAUt_split_min_max_data@t_creature_array_window@@@@UAEPAXI@Z	equal bodies and references; it is the one of the base class, which stands in this unit
@@ -2557,6 +2558,7 @@ rva	name	reason
 0x3767e0	?assign@?$t_cached_ptr@Vt_scrollbar_bitmaps@@@@AAEXPAVt_scrollbar_bitmaps@@ABVt_cached_ptr_base@@@Z	equal bodies and references; the copy that was kept stands in battlefield
 0x3767e0	?assign@?$t_cached_ptr@Vt_sound@@@@AAEXPAVt_sound@@ABVt_cached_ptr_base@@@Z	equal bodies and references; the copy that was kept stands in battlefield
 0x378570	??1?$t_bound_handler_3@Vt_life_drain@?%C:\Work\game\mass_spell.cpp659616748@@V?$t_counted_ptr@Vt_combat_creature@@@@Ut_map_point_2d@@Vt_combat_action_message@@@@UAE@XZ	equal bodies and references; the copy that was kept stands in mana_leech
+0x383e50	??1t_abstract_tile_map@t_metatile_map@@IAE@XZ	equal bodies and references; the copy that was kept stands in map_renderer
 0x387740	?insert@?$t_vector_set@PAVt_creature_stack@@U?$less@PAVt_creature_stack@@@std@@V?$allocator@PAVt_creature_stack@@@3@@@QAE?AU?$pair@PBQAVt_creature_stack@@_N@std@@ABQAVt_creature_stack@@@Z	equal bodies and references; the copy that was kept stands in map_renderer
 0x387740	?insert@?$t_vector_set@PAVt_mini_map_renderer@@U?$less@PAVt_mini_map_renderer@@@std@@V?$allocator@PAVt_mini_map_renderer@@@3@@@QAE?AU?$pair@PBQAVt_mini_map_renderer@@_N@std@@ABQAVt_mini_map_renderer@@@Z	equal bodies and references; the copy that was kept stands in map_renderer
 0x3877f0	??1?$t_abstract_bitmap@E@@UAE@XZ	equal bodies and references; the copy that was kept stands in map_renderer

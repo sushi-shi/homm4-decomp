@@ -1032,3 +1032,13 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "actor_sequence"
 source = "src/game/actor_sequence.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "simple_adv_object_image"
+source = "src/game/simple_adv_object_image.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "underlay_adv_object_image"
+source = "src/game/underlay_adv_object_image.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

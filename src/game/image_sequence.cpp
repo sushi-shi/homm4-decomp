@@ -11,6 +11,15 @@
 #include "streambuf_screen_point.h"
 #include "va.h"
 
+DATA(0x00abdca0)
+bool g_disable_base_frames_drawing;
+DATA(0x00abdca1)
+bool g_disable_base_shadow_drawing;
+DATA(0x00abdca2)
+bool g_disable_shadow_drawing;
+DATA(0x00abdca3)
+bool g_disable_frames_drwaing;
+
 namespace
 {
 

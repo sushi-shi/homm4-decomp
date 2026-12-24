@@ -100,6 +100,11 @@ t_adv_shrine::t_adv_shrine(t_town_type alignment, int level, t_spell spell)
 	: t_stationary_adventure_object(get_shrine_model_name(alignment, level)), m_spell(spell)
 {
 	m_allowed_spells.set();
+	assert(m_spell >= 0 && m_spell < k_spell_count);
+	assert(get_alignment() == alignment);
+	assert(get_spell_level() == level);
+	assert(get_spell_alignment(m_spell) == alignment);
+	assert(::get_spell_level(m_spell) == level);
 }
 
 VA(0x0046b740, 0x158)
@@ -121,9 +126,12 @@ void t_adv_shrine::activate_trigger(t_army* army, t_adv_map_point const& point, 
 {
 	bool                 is_known = false;
 	std::vector<t_hero*> heroes;
-	t_creature_array&    creatures = army->get_creatures();
-	t_hero*              hero;
-	int                  i;
+
+	assert(m_spell >= 0 && m_spell < k_spell_count);
+
+	t_creature_array& creatures = army->get_creatures();
+	t_hero*           hero;
+	int               i;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{

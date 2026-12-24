@@ -15,6 +15,9 @@ class t_adventure_map;
 class t_adventure_object;
 
 // Evidence: the names are those of the table 0x00A996B0, "dialogue.abandoned_mine" and so on. Two more follow the button.
+//
+// Retail bug: the table has the sounds in the order of their names, shipyard, shrine, sign, but the numbers are given as
+// here: a sign (0x14), a shipyard and a ferry (0x15) and a shrine (0x16) each play the sound of another.
 enum t_dialog_sound_type
 {
 	k_dialog_sound_abandoned_mine,
@@ -37,9 +40,9 @@ enum t_dialog_sound_type
 	k_dialog_sound_quest,
 	k_dialog_sound_recruit,
 	k_dialog_sound_sanctuary,
+	k_dialog_sound_sign,
 	k_dialog_sound_shipyard,
 	k_dialog_sound_shrine,
-	k_dialog_sound_sign,
 	k_dialog_sound_stables,
 	k_dialog_sound_tavern,
 	k_dialog_sound_thieves_guild,

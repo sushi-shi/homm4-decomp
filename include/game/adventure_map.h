@@ -43,14 +43,18 @@
 #include "vector_set.h"
 
 class t_actor;
-class t_adventure_event_base;
-class t_network_player_map;
-class t_saved_combat;
-struct t_saved_game_header;
+class t_adv_ferry;
 class t_adv_magi_eye;
+class t_adv_obelisk;
+class t_adv_shipyard;
+class t_adv_subterranean_gate;
 class t_adv_teleporter_exit;
+class t_adv_whirlpool;
+class t_adventure_event_base;
 class t_adventure_object_cache_manager;
 class t_gateway;
+class t_network_player_map;
+class t_saved_combat;
 class t_visibility_point;
 class t_adventure_ai;
 class t_adventure_frame;
@@ -67,6 +71,7 @@ class t_respawn_point;
 class t_town;
 struct t_map_rect_2d;
 struct t_player_setup;
+struct t_saved_game_header;
 
 // Which of the points increase_visibility() shows.
 enum t_increase_visibility_type
@@ -161,6 +166,10 @@ public:
 	}
 	int             get_or_add_player_number(t_player_color color);
 	std::string     get_random_name(t_qualified_adv_object_type const& type); // for an object of the type
+	t_creature_type get_next_month_creature()
+	{
+		return m_next_month_creature;
+	}
 	int             get_expansion_version() const; // that the map needs: 0 for none, else 1 or 2
 	int             get_player_number(t_player_color color) const; // less than 0 if nobody plays the color
 	bool            get_boolean_script_variable(std::string const& name, bool& value) const;
@@ -208,7 +217,6 @@ public:
 	std::list<t_counted_ptr<t_adventure_event_base> > const& get_events_list();
 	void                 set_event_header(t_saved_game_header const& header);
 	t_level_map_point_2d get_obelisk_artifact_position(t_obelisk_color color) const;
-	void                 set_obelisk_artifact_position(t_obelisk_color color, t_level_map_point_2d const& position);
 	void                 set_obelisk_completed(t_obelisk_color color, bool completed);
 	void                 set_current_player(int number);
 	void                 set_next_player(t_adventure_frame* frame);
@@ -237,7 +245,26 @@ public:
 	                   bool is_multi_scenario, bool can_choose_position, t_progress_handler* handler, t_player_setup const* setups,
 	                   t_difficulty difficulty, int unknown_9f8, t_counted_ptr<t_carryover_data> carryover_data,
 	                   bool guards_can_move, bool unknown_618);
+	void                              add_magi_eye(t_adv_magi_eye& eye);
 	void                              add_gateway(t_counted_ptr<t_gateway> const& gateway);
+	void                              add_obelisk(t_adv_obelisk& obelisk);
+	void                              add_shipyard(t_adv_shipyard& shipyard);
+	void                              add_whirlpool(t_counted_ptr<t_adv_whirlpool> const& whirlpool);
+	std::vector<t_counted_ptr<t_adv_whirlpool> > get_whirlpools();
+	void                              remove_shipyard(t_adv_shipyard& shipyard);
+	void                              remove_whirlpool(t_counted_ptr<t_adv_whirlpool> const& whirlpool);
+
+	bool                              get_obelisk_completed(t_obelisk_color color) const; // its puzzle
+	std::list<t_obelisk_marker> const& get_obelisk_markers(t_obelisk_color color) const
+	{
+		return m_obelisk_markers[color];
+	}
+	bool                              get_obelisk_treasure_placed(t_obelisk_color color) const;
+	// How many of them a player must have seen before the treasure gets its place.
+	int                               get_required_obelisks(t_obelisk_color color) const; // inline in adv_obelisk.cpp
+	void                              set_obelisk_artifact_position(t_obelisk_color color, t_level_map_point_2d const& position);
+	void                              set_obelisk_treasure_placed(t_obelisk_color color, bool placed);
+
 	void                              add_teleporter_exit(t_counted_ptr<t_adv_teleporter_exit> const& exit);
 	std::vector<t_counted_ptr<t_gateway> >             get_gateways(int color);
 	std::vector<t_counted_ptr<t_adv_teleporter_exit> > get_teleporter_exits(int color);
@@ -247,6 +274,7 @@ public:
 	                                                   t_adventure_frame* frame);
 	t_adventure_object*               get_adventure_object_with_gid(unsigned int const& global_id);
 	t_adventure_object_cache_manager* get_cache_manager();
+	t_hero*         create_hero(t_default_hero const& hero, t_town_type alignment) const;
 	unsigned int    get_new_global_id()
 	{
 		return m_global_id_factory.get_new_id();
@@ -273,6 +301,13 @@ public:
 	void            remove(t_town* town);
 	void            remove_caravan(t_counted_ptr<t_caravan> caravan);
 	// The ones that the fewest mage guilds have.
+	void add_subterranean_gate(t_counted_ptr<t_adv_subterranean_gate> gate);
+	std::vector<t_counted_ptr<t_adv_subterranean_gate> > const& get_subterranean_gates();
+	void remove_subterranean_gate(t_counted_ptr<t_adv_subterranean_gate> const& gate);
+	void add_ferry(t_counted_const_ptr<t_adv_ferry> const& ferry);
+	// The ferries between which an army can travel.
+	std::vector<t_counted_const_ptr<t_adv_ferry> > get_ferries_in_group(t_counted_const_ptr<t_adv_ferry> ferry) const;
+	void                       remove_ferry(t_counted_const_ptr<t_adv_ferry> const& ferry);
 	std::bitset<k_spell_count> select_spells(std::bitset<k_spell_count> const& spells) const;
 	void            set_loss_condition_string(t_player_color color, std::string const& text)
 	{
@@ -327,6 +362,10 @@ public:
 	{
 		return get_adv_tile(point).is_trigger(point.on_bridge);
 	}
+	t_adventure_tile const& operator[](t_level_map_point_2d point) const
+	{
+		return get_adv_tile(point);
+	}
 	bool is_open(t_adv_map_point const& point, t_creature_array const& army) const // to the army
 	{
 		t_adventure_tile const& tile = get_adv_tile(point);
@@ -355,8 +394,19 @@ public:
 	{
 		return m_campaign;
 	}
+	t_artifact_set const& get_allowed_artifacts() const
+	{
+		return m_allowed_artifacts;
+	}
 	t_artifact_type             get_random_artifact(t_artifact_level level);
-	t_artifact_type             get_random_artifact(t_artifact_level const* levels, int count);
+	t_artifact_type             get_random_potion();
+	t_spell                     get_random_parchment(int level); // the spell of a parchment or a scroll
+	void                        reuse(t_artifact_type artifact); // it can be found again
+	void                        use_artifact(t_artifact_type artifact)
+	{
+		m_used_artifacts.set(artifact);
+	}
+	t_artifact_type             get_random_artifact(t_artifact_type const* artifacts, int count);
 	int get_local_player_number() const
 	{
 		return m_local_player;
@@ -424,6 +474,10 @@ public:
 	int          get_team_lighthouse_count(int player_number) const;
 	bool         has_human_players(int team) const;
 	int          which_team_owns_all_towns() const; // -1 if there is none
+	int get_unknown_394() const
+	{
+		return m_unknown_394;
+	}
 	t_difficulty get_player_difficulty() const
 	{
 		return m_difficulty;
@@ -547,10 +601,13 @@ private:
 	int                                   m_unknown_36c;   // t_map_header::unknown_30
 	char                                  m_unknown_370[0x14];
 	std::string                           m_victory_condition; // of the map
-	char                                  m_unknown_394[4];
+	int                                   m_unknown_394; // -1 or 0 to 53, by a use in creature_bank
 	bool                                  m_can_choose_position;
 	bool                                  m_is_multi_scenario;
-	char                                  m_unknown_39a[0xda];
+	char                                  m_unknown_39a[6];
+	t_creature_type                       m_next_month_creature; // the wandering armies of the next month
+	char                                  m_unknown_3a4[0xa0];
+	int                                   m_obelisk_counts[k_obelisk_color_count]; // on the map
 	t_obelisk_data                        m_obelisk_data[k_obelisk_color_count];
 	std::list<t_obelisk_marker>           m_obelisk_markers[k_obelisk_color_count];
 	char                                  m_unknown_5f4[4];
@@ -579,7 +636,8 @@ private:
 	char                                  m_unknown_9fc[4];
 	t_triggerable_event_vector            m_triggerable_events;
 	t_continuous_event_vector             m_continuous_events;
-	char                                  m_unknown_a20[0x48];
+	t_artifact_set                        m_used_artifacts; // they are not found again before all others were
+	char                                  m_unknown_a40[0x28];
 	t_isometric_vertex_map<t_adventure_tile_vertex> m_vertices;
 	std::string                           m_victory_condition_strings[k_player_color_count];
 };

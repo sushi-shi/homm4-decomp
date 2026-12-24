@@ -96,6 +96,10 @@ public:
 	int                   get_population(t_creature_type creature);
 	int                   get_population(int dwelling) const;
 	int                   get_portal_population() const;
+	t_terrain_type get_terrain() const
+	{
+		return m_terrain;
+	}
 	std::vector<t_town_prisoner>& get_prisoner_list()
 	{
 		return m_prisoners;
@@ -108,6 +112,10 @@ public:
 	std::vector<t_guild_spell> const& get_spells() const // of the mage guild
 	{
 		return m_spells;
+	}
+	t_town_type get_town_type() const
+	{
+		return m_type;
 	}
 	bool has_built() const; // on this day
 	// Whether the town can ever have the building, or with the requirements, whether it can come to it by building.

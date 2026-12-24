@@ -58,10 +58,10 @@ public:
 		assert(terrain >= 0 && terrain < k_terrain_count);
 		m_terrain = terrain;
 	}
-	void set_terrain_subtype(int terrain_subtype)
+	void set_terrain_subtype(int new_subtype)
 	{
-		assert(terrain_subtype >= 0 && terrain_subtype < 2);
-		m_terrain_subtype = terrain_subtype;
+		assert(new_subtype >= 0 && new_subtype < 2);
+		m_terrain_subtype = new_subtype;
 	}
 
 private:
@@ -162,29 +162,29 @@ public:
 	t_tile_visibility get_visibility(int player_number) const;
 	bool              read(std::streambuf& stream, int version);
 	void              set_anti_stealth(int player_number, t_skill_mastery level);
-	void set_road_type(t_road_type type)
+	void set_road_type(t_road_type new_road_type)
 	{
-		assert(type >= 0 && type < k_road_type_count);
-		m_road_type = type;
+		assert(new_road_type >= 0 && new_road_type < k_road_type_count);
+		m_road_type = new_road_type;
 	}
 	void set_rock_terrain_transition(bool value)
 	{
 		m_has_rock_terrain_transition = value;
 	}
-	void set_rock_terrain_type(t_rock_terrain_type type)
+	void set_rock_terrain_type(t_rock_terrain_type new_rock_terrain_type)
 	{
-		assert(type >= 0 && type < k_rock_terrain_count);
-		m_rock_terrain_type = type;
+		assert(new_rock_terrain_type >= 0 && new_rock_terrain_type < k_rock_terrain_count);
+		m_rock_terrain_type = new_rock_terrain_type;
 	}
-	void set_terrain(t_terrain_type terrain)
+	void set_terrain(t_terrain_type new_terrain)
 	{
-		assert(terrain >= 0 && terrain < k_terrain_count);
-		m_terrain = terrain;
+		assert(new_terrain >= 0 && new_terrain < k_terrain_count);
+		m_terrain = new_terrain;
 	}
-	void set_terrain_subtype(int terrain_subtype)
+	void set_terrain_subtype(int new_subtype)
 	{
-		assert(terrain_subtype >= 0 && terrain_subtype < 2);
-		m_terrain_subtype = terrain_subtype;
+		assert(new_subtype >= 0 && new_subtype < 2);
+		m_terrain_subtype = new_subtype;
 	}
 	void set_visibility(int player_number, t_tile_visibility visibility, t_skill_mastery anti_stealth);
 	// The vectors get the old transitions, or stay empty.
@@ -254,10 +254,10 @@ public:
 	{
 		return m_light;
 	}
-	void set_height(int height)
+	void set_height(int new_height)
 	{
-		assert(height >= 0 && height <= USHRT_MAX);
-		m_height = height;
+		assert(new_height >= 0 && new_height <= USHRT_MAX);
+		m_height = new_height;
 	}
 	void set_light(int light)
 	{

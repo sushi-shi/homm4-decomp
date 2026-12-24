@@ -41,7 +41,7 @@ true or false as number	src/game/bink_window.cpp	*== true*	The game compares wit
 true or false as number	src/game/magic_university.cpp	*are_dead == true*	The game compares with 1 there, and with the plain condition its code would be another.
 true or false as number	src/game/memory_buffer.cpp	*has_put_buffer == true*	The game compares with 1 there, and with the plain condition its code would be another.
 true or false as number	src/game/network_manager.cpp	*position.second == true*	The game compares with 1 there, and with the plain condition its code would be another.
-true or false as number	src/game/network_setup.cpp	*is_present[[]i] == true*	The game compares with 1 there, and with the plain condition its code would be another.
+true or false as number	src/game/dialog_network_setup.cpp	*is_present[[]i] == true*	The game compares with 1 there, and with the plain condition its code would be another.
 true or false as number	src/game/school_of_magic.cpp	*are_dead == true*	The game compares with 1 there, and with the plain condition its code would be another.
 true or false as number	src/game/sorted_clip_list.cpp	*== true*	The game compares with 1 there, and with the plain condition its code would be another.
 true or false as number	src/game/war_institute.cpp	*are_dead == true*	The game compares with 1 there, and with the plain condition its code would be another.

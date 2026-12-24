@@ -2024,3 +2024,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "army_mover"
 source = "src/game/army_mover.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adventure_enemy_marker"
+source = "src/game/adventure_enemy_marker.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

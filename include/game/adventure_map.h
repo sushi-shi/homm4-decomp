@@ -259,6 +259,8 @@ public:
 		return get_adv_tile(point).is_blocked(point.on_bridge);
 	}
 	bool is_blocked(t_adv_map_point const& point, t_direction direction) const;
+	// Whether something at the two cells beside a diagonal step stands in its way.
+	bool corners_block(t_adv_map_point const& from, t_adv_map_point const& to, t_direction direction) const;
 	bool is_trigger(t_adv_map_point point)
 	{
 		return get_adv_tile(point).is_trigger(point.on_bridge);
@@ -271,7 +273,9 @@ public:
 	}
 	bool is_land(t_level_map_point_2d const& point) const
 	{
-		return get_adv_tile(point).is_land();
+		t_adventure_tile const& tile = get_adv_tile(point);
+
+		return tile.is_land();
 	}
 	bool is_ocean(t_level_map_point_2d const& point) const
 	{
@@ -362,6 +366,14 @@ public:
 	{
 		return m_difficulty;
 	}
+	std::list<t_counted_ptr<t_army> >::iterator get_armies_begin()
+	{
+		return m_armies.begin();
+	}
+	std::list<t_counted_ptr<t_army> >::iterator get_armies_end()
+	{
+		return m_armies.end();
+	}
 	std::list<t_counted_ptr<t_town> >::iterator get_towns_begin()
 	{
 		return m_towns.begin();
@@ -427,7 +439,7 @@ private:
 	t_bool_array                          m_allowed_heroes; // by portrait
 	t_skill_set                           m_allowed_skills;
 	std::bitset<k_spell_count>            m_allowed_spells;
-	char                                  m_unknown_64[0xc];
+	std::list<t_counted_ptr<t_army> >     m_armies;
 	t_artifact_ai_importance_map          m_artifact_importance;
 	t_caravan_set                         m_caravans;
 	t_artifact_set                        m_carry_in_artifacts; // that the heroes of the map before may keep

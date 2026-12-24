@@ -222,6 +222,7 @@ rva	kind	unit	name
 0x2fce10	function	-	??_E?$t_bound_handler_1@Vt_dialog_tree_of_knowledge@@PAVt_button@@@@W7AEPAXI@Z
 0x304bc0	function	-	??_E?$t_bound_handler_1@Vt_dialog_war_institute@@PAVt_button@@@@W7AEPAXI@Z
 0x304be0	function	-	??_E?$t_bound_handler_2@Vt_dialog_war_institute@@PAVt_creature_select_window@@PAVt_creature_stack@@@@W7AEPAXI@Z
+0x305b80	function	-	?get_direction_offsets@@YAPBUt_map_point_2d@@XZ
 0x31d2f0	function	foreign_creature_array_window_controls	??_E?$t_add_3rd_handler_2@ABUt_drag_drop_validate_data@t_creature_array_window@@AA_NH@@W7AEPAXI@Z
 0x31d300	function	foreign_creature_array_window_controls	??_E?$t_add_2nd_handler_1@AAUt_split_min_max_data@t_creature_array_window@@H@@W7AEPAXI@Z
 0x31d310	function	foreign_creature_array_window_controls	??_E?$t_function_handler_2@P6AXAAUt_split_min_max_data@t_creature_array_window@@H@ZAAU12@H@@W7AEPAXI@Z
@@ -869,6 +870,9 @@ rva	kind	unit	name
 0x697f70	data	adv_treasure_chest	_k_tile_size
 0x69829c	data	-	?_Nil@?$_Tree@PAVt_creature_array@@U?$pair@QAVt_creature_array@@Ut_threat_element@t_ai_town_data_cache@@@std@@U_Kfn@?$map@PAVt_creature_array@@Ut_threat_element@t_ai_town_data_cache@@U?$less@PAVt_creature_array@@@std@@V?$allocator@Ut_threat_element@t_ai_town_data_cache@@@5@@3@U?$less@PAVt_creature_array@@@3@V?$allocator@Ut_threat_element@t_ai_town_data_cache@@@3@@std@@1PAU_Node@12@A
 0x6982a4	data	-	?_Nil@?$_Tree@V?$t_counted_ptr@Vt_caravan@@@@V1@U_Kfn@?$multiset@V?$t_counted_ptr@Vt_caravan@@@@Vt_caravan_sorting_predicate@@V?$allocator@V?$t_counted_ptr@Vt_caravan@@@@@std@@@std@@Vt_caravan_sorting_predicate@@V?$allocator@V?$t_counted_ptr@Vt_caravan@@@@@4@@std@@1PAU_Node@12@A
+0x6982c0	data	adventure_enemy_marker	_?profile_marker@?9??mark_enemies@t_adventure_enemy_marker@@IAEXABUt_adv_map_point@@HH@Z@4Vt_profile_marker@@A
+0x6982ec	data	adventure_enemy_marker	_?offsets@?1??find_blocked_directions@t_adventure_enemy_marker@@IAEXABUt_adventure_path_point@@ABVt_creature_array@@_NPAUt_adv_map_point@@PA_N4@Z@4PBUt_map_point_2d@@B
+0x6982f8	data	adventure_enemy_marker	_k_tile_size
 0x698b98	data	-	?k_text_quit_title@@3Vt_external_string@@B
 0x6990e0	data	-	?k_text_quit@@3Vt_external_string@@B
 0x6990f8	data	-	?k_text_cancel@@3Vt_external_string@@B

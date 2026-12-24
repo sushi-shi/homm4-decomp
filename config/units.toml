@@ -737,3 +737,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "script_display_text"
 source = "src/game/script_display_text.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_set_player_message"
+source = "src/game/script_set_player_message.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

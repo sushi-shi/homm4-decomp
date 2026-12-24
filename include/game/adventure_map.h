@@ -50,10 +50,18 @@ public:
 	void            process_triggerable_events(std::string const& name, t_adventure_frame* frame);
 	void            remove_by_deletion_marker(std::string const& name); // removes the objects with this marker
 	void            set_boolean_script_variable(std::string const& name, bool value);
+	void            set_loss_condition_string(t_player_color color, std::string const& text)
+	{
+		m_loss_condition_strings[color] = text;
+	}
 	void            set_numeric_script_variable(std::string const& name, int value);
 	void            set_standard_victory_condition(bool value)
 	{
 		m_standard_victory_condition = value;
+	}
+	void            set_victory_condition_string(t_player_color color, std::string const& text)
+	{
+		m_victory_condition_strings[color] = text;
 	}
 
 	t_player* get_player(t_player_color color) const
@@ -70,10 +78,13 @@ private:
 	int                                   m_day;
 	char                                  m_unknown_f0[0x188];
 	int                                   m_local_player; // the player at this computer
-	char                                  m_unknown_27c[0x3c0];
+	std::string                           m_loss_condition_strings[k_player_color_count];
+	char                                  m_unknown_2dc[0x360];
 	std::vector<t_counted_ptr<t_player> > m_players;
 	char                                  m_unknown_64c[0x368];
 	bool                                  m_standard_victory_condition;
+	char                                  m_unknown_9b5[0xdf];
+	std::string                           m_victory_condition_strings[k_player_color_count];
 };
 
 #endif

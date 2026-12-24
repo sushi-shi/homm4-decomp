@@ -237,6 +237,7 @@ rva	kind	unit	name
 0x6c3a48	data	script_player_boolean_expression	_k_tile_size
 0x6c3a60	data	script_question	_k_tile_size
 0x6c3a80	data	script_sequence	_k_tile_size
+0x6c3a98	data	script_set_player_message	_k_tile_size
 0x6c3aa8	data	script_set_variable	_k_tile_size
 0x6c3ac8	data	script_simple_expression	_k_tile_size
 0x6c3ad8	data	script_specific_hero_boolean_expression	_k_tile_size

@@ -5,6 +5,8 @@
 
 #include "implicit_cast.h"
 
+#include <memory>
+
 class t_shared_ptr_base
 {
 public:
@@ -23,6 +25,10 @@ public:
 	t_shared_ptr(t_type* ptr)
 	{
 		construct(ptr);
+	}
+	t_shared_ptr(std::auto_ptr<t_type> ptr)
+	{
+		construct(ptr.release());
 	}
 	// This compiler takes the template only in front of the copy constructor.
 	template <class t_other_type>

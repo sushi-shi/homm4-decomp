@@ -147,7 +147,7 @@ public:
 	virtual void                   on_combat_end(t_army* army, t_combat_result result, t_creature_array* enemy,
 	                                             t_adventure_frame* frame);
 	virtual void                   on_end_turn();
-	virtual void                   unknown_64();
+	virtual void                   on_event_record_start();
 	virtual void                   on_removed();
 	virtual void                   pathing_destination_query(t_adventure_path_point const& point, t_adventure_path_finder& finder) const;
 	virtual void                   place(t_adventure_map& map, t_adv_map_point const& point);

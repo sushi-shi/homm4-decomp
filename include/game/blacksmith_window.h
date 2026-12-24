@@ -6,9 +6,12 @@
 #include "artifact.h"
 #include "artifact_type.h"
 #include "bitmap_group.h"
+#include "bitmap_group_cache.h"
 #include "button.h"
+#include "button_cache.h"
 #include "cached_ptr.h"
 #include "counted_ptr.h"
+#include "external_string.h"
 #include "handler.h"
 #include "window.h"
 
@@ -107,6 +110,14 @@ public:
 protected:
 	t_button* m_item_button;
 };
+
+// The dialog of the blacksmith on the map uses them, too.
+extern t_external_string const    k_hotkey_buy;
+extern t_button_cache const       k_l_arrow;
+extern t_button_cache const       k_r_arrow;
+extern t_bitmap_group_cache const k_center_box;
+extern t_bitmap_group_cache const k_layout;
+extern t_bitmap_group_cache const k_town_bitmaps[]; // the last one is not that of a town
 
 // The images of the button are the layers whose names begin with the name.
 t_button* create_blacksmith_button(std::string const& name, t_cached_ptr<t_bitmap_group> bitmaps, t_window* parent);

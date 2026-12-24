@@ -179,7 +179,7 @@ public:
 	bool equip(t_artifact const& artifact, t_artifact_slot slot);
 	void execute_script(t_hero_scriptable_event event, t_script_context_hero const& context);
 	std::string get_accusative_pronoun() const;
-	std::string const& get_biography() const
+	std::string get_biography() const
 	{
 		return m_biography;
 	}
@@ -244,6 +244,10 @@ public:
 	int                  get_sphinx_count() const
 	{
 		return m_sphinx_count;
+	}
+	void visit_sphinx()
+	{
+		m_sphinx_count++;
 	}
 	std::vector<t_skill> get_upgradable_skills() const;
 	int                  get_well_recharge_level() const

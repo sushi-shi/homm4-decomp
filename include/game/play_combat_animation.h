@@ -1,6 +1,6 @@
 // Plays the pictures of one action of a creature.
 //
-// Evidence: partial. The constructor 0x007DCC40, set_reverse (0x007DCF20) and the inline functions 0x005F47F0, 0x00568BC0 and
+// Evidence: 0x007DCC40 to 0x007DCF60 and the inline functions 0x005F47F0, 0x00568BC0 and
 // 0x00568C40.
 #ifndef PLAY_COMBAT_ANIMATION_H
 #define PLAY_COMBAT_ANIMATION_H
@@ -38,16 +38,16 @@ public:
 	}
 	void set_reverse(bool reverse);
 
-protected:
 	virtual void on_idle();
 
+protected:
 	t_combat_actor_action_id         m_action;
 	t_counted_ptr<t_combat_creature> m_creature;
 	t_handler_1<t_combat_creature&>  m_end_handler;
 	t_handler_1<t_combat_creature&>  m_key_frame_handler;
-	bool                             m_unknown_60;
+	bool                             m_has_shown_key_frame;
 	bool                             m_is_reversed;
-	bool                             m_unknown_62; // the creature was dying already
+	bool                             m_has_begun; // the creature shows the first pictures of the action
 };
 
 #endif

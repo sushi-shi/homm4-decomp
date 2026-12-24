@@ -19,10 +19,12 @@
 
 class t_abstract_town;
 
-// How the army stands at the begin of a battle. A number from 0; what each looks like is not known.
+// How the army stands at the begin of a battle. The names are those of the buttons in the dialog of the army.
 enum t_formation_type
 {
-	k_formation_0
+	k_formation_loose,
+	k_formation_tight,
+	k_formation_square
 };
 
 // What an army of the computer player does while it waits. A number from 0.
@@ -91,6 +93,10 @@ public:
 		return m_formation;
 	}
 	int             get_hero_count() const;
+	int             get_max_movement() const
+	{
+		return get_max_movement(is_boat());
+	}
 	t_ai_importance get_importance() const
 	{
 		return m_importance;

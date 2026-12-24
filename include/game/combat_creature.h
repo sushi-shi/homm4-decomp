@@ -224,16 +224,11 @@ public:
 	                                              t_wall_bonus wall_bonus) const;
 	void                     animate_death(bool show, t_combat_action_message const& message);
 	void                     append_handler(t_handler_1<t_combat_creature&> handler);
-	void                     apply_damage(bool show);
-	bool                     can_use_rebirth() const
+	void                     apply_damage(bool show)
 	{
-		if (is_active(k_spell_clone) || get_salvageable_bodies() == 0)
-			return false;
-		if (is_active(k_spell_guardian_angel))
-			return true;
-		return has_ability(k_ability_rebirth) && get_spell_points() >= get_spell_cost(k_spell_rebirth)
-		       && can_affect(k_spell_rebirth, *this);
+		apply_damage(m_battlefield, show);
 	}
+	bool                     can_use_rebirth() const;
 	void                     change_active_spell_effect();
 	void                     change_morale(int amount);
 	void                     change_spell_points(int amount);
@@ -249,7 +244,11 @@ public:
 	void                     clear_martyr_clients();
 	void                     clear_spell(t_spell spell, t_combat_action_message const& message);
 	void                     decrement_durations();
-	void                     expend_shot();
+	void                     expend_shot()
+	{
+		if (!has_ability(k_ability_unlimited_shots))
+			m_shots--;
+	}
 	void                     fade_in(t_combat_action_message const& message);
 	void                     fade_out(t_combat_action_message const& message);
 	void                     fade_out(t_handler handler, t_combat_action_message const& message);
@@ -332,7 +331,10 @@ public:
 	{
 		return m_martyr_protector;
 	}
-	t_counted_ptr<t_combat_ai_melee_action> get_melee_action() const;
+	t_counted_ptr<t_combat_ai_melee_action> get_melee_action() const
+	{
+		return m_ai_melee_action;
+	}
 	int                      get_melee_damage(t_attackable_object const& target, int distance) const;
 	void                     get_melee_effect(t_combat_creature const& target, int distance, t_effect_map& result) const;
 	void                     get_melee_effect(t_combat_creature const& target, int distance, t_effect_map& result,
@@ -353,7 +355,12 @@ public:
 	bool                     get_poison_checked() const;
 	t_map_point_3d           get_position_in_tower(t_stationary_combat_object* tower) const;
 	t_combat_cursor_mode     get_preferred_action() const;
-	int                      get_range_factor(t_map_point_2d const& target) const;
+	int                      get_range_factor(t_map_point_2d const& target) const
+	{
+		int distance = get_edge_distance(target) >> 4;
+
+		return get_range_effect(distance, false);
+	}
 	int                      get_ranged_damage(t_combat_creature const& target, int damage_taken, int previous_damage) const;
 	int                      get_remaining_hitpoints() const;
 	double                   get_retaliation_weight_reduction(bool ranged) const
@@ -423,7 +430,12 @@ public:
 	                                    t_map_point_2d const& target_position) const;
 	bool                     interferes(t_combat_creature const& target) const;
 	bool                     is_busy() const;
-	bool                     is_flying() const;
+	bool                     is_flying() const
+	{
+		if (is_active(k_spell_bind_flyer))
+			return false;
+		return has_ability(k_ability_flying) || is_active(k_spell_flight);
+	}
 	bool                     is_incapacitated() const;
 	bool                     is_ranged() const
 	{
@@ -464,9 +476,18 @@ public:
 		m_own_abilities[ability] = value;
 	}
 	void                     set_active_shadow(bool visible);
-	void                     set_animation(t_counted_idle_processor* animation);
-	void                     set_animation(t_combat_actor_action_id action);
-	void                     set_animation(t_combat_actor_action_id action, t_combat_action_message const& message);
+	void                     set_animation(t_counted_idle_processor* animation)
+	{
+		t_combat_actor::set_animation(animation);
+	}
+	void                     set_animation(t_combat_actor_action_id action)
+	{
+		set_animation(action, m_current_direction);
+	}
+	void                     set_animation(t_combat_actor_action_id action, t_combat_action_message const& message)
+	{
+		set_animation(action, m_current_direction, message);
+	}
 	void                     set_animation(t_combat_actor_action_id action, t_direction direction);
 	void                     set_animation(t_combat_actor_action_id action, t_handler_1<t_combat_creature&> handler,
 	                                       t_combat_action_message const& message)

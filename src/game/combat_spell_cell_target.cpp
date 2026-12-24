@@ -29,7 +29,7 @@ bool t_combat_spell_cell_target::begin_casting()
 	t_combat_object_model_cache model;
 	std::string                 name;
 
-	name = format_string("target_shadow.%i", get_size());
+	name = format_string("target_shadow.%i", get_footprint_size());
 	model = get_combat_object_model_cache(name, m_battlefield.get_model_scale());
 	m_shadow = new t_stationary_combat_object(m_battlefield, model, false);
 	return true;
@@ -60,7 +60,7 @@ bool t_combat_spell_cell_target::can_cast(t_screen_point const& point) const
 		return false;
 	if (!check_line_of_sight(*m_caster, m_cast_spell, cell, 0))
 		return false;
-	return can_cast_on(cell, 0);
+	return can_cast_here(cell, 0);
 }
 
 VA(0x00613da0, 0x2cc)
@@ -70,13 +70,13 @@ t_mouse_window* t_combat_spell_cell_target::mouse_move(t_screen_point const& poi
 
 	m_battlefield.select_target(0);
 	if (!m_battlefield.cell_hit_test(point, cell) || !check_line_of_sight(*m_caster, m_cast_spell, cell, &help_text)
-	    || !can_cast_on(cell, &help_text))
+	    || !can_cast_here(cell, &help_text))
 	{
 		m_battlefield.remove_object(m_shadow);
 		return m_battlefield.get_blocked_cursor();
 	}
 
-	int            offset = (get_size() - 1) / 2;
+	int            offset = (get_footprint_size() - 1) / 2;
 	t_map_point_2d corner = cell - t_map_point_2d(offset, offset);
 
 	if (m_shadow->get_list_position() == 0)
@@ -92,7 +92,7 @@ bool t_combat_spell_cell_target::left_click(t_screen_point const& point)
 {
 	t_map_point_2d cell;
 
-	if (m_battlefield.cell_hit_test(point, cell) && check_line_of_sight(*m_caster, m_cast_spell, cell, 0) && can_cast_on(cell, 0))
+	if (m_battlefield.cell_hit_test(point, cell) && check_line_of_sight(*m_caster, m_cast_spell, cell, 0) && can_cast_here(cell, 0))
 	{
 		m_target_cell = cell;
 		m_battlefield.remove_object(m_shadow);

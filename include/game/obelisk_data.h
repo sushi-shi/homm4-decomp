@@ -19,6 +19,10 @@ public:
 	t_obelisk_data();
 	~t_obelisk_data();
 
+	unsigned short get_needed_count() const
+	{
+		return m_needed_count;
+	}
 	bool read(t_obelisk_color color, std::streambuf& stream, int saved_game_version);
 	bool read_from_map(t_obelisk_color color, std::streambuf& stream, int map_format_version);
 	bool write(std::streambuf& stream) const;

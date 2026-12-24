@@ -32,7 +32,7 @@ struct t_combat_path_data
 	unsigned int is_wall         : 1;
 	unsigned int is_attack_only  : 1; // near enough for an attack
 	unsigned int attack_distance : 5;
-	unsigned int direction       : 5; // of the last step
+	int          direction       : 5; // of the last step
 
 	t_map_point_2d last_point; // from which the way leads here, -1 at the start
 	t_map_point_2d landing_point;
@@ -119,6 +119,18 @@ public:
 		return m_map.get(point);
 	}
 	bool get_path(t_map_point_2d point, t_combat_path& path); // false if there is no way
+	int  get_row_end(int row) const
+	{
+		return m_map.get_row_end(row);
+	}
+	int  get_row_start(int row) const
+	{
+		return m_map.get_row_start(row);
+	}
+	int  get_size() const
+	{
+		return m_map.get_size();
+	}
 
 protected:
 	virtual void generate_paths() = 0;

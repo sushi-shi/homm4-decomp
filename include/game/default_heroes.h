@@ -4,6 +4,7 @@
 #ifndef DEFAULT_HEROES_H
 #define DEFAULT_HEROES_H
 
+#include <streambuf>
 #include <string>
 #include <vector>
 
@@ -34,6 +35,7 @@ public:
 	{
 		return m_portrait_use_counts[portrait_id] > 0;
 	}
+	bool read(std::streambuf& stream);
 	void set_allowed_portrait_list(t_bool_array const& allowed)
 	{
 		m_allowed_portraits = allowed;
@@ -43,6 +45,7 @@ public:
 		m_portrait_use_counts[portrait_id]++;
 		m_biography_use_counts[biography_id]++;
 	}
+	bool write(std::streambuf& stream) const;
 
 private:
 	std::vector<int> m_portrait_use_counts;

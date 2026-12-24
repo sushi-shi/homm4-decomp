@@ -29,7 +29,7 @@ class Pe:
         self.path = Path(path)
         self.data = data = self.path.read_bytes()
         header = struct.unpack_from("<I", data, 0x3C)[0]
-        count, optional = struct.unpack_from("<H12xH", data, header + 6)
+        count, self.stamp, optional = struct.unpack_from("<HI8xH", data, header + 6)
         magic = struct.unpack_from("<H", data, header + 24)[0]
         if magic != 0x10B:
             raise ValueError(f"{path}: not a PE32 image (magic {magic:#x})")

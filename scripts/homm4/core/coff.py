@@ -151,3 +151,33 @@ def members(path: Path) -> Iterator[tuple[str, bytes]]:
                 name = names[start:names.index(b"\0", start)]
             if body[:2] == b"\x4c\x01":
                 yield name.decode("latin-1").rstrip("/").replace("\\", "/").rsplit("/", 1)[-1], body
+
+
+def public_names(path: Path) -> list[str]:
+    """The names an archive supplies, from its first directory."""
+    data = Path(path).read_bytes()
+    body = data[68:68 + int(data[56:66])]
+    return [name.decode("latin-1") for name in body[4 + 4 * struct.unpack_from(">I", body)[0]:].split(b"\0") if name]
+
+
+def archive(path: Path, files: list[tuple[str, bytes]]) -> None:
+    """Write a library: the two directories of public names (LINK reads the second, sorted one), then the objects."""
+    public = [(symbol.name, at) for at, (name, body) in enumerate(files) for symbol in Coff.parse(body, name).symbols
+              if symbol.storage == EXTERNAL and symbol.section != 0]
+    ordered = sorted(public, key=lambda item: item[0].encode("latin-1"))
+    texts = [b"".join(name.encode("latin-1") + b"\0" for name, _ in names) for names in (public, ordered)]
+
+    def member(name: str, body: bytes) -> bytes:
+        header = name.ljust(16) + "0".ljust(12) + " " * 12 + "0".ljust(8) + str(len(body)).ljust(10) + "`\n"
+        return header.encode("latin-1") + body + b"\n" * (len(body) % 2)
+
+    bodies = [member(f"{name}/", body) for name, body in files]
+    sizes = [4 + 4 * len(public) + len(texts[0]), 8 + 4 * len(files) + 2 * len(public) + len(texts[1])]
+    at, starts = 8 + sum(60 + size + size % 2 for size in sizes), []
+    for body in bodies:
+        starts.append(at)
+        at += len(body)
+    first = struct.pack(f">I{len(public)}I", len(public), *(starts[at] for _, at in public)) + texts[0]
+    second = (struct.pack(f"<I{len(files)}I", len(files), *starts)
+              + struct.pack(f"<I{len(public)}H", len(public), *(at + 1 for _, at in ordered)) + texts[1])
+    path.write_bytes(b"!<arch>\n" + member("/", first) + member("/", second) + b"".join(bodies))

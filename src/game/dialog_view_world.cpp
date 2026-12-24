@@ -187,6 +187,7 @@ namespace
 	t_icon_window_factory<t_icon_window>::t_icon_window_factory(t_icon_layer_id layer_id)
 		: m_layer_id(layer_id)
 	{
+		assert(layer_id >= 0 && layer_id < k_icon_layer_count);
 	}
 
 	template <class t_icon_window>

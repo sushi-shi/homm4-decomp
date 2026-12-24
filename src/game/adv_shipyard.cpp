@@ -1,0 +1,275 @@
+#include "precompiled.h"
+
+#include "adv_shipyard.h"
+
+#include "adventure_ai.h"
+#include "adventure_frame.h"
+#include "adventure_map.h"
+#include "adventure_path_finder.h"
+#include "adventure_sounds.h"
+#include "army.h"
+#include "basic_dialog.h"
+#include "creature_array.h"
+#include "footprint.h"
+#include "keyword_replacer.h"
+#include "map_rect_2d.h"
+#include "music.h"
+#include "object_registration.h"
+#include "player.h"
+#include "simple_dialog.h"
+#include "sound.h"
+#include "sound_configurations.h"
+#include "streambuf_operators.h"
+#include "va.h"
+
+namespace
+{
+	DATA(0x00a97ea4)
+	t_object_registration<t_adv_shipyard> g_shipyard_registration(k_adv_object_shipyard);
+
+	int const k_map_version = 2;
+	int const k_ship_distance = 2; // how far from the shipyard the ship can be
+
+	inline int to_base_class_map_format_version(int version)
+	{
+		return version;
+	}
+}
+
+bool t_adv_shipyard::read_from_map(std::streambuf& stream, t_progress_handler* handler)
+{
+	int version = get<unsigned short>(stream);
+
+	if (version < 0 || version > k_map_version)
+		return false;
+	return t_owned_scriptable_adv_object::read_from_map(stream, handler, to_base_class_map_format_version(version));
+}
+
+VA(0x00469ca0, 0x701)
+void t_adv_shipyard::build_ship(t_town_type type)
+{
+	t_player&        player = get_map()->get_current_player();
+	t_adv_map_point  position;
+	t_material_array cost;
+
+	cost[k_gold] = 1000;
+	cost[k_wood] = 10;
+	if (player.is_computer())
+	{
+		if (player.get_funds() < cost || !find_new_ship_position(position))
+			return;
+	}
+	else
+	{
+		std::string                   text;
+		t_counted_ptr<t_basic_dialog> dialog;
+		bool                          can_build = false;
+
+		dialog = new t_basic_dialog(0);
+		if (!find_new_ship_position(position))
+			text = get_text("full");
+		else
+		{
+			dialog->add_materials(cost, true);
+			if (player.get_funds() < cost)
+				text = get_text("denied");
+			else
+			{
+				text = get_text("initial");
+				dialog->add_cancel_button();
+				dialog->set_default_result(0);
+				can_build = true;
+			}
+			text = replace_keywords(text, cost);
+		}
+
+		t_adv_map_point trigger;
+
+		get_trigger_cell(trigger);
+		dialog->add_ok_button();
+		dialog->set_text(text, k_justify_center);
+		dialog->open(get_dialog_bottom(trigger), true, k_align_bottom, false);
+
+		t_sound_cache music = get_music_playing();
+
+		stop_music();
+		get_dialog_sound(k_dialog_sound_shrine)->play(get_sound_volume(), false, false);
+		if (!dialog->run_modal(false))
+		{
+			play_music(music);
+			return;
+		}
+		play_music(music);
+		if (!can_build)
+			return;
+	}
+
+	t_army*            ship = new t_army(type);
+	t_adventure_frame* frame = get_adventure_frame();
+
+	ship->set_owner(get_map()->get_current_player_number());
+	ship->place(*get_map(), position);
+	player.spend(cost);
+	frame->reset_pathfinder();
+	frame->update();
+}
+
+VA(0x0046a3b0, 0x24e)
+void t_adv_shipyard::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
+                                      t_adventure_frame* frame)
+{
+	if (!same_team(army->get_owner(), get_owner()))
+	{
+		if (army->get_living_hero_count() == 0)
+		{
+			if (army->is_local_human())
+				ok_dialog(get_text("no_heroes"), true, "", false);
+			return;
+		}
+		set_owner(army->get_owner_number());
+	}
+
+	t_player* player = army->get_owner();
+
+	if (player == 0)
+		return;
+	build_ship(army->get_creatures().get_leader().get_alignment());
+}
+
+VA(0x0046a600, 0x165)
+void t_adv_shipyard::left_double_click(t_mouse_event const& event, t_adventure_frame* frame)
+{
+	if (!frame->can_act())
+	{
+		ok_dialog(frame->get_cannot_act_text(), true, "", false);
+		return;
+	}
+
+	t_adventure_map* map = get_map();
+
+	if (map->get_current_player_number() != map->get_local_player_number())
+		return;
+	if (!same_team(&map->get_current_player(), get_owner()))
+		return;
+	build_ship(map->get_current_player().get_alignment());
+}
+
+static bool find_new_ship_position(t_adventure_map const* map, t_adv_map_point& result, t_map_rect_2d const& rect)
+{
+	for (result.row = rect.top; result.row < rect.bottom; result.row++)
+	{
+		for (result.column = rect.left; result.column < rect.right; result.column++)
+		{
+			if (map->can_place_new_boat(result, false))
+				return true;
+		}
+	}
+	return false;
+}
+
+VA(0x0046a770, 0x1e8)
+bool t_adv_shipyard::find_new_ship_position(t_adv_map_point& result) const
+{
+	t_adv_map_point position = get_position();
+	t_map_point_2d  size = get_footprint().get_size();
+
+	result.level = get_position().level;
+	result.on_bridge = false;
+	if (::find_new_ship_position(m_map, result,
+	                             t_map_rect_2d(position.row + size.row, position.column - k_ship_distance,
+	                                           position.row + size.row + k_ship_distance, position.column + size.column + k_ship_distance)))
+		return true;
+	if (::find_new_ship_position(m_map, result,
+	                             t_map_rect_2d(position.row - k_ship_distance, position.column + size.column, position.row + size.row,
+	                                           position.column + size.column + k_ship_distance)))
+		return true;
+	if (::find_new_ship_position(m_map, result,
+	                             t_map_rect_2d(position.row, position.column - k_ship_distance, position.row + size.row,
+	                                           position.column)))
+		return true;
+	return ::find_new_ship_position(m_map, result,
+	                                t_map_rect_2d(position.row - k_ship_distance, position.column - k_ship_distance,
+	                                              position.row, position.column + size.column));
+}
+
+VA(0x0046a960, 0xd)
+void t_adv_shipyard::read_postplacement(t_adventure_map& map)
+{
+	map.add_shipyard(*this);
+}
+
+VA(0x0046a970, 0x28)
+bool t_adv_shipyard::preplacement(t_adventure_map& map, int player_number)
+{
+	if (player_number == 0)
+		map.add_shipyard(*this);
+	return t_owned_scriptable_adv_object::preplacement(map, player_number);
+}
+
+VA(0x0046a9a0, 0x25)
+void t_adv_shipyard::on_removed()
+{
+	get_map()->remove_shipyard(*this);
+	t_owned_scriptable_adv_object::on_removed();
+}
+
+static void add_pathing_destinations(t_adventure_map const* map, int level, t_adventure_path_point const& point,
+                                     t_adventure_path_finder& finder, t_map_rect_2d const& rect)
+{
+	t_adv_map_point position;
+
+	position.level = level;
+	position.on_bridge = false;
+	for (position.row = rect.top; position.row < rect.bottom; position.row++)
+	{
+		for (position.column = rect.left; position.column < rect.right; position.column++)
+		{
+			if (map->can_place_new_boat(position, false))
+				finder.push(position, point, point.m_unknown_2c, 0, 0, k_army_path_state_2);
+		}
+	}
+}
+
+VA(0x0046a9d0, 0x3ca)
+void t_adv_shipyard::pathing_destination_query(t_adventure_path_point const& point, t_adventure_path_finder& finder) const
+{
+	t_path_search_type type = finder.get_search_type();
+
+	if (type == k_path_search_7)
+	{
+		if (same_team(get_owner(), finder.get_army()->get_owner()))
+			return;
+		if (finder.get_army()->get_living_hero_count() == 0)
+			return;
+
+		t_adventure_map* map = get_map();
+		t_adv_map_point  position;
+
+		if (!find_new_ship_position(position))
+			return;
+		finder.push(position, point, point.m_unknown_2c, 0, get_ai()->get_ship_construction_barrier(), k_army_path_state_2);
+		return;
+	}
+	if (type != k_path_search_2)
+		return;
+	if (point.m_unknown_30 != 0)
+		return;
+	if (!same_team(finder.get_army()->get_owner(), get_owner()))
+		return;
+
+	t_level_map_point_2d position = get_position();
+	t_map_point_2d       size = get_footprint().get_size();
+
+	add_pathing_destinations(m_map, position.level, point, finder,
+	                         t_map_rect_2d(position.row + size.row, position.column - k_ship_distance,
+	                                       position.row + size.row + k_ship_distance, position.column + size.column + k_ship_distance));
+	add_pathing_destinations(m_map, position.level, point, finder,
+	                         t_map_rect_2d(position.row - k_ship_distance, position.column + size.column, position.row + size.row,
+	                                       position.column + size.column + k_ship_distance));
+	add_pathing_destinations(m_map, position.level, point, finder,
+	                         t_map_rect_2d(position.row, position.column - k_ship_distance, position.row + size.row,
+	                                       position.column));
+	add_pathing_destinations(m_map, position.level, point, finder,
+	                         t_map_rect_2d(position.row - k_ship_distance, position.column - k_ship_distance,
+	                                       position.row, position.column + size.column));
+}

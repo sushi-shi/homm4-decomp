@@ -41,7 +41,16 @@
 #include "uncopyable.h"
 #include "vector_set.h"
 
+inline int const& minimum(int const& left, int const& right)
+{
+	return left < right ? left : right;
+}
+
+class t_adv_magi_eye;
+class t_adv_obelisk;
+class t_adv_shipyard;
 class t_adv_teleporter_exit;
+class t_adv_whirlpool;
 class t_adventure_object_cache_manager;
 class t_gateway;
 class t_visibility_point;
@@ -81,6 +90,7 @@ public:
 	void            update_event_buffer();
 	t_player const& get_current_player() const;
 	t_player&       get_current_player();
+	int             get_current_player_number() const;
 	t_adventure_ai&       get_ai();
 	t_adventure_ai const& get_ai() const;
 	t_player& get_local_player() const
@@ -123,6 +133,10 @@ public:
 	t_counted_ptr<t_carryover_data> get_carry_in_data();
 	int             get_or_add_player_number(t_player_color color);
 	std::string     get_random_name(t_qualified_adv_object_type const& type); // for an object of the type
+	t_creature_type get_next_month_creature()
+	{
+		return m_next_month_creature;
+	}
 	int             get_expansion_version() const; // that the map needs: 0 for none, else 1 or 2
 	int             get_player_number(t_player_color color) const; // less than 0 if nobody plays the color
 	bool            get_boolean_script_variable(std::string const& name, bool& value) const;
@@ -147,7 +161,30 @@ public:
 	                   bool is_multi_scenario, bool can_choose_position, t_progress_handler* handler, t_player_setup const* setups,
 	                   t_difficulty difficulty, int unknown_9f8, t_counted_ptr<t_carryover_data> carryover_data,
 	                   bool guards_can_move, bool unknown_618);
+	void                              add_magi_eye(t_adv_magi_eye& eye);
 	void                              add_gateway(t_counted_ptr<t_gateway> const& gateway);
+	void                              add_obelisk(t_adv_obelisk& obelisk);
+	void                              add_shipyard(t_adv_shipyard& shipyard);
+	void                              add_whirlpool(t_counted_ptr<t_adv_whirlpool> const& whirlpool);
+	bool                              can_place_new_boat(t_adv_map_point const& point, bool ignore_objects) const;
+	std::vector<t_counted_ptr<t_adv_whirlpool> > get_whirlpools();
+	void                              remove_shipyard(t_adv_shipyard& shipyard);
+	void                              remove_whirlpool(t_counted_ptr<t_adv_whirlpool> const& whirlpool);
+
+	bool                              get_obelisk_completed(t_obelisk_color color) const; // its puzzle
+	std::list<t_obelisk_marker> const& get_obelisk_markers(t_obelisk_color color) const
+	{
+		return m_obelisk_markers[color];
+	}
+	bool                              get_obelisk_treasure_placed(t_obelisk_color color) const;
+	// How many of them a player must have seen before the treasure gets its place.
+	int                               get_required_obelisks(t_obelisk_color color) const
+	{
+		return minimum(m_obelisk_data[color].get_needed_count(), m_obelisk_counts[color]);
+	}
+	void                              set_obelisk_artifact_position(t_obelisk_color color, t_level_map_point_2d const& position);
+	void                              set_obelisk_treasure_placed(t_obelisk_color color, bool placed);
+
 	void                              add_teleporter_exit(t_counted_ptr<t_adv_teleporter_exit> const& exit);
 	std::vector<t_counted_ptr<t_gateway> >             get_gateways(int color);
 	std::vector<t_counted_ptr<t_adv_teleporter_exit> > get_teleporter_exits(int color);
@@ -157,6 +194,7 @@ public:
 	                                                   t_adventure_frame* frame);
 	t_adventure_object*               get_adventure_object_with_gid(unsigned int const& global_id);
 	t_adventure_object_cache_manager* get_cache_manager();
+	t_hero*         create_hero(t_default_hero const& hero, t_town_type alignment) const;
 	unsigned int    get_new_global_id()
 	{
 		return m_global_id_factory.get_new_id();
@@ -390,7 +428,10 @@ private:
 	char                                  m_unknown_394[4];
 	bool                                  m_can_choose_position;
 	bool                                  m_is_multi_scenario;
-	char                                  m_unknown_39a[0xda];
+	char                                  m_unknown_39a[6];
+	t_creature_type                       m_next_month_creature; // the wandering armies of the next month
+	char                                  m_unknown_3a4[0xa0];
+	int                                   m_obelisk_counts[k_obelisk_color_count]; // on the map
 	t_obelisk_data                        m_obelisk_data[k_obelisk_color_count];
 	std::list<t_obelisk_marker>           m_obelisk_markers[k_obelisk_color_count];
 	char                                  m_unknown_5f4[4];

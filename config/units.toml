@@ -1698,3 +1698,78 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "adv_teleporter_exit"
 source = "src/game/adv_teleporter_exit.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_border_gate"
+source = "src/game/adv_border_gate.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_border_guard"
+source = "src/game/adv_border_guard.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_keymaster_tent"
+source = "src/game/adv_keymaster_tent.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_magi_eye"
+source = "src/game/adv_magi_eye.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_chain_link"
+source = "src/game/adv_chain_link.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_tavern"
+source = "src/game/adv_tavern.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_mercenary_camp"
+source = "src/game/adv_mercenary_camp.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_sphinx"
+source = "src/game/adv_sphinx.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_trading_post"
+source = "src/game/adv_trading_post.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "lighthouse"
+source = "src/game/lighthouse.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "respawn_point"
+source = "src/game/respawn_point.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_shipyard"
+source = "src/game/adv_shipyard.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_obelisk"
+source = "src/game/adv_obelisk.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_whirlpool"
+source = "src/game/adv_whirlpool.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_mana_vortex"
+source = "src/game/adv_mana_vortex.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

@@ -1,0 +1,121 @@
+#include "precompiled.h"
+
+#include "adv_tavern.h"
+
+#include "adventure_frame.h"
+#include "adventure_map.h"
+#include "adventure_sounds.h"
+#include "army.h"
+#include "basic_dialog.h"
+#include "creature_array.h"
+#include "hero.h"
+#include "hero_class_properties.h"
+#include "hire_hero_dialog.h"
+#include "music.h"
+#include "object_registration.h"
+#include "player.h"
+#include "sound.h"
+#include "sound_configurations.h"
+#include "streambuf_operators.h"
+#include "va.h"
+
+namespace
+{
+	DATA(0x00a97f14)
+	t_object_registration<t_adv_tavern> k_registration(k_adv_object_tavern);
+}
+
+VA(0x00470430, 0x11c)
+t_adv_tavern::t_adv_tavern(std::string const& model_name)
+	: t_stationary_adventure_object(model_name)
+{
+	m_is_empty = false;
+	m_day_count = 0;
+}
+
+// Retail bug: nothing sets m_is_empty, so that a tavern always has a hero.
+VA(0x004705e0, 0x731)
+void t_adv_tavern::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
+                                    t_adventure_frame* frame)
+{
+	t_counted_ptr<t_hire_hero_dialog> dialog;
+	t_player*                         player = army->get_owner();
+	int                               costs[k_hero_class_count];
+	int                               gold = player->get_funds()[k_gold];
+
+	get_hero_hiring_cost(k_town_none, costs);
+	if (m_is_empty)
+	{
+		std::string     text;
+		t_basic_dialog* message = new t_basic_dialog(0);
+
+		text = get_text("empty");
+		message->set_text(text, k_justify_center);
+		message->add_ok_button();
+		message->open(get_dialog_bottom(point), true, k_align_bottom, false);
+
+		t_sound_cache music = get_music_playing();
+
+		stop_music();
+		get_dialog_sound(k_dialog_sound_tavern)->play(get_sound_volume(), false, false);
+		message->run_modal(false);
+		play_music(music);
+		return;
+	}
+	if (!army->get_creatures().can_add_hero())
+	{
+		std::string     text;
+		t_basic_dialog* message = new t_basic_dialog(0);
+
+		text = get_text("denied");
+		message->set_text(text, k_justify_center);
+		message->add_ok_button();
+		message->open(get_dialog_bottom(point), true, k_align_bottom, false);
+
+		t_sound_cache music = get_music_playing();
+
+		stop_music();
+		get_dialog_sound(k_dialog_sound_tavern)->play(get_sound_volume(), false, false);
+		message->run_modal(false);
+		play_music(music);
+		return;
+	}
+	dialog = new t_hire_hero_dialog(costs, gold, *get_map(), frame, frame);
+	if (!dialog->run_modal(false))
+		return;
+
+	t_default_hero data = dialog->get_data();
+	t_hero*        hero = get_map()->create_hero(data, get_alignment(data.hero_class));
+
+	player->spend(k_gold, costs[data.hero_class]);
+	army->get_creatures().add(hero, -1);
+	frame->update();
+}
+
+VA(0x00470df0, 0x1a)
+void t_adv_tavern::process_new_day()
+{
+	if (m_is_empty && m_day_count >= 7)
+	{
+		m_is_empty = false;
+		m_day_count = 0;
+	}
+	else
+		m_day_count++;
+}
+
+VA(0x00470e10, 0x71)
+bool t_adv_tavern::write(std::streambuf& stream) const
+{
+	put<bool>(stream, m_is_empty);
+	put<unsigned char>(stream, m_day_count);
+	return true;
+}
+
+VA(0x00470e90, 0x7f)
+bool t_adv_tavern::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
+{
+	m_is_empty = get<bool>(stream);
+	m_day_count = get<unsigned char>(stream);
+	return true;
+}

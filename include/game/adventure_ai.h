@@ -33,6 +33,8 @@ public:
 		return m_moving_last_army;
 	}
 	void  reset_danger();
+	float get_ship_construction_barrier() const; // what a new ship costs a path
+	float get_land_coverage() const; // the part of the map that is land
 	float scale_for_aggression(t_player const* player, t_player const* victim) const; // 0 for an ally
 	float scale_for_combat_aggression(t_player const* attacker, t_player const* defender) const;
 

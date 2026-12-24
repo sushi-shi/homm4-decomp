@@ -29,6 +29,10 @@ public:
 			insert(end(), index + 1 - size(), false);
 		return begin()[index];
 	}
+	bool operator[](int index) const // false for what it does not have
+	{
+		return index < size() && begin()[index];
+	}
 
 	bool read(std::streambuf& stream);
 	bool write(std::streambuf& stream) const;

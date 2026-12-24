@@ -15,7 +15,7 @@ public:
 	{
 	}
 
-	// True if it is less for every material. So a < b and b <= a can both be false.
+	// True if there is less of any material. So a < b and b < a can both be true.
 	bool operator<(t_material_array const& other) const
 	{
 		int const* ptr = m_data;
@@ -24,10 +24,10 @@ public:
 
 		while (count--)
 		{
-			if (*ptr++ >= *other_ptr++)
-				return false;
+			if (*ptr++ < *other_ptr++)
+				return true;
 		}
-		return true;
+		return false;
 	}
 	bool operator<=(t_material_array const& other) const
 	{

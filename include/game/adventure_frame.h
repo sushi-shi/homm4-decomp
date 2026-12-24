@@ -43,6 +43,15 @@ public:
 	void                    update_army();
 	bool                    update_army(t_army* army);
 	void                    update_materials();
+	bool                    can_act() const
+	{
+		return m_unknown_188 == 0;
+	}
+	std::string get_cannot_act_text() const;
+
+private:
+	char m_unknown_e0[0xa8];
+	int  m_unknown_188; // the player has to wait while it is not 0
 };
 
 #endif

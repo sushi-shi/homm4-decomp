@@ -87,6 +87,7 @@
 #include "pixel_24.h"
 #include "player.h"
 #include "player_color.h"
+#include "player_info_hider.h"
 #include "player_scroll_window.h"
 #include "profile.h"
 #include "progress_bar_dialog.h"
@@ -311,30 +312,6 @@ static t_external_string const k_text_army_sleep("army_sleep.misc");
 
 DATA(0x00a98c70)
 static t_counted_ptr<t_basic_dialog> s_quit_dialog;
-
-// The state of the screen belongs to one player: the other one at the computer must not see it.
-class t_player_info_hider
-{
-public:
-	t_player_info_hider(t_adventure_frame* frame)
-		: m_is_hidden(true), m_frame(frame)
-	{
-		frame->hide_player_info();
-	}
-	~t_player_info_hider()
-	{
-		if (m_is_hidden)
-			m_frame->show_player_info();
-	}
-	void release() // it stays hidden
-	{
-		m_is_hidden = false;
-	}
-
-private:
-	bool               m_is_hidden;
-	t_adventure_frame* m_frame;
-};
 
 namespace
 {
@@ -615,12 +592,6 @@ t_adventure_frame::~t_adventure_frame()
 		set_enable_shroud(false);
 }
 
-// Evidence: the debug map has the name; every caller has it inline, so the linker dropped its own copy.
-void t_adventure_frame::add_to_non_permanent_windows_list(t_counted_ptr<t_window> window)
-{
-	m_non_permanent_windows.push_back(window);
-}
-
 DATA(0x00a98c58)
 static t_external_string const k_text_new_scenario("new_scenario");
 DATA(0x00a98c40)
@@ -762,7 +733,7 @@ void t_adventure_frame::initialize()
 	{
 		if (m_map->is_hotseat() && !m_map->is_network() && !m_map->is_unknown_273())
 		{
-			t_player_info_hider hider(this);
+			t_player_info_hider hider(*this);
 
 			ok_dialog(replace_keywords(k_text_player_turn, "%player_name", m_map->get_current_player().get_name()));
 		}
@@ -948,7 +919,7 @@ void t_adventure_frame::retire()
 		return;
 
 	t_counted_ptr<t_adventure_frame> frame = this;
-	t_player_info_hider              hider(this);
+	t_player_info_hider              hider(*this);
 
 	net_send_player_retired(m_map->get_current_player_number());
 	player.set_to_computer();
@@ -1490,6 +1461,8 @@ void t_adventure_frame::spellbook_click(t_button* button)
 	cast_adventure_spell(*army, slot, window->get_selected_spell(), 0);
 }
 
+// Evidence: the debug build adds the windows through add_to_non_permanent_windows_list. Retail has push_back inline at all ten
+// places, for which a function in between leaves too little.
 VA(0x004acbb0, 0x2160)
 void t_adventure_frame::set_resolution(int resolution)
 {
@@ -1545,23 +1518,23 @@ void t_adventure_frame::set_resolution(int resolution)
 		m_resources_bar->set_released_image(
 			new t_bitmap_layer_window(resources_layer, t_screen_point(0, 0), m_resources_bar.get(), true));
 		m_resources_bar->set_visible(false);
-		add_to_non_permanent_windows_list(m_resources_bar.get());
+		m_non_permanent_windows.push_back(m_resources_bar.get());
 		m_gold_bar = new t_button(t_screen_point(0, 0), this);
 		m_gold_bar->set_click_handler(bound_handler(*this, &t_adventure_frame::gold_bar_clicked));
 		gold_layer = m_bitmaps->find("gold_background");
 		m_gold_bar->set_released_image(new t_bitmap_layer_window(gold_layer, t_screen_point(0, 0), m_gold_bar.get(), true));
-		add_to_non_permanent_windows_list(m_gold_bar.get());
+		m_non_permanent_windows.push_back(m_gold_bar.get());
 	}
-	add_to_non_permanent_windows_list(new t_bitmap_layer_window(m_bitmaps->find("top"), t_screen_point(0, 0), this, true));
-	add_to_non_permanent_windows_list(new t_bitmap_layer_window(m_bitmaps->find("top_border"), t_screen_point(0, 0), this, true));
-	add_to_non_permanent_windows_list(new t_bitmap_layer_window(m_bitmaps->find("left"), t_screen_point(0, 0), this, true));
-	add_to_non_permanent_windows_list(new t_bitmap_layer_window(m_bitmaps->find("left_border"), t_screen_point(0, 0), this, true));
+	m_non_permanent_windows.push_back(new t_bitmap_layer_window(m_bitmaps->find("top"), t_screen_point(0, 0), this, true));
+	m_non_permanent_windows.push_back(new t_bitmap_layer_window(m_bitmaps->find("top_border"), t_screen_point(0, 0), this, true));
+	m_non_permanent_windows.push_back(new t_bitmap_layer_window(m_bitmaps->find("left"), t_screen_point(0, 0), this, true));
+	m_non_permanent_windows.push_back(new t_bitmap_layer_window(m_bitmaps->find("left_border"), t_screen_point(0, 0), this, true));
 	right_layer = m_bitmaps->find("right");
 	m_right_window = new t_bitmap_layer_window(right_layer, t_screen_point(0, 0), this, true);
-	add_to_non_permanent_windows_list(m_right_window);
-	add_to_non_permanent_windows_list(new t_bitmap_layer_window(m_bitmaps->find("right_border"), t_screen_point(0, 0), this, true));
-	add_to_non_permanent_windows_list(new t_bitmap_layer_window(m_bitmaps->find("bottom"), t_screen_point(0, 0), this, true));
-	add_to_non_permanent_windows_list(new t_bitmap_layer_window(m_bitmaps->find("bottom_border"), t_screen_point(0, 0), this, true));
+	m_non_permanent_windows.push_back(m_right_window);
+	m_non_permanent_windows.push_back(new t_bitmap_layer_window(m_bitmaps->find("right_border"), t_screen_point(0, 0), this, true));
+	m_non_permanent_windows.push_back(new t_bitmap_layer_window(m_bitmaps->find("bottom"), t_screen_point(0, 0), this, true));
+	m_non_permanent_windows.push_back(new t_bitmap_layer_window(m_bitmaps->find("bottom_border"), t_screen_point(0, 0), this, true));
 	create_adventure_map_window();
 
 	t_screen_point origin = m_right_window->get_screen_rect().top_left() - get_screen_rect().top_left();
@@ -1769,14 +1742,21 @@ static bool place_outside_town(t_adventure_map& map, t_caravan* caravan, t_town*
 			army->set_owner(player_number);
 			army->place(map, point);
 			armies.push_back(army);
-			return true;
 		}
-		is_blocked = true;
-		return false;
+		else
+		{
+			is_blocked = true;
+			return false;
+		}
 	}
-	if (!can_combine(*caravan, *army))
-		return false;
-	return caravan->add_caravan_to_army(*army);
+	else
+	{
+		if (!can_combine(*caravan, *army))
+			return false;
+		if (!caravan->add_caravan_to_army(*army))
+			return false;
+	}
+	return true;
 }
 
 VA(0x004af740, 0x50b)
@@ -2270,7 +2250,7 @@ void t_adventure_frame::start_human_turn()
 	{
 		if (m_map->is_hotseat() && !m_map->is_network())
 		{
-			t_player_info_hider hider(this);
+			t_player_info_hider hider(*this);
 
 			ok_dialog(replace_keywords(k_text_player_turn, "%player_name", m_map->get_current_player().get_name()));
 		}
@@ -3983,11 +3963,11 @@ void t_adventure_frame::select_first_item()
 
 	if (player.get_armies()->size() > 0)
 	{
-		select_army((*player.get_armies())[0]);
+		select_army(player.get_armies()->front());
 	}
 	else if (player.get_towns()->size() > 0)
 	{
-		select_town((*player.get_towns())[0], true);
+		select_town(player.get_towns()->front(), true);
 	}
 	else
 	{
@@ -4492,6 +4472,18 @@ bool t_adventure_frame::process_message(t_counted_ptr<t_network_message> message
 	}
 }
 
+// Evidence: the names of these two are not known. process_queued_messages calls net_drop, get and hold_updates although it has
+// room for copies, so it reaches them through functions that it has inline.
+void t_adventure_frame::net_disconnected(long reason)
+{
+	net_drop(0);
+}
+
+void t_adventure_frame::net_hold_updates(t_network_message* message)
+{
+	hold_updates(get<bool>(*message));
+}
+
 VA(0x004c0eb0, 0x8a8)
 void t_adventure_frame::process_queued_messages(unsigned long player_id)
 {
@@ -4550,8 +4542,7 @@ void t_adventure_frame::process_queued_messages(unsigned long player_id)
 			net_player_eliminated(message);
 			break;
 		case k_message_disconnected:
-			get<int>(*message);
-			net_drop(0);
+			net_disconnected(get<int>(*message));
 			break;
 		case k_message_player_left:
 		{
@@ -4573,7 +4564,7 @@ void t_adventure_frame::process_queued_messages(unsigned long player_id)
 			net_player_retired(message.get());
 			break;
 		case k_message_hold_updates:
-			hold_updates(get<bool>(*message));
+			net_hold_updates(message.get());
 			break;
 		case k_message_choose_skill:
 			receive_skill_choice(message.get(), this, m_map.get());

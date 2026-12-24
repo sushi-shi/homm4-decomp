@@ -569,10 +569,11 @@ bool t_creature_array::write(std::streambuf& stream) const
 VA(0x00640680, 0x405)
 bool t_creature_array::read_version(std::streambuf& stream, int version)
 {
+	int i;
+
 	if (version < 0 || version > k_version)
 		return false;
-
-	for (int i = 0; i < k_size; i++)
+	for (i = 0; i < k_size; i++)
 	{
 		t_counted_ptr<t_creature_stack> old_stack = m_stacks[i];
 
@@ -601,7 +602,7 @@ bool t_creature_array::read_version(std::streambuf& stream, int version)
 		m_initial_location.row = get<int>(stream);
 		m_initial_location.column = get<int>(stream);
 		m_initial_location.level = get<char>(stream);
-		m_initial_location.on_bridge = get<char>(stream) != 0;
+		m_initial_location.on_bridge = get<unsigned char>(stream) != 0;
 		m_patrol_type = t_patrol_type(get<unsigned char>(stream));
 		m_patrol_radius = get<char>(stream);
 	}

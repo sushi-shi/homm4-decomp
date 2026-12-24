@@ -2,7 +2,6 @@
 
 #include "skill_choice_dialog.h"
 
-#include <iostream>
 #include <string>
 
 #include "adventure_map.h"
@@ -34,6 +33,8 @@
 #include "text_window.h"
 #include "toggle_button.h"
 #include "va.h"
+
+#include <iostream>
 
 DATA(0x00ac3d78)
 static t_bitmap_group_cache k_skill_choice_bitmaps("dialog.choose_skill");

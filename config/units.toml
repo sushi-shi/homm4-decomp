@@ -727,3 +727,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "wave_stream"
 source = "src/game/wave_stream.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "mp3_stream"
+source = "src/game/mp3_stream.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

@@ -16,6 +16,10 @@ public:
 	t_bitmap_group_window(t_cached_ptr<t_bitmap_group> const& bitmaps, t_screen_point point, std::string const& frame_name,
 	                      t_window* parent);
 
+	t_cached_ptr<t_bitmap_group> get_bitmaps() const
+	{
+		return m_bitmaps;
+	}
 	int          get_frame_count() const;
 	virtual bool is_contained(t_screen_point point) const;
 	virtual void paint(t_paint_surface& surface);

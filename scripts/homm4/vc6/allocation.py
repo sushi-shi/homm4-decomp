@@ -20,6 +20,11 @@ copied to or from, with a count. A VARIABLE is its symbol, kind (3 a value witho
     value      number, flags, bytes, references, numbers of those that live at the same time, VARIABLE
     bins       flags of the body, bins of parameters, bytes; then a line for each:    bin   bytes, references, values
     code       offset, line, opcode, operands                                               an instruction is written
+    pair       line, opcode, OPERAND, OPERAND              an operation of two operands is made
+
+The operand with the larger rank is evaluated first. An OPERAND is its rank, what it is (v a variable or parameter,
+a the address of one, c the result of a call, - something else), the number of its symbol and the name of the variable or
+of the function.
 
 The rules stand in docs/vc6/registers.md, and `homm4 vc6 check` proves them.
 """
@@ -37,6 +42,7 @@ LAST_CHOICE = 100                       # a register costs this times the weight
 SORTED_FROM = 0x80                      # a frame with more bytes of values has its bins sorted
 PUT_BACK, READY = 0x40, 4               # flags of a group
 LARGE_BY_ESP = 0x70                     # a frame by ESP with so many bytes leaves the places of the parameters alone
+COMMUTATIVE = {0x16D: "+", 0x16F: "*", 0x172: "&", 0x173: "|"}      # opcodes of pairs
 PARAMETER, CONSTANT, UNSHARED = 5, 13, 4    # kinds of a value; flag of a value that keeps a place for itself
 ESP_FRAME, KEEPS_PARAMETERS, REALIGNED = 0x10, 0x40, 0x600000       # flags of a body
 
@@ -112,6 +118,23 @@ class Bin:
     near: set[int] = field(default_factory=set)
 
 
+@dataclass(frozen=True)
+class Operand:
+    rank: int                           # demand, cost (a byte each), hash (two bytes)
+    what: str
+    number: int
+    name: str
+
+
+@dataclass(frozen=True)
+class Pair:
+    """The two operands of an operation."""
+    line: int
+    opcode: int
+    first: Operand
+    second: Operand
+
+
 @dataclass
 class Function:
     name: str
@@ -125,6 +148,16 @@ class Function:
     blocks: dict[int, list[tuple[int, int, int]]] = field(default_factory=dict)     # group -> factor, references, line
     kept: dict[int, int] = field(default_factory=dict)              # group without byte registers -> line that needs one
     code: list[tuple[int, int, int, list[str]]] = field(default_factory=list)       # offset, line, opcode, operands
+    pairs: list[Pair] = field(default_factory=list)
+
+
+def folded(number: int) -> int:
+    return (number & 0xFFFF) ^ number >> 16
+
+
+def variable_hash(number: int) -> int:
+    """The last part of the rank of a variable."""
+    return (folded(number) << 5 | folded(number) >> 11) & 0xFFFF
 
 
 def _numbers(text: str) -> tuple[int, ...]:
@@ -203,9 +236,27 @@ class Replay:
                 self.bins(one, int(row[0], 16), *map(int, row[1:]))
             elif row := self.take("code"):
                 one.code.append((int(row[0]), int(row[1]), int(row[2], 16), row[3:]))
+            elif row := self.take("pair"):
+                self.pair(one, row)
             else:
                 break
         self.homes(one)
+
+    # ---- the operands of expressions
+
+    def pair(self, one: Function, row: list[str]) -> None:
+        pair = Pair(int(row[0]), int(row[1], 16), *(Operand(int(rank, 16), what, int(number), name.removeprefix("_"))
+                                                    for rank, what, number, name in (row[2:6], row[6:10])))
+        for operand in (pair.first, pair.second):
+            if operand.what == "v" and operand.rank >> 16:
+                self.count["variables ranked"] += 1
+                self.expect(operand.rank & 0xFFFF == variable_hash(operand.number),
+                            f"{operand.name} with the number {operand.number} has the hash {operand.rank & 0xFFFF:#x}")
+        if pair.opcode in COMMUTATIVE:
+            self.count["pairs"] += 1
+            self.count["pairs by hash"] += pair.first.rank >> 16 == pair.second.rank >> 16
+            self.expect(pair.first.rank >= pair.second.rank, f"line {pair.line}: the smaller operand of a pair comes first")
+        one.pairs.append(pair)
 
     # ---- the groups
 

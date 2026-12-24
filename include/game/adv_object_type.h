@@ -1,7 +1,6 @@
 // The kinds of objects on the adventure map, and an object's kind with its subtypes.
 //
-// Evidence: the constructor of t_properties_array (0x00863630) gives each number a keyword. The names of the constants are
-// ours, after the keywords.
+// Evidence: adv_object_type.cpp gives each number a keyword. The names of the constants are ours, after the keywords.
 #ifndef ADV_OBJECT_TYPE_H
 #define ADV_OBJECT_TYPE_H
 
@@ -25,9 +24,9 @@ enum t_adv_object_type
 	k_adv_object_carryover_hero,
 	k_adv_object_cartographer,
 	k_adv_object_chain,
-	k_adv_object_clover_field_1,
-	k_adv_object_clover_field_2,
-	k_adv_object_clover_field_3,
+	k_adv_object_clover_field,
+	k_adv_object_coliseum,
+	k_adv_object_conservatory,
 	k_adv_object_corpse,
 	k_adv_object_creature_bank,
 	k_adv_object_creature_dwelling,
@@ -68,6 +67,7 @@ enum t_adv_object_type
 	k_adv_object_prison,
 	k_adv_object_quest_gate,
 	k_adv_object_quest_guard,
+	k_adv_object_rainbow,
 	k_adv_object_random_artifact,
 	k_adv_object_random_creature_dwelling,
 	k_adv_object_random_conservatory,
@@ -82,7 +82,6 @@ enum t_adv_object_type
 	k_adv_object_random_tome,
 	k_adv_object_random_town,
 	k_adv_object_random_weekly_material_generator,
-	k_adv_object_rainbow,
 	k_adv_object_sacred_grove,
 	k_adv_object_sanctuary,
 	k_adv_object_school,
@@ -156,6 +155,11 @@ inline bool operator!=(t_qualified_adv_object_type const& left, t_qualified_adv_
 {
 	return !(left == right);
 }
+
+bool operator<(t_qualified_adv_object_type const& left, t_qualified_adv_object_type const& right);
+bool operator>(t_qualified_adv_object_type const& left, t_qualified_adv_object_type const& right);
+bool operator<=(t_qualified_adv_object_type const& left, t_qualified_adv_object_type const& right);
+bool operator>=(t_qualified_adv_object_type const& left, t_qualified_adv_object_type const& right);
 
 bool read(std::streambuf& stream, t_qualified_adv_object_type& type);
 bool write(std::streambuf& stream, t_qualified_adv_object_type const& type);

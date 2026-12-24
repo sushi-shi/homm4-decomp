@@ -255,12 +255,22 @@ def detail(row: Row, verbose: bool) -> None:
         print(f"  first difference: the debug build has {len(debug) - first} more calls, the first at +{debug[first]:x}")
     else:
         print(f"  first difference: behind the last call at +{start:x}")
-    print(f"  +{start:x} to +{ends[0]:x} of ours ({ends[0] - start:#x} bytes, calls inside: {hexadecimal(ours[first:last])}) is "
-          f"+{start:x} to +{ends[1]:x} there ({ends[1] - start:#x} bytes, calls inside: "
-          f"{hexadecimal(debug[first:len(debug) - back])})")
-    show(lines, start, ends[0])
+    if len(ours) == len(debug) and last > first:            # each stretch between two calls has its counterpart
+        for (here, there), (end, other), call in zip(zip([0, *ours], [0, *debug]), zip(ours, debug), row.ours.calls):
+            if (more := other - there - (end - here)):
+                print(f"  +{here:x} to +{end:x}, the call of {call[1]}: {abs(more)} byte{'s' * (abs(more) > 1)} "
+                      f"{'more' if more > 0 else 'fewer'} there, {other - there:#x} for {end - here:#x}")
+                show(lines, here, end)
+    else:
+        stretch(lines, start, ends, ours[first:last], debug[first:len(debug) - back])
     if back and row.ours.size - ours[-1] + debug[-1] not in row.debug.sizes:
         print("  the code behind the last call differs too")
+
+
+def stretch(lines: SourceMap | None, start: int, ends: tuple[int, int], ours: list[int], debug: list[int]) -> None:
+    print(f"  +{start:x} to +{ends[0]:x} of ours ({ends[0] - start:#x} bytes, calls inside: {hexadecimal(ours)}) is "
+          f"+{start:x} to +{ends[1]:x} there ({ends[1] - start:#x} bytes, calls inside: {hexadecimal(debug)})")
+    show(lines, start, ends[0])
 
 
 def show(lines: SourceMap | None, start: int, end: int) -> None:

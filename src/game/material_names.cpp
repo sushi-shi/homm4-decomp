@@ -2,13 +2,12 @@
 
 #include "material_names.h"
 
-#include "external_string.h"
 #include "va.h"
 
 #include <assert.h>
 
 DATA(0x00abe7c8)
-static t_external_string const k_material_name[k_material_count] =
+extern t_external_string const k_material_name[k_material_count] =
 {
 	t_external_string("gold"),
 	t_external_string("wood"),

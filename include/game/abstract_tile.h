@@ -11,6 +11,15 @@
 
 #include "copy_on_write_ptr.h"
 
+enum t_skill_mastery;
+
+enum t_tile_visibility
+{
+	k_tile_unexplored,
+	k_tile_explored,
+	k_tile_visible
+};
+
 class t_terrain_transition
 {
 private:
@@ -31,7 +40,8 @@ public:
 	{
 	}
 
-	int get_road_transition_count() const
+	t_skill_mastery get_anti_stealth(int player_number) const;
+	int             get_road_transition_count() const
 	{
 		return m_transition_info->road_transitions.size();
 	}
@@ -39,6 +49,7 @@ public:
 	{
 		return m_transition_info->terrain_transitions.size();
 	}
+	t_tile_visibility get_visibility(int player_number) const;
 
 protected:
 	~t_abstract_tile()

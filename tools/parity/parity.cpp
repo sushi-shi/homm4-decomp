@@ -41,6 +41,8 @@
 #define protected public
 #include "actor_sequence.h"
 #include "adv_actor_model_definition.h"
+#include "adv_object_model.h"
+#include "adv_object_type_properties.h"
 #include "animation.h"
 #include "battlefield_preset_map.h"
 #include "bitmap_group_24.h"
@@ -54,6 +56,7 @@
 #include "font.h"
 #include "high_scores.h"
 #include "metatile_texture.h"
+#include "overlay_adv_object_image.h"
 #include "resource_file.h"
 #include "resource_file_dir.h"
 #include "shared_file.h"
@@ -62,6 +65,7 @@
 #include "string_table.h"
 #include "table.h"
 #include "transition_mask.h"
+#include "underlay_adv_object_image.h"
 #undef private
 #undef protected
 
@@ -348,13 +352,9 @@ namespace
 	}
 
 	// The numbers in front of the layers are lost: the game finds them out again from the names of the layers. A frame
-	// has the place of its layer among the layers that are left, or -1. The owners come in the order of the game.
-	bool read_actor_sequence(std::streambuf& stream)
+	// has the place of its layer among the layers that are left, or -1.
+	void show(t_image_sequence_24 const& sequence)
 	{
-		t_actor_sequence_24 sequence;
-
-		if (!sequence.read(stream))
-			return false;
 		number("sequence type", sequence.m_sequence_type);
 		number("base frame", sequence.m_base_frame);
 		number("base shadow", sequence.m_base_shadow);
@@ -368,6 +368,16 @@ namespace
 		}
 		numbers("frame extent", 4, &sequence.m_frame_extent.left);
 		numbers("shadow extent", 4, &sequence.m_shadow_extent.left);
+	}
+
+	// The owners come in the order of the game.
+	bool read_actor_sequence(std::streambuf& stream)
+	{
+		t_actor_sequence_24 sequence;
+
+		if (!sequence.read(stream))
+			return false;
+		show(sequence);
 
 		t_actor_sequence_24::t_owner_map const& owners = sequence.m_impl.get_const()->m_owners;
 
@@ -376,6 +386,68 @@ namespace
 		{
 			text("owner", (*owner).first);
 			number("uses", (*owner).second);
+		}
+		return true;
+	}
+
+	// As the file has them: eight in a byte, the first in the lowest bit.
+	void flags(char const* label, std::vector<bool> const& values)
+	{
+		std::vector<unsigned char> bytes((values.size() + 7) >> 3, 0);
+
+		for (int i = 0; i < values.size(); i++)
+			if (values[i])
+				bytes[i >> 3] |= 1 << (i & 7);
+		block(label, bytes.begin(), bytes.size());
+	}
+
+	// What an old version does not have is as the game sets it. The type is what the game makes of the numbers and the
+	// names in the file. Only an overlay has columns.
+	bool read_adv_object(std::streambuf& stream)
+	{
+		t_adv_object_model_24 model;
+
+		if (!model.read(stream))
+			return false;
+		number("frames per second", model.m_frames_per_second);
+		number("rows", model.m_size.row);
+		number("columns", model.m_size.column);
+		flags("impassable cells", model.m_cells_impassable);
+		flags("left edge triggers", model.m_left_edge_triggers);
+		flags("right edge triggers", model.m_right_edge_triggers);
+		flags("blocked left edges", model.m_left_edges_blocked);
+		flags("blocked right edges", model.m_right_edges_blocked);
+		block("vertex heights", model.m_vertex_heights.begin(), model.m_vertex_heights.size());
+
+		// The files have numbers and names, and the game goes by the names that it knows. So the names are shown.
+		t_adv_object_type_properties const& type = get_adv_object_type_properties(model.m_type.get());
+
+		text("type", type.get_keyword());
+		if (type.has_subtypes())
+		{
+			t_adv_object_major_subtype_properties const& major = type.get_subtype_properties(model.m_type.major_subtype());
+
+			text("major subtype", major.get_keyword());
+			if (major.has_subtypes())
+				text("minor subtype", major.get_subtype_properties(model.m_type.minor_subtype()).get_keyword());
+		}
+		number("flatness", model.m_flatness);
+		flag("has flag", model.m_has_flag);
+		if (model.m_has_flag)
+			numbers("flag offset", 2, &model.m_flag_offset.x);
+
+		t_adv_object_image_24 const* image = model.m_image_ptr.get();
+		t_overlay_adv_object_image_24 const* overlay = dynamic_cast<t_overlay_adv_object_image_24 const*>(image);
+
+		flag("is underlay", overlay == 0);
+		show(dynamic_cast<t_simple_adv_object_image_24 const&>(*image).m_sequence);
+		if (overlay != 0)
+		{
+			std::vector<int> depths(overlay->m_column_depth_offsets.size());
+
+			std::copy(overlay->m_column_depth_offsets.begin(), overlay->m_column_depth_offsets.end(), depths.begin());
+			number("image columns", depths.size());
+			numbers("depth offsets", depths.size(), depths.begin());
 		}
 		return true;
 	}
@@ -692,6 +764,7 @@ namespace
 	t_reader const k_readers[] = {
 		{ "actor_sequence", read_actor_sequence },
 		{ "adv_actor", read_adv_actor },
+		{ "adv_object", read_adv_object },
 		{ "animation", read_animation },
 		{ "battlefield_preset_map", read_battlefield_preset_map },
 		{ "bitmap_raw", read_bitmap_raw },

@@ -12,6 +12,7 @@
 #include "counted_object.h"
 #include "creature_array.h"
 
+class t_adventure_frame;
 class t_adventure_map;
 class t_ownable_garrisonable_adv_object;
 class t_town;
@@ -29,6 +30,8 @@ class t_combat_context : public t_counted_object
 {
 public:
 	virtual ~t_combat_context();
+
+	t_adventure_frame* get_adventure_frame() const; // 0 if the combat did not begin on an adventure map
 
 	virtual bool                  unknown_04(bool unknown) const;
 	virtual bool const*           get_are_real_armies() const; // for the attacker and for the defender

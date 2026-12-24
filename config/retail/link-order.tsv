@@ -264,7 +264,7 @@ create_creature_button	0x23c620	-	name
 creature	0x23cf50	-	name
 creature_ability_properties	0x23eb20	-	name
 creature_array	0x23f390	-	name
-creature_array_window	0x242cd0	-	name
+creature_array_window	0x242d60	-	name
 unit_247db0	0x247db0	-	-
 creature_bank	0x248080	-	name
 creature_bank_type	0x24bf00	-	name

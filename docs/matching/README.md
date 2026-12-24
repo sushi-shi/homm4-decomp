@@ -142,6 +142,27 @@ An example. The release code of `get_grail_spell_bonus` was exact, but this came
 From call 1 on, everything agrees. In front of it the debug build has 0x20 bytes and one call more: two comparisons of
 a parameter, three arguments and a call. That is `assert(town_type >= 0 && town_type < k_town_type_count);`.
 
+With as many calls on both sides, the command compares each stretch between two calls:
+
+```
+  +40e to +5e8, the call of ?push_back@...: 15 bytes more there, 0x1e9 for 0x1da
+```
+
+The number of bytes narrows a missing statement down, for locals of four bytes:
+
+| statement | bytes |
+|:---|---:|
+| `x = 0` | 7 |
+| `x = y` | 6 |
+| `x++`, `x += 5` | 9 |
+| `if (x)` | 6 |
+| the jump of an `else` | 2 |
+
+Each mention of a local that lies more than 0x80 bytes from EBP takes 3 bytes more. Its place comes from a hash of its name and
+from all other locals, not from the order of the declarations. So 3, 6 or 9 bytes can be only the name of a variable; a
+difference that 3 does not divide is a statement, a type or the length of a jump. In `t_bitmap_layer_16::copy`, 10 bytes in front
+of a `memset` were `dest_shift = 0;`. A loop further down had 14 bytes more there; with its two branches exchanged it was 15.
+
 - The debug build is older than Complete. A difference can be a real change, and then the release code decides.
 - Offsets do not name what is called, nor show constants, offsets of members or the direction of a comparison.
 - The size of an inline function and of the last function of a unit is known to 16 bytes only.
@@ -157,7 +178,7 @@ a parameter, three arguments and a call. That is `assert(town_type >= 0 && town_
 | Flag | Result |
 |---|---|
 | `/O2` | needed; with `/O1` nearly every function differs |
-| `/Ob2` | needed: the initializer at `0x004024b0` contains the function it would otherwise jump to |
+| `/Ob2` | needed: the initializer at `0x004024b0` contains the function it would otherwise jump to. `creature_array` alone has `/Ob1`: its initializer at `0x00642bf0` jumps to that function, no call of an ordinary function is replaced by a copy, and its functions agree only so. No other initializer of the game has such a jump |
 | `/GX`, `/GR` | needed: exception handlers; type records in front of the vftables |
 | `/MT` | the static runtime is in the executable; `/MD` gives other code. `/ML` gives the same code here |
 | `/Oi` (part of `/O2`) | needed: `strlen` is expanded |
@@ -229,8 +250,17 @@ nothing else. So:
 | `<iostream>` | no | the initializers of `ios_base::Init`, which only 43 units have |
 | `tile_size.h`, `battlefield_size.h`, every header with a constant that has a constructor | no | they would leave an initializer in that object and none in the units |
 | `combat_object_model_base.h`, `compressed_buffer.h`, `abstract_file.h`, `compressed_filter.h`, `resource_file_dir.h`, `bitmap_group.h` | not behind `<string>` | the original compiles an inline function of theirs in front of a function of the unit whose place in `ex` is lower than the end of `<string>` |
-| `<vector>`, `<list>`, `<map>`, `<set>`, `<deque>`, `<bitset>`, `<algorithm>`, `<memory>`, `<functional>`, `<limits>`, `<fstream>`, `<sstream>`, `<streambuf>`, `<windows.h>`, `<ddraw.h>`, `<assert.h>`, `<math.h>`, `<stdio.h>` | cannot be told | in front of `<string>` or behind it, each leaves the `/Yc` object, all functions of the units with source and their order as they are (tried on the 37 units where a function of the header or the frame before a function matters) |
+| `<vector>`, `<list>`, `<map>`, `<set>`, `<deque>`, `<bitset>`, `<algorithm>`, `<memory>`, `<functional>`, `<limits>`, `<fstream>`, `<sstream>`, `<streambuf>`, `<windows.h>`, `<ddraw.h>`, `<assert.h>`, `<math.h>`, `<stdio.h>` | cannot be told | in front of `<string>` or behind it, each leaves the `/Yc` object, all functions of the units with source and their order as they are (tried on the 37 units where a function of the header or the frame before a function matters). Over all 175 units with source at that time, `<windows.h>` in front of `<string>` or behind it, and up to 15,000 more declarations, changed no exact function |
 | other headers of the game | cannot be told | a header without an initializer whose functions are templates or always expanded leaves no trace |
+
+**An open lead: it may have held the Windows headers.** Which of two calls of equal cost comes first depends on the number of
+symbols in front ([registers.md](../vc6/registers.md#the-order-of-operands)). For `set_abilities` at `0x00655f90`, whose
+statements the debug build confirms, the original must have had 52,422 to 54,933 symbols more than ours. In our units a
+called function has at most the number 22,733, but up to 55,878 in `sound`, which includes the Windows headers. In front of
+`<string>`, `<windows.h>` adds 40,955 symbols, with `<ddraw.h>` 42,979, and with `<dsound.h>` and twelve library headers 48,015. The former order of the headers in `image_sequence.h`, which needed at least
+1,454, would be explained too. The ten such pairs in eight exact functions do not speak against it: from 53,632 to 54,272
+symbols more, all of them stay as they are. It is no proof: ten pairs are few, one function alone asks for the number, and no
+set of headers that was tried reaches it.
 
 Our `precompiled.h` holds only what is proven. If a function resists and `homm4 vc6 flow` or `homm4 vc6 registers` names the
 state before it as the reason, a further header is one possible cause: it moves the places of the header's functions.

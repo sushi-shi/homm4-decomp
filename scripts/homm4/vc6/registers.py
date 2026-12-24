@@ -4,12 +4,14 @@ The instructions of the two functions are paired by their form: operation, sizes
 in ours belongs to a value, by the trace of homm4.vc6.allocation, and the paired instruction shows where the original has
 this value. The compiler decides in this order, and each decision only knows those before it:
 
+    operands      which of the two operands of an operation is evaluated first, by rank
     groups        values that live over more than one statement, by priority
     temporaries   values inside of one statement, in the order of the code
     taken out     values of memory that get a register of their own because the processor likes it, block by block from the end
     frame         places of the values that have no register
 
-So the first difference in this order is the one to look at. docs/vc6/registers.md has the rules.
+So the first difference in this order is the one to look at. Operands are named only where a hash decides about them.
+docs/vc6/registers.md has the rules.
 """
 from __future__ import annotations
 
@@ -25,7 +27,8 @@ import capstone
 from capstone import x86
 
 from homm4.vc6 import allocation, flow, il
-from homm4.vc6.allocation import BYTE, NAMES, Choice, Function, Request, Split, Value
+from homm4.vc6.allocation import BYTE, NAMES, Choice, Function, Operand, Request, Split, Value, folded
+from homm4.vc6.predict import readable
 
 WHOLE = {name: number for number, names in {1: "eax ax al ah", 2: "ecx cx cl ch", 3: "edx dx dl dh", 4: "ebx bx bl bh",
                                             5: "esp sp", 6: "ebp bp", 7: "esi si", 8: "edi di"}.items() for name in names.split()}
@@ -310,6 +313,23 @@ class Page:
         return [value for bin in bins for value in map(values.get, sorted(bin.values))
                 if len(set(self.homes.get(value.variable.symbol, (0,)))) > 1]
 
+    def ties(self, line: int) -> list[str]:
+        """The operations of a line whose operands have only the hash to go by."""
+        found = {}
+        for one in self.one.pairs:
+            first, second = sorted((one.first, one.second), key=lambda side: -side.rank)
+            if (one.line == line and first.rank >> 16 == second.rank >> 16 and first.rank != second.rank
+                    and first.what == second.what in ("v", "c") and first.name and second.name):
+                found[first.name, second.name] = first, second
+        names = readable({side.name for pair in found.values() for side in pair if side.what == "c"})
+        lines = []
+        for pair in found.values():
+            first, second = (f"`{names.get(side.name, side.name)}` (number {side.number:,})" for side in pair)
+            lines.append(f"  {first} is evaluated before {second}: they cost the same, and the larger hash goes first")
+            lines.append("    a variable gets its number where the function mentions it first" if pair[0].what == "v" else
+                         f"    a function gets its number from the headers in front. The other order needs {_turn(*pair)}")
+        return lines
+
     def lines(self, order: tuple[int, ...]) -> list[str]:
         self.order = order
         lines = []
@@ -320,7 +340,7 @@ class Page:
                 more = sum(one[0] != "equal" for one in self.blocks) - 1
                 lines += [f"The code first has another form at {self.line(line)}" + (f", and at {more} other place{'s' * (more > 1)}" if more else "") + ":",
                           "  ours      " + ("; ".join(one.text for one in mine[:4]) or "nothing"),
-                          "  original  " + ("; ".join(one.text for one in other[:4]) or "nothing")]
+                          "  original  " + ("; ".join(one.text for one in other[:4]) or "nothing"), *self.ties(line)]
                 break
         for title, found, why in (("group", self.one.choices, self.why), ("temporary", self.one.requests, self.why_temporary),
                                   ("value taken out", self.one.splits, self.why_split)):
@@ -342,10 +362,27 @@ class Page:
                if [part.value for part in mine.parts if not part.frame] != [part.value for part in other.parts if not part.frame]]
         if odd:
             mine, other = odd[0]
+            line = self.rows.get(mine.offset, (0,))[0]
             lines.append(f"No value has another register, but {len(odd)} instruction{'s use' if len(odd) > 1 else ' uses'} others, "
-                         f"the first at {self.line(self.rows.get(mine.offset, (0,))[0])}:")
-            return lines + [f"  ours      {mine.text}", f"  original  {other.text}"]
+                         f"the first at {self.line(line)}:")
+            lines += [f"  ours      {mine.text}", f"  original  {other.text}"]
+            return lines + [one for one in self.ties(line) if one not in lines]
         return lines + [AGREE[:-1] + " where the code has the same form." if lines else AGREE]
+
+
+def _turn(first: Operand, second: Operand) -> str:
+    """How many symbols more or fewer in front of two functions turn the calls of them round."""
+    def turned(more: int) -> bool:
+        one, other = (side.rank - folded(side.number) + folded(side.number + more) & 0xFFFF for side in (first, second))
+        return one < other
+
+    found = []
+    for sign, word in ((1, "more"), (-1, "fewer")):
+        most = 0x10000 if sign > 0 else min(first.number, second.number)
+        if near := next((count for count in range(1, most) if turned(sign * count)), 0):
+            far = next((count for count in range(near, most) if not turned(sign * count)), most) - 1
+            found.append(f"{near:,} to {far:,} symbols {word}")
+    return " or ".join(found) or "something else"
 
 
 def _share(votes: Counter) -> str:

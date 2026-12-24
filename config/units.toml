@@ -21,6 +21,20 @@ game_o2_ob2_mt_gx_gr = [
   "/Fpprecompiled.pch",
 ]
 
+# The same without copies of functions that are not inline.
+game_o2_ob1_mt_gx_gr = [
+  "/nologo",
+  "/c",
+  "/O2",
+  "/Ob1",
+  "/GX",
+  "/GR",
+  "/MT",
+  "/DNDEBUG",
+  "/Yuprecompiled.h",
+  "/Fpprecompiled.pch",
+]
+
 # The same for the one source that makes the precompiled header.
 game_o2_ob2_mt_gx_gr_yc = [
   "/nologo",
@@ -62,6 +76,7 @@ game_od_gz_mtd_gx_gr = [
 # What the debug build used in place of each set of flags.
 [debug]
 game_o2_ob2_mt_gx_gr = "game_od_gz_mtd_gx_gr"
+game_o2_ob1_mt_gx_gr = "game_od_gz_mtd_gx_gr"
 game_o2_ob2_mt_gx_gr_yc = "game_od_gz_mtd_gx_gr"
 zlib_o2_mt_fastcall_c = "zlib_o2_mt_fastcall_c"
 
@@ -953,7 +968,6 @@ unit = "basic_dialog"
 source = "src/game/basic_dialog.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
-
 [[unit]]
 unit = "material_values"
 source = "src/game/material_values.cpp"
@@ -1105,6 +1119,16 @@ source = "src/game/actor_sequence.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "simple_adv_object_image"
+source = "src/game/simple_adv_object_image.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "underlay_adv_object_image"
+source = "src/game/underlay_adv_object_image.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "creature_stack"
 source = "src/game/creature_stack.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
@@ -1125,6 +1149,16 @@ source = "src/game/creature_traits.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "overlay_adv_object_image"
+source = "src/game/overlay_adv_object_image.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_object_model"
+source = "src/game/adv_object_model.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "artifact_properties"
 source = "src/game/artifact_properties.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
@@ -1132,4 +1166,145 @@ flags = "game_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "hero_class_properties"
 source = "src/game/hero_class_properties.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_object_type"
+source = "src/game/adv_object_type.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "creature_array"
+source = "src/game/creature_array.cpp"
+flags = "game_o2_ob1_mt_gx_gr"
+
+[[unit]]
+unit = "player"
+source = "src/game/player.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "owned_adv_object"
+source = "src/game/owned_adv_object.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "owned_scriptable_adv_object"
+source = "src/game/owned_scriptable_adv_object.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "army"
+source = "src/game/army.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "artifact_icon"
+source = "src/game/artifact_icon.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "skill_icon"
+source = "src/game/skill_icon.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "spell_icon_window"
+source = "src/game/spell_icon_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "sorted_clip_list"
+source = "src/game/sorted_clip_list.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "luck_icon_window"
+source = "src/game/luck_icon_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "morale_icon_window"
+source = "src/game/morale_icon_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "material_icons"
+source = "src/game/material_icons.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+
+[[unit]]
+unit = "spell_icon"
+source = "src/game/spell_icon.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "bitmap_cursor"
+source = "src/game/bitmap_cursor.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "creature_icon_window"
+source = "src/game/creature_icon_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "skill_button"
+source = "src/game/skill_button.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "create_creature_button"
+source = "src/game/create_creature_button.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "creature_select_window"
+source = "src/game/creature_select_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "split_creatures_dialog"
+source = "src/game/split_creatures_dialog.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_options_base"
+source = "src/game/dialog_options_base.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_combat_options"
+source = "src/game/dialog_combat_options.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "options_dialog"
+source = "src/game/options_dialog.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "skill_properties"
+source = "src/game/skill_properties.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "spell_properties"
+source = "src/game/spell_properties.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "bitmap_layer_cache"
+source = "src/game/bitmap_layer_cache.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "bitmap_pool"
+source = "src/game/bitmap_pool.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "get_artifact_damage_modifier"
+source = "src/game/get_artifact_damage_modifier.cpp"
 flags = "game_o2_ob2_mt_gx_gr"

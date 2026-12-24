@@ -9,6 +9,16 @@ pub type Rgb = [u8; 3];
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Opacity(u8);
 
+/// A colour as the game's screen of 16 bits has it: red and blue of 0 to 31, green of 0 to 63.
+///
+/// The game mixes such colours. Everything here mixes each part by itself, so that a surface and a palette of them give
+/// what the game draws, bit by bit.
+#[must_use]
+pub const fn on_screen(color: Rgb) -> Rgb {
+    let [red, green, blue] = color;
+    [red >> 3, green >> 2, blue >> 3]
+}
+
 impl Opacity {
     /// Nothing.
     pub const NONE: Self = Self(0);

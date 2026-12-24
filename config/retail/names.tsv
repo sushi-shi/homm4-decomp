@@ -81,6 +81,7 @@ rva	kind	unit	name
 0xca700	function	-	??_9@$BBE@AE
 0xca8f0	function	-	??0t_adventure_frame_listener@@QAE@PAVt_adventure_frame@@@Z
 0xca940	function	-	??1t_adventure_frame_listener@@UAE@XZ
+0xca980	function	-	?stop_listening@t_adventure_frame_listener@@QAEXXZ
 0xccf40	function	-	??0t_adventure_map@@QAE@HHHW4t_difficulty@@H_NH@Z
 0xce030	function	adventure_map	?initialize@t_adventure_map@@IAEXHHHW4t_difficulty@@HH@Z
 0xd2190	function	-	?write@t_adventure_map@@QAEXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@PAVt_progress_handler@@V?$t_counted_ptr@Vt_saved_combat@@@@@Z
@@ -1174,6 +1175,8 @@ rva	kind	unit	name
 0x5790bc	data	-	??_7t_adventure_events_destroy_caravan@@6Bt_counted_object@@@
 0x57937c	data	-	??_7t_adventure_event_update_caravan@@6Bt_adventure_object_memory_cache_refrence@@@
 0x579384	data	-	??_7t_adventure_event_update_caravan@@6Bt_counted_object@@@
+0x579708	data	-	??_7t_adventure_frame@@6Bt_network_message_processor@@@
+0x579714	data	-	??_7t_adventure_frame@@6Bt_idle_processor@@@
 0x57978c	data	-	??_7t_network_message_processor@@6B@
 0x579800	data	-	??_7?$t_bound_handler_1@Vt_adventure_frame@@W4t_expansion_version@@@@6B?$t_abstract_function_1@XW4t_expansion_version@@@@@
 0x57980c	data	-	??_7?$t_bound_handler_1@Vt_adventure_frame@@W4t_expansion_version@@@@6Bt_counted_object@@@
@@ -1758,6 +1761,7 @@ rva	kind	unit	name
 0x626018	data	-	__TI3?AV?$t_constructor_failure@Vt_network_peer@@Vruntime_error@std@@@@
 0x6275c8	data	-	__TI3?AV?$t_constructor_failure@Vt_directory_changer@@Vruntime_error@std@@@@
 0x64cb88	data	-	??_R0?AVt_adv_coliseum@@@8
+0x64d704	data	-	??_C@_01KMAE@?0?$AA@
 0x650c38	data	-	??_R0?AVt_adventure_event_playback_base@@@8
 0x652008	data	-	??_R0?AVt_adventure_frame_listener@@@8
 0x652440	data	-	??_R0?AVt_network_event_playback@@@8

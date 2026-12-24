@@ -15,13 +15,17 @@
 #include "tile_size.h"
 #include "va.h"
 
+#include <assert.h>
+
 namespace
 {
 	void play_sound(t_spell spell)
 	{
+		assert(spell >= 0 && spell < k_spell_count);
+
 		t_cached_ptr<t_sound> sound = get_combat_sound(spell);
 
-		if (sound != 0)
+		if (sound.get() != 0)
 			sound->play(get_sound_volume(), false, false);
 	}
 }

@@ -57,6 +57,19 @@ public:
 		m_name_with_article = name;
 	}
 
+	void set_icon(t_artifact_type icon)
+	{
+		m_icon = icon;
+	}
+	void set_level(t_artifact_level level)
+	{
+		m_level = level;
+	}
+	void set_pickup_text(std::string const& text)
+	{
+		m_pickup_text = text;
+	}
+
 	std::string get_help_text() const
 	{
 		return m_help_text;

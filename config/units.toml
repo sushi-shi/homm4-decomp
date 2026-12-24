@@ -1313,3 +1313,33 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "get_artifact_damage_modifier"
 source = "src/game/get_artifact_damage_modifier.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "default_artifacts"
+source = "src/game/default_artifacts.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "campaign_file_ref"
+source = "src/game/campaign_file_ref.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "hero"
+source = "src/game/hero.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "game_application"
+source = "src/game/game_application.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "profile"
+source = "src/game/profile.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "configuration"
+source = "src/game/configuration.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

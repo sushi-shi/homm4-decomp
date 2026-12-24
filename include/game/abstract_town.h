@@ -13,6 +13,8 @@
 #include "town_building.h"
 #include "town_type.h"
 
+class t_hero;
+
 class t_abstract_town : public t_owned_adv_object, public t_creature_array, public t_abstract_grail_data_source
 {
 public:
@@ -29,7 +31,12 @@ public:
 		return m_type;
 	}
 
+	void add_hero_to_nobility_list(t_hero* hero);
+	t_hero* get_best_nobility_hero() const;
+	int  get_highest_nobility_priority() const;
+	int  get_lowest_nobility_priority() const;
 	int  get_nobility_bonus() const; // in percent, from the noble who governs the town
+	void remove_hero_from_nobility_list(t_hero* hero);
 	bool has(t_town_building building) const
 	{
 		return m_buildings.test(building);

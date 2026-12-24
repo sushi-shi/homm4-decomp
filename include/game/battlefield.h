@@ -699,6 +699,7 @@ protected:
 	void                                update_morale();
 	void                                update_retaliation();
 
+	unsigned char                                     m_unknown_024[4]; // nothing reads or writes it
 	t_counted_ptr<t_combat_creature>                  m_acting_creature;
 	t_creature_array*                                 m_armies[2];
 	std::list<t_counted_ptr<t_attackable_obstacle> >  m_attackable_obstacles;
@@ -786,6 +787,11 @@ int         get_area_attack_radius(t_combat_creature const& creature); // in cel
 bool        is_hero_or_catapult(t_combat_creature const& creature); // the name is a guess
 t_direction get_direction(t_combat_object_base const& object, t_map_point_2d position, t_combat_object_base const& target,
                           t_map_point_2d target_position);
+inline t_direction get_direction(t_combat_object_base const& object, t_map_point_2d const& position,
+                                 t_combat_object_base const& target)
+{
+	return get_direction(object, position, target, target.get_cell_position());
+}
 inline t_direction get_direction(t_combat_object_base const& object, t_combat_object_base const& target)
 {
 	return get_direction(object, object.get_cell_position(), target, target.get_cell_position());

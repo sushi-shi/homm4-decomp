@@ -35,6 +35,7 @@
 #define private public
 #define protected public
 #include "adv_actor_model_definition.h"
+#include "animation.h"
 #include "bitmap_group_24.h"
 #include "bitmap_raw.h"
 #include "combat_actor_model_definition.h"
@@ -259,6 +260,24 @@ namespace
 		return true;
 	}
 
+	// Without version the file has only the delay behind the layers, and the game loses it. The rest is what the game
+	// sets for it. The same goes for the place in version 1.
+	bool read_animation(std::streambuf& stream)
+	{
+		t_animation_24 animation;
+
+		if (!animation.read(stream))
+			return false;
+		show(animation);
+		number("frame delay", animation.m_frame_delay);
+		number("frames", animation.m_frame_order.size());
+		numbers("order", animation.m_frame_order.size(), animation.m_frame_order.begin());
+		number("x is valid", animation.m_x_is_valid);
+		number("y is valid", animation.m_y_is_valid);
+		numbers("base point", 2, &animation.m_base_point.x);
+		return true;
+	}
+
 	bool read_castle(std::streambuf& stream)
 	{
 		t_combat_castle castle;
@@ -395,6 +414,7 @@ namespace
 
 	t_reader const k_readers[] = {
 		{ "adv_actor", read_adv_actor },
+		{ "animation", read_animation },
 		{ "bitmap_raw", read_bitmap_raw },
 		{ "castle", read_castle },
 		{ "combat_actor", read_combat_actor },

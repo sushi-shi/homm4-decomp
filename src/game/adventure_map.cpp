@@ -13,6 +13,7 @@
 #include "map_header.h"
 #include "object_registration.h"
 #include "owned_adv_object.h"
+#include "owned_array.h"
 #include "player_setup.h"
 #include "progress_handler.h"
 #include "abstract_script_action.h"
@@ -110,7 +111,7 @@ namespace
 			position.column = get<int>(stream);
 			position.level = get<int>(stream);
 
-			bool is_army = get<bool>(stream);
+			bool is_army = get<unsigned char>(stream) != 0;
 
 			handler->increment(progress);
 			if (!is_army)
@@ -125,7 +126,9 @@ namespace
 				{
 					t_qualified_adv_object_type type;
 
-					if (!read(stream, type) || !(stationary_object->get_type() == type))
+					if (!read(stream, type))
+						return false;
+					if (stationary_object->get_type() != type)
 						return false;
 				}
 				object = stationary_object.get();
@@ -171,16 +174,19 @@ void t_adventure_map::read_heights(std::streambuf& stream, t_progress_handler* h
 		}
 	}
 	apply_height_map(heights);
-	for (point.level = 0; point.level < level_count; point.level++)
-	{
-		for (point.row = 0; point.row < size + 1; point.row++)
-		{
-			int start = get_vertex_row_start(point.row);
-			int end = get_vertex_row_end(point.row);
 
-			for (point.column = start; point.column < end; point.column++)
+	t_level_map_point_2d vertex_point;
+
+	for (vertex_point.level = 0; vertex_point.level < level_count; vertex_point.level++)
+	{
+		for (vertex_point.row = 0; vertex_point.row < size + 1; vertex_point.row++)
+		{
+			int start = get_vertex_row_start(vertex_point.row);
+			int end = get_vertex_row_end(vertex_point.row);
+
+			for (vertex_point.column = start; vertex_point.column < end; vertex_point.column++)
 			{
-				t_adventure_tile_vertex& vertex = m_vertices.get(point);
+				t_adventure_tile_vertex& vertex = m_vertices.get(vertex_point);
 
 				vertex.set_bridge_height(vertex.get_height());
 			}
@@ -194,15 +200,15 @@ bool t_adventure_map::read_timed_events_from_map(std::streambuf& stream, t_map_h
 	int                  count = get<unsigned short>(stream);
 	t_timed_event_vector events;
 
-	if (count > 0)
-		events.reserve(count);
-	while (count-- > 0)
+	events.reserve(count);
+	while (count > 0)
 	{
 		t_counted_ptr<t_global_timed_event> event = new t_global_timed_event;
 
 		if (!event->read_from_map(stream))
 			return false;
 		events.push_back(event);
+		count--;
 	}
 	m_timed_events.swap(events);
 	return true;
@@ -214,15 +220,15 @@ bool t_adventure_map::read_triggerable_events_from_map(std::streambuf& stream, t
 	int                        count = get<unsigned short>(stream);
 	t_triggerable_event_vector events;
 
-	if (count > 0)
-		events.reserve(count);
-	while (count-- > 0)
+	events.reserve(count);
+	while (count > 0)
 	{
 		t_counted_ptr<t_global_triggerable_event> event = new t_global_triggerable_event;
 
 		if (!event->read_from_map(stream))
 			return false;
 		events.push_back(event);
+		count--;
 	}
 	m_triggerable_events.swap(events);
 	return true;
@@ -234,15 +240,15 @@ bool t_adventure_map::read_continuous_events_from_map(std::streambuf& stream, t_
 	int                       count = get<unsigned short>(stream);
 	t_continuous_event_vector events;
 
-	if (count > 0)
-		events.reserve(count);
-	while (count-- > 0)
+	events.reserve(count);
+	while (count > 0)
 	{
 		t_counted_ptr<t_global_continuous_event> event = new t_global_continuous_event;
 
 		if (!event->read_from_map(stream))
 			return false;
 		events.push_back(event);
+		count--;
 	}
 	m_continuous_events.swap(events);
 	return true;
@@ -257,15 +263,15 @@ bool t_adventure_map::read_placed_events_from_map(std::streambuf& stream, t_map_
 	int                   count = get<unsigned short>(stream);
 	t_placed_event_vector events;
 
-	if (count > 0)
-		events.reserve(count);
-	while (count-- > 0)
+	events.reserve(count);
+	while (count > 0)
 	{
 		t_counted_ptr<t_global_placed_event> event = new t_global_placed_event;
 
 		if (!event->read_from_map(stream))
 			return false;
 		events.push_back(event);
+		count--;
 	}
 	m_placed_events.swap(events);
 	return true;
@@ -274,29 +280,33 @@ bool t_adventure_map::read_placed_events_from_map(std::streambuf& stream, t_map_
 VA(0x004d0530, 0x215)
 bool t_adventure_map::read_player_data_body_from_map(std::streambuf& stream, t_map_header const& header)
 {
-	if (header.version < 16)
-		return true;
-
-	for (int i = header.player_count; i != 0; i--)
+	if (header.version >= 16)
 	{
-		t_player_color color = static_cast<t_player_color>(get<unsigned char>(stream));
-		int            number;
+		int count = header.player_count;
 
-		for (number = 0; number < m_players.size(); number++)
+		while (count != 0)
 		{
-			if (m_players[number]->get_color() == color)
-				break;
+			t_player_color color = static_cast<t_player_color>(get<unsigned char>(stream));
+			int            number = 0;
+
+			while (number < m_players.size() && m_players[number]->get_color() != color)
+				number++;
+			if (number >= m_players.size())
+				return false;
+			if (get<bool>(stream))
+			{
+				unsigned short max_level = get<unsigned short>(stream);
+
+				m_players[number]->set_max_level(max_level);
+			}
+			else
+				m_players[number]->clear_max_level();
+			if (header.version < 23)
+				m_players[number]->set_ai_importance(k_ai_importance_normal);
+			else
+				m_players[number]->set_ai_importance(static_cast<t_ai_importance>(get<unsigned char>(stream)));
+			count--;
 		}
-		if (number >= m_players.size())
-			return false;
-		if (get<bool>(stream))
-			m_players[number]->set_max_level(get<unsigned short>(stream));
-		else
-			m_players[number]->clear_max_level();
-		if (header.version < 23)
-			m_players[number]->set_ai_importance(k_ai_importance_normal);
-		else
-			m_players[number]->set_ai_importance(static_cast<t_ai_importance>(get<unsigned char>(stream)));
 	}
 	return true;
 }
@@ -304,18 +314,31 @@ bool t_adventure_map::read_player_data_body_from_map(std::streambuf& stream, t_m
 VA(0x004d0750, 0x1c4)
 bool t_adventure_map::read_allowed_artifacts_from_map(std::streambuf& stream, t_map_header const& header)
 {
-	if (header.version >= 18 && get<bool>(stream))
-		return m_allowed_artifacts.read(stream, function_2_handler(handle_allowed_artifacts));
+	bool is_changed = false;
 
-	for (t_artifact_type artifact = t_artifact_type(0); artifact < k_artifact_type_count; enum_incr(artifact))
-		m_allowed_artifacts[artifact] = !is_cut(artifact) && allowed_by_default(artifact);
+	if (header.version >= 18)
+		is_changed = get<unsigned char>(stream) != 0;
+	if (is_changed)
+	{
+		if (!m_allowed_artifacts.read(stream, function_2_handler(handle_allowed_artifacts)))
+			return false;
+	}
+	else
+	{
+		for (t_artifact_type artifact = t_artifact_type(0); artifact < k_artifact_type_count; enum_incr(artifact))
+			m_allowed_artifacts.set(artifact, !is_cut(artifact) && allowed_by_default(artifact));
+	}
 	return true;
 }
 
 VA(0x004d0920, 0x2ed)
 bool t_adventure_map::read_allowed_heroes_from_map(std::streambuf& stream, t_map_header const& header)
 {
-	if (header.version >= 18 && get<bool>(stream))
+	bool is_changed = false;
+
+	if (header.version >= 18)
+		is_changed = get<unsigned char>(stream) != 0;
+	if (is_changed)
 	{
 		if (!m_allowed_heroes.read(stream))
 			return false;
@@ -337,25 +360,30 @@ bool t_adventure_map::read_allowed_heroes_from_map(std::streambuf& stream, t_map
 VA(0x004d0c10, 0x2f3)
 bool t_adventure_map::read_allowed_spells_from_map(std::streambuf& stream, t_map_header const& header)
 {
-	int spell = 0;
+	int  spell;
+	bool is_changed = false;
 
-	if (header.version >= 18 && get<bool>(stream))
+	if (header.version >= 18)
+		is_changed = get<unsigned char>(stream) != 0;
+	if (is_changed)
 	{
 		unsigned short count = get<unsigned short>(stream);
 
-		if (count > k_spell_count)
+		if (count > m_allowed_spells.size())
 			return false;
 
-		unsigned short             size = (count + 7) / 8;
-		std::auto_ptr<unsigned char> data(new unsigned char[size]);
+		unsigned short               size = (count + 7) / 8;
+		t_owned_array<unsigned char> data(new unsigned char[size]);
 
-		if (stream.sgetn((char*)data.get(), size) == 0)
+		if (!::read(stream, data.get(), size))
 			return false;
-		for (; spell < count; spell++)
-			m_allowed_spells[spell] = data.get()[spell / 8] >> spell % 8 & 1;
+		for (spell = 0; spell < count; spell++)
+			m_allowed_spells.set(spell, data[spell / 8] >> spell % 8 & 1);
 	}
-	for (; spell < k_spell_count; spell++)
-		m_allowed_spells[spell] = spell_is(static_cast<t_spell>(spell), k_spell_property_teachable, false);
+	else
+		spell = 0;
+	for (; spell < m_allowed_spells.size(); spell++)
+		m_allowed_spells.set(spell, is_teachable(static_cast<t_spell>(spell)));
 	return true;
 }
 

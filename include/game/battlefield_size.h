@@ -23,4 +23,9 @@ inline t_map_point_2d get_cell_center(t_map_point_2d const& position)
 	return (position << 4) + k_half_battlefield_cell;
 }
 
+inline t_map_point_2d get_cell(t_map_point_2d const& position)
+{
+	return position >> 4;
+}
+
 #endif

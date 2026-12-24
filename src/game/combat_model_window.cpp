@@ -66,9 +66,10 @@ VA(0x00604000, 0x1e8)
 t_backdrop_cache_set::t_backdrop_cache_set(double scale)
 {
 	std::string name;
+	t_town_type town_type;
 
 	m_scale = scale;
-	for (t_town_type town_type = t_town_type(0); town_type < k_town_type_count; enum_incr(town_type))
+	for (town_type = static_cast<t_town_type>(0); town_type < k_town_type_count; enum_incr(town_type))
 	{
 		name = "control.creature_model.";
 		name += k_town_keyword[town_type];
@@ -297,15 +298,15 @@ void t_combat_model_window::set(t_cached_ptr<t_combat_actor_model> model, int co
 	t_screen_rect                      place;
 	t_cached_ptr<t_actor_sequence>     sequence;
 	std::string                        name;
-	t_screen_point                     position;
+	t_screen_point                     position(0, 0);
 	int                                footprint_size = model->get_footprint_size();
-	t_combat_actor_action_id           action;
 
 	m_actors.clear();
-	if (model->has_action(k_combat_actor_action_walk, k_direction_southwest))
-		action = k_combat_actor_action_walk;
-	else
-		action = k_combat_actor_action_wait;
+
+	t_combat_actor_action_id action = model->has_action(k_combat_actor_action_walk, k_direction_southwest)
+	                                      ? k_combat_actor_action_walk
+	                                      : k_combat_actor_action_wait;
+
 	cache = model->get_sequence_cache(action, k_direction_southwest);
 	sequence = cache.get(0);
 	rect = sequence->get_rect();
@@ -318,9 +319,8 @@ void t_combat_model_window::set(t_cached_ptr<t_combat_actor_model> model, int co
 		name = format_string("1_of_%i", count);
 
 		place = m_layout->find(name)->get_rect();
-		if (place.width() * m_scale < rect.width())
-			continue;
-		if (place.height() * m_scale >= rect.height())
+
+		if (!(place.width() * m_scale < rect.width() || place.height() * m_scale < rect.height()))
 			break;
 	}
 	for (int i = 1; i <= count; i++)
@@ -328,12 +328,13 @@ void t_combat_model_window::set(t_cached_ptr<t_combat_actor_model> model, int co
 		name = format_string("%i_of_%i", i, count);
 
 		place = m_layout->find(name)->get_rect();
+
 		position.x = (place.left + place.right) * m_scale / 2;
 		position.y = (place.top + place.bottom) * m_scale / 2 + rect.height() / 2 - footprint_height;
 		m_actors.push_back(new t_combat_actor_display(model, position, this));
 	}
 
-	m_backdrop_origin = (get_client_rect().size() - m_backdrop->get_rect().size()) / 2;
+	m_backdrop_origin = (get_screen_rect().size() - m_backdrop->get_rect().size()) / 2;
 	invalidate();
 }
 
@@ -346,7 +347,7 @@ void t_combat_model_window::paint(t_paint_surface& surface)
 
 	if (m_backdrop != 0)
 	{
-		t_bitmap_layer const& layer = *m_backdrop->front();
+		t_bitmap_layer const& layer = **m_backdrop->begin();
 
 		layer.draw_to(rect - m_backdrop_origin, *bitmap);
 	}

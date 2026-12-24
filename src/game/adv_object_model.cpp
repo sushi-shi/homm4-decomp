@@ -341,6 +341,26 @@ bool t_adv_object_model_base_base::read(std::streambuf& stream, int version)
 	return true;
 }
 
+// Only the editor calls this. All cells are passable afterwards.
+void t_adv_object_model_base_base::resize(t_map_point_2d const& size)
+{
+	assert(size.row > 0 && size.column > 0);
+
+	std::vector<bool> cells_impassable(size.row * size.column, false);
+	int               left_edge_count = size.row * (size.column + 1);
+	int               right_edge_count = size.column * (size.row + 1);
+	std::vector<bool> left_edge_triggers(left_edge_count, false);
+	std::vector<bool> right_edge_triggers(right_edge_count, false);
+
+	m_size = size;
+	cells_impassable.swap(m_cells_impassable);
+	left_edge_triggers.swap(m_left_edge_triggers);
+	right_edge_triggers.swap(m_right_edge_triggers);
+	m_left_edges_blocked.resize(left_edge_count * 2);
+	m_right_edges_blocked.resize(right_edge_count * 2);
+	m_vertex_heights.resize((size.row + 1) * (size.column + 1));
+}
+
 // Eight flags in a byte, the lowest bit first.
 VA(0x0044d6c0, 0x10c)
 static bool read_bool_array(std::streambuf& stream, std::vector<bool>& bits)
@@ -418,26 +438,6 @@ static bool write_bool_array(std::streambuf& stream, std::vector<bool> const& bi
 	if (write(stream, &bytes[0], bytes.size()) != bytes.size())
 		return false;
 	return true;
-}
-
-// Only the editor calls this. All cells are passable afterwards.
-void t_adv_object_model_base_base::resize(t_map_point_2d const& size)
-{
-	assert(size.row > 0 && size.column > 0);
-
-	std::vector<bool> cells_impassable(size.row * size.column, false);
-	int               left_edge_count = size.row * (size.column + 1);
-	int               right_edge_count = size.column * (size.row + 1);
-	std::vector<bool> left_edge_triggers(left_edge_count, false);
-	std::vector<bool> right_edge_triggers(right_edge_count, false);
-
-	m_size = size;
-	cells_impassable.swap(m_cells_impassable);
-	left_edge_triggers.swap(m_left_edge_triggers);
-	right_edge_triggers.swap(m_right_edge_triggers);
-	m_left_edges_blocked.resize(left_edge_count * 2);
-	m_right_edges_blocked.resize(right_edge_count * 2);
-	m_vertex_heights.resize((size.row + 1) * (size.column + 1));
 }
 
 VA(0x0044d7d0, 0x27)

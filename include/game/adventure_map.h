@@ -495,11 +495,13 @@ public:
 	{
 		return get_adv_tile(point).is_land();
 	}
-	// Evidence: in the 2002 build it has one call. is_land had the tile in a local there and made the two tests that
-	// t_abstract_adventure_tile::is_land makes now.
+	// Evidence: in 2002 it was !is_land(point). In the game four of its callers have the tile in a local; those of
+	// is_land do not.
 	bool is_ocean(t_level_map_point_2d const& point) const
 	{
-		return !is_land(point);
+		t_adventure_tile const& tile = get_adv_tile(point);
+
+		return !tile.is_land();
 	}
 	bool is_cheater() const
 	{
@@ -666,6 +668,7 @@ protected:
 	void choose_next_month_creature();
 	void create_shroud_transition_maps();
 	bool read_shroud_transition_maps(std::streambuf& stream, int version);
+	void rebuild_shroud_transitions(); // creates the maps too
 	void rebuild_shroud_transitions(int team);
 	bool write_shroud_transition_maps(std::streambuf& stream) const;
 	void do_new_month();

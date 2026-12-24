@@ -31,12 +31,19 @@ DATA(0x00aaf0f4)
 int g_green_16_bit_mask_shifted;
 DATA(0x00aaf0f8)
 int g_blue_16_bit_mask_shifted;
-DATA(0x00aaf0d4)
-int g_inverse_green_16_bit_mask;
 DATA(0x00aaf0dc)
 int g_red_blue_16_bit_mask;
 DATA(0x00aaf0d8)
 int g_red_blue_16_bit_mask_shifted;
+DATA(0x00aaf0d4)
+int g_inverse_green_16_bit_mask;
+// Dead in retail (never read). The three names come from the debug build, their order among each other is ours.
+DATA(0x00aaf0d0)
+int g_inverse_green_16_bit_mask_shifted;
+DATA(0x00aaf0cc)
+int g_num_red_green_forward_shift;
+DATA(0x00aaf0c8)
+int g_num_reg_green_backward_shift;
 DATA(0x00aaf0c4)
 int g_green_red_blue_16_bit_mask;
 DATA(0x00aaf0c0)
@@ -112,7 +119,7 @@ void set_pixel_masks(unsigned short red_mask, unsigned short green_mask, unsigne
 	int num_red = count_mask_bits16(red_mask);
 	int num_green = count_mask_bits16(green_mask);
 	int shift = num_red * 2 + num_green;
-	int num_blue = count_mask_bits16(green_mask);        // sic, and not used
+	int num_blue = count_mask_bits16(green_mask); // Dead in retail (never used); it counts the green mask again
 
 	g_green_red_blue_16_bit_mask = (g_green_16_bit_mask << shift) | g_red_blue_16_bit_mask;
 	g_green_red_blue_16_bit_mask_shifted = g_green_red_blue_16_bit_mask << 4;

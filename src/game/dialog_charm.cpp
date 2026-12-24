@@ -4,6 +4,7 @@
 
 #include "bitmap_group_cache.h"
 #include "bitmap_layer_window.h"
+#include "blacksmith_window.h"
 #include "button.h"
 #include "button_cache.h"
 #include "creature.h"
@@ -20,10 +21,6 @@
 #include "text_window.h"
 
 #include "va.h"
-
-extern t_button_cache const    k_buy_button;
-extern t_button_cache const    k_close_button;
-extern t_external_string const k_hotkey_buy;
 
 DATA(0x00ab8cd8)
 static t_bitmap_group_cache const k_bitmaps_one("dialog.charm_or_diplomacy");

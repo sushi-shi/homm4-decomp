@@ -32,6 +32,24 @@ private:
 	HDC m_dc;
 };
 
+// The one of a window, or with 0 of the whole screen.
+class t_client_dc : public t_auto_dc
+{
+public:
+	t_client_dc(HWND window)
+		: t_auto_dc(GetDC(window))
+	{
+		m_window = window;
+	}
+	virtual ~t_client_dc()
+	{
+		ReleaseDC(m_window, get());
+	}
+
+private:
+	HWND m_window;
+};
+
 // One in memory for the bitmaps that suit another one.
 class t_compatible_dc : public t_auto_dc
 {

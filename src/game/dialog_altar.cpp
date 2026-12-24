@@ -183,7 +183,7 @@ void t_dialog_altar::close_click(t_button* button)
 
 	while (index < skills.size())
 	{
-		if (allowed_skills.test(skills[index].type) || skills[index].mastery > k_mastery_basic)
+		if (allowed_skills[skills[index].type] || skills[index].mastery > k_mastery_basic)
 		{
 			index++;
 			continue;

@@ -221,7 +221,10 @@ void t_gateway_base::teleport_army(t_gateway_base const& exit, t_army* army, t_a
 	t_adv_map_point                trigger_point;
 
 	if (!exit.get_trigger_cell(trigger_point))
+	{
+		assert(false);
 		trigger_point = exit.get_position();
+	}
 	if (!exit.find_adjacent_space(point, *army))
 	{
 		t_exit_scanner scanner(*map, army, exit, attack_own_army);
@@ -235,52 +238,54 @@ void t_gateway_base::teleport_army(t_gateway_base const& exit, t_army* army, t_a
 				ok_dialog(get_text("Denied_no_room"), true, get_name(), false);
 				get_adventure_sound(k_adventure_sound_teleport_in)->play(get_sound_volume(), false, false);
 			}
-			return;
 		}
-		if (blocking_army->is_visible_to(map->get_local_player().get_team()))
+		else
 		{
-			frame->get_map_window()->center_view(blocking_army->get_position());
-			paint_windows();
-		}
-		if (!attack_own_army && same_team(army->get_owner(), blocking_army->get_owner()))
-		{
-			if (army->get_owner() != 0 && !army->get_owner()->is_computer())
+			if (blocking_army->is_visible_to(map->get_local_player().get_team()))
+			{
+				frame->get_map_window()->center_view(blocking_army->get_position());
+				paint_windows();
+			}
+			if (!attack_own_army && same_team(army->get_owner(), blocking_army->get_owner()))
+			{
+				if (army->get_owner() != 0 && !army->get_owner()->is_computer())
+				{
+					get_adventure_sound(k_adventure_sound_teleport_out)->play(get_sound_volume(), false, false);
+
+					std::string denied;
+
+					if (army->get_owner_number() == blocking_army->get_owner_number())
+						denied = get_text("denied_own_army");
+					else
+						denied = get_text("denied_allied_army");
+					ok_dialog(denied, true, get_name(), false);
+					frame->get_map_window()->center_view(army->get_position());
+					get_adventure_sound(k_adventure_sound_teleport_in)->play(get_sound_volume(), false, false);
+				}
+				return;
+			}
+			if (blocking_army->get_owner() != 0 && !blocking_army->get_owner()->is_computer()
+			    && !blocking_army->get_owner()->is_local())
+				send_battle_message(blocking_army, exit.get_name());
+			if (map->get_local_player_number() == army->get_owner_number()
+			    || map->get_local_player_number() == blocking_army->get_owner_number())
 			{
 				get_adventure_sound(k_adventure_sound_teleport_out)->play(get_sound_volume(), false, false);
-
-				std::string denied;
-
-				if (army->get_owner_number() == blocking_army->get_owner_number())
-					denied = get_text("denied_own_army");
-				else
-					denied = get_text("denied_allied_army");
-				ok_dialog(denied, true, get_name(), false);
-				frame->get_map_window()->center_view(army->get_position());
+				if (!same_team(army->get_owner(), blocking_army->get_owner()))
+				{
+					if (map->get_local_player_number() == army->get_owner_number())
+						ok_dialog(get_text("start_battle"), true, get_name(), false);
+					else
+						ok_dialog(get_text("start_battle_attacked"), true, exit.get_name(), false);
+				}
 				get_adventure_sound(k_adventure_sound_teleport_in)->play(get_sound_volume(), false, false);
 			}
-			return;
+			blocking_army->touch_armies(army, army->get_position(),
+			                            get_direction(get_angle(blocking_army->get_position() - trigger_point)), frame,
+			                            blocking_army->get_position());
+			if (!map->is_game_over() && map->get_local_player_number() == army->get_owner_number())
+				frame->get_map_window()->center_view(army->get_position());
 		}
-		if (blocking_army->get_owner() != 0 && !blocking_army->get_owner()->is_computer()
-		    && !blocking_army->get_owner()->is_local())
-			send_battle_message(blocking_army, exit.get_name());
-		if (map->get_local_player_number() == army->get_owner_number()
-		    || map->get_local_player_number() == blocking_army->get_owner_number())
-		{
-			get_adventure_sound(k_adventure_sound_teleport_out)->play(get_sound_volume(), false, false);
-			if (!same_team(army->get_owner(), blocking_army->get_owner()))
-			{
-				if (map->get_local_player_number() == army->get_owner_number())
-					ok_dialog(get_text("start_battle"), true, get_name(), false);
-				else
-					ok_dialog(get_text("start_battle_attacked"), true, exit.get_name(), false);
-			}
-			get_adventure_sound(k_adventure_sound_teleport_in)->play(get_sound_volume(), false, false);
-		}
-		blocking_army->touch_armies(army, army->get_position(),
-		                            get_direction(get_angle(blocking_army->get_position() - trigger_point)), frame,
-		                            blocking_army->get_position());
-		if (!map->is_game_over() && map->get_local_player_number() == army->get_owner_number())
-			frame->get_map_window()->center_view(army->get_position());
 		return;
 	}
 	if (!army->get_owner()->is_computer())
@@ -290,9 +295,8 @@ void t_gateway_base::teleport_army(t_gateway_base const& exit, t_army* army, t_a
 		get_adventure_sound(k_adventure_sound_teleport_out)->play(get_sound_volume(), false, false);
 	}
 	army->get_map()->record_teleport_event(army, army->get_position(), point);
-	army->move(point);
-	if (handler != 0)
-		handler(army);
+	army->teleport(point);
+	handler(army);
 	army->update_state();
 	frame->update_armies();
 	if (!army->is_graveyard() && army->get_owner() != 0 && !army->get_owner()->is_computer())

@@ -648,7 +648,7 @@ void t_spellbook_window::create_spell_icons(t_screen_point origin)
 	t_screen_point artifact_offset;
 	std::string    layer_name;
 	t_screen_rect  icon_rect;
-	t_screen_rect  image_rect; // is never used
+	t_screen_rect  image_rect; // Dead in retail (never used)
 	int            i;
 	int            row;
 	int            column;
@@ -778,7 +778,7 @@ void t_spellbook_window::add_artifact(t_artifact const& artifact, t_artifact_slo
 				return;
 			}
 		}
-		if (slot != -1)
+		if (slot != k_artifact_slot_none)
 			m_spells.push_back(t_spellbook_window_data(spell, spell_points, max_spell_points, slot));
 		else
 			m_spells.push_back(t_spellbook_window_data(spell, spell_points, max_spell_points, backpack_index));
@@ -909,12 +909,12 @@ VA(0x0086f5d0, 0x1d4)
 static std::string get_cost_string(t_spellbook_window_data const& data, int cost)
 {
 	if (!data.is_artifact)
-		return static_cast<std::string const&>(k_text_cost) + format_string(" %i", cost);
+		return k_text_cost.get() + format_string(" %i", cost);
 	if (data.potion_count == 0)
-		return static_cast<std::string const&>(k_text_cost) + format_string(" %i ", cost);
+		return k_text_cost.get() + format_string(" %i ", cost);
 	if (data.potion_count == 1)
-		return "1 " + static_cast<std::string const&>(k_text_potion);
-	return format_string("%i ", data.potion_count) + static_cast<std::string const&>(k_text_potions);
+		return "1 " + k_text_potion.get();
+	return format_string("%i ", data.potion_count) + k_text_potions.get();
 }
 
 // Evidence: the sides of the wand's rectangle. The debug build has the calls of width() and height() in front of the one
@@ -967,7 +967,7 @@ void t_spellbook_window::scroll_spells(int index)
 				frame = m_frames->find("generic");
 			else
 				frame = m_frames->find(k_town_keyword[alignment]);
-			rect = frame->get_rect(); // is never used; the debug build has the call and the copy
+			rect = frame->get_rect(); // Dead in retail (never used)
 			m_frame_windows[i]->set_bitmap(frame, false);
 			m_frame_windows[i]->set_visible(true);
 			m_name_backgrounds[i]->set_visible(true);
@@ -975,7 +975,7 @@ void t_spellbook_window::scroll_spells(int index)
 		}
 		if (data.is_artifact)
 		{
-			if (data.slot != -1)
+			if (data.slot != k_artifact_slot_none)
 				artifact = &m_creature->get_artifact(data.slot);
 			else
 				artifact = &m_creature->get_backpack_slot(data.backpack_index);
@@ -1148,7 +1148,7 @@ void t_spellbook_detail_window::set_spell(t_spellbook_window_data const& data)
 	{
 		t_artifact const* artifact;
 
-		if (data.slot != -1)
+		if (data.slot != k_artifact_slot_none)
 			artifact = &m_creature->get_artifact(data.slot);
 		else
 			artifact = &m_creature->get_backpack_slot(data.backpack_index);
@@ -1210,7 +1210,7 @@ void t_spellbook_detail_window::set_spell(t_spellbook_window_data const& data)
 
 	// Evidence: the debug build has one call here that takes `this` and one address, and its result is not used. That the
 	// call is get_rect is a reading, after scroll_spells, which has it in the same place.
-	t_screen_rect rect = frame->get_rect(); // is never used
+	t_screen_rect rect = frame->get_rect(); // Dead in retail (never used)
 
 	m_frame->set_bitmap(frame, false);
 	m_frame->set_visible(true);

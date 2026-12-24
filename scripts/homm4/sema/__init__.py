@@ -27,7 +27,9 @@ when only one function has it.
                      ledger knows of it. That build is older than Complete, so a difference can be a real change.
                      TARGET is a unit or a function, inlined functions and members of class templates too;
                      without one, every unit with source. One function shows the place of the first difference
-                     with our source lines, and with --verbose all calls
+                     with our source lines, and with --verbose all calls. --helpers names, for each unit, the inline
+                     functions it used first in 2002 and ours does not call, those only ours calls, and the
+                     functions with fewer calls than there: a helper is written out in one of them
 
 rc: 0 = answered or equal, 1 = differs, 2 = error.
 """
@@ -85,6 +87,7 @@ def main(argv: list[str] | None = None) -> int:
     one = commands.add_parser("shape", description=shape.__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     one.add_argument("target", nargs="*")
     one.add_argument("--verbose", action="store_true")
+    one.add_argument("--helpers", action="store_true")
     one.set_defaults(run=shape.run)
 
     args = parser.parse_args(argv)

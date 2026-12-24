@@ -1,0 +1,276 @@
+"""homm4.cleanliness.debt - what a reconstruction leaves in the source and its authors would not have written.
+
+  homm4 debt [UNIT...]               one line for each kind: how many, in how many files; with units only their files
+  homm4 debt --sites KIND[:DETAIL]   the places, `file:line  detail  text`; may be given again
+  homm4 debt --files                 the files with the most of it
+  homm4 debt --against FILE          the table beside one saved with --save FILE
+
+A count is a list to read, not a number of errors: a cast can be right, and a constant can stand in two files because the original
+had it so. What was read and stays has a row in config/reviews/debt.tsv with the reason, and is not counted.
+
+    build/debt/UNIT.json (scan.py), the texts, config/retail  -->  this table
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+from collections import Counter, defaultdict
+from fnmatch import fnmatchcase
+from pathlib import Path
+
+from homm4.cleanliness import scan
+from homm4.core import tables, tsv
+from homm4.core.project import ROOT
+
+REVIEWS = ROOT / "config/reviews/debt.tsv"
+#: Kind -> what it means. The order is that of the table.
+KINDS = {
+    "proven name": "a variable, class or assert of the debug build that no source has under this name",
+    "0 or 1 as bool": "a number where a bool is wanted",
+    "true or false as number": "a bool where a number is wanted",
+    "number for an enum": "a case or a comparison with a bare number although the other side is an enum",
+    "enum kept as int": "an int that receives a value of an enum",
+    "bare number": "3 or more, outside of constants, tables and enums",
+    "needless cast": "to the type that the value has already, or a step of an enum without enum_add or enum_incr",
+    "reinterpret_cast": "",
+    "const_cast": "",
+    "C cast": "(type)x",
+    "placeholder": "a declaration whose name says that its meaning is not known",
+    "same class twice": "a class of this name with a body in several files",
+    "same enum twice": "two enumerators of these names in another enum too",
+    "same constant twice": "a constant of this name and value in several files; each file has its own versions",
+    "same table twice": "an initializer of four or more elements that stands somewhere else too",
+    "same function twice": "a body of twelve or more tokens that stands somewhere else too",
+    "declared in a source": "a function or variable of another file, declared outside of its header",
+    "goto": "",
+    "bare block": "braces that belong to no statement",
+    "assignment in a condition": "",
+    "comma operator": "outside of the head of a for",
+    "condition as statement": "c ? f() : g();",
+    "compiler expansion": "written out although the compiler writes it",
+    "evidence": "an Evidence paragraph longer than six lines",
+    "address in a comment": "outside of an Evidence paragraph",
+    "score in a comment": "a percentage, or what makes a function exact",
+    "said to be unused": "a comment that calls something unused, without the heading Dead in retail",
+}
+ADDRESS = re.compile(r"\b0x00[0-9a-f]{6}\b|\b0x[4-9a][0-9a-f]{5}\b", re.I)
+SCORE = re.compile(r"\b\d+(\.\d+)?%|\b(stays?|makes?|keeps?|is|are|becomes?) (not )?exact\b|\bbyte[- ]exact\b", re.I)
+UNUSED = re.compile(r"\b(not|never|un)[ -]?(used|read)\b", re.I)
+
+
+def comments(name: str, text: str, sites: dict[str, list]) -> None:
+    """Whole-line comments by paragraph; a paragraph ends at an empty comment line or at code."""
+    lines, at = text.split("\n"), 0
+    while at < len(lines):
+        start = at
+        while at < len(lines) and re.match(r"\s*//\s*\S", lines[at]):
+            at += 1
+        block = [line.strip() for line in lines[start:at]]
+        if block:
+            evidence = any(re.match(r"//\s*Evidence\b", line) for line in block[:1])
+            if evidence and len(block) > 6:
+                sites["evidence"].append((f"{len(block)} lines", name, start + 1, block[0]))
+            for number, line in enumerate(block, start + 1):
+                if ADDRESS.search(line) and not evidence:
+                    sites["address in a comment"].append(("", name, number, line))
+                if SCORE.search(line):
+                    sites["score in a comment"].append(("in evidence" if evidence else "", name, number, line))
+        at = max(at, start + 1)
+    for number, line in enumerate(lines, 1):
+        if (comment := line.partition("//")[2]) and UNUSED.search(comment) and "Dead in retail" not in comment:
+            sites["said to be unused"].append(("", name, number, line.strip()))
+
+
+def several(rows: list[tuple], what) -> list[list[tuple]]:
+    """The groups of declarations that agree in `what` and stand in more than one place."""
+    groups = defaultdict(dict)
+    for row in rows:
+        if (same := what(row)) is not None:
+            groups[same][row[2], row[3]] = row
+    return [list(group.values()) for group in groups.values() if len(group) > 1]
+
+
+def claimed(file: str, line: int) -> bool:
+    """The declaration has an address of its own in the game: a claim stands right above it."""
+    return line > 1 and re.match(r"\s*(VA|DATA)\(", scan.texts()[ROOT / file].split("\n")[line - 2]) is not None
+
+
+def known() -> set[str]:
+    """`class::function` for every function of the debug build, constructors as `class::class`, others as `unit::function`."""
+    operators = {"?4": "=", "?5": ">>", "?6": "<<", "?8": "==", "?9": "!=", "?R": "()", "?Y": "+=", "?Z": "-="}
+    found = set()
+    for table in ("shapes.tsv", "functions.tsv"):
+        for row in tsv.read(tables.SYMBOLS / table):
+            if parts := re.match(r"\?(\?[0-9A-Z]|\w+@)(?:(?:\?\$)?(\w+)@)?", row["name"]):
+                name, owner = parts[1], parts[2] or row["unit"]
+                found.add(f"{owner}::" + (owner if name == "?0" else "~" + owner if name == "?1" else
+                                          "operator" + operators[name] if name in operators else name.strip("@")))
+    return found
+
+
+def written(sites: dict[str, list]) -> None:
+    """Leaves out the copy functions that the debug build has as ordinary functions of a source: the original wrote them out."""
+    ordinary = set()
+    for row in tsv.read(tables.SYMBOLS / "shapes.tsv"):
+        if row["kind"] == "ordinary" and (parts := re.match(r"\?\?([04])(\w+)@@", row["name"])):
+            ordinary.add((parts[1], parts[2]))
+
+    def original(detail: str, text: str) -> bool:
+        name = re.search(r"(\w+)::(?:\1|operator=)\(", text)
+        return name is not None and ("4" if detail == "assignment operator" else "0", name[1]) in ordinary
+
+    sites["compiler expansion"] = [site for site in sites["compiler expansion"] if not original(site[0], site[3])]
+
+
+def twice(records: dict[str, list], sites: dict[str, list]) -> None:
+    ours = known()
+
+    def original(row: tuple) -> bool:
+        """The game or the debug build has this copy, so the original wrote it twice as well."""
+        owner, _, name = re.sub(r"<.*?>", "", row[0]).rpartition("::")
+        return claimed(row[2], row[3]) or f"{owner.split('::')[-1].strip('-') or Path(row[2]).stem}::{name}" in ours
+
+    def add(kind: str, detail: str, group: list[tuple]) -> None:
+        files = ", ".join(sorted({f"{Path(file).name}:{line}" for _, _, file, line in group}))
+        for name, _, file, line in sorted(group, key=lambda row: row[2:])[1:]:
+            sites[kind].append((detail, file, line, f"{name}   {files}"))
+
+    for group in several(records["class"], lambda row: row[0] if "-" not in row[0].split("::") else None):
+        add("same class twice", "", group)
+    for group in several(records["class"], lambda row: (row[0].split("::")[-1], row[1])):
+        if any("-" in row[0].split("::") for row in group):
+            add("same class twice", "unnamed namespace", group)
+    enums = sorted({(file, line): (name, values, file, line) for name, values, file, line in records["enum"]}.values(),
+                   key=lambda row: row[2:])
+    for at, one in enumerate(enums):
+        for other in enums[at + 1:]:
+            if len({name for name, _ in json.loads(one[1])} & {name for name, _ in json.loads(other[1])}) > 1:
+                add("same enum twice", "", [one, other])
+    for group in several(records["constant"], lambda row: (row[0].split("::")[-1], row[1]) if "version" not in row[0] else None):
+        if all(claimed(*row[2:]) for row in group):
+            continue
+        add("same constant twice", "text" if '"' in group[0][1] else "value", group)
+    for group in several(records["table"], lambda row: row[1]):
+        if all(claimed(*row[2:]) for row in group):
+            continue
+        add("same table twice", "", group)
+    for group in several(records["function"], lambda row: row[1] if row[1].count(" ") >= 14 else None):
+        owners, names = zip(*(re.sub(r"<.*?>", "", row[0]).rpartition("::")[::2] for row in group))
+        if len(set(zip(owners, names))) == 1 and (owners[0] not in ("", "-") or len({row[2] for row in group}) == 1):
+            continue                                        # overloads, for const and not const above all
+        if all(map(original, group)):
+            continue
+        free = all(owner in ("", "-") for owner in owners)
+        add("same function twice", ("free" if free else "member") + (", same name" if len(set(names)) == 1 else ""), group)
+    sites["declared in a source"] += [("variable" if "extern" in text and "(" not in text else "function", file, line, name)
+                                      for name, text, file, line in records["declared in a source"]]
+
+
+def proven(sites: dict[str, list]) -> None:
+    """Names of the debug build of October 2002 that the source lacks. A thing can be gone from Complete."""
+    code = {path: re.sub(r"//[^\n]*", "", text) for path, text in scan.texts().items()}
+    words = {word for text in code.values() for word in re.findall(r"\w+", text)}
+    flat = re.sub(r"\s+", "", " ".join(code.values()))
+    own = {row["unit"] for row in tsv.read(tables.SYMBOLS / "units.tsv")}
+    # The tables name a unit after its object, and so its source. Some of our units have the name of a neighbor.
+    source = {**scan.units(), **{path.stem: path for path in scan.units().values()}}
+
+    def add(detail: str, unit: str, text: str) -> None:
+        if unit in own:
+            path = source.get(unit)
+            sites["proven name"].append((detail, str(path.relative_to(ROOT)) if path else f"({unit})", 0, text))
+
+    types = {}
+    for row in tsv.read(tables.SYMBOLS / "variables.tsv"):
+        if row["kind"] == "assert":
+            if "assert(" + re.sub(r"\s+|\.\.\.$", "", row["name"]) not in flat:
+                add("assert", row["unit"], row["name"])
+        elif re.match(r"\?(\w+)@(?!\?\$)", row["name"]) and row["unit"] in source:
+            # A variable is defined in its unit: the word elsewhere is another thing.
+            name = row["name"][1:].partition("@")[0]
+            if not re.search(rf"\b{name}\b", code[source[row["unit"]]]):
+                add("variable", row["unit"], row["name"])
+        elif (name := row["name"][1:].partition("@")[0]) not in words:
+            add("variable", row["unit"], row["name"])
+    for row in tsv.read(tables.SYMBOLS / "shapes.tsv") + tsv.read(tables.SYMBOLS / "variables.tsv"):
+        if row["kind"] != "assert":
+            for name in re.findall(r"(?:[UV]|W4)(t_\w+)@", row["name"]):
+                types.setdefault(name, row["unit"])
+    for name, unit in types.items():
+        # A unit without a function or a table lost all of them to the linker, and its types with them.
+        if name not in words and "{" in code.get(source.get(unit), ""):
+            add("type", unit, name)
+
+
+def measure(names: list[str]) -> tuple[dict[str, list], list[str]]:
+    sites, records, errors = scan.gather(names)
+    written(sites)
+    twice(records, sites)
+    proven(sites)
+    for path in dict.fromkeys(path for name in names for path in scan.owners()[name]):
+        comments(str(path.relative_to(ROOT)), scan.texts()[path], sites)
+    return {kind: sorted(set(sites[kind]), key=lambda site: site[1:3]) for kind in KINDS}, errors
+
+
+def reviewed(sites: dict[str, list]) -> dict[str, int]:
+    """Take out what config/reviews/debt.tsv keeps; how many of each kind. A row that keeps nothing is an error."""
+    kept = Counter()
+    for row in tsv.read(REVIEWS) if REVIEWS.is_file() else []:
+        left = [site for site in sites[row["kind"]]
+                if not (fnmatchcase(site[1], row["file"]) and fnmatchcase(site[3], row["text"]))]
+        if len(left) == len(sites[row["kind"]]):
+            raise SystemExit(f"[debt] {REVIEWS.relative_to(ROOT)} keeps nothing: {row['kind']} {row['file']} {row['text']}")
+        kept[row["kind"]] += len(sites[row["kind"]]) - len(left)
+        sites[row["kind"]] = left
+    return kept
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="homm4 debt", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("unit", nargs="*")
+    parser.add_argument("--sites", action="append", metavar="KIND[:DETAIL]")
+    parser.add_argument("--files", action="store_true")
+    parser.add_argument("--errors", action="store_true", help="what clang could not read")
+    parser.add_argument("--save", type=Path)
+    parser.add_argument("--against", type=Path)
+    args = parser.parse_args(argv)
+    if strangers := set(args.unit) - set(scan.units()):
+        raise SystemExit(f"[debt] no source of the game: {', '.join(sorted(strangers))}")
+    # What stands in two files shows only when both are read, so every unit is; the named ones choose the files.
+    sites, errors = measure(list(scan.units()))
+    kept = reviewed(sites)
+    if args.unit:
+        files = {str(path.relative_to(ROOT)) for name in args.unit for path in (scan.units()[name], ROOT / f"include/game/{name}.h")}
+        sites = {kind: [site for site in found if site[1] in files] for kind, found in sites.items()}
+    if args.errors:
+        print("\n".join(errors))
+        return 0
+    for wanted in args.sites or ():
+        kind, _, detail = wanted.partition(":")
+        if kind not in KINDS:
+            raise SystemExit(f"[debt] no kind {kind!r}; the table has {', '.join(KINDS)}")
+        for what, file, line, text in sites[kind]:
+            if not detail or what == detail:
+                print(f"{file}:{line}  {what + '  ' if what else ''}{text}")
+    if args.files:
+        for file, count in Counter(site[1] for found in sites.values() for site in found).most_common(60):
+            print(f"  {count:>5}  {file}")
+    if args.sites or args.files:
+        return 0
+    counts = {kind: len(found) for kind, found in sites.items()}
+    before = json.loads(args.against.read_text()) if args.against else {}
+    print(f"  {'Kind':<28}{'Places':>7}{'Files':>7}" + (f"{'Before':>8}" if before else "") + f"{'Kept':>6}   Details")
+    for kind, found in sites.items():
+        details = Counter(site[0] for site in found if site[0]).most_common(6)
+        print(f"  {kind:<28}{len(found):>7}{len({site[1] for site in found}):>7}"
+              + (f"{before.get(kind, 0):>8}" if before else "") + f"{kept[kind]:>6}   "
+              + ", ".join(f"{detail} {count}" for detail, count in details))
+    print(f"  {'all':<28}{sum(counts.values()):>7}" + " " * 7 + (f"{sum(before.values()):>8}" if before else ""))
+    if args.save:
+        args.save.write_text(json.dumps(counts, indent=1) + "\n")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -3,6 +3,7 @@
 
 #include "artifact_properties.h"
 
+#include <assert.h>
 #include <ctype.h>
 #include <stdlib.h>
 #include <string.h>
@@ -50,9 +51,6 @@ namespace
 	DATA(0x00a58038)
 	char const* const k_file_keywords[k_file_count] = { "armor", "item", "special", "weapon" };
 }
-
-static t_artifact_properties const& get_properties(t_artifact_type artifact);
-static t_artifact_file              read_file_id(std::string keyword);
 
 // Artifacts that have a name, but are no part of the finished game.
 DATA(0x0097c608)
@@ -126,42 +124,15 @@ static t_external_string const k_scroll_text("scroll.artifact");
 DATA(0x00aa0ae0)
 static t_external_string const k_parchment_text("parchment.artifact");
 
-VA(0x0054fee0, 0x3ba)
-t_cached_ptr<t_bitmap_layer> get_icon(t_artifact_type artifact)
+VA(0x00550820, 0x8b)
+static t_artifact_file read_file_id(std::string keyword)
 {
-	DATA(0x00a9a5f0)
-	static t_bitmap_pool        s_icons;
-	DATA(0x00a9a5d0)
-	static t_bitmap_group_cache s_icon_groups[k_file_count] =
+	for (t_artifact_file i = t_artifact_file(0); i < sizeof(k_file_keywords) / sizeof(k_file_keywords[0]); enum_incr(i))
 	{
-		t_bitmap_group_cache("icons.artifacts.armor"),
-		t_bitmap_group_cache("icons.artifacts.item"),
-		t_bitmap_group_cache("icons.artifacts.special"),
-		t_bitmap_group_cache("icons.artifacts.weapon")
-	};
-	DATA(0x00aa0b0d)
-	static bool s_icons_ready = false;
-
-	if (!s_icons_ready)
-	{
-		std::vector<t_string_pair> names(k_artifact_type_count);
-
-		s_icons_ready = true;
-		for (t_artifact_type type = t_artifact_type(0); type < k_artifact_type_count; enum_incr(type))
-		{
-			t_string_pair& pair = names[type];
-
-			if (!is_cut(type))
-			{
-				pair.value = get_properties(type).file;
-				pair.name = get_keyword(type);
-			}
-			else
-				pair.value = 0;
-		}
-		s_icons = t_bitmap_pool(s_icon_groups, names.begin(), names.end());
+		if (_strcmpi(k_file_keywords[i], keyword.c_str()) == 0)
+			return i;
 	}
-	return s_icons.get(artifact);
+	return k_file_none;
 }
 
 VA(0x005502a0, 0x575)
@@ -244,38 +215,71 @@ static t_artifact_properties const& get_properties(t_artifact_type artifact)
 	return s_properties[artifact];
 }
 
-VA(0x00550820, 0x8b)
-static t_artifact_file read_file_id(std::string keyword)
+VA(0x0054fee0, 0x3ba)
+t_cached_ptr<t_bitmap_layer> get_icon(t_artifact_type artifact)
 {
-	for (t_artifact_file i = t_artifact_file(0); i < sizeof(k_file_keywords) / sizeof(k_file_keywords[0]); enum_incr(i))
+	assert(!is_cut(artifact));
+
+	DATA(0x00a9a5f0)
+	static t_bitmap_pool        s_icons;
+	DATA(0x00a9a5d0)
+	static t_bitmap_group_cache s_icon_groups[k_file_count] =
 	{
-		if (_strcmpi(k_file_keywords[i], keyword.c_str()) == 0)
-			return i;
+		t_bitmap_group_cache("icons.artifacts.armor"),
+		t_bitmap_group_cache("icons.artifacts.item"),
+		t_bitmap_group_cache("icons.artifacts.special"),
+		t_bitmap_group_cache("icons.artifacts.weapon")
+	};
+	DATA(0x00aa0b0d)
+	static bool s_icons_ready = false;
+
+	if (!s_icons_ready)
+	{
+		std::vector<t_string_pair> names(k_artifact_type_count);
+
+		s_icons_ready = true;
+		for (t_artifact_type type = t_artifact_type(0); type < k_artifact_type_count; enum_incr(type))
+		{
+			t_string_pair& pair = names[type];
+
+			if (!is_cut(type))
+			{
+				pair.value = get_properties(type).file;
+				pair.name = get_keyword(type);
+			}
+			else
+				pair.value = 0;
+		}
+		s_icons = t_bitmap_pool(s_icon_groups, names.begin(), names.end());
 	}
-	return k_file_none;
+	return s_icons.get(artifact);
 }
 
 VA(0x00550ac0, 0x11)
 t_artifact_slot get_slot(t_artifact_type artifact)
 {
+	assert(!is_cut(artifact));
 	return get_properties(artifact).slot;
 }
 
 VA(0x00550ae0, 0x11)
 t_artifact_level get_level(t_artifact_type artifact)
 {
+	assert(!is_cut(artifact));
 	return get_properties(artifact).level;
 }
 
 VA(0x00550b00, 0x11)
 int get_cost(t_artifact_type artifact)
 {
+	assert(!is_cut(artifact));
 	return get_properties(artifact).cost;
 }
 
 VA(0x00550b20, 0x12c)
 std::string get_name(t_artifact_type artifact, bool with_article)
 {
+	assert(!is_cut(artifact));
 	if (with_article)
 		return get_properties(artifact).name_with_article;
 	return get_properties(artifact).name;
@@ -284,24 +288,29 @@ std::string get_name(t_artifact_type artifact, bool with_article)
 VA(0x00550c50, 0x12f)
 std::string get_help_text(t_artifact_type artifact)
 {
+	assert(!is_cut(artifact));
 	return get_properties(artifact).help_text;
 }
 
 VA(0x00550d80, 0x12f)
 std::string get_pickup_text(t_artifact_type artifact)
 {
+	assert(!is_cut(artifact));
 	return get_properties(artifact).pickup_text;
 }
 
 VA(0x00550eb0, 0x11)
 bool allowed_by_default(t_artifact_type artifact)
 {
+	assert(!is_cut(artifact));
 	return get_properties(artifact).allowed_by_default;
 }
 
 VA(0x00550ed0, 0x1df)
 t_spell get_potion_effect(t_artifact_type artifact)
 {
+	assert(!is_cut(artifact));
+
 	struct t_potion
 	{
 		t_artifact_type artifact;
@@ -354,6 +363,7 @@ t_spell get_potion_effect(t_artifact_type artifact)
 VA(0x005510b0, 0x11)
 bool is_cut(t_artifact_type artifact)
 {
+	assert(artifact >= 0 && artifact < k_artifact_type_count);
 	return get_properties(artifact).is_cut;
 }
 

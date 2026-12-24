@@ -16,10 +16,17 @@ DATA(0x00994700)
 float const k_remove_limit = 0.75f;
 int const   k_min_tree_size = 20; // fewer rectangles are not searched with the tree
 
-DATA(0x00a81d84)
-bool g_use_list = true;
+namespace
+{
+	DATA(0x00a81d84)
+	bool g_enable_flag = true;
+}
+
 DATA(0x00ac7064)
-int g_intersection_count;
+int g_rects_seached;
+// Dead in retail (never read).
+DATA(0x00ac7060)
+int g_node_searched;
 
 static int calcualte_quadtree_size(int levels)
 {
@@ -160,7 +167,7 @@ bool t_sorted_clip_list::calcuate_quadtree_child_area(t_screen_rect& top_left, t
 VA(0x00858910, 0x288)
 void t_sorted_clip_list::intersect(t_screen_rect const& rect, std::list<t_screen_rect>& result)
 {
-	if ((rect.width() * rect.height() > m_intersect_limit || m_rects.size() < k_min_tree_size) && g_use_list)
+	if ((rect.width() * rect.height() > m_intersect_limit || m_rects.size() < k_min_tree_size) && g_enable_flag)
 	{
 		t_screen_rect                      bounds = rect;
 		std::list<t_screen_rect>::iterator position = m_rects.begin();
@@ -205,7 +212,7 @@ void t_sorted_clip_list::insert(t_screen_rect const& rect, bool)
 	t_screen_rect new_rect = rect;
 
 	m_free_rects->clear_rect_list(m_new_rects);
-	if ((rect.width() * rect.height() > m_insert_limit || m_rects.size() < k_min_tree_size) && g_use_list)
+	if ((rect.width() * rect.height() > m_insert_limit || m_rects.size() < k_min_tree_size) && g_enable_flag)
 	{
 		std::list<t_screen_rect>::iterator position = m_rects.begin();
 		std::list<t_screen_rect>::iterator next;
@@ -287,7 +294,7 @@ void t_sorted_clip_list::intersect(t_screen_rect const& rect)
 	int           level = 0;
 	t_screen_rect bounds = rect;
 
-	if ((rect.width() * rect.height() > m_intersect_limit || m_rects.size() < k_min_tree_size) && g_use_list)
+	if ((rect.width() * rect.height() > m_intersect_limit || m_rects.size() < k_min_tree_size) && g_enable_flag)
 	{
 		std::list<t_screen_rect>::iterator position = m_rects.begin();
 		std::list<t_screen_rect>::iterator next;
@@ -320,7 +327,7 @@ void t_sorted_clip_list::remove(t_screen_rect const& rect)
 	t_screen_rect hole = rect;
 
 	m_free_rects->clear_rect_list(m_new_rects);
-	if ((rect.width() * rect.height() > m_remove_limit || m_rects.size() < k_min_tree_size) && g_use_list)
+	if ((rect.width() * rect.height() > m_remove_limit || m_rects.size() < k_min_tree_size) && g_enable_flag)
 	{
 		std::list<t_screen_rect>::iterator position = m_rects.begin();
 		std::list<t_screen_rect>::iterator next;
@@ -474,7 +481,7 @@ inline void t_sorted_clip_list::intersect_rect(t_quadtree_node& node, t_screen_r
 	{
 		if (::intersect(rect, **position) == true)
 		{
-			g_intersection_count++;
+			g_rects_seached++;
 			overlap = intersection(rect, **position);
 			if (overlap.width() > 0 && overlap.height() > 0)
 				result.push_back(overlap);

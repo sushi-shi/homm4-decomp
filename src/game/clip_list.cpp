@@ -442,7 +442,7 @@ void t_clip_list::intersect(t_clip_list const& other)
 		other_rect = *other_position;
 		for (position = m_rects.begin(); position != m_rects.end(); position++)
 		{
-			if (rect_overlap(other_rect, *position) == true)
+			if (rect_overlap(other_rect, *position))
 			{
 				piece = intersection(other_rect, *position);
 				if (piece.width() > 0 && piece.height() > 0)
@@ -471,7 +471,7 @@ t_clip_list intersection(t_clip_list const& list, t_screen_rect const& rect)
 
 	for (; position != end; ++position)
 	{
-		if (rect_overlap(*position, rect) == true)
+		if (rect_overlap(*position, rect))
 			list.m_free_rects->push_back_use_free_list(result.m_rects, intersection(*position, rect));
 	}
 	result.update_extent();
@@ -490,7 +490,7 @@ void intersection_cached(t_clip_list& result, t_clip_list& list, t_screen_rect c
 			result.m_free_rects->push_back_use_free_list(result.m_rects, *position);
 		return;
 	}
-	if (rect_overlap(rect, list.m_extent) == true)
+	if (rect_overlap(rect, list.m_extent))
 	{
 		std::list<t_screen_rect>::const_iterator position = list.m_rects.begin();
 		std::list<t_screen_rect>::const_iterator end = list.m_rects.end();

@@ -46,6 +46,23 @@ Beside it, and only when `homm4 sema shape` asks for it:
  symbols/shapes.tsv  symbols/units.tsv ----------> sema shape ----> text
 ```
 
+The order of the functions is compared without a link, by `homm4 order`:
+
+```
+ objdiff/normalized/  gen/symbol_names.tsv
+ objdiff/raw/  link-order.tsv -------------------> order ----> text
+```
+
+What the cleanup reads, `homm4 debt`: one line for each kind of thing that a reconstruction leaves in the source and its authors
+would not have written. No step reads its result.
+
+```
+ src/  include/ ---------- scan, with libclang --> debt/UNIT.json
+                                                      |
+ symbols/variables.tsv  symbols/shapes.tsv            |
+ reviews/debt.tsv -------------------------------> debt ----> text
+```
+
 And what `homm4 vc6` makes to look into the compiler ([its documents](../vc6/README.md)):
 
 ```
@@ -84,8 +101,15 @@ And what `homm4 vc6` makes to look into the compiler ([its documents](../vc6/REA
 - **Nothing reads the ledger** except `status`.
 - **`sema shape` ends in text.** It compares our source with the debug build of October 2002, and nothing reads its result
   or the objects in `debug/`. `homm4 build` does not make them.
+  `--helpers` turns it into the search for lost helpers: which inline functions a unit used first in 2002 (`lost`), which only ours
+  calls that early (`extra`), and which of its functions have fewer calls than there (`calls`). One of those has the helper written
+  out. `called` is a helper that our unit calls but keeps in a source file, `absent` an ordinary function that ours lacks. `name` is one
+  of ours that stands in 2002 under another name: class, signature and calls agree.
 - **`vc6` ends in text too.** The objects of the copied compiler are compared with those of the untouched one and
   deleted; none of them reaches `objdiff/`. `vc6 predict-inline` also reads our object and `raw/`, as `sema` does.
+- **`order` ends in text.** A function of ours that stands elsewhere than in the executable was defined in another place, or
+  an inline function has another first user. Without a unit it prints one line for each unit that differs and the sums
+  by cause; with units it shows each function and its neighbours in both.
 - An output is written only when its bytes change, and ninja then stops there (`restat`).
 
 ## Two graphs

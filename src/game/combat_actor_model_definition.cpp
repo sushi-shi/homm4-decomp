@@ -10,8 +10,8 @@
 
 // Gives an action the pictures of another one whose name stands in the names of the sequences.
 VA(0x005dee00, 0x1cb)
-static void copy_action(t_combat_actor_model_definition& definition, t_combat_actor_action_id destination,
-                        t_combat_actor_action_id source)
+void copy_action(t_combat_actor_model_definition& definition, t_combat_actor_action_id destination,
+                 t_combat_actor_action_id source)
 {
 	std::string source_name = get_combat_actor_action_name(source);
 	std::string destination_name = get_combat_actor_action_name(destination);
@@ -139,6 +139,44 @@ bool read(std::streambuf& stream, t_combat_actor_model_definition& definition)
 		definition.set_offset(offset);
 	}
 	catch (t_streambuf_read_failure const&)
+	{
+		return false;
+	}
+	return true;
+}
+
+// Dead in retail (never called): the editor that made the files.
+bool write(std::streambuf& stream, t_combat_actor_model_definition const& definition)
+{
+	try
+	{
+		put<unsigned short>(stream, 6);
+		put<unsigned char>(stream, definition.get_footprint_size());
+		put<unsigned char>(stream, definition.get_height());
+		put<unsigned short>(stream, definition.get_prewalk_length());
+		put<unsigned short>(stream, definition.get_walk_length());
+		put<unsigned short>(stream, definition.get_postwalk_length());
+
+		t_direction missile_direction;
+
+		for (missile_direction = t_direction(0); missile_direction < k_direction_count; enum_incr(missile_direction))
+			write(stream, &definition.get_missile_origin(missile_direction), sizeof(t_map_point_3d));
+		put<unsigned short>(stream, k_combat_actor_action_count);
+
+		t_combat_actor_action_id action;
+		t_direction              direction;
+
+		for (action = t_combat_actor_action_id(0); action < k_combat_actor_action_count; enum_incr(action))
+		{
+			stream << get_combat_actor_action_name(action);
+			put<unsigned char>(stream, definition.get_frames_per_second(action));
+			put<unsigned char>(stream, definition.get_key_frame(action));
+			for (direction = t_direction(0); direction < k_direction_count; enum_incr(direction))
+				stream << definition.get_sequence_name(action, direction);
+		}
+		stream << definition.get_offset();
+	}
+	catch (t_streambuf_write_failure const&)
 	{
 		return false;
 	}

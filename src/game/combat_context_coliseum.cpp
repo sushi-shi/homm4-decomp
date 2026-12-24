@@ -76,7 +76,7 @@ VA(0x005ea0b0, 0x6)
 bool const* t_combat_context_coliseum::get_are_real_armies() const
 {
 	DATA(0x00a5f134)
-	static bool const k_are_real_armies[] = {true, false};
+	static bool k_are_real_armies[] = {true, false};
 
 	return k_are_real_armies;
 }

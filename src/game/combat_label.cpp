@@ -163,7 +163,7 @@ void t_combat_label::draw_to(unsigned long time, t_screen_rect const& source, t_
 {
 	t_screen_rect         text_rect;
 	t_bitmap_layer const& layer = (*m_bitmaps)[m_layer];
-	t_hero const*         hero = m_creature->get_const_hero();
+	t_hero const*         hero = m_creature->get_hero();
 
 	t_screen_rect rect = source - m_offset;
 

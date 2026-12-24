@@ -78,11 +78,12 @@ void t_adv_move_booster::activate_trigger(t_army* army, t_adv_map_point const& p
 VA(0x004489e0, 0x1f4)
 std::string t_adv_move_booster::get_balloon_help() const
 {
-	t_army*     army = get_adventure_frame()->get_selected_army();
-	std::string result;
+	t_adventure_frame* frame = get_adventure_frame();
+	t_army const*      army = frame->get_selected_army();
+	std::string        result;
 
 	result = get_name();
-	if (army != 0 && army->get_shortest_bonus(get_type()) > 0)
+	if (army != 0 && army->get_creatures().get_shortest_bonus(get_type()) > 0)
 	{
 		result += " ";
 		result += k_text_no_benefit;
@@ -137,8 +138,10 @@ float t_adv_move_booster::ai_value(t_adventure_ai const& ai, t_creature_array co
 
 	float value = army.ai_value();
 	int   max_movement = army.get_max_movement();
+	float weight = days / 14.0f;
 
-	return days / 14.0f * 0.3f * (static_cast<float>(amount) / max_movement) * value;
+	weight *= 0.3f;
+	return weight * (static_cast<float>(amount) / max_movement) * value;
 }
 
 namespace

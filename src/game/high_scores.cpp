@@ -128,7 +128,7 @@ namespace
 	VA(0x00741580, 0x1e6)
 	bool read_score_entry(std::streambuf& stream, t_high_score_entry* entry)
 	{
-		entry->set_portrait_type(static_cast<t_creature_type>(get<int>(stream)));
+		entry->set_portrait_type(get<t_creature_type>(stream));
 
 		std::string text;
 

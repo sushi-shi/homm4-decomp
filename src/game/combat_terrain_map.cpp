@@ -217,7 +217,7 @@ void t_terrain_bit_cost_array::compute(t_combat_creature const& creature)
 		return;
 
 	t_skill_mastery pathfinding = k_mastery_none;
-	t_hero const*   hero = creature.get_const_hero();
+	t_hero const*   hero = creature.get_hero();
 	int             movement;
 
 	if (hero != 0)

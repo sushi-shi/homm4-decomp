@@ -40,6 +40,10 @@ public:
 protected:
 	virtual void on_complete(t_army* army, t_level_map_point_2d point, t_direction direction, t_adventure_frame* frame);
 
+	std::string const& get_completion_question() const
+	{
+		return m_completion_question;
+	}
 	t_abstract_script_action const& get_completion_script() const;
 	bool                            read_completion_script(std::streambuf& stream, int version);
 	bool                            read_completion_script_from_map(std::streambuf& stream);

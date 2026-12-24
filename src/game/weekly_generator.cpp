@@ -31,7 +31,7 @@ namespace
 	int const k_production[k_material_count] = { 1000, 10, 10, 5, 5, 5, 5 };
 
 	DATA(0x00a874fc)
-	char const* const k_model_names[k_material_count] =
+	char const* k_model_names[k_material_count] =
 	{
 		"",
 		"mine.weekly.woodcutters_cottage",
@@ -210,18 +210,6 @@ bool t_weekly_generator::read_from_map(std::streambuf& stream, t_progress_handle
 	return true;
 }
 
-// Folded with t_weekly_generator::read_from_map.
-bool t_random_weekly_generator::read_from_map(std::streambuf& stream, t_progress_handler* handler)
-{
-	int version = get<unsigned short>(stream);
-
-	if (version < 0 || version > k_map_version)
-		return false;
-	if (!t_owned_scriptable_adv_object::read_from_map(stream, handler, to_base_class_map_format_version(version)))
-		return false;
-	return true;
-}
-
 VA(0x008ccde0, 0x68)
 float t_weekly_generator::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
 {
@@ -244,9 +232,21 @@ VA(0x008cd090, 0xfb)
 void t_random_weekly_generator::place(t_adventure_map& map, t_adv_map_point const& point)
 {
 	t_counted_ptr<t_weekly_generator> generator;
-	t_material                        material = static_cast<t_material>(random(k_wood, k_gems));
+	t_material                        material = random(k_wood, k_gems);
 
 	generator = new t_weekly_generator(material, get_player_color());
 	copy_events(*generator, *this);
 	generator->place(map, point);
+}
+
+// Folded with t_weekly_generator::read_from_map.
+bool t_random_weekly_generator::read_from_map(std::streambuf& stream, t_progress_handler* handler)
+{
+	int version = get<unsigned short>(stream);
+
+	if (version < 0 || version > k_map_version)
+		return false;
+	if (!t_owned_scriptable_adv_object::read_from_map(stream, handler, to_base_class_map_format_version(version)))
+		return false;
+	return true;
 }

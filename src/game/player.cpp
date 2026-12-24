@@ -360,12 +360,14 @@ void t_player::record_replay_shroud()
 VA(0x007e10a0, 0x12)
 void t_player::set_key(int color, bool value)
 {
+	assert(color < k_key_count);
 	m_keys[color] = value;
 }
 
 VA(0x007e10c0, 0xe)
 bool t_player::has_key(int color) const
 {
+	assert(color < k_key_count);
 	return m_keys[color];
 }
 
@@ -495,8 +497,12 @@ void t_player::remove(t_adv_dwelling* dwelling)
 	std::list<t_counted_ptr<t_adv_dwelling> >::iterator i;
 
 	i = std::find(m_dwellings.begin(), m_dwellings.end(), t_counted_ptr<t_adv_dwelling>(dwelling));
-	if (i != m_dwellings.end())
-		m_dwellings.erase(i);
+	if (i == m_dwellings.end())
+	{
+		assert(false);
+		return;
+	}
+	m_dwellings.erase(i);
 }
 
 VA(0x007e1b30, 0xc6)
@@ -505,8 +511,12 @@ void t_player::remove_object(t_adventure_object* object)
 	std::vector<t_counted_ptr<t_adventure_object> >::iterator i;
 
 	i = std::find(m_objects.begin(), m_objects.end(), t_counted_ptr<t_adventure_object>(object));
-	if (i != m_objects.end())
-		m_objects.erase(i);
+	if (i == m_objects.end())
+	{
+		assert(false);
+		return;
+	}
+	m_objects.erase(i);
 }
 
 VA(0x007e1c00, 0xda)
@@ -515,8 +525,12 @@ void t_player::remove_army(t_army* army)
 	t_army_array::iterator i;
 
 	i = std::find(m_armies->begin(), m_armies->end(), t_counted_ptr<t_army>(army));
-	if (i != m_armies->end())
-		m_armies->erase(i);
+	if (i == m_armies->end())
+	{
+		assert(false);
+		return;
+	}
+	m_armies->erase(i);
 }
 
 VA(0x007e1ce0, 0xe0)
@@ -525,8 +539,12 @@ void t_player::remove_graveyard(t_army* graveyard)
 	t_army_array::iterator i;
 
 	i = std::find(m_graveyards->begin(), m_graveyards->end(), t_counted_ptr<t_army>(graveyard));
-	if (i != m_graveyards->end())
-		m_graveyards->erase(i);
+	if (i == m_graveyards->end())
+	{
+		assert(false);
+		return;
+	}
+	m_graveyards->erase(i);
 }
 
 VA(0x007e1dc0, 0xe0)
@@ -537,8 +555,12 @@ void t_player::remove(t_caravan* caravan)
 	i = m_caravans.find(caravan);
 	while (i != m_caravans.end() && (*i).get() != caravan)
 		i++;
-	if (i != m_caravans.end())
-		m_caravans.erase(i);
+	if (i == m_caravans.end())
+	{
+		assert(false);
+		return;
+	}
+	m_caravans.erase(i);
 }
 
 VA(0x007e1ea0, 0xc6)
@@ -547,8 +569,12 @@ void t_player::remove(t_mine* mine)
 	std::vector<t_counted_ptr<t_mine> >::iterator i;
 
 	i = std::find(m_mines.begin(), m_mines.end(), t_counted_ptr<t_mine>(mine));
-	if (i != m_mines.end())
-		m_mines.erase(i);
+	if (i == m_mines.end())
+	{
+		assert(false);
+		return;
+	}
+	m_mines.erase(i);
 }
 
 VA(0x007e1f70, 0x81)
@@ -557,8 +583,12 @@ void t_player::remove_garrison(t_ownable_garrisonable_adv_object* garrison)
 	t_garrison_list::iterator i;
 
 	i = std::find(m_garrisons.begin(), m_garrisons.end(), t_counted_ptr<t_ownable_garrisonable_adv_object>(garrison));
-	if (i != m_garrisons.end())
-		m_garrisons.erase(i);
+	if (i == m_garrisons.end())
+	{
+		assert(false);
+		return;
+	}
+	m_garrisons.erase(i);
 }
 
 VA(0x007e2000, 0xce)
@@ -567,8 +597,12 @@ void t_player::remove_town(t_town* town)
 	t_town_list::iterator i;
 
 	i = std::find(m_towns->begin(), m_towns->end(), t_counted_ptr<t_town>(town));
-	if (i != m_towns->end())
-		m_towns->erase(i);
+	if (i == m_towns->end())
+	{
+		assert(false);
+		return;
+	}
+	m_towns->erase(i);
 }
 
 VA(0x007e20d0, 0xc6)
@@ -577,8 +611,12 @@ void t_player::remove(t_quest_origin_site* site)
 	std::vector<t_counted_ptr<t_quest_origin_site> >::iterator i;
 
 	i = std::find(m_quest_origin_sites.begin(), m_quest_origin_sites.end(), t_counted_ptr<t_quest_origin_site>(site));
-	if (i != m_quest_origin_sites.end())
-		m_quest_origin_sites.erase(i);
+	if (i == m_quest_origin_sites.end())
+	{
+		assert(false);
+		return;
+	}
+	m_quest_origin_sites.erase(i);
 }
 
 VA(0x007e21a0, 0x33)
@@ -1055,8 +1093,8 @@ void t_player::ai_calculate_artifact_values()
 VA(0x007e36e0, 0x253)
 void t_player::ai_calculate_artifact_values(t_creature_array const& army, int* counts)
 {
-	int i;
-	int artifact;
+	int             i;
+	t_artifact_type artifact;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
@@ -1064,17 +1102,17 @@ void t_player::ai_calculate_artifact_values(t_creature_array const& army, int* c
 
 		if (hero == 0 || hero->is_dead())
 			continue;
-		for (artifact = 0; artifact < k_artifact_type_count; artifact++)
+		for (artifact = t_artifact_type(0); artifact < k_artifact_type_count; enum_incr(artifact))
 		{
-			if (is_cut((t_artifact_type)artifact))
+			if (is_cut(artifact))
 				continue;
 
-			t_artifact_level level = get_level((t_artifact_type)artifact);
+			t_artifact_level level = get_level(artifact);
 
 			if (level < k_artifact_item || level > k_artifact_relic)
 				continue;
 
-			t_artifact_value_query query(&army, hero, (t_artifact_type)artifact);
+			t_artifact_value_query query(&army, hero, artifact);
 
 			ai_value_of_artifact(query);
 
@@ -1089,7 +1127,7 @@ void t_player::ai_calculate_artifact_values(t_creature_array const& army, int* c
 	}
 }
 
-// Folded with t_combat_object_base::is_permanent (0x0040f390).
+// Evidence: folded with t_combat_object_base::is_permanent (0x0040f390).
 unsigned char t_player::get_building_delay() const
 {
 	return 1;
@@ -1118,8 +1156,12 @@ void t_player::remove(t_sanctuary* sanctuary)
 	t_sanctuary_list::iterator i;
 
 	i = std::find(m_sanctuaries.begin(), m_sanctuaries.end(), t_counted_ptr<t_sanctuary>(sanctuary));
-	if (i != m_sanctuaries.end())
-		m_sanctuaries.erase(i);
+	if (i == m_sanctuaries.end())
+	{
+		assert(false);
+		return;
+	}
+	m_sanctuaries.erase(i);
 }
 
 VA(0x007e3a00, 0x7)
@@ -1149,12 +1191,14 @@ float t_player::get_material_value(int material) const
 VA(0x007e3a50, 0xe)
 float t_player::get_weekly_creature_growth(int level) const
 {
+	assert(level >= 0 && level < k_creature_level_count);
 	return m_weekly_creature_growth[level];
 }
 
 VA(0x007e3a60, 0xb)
 float t_player::ai_get_artifact_value(t_artifact_level level) const
 {
+	assert(level >= 0 && level < k_ai_artifact_level_count);
 	return m_ai_artifact_values[level];
 }
 
@@ -1233,7 +1277,7 @@ void receive_player_funds(t_adventure_frame* frame, t_network_message* message)
 		t_player& player = frame->get_map()->get_local_player();
 
 		::read(*message, &player.m_funds, sizeof(player.m_funds));
-		frame->update_materials();
+		frame->update_funds();
 	}
 	catch (std::exception& error)
 	{

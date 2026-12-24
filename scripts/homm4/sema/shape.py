@@ -24,6 +24,7 @@ from homm4.core import coff, tables
 from homm4.core.project import ROOT, sources
 from homm4.core.tables import Shape
 from homm4.model import plain
+from homm4.sema.brief import short, undecorated
 from homm4.sema.function import Index, SourceMap, die, selects, source_map
 
 EQUAL, SIZE, CALLS, UNUSED, NEW, ABSENT = VERDICTS = (
@@ -106,6 +107,11 @@ def debug_shapes() -> tuple[dict[str, dict[str, Shape]], dict[str, Shape]]:
     return units, common
 
 
+def original(unit: str) -> str:
+    """The name of its object in the debug build: that of our source file. config/units.toml has some names off by one unit."""
+    return sources()[unit].path.stem
+
+
 def object_of(unit: str) -> coff.Coff:
     return coff.Coff.read(cc.DEBUG / f"{unit}.obj")
 
@@ -121,11 +127,12 @@ def rows(unit: str) -> list[Row]:
     """Every function of our object in its order, then what only the map's object has."""
     order = {name: at for at, (name, _, _) in enumerate(tables.debug_units())}
     units, common = debug_shapes()
-    theirs, ours = units.get(unit, {}), compiled(object_of(unit))
+    there = original(unit)
+    theirs, ours = units.get(there, {}), compiled(object_of(unit))
     # The compiler numbers initializers from a counter that every header moves. So the n-th of ours is the
     # n-th of the map, if there are as many.
     init = [one.name for one in ours if one.kind == "init"]
-    later = set() if any(name == unit and ends for name, _, ends in tables.debug_units()) else set(init[-2:])
+    later = set() if any(name == there and ends for name, _, ends in tables.debug_units()) else set(init[-2:])
     init = [name for name in init if name not in later]
     debug_init = [shape for shape in theirs.values() if shape.kind == "init"]
     pairs = dict(zip(init, debug_init)) if len(init) == len(debug_init) else {}
@@ -140,9 +147,9 @@ def rows(unit: str) -> list[Row]:
                 notes.append(f"{one.kind} here, {shape.kind} there")
             if one.kind == "init" and shape.name != one.name:
                 notes.append(f"{shape.name} there")
-            if shape.kind == "ordinary" and shape.unit != unit:
+            if shape.kind == "ordinary" and shape.unit != there:
                 notes.append(f"in {shape.unit} there")
-            elif order.get(shape.unit, len(order)) > order.get(unit, len(order)):
+            elif order.get(shape.unit, len(order)) > order.get(there, len(order)):
                 # Without optimization an object holds each inline function it uses, and the linker keeps the first.
                 used = False
                 notes.append(f"{shape.unit} is the first object that holds it")
@@ -207,7 +214,7 @@ def functions(selector: str) -> list[Row]:
                     open_.remove(row.debug)
                     found.append(row)
 
-    search([unit for unit in sources() if any(unit == shape.unit for shape in open_)])
+    search([unit for unit in sources() if any(original(unit) == shape.unit for shape in open_)])
     if open_:
         search(mention([shape.name for shape in open_]))
     # A template has an instance for each type, most with the same shape: one line for them.
@@ -216,6 +223,44 @@ def functions(selector: str) -> list[Row]:
         alike.setdefault((shape.kind, shape.sizes, shape.calls), []).append(shape)
     return found + [Row(first.unit, None, first, f"  [and {len(more)} of the same shape]" if more else "")
                     for first, *more in alike.values()]
+
+
+def helpers(unit: str) -> bool:
+    """The inline functions by which our unit and the map's differ, and where the calls can be missing.
+
+    An object of the debug build holds each inline function it uses, and the linker keeps the first copy. So the map
+    names the first unit that used one: this unit has a call of it, and no unit in front has one."""
+    own = rows(unit)
+    full = undecorated(sorted({row.name for row in own}))
+    text = {name: short(spelling) for name, spelling in full.items()}
+    inline = [row for row in own if (row.ours or row.debug).kind == "inline"            # and written by the game's authors
+              and not re.match(r"std::|\[thunk\]|.*`(?:vector|scalar) deleting", full[row.name])]
+    called = {plain(call) for row in own if row.ours for _, call in row.ours.calls}
+    lost = [row for row in inline if row.verdict == ABSENT and plain(row.name) not in called]
+    moved = [row for row in inline if row.verdict == ABSENT and plain(row.name) in called]
+    extra = [row for row in inline if row.verdict == NEW or not row.used]
+    print(f"[{unit}: {len(lost)} inline functions used first here in 2002 and not by ours, {len(extra)} the other way]")
+    for row in lost:
+        print(f"  lost    {text[row.name]}")
+    for row in moved:
+        print(f"  called  {text[row.name]}  [ours stands in a source file, that of 2002 in a header]")
+    for row in extra:
+        callers = [text[other.name] for other in own if other.ours and any(call == row.name for _, call in other.ours.calls)]
+        print(f"  extra   {text[row.name]}  [{f'first in {row.debug.unit}' if row.debug else 'nowhere in 2002'}]"
+              f"  called by {', '.join(callers[:4]) or 'none'}")
+    for row in own:
+        if row.verdict == ABSENT and row.debug.kind in ("ordinary", "static"):
+            print(f"  absent  {text[row.name]}")
+    # ?name@class@@signature: the same behind the name, with the same calls, is one function under two names.
+    for row in own:
+        for other in own if row.verdict == NEW and not row.name.startswith(("_", "??")) else ():
+            if other.verdict == ABSENT and plain(other.name).partition("@")[2] == plain(row.name).partition("@")[2] \
+                    and row.ours.size in other.debug.sizes and [at for at, _ in row.ours.calls] == list(other.debug.calls):
+                print(f"  name    {text[row.name]}  [{text[other.name]} in 2002]")
+    for row in own:
+        if row.ours and row.debug and len(row.ours.calls) < len(row.debug.calls):
+            print(f"  calls   {text[row.name]}  {len(row.ours.calls)}, {len(row.debug.calls)} in 2002")
+    return bool(lost or extra)
 
 
 def hexadecimal(offsets: Sequence[int]) -> str:
@@ -287,6 +332,10 @@ def run(args: argparse.Namespace) -> int:
     known = sources()
     units = [target for target in args.target if target in known] if args.target else list(known)
     make(units)
+    if args.helpers:
+        if unknown := [target for target in args.target if target not in known]:
+            die(f"--helpers wants units with source, not {', '.join(unknown)}")
+        return 1 if sum([helpers(unit) for unit in units]) else 0
     if len(args.target) == 1:
         found = rows(units[0]) if units else functions(args.target[0])
         if len(found) == 1 and not units and found[0].debug:

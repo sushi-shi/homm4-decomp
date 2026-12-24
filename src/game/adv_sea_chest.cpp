@@ -86,8 +86,10 @@ void t_adv_sea_chest::activate_trigger(t_army* army, t_adv_map_point const& poin
 		if (is_human)
 		{
 			std::string                                text;
-			// Not used. Evidence: this function clears it at +0x70 of the frame and gives it an exception state of its own
-			// (0x1d) between text and dialog; the debug build calls a constructor and a destructor there.
+			// Dead in retail (never used):
+			//
+			// Evidence: this function clears it at +0x70 of the frame and gives it an exception state of its own (0x1d)
+			// between text and dialog; the debug build calls a constructor and a destructor there.
 			t_counted_ptr<t_bitmap_layer_cache_window> window;
 			t_basic_dialog*                            dialog = new t_basic_dialog(0);
 
@@ -113,7 +115,9 @@ void t_adv_sea_chest::activate_trigger(t_army* army, t_adv_map_point const& poin
 VA(0x004697b0, 0x9e)
 void t_adv_sea_chest::initialize(t_adventure_map& map)
 {
-	switch (random(10))
+	int roll = random(10);
+
+	switch (roll)
 	{
 		case 0:
 		case 1:
@@ -143,7 +147,7 @@ void t_adv_sea_chest::initialize(t_adventure_map& map)
 VA(0x00469850, 0x79)
 bool t_adv_sea_chest::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
 {
-	m_artifact = static_cast<t_artifact_type>(get<int>(stream));
+	m_artifact = get<t_artifact_type>(stream);
 	m_gold = get<int>(stream);
 	return true;
 }
@@ -158,7 +162,7 @@ bool t_adv_sea_chest::write(std::streambuf& stream) const
 float t_adv_sea_chest::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
 {
 	t_player* player = army.get_owner();
-	float     gold_value = player->get_material_value(k_gold) * 1350.0f;
+	float     gold_value = player->get_material_value(k_gold) * 1500.0f * 0.9f;
 
 	return gold_value + player->ai_get_artifact_value(k_artifact_treasure) * 0.1f;
 }

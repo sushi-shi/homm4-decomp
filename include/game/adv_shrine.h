@@ -46,10 +46,9 @@ public:
 	virtual void  right_click(t_mouse_event const& event, t_adventure_frame* frame);
 	virtual bool  write(std::streambuf& stream) const;
 
-protected:
+private:
 	std::string replace_text(std::string text) const;
 
-private:
 	t_spell                    m_spell;
 	std::bitset<k_spell_count> m_allowed_spells;
 	t_bool_array               m_visited; // by the players, who then know the spell

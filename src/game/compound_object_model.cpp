@@ -29,6 +29,7 @@ t_screen_point get_base_point(t_map_point_3d const& point, double scale)
 	return result;
 }
 
+// Cuts the area of the lines out of every picture.
 static void copy_bitmaps(t_bitmap_group const& source, t_bitmap_group& result, t_screen_point const& origin,
                          std::vector<t_bitmap_line> const& lines)
 {

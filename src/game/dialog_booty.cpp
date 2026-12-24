@@ -41,14 +41,17 @@ namespace
 class t_holding_drag_artifact : public t_drag_artifact
 {
 public:
-	t_holding_drag_artifact(t_artifact const& artifact, t_drag_artifact_source* source, t_dialog_booty* dialog)
-		: t_drag_artifact(artifact, source), m_dialog(dialog)
-	{
-	}
+	t_holding_drag_artifact(t_artifact const& artifact, t_drag_artifact_source* source, t_dialog_booty* dialog);
 
 private:
 	t_counted_ptr<t_dialog_booty> m_dialog;
 };
+
+// Evidence: an ordinary function in the debug build. It is expanded everywhere.
+t_holding_drag_artifact::t_holding_drag_artifact(t_artifact const& artifact, t_drag_artifact_source* source, t_dialog_booty* dialog)
+	: t_drag_artifact(artifact, source), m_dialog(dialog)
+{
+}
 
 // Waits until a player at another computer has distributed the booty.
 class t_booty_answer_listener : public t_network_message_processor
@@ -213,25 +216,27 @@ void t_dialog_booty::ok_clicked()
 VA(0x00676120, 0x17)
 void t_dialog_booty::scroll_left()
 {
-	if (m_first <= 0)
-		return;
-	m_first--;
-	update_booty_display();
+	if (m_first > 0)
+	{
+		m_first--;
+		update_booty_display();
+	}
 }
 
 VA(0x00676140, 0x41)
 void t_dialog_booty::scroll_right()
 {
-	if (m_first + k_max_display >= m_artifacts->size())
-		return;
-	m_first++;
-	update_booty_display();
+	if (m_first + k_max_display < m_artifacts->size())
+	{
+		m_first++;
+		update_booty_display();
+	}
 }
 
 VA(0x00676190, 0x2bd)
 void t_dialog_booty::update_booty_display()
 {
-	if (m_artifacts->size() == 0)
+	if (m_artifacts->empty())
 	{
 		close(true);
 		return;
@@ -242,30 +247,30 @@ void t_dialog_booty::update_booty_display()
 
 	for (int i = 0; i < k_max_display; i++)
 	{
-		if (m_displays[i].m_source.get() == 0)
-			continue;
-
-		bool is_dragged = false;
-
-		if (index < m_artifacts->size() && index != m_dragged)
+		if (m_displays[i].m_source)
 		{
-			m_displays[i].m_source->set((*m_artifacts)[index], 0, 0);
-			m_displays[i].m_index = index;
-		}
-		else
-		{
-			m_displays[i].m_source->set(t_artifact(), 0, 0);
-			if (index >= m_artifacts->size())
-				m_displays[i].m_index = -1;
+			bool is_dragged = false;
+
+			if (index >= m_artifacts->size() || index == m_dragged)
+			{
+				m_displays[i].m_source->set(t_artifact(), 0, 0);
+				if (index >= m_artifacts->size())
+					m_displays[i].m_index = -1;
+				else
+				{
+					is_dragged = true;
+					m_displays[i].m_index = m_dragged;
+				}
+			}
 			else
 			{
-				is_dragged = true;
-				m_displays[i].m_index = m_dragged;
+				m_displays[i].m_source->set((*m_artifacts)[index], 0, 0);
+				m_displays[i].m_index = index;
 			}
+			m_displays[i].m_frame->set_visible(!is_dragged);
+			m_displays[i].m_highlight->set_visible(is_dragged);
+			index++;
 		}
-		m_displays[i].m_frame->set_visible(!is_dragged);
-		m_displays[i].m_highlight->set_visible(is_dragged);
-		index++;
 	}
 	if (m_left_button != 0)
 		m_left_button->set_visible(m_artifacts->size() > k_max_display);
@@ -284,7 +289,7 @@ void t_dialog_booty::begin_artifact_drag(t_drag_artifact_source* source)
 
 	for (i = 0; i < k_max_display; i++)
 	{
-		if (source == m_displays[i].m_source.get())
+		if (source == m_displays[i].m_source)
 			break;
 	}
 	if (i == k_max_display)
@@ -310,11 +315,12 @@ void t_dialog_booty::update_artifacts()
 VA(0x00676550, 0x102)
 void t_dialog_booty::artifact_accepted(t_drag_artifact_source* source, t_window* window)
 {
-	if (m_dragged < 0)
-		return;
-	m_artifacts->erase(m_artifacts->begin() + m_dragged);
-	m_dragged = -1;
-	update_booty_display();
+	if (m_dragged >= 0)
+	{
+		m_artifacts->erase(m_artifacts->begin() + m_dragged);
+		m_dragged = -1;
+		update_booty_display();
+	}
 }
 
 // Folded with t_army_dialog_base::on_close.

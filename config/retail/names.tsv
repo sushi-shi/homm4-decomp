@@ -59,6 +59,7 @@ rva	kind	unit	name
 0x969f0	function	-	??_E?$t_bound_handler_1@Vt_creature_array_wrapper@@ABUt_adv_map_point@@@@UAEPAXI@Z
 0x96a30	function	adventure_path_finder	??1?$t_bound_handler_3@Vt_adjacent_point_pusher@?%C:\Work\game\adventure_path_finder.cpp1694922963@@ABUt_adv_map_point@@ABU3@AA_N@@UAE@XZ
 0x97260	function	-	?get_creature_array@t_creature_array@@$4PPPPPPPM@M@AEPAV1@XZ
+0x972a0	function	-	??_E?$t_bound_handler_1@Vt_creature_array_wrapper@@ABUt_adv_map_point@@@@W7AEPAXI@Z
 0x972b0	function	-	??_E?$t_bound_handler_3@Vt_recruitment_discount_scanner@@ABUt_adv_map_point@@ABU2@AA_N@@W7AEPAXI@Z
 0x98e80	function	-	??_Gt_adventure_event_playback_base@@UAEPAXI@Z
 0x98ea0	function	-	??1t_adventure_event_playback_base@@UAE@XZ
@@ -476,6 +477,7 @@ rva	kind	unit	name
 0x282530	function	-	??1?$t_handler_base_2@PAVt_button@@W4t_standard_campaign_id@@@@UAE@XZ
 0x282560	function	-	??_G?$t_handler_base_2@PAVt_button@@W4t_standard_campaign_id@@@@UAEPAXI@Z
 0x282580	function	-	??1?$t_add_2nd_handler_1@PAVt_button@@W4t_standard_campaign_id@@@@UAE@XZ
+0x282670	function	-	??_E?$t_bound_handler_1@Vt_campaign_selection_dialog@@PAVt_button@@@@W7AEPAXI@Z
 0x282680	function	-	??_E?$t_bound_handler_1@Vt_campaign_selection_dialog@@W4t_standard_campaign_id@@@@W7AEPAXI@Z
 0x282690	function	-	??_E?$t_add_2nd_handler_1@PAVt_button@@W4t_standard_campaign_id@@@@W7AEPAXI@Z
 0x2826a0	function	-	??_E?$t_handler_base_2@PAVt_button@@W4t_standard_campaign_id@@@@W7AEPAXI@Z
@@ -680,6 +682,7 @@ rva	kind	unit	name
 0x2ee020	function	-	??_Gt_dialog_password@@UAEPAXI@Z
 0x2ee2e0	function	-	?bound_handler@@YA?AVt_handler@@AAVt_dialog_password@@P82@AEXXZ@Z
 0x2ee360	function	-	??_E?$t_bound_handler@Vt_dialog_password@@@@W7AEPAXI@Z
+0x2efad0	function	-	??_E?$t_bound_handler_1@Vt_dialog_save_game@@PAVt_text_edit_window@@@@W7AEPAXI@Z
 0x2f2890	function	-	??_E?$t_bound_handler_2@Vt_dialog_school_of_magic@@PAVt_button@@H@@W7AEPAXI@Z
 0x2f28a0	function	-	??_E?$t_bound_handler_2@Vt_dialog_school_of_magic@@PAVt_creature_select_window@@PAVt_creature_stack@@@@W7AEPAXI@Z
 0x2f28b0	function	-	??_E?$t_bound_handler_1@Vt_dialog_school_of_magic@@PAVt_button@@@@W7AEPAXI@Z

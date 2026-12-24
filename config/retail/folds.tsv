@@ -2291,7 +2291,6 @@ rva	name	reason
 0x27ff80	?insert@?$vector@Ut_map_point_3d@@V?$allocator@Ut_map_point_3d@@@std@@@std@@QAEXPAUt_map_point_3d@@IABU3@@Z	equal bodies and references; the copy that was kept stands in dialog_campaign_score
 0x27ff80	?insert@?$vector@Ut_row_data@t_impl@t_metatile_map@@V?$allocator@Ut_row_data@t_impl@t_metatile_map@@@std@@@std@@QAEXPAUt_row_data@t_impl@t_metatile_map@@IABU345@@Z	equal bodies and references; the copy that was kept stands in dialog_campaign_score
 0x27ff80	?insert@?$vector@Vt_visibility_point@@V?$allocator@Vt_visibility_point@@@std@@@std@@QAEXPAVt_visibility_point@@IABV3@@Z	equal bodies and references; the copy that was kept stands in dialog_campaign_score
-0x282670	??_E?$t_bound_handler_1@Vt_campaign_selection_dialog@@PAVt_button@@@@W7AEPAXI@Z	equal bodies and references; the copy that was kept stands here under the name of dialog_campaign_selection
 0x285140	?_Ucopy@?$vector@V?$t_counted_ptr@Vt_abstract_script_action@@@@V?$allocator@V?$t_counted_ptr@Vt_abstract_script_action@@@@@std@@@std@@IAEPAV?$t_counted_ptr@Vt_abstract_script_action@@@@PBV3@0PAV3@@Z	equal bodies and references; the copy that was kept stands in luck_icon_window
 0x285140	?_Ucopy@?$vector@V?$t_counted_ptr@Vt_adv_teleporter_exit@@@@V?$allocator@V?$t_counted_ptr@Vt_adv_teleporter_exit@@@@@std@@@std@@IAEPAV?$t_counted_ptr@Vt_adv_teleporter_exit@@@@PBV3@0PAV3@@Z	equal bodies and references; the copy that was kept stands in dialog_caravan_arrivals
 0x285140	?_Ucopy@?$vector@V?$t_counted_ptr@Vt_adv_whirlpool@@@@V?$allocator@V?$t_counted_ptr@Vt_adv_whirlpool@@@@@std@@@std@@IAEPAV?$t_counted_ptr@Vt_adv_whirlpool@@@@PBV3@0PAV3@@Z	equal bodies and references; the copy that was kept stands in dialog_caravan_arrivals
@@ -2433,7 +2432,6 @@ rva	name	reason
 0x2e7850	??R?$t_add_1st_handler_1@HPAVt_text_edit_window@@@@UAEXPAVt_text_edit_window@@@Z	equal bodies and references; the copy that was kept stands in network_setup
 0x2ecfa0	??_E?$t_bound_handler_1@Vt_dialog_options_base@@PAVt_button@@@@W7AEPAXI@Z	equal bodies and references; the copy that was kept stands here under the name of town_prison_window
 0x2ecfb0	??_E?$t_bound_handler_2@Vt_dialog_options_base@@PAVt_scrollbar@@H@@W7AEPAXI@Z	equal bodies and references; the copy that was kept stands here under the name of hire_hero_dialog
-0x2efad0	??_E?$t_bound_handler_1@Vt_dialog_save_game@@PAVt_text_edit_window@@@@W7AEPAXI@Z	equal bodies and references; the copy that was kept stands here under the name of dialog_save_game
 0x2efae0	??_E?$t_bound_handler_1@Vt_dialog_save_game@@PAVt_button@@@@W7AEPAXI@Z	equal bodies and references; the copy that was kept stands here under the name of dialog_save_game
 0x2f7fd0	??1?$t_bound_handler_1@Vt_chat_window@@PAVt_text_edit_window@@@@UAE@XZ	equal bodies and references; the copy that was kept stands in dialog_score
 0x2f7fd0	??1?$t_bound_handler_1@Vt_dialog_cheat@@PAVt_text_edit_window@@@@UAE@XZ	equal bodies and references; the copy that was kept stands in dialog_score

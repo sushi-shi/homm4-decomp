@@ -2,6 +2,7 @@
 
 #include "combat_actor_model_definition.h"
 
+#include "battlefield_size.h"
 #include "enum_operators.h"
 #include "streambuf_operators.h"
 #include "streambuf_screen_point.h"
@@ -93,8 +94,8 @@ bool read(std::streambuf& stream, t_combat_actor_model_definition& definition)
 		}
 		else
 		{
-			missile_origin.column = footprint_size / 2;
 			missile_origin.row = footprint_size / 2;
+			missile_origin.column = footprint_size / 2;
 			missile_origin.height = height / 2;
 			for (direction = t_direction(0); direction < k_direction_count; enum_incr(direction))
 				definition.set_missile_origin(direction, missile_origin);

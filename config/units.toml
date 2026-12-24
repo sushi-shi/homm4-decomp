@@ -17,6 +17,22 @@ game_o2_ob2_mt_gx_gr = [
   "/GR",
   "/MT",
   "/DNDEBUG",
+  "/Yuprecompiled.h",
+  "/Fpprecompiled.pch",
+]
+
+# The same for the one source that makes the precompiled header.
+game_o2_ob2_mt_gx_gr_yc = [
+  "/nologo",
+  "/c",
+  "/O2",
+  "/Ob2",
+  "/GX",
+  "/GR",
+  "/MT",
+  "/DNDEBUG",
+  "/Ycprecompiled.h",
+  "/Fpprecompiled.pch",
 ]
 
 # zlib: build 8447 and __fastcall. `@inflate@8` takes ECX and EDX, and
@@ -46,6 +62,7 @@ game_od_gz_mtd_gx_gr = [
 # What the debug build used in place of each set of flags.
 [debug]
 game_o2_ob2_mt_gx_gr = "game_od_gz_mtd_gx_gr"
+game_o2_ob2_mt_gx_gr_yc = "game_od_gz_mtd_gx_gr"
 zlib_o2_mt_fastcall_c = "zlib_o2_mt_fastcall_c"
 
 [[unit]]
@@ -149,7 +166,7 @@ flags = "game_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "unit_3e7820"
 source = "src/game/precompiled.cpp"
-flags = "game_o2_ob2_mt_gx_gr"
+flags = "game_o2_ob2_mt_gx_gr_yc"
 
 [[unit]]
 unit = "signal"
@@ -437,16 +454,6 @@ source = "src/game/button_group.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "script_target_type"
-source = "src/game/script_target_type.cpp"
-flags = "game_o2_ob2_mt_gx_gr"
-
-[[unit]]
-unit = "script_targeting"
-source = "src/game/script_targeting.cpp"
-flags = "game_o2_ob2_mt_gx_gr"
-
-[[unit]]
 unit = "convert_16_bit"
 source = "src/game/convert_16_bit.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
@@ -502,6 +509,41 @@ source = "src/game/scrollbar_bitmaps.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "isometric_map"
+source = "src/game/isometric_map.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "battlefield_passablity_map"
+source = "src/game/battlefield_passablity_map.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "abstract_bitmap"
+source = "src/game/abstract_bitmap.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "bitmap_raw"
+source = "src/game/bitmap_raw.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "bitmap_layer"
+source = "src/game/bitmap_layer.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_target_type"
+source = "src/game/script_target_type.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_targeting"
+source = "src/game/script_targeting.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "script_sequence"
 source = "src/game/script_sequence.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
@@ -544,6 +586,36 @@ flags = "game_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "script_give_spell"
 source = "src/game/script_give_spell.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "scrollbar"
+source = "src/game/scrollbar.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "obstacle_type"
+source = "src/game/obstacle_type.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "combat_object_model"
+source = "src/game/combat_object_model.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "combat_header_table"
+source = "src/game/combat_header_table.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "bitmap_group"
+source = "src/game/bitmap_group.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "battlefield_preset_map"
+source = "src/game/battlefield_preset_map.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
@@ -634,4 +706,14 @@ flags = "game_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "script_material_action"
 source = "src/game/script_material_action.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "buffer_window"
+source = "src/game/buffer_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "memory_window"
+source = "src/game/memory_window.cpp"
 flags = "game_o2_ob2_mt_gx_gr"

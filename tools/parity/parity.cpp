@@ -35,8 +35,11 @@
 #define private public
 #define protected public
 #include "adv_actor_model_definition.h"
+#include "bitmap_group_24.h"
+#include "bitmap_raw.h"
 #include "combat_actor_model_definition.h"
 #include "combat_castle.h"
+#include "combat_header_table.h"
 #include "compressed_filter.h"
 #include "external_resource.h"
 #include "high_scores.h"
@@ -127,6 +130,18 @@ namespace
 		fprintf(g_fields, "%s #%d %08x\n", label, size, crc32(0, (unsigned char const*)data, size));
 	}
 
+	// The pixels as the file has them: blue, green, red.
+	void show_rows(t_abstract_bitmap<t_pixel_24> const& bitmap)
+	{
+		t_pixel_24 const* row = bitmap.get_data_ptr();
+
+		for (int y = 0; y < bitmap.get_height(); y++)
+		{
+			block("row", row, bitmap.get_width() * sizeof(t_pixel_24));
+			row = bitmap.advance_line(row);
+		}
+	}
+
 	void show(t_table const& table)
 	{
 		number("rows", table.size());
@@ -190,6 +205,60 @@ namespace
 		return true;
 	}
 
+	// The game drops two more numbers of the header: the first one, a version, and the size of the pixels in bytes, which
+	// it trusts.
+	bool read_bitmap_raw(std::streambuf& stream)
+	{
+		t_bitmap_raw_24 bitmap;
+
+		if (!bitmap.read(stream, NULL))
+			return false;
+		number("height", bitmap.get_height());
+		number("width", bitmap.get_width());
+		show_rows(bitmap);
+		return true;
+	}
+
+	// The rows as the file has them: two numbers of 16 bits, left and right, and one of 32 bits, the offset. A layer
+	// without rows has none of the blocks; one with less than 4 bits of transparency only the first two.
+	void show(t_bitmap_layer_24 const& layer)
+	{
+		int height = layer.get_height();
+		int size = layer.get_data_size();
+
+		number("colors", layer.m_palette.size());
+		block("palette", layer.m_palette.begin(), layer.m_palette.size() * sizeof(t_pixel_24));
+		text("name", layer.m_name);
+		number("alpha depth", layer.m_alpha_depth);
+		numbers("rectangle", 4, &layer.m_rect.left);
+		if (height <= 0)
+			return;
+		block("rows", layer.m_rows.get(), height * sizeof(t_bitmap_row));
+		block("pixels", layer.m_data.get(), size);
+		if (layer.m_alpha_depth < 4)
+			return;
+		block("alpha", layer.m_alpha_mask.get(), (size + 1) >> 1);
+		block("block alpha", layer.m_block_alpha.get(), (size + 0x83) >> 7);
+	}
+
+	// In the order of the game, which sorts the layers by name.
+	void show(t_bitmap_group_24 const& group)
+	{
+		number("layers", group.size());
+		for (int i = 0; i < group.size(); i++)
+			show(group[i]);
+	}
+
+	bool read_layers(std::streambuf& stream)
+	{
+		t_bitmap_group_24 group;
+
+		if (!group.read(stream))
+			return false;
+		show(group);
+		return true;
+	}
+
 	bool read_castle(std::streambuf& stream)
 	{
 		t_combat_castle castle;
@@ -202,7 +271,7 @@ namespace
 			t_combat_castle_item const& item = castle.m_items[i];
 
 			text("model", item.model_name);
-			numbers("position", 2, &item.position.column);
+			numbers("position", 2, &item.position.row);
 		}
 		return true;
 	}
@@ -249,7 +318,7 @@ namespace
 		number("walk length", definition.m_walk_length);
 		number("postwalk length", definition.m_postwalk_length);
 		for (int direction = 0; direction < k_direction_count; direction++)
-			numbers("missile origin", 3, &definition.m_missile_origins[direction].column);
+			numbers("missile origin", 3, &definition.m_missile_origins[direction].row);
 		for (int i = 0; i < k_combat_actor_action_count; i++)
 		{
 			text("action", get_combat_actor_action_name(t_combat_actor_action_id(i)));
@@ -257,6 +326,41 @@ namespace
 			show(definition.m_actions[i]);
 		}
 		numbers("offset", 2, &definition.m_offset.x);
+		return true;
+	}
+
+	// The game drops the version, and prefers the keyword to the number of the type if they do not fit.
+	void show(t_combat_object_model_base const& model)
+	{
+		numbers("footprint", 2, &model.m_footprint_size.row);
+		number("height", model.m_height);
+		number("frames per second", model.m_frames_per_second);
+		number("underlay", model.m_is_underlay);
+		number("blocks movement", model.m_blocks_movement);
+		number("can be destroyed", model.m_can_be_destroyed);
+		number("can be summoned", model.m_can_be_summoned);
+		number("hinders movement", model.m_hinders_movement);
+		number("obscures vision", model.m_obscures_vision);
+		number("type", model.m_type);
+		text("keyword", get_obstacle_keyword(model.m_type));
+	}
+
+	bool read_combat_header_table(std::streambuf& stream)
+	{
+		t_combat_header_table table;
+
+		if (!table.read(stream))
+			return false;
+
+		int const made[] = { table.m_month, table.m_day, table.m_year, table.m_hour, table.m_minute };
+
+		numbers("made", 5, made);
+		number("obstacles", table.m_obstacles.size());
+		for (int i = 0; i < table.m_obstacles.size(); i++)
+		{
+			text("name", table.m_obstacles[i].name);
+			show(table.m_obstacles[i].model);
+		}
 		return true;
 	}
 
@@ -291,9 +395,12 @@ namespace
 
 	t_reader const k_readers[] = {
 		{ "adv_actor", read_adv_actor },
+		{ "bitmap_raw", read_bitmap_raw },
 		{ "castle", read_castle },
 		{ "combat_actor", read_combat_actor },
+		{ "combat_header_table_cache", read_combat_header_table },
 		{ "high_scores", read_high_scores },
+		{ "layers", read_layers },
 		{ "sound", read_sound },
 		{ "strings", read_strings },
 		{ "table", read_table },

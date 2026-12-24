@@ -55,8 +55,6 @@ private:
 class t_inflate_filter : public std::streambuf
 {
 public:
-	// Evidence: of the copy constructor, 0x0063afa0, only the end differs: heroes4.exe repeats the epilogue where
-	// ours jumps to it. The equal copy constructor of t_constructor_failure jumps in both.
 	class t_data_error : public std::runtime_error
 	{
 		friend class t_inflate_filter;

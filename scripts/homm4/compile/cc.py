@@ -4,6 +4,8 @@
                                                        <unit>.obj.d     for ninja
                                                        <unit>.obj.key   what it was made from
 
+A unit with /Yu reads the precompiled header that the unit with /Yc and the same /Fp writes beside its object.
+
 With --debug the flags are those of the debug build whose linker map we have, and the object goes to
 build/debug/. Only `homm4 sema shape` reads it.
 
@@ -89,6 +91,18 @@ def flags_of(unit: str, debug: bool = False) -> list[str]:
     return [*(row.debug_flags if debug else row.flags), "/Zd"]
 
 
+def header_of(flags: list[str], option: str) -> Path | None:
+    """The precompiled header that a compile with these flags reads (`/Yu`) or writes (`/Yc`)."""
+    if not any(flag.startswith(option) for flag in flags):
+        return None
+    return BASE / next(flag[3:] for flag in flags if flag.startswith("/Fp"))
+
+
+def maker(header: Path) -> str:
+    """The unit that writes a precompiled header."""
+    return next(unit for unit in sources() if header_of(flags_of(unit), "/Yc") == header)
+
+
 def wanted(unit: str, flags: list[str]) -> str:
     """The key of the unit's object as the sources stand."""
     compiler = sources()[unit].compiler
@@ -99,6 +113,10 @@ def wanted(unit: str, flags: list[str]) -> str:
 def compile_to(out: Path, unit: str, flags: list[str], cl: Path | None = None, **extra: str) -> list[str]:
     """Compile a unit to `out`, without a time stamp, and return the warnings. `cl` is the CL of a copied toolchain."""
     row = sources()[unit]
+    if (header := header_of(flags, "/Yu")) and out.parent != BASE:
+        # The compiler gets the same short path in every folder.
+        (out.parent / header.name).unlink(missing_ok=True)
+        (out.parent / header.name).symlink_to(header)
     out.unlink(missing_ok=True)
     code, text = wine.run([str(cl or program(row.compiler)), *flags, f"/Fo{out.name}", wine.drive(row.path)],
                           cwd=out.parent, outputs=[out], clock=clock(unit), INCLUDE=search(row.compiler), **extra)
@@ -116,10 +134,13 @@ def compile_unit(unit: str, debug: bool) -> bool:
     folder, flags = DEBUG if debug else BASE, flags_of(unit, debug)
     out, record = folder / f"{unit}.obj", folder / f"{unit}.obj.key"
     now = wanted(unit, flags)
+    if header := header_of(flags, "/Yu"):
+        compile_unit(maker(header), debug)
     folder.mkdir(parents=True, exist_ok=True)
     (folder / f"{unit}.obj.d").write_text(f"{out.relative_to(ROOT)}: "
                                           + " ".join(str(path.relative_to(ROOT)) for path in inputs(unit)) + "\n")
-    if out.is_file() and record.is_file() and record.read_text() == now:
+    written = [out, record, *filter(None, [header_of(flags, "/Yc")])]
+    if all(path.is_file() for path in written) and record.read_text() == now:
         return False
     fresh = folder / f".{unit}.{os.getpid()}.obj"
     warnings = compile_to(fresh, unit, flags)

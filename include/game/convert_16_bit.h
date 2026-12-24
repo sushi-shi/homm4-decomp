@@ -48,4 +48,48 @@ inline unsigned short convert_to_16_bit(int red, int green, int blue)
 	     | (blue >> g_blue_16_bit_shift);
 }
 
+inline unsigned short convert_to_16_bit(t_pixel_24 const& color)
+{
+	return ((color.red << g_red_16_bit_shift) & g_red_16_bit_mask)
+	     | ((color.green << g_green_16_bit_shift) & g_green_16_bit_mask) | (color.blue >> g_blue_16_bit_shift);
+}
+
+inline unsigned char red_channel(unsigned short color)
+{
+	return (color & g_red_16_bit_mask) >> g_red_16_bit_shift;
+}
+inline unsigned char green_channel(unsigned short color)
+{
+	return (color & g_green_16_bit_mask) >> g_green_16_bit_shift;
+}
+inline unsigned char blue_channel(unsigned short color)
+{
+	return (color & g_blue_16_bit_mask) << g_blue_16_bit_shift;
+}
+
+inline t_pixel_24 convert_to_24_bit(unsigned short color)
+{
+	return t_pixel_24(red_channel(color), green_channel(color), blue_channel(color));
+}
+
+// What is left of an opacity when another one, or the one of the whole, comes on top.
+inline int multiply_alpha16(int left, int right)
+{
+	return left * right / 15;
+}
+
+// Mixes a color into another one; an opacity of 15 covers it.
+inline int alpha_blend16(int background, int color, int opacity)
+{
+	if (opacity == 0)
+		return background;
+
+	opacity += (opacity >> 3) & 1;
+
+	return ((((color & g_red_blue_16_bit_mask) - (background & g_red_blue_16_bit_mask)) * opacity
+	         + ((background & g_red_blue_16_bit_mask) << 4)) & g_red_blue_16_bit_mask_shifted)
+	     + ((((color & g_green_16_bit_mask) - (background & g_green_16_bit_mask)) * opacity
+	         + ((background & g_green_16_bit_mask) << 4)) & g_green_16_bit_mask_shifted) >> 4;
+}
+
 #endif

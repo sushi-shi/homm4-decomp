@@ -182,8 +182,26 @@ lowerNativeOpcode	C2.DLL	function	0x28610	choose the instruction of a tuple
 selectNativeMultiply	C2.DLL	site	0x2873b	choose IMUL
 constrainNativeOperands	C2.DLL	function	0x2003e	operands that the instruction allows
 nativeInstructionNames	C2.DLL	data	0xa5a88	names of the instructions
-tailMergeTest	C2.DLL	hook	0x36afa	equal instructions at the end of the blocks EBP and EBX: [ESP+10]
-tailMergeOtherTest	C2.DLL	hook	0x3e3e0	equal instructions at the end of the blocks EBP and EBX: [ESP+18]
+optimizeFlow	C2.DLL	hook	0x3465c	the passes over labels and jumps start, once before the frame of the function is written out and once after; ECX the body
+frameByEsp	C2.DLL	data	0xac384	1: the encoder writes a slot of the frame as [ESP+x], 0: as [EBP+x]. Set for a function just before it is written, so the passes over jumps find what the function before it left
+slotsByEsp	C2.DLL	data	0xac388	1 for a slot by ESP in a function that has an EBP frame
+frameAddressed	C2.DLL	hook	0x68739	the two are set for this function; ESI the body, bit 4 of [ESI+34] is an ESP frame
+instructionSize	C2.DLL	function	0x37083	bytes of an instruction; ECX the tuple
+sameInstruction	C2.DLL	function	0x36877	whether two tuples are the same instruction with the same operands; ECX and EDX
+jumpsToLabel	C2.DLL	hook	0x3672b	merge the equal ends of the blocks that jump to one label; ECX the label, [ECX+1C] its references
+mergeJumpPair	C2.DLL	function	0x3e30b	the same for two of these jumps, ECX and EDX
+tailMergeOtherTest	C2.DLL	hook	0x3e3e0	two jumps to one label, EBP and EBX: [ESP+18] equal instructions in front of them, ESI and EDI the unequal ones before, [ESP+28] ESI at the last jump among the equal ones
+tailsJoined	C2.DLL	hook	0x3e57a	the equal end behind ESI goes and the jump EBP goes to the one behind EDI
+labelUnentered	C2.DLL	hook	0x367df	after jumpsToLabel did nothing: may equal ends be put in front of the label? ECX the label
+unenteredPairTest	C2.DLL	hook	0x4d733	two jumps to such a label, EBP and EBX: [ESP+14] equal instructions in front of them
+unenteredPairJoined	C2.DLL	hook	0x4d7a3	the equal end is put in front of the label
+mergeFallIntoLabel	C2.DLL	function	0x36aa0	merge the end of a block that jumps to a label with the code in front of the label; ECX the jump
+tailMergeTest	C2.DLL	hook	0x36afa	a jump EBP to the label EBX: [ESP+10] equal instructions in front of both
+fallJoined	C2.DLL	hook	0x36b51	the equal end in front of the jump EBP goes
+copyExits	C2.DLL	function	0x39f2d	put the block that a jump goes to in place of the jump; ECX the body
+exitCopyTest	C2.DLL	hook	0x3a22c	the bytes EBP of the block behind the label EBX, up to its last tuple EDI; [ESP+14] the jump
+exitMoved	C2.DLL	hook	0x3a2a4	the block behind the label EBX, up to EDI, moves to the jump ESI
+exitCopied	C2.DLL	hook	0x3a23e	the block is copied; registers as in exitCopyTest
 colorStackLocals	C2.DLL	function	0x31ef3	share stack slots
 indexStackLocals	C2.DLL	function	0x322b9	number the values on the stack
 assignStackBins	C2.DLL	hook	0x49846	put the values into bins

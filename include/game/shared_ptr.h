@@ -18,7 +18,7 @@ class t_shared_ptr : public t_shared_ptr_base
 public:
 	t_shared_ptr()
 	{
-		construct(0);
+		set(0);
 	}
 	t_shared_ptr(t_type* ptr)
 	{

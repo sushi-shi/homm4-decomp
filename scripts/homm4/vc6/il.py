@@ -3,6 +3,9 @@
     ilex   the tuples of all functions, each an opcode and its operands
     ilgl   a record for each symbol; that of a function holds the place of its tuples and its cost
 
+A unit with a precompiled header has only its own functions there. Those of the header stand in the .pch, which the
+second pass reads too, and ilgl has a record for each of them that the unit uses.
+
 The cost, with which the second pass decides about inlining, is the number of a function's tuples. Tuples with the
 opcode 4F (lines, files, warnings) say something about the source and are not counted. The operands of each opcode
 stand in tables of the first pass and are read from there, so `check` is a test of everything in this file: one
@@ -228,38 +231,44 @@ class Unit:
         return found
 
 
+#: A .pch: the sizes of ilsy, ilgl, ilex and ilin, the end of the four, and the place of the first of them, ilex.
+PCH_SIZES, PCH_END, PCH_STREAMS = 0x28, 0x50, 0x3F4
+IN_HEADER = 1                           # flag of a record: the tuples stand in the .pch
+
+
 NAMED = re.compile(rb"(?=((?:.[\x80-\xff]..|.[\x00-\x7f]))\x00([!-~][ -~]*)\x00)", re.S)
 SOURCE_FILE = re.compile(rb"\x12(.[\x80-\xff]..|.[\x00-\x7f])([A-Za-z]:\\[ -~]*)\x00", re.S)
 
 
-def _names(gl: bytes) -> dict[int, str]:
-    """The names of ilgl by handle: `<handle> 00 <name> 00`, and `12 <handle> <path> 00` for source files."""
+def _symbols(gl: bytes) -> dict[int, tuple[str, int]]:
+    """Name and end of the name by handle: `<handle> 00 <name> 00`, and `12 <handle> <path> 00` for source files."""
     found = {}
     for pattern in (NAMED, SOURCE_FILE):
         for match in pattern.finditer(gl):
-            found.setdefault(Reader(match[1], 0, "msvc6-sp3").handle(), match[2].decode("latin-1"))
+            found.setdefault(Reader(match[1], 0, "msvc6-sp3").handle(), (match[2].decode("latin-1"), match.end(2) + 1))
     return found
 
 
-def _record(gl: bytes, start: int) -> tuple[int, int] | None:
-    """Cost and flags of the function whose tuples start there: place in ilex, place in ilsy, cost, flags."""
-    pattern, found, at = b"\x80" + struct.pack("<i", start), [], -1
-    while (at := gl.find(pattern, at + 1)) >= 0:
-        if at < 5 or gl[at - 5] != 0x80:                # not the place in ilsy of another record
-            found.append(at)
-    if len(found) != 1:
-        return None
-    reader = Reader(gl, found[0], "msvc6-sp3")
-    reader.number(), reader.number()
-    return reader.short(), reader.handle()
+def _record(reader: Reader, start: int, in_header: bool) -> tuple[int, int] | None:
+    """Cost and flags of the function whose record is read from behind its name, if its tuples stand at `start`: a
+    type and five bytes, the place in ilex, that in ilsy, the cost, the flags."""
+    reader.type()
+    reader.at += 5
+    place, _, cost, flags = reader.number(), reader.number(), reader.short(), reader.handle()
+    return (cost, flags) if place == start and bool(flags & IN_HEADER) == in_header else None
 
 
-def read(folder: Path, compiler: str, dll: str) -> Unit:
-    ex, gl = (folder / "ilex").read_bytes(), (folder / "ilgl").read_bytes()
-    known, names = formats(compiler, dll), _names(gl)
-    if ex[:2] != b"\x5b\x80":
-        raise Desync("ilex does not begin with the place of its first tuple")
-    reader, bodies = Reader(ex, struct.unpack_from("<I", ex, 2)[0], compiler), []
+def _split(pch: bytes) -> tuple[bytes, bytes]:
+    """ilex, up to its end, and ilgl of a precompiled header."""
+    sy, gl, ex, in_ = struct.unpack_from("<4I", pch, PCH_SIZES)
+    end = PCH_STREAMS + ex
+    if pch[:6] != b"VCPCH0" or struct.unpack_from("<I", pch, PCH_END)[0] != end + sy + gl + in_:
+        raise Desync("the precompiled header is not laid out as it should be")
+    return pch[:end], pch[end + sy:end + sy + gl]
+
+
+def _bodies(ex: bytes, start: int, known: Formats, compiler: str) -> list[Body]:
+    reader, bodies = Reader(ex, start, compiler), []
     while reader.at < len(ex):
         one = read_tuple(reader, known)
         if one.opcode == INFO and one.operands[0] == BODY:
@@ -270,21 +279,39 @@ def read(folder: Path, compiler: str, dll: str) -> Unit:
             bodies[-1].tuples.append(one)
         elif one.opcode != INFO:
             raise Desync(f"opcode {one.opcode:#x} at {one.at:#x} belongs to no function")
-    for body in bodies:
-        head = next(one for one in body.counted if one.opcode != OPEN)
-        if head.opcode != FUNCTION:
-            raise Desync(f"the function at {body.start:#x} does not begin with its symbol")
-        body.name = names.get(head.operands[0][1])
-        if record := _record(gl, body.start):
-            body.stored, body.flags = record
-    return Unit(bodies, names, known)
+    return bodies
+
+
+def read(folder: Path, compiler: str, dll: str, pch: Path | None) -> Unit:
+    """The unit's own functions, and then those of its precompiled header."""
+    ex, gl = (folder / "ilex").read_bytes(), (folder / "ilgl").read_bytes()
+    known, own, others, found = formats(compiler, dll), _symbols(gl), {}, []
+    if pch:
+        header, symbols = _split(pch.read_bytes())
+        others = _symbols(symbols)
+        parts = [(ex, 0, False), (header, PCH_STREAMS, True)]
+    elif ex[:2] == b"\x5b\x80":
+        parts = [(ex, struct.unpack_from("<I", ex, 2)[0], False)]
+    else:
+        raise Desync("ilex does not begin with the place of its first tuple")
+    for data, start, in_header in parts:
+        for body in _bodies(data, start, known, compiler):
+            head = next(one for one in body.counted if one.opcode != OPEN)
+            if head.opcode != FUNCTION:
+                raise Desync(f"the function at {body.start:#x} does not begin with its symbol")
+            if head.operands[0][1] in own:
+                body.name, end = own[head.operands[0][1]]
+                body.stored, body.flags = _record(Reader(gl, end, compiler), body.start, in_header) or (None, 0)
+            found.append(body)
+    return Unit(found, {handle: name for handle, (name, _) in (others | own).items()}, known)
 
 
 def of(unit: str) -> Unit:
     """What the first pass wrote for a unit, as its source stands."""
     row = sources()[unit]
     try:
-        return read(shim.capture(unit), row.compiler, "C1.DLL" if row.path.suffix.lower() == ".c" else "C1XX.DLL")
+        return read(shim.capture(unit), row.compiler, "C1.DLL" if row.path.suffix.lower() == ".c" else "C1XX.DLL",
+                    cc.header_of(cc.flags_of(unit), "/Yu") or cc.header_of(cc.flags_of(unit), "/Yc"))
     except Desync as error:
         raise SystemExit(f"[vc6] {unit}: {error}") from None
 

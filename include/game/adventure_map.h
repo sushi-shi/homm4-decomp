@@ -204,6 +204,7 @@ public:
 	void            remove(t_army* army);
 	void            remove(t_ownable_garrisonable_adv_object* garrison);
 	void            remove(t_town* town);
+	void            add_caravan(t_counted_ptr<t_caravan> caravan);
 	void            remove_caravan(t_counted_ptr<t_caravan> caravan);
 	// The ones that the fewest mage guilds have.
 	std::bitset<k_spell_count> select_spells(std::bitset<k_spell_count> const& spells) const;

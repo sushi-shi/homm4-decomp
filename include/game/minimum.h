@@ -7,6 +7,8 @@ inline unsigned int const& maximum(unsigned int const& left, unsigned int const&
 	return left < right ? right : left;
 }
 
+
+
 inline unsigned int const& minimum(unsigned int const& left, unsigned int const& right)
 {
 	return right < left ? right : left;

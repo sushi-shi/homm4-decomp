@@ -32,6 +32,11 @@ public:
 	void                    game_over(t_game_over_result result, int team, bool unknown);
 	void                    destroy_army(t_counted_ptr<t_army> army);
 	void                    evaluate_victory_condition();
+	bool                    can_act() const // false while the turn of another player is shown again
+	{
+		return m_replay_map == 0;
+	}
+	std::string             get_cannot_act_text() const;
 	int                     get_displayed_day() const; // of the turn that is shown
 	int                     get_displayed_player_number() const;
 	t_adventure_map*        get_replay_map() const // 0 unless the frame shows the turn of another player again

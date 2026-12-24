@@ -1577,3 +1577,9 @@ rva	kind	unit	name
 0x57ea30	data	-	??_7t_caravan@@6B@
 0x57e9f4	data	-	??_7t_caravan@@6Bt_creature_array@@@
 0x57e9b4	data	-	??_7t_caravan@@6Bt_adv_object_map_info@@@
+0x586174	data	-	??_7t_dialog_caravan_creation@@6Bt_adventure_frame_listener@@@
+0xbbb20	data	-	?get_cannot_act_text@t_adventure_frame@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
+0x3dee0	data	-	?run_recruit_dialog@t_adv_dwelling@@QAEXPAVt_window@@PAVt_adventure_frame@@AAVt_creature_array@@@Z
+0x586190	data	-	??_7t_dialog_caravan_creation@@6Bt_window@@@
+0x6b8990	data	dialog_caravan_creation	_k_tile_size
+0x6d01c0	data	-	?g_town_list_marker@@3Vt_bitmap_layer_cache@@A

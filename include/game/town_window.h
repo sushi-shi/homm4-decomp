@@ -5,9 +5,12 @@
 #define TOWN_WINDOW_H
 
 #include "adventure_frame_listener.h"
+#include "counted_ptr.h"
 #include "window.h"
 
 class t_adventure_frame;
+class t_army;
+class t_town;
 
 class t_town_window : public t_window, public t_adventure_frame_listener
 {
@@ -16,6 +19,9 @@ public:
 	{
 		return m_adventure_frame;
 	}
+	t_counted_ptr<t_army> get_trading_army(t_town* town); // the visiting one
+	void                  set_trading_army(t_town* town, t_counted_ptr<t_army> army);
+	void                  update_materials();
 
 protected:
 	t_adventure_frame* m_adventure_frame;

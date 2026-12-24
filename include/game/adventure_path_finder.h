@@ -46,6 +46,7 @@ public:
 	{
 		return m_search_type;
 	}
+	t_adventure_path_data const& get_data(t_adv_map_point const& point);
 	// Calls the handler for each cell, the nearest first, until it says that this is enough.
 	void handler_based_search(t_handler_2<t_adventure_path_point const&, bool&> handler);
 	// The place can be reached from the point.

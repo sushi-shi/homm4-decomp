@@ -2019,3 +2019,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "caravan_set"
 source = "src/game/caravan_set.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_caravan_creation"
+source = "src/game/dialog_caravan_creation.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

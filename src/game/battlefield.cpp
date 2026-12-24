@@ -1382,9 +1382,7 @@ t_screen_point t_battlefield::cell_to_screen_point(t_map_point_3d const& positio
 
 	result.x = round_to_nearest(x * ratio.x);
 
-	t_rational<int> y(m_base_height - position.height + result.y);
-
-	result.y = round_to_nearest(y * ratio.y);
+	result.y = round_to_nearest(t_rational<int>(m_base_height - position.height + result.y) * ratio.y);
 	return result;
 }
 
@@ -1404,9 +1402,7 @@ t_screen_point t_battlefield::subcell_to_screen_point(t_map_point_3d const& posi
 
 	result.x = round_toward_zero(x * ratio.x);
 
-	t_rational<int> y(m_base_height - position.height + result.y);
-
-	result.y = round_toward_zero(y * ratio.y);
+	result.y = round_toward_zero(t_rational<int>(m_base_height - position.height + result.y) * ratio.y);
 	return result;
 }
 

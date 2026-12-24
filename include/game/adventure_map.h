@@ -193,6 +193,10 @@ public:
 
 		return !tile.is_land();
 	}
+	int                         get_new_single_use_id()
+	{
+		return m_next_single_use_id++;
+	}
 	int get_local_player_number() const
 	{
 		return m_local_player;
@@ -363,7 +367,8 @@ private:
 	char                                  m_unknown_650[4];
 	t_scenario_cut_scene_info             m_prologue;
 	bool                                  m_is_recording_events;
-	char                                  m_unknown_66d[0x47];
+	char                                  m_unknown_66d[0x40];
+	int                                   m_next_single_use_id; // at 0x6b0
 	t_spell_ai_importance_map             m_unknown_6b4;
 	char                                  m_unknown_6c4[0x2f0];
 	bool                                  m_standard_victory_condition;

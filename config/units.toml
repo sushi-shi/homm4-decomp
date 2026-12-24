@@ -1553,3 +1553,63 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "adv_windmill"
 source = "src/game/adv_windmill.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_altar"
+source = "src/game/adv_altar.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "single_use_object"
+source = "src/game/single_use_object.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "campfire"
+source = "src/game/campfire.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "flotsam"
+source = "src/game/flotsam.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "academy"
+source = "src/game/academy.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_arena"
+source = "src/game/adv_arena.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_training_grounds"
+source = "src/game/adv_training_grounds.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_tree_of_knowledge"
+source = "src/game/adv_tree_of_knowledge.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_magic_gem"
+source = "src/game/adv_magic_gem.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_sacred_fountain"
+source = "src/game/adv_sacred_fountain.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_ocean_bottle"
+source = "src/game/adv_ocean_bottle.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_fountain"
+source = "src/game/adv_fountain.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

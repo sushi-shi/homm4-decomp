@@ -1885,22 +1885,26 @@ void t_hero::learn_skill(t_skill const& skill, t_player* player, bool update)
 		// The skill must be the one that the set still lacks.
 		for (j = 0; j < set.skills.size(); j++)
 		{
-			if (skill.type == set.skills[j].type && skill.mastery >= set.skills[j].mastery
-			    && get_skill(set.skills[j].type) < set.skills[j].mastery)
+			t_skill const& required = set.skills[j];
+
+			if (skill.type == required.type && skill.mastery >= required.mastery
+			    && get_skill(required.type) < required.mastery)
 				break;
 		}
 		if (j == set.skills.size())
 			continue;
 		for (j = 0; j < set.skills.size(); j++)
 		{
-			if (skill.type != set.skills[j].type && get_skill(set.skills[j].type) < set.skills[j].mastery)
+			t_skill const& required = set.skills[j];
+
+			if (skill.type != required.type && get_skill(required.type) < required.mastery)
 				break;
 		}
 		if (j != set.skills.size())
 			continue;
 		for (j = 0; j < set.spells.size(); j++)
 		{
-			if (m_known_spells.test(set.spells[j]))
+			if (in_spellbook(set.spells[j]))
 				break;
 		}
 		if (j < set.spells.size())
@@ -1913,7 +1917,7 @@ void t_hero::learn_skill(t_skill const& skill, t_player* player, bool update)
 	if (update)
 	{
 		update_class(player);
-		if (player != 0 && spells.size() > 0 && !player->is_computer())
+		if (player != 0 && !spells.empty() && !player->is_computer())
 		{
 			if (player->is_local())
 				show_learned_spells(0, this, skill, spells);

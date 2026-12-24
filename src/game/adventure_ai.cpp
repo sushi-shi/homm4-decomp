@@ -3995,10 +3995,7 @@ float t_creature_purchaser::do_best_purchase()
 				bool              can_add = place.can_add(option->type);
 
 				// What stands there goes to the other army.
-				if (!is_empty && !can_add
-				    && (m_other.get() == 0 || !m_other->can_add(place.get_creature_type())))
-					continue;
-				if (is_empty || !can_add)
+				if (is_empty || !can_add && m_other.get() != 0 && m_other->can_add(place.get_creature_type()))
 				{
 					if (is_empty)
 					{
@@ -4021,7 +4018,7 @@ float t_creature_purchaser::do_best_purchase()
 					}
 					m_army->swap(stack, i);
 				}
-				else
+				else if (can_add)
 				{
 					t_counted_ptr<t_creature_stack> joined;
 
@@ -4055,9 +4052,10 @@ float t_creature_purchaser::do_best_purchase()
 		}
 		option++;
 	}
-	if (best_index == -1 || best_value <= 0)
-		return 0;
-	execute_best_purchase(best_option, best_index, best_count, day);
+	if (best_index != -1 && best_value > 0)
+		execute_best_purchase(best_option, best_index, best_count, day);
+	else
+		best_value = 0;
 	return best_value;
 }
 

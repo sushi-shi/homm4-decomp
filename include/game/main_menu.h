@@ -163,7 +163,6 @@ t_counted_ptr<t_adventure_map> read_game_file(t_window* parent, t_campaign_file_
 t_counted_ptr<t_adventure_map> read_network_game(t_window* parent, unsigned long player_id, std::streambuf& stream,
                                                  t_owned_ptr<t_memory_buffer>& buffer);
 t_counted_ptr<t_adventure_map> read_new_game(t_window* parent);
-// is_finished may be 0. It becomes true after the last map of the campaign.
 t_counted_ptr<t_adventure_map> read_next_scenario(t_window* parent, t_adventure_map& map, bool* is_finished);
 t_counted_ptr<t_adventure_map> read_restarted_game(t_window* parent, t_adventure_map* map);
 t_counted_ptr<t_adventure_map> read_saved_game(t_window* parent);

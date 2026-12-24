@@ -3046,3 +3046,33 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "adv_object_strings"
 source = "src/game/adv_object_strings.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adventure_frame"
+source = "src/game/adventure_frame.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adventure_spell"
+source = "src/game/adventure_spell.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "resurrect_heroes"
+source = "src/game/resurrect_heroes.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "estimate_outcome"
+source = "src/game/estimate_outcome.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "automatic_spells"
+source = "src/game/automatic_spells.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "run_combat"
+source = "src/game/run_combat.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

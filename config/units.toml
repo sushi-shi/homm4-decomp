@@ -2130,3 +2130,8 @@ unit = "creature_bank"
 source = "src/game/creature_bank.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
+
+[[unit]]
+unit = "adv_dwelling"
+source = "src/game/adv_dwelling.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

@@ -278,6 +278,7 @@ rva	kind	unit	name
 0x3f0b40	function	-	?k_factory@?$t_script_numeric_expression_base@$01Vt_script_expression_day_of_week@@@@$E
 0x3f0b60	function	-	?k_factory@?$t_script_numeric_expression_base@$00Vt_script_expression_day@@@@$E
 0x3f0b80	function	-	?k_factory@?$t_script_action_base@$0CK@Vt_script_sequence@@@@$E
+0x3f5b00	function	-	??0t_recruit_dialog@@QAE@PAVt_window@@PAVt_adventure_frame@@W4t_creature_type@@HABVt_material_array@@H@Z
 0x3fc440	function	-	?report_combat_results@@YAXPAPAVt_creature_array@@PAPAVt_player@@PAV1@W4t_combat_result@@PAVt_window@@_NAAY01V?$t_counted_ptr@Vt_creature_stack@@@@ABUt_combat_escape_data@@@Z
 0x3fc5b0	function	-	?send_combat_report@@YAXPAPAVt_creature_array@@PBHPBV1@W4t_combat_result@@PBVt_town@@AAY01V?$t_counted_ptr@Vt_creature_stack@@@@ABUt_combat_escape_data@@@Z
 0x3fcdb0	function	-	?post_process_combat_results@@YAXPAPAVt_creature_array@@PAPAVt_player@@PAV1@W4t_combat_result@@PAVt_window@@PBVt_town@@ABUt_combat_escape_data@@@Z
@@ -494,9 +495,20 @@ rva	kind	unit	name
 0x573dbc	data	-	??_7t_adv_chain_link@@6B@
 0x573ef8	data	-	??_8t_adv_chain_link@@7Bt_adventure_object@@@
 0x573f04	data	-	??_8t_adv_chain_link@@7Bt_abstract_stationary_adv_object@@@
+0x57420c	data	-	??_7t_adv_dwelling@@6Bt_adv_object_map_info@@@
+0x57424c	data	-	??_7t_adv_dwelling@@6B@
 0x5743d0	data	-	??_7t_owned_scriptable_adv_object@@6Bt_adv_object_map_info@@@
 0x574410	data	-	??_7t_owned_scriptable_adv_object@@6B@
+0x574554	data	-	??_8t_adv_dwelling@@7B@
+0x57455c	data	-	??_8t_adv_dwelling@@7Bt_adventure_object@@@
+0x574568	data	-	??_8t_adv_dwelling@@7Bt_abstract_stationary_adv_object@@@
+0x574574	data	-	??_8t_owned_adv_object@@7Bt_adventure_object@@@
+0x574580	data	-	??_8t_owned_adv_object@@7Bt_abstract_stationary_adv_object@@@
 0x574590	data	-	__real@4@3ffd8000000000000000
+0x57459c	data	-	??_7t_random_adv_dwelling@@6Bt_adv_object_map_info@@@
+0x5745dc	data	-	??_7t_random_adv_dwelling@@6B@
+0x574720	data	-	??_8t_random_adv_dwelling@@7Bt_adventure_object@@@
+0x57472c	data	-	??_8t_random_adv_dwelling@@7Bt_abstract_stationary_adv_object@@@
 0x57474c	data	-	??_7t_adv_ferry@@6Bt_adv_object_map_info@@@
 0x57478c	data	-	??_7t_adv_ferry@@6B@
 0x5748cc	data	-	??_7t_gateway_base@@6Bt_adv_object_map_info@@@
@@ -978,6 +990,7 @@ rva	kind	unit	name
 0x68ef28	data	adv_blacksmith	_k_tile_size
 0x68ef40	data	adv_border_guard	_k_tile_size
 0x68ef58	data	-	?k_map_needs_addition@@3Vt_external_string@@B
+0x68eff8	data	adv_dwelling	_k_tile_size
 0x68f010	data	adv_ferry	_k_tile_size
 0x68f024	data	adv_garrison	_g_garrison_registration
 0x68f028	data	adv_garrison	_k_tile_size

@@ -289,12 +289,6 @@ void t_quest_origin_site::right_click(t_mouse_event const& event, t_adventure_fr
 		show_popup_text(get_text("completed"), event.screen_point);
 }
 
-VA(0x007ee290, 0x4)
-std::string const& t_quest_origin_site::get_quest_log_entry() const
-{
-	return m_quest_log_entry;
-}
-
 VA(0x007ee2a0, 0x3c8)
 void t_quest_origin_site::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                            t_adventure_frame* frame)

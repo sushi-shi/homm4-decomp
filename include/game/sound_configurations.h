@@ -6,4 +6,6 @@ void set_sound_volume(int volume);
 int  get_bink_volume();
 void set_bink_volume(int volume);
 
+extern int g_bink_volume; // in hundredths of a decibel
+
 #endif

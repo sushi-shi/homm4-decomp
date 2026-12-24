@@ -15,7 +15,7 @@
 #include "handler.h"
 #include "interface_help.h"
 #include "keyword_replacer.h"
-#include "minimum.h"
+#include "minimum_maximum.h"
 #include "player.h"
 #include "scrollbar.h"
 #include "simple_dialog.h"
@@ -165,7 +165,7 @@ bool t_dialog_caravan_arrivals::init_dialog(t_creature_array* visiting_army)
 		scrollbar->set_handler(bound_handler(*this, &t_dialog_caravan_arrivals::scroll));
 	}
 
-	int             count = minimum(k_visible_count, m_caravans.size());
+	int             count = minimum<unsigned int>(k_visible_count, m_caravans.size());
 	t_screen_point  origin = m_bitmaps->find("caravan_1")->get_rect().top_left();
 	t_bitmap_layer* caravan_background = m_bitmaps->find("caravan_background");
 	t_screen_point  garrison_offset =

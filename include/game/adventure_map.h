@@ -201,6 +201,10 @@ public:
 	}
 	int             get_or_add_player_number(t_player_color color);
 	std::string     get_random_name(t_qualified_adv_object_type const& type); // for an object of the type
+	t_creature_type get_month_creature() const
+	{
+		return m_month_creature;
+	}
 	t_creature_type get_next_month_creature()
 	{
 		return m_next_month_creature;
@@ -251,7 +255,7 @@ public:
 	// Without a map of the players everybody keeps his number.
 	bool read(std::streambuf& stream, t_progress_handler* handler, t_network_player_map const* players);
 	bool read_replay_events(std::streambuf& stream);
-	void write(std::streambuf& stream, t_progress_handler* handler, t_saved_combat* combat);
+	void write(std::streambuf& stream, t_progress_handler* handler, t_counted_ptr<t_saved_combat> combat);
 	std::list<t_counted_ptr<t_adventure_event_base> > const& get_events_list();
 	void                 set_event_header(t_saved_game_header const& header);
 	t_level_map_point_2d get_obelisk_artifact_position(t_obelisk_color color) const;
@@ -269,7 +273,7 @@ public:
 	{
 		m_is_game_over = is_game_over;
 	}
-	void add_turn_time(unsigned long time)
+	void add_turn_time(int time)
 	{
 		m_turn_time += time;
 	}
@@ -450,7 +454,7 @@ public:
 	}
 	bool is_blocked(t_adv_map_point const& point) const
 	{
-		return get_adv_tile(point).is_blocked(point.on_bridge);
+		return m_tiles.get(point).is_blocked(point.on_bridge);
 	}
 	bool is_blocked(t_adv_map_point const& point, t_direction direction) const;
 	// Whether something at the two cells beside a diagonal step stands in its way.
@@ -742,7 +746,7 @@ private:
 	t_placed_event_vector                 m_placed_events;
 	std::vector<t_counted_ptr<t_player> > m_players;
 	t_difficulty                          m_difficulty;
-	char                                  m_unknown_650[4];
+	t_creature_type                       m_month_creature; // the wandering armies of this month
 	t_scenario_cut_scene_info             m_prologue;
 	bool                                  m_is_recording_events;
 	char                                  m_unknown_66d[0x17];

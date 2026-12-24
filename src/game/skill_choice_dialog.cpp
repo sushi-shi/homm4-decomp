@@ -2,7 +2,6 @@
 
 #include "skill_choice_dialog.h"
 
-#include <iostream>
 #include <string>
 
 #include "adventure_map.h"
@@ -12,6 +11,7 @@
 #include "bitmap_layer_window.h"
 #include "button.h"
 #include "button_cache.h"
+#include "enum_operators.h"
 #include "external_string.h"
 #include "font.h"
 #include "format_string.h"
@@ -33,6 +33,8 @@
 #include "text_window.h"
 #include "toggle_button.h"
 #include "va.h"
+
+#include <iostream>
 
 DATA(0x00ac3d78)
 static t_bitmap_group_cache k_skill_choice_bitmaps("dialog.choose_skill");
@@ -195,50 +197,56 @@ t_skill_choice_dialog::t_skill_choice_dialog(t_hero& hero, t_window* parent, t_a
 VA(0x00850be0, 0x36d)
 void t_skill_choice_dialog::set_skill_icons(t_skill_mastery const* skills)
 {
-	int column_counts[k_row_count] = { 0, 0, 0, 0, 0 };
-	int rows[k_primary_skill_count];
-	int row_count = 0;
-	int column;
-	int i;
+	int          column_counts[k_row_count];
+	int          rows[k_primary_skill_count];
+	int          row_count;
+	int          row;
+	int          column;
+	t_skill_type skill;
 
-	memset(rows, -1, sizeof(rows));
-	for (i = 0; i < k_skill_type_count; i++)
+	memset(column_counts, 0, sizeof(column_counts));
+	for (skill = static_cast<t_skill_type>(0); skill < k_primary_skill_count; enum_incr(skill))
+		rows[skill] = -1;
+	row_count = 0;
+	for (skill = static_cast<t_skill_type>(0); skill < k_skill_type_count; enum_incr(skill))
 	{
-		t_skill_mastery mastery = skills[i];
+		t_skill_mastery mastery = skills[skill];
 
 		if (mastery == k_mastery_none)
 			continue;
 
-		int& row = rows[get_primary_skill(t_skill_type(i))];
+		int primary = get_primary_skill(skill);
 
-		if (row == -1)
+		if (rows[primary] == -1)
 		{
 			if (row_count == k_row_count)
 				continue;
-			row = row_count;
+			rows[primary] = row_count;
 			column_counts[row_count++] = 0;
 		}
+		row = rows[primary];
 		column = column_counts[row]++;
 		if (column >= k_column_count)
 			continue;
 
 		t_skill_icon* icon = m_icons[row][column];
 
-		icon->set_skill(t_skill(t_skill_type(i), mastery));
+		icon->set_skill(t_skill(skill, mastery));
 		icon->set_visible(true);
-		if (i == m_choice.type)
+		if (skill == m_choice.type)
 		{
-			t_screen_point point = icon->to_parent(icon->get_screen_rect().top_left());
+			t_screen_point point = icon->get_screen_rect().top_left();
 
+			point = icon->to_parent(point);
 			point += m_bitmaps->find("skill_location_highlight")->get_rect().top_left();
 			point -= m_bitmaps->find("skill_1")->get_rect().top_left();
 			m_highlight->move(point);
 		}
 	}
-	for (i = 0; i < k_row_count; i++)
+	for (row = 0; row < k_row_count; row++)
 	{
-		for (column = column_counts[i]; column < k_column_count; column++)
-			m_icons[i][column]->set_visible(false);
+		for (column = column_counts[row]; column < k_column_count; column++)
+			m_icons[row][column]->set_visible(false);
 	}
 }
 
@@ -247,27 +255,32 @@ void t_skill_choice_dialog::set_skill(t_skill const& skill)
 {
 	t_skill_mastery      masteries[k_skill_type_count];
 	std::vector<t_skill> skills;
-	int                  i;
+	t_skill_type         type;
 
 	m_choice = skill;
-	for (i = 0; i < k_skill_type_count; i++)
-		masteries[i] = m_hero->get_skill(t_skill_type(i));
+	for (type = static_cast<t_skill_type>(0); type < k_skill_type_count; enum_incr(type))
+		masteries[type] = m_hero->get_skill(type);
 	if (skill.type == k_skill_none)
 		m_highlight->set_visible(false);
 	else
 		masteries[skill.type] = skill.mastery;
-	for (i = 0; i < k_skill_type_count; i++)
+	for (type = static_cast<t_skill_type>(0); type < k_skill_type_count; enum_incr(type))
 	{
-		if (masteries[i] > k_mastery_none)
-			skills.push_back(t_skill(t_skill_type(i), masteries[i]));
+		if (masteries[type] > k_mastery_none)
+			skills.push_back(t_skill(type, masteries[type]));
 	}
 
 	t_hero_class hero_class = m_hero->get_class();
 	t_hero_class new_class = get_best_class(skills);
 
-	if (new_class != hero_class && new_class >= k_hero_class_basic_count
-	    && get_class_weight(new_class, skills) > get_class_weight(hero_class, skills))
-		hero_class = new_class;
+	if (new_class != hero_class && new_class >= k_hero_class_basic_count)
+	{
+		int weight = get_class_weight(hero_class, skills);
+		int new_weight = get_class_weight(new_class, skills);
+
+		if (new_weight > weight)
+			hero_class = new_class;
+	}
 
 	std::string text;
 	int         level = m_hero->get_level() + 1;

@@ -178,7 +178,6 @@ void t_network_setup::t_player_panel::initialize_frame_names()
 	}
 }
 
-// Not exact: the exception of the put in the loop is made by a call; the budget of ours has 1 too much.
 VA(0x006e8c20, 0x27b)
 bool t_network_setup::t_player_panel::write(std::streambuf& stream) const
 {

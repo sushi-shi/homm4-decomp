@@ -151,6 +151,7 @@ protected:
 };
 
 void                           launch_new_game(t_counted_ptr<t_adventure_map> map);
+void                           launch_saved_game(t_counted_ptr<t_adventure_map> map);
 // Starts the program that finds games on the Internet, and ends this one.
 void launch_gamespy_arcade();
 

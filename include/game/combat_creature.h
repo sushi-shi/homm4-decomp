@@ -149,7 +149,6 @@ public:
 	t_combat_creature(t_battlefield& battlefield); // for a saved game
 	t_combat_creature(t_battlefield& battlefield, t_creature_stack* stack, int place, t_creature_array const* army, double scale,
 	                  bool defender);
-	virtual ~t_combat_creature();
 
 	// of t_abstract_target and t_has_defense
 	virtual float get_defense_bonus(bool ranged) const;
@@ -538,6 +537,8 @@ public:
 	void                     set_cheating(t_cheating_state state)
 	{
 		m_cheating_state = state;
+		if (state != k_cheating_none && m_shots < 10)
+			m_shots = 10;
 	}
 	void                     set_default_spell(t_spell spell)
 	{
@@ -558,9 +559,15 @@ public:
 	{
 		m_has_leeched = leeched;
 	}
-	void                     set_magic_leech_client(t_counted_ptr<t_combat_creature> client);
+	void                     set_magic_leech_client(t_counted_ptr<t_combat_creature> client)
+	{
+		m_magic_leech_client = client;
+	}
 	void                     set_martyr_protector(t_counted_ptr<t_combat_creature> protector);
-	void                     set_melee_action(t_counted_ptr<t_combat_ai_melee_action> action);
+	void                     set_melee_action(t_counted_ptr<t_combat_ai_melee_action> action)
+	{
+		m_ai_melee_action = action;
+	}
 	void                     set_normal_alpha(int alpha)
 	{
 		m_normal_alpha = alpha;
@@ -609,9 +616,7 @@ private:
 	// Whether the spell would be active with one spell more and one less.
 	bool consider_active(t_spell spell, t_spell added, t_spell removed) const
 	{
-		if (added == spell)
-			return true;
-		return is_active(spell) && removed != spell;
+		return added == spell || is_active(spell) && removed != spell;
 	}
 	virtual void do_update_original_army(t_creature_array** armies);
 	int  get_damage_done_limit(bool ranged) const;

@@ -115,7 +115,7 @@ protected:
 	void           divide_clicked(t_button* button);
 	void           enter_town();
 	void           fade_in(t_town_building building, bool at_once);
-	t_screen_point get_background_origin() const; // in this window
+	t_screen_point get_interface_origin() const; // in this window
 	int            get_load_time(t_town* town);
 	int            get_recruitment_discount() const; // in percent
 	void           hire_hero(t_button* button);

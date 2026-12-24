@@ -1614,3 +1614,16 @@ rva	kind	unit	name
 0x57afe4	data	-	??_7t_army_dialog_town@@6Bt_drag_artifact_source_holder@@@
 0x57b000	data	-	??_7t_army_dialog_town@@6Bt_bitmap_layer_window@@@
 0x699e08	data	army_dialog_base	_k_tile_size
+0x57b124	data	-	??_7t_army_dialog_garrison@@6Bt_bitmap_layer_window@@@
+0x57b108	data	-	??_7t_army_dialog_garrison@@6Bt_drag_artifact_source_holder@@@
+0x57b0ec	data	-	??_7t_army_dialog_garrison@@6Bt_adventure_frame_listener@@@
+0x699bac	data	-	?_Nil@?$_Tree@V?$t_counted_ptr@Vt_army@@@@U?$pair@$$CBV?$t_counted_ptr@Vt_army@@@@V1@@std@@U_Kfn@?$map@V?$t_counted_ptr@Vt_army@@@@V1@U?$less@V?$t_counted_ptr@Vt_army@@@@@std@@V?$allocator@V?$t_counted_ptr@Vt_army@@@@@3@@3@U?$less@V?$t_counted_ptr@Vt_army@@@@@3@V?$allocator@V?$t_counted_ptr@Vt_army@@@@@3@@std@@1PAU_Node@12@A
+0x699ba8	data	-	?_Nilrefs@?$_Tree@V?$t_counted_ptr@Vt_army@@@@U?$pair@$$CBV?$t_counted_ptr@Vt_army@@@@V1@@std@@U_Kfn@?$map@V?$t_counted_ptr@Vt_army@@@@V1@U?$less@V?$t_counted_ptr@Vt_army@@@@@std@@V?$allocator@V?$t_counted_ptr@Vt_army@@@@@3@@3@U?$less@V?$t_counted_ptr@Vt_army@@@@@3@V?$allocator@V?$t_counted_ptr@Vt_army@@@@@3@@std@@1IA
+0x12b610	function	army_dialog	??_E?$t_bound_handler_1@Vt_army_dialog@@PAVt_button@@@@W7AEPAXI@Z
+0x12b630	function	army_dialog	??_E?$t_bound_handler_1@Vt_army_dialog@@PAVt_army@@@@W7AEPAXI@Z
+0x12b640	function	army_dialog	??_E?$t_bound_handler_1@Vt_army_dialog@@H@@W7AEPAXI@Z
+0x57ad08	data	-	??_7t_army_dialog@@6Bt_drag_artifact_source_holder@@@
+0x57acec	data	-	??_7t_army_dialog@@6Bt_adventure_frame_listener@@@
+0x699ba0	data	army_dialog	_k_tile_size
+0x12b650	function	army_dialog	??_E?$t_bound_handler@Vt_army_dialog@@@@W7AEPAXI@Z
+0x12b660	function	army_dialog	??_E?$t_bound_handler_2@Vt_army_dialog@@ABUt_drag_drop_validate_data@t_creature_array_window@@AA_N@@W7AEPAXI@Z

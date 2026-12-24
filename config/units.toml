@@ -1543,3 +1543,13 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "obelisk_marker"
 source = "src/game/obelisk_marker.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "weekly_generator"
+source = "src/game/weekly_generator.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_windmill"
+source = "src/game/adv_windmill.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

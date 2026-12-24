@@ -63,6 +63,7 @@ public:
 	{
 	}
 
+	t_screen_point                     get_dialog_bottom(t_level_map_point_2d const& point) const; // for a visitor at the point
 	int                                get_major_subtype() const;
 	std::string                        get_text(std::string const& key) const; // from the table of the kind of object
 	t_qualified_adv_object_type const& get_type() const;

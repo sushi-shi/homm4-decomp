@@ -70,6 +70,10 @@ public:
 	void close_click_result(t_button* button, int result);
 	void close_with_default_result();
 	void open(bool unknown);
+	void open(t_screen_point point, bool center_horizontal, t_vertical_alignment vertical_alignment, bool unknown)
+	{
+		open(point, get_parent()->get_client_rect(), center_horizontal, vertical_alignment, unknown);
+	}
 	void open(t_screen_point point, t_screen_rect const& limits, bool center_horizontal,
 	          t_vertical_alignment vertical_alignment, bool unknown);
 	void set_default_result(int result);

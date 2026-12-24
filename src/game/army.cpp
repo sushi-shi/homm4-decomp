@@ -694,8 +694,6 @@ void t_army::take_events(t_events& events)
 }
 
 // Retail bug: the radius of the patrol that a map gives is lost, the army always gets 3.
-//
-// Evidence: 98.80%. The instructions agree, but this and the creature array stand in each other's register.
 VA(0x00523a30, 0x525)
 bool t_army::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 {
@@ -745,9 +743,9 @@ bool t_army::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 		{
 			set_patrol_type((t_patrol_type)(get<char>(stream) + 1));
 			set_patrol_radius(get<char>(stream));
-			if (m_patrol_radius < 0)
+			if (get_patrol_radius() < 0)
 				set_patrol_type(k_patrol_none);
-			if (m_patrol_type == k_patrol_radius)
+			if (get_patrol_type() == k_patrol_radius)
 				set_patrol_radius(3);
 		}
 	}
@@ -841,8 +839,7 @@ bool t_army::preplacement(t_adventure_map& map, int player_number)
 	return t_creature_array::preplacement(map, player_number, player);
 }
 
-// Evidence: 89.36%. The game keeps the object that floats on the stack; ours keeps it in a register, and the registers after
-// it differ.
+// Evidence: 99.94%. In the number of the tile two additions stand in the other order.
 VA(0x005243a0, 0x268)
 void t_army::initialize(t_adventure_map& map)
 {
@@ -865,7 +862,7 @@ void t_army::initialize(t_adventure_map& map)
 		set_direction(k_direction_southeast);
 	else
 		set_direction(k_direction_southwest);
-	if (map.get_adv_tile(get_position()).has_ramp())
+	if (map.get_adv_tile(t_level_map_point_2d(get_position())).has_ramp())
 	{
 		t_adv_map_point position = get_position();
 
@@ -1084,7 +1081,6 @@ bool t_army::process_timed_events(t_adventure_map& map, bool new_day)
 	return result;
 }
 
-// Evidence: 91.36%. The game computes the address of the creature array twice; ours keeps the first one, which costs a register.
 VA(0x00524eb0, 0x315)
 bool t_army::process_continuous_events(t_adventure_map& map)
 {
@@ -1104,7 +1100,7 @@ bool t_army::process_continuous_events(t_adventure_map& map)
 
 		t_abstract_script_action const& script = event->get_script();
 
-		script.execute(t_script_context_army(&map, this, get_owner(), 0, 0, &get_position(), 0));
+		script.execute(t_script_context_army(&map, &get_creatures(), get_owner(), 0, 0, &get_position(), 0));
 		if (map.is_game_over())
 			return false;
 		get_adventure_frame()->update();
@@ -1119,7 +1115,7 @@ bool t_army::process_continuous_events(t_adventure_map& map)
 	{
 		t_hero* hero = (*this)[i].get_hero();
 
-		if (hero != 0 && hero->process_continuous_events(map, this, get_owner(), &get_position()))
+		if (hero != 0 && hero->process_continuous_events(map, &get_creatures(), get_owner(), &get_position()))
 		{
 			get_adventure_frame()->update_army(this);
 			result = true;

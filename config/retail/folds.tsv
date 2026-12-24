@@ -268,6 +268,7 @@ rva	name	reason
 0xa9cd0	??Zt_map_point_2d@@QAEAAU0@ABU0@@Z	equal bodies and references; the copy that was kept stands in adventure_frame
 0xc7190	??0?$t_cached_ptr@Vt_bitmap_group@@@@QAE@ABV0@@Z	equal bodies and references; the copy that was kept stands in adventure_frame
 0xca350	??1t_bitmap_group_24@@QAE@XZ	equal bodies and references; the copy that was kept stands in abstract_adv_actor
+0xd01b0	??1t_continuous_event@@UAE@XZ	equal bodies and references; the copy that was kept stands in adventure_map
 0xd8740	?get_current_player@t_adventure_map@@QAEAAVt_player@@XZ	the one for a map that may be changed; the same code as the const one
 0xdf900	?get_mapped_hero@t_adventure_map@@QBEPBVt_hero@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	the overload for a constant object; equal bodies in one unit
 0xdf970	?get_mapped_town@t_adventure_map@@QAEPAVt_town@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	the overload for a variable object; equal bodies in one unit

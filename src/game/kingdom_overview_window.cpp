@@ -1,0 +1,1362 @@
+// The window with the armies, the heroes and the towns of a player and with what they earn.
+#include "precompiled.h"
+
+#include "kingdom_overview_window.h"
+
+#include "abbreviate_number.h"
+#include "abstract_adventure_map.h"
+#include "adventure_frame.h"
+#include "adventure_map.h"
+#include "adventure_map_window.h"
+#include "army.h"
+#include "army_array.h"
+#include "bitmap_group_cache.h"
+#include "bitmap_layer.h"
+#include "bitmap_layer_window.h"
+#include "blacksmith_window.h"
+#include "buffer_window.h"
+#include "building_traits.h"
+#include "button.h"
+#include "button_cache.h"
+#include "cached_grail_data_source.h"
+#include "caravan.h"
+#include "caravan_set.h"
+#include "convert_16_bit.h"
+#include "creature_array.h"
+#include "creature_array_window.h"
+#include "creature_rings.h"
+#include "creature_stack.h"
+#include "creature_traits.h"
+#include "dib_section.h"
+#include "external_string.h"
+#include "font.h"
+#include "format_string.h"
+#include "get_artifact_damage_modifier.h"
+#include "handler.h"
+#include "hero.h"
+#include "interface_help.h"
+#include "keyword_replacer.h"
+#include "luck_icon_window.h"
+#include "material_array.h"
+#include "material_keywords.h"
+#include "micro_map_window.h"
+#include "mini_map_renderer.h"
+#include "morale_icon_window.h"
+#include "options.h"
+#include "ownable_garrisonable_adv_object.h"
+#include "paint_surface.h"
+#include "player.h"
+#include "scrollbar.h"
+#include "simple_dialog.h"
+#include "skill.h"
+#include "skill_properties.h"
+#include "spellbook_window.h"
+#include "standard_fonts.h"
+#include "text_window.h"
+#include "toggle_button.h"
+#include "town.h"
+#include "town_list.h"
+#include "town_list_bitmaps.h"
+#include "adv_object_list_image.h"
+#include "town_window.h"
+
+#include "va.h"
+
+#include <math.h>
+#include <string>
+#include <vector>
+
+DATA(0x00abde10)
+extern t_external_string const k_text_day("day.text");
+DATA(0x00abde08)
+static t_bitmap_group_cache const k_kingdom_overview_layout_bitmaps("dialog.kingdom_overview.layout");
+DATA(0x00abde00)
+static t_bitmap_group_cache const k_army_list_bitmaps("dialog.kingdom_overview.army_list");
+DATA(0x00abddf8)
+static t_bitmap_group_cache const k_hero_list_bitmaps("dialog.kingdom_overview.hero_list");
+DATA(0x00abddf0)
+static t_bitmap_group_cache const k_town_list_bitmaps("dialog.kingdom_overview.town_list");
+DATA(0x00abddd8)
+static t_external_string const k_text_title("kingdom_overview_title.misc");
+DATA(0x00abddc0)
+static t_external_string const k_text_army_list("kingdom_overview_army_list.misc");
+DATA(0x00abdda8)
+static t_external_string const k_text_hero_list("kingdom_overview_hero_list.misc");
+DATA(0x00abdd90)
+static t_external_string const k_text_town_list("kingdom_overview_town_list.misc");
+DATA(0x00abdd78)
+static t_external_string const k_text_garrison("kingdom_overview_garrison.misc");
+DATA(0x00abdd60)
+static t_external_string const k_text_hire("kingdom_overview_hire.misc");
+DATA(0x00abdd48)
+static t_external_string const k_text_gold("kingdom_overview_gold.misc");
+
+namespace
+{
+	int const k_ring_rows = 3;
+	int const k_ring_columns = 3;
+
+	DATA(0x00a702f8)
+	char const* g_ring_names[k_ring_rows][k_ring_columns] = {
+		{"top_left", "top", "top_right"},
+		{"left", "middle", "right"},
+		{"bottom_left", "bottom", "bottom_right"},
+	};
+
+	struct t_ring_position
+	{
+		int row;
+		int column;
+	};
+
+	DATA(0x0098a740)
+	t_ring_position const k_ring_positions[] = {{1, 0}, {1, 1}, {1, 1}, {1, 1}, {1, 1}, {1, 2}};
+
+	int const k_ring_count = sizeof(k_ring_positions) / sizeof(k_ring_positions[0]);
+
+	// The creatures that a town can hire, in a row of rings.
+	class t_town_creature_window : public t_window
+	{
+	public:
+		t_town_creature_window(t_screen_point const& point, std::vector<t_creature_type> creatures, t_window* parent);
+	};
+}
+
+VA(0x00751900, 0x507)
+t_town_creature_window::t_town_creature_window(t_screen_point const& point, std::vector<t_creature_type> creatures,
+                                               t_window* parent)
+	: t_window(t_screen_rect(point, t_screen_point(0, 0)), k_invisible, parent)
+{
+	t_cached_ptr<t_bitmap_group> rings = g_creature_rings.get();
+	t_bitmap_layer const*        layers[k_ring_rows][k_ring_columns];
+	t_bitmap_layer const*        highlights[k_ring_rows][k_ring_columns];
+	std::string                  name;
+	int                          row;
+	int                          column;
+	int                          i;
+
+	for (row = 0; row < k_ring_rows; row++)
+	{
+		for (column = 0; column < k_ring_columns; column++)
+		{
+			name = g_ring_names[row][column];
+			layers[row][column] = rings->find(name);
+			name += "_highlight";
+			highlights[row][column] = rings->find(name);
+		}
+	}
+
+	t_screen_rect portrait_rect = rings->find("portrait")->get_rect();
+	int           x = layers[1][0]->get_width() / 2;
+
+	for (i = 0; i < k_ring_count; i++)
+	{
+		t_bitmap_layer const* layer = layers[k_ring_positions[i].row][k_ring_positions[i].column];
+		t_screen_point        origin(x, 0);
+		t_screen_point        offset = -layer->get_rect().top_left();
+		t_screen_point        position = portrait_rect.top_left() + origin + offset;
+
+		t_bitmap_layer_window* window = new t_bitmap_layer_window(t_cached_ptr<t_bitmap_layer>(), position, this, true);
+
+		if (i < creatures.size())
+		{
+			window->set_bitmap(get_creature_portrait(creatures[i], 52), false);
+			window->set_help_balloon_text(get_creature_name(creatures[i], -1, false, false));
+		}
+		new t_bitmap_layer_window(layer, origin + offset, this, true);
+		x += layer->get_width();
+	}
+	set_size_from_children();
+}
+
+// A small map that shows a place without the frame around the view.
+class t_center_map_window : public t_window, public t_mini_map_renderer
+{
+public:
+	t_center_map_window(t_abstract_adventure_map const& adventure_map, t_screen_rect const& rect,
+	                    t_adventure_map_window* adventure_map_window, t_window* parent);
+
+	virtual void paint(t_paint_surface& surface);
+
+protected:
+	virtual t_shared_ptr<t_abstract_bitmap<unsigned short> > create_back_buffer(t_screen_point const& size);
+	virtual void                                             on_rect_dirtied(t_screen_rect const& rect);
+	virtual void                                             on_size_change(t_screen_rect const& rect);
+	virtual void                                             on_view_level_changed(int level);
+	virtual void                                             on_view_resized(t_screen_point const& size);
+
+	t_counted_ptr<t_adventure_map_window>        m_adventure_map_window;
+	t_shared_ptr<t_dib_section<unsigned short> > m_back_buffer;
+	bool                                         m_is_dragging;
+};
+
+VA(0x00751e10, 0xcc)
+t_center_map_window::t_center_map_window(t_abstract_adventure_map const& adventure_map, t_screen_rect const& rect,
+                                         t_adventure_map_window* adventure_map_window, t_window* parent)
+	: t_window(k_opaque, parent), t_mini_map_renderer(adventure_map, adventure_map_window->get_frame()->get_team_view()),
+	  m_adventure_map_window(adventure_map_window)
+{
+	init(rect);
+	resize(rect.size());
+	m_is_dragging = false;
+}
+
+void t_center_map_window::paint(t_paint_surface& surface)
+{
+	update(surface.get_rect());
+	surface.draw_direct(t_screen_point(0, 0), *m_back_buffer, m_back_buffer->get_rect());
+}
+
+VA(0x00751fc0, 0x1b1)
+t_shared_ptr<t_abstract_bitmap<unsigned short> > t_center_map_window::create_back_buffer(t_screen_point const& size)
+{
+	m_back_buffer = new t_dib_section<unsigned short>(size.x, size.y, g_red_16_bit_mask, g_green_16_bit_mask, g_blue_16_bit_mask);
+	return m_back_buffer;
+}
+
+void t_center_map_window::on_rect_dirtied(t_screen_rect const& rect)
+{
+	invalidate(rect);
+}
+
+void t_center_map_window::on_size_change(t_screen_rect const& rect)
+{
+	resize(rect.size());
+}
+
+void t_center_map_window::on_view_level_changed(int level)
+{
+}
+
+void t_center_map_window::on_view_resized(t_screen_point const& size)
+{
+}
+
+VA(0x00752180, 0x1739)
+t_kingdom_overview_window::t_kingdom_overview_window(t_window* parent, t_adventure_frame* frame, t_player* player)
+	: t_window(k_invisible, parent), t_adventure_frame_listener(frame)
+{
+	t_screen_rect rect;
+
+	m_player = player;
+	m_map_window = frame->get_map_window();
+	m_layout = k_kingdom_overview_layout_bitmaps.get();
+
+	t_screen_rect parent_rect = m_parent->get_client_rect();
+
+	rect = m_layout->get_rect();
+	rect += (parent_rect.size() - rect.size()) / 2;
+	init(rect);
+
+	t_bitmap_layer const* layer;
+
+	layer = m_layout->find("background");
+	new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+
+	t_text_window* text_window;
+
+	rect = m_layout->find("title")->get_rect();
+	text_window = new t_text_window(get_font(rect.height()), rect, this, "", t_pixel_24(0, 0, 0), false, false);
+	text_window->set_text(k_text_title);
+	text_window->set_center_horizontal(true);
+
+	std::string             name;
+	int                     day = frame->get_map()->get_day();
+	t_material_array const& funds = player->get_funds();
+	t_material_array        income = player->get_income(day);
+	t_help_block const&     material_help = get_help_block("material_display");
+	int                     i;
+
+	for (i = 0; i < k_material_count; i++)
+	{
+		std::string            income_text;
+		layer = m_layout->find(g_material_keywords[i]);
+		t_bitmap_layer_window* window = new t_bitmap_layer_window(layer, t_screen_point(0, 0),
+		                                                          this, true);
+
+		window->set_help_balloon_text(g_material_keywords[i]);
+		set_help(window, material_help, g_material_keywords[i]);
+		player->get_income_text(day, i, income_text);
+		window->set_right_click_text(income_text);
+		name = format_string("%s_owned", g_material_keywords[i]);
+		rect = m_layout->find(name)->get_rect();
+		text_window = new t_text_window(get_font(rect.height()), rect, this, "", t_pixel_24(0, 0, 0), false, false);
+		text_window->set_text(abbreviate_number(funds[i], *text_window->get_font(), text_window->get_width()));
+		text_window->set_center_horizontal(true);
+		name = format_string("%s_earned", g_material_keywords[i]);
+		rect = m_layout->find(name)->get_rect();
+		text_window = new t_text_window(get_font(rect.height()), rect, this, "", t_pixel_24(0, 0, 0), false, false);
+
+		std::string text;
+
+		text = format_string("%s/%s", abbreviate_number(income[i], *text_window->get_font(), text_window->get_width()).c_str(),
+		                     k_text_day.c_str());
+		text_window->set_text(text);
+		text_window->set_center_horizontal(true);
+	}
+
+	t_help_block const& help = get_help_block("kingdom_overview");
+	t_button*           button;
+
+	button = create_blacksmith_button("army_list", m_layout, this);
+	button->set_click_handler(bound_handler(*this, &t_kingdom_overview_window::army_list_click));
+	set_help(button, help, "army_list");
+	button = create_blacksmith_button("hero_list", m_layout, this);
+	button->set_click_handler(bound_handler(*this, &t_kingdom_overview_window::hero_list_click));
+	set_help(button, help, "hero_list");
+	button = create_blacksmith_button("town_list", m_layout, this);
+	button->set_click_handler(bound_handler(*this, &t_kingdom_overview_window::town_list_click));
+	set_help(button, help, "town_list");
+	rect = m_layout->find("close_button")->get_rect();
+	button = new t_button(g_ok_button.get(), rect.top_left(), this, "");
+	button->set_click_handler(bound_handler(*this, &t_kingdom_overview_window::close_click));
+	set_help(button, help, "close");
+	button->add_hotkey(t_key_event(k_key_enter, 0));
+	rect = m_layout->find("scrollbar")->get_rect();
+	m_scrollbar = new t_scrollbar(rect.top_left(), rect.height(), this, 0, 0, true);
+	m_scrollbar->set_position(0);
+	m_scrollbar->set_limits(0, 0);
+	create_army_list_screen();
+	create_hero_list_screen();
+	create_town_list_screen();
+	hide_army_list_screen();
+	hide_hero_list_screen();
+	show_town_list_screen(0);
+	m_scrollbar->set_position(0);
+}
+
+VA(0x00753b20, 0x286)
+void t_kingdom_overview_window::create_army_list_screen()
+{
+	t_screen_rect rect = m_layout->find("views")->get_rect();
+	t_bitmap_layer const* layer;
+	int           i;
+
+	m_army_layout = k_army_list_bitmaps.get();
+	m_army_list_window = new t_window(rect, k_invisible, this);
+	m_army_list_window->set_visible(false);
+	m_first_visible_army = 0;
+	m_selected_army = 0;
+
+	t_army_array& armies = *m_player->get_armies();
+
+	for (i = 0; i < armies.size(); i++)
+		create_army_frame(armies[i], i);
+	layer = m_army_layout->find("army_frame_highlight");
+	m_army_highlight = new t_bitmap_layer_window(layer, t_screen_point(0, 0),
+	                                             m_army_list_window, true);
+}
+
+VA(0x00753db0, 0xa43)
+void t_kingdom_overview_window::create_army_frame(t_army* army, int index)
+{
+	t_creature_array*      creatures = army;
+	t_creature_stack&      leader = creatures->get_leader();
+	t_screen_rect          portrait_rect = m_army_layout->find("portrait")->get_rect();
+	t_handler_1<t_button*> handler;
+	t_screen_rect          rect = m_army_layout->find("army_1")->get_rect();
+	t_window*              frame = new t_window(rect, k_invisible, m_army_list_window);
+	t_screen_point         origin(0, 0);
+
+	m_army_frames.push_back(frame);
+	create_army_leader_frame(frame, army);
+
+	t_bitmap_layer const* layer = m_army_layout->find("army_leader");
+
+	new t_bitmap_layer_window(layer, origin, frame, true);
+
+	t_button* button = new t_button(portrait_rect.top_left(), frame);
+
+	layer = leader.get_portrait(52, false);
+
+	t_bitmap_layer_window* image = new t_bitmap_layer_window(layer, origin, button, true);
+
+	image->set_help_balloon_text(leader.get_name(false, -1));
+	button->set_released_image(image);
+	handler = add_2nd_argument(
+		add_2nd_argument(bound_handler(*this, &t_kingdom_overview_window::army_leader_clicked), army), index);
+	button->set_click_handler(handler);
+	button->set_double_click_handler(
+		add_2nd_argument(bound_handler(*this, &t_kingdom_overview_window::army_leader_double_clicked), army));
+	button->enable(true);
+	button->update_size();
+	layer = m_army_layout->find("frame");
+	new t_bitmap_layer_window(layer, origin, frame, true);
+	layer = m_army_layout->find("ring_background");
+	new t_bitmap_layer_window(layer, origin, frame, true);
+	rect = m_army_layout->find("garrison_rings")->get_rect();
+
+	t_creature_array_window* creature_window = new t_creature_array_window(
+		rect.top_left(), creatures, t_creature_array_window::k_layout_single, 0, frame, m_frame, false, true);
+
+	creature_window->set_allow_drags(m_frame->can_act());
+
+	t_bitmap_layer* marker = m_army_layout->find("marker");
+
+	rect = marker->get_rect();
+	marker->offset(-rect.top_left());
+
+	t_adventure_map*     map = m_frame->get_map();
+	t_level_map_point_2d position = army->get_position();
+
+	rect = m_army_layout->find("map")->get_rect();
+	button = new t_button(rect.top_left(), frame);
+
+	t_screen_rect        map_rect(0, 0, rect.width(), rect.height());
+	t_center_map_window* map_window = new t_center_map_window(*map, map_rect, m_map_window, button);
+
+	map_window->set_view_level(position.level);
+	button->set_released_image(map_window);
+	button->set_click_handler(handler);
+	button->enable(true);
+	button->update_size();
+
+	t_screen_rect tile_rect = map_window->get_tile_rect(position);
+
+	new t_bitmap_layer_window(marker, tile_rect.top_left(), map_window, true);
+}
+
+// Shows the part of the image of a bar that the value makes of the maximum.
+static void set_bar_height(int value, int maximum, t_window* bar, t_window* image, t_window* window)
+{
+	int           height = image->get_height();
+	int           bar_height = value * height / maximum;
+	t_screen_rect rect = bar->get_screen_rect();
+
+	if (bar_height > height)
+		bar_height = height;
+	rect.top = rect.bottom - bar_height;
+	bar->move_screen_rect(rect, false);
+}
+
+VA(0x00754800, 0x4cd)
+void t_kingdom_overview_window::create_army_leader_frame(t_window* frame, t_army* army)
+{
+	t_creature_array* creatures = army;
+
+	creatures->get_leader().get_const_hero();
+
+	t_screen_rect rect;
+	int           movement = army->get_movement();
+
+	if (movement < army->get_next_step_cost())
+		movement = 0;
+
+	t_bitmap_layer const* layer = m_army_layout->find("move_bar");
+
+	rect = layer->get_rect();
+
+	t_window* window = new t_window(rect, k_transparent, frame);
+	t_window* bar = new t_window(rect - rect.top_left(), k_invisible, window);
+	t_window* image = new t_bitmap_layer_window(layer, t_screen_point(0, 0), bar, false);
+
+	set_bar_height(movement, 1500, bar, image, window);
+
+	double minimum = log(100.0);
+	int    strength = (log(army->get_creatures().get_experience_value()) - minimum) * 1000.0;
+	int    maximum = (log(18000.0) - minimum) * 1000.0;
+
+	layer = m_army_layout->find("mana_bar");
+	rect = layer->get_rect();
+	window = new t_window(rect, k_transparent, frame);
+	bar = new t_window(rect - rect.top_left(), k_invisible, window);
+	image = new t_bitmap_layer_window(layer, t_screen_point(0, 0), bar, false);
+	set_bar_height(strength, maximum, bar, image, window);
+}
+
+VA(0x00754cd0, 0x1f3)
+void t_kingdom_overview_window::show_army_list_screen(int position)
+{
+	if (position > m_army_frames.size())
+		return;
+	m_army_list_window->set_visible(true);
+	m_first_visible_army = position;
+
+	std::string name;
+	int         i = 0;
+	int         count = 0;
+
+	for (; i < m_army_frames.size(); i++)
+	{
+		if (i >= position && count < k_visible_armies)
+		{
+			count++;
+			name = format_string("army_%d", count);
+
+			t_screen_rect rect = m_army_layout->find(name)->get_rect();
+
+			m_army_frames[i]->move(rect.top_left());
+			m_army_frames[i]->set_visible(true);
+		}
+		else
+			m_army_frames[i]->set_visible(false);
+	}
+	if (m_army_frames.size() > k_visible_armies)
+	{
+		int size = m_army_frames.size();
+
+		m_scrollbar->set_handler(bound_handler(*this, &t_kingdom_overview_window::army_list_scrollbar_move));
+		m_scrollbar->set_limits(0, size - k_visible_armies);
+		m_scrollbar->set_visible(true);
+	}
+	else
+		m_scrollbar->set_visible(false);
+}
+
+VA(0x00754ed0, 0xd)
+void t_kingdom_overview_window::army_list_scrollbar_move(t_scrollbar* scrollbar, int position)
+{
+	show_army_list_screen(position);
+}
+
+VA(0x00754ee0, 0x1fe0)
+void t_kingdom_overview_window::create_hero_list_screen()
+{
+	t_screen_rect          rect = m_layout->find("views")->get_rect();
+	t_help_block const&    help = get_help_block("army_screen");
+	t_help_block const&    shared_help = get_help_block("shared");
+	t_bitmap_layer const*  layer;
+	t_bitmap_layer_window* icon;
+	t_button*              button;
+	t_screen_point         origin(0, 0);
+
+	m_hero_layout = k_hero_list_bitmaps.get();
+	m_hero_list_window = new t_window(rect, k_invisible, this);
+	m_hero_list_window->set_visible(false);
+	m_first_visible_hero = 0;
+	m_selected_hero = 0;
+	layer = m_hero_layout->find("background");
+	m_hero_background = new t_bitmap_layer_window(layer, origin, m_hero_list_window, true);
+	create_skill_frames();
+	layer = m_hero_layout->find("skill_frame");
+	new t_bitmap_layer_window(layer, origin, m_hero_list_window, true);
+	layer = m_hero_layout->find("melee");
+	icon = new t_bitmap_layer_window(layer, origin, m_hero_list_window, true);
+	set_help(icon, shared_help, "damage");
+	rect = m_hero_layout->find("damage_text")->get_rect();
+	m_damage_text = new t_text_window(get_font(rect.height()), rect, m_hero_list_window, "", t_pixel_24(0, 0, 0), false, false);
+	m_damage_text->set_center_horizontal(true);
+	layer = m_hero_layout->find("hit_points");
+	icon = new t_bitmap_layer_window(layer, origin, m_hero_list_window, true);
+	set_help(icon, shared_help, "hit_points");
+	rect = m_hero_layout->find("health_text")->get_rect();
+	m_hit_points_text = new t_text_window(get_font(rect.height()), rect, m_hero_list_window, "", t_pixel_24(0, 0, 0), false,
+	                                      false);
+	m_hit_points_text->set_center_horizontal(true);
+	layer = m_hero_layout->find("spell_points");
+	icon = new t_bitmap_layer_window(layer, origin, m_hero_list_window, true);
+	set_help(icon, shared_help, "spell_points");
+	rect = m_hero_layout->find("spell_points_text")->get_rect();
+	m_spell_points_text = new t_text_window(get_font(rect.height()), rect, m_hero_list_window, "", t_pixel_24(0, 0, 0), false,
+	                                        false);
+	m_spell_points_text->set_center_horizontal(true);
+	layer = m_hero_layout->find("experience");
+	m_experience_icon = new t_bitmap_layer_window(layer, origin, m_hero_list_window, true);
+	set_help(m_experience_icon, shared_help, "experience");
+	rect = m_hero_layout->find("experience_text")->get_rect();
+	m_experience_text = new t_text_window(get_font(rect.height()), rect, m_hero_list_window, "", t_pixel_24(0, 0, 0), false,
+	                                      false);
+	m_experience_text->set_center_horizontal(true);
+	layer = m_hero_layout->find("speed");
+	icon = new t_bitmap_layer_window(layer, origin, m_hero_list_window, true);
+	set_help(icon, shared_help, "speed");
+	rect = m_hero_layout->find("speed_text")->get_rect();
+	m_speed_text = new t_text_window(get_font(rect.height()), rect, m_hero_list_window, "", t_pixel_24(0, 0, 0), false, false);
+	m_speed_text->set_center_horizontal(true);
+	layer = m_hero_layout->find("move");
+	icon = new t_bitmap_layer_window(layer, origin, m_hero_list_window, true);
+	set_help(icon, shared_help, "movement");
+	rect = m_hero_layout->find("movement_text")->get_rect();
+	m_movement_text = new t_text_window(get_font(rect.height()), rect, m_hero_list_window, "", t_pixel_24(0, 0, 0), false,
+	                                    false);
+	m_movement_text->set_center_horizontal(true);
+	rect = m_hero_layout->find("luck")->get_rect();
+	m_luck_window = new t_luck_icon_window(rect, m_hero_list_window);
+	rect = m_hero_layout->find("luck_text")->get_rect();
+	m_luck_text = new t_text_window(get_font(rect.height()), rect, m_hero_list_window, "", t_pixel_24(0, 0, 0), false, false);
+	m_luck_text->set_center_horizontal(true);
+	rect = m_hero_layout->find("morale")->get_rect();
+	m_morale_window = new t_morale_icon_window(rect, m_hero_list_window);
+	rect = m_hero_layout->find("morale_text")->get_rect();
+	m_morale_text = new t_text_window(get_font(rect.height()), rect, m_hero_list_window, "", t_pixel_24(0, 0, 0), false, false);
+	m_morale_text->set_center_horizontal(true);
+	button = create_blacksmith_button("bio", m_hero_layout, m_hero_list_window);
+	button->set_click_handler(bound_handler(*this, &t_kingdom_overview_window::hero_bio_clicked));
+	set_help(button, help, "biography");
+	button = create_blacksmith_button("spellbook", m_hero_layout, m_hero_list_window);
+	button->set_click_handler(bound_handler(*this, &t_kingdom_overview_window::hero_spellbook_clicked));
+	set_help(button, help, "spellbook");
+
+	t_army_array& armies = *m_player->get_armies();
+	int           index = 0;
+	int           i;
+	int           slot;
+
+	for (i = 0; i < armies.size(); i++)
+	{
+		t_army*           army = armies[i];
+		t_creature_array* creatures = army;
+
+		for (slot = 0; slot < t_creature_array::k_size; slot++)
+		{
+			t_hero* hero = (*creatures)[slot].get_hero();
+
+			if (hero != 0)
+			{
+				m_heroes.push_back(hero);
+				m_hero_armies.push_back(army);
+				create_hero_frame(hero, army->get_position(), index);
+				index++;
+			}
+		}
+	}
+
+	t_town_list*          towns = m_player->get_towns();
+	t_town_list::iterator town;
+
+	for (town = towns->begin(); town != towns->end(); ++town)
+	{
+		t_creature_array& creatures = (*town)->get_garrison();
+
+		for (slot = 0; slot < t_creature_array::k_size; slot++)
+		{
+			t_hero* hero = creatures[slot].get_hero();
+
+			if (hero != 0)
+			{
+				m_heroes.push_back(hero);
+				m_hero_armies.push_back(&creatures);
+				create_hero_frame(hero, (*town)->get_position(), index);
+				index++;
+			}
+		}
+	}
+
+	t_player::t_garrison_list const&          garrisons = m_player->get_garrisons();
+	t_player::t_garrison_list::const_iterator garrison;
+
+	for (garrison = garrisons.begin(); garrison != garrisons.end(); ++garrison)
+	{
+		t_creature_array& creatures = (*garrison)->get_garrison();
+
+		for (slot = 0; slot < t_creature_array::k_size; slot++)
+		{
+			t_hero* hero = creatures[slot].get_hero();
+
+			if (hero != 0)
+			{
+				m_heroes.push_back(hero);
+				m_hero_armies.push_back(&creatures);
+				create_hero_frame(hero, (*garrison)->get_position(), index);
+				index++;
+			}
+		}
+	}
+
+	t_caravan_set const&          caravans = m_player->get_caravans();
+	t_caravan_set::const_iterator caravan;
+
+	for (caravan = caravans.begin(); caravan != caravans.end(); ++caravan)
+	{
+		t_creature_array* creatures = *caravan;
+
+		for (slot = 0; slot < t_creature_array::k_size; slot++)
+		{
+			t_hero* hero = (*creatures)[slot].get_hero();
+
+			if (hero != 0)
+			{
+				t_level_map_point_2d position(-1, -1, 0);
+
+				m_heroes.push_back(hero);
+				m_hero_armies.push_back(creatures);
+				if ((*caravan)->has_arrived())
+					position = (*caravan)->get_destination()->get_position();
+				create_hero_frame(hero, position, index);
+				index++;
+			}
+		}
+	}
+	if (index != 0)
+		hero_portrait_clicked(0, 0);
+}
+
+VA(0x00756ec0, 0xc3b)
+void t_kingdom_overview_window::create_hero_frame(t_hero* hero, t_level_map_point_2d position, int index)
+{
+	t_screen_rect         portrait_rect = m_hero_layout->find("hero_portrait")->get_rect();
+	t_screen_rect         rect = m_hero_layout->find("hero_1")->get_rect();
+	t_window*             frame = new t_window(rect, k_invisible, m_hero_list_window);
+	t_button*             button = new t_button(portrait_rect.top_left(), frame);
+	t_toggle_button*      toggle_button;
+	t_bitmap_layer const* layer;
+	t_text_window*        text_window;
+	int                   count;
+	int                   i;
+	t_screen_point        origin(0, 0);
+
+	button->set_click_handler(
+		add_2nd_argument(bound_handler(*this, &t_kingdom_overview_window::hero_portrait_clicked), index));
+	button->set_double_click_handler(
+		add_2nd_argument(bound_handler(*this, &t_kingdom_overview_window::hero_portrait_double_clicked), index));
+	button->set_right_click_text(hero->get_biography());
+	layer = hero->get_portrait(52, false);
+	button->set_released_image(new t_bitmap_layer_window(layer, origin, button, true));
+	button->enable(true);
+	button->update_size();
+	button->set_help_balloon_text(hero->get_name(false, -1));
+	layer = m_hero_layout->find("portrait_released");
+	rect = layer->get_rect();
+	toggle_button = new t_toggle_button(rect.top_left(), frame, false);
+	toggle_button->set_released_image(new t_bitmap_layer_window(layer, -rect.top_left(), toggle_button, true));
+	layer = m_hero_layout->find("portrait_pressed");
+	toggle_button->set_pressed_image(new t_bitmap_layer_window(layer, -rect.top_left(), toggle_button, true));
+	toggle_button->enable(false);
+	m_hero_buttons.push_back(toggle_button);
+	m_hero_frames.push_back(frame);
+	m_hero_positions.push_back(position);
+	layer = m_hero_layout->find("name_scroll");
+	new t_bitmap_layer_window(layer, origin, frame, true);
+	layer = m_hero_layout->find("primary_skills_background");
+	new t_bitmap_layer_window(layer, origin, frame, true);
+	rect = m_hero_layout->find("hero_text")->get_rect();
+	text_window = new t_text_window(get_font(rect.height()), rect, frame, hero->get_name(false, -1), t_pixel_24(0, 0, 0), false,
+	                                false);
+	text_window->set_center_horizontal(true);
+
+	std::vector<t_skill> skills = hero->get_primary_skills();
+
+	count = skills.size();
+	if (count > k_skill_rows)
+		count = k_skill_rows;
+	for (i = 0; i < count; i++)
+	{
+		rect = m_hero_layout->find(format_string("primary_%i", i + 1))->get_rect();
+
+		t_skill_icon* icon = new t_skill_icon(t_screen_rect(0, 0, 52, 52) + rect.top_left(), frame);
+
+		icon->set_skill(skills[i]);
+	}
+	layer = m_hero_layout->find("mini_skill_frame");
+	new t_bitmap_layer_window(layer, origin, frame, true);
+}
+
+VA(0x00757b00, 0x33e)
+void t_kingdom_overview_window::create_skill_frames()
+{
+	std::string   name;
+	t_screen_rect rect = m_hero_layout->find("skill_1")->get_rect();
+	int           width = rect.width();
+	int           height = rect.height();
+	int           columns[k_skill_columns];
+	int           rows[k_skill_rows];
+	int           row;
+	int           column;
+
+	columns[0] = rect.left;
+	rows[0] = rect.top;
+	for (column = 1; column < k_skill_columns; column++)
+	{
+		name = format_string("skill_%i", column + 1);
+		rect = m_hero_layout->find(name)->get_rect();
+		columns[column] = rect.left;
+	}
+	for (row = 1; row < k_skill_rows; row++)
+	{
+		name = format_string("skill_row_%i", row + 1);
+		rect = m_hero_layout->find(name)->get_rect();
+		rows[row] = rect.top;
+	}
+
+	t_screen_point point;
+
+	for (row = 0; row < k_skill_rows; row++)
+	{
+		point.y = rows[row];
+		for (column = 0; column < k_skill_columns; column++)
+		{
+			point.x = columns[column];
+			m_skill_icons[row][column] = new t_skill_icon(t_skill(), t_screen_rect(0, 0, width, height) + point,
+			                                              m_hero_list_window);
+		}
+	}
+}
+
+VA(0x00757e40, 0x195)
+void t_kingdom_overview_window::clear_hero_list()
+{
+	int row;
+	int column;
+
+	m_hero_list_window->close(true);
+	m_hero_list_window = 0;
+	m_damage_text = 0;
+	m_hit_points_text = 0;
+	m_spell_points_text = 0;
+	m_experience_text = 0;
+	m_speed_text = 0;
+	m_movement_text = 0;
+	m_luck_window = 0;
+	m_luck_text = 0;
+	m_morale_window = 0;
+	m_morale_text = 0;
+	m_heroes.clear();
+	m_hero_armies.clear();
+	m_hero_buttons.clear();
+	m_hero_frames.clear();
+	m_hero_positions.clear();
+	for (row = 0; row < k_skill_rows; row++)
+	{
+		for (column = 0; column < k_skill_columns; column++)
+			m_skill_icons[row][column] = 0;
+	}
+}
+
+VA(0x00757fe0, 0x103)
+void t_kingdom_overview_window::show_skill_frames(t_hero const* hero)
+{
+	int counts[k_skill_rows];
+	int rows[k_primary_skill_count];
+	int row_count = 0;
+	int skill;
+	int row;
+	int column;
+
+	for (row = 0; row < k_skill_rows; row++)
+		counts[row] = 0;
+	for (skill = 0; skill < k_primary_skill_count; skill++)
+		rows[skill] = -1;
+	for (skill = 0; skill < k_skill_type_count; skill++)
+	{
+		t_skill_mastery mastery = hero->get_skill(t_skill_type(skill));
+
+		if (mastery == k_mastery_none)
+			continue;
+
+		int& skill_row = rows[get_primary_skill(t_skill_type(skill))];
+
+		if (skill_row == -1)
+		{
+			if (row_count == k_skill_rows)
+				continue;
+			skill_row = row_count++;
+			counts[skill_row] = 0;
+		}
+		column = counts[skill_row]++;
+		if (column >= k_skill_columns)
+			continue;
+
+		t_counted_ptr<t_skill_icon>& icon = m_skill_icons[skill_row][column];
+
+		icon->set_skill(t_skill(t_skill_type(skill), mastery));
+		icon->set_visible(true);
+	}
+	for (row = 0; row < k_skill_rows; row++)
+	{
+		for (column = counts[row]; column < k_skill_columns; column++)
+			m_skill_icons[row][column]->set_visible(false);
+	}
+}
+
+VA(0x007580f0, 0x215)
+void t_kingdom_overview_window::show_hero_list_screen(int position)
+{
+	if (position > m_hero_frames.size())
+		return;
+	if (m_heroes.size() == 0)
+		return;
+	m_hero_list_window->set_visible(true);
+	m_first_visible_hero = position;
+
+	std::string name;
+	int         i = 0;
+	int         count = 0;
+
+	for (; i < m_hero_frames.size(); i++)
+	{
+		if (i >= position && count < k_visible_heroes)
+		{
+			name = format_string("hero_%d", ++count);
+
+			t_screen_rect rect = m_hero_layout->find(name)->get_rect();
+
+			m_hero_frames[i]->move(rect.top_left());
+			m_hero_frames[i]->set_visible(true);
+		}
+		else
+			m_hero_frames[i]->set_visible(false);
+	}
+	if (m_hero_frames.size() > k_visible_heroes)
+	{
+		int size = m_hero_frames.size();
+
+		m_scrollbar->set_handler(bound_handler(*this, &t_kingdom_overview_window::hero_list_scrollbar_move));
+		m_scrollbar->set_limits(0, size - k_visible_heroes);
+		m_scrollbar->set_visible(true);
+	}
+	else
+		m_scrollbar->set_visible(false);
+}
+
+VA(0x00758310, 0x8b8)
+void t_kingdom_overview_window::display_hero_stats(t_hero const* hero, t_creature_array* army)
+{
+	std::string text;
+	bool        is_ranged = hero->has_ability(k_ability_ranged);
+	int         artifact_damage = get_artifact_damage(*hero, is_ranged);
+
+	// Retail bug: the damage is that of a hero of level 0 or 1, for a flag is taken for the level.
+	m_damage_text->set_text(format_string("%i-%i", hero->get_damage_low(is_ranged) + artifact_damage,
+	                                      hero->get_damage_high(is_ranged) + artifact_damage));
+	if (hero->get_wounds() > 0)
+		text = format_string("%i\n(%i)", hero->get_hit_points() - hero->get_wounds(), hero->get_hit_points());
+	else
+		text = format_string("%i", hero->get_hit_points());
+	m_hit_points_text->set_text(text);
+	m_spell_points_text->set_text(format_string("%i", hero->get_spell_points()));
+	m_experience_text->set_text(format_string("%i", hero->get_experience_value(-1)));
+
+	int         needed_experience = hero->get_experience_needed_for_next_level();
+	std::string help;
+
+	if (needed_experience != 0)
+		help = replace_keywords(get_element_help("shared", "show_experience"), "%amount",
+		                        format_string("%d", needed_experience));
+	else
+		help = get_element_help("shared", "show_experience_full");
+	m_experience_icon->set_right_click_text(help);
+	m_speed_text->set_text(format_string("%i", hero->get_speed()));
+	if (army != 0)
+	{
+		int max_movement = army->get_max_movement(*hero);
+		int movement = army->get_movement(*hero);
+
+		m_movement_text->set_text(format_string("%i\n(%i)", movement, max_movement));
+	}
+	else
+		m_movement_text->set_text("");
+
+	int luck = hero->get_luck();
+
+	m_luck_text->set_text(format_string("%i", luck));
+	m_luck_window->set_value(luck);
+
+	int morale;
+
+	if (army != 0)
+		morale = hero->get_morale(*army);
+	else
+		morale = 0;
+	m_morale_text->set_text(format_string("%i", morale));
+	m_morale_window->set_value(morale);
+}
+
+VA(0x00758bd0, 0xd)
+void t_kingdom_overview_window::hero_list_scrollbar_move(t_scrollbar* scrollbar, int position)
+{
+	show_hero_list_screen(position);
+}
+
+VA(0x00758be0, 0x1c9)
+void t_kingdom_overview_window::create_town_list_screen()
+{
+	t_screen_rect rect = m_layout->find("views")->get_rect();
+	int           i;
+
+	m_town_layout = k_town_list_bitmaps.get();
+	m_town_list_window = new t_window(rect, k_invisible, this);
+	m_town_list_window->set_visible(false);
+	m_first_visible_town = 0;
+
+	t_town_list& towns = *m_player->get_towns();
+
+	for (i = 0; i < towns.size(); i++)
+		create_town_frame(towns[i]);
+}
+
+VA(0x00758db0, 0x1431)
+void t_kingdom_overview_window::create_town_frame(t_town* town)
+{
+	t_screen_rect rect = m_town_layout->find("town_1")->get_rect();
+	t_window*     frame = new t_window(rect, k_invisible, m_town_list_window);
+
+	m_town_frames.push_back(frame);
+
+	t_cached_ptr<t_bitmap_group> bitmaps = g_town_list_bitmaps.get();
+	t_adv_object_list_image      image(t_adv_object_list_image::k_mode_small);
+	t_adventure_map*             map = m_frame->get_map();
+	t_bitmap_layer const*        layer;
+	t_button*                    button;
+	t_text_window*               text_window;
+	int                          building;
+
+	image.set_town(town);
+
+	t_screen_rect picture_rect = bitmaps->find("town")->get_rect();
+
+	button = new t_button(picture_rect.top_left(), frame);
+
+	t_buffer_window* picture = new t_buffer_window(t_screen_point(0, 0), button);
+
+	picture->set_bitmap(image.get_bitmap());
+	picture->set_help_balloon_text(town->get_name());
+	button->set_released_image(picture);
+	button->set_click_handler(add_2nd_argument(bound_handler(*this, &t_kingdom_overview_window::town_image_clicked), town));
+	button->set_double_click_handler(
+		add_2nd_argument(bound_handler(*this, &t_kingdom_overview_window::town_image_double_clicked), town));
+	button->enable(true);
+	button->update_size();
+
+	// Dead in retail (never read): the call is there.
+	t_level_map_point_2d position = town->get_position();
+
+	rect = bitmaps->find("map")->get_rect();
+	button = new t_button(rect.top_left(), frame);
+
+	t_micro_map_window* map_window = new t_micro_map_window(t_screen_point(0, 0), button);
+
+	map_window->set_renderer(
+		&image.get_map_renderer(*map, map->get_local_player().get_team(), rect.size(), g_town_list_marker.get(0)));
+	map_window->set_help_balloon_text(town->get_name());
+	button->set_released_image(map_window);
+	button->set_click_handler(add_2nd_argument(bound_handler(*this, &t_kingdom_overview_window::town_image_clicked), town));
+	button->enable(true);
+	button->update_size();
+	rect = m_town_layout->find("town_list")->get_rect();
+	layer = bitmaps->find("frame");
+	new t_bitmap_layer_window(layer, rect.top_left(), frame, true);
+
+	layer = m_town_layout->find("gold");
+	t_bitmap_layer_window* gold = new t_bitmap_layer_window(layer, t_screen_point(0, 0), frame, true);
+
+	gold->set_help_balloon_text(k_text_gold);
+	layer = m_town_layout->find("gold_scroll");
+	new t_bitmap_layer_window(layer, t_screen_point(0, 0), frame, true);
+
+	std::string text;
+
+	text = format_string("%d", town->get_gold_production());
+	rect = m_town_layout->find("gold_text")->get_rect();
+	text_window = new t_text_window(get_font(18), rect, frame, text, t_pixel_24(0, 0, 0), false, false);
+	text_window->set_center_horizontal(true);
+	layer = m_town_layout->find("garrison_scroll");
+	new t_bitmap_layer_window(layer, t_screen_point(0, 0), frame, true);
+	rect = m_town_layout->find("garrison_text")->get_rect();
+	text_window = new t_text_window(get_font(rect.height() / 2), rect, frame, k_text_garrison, t_pixel_24(0, 0, 0), false,
+	                                false);
+	text_window->set_center_horizontal(true);
+	text_window->set_center_vertical(true);
+	layer = m_town_layout->find("ring_background");
+	new t_bitmap_layer_window(layer, t_screen_point(0, 0), frame, true);
+	rect = m_town_layout->find("garrison_rings")->get_rect();
+
+	t_creature_array_window* creature_window = new t_creature_array_window(
+		rect.top_left(), town, t_creature_array_window::k_layout_single, 0, frame, m_frame, false, true);
+
+	creature_window->set_allow_drags(m_frame->can_act());
+	layer = m_town_layout->find("hire_scroll");
+	new t_bitmap_layer_window(layer, t_screen_point(0, 0), frame, true);
+	rect = m_town_layout->find("hire_text")->get_rect();
+	text_window = new t_text_window(get_font(rect.height() / 2), rect, frame, k_text_hire, t_pixel_24(0, 0, 0), false, false);
+	text_window->set_center_horizontal(true);
+	text_window->set_center_vertical(true);
+
+	std::vector<t_creature_type> creatures;
+	t_town_type                  type = town->get_type();
+
+	for (building = k_building_dwelling_1; building <= k_building_dwelling_8; building++)
+	{
+		if (town->has(t_town_building(building)))
+			creatures.push_back(get_traits(type, t_town_building(building)).creature);
+	}
+	rect = m_town_layout->find("hire_rings")->get_rect();
+	new t_town_creature_window(rect.top_left(), creatures, frame);
+}
+
+VA(0x0075a1f0, 0x1f3)
+void t_kingdom_overview_window::show_town_list_screen(int position)
+{
+	if (position > m_town_frames.size())
+		return;
+	m_town_list_window->set_visible(true);
+	m_first_visible_town = position;
+
+	std::string name;
+	int         i;
+	int         count;
+
+	for (i = 0, count = 0; i < m_town_frames.size(); i++)
+	{
+		if (i >= position && count < k_visible_towns)
+		{
+			count++;
+			name = format_string("town_%d", count);
+
+			t_screen_rect rect = m_town_layout->find(name)->get_rect();
+
+			m_town_frames[i]->move(rect.top_left());
+			m_town_frames[i]->set_visible(true);
+		}
+		else
+			m_town_frames[i]->set_visible(false);
+	}
+	if (m_town_frames.size() > k_visible_towns)
+	{
+		int size = m_town_frames.size();
+
+		m_scrollbar->set_handler(bound_handler(*this, &t_kingdom_overview_window::town_list_scrollbar_move));
+		m_scrollbar->set_limits(0, size - k_visible_towns);
+		m_scrollbar->set_visible(true);
+	}
+	else
+		m_scrollbar->set_visible(false);
+}
+
+VA(0x0075a3f0, 0xd)
+void t_kingdom_overview_window::town_list_scrollbar_move(t_scrollbar* scrollbar, int position)
+{
+	show_town_list_screen(position);
+}
+
+VA(0x0075a400, 0x37)
+void t_kingdom_overview_window::hero_list_click(t_button* button)
+{
+	hide_army_list_screen();
+	hide_town_list_screen();
+	show_hero_list_screen(0);
+	m_scrollbar->set_position(0);
+}
+
+VA(0x0075a440, 0x37)
+void t_kingdom_overview_window::army_list_click(t_button* button)
+{
+	hide_hero_list_screen();
+	hide_town_list_screen();
+	show_army_list_screen(0);
+	m_scrollbar->set_position(0);
+}
+
+VA(0x0075a480, 0x37)
+void t_kingdom_overview_window::town_list_click(t_button* button)
+{
+	hide_army_list_screen();
+	hide_hero_list_screen();
+	show_town_list_screen(0);
+	m_scrollbar->set_position(0);
+}
+
+VA(0x0075a4c0, 0x12f)
+void t_kingdom_overview_window::hero_bio_clicked(t_button* button)
+{
+	t_hero* hero = m_heroes[m_selected_hero];
+
+	ok_dialog(hero->get_biography(), true, "", true);
+}
+
+VA(0x0075a5f0, 0x15d)
+void t_kingdom_overview_window::hero_spellbook_clicked(t_button* button)
+{
+	t_hero* hero = m_heroes[m_selected_hero];
+
+	if (hero == 0)
+		return;
+	if (!hero->can_cast_spells())
+		return;
+
+	t_counted_ptr<t_spellbook_window> window;
+	t_cached_grail_data_source        grail_data(m_hero_armies[m_selected_hero]->get_grail_data());
+
+	window = new t_spellbook_window(hero, this, m_frame, grail_data, t_spellbook_window::k_open_all_spells);
+	if (window->run_modal(false) == 0)
+		return;
+}
+
+VA(0x0075a750, 0x6d)
+void t_kingdom_overview_window::town_image_clicked(t_button* button, t_town* town)
+{
+	t_level_map_point_2d position = town->get_position();
+	t_adventure_map*     map = m_frame->get_map();
+	t_screen_point       point = map->get_screen_point(position);
+
+	m_frame->set_view_level(position.level);
+	m_map_window->center_view(point);
+}
+
+VA(0x0075a7c0, 0xe9)
+void t_kingdom_overview_window::town_image_double_clicked(t_button* button, t_town* town)
+{
+	if (town == 0)
+		return;
+	close(true);
+
+	t_adventure_map_window*      map_window = m_frame->get_map_window();
+	t_counted_ptr<t_town_window> window(new t_town_window(town, 0, m_frame));
+
+	map_window->enable_animation(false);
+	window->run_modal(false);
+	map_window->enable_animation(show_adventure_animations());
+	m_frame->update();
+	window->trigger_temporary_army_events();
+}
+
+VA(0x0075a8b0, 0x223)
+void t_kingdom_overview_window::army_leader_clicked(t_button* button, t_army* army, int index)
+{
+	t_level_map_point_2d position = army->get_position();
+	t_adventure_map*     map = m_frame->get_map();
+	t_screen_point       point = map->get_screen_point(position);
+
+	m_frame->set_view_level(position.level);
+	m_map_window->center_view(point);
+	m_selected_army = index;
+
+	t_screen_point offset = m_army_layout->find("army_frame_highlight")->get_rect().top_left()
+	                      - m_army_layout->find("army_1")->get_rect().top_left();
+
+	offset += m_army_layout->find(format_string("army_%d", index - m_first_visible_army + 1))->get_rect().top_left();
+	m_army_highlight->move(offset);
+}
+
+VA(0x0075aae0, 0x23)
+void t_kingdom_overview_window::army_leader_double_clicked(t_button* button, t_army* army)
+{
+	m_frame->select_army(army);
+	close_click(button);
+}
+
+VA(0x0075ab10, 0xe7)
+void t_kingdom_overview_window::hero_portrait_clicked(t_button* button, int index)
+{
+	t_creature_array* army = m_hero_armies[index];
+	t_hero*           hero = m_heroes[index];
+	int               i;
+
+	m_selected_hero = index;
+
+	t_adventure_map* map = m_frame->get_map();
+
+	if (m_hero_positions[index].row != -1 && m_hero_positions[index].column != -1)
+	{
+		t_screen_point point = map->get_screen_point(m_hero_positions[index]);
+
+		m_frame->set_view_level(m_hero_positions[index].level);
+		m_map_window->center_view(point);
+	}
+	for (i = 0; i < m_hero_buttons.size(); i++)
+		m_hero_buttons[i]->set_pressed(false);
+	m_hero_buttons[index]->set_pressed(true);
+	display_hero_stats(hero, army);
+	show_skill_frames(hero);
+}
+
+VA(0x0075ac00, 0x29)
+void t_kingdom_overview_window::hero_portrait_double_clicked(t_button* button, int index)
+{
+	if (m_hero_armies[index]->select_on_map())
+		close_click(button);
+}
+
+VA(0x0075ac30, 0x6f)
+void t_kingdom_overview_window::close_click(t_button* button)
+{
+	t_counted_ptr<t_window> reference(this);
+
+	close(true);
+	m_frame->update();
+}
+
+VA(0x0075aca0, 0x15)
+void t_kingdom_overview_window::close_dialog()
+{
+	if (is_open())
+		close_click(0);
+}
+
+VA(0x0075acc0, 0x26d)
+void t_kingdom_overview_window::unknown_c()
+{
+	if (!is_open())
+		return;
+
+	bool army_list_is_visible = m_army_list_window->is_visible();
+	bool hero_list_is_visible = m_hero_list_window->is_visible();
+	int  first_visible_army = m_first_visible_army;
+	int  selected_army = m_selected_army;
+	int  first_visible_hero = m_first_visible_hero;
+	int  selected_hero = m_selected_hero;
+	int  position = m_scrollbar->get_position();
+
+	clear_army_list();
+	clear_hero_list();
+	create_army_list_screen();
+	create_hero_list_screen();
+	if (army_list_is_visible)
+	{
+		if (first_visible_army > m_army_frames.size() - 1)
+			first_visible_army = m_army_frames.size() - 1;
+		show_army_list_screen(first_visible_army);
+		if (position > m_army_frames.size() - k_visible_armies)
+			position = m_army_frames.size() - k_visible_armies;
+		m_scrollbar->set_position(position);
+		if (m_army_frames.size() > 0)
+			army_leader_clicked(0, (*m_player->get_armies())[selected_army], selected_army);
+	}
+	else if (hero_list_is_visible)
+	{
+		if (first_visible_hero > m_hero_frames.size() - 1)
+			first_visible_hero = m_hero_frames.size() - 1;
+		show_hero_list_screen(first_visible_hero);
+		if (position > m_heroes.size() - k_visible_heroes)
+			position = m_heroes.size() - k_visible_heroes;
+		m_scrollbar->set_position(position);
+		hero_portrait_clicked(0, selected_hero);
+	}
+
+	t_window* modal_window = get_modal_window();
+
+	if (modal_window->get_parent() == this)
+		modal_window->move_to_front();
+}
+
+VA(0x0075af30, 0x21d)
+void t_kingdom_overview_window::unknown_14()
+{
+	if (!is_open())
+		return;
+
+	bool town_list_is_visible = m_town_list_window->is_visible();
+	bool hero_list_is_visible = m_hero_list_window->is_visible();
+	int  first_visible_town = m_first_visible_town;
+	int  first_visible_hero = m_first_visible_hero;
+	int  selected_hero = m_selected_hero;
+	int  position = m_scrollbar->get_position();
+
+	clear_town_list();
+	clear_hero_list();
+	create_town_list_screen();
+	create_hero_list_screen();
+	if (town_list_is_visible)
+	{
+		if (first_visible_town > m_town_frames.size() - 1)
+			first_visible_town = m_town_frames.size() - 1;
+		show_town_list_screen(first_visible_town);
+		if (position > m_town_frames.size() - k_visible_towns)
+			position = m_town_frames.size() - k_visible_towns;
+		m_scrollbar->set_position(position);
+	}
+	else if (hero_list_is_visible)
+	{
+		if (first_visible_hero > m_hero_frames.size() - 1)
+			first_visible_hero = m_hero_frames.size() - 1;
+		show_hero_list_screen(first_visible_hero);
+		if (position > m_heroes.size() - k_visible_heroes)
+			position = m_heroes.size() - k_visible_heroes;
+		m_scrollbar->set_position(position);
+		hero_portrait_clicked(0, selected_hero);
+	}
+
+	t_window* modal_window = get_modal_window();
+
+	if (modal_window->get_parent() == this)
+		modal_window->move_to_front();
+}

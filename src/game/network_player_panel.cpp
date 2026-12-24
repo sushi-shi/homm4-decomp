@@ -31,9 +31,8 @@ static t_pixel_24 const k_dimmed_color(150, 150, 150);
 DATA(0x00ab9b80)
 static t_pixel_24 const k_normal_color(0, 0, 0);
 
-// Does not call the handler of the button.
 VA(0x006e81c0, 0xd4)
-static void set_pressed(t_button* button, bool pressed)
+void set_pressed(t_button* button, bool pressed)
 {
 	t_handler_1<t_button*> handler = button->get_click_handler();
 
@@ -105,6 +104,26 @@ void t_network_setup::t_player_panel::get_setup(t_player_setup& setup) const
 	setup.network_id = m_network_id;
 }
 
+int t_network_setup::t_player_panel::get_alignment() const
+{
+	return m_alignment;
+}
+
+unsigned long t_network_setup::t_player_panel::get_network_id() const
+{
+	return m_network_id;
+}
+
+t_toggle_button* t_network_setup::t_player_panel::get_human_button() const
+{
+	return m_human_button;
+}
+
+t_text_edit_window* t_network_setup::t_player_panel::get_name_window() const
+{
+	return m_name_window;
+}
+
 VA(0x006e86e0, 0x4)
 t_player_color t_network_setup::t_player_panel::get_color() const
 {
@@ -115,6 +134,11 @@ VA(0x006e86f0, 0x4)
 t_toggle_button* t_network_setup::t_player_panel::get_ready_button() const
 {
 	return m_ready_button;
+}
+
+t_button* t_network_setup::t_player_panel::get_alignment_up_button() const
+{
+	return m_alignment_up_button;
 }
 
 VA(0x006e8700, 0x4)

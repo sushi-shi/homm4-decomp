@@ -1,0 +1,1892 @@
+#include "precompiled.h"
+
+#include "main_menu.h"
+
+#include <dplay8.h>
+#include <fstream>
+#include <map>
+#include <stdlib.h>
+#include <vector>
+
+#include "adventure_frame.h"
+#include "adventure_map.h"
+#include "adventure_sounds.h"
+#include "animated_window.h"
+#include "animation_cache.h"
+#include "basic_dialog.h"
+#include "bitmap_group_cache.h"
+#include "bitmap_raw_cache.h"
+#include "bitmap_raw_window.h"
+#include "button.h"
+#include "button_cache.h"
+#include "campaign_file_header.h"
+#include "campaign_file_ref.h"
+#include "compressed_filter.h"
+#include "configuration.h"
+#include "dialog_campaign.h"
+#include "dialog_campaign_selection.h"
+#include "dialog_cinematic.h"
+#include "dialog_high_score.h"
+#include "dialog_load_game.h"
+#include "dialog_network_join.h"
+#include "dialog_password.h"
+#include "expansion_version.h"
+#include "external_string.h"
+#include "handler.h"
+#include "high_scores.h"
+#include "host_game.h"
+#include "installed_expansion.h"
+#include "interface_help.h"
+#include "key_event.h"
+#include "keyword_replacer.h"
+#include "map_header.h"
+#include "memory_buffer.h"
+#include "memory_window.h"
+#include "mouse_event.h"
+#include "mouse_window.h"
+#include "music.h"
+#include "network_address.h"
+#include "network_application_description.h"
+#include "network_game_info.h"
+#include "network_manager.h"
+#include "network_message.h"
+#include "network_player_map.h"
+#include "network_setup.h"
+#include "new_map_dialog.h"
+#include "new_map_options_dialog.h"
+#include "options_dialog.h"
+#include "owned_array.h"
+#include "owned_ptr.h"
+#include "password_entry_listener.h"
+#include "player.h"
+#include "player_setup.h"
+#include "progress_bar_dialog.h"
+#include "progress_handler.h"
+#include "saved_game_header.h"
+#include "scroll_menu.h"
+#include "simple_dialog.h"
+#include "sound_cache.h"
+#include "standard_fonts.h"
+#include "streambuf_operators.h"
+#include "text_window.h"
+#include "va.h"
+#include "windows_game.h"
+
+extern t_animation_cache g_sample_cursor;
+extern t_external_string const k_text_cinematic_sound_track; // a number, only where the films have several
+extern t_external_string const k_text_intro_movie;
+extern t_external_string const k_text_new_campaigns[k_expansion_version_count];
+extern t_external_string const k_text_storm_intro_movie;
+extern t_external_string const k_text_wow_intro_movie;
+extern t_external_string const k_text_wrong_password;
+
+// The lines of the menu bar that the main menu knows.
+enum
+{
+	k_menu_quit = 0x69,
+	k_menu_load_game = 0x8060,
+	k_menu_save_game = 0x8061,
+	k_menu_new_game = 0x8081,
+	k_menu_verify_strings = 0x8084
+};
+
+// The results of the dialog that waits for the connection, 0 after a cancel.
+enum
+{
+	k_result_connected = 1,
+	k_result_invalid_password,
+	k_result_failed
+};
+
+enum
+{
+	k_tcp_ip_port = 0x1973,
+	k_tcp_ip_payload = 450,
+	k_ipx_payload = 0x10000
+};
+
+DATA(0x00a71514)
+static char const* k_player_name_value = "Multiplayer_Player_Name";
+DATA(0x00a71518)
+static char const* k_gamespy_key = "Software\\GameSpy\\GameSpyArcade";
+DATA(0x00a7151c)
+static char const* k_intro_names[k_expansion_version_count] = {"intro", "storm_intro", "wow_intro"};
+DATA(0x00a71528)
+static t_external_string const* k_intro_texts[k_expansion_version_count] = {&k_text_intro_movie, &k_text_storm_intro_movie,
+                                                                            &k_text_wow_intro_movie};
+DATA(0x0098ba28)
+static t_cinematic_frame const k_intro_frames[k_expansion_version_count] = {
+	k_cinematic_frame_prologue, k_cinematic_frame_gathering_storm, k_cinematic_frame_gathering_storm};
+
+DATA(0x00abe070)
+extern t_external_string const k_text_human("main_menu_player.misc");
+DATA(0x00abe068)
+extern t_sound_cache const k_main_menu_music("main_menu");
+DATA(0x00abe390)
+static t_bitmap_group_cache const k_bitmaps_800("menu.main.0800");
+DATA(0x00abe248)
+static t_bitmap_group_cache const k_bitmaps_1024("menu.main.1024");
+DATA(0x00abe308)
+static t_bitmap_group_cache const k_bitmaps_1280("menu.main.1280");
+DATA(0x00abe300)
+static t_bitmap_raw_cache const k_background_800("menu.main.0800");
+DATA(0x00abe388)
+static t_bitmap_raw_cache const k_background_1024("menu.main.1024");
+DATA(0x00abe2c8)
+static t_bitmap_raw_cache const k_background_1280("menu.main.1280");
+
+namespace
+{
+// Finds the name of a map or campaign that the player has chosen. A campaign of the game itself has none.
+class t_campaign_file_name_getter : public t_campaign_file_ref_accessor
+{
+public:
+	std::string operator()(t_campaign_file_ref const& file);
+
+private:
+	virtual void access(std::string const& file_name);
+
+	std::string m_name;
+};
+}
+
+VA(0x00768400, 0x169)
+std::string t_campaign_file_name_getter::operator()(t_campaign_file_ref const& file)
+{
+	m_name = std::string();
+	file.accept(*this);
+	return m_name;
+}
+
+void t_campaign_file_name_getter::access(std::string const& file_name)
+{
+	m_name = file_name;
+}
+
+DATA(0x00abe410)
+static t_button_cache const k_large_button("large_button");
+DATA(0x00abe4f8)
+static t_external_string const k_text_no_gamespy("multiplayer_no_gamespy");
+DATA(0x00abe328)
+static t_external_string const k_text_failed_gamespy("multiplayer_failed_gamespy");
+DATA(0x00abe2e8)
+static t_external_string const k_text_new_multiplayer("main_menu.new_multiplayer");
+DATA(0x00abe4c8)
+static t_external_string const k_text_saved_multiplayer("main_menu.saved_multiplayer");
+DATA(0x00abe140)
+static t_external_string const k_text_select_game_type("main_menu.select_multiplayer_game_type");
+DATA(0x00abe230)
+static t_external_string const k_text_copyright("copyright.main_menu");
+DATA(0x00abe438)
+static t_external_string const k_text_x2_copyright("x2_copyright.main_menu");
+DATA(0x00abe3e0)
+static t_external_string const k_text_storm_copyright("storm_copyright.main_menu");
+DATA(0x00abe4b0)
+static t_external_string const k_text_new_game("new_game.main_menu");
+DATA(0x00abe498)
+static t_external_string const k_text_load_game("load_game.main_menu");
+DATA(0x00abe170)
+static t_external_string const k_text_multiplayer("multiplayer.main_menu");
+DATA(0x00abe4e0)
+static t_external_string const k_text_options("options.main_menu");
+DATA(0x00abe1b8)
+static t_external_string const k_text_quit("quit.main_menu");
+DATA(0x00abe268)
+static t_external_string const k_text_scenario("main_menu_scenario.misc");
+DATA(0x00abe3f8)
+static t_external_string const k_text_campaign("main_menu_campaign.misc");
+DATA(0x00abe0c8)
+static t_external_string const k_text_tutorial("main_menu_tutorial.misc");
+DATA(0x00abe510)
+static t_external_string const k_text_loading("loading.dialog");
+DATA(0x00abe188)
+static t_external_string const k_text_receiving("receiving.dialog");
+DATA(0x00abe0f8)
+static t_external_string const k_text_general_failure("multiplayer_msg_general_failure");
+DATA(0x00abe1d0)
+static t_external_string const k_text_multiplayer_message("main_menu_multiplayer_message.misc"); // not used
+DATA(0x00abe3c8)
+static t_external_string const k_text_host_game("main_menu_host_game");
+DATA(0x00abe480)
+static t_external_string const k_text_join_game("main_menu_join_game");
+DATA(0x00abe1e8)
+static t_external_string const k_text_load_network_game("main_menu_load_network_game"); // not used
+DATA(0x00abe2b0)
+static t_external_string const k_text_direct_connect("main_menu_direct_connect_game"); // not used
+DATA(0x00abe1a0)
+static t_external_string const k_text_join_internet("join_game_internet"); // not used
+DATA(0x00abe358)
+static t_external_string const k_text_join_lan("join_game_lan"); // not used
+DATA(0x00abe2d0)
+static t_external_string const k_text_gamespy("main_menu_gamespy");
+DATA(0x00abe3b0)
+static t_external_string const k_text_tcp_ip("main_menu_tcpip");
+DATA(0x00abe468)
+static t_external_string const k_text_lan("main_menu_lan");
+DATA(0x00abe110)
+static t_external_string const k_text_establishing("multiplayer_msg_establishing");
+DATA(0x00abe128)
+static t_external_string const k_text_failed_connection("multiplayer_msg_failed_connection");
+DATA(0x00abe450)
+static t_external_string const k_text_no_connection_selected("multiplayer_join_no_connection_selected");
+DATA(0x00abe250)
+static t_external_string const k_text_failed_listening("multiplayer_host_failed_start_listening");
+DATA(0x00abe370)
+static t_external_string const k_text_awaiting_state("multiplayer_awaiting_state");
+DATA(0x00abe298)
+static t_external_string const k_text_creation_failure("multiplayer_creation_failure");
+DATA(0x00abe310)
+static t_external_string const k_text_settings("main_menu_settings.misc");
+DATA(0x00abe158)
+static t_external_string const k_text_high_score("main_menu_high_score.misc");
+DATA(0x00abe398)
+static t_external_string const k_text_replay_intro("main_menu_replay_intro.misc");
+DATA(0x00abe420)
+static t_external_string const k_text_replay_storm_intro("main_menu_replay_intro.storm_misc");
+DATA(0x00abe218)
+static t_external_string const k_text_replay_x2_intro("main_menu_replay_intro.x2_misc");
+DATA(0x00abe0e0)
+static t_external_string const k_text_credits_item("main_menu_credits.misc");
+DATA(0x00abe340)
+static t_external_string const k_text_credits("credits.main_menu");
+DATA(0x00abe280)
+static t_external_string const k_text_invalid_password("multiplayer_invalid_password");
+DATA(0x00abe200)
+static t_external_string const k_text_old_version("multiplayer_load_old_version");
+DATA(0x00abe0b0)
+static t_external_string const k_text_carryin_data_not_available("campaign.carryin_data_not_available");
+
+VA(0x0076b570, 0xb6)
+static t_player_setup const* find_player_setup(t_counted_ptr<t_adventure_map> map, t_player_setup const* setups,
+                                               t_player_color color)
+{
+	int count = map->get_player_count();
+
+	for (int i = 0; i < count; i++)
+	{
+		if (setups[i].color == color)
+			return &setups[i];
+	}
+	return 0;
+}
+
+// The setups say who sits at which computer. The computer with the first human player moves those of the computer.
+VA(0x0076b630, 0x1ce)
+void set_loaded_game_players(t_counted_ptr<t_adventure_map> map, t_player_setup const* setups)
+{
+	unsigned long         local_id = get_network_manager()->get_local_player_id();
+	int                   count = map->get_player_count();
+	unsigned long         last_id = 0;
+	t_player_setup const* setup;
+	int                   i;
+
+	for (i = 0; i < count; i++)
+	{
+		setup = find_player_setup(map, setups, map->get_player(i).get_color());
+		if (setup->is_human)
+		{
+			last_id = setup->network_id;
+			break;
+		}
+	}
+	for (i = 0; i < count; i++)
+	{
+		t_player& player = map->get_player(i);
+
+		setup = find_player_setup(map, setups, player.get_color());
+
+		bool          is_computer = !setup->is_human;
+		unsigned long id = is_computer ? last_id : setup->network_id;
+		bool          is_local = id == local_id;
+
+		if (!is_computer)
+		{
+			if (is_local)
+				map->set_local_player(i);
+			last_id = id;
+		}
+		player.set_local_flag(is_local);
+		player.set_is_computer(is_computer);
+		player.set_network_player_id(id);
+	}
+	map->update_shroud_transition_maps();
+}
+
+VA(0x0076b800, 0x1bd)
+void set_new_game_players(t_counted_ptr<t_adventure_map> map, t_player_setup const* setups)
+{
+	int           count = map->get_player_count();
+	unsigned long last_id = 0;
+	int           i;
+
+	for (i = 0; i < count; i++)
+	{
+		t_player& player = map->get_player(i);
+
+		if (player.is_computer())
+			break;
+		for (int j = 0; j < count; j++)
+		{
+			if (setups[j].color == player.get_color())
+			{
+				last_id = setups[j].network_id;
+				player.set_local_flag(setups[j].network_id == get_network_manager()->get_local_player_id());
+				player.set_network_player_id(setups[j].network_id);
+				break;
+			}
+		}
+	}
+
+	bool is_local = last_id == get_network_manager()->get_local_player_id();
+
+	for (; i < count; i++)
+	{
+		t_player& player = map->get_player(i);
+
+		player.set_network_player_id(last_id);
+		player.set_local_flag(is_local);
+	}
+}
+
+// Every person of the new game chooses a password. Returns false if somebody has cancelled.
+VA(0x0076b9c0, 0x352)
+bool request_player_passwords(t_adventure_map* map)
+{
+	int                       count = map->get_player_count();
+	t_password_entry_listener listener;
+	int                       i;
+
+	for (i = 0; i < count; i++)
+	{
+		t_player&      player = map->get_player(i);
+		t_player_color color = player.get_color();
+
+		if (player.is_computer() || player.is_local())
+			continue;
+		listener.add_player(&player, color);
+
+		t_counted_ptr<t_network_message> message = new t_network_message(k_message_choose_password);
+
+		put(*message, static_cast<unsigned char>(color));
+		if (!get_network_manager()->send(player.get_network_id(), message, false, true))
+			listener.remove_player(color);
+	}
+	for (i = 0; i < count; i++)
+	{
+		t_player&      player = map->get_player(i);
+		t_player_color color = player.get_color();
+
+		if (player.is_computer() || !player.is_local())
+			continue;
+
+		t_counted_ptr<t_dialog_password> dialog = new t_dialog_password(true, color, 0);
+
+		if (!dialog->run_modal(false))
+			return false;
+		player.set_password(dialog->get_password());
+	}
+	return listener.wait_for_passwords();
+}
+
+DATA(0x00abe528)
+static t_external_string const k_text_ask_quit("ask_quit");
+
+VA(0x0076be30, 0x2d7)
+void launch_gamespy_arcade()
+{
+	std::string directory;
+
+	if (!get_config_value(k_gamespy_key, "InstDir", directory, true))
+	{
+		ok_dialog(k_text_no_gamespy, true, "", false);
+		return;
+	}
+
+	std::string command = "\"" + std::string(directory.c_str()) + "\\aphex.exe\" +svc homm4";
+
+	if (!run_program(command))
+	{
+		ok_dialog(k_text_failed_gamespy, true, "", false);
+		return;
+	}
+	t_game_application::exit(0);
+}
+
+VA(0x0076c110, 0x2ad)
+bool check_carryin_data(t_campaign_file_header& header)
+{
+	std::vector<std::string> missing;
+
+	if (header.has_required_campaigns(missing))
+		return true;
+
+	t_keyword_replacer replacer;
+
+	replacer.add("%campaign_name", header.get_name());
+	for (std::vector<std::string>::iterator it = missing.begin(); it != missing.end(); it++)
+		replacer.add_to_list("%other_campaigns", it - missing.begin() + 1, *it);
+	ok_dialog(replacer(k_text_carryin_data_not_available), true, "", false);
+	return false;
+}
+
+// One person plays, with the first color that a person can have.
+VA(0x0076c3c0, 0x1d2)
+std::vector<t_player_setup> create_default_player_setup_vector(t_map_header const& header)
+{
+	std::vector<t_player_setup> result;
+	bool                        has_human = false;
+
+	for (int i = 0; i < k_player_color_count; i++)
+	{
+		if (!header.is_present[i])
+			continue;
+
+		t_player_setup setup;
+
+		if (!has_human && header.can_be_human[i])
+		{
+			setup.is_human = true;
+			has_human = true;
+		}
+		else
+			setup.is_human = false;
+		setup.name = k_text_human;
+		setup.color = static_cast<t_player_color>(i);
+		result.push_back(setup);
+	}
+	return result;
+}
+
+VA(0x0076c5a0, 0x203)
+void file_open_failure(t_campaign_file_ref const& file)
+{
+	std::string file_name = t_campaign_file_name_getter()(file);
+
+	ok_dialog(replace_keywords(k_text_open_failure, "%file_name", file_name), true, "", false);
+}
+
+VA(0x0076c800, 0x144)
+void verify_external_strings()
+{
+	ok_dialog("All external strings loaded.", true, "", false);
+}
+
+namespace
+{
+// Keeps one line of the menu highlighted, whatever the mouse does, while a dialog is open.
+class t_item_locker
+{
+public:
+	t_item_locker(t_main_menu::t_item* items, int index)
+		: m_items(items)
+	{
+		for (int i = 0; i < t_main_menu::k_item_count; i++)
+		{
+			m_items[i].set_selected(i == index);
+			m_items[i].set_locked(true);
+		}
+	}
+	~t_item_locker();
+
+private:
+	t_main_menu::t_item* m_items;
+};
+
+VA(0x0076c950, 0x35)
+t_item_locker::~t_item_locker()
+{
+	for (int i = 0; i < t_main_menu::k_item_count; i++)
+	{
+		m_items[i].set_locked(false);
+		m_items[i].set_selected(false);
+	}
+}
+
+// Highlights its whole line when the mouse comes over it.
+class t_menu_button : public t_button
+{
+public:
+	t_menu_button(t_screen_point point, t_main_menu* menu, int index)
+		: t_button(point, menu)
+		, m_menu(menu)
+		, m_index(index)
+	{
+	}
+
+	virtual void mouse_leaving(t_window* old_window, t_window* new_window, t_mouse_event const& event);
+	virtual void mouse_move(t_mouse_event const& event);
+
+private:
+	t_main_menu* m_menu;
+	int          m_index;
+};
+}
+
+VA(0x0076c990, 0x214)
+t_menu_button* create_menu_button(t_cached_ptr<t_bitmap_group> bitmaps, std::string name, t_main_menu* menu,
+                                  t_screen_point offset, int index)
+{
+	t_bitmap_layer* layer = bitmaps->find(name + "_released");
+
+	if (layer == 0)
+		return 0;
+
+	t_menu_button* button = new t_menu_button(layer->get_rect().top_left() - offset, menu, index);
+
+	set_button_layers(button, bitmaps, name);
+	return button;
+}
+
+VA(0x0076cbb0, 0x13)
+t_main_menu::t_item::t_item()
+{
+	m_button = 0;
+	m_unknown_0 = 0;
+	m_unknown_c = 0;
+	m_text = 0;
+	m_is_locked = false;
+}
+
+VA(0x0076cbd0, 0x1b)
+void t_main_menu::t_item::set_selected(bool is_selected)
+{
+	if (!m_is_locked && m_button != 0)
+		m_button->set_highlighted(is_selected);
+}
+
+VA(0x0076cdf0, 0x5e)
+void t_menu_button::mouse_move(t_mouse_event const& event)
+{
+	bool was_highlighted = m_is_highlighted;
+
+	t_button::mouse_move(event);
+	if (!was_highlighted && m_is_highlighted)
+		m_menu->select_item(m_index);
+}
+
+VA(0x0076ce50, 0x51)
+void t_menu_button::mouse_leaving(t_window* old_window, t_window* new_window, t_mouse_event const& event)
+{
+	m_menu->select_item(-1);
+	t_button::mouse_leaving(old_window, new_window, event);
+}
+
+VA(0x0076ceb0, 0x279)
+t_main_menu::t_main_menu(t_window* parent)
+	: t_window(k_invisible, parent)
+	, m_menu_position(0, 0)
+{
+	enable_menu_item(k_menu_quit, true);
+	enable_menu_item(k_menu_new_game, true);
+	enable_menu_item(k_menu_load_game, true);
+	enable_menu_item(k_menu_save_game, false);
+
+	t_screen_rect rect = get_parent()->get_client_rect();
+
+	init(rect);
+	play_music(k_main_menu_music);
+
+	t_mouse_window* cursor = new t_mouse_window(t_screen_point(0, 0));
+
+	new t_animated_window(g_sample_cursor.get(), t_screen_point(0, 0), 100, cursor);
+	set_cursor(cursor, true);
+	set_resolution(rect.width());
+	move_memory_window_to_front();
+	get_network_manager()->terminate();
+}
+
+VA(0x0076d150, 0x15d)
+t_main_menu::~t_main_menu()
+{
+}
+
+// GameSpy Arcade starts the game with these arguments.
+VA(0x0076d2b0, 0x700)
+void t_main_menu::process_command_line(t_game_application::t_argument_map const& arguments)
+{
+	t_game_application::t_argument_map::const_iterator end = arguments.end();
+
+	if (arguments.find("host") != end)
+	{
+		t_game_application::t_argument_map::const_iterator name = arguments.find("name");
+
+		if (name == end)
+			return;
+		m_game_info = new t_network_game_info;
+		m_game_info->m_max_players = k_player_color_count;
+		m_game_info->m_session_name = "GameSpy Server";
+		m_game_info->m_player_name = name->second;
+		m_game_info->m_unknown_1c = false;
+		m_game_info->m_port = k_tcp_ip_port;
+
+		t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(0);
+		t_button*                     new_button =
+			new t_button(k_large_button.get(), t_screen_point(0, 0), dialog, k_text_new_multiplayer);
+		t_button* saved_button = new t_button(k_large_button.get(), t_screen_point(0, 0), dialog, k_text_saved_multiplayer);
+
+		dialog->set_text(k_text_select_game_type, k_justify_center);
+		dialog->add_close_button(new_button, t_host_game::k_result_new_game);
+		dialog->add_close_button(saved_button, t_host_game::k_result_load_game);
+		dialog->open(false);
+
+		int result = dialog->run_modal(false);
+
+		if (result != 0)
+			net_host(result == t_host_game::k_result_new_game);
+	}
+	else if (arguments.find("join") != end)
+	{
+		t_game_application::t_argument_map::const_iterator name = arguments.find("name");
+		t_game_application::t_argument_map::const_iterator ip = arguments.find("ip");
+
+		if (name == end || ip == end)
+			return;
+
+		std::string address = ip->second;
+		std::string player_name = name->second;
+
+		get_network_manager()->set_max_payload(k_tcp_ip_payload);
+
+		t_network_address host(k_network_protocol_tcp_ip);
+
+		host.set_host_name(address);
+		host.set_port(k_tcp_ip_port);
+		net_join(player_name, host, "");
+	}
+}
+
+VA(0x0076d9b0, 0x252)
+void t_main_menu::set_resolution(int width)
+{
+	while (get_children_begin() != get_children_end())
+		(*get_children_begin())->close(true);
+	switch (width)
+	{
+	case 800:
+		m_bitmaps = k_bitmaps_800.get();
+		m_background = k_background_800.get();
+		break;
+	case 1024:
+		m_bitmaps = k_bitmaps_1024.get();
+		m_background = k_background_1024.get();
+		break;
+	case 1280:
+		m_bitmaps = k_bitmaps_1280.get();
+		m_background = k_background_1280.get();
+		break;
+	}
+	new t_bitmap_raw_window(m_background, t_screen_point(0, 0), this, true);
+	create_buttons(width);
+}
+
+VA(0x0076dc10, 0x295)
+t_button* t_main_menu::create_group(std::string const& text_layer, std::string const& button_name, std::string const& text,
+                                    t_item& item, int index, t_handler_1<t_button*> handler, std::string help)
+{
+	t_help_block const& block = get_help_block("main_menu");
+	t_screen_rect       rect(0, 0, 100, 100);
+	t_pixel_24          color(0, 0, 0);
+	t_pixel_24          drop_shadow_color(200, 200, 200);
+	t_bitmap_layer*     layer = m_bitmaps->find(text_layer);
+	t_button*           button = create_menu_button(m_bitmaps, button_name, this, t_screen_point(0, 0), index);
+
+	button->set_click_handler(handler);
+	set_help(button, block, help);
+	if (layer != 0)
+		rect = layer->get_rect();
+
+	t_text_window* window = new t_text_window(get_font(rect.height()), rect, this, text, color, false, false);
+
+	window->set_center_horizontal(true);
+	window->set_center_vertical(true);
+	window->set_drop_shadow(true, drop_shadow_color);
+	item.set_windows(button, window);
+	return button;
+}
+
+VA(0x0076deb0, 0x8a5)
+void t_main_menu::create_buttons(int width)
+{
+	m_new_game_button = create_group("new_game_text", "new_game", k_text_new_game, m_items[k_item_new_game],
+	                                 k_item_new_game, bound_handler(*this, &t_main_menu::new_game_clicked), "new_game");
+	create_group("load_game_text", "load_game", k_text_load_game, m_items[k_item_load_game], k_item_load_game,
+	             bound_handler(*this, &t_main_menu::load_game_clicked), "load_game");
+	create_group("options_text", "options", k_text_options, m_items[k_item_options], k_item_options,
+	             bound_handler(*this, &t_main_menu::options_clicked), "options");
+	create_group("quit_text", "quit", k_text_quit, m_items[k_item_quit], k_item_quit,
+	             bound_handler(*this, &t_main_menu::quit_clicked), "quit");
+	m_multiplayer_button = create_group("network_text", "network", k_text_multiplayer, m_items[k_item_multiplayer],
+	                                    k_item_multiplayer, bound_handler(*this, &t_main_menu::multiplayer_clicked),
+	                                    "multiplayer");
+
+	int font_size;
+
+	if (width == 800)
+		font_size = 10;
+	else if (width == 1024)
+		font_size = 12;
+	else if (width == 1280)
+		font_size = 14;
+
+	t_screen_rect            rect = m_bitmaps->find("copywright_text")->get_rect();
+	t_external_string const* text;
+
+	switch (get_installed_expansion())
+	{
+	case k_gathering_storm:
+		text = &k_text_storm_copyright;
+		break;
+	case k_winds_of_war:
+		text = &k_text_x2_copyright;
+		break;
+	default:
+		text = &k_text_copyright;
+	}
+
+	t_text_window* window =
+		new t_text_window(get_font(font_size), rect, this, *text, t_pixel_24(255, 255, 255), false, false);
+
+	window->set_drop_shadow(true, t_pixel_24(0, 0, 0));
+}
+
+VA(0x0076e760, 0x411)
+void t_main_menu::new_game_clicked(t_button* button)
+{
+	get_network_manager()->terminate();
+
+	t_scroll_menu* menu = new t_scroll_menu(this);
+
+	button = m_new_game_button;
+	menu->add_item(k_text_scenario, bound_handler(*this, &t_main_menu::start_scenario), "");
+	if (get_installed_expansion() == 0)
+	{
+		menu->add_item(k_text_campaign, add_argument(bound_handler(*this, &t_main_menu::start_campaign), k_original_game),
+		               "");
+	}
+	else
+	{
+		for (int i = get_installed_expansion(); i >= 0; i--)
+		{
+			t_expansion_version version = static_cast<t_expansion_version>(i);
+
+			if (are_campaigns_available(version))
+			{
+				menu->add_item(k_text_new_campaigns[i],
+				               add_argument(bound_handler(*this, &t_main_menu::start_campaign), version), "");
+			}
+		}
+	}
+	menu->add_item(k_text_tutorial, bound_handler(*this, &t_main_menu::start_tutorial), "");
+
+	t_screen_rect rect = button->get_screen_rect() - get_screen_rect().top_left();
+
+	menu->open(rect.top_left());
+}
+
+VA(0x0076eb80, 0xcb)
+void t_main_menu::start_campaign(t_expansion_version version)
+{
+	t_counted_ptr<t_main_menu>     self = this;
+	t_counted_ptr<t_adventure_map> map;
+
+	if (start_new_campaign(map, version))
+	{
+		close(true);
+		launch_new_game(map);
+	}
+}
+
+VA(0x0076ec50, 0x8)
+void t_main_menu::start_scenario()
+{
+	start_new_game(false);
+}
+
+VA(0x0076ec60, 0x691)
+void t_main_menu::start_tutorial()
+{
+	t_counted_ptr<t_window> parent = get_parent();
+	std::string             path;
+
+	path = get_current_folder();
+	if (path[path.length() - 1] != '\\')
+		path += '\\';
+	path += "maps\\tutorial.h4c";
+
+	// Retail bug: the path is not used. The reference is that of the first campaign of the game.
+	t_campaign_file_ref                                   ref(static_cast<t_standard_campaign_id>(0));
+	t_counted_ptr<t_single_scenario_campaign_file_header> header = create_single_scenario_campaign_file_header(ref, 0);
+
+	if (header == 0)
+	{
+		file_open_failure(ref);
+		return;
+	}
+
+	t_map_header const&                     map_header = header->get_map_header(0);
+	std::vector<t_player_setup>             setups;
+	t_counted_ptr<t_new_map_options_dialog> dialog;
+
+	setups.resize(map_header.player_count);
+	for (int i = 0; i < map_header.player_count; i++)
+	{
+		if (map_header.can_be_human[i])
+		{
+			setups[i].name = "Squire";
+			setups[i].is_human = true;
+			setups[i].color = static_cast<t_player_color>(i);
+			setups[i].alignment = static_cast<t_town_type>(0);
+		}
+		else
+		{
+			setups[i].name = "Computer Squire";
+			setups[i].is_human = false;
+			setups[i].color = static_cast<t_player_color>(i);
+			setups[i].alignment = static_cast<t_town_type>(2);
+		}
+	}
+	dialog = new t_new_map_options_dialog(parent, map_header);
+	if (!dialog->run_modal(false))
+		return;
+
+	t_counted_ptr<t_adventure_map> map = read_game_file(parent, *header, ref, 0, k_difficulty_novice, setups.begin(), 0,
+	                                                    t_counted_ptr<t_carryover_data>(), true, false);
+
+	launch_game(map);
+}
+
+VA(0x0076f320, 0x2ee)
+bool start_new_campaign(t_counted_ptr<t_adventure_map>& map, t_expansion_version version)
+{
+	t_counted_ptr<t_window>                    parent = t_window::get_main_window();
+	t_counted_ptr<t_campaign_selection_dialog> dialog;
+
+	dialog = new t_campaign_selection_dialog(t_window::get_main_window(), version);
+	if (!dialog->run_modal(false))
+		return false;
+
+	t_standard_campaign_id                               id = dialog->get_campaign_id();
+	t_difficulty                                         difficulty = dialog->get_difficulty();
+	t_counted_ptr<t_multi_scenario_campaign_file_header> header = dialog->get_file_header_ptr();
+	t_map_header const&                                  map_header = header->get_map_header(0); // not used
+	std::vector<t_player_setup> const&                   setups = dialog->get_player_setups();
+	bool                                                 guards_can_move = dialog->guards_can_move();
+
+	if (!check_carryin_data(*header))
+		return false;
+	map = read_game_file(parent, *header, id, 0, difficulty, &setups[0], 0, header->create_carryover_data(), guards_can_move,
+	                     false);
+	return true;
+}
+
+VA(0x0076f630, 0xbc)
+void launch_new_game(t_counted_ptr<t_adventure_map> map)
+{
+	close_active_sounds();
+
+	t_adventure_frame* frame = new t_adventure_frame(map, t_window::get_main_window());
+
+	frame->start_new_game(map);
+}
+
+VA(0x0076f6f0, 0xa3)
+void t_main_menu::launch_game(t_counted_ptr<t_adventure_map> map)
+{
+	t_counted_ptr<t_main_menu> self = this;
+
+	close(true);
+	launch_new_game(map);
+}
+
+VA(0x0076f7a0, 0x1a3)
+void t_main_menu::start_new_game(bool unknown)
+{
+	t_counted_ptr<t_window>        parent = get_parent();
+	t_counted_ptr<t_adventure_map> map;
+
+	{
+		t_item_locker locker(m_items, k_item_new_game);
+
+		map = read_new_game(parent);
+		if (map == 0)
+			return;
+	}
+	launch_game(map);
+}
+
+VA(0x0076f950, 0x57b)
+t_counted_ptr<t_adventure_map> read_game_file(t_window* parent, t_campaign_file_header& header,
+                                              t_campaign_file_ref const& file, int scenario, t_difficulty difficulty,
+                                              t_player_setup const* setups, int turn_duration,
+                                              t_counted_ptr<t_carryover_data> carryover, bool guards_can_move,
+                                              bool is_password_protected)
+{
+	close_active_sounds();
+
+	t_owned_ptr<std::streambuf> stream(open_campaign_file(file));
+
+	if (stream.get() == 0)
+	{
+		file_open_failure(file);
+		return 0;
+	}
+
+	t_progress_bar_dialog*         progress = new t_progress_bar_dialog(parent, k_text_loading);
+	t_progress_handler*            handler = progress->get_handler();
+	bool                           shows_error = true;
+	bool                           success;
+	t_counted_ptr<t_adventure_map> map;
+
+	t_game_application::set_cursor_visible(false);
+	try
+	{
+		// The size of the map stands behind its data.
+		stream->pubseekpos(header.get_map_data_end(scenario) - 4L);
+
+		int size = get<int>(*stream);
+
+		stream->pubseekpos(header.get_map_data_start(scenario));
+
+		t_map_header const& map_header = header.get_map_header(scenario); // not used
+		t_inflate_filter    filter(*stream);
+
+		handler->set_maximum(size);
+		map = new t_adventure_map;
+		success = map->read_from_map(filter, file, scenario, header.is_multi_scenario(), header.can_choose_position(), handler,
+		                             setups, difficulty, turn_duration, carryover, guards_can_move, is_password_protected);
+	}
+	catch (t_adventure_map::t_read_failure_no_message const&)
+	{
+		success = false;
+		shows_error = false;
+	}
+	catch (...)
+	{
+		success = false;
+	}
+	t_game_application::set_cursor_visible(true);
+	progress->close(true);
+	if (!success)
+	{
+		if (shows_error)
+			ok_dialog(replace_keywords(k_text_read_failed, "%file", header.get_name()), true, "", false);
+		return 0;
+	}
+	clear_pending_messages();
+	return map;
+}
+
+VA(0x0076fed0, 0xef)
+t_counted_ptr<t_adventure_map> read_new_game(t_window* parent)
+{
+	t_counted_ptr<t_new_map_dialog> dialog = new t_new_map_dialog(parent, false);
+
+	if (!dialog->run_modal(false))
+		return 0;
+	return dialog->get_adventure_map();
+}
+
+VA(0x0076ffe0, 0x554)
+t_counted_ptr<t_adventure_map> read_saved_game_file(t_window* parent, t_saved_game_header const& header,
+                                                    std::string const& name, t_network_player_map const* players)
+{
+	std::filebuf file;
+
+	if (file.open(name.c_str(), std::ios_base::in | std::ios_base::binary) == 0)
+	{
+		file_open_failure(name);
+		return 0;
+	}
+
+	t_progress_bar_dialog*         progress = new t_progress_bar_dialog(parent, k_text_loading);
+	t_progress_handler*            handler = progress->get_handler();
+	t_inflate_filter               filter(file);
+	bool                           shows_error = true;
+	bool                           success;
+	t_counted_ptr<t_adventure_map> map;
+
+	t_game_application::set_cursor_visible(false);
+	try
+	{
+		map = new t_adventure_map(header.size, header.level_count, header.unknown_78, header.difficulty, header.unknown_a8,
+		                          header.guards_can_move, header.unknown_b0);
+		success = map->read(filter, handler, players);
+	}
+	catch (t_adventure_map::t_read_failure_no_message const&)
+	{
+		success = false;
+		shows_error = false;
+	}
+	catch (...)
+	{
+		success = false;
+	}
+	t_game_application::set_cursor_visible(true);
+	progress->close(true);
+	if (!success)
+	{
+		if (shows_error)
+			ok_dialog(replace_keywords(k_text_read_failed, "%file", name), true, "", false);
+		return 0;
+	}
+	clear_pending_messages();
+	return map;
+}
+
+VA(0x00770540, 0x1c2)
+t_counted_ptr<t_adventure_map> read_saved_game(t_window* parent)
+{
+	t_counted_ptr<t_dialog_load_game> dialog = new t_dialog_load_game(parent, false);
+
+	if (!dialog->run_modal(false))
+		return 0;
+
+	t_network_player_map players;
+
+	return read_saved_game_file(parent, dialog->get_header(), dialog->get_full_name(), &players);
+}
+
+VA(0x00770800, 0xde)
+void set_local_player(unsigned long player_id, t_counted_ptr<t_adventure_map> map)
+{
+	if (map == 0)
+		return;
+	for (int i = 0; i < map->get_player_count(); i++)
+	{
+		t_player& player = map->get_player(i);
+
+		if (player.get_network_id() == player_id)
+		{
+			player.set_local_flag(true);
+			if (!player.is_computer() && !player.is_eliminated())
+				map->set_local_player(i);
+		}
+		else
+			player.set_local_flag(false);
+	}
+}
+
+VA(0x007708e0, 0x3e6)
+t_counted_ptr<t_adventure_map> read_network_game(t_window* parent, unsigned long player_id, std::streambuf& stream,
+                                                 t_owned_ptr<t_memory_buffer>& buffer)
+{
+	bool                           shows_error = true;
+	bool                           success;
+	t_counted_ptr<t_adventure_map> map;
+	t_saved_game_header            header; // not used, but the original constructs it
+
+	t_game_application::set_cursor_visible(false);
+
+	t_progress_bar_dialog* progress = new t_progress_bar_dialog(parent, k_text_receiving);
+	t_progress_handler*    handler = progress->get_handler();
+	int                    size = 0;
+
+	stream >> size;
+
+	t_owned_array<char> data(new char[size]);
+
+	stream.sgetn(data.get(), size);
+	buffer.reset(new t_memory_buffer);
+	buffer->sputn(data.get(), size);
+	buffer->compact();
+	buffer->reset_for_read();
+	try
+	{
+		map = new t_adventure_map;
+		success = map->read(*buffer, handler, 0);
+	}
+	catch (t_adventure_map::t_read_failure_no_message const&)
+	{
+		success = false;
+		shows_error = false;
+	}
+	catch (...)
+	{
+		success = false;
+	}
+	progress->close(true);
+	t_game_application::set_cursor_visible(true);
+	if (!success)
+	{
+		if (shows_error)
+			ok_dialog(k_text_general_failure, true, "", false);
+		return 0;
+	}
+	set_local_player(player_id, map);
+	return map;
+}
+
+VA(0x00770cd0, 0x352)
+t_counted_ptr<t_adventure_map> read_restarted_game(t_window* parent, t_adventure_map* map)
+{
+	t_campaign_file_ref const&            file = map->get_file_ref();
+	t_counted_ptr<t_campaign_file_header> header = create_campaign_file_header(file, 0);
+
+	if (header == 0)
+	{
+		file_open_failure(file);
+		return 0;
+	}
+
+	t_map_header const&         map_header = header->get_map_header(map->get_map_number());
+	std::vector<t_player_setup> setups;
+
+	for (int i = 0; i < k_player_color_count; i++)
+	{
+		if (!map_header.is_present[i])
+			continue;
+
+		std::vector<t_counted_ptr<t_player> >::const_iterator it = map->get_players().begin();
+
+		while ((*it)->get_color() != i)
+			it++;
+
+		t_player const& player = **it;
+		t_player_setup  setup;
+
+		setup.name = player.get_name();
+		setup.is_human = !player.is_computer();
+		setup.color = static_cast<t_player_color>(i);
+		setup.alignment = player.get_alignment();
+		setups.push_back(setup);
+	}
+	return read_game_file(parent, *header, file, map->get_map_number(), map->get_player_difficulty(), &setups[0],
+	                      map->get_turn_duration_index(), map->get_carry_in_data(), map->guards_can_move(), false);
+}
+
+VA(0x00771070, 0x6d1)
+t_counted_ptr<t_adventure_map> read_next_scenario(t_window* parent, t_adventure_map& map, bool* is_finished)
+{
+	if (is_finished != 0)
+		*is_finished = false;
+
+	t_campaign_file_ref const&                           file = map.get_file_ref();
+	t_counted_ptr<t_multi_scenario_campaign_file_header> header = create_multi_scenario_campaign_file_header(file, 0);
+
+	if (header == 0)
+	{
+		file_open_failure(file);
+		return 0;
+	}
+
+	std::string epilogue = header->get_map_header(map.get_map_number()).epilogue.get_text();
+
+	if (epilogue.size() != 0)
+	{
+		t_counted_ptr<t_multi_scenario_dialog> dialog =
+			new t_multi_scenario_dialog(t_window::get_main_window(), header, map.get_map_number(), false, 0);
+
+		dialog->run_modal(false);
+	}
+
+	int scenario = map.get_map_number() + 1;
+
+	if (scenario >= header->get_map_count())
+	{
+		if (is_finished != 0)
+			*is_finished = true;
+		header->save_carryover_data(map.build_carry_out_data());
+		return 0;
+	}
+
+	t_counted_ptr<t_multi_scenario_dialog> dialog =
+		new t_multi_scenario_dialog(t_window::get_main_window(), header, scenario, true, &map);
+
+	if (!dialog->run_modal(false))
+		return 0;
+
+	std::vector<t_player_setup> setups;
+
+	create_default_player_setup_vector(header->get_map_header(scenario)).swap(setups);
+
+	// With a choice of positions, the players keep those that they had.
+	if (header->get_position_choice().is_enabled())
+	{
+		t_map_header const& map_header = header->get_map_header(scenario);
+		bool                has_human = false;
+		int                 i;
+
+		for (i = 0; i < k_player_color_count && !has_human; i++)
+		{
+			t_player_color color = static_cast<t_player_color>(i);
+
+			if (map_header.is_present[i] && map.get_player(color) != 0 && !map.get_player(color)->is_computer())
+				has_human = true;
+		}
+		if (has_human)
+		{
+			for (i = 0; i < k_player_color_count; i++)
+			{
+				t_player_color                        color = static_cast<t_player_color>(i);
+				std::vector<t_player_setup>::iterator it;
+
+				for (it = setups.begin(); it != setups.end(); it++)
+				{
+					if (it->color == color)
+						break;
+				}
+				if (it == setups.end())
+					continue;
+				it->is_human = map.get_player(color) != 0 && !map.get_player(color)->is_computer();
+				if (map.get_player(color) != 0)
+					it->name = map.get_player(color)->get_name();
+			}
+		}
+	}
+	return read_game_file(parent, *header, file, scenario, map.get_player_difficulty(), &setups[0], 0,
+	                      map.build_carry_out_data(), map.guards_can_move(), map.is_password_protected());
+}
+
+VA(0x00771750, 0xf7)
+void launch_saved_game(t_counted_ptr<t_adventure_map> map)
+{
+	t_adventure_frame* frame = new t_adventure_frame(map, t_window::get_main_window());
+
+	if (get_network_manager()->is_active())
+		frame->net_send_full_update(0, true);
+	frame->start_saved_game();
+}
+
+VA(0x00771850, 0x1f7)
+void t_main_menu::load_game_clicked(t_button* button)
+{
+	get_network_manager()->terminate();
+
+	t_counted_ptr<t_window>        parent = get_parent();
+	t_counted_ptr<t_adventure_map> map;
+
+	{
+		t_item_locker locker(m_items, k_item_load_game);
+
+		map = read_saved_game(parent);
+		if (map == 0)
+			return;
+	}
+
+	t_counted_ptr<t_main_menu> self = this;
+
+	close(true);
+	launch_saved_game(map);
+}
+
+VA(0x00771a50, 0x16)
+void t_main_menu::on_size_change(t_screen_rect const& rect)
+{
+	set_resolution(rect.width());
+}
+
+VA(0x00771a70, 0x21c)
+void t_main_menu::multiplayer_clicked(t_button* button)
+{
+	t_scroll_menu* menu = new t_scroll_menu(this);
+
+	menu->add_item(k_text_host_game, bound_handler(*this, &t_main_menu::host_game_clicked), "");
+	menu->add_item(k_text_join_game, bound_handler(*this, &t_main_menu::join_game_clicked), "");
+
+	t_screen_rect rect = button->get_screen_rect() - get_screen_rect().top_left();
+
+	m_menu_position = rect.top_left();
+	menu->open(m_menu_position);
+}
+
+VA(0x00771c90, 0x278)
+void t_main_menu::host_game_clicked()
+{
+	t_scroll_menu* menu = new t_scroll_menu(this);
+
+	menu->add_item(k_text_gamespy, bound_handler(*this, &t_main_menu::host_gamespy_clicked), "");
+	menu->add_item(k_text_tcp_ip, bound_handler(*this, &t_main_menu::host_tcpip_clicked), "");
+	menu->add_item(k_text_lan, bound_handler(*this, &t_main_menu::host_lan_clicked), "");
+	menu->open(m_menu_position);
+}
+
+VA(0x00771f10, 0x326)
+void t_main_menu::join_game_clicked()
+{
+	t_counted_ptr<t_main_menu>    self = this;
+	t_counted_ptr<t_network_join> dialog = new t_network_join(this);
+
+	if (!dialog->run_modal(false))
+	{
+		get_network_manager()->terminate();
+		return;
+	}
+
+	t_network_address address;
+
+	if (!dialog->get_selected_address(address))
+	{
+		get_network_manager()->terminate();
+		ok_dialog(k_text_no_connection_selected, true, "", false);
+		return;
+	}
+
+	std::string player_name;
+
+	get_config_value(k_player_name_value, player_name, true);
+	if (dialog->is_tcp_ip())
+		get_network_manager()->set_max_payload(k_tcp_ip_payload);
+	else
+		get_network_manager()->set_max_payload(k_ipx_payload);
+	net_join(player_name, address, dialog->get_password());
+}
+
+namespace
+{
+// The messages wait from the result of the connection until the dialog for it can take them.
+class t_connection_result_holder
+{
+public:
+	~t_connection_result_holder()
+	{
+		get_network_manager()->suspend_messages(false);
+	}
+};
+}
+
+VA(0x00772240, 0x5df)
+void t_main_menu::net_join(std::string const& player_name, t_network_address const& address, std::string const& password)
+{
+	t_network_message_processor_registration registration(this);
+	t_network_manager*                       manager = get_network_manager().get();
+	t_network_application_description        description(true);
+
+	if (password.size() != 0 && password[0] != 0)
+		description.set_password(password);
+	m_setup_message = 0;
+	if (!manager->start_join(player_name, description, address))
+	{
+		get_network_manager()->terminate();
+		ok_dialog(k_text_failed_connection, true, "", false);
+		return;
+	}
+	m_message_dialog = new t_basic_dialog(0);
+	m_message_dialog->set_text(k_text_establishing, k_justify_center);
+	m_message_dialog->add_cancel_button();
+	m_message_dialog->open(false);
+
+	int                                     result = m_message_dialog->run_modal(false);
+	t_owned_ptr<t_connection_result_holder> holder(new t_connection_result_holder);
+
+	switch (result)
+	{
+	case 0:
+		get_network_manager()->terminate();
+		break;
+	case k_result_invalid_password:
+		ok_dialog(k_text_invalid_password, true, "", false);
+		get_network_manager()->terminate();
+		return;
+	case k_result_failed:
+		ok_dialog(k_text_failed_connection, true, "", false);
+		get_network_manager()->terminate();
+		break;
+	default:
+		m_message_dialog = 0;
+		if (!manager->is_active())
+			break;
+
+		t_counted_ptr<t_network_setup> setup = new t_network_setup(this);
+
+		holder.reset(0);
+		if (m_setup_message != 0)
+		{
+			setup->process_message(m_setup_message);
+			m_setup_message = 0;
+		}
+		if (!setup->run_modal(false))
+		{
+			get_network_manager()->terminate();
+			break;
+		}
+		m_message_dialog = new t_basic_dialog(0);
+		m_message_dialog->set_text(k_text_awaiting_state, k_justify_center);
+		m_message_dialog->open(false);
+		m_message_dialog->run_modal(false);
+		m_message_dialog = 0;
+		return;
+	}
+}
+
+VA(0x00772850, 0x8)
+void t_main_menu::host_lan_clicked()
+{
+	host_game(true);
+}
+
+VA(0x00772860, 0x8)
+void t_main_menu::host_tcpip_clicked()
+{
+	host_game(false);
+}
+
+VA(0x00772870, 0x5)
+void t_main_menu::host_gamespy_clicked()
+{
+	launch_gamespy_arcade();
+}
+
+VA(0x00772880, 0x193)
+void t_main_menu::host_game(bool is_lan)
+{
+	t_counted_ptr<t_main_menu> self = this;
+	t_counted_ptr<t_host_game> dialog = new t_host_game(this, is_lan);
+	int                        result = dialog->run_modal(false);
+
+	if (result == 0)
+		return;
+	m_game_info = dialog->get_game_info();
+	m_game_info->m_unknown_1c = is_lan;
+	net_host(result == t_host_game::k_result_new_game);
+}
+
+VA(0x00772a20, 0xb91)
+void t_main_menu::net_host(bool is_new_game)
+{
+	t_owned_ptr<t_network_address> address;
+	t_network_game_info*           game_info = m_game_info.get();
+
+	try
+	{
+		if (!game_info->m_unknown_1c)
+		{
+			get_network_manager()->set_max_payload(k_tcp_ip_payload);
+			address.reset(new t_network_address(k_network_protocol_tcp_ip));
+			address->set_port(m_game_info->m_port);
+		}
+		else
+		{
+			get_network_manager()->set_max_payload(k_ipx_payload);
+			address.reset(new t_network_address(k_network_protocol_ipx));
+		}
+	}
+	catch (...)
+	{
+		ok_dialog(k_text_creation_failure, true, "", false);
+		return;
+	}
+
+	t_network_application_description description(m_game_info->m_session_name, true);
+	bool                              has_password = false;
+
+	if (m_game_info->m_password.size() != 0 && m_game_info->m_password[0] != 0)
+	{
+		description.set_password(m_game_info->m_password);
+		has_password = true;
+	}
+	description.set_max_players(m_game_info->m_max_players);
+
+	t_network_message_processor_registration registration(this);
+	t_network_manager*                       manager = get_network_manager().get();
+
+	if (is_new_game)
+	{
+		t_counted_ptr<t_new_map_dialog> dialog = new t_new_map_dialog(this, true);
+
+		if (!dialog->run_modal(false))
+		{
+			get_network_manager()->terminate();
+			return;
+		}
+		if (!check_carryin_data(dialog->get_file_header()))
+		{
+			get_network_manager()->terminate();
+			return;
+		}
+
+		t_map_header const& header = dialog->get_file_header().get_map_header(0);
+
+		description.set_application_data(header.name, header.description, header.difficulty, has_password, header.expansion);
+		if (!manager->start_host(m_game_info->m_player_name, description, *address))
+		{
+			get_network_manager()->terminate();
+			ok_dialog(k_text_failed_listening, true, "", false);
+			return;
+		}
+
+		t_counted_ptr<t_network_setup> setup =
+			new t_network_setup(this, header, m_game_info->m_player_name, !game_info->m_unknown_1c);
+
+		manager->set_accepting_players(true);
+		if (!setup->run_modal(false))
+		{
+			get_network_manager()->terminate();
+			return;
+		}
+		manager->set_accepting_players(false);
+
+		t_counted_ptr<t_adventure_map> map = read_game_file(
+			t_window::get_main_window(), dialog->get_file_header(), dialog->get_file_name(), 0, setup->get_difficulty(),
+			setup->get_player_setup(), setup->get_turn_time_limit(), dialog->get_file_header().create_carryover_data(),
+			setup->get_guards_move(), setup->is_password_checked());
+
+		set_new_game_players(map, setup->get_player_setup());
+		if (setup->is_password_checked() && !request_player_passwords(map.get()))
+		{
+			get_network_manager()->terminate();
+			return;
+		}
+		launch_game(map);
+	}
+	else
+	{
+		t_counted_ptr<t_dialog_load_game> dialog = new t_dialog_load_game(this, true);
+
+		if (!dialog->run_modal(false))
+			return;
+
+		t_saved_game_header const& header = dialog->get_header();
+
+		if (header.version < 49)
+		{
+			ok_dialog(k_text_old_version, true, "", false);
+			return;
+		}
+		description.set_application_data(header.map_name, header.description, header.player_count, has_password,
+		                                 header.unknown_b0);
+		if (!manager->start_host(m_game_info->m_player_name, description, *address))
+		{
+			get_network_manager()->terminate();
+			ok_dialog(k_text_failed_listening, true, "", false);
+			return;
+		}
+
+		t_counted_ptr<t_network_setup> setup =
+			new t_network_setup(this, header, m_game_info->m_player_name, !game_info->m_unknown_1c);
+
+		manager->set_accepting_players(true);
+		if (!setup->run_modal(false))
+		{
+			get_network_manager()->terminate();
+			return;
+		}
+		manager->set_accepting_players(false);
+
+		t_player_setup const*          setups = setup->get_player_setup();
+		t_network_player_map           players(setups);
+		t_counted_ptr<t_adventure_map> map = read_saved_game_file(this, header, dialog->get_full_name(), &players);
+
+		if (map == 0)
+			return;
+		set_loaded_game_players(map, setups);
+		launch_saved_game(map);
+	}
+}
+
+VA(0x00773620, 0x195)
+void t_main_menu::replay_intro_clicked(t_expansion_version version)
+{
+	set_visible(false);
+
+	t_sound_cache music = get_music_playing();
+
+	stop_music();
+
+	t_cinematic_window* window = new t_cinematic_window(t_window::get_main_window());
+	bool                has_sound_track = false;
+	int                 sound_track = 0;
+
+	if (k_text_cinematic_sound_track.c_str() != 0)
+	{
+		sound_track = atoi(k_text_cinematic_sound_track.c_str());
+		has_sound_track = true;
+	}
+	window->init_bink(window, k_intro_names[version], std::string(), *k_intro_texts[version], k_intro_frames[version],
+	                  has_sound_track, sound_track);
+	window->run_modal(true);
+	set_visible(true);
+	play_music(music);
+}
+
+VA(0x007737c0, 0x5dc)
+void t_main_menu::options_clicked(t_button* button)
+{
+	t_scroll_menu* menu = new t_scroll_menu(this);
+
+	menu->add_item(k_text_settings, bound_handler(*this, &t_main_menu::settings_clicked), "");
+	menu->add_item(k_text_high_score, bound_handler(*this, &t_main_menu::high_score_clicked), "");
+	menu->add_item(k_text_replay_intro,
+	               add_argument(bound_handler(*this, &t_main_menu::replay_intro_clicked), k_original_game), "");
+
+	int expansion = get_installed_expansion();
+
+	if (expansion >= k_gathering_storm && cinematic_exists(k_intro_names[k_gathering_storm]))
+	{
+		menu->add_item(k_text_replay_storm_intro,
+		               add_argument(bound_handler(*this, &t_main_menu::replay_intro_clicked), k_gathering_storm), "");
+	}
+	if (expansion >= k_winds_of_war && cinematic_exists(k_intro_names[k_winds_of_war]))
+	{
+		menu->add_item(k_text_replay_x2_intro,
+		               add_argument(bound_handler(*this, &t_main_menu::replay_intro_clicked), k_winds_of_war), "");
+	}
+	menu->add_item(k_text_credits_item, bound_handler(*this, &t_main_menu::credits_clicked), "");
+
+	t_screen_rect rect = button->get_screen_rect() - get_screen_rect().top_left();
+
+	menu->open(rect.top_left());
+}
+
+// Retail bug: the line for the options is the fourth, and this highlights the third.
+VA(0x00773da0, 0x213)
+void t_main_menu::settings_clicked()
+{
+	t_item_locker                   locker(m_items, 2);
+	t_counted_ptr<t_options_dialog> dialog = new t_options_dialog(this);
+
+	if (!dialog->run_modal(false))
+		return;
+	switch (dialog->get_resolution())
+	{
+	case 800:
+		::set_resolution(800, 600, true, dialog->is_full_screen());
+		move(t_screen_rect(0, 0, 800, 600), true);
+		break;
+	case 1024:
+		::set_resolution(1024, 768, true, dialog->is_full_screen());
+		move(t_screen_rect(0, 0, 1024, 768), true);
+		break;
+	case 1280:
+		::set_resolution(1280, 1024, true, dialog->is_full_screen());
+		move(t_screen_rect(0, 0, 1280, 1024), true);
+		break;
+	}
+}
+
+VA(0x00773fc0, 0x106)
+void t_main_menu::high_score_clicked()
+{
+	t_counted_ptr<t_window>      parent = get_parent();
+	t_counted_ptr<t_high_scores> scores = read_high_scores_file();
+
+	if (scores != 0)
+	{
+		t_counted_ptr<t_high_score_dialog> dialog = new t_high_score_dialog(parent, *scores, true);
+
+		dialog->run_modal(false);
+	}
+}
+
+VA(0x007740d0, 0x2ec)
+void t_main_menu::credits_clicked()
+{
+	t_screen_rect       rect = m_bitmaps->find("credits")->get_rect();
+	t_cinematic_window* window = new t_cinematic_window(this);
+	int                 i;
+
+	window->init_text_only(k_text_credits, rect, 90000, t_pixel_24(255, 255, 255), true, t_pixel_24(0, 0, 0));
+	for (i = 0; i < k_item_count; i++)
+		m_items[i].set_visible(false);
+
+	t_sound_cache music = get_music_playing();
+	t_sound_cache credits_music("credits");
+
+	stop_music();
+	play_music(credits_music);
+	window->run_modal(true);
+	play_music(music);
+	for (i = 0; i < k_item_count; i++)
+		m_items[i].set_visible(true);
+}
+
+// Retail bug: the line for this is the fifth, but the number says the sixth, so that none is highlighted.
+VA(0x007743c0, 0x103)
+void t_main_menu::quit_clicked(t_button* button)
+{
+	t_item_locker locker(m_items, 5);
+
+	if (yes_no_dialog(k_text_ask_quit, false))
+	{
+		get_network_manager()->terminate();
+		t_game_application::exit(0);
+	}
+}
+
+VA(0x007744d0, 0x53)
+bool t_main_menu::menu_click(int item)
+{
+	switch (item)
+	{
+	case k_menu_quit:
+		quit_clicked(0);
+		return true;
+	case k_menu_load_game:
+		load_game_clicked(0);
+		return true;
+	case k_menu_new_game:
+		new_game_clicked(0);
+		return true;
+	case k_menu_verify_strings:
+		verify_external_strings();
+		return true;
+	}
+	return false;
+}
+
+VA(0x00774530, 0x2e)
+bool t_main_menu::key_press(char key)
+{
+	if (key != '\r')
+		return t_window::key_press(key);
+	if (memory_window_is_open())
+		close_memory_window();
+	else
+		show_memory_window();
+	return true;
+}
+
+VA(0x00774560, 0x346)
+bool t_main_menu::process_message(t_counted_ptr<t_network_message> message)
+{
+	switch (get<int>(*message))
+	{
+	case k_message_connected:
+	{
+		int result = get<int>(*message);
+
+		if (m_message_dialog != 0)
+		{
+			get_network_manager()->suspend_messages(true);
+			if (result == 0)
+				m_message_dialog->close_click_result(0, k_result_connected);
+			else if (result == DPNERR_INVALIDPASSWORD)
+				m_message_dialog->close_click_result(0, k_result_invalid_password);
+			else
+				m_message_dialog->close_click_result(0, k_result_failed);
+		}
+		break;
+	}
+	case k_message_disconnected:
+	{
+		int reason = get<int>(*message);
+
+		if (m_message_dialog != 0)
+			m_message_dialog->close_click_result(0, 0);
+		break;
+	}
+	case k_message_map_replaced:
+		net_start_receive_game(message);
+		break;
+	case k_message_setup:
+		m_setup_message = message;
+		message->reset_for_read();
+		break;
+	case k_message_choose_password:
+		net_choose_password(message.get());
+		break;
+	case k_message_enter_password:
+		net_enter_password(message.get());
+		break;
+	case k_message_wrong_password:
+		ok_dialog(k_text_wrong_password, true, "", false);
+		net_enter_password(message.get());
+		break;
+	case k_message_password_canceled:
+		net_password_cancelled(message.get());
+		break;
+	default:
+		return false;
+	}
+	return true;
+}
+
+VA(0x007748b0, 0x2f8)
+void t_main_menu::net_start_receive_game(t_counted_ptr<t_network_message> message)
+{
+	if (m_message_dialog != 0)
+		m_message_dialog->close_click_result(0, k_result_connected);
+
+	t_counted_ptr<t_window>        parent = get_parent();
+	t_owned_ptr<t_memory_buffer>   buffer;
+	t_counted_ptr<t_adventure_map> map =
+		read_network_game(parent, get_network_manager()->get_local_player_id(), *message, buffer);
+
+	if (map == 0)
+	{
+		get_network_manager()->terminate();
+		ok_dialog(k_text_general_failure, true, "", false);
+		return;
+	}
+	clear_pending_messages();
+	close(true);
+
+	t_adventure_frame* frame = new t_adventure_frame(map, parent);
+
+	frame->swap_map_image(buffer);
+	if (map->get_current_player().is_local())
+		frame->start_saved_game();
+	else
+		frame->start_network_game(map);
+}
+
+VA(0x00774bb0, 0x29e)
+void t_main_menu::net_choose_password(t_network_message* message)
+{
+	t_player_color color = static_cast<t_player_color>(get<unsigned char>(*message));
+
+	m_password_dialog = new t_dialog_password(true, color, 0);
+
+	bool                             has_password = m_password_dialog->run_modal(false) != 0;
+	t_counted_ptr<t_network_message> answer = new t_network_message(k_message_password_chosen);
+
+	put(*answer, static_cast<unsigned char>(color));
+	put(*answer, has_password);
+	if (has_password)
+		write_string16(*answer, m_password_dialog->get_password());
+	get_network_manager()->send(message->get_sender_id(), answer, false, true);
+}
+
+VA(0x00774e50, 0x358)
+void t_main_menu::net_enter_password(t_network_message* message)
+{
+	t_player_color color = static_cast<t_player_color>(get<unsigned char>(*message));
+
+	m_password_dialog = new t_dialog_password(false, color, 0);
+
+	int result = m_password_dialog->run_modal(false);
+
+	if (result == 0)
+	{
+		t_counted_ptr<t_network_message> answer = new t_network_message(k_message_password_canceled);
+
+		put(*answer, static_cast<unsigned char>(color));
+		get_network_manager()->send(message->get_sender_id(), answer, false, true);
+		if (m_message_dialog != 0)
+			m_message_dialog->close_click_result(0, 0);
+	}
+	else if (result != -1)
+	{
+		t_counted_ptr<t_network_message> answer = new t_network_message(k_message_password_entered);
+
+		put(*answer, static_cast<unsigned char>(color));
+		write_string16(*answer, m_password_dialog->get_password());
+		get_network_manager()->send(message->get_sender_id(), answer, false, true);
+	}
+}
+
+DATA(0x00abe088)
+static t_external_string const k_text_password_entry_cancelled("password_entry_cancelled");
+
+VA(0x007752c0, 0x25a)
+void t_main_menu::net_password_cancelled(t_network_message* message)
+{
+	if (m_message_dialog != 0)
+		m_message_dialog->close_click_result(0, 0);
+	if (m_password_dialog != 0)
+		m_password_dialog->close_with_result(-1);
+
+	t_player_color color = static_cast<t_player_color>(get<unsigned char>(*message));
+
+	ok_dialog(replace_keywords(k_text_password_entry_cancelled, "%color", get_player_color_name(color)), true, "", false);
+}
+
+VA(0x00775520, 0x7b)
+bool t_main_menu::key_down(t_key_event event)
+{
+	if (event.check_key_event(k_key_f4, 0))
+	{
+		toggle_fullscreen();
+		return true;
+	}
+	return false;
+}

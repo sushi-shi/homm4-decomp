@@ -59,7 +59,7 @@ static t_external_string const k_text_valid_session_name("multiplayer_valid_serv
 DATA(0x00ab94e0)
 static t_external_string const k_text_valid_port("multiplayer_valid_port");
 DATA(0x00ab94c8)
-static t_external_string const k_text_valid_player_name("multiplayer_valid_player_name");
+extern t_external_string const k_text_valid_player_name("multiplayer_valid_player_name");
 
 VA(0x006cb110, 0x17e)
 t_host_game::t_host_game(t_window* parent, bool hide_port)

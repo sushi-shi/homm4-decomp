@@ -19,17 +19,18 @@ public:
 	t_dialog_password(bool is_new, t_player_color color, t_window* parent);
 	virtual ~t_dialog_password();
 
-	std::string const& get_password() const
+	std::string get_password() const
 	{
 		return m_password;
 	}
+
+	void close_with_result(int result);
 
 private:
 	void cancel_clicked()
 	{
 		close_with_result(0);
 	}
-	void close_with_result(int result);
 	void ok_clicked();
 
 	t_cached_ptr<t_bitmap_group>      m_bitmaps;

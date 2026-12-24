@@ -3480,7 +3480,7 @@ float t_town::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i
 		}
 		if (has_dead_heroes)
 			value += army.ai_value_including_dead() - army.ai_value();
-		if (m_ai_data_cache->has_threats() && m_ai_data_cache->get_value_drop() >= 1.0f)
+		if (m_ai_data_cache->is_threatened() && m_ai_data_cache->get_value_drop() >= 1.0f)
 		{
 			if (owner->get_town_count() == 1)
 				return k_ai_town_value;

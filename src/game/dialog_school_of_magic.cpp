@@ -271,3 +271,10 @@ void t_dialog_school_of_magic::close_clicked(t_button* button)
 	m_modal_result = 0;
 	close(true);
 }
+
+// Folded with t_dialog_choose_lord::close_dialog.
+void t_dialog_school_of_magic::close_dialog()
+{
+	if (is_open())
+		close_clicked(0);
+}

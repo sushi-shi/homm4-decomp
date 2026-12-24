@@ -53,6 +53,7 @@ public:
 	virtual bool                               is_triggered_by(t_creature_array const& army) const;
 	virtual void                               on_begin_turn();
 	virtual void                               on_end_turn();
+	virtual void                               on_event_record_start();
 	virtual void                               place(t_adventure_map& map, t_adv_map_point const& point);
 	virtual bool                               preplacement(t_adventure_map& map, int player_number);
 	virtual bool                               process_continuous_events(t_adventure_map& map);
@@ -63,6 +64,7 @@ public:
 	virtual void                               read_postplacement(t_adventure_map& map);
 	virtual bool                               select_on_map();
 	virtual void                               set_owner(int player_number);
+	virtual void                               update_state();
 	virtual bool                               write(std::streambuf& stream) const;
 
 protected:

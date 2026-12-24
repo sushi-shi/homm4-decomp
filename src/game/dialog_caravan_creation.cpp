@@ -464,6 +464,25 @@ bool t_dialog_caravan_creation::init_dialog()
 	return true;
 }
 
+// The name is a guess. Every caller expands it.
+inline void t_dialog_caravan_creation::cancel()
+{
+	if (!m_caravan.empty() && !remerge_caravan())
+		return;
+	if (unselect())
+	{
+		m_modal_result = 0;
+		close(true);
+	}
+}
+
+VA(0x0068c880, 0x45)
+void t_dialog_caravan_creation::close_dialog()
+{
+	if (is_open())
+		cancel();
+}
+
 VA(0x0068c8d0, 0x639)
 void t_dialog_caravan_creation::buy_clicked(t_button* button)
 {
@@ -583,6 +602,95 @@ void t_dialog_caravan_creation::move_visiting_to_caravan_clicked(t_button* butto
 		ok_dialog(m_frame->get_cannot_act_text(), true, "", true);
 	else
 		m_caravan_window->merge(m_visiting_window, true, true, true);
+}
+
+// Takes the places out of the lists that do not belong to the player any more.
+VA(0x0068d570, 0x4dd)
+void t_dialog_caravan_creation::unknown_14()
+{
+	if (!is_open())
+		return;
+	if (m_town->get_information_level() < k_mastery_grandmaster)
+	{
+		cancel();
+		return;
+	}
+
+	int  position = m_visible_locations[0].index;
+	bool changed = false;
+
+	for (int type = 0; type < k_location_type_count; type++)
+	{
+		std::vector<t_location_ptr>::iterator i;
+
+		for (i = m_locations[type].begin(); i != m_locations[type].end(); i++)
+		{
+			if (m_map->get_local_player_number() == (*i)->get_owner_number())
+				continue;
+
+			int index = i - m_locations[type].begin();
+
+			changed = true;
+			if (m_location_type == type && position > index)
+				position--;
+			m_locations[type].erase(i);
+			if (type == k_to_town)
+				m_origin_path_finders.erase(m_origin_path_finders.begin() + index);
+			if (m_selection[type] > index || m_selection[type] >= m_locations[type].size())
+				m_selection[type]--;
+			if (m_location_type == type && position > 0 && position + k_visible_count > m_locations[type].size())
+				position--;
+			i--;
+		}
+	}
+	if (m_locations[k_to_town].empty() && m_locations[k_from_town].empty())
+	{
+		cancel();
+		return;
+	}
+	if (m_locations[k_to_town].empty())
+	{
+		m_to_town_button->enable(false);
+		if (m_location_type == k_to_town)
+		{
+			set_location_type(k_from_town);
+			return;
+		}
+	}
+	else if (m_locations[k_from_town].empty())
+	{
+		m_from_town_button->enable(false);
+		if (m_location_type == k_from_town)
+		{
+			set_location_type(k_to_town);
+			return;
+		}
+	}
+
+	int location_count = m_locations[m_location_type].size();
+
+	if (!changed)
+		return;
+
+	int count = std::_cpp_min<int>(k_visible_count, location_count - position);
+	int i;
+
+	for (i = 0; i < count; i++)
+	{
+		m_visible_locations[i].index = position + i;
+		update_location(i);
+	}
+	for (; i < k_visible_count; i++)
+		show_location(i, false);
+	update_text_and_creators();
+	if (location_count <= k_visible_count)
+		m_scrollbar->set_visible(false);
+	else
+	{
+		m_scrollbar->set_visible(true);
+		m_scrollbar->set_limits(0, location_count - k_visible_count);
+		m_scrollbar->set_position(position);
+	}
 }
 
 VA(0x0068da50, 0x38)
@@ -1178,4 +1286,43 @@ void t_dialog_caravan_creation::update_text_and_creators()
 		m_move_caravan_button->set_visible(false);
 	}
 	m_transport_button->enable(false);
+}
+
+// Page up and page down go to the next place.
+VA(0x00690ca0, 0x171)
+bool t_dialog_caravan_creation::key_down(t_key_event event)
+{
+	if (event.check_key_event(k_key_page_up, 0) || event.check_key_event(k_key_page_down, 0))
+	{
+		int  index;
+		bool is_valid;
+
+		if (event.check_key_event(k_key_page_up, 0))
+		{
+			index = m_selection[m_location_type] - 1;
+			is_valid = index >= 0;
+		}
+		else
+		{
+			index = m_selection[m_location_type] + 1;
+			is_valid = index < m_locations[m_location_type].size();
+		}
+		if (is_valid)
+		{
+			if (m_visible_locations[0].index > index)
+				m_scrollbar->set_position(index);
+			else if (m_visible_locations[k_visible_count - 1].index < index)
+				m_scrollbar->set_position(index - (k_visible_count - 1));
+			for (int i = 0; i < k_visible_count; i++)
+			{
+				if (m_visible_locations[i].index == index)
+				{
+					location_clicked(0, i);
+					break;
+				}
+			}
+			return true;
+		}
+	}
+	return t_window::key_down(event);
 }

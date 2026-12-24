@@ -38,6 +38,7 @@ public:
 	virtual bool                 is_animated() const;
 	virtual bool                 is_underlay() const;
 	virtual bool                 needs_redrawing(unsigned long old_time, unsigned long new_time) const;
+	virtual void                 place_during_read(t_battlefield& battlefield);
 	virtual bool                 read(t_combat_reader& reader);
 	virtual bool                 write(t_combat_writer& writer) const;
 

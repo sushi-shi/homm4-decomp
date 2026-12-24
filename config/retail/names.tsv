@@ -287,6 +287,7 @@ rva	kind	unit	name
 0x6bfab8	data	-	??_B?1??get_road_texture_info@?%C:\Work\game\metatile_texture_cache.cpp1667115996@@YAABUt_texture_info@1@W4t_road_type@@@Z@51
 0x6bfe70	data	metatile_texture_cache	_k_metatile_size
 0x6bfe78	data	metatile_texture_cache	_k_tile_size
+0x6c12c0	data	overlay_adv_object_image	_k_tile_size
 0x6c16f8	data	-	?random@@3Vt_random_number_generator@@A
 0x6c35ec	data	-	?_Nilrefs@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_action_type@@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_action_type@@Ut_string_insensitive_less@@V?$allocator@W4t_script_action_type@@@2@@2@Ut_string_insensitive_less@@V?$allocator@W4t_script_action_type@@@2@@std@@1IA
 0x6c35f0	data	-	?_Nil@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_action_type@@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_action_type@@Ut_string_insensitive_less@@V?$allocator@W4t_script_action_type@@@2@@2@Ut_string_insensitive_less@@V?$allocator@W4t_script_action_type@@@2@@std@@1PAU_Node@12@A

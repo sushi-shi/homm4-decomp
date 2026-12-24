@@ -163,8 +163,8 @@ protected:
 	{
 		return m_frame_info;
 	}
-	virtual t_bitmap_layer const& get_layer_base(unsigned long layer_index) const = 0;
 	virtual t_bitmap_layer&       get_layer_base(unsigned long layer_index) = 0;
+	virtual t_bitmap_layer const& get_layer_base(unsigned long layer_index) const = 0;
 	virtual unsigned long         get_layer_count() const = 0;
 	void                          resync_frames();
 
@@ -215,12 +215,12 @@ protected:
 			return 0;
 		return &m_frames[index];
 	}
-	virtual t_bitmap_layer const& get_layer_base(unsigned long layer_index) const
+	virtual t_bitmap_layer& get_layer_base(unsigned long layer_index)
 	{
 		assert(layer_index >= 0 && layer_index < m_frames.size());
 		return m_frames[layer_index];
 	}
-	virtual t_bitmap_layer& get_layer_base(unsigned long layer_index)
+	virtual t_bitmap_layer const& get_layer_base(unsigned long layer_index) const
 	{
 		assert(layer_index >= 0 && layer_index < m_frames.size());
 		return m_frames[layer_index];

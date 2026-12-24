@@ -2049,3 +2049,13 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "translation_animation"
 source = "src/game/translation_animation.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "spell_actor_animation"
+source = "src/game/spell_actor_animation.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "fire_ring"
+source = "src/game/fire_ring.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

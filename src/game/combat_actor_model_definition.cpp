@@ -10,8 +10,8 @@
 
 // Gives an action the pictures of another one whose name stands in the names of the sequences.
 VA(0x005dee00, 0x1cb)
-static void copy_action(t_combat_actor_model_definition& definition, t_combat_actor_action_id destination,
-                        t_combat_actor_action_id source)
+void copy_action(t_combat_actor_model_definition& definition, t_combat_actor_action_id destination,
+                 t_combat_actor_action_id source)
 {
 	std::string source_name = get_combat_actor_action_name(source);
 	std::string destination_name = get_combat_actor_action_name(destination);

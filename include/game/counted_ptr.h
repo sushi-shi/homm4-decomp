@@ -75,54 +75,83 @@ protected:
 	t_counted_object const* m_object;
 };
 
+// Evidence: the members are defined behind the class. Inside it the compiler would complete t_type, and write the virtual members of
+// a handler, before the function templates that the executable has in front of them.
 template <class t_type>
 class t_counted_ptr : public t_counted_ptr_base
 {
 public:
-	t_counted_ptr()
-	{
-	}
-	t_counted_ptr(t_type* object)
-		: t_counted_ptr_base(object)
-	{
-	}
+	t_counted_ptr();
+	t_counted_ptr(t_type* object);
 	// This compiler takes the template only in front of the copy constructor.
 	template <class t_other_type>
 	t_counted_ptr(t_counted_ptr<t_other_type> const& other)
 		: t_counted_ptr_base(implicit_cast<t_type*>(other.get()))
 	{
 	}
-	t_counted_ptr(t_counted_ptr const& other)
-		: t_counted_ptr_base(other)
-	{
-	}
+	t_counted_ptr(t_counted_ptr const& other);
 
-	t_counted_ptr& operator=(t_type* object)
-	{
-		return static_cast<t_counted_ptr&>(t_counted_ptr_base::operator=(object));
-	}
-	t_counted_ptr& operator=(t_counted_ptr const& other)
-	{
-		return static_cast<t_counted_ptr&>(t_counted_ptr_base::operator=(other));
-	}
+	t_counted_ptr& operator=(t_type* object);
+	t_counted_ptr& operator=(t_counted_ptr const& other);
 
-	t_type* get() const
-	{
-		return (t_type*)m_object;
-	}
-	t_type& operator*() const
-	{
-		return *(t_type*)m_object;
-	}
-	t_type* operator->() const
-	{
-		return (t_type*)m_object;
-	}
-	operator t_type*() const
-	{
-		return (t_type*)m_object;
-	}
+	t_type* get() const;
+	t_type& operator*() const;
+	t_type* operator->() const;
+	operator t_type*() const;
 };
+
+template <class t_type>
+t_counted_ptr<t_type>::t_counted_ptr()
+{
+}
+
+template <class t_type>
+t_counted_ptr<t_type>::t_counted_ptr(t_type* object)
+	: t_counted_ptr_base(object)
+{
+}
+
+template <class t_type>
+t_counted_ptr<t_type>::t_counted_ptr(t_counted_ptr const& other)
+	: t_counted_ptr_base(other)
+{
+}
+
+template <class t_type>
+t_counted_ptr<t_type>& t_counted_ptr<t_type>::operator=(t_type* object)
+{
+	return static_cast<t_counted_ptr&>(t_counted_ptr_base::operator=(object));
+}
+
+template <class t_type>
+t_counted_ptr<t_type>& t_counted_ptr<t_type>::operator=(t_counted_ptr const& other)
+{
+	return static_cast<t_counted_ptr&>(t_counted_ptr_base::operator=(other));
+}
+
+template <class t_type>
+t_type* t_counted_ptr<t_type>::get() const
+{
+	return (t_type*)m_object;
+}
+
+template <class t_type>
+t_type& t_counted_ptr<t_type>::operator*() const
+{
+	return *(t_type*)m_object;
+}
+
+template <class t_type>
+t_type* t_counted_ptr<t_type>::operator->() const
+{
+	return (t_type*)m_object;
+}
+
+template <class t_type>
+t_counted_ptr<t_type>::operator t_type*() const
+{
+	return (t_type*)m_object;
+}
 
 // The same for an object that is not to be changed.
 //
@@ -131,51 +160,84 @@ template <class t_type>
 class t_counted_const_ptr : public t_counted_ptr_base
 {
 public:
-	t_counted_const_ptr()
-	{
-	}
-	t_counted_const_ptr(t_type const* object)
-		: t_counted_ptr_base(object)
-	{
-	}
-	t_counted_const_ptr(t_counted_ptr<t_type> const& other)
-		: t_counted_ptr_base(other)
-	{
-	}
-	t_counted_const_ptr(t_counted_const_ptr const& other)
-		: t_counted_ptr_base(other)
-	{
-	}
+	t_counted_const_ptr();
+	t_counted_const_ptr(t_type const* object);
+	t_counted_const_ptr(t_counted_ptr<t_type> const& other);
+	t_counted_const_ptr(t_counted_const_ptr const& other);
 
-	t_counted_const_ptr& operator=(t_type const* object)
-	{
-		return static_cast<t_counted_const_ptr&>(t_counted_ptr_base::operator=(object));
-	}
-	t_counted_const_ptr& operator=(t_counted_ptr<t_type> const& other)
-	{
-		return static_cast<t_counted_const_ptr&>(t_counted_ptr_base::operator=(other));
-	}
-	t_counted_const_ptr& operator=(t_counted_const_ptr const& other)
-	{
-		return static_cast<t_counted_const_ptr&>(t_counted_ptr_base::operator=(other));
-	}
+	t_counted_const_ptr& operator=(t_type const* object);
+	t_counted_const_ptr& operator=(t_counted_ptr<t_type> const& other);
+	t_counted_const_ptr& operator=(t_counted_const_ptr const& other);
 
-	t_type const* get() const
-	{
-		return (t_type const*)m_object;
-	}
-	t_type const& operator*() const
-	{
-		return *(t_type const*)m_object;
-	}
-	t_type const* operator->() const
-	{
-		return (t_type const*)m_object;
-	}
-	operator t_type const*() const
-	{
-		return (t_type const*)m_object;
-	}
+	t_type const* get() const;
+	t_type const& operator*() const;
+	t_type const* operator->() const;
+	operator t_type const*() const;
 };
+
+template <class t_type>
+t_counted_const_ptr<t_type>::t_counted_const_ptr()
+{
+}
+
+template <class t_type>
+t_counted_const_ptr<t_type>::t_counted_const_ptr(t_type const* object)
+	: t_counted_ptr_base(object)
+{
+}
+
+template <class t_type>
+t_counted_const_ptr<t_type>::t_counted_const_ptr(t_counted_ptr<t_type> const& other)
+	: t_counted_ptr_base(other)
+{
+}
+
+template <class t_type>
+t_counted_const_ptr<t_type>::t_counted_const_ptr(t_counted_const_ptr const& other)
+	: t_counted_ptr_base(other)
+{
+}
+
+template <class t_type>
+t_counted_const_ptr<t_type>& t_counted_const_ptr<t_type>::operator=(t_type const* object)
+{
+	return static_cast<t_counted_const_ptr&>(t_counted_ptr_base::operator=(object));
+}
+
+template <class t_type>
+t_counted_const_ptr<t_type>& t_counted_const_ptr<t_type>::operator=(t_counted_ptr<t_type> const& other)
+{
+	return static_cast<t_counted_const_ptr&>(t_counted_ptr_base::operator=(other));
+}
+
+template <class t_type>
+t_counted_const_ptr<t_type>& t_counted_const_ptr<t_type>::operator=(t_counted_const_ptr const& other)
+{
+	return static_cast<t_counted_const_ptr&>(t_counted_ptr_base::operator=(other));
+}
+
+template <class t_type>
+t_type const* t_counted_const_ptr<t_type>::get() const
+{
+	return (t_type const*)m_object;
+}
+
+template <class t_type>
+t_type const& t_counted_const_ptr<t_type>::operator*() const
+{
+	return *(t_type const*)m_object;
+}
+
+template <class t_type>
+t_type const* t_counted_const_ptr<t_type>::operator->() const
+{
+	return (t_type const*)m_object;
+}
+
+template <class t_type>
+t_counted_const_ptr<t_type>::operator t_type const*() const
+{
+	return (t_type const*)m_object;
+}
 
 #endif

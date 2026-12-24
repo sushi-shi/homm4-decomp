@@ -68,6 +68,7 @@ enum t_network_message_type
 	k_message_player_funds = 41,
 	k_message_enemy_charm_result = 42,
 	k_message_quick_combat_question = 43,
+	k_message_quick_combat_response = 44, // followed by a flag
 	k_message_combat_start = 45,
 	k_message_combat_results = 46,
 	k_message_combat_report = 47,

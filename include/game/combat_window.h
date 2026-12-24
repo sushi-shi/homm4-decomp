@@ -27,6 +27,7 @@ class t_combat_window : public t_window
 {
 public:
 	t_combat_window(t_saved_combat& saved_combat, t_window* parent);
+	t_combat_window(t_combat_context* context, t_window* parent, t_combat_escape_data const* escape_data, int seed);
 	t_combat_window(t_combat_context* context, t_window* parent, int const* dampener_bonuses, t_combat_escape_data const* escape_data,
 	                t_town_image_level castle_level, t_town_type town_type, bool is_town, bool is_garrison,
 	                t_town_type attacker_boat_type, t_town_type defender_boat_type, int seed);

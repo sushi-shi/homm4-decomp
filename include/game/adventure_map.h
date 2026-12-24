@@ -76,6 +76,8 @@ class t_town;
 struct t_map_rect_2d;
 struct t_player_setup;
 
+enum k_spell_effects_event_id;
+
 // Which of the points increase_visibility() shows.
 enum t_increase_visibility_type
 {
@@ -341,6 +343,7 @@ public:
 	                         t_tile_visibility visibility, t_vector_set<t_visibility_point>& changes,
 	                         t_increase_visibility_type type);
 	// The army has set off an object that shows a part of the map.
+	bool record_adv_spell_effect(t_army* army, k_spell_effects_event_id effect, bool run_modal);
 	bool record_visiblity_event(t_army* army, t_adv_map_point const& point, t_direction direction, t_adventure_object* object);
 	bool is_ramp_open(t_adv_map_point const& point, t_direction direction) const;
 	void on_visibility_changed(int team, int level, t_vector_set<t_visibility_point>& changes);

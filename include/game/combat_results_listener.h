@@ -24,7 +24,10 @@ public:
 	virtual void message_processed();
 	virtual bool process_message(t_counted_ptr<t_network_message> message);
 
-	t_counted_ptr<t_army> get_new_army_ptr() const;
+	t_counted_ptr<t_army> get_new_army_ptr() const
+	{
+		return m_new_army;
+	}
 	t_combat_result       get_result() const
 	{
 		return m_result;

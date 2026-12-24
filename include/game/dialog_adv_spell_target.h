@@ -23,6 +23,11 @@ public:
 		: t_dialog_box(parent), t_adventure_frame_listener(frame)
 	{
 	}
+	t_dialog_adv_spell_target(t_window* parent, std::vector<t_hero*> const& heroes, t_spell spell, t_adventure_frame* frame)
+		: t_dialog_box(parent), t_adventure_frame_listener(frame)
+	{
+		init(heroes, spell);
+	}
 
 	t_hero* get_hero() const
 	{
@@ -48,7 +53,7 @@ protected:
 class t_dialog_healing_target : public t_dialog_adv_spell_target
 {
 public:
-	t_dialog_healing_target(std::vector<t_hero*> const& heroes, t_spell spell, t_window* parent, t_adventure_frame* frame)
+	t_dialog_healing_target(t_window* parent, std::vector<t_hero*> const& heroes, t_spell spell, t_adventure_frame* frame)
 		: t_dialog_adv_spell_target(parent, frame)
 	{
 		init(heroes, spell);
@@ -61,7 +66,7 @@ protected:
 class t_dialog_mana_target : public t_dialog_adv_spell_target
 {
 public:
-	t_dialog_mana_target(std::vector<t_hero*> const& heroes, t_spell spell, t_window* parent, t_adventure_frame* frame)
+	t_dialog_mana_target(t_window* parent, std::vector<t_hero*> const& heroes, t_spell spell, t_adventure_frame* frame)
 		: t_dialog_adv_spell_target(parent, frame)
 	{
 		init(heroes, spell);

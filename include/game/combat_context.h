@@ -62,6 +62,15 @@ public:
 		return m_location;
 	}
 
+	bool was_cursor_visible() const
+	{
+		return m_was_cursor_visible;
+	}
+	void set_cursor_visible(bool visible)
+	{
+		m_was_cursor_visible = visible;
+	}
+
 	virtual bool                  allows_auto_arrange(bool unknown) const;
 	virtual bool const*           get_are_real_armies() const; // for the attacker and for the defender
 	virtual t_combat_context_type get_type() const = 0;

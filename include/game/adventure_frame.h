@@ -252,6 +252,7 @@ protected:
 	void        unlimited_move();
 	void        view_caravan();
 	void        view_world();
+	bool        cast_visions(t_creature_array& army, int caster, t_spellbook_window_data const& data);
 
 private:
 	typedef std::list<t_adventure_frame_listener*>                                        t_listener_list;

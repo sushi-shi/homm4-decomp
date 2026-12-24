@@ -12,6 +12,7 @@ rva	kind	unit	name
 0x3b590	function	-	?get_opponent@t_adv_coliseum@@QBE?AV?$t_counted_ptr@Vt_creature@@@@ABVt_creature_stack@@_N@Z
 0x430a0	function	adv_garrison	?get_castle_level@t_adv_garrison@@$4PPPPPPPM@A@BE?AW4t_town_image_level@@XZ
 0x430b0	function	adv_garrison	?get_creature_array@t_creature_array@@WEM@AEPAV1@XZ
+0x79710	function	-	?request_player@@YAXAAVt_adventure_map@@PBVt_player@@_N@Z
 0x94890	function	-	?bound_handler@@YA?AV?$t_handler_1@ABUt_adv_map_point@@@@AAVt_pathfinding_subject@@P82@AEXABUt_adv_map_point@@@Z@Z
 0x96a30	function	adventure_path_finder	??1?$t_bound_handler_3@Vt_adjacent_point_pusher@?%C:\Work\game\adventure_path_finder.cpp1694922963@@ABUt_adv_map_point@@ABU3@AA_N@@UAE@XZ
 0x98e80	function	-	??_Gt_adventure_event_playback_base@@UAEPAXI@Z
@@ -47,6 +48,7 @@ rva	kind	unit	name
 0xe9e10	function	-	?_Destroy@?$vector@Vt_carryover_artifact@@V?$allocator@Vt_carryover_artifact@@@std@@@std@@IAEXPAVt_carryover_artifact@@0@Z
 0xe9ee0	function	-	?_Xran@?$bitset@$0EK@@std@@ABEXXZ
 0xfff20	function	adventure_path_finder	_$E50
+0x106b10	data	adventure_spell	??0t_dialog_adv_spell_target@@QAE@PAVt_window@@PAVt_adventure_frame@@@Z
 0x10a440	function	adventure_spell_effect	?accept@t_adventure_spell_effect@@$4PPPPPPPM@A@AEXAAVt_abstract_adv_object_visitor@@@Z
 0x10a450	function	adventure_spell_effect	?animates@t_adventure_spell_effect@@$4PPPPPPPM@A@BE_NXZ
 0x10a4b0	function	adventure_spell_effect	?get_subimage_count@t_adventure_spell_effect@@$4PPPPPPPM@A@BEHXZ
@@ -79,6 +81,7 @@ rva	kind	unit	name
 0x14de00	function	-	?get_effect@?$t_effect@Vt_combined_effect@t_artifact_prop@@$0DL@@t_artifact_prop@@UBE?AW4t_artifact_effect_type@@XZ
 0x14deb0	function	-	??_G?$t_effect@Vt_combined_effect@t_artifact_prop@@$0DL@@t_artifact_prop@@UAEPAXI@Z
 0x14e4f0	function	-	??1?$t_effect@Vt_combined_effect@t_artifact_prop@@$0DL@@t_artifact_prop@@UAE@XZ
+0x157150	function	automatic_spells	_$E15
 0x170f30	function	-	?get_creature@t_battlefield@@QBEPAVt_combat_creature@@H@Z
 0x170f70	function	-	?get_stationary_object@t_battlefield@@QBE?AV?$t_counted_ptr@Vt_stationary_combat_object@@@@H@Z
 0x17bdf0	function	-	??1t_combat_area_shader_map@@QAE@XZ
@@ -234,6 +237,7 @@ rva	kind	unit	name
 0x20aaf0	function	combat_obstacle_placer	_$E69
 0x2148e0	function	combat_spell_single_target	??0t_combat_target@@QAE@V?$t_counted_ptr@Vt_combat_creature@@@@@Z
 0x2240b0	function	combat_spell_single_target	??0t_combat_target@@QAE@ABV0@@Z
+0x22b250	function	-	??0t_combat_window@@QAE@PAVt_combat_context@@PAVt_window@@PBUt_combat_escape_data@@H@Z
 0x22b470	function	-	??0t_combat_window@@QAE@PAVt_combat_context@@PAVt_window@@PBHPBUt_combat_escape_data@@W4t_town_image_level@@W4t_town_type@@_N655H@Z
 0x232400	function	-	?save_game@t_combat_window@@QAE_NXZ
 0x233b20	function	-	?show_communications_failure@t_combat_window@@QAEXXZ
@@ -707,6 +711,7 @@ rva	kind	unit	name
 0x43aa10	function	unit_439cd0	??_Et_scroll_window@@WBM@AEPAXI@Z
 0x43c000	function	scrollbar	??_Gt_scrollbar_button@?%C:\Work\game\scrollbar.cpp1417215272@@UAEPAXI@Z
 0x43c020	function	scrollbar	??1t_scrollbar_button@?%C:\Work\game\scrollbar.cpp1417215272@@UAE@XZ
+0x4488d0	function	-	?set_keeps_artifacts@t_simulated_combat@@QAEX_N@Z
 0x4566e0	function	skill_properties	?size@?$vector@Ut_skill_properties@?%C:\Work\game\skill_properties.cpp284942587@@V?$allocator@Ut_skill_properties@?%C:\Work\game\skill_properties.cpp284942587@@@std@@@std@@QBEIXZ
 0x4622e0	function	spell_effect_window	_$E58
 0x467d30	function	spell_sparks	??_E?$t_bound_handler_1@Vt_spell_sparks@@AAVt_combat_creature@@@@W7AEPAXI@Z
@@ -1030,6 +1035,12 @@ rva	kind	unit	name
 0x579db0	data	adventure_path_finder	_k_path_data_version
 0x579db2	data	adventure_path_finder	_k_path_version
 0x579db4	data	adventure_path_finder	_k_path_point_version
+0x579e28	data	adventure_spell	??_7t_dialog_healing_target@@6Bt_adventure_frame_listener@@@
+0x579e44	data	-	??_7t_dialog_healing_target@@6Bt_dialog_box@@@
+0x579eb4	data	adventure_spell	??_7t_dialog_adv_spell_target@@6Bt_adventure_frame_listener@@@
+0x579ed0	data	-	??_7t_dialog_adv_spell_target@@6Bt_dialog_box@@@
+0x579f40	data	adventure_spell	??_7t_dialog_mana_target@@6Bt_adventure_frame_listener@@@
+0x579f5c	data	adventure_spell	??_7t_dialog_mana_target@@6Bt_dialog_box@@@
 0x579fd4	data	-	??_7t_adventure_spell_effect@@6Bt_adv_object_map_info@@@
 0x57a014	data	adventure_spell_effect	??_7t_adventure_spell_effect@@6Bt_abstract_adv_object@@@
 0x57a094	data	-	??_7t_adventure_spell_effect@@6B@
@@ -1420,6 +1431,7 @@ rva	kind	unit	name
 0x590284	data	-	??_8t_random_town@@7Bt_abstract_stationary_adv_object@@@
 0x59029c	data	-	??_7t_recruit_dialog@@6Bt_adventure_frame_listener@@@
 0x5902b8	data	-	??_7t_recruit_dialog@@6Bt_bitmap_layer_window@@@
+0x590734	data	run_combat	??_7t_quick_combat_response_listener@?%C:\Work\game\run_combat.cpp1445828827@@6B@
 0x59075c	data	-	??_7t_sanctuary@@6Bt_adv_object_map_info@@@
 0x59079c	data	-	??_7t_sanctuary@@6B@
 0x590920	data	sanctuary	??_8t_sanctuary@@7B@
@@ -1691,6 +1703,7 @@ rva	kind	unit	name
 0x6994ec	data	adventure_path_finder	_k_enemy_penalty
 0x6994f0	data	adventure_path_finder	_k_tile_size
 0x699980	data	adventure_sounds	_k_tile_size
+0x699a58	data	adventure_spell	_k_tile_size
 0x699a68	data	adventure_spell_effect	_?animation@?1??get_animation@t_adv_mire_effect@@CA?AV?$t_cached_ptr@Vt_animation@@@@XZ@4Vt_animation_cache@@A
 0x699a74	data	adventure_spell_effect	_?$S48@?1??get_animation@t_adv_mire_effect@@CA?AV?$t_cached_ptr@Vt_animation@@@@XZ@4EA
 0x699a78	data	adventure_spell_effect	_?animation@?1??get_animation@t_adv_magic_resistance_effect@@CA?AV?$t_cached_ptr@Vt_animation@@@@XZ@4Vt_animation_cache@@A
@@ -1753,6 +1766,7 @@ rva	kind	unit	name
 0x6a0c18	data	attackable_obstacle	_k_unknown_battlefield_size_1
 0x6a0c20	data	attackable_obstacle	_k_battlefield_size
 0x6a0c28	data	attackable_obstacle	_k_tile_size
+0x6a0c40	data	automatic_spells	_?$S14@?1??get_automatic_spells@@YAABV?$vector@Ut_automatic_spell_set@@V?$allocator@Ut_automatic_spell_set@@@std@@@std@@XZ@4EA
 0x6a1060	data	battlefield	_?s_scales@?1??get_message_icon@@YA?AV?$t_cached_ptr@Vt_bitmap_group@@@@N@Z@4V?$vector@NV?$allocator@N@std@@@std@@A
 0x6a1070	data	battlefield	_?s_caches@?1??get_message_icon@@YA?AV?$t_cached_ptr@Vt_bitmap_group@@@@N@Z@4V?$vector@Vt_bitmap_group_cache@@V?$allocator@Vt_bitmap_group_cache@@@std@@@std@@A
 0x6a1160	data	battlefield	_?s_castles@?3??get_castle@@YA?AV?$t_cached_ptr@Vt_combat_castle@@@@W4t_town_image_level@@W4t_town_type@@@Z@4PAY02V?$t_pointer_cache@Vt_combat_castle@@@@A
@@ -2238,6 +2252,7 @@ rva	kind	unit	name
 0x6ba630	data	draw_terrain	_k_metatile_size
 0x6ba638	data	draw_terrain	_k_tile_size
 0x6ba648	data	dump_entire_map_image	_k_tile_size
+0x6ba720	data	estimate_outcome	_k_tile_size
 0x6ba738	data	-	??_B?1??get_string_vector@?%C:\Work\game\external_string.cpp1046215982@@YAAAV?$vector@U?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@V?$allocator@U?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@@2@@std@@XZ@51
 0x6ba740	data	fire_ring	_s_fire_ring_cache
 0x6ba770	data	fire_ring	_k_registration
@@ -2476,6 +2491,9 @@ rva	kind	unit	name
 0x6c1b50	data	resurrection_spell	_k_unknown_battlefield_size_1
 0x6c1b58	data	resurrection_spell	_k_battlefield_size
 0x6c1b60	data	resurrection_spell	_k_tile_size
+0x6c1b6b	data	run_combat	__Wios_init
+0x6c1b6c	data	run_combat	__Ios_init
+0x6c1b70	data	run_combat	_k_tile_size
 0x6c1b80	data	sanctuary	_k_text_entry
 0x6c1b98	data	sanctuary	_k_text_resurrect
 0x6c1bb0	data	sanctuary	_k_bitmaps

@@ -257,6 +257,14 @@ public:
 	{
 		return m_next_single_use_id++;
 	}
+	void set_cheater(bool is_cheater)
+	{
+		m_is_cheater = is_cheater;
+	}
+	t_campaign_file_ref const& get_file_ref() const
+	{
+		return m_campaign;
+	}
 	int get_local_player_number() const
 	{
 		return m_local_player;
@@ -388,7 +396,9 @@ private:
 	t_counted_ptr<t_carryover_data>       m_carry_in_data;  // as it came from the map before
 	t_counted_ptr<t_carryover_data>       m_carry_out_data; // what is left of it, and at the end what goes on
 	bool                                  m_is_carry_out_data_stored;
-	char                                  m_unknown_d9[0x13];
+	char                                  m_unknown_d9[7];
+	bool                                  m_is_cheater;
+	char                                  m_unknown_e1[0xb];
 	int                                   m_day;
 	t_default_hero_list                   m_default_heroes;
 	char                                  m_unknown_120[0x10];

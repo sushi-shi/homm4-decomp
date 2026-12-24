@@ -974,23 +974,12 @@ void t_adventure_frame::retire()
 
 			if (other.get_network_id() == player_id)
 			{
-				other.set_to_computer();
+				other.set_to_player(true, true, 0);
 				other.set_network_player_id(next_player.get_network_id());
 			}
 		}
 
-		unsigned long next_player_id = next_player.get_network_id();
-
-		show_player_scroll_window();
-		if (m_full_update_needed)
-		{
-			m_full_update_needed = false;
-			net_send_full_update(0, false);
-		}
-		else
-		{
-			net_send_delta_update(next_player_id, false);
-		}
+		net_send_map(next_player.get_network_id(), false);
 	}
 	else
 	{
@@ -2226,18 +2215,7 @@ void t_adventure_frame::do_end_turn(bool is_resumed)
 		}
 		else
 		{
-			unsigned long player_id = player.get_network_id();
-
-			show_player_scroll_window();
-			if (m_full_update_needed)
-			{
-				m_full_update_needed = false;
-				net_send_full_update(0, true);
-			}
-			else
-			{
-				net_send_delta_update(player_id, true);
-			}
+			net_send_map(player.get_network_id(), true);
 
 			t_saved_game_header header;
 
@@ -2262,9 +2240,11 @@ void t_adventure_frame::show_player_scroll_window()
 	{
 		m_player_window = new t_player_scroll_window;
 		m_player_window->init(m_scroll_position, m_right_window.get(), &m_map->get_current_player());
-		return;
 	}
-	m_player_window->set_player(&m_map->get_current_player());
+	else
+	{
+		m_player_window->set_player(&m_map->get_current_player());
+	}
 }
 
 DATA(0x00a988c0)
@@ -2318,8 +2298,11 @@ void t_adventure_frame::start_human_turn()
 		update();
 		refresh_path();
 		if (m_map->get_day() != 0 && m_map->get_day() % 28 == 0)
-			ok_dialog(replace_keywords(k_text_new_month, "%creature", get_traits(m_map->get_next_month_creature()).name), true,
-			          k_text_new_month_title);
+		{
+			std::string text = replace_keywords(k_text_new_month, "%creature", get_traits(m_map->get_month_creature()).name);
+
+			ok_dialog(text, true, k_text_new_month_title);
+		}
 	}
 	if (m_map->get_victory_team() == m_map->get_current_player().get_team())
 	{
@@ -2328,9 +2311,15 @@ void t_adventure_frame::start_human_turn()
 		if (days > 0)
 		{
 			if (days == 1)
+			{
 				ok_dialog(k_text_victory_pending_singular, false);
+			}
 			else
-				ok_dialog(replace_keywords(k_text_victory_pending_plural, "%days", format_string("%d", days)), false);
+			{
+				std::string text = replace_keywords(k_text_victory_pending_plural, "%days", format_string("%d", days));
+
+				ok_dialog(text, false);
+			}
 		}
 		else
 		{
@@ -2343,9 +2332,15 @@ void t_adventure_frame::start_human_turn()
 		int days = m_map->get_victory_timer();
 
 		if (days == 1)
+		{
 			ok_dialog(k_text_defeat_pending_singular, false);
+		}
 		else
-			ok_dialog(replace_keywords(k_text_defeat_pending_plural, "%days", format_string("%d", days)), false);
+		{
+			std::string text = replace_keywords(k_text_defeat_pending_plural, "%days", format_string("%d", days));
+
+			ok_dialog(text, false);
+		}
 	}
 	m_map->process_timed_events(this);
 	process_arriving_caravans();
@@ -4587,9 +4582,6 @@ void t_adventure_frame::process_queued_messages(unsigned long player_id)
 		case k_message_player_retired:
 			net_player_retired(message.get());
 			break;
-		case k_message_adventure_event:
-			net_adventure_event(message);
-			return;
 		case k_message_hold_updates:
 			hold_updates(get<bool>(*message));
 			break;
@@ -4652,6 +4644,9 @@ void t_adventure_frame::process_queued_messages(unsigned long player_id)
 			}
 			break;
 		}
+		case k_message_adventure_event:
+			net_adventure_event(message);
+			return;
 		}
 	}
 }
@@ -5003,6 +4998,22 @@ void t_adventure_frame::net_send_delta_update(unsigned long player_id, bool star
 	t_game_application::set_cursor_visible(true);
 }
 
+// Evidence: both callers have it inline, so the linker dropped its own copy. The scroll window is a call in them and a copy in
+// process_queued_messages, so they reach it through a function of their own.
+void t_adventure_frame::net_send_map(unsigned long player_id, bool starts_game)
+{
+	show_player_scroll_window();
+	if (m_full_update_needed)
+	{
+		m_full_update_needed = false;
+		net_send_full_update(0, starts_game);
+	}
+	else
+	{
+		net_send_delta_update(player_id, starts_game);
+	}
+}
+
 VA(0x004c32d0, 0x18b)
 void t_adventure_frame::net_drop(char const* text)
 {
@@ -5053,8 +5064,11 @@ void t_adventure_frame::net_player_retired(t_network_message* message)
 		}
 	}
 	m_unknown_1cc[player_number] = true;
-	ok_dialog(replace_keywords(k_text_player_retired_message, "%name", player.get_name(), "%color",
-	                           get_player_color_name(player.get_color())));
+
+	std::string text = replace_keywords(k_text_player_retired_message, "%name", player.get_name(), "%color",
+	                                    get_player_color_name(player.get_color()));
+
+	ok_dialog(text);
 }
 
 VA(0x004c3a50, 0x331)
@@ -5070,8 +5084,11 @@ void t_adventure_frame::net_player_eliminated(t_counted_ptr<t_network_message> m
 
 	if (!get_network_manager()->get_player_name(player.get_network_id(), name))
 		name = player.get_name();
-	ok_dialog(replace_keywords(k_text_eliminated, "%name", player.get_name(), "%color",
-	                           get_player_color_name(player.get_color())));
+
+	std::string text = replace_keywords(k_text_eliminated, "%name", player.get_name(), "%color",
+	                                    get_player_color_name(player.get_color()));
+
+	ok_dialog(text);
 }
 
 VA(0x004c3d90, 0x10c)

@@ -132,6 +132,7 @@ public:
 	virtual void            mouse_move(t_mouse_event const& event);
 	void                    net_send_begin_turn(int player_number);
 	void                    net_send_delta_update(unsigned long player_id, bool starts_game);
+	void                    net_send_map(unsigned long player_id, bool starts_game); // what has changed, or all of it
 	void                    net_send_full_update(unsigned long player_id, bool starts_game); // to all with player_id 0
 	void                    net_send_hold_updates(bool held);
 	void                    net_send_player_retired(int player_number);

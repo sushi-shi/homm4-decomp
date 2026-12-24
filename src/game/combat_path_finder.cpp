@@ -104,18 +104,18 @@ void t_combat_path_finder::tower_initialization()
 	position = tower->get_cell_position();
 	tower_size = tower->get_footprint_size();
 
-	rect.top_left.row = position.row;
 	rect.top_left.column = position.column - size;
-	rect.bottom_right.row = position.row - size + tower_size + 1;
 	rect.bottom_right.column = position.column + tower_size + 1;
+	rect.top_left.row = position.row;
+	rect.bottom_right.row = position.row + tower_size - size + 1;
 	step.row = 1;
 	step.column = tower_size + size;
 	initialize_tower(rect, step);
 
-	rect.top_left.row = position.row - size;
 	rect.top_left.column = position.column;
+	rect.bottom_right.column = position.column + tower_size - size + 1;
+	rect.top_left.row = position.row - size;
 	rect.bottom_right.row = position.row + tower_size + 1;
-	rect.bottom_right.column = position.column - size + tower_size + 1;
 	step.row = tower_size + size;
 	step.column = 1;
 	initialize_tower(rect, step);

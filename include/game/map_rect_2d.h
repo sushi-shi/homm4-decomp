@@ -1,7 +1,6 @@
-// A rectangle of cells of a map. The bottom row and the right column lie outside.
+// A rectangle of the cells of a map.
 //
-// Evidence: the debug map has the name of the class and of the functions top_right and bottom_left. The comparison
-// 0x005E8530 takes the members in the order of these names.
+// Evidence: the debug build has the functions, and their sizes there show the two points.
 #ifndef MAP_RECT_2D_H
 #define MAP_RECT_2D_H
 
@@ -10,18 +9,63 @@
 struct t_map_rect_2d
 {
 	t_map_rect_2d()
-		: top(0), left(0), bottom(0), right(0)
+	{
+	}
+	t_map_rect_2d(t_map_point_2d const& new_top_left, t_map_point_2d const& new_bottom_right)
+		: top_left(new_top_left), bottom_right(new_bottom_right)
 	{
 	}
 	t_map_rect_2d(int new_top, int new_left, int new_bottom, int new_right)
-		: top(new_top), left(new_left), bottom(new_bottom), right(new_right)
+		: top_left(new_top, new_left), bottom_right(new_bottom, new_right)
 	{
 	}
 
-	int top;
-	int left;
-	int bottom;
-	int right;
+	int top() const
+	{
+		return top_left.row;
+	}
+	int left() const
+	{
+		return top_left.column;
+	}
+	int bottom() const
+	{
+		return bottom_right.row;
+	}
+	int right() const
+	{
+		return bottom_right.column;
+	}
+	int width() const
+	{
+		return bottom_right.column - top_left.column;
+	}
+	int height() const
+	{
+		return bottom_right.row - top_left.row;
+	}
+	t_map_point_2d top_right() const
+	{
+		return t_map_point_2d(top_left.row, bottom_right.column);
+	}
+	t_map_point_2d bottom_left() const
+	{
+		return t_map_point_2d(bottom_right.row, top_left.column);
+	}
+	void merge(t_map_rect_2d const& other)
+	{
+		if (other.top_left.row < top_left.row)
+			top_left.row = other.top_left.row;
+		if (other.top_left.column < top_left.column)
+			top_left.column = other.top_left.column;
+		if (other.bottom_right.row > bottom_right.row)
+			bottom_right.row = other.bottom_right.row;
+		if (other.bottom_right.column > bottom_right.column)
+			bottom_right.column = other.bottom_right.column;
+	}
+
+	t_map_point_2d top_left;
+	t_map_point_2d bottom_right;
 };
 
 #endif

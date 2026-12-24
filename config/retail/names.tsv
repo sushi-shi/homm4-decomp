@@ -677,6 +677,7 @@ rva	kind	unit	name
 0x6bfab8	data	-	??_B?1??get_road_texture_info@?%C:\Work\game\metatile_texture_cache.cpp1667115996@@YAABUt_texture_info@1@W4t_road_type@@@Z@51
 0x6bfe70	data	metatile_texture_cache	_k_metatile_size
 0x6bfe78	data	metatile_texture_cache	_k_tile_size
+0x6bfe88	data	micro_map_window	_k_tile_size
 0x6bfeac	data	mini_map_renderer	_?source_table@?1??build_color_table@t_player_color_table_maintainer@?%C:\Work\game\mini_map_renderer.cpp1461324839@@AAEXXZ@4AAY06$$CBUt_pixel_24@@A
 0x6bfeb4	data	mini_map_renderer	_?color_table@?1??get_player_color_source_table@?%C:\Work\game\mini_map_renderer.cpp1461324839@@YAAAY06$$CBUt_pixel_24@@XZ@4QBU3@B
 0x6bfecc	data	mini_map_renderer	_?source_table@?1??build_color_table@t_terrain_color_table_maintainer@?%C:\Work\game\mini_map_renderer.cpp1461324839@@AAEXXZ@4AAY0BD@QBUt_pixel_24@@A
@@ -702,6 +703,7 @@ rva	kind	unit	name
 0x6bff48	data	mini_map_renderer	_k_tile_size
 0x6bff50	data	mini_map_renderer	?_Nilrefs@?$_Tree@PBVt_abstract_adventure_map@@U?$pair@QBVt_abstract_adventure_map@@V?$t_counted_ptr@Vt_internal_map_data@mini_map_renderer_details@@@@@std@@U_Kfn@?$map@PBVt_abstract_adventure_map@@V?$t_counted_ptr@Vt_internal_map_data@mini_map_renderer_details@@@@U?$less@PBVt_abstract_adventure_map@@@std@@V?$allocator@V?$t_counted_ptr@Vt_internal_map_data@mini_map_renderer_details@@@@@4@@3@U?$less@PBVt_abstract_adventure_map@@@3@V?$allocator@V?$t_counted_ptr@Vt_internal_map_data@mini_map_renderer_details@@@@@3@@std@@1IA
 0x6bff54	data	mini_map_renderer	?_Nil@?$_Tree@PBVt_abstract_adventure_map@@U?$pair@QBVt_abstract_adventure_map@@V?$t_counted_ptr@Vt_internal_map_data@mini_map_renderer_details@@@@@std@@U_Kfn@?$map@PBVt_abstract_adventure_map@@V?$t_counted_ptr@Vt_internal_map_data@mini_map_renderer_details@@@@U?$less@PBVt_abstract_adventure_map@@@std@@V?$allocator@V?$t_counted_ptr@Vt_internal_map_data@mini_map_renderer_details@@@@@4@@3@U?$less@PBVt_abstract_adventure_map@@@3@V?$allocator@V?$t_counted_ptr@Vt_internal_map_data@mini_map_renderer_details@@@@@3@@std@@1PAU_Node@12@A
+0x6bff60	data	mini_map_window	_k_tile_size
 0x6c03d8	data	-	?k_text_cancel_button@@3Vt_external_string@@B
 0x6c0670	data	-	?k_text_player@@3Vt_external_string@@B
 0x6c08b8	data	obelisk_marker	_k_tile_size

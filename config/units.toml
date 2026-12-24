@@ -1572,3 +1572,13 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "dialog_cinematic"
 source = "src/game/dialog_cinematic.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "mini_map_window"
+source = "src/game/mini_map_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "micro_map_window"
+source = "src/game/micro_map_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

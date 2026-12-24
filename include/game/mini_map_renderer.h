@@ -11,6 +11,7 @@
 #include "screen_point.h"
 #include "screen_rect.h"
 #include "shared_ptr.h"
+#include "uncopyable.h"
 #include "vector_set.h"
 
 class t_abstract_adventure_map;
@@ -34,7 +35,7 @@ protected:
 	}
 };
 
-class t_mini_map_renderer
+class t_mini_map_renderer : private t_uncopyable
 {
 public:
 	t_mini_map_renderer(t_mini_map_renderer_client& client, t_abstract_adventure_map const& adventure_map, int team);

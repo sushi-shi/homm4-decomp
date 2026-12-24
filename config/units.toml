@@ -948,7 +948,6 @@ unit = "basic_dialog"
 source = "src/game/basic_dialog.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
-
 [[unit]]
 unit = "material_values"
 source = "src/game/material_values.cpp"
@@ -1172,4 +1171,85 @@ flags = "game_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "army"
 source = "src/game/army.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "artifact_icon"
+source = "src/game/artifact_icon.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "skill_icon"
+source = "src/game/skill_icon.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "spell_icon_window"
+source = "src/game/spell_icon_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "sorted_clip_list"
+source = "src/game/sorted_clip_list.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "luck_icon_window"
+source = "src/game/luck_icon_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "morale_icon_window"
+source = "src/game/morale_icon_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "material_icons"
+source = "src/game/material_icons.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+
+[[unit]]
+unit = "spell_icon"
+source = "src/game/spell_icon.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "bitmap_cursor"
+source = "src/game/bitmap_cursor.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "creature_icon_window"
+source = "src/game/creature_icon_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "skill_button"
+source = "src/game/skill_button.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "create_creature_button"
+source = "src/game/create_creature_button.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "creature_select_window"
+source = "src/game/creature_select_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "split_creatures_dialog"
+source = "src/game/split_creatures_dialog.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_options_base"
+source = "src/game/dialog_options_base.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_combat_options"
+source = "src/game/dialog_combat_options.cpp"
 flags = "game_o2_ob2_mt_gx_gr"

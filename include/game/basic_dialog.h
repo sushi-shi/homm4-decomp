@@ -20,6 +20,8 @@
 #include <string>
 
 class t_artifact;
+class t_creature_array;
+class t_creature_stack;
 class t_hero;
 class t_material_array;
 struct t_skill;
@@ -37,25 +39,32 @@ class t_basic_dialog : public t_dialog_box
 public:
 	explicit t_basic_dialog(t_window* parent);
 
-	void add_artifact(t_artifact const& artifact, int count, bool flag);
+	void add_artifact(t_artifact const& artifact, int count, bool show_frame);
 	void add_attack(int amount);
 	void add_button(t_button* button);
 	void add_cancel_button();
 	void add_close_button(t_button* button, int result);
-	void add_creature(t_creature_type type, int count, bool flag);
+	void add_creature(t_creature_stack const& stack, bool show_approximate_number);
+	void add_creature(t_creature_type type, int count, bool show_approximate_number);
+	void add_creature_icon(t_creature_stack const& stack, std::string const& text, std::string const& help_text);
+	void add_creature_icon(t_creature_type type, std::string const& text, std::string const& help_text);
+	void add_creatures(t_creature_array const& creatures, bool show_approximate_number);
+	void add_damage(int minimum, int maximum, bool is_percentage);
 	void add_defense(int amount);
 	void add_display_window(t_window* window, std::string const& caption);
+	void add_experience(int amount);
 	void add_experience(int experience, t_hero* hero);
 	void add_experience_icon();
+	void add_hit_points(int amount, bool is_percentage);
 	void add_luck(int amount);
-	void add_material(t_material material, int count, bool flag, bool per_day);
-	void add_materials(t_material_array const& materials, bool flag);
+	void add_material(t_material material, int count, bool show_sign, bool per_day);
+	void add_materials(t_material_array const& materials, bool show_sign);
 	void add_morale(int amount);
 	void add_movement(int amount);
 	void add_ok_button();
-	void add_skill(t_skill const& skill, bool unknown);
+	void add_skill(t_skill const& skill, bool show_frame);
 	void add_speed(int amount);
-	void add_spell(t_spell spell, bool show_text);
+	void add_spell(t_spell spell, bool show_frame);
 	void add_spell_points(int amount);
 	void clear_default_result();
 	void close_click_result(t_button* button, int result);
@@ -68,6 +77,7 @@ public:
 	void set_title(std::string const& title);
 
 protected:
+	void add_statistic(std::string const& icon_name, int amount, std::string const& name, bool is_percentage);
 	void arrange_all(t_screen_rect const& size, bool with_sizes, t_screen_rect const& limits);
 	void create_title();
 

@@ -1,0 +1,694 @@
+#include "precompiled.h"
+
+#include "sorted_clip_list.h"
+
+#include "va.h"
+
+#include <iostream>
+#include <math.h>
+
+int const   k_max_level_count = 4;
+DATA(0x009946f8)
+float const k_intersect_limit = 0.75f; // as a part of the whole area
+DATA(0x009946fc)
+float const k_insert_limit = 0.75f;
+DATA(0x00994700)
+float const k_remove_limit = 0.75f;
+int const   k_min_tree_size = 20; // fewer rectangles are not searched with the tree
+
+DATA(0x00a81d84)
+bool g_use_list = true;
+DATA(0x00ac7064)
+int g_intersection_count;
+
+static int calcualte_quadtree_size(int levels)
+{
+	int size = 0;
+
+	for (int i = 1; i <= levels; i++)
+		size += pow(4.0, i);
+	return size;
+}
+
+VA(0x00858100, 0x184)
+t_sorted_clip_list::t_sorted_clip_list()
+{
+	m_free_rects = get_global_free_rect_list();
+	m_nodes.resize(0);
+	m_level_count = 0;
+	m_node_count = 0;
+	m_intersect_limit = 0;
+	m_insert_limit = 0;
+	m_remove_limit = 0;
+}
+
+// Dead in retail (never called).
+t_sorted_clip_list::t_sorted_clip_list(int levels, t_screen_rect area)
+{
+	m_free_rects = get_global_free_rect_list();
+	m_nodes.resize(0);
+	m_level_count = 0;
+	m_node_count = 0;
+	m_intersect_limit = 0;
+	m_insert_limit = 0;
+	m_remove_limit = 0;
+	preallocate_quadtree_nodes(levels, area);
+}
+
+VA(0x008582e0, 0x157)
+t_sorted_clip_list::~t_sorted_clip_list()
+{
+	m_free_rects->clear_rect_list(m_rects);
+	m_free_rects->clear_rect_list(m_new_rects);
+	m_free_rects = 0;
+}
+
+VA(0x00858440, 0x7a)
+bool t_sorted_clip_list::preallocate_quadtree_nodes(t_screen_rect area)
+{
+	int height = area.height();
+	int width = area.width();
+
+	height /= 50;
+	width /= 50;
+
+	int levels = sqrt((double(height) + width) * 0.5);
+
+	return preallocate_quadtree_nodes(levels, area);
+}
+
+VA(0x008584c0, 0x27d)
+bool t_sorted_clip_list::preallocate_quadtree_nodes(int levels, t_screen_rect area)
+{
+	if (levels > k_max_level_count)
+		levels = k_max_level_count;
+
+	int count = calcualte_quadtree_size(levels);
+
+	m_node_count = count;
+	m_level_count = levels;
+	m_nodes.reserve(m_node_count);
+	m_nodes.resize(m_node_count);
+	m_root.area = area;
+
+	int next = 0;
+	int level = 0;
+
+	if (!assign_nodes(&m_root, next, level))
+		return false;
+
+	clear(area);
+	m_intersect_limit = float(area.width()) * area.height() * k_intersect_limit;
+	m_insert_limit = float(area.width()) * area.height() * k_insert_limit;
+	m_remove_limit = float(area.width()) * area.height() * k_remove_limit;
+	return true;
+}
+
+VA(0x00858740, 0x11b)
+bool t_sorted_clip_list::assign_nodes(t_quadtree_node* node, int& next, int level)
+{
+	level++;
+	if (level > m_level_count)
+		return true;
+	node->top_left = next++;
+	node->top_right = next++;
+	node->bottom_left = next++;
+	node->bottom_right = next++;
+	if (!calcuate_quadtree_child_area(m_nodes[node->top_left].area, m_nodes[node->top_right].area,
+	                                  m_nodes[node->bottom_left].area, m_nodes[node->bottom_right].area, node->area))
+		return false;
+	if (!assign_nodes(&m_nodes[node->top_left], next, level))
+		return false;
+	if (!assign_nodes(&m_nodes[node->top_right], next, level))
+		return false;
+	if (!assign_nodes(&m_nodes[node->bottom_left], next, level))
+		return false;
+	if (!assign_nodes(&m_nodes[node->bottom_right], next, level))
+		return false;
+	return true;
+}
+
+// Retail bug: the right and the bottom edge of a rectangle lie outside, so the areas do not touch, and a rectangle that
+// covers one of the lines between them belongs to no child.
+VA(0x00858860, 0xa5)
+bool t_sorted_clip_list::calcuate_quadtree_child_area(t_screen_rect& top_left, t_screen_rect& top_right,
+                                                      t_screen_rect& bottom_left, t_screen_rect& bottom_right,
+                                                      t_screen_rect& area)
+{
+	int width = area.width() / 2;
+	int height = area.height() / 2;
+
+	top_left.top = area.top;
+	top_left.left = area.left;
+	top_left.bottom = area.top + height - 1;
+	top_left.right = area.left + width - 1;
+	top_right.top = area.top;
+	top_right.left = area.left + width;
+	top_right.bottom = area.top + height - 1;
+	top_right.right = area.right;
+	bottom_left.top = area.top + height;
+	bottom_left.left = area.left;
+	bottom_left.bottom = area.bottom;
+	bottom_left.right = area.left + width - 1;
+	bottom_right.top = area.top + height;
+	bottom_right.left = area.left + width;
+	bottom_right.bottom = area.bottom;
+	bottom_right.right = area.right;
+	return true;
+}
+
+VA(0x00858910, 0x288)
+void t_sorted_clip_list::intersect(t_screen_rect const& rect, std::list<t_screen_rect>& result)
+{
+	if ((rect.width() * rect.height() > m_intersect_limit || m_rects.size() < k_min_tree_size) && g_use_list)
+	{
+		t_screen_rect                      bounds = rect;
+		std::list<t_screen_rect>::iterator position = m_rects.begin();
+		t_screen_rect                      overlap;
+
+		m_free_rects->clear_rect_list(m_new_rects);
+		while (position != m_rects.end())
+		{
+			if (::intersect(*position, bounds) == true)
+			{
+				overlap = intersection(bounds, *position);
+				if (overlap.width() < 0 || overlap.height() < 0)
+				{
+					position++;
+					continue;
+				}
+				m_free_rects->push_back_use_free_list(m_new_rects, overlap);
+			}
+			position++;
+		}
+		position = m_new_rects.begin();
+		while (position != m_new_rects.end())
+		{
+			result.push_back(*position);
+			position++;
+		}
+		m_free_rects->clear_rect_list(m_new_rects);
+	}
+	else
+	{
+		int level = 0;
+
+		intersect(m_root, rect, result, level);
+	}
+}
+
+VA(0x00858ba0, 0x53a)
+void t_sorted_clip_list::insert(t_screen_rect const& rect, bool)
+{
+	bool          is_visible = true;
+	int           level = 0;
+	t_screen_rect new_rect = rect;
+
+	m_free_rects->clear_rect_list(m_new_rects);
+	if ((rect.width() * rect.height() > m_insert_limit || m_rects.size() < k_min_tree_size) && g_use_list)
+	{
+		std::list<t_screen_rect>::iterator position = m_rects.begin();
+		std::list<t_screen_rect>::iterator next;
+
+		while (position != m_rects.end())
+		{
+			next = position;
+			next++;
+			if (!::intersect(new_rect, *position))
+			{
+				position = next;
+				continue;
+			}
+			if ((*position).contains(new_rect))
+				return;
+			if (new_rect.contains(*position) == true)
+			{
+				m_free_rects->add_to_free_list(m_rects, position);
+				position = next;
+				continue;
+			}
+			if (split_rect(new_rect, *position, m_new_rects) == true)
+			{
+				m_free_rects->add_to_free_list(m_rects, position);
+				position = next;
+				continue;
+			}
+			position = next;
+		}
+		merge_rects_with(new_rect, m_new_rects);
+		m_free_rects->push_back_use_free_list(m_rects, new_rect);
+		m_rects.splice(m_rects.begin(), m_new_rects, m_new_rects.begin(), m_new_rects.end());
+		resort_all();
+	}
+	else
+	{
+		t_quadtree_node* node;
+
+		insert_rect_into_tree(m_root, new_rect, m_new_rects, level, is_visible);
+		if (is_visible)
+		{
+			merge_rects_with(new_rect, m_new_rects);
+			if (m_new_rects.size() != 0)
+			{
+				std::list<t_screen_rect>::iterator position;
+
+				for (position = m_new_rects.begin(); position != m_new_rects.end(); position++)
+				{
+					if ((*position).width() > 0 && (*position).height() > 0)
+					{
+						node = find_insert_node(m_root, *position, level);
+						add_rect(*node, *position);
+					}
+				}
+			}
+			if (is_visible && new_rect.width() > 0 && new_rect.height() > 0)
+			{
+				node = find_insert_node(m_root, new_rect, level);
+				add_rect(*node, new_rect);
+			}
+		}
+		m_free_rects->clear_rect_list(m_new_rects);
+	}
+}
+
+// Dead in retail (never called).
+void t_sorted_clip_list::insert(std::list<t_screen_rect> const& rects, bool unknown)
+{
+	std::list<t_screen_rect>::const_iterator position = rects.begin();
+
+	while (position != rects.end())
+		insert(*position++, unknown);
+}
+
+// Retail bug: rectangles that lie outside only in part are clipped if the tree is used, and stay as they are if not.
+VA(0x00859140, 0x1f9)
+void t_sorted_clip_list::intersect(t_screen_rect const& rect)
+{
+	int           level = 0;
+	t_screen_rect bounds = rect;
+
+	if ((rect.width() * rect.height() > m_intersect_limit || m_rects.size() < k_min_tree_size) && g_use_list)
+	{
+		std::list<t_screen_rect>::iterator position = m_rects.begin();
+		std::list<t_screen_rect>::iterator next;
+
+		m_free_rects->clear_rect_list(m_new_rects);
+		while (position != m_rects.end())
+		{
+			next = position;
+			next++;
+			if (!::intersect(bounds, *position))
+				m_free_rects->add_to_free_list(m_rects, position);
+			position = next;
+		}
+		resort_all();
+	}
+	else
+	{
+		intersect(m_root, rect, m_new_rects, level);
+		m_free_rects->clear_rect_list(m_rects);
+		m_rects.swap(m_new_rects);
+		resort_all();
+		check_m_rects();
+	}
+}
+
+VA(0x00859340, 0x3fe)
+void t_sorted_clip_list::remove(t_screen_rect const& rect)
+{
+	int           level = 0;
+	t_screen_rect hole = rect;
+
+	m_free_rects->clear_rect_list(m_new_rects);
+	if ((rect.width() * rect.height() > m_remove_limit || m_rects.size() < k_min_tree_size) && g_use_list)
+	{
+		std::list<t_screen_rect>::iterator position = m_rects.begin();
+		std::list<t_screen_rect>::iterator next;
+
+		m_free_rects->clear_rect_list(m_new_rects);
+		while (position != m_rects.end())
+		{
+			next = position;
+			next++;
+			if (!::intersect(hole, *position))
+			{
+				position = next;
+				continue;
+			}
+			if (split_rect(hole, *position, m_new_rects) == true)
+				m_free_rects->add_to_free_list(m_rects, position);
+			position = next;
+		}
+		m_rects.splice(m_rects.begin(), m_new_rects, m_new_rects.begin(), m_new_rects.end());
+		resort_all();
+		m_free_rects->clear_rect_list(m_new_rects);
+	}
+	else
+	{
+		split_tree_against_rect(m_root, hole, m_new_rects, level);
+		if (m_new_rects.size() != 0)
+		{
+			std::list<t_screen_rect>::iterator position;
+
+			for (position = m_new_rects.begin(); position != m_new_rects.end(); position++)
+			{
+				if ((*position).width() > 0 && (*position).height() > 0)
+				{
+					t_quadtree_node* node = find_insert_node(m_root, *position, level);
+
+					add_rect(*node, *position);
+				}
+			}
+		}
+		m_free_rects->clear_rect_list(m_new_rects);
+	}
+}
+
+static bool quadnode_intersect_with_rect(t_quadtree_node& node, t_screen_rect& rect)
+{
+	if (node.area.left < rect.right && rect.left < node.area.right && node.area.top < rect.bottom
+	    && rect.top < node.area.bottom)
+		return true;
+	return false;
+}
+
+inline void t_sorted_clip_list::intersect(t_quadtree_node& node, t_screen_rect const& rect, std::list<t_screen_rect>& result,
+                                          int level)
+{
+	intersect_rect(node, rect, result);
+	level++;
+	if (level > m_level_count)
+		return;
+	if (m_nodes[node.top_left].area.contains(rect) == true)
+		intersect(m_nodes[node.top_left], rect, result, level);
+	else if (m_nodes[node.top_right].area.contains(rect) == true)
+		intersect(m_nodes[node.top_right], rect, result, level);
+	else if (m_nodes[node.bottom_left].area.contains(rect) == true)
+		intersect(m_nodes[node.bottom_left], rect, result, level);
+	else if (m_nodes[node.bottom_right].area.contains(rect) == true)
+		intersect(m_nodes[node.bottom_right], rect, result, level);
+	else
+	{
+		if (::intersect(m_nodes[node.top_left].area, rect) == true)
+			intersect(m_nodes[node.top_left], rect, result, level);
+		if (::intersect(m_nodes[node.top_right].area, rect) == true)
+			intersect(m_nodes[node.top_right], rect, result, level);
+		if (::intersect(m_nodes[node.bottom_left].area, rect) == true)
+			intersect(m_nodes[node.bottom_left], rect, result, level);
+		if (::intersect(m_nodes[node.bottom_right].area, rect) == true)
+			intersect(m_nodes[node.bottom_right], rect, result, level);
+	}
+}
+
+// Joins the other rectangles to the first one while one of them has an edge in common with it.
+inline void t_sorted_clip_list::merge_rects_with(t_screen_rect& rect, std::list<t_screen_rect>& rects)
+{
+	if (rects.empty())
+		return;
+
+	std::list<t_screen_rect>::iterator position = rects.begin();
+	std::list<t_screen_rect>::iterator next;
+	t_screen_rect                      other;
+
+	while (true)
+	{
+		while (position != rects.end())
+		{
+			other = *position;
+			if (rect.left == other.left && rect.right == other.right)
+			{
+				if (rect.bottom == other.top)
+				{
+					rect.bottom = other.bottom;
+					break;
+				}
+				if (rect.top == other.bottom)
+				{
+					rect.top = other.top;
+					break;
+				}
+			}
+			if (rect.top == other.top && rect.bottom == other.bottom)
+			{
+				if (rect.right == other.left)
+				{
+					rect.right = other.right;
+					break;
+				}
+				if (rect.left == other.right)
+				{
+					rect.left = other.left;
+					break;
+				}
+			}
+			position++;
+		}
+		if (position != rects.end())
+		{
+			next = position;
+			next++;
+			m_free_rects->add_to_free_list(rects, position);
+			position = next;
+		}
+		else
+			break;
+	}
+}
+
+inline void t_sorted_clip_list::add_rect(t_quadtree_node& node, t_screen_rect& rect)
+{
+	m_free_rects->push_back_use_free_list(m_rects, rect);
+	node.rects.push_back(--m_rects.end());
+}
+
+inline void t_sorted_clip_list::intersect_rect(t_quadtree_node& node, t_screen_rect const& rect,
+                                               std::list<t_screen_rect>& result)
+{
+	if (node.rects.empty())
+		return;
+
+	std::list<std::list<t_screen_rect>::iterator>::iterator position = node.rects.begin();
+	t_screen_rect                                           overlap;
+
+	while (position != node.rects.end())
+	{
+		if (::intersect(rect, **position) == true)
+		{
+			g_intersection_count++;
+			overlap = intersection(rect, **position);
+			if (overlap.width() > 0 && overlap.height() > 0)
+				result.push_back(overlap);
+		}
+		position++;
+	}
+}
+
+inline void t_sorted_clip_list::insert_rect_into_tree(t_quadtree_node& node, t_screen_rect& rect,
+                                                      std::list<t_screen_rect>& pieces, int level, bool& is_visible)
+{
+	insert_rect(node, rect, pieces, is_visible);
+	if (!is_visible)
+		return;
+	level++;
+	if (level > m_level_count)
+		return;
+	if (quadnode_intersect_with_rect(m_nodes[node.top_left], rect) == true)
+		insert_rect_into_tree(m_nodes[node.top_left], rect, pieces, level, is_visible);
+	if (quadnode_intersect_with_rect(m_nodes[node.top_right], rect) == true)
+		insert_rect_into_tree(m_nodes[node.top_right], rect, pieces, level, is_visible);
+	if (quadnode_intersect_with_rect(m_nodes[node.bottom_left], rect) == true)
+		insert_rect_into_tree(m_nodes[node.bottom_left], rect, pieces, level, is_visible);
+	if (quadnode_intersect_with_rect(m_nodes[node.bottom_right], rect) == true)
+		insert_rect_into_tree(m_nodes[node.bottom_right], rect, pieces, level, is_visible);
+}
+
+inline void t_sorted_clip_list::insert_rect(t_quadtree_node& node, t_screen_rect& rect, std::list<t_screen_rect>& pieces,
+                                            bool& is_visible)
+{
+	if (node.rects.empty())
+		return;
+
+	std::list<std::list<t_screen_rect>::iterator>::iterator position = node.rects.begin();
+
+	while (position != node.rects.end())
+	{
+		if (::intersect(rect, **position) == true)
+		{
+			if ((**position).contains(rect))
+			{
+				is_visible = false;
+				return;
+			}
+			if (rect.contains(**position) == true)
+			{
+				m_free_rects->add_to_free_list(m_rects, *position);
+				position = node.rects.erase(position);
+				check_m_rects();
+				continue;
+			}
+			if (split_rect(rect, **position, pieces) == true)
+			{
+				m_free_rects->add_to_free_list(m_rects, *position);
+				position = node.rects.erase(position);
+				check_m_rects();
+				continue;
+			}
+		}
+		position++;
+	}
+}
+
+inline void t_sorted_clip_list::check_m_rects()
+{
+}
+
+// Adds what is left of the rectangle to the list. Returns false if there is no overlap.
+inline bool t_sorted_clip_list::split_rect(t_screen_rect& hole, t_screen_rect& rect, std::list<t_screen_rect>& pieces)
+{
+	t_screen_rect overlap;
+	t_screen_rect piece;
+
+	overlap = intersection(hole, rect);
+	if (overlap.width() < 0 || overlap.height() < 0)
+		return false;
+
+	// Above, to the left, to the right and below.
+	piece = rect;
+	piece.bottom = overlap.top;
+	if (piece.height() > 0)
+		m_free_rects->push_back_use_free_list(pieces, piece);
+	piece.right = overlap.left;
+	piece.top = overlap.top;
+	piece.bottom = overlap.bottom;
+	if (piece.width() > 0)
+		m_free_rects->push_back_use_free_list(pieces, piece);
+	piece.right = rect.right;
+	piece.left = overlap.right;
+	if (piece.width() > 0)
+		m_free_rects->push_back_use_free_list(pieces, piece);
+	piece = rect;
+	piece.top = overlap.bottom;
+	if (piece.height() > 0)
+		m_free_rects->push_back_use_free_list(pieces, piece);
+	return true;
+}
+
+inline void t_sorted_clip_list::split_tree_against_rect(t_quadtree_node& node, t_screen_rect& hole,
+                                                        std::list<t_screen_rect>& pieces, int level)
+{
+	split_rect(node, hole, pieces);
+	level++;
+	if (level > m_level_count)
+		return;
+	if (quadnode_intersect_with_rect(m_nodes[node.top_left], hole) == true)
+		split_tree_against_rect(m_nodes[node.top_left], hole, pieces, level);
+	if (quadnode_intersect_with_rect(m_nodes[node.top_right], hole) == true)
+		split_tree_against_rect(m_nodes[node.top_right], hole, pieces, level);
+	if (quadnode_intersect_with_rect(m_nodes[node.bottom_left], hole) == true)
+		split_tree_against_rect(m_nodes[node.bottom_left], hole, pieces, level);
+	if (quadnode_intersect_with_rect(m_nodes[node.bottom_right], hole) == true)
+		split_tree_against_rect(m_nodes[node.bottom_right], hole, pieces, level);
+}
+
+inline void t_sorted_clip_list::split_rect(t_quadtree_node& node, t_screen_rect& hole, std::list<t_screen_rect>& pieces)
+{
+	if (node.rects.empty())
+		return;
+
+	std::list<std::list<t_screen_rect>::iterator>::iterator position = node.rects.begin();
+
+	while (position != node.rects.end())
+	{
+		if (::intersect(hole, **position) == true)
+		{
+			if (hole.contains(**position) == true)
+			{
+				m_free_rects->add_to_free_list(m_rects, *position);
+				position = node.rects.erase(position);
+				check_m_rects();
+				continue;
+			}
+			if (split_rect(hole, **position, pieces) == true)
+			{
+				m_free_rects->add_to_free_list(m_rects, *position);
+				position = node.rects.erase(position);
+				check_m_rects();
+				continue;
+			}
+		}
+		position++;
+	}
+}
+
+inline t_quadtree_node* t_sorted_clip_list::find_insert_node(t_quadtree_node& node, t_screen_rect& rect, int level)
+{
+	level++;
+	if (level > m_level_count)
+		return &node;
+	if (m_nodes[node.top_left].area.contains(rect) == true)
+		return find_insert_node(m_nodes[node.top_left], rect, level);
+	if (m_nodes[node.top_right].area.contains(rect) == true)
+		return find_insert_node(m_nodes[node.top_right], rect, level);
+	if (m_nodes[node.bottom_left].area.contains(rect) == true)
+		return find_insert_node(m_nodes[node.bottom_left], rect, level);
+	if (m_nodes[node.bottom_right].area.contains(rect) == true)
+		return find_insert_node(m_nodes[node.bottom_right], rect, level);
+	return &node;
+}
+
+inline void t_sorted_clip_list::resort_all()
+{
+	int level = 0;
+
+	m_free_rects->clear_rect_list(m_new_rects);
+
+	std::vector<t_quadtree_node>::iterator node = m_nodes.begin();
+
+	m_root.rects.clear();
+	while (node != m_nodes.end())
+	{
+		if (!node->rects.empty())
+			node->rects.clear();
+		node++;
+	}
+
+	std::list<t_screen_rect>::iterator position;
+
+	for (position = m_rects.begin(); position != m_rects.end(); position++)
+	{
+		t_quadtree_node* insert_node = find_insert_node(m_root, *position, level);
+
+		insert_node->rects.push_back(position);
+	}
+	check_m_rects();
+}
+
+VA(0x0085a690, 0x125)
+void t_sorted_clip_list::offset(t_screen_point const& distance)
+{
+	std::list<t_screen_rect>::iterator position;
+
+	for (position = m_rects.begin(); position != m_rects.end(); position++)
+		*position += distance;
+	resort_all();
+	check_m_rects();
+}
+
+VA(0x0085a7c0, 0x113)
+void t_sorted_clip_list::clear(t_screen_rect const& rect)
+{
+	check_m_rects();
+
+	std::vector<t_quadtree_node>::iterator node = m_nodes.begin();
+
+	m_root.rects.clear();
+	while (node != m_nodes.end())
+	{
+		if (!node->rects.empty())
+			node->rects.clear();
+		node++;
+	}
+	m_free_rects->clear_rect_list(m_rects);
+	insert(rect, false);
+	check_m_rects();
+}

@@ -11,6 +11,7 @@
 
 class t_adventure_map_window;
 class t_army;
+class t_button;
 
 enum t_game_over_result
 {
@@ -21,6 +22,7 @@ enum t_game_over_result
 class t_adventure_frame : public t_window, public t_idle_processor
 {
 public:
+	void                    do_quit(t_button* button);
 	void                    game_over(t_game_over_result result, int team, bool unknown);
 	void                    destroy_army(t_counted_ptr<t_army> army);
 	void                    evaluate_victory_condition();

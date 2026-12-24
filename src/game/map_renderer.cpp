@@ -3814,7 +3814,9 @@ void t_map_renderer::move_view(t_screen_point const& pos, t_screen_point const& 
 {
 	t_impl* impl = m_impl.get();
 
-	impl->m_sorted_dirty_list.preallocate_quadtree_nodes(t_screen_rect(pos, pos + size));
+	t_screen_rect view_rect(pos, size);
+
+	impl->m_sorted_dirty_list.preallocate_quadtree_nodes(view_rect);
 	if (size == impl->m_view_size)
 	{
 		move_view(pos);
@@ -3836,12 +3838,17 @@ void t_map_renderer::move_view(t_screen_point const& pos, t_screen_point const& 
 		if (impl->m_team_view >= 0)
 			shroud_mask.reset(new t_memory_bitmap<unsigned char>(size.x, size.y));
 		impl->m_back_buffer = create_back_buffer(size);
+		assert(impl->m_back_buffer.get() != 0);
+		assert(impl->m_back_buffer->get_width() == size.x);
+		assert(impl->m_back_buffer->get_height() == size.y);
 		impl->m_terrain_buffer.swap(terrain_buffer);
 		impl->m_shroud_mask.swap(shroud_mask);
 		if (back_buffer.get() != 0)
 		{
-			t_screen_rect new_rect(pos, pos + size);
-			t_screen_rect old_rect(old_pos, old_pos + old_size);
+			assert(terrain_buffer.get() != 0);
+
+			t_screen_rect new_rect(pos, size);
+			t_screen_rect old_rect(old_pos, old_size);
 
 			if (intersect(new_rect, old_rect))
 			{
@@ -3851,13 +3858,16 @@ void t_map_renderer::move_view(t_screen_point const& pos, t_screen_point const& 
 				impl->m_sorted_dirty_list.intersect(rect - old_pos);
 				impl->m_sorted_dirty_list.offset(old_pos - pos);
 
-				t_screen_rect part = old_rect;
+				t_screen_rect part;
 
-				part.right -= impl->m_origin.x;
-				part.bottom -= impl->m_origin.y;
+				part.left = old_rect.left;
+				part.top = old_rect.top;
+				part.right = old_rect.right - impl->m_origin.x;
+				part.bottom = old_rect.bottom - impl->m_origin.y;
 				if (intersect(new_rect, part))
 				{
-					t_screen_rect  rect = intersection(new_rect, part);
+					rect = intersection(new_rect, part);
+
 					t_screen_point dest_point = rect.top_left() - pos;
 					t_screen_point source_point = rect.top_left() - old_pos + impl->m_origin;
 					t_screen_point rect_size = rect.size();
@@ -3870,7 +3880,8 @@ void t_map_renderer::move_view(t_screen_point const& pos, t_screen_point const& 
 				part.right = old_rect.right;
 				if (intersect(new_rect, part))
 				{
-					t_screen_rect  rect = intersection(new_rect, part);
+					rect = intersection(new_rect, part);
+
 					t_screen_point dest_point = rect.top_left() - pos;
 					t_screen_point source_point = rect.top_left() - old_pos + impl->m_origin - t_screen_point(old_size.x, 0);
 					t_screen_point rect_size = rect.size();
@@ -3885,7 +3896,8 @@ void t_map_renderer::move_view(t_screen_point const& pos, t_screen_point const& 
 				part.bottom = old_rect.bottom;
 				if (intersect(new_rect, part))
 				{
-					t_screen_rect  rect = intersection(new_rect, part);
+					rect = intersection(new_rect, part);
+
 					t_screen_point dest_point = rect.top_left() - pos;
 					t_screen_point source_point = rect.top_left() - old_pos + impl->m_origin - t_screen_point(0, old_size.y);
 					t_screen_point rect_size = rect.size();
@@ -3898,7 +3910,8 @@ void t_map_renderer::move_view(t_screen_point const& pos, t_screen_point const& 
 				part.right = old_rect.right;
 				if (intersect(new_rect, part))
 				{
-					t_screen_rect  rect = intersection(new_rect, part);
+					rect = intersection(new_rect, part);
+
 					t_screen_point dest_point = rect.top_left() - pos;
 					t_screen_point source_point = rect.top_left() - old_pos + impl->m_origin - old_size;
 					t_screen_point rect_size = rect.size();

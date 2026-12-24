@@ -1287,7 +1287,7 @@ void t_combat_creature::get_melee_effect(t_combat_creature const& target, int di
 	t_combat_creature_list creatures;
 
 	get_melee_effect(target, distance, result);
-	if (battlefield.get_difficulty() > k_difficulty_novice)
+	if (battlefield.get_difficulty() >= k_difficulty_intermediate)
 	{
 		if (has_ability(k_ability_breath_attack))
 			creatures = battlefield.get_breath_targets(*this, target, angle.position, position, true);

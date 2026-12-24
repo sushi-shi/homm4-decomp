@@ -321,16 +321,17 @@ void run_full_army_dialog(t_player* player, t_adventure_frame* frame, t_creature
 		t_full_army_listener             listener(player, frame, &army, &creatures);
 		t_counted_ptr<t_network_message> message = new t_network_message(k_message_full_army);
 		t_adv_map_point                  position;
-		bool                             can_create = can_create_army(army, position);
 
-		put(*message, can_create);
+		put<bool>(*message, can_create_army(army, position));
 		if (!army.write(*message) || !creatures.write(*message)
 		    || !get_network_manager()->send(player->get_network_id(), message, false, true))
 			failed = true;
 		else
 		{
-			if (listener.get_dialog()->is_open())
-				listener.get_dialog()->run_modal(false);
+			t_basic_dialog* dialog = listener.get_dialog();
+
+			if (dialog->is_open())
+				dialog->run_modal(false);
 			// Retail bug: the two cases are exchanged. After the answer of the other player a new army is made even if no
 			// creature is left for it.
 			if (listener.has_failed())

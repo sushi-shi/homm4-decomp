@@ -1050,7 +1050,7 @@ bool t_town::is_enabled(t_town_building building, bool check_requirements) const
 {
 	if (has(building))
 		return true;
-	if (!is_legal(building))
+	if (!m_legal_buildings.test(building))
 		return false;
 	if (!check_requirements)
 		return true;
@@ -2372,7 +2372,7 @@ void t_town::initialize(t_adventure_map& map)
 		m_temp_read_from_map_data.reset();
 	}
 	update_spells();
-	if (is_legal(k_building_shipyard))
+	if (m_legal_buildings.test(k_building_shipyard))
 	{
 		t_adv_map_point point;
 

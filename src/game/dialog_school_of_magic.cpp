@@ -96,12 +96,12 @@ void t_dialog_school_of_magic::init_dialog(std::vector<t_hero*> const& heroes, t
 	text = object.get_text("name");
 	rect = m_bitmaps->find("text_title")->get_rect();
 	text_window = new t_text_window(get_font(22), rect, this, text, t_pixel_24(0, 0, 0), false, false);
-	text_window->set_justification(k_justify_center);
+	text_window->set_center_horizontal(true);
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	text = object.get_text("initial");
 	rect = m_bitmaps->find("text_dialog")->get_rect() + origin;
 	text_window = new t_text_window(get_font(18), rect, background, text, t_pixel_24(0, 0, 0), false, false);
-	text_window->set_justification(k_justify_center);
+	text_window->set_center_horizontal(true);
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	rect = m_bitmaps->find("text_gold")->get_rect() + origin;
 	m_price_window = new t_text_window(get_font(rect.height()), rect, background, format_string("%i", m_price),
@@ -119,7 +119,7 @@ void t_dialog_school_of_magic::init_dialog(std::vector<t_hero*> const& heroes, t
 	text = get_name(skill);
 	rect = m_bitmaps->find("text_icon_1")->get_rect() + origin;
 	text_window = new t_text_window(get_font(rect.height() / 2), rect, background, text, t_pixel_24(0, 0, 0), false, false);
-	text_window->set_justification(k_justify_center);
+	text_window->set_center_horizontal(true);
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	skill.type = m_skills[1];
 	skill.mastery = k_mastery_basic;
@@ -128,7 +128,7 @@ void t_dialog_school_of_magic::init_dialog(std::vector<t_hero*> const& heroes, t
 	text = get_name(skill);
 	rect = m_bitmaps->find("text_icon_2")->get_rect() + origin;
 	text_window = new t_text_window(get_font(rect.height() / 2), rect, background, text, t_pixel_24(0, 0, 0), false, false);
-	text_window->set_justification(k_justify_center);
+	text_window->set_center_horizontal(true);
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 
 	position = m_bitmaps->find("hero_portraits")->get_rect().top_left() + origin;

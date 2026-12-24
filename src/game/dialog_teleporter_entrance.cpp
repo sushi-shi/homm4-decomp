@@ -83,13 +83,12 @@ VA(0x006f89e0, 0x1706)
 void t_dialog_teleporter_entrance::init_dialog(t_level_map_point_2d_list exits, std::vector<std::string> names, int selected,
                                                std::string const& title, std::string const& text)
 {
-	t_screen_point          point;
+	t_screen_point          offset(0, 0);
+	t_window*               window = 0;
 	t_screen_rect           rect;
+	t_screen_point          point;
 	t_screen_point          position;
-	t_screen_point          offset;
-	t_screen_point          origin(0, 0);
 	t_bitmap_layer*         layer;
-	t_window*               window;
 	t_button*               button;
 	t_text_window*          text_window;
 	t_adventure_map*        map = m_frame->get_map();
@@ -112,6 +111,7 @@ void t_dialog_teleporter_entrance::init_dialog(t_level_map_point_2d_list exits, 
 	m_names = names;
 
 	t_screen_point text_origin(0, 0);
+	t_screen_point origin(0, 0);
 
 	m_bitmaps = k_teleporter_bitmaps.get();
 	layer = m_bitmaps->find("background");

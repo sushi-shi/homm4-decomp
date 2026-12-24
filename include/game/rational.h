@@ -40,7 +40,7 @@ public:
 	{
 		t_type multiple = least_common_multiple(m_denominator, other.m_denominator);
 
-		m_numerator = multiple / m_denominator * m_numerator + multiple / other.m_denominator * other.m_numerator;
+		m_numerator = m_numerator * (multiple / m_denominator) + other.m_numerator * (multiple / other.m_denominator);
 		m_denominator = multiple;
 		normalize();
 		return *this;
@@ -49,7 +49,7 @@ public:
 	{
 		t_type multiple = least_common_multiple(m_denominator, other.m_denominator);
 
-		m_numerator = multiple / m_denominator * m_numerator - multiple / other.m_denominator * other.m_numerator;
+		m_numerator = m_numerator * (multiple / m_denominator) - other.m_numerator * (multiple / other.m_denominator);
 		m_denominator = multiple;
 		normalize();
 		return *this;
@@ -120,22 +120,30 @@ inline bool operator>=(t_rational<int> const& left, t_rational<int> const& right
 
 inline t_rational<int> operator+(t_rational<int> const& left, t_rational<int> const& right)
 {
-	return t_rational<int>(left) += right;
+	t_rational<int> result(left);
+
+	return result += right;
 }
 
 inline t_rational<int> operator-(t_rational<int> const& left, t_rational<int> const& right)
 {
-	return t_rational<int>(left) -= right;
+	t_rational<int> result(left);
+
+	return result -= right;
 }
 
 inline t_rational<int> operator*(t_rational<int> const& left, t_rational<int> const& right)
 {
-	return t_rational<int>(left) *= right;
+	t_rational<int> result(left);
+
+	return result *= right;
 }
 
 inline t_rational<int> operator/(t_rational<int> const& left, t_rational<int> const& right)
 {
-	return t_rational<int>(left) /= right;
+	t_rational<int> result(left);
+
+	return result /= right;
 }
 
 inline int round_down(t_rational<int> const& value)

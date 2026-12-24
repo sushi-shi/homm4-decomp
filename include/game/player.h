@@ -114,7 +114,7 @@ public:
 	{
 		return m_battles_won;
 	}
-	std::list<t_counted_ptr<t_adv_dwelling> >& get_dwellings()
+	std::list<t_counted_ptr<t_adv_dwelling> > const& get_dwellings() const
 	{
 		return m_dwellings;
 	}
@@ -266,6 +266,15 @@ public:
 		m_seen_town_boosters.set(building);
 	}
 	void set_to_computer();
+	// The computer of this machine plays on for one whose machine left the game.
+	//
+	// Evidence: net_player_retired expands its strings only with a helper of less than 40 tuples here; the name is ours.
+	void set_to_local_computer()
+	{
+		m_is_local = true;
+		m_is_computer = true;
+		m_network_id = 0;
+	}
 	bool get_unknown_e4() const
 	{
 		return m_unknown_e4;

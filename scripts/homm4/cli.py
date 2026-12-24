@@ -21,6 +21,7 @@ VERBS = (
     ("claims",         "compile.claims",           "which compiled function claims which address",    "build/gen/claims/"),
     ("model",          "model",                    "join the source's claims and the imported names", "build/gen/"),
     ("normalize",      "compare.normalize",        "give both objects of a unit the same names",      "build/objdiff/"),
+    ("order",          "compare.order",            "the functions of our objects in their order",    "-"),
     ("report",         "compare.report",           "score one unit with objdiff",                    "build/objdiff/report/"),
     ("census",         "census.run",               "function bounds and relocations",                "--write: config/retail/"),
     ("link-order",     "census.link_order",        "which unit owns which addresses",                "--write: config/retail/"),

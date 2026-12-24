@@ -131,7 +131,7 @@ void t_dialog_campaign_score::create_buttons()
 	t_screen_rect         name_rect = m_bitmaps->find("map_name")->get_rect() - origin;
 	t_screen_rect         score_rect = m_bitmaps->find("map_score")->get_rect() - origin;
 	t_pixel_24            color(0, 0, 0);
-	t_pixel_24            shadow_color(200, 200, 200); // not used; the debug build has it too
+	t_pixel_24            shadow_color(200, 200, 200); // Dead in retail (never used)
 	t_window*             window = 0;
 	t_text_window*        text_window = 0;
 	t_screen_point        position = m_bitmaps->find("map_average")->get_rect().top_left();

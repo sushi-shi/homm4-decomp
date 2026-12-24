@@ -50,7 +50,7 @@ public:
 	public:
 		t_item();
 
-		void set_locked(bool is_locked)
+		void lock(bool is_locked)
 		{
 			m_is_locked = is_locked;
 		}
@@ -66,7 +66,7 @@ public:
 			if (m_text != 0)
 				m_text->set_visible(is_visible);
 		}
-		void set_windows(t_button* button, t_text_window* text)
+		void set(t_button* button, t_text_window* text)
 		{
 			m_button = button;
 			m_text = text;
@@ -98,7 +98,7 @@ public:
 	virtual bool key_press(char key);
 	void         process_command_line(t_game_application::t_argument_map const& arguments);
 	virtual bool process_message(t_counted_ptr<t_network_message> message);
-	void         select_item(int index) // none with -1
+	void         select(int index) // none with -1
 	{
 		for (int i = 0; i < k_item_count; i++)
 			m_items[i].set_selected(i == index);
@@ -120,12 +120,15 @@ protected:
 	void         load_game_clicked(t_button* button);
 	virtual bool menu_click(int item);
 	void         multiplayer_clicked(t_button* button);
+	void         net_async_connected(long result);
+	void         net_async_disconnected(long reason);
 	void         net_choose_password(t_network_message* message);
 	void         net_enter_password(t_network_message* message);
 	void         net_host(bool is_new_game);
 	void         net_join(std::string const& player_name, t_network_address const& address, std::string const& password);
 	void         net_password_cancelled(t_network_message* message);
 	void         net_start_receive_game(t_counted_ptr<t_network_message> message);
+	void         net_wrong_password(t_network_message* message);
 	void         new_game_clicked(t_button* button);
 	virtual void on_size_change(t_screen_rect const& rect);
 	void         options_clicked(t_button* button);

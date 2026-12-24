@@ -16,7 +16,7 @@ DATA(0x00ab6020)
 static t_external_string const k_text_date("date.adventure_frame");
 
 VA(0x00658a10, 0x328)
-static std::string get_day_text(int day)
+std::string get_day_text(int day)
 {
 	int day_of_week = day % 7 + 1;
 	int week = day / 7 % 4 + 1;

@@ -9,7 +9,7 @@
 VA(0x0085e430, 0x136)
 t_spell_actor_animation::t_spell_actor_animation(t_battlefield& battlefield, t_combat_actor& actor,
                                                  t_counted_ptr<t_combat_spell> spell, t_handler handler)
-	: t_counted_idle_processor(0, 1000 / actor.get_frames_per_second()), t_counted_animation(battlefield), m_actor(actor)
+	: t_counted_idle_processor(1000 / actor.get_frames_per_second()), t_counted_animation(battlefield), m_actor(actor)
 {
 	m_handler = handler;
 	m_spell = spell;

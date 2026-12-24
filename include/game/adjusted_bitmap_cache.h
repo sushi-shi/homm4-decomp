@@ -28,6 +28,7 @@ class t_adjusted_bitmap_cache : public t_abstract_cache<t_bitmap_group>
 {
 public:
 	t_adjusted_bitmap_cache()
+		: t_abstract_cache<t_bitmap_group>(0)
 	{
 	}
 	t_adjusted_bitmap_cache(t_abstract_cache<t_bitmap_group> const& source, int brightness)

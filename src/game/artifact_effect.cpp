@@ -113,7 +113,7 @@ VA(0x005488a0, 0xa9)
 bool t_artifact_effect::read(std::streambuf& stream)
 {
 	m_target = t_artifact_target(get<unsigned char>(stream));
-	get<unsigned char>(stream); // not used
+	get<unsigned char>(stream); // nothing asks for this byte
 	m_amount = get<unsigned long>(stream);
 	return true;
 }

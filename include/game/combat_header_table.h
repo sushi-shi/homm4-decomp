@@ -25,19 +25,23 @@ public:
 	~t_combat_header_table();
 
 	void fill_obstacle_array(std::vector<t_combat_header_obstacle_data>& obstacles) const;
+	void insert(std::string const& name, t_combat_object_model_base const& model);
 	bool read(std::streambuf& stream);
 	// The length takes 32 bits here.
 	void read_string(std::streambuf& stream, std::string& text);
+	void set_date(long month, long day, long year, long hour, long minute);
 	long size() const;
+	bool write(std::streambuf& stream) const;
+	void write_string(std::streambuf& stream, std::string const& text) const;
 
 private:
 	std::vector<t_combat_header_obstacle_data> m_obstacles;
 	// When the file was made. The game does not use it.
-	long m_day;
-	long m_month;
-	long m_year;
-	long m_hour;
-	long m_minute;
+	int m_day;
+	int m_month;
+	int m_year;
+	int m_hour;
+	int m_minute;
 };
 
 inline bool read(std::streambuf& stream, t_combat_header_table& table)

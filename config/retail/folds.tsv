@@ -2075,6 +2075,7 @@ rva	name	reason
 0x17d3f0	?_Destroy@?$vector@Vt_bitmap_layer_cache@@V?$allocator@Vt_bitmap_layer_cache@@@std@@@std@@IAEXPAVt_bitmap_layer_cache@@0@Z	equal bodies and references; the copy that was kept stands in battlefield
 0x17d3f0	?_Destroy@?$vector@Vt_overlay_adv_object_subimage@@V?$allocator@Vt_overlay_adv_object_subimage@@@std@@@std@@IAEXPAVt_overlay_adv_object_subimage@@0@Z	equal bodies and references; the copy that was kept stands in battlefield
 0x17d3f0	?_Destroy@?$vector@Vt_overlay_adv_object_subimage_24@@V?$allocator@Vt_overlay_adv_object_subimage_24@@@std@@@std@@IAEXPAVt_overlay_adv_object_subimage_24@@0@Z	equal bodies and references; the copy that was kept stands in battlefield
+0x17d620	?insert@?$vector@Ut_adv_map_point@@V?$allocator@Ut_adv_map_point@@@std@@@std@@QAEPAUt_adv_map_point@@PAU3@ABU3@@Z	equal bodies and references; the copy that was kept stands in battlefield
 0x17d810	?erase@?$list@Ut_delayed_action@t_battlefield@@V?$allocator@Ut_delayed_action@t_battlefield@@@std@@@std@@QAE?AViterator@12@V312@@Z	equal bodies and references; the copy that was kept stands in adventure_frame
 0x17d810	?erase@?$list@Ut_flincher@t_combat_flinch@@V?$allocator@Ut_flincher@t_combat_flinch@@@std@@@std@@QAE?AViterator@12@V312@@Z	equal bodies and references; the copy that was kept stands in adventure_frame
 0x17d810	?erase@?$list@V?$t_counted_ptr@Ut_creature_influence@@@@V?$allocator@V?$t_counted_ptr@Ut_creature_influence@@@@@std@@@std@@QAE?AViterator@12@V312@@Z	equal bodies and references; the copy that was kept stands in adventure_frame
@@ -2661,6 +2662,7 @@ rva	name	reason
 0x394650	??0?$pair@PBDPBD@std@@QAE@ABQBD0@Z	equal bodies and references; the copy that was kept stands in memory_buffer
 0x396380	?insert@?$vector@Ut_intersecting_metatile_info@?%C:\Work\game\metatile_map.cpp3845107@@V?$allocator@Ut_intersecting_metatile_info@?%C:\Work\game\metatile_map.cpp3845107@@@std@@@std@@QAEXPAUt_intersecting_metatile_info@?%C:\Work\game\metatile_map.cpp3845107@@IABU34@@Z	equal bodies and references; the copy that was kept stands in adventure_ai
 0x396380	?insert@?$vector@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@QAEXPAUt_screen_rect@@IABU3@@Z	equal bodies and references; the copy that was kept stands in adventure_ai
+0x396380	?insert@?$vector@Ut_adv_map_point@@V?$allocator@Ut_adv_map_point@@@std@@@std@@QAEXPAUt_adv_map_point@@IABU3@@Z	equal bodies and references; the copy that was kept stands in adventure_ai
 0x399970	??1?$t_conversion_cache@Vt_metatile_texture_24@@Vt_metatile_texture@@@@UAE@XZ	equal bodies and references; the copy that was kept stands in metatile_texture_cache
 0x399970	??1?$t_resource_cache@Vt_metatile_texture@@@@UAE@XZ	equal bodies and references; the copy that was kept stands in metatile_texture_cache
 0x39b290	??4?$t_cached_ptr@Vt_adv_actor_model@@@@QAEAAV0@ABV0@@Z	equal bodies and references; the copy that was kept stands in metatile_texture_cache

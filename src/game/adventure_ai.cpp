@@ -1353,7 +1353,7 @@ void t_adventure_ai::find_potential_destinations(std::vector<t_adv_map_point>& d
 	{
 		PROFILE_BLOCK("t_adventure_ai::find_potential_destinations() post path", 1435);
 
-		bool seeks_safety = m_current_danger > 0.1f;
+		bool seeks_safety = m_current_danger > 0.2f;
 
 		for (std::list<t_adv_map_point>::iterator iter = points.begin(); iter != points.end(); ++iter)
 		{
@@ -3353,11 +3353,11 @@ std::list<t_adv_map_point> const& t_adv_ai_data_cache::get_value_points(t_advent
 	std::pair<t_point_map::iterator, bool> result = m_value_points.insert(value);
 	t_adventure_path_point                 start(t_adv_map_point(-1, -1, -1, false));
 
-	start.blocked_by_enemy = false;
-	start.adjusted_move_cost = 0;
+	start.move_cost = 0;
 	start.barrier = 0;
 	start.danger = 0;
-	start.move_cost = 0;
+	start.adjusted_move_cost = 0;
+	start.blocked_by_enemy = false;
 	start.step_count = 0;
 	start.unknown_2c = std::numeric_limits<unsigned int>::max();
 	if (result.second)

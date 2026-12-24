@@ -121,7 +121,6 @@ rva	kind	unit	name
 0x23eab0	function	creature	?get_defense_basic@t_creature_stack@@$4PPPPPPPM@A@BEM_N@Z
 0x23eac0	function	creature	?get_defense_bonus@t_creature_stack@@$4PPPPPPPM@A@BEM_N@Z
 0x23eb10	function	creature	?get_defense_basic@t_creature_stack@@$4PPPPPPPM@CI@BEM_N@Z
-0x2439c0	function	-	??0t_creature_array_window@@QAE@ABUt_screen_point@@PAVt_creature_array@@W4t_layout@0@HPAVt_window@@PAVt_adventure_frame@@_N5@Z
 0x244960	function	creature_array_window	??0t_creature_windows@t_creature_array_window@@QAE@XZ
 0x247c20	data	-	?discard_argument@@YA?AV?$t_handler_1@H@@PAVt_handler_base@@@Z
 0x247c90	function	creature_array_window	??_G?$t_discard_handler_1@H@@UAEPAXI@Z
@@ -130,7 +129,6 @@ rva	kind	unit	name
 0x247d50	function	creature_array_window	??_G?$t_handler_base_1@H@@UAEPAXI@Z
 0x247d90	function	creature_array_window	??_E?$t_discard_handler_1@H@@W7AEPAXI@Z
 0x247da0	function	creature_array_window	??_E?$t_handler_base_1@H@@W7AEPAXI@Z
-0x247dd0	function	-	??0t_pathfinding_subject@@QAE@PAVt_adventure_map@@HH@Z
 0x247e90	function	unit_247db0	??_Gt_creature_array_wrapper@@UAEPAXI@Z
 0x247ec0	function	unit_247db0	??1t_creature_array_wrapper@@UAE@XZ
 0x248040	function	unit_247db0	??_Et_creature_array_wrapper@@WEI@AEPAXI@Z
@@ -430,7 +428,6 @@ rva	kind	unit	name
 0x57066c	data	-	??_7t_abstract_combat_creature@@6B@
 0x5707ac	data	-	??_8t_abstract_combat_creature@@7B@
 0x5709b8	data	-	??_8t_abstract_stationary_adv_object@@7B@
-0x5709d8	data	-	?k_subtype_count_array@?1??get_terrain_subtype_count@@YAHW4t_terrain_type@@@Z@4QBHB
 0x570c88	data	-	??_7t_owned_adv_object@@6Bt_adv_object_map_info@@@
 0x570cc8	data	-	??_7t_owned_adv_object@@6B@
 0x570e4c	data	-	??_8t_abstract_town@@7B@
@@ -707,7 +704,6 @@ rva	kind	unit	name
 0x58e240	data	-	??_8t_ownable_garrisonable_adv_object@@7Bt_abstract_stationary_adv_object@@@
 0x58eb54	data	player	??_7t_player@@6Bt_counted_object@@@
 0x58eb5c	data	player	??_7t_player@@6Bt_abstract_grail_data_source@@@
-0x58ebb8	data	-	?k_player_color_keyword@@3QBQBDB
 0x58fb4c	data	-	??_7t_random_monster_base@@6Bt_adv_object_map_info@@@
 0x58fb8c	data	-	??_7t_random_monster_base@@6B@
 0x58fcd0	data	-	??_8t_random_monster_base@@7Bt_adventure_object@@@
@@ -1125,7 +1121,6 @@ rva	kind	unit	name
 0x6b93d8	data	dialog_marketplace	_k_tile_size
 0x6b9420	data	dialog_necromancy	__Wios_init
 0x6b9421	data	dialog_necromancy	__Ios_init
-0x6ba078	data	-	?g_material_icons_64@@3Vt_bitmap_group_cache@@A
 0x6ba618	data	draw_adventure_tile	_k_metatile_size
 0x6ba620	data	draw_adventure_tile	_k_tile_size
 0x6ba630	data	draw_terrain	_k_metatile_size
@@ -1531,7 +1526,6 @@ rva	kind	unit	name
 0x6d3fd4	data	-	?k_invalid_index@?1??compute_extents@?%C:\Work\game\image_sequence.cpp302297367@@YAXABVt_bitmap_group@@ABV?$vector@Vt_image_sequence_frame_info@@V?$allocator@Vt_image_sequence_frame_info@@@std@@@std@@AAUt_screen_rect@@2@Z@4KB
 0x6d3fd8	data	-	??_B?1??compute_extents@?%C:\Work\game\image_sequence.cpp302297367@@YAXABVt_bitmap_group_24@@ABV?$vector@Vt_image_sequence_frame_info@@V?$allocator@Vt_image_sequence_frame_info@@@std@@@std@@AAUt_screen_rect@@2@Z@51
 0x6d3fdc	data	-	?k_invalid_index@?1??compute_extents@?%C:\Work\game\image_sequence.cpp302297367@@YAXABVt_bitmap_group_24@@ABV?$vector@Vt_image_sequence_frame_info@@V?$allocator@Vt_image_sequence_frame_info@@@std@@@std@@AAUt_screen_rect@@2@Z@4KB
-0x6d3fe4	data	-	?column_offset_array@?1??get_column_offset@t_composite_tile_texture@@CAHH@Z@4AAY0EA@$$CBHA
 0x6d3fe9	data	convert_16_bit	??_B?1??get_pixel_mask_viewer_ptrs@?%C:\Work\game\convert_16_bit.cpp2494427433@@YAAAV?$t_vector_set@PAVt_pixel_mask_viewer@@U?$less@PAVt_pixel_mask_viewer@@@std@@V?$allocator@PAVt_pixel_mask_viewer@@@3@@@XZ@51
 0x6d4000	data	cache_base	??_B?1??get_free_list@?%C:\Work\game\cache_base.cpp2323912537@@YAAAVt_cache_base_list@@XZ@51
 0x6d4020	data	battlefield_window	??_B?BF@??draw_road@draw_terrain_details@@YAXABVt_battlefield_terrain_map@@ABUt_level_map_point_2d@@ABVt_abstract_tile@@ABV?$t_quad@H@@3AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@ABUt_screen_rect@@@Z@5BF@

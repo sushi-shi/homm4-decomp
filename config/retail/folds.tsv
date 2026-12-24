@@ -1713,6 +1713,7 @@ rva	name	reason
 0x117070	??0?$t_counted_ptr@Vt_window@@@@QAE@PAVt_window@@@Z	equal bodies and references; the copy that was kept stands in ai_combat_data_cache
 0x117070	??0t_handler@@QAE@PAVt_handler_base@@@Z	equal bodies and references; the copy that was kept stands in ai_combat_data_cache
 0x117070	??0?$t_counted_ptr@Vt_carryover_data@@@@QAE@PAVt_carryover_data@@@Z	equal bodies and references; the copy that was kept stands in artifact_effect
+0x117070	??0?$t_counted_ptr@V?$t_abstract_cache_data@Vt_combat_header_table@@@@@@QAE@PAV?$t_abstract_cache_data@Vt_combat_header_table@@@@@Z	equal bodies and references; the copy that was kept stands in ai_combat_data_cache
 0x117100	??0?$t_basic_isometric_map@Vt_isometric_tile_map_base@@Vt_adventure_tile@@@@IAE@XZ	equal bodies and references; the copy that was kept stands in ai_combat_data_cache
 0x117390	?_Construct@std@@YAXPAU?$pair@$$CBV?$t_counted_ptr@Vt_army@@@@V1@@1@ABU21@@Z	equal bodies and references; the copy that was kept stands in ai_combat_data_cache
 0x117390	?_Construct@std@@YAXPAUt_caravaning_hero@?%C:\Work\game\town.cpp3169729071@@ABU23@@Z	equal bodies and references; the copy that was kept stands in ai_combat_data_cache
@@ -2344,6 +2345,7 @@ rva	name	reason
 0x207690	??1t_unknown_item@t_network_setup@@QAE@XZ	equal bodies and references; the copy that was kept stands in combat_object_model_cache
 0x2084b0	?set@?$t_resource_cache@Vt_adv_object_model@@@@IAEXPAV?$t_abstract_resource_cache_data@Vt_adv_object_model@@@@@Z	equal bodies and references; the copy that was kept stands in combat_object_model_cache
 0x2084b0	?set@?$t_resource_cache@Vt_metatile_texture@@@@IAEXPAV?$t_abstract_resource_cache_data@Vt_metatile_texture@@@@@Z	equal bodies and references; the copy that was kept stands in combat_object_model_cache
+0x20ac30	??1?$t_pointer_cache@Vt_combat_header_table@@@@UAE@XZ	equal bodies and references; the copy that was kept stands in combat_obstacle_placer
 0x20b880	?get_ai@t_adventure_map@@QAEAAVt_adventure_ai@@XZ	equal bodies; the copy that was kept stands in combat_obstruction_finder
 0x20b880	?get_alignment_up_button@t_player_panel@t_network_setup@@QBEPAVt_button@@XZ	equal bodies and references; the copy that was kept stands in combat_obstruction_finder
 0x20b880	?get_context@t_saved_combat@@QBEPAVt_combat_context@@XZ	equal bodies and references; the copy that was kept stands in combat_obstruction_finder
@@ -2724,6 +2726,7 @@ rva	name	reason
 0x3767e0	?assign@?$t_cached_ptr@Vt_metatile_texture@@@@AAEXPAVt_metatile_texture@@ABVt_cached_ptr_base@@@Z	equal bodies and references; the copy that was kept stands in main_menu
 0x3767e0	?assign@?$t_cached_ptr@Vt_scrollbar_bitmaps@@@@AAEXPAVt_scrollbar_bitmaps@@ABVt_cached_ptr_base@@@Z	equal bodies and references; the copy that was kept stands in battlefield
 0x3767e0	?assign@?$t_cached_ptr@Vt_sound@@@@AAEXPAVt_sound@@ABVt_cached_ptr_base@@@Z	equal bodies and references; the copy that was kept stands in battlefield
+0x3767e0	?assign@?$t_cached_ptr@Vt_combat_header_table@@@@AAEXPAVt_combat_header_table@@ABVt_cached_ptr_base@@@Z	equal bodies and references; the copy that was kept stands in main_menu
 0x378570	??1?$t_bound_handler_3@Vt_life_drain@?%C:\Work\game\mass_spell.cpp659616748@@V?$t_counted_ptr@Vt_combat_creature@@@@Ut_map_point_2d@@Vt_combat_action_message@@@@UAE@XZ	equal bodies and references; the copy that was kept stands in mana_leech
 0x383e50	??1t_abstract_tile_map@t_metatile_map@@IAE@XZ	equal bodies and references; the copy that was kept stands in map_renderer
 0x387740	?insert@?$t_vector_set@PAVt_creature_stack@@U?$less@PAVt_creature_stack@@@std@@V?$allocator@PAVt_creature_stack@@@3@@@QAE?AU?$pair@PBQAVt_creature_stack@@_N@std@@ABQAVt_creature_stack@@@Z	equal bodies and references; the copy that was kept stands in map_renderer

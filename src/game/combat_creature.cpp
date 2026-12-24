@@ -125,8 +125,8 @@ t_combat_creature::t_combat_creature(t_battlefield& battlefield, t_creature_stac
 		m_abilities[ability] = value;
 		m_own_abilities[ability] = value;
 	}
-	if (has_ability(k_ability_spell_vulnerability))
-		set_spell(k_spell_steal_enchantment, t_combat_action_message(), 0, k_spell_source_artifact);
+	if (has_ability(k_ability_stone_skin))
+		set_spell(k_spell_stoneskin, t_combat_action_message(), 0, k_spell_source_artifact);
 	if (stack->has_ability(k_ability_block))
 		m_block_chance = 30;
 	check_artifacts(*this);

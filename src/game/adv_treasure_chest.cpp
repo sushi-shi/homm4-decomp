@@ -192,7 +192,7 @@ void t_adv_treasure_chest::initialize(t_adventure_map& map)
 
 bool t_adv_treasure_chest::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
 {
-	m_artifact = static_cast<t_artifact_type>(get<int>(stream));
+	m_artifact = get<t_artifact_type>(stream);
 	m_gold = get<int>(stream);
 	return true;
 }

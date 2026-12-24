@@ -44,11 +44,12 @@ void t_adv_ferry::activate_trigger(t_army* army, t_adv_map_point const& point, t
 
 	for (i = 0; i < ferries.size(); i++)
 	{
-		if (ferries[i].get() == this)
-			continue;
-		points.push_back(ferries[i]->get_position());
-		names.push_back(ferries[i]->get_name());
-		exits.push_back(ferries[i]);
+		if (ferries[i].get() != this)
+		{
+			points.push_back(ferries[i]->get_position());
+			names.push_back(ferries[i]->get_name());
+			exits.push_back(ferries[i]);
+		}
 	}
 	if (army->get_owner()->is_computer())
 	{
@@ -65,7 +66,7 @@ void t_adv_ferry::activate_trigger(t_army* army, t_adv_map_point const& point, t
 
 	stop_music();
 	get_dialog_sound(k_dialog_sound_shipyard)->play(get_sound_volume(), false, false);
-	if (exits.size() == 0)
+	if (exits.empty())
 	{
 		ok_dialog(get_text("denied"), true, get_text("Name"), false);
 		play_music(music);

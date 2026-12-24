@@ -2144,6 +2144,7 @@ rva	kind	unit	name
 0x650c38	data	-	??_R0?AVt_adventure_event_playback_base@@@8
 0x652008	data	-	??_R0?AVt_adventure_frame_listener@@@8
 0x652440	data	-	??_R0?AVt_network_event_playback@@@8
+0x658c44	data	battlefield	_k_message_icon_names
 0x663bf8	data	-	??_R0_N@8
 0x66a1ec	data	unit_2ca310	_k_player_name_value
 0x66a1f0	data	unit_2ca310	_k_session_name_value

@@ -144,6 +144,7 @@ rva	name	reason
 0xf390	?get_building_delay@t_player@@QBEEXZ	a function that returns 1, called by t_town::buy_building; the copy that was kept stands in combat_object_base
 0x00f390	?is_actor@t_actor@@UBE_NXZ	a function that returns true, called by the table of t_army; the copy that was kept stands in combat_object_base
 0xf390	?is_removable@t_army@@UBE_NXZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
+0xf470	?get_subimage_count@t_placed_event_trigger@@UBEHXZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
 0xf600	??1t_key_event@@QAE@XZ	an empty function; the copy that was kept stands in abstract_combat_object
 0x00f600	?on_begin_turn@t_adventure_object@@UAEXXZ	an empty function; the copy that was kept stands in abstract_combat_object
 0x00f600	?on_end_turn@t_adventure_object@@UAEXXZ	an empty function; the copy that was kept stands in abstract_combat_object

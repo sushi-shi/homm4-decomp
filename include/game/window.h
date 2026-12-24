@@ -143,9 +143,9 @@ private:
 
 protected:
 	t_transparency m_transparency;
+	int            m_modal_result; // what run_modal returns
 
 private:
-	int                           m_modal_result; // what run_modal returns
 	t_clip_list                   m_invalid_region;
 	t_window_list                 m_children;
 	t_counted_ptr<t_mouse_window> m_cursor;

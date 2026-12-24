@@ -847,3 +847,18 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "window_paint_surface"
 source = "src/game/window_paint_surface.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_box_bitmaps"
+source = "src/game/dialog_box_bitmaps.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_box"
+source = "src/game/dialog_box.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "window_background"
+source = "src/game/window_background.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

@@ -180,6 +180,7 @@ t_cached_ptr<t_combat_actor_model> get_combat_actor_model(t_town_type alignment,
 
 	static t_cache_map caches;
 
+	t_cache_map::iterator    position;
 	t_hero_combat_model_type type;
 
 	// The heroes of might have no mages.
@@ -187,9 +188,6 @@ t_cached_ptr<t_combat_actor_model> get_combat_actor_model(t_town_type alignment,
 		type = k_hero_model_mage;
 	else
 		type = is_ranged ? k_hero_model_archer : k_hero_model_fighter;
-
-	t_cache_map::iterator position;
-
 	position = caches.find(scale);
 	if (position == caches.end())
 		position = caches.insert(t_cache_map::value_type(scale, t_hero_caches(scale))).first;
@@ -304,7 +302,7 @@ t_cached_ptr<t_combat_actor_model> get_combat_actor_model(t_missile_type type, d
 	t_cached_ptr<t_combat_actor_model> result;
 
 	result = caches[i].get(type);
-	if (result.get() == 0 && type != k_missile_magic)
+	if (result == 0 && type != k_missile_magic)
 		return get_combat_actor_model(k_missile_magic, scale);
 	return result;
 }

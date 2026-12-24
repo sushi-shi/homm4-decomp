@@ -2300,13 +2300,13 @@ bool t_combat_window::menu_click(int item)
 			{
 				switch (item)
 				{
-					case k_cheat_win_combat:
+					case k_cheat_lose_combat:
 						if (is_defender)
 							force_combat_termination(k_combat_result_4);
 						else
 							force_combat_termination(k_combat_result_0);
 						return true;
-					case k_cheat_lose_combat:
+					case k_cheat_win_combat:
 						if (is_defender)
 							force_combat_termination(k_combat_result_0);
 						else

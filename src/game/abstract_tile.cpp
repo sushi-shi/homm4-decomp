@@ -213,8 +213,11 @@ bool t_abstract_tile::read(std::streambuf& stream, int version)
 		while (count > 0)
 		{
 			terrain_transition->set_terrain(read_terrain_type(stream, version));
-			terrain_transition->set_terrain_subtype(validate_range(
-			    get<unsigned char>(stream), 0, get_terrain_subtype_count(terrain_transition->get_terrain())));
+
+			int terrain_subtype_count = get_terrain_subtype_count(terrain_transition->get_terrain());
+
+			terrain_transition->set_terrain_subtype(
+			    validate_range(get<unsigned char>(stream), 0, terrain_subtype_count));
 			terrain_transition->set_id(get<unsigned short>(stream));
 			terrain_transition->set_mask_set(get<unsigned char>(stream));
 			++terrain_transition;

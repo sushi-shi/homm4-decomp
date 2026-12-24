@@ -19,6 +19,7 @@
 
 #include "va.h"
 
+#include <assert.h>
 #include <limits>
 
 static int const k_ring_row_height = 72;
@@ -185,6 +186,9 @@ void t_dialog_mana_vortex::close_click(t_button* button)
 	t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(0);
 	int                           maximum = hero->get_maximum_spell_points();
 	int                           gain = maximum * 2 - hero->get_spell_points();
+
+	assert(gain >= 0);
+
 
 	hero->set_spell_points(maximum * 2);
 	dialog->set_text(m_result_text, k_justify_center);

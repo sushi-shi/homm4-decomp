@@ -112,7 +112,11 @@ t_abstract_cache<t_adv_actor_model>& get_adv_actor_model_cache(std::string const
 	t_cache_ptr_map::iterator position = cache_ptr_map.find(name);
 
 	if (position == cache_ptr_map.end())
-		position = cache_ptr_map.insert(std::make_pair(name, t_shared_ptr<t_cache>(new t_cache(name)))).first;
+	{
+		t_shared_ptr<t_cache> cache_ptr(new t_cache(name));
+
+		position = cache_ptr_map.insert(std::make_pair(name, cache_ptr)).first;
+	}
 	return *position->second;
 }
 

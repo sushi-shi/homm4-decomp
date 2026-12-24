@@ -325,8 +325,9 @@ t_counted_ptr<t_combat_user_action> compare_user_actions(t_combat_user_action* o
 	if (old_action->get_action() == k_combat_cursor_mode_move)
 		return new_action;
 
-	t_screen_point distance = old_action->get_screen_point() - new_action->get_screen_point();
+	t_screen_point distance;
 
+	distance = old_action->get_screen_point() - new_action->get_screen_point();
 	if (distance.x * distance.x + distance.y * distance.y >= 25)
 		return new_action;
 	return old_action;

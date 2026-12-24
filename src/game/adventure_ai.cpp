@@ -2110,8 +2110,8 @@ t_adventure_ai::t_wander_target t_adventure_ai::select_wandering_destination(t_a
 		if (start.level != point.level)
 			continue;
 
-		int column_offset = point.column - start.column;
 		int row_offset = point.row - start.row;
+		int column_offset = point.column - start.column;
 
 		if (row_offset * row_offset + column_offset * column_offset > 36)
 			continue;
@@ -2211,8 +2211,8 @@ t_adventure_ai::t_wander_target t_adventure_ai::select_wandering_destination(t_a
 			         && enemy->get_stealth_level() <= army.get_anti_stealth_level() && !enemy->is_graveyard()
 			         && !enemy->is_boat())
 			{
-				enemy_cost = data.move_cost;
 				enemy_point = point;
+				enemy_cost = data.move_cost;
 				enemy_player = enemy->get_owner();
 			}
 		}

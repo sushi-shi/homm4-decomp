@@ -1,10 +1,9 @@
 // The rings of an army without the means to change it. The user selects a creature by a click.
-//
-// Evidence: only the declaration, from the constructor (0x0064e450), the destructor and the small functions of the unit.
 #ifndef CREATURE_INFO_WINDOW_H
 #define CREATURE_INFO_WINDOW_H
 
 #include "bitmap_group.h"
+#include "bitmap_layer_cache_window.h"
 #include "bitmap_layer_window.h"
 #include "cached_ptr.h"
 #include "counted_ptr.h"
@@ -18,31 +17,41 @@
 class t_creature_info_window : public t_window
 {
 public:
-	enum t_layout // the index of a table with the number of columns and rows; the names of the values are ours
+	enum t_layout // the index of a table with the columns and rows of the rings; the names of the values are ours
 	{
-		k_layout_single
+		k_layout_single, // one row, the ends closed on their side
+		k_layout_top,    // the upper row of two armies
+		k_layout_bottom, // the lower row of two armies
+		k_layout_double  // two rows for one army
 	};
 
 	t_creature_info_window(t_screen_point const& point, t_creature_array const* army, t_skill_mastery scouting_level,
 	                       t_layout layout, t_window* parent);
 
+	t_creature_array const* get_army()
+	{
+		return m_army;
+	}
 	t_creature_stack const* get_selected_army();
 	void                    select_creature(int slot); // -1: none
 	void                    select_first();
 	void                    set_army(t_creature_array const* army);
 	void                    set_highlight(int slot, bool highlight);
 	void                    set_scouting_level(t_skill_mastery level);
-	void                    set_select_handler(t_handler_2<t_creature_info_window*, int> handler);
-	void                    update();
+	void                    set_select_handler(t_handler_2<t_creature_info_window*, int> handler)
+	{
+		m_select_handler = handler;
+	}
+	void update();
 
 private:
 	struct t_creature_portrait_window
 	{
-		t_counted_ptr<t_window> m_unknown_0;
-		t_counted_ptr<t_window> m_ring;
-		t_counted_ptr<t_window> m_highlighted_ring;
-		t_counted_ptr<t_window> m_unknown_c;
-		t_counted_ptr<t_window> m_unknown_10;
+		t_counted_ptr<t_bitmap_layer_cache_window> m_portrait;
+		t_counted_ptr<t_window>                    m_ring;
+		t_counted_ptr<t_window>                    m_highlighted_ring;
+		t_counted_ptr<t_text_window>               m_inset_text; // always empty
+		t_counted_ptr<t_text_window>               m_number_text;
 	};
 
 	t_creature_array const*                   m_army;
@@ -53,7 +62,7 @@ private:
 	t_handler_2<t_creature_info_window*, int> m_select_handler;
 	int                                       m_selected_slot;
 	t_skill_mastery                           m_scouting_level;
-	t_creature_portrait_window                m_portraits[7];
+	t_creature_portrait_window                m_portraits[t_creature_array::k_size];
 };
 
 #endif

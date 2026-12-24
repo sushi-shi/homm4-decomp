@@ -11,6 +11,9 @@
 class t_adventure_frame;
 class t_army;
 class t_town;
+class t_external_string;
+
+extern t_external_string const k_buy_building_not_owner;
 
 class t_town_window : public t_window, public t_adventure_frame_listener
 {

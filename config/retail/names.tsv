@@ -16,6 +16,7 @@ rva	kind	unit	name
 0x0b6aa0	function	-	?update_materials@t_adventure_frame@@QAEXXZ
 0xbbb20	data	-	?get_cannot_act_text@t_adventure_frame@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
 0xbbb20	function	-	?get_cannot_act_text@t_adventure_frame@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
+0x0bbb20	function	-	?get_cannot_act_text@t_adventure_frame@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
 0xbe050	function	-	?set_in_combat@t_adventure_frame@@QAEX_N@Z
 0xc5df0	function	-	?game_over@t_adventure_frame@@QAEXW4t_game_over_result@@H_N@Z
 0xc6700	function	-	?get_turn_duration_timer@t_adventure_frame@@QBE?AV?$t_counted_ptr@Vt_turn_duration_timer@@@@XZ
@@ -46,6 +47,7 @@ rva	kind	unit	name
 0x139850	function	army_dialog_base	??_E?$t_bound_handler_2@Vt_army_dialog_base@@PAVt_scrollbar@@H@@W7AEPAXI@Z
 0x139890	function	army_dialog_base	??_E?$t_bound_handler_1@Vt_army_dialog_base@@PAVt_button@@@@W7AEPAXI@Z
 0x148710	data	-	?get_artifact_cost@@YAHABVt_artifact@@@Z
+0x148710	function	-	?get_artifact_cost@@YAHABVt_artifact@@@Z
 0x14dbc0	function	-	?create@?$t_effect@Vt_cast_once_in_combat_base@t_artifact_prop@@$0DK@@t_artifact_prop@@SAPAVt_artifact_effect@@XZ
 0x14dbf0	function	-	?clone@?$t_effect@Vt_cast_once_in_combat_base@t_artifact_prop@@$0DK@@t_artifact_prop@@UBEPAVt_artifact_effect@@XZ
 0x14dc40	function	-	?get_effect@?$t_effect@Vt_cast_once_in_combat_base@t_artifact_prop@@$0DK@@t_artifact_prop@@UBE?AW4t_artifact_effect_type@@XZ
@@ -73,6 +75,11 @@ rva	kind	unit	name
 0x183580	function	-	??_9@$BCE@AE
 0x187c30	function	battlefield_window	??1t_battle_view_cells@@QAE@XZ
 0x18d420	function	-	?bink_exists@@YA_NV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+0x19eb90	function	-	??_E?$t_bound_handler_2@Vt_blacksmith_window@@PAVt_creature_array_window@@H@@W7AEPAXI@Z
+0x19eba0	function	-	??_E?$t_bound_handler_1@Vt_blacksmith_window@@PAVt_button@@@@W7AEPAXI@Z
+0x1a5390	function	-	??_E?$t_bound_handler_1@Vt_buy_building_detail@@PAVt_button@@@@W7AEPAXI@Z
+0x1a7e50	function	-	??_E?$t_bound_handler_1@Vt_buy_building_window@@PAVt_button@@@@W7AEPAXI@Z
+0x1a7e60	function	-	??_E?$t_bound_handler_2@Vt_buy_building_window@@PAVt_button@@H@@W7AEPAXI@Z
 0x1a9740	function	-	??1t_position@t_campaign_position_choice@@QAE@XZ
 0x1a9a40	function	campaign_file_header	??1t_resource_directory@@QAE@XZ
 0x1a9c10	function	campaign_file_header	??1?$t_abstract_cache@Vt_cross_campaign_carryover@@@@UAE@XZ
@@ -209,8 +216,8 @@ rva	kind	unit	name
 0x248060	function	unit_247db0	?get_position@t_creature_array_wrapper@@$4PPPPPPPM@A@BE?AUt_adv_map_point@@XZ
 0x248070	function	unit_247db0	?get_virtual_position@t_creature_array_wrapper@@$4PPPPPPPM@A@BE_NAAUt_adv_map_point@@@Z
 0x257eb0	function	-	?_Tidy@?$bitset@$0FG@@std@@AAEXK@Z
-0x258610	function	campaign_file_header	??0t_cross_campaign_carryover@@QAE@_N@Z
-0x2586d0	function	campaign_file_header	?read@t_cross_campaign_carryover@@QAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z
+0x258690	function	-	??_Gt_cross_campaign_carryover@@UAEPAXI@Z
+0x258d60	function	-	??_Gt_day_scroll_window@@UAEPAXI@Z
 0x266590	function	-	??0?$t_effect@Vt_cast_once_in_combat_base@t_artifact_prop@@$0DK@@t_artifact_prop@@QAE@XZ
 0x266dd0	function	-	??0t_combined_effect@t_artifact_prop@@QAE@XZ
 0x266e30	function	-	??_Gt_combined_effect@t_artifact_prop@@UAEPAXI@Z
@@ -445,6 +452,9 @@ rva	kind	unit	name
 0x3f0b80	function	-	?k_factory@?$t_script_action_base@$0CK@Vt_script_sequence@@@@$E
 0x3f5b00	function	-	??0t_recruit_dialog@@QAE@PAVt_window@@PAVt_adventure_frame@@W4t_creature_type@@HABVt_material_array@@H@Z
 0x3f5cf0	function	-	??0t_recruit_dialog@@IAE@PAVt_window@@PAVt_adventure_frame@@W4t_creature_type@@HABVt_material_array@@V?$t_cached_ptr@Vt_bitmap_group@@@@H@Z
+0x3faff0	function	-	?test@?$bitset@$0FG@@std@@QBE_NI@Z
+0x3fb120	function	-	??_E?$t_bound_handler_2@Vt_recruit_dialog@@PAVt_scrollbar@@H@@W7AEPAXI@Z
+0x3fb130	function	-	??_E?$t_bound_handler_1@Vt_recruit_dialog@@PAVt_button@@@@W7AEPAXI@Z
 0x3fc440	function	-	?report_combat_results@@YAXPAPAVt_creature_array@@PAPAVt_player@@PAV1@W4t_combat_result@@PAVt_window@@_NAAY01V?$t_counted_ptr@Vt_creature_stack@@@@ABUt_combat_escape_data@@@Z
 0x3fc5b0	function	-	?send_combat_report@@YAXPAPAVt_creature_array@@PBHPBV1@W4t_combat_result@@PBVt_town@@AAY01V?$t_counted_ptr@Vt_creature_stack@@@@ABUt_combat_escape_data@@@Z
 0x3fcdb0	function	-	?post_process_combat_results@@YAXPAPAVt_creature_array@@PAPAVt_player@@PAV1@W4t_combat_result@@PAVt_window@@PBVt_town@@ABUt_combat_escape_data@@@Z
@@ -577,6 +587,10 @@ rva	kind	unit	name
 0x437c10	function	-	?k_factory@?$t_script_action_base@$0BB@Vt_script_action_disable_std_victory_condition@@@@$E
 0x437c30	function	-	?k_factory@?$t_script_action_base@$0CG@Vt_script_lose_game@@@@$E
 0x437c50	function	-	?k_factory@?$t_script_action_base@$0DF@Vt_script_win_game@@@@$E
+0x43a140	function	-	??0t_scroll_window@@QAE@XZ
+0x43a320	function	-	?init@t_scroll_window@@QAEXABUt_screen_point@@PAVt_window@@H@Z
+0x43a990	function	-	?set_text@t_scroll_window@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+0x43a9e0	function	-	?get_text_window@t_scroll_window@@QBEPAVt_clickable_text@@XZ
 0x43c000	function	scrollbar	??_Gt_scrollbar_button@?%C:\Work\game\scrollbar.cpp1417215272@@UAEPAXI@Z
 0x43c020	function	scrollbar	??1t_scrollbar_button@?%C:\Work\game\scrollbar.cpp1417215272@@UAE@XZ
 0x44d570	function	-	?read@@YA_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@AAUt_skill@@@Z
@@ -900,6 +914,12 @@ rva	kind	unit	name
 0x57bc54	data	-	??_7?$t_effect@Vt_combined_effect@t_artifact_prop@@$0DL@@t_artifact_prop@@6B@
 0x57c9d0	data	attackable_obstacle	??_8t_attackable_obstacle@@7B@
 0x57d640	data	-	?prefix@?$t_resource_traits@Vt_bitmap_group_24@@@@2QBDB
+0x57da44	data	-	??_7t_blacksmith_window@@6Bt_adventure_frame_listener@@@
+0x57da60	data	-	??_7t_blacksmith_window@@6Bt_window@@@
+0x57e16c	data	-	??_7t_buy_building_detail@@6Bt_adventure_frame_listener@@@
+0x57e188	data	-	??_7t_buy_building_detail@@6Bt_window@@@
+0x57e474	data	-	??_7t_buy_building_window@@6Bt_adventure_frame_listener@@@
+0x57e490	data	-	??_7t_buy_building_window@@6Bt_window@@@
 0x57e62c	data	campaign_file_header	??_7?$t_abstract_cache@Vt_cross_campaign_carryover@@@@6B@
 0x57e634	data	campaign_file_header	??_7?$t_pointer_cache@Vt_cross_campaign_carryover@@@@6B@
 0x57e63c	data	campaign_file_header	??_7?$t_ptr_cache_data@Vt_cross_campaign_carryover@@@@6Bt_abstract_resource_cache_base@@@
@@ -993,7 +1013,9 @@ rva	kind	unit	name
 0x584ff4	data	-	??_8t_creature_bank@@7B@
 0x584ffc	data	-	??_8t_creature_bank@@7Bt_adventure_object@@@
 0x585008	data	-	??_8t_creature_bank@@7Bt_abstract_stationary_adv_object@@@
-0x5857c0	data	campaign_file_header	?prefix@?$t_resource_traits@Vt_cross_campaign_carryover@@@@2QBDB
+0x5857e8	data	-	??_7t_cross_campaign_carryover@@6B@
+0x5857fc	data	unit_258900	??_7t_day_scroll_window@@6Bt_counted_object@@@
+0x585804	data	unit_258900	??_7t_day_scroll_window@@6Bt_idle_processor@@@
 0x5858c8	data	-	??_7t_combined_effect@t_artifact_prop@@6B@
 0x585974	data	-	??_7t_dialog_altar@@6Bt_window@@@
 0x5859e0	data	-	??_7t_dialog_altar@@6Bt_adventure_frame_listener@@@
@@ -1159,6 +1181,8 @@ rva	kind	unit	name
 0x590270	data	-	??_8t_random_town@@7B@
 0x590278	data	-	??_8t_random_town@@7Bt_adventure_object@@@
 0x590284	data	-	??_8t_random_town@@7Bt_abstract_stationary_adv_object@@@
+0x59029c	data	-	??_7t_recruit_dialog@@6Bt_adventure_frame_listener@@@
+0x5902b8	data	-	??_7t_recruit_dialog@@6Bt_bitmap_layer_window@@@
 0x590bd8	data	-	??_7t_saved_combat@@6B@
 0x590cb4	data	-	??_7t_scenario_info_window@@6Bt_adventure_frame_listener@@@
 0x590cd0	data	-	??_7t_scenario_info_window@@6Bt_window@@@
@@ -1480,6 +1504,11 @@ rva	kind	unit	name
 0x6a1438	data	battlefield_window	_k_tile_size
 0x6a1488	data	-	?k_town_bitmaps@@3QBVt_bitmap_group_cache@@B
 0x6a14c0	data	-	?k_layout@@3Vt_bitmap_group_cache@@B
+0x6a1504	data	blacksmith_window	__Wios_init
+0x6a1505	data	blacksmith_window	__Ios_init
+0x6a1508	data	blacksmith_window	_k_tile_size
+0x6a5a40	data	buy_building_detail	_k_tile_size
+0x6a5ab8	data	buy_building_window	_k_tile_size
 0x6a5acc	data	campaign_file	__Wios_init
 0x6a5acd	data	campaign_file	__Ios_init
 0x6a5b1c	data	campaign_file_header	__Wios_init
@@ -1775,7 +1804,8 @@ rva	kind	unit	name
 0x6afc78	data	creature_array	_k_tile_size
 0x6afcc8	data	unit_247db0	_k_tile_size
 0x6b0ba8	data	creature_bank	_k_tile_size
-0x6b0bf0	data	-	?k_text_hero_level@@3Vt_external_string@@B
+0x6b601c	data	unit_2585b0	__Wios_init
+0x6b601d	data	unit_2585b0	__Ios_init
 0x6b60c4	data	debug_message	__Wios_init
 0x6b60c5	data	debug_message	__Ios_init
 0x6b7ff0	data	dialog_altar	_k_tile_size

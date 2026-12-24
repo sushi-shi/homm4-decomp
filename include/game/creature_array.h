@@ -127,10 +127,6 @@ public:
 	{
 		return get_movement(is_boat());
 	}
-	int get_max_movement() const
-	{
-		return get_max_movement(is_boat());
-	}
 	// Of one stack.
 	int get_max_movement(t_creature_stack const& stack, bool at_sea) const
 	{

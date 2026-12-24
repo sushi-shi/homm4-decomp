@@ -2540,3 +2540,43 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "unit_2e7f60"
 source = "src/game/network_player_panel.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "buy_building_detail"
+source = "src/game/buy_building_detail.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "buy_building_window"
+source = "src/game/buy_building_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "blacksmith_window"
+source = "src/game/blacksmith_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "creature_detail_display"
+source = "src/game/creature_detail_display.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "creature_info_window"
+source = "src/game/creature_info_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_258900"
+source = "src/game/unit_258900.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_2585b0"
+source = "src/game/unit_2585b0.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "recruit_dialog"
+source = "src/game/recruit_dialog.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

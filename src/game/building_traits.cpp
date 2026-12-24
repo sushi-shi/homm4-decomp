@@ -10,11 +10,14 @@
 #include "table.h"
 #include "va.h"
 
-DATA(0x00aa1530)
-static t_building_traits s_traits[k_town_type_count][k_town_building_count];
+namespace
+{
+	DATA(0x00aa1530)
+	t_building_traits k_building_traits[k_town_type_count][k_town_building_count];
 
-DATA(0x00aa1528)
-static t_pointer_cache<t_table> g_building_table("buildings");
+	DATA(0x00aa1528)
+	t_pointer_cache<t_table> g_building_table("buildings");
+}
 
 DATA(0x00a5b5c8)
 static char const* const k_town_image_keywords[k_town_image_level_count] = {
@@ -265,7 +268,7 @@ VA(0x0059fbb0, 0x2d)
 t_building_traits const& get_traits(t_town_type town, t_town_building building)
 {
 	read_traits();
-	return s_traits[town][building];
+	return k_building_traits[town][building];
 }
 
 // 0 if the town has no building of this name.
@@ -273,8 +276,8 @@ static t_building_traits* find_traits(t_town_type town, std::string const& name)
 {
 	for (int i = 0; i < k_town_building_count; i++)
 	{
-		if (s_traits[town][i].layer_name != 0 && _strcmpi(s_traits[town][i].layer_name, name.c_str()) == 0)
-			return &s_traits[town][i];
+		if (k_building_traits[town][i].layer_name != 0 && _strcmpi(k_building_traits[town][i].layer_name, name.c_str()) == 0)
+			return &k_building_traits[town][i];
 	}
 	return 0;
 }
@@ -337,7 +340,7 @@ static void init_layer_names()
 	for (town = 0; town < k_town_type_count; town++)
 	{
 		for (building = 0; building < k_town_type_count; building++)
-			s_traits[town][building].layer_name = 0;
+			k_building_traits[town][building].layer_name = 0;
 	}
 	for (town = 0; town < k_town_type_count; town++)
 		init_layer_names(t_town_type(town), k_common_layer_names, k_common_layer_count);
@@ -354,7 +357,7 @@ static void init_layer_names(t_town_type town, t_layout_layer_name const* names,
 {
 	while (count--)
 	{
-		s_traits[town][names->building].layer_name = names->name;
+		k_building_traits[town][names->building].layer_name = names->name;
 		names++;
 	}
 }
@@ -370,7 +373,7 @@ static void set_creature_dwellings()
 
 		if (town == k_town_neutral || dwelling == k_building_none)
 			continue;
-		s_traits[town][dwelling].creature = t_creature_type(i);
+		k_building_traits[town][dwelling].creature = t_creature_type(i);
 	}
 }
 

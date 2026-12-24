@@ -53,24 +53,24 @@ protected:
 	void  save_cost();
 
 private:
-	t_owned_ptr<t_creature_array>         m_army; // copies
-	t_material_array                      m_cost; // of all purchases
-	std::map<t_creature_type, int>        m_hired_creatures;
-	int                                   m_discount; // in percent
-	bool                                  m_can_hire_heroes;
-	t_material_array                      m_funds; // that are left
-	std::vector<t_default_hero>           m_default_heroes; // the options have used them already
-	std::vector<t_counted_ptr<t_hero> >   m_heroes;
-	t_adventure_map*                      m_map;
-	std::vector<t_production_option>      m_options;
-	t_player*                             m_player;
-	t_creature_array const*               m_original_army;
-	t_creature_array const*               m_original_other;
-	t_owned_ptr<t_creature_array>         m_other;
-	bool                                  m_has_built; // the town cannot build any more today
-	t_town_building                       m_building;  // to be built, or k_building_none
-	t_hero*                               m_hero;      // to be hired
-	bool                                  m_uses_discretionary_funds;
+	t_owned_ptr<t_creature_array>                 m_army; // copies
+	t_material_array                              m_cost; // of all purchases
+	std::map<t_creature_type, int>                m_hired_creatures;
+	int                                           m_discount; // in percent
+	bool                                          m_can_hire_heroes;
+	t_material_array                              m_funds; // that are left
+	std::vector<t_default_hero>                   m_default_heroes; // the options have used them already
+	std::vector<t_counted_ptr<t_creature_stack> > m_stacks; // keep the heroes of the options
+	t_adventure_map*                              m_map;
+	std::vector<t_production_option>              m_options;
+	t_player*                                     m_player;
+	t_creature_array const*                       m_original_army;
+	t_creature_array const*                       m_original_other;
+	t_owned_ptr<t_creature_array>                 m_other;
+	bool                                          m_has_built; // the town cannot build any more today
+	t_town_building                               m_building; // to be built, or k_building_none
+	t_hero*                                       m_hero; // to be hired
+	bool                                          m_uses_discretionary_funds;
 };
 
 #endif

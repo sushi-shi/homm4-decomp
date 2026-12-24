@@ -20,10 +20,10 @@ unsigned long g_maximum_size = get_total_physical_memory() / 8 < k_minimum_free_
 	: get_total_physical_memory() / 8;
 
 DATA(0x00aa5ac4)
-unsigned long g_size = 0;
+unsigned int g_free_list_cache_size = 0;
 
 DATA(0x00aa5ac8)
-bool g_free_list_is_destroyed = false;
+bool g_list_destroyed = false;
 
 } // namespace
 
@@ -59,7 +59,7 @@ t_cache_base_list::~t_cache_base_list()
 		(*position)->release_memory();
 		position++;
 	}
-	g_free_list_is_destroyed = true;
+	g_list_destroyed = true;
 }
 
 namespace
@@ -94,19 +94,19 @@ t_cache_base::~t_cache_base()
 VA(0x005a8150, 0xcc)
 void t_cache_base::check_memory()
 {
-	if (g_size < g_maximum_size)
+	if (g_free_list_cache_size < g_maximum_size)
 		return;
 
 	t_cache_base_list& free_list = get_free_list();
 
 	free_list.lock();
-	while (!free_list.empty() && g_size > g_maximum_size)
+	while (!free_list.empty() && g_free_list_cache_size > g_maximum_size)
 	{
 		t_cache_base* object = free_list.back();
 
 		free_list.pop_back();
 		object->m_position = 0;
-		g_size -= object->get_size();
+		g_free_list_cache_size -= object->get_size();
 		object->release_memory();
 	}
 	free_list.unlock();
@@ -117,7 +117,7 @@ void t_cache_base::add_to_free_list()
 {
 	assert(m_position == 0);
 
-	if (g_free_list_is_destroyed)
+	if (g_list_destroyed)
 		return;
 
 	t_cache_base_list& free_list = get_free_list();
@@ -126,14 +126,14 @@ void t_cache_base::add_to_free_list()
 	free_list.push_front(this);
 	m_position = free_list.begin();
 	m_size = get_size();
-	g_size += m_size;
+	g_free_list_cache_size += m_size;
 	free_list.unlock();
 }
 
 VA(0x005a82f0, 0x97)
 void t_cache_base::remove_from_free_list()
 {
-	if (g_free_list_is_destroyed)
+	if (g_list_destroyed)
 		return;
 
 	t_cache_base_list& free_list = get_free_list();
@@ -143,7 +143,7 @@ void t_cache_base::remove_from_free_list()
 	{
 		free_list.erase(m_position);
 		m_position = 0;
-		g_size -= m_size;
+		g_free_list_cache_size -= m_size;
 	}
 	free_list.unlock();
 }

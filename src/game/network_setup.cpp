@@ -472,7 +472,6 @@ void t_network_setup::set_saved_game_header(t_saved_game_header const& header)
 	set_panel_handlers();
 }
 
-// Not exact: the original keeps the last button in a register before it is stored.
 VA(0x006de450, 0x677)
 void t_network_setup::create_buttons()
 {
@@ -486,8 +485,7 @@ void t_network_setup::create_buttons()
 		button->set_click_handler(bound_handler(*this, &t_network_setup::back_clicked));
 		set_help(button, shared_help, "cancel");
 		button->add_hotkey(t_key_event(k_key_escape, 0));
-		m_begin_button = new t_button(k_large_button.get(), find_location("Begin_Button"), this, k_text_begin);
-		button = m_begin_button;
+		button = m_begin_button = new t_button(k_large_button.get(), find_location("Begin_Button"), this, k_text_begin);
 		button->set_click_handler(bound_handler(*this, &t_network_setup::begin));
 		set_help(button, help, "begin_game");
 		button->add_hotkey(t_key_event(k_key_enter, 0));
@@ -973,14 +971,14 @@ void t_network_setup::chat_entered(t_text_edit_window* window)
 	get_network_manager()->send(0, message, false, true);
 }
 
-// Not exact: the original has the state of one more object that is never used.
+// Not exact: the constructor of the unused object is inlined in the original.
 VA(0x006e3220, 0x16b6)
 void t_network_setup::create_text()
 {
-	t_help_block const&              help = get_help_block("multiplayer_setup");
-	t_handler_1<t_text_edit_window*> handler;
-	t_screen_rect                    rect;
-	t_text_window*                   window;
+	t_help_block const&     help = get_help_block("multiplayer_setup");
+	t_counted_ptr<t_window> unused; // not used
+	t_screen_rect           rect;
+	t_text_window*          window;
 
 	rect = m_bitmaps->find("Name_Title")->get_rect() + m_offset;
 	window = new t_text_window(get_font(rect.height()), rect, m_background, k_text_name, t_pixel_24(0, 0, 0), false,
@@ -1032,8 +1030,11 @@ void t_network_setup::create_text()
 	m_chat_edit = new t_text_edit_window(get_font(14), rect, m_background, "", t_pixel_24(0, 0, 0));
 	m_chat_edit->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	set_help(m_chat_edit, help, "chat_input");
-	handler = bound_handler(*this, &t_network_setup::chat_entered);
-	m_chat_edit->set_end_edit_handler(handler);
+
+	t_handler_1<t_text_edit_window*> chat_handler;
+
+	chat_handler = bound_handler(*this, &t_network_setup::chat_entered);
+	m_chat_edit->set_end_edit_handler(chat_handler);
 	rect = m_bitmaps->find("turn_limit_text")->get_rect() + m_offset;
 	m_turn_limit_window = new t_text_window(get_font(20), rect, m_background, "", t_pixel_24(0, 0, 0), false, false);
 	m_turn_limit_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));

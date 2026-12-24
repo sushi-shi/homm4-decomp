@@ -3050,3 +3050,4 @@ rva	name	reason
 0x97ecd4	??_8t_castle_gate@@7B@	equal bodies and references; the copy that was kept stands in -
 0x982348	?prefix@?$t_resource_traits@Vt_combat_castle@@@@2QBDB	equal bodies and references; the copy that was kept stands in -
 0x9829b0	?prefix@?$t_resource_traits@Vt_combat_object_model_24@@@@2QBDB	equal bodies and references; the copy that was kept stands in -
+0x3755a0	??A?$vector@Ut_player_setup@@V?$allocator@Ut_player_setup@@@std@@@std@@QBEABUt_player_setup@@I@Z	equal bodies and references; the copy that was kept stands in main_menu

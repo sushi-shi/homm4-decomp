@@ -78,7 +78,7 @@ t_options_dialog::t_options_dialog(t_window* parent)
 VA(0x007ca710, 0xdc0)
 void t_options_dialog::create_checkboxes()
 {
-	t_screen_rect          rect;
+	t_screen_rect          rect; // Dead in retail (never used)
 	t_handler_1<t_button*> handler;
 	t_help_block const&    help = get_help_block("options_menu");
 	t_toggle_button*       button;

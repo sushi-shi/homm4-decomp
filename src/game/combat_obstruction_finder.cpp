@@ -200,7 +200,7 @@ bool t_combat_obstruction_finder::find_obstruction(t_map_point_2d& result)
 {
 	t_potential_creature creature(2);
 	t_map_point_2d       point;
-	t_map_point_2d       closest;
+	t_map_point_2d       closest; // Dead in retail (never used)
 
 	generate_paths();
 	point.row = m_map.get_size();

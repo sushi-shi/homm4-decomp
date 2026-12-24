@@ -78,7 +78,7 @@ VA(0x0080b120, 0x4eb)
 void t_sanctuary::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction, t_adventure_frame* frame)
 {
 	t_player*   player = army->get_owner();
-	std::string text;
+	std::string text; // Dead in retail (never used)
 
 	resurrect_heroes(*army, k_text_resurrects_heroes, frame);
 

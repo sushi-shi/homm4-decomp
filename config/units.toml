@@ -3063,6 +3063,11 @@ source = "src/game/dialog_learned_spells.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "town_window"
+source = "src/game/town_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "adventure_path_finder"
 source = "src/game/adventure_path_finder.cpp"
 flags = "game_o2_ob2_mt_gx_gr"

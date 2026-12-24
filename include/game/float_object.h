@@ -12,7 +12,7 @@ public:
 	t_float_object(t_adventure_object* object)
 		: m_object(object)
 	{
-		m_object->on_move_begin();
+		object->on_move_begin();
 	}
 	~t_float_object()
 	{

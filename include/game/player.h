@@ -2,6 +2,7 @@
 #ifndef PLAYER_H
 #define PLAYER_H
 
+#include <assert.h>
 #include <bitset>
 #include <list>
 #include <string>
@@ -130,7 +131,7 @@ public:
 	}
 	t_garrison_list const&  get_garrisons() const;
 	t_material_array        get_income(int day) const;
-	void                    get_income_text(int material, int day, std::string& text);
+	void                    get_income_text(int day, int material, std::string& text);
 	unsigned int            get_last_event_tick() const;
 	int                     get_lighthouse_count() const
 	{
@@ -181,10 +182,11 @@ public:
 		return m_has_max_level;
 	}
 	bool has_password() const;
-	void inc_battle_score(int points)
+	void inc_battle_score(int score)
 	{
+		assert(score >= 0);
 		m_battles_won++;
-		m_battle_score += points;
+		m_battle_score += score;
 	}
 	void inc_obelisk_count(t_obelisk_color color);
 	void inc_quests_completed()

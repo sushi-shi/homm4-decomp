@@ -148,6 +148,9 @@ With as many calls on both sides, the command compares each stretch between two 
   +40e to +5e8, the call of ?push_back@...: 15 bytes more there, 0x1e9 for 0x1da
 ```
 
+The debug map also names the asserts of inline functions: the text of each stands in it as a string (`??_C@_...`), next to the
+path of its header. An `assert` of a `.cpp` file has only its size.
+
 The number of bytes narrows a missing statement down, for locals of four bytes:
 
 | statement | bytes |
@@ -160,6 +163,8 @@ The number of bytes narrows a missing statement down, for locals of four bytes:
 | `int const k = 5`, even when each use is folded | 7 |
 | an early `return;`, `return false;` or `return 5;`, 3 more if the end is more than 127 bytes away | 2, 4 or 7 |
 | `x = c ? a : b` instead of `if` and `else` | 6 more, for a temporary |
+| `assert(x != 0);`, with a call | 26, or 29 from line 128 on |
+| `x = std::numeric_limits<int>::max()` | a call, where a number has none |
 
 A single byte is a register. `add`, `sub`, `and` and `cmp` with a constant above 127, and loads and stores of a global, take
 one byte less with EAX, and each load takes the next of EAX, ECX and EDX. So one load more or less changes such instructions

@@ -1,6 +1,5 @@
 #include "precompiled.h"
 
-
 #include "dialog_campaign_selection.h"
 
 #include "adventure_map.h"

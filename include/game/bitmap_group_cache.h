@@ -2,7 +2,7 @@
 #ifndef BITMAP_GROUP_CACHE_H
 #define BITMAP_GROUP_CACHE_H
 
-#include "abstract_cache.h"
+#include "cached_ptr.h"
 #include "bitmap_group.h"
 
 #include <string>

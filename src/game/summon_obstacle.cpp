@@ -270,8 +270,7 @@ void t_summon_smoke::impact(t_counted_ptr<t_combat_creature> caster, t_map_point
 	t_counted_ptr<t_spell_actor_animation> animation;
 
 	model = models.get(battlefield.get_model_scale());
-	corner.row = m_target_cell.row - half_size;
-	corner.column = m_target_cell.column - half_size;
+	corner = t_map_point_2d(m_target_cell.row - half_size, m_target_cell.column - half_size);
 	actor = new t_unsaved_combat_actor(&m_battlefield, model, k_combat_actor_action_cast_spell, k_direction_northeast);
 	if (battlefield.off_map(*actor, corner))
 		return;

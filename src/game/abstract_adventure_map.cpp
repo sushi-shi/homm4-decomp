@@ -467,7 +467,7 @@ void t_abstract_adventure_map::init(t_params const& params)
 		}
 	}
 	{
-		t_isometric_vertex_map<unsigned char> vertex_map(properties.m_size, k_adventure_tile_height, 1, 0);
+		t_isometric_vertex_map<unsigned char> vertex_map(properties.m_size, 1, k_adventure_tile_height, 0);
 
 		properties.m_vertex_rows.resize(properties.m_size + 1);
 		for (row = 0; row <= properties.m_size; row++)

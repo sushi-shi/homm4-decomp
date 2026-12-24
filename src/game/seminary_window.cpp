@@ -86,7 +86,7 @@ t_seminary_window::t_seminary_window(t_creature_array* army, t_creature_array* o
 
 	rect = m_bitmaps->find("text_title")->get_rect();
 	title = new t_text_window(get_font(rect.height()), rect, this, name, t_pixel_24(0, 0, 0), false, false);
-	title->set_justification(k_justify_center);
+	title->set_center_horizontal(true);
 
 	t_screen_point origin;
 
@@ -94,7 +94,7 @@ t_seminary_window::t_seminary_window(t_creature_array* army, t_creature_array* o
 	origin = -to_client(origin);
 	rect = m_bitmaps->find("text_dialog")->get_rect() + origin;
 	m_text = new t_text_window(get_font(20), rect, m_background, "", t_pixel_24(0, 0, 0), false, false);
-	m_text->set_justification(k_justify_center);
+	m_text->set_center_horizontal(true);
 	m_army_window->select_first();
 	choose_skill(0, 0);
 }
@@ -182,22 +182,24 @@ void t_seminary_window::select_skills(t_hero& hero)
 VA(0x0083e5d0, 0x413)
 void t_seminary_window::create_background()
 {
+	t_screen_point        origin(0, 0);
 	t_bitmap_layer const* layer;
+	t_window*             window;
 
 	m_bitmaps = k_magic_university_bitmaps.get();
 	m_skill_frames = k_skill_frames.get();
 	m_funds = m_player->get_funds()[k_gold];
 	m_price = 0;
 	layer = m_bitmaps->find("top");
-	new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	window = new t_bitmap_layer_window(layer, origin, this, true);
 	layer = m_bitmaps->find("left");
-	new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	window = new t_bitmap_layer_window(layer, origin, this, true);
 	layer = m_bitmaps->find("bottom");
-	new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	window = new t_bitmap_layer_window(layer, origin, this, true);
 	layer = m_bitmaps->find("right");
-	new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	window = new t_bitmap_layer_window(layer, origin, this, true);
 	layer = m_bitmaps->find("background");
-	m_background = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	m_background = new t_bitmap_layer_window(layer, origin, this, true);
 }
 
 VA(0x0083e9f0, 0x4b4)

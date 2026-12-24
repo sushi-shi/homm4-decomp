@@ -201,7 +201,7 @@ void t_adventure_event_base::update()
 		finished();
 }
 
-// Folded with t_adv_object_flag::get_depth_offset.
+// The linker kept the equal t_adv_object_flag::get_depth_offset.
 int t_adventure_event_base::get_event_type()
 {
 	return m_type;

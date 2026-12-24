@@ -120,7 +120,8 @@ void t_mine::activate_trigger(t_army* army, t_adv_map_point const& point, t_dire
 	guards_replacer.add_creatures(*this, false);
 	m_guards_text = guards_replacer("%the_creatures");
 
-	bool is_human = army->get_owner_number() >= 0 && !army->get_owner()->is_computer();
+	int  owner_number = army->get_owner_number();
+	bool is_human = owner_number >= 0 && !army->get_owner()->is_computer();
 
 	if (is_human)
 		get_adventure_sound(k_adventure_sound_flag_mine)->play(get_sound_volume(), false, false);

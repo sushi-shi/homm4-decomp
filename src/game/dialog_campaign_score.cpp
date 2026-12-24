@@ -49,8 +49,8 @@ t_dialog_campaign_score::t_dialog_campaign_score(t_adventure_map* map, std::stri
 
 	set_bitmap(layer, false);
 	rect = layer->get_rect();
-	rect += t_screen_point((m_parent->get_screen_rect().width() - rect.width()) / 2,
-	                       (m_parent->get_screen_rect().height() - rect.height()) / 2);
+	rect += t_screen_point((get_parent()->get_width() - rect.width()) / 2,
+	                       (get_parent()->get_height() - rect.height()) / 2);
 	move(rect, true);
 	set_drop_shadow(true);
 	create_title();

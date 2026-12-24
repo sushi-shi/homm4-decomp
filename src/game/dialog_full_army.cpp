@@ -342,7 +342,7 @@ void run_full_army_dialog(t_player* player, t_adventure_frame* frame, t_creature
 				failed = true;
 		}
 	}
-	catch (std::exception&)
+	catch (std::exception& error)
 	{
 		failed = true;
 	}
@@ -391,7 +391,7 @@ void receive_full_army(t_adventure_frame* frame, t_adventure_map* map, t_network
 			return;
 		get_network_manager()->send(message->get_sender_id(), answer, false, true);
 	}
-	catch (std::exception&)
+	catch (std::exception& error)
 	{
 	}
 }

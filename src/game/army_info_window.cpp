@@ -63,10 +63,11 @@ t_army_info_window::t_army_info_window(t_creature_array* army, t_skill_mastery i
 	m_is_boat = army->is_boat();
 	m_army_object = dynamic_cast<t_counted_object*>(m_army);
 
+	t_screen_point  origin(0, 0);
 	t_screen_point  point(0, 0);
 	t_bitmap_layer* layer = m_bitmaps->find("background");
 
-	m_background = new t_bitmap_layer_window(layer, point, this, true);
+	m_background = new t_bitmap_layer_window(layer, origin, this, true);
 	create_icons();
 	create_text_windows();
 	create_buttons();
@@ -91,7 +92,6 @@ void t_army_info_window::create_icons()
 {
 	t_screen_rect          rect;
 	t_screen_point         origin(0, 0);
-	t_screen_point         position;
 	t_help_block const&    help = get_help_block("shared");
 	t_help_block const&    army_help = get_help_block("army_screen");
 	t_bitmap_layer*        layer;
@@ -141,7 +141,8 @@ void t_army_info_window::create_icons()
 	for (i = 0; i < k_skill_count; i++)
 	{
 		rect = t_screen_rect(origin, size);
-		position = m_bitmaps->find(format_string("skill_%i", i + 1))->get_rect().top_left();
+		t_screen_point position = m_bitmaps->find(format_string("skill_%i", i + 1))->get_rect().top_left();
+		position += origin;
 		rect += position;
 		m_skills[i] = new t_skill_icon(rect, m_background);
 	}
@@ -199,9 +200,9 @@ static t_external_string const k_text_other_army("right_click_title.other_army")
 VA(0x0053c480, 0x2226)
 void t_army_info_window::create_text_windows()
 {
+	t_pixel_24     shadow_color(200, 200, 200);
 	t_screen_rect  rect;
 	t_pixel_24     color(0, 0, 0);
-	t_pixel_24     shadow_color(200, 200, 200);
 	std::string    title;
 	t_army*        army = m_army->get_army();
 	t_text_window* window;
@@ -232,7 +233,7 @@ void t_army_info_window::create_text_windows()
 	rect = m_bitmaps->find("title")->get_rect();
 	window = new t_text_window(get_font(rect.height()), rect, m_background, title, color, false, false);
 	window->set_drop_shadow(true, shadow_color);
-	window->set_justification(k_justify_center);
+	window->set_center_horizontal(true);
 	rect = m_bitmaps->find("level")->get_rect();
 	m_level_text = new t_text_window(get_font(rect.height()), rect, m_background, "", color, false, false);
 	m_level_text->set_drop_shadow(true, shadow_color);
@@ -249,51 +250,51 @@ void t_army_info_window::create_text_windows()
 	m_outcome_text->set_drop_shadow(true, shadow_color);
 	rect = m_bitmaps->find("damage_text")->get_rect();
 	m_damage_text = new t_text_window(get_font(14), rect, m_background, "", t_pixel_24(0, 0, 0), false, false);
-	m_damage_text->set_justification(k_justify_center);
+	m_damage_text->set_center_horizontal(true);
 	rect = m_bitmaps->find("melee_attack_text")->get_rect();
 	m_melee_attack_text = new t_text_window(get_font(rect.height()), rect, m_background, "", t_pixel_24(0, 0, 0), false,
 	                                        false);
-	m_melee_attack_text->set_justification(k_justify_center);
+	m_melee_attack_text->set_center_horizontal(true);
 	rect = m_bitmaps->find("melee_defense_text")->get_rect();
 	m_melee_defense_text = new t_text_window(get_font(rect.height()), rect, m_background, "", t_pixel_24(0, 0, 0), false,
 	                                         false);
-	m_melee_defense_text->set_justification(k_justify_center);
+	m_melee_defense_text->set_center_horizontal(true);
 	rect = m_bitmaps->find("hit_points_text")->get_rect();
 	m_hit_points_text = new t_text_window(get_font(rect.height()), rect, m_background, "", t_pixel_24(0, 0, 0), false,
 	                                      false);
-	m_hit_points_text->set_justification(k_justify_center);
+	m_hit_points_text->set_center_horizontal(true);
 	rect = m_bitmaps->find("morale_text")->get_rect();
 	m_morale_text = new t_text_window(get_font(rect.height()), rect, m_background, "", t_pixel_24(0, 0, 0), false, false);
-	m_morale_text->set_justification(k_justify_center);
+	m_morale_text->set_center_horizontal(true);
 	rect = m_bitmaps->find("luck_text")->get_rect();
 	m_luck_text = new t_text_window(get_font(rect.height()), rect, m_background, "", t_pixel_24(0, 0, 0), false, false);
-	m_luck_text->set_justification(k_justify_center);
+	m_luck_text->set_center_horizontal(true);
 	rect = m_bitmaps->find("speed_text")->get_rect();
 	m_speed_text = new t_text_window(get_font(rect.height()), rect, m_background, "", t_pixel_24(0, 0, 0), false, false);
-	m_speed_text->set_justification(k_justify_center);
+	m_speed_text->set_center_horizontal(true);
 	rect = m_bitmaps->find("movement_text")->get_rect();
 	m_movement_text = new t_text_window(get_font(rect.height()), rect, m_background, "", t_pixel_24(0, 0, 0), false,
 	                                    false);
-	m_movement_text->set_justification(k_justify_center);
+	m_movement_text->set_center_horizontal(true);
 	rect = m_bitmaps->find("ranged_attack_text")->get_rect();
 	m_ranged_attack_text = new t_text_window(get_font(rect.height()), rect, m_background, "", t_pixel_24(0, 0, 0), false,
 	                                         false);
-	m_ranged_attack_text->set_justification(k_justify_center);
+	m_ranged_attack_text->set_center_horizontal(true);
 	rect = m_bitmaps->find("ranged_defense_text")->get_rect();
 	m_ranged_defense_text = new t_text_window(get_font(rect.height()), rect, m_background, "", t_pixel_24(0, 0, 0), false,
 	                                          false);
-	m_ranged_defense_text->set_justification(k_justify_center);
+	m_ranged_defense_text->set_center_horizontal(true);
 	rect = m_bitmaps->find("shots_text")->get_rect();
 	m_shots_text = new t_text_window(get_font(rect.height()), rect, m_background, "", t_pixel_24(0, 0, 0), false, false);
-	m_shots_text->set_justification(k_justify_center);
+	m_shots_text->set_center_horizontal(true);
 	rect = m_bitmaps->find("spell_points_text")->get_rect();
 	m_spell_points_text = new t_text_window(get_font(rect.height()), rect, m_background, "", t_pixel_24(0, 0, 0), false,
 	                                        false);
-	m_spell_points_text->set_justification(k_justify_center);
+	m_spell_points_text->set_center_horizontal(true);
 	rect = m_bitmaps->find("experience_text")->get_rect();
 	m_experience_text = new t_text_window(get_font(rect.height()), rect, m_background, "", t_pixel_24(0, 0, 0), false,
 	                                      false);
-	m_experience_text->set_justification(k_justify_center);
+	m_experience_text->set_center_horizontal(true);
 }
 
 VA(0x0053e6b0, 0x3a9)
@@ -477,8 +478,8 @@ void t_army_info_window::show_stats()
 		m_shots_text->set_text(k_text_not_applicable);
 	}
 
-	int maximum_movement = army->get_max_movement(*stack);
-	int movement = army->get_movement(*stack);
+	int maximum_movement = army->get_max_movement(*stack) / 100;
+	int movement = army->get_movement(*stack) / 100;
 
 	m_movement_text->set_text(format_string("%i\n(%i)", movement, maximum_movement));
 	m_speed_text->set_text(format_string("%i", stack->get_speed(*army)));

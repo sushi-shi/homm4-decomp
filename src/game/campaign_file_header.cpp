@@ -5,16 +5,21 @@
 #include <fstream>
 #include <iostream>
 #include <string.h>
+#include <time.h>
 
 #include "campaign_file.h"
 #include "campaign_file_ref.h"
 #include "compressed_filter.h"
 #include "cross_campaign_carryover.h"
 #include "external_string.h"
+#include "keyword_replacer.h"
 #include "pointer_cache.h"
 #include "resource_directory.h"
+#include "resource_file_dir.h"
+#include "simple_dialog.h"
 #include "streambuf_operators.h"
 #include "va.h"
+#include "windows_game.h"
 
 namespace
 {
@@ -566,6 +571,95 @@ t_counted_ptr<t_carryover_data> t_multi_scenario_campaign_file_header::create_ca
 			return 0;
 	}
 	return result;
+}
+
+// Writes what this campaign leaves for others into the archive data/carryover.dat, in the place of an older entry. The
+// entry of a campaign that leaves nothing says only that it has been won.
+VA(0x005aa960, 0x89e)
+void t_multi_scenario_campaign_file_header::save_carryover_data(t_counted_ptr<t_carryover_data> data) const
+{
+	t_keyword_replacer replacer;
+
+	replacer.add("%filename", k_carryover_file_name);
+	try
+	{
+		create_empty_file(k_carryover_file_name);
+
+		std::filebuf file;
+
+		do
+		{
+			try
+			{
+				file.open(k_carryover_file_name, std::ios_base::in | std::ios_base::out | std::ios_base::binary);
+			}
+			catch (...)
+			{
+			}
+			if (!file.is_open())
+			{
+				if (!yes_no_dialog(replacer(k_text_retry_carryout_save), true))
+					return;
+			}
+		} while (!file.is_open());
+
+		std::string name = std::string(t_resource_traits<t_cross_campaign_carryover>::prefix) + "." + k_internal_prefix
+		                   + m_name + ".h4d";
+		t_resource_file_dir   directory;
+		t_resource_dir_entry  new_entry;
+		t_resource_dir_entry* entry;
+		char                  first_byte;
+		bool                  is_empty = file.sgetn(&first_byte, 1) == 0;
+
+		if (!is_empty && !directory.read(file))
+			throw t_streambuf_read_failure();
+		file.pubseekoff(0, std::ios_base::beg);
+
+		int i;
+
+		for (i = 0; i < directory.get_size(); i++)
+		{
+			entry = &directory[i];
+			if (string_insensitive_compare(name, entry->m_name) == 0)
+				break;
+		}
+		if (i == directory.get_size())
+		{
+			entry = &new_entry;
+			new_entry.m_name = name;
+			new_entry.m_date = time(0);
+			new_entry.m_compression = k_default_compression;
+			directory.add(new_entry);
+		}
+		else
+		{
+			entry->m_date = time(0);
+			directory.update(*entry);
+		}
+
+		t_memory_buffer buffer;
+
+		{
+			t_deflate_filter           filter(buffer);
+			t_cross_campaign_carryover carryover(m_can_carry_out);
+
+			if (m_can_carry_out && !data->write_without_scores(*carryover.get_data_buffer()))
+				throw t_streambuf_read_failure();
+			if (!carryover.write(filter))
+				throw t_streambuf_read_failure();
+		}
+
+		std::string contents = buffer.copy_buffer();
+
+		if (!directory.write(file, *entry, contents))
+			throw t_streambuf_read_failure();
+		if (!directory.write(file))
+			throw t_streambuf_read_failure();
+	}
+	catch (...)
+	{
+		ok_dialog(replacer(k_text_carryout_data_save_failed));
+	}
 }
 
 VA(0x005ab3d0, 0x4)

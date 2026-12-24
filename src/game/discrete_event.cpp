@@ -2,8 +2,8 @@
 
 #include "discrete_event.h"
 
+#include "adv_map_point.h"
 #include "adventure_frame.h"
-#include "adventure_map.h"
 #include "adventure_map_window.h"
 #include "basic_dialog.h"
 #include "enum_operators.h"

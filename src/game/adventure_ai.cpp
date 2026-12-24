@@ -119,7 +119,6 @@ void apply_locks(t_creature_array const& army, std::bitset<t_creature_array::k_s
 } // namespace
 
 // Computers fight better on their own; against neutral armies it depends on the difficulty how well a player does.
-// Not exact: the original has the first branch right behind the conditions, ours has it at the end.
 VA(0x00479000, 0x180)
 static void set_combat_effectiveness(t_simulated_combat& combat, t_creature_array const& attacker,
                                      t_creature_array const& defender)
@@ -132,13 +131,8 @@ static void set_combat_effectiveness(t_simulated_combat& combat, t_creature_arra
 		defending_player != 0 && !defending_player->is_computer() && !defending_player->is_eliminated();
 	t_adventure_map* map = attacker.get_map();
 
-	if (attacker_is_human || defender_is_human || attacking_player == 0 && defending_player == 0
-	    || attacking_player != 0 && defending_player != 0)
-	{
-		combat.set_effectiveness(false, k_attacker_effectiveness);
-		combat.set_effectiveness(true, k_defender_effectiveness);
-	}
-	else
+	if (!attacker_is_human && !defender_is_human
+	    && (attacking_player == 0 && defending_player != 0 || attacking_player != 0 && defending_player == 0))
 	{
 		float effectiveness = 0;
 
@@ -170,6 +164,11 @@ static void set_combat_effectiveness(t_simulated_combat& combat, t_creature_arra
 			combat.set_effectiveness(true, 1);
 			combat.set_effectiveness(false, effectiveness);
 		}
+	}
+	else
+	{
+		combat.set_effectiveness(false, k_attacker_effectiveness);
+		combat.set_effectiveness(true, k_defender_effectiveness);
 	}
 }
 
@@ -811,7 +810,7 @@ void t_recruitment_discount_scanner::scan(t_adv_map_point const& point, t_adv_ma
 			continue;
 		if (army->is_boat())
 			continue;
-		if (m_town.get_owner_number() != army->get_owner_number())
+		if (army->get_owner_number() != m_town.get_owner_number())
 			continue;
 
 		int discount = army->get_creatures().get_recruitment_discount();
@@ -1243,7 +1242,9 @@ float t_adventure_ai::calculate_value_of_location(t_adv_map_point const& point)
 
 	if (point == m_army_data->get_target() && value > 0)
 		value += k_old_target_bonus;
-	return value * k_value_scale / data.move_cost;
+	value *= k_value_scale;
+	value /= data.move_cost;
+	return value;
 }
 
 VA(0x0047dfc0, 0x406)
@@ -2454,9 +2455,7 @@ void t_adventure_ai::consider_building_options()
 
 			material_values.adjust_material_values(cost);
 
-			int sum = cost.get_sum();
-
-			costs[building] = sum;
+			costs[building] = cost.get_sum();
 			values[building] = get_product_value(town, building);
 			if (town->has(building))
 				town_values[town_index] += values[building];

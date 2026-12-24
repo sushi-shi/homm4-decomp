@@ -3616,21 +3616,22 @@ float t_town::ai_value(bool for_owner) const
 
 	for (building = k_building_village_hall; building < k_town_building_count; enum_incr(building))
 	{
-		if (!has(building))
-			continue;
-
-		t_material_array cost = get_traits(m_type, building).cost;
-
-		if (for_owner)
+		if (has(building))
 		{
-			get_owner()->get_material_values().adjust_material_values(cost);
-			result += cost.get_sum();
-		}
-		else
-		{
-			result += cost[k_gold];
-			for (int i = k_gold + 1; i < k_material_count; i++)
-				result += cost[i] * k_material_value[i];
+			t_building_traits const& traits = get_traits(get_type(), building);
+			t_material_array         cost = traits.cost;
+
+			if (for_owner)
+			{
+				get_owner()->get_material_values().adjust_material_values(cost);
+				result += cost.get_sum();
+			}
+			else
+			{
+				result += cost[k_gold];
+				for (int i = k_gold + 1; i < k_material_count; i++)
+					result += cost[i] * k_material_value[i];
+			}
 		}
 	}
 	return result;

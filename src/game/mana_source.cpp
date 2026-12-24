@@ -44,7 +44,7 @@ t_mana_source::t_mana_source(std::string const& model_name)
 // Puts the portrait of the hero with the points above it into the dialog.
 static void show_bonus(t_hero* hero, int bonus, t_basic_dialog* dialog)
 {
-	t_screen_point               point(0, 0);
+	t_screen_point               point;
 	t_window*                    window = new t_window(t_screen_rect(0, 0, 0, 0), t_window::k_invisible, dialog);
 	t_cached_ptr<t_bitmap_group> bitmaps;
 	std::string                  text;
@@ -61,7 +61,7 @@ static void show_bonus(t_hero* hero, int bonus, t_basic_dialog* dialog)
 
 	text = format_string("+%i", bonus);
 
-	t_text_window* label = new t_text_window(get_font(rect.bottom - rect.top), rect, window, text,
+	t_text_window* label = new t_text_window(get_font(rect.height()), rect, window, text,
 	                                         t_pixel_24(0, 0, 0), false, false);
 
 	label->set_drop_shadow(false, t_pixel_24(0, 0, 0));
@@ -72,7 +72,7 @@ static void show_bonus(t_hero* hero, int bonus, t_basic_dialog* dialog)
 	t_creature_icon_window* portrait = new t_creature_icon_window(rect, window, hero, false);
 
 	rect = portrait->get_client_rect();
-	rect -= t_screen_point((rect.right - rect.left) / 2, 0);
+	rect -= t_screen_point(rect.width() / 2, 0);
 	rect += point;
 	portrait->move(rect, true);
 	window->set_size_from_children();
@@ -113,48 +113,52 @@ void t_mana_source::activate_trigger(t_army* army, t_adv_map_point const& point,
 			continue;
 
 		int bonus = (charge_rate - level) * maximum / 100;
+		int new_spell_points = spell_points + bonus;
 
-		if (spell_points + bonus > maximum)
+		if (new_spell_points > maximum)
+		{
+			new_spell_points = maximum;
 			bonus = maximum - spell_points;
+		}
 		if (bonus <= 0)
 			continue;
-		hero->set_spell_points(spell_points + bonus);
+		hero->set_spell_points(new_spell_points);
 		hero->set_well_recharge_level(level + bonus * 100 / maximum);
 		heroes.push_back(hero);
 		if (dialog != 0)
 			show_bonus(hero, bonus, dialog);
 	}
-	if (army->get_owner()->is_computer())
-		return;
-
-	t_sound_cache music = get_music_playing();
-
-	stop_music();
-	get_dialog_sound(k_dialog_sound_mana)->play(get_sound_volume(), false, false);
-	if (!has_heroes)
+	if (!army->get_owner()->is_computer())
 	{
-		ok_dialog(replace_text(get_text("no_heroes")), get_dialog_bottom(point), "", false);
-		play_music(music);
-		return;
-	}
-	if (heroes.empty())
-	{
-		ok_dialog(replace_text(get_text("full")), get_dialog_bottom(point), "", false);
-		play_music(music);
-		return;
-	}
+		t_sound_cache music = get_music_playing();
 
-	std::string text;
-	std::string charge = format_string("%i%%", get_charge_rate());
+		stop_music();
+		get_dialog_sound(k_dialog_sound_mana)->play(get_sound_volume(), false, false);
+		if (!has_heroes)
+		{
+			ok_dialog(replace_text(get_text("no_heroes")), get_dialog_bottom(point), "", false);
+			play_music(music);
+			return;
+		}
+		if (heroes.size() == 0)
+		{
+			ok_dialog(replace_text(get_text("full")), get_dialog_bottom(point), "", false);
+			play_music(music);
+			return;
+		}
 
-	text = replace_keywords(get_text("initial"), heroes);
-	text = replace_text(text);
-	get_adventure_frame()->update();
-	dialog->set_text(text, k_justify_center);
-	dialog->set_title(get_name());
-	dialog->open(get_dialog_bottom(point), true, k_align_bottom, false);
-	dialog->run_modal(false);
-	play_music(music);
+		std::string text;
+		std::string charge = format_string("%i%%", get_charge_rate());
+
+		text = replace_keywords(get_text("initial"), heroes);
+		text = replace_text(text);
+		get_adventure_frame()->update();
+		dialog->set_text(text, k_justify_center);
+		dialog->set_title(get_name());
+		dialog->open(get_dialog_bottom(point), true, k_align_bottom, false);
+		dialog->run_modal(false);
+		play_music(music);
+	}
 }
 
 int t_mana_source::get_charge_rate() const

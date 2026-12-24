@@ -4522,11 +4522,13 @@ void t_pain_mirror_action::execute(t_window* window)
 VA(0x005fb2d0, 0x138)
 void t_pain_mirror_action::operator()()
 {
-	m_battlefield.resolve_attacks();
+	t_battlefield& battlefield = m_battlefield;
+
+	battlefield.resolve_attacks();
 	if (m_attacker->get_number() == 0 || m_damage <= 0)
 		return;
 
 	t_combat_action_message message(*m_creature, k_combat_action_pain_mirror_effect, k_combat_action_message_priority_2);
 
-	m_battlefield.start_animation(*m_creature, k_spell_pain_mirror, new t_delay_effect(this), message);
+	battlefield.start_animation(*m_creature, k_spell_pain_mirror, new t_delay_effect(this), message);
 }

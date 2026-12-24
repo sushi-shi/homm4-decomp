@@ -1133,3 +1133,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "get_artifact_damage_modifier"
 source = "src/game/get_artifact_damage_modifier.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "default_artifacts"
+source = "src/game/default_artifacts.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

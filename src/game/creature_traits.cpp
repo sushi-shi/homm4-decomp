@@ -566,7 +566,7 @@ t_creature_spell_library::t_creature_spell_library()
 		t_spell         spell = k_creature_spells[i].spell;
 
 		m_spells[creature].set(spell);
-		if (m_default_spells[creature] == k_spell_none && spell_is(spell, k_spell_property_default, false))
+		if (m_default_spells[creature] == k_spell_none && is_single_target(spell))
 			m_default_spells[creature] = spell;
 	}
 }

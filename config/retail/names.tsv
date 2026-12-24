@@ -27,6 +27,10 @@ rva	kind	unit	name
 0x23eac0	function	creature	?get_defense_bonus@t_creature_stack@@$4PPPPPPPM@A@BEM_N@Z
 0x23eb10	function	creature	?get_defense_basic@t_creature_stack@@$4PPPPPPPM@CI@BEM_N@Z
 0x257eb0	function	-	?_Tidy@?$bitset@$0FG@@std@@AAEXK@Z
+0x266590	function	-	??0?$t_effect@Vt_cast_once_in_combat_base@t_artifact_prop@@$0DK@@t_artifact_prop@@QAE@XZ
+0x266dd0	function	-	??0t_combined_effect@t_artifact_prop@@QAE@XZ
+0x266e30	function	-	??_Gt_combined_effect@t_artifact_prop@@UAEPAXI@Z
+0x266e50	function	-	??1t_combined_effect@t_artifact_prop@@UAE@XZ
 0x2b5dc0	function	-	?run_full_army_dialog@@YAXPAVt_player@@PAVt_adventure_frame@@AAVt_creature_array@@2@Z
 0x32bc80	function	-	?check_level@t_hero@@QAEXABVt_adventure_map@@PAVt_adventure_frame@@PAVt_player@@@Z
 0x32c420	function	-	?add_experience_level@t_hero@@QAEHXZ
@@ -198,6 +202,7 @@ rva	kind	unit	name
 0x58492c	data	-	??_7t_creature_stack@@6Bt_abstract_creature@@@
 0x5849a4	data	-	??_7t_creature_stack@@6B@
 0x584a98	data	-	??_8t_creature_stack@@7B@
+0x5858c8	data	-	??_7t_combined_effect@t_artifact_prop@@6B@
 0x589288	data	-	??_7t_hero@@6Bt_has_defense@@@
 0x589298	data	-	??_7t_hero@@6Bt_abstract_creature@@@
 0x589310	data	-	??_7t_hero@@6B@

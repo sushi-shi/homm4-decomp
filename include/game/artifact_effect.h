@@ -169,6 +169,10 @@ namespace t_artifact_prop
 	class t_movement : public t_artifact_effect
 	{
 	public:
+		t_movement()
+		{
+		}
+
 		virtual bool accept(t_artifact_effect_visitor& visitor);
 		virtual bool read(std::streambuf& stream);
 		virtual bool write(std::streambuf& stream) const;
@@ -224,6 +228,10 @@ namespace t_artifact_prop
 	class t_combat : public t_artifact_effect, public t_attack
 	{
 	public:
+		t_combat()
+		{
+		}
+
 		virtual bool accept(t_artifact_effect_visitor& visitor);
 		virtual bool read(std::streambuf& stream);
 		virtual bool write(std::streambuf& stream) const;
@@ -423,8 +431,7 @@ namespace t_artifact_prop
 
 		void init(t_spell spell, int charges, int recharge_days)
 		{
-			m_spell = spell;
-			m_amount = charges;
+			t_single_spell::init(spell, k_artifact_target_owner, charges);
 			m_recharge_days = recharge_days;
 			m_spell_points = get_max_spell_points();
 		}
@@ -493,10 +500,9 @@ namespace t_artifact_prop
 
 		void init(t_spell spell, bool melee, bool ranged, int amount)
 		{
-			m_spell = spell;
+			t_single_spell::init(spell, k_artifact_target_owner, amount);
 			m_melee = melee;
 			m_ranged = ranged;
-			m_amount = amount;
 		}
 	};
 

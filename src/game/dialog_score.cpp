@@ -235,7 +235,7 @@ VA(0x006f6530, 0x1572)
 void t_score_dialog::create_text()
 {
 	std::string    text;
-	t_screen_point origin(0, 0); // not used
+	t_screen_point origin(0, 0); // not used, but the build of 2002 constructs it
 	t_screen_rect  rect;
 
 	add_text(k_text_town_title, "town_title", 1, false, true);

@@ -350,6 +350,7 @@ rva	name	reason
 0x2cf60	??1?$t_owned_ptr@Vt_abstract_grail_data_source@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in combat_actor_model_cache
 0x2cf60	??1?$t_owned_ptr@Vt_adv_object_flag@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adv_actor_model_cache
 0x2cf60	??1?$t_owned_ptr@Vt_army_array@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adv_actor_model_cache
+0x2cf60	??1?$t_owned_ptr@Vt_bitmap_group_cache@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in combat_actor_model_cache
 0x2cf60	??1?$t_owned_ptr@Vt_campaign_file@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adv_actor_model_cache
 0x2cf60	??1?$t_owned_ptr@Vt_creature_array@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adv_actor_model_cache
 0x2cf60	??1?$t_owned_ptr@Vt_cross_campaign_carryover@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adv_actor_model_cache
@@ -998,6 +999,7 @@ rva	name	reason
 0x15dbc0	??1?$t_resource_cache@Vt_dialog_box_bitmaps@@@@UAE@XZ	equal bodies and references; the copy that was kept stands in basic_dialog
 0x15dfd0	??_E?$t_bound_handler_2@Vt_basic_dialog@@PAVt_button@@H@@W7AEPAXI@Z	equal bodies and references; the copy that was kept stands here under the name of town_prison_window
 0x160120	??_F?$t_owned_ptr@Vt_abstract_grail_data_source@@@@QAEXXZ	equal bodies and references; the copy that was kept stands in battlefield
+0x160120	??_F?$t_owned_ptr@Vt_bitmap_group_cache@@@@QAEXXZ	equal bodies and references; the copy that was kept stands in battlefield
 0x160120	??_F?$t_owned_ptr@Vt_combat_path_finder@@@@QAEXXZ	equal bodies and references; the copy that was kept stands in battlefield
 0x169af0	?get_creature@t_combat_target@@QBE?AV?$t_counted_ptr@Vt_combat_creature@@@@XZ	equal bodies and references; the copy that was kept stands in battlefield
 0x171200	??G@YA?AUt_screen_point@@ABU0@0@Z	equal bodies and references; the copy that was kept stands in battlefield
@@ -1404,6 +1406,7 @@ rva	name	reason
 0x3f31a0	??0?$t_counted_ptr@Vt_adventure_object@@@@QAE@ABV0@@Z	equal bodies and references; the copy that was kept stands in quicksand
 0x3f31a0	??0?$t_counted_ptr@Vt_adventure_object_memory_cache@@@@QAE@ABV0@@Z	equal bodies and references; the copy that was kept stands in quicksand
 0x3f31a0	??0?$t_counted_ptr@Vt_artifact_effect@@@@QAE@ABV0@@Z	equal bodies and references; the copy that was kept stands in quicksand
+0x3f31a0	??0?$t_counted_ptr@Vt_campaign_file_header@@@@QAE@ABV?$t_counted_ptr@Vt_multi_scenario_campaign_file_header@@@@@Z	equal bodies and references; the copy that was kept stands in quicksand
 0x3f31a0	??0?$t_counted_ptr@Vt_combat_creature@@@@QAE@ABV0@@Z	equal bodies and references; the copy that was kept stands in quicksand
 0x3f31a0	??0?$t_counted_ptr@Vt_creature_stack@@@@QAE@ABV0@@Z	equal bodies and references; the copy that was kept stands in quicksand
 0x3f31a0	??0?$t_counted_ptr@Vt_creature_stack@@@@QAE@ABV?$t_counted_ptr@Vt_hero@@@@@Z	equal bodies and references; the copy that was kept stands in quicksand
@@ -1621,7 +1624,9 @@ rva	name	reason
 0x4a8d40	??_E?$t_bound_handler_1@Vt_dialog_tree_of_knowledge@@PAVt_button@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window
 0x4a8d40	??_E?$t_bound_handler_1@Vt_dialog_war_institute@@PAVt_button@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window
 0x4a8d40	??_E?$t_bound_handler_1@Vt_impl@t_high_score_dialog@@PAVt_button@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window
+0x4a8d40	??_E?$t_bound_handler_1@Vt_multi_scenario_dialog@@PAVt_button@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window
 0x4a8d40	??_E?$t_bound_handler_1@Vt_options_dialog@@PAVt_button@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window
+0x4a8d40	??_E?$t_bound_handler_1@Vt_scenario_dialog@@PAVt_button@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window
 0x4a8d40	??_E?$t_bound_handler_1@Vt_scenario_info_window@@PAVt_button@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window
 0x4a8d40	??_E?$t_bound_handler_1@Vt_score_dialog@@PAVt_button@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window
 0x4a8d40	??_E?$t_bound_handler_1@Vt_scrollbar@@PAVt_button@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window

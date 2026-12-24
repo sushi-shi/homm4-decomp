@@ -2019,3 +2019,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "dialog_teleporter_entrance"
 source = "src/game/dialog_teleporter_entrance.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_campaign"
+source = "src/game/dialog_campaign.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

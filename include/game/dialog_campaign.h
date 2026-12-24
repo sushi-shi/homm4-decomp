@@ -1,23 +1,31 @@
-// The dialog in front of a scenario, for a campaign or for a map alone.
-//
-// Evidence: partial, from the constructors (0x00678180 and 0x0067cca0). The debug map has the names.
+// The dialog in front of a scenario and after it, for a campaign or for a map alone.
 #ifndef DIALOG_CAMPAIGN_H
 #define DIALOG_CAMPAIGN_H
 
+#include "bitmap_group.h"
+#include "button_group.h"
+#include "cached_ptr.h"
 #include "counted_ptr.h"
 #include "difficulty.h"
+#include "sound.h"
 #include "window.h"
 
+#include <string>
+
 class t_adventure_map;
+class t_bitmap_group_window;
+class t_button;
 class t_campaign_file_header;
 class t_multi_scenario_campaign_file_header;
+class t_scrolling_text_window;
+class t_text_window;
+class t_toggle_button;
 
 class t_scenario_dialog : public t_window
 {
 public:
-	t_scenario_dialog(t_window* parent, t_counted_ptr<t_campaign_file_header> header, int scenario, bool can_change,
+	t_scenario_dialog(t_window* parent, t_counted_ptr<t_campaign_file_header> header, int scenario, bool is_prologue,
 	                  t_adventure_map* map);
-	virtual ~t_scenario_dialog();
 
 	t_difficulty get_difficulty() const
 	{
@@ -29,25 +37,78 @@ public:
 	}
 
 protected:
-	t_adventure_map* m_map;
-	int              m_unknown_c8;
-	t_difficulty     m_difficulty;
-	char             m_unknown_d0[0x14];
+	t_toggle_button* add_tab(char const* name, std::string const& text, std::string const& help_name, bool pressed);
+	void add_tab(char const* name, std::string const& text, std::string const& help_name,
+	             void (t_scenario_dialog::*handler)(t_button*), bool pressed);
+	t_text_window* add_text(std::string const& text, std::string const& layer_name, int size, bool size_is_height,
+	                        bool centered, t_window* const parent);
+	void           begin_clicked(t_button* button);
+	void           cancel_clicked(t_button* button);
+	void           create_buttons();
+	void           create_icons();
+	void           create_scenario_details_controls();
+	void           create_scenario_info_controls();
+	void           create_text();
+	t_screen_point find_location(std::string const& name) const;
+	void           guard_clicked(t_button* button);
+	void           initialize();
+	void           pause_clicked(t_button* button);
+	void           play_voice_over_sound();
+	void           replay_clicked(t_button* button);
+	virtual void   scenario_details_clicked(t_button* button);
+	virtual void   scenario_info_clicked(t_button* button);
+	void           set_difficulty(t_difficulty difficulty);
 
+	t_adventure_map*                      m_map;                     // unset in front of the first scenario
+	t_counted_ptr<t_window>               m_background;
+	t_difficulty                          m_difficulty;
+	t_cached_ptr<t_bitmap_group>          m_difficulty_icons;
+	t_counted_ptr<t_button>               m_difficulty_left_button;  // the buttons are unset for a single map
+	t_counted_ptr<t_button>               m_difficulty_right_button;
+	t_text_window*                        m_difficulty_text;
 	t_counted_ptr<t_campaign_file_header> m_header;
 	bool                                  m_guards_can_move;
-	char                                  m_unknown_ec[0x60];
+	t_text_window*                        m_guard_text;
+	bool                                  m_has_voice_over;
+	t_cached_ptr<t_bitmap_group>          m_bitmaps;
+	t_cached_ptr<t_bitmap_group>          m_picture_bitmaps;
+	int                                   m_scenario;
+	t_cached_ptr<t_bitmap_group>          m_map_size_icons;
+	t_window*                             m_parent_window;
+	bool                                  m_is_pause_pressed;
+	t_counted_ptr<t_window>               m_difficulty_box;
+	t_bitmap_group_window*                m_difficulty_icon;
+	t_counted_ptr<t_window>               m_scenario_info_window;
+	t_counted_ptr<t_window>               m_scenario_details_window;
+	t_button_group                        m_tabs;
+	t_counted_ptr<t_playing_sound>        m_voice_over;
+	int                                   m_voice_over_time;         // in seconds
+	bool                                  m_is_paused;
+	t_scrolling_text_window*              m_voice_text;
+	bool                                  m_is_prologue;             // it stands in front of the scenario
 };
 
 class t_multi_scenario_dialog : public t_scenario_dialog
 {
 public:
 	t_multi_scenario_dialog(t_window* parent, t_counted_ptr<t_multi_scenario_campaign_file_header> header, int scenario,
-	                        bool can_change, t_adventure_map* map);
-	virtual ~t_multi_scenario_dialog();
+	                        bool is_prologue, t_adventure_map* map);
 
 protected:
-	int                                                  m_unknown_14c;
+	void         add_tab(char const* name, std::string const& text, std::string const& help_name,
+	                     void (t_multi_scenario_dialog::*handler)(t_button*), bool pressed);
+	void         campaign_info_clicked(t_button* button);
+	void         create_buttons();
+	void         create_campaign_info_controls();
+	void         create_icons();
+	void         create_text();
+	void         initialize();
+	void         player_difficulty_left_clicked(t_button* button);
+	void         player_difficulty_right_clicked(t_button* button);
+	virtual void scenario_details_clicked(t_button* button);
+	virtual void scenario_info_clicked(t_button* button);
+
+	t_counted_ptr<t_window>                              m_campaign_info_window;
 	t_counted_ptr<t_multi_scenario_campaign_file_header> m_multi_header;
 };
 

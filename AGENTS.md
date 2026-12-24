@@ -46,8 +46,8 @@ Decided by the user on 2026-12-24.
 
 ## Matching loop
 
-    homm4 sema disasm 0x00401000
-    homm4 build --fast abbreviate_number
+    homm4 sema read 0x00401000 0x00401450       short form of the machine code; `c` gives Ghidra's C, `find` looks up names
+    homm4 build --fast abbreviate_number        what is still open in the unit
     homm4 sema diff 0x00401000 --summary
     homm4 sema diff 0x00401000 --source
 
@@ -58,9 +58,9 @@ Decided by the user on 2026-12-24.
 
 - The goal is CUR 100% for every function. CUR is what the tree compiles to now, MAX the best score of
   this source text. CUR <= MAX.
-- An exact function stays exact. If an edit elsewhere in the unit lowers it, find the cause.
-- A lower score on a function that is not exact does not refute a proven helper, type or declaration. If it fell because
-  an edit elsewhere moved the state of the compiler, leave it alone. Only a source fact is a reason to work on it.
+- MAX counts for now. If an edit elsewhere moved the state of the compiler and a function fell, exact or not, leave it alone:
+  its MAX stays. CUR 100% is work for the second phase.
+- A lower score does not refute a proven helper, type or declaration.
 - `unnamed`, `handler` and `constant` lines of a build say why a reference does not match. Settle
   them by a claim or a row with a reason. Never settle them by guessing.
 - Build only the units you change. Whole builds, the tests, `homm4 parity`, `homm4 vc6 check` and

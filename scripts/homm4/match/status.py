@@ -58,10 +58,12 @@ def current(units: list[str]) -> dict[int, tuple[str, str, float, str]]:
         missing = {row["function"] for row in tsv.read(normalize.FINDINGS / f"{unit}.tsv") if row["kind"] == "missing"}
         texts = {names.address(row["name"]): row["hash"] for row in tsv.read(CLAIMS / f"{unit}.tsv")}
         scores = report.functions(unit)
-        for rva in inside[unit]:
-            title = names.main(rva) or f"fn_{rva + image.base:x}"
-            if title not in missing:
-                found[rva] = (unit, title, scores[title], texts.get(rva, "-"))
+        titles = {rva: names.main(rva) or f"fn_{rva + image.base:x}" for rva in inside[unit]}
+        if stale := [title for title in titles.values() if title not in missing and title not in scores]:
+            print(f"[status] {unit} is left out: its last build does not know {stale[0]}. Build it.")
+            continue
+        found |= {rva: (unit, title, scores[title], texts.get(rva, "-")) for rva, title in titles.items()
+                  if title not in missing}
     return found
 
 
@@ -98,31 +100,27 @@ def overall_line(whole: Total) -> str:
 
 
 def movements(units: list[str]) -> None:
-    """What a fast build changed against the ledger. Nothing is banked.
+    """What a fast build changed against the ledger, and what is open. Nothing is banked.
 
-    If the text of a function stayed and its score fell, the state of the compiler moved. That is told of exact functions only.
+    If the text of a function stayed and its score fell, the state of the compiler moved. MAX holds then, and nothing is told.
     """
-    before, after = ledger.read(), projected(units)
+    before, after, base = ledger.read(), projected(units), Pe(VIEW).base
     for unit in units:
         rows = {rva: row for rva, row in after.items() if row.unit == unit}
         count = sum(tables.unit_of(function.rva) == unit for function in tables.functions())
-        print(f"[build] {unit}: {sum(exact(row.max) for row in rows.values())}/{count} at MAX 100")
-        lines = []
+        finished = sum(exact(row.max) and (rva not in before or not exact(before[rva].max)) for rva, row in rows.items())
+        print(f"[build] {unit}: {sum(exact(row.max) for row in rows.values())}/{count} at MAX 100"
+              + (f", {finished} of them since the last banked scores" if finished else ""))
         for rva, new in rows.items():
-            old = before.get(rva)
-            if old is None:
-                lines.append(f"new -> {percent(new.max)}% MAX  {new.name} [NEW]")
-            elif new.cur is None:
-                if old.cur is not None:
-                    lines.append(f"CUR {percent(old.cur)}% -> MISSING (MAX held)  {new.name}")
-            elif new.max > old.max + EPS:
-                lines.append(f"{percent(old.max)}% -> {percent(new.max)}% MAX  {new.name} [UP]")
-            elif new.max < old.max - EPS:
-                held = old.cur is not None and abs(new.cur - old.cur) <= EPS
-                lines.append(f"{percent(old.max)}% -> {percent(new.max)}% MAX  {new.name} [{'RESET' if held else 'CHANGED-CUR'}]")
-            elif exact(old.cur) and not exact(new.cur):
-                lines.append(f"CUR {percent(old.cur)}% -> {percent(new.cur)}% (MAX held)  {new.name}")
-        print("\n".join(f"[build]   {line}" for line in lines or ["no MAX change"]))
+            old, note = before.get(rva), ""
+            if new.cur is None:
+                note = "our object does not hold it any more"
+            elif old and new.max > old.max + EPS:
+                note = f"up from {percent(old.max)}"
+            elif old and new.max < old.max - EPS:
+                note = f"its text changed, before {percent(old.max)}"
+            if not exact(new.max) or new.cur is None:
+                print(f"[build]   {rva + base:#x} {percent(new.max):>6}  {new.name}{f'  [{note}]' if note else ''}")
 
 
 def require_build() -> None:
@@ -147,7 +145,12 @@ def summary() -> int:
 
 def functions(args: argparse.Namespace) -> int:
     base, picked = Pe(VIEW).base, []
-    for rva, row in projected().items():
+    if strangers := set(args.unit or ()) - set(sources()):
+        raise SystemExit(f"[status] config/units.toml has no unit {', '.join(sorted(strangers))}")
+    named = args.unit
+    if not named and args.va:
+        named = sorted({tables.unit_of(va if va < base else va - base) for va in args.va} & set(sources()))
+    for rva, row in projected(named).items():
         if (args.unit and row.unit not in args.unit) or (args.va and rva + base not in args.va and rva not in args.va):
             continue
         if args.filter and not any(text in f"{row.unit} {row.name}" for text in args.filter):

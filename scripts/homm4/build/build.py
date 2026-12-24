@@ -1,6 +1,6 @@
 """homm4.build.build - compile, compare and print scores. Writes only build/.
 
-  homm4 build --fast U [U...]   the named units: MAX movements and CUR dips against the ledger, and
+  homm4 build --fast U [U...]   the named units: MAX movements against the ledger, and
                                 what keeps their functions from being compared
   homm4 build                   every unit of config/units.toml, then the table of scores
 
@@ -23,14 +23,15 @@ from homm4.match import status
 JOBS = "6"
 
 
-def ninja(graph, targets: list[str]) -> None:
+def ninja(graph, targets: list[str], units: list[str] | None = None) -> None:
     done = subprocess.run(["ninja", "-j", JOBS, "-f", str(graph.relative_to(ROOT)), *targets],
                           cwd=ROOT, capture_output=True, text=True)
     lines = [line for line in done.stdout.splitlines() if not re.match(r"\[\d+/\d+\]|ninja: no work", line)]
     if done.returncode:
         raise SystemExit("\n".join(["[build] FAILED", *lines]) + done.stderr)
     for line in lines:                          # a stage's own report is `[stage] ...`; its log needs no reader here
-        if not line.startswith("[") or "FINDING" in line:
+        other = units and "FINDING" in line and not any(f"/{unit}." in line for unit in units)
+        if not other and (not line.startswith("[") or "FINDING" in line):
             print(line)
 
 
@@ -57,7 +58,7 @@ def main(argv: list[str] | None = None) -> int:
                     "build the unit you work on, `homm4 build --fast UNIT`, and commit it.")
     if claim_comments.main([]):
         raise SystemExit("[build] `homm4 claim-comments --fix` moves the comments up")
-    ninja(configure.configure(units), units or ["all"])
+    ninja(configure.configure(units), units or ["all"], units)
     if units is None:
         return status.summary()
     status.movements(units)

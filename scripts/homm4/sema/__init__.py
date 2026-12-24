@@ -16,6 +16,10 @@ when only one function has it.
       --range START:END | --base-range ... --target-range ...    offsets in the function, end exclusive
   disasm TARGET      one function with its symbols. Every function of the executable has a retail side;
                      --base shows ours, --source ours under its source lines, --blocks the blocks
+  read TARGET...     functions of the executable in short form: names undecorated, strings in clear, one line for each
+                     stretch without a branch, inlined string code folded. `eax=[esi+0x4]` is mov, `>eax` is push
+  c TARGET...        Ghidra's C of functions of the executable
+  find REGEX...      functions by name, with address, size and unit; then inline ones, which only the debug build kept
   xref TARGET        who calls or refers to it; --callees what it refers to
   rva ADDR           what is at an address
   shape [TARGET...]  our source against the debug build of October 2002: is it as long, and are its calls at the
@@ -33,7 +37,7 @@ import argparse
 
 
 def main(argv: list[str] | None = None) -> int:
-    from homm4.sema import diff, read, shape
+    from homm4.sema import brief, diff, read, shape
     parser = argparse.ArgumentParser(prog="homm4 sema", description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -57,6 +61,17 @@ def main(argv: list[str] | None = None) -> int:
     for name in ("--source", "--blocks", "--verbose", "--no-build"):
         one.add_argument(name, action="store_true")
     one.set_defaults(run=read.disasm)
+
+    for name, run in (("read", brief.read), ("c", brief.c)):
+        one = commands.add_parser(name)
+        one.add_argument("target", nargs="+")
+        one.set_defaults(run=run)
+
+    one = commands.add_parser("find")
+    one.add_argument("pattern", nargs="+")
+    one.add_argument("--decorated", action="store_true")
+    one.add_argument("--limit", type=int, default=60)
+    one.set_defaults(run=brief.find)
 
     one = commands.add_parser("xref")
     one.add_argument("target")

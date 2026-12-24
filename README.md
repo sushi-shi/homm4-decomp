@@ -30,7 +30,9 @@ functions as possible ([AGENTS.md](AGENTS.md#the-order-of-the-work)). A fresh ch
 ## Working on a function
 
 ```sh
-homm4 sema disasm 0x00401450                # the original machine code
+homm4 sema find abbreviate                  # its address
+homm4 sema read 0x00401450                  # the original machine code in short form; `disasm` for all of it
+homm4 sema c 0x00401450                     # Ghidra's C of it
 homm4 build --fast abbreviate_number        # compile src/game/abbreviate_number.cpp and score it
 homm4 sema diff 0x00401450 --summary        # what still differs
 homm4 status functions --non-exact          # what is not finished

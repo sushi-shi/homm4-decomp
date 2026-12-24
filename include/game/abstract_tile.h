@@ -13,6 +13,7 @@
 
 #include "copy_on_write_ptr.h"
 #include "terrain.h"
+#include "va.h"
 
 enum t_skill_mastery;
 
@@ -160,6 +161,21 @@ public:
 	}
 	t_tile_visibility get_visibility(int player_number) const;
 	bool              read(std::streambuf& stream, int version);
+	void              set_anti_stealth(int player_number, t_skill_mastery level);
+	void set_road_type(t_road_type type)
+	{
+		assert(type >= 0 && type < k_road_type_count);
+		m_road_type = type;
+	}
+	void set_rock_terrain_transition(bool value)
+	{
+		m_has_rock_terrain_transition = value;
+	}
+	void set_rock_terrain_type(t_rock_terrain_type type)
+	{
+		assert(type >= 0 && type < k_rock_terrain_count);
+		m_rock_terrain_type = type;
+	}
 	void set_terrain(t_terrain_type terrain)
 	{
 		assert(terrain >= 0 && terrain < k_terrain_count);
@@ -170,6 +186,7 @@ public:
 		assert(terrain_subtype >= 0 && terrain_subtype < 2);
 		m_terrain_subtype = terrain_subtype;
 	}
+	void set_visibility(int player_number, t_tile_visibility visibility, t_skill_mastery anti_stealth);
 	// The vectors get the old transitions, or stay empty.
 	void swap_transition_vectors(std::vector<t_terrain_transition>& terrain_transitions,
 	                             std::vector<t_road_transition>&    road_transitions);

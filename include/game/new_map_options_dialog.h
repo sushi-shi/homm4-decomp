@@ -15,6 +15,7 @@
 #include "external_string.h"
 #include "player_color.h"
 #include "player_setup.h"
+#include "string_vector.h"
 #include "text_edit_window.h"
 #include "text_window.h"
 #include "toggle_button.h"
@@ -109,7 +110,7 @@ private:
 	t_text_window*                       m_guard_text;
 	t_map_header const*                  m_header;
 	t_counted_ptr<t_bitmap_layer_window> m_difficulty_box;
-	std::vector<std::string>             m_names; // that no human player has now
+	t_string_vector                      m_names; // that no human player has now
 	t_counted_ptr<t_text_window>         m_name_text;
 	t_player_setup                       m_setups[k_player_color_count];
 	t_player_setup_controls              m_controls[k_player_color_count];

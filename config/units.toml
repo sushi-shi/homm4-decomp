@@ -2923,6 +2923,106 @@ source = "src/game/adventure_spell_effect.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "adjusted_animation_cache"
+source = "src/game/adjusted_animation_cache.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adjusted_bitmap_cache"
+source = "src/game/adjusted_bitmap_cache.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "bitmap_group_cache"
+source = "src/game/bitmap_group_cache.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "bitmap_raw_cache"
+source = "src/game/bitmap_raw_cache.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "scaled_animation_cache"
+source = "src/game/scaled_animation_cache.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "actor_sequence_cache"
+source = "src/game/actor_sequence_cache.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_object_model_cache"
+source = "src/game/adv_object_model_cache.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_actor_model_cache"
+source = "src/game/adv_actor_model_cache.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_actor_model"
+source = "src/game/adv_actor_model.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "sequence_loader"
+source = "src/game/sequence_loader.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "abstract_adv_object"
+source = "src/game/abstract_adv_object.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "abstract_adv_actor"
+source = "src/game/abstract_adv_actor.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "actor"
+source = "src/game/actor.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "abstract_tile"
+source = "src/game/abstract_tile.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "abstract_resource_cache"
+source = "src/game/abstract_resource_cache.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_3a510"
+source = "src/game/adv_coliseum.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "abstract_adventure_map"
+source = "src/game/abstract_adventure_map.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_3117a0"
+source = "src/game/show_enemy_charm_result.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_3273c0"
+source = "src/game/get_application_guid.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_4c8e80"
+source = "src/game/turn_duration_timer.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "dialog_combat_creature"
 source = "src/game/dialog_combat_creature.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
@@ -3105,4 +3205,34 @@ flags = "game_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "thieves_guild_window"
 source = "src/game/thieves_guild_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "report_combat_results"
+source = "src/game/report_combat_results.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "attack"
+source = "src/game/attack.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adventure_ai"
+source = "src/game/adventure_ai.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "heroes4"
+source = "src/game/heroes4.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "new_map_dialog"
+source = "src/game/new_map_dialog.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "new_map_options_dialog"
+source = "src/game/new_map_options_dialog.cpp"
 flags = "game_o2_ob2_mt_gx_gr"

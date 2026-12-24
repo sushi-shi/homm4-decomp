@@ -8,18 +8,20 @@
 #include "material_array.h"
 #include "town_building.h"
 
+class t_hero;
 class t_player;
+class t_town;
 
 struct t_production_option
 {
+	t_material_array const* building_cost; // 0 if the building stands
 	t_town_building         building;
-	t_material_array const* building_cost; // 0 if the dwelling stands
-	t_material_array        cost;          // of one creature
+	t_material_array        cost; // of one creature
 	int                     count;
-	int                     unknown_28;
-	int                     value;         // of one creature
+	t_hero*                 hero;  // that is for hire, or 0
+	int                     value; // of one creature
 	int                     total_value;
-	t_creature_type         type;
+	t_creature_type         type; // k_creature_none for a hero
 };
 
 // The options with the least value first.

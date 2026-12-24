@@ -8,11 +8,17 @@
 #include "adv_actor_action.h"
 #include "adventure_object.h"
 #include "cached_ptr.h"
+#include "copy_on_write_ptr.h"
 #include "direction.h"
 #include "screen_point.h"
 
 class t_actor_sequence;
 class t_adv_actor_model;
+
+namespace abstract_adv_actor_details
+{
+	class t_impl; // the color of the flag, the flag and the highlight
+}
 
 class t_abstract_adv_actor : virtual public t_abstract_adv_object
 {
@@ -34,7 +40,7 @@ public:
 	                     t_screen_point const& point) const;
 	virtual void draw_to(unsigned long time, t_abstract_bitmap<unsigned short>& destination, t_screen_point const& point) const;
 	virtual t_footprint const&       get_footprint() const;
-	virtual t_screen_point           get_frame_offset() const = 0;
+	virtual t_screen_point           get_frame_offset() const;
 	virtual t_adv_actor_model const& get_model() const = 0;
 	virtual t_screen_rect            get_rect() const;
 	virtual t_screen_rect            get_rect(unsigned long time) const;
@@ -68,7 +74,7 @@ private:
 	virtual bool          do_needs_redrawing(unsigned long old_time, unsigned long new_time) const = 0;
 	virtual bool          do_visible_through_obstacles() const;
 
-	void* m_impl; // a t_copy_on_write_ptr to the flag, its color and the highlight
+	t_copy_on_write_ptr<abstract_adv_actor_details::t_impl> m_impl;
 };
 
 class t_actor : public t_abstract_adv_actor, public t_adventure_object
@@ -99,6 +105,7 @@ public:
 	{
 		return m_frame;
 	}
+	int get_frame(unsigned long time) const;
 	int get_frame_count() const
 	{
 		return m_frame_count;
@@ -107,6 +114,7 @@ public:
 	{
 		return m_frame_delay;
 	}
+	bool has_action(t_adv_actor_action_id action) const; // in the present direction
 	void set_action(t_adv_actor_action_id action);
 	void set_direction(t_direction direction);
 	void set_frame(int frame);

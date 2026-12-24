@@ -760,7 +760,7 @@ void t_adventure_frame::initialize()
 	set_resolution(get_parent()->get_width());
 	if (m_map->get_current_player().is_local())
 	{
-		if (m_map->is_hotseat() && !m_map->is_network() && !m_map->is_unknown_273())
+		if (m_map->is_hotseat() && !m_map->is_network() && !m_map->is_replay_map())
 		{
 			t_player_info_hider hider(this);
 
@@ -770,7 +770,7 @@ void t_adventure_frame::initialize()
 		select_first_item();
 		update();
 		refresh_path();
-		if (!m_map->is_unknown_273())
+		if (!m_map->is_replay_map())
 		{
 			if (m_map->get_turn_duration_index() != 0 && !m_map->get_current_player().is_computer())
 				m_turn_duration_timer = new t_turn_duration_timer(this);

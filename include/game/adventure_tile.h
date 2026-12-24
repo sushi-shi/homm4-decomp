@@ -7,6 +7,8 @@
 #define ADVENTURE_TILE_H
 
 #include <string.h>
+
+#include <algorithm>
 #include <vector>
 
 #include "abstract_adventure_tile.h"
@@ -23,17 +25,17 @@ public:
 	{
 		m_block_count = 0;
 		m_bridge_count = 0;
-		m_unknown_d = 0;
-		m_unknown_e = 0;
-		m_unknown_1a = 0;
-		m_unknown_1b = 0;
+		m_is_dangerous[0] = false;
+		m_is_dangerous[1] = false;
+		m_left_trigger_counts[0] = 0;
+		m_left_trigger_counts[1] = 0;
 		m_ramp_count = 0;
-		m_unknown_1f = 0;
-		m_unknown_20 = 0;
+		m_right_trigger_counts[0] = 0;
+		m_right_trigger_counts[1] = 0;
 		m_can_build_ship = false;
 		m_shipyard_id = -1;
 		memset(m_edge_block_counts, 0, sizeof(m_edge_block_counts));
-		memset(m_unknown_1d, 0, sizeof(m_unknown_1d));
+		memset(m_ramp_open_counts, 0, sizeof(m_ramp_open_counts));
 	}
 
 	bool ai_can_build_ship() const // a player's town or shipyard can put a ship here
@@ -68,13 +70,77 @@ public:
 	{
 		return m_triggers[on_bridge].size() > 0;
 	}
+	bool is_dangerous(bool on_bridge) const // an enemy of the selected army reaches it
+	{
+		return m_is_dangerous[on_bridge];
+	}
+	bool is_edge_blocked(bool is_second_edge, bool on_bridge) const
+	{
+		return m_edge_block_counts[is_second_edge][on_bridge] > 0;
+	}
+	bool is_ramp_open(bool is_second_edge) const // an army gets over this edge onto the ramp
+	{
+		return m_ramp_open_counts[is_second_edge] > 0;
+	}
+	bool left_is_trigger(bool on_bridge) const
+	{
+		return m_left_trigger_counts[on_bridge] > 0;
+	}
+	bool right_is_trigger(bool on_bridge) const
+	{
+		return m_right_trigger_counts[on_bridge] > 0;
+	}
+	void add_trigger(int object_id, bool on_bridge)
+	{
+		m_triggers[on_bridge].push_back(object_id);
+	}
+	void change_bridge_count(int change)
+	{
+		m_bridge_count += change;
+	}
+	void change_ramp_count(int change)
+	{
+		m_ramp_count += change;
+	}
+	void change_ramp_open_count(bool is_second_edge, int change)
+	{
+		m_ramp_open_counts[is_second_edge] += change;
+	}
 	void change_edge_block_count(bool is_second_edge, bool on_bridge, int change)
 	{
 		m_edge_block_counts[is_second_edge][on_bridge] += change;
 	}
+	void decrement_block()
+	{
+		m_block_count--;
+	}
+	void decrement_left_trigger(bool on_bridge)
+	{
+		m_left_trigger_counts[on_bridge]--;
+	}
+	void decrement_right_trigger(bool on_bridge)
+	{
+		m_right_trigger_counts[on_bridge]--;
+	}
 	void increment_block()
 	{
 		m_block_count++;
+	}
+	void increment_left_trigger(bool on_bridge)
+	{
+		m_left_trigger_counts[on_bridge]++;
+	}
+	void increment_right_trigger(bool on_bridge)
+	{
+		m_right_trigger_counts[on_bridge]++;
+	}
+	void remove_trigger(int object_id, bool on_bridge)
+	{
+		m_triggers[on_bridge].erase(std::find(m_triggers[on_bridge].begin(), m_triggers[on_bridge].end(), object_id));
+	}
+	void set_dangerous(bool on_bridge, bool is_dangerous)
+	{
+		m_is_dangerous[on_bridge] = is_dangerous;
 	}
 	int const* triggers_begin(bool on_bridge) const // the numbers of the objects that an army here sets off
 	{
@@ -87,23 +153,20 @@ public:
 
 private:
 	bool             m_can_build_ship;
-	char             m_unknown_d;
-	char             m_unknown_e;
+	bool             m_is_dangerous[2]; // on the ground and on a bridge
 	int              m_shipyard_id;
 	unsigned char    m_block_count;
 	unsigned char    m_bridge_count;
 	unsigned char    m_edge_block_counts[2][2]; // by edge, on the ground and on a bridge
-	char             m_unknown_1a;
-	char             m_unknown_1b;
+	unsigned char    m_left_trigger_counts[2]; // objects that are set off over this edge, on the ground and on a bridge
 	unsigned char    m_ramp_count;
-	char             m_unknown_1d[2];
-	char             m_unknown_1f;
-	char             m_unknown_20;
+	unsigned char    m_ramp_open_counts[2]; // by edge
+	unsigned char    m_right_trigger_counts[2];
 	std::vector<int> m_triggers[2]; // on the ground and on a bridge
 };
 
 // A corner of the tiles.
-class t_adventure_tile_vertex : public t_abstract_tile_vertex
+class t_adventure_tile_vertex : public t_abstract_adventure_tile_vertex
 {
 public:
 	t_adventure_tile_vertex()

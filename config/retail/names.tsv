@@ -81,17 +81,7 @@ rva	kind	unit	name
 0xca700	function	-	??_9@$BBE@AE
 0xca8f0	function	-	??0t_adventure_frame_listener@@QAE@PAVt_adventure_frame@@@Z
 0xca940	function	-	??1t_adventure_frame_listener@@UAE@XZ
-0xccf40	function	-	??0t_adventure_map@@QAE@HHHW4t_difficulty@@H_NH@Z
-0xce030	function	adventure_map	?initialize@t_adventure_map@@IAEXHHHW4t_difficulty@@HH@Z
-0xd2190	function	-	?write@t_adventure_map@@QAEXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@PAVt_progress_handler@@V?$t_counted_ptr@Vt_saved_combat@@@@@Z
 0xd4370	function	-	?get_password@t_dialog_password@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
-0xd44a0	function	-	?read@t_adventure_map@@QAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@PAVt_progress_handler@@PBVt_network_player_map@@@Z
-0xd5d20	function	-	?read_replay_events@t_adventure_map@@QAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z
-0xe2590	function	-	?record_replay_shroud@t_adventure_map@@QAE_NAAVt_memory_buffer@@0@Z
-0xe3fd0	function	-	?record_update_event@t_adventure_map@@QAE_NPAVt_adventure_object@@_N@Z
-0xe4220	data	-	?record_update_event@t_adventure_map@@QAE_NPAVt_caravan@@@Z
-0xe4b70	function	-	?update_event_buffer@t_adventure_map@@QAEXXZ
-0xe4cb0	function	-	?get_event_tick@t_adventure_map@@QBEIXZ
 0xe79e0	function	-	?_Tidy@?$bitset@$0PI@@std@@AAEXK@Z
 0xe9e10	function	-	?_Destroy@?$vector@Vt_carryover_artifact@@V?$allocator@Vt_carryover_artifact@@@std@@@std@@IAEXPAVt_carryover_artifact@@0@Z
 0xe9ee0	function	-	?_Xran@?$bitset@$0EK@@std@@ABEXXZ

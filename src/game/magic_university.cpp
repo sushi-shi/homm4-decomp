@@ -50,13 +50,14 @@ void t_magic_university::activate_trigger(t_army* army, t_adv_map_point const& p
                                           t_adventure_frame* frame)
 {
 	std::vector<t_hero*> heroes;
-	t_creature_array*    creatures = army;
+	t_creature_array*    creatures = &army->get_creatures();
 	std::string          name;
 	int                  i;
 
-	if (army->get_owner_number() < 0)
+	if (army->get_owner_number() >= 0)
+		m_visited_players[army->get_owner_number()] = true;
+	else
 		return;
-	m_visited_players[army->get_owner_number()] = true;
 	if (army->get_owner()->is_computer())
 	{
 		for (i = 0; i < t_creature_array::k_size; i++)
@@ -101,19 +102,16 @@ void t_magic_university::activate_trigger(t_army* army, t_adv_map_point const& p
 
 	std::string text;
 
-	if (has_heroes)
+	if (has_heroes && are_dead == true)
 	{
-		if (are_dead == true)
-		{
-			text = get_text("heroes_dead");
-			if (text == "")
-				text = k_text_dead_heroes_ineligible;
-			ok_dialog(text, get_dialog_bottom(point), "", false);
-			play_music(music);
-			return;
-		}
+		text = get_text("heroes_dead");
+		if (text == "")
+			text = k_text_dead_heroes_ineligible;
+		ok_dialog(text, get_dialog_bottom(point), "", false);
+		play_music(music);
+		return;
 	}
-	else
+	if (!has_heroes)
 	{
 		text = get_text("help.empty");
 		ok_dialog(text, get_dialog_bottom(point), "", false);
@@ -268,7 +266,7 @@ float t_magic_university::sum_available_skill_values(t_creature_array const& arm
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
-		t_hero const* hero = army[i].get_const_hero();
+		t_hero const* hero = army[i].get_hero();
 
 		if (hero == 0)
 			continue;

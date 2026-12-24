@@ -24,9 +24,7 @@ class t_adventure_spell_targeter;
 class t_animation;
 class t_army;
 class t_army_mover;
-struct t_adv_map_point;
 struct t_adventure_path_point;
-struct t_level_map_point_2d;
 template <class t_pixel>
 class t_dib_section;
 

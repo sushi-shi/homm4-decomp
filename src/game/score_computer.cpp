@@ -286,8 +286,9 @@ void calculate_scores(t_adventure_map const& map, int team, t_final_scores& scor
 	}
 	scores.battle_score = std::_cpp_min(scores.battle_score, k_maximum_battle_score);
 
-	int value = funds[k_gold];
+	int value = 0;
 
+	value += funds[k_gold];
 	for (i = 1; i < k_material_count; i++)
 		value += funds[i] * k_material_value[i] / 2;
 	if (value < 0)

@@ -103,7 +103,7 @@ void t_combat_spell_single_target::initiate_remote_casting()
 {
 	t_combat_target_list targets;
 
-	targets.push_back(m_target);
+	targets.push_back(t_combat_target(m_target));
 	net_send_spell(targets);
 }
 
@@ -154,7 +154,7 @@ t_combat_spell::t_action_list t_combat_spell_single_target::generate_combat_ai_a
 
 	m_caster = &ai.get_actor();
 	end = battlefield.creatures_end();
-	for (creature = battlefield.creatures_begin(); creature != end; creature++)
+	for (creature = battlefield.creatures_begin(); creature != end; ++creature)
 	{
 		t_counted_ptr<t_combat_creature> target = *creature;
 
@@ -3230,12 +3230,7 @@ public:
 	{
 		return 0.0;
 	}
-	virtual void   initiate_remote_casting()
-	{
-		t_combat_target_list targets;
-
-		net_send_spell(targets);
-	}
+	virtual void   initiate_remote_casting();
 };
 
 t_combat_spell_registration<t_town_gate> const k_town_gate_registration(k_spell_town_gate);
@@ -3299,6 +3294,12 @@ bool t_town_gate::begin_casting()
 	text = replace_spell_keywords(text, *m_caster, m_spell, m_caster);
 	ok_dialog(text);
 	return false;
+}
+
+VA(0x0061eaf0, 0xb2)
+void t_town_gate::initiate_remote_casting()
+{
+	net_send_spell(t_combat_target_list());
 }
 
 VA(0x0061ebb0, 0x208)

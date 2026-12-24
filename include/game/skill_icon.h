@@ -23,11 +23,11 @@ public:
 
 	virtual void right_button_up(t_mouse_event const& event);
 	void         set_ability(t_creature_ability ability);
-	void         clear_popup_text()
+	void         clear_custom_popup_text()
 	{
 		m_popup_text.erase();
 	}
-	void set_popup_text(std::string const& text)
+	void set_custom_popup_text(std::string const& text)
 	{
 		m_popup_text = text;
 	}

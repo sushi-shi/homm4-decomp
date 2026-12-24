@@ -56,10 +56,7 @@ public:
 	{
 		return m_event_tick;
 	}
-	int get_type() const
-	{
-		return m_type;
-	}
+	int get_event_type();
 	void set_event_tick(unsigned int tick)
 	{
 		m_event_tick = tick;

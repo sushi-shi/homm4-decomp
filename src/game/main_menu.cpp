@@ -318,7 +318,6 @@ void set_loaded_game_players(t_counted_ptr<t_adventure_map> map, t_player_setup 
 	map->update_shroud_transition_maps();
 }
 
-// Not exact: only the choice of registers differs.
 VA(0x0076b800, 0x1bd)
 void set_new_game_players(t_counted_ptr<t_adventure_map> map, t_player_setup const* setups)
 {
@@ -344,8 +343,8 @@ void set_new_game_players(t_counted_ptr<t_adventure_map> map, t_player_setup con
 
 				bool is_local = setup.network_id == get_network_manager()->get_local_player_id();
 
-				player.set_local_flag(is_local);
 				player.set_network_player_id(setup.network_id);
+				player.set_local_flag(is_local);
 				break;
 			}
 		}
@@ -403,7 +402,7 @@ bool request_player_passwords(t_adventure_map* map)
 }
 
 DATA(0x00abe528)
-static t_external_string const k_text_ask_quit("ask_quit");
+extern t_external_string const k_text_ask_quit("ask_quit");
 
 VA(0x0076be30, 0x2d7)
 void launch_gamespy_arcade()
@@ -735,7 +734,6 @@ t_button* t_main_menu::create_group(std::string const& button_name, std::string 
 	return button;
 }
 
-// Not exact: the original keeps a zero in a register between the texts of the last two buttons.
 VA(0x0076deb0, 0x8a5)
 void t_main_menu::create_buttons(int width)
 {
@@ -751,7 +749,8 @@ void t_main_menu::create_buttons(int width)
 	                                    k_item_multiplayer, bound_handler(*this, &t_main_menu::multiplayer_clicked),
 	                                    "multiplayer");
 
-	int font_size;
+	int           font_size;
+	t_screen_rect rect;
 
 	if (width == 800)
 		font_size = 10;
@@ -760,7 +759,8 @@ void t_main_menu::create_buttons(int width)
 	else if (width == 1280)
 		font_size = 14;
 
-	t_screen_rect            rect = m_bitmaps->find("copywright_text")->get_rect();
+	rect = m_bitmaps->find("copywright_text")->get_rect();
+
 	t_external_string const* text;
 
 	switch (get_installed_expansion())
@@ -856,7 +856,8 @@ void t_main_menu::start_tutorial()
 		return;
 	}
 
-	t_map_header const&                     map_header = header->get_map_header(0);
+	t_campaign_file_header&                 file_header = *header;
+	t_map_header const&                     map_header = file_header.get_map_header(0);
 	std::vector<t_player_setup>             setups;
 	t_counted_ptr<t_new_map_options_dialog> dialog;
 
@@ -882,7 +883,7 @@ void t_main_menu::start_tutorial()
 	if (!dialog->run_modal(false))
 		return;
 
-	t_counted_ptr<t_adventure_map> map = read_game_file(parent, *header, ref, 0, k_difficulty_novice, setups.begin(), 0,
+	t_counted_ptr<t_adventure_map> map = read_game_file(parent, file_header, ref, 0, k_difficulty_novice, setups.begin(), 0,
 	                                                    t_counted_ptr<t_carryover_data>(), true, false);
 
 	launch_game(map);
@@ -896,21 +897,22 @@ bool start_new_campaign(t_counted_ptr<t_adventure_map>& map, t_expansion_version
 	t_counted_ptr<t_campaign_selection_dialog> dialog;
 
 	dialog = new t_campaign_selection_dialog(t_window::get_main_window(), version);
-	if (!dialog->run_modal(false))
-		return false;
+	if (dialog->run_modal(false))
+	{
+		t_standard_campaign_id                               id = dialog->get_campaign_id();
+		t_difficulty                                         difficulty = dialog->get_difficulty();
+		t_counted_ptr<t_multi_scenario_campaign_file_header> header = dialog->get_file_header_ptr();
+		t_map_header const&                                  map_header = header->get_map_header(0); // not used
+		std::vector<t_player_setup> const&                   setups = dialog->get_player_setups();
+		bool                                                 guards_can_move = dialog->guards_can_move();
 
-	t_standard_campaign_id                               id = dialog->get_campaign_id();
-	t_difficulty                                         difficulty = dialog->get_difficulty();
-	t_counted_ptr<t_multi_scenario_campaign_file_header> header = dialog->get_file_header_ptr();
-	t_map_header const&                                  map_header = header->get_map_header(0); // not used
-	std::vector<t_player_setup> const&                   setups = dialog->get_player_setups();
-	bool                                                 guards_can_move = dialog->guards_can_move();
-
-	if (!check_carryin_data(*header))
-		return false;
-	map = read_game_file(parent, *header, id, 0, difficulty, &setups[0], 0, header->create_carryover_data(), guards_can_move,
-	                     false);
-	return true;
+		if (!check_carryin_data(*header))
+			return false;
+		map = read_game_file(parent, *header, id, 0, difficulty, &setups[0], 0, header->create_carryover_data(),
+		                     guards_can_move, false);
+		return true;
+	}
+	return false;
 }
 
 VA(0x0076f630, 0xbc)
@@ -1195,7 +1197,7 @@ t_counted_ptr<t_adventure_map> read_restarted_game(t_window* parent, t_adventure
 	                      map->get_turn_duration_index(), map->get_carry_in_data(), map->guards_can_move(), false);
 }
 
-// Not exact: the pointer to the carried data is one to const in the original.
+// Not exact: the pointer to the carried data is one to const in the original, and the address of the epilogue is taken earlier.
 VA(0x00771070, 0x6d1)
 t_counted_ptr<t_adventure_map> read_next_scenario(t_window* parent, t_adventure_map& map, bool* is_finished)
 {
@@ -1211,7 +1213,8 @@ t_counted_ptr<t_adventure_map> read_next_scenario(t_window* parent, t_adventure_
 		return 0;
 	}
 
-	std::string epilogue = header->get_map_header(map.get_map_number()).epilogue.get_text();
+	t_scenario_cut_scene_info const& info = header->get_map_header(map.get_map_number()).epilogue;
+	std::string                      epilogue = info.get_text();
 
 	if (epilogue.size() != 0)
 	{
@@ -1248,7 +1251,7 @@ t_counted_ptr<t_adventure_map> read_next_scenario(t_window* parent, t_adventure_
 		bool                has_human = false;
 		int                 i;
 
-		for (i = 0; i < k_player_color_count && !has_human; i++)
+		for (i = 0; !has_human && i < k_player_color_count; i++)
 		{
 			t_player_color color = static_cast<t_player_color>(i);
 
@@ -1484,7 +1487,7 @@ void t_main_menu::host_game(bool is_lan)
 	net_host(result == t_host_game::k_result_new_game);
 }
 
-// Not exact: the pointer to the carried data is one to const in the original.
+// Not exact: the pointer to the carried data is one to const in the original, and the exits are joined otherwise.
 VA(0x00772a20, 0xb91)
 void t_main_menu::net_host(bool is_new_game)
 {
@@ -1781,7 +1784,7 @@ bool t_main_menu::key_press(char key)
 	return true;
 }
 
-// Not exact: the budgets are two inlined calls too large from the first message on.
+// Not exact: the budgets are five or more inlined calls too large from the second get on.
 VA(0x00774560, 0x346)
 bool t_main_menu::process_message(t_counted_ptr<t_network_message> message)
 {

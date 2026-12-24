@@ -103,28 +103,25 @@ VA(0x00439d70, 0x34a)
 void remove_chains(t_adventure_object& object)
 {
 	t_adventure_map*                              map = object.get_map();
+	t_level_map_point_2d                          position;
+	t_map_point_2d                                size;
+	t_map_point_2d                                offset;
+	t_level_map_point_2d                          neighbor;
 	std::list<t_counted_ptr<t_adventure_object> > objects;
 
 	objects.push_back(&object);
 	while (!objects.empty())
 	{
-		t_level_map_point_2d position = objects.back()->get_position();
-		t_map_point_2d       size = objects.back()->get_footprint().get_size();
-		int                  row;
-		int                  column;
-
+		position = objects.back()->get_position();
+		size = objects.back()->get_footprint().get_size();
 		objects.pop_back();
-		for (row = -1; row <= size.row; row++)
+		for (offset.row = -1; offset.row <= size.row; offset.row++)
 		{
-			for (column = -1; column <= size.column; column++)
+			for (offset.column = -1; offset.column <= size.column; offset.column++)
 			{
-				if ((row == -1 || row == size.row) && (column == -1 || column == size.column))
+				if ((offset.row == -1 || offset.row == size.row) && (offset.column == -1 || offset.column == size.column))
 					continue;
-
-				t_level_map_point_2d neighbor = position;
-
-				neighbor.row += row;
-				neighbor.column += column;
+				neighbor = position + offset;
 				if (!map->is_valid(neighbor))
 					continue;
 
@@ -133,10 +130,13 @@ void remove_chains(t_adventure_object& object)
 
 				while (i--)
 				{
-					t_adventure_object&            adv_object = map->get_adv_object(tile.get_intersecting_object_id(i));
+					int                            id = tile.get_intersecting_object_id(i);
+					t_adventure_object&            adv_object = map->get_adv_object(id);
 					t_stationary_adventure_object* link = dynamic_cast<t_stationary_adventure_object*>(&adv_object);
 
-					if (link != 0 && link->get_type().get() == k_adv_object_chain)
+					if (link == 0)
+						continue;
+					if (link->get_type().get() == k_adv_object_chain)
 					{
 						objects.push_back(link);
 						link->destroy();

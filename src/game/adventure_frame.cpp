@@ -3180,7 +3180,7 @@ static t_external_string const k_text_find_hero("find_hero");
 DATA(0x00a98770)
 static t_external_string const k_text_quests("quests");
 DATA(0x00a98758)
-static t_external_string const k_text_marketplace("marketplace");
+extern t_external_string const k_text_marketplace("marketplace");
 DATA(0x00a98740)
 static t_external_string const k_text_thieves_guild("thieves_guild");
 DATA(0x00a98728)

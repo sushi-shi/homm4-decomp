@@ -10,7 +10,6 @@
 #include "counted_object.h"
 #include "counted_ptr.h"
 #include "map_point_2d_list.h"
-#include "uncopyable.h"
 
 enum t_area_effect_shape
 {
@@ -25,7 +24,8 @@ enum t_area_effect_shape
 	k_area_effect_shape_count
 };
 
-class t_area_effect_point : public t_counted_object, private t_uncopyable
+// In 2002 it was also a t_uncopyable; two functions of Complete (0x0050d100, 0x005dff50) have no room for that constructor.
+class t_area_effect_point : public t_counted_object
 {
 public:
 	t_area_effect_point()

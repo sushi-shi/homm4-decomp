@@ -1167,13 +1167,13 @@ void t_battlefield::set_drawing_order(t_abstract_combat_object& object)
 	{
 		if (depth < (*prior_iterator(place))->get_depth())
 			break;
-		place--;
+		--place;
 	}
 	while (place != m_objects.end())
 	{
 		if (depth > (*place)->get_depth())
 			break;
-		place++;
+		++place;
 	}
 	m_objects.splice(place, list, position);
 	invalidate(object);
@@ -2756,6 +2756,8 @@ bool t_battlefield::begin_move(t_combat_creature& creature, t_combat_path& path,
 		end <<= 4;
 		end.height = compute_terrain_height_under_object(creature, end);
 
+		// Retail bug: `end` counts sixteenths of a cell here, but get_tower takes a cell. So it finds no tower: a creature that
+		// flies or teleports onto a tower goes to the ground under it and stands on top only after it has arrived.
 		t_stationary_combat_object* tower = get_tower(end, creature.get_footprint());
 
 		if (tower != 0)
@@ -5519,6 +5521,7 @@ void t_battlefield::mark_gate(bool is_open)
 	t_map_rect_2d  rect;
 	t_map_point_2d cell;
 
+	assert(m_gate != 0);
 	rect = m_gate->get_open_rect();
 	for (cell.row = rect.top(); cell.row < rect.bottom(); cell.row++)
 	{

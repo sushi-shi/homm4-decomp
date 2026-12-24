@@ -377,7 +377,7 @@ void t_combat_obstacle_placer::cut_path(t_map_point_2d const& start, t_map_point
 		int bend = length / 2;
 
 		if (bend > 0)
-			bend = m_battlefield.get_random(-bend, bend, 0, 0, 30);
+			bend = m_battlefield.get_random()(-bend, bend, 0, 0, 30);
 		if (bend != 0)
 		{
 			middle.row = -(offset.column * bend / length);
@@ -579,8 +579,9 @@ VA(0x0060A3B0, 0x2C8)
 void t_combat_obstacle_placer::examine(t_map_point_2d const& point)
 {
 	t_obstacle_placer_data& data = m_map.get(point);
+	int                     roll = m_battlefield.get_random()(1000, point.row, point.column, 35);
 
-	if (m_battlefield.get_random(point.row, point.column, 35) % 1000 >= data.chance || !data.is_free)
+	if (roll >= data.chance || !data.is_free)
 	{
 		push_points(point, 1);
 		return;
@@ -629,7 +630,7 @@ void t_combat_obstacle_placer::examine(t_map_point_2d const& point)
 		return;
 	}
 
-	int number = m_battlefield.get_random(point.row, point.column, 34) % total;
+	int number = m_battlefield.get_random()(total, point.row, point.column, 34);
 
 	for (place = weights.begin(); place != stop; ++place)
 	{
@@ -651,7 +652,8 @@ void t_combat_obstacle_placer::execute()
 
 	clear_start_positions();
 
-	t_combat_context* context = m_battlefield.get_combat_window()->get_context();
+	t_combat_window*  window = m_battlefield.get_combat_window();
+	t_combat_context* context = window->get_context();
 	t_adv_map_point   location = context->get_location();
 
 	if (!location.on_bridge)
@@ -687,8 +689,7 @@ void t_combat_obstacle_placer::execute()
 			t_map_rect_2d rect;
 
 			rect.top_left = path[i];
-			rect.bottom_right.row = rect.top_left.row + 7;
-			rect.bottom_right.column = rect.top_left.column + 7;
+			rect.bottom_right = rect.top_left + t_map_point_2d(7, 7);
 			clear_rect(rect);
 		}
 		finder.seed(path.back());

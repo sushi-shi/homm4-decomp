@@ -127,6 +127,7 @@ These commands make tracked tables. They are run by hand, with `--write`, when t
  link_view.exe -- census ------------------> functions.tsv  relocs.tsv  runtime-map.tsv
  homm4-symbols -- import-symbols ----------> symbols/*.tsv
  functions.tsv, symbols/*.tsv, relocs -----> link-order --> link-order.tsv
+ unit-names.tsv ---------------------------/
 ```
 
 `homm4 delink` checks the census: every byte of `.text` must lie in exactly one function, piece of padding,

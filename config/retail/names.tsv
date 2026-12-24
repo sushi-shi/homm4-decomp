@@ -1007,7 +1007,6 @@ rva	kind	unit	name
 0x584d20	data	-	??_7?$t_discard_handler_1@H@@6Bt_counted_object@@@
 0x6ba8a8	data	foreign_creature_array_window_controls	_k_tile_size
 0x685e78	data	-	??_C@_0BB@KCKM@class_level?4misc?$AA@
-0x6d0200	data	-	_k_prison_bitmaps
 0x58ebb8	data	-	?k_player_color_keyword@@3QBQBDB
 0x5965e0	data	-	??_7t_town_prison_window@@6Bt_adventure_frame_listener@@@
 0x6d0250	data	town_prison_window	_k_tile_size
@@ -1018,3 +1017,10 @@ rva	kind	unit	name
 0x4a8e30	function	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
 0x4a8e40	function	town_prison_window	??_E?$t_bound_handler_2@Vt_town_prison_window@@PAVt_button@@H@@W7AEPAXI@Z
 0x4a8e60	function	town_prison_window	??_E?$t_bound_handler_2@Vt_town_prison_window@@PAVt_scrollbar@@H@@W7AEPAXI@Z
+0x6b9338	data	dialog_kingdom_trade	_k_tile_size
+0x586d7c	data	-	??_7t_dialog_kingdom_trade@@6Bt_adventure_frame_listener@@@
+0x6ba078	data	-	?g_material_icons_64@@3Vt_bitmap_group_cache@@A
+0x586d98	data	-	??_7t_dialog_kingdom_trade@@6Bt_window@@@
+0x2bed80	function	dialog_kingdom_trade	??_E?$t_bound_handler_1@Vt_dialog_kingdom_trade@@PAVt_button@@@@W7AEPAXI@Z
+0x2bed90	function	dialog_kingdom_trade	??_E?$t_bound_handler_2@Vt_dialog_kingdom_trade@@PAVt_scrollbar@@H@@W7AEPAXI@Z
+0x2bedb0	function	dialog_kingdom_trade	??_E?$t_bound_handler_2@Vt_dialog_kingdom_trade@@PAVt_button@@H@@W7AEPAXI@Z

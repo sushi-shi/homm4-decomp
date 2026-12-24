@@ -33,7 +33,10 @@ DATA(0x00ad0220)
 static t_external_string const k_text_title("town_prison_prison_title.misc");
 DATA(0x00ad0208)
 static t_external_string const k_text_no_prisoners("town_prison_no_prisoners.misc");
-static t_bitmap_group_cache    k_prison_bitmaps("dialog.prison");
+namespace
+{
+	t_bitmap_group_cache k_prison_bitmaps("dialog.prison");
+}
 
 DATA(0x00a85e3c)
 static char const* const k_ring_names[] = { "vertical_top", "vertical_middle", "vertical_bottom" };

@@ -1608,3 +1608,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "town_prison_window"
 source = "src/game/town_prison_window.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_kingdom_trade"
+source = "src/game/dialog_kingdom_trade.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

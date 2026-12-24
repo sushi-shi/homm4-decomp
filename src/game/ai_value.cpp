@@ -1711,7 +1711,7 @@ bool t_artifact_value_visitor::visit_spell_list(t_artifact_prop::t_spell_list_ef
 VA(0x0051d400, 0x4dc)
 float ai_value_of_artifact(t_artifact_value_query& query)
 {
-	t_hero const* hero = query.stack->get_hero();
+	t_hero const* hero = query.stack->get_const_hero();
 
 	if (hero == 0)
 		return 0;
@@ -1836,7 +1836,7 @@ float ai_value_of_artifact_simple(t_creature_array const& army, t_artifact_type 
 
 	for (int i = 0; i < t_creature_array::k_size; i++)
 	{
-		t_hero const* hero = army[i].get_hero();
+		t_hero const* hero = army[i].get_const_hero();
 
 		if (hero == 0)
 			continue;

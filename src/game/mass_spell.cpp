@@ -285,7 +285,7 @@ bool t_divine_intervention::cast_on(t_counted_ptr<t_combat_creature> caster, t_c
 	}
 	if (target->get_wounds() > 0 || target->get_number() == 0)
 	{
-		if (target->get_const_hero() == 0)
+		if (target->get_hero() == 0)
 			target->heal(power);
 		else
 		{

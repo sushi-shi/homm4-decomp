@@ -2034,3 +2034,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "combat_non_blocking_message_displayer"
 source = "src/game/combat_non_blocking_message_displayer.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "combat_user_action"
+source = "src/game/combat_user_action.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

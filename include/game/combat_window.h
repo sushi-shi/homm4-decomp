@@ -15,6 +15,7 @@ class t_army;
 class t_battlefield_terrain_map;
 class t_combat_action_message;
 class t_combat_action_message_displayer;
+class t_combat_target;
 class t_combat_termination_listener;
 class t_saved_combat;
 
@@ -80,6 +81,10 @@ public:
 	bool save_game(); // false if the player has canceled it
 	void show_communications_failure();
 	void start();
+
+	void net_send_begin_move(t_map_point_2d const& position);
+	void net_send_begin_ranged_attack(t_combat_target const& target);
+	void net_send_move_to_attack(t_combat_target const& target, t_map_point_2d const& position, bool returns);
 
 private:
 	unsigned char                   m_unknown_c4[0x104 - 0xc4];

@@ -41,6 +41,7 @@ public:
 	void add_cancel_button();
 	void add_creature(t_creature_type type, int count, bool flag);
 	void add_defense(int amount);
+	void add_display_window(t_window* window, std::string const& caption);
 	void add_experience(int experience, t_hero* hero);
 	void add_luck(int amount);
 	void add_materials(t_material_array const& materials, bool flag);
@@ -62,13 +63,13 @@ public:
 private:
 	bool                                      m_has_default_result;
 	int                                       m_default_result;
-	std::list<t_counted_ptr<t_button> >      m_buttons;
+	t_window_list                             m_buttons;
 	t_pixel_24                                m_color;
 	t_pixel_24                                m_drop_shadow_color;
 	bool                                      m_has_drop_shadow;
-	std::list<t_counted_ptr<t_window> >      m_display_windows;
+	t_window_list                             m_display_windows;
 	t_cached_ptr<t_font>                      m_font;
-	std::list<t_counted_ptr<t_text_window> > m_captions;
+	t_window_list                             m_captions;
 	t_counted_ptr<t_text_window>              m_title;
 	t_counted_ptr<t_bitmap_layer_window>      m_title_window;
 	t_cached_ptr<t_bitmap_group>              m_title_bitmaps;

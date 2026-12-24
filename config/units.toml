@@ -1553,3 +1553,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "combat_creature"
 source = "src/game/combat_creature.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "mini_map_renderer"
+source = "src/game/mini_map_renderer.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

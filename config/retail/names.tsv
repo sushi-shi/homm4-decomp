@@ -274,6 +274,7 @@ rva	kind	unit	name
 0x67d3d8	data	-	??_R0?AVt_give_spell_execution_context@?%C:\Work\game\script_give_spell.cpp201331302@@@8
 0x67d8b0	data	-	??_R0?AVt_increase_movement_execution_context@?%C:\Work\game\script_increase_cur_movement.cpp146017142@@@8
 0x67da80	data	-	??_R0?AVt_increase_experience_execution_context@?%C:\Work\game\script_increase_experience.cpp3127915469@@@8
+0x687760	data	-	?g_screen_resolutions@@3PAUt_screen_resolution@@A
 0x687b08	data	deflate	_?my_version@?1??deflateInit2_@@9@9
 0x687b7c	data	-	_z_errmsg
 0x687c18	data	trees	_static_l_desc

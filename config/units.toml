@@ -1173,3 +1173,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "dialog_combat_options"
 source = "src/game/dialog_combat_options.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "options_dialog"
+source = "src/game/options_dialog.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

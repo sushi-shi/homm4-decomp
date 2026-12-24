@@ -44,9 +44,11 @@ enum t_network_message_type
 	k_message_quick_combat_response = 44, // followed by a flag
 	k_message_combat_start = 45,
 	k_message_combat_results = 46,
+	k_message_combat_report = 47,
 	k_message_necromancy_results = 48,
 	k_message_booty = 49,             // followed by the creatures and the artifacts
 	k_message_booty_distributed = 50, // followed by the creatures with their artifacts
+	k_message_prisoners = 51,         // followed by the names of the heroes and of the town
 	k_message_gateway_battle = 52, // see gateway_base.h
 	k_message_cast_spell = 58,
 	k_message_retreat = 63,

@@ -122,6 +122,7 @@ public:
 	t_counted_ptr<t_adventure_map> create_replay_map(t_progress_handler* handler);
 	void            display_selection(t_adventure_object* object);
 	void            display_path(t_adventure_path const& path, int movement); // that the army still has
+	void            add_defeated_hero(t_hero* hero);
 	void            add_free_materials(); // to the current player
 	void            add_to_total_income(int amount); // of gold in a day, from all towns
 	void            add_obelisk_marker(t_obelisk_color color, t_obelisk_marker const& marker)

@@ -275,7 +275,7 @@ bool t_abstract_town::gets_global_grail_effects(t_town_type town_type) const
 VA(0x00416600, 0x1e0)
 bool t_abstract_town::write(std::streambuf& stream) const
 {
-	get_towndwelling_count(); // the number is not used
+	get_towndwelling_count(); // Dead in retail (never used)
 	t_owned_adv_object::write(stream);
 	put_bitset(stream, m_buildings);
 	put_bitset(stream, m_legal_buildings);
@@ -301,7 +301,7 @@ bool t_abstract_town::read(std::streambuf& stream, t_qualified_adv_object_type c
 	else
 		t_creature_array::read(stream);
 	read_string16(stream, m_name);
-	get_towndwelling_count(); // the number is not used
+	get_towndwelling_count(); // Dead in retail (never used)
 	if (version < 10)
 		m_name_is_custom = !m_name.empty();
 	else
@@ -536,7 +536,7 @@ bool t_abstract_town::read_buildings_from_map(std::streambuf& stream, int versio
 		m_buildings.set(k_building_fort, get<bool>(stream));
 		m_legal_buildings.set();
 	}
-	get_towndwelling_count(); // the number is not used
+	get_towndwelling_count(); // Dead in retail (never used)
 	return true;
 }
 

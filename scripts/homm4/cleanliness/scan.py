@@ -275,7 +275,9 @@ class Scan:
         inside = list(body.get_children()) if body.kind == K.COMPOUND_STMT else [body]
         if inside and inside[0].kind == K.CXX_DELETE_EXPR and len(inside) <= 2:
             what = re.sub(r"^delete\s*(\[\])?\s*", "", self.text(inside[0]))
-            if what and re.fullmatch(rf"{re.escape(what)}\s*(!=\s*0)?", self.text(parts[0])):
+            operand = next(iter(inside[0].get_children()), None)
+            plain = operand is not None and (to := pointee(strip(operand).type)) and to.get_canonical().kind in NUMBERS
+            if what and not plain and re.fullmatch(rf"{re.escape(what)}\s*(!=\s*0)?", self.text(parts[0])):
                 self.site("compiler expansion", "check before delete", cursor)
 
     def member_ref_expr(self, cursor, above):

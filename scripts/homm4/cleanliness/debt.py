@@ -109,6 +109,20 @@ def known() -> set[str]:
     return found
 
 
+def written(sites: dict[str, list]) -> None:
+    """Leaves out the copy functions that the debug build has as ordinary functions of a source: the original wrote them out."""
+    ordinary = set()
+    for row in tsv.read(tables.SYMBOLS / "shapes.tsv"):
+        if row["kind"] == "ordinary" and (parts := re.match(r"\?\?([04])(\w+)@@", row["name"])):
+            ordinary.add((parts[1], parts[2]))
+
+    def original(detail: str, text: str) -> bool:
+        name = re.search(r"(\w+)::(?:\1|operator=)\(", text)
+        return name is not None and ("4" if detail == "assignment operator" else "0", name[1]) in ordinary
+
+    sites["compiler expansion"] = [site for site in sites["compiler expansion"] if not original(site[0], site[3])]
+
+
 def twice(records: dict[str, list], sites: dict[str, list]) -> None:
     ours = known()
 
@@ -191,6 +205,7 @@ def proven(sites: dict[str, list]) -> None:
 
 def measure(names: list[str]) -> tuple[dict[str, list], list[str]]:
     sites, records, errors = scan.gather(names)
+    written(sites)
     twice(records, sites)
     proven(sites)
     for path in dict.fromkeys(path for name in names for path in scan.owners()[name]):

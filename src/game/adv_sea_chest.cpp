@@ -86,8 +86,10 @@ void t_adv_sea_chest::activate_trigger(t_army* army, t_adv_map_point const& poin
 		if (is_human)
 		{
 			std::string                                text;
-			// Not used. Evidence: this function clears it at +0x70 of the frame and gives it an exception state of its own
-			// (0x1d) between text and dialog; the debug build calls a constructor and a destructor there.
+			// Dead in retail (never used):
+			//
+			// Evidence: this function clears it at +0x70 of the frame and gives it an exception state of its own (0x1d)
+			// between text and dialog; the debug build calls a constructor and a destructor there.
 			t_counted_ptr<t_bitmap_layer_cache_window> window;
 			t_basic_dialog*                            dialog = new t_basic_dialog(0);
 

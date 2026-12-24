@@ -648,7 +648,7 @@ void t_spellbook_window::create_spell_icons(t_screen_point origin)
 	t_screen_point artifact_offset;
 	std::string    layer_name;
 	t_screen_rect  icon_rect;
-	t_screen_rect  image_rect; // is never used
+	t_screen_rect  image_rect; // Dead in retail (never used)
 	int            i;
 	int            row;
 	int            column;
@@ -967,7 +967,7 @@ void t_spellbook_window::scroll_spells(int index)
 				frame = m_frames->find("generic");
 			else
 				frame = m_frames->find(k_town_keyword[alignment]);
-			rect = frame->get_rect(); // is never used; the debug build has the call and the copy
+			rect = frame->get_rect(); // Dead in retail (never used)
 			m_frame_windows[i]->set_bitmap(frame, false);
 			m_frame_windows[i]->set_visible(true);
 			m_name_backgrounds[i]->set_visible(true);
@@ -1210,7 +1210,7 @@ void t_spellbook_detail_window::set_spell(t_spellbook_window_data const& data)
 
 	// Evidence: the debug build has one call here that takes `this` and one address, and its result is not used. That the
 	// call is get_rect is a reading, after scroll_spells, which has it in the same place.
-	t_screen_rect rect = frame->get_rect(); // is never used
+	t_screen_rect rect = frame->get_rect(); // Dead in retail (never used)
 
 	m_frame->set_bitmap(frame, false);
 	m_frame->set_visible(true);

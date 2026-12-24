@@ -205,7 +205,7 @@ void t_thieves_guild_window::show_town_bars(t_adventure_map& map)
 	point.y -= offset.y;
 	for (int i = 0; i < player_count; i++)
 	{
-		t_town_list*   towns = players[i]->get_towns(); // never used
+		t_town_list*   towns = players[i]->get_towns(); // Dead in retail (never used)
 		int            town_count = players[i]->get_town_count();
 		t_player_color color = players[i]->get_color();
 

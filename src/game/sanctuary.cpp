@@ -285,7 +285,7 @@ t_skill_mastery t_sanctuary::get_anti_stealth_level() const
 }
 
 static t_bitmap_group_cache const k_bitmaps("dialog.sanctuary");
-static t_external_string const    k_text_resurrect("sanctuary_resurrect.misc"); // never used
+static t_external_string const    k_text_resurrect("sanctuary_resurrect.misc"); // Dead in retail (never used)
 static t_external_string const    k_text_entry("sanctuary_entry.misc");
 
 VA(0x0080c0d0, 0xb3b)

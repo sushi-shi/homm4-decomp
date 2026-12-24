@@ -116,7 +116,7 @@ t_window* t_button::get_child(t_screen_point point, bool even_if_hidden)
 		if (window != 0)
 			return window;
 	}
-	if (get_transparency() == k_invisible)
+	if (m_transparency == k_invisible)
 		return 0;
 	return this;
 }

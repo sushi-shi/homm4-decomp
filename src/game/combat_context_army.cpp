@@ -57,7 +57,7 @@ bool t_combat_context_army::read(std::streambuf& stream, t_adventure_map& map, t
 		return false;
 	if (!t_combat_context_adv_object::read(stream, map, saved_combat))
 		return false;
-	stream.sgetn((char*)&m_origin, sizeof(m_origin));
+	::read(stream, &m_origin, sizeof(m_origin));
 	if (!saved_combat.is_remote())
 		m_defending_army = dynamic_cast<t_army*>(m_defender);
 	m_is_restored = true;
@@ -70,6 +70,6 @@ bool t_combat_context_army::write(std::streambuf& stream) const
 	put<unsigned short>(stream, 0);
 	if (!t_combat_context_adv_object::write(stream))
 		return false;
-	stream.sputn((char const*)&m_origin, sizeof(m_origin));
+	::write(stream, &m_origin, sizeof(m_origin));
 	return true;
 }

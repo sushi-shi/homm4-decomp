@@ -295,17 +295,14 @@ VA(0x0046cc50, 0x134)
 float t_adv_shrine::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
 {
 	float value = 0;
-	int   player = get_player_number(army);
-	int   i;
-
-	if (m_visited[player])
+	if (m_visited[get_player_number(army)])
 	{
 		// Retail bug: this sum is lost, so the computer sees no value in a shrine whose spell it knows.
 		float value = 0;
 
-		for (i = 0; i < t_creature_array::k_size; i++)
+		for (int i = 0; i < t_creature_array::k_size; i++)
 		{
-			t_hero const* hero = army[i].get_hero();
+			t_hero const* hero = army[i].get_const_hero();
 
 			if (hero != 0 && !hero->in_spellbook(m_spell))
 				value += ai_value_of_spell(hero, m_spell, &army, false);
@@ -313,7 +310,7 @@ float t_adv_shrine::ai_value(t_adventure_ai const& ai, t_creature_array const& a
 	}
 	else
 	{
-		for (i = 0; i < t_creature_array::k_size; i++)
+		for (int i = 0; i < t_creature_array::k_size; i++)
 		{
 			t_hero const* hero = army[i].get_const_hero();
 

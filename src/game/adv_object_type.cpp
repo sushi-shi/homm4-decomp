@@ -1042,7 +1042,6 @@ namespace
 		t_adv_object_type_properties m_properties[k_adv_object_type_count];
 	};
 
-
 	VA(0x004635d0, 0x33)
 	t_properties_array const& get_properties_array()
 	{
@@ -1184,16 +1183,6 @@ t_adv_object_major_subtype_properties::t_adv_object_major_subtype_properties(
 		m_subtype_map[m_subtypes[i].get_keyword()] = i;
 }
 
-VA(0x00465aa0, 0x5c)
-int t_adv_object_major_subtype_properties::get_subtype_value(std::string const& keyword) const
-{
-	t_adv_object_subtype_map::const_iterator entry = m_subtype_map.find(keyword);
-
-	if (entry == m_subtype_map.end())
-		return -1;
-	return (*entry).second;
-}
-
 VA(0x004657a0, 0x17f)
 t_adv_object_type_properties::t_adv_object_type_properties()
 	: m_type(k_adv_object_nothing)
@@ -1213,6 +1202,16 @@ t_adv_object_type_properties::t_adv_object_type_properties(t_adv_object_type typ
 	assert(m_subtypes != 0);
 	for (i = 0; i < subtype_count; i++)
 		m_subtype_map[subtypes[i].get_keyword()] = i;
+}
+
+VA(0x00465aa0, 0x5c)
+int t_adv_object_major_subtype_properties::get_subtype_value(std::string const& keyword) const
+{
+	t_adv_object_subtype_map::const_iterator entry = m_subtype_map.find(keyword);
+
+	if (entry == m_subtype_map.end())
+		return -1;
+	return (*entry).second;
 }
 
 int t_adv_object_type_properties::get_subtype_value(std::string const& keyword) const

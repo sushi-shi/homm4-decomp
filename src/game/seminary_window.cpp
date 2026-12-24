@@ -282,6 +282,7 @@ void t_seminary_window::create_buttons()
 	rect += (parent_rect.size() - rect.size()) / 2;
 	init(rect);
 
+	assert(m_skill_types.size() == k_skill_count);
 	for (i = 0; i < k_skill_count; i++)
 	{
 		m_skills[i].type = m_skill_types[i];
@@ -307,7 +308,10 @@ void t_seminary_window::create_buttons()
 
 void t_seminary_window::enable_learn(bool enabled)
 {
-	m_price = enabled ? k_price : 0;
+	if (enabled)
+		m_price = k_price;
+	else
+		m_price = 0;
 	m_price_window->set_text(format_string("%i", m_price));
 	if (m_price <= m_funds && m_price != 0)
 		m_buy_button->enable(true);

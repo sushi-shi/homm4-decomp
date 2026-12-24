@@ -63,7 +63,7 @@ void t_adv_blacksmith_base::activate_trigger(t_army* army, t_adv_map_point const
 	get_dialog_sound(k_dialog_sound_marketplace)->play(get_sound_volume(), false, false);
 	dialog->run_modal(false);
 	play_music(music);
-	frame->update_materials();
+	frame->update_funds();
 }
 
 VA(0x00435c80, 0x6)

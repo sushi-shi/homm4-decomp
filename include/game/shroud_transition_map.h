@@ -12,6 +12,7 @@
 #include "copy_on_write_ptr.h"
 #include "isometric_map.h"
 #include "tile_size.h"
+#include "uncopyable.h"
 
 // What can be seen of a neighbor reaches into the tile; the mask says where.
 class t_shroud_transition
@@ -49,7 +50,7 @@ private:
 	unsigned short m_mask_set : 5;
 };
 
-class t_shroud_transition_map : public t_isometric_map<t_copy_on_write_ptr<std::vector<t_shroud_transition> > >
+class t_shroud_transition_map : private t_uncopyable, public t_isometric_map<t_copy_on_write_ptr<std::vector<t_shroud_transition> > >
 {
 public:
 	t_shroud_transition_map(int size, int level_count)

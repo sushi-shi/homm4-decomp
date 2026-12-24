@@ -7,13 +7,13 @@ namespace
 {
 // Pairs: a building and the one that it replaces, with all that that one replaces.
 DATA(0x00a85d08)
-t_town_building k_replacements[] = {
+t_town_building k_replacement_list[] = {
 	k_building_citadel,      k_building_fort,         k_building_castle,       k_building_citadel,
 	k_building_town_hall,    k_building_village_hall, k_building_city_hall,    k_building_town_hall,
 	k_building_mage_guild_2, k_building_mage_guild_1, k_building_mage_guild_3, k_building_mage_guild_2,
 	k_building_mage_guild_4, k_building_mage_guild_3, k_building_mage_guild_5, k_building_mage_guild_4};
 
-unsigned int const k_replacement_count = sizeof(k_replacements) / sizeof(k_replacements[0]);
+unsigned int const k_replacement_count = sizeof(k_replacement_list) / sizeof(k_replacement_list[0]);
 
 class t_replacement_array
 {
@@ -40,12 +40,12 @@ t_replacement_array::t_replacement_array()
 	i = 0;
 	while (i < k_replacement_count)
 	{
-		t_town_building building = k_replacements[i++];
+		t_town_building building = k_replacement_list[i++];
 
 		if (i >= k_replacement_count)
 			break;
-		m_replaced[building][k_replacements[i]] = true;
-		m_replaced[building] |= m_replaced[k_replacements[i++]];
+		m_replaced[building][k_replacement_list[i]] = true;
+		m_replaced[building] |= m_replaced[k_replacement_list[i++]];
 	}
 }
 

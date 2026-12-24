@@ -166,9 +166,9 @@ void t_adv_altar::activate_trigger(t_army* army, t_adv_map_point const& point, t
 VA(0x0042df30, 0x1ee)
 void t_adv_altar::select_skill_for_computer(t_army& army)
 {
+	t_skill_type best_skill = k_skill_none;
 	float        best_value = 0.0f;
 	t_hero*      best_hero = 0;
-	t_skill_type best_skill = k_skill_none;
 	int          i;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
@@ -355,10 +355,9 @@ bool t_random_altar::preplacement(t_adventure_map& map, int pass)
 		enum_incr(m_skill);
 	for (; count != 0; count--)
 	{
-		do
-		{
+		enum_incr(m_skill);
+		while (!choices[m_skill])
 			enum_incr(m_skill);
-		} while (!choices[m_skill]);
 	}
 	return false;
 }

@@ -1,0 +1,26 @@
+# Places that `homm4 debt` finds and that stay as they are. file and text are patterns (fnmatch) over the file and the shown text.
+kind	file	text	reason
+proven name	src/game/abstract_town.cpp	invalid bitset<N> position	The text stands in <bitset> of the library.
+proven name	src/game/network_session.cpp	*	Complete has no t_network_session: t_network_manager took its place, and this unit holds other functions.
+proven name	src/game/script_action_type.cpp	t_script_context	Only available() uses it, which says to an editor what a script may contain. The linker left it out.
+same function twice	src/game/adventure_events_destroy_caravan.cpp	*	The type information of the game gives the two events no common base below t_adventure_event_base: each has its own body, and LINK folded them.
+same function twice	src/game/cloud_animation.cpp	*	The type information of the game gives the two animations no common base with this function.
+same function twice	src/game/password_entry_listener.cpp	*	The type information of the game gives the two listeners no common base but t_network_message_processor.
+same function twice	src/game/spellbook_window.cpp	*	Two windows answer the same call of t_adventure_frame_listener, their only common base that has it.
+same class twice	src/game/dialog_file.cpp	t_directory_changer *	The debug build has both: this one takes a bool*, that of directory_changer.h throws.
+same class twice	src/game/script_adjust_luck_or_morale.cpp	*t_adjust_attribute_execution_context *	The type information of the game names the class once in each of the two files.
+same enum twice	include/game/*_actor_model_definition.h	*	The two sets of traits for the template t_actor_model_definition, which reads the same names from each.
+same enum twice	src/game/spell_properties.cpp	*t_spell_column *	The columns of two tables; some have the same title.
+same constant twice	src/game/*	*k_price *	The prices of different buildings.
+same constant twice	src/game/*	*k_bonus *	What different places of the map give.
+same constant twice	src/game/adventure_events_*	*k_block_size *	Each event has its own buffer.
+same constant twice	src/game/obstacle_type.cpp	*k_keyword_count *	The lengths of two tables, which happen to agree.
+same constant twice	src/game/weekly_generator.cpp	*k_days_in_week *	Two objects of the map count the days of the week for themselves.
+bare block	src/game/adventure_events_base.cpp	{	The filter writes its rest when it is destroyed, and that has to come before pubsync and compact of the buffer.
+bare block	src/game/image_sequence.cpp	{	The offsetter moves the frames of the source back when it is destroyed.
+bare block	src/game/network_manager.cpp	{	The lock ends there, before the message goes to the processors.
+bare block	src/game/window_paint_surface.cpp	{	The selector gives the old bitmap back there.
+bare block	src/game/windows_game.cpp	{	A case with a variable behind the test that leaves it.
+enum kept as int	*	m_modal_result = *	The result of a dialog is an int, and each dialog has its own enum for it.
+compiler expansion	src/game/adjusted_*_cache.cpp	if (m_data != 0)	The count goes to 0 only where there was something to delete.
+declared in a source	src/game/dialog_war_institute.cpp	k_hotkey_buy	With blacksmith_window.h the thunks of the object leave the order of the executable, so the original did not include it there.

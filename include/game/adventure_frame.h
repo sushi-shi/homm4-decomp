@@ -154,6 +154,8 @@ public:
 	void                    remove_listener(t_adventure_frame_listener* listener);
 	void                    replay_turn();
 	void                    replay_turn_finish();
+	void                    pause_playback();
+	void                    resume_playback();
 	void                    reset_pathfinder();
 	void                    resize_view(t_screen_rect const& rect);
 	void                    run_army_dialog(t_army* left_army, t_army* right_army, int selected, bool triggers_events,
@@ -180,7 +182,7 @@ public:
 	void                    update_army();
 	bool                    update_army(t_army* army);
 	void                    update_buttons();
-	void                    update_materials();
+	void                    update_funds();
 	void                    update_towns();
 
 protected:
@@ -216,8 +218,9 @@ protected:
 	void        load_game();
 	void        materials_cheat();
 	void        net_adventure_event(t_counted_ptr<t_network_message> message);
+	void        net_async_disconnected(long reason);
+	void        net_async_drop_player(unsigned long player_id);
 	void        net_connection_lost();
-	void        net_disconnected(long reason);
 	void        net_drop(char const* text);
 	void        net_drop_player(unsigned long player_id);
 	void        net_game_over(t_counted_ptr<t_network_message> message);

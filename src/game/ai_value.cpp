@@ -112,7 +112,9 @@ static bool ai_is_hero_ranged(t_hero const* hero)
 VA(0x00519000, 0x2c)
 bool player_can_afford(t_creature_array const* army, int gold)
 {
-	t_player const*         player = army->get_owner();
+	t_player const* player = army->get_owner();
+	assert(player != 0);
+
 	t_material_array const& funds = player->get_funds();
 
 	return funds[k_gold] >= gold;
@@ -137,35 +139,28 @@ static float ai_extract_damage(float value)
 VA(0x00519070, 0x178)
 float ai_get_spell_power_bonus(t_spell spell, t_hero const* hero)
 {
-	int power;
-
 	switch (get_spell_alignment(spell))
 	{
 	case k_town_life:
-		power = get_artifact_spell_power_modifier(*hero, spell);
-		power += hero->get_skill(k_skill_spirit);
-		power += hero->get_skill(k_skill_healing);
-		return (power + 2) / 10.0f;
+		return (get_artifact_spell_power_modifier(*hero, spell) + hero->get_skill(k_skill_spirit)
+		        + hero->get_skill(k_skill_healing) + 2)
+		     / 10.0f;
 	case k_town_order:
-		power = get_artifact_spell_power_modifier(*hero, spell);
-		power += hero->get_skill(k_skill_mind);
-		power += hero->get_skill(k_skill_enchantment);
-		return (power + 2) / 10.0f;
+		return (get_artifact_spell_power_modifier(*hero, spell) + hero->get_skill(k_skill_mind)
+		        + hero->get_skill(k_skill_enchantment) + 2)
+		     / 10.0f;
 	case k_town_death:
-		power = get_artifact_spell_power_modifier(*hero, spell);
-		power += hero->get_skill(k_skill_demonology);
-		power += hero->get_skill(k_skill_black);
-		return (power + 2) / 10.0f;
+		return (get_artifact_spell_power_modifier(*hero, spell) + hero->get_skill(k_skill_demonology)
+		        + hero->get_skill(k_skill_black) + 2)
+		     / 10.0f;
 	case k_town_chaos:
-		power = hero->get_skill(k_skill_sorcery) * 2 + get_artifact_spell_power_modifier(*hero, spell) + 4;
-		power += hero->get_skill(k_skill_pyromancy);
-		power += hero->get_skill(k_skill_conjuration);
-		return power / 10.0f;
+		return (hero->get_skill(k_skill_sorcery) * 2 + get_artifact_spell_power_modifier(*hero, spell) + 4
+		        + hero->get_skill(k_skill_pyromancy) + hero->get_skill(k_skill_conjuration))
+		     / 10.0f;
 	case k_town_nature:
-		power = get_artifact_spell_power_modifier(*hero, spell);
-		power += hero->get_skill(k_skill_meditation);
-		power += hero->get_skill(k_skill_herbalism);
-		return (power + 2) / 10.0f;
+		return (get_artifact_spell_power_modifier(*hero, spell) + hero->get_skill(k_skill_meditation)
+		        + hero->get_skill(k_skill_herbalism) + 2)
+		     / 10.0f;
 	default:
 		return 0;
 	}
@@ -484,17 +479,19 @@ float ai_value_of_nobility_increase(t_hero const* hero, t_skill_mastery mastery,
 	if (town == 0)
 		return 0;
 
-	float experience = 0;
+	float           experience = 0;
+	t_town_building building = k_building_dwelling_1;
 
-	for (t_town_building building = k_building_dwelling_1; building <= k_building_dwelling_8; enum_incr(building))
+	while (building <= k_building_dwelling_8)
 	{
-		if (!town->has(building))
-			continue;
+		if (town->has(building))
+		{
+			t_creature_type creature = get_traits(town->get_type(), building).creature;
+			int             growth = get_traits(creature).growth;
 
-		t_creature_type          creature = get_traits(town->get_type(), building).creature;
-		t_creature_traits const& traits = get_traits(creature);
-
-		experience += get_traits(creature).experience;
+			experience += get_traits(creature).experience;
+		}
+		enum_incr(building, 1);
 	}
 
 	float bonus = hero->get_skill_power(t_skill(k_skill_nobility, mastery)) - town->get_nobility_bonus();
@@ -1348,6 +1345,7 @@ public:
 	t_artifact_value_visitor(t_creature_stack const* stack, t_creature_array const* army);
 
 	virtual bool visit_ability(t_artifact_prop::t_give_ability& effect);
+	virtual bool visit_aligned_bonus(t_artifact_prop::t_aligned_bonus_base& effect);
 	virtual bool visit_combat(t_artifact_prop::t_combat& effect);
 	virtual bool visit_damage(t_artifact_prop::t_damage_bonus_base& effect);
 	virtual bool visit_growth(t_artifact_prop::t_creature_growth& effect);
@@ -1357,6 +1355,7 @@ public:
 	virtual bool visit_spell(t_artifact_prop::t_single_spell& effect);
 	virtual bool visit_spell_attack(t_artifact_prop::t_spell_with_attack_base& effect);
 	virtual bool visit_spell_charges(t_artifact_prop::t_spell_charges_base& effect);
+	virtual bool visit_spell_cost(t_artifact_prop::t_spell_cost_base& effect);
 	virtual bool visit_spell_list(t_artifact_prop::t_spell_list_effect& effect);
 
 	void clear_value()
@@ -1379,6 +1378,7 @@ t_artifact_value_visitor::t_artifact_value_visitor(t_creature_stack const* stack
 	: m_army(army), m_stack(stack), m_player(0), m_value(0)
 {
 	m_player = army->get_owner();
+	assert(m_player != 0);
 }
 
 VA(0x0051bf80, 0x2e3)
@@ -1427,6 +1427,11 @@ bool t_artifact_value_visitor::visit_ability(t_artifact_prop::t_give_ability& ef
 		m_value += m_stack->ai_value() * ai_is_hero_ranged(hero) * 0.0625f ? 1.0f : 0.5f;
 		break;
 	}
+	return false;
+}
+
+bool t_artifact_value_visitor::visit_aligned_bonus(t_artifact_prop::t_aligned_bonus_base& effect)
+{
 	return false;
 }
 
@@ -1506,7 +1511,10 @@ bool t_artifact_value_visitor::visit_growth(t_artifact_prop::t_creature_growth& 
 VA(0x0051c500, 0x48)
 bool t_artifact_value_visitor::visit_income(t_artifact_prop::t_income& effect)
 {
-	m_value += m_player->get_valued_funds(m_player->get_funds()).get_sum();
+	// Retail bug: this is the worth of all that the player has, not of the income.
+	t_material_array funds = m_player->get_valued_funds(m_player->get_funds());
+
+	m_value += funds.get_sum();
 	return false;
 }
 
@@ -1626,6 +1634,11 @@ bool t_artifact_value_visitor::visit_spell_charges(t_artifact_prop::t_spell_char
 	return false;
 }
 
+bool t_artifact_value_visitor::visit_spell_cost(t_artifact_prop::t_spell_cost_base& effect)
+{
+	return false;
+}
+
 VA(0x0051ce80, 0x48c)
 bool t_artifact_value_visitor::visit_spell_list(t_artifact_prop::t_spell_list_effect& effect)
 {
@@ -1638,10 +1651,10 @@ bool t_artifact_value_visitor::visit_spell_list(t_artifact_prop::t_spell_list_ef
 	case k_artifact_effect_immunity:
 	{
 		std::set<t_spell>                 spells = effect.get_spells();
-		std::set<t_spell>::const_iterator spell;
+		std::set<t_spell>::const_iterator spell = spells.begin();
 		int                               levels = 0;
 
-		for (spell = spells.begin(); spell != spells.end();)
+		while (spell != spells.end())
 		{
 			t_spell         current = *spell++;
 			t_ai_spell_type type = get_ai_spell_type(current);
@@ -1664,12 +1677,13 @@ bool t_artifact_value_visitor::visit_spell_list(t_artifact_prop::t_spell_list_ef
 	case k_artifact_effect_spell_book:
 	{
 		std::set<t_spell>                 spells = effect.get_spells();
-		std::set<t_spell>::const_iterator spell;
+		std::set<t_spell>::const_iterator spell = spells.begin();
 		float                             best = 0;
 
-		for (spell = spells.begin(); spell != spells.end();)
+		while (spell != spells.end())
 		{
-			float value = ai_value_of_spell(hero, *spell++, m_army, false);
+			t_spell current = *spell++;
+			float   value = ai_value_of_spell(hero, current, m_army, false);
 
 			if (value > best)
 				best = value;
@@ -1680,13 +1694,14 @@ bool t_artifact_value_visitor::visit_spell_list(t_artifact_prop::t_spell_list_ef
 	case k_artifact_effect_spell_power:
 	{
 		std::set<t_spell>                 spells = effect.get_spells();
-		std::set<t_spell>::const_iterator spell;
+		std::set<t_spell>::const_iterator spell = spells.begin();
 		float                             best = 0;
 
 		// Retail bug: the best value is not added.
-		for (spell = spells.begin(); spell != spells.end();)
+		while (spell != spells.end())
 		{
-			float value = ai_value_of_spell(hero, *spell++, m_army, false);
+			t_spell current = *spell++;
+			float   value = ai_value_of_spell(hero, current, m_army, false);
 
 			if (value > best)
 				best = value;
@@ -1700,7 +1715,7 @@ bool t_artifact_value_visitor::visit_spell_list(t_artifact_prop::t_spell_list_ef
 VA(0x0051d400, 0x4dc)
 float ai_value_of_artifact(t_artifact_value_query& query)
 {
-	t_hero const* hero = query.stack->get_hero();
+	t_hero const* hero = query.stack->get_const_hero();
 
 	if (hero == 0)
 		return 0;
@@ -1825,7 +1840,7 @@ float ai_value_of_artifact_simple(t_creature_array const& army, t_artifact_type 
 
 	for (int i = 0; i < t_creature_array::k_size; i++)
 	{
-		t_hero const* hero = army[i].get_hero();
+		t_hero const* hero = army[i].get_const_hero();
 
 		if (hero == 0)
 			continue;
@@ -1844,6 +1859,7 @@ float ai_give_artifact_to_army(t_creature_array& army, t_artifact const& artifac
 {
 	float                   result = 0;
 	int                     count = 0;
+	int                     loop_count = 0;
 	std::vector<t_artifact> artifacts;
 
 	artifacts.push_back(artifact);
@@ -1893,6 +1909,7 @@ float ai_give_artifact_to_army(t_creature_array& army, t_artifact const& artifac
 		if (hero == 0 || current.get_slot() == -1 || current.get_slot() == k_artifact_slot_potion || best_query.is_rejected
 		    || !hero->equip(current))
 			best_stack->add_to_backpack(artifact, 32000);
+		assert(loop_count++ < 100);
 	}
 
 	t_creature_stack* strongest = 0;

@@ -17,7 +17,7 @@ struct t_combat_castle_item
 class t_combat_castle
 {
 public:
-	std::vector<t_combat_castle_item> const& get_items() const
+	std::vector<t_combat_castle_item> const& get_objects() const
 	{
 		return m_items;
 	}

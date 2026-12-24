@@ -43,8 +43,9 @@ namespace
 	{
 	public:
 		t_scaled_bitmap_group_cache_data(std::string const& name, double scale)
-			: t_bitmap_group_cache_data(name), m_scale(scale)
+			: t_bitmap_group_cache_data(name)
 		{
+			m_scale = scale;
 		}
 
 	protected:

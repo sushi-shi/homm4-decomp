@@ -30,6 +30,8 @@
 #include "town_properties.h"
 #include "va.h"
 
+#include <assert.h>
+
 namespace
 {
 	int const k_version = 1;
@@ -42,6 +44,10 @@ namespace
 	VA(0x0046b120, 0x1e6)
 	std::string get_shrine_model_name(t_town_type alignment, int level)
 	{
+		assert(alignment >= 0 && alignment < k_town_type_count);
+		assert(alignment != k_town_might);
+		assert(level >= 1 && level <= 5);
+
 		std::string result = "shrines.";
 
 		result += k_town_keyword[alignment];
@@ -53,6 +59,10 @@ namespace
 	VA(0x0046b310, 0x1f6)
 	t_spell pick_spell(t_town_type alignment, int level, std::bitset<k_spell_count> const& allowed_spells, t_adventure_map& map)
 	{
+		assert(alignment >= 0 && alignment < k_town_type_count);
+		assert(alignment != k_town_might);
+		assert(level >= 1 && level <= 5);
+
 		std::bitset<k_spell_count> choices;
 		std::bitset<k_spell_count> spells;
 		t_spell                    spell;
@@ -75,7 +85,9 @@ namespace
 
 		for (spell = static_cast<t_spell>(0); spell < k_spell_count; enum_incr(spell))
 		{
-			if (choices.test(spell) && number-- == 0)
+			if (!choices[spell])
+				continue;
+			if (number-- == 0)
 				break;
 		}
 		map.increment_spell_count(spell);
@@ -88,6 +100,11 @@ t_adv_shrine::t_adv_shrine(t_town_type alignment, int level, t_spell spell)
 	: t_stationary_adventure_object(get_shrine_model_name(alignment, level)), m_spell(spell)
 {
 	m_allowed_spells.set();
+	assert(m_spell >= 0 && m_spell < k_spell_count);
+	assert(get_alignment() == alignment);
+	assert(get_spell_level() == level);
+	assert(get_spell_alignment(m_spell) == alignment);
+	assert(::get_spell_level(m_spell) == level);
 }
 
 VA(0x0046b740, 0x158)
@@ -109,13 +126,16 @@ void t_adv_shrine::activate_trigger(t_army* army, t_adv_map_point const& point, 
 {
 	bool                 is_known = false;
 	std::vector<t_hero*> heroes;
-	t_creature_array&    creatures = army->get_creatures();
-	int                  i;
+
+	assert(m_spell >= 0 && m_spell < k_spell_count);
+
+	t_creature_array& creatures = army->get_creatures();
+	t_hero*           hero;
+	int               i;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
-		t_hero* hero = creatures[i].get_hero();
-
+		hero = creatures[i].get_hero();
 		if (hero == 0 || hero->is_dead())
 			continue;
 		if (hero->in_spellbook(m_spell))
@@ -137,7 +157,7 @@ void t_adv_shrine::activate_trigger(t_army* army, t_adv_map_point const& point, 
 	title = replace_text(title);
 	dialog->set_title(title);
 	dialog->add_spell(m_spell, true);
-	if (heroes.size() != 0)
+	if (heroes.size() > 0)
 	{
 		text = get_text("initial");
 		for (i = 0; i < heroes.size(); i++)
@@ -193,7 +213,7 @@ bool t_adv_shrine::write(std::streambuf& stream) const
 VA(0x0046c440, 0x58)
 bool t_adv_shrine::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
 {
-	m_spell = static_cast<t_spell>(get<int>(stream));
+	m_spell = get<t_spell>(stream);
 	if (version > 0)
 		m_visited.read(stream);
 	return true;
@@ -359,6 +379,7 @@ bool t_random_adv_shrine::preplacement(t_adventure_map& map, int pass)
 		case t_linkage_data::k_link_unknown:
 			return true;
 		default:
+			assert(false);
 			m_alignment = random(k_town_might);
 			break;
 	}

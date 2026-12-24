@@ -80,6 +80,7 @@ t_host_game::t_host_game(t_window* parent, bool hide_port)
 
 void t_host_game::cancel_clicked(t_button* button)
 {
+	m_modal_result = 0;
 	close(true);
 }
 
@@ -109,7 +110,7 @@ bool t_host_game::create_game_info()
 
 	session_name = m_session_name_window->get_text();
 	player_name = m_player_name_window->get_text();
-	if (!session_name.empty())
+	if (session_name.size() != 0)
 	{
 		while (session_name[0] == ' ')
 			session_name.erase(session_name.begin());

@@ -196,7 +196,7 @@ bool t_saved_combat::launch(t_adventure_map* map, t_adventure_frame* frame)
 				if (!send_combat_start(defender->get_network_id(), *m_context, m_escape_data, m_seed, this))
 					connection_failed = true;
 			}
-			catch (...)
+			catch (std::exception& error)
 			{
 				connection_failed = true;
 			}

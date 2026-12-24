@@ -10,12 +10,15 @@
 #include "tile_size.h"
 #include "va.h"
 
+#include <assert.h>
+
 VA(0x0079b910, 0x1cd)
 t_micro_map_renderer::t_micro_map_renderer(t_abstract_adventure_map const& adventure_map, int level, int team,
                                            t_screen_point const& size, t_cached_ptr<t_bitmap_layer> frame,
                                            t_map_rect_2d const& cells)
 	: t_mini_map_renderer(adventure_map, team), m_frame(frame), m_window(0)
 {
+	assert(m_frame.get() != 0);
 	set_view_level(level);
 	resize(size);
 

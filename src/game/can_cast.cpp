@@ -5,6 +5,7 @@
 #include "battlefield.h"
 #include "combat_creature.h"
 #include "creature_stack.h"
+#include "enum_operators.h"
 #include "external_string.h"
 #include "format_string.h"
 #include "hero.h"
@@ -359,10 +360,8 @@ static bool check_ownership(t_abstract_combat_creature const& caster, t_spell sp
 
 static inline bool check_cancellation(t_abstract_combat_creature const& target, std::string* help)
 {
-	for (int i = 0; i < k_spell_count; i++)
+	for (t_spell spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 	{
-		t_spell spell = static_cast<t_spell>(i);
-
 		if (target.is_active(spell) && !is_physical(spell) && target.can_remove(spell)
 		    && spell_is(spell, k_spell_property_blessing | k_spell_property_summoning, false))
 			return true;
@@ -373,10 +372,8 @@ static inline bool check_cancellation(t_abstract_combat_creature const& target, 
 
 static inline bool check_exorcism(t_abstract_combat_creature const& target, std::string* help)
 {
-	for (int i = 0; i < k_spell_count; i++)
+	for (t_spell spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 	{
-		t_spell spell = static_cast<t_spell>(i);
-
 		if (target.is_active(spell) && !is_physical(spell) && target.can_remove(spell) && is_curse(spell))
 			return true;
 	}
@@ -386,10 +383,8 @@ static inline bool check_exorcism(t_abstract_combat_creature const& target, std:
 
 static inline bool check_dispel(t_abstract_combat_creature const& target, std::string* help)
 {
-	for (int i = 0; i < k_spell_count; i++)
+	for (t_spell spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 	{
-		t_spell spell = static_cast<t_spell>(i);
-
 		if (target.is_active(spell) && !is_physical(spell) && target.can_remove(spell))
 			return true;
 	}
@@ -418,10 +413,8 @@ static inline bool check_divine_intervention(t_abstract_combat_creature const& t
 		return target.get_hero() != 0;
 	if (target.get_wounds() != 0)
 		return true;
-	for (int i = 0; i < k_spell_count; i++)
+	for (t_spell spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 	{
-		t_spell spell = static_cast<t_spell>(i);
-
 		if (target.is_active(spell) && is_curse(spell))
 			return false;
 	}
@@ -759,7 +752,7 @@ static bool check_existing(t_abstract_combat_creature const* caster, t_spell spe
 		return true;
 	if (!target.is_active(effect))
 		return true;
-	if (effect == 0 && target.get_number() == 0)
+	if (effect == k_spell_acid && target.get_number() == 0)
 		return true;
 	if (caster == 0 || caster->get_spell_power(effect, -1) <= target.get_effect_power(spell))
 	{
@@ -782,12 +775,6 @@ static bool can_affect_target(t_abstract_combat_creature const* caster, t_spell 
 	if (caster != 0)
 		result = result && check_ownership(*caster, spell, target, help);
 	return result;
-}
-
-VA(0x005b5f00, 0x33f)
-bool can_affect_target(t_abstract_combat_creature const& caster, t_spell spell, t_abstract_combat_creature const& target)
-{
-	return can_affect_target(&caster, spell, target, 0);
 }
 
 static bool check_specific_spell(t_battlefield& battlefield, t_combat_creature const* caster, t_spell spell,
@@ -831,6 +818,12 @@ static bool can_affect(t_combat_creature const* caster, t_spell spell, t_combat_
 
 	result = result && check_specific_spell(battlefield, caster, spell, target, help);
 	return result;
+}
+
+VA(0x005b5f00, 0x33f)
+bool can_affect_target(t_abstract_combat_creature const& caster, t_spell spell, t_abstract_combat_creature const& target)
+{
+	return can_affect_target(&caster, spell, target, 0);
 }
 
 VA(0x005b63b0, 0x17)

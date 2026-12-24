@@ -334,6 +334,7 @@ t_creature_array_window::t_creature_array_window(t_screen_point const& point, t_
 	t_cached_ptr<t_font>  font = get_font(text_rect.height());
 	int                   i;
 
+	position = t_screen_point(0, 0);
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
 		int                   ring_row = k_ring_places[layout][i].row;
@@ -788,7 +789,7 @@ bool t_creature_array_window::split_dialog(t_drag_creature* drag, int slot, int 
 	if (!dialog->run_modal(false))
 		return false;
 
-	int moved = dialog->get_dest_count() - dest.get_number();
+	int moved = dialog->get_amount() - dest.get_number();
 
 	if (moved == 0)
 		return false;
@@ -923,16 +924,17 @@ void t_creature_array_window::accept_creature_drag(t_drag_creature* drag, int sl
 			if (!check_transfer_cost(dest, slot, other_cost))
 				return;
 
-			int& charge = m_windows[slot].m_transfer_charge;
-			int  old_charge = charge;
+			int old_charge = m_windows[slot].m_transfer_charge;
 
 			stack->change_raw_adventure_movement(-cost);
 			m_army->swap(stack, slot);
 			stack->change_raw_adventure_movement(-other_cost);
 			if (cost == 0)
-				charge = drag->get_transfer_charge();
+				m_windows[slot].m_transfer_charge = drag->get_transfer_charge();
+			else if (cost > 0)
+				m_windows[slot].m_transfer_charge = cost;
 			else
-				charge = cost > 0 ? cost : 0;
+				m_windows[slot].m_transfer_charge = 0;
 			if (other_cost == 0)
 				drag->swap(stack, old_charge);
 			else if (other_cost > 0)
@@ -1058,9 +1060,15 @@ void t_creature_array_window::swap(t_creature_array_window* other)
 
 		army.swap(stack, i);
 		other_army.swap(stack, i);
-		m_windows[i].m_transfer_charge = cost > 0 ? cost : 0;
+		if (cost > 0)
+			m_windows[i].m_transfer_charge = cost;
+		else
+			m_windows[i].m_transfer_charge = 0;
 		army[i].change_raw_adventure_movement(-cost);
-		other->m_windows[i].m_transfer_charge = other_cost > 0 ? other_cost : 0;
+		if (other_cost > 0)
+			other->m_windows[i].m_transfer_charge = other_cost;
+		else
+			other->m_windows[i].m_transfer_charge = 0;
 		other_army[i].change_raw_adventure_movement(-other_cost);
 	}
 	other->update(false);

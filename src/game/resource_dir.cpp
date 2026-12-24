@@ -16,12 +16,14 @@
 
 namespace
 {
+	DATA(0x00a78cb4)
+	char g_read_mode[] = "rb"; // not the string of add_resource_file
+
 	DATA(0x00ac1a00)
 	t_resource_directory g_directory;
 }
 
 // Null for a resource that does not exist or is not in a file.
-// Differs in the address of "rb" only: this one and that of add_resource_file are two strings in the game.
 VA(0x007feda0, 0x1dd)
 t_counted_ptr<t_abstract_file> find_resource_file_handle(std::string name)
 {
@@ -38,7 +40,7 @@ t_counted_ptr<t_abstract_file> find_resource_file_handle(std::string name)
 
 	t_counted_ptr<t_os_file> file(new t_os_file);
 
-	if (!file->open(file_name.c_str(), "rb"))
+	if (!file->open(file_name.c_str(), g_read_mode))
 		return no_file;
 	return file;
 }
@@ -58,7 +60,6 @@ static void add_alias(std::string name, std::string alias, t_resource_directory&
 // Adds the files of a folder that hold one resource each. They do not take the place of resources that are there already.
 //
 // Retail bug: the search is never closed.
-// The ways out of the loop share their ends differently: the destructor of the last stream is expanded otherwise.
 VA(0x007ff070, 0x671)
 void add_resource_folder(char const* folder)
 {
@@ -98,9 +99,12 @@ void add_resource_folder(char const* folder)
 				add_alias(file_dir[0].m_alias, find_data.name, g_directory);
 				continue;
 			}
-			entry.m_offset = file_dir[0].m_offset;
-			file.pubseekpos(entry.m_offset + file_dir[0].get_length() - 4);
-			entry.m_length = get<int>(file);
+			else
+			{
+				entry.m_offset = file_dir[0].m_offset;
+				file.pubseekpos(entry.m_offset + file_dir[0].get_length() - 4);
+				entry.m_length = get<int>(file);
+			}
 		}
 		entry.m_file = new t_external_resource(folder, find_data.name);
 

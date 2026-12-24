@@ -54,6 +54,11 @@ void t_receive_spell::operator()(t_counted_ptr<t_combat_creature>, t_map_point_2
 	m_creature->get_battlefield().start_animation(*m_creature, m_spell, m_message);
 }
 
+double t_steal_enchantment::ai_weight(t_combat_creature const&) const
+{
+	return 0.0;
+}
+
 VA(0x00878040, 0x66e)
 bool t_steal_enchantment::steal(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, bool set_text,
                                 t_combat_action_message& message)
@@ -125,11 +130,6 @@ bool t_steal_enchantment::cast_on(t_counted_ptr<t_combat_creature> caster, t_cou
 		return false;
 	m_battlefield.start_animation(*target, k_spell_steal_enchantment, message);
 	return true;
-}
-
-double t_steal_enchantment::ai_weight(t_combat_creature const&) const
-{
-	return 0.0;
 }
 
 double t_steal_enchantment::get_cancel_weight(t_combat_creature const&) const

@@ -318,7 +318,7 @@ bool t_adventure_frame::cast_healing(t_creature_array& army, int caster, t_spell
 		dialog = new t_dialog_healing_target(this, heroes, data.spell, this);
 		if (!dialog->run_modal(false))
 			return false;
-		target = dialog->get_hero();
+		target = dialog->get_target();
 	}
 
 	int power = stack.get_spell_power(data.spell, army.get_grail_data(), -1);
@@ -369,7 +369,7 @@ bool t_adventure_frame::cast_mana(t_creature_array& army, int caster, t_spellboo
 		dialog = new t_dialog_mana_target(this, heroes, data.spell, this);
 		if (!dialog->run_modal(false))
 			return false;
-		target = dialog->get_hero();
+		target = dialog->get_target();
 	}
 
 	int power = get_basic_spell_power(k_spell_mana, 0, 100);
@@ -443,7 +443,7 @@ bool t_adventure_frame::cast_summon_boat(t_creature_array& army, int caster, t_s
 		return fail_to_cast_spell(k_text_not_adjacent_to_water, data);
 	pay_cost(army[caster], data);
 	play_sound(k_spell_summon_boat);
-	boat->t_adventure_object::move(point);
+	boat->teleport(point);
 	if (caster_army == m_selected_army)
 		reset_pathfinder();
 	update();
@@ -462,7 +462,7 @@ bool t_adventure_frame::ai_cast_summon_boat(t_creature_array& army, t_hero& hero
 	int cost = hero.get_spell_cost(k_spell_summon_boat);
 
 	hero.set_spell_points(hero.get_spell_points() - cost);
-	boat->t_adventure_object::move(point);
+	boat->teleport(point);
 	return true;
 }
 
@@ -497,7 +497,7 @@ bool t_adventure_frame::cast_targeted_adventure_spell(t_creature_array& army, in
 		dialog = new t_dialog_adv_spell_target(this, heroes, data.spell, this);
 		if (!dialog->run_modal(false))
 			return false;
-		target = dialog->get_hero();
+		target = dialog->get_target();
 	}
 	target->set_spell(spell, true);
 	pay_cost(stack, data);
@@ -554,7 +554,7 @@ bool t_adventure_frame::cast_town_gate(t_creature_array& army, int caster, t_spe
 
 	if (moved_army != 0)
 	{
-		moved_army->t_adventure_object::move(point);
+		moved_army->teleport(point);
 		moved_army->set_boat_type(k_town_none);
 		if (moved_army == m_selected_army)
 		{

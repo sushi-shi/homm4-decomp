@@ -59,33 +59,33 @@ namespace
 	private:
 		std::vector<t_adv_object_sound> m_sounds;
 	};
+
+	DATA(0x00a998d0)
+	std::string adventure_sounds[k_adventure_sound_count] = {
+		"miscellaneous.town_build", "miscellaneous.dig",        "miscellaneous.flag_mine",   "miscellaneous.pick_up.01",
+		"miscellaneous.pick_up.02", "miscellaneous.pick_up.03", "miscellaneous.pick_up.04",  "miscellaneous.pick_up.05",
+		"miscellaneous.pick_up.06", "miscellaneous.teleport_in", "miscellaneous.teleport_out"
+	};
+
+	// Retail bug: the name of the sound of a magi has a space at the end.
+	DATA(0x00a996b0)
+	std::string dialog_sounds[k_dialog_sound_count] = {
+		"dialogue.abandoned_mine",   "dialogue.artifact",      "dialogue.creature_bank",  "dialogue.experience",
+		"dialogue.kingdom_overview", "dialogue.level_up",      "dialogue.luck",           "dialogue.magi ",
+		"dialogue.mana",             "dialogue.marketplace",   "dialogue.military",       "dialogue.morale",
+		"dialogue.new_class",        "dialogue.new_month",     "dialogue.portal",         "dialogue.power_up",
+		"dialogue.puzzle",           "dialogue.quest",         "dialogue.recruit",        "dialogue.sanctuary",
+		"dialogue.shipyard",         "dialogue.shrine",        "dialogue.sign",           "dialogue.stables",
+		"dialogue.tavern",           "dialogue.thieves_guild", "dialogue.tower",          "dialogue.treasure",
+		"dialogue.treasure_chest",   "dialogue.university",    "dialogue.view_world",     "miscellaneous.button",
+		"combat.start",              "cyclops.melee"
+	};
+
+	typedef std::vector<t_counted_ptr<t_managed_sound> > t_managed_sound_list;
+
+	DATA(0x00a996a0)
+	t_managed_sound_list active_sounds;
 }
-
-DATA(0x00a998d0)
-static std::string const k_adventure_sound_names[k_adventure_sound_count] = {
-	"miscellaneous.town_build", "miscellaneous.dig",        "miscellaneous.flag_mine",   "miscellaneous.pick_up.01",
-	"miscellaneous.pick_up.02", "miscellaneous.pick_up.03", "miscellaneous.pick_up.04",  "miscellaneous.pick_up.05",
-	"miscellaneous.pick_up.06", "miscellaneous.teleport_in", "miscellaneous.teleport_out"
-};
-
-// Retail bug: the name of the sound of a magi has a space at the end.
-DATA(0x00a996b0)
-static std::string const k_dialog_sound_names[k_dialog_sound_count] = {
-	"dialogue.abandoned_mine",   "dialogue.artifact",      "dialogue.creature_bank",  "dialogue.experience",
-	"dialogue.kingdom_overview", "dialogue.level_up",      "dialogue.luck",           "dialogue.magi ",
-	"dialogue.mana",             "dialogue.marketplace",   "dialogue.military",       "dialogue.morale",
-	"dialogue.new_class",        "dialogue.new_month",     "dialogue.portal",         "dialogue.power_up",
-	"dialogue.puzzle",           "dialogue.quest",         "dialogue.recruit",        "dialogue.sanctuary",
-	"dialogue.shipyard",         "dialogue.shrine",        "dialogue.sign",           "dialogue.stables",
-	"dialogue.tavern",           "dialogue.thieves_guild", "dialogue.tower",          "dialogue.treasure",
-	"dialogue.treasure_chest",   "dialogue.university",    "dialogue.view_world",     "miscellaneous.button",
-	"combat.start",              "cyclops.melee"
-};
-
-typedef std::vector<t_counted_ptr<t_managed_sound> > t_managed_sound_list;
-
-DATA(0x00a996a0)
-t_managed_sound_list g_active_sounds;
 
 static std::string get_adv_keyword(t_qualified_adv_object_type const& type);
 static std::string get_major_keyword(t_qualified_adv_object_type const& type); // with the major subtype
@@ -142,18 +142,18 @@ VA(0x005020a0, 0x1a8)
 t_cached_ptr<t_sound> get_adventure_sound(t_adventure_sound_type type)
 {
 	DATA(0x00a99640)
-	static t_sound_cache adventure_sounds[k_adventure_sound_count];
+	static t_sound_cache adventure_sound_caches[k_adventure_sound_count];
 	DATA(0x00a99988)
 	static bool adventure_sounds_are_set = false;
 
 	if (!adventure_sounds_are_set)
 	{
 		for (t_adventure_sound_type i = k_adventure_sound_town_build; i < k_adventure_sound_count; enum_incr(i))
-			adventure_sounds[i] = t_sound_cache(k_adventure_sound_names[i]);
+			adventure_sound_caches[i] = t_sound_cache(adventure_sounds[i]);
 		adventure_sounds_are_set = true;
 	}
 
-	t_cached_ptr<t_sound> result = adventure_sounds[type].get();
+	t_cached_ptr<t_sound> result = adventure_sound_caches[type].get();
 
 	return result;
 }
@@ -162,18 +162,18 @@ VA(0x005022a0, 0x1a8)
 t_cached_ptr<t_sound> get_dialog_sound(t_dialog_sound_type type)
 {
 	DATA(0x00a99528)
-	static t_sound_cache dialog_sounds[k_dialog_sound_count];
+	static t_sound_cache dialog_sound_caches[k_dialog_sound_count];
 	DATA(0x00a99989)
 	static bool dialog_sounds_are_set = false;
 
 	if (!dialog_sounds_are_set)
 	{
 		for (t_dialog_sound_type i = k_dialog_sound_abandoned_mine; i < k_dialog_sound_count; enum_incr(i))
-			dialog_sounds[i] = t_sound_cache(k_dialog_sound_names[i]);
+			dialog_sound_caches[i] = t_sound_cache(dialog_sounds[i]);
 		dialog_sounds_are_set = true;
 	}
 
-	t_cached_ptr<t_sound> result = dialog_sounds[type].get();
+	t_cached_ptr<t_sound> result = dialog_sound_caches[type].get();
 
 	return result;
 }
@@ -228,7 +228,7 @@ t_cached_ptr<t_sound> t_major_type_sounds::get_sound(t_qualified_adv_object_type
                                                      t_sound_cache const&                default_sound)
 {
 	t_adv_object_major_subtype_properties const& major_properties = properties.get_subtype_properties(type.major_subtype());
-	t_sound_cache                                unused; // as in the original
+	t_sound_cache                                sound; // Dead in retail (never used)
 
 	if (major_properties.has_subtypes())
 	{
@@ -319,7 +319,7 @@ void handle_adventure_sound_minimization(bool minimized)
 		music = get_music_playing();
 		stop_music();
 	}
-	for (t_managed_sound_list::iterator i = g_active_sounds.begin(); i != g_active_sounds.end(); ++i)
+	for (t_managed_sound_list::iterator i = active_sounds.begin(); i != active_sounds.end(); ++i)
 	{
 		t_managed_sound* sound = *i;
 
@@ -336,7 +336,7 @@ void handle_adventure_sound_minimization(bool minimized)
 VA(0x00503470, 0x8e)
 void stop_owner_sound(t_adventure_object const* object)
 {
-	for (t_managed_sound_list::iterator i = g_active_sounds.begin(); i != g_active_sounds.end(); ++i)
+	for (t_managed_sound_list::iterator i = active_sounds.begin(); i != active_sounds.end(); ++i)
 	{
 		t_managed_sound* sound = *i;
 
@@ -349,7 +349,7 @@ VA(0x00503500, 0x278)
 t_counted_ptr<t_managed_sound> play_adventure_sound(t_adventure_object const& owner, t_cached_ptr<t_sound> sound,
                                                     t_level_map_point_2d const& position, int volume, bool fade_in)
 {
-	for (t_managed_sound_list::iterator i = g_active_sounds.begin(); i != g_active_sounds.end(); ++i)
+	for (t_managed_sound_list::iterator i = active_sounds.begin(); i != active_sounds.end(); ++i)
 	{
 		t_managed_sound* active_sound = *i;
 
@@ -364,7 +364,7 @@ t_counted_ptr<t_managed_sound> play_adventure_sound(t_adventure_object const& ow
 		t_counted_ptr<t_managed_sound> result = new t_managed_sound(owner, position, playing_sound);
 
 		update_sound(position, result, false);
-		g_active_sounds.push_back(result);
+		active_sounds.push_back(result);
 		return result;
 	}
 	return 0;
@@ -403,9 +403,9 @@ void update_active_sounds(t_level_map_point_2d point, t_adventure_map const& map
 {
 	play_sounds_for_nearby_adventure_objects(point, map);
 
-	t_managed_sound_list::iterator i = g_active_sounds.begin();
+	t_managed_sound_list::iterator i = active_sounds.begin();
 
-	while (i != g_active_sounds.end())
+	while (i != active_sounds.end())
 	{
 		t_managed_sound* sound = *i;
 
@@ -417,7 +417,7 @@ void update_active_sounds(t_level_map_point_2d point, t_adventure_map const& map
 			if (!sound->get_sound_ptr()->is_playing() || point.level != position.level || distance > k_sound_range * k_sound_range)
 			{
 				sound->get_sound_ptr()->stop(true);
-				i = g_active_sounds.erase(i);
+				i = active_sounds.erase(i);
 			}
 			else
 				++i;
@@ -428,16 +428,16 @@ void update_active_sounds(t_level_map_point_2d point, t_adventure_map const& map
 VA(0x00503bd0, 0x10d)
 void close_active_sounds()
 {
-	t_managed_sound_list::iterator i = g_active_sounds.begin();
+	t_managed_sound_list::iterator i = active_sounds.begin();
 
-	while (i != g_active_sounds.end())
+	while (i != active_sounds.end())
 	{
 		t_managed_sound* sound = *i;
 
 		if (sound != 0)
 		{
 			sound->get_sound_ptr()->fade_out(true);
-			i = g_active_sounds.erase(i);
+			i = active_sounds.erase(i);
 		}
 	}
 }

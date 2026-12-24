@@ -285,7 +285,7 @@ bool t_divine_intervention::cast_on(t_counted_ptr<t_combat_creature> caster, t_c
 	}
 	if (target->get_wounds() > 0 || target->get_number() == 0)
 	{
-		if (target->get_const_hero() == 0)
+		if (target->get_hero() == 0)
 			target->heal(power);
 		else
 		{
@@ -317,7 +317,10 @@ double t_divine_intervention::ai_weight(t_combat_creature const& target) const
 			wounds = 0;
 	}
 	if (power > wounds)
-		power = target.get_wounds();
+	{
+		wounds = target.get_wounds();
+		power = wounds;
+	}
 
 	double       value = target.get_ai_value_per_hit() * power;
 	t_spell_list spells;
@@ -345,7 +348,8 @@ class t_mass_only_spell : public t_mass_spell_base
 public:
 	t_mass_only_spell(t_battlefield& battlefield, t_spell spell);
 
-	virtual bool cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power, bool mirrored);
+	virtual bool cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power,
+	                     bool mirrored);
 };
 }
 
@@ -786,18 +790,22 @@ double t_spell_necromancy_ward::get_spell_protection(t_combat_creature const& ca
 VA(0x0078e930, 0x24a)
 double t_spell_necromancy_ward::ai_weight(t_combat_creature const& target) const
 {
-	if (target.get_salvageable_bodies() == 0 || !spellcasting_is_worthwhile(m_battlefield, false)
-	    || !spellcasting_is_worthwhile(m_battlefield, true) || get_approximate_battle_length(m_battlefield) < 2)
+	if (target.get_salvageable_bodies() == 0)
+		return 0.0;
+	if (!spellcasting_is_worthwhile(m_battlefield, false) || !spellcasting_is_worthwhile(m_battlefield, true))
+		return 0.0;
+	if (get_approximate_battle_length(m_battlefield) < 2)
 		return 0.0;
 
+	t_battlefield&                   battlefield = m_battlefield;
+	t_combat_creature_list::iterator iterator = battlefield.creatures_begin();
+	t_combat_creature_list::iterator end = battlefield.creatures_end();
 	double                           friendly_value = 0.0;
 	double                           enemy_value = 0.0;
-	t_combat_creature_list::iterator iterator = m_battlefield.creatures_begin();
-	t_combat_creature_list::iterator end = m_battlefield.creatures_end();
 	int                              bodies = target.get_salvageable_bodies();
 	double                           maximum = target.get_hit_points() * target.get_ai_value_per_hit() * bodies;
 
-	for (; iterator != end; iterator++)
+	for (; iterator != end; ++iterator)
 	{
 		t_combat_creature const& creature = **iterator;
 

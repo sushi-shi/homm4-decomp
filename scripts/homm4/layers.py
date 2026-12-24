@@ -9,7 +9,7 @@ from collections.abc import Iterator
 from functools import cache
 from pathlib import Path
 
-ORDER = ("layers", "core", "init", "census", "delink", "compile", "model", "compare", "match", "build", "sema", "vc6",
+ORDER = ("layers", "core", "init", "census", "delink", "compile", "cleanliness", "model", "compare", "match", "build", "sema", "vc6",
          "parity", "worktree", "cli")
 
 

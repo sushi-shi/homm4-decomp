@@ -403,8 +403,8 @@ bool t_find_nearby_space_scanner::find_nearby_space(t_adv_map_point& result, t_a
 {
 	m_map = finder.get_map();
 	m_army = &army;
-	m_result = &result;
 	m_found = false;
+	m_result = &result;
 	finder.handler_based_search(bound_handler(*this, &t_find_nearby_space_scanner::pathfinder_callback));
 	return m_found;
 }

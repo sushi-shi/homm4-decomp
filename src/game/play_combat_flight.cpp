@@ -218,7 +218,7 @@ void t_play_combat_flight::compute_next_waypoint()
 
 				if (rise * waypoint_step / middle + start.height > m_waypoint.height)
 				{
-					m_distance.height = rise * m_steps / middle;
+					m_distance.height = (top - start.height) * m_steps / middle;
 					position.height = m_distance.height * (i + 1) / m_steps + start.height;
 					m_sign.height = sign_of(m_distance.height);
 					waypoint_step = middle;

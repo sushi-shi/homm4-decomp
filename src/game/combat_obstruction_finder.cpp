@@ -7,7 +7,10 @@
 #include "battlefield_size.h"
 #include "combat_footprint.h"
 #include "direction.h"
+#include "enum_operators.h"
 #include "va.h"
+
+#include <assert.h>
 
 int const k_tile_height = 16;
 int const k_large_footprint_size = 7;
@@ -21,8 +24,8 @@ class t_potential_creature : public t_combat_object_base
 {
 public:
 	t_potential_creature(int footprint_size)
-		: m_footprint_size(footprint_size)
 	{
+		m_footprint_size = footprint_size;
 	}
 
 	virtual int  get_footprint_size() const;
@@ -113,9 +116,9 @@ void t_combat_obstruction_finder::generate_paths()
 	{
 		point = m_queue.top();
 		m_queue.pop();
-		for (int i = 0; i < k_direction_count; i++)
+		for (t_direction direction = k_direction_northeast; direction < k_direction_count; enum_incr(direction))
 		{
-			t_combat_path_point next(point + get_direction_offset(t_direction(i)));
+			t_combat_path_point next(point + get_direction_offset(direction));
 
 			if (!m_map.is_valid(next))
 				continue;
@@ -129,7 +132,7 @@ void t_combat_obstruction_finder::generate_paths()
 				continue;
 			if (data.is_obstacle || point.cost > 0)
 				cost = 2;
-			if (i & 1)
+			if (direction & 1)
 				cost += cost >> 1;
 			next.is_obstacle = data.is_obstacle;
 			next.is_off_map = data.is_off_map;
@@ -140,7 +143,7 @@ void t_combat_obstruction_finder::generate_paths()
 			next.can_land = !data.is_obstacle;
 			next.landing_point = next;
 			next.last_point = point;
-			next.direction = i;
+			next.direction = direction;
 			push(next);
 		}
 	}
@@ -237,6 +240,7 @@ void t_combat_obstruction_finder::get_path(t_map_point_2d const& point, t_combat
 
 	t_combat_path_data const* data = &m_map.get(point);
 
+	assert(data->is_reached);
 	path.push_back(t_combat_path_point(point));
 	while (data->cost > 0)
 	{

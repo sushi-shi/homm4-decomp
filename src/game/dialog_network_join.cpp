@@ -219,7 +219,7 @@ inline void t_network_join::move_selection()
 		m_selection->move(m_row_positions[m_selected_row]);
 }
 
-// Not exact: the original calls the second assignment of a counted pointer that we inline.
+// Not exact: one more call below m_selection is needed, and the limits end early as in t_network_setup::initialize.
 VA(0x006cf720, 0x6cd)
 t_network_join::t_network_join(t_window* parent)
 	: t_window(k_invisible, parent)
@@ -380,7 +380,6 @@ void t_network_join::on_close()
 	get_network_manager()->remove_message_processor(this);
 }
 
-// Not exact: the original calls the conversion of the last text, which we inline.
 VA(0x006d0970, 0x447)
 void t_network_join::join_clicked(t_button* button)
 {
@@ -407,18 +406,18 @@ void t_network_join::join_clicked(t_button* button)
 	{
 		while (name[0] == ' ')
 			name.erase(name.begin());
-		if (name.size() != 0 && name[0] != 0)
-		{
-			get_network_manager()->terminate();
-			set_config_value(k_player_name_value, name, true);
-			m_password = m_password_edit->get_text();
-			m_modal_result = 1;
-			close(true);
-			return;
-		}
 	}
-	ok_dialog(k_text_valid_player_name, true, "", false);
-	m_name_edit->begin_edit();
+	if (name.size() == 0 || name[0] == 0)
+	{
+		ok_dialog(k_text_valid_player_name, true, "", false);
+		m_name_edit->begin_edit();
+		return;
+	}
+	get_network_manager()->terminate();
+	set_config_value(k_player_name_value, name, true);
+	m_password = m_password_edit->get_text();
+	m_modal_result = 1;
+	close(true);
 }
 
 VA(0x006d0e70, 0x43)
@@ -428,7 +427,15 @@ void t_network_join::refresh_clicked(t_button* button)
 	enumerate_servers();
 }
 
-// Not exact: the original does not inline the assignment of the first empty text.
+// The field for the password belongs to the game that is selected. Evidence: select_server and create_text have it inline.
+void t_network_join::show_password(bool is_visible)
+{
+	m_password_background->set_visible(is_visible);
+	m_password_label->set_visible(is_visible);
+	m_password_edit->set_text("");
+	m_password_edit->set_visible(is_visible);
+}
+
 VA(0x006d0ec0, 0x277)
 void t_network_join::select_server(int row)
 {
@@ -441,13 +448,7 @@ void t_network_join::select_server(int row)
 		std::string   text = format_string("%s:\n%s", k_text_description.c_str(), server.description.c_str());
 
 		m_description_window->set_text(text);
-
-		bool has_password = server.has_password;
-
-		m_password_background->set_visible(has_password);
-		m_password_label->set_visible(has_password);
-		m_password_edit->set_text("");
-		m_password_edit->set_visible(has_password);
+		show_password(server.has_password);
 	}
 	else
 		m_description_window->set_text("");
@@ -679,20 +680,19 @@ void t_network_join::create_buttons()
 	m_scrollbar->set_visible(false);
 }
 
-// Not exact: the original has another unused local object with a destructor.
 VA(0x006d3cb0, 0x12ec)
 void t_network_join::create_text()
 {
-	t_help_block const&    help = get_help_block("multiplayer_join");
+	t_help_block const&     help = get_help_block("multiplayer_join");
+	t_screen_point          offset = -m_background->get_screen_rect().top_left();
 	t_counted_ptr<t_window> unused; // not used
-	t_screen_point         offset = -m_background->get_screen_rect().top_left();
+	t_screen_rect           rect;
 
 	m_text_color = t_pixel_24(0, 0, 0);
 	m_shadow_color = t_pixel_24(200, 200, 200);
 	m_selected_text_color = t_pixel_24(255, 255, 255);
 	m_selected_shadow_color = t_pixel_24(0, 0, 0);
 
-	t_screen_rect  rect;
 	t_text_window* window;
 
 	rect = m_bitmaps->find("join.game.text")->get_rect() + offset;
@@ -738,10 +738,7 @@ void t_network_join::create_text()
 	m_password_edit = new t_text_edit_window(get_font(rect.height()), rect, this, "", m_text_color);
 	m_password_edit->set_drop_shadow(true, m_shadow_color);
 	set_help(m_password_edit, help, "password");
-	m_password_background->set_visible(false);
-	m_password_label->set_visible(false);
-	m_password_edit->set_text("");
-	m_password_edit->set_visible(false);
+	show_password(false);
 }
 
 VA(0x006d4fa0, 0xc32)

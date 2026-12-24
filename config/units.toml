@@ -752,3 +752,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "paint_surface"
 source = "src/game/paint_surface.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "help_balloon"
+source = "src/game/help_balloon.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

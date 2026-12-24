@@ -2079,3 +2079,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "owned_creature_array"
 source = "src/game/owned_creature_array.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adventure_path_finder"
+source = "src/game/adventure_path_finder.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

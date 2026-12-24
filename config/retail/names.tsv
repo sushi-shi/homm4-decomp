@@ -12,6 +12,7 @@ rva	kind	unit	name
 0x430a0	function	adv_garrison	?get_castle_level@t_adv_garrison@@$4PPPPPPPM@A@BE?AW4t_town_image_level@@XZ
 0x430b0	function	adv_garrison	?get_creature_array@t_creature_array@@WEM@AEPAV1@XZ
 0x94890	function	-	?bound_handler@@YA?AV?$t_handler_1@ABUt_adv_map_point@@@@AAVt_pathfinding_subject@@P82@AEXABUt_adv_map_point@@@Z@Z
+0x96a30	function	adventure_path_finder	??1?$t_bound_handler_3@Vt_adjacent_point_pusher@?%C:\Work\game\adventure_path_finder.cpp1694922963@@ABUt_adv_map_point@@ABU3@AA_N@@UAE@XZ
 0x0b6aa0	function	-	?update_materials@t_adventure_frame@@QAEXXZ
 0xbe050	function	-	?set_in_combat@t_adventure_frame@@QAEX_N@Z
 0xc5df0	function	-	?game_over@t_adventure_frame@@QAEXW4t_game_over_result@@H_N@Z
@@ -28,6 +29,7 @@ rva	kind	unit	name
 0xe79e0	function	-	?_Tidy@?$bitset@$0PI@@std@@AAEXK@Z
 0xe9e10	function	-	?_Destroy@?$vector@Vt_carryover_artifact@@V?$allocator@Vt_carryover_artifact@@@std@@@std@@IAEXPAVt_carryover_artifact@@0@Z
 0x0e9ee0	function	-	?_Xran@?$bitset@$0EK@@std@@ABEXXZ
+0xfff20	function	adventure_path_finder	_$E50
 0x127af0	function	army	?can_be_hidden@t_army@@$4PPPPPPPM@A@BE_NXZ
 0x127ca0	function	army	?get_army@t_army@@$4PPPPPPPM@A@AEPAV1@XZ
 0x127cb0	function	army	?get_army@t_army@@$4PPPPPPPM@A@BEPBV1@XZ
@@ -237,6 +239,7 @@ rva	kind	unit	name
 0x2fce10	function	-	??_E?$t_bound_handler_1@Vt_dialog_tree_of_knowledge@@PAVt_button@@@@W7AEPAXI@Z
 0x304bc0	function	-	??_E?$t_bound_handler_1@Vt_dialog_war_institute@@PAVt_button@@@@W7AEPAXI@Z
 0x304be0	function	-	??_E?$t_bound_handler_2@Vt_dialog_war_institute@@PAVt_creature_select_window@@PAVt_creature_stack@@@@W7AEPAXI@Z
+0x305b80	function	-	?get_direction_offsets@@YAPBUt_map_point_2d@@XZ
 0x31d2f0	function	foreign_creature_array_window_controls	??_E?$t_add_3rd_handler_2@ABUt_drag_drop_validate_data@t_creature_array_window@@AA_NH@@W7AEPAXI@Z
 0x31d300	function	foreign_creature_array_window_controls	??_E?$t_add_2nd_handler_1@AAUt_split_min_max_data@t_creature_array_window@@H@@W7AEPAXI@Z
 0x31d310	function	foreign_creature_array_window_controls	??_E?$t_function_handler_2@P6AXAAUt_split_min_max_data@t_creature_array_window@@H@ZAAU12@H@@W7AEPAXI@Z
@@ -561,6 +564,11 @@ rva	kind	unit	name
 0x578e40	data	-	__real@4@3ff8a3d70a3d70a3d800
 0x57978c	data	-	??_7t_network_message_processor@@6B@
 0x579b90	data	-	??_8t_adventure_object@@7B@
+0x579da8	data	adventure_path_finder	_k_barrier_weight
+0x579dac	data	adventure_path_finder	_k_danger_weight
+0x579db0	data	adventure_path_finder	_k_path_data_version
+0x579db2	data	adventure_path_finder	_k_path_version
+0x579db4	data	adventure_path_finder	_k_path_point_version
 0x57a768	data	ai_combat_data_cache	_k_area_effect_spells
 0x57a8ec	data	-	__real@4@3ffdcccccd0000000000
 0x57a8f4	data	-	__real@4@3ffbccccccccccccd000
@@ -907,6 +915,13 @@ rva	kind	unit	name
 0x699498	data	adventure_object_memory_cache	_k_tile_size
 0x6994a0	data	-	?_Nilrefs@?$_Tree@IU?$pair@$$CBIV?$t_counted_ptr@Vt_adventure_object_memory_cache@@@@@std@@U_Kfn@?$map@IV?$t_counted_ptr@Vt_adventure_object_memory_cache@@@@U?$less@I@std@@V?$allocator@V?$t_counted_ptr@Vt_adventure_object_memory_cache@@@@@3@@2@U?$less@I@2@V?$allocator@V?$t_counted_ptr@Vt_adventure_object_memory_cache@@@@@2@@std@@1IA
 0x6994a4	data	-	?_Nil@?$_Tree@IU?$pair@$$CBIV?$t_counted_ptr@Vt_adventure_object_memory_cache@@@@@std@@U_Kfn@?$map@IV?$t_counted_ptr@Vt_adventure_object_memory_cache@@@@U?$less@I@std@@V?$allocator@V?$t_counted_ptr@Vt_adventure_object_memory_cache@@@@@3@@2@U?$less@I@2@V?$allocator@V?$t_counted_ptr@Vt_adventure_object_memory_cache@@@@@2@@std@@1PAU_Node@12@A
+0x6994b0	data	adventure_path_finder	_?marker@?1??search_to@t_adventure_path_finder@@IAEXPBUt_adv_map_point@@IV?$t_handler_2@ABUt_adventure_path_point@@AA_N@@@Z@4Vt_profile_marker@@A
+0x6994d8	data	adventure_path_finder	_?$S49@?1??search_to@t_adventure_path_finder@@IAEXPBUt_adv_map_point@@IV?$t_handler_2@ABUt_adventure_path_point@@AA_N@@@Z@4EA
+0x6994dc	data	adventure_path_finder	_?offsets@?1??check_water@t_adventure_path_finder@@IAE_NAAUt_path_step@@@Z@4PBUt_map_point_2d@@B
+0x6994e0	data	adventure_path_finder	_?$S48@?1??check_water@t_adventure_path_finder@@IAE_NAAUt_path_step@@@Z@4EA
+0x6994e4	data	adventure_path_finder	_?offsets@?1??find_enemy@@YAPAVt_army@@AAVt_adventure_map@@ABVt_adventure_enemy_marker@@Ut_adv_map_point@@ABVt_creature_array@@PAW4t_direction@@@Z@4PBUt_map_point_2d@@B
+0x6994ec	data	adventure_path_finder	_k_enemy_penalty
+0x6994f0	data	adventure_path_finder	_k_tile_size
 0x699aa0	data	ai_combat_data_cache	_k_unknown_battlefield_size_4
 0x699aa8	data	ai_combat_data_cache	_k_half_battlefield_cell
 0x699ab0	data	ai_combat_data_cache	_k_unknown_battlefield_size_2

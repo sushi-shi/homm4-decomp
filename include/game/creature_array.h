@@ -91,6 +91,10 @@ public:
 		return m_formation;
 	}
 	int             get_hero_count() const;
+	int             get_max_movement() const
+	{
+		return get_max_movement(is_boat());
+	}
 	t_ai_importance get_importance() const
 	{
 		return m_importance;

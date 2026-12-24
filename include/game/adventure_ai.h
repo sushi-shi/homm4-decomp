@@ -5,6 +5,7 @@
 #include <memory>
 
 #include "creature_array.h"
+#include "material_array.h"
 #include "town_type.h"
 
 class t_adventure_path;
@@ -18,12 +19,17 @@ class t_adv_ai_data_cache
 {
 public:
 	int   get_alignment_modifier(t_creature_array const* army, t_town_type alignment);
+	float value_lost_in_combat(t_creature_array const& attacker, t_creature_array const& defender, bool unknown);
 	float value_of_creature_swap(t_adventure_ai const& ai, t_creature_array const& left, t_creature_array const& right);
 };
 
 class t_adventure_ai
 {
 public:
+	t_material_array const& get_boat_cost() const
+	{
+		return m_boat_cost;
+	}
 	t_adventure_path const& get_current_path() const; // of the army that it moves
 	t_adv_ai_data_cache& get_cache() const
 	{
@@ -34,6 +40,7 @@ public:
 	int   get_spell_immunity_levels() const;
 	float get_ship_construction_barrier() const;
 	void  halt_movement();
+	bool  ignore_pathing_danger() const;
 	bool  impending_defeat() const;
 	bool  moving_last_army() const
 	{
@@ -45,7 +52,9 @@ public:
 	float scale_for_combat_aggression(t_player const* attacker, t_player const* defender) const;
 
 private:
-	char                        m_unknown_0[0x9c];
+	char                        m_unknown_0[0x1c];
+	t_material_array            m_boat_cost;
+	char                        m_unknown_38[0x64];
 	mutable t_adv_ai_data_cache m_cache;
 	char                        m_unknown_9d[0x20b];
 	bool                        m_moving_last_army;
@@ -66,6 +75,8 @@ private:
 	t_player*        m_player;
 };
 
+// The place of a cell in the maps of the computer player, such as t_danger_map.
+int get_map_index(t_adventure_map& map, t_adv_map_point const& point);
 // The computer player tries changes on a copy.
 std::auto_ptr<t_creature_array> ai_copy_of_creature_array(t_creature_array const& army);
 // Gives the best creatures to one of the two armies; true if it can be done. The flag tells if anything has changed.

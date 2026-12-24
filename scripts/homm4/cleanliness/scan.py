@@ -89,40 +89,19 @@ def pointee(type_):
     return type_.get_pointee() if type_.kind in (T.POINTER, T.LVALUEREFERENCE) else None
 
 
-def bases(record) -> set[str]:
-    found, open_ = set(), [record]
-    while open_:
-        for child in (open_.pop().get_definition() or record).get_children():
-            if child.kind == K.CXX_BASE_SPECIFIER and (name := bare(child.type)) not in found:
-                found.add(name)
-                open_.append(child.type.get_canonical().get_declaration())
-    return found
-
-
-def cast(cursor) -> str:
-    """What a static_cast changes."""
-    inner = [child for child in cursor.get_children() if child.kind.is_expression()]
+def needless(cursor) -> str | None:
+    """Why this cast could go: the value has the type already, or enum_operators.h has a function for the step."""
+    inner = [strip(child) for child in cursor.get_children() if child.kind.is_expression()]
     if not inner:
-        return "other"
-    source, target = strip(inner[-1]), cursor.type
-    from_, to = bare(source.type), bare(target)
-    if is_enum(target):
-        if source.kind == K.INTEGER_LITERAL:
-            return "a number as enum"
-        return "same type" if from_ == to else "enum to enum" if is_enum(source.type) else "int to enum"
-    if from_ == to:
+        return None
+    source, target = inner[-1], cursor.type
+    a, b = pointee(source.type) or source.type, pointee(target) or target
+    if bare(a) == bare(b) and a.is_const_qualified() >= b.is_const_qualified() and (pointee(source.type) is None) == (pointee(target) is None):
         return "same type"
-    if to == "void":
-        return "void"
-    if (a := pointee(source.type) or source.type) and (b := pointee(target)):
-        if bare(a) == bare(b):
-            return "same type"
-        return "to a base" if bare(b) in bases(a.get_canonical().get_declaration()) else "to a derived class"
-    if is_enum(source.type):
-        return "enum to int"
-    if target.get_canonical().kind == T.BOOL:
-        return "to bool"
-    return "float" if {from_, to} & {"float", "double"} else "between integers"
+    if is_enum(target) and source.kind == K.BINARY_OPERATOR and source.binary_operator.name in ("Add", "Sub"):
+        if any(bare(strip(part).type) == bare(target) for part in source.get_children()):
+            return "step of an enum"
+    return None
 
 
 class Scan:
@@ -168,7 +147,8 @@ class Scan:
     # casts ----------------------------------------------------------------------------------------------------------
 
     def cxx_static_cast_expr(self, cursor, above):
-        self.site("static_cast", cast(cursor), cursor)
+        if why := needless(cursor):
+            self.site("needless cast", why, cursor)
 
     def cxx_reinterpret_cast_expr(self, cursor, above):
         target = bare(cursor.type)
@@ -182,8 +162,8 @@ class Scan:
             self.site("C cast", bare(cursor.type), cursor)
 
     def cxx_functional_cast_expr(self, cursor, above):
-        if is_enum(cursor.type) or cursor.type.get_canonical().kind in NUMBERS:
-            self.site("C cast", f"{bare(cursor.type)}(x)", cursor)
+        if (is_enum(cursor.type) or cursor.type.get_canonical().kind in NUMBERS) and (why := needless(cursor)):
+            self.site("needless cast", why, cursor)
 
     # bool, enums and numbers ----------------------------------------------------------------------------------------
 

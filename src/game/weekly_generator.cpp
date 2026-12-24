@@ -244,7 +244,7 @@ VA(0x008cd090, 0xfb)
 void t_random_weekly_generator::place(t_adventure_map& map, t_adv_map_point const& point)
 {
 	t_counted_ptr<t_weekly_generator> generator;
-	t_material                        material = static_cast<t_material>(random(k_wood, k_gems));
+	t_material                        material = random(k_wood, k_gems);
 
 	generator = new t_weekly_generator(material, get_player_color());
 	copy_events(*generator, *this);

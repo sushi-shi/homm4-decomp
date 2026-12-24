@@ -909,12 +909,12 @@ VA(0x0086f5d0, 0x1d4)
 static std::string get_cost_string(t_spellbook_window_data const& data, int cost)
 {
 	if (!data.is_artifact)
-		return static_cast<std::string const&>(k_text_cost) + format_string(" %i", cost);
+		return k_text_cost.get() + format_string(" %i", cost);
 	if (data.potion_count == 0)
-		return static_cast<std::string const&>(k_text_cost) + format_string(" %i ", cost);
+		return k_text_cost.get() + format_string(" %i ", cost);
 	if (data.potion_count == 1)
-		return "1 " + static_cast<std::string const&>(k_text_potion);
-	return format_string("%i ", data.potion_count) + static_cast<std::string const&>(k_text_potions);
+		return "1 " + k_text_potion.get();
+	return format_string("%i ", data.potion_count) + k_text_potions.get();
 }
 
 // Evidence: the sides of the wand's rectangle. The debug build has the calls of width() and height() in front of the one

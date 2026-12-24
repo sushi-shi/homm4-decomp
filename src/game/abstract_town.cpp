@@ -306,7 +306,7 @@ bool t_abstract_town::read(std::streambuf& stream, t_qualified_adv_object_type c
 		m_name_is_custom = !m_name.empty();
 	else
 		m_name_is_custom = get<bool>(stream);
-	m_type = (t_town_type)get<int>(stream);
+	m_type = t_town_type(get<int>(stream));
 	read_events(stream, version);
 	if (version < 16)
 		m_ai_importance = 0;
@@ -594,7 +594,7 @@ bool t_abstract_town::read_player_color_from_map(std::streambuf& stream, int ver
 	}
 	else
 		color = k_player_gray;
-	set_initial_color((t_player_color)color);
+	set_initial_color(t_player_color(color));
 	return true;
 }
 

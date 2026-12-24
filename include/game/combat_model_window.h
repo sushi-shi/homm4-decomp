@@ -6,6 +6,7 @@
 
 #include "creature_type.h"
 #include "screen_rect.h"
+#include "town_type.h"
 #include "window.h"
 
 class t_hero;
@@ -19,6 +20,7 @@ public:
 	virtual ~t_combat_model_window();
 
 	void set(t_creature_type type);
+	void set(t_town_type town_type); // the terrain
 
 private:
 	unsigned char m_unknown_c4[0x34];

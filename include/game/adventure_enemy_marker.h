@@ -15,9 +15,11 @@
 
 class t_adventure_enemy_marker;
 class t_adventure_map;
+class t_army;
 class t_creature_array;
 
 enum t_path_search_type;
+enum t_skill_mastery;
 
 // 16 rows and 16 columns of the map.
 class t_adv_path_sector : public t_counted_object
@@ -31,9 +33,17 @@ public:
 
 	t_adv_path_sector();
 
+	bool enemies_are_marked() const
+	{
+		return m_enemies_marked;
+	}
 	t_adventure_path_data& get(int row, int column)
 	{
 		return m_data[row * k_size + column];
+	}
+	void set_enemies_marked(bool marked)
+	{
+		m_enemies_marked = marked;
 	}
 
 private:
@@ -54,6 +64,10 @@ public:
 
 		return get_sector(point, mark_enemies)->get(point.row & (t_adv_path_sector::k_size - 1),
 		                                            point.column & (t_adv_path_sector::k_size - 1));
+	}
+	void set_parent(t_adventure_enemy_marker* parent)
+	{
+		m_parent = parent;
 	}
 
 protected:
@@ -78,7 +92,20 @@ protected:
 	int                                             m_size; // in sectors
 	int                                             m_level_count;
 	t_adventure_enemy_marker*                       m_parent;
-	std::vector<t_counted_ptr<t_adv_path_sector> > m_data;
+	mutable std::vector<t_counted_ptr<t_adv_path_sector> > m_data;
+};
+
+// What mark_enemy() writes into the data of the map: the enemies as they are, or as the player sees them.
+class t_adventure_path_finder_enemy_data_view
+{
+public:
+	virtual bool compare_point(t_adventure_path_data const& data, t_adventure_path_data const& point) const = 0;
+	virtual void set_point(t_adventure_path_data& data, t_adventure_path_data const& point) const = 0;
+
+protected:
+	~t_adventure_path_finder_enemy_data_view()
+	{
+	}
 };
 
 class t_adventure_enemy_marker
@@ -86,15 +113,42 @@ class t_adventure_enemy_marker
 public:
 	t_adventure_enemy_marker(t_adventure_map& map);
 
+	void clear() // the enemies are marked anew when somebody asks for them
+	{
+		m_initialized = false;
+	}
+	t_creature_array* get_army()
+	{
+		return m_army;
+	}
+	t_creature_array const* get_army() const
+	{
+		return m_army;
+	}
 	t_adventure_path_data& get_existing_data(t_adv_map_point const& point)
 	{
 		return m_path_map.get(point, true);
+	}
+	t_adventure_map* get_map() const
+	{
+		return m_map;
+	}
+	t_path_search_type get_path_type() const
+	{
+		return m_path_type;
 	}
 	void initialize();
 	void set_army(t_creature_array* army);
 	void set_path_type(t_path_search_type type);
 
 protected:
+	friend class t_adv_path_map;
+
+	void find_blocked_directions(t_adventure_path_point const& point, t_creature_array const& army, bool at_sea,
+	                             t_adv_map_point* points, bool* blocked, bool* valid);
+	void mark_enemies(t_adv_map_point const& point, int row_count, int column_count);
+	void mark_enemy(t_army const* enemy, t_adventure_path_finder_enemy_data_view const& view, t_skill_mastery stealth);
+
 	t_creature_array*  m_army;
 	t_adv_path_map     m_path_map;
 	bool               m_initialized;

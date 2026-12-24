@@ -205,3 +205,10 @@ void t_dialog_magic_gem::cancel_click(t_button* button)
 	m_modal_result = 0;
 	close(true);
 }
+
+// Folded with t_dialog_choose_lord::close_dialog.
+void t_dialog_magic_gem::close_dialog()
+{
+	if (is_open())
+		cancel_click(0);
+}

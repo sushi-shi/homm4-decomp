@@ -450,3 +450,10 @@ void t_seminary_window::close_clicked(t_button* button)
 {
 	close(true);
 }
+
+VA(0x00840b10, 0x15)
+void t_seminary_window::close_dialog()
+{
+	if (is_open())
+		close_clicked(0);
+}

@@ -3,7 +3,6 @@
 #include "adv_tree_of_knowledge.h"
 
 #include "adventure_frame.h"
-#include "adventure_map.h"
 #include "adventure_sounds.h"
 #include "army.h"
 #include "basic_dialog.h"
@@ -27,7 +26,7 @@ namespace
 	int const k_gold_cost = 2500;
 	int const k_version = 1;
 
-	t_object_registration<t_adv_tree_of_knowledge> k_registration(k_adv_object_tree_of_knowledge);
+	t_object_registration<t_adv_tree_of_knowledge> registration(k_adv_object_tree_of_knowledge);
 }
 
 VA(0x004759c0, 0x165)

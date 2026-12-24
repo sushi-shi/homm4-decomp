@@ -26,6 +26,8 @@
 #include "va.h"
 #include "windows_game.h"
 
+#include <iostream>
+
 namespace
 {
 	int const k_map_version = 1;

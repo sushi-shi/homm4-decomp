@@ -244,6 +244,13 @@ void t_town_prison_window::close_click(t_button* button)
 	close(true);
 }
 
+// Folded with t_scenario_info_window::close_dialog.
+void t_town_prison_window::close_dialog()
+{
+	if (is_open())
+		close_click(0);
+}
+
 VA(0x008a8b50, 0x1b)
 void t_town_prison_window::portrait_clicked(t_button* button, int frame)
 {

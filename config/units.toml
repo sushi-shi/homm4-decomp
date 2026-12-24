@@ -1298,3 +1298,13 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "configuration"
 source = "src/game/configuration.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "options"
+source = "src/game/options.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "debug_message"
+source = "src/game/debug_message.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

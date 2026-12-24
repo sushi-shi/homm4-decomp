@@ -13,9 +13,9 @@ public:
 	virtual int read(void* data, unsigned long size);
 
 protected:
-	t_shared_array<char> m_data;
-	int                  m_size;
 	int                  m_position;
+	int                  m_size;
+	t_shared_array<char> m_data;
 };
 
 #endif

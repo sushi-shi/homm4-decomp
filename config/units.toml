@@ -1583,3 +1583,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "dialog_tree_of_knowledge"
 source = "src/game/dialog_tree_of_knowledge.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_war_institute"
+source = "src/game/dialog_war_institute.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

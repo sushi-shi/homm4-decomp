@@ -164,7 +164,8 @@ extern t_external_string const k_text_no_benefit;
 VA(0x0075e010, 0x228)
 std::string t_luck_object::get_balloon_help() const
 {
-	t_army* army = get_adventure_frame()->get_selected_army();
+	t_adventure_frame* frame = get_adventure_frame();
+	t_army*            army = frame->get_selected_army();
 
 	if (visited(army))
 	{

@@ -64,9 +64,9 @@ bool place_summoned_creature(t_combat_creature const& caster, t_combat_creature*
 	t_battlefield&                battlefield = caster.get_battlefield();
 	t_map_point_2d                center = caster.get_footprint_center();
 	t_map_point_2d                position;
-	t_map_point_2d_list           points;
 	t_map_point_2d_list::iterator iterator;
 	t_map_point_2d_list::iterator current;
+	t_map_point_2d_list           points;
 	int                           half_size = creature->get_half_footprint_size();
 
 	points = battlefield.get_placement_points(center, *creature, 64);
@@ -341,18 +341,13 @@ double t_summon_phantom::ai_weight(t_combat_creature const& target) const
 		return 0.0;
 
 	double damage = (target.get_damage_low() + target.get_damage_high()) * 0.5;
-	double offense = target.get_offense(false);
-	int    attacks = target.get_attacks(false) + 1;
-	double value = attacks * offense * damage * 0.5;
+	double value = (target.get_attacks(false) + 1) * damage * target.get_offense(false) * 0.5;
 
 	if (target.get_controller() == m_caster->get_controller())
 		value *= target.get_ai_melee_reduction();
 	if (battlefield.can_shoot(target) && m_caster->get_controller() == target.get_controller())
 	{
-		offense = target.get_offense(true);
-		offense *= target.get_attacks(true) + 1;
-
-		double ranged_value = offense * target.get_ai_ranged_reduction() * damage * 0.5;
+		double ranged_value = (target.get_attacks(true) + 1) * damage * target.get_offense(true) * 0.5 * target.get_ai_ranged_reduction();
 
 		if (value < ranged_value)
 			value = ranged_value;

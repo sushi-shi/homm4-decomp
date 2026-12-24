@@ -108,10 +108,11 @@ namespace
 		int                                 i;
 
 		m_type = type;
-		if (!properties.has_subtypes())
-			return;
-		for (i = 0; i < properties.get_subtype_count(); i++)
-			m_subtype_strings.push_back(t_minor_type_strings(properties, i));
+		if (properties.has_subtypes())
+		{
+			for (i = 0; i < properties.get_subtype_count(); i++)
+				m_subtype_strings.push_back(t_minor_type_strings(properties, i));
+		}
 	}
 
 	VA(0x00450420, 0x263)
@@ -159,7 +160,9 @@ namespace
 
 		for (type = static_cast<t_adv_object_type>(0); type < k_adv_object_type_count; enum_incr(type))
 			push_back(t_major_type_strings(type));
-		for (row = table->begin() + 1; row != table->end(); row++) // the first one has the titles
+		row = table->begin();
+		row++; // the titles
+		for (; row != table->end(); row++)
 		{
 			if (row->size() == 0)
 				continue;

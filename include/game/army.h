@@ -119,7 +119,7 @@ public:
 	void              ai_set_wander_direction(int direction);
 	float             ai_value() const
 	{
-		return get_creatures().ai_value();
+		return t_creature_array::ai_value();
 	}
 	void              execute_script(t_army_scriptable_event event, t_army* other_army);
 	t_creature_array& get_creatures()

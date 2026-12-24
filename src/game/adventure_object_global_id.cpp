@@ -8,7 +8,8 @@
 VA(0x004fb5a0, 0x38)
 unsigned int read_adventure_global_id(std::streambuf& stream)
 {
-	return get<int>(stream);
+	unsigned int global_id = get<int>(stream);
+	return global_id;
 }
 
 VA(0x004fb5e0, 0x3c)

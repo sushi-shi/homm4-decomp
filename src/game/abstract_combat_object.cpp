@@ -36,7 +36,7 @@ VA(0x0040f340, 0x38)
 t_map_point_2d t_combat_object_base::get_footprint_center(t_map_point_2d const& position) const
 {
 	t_map_point_2d result = position << 4;
-	int            half_size = get_footprint_size() << 3;
+	int            half_size = get_half_footprint_size();
 
 	result.row += half_size;
 	result.column += half_size;
@@ -280,5 +280,5 @@ bool t_abstract_combat_object::write_data(std::streambuf& stream) const
 VA(0x0040fba0, 0x21)
 void t_abstract_combat_object::place_during_read(t_battlefield& battlefield)
 {
-	battlefield.place_object(this, m_position);
+	battlefield.place_object(this, get_position());
 }

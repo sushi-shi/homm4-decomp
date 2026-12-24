@@ -2141,3 +2141,13 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "adventure_events_visiblity"
 source = "src/game/adventure_events_visiblity.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adventure_object_global_id"
+source = "src/game/adventure_object_global_id.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "hero_keyword_replacer"
+source = "src/game/hero_keyword_replacer.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

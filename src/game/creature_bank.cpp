@@ -541,9 +541,11 @@ int t_creature_bank::create_artifacts(int value)
 			if (count >= maximum_count)
 				continue;
 		}
+		// Retail bug: the comparison with the maximum is the wrong way round. No kind has more than its maximum, so
+		// nothing is given for the ones taken away.
 		for (i = k_reward_artifact_type_count - 1; i >= 0; i--)
 		{
-			if (k_reward_artifact_value[i] <= rest && traits.maximum[i] > counts[i])
+			if (k_reward_artifact_value[i] <= rest && traits.maximum[i] < counts[i])
 				break;
 		}
 		if (i < 0)

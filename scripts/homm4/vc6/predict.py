@@ -18,12 +18,13 @@ import argparse
 import re
 import subprocess
 from collections import Counter
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
+from contextlib import redirect_stdout
 from dataclasses import dataclass
 from typing import NamedTuple
 
 from homm4.compare import normalize
-from homm4.core import coff
+from homm4.core import coff, tables
 from homm4.sema.function import Function, Index
 from homm4.vc6 import il, trace
 
@@ -158,6 +159,26 @@ def changed(now: list[trace.Decision], then: list[trace.Decision]) -> dict[int, 
     return marks
 
 
+def alike(numbers: range, replay: Callable[[int], trace.Replay]) -> Iterator[tuple[range, trace.Replay]]:
+    """The numbers in groups with the same decisions, with one replay for each group. As long as the decisions stay the
+    same, each budget, cost and size only grows or only shrinks with the number, and so each comparison changes at most
+    once. When the same rules decide at the first and at the last of some numbers, they do at all between them."""
+    known: dict[int, trace.Replay] = {}
+
+    def at(number: int) -> trace.Replay:
+        if number not in known:
+            known[number] = replay(number)
+        return known[number]
+
+    open_ = [numbers] if numbers else []
+    while open_:
+        some = open_.pop()
+        if at(some[0]).path == at(some[-1]).path:
+            yield some, at(some[0])
+        else:
+            open_ += [some[len(some) // 2:], some[:len(some) // 2]]
+
+
 class Attempts:
     """What a function would become with a little more or less in it. `whole` is the change that gives the calls of the
     original, as far as these changes move them; of several the one that agrees best with the `marks` found without it."""
@@ -172,16 +193,14 @@ class Attempts:
         for way, (most, _) in {**WAYS, **dict.fromkeys(self.costs, CALLEE)}.items():
             self.ways[way] = []
             whole = root.function.cost if way == "tuples" else self.costs.get(way, most + 1)
-            for number in sorted(range(-most, most + 1), key=abs):
-                if not number or whole + number <= 0:
-                    continue
-                change = {way: number} if way in WAYS else {"longer": {way: number}}
-                then = trace.Replay(root, unit.known, unit.copies, **change)
+            for numbers, then in alike(range(max(-most, 1 - whole), most + 1), lambda number: trace.Replay(
+                    root, unit.known, unit.copies, **({way: number} if way in WAYS else {"longer": {way: number}}))):
                 if then.complete:
                     others = calls(then)
                     others.subtract(calls(now))
-                    self.ways[way].append(Attempt(number, changed(now.decisions, then.decisions),
-                                                  Counter({address: n for address, n in others.items() if n})))
+                    marks, others = changed(now.decisions, then.decisions), Counter({a: n for a, n in others.items() if n})
+                    self.ways[way] += [Attempt(number, marks, others) for number in numbers if number]
+            self.ways[way].sort(key=lambda one: (abs(one.number), one.number))
         movable = {address for some in self.ways.values() for one in some for address in one.calls}
         due = {address: count for address, count in more.items() if count and address in movable}
         fit = [((len(one.marks.items() ^ marks.items()), abs(one.number) * WAYS.get(way, CALLEE)[1]), one)
@@ -237,6 +256,7 @@ class Unit:
         def ours() -> list[int | str]:
             return [self.address(fixup.symbol.name) for fixup in self.sides.pairs[rva].fixups if fixup.kind == coff.REL32]
 
+        self.same = {}
         original = [place for _, kind, place, _ in self.sides.theirs[rva].fixups if kind == coff.REL32]
         only = [place for place in dict.fromkeys(original) if place not in ours() and place in self.index.functions]
         for name in {one for one in ours() if isinstance(one, str)} & self.functions.keys():
@@ -361,14 +381,10 @@ class Page:
                         f"has the same code: {self.unit.index.title(self.unit.same[name])}" for name in sorted(used)]
 
 
-def run(args: argparse.Namespace) -> int:
-    function = Function(Index(), args.target, True)
-    if not function.compiled:
-        raise SystemExit(f"[vc6] {function.name} [{function.unit}] has no source")
-    unit = Unit(function.unit, function.index)
+def show(function: Function, unit: Unit, everything: bool) -> int:
     if function.rva not in unit.roots or function.rva not in unit.sides.pairs:
         raise SystemExit(f"[vc6] the object of {function.unit} has no {function.name}")
-    page = Page(unit, function.rva, args.all)
+    page = Page(unit, function.rva, everything)
     known, cost, differ = unit.known, page.function.cost, sum(bool(row.original) for row in page.rows)
     print(f"[{page.short[page.function.name]} [{function.unit}] {function.score}%: cost {cost}, budget "
           f"{min(max(2 * cost, known.floor), known.cap)}; {len(unit.sides.theirs[function.rva].data)} bytes in the original, "
@@ -381,3 +397,28 @@ def run(args: argparse.Namespace) -> int:
           f"The calls differ at {differ} place{'s' * (differ != 1)}, {budget} of them decided by the budget."
           + " Begin with the first: later budgets depend on it." * (budget > 1))
     return int(bool(differ or page.open))
+
+
+def run(args: argparse.Namespace) -> int:
+    """Each unit is built and read once, however many of its functions are asked for."""
+    index, units, result = Index(), {}, 0
+    for target in args.target:
+        try:
+            owner = index.owner(index.rva(target))
+            function = Function(index, target, owner is None or tables.unit_of(owner) not in units)
+            if not function.compiled:
+                raise SystemExit(f"[vc6] {function.name} [{function.unit}] has no source")
+            if function.unit not in units:
+                units[function.unit] = Unit(function.unit, index)
+            if args.out:
+                args.out.mkdir(parents=True, exist_ok=True)
+                with (args.out / f"{function.rva + index.image.base:#x}.txt").open("w") as file, redirect_stdout(file):
+                    result |= show(function, units[function.unit], args.all)
+            else:
+                result |= show(function, units[function.unit], args.all)
+        except SystemExit as error:
+            if len(args.target) == 1:
+                raise
+            print(error)
+            result = 1
+    return result

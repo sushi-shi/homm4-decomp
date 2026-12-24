@@ -31,7 +31,11 @@ namespace
 	public:
 		t_portrait_window(t_screen_rect const& rect, t_creature_info_window* window, int slot);
 
+		virtual void left_button_down(t_mouse_event const& event);
 		virtual void left_button_up(t_mouse_event const& event);
+		virtual void left_double_click(t_mouse_event const& event);
+		virtual void mouse_leaving(t_window* old_window, t_window* new_window, t_mouse_event const& event);
+		virtual void mouse_move(t_mouse_event const& event);
 
 	protected:
 		void select();
@@ -63,9 +67,28 @@ t_portrait_window::t_portrait_window(t_screen_rect const& rect, t_creature_info_
 }
 
 VA(0x0064e3b0, 0x91)
+void t_portrait_window::left_button_down(t_mouse_event const& event)
+{
+	select();
+}
+
+// Folded with left_button_down.
 void t_portrait_window::left_button_up(t_mouse_event const& event)
 {
 	select();
+}
+
+// Nothing of the mouse goes on to the window behind. The next three are folded with other empty functions.
+void t_portrait_window::left_double_click(t_mouse_event const& event)
+{
+}
+
+void t_portrait_window::mouse_leaving(t_window* old_window, t_window* new_window, t_mouse_event const& event)
+{
+}
+
+void t_portrait_window::mouse_move(t_mouse_event const& event)
+{
 }
 
 void t_portrait_window::select()
@@ -90,6 +113,7 @@ t_creature_info_window::t_creature_info_window(t_screen_point const& point, t_cr
 
 	t_bitmap_layer const* rings[k_ring_rows][k_ring_columns];
 	t_bitmap_layer const* highlighted_rings[k_ring_rows][k_ring_columns];
+	t_screen_point        origin; // not used, but the debug build of 2002 constructs it here
 	std::string           name;
 	int                   row;
 	int                   column;
@@ -106,13 +130,13 @@ t_creature_info_window::t_creature_info_window(t_screen_point const& point, t_cr
 	}
 
 	t_screen_rect         portrait_rect = m_ring_bitmaps->find("portrait")->get_rect();
-	t_screen_point        origin;
+	t_screen_point        position;
+	t_screen_point        offset; // not used either
 	t_bitmap_layer const* inset = m_ring_bitmaps->find("inset");
 	t_bitmap_layer const* inset_text = m_ring_bitmaps->find("inset_text");
 	t_screen_rect         inset_rect = inset_text->get_rect() - inset->get_rect().top_left();
 	t_cached_ptr<t_font>  font = get_font(inset_rect.height());
 	t_screen_rect         number_rect = m_ring_bitmaps->find("number_text")->get_rect();
-	t_screen_point        position;
 	int                   i;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
@@ -120,28 +144,32 @@ t_creature_info_window::t_creature_info_window(t_screen_point const& point, t_cr
 		row = k_layouts[layout][i].row;
 		column = k_layouts[layout][i].column;
 
-		origin = -rings[row][column]->get_rect().top_left();
+		t_window*                   window = 0;
+		t_screen_point              ring_origin;
+		t_creature_portrait_window& portrait = m_portraits[i];
+		t_bitmap_layer const*       ring = rings[row][column];
 
-		t_window* window = new t_portrait_window(portrait_rect + position + origin, this, i);
+		ring_origin = -ring->get_rect().top_left();
+		window = new t_portrait_window(portrait_rect + position + ring_origin, this, i);
 
-		m_portraits[i].m_portrait =
+		portrait.m_portrait =
 			new t_bitmap_layer_cache_window(t_cached_ptr<t_bitmap_layer>(), t_screen_point(0, 0), window, true);
-		m_portraits[i].m_ring = new t_bitmap_layer_window(rings[row][column], position + origin, this, true);
-		m_portraits[i].m_highlighted_ring =
-			new t_bitmap_layer_window(highlighted_rings[row][column], position + origin, this, true);
-		m_portraits[i].m_highlighted_ring->set_visible(false);
-		m_portraits[i].m_inset_text =
+		portrait.m_ring = new t_bitmap_layer_window(ring, position + ring_origin, this, true);
+		portrait.m_highlighted_ring =
+			new t_bitmap_layer_window(highlighted_rings[row][column], position + ring_origin, this, true);
+		portrait.m_highlighted_ring->set_visible(false);
+		portrait.m_inset_text =
 			new t_text_window(font, inset_rect, this, "", t_pixel_24(0, 0, 0), false, false);
-		m_portraits[i].m_inset_text->set_justification(k_justify_center);
-		m_portraits[i].m_inset_text->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-		m_portraits[i].m_number_text = new t_text_window(get_font(number_rect.height()), number_rect + position + origin,
+		portrait.m_inset_text->set_center_horizontal(true);
+		portrait.m_inset_text->set_drop_shadow(true, t_pixel_24(200, 200, 200));
+		portrait.m_number_text = new t_text_window(get_font(number_rect.height()), number_rect + position + ring_origin,
 		                                                 this, "", t_pixel_24(0, 0, 0), false, false);
-		m_portraits[i].m_number_text->set_justification(k_justify_center);
-		m_portraits[i].m_number_text->set_drop_shadow(true, t_pixel_24(200, 200, 200));
+		portrait.m_number_text->set_center_horizontal(true);
+		portrait.m_number_text->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 		if (layout != k_layout_double)
-			position.x += rings[row][column]->get_rect().width();
+			position.x += ring->get_width();
 		else if (row == 0)
-			position.y += rings[row][column]->get_rect().height();
+			position.y += ring->get_rect().height();
 		else
 		{
 			position.x += m_portraits[i - 1].m_ring->get_width();
@@ -170,8 +198,10 @@ void t_creature_info_window::update()
 	{
 		for (i = 0; i < t_creature_array::k_size; i++)
 		{
-			m_portraits[i].m_portrait->set_bitmap(t_cached_ptr<t_bitmap_layer>(), false);
-			m_portraits[i].m_portrait->set_help_balloon_text("");
+			t_creature_portrait_window& portrait = m_portraits[i];
+
+			portrait.m_portrait->set_bitmap(t_cached_ptr<t_bitmap_layer>(), false);
+			portrait.m_portrait->set_help_balloon_text("");
 		}
 		set_cursor(get_cursor(false), true);
 		select_creature(-1);
@@ -179,44 +209,45 @@ void t_creature_info_window::update()
 	}
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
-		t_creature_stack const& stack = (*m_army)[i];
-		t_hero const*           hero = stack.get_const_hero();
-		std::string             help_text = stack.get_right_click_text();
+		t_creature_portrait_window& portrait = m_portraits[i];
+		t_creature_stack const&     stack = (*m_army)[i];
+		t_hero const*               hero = stack.get_hero();
+		std::string                 help_text = stack.get_right_click_text();
 
-		m_portraits[i].m_portrait->set_bitmap(stack.get_portrait(52, false), false);
+		portrait.m_portrait->set_bitmap(stack.get_portrait(52, false), false);
 		if (hero != 0)
 		{
-			m_portraits[i].m_number_text->set_text("");
+			portrait.m_number_text->set_text("");
 			name = stack.get_name(false, -1);
-			m_portraits[i].m_portrait->set_help_balloon_text(name);
-			m_portraits[i].m_portrait->set_right_click_text(help_text);
+			portrait.m_portrait->set_help_balloon_text(name);
+			portrait.m_portrait->set_right_click_text(help_text);
 		}
 		else if (stack.get_number() == 0)
 		{
-			m_portraits[i].m_portrait->set_help_balloon_text("");
-			m_portraits[i].m_portrait->set_right_click_text(help_text);
-			m_portraits[i].m_number_text->set_text("");
+			portrait.m_portrait->set_help_balloon_text("");
+			portrait.m_portrait->set_right_click_text(help_text);
+			portrait.m_number_text->set_text("");
 		}
 		else
 		{
-			if (stack.get_const_creature() == 0)
+			if (stack.get_creature() == 0)
 			{
 				name = stack.get_name(false, -1);
-				m_portraits[i].m_inset_text->set_visible(false);
+				portrait.m_inset_text->set_visible(false);
 			}
 			else if (m_scouting_level >= k_mastery_advanced)
 			{
 				name = stack.get_name(false, -1);
-				m_portraits[i].m_number_text->set_text(format_string("%i ", stack.get_number()));
+				portrait.m_number_text->set_text(format_string("%i ", stack.get_number()));
 			}
 			else
 			{
 				name = stack.get_name(false, 2);
-				m_portraits[i].m_number_text->set_font(get_font(12));
-				m_portraits[i].m_number_text->set_text(get_army_size_name(stack.get_number(), k_article_none));
+				portrait.m_number_text->set_font(get_font(12));
+				portrait.m_number_text->set_text(get_army_size_name(stack.get_number(), k_article_none));
 			}
-			m_portraits[i].m_portrait->set_help_balloon_text(name);
-			m_portraits[i].m_portrait->set_right_click_text(help_text);
+			portrait.m_portrait->set_help_balloon_text(name);
+			portrait.m_portrait->set_right_click_text(help_text);
 		}
 	}
 	if (m_selected_slot >= 0)

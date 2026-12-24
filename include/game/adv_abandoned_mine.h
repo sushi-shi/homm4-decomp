@@ -38,6 +38,7 @@ public:
 	virtual void            on_combat_end(t_army* army, t_combat_result result, t_creature_array* losses,
 	                                      t_adventure_frame* frame);
 	virtual void            on_end_turn();
+	virtual void            on_event_record_start();
 	virtual void            place(t_adventure_map& map, t_adv_map_point const& point);
 	virtual bool            preplacement(t_adventure_map& map, int player_number);
 	virtual bool            process_continuous_events(t_adventure_map& map);
@@ -48,6 +49,7 @@ public:
 	virtual bool            read_from_map(std::streambuf& stream, t_progress_handler* handler);
 	virtual void            read_postplacement(t_adventure_map& map);
 	virtual void            right_click(t_mouse_event const& event, t_adventure_frame* frame);
+	virtual void            update_state();
 	virtual bool            write(std::streambuf& stream) const;
 
 protected:

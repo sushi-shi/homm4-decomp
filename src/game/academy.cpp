@@ -29,8 +29,8 @@ VA(0x0041a320, 0x73)
 bool t_academy::are_all_heroes_ineligible(t_army* army) const
 {
 	t_creature_array& creatures = army->get_creatures();
-	t_player*         player = army->get_owner();
 	bool              has_heroes = false;
+	t_player*         player = army->get_owner();
 	bool              has_learner = false;
 	int               i;
 
@@ -70,7 +70,7 @@ float t_academy::ai_value(t_adventure_ai const& ai, t_creature_array const& army
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
-		t_hero const* hero = army[i].get_hero();
+		t_hero const* hero = army[i].get_const_hero();
 
 		if (hero == 0 || hero->has_visited(*this) || !hero->can_add_experience(army.get_owner()))
 			continue;

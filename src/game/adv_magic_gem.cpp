@@ -3,6 +3,7 @@
 #include "adv_magic_gem.h"
 
 #include "adventure_frame.h"
+#include "adventure_map.h"
 #include "adventure_sounds.h"
 #include "ai_value.h"
 #include "army.h"
@@ -36,7 +37,7 @@ static float value_of_gem(t_creature_stack const& stack, t_magic_gem_type type)
 			case k_opal_of_magic:
 				return ai_value_of_additional_spell_points(hero, 6);
 			case k_sapphire_of_health:
-				return ai_value_of_additional_hit_points(&stack, 12);
+				return ai_value_of_additional_hit_points(hero, 12);
 			case k_ruby_of_offense:
 				return ai_value_of_additional_damage(&stack, 2, 4);
 			case k_emerald_of_speed:

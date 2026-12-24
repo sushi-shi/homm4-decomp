@@ -400,6 +400,14 @@ void t_quest_origin_site::update_state()
 		m_map->record_update_event(this, false);
 }
 
+// Folded with t_creature_bank::on_event_record_start.
+void t_quest_origin_site::on_event_record_start()
+{
+	t_stationary_adventure_object::on_event_record_start();
+	if (m_map != 0 && m_map->get_saved_game_version() >= 0 && m_map->get_saved_game_version() < 54)
+		m_map->cache_adventure_object_state(this);
+}
+
 int t_quest_gate::get_version() const
 {
 	return quest_gate_details::k_version;

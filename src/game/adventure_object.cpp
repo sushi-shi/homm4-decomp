@@ -749,6 +749,10 @@ void t_adventure_object::on_end_turn()
 {
 }
 
+void t_adventure_object::on_event_record_start()
+{
+}
+
 t_adv_object_icon_type t_adventure_object::get_icon_type() const
 {
 	return k_adv_object_icon_none;

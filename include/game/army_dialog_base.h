@@ -21,8 +21,8 @@
 #include "skill_icon.h"
 #include "text_window.h"
 #include "toggle_button.h"
+#include "window.h"
 
-#include <list>
 #include <string>
 #include <vector>
 
@@ -44,7 +44,7 @@ class t_army_dialog_base : public t_bitmap_layer_window,
 {
 public:
 	// The army may be 0.
-	t_army_dialog_base(t_creature_array* creatures, t_army* army, t_adventure_frame* frame, int slot);
+	t_army_dialog_base(t_creature_array* creatures, t_army* army, t_adventure_frame* frame, int selected_slot);
 
 	virtual void accept_artifact_drag(t_drag_artifact* drag, t_drag_artifact_source* window);
 	virtual void artifact_accepted(t_drag_artifact_source* source, t_window* window);
@@ -65,6 +65,7 @@ protected:
 	void                   close_click(t_button* button);
 	virtual void           close_creature_windows();
 	t_button*              create_button(std::string const& name, t_bitmap_group* bitmaps);
+	void                   create_artifact_icons();
 	void                   create_buttons();
 	void                   create_creature_windows();
 	void                   create_hero_artifact_icons();
@@ -78,6 +79,14 @@ protected:
 	void                   formation_square(t_button* button);
 	void                   formation_tight(t_button* button);
 	virtual void           get_artifact_pile_position(t_adv_map_point& point, t_counted_ptr<t_adv_artifact_pile>& pile) = 0;
+	t_creature_array*      get_selected_army() const
+	{
+		return m_selected_army;
+	}
+	int get_selected_slot() const
+	{
+		return m_selected_slot;
+	}
 	t_stack_with_backpack* get_selected_stack()
 	{
 		if (m_selected_army == 0)
@@ -114,8 +123,6 @@ protected:
 		k_skill_rows = 5
 	};
 
-	typedef std::list<t_counted_ptr<t_window> > t_icon_list;
-
 	t_army*                                m_army;
 	t_counted_ptr<t_creature_array_window> m_army_window;
 	t_counted_ptr<t_bitmap_layer_window>   m_shots_icon;
@@ -136,7 +143,7 @@ protected:
 	t_creature_array*                      m_creatures;
 	t_counted_ptr<t_bitmap_layer_window>   m_creature_background;
 	t_counted_ptr<t_text_window>           m_creature_text;
-	t_icon_list                          m_creature_windows; // seen while no hero is selected
+	t_window_list                          m_creature_windows; // seen while no hero is selected
 	t_luck_icon_window*                    m_luck_window;
 	t_text_window*                         m_luck_text;
 	t_morale_icon_window*                  m_morale_window;
@@ -150,7 +157,7 @@ protected:
 	t_counted_ptr<t_bitmap_layer_window>   m_hero_background;
 	t_counted_ptr<t_bitmap_layer_window>   m_hero_inventory;
 	t_cached_ptr<t_bitmap_group>           m_inventory_bitmaps;
-	t_icon_list                          m_hero_windows; // seen while a hero is selected
+	t_window_list                          m_hero_windows; // seen while a hero is selected
 	t_counted_ptr<t_button>                m_hide_potions_button;
 	t_counted_ptr<t_button>                m_show_potions_button;
 	t_counted_ptr<t_bitmap_layer_window>   m_slot_highlights[k_artifact_slot_count];

@@ -215,7 +215,7 @@ public:
 	virtual bool            is_spell_active(t_spell spell) const;
 	virtual void            on_begin_turn(t_player* player, t_creature_array* army);
 	virtual void            on_end_turn(t_player* player, t_creature_array* army);
-	virtual bool            read_from_map(std::streambuf& stream);
+	virtual bool            read_from_map(std::streambuf& stream) = 0;
 	virtual void            redistribute_artifacts(t_creature_array& army, t_artifact_list& artifacts);
 	virtual t_artifact      remove_backpack(int index);
 	virtual bool            set_spell(t_spell spell, bool active);

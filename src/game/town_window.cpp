@@ -1,6 +1,8 @@
 // The window of a town.
 #include "precompiled.h"
 
+#include <assert.h>
+
 #include "town_window.h"
 
 #include "abbreviate_number.h"
@@ -153,6 +155,7 @@ namespace
 		};
 
 		g_old_music = get_music_playing();
+		assert(type >= 0 && type < k_town_type_count);
 		play_music(k_music[type]);
 	}
 
@@ -611,16 +614,7 @@ t_town_window::t_town_window(t_town* town, t_army* army, t_adventure_frame* fram
 	t_game_application::set_cursor_visible(true);
 	dialog->close(true);
 	get_network_manager()->add_message_processor(this);
-	m_town->visit_town(m_town);
-	if (m_army)
-	{
-		m_army->visit_town(m_town);
-	}
-	update_nobility_display();
-	check_for_grail();
-	m_town->check_bonus_buildings(m_army, this, true);
-	update_creature_windows();
-	update_nobility_display();
+	enter_town();
 }
 
 VA(0x008ad470, 0x55a)
@@ -1548,7 +1542,7 @@ void t_town_window::fade_in(t_town_building building, bool at_once)
 			if (at_once)
 			{
 				m_building_buttons[i]->set_visible(false);
-				if (shadow)
+				if (shadow != 0)
 					shadow->set_visible(false);
 			}
 			else
@@ -1558,7 +1552,7 @@ void t_town_window::fade_in(t_town_building building, bool at_once)
 			{
 				m_appearing_buildings.erase(i);
 				m_building_buttons[i]->set_visible(false);
-				if (shadow)
+				if (shadow != 0)
 					shadow->set_visible(false);
 			}
 		}

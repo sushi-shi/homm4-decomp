@@ -2,8 +2,6 @@
 
 #include "gateway_base.h"
 
-#include <iostream>
-
 #include "abstract_town.h"
 #include "adv_actor_model.h"
 #include "adv_object_strings.h"
@@ -27,6 +25,8 @@
 #include "streambuf_operators.h"
 #include "va.h"
 #include "windows_game.h"
+
+#include <iostream>
 
 namespace
 {

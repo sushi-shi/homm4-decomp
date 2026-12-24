@@ -5,6 +5,7 @@
 
 #include <string>
 
+#include "adventure_map.h"
 #include "bink_window.h"
 #include "bitmap_group_cache.h"
 #include "bitmap_layer.h"
@@ -93,9 +94,9 @@ t_combat_results_dialog::t_combat_results_dialog(t_window* window, t_creature_ar
 	: t_bitmap_layer_window(0, t_screen_point(0, 0), 0, true)
 {
 	m_window = window;
+	m_result = result;
 	m_is_defender = defender;
 	m_losses = losses;
-	m_result = result;
 	m_in_town = in_town;
 	for (int i = 0; i < 2; i++)
 	{
@@ -129,10 +130,12 @@ t_text_window* t_combat_results_dialog::add_text(std::string const& text, std::s
 VA(0x006aa320, 0x2f5)
 void t_combat_results_dialog::create_buttons()
 {
+	t_screen_rect       rect;
 	t_help_block const& help = get_help_block("shared");
-	t_screen_rect       rect = m_bitmaps->find("ok_button")->get_rect();
-	t_button*           button = new t_button(g_ok_button.get(), rect.top_left(), this, "");
+	t_button*           button;
 
+	rect = m_bitmaps->find("ok_button")->get_rect();
+	button = new t_button(g_ok_button.get(), rect.top_left(), this, "");
 	button->set_click_handler(bound_handler(*this, &t_combat_results_dialog::ok_clicked));
 	set_help(button, help, "ok");
 	button->add_hotkey(t_key_event(k_key_enter, 0));
@@ -147,21 +150,20 @@ static void set_creature(t_bitmap_layer_cache_window* window, t_abstract_creatur
 	window->set_right_click_text(creature->get_name(false, -1));
 }
 
-inline bool is_defense_won(t_combat_result result)
-{
-	return result >= k_combat_result_0 && defender_won(result);
-}
-
 VA(0x006aa620, 0x841)
 void t_combat_results_dialog::create_icons()
 {
-	bool                         winner = is_defense_won(m_result);
+	t_screen_point               origin(0, 0);
+	t_screen_rect                rect;
 	t_bitmap_layer*              layer;
+	t_bitmap_layer_window*       window;
 	t_bitmap_layer_cache_window* portrait;
 	t_creature_select_window*    creatures;
-	t_screen_rect                rect;
+	bool                         winner = false;
 	int                          i;
 
+	if (defender_won(m_result))
+		winner = true;
 	layer = m_bitmaps->find("winner_portrait");
 	portrait = new t_bitmap_layer_cache_window(t_cached_ptr<t_bitmap_layer>(), layer->get_rect().top_left(), this, false);
 	if (m_leaders[winner] != 0)
@@ -171,12 +173,14 @@ void t_combat_results_dialog::create_icons()
 	if (m_leaders[!winner] != 0)
 		set_creature(portrait, m_leaders[!winner], 82, true);
 	layer = m_bitmaps->find("winner_frame");
-	new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	window = new t_bitmap_layer_window(layer, origin, this, true);
 	layer = m_bitmaps->find("loser_frame");
-	new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	window = new t_bitmap_layer_window(layer, origin, this, true);
 	layer = m_bitmaps->find("winner_rings");
 	rect = layer->get_rect();
-	creatures = new t_creature_select_window(rect.top_left(), false, this);
+	origin.x = rect.left;
+	origin.y = rect.top;
+	creatures = new t_creature_select_window(origin, false, this);
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
 		if (m_losses[winner][i].get_number() != 0)
@@ -184,14 +188,17 @@ void t_combat_results_dialog::create_icons()
 	}
 	layer = m_bitmaps->find("loser_rings");
 	rect = layer->get_rect();
-	creatures = new t_creature_select_window(rect.top_left(), false, this);
+	origin.x = rect.left;
+	origin.y = rect.top;
+	creatures = new t_creature_select_window(origin, false, this);
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
 		if (m_losses[!winner][i].get_number() != 0)
 			creatures->add(&m_losses[!winner][i], true, true);
 	}
 	layer = m_bitmaps->find("cut_scene_frame");
-	new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	origin.x = origin.y = 0;
+	window = new t_bitmap_layer_window(layer, origin, this, true);
 }
 
 // Dead in retail (never used): the sounds.
@@ -238,7 +245,7 @@ void t_combat_results_dialog::create_text(t_combat_escape_data const& escape_dat
 	std::string               victor_text;
 	t_bitmap_layer*           layer = m_bitmaps->find("cut_scene");
 	t_screen_rect             rect = layer->get_rect();
-	bool                      won = !m_is_defender && attacker_won(m_result) || m_is_defender && is_defense_won(m_result);
+	bool                      won = !m_is_defender ? attacker_won(m_result) : defender_won(m_result);
 	std::string               town_name;
 	t_combat_cinematic_result cinematic;
 
@@ -362,6 +369,7 @@ void t_combat_results_dialog::initialize(t_combat_escape_data const& escape_data
 	m_bitmaps = k_bitmaps.get();
 	m_creature_bitmaps = k_creature_select_bitmaps.get();
 
+	t_screen_point  origin(0, 0);
 	t_bitmap_layer* layer = m_bitmaps->find("background");
 	t_screen_rect   rect = layer->get_rect();
 
@@ -375,7 +383,7 @@ void t_combat_results_dialog::initialize(t_combat_escape_data const& escape_data
 	layer = m_bitmaps->find("title");
 	rect = layer->get_rect();
 	m_title = new t_text_window(get_font(rect.height()), rect, this, k_text_title, t_pixel_24(0, 0, 0), false, false);
-	m_title->set_justification(k_justify_center);
+	m_title->set_center_horizontal(true);
 	m_title->set_center_vertical(true);
 	m_title->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	create_text(escape_data);

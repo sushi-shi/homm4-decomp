@@ -11,7 +11,6 @@
 #include "creature_traits.h"
 #include "format_string.h"
 #include "handler.h"
-#include "tile_size.h"
 #include "toggle_button.h"
 #include "town.h"
 

@@ -770,6 +770,22 @@ void t_adv_abandoned_mine::on_end_turn()
 	t_stationary_adventure_object::on_end_turn();
 }
 
+// Folded with t_quest_origin_site::update_state.
+void t_adv_abandoned_mine::update_state()
+{
+	t_stationary_adventure_object::update_state();
+	if (m_map != 0)
+		m_map->record_update_event(this, false);
+}
+
+// Folded with t_creature_bank::on_event_record_start.
+void t_adv_abandoned_mine::on_event_record_start()
+{
+	t_stationary_adventure_object::on_event_record_start();
+	if (m_map != 0 && m_map->get_saved_game_version() >= 0 && m_map->get_saved_game_version() < 54)
+		m_map->cache_adventure_object_state(this);
+}
+
 VA(0x00427770, 0x2e)
 float t_adv_abandoned_mine::ai_activation_value_drop(t_creature_array const& army) const
 {

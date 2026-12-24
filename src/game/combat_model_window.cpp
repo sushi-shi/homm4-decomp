@@ -4,16 +4,42 @@
 
 #include <string>
 
+#include "actor_sequence.h"
 #include "bitmap_group_cache.h"
 #include "bitmap_layer.h"
+#include "combat_actor.h"
 #include "combat_actor_model.h"
 #include "combat_actor_model_cache.h"
 #include "creature_traits.h"
 #include "format_string.h"
 #include "hero.h"
+#include "idle_processor.h"
 #include "paint_surface.h"
 #include "random.h"
 #include "va.h"
+
+// One creature of the window.
+class t_combat_actor_display : public t_unsaved_combat_actor, public t_idle_processor
+{
+public:
+	t_combat_actor_display(t_cached_ptr<t_combat_actor_model> model, t_screen_point position, t_window* window);
+
+	t_screen_point get_screen_point() const
+	{
+		return m_position;
+	}
+	virtual void on_idle();
+
+protected:
+	void invalidate();
+	void set_action(t_combat_actor_action_id action);
+
+	t_combat_actor_action_id       m_action;
+	int                            m_repeat_count; // how often the images of the action are still to be shown
+	t_screen_point                 m_position;
+	t_window*                      m_window;
+	t_cached_ptr<t_actor_sequence> m_sequences[k_combat_actor_action_count]; // those shown so far, so they stay in memory
+};
 
 namespace
 {

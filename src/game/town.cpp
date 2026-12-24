@@ -1879,7 +1879,9 @@ void t_town::display_growth_breakdown_window(t_town_building building, t_window*
 		hero = get_best_nobility_hero();
 		if (hero != 0)
 		{
-			growth *= hero->get_skill_power(k_skill_nobility) + 100;
+			int power = hero->get_skill_power(k_skill_nobility);
+
+			growth *= power + 100;
 			growth /= 100;
 			nobility_growth = growth - previous_growth;
 			needs_decimal = needs_decimal || number_needs_decimal(nobility_growth);
@@ -1945,10 +1947,10 @@ void t_town::display_growth_breakdown_window(t_town_building building, t_window*
 		                         format_string(format, grail_growth * k_creatures_per_population), "%Building", grail_name);
 	}
 
-	double             number = total_growth * k_creatures_per_population;
-	std::string const& name = number > 1.0 ? traits.plural_name : traits.name;
+	double number = total_growth * k_creatures_per_population;
 
-	label = replace_keywords(k_icon_label, "%growth", format_string(format, number), "%creatures", name);
+	label = replace_keywords(k_icon_label, "%growth", format_string(format, number), "%creatures",
+	                         number > 1.0 ? traits.plural_name : traits.name);
 
 	t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(window);
 
@@ -1964,10 +1966,12 @@ void t_town::display_growth_breakdown_window(t_town_building building, t_window*
 // Whether a number of creatures is so small, and so far from a whole number, that its first decimal counts.
 static bool number_needs_decimal(int population)
 {
+	int fraction;
+
 	if (population > 5 * k_population_scale)
 		return false;
-	population %= k_population_scale;
-	if (population < k_population_scale / 20 || population > k_population_scale - k_population_scale / 20)
+	fraction = population % k_population_scale;
+	if (fraction < k_population_scale / 20 || fraction > k_population_scale - k_population_scale / 20)
 		return false;
 	return true;
 }
@@ -2923,8 +2927,9 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 		while (count--)
 		{
 			t_town_prisoner prisoner;
+			t_hero*         hero = new t_hero;
 
-			prisoner.hero = new t_hero;
+			prisoner.hero = hero;
 			prisoner.player_number = get<int>(stream);
 			prisoner.hero->read(stream);
 			m_prisoners.push_back(prisoner);

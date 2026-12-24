@@ -29,6 +29,19 @@ public:
 	{
 		return static_cast<t_tile_visibility>(m_visibility);
 	}
+	void set_id(unsigned id)
+	{
+		m_id = id;
+	}
+	void set_mask_set(unsigned mask_set)
+	{
+		m_mask_set = mask_set;
+	}
+	void set_visibility(t_tile_visibility visibility)
+	{
+		assert(visibility >= 0 && visibility < k_tile_visibility_count);
+		m_visibility = visibility;
+	}
 
 private:
 	unsigned short m_visibility : 2;
@@ -50,10 +63,16 @@ public:
 		assert(is_valid(point));
 		return *get(point);
 	}
+	// The vector stays empty.
 	void take_transitions(t_level_map_point_2d const& point, std::vector<t_shroud_transition>& transitions)
 	{
 		assert(is_valid(point));
-		get(point)->swap(transitions);
+
+		t_copy_on_write_ptr<std::vector<t_shroud_transition> > data;
+
+		if (!transitions.empty())
+			data->swap(transitions);
+		get(point) = data;
 	}
 };
 

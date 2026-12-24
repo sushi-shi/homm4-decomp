@@ -2285,7 +2285,6 @@ unit = "creature_bank"
 source = "src/game/creature_bank.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
-
 [[unit]]
 unit = "adv_dwelling"
 source = "src/game/adv_dwelling.cpp"
@@ -2931,4 +2930,14 @@ flags = "game_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "unit_2bedc0"
 source = "src/game/dialog_learned_spells.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adventure_path_finder"
+source = "src/game/adventure_path_finder.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "transition_calculator"
+source = "src/game/transition_calculator.cpp"
 flags = "game_o2_ob2_mt_gx_gr"

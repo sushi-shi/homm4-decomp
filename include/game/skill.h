@@ -4,6 +4,8 @@
 
 #include "skill_type.h"
 
+#include <streambuf>
+
 struct t_skill
 {
 	t_skill()
@@ -18,5 +20,8 @@ struct t_skill
 	t_skill_type    type;
 	t_skill_mastery mastery;
 };
+
+bool read(std::streambuf& stream, t_skill& skill);
+bool write(std::streambuf& stream, t_skill const& skill);
 
 #endif

@@ -23,8 +23,8 @@ copied to or from, with a count. A VARIABLE is its symbol, kind (3 a value witho
     pair       line, opcode, OPERAND, OPERAND              an operation of two operands is made
 
 The operand with the larger rank is evaluated first. An OPERAND is its rank, what it is (v a variable or parameter,
-a the address of one, c the result of a call, - something else), the number of its symbol and the name of the variable or
-of the function.
+a the address of one, c the result of a call, e the value of an expression that the function uses again, l a load through
+such a value, - something else), the number of its symbol and the name of the variable or of the function.
 
 The rules stand in docs/vc6/registers.md, and `homm4 vc6 check` proves them.
 """
@@ -125,6 +125,16 @@ class Operand:
     number: int
     name: str
 
+    def hash(self, more: int = 0) -> int:
+        """The last part of the rank if so many symbols of its kind stood further in front."""
+        if self.what == "c":                # the function, and the arguments in the rest
+            return self.rank - folded(self.number) + folded(self.number + more) & 0xFFFF
+        if self.what == "e":
+            return expression_hash(self.number + more)
+        if self.what == "l":                # the value of its address, and the rest
+            return self.rank + (expression_hash(self.number + more) - expression_hash(self.number) << 8) & 0xFFFF
+        return variable_hash(self.number) if self.what == "v" else self.rank & 0xFFFF
+
 
 @dataclass(frozen=True)
 class Pair:
@@ -145,6 +155,7 @@ class Function:
     values: list[Value] = field(default_factory=list)
     bins: list[Bin] = field(default_factory=list)
     by_esp: bool = False
+    largest_step: int = 4       # of the places in the frame
     blocks: dict[int, list[tuple[int, int, int]]] = field(default_factory=dict)     # group -> factor, references, line
     kept: dict[int, int] = field(default_factory=dict)              # group without byte registers -> line that needs one
     code: list[tuple[int, int, int, list[str]]] = field(default_factory=list)       # offset, line, opcode, operands
@@ -158,6 +169,11 @@ def folded(number: int) -> int:
 def variable_hash(number: int) -> int:
     """The last part of the rank of a variable."""
     return (folded(number) << 5 | folded(number) >> 11) & 0xFFFF
+
+
+def expression_hash(number: int) -> int:
+    """The same for the value of an expression."""
+    return folded(number) << 6 & 0xFFFF
 
 
 def _numbers(text: str) -> tuple[int, ...]:
@@ -248,10 +264,10 @@ class Replay:
         pair = Pair(int(row[0]), int(row[1], 16), *(Operand(int(rank, 16), what, int(number), name.removeprefix("_"))
                                                     for rank, what, number, name in (row[2:6], row[6:10])))
         for operand in (pair.first, pair.second):
-            if operand.what == "v" and operand.rank >> 16:
-                self.count["variables ranked"] += 1
-                self.expect(operand.rank & 0xFFFF == variable_hash(operand.number),
-                            f"{operand.name} with the number {operand.number} has the hash {operand.rank & 0xFFFF:#x}")
+            if operand.what in ("v", "e") and operand.rank >> 16:
+                self.count["variables ranked" if operand.what == "v" else "values ranked"] += 1
+                self.expect(operand.rank & 0xFFFF == operand.hash(),
+                            f"{operand.name or 'a value'} with the number {operand.number} has the hash {operand.rank & 0xFFFF:#x}")
         if pair.opcode in COMMUTATIVE:
             self.count["pairs"] += 1
             self.count["pairs by hash"] += pair.first.rank >> 16 == pair.second.rank >> 16
@@ -364,6 +380,7 @@ class Replay:
 
     def bins(self, one: Function, flags: int, fixed: int, size: int) -> None:
         one.by_esp = bool(flags & (ESP_FRAME | REALIGNED))
+        one.largest_step = 8 if flags & REALIGNED else 4
         while row := self.take("bin"):
             one.bins.append(Bin(int(row[0]), int(row[1]), set(_numbers(row[2]))))
         found = frame(one.values, flags)
@@ -384,7 +401,7 @@ class Replay:
             starts = {shown[symbol] - (0 if one.by_esp else bin.bytes - value.bytes)
                       for value in map(values.get, bin.values) if (symbol := value.variable.symbol) in shown}
             if not fixed and place is not None:
-                place = -upward(bin.bytes - place, bin.bytes)
+                place = -upward(bin.bytes - place, bin.bytes, one.largest_step)
                 starts and self.expect(starts == {place}, f"bin {bin.values} at {starts}, not {place}")
             elif starts:
                 self.expect(len(starts) == 1, f"bin {bin.values} at {starts}")
@@ -392,9 +409,9 @@ class Replay:
             self.count["places"] += len(starts) > 0
 
 
-def upward(offset: int, bytes: int) -> int:
-    """The next offset that is good for a value of so many bytes."""
-    step = min(bytes, 4) if bytes != 3 else 4
+def upward(offset: int, bytes: int, largest_step: int) -> int:
+    """The next offset that is good for a value of so many bytes: a multiple of the next power of two."""
+    step = min(1 << (bytes - 1).bit_length(), largest_step)
     return (offset + step - 1) // step * step
 
 

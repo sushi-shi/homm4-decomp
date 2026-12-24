@@ -21,6 +21,8 @@ public:
 	bool read(std::streambuf& stream);
 
 private:
+	friend class t_battlefield_preset_map_in_game;
+
 	t_counted_ptr<t_battlefield_passablity_map> m_passability_map;
 	t_bitmap_group_24                           m_bitmap_group;
 };

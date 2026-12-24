@@ -132,6 +132,14 @@ public:
 	{
 		return m_shadow_screen_point;
 	}
+	t_screen_rect const& get_shadow_view_rect() const // in the cells of t_battlefield_window
+	{
+		return m_shadow_view_rect;
+	}
+	t_screen_rect const& get_view_rect() const
+	{
+		return m_view_rect;
+	}
 	bool is_fading() const
 	{
 		return m_fader.get() != 0;
@@ -155,6 +163,14 @@ public:
 	}
 	void set_screen_position(t_screen_point const& position);
 	void set_shadow_displacement(int displacement, t_battlefield const& battlefield);
+	void set_shadow_view_rect(t_screen_rect const& rect)
+	{
+		m_shadow_view_rect = rect;
+	}
+	void set_view_rect(t_screen_rect const& rect)
+	{
+		m_view_rect = rect;
+	}
 
 protected:
 	static unsigned short get_version();
@@ -171,8 +187,8 @@ private:
 	t_screen_point                       m_screen_position;
 	int                                  m_shadow_displacement;
 	t_screen_point                       m_shadow_screen_point;
-	t_screen_rect                        m_view_rect;
 	t_screen_rect                        m_shadow_view_rect;
+	t_screen_rect                        m_view_rect;
 };
 
 #endif

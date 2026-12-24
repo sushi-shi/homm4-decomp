@@ -17,6 +17,7 @@
 #include "uncopyable.h"
 
 int const k_adventure_tile_width = 64;
+int const k_adventure_tile_height = 32;
 int const k_metatile_texture_tile_size = 10;
 
 // The size of the picture of a metatile in pixels.
@@ -53,7 +54,7 @@ public:
 	{
 		assert(pos.row >= 0 && pos.row < k_metatile_texture_tile_size);
 		assert(pos.column >= 0 && pos.column < k_metatile_texture_tile_size);
-		return m_tiles[pos.row * k_metatile_texture_tile_size + pos.column];
+		return m_tiles[pos.column * k_metatile_texture_tile_size + pos.row];
 	}
 
 protected:

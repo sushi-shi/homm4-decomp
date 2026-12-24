@@ -830,13 +830,13 @@ bool t_spellbook_window::key_down(t_key_event event)
 {
 	if (event.code == k_key_page_down)
 	{
-		if (g_game_keys.page_down)
+		if (g_game_keys[k_game_key_page_down])
 			cycle_spell_tabs(false);
 		return true;
 	}
 	if (event.code == k_key_page_up)
 	{
-		if (g_game_keys.page_up)
+		if (g_game_keys[k_game_key_page_up])
 			cycle_spell_tabs(true);
 		return true;
 	}

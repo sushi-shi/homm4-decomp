@@ -379,6 +379,21 @@ source = "src/game/script_event.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "ownable_garrisonable_adv_object"
+source = "src/game/ownable_garrisonable_adv_object.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_garrison"
+source = "src/game/adv_garrison.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "abstract_town"
+source = "src/game/abstract_town.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "abstract_script_action"
 source = "src/game/abstract_script_action.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
@@ -1114,6 +1129,11 @@ source = "src/game/draw_terrain.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "map_renderer"
+source = "src/game/map_renderer.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "draw_adventure_tile"
 source = "src/game/draw_adventure_tile.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
@@ -1395,11 +1415,156 @@ source = "src/game/spellbook_window.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "unit_1ad520"
+source = "src/game/campaign_position_choice.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "campaign_file_header"
+source = "src/game/campaign_file_header.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adventure_map"
+source = "src/game/adventure_map.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "obelisk_data"
+source = "src/game/obelisk_data.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "bool_array"
+source = "src/game/bool_array.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "obelisk_reward"
+source = "src/game/obelisk_reward.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "object_registration"
+source = "src/game/object_registration.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "windows_game"
+source = "src/game/windows_game.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_file"
+source = "src/game/dialog_file.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_load_game"
+source = "src/game/dialog_load_game.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_save_game"
+source = "src/game/dialog_save_game.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "new_game_details"
+source = "src/game/new_game_details.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "scenario_info_window"
+source = "src/game/scenario_info_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_campaign_selection"
+source = "src/game/dialog_campaign_selection.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "abstract_combat_creature"
 source = "src/game/abstract_combat_creature.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "carryover_hero"
+source = "src/game/carryover_hero.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_sign"
+source = "src/game/adv_sign.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_object_deletion_marker"
+source = "src/game/adv_object_deletion_marker.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "random_monster"
+source = "src/game/random_monster.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "campaign_position_choice_dialog"
+source = "src/game/campaign_position_choice_dialog.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_magic_university"
+source = "src/game/dialog_magic_university.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_resurrect"
+source = "src/game/dialog_resurrect.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "battlefield_preset_map_cache"
+source = "src/game/battlefield_preset_map_cache.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "battlefield_preset_map_in_game"
+source = "src/game/battlefield_preset_map_in_game.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "battlefield_window"
+source = "src/game/battlefield_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_prison"
+source = "src/game/adv_prison.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "obelisk_marker"
+source = "src/game/obelisk_marker.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "combat_creature"
 source = "src/game/combat_creature.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "weekly_generator"
+source = "src/game/weekly_generator.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_windmill"
+source = "src/game/adv_windmill.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_cinematic"
+source = "src/game/dialog_cinematic.cpp"
 flags = "game_o2_ob2_mt_gx_gr"

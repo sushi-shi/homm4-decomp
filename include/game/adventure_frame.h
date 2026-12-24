@@ -11,8 +11,10 @@
 
 class t_adventure_map;
 class t_adventure_map_window;
+class t_adventure_object;
 class t_army;
 class t_button;
+class t_turn_duration_timer;
 
 enum t_game_over_result
 {
@@ -23,6 +25,7 @@ enum t_game_over_result
 class t_adventure_frame : public t_window, public t_idle_processor
 {
 public:
+	t_army*                 create_army(t_adventure_object* source, t_army* army, t_army* old_army); // puts it next to the source
 	void                    do_quit(t_button* button);
 	void                    game_over(t_game_over_result result, int team, bool unknown);
 	void                    destroy_army(t_counted_ptr<t_army> army);
@@ -30,6 +33,7 @@ public:
 	t_adventure_map*        get_map() const;
 	t_adventure_map_window* get_map_window() const;
 	t_army*                 get_selected_army() const;
+	t_counted_ptr<t_turn_duration_timer> get_turn_duration_timer() const; // 0 without a limit
 	void                    refresh_path();
 	void                    reset_pathfinder();
 	void                    select_army(t_army* army);

@@ -28,10 +28,15 @@
 #include <utility>
 #include <vector>
 
+// Functions that this file defines are linked by names that hold their access.
+#include "abstract_resource_cache.h"
 #include "external_string.h"
 #include "format_string.h"
+#include "installed_expansion.h"
 #include "keyword_replacer.h"
+#include "memory_manager.h"
 #include "operating_system_interface.h"
+#include "resource_traits.h"
 #include "score_computer.h"
 #include "simple_dialog.h"
 #include "windows_game.h"
@@ -48,17 +53,21 @@
 #include "bitmap_group.h"
 #include "bitmap_group_24.h"
 #include "bitmap_raw.h"
+#include "campaign_file.h"
+#include "campaign_file_header.h"
 #include "combat_actor_model_definition.h"
 #include "combat_castle.h"
 #include "combat_header_table.h"
 #include "combat_object_model.h"
 #include "compressed_filter.h"
 #include "convert_16_bit.h"
+#include "cross_campaign_carryover.h"
 #include "external_resource.h"
 #include "font.h"
 #include "high_scores.h"
 #include "metatile_texture.h"
 #include "overlay_adv_object_image.h"
+#include "resource_directory.h"
 #include "resource_file.h"
 #include "resource_file_dir.h"
 #include "shared_file.h"
@@ -102,6 +111,70 @@ std::string get_current_folder()
 t_creature_type get_rank_creature(int, int)
 {
 	return k_creature_none;
+}
+
+// campaign_file_header.obj also opens the campaigns that are resources by their names, and holds what a campaign takes
+// from those that were won before.
+int t_abstract_cache_base::get_load_cost()
+{
+	throw std::logic_error("get_load_cost");
+}
+
+t_abstract_resource_cache_base::t_abstract_resource_cache_base(std::string const& name)
+	: m_offset(0), m_name(name), m_data_size(0), m_is_valid(false)
+{
+}
+
+bool t_abstract_resource_cache_base::create(t_progress_handler*)
+{
+	throw std::logic_error("create");
+}
+
+bool t_abstract_resource_cache_base::find_resource(t_resource_directory const*)
+{
+	throw std::logic_error("find_resource");
+}
+
+int t_abstract_resource_cache_base::get_size()
+{
+	throw std::logic_error("get_size");
+}
+
+// The limit of the caches is made from it when the program starts.
+unsigned long get_total_physical_memory()
+{
+	return 0x10000000;
+}
+
+int get_installed_expansion()
+{
+	throw std::logic_error("get_installed_expansion");
+}
+
+char const t_resource_traits<t_cross_campaign_carryover>::prefix[] = "cross_campaign_carryover";
+
+bool add_resource_file(char const*, t_resource_directory&)
+{
+	throw std::logic_error("add_resource_file");
+}
+
+bool t_carryover_data::append(std::streambuf&)
+{
+	throw std::logic_error("append");
+}
+
+t_cross_campaign_carryover::t_cross_campaign_carryover(bool)
+{
+	throw std::logic_error("t_cross_campaign_carryover");
+}
+
+t_cross_campaign_carryover::~t_cross_campaign_carryover()
+{
+}
+
+bool t_cross_campaign_carryover::read(std::streambuf&)
+{
+	throw std::logic_error("read");
 }
 
 // sound.obj has the player next to the header of a sound, and mp3_stream.obj has Miles. No sound is played here, and
@@ -815,12 +888,134 @@ namespace
 		return true;
 	}
 
+	void show(t_scenario_cut_scene_info const& scene)
+	{
+		text("text", scene.text);
+		text("picture", get_keyword(scene.image_id));
+		text("voice", get_keyword(scene.voice_over_id));
+	}
+
+	void show(t_map_header const& header)
+	{
+		text("map name", header.name);
+		text("map description", header.description);
+		number("map version", header.version);
+		number("expansion", header.expansion);
+		number("size", header.size);
+		number("levels", header.level_count);
+		number("unknown 30", header.unknown_30);
+		number("players", header.player_count);
+		number("human players", header.human_player_count);
+		number("human teams", header.human_team_count);
+		number("difficulty", header.difficulty);
+		text("victory condition", header.victory_condition);
+		text("loss condition", header.loss_condition);
+		flag("unknown 64", header.unknown_64);
+		for (int color = 0; color < k_player_color_count; color++)
+		{
+			number("color", color);
+			flag("present", header.is_present[color]);
+			flag("can be human", header.can_be_human[color]);
+			number("alignments", header.alignments[color].to_ulong());
+			number("team", header.team[color]);
+		}
+		show(header.prologue);
+		show(header.epilogue);
+		text("carryover description", header.carryover_description);
+		flag("unknown d4", header.unknown_d4);
+	}
+
+	void show(t_campaign_position_choice const& choice)
+	{
+		flag("choice of a position", choice.is_enabled());
+		if (!choice.is_enabled())
+			return;
+		text("question", choice.get_text());
+		number("positions to choose", choice.get_maximum_count());
+		for (int i = 0; i < k_player_color_count; i++)
+		{
+			t_player_color color = t_player_color(i);
+
+			flag("can be chosen", choice.is_enabled(color));
+			if (!choice.is_enabled(color))
+				continue;
+			number("portrait", choice.get_portrait(color));
+			flag("own text", choice.has_custom_text(color));
+			text("biography", choice.get_biography(color));
+			text("hero name", choice.get_name(color));
+		}
+	}
+
+	// create_campaign_file_header reads the first bytes and opens the file by its name.
+	bool read_campaign_header(std::streambuf& stream)
+	{
+		char signature[10];
+
+		if (stream.sgetn(signature, sizeof(signature)) != sizeof(signature)
+		    || memcmp(signature, "H4CAMPAIGN", sizeof(signature)) != 0)
+			return false;
+
+		int version = get<int>(stream);
+
+		if (version < 21 || version > 22)
+			return false;
+
+		bool is_multi_scenario = get<unsigned char>(stream) != 0;
+
+		flag("campaign", is_multi_scenario);
+		if (!is_multi_scenario)
+		{
+			t_single_scenario_campaign_file_header header;
+
+			if (!header.read(stream, NULL))
+				return false;
+			show(header.get_map_header(0));
+			return true;
+		}
+
+		t_multi_scenario_campaign_file_header header;
+
+		if (!header.read(stream, NULL))
+			return false;
+		text("name", header.m_name);
+		text("description", header.m_description);
+		flag("takes from campaigns", header.m_has_carry_in);
+		number("campaigns", header.m_carry_in_campaigns.size());
+		for (int i = 0; i < header.m_carry_in_campaigns.size(); i++)
+			text("campaign name", header.m_carry_in_campaigns[i]);
+		flag("gives to campaigns", header.m_can_carry_out);
+		show(header.m_position_choice);
+		number("maps", header.get_map_count());
+		for (int map = 0; map < header.get_map_count(); map++)
+		{
+			number("length", header.get_map_data_end(map) - header.get_map_data_start(map));
+			show(header.get_map_header(map));
+		}
+		return true;
+	}
+
+	// In an archive a campaign has a version of its own in front.
+	bool read_campaign_resource(std::streambuf& stream)
+	{
+		t_campaign_file file;
+
+		if (!file.read(stream))
+			return false;
+
+		t_counted_ptr<t_memory_buffer_counted> data = file.get_data_buffer();
+
+		data->merge_buffers_for_read();
+		return read_campaign_header(*data);
+	}
+
 	struct t_reader
 	{
 		char const* kind;
 		bool (*read)(std::streambuf& stream);
 		// The first word of the names, when it is not the kind.
 		char const* prefix;
+		// The maps are packed, and what unpacks them reads ahead. How much it leaves says nothing.
+		bool        reads_ahead;
 	};
 
 	t_reader const k_readers[] = {
@@ -835,6 +1030,8 @@ namespace
 		{ "combat_header_table_cache", read_combat_header_table },
 		{ "combat_object", read_combat_object },
 		{ "font", read_font },
+		{ "game_maps", read_campaign_resource, NULL, true },
+		{ "h4c", read_campaign_header, NULL, true },
 		{ "high_scores", read_high_scores },
 		{ "layers", read_layers },
 		{ "layers_drawn", read_drawn_layers, "layers" },
@@ -875,10 +1072,10 @@ namespace
 		{
 			t_shared_ptr<std::streambuf> stream = file.get_stream(offset);
 
-			if (reader.read(*stream))
-				number("rest", skip_rest(*stream));
-			else
+			if (!reader.read(*stream))
 				fprintf(g_fields, "refused\n");
+			else if (!reader.reads_ahead)
+				number("rest", skip_rest(*stream));
 		}
 		catch (std::exception const&)
 		{

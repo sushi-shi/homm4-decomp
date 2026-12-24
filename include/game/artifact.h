@@ -29,6 +29,14 @@ public:
 
 	// The visitor gets each effect. True if it ended the visit.
 	bool            accept(t_artifact_effect_visitor& visitor) const;
+	t_artifact_effect_list const& get_effects() const
+	{
+		return m_effects;
+	}
+	bool            is_combined() const
+	{
+		return m_is_combined;
+	}
 	bool            has_effect(t_artifact_effect_type type) const;
 	bool            is_potion() const;
 	bool            is_wand() const
@@ -74,10 +82,6 @@ public:
 		m_pickup_text = text;
 	}
 
-	t_artifact_effect_list const& get_effects() const
-	{
-		return m_effects;
-	}
 	std::string get_help_text() const
 	{
 		return m_help_text;

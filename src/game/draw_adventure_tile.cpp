@@ -183,11 +183,14 @@ namespace
 	VA(0x00709820, 0x6f0)
 	inline unsigned short do_apply_lighting(unsigned short color, int light, bool is_odd_row, bool is_odd_column)
 	{
-		light += 0x100;
+		int const level_shift = 11;
+		int const remainder_shift = level_shift - 2;
 
-		int remainder = (light >> 9) & 3;
+		light += 1 << (remainder_shift - 1);
 
-		light >>= 11;
+		int remainder = (light >> remainder_shift) & 3;
+
+		light >>= level_shift;
 		switch (remainder)
 		{
 		case 1:
@@ -298,25 +301,25 @@ namespace
 		}
 
 		int          low_bits = color & g_low_bit_mask;
-		unsigned int result = (color & g_inverted_low_bit_mask) + (more & g_inverted_low_bit_mask);
+		unsigned int result = color & g_inverted_low_bit_mask;
 
-		if (result & g_overflow_mask)
+		result += more & g_inverted_low_bit_mask;
+		if ((result & g_overflow_mask) == 0)
+			return result | low_bits;
+		if (result & g_blue_overflow_mask)
 		{
-			if (result & g_blue_overflow_mask)
-			{
-				result &= g_inverted_blue_overflow_mask;
-				result |= g_blue_16_bit_mask;
-			}
-			if (result & g_green_overflow_mask)
-			{
-				result &= g_inverted_green_overflow_mask;
-				result |= g_green_16_bit_mask;
-			}
-			if (result & g_red_overflow_mask)
-			{
-				result &= g_inverted_red_overflow_mask;
-				result |= g_red_16_bit_mask;
-			}
+			result &= g_inverted_blue_overflow_mask;
+			result |= g_blue_16_bit_mask;
+		}
+		if (result & g_green_overflow_mask)
+		{
+			result &= g_inverted_green_overflow_mask;
+			result |= g_green_16_bit_mask;
+		}
+		if (result & g_red_overflow_mask)
+		{
+			result &= g_inverted_red_overflow_mask;
+			result |= g_red_16_bit_mask;
 		}
 		return result | low_bits;
 	}

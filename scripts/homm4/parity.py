@@ -15,7 +15,7 @@ from itertools import zip_longest
 from pathlib import Path
 
 from homm4.compile import cc
-from homm4.core import wine
+from homm4.core import hold, wine
 from homm4.core.project import ROOT, sources
 
 OUT = ROOT / "build/parity"
@@ -24,6 +24,7 @@ ORACLE = ROOT / "tools/target/release/homm4-oracle"
 PROGRAM = OUT / "parity.exe"
 SHOWN = 5
 TOGETHER = 4         # kinds at a time, each with one reader after the other
+LIMIT = 1200         # seconds for the largest kind on a machine that is busy with other things
 
 
 def link() -> None:
@@ -43,7 +44,7 @@ def link() -> None:
 
 
 def program(arguments: list[str], outputs: list[Path]) -> str:
-    code, text = wine.run([str(PROGRAM), *arguments], cwd=OUT, outputs=outputs)
+    code, text = wine.run([str(PROGRAM), *arguments], cwd=OUT, outputs=outputs, limit=LIMIT)
     if code:
         raise SystemExit(f"[parity] parity.exe {' '.join(arguments)}:\n{text}")
     return text
@@ -77,7 +78,10 @@ def check(kind: str, data: list[Path]) -> tuple[str, bool]:
     used = oracle("fields", kind, str(rust), *map(str, data)).splitlines()
     files.write_text("".join(f"{wine.windows(path)}\n" for path in used))
     cxx.unlink(missing_ok=True)
-    program([kind, files.name, cxx.name], [cxx])
+    try:
+        program([kind, files.name, cxx.name], [cxx])
+    except wine.WineError as error:
+        return f"[parity] {kind}: NOT COMPARED: {error}", False
     members, lines, found = compare(kind)
     if not found:
         for file in (cxx, rust, files):     # up to 1 GB
@@ -92,6 +96,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("data", nargs="+", type=Path, help="files of the game, or folders with them")
     parser.add_argument("--kind", action="append", help="only this kind; can be repeated")
     args = parser.parse_args(argv)
+    hold.refuse("`homm4 parity`", "build the unit you work on, `homm4 build --fast UNIT`, and commit it.")
     if not ORACLE.is_file():
         raise SystemExit("[parity] `cargo build --release` in tools/ makes homm4-oracle")
     link()

@@ -6,7 +6,7 @@
 #ifndef ABSTRACT_RESOURCE_CACHE_H
 #define ABSTRACT_RESOURCE_CACHE_H
 
-#include "abstract_cache.h"
+#include "cached_ptr.h"
 #include "abstract_resource_file.h"
 #include "cache_base.h"
 #include "counted_ptr.h"
@@ -16,7 +16,7 @@
 #include <string>
 
 class t_progress_handler;
-class t_resource_directory;
+struct t_resource_directory;
 
 class t_abstract_resource_cache_base : public t_cache_base
 {
@@ -32,10 +32,8 @@ protected:
 	virtual char const* get_prefix() const = 0;
 	virtual bool        read(std::streambuf& stream, t_progress_handler* handler) = 0;
 
-private:
-	bool find_resource(t_resource_directory const* directory);
+	bool                find_resource(t_resource_directory const* directory);
 
-protected:
 	t_counted_ptr<t_abstract_resource_file> m_file; // 0 until the resource is looked for
 	int                                     m_offset;
 	std::string                             m_name;

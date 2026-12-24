@@ -78,6 +78,14 @@ protected:
 		m_pitch = 0;
 		m_data_ptr = 0;
 	}
+	t_abstract_bitmap(int width, int height, int pitch, t_pixel* data_ptr)
+		: m_width(width), m_height(height), m_pitch(pitch), m_data_ptr(data_ptr)
+	{
+		assert(width > 0);
+		assert(height > 0);
+		assert(pitch >= width * sizeof(t_pixel));
+		assert(data_ptr != 0);
+	}
 
 	void init(int width, int height, int pitch, t_pixel* data_ptr)
 	{

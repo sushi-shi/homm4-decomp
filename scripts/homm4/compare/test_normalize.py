@@ -14,7 +14,10 @@ from homm4 import model
 from homm4.census import eh
 from homm4.compare import normalize, report
 from homm4.core import coff
+from homm4.core import hold
 from homm4.core.pe import Section
+
+hold.refuse("a run of the unit tests", "build the unit you work on, `homm4 build --fast UNIT`, and commit it.")
 
 BASE = 0x400000
 CALLEE, OTHER, DATA, FUNCTION = 0x2000, 0x3000, 0x9000, 0x1000
@@ -111,6 +114,27 @@ class References(unittest.TestCase):
 
     def test_recorded_fold(self):
         self.assertEqual(self.compare(callee="?folded@@YAXXZ", folds={"?folded@@YAXXZ": CALLEE}), 100.0)
+
+
+class Folds(unittest.TestCase):
+    """call callee ; ret: a row of folds.tsv is false when our body is not the one that was kept."""
+
+    def findings(self, kept: bytes) -> list[str]:
+        ours, image = Object(), Image()
+        image.put(CALLEE, kept)
+        text = ours.section(".text", b"\xe8\0\0\0\0\xc3", coff.CODE)
+        ours.fix(text, 1, ours.symbol("?other@@YAXXZ"), coff.REL32)
+        ours.symbol("?folded@@YAXXZ", text, 0, coff.FUNCTION_TYPE)
+        known = names({"?callee@@YAXXZ": CALLEE, "?other@@YAXXZ": OTHER}, {"?folded@@YAXXZ": CALLEE})
+        pair = normalize.Comparison(ours.coff, {}, known, image, {}, {})
+        pair.inventory()
+        return [kind for kind, *_ in pair.findings]
+
+    def test_equal_but_for_the_reference(self):
+        self.assertEqual(self.findings(b"\xe8\x12\x34\0\0\xc3"), ["extra"])
+
+    def test_other_instructions(self):
+        self.assertEqual(self.findings(b"\xe9\x12\x34\0\0\xc3"), ["fold", "extra"])
 
 
 class Recursion(unittest.TestCase):

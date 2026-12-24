@@ -113,7 +113,10 @@ public:
 		t_map_point_2d get_intersecting_metatile_point(int metatile_num) const
 		{
 			assert(metatile_num >= 0 && metatile_num < m_metatile_point_count);
-			return t_map_point_2d(m_metatile_points[metatile_num].row, m_metatile_points[metatile_num].column);
+
+			t_point const& point = m_metatile_points[metatile_num];
+
+			return t_map_point_2d(point.row, point.column);
 		}
 		void set_intersecting_metatile_points(std::vector<t_map_point_2d> const& points);
 

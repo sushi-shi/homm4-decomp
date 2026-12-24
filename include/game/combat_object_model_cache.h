@@ -7,7 +7,7 @@
 
 #include <string>
 
-#include "abstract_cache.h"
+#include "cached_ptr.h"
 
 class t_compound_object_model;
 

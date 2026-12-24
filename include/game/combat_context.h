@@ -32,6 +32,11 @@ public:
 	virtual ~t_combat_context();
 
 	t_adventure_frame* get_adventure_frame() const; // 0 if the combat did not begin on an adventure map
+	t_adventure_map*   get_adventure_map() const;
+	t_adv_map_point const& get_location() const
+	{
+		return m_location;
+	}
 
 	virtual bool                  unknown_04(bool unknown) const;
 	virtual bool const*           get_are_real_armies() const; // for the attacker and for the defender

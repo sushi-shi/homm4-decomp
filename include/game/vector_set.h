@@ -27,6 +27,14 @@ public:
 	{
 		return m_data.begin();
 	}
+	void clear()
+	{
+		m_data.clear();
+	}
+	bool empty() const
+	{
+		return m_data.empty();
+	}
 	const_iterator end() const
 	{
 		return m_data.end();
@@ -51,6 +59,21 @@ public:
 
 		return m_data.erase(data_first, data_last);
 	}
+	iterator erase(iterator position)
+	{
+		typename t_data::iterator begin = m_data.begin();
+
+		return m_data.erase(begin + (position - this->begin()));
+	}
+	const_iterator find(t_key const& key) const
+	{
+		const_iterator stop = end();
+		const_iterator i = lower_bound(key);
+
+		if (i != stop && key_comp()(key, *i))
+			return stop;
+		return i;
+	}
 	std::pair<iterator, bool> insert(t_key const& key)
 	{
 		iterator i = lower_bound(key);
@@ -74,6 +97,15 @@ public:
 	const_iterator lower_bound(t_key const& key) const
 	{
 		return std::lower_bound(begin(), end(), key, key_comp());
+	}
+	size_type size() const
+	{
+		return m_data.size();
+	}
+	void swap(t_vector_set& other)
+	{
+		std::swap(static_cast<t_less&>(*this), static_cast<t_less&>(other));
+		m_data.swap(other.m_data);
 	}
 
 private:

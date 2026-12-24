@@ -7,6 +7,7 @@
 #include <string>
 #include <vector>
 
+#include "bool_array.h"
 #include "hero_class.h"
 
 struct t_default_hero
@@ -33,6 +34,10 @@ public:
 	{
 		return m_portrait_use_counts[portrait_id] > 0;
 	}
+	void set_allowed_portrait_list(t_bool_array const& allowed)
+	{
+		m_allowed_portraits = allowed;
+	}
 	void use(int biography_id, int portrait_id)
 	{
 		m_portrait_use_counts[portrait_id]++;
@@ -42,10 +47,12 @@ public:
 private:
 	std::vector<int> m_portrait_use_counts;
 	std::vector<int> m_biography_use_counts;
-	char             m_unknown_20[0x10]; // which portraits the map allows
+	t_bool_array     m_allowed_portraits;
 };
 
 int            get_default_biography_id_from_portrait_id(int portrait_id);
 t_default_hero get_default_hero(int biography_id);
+std::string    get_default_name(int biography_id);
+bool           hero_allowed_by_default(int portrait_id);
 
 #endif

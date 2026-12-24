@@ -55,7 +55,7 @@ bool t_owned_scriptable_adv_object::read_from_map(std::streambuf& stream, t_prog
 			return false;
 	}
 	else
-		color = k_player_neutral;
+		color = k_player_gray;
 	m_initial_color = (t_player_color)color;
 	return version < 2 || read_events_from_map(stream, version);
 }

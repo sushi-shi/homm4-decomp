@@ -25,8 +25,8 @@ pub fn write(archives: &[Archive], files: &[loose::File], kind: &str, path: &Pat
     let mut out = BufWriter::new(File::create(path).map_err(fail)?);
     let mut sources = Vec::new();
     let mut drawn = 0;
-    // What is drawn is a second look at the same members.
-    let member = kind.strip_suffix("_drawn").unwrap_or(kind);
+    // What is drawn, and what is behind the headers of maps, is a second look at the same members.
+    let member = kind.strip_suffix("_drawn").or_else(|| kind.strip_suffix("_whole")).unwrap_or(kind);
     for archive in archives {
         if kind == "archive" {
             let mut fields = Fields(String::new());
@@ -58,7 +58,7 @@ pub fn write(archives: &[Archive], files: &[loose::File], kind: &str, path: &Pat
             sources.push(archive.path().to_owned());
         }
     }
-    for file in files.iter().filter(|file| file.kind == kind) {
+    for file in files.iter().filter(|file| file.kind == member) {
         let name = file.path().file_name().unwrap_or_default().to_string_lossy();
         write!(out, "@ {kind} {name}\n{}", fields(kind, &file.bytes()?)?).map_err(fail)?;
         sources.push(file.path().to_owned());
@@ -72,6 +72,12 @@ pub fn write(archives: &[Archive], files: &[loose::File], kind: &str, path: &Pat
 /// # Errors
 /// When there is no reader for the kind.
 pub fn fields(kind: &str, bytes: &[u8]) -> Result<String, Failure> {
+    if matches!(kind, "game_maps" | "h4c") {
+        // The game reads ahead in packed maps. How much it leaves says nothing.
+        let mut fields = Fields(String::new());
+        let taken = read(kind, &mut fields, &mut Reader::new(bytes))?;
+        return Ok(if taken { fields.0 } else { "refused\n".to_owned() });
+    }
     finish(bytes, |fields, reader| read(kind, fields, reader))
 }
 
@@ -98,8 +104,10 @@ fn read(kind: &str, fields: &mut Fields, reader: &mut Reader<'_>) -> Result<bool
         "castle" => fields.castle(reader).is_ok(),
         "combat_actor" => fields.combat_actor(reader).is_ok(),
         "combat_header_table_cache" => fields.obstacles(reader).is_ok(),
-        "game_maps" => fields.member(reader).is_ok(),
-        "h4c" => fields.campaign(reader).is_ok(),
+        "game_maps" => fields.member_headers(reader).is_ok(),
+        "game_maps_whole" => fields.member(reader).is_ok(),
+        "h4c" => fields.headers(reader).is_ok(),
+        "h4c_whole" => fields.campaign(reader).is_ok(),
         "high_scores" => fields.high_scores(reader).is_ok(),
         "palette" => fields.editor_palette(reader).is_ok(),
         "sound" => fields.sound(reader).is_ok(),

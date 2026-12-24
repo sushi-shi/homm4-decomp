@@ -125,7 +125,7 @@ inline t_screen_rect operator-(t_screen_rect const& rect, t_screen_point const& 
 
 inline t_screen_rect operator<<(t_screen_rect const& rect, int shift)
 {
-	t_screen_rect result = rect;
+	t_screen_rect result(rect);
 
 	result <<= shift;
 	return result;
@@ -133,7 +133,7 @@ inline t_screen_rect operator<<(t_screen_rect const& rect, int shift)
 
 inline t_screen_rect operator>>(t_screen_rect const& rect, int shift)
 {
-	t_screen_rect result = rect;
+	t_screen_rect result(rect);
 
 	result >>= shift;
 	return result;

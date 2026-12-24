@@ -10,7 +10,6 @@
 #include "external_string.h"
 #include "format_string.h"
 #include "handler.h"
-#include "keyword_replacer.h"
 #include "missile_type.h"
 #include "va.h"
 

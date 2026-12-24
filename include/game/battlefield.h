@@ -72,7 +72,6 @@ class t_combat_footprint;
 class t_combat_non_blocking_message_displayer;
 class t_combat_object_model_cache;
 class t_combat_path;
-struct t_combat_path_data;
 class t_combat_object_base;
 class t_combat_object_model_cache;
 class t_combat_spell;
@@ -329,8 +328,6 @@ public:
 	void                                animation_started(t_counted_animation* animation);
 	void                                begin_action(bool);
 	// The creature goes along the path. The handler is called when it has arrived.
-	bool                                begin_move(t_map_point_2d const& position);
-	bool                                begin_move(t_map_point_2d const& position, t_handler_1<t_combat_creature&> handler);
 	bool                                begin_move(t_combat_creature& creature, t_combat_path& path, t_map_point_2d destination,
 	                                               t_handler_1<t_combat_creature&> handler, t_combat_action_message const& message);
 	void                                begin_spell(t_combat_creature const* target);
@@ -348,10 +345,7 @@ public:
 	int                                 compute_terrain_height_under_object(t_abstract_combat_object const& object,
 	                                                                        t_map_point_2d const& position) const;
 	t_combat_creature*                  find_summoned_creature(t_spell spell, t_creature_type type, bool defender);
-	bool                                get_attack_angle(t_screen_point point, t_attackable_object* target, t_attack_angle& angle) const;
 	t_mouse_window*                     get_blocked_cursor() const;
-	t_mouse_window*                     get_melee_cursor(t_screen_point point, t_attackable_object* target, std::string& text);
-	t_combat_path_data const&           get_path_point(t_map_point_2d const& position) const;
 	t_combat_creature_list              get_creatures_with_casualties(t_screen_point const& point, bool, bool) const;
 	t_combat_creature_list              get_resurrection_targets(t_screen_point const& point, bool defender, t_spell spell) const;
 	bool                                object_hit_test(t_abstract_combat_object const& object, unsigned long time,

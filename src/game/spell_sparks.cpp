@@ -19,7 +19,6 @@
 #include "combat_window.h"
 #include "external_string.h"
 #include "handler.h"
-#include "keyword_replacer.h"
 #include "magic_mirror.h"
 #include "spell_actor_animation.h"
 #include "va.h"

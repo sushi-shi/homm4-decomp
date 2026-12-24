@@ -971,7 +971,6 @@ void t_network_setup::chat_entered(t_text_edit_window* window)
 	get_network_manager()->send(0, message, false, true);
 }
 
-// Not exact: the constructor of the unused object is inlined in the original.
 VA(0x006e3220, 0x16b6)
 void t_network_setup::create_text()
 {
@@ -1285,10 +1284,12 @@ bool t_network_setup::send_setup(unsigned long id)
 	return get_network_manager()->send(id, message_ptr, false, true);
 }
 
-// Not exact: the budget is nine inlined calls too small for the release of the message in front of the second return.
+// Not exact: the original inlines the release of the message in front of the second return too, and the budgets before it differ.
 VA(0x006e58f0, 0x418)
-bool t_network_setup::receive_setup(t_counted_ptr<t_network_message> message)
+bool t_network_setup::receive_setup(t_counted_ptr<t_network_message> message_ptr)
 {
+	t_network_message* message = message_ptr;
+
 	m_local_panel = 0;
 	if (!read_string16(*message, m_map_name))
 		return false;

@@ -5100,6 +5100,19 @@ void t_adventure_map::rebuild_shroud_transitions(int team)
 	}
 }
 
+// The game has only the copy in read_shroud_transition_maps.
+// Evidence: the function of this name in the 2002 build has these calls and this loop, with the other function in it.
+void t_adventure_map::rebuild_shroud_transitions()
+{
+	create_shroud_transition_maps();
+	for (int team = 0; team < k_player_color_count; team++)
+	{
+		if (m_shroud_transition_maps[team].get() == 0)
+			continue;
+		rebuild_shroud_transitions(team);
+	}
+}
+
 // After a player has changed between a human and the computer.
 VA(0x004e1980, 0x206)
 void t_adventure_map::update_shroud_transition_maps()
@@ -5180,22 +5193,15 @@ bool t_adventure_map::write_shroud_transition_maps(std::streambuf& stream) const
 VA(0x004e1e40, 0x4fb)
 bool t_adventure_map::read_shroud_transition_maps(std::streambuf& stream, int version)
 {
-	int team;
-
 	if (version < 17)
 	{
-		create_shroud_transition_maps();
-		for (team = 0; team < k_player_color_count; team++)
-		{
-			if (m_shroud_transition_maps[team].get() != 0)
-				rebuild_shroud_transitions(team);
-		}
+		rebuild_shroud_transitions();
 		return true;
 	}
 
 	std::bitset<k_player_color_count> is_present = get_bitset<k_player_color_count>(stream);
 
-	for (team = 0; team < k_player_color_count; team++)
+	for (int team = 0; team < k_player_color_count; team++)
 	{
 		if (!is_present[team])
 			continue;

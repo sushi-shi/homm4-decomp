@@ -157,11 +157,32 @@ The number of bytes narrows a missing statement down, for locals of four bytes:
 | `x++`, `x += 5` | 9 |
 | `if (x)` | 6 |
 | the jump of an `else` | 2 |
+| `int const k = 5`, even when each use is folded | 7 |
+| an early `return;`, `return false;` or `return 5;`, 3 more if the end is more than 127 bytes away | 2, 4 or 7 |
+| `x = c ? a : b` instead of `if` and `else` | 6 more, for a temporary |
 
-Each mention of a local that lies more than 0x80 bytes from EBP takes 3 bytes more. Its place comes from a hash of its name and
-from all other locals, not from the order of the declarations. So 3, 6 or 9 bytes can be only the name of a variable; a
-difference that 3 does not divide is a statement, a type or the length of a jump. In `t_bitmap_layer_16::copy`, 10 bytes in front
+A single byte is a register. `add`, `sub`, `and` and `cmp` with a constant above 127, and loads and stores of a global, take
+one byte less with EAX, and each load takes the next of EAX, ECX and EDX. So one load more or less changes such instructions
+further down by a byte. In `compute_rows` of `scale_bitmap`, 5 bytes in one stretch and 3 in the next were one copy of an
+`int` in front of both, `int fraction = start_fraction;`. In the release build that copy leaves no instruction, but it
+decides which registers the loop uses.
+
+Each mention of a local that lies more than 0x80 bytes from EBP takes 3 bytes more. Its place comes from its name:
+
+- The scopes of a function follow each other in the order of the source, an inner one behind the one that holds it. The
+  variable of a `for` belongs to the scope around the loop.
+- In a scope the locals are sorted into 16 buckets. With `h = (h >> 4) + 4 * h + c` over the characters of the name, the
+  bucket is `((h >> 16) ^ (h & 0xffff)) % 16`. In one bucket the local declared last comes first.
+- Temporaries come behind the locals.
+
+So 3, 6 or 9 bytes can be only the name of a variable; a difference that 3 does not divide is a statement, a type or the
+length of a jump. In `t_bitmap_layer_16::copy`, 10 bytes in front
 of a `memset` were `dest_shift = 0;`. A loop further down had 14 bytes more there; with its two branches exchanged it was 15.
+
+The gaps between calls name some statements by themselves. `if (!f(x)) return false;` in a function that has one local with a
+destructor gives a gap of 0x1c from `f` to the destructor and one of 0x14 from there to a call like `m_x.swap(y)`, or 0x17
+with `this` far from EBP. In `t_stack_with_backpack::read_from_map` these two gaps showed a call of the function of the base
+class, which only returns true and leaves nothing in the release code but other decisions of the inliner.
 
 - The debug build is older than Complete. A difference can be a real change, and then the release code decides.
 - Offsets do not name what is called, nor show constants, offsets of members or the direction of a comparison.

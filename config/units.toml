@@ -2104,3 +2104,23 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "adv_shrine"
 source = "src/game/adv_shrine.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_blacksmith"
+source = "src/game/adv_blacksmith.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_subterranean_gate"
+source = "src/game/adv_subterranean_gate.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_object_icon_type"
+source = "src/game/adv_object_icon_type.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_object_list_image"
+source = "src/game/adv_object_list_image.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

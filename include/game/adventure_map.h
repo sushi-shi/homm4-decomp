@@ -43,6 +43,7 @@
 #include "vector_set.h"
 
 class t_adv_ferry;
+class t_adv_subterranean_gate;
 class t_adv_magi_eye;
 class t_adv_obelisk;
 class t_adv_shipyard;
@@ -230,6 +231,9 @@ public:
 	void            remove(t_town* town);
 	void            remove_caravan(t_counted_ptr<t_caravan> caravan);
 	// The ones that the fewest mage guilds have.
+	void add_subterranean_gate(t_counted_ptr<t_adv_subterranean_gate> gate);
+	std::vector<t_counted_ptr<t_adv_subterranean_gate> > const& get_subterranean_gates();
+	void remove_subterranean_gate(t_counted_ptr<t_adv_subterranean_gate> const& gate);
 	void add_ferry(t_counted_const_ptr<t_adv_ferry> const& ferry);
 	// The ferries between which an army can travel.
 	std::vector<t_counted_const_ptr<t_adv_ferry> > get_ferries_in_group(t_counted_const_ptr<t_adv_ferry> ferry) const;
@@ -296,6 +300,10 @@ public:
 	t_campaign_file_ref const& get_file_ref() const
 	{
 		return m_campaign;
+	}
+	t_artifact_set const& get_allowed_artifacts() const
+	{
+		return m_allowed_artifacts;
 	}
 	t_artifact_type             get_random_artifact(t_artifact_level level);
 	t_artifact_type             get_random_potion();

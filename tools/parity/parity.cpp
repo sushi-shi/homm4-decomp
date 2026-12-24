@@ -891,8 +891,8 @@ namespace
 	void show(t_scenario_cut_scene_info const& scene)
 	{
 		text("text", scene.text);
-		number("picture", scene.image_id);
-		number("voice", scene.voice_over_id);
+		text("picture", get_keyword(scene.image_id));
+		text("voice", get_keyword(scene.voice_over_id));
 	}
 
 	void show(t_map_header const& header)
@@ -1014,6 +1014,8 @@ namespace
 		bool (*read)(std::streambuf& stream);
 		// The first word of the names, when it is not the kind.
 		char const* prefix;
+		// The maps are packed, and what unpacks them reads ahead. How much it leaves says nothing.
+		bool        reads_ahead;
 	};
 
 	t_reader const k_readers[] = {
@@ -1028,8 +1030,8 @@ namespace
 		{ "combat_header_table_cache", read_combat_header_table },
 		{ "combat_object", read_combat_object },
 		{ "font", read_font },
-		{ "game_maps", read_campaign_resource },
-		{ "h4c", read_campaign_header },
+		{ "game_maps", read_campaign_resource, NULL, true },
+		{ "h4c", read_campaign_header, NULL, true },
 		{ "high_scores", read_high_scores },
 		{ "layers", read_layers },
 		{ "layers_drawn", read_drawn_layers, "layers" },
@@ -1070,10 +1072,10 @@ namespace
 		{
 			t_shared_ptr<std::streambuf> stream = file.get_stream(offset);
 
-			if (reader.read(*stream))
-				number("rest", skip_rest(*stream));
-			else
+			if (!reader.read(*stream))
 				fprintf(g_fields, "refused\n");
+			else if (!reader.reads_ahead)
+				number("rest", skip_rest(*stream));
 		}
 		catch (std::exception const&)
 		{

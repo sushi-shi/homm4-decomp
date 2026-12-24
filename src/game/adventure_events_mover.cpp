@@ -19,7 +19,7 @@ t_adventure_event_mover::t_adventure_event_mover()
 }
 
 VA(0x0049ab40, 0x263)
-t_adventure_event_mover::t_adventure_event_mover(t_army* army, t_adventure_path const& path, bool unknown,
+t_adventure_event_mover::t_adventure_event_mover(t_army* army, t_adventure_path const& path, bool only_today,
                                                  t_adv_map_point start)
 	: t_adventure_event_base(k_adventure_event_mover)
 {
@@ -34,7 +34,7 @@ t_adventure_event_mover::t_adventure_event_mover(t_army* army, t_adventure_path 
 		m_direction = army->get_direction();
 		m_last_direction = m_path[m_path.size() - 1].direction;
 	}
-	m_unknown_34 = unknown;
+	m_unknown_34 = only_today;
 }
 
 VA(0x0049ade0, 0x28)

@@ -154,7 +154,7 @@ bool t_luck_object::visited(t_army const* army) const
 }
 
 VA(0x0075dff0, 0x1a)
-float t_luck_object::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int unknown) const
+float t_luck_object::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
 {
 	return ai_value_of_luck_change(army, get_type(), m_bonus);
 }
@@ -228,7 +228,7 @@ void t_morale_object::add_icons(t_basic_dialog* dialog)
 }
 
 VA(0x0075e580, 0x1a)
-float t_morale_object::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int unknown) const
+float t_morale_object::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
 {
 	return ai_value_of_morale_change(army, get_type(), m_bonus);
 }
@@ -248,7 +248,7 @@ void t_adv_blattner_stone::add_icons(t_basic_dialog* dialog)
 }
 
 VA(0x0075e610, 0x3d)
-float t_adv_blattner_stone::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int unknown) const
+float t_adv_blattner_stone::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
 {
 	return ai_value_of_morale_change(army, get_type(), m_bonus) + ai_value_of_luck_change(army, get_type(), m_bonus);
 }
@@ -280,7 +280,7 @@ void t_adv_idol_of_fortune::add_icons(t_basic_dialog* dialog)
 }
 
 VA(0x0075e720, 0x43)
-float t_adv_idol_of_fortune::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int unknown) const
+float t_adv_idol_of_fortune::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
 {
 	return (ai_value_of_morale_change(army, get_type(), m_bonus) + ai_value_of_luck_change(army, get_type(), m_bonus)) * 0.5f;
 }

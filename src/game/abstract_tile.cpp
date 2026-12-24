@@ -7,6 +7,7 @@
 #include "old_terrain_type.h"
 #include "skill_type.h"
 #include "streambuf_operators.h"
+#include "tile_size.h"
 #include "va.h"
 
 namespace
@@ -101,11 +102,13 @@ void t_abstract_tile::set_anti_stealth(int player_number, t_skill_mastery level)
 	if (player_number < 0)
 		player_number = k_player_count;
 
-	int           shift = player_number * k_visibility_bits;
-	unsigned char state = (m_visibility_data >> shift) & k_visibility_mask;
+	player_number *= k_visibility_bits;
+
+	int state = (m_visibility_data >> player_number) & k_visibility_mask;
 
 	if (state >= k_tile_visible)
-		m_visibility_data = (m_visibility_data & ~(k_visibility_mask << shift)) | ((level + k_tile_visible + 1) << shift);
+		m_visibility_data = (m_visibility_data & ~(k_visibility_mask << player_number))
+		                    | ((level + k_tile_visible + 1) << player_number);
 }
 
 VA(0x004136f0, 0x4d)
@@ -121,9 +124,10 @@ void t_abstract_tile::set_visibility(int player_number, t_tile_visibility visibi
 	if (visibility >= k_tile_visible)
 		state = anti_stealth + k_tile_visible + 1;
 
-	int shift = player_number * k_visibility_bits;
-
-	m_visibility_data = (data & ~(k_visibility_mask << shift)) | (state << shift);
+	player_number *= k_visibility_bits;
+	data &= ~(k_visibility_mask << player_number);
+	data |= state << player_number;
+	m_visibility_data = data;
 }
 
 VA(0x00413740, 0x3e3)
@@ -175,8 +179,8 @@ bool t_abstract_tile::read(std::streambuf& stream, int version)
 	t_terrain_type                    terrain;
 	int                               terrain_subtype;
 	t_road_type                       road_type;
-	t_rock_terrain_type               rock_terrain_type = k_rock_none;
-	bool                              has_rock_terrain_transition = false;
+	t_rock_terrain_type               rock_terrain_type;
+	bool                              has_rock_terrain_transition;
 	unsigned long                     visibility_data;
 	std::vector<t_terrain_transition> terrain_transitions;
 	std::vector<t_road_transition>    road_transitions;
@@ -192,6 +196,11 @@ bool t_abstract_tile::read(std::streambuf& stream, int version)
 			rock_terrain_type
 			    = validate_range(static_cast<t_rock_terrain_type>(get<unsigned char>(stream)), 0, k_rock_terrain_count);
 			has_rock_terrain_transition = get<unsigned char>(stream) != 0;
+		}
+		else
+		{
+			rock_terrain_type = k_rock_none;
+			has_rock_terrain_transition = false;
 		}
 		visibility_data = read_visibility_data(stream, version);
 

@@ -14,16 +14,6 @@
 #include "text_window.h"
 #include "va.h"
 
-namespace
-{
-	t_screen_rect get_window_rect(t_adventure_frame const& frame)
-	{
-		if (frame.get_parent()->get_width() == 800)
-			return t_screen_rect(25, 25, 200, 200);
-		return t_screen_rect(70, 25, 300, 225);
-	}
-}
-
 VA(0x008c8f00, 0x30c)
 t_turn_duration_timer::t_turn_duration_timer(t_adventure_frame* frame)
 	: t_idle_processor(0, 250), m_frame(frame), m_seconds(0), m_suspend_count(0)
@@ -33,7 +23,8 @@ t_turn_duration_timer::t_turn_duration_timer(t_adventure_frame* frame)
 	m_map = frame->get_map();
 	m_last_time = get_time();
 
-	t_screen_rect rect = get_window_rect(*frame);
+	t_screen_rect const& rect = frame->get_parent()->get_width() == 800 ? t_screen_rect(25, 25, 200, 200)
+	                                                                    : t_screen_rect(70, 25, 300, 225);
 
 	m_window = new t_text_window(get_font(rect.height()), rect, frame->get_map_window(), "", t_pixel_24(0, 0, 0), false, false);
 	m_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));

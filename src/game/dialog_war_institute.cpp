@@ -8,7 +8,6 @@
 #include "army.h"
 #include "bitmap_group_cache.h"
 #include "bitmap_layer_window.h"
-#include "blacksmith_window.h"
 #include "button_cache.h"
 #include "creature_select_window.h"
 #include "external_string.h"
@@ -22,6 +21,8 @@
 #include "text_window.h"
 
 #include "va.h"
+
+extern t_external_string const k_hotkey_buy;
 
 static int const k_price = 2000;
 

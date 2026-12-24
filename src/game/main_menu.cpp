@@ -834,7 +834,7 @@ void t_main_menu::start_scenario()
 	start_new_game(false);
 }
 
-// Not exact: the pointer to the carried data is converted in the original; it is probably one to const.
+// Not exact: the pointer to the carried data is one to const in the original.
 VA(0x0076ec60, 0x691)
 void t_main_menu::start_tutorial()
 {
@@ -888,7 +888,7 @@ void t_main_menu::start_tutorial()
 	launch_game(map);
 }
 
-// Not exact: the pointer to the carried data is converted in the original; it is probably one to const.
+// Not exact: the pointer to the carried data is one to const in the original.
 VA(0x0076f320, 0x2ee)
 bool start_new_campaign(t_counted_ptr<t_adventure_map>& map, t_expansion_version version)
 {
@@ -932,6 +932,7 @@ void t_main_menu::launch_game(t_counted_ptr<t_adventure_map> map)
 	launch_new_game(map);
 }
 
+// Not exact: the original calls set_selected in the locker's constructor and inlines it in the destructor; ours calls it in both.
 VA(0x0076f7a0, 0x1a3)
 void t_main_menu::start_new_game(bool unknown)
 {
@@ -948,7 +949,7 @@ void t_main_menu::start_new_game(bool unknown)
 	launch_game(map);
 }
 
-// Not exact: the inlined t_progress_handler::set_maximum compares its operands the other way round.
+// Not exact: the pointer to the carried data is one to const in the original.
 VA(0x0076f950, 0x57b)
 t_counted_ptr<t_adventure_map> read_game_file(t_window* parent, t_campaign_file_header& header,
                                               t_campaign_file_ref const& file, int scenario, t_difficulty difficulty,
@@ -1194,7 +1195,7 @@ t_counted_ptr<t_adventure_map> read_restarted_game(t_window* parent, t_adventure
 	                      map->get_turn_duration_index(), map->get_carry_in_data(), map->guards_can_move(), false);
 }
 
-// Not exact: the pointer to the carried data is converted in the original; it is probably one to const.
+// Not exact: the pointer to the carried data is one to const in the original.
 VA(0x00771070, 0x6d1)
 t_counted_ptr<t_adventure_map> read_next_scenario(t_window* parent, t_adventure_map& map, bool* is_finished)
 {
@@ -1288,6 +1289,7 @@ void launch_saved_game(t_counted_ptr<t_adventure_map> map)
 	frame->start_saved_game();
 }
 
+// Not exact: the budgets of the locker differ, as in start_new_game.
 VA(0x00771850, 0x1f7)
 void t_main_menu::load_game_clicked(t_button* button)
 {
@@ -1482,7 +1484,7 @@ void t_main_menu::host_game(bool is_lan)
 	net_host(result == t_host_game::k_result_new_game);
 }
 
-// Not exact: the pointer to the carried data is converted in the original; it is probably one to const.
+// Not exact: the pointer to the carried data is one to const in the original.
 VA(0x00772a20, 0xb91)
 void t_main_menu::net_host(bool is_new_game)
 {

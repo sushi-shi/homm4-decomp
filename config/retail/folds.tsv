@@ -869,6 +869,8 @@ rva	name	reason
 0x675a0	??_G?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_boolean_expression_type@@@std@@QAEPAXI@Z	equal bodies and references; the copy that was kept stands in adv_object_type
 0x675a0	??_G?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_numeric_expression_type@@@std@@QAEPAXI@Z	equal bodies and references; the copy that was kept stands in adv_object_type
 0x675a0	??_G?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N@std@@QAEPAXI@Z	equal bodies and references; the copy that was kept stands in adv_object_type
+0x675a0	??_Gt_player_setup@@QAEPAXI@Z	equal bodies and references; the copy that was kept stands in battlefield
+0x675a0	??_Gt_unknown_item@t_network_setup@@QAEPAXI@Z	equal bodies and references; the copy that was kept stands in battlefield
 0x67ed0	?get_subimage_count@t_adventure_spell_effect@@UBEHXZ	equal bodies and references; the copy that was kept stands in adv_prison
 0x67ed0	?get_version@t_beastmaster_hut@@UBEHXZ	returns 1; the copy that was kept stands in adv_prison
 0x6f3c0	?size@?$vector@Ut_gate_pair@?%C:\Work\game\adv_subterranean_gate.cpp168559516@@V?$allocator@Ut_gate_pair@?%C:\Work\game\adv_subterranean_gate.cpp168559516@@@std@@@std@@QBEIXZ	equal bodies and references; the copy that was kept stands in adv_subterranean_gate

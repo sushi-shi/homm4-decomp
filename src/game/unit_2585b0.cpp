@@ -2,6 +2,7 @@
 
 #include "cross_campaign_carryover.h"
 
+#include "compression.h"
 #include "resource_traits.h"
 #include "streambuf_operators.h"
 
@@ -13,6 +14,9 @@ DATA(0x009857c0)
 char const t_resource_traits<t_cross_campaign_carryover>::prefix[] = "cross_campaign_carryover";
 DATA(0x009857dc)
 char const t_resource_traits<t_cross_campaign_carryover>::extension[] = "ccc";
+
+DATA(0x009857e0)
+long const k_carryover_compression = k_default_compression;
 
 DATA(0x00a65034)
 static unsigned short g_version = 1;

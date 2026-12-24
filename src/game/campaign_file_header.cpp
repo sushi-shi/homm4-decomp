@@ -293,7 +293,7 @@ bool t_single_scenario_campaign_file_header::has_been_completed() const
 }
 
 VA(0x005a9330, 0xa5)
-bool t_single_scenario_campaign_file_header::has_required_campaigns(std::vector<std::string>& missing) const
+bool t_single_scenario_campaign_file_header::has_required_campaigns(t_string_vector& missing) const
 {
 	missing.clear();
 	return true;
@@ -511,7 +511,7 @@ bool t_multi_scenario_campaign_file_header::read(std::streambuf& stream, t_progr
 
 // Lists the campaigns that must be won before this one.
 VA(0x005aa330, 0x249)
-bool t_multi_scenario_campaign_file_header::has_required_campaigns(std::vector<std::string>& missing) const
+bool t_multi_scenario_campaign_file_header::has_required_campaigns(t_string_vector& missing) const
 {
 	missing.clear();
 	if (!m_has_carry_in)
@@ -628,7 +628,7 @@ void t_multi_scenario_campaign_file_header::save_carryover_data(t_counted_ptr<t_
 			entry = &new_entry;
 			new_entry.m_name = name;
 			new_entry.m_date = time(0);
-			new_entry.m_compression = k_default_compression;
+			new_entry.m_compression = k_carryover_compression;
 			directory.add(new_entry);
 		}
 		else
@@ -640,7 +640,7 @@ void t_multi_scenario_campaign_file_header::save_carryover_data(t_counted_ptr<t_
 		t_memory_buffer buffer;
 
 		{
-			t_deflate_filter           filter(buffer);
+			t_deflate_filter           filter(buffer, k_carryover_compression);
 			t_cross_campaign_carryover carryover(m_can_carry_out);
 
 			if (m_can_carry_out && !data->write_without_scores(*carryover.get_data_buffer()))

@@ -242,13 +242,21 @@ void t_ai_combat_data_cache::generate_attack_angles(t_combat_creature const& cre
 	t_map_point_2d                 vector;
 	t_map_point_2d                 position;
 	t_map_point_2d                 center;
+	t_map_point_2d                 start;
+	t_map_point_2d                 offset;
 	t_combat_object_list::iterator iter;
 
 	if (target.is_gate())
 		range = 0;
 
-	int start = -creature.get_footprint_size();
+	t_map_point_2d half_footprint;
+
+	start.row = start.column = -creature.get_footprint_size();
+
 	int half_size = creature.get_half_footprint_size();
+
+	half_footprint.row = half_size;
+	half_footprint.column = half_size;
 
 	for (iter = objects.begin(); iter != objects.end(); ++iter)
 	{
@@ -265,8 +273,9 @@ void t_ai_combat_data_cache::generate_attack_angles(t_combat_creature const& cre
 		{
 			t_battlefield_cell&         cell = battlefield.get_cell(center >> 4);
 			t_stationary_combat_object* tower = cell.get_obstacle(k_obstacle_castle_tower);
+			int                         object_size = object.get_footprint_size();
 
-			stop += tower->get_footprint_size() - object.get_footprint_size();
+			stop += tower->get_footprint_size() - object_size;
 			maximum_distance += tower->get_half_footprint_size() - half_object_size;
 		}
 		if (creature.is_in_tower())
@@ -291,11 +300,11 @@ void t_ai_combat_data_cache::generate_attack_angles(t_combat_creature const& cre
 
 		position.row -= range;
 		position.column -= range;
-		for (int row = start; row < stop; row++)
+		for (offset.row = start.row; offset.row < stop; offset.row++)
 		{
-			for (int column = start; column < stop; column++)
+			for (offset.column = start.column; offset.column < stop; offset.column++)
 			{
-				t_map_point_2d point = position + t_map_point_2d(row, column);
+				t_map_point_2d point = position + offset;
 
 				if (!battlefield.is_valid(point))
 					continue;
@@ -304,7 +313,10 @@ void t_ai_combat_data_cache::generate_attack_angles(t_combat_creature const& cre
 
 				if (!data.is_reached || data.is_obstacle)
 					continue;
-				vector = center - ((point << 4) + t_map_point_2d(half_size, half_size));
+
+				t_map_point_2d creature_center = (point << 4) + half_footprint;
+
+				vector = center - creature_center;
 
 				int edge_distance = (int)(sqrt(double(vector.row * vector.row + vector.column * vector.column)) + 0.5);
 

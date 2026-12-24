@@ -45,7 +45,7 @@ public:
 	virtual t_map_header const&             get_map_header(int map_num) const = 0;
 	virtual std::string const&              get_name() const = 0;
 	virtual bool                            has_been_completed() const = 0;
-	virtual bool                            has_required_campaigns(std::vector<std::string>& missing) const = 0;
+	virtual bool                            has_required_campaigns(t_string_vector& missing) const = 0;
 	virtual bool                            is_multi_scenario() const = 0;
 };
 
@@ -65,7 +65,7 @@ public:
 	virtual t_map_header const&             get_map_header(int map_num) const;
 	virtual std::string const&              get_name() const;
 	virtual bool                            has_been_completed() const;
-	virtual bool                            has_required_campaigns(std::vector<std::string>& missing) const;
+	virtual bool                            has_required_campaigns(t_string_vector& missing) const;
 	virtual bool                            is_multi_scenario() const;
 
 	bool read(std::streambuf& stream, t_progress_handler* handler);
@@ -93,7 +93,7 @@ public:
 	virtual t_map_header const&             get_map_header(int map_num) const;
 	virtual std::string const&              get_name() const;
 	virtual bool                            has_been_completed() const;
-	virtual bool                            has_required_campaigns(std::vector<std::string>& missing) const;
+	virtual bool                            has_required_campaigns(t_string_vector& missing) const;
 	virtual bool                            is_multi_scenario() const;
 
 	std::string const& get_description() const;

@@ -7,6 +7,7 @@ rva	kind	unit	name
 0x33c80	function	-	?drop_graveyard_artifacts@t_adv_artifact_pile@@SAXAAVt_creature_array@@PAVt_player@@@Z
 0xc5df0	function	-	?game_over@t_adventure_frame@@QAEXW4t_game_over_result@@H_N@Z
 0xc7290	function	-	?test@?$bitset@$05@std@@QBE_NI@Z
+0x0e9ee0	function	-	?_Xran@?$bitset@$0EK@@std@@ABEXXZ
 0x182f60	function	-	??4?$list@V?$t_counted_ptr@Vt_stationary_combat_object@@@@V?$allocator@V?$t_counted_ptr@Vt_stationary_combat_object@@@@@std@@@std@@QAEAAV01@ABV01@@Z
 0x183580	function	-	??_9@$BCE@AE
 0x1d12a0	function	clip_list	_$E15
@@ -18,6 +19,8 @@ rva	kind	unit	name
 0x23eac0	function	creature	?get_defense_bonus@t_creature_stack@@$4PPPPPPPM@A@BEM_N@Z
 0x23eb10	function	creature	?get_defense_basic@t_creature_stack@@$4PPPPPPPM@CI@BEM_N@Z
 0x2b5dc0	function	-	?run_full_army_dialog@@YAXPAVt_player@@PAVt_adventure_frame@@AAVt_creature_array@@2@Z
+0x32b670	function	-	?update_class@t_hero@@QAE_NXZ
+0x32b820	function	-	?update_class@t_hero@@QAE_NPAVt_player@@@Z
 0x32bc80	function	-	?check_level@t_hero@@QAEXABVt_adventure_map@@PAVt_adventure_frame@@PAVt_player@@@Z
 0x32c420	function	-	?add_experience_level@t_hero@@QAEHXZ
 0x330d80	function	-	?learn_skill@t_hero@@QAEXABUt_skill@@@Z
@@ -170,6 +173,8 @@ rva	kind	unit	name
 0x4f1a44	function	-	??1_Winit@std@@QAE@XZ
 0x570368	data	-	?npos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@2IB
 0x57036c	data	-	?_C@?1??_Nullstr@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAPBDXZ@4DB
+0x570648	data	-	__real@8@00000000000000000000
+0x570e6c	data	-	__real@4@00000000000000000000
 0x57a7a0	data	-	?k_ai_value_of_experience@@3MB
 0x57d640	data	-	?prefix@?$t_resource_traits@Vt_bitmap_group_24@@@@2QBDB
 0x584614	data	-	??_7t_creature@@6Bt_has_defense@@@
@@ -183,6 +188,7 @@ rva	kind	unit	name
 0x58492c	data	-	??_7t_creature_stack@@6Bt_abstract_creature@@@
 0x5849a4	data	-	??_7t_creature_stack@@6B@
 0x584a98	data	-	??_8t_creature_stack@@7B@
+0x584b40	data	creature_array	??_8t_creature_array@@7B@
 0x589288	data	-	??_7t_hero@@6Bt_has_defense@@@
 0x589298	data	-	??_7t_hero@@6Bt_abstract_creature@@@
 0x589310	data	-	??_7t_hero@@6B@
@@ -258,6 +264,8 @@ rva	kind	unit	name
 0x6a6a48	data	combat_actor_model_definition	_k_tile_size
 0x6af150	data	creature	_k_tile_size
 0x6af158	data	creature	_s_initializer
+0x6afc78	data	creature_array	_k_tile_size
+0x6bae50	data	-	?k_max_level_reached@@3Vt_external_string@@B
 0x6bdc20	data	high_scores	_k_tile_size
 0x6bdc28	data	high_scores	__Wios_init
 0x6bdc29	data	high_scores	__Ios_init

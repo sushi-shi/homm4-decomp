@@ -73,6 +73,7 @@ public:
 			return 0;
 		return m_players[number].get();
 	}
+	int          get_team_lighthouse_count(int player_number) const;
 	t_difficulty get_difficulty() const
 	{
 		return m_difficulty;

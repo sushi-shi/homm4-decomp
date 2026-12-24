@@ -3,12 +3,7 @@
 #define TOWN_H
 
 #include "abstract_town.h"
-
-// Evidence: a script in a map may name the buildings 0 to 42.
-enum t_town_building
-{
-	k_town_building_count = 43
-};
+#include "town_building.h"
 
 class t_town : public t_abstract_town
 {

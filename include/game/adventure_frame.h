@@ -5,6 +5,9 @@
 #ifndef ADVENTURE_FRAME_H
 #define ADVENTURE_FRAME_H
 
+#include "idle_processor.h"
+#include "window.h"
+
 class t_adventure_map_window;
 class t_army;
 
@@ -14,7 +17,7 @@ enum t_game_over_result
 	k_game_over_won
 };
 
-class t_adventure_frame
+class t_adventure_frame : public t_window, public t_idle_processor
 {
 public:
 	void                    game_over(t_game_over_result result, int team, bool unknown);

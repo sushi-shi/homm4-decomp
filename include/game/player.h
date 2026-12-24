@@ -41,6 +41,15 @@ public:
 	void force_elimination();
 	void gain(t_material material, int amount);
 	void gain(t_material_array const& materials);
+	int  get_magic_dampener_bonus() const;
+	unsigned short get_max_level() const
+	{
+		return m_max_level;
+	}
+	bool has_max_level() const
+	{
+		return m_has_max_level;
+	}
 	bool is_eliminated() const;
 	bool is_local() const
 	{
@@ -56,9 +65,13 @@ private:
 	bool                        m_is_computer;
 	char                        m_unknown_8c[0x3c];
 	t_material_array            m_materials;
-	char                        m_unknown_e4[0x24];
+	bool                        m_unknown_e4;
+	bool                        m_has_max_level;
+	char                        m_unknown_e6[0x22];
 	bool                        m_is_local;
-	char                        m_unknown_109[0x1af];
+	char                        m_unknown_109[0x1f];
+	unsigned short              m_max_level;
+	char                        m_unknown_12a[0x18e];
 	int                         m_team;
 };
 

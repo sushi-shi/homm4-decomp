@@ -144,8 +144,7 @@ rva	kind	unit	name
 0x248060	function	unit_247db0	?get_position@t_creature_array_wrapper@@$4PPPPPPPM@A@BE?AUt_adv_map_point@@XZ
 0x248070	function	unit_247db0	?get_virtual_position@t_creature_array_wrapper@@$4PPPPPPPM@A@BE_NAAUt_adv_map_point@@@Z
 0x257eb0	function	-	?_Tidy@?$bitset@$0FG@@std@@AAEXK@Z
-0x258610	function	campaign_file_header	??0t_cross_campaign_carryover@@QAE@_N@Z
-0x2586d0	function	campaign_file_header	?read@t_cross_campaign_carryover@@QAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z
+0x258690	function	-	??_Gt_cross_campaign_carryover@@UAEPAXI@Z
 0x258d60	function	-	??_Gt_day_scroll_window@@UAEPAXI@Z
 0x266590	function	-	??0?$t_effect@Vt_cast_once_in_combat_base@t_artifact_prop@@$0DK@@t_artifact_prop@@QAE@XZ
 0x266dd0	function	-	??0t_combined_effect@t_artifact_prop@@QAE@XZ
@@ -636,7 +635,7 @@ rva	kind	unit	name
 0x584d84	data	-	??_7t_creature_array_wrapper@@6B@
 0x584d8c	data	-	??_7t_creature_array_wrapper@@6Bt_creature_array@@@
 0x584dc4	data	-	??_8t_creature_array_wrapper@@7B@
-0x5857c0	data	campaign_file_header	?prefix@?$t_resource_traits@Vt_cross_campaign_carryover@@@@2QBDB
+0x5857e8	data	-	??_7t_cross_campaign_carryover@@6B@
 0x5857fc	data	unit_258900	??_7t_day_scroll_window@@6Bt_counted_object@@@
 0x585804	data	unit_258900	??_7t_day_scroll_window@@6Bt_idle_processor@@@
 0x5858c8	data	-	??_7t_combined_effect@t_artifact_prop@@6B@
@@ -1145,6 +1144,8 @@ rva	kind	unit	name
 0x6af158	data	creature	_s_initializer
 0x6afc78	data	creature_array	_k_tile_size
 0x6afcc8	data	unit_247db0	_k_tile_size
+0x6b601c	data	unit_2585b0	__Wios_init
+0x6b601d	data	unit_2585b0	__Ios_init
 0x6b60c4	data	debug_message	__Wios_init
 0x6b60c5	data	debug_message	__Ios_init
 0x6b8370	data	dialog_campaign_selection	_?caches@?1??get_grayed_splashscreen_cache@@YAAAVt_bitmap_group_cache@@HW4t_expansion_version@@@Z@4PAY05V2@A

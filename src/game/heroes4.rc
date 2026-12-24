@@ -1,8 +1,8 @@
 // The resources of heroes4.exe, compiled by RC.EXE of Visual C++ 6 (`homm4 link`).
 //
-// Evidence: every resource is compared with that of the executable. The order is the one of the disc copy; GOG sorted them and added
-// a manifest, for Windows Vista and later. The names of the numbers are not known. The binary files do not stand here: the build
-// takes them out of the user's executable.
+// Evidence: every resource is compared with that of the executable. The order is the one of the disc copy; GOG sorted them and
+// added a manifest, for Windows Vista and later. The names of the numbers are not known. The binary files do not stand here: the
+// build takes them out of the executable.
 #include <windows.h>
 
 107 ICON "heroes4.ico"

@@ -34,6 +34,19 @@
 extern t_external_string const k_text_cancel_button;
 extern t_external_string const k_text_next;
 
+namespace
+{
+
+DATA(0x00ab82e8)
+int g_old_music_volume; // before the dialog has made the music quieter
+
+DATA(0x00a659fc)
+char const* k_map_size_keywords[] = {"small_map", "medium_map", "large_map", "extra_large_map"};
+DATA(0x00a65a0c)
+char const* k_map_size_icon_names[] = {"small", "medium", "large", "x_large"};
+
+} // namespace
+
 DATA(0x00ab82d8)
 static t_bitmap_group_cache k_campaign_bitmaps("dialog.campaign");
 DATA(0x00ab82d0)
@@ -47,19 +60,11 @@ extern t_external_string const k_text_guards_move("guards_move.shared");
 DATA(0x00ab8290)
 extern t_external_string const k_text_guards_dont_move("guards_dont_move.shared");
 
-DATA(0x00a659fc)
-static char const* const k_map_size_help_names[4] = {"small_map", "medium_map", "large_map", "extra_large_map"};
-DATA(0x00a65a0c)
-static char const* const k_map_size_icon_names[4] = {"small", "medium", "large", "x_large"};
-
 static int const k_small_map_size = 76; // the most for each size
 static int const k_medium_map_size = 152;
 static int const k_large_map_size = 228;
 static int const k_label_font_size = 16;
 static int const k_voice_text_font_size = 28;
-
-DATA(0x00ab82e8)
-static int g_music_volume; // before the dialog has made the music quieter
 
 namespace
 {
@@ -201,7 +206,7 @@ t_text_window* t_scenario_dialog::add_text(std::string const& text, std::string 
 VA(0x006791c0, 0x36)
 void t_scenario_dialog::begin_clicked(t_button* button)
 {
-	set_music_volume(g_music_volume);
+	set_music_volume(g_old_music_volume);
 	if (m_voice_over.get() != 0)
 		m_voice_over->fade_out(true);
 	close(true);
@@ -211,7 +216,7 @@ void t_scenario_dialog::begin_clicked(t_button* button)
 VA(0x00679200, 0x2f)
 void t_scenario_dialog::cancel_clicked(t_button* button)
 {
-	set_music_volume(g_music_volume);
+	set_music_volume(g_old_music_volume);
 	if (m_voice_over.get() != 0)
 		m_voice_over->fade_out(true);
 	close(true);
@@ -342,7 +347,7 @@ void t_scenario_dialog::create_icons()
 		point = m_bitmaps->find("map_size")->get_rect().top_left();
 		layer = m_map_size_icons->find(k_map_size_icon_names[size]);
 		window = new t_bitmap_layer_window(layer, point, this, true);
-		set_help(window, help, k_map_size_help_names[size]);
+		set_help(window, help, k_map_size_keywords[size]);
 	}
 }
 
@@ -421,13 +426,13 @@ void t_scenario_dialog::initialize()
 
 	if (m_scenario > 0 && m_map != 0)
 		m_difficulty = m_map->get_player_difficulty();
-	g_music_volume = get_music_volume();
+	g_old_music_volume = get_music_volume();
 
 	int volume = get_sound_volume() - 700;
 
 	if (volume < -10000)
 		volume = -10000;
-	set_music_volume(minimum(volume, g_music_volume));
+	set_music_volume(minimum(volume, g_old_music_volume));
 	play_music(k_main_menu_music);
 	play_voice_over_sound();
 	if (m_is_prologue)

@@ -26,6 +26,7 @@ VERBS = (
     ("link-order",     "census.link_order",        "which unit owns which addresses",                "--write: config/retail/"),
     ("import-symbols", "census.import_symbols",    "names from homm4-symbols at a commit",           "config/symbols/"),
     ("claim-comments", "compile.claim_comments",   "order of comment, claims and definition",        "--fix: src/, include/"),
+    ("debt",           "cleanliness.debt",         "what a reconstruction leaves in the source",     "build/debt/"),
     ("parity",         "parity",                   "the game's readers against those in Rust",       "build/parity/"),
     ("vc6",            "vc6",                      "look into the compiler: places, il, cb, ...",     "build/vc6/"),
     ("worktree",       "worktree",                 "make or remove a checkout for one line of work", "another checkout"),

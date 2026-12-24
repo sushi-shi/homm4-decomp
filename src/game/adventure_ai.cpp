@@ -3749,7 +3749,7 @@ void t_creature_purchaser::calculate_dwelling_purchase_options(t_adv_dwelling co
 VA(0x004880f0, 0x52c)
 void t_creature_purchaser::calculate_tavern_options(t_town const& town)
 {
-	bool has_tavern = town.get_buildings()[k_building_tavern];
+	bool has_tavern = town.has(k_building_tavern);
 
 	if (!has_tavern
 	    && (m_has_built || town.get_tavern_delay() != 0 || !town.can_buy(k_building_tavern)
@@ -3763,54 +3763,54 @@ void t_creature_purchaser::calculate_tavern_options(t_town const& town)
 	if (max_hero_count > 4)
 		max_hero_count = 4;
 
-	if (town.get_ai()->get_hero_count() >= max_hero_count)
-		return;
-	if (town.get_tavern_delay() != 0)
-		return;
-	if (!m_army->can_add_hero() && (m_other.get() == 0 || !m_other->can_add_hero()))
-		return;
+	int hero_count = town.get_ai()->get_hero_count();
 
-	int i;
-
-	for (i = 0; i < t_creature_array::k_size; i++)
+	if (hero_count >= max_hero_count)
+		return;
+	if (town.get_tavern_delay() == 0
+	    && (m_army->can_add_hero() || m_other.get() != 0 && m_other->can_add_hero()))
 	{
-		if ((*m_army)[i].get_const_hero() != 0)
-			return;
-	}
+		for (int i = 0; i < t_creature_array::k_size; i++)
+		{
+			if ((*m_army)[i].get_const_hero() != 0)
+				return;
+		}
 
-	t_material_array const* building_cost;
+		t_material_array const* building_cost;
 
-	if (has_tavern)
-		building_cost = 0;
-	else
-		building_cost = &get_traits(town.get_town_type(), k_building_tavern).cost;
+		if (has_tavern)
+			building_cost = 0;
+		else
+			building_cost = &get_traits(town.get_town_type(), k_building_tavern).cost;
 
-	int costs[k_hero_class_basic_count];
+		int costs[k_hero_class_basic_count];
 
-	get_hero_hiring_cost(town.get_town_type(), costs);
-	for (i = 0; i < k_hero_class_basic_count; i++)
-	{
-		if (costs[i] == 0 || m_funds[k_gold] < costs[i])
-			continue;
+		get_hero_hiring_cost(town.get_town_type(), costs);
+		for (t_hero_class hero_class = (t_hero_class)0; hero_class < k_hero_class_basic_count; enum_incr(hero_class))
+		{
+			int const& cost = costs[hero_class];
 
-		t_hero_class                hero_class = (t_hero_class)i;
-		std::vector<t_default_hero> heroes =
-			random(2) == 0 ? m_map->get_unused_heroes(hero_class, true) : m_map->get_unused_heroes(hero_class, false);
-		t_default_hero const& default_hero = heroes[random(heroes.size())];
-		t_counted_ptr<t_hero> hero = m_map->create_hero(default_hero, get_alignment(hero_class));
-		t_production_option   option;
+			if (cost == 0 || m_funds[k_gold] < cost)
+				continue;
 
-		option.hero = hero;
-		option.type = k_creature_none;
-		option.count = 1;
-		option.total_value = hero->ai_value() + k_hero_bonus;
-		option.value = option.total_value;
-		option.cost[k_gold] = costs[i];
-		option.building_cost = building_cost;
-		option.building = k_building_tavern;
-		m_heroes.push_back(hero.get());
-		m_default_heroes.push_back(default_hero);
-		m_options.push_back(option);
+			std::vector<t_default_hero> heroes =
+				random(2) == 0 ? m_map->get_unused_heroes(hero_class, true) : m_map->get_unused_heroes(hero_class, false);
+			t_default_hero const& default_hero = heroes[random(0, heroes.size() - 1)];
+			t_counted_ptr<t_hero> hero = m_map->create_hero(default_hero, get_alignment(hero_class));
+			t_production_option   option;
+
+			option.type = k_creature_none;
+			option.hero = hero;
+			option.count = 1;
+			option.total_value = hero->ai_value() + k_hero_bonus;
+			option.value = option.total_value;
+			option.cost[k_gold] = cost;
+			option.building_cost = building_cost;
+			option.building = k_building_tavern;
+			m_stacks.push_back(hero);
+			m_default_heroes.push_back(default_hero);
+			m_options.push_back(option);
+		}
 	}
 }
 

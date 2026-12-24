@@ -767,3 +767,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "text_edit_window"
 source = "src/game/text_edit_window.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "scroll_menu"
+source = "src/game/scroll_menu.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

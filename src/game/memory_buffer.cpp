@@ -175,7 +175,7 @@ void t_memory_buffer::merge_buffers_for_read()
 	std::string merged = copy_buffer();
 
 	clear_buffer();
-	m_put_buffer.empty();                            // sic: does nothing
+	m_put_buffer.empty(); // does nothing
 	m_blocks.push_back(merged);
 	reset_for_read();
 	m_is_merged = true;

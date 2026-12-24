@@ -53,7 +53,7 @@ namespace t_adventure_event_functions
 
 		{
 			t_deflate_filter    filter(*buffer, k_compression);
-			t_saved_game_header header;
+			t_saved_game_header header; // Dead in retail (never used)
 
 			object->write_object(filter);
 			filter.pubsync();

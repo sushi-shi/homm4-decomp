@@ -117,7 +117,6 @@ void t_text_window::init_scrollbar()
 		if (!m_scrolls_by_itself)
 		{
 			int rows = rect.height() / m_font->get_height();
-
 			int text_rows = text_height / m_font->get_height();
 
 			m_scroll_range = text_rows - rows;
@@ -168,7 +167,6 @@ void t_text_window::init_scrollbar()
 		if (!m_scrolls_by_itself)
 		{
 			int rows = rect.height() / m_font->get_height();
-
 			int text_rows = text_height / m_font->get_height();
 
 			m_scroll_range = text_rows - rows;

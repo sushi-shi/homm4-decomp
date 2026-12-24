@@ -250,6 +250,7 @@ void t_high_scores::build_default_scores_table()
 }
 
 // Version 0, then the ten entries of the single maps and the ten of the campaigns.
+//
 // Evidence: heroes4.exe has it only inside read_high_scores_file.
 bool t_high_scores::read(std::streambuf& stream)
 {
@@ -440,7 +441,7 @@ VA(0x007433a0, 0x2ff)
 t_counted_ptr<t_high_scores> read_high_scores_file()
 {
 	std::filebuf                 file;
-	std::string                  message;
+	std::string                  message; // Dead in retail (never used)
 	t_counted_ptr<t_high_scores> result = new t_high_scores;
 
 	if (file.open(get_file_name().c_str(), std::ios_base::in | std::ios_base::binary) != 0)

@@ -202,6 +202,10 @@ public:
 	}
 	int get_experience_needed_for_next_level() const;
 	int get_hit_points(int level) const;
+	bool in_spellbook(t_spell spell) const
+	{
+		return m_known_spells.test(spell);
+	}
 	std::bitset<k_spell_count> const& get_known_spells() const
 	{
 		return m_known_spells;

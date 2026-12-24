@@ -1097,6 +1097,7 @@ rva	name	reason
 0xfb370	??D?$t_counted_ptr@Vt_creature_array_wrapper@@@@QBEAAVt_creature_array_wrapper@@XZ	equal bodies and references; the copy that was kept stands in adventure_object
 0xfc6c0	?find@?$_Tree@IU?$pair@$$CBIV?$t_counted_ptr@Vt_adventure_object_memory_cache@@@@@std@@U_Kfn@?$map@IV?$t_counted_ptr@Vt_adventure_object_memory_cache@@@@U?$less@I@std@@V?$allocator@V?$t_counted_ptr@Vt_adventure_object_memory_cache@@@@@3@@2@U?$less@I@2@V?$allocator@V?$t_counted_ptr@Vt_adventure_object_memory_cache@@@@@2@@std@@QAE?AViterator@12@ABI@Z	equal bodies and references; the copy that was kept stands in adventure_object_memory_cache
 0xfd5b0	??_G?$pair@$$CBIV?$t_counted_ptr@Vt_adventure_object_memory_cache@@@@@std@@QAEPAXI@Z	equal bodies and references; the copy that was kept stands in adventure_object_memory_cache
+0xfd5b0	??_G?$pair@QAVt_creature_array@@Ut_threat_element@t_ai_town_data_cache@@@std@@QAEPAXI@Z	equal bodies and references; the copy that was kept stands in combat_ai
 0x101430	?put@@YAXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABI@Z	equal bodies and references; the copy that was kept stands in adventure_path_finder
 0x101430	?put@@YAXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABJ@Z	equal bodies and references; the copy that was kept stands in -
 0x101430	?put@@YAXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABK@Z	equal bodies and references; the copy that was kept stands in adventure_path_finder
@@ -1887,6 +1888,7 @@ rva	name	reason
 0x3d1f20	?copy_backward@std@@YAPAVt_overlay_adv_object_subimage_24@@PAV2@00@Z	equal bodies and references; the copy that was kept stands in overlay_adv_object_image
 0x3d2470	??4?$t_overlay_adv_object_subimage_base@Vt_adv_object_subimage_24@@Vt_overlay_adv_object_image_24@@@@QAEAAV0@ABV0@@Z	equal bodies and references; the copy that was kept stands in overlay_adv_object_image
 0x3d2490	??4t_adv_object_subimage_24@@QAEAAV0@ABV0@@Z	equal bodies and references; the copy that was kept stands in overlay_adv_object_image
+0x3d5240	?read_postplacement@t_abstract_town@@UAEXAAVt_adventure_map@@@Z	equal bodies and references; the copy that was kept stands in ownable_garrisonable_adv_object
 0x3d6a90	?copy@std@@YAPAV?$t_counted_ptr@Vt_artifact_effect@@@@PBV2@0PAV2@@Z	equal bodies and references; the copy that was kept stands in adv_abandoned_mine
 0x3d6a90	?copy@std@@YAPAV?$t_counted_ptr@Vt_obelisk_reward@@@@PAV2@00@Z	equal bodies and references; the copy that was kept stands in ownable_garrisonable_adv_object
 0x3d6a90	?copy@std@@YAPAV?$t_counted_ptr@Vt_ownable_continuous_event@@@@PBV2@0PAV2@@Z	equal bodies and references; the copy that was kept stands in ownable_garrisonable_adv_object
@@ -1921,6 +1923,7 @@ rva	name	reason
 0x3e4fa0	?insert@?$vector@V?$t_counted_ptr@Vt_sound_player@?%c:\work\game\sound.cpp@@@@V?$allocator@V?$t_counted_ptr@Vt_sound_player@?%c:\work\game\sound.cpp@@@@@std@@@std@@QAEXPAV?$t_counted_ptr@Vt_sound_player@?%c:\work\game\sound.cpp@@@@IABV3@@Z	equal bodies and references; the copy that was kept stands in player
 0x3e4fa0	?insert@?$vector@V?$t_counted_ptr@Vt_toggle_button@@@@V?$allocator@V?$t_counted_ptr@Vt_toggle_button@@@@@std@@@std@@QAEXPAV?$t_counted_ptr@Vt_toggle_button@@@@IABV3@@Z	equal bodies and references; the copy that was kept stands in player
 0x3e4fa0	?insert@?$vector@V?$t_counted_ptr@Vt_town@@@@V?$allocator@V?$t_counted_ptr@Vt_town@@@@@std@@@std@@QAEXPAV?$t_counted_ptr@Vt_town@@@@IABV3@@Z	equal bodies and references; the copy that was kept stands in player
+0x3e4fa0	?insert@?$vector@V?$t_counted_ptr@Vt_requires@?%C:\Work\game\town.cpp3169729071@@@@V?$allocator@V?$t_counted_ptr@Vt_requires@?%C:\Work\game\town.cpp3169729071@@@@@std@@@std@@QAEXPAV?$t_counted_ptr@Vt_requires@?%C:\Work\game\town.cpp3169729071@@@@IABV3@@Z	equal bodies and references; the copy that was kept stands in player
 0x3e5c20	??1t_day_scroll_window@@UAE@XZ	equal bodies and references; the copy that was kept stands in unit_3e5af0
 0x3ed010	?_Construct@std@@YAXPAHABH@Z	equal bodies and references; the copy that was kept stands in quest_log_window
 0x3ed010	?_Construct@std@@YAXPAPAVt_cache_base@@ABQAV2@@Z	equal bodies and references; the copy that was kept stands in quest_log_window

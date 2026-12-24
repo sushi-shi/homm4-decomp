@@ -1524,6 +1524,7 @@ rva	kind	unit	name
 0x596010	data	-	??_8t_town@@7Bt_adventure_object@@@
 0x59601c	data	-	??_8t_town@@7Bt_abstract_stationary_adv_object@@@
 0x596034	data	-	??_8t_outpost@@7B@
+0x596074	data	-	??_7t_outpost@@6B@
 0x5961b8	data	-	??_8t_outpost@@7Bt_adventure_object@@@
 0x5961c4	data	-	??_8t_outpost@@7Bt_abstract_stationary_adv_object@@@
 0x596574	data	-	??_7t_town_prison_window@@6Bt_window@@@

@@ -3233,3 +3233,5 @@ rva	kind	unit	name
 0x4c16e0	function	town_window	??_E?$t_bound_handler_2@Vt_town_window@@PAVt_creature_array_window@@H@@W7AEPAXI@Z
 0x4ab0b0	function	town_window	_$E157
 0x4b4210	function	town_window	?layout_arrays@?1??get_layout_array@@YAAAVt_layout_array@?%C:\Work\game\town_window.cpp2264030838@@XZ@$AV?$vector@Vt_layout_array@?%C:\Work\game\town_window.cpp2264030838@@V?$allocator@Vt_layout_array@?%C:\Work\game\town_window.cpp2264030838@@@std@@@std@@A
+0x6d0868	data	-	??_B?1??get_layout_array@@YAAAVt_layout_array@?%C:\Work\game\town_window.cpp2264030838@@XZ@51
+0x6d08a0	data	-	_?$S156@?1??set_town_music@?%C:\Work\game\town_window.cpp2264030838@@YAXW4t_town_type@@@Z@4EA

@@ -56,11 +56,16 @@ public:
 private:
 	struct t_key
 	{
-		unsigned int creature_id_1;
-		int          purpose;
-		unsigned int creature_id_2;
+		t_key(unsigned int new_creature_id_1, unsigned int new_creature_id_2, int new_purpose)
+			: creature_id_2(new_creature_id_2), purpose(new_purpose), creature_id_1(new_creature_id_1)
+		{
+		}
 
 		bool operator<(t_key const& other) const;
+
+		unsigned int creature_id_2;
+		int          purpose;
+		unsigned int creature_id_1;
 	};
 
 	typedef std::map<t_key, int> t_counts;

@@ -10,6 +10,7 @@
 #include "material.h"
 #include "player_color.h"
 #include "town_building.h"
+#include "town_type.h"
 
 class t_random_number_generator
 {

@@ -47,6 +47,10 @@ private:
 class t_actor_model_definition_base
 {
 public:
+	t_actor_model_definition_base()
+		: m_offset(0, 0)
+	{
+	}
 	virtual ~t_actor_model_definition_base()
 	{
 	}
@@ -102,11 +106,15 @@ public:
 	{
 		k_action_count = t_traits::k_action_count,
 		k_min_footprint_size = t_traits::k_min_footprint_size,
-		k_max_footprint_size = t_traits::k_max_footprint_size
+		k_max_footprint_size = t_traits::k_max_footprint_size,
+		k_cell_height = t_traits::k_cell_height
 	};
 
 	t_actor_model_definition()
 		: m_footprint_size(k_min_footprint_size)
+	{
+	}
+	virtual ~t_actor_model_definition()
 	{
 	}
 

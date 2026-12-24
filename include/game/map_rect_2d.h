@@ -11,8 +11,8 @@ struct t_map_rect_2d
 	t_map_rect_2d()
 	{
 	}
-	t_map_rect_2d(t_map_point_2d const& new_top_left, t_map_point_2d const& new_bottom_right)
-		: top_left(new_top_left), bottom_right(new_bottom_right)
+	t_map_rect_2d(t_map_point_2d const& new_top_left, t_map_point_2d const& size)
+		: top_left(new_top_left), bottom_right(new_top_left + size)
 	{
 	}
 	t_map_rect_2d(int new_top, int new_left, int new_bottom, int new_right)
@@ -67,6 +67,12 @@ struct t_map_rect_2d
 	t_map_point_2d top_left;
 	t_map_point_2d bottom_right;
 };
+
+inline bool operator==(t_map_rect_2d const& left, t_map_rect_2d const& right)
+{
+	return left.bottom() == right.bottom() && left.left() == right.left() && left.right() == right.right()
+	       && left.top() == right.top();
+}
 
 inline bool intersect(t_map_rect_2d const& left, t_map_rect_2d const& right)
 {

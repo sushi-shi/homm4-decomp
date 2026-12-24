@@ -1,6 +1,4 @@
 // Something in a combat that shows a message in the combat window as long as it goes on.
-//
-// Evidence: partial. display_action_message (0x005D4DD0) and erase_action_message (0x005D4F60) show the members.
 #ifndef COMBAT_ACTION_MESSAGE_DISPLAYER_H
 #define COMBAT_ACTION_MESSAGE_DISPLAYER_H
 

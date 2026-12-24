@@ -216,6 +216,15 @@ public:
 	                                                    t_ranged_result& result) const;
 	bool                                can_surrender(bool defender, std::string* text) const;
 	t_screen_point                      cell_to_screen_point(t_map_point_3d const& position) const;
+	// Of the upper corner of a cell.
+	t_screen_point                      cell_to_screen_point(t_map_point_2d const& position) const
+	{
+		return cell_to_screen_point(t_map_point_3d(position, get_cell_vertex(position).get_height()));
+	}
+	t_combat_cursor_mode                get_preferred_action() const
+	{
+		return m_cursor_mode;
+	}
 	void                                change_model(t_combat_creature& creature, t_cached_ptr<t_combat_actor_model> model);
 	bool                                can_force_surrender(bool defender, t_hero*& hero, t_skill& skill) const;
 	void                                check_gate_close();
@@ -293,6 +302,7 @@ public:
 	void                                select_next_creature();
 	void                                select_targets(t_combat_creature_list const& targets);
 	void                                select_targets(t_map_point_2d const& position, int radius);
+	void                                select_targets(t_map_point_2d const& position, t_combat_creature const& attacker);
 	void                                set_auto_combat(bool defender, bool enabled);
 	void                                set_buttons();
 	void                                set_combat_window(t_combat_window* window);
@@ -467,6 +477,7 @@ public:
 	                                                             bool unknown_2) const;
 	std::list<t_attackable_object*>     get_multi_attack_targets(t_combat_creature const& attacker, t_attackable_object const& target,
 	                                                             t_attack_angle const& angle, bool unknown_1, bool unknown_2) const;
+	long                                get_last_battlefield_id() const;
 	long                                get_new_battlefield_id();
 	t_mouse_window*                     get_new_cursor(t_screen_point point);
 	t_player*                           get_player(bool defender) const;
@@ -804,6 +815,7 @@ protected:
 	t_stationary_combat_object_list                   m_stationary_objects;
 };
 
+int         get_area_attack_radius(t_combat_creature const& creature); // in cells
 bool        is_hero_or_catapult(t_combat_creature const& creature); // the name is a guess
 t_direction get_direction(t_combat_object_base const& object, t_map_point_2d position, t_combat_object_base const& target,
                           t_map_point_2d target_position);

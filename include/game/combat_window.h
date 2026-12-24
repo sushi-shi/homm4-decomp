@@ -101,6 +101,10 @@ public:
 	{
 		return defender ? m_is_defender || !m_is_network_game : !m_is_defender;
 	}
+	bool is_defender() const
+	{
+		return m_is_defender;
+	}
 	// Whether the side is played on another computer. The name is a guess.
 	bool is_remote(bool defender) const
 	{

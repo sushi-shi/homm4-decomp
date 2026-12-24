@@ -32,6 +32,11 @@ enum t_network_message_type
 	k_message_host_search_finished = 5,
 	k_message_chat = 6,          // followed by the text and a flag for a whisper
 	k_message_map_replaced = 7,        // followed by the size and the map
+	k_message_begin_turn = 8,          // followed by the number of the player and the day
+	k_message_map_changed = 9,         // followed by who plays now on which computer, the day and the changes of the map
+	k_message_game_over = 10,          // followed by whether that is all, the team, and the map or its changes
+	k_message_player_retired = 11,     // followed by the number of the player
+	k_message_player_eliminated = 12,  // followed by the number of the player
 	k_message_setup = 13,            // followed by what the dialog for the setup shows
 	k_message_turn_limit = 14,       // followed by its number in the list
 	k_message_position = 15,         // followed by the number of the line, a flag and the number of the player
@@ -49,6 +54,8 @@ enum t_network_message_type
 	k_message_password_entered = 27,  // followed by the color of the player and the password
 	k_message_wrong_password = 28,    // followed by the color of the player
 	k_message_password_canceled = 29,
+	k_message_adventure_event = 30,
+	k_message_hold_updates = 31, // followed by whether the updates are held
 	k_message_choose_skill = 32,
 	k_message_skill_chosen = 33,
 	k_message_max_level_reached = 34,
@@ -59,11 +66,15 @@ enum t_network_message_type
 	k_message_town_lost = 39,       // followed by the name of the town
 	k_message_caravans_killed = 40, // followed by the name of the town, a flag and the heroes
 	k_message_player_funds = 41,
+	k_message_enemy_charm_result = 42,
+	k_message_quick_combat_question = 43,
 	k_message_combat_start = 45,
 	k_message_combat_results = 46,
+	k_message_combat_report = 47,
 	k_message_necromancy_results = 48,
 	k_message_booty = 49,             // followed by the creatures and the artifacts
 	k_message_booty_distributed = 50, // followed by the creatures with their artifacts
+	k_message_prisoners = 51,         // followed by the names of the heroes and of the town
 	k_message_gateway_battle = 52, // see gateway_base.h
 	k_message_cast_spell = 58,
 	k_message_retreat = 63,

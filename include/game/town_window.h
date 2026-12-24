@@ -13,6 +13,13 @@ class t_adventure_frame;
 class t_army;
 class t_external_string;
 class t_town;
+class t_external_string;
+class t_town;
+
+extern t_external_string const k_buy_building_not_owner;
+extern t_external_string const k_buy_creatures_not_owner;
+
+bool check_garrison_space(t_town* town, t_creature_type creature); // tells the player if there is none
 
 extern t_external_string const k_buy_building_not_owner;
 extern t_external_string const k_buy_creatures_not_owner;

@@ -97,6 +97,24 @@ public:
 	                int expansion);
 	virtual ~t_adventure_map();
 
+	virtual int                          compute_height(t_abstract_adv_object const& object, t_level_map_point_2d const& point) const;
+	virtual int                          get_first_object_id() const;
+	virtual int                          get_last_object_id() const;
+	virtual int                          get_next_object_id(int object_id) const;
+	virtual t_abstract_adv_object&       get_object(int object_id);
+	virtual t_abstract_adv_object const& get_object(int object_id) const;
+	virtual t_level_map_point_2d         get_object_pos(int object_id) const;
+	virtual int                          get_prev_object_id(int object_id) const;
+	virtual t_shroud_transition_map*       get_shroud_transition_map_ptr(int team);
+	virtual t_shroud_transition_map const* get_shroud_transition_map_ptr(int team) const;
+	virtual t_abstract_adventure_tile const&        get_tile(t_level_map_point_2d point) const;
+	virtual t_abstract_adventure_tile&              get_tile(t_level_map_point_2d point);
+	virtual t_abstract_adventure_tile_vertex const& get_tile_vertex(t_level_map_point_2d point) const;
+	virtual t_abstract_adventure_tile_vertex&       get_tile_vertex(t_level_map_point_2d point);
+	virtual t_quad<t_abstract_adventure_tile_vertex const&> get_tile_vertex_quad(t_level_map_point_2d point) const;
+	virtual t_quad<t_abstract_adventure_tile_vertex&>       get_tile_vertex_quad(t_level_map_point_2d point);
+	virtual bool                                            is_floating(int object_id) const;
+
 	// The number of days since the start of the game.
 	int get_day() const
 	{
@@ -233,8 +251,8 @@ public:
 	void                 set_obelisk_completed(t_obelisk_color color, bool completed);
 	void                 set_current_player(int number);
 	void                 set_next_player(t_adventure_frame* frame);
+	void                 store_map_score(int score, int days);
 	void                 update_shroud_transition_maps();
-	void                 store_map_score(int team, int score);
 	void                 reset_danger() // the path finder has to look for the enemies again
 	{
 		m_danger_is_valid = false;
@@ -242,6 +260,23 @@ public:
 	void set_game_over(bool is_game_over)
 	{
 		m_is_game_over = is_game_over;
+	}
+	void set_turn_time(int time)
+	{
+		m_turn_time = time;
+	}
+	int get_victory_timer() const // in days
+	{
+		return m_victory_timer;
+	}
+	int get_victory_team() const
+	{
+		return m_victory_team;
+	}
+	void set_winning_team(int team) // -1 for none
+	{
+		m_victory_team = team;
+		m_victory_timer = 3;
 	}
 	int get_turn_duration_index() const // 0 without a limit
 	{
@@ -272,6 +307,10 @@ public:
 	std::list<t_obelisk_marker> const& get_obelisk_markers(t_obelisk_color color) const
 	{
 		return m_obelisk_markers[color];
+	}
+	std::vector<t_counted_ptr<t_obelisk_reward> > const& get_obelisk_reward_list(t_obelisk_color color) const
+	{
+		return m_obelisk_data[color].get_rewards();
 	}
 	bool                              get_obelisk_treasure_placed(t_obelisk_color color) const;
 	// How many of them a player must have seen before the treasure gets its place.
@@ -336,6 +375,10 @@ public:
 		m_loss_condition_strings[color] = text;
 	}
 	void            set_numeric_script_variable(std::string const& name, int value);
+	bool            has_standard_victory_condition() const
+	{
+		return m_standard_victory_condition;
+	}
 	void            set_standard_victory_condition(bool value)
 	{
 		m_standard_victory_condition = value;
@@ -676,13 +719,16 @@ private:
 	char                                  m_unknown_9e8[4];
 	std::list<t_counted_ptr<t_town> >     m_towns;
 	int                                   m_turn_duration_index;
-	char                                  m_unknown_9fc[4];
+	int                                   m_turn_time; // what the player has used of it
 	t_triggerable_event_vector            m_triggerable_events;
 	t_continuous_event_vector             m_continuous_events;
 	t_artifact_set                        m_used_artifacts; // they are not found again before all others were
 	char                                  m_unknown_a40[0x28];
 	t_isometric_vertex_map<t_adventure_tile_vertex> m_vertices;
 	std::string                           m_victory_condition_strings[k_player_color_count];
+	int                                   m_victory_timer; // days until the team wins that holds the place of the victory condition
+	char                                  m_unknown_af8[0x10];
+	int                                   m_victory_team; // -1 for none
 };
 
 inline int t_adventure_map::get_required_obelisks(t_obelisk_color color) const

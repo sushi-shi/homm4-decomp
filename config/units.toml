@@ -3046,3 +3046,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "adv_object_strings"
 source = "src/game/adv_object_strings.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adventure_frame"
+source = "src/game/adventure_frame.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

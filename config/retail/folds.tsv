@@ -700,6 +700,7 @@ rva	name	reason
 0x2e870	??1?$vector@Ut_intersecting_metatile_info@?%C:\Work\game\metatile_map.cpp3845107@@V?$allocator@Ut_intersecting_metatile_info@?%C:\Work\game\metatile_map.cpp3845107@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in combat_path_finder
 0x2e870	??1?$vector@Ut_isometric_map_row_data@@V?$allocator@Ut_isometric_map_row_data@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in combat_path_finder
 0x2e870	??1?$vector@Ut_level_map_point_2d@@V?$allocator@Ut_level_map_point_2d@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in adv_altar
+0x2e870	??1?$vector@Ut_line_display@t_dialog_campaign_score@@V?$allocator@Ut_line_display@t_dialog_campaign_score@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in combat_path_finder
 0x2e870	??1?$vector@Ut_location_ptr@t_dialog_caravan_creation@@V?$allocator@Ut_location_ptr@t_dialog_caravan_creation@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in adv_altar
 0x2e870	??1?$vector@Ut_map_margin_point_heights@t_internal_map_data@map_renderer_details@@V?$allocator@Ut_map_margin_point_heights@t_internal_map_data@map_renderer_details@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in combat_path_finder
 0x2e870	??1?$vector@Ut_map_point_2d@@V?$allocator@Ut_map_point_2d@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in combat_path_finder

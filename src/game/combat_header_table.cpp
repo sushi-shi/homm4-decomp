@@ -43,6 +43,16 @@ void t_combat_header_table::fill_obstacle_array(std::vector<t_combat_header_obst
 	}
 }
 
+// Dead in retail (never called).
+void t_combat_header_table::insert(std::string const& name, t_combat_object_model_base const& model)
+{
+	t_combat_header_obstacle_data data;
+
+	data.name = name;
+	data.model = model;
+	m_obstacles.push_back(data);
+}
+
 VA(0x005ff650, 0x252)
 bool t_combat_header_table::read(std::streambuf& stream)
 {
@@ -87,7 +97,55 @@ void t_combat_header_table::read_string(std::streambuf& stream, std::string& tex
 }
 
 // Dead in retail (never called).
+void t_combat_header_table::set_date(long month, long day, long year, long hour, long minute)
+{
+	m_month = month;
+	m_day = day;
+	m_year = year;
+	m_hour = hour;
+	m_minute = minute;
+}
+
+// Dead in retail (never called).
 long t_combat_header_table::size() const
 {
 	return m_obstacles.size();
+}
+
+// Dead in retail (never called).
+bool t_combat_header_table::write(std::streambuf& stream) const
+{
+	try
+	{
+		put<long>(stream, m_month);
+		put<long>(stream, m_day);
+		put<long>(stream, m_year);
+		put<long>(stream, m_hour);
+		put<long>(stream, m_minute);
+		put<long>(stream, m_obstacles.size());
+
+		std::vector<t_combat_header_obstacle_data>::const_iterator obstacle;
+
+		for (obstacle = m_obstacles.begin(); obstacle != m_obstacles.end(); obstacle++)
+		{
+			write_string(stream, obstacle->name);
+			obstacle->model.write(stream);
+		}
+	}
+	catch (t_streambuf_write_failure const&)
+	{
+		return false;
+	}
+	return true;
+}
+
+// Dead in retail (never called).
+void t_combat_header_table::write_string(std::streambuf& stream, std::string const& text) const
+{
+	put<long>(stream, text.length());
+
+	std::string::const_iterator character;
+
+	for (character = text.begin(); character != text.end(); character++)
+		put<char>(stream, *character);
 }

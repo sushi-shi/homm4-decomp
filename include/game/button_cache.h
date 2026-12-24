@@ -16,6 +16,7 @@ public:
 };
 
 extern t_button_cache g_cancel_button;
+extern t_button_cache g_checkbox;
 extern t_button_cache g_ok_button;
 
 #endif

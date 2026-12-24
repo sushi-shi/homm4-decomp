@@ -1494,7 +1494,6 @@ rva	name	reason
 0xf2dd0	??4?$vector@V?$t_counted_ptr@Vt_ownable_continuous_event@@@@V?$allocator@V?$t_counted_ptr@Vt_ownable_continuous_event@@@@@std@@@std@@QAEAAV01@ABV01@@Z	equal bodies and references; the copy that was kept stands in adventure_map
 0xf2dd0	??4?$vector@V?$t_counted_ptr@Vt_ownable_timed_event@@@@V?$allocator@V?$t_counted_ptr@Vt_ownable_timed_event@@@@@std@@@std@@QAEAAV01@ABV01@@Z	equal bodies and references; the copy that was kept stands in adventure_map
 0xf2dd0	??4?$vector@V?$t_counted_ptr@Vt_ownable_triggerable_event@@@@V?$allocator@V?$t_counted_ptr@Vt_ownable_triggerable_event@@@@@std@@@std@@QAEAAV01@ABV01@@Z	equal bodies and references; the copy that was kept stands in adventure_map
-0xf2dd0	??4t_artifact_effect_list@@QAEAAV0@ABV0@@Z	equal bodies and references; the copy that was kept stands in adventure_map
 0xf2fc0	??0?$vector@Vt_image_sequence_frame_info@@V?$allocator@Vt_image_sequence_frame_info@@@std@@@std@@QAE@IABVt_image_sequence_frame_info@@ABV?$allocator@Vt_image_sequence_frame_info@@@1@@Z	equal bodies and references; the copy that was kept stands in adventure_map
 0xf2fc0	??0?$vector@Vt_tile_visibility_data@@V?$allocator@Vt_tile_visibility_data@@@std@@@std@@QAE@IABVt_tile_visibility_data@@ABV?$allocator@Vt_tile_visibility_data@@@1@@Z	equal bodies and references; the copy that was kept stands in adventure_map
 0xf30b0	?size@?$vector@Ut_resource_dir_entry@@V?$allocator@Ut_resource_dir_entry@@@std@@@std@@QBEIXZ	equal bodies and references; the copy that was kept stands in adventure_map

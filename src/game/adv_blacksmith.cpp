@@ -191,9 +191,9 @@ void t_adv_blacksmith::create_items_list()
 		k_artifact_longsword,
 		k_artifact_mages_staff,
 	};
-	static std::vector<t_artifact_type> potion_vector = get_potion_vector();
-	static std::vector<t_artifact_type> item_vector(items, items + sizeof(items) / sizeof(items[0]));
-	static std::vector<t_artifact_type> weapon_vector(weapons, weapons + sizeof(weapons) / sizeof(weapons[0]));
+	static std::vector<t_artifact_type> const potion_vector = get_potion_vector();
+	static std::vector<t_artifact_type> const item_vector(items, items + sizeof(items) / sizeof(items[0]));
+	static std::vector<t_artifact_type> const weapon_vector(weapons, weapons + sizeof(weapons) / sizeof(weapons[0]));
 
 	if (m_potions[0].get_icon() != k_artifact_none)
 		return;

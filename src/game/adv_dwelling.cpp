@@ -204,6 +204,7 @@ VA(0x0043c1f0, 0x1fa)
 t_adv_dwelling::t_adv_dwelling(t_creature_type type, t_player_color color)
 	: t_owned_scriptable_adv_object(create_model_name(type))
 {
+	set_initial_color(color);
 	set_initial_values(type);
 }
 

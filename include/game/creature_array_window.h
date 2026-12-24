@@ -20,6 +20,15 @@ class t_drag_artifact;
 class t_drag_creature;
 class t_drag_object;
 
+// What the change handler gets.
+enum t_creature_array_window_change_type
+{
+	k_creature_array_change_dragged,
+	k_creature_array_change_dropped,
+	k_creature_array_change_artifact,
+	k_creature_array_change_added
+};
+
 class t_creature_array_window : public t_window
 {
 public:
@@ -30,14 +39,6 @@ public:
 		k_layout_upper,  // the upper one of two rows
 		k_layout_lower,
 		k_layout_columns // two rings above each other in every column but the last
-	};
-
-	enum t_change // what the change handler gets
-	{
-		k_change_dragged,
-		k_change_dropped,
-		k_change_artifact,
-		k_change_added
 	};
 
 	struct t_drag_drop_validate_data
@@ -66,7 +67,7 @@ public:
 	void              accept_creature_drag(t_drag_creature* drag, int slot);
 	void              add(t_counted_ptr<t_creature_stack> stack, int slot, int cost, int transfer_charge);
 	void              cancel_divide_mode();
-	void              changed(t_change change)
+	void              changed(t_creature_array_window_change_type change)
 	{
 		m_change_handler(change);
 	}
@@ -122,7 +123,7 @@ public:
 	}
 	void set_army(t_creature_array* army);
 	void set_change_handler(t_handler handler);
-	void set_change_handler(t_handler_1<int> handler) // it gets a t_change
+	void set_change_handler(t_handler_1<t_creature_array_window_change_type> handler)
 	{
 		m_change_handler = handler;
 	}
@@ -202,7 +203,7 @@ protected:
 	t_creature_array*                                    m_army;
 	int                                                  m_transfer_cost;
 	t_handler                                            m_divide_mode_handler;
-	t_handler_1<int>                                     m_change_handler;
+	t_handler_1<t_creature_array_window_change_type> m_change_handler;
 	t_counted_ptr<t_mouse_window>                        m_divide_cursor;
 	t_cached_ptr<t_bitmap_group>                         m_divide_cursor_bitmaps;
 	t_handler_2<t_creature_array_window*, int>           m_double_click_handler;

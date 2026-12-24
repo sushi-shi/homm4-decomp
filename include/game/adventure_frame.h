@@ -61,6 +61,7 @@ class t_win_lose_window;
 struct t_adv_map_point;
 struct t_spellbook_window_data;
 
+enum t_creature_array_window_change_type;
 enum t_expansion_version;
 enum t_direction;
 
@@ -191,7 +192,7 @@ protected:
 	void        create_adventure_map_window();
 	t_button*   create_button(char const* name, t_button_cache const& cache, t_screen_point point);
 	void        create_buttons();
-	void        creature_array_changed(int change);
+	void        creature_array_changed(t_creature_array_window_change_type change);
 	void        creature_double_click(t_creature_array_window* window, int index);
 	void        dig();
 	void        end_turn_animation_finished(t_window* window);
@@ -334,5 +335,7 @@ private:
 
 // Asks for the artifact that a menu command of the cheats gives.
 bool create_artifact_cheat(int command, t_artifact& artifact);
+// Leaves out the menu commands for the creatures of an addition that is not installed.
+void disable_newer_creature_cheats();
 
 #endif

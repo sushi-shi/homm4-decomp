@@ -43,7 +43,7 @@ bool t_area_spell::begin_casting()
 {
 	std::string reason;
 
-	if (!check_song_of_peace(*m_caster, m_cast_spell, &reason))
+	if (!check_song_of_peace(*m_caster, m_spell, &reason))
 	{
 		ok_dialog(reason);
 		return false;
@@ -284,7 +284,7 @@ t_combat_creature_list t_area_spell::get_targets(t_counted_ptr<t_combat_creature
 			continue;
 		if (creature->get_edge_subcell_distance(center) >= radius)
 			continue;
-		if (!can_affect(*caster, m_cast_spell, *creature))
+		if (!can_affect(*caster, m_spell, *creature))
 			continue;
 		if (m_battlefield.is_in_castle(creature->get_cell_position()) && !m_battlefield.is_in_castle(position))
 			continue;
@@ -329,7 +329,7 @@ void t_area_spell::execute(t_combat_creature& target)
 
 	targets = get_targets(m_caster, m_target);
 
-	int                              power = m_caster->get_spell_power(m_cast_spell, -1);
+	int                              power = m_caster->get_spell_power(m_spell, -1);
 	t_combat_creature_list::iterator iterator = targets.begin();
 
 	pay_cost();
@@ -339,8 +339,8 @@ void t_area_spell::execute(t_combat_creature& target)
 			m_battlefield.add_action(new t_mirror_spell_action(*iterator, this, power), false);
 	}
 	if (!m_is_from_artifact)
-		m_caster->set_default_spell(m_cast_spell);
-	cast(m_caster, m_target, m_caster->get_spell_power(m_cast_spell, -1), false);
+		m_caster->set_default_spell(m_spell);
+	cast(m_caster, m_target, m_caster->get_spell_power(m_spell, -1), false);
 }
 
 VA(0x00717690, 0x3d9)
@@ -405,26 +405,26 @@ t_mouse_window* t_area_spell::mouse_move(t_screen_point const& point, std::strin
 
 	if (!get_map_point(point, position))
 	{
-		help_text = replace_spell_keywords(k_text_cannot_see_cell, *m_caster, m_cast_spell, 0);
+		help_text = replace_spell_keywords(k_text_cannot_see_cell, *m_caster, m_spell, 0);
 		return cursor;
 	}
 
 	t_combat_creature* creature = m_battlefield.get_creature(position);
 
-	if (!check_line_of_sight(*m_caster, m_cast_spell, position, &help_text))
+	if (!check_line_of_sight(*m_caster, m_spell, position, &help_text))
 	{
 		m_battlefield.select_target(creature);
 		return cursor;
 	}
 	targets = get_targets(m_caster, position);
-	if (contains_enemies(*m_caster, m_cast_spell, targets, &help_text))
+	if (contains_enemies(*m_caster, m_spell, targets, &help_text))
 	{
 		m_battlefield.select_targets(targets);
 		return m_battlefield.get_spell_cursor();
 	}
 	m_battlefield.select_target(creature);
 	if (creature != 0)
-		::can_cast(*m_caster, m_cast_spell, *creature, &help_text);
+		::can_cast(*m_caster, m_spell, *creature, &help_text);
 	return cursor;
 }
 
@@ -496,7 +496,7 @@ t_fireball::t_fireball(t_battlefield& battlefield, t_spell spell) : t_area_spell
 VA(0x007183e0, 0x166)
 bool t_fireball::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power, bool mirrored)
 {
-	int                     damage = target->modify_spell_damage(caster, power, m_cast_spell);
+	int                     damage = target->modify_spell_damage(caster, power, m_spell);
 	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_2);
 
 	target->add_damage(damage, caster, false, false, message);
@@ -520,9 +520,9 @@ void t_fireball::cast(t_counted_ptr<t_combat_creature> caster, t_map_point_2d po
 VA(0x007185f0, 0x3e)
 double t_fireball::ai_weight(t_combat_creature const& target) const
 {
-	if (!can_affect(*m_caster, m_cast_spell, target))
+	if (!can_affect(*m_caster, m_spell, target))
 		return 0.0;
-	return get_damage_spell_weight(*m_caster, target, m_cast_spell);
+	return get_damage_spell_weight(*m_caster, target, m_spell);
 }
 
 double t_fireball::get_cancel_weight(t_combat_creature const& target) const
@@ -651,14 +651,14 @@ bool t_armageddon::begin_casting()
 
 	for (; iterator != end; iterator++)
 	{
-		if (can_affect(*m_caster, m_cast_spell, **iterator))
+		if (can_affect(*m_caster, m_spell, **iterator))
 			break;
 	}
 	if (iterator == end)
 	{
 		std::string text;
 
-		text = replace_keywords(k_text_no_effect, "%spell_name", get_spell_name(m_cast_spell));
+		text = replace_keywords(k_text_no_effect, "%spell_name", get_spell_name(m_spell));
 		ok_dialog(text);
 		return false;
 	}
@@ -690,7 +690,7 @@ void t_armageddon::execute(t_combat_creature& target)
 	m_releaser.display_action_message(message);
 	for (; iterator != end; iterator++)
 	{
-		if (!can_affect(*m_caster, m_cast_spell, **iterator))
+		if (!can_affect(*m_caster, m_spell, **iterator))
 			continue;
 		position = (*iterator)->get_footprint_center() >> 4;
 		m_releaser.add(position);
@@ -709,7 +709,7 @@ t_combat_spell::t_action_list t_armageddon::generate_combat_ai_action_list(t_com
 
 	for (; iterator != end; iterator++)
 	{
-		if (can_affect(*m_caster, m_cast_spell, **iterator))
+		if (can_affect(*m_caster, m_spell, **iterator))
 			value += ai_weight(**iterator);
 	}
 	if (value <= 0.0)
@@ -722,7 +722,7 @@ VA(0x00719130, 0x1b4)
 void t_armageddon::impact(t_counted_ptr<t_combat_creature> attacker, t_map_point_2d position, bool mirrored)
 {
 	t_combat_creature* creature = m_battlefield.get_creature(position >> 4);
-	int                power = attacker->get_spell_power(m_cast_spell, -1);
+	int                power = attacker->get_spell_power(m_spell, -1);
 
 	if (creature != 0)
 		cast_on(attacker, creature, power, mirrored);
@@ -850,7 +850,7 @@ double t_cloud_of_confusion::ai_weight(t_combat_creature const& target) const
 	    && m_battlefield.get_active_creature_count(m_caster->get_controller()) >= 2 && spellcasting_is_worthwhile(m_battlefield, false)
 	    && spellcasting_is_worthwhile(m_battlefield, true) && get_approximate_lifespan(m_battlefield, target) >= 2)
 	{
-		double chance = m_caster->get_spell_chance(target, m_cast_spell);
+		double chance = m_caster->get_spell_chance(target, m_spell);
 
 		return target.get_ai_value_per_action() * chance * 0.01;
 	}
@@ -897,14 +897,14 @@ t_choking_gas::t_choking_gas(t_battlefield& battlefield, t_spell spell) : t_fire
 VA(0x00719e20, 0x187)
 bool t_choking_gas::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power, bool mirrored)
 {
-	if (!m_battlefield.check_resistance(*caster, *target, m_cast_spell))
+	if (!m_battlefield.check_resistance(*caster, *target, m_spell))
 		return false;
 
 	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_2);
 
-	m_battlefield.start_animation(*target, m_cast_spell, message);
+	m_battlefield.start_animation(*target, m_spell, message);
 	target->set_animation(k_combat_actor_action_flinch, target->get_current_direction(), message);
-	target->set_spell(m_cast_spell, message, power, k_spell_source_cast);
+	target->set_spell(m_spell, message, power, k_spell_source_cast);
 	return true;
 }
 

@@ -45,6 +45,14 @@ public:
 	{
 		m_frame_order = order;
 	}
+	void set_x_is_valid(bool is_valid)
+	{
+		m_x_is_valid = is_valid;
+	}
+	void set_y_is_valid(bool is_valid)
+	{
+		m_y_is_valid = is_valid;
+	}
 	bool x_is_valid() const
 	{
 		return m_x_is_valid;
@@ -71,6 +79,11 @@ public:
 	bool read(std::streambuf& stream, t_progress_handler* handler = 0);
 	bool write(std::streambuf& stream) const;
 };
+
+inline bool read(std::streambuf& stream, t_animation_24& animation)
+{
+	return animation.read(stream);
+}
 
 class t_animation : public t_bitmap_group, public t_animation_base
 {

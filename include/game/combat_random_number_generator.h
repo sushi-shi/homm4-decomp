@@ -22,9 +22,16 @@ enum t_combat_random_purpose
 	k_combat_random_ai_spell_target     = 9,
 	k_combat_random_ai_retreat          = 10,
 	k_combat_random_ai_point            = 11,
+	k_combat_random_curse               = 12, // which of the spells, see attack.cpp for this and the others of an attack
 	k_combat_random_steal_enchantment   = 13, // which of the spells
 	k_combat_random_receive_enchantment = 14, // and who gets it
 	k_combat_random_block               = 17,
+	k_combat_random_stun                = 18,
+	k_combat_random_freeze              = 19,
+	k_combat_random_stone_gaze          = 20,
+	k_combat_random_devouring           = 21,
+	k_combat_random_blinding            = 22,
+	k_combat_random_hypnotize           = 23,
 	k_combat_random_chain_lightning     = 24,
 	k_combat_random_luck                = 27,
 	k_combat_random_morale              = 28,

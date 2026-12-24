@@ -35,6 +35,11 @@ public:
 	{
 		return m_portrait_use_counts[portrait_id] > 0;
 	}
+	void discard(int biography_id, int portrait_id) // the hero is free again
+	{
+		m_portrait_use_counts[portrait_id]--;
+		m_biography_use_counts[biography_id]--;
+	}
 	bool read(std::streambuf& stream);
 	void set_allowed_portrait_list(t_bool_array const& allowed)
 	{

@@ -44,11 +44,16 @@ private:
 	t_copy_on_write_ptr<t_impl> m_impl;
 };
 
+inline bool read(std::streambuf& stream, t_actor_sequence_24& sequence)
+{
+	return sequence.read(stream);
+}
+
 // In the colors of the screen.
 class t_actor_sequence : public t_image_sequence
 {
 public:
-	t_actor_sequence(t_actor_sequence_24 const& sequence, t_screen_point const& offset)
+	t_actor_sequence(t_actor_sequence_24 const& sequence, t_screen_point const& offset = t_screen_point(0, 0))
 		: t_image_sequence(sequence, offset)
 	{
 	}

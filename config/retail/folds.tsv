@@ -148,6 +148,7 @@ rva	name	reason
 0x7a010	??1?$t_handler_2@PAVt_button@@V?$t_handler_1@PAVt_button@@@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x7a010	??1?$t_handler_2@PAVt_scrollbar@@H@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x7a010	??1?$t_handler_2@PAW4t_key_code@@PA_N@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
+0x7a010	??1?$t_handler_2@W4t_artifact_type@@AA_N@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x7a010	??1t_cached_ptr_base@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x7a010	??1t_counted_ptr_base@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x7a010	??1t_handler@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
@@ -399,6 +400,7 @@ rva	name	reason
 0x43ab70	??1?$t_resource_cache@Vt_scrollbar_bitmaps@@@@UAE@XZ	equal bodies and references; the copy that was kept stands in scrollbar
 0x43ca70	??_E?$t_bound_handler_1@Vt_scrollbar@@PAVt_button@@@@W7AEPAXI@Z	equal bodies and references; the copy that was kept stands here under the name of town_prison_window
 0x441a00	??1?$t_owned_array@D@@QAE@XZ	equal bodies and references; the copy that was kept stands in shared_file
+0x441a00	??1?$t_owned_array@E@@QAE@XZ	equal bodies and references; the copy that was kept stands in metatile_map
 0x441a00	??1?$t_owned_ptr@D@@QAE@XZ	equal bodies and references; the copy that was kept stands in shared_file
 0x4467f0	??1t_window_list@@QAE@XZ	equal bodies and references; the copy that was kept stands in simulated_combat
 0x452350	??1?$t_enum_map@W4t_artifact_level@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in skill_properties

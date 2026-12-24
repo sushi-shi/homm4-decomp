@@ -887,3 +887,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "artifact"
 source = "src/game/artifact.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "artifact_set"
+source = "src/game/artifact_set.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

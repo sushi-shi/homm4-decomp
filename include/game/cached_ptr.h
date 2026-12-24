@@ -187,6 +187,10 @@ public:
 	{
 		return m_cache == other.m_cache;
 	}
+	int get_load_cost() const
+	{
+		return m_cache->get_load_cost();
+	}
 	bool is_valid() const
 	{
 		return m_cache != 0;

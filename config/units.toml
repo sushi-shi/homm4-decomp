@@ -2932,3 +2932,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "unit_2bedc0"
 source = "src/game/dialog_learned_spells.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "town_window"
+source = "src/game/town_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

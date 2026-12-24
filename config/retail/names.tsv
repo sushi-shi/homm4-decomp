@@ -2766,3 +2766,14 @@ rva	kind	unit	name
 0x2a21f0	function	unit_2a0920	??_E?$t_discard_1st_handler_2@PAVt_creature_select_window@@PAVt_creature_stack@@@@W7AEPAXI@Z
 0x2a2200	function	unit_2a0920	??_E?$t_bound_handler_1@Vt_dialog_coliseum@@PAVt_creature_stack@@@@W7AEPAXI@Z
 0x2a2220	function	unit_2a0920	??_Et_dialog_coliseum@@WME@AEPAXI@Z
+0x6d0a00	data	town_window	_k_tile_size
+0x6d0a0c	data	-	?_Nil@?$_Tree@PAVt_town@@PAV1@U_Kfn@?$set@PAVt_town@@U?$less@PAVt_town@@@std@@V?$allocator@PAVt_town@@@3@@std@@U?$less@PAVt_town@@@4@V?$allocator@PAVt_town@@@4@@std@@1PAU_Node@12@A
+0x6d0a1c	data	-	?_Nil@?$_Tree@PAVt_town@@U?$pair@QAVt_town@@V?$t_counted_ptr@Vt_army@@@@@std@@U_Kfn@?$map@PAVt_town@@V?$t_counted_ptr@Vt_army@@@@U?$less@PAVt_town@@@std@@V?$allocator@V?$t_counted_ptr@Vt_army@@@@@4@@3@U?$less@PAVt_town@@@3@V?$allocator@V?$t_counted_ptr@Vt_army@@@@@3@@std@@1PAU_Node@12@A
+0x6d0a14	data	-	?_Nil@?$_Tree@W4t_town_building@@W41@U_Kfn@?$set@W4t_town_building@@U?$less@W4t_town_building@@@std@@V?$allocator@W4t_town_building@@@3@@std@@U?$less@W4t_town_building@@@4@V?$allocator@W4t_town_building@@@4@@std@@1PAU_Node@12@A
+0x6d0a08	data	-	?_Nilrefs@?$_Tree@PAVt_town@@PAV1@U_Kfn@?$set@PAVt_town@@U?$less@PAVt_town@@@std@@V?$allocator@PAVt_town@@@3@@std@@U?$less@PAVt_town@@@4@V?$allocator@PAVt_town@@@4@@std@@1IA
+0x6d0a18	data	-	?_Nilrefs@?$_Tree@PAVt_town@@U?$pair@QAVt_town@@V?$t_counted_ptr@Vt_army@@@@@std@@U_Kfn@?$map@PAVt_town@@V?$t_counted_ptr@Vt_army@@@@U?$less@PAVt_town@@@std@@V?$allocator@V?$t_counted_ptr@Vt_army@@@@@4@@3@U?$less@PAVt_town@@@3@V?$allocator@V?$t_counted_ptr@Vt_army@@@@@3@@std@@1IA
+0x6d0a10	data	-	?_Nilrefs@?$_Tree@W4t_town_building@@W41@U_Kfn@?$set@W4t_town_building@@U?$less@W4t_town_building@@@std@@V?$allocator@W4t_town_building@@@3@@std@@U?$less@W4t_town_building@@@4@V?$allocator@W4t_town_building@@@4@@std@@1IA
+0x596658	data	town_window	_k_scale_per_pixel
+0x4c16a0	function	town_window	??_E?$t_bound_handler_1@Vt_town_window@@PAVt_button@@@@W7AEPAXI@Z
+0x4c16b0	function	town_window	??_E?$t_bound_handler_3@Vt_visiting_army_selector@?%C:\Work\game\town_window.cpp2264030838@@ABUt_adv_map_point@@ABU3@AA_N@@W7AEPAXI@Z
+0x4c16f0	function	town_window	??_E?$t_bound_handler_1@Vt_town_window@@PAVt_town@@@@W7AEPAXI@Z

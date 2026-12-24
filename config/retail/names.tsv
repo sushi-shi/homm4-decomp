@@ -214,6 +214,7 @@ rva	kind	unit	name
 0x164b60	function	battlefield	_$E184
 0x164b70	function	battlefield	_$E183
 0x16b250	function	battlefield	_$E236
+0x178d10	function	-	??4?$t_isometric_vertex_map@Vt_battlefield_cell_vertex@@@@QAEAAV0@ABV0@@Z
 0x17bdf0	function	-	??1t_combat_area_shader_map@@QAE@XZ
 0x17e9f0	function	-	??1?$t_owned_ptr@Vt_combat_random_number_generator@@@@QAE@XZ
 0x17f610	function	-	?bound_handler@@YA?AV?$t_handler_2@AAVt_combat_creature@@_N@@AAVt_battlefield@@P82@AEXAAVt_combat_creature@@_N@Z@Z
@@ -1099,6 +1100,7 @@ rva	kind	unit	name
 0x5707ac	data	-	??_8t_abstract_combat_creature@@7B@
 0x5709b8	data	-	??_8t_abstract_stationary_adv_object@@7B@
 0x5709d0	data	-	_k_pi
+0x5709d8	data	-	?k_subtype_count_array@?1??get_terrain_subtype_count@@YAHW4t_terrain_type@@@Z@4QBHB
 0x570a70	data	-	__real@8@c00ed556000000000000
 0x570a78	data	-	__real@8@3ffec000000000000000
 0x570a80	data	-	__real@8@40058000000000000000
@@ -1956,6 +1958,8 @@ rva	kind	unit	name
 0x58ee94	data	-	??_7t_quest_log_window@@6Bt_adventure_frame_listener@@@
 0x58ef7c	data	-	??_7t_quest_origin_site@@6Bt_adv_object_map_info@@@
 0x58efbc	data	-	??_7t_quest_origin_site@@6B@
+0x58f170	data	-	??_8t_quest_origin_site@@7Bt_adventure_object@@@
+0x58f17c	data	-	??_8t_quest_origin_site@@7Bt_abstract_stationary_adv_object@@@
 0x58f1f4	data	-	??_7t_quest_site@@6Bt_adv_object_map_info@@@
 0x58f234	data	-	??_7t_quest_site@@6B@
 0x58f380	data	-	??_8t_quest_site@@7Bt_adventure_object@@@
@@ -2159,6 +2163,7 @@ rva	kind	unit	name
 0x652008	data	-	??_R0?AVt_adventure_frame_listener@@@8
 0x652440	data	-	??_R0?AVt_network_event_playback@@@8
 0x658c44	data	battlefield	_k_message_icon_names
+0x65abe8	data	-	??_C@_02JKAF@rb?$AA@
 0x663bf8	data	-	??_R0_N@8
 0x66a1ec	data	unit_2ca310	_k_player_name_value
 0x66a1f0	data	unit_2ca310	_k_session_name_value
@@ -2171,7 +2176,6 @@ rva	kind	unit	name
 0x6743fc	data	-	??_C@_0CB@HEJN@Received?5bytes?5?$CK?$CFd?$CK?3?5?$CI?$CFd?$CJ?9?$CFd?5?$CFd?6@
 0x674448	data	-	??_C@_0CL@NCEO@Receiving?5unfragmented?5msg?5?$CK?$CFd?$CK?5@
 0x67456c	data	-	??_C@_0CM@PMON@Sending?5unfragmented?5message?5?$CK?$CFd@
-0x678cb4	data	resource_dir	??_C@_02JKAF@rb?$AA@
 0x67a520	data	-	??_R0?AVt_script_action_execution_context@@@8
 0x67a550	data	-	??_R0?AVt_adjust_spell_points_execution_context@?%C:\Work\game\script_adjust_cur_spell_points.cpp14077997@@@8
 0x67a850	data	-	??_R0?AVt_adjust_attribute_execution_context@?%C:\Work\game\script_adjust_hero_attribute.cpp165677264@@@8
@@ -2284,6 +2288,7 @@ rva	kind	unit	name
 0x68f4f8	data	-	_?prefix@?1??get_adv_object_model_cache@@YA?AV?$t_resource_cache@Vt_adv_object_model@@@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z@4V34@B
 0x68f524	data	-	?_Nilrefs@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$t_conversion_cache@Vt_adv_object_model_24@@Vt_adv_object_model@@@@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$t_conversion_cache@Vt_adv_object_model_24@@Vt_adv_object_model@@@@Ut_string_insensitive_less@@V?$allocator@V?$t_conversion_cache@Vt_adv_object_model_24@@Vt_adv_object_model@@@@@2@@2@Ut_string_insensitive_less@@V?$allocator@V?$t_conversion_cache@Vt_adv_object_model_24@@Vt_adv_object_model@@@@@2@@std@@1IA
 0x68f528	data	-	?_Nil@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$t_conversion_cache@Vt_adv_object_model_24@@Vt_adv_object_model@@@@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$t_conversion_cache@Vt_adv_object_model_24@@Vt_adv_object_model@@@@Ut_string_insensitive_less@@V?$allocator@V?$t_conversion_cache@Vt_adv_object_model_24@@Vt_adv_object_model@@@@@2@@2@Ut_string_insensitive_less@@V?$allocator@V?$t_conversion_cache@Vt_adv_object_model_24@@Vt_adv_object_model@@@@@2@@std@@1PAU_Node@12@A
+0x68f530	data	adv_object_strings	_?strings@?1??get_string@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABVt_qualified_adv_object_type@@V23@@Z@4Vt_adv_object_strings@?%C:\Work\game\adv_object_strings.cpp2209617094@@A
 0x697e6c	data	-	?_Nilrefs@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_adv_object_type@@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_adv_object_type@@Ut_string_insensitive_less@@V?$allocator@W4t_adv_object_type@@@2@@2@Ut_string_insensitive_less@@V?$allocator@W4t_adv_object_type@@@2@@std@@1IA
 0x697e70	data	-	?_Nil@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_adv_object_type@@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_adv_object_type@@Ut_string_insensitive_less@@V?$allocator@W4t_adv_object_type@@@2@@2@Ut_string_insensitive_less@@V?$allocator@W4t_adv_object_type@@@2@@std@@1PAU_Node@12@A
 0x697e80	data	adv_prison	_k_tile_size

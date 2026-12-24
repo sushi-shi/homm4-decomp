@@ -457,7 +457,7 @@ void t_abstract_adventure_map::init(t_params const& params)
 	impl.m_next_placement_num = 0;
 
 	{
-		t_isometric_map<unsigned char> map(properties.m_size, k_adventure_tile_height, 1, 0);
+		t_isometric_map<unsigned char> map(properties.m_size, 1, k_adventure_tile_height, 0);
 
 		properties.m_rows.resize(properties.m_size);
 		for (row = 0; row < properties.m_size; row++)

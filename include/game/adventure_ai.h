@@ -6,6 +6,7 @@
 
 #include "town_type.h"
 
+class t_adventure_path;
 class t_adventure_ai;
 class t_creature_array;
 class t_player;
@@ -21,6 +22,7 @@ public:
 class t_adventure_ai
 {
 public:
+	t_adventure_path const& get_current_path() const; // of the army that it moves
 	t_adv_ai_data_cache& get_cache() const
 	{
 		return m_cache;

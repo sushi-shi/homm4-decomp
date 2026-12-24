@@ -100,6 +100,11 @@ public:
 		m_resource_data = 0;
 	}
 
+	std::string get_name() const
+	{
+		return m_resource_data->get_name();
+	}
+
 protected:
 	void set(t_abstract_resource_cache_data<t_type>* data)
 	{

@@ -10,4 +10,8 @@ enum t_adv_object_icon_type
 	k_adv_object_icon_army = 1
 };
 
+class t_qualified_adv_object_type;
+
+t_adv_object_icon_type get_icon_type(t_qualified_adv_object_type const& type);
+
 #endif

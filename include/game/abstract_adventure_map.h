@@ -80,6 +80,10 @@ protected:
 	t_abstract_adventure_map();
 	t_abstract_adventure_map(t_abstract_adventure_map const& other);
 
+	friend class t_adventure_object;
+
+	void on_floating_object(int object_id); // it is drawn above the ground from now on
+	void on_object_placed(int object_id);
 	void set_map_description(std::string const& description);
 	void set_map_difficulty(t_difficulty difficulty);
 	void set_map_name(std::string const& name);
@@ -96,5 +100,9 @@ private:
 // Whether a team sees nothing of an object, or saw it once but does not see it now.
 bool is_under_fog_of_war(t_abstract_adventure_map const& adventure_map, int team, int object_id);
 bool is_under_shroud(t_abstract_adventure_map const& adventure_map, int team, int object_id);
+bool is_under_fog_of_war(t_abstract_adventure_map const& adventure_map, int team, t_level_map_point_2d const& point,
+                         t_map_point_2d const& size);
+bool is_under_shroud(t_abstract_adventure_map const& adventure_map, int team, t_level_map_point_2d const& point,
+                     t_map_point_2d const& size);
 
 #endif

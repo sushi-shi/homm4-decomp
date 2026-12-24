@@ -2289,8 +2289,10 @@ rva	name	reason
 0x1d3940	?_Distance@std@@YAXViterator@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@1@0AAHUbidirectional_iterator_tag@1@@Z	the empty tag parameter leaves no trace in the code; both forms of _Distance have equal bodies
 0x1d4a30	?get_address@t_network_address@@QBEPAUIDirectPlay8Address@@XZ	equal bodies and references; the copy that was kept stands in -
 0x1d4a30	?get_description@t_network_application_description@@QBEPAU_DPN_APPLICATION_DESC@@XZ	equal bodies and references; the copy that was kept stands in -
+0x1d8750	?get@t_creature_caches@?%C:\Work\game\combat_actor_model_cache.cpp3181415217@@QBE?AV?$t_cached_ptr@Vt_combat_actor_model@@@@W4t_creature_type@@@Z	equal bodies and references; the copy that was kept stands in combat_actor_model_cache
 0x1dcf90	?get_effects@t_trait_base@?%C:\Work\game\default_artifacts.cpp293284950@@QBEABVt_artifact_effect_list@@XZ	equal bodies; both return a member of the object that is pointed to
 0x1dd010	??9iterator@?$list@V?$t_counted_ptr@Vt_abstract_combat_object@@@@V?$allocator@V?$t_counted_ptr@Vt_abstract_combat_object@@@@@std@@@std@@QBE_NABV012@@Z	equal bodies and references; the copy that was kept stands in combat_actor_model_cache
+0x1dde20	??1?$t_abstract_cache@Vt_combat_actor_model@@@@UAE@XZ	equal bodies and references; the copy that was kept stands in combat_actor_model_cache
 0x1de5d0	??1?$t_abstract_cache@Vt_combat_actor_model_definition@@@@UAE@XZ	equal bodies and references; the copy that was kept stands in combat_actor_model_cache
 0x1e0a70	??1?$pair@$$CBIV?$t_counted_ptr@Vt_adventure_object@@@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in combat_ai
 0x1e0a70	??1?$pair@$$CBIV?$t_counted_ptr@Vt_adventure_object_memory_cache@@@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in combat_ai
@@ -2403,6 +2405,7 @@ rva	name	reason
 0x247be0	?erase@?$list@PAVt_town@@V?$allocator@PAVt_town@@@std@@@std@@QAE?AViterator@12@V312@@Z	equal bodies and references; the copy that was kept stands in creature_array_window
 0x247be0	?erase@?$list@Ut_adv_map_point@@V?$allocator@Ut_adv_map_point@@@std@@@std@@QAE?AViterator@12@V312@@Z	equal bodies and references; the copy that was kept stands in adventure_frame
 0x247be0	?erase@?$list@Ut_empty_block@t_resource_file_dir@@V?$allocator@Ut_empty_block@t_resource_file_dir@@@std@@@std@@QAE?AViterator@12@V312@@Z	equal bodies and references; the copy that was kept stands in creature_array_window
+0x247be0	?erase@?$list@Ut_obstacle_weight@@V?$allocator@Ut_obstacle_weight@@@std@@@std@@QAE?AViterator@12@V312@@Z	equal bodies and references; the copy that was kept stands in adventure_frame
 0x247be0	?erase@?$list@Ut_level_map_point_2d@@V?$allocator@Ut_level_map_point_2d@@@std@@@std@@QAE?AViterator@12@V312@@Z	equal bodies and references; the copy that was kept stands in adventure_frame
 0x247be0	?erase@?$list@Ut_map_point_2d@@V?$allocator@Ut_map_point_2d@@@std@@@std@@QAE?AViterator@12@V312@@Z	equal bodies and references; the copy that was kept stands in adventure_frame
 0x247be0	?erase@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@QAE?AViterator@12@V312@@Z	equal bodies and references; the copy that was kept stands in creature_array_window
@@ -3039,6 +3042,7 @@ rva	name	reason
 0x3f5000	??0t_player_setup@@QAE@XZ	equal bodies and references; the copy that was kept stands in -
 0x3f5000	??0t_string_vector@@QAE@XZ	equal bodies and references; the copy that was kept stands in random_names
 0x400250	?capacity@?$vector@Ut_resource_entry@@V?$allocator@Ut_resource_entry@@@std@@@std@@QBEIXZ	equal bodies and references; the copy that was kept stands in resource_dir
+0x4004f0	?erase@?$list@Ut_obstacle_weight@@V?$allocator@Ut_obstacle_weight@@@std@@@std@@QAE?AViterator@12@V312@0@Z	equal bodies and references; the copy that was kept stands in resource_dir
 0x4004f0	?erase@?$list@PAVt_adventure_frame_listener@@V?$allocator@PAVt_adventure_frame_listener@@@std@@@std@@QAE?AViterator@12@V312@0@Z	equal bodies and references; the copy that was kept stands in resource_dir
 0x4004f0	?erase@?$list@PAVt_adventure_tile@@V?$allocator@PAVt_adventure_tile@@@std@@@std@@QAE?AViterator@12@V312@0@Z	equal bodies and references; the copy that was kept stands in resource_dir
 0x4004f0	?erase@?$list@PAVt_attackable_object@@V?$allocator@PAVt_attackable_object@@@std@@@std@@QAE?AViterator@12@V312@0@Z	equal bodies and references; the copy that was kept stands in resource_dir

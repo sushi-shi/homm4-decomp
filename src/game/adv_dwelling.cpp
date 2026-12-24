@@ -621,8 +621,10 @@ float t_adv_dwelling::ai_value(t_adventure_ai const& ai, t_creature_array const&
 	}
 	else
 	{
+		float                value;
 		t_creature_purchaser purchaser(*this, army);
-		float                value = purchaser.query_shopping_value();
+
+		value = purchaser.query_shopping_value();
 
 		if (army.ai_value() * 0.25f > value)
 			return ai.moving_last_army() ? value * 0.05f : 0.0f;
@@ -633,9 +635,7 @@ float t_adv_dwelling::ai_value(t_adventure_ai const& ai, t_creature_array const&
 VA(0x0043f100, 0x66)
 float t_adv_dwelling::ai_activation_value_drop(t_creature_array const& army) const
 {
-	t_player* owner = get_owner();
-
-	if (army.get_owner() == owner)
+	if (army.get_owner() == get_owner())
 		return 0.0f;
 	return value_lost_in_combat(&army, this, true);
 }

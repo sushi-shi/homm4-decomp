@@ -201,7 +201,7 @@ private:
 	t_counted_ptr<t_army>                    m_new_army;
 	t_button*                                m_options_button;
 	t_message_list                           m_messages; // that wait until the battlefield is ready
-	t_counted_ptr<t_combat_creature const>   m_ready_creature;
+	t_counted_const_ptr<t_combat_creature>   m_ready_creature;
 	unsigned long                            m_remote_opponent_player_id;
 	t_combat_result                          m_result;
 	t_button*                                m_retreat_button;

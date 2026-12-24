@@ -1,7 +1,4 @@
 // The cells around a creature that it threatens.
-//
-// Evidence: partial, only what other units ask for. mark_multi_headed_attacks (0x0050FA80) gives it to a function for a
-// t_combat_footprint.
 #ifndef THREAT_FOOTPRINT_H
 #define THREAT_FOOTPRINT_H
 
@@ -13,6 +10,7 @@
 class t_threat_footprint : public t_combat_footprint
 {
 public:
+	// The arc is in degrees, with the direction in its middle.
 	t_threat_footprint(int size, t_direction direction, int arc);
 
 	t_direction const* get_angles() const
@@ -21,7 +19,9 @@ public:
 	}
 
 private:
-	std::vector<t_direction> m_angles;
+	std::vector<t_direction> m_angles; // the direction to each cell, k_direction_count for one without threat
+	int                      m_arc;
+	t_direction              m_direction;
 };
 
 t_threat_footprint const& get_threat_footprint(int size, t_direction direction, int arc);

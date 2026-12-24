@@ -2827,3 +2827,78 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "army_list_window"
 source = "src/game/army_list_window.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "summoning_spell"
+source = "src/game/summoning_spell.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "summon_obstacle"
+source = "src/game/summon_obstacle.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "teleport_spell"
+source = "src/game/teleport_spell.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "teleport_ability"
+source = "src/game/teleport_ability.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "quicksand"
+source = "src/game/quicksand.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "spell_displacement"
+source = "src/game/spell_displacement.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_45eda0"
+source = "src/game/spell_artifact_cost.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_439cd0"
+source = "src/game/scroll_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_44d570"
+source = "src/game/skill.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_48c4f0"
+source = "src/game/timed_callback.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "sanctuary"
+source = "src/game/sanctuary.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "luck_object"
+source = "src/game/luck_object.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "spell_effect_window"
+source = "src/game/spell_effect_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "threat_footprint"
+source = "src/game/threat_footprint.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adventure_spell_effect"
+source = "src/game/adventure_spell_effect.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

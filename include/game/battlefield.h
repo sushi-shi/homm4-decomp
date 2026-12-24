@@ -14,6 +14,7 @@
 #include <vector>
 
 #include "ai_combat_data_cache.h"
+#include "animation.h"
 #include "attack.h"
 #include "battlefield_cell.h"
 #include "battlefield_metrics.h"
@@ -72,6 +73,7 @@ class t_combat_non_blocking_message_displayer;
 class t_combat_object_model_cache;
 class t_combat_path;
 class t_combat_object_base;
+class t_combat_object_model_cache;
 class t_combat_spell;
 class t_combat_target;
 class t_combat_window;
@@ -351,6 +353,10 @@ public:
 	                                                    t_screen_point const& point) const;
 	t_mouse_window*                     get_spell_cannot_cast_cursor() const;
 	t_mouse_window*                     get_spell_cursor() const;
+	t_cached_ptr<t_animation>           get_spell_cursor_animation() const
+	{
+		return m_spell_cursor_animation;
+	}
 	void                                select_target(t_combat_creature* target);
 	void                                select_targets(t_combat_creature_list const& targets);
 	void                                add_action(t_handler action, bool unknown);
@@ -480,7 +486,7 @@ public:
 	long                                get_last_battlefield_id() const;
 	long                                get_new_battlefield_id();
 	t_mouse_window*                     get_new_cursor(t_screen_point point);
-	t_player*                           get_player(bool defender) const;
+	t_mouse_window*                     get_normal_cursor() const;
 	t_player_color                      get_player_color(bool defender) const;
 	t_player**                          get_players()
 	{
@@ -509,6 +515,8 @@ public:
 	{
 		return (*m_random)(creature_id_1, creature_id_2, purpose) % (maximum - minimum + 1) + minimum;
 	}
+	// The cells near a point where the creature can stand. `radius` is in parts of a cell.
+	t_map_point_2d_list                 get_placement_points(t_map_point_2d const& center, t_combat_creature& creature, int radius);
 	int                                 get_range_factor(t_combat_creature const& creature, t_combat_creature const& target) const;
 	// Who is hit if the creature shoots at the target.
 	t_combat_creature*                  get_ranged_target(t_combat_creature const& creature, t_combat_creature const& target) const;
@@ -531,6 +539,10 @@ public:
 	int                                 get_size() const
 	{
 		return m_map.get_size();
+	}
+	int                                 get_row_end(int row) const
+	{
+		return m_map.get_row_end(row);
 	}
 	t_stationary_combat_object*         get_tower(t_map_point_2d const& position, t_combat_footprint const& footprint) const;
 	t_point_2d<t_rational<int> > const& get_view_ratio() const
@@ -605,6 +617,7 @@ public:
 	bool                                off_map(t_combat_object_base const& object, t_map_point_2d const& position) const;
 	void                                place_object(t_counted_ptr<t_abstract_combat_object> object, t_map_point_3d const& position);
 	void                                place_object(t_counted_ptr<t_abstract_combat_object> object, t_map_point_2d const& position);
+	void                                place_obstacle(t_combat_object_model_cache const& model, t_map_point_2d const& position);
 	void                                preload(t_combat_actor& actor, t_combat_actor_action_id action, t_direction direction);
 	void                                preload_flinch(t_combat_creature& creature);
 	void                                preload_flinch(t_combat_creature& creature, t_direction direction);

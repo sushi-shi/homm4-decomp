@@ -41,4 +41,25 @@ t_cached_ptr<t_combat_actor_model> get_combat_actor_model(std::string const& nam
 t_cached_ptr<t_combat_actor_model> get_combat_actor_model(t_missile_type type, double scale);
 t_cached_ptr<t_combat_actor_model> get_jack_model(double scale);
 
+// One model in all the sizes that have been asked for.
+class t_combat_actor_model_cache : public t_abstract_cache<t_combat_actor_model>
+{
+public:
+	t_combat_actor_model_cache();
+	t_combat_actor_model_cache(std::string const& name, double scale);
+};
+
+class t_combat_actor_model_cache_set
+{
+public:
+	t_combat_actor_model_cache_set(std::string const& name);
+
+	t_cached_ptr<t_combat_actor_model> get(double scale);
+
+private:
+	std::string                             m_name;
+	std::vector<t_combat_actor_model_cache> m_caches; // one for each of the scales
+	std::vector<double>                     m_scales;
+};
+
 #endif

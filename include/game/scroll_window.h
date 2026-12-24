@@ -1,6 +1,6 @@
 // A small scroll that can close and open again, with a line of text. Its text changes while it is closed.
 //
-// Evidence: only what the units matched so far use is declared; the members are those of the constructor (0x0083a140),
+// Evidence: the members are those of the constructor (0x0083a140),
 // the destructor and on_idle.
 #ifndef SCROLL_WINDOW_H
 #define SCROLL_WINDOW_H

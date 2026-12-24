@@ -61,6 +61,15 @@ public:
 		else
 			draw(rect, bitmap, point, opacity);
 	}
+	// All of it, from its own place.
+	void draw_to(t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point) const
+	{
+		draw(m_rect, bitmap, point + m_rect.top_left());
+	}
+	void draw_to(t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point, int opacity) const
+	{
+		draw_to(m_rect, bitmap, point + m_rect.top_left(), opacity);
+	}
 	int get_alpha_depth() const
 	{
 		return m_alpha_depth;

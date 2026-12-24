@@ -8,6 +8,8 @@ what decided it. Look only at that one: every later decision knows the earlier o
 style` are places of `config/vc6/names.tsv`.
 
 ```
+ cutExpression          which operand of an operation is evaluated first           by rank
+        |
  allocateRegisters      groups: values that live over more than one statement      by priority
         |
  scratchRequest         temporaries: values inside of one statement                in the order of the code
@@ -19,6 +21,33 @@ style` are places of `config/vc6/names.tsv`.
 
 A value that a call or an instruction wants in one register (arguments in ECX, results in EAX, `rep movs`, the count of a
 shift) is not decided here. It bars its register for all values that live there.
+
+## The order of operands
+
+Before the registers, the compiler puts the operands of `+`, `*`, `&` and `|` in the order of their ranks, the largest first
+(`rankAndSortOperands`). `-`, `<` and the like keep the order of the source, but of two calls the one with the larger rank is still
+made first (`cutExpression`). So to swap the operands of a `+` in the source changes nothing.
+
+A rank has three parts, the first is the most important:
+
+1. demand: 0 for a value that is ready, more for one that needs registers of its own; 8 for the result of a call;
+2. cost: about the number of steps;
+3. a hash of 16 bits (`hashOperand`). It decides only between operands that look alike, such as two locals or two getters.
+
+| operand | hash |
+|:---|:---|
+| a local or a parameter | its number x 32. Numbers are given where the function mentions a variable first: the later one is the larger one and goes first (up to number 2,047). `int i;` alone mentions nothing |
+| the result of a call | the number of the called function + the hashes of the arguments, each shifted, modulo 65,536. The first pass numbers all symbols of the unit in the order in which it meets them, so everything that the headers declare in front of the function counts |
+
+When the first difference stands in a line with such a pair, `homm4 vc6 registers` names the two operands, and for calls
+how many symbols more or fewer in front of them turn them round. Two cases:
+
+- `t_paletted_16_layer::copy` had `lea ebx, [edi + ecx]` for `[ecx + edi]`, in `right = i + next`. Both are locals of the
+  same cost, so the original mentions `i` before `next`, although it sets `next` first: `i` is an older variable of the function.
+- `copy_backward` of `t_bitmap_layer_24` calls `size()` before `capacity()` where ours did the opposite. The
+  command asks for 1,454 symbols more; by trial with empty declarations it took 1,452. The standard headers of
+  `image_sequence.h` stood behind those of the game; in front of them they add 1,754. Anything else that adds as many in front
+  does the same, such as a larger precompiled header.
 
 ## Groups
 
@@ -93,12 +122,13 @@ the life of one of them, or from the order in which the constructors run.
 
 | The command says | Look for |
 |---|---|
-| was free and costs the same; X has it in the original, *it came first* | the priority of X. It needs a reference more, a shorter life, or other values in its blocks; or the value named has one reference too many. With equal priorities: which of the two is set in a later block. To swap the operands of a `+` changed nothing in the three places where it was tried |
+| was free and costs the same; X has it in the original, *it came first* | the priority of X. It needs a reference more, a shorter life, or other values in its blocks; or the value named has one reference too many. With equal priorities: which of the two is set in a later block. To swap the operands of a `+` changes nothing |
 | was taken, there the two do not live at the same time | the scope or the last use of one of them; a value computed again instead of kept |
 | was free, but dearer | an argument or a result that goes through that register, in a call that ours has in another order |
 | was not possible | a call or a copied function inside of the life of the value in ours that stands behind it in the original |
 | EAX, ECX and EDX go in turn | a getter for a field, or a field for a getter, before the line; then a temporary more in an expression |
 | another place in the frame | an object more or fewer, a reference more, a copy instead of a reference to it |
+| X is evaluated before Y: they cost the same | for locals, which of the two the function mentions first; for calls, the order of the headers |
 | the code first has another form | begin there, and try each such place before the registers: a value computed one statement earlier can also set right a register further down. Leave out a `mov` between registers or from the frame: these follow from the registers |
 
 ## What is not worked out

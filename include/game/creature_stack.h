@@ -44,6 +44,8 @@ struct t_timed_bonus : public t_temporary_bonus
 	int time;
 };
 
+int get_terrain_cost(t_terrain_type terrain); // of a step of an army
+
 class t_creature_stack : public t_counted_object, public t_abstract_creature
 {
 public:
@@ -162,6 +164,8 @@ public:
 	void change_raw_adventure_movement(float amount)
 	{
 		m_raw_adventure_movement_left += amount;
+		if (m_raw_adventure_movement_left < 0.0)
+			m_raw_adventure_movement_left = 0;
 	}
 	float get_adventure_movement_modifier(float bonus, float multiplier, float hero_movement) const;
 	int   get_raw_adventure_movement() const; // for a whole day

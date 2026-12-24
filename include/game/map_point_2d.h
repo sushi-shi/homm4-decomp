@@ -145,4 +145,10 @@ inline t_map_point_2d operator>>(t_map_point_2d const& point, int shift)
 	return result;
 }
 
+// Of a distance.
+inline int distance_squared(t_map_point_2d const& distance)
+{
+	return distance.row * distance.row + distance.column * distance.column;
+}
+
 #endif

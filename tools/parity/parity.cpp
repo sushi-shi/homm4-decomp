@@ -41,6 +41,7 @@
 #define protected public
 #include "actor_sequence.h"
 #include "adv_actor_model_definition.h"
+#include "adv_object_model.h"
 #include "animation.h"
 #include "battlefield_preset_map.h"
 #include "bitmap_group_24.h"
@@ -49,10 +50,12 @@
 #include "combat_castle.h"
 #include "combat_header_table.h"
 #include "compressed_filter.h"
+#include "convert_16_bit.h"
 #include "external_resource.h"
 #include "font.h"
 #include "high_scores.h"
 #include "metatile_texture.h"
+#include "overlay_adv_object_image.h"
 #include "resource_file.h"
 #include "resource_file_dir.h"
 #include "shared_file.h"
@@ -61,8 +64,12 @@
 #include "string_table.h"
 #include "table.h"
 #include "transition_mask.h"
+#include "underlay_adv_object_image.h"
 #undef private
 #undef protected
+
+// Its private functions are linked by names that hold their access.
+#include "draw_adventure_tile.h"
 
 // high_scores.obj also holds what the game does with the scores, and that needs units without source yet. Only the first
 // scores come here, which the constructor writes and the reader replaces. A definition goes as soon as its unit is there:
@@ -344,13 +351,9 @@ namespace
 	}
 
 	// The numbers in front of the layers are lost: the game finds them out again from the names of the layers. A frame
-	// has the place of its layer among the layers that are left, or -1. The owners come in the order of the game.
-	bool read_actor_sequence(std::streambuf& stream)
+	// has the place of its layer among the layers that are left, or -1.
+	void show(t_image_sequence_24 const& sequence)
 	{
-		t_actor_sequence_24 sequence;
-
-		if (!sequence.read(stream))
-			return false;
 		number("sequence type", sequence.m_sequence_type);
 		number("base frame", sequence.m_base_frame);
 		number("base shadow", sequence.m_base_shadow);
@@ -364,6 +367,16 @@ namespace
 		}
 		numbers("frame extent", 4, &sequence.m_frame_extent.left);
 		numbers("shadow extent", 4, &sequence.m_shadow_extent.left);
+	}
+
+	// The owners come in the order of the game.
+	bool read_actor_sequence(std::streambuf& stream)
+	{
+		t_actor_sequence_24 sequence;
+
+		if (!sequence.read(stream))
+			return false;
+		show(sequence);
 
 		t_actor_sequence_24::t_owner_map const& owners = sequence.m_impl.get_const()->m_owners;
 
@@ -372,6 +385,58 @@ namespace
 		{
 			text("owner", (*owner).first);
 			number("uses", (*owner).second);
+		}
+		return true;
+	}
+
+	// As the file has them: eight in a byte, the first in the lowest bit.
+	void flags(char const* label, std::vector<bool> const& values)
+	{
+		std::vector<unsigned char> bytes((values.size() + 7) >> 3, 0);
+
+		for (int i = 0; i < values.size(); i++)
+			if (values[i])
+				bytes[i >> 3] |= 1 << (i & 7);
+		block(label, bytes.begin(), bytes.size());
+	}
+
+	// What an old version does not have is as the game sets it. The type is what the game makes of the numbers and the
+	// names in the file. Only an overlay has columns.
+	bool read_adv_object(std::streambuf& stream)
+	{
+		t_adv_object_model_24 model;
+
+		if (!model.read(stream))
+			return false;
+		number("frames per second", model.m_frames_per_second);
+		number("rows", model.m_size.row);
+		number("columns", model.m_size.column);
+		flags("impassable cells", model.m_cells_impassable);
+		flags("left edge triggers", model.m_left_edge_triggers);
+		flags("right edge triggers", model.m_right_edge_triggers);
+		flags("blocked left edges", model.m_left_edges_blocked);
+		flags("blocked right edges", model.m_right_edges_blocked);
+		block("vertex heights", model.m_vertex_heights.begin(), model.m_vertex_heights.size());
+		number("type", model.m_type.m_type);
+		number("major subtype", model.m_type.m_major_subtype);
+		number("minor subtype", model.m_type.m_minor_subtype);
+		number("flatness", model.m_flatness);
+		flag("has flag", model.m_has_flag);
+		if (model.m_has_flag)
+			numbers("flag offset", 2, &model.m_flag_offset.x);
+
+		t_adv_object_image_24 const* image = model.m_image_ptr.get();
+		t_overlay_adv_object_image_24 const* overlay = dynamic_cast<t_overlay_adv_object_image_24 const*>(image);
+
+		flag("is underlay", overlay == 0);
+		show(dynamic_cast<t_simple_adv_object_image_24 const&>(*image).m_sequence);
+		if (overlay != 0)
+		{
+			std::vector<int> depths(overlay->m_column_depth_offsets.size());
+
+			std::copy(overlay->m_column_depth_offsets.begin(), overlay->m_column_depth_offsets.end(), depths.begin());
+			number("image columns", depths.size());
+			numbers("depth offsets", depths.size(), depths.begin());
 		}
 		return true;
 	}
@@ -601,15 +666,94 @@ namespace
 		return true;
 	}
 
+	t_transition_set_array g_masks;
+	int                    g_drawn_count = 0;
+
+	// The rows of a tile as the game drew it, in a bitmap of 64 by 32 pixels that had the color k_ground before.
+	unsigned short const k_ground = 0x2d14;
+
+	void clear(t_composite_tile_texture& tile)
+	{
+		for (int column = 0; column < k_adventure_tile_width; column++)
+		{
+			std::fill_n(tile.get_column_ptr(column),
+			            t_transition_mask::k_column_stop[column] - t_transition_mask::k_column_start[column], k_ground);
+		}
+	}
+
+	void show_tile(char const* label, t_composite_tile_texture const& tile)
+	{
+		t_memory_bitmap<unsigned short> bitmap(k_adventure_tile_width, 32);
+		unsigned short const*           row = bitmap.get_data_ptr();
+
+		fill(bitmap, bitmap.get_rect(), k_ground);
+		for (int column = 0; column < k_adventure_tile_width; column++)
+		{
+			unsigned short const* source = tile.get_column_ptr(column);
+			unsigned short*       dest
+				= bitmap.advance_line(bitmap.get_data_ptr(), t_transition_mask::k_column_start[column]) + column;
+
+			for (int y = t_transition_mask::k_column_start[column]; y < t_transition_mask::k_column_stop[column]; y++)
+			{
+				*dest = *source++;
+				dest = bitmap.advance_line(dest);
+			}
+		}
+		for (int y = 0; y < bitmap.get_height(); y++)
+		{
+			block(label, row, bitmap.get_width() * sizeof(unsigned short));
+			row = bitmap.advance_line(row);
+		}
+	}
+
+	// Every tile, drawn by the game: whole, and through one of the masks. The game draws into a tile that keeps its columns
+	// one after the other, and only the step from there to the rows of a bitmap is made here.
+	bool read_drawn_terrain(std::streambuf& stream)
+	{
+		t_metatile_texture_24 texture_24;
+		int const             tile_count = sizeof(texture_24.m_tiles) / sizeof(texture_24.m_tiles[0]);
+		int const             mask_count = g_masks.size() * g_masks[0].size();
+
+		if (!texture_24.read(stream))
+			return false;
+		set_pixel_masks(0xf800, 0x07e0, 0x001f);
+
+		t_metatile_texture texture(texture_24);
+
+		number("tiles", tile_count);
+		for (int i = 0; i < tile_count; i++)
+		{
+			t_adventure_tile_texture const& tile = texture.m_tiles[i];
+			t_composite_tile_texture        whole;
+			t_composite_tile_texture        masked;
+			// The next mask for each tile of the archive, so that all of them have their turn.
+			int                             index = g_drawn_count++ % mask_count;
+			t_transition_mask const&        mask = g_masks[index / g_masks[0].size()][index % g_masks[0].size()];
+
+			clear(whole);
+			clear(masked);
+			draw_adventure_tile(tile, texture.get_palette(), whole, 0, k_adventure_tile_width);
+			show_tile("row", whole);
+			number("mask", index);
+			number("bits", mask.get_bits());
+			draw_adventure_tile(tile, texture.get_palette(), masked, 0, k_adventure_tile_width, mask);
+			show_tile("masked row", masked);
+		}
+		return true;
+	}
+
 	struct t_reader
 	{
 		char const* kind;
 		bool (*read)(std::streambuf& stream);
+		// The first word of the names, when it is not the kind.
+		char const* prefix;
 	};
 
 	t_reader const k_readers[] = {
 		{ "actor_sequence", read_actor_sequence },
 		{ "adv_actor", read_adv_actor },
+		{ "adv_object", read_adv_object },
 		{ "animation", read_animation },
 		{ "battlefield_preset_map", read_battlefield_preset_map },
 		{ "bitmap_raw", read_bitmap_raw },
@@ -623,6 +767,7 @@ namespace
 		{ "strings", read_strings },
 		{ "table", read_table },
 		{ "terrain", read_terrain },
+		{ "terrain_drawn", read_drawn_terrain, "terrain" },
 		{ "transition", read_transitions },
 	};
 	int const k_reader_count = sizeof(k_readers) / sizeof(k_readers[0]);
@@ -666,6 +811,23 @@ namespace
 		}
 	}
 
+	// The masks stand in the archive that has the terrains.
+	void read_masks(t_resource_file_dir& directory, t_abstract_resource_file& file)
+	{
+		for (int i = 0; i < directory.get_size(); i++)
+		{
+			if (_stricmp(directory[i].m_name.c_str(), "transition.Transitions.h4d") == 0)
+			{
+				t_shared_ptr<std::streambuf> stream = file.get_stream(directory[i].m_offset);
+
+				if (!read(*stream, g_masks))
+					throw std::runtime_error("the game does not take the masks of the transitions");
+				return;
+			}
+		}
+		throw std::runtime_error("no masks of transitions in an archive with terrains");
+	}
+
 	void show_directory(t_resource_file_dir const& directory)
 	{
 		number("version", directory.m_version);
@@ -701,7 +863,7 @@ namespace
 		t_resource_file_dir               directory;
 		t_resource_file                   resources(file);
 		std::vector<std::pair<int, int> > places;
-		std::string                       start = kind + '.';
+		std::string                       start = (reader != NULL && reader->prefix != NULL ? reader->prefix : kind) + '.';
 
 		if (!directory.read(stream))
 			throw std::runtime_error(path + ": the game does not take this archive");
@@ -719,6 +881,8 @@ namespace
 				places.push_back(std::make_pair(entry.m_offset, i));
 		}
 		std::sort(places.begin(), places.end());
+		if (reader->read == read_drawn_terrain && !places.empty())
+			read_masks(directory, resources);
 		for (int place = 0; place < places.size(); place++)
 			show_resource(*reader, get_name(path) + '/' + directory[places[place].second].m_name, resources,
 			              places[place].first);

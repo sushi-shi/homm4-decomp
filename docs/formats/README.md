@@ -60,7 +60,7 @@ those of `heroes4.exe`. Members that are only another name for a member are not 
 | kind | members | read by | Rust | compared |
 | --- | ---: | --- | --- | --- |
 | archive index | 9 | `t_resource_file_dir::read` 0x00801450 | `homm4-h4r` | yes |
-| `actor_sequence` | 14,450 | `t_actor_sequence_24::read` 0x0041bf80 | `homm4-image` | |
+| `actor_sequence` | 14,450 | `t_actor_sequence_24::read` 0x0041bf80 | `homm4-image` | yes |
 | `adv_object` | 2,511 | `t_adv_object_model_24::read` 0x0044d860 | `homm4-image` | |
 | `sound` | 1,061 | `t_sound_header::read` 0x0085b6c0 | `homm4-resource` | yes |
 | `combat_object` | 1,037 | `t_combat_object_model_24::read` 0x00606eb0 | `homm4-image` | |
@@ -68,7 +68,7 @@ those of `heroes4.exe`. Members that are only another name for a member are not 
 | `animation` | 250 | `t_animation_24::read` 0x0051f4e0 | `homm4-image` | yes |
 | `combat_actor` | 167 | `read(streambuf &, t_combat_actor_model_definition &)` 0x005defd0 | `homm4-resource` | yes |
 | `adv_actor` | 146 | `read(streambuf &, t_adv_actor_model_definition &)` 0x0042cfc0 | `homm4-resource` | yes |
-| `terrain` | 61 | `t_metatile_texture_24::read` 0x00797260 | `homm4-image` | |
+| `terrain` | 61 | `t_metatile_texture_24::read` 0x00797260 | `homm4-image` | yes |
 | `game_maps` | 25 | `t_multi_scenario_campaign_file_header::read` 0x005a9c30, `t_adventure_map::read_from_map` 0x004d12d0 | `homm4-map` | |
 | `battlefield_preset_map` | 23 | `t_battlefield_preset_map::read` 0x00584930 | `homm4-resource` | yes |
 | `bink` | 22 | `binkw32.dll` | outside the game | |
@@ -88,7 +88,7 @@ Outside the archives:
 | `high_scores.dat` | `read_high_scores_file` 0x007433a0 | `homm4-resource` | yes |
 | `*.aop` | the campaign editor, `campaign_editor.exe` 0x0042d5e0 | `homm4-map` | |
 | `default.pbg` | the campaign editor, 0x0060d8d0 | `homm4-map` | |
-| saved games | not looked up yet | | |
+| saved games | the `read` functions of the objects; [the first classes](saved-games.md) | | |
 
 heroes4.exe does not name the files of the editor.
 

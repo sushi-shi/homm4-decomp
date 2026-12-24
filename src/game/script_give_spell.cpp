@@ -34,7 +34,7 @@ bool t_script_give_spell::read_from_map(std::streambuf& stream, int version)
 	if (!t_script_hero_action::read_from_map(stream, version))
 		return false;
 	m_spell = static_cast<t_spell>(get<unsigned short>(stream));
-	return m_spell >= 0 && m_spell < k_spell_count && spell_is(m_spell, k_spell_property_learnable, false);
+	return m_spell >= 0 && m_spell < k_spell_count && spell_is(m_spell, k_spell_property_teachable, false);
 }
 
 VA(0x0082BE60, 0x91)

@@ -203,7 +203,9 @@ namespace t_artifact_prop
 
 		bool affects(bool ranged) const
 		{
-			return ranged ? m_ranged : m_melee;
+			if (ranged)
+				return m_ranged;
+			return m_melee;
 		}
 		bool affects_melee() const
 		{
@@ -451,7 +453,7 @@ namespace t_artifact_prop
 		}
 		bool has_spell(t_spell spell) const
 		{
-			return m_spells.find(spell) != m_spells.end();
+			return m_spells.count(spell) > 0;
 		}
 
 	protected:

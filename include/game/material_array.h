@@ -58,22 +58,9 @@ public:
 		return *this;
 	}
 
-	bool read(std::streambuf& stream)
-	{
-		int i;
-
-		for (i = 0; i < k_material_count; i++)
-			m_data[i] = ::get<int>(stream);
-		return true;
-	}
-	bool write(std::streambuf& stream) const
-	{
-		int i;
-
-		for (i = 0; i < k_material_count; i++)
-			put(stream, m_data[i]);
-		return true;
-	}
+	// Both in player.cpp.
+	bool read(std::streambuf& stream);
+	bool write(std::streambuf& stream) const;
 };
 
 inline t_material_array operator+(t_material_array left, t_material_array const& right)

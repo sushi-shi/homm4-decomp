@@ -18,7 +18,8 @@ public:
 	{
 	}
 
-	int get_intersecting_object_count() const
+	bool is_land() const;
+	int  get_intersecting_object_count() const
 	{
 		return m_intersecting_object_ids->size();
 	}

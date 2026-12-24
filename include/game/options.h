@@ -7,6 +7,7 @@ bool army_movement_reminder();
 int  get_army_animation_speed();
 int  get_combat_animation_speed();
 int  get_enemy_animation_speed();
+bool get_enable_shroud();
 bool get_show_combat_damage();
 bool get_show_combat_deaths();
 bool get_show_combat_grid();

@@ -2,6 +2,7 @@
 #ifndef TABLE_H
 #define TABLE_H
 
+#include <assert.h>
 #include <streambuf>
 #include <string>
 #include <vector>
@@ -14,9 +15,10 @@ public:
 	// A row can be shorter than its table; the rest is empty.
 	std::string operator[](int index) const
 	{
-		if (index < size())
-			return t_string_vector::operator[](index);
-		return "";
+		assert(index >= 0);
+		if (index >= size())
+			return std::string();
+		return begin()[index];
 	}
 };
 

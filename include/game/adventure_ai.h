@@ -4,13 +4,16 @@
 
 #include "town_type.h"
 
+class t_adventure_ai;
 class t_creature_array;
+class t_player;
 
 // What the computer player has worked out about armies and stacks.
 class t_adv_ai_data_cache
 {
 public:
-	int get_alignment_modifier(t_creature_array const* army, t_town_type alignment);
+	int   get_alignment_modifier(t_creature_array const* army, t_town_type alignment);
+	float value_of_creature_swap(t_adventure_ai const& ai, t_creature_array const& left, t_creature_array const& right);
 };
 
 class t_adventure_ai
@@ -20,11 +23,23 @@ public:
 	{
 		return m_cache;
 	}
-	void halt_movement();
+	void  halt_movement();
+	bool  moving_last_army() const
+	{
+		return m_moving_last_army;
+	}
+	void  reset_danger();
+	float scale_for_combat_aggression(t_player const* attacker, t_player const* defender) const;
 
 private:
 	char                        m_unknown_0[0x9c];
 	mutable t_adv_ai_data_cache m_cache;
+	char                        m_unknown_9d[0x20b];
+	bool                        m_moving_last_army;
 };
+
+// Gives the best creatures to one of the two armies; true if it can be done. The flag tells if anything has changed.
+bool  shuffle_armies(t_adventure_ai const& ai, t_creature_array& left, t_creature_array& right, bool& changed, bool unknown);
+float value_of_combat(t_creature_array const* attacker, t_creature_array const* defender);
 
 #endif

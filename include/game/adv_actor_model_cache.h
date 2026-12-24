@@ -4,6 +4,9 @@
 #ifndef ADV_ACTOR_MODEL_CACHE_H
 #define ADV_ACTOR_MODEL_CACHE_H
 
+#include <string>
+
+#include "abstract_cache.h"
 #include "cached_ptr.h"
 #include "creature_type.h"
 #include "tile_size.h"
@@ -22,6 +25,7 @@ namespace adv_actor_model_cache_details
 	static t_initializer s_initializer;
 }
 
-t_cached_ptr<t_adv_actor_model> get_adv_model(t_creature_type type);
+t_abstract_cache<t_adv_actor_model>& get_adv_actor_model_cache(std::string const& name);
+t_cached_ptr<t_adv_actor_model>      get_adv_model(t_creature_type type);
 
 #endif

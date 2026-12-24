@@ -8,9 +8,9 @@ A function of ours whose address is not known is compared by its code: when the 
 same code, it is taken for that one, and the text says so.
 
 Where the budget decided, the text says what the original must have had left there. Then the decisions are worked out
-again with more and with fewer tuples in the function itself (`homm4 vc6 cb` counts them), and with more and fewer sites at
-its end. When one such change gives all calls of the original that a budget can change at all, the marks are taken
-from it. Otherwise the text says which change gives the first mark.
+again with more and with fewer tuples in the function itself (`homm4 vc6 cb` counts them) or in one of its callees, and
+with more and fewer sites at its end. When one such change gives all calls of the original that a budget can change at
+all, the marks are taken from it. Otherwise the text says which changes give the first mark.
 """
 from __future__ import annotations
 
@@ -133,13 +133,14 @@ def compare(found: list[Row], ours: Counter, original: list[int], inside: Callab
 
 
 class Attempt(NamedTuple):
-    """The decisions with this many more tuples in the function itself, or sites at its end."""
+    """The decisions with this many more tuples in the function itself or in a callee, or sites at its end."""
     number: int
     marks: dict[int, str]       # by row, what it is then instead
     calls: Counter              # by address, how many more there are
 
 
 WAYS = {"tuples": (600, 1), "sites": (12, 20)}      # how many to try; how many tuples one counts for
+CALLEE = (60, 3)                                    # the same for the length of one callee
 
 
 def changed(now: list[trace.Decision], then: list[trace.Decision]) -> dict[int, str]:
@@ -166,37 +167,45 @@ class Attempts:
             return Counter(unit.address(one.call.callee.name) for one in replay.decisions if one.reason and one.call.callee)
 
         now = trace.Replay(root, unit.known)
-        self.ways: dict[str, list[Attempt]] = {way: [] for way in WAYS}
-        for way, (most, _) in WAYS.items():
+        self.costs = {one.call.callee.name: one.call.callee.cost for one in now.decisions if one.left}
+        self.ways: dict[str, list[Attempt]] = {}        # by "tuples", "sites", or the name of a callee
+        for way, (most, _) in {**WAYS, **dict.fromkeys(self.costs, CALLEE)}.items():
+            self.ways[way] = []
+            whole = root.function.cost if way == "tuples" else self.costs.get(way, most + 1)
             for number in sorted(range(-most, most + 1), key=abs):
-                then = trace.Replay(root, unit.known, unit.copies, **{way: number})
-                if number and root.function.cost + (number if way == "tuples" else 0) > 0 and then.complete:
+                if not number or whole + number <= 0:
+                    continue
+                change = {way: number} if way in WAYS else {"longer": {way: number}}
+                then = trace.Replay(root, unit.known, unit.copies, **change)
+                if then.complete:
                     others = calls(then)
                     others.subtract(calls(now))
                     self.ways[way].append(Attempt(number, changed(now.decisions, then.decisions),
                                                   Counter({address: n for address, n in others.items() if n})))
         movable = {address for some in self.ways.values() for one in some for address in one.calls}
         due = {address: count for address, count in more.items() if count and address in movable}
-        fit = [((len(one.marks.items() ^ marks.items()), abs(one.number) * WAYS[way][1]), one)
+        fit = [((len(one.marks.items() ^ marks.items()), abs(one.number) * WAYS.get(way, CALLEE)[1]), one)
                for way, some in self.ways.items() for one in some if one.marks and dict(one.calls) == due]
         self.whole: Attempt | None = min(fit, key=lambda one: one[0])[1] if fit and due else None
 
-    def text(self, wanted: Callable[[Attempt], bool], line: int) -> str:
+    def text(self, wanted: Callable[[Attempt], bool], line: int, short: dict[str, str]) -> str:
         """The nearest numbers of each way that are wanted."""
         found = []
         for way, some in self.ways.items():
-            first = next((one.number for one in some if wanted(one)), None)
-            if first is None:
-                continue
-            last, sign = first, 1 if first > 0 else -1
             fits = {one.number for one in some if wanted(one)}
+            if not fits:
+                continue
+            first = last = min(fits, key=abs)
+            sign, most = 1 if first > 0 else -1, WAYS.get(way, CALLEE)[0]
             while last + sign in fits:
                 last += sign
-            many = (f"{abs(first)}" if last == first else f"{abs(first)} or more" if abs(last) == WAYS[way][0]
+            many = (f"{abs(first)}" if last == first else f"{abs(first)} or more" if abs(last) == most
                     else f"{abs(first)} to {abs(last)}")
-            found.append(f"{many} {way if many != '1' else way[:-1]} {'more' if sign > 0 else 'fewer'} "
-                         + ("in the function itself" if way == "tuples" else f"after line {line}"))
-        return " or ".join(found)
+            unit = "site" if way == "sites" else "tuple"
+            place = {"tuples": "in the function itself", "sites": f"after line {line}"}.get(way)
+            found.append(f"{many} {unit}{'s' * (many != '1')} {'more' if sign > 0 else 'fewer'} "
+                         + (place or f"in {short[way]} (cost {self.costs[way]})"))
+        return "".join(f"\n  {one}" for one in found)
 
 
 class Unit:
@@ -289,7 +298,8 @@ class Page:
     def verdict(self, row: Row) -> str:
         reason, callee, free = row.decision.reason, row.decision.call.callee, self.unit.known.free
         if reason:
-            text = f"call  {reason}"
+            text = f"call  {reason}" + (f": {callee.cost} of {row.decision.budget} spent for nothing"
+                                        if row.decision.copied and callee.cost > free else "")
         else:
             text = f"copy  cost {callee.cost}" + (f" of {row.decision.budget}" if callee.cost > free else "")
         if row.original:
@@ -311,9 +321,9 @@ class Page:
         outer = next(i for i in range(at, -1, -1) if self.rows[i].decision.depth == 1)
         line, mark, whole = self.line(self.rows[outer]), self.rows[at].original, self.attempts.whole
         if whole:
-            return f"One change gives all of them: {self.attempts.text(lambda one: one.marks == whole.marks, line)}."
-        text = self.attempts.text(lambda one: next(iter(one.marks.items()), None) == (at, mark), line)
-        return (f"The first of them needs {text}." if text else
+            return f"One of these changes gives all of them:{self.attempts.text(lambda one: one.marks == whole.marks, line, self.short)}"
+        text = self.attempts.text(lambda one: next(iter(one.marks.items()), None) == (at, mark), line, self.short)
+        return (f"The first of them needs one of these:{text}" if text else
                 f"No change of its length or of its end alone gives the first of them: compare what stands before line {line}.")
 
     def line(self, row: Row) -> int:

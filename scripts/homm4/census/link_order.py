@@ -153,9 +153,20 @@ def derive(image: Pe) -> list[tuple[str, int, str, str]]:
         found = bisect_left(entries, low)
         return min(limit, entries[found]) if found < len(entries) else limit
 
+    # A function that is new in Complete names no object. An ordinary one cannot belong to the object in front of the
+    # fence post, so it is the first of the unit behind it.
+    orphans = sorted(name.rva for name in tables.names().values()
+                     if name.kind in ("ordinary", "static") and name.unit not in place and name.rva < END)
+
+    def orphan(at: int, limit: int) -> int:
+        """The first ordinary function without an object behind fence post `at` - 1, or `limit`."""
+        low = posts[at - 1] if at else image.text.rva
+        found = bisect_right(orphans, low)
+        return min(limit, orphans[found]) if found < len(orphans) else limit
+
     for at, inside in holds.items():
         unit = min(inside)
-        result[unit] = (opening(at, first[unit]), "name")
+        result[unit] = (opening(at, orphan(at, first[unit])), "name")
 
     def behind(gap: int) -> list[int]:
         """The functions from fence post `gap` - 1 up to and with fence post `gap`."""

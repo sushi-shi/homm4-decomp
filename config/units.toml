@@ -2004,3 +2004,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "score_computer"
 source = "src/game/score_computer.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "summoning_spell"
+source = "src/game/summoning_spell.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

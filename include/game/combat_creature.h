@@ -464,7 +464,10 @@ public:
 		m_own_abilities[ability] = value;
 	}
 	void                     set_active_shadow(bool visible);
-	void                     set_animation(t_counted_idle_processor* animation);
+	void                     set_animation(t_counted_idle_processor* animation)
+	{
+		t_combat_actor::set_animation(animation);
+	}
 	void                     set_animation(t_combat_actor_action_id action);
 	void                     set_animation(t_combat_actor_action_id action, t_combat_action_message const& message);
 	void                     set_animation(t_combat_actor_action_id action, t_direction direction);

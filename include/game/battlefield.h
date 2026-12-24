@@ -29,6 +29,7 @@
 #include "handler.h"
 #include "idle_processor.h"
 #include "isometric_map.h"
+#include "map_point_2d_list.h"
 #include "missile_type.h"
 #include "owned_ptr.h"
 #include "player_color.h"
@@ -251,6 +252,8 @@ public:
 	{
 		return (*m_random)(minimum, maximum, creature_id_1, creature_id_2, purpose);
 	}
+	// The cells near a point where the creature can stand. `radius` is in parts of a cell.
+	t_map_point_2d_list                 get_placement_points(t_map_point_2d const& center, t_combat_creature& creature, int radius);
 	int                                 get_range_factor(t_combat_creature const& creature, t_combat_creature const& target) const;
 	// Who is hit if the creature shoots at the target.
 	t_combat_creature*                  get_ranged_target(t_combat_creature const& creature, t_combat_creature const& target) const;

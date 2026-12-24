@@ -118,6 +118,7 @@ rva	kind	unit	name
 0x2240b0	function	combat_spell_single_target	??0t_combat_target@@QAE@ABV0@@Z
 0x232400	function	-	?save_game@t_combat_window@@QAE_NXZ
 0x233b20	function	-	?show_communications_failure@t_combat_window@@QAEXXZ
+0x236820	function	-	?net_cancel_spell@t_combat_window@@QAEXXZ
 0x23e940	function	-	?_Xran@?$bitset@$0FG@@std@@ABEXXZ
 0x23eab0	function	creature	?get_defense_basic@t_creature_stack@@$4PPPPPPPM@A@BEM_N@Z
 0x23eac0	function	creature	?get_defense_bonus@t_creature_stack@@$4PPPPPPPM@A@BEM_N@Z
@@ -1303,6 +1304,12 @@ rva	kind	unit	name
 0x6cede8	data	stationary_combat_object	_k_unknown_battlefield_size_1
 0x6cedf0	data	stationary_combat_object	_k_battlefield_size
 0x6cedf8	data	stationary_combat_object	_k_tile_size
+0x6cef20	data	summoning_spell	_k_unknown_battlefield_size_4
+0x6cef28	data	summoning_spell	_k_half_battlefield_cell
+0x6cef30	data	summoning_spell	_k_unknown_battlefield_size_2
+0x6cef38	data	summoning_spell	_k_unknown_battlefield_size_1
+0x6cef40	data	summoning_spell	_k_battlefield_size
+0x6cef48	data	summoning_spell	_k_tile_size
 0x6d0020	data	town	__Wios_init
 0x6d0021	data	town	__Ios_init
 0x6d0028	data	town	_k_tile_size

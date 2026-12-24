@@ -1113,3 +1113,13 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "adv_object_model"
 source = "src/game/adv_object_model.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "artifact_properties"
+source = "src/game/artifact_properties.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "hero_class_properties"
+source = "src/game/hero_class_properties.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

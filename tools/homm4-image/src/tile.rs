@@ -110,6 +110,17 @@ impl<'a> Tile<'a> {
         })
     }
 
+    /// The bytes of all columns, as they lie in the file.
+    #[must_use]
+    pub const fn bytes(&self) -> &'a [u8] {
+        self.columns
+    }
+
+    /// Where each column starts in [`Self::bytes`].
+    pub fn starts(&self) -> impl Iterator<Item = u32> + 'a {
+        self.starts.chunks_exact(4).filter_map(|start| Some(u32::from_le_bytes(*start.first_chunk()?)))
+    }
+
     /// The runs of a column that are drawn, from the top.
     pub fn column(&self, x: u8) -> impl Iterator<Item = Run<'a>> + 'a {
         self.runs(x).map_while(Result::ok)

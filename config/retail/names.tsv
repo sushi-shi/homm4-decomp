@@ -3688,7 +3688,8 @@ rva	kind	unit	name
 0x6d4140	data	battlefield_window	?inner_composite_buffer@?CE@??draw_road@draw_terrain_details@@YAXABVt_battlefield_terrain_map@@ABUt_level_map_point_2d@@ABVt_abstract_tile@@ABV?$t_quad@H@@3AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@ABUt_screen_rect@@@Z@4Vt_composite_tile_texture@@A
 0x6d4150	data	battlefield_window	??_B?M@??draw_terrain_transitions@draw_terrain_details@@YAXABVt_battlefield_terrain_map@@ABUt_level_map_point_2d@@ABVt_abstract_tile@@ABV?$t_quad@H@@3AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@ABUt_screen_rect@@@Z@5M@
 0x6d4160	data	battlefield_window	?composite_buffer@?M@??draw_terrain_transitions@draw_terrain_details@@YAXABVt_battlefield_terrain_map@@ABUt_level_map_point_2d@@ABVt_abstract_tile@@ABV?$t_quad@H@@3AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@ABUt_screen_rect@@@Z@4Vt_composite_tile_texture@@A
-0x6d4174	data	battlefield_terrain_map	?light@?1??get_default_light@t_abstract_tile_vertex@@KAHXZ@4HA
+0x6d4170	data	-	??_B?1???0t_abstract_tile_vertex@@QAE@XZ@51
+0x6d4174	data	-	?light@?1???0t_abstract_tile_vertex@@QAE@XZ@4HA
 0x6d4178	data	-	??_B?1???id@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@$D@@9@51
 0x6d4179	data	-	??_B?1???id@?$numpunct@D@std@@$D@@9@51
 0x6d417a	data	-	??_B?1???id@?$codecvt@DDH@std@@$D@@9@51

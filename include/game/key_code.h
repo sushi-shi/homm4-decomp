@@ -5,7 +5,11 @@
 enum t_key_code
 {
 	k_key_enter = 13,
-	k_key_escape = 27
+	k_key_escape = 27,
+	k_key_page_up = 33,
+	k_key_page_down = 34,
+	k_key_left = 37,
+	k_key_right = 39
 };
 
 #endif

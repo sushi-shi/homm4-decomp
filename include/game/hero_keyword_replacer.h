@@ -4,12 +4,19 @@
 #ifndef HERO_KEYWORD_REPLACER_H
 #define HERO_KEYWORD_REPLACER_H
 
+#include "spell.h"
+
 #include <string>
 #include <vector>
 
+class t_abstract_creature;
+class t_abstract_grail_data_source;
+class t_artifact;
 class t_hero;
 
 std::string replace_keywords(std::string const& text, t_hero const* hero);
 std::string replace_keywords(std::string const& text, std::vector<t_hero*> const& heroes);
+std::string replace_keywords(std::string const& text, t_abstract_creature const* caster, t_spell spell,
+                             t_abstract_grail_data_source const& grail_data, t_artifact const* artifact);
 
 #endif

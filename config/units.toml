@@ -1473,3 +1473,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "dialog_campaign_selection"
 source = "src/game/dialog_campaign_selection.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "abstract_combat_creature"
+source = "src/game/abstract_combat_creature.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

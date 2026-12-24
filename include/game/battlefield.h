@@ -240,6 +240,7 @@ public:
 	void                                end_combat();
 	void                                end_dialog_delay();
 	void                                end_damage_spell(t_window* window, t_end_damage_spell_data data);
+	void                                end_spell(t_window* window, t_combat_creature& creature); // does what end_pre_action_animation does
 	void                                end_walk(t_combat_creature& creature);
 	bool                                get_acting_side() const;
 	int                                 get_area_range_factor(t_combat_creature* creature, t_map_point_2d& target, int size) const;
@@ -249,10 +250,8 @@ public:
 	                                                      t_attack_angle_list& result) const;
 	t_map_point_3d                      get_cell_center(t_map_point_2d const& position) const
 	{
-		t_map_point_3d result(position, 0);
+		t_map_point_3d result(::get_cell_center(position), 0);
 
-		result <<= 4;
-		result += k_half_battlefield_cell;
 		result.height = compute_terrain_height(result);
 		return result;
 	}
@@ -551,6 +550,14 @@ public:
 	bool                                is_computer_controlled(bool defender) const;
 	bool                                is_computer_controlled(t_combat_creature const& creature) const;
 	bool                                is_remote_controlled(t_combat_creature const& creature) const;
+	bool                                has_creature_dialog() const
+	{
+		return m_creature_dialog != 0;
+	}
+	bool                                is_dialog_delay() const // whether the dialog of a creature has only just been closed
+	{
+		return m_is_dialog_delay;
+	}
 	bool                                is_sea_battle() const
 	{
 		return m_is_sea_battle;

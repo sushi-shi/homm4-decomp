@@ -45,8 +45,8 @@ static t_button* create_marketplace_player_button(t_screen_point& point, t_windo
                                                   std::string keyword, t_help_block const& help)
 {
 	t_cached_ptr<t_bitmap_group> icons = g_material_icons_64.get(0);
-	t_button*                    button = new t_button(point, parent);
 	t_screen_point               origin(0, 0);
+	t_button*                    button = new t_button(point, parent);
 	t_bitmap_layer*              layer = icons->find(g_material_keywords[material]);
 	t_bitmap_layer_window*       window = new t_bitmap_layer_window(layer, origin, button, true);
 
@@ -62,12 +62,12 @@ void t_dialog_marketplace::init_dialog(t_window* parent, std::string const& titl
                                        int exchange_rate)
 {
 	t_screen_point               offset(0, 0);
-	t_screen_rect                rect(0, 0, 0, 0);
+	t_screen_point               position(0, 0);
+	t_screen_rect                rect;
 	t_cached_ptr<t_bitmap_group> icons = g_material_icons_64.get(0);
 
-	get_help_block("material_display");
-
-	t_help_block const& help = get_help_block("marketplace");
+	t_help_block const&          material_help = get_help_block("material_display");
+	t_help_block const&          help = get_help_block("marketplace");
 
 	m_player = &m_frame->get_map()->get_local_player();
 	m_gold = m_player->get_funds()[k_gold];
@@ -88,10 +88,13 @@ void t_dialog_marketplace::init_dialog(t_window* parent, std::string const& titl
 	m_market_frame->set_visible(false);
 	m_market_frame->update_size();
 
-	t_screen_rect  first_rect = m_bitmaps->find("wood_icon")->get_rect();
-	t_screen_point icon_offset = first_rect.top_left() - rect.top_left();
-	std::string    name;
-	int            i;
+	t_screen_point icon_offset = rect.top_left();
+
+	position = m_bitmaps->find("wood_icon")->get_rect().top_left();
+	icon_offset = position - rect.top_left();
+
+	std::string name;
+	int         i;
 
 	for (i = 0; i < k_material_count; i++)
 	{
@@ -121,16 +124,15 @@ void t_dialog_marketplace::init_dialog(t_window* parent, std::string const& titl
 	set_help(close_button, help, "ok");
 	close_button->add_hotkey(t_key_event(k_key_enter, 0));
 
-	t_screen_point point = m_bitmaps->find("sell_button")->get_rect().top_left() + offset;
-
-	m_buy_button = new t_button(k_buy_button.get(0), point, this, "");
+	position = m_bitmaps->find("sell_button")->get_rect().top_left() + offset;
+	m_buy_button = new t_button(k_buy_button.get(0), position, this, "");
 	handler = bound_handler(*this, &t_dialog_marketplace::buy_clicked);
 	m_buy_button->set_click_handler(handler);
 	set_help(m_buy_button, help, "purchase");
 	m_buy_button->add_hotkey(t_key_event(k_hotkey_buy.c_str()[0], 0));
 	m_buy_button->enable(false);
-	point = m_bitmaps->find("max_button")->get_rect().top_left() + offset;
-	m_max_button = new t_button(g_max_button.get(0), point, this, "");
+	position = m_bitmaps->find("max_button")->get_rect().top_left() + offset;
+	m_max_button = new t_button(g_max_button.get(0), position, this, "");
 	handler = bound_handler(*this, &t_dialog_marketplace::max_clicked);
 	m_max_button->set_click_handler(handler);
 	set_help(m_max_button, help, "maximum");
@@ -177,12 +179,10 @@ void t_dialog_marketplace::init_dialog(t_window* parent, std::string const& titl
 	m_market_text->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	show_exchange_rates();
 
-	t_screen_point position(get_parent()->get_width(), get_parent()->get_height());
+	t_screen_rect parent_rect = get_parent()->get_client_rect();
 
 	rect = m_bitmaps->get_rect();
-	position.x -= rect.width();
-	position.y -= rect.height();
-	rect += position / 2;
+	rect += (parent_rect.size() - rect.size()) / 2;
 	init(rect);
 }
 

@@ -144,6 +144,7 @@ public:
 	t_counted_ptr<t_adventure_map> create_replay_map(t_progress_handler* handler);
 	void            display_selection(t_adventure_object* object);
 	void            display_path(t_adventure_path const& path, int movement); // that the army still has
+	void            add_defeated_hero(t_hero* hero);
 	void            add_free_materials(); // to the current player
 	void            add_to_total_income(int amount); // of gold in a day, from all towns
 	void            add_obelisk_marker(t_obelisk_color color, t_obelisk_marker const& marker)
@@ -241,6 +242,7 @@ public:
 	bool            record_update_event(t_adventure_object* object, bool unknown);
 	bool            record_update_event(t_caravan* caravan);
 	bool            record_look_trigger_event(t_actor* actor, t_direction direction);
+	bool            record_set_action_event(t_actor* actor, t_adv_actor_action_id action);
 	bool            record_mover_event(t_army* army, t_adventure_path const& path, bool only_today, t_adv_map_point start);
 	bool            record_teleport_event(t_adventure_object* object, t_adv_map_point from, t_level_map_point_2d to);
 	// map_number: which of the maps of the campaign it is.
@@ -249,7 +251,7 @@ public:
 	// Without a map of the players everybody keeps his number.
 	bool read(std::streambuf& stream, t_progress_handler* handler, t_network_player_map const* players);
 	bool read_replay_events(std::streambuf& stream);
-	void write(std::streambuf& stream, t_progress_handler* handler, t_saved_combat* combat);
+	void write(std::streambuf& stream, t_progress_handler* handler, t_counted_ptr<t_saved_combat> combat);
 	std::list<t_counted_ptr<t_adventure_event_base> > const& get_events_list();
 	void                 set_event_header(t_saved_game_header const& header);
 	t_level_map_point_2d get_obelisk_artifact_position(t_obelisk_color color) const;
@@ -266,6 +268,14 @@ public:
 	void set_game_over(bool is_game_over)
 	{
 		m_is_game_over = is_game_over;
+	}
+	void add_turn_time(int time)
+	{
+		m_turn_time += time;
+	}
+	unsigned long get_turn_time() const
+	{
+		return m_turn_time;
 	}
 	void set_turn_time(int time)
 	{

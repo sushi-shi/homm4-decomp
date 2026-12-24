@@ -1,12 +1,11 @@
-// Counts the time that a player has for a turn, and ends the turn.
-//
-// Evidence: partial, from the constructor (0x008c8f00) and from suspend (0x008c9330).
+// Counts the time that a player has for a turn, shows what is left of it, and ends the turn.
 #ifndef TURN_DURATION_TIMER_H
 #define TURN_DURATION_TIMER_H
 
 #include "counted_object.h"
 #include "counted_ptr.h"
 #include "idle_processor.h"
+#include "text_window.h"
 
 class t_adventure_frame;
 class t_adventure_map;
@@ -16,17 +15,21 @@ class t_turn_duration_timer : public t_idle_processor, public t_counted_object
 public:
 	explicit t_turn_duration_timer(t_adventure_frame* frame);
 
+	virtual ~t_turn_duration_timer();
+
+	virtual void on_idle();
 	void suspend(bool is_suspended); // each call with true needs one with false
 
 protected:
-	virtual void on_idle();
+	void         on_time_expired();
+	void         update_text();
 
-	char               m_unknown_24[4];
-	t_adventure_frame* m_frame;
-	t_adventure_map*   m_map;
-	char               m_unknown_30[4];
-	unsigned long      m_last_time; // when the time was counted for the last time
-	int                m_suspend_count;
+	t_counted_ptr<t_text_window> m_window;
+	t_adventure_frame*           m_frame;
+	t_adventure_map*             m_map;
+	int                          m_seconds; // what the window shows
+	unsigned long                m_last_time; // when the time was counted for the last time
+	int                          m_suspend_count;
 };
 
 // The time stands still while one of these exists.

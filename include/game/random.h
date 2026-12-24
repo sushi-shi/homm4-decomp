@@ -50,6 +50,10 @@ public:
 		return (*this)() % (maximum - minimum + 1) + minimum;
 	}
 
+	t_material operator()(t_material count)
+	{
+		return (t_material)((*this)() % count);
+	}
 	t_material operator()(int minimum, t_material maximum)
 	{
 		return (t_material)((*this)() % (maximum - minimum + 1) + minimum);

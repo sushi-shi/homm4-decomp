@@ -335,8 +335,13 @@ void t_scrollbar::init(t_screen_point point, int length, int min_value, int max_
 			new t_bitmap_layer_window(background, position - origin, window, true);
 			position.y += background->get_height();
 		}
-		if (thumb != 0 && m_rect.height() >= thumb->get_height())
-			m_thumb = new t_bitmap_layer_window(thumb, m_rect.top_left() - origin, this, true);
+		if (thumb != 0)
+		{
+			int thumb_height = thumb->get_height();
+
+			if (m_rect.height() >= thumb_height)
+				m_thumb = new t_bitmap_layer_window(thumb, m_rect.top_left() - origin, this, true);
+		}
 		position.x = down_origin.x;
 		position.y = m_rect.bottom;
 		down_button->move(position);

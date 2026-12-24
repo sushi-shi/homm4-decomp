@@ -19,11 +19,11 @@ void t_combat_flinch::add(t_attackable_object& target, bool only_check_robe)
 VA(0x005FC6A0, 0x6D)
 void t_combat_flinch::operator()(t_combat_creature& creature)
 {
-	t_battlefield&            battlefield = creature.get_battlefield();
+	t_flincher_list::iterator it = m_flinchers.begin();
 	t_flincher_list::iterator stop = m_flinchers.end();
-	t_flincher_list::iterator it;
+	t_battlefield&            battlefield = creature.get_battlefield();
 
-	for (it = m_flinchers.begin(); it != stop; it++)
+	for (; it != stop; it++)
 	{
 		t_attackable_object& target = *it->m_object->get_attackable_object();
 

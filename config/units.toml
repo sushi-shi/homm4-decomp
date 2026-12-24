@@ -1613,3 +1613,13 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "dialog_kingdom_trade"
 source = "src/game/dialog_kingdom_trade.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_marketplace"
+source = "src/game/dialog_marketplace.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "hire_hero_dialog"
+source = "src/game/hire_hero_dialog.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

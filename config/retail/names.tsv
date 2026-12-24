@@ -1024,3 +1024,14 @@ rva	kind	unit	name
 0x2bed80	function	dialog_kingdom_trade	??_E?$t_bound_handler_1@Vt_dialog_kingdom_trade@@PAVt_button@@@@W7AEPAXI@Z
 0x2bed90	function	dialog_kingdom_trade	??_E?$t_bound_handler_2@Vt_dialog_kingdom_trade@@PAVt_scrollbar@@H@@W7AEPAXI@Z
 0x2bedb0	function	dialog_kingdom_trade	??_E?$t_bound_handler_2@Vt_dialog_kingdom_trade@@PAVt_button@@H@@W7AEPAXI@Z
+0x5870c8	data	-	??_7t_dialog_marketplace@@6Bt_adventure_frame_listener@@@
+0x58705c	data	-	??_7t_dialog_marketplace@@6Bt_window@@@
+0x2c6940	function	dialog_marketplace	??_E?$t_bound_handler_2@Vt_dialog_marketplace@@PAVt_scrollbar@@H@@W7AEPAXI@Z
+0x2c6960	function	dialog_marketplace	??_E?$t_bound_handler_2@Vt_dialog_marketplace@@PAVt_button@@H@@W7AEPAXI@Z
+0x2c6970	function	dialog_marketplace	??_E?$t_bound_handler_1@Vt_dialog_marketplace@@PAVt_button@@@@W7AEPAXI@Z
+0x6b93d8	data	dialog_marketplace	_k_tile_size
+0x6bdc88	data	hire_hero_dialog	_k_tile_size
+0x348230	function	hire_hero_dialog	??_E?$t_bound_handler_1@Vt_hire_hero_dialog@@PAVt_text_edit_window@@@@W7AEPAXI@Z
+0x348280	function	hire_hero_dialog	??_E?$t_bound_handler_2@Vt_hire_hero_dialog@@PAVt_scrollbar@@H@@W7AEPAXI@Z
+0x58a5dc	data	-	??_7t_hire_hero_dialog@@6Bt_adventure_frame_listener@@@
+0x58a5f8	data	-	??_7t_hire_hero_dialog@@6Bt_dialog_box@@@

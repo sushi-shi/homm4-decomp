@@ -1,20 +1,24 @@
 // A combat in the coliseum of the adventure map.
 //
-// Evidence: partial. t_saved_combat::read (0x0080DAF0) gives the size, 0xe4 bytes; the names are those of homm4-symbols.
+// Evidence: a class of Complete; the names of the classes are those of homm4-symbols, the names of the members are ours.
+// t_saved_combat::read (0x0080DAF0) gives the size, 0xe4 bytes.
 #ifndef COMBAT_CONTEXT_COLISEUM_H
 #define COMBAT_CONTEXT_COLISEUM_H
 
+#include "adv_coliseum.h"
+#include "army.h"
 #include "combat_context.h"
+#include "counted_ptr.h"
+#include "creature.h"
+#include "creature_array_wrapper.h"
 
-class t_adv_coliseum;
-class t_army;
 class t_hero;
 
 class t_combat_context_coliseum : public t_combat_context
 {
 public:
 	t_combat_context_coliseum(); // to be read
-	t_combat_context_coliseum(t_army* attacker, t_hero* hero, t_adv_coliseum* coliseum);
+	t_combat_context_coliseum(t_army* army, t_hero* hero, t_adv_coliseum* coliseum);
 	virtual ~t_combat_context_coliseum();
 
 	virtual bool                  allows_auto_arrange(bool unknown) const;
@@ -25,7 +29,12 @@ public:
 	virtual bool                  write(std::streambuf& stream) const;
 
 private:
-	char m_unknown_cc[0xe4 - 0xcc];
+	t_counted_ptr<t_adv_coliseum>           m_coliseum;
+	t_counted_ptr<t_creature_array_wrapper> m_defenders;
+	t_counted_ptr<t_creature_array_wrapper> m_attackers;  // the hero alone
+	int                                     m_hero_index; // in the army and among the attackers
+	t_counted_ptr<t_army>                   m_army;       // has a copy of the hero until the combat ends
+	t_counted_ptr<t_creature>               m_opponent;
 };
 
 #endif

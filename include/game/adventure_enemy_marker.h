@@ -103,7 +103,7 @@ protected:
 	int                                             m_size; // in sectors
 	int                                             m_level_count;
 	t_adventure_enemy_marker*                       m_parent;
-	std::vector<t_counted_ptr<t_adv_path_sector> > m_data;
+	mutable std::vector<t_counted_ptr<t_adv_path_sector> > m_data;
 };
 
 // What mark_enemy() writes into the data of the map: the enemies as they are, or as the player sees them.

@@ -87,9 +87,25 @@ public:
 	virtual bool           read(std::streambuf& stream, int version);
 	virtual bool           write_object(std::streambuf& stream) const;
 
+	t_adv_actor_action_id get_action() const
+	{
+		return m_action;
+	}
 	t_direction get_direction() const
 	{
 		return m_direction;
+	}
+	int get_frame() const
+	{
+		return m_frame;
+	}
+	int get_frame_count() const
+	{
+		return m_frame_count;
+	}
+	int get_frame_delay() const // in milliseconds
+	{
+		return m_frame_delay;
 	}
 	void set_action(t_adv_actor_action_id action);
 	void set_direction(t_direction direction);

@@ -1,20 +1,45 @@
-// Creatures on their way to a town or to an army.
+// Creatures on their way to a town.
 //
-// Evidence: what the players and the towns use. read (0x005b7f20) has the members.
+// Evidence: the type information has the bases, the constructor (0x005b7990) and read (0x005b7f20) the members.
 #ifndef CARAVAN_H
 #define CARAVAN_H
+
+#include <streambuf>
+#include <string>
 
 #include "counted_object.h"
 #include "counted_ptr.h"
 #include "creature_array.h"
 
 class t_adventure_map;
+class t_adventure_object;
 class t_town;
 
 class t_caravan : public t_counted_object, public t_creature_array
 {
 public:
-	int get_arrival_day() const
+	t_caravan(t_adventure_map* map, int arrival_day, t_adventure_object* origin, t_counted_ptr<t_town> destination,
+	          int owner_number);
+
+	virtual ~t_caravan()
+	{
+	}
+
+	virtual t_adventure_map* get_map() const;
+	virtual int              get_owner_number() const
+	{
+		return m_owner_number;
+	}
+
+	static unsigned short __stdcall get_caravan_version();
+
+	bool add_caravan_to_army(t_creature_array& army); // true if nothing is left
+	void assign_id();
+	int  get_id() const
+	{
+		return m_id;
+	}
+	int  get_arrival_day() const
 	{
 		return m_arrival_day;
 	}
@@ -22,15 +47,22 @@ public:
 	{
 		return m_destination;
 	}
+	std::string get_origin_name() const
+	{
+		return m_origin_name;
+	}
 	bool has_arrived() const;
+	void process_new_day();
+	bool read(std::streambuf& stream, unsigned short version);
+	bool write(std::streambuf& stream) const;
 
 private:
 	int                   m_arrival_day;
 	t_counted_ptr<t_town> m_destination;
-	char                  m_unknown_58[4];
+	int                   m_id;
 	t_adventure_map*      m_map;
-	char                  m_unknown_60[0x10];
-	int                   m_unknown_70;
+	std::string           m_origin_name;
+	int                   m_owner_number;
 };
 
 #endif

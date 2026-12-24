@@ -71,7 +71,7 @@ namespace
 		put(stream, data.danger);
 		put(stream, data.unknown_38);
 		put<unsigned int>(stream, data.is_reached);
-		put<unsigned int>(stream, data.passed_enemy);
+		put<unsigned int>(stream, data.blocked_by_enemy);
 		put<unsigned int>(stream, data.was_visited);
 		put<unsigned int>(stream, data.enemy_near);
 		put<unsigned int>(stream, data.enemy_distance);
@@ -100,7 +100,7 @@ namespace
 		data.unknown_38 = get<float>(stream);
 		data.enemy = 0;
 		data.is_reached = get<unsigned int>(stream);
-		data.passed_enemy = get<unsigned int>(stream);
+		data.blocked_by_enemy = get<unsigned int>(stream);
 		data.was_visited = get<unsigned int>(stream);
 		data.enemy_near = get<unsigned int>(stream);
 		data.enemy_distance = get<unsigned int>(stream);
@@ -255,7 +255,7 @@ void t_adventure_path_finder::initialize()
 	point.enemy = 0;
 	point.danger = 0;
 	point.barrier = 0;
-	point.passed_enemy = false;
+	point.blocked_by_enemy = false;
 	point.step_count = 0;
 	if (m_path_type == k_path_search_7)
 	{
@@ -319,9 +319,9 @@ bool t_adventure_path_finder::push(t_path_step& step)
 		}
 	}
 	copy_enemy_data(data, step.to);
-	if (step.to.enemy_near && !step.to.passed_enemy)
+	if (step.to.enemy_near && !step.to.blocked_by_enemy)
 	{
-		step.to.passed_enemy = true;
+		step.to.blocked_by_enemy = true;
 		if (m_path_type == k_path_search_2)
 			step.to.adjusted_move_cost += k_enemy_penalty;
 	}
@@ -625,7 +625,7 @@ void t_adventure_path_finder::search_to(t_adv_map_point const* destination, unsi
 			step.to.was_visited = true;
 			step.to.previous = step.from;
 			step.to.direction = step.direction;
-			step.to.passed_enemy = step.from.passed_enemy;
+			step.to.blocked_by_enemy = step.from.blocked_by_enemy;
 			step.to.step_count = step.from.step_count + 1;
 			if (is_simple)
 				push(step);
@@ -853,7 +853,7 @@ namespace
 
 		unsigned          is_reached : 1;
 		t_direction       direction : 5;
-		unsigned          passed_enemy : 1;
+		unsigned          blocked_by_enemy : 1;
 		unsigned          was_visited : 1;
 		unsigned          enemy_near : 1;
 		t_direction       enemy_direction : 5;
@@ -900,7 +900,7 @@ bool t_adventure_path::read(std::streambuf& stream, int version)
 			place = old_point;
 			point.is_reached = old_point.is_reached;
 			point.direction = old_point.direction;
-			point.passed_enemy = old_point.passed_enemy;
+			point.blocked_by_enemy = old_point.blocked_by_enemy;
 			point.was_visited = old_point.was_visited;
 			point.enemy_near = old_point.enemy_near;
 			point.enemy_direction = old_point.enemy_direction;

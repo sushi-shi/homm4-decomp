@@ -7,6 +7,7 @@
 #define ABSTRACT_TILE_H
 
 #include <assert.h>
+#include <limits.h>
 #include <streambuf>
 #include <vector>
 
@@ -120,6 +121,17 @@ public:
 	}
 	t_tile_visibility get_visibility(int player_number) const;
 	bool              read(std::streambuf& stream, int version);
+	void set_terrain(t_terrain_type terrain)
+	{
+		assert(terrain >= 0 && terrain < k_terrain_count);
+		m_terrain = terrain;
+	}
+	void set_terrain_subtype(int terrain_subtype)
+	{
+		assert(terrain_subtype >= 0 && terrain_subtype < 2);
+		m_terrain_subtype = terrain_subtype;
+	}
+	bool write(std::streambuf& stream) const;
 	// The rock covers only a part of the tile.
 	bool has_rock_terrain_transition() const
 	{
@@ -149,6 +161,8 @@ private:
 	t_copy_on_write_ptr<t_transition_info> m_transition_info;
 };
 
+int compute_edge_light(int left_height, int right_height);
+
 class t_abstract_tile_vertex
 {
 public:
@@ -165,9 +179,21 @@ public:
 	{
 		return m_light;
 	}
+	void set_height(int height)
+	{
+		assert(height >= 0 && height <= USHRT_MAX);
+		m_height = height;
+	}
+	void set_light(int light)
+	{
+		m_light = light;
+	}
 
 protected:
-	static int compute_default_light();
+	~t_abstract_tile_vertex()
+	{
+	}
+
 	static int get_default_light()
 	{
 		static int light = compute_default_light();
@@ -177,6 +203,9 @@ protected:
 
 	unsigned short m_height;
 	unsigned short m_light;
+
+private:
+	static int compute_default_light();
 };
 
 #endif

@@ -29,9 +29,14 @@ enum t_army_path_state
 // for those that the player sees.
 struct t_adventure_path_data
 {
+	t_adventure_path_data()
+	{
+		memset(this, 0, sizeof(*this));
+	}
+
 	unsigned        is_reached : 1;
 	t_direction     direction : 5; // of the last step
-	unsigned        passed_enemy : 1; // the way leads through the reach of an enemy
+	unsigned        blocked_by_enemy : 1; // the way leads through the reach of an enemy
 	unsigned        was_visited : 1;  // it stays if is_reached is taken back
 	unsigned        enemy_near : 1;      // an army that comes here can be attacked
 	t_direction     enemy_direction : 5; // the last step of the enemy

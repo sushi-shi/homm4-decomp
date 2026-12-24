@@ -40,6 +40,11 @@ private:
 	long m_minute;
 };
 
+inline bool read(std::streambuf& stream, t_combat_header_table& table)
+{
+	return table.read(stream);
+}
+
 extern std::string const k_combat_header_table_name;
 extern std::string const k_combat_header_table_resource_name;
 

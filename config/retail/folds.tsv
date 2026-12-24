@@ -1469,6 +1469,7 @@ rva	name	reason
 0xf0f00	?get@@YAIAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	equal bodies and references; the copy that was kept stands in abstract_combat_creature
 0xf0f00	?get@@YAJAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	equal bodies and references; the copy that was kept stands in adventure_map
 0xf0fd0	??1?$t_static_vector@H$0EK@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_map
+0xf0fe0	??0?$t_static_vector@H$06@@QAE@XZ	equal bodies and references; the copy that was kept is that of 74 elements, in adventure_map
 0xf0ff0	??1?$t_static_vector@M$06@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_map
 0xf0ff0	??1t_material_values@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_map
 0xf21b0	?_Construct@std@@YAXPAU?$pair@$$CBHV?$t_counted_ptr@Vt_area_effect_point@@@@@1@ABU21@@Z	equal bodies and references; the copy that was kept stands in adventure_map
@@ -2697,6 +2698,7 @@ rva	name	reason
 0x3b75f0	?insert@?$vector@V?$t_counted_ptr@Vt_ownable_continuous_event@@@@V?$allocator@V?$t_counted_ptr@Vt_ownable_continuous_event@@@@@std@@@std@@QAEPAV?$t_counted_ptr@Vt_ownable_continuous_event@@@@PAV3@ABV3@@Z	equal bodies and references; the copy that was kept stands in new_map_dialog
 0x3b75f0	?insert@?$vector@V?$t_counted_ptr@Vt_ownable_timed_event@@@@V?$allocator@V?$t_counted_ptr@Vt_ownable_timed_event@@@@@std@@@std@@QAEPAV?$t_counted_ptr@Vt_ownable_timed_event@@@@PAV3@ABV3@@Z	equal bodies and references; the copy that was kept stands in new_map_dialog
 0x3b75f0	?insert@?$vector@V?$t_counted_ptr@Vt_ownable_triggerable_event@@@@V?$allocator@V?$t_counted_ptr@Vt_ownable_triggerable_event@@@@@std@@@std@@QAEPAV?$t_counted_ptr@Vt_ownable_triggerable_event@@@@PAV3@ABV3@@Z	equal bodies and references; the copy that was kept stands in new_map_dialog
+0x3b75f0	?insert@?$vector@V?$t_counted_ptr@Vt_player@@@@V?$allocator@V?$t_counted_ptr@Vt_player@@@@@std@@@std@@QAEPAV?$t_counted_ptr@Vt_player@@@@PAV3@ABV3@@Z	equal bodies and references; the copy that was kept stands in adventure_frame
 0x3b75f0	?insert@?$vector@V?$t_counted_ptr@Vt_town@@@@V?$allocator@V?$t_counted_ptr@Vt_town@@@@@std@@@std@@QAEPAV?$t_counted_ptr@Vt_town@@@@PAV3@ABV3@@Z	equal bodies and references; the copy that was kept stands in adventure_frame
 0x3b7a20	?build_msg@?$t_constructor_failure@Vt_deflate_filter@@Vruntime_error@std@@@@CA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ	equal bodies and references; the copy that was kept stands in new_map_dialog
 0x3b7a20	?build_msg@?$t_constructor_failure@Vt_network_address@@Vruntime_error@std@@@@CA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ	equal bodies and references; the copy that was kept stands in new_map_dialog

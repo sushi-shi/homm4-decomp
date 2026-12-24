@@ -786,9 +786,12 @@ void t_adventure_map::remove_object(t_adventure_object* object)
 	if (node.previous == -1)
 		m_first_object_id = node.next;
 	else
+	{
+		assert(m_objects[node.previous].object != 0);
 		m_objects[node.previous].next = node.next;
-	node.previous = -1;
+	}
 	node.next = m_first_free_node;
+	node.previous = -1;
 	m_first_free_node = number;
 	t_map_renderer::on_adv_object_removed(*this, *object, position);
 	object->on_removed();
@@ -798,8 +801,9 @@ void t_adventure_map::remove_object(t_adventure_object* object)
 VA(0x004cecc0, 0x5c)
 void t_adventure_map::remove_object(unsigned int const& global_id)
 {
-	if (m_global_ids.find(global_id) != m_global_ids.end())
-		m_global_ids[global_id]->destroy();
+	if (m_global_ids.find(global_id) == m_global_ids.end())
+		return;
+	m_global_ids[global_id]->destroy();
 }
 
 namespace
@@ -1113,9 +1117,11 @@ bool t_adventure_map::read_player_data_body_from_map(std::streambuf& stream, t_m
 VA(0x004d0750, 0x1c4)
 bool t_adventure_map::read_allowed_artifacts_from_map(std::streambuf& stream, t_map_header const& header)
 {
-	bool is_changed = false;
+	bool is_changed;
 
-	if (header.version >= 18)
+	if (header.version < 18)
+		is_changed = false;
+	else
 		is_changed = get<unsigned char>(stream) != 0;
 	if (is_changed)
 	{
@@ -1133,9 +1139,11 @@ bool t_adventure_map::read_allowed_artifacts_from_map(std::streambuf& stream, t_
 VA(0x004d0920, 0x2ed)
 bool t_adventure_map::read_allowed_heroes_from_map(std::streambuf& stream, t_map_header const& header)
 {
-	bool is_changed = false;
+	bool is_changed;
 
-	if (header.version >= 18)
+	if (header.version < 18)
+		is_changed = false;
+	else
 		is_changed = get<unsigned char>(stream) != 0;
 	if (is_changed)
 	{
@@ -1158,9 +1166,11 @@ bool t_adventure_map::read_allowed_heroes_from_map(std::streambuf& stream, t_map
 
 bool t_adventure_map::read_allowed_skills_from_map(std::streambuf& stream, t_map_header const& header)
 {
-	bool is_changed = false;
+	bool is_changed;
 
-	if (header.version >= 18)
+	if (header.version < 18)
+		is_changed = false;
+	else
 		is_changed = get<unsigned char>(stream) != 0;
 	if (is_changed)
 	{
@@ -1176,9 +1186,11 @@ VA(0x004d0c10, 0x2f3)
 bool t_adventure_map::read_allowed_spells_from_map(std::streambuf& stream, t_map_header const& header)
 {
 	int  spell;
-	bool is_changed = false;
+	bool is_changed;
 
-	if (header.version >= 18)
+	if (header.version < 18)
+		is_changed = false;
+	else
 		is_changed = get<unsigned char>(stream) != 0;
 	if (is_changed)
 	{
@@ -1868,7 +1880,9 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 	m_victory_condition = header.unknown_30;
 	m_loss_condition = header.unknown_20;
 	m_guards_can_move = header.guards_can_move;
-	handler->set_maximum(get_vertex_count(header.size, header.level_count) * k_progress_per_object + k_object_progress);
+	int vertex_count = get_vertex_count(header.size, header.level_count);
+
+	handler->set_maximum(vertex_count * k_progress_per_object + k_object_progress);
 	m_campaign = header.campaign;
 	m_map_number = header.scenario_number;
 	m_is_multi_scenario = header.unknown_7c;
@@ -1971,7 +1985,7 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 			return false;
 	}
 	for (int object_id = get_first_object_id(); object_id != -1; object_id = get_next_object_id(object_id))
-		m_objects[object_id].object->read_postplacement(*this);
+		get_adv_object(object_id).read_postplacement(*this);
 	if (!read_caravans(stream, header.version))
 		return false;
 	if (header.version == 21 || header.version == 22)
@@ -2017,8 +2031,8 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 		m_saved_combat = 0;
 	if (header.version < 35)
 	{
-		m_victory_timer = -1;
 		m_standard_victory_condition = which_team_owns_all_towns() != -1;
+		m_victory_timer = -1;
 		m_victory_team = -1;
 	}
 	else
@@ -2038,16 +2052,19 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 			int score = get<int>(stream);
 
 			if (m_carry_in_data != 0)
+			{
+				assert(m_carry_out_data != 0);
 				m_carry_out_data->add_scenario_score(score, 0);
+			}
 		}
 	}
 	if (header.version >= 47)
 	{
-		for (i = 0; i < k_obelisk_color_count; i++)
+		for (t_obelisk_color color = t_obelisk_color(0); color < k_obelisk_color_count; enum_incr(color))
 		{
-			m_obelisk_artifact_positions[i].row = get<int>(stream);
-			m_obelisk_artifact_positions[i].column = get<int>(stream);
-			m_obelisk_artifact_positions[i].level = get<char>(stream);
+			m_obelisk_artifact_positions[color].row = get<int>(stream);
+			m_obelisk_artifact_positions[color].column = get<int>(stream);
+			m_obelisk_artifact_positions[color].level = get<char>(stream);
 		}
 	}
 	if (header.version >= 53)
@@ -2555,10 +2572,10 @@ bool t_adventure_map::corners_block(t_adv_map_point const& from, t_adv_map_point
 {
 	if (direction & 1)
 	{
-		return is_blocked(from, static_cast<t_direction>((direction + 1) & 7))
-		       || is_blocked(from, static_cast<t_direction>((direction - 1) & 7))
-		       || is_blocked(to, static_cast<t_direction>((direction + 3) & 7))
-		       || is_blocked(to, static_cast<t_direction>((direction - 3) & 7));
+		return is_blocked(from, clockwise(direction, 1))
+		       || is_blocked(from, counter_clockwise(direction, 1))
+		       || is_blocked(to, clockwise(direction, 3))
+		       || is_blocked(to, counter_clockwise(direction, 3));
 	}
 	return false;
 }
@@ -2575,12 +2592,15 @@ bool t_adventure_map::is_blocked(t_adv_map_point const& point, t_direction direc
 	if (corners_block(point, new_point, direction))
 		return true;
 	if (is_ramp_open(point, direction))
-		return get_adv_tile(new_point).is_blocked(!point.on_bridge);
+		return m_tiles.get(new_point).is_blocked(!point.on_bridge);
 	if ((direction & 1) == 1)
 		return false;
 	if (direction == k_direction_northeast || direction == k_direction_northwest)
-		return get_adv_tile(point).is_edge_blocked(direction == k_direction_northeast, new_point.on_bridge);
-	return get_adv_tile(new_point).is_edge_blocked(direction == k_direction_southwest, new_point.on_bridge);
+	{
+		assert(is_valid(point));
+		return m_tiles.get(point).is_edge_blocked(direction == k_direction_northeast, new_point.on_bridge);
+	}
+	return m_tiles.get(new_point).is_edge_blocked(direction == k_direction_southwest, new_point.on_bridge);
 }
 
 VA(0x004d7bd0, 0x218)
@@ -2593,22 +2613,25 @@ bool t_adventure_map::is_ramp_open(t_adv_map_point const& point, t_direction dir
 	if (!is_valid(new_point))
 		return false;
 
-	t_adventure_tile const& new_tile = get_adv_tile(new_point);
+	assert(is_valid(point));
 
-	if (point.on_bridge && !get_adv_tile(point).has_ramp())
+	t_adventure_tile const& new_tile = m_tiles.get(new_point);
+	t_adventure_tile const& tile = m_tiles.get(point);
+
+	if (point.on_bridge && !tile.has_ramp())
 		return false;
 	if (point.on_bridge == new_tile.has_ramp())
 		return false;
 	if (direction & 1)
 	{
-		return is_ramp_open(point, static_cast<t_direction>((direction + 1) & 7))
-		       || is_ramp_open(point, static_cast<t_direction>((direction - 1) & 7))
-		       || is_ramp_open(new_point, static_cast<t_direction>((direction + 3) & 7))
-		       || is_ramp_open(new_point, static_cast<t_direction>((direction - 3) & 7));
+		return is_ramp_open(point, clockwise(direction, 1))
+		       || is_ramp_open(point, counter_clockwise(direction, 1))
+		       || is_ramp_open(new_point, clockwise(direction, 3))
+		       || is_ramp_open(new_point, counter_clockwise(direction, 3));
 	}
 	if (direction == k_direction_northeast || direction == k_direction_northwest)
-		return get_adv_tile(point).is_ramp_open(direction == k_direction_northeast);
-	return get_adv_tile(new_point).is_ramp_open(direction == k_direction_southwest);
+		return m_tiles.get(point).is_ramp_open(direction == k_direction_northeast);
+	return m_tiles.get(new_point).is_ramp_open(direction == k_direction_southwest);
 }
 
 VA(0x004d7df0, 0x99)
@@ -3020,7 +3043,7 @@ void t_adventure_map::do_new_month()
 
 // The last of these groups is that of the creatures of the sea.
 int const k_water_group = k_town_type_count;
-int const k_group_count = k_town_type_count + 1;
+unsigned int const k_group_count = k_town_type_count + 1;
 
 // Chooses the creature whose armies appear at the start of the next month, by what was defeated.
 VA(0x004d8ef0, 0x73a)
@@ -3084,20 +3107,21 @@ void t_adventure_map::choose_next_month_creature()
 		{
 			t_creature_traits const& traits = get_traits(creature);
 
-			if (traits.experience > experience)
-				continue;
-			if (point->get_on_water())
+			if (traits.experience <= experience)
 			{
-				if (water_creatures[creature])
+				if (point->get_on_water())
+				{
+					if (water_creatures[creature])
+					{
+						creature_counts[creature]++;
+						possible_groups[k_water_group] = true;
+					}
+				}
+				else if (land_creatures[creature] && traits.alignment == point->get_alignment())
 				{
 					creature_counts[creature]++;
-					possible_groups[k_water_group] = true;
+					possible_groups[traits.alignment] = true;
 				}
-			}
-			else if (land_creatures[creature] && traits.alignment == point->get_alignment())
-			{
-				creature_counts[creature]++;
-				possible_groups[traits.alignment] = true;
 			}
 		}
 	}
@@ -3115,7 +3139,7 @@ void t_adventure_map::choose_next_month_creature()
 	{
 		int value = random(total);
 
-		for (group = 0; group < k_group_count; group++)
+		for (group = 0; group < group_experience.size(); group++)
 		{
 			if (possible_groups[group])
 			{
@@ -3124,10 +3148,10 @@ void t_adventure_map::choose_next_month_creature()
 					break;
 			}
 		}
-		if (group >= k_group_count)
+		if (group >= group_experience.size())
 			group = k_town_might;
 		// The creatures of level 3 and 4 wait for the second month, and at first only the frequent ones count.
-		for (int pass = 0; creatures.size() == 0 && pass < 2; pass++)
+		for (int pass = 0; creatures.empty() && pass < 2; pass++)
 		{
 			for (t_creature_type creature = t_creature_type(0); creature < k_creature_count; enum_incr(creature))
 			{
@@ -3140,8 +3164,13 @@ void t_adventure_map::choose_next_month_creature()
 					if (!water_creatures[creature])
 						continue;
 				}
-				else if (!land_creatures[creature] || traits.alignment != group)
-					continue;
+				else
+				{
+					if (!land_creatures[creature])
+						continue;
+					if (traits.alignment != group)
+						continue;
+				}
 				if (pass == 0)
 				{
 					if (creature_counts[creature] * 4 < group_counts[group])
@@ -3155,7 +3184,7 @@ void t_adventure_map::choose_next_month_creature()
 			}
 		}
 	}
-	if (creatures.size() == 0)
+	if (creatures.empty())
 	{
 		for (t_creature_type creature = t_creature_type(0); creature < k_creature_count; enum_incr(creature))
 		{
@@ -3692,9 +3721,9 @@ void t_adventure_map::add_gateway(t_counted_ptr<t_gateway> const& gateway)
 {
 	int type = gateway->get_gateway_type();
 
-	if (type < 0 || type >= k_gateway_type_count)
-		return;
-	m_gateways[type].push_back(gateway);
+	assert(type >= 0 && type < k_gateway_type_count);
+	if (type >= 0 && type < k_gateway_type_count)
+		m_gateways[type].push_back(gateway);
 }
 
 VA(0x004dbc00, 0x1f6)
@@ -3714,9 +3743,9 @@ void t_adventure_map::add_teleporter_exit(t_counted_ptr<t_adv_teleporter_exit> c
 {
 	int type = exit->get_teleporter_type();
 
-	if (type < 0 || type >= k_gateway_type_count)
-		return;
-	m_teleporter_exits[type].push_back(exit);
+	assert(type >= 0 && type < k_gateway_type_count);
+	if (type >= 0 && type < k_gateway_type_count)
+		m_teleporter_exits[type].push_back(exit);
 }
 
 VA(0x004dc030, 0x19f)
@@ -3756,6 +3785,7 @@ std::vector<t_counted_const_ptr<t_adv_ferry> > t_adventure_map::get_ferries_in_g
 VA(0x004dc470, 0xa0)
 std::vector<t_counted_ptr<t_gateway> > t_adventure_map::get_gateways(int color)
 {
+	assert(color >= 0 && color < k_gateway_type_count);
 	if (color >= 0 && color < k_gateway_type_count)
 		return m_gateways[color];
 	return std::vector<t_counted_ptr<t_gateway> >();
@@ -3764,6 +3794,7 @@ std::vector<t_counted_ptr<t_gateway> > t_adventure_map::get_gateways(int color)
 VA(0x004dc510, 0xa0)
 std::vector<t_counted_ptr<t_adv_teleporter_exit> > t_adventure_map::get_teleporter_exits(int color)
 {
+	assert(color >= 0 && color < k_gateway_type_count);
 	if (color >= 0 && color < k_gateway_type_count)
 		return m_teleporter_exits[color];
 	return std::vector<t_counted_ptr<t_adv_teleporter_exit> >();
@@ -3778,7 +3809,9 @@ std::vector<t_counted_ptr<t_adv_whirlpool> > t_adventure_map::get_whirlpools()
 VA(0x004dc640, 0xf1)
 void t_adventure_map::remove_ferry(t_counted_const_ptr<t_adv_ferry> const& ferry)
 {
-	m_ferry_group_numbers.erase(ferry);
+	size_t count = m_ferry_group_numbers.erase(ferry);
+
+	assert(count == 1);
 	m_ferry_groups.clear();
 	m_ferry_groups_valid = false;
 }
@@ -3788,19 +3821,20 @@ void t_adventure_map::remove_gateway(t_counted_ptr<t_gateway> const& gateway)
 {
 	int type = gateway->get_gateway_type();
 
-	if (type < 0 || type >= k_gateway_type_count)
-		return;
-
-	std::vector<t_counted_ptr<t_gateway> >&          gateways = m_gateways[type];
-	std::vector<t_counted_ptr<t_gateway> >::iterator i;
-
-	for (i = gateways.begin(); i != gateways.end(); i++)
+	assert(type >= 0 && type < k_gateway_type_count);
+	if (type >= 0 && type < k_gateway_type_count)
 	{
-		if (gateway == *i)
+		std::vector<t_counted_ptr<t_gateway> >::iterator i;
+
+		for (i = m_gateways[type].begin(); i != m_gateways[type].end(); i++)
 		{
-			gateways.erase(i);
-			return;
+			if (gateway == *i)
+			{
+				m_gateways[type].erase(i);
+				return;
+			}
 		}
+		assert(false);
 	}
 }
 
@@ -3817,6 +3851,7 @@ void t_adventure_map::remove_subterranean_gate(t_counted_ptr<t_adv_subterranean_
 			return;
 		}
 	}
+	assert(false);
 }
 
 VA(0x004dc890, 0xae)
@@ -3824,19 +3859,20 @@ void t_adventure_map::remove_teleporter_exit(t_counted_ptr<t_adv_teleporter_exit
 {
 	int type = exit->get_teleporter_type();
 
-	if (type < 0 || type >= k_gateway_type_count)
-		return;
-
-	std::vector<t_counted_ptr<t_adv_teleporter_exit> >&          exits = m_teleporter_exits[type];
-	std::vector<t_counted_ptr<t_adv_teleporter_exit> >::iterator i;
-
-	for (i = exits.begin(); i != exits.end(); i++)
+	assert(type >= 0 && type < k_gateway_type_count);
+	if (type >= 0 && type < k_gateway_type_count)
 	{
-		if (exit == *i)
+		std::vector<t_counted_ptr<t_adv_teleporter_exit> >::iterator i;
+
+		for (i = m_teleporter_exits[type].begin(); i != m_teleporter_exits[type].end(); i++)
 		{
-			exits.erase(i);
-			return;
+			if (exit == *i)
+			{
+				m_teleporter_exits[type].erase(i);
+				return;
+			}
 		}
+		assert(false);
 	}
 }
 
@@ -3853,6 +3889,7 @@ void t_adventure_map::remove_whirlpool(t_counted_ptr<t_adv_whirlpool> const& whi
 			return;
 		}
 	}
+	assert(false);
 }
 
 VA(0x004dc9e0, 0x15)
@@ -4523,31 +4560,35 @@ t_town const* t_adventure_map::get_mapped_town(std::string const& name) const
 VA(0x004df9e0, 0x5f)
 void t_adventure_map::set_obelisk_completed(t_obelisk_color color, bool completed)
 {
+	assert(color >= 0 && color < k_obelisk_color_count);
 	m_obelisk_completed.set(color, completed);
 }
 
 VA(0x004dfa40, 0x37)
 bool t_adventure_map::get_obelisk_completed(t_obelisk_color color) const
 {
+	assert(color >= 0 && color < k_obelisk_color_count);
 	return m_obelisk_completed.test(color);
 }
 
 VA(0x004dfa80, 0x5f)
 void t_adventure_map::set_obelisk_treasure_placed(t_obelisk_color color, bool placed)
 {
+	assert(color >= 0 && color < k_obelisk_color_count);
 	m_obelisk_treasures_placed.set(color, placed);
 }
 
 VA(0x004dfae0, 0x37)
 bool t_adventure_map::get_obelisk_treasure_placed(t_obelisk_color color) const
 {
+	assert(color >= 0 && color < k_obelisk_color_count);
 	return m_obelisk_treasures_placed.test(color);
 }
 
 VA(0x004dfb20, 0x111)
 bool t_adventure_map::read_obelisk_data(std::streambuf& stream, int version)
 {
-	for (int color = 0; color < k_obelisk_color_count; color++)
+	for (t_obelisk_color color = t_obelisk_color(0); color < k_obelisk_color_count; enum_incr(color))
 	{
 		std::list<t_obelisk_marker>& markers = m_obelisk_markers[color];
 
@@ -4565,7 +4606,7 @@ bool t_adventure_map::read_obelisk_data(std::streambuf& stream, int version)
 					return false;
 			}
 		}
-		m_obelisk_data[color].read(static_cast<t_obelisk_color>(color), stream, version);
+		m_obelisk_data[color].read(color, stream, version);
 	}
 	return true;
 }
@@ -4573,13 +4614,14 @@ bool t_adventure_map::read_obelisk_data(std::streambuf& stream, int version)
 VA(0x004dfc40, 0xa0)
 bool t_adventure_map::write_obelisk_data(std::streambuf& stream) const
 {
-	std::list<t_obelisk_marker>::const_iterator i;
-
-	for (int color = 0; color < k_obelisk_color_count; color++)
+	for (t_obelisk_color color = t_obelisk_color(0); color < k_obelisk_color_count; enum_incr(color))
 	{
 		std::list<t_obelisk_marker> const& markers = m_obelisk_markers[color];
 
 		put<int>(stream, markers.size());
+
+		std::list<t_obelisk_marker>::const_iterator i;
+
 		for (i = markers.begin(); i != markers.end(); i++)
 		{
 			if (!i->write(stream))
@@ -4599,7 +4641,10 @@ std::list<t_counted_ptr<t_adv_shipyard> >& t_adventure_map::get_shipyards()
 VA(0x004dfcf0, 0xba)
 void t_adventure_map::add_shipyard(t_adv_shipyard& shipyard)
 {
-	m_shipyards.push_back(&shipyard);
+	t_counted_ptr<t_adv_shipyard> pointer = &shipyard;
+
+	assert(std::find(m_shipyards.begin(), m_shipyards.end(), pointer) == m_shipyards.end());
+	m_shipyards.push_back(pointer);
 }
 
 VA(0x004dfdb0, 0xb4)
@@ -4613,15 +4658,12 @@ bool t_adventure_map::read_allowed_artifacts(std::streambuf& stream, int version
 {
 	if (version < 13)
 	{
-		for (int i = 0; i < k_artifact_type_count; i++)
-		{
-			t_artifact_type artifact = static_cast<t_artifact_type>(i);
-
-			m_allowed_artifacts.set(i, !is_cut(artifact) && allowed_by_default(artifact));
-		}
-		return true;
+		for (t_artifact_type artifact = t_artifact_type(0); artifact < k_artifact_type_count; enum_incr(artifact))
+			m_allowed_artifacts.set(artifact, !is_cut(artifact) && allowed_by_default(artifact));
 	}
-	return m_allowed_artifacts.read(stream, function_2_handler(handle_allowed_artifacts));
+	else if (!m_allowed_artifacts.read(stream, function_2_handler(handle_allowed_artifacts)))
+		return false;
+	return true;
 }
 
 VA(0x004dfe70, 0x2f5)
@@ -4658,22 +4700,23 @@ bool t_adventure_map::read_allowed_heroes(std::streambuf& stream, int version)
 bool t_adventure_map::read_allowed_skills(std::streambuf& stream, int version)
 {
 	if (version < 13)
-		return true;
-	return m_allowed_skills.read(stream);
+		m_allowed_skills.set();
+	else if (!m_allowed_skills.read(stream))
+		return false;
+	return true;
 }
 
 VA(0x004e0170, 0x31f)
 bool t_adventure_map::read_allowed_spells(std::streambuf& stream, int version)
 {
-	int i;
-
 	if (version < 13)
 	{
-		for (i = 0; i < k_spell_count; i++)
-			m_allowed_spells.set(i, spell_is(static_cast<t_spell>(i), k_spell_property_teachable, false));
+		for (t_spell spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
+			m_allowed_spells.set(spell, is_teachable(spell));
 	}
 	else
 	{
+		int            i;
 		unsigned short bit_count = get<unsigned short>(stream);
 
 		if (bit_count > m_allowed_spells.size())
@@ -4687,7 +4730,7 @@ bool t_adventure_map::read_allowed_spells(std::streambuf& stream, int version)
 		for (i = 0; i < bit_count; i++)
 			m_allowed_spells.set(i, (buffer[i / 8] >> i % 8) & 1);
 		for (; i < m_allowed_spells.size(); i++)
-			m_allowed_spells.set(i, spell_is(static_cast<t_spell>(i), k_spell_property_teachable, false));
+			m_allowed_spells.set(i, is_teachable(static_cast<t_spell>(i)));
 	}
 	return true;
 }
@@ -4736,9 +4779,7 @@ bool t_adventure_map::read_carryover_artifacts(std::streambuf& stream, int versi
 {
 	if (version >= 32)
 	{
-		if (!m_carry_in_artifacts.read(stream, false))
-			return false;
-		if (!m_carry_out_artifacts.read(stream, false))
+		if (!m_carry_in_artifacts.read(stream, false) || !m_carry_out_artifacts.read(stream, false))
 			return false;
 	}
 	else
@@ -5211,21 +5252,21 @@ bool t_adventure_map::read_terrain_map(std::streambuf& stream, int version)
 bool t_adventure_map::read_monthly_creatures(std::streambuf& stream, int version)
 {
 	if (version < 18)
-	{
 		choose_next_month_creature();
-		return true;
-	}
-	m_month_creature = static_cast<t_creature_type>(get<unsigned short>(stream));
-	m_next_month_creature = static_cast<t_creature_type>(get<unsigned short>(stream));
-
-	int count = get<unsigned short>(stream);
-
-	if (count > 0)
+	else
 	{
-		unsigned short respawn_version = get<unsigned short>(stream);
+		m_month_creature = static_cast<t_creature_type>(get<unsigned short>(stream));
+		m_next_month_creature = static_cast<t_creature_type>(get<unsigned short>(stream));
 
-		while (count-- > 0)
-			m_respawn_points.push_back(t_respawn_point(stream, respawn_version));
+		int count = get<unsigned short>(stream);
+
+		if (count > 0)
+		{
+			unsigned short respawn_version = get<unsigned short>(stream);
+
+			for (; count > 0; count--)
+				m_respawn_points.push_back(t_respawn_point(stream, respawn_version));
+		}
 	}
 	return true;
 }
@@ -5852,11 +5893,7 @@ bool t_adventure_map::read_ai_importance_maps(std::streambuf& stream, int versio
 		m_unknown_6b4.clear();
 		return true;
 	}
-	if (!m_artifact_importance.read(stream))
-		return false;
-	if (!m_spell_importance.read(stream))
-		return false;
-	return m_unknown_6b4.read(stream);
+	return m_artifact_importance.read(stream) && m_spell_importance.read(stream) && m_unknown_6b4.read(stream);
 }
 
 // The game has only the copies in its callers.
@@ -5876,9 +5913,7 @@ bool t_adventure_map::read_cut_scene_info(std::streambuf& stream, int version)
 {
 	if (version >= 29)
 	{
-		if (!m_prologue.read(stream))
-			return false;
-		if (!m_epilogue.read(stream))
+		if (!m_prologue.read(stream) || !m_epilogue.read(stream))
 			return false;
 	}
 	else

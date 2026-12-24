@@ -902,3 +902,18 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "spell_ai_importance_map"
 source = "src/game/spell_ai_importance_map.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "missile_type"
+source = "src/game/missile_type.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "obelisk_reward_type"
+source = "src/game/obelisk_reward_type.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "standard_campaign_id"
+source = "src/game/standard_campaign_id.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

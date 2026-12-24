@@ -54,6 +54,10 @@ public:
 		m_name_with_article = name;
 	}
 
+	std::string get_help_text() const
+	{
+		return m_help_text;
+	}
 	t_artifact_type get_icon() const
 	{
 		return m_icon;

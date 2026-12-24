@@ -933,6 +933,21 @@ unit = "basic_dialog"
 source = "src/game/basic_dialog.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
+[[unit]]
+unit = "artifact_icon"
+source = "src/game/artifact_icon.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "skill_icon"
+source = "src/game/skill_icon.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "spell_icon_window"
+source = "src/game/spell_icon_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
 
 [[unit]]
 unit = "material_values"

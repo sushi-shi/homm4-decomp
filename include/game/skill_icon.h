@@ -1,4 +1,4 @@
-// The picture of a skill of a hero, or of an ability of a creature.
+// The picture of a skill of a hero, or of an ability of a creature, with its help.
 //
 // Evidence: the constructors (0x00851980, 0x00851b80) have the members.
 #ifndef SKILL_ICON_H
@@ -26,6 +26,8 @@ public:
 	void         set_skill(t_skill const& skill);
 
 protected:
+	void initialize();
+
 	t_cached_ptr<t_bitmap_group> m_icons;
 	int                          m_size;
 	t_skill                      m_skill;

@@ -18,6 +18,8 @@ public:
 	void set_artifact(t_artifact const& artifact);
 
 protected:
+	void create_image();
+
 	t_artifact                   m_artifact;
 	t_bitmap_layer_cache_window* m_window;
 };

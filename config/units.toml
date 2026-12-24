@@ -1393,3 +1393,33 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "spellbook_window"
 source = "src/game/spellbook_window.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_1ad520"
+source = "src/game/campaign_position_choice.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "campaign_file_header"
+source = "src/game/campaign_file_header.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adventure_map"
+source = "src/game/adventure_map.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "obelisk_data"
+source = "src/game/obelisk_data.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "bool_array"
+source = "src/game/bool_array.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "obelisk_reward"
+source = "src/game/obelisk_reward.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

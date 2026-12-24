@@ -13,6 +13,8 @@ enum t_obelisk_reward_type
 };
 
 // k_obelisk_reward_type_count if no reward has that name.
+extern std::string const k_obelisk_reward_keywords[k_obelisk_reward_type_count];
+
 t_obelisk_reward_type get_reward_type_from_keyword(std::string const& keyword);
 
 #endif

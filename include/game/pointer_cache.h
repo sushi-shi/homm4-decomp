@@ -17,6 +17,11 @@ public:
 		: t_abstract_resource_cache_data<t_type>(name)
 	{
 	}
+	t_ptr_cache_data(std::string const& name, t_resource_directory const& directory)
+		: t_abstract_resource_cache_data<t_type>(name)
+	{
+		find_resource(&directory);
+	}
 
 private:
 	virtual char const* get_prefix() const
@@ -38,10 +43,15 @@ class t_pointer_cache : public t_abstract_cache<t_type>
 {
 public:
 	t_pointer_cache()
+		: t_abstract_cache<t_type>(0)
 	{
 	}
 	t_pointer_cache(std::string const& name)
 		: t_abstract_cache<t_type>(new t_ptr_cache_data<t_type>(name))
+	{
+	}
+	t_pointer_cache(std::string const& name, t_resource_directory const& directory)
+		: t_abstract_cache<t_type>(new t_ptr_cache_data<t_type>(name, directory))
 	{
 	}
 };

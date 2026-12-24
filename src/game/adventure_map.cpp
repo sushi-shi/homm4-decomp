@@ -3644,20 +3644,24 @@ void t_adventure_map::calculate_ferry_groups() const
 
 		t_ferry_group             group;
 		int                       size = get_size();
-		t_bool_array              tested(size * size, false);
+		t_bool_array              tested;
+
+		tested.resize(size * size, false);
+
+		t_level_map_point_2d      point;
 		t_level_map_point_2d_list points;
-		t_point_map::iterator     i;
 
 		calculate_ferry_groups_add_ferry(ferry->first.get(), points, tested, group_number, group, ferry_points);
 		while (!points.empty())
 		{
-			t_level_map_point_2d point = points.front();
-
+			point = points.front();
 			points.pop_front();
 			assert(is_valid(point) && is_ocean(point));
 			if (!is_valid(point) || !is_ocean(point))
 				continue;
-			i = point_ferries.find(point);
+
+			t_point_map::iterator i = point_ferries.find(point);
+
 			while (i != point_ferries.end() && i->first == point)
 			{
 				calculate_ferry_groups_add_ferry(i->second, points, tested, group_number, group, ferry_points);

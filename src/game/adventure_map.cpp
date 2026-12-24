@@ -3046,7 +3046,7 @@ void t_adventure_map::choose_next_month_creature()
 	std::list<t_respawn_point>  army_points;
 	std::list<t_respawn_point>* points;
 
-	if (m_respawn_points.size() == 0)
+	if (m_respawn_points.empty())
 	{
 		// Nobody was defeated yet: the armies that stand on the map tell what there is.
 		std::list<t_counted_ptr<t_army> >::iterator i;

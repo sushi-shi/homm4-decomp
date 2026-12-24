@@ -1692,9 +1692,12 @@ void t_adventure_frame::creature_double_click(t_creature_array_window* window, i
 VA(0x004af200, 0x81)
 void t_adventure_frame::creature_array_changed(t_creature_array_window_change_type change)
 {
-	switch (change)
+	if (change != k_creature_array_change_dropped)
 	{
-	case t_creature_array_window::k_change_dropped:
+		if (change != k_creature_array_change_added)
+			return;
+	}
+	else
 	{
 		t_drag_creature* drag = dynamic_cast<t_drag_creature*>(get_drag_object());
 
@@ -1707,13 +1710,10 @@ void t_adventure_frame::creature_array_changed(t_creature_array_window_change_ty
 				return;
 		}
 	}
-	// fall through
-	case t_creature_array_window::k_change_added:
-		if (m_selected_army != 0)
-			m_selected_army->update_state();
-		if (m_selected_town != 0)
-			m_selected_town->update_state();
-	}
+	if (m_selected_army != 0)
+		m_selected_army->update_state();
+	if (m_selected_town != 0)
+		m_selected_town->update_state();
 }
 
 VA(0x004af290, 0x225)
@@ -2119,8 +2119,8 @@ void t_adventure_frame::end_turn_click(t_button* button)
 		{
 			t_army* army = (*armies)[i].get();
 
-			if (!army->get_sleeping() && army->get_creatures().get_movement() > 0
-			    && army->get_creatures().get_movement() >= army->get_next_step_cost())
+			if (!army->get_sleeping() && army->get_movement() > 0
+			    && army->get_movement() >= army->get_next_step_cost())
 			{
 				if (!yes_no_dialog(k_text_movement_left, false, false))
 					return;
@@ -2336,7 +2336,7 @@ void t_adventure_frame::start_army_moving(t_army* army)
 {
 	if (army->get_path().size() == 0)
 		return;
-	if (army->get_creatures().get_movement() < army->get_next_step_cost())
+	if (army->get_movement() < army->get_next_step_cost())
 		return;
 	army->set_sleeping(false);
 	m_map->clear_path();
@@ -3056,7 +3056,9 @@ void choose_skill_type_cheat(std::pair<t_army*, t_hero*> army_and_hero, t_skill_
 VA(0x004b86f0, 0xa7)
 std::string get_skill_name(t_skill_type skill)
 {
-	return get_name(t_skill(skill, k_mastery_basic)).substr(6); // without "Basic "
+	std::string name = get_name(t_skill(skill, k_mastery_basic));
+
+	return name.substr(6); // without "Basic "
 }
 
 VA(0x004b87a0, 0x280)
@@ -3239,7 +3241,7 @@ void t_adventure_frame::unlimited_move()
 {
 	if (m_selected_army != 0)
 	{
-		m_selected_army->get_creatures().change_movement(1000000);
+		m_selected_army->change_movement(1000000);
 		update_armies();
 		refresh_path();
 	}
@@ -3248,7 +3250,7 @@ void t_adventure_frame::unlimited_move()
 VA(0x004baae0, 0x1f1)
 bool t_adventure_frame::attach_replay_adventure_map()
 {
-	if (m_is_replaying)
+	if (m_is_replaying == true)
 		return true;
 	select_army(0);
 	select_town(0, true);
@@ -3309,7 +3311,7 @@ t_army* t_adventure_frame::create_army(t_adventure_object* source, t_army* army,
 		army->update_state();
 		army->place(*m_map, point);
 		update_armies();
-		if (!army->get_creatures().is_graveyard() && army->get_owner() != 0 && !army->get_owner()->is_computer())
+		if (!army->is_graveyard() && army->get_owner() != 0 && !army->get_owner()->is_computer())
 			select_army(army);
 	}
 	else if (!update_army(army))
@@ -3341,7 +3343,7 @@ bool t_adventure_frame::update_army(t_army* army)
 		return false;
 	}
 	army->update_state();
-	if (army == m_selected_army.get() && (army->get_creatures().is_graveyard() || is_empty))
+	if (army == m_selected_army.get() && (army->is_graveyard() || is_empty))
 		select_army(0);
 	update();
 	return true;
@@ -3351,29 +3353,27 @@ VA(0x004bb2c0, 0x263)
 void t_adventure_frame::refresh_path()
 {
 	if (m_selected_army != 0)
-	{
 		m_map->display_selection(m_selected_army.get());
-		if (m_selected_army != 0 && m_selected_army->get_destination().row >= 0 && m_map_window->get_object_mover() == 0)
-		{
-			if (!show_move_path())
-				return;
-
-			t_adventure_path path;
-
-			if (!m_path_finder->get_path(m_selected_army->get_destination(), path))
-			{
-				m_selected_army->set_path(path);
-				m_map->clear_path();
-				update_buttons();
-				return;
-			}
-			m_selected_army->set_path(path);
-			m_map->display_path(path, m_selected_army->get_creatures().get_movement());
-			update_buttons();
-			return;
-		}
+	if (m_selected_army == 0 || m_selected_army->get_destination().row < 0 || m_map_window->get_object_mover() != 0)
+	{
+		m_map->clear_path();
+		update_buttons();
+		return;
 	}
-	m_map->clear_path();
+	if (!show_move_path())
+		return;
+
+	t_adventure_path path;
+
+	if (!m_path_finder->get_path(m_selected_army->get_destination(), path))
+	{
+		m_selected_army->set_path(path);
+		m_map->clear_path();
+		update_buttons();
+		return;
+	}
+	m_selected_army->set_path(path);
+	m_map->display_path(path, m_selected_army->get_movement());
 	update_buttons();
 }
 
@@ -3512,10 +3512,10 @@ std::string t_adventure_frame::get_cannot_act_text() const
 VA(0x004bbc10, 0x3d)
 void disable_newer_creature_cheats()
 {
-	for (t_creature_cheat const* cheat = k_creature_cheats; cheat < k_creature_cheats + k_creature_cheat_count; cheat++)
+	for (int i = 0; i < k_creature_cheat_count; i++)
 	{
-		if (get_traits(cheat->type).expansion > get_installed_expansion())
-			enable_menu_item(cheat->menu_item, false);
+		if (get_traits(k_creature_cheats[i].type).expansion > get_installed_expansion())
+			enable_menu_item(k_creature_cheats[i].menu_item, false);
 	}
 }
 
@@ -3764,7 +3764,7 @@ bool t_adventure_frame::menu_click(int item)
 
 			if (m_selected_army != 0 && create_artifact_cheat(item, artifact))
 			{
-				m_selected_army->get_creatures().add(artifact);
+				m_selected_army->add(artifact);
 				return true;
 			}
 			if (m_selected_army != 0 && create_creature_cheat(item, *m_selected_army))
@@ -4234,15 +4234,13 @@ bool t_adventure_frame::key_down(t_key_event event)
 VA(0x004bf690, 0x2e)
 bool t_adventure_frame::key_press(char character)
 {
-	if (character == '`')
-	{
-		if (memory_window_is_open())
-			close_memory_window();
-		else
-			show_memory_window();
-		return true;
-	}
-	return t_window::key_press(character);
+	if (character != '`')
+		return t_window::key_press(character);
+	if (memory_window_is_open())
+		close_memory_window();
+	else
+		show_memory_window();
+	return true;
 }
 
 DATA(0x00a985f0)
@@ -4722,10 +4720,13 @@ void t_adventure_frame::net_adventure_event(t_counted_ptr<t_network_message> mes
 {
 	m_map->read_replay_events(*message);
 
-	t_network_event_playback* playback = dynamic_cast<t_network_event_playback*>(m_playback.get());
+	if (m_playback != 0)
+	{
+		t_network_event_playback* playback = dynamic_cast<t_network_event_playback*>(m_playback.get());
 
-	if (playback != 0)
-		playback->add_event(m_map->get_events_list().back());
+		if (playback != 0)
+			playback->add_event(m_map->get_events_list().back());
+	}
 }
 
 VA(0x004c1e90, 0x1d1)
@@ -5458,7 +5459,7 @@ void t_adventure_frame::toggle_players_as_ai(bool enabled)
 		{
 			t_player& player = m_map->get_player(i);
 
-			player.set_to_player(s_saved_players[i].is_local, s_saved_players[i].is_computer, s_saved_players[i].network_id);
+			player.set_to_player(s_saved_players[i].is_computer, s_saved_players[i].is_local, s_saved_players[i].network_id);
 		}
 	}
 }
@@ -5493,9 +5494,9 @@ t_counted_ptr<t_turn_duration_timer> t_adventure_frame::get_turn_duration_timer(
 VA(0x004c6720, 0x27)
 int t_adventure_frame::get_displayed_player_number() const
 {
-	if (m_playback != 0)
-		return m_playback->get_player_number();
-	return m_map->get_current_player_number();
+	if (m_playback == 0)
+		return m_map->get_current_player_number();
+	return m_playback->get_player_number();
 }
 
 VA(0x004c6750, 0x70)
@@ -5540,11 +5541,16 @@ void t_adventure_frame::remove_listener(t_adventure_frame_listener* listener)
 VA(0x004c68b0, 0x2e)
 void t_adventure_frame::call_listeners(void (t_adventure_frame_listener::*function)())
 {
-	t_listener_list::iterator i = m_listeners.begin();
+	t_listener_list::iterator i;
+	t_listener_list::iterator next;
 
 	// A listener may remove itself.
-	while (i != m_listeners.end())
-		((*i++)->*function)();
+	for (i = m_listeners.begin(); i != m_listeners.end(); i = next)
+	{
+		next = i;
+		next++;
+		((*i)->*function)();
+	}
 }
 
 VA(0x004c68e0, 0x7f)

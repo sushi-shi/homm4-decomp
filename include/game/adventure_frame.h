@@ -61,6 +61,7 @@ class t_win_lose_window;
 struct t_adv_map_point;
 struct t_spellbook_window_data;
 
+enum t_creature_array_window_change_type;
 enum t_expansion_version;
 enum t_direction;
 

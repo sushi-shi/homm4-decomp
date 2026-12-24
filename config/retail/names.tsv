@@ -35,6 +35,7 @@ rva	kind	unit	name
 0x1d12a0	function	clip_list	_$E15
 0x1d3900	function	-	?_Splice@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@IAEXViterator@12@AAV12@00@Z
 0x1d3940	function	-	?_Distance@std@@YAXViterator@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@1@0AAH@Z
+0x1d9140	function	-	?get_combat_actor_model@@YA?AV?$t_cached_ptr@Vt_combat_actor_model@@@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@N@Z
 0x1df530	function	-	?replace@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@IIABV12@II@Z
 0x232400	function	-	?save_game@t_combat_window@@QAE_NXZ
 0x23e940	function	-	?_Xran@?$bitset@$0FG@@std@@ABEXXZ
@@ -56,11 +57,9 @@ rva	kind	unit	name
 0x2a99e0	function	-	??_E?$t_add_1st_handler_1@PAVt_basic_dialog@@PAVt_button@@@@W7AEPAXI@Z
 0x2a9a00	function	-	??_E?$t_bound_handler_2@Vt_dialog_combat_options@@PAVt_basic_dialog@@PAVt_button@@@@W7AEPAXI@Z
 0x2b5dc0	function	-	?run_full_army_dialog@@YAXPAVt_player@@PAVt_adventure_frame@@AAVt_creature_array@@2@Z
-0x32b670	function	-	?update_class@t_hero@@QAE_NXZ
-0x32b820	function	-	?update_class@t_hero@@QAE_NPAVt_player@@@Z
-0x32bc80	function	-	?check_level@t_hero@@QAEXABVt_adventure_map@@PAVt_adventure_frame@@PAVt_player@@@Z
-0x32c420	function	-	?add_experience_level@t_hero@@QAEHXZ
-0x330d80	function	-	?learn_skill@t_hero@@QAEXABUt_skill@@@Z
+0x2bef30	function	-	?show_learned_spells@@YAXPAVt_window@@PAVt_hero@@ABUt_skill@@ABV?$vector@W4t_spell@@V?$allocator@W4t_spell@@@std@@@std@@@Z
+0x2bf1b0	function	-	?send_learned_spells@@YAXPAVt_player@@PAVt_hero@@ABUt_skill@@ABV?$vector@W4t_spell@@V?$allocator@W4t_spell@@@std@@@std@@@Z
+0x32bca0	function	-	?check_level@t_hero@@QAEXABVt_adventure_map@@PAVt_window@@PAVt_adventure_frame@@PAVt_player@@@Z
 0x348800	function	idle_processor	_$E15
 0x348960	function	idle_processor	_$E17
 0x348f80	function	-	??_Gt_idle_processor_no_delay@@UAEPAXI@Z
@@ -68,6 +67,8 @@ rva	kind	unit	name
 0x3a4f10	function	-	?get_network_manager@@YA?AV?$t_counted_ptr@Vt_network_manager@@@@XZ
 0x3a7cf0	function	-	?send@t_network_manager@@QAE_NKV?$t_counted_ptr@Vt_network_message@@@@_N1@Z
 0x3aa370	function	-	??0t_network_message@@QAE@H@Z
+0x3ad090	function	-	?show_new_class@@YAXPAVt_hero@@@Z
+0x3ad5a0	function	-	?send_new_class@@YAXPAVt_player@@PAVt_hero@@@Z
 0x3c8f10	function	-	?get_show_combat_grid@@YA_NXZ
 0x3c8f20	function	-	?get_show_combat_movement_shading@@YA_NXZ
 0x3c9080	function	-	?set_show_combat_grid@@YAX_N@Z
@@ -224,7 +225,10 @@ rva	kind	unit	name
 0x570648	data	-	__real@8@00000000000000000000
 0x5709d8	data	-	?k_subtype_count_array@?1??get_terrain_subtype_count@@YAHW4t_terrain_type@@@Z@4QBHB
 0x570e6c	data	-	__real@4@00000000000000000000
+0x578e14	data	-	__real@4@3fff8000000000000000
+0x578e40	data	-	__real@4@3ff8a3d70a3d70a3d800
 0x57a7a0	data	-	?k_ai_value_of_experience@@3MB
+0x57a8f8	data	-	__real@4@3ff8a3d70a0000000000
 0x57ac7c	data	-	??_8t_army@@7B@
 0x57ac84	data	-	??_8t_army@@7Bt_adventure_object@@@
 0x57ac90	data	-	??_8t_army@@7Bt_abstract_adv_actor@@@
@@ -252,6 +256,7 @@ rva	kind	unit	name
 0x589288	data	-	??_7t_hero@@6Bt_has_defense@@@
 0x589298	data	-	??_7t_hero@@6Bt_abstract_creature@@@
 0x589310	data	-	??_7t_hero@@6B@
+0x58941c	data	-	??_8t_hero@@7B@
 0x58c3a0	data	-	?k_material_value@@3QBHB
 0x58eb54	data	player	??_7t_player@@6Bt_counted_object@@@
 0x58eb5c	data	player	??_7t_player@@6Bt_abstract_grail_data_source@@@
@@ -351,6 +356,10 @@ rva	kind	unit	name
 0x6ba638	data	draw_terrain	_k_tile_size
 0x6ba648	data	dump_entire_map_image	_k_tile_size
 0x6bae50	data	-	?k_max_level_reached@@3Vt_external_string@@B
+0x6baec8	data	-	?_Nilrefs@?$_Tree@HHU_Kfn@?$set@HU?$less@H@std@@V?$allocator@H@2@@std@@U?$less@H@3@V?$allocator@H@3@@std@@1IA
+0x6baecc	data	-	?_Nil@?$_Tree@HHU_Kfn@?$set@HU?$less@H@std@@V?$allocator@H@2@@std@@U?$less@H@3@V?$allocator@H@3@@std@@1PAU_Node@12@A
+0x6baed0	data	-	?_Nilrefs@?$_Tree@HU?$pair@$$CBHUt_university_diploma@@@std@@U_Kfn@?$map@HUt_university_diploma@@U?$less@H@std@@V?$allocator@Ut_university_diploma@@@3@@2@U?$less@H@2@V?$allocator@Ut_university_diploma@@@2@@std@@1IA
+0x6baed4	data	-	?_Nil@?$_Tree@HU?$pair@$$CBHUt_university_diploma@@@std@@U_Kfn@?$map@HUt_university_diploma@@U?$less@H@std@@V?$allocator@Ut_university_diploma@@@3@@2@U?$less@H@2@V?$allocator@Ut_university_diploma@@@2@@std@@1PAU_Node@12@A
 0x6bdc20	data	high_scores	_k_tile_size
 0x6bdc28	data	high_scores	__Wios_init
 0x6bdc29	data	high_scores	__Ios_init

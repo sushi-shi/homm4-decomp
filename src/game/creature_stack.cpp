@@ -876,7 +876,7 @@ bool t_creature_stack::set_spell(t_spell spell, bool active)
 }
 
 VA(0x00652650, 0x5)
-int t_creature_stack::get_magic_resistance(t_player const* player, t_spell spell) const
+int t_creature_stack::get_magic_resistance(int percentage, t_spell spell) const
 {
 	return 0;
 }

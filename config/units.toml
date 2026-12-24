@@ -1323,3 +1323,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "campaign_file_ref"
 source = "src/game/campaign_file_ref.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "hero"
+source = "src/game/hero.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

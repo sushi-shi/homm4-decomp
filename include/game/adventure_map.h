@@ -42,6 +42,7 @@
 #include "uncopyable.h"
 #include "vector_set.h"
 
+class t_adv_ferry;
 class t_adv_magi_eye;
 class t_adv_obelisk;
 class t_adv_shipyard;
@@ -229,6 +230,10 @@ public:
 	void            remove(t_town* town);
 	void            remove_caravan(t_counted_ptr<t_caravan> caravan);
 	// The ones that the fewest mage guilds have.
+	void add_ferry(t_counted_const_ptr<t_adv_ferry> const& ferry);
+	// The ferries between which an army can travel.
+	std::vector<t_counted_const_ptr<t_adv_ferry> > get_ferries_in_group(t_counted_const_ptr<t_adv_ferry> ferry) const;
+	void                       remove_ferry(t_counted_const_ptr<t_adv_ferry> const& ferry);
 	std::bitset<k_spell_count> select_spells(std::bitset<k_spell_count> const& spells) const;
 	void            set_loss_condition_string(t_player_color color, std::string const& text)
 	{
@@ -293,6 +298,7 @@ public:
 		return m_campaign;
 	}
 	t_artifact_type             get_random_artifact(t_artifact_level level);
+	t_artifact_type             get_random_potion();
 	t_artifact_type             get_random_artifact(t_artifact_level const* levels, int count);
 	int get_local_player_number() const
 	{

@@ -93,7 +93,7 @@ void t_adv_shipyard::build_ship(t_town_type type)
 		t_sound_cache music = get_music_playing();
 
 		stop_music();
-		get_dialog_sound(k_dialog_sound_shrine)->play(get_sound_volume(), false, false);
+		get_dialog_sound(k_dialog_sound_shipyard)->play(get_sound_volume(), false, false);
 		if (!dialog->run_modal(false))
 		{
 			play_music(music);

@@ -53,6 +53,10 @@ public:
 	{
 		return (t_material)((*this)() % (maximum - minimum + 1) + minimum);
 	}
+	t_town_type operator()(t_town_type count)
+	{
+		return (t_town_type)((*this)() % count);
+	}
 	t_hero_class operator()(t_hero_class count)
 	{
 		return (t_hero_class)((*this)() % count);

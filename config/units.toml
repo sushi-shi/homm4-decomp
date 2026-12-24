@@ -2079,3 +2079,28 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "score_computer"
 source = "src/game/score_computer.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_medicine_wagon"
+source = "src/game/adv_medicine_wagon.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_move_booster"
+source = "src/game/adv_move_booster.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_ferry"
+source = "src/game/adv_ferry.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_temple"
+source = "src/game/adv_temple.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_shrine"
+source = "src/game/adv_shrine.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

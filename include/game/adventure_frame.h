@@ -13,6 +13,7 @@ class t_adventure_map;
 class t_adventure_map_window;
 class t_army;
 class t_button;
+class t_turn_duration_timer;
 
 enum t_game_over_result
 {
@@ -30,6 +31,7 @@ public:
 	t_adventure_map*        get_map() const;
 	t_adventure_map_window* get_map_window() const;
 	t_army*                 get_selected_army() const;
+	t_counted_ptr<t_turn_duration_timer> get_turn_duration_timer() const; // 0 without a limit
 	void                    refresh_path();
 	void                    reset_pathfinder();
 	void                    select_army(t_army* army);

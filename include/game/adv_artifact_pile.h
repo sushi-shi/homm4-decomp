@@ -1,6 +1,4 @@
-// A pile of artifacts on the adventure map. Only the teams of the players who made it know of it at first.
-//
-// Evidence: the debug map has the class.
+// A pile of artifacts on the adventure map. This header has only what the scripts of a map and the combats use.
 #ifndef ADV_ARTIFACT_PILE_H
 #define ADV_ARTIFACT_PILE_H
 
@@ -14,6 +12,8 @@
 #include "owned_adv_object.h"
 
 class t_adventure_map;
+class t_adventure_object;
+class t_artifact_list;
 class t_creature_array;
 class t_player;
 

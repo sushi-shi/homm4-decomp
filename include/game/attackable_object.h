@@ -53,6 +53,14 @@ public:
 	{
 		return m_new_damage;
 	}
+	t_abstract_combat_object*       get_object()
+	{
+		return const_cast<t_abstract_combat_object*>(get_const_object());
+	}
+	t_abstract_combat_object const* get_object() const
+	{
+		return get_const_object();
+	}
 	bool is_awake() const;
 	bool is_in_tower() const
 	{

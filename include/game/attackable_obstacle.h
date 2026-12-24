@@ -16,6 +16,11 @@ class t_stationary_combat_object;
 class t_attackable_obstacle : public t_attackable_object, public t_compound_object
 {
 public:
+	t_attackable_obstacle()
+	{
+		m_center_segment = 0;
+		m_hit_points = 0;
+	}
 	t_attackable_obstacle(t_combat_object_model_cache const& cache, int hit_points);
 
 	virtual void                            apply_damage(t_battlefield& battlefield, bool show);

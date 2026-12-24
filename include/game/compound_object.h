@@ -35,6 +35,10 @@ public:
 
 	void          enable_animation(bool enable);
 	t_map_rect_2d get_cell_rect() const;
+	std::vector<t_stationary_combat_object*> const& get_segments() const
+	{
+		return m_segments;
+	}
 	bool          is_underlay() const
 	{
 		return m_is_underlay;

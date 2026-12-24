@@ -7,6 +7,8 @@
 
 #include <string>
 
+#include "format_string.h"
+
 class t_profile_marker
 {
 public:
@@ -51,6 +53,13 @@ private:
 	unsigned long     m_start_time;
 	bool              m_is_running;
 };
+
+// Measures the rest of the block.
+//
+// Evidence: the original has __LINE__; our lines are others, so the number is written out.
+#define PROFILE_BLOCK(label, line)                                                                                       \
+	static t_profile_marker profile_marker(label, format_string("%s(%d)", __FILE__, line));                              \
+	t_profile_timer         profile_timer(profile_marker, true)
 
 void dump_profile_markers(); // shows them in the debugger, the longest time first
 void enable_profiling(bool enabled);

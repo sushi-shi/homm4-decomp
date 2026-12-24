@@ -8,6 +8,7 @@
 #include "combat_result.h"
 #include "counted_ptr.h"
 
+class t_adventure_frame;
 class t_army;
 struct t_combat_escape_data;
 class t_creature_array;
@@ -28,6 +29,9 @@ void    auto_distribute_booty(t_creature_array& creatures, t_artifact_list& arti
 void    do_necromancy(t_creature_array& losses, t_player* player, t_creature_array const& army, t_hero** hero,
                       t_creature_array& raised);
 t_hero* do_resurrection(t_creature_array& army, t_creature_array const& losses, t_creature_array& resurrected, bool unknown);
+void    post_process_apply_combat_results(t_creature_array** armies, t_player** players, t_creature_array const* losses,
+                                          t_combat_result result, t_adv_map_point const& location, t_adventure_frame* frame,
+                                          t_town* town);
 void    post_process_apply_combat_surrender(t_creature_array** armies, t_player** players, t_creature_array* losses,
                                             t_combat_result result, t_adv_map_point const& location, t_window* window,
                                             t_town* town, t_artifact_list artifacts, bool unknown, bool const* are_real_armies,
@@ -41,5 +45,6 @@ void    report_combat_results(t_creature_array** armies, t_player** players, t_c
 void    send_combat_report(t_creature_array** armies, int const* player_numbers, t_creature_array const* losses,
                            t_combat_result result, t_town const* town, t_counted_ptr<t_creature_stack> (&leaders)[2],
                            t_combat_escape_data const& escape_data);
+void    strip_artifacts(t_creature_array& army, t_artifact_list& artifacts); // takes them away from all creatures
 
 #endif

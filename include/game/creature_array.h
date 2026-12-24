@@ -134,7 +134,7 @@ public:
 	// Of one stack, in hundredths.
 	int get_max_movement(t_creature_stack const& stack, bool at_sea) const
 	{
-		return stack.get_raw_adventure_movement() * get_movement_modifier(stack, at_sea);
+		return get_movement_modifier(stack, at_sea) * stack.get_raw_adventure_movement();
 	}
 	int get_max_movement(t_creature_stack const& stack) const
 	{
@@ -142,7 +142,7 @@ public:
 	}
 	int get_movement(t_creature_stack const& stack, bool at_sea) const
 	{
-		return stack.get_raw_adventure_movement_left() * get_movement_modifier(stack, at_sea);
+		return get_movement_modifier(stack, at_sea) * stack.get_raw_adventure_movement_left();
 	}
 	int get_movement(t_creature_stack const& stack) const
 	{

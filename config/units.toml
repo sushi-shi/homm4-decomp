@@ -1633,3 +1633,13 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "dialog_full_army"
 source = "src/game/dialog_full_army.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "town_drawing"
+source = "src/game/town_drawing.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "army_list"
+source = "src/game/army_list.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

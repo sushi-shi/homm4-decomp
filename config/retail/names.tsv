@@ -1060,3 +1060,5 @@ rva	kind	unit	name
 0x2b6660	function	dialog_full_army	?bound_handler@@YA?AV?$t_handler_1@PAVt_button@@@@AAVt_dialog_full_army@?%C:\Work\game\dialog_full_army.cpp663117815@@P823@AEXPAVt_button@@@Z@Z
 0x586b94	data	-	??_7?$t_bound_handler_1@Vt_dialog_full_army@?%C:\Work\game\dialog_full_army.cpp663117815@@PAVt_button@@@@6B?$t_abstract_function_1@XPAVt_button@@@@@
 0x586ba0	data	-	??_7?$t_bound_handler_1@Vt_dialog_full_army@?%C:\Work\game\dialog_full_army.cpp663117815@@PAVt_button@@@@6Bt_counted_object@@@
+0x6d01f0	data	town_drawing	_k_tile_size
+0x6d0040	data	town_drawing	_?replacements@?1??get_replaced_buildings@@YAABV?$bitset@$0CL@@std@@W4t_town_building@@@Z@4Vt_replacement_array@?%C:\Work\game\town_drawing.cpp2768712833@@B

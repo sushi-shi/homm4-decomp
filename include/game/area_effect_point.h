@@ -22,7 +22,7 @@ enum t_area_effect_shape
 	k_area_effect_shape_inferno,
 	k_area_effect_shape_large_ranged_attack,
 
-	k_area_effect_shape_count
+	k_num_area_effect_shapes
 };
 
 class t_area_effect_point : public t_counted_object, private t_uncopyable

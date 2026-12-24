@@ -13,6 +13,8 @@
 
 #include "mini_map_renderer.h"
 
+#include <assert.h>
+
 #include <algorithm>
 #include <map>
 
@@ -245,8 +247,11 @@ namespace
 		build_color_table();
 	}
 
-	inline unsigned short get_terrain_color(t_terrain_type terrain, int subtype)
+	inline unsigned short get_terrain_color(t_terrain_type type, int subtype)
 	{
+		assert(type >= 0 && type < k_terrain_count);
+		assert(subtype >= 0 && subtype < get_terrain_subtype_count(type));
+
 		static unsigned short water_colors[2];
 		static unsigned short grass_colors[2];
 		static unsigned short rough_colors[2];
@@ -292,11 +297,13 @@ namespace
 		};
 		static t_terrain_color_table_maintainer const k_maintainer(terrain_color_table);
 
-		return terrain_color_table[terrain][subtype];
+		return terrain_color_table[type][subtype];
 	}
 
 	inline unsigned short get_player_color(t_player_color color)
 	{
+		assert(color >= 0 && color < k_player_color_count);
+
 		DATA(0x00ad3dc0)
 		static unsigned short player_color_table[k_player_color_count + 1];
 		static t_player_color_table_maintainer const k_maintainer(player_color_table);

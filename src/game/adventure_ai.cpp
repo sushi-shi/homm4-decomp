@@ -120,6 +120,7 @@ void apply_locks(t_creature_array const& army, std::bitset<t_creature_array::k_s
 } // namespace
 
 // Computers fight better on their own; against neutral armies it depends on the difficulty how well a player does.
+// Not exact: the original has the first branch right behind the conditions, ours has it at the end.
 VA(0x00479000, 0x180)
 static void set_combat_effectiveness(t_simulated_combat& combat, t_creature_array const& attacker,
                                      t_creature_array const& defender)
@@ -137,38 +138,39 @@ static void set_combat_effectiveness(t_simulated_combat& combat, t_creature_arra
 	{
 		combat.set_effectiveness(false, k_attacker_effectiveness);
 		combat.set_effectiveness(true, k_defender_effectiveness);
-		return;
-	}
-
-	float effectiveness = 0;
-
-	switch (map->get_player_difficulty())
-	{
-		case k_difficulty_novice:
-			effectiveness = 1.0f;
-			break;
-		case k_difficulty_intermediate:
-			effectiveness = 1.3f;
-			break;
-		case k_difficulty_advanced:
-			effectiveness = 1.37f;
-			break;
-		case k_difficulty_champion:
-			effectiveness = 1.44f;
-			break;
-		case k_difficulty_heroic:
-			effectiveness = 1.5f;
-			break;
-	}
-	if (attacking_player == 0)
-	{
-		combat.set_effectiveness(false, 1);
-		combat.set_effectiveness(true, effectiveness);
 	}
 	else
 	{
-		combat.set_effectiveness(true, 1);
-		combat.set_effectiveness(false, effectiveness);
+		float effectiveness = 0;
+
+		switch (map->get_player_difficulty())
+		{
+			case k_difficulty_novice:
+				effectiveness = 1.0f;
+				break;
+			case k_difficulty_intermediate:
+				effectiveness = 1.3f;
+				break;
+			case k_difficulty_advanced:
+				effectiveness = 1.37f;
+				break;
+			case k_difficulty_champion:
+				effectiveness = 1.44f;
+				break;
+			case k_difficulty_heroic:
+				effectiveness = 1.5f;
+				break;
+		}
+		if (attacking_player == 0)
+		{
+			combat.set_effectiveness(false, 1);
+			combat.set_effectiveness(true, effectiveness);
+		}
+		else
+		{
+			combat.set_effectiveness(true, 1);
+			combat.set_effectiveness(false, effectiveness);
+		}
 	}
 }
 
@@ -3661,12 +3663,12 @@ void t_creature_purchaser::calculate_dwelling_purchase_options(t_adv_dwelling co
 	t_production_option option;
 
 	option.type = dwelling.get_creature_type();
-	option.hero = 0;
+	option.building_cost = 0;
 	option.building = k_building_none;
 	option.value = t_creature(option.type, 1).ai_value();
 	option.count = dwelling.get_population();
 	option.cost = traits.cost;
-	option.building_cost = 0;
+	option.hero = 0;
 	option.cost[k_gold] = ((100 - m_discount) * option.cost[k_gold] + 50) / 100;
 	option.total_value = option.count * option.value;
 	m_options.push_back(option);
@@ -3729,10 +3731,10 @@ void t_creature_purchaser::calculate_tavern_options(t_town const& town)
 		option.hero = hero;
 		option.type = k_creature_none;
 		option.count = 1;
-		option.value = hero->ai_value() + k_hero_bonus;
-		option.total_value = option.value;
-		option.building_cost = building_cost;
+		option.total_value = hero->ai_value() + k_hero_bonus;
+		option.value = option.total_value;
 		option.cost[k_gold] = costs[i];
+		option.building_cost = building_cost;
 		option.building = k_building_tavern;
 		m_heroes.push_back(hero.get());
 		m_default_heroes.push_back(default_hero);
@@ -3838,6 +3840,7 @@ float t_creature_purchaser::query_shopping_value()
 	return result;
 }
 
+// Not exact: the original keeps `this` in EBP and `option` in EBX, ours the other way round, and other values are spilled.
 VA(0x00488a90, 0x76d)
 float t_creature_purchaser::do_best_purchase()
 {
@@ -3850,16 +3853,22 @@ float t_creature_purchaser::do_best_purchase()
 	std::vector<t_production_option>::iterator end = m_options.end();
 	int                                        day = m_map->get_day();
 
-	for (; option != end; option++)
+	while (option != end)
 	{
-		if (m_hero != 0 && option->hero != 0)
-			continue; // only one hero
+		if (m_hero != 0 && option->hero != 0) // only one hero
+		{
+			option++;
+			continue;
+		}
 
 		// Dead in retail (never read):
 		t_material_array total_cost = option->cost * option->count;
 
 		if (option->building_cost != 0 && m_has_built)
+		{
+			option++;
 			continue;
+		}
 
 		int count;
 
@@ -3875,91 +3884,92 @@ float t_creature_purchaser::do_best_purchase()
 			count = m_funds / option->cost;
 		if (count > option->count)
 			count = option->count;
-		if (count <= 0)
-			continue;
-
-		t_material_array cost = option->cost * count;
-
-		if (option->building_cost != 0)
-			cost += *option->building_cost;
-
-		float price = m_player->get_material_values().adjust_material_values(cost).get_sum();
-		t_counted_ptr<t_creature_stack> stack;
-
-		if (option->type == k_creature_none)
-			stack = option->hero;
-		else
+		if (count > 0)
 		{
-			stack = new t_creature(option->type, count);
-			stack->process_new_day(0, false, 0, day);
-		}
+			t_material_array cost = option->cost * count;
 
-		float old_value = m_army->ai_value();
-		bool  tried_empty_place = false;
+			if (option->building_cost != 0)
+				cost += *option->building_cost;
 
-		for (int i = 0; i < t_creature_array::k_size; i++)
-		{
-			t_creature_stack& place = (*m_army)[i];
-			bool              is_empty = place.get_creature_type() == k_creature_none && place.get_const_hero() == 0;
-			bool              can_add = place.can_add(option->type);
+			float price = m_player->get_material_values().adjust_material_values(cost).get_sum();
+			t_counted_ptr<t_creature_stack> stack;
 
-			if (is_empty)
-			{
-				if (tried_empty_place)
-					continue;
-				tried_empty_place = true;
-			}
-			else if (!can_add)
-			{
-				// What stands there goes to the other army.
-				if (m_other.get() == 0 || !m_other->can_add(place.get_creature_type()))
-					continue;
-			}
-
-			if (is_empty || !can_add)
-			{
-				m_army->swap(stack, i);
-
-				float value = m_army->ai_value() - old_value;
-				float rate = value / price;
-
-				if (best_index == -1 || rate > best_rate)
-				{
-					best_rate = rate;
-					best_index = i;
-					best_value = value;
-					best_option = option;
-					best_count = count;
-				}
-				m_army->swap(stack, i);
-			}
+			if (option->type == k_creature_none)
+				stack = option->hero;
 			else
 			{
-				t_counted_ptr<t_creature_stack> joined;
+				stack = new t_creature(option->type, count);
+				stack->process_new_day(0, false, 0, day);
+			}
 
-				if (place.get_const_hero() != 0)
-					joined = t_counted_ptr<t_creature_stack>(&place);
+			float old_value = m_army->ai_value();
+			bool  tried_empty_place = false;
+
+			for (int i = 0; i < t_creature_array::k_size; i++)
+			{
+				t_creature_stack& place = (*m_army)[i];
+				bool              is_empty = place.get_creature_type() == k_creature_none && place.get_const_hero() == 0;
+				bool              can_add = place.can_add(option->type);
+
+				if (is_empty)
+				{
+					if (tried_empty_place)
+						continue;
+					tried_empty_place = true;
+				}
+				else if (!can_add)
+				{
+					// What stands there goes to the other army.
+					if (m_other.get() == 0 || !m_other->can_add(place.get_creature_type()))
+						continue;
+				}
+
+				if (is_empty || !can_add)
+				{
+					m_army->swap(stack, i);
+
+					float value = m_army->ai_value() - old_value;
+					float rate = value / price;
+
+					if (best_index == -1 || rate > best_rate)
+					{
+						best_rate = rate;
+						best_index = i;
+						best_value = value;
+						best_option = option;
+						best_count = count;
+					}
+					m_army->swap(stack, i);
+				}
 				else
 				{
-					joined = place.clone();
-					joined->get_creature()->add(*stack->get_creature());
-				}
-				m_army->swap(joined, i);
+					t_counted_ptr<t_creature_stack> joined;
 
-				float value = m_army->ai_value() - old_value;
-				float rate = value / price;
+					if (place.get_const_hero() != 0)
+						joined = t_counted_ptr<t_creature_stack>(&place);
+					else
+					{
+						joined = place.clone();
+						joined->get_creature()->add(*stack->get_creature());
+					}
+					m_army->swap(joined, i);
 
-				if (best_index == -1 || rate > best_rate)
-				{
-					best_rate = rate;
-					best_index = i;
-					best_value = value;
-					best_option = option;
-					best_count = count;
+					float value = m_army->ai_value() - old_value;
+					float rate = value / price;
+
+					if (best_index == -1 || rate > best_rate)
+					{
+						best_rate = rate;
+						best_index = i;
+						best_value = value;
+						best_option = option;
+						best_count = count;
+					}
+					m_army->swap(joined, i);
 				}
-				m_army->swap(joined, i);
 			}
 		}
+		option++;
 	}
 	if (best_index == -1 || best_value <= 0)
 		return 0;
@@ -4018,6 +4028,7 @@ void t_creature_purchaser::execute_best_purchase(t_production_option* option, in
 
 // ---------------------------------------------------------------------------------------------------------------------
 
+// Not exact: the last destructor of a t_ai_army of the builder is a copy here, and a call in the original.
 VA(0x00489560, 0x390)
 float value_of_reinforcement(t_town const* town, t_creature_array const& army, t_creature_array const& other)
 {

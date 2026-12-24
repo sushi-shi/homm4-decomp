@@ -42,11 +42,12 @@ struct t_compare_creature_array_pair
 	bool operator()(std::pair<t_creature_array const*, t_creature_array const*> const& left,
 	                std::pair<t_creature_array const*, t_creature_array const*> const& right) const
 	{
-		if (left.first < right.first)
+		// Retail bug: this is the order of the two objects, not that of the armies, so a pair is never found again.
+		if (&left.first < &right.first)
 			return true;
-		if (left.first > right.first)
+		if (&left.first > &right.first)
 			return false;
-		return left.second < right.second;
+		return &left.second < &right.second;
 	}
 };
 
@@ -93,10 +94,18 @@ public:
 	float value_of_creature_swap(t_adventure_ai const& ai, t_creature_array const& left, t_creature_array const& right);
 
 private:
+	struct t_distance_point
+	{
+		int unknown_0;
+		int unknown_4;
+	};
+
+	// Nothing puts one into the map any more.
 	struct t_distance_map_info
 	{
-		std::list<t_adv_map_point> points;
-		std::list<t_adv_map_point> unknown_c;
+		std::vector<t_distance_point> points;
+		t_adv_map_point               position;
+		int                           unknown_20;
 	};
 
 	typedef std::pair<t_creature_array const*, t_creature_array const*>                     t_creature_array_pair;

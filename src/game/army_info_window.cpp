@@ -297,6 +297,11 @@ void t_army_info_window::create_text_windows()
 	m_experience_text->set_center_horizontal(true);
 }
 
+void t_army_info_window::close_click(t_button* button)
+{
+	close(true);
+}
+
 VA(0x0053e6b0, 0x3a9)
 void t_army_info_window::army_select(t_creature_info_window* window, int slot)
 {

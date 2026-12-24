@@ -195,8 +195,6 @@ rva	kind	unit	name
 0x2b66c0	data	-	?bound_handler@@YA?AV?$t_handler_2@ABUt_drag_drop_validate_data@t_creature_array_window@@AA_N@@AAVt_dialog_full_army@?%C:\Work\game\dialog_full_army.cpp663117815@@P823@AEXABUt_drag_drop_validate_data@t_creature_array_window@@AA_N@Z@Z
 0x2b67a0	function	dialog_full_army	??_E?$t_bound_handler_1@Vt_dialog_full_army@?%C:\Work\game\dialog_full_army.cpp663117815@@PAVt_button@@@@W7AEPAXI@Z
 0x2b67b0	function	dialog_full_army	??_E?$t_bound_handler_2@Vt_dialog_full_army@?%C:\Work\game\dialog_full_army.cpp663117815@@ABUt_drag_drop_validate_data@t_creature_array_window@@AA_N@@W7AEPAXI@Z
-0x2b6a60	function	-	??0t_dialog_garrison@@QAE@PAVt_adventure_frame@@@Z
-0x2b6c60	function	-	?init_dialog@t_dialog_garrison@@QAEXPAVt_army@@PAVt_ownable_garrisonable_adv_object@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@2@Z
 0x2bc150	function	-	?bound_handler@@YA?AV?$t_handler_1@PAVt_text_edit_window@@@@AAVt_impl@t_high_score_dialog@@P823@AEXPAVt_text_edit_window@@@Z@Z
 0x2bc250	function	-	??_E?$t_bound_handler_1@Vt_impl@t_high_score_dialog@@PAVt_button@@@@W7AEPAXI@Z
 0x2bc260	function	-	??_E?$t_bound_handler_2@Vt_impl@t_high_score_dialog@@PAVt_scrollbar@@H@@W7AEPAXI@Z
@@ -1596,3 +1594,13 @@ rva	kind	unit	name
 0x586918	data	-	??_7t_dialog_creature_portal@@6Bt_bitmap_layer_window@@@
 0x5868fc	data	-	??_7t_dialog_creature_portal@@6Bt_adventure_frame_listener@@@
 0x3f5cf0	function	-	??0t_recruit_dialog@@IAE@PAVt_window@@PAVt_adventure_frame@@W4t_creature_type@@HABVt_material_array@@V?$t_cached_ptr@Vt_bitmap_group@@@@H@Z
+0x6b9228	data	dialog_garrison	_k_tile_size
+0x586bc4	data	-	??_7t_dialog_garrison@@6Bt_adventure_frame_listener@@@
+0x6b9225	data	dialog_garrison	__Ios_init
+0x6b9224	data	dialog_garrison	__Wios_init
+0x2b8e50	function	dialog_garrison	??_E?$t_bound_handler_2@Vt_dialog_garrison@@ABUt_drag_drop_validate_data@t_creature_array_window@@AA_N@@W7AEPAXI@Z
+0x2b8e70	function	dialog_garrison	??_E?$t_bound_handler_1@Vt_dialog_garrison@@PAVt_button@@@@W7AEPAXI@Z
+0x2b8e90	function	dialog_garrison	??_E?$t_bound_handler_2@Vt_dialog_garrison@@PAVt_creature_array_window@@H@@W7AEPAXI@Z
+0x586be0	data	-	??_7t_dialog_garrison@@6Bt_window@@@
+0x2b8e60	function	dialog_garrison	??_E?$t_bound_handler_1@Vt_dialog_garrison@@AAUt_split_min_max_data@t_creature_array_window@@@@W7AEPAXI@Z
+0x2b8ea0	function	dialog_garrison	??_E?$t_bound_handler@Vt_dialog_garrison@@@@W7AEPAXI@Z

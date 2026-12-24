@@ -2268,9 +2268,9 @@ void t_adventure_map::stamp_object(int object_id)
 			if (is_ramp)
 			{
 				tile.change_ramp_count(1);
-				if (point.row == 0 && !footprint.is_right_edge_blocked(point, true))
+				if (point.row == 0 && !footprint.is_edge_blocked(point, true, true))
 					tile.change_ramp_open_count(true, 1);
-				if (point.column == 0 && !footprint.is_left_edge_blocked(point, true))
+				if (point.column == 0 && !footprint.is_edge_blocked(point, false, true))
 					tile.change_ramp_open_count(false, 1);
 			}
 			if (footprint.is_cell_impassable(point))
@@ -2309,7 +2309,7 @@ void t_adventure_map::stamp_object(int object_id)
 			if (footprint.is_left_edge_blocked(point, height == 0))
 				tile.change_edge_block_count(false, height == 1, 1);
 		}
-		if (is_ramp && !footprint.is_left_edge_blocked(point, true))
+		if (is_ramp && !footprint.is_edge_blocked(point, false, true))
 			tile.change_ramp_open_count(false, 1);
 	}
 	point.row = size.row;
@@ -2328,7 +2328,7 @@ void t_adventure_map::stamp_object(int object_id)
 			if (footprint.is_right_edge_blocked(point, height == 0))
 				tile.change_edge_block_count(true, height == 1, 1);
 		}
-		if (is_ramp && !footprint.is_right_edge_blocked(point, true))
+		if (is_ramp && !footprint.is_edge_blocked(point, true, true))
 			tile.change_ramp_open_count(true, 1);
 	}
 	stamp_object_height(object);
@@ -2366,13 +2366,14 @@ void t_adventure_map::unstamp_object(int object_id)
 			if (is_ramp)
 			{
 				tile.change_ramp_count(-1);
-				if (point.row == 0 && !footprint.is_right_edge_blocked(point, true))
+				if (point.row == 0 && !footprint.is_edge_blocked(point, true, true))
 					tile.change_ramp_open_count(true, -1);
-				if (point.column == 0 && !footprint.is_left_edge_blocked(point, true))
+				if (point.column == 0 && !footprint.is_edge_blocked(point, false, true))
 					tile.change_ramp_open_count(false, -1);
 			}
 			if (footprint.is_cell_impassable(point))
 			{
+				assert(!map_point.on_bridge);
 				for (int i = 0; i < 2; i++)
 				{
 					tile.change_edge_block_count(i == 1, map_point.on_bridge, -1);
@@ -2418,7 +2419,7 @@ void t_adventure_map::unstamp_object(int object_id)
 			if (footprint.is_left_edge_blocked(point, height == 0))
 				tile.change_edge_block_count(false, height == 1, -1);
 		}
-		if (is_ramp && !footprint.is_left_edge_blocked(point, true))
+		if (is_ramp && !footprint.is_edge_blocked(point, false, true))
 			tile.change_ramp_open_count(false, -1);
 	}
 	point.row = size.row;
@@ -2437,7 +2438,7 @@ void t_adventure_map::unstamp_object(int object_id)
 			if (footprint.is_right_edge_blocked(point, height == 0))
 				tile.change_edge_block_count(true, height == 1, -1);
 		}
-		if (is_ramp && !footprint.is_right_edge_blocked(point, true))
+		if (is_ramp && !footprint.is_edge_blocked(point, true, true))
 			tile.change_ramp_open_count(true, -1);
 	}
 }

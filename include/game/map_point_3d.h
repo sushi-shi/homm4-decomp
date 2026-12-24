@@ -19,10 +19,20 @@ struct t_map_point_3d : public t_map_point_2d
 	{
 	}
 
+	t_map_point_3d& operator+=(t_map_point_2d const& other)
+	{
+		t_map_point_2d::operator+=(other);
+		return *this;
+	}
 	t_map_point_3d& operator+=(t_map_point_3d const& other)
 	{
 		t_map_point_2d::operator+=(other);
 		height += other.height;
+		return *this;
+	}
+	t_map_point_3d& operator-=(t_map_point_2d const& other)
+	{
+		t_map_point_2d::operator-=(other);
 		return *this;
 	}
 	t_map_point_3d& operator-=(t_map_point_3d const& other)
@@ -62,6 +72,14 @@ struct t_map_point_3d : public t_map_point_2d
 
 	int height;
 };
+
+inline t_map_point_3d operator+(t_map_point_3d const& left, t_map_point_2d const& right)
+{
+	t_map_point_3d result = left;
+
+	result += right;
+	return result;
+}
 
 inline t_map_point_3d operator+(t_map_point_3d const& left, t_map_point_3d const& right)
 {

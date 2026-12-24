@@ -53,10 +53,10 @@ VA(0x007d6cc0, 0x63)
 void t_owned_adv_object::initialize(t_adventure_map& map)
 {
 	t_stationary_adventure_object::initialize(map);
-	if (m_initial_color != k_player_neutral)
+	if (m_initial_color != k_player_gray)
 	{
 		m_owner_number = map.get_or_add_player_number(m_initial_color);
-		m_initial_color = k_player_neutral;
+		m_initial_color = k_player_gray;
 	}
 	if (m_owner_number >= 0)
 		get_owner()->add_object(this);
@@ -85,7 +85,7 @@ void t_owned_adv_object::setup_flag_color()
 	if (m_owner_number >= 0)
 		set_flag_color(m_map->get_player(m_owner_number).get_color());
 	else
-		set_flag_color(k_player_neutral);
+		set_flag_color(k_player_gray);
 }
 
 VA(0x007d6e00, 0x4)

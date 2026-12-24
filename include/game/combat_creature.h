@@ -2,7 +2,7 @@
 //
 // Evidence: partial. The virtual functions stand in the order of the tables 0x00982430 to 0x00982540; every other declaration is
 // from the debug map, and so are the names of the short functions that have no code of their own in the executable. The members
-// come from the constructor 0x005EAF40 (the other one, 0x005EB4A0, has no name yet), from initialize (0x005EBBE0), check_influences (0x005F12F0) and read (0x005F97A0).
+// come from the constructors, from initialize (0x005EBBE0), check_influences (0x005F12F0) and read (0x005F97A0).
 // They stand in the order of the alphabet, and that is how several names were chosen; the ones that say unknown are open.
 #ifndef COMBAT_CREATURE_H
 #define COMBAT_CREATURE_H
@@ -63,6 +63,14 @@ struct t_creature_influence_bonus
 {
 	t_creature_influence_bonus();
 
+	bool is_empty() const // a new function of the game, the name is a guess
+	{
+		return abilities.size() == 0 && defense == 0 && luck == 0 && morale == 0 && movement == 0 && offense == 0 && speed == 0
+		       && spell_cost == 0 && immunities.size() == 0 && spells.size() == 0 && !is_binding && tactics_defense == 0
+		       && leadership_luck == 0 && leadership_morale == 0 && magic_resistance == 0 && tactics_offense == 0
+		       && tactics_move == 0 && tactics_speed == 0;
+	}
+
 	std::vector<t_creature_ability>        abilities;
 	int                                    defense; // the numbers from here to speed come from artifacts
 	int                                    luck;
@@ -88,10 +96,7 @@ struct t_creature_influence : public t_counted_object, public t_creature_influen
 {
 	typedef std::list< t_counted_ptr<t_creature_influence> > t_list;
 
-	t_creature_influence(t_creature_influence_bonus const& bonus, t_combat_creature* new_creature)
-		: t_creature_influence_bonus(bonus), creature(new_creature)
-	{
-	}
+	t_creature_influence(t_creature_influence_bonus const& bonus, t_combat_creature* new_creature);
 
 	t_counted_ptr<t_combat_creature> creature; // at the other end
 	t_list::iterator                 position; // of the counterpart
@@ -99,16 +104,34 @@ struct t_creature_influence : public t_counted_object, public t_creature_influen
 
 // What the computer player knows about a creature until something changes.
 //
-// Evidence: partial. clear (0x005EAEA0) and get_path_finder (0x005F7AD0).
+// Evidence: clear (0x005EAEA0) and the functions that fill the values. The names are guesses, in the order of the alphabet:
+// most of them follow the function that keeps its result here. t_ai_combat_data_cache reads the three approximate numbers
+// (0x0050C450 to 0x0050C4B0), nudge_creatures (0x005E54B0) sets the flag 0x18.
 struct t_combat_creature_ai_data
 {
-	t_combat_creature_ai_data();
+	t_combat_creature_ai_data()
+	{
+		approximate_lifespan = -1;
+		clear();
+	}
 
 	void clear();
 
-	unsigned char                       m_unknown_00[0x30];
-	t_owned_ptr<t_combat_path_finder>   m_path_finders[2];
-	unsigned char                       m_unknown_38[0x30];
+	t_combat_creature*                closest_melee_target;
+	bool                              closest_melee_target_is_valid;
+	int                               damage_done_limits[2];  // for melee and for ranged attacks; below 0 if it is not known, as below
+	int                               damage_taken_limits[2];
+	bool                              is_nudged; // a friend asks it to make room
+	int                               approximate_losses;
+	int                               approximate_first_casualty_time;
+	int                               approximate_lifespan;
+	double                            melee_value_per_hit;
+	t_owned_ptr<t_combat_path_finder> path_finders[2];
+	double                            ranged_value_per_hit;
+	double                            spellcasting_value_per_hit;
+	double                            tactics_value_per_hit;
+	double                            threat_type_weights[2];
+	double                            value_per_hit;
 };
 
 class t_combat_creature : public t_combat_actor,
@@ -120,8 +143,8 @@ public:
 	typedef std::map<t_combat_creature const* const, int> t_effect_map; // what an attack does to each creature
 
 	t_combat_creature(t_battlefield& battlefield); // for a saved game
-	t_combat_creature(t_battlefield& battlefield, t_map_point_2d const& position, t_creature_stack* stack, int place, bool defender,
-	                  t_player const* player); // the arguments are a guess
+	t_combat_creature(t_battlefield& battlefield, t_creature_stack* stack, int place, t_creature_array const* army, double scale,
+	                  bool defender);
 	virtual ~t_combat_creature();
 
 	// of t_abstract_target and t_has_defense
@@ -187,7 +210,7 @@ public:
 	virtual void                 set_alpha(t_battlefield& battlefield, int alpha);
 	virtual bool                 write(t_combat_writer& writer) const;
 
-	void                     add_creatures(int count);
+	void                     add_creatures(int hits);
 	void                     add_martyr_client(t_counted_ptr<t_combat_creature> client);
 	void                     add_movement(int amount)
 	{
@@ -234,7 +257,7 @@ public:
 	double                   get_ai_move_value(int movement) const;
 	double                   get_ai_ranged_reduction() const;
 	double                   get_ai_ranged_value_per_hit() const;
-	double                   get_ai_speed_value(int speed, int turns) const;
+	double                   get_ai_speed_value(int speed, int morale) const;
 	double                   get_ai_spellcasting_value_per_hit() const;
 	double                   get_ai_tactics_value_per_hit() const;
 	double                   get_ai_value(int damage) const;
@@ -264,12 +287,14 @@ public:
 	double                   get_defense_decrease_ai_value(double factor, bool ranged) const;
 	double                   get_defense_increase_ai_value(double factor, bool ranged) const;
 	int                      get_edge_distance(t_map_point_2d const& position) const;
-	int                      get_edge_distance(t_combat_object_base const& object) const;
+	int                      get_edge_distance(t_combat_object_base const& object) const
+	{
+		return get_edge_distance(object, get_cell_position());
+	}
 	int                      get_edge_distance(t_combat_object_base const& object, t_map_point_2d const& position) const;
 	int                      get_edge_subcell_distance(t_map_point_2d const& position) const;
-	int                      get_effect_duration(t_spell spell) const;
-	int                      get_hit_points(t_spell added) const;
-	t_map_point_2d           get_impact_point(t_map_point_2d const& start, t_map_point_2d const& end) const;
+	int                      get_hit_points(t_spell ignored_spell) const;
+	t_map_point_2d           get_impact_point(t_map_point_2d const& end, t_map_point_2d const& start) const;
 	void                     get_interfere_with_list(t_combat_creature_list& result) const;
 	void                     get_interfere_with_list(t_combat_creature_list& result, t_map_point_2d const& position,
 	                                                 t_direction direction) const;
@@ -289,30 +314,27 @@ public:
 	}
 	t_counted_ptr<t_combat_ai_melee_action> get_melee_action() const;
 	int                      get_melee_damage(t_attackable_object const& target, int distance) const;
-	void                     get_melee_effect(t_combat_creature const& target, int damage, t_effect_map& result) const;
-	void                     get_melee_effect(t_combat_creature const& target, int damage, t_effect_map& result,
+	void                     get_melee_effect(t_combat_creature const& target, int distance, t_effect_map& result) const;
+	void                     get_melee_effect(t_combat_creature const& target, int distance, t_effect_map& result,
 	                                          t_attack_angle const& angle, t_map_point_2d const& position) const;
 	void                     get_melee_exchange_effect(t_combat_creature const& target, int distance, t_effect_map& result,
 	                                                   t_attack_angle const& angle, t_map_point_2d const& position,
-	                                                   bool unknown) const;
+	                                                   bool retaliates) const;
 	void                     get_melee_exchange_effect(t_combat_creature const& target, int distance, t_effect_map& result,
-	                                                   t_attack_angle const& angle, t_map_point_2d const& position, bool unknown_1,
-	                                                   bool unknown_2, bool unknown_3) const;
+	                                                   t_attack_angle const& angle, t_map_point_2d const& position, bool retaliates,
+	                                                   bool attacker_first, bool target_first) const;
 	t_pixel_24 const&        get_message_color() const;
 	t_missile_type           get_missile_type() const;
 	int                      get_morale() const;
 	int                      get_morale_without_spells() const;
-	int                      get_new_poison() const
-	{
-		return m_new_poison;
-	}
+	int                      get_new_poison() const;
 	t_combat_path_finder&    get_path_finder(bool unknown) const;
 	bool                     get_plague_checked() const;
 	bool                     get_poison_checked() const;
 	t_map_point_3d           get_position_in_tower(t_stationary_combat_object* tower) const;
 	t_combat_cursor_mode     get_preferred_action() const;
 	int                      get_range_factor(t_map_point_2d const& target) const;
-	int                      get_ranged_damage(t_combat_creature const& target, int distance, int factor) const;
+	int                      get_ranged_damage(t_combat_creature const& target, int damage_taken, int previous_damage) const;
 	int                      get_remaining_hitpoints() const;
 	double                   get_retaliation_weight_reduction(bool ranged) const
 	{
@@ -323,7 +345,10 @@ public:
 	int                      get_spell_damage(t_combat_creature const& target, t_spell spell) const;
 	int                      get_spell_damage(t_combat_creature const& target, t_spell spell, int power) const;
 	int                      get_spell_damage(t_combat_creature const& target, t_spell spell,
-	                                          t_abstract_grail_data_source const& grail_data) const;
+	                                          t_abstract_grail_data_source const& grail_data) const
+	{
+		return get_spell_damage(target, spell, get_spell_power(spell, grail_data, -1));
+	}
 	int                      get_stoning_chance(t_combat_creature const& target) const;
 	int                      get_tactics_defense_bonus() const;
 	int                      get_tactics_move_bonus() const;
@@ -336,6 +361,10 @@ public:
 	int                      get_total_damage_low(t_attackable_object const& target, bool ranged, int distance,
 	                                              t_wall_bonus wall_bonus) const;
 	t_stationary_combat_object* get_tower() const; // on which the creature stands
+	t_direction              get_wait_direction(t_direction direction) const
+	{
+		return get_wait_direction(direction, get_cell_position());
+	}
 	t_direction              get_wait_direction(t_direction direction, t_map_point_2d const& position) const;
 	bool                     got_bad_luck() const
 	{
@@ -378,10 +407,11 @@ public:
 	void                     place_in_tower();
 	void                     place_in_tower(t_map_point_2d const& position);
 	void                     pre_action_flinch(t_combat_action_message const& message);
+	t_counted_ptr<t_playing_sound> play_sound(t_combat_actor_action_id action, bool loop) const;
 	void                     process_new_turn();
-	double                   project_interference_bonus(int count) const;
+	double                   project_interference_bonus(int damage) const;
 	int                      project_ranged_damage(t_combat_creature const& target, int& damage,
-	                                               t_combat_creature const*& attacker) const;
+	                                               t_combat_creature const*& retaliation_target) const;
 	void                     refresh_label_position(bool moved);
 	void                     remove_bodies(int count);
 	void                     remove_from_map();
@@ -482,7 +512,13 @@ private:
 	void add_influence(t_combat_creature* target, t_creature_influence_bonus const& bonus);
 	void begin_rebirth();
 	void clear_spells(t_town_type alignment, t_combat_action_message const& message);
-	bool consider_active(t_spell spell, t_spell added, t_spell removed) const;
+	// Whether the spell would be active with one spell more and one less.
+	bool consider_active(t_spell spell, t_spell added, t_spell removed) const
+	{
+		if (added == spell)
+			return true;
+		return is_active(spell) && removed != spell;
+	}
 	virtual void do_update_original_army(t_creature_array** armies);
 	int  get_damage_done_limit(bool ranged) const;
 	int  get_damage_taken_limit(bool ranged) const;
@@ -505,26 +541,26 @@ private:
 	int                                     m_added_movement;
 	int                                     m_artifact_spell_cost; // a percentage, the least of the influences
 	t_battlefield&                          m_battlefield;
-	t_map_point_2d                          m_unknown_a1c;         // or two numbers, goes into a saved game
+	int                                     m_unknown_a1c[2]; // goes into a saved game, nothing else uses it
 	bool                                    m_is_blocking;
 	int                                     m_block_chance;
 	t_cheating_state                        m_cheating_state;
-	int                                     m_creature_id; // the random numbers of the combat depend on it
+	long                                    m_creature_id; // the random numbers of the combat depend on it
 	t_spell                                 m_default_spell;
 	bool                                    m_is_defending;
 	int                                     m_defense_bonus;
-	int                                     m_unknown_a40[2]; // goes into a saved game as 8 bytes
+	float                                   m_defense_skill_bonus[2]; // of the hero, for melee and for ranged attacks
 	bool                                    m_got_bad_luck;
 	bool                                    m_got_bad_morale;
 	bool                                    m_got_good_luck;
 	bool                                    m_got_good_morale;
 	bool                                    m_has_leeched;
 	bool                                    m_has_regenerated;
-	bool                                    m_is_in_obstacle; // or in a moat; set_influence asks the cells for it
-	bool                                    m_is_influence_set;
+	bool                                    m_in_water; // or in quicksand
+	bool                                    m_influence_set;
 	t_creature_influence::t_list            m_influences_given;
 	t_creature_influence::t_list            m_influences_received;
-	int                                     m_unknown_a68; // the number after the last damage or loss
+	int                                     m_last_losses; // of resolve_damage
 	int                                     m_guardian_robe;
 	bool                                    m_abilities[k_ability_count]; // of artifacts, its own and those of others
 	bool                                    m_is_underlay;

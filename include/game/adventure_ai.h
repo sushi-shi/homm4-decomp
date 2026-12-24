@@ -2,6 +2,8 @@
 #ifndef ADVENTURE_AI_H
 #define ADVENTURE_AI_H
 
+#include <memory>
+
 #include "town_type.h"
 
 class t_adventure_ai;
@@ -38,6 +40,8 @@ private:
 	bool                        m_moving_last_army;
 };
 
+// The computer player tries changes on a copy.
+std::auto_ptr<t_creature_array> ai_copy_of_creature_array(t_creature_array const& army);
 // Gives the best creatures to one of the two armies; true if it can be done. The flag tells if anything has changed.
 bool  shuffle_armies(t_adventure_ai const& ai, t_creature_array& left, t_creature_array& right, bool& changed, bool unknown);
 float value_of_combat(t_creature_array const* attacker, t_creature_array const* defender);

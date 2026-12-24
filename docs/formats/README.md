@@ -60,7 +60,7 @@ those of `heroes4.exe`. Members that are only another name for a member are not 
 | kind | members | read by | Rust | compared |
 | --- | ---: | --- | --- | --- |
 | archive index | 9 | `t_resource_file_dir::read` 0x00801450 | `homm4-h4r` | yes |
-| `actor_sequence` | 14,450 | `t_actor_sequence_24::read` 0x0041bf80 | `homm4-image` | |
+| `actor_sequence` | 14,450 | `t_actor_sequence_24::read` 0x0041bf80 | `homm4-image` | yes |
 | `adv_object` | 2,511 | `t_adv_object_model_24::read` 0x0044d860 | `homm4-image` | |
 | `sound` | 1,061 | `t_sound_header::read` 0x0085b6c0 | `homm4-resource` | yes |
 | `combat_object` | 1,037 | `t_combat_object_model_24::read` 0x00606eb0 | `homm4-image` | |

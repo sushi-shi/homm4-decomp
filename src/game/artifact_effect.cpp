@@ -572,7 +572,7 @@ bool t_combined_effect::accept_effects(t_artifact_effect_visitor& visitor)
 //
 // Evidence: the end of the table of the switch makes retail one byte longer: the size of the address counts a byte of
 // padding.
-VA(0x0054aa20, 0x34d)
+VA(0x0054aa20, 0x34c)
 bool t_combined_effect::read(std::streambuf& stream)
 {
 	int count = get<unsigned short>(stream);

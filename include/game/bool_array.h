@@ -16,17 +16,13 @@ public:
 	t_bool_array()
 	{
 	}
-	t_bool_array(int size, bool value)
-		: std::vector<bool>(size, value)
-	{
-	}
 
 	// The array grows until it has the element.
 	VA(0x00432d10, 0x1eb)
 	bool& operator[](int index)
 	{
 		if (index >= size())
-			insert(end(), index + 1 - size(), false);
+			insert(end(), index - size() + 1, false);
 		return begin()[index];
 	}
 	bool operator[](int index) const // false for what it does not have

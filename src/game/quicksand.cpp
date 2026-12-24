@@ -74,11 +74,11 @@ void t_quicksand::on_placed()
 {
 	t_combat_footprint const& footprint = get_footprint();
 	int                       size = footprint.get_size();
-	bool const*               is_covered = footprint.get();
-	t_map_point_2d            offset;
 	t_map_point_2d            position = get_cell_position();
+	t_map_point_2d            offset;
+	bool const*               is_covered = footprint.get();
 
-	for (; offset.row < size; offset.row++)
+	for (offset.row = 0; offset.row < size; offset.row++)
 	{
 		for (offset.column = 0; offset.column < size; offset.column++)
 		{

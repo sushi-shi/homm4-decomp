@@ -96,6 +96,7 @@ t_quest_origin_site::t_quest_origin_site(t_stationary_adventure_object const& ot
 	: t_stationary_adventure_object(other), m_triggered_script(new t_script_action<k_script_sequence>),
 	  m_completion_condition(new t_script_boolean_expression<k_expression_false>)
 {
+	m_visited.reset();
 }
 
 inline t_abstract_script_boolean_expression const& t_quest_origin_site::get_completion_condition() const

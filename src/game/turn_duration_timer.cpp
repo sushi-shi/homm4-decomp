@@ -65,7 +65,11 @@ void t_turn_duration_timer::suspend(bool is_suspended)
 	if (is_suspended)
 	{
 		if (m_suspend_count++ == 0 && m_map != 0)
-			m_map->add_turn_time(m_last_time - get_time());
+		{
+			unsigned long time = get_time();
+
+			m_map->add_turn_time(m_last_time - time);
+		}
 	}
 	else if (m_suspend_count > 0)
 	{

@@ -2,6 +2,8 @@
 #ifndef RATIONAL_H
 #define RATIONAL_H
 
+#include <cassert>
+
 #include "greatest_common_divisor.h"
 
 template <class t_type>
@@ -36,8 +38,7 @@ public:
 
 	t_rational& operator+=(t_rational const& other)
 	{
-		t_type divisor = greatest_common_divisor(m_denominator, other.m_denominator);
-		t_type multiple = other.m_denominator / divisor * m_denominator;
+		t_type multiple = least_common_multiple(m_denominator, other.m_denominator);
 
 		m_numerator = multiple / m_denominator * m_numerator + multiple / other.m_denominator * other.m_numerator;
 		m_denominator = multiple;
@@ -46,8 +47,7 @@ public:
 	}
 	t_rational& operator-=(t_rational const& other)
 	{
-		t_type divisor = greatest_common_divisor(m_denominator, other.m_denominator);
-		t_type multiple = other.m_denominator / divisor * m_denominator;
+		t_type multiple = least_common_multiple(m_denominator, other.m_denominator);
 
 		m_numerator = multiple / m_denominator * m_numerator - multiple / other.m_denominator * other.m_numerator;
 		m_denominator = multiple;
@@ -65,6 +65,8 @@ public:
 	}
 	t_rational& operator/=(t_rational const& other)
 	{
+		assert(other.m_numerator != 0);
+
 		t_type divisor_1 = greatest_common_divisor(m_numerator, other.m_numerator);
 		t_type divisor_2 = greatest_common_divisor(m_denominator, other.m_denominator);
 
@@ -76,6 +78,8 @@ public:
 private:
 	void normalize()
 	{
+		assert(m_denominator != 0);
+
 		t_type divisor = greatest_common_divisor(m_numerator, m_denominator);
 
 		m_numerator /= divisor;
@@ -116,34 +120,22 @@ inline bool operator>=(t_rational<int> const& left, t_rational<int> const& right
 
 inline t_rational<int> operator+(t_rational<int> const& left, t_rational<int> const& right)
 {
-	t_rational<int> result(left);
-
-	result += right;
-	return result;
+	return t_rational<int>(left) += right;
 }
 
 inline t_rational<int> operator-(t_rational<int> const& left, t_rational<int> const& right)
 {
-	t_rational<int> result(left);
-
-	result -= right;
-	return result;
+	return t_rational<int>(left) -= right;
 }
 
 inline t_rational<int> operator*(t_rational<int> const& left, t_rational<int> const& right)
 {
-	t_rational<int> result(left);
-
-	result *= right;
-	return result;
+	return t_rational<int>(left) *= right;
 }
 
 inline t_rational<int> operator/(t_rational<int> const& left, t_rational<int> const& right)
 {
-	t_rational<int> result(left);
-
-	result /= right;
-	return result;
+	return t_rational<int>(left) /= right;
 }
 
 inline int round_down(t_rational<int> const& value)
@@ -160,15 +152,17 @@ inline int round_to_nearest(t_rational<int> const& value)
 	int result = value.numerator() / value.denominator();
 	int remainder = value.numerator() % value.denominator();
 
-	if (value.numerator() < 0)
+	if (value.numerator() >= 0)
 	{
-		if (-remainder * 2 > value.denominator())
-			result--;
+		assert(remainder >= 0);
+		if (remainder * 2 >= value.denominator())
+			result++;
 	}
 	else
 	{
-		if (remainder * 2 >= value.denominator())
-			result++;
+		assert(remainder <= 0);
+		if (-remainder * 2 > value.denominator())
+			result--;
 	}
 	return result;
 }

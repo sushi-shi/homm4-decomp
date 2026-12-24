@@ -2034,3 +2034,23 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "shroud_removers"
 source = "src/game/shroud_removers.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "path_arrow"
+source = "src/game/path_arrow.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "selection_marker"
+source = "src/game/selection_marker.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "replay_mover"
+source = "src/game/replay_mover.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adventure_treasure_map"
+source = "src/game/adventure_treasure_map.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

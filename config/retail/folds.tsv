@@ -330,6 +330,7 @@ rva	name	reason
 0x22060	?add_link@?$t_shared_array@E@@IBEXABVt_shared_ptr_base@@@Z	equal bodies and references; the copy that was kept stands in actor_sequence_cache
 0x22060	?add_link@?$t_shared_array@Ut_bitmap_row@@@@IBEXABVt_shared_ptr_base@@@Z	equal bodies and references; the copy that was kept stands in actor_sequence_cache
 0x22060	?add_link@?$t_shared_ptr@V?$t_abstract_bitmap@G@@@@IBEXABVt_shared_ptr_base@@@Z	equal bodies and references; the copy that was kept stands in actor_sequence_cache
+0x22060	?add_link@?$t_shared_ptr@V?$t_dib_section@G@@@@IBEXABVt_shared_ptr_base@@@Z	equal bodies and references; the copy that was kept stands in actor_sequence_cache
 0x22060	?add_link@?$t_shared_ptr@Vt_creature_array@@@@IBEXABVt_shared_ptr_base@@@Z	equal bodies and references; the copy that was kept stands in actor_sequence_cache
 0x225d0	??4?$vector@HV?$allocator@H@std@@@std@@QAEAAV01@ABV01@@Z	equal bodies and references; the copy that was kept stands in ai_value
 0x22990	?_Ucopy@?$vector@V?$t_shared_ptr@Vt_bitmap_layer@@@@V?$allocator@V?$t_shared_ptr@Vt_bitmap_layer@@@@@std@@@std@@IAEPAV?$t_shared_ptr@Vt_bitmap_layer@@@@PBV3@0PAV3@@Z	equal bodies and references; the copy that was kept stands in adjusted_animation_cache
@@ -747,6 +748,7 @@ rva	name	reason
 0x106ac0	??1t_artifact_effect_list@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_spell
 0x10b080	??0?$t_shared_array@E@@QAE@ABV0@@Z	equal bodies and references; the copy that was kept stands in adventure_treasure_map
 0x10b080	??0?$t_shared_array@Ut_bitmap_row@@@@QAE@ABV0@@Z	equal bodies and references; the copy that was kept stands in adventure_treasure_map
+0x10b080	??0?$t_shared_ptr@V?$t_abstract_bitmap@G@@@@QAE@ABV?$t_shared_ptr@V?$t_dib_section@G@@@@@Z	equal bodies and references; the copy that was kept stands in external_resource
 0x10b080	??0?$t_shared_ptr@Vt_adv_object_image@@@@QAE@ABV0@@Z	equal bodies and references; the copy that was kept stands in adventure_treasure_map
 0x10b680	??1?$map@Ut_creature_effect_key@t_ai_combat_data_cache@@Ut_best_damage_data@2@Vt_creature_effect_predicate@2@V?$allocator@Ut_best_damage_data@t_ai_combat_data_cache@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in ai_combat_data_cache
 0x10bf00	??1?$pair@$$CBUt_footprint_key@?%C:\Work\game\combat_footprint.cpp959732017@@Vt_combat_footprint@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in ai_combat_data_cache

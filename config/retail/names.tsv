@@ -711,6 +711,10 @@ rva	kind	unit	name
 0x58e22c	data	-	??_8t_ownable_garrisonable_adv_object@@7B@
 0x58e234	data	-	??_8t_ownable_garrisonable_adv_object@@7Bt_adventure_object@@@
 0x58e240	data	-	??_8t_ownable_garrisonable_adv_object@@7Bt_abstract_stationary_adv_object@@@
+0x58e2ec	data	-	??_7t_path_arrow@@6Bt_adv_object_map_info@@@
+0x58e32c	data	-	??_7t_path_arrow@@6B@
+0x58e468	data	-	??_8t_path_arrow@@7Bt_adventure_object@@@
+0x58e474	data	-	??_8t_path_arrow@@7Bt_abstract_stationary_adv_object@@@
 0x58eb54	data	player	??_7t_player@@6Bt_counted_object@@@
 0x58eb5c	data	player	??_7t_player@@6Bt_abstract_grail_data_source@@@
 0x58fb4c	data	-	??_7t_random_monster_base@@6Bt_adv_object_map_info@@@
@@ -744,6 +748,10 @@ rva	kind	unit	name
 0x5924c4	data	-	??_7t_increase_movement_execution_context@?%C:\Work\game\script_increase_cur_movement.cpp146017142@@6B@
 0x592554	data	-	??_7t_increase_experience_execution_context@?%C:\Work\game\script_increase_experience.cpp3127915469@@6B@
 0x593670	data	scrollbar	??_7t_scrollbar_button@?%C:\Work\game\scrollbar.cpp1417215272@@6B@
+0x593754	data	-	??_7t_selection_marker@@6Bt_adv_object_map_info@@@
+0x593794	data	-	??_7t_selection_marker@@6B@
+0x5938d0	data	-	??_8t_selection_marker@@7Bt_adventure_object@@@
+0x5938dc	data	-	??_8t_selection_marker@@7Bt_abstract_stationary_adv_object@@@
 0x593a00	data	shroud_removers	_k_ai_value
 0x593a20	data	-	??_7t_shroud_remover@@6Bt_adv_object_map_info@@@
 0x593a60	data	-	??_7t_shroud_remover@@6B@
@@ -904,6 +912,7 @@ rva	kind	unit	name
 0x6994a0	data	-	?_Nilrefs@?$_Tree@IU?$pair@$$CBIV?$t_counted_ptr@Vt_adventure_object_memory_cache@@@@@std@@U_Kfn@?$map@IV?$t_counted_ptr@Vt_adventure_object_memory_cache@@@@U?$less@I@std@@V?$allocator@V?$t_counted_ptr@Vt_adventure_object_memory_cache@@@@@3@@2@U?$less@I@2@V?$allocator@V?$t_counted_ptr@Vt_adventure_object_memory_cache@@@@@2@@std@@1IA
 0x6994a4	data	-	?_Nil@?$_Tree@IU?$pair@$$CBIV?$t_counted_ptr@Vt_adventure_object_memory_cache@@@@@std@@U_Kfn@?$map@IV?$t_counted_ptr@Vt_adventure_object_memory_cache@@@@U?$less@I@std@@V?$allocator@V?$t_counted_ptr@Vt_adventure_object_memory_cache@@@@@3@@2@U?$less@I@2@V?$allocator@V?$t_counted_ptr@Vt_adventure_object_memory_cache@@@@@2@@std@@1PAU_Node@12@A
 0x699980	data	adventure_sounds	_k_tile_size
+0x699a98	data	adventure_treasure_map	_k_tile_size
 0x699aa0	data	ai_combat_data_cache	_k_unknown_battlefield_size_4
 0x699aa8	data	ai_combat_data_cache	_k_half_battlefield_cell
 0x699ab0	data	ai_combat_data_cache	_k_unknown_battlefield_size_2
@@ -1255,6 +1264,7 @@ rva	kind	unit	name
 0x6c1708	data	-	_?$S43@?4??place@t_random_monster_base@@UAEXAAVt_adventure_map@@ABUt_adv_map_point@@@Z@4EA
 0x6c1718	data	random_monster	_k_tile_size
 0x6c18d0	data	random_town	_k_tile_size
+0x6c1970	data	replay_mover	_k_tile_size
 0x6c1a50	data	resurrection_spell	_k_text_sacrifice_client
 0x6c1a68	data	resurrection_spell	_k_text_sacrifice_are
 0x6c1a80	data	resurrection_spell	_k_text_sacrifice_is

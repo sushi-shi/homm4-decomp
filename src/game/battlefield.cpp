@@ -737,20 +737,24 @@ void t_battlefield::place_castle(t_combat_castle const& castle, std::vector<t_co
 VA(0x00562c80, 0x204)
 void t_battlefield::set_preset_passability_maps(std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > const& preset_maps)
 {
-	t_adv_map_point location = m_combat_window->get_context()->get_location();
+	t_combat_context* context = m_combat_window->get_context();
+	t_adv_map_point   location = context->get_location();
 
 	for (int i = 0; i < preset_maps.size(); i++)
 	{
 		t_counted_ptr<t_battlefield_passablity_map> map = preset_maps[i]->get_passability_map();
+		t_map_point_2d                              point;
 
-		if (map->get_size() != m_map.get_size())
+		if (m_map.get_size() != map->get_size())
 			continue;
-		for (unsigned int row = m_map.get_size(); row > 0; row--)
+		for (unsigned int row = m_map.get_size(); row-- > 0;)
 		{
-			t_map_point_2d point(row - 1, m_map.get_row_start(row - 1));
-			int            end = m_map.get_row_end(row - 1);
+			point.row = row;
+			point.column = m_map.get_row_start(row);
 
-			if (point.column != map->get_row_start(row - 1) || end != map->get_row_end(row - 1))
+			int end = m_map.get_row_end(row);
+
+			if (point.column != map->get_row_start(row) || end != map->get_row_end(row))
 				continue;
 
 			t_battlefield_cell* cell = &m_map.get(point);
@@ -1618,10 +1622,7 @@ void t_battlefield::cursor_mode_menu(t_button* button)
 		menu->add_item(k_text_mode_ranged, add_argument(handler, k_combat_cursor_mode_ranged), "");
 	if (m_acting_creature->has_ability(k_ability_strike_and_return))
 		menu->add_item(k_text_mode_strike_and_return, add_argument(handler, k_combat_cursor_mode_melee), "");
-
-	t_screen_rect rect = m_combat_window->to_client(button->get_screen_rect());
-
-	menu->open(rect.top_left());
+	menu->open(m_combat_window->to_client(button->get_screen_rect()).top_left());
 }
 
 static char const* const k_message_icon_names[k_message_icon_count]
@@ -1815,6 +1816,7 @@ VA(0x005673c0, 0x263)
 t_map_point_3d t_battlefield::compute_label_position(t_abstract_combat_object const* label, t_map_point_3d const& position) const
 {
 	t_screen_rect                        rect = label->get_rect();
+	t_screen_rect                        other_rect;
 	t_combat_object_list::const_iterator other = m_creature_labels.begin();
 	t_combat_object_list::const_iterator stop = m_creature_labels.end();
 
@@ -1830,16 +1832,10 @@ t_map_point_3d t_battlefield::compute_label_position(t_abstract_combat_object co
 
 		if (object != label)
 		{
-			t_screen_rect other_rect;
-
-			other_rect = object->get_rect();
-			other_rect += object->get_screen_position();
+			other_rect = object->get_rect() + object->get_screen_position();
 			if (intersect(rect, other_rect))
 			{
-				int offset = other_rect.bottom - rect.top + 1;
-
-				rect.top += offset;
-				rect.bottom += offset;
+				rect += t_screen_point(0, other_rect.bottom - rect.top + 1);
 				other = m_creature_labels.begin();
 				continue;
 			}
@@ -1847,9 +1843,14 @@ t_map_point_3d t_battlefield::compute_label_position(t_abstract_combat_object co
 		++other;
 	}
 
+	int             offset = top - rect.top;
+	t_rational<int> height(offset);
+
+	offset = round_toward_zero(height / get_view_ratio().y);
+
 	t_map_point_3d result = position;
 
-	result.height += round_toward_zero(t_rational<int>(top - rect.top) / get_view_ratio().y);
+	result.height += offset;
 	return result;
 }
 

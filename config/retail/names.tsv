@@ -792,6 +792,9 @@ rva	kind	unit	name
 0x6d3f60	data	map_renderer	?inner_composite_buffer@?CE@??draw_road@draw_terrain_details@@YAXVt_draw_terrain_map_adapter@t_impl@t_map_renderer@@ABUt_level_map_point_2d@@ABVt_abstract_tile@@ABV?$t_quad@H@@3AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@ABUt_screen_rect@@@Z@4Vt_composite_tile_texture@@A
 0x6d3f70	data	map_renderer	??_B?M@??draw_terrain_transitions@draw_terrain_details@@YAXVt_draw_terrain_map_adapter@t_impl@t_map_renderer@@ABUt_level_map_point_2d@@ABVt_abstract_tile@@ABV?$t_quad@H@@3AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@ABUt_screen_rect@@@Z@5M@
 0x6d3f80	data	map_renderer	?composite_buffer@?M@??draw_terrain_transitions@draw_terrain_details@@YAXVt_draw_terrain_map_adapter@t_impl@t_map_renderer@@ABUt_level_map_point_2d@@ABVt_abstract_tile@@ABV?$t_quad@H@@3AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@ABUt_screen_rect@@@Z@4Vt_composite_tile_texture@@A
+0x6d3fa0	data	map_renderer	_?instance@?1??get_shroud_texture@?%C:\Work\game\map_renderer.cpp1786729068@@YAABVt_shroud_bitmap@2@XZ@4V32@A
+0x6d3fb8	data	map_renderer	_?$S47@?1??get_margin_column_shroud_mask@?%C:\Work\game\map_renderer.cpp1786729068@@YAAAV?$t_bitmap_1d@E@2@XZ@4EA
+0x6d3fc0	data	map_renderer	_?instance@?1??get_margin_column_shroud_mask@?%C:\Work\game\map_renderer.cpp1786729068@@YAAAV?$t_bitmap_1d@E@2@XZ@4V32@A
 0x6d3fc8	data	-	??_B?1???g_default_body_ref@?$t_copy_on_write_ptr@V?$vector@Ut_isometric_map_row_data@@$D@@9@51
 0x6d3fcc	data	-	?g_default_body_ref@?$t_copy_on_write_ptr@V?$vector@Ut_isometric_map_row_data@@V?$allocator@Ut_isometric_map_row_data@@@std@@@std@@@@0V?$t_default_body_ref@V?$vector@Ut_isometric_map_row_data@@V?$allocator@Ut_isometric_map_row_data@@@std@@@std@@@copy_on_write_ptr_details@@A
 0x6d3fd0	data	-	??_B?1??compute_extents@?%C:\Work\game\image_sequence.cpp302297367@@YAXABVt_bitmap_group@@ABV?$vector@Vt_image_sequence_frame_info@@V?$allocator@Vt_image_sequence_frame_info@@@std@@@std@@AAUt_screen_rect@@2@Z@51

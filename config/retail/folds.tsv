@@ -218,6 +218,7 @@ rva	name	reason
 0x22060	?add_link@?$t_shared_array@E@@IBEXABVt_shared_ptr_base@@@Z	equal bodies and references; the copy that was kept stands in actor_sequence_cache
 0x22060	?add_link@?$t_shared_array@Ut_bitmap_row@@@@IBEXABVt_shared_ptr_base@@@Z	equal bodies and references; the copy that was kept stands in actor_sequence_cache
 0x22060	?add_link@?$t_shared_ptr@Vt_creature_array@@@@IBEXABVt_shared_ptr_base@@@Z	equal bodies and references; the copy that was kept stands in actor_sequence_cache
+0x22060	?add_link@?$t_shared_ptr@V?$t_abstract_bitmap@G@@@@IBEXABVt_shared_ptr_base@@@Z	equal bodies and references; the copy that was kept stands in actor_sequence_cache
 0x225d0	??4?$vector@HV?$allocator@H@std@@@std@@QAEAAV01@ABV01@@Z	equal bodies and references; the copy that was kept stands in ai_value
 0x22990	?_Ucopy@?$vector@V?$t_shared_ptr@Vt_bitmap_layer@@@@V?$allocator@V?$t_shared_ptr@Vt_bitmap_layer@@@@@std@@@std@@IAEPAV?$t_shared_ptr@Vt_bitmap_layer@@@@PBV3@0PAV3@@Z	equal bodies and references; the copy that was kept stands in adjusted_animation_cache
 0x23340	??1t_bitmap_group_cache@@UAE@XZ	equal bodies and references; the copy that was kept stands in adjusted_bitmap_cache
@@ -226,6 +227,7 @@ rva	name	reason
 0x23580	?construct@?$t_shared_array@Ut_bitmap_row@@@@IAEXPAUt_bitmap_row@@@Z	equal bodies and references; the copy that was kept stands in adjusted_bitmap_cache
 0x23580	?construct@?$t_shared_ptr@V?$t_dib_section@G@@@@IAEXPAV?$t_dib_section@G@@@Z	equal bodies and references; the copy that was kept stands in adjusted_bitmap_cache
 0x235b0	?assign@?$t_shared_ptr@V?$t_dib_section@G@@@@IAEXPAV?$t_dib_section@G@@ABVt_shared_ptr_base@@@Z	equal bodies and references; the copy that was kept stands in adventure_map
+0x235b0	?assign@?$t_shared_ptr@V?$t_abstract_bitmap@G@@@@IAEXPAV?$t_abstract_bitmap@G@@ABVt_shared_ptr_base@@@Z	equal bodies and references; the copy that was kept stands in adventure_map
 0x29290	??Yt_map_point_2d@@QAEAAU0@ABU0@@Z	equal bodies and references; the copy that was kept stands in abstract_adv_actor
 0x2cf60	??1?$t_owned_ptr@V?$basic_filebuf@DU?$char_traits@D@std@@@std@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adv_actor_model_cache
 0x2cf60	??1?$t_owned_ptr@V?$basic_streambuf@DU?$char_traits@D@std@@@std@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adv_actor_model_cache
@@ -695,6 +697,7 @@ rva	name	reason
 0x183060	??4?$list@V?$t_counted_ptr@Vt_window@@@@V?$allocator@V?$t_counted_ptr@Vt_window@@@@@std@@@std@@QAEAAV01@ABV01@@Z	equal bodies and references; the copy that was kept stands in battlefield
 0x183190	?_Ufill@?$vector@CV?$allocator@C@std@@@std@@IAEXPACIABC@Z	equal bodies and references; the copy that was kept stands in battlefield
 0x183190	?_Ufill@?$vector@_NV?$allocator@_N@std@@@std@@IAEXPA_NIAB_N@Z	equal bodies and references; the copy that was kept stands in battlefield
+0x18df00	?reset@?$t_owned_ptr@V?$t_memory_bitmap@E@@@@QAEXPAV?$t_memory_bitmap@E@@@Z	equal bodies and references; the copy that was kept stands in bink_wrapper
 0x18e700	??1t_bitmap_group_base@@QAE@XZ	equal bodies and references; the copy that was kept stands in bitmap_group
 0x18e950	?find@t_bitmap_group@@QBEPBVt_bitmap_layer@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	equal bodies and references; the copy that was kept stands in bitmap_group
 0x196a00	?insert@?$vector@Ut_map_margin_point_heights@t_internal_map_data@map_renderer_details@@V?$allocator@Ut_map_margin_point_heights@t_internal_map_data@map_renderer_details@@@std@@@std@@QAEXPAUt_map_margin_point_heights@t_internal_map_data@map_renderer_details@@IABU345@@Z	equal bodies and references; the copy that was kept stands in bitmap_layer
@@ -838,6 +841,7 @@ rva	name	reason
 0x3767e0	?assign@?$t_cached_ptr@Vt_sound@@@@AAEXPAVt_sound@@ABVt_cached_ptr_base@@@Z	equal bodies and references; the copy that was kept stands in battlefield
 0x387740	?insert@?$t_vector_set@PAVt_creature_stack@@U?$less@PAVt_creature_stack@@@std@@V?$allocator@PAVt_creature_stack@@@3@@@QAE?AU?$pair@PBQAVt_creature_stack@@_N@std@@ABQAVt_creature_stack@@@Z	equal bodies and references; the copy that was kept stands in map_renderer
 0x3877f0	??1?$t_abstract_bitmap@E@@UAE@XZ	equal bodies and references; the copy that was kept stands in map_renderer
+0x387e90	??4?$t_shared_ptr@V?$t_abstract_bitmap@G@@@@QAEAAV0@PAV?$t_abstract_bitmap@G@@@Z	equal bodies and references; the copy that was kept stands in adventure_map_window
 0x388ed0	?erase@?$t_vector_set@PAVt_map_renderer@@U?$less@PAVt_map_renderer@@@std@@V?$allocator@PAVt_map_renderer@@@3@@@QAEPBQAVt_map_renderer@@PBQAV2@0@Z	equal bodies and references; the copy that was kept stands in map_renderer
 0x38a3b0	?_Lower_bound@std@@YAPAHPAH0ABH0@Z	equal bodies and references; the copy that was kept stands in map_renderer
 0x394650	??0?$pair@PBDPBD@std@@QAE@ABQBD0@Z	equal bodies and references; the copy that was kept stands in memory_buffer
@@ -1049,6 +1053,7 @@ rva	name	reason
 0x441a00	??1?$t_owned_array@E@@QAE@XZ	equal bodies and references; the copy that was kept stands in metatile_map
 0x441a00	??1?$t_owned_ptr@D@@QAE@XZ	equal bodies and references; the copy that was kept stands in shared_file
 0x441a00	??1t_tile_info@t_metatile_map@@QAE@XZ	equal bodies and references; the copy that was kept stands in metatile_map
+0x441a00	??1?$t_bitmap_1d@E@?%C:\Work\game\map_renderer.cpp1786729068@@QAE@XZ	equal bodies and references; the copy that was kept stands in metatile_map
 0x4467f0	??1t_window_list@@QAE@XZ	equal bodies and references; the copy that was kept stands in simulated_combat
 0x452350	??1?$t_enum_map@W4t_ai_spell_type@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in skill_properties
 0x452350	??1?$t_enum_map@W4t_artifact_level@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in skill_properties

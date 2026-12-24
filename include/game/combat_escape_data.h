@@ -28,6 +28,19 @@ enum t_town_gate_status
 	k_town_gate_no_town
 };
 
+// Whether a side can retreat or surrender. The names are ours.
+enum t_escape_status
+{
+	k_escape_possible,
+	k_escape_not_available,
+	k_escape_object_prevents, // the object on the adventure map has a text of its own for it
+	k_escape_from_town,       // no retreat from a town, no surrender to neutral creatures
+	k_escape_town_blocked,
+	k_escape_town_blocked_by_enemy,
+	k_escape_town_too_close,
+	k_escape_no_town
+};
+
 struct t_combat_escape_data
 {
 	t_combat_escape_data();
@@ -39,9 +52,9 @@ struct t_combat_escape_data
 
 	t_adv_map_point             positions[6]; // of the towns
 	t_qualified_adv_object_type object_type;  // of the place of the combat
-	int                         unknown_6c[2];
-	int                         unknown_74[2];
-	int                         unknown_7c[2];
+	int                         gold[2]; // of the attacker and the defender
+	t_escape_status             retreat_status[2];
+	t_escape_status             surrender_status[2];
 	t_town_gate_status          town_gate_status[2]; // for the attacker and the defender
 	int                         unknown_8c[6];
 	std::string                 town_names[6];

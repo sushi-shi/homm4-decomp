@@ -223,6 +223,10 @@ public:
 		m_victory_condition_strings[color] = text;
 	}
 
+	t_adventure_object const& get_adv_object(int number) const
+	{
+		return *m_objects[number].object;
+	}
 	t_adventure_object& get_adv_object(int number)
 	{
 		return *m_objects[number].object;

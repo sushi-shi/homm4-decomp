@@ -884,6 +884,7 @@ rva	kind	unit	name
 0x699498	data	adventure_object_memory_cache	_k_tile_size
 0x6994a0	data	-	?_Nilrefs@?$_Tree@IU?$pair@$$CBIV?$t_counted_ptr@Vt_adventure_object_memory_cache@@@@@std@@U_Kfn@?$map@IV?$t_counted_ptr@Vt_adventure_object_memory_cache@@@@U?$less@I@std@@V?$allocator@V?$t_counted_ptr@Vt_adventure_object_memory_cache@@@@@3@@2@U?$less@I@2@V?$allocator@V?$t_counted_ptr@Vt_adventure_object_memory_cache@@@@@2@@std@@1IA
 0x6994a4	data	-	?_Nil@?$_Tree@IU?$pair@$$CBIV?$t_counted_ptr@Vt_adventure_object_memory_cache@@@@@std@@U_Kfn@?$map@IV?$t_counted_ptr@Vt_adventure_object_memory_cache@@@@U?$less@I@std@@V?$allocator@V?$t_counted_ptr@Vt_adventure_object_memory_cache@@@@@3@@2@U?$less@I@2@V?$allocator@V?$t_counted_ptr@Vt_adventure_object_memory_cache@@@@@2@@std@@1PAU_Node@12@A
+0x699980	data	adventure_sounds	_k_tile_size
 0x699aa0	data	ai_combat_data_cache	_k_unknown_battlefield_size_4
 0x699aa8	data	ai_combat_data_cache	_k_half_battlefield_cell
 0x699ab0	data	ai_combat_data_cache	_k_unknown_battlefield_size_2

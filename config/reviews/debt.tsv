@@ -1,2 +1,5 @@
 # Places that `homm4 debt` finds and that stay as they are. file and text are patterns (fnmatch) over the file and the shown text.
 kind	file	text	reason
+proven name	src/game/abstract_town.cpp	invalid bitset<N> position	The text stands in <bitset> of the library.
+proven name	src/game/network_session.cpp	*	Complete has no t_network_session: t_network_manager took its place, and this unit holds other functions.
+proven name	src/game/script_action_type.cpp	t_script_context	Only available() uses it, which says to an editor what a script may contain. The linker left it out.

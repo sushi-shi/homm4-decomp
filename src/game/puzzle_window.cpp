@@ -10,6 +10,7 @@
 #include "blacksmith_window.h"
 #include "blended_bitmap_window.h"
 #include "button_cache.h"
+#include "enum_operators.h"
 #include "external_string.h"
 #include "font.h"
 #include "format_string.h"
@@ -106,7 +107,7 @@ t_puzzle_window::t_puzzle_window(t_window* parent, t_adventure_frame* frame, t_p
 	t_screen_point point(0, 0);
 
 	layer = m_bitmaps->find("background");
-	new t_bitmap_layer_window(layer, point, this, true);
+	window = new t_bitmap_layer_window(layer, point, this, true);
 
 	rect = m_bitmaps->find("title")->get_rect();
 	text_window = new t_text_window(get_font(18), rect, this, "", t_pixel_24(0, 0, 0), false, false);
@@ -121,18 +122,17 @@ t_puzzle_window::t_puzzle_window(t_window* parent, t_adventure_frame* frame, t_p
 	set_help(button, shared_help, "ok");
 	button->add_hotkey(t_key_event(k_key_enter, 0));
 
-	bool has_obelisks = false;
+	bool            has_obelisks = false;
+	t_obelisk_color button_color;
 
-	for (i = 0; i < k_obelisk_color_count; i++)
+	for (button_color = static_cast<t_obelisk_color>(0); button_color < k_obelisk_color_count; enum_incr(button_color))
 	{
-		t_obelisk_color button_color = static_cast<t_obelisk_color>(i);
-
 		if (m_map->get_required_obelisks(button_color) > 0)
 		{
-			button = create_blacksmith_button(k_obelisk_color_keywords[i], m_bitmaps, this);
+			button = create_blacksmith_button(k_obelisk_color_keywords[button_color], m_bitmaps, this);
 			button->set_click_handler(add_2nd_argument(bound_handler(*this, &t_puzzle_window::obelisk_clicked), button_color));
 			button->set_help_balloon_text(k_text_obelisk);
-			set_help(button, help, k_obelisk_color_keywords[i]);
+			set_help(button, help, k_obelisk_color_keywords[button_color]);
 			has_obelisks = true;
 		}
 	}
@@ -154,7 +154,7 @@ t_puzzle_window::t_puzzle_window(t_window* parent, t_adventure_frame* frame, t_p
 	{
 		name = format_string("piece_%d", i + 1);
 		layer = m_piece_bitmaps->find(name);
-		window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+		window = new t_bitmap_layer_window(layer, point, this, true);
 		window->set_visible(false);
 		m_pieces.push_back(window);
 	}
@@ -167,11 +167,21 @@ t_puzzle_window::~t_puzzle_window()
 	delete m_fader;
 }
 
+void t_puzzle_window::reveal_picture(int count, int* order)
+{
+	for (int i = 0; i < m_pieces.size(); i++)
+	{
+		if (i < count)
+			m_pieces[i]->set_visible(true);
+		else
+			m_pieces[i]->set_visible(false);
+	}
+}
+
 VA(0x007ea2c0, 0x2ef)
 void t_puzzle_window::display_artifact_location()
 {
-	t_screen_rect rect;
-	int           i;
+	int i;
 
 	if (m_color < 0 || m_color > k_obelisk_color_count)
 		return;
@@ -181,7 +191,9 @@ void t_puzzle_window::display_artifact_location()
 	if (position.row == -1 && position.column == -1)
 		return;
 
-	rect = m_bitmaps->find("puzzle_area")->get_rect();
+	t_bitmap_layer const* area = m_bitmaps->find("puzzle_area");
+	t_screen_rect         rect = area->get_rect();
+
 	m_treasure_map = new t_adventure_treasure_map(rect, m_frame, this, position);
 	m_treasure_map->set_visible(true);
 	m_treasure_map->center_view(position);
@@ -208,8 +220,6 @@ void t_puzzle_window::display_artifact_location()
 VA(0x007ea5b0, 0x389)
 void t_puzzle_window::obelisk_clicked(t_button* button, t_obelisk_color color)
 {
-	int i;
-
 	if (color < 0 || color > k_obelisk_color_count)
 		return;
 	if (button != 0 && color == m_color)
@@ -232,15 +242,7 @@ void t_puzzle_window::obelisk_clicked(t_button* button, t_obelisk_color color)
 	if (visited >= m_map->get_required_obelisks(color))
 		display_artifact_location();
 	else
-	{
-		for (i = 0; i < m_pieces.size(); i++)
-		{
-			if (i < visible)
-				m_pieces[i]->set_visible(true);
-			else
-				m_pieces[i]->set_visible(false);
-		}
-	}
+		reveal_picture(visible, 0);
 }
 
 VA(0x007ea940, 0x2b)
@@ -256,10 +258,5 @@ VA(0x007ea970, 0x31)
 void t_puzzle_window::close_dialog()
 {
 	if (is_open())
-	{
-		if (m_treasure_map != 0)
-			m_treasure_map->close(true);
-		m_alpha = 0;
-		close(true);
-	}
+		close_click(0);
 }

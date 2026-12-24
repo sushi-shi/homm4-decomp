@@ -1,6 +1,6 @@
-// A window that shows a film, with an own sound if it has one.
+// A window that shows a film and then, if there is one, a second film again and again.
 //
-// Partial: the functions that other units call and the size, from the constructor (0x0058ca10).
+// Evidence: the constructor (0x0058ca10) and on_idle (0x0058cfe0) have the members; the names of the members are ours.
 #ifndef BINK_WINDOW_H
 #define BINK_WINDOW_H
 
@@ -12,34 +12,41 @@
 #include "screen_point.h"
 #include "window.h"
 
-class t_bink_window : public t_idle_processor, public t_window, public t_bink_wrapper
+class t_bink_window : public t_idle_processor, public t_window
 {
 public:
-	t_bink_window(t_screen_point origin, std::string name, std::string sound_name, t_window* parent, int unknown_1,
-	              bool has_sound, bool unknown_2, int unknown_3);
+	t_bink_window(t_screen_point origin, std::string name, std::string loop_name, t_window* parent, int volume,
+	              bool loops, bool has_sound_track, int sound_track);
 	virtual ~t_bink_window();
 
 	t_bink_wrapper* get_bink_wrapper()
 	{
-		return this;
+		return &m_bink_wrapper;
 	}
+	void         cleanup();
+	virtual void on_close();
+	bool         open(std::string resource_name, t_screen_point const& origin, int volume, bool loops, bool has_sound_track,
+	                  int sound_track);
+	virtual void paint(t_paint_surface& surface);
 	// The handler is called at the end of the film.
-	void set_end_handler(t_handler_1<t_window*> handler);
+	void set_end_handler(t_handler_1<t_window*> handler)
+	{
+		m_end_handler = handler;
+	}
 
 protected:
 	virtual void on_animation_end();
-	virtual void on_close();
 	virtual void on_idle();
-	virtual void paint(t_paint_surface& surface);
 
-	bool                   m_unknown_138;
+	t_bink_wrapper         m_bink_wrapper;
+	bool                   m_loops;
 	t_handler_1<t_window*> m_end_handler;
 	std::string            m_name;
-	std::string            m_sound_name;
+	std::string            m_loop_name;
 	int                    m_unknown_160;
 	t_screen_point         m_origin;
-	int                    m_unknown_16c;
-	bool                   m_unknown_170;
+	int                    m_volume;
+	bool                   m_is_first_film;
 };
 
 // False if no resource file and no folder has the film.

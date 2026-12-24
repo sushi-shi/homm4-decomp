@@ -1,0 +1,133 @@
+#include "precompiled.h"
+
+#include "password_challenge_listener.h"
+
+#include "external_string.h"
+#include "network_manager.h"
+#include "network_message.h"
+#include "simple_dialog.h"
+#include "streambuf_operators.h"
+#include "va.h"
+
+inline void t_password_challenge_listener::close_dialog()
+{
+	if (m_dialog != 0 && m_dialog->is_open())
+		m_dialog->close(true);
+}
+
+inline void t_password_challenge_listener::cancel()
+{
+	m_is_canceled = true;
+	close_dialog();
+}
+
+inline bool t_password_challenge_listener::is_finished()
+{
+	if (m_is_canceled)
+		return true;
+	for (t_entry_map::iterator entry = m_entries.begin(); entry != m_entries.end(); entry++)
+	{
+		if (!entry->second.has_answered)
+			return false;
+	}
+	return true;
+}
+
+VA(0x007d89a0, 0x120)
+t_password_challenge_listener::t_password_challenge_listener()
+{
+	m_is_canceled = false;
+	get_network_manager()->add_message_processor(this);
+}
+
+VA(0x007d8bc0, 0x160)
+t_password_challenge_listener::~t_password_challenge_listener()
+{
+	get_network_manager()->remove_message_processor(this);
+}
+
+VA(0x007d8d20, 0x11c)
+void t_password_challenge_listener::add_player(t_player_color color, unsigned long network_id, std::string const& password)
+{
+	t_entry entry;
+
+	entry.network_id = network_id;
+	entry.password = password;
+	entry.has_answered = false;
+	m_entries.insert(t_entry_map::value_type(color, entry));
+}
+
+VA(0x007d8e80, 0x15d)
+bool t_password_challenge_listener::wait_for_passwords()
+{
+	if (!is_finished())
+	{
+		m_dialog = new t_basic_dialog(0);
+		m_dialog->set_text(k_waiting_for_remote_player, k_justify_center);
+		m_dialog->add_cancel_button();
+		m_dialog->open(false);
+		m_dialog->run_modal(false);
+	}
+	return !m_is_canceled && is_finished();
+}
+
+VA(0x007d8fe0, 0x494)
+bool t_password_challenge_listener::process_message(t_counted_ptr<t_network_message> message)
+{
+	try
+	{
+		std::string password;
+
+		switch (message->get_type())
+		{
+		case k_message_password_canceled:
+			cancel();
+			break;
+		case k_message_password_entered:
+		{
+			t_player_color color = t_player_color(get<unsigned char>(*message));
+
+			*message >> password;
+
+			t_entry_map::iterator entry = m_entries.find(color);
+
+			if (entry == m_entries.end())
+				return true;
+			if (password == entry->second.password)
+			{
+				entry->second.has_answered = true;
+				if (is_finished())
+					close_dialog();
+			}
+			else
+			{
+				t_counted_ptr<t_network_message> answer = new t_network_message(k_message_wrong_password);
+
+				put<unsigned char>(*answer, color);
+				get_network_manager()->send(entry->second.network_id, answer, false, true);
+			}
+			return true;
+		}
+		case k_message_player_left:
+		{
+			unsigned long player_id = get<unsigned long>(*message);
+
+			for (t_entry_map::iterator entry = m_entries.begin(); entry != m_entries.end(); entry++)
+			{
+				if (entry->second.network_id == player_id)
+				{
+					cancel();
+					break;
+				}
+			}
+			break;
+		}
+		}
+	}
+	catch (...)
+	{
+		cancel();
+		ok_dialog(k_text_communications_failure, true, "", false);
+	}
+	return false;
+}

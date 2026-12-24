@@ -449,7 +449,7 @@ void initialize_available_portraits()
 			{
 				if (_stricmp(k_gathering_storm_portraits[i], k_portraits[j].name) == 0)
 				{
-					g_available_portraits.reset(j);
+					g_available_portraits[j] = false;
 					break;
 				}
 			}
@@ -463,7 +463,7 @@ void initialize_available_portraits()
 			{
 				if (_stricmp(k_winds_of_war_portraits[i], k_portraits[j].name) == 0)
 				{
-					g_available_portraits.reset(j);
+					g_available_portraits[j] = false;
 					break;
 				}
 			}

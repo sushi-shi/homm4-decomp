@@ -631,7 +631,7 @@ void t_combat_obstacle_placer::examine(t_map_point_2d const& point)
 
 	int number = m_battlefield.get_random(point.row, point.column, 34) % total;
 
-	for (place = weights.begin(); place != stop; ++place)
+	for (place = weights.begin(); place != stop; place++)
 	{
 		choice = *place;
 		number -= choice.weight;
@@ -641,6 +641,7 @@ void t_combat_obstacle_placer::examine(t_map_point_2d const& point)
 	place_obstacle(choice.data->name, point);
 }
 
+// Not exact: the 2002 build adds t_map_point_2d(7, 7) to the corner, and calls four more functions after find_obstruction.
 VA(0x0060A680, 0x469)
 void t_combat_obstacle_placer::execute()
 {

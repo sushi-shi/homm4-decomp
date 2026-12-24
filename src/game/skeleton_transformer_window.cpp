@@ -317,7 +317,7 @@ void t_skeleton_transformer_window::do_transform(t_creature_array* army, int ind
 		for (int i = 0; i < creature->get_backpack_count(); i++)
 			new_creature.add(creature->get_backpack_slot(i), true);
 		items[index].portrait->set_bitmap(get_creature_portrait(new_type, 52), false);
-		items[index].portrait->set_help_balloon_text(get_creature_name(new_type, new_number, false, false));
+		items[index].button->set_help_balloon_text(get_creature_name(new_type, new_number, false, false));
 		items[index].button->enable(false);
 		items[index].number->set_text(format_string("%d", new_number));
 	}

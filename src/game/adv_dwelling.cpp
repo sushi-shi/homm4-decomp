@@ -622,8 +622,10 @@ float t_adv_dwelling::ai_value(t_adventure_ai const& ai, t_creature_array const&
 	}
 	else
 	{
+		float                value;
 		t_creature_purchaser purchaser(*this, army);
-		float                value = purchaser.query_shopping_value();
+
+		value = purchaser.query_shopping_value();
 
 		if (army.ai_value() * 0.25f > value)
 			return ai.moving_last_army() ? value * 0.05f : 0.0f;

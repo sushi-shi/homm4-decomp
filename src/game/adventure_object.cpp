@@ -128,7 +128,7 @@ void t_adventure_object::place(t_adventure_map& map, t_adv_map_point const& poin
 	m_map = &map;
 	m_position = point;
 	if (m_global_id == 0)
-		m_global_id = map.get_new_global_id();
+		m_global_id = map.get_new_global_adventure_id();
 	m_map_id = map.place_object(this, point);
 	set_adventure_manager_for_memory_cache(m_map);
 
@@ -148,7 +148,7 @@ void t_adventure_object::place(t_adventure_map& map, t_adv_map_point const& poin
 
 bool t_adventure_object::preplacement(t_adventure_map& map, int player_number)
 {
-	return true;
+	return false;
 }
 
 VA(0x004f9700, 0x17)

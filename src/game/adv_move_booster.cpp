@@ -138,7 +138,6 @@ float t_adv_move_booster::ai_value(t_adventure_ai const& ai, t_creature_array co
 
 	float value = army.ai_value();
 	int   max_movement = army.get_max_movement();
-
 	float weight = days / 14.0f;
 
 	weight *= 0.3f;
@@ -185,10 +184,10 @@ void t_adv_pathfinder::activate_trigger(t_army* army, t_adv_map_point const& poi
 	}
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
-		t_creature_stack& creature = creatures[i];
+		t_creature_stack& stack = creatures[i];
 
-		if (creature.get_number() != 0)
-			creature.add_timed_bonus(stat, 1, get_type(), 7);
+		if (stack.get_number() != 0)
+			stack.add_timed_bonus(stat, 1, get_type(), 7);
 	}
 
 	t_player* player = army->get_owner();

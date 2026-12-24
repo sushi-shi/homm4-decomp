@@ -36,7 +36,7 @@ rva	kind	unit	name
 0x14de00	function	-	?get_effect@?$t_effect@Vt_combined_effect@t_artifact_prop@@$0DL@@t_artifact_prop@@UBE?AW4t_artifact_effect_type@@XZ
 0x14deb0	function	-	??_G?$t_effect@Vt_combined_effect@t_artifact_prop@@$0DL@@t_artifact_prop@@UAEPAXI@Z
 0x14e4f0	function	-	??1?$t_effect@Vt_combined_effect@t_artifact_prop@@$0DL@@t_artifact_prop@@UAE@XZ
-0x177f50	function	battlefield	?get_new_stationary_object_id@t_battlefield@@QAEJXZ
+0x177f50	function	-	?get_new_stationary_object_id@t_battlefield@@QAEJXZ
 0x17bdf0	function	-	??1t_combat_area_shader_map@@QAE@XZ
 0x17bf80	function	-	?sanctuary_ended@t_battlefield@@QAEX_N@Z
 0x182f60	function	-	??4?$list@V?$t_counted_ptr@Vt_stationary_combat_object@@@@V?$allocator@V?$t_counted_ptr@Vt_stationary_combat_object@@@@@std@@@std@@QAEAAV01@ABV01@@Z
@@ -380,6 +380,7 @@ rva	kind	unit	name
 0x57ac90	data	-	??_8t_army@@7Bt_abstract_adv_actor@@@
 0x57bc34	data	-	??_7?$t_effect@Vt_cast_once_in_combat_base@t_artifact_prop@@$0DK@@t_artifact_prop@@6B@
 0x57bc54	data	-	??_7?$t_effect@Vt_combined_effect@t_artifact_prop@@$0DL@@t_artifact_prop@@6B@
+0x57c9d0	data	attackable_obstacle	??_8t_attackable_obstacle@@7B@
 0x57d640	data	-	?prefix@?$t_resource_traits@Vt_bitmap_group_24@@@@2QBDB
 0x57e62c	data	campaign_file_header	??_7?$t_abstract_cache@Vt_cross_campaign_carryover@@@@6B@
 0x57e634	data	campaign_file_header	??_7?$t_pointer_cache@Vt_cross_campaign_carryover@@@@6B@
@@ -675,6 +676,19 @@ rva	kind	unit	name
 0x6a7080	data	combat_object_fader	_k_unknown_battlefield_size_1
 0x6a7088	data	combat_object_fader	_k_battlefield_size
 0x6a7090	data	combat_object_fader	_k_tile_size
+0x6a70a0	data	combat_object_model_cache	_?caches@?1??get_combat_object_model_cache@@YA?AVt_combat_object_model_cache@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@N@Z@4V?$map@Ut_key@?%C:\Work\game\combat_object_model_cache.cpp1946416014@@Vt_combat_object_model_cache@@U?$less@Ut_key@?%C:\Work\game\combat_object_model_cache.cpp1946416014@@@std@@V?$allocator@Vt_combat_object_model_cache@@@5@@4@A
+0x6a70b4	data	combat_object_model_cache	?_Nilrefs@?$_Tree@Ut_key@?%C:\Work\game\combat_object_model_cache.cpp1946416014@@U?$pair@$$CBUt_key@?%C:\Work\game\combat_object_model_cache.cpp1946416014@@Vt_combat_object_model_cache@@@std@@U_Kfn@?$map@Ut_key@?%C:\Work\game\combat_object_model_cache.cpp1946416014@@Vt_combat_object_model_cache@@U?$less@Ut_key@?%C:\Work\game\combat_object_model_cache.cpp1946416014@@@std@@V?$allocator@Vt_combat_object_model_cache@@@5@@4@U?$less@Ut_key@?%C:\Work\game\combat_object_model_cache.cpp1946416014@@@4@V?$allocator@Vt_combat_object_model_cache@@@4@@std@@1IA
+0x6a70b8	data	combat_object_model_cache	?_Nil@?$_Tree@Ut_key@?%C:\Work\game\combat_object_model_cache.cpp1946416014@@U?$pair@$$CBUt_key@?%C:\Work\game\combat_object_model_cache.cpp1946416014@@Vt_combat_object_model_cache@@@std@@U_Kfn@?$map@Ut_key@?%C:\Work\game\combat_object_model_cache.cpp1946416014@@Vt_combat_object_model_cache@@U?$less@Ut_key@?%C:\Work\game\combat_object_model_cache.cpp1946416014@@@std@@V?$allocator@Vt_combat_object_model_cache@@@5@@4@U?$less@Ut_key@?%C:\Work\game\combat_object_model_cache.cpp1946416014@@@4@V?$allocator@Vt_combat_object_model_cache@@@4@@std@@1PAU_Node@12@A
+0x6aeb88	data	combat_terrain_map	_?bits@?1??get_brush_terrain_bit@@YAHW4t_terrain_type@@@Z@4PAHA
+0x6aebd4	data	combat_terrain_map	_?bits@?1??get_terrain_bit@@YAHW4t_terrain_type@@@Z@4PAHA
+0x6aec20	data	combat_terrain_map	_k_unknown_battlefield_size_4
+0x6aec28	data	combat_terrain_map	_k_half_battlefield_cell
+0x6aec30	data	combat_terrain_map	_k_unknown_battlefield_size_2
+0x6aec38	data	combat_terrain_map	_k_unknown_battlefield_size_1
+0x6aec40	data	combat_terrain_map	_k_battlefield_size
+0x6aec48	data	combat_terrain_map	_k_tile_size
+0x6aec50	data	combat_terrain_map	_?is_initialized@?1??get_terrain_bit@@YAHW4t_terrain_type@@@Z@4_NA
+0x6aec51	data	combat_terrain_map	_?is_initialized@?1??get_brush_terrain_bit@@YAHW4t_terrain_type@@@Z@4_NA
 0x6af048	data	compound_object	_k_unknown_battlefield_size_4
 0x6af050	data	compound_object	_k_half_battlefield_cell
 0x6af058	data	compound_object	_k_unknown_battlefield_size_2

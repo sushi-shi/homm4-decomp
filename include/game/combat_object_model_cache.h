@@ -12,7 +12,11 @@
 
 class t_combat_object_model_cache : public t_resource_cache<t_compound_object_model>
 {
-	friend t_combat_object_model_cache get_combat_object_model_cache(std::string const& name, double scale);
+public:
+	t_combat_object_model_cache()
+	{
+	}
+	t_combat_object_model_cache(std::string const& name, double scale);
 };
 
 t_combat_object_model_cache get_combat_object_model_cache(std::string const& name, double scale);

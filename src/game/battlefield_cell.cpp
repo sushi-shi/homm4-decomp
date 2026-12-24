@@ -21,7 +21,7 @@ t_battlefield_cell::t_battlefield_cell()
 	m_has_gate = false;
 	m_is_obstacle_allowed = true;
 	m_is_obscured = false;
-	m_unknown_1_6 = false;
+	m_is_bridge = false;
 }
 
 VA(0x00583910, 0xd9)

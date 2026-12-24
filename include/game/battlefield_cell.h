@@ -51,6 +51,11 @@ public:
 	}
 	bool is_blocked(t_combat_object_base const* object) const;
 	bool is_blocked(t_combat_object_base const* object, t_combat_object_base const* other_object) const;
+	// A bridge over the ditch of a castle, which counts as grass. The meaning comes from get_terrain_flags (0x006253E0).
+	bool is_bridge() const
+	{
+		return m_is_bridge;
+	}
 	bool is_quicksand() const
 	{
 		return m_is_quicksand;
@@ -72,7 +77,7 @@ private:
 	bool                   m_has_gate            : 1;
 	bool                   m_is_obstacle_allowed : 1;
 	bool                   m_is_obscured         : 1;
-	bool                   m_unknown_1_6         : 1;
+	bool                   m_is_bridge           : 1;
 	t_combat_object_list   m_objects;
 	t_combat_creature_list m_threats; // the creatures that can strike who stands here
 };

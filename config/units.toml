@@ -1632,3 +1632,13 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "attackable_object"
 source = "src/game/attackable_object.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "combat_object_model_cache"
+source = "src/game/combat_object_model_cache.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "combat_terrain_map"
+source = "src/game/combat_terrain_map.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

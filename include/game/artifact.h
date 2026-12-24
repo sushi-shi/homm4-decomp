@@ -11,14 +11,9 @@
 #include <string>
 #include <vector>
 
+#include "artifact_effect.h"
 #include "artifact_type.h"
 #include "counted_ptr.h"
-
-class t_artifact_effect;
-
-class t_artifact_effect_list : public std::vector<t_counted_ptr<t_artifact_effect> >
-{
-};
 
 class t_artifact
 {

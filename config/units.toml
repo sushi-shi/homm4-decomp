@@ -2059,3 +2059,13 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "unit_1e8870"
 source = "src/game/combat_area_shader_map.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "combat_creature_icon"
+source = "src/game/combat_creature_icon.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_1fe9e0"
+source = "src/game/combat_grid_colors.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

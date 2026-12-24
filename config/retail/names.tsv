@@ -147,7 +147,6 @@ rva	kind	unit	name
 0x1e8860	function	-	??_Et_combat_area_shader@@W7AEPAXI@Z
 0x1e9ad0	function	-	??_Gt_combat_context_coliseum@@UAEPAXI@Z
 0x1fae80	function	-	?has_area_effect_attack@t_combat_creature@@QBE_NXZ
-0x1ff120	function	-	?get_combat_grid_colors@@YAABUt_combat_grid_colors@@W4t_terrain_type@@_N@Z
 0x200e00	function	combat_label	_$E45
 0x200e10	function	combat_label	_$E42
 0x203690	function	-	??Rt_combat_random_number_generator@@QAEHHHH@Z
@@ -221,6 +220,7 @@ rva	kind	unit	name
 0x2a0900	function	-	??_E?$t_bound_handler@Vt_cinematic_window@@@@W7AEPAXI@Z
 0x2a0910	function	-	??_E?$t_bound_handler_1@Vt_cinematic_window@@PAVt_window@@@@W7AEPAXI@Z
 0x2a2210	function	-	??_E?$t_handler_base_2@PAVt_creature_select_window@@PAVt_creature_stack@@@@W7AEPAXI@Z
+0x2a2940	function	-	??0t_dialog_combat_creature@@QAE@PBVt_combat_creature@@V?$t_counted_ptr@Vt_battlefield@@@@ABUt_screen_point@@PAVt_window@@ABUt_screen_rect@@@Z
 0x2a97a0	function	-	?bound_handler@@YA?AV?$t_handler_2@PAVt_basic_dialog@@PAVt_button@@@@AAVt_dialog_combat_options@@P82@AEXPAVt_basic_dialog@@PAVt_button@@@Z@Z
 0x2a9800	function	-	?add_1st_argument@@YA?AV?$t_handler_1@PAVt_button@@@@V?$t_handler_2@PAVt_basic_dialog@@PAVt_button@@@@PAVt_basic_dialog@@@Z
 0x2a98c0	function	-	??_G?$t_bound_handler_2@Vt_dialog_combat_options@@PAVt_basic_dialog@@PAVt_button@@@@UAEPAXI@Z
@@ -1081,12 +1081,20 @@ rva	kind	unit	name
 0x6a6df0	data	combat_creature	_k_unknown_battlefield_size_1
 0x6a6df8	data	combat_creature	_k_battlefield_size
 0x6a6e00	data	combat_creature	_k_tile_size
+0x6a6e08	data	combat_creature_icon	_k_unknown_battlefield_size_4
+0x6a6e10	data	combat_creature_icon	_k_half_battlefield_cell
+0x6a6e18	data	combat_creature_icon	_k_unknown_battlefield_size_2
+0x6a6e20	data	combat_creature_icon	_k_unknown_battlefield_size_1
+0x6a6e28	data	combat_creature_icon	_k_battlefield_size
+0x6a6e30	data	combat_creature_icon	_k_tile_size
 0x6a6e68	data	combat_footprint	_?footprints@?1??get_footprint_overlap@@YAABVt_combat_footprint@@HH@Z@4V?$map@Ut_footprint_key@?%C:\Work\game\combat_footprint.cpp959732017@@Vt_combat_footprint@@U?$less@Ut_footprint_key@?%C:\Work\game\combat_footprint.cpp959732017@@@std@@V?$allocator@Vt_combat_footprint@@@5@@std@@A
 0x6a6e80	data	combat_footprint	_?footprints@?1??get_combat_footprint@@YAABVt_combat_footprint@@H@Z@4V?$map@HVt_combat_footprint@@U?$less@H@std@@V?$allocator@Vt_combat_footprint@@@3@@std@@A
 0x6a6e94	data	combat_footprint	?_Nilrefs@?$_Tree@HU?$pair@$$CBHVt_combat_footprint@@@std@@U_Kfn@?$map@HVt_combat_footprint@@U?$less@H@std@@V?$allocator@Vt_combat_footprint@@@3@@2@U?$less@H@2@V?$allocator@Vt_combat_footprint@@@2@@std@@1IA
 0x6a6e98	data	combat_footprint	?_Nil@?$_Tree@HU?$pair@$$CBHVt_combat_footprint@@@std@@U_Kfn@?$map@HVt_combat_footprint@@U?$less@H@std@@V?$allocator@Vt_combat_footprint@@@3@@2@U?$less@H@2@V?$allocator@Vt_combat_footprint@@@2@@std@@1PAU_Node@12@A
 0x6a6e9c	data	combat_footprint	?_Nilrefs@?$_Tree@Ut_footprint_key@?%C:\Work\game\combat_footprint.cpp959732017@@U?$pair@$$CBUt_footprint_key@?%C:\Work\game\combat_footprint.cpp959732017@@Vt_combat_footprint@@@std@@U_Kfn@?$map@Ut_footprint_key@?%C:\Work\game\combat_footprint.cpp959732017@@Vt_combat_footprint@@U?$less@Ut_footprint_key@?%C:\Work\game\combat_footprint.cpp959732017@@@std@@V?$allocator@Vt_combat_footprint@@@5@@4@U?$less@Ut_footprint_key@?%C:\Work\game\combat_footprint.cpp959732017@@@4@V?$allocator@Vt_combat_footprint@@@4@@std@@1IA
 0x6a6ea0	data	combat_footprint	?_Nil@?$_Tree@Ut_footprint_key@?%C:\Work\game\combat_footprint.cpp959732017@@U?$pair@$$CBUt_footprint_key@?%C:\Work\game\combat_footprint.cpp959732017@@Vt_combat_footprint@@@std@@U_Kfn@?$map@Ut_footprint_key@?%C:\Work\game\combat_footprint.cpp959732017@@Vt_combat_footprint@@U?$less@Ut_footprint_key@?%C:\Work\game\combat_footprint.cpp959732017@@@std@@V?$allocator@Vt_combat_footprint@@@5@@4@U?$less@Ut_footprint_key@?%C:\Work\game\combat_footprint.cpp959732017@@@4@V?$allocator@Vt_combat_footprint@@@4@@std@@1PAU_Node@12@A
+0x6a6f5c	data	unit_1fe9e0	__Wios_init
+0x6a6f5d	data	unit_1fe9e0	__Ios_init
 0x6a6f80	data	combat_label	_?status_caches@?6??set_creature@t_combat_label@@AAEXPBVt_combat_creature@@W4t_player_color@@N@Z@4V?$map@NVt_bitmap_group_cache@@U?$less@N@std@@V?$allocator@Vt_bitmap_group_cache@@@3@@std@@A
 0x6a6f90	data	combat_label	_?caches_by_scale@?1??set_creature@t_combat_label@@AAEXPBVt_combat_creature@@W4t_player_color@@N@Z@4V?$map@NUt_bitmap_array@?%C:\Work\game\combat_label.cpp3212816307@@U?$less@N@std@@V?$allocator@Ut_bitmap_array@?%C:\Work\game\combat_label.cpp3212816307@@@4@@std@@A
 0x6a6fa8	data	combat_label	_k_unknown_battlefield_size_4

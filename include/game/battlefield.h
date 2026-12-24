@@ -21,6 +21,7 @@
 #include "combat_object_list.h"
 #include "counted_object.h"
 #include "counted_ptr.h"
+#include "creature_type.h"
 #include "combat_random_number_generator.h"
 #include "creature_type.h"
 #include "difficulty.h"
@@ -48,6 +49,7 @@ class t_combat_spell;
 class t_combat_window;
 class t_creature_array;
 class t_mouse_window;
+class t_player;
 class t_stationary_combat_object;
 class t_window;
 
@@ -95,6 +97,8 @@ enum t_combat_state
 	k_combat_state_player_turn = 2,
 	k_combat_state_action = 5
 };
+
+typedef std::list<t_counted_ptr<t_stationary_combat_object> > t_stationary_combat_object_list;
 
 class t_battlefield : public t_counted_object, public t_idle_processor
 {
@@ -176,6 +180,11 @@ public:
 	int                                 compute_terrain_height(t_map_point_2d const& position) const; // in parts of a cell
 	int                                 compute_terrain_height(t_map_point_2d const& position, t_map_point_2d const& size) const;
 	t_combat_creature*                  get_acting_creature() const;
+	t_combat_creature_list              get_area_targets(t_map_point_2d const& point, int radius, bool is_fire) const;
+	t_creature_array**                  get_armies()
+	{
+		return m_armies;
+	}
 	int                                 get_active_creature_count(bool defender) const;
 	t_creature_array&                   get_army(bool defender) const;
 	void                                get_berserk_targets(t_combat_creature const& creature, t_combat_creature_list& result) const;
@@ -225,6 +234,10 @@ public:
 	long                                get_new_battlefield_id();
 	t_mouse_window*                     get_new_cursor(t_screen_point point);
 	t_player_color                      get_player_color(bool defender) const;
+	t_player**                          get_players()
+	{
+		return m_players;
+	}
 	// New functions of the game, the name is a guess. Both players of a network game get the same numbers.
 	long                                get_random_seed() const
 	{
@@ -295,6 +308,8 @@ public:
 	{
 		return m_objects.end();
 	}
+	bool                                off_map(int size, t_map_point_2d const& position) const;
+	bool                                off_map(t_combat_object_base const& object, t_map_point_2d const& position) const;
 	void                                place_object(t_counted_ptr<t_abstract_combat_object> object, t_map_point_3d const& position);
 	void                                place_object(t_counted_ptr<t_abstract_combat_object> object, t_map_point_2d const& position);
 	void                                preload(t_combat_actor& actor, t_combat_actor_action_id action, t_direction direction);
@@ -332,6 +347,14 @@ public:
 	                                                       t_spell spell, t_combat_action_message const& message);
 	void                                start_pre_action_animation(t_combat_creature& creature, t_spell spell,
 	                                                               t_combat_action_message const& message);
+	t_stationary_combat_object_list::const_iterator stationary_objects_begin() const
+	{
+		return m_stationary_objects.begin();
+	}
+	t_stationary_combat_object_list::const_iterator stationary_objects_end() const
+	{
+		return m_stationary_objects.end();
+	}
 	t_screen_point                      subcell_to_screen_point(t_map_point_3d const& position) const;
 	void                                unstamp(t_abstract_combat_object* object, t_combat_footprint const& footprint,
 	                                            t_map_point_2d const& position);
@@ -340,7 +363,9 @@ public:
 	bool                                write(std::streambuf& stream) const;
 
 private:
-	unsigned char                                 m_unknown_024[0x50 - 0x24];
+	unsigned char                                 m_unknown_024[0x2c - 0x24];
+	t_creature_array*                             m_armies[2];
+	unsigned char                                 m_unknown_034[0x50 - 0x34];
 	int                                           m_base_height;
 	unsigned char                                 m_unknown_054[0x68 - 0x54];
 	t_isometric_map<t_battlefield_cell>           m_map;
@@ -359,7 +384,8 @@ private:
 	int                                           m_next_stationary_object_id;
 	unsigned char                                 m_unknown_440[0x448 - 0x440];
 	t_combat_object_list                          m_objects; // those with a smaller depth stand behind
-	unsigned char                                 m_unknown_454[0x470 - 0x454];
+	unsigned char                                 m_unknown_454[0x468 - 0x454];
+	t_player*                                     m_players[2];
 	t_combat_escape_data const*                   m_escape_data;
 	unsigned char                                 m_unknown_474[0x4e0 - 0x474];
 	t_counted_ptr<t_combat_spell>                 m_spell; // that the player casts now
@@ -367,7 +393,8 @@ private:
 	t_combat_state                                m_state;
 	unsigned char                                 m_unknown_504[0x524 - 0x504];
 	t_battlefield_window*                         m_window; // 0 if the player does not watch
-	unsigned char                                 m_unknown_528[0x540 - 0x528];
+	unsigned char                                 m_unknown_528[0x534 - 0x528];
+	t_stationary_combat_object_list               m_stationary_objects;
 };
 
 t_direction get_direction(t_combat_object_base const& object, t_map_point_2d position, t_combat_object_base const& target,

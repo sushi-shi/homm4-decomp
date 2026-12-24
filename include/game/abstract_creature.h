@@ -73,6 +73,10 @@ public:
 	virtual t_artifact remove_backpack(int index) = 0;
 
 	bool  can_cast_spells() const;
+	float get_damage_modifier(t_has_defense const& target, bool ranged) const
+	{
+		return get_damage_modifier(target, ranged, get_offense(ranged));
+	}
 	float get_damage_modifier(t_has_defense const& defender, bool ranged, float attack_factor) const;
 	int   get_range_effect(int range, bool behind_wall) const;
 

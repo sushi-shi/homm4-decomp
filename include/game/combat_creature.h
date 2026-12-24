@@ -396,6 +396,7 @@ public:
 		return m_got_good_luck;
 	}
 	bool                     got_good_morale() const;
+	bool                     has_area_effect_attack() const;
 	bool                     has_damage_spells() const;
 	bool                     has_leeched() const
 	{
@@ -634,6 +635,16 @@ private:
 	int                                     m_terrain_bonus; // of the defense, 25 on the native terrain
 	bool                                    m_waiting;
 };
+
+inline void t_combat_creature::get_interfere_with_list(t_combat_creature_list& result) const
+{
+	get_interfere_with_list(result, get_cell_position(), get_current_direction());
+}
+
+inline void t_combat_creature::get_interfered_by_list(t_combat_creature_list& result) const
+{
+	get_interfered_by_list(result, get_cell_position());
+}
 
 // What the effects are worth to a side.
 double get_total_weight(t_combat_creature::t_effect_map const& effects, bool defender);

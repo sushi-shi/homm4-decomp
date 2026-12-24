@@ -9,6 +9,8 @@
 
 class t_combat_creature;
 
+bool threatens_enemies(t_combat_creature const& creature);
+
 class t_combat_ai
 {
 public:

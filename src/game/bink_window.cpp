@@ -36,8 +36,8 @@ t_bink_window::t_bink_window(t_screen_point origin, std::string name, std::strin
 {
 	m_loops = loops;
 	m_volume = volume;
-	m_origin = origin;
 	m_is_first_film = true;
+	m_origin = origin;
 	m_end_handler = 0;
 	init(t_screen_rect(origin.x, origin.y, origin.x, origin.y));
 

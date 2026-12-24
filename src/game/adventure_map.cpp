@@ -1435,10 +1435,10 @@ void t_adventure_map::write(std::streambuf& stream, t_progress_handler* handler,
 	header.size = m_tiles.get_size();
 	header.map_name = get_map_name();
 	header.player_count = get_map_difficulty();
-	header.difficulty = m_difficulty;
+	header.difficulty = get_player_difficulty();
 	header.description = get_map_description();
-	header.guards_can_move = m_guards_can_move;
-	header.is_network_game = get_network_manager()->is_active();
+	header.guards_can_move = guards_can_move();
+	header.is_network_game = is_network();
 	header.unknown_a8 = m_turn_duration_index;
 	header.unknown_b0 = m_expansion;
 	header.unknown_20 = m_loss_condition;
@@ -1461,7 +1461,9 @@ void t_adventure_map::write(std::streambuf& stream, t_progress_handler* handler,
 		header.alignments[(*player)->get_color()] = (*player)->get_alignment();
 		header.teams[(*player)->get_color()] = (*player)->get_team();
 	}
-	handler->set_maximum((get_vertex_count(header.size, header.level_count) + m_objects.size()) * k_progress_per_object);
+	int vertex_count = get_vertex_count(header.size, header.level_count);
+
+	handler->set_maximum((vertex_count + m_objects.size()) * k_progress_per_object);
 	::write(stream, header);
 	put<char>(stream, m_current_player);
 	put<char>(stream, m_local_player);

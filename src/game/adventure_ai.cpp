@@ -2356,28 +2356,30 @@ void t_adventure_ai::process_guarding_army(t_army& army)
 					army.set_path(path);
 					break;
 				}
-				continue;
 			}
-			if (army.get_living_hero_count() == 0)
-				continue;
-
-			t_creature_array* garrison = object->get_creature_array();
-
-			if (garrison != 0 && army.get_living_hero_count() != 0 && !garrison->empty()
-			        && !should_neutral_army_attack(army, *garrison)
-			    || path_finder.get_existing_data(point).enemy_near)
-				continue;
-			if (dynamic_cast<t_owned_adv_object*>(object) == 0)
-				continue;
-
-			t_adventure_path path;
-
-			if (path_finder.get_path(point, path))
+			else
 			{
-				is_attacking = true;
-				enemy_player = object->get_owner();
-				army.set_path(path);
-				break;
+				if (army.get_living_hero_count() == 0)
+					continue;
+
+				t_creature_array* garrison = object->get_creature_array();
+
+				if (garrison != 0 && army.get_living_hero_count() != 0 && !garrison->empty()
+				        && !should_neutral_army_attack(army, *garrison)
+				    || path_finder.get_existing_data(point).enemy_near)
+					continue;
+				if (dynamic_cast<t_owned_adv_object*>(object) == 0)
+					continue;
+
+				t_adventure_path path;
+
+				if (path_finder.get_path(point, path))
+				{
+					is_attacking = true;
+					enemy_player = object->get_owner();
+					army.set_path(path);
+					break;
+				}
 			}
 		}
 	}
@@ -2393,22 +2395,24 @@ void t_adventure_ai::process_guarding_army(t_army& army)
 		path_finder.clear();
 		if (m_map.is_game_over() || army.is_graveyard() || army.empty())
 			return;
-
-		// Then it goes back to its place.
-		t_adventure_path       path;
-		t_adv_map_point const& start = army.get_initial_location();
-
-		if (path_finder.get_path(start, path))
+		else
 		{
-			army.set_path(path);
+			// Then it goes back to its place.
+			t_adventure_path       path;
+			t_adv_map_point const& start = army.get_initial_location();
 
-			t_counted_ptr<t_army_mover> back_mover = new t_army_mover(army.get_map_window(), &army, true, 0);
+			if (path_finder.get_path(start, path))
+			{
+				army.set_path(path);
 
-			while (!back_mover->is_done())
-				process_message();
+				t_counted_ptr<t_army_mover> back_mover = new t_army_mover(army.get_map_window(), &army, true, 0);
+
+				while (!back_mover->is_done())
+					process_message();
+			}
+			if (army.get_position() != start)
+				army.t_adventure_object::move(start);
 		}
-		if (army.get_position() != start)
-			army.t_adventure_object::move(start);
 	}
 }
 

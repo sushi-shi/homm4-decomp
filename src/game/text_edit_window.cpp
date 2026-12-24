@@ -40,7 +40,7 @@ void t_caret_window::set_color(t_pixel_24 color)
 t_caret_window::t_caret_window(t_screen_rect const& rect, t_window* parent, t_pixel_24 const& color)
 	: t_window(rect, k_transparent, parent), t_idle_processor(0, 500), m_color(color)
 {
-	m_is_shown = true;
+	m_is_shown = 1;
 }
 
 VA(0x00884bf0, 0x18)

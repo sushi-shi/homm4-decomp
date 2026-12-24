@@ -27,7 +27,7 @@ public:
 	void get_owner_names(std::vector<std::string>& names) const;
 	bool read(std::streambuf& stream);
 	void remove_owner_name(std::string const& name);
-	// Not in the game. Gives the sequence a fixed offset as well.
+	// Gives the sequence the offset of all actors as well.
 	bool set_frames(t_bitmap_group_24 const& frames);
 	bool write(std::streambuf& stream) const;
 

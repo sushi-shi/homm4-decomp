@@ -48,7 +48,7 @@ void t_teleport_ability::on_idle()
 				m_creature.place_in_tower();
 			return;
 		}
-		if (m_creature.has_action(k_combat_actor_action_base_frame, m_creature.get_current_direction()))
+		if (m_creature.has_action(k_combat_actor_action_base_frame))
 			battlefield.set_current_action(m_creature, k_combat_actor_action_base_frame, 0);
 		else
 			battlefield.set_current_action(m_creature, k_combat_actor_action_wait, 0);

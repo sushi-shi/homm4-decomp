@@ -771,7 +771,7 @@ static void handle_size(int type, int width, int height)
 }
 
 DATA(0x00a877c8)
-static t_key_code_pair const k_key_codes[] = { { VK_BACK, k_key_backspace },
+static t_key_code_pair k_key_codes[] = { { VK_BACK, k_key_backspace },
 	                                           { VK_TAB, k_key_tab },
 	                                           { VK_RETURN, k_key_enter },
 	                                           { VK_ESCAPE, k_key_escape },

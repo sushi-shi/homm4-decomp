@@ -55,6 +55,23 @@ typedef t_handler_2<t_mouse_event*, bool*> t_mouse_event_handler;
 typedef t_handler_2<t_key_code*, bool*>    t_key_pressed_handler;
 typedef t_handler_2<char*, bool*>          t_char_pressed_handler;
 
+void set_left_button_down_handler(t_mouse_event_handler handler);
+void set_left_button_up_handler(t_mouse_event_handler handler);
+void set_left_button_double_clicked_handler(t_mouse_event_handler handler);
+void set_right_button_down_handler(t_mouse_event_handler handler);
+void set_right_button_up_handler(t_mouse_event_handler handler);
+void set_right_button_double_clicked_handler(t_mouse_event_handler handler);
+void set_key_pressed_handler(t_key_pressed_handler handler);
+void set_char_pressed_handler(t_char_pressed_handler handler);
+void set_left_button_handlers(t_mouse_event_handler const& down, t_mouse_event_handler const& up,
+                              t_mouse_event_handler const& double_clicked);
+void set_right_button_handlers(t_mouse_event_handler const& down, t_mouse_event_handler const& up,
+                               t_mouse_event_handler const& double_clicked);
+void get_left_button_handlers(t_mouse_event_handler& down, t_mouse_event_handler& up, t_mouse_event_handler& double_clicked);
+void get_right_button_handlers(t_mouse_event_handler& down, t_mouse_event_handler& up, t_mouse_event_handler& double_clicked);
+t_key_pressed_handler get_key_pressed_handler();
+t_char_pressed_handler get_char_pressed_handler();
+
 bool changing_resolutions();
 void check_menu_item(int id, bool checked);
 void clear_pending_messages();
@@ -62,18 +79,14 @@ void close_game();
 void create_empty_file(std::string const& name);
 void enable_menu_item(int id, bool enabled);
 void fatal_error(std::string const& message);
-t_char_pressed_handler get_char_pressed_handler();
 std::string get_current_folder();
 t_screen_point get_desktop_size();
 t_direction get_key_direction();
-t_key_pressed_handler get_key_pressed_handler();
-void get_left_button_handlers(t_mouse_event_handler& down, t_mouse_event_handler& up, t_mouse_event_handler& double_clicked);
 t_screen_rect get_main_window_rect();
 void get_main_window_visible_rects(std::vector<t_screen_rect>& rects);
 t_screen_point get_mouse_position(t_window const* window); // in the window
 t_screen_point get_mouse_screen_position();
 std::string get_product_version();
-void get_right_button_handlers(t_mouse_event_handler& down, t_mouse_event_handler& up, t_mouse_event_handler& double_clicked);
 bool in_full_screen_mode();
 void initialize_platform();
 bool is_game_inactive();
@@ -84,19 +97,7 @@ void paint_window_transparency(t_window* window, t_screen_point origin, t_window
 void paint_windows(); // paints what has changed, on the screen
 void process_message();
 bool run_program(std::string const& command_line);
-void set_char_pressed_handler(t_char_pressed_handler handler);
-void set_key_pressed_handler(t_key_pressed_handler handler);
-void set_left_button_double_clicked_handler(t_mouse_event_handler handler);
-void set_left_button_down_handler(t_mouse_event_handler handler);
-void set_left_button_handlers(t_mouse_event_handler const& down, t_mouse_event_handler const& up,
-                              t_mouse_event_handler const& double_clicked);
-void set_left_button_up_handler(t_mouse_event_handler handler);
 void set_resolution(int width, int height, bool repaint, bool full_screen);
-void set_right_button_double_clicked_handler(t_mouse_event_handler handler);
-void set_right_button_down_handler(t_mouse_event_handler handler);
-void set_right_button_handlers(t_mouse_event_handler const& down, t_mouse_event_handler const& up,
-                               t_mouse_event_handler const& double_clicked);
-void set_right_button_up_handler(t_mouse_event_handler handler);
 void toggle_fullscreen();
 
 #endif

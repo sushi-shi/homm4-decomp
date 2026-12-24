@@ -63,8 +63,8 @@ static bool is_in_army(t_hero const* hero, t_creature_array const* army)
 }
 
 VA(0x0082D570, 0x51)
-static t_player* get_hero_owner(t_hero const* hero, t_creature_array const* army, t_player* player,
-                                t_creature_array const* other_army, t_player* other_player)
+t_player* get_hero_owner(t_hero const* hero, t_creature_array const* army, t_player* player,
+                         t_creature_array const* other_army, t_player* other_player)
 {
 	t_player* owner = 0;
 

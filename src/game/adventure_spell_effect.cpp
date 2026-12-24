@@ -9,6 +9,7 @@
 #include "army.h"
 #include "override_input_handler.h"
 #include "tile_size.h"
+#include "uncopyable.h"
 #include "va.h"
 #include "windows_game.h"
 
@@ -16,7 +17,7 @@ namespace
 {
 
 // The object stands on the map as long as this exists.
-class t_object_placer
+class t_object_placer : private t_uncopyable
 {
 public:
 	t_object_placer(t_adventure_map& map, t_adventure_object& object, t_adv_map_point const& point);
@@ -39,7 +40,7 @@ t_object_placer::~t_object_placer()
 	m_map.remove_object(&m_object);
 }
 
-class t_idle_processing_resumer
+class t_idle_processing_resumer : private t_uncopyable
 {
 public:
 	t_idle_processing_resumer(t_idle_processor& processor);
@@ -80,17 +81,19 @@ t_screen_point get_base_point(t_animation const& animation)
 
 VA(0x00509310, 0xea)
 t_adventure_spell_effect::t_adventure_spell_effect(t_adventure_object const& object, bool is_underlay)
-	: m_is_finished(true), m_object(object), m_is_underlay(is_underlay)
+	: m_done(true), m_object(object), m_is_underlay(is_underlay)
 {
 	set_event_recordable(false);
 }
 
 void t_adventure_spell_effect::accept(t_abstract_adv_object_visitor& visitor)
 {
+	assert(false);
 }
 
 void t_adventure_spell_effect::accept(t_abstract_adv_object_visitor& visitor) const
 {
+	assert(false);
 }
 
 bool t_adventure_spell_effect::animates() const
@@ -100,6 +103,7 @@ bool t_adventure_spell_effect::animates() const
 
 std::auto_ptr<t_abstract_adv_object> t_adventure_spell_effect::clone() const
 {
+	assert(false);
 	return std::auto_ptr<t_abstract_adv_object>(0);
 }
 
@@ -185,16 +189,18 @@ bool t_adventure_spell_effect::needs_redrawing(unsigned long old_time, unsigned 
 VA(0x00509570, 0xb3)
 void t_adventure_spell_effect::run_modal()
 {
+	assert(m_object.is_on_map());
+
 	t_adventure_map* map = m_object.get_map();
 	t_adv_map_point  point = m_object.get_position();
 	t_object_placer  placer(*map, *this, point);
 	t_override_input input;
 
-	m_is_finished = false;
+	m_done = false;
 	do
 	{
 		process_message();
-	} while (!m_is_finished);
+	} while (!m_done);
 }
 
 VA(0x00509630, 0x14)
@@ -220,6 +226,7 @@ bool t_adventure_spell_effect::subimage_needs_redrawing(int subimage, unsigned l
 
 bool t_adventure_spell_effect::write_object(std::streambuf& stream) const
 {
+	assert(false);
 	return false;
 }
 
@@ -258,6 +265,7 @@ t_adventure_animation_spell_effect::t_adventure_animation_spell_effect(t_adventu
                                                                        t_cached_ptr<t_animation> animation)
 	: t_adventure_spell_effect(object, is_underlay), t_idle_processor(1, 20), m_animation(animation), m_frame(0)
 {
+	assert(m_animation.get() != 0);
 }
 
 VA(0x00509910, 0x100)

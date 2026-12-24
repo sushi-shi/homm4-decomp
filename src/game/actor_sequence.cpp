@@ -133,6 +133,17 @@ void t_actor_sequence_24::remove_owner_name(std::string const& name)
 		owners.erase(owner);
 }
 
+// Dead in retail (never called). The offset moves the place where the actor stands to (0, 0).
+//
+// Evidence: 344 of 345 sampled sequences in heroes4.h4r have this offset.
+bool t_actor_sequence_24::set_frames(t_bitmap_group_24 const& frames)
+{
+	if (!t_image_sequence_24::set_frames(frames))
+		return false;
+	set_offset(t_screen_point(-361, -347));
+	return true;
+}
+
 // Dead in retail (never called).
 bool t_actor_sequence_24::write(std::streambuf& stream) const
 {

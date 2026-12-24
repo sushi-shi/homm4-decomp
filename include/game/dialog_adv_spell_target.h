@@ -29,7 +29,7 @@ public:
 		init(heroes, spell);
 	}
 
-	t_hero* get_hero() const
+	t_hero* get_target() const
 	{
 		return m_hero;
 	}

@@ -35,7 +35,7 @@ public:
 
 	void          enable_animation(bool enable);
 	t_map_rect_2d get_cell_rect() const;
-	std::vector<t_stationary_combat_object*> const& get_segments() const
+	std::vector<t_stationary_combat_object*> const& get_objects() const
 	{
 		return m_segments;
 	}

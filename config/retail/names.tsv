@@ -83,6 +83,8 @@ rva	kind	unit	name
 0xca940	function	-	??1t_adventure_frame_listener@@UAE@XZ
 0xca980	function	-	?stop_listening@t_adventure_frame_listener@@QAEXXZ
 0xd4370	function	-	?get_password@t_dialog_password@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
+0xe6630	function	-	?set@?$bitset@$0PI@@std@@QAEAAV12@I_N@Z
+0xe79b0	function	-	?flip@?$bitset@$0PI@@std@@QAEAAV12@XZ
 0xe79e0	function	-	?_Tidy@?$bitset@$0PI@@std@@AAEXK@Z
 0xe9e10	function	-	?_Destroy@?$vector@Vt_carryover_artifact@@V?$allocator@Vt_carryover_artifact@@@std@@@std@@IAEXPAVt_carryover_artifact@@0@Z
 0xe9ee0	function	-	?_Xran@?$bitset@$0EK@@std@@ABEXXZ

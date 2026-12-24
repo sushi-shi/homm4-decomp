@@ -1594,7 +1594,10 @@ bool t_adventure_map::write_adventure_object(std::streambuf& stream, t_saved_gam
 	t_adv_map_point position;
 
 	position = object->get_position();
-	stream << position;
+	put<long>(stream, position.row);
+	put<long>(stream, position.column);
+	put<long>(stream, position.level);
+	put<bool>(stream, position.on_bridge);
 	put<unsigned short>(stream, object->get_version());
 	write_adventure_global_id(stream, object->get_global_id());
 	object->write_object(stream);
@@ -1610,7 +1613,7 @@ bool t_adventure_map::write_replay_events(std::streambuf& stream) const
 
 	for (event = m_events.begin(); event != m_events.end(); event++)
 	{
-		put<int>(stream, (*event)->get_type());
+		put<int>(stream, (*event)->get_event_type());
 		if (!(*event)->write(stream))
 			return false;
 	}
@@ -2980,7 +2983,7 @@ void t_adventure_map::choose_next_month_creature()
 			{
 				t_creature_traits const& traits = get_traits(static_cast<t_creature_type>(creature));
 
-				if (traits.expansion > m_expansion)
+				if (traits.expansion > get_expansion_version())
 					continue;
 				if (group == k_water_group)
 				{
@@ -3008,7 +3011,7 @@ void t_adventure_map::choose_next_month_creature()
 		{
 			t_creature_traits const& traits = get_traits(static_cast<t_creature_type>(creature));
 
-			if (traits.level == 1 && m_expansion >= traits.expansion)
+			if (traits.level == 1 && get_expansion_version() >= traits.expansion)
 				creatures.push_back(static_cast<t_creature_type>(creature));
 		}
 	}
@@ -3034,7 +3037,7 @@ t_artifact_type t_adventure_map::get_random_artifact(t_artifact_level level)
 		t_artifact_type type = static_cast<t_artifact_type>(artifact);
 
 		if (!is_cut(type) && get_level(type) == level && !m_used_artifacts[type]
-		    && ::get_expansion_version(type) <= m_expansion)
+		    && ::get_expansion_version(type) <= get_expansion_version())
 			count++;
 	}
 	if (count == 0)
@@ -3044,7 +3047,7 @@ t_artifact_type t_adventure_map::get_random_artifact(t_artifact_level level)
 			t_artifact_type type = static_cast<t_artifact_type>(artifact);
 
 			if (!is_cut(type) && get_level(type) == level && type != k_artifact_parchment && type != k_artifact_scroll
-			    && m_allowed_artifacts[type] && ::get_expansion_version(type) <= m_expansion)
+			    && m_allowed_artifacts[type] && ::get_expansion_version(type) <= get_expansion_version())
 			{
 				m_used_artifacts.reset(type);
 				count++;
@@ -3058,7 +3061,7 @@ t_artifact_type t_adventure_map::get_random_artifact(t_artifact_level level)
 			t_artifact_type type = static_cast<t_artifact_type>(artifact);
 
 			if (!is_cut(type) && get_level(type) == level && type != k_artifact_parchment && type != k_artifact_scroll
-			    && ::get_expansion_version(type) <= m_expansion)
+			    && ::get_expansion_version(type) <= get_expansion_version())
 			{
 				m_used_artifacts.reset(type);
 				count++;
@@ -3073,7 +3076,7 @@ t_artifact_type t_adventure_map::get_random_artifact(t_artifact_level level)
 		t_artifact_type type = static_cast<t_artifact_type>(artifact);
 
 		if (!is_cut(type) && get_level(type) == level && !m_used_artifacts[type]
-		    && ::get_expansion_version(type) <= m_expansion && --index < 0)
+		    && ::get_expansion_version(type) <= get_expansion_version() && --index < 0)
 			break;
 	}
 	m_used_artifacts.set(artifact);
@@ -3100,7 +3103,7 @@ t_artifact_type t_adventure_map::get_random_artifact(t_artifact_type const* arti
 		for (i = 0; i < artifact_count; i++)
 		{
 			if (artifacts[i] != k_artifact_parchment && artifacts[i] != k_artifact_scroll
-			    && m_allowed_artifacts[artifacts[i]] && ::get_expansion_version(artifacts[i]) <= m_expansion)
+			    && m_allowed_artifacts[artifacts[i]] && ::get_expansion_version(artifacts[i]) <= get_expansion_version())
 			{
 				m_used_artifacts.reset(artifacts[i]);
 				count++;
@@ -3112,7 +3115,7 @@ t_artifact_type t_adventure_map::get_random_artifact(t_artifact_type const* arti
 		for (i = 0; i < artifact_count; i++)
 		{
 			if (artifacts[i] != k_artifact_parchment && artifacts[i] != k_artifact_scroll
-			    && ::get_expansion_version(artifacts[i]) <= m_expansion)
+			    && ::get_expansion_version(artifacts[i]) <= get_expansion_version())
 			{
 				m_used_artifacts.reset(artifacts[i]);
 				count++;
@@ -3144,7 +3147,7 @@ t_artifact_type t_adventure_map::get_random_potion()
 		t_artifact_type type = static_cast<t_artifact_type>(artifact);
 
 		if (!is_cut(type) && !m_used_artifacts[type] && get_slot(type) == k_artifact_slot_potion
-		    && ::get_expansion_version(type) <= m_expansion)
+		    && ::get_expansion_version(type) <= get_expansion_version())
 			count++;
 	}
 	if (count == 0)
@@ -3154,7 +3157,7 @@ t_artifact_type t_adventure_map::get_random_potion()
 			t_artifact_type type = static_cast<t_artifact_type>(artifact);
 
 			if (!is_cut(type) && get_slot(type) == k_artifact_slot_potion && m_allowed_artifacts[type]
-			    && ::get_expansion_version(type) <= m_expansion)
+			    && ::get_expansion_version(type) <= get_expansion_version())
 			{
 				m_used_artifacts.reset(type);
 				count++;
@@ -3167,7 +3170,7 @@ t_artifact_type t_adventure_map::get_random_potion()
 		{
 			t_artifact_type type = static_cast<t_artifact_type>(artifact);
 
-			if (!is_cut(type) && get_slot(type) == k_artifact_slot_potion && ::get_expansion_version(type) <= m_expansion)
+			if (!is_cut(type) && get_slot(type) == k_artifact_slot_potion && ::get_expansion_version(type) <= get_expansion_version())
 			{
 				m_used_artifacts.reset(type);
 				count++;
@@ -3182,7 +3185,7 @@ t_artifact_type t_adventure_map::get_random_potion()
 		t_artifact_type type = static_cast<t_artifact_type>(artifact);
 
 		if (!is_cut(type) && !m_used_artifacts[type] && get_slot(type) == k_artifact_slot_potion
-		    && ::get_expansion_version(type) <= m_expansion && --index < 0)
+		    && ::get_expansion_version(type) <= get_expansion_version() && --index < 0)
 			break;
 	}
 	m_used_artifacts.set(artifact);
@@ -3400,7 +3403,9 @@ void t_adventure_map::remove(t_town* town)
 VA(0x004dacd0, 0xf6)
 void t_adventure_map::add_ferry(t_counted_const_ptr<t_adv_ferry> const& ferry)
 {
-	m_ferry_group_numbers.insert(t_ferry_group_map::value_type(ferry, 0));
+	t_ferry_group_map::value_type value(ferry, 0);
+
+	m_ferry_group_numbers.insert(value);
 	m_ferry_groups.clear();
 	m_ferry_groups_valid = false;
 }
@@ -4374,12 +4379,14 @@ bool t_adventure_map::read_obelisk_data(std::streambuf& stream, int version)
 VA(0x004dfc40, 0xa0)
 bool t_adventure_map::write_obelisk_data(std::streambuf& stream) const
 {
+	std::list<t_obelisk_marker>::const_iterator i;
+
 	for (int color = 0; color < k_obelisk_color_count; color++)
 	{
 		std::list<t_obelisk_marker> const& markers = m_obelisk_markers[color];
 
 		put<int>(stream, markers.size());
-		for (std::list<t_obelisk_marker>::const_iterator i = markers.begin(); i != markers.end(); i++)
+		for (i = markers.begin(); i != markers.end(); i++)
 		{
 			if (!i->write(stream))
 				return false;
@@ -5149,7 +5156,7 @@ void t_adventure_map::send_event(t_adventure_event_base* event)
 	t_counted_ptr<t_network_message> message = new t_network_message(k_message_adventure_event);
 
 	put<int>(*message, 1);
-	put<int>(*message, event->get_type());
+	put<int>(*message, event->get_event_type());
 	if (!event->write(*message))
 		return;
 	get_network_manager()->send(0, message, false, true);

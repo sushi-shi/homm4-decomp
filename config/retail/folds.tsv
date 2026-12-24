@@ -823,6 +823,7 @@ rva	name	reason
 0x414a0	?size@?$vector@Ut_default_hero@@V?$allocator@Ut_default_hero@@@std@@@std@@QBEIXZ	equal bodies and references; the copy that was kept stands in adv_ferry
 0x457e0	?read@t_single_use_object@@UAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABVt_qualified_adv_object_type@@H@Z	equal bodies and references; the copy that was kept stands in adv_magic_gem
 0x4a5a0	?get@?$t_basic_isometric_map@Vt_isometric_tile_map_base@@Vt_adventure_tile@@@@QBEABVt_adventure_tile@@ABUt_level_map_point_2d@@@Z	equal bodies and references; the copy that was kept stands in adv_obelisk
+0x4b3e0	?get_event_type@t_adventure_event_base@@QAEHXZ	equal bodies and references; the copy that was kept stands in adv_object_flag
 0x4b780	?table@?1??get_adv_object_type_info_table@?%C:\Work\game\adv_object_icon_type.cpp224409126@@YAPBUt_adv_object_type_info@1@XZ@$APAU21@A	equal bodies and references; the copy that was kept stands in adv_object_icon_type
 0x4d630	??5@YAAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@AAV01@AAUt_map_point_2d@@@Z	equal bodies and references; the copy that was kept stands in adv_object_model
 0x4de00	??1?$auto_ptr@V?$basic_streambuf@DU?$char_traits@D@std@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in adv_object_model
@@ -1286,6 +1287,7 @@ rva	name	reason
 0xe8550	?size@?$vector@Vt_adventure_map_view_cell_grid@?%C:\Work\game\abstract_adventure_map.cpp1751428636@@V?$allocator@Vt_adventure_map_view_cell_grid@?%C:\Work\game\abstract_adventure_map.cpp1751428636@@@std@@@std@@QBEIXZ	equal bodies and references; the copy that was kept stands in adventure_map
 0xe8b70	??0?$pair@$$CBIV?$t_counted_ptr@Vt_adventure_object_memory_cache@@@@@std@@QAE@ABIABV?$t_counted_ptr@Vt_adventure_object_memory_cache@@@@@Z	equal bodies and references; the copy that was kept stands in adventure_map
 0xe9860	?_Destroy@?$vector@Vt_bitmap_layer_24@@V?$allocator@Vt_bitmap_layer_24@@@std@@@std@@IAEXPAVt_bitmap_layer_24@@0@Z	equal bodies and references; the copy that was kept stands in adventure_map
+0xe9990	?_Destroy@?$vector@V?$t_counted_const_ptr@Vt_adv_ferry@@@@V?$allocator@V?$t_counted_const_ptr@Vt_adv_ferry@@@@@std@@@std@@IAEXPAV?$t_counted_const_ptr@Vt_adv_ferry@@@@0@Z	equal bodies and references; the copy that was kept stands in adventure_map
 0xe9990	?_Destroy@?$vector@V?$t_counted_ptr@Vt_abstract_script_action@@@@V?$allocator@V?$t_counted_ptr@Vt_abstract_script_action@@@@@std@@@std@@IAEXPAV?$t_counted_ptr@Vt_abstract_script_action@@@@0@Z	equal bodies and references; the copy that was kept stands in adventure_map
 0xe9990	?_Destroy@?$vector@V?$t_counted_ptr@Vt_adv_path_sector@@@@V?$allocator@V?$t_counted_ptr@Vt_adv_path_sector@@@@@std@@@std@@IAEXPAV?$t_counted_ptr@Vt_adv_path_sector@@@@0@Z	equal bodies and references; the copy that was kept stands in adventure_map
 0xe9990	?_Destroy@?$vector@V?$t_counted_ptr@Vt_adv_teleporter_exit@@@@V?$allocator@V?$t_counted_ptr@Vt_adv_teleporter_exit@@@@@std@@@std@@IAEXPAV?$t_counted_ptr@Vt_adv_teleporter_exit@@@@0@Z	equal bodies and references; the copy that was kept stands in adventure_map

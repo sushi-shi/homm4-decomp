@@ -807,3 +807,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "animated_window"
 source = "src/game/animated_window.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "combat_sounds"
+source = "src/game/combat_sounds.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

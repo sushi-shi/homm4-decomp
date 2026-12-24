@@ -2155,3 +2155,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "quest_site"
 source = "src/game/quest_site.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "carryover_data"
+source = "src/game/carryover_data.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

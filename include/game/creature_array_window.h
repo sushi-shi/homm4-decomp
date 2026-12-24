@@ -112,6 +112,10 @@ public:
 	{
 		m_allow_drags = allow_drags;
 	}
+	void set_unknown_cd(bool value)
+	{
+		m_unknown_cd = value;
+	}
 	void set_army(t_creature_array* army);
 	void set_change_handler(t_handler handler);
 	void set_change_handler(t_handler_1<int> handler) // it gets a t_change

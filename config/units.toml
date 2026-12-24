@@ -1628,3 +1628,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "unit_247db0"
 source = "src/game/creature_array_wrapper.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_full_army"
+source = "src/game/dialog_full_army.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

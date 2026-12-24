@@ -10,6 +10,7 @@ class t_game_application
 {
 public:
 	static void close_help_balloon();
+	static void exit(int code);
 	static bool is_cursor_visible();
 	static void set_cursor_visible(bool visible);
 	static void update_cursor();

@@ -7,6 +7,7 @@
 
 class t_adventure_map_window;
 class t_army;
+class t_button;
 
 enum t_game_over_result
 {
@@ -17,6 +18,7 @@ enum t_game_over_result
 class t_adventure_frame
 {
 public:
+	void                    do_quit(t_button* button);
 	void                    game_over(t_game_over_result result, int team, bool unknown);
 	void                    evaluate_victory_condition();
 	t_adventure_map_window* get_map_window() const;

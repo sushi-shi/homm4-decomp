@@ -10,7 +10,6 @@
 
 #include <string>
 
-class t_bitmap_layer_window;
 class t_button;
 class t_help_block;
 class t_scrollbar;
@@ -28,7 +27,7 @@ protected:
 
 	// The rectangles have the names of the option with "_checkbox" and "_text" behind it.
 	t_toggle_button* add_checkbox(std::string const& name, t_handler_1<t_button*> handler, bool pressed,
-	                              std::string const& text, t_help_block const* help);
+	                              std::string const& text, t_help_block const* help = 0);
 	void             combat_speed_change(t_scrollbar* scrollbar, int position);
 	// A speed is a percentage, and each step of the scrollbar multiplies it by the square root of two.
 	int            convert_speed_from_linear(int speed);
@@ -39,7 +38,7 @@ protected:
 	void           set_text_value(t_text_window* window, int value);
 	void           sound_change(t_scrollbar* scrollbar, int position);
 
-	t_bitmap_layer_window*       m_background;
+	t_window*                    m_background;
 	t_cached_ptr<t_bitmap_group> m_bitmaps;
 	int                          m_combat_speed;
 	t_text_window*               m_combat_speed_text;

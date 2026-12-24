@@ -5,14 +5,17 @@
 #ifndef COMBAT_WINDOW_H
 #define COMBAT_WINDOW_H
 
-#include "army.h"
 #include "battlefield.h"
-#include "battlefield_terrain_map.h"
 #include "combat_context.h"
 #include "combat_result.h"
 #include "counted_ptr.h"
 #include "window.h"
 
+class t_army;
+class t_battlefield_terrain_map;
+class t_combat_action_message;
+class t_combat_action_message_displayer;
+class t_combat_termination_listener;
 class t_saved_combat;
 
 class t_combat_window : public t_window
@@ -20,6 +23,19 @@ class t_combat_window : public t_window
 public:
 	t_combat_window(t_saved_combat& saved_combat, t_window* parent);
 
+	void add_termination_listener(t_combat_termination_listener* listener);
+	bool declined_retreat() const // the name is a guess, like the next one
+	{
+		return m_declined_retreat;
+	}
+	void clear_declined_retreat()
+	{
+		m_declined_retreat = false;
+	}
+	// Shows what a creature does, until the displayer ends it.
+	void display_creature_action(t_combat_action_message_displayer& displayer, t_combat_action_message const& message);
+	void end_displayed_creature_action(t_combat_action_message_displayer& displayer);
+	void force_combat_termination(t_combat_result result);
 	t_counted_ptr<t_battlefield> get_battlefield()
 	{
 		return m_battlefield;
@@ -42,8 +58,25 @@ public:
 	{
 		return m_is_network_game;
 	}
+	// Whether the side is played on this computer. The name is a guess.
+	bool is_local(bool defender) const
+	{
+		return defender ? m_is_defender || !m_is_network_game : !m_is_defender;
+	}
+	// Whether the side is played on another computer. The name is a guess.
+	bool is_remote(bool defender) const
+	{
+		if (defender)
+			return !m_is_defender && m_is_network_game;
+		return m_is_defender;
+	}
 	void load_game();
+	void net_cancel_spell(); // tells the other player that a spell has no effect; the name is a guess
+	bool net_request_surrender(); // true if the other player accepts
+	void net_send_retreat();
 	void new_game();
+	void process_retreat_messages();
+	void remove_termination_listener(t_combat_termination_listener* listener);
 	bool save_game(); // false if the player has canceled it
 	void show_communications_failure();
 	void start();
@@ -53,8 +86,11 @@ private:
 	t_counted_ptr<t_battlefield>    m_battlefield;
 	unsigned char                   m_unknown_108[0x140 - 0x108];
 	t_counted_ptr<t_combat_context> m_context;
-	unsigned char                   m_unknown_144[0x158 - 0x144];
+	unsigned char                   m_unknown_144[0x14c - 0x144];
+	bool                            m_declined_retreat;
+	unsigned char                   m_unknown_14d[0x158 - 0x14d];
 	bool                            m_is_network_game;
+	bool                            m_is_defender; // the player of this computer, in a network game
 	t_counted_ptr<t_army>           m_new_army;
 	unsigned char                   m_unknown_160[0x174 - 0x160];
 	unsigned long                   m_remote_opponent_player_id;

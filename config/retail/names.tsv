@@ -1001,6 +1001,18 @@ rva	kind	unit	name
 0x6a6790	data	check_artifact_influence	_k_battlefield_size
 0x6a6798	data	check_artifact_influence	_k_tile_size
 0x6a67a4	data	clip_list	_?$S14@?1??get_global_free_rect_list@@YA?AV?$t_counted_ptr@Vt_rect_list_cache@@@@XZ@4EA
+0x6a6810	data	combat_action_message	_k_unknown_battlefield_size_4
+0x6a6818	data	combat_action_message	_k_half_battlefield_cell
+0x6a6820	data	combat_action_message	_k_unknown_battlefield_size_2
+0x6a6828	data	combat_action_message	_k_unknown_battlefield_size_1
+0x6a6830	data	combat_action_message	_k_battlefield_size
+0x6a6838	data	combat_action_message	_k_tile_size
+0x6a6840	data	combat_action_message_displayer	_k_unknown_battlefield_size_4
+0x6a6848	data	combat_action_message_displayer	_k_half_battlefield_cell
+0x6a6850	data	combat_action_message_displayer	_k_unknown_battlefield_size_2
+0x6a6858	data	combat_action_message_displayer	_k_unknown_battlefield_size_1
+0x6a6860	data	combat_action_message_displayer	_k_battlefield_size
+0x6a6868	data	combat_action_message_displayer	_k_tile_size
 0x6a6870	data	combat_actor	_k_unknown_battlefield_size_4
 0x6a6878	data	combat_actor	_k_half_battlefield_cell
 0x6a6880	data	combat_actor	_k_unknown_battlefield_size_2
@@ -1024,6 +1036,7 @@ rva	kind	unit	name
 0x6a69e0	data	combat_actor_model_cache	_k_unknown_battlefield_size_2
 0x6a69e8	data	combat_actor_model_cache	_k_unknown_battlefield_size_1
 0x6a69f0	data	combat_actor_model_cache	_k_battlefield_size
+0x6a69f8	data	combat_actor_model_cache	_k_tile_size
 0x6a6a00	data	combat_actor_model_cache	?_Nilrefs@?$_Tree@NU?$pair@$$CBNVt_creature_caches@?%C:\Work\game\combat_actor_model_cache.cpp3181415217@@@std@@U_Kfn@?$map@NVt_creature_caches@?%C:\Work\game\combat_actor_model_cache.cpp3181415217@@U?$less@N@std@@V?$allocator@Vt_creature_caches@?%C:\Work\game\combat_actor_model_cache.cpp3181415217@@@4@@2@U?$less@N@2@V?$allocator@Vt_creature_caches@?%C:\Work\game\combat_actor_model_cache.cpp3181415217@@@2@@std@@1IA
 0x6a6a04	data	combat_actor_model_cache	?_Nil@?$_Tree@NU?$pair@$$CBNVt_creature_caches@?%C:\Work\game\combat_actor_model_cache.cpp3181415217@@@std@@U_Kfn@?$map@NVt_creature_caches@?%C:\Work\game\combat_actor_model_cache.cpp3181415217@@U?$less@N@std@@V?$allocator@Vt_creature_caches@?%C:\Work\game\combat_actor_model_cache.cpp3181415217@@@4@@2@U?$less@N@2@V?$allocator@Vt_creature_caches@?%C:\Work\game\combat_actor_model_cache.cpp3181415217@@@2@@std@@1PAU_Node@12@A
 0x6a6a08	data	combat_actor_model_cache	?_Nilrefs@?$_Tree@NU?$pair@$$CBNVt_hero_caches@?%C:\Work\game\combat_actor_model_cache.cpp3181415217@@@std@@U_Kfn@?$map@NVt_hero_caches@?%C:\Work\game\combat_actor_model_cache.cpp3181415217@@U?$less@N@std@@V?$allocator@Vt_hero_caches@?%C:\Work\game\combat_actor_model_cache.cpp3181415217@@@4@@2@U?$less@N@2@V?$allocator@Vt_hero_caches@?%C:\Work\game\combat_actor_model_cache.cpp3181415217@@@2@@std@@1IA

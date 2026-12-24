@@ -551,7 +551,8 @@ inline t_skill_mastery get_charm_skill_level(t_hero const* hero, t_skill_type sk
 // What of the creatures a hero with so much more power than the other side wins through charm.
 static void get_charmed_creatures(t_creature_array& result, t_creature_array const& creatures, int power, t_hero const& hero)
 {
-	int experience = k_charm_experience[hero.get_skill(k_skill_charm) + 1];
+	int mastery = hero.get_skill(k_skill_charm) + 1;
+	int experience = k_charm_experience[mastery];
 	int i;
 
 	experience += (hero.get_level() - 1) * experience / 10;
@@ -561,13 +562,9 @@ static void get_charmed_creatures(t_creature_array& result, t_creature_array con
 
 		if (creature == 0)
 			continue;
-		if (creature->has_ability(k_ability_undead))
+		if (creature->has_ability(k_ability_undead) || creature->has_ability(k_ability_mechanical))
 			continue;
-		if (creature->has_ability(k_ability_mechanical))
-			continue;
-		if (creature->get_creature_type() == k_creature_mermaid)
-			continue;
-		if (creature->get_creature_type() == k_creature_sea_monster)
+		if (creature->get_creature_type() == k_creature_mermaid || creature->get_creature_type() == k_creature_sea_monster)
 			continue;
 
 		int count = creature->get_number() * power / 100;
@@ -577,7 +574,7 @@ static void get_charmed_creatures(t_creature_array& result, t_creature_array con
 
 		int value = creature->get_experience_value(1);
 
-		if (count > experience / value)
+		if (experience / value < count)
 			count = experience / value;
 		if (count == 0)
 			continue;
@@ -590,7 +587,8 @@ static void get_charmed_creatures(t_creature_array& result, t_creature_array con
 static void get_diplomacy_creatures(t_creature_array& result, t_creature_array const& creatures, t_creature_array const& army,
                                     int power, t_hero const& hero)
 {
-	int  experience = k_diplomacy_experience[hero.get_skill(k_skill_diplomacy) + 1];
+	int  mastery = hero.get_skill(k_skill_diplomacy) + 1;
+	int  experience = k_diplomacy_experience[mastery];
 	bool is_possible[k_town_type_count];
 	int  i;
 	int  j;
@@ -619,9 +617,7 @@ static void get_diplomacy_creatures(t_creature_array& result, t_creature_array c
 			continue;
 		if (!is_possible[creature->get_alignment()])
 			continue;
-		if (creature->get_creature_type() == k_creature_mermaid)
-			continue;
-		if (creature->get_creature_type() == k_creature_sea_monster)
+		if (creature->get_creature_type() == k_creature_mermaid || creature->get_creature_type() == k_creature_sea_monster)
 			continue;
 
 		int count = creature->get_number() * power / 100;
@@ -631,7 +627,7 @@ static void get_diplomacy_creatures(t_creature_array& result, t_creature_array c
 
 		int value = creature->get_experience_value(1);
 
-		if (count > experience / value)
+		if (experience / value < count)
 			count = experience / value;
 		if (count == 0)
 			continue;
@@ -651,8 +647,9 @@ void t_army::do_charm(t_army* army, t_adventure_frame* frame)
 		return;
 
 	t_creature_array& army_creatures = army->get_creatures();
+	int               experience = army_creatures.get_experience_value();
 
-	if (army_creatures.get_experience_value() < get_experience_value() * 3)
+	if (experience < get_experience_value() * 3)
 		return;
 
 	t_creature_array creatures;
@@ -708,8 +705,9 @@ void t_army::do_charm(t_army* army, t_adventure_frame* frame)
 			{
 				float experience_value = ai_value_of_xp(army, diplomacy_creatures.get_experience_value());
 				float gain = diplomacy_builder.shuffle_armies();
+				float price = player->get_material_value(k_gold) * cost;
 
-				diplomacy_value = gain - player->get_material_value(k_gold) * cost - experience_value;
+				diplomacy_value = gain - price - experience_value;
 			}
 		}
 		if (!charmed_creatures.empty())
@@ -845,13 +843,19 @@ void t_army::touch_armies(t_army* army, t_adv_map_point const& point, t_directio
 
 		bool is_quick_combat = false;
 
-		if (!use_quick_combat() && get_owner() == 0 && army->is_local_human() && ai_value() * 2.5 <= army->ai_value())
+		if (!use_quick_combat() && get_owner() == 0 && army->is_local_human())
 		{
-			t_counted_ptr<t_dialog_enemy_runs> dialog = new t_dialog_enemy_runs(frame);
+			float value = t_creature_array::ai_value();
+			float army_value = army->t_creature_array::ai_value();
 
-			dialog->run_modal(false);
-			gives_up = dialog->enemy_ran();
-			is_quick_combat = dialog->use_quick_combat();
+			if (army_value >= value * 2.5)
+			{
+				t_counted_ptr<t_dialog_enemy_runs> dialog = new t_dialog_enemy_runs(frame);
+
+				dialog->run_modal(false);
+				gives_up = dialog->enemy_ran();
+				is_quick_combat = dialog->use_quick_combat();
+			}
 		}
 
 		t_counted_ptr<t_adventure_object>    self = this;
@@ -861,7 +865,7 @@ void t_army::touch_armies(t_army* army, t_adv_map_point const& point, t_directio
 		run_combat(*context, gives_up, is_quick_combat);
 		return;
 	}
-	if ((get_owner() == 0 || get_owner()->is_computer()) && army->get_owner() == get_owner())
+	if ((get_owner() == 0 || get_owner()->is_computer()) && get_owner() == army->get_owner())
 	{
 		if (m_is_graveyard)
 			reinforce_army(get_map()->get_ai(), *army, *this);
@@ -876,14 +880,13 @@ void t_army::touch_armies(t_army* army, t_adv_map_point const& point, t_directio
 		return;
 	}
 	if (get_map()->is_open(get_position(), *this) && get_map()->is_open(army->get_position(), *army))
-	{
 		frame->run_army_dialog(this, army, -1, true, 0);
-		return;
+	else
+	{
+		static t_external_string const k_text_gate_present("gate_present.army");
+
+		ok_dialog(k_text_gate_present);
 	}
-
-	static t_external_string const k_text_gate_present("gate_present.army");
-
-	ok_dialog(k_text_gate_present);
 }
 
 VA(0x00522e20, 0x3c1)

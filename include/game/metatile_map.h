@@ -62,13 +62,13 @@ public:
 		}
 		int get_texture_num(t_terrain_type terrain, int terrain_subtype) const
 		{
-			assert(terrain >= 0 && terrain < k_terrain_type_count);
+			assert(terrain >= 0 && terrain < k_terrain_count);
 			assert(terrain_subtype >= 0 && terrain_subtype < get_terrain_subtype_count(terrain));
 			return m_terrain_texture_nums[terrain][terrain_subtype];
 		}
 		void set_texture_num(t_terrain_type terrain, int terrain_subtype, int texture_num)
 		{
-			assert(terrain >= 0 && terrain < k_terrain_type_count);
+			assert(terrain >= 0 && terrain < k_terrain_count);
 			assert(terrain_subtype >= 0 && terrain_subtype < get_terrain_subtype_count(terrain));
 			m_terrain_texture_nums[terrain][terrain_subtype] = texture_num;
 		}
@@ -84,7 +84,7 @@ public:
 
 	private:
 		int            m_road_texture_nums[k_road_type_count - 1];
-		int            m_terrain_texture_nums[k_terrain_type_count][2];
+		int            m_terrain_texture_nums[k_terrain_count][2];
 		t_map_point_2d m_offset;
 	};
 

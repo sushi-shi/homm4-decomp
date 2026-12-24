@@ -882,3 +882,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "artifact_effect"
 source = "src/game/artifact_effect.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "artifact"
+source = "src/game/artifact.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

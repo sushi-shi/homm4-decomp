@@ -1,7 +1,7 @@
 // An artifact with its effects and its texts.
 //
-// Evidence: the constructor (0x005477E0), t_artifact::read (0x00547840) and the copy constructor have the members.
-// Which of the first and the last text is the help and which the text for picking the artifact up is a guess.
+// Evidence: t_artifact::read (0x00547840) and the copy constructor have the members, set_effects, set_help_text,
+// set_name and set_name_with_article name them. That the last text is the one for picking the artifact up is a guess.
 // The copy constructor is written out: only then does the compiler place it in front of the destructor of
 // t_script_has_artifact, where it learns that std::string::_Tidy throws nothing. The original knows that there.
 #ifndef ARTIFACT_H
@@ -20,14 +20,33 @@ class t_artifact
 public:
 	t_artifact();
 	t_artifact(t_artifact const& other)
-		: m_unknown_0(other.m_unknown_0), m_level(other.m_level), m_icon(other.m_icon), m_effects(other.m_effects),
+		: m_is_combined(other.m_is_combined), m_level(other.m_level), m_icon(other.m_icon), m_effects(other.m_effects),
 		  m_help_text(other.m_help_text), m_name(other.m_name), m_name_with_article(other.m_name_with_article),
 		  m_pickup_text(other.m_pickup_text)
 	{
 	}
 
+	bool            has_effect(t_artifact_effect_type type) const;
+	bool            is_potion() const;
+	t_artifact_slot get_slot() const; // -1 for no artifact
+
+	// False if the version or the artifact is unknown. Files from before the versions begin with the artifact.
 	bool read(std::streambuf& stream);
 	bool write(std::streambuf& stream) const;
+
+	void set_effects(t_artifact_effect_list const& effects); // inline in the debug build
+	void set_help_text(std::string text)
+	{
+		m_help_text = text;
+	}
+	void set_name(std::string name)
+	{
+		m_name = name;
+	}
+	void set_name_with_article(std::string name)
+	{
+		m_name_with_article = name;
+	}
 
 	t_artifact_type get_icon() const
 	{
@@ -35,7 +54,7 @@ public:
 	}
 
 private:
-	bool                   m_unknown_0;
+	bool                   m_is_combined; // one of its effects is a combined effect, so it belongs to a set
 	t_artifact_level       m_level;
 	t_artifact_type        m_icon; // the kind of the artifact
 	t_artifact_effect_list m_effects;

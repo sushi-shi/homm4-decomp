@@ -346,15 +346,15 @@ namespace
 		m_handlers.clear();
 	}
 
+	// The debug build has the result of WaitForSingleObject in a variable. In the game it is not: t_sound_player::update()
+	// takes a copy of remove_reference() behind this function, and the variable would leave too little for that.
 	void t_sync_list::on_idle()
 	{
 		if (m_events.size() == 0)
 			return;
 		for (int i = 0; i < m_events.size(); i++)
 		{
-			unsigned long result = WaitForSingleObject(m_events[i], 0);
-
-			if (result == WAIT_OBJECT_0)
+			if (WaitForSingleObject(m_events[i], 0) == WAIT_OBJECT_0)
 				m_handlers[i]();
 		}
 	}
@@ -540,40 +540,30 @@ namespace
 	{
 		t_data_locker locker(get_direct_sound().get_data_lock());
 
-		if (m_last_position == m_half_size)
-		{
-			if (m_is_finished)
-			{
-				stop(true);
-				return;
-			}
-		}
-		else if (m_is_finished)
+		if (m_last_position == m_half_size && m_is_finished)
 		{
 			stop(true);
 			return;
 		}
-		fill_buffer(0, m_half_size);
+		if (m_is_finished)
+			stop(true);
+		else
+			fill_buffer(0, m_half_size);
 	}
 
 	void t_sound_player::fill_second_half()
 	{
 		t_data_locker locker(get_direct_sound().get_data_lock());
 
-		if (m_last_position == 0)
-		{
-			if (m_is_finished)
-			{
-				stop(true);
-				return;
-			}
-		}
-		else if (m_is_finished)
+		if (m_last_position == 0 && m_is_finished)
 		{
 			stop(true);
 			return;
 		}
-		fill_buffer(m_half_size, m_buffer_size);
+		if (m_is_finished)
+			stop(true);
+		else
+			fill_buffer(m_half_size, m_buffer_size);
 	}
 
 	VA(0x0085c420, 0x21f)
@@ -699,9 +689,10 @@ namespace
 
 		if (difference != 0 && elapsed_time(m_fade_time) >= 100)
 		{
+			m_fade_time += 100;
+
 			int step = (-m_volume >> 1) + 20;
 
-			m_fade_time += 100;
 			if (difference > 0)
 			{
 				if (step > difference)
@@ -721,27 +712,29 @@ namespace
 			}
 			m_buffer->SetVolume(m_volume);
 		}
+
+		unsigned long play_position;
+		unsigned long write_position;
+		unsigned long status;
+
 		if (m_is_streamed)
 		{
-			unsigned long play_position;
-			unsigned long write_position;
-
 			switch (m_state)
 			{
-			case k_play_state_second_half:
-				m_buffer->GetCurrentPosition(&play_position, &write_position);
-				if (play_position > m_half_size)
-				{
-					m_state = k_play_state_first_half;
-					fill_first_half();
-				}
-				break;
 			case k_play_state_first_half:
 				m_buffer->GetCurrentPosition(&play_position, &write_position);
 				if (play_position < m_half_size)
 				{
 					m_state = k_play_state_second_half;
 					fill_second_half();
+				}
+				break;
+			case k_play_state_second_half:
+				m_buffer->GetCurrentPosition(&play_position, &write_position);
+				if (play_position > m_half_size)
+				{
+					m_state = k_play_state_first_half;
+					fill_first_half();
 				}
 				break;
 			case k_play_state_none:
@@ -751,8 +744,6 @@ namespace
 		}
 		if (m_is_playing)
 		{
-			unsigned long status;
-
 			if (m_buffer->GetStatus(&status) == DS_OK && (status & DSBSTATUS_PLAYING) == 0)
 				on_stop();
 		}

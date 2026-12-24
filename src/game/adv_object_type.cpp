@@ -937,7 +937,7 @@ namespace
 	t_adv_object_type_properties get_victory_flag_properties()
 	{
 		DATA(0x00a91bc8)
-		static t_major const victory_flag_subtypes[k_player_color_count + 1] = {
+		static t_major const victory_flag_subtypes[k_player_color_count] = {
 			t_major("red"),
 			t_major("blue"),
 			t_major("green"),

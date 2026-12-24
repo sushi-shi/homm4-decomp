@@ -453,7 +453,7 @@ std::vector<t_player_setup> create_default_player_setup_vector(t_map_header cons
 	std::vector<t_player_setup> result;
 	bool                        has_human = false;
 
-	for (int i = 0; i < k_player_color_count; i++)
+	for (int i = 0; i < k_max_players; i++)
 	{
 		if (!header.is_present[i])
 			continue;
@@ -640,7 +640,7 @@ void t_main_menu::process_command_line(t_game_application::t_argument_map const&
 		if (name == end)
 			return;
 		m_game_info = new t_network_game_info;
-		m_game_info->m_max_players = k_player_color_count;
+		m_game_info->m_max_players = k_max_players;
 		m_game_info->m_session_name = "GameSpy Server";
 		m_game_info->m_player_name = name->second;
 		m_game_info->m_unknown_1c = false;
@@ -1176,7 +1176,7 @@ t_counted_ptr<t_adventure_map> read_restarted_game(t_window* parent, t_adventure
 	t_map_header const&         map_header = header->get_map_header(map->get_map_number());
 	std::vector<t_player_setup> setups;
 
-	for (int i = 0; i < k_player_color_count; i++)
+	for (int i = 0; i < k_max_players; i++)
 	{
 		if (!map_header.is_present[i])
 			continue;
@@ -1253,7 +1253,7 @@ t_counted_ptr<t_adventure_map> read_next_scenario(t_window* parent, t_adventure_
 		bool                has_human = false;
 		int                 i;
 
-		for (i = 0; !has_human && i < k_player_color_count; i++)
+		for (i = 0; !has_human && i < k_max_players; i++)
 		{
 			t_player_color color = static_cast<t_player_color>(i);
 
@@ -1262,7 +1262,7 @@ t_counted_ptr<t_adventure_map> read_next_scenario(t_window* parent, t_adventure_
 		}
 		if (has_human)
 		{
-			for (i = 0; i < k_player_color_count; i++)
+			for (i = 0; i < k_max_players; i++)
 			{
 				t_player_color                        color = static_cast<t_player_color>(i);
 				std::vector<t_player_setup>::iterator it;

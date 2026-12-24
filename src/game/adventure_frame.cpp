@@ -5538,7 +5538,7 @@ struct t_saved_player
 };
 
 DATA(0x00a98420)
-static t_saved_player s_saved_players[k_player_color_count];
+static t_saved_player s_saved_players[k_max_players];
 
 VA(0x004c6500, 0x11c)
 void t_adventure_frame::toggle_players_as_ai(bool enabled)
@@ -5607,7 +5607,7 @@ void t_adventure_frame::center_view_on_selected_creature()
 VA(0x004c6620, 0x9d)
 void t_adventure_frame::hide_player_info()
 {
-	set_team_view(k_player_color_count);
+	set_team_view(k_max_players);
 	set_view_level(0);
 	assert(m_map_window != 0);
 	m_map_window->move_view(t_screen_point(0, 0));

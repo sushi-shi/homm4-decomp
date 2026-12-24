@@ -332,7 +332,7 @@ bool t_single_scenario_campaign_file_header::can_choose_position() const
 
 	int human_count = 0;
 
-	for (int i = 0; i < k_player_color_count; i++)
+	for (int i = 0; i < k_max_players; i++)
 	{
 		if (m_map_header->can_be_human[i])
 			human_count++;

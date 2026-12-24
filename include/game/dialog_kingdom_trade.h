@@ -39,7 +39,7 @@ protected:
 
 	enum
 	{
-		k_flag_count = k_player_color_count - 1
+		k_flag_count = k_max_players - 1
 	};
 
 	t_cached_ptr<t_bitmap_group> m_bitmaps;

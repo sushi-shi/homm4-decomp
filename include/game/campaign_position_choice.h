@@ -74,7 +74,7 @@ private:
 	bool          m_is_enabled;
 	std::string   m_text; // of the dialog
 	unsigned char m_maximum_count; // how many positions may be chosen
-	t_position    m_positions[k_player_color_count];
+	t_position    m_positions[k_max_players];
 };
 
 // Changes who plays in setups. Returns false if the player has cancelled the dialog.

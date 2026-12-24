@@ -1409,7 +1409,7 @@ bool t_adventure_map::read_from_map(std::streambuf& stream, t_campaign_file_ref 
 
 	for (id = get_first_object_id(); id != -1; id = get_next_object_id(id))
 		get_adv_object(id).initialize(*this);
-	for (t_player_color color = t_player_color(0); color < k_player_color_count; enum_incr(color))
+	for (t_player_color color = t_player_color(0); color < k_max_players; enum_incr(color))
 	{
 		m_loss_condition_strings[color] = header.loss_condition;
 		m_victory_condition_strings[color] = header.victory_condition;
@@ -1480,7 +1480,7 @@ void t_adventure_map::write(std::streambuf& stream, t_progress_handler* handler,
 	header.unknown_20 = m_loss_condition;
 	header.unknown_30 = m_victory_condition;
 	header.unknown_7d = m_unknown_618;
-	for (i = 0; i < k_player_color_count; i++)
+	for (i = 0; i < k_max_players; i++)
 	{
 		header.is_present[i] = false;
 		header.unknown_18[i] = false;
@@ -5023,7 +5023,7 @@ namespace
 	                            t_tile_visibility visibility, t_skill_mastery anti_stealth, t_increase_visibility_type type,
 	                            t_vector_set<t_visibility_point>& changes)
 	{
-		assert(team >= 0 && team < k_player_color_count);
+		assert(team >= 0 && team < k_max_players);
 		if (type == k_increase_visibility_1 && is_water_terrain(tile.get_terrain()))
 			return;
 		if (type == k_increase_visibility_2 && !is_water_terrain(tile.get_terrain()))
@@ -5136,7 +5136,7 @@ void t_adventure_map::increase_visibility(int team, t_level_map_point_2d const& 
 VA(0x004e1410, 0x1cc)
 void t_adventure_map::on_visibility_changed(int team, int level, t_vector_set<t_visibility_point>& changes)
 {
-	assert(team >= 0 && team < k_player_color_count);
+	assert(team >= 0 && team < k_max_players);
 
 	t_map_point_set points;
 
@@ -5160,21 +5160,21 @@ void t_adventure_map::on_visibility_changed(int team, int level, t_vector_set<t_
 // Folded with the one below.
 t_shroud_transition_map* t_adventure_map::get_shroud_transition_map_ptr(int team)
 {
-	assert(team >= 0 && team < k_player_color_count);
+	assert(team >= 0 && team < k_max_players);
 	return m_shroud_transition_maps[team].get();
 }
 
 VA(0x004e15e0, 0xe)
 t_shroud_transition_map const* t_adventure_map::get_shroud_transition_map_ptr(int team) const
 {
-	assert(team >= 0 && team < k_player_color_count);
+	assert(team >= 0 && team < k_max_players);
 	return m_shroud_transition_maps[team].get();
 }
 
 VA(0x004e15f0, 0x1c4)
 void t_adventure_map::create_shroud_transition_maps()
 {
-	for (int team = 0; team < k_player_color_count; team++)
+	for (int team = 0; team < k_max_players; team++)
 	{
 		t_owned_ptr<t_shroud_transition_map> transition_map;
 
@@ -5210,7 +5210,7 @@ void t_adventure_map::rebuild_shroud_transitions(int team)
 void t_adventure_map::rebuild_shroud_transitions()
 {
 	create_shroud_transition_maps();
-	for (int team = 0; team < k_player_color_count; team++)
+	for (int team = 0; team < k_max_players; team++)
 	{
 		if (m_shroud_transition_maps[team].get() == 0)
 			continue;
@@ -5222,7 +5222,7 @@ void t_adventure_map::rebuild_shroud_transitions()
 VA(0x004e1980, 0x206)
 void t_adventure_map::update_shroud_transition_maps()
 {
-	for (int team = 0; team < k_player_color_count; team++)
+	for (int team = 0; team < k_max_players; team++)
 	{
 		if (has_human_players(team))
 		{
@@ -5243,16 +5243,16 @@ void t_adventure_map::update_shroud_transition_maps()
 VA(0x004e1b90, 0x2af)
 bool t_adventure_map::write_shroud_transition_maps(std::streambuf& stream) const
 {
-	std::bitset<k_player_color_count> is_present;
-	int                               team;
+	std::bitset<k_max_players> is_present;
+	int                        team;
 
-	for (team = 0; team < k_player_color_count; team++)
+	for (team = 0; team < k_max_players; team++)
 	{
 		if (m_shroud_transition_maps[team].get() != 0)
 			is_present[team] = true;
 	}
 	put_bitset(stream, is_present);
-	for (team = 0; team < k_player_color_count; team++)
+	for (team = 0; team < k_max_players; team++)
 	{
 		t_shroud_transition_map const* transition_map = m_shroud_transition_maps[team].get();
 
@@ -5304,9 +5304,9 @@ bool t_adventure_map::read_shroud_transition_maps(std::streambuf& stream, int ve
 		return true;
 	}
 
-	std::bitset<k_player_color_count> is_present = get_bitset<k_player_color_count>(stream);
+	std::bitset<k_max_players> is_present = get_bitset<k_max_players>(stream);
 
-	for (int team = 0; team < k_player_color_count; team++)
+	for (int team = 0; team < k_max_players; team++)
 	{
 		if (!is_present[team])
 			continue;
@@ -5765,7 +5765,7 @@ bool t_adventure_map::read_winloss_strings(std::streambuf& stream, int version)
 
 	if (version < 16)
 	{
-		for (color = k_player_red; color < k_player_color_count; enum_incr(color))
+		for (color = k_player_red; color < k_max_players; enum_incr(color))
 		{
 			m_victory_condition_strings[color] = k_default_victory_condition;
 			m_loss_condition_strings[color] = k_default_loss_condition;
@@ -5778,7 +5778,7 @@ bool t_adventure_map::read_winloss_strings(std::streambuf& stream, int version)
 
 		if (!read_string16(stream, loss_condition) || !read_string16(stream, victory_condition))
 			return false;
-		for (color = k_player_red; color < k_player_color_count; enum_incr(color))
+		for (color = k_player_red; color < k_max_players; enum_incr(color))
 		{
 			m_loss_condition_strings[color] = loss_condition;
 			m_victory_condition_strings[color] = victory_condition;
@@ -5786,7 +5786,7 @@ bool t_adventure_map::read_winloss_strings(std::streambuf& stream, int version)
 	}
 	else
 	{
-		for (color = k_player_red; color < k_player_color_count; enum_incr(color))
+		for (color = k_player_red; color < k_max_players; enum_incr(color))
 		{
 			if (!read_string16(stream, m_loss_condition_strings[color]))
 				return false;
@@ -5884,7 +5884,7 @@ unsigned int t_adventure_map::get_event_tick() const
 // The game has only the copies in its callers.
 bool t_adventure_map::write_winloss_strings(std::streambuf& stream) const
 {
-	for (int color = 0; color < k_player_color_count; color++)
+	for (int color = 0; color < k_max_players; color++)
 	{
 		if (!write_string16(stream, m_loss_condition_strings[color]))
 			return false;

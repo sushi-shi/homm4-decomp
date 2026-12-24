@@ -497,9 +497,13 @@ void t_ai_combat_data_cache::generate_base_area_effect_point_set(t_area_effect_s
 		t_combat_creature* target = *creature;
 
 		if (target->get_number() <= 0)
+		{
 			continue;
+		}
 		if (target->is_active(k_spell_sanctuary))
+		{
 			continue;
+		}
 
 		t_map_point_2d            origin = target->get_cell_position();
 		t_combat_footprint const& footprint = target->get_footprint();
@@ -512,12 +516,16 @@ void t_ai_combat_data_cache::generate_base_area_effect_point_set(t_area_effect_s
 			for (offset.column = 0; offset.column < footprint_size; offset.column++)
 			{
 				if (!*cell++)
+				{
 					continue;
+				}
 
 				t_map_point_2d point = origin + offset;
 
 				if (point.row < size && point.column < size)
+				{
 					is_done[point.row * size + point.column] = true;
+				}
 			}
 		}
 		if (shape == k_area_effect_shape_fire_ring)
@@ -534,7 +542,9 @@ void t_ai_combat_data_cache::generate_base_area_effect_point_set(t_area_effect_s
 				t_combat_creature_list::iterator   iter;
 
 				for (iter = targets.begin(); iter != targets.end(); iter++)
+				{
 					area_point->add_creature(*iter);
+				}
 
 				std::pair<t_area_effect_point_set::iterator, bool> insertion = result.insert(area_point);
 
@@ -548,7 +558,9 @@ void t_ai_combat_data_cache::generate_base_area_effect_point_set(t_area_effect_s
 				for (offset.column = 0; offset.column < footprint_size; offset.column++)
 				{
 					if (!footprint[offset.row][offset.column])
+					{
 						continue;
+					}
 					// Only the edge counts.
 					int is_inside = offset.row != 0 && offset.row != footprint_size - 1 && offset.column != 0
 					    && offset.column != footprint_size - 1 && footprint[offset.row - 1][offset.column - 1]
@@ -558,7 +570,9 @@ void t_ai_combat_data_cache::generate_base_area_effect_point_set(t_area_effect_s
 					    && footprint[offset.row + 1][offset.column + 1];
 
 					if (is_inside)
+					{
 						continue;
+					}
 
 					t_counted_ptr<t_area_effect_point> area_point = new t_area_effect_point;
 					t_map_point_2d                     point = origin + offset;
@@ -587,7 +601,9 @@ void t_ai_combat_data_cache::generate_base_area_effect_point_set(t_area_effect_s
 			int index = point.row * size + point.column;
 
 			if (is_done[index])
+			{
 				continue;
+			}
 			is_done[index] = true;
 
 			t_counted_ptr<t_area_effect_point> area_point = new t_area_effect_point;
@@ -601,12 +617,18 @@ void t_ai_combat_data_cache::generate_base_area_effect_point_set(t_area_effect_s
 				t_combat_creature_list::iterator iter;
 
 				for (iter = targets.begin(); iter != targets.end(); iter++)
+				{
 					area_point->add_creature(*iter);
+				}
 			}
 			else
+			{
 				add_creatures_for_point(*m_battlefield, get_cell_center(point), radius * 8, is_fire, *area_point);
+			}
 			if (area_point->get_affected_list().empty())
+			{
 				continue;
+			}
 
 			std::pair<t_area_effect_point_set::iterator, bool> insertion = result.insert(area_point);
 

@@ -2005,56 +2005,55 @@ void t_adventure_ai::process_wandering_army(t_army& army)
 	t_adv_map_point position = army.get_position();
 	int             movement = army.get_movement() / 2;
 	int             tries = 0;
-	int             new_direction;
+	bool            is_changed;
 	t_wander_target target;
 
-	while (true)
+	do
 	{
-		bool any_direction = random(4) == 0;
+		int new_direction;
+
+		is_changed = false;
+
+		bool any_direction = random(0, 3) == 0;
 
 		target = select_wandering_destination(army, direction, movement, false, any_direction, new_direction);
-		if (target == k_wander_nowhere)
+		if (target == k_wander_nowhere && direction != -1)
 		{
-			if (direction == -1)
-				break;
 			direction = new_direction;
 			army.ai_set_wander_direction(direction);
-			if (tries++ >= 2)
-				break;
+			is_changed = true;
 		}
-		else
+		else if (target != k_wander_nowhere)
 		{
 			if (any_direction)
 			{
 				t_adventure_path const& path = army.get_path();
 
-				if (!path.empty())
+				if (path.size() > 0)
 				{
-					t_adventure_path_point const& step = path.front();
-					double                        angle;
+					int    column_offset = path[0].column - position.column;
+					int    row_offset = path[0].row - position.row;
+					double angle;
 
-					direction = offset_to_direction(step.row - position.row, step.column - position.column, angle);
+					direction = offset_to_direction(row_offset, column_offset, angle);
 				}
 			}
 			else if (direction == -1)
 				direction = new_direction;
-			break;
 		}
-	}
+	} while (is_changed && tries++ < 2);
 
 	int chance = army.get_patrol_radius() == -1 ? 3 : 2;
 
 	// Now and then it stays where it is.
-	if (target == k_wander_free_cell && random(chance + 1) == 0)
+	if (target == k_wander_free_cell && random(0, chance) == 0)
 		return;
 
 	t_adventure_path const& path = army.get_path();
 
-	if (!path.empty())
+	if (path.size() > 0)
 	{
-		t_adv_map_point const& next = path.front();
-
-		if (next != army.get_position())
+		if (path[0] != army.get_position())
 		{
 			t_counted_ptr<t_army_mover> mover = new t_army_mover(army.get_map_window(), &army, true, 0);
 
@@ -2064,6 +2063,8 @@ void t_adventure_ai::process_wandering_army(t_army& army)
 	}
 	if (target == k_wander_free_cell)
 	{
+		int new_direction;
+
 		target = select_wandering_destination(army, direction, movement, true, false, new_direction);
 		if (target == k_wander_enemy)
 		{

@@ -3,6 +3,7 @@
 #include "script_give_skill.h"
 
 #include "basic_dialog.h"
+#include "enum_operators.h"
 #include "hero.h"
 #include "script_action_execution_context.h"
 #include "script_context.h"
@@ -269,7 +270,7 @@ static void recursive_increase_skill(t_hero* hero, t_skill_type type, t_skill_ex
 	if (hero == 0)
 		return;
 
-	t_skill_mastery             mastery = static_cast<t_skill_mastery>(hero->get_skill(type) + 1);
+	t_skill_mastery             mastery = enum_add(hero->get_skill(type), 1);
 	t_skill                     skill(type, mastery);
 	std::vector<t_skill> const& requirements = get_requirements(skill);
 

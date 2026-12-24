@@ -4239,7 +4239,11 @@ static bool read_abilities(std::streambuf& stream, bool* abilities)
 	int count = get<unsigned short>(stream);
 
 	while (count-- != 0)
-		abilities[get<short>(stream)] = true;
+	{
+		t_creature_ability ability = t_creature_ability(get<short>(stream));
+
+		abilities[ability] = true;
+	}
 	return true;
 }
 
@@ -4334,10 +4338,10 @@ bool t_combat_creature::read(t_combat_reader& reader)
 	m_speed_bonus = get<short>(stream);
 	m_terrain_bonus = 0;
 	m_waiting = get<unsigned char>(stream) != 0;
-	if (version < 1)
-		m_is_elevated = false;
-	else
+	if (version >= 1)
 		m_is_elevated = get<bool>(stream);
+	else
+		m_is_elevated = false;
 	// In an older game the sanctuary had no end.
 	if (version < 3 && m_spell_effects[k_spell_sanctuary].is_active && m_spell_effects[k_spell_sanctuary].duration <= 0)
 		m_spell_effects[k_spell_sanctuary].duration = 6;
@@ -4349,10 +4353,10 @@ bool t_combat_creature::read(t_combat_reader& reader)
 	set_sounds();
 	change_active_spell_effect();
 
-	int brightness = m_brightness;
-	int saturation = m_saturation;
 	int hue = m_hue;
 	int hue_amount = m_hue_amount;
+	int saturation = m_saturation;
+	int brightness = m_brightness;
 
 	m_hue = 0;
 	m_hue_amount = 0;

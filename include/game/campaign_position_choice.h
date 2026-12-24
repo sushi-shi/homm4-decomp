@@ -1,4 +1,8 @@
-// A campaign can let the player choose with which of its heroes to begin.
+// The question that a campaign can ask before it begins: as which of several heroes to play it. A choice of two or more is
+// for a game that several people play on one computer.
+//
+// Evidence: the constructor (0x005ad520), read (0x005ad6f0), clear (0x005ad9e0) and the dialog (0x005adc90). The name of the
+// class is a proposal of the debug symbols. No name of a member is left.
 #ifndef CAMPAIGN_POSITION_CHOICE_H
 #define CAMPAIGN_POSITION_CHOICE_H
 
@@ -15,18 +19,13 @@ struct t_campaign_position_choice
 {
 	struct t_position
 	{
-		void clear_text()
-		{
-			has_own_text = false;
-			biography = "";
-			name = "";
-		}
+		void clear_custom_text();
 
-		bool        can_be_chosen;
-		bool        has_own_text;    // else the name and the biography that belong to the portrait
+		bool        is_enabled;
+		bool        has_custom_text;
+		std::string name;      // these two only with custom text, else those of the portrait's hero
 		std::string biography;
-		std::string name;
-		int         portrait;        // -1 for none
+		int         portrait;
 	};
 
 	t_campaign_position_choice();
@@ -35,12 +34,12 @@ struct t_campaign_position_choice
 	bool read(std::streambuf& stream);
 
 	bool          is_enabled;
-	std::string   text;              // over the portraits
-	unsigned char count;             // how many can be chosen
+	std::string   text; // of the dialog
+	unsigned char maximum_count; // how many positions may be chosen
 	t_position    positions[k_player_color_count];
 };
 
-// Returns false if the player has cancelled the dialog.
+// Changes who plays in setups. Returns false if the player has cancelled the dialog.
 bool do_campaign_position_choice_dialog(t_campaign_position_choice const& choice, t_map_header const& header,
                                         std::vector<t_player_setup>& setups);
 

@@ -931,16 +931,16 @@ namespace
 		if (!choice.is_enabled)
 			return;
 		text("question", choice.text);
-		number("positions to choose", choice.count);
+		number("positions to choose", choice.maximum_count);
 		for (int i = 0; i < k_player_color_count; i++)
 		{
 			t_campaign_position_choice::t_position const& position = choice.positions[i];
 
-			flag("can be chosen", position.can_be_chosen);
-			if (!position.can_be_chosen)
+			flag("can be chosen", position.is_enabled);
+			if (!position.is_enabled)
 				continue;
 			number("portrait", position.portrait);
-			flag("own text", position.has_own_text);
+			flag("own text", position.has_custom_text);
 			text("biography", position.biography);
 			text("hero name", position.name);
 		}

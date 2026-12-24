@@ -1488,3 +1488,18 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "carryover_hero"
 source = "src/game/carryover_hero.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "campaign_position_choice_dialog"
+source = "src/game/campaign_position_choice_dialog.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_magic_university"
+source = "src/game/dialog_magic_university.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_resurrect"
+source = "src/game/dialog_resurrect.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

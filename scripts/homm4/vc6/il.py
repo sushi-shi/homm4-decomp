@@ -242,13 +242,15 @@ NAMED = re.compile(rb"(?=((?:.[\x80-\xff]..|.[\x00-\x7f]))\x00([!-~][ -~]*)\x00)
 SOURCE_FILE = re.compile(rb"\x12(.[\x80-\xff]..|.[\x00-\x7f])([A-Za-z]:\\[ -~]*)\x00", re.S)
 
 
-def _symbols(gl: bytes) -> dict[int, tuple[str, int]]:
-    """Name and end of the name by handle: `<handle> 00 <name> 00`, and `12 <handle> <path> 00` for source files."""
-    found = {}
+def _symbols(gl: bytes) -> dict[int, list[tuple[str, int]]]:
+    """Names and the ends of the names by handle: `<handle> 00 <name> 00`, and `12 <handle> <path> 00` for source files.
+    ilgl is searched for them, so bytes in the middle of a record can look like one. Such names are short, the longest
+    comes first."""
+    found: dict[int, list[tuple[str, int]]] = {}
     for pattern in (NAMED, SOURCE_FILE):
         for match in pattern.finditer(gl):
-            found.setdefault(Reader(match[1], 0, "msvc6-sp3").handle(), (match[2].decode("latin-1"), match.end(2) + 1))
-    return found
+            found.setdefault(Reader(match[1], 0, "msvc6-sp3").handle(), []).append((match[2].decode("latin-1"), match.end(2) + 1))
+    return {handle: sorted(names, key=lambda one: -len(one[0])) for handle, names in found.items()}
 
 
 def _record(reader: Reader, start: int, in_header: bool) -> tuple[int, int] | None:
@@ -264,6 +266,19 @@ def _record(reader: Reader, start: int, in_header: bool) -> tuple[int, int] | No
     reader.number()
     place, _, cost, flags = reader.number(), reader.number(), reader.short(), reader.handle()
     return (cost, flags) if place == start and bool(flags & IN_HEADER) == in_header else None
+
+
+def _function(gl: bytes, names: list[tuple[str, int]], compiler: str, start: int, in_header: bool) -> tuple[str | None, int | None, int]:
+    """Name, cost and flags of the function whose tuples stand at `start`, from the one of its names whose record gives
+    that place. Without one, nothing uses the function, unless a decorated name shows that its record was misread."""
+    for name, end in names:
+        try:
+            if record := _record(Reader(gl, end, compiler), start, in_header):
+                return name, *record
+        except Desync:
+            if name.startswith("?"):
+                raise
+    return next((name for name, _ in names if name.startswith("?")), None), None, 0
 
 
 def _split(pch: bytes) -> tuple[bytes, bytes]:
@@ -307,11 +322,9 @@ def read(folder: Path, compiler: str, dll: str, pch: Path | None) -> Unit:
             head = next(one for one in body.counted if one.opcode != OPEN)
             if head.opcode != FUNCTION:
                 raise Desync(f"the function at {body.start:#x} does not begin with its symbol")
-            if head.operands[0][1] in own:
-                body.name, end = own[head.operands[0][1]]
-                body.stored, body.flags = _record(Reader(gl, end, compiler), body.start, in_header) or (None, 0)
+            body.name, body.stored, body.flags = _function(gl, own.get(head.operands[0][1], []), compiler, body.start, in_header)
             found.append(body)
-    return Unit(found, {handle: name for handle, (name, _) in (others | own).items()}, known)
+    return Unit(found, {handle: names[0][0] for handle, names in (others | own).items()}, known)
 
 
 def of(unit: str) -> Unit:

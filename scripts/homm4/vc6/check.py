@@ -79,14 +79,19 @@ def places(unit: str, count: Counter) -> list[str]:
 
 def run(args: argparse.Namespace) -> int:
     units = args.unit or list(sources())
-    count, failed = Counter(), 0
+    count, failed, unread = Counter(), 0, []
     for compiler in sorted({sources()[unit].compiler for unit in units}):
         control(compiler, next(unit for unit in units if sources()[unit].compiler == compiler))
     for unit in units:
-        found, roots = il.of(unit), trace.of(unit)
-        wrong = replay(unit) + costs(found, roots, count) + decisions(unit, roots, count) \
-            + jumps(unit, count) + places(unit, count)
-        count["units"] += 1
+        try:
+            found, roots = il.of(unit), trace.of(unit)
+            wrong = replay(unit) + costs(found, roots, count) + decisions(unit, roots, count) \
+                + jumps(unit, count) + places(unit, count)
+            count["units"] += 1
+        except (Exception, SystemExit) as error:        # the other units are checked all the same
+            unread.append(unit)
+            print(f"[vc6] {unit} cannot be read: {error if isinstance(error, SystemExit) else repr(error)}")
+            continue
         failed += bool(wrong)
         for text in wrong[:5]:
             print(f"[vc6] {unit}: {text}")
@@ -107,4 +112,6 @@ def run(args: argparse.Namespace) -> int:
 [vc6]   operands   {count['pairs']:,} pairs in order, {count['pairs by hash']:,} by their hashes; {count['variables ranked']:,} hashes of variables
 [vc6]   registers  {count['groups']:,} groups by the cost of {8 * count['groups']:,} registers, their priorities from {count['blocks']:,} blocks, {count['sets']:,} sets of registers left; {count['temporaries']:,} temporaries, {count['in turn']:,} in turn, {count['wanted']:,} where wanted; {count['split']:,} values taken out of an instruction
 [vc6]   frames     {count['values']:,} values in {count['bins']:,} places""")
+    if unread:
+        raise SystemExit(f"[vc6] {len(unread)} of {len(units)} units cannot be read: {', '.join(unread)}")
     return int(bool(failed))

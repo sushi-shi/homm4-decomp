@@ -3,6 +3,7 @@
     the toolchain + tools/vc6/shim.c + places.tsv --> build/vc6/<compiler>/bin/   CL with the shim as C2.DLL
     a unit --that CL--> build/vc6/units/<unit>/   ilin ilgl ilsy ilex   what the first pass handed over
                                                   trace.txt             the events of the inline pass
+                                                  flow.txt              the events of the passes over jumps
 
 The object of such a run is compared with that of the untouched compiler and thrown away.
 """
@@ -85,7 +86,8 @@ def capture(unit: str) -> Path:
     if record.is_file() and record.read_text() == key:
         return folder
     record.unlink(missing_ok=True)
-    data = compile_with(unit, folder / "traced.obj", VC6_SAVE="il", VC6_TRACE="trace.txt")
+    data = compile_with(unit, folder / "traced.obj", VC6_SAVE="il", VC6_TRACE="trace.txt",
+                        VC6_FLOW="flow.txt")
     if data != direct(unit):
         raise SystemExit(f"[vc6] {unit}: the traced compiler makes another object")
     record.write_text(key)

@@ -79,6 +79,8 @@ And what `homm4 vc6` makes to look into the compiler ([its documents](../vc6/REA
   | `extra` | a function of our object that stands in another unit or has no address |
 
   A reference that is not settled keeps two different names and costs score.
+- **`cc` of the unit with `/Yc` has a second output**, `objdiff/base/precompiled.pch`. Every unit with `/Yu` reads it, so ninja
+  makes it first, in both graphs.
 - **Nothing reads the ledger** except `status`.
 - **`sema shape` ends in text.** It compares our source with the debug build of October 2002, and nothing reads its result
   or the objects in `debug/`. `homm4 build` does not make them.

@@ -67,13 +67,16 @@ def graph(units: list[str]) -> str:
     raw = [targets.RAW / f"{unit.unit}.obj" for unit in tables.link_order()]
     stage("link-view", [post_link.VIEW], [ROOT / project.SPEC["inputs"]["retail"]["path"], post_link.EDITS])
     stage("delink", [targets.FUNCLETS, *raw], [post_link.VIEW, tables.FUNCTIONS, tables.RELOCS, tables.LINK_ORDER])
-    for unit in units:
-        source = project.sources()[unit]
-        object_, record = cc.BASE / f"{unit}.obj", cc.BASE / f"{unit}.obj.key"
+    headers = {cc.header_of(cc.flags_of(unit), "/Yu") for unit in units} - {None}
+    for unit in dict.fromkeys([*units, *map(cc.maker, sorted(headers))]):
         for rule, place in folder.items():
-            stage(rule, [place / f"{unit}.obj", place / f"{unit}.obj.key"],
-                  [source.path, ROOT / "config/units.toml", ROOT / "config/project.toml", cc.TIMES,
-                   ROOT / "flake.nix", ROOT / "flake.lock"], unit)
+            read, written = (list(filter(None, [cc.header_of(cc.flags_of(unit, rule == "cc-debug"), option)]))
+                             for option in ("/Yu", "/Yc"))
+            stage(rule, [place / f"{unit}.obj", place / f"{unit}.obj.key", *written],
+                  [project.sources()[unit].path, *read, ROOT / "config/units.toml", ROOT / "config/project.toml",
+                   cc.TIMES, ROOT / "flake.nix", ROOT / "flake.lock"], unit)
+    for unit in units:
+        object_, record = cc.BASE / f"{unit}.obj", cc.BASE / f"{unit}.obj.key"
         stage("claims", [claims.CLAIMS / f"{unit}.tsv"],
               [object_, record, post_link.VIEW, tables.FUNCTIONS, tables.LINK_ORDER], unit)
     stage("model", [model.OUTPUT], [*(claims.CLAIMS / f"{unit}.tsv" for unit in project.sources()), post_link.VIEW,

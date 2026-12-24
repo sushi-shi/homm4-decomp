@@ -4,6 +4,8 @@
  *   VC6_SAVE=il       copy what the first pass wrote to ilin, ilgl, ilsy and ilex
  *   VC6_FEED=il       put such copies in place of what the first pass wrote
  *   VC6_TRACE=file    write what the inline pass does, a line for each event (homm4.vc6.trace reads it)
+ *   VC6_FLOW=file     the same for the passes over jumps (homm4.vc6.flow reads it)
+ *   VC6_OTHER=name    with VC6_FLOW: this function finds the other kind of frame left by the function before it
  *   VC6_BREAK=1       leave out an option: the object must then differ
  *
  * places.h is made by homm4.vc6.shim from the table of places: this file holds no address. A hook goes in only
@@ -21,7 +23,7 @@ typedef unsigned char Byte;
 typedef unsigned long Dword;
 
 static Byte *real;
-static FILE *trace;
+static FILE *trace, *flow;
 
 #define DWORD_AT(base, offset) (*(Dword *)((Byte *)(base) + (offset)))
 #define SHORT_AT(base, offset) (*(short *)((Byte *)(base) + (offset)))
@@ -41,7 +43,7 @@ typedef struct { Dword edi, esi, ebp, esp, ebx, edx, ecx, eax, flags, stack[1]; 
 #define STACK(r, offset) ((r)->stack[(offset) / 4])
 
 /* A function symbol: name, cost, two words of flags. The record of a function of another unit ends before the cost. */
-static void symbol(Byte *s)
+static void symbol(const Byte *s)
 {
     fprintf(trace, "\t%s", *(char **)(s + 0x18));
     if (DWORD_AT(s, 0x36) & 0x4000)
@@ -113,6 +115,158 @@ static void __cdecl onExpanded(Registers *r)
     fprintf(trace, "expanded\t%lu\n", STACK(r, 0x34));
 }
 
+/* ---- the events of the passes over jumps ---------------------------------------------------------------------- */
+
+#define NEXT(tuple) (*(Byte **)(tuple))
+#define PREVIOUS(tuple) (*(Byte **)((tuple) + 0x0c))
+#define IS_CODE(tuple) ((tuple)[9] & 1)
+
+/* A tuple: address, kind, opcode, condition of a jump. */
+static void tuple(const Byte *t)
+{
+    fprintf(flow, "\t%lx %x %lx %lx", (Dword)t, t[8], DWORD_AT(t, 4), t[8] == 0x11 ? DWORD_AT(t, 0x20) : 0);
+}
+
+/* Bytes of each instruction between two tuples, in a frame by EBP, in one by ESP, or as the compiler takes them now. */
+static void sizes(const Byte *first, const Byte *last, Dword byEsp, Dword slots)
+{
+    Dword *frame = (Dword *)(real + PLACE_frameByEsp), *slot = (Dword *)(real + PLACE_slotsByEsp);
+    Dword frameNow = *frame, slotNow = *slot;
+    *frame = byEsp, *slot = slots;
+    fprintf(flow, "\t");
+    for (; ; first = NEXT(first)) {
+        if (IS_CODE(first))
+            fprintf(flow, "%d ", ((int (__fastcall *)(const Byte *))(real + PLACE_instructionSize))(first));
+        if (first == last) break;
+    }
+    *frame = frameNow, *slot = slotNow;
+}
+
+static void allSizes(const Byte *first, const Byte *last)
+{
+    sizes(first, last, DWORD_AT(real, PLACE_frameByEsp), DWORD_AT(real, PLACE_slotsByEsp));
+    sizes(first, last, 0, 0);
+    sizes(first, last, 1, 1);
+}
+
+static void __cdecl onFlow(Registers *r)
+{
+    static int exchanged;
+    char other[4096];
+    if (!exchanged && GetEnvironmentVariableA("VC6_OTHER", other, sizeof other)
+        && !strcmp(other, *(char **)(*(Byte **)r->ecx + 0x18))) {
+        exchanged = 1;
+        DWORD_AT(real, PLACE_frameByEsp) = DWORD_AT(real, PLACE_slotsByEsp) = !DWORD_AT(real, PLACE_frameByEsp);
+    }
+    fprintf(flow, "function\t%lu\t%lu\t%d\t%s\n", DWORD_AT(real, PLACE_frameByEsp), DWORD_AT(real, PLACE_slotsByEsp),
+            DWORD_AT(real, PLACE_optionFast) != 0, *(char **)(*(Byte **)r->ecx + 0x18));
+}
+
+static void __cdecl onFrame(Registers *r)
+{
+    fprintf(flow, "frame\t%lx\t%s\n", DWORD_AT(r->esi, 0x34), *(char **)(*(Byte **)r->esi + 0x18));
+}
+
+static void references(const Byte *label)
+{
+    const Byte *reference = *(Byte **)(label + 0x1c);
+    for (; reference; reference = NEXT(reference))
+        tuple(*(Byte **)(reference + 0x0c));
+    fprintf(flow, "\n");
+}
+
+static void __cdecl onJumps(Registers *r)
+{
+    fprintf(flow, "jumps\t%lx", r->ecx);
+    references((Byte *)r->ecx);
+}
+
+static void __cdecl onPair(Registers *r)
+{
+    const Byte *a = (Byte *)r->ebp, *b = (Byte *)r->ebx;
+    fprintf(flow, "pair\t%lx\t%lx\t%lu\t%u\t%u\t%u\t%u\t%lx", (Dword)a, (Dword)b, STACK(r, 0x18), SHORT_AT(a, 0x10) & 0xffff,
+            SHORT_AT(b, 0x10) & 0xffff, SHORT_AT(a, 0x12) & 0xffff, SHORT_AT(b, 0x12) & 0xffff, STACK(r, 0x28));
+    tuple((Byte *)r->esi);
+    tuple((Byte *)r->edi);
+    allSizes(NEXT(r->esi), a);
+    fprintf(flow, "\n");
+}
+
+static void __cdecl onJoined(Registers *r)
+{
+    const Byte *t;
+    fprintf(flow, "joined\t%lx\t%lx\t%lx\t", r->ebp, r->ebx, r->esi);
+    for (t = NEXT(r->esi); t != (Byte *)r->ebp; t = NEXT(t))
+        if (t[8] == 0x11) fprintf(flow, "%lx ", (Dword)t);
+    fprintf(flow, "\n");
+}
+
+static void __cdecl onUnentered(Registers *r)
+{
+    const Byte *before = PREVIOUS(r->ecx);
+    while (before && !IS_CODE(before))
+        before = PREVIOUS(before);
+    fprintf(flow, "front\t%lx", r->ecx);
+    if (before) tuple(before); else fprintf(flow, "\t0 0 0 0");
+    references((Byte *)r->ecx);
+}
+
+static void __cdecl onUnenteredPair(Registers *r)
+{
+    fprintf(flow, "both\t%lx\t%lx\t%lu\t%u\t%u\n", r->ebp, r->ebx, STACK(r, 0x14), SHORT_AT(r->ebp, 0x10) & 0xffff,
+            SHORT_AT(r->ebx, 0x10) & 0xffff);
+}
+
+static void __cdecl onPutInFront(Registers *r)
+{
+    fprintf(flow, "placed\n");
+}
+
+static void __cdecl onFall(Registers *r)
+{
+    fprintf(flow, "fall\t%lx\t%lu\t%u\n", r->ebp, STACK(r, 0x10), SHORT_AT(r->ebp, 0x10) & 0xffff);
+}
+
+static void __cdecl onFallJoined(Registers *r)
+{
+    fprintf(flow, "landed\t%lx\n", r->ebp);
+}
+
+/* The jump, what stands in front of the block that it goes to, the kinds of the block's tuples, their sizes. */
+static void exitBlock(const Byte *jump, const Byte *label, const Byte *last)
+{
+    const Byte *before = PREVIOUS(label), *t, *target;
+    while (before && !IS_CODE(before) && before[8] != 0x1a)
+        before = before[8] == 0x19 ? 0 : PREVIOUS(before);
+    target = before && before[8] == 0x11 ? *(Byte **)(before + 0x18) : 0;
+    fprintf(flow, "exit\t%lx\t%u\t%d", (Dword)jump, SHORT_AT(jump, 0x10) & 0xffff,
+            target && target[8] == 4 && *(Byte **)(*(Byte **)(target + 0x14) + 0x32) == label);
+    if (before) tuple(before); else fprintf(flow, "\t0 0 0 0");
+    fprintf(flow, "\t");
+    for (t = NEXT(label); ; t = NEXT(t)) {
+        fprintf(flow, "%x ", t[8]);
+        if (t == last) break;
+    }
+    allSizes(NEXT(label), last);
+    fprintf(flow, "\n");
+}
+
+static void __cdecl onExitTest(Registers *r)
+{
+    exitBlock((Byte *)STACK(r, 0x14), (Byte *)r->ebx, (Byte *)r->edi);
+}
+
+static void __cdecl onExitMoved(Registers *r)
+{
+    exitBlock((Byte *)r->esi, (Byte *)r->ebx, (Byte *)r->edi);
+    fprintf(flow, "moved\n");
+}
+
+static void __cdecl onExitCopied(Registers *r)
+{
+    fprintf(flow, "copied\n");
+}
+
 /* ---- hooks --------------------------------------------------------------------------------------------------- */
 
 typedef struct {
@@ -123,7 +277,7 @@ typedef struct {
     void (__cdecl *handler)(Registers *);
 } Hook;
 
-static const Hook hooks[] = {
+static const Hook inlineHooks[] = {
     {HOOK_inlineRoot, onRoot},
     {HOOK_inlineCallTuple, onCall},
     {HOOK_inlineCandidateListed, onListed},
@@ -132,6 +286,22 @@ static const Hook hooks[] = {
     {HOOK_inlineContextRefusal, onStatement},
     {HOOK_inlineBodyFetched, onCopy},
     {HOOK_inlineExpanded, onExpanded},
+};
+
+static const Hook flowHooks[] = {
+    {HOOK_optimizeFlow, onFlow},
+    {HOOK_frameAddressed, onFrame},
+    {HOOK_jumpsToLabel, onJumps},
+    {HOOK_tailMergeOtherTest, onPair},
+    {HOOK_tailsJoined, onJoined},
+    {HOOK_labelUnentered, onUnentered},
+    {HOOK_unenteredPairTest, onUnenteredPair},
+    {HOOK_unenteredPairJoined, onPutInFront},
+    {HOOK_tailMergeTest, onFall},
+    {HOOK_fallJoined, onFallJoined},
+    {HOOK_exitCopyTest, onExitTest},
+    {HOOK_exitMoved, onExitMoved},
+    {HOOK_exitCopied, onExitCopied},
 };
 
 static void relative(Byte *at, Byte opcode, const Byte *to)
@@ -160,6 +330,27 @@ static int install(const Hook *hook)
     relative(at, 0xe9, place + hook->size);
     relative(place, 0xe9, stub);
     return 0;
+}
+
+/* The file that a variable names, with all hooks of its events in place. 0: no such variable. */
+static int start(const char *variable, FILE **file, const Hook *hooks, int count)
+{
+    char name[MAX_PATH];
+    int i;
+    if (!GetEnvironmentVariableA(variable, name, sizeof name))
+        return 0;
+    *file = fopen(name, "w");
+    if (!*file) return fail("cannot write", name);
+    for (i = 0; i < count; ++i)
+        if (install(&hooks[i])) return 1;
+    return 0;
+}
+
+static void finish(FILE *file)
+{
+    if (!file) return;
+    fprintf(file, "end\n");
+    fclose(file);
 }
 
 /* ---- the two functions of a pass ----------------------------------------------------------------------------- */
@@ -208,17 +399,12 @@ int __stdcall InvokeCompilerPass(int argc, char **argv, int last)
         if (k == argc) return fail("no option", "-Gy"), 2;
         argc = k;
     }
-    if (GetEnvironmentVariableA("VC6_TRACE", name, sizeof name)) {
-        trace = fopen(name, "w");
-        if (!trace) return fail("cannot write", name), 2;
-        for (i = 0; i < sizeof hooks / sizeof *hooks; ++i)
-            if (install(&hooks[i])) return 2;
-    }
+    if (start("VC6_TRACE", &trace, inlineHooks, sizeof inlineHooks / sizeof *inlineHooks)
+        || start("VC6_FLOW", &flow, flowHooks, sizeof flowHooks / sizeof *flowHooks))
+        return 2;
     code = ((Invoke)GetProcAddress((HMODULE)real, "_InvokeCompilerPass@12"))(argc, argv, last);
-    if (trace) {
-        fprintf(trace, "end\n");
-        fclose(trace);
-    }
+    finish(trace);
+    finish(flow);
     return code;
 }
 

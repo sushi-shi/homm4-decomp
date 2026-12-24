@@ -35,6 +35,7 @@
 #define private public
 #define protected public
 #include "adv_actor_model_definition.h"
+#include "bitmap_group_24.h"
 #include "bitmap_raw.h"
 #include "combat_actor_model_definition.h"
 #include "combat_castle.h"
@@ -218,6 +219,46 @@ namespace
 		return true;
 	}
 
+	// The rows as the file has them: two numbers of 16 bits, left and right, and one of 32 bits, the offset. A layer
+	// without rows has none of the blocks; one with less than 4 bits of transparency only the first two.
+	void show(t_bitmap_layer_24 const& layer)
+	{
+		int height = layer.get_height();
+		int size = layer.get_data_size();
+
+		number("colors", layer.m_palette.size());
+		block("palette", layer.m_palette.begin(), layer.m_palette.size() * sizeof(t_pixel_24));
+		text("name", layer.m_name);
+		number("alpha depth", layer.m_alpha_depth);
+		numbers("rectangle", 4, &layer.m_rect.left);
+		if (height <= 0)
+			return;
+		block("rows", layer.m_rows.get(), height * sizeof(t_bitmap_row));
+		block("pixels", layer.m_data.get(), size);
+		if (layer.m_alpha_depth < 4)
+			return;
+		block("alpha", layer.m_alpha_mask.get(), (size + 1) >> 1);
+		block("block alpha", layer.m_block_alpha.get(), (size + 0x83) >> 7);
+	}
+
+	// In the order of the game, which sorts the layers by name.
+	void show(t_bitmap_group_24 const& group)
+	{
+		number("layers", group.size());
+		for (int i = 0; i < group.size(); i++)
+			show(group[i]);
+	}
+
+	bool read_layers(std::streambuf& stream)
+	{
+		t_bitmap_group_24 group;
+
+		if (!group.read(stream))
+			return false;
+		show(group);
+		return true;
+	}
+
 	bool read_castle(std::streambuf& stream)
 	{
 		t_combat_castle castle;
@@ -359,6 +400,7 @@ namespace
 		{ "combat_actor", read_combat_actor },
 		{ "combat_header_table_cache", read_combat_header_table },
 		{ "high_scores", read_high_scores },
+		{ "layers", read_layers },
 		{ "sound", read_sound },
 		{ "strings", read_strings },
 		{ "table", read_table },

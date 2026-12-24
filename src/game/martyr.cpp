@@ -112,7 +112,7 @@ t_mouse_window* t_spell_martyr::mouse_move(t_screen_point const& point, std::str
 	if (creature == 0)
 		return cursor;
 	cursor = m_battlefield.get_spell_cannot_cast_cursor();
-	if (!::can_cast(*m_caster, m_cast_spell, *creature, &help_text))
+	if (!::can_cast(*m_caster, m_spell, *creature, &help_text))
 		return cursor;
 	if (creature == m_target)
 	{
@@ -134,7 +134,7 @@ bool t_spell_martyr::left_click(t_screen_point const& point)
 
 	if (creature == 0)
 		return false;
-	if (!::can_cast(*m_caster, m_cast_spell, *creature, 0))
+	if (!::can_cast(*m_caster, m_spell, *creature, 0))
 		return false;
 	if (m_is_choosing_martyr)
 	{

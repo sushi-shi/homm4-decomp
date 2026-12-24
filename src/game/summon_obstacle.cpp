@@ -60,7 +60,7 @@ bool t_summon_obstacle::can_cast_here(t_map_point_2d const& cell, std::string* r
 	if (iterator == end)
 		return true;
 	if (reason != 0)
-		*reason = replace_spell_keywords(k_text_too_close, *m_caster, m_cast_spell, *iterator);
+		*reason = replace_spell_keywords(k_text_too_close, *m_caster, m_spell, *iterator);
 	return false;
 }
 
@@ -111,7 +111,7 @@ void t_summon_obstacle::execute(t_combat_creature& caster)
 	std::string                 name = choice.data->name;
 	double                      scale = m_battlefield.get_model_scale();
 	t_combat_object_model_cache model = get_combat_object_model_cache(name, scale);
-	int                         hit_points = m_caster->get_spell_power(m_cast_spell, -1);
+	int                         hit_points = m_caster->get_spell_power(m_spell, -1);
 	t_attackable_obstacle*      obstacle = new t_attackable_obstacle(model, hit_points);
 
 	obstacle->place(m_battlefield, position << 4);

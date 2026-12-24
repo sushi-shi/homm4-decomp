@@ -44,6 +44,11 @@ public:
 	{
 		return m_shipyard_id;
 	}
+	void ai_set_can_build_ship(bool can_build_ship, int shipyard_id)
+	{
+		m_can_build_ship = can_build_ship;
+		m_shipyard_id = shipyard_id;
+	}
 	bool blocks_army(t_creature_array const& army, t_adventure_map const& map, bool on_bridge, t_path_search_type search_type) const;
 	bool is_blocked(bool on_bridge) const
 	{

@@ -12,38 +12,46 @@
 #include "adv_map_point.h"
 #include "direction.h"
 
+class t_creature_array;
+
+// How an army comes to a cell. The names of the constants are missing.
+enum t_army_path_state
+{
+	k_army_path_state_0, // over land
+	k_army_path_state_1,
+	k_army_path_state_2, // on a ship; it goes on board there
+	k_army_path_state_3,
+	k_army_path_state_4, // for push(): as before; it comes out of a gateway there
+	k_army_path_state_5  // for push(): over land or on a ship, by the terrain
+};
+
 // What is known about the way to one cell of the map. The two sets of members about the enemies are for all enemies and
 // for those that the player sees.
 struct t_adventure_path_data
 {
-	t_adventure_path_data()
-	{
-		memset(this, 0, sizeof(*this));
-	}
-
 	unsigned        is_reached : 1;
 	t_direction     direction : 5; // of the last step
-	unsigned        blocked_by_enemy : 1;
-	unsigned        unknown_7 : 1;
+	unsigned        blocked_by_enemy : 1; // the way leads through the reach of an enemy
+	unsigned        was_visited : 1;  // it stays if is_reached is taken back
 	unsigned        enemy_near : 1;      // an army that comes here can be attacked
 	t_direction     enemy_direction : 5; // the last step of the enemy
 	unsigned        enemy_distance : 5;
 	unsigned        enemy_can_attack : 1; // nothing stands at the corners of its last step
-	unsigned        unknown_20 : 1;
+	unsigned        is_dangerous : 1; // by the danger map of the computer player
 	unsigned        visible_enemy_near : 1;
 	t_direction     visible_enemy_direction : 5;
 	unsigned        visible_enemy_distance : 5;
 	unsigned        visible_enemy_can_attack : 1;
-	int             unknown_8;
-	int             unknown_c;
-	char            m_unknown_10[4];
-	int             unknown_14;
-	t_adv_map_point previous;
-	unsigned int    move_cost; // from the start to this cell
-	int             unknown_2c;
-	int             unknown_30; // a ship can only be boarded where it is 0
-	unsigned short  unknown_34;
-	int             unknown_38;
+	unsigned int      adjusted_move_cost; // with what barriers and dangers add for the computer player
+	float             barrier;            // what the ships cost that the way needs
+	t_creature_array* enemy;              // that has to be fought here, for the computer player
+	float             danger;             // the value of the creatures that the way costs
+	t_adv_map_point   previous;
+	unsigned int      move_cost;  // from the start to this cell
+	unsigned int      unknown_2c; // the movement that is left when the army comes here
+	t_army_path_state unknown_30; // a ship can only be boarded where it is 0
+	unsigned short    step_count;
+	float             value;              // what the cell is worth for the computer player
 };
 
 struct t_adventure_path_point : public t_adventure_path_data, public t_adv_map_point

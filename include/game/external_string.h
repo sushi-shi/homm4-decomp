@@ -44,5 +44,6 @@ private:
 };
 
 extern t_external_string const k_text_open_failure;
+extern t_external_string const k_text_read_failed;
 
 #endif

@@ -18,14 +18,69 @@ class t_ai_army_data_cache : public t_counted_object
 {
 public:
 	t_ai_army_data_cache()
-		: m_bounty(0), m_unknown_c(false), m_unknown_d(false), m_unknown_e(false), m_nearest_town(0),
-		  m_nearest_town_distance(-1), m_urgent_target(false), m_unknown_2c(-1), m_unknown_40(false)
+		: m_bounty(0), m_is_sleeping(false), m_has_target(false), m_has_moved_once(false), m_nearest_town(0),
+		  m_nearest_town_distance(-1), m_urgent_target(false), m_target_move_cost(-1), m_unknown_40(false)
 	{
 	}
 
+	void clear_target()
+	{
+		m_has_target = false;
+	}
+	void compare_nearest_town(t_town* town, int distance)
+	{
+		if (distance < m_nearest_town_distance)
+		{
+			m_nearest_town_distance = distance;
+			m_nearest_town = town;
+		}
+	}
 	float get_bounty() const
 	{
 		return m_bounty;
+	}
+	t_town* get_nearest_town() const
+	{
+		return m_nearest_town;
+	}
+	int get_nearest_town_distance() const
+	{
+		return m_nearest_town_distance;
+	}
+	t_adv_map_point const& get_target() const
+	{
+		return m_target;
+	}
+	bool get_urgent_target() const // a town that it must reach
+	{
+		return m_urgent_target;
+	}
+	bool has_moved_once() const
+	{
+		return m_has_moved_once;
+	}
+	void increment_bounty(float amount)
+	{
+		m_bounty += amount;
+	}
+	bool is_sleeping() const
+	{
+		return m_is_sleeping;
+	}
+	void set_moved_once(bool has_moved_once)
+	{
+		m_has_moved_once = has_moved_once;
+	}
+	void set_sleeping(bool is_sleeping)
+	{
+		m_is_sleeping = is_sleeping;
+	}
+	void set_target(t_adv_map_point const& target, float value, int move_cost)
+	{
+		m_has_target = true;
+		m_target = target;
+		m_target_value = value;
+		m_target_move_cost = move_cost;
 	}
 	void inc_threat(t_town* town)
 	{
@@ -33,11 +88,11 @@ public:
 	}
 	void start_turn()
 	{
-		m_unknown_e = false;
-		m_unknown_c = false;
-		m_unknown_d = false;
-		m_unknown_2c = -1;
-		m_unknown_30 = 0;
+		m_has_moved_once = false;
+		m_is_sleeping = false;
+		m_has_target = false;
+		m_target_move_cost = -1;
+		m_target_value = 0;
 		m_threats.clear();
 		m_urgent_target = false;
 		m_unknown_40 = false;
@@ -48,15 +103,15 @@ public:
 
 private:
 	float              m_bounty;
-	bool               m_unknown_c;
-	bool               m_unknown_d;
-	bool               m_unknown_e;
+	bool               m_is_sleeping;
+	bool               m_has_target;
+	bool               m_has_moved_once;
 	t_town*            m_nearest_town;
 	int                m_nearest_town_distance;
 	bool               m_urgent_target;
 	t_adv_map_point    m_target;
-	int                m_unknown_2c;
-	int                m_unknown_30;
+	int                m_target_move_cost;
+	float              m_target_value;
 	std::list<t_town*> m_threats; // the towns that the army threatens
 	bool               m_unknown_40;
 };

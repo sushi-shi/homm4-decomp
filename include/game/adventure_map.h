@@ -30,6 +30,7 @@
 #include "global_event.h"
 #include "isometric_map.h"
 #include "map_size.h"
+#include "minimum_maximum.h"
 #include "obelisk_data.h"
 #include "obelisk_marker.h"
 #include "path_search_type.h"
@@ -75,6 +76,8 @@ class t_town;
 struct t_map_rect_2d;
 struct t_player_setup;
 
+enum k_spell_effects_event_id;
+
 // Which of the points increase_visibility() shows.
 enum t_increase_visibility_type
 {
@@ -91,7 +94,28 @@ public:
 	{
 	};
 
+	t_adventure_map();
+	t_adventure_map(int size, int level_count, int unknown_36c, t_difficulty difficulty, int unknown_9f8, bool guards_can_move,
+	                int expansion);
 	virtual ~t_adventure_map();
+
+	virtual int                          compute_height(t_abstract_adv_object const& object, t_level_map_point_2d const& point) const;
+	virtual int                          get_first_object_id() const;
+	virtual int                          get_last_object_id() const;
+	virtual int                          get_next_object_id(int object_id) const;
+	virtual t_abstract_adv_object&       get_object(int object_id);
+	virtual t_abstract_adv_object const& get_object(int object_id) const;
+	virtual t_level_map_point_2d         get_object_pos(int object_id) const;
+	virtual int                          get_prev_object_id(int object_id) const;
+	virtual t_shroud_transition_map*       get_shroud_transition_map_ptr(int team);
+	virtual t_shroud_transition_map const* get_shroud_transition_map_ptr(int team) const;
+	virtual t_abstract_adventure_tile const&        get_tile(t_level_map_point_2d point) const;
+	virtual t_abstract_adventure_tile&              get_tile(t_level_map_point_2d point);
+	virtual t_abstract_adventure_tile_vertex const& get_tile_vertex(t_level_map_point_2d point) const;
+	virtual t_abstract_adventure_tile_vertex&       get_tile_vertex(t_level_map_point_2d point);
+	virtual t_quad<t_abstract_adventure_tile_vertex const&> get_tile_vertex_quad(t_level_map_point_2d point) const;
+	virtual t_quad<t_abstract_adventure_tile_vertex&>       get_tile_vertex_quad(t_level_map_point_2d point);
+	virtual bool                                            is_floating(int object_id) const;
 
 	// The number of days since the start of the game.
 	int get_day() const
@@ -120,6 +144,7 @@ public:
 	t_counted_ptr<t_adventure_map> create_replay_map(t_progress_handler* handler);
 	void            display_selection(t_adventure_object* object);
 	void            display_path(t_adventure_path const& path, int movement); // that the army still has
+	void            add_defeated_hero(t_hero* hero);
 	void            add_free_materials(); // to the current player
 	void            add_to_total_income(int amount); // of gold in a day, from all towns
 	void            add_obelisk_marker(t_obelisk_color color, t_obelisk_marker const& marker)
@@ -161,6 +186,10 @@ public:
 	void            record_hero_usage(int biography_id, int portrait_id)
 	{
 		m_default_heroes.use(biography_id, portrait_id);
+	}
+	void            free_hero_usage(int biography_id, int portrait_id)
+	{
+		m_default_heroes.discard(biography_id, portrait_id);
 	}
 	// What is left of the data of the map before while the map is read, later the data for the next map.
 	void                            add_deletion_marker(std::string const& name, t_adv_map_point const& point);
@@ -213,6 +242,7 @@ public:
 	bool            record_update_event(t_adventure_object* object, bool unknown);
 	bool            record_update_event(t_caravan* caravan);
 	bool            record_look_trigger_event(t_actor* actor, t_direction direction);
+	bool            record_set_action_event(t_actor* actor, t_adv_actor_action_id action);
 	bool            record_mover_event(t_army* army, t_adventure_path const& path, bool only_today, t_adv_map_point start);
 	bool            record_teleport_event(t_adventure_object* object, t_adv_map_point from, t_level_map_point_2d to);
 	// map_number: which of the maps of the campaign it is.
@@ -229,7 +259,8 @@ public:
 	void                 set_obelisk_completed(t_obelisk_color color, bool completed);
 	void                 set_current_player(int number);
 	void                 set_next_player(t_adventure_frame* frame);
-	void                 store_map_score(int team, int score);
+	void                 store_map_score(int score, int days);
+	void                 update_shroud_transition_maps();
 	void                 reset_danger() // the path finder has to look for the enemies again
 	{
 		m_danger_is_valid = false;
@@ -237,6 +268,39 @@ public:
 	void set_game_over(bool is_game_over)
 	{
 		m_is_game_over = is_game_over;
+	}
+	void add_turn_time(unsigned long time)
+	{
+		m_turn_time += time;
+	}
+	unsigned long get_turn_time() const
+	{
+		return m_turn_time;
+	}
+	void set_turn_time(int time)
+	{
+		m_turn_time = time;
+	}
+	int get_victory_timer() const // in days
+	{
+		return m_victory_timer;
+	}
+	int get_victory_team() const
+	{
+		return m_victory_team;
+	}
+	void set_winning_team(int team) // -1 for none
+	{
+		m_victory_team = team;
+		m_victory_timer = 3;
+	}
+	int get_total_income() const
+	{
+		return m_total_income;
+	}
+	int get_town_count() const
+	{
+		return m_towns.size();
 	}
 	int get_turn_duration_index() const // 0 without a limit
 	{
@@ -268,6 +332,10 @@ public:
 	{
 		return m_obelisk_markers[color];
 	}
+	std::vector<t_counted_ptr<t_obelisk_reward> > const& get_obelisk_reward_list(t_obelisk_color color) const
+	{
+		return m_obelisk_data[color].get_rewards();
+	}
 	bool                              get_obelisk_treasure_placed(t_obelisk_color color) const;
 	// How many of them a player must have seen before the treasure gets its place.
 	int                               get_required_obelisks(t_obelisk_color color) const;
@@ -297,6 +365,7 @@ public:
 	                         t_tile_visibility visibility, t_vector_set<t_visibility_point>& changes,
 	                         t_increase_visibility_type type);
 	// The army has set off an object that shows a part of the map.
+	bool record_adv_spell_effect(t_army* army, k_spell_effects_event_id effect, bool run_modal);
 	bool record_visiblity_event(t_army* army, t_adv_map_point const& point, t_direction direction, t_adventure_object* object);
 	bool is_ramp_open(t_adv_map_point const& point, t_direction direction) const;
 	void on_visibility_changed(int team, int level, t_vector_set<t_visibility_point>& changes);
@@ -331,6 +400,10 @@ public:
 		m_loss_condition_strings[color] = text;
 	}
 	void            set_numeric_script_variable(std::string const& name, int value);
+	bool            has_standard_victory_condition() const
+	{
+		return m_standard_victory_condition;
+	}
 	void            set_standard_victory_condition(bool value)
 	{
 		m_standard_victory_condition = value;
@@ -394,9 +467,7 @@ public:
 	}
 	bool is_land(t_level_map_point_2d const& point) const
 	{
-		t_adventure_tile const& tile = get_adv_tile(point);
-
-		return tile.is_land();
+		return get_adv_tile(point).is_land();
 	}
 	bool is_ocean(t_level_map_point_2d const& point) const
 	{
@@ -409,6 +480,10 @@ public:
 	void set_cheater(bool is_cheater)
 	{
 		m_is_cheater = is_cheater;
+	}
+	void set_local_player(int number)
+	{
+		m_local_player = number;
 	}
 	void set_player_difficulty(t_difficulty difficulty)
 	{
@@ -439,6 +514,10 @@ public:
 	{
 		return m_local_player;
 	}
+	bool get_standard_victory_condition() const // the last team wins
+	{
+		return m_standard_victory_condition;
+	}
 	bool can_choose_position() const // of the campaign: whether the player chose the color
 	{
 		return m_can_choose_position;
@@ -462,6 +541,11 @@ public:
 	bool is_multi_scenario() const // part of a campaign
 	{
 		return m_is_multi_scenario;
+	}
+	bool is_password_protected() const;
+	int get_map_number() const // in the campaign
+	{
+		return m_map_number;
 	}
 	bool guards_can_move() const
 	{
@@ -522,6 +606,15 @@ public:
 	{
 		return m_armies.end();
 	}
+	std::list<t_counted_ptr<t_ownable_garrisonable_adv_object> >::iterator get_garrisons_begin()
+	{
+		return m_garrisons.begin();
+	}
+	std::list<t_counted_ptr<t_ownable_garrisonable_adv_object> >::iterator get_garrisons_end()
+	{
+		return m_garrisons.end();
+	}
+	std::list<t_counted_ptr<t_adv_shipyard> >& get_shipyards();
 	std::list<t_counted_ptr<t_town> >::iterator get_towns_begin()
 	{
 		return m_towns.begin();
@@ -611,7 +704,9 @@ private:
 	int                                   m_first_object_id;
 	char                                  m_unknown_21c[0x21];
 	bool                                  m_is_game_over;
-	char                                  m_unknown_23e[0x1e];
+	char                                  m_unknown_23e[2];
+	std::list<t_counted_ptr<t_ownable_garrisonable_adv_object> > m_garrisons;
+	char                                  m_unknown_24c[0x10];
 	t_adventure_global_id_factory         m_global_id_factory;
 	t_global_id_map                       m_global_ids;
 	bool                                  m_guards_can_move;
@@ -659,17 +754,25 @@ private:
 	bool                                  m_standard_victory_condition;
 	char                                  m_unknown_9b5[0x23];
 	t_timed_event_vector                  m_timed_events;
-	char                                  m_unknown_9e8[4];
+	int                                   m_total_income; // of the best player
 	std::list<t_counted_ptr<t_town> >     m_towns;
 	int                                   m_turn_duration_index;
-	char                                  m_unknown_9fc[4];
+	int                                   m_turn_time; // what the player has used of it
 	t_triggerable_event_vector            m_triggerable_events;
 	t_continuous_event_vector             m_continuous_events;
 	t_artifact_set                        m_used_artifacts; // they are not found again before all others were
 	char                                  m_unknown_a40[0x28];
 	t_isometric_vertex_map<t_adventure_tile_vertex> m_vertices;
 	std::string                           m_victory_condition_strings[k_player_color_count];
+	int                                   m_victory_timer; // days until the team wins that holds the place of the victory condition
+	char                                  m_unknown_af8[0x10];
+	int                                   m_victory_team; // -1 for none
 };
+
+inline int t_adventure_map::get_required_obelisks(t_obelisk_color color) const
+{
+	return minimum<int>(m_obelisk_counts[color], m_obelisk_data[color].get_needed_count());
+}
 
 // The cells that something of the size covers at the point, and one more on each side, inside a map of map_size.
 t_map_rect_2d get_visibility_rect(t_map_point_2d const& point, int size, int map_size);

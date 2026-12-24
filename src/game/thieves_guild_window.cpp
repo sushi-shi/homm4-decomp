@@ -1,0 +1,316 @@
+#include "precompiled.h"
+
+#include "thieves_guild_window.h"
+
+#include "adventure_frame.h"
+#include "adventure_map.h"
+#include "bitmap_group_cache.h"
+#include "bitmap_layer_window.h"
+#include "button.h"
+#include "button_cache.h"
+#include "external_string.h"
+#include "font.h"
+#include "format_string.h"
+#include "handler.h"
+#include "interface_help.h"
+#include "key_event.h"
+#include "material.h"
+#include "player.h"
+#include "standard_fonts.h"
+#include "text_window.h"
+#include "tile_size.h"
+
+#include "va.h"
+
+namespace
+{
+	t_bitmap_group_cache k_thieves_guild_bitmaps("dialog.thieves_guild");
+}
+
+DATA(0x00acf8d0)
+static t_external_string const k_text_title("thieves_guild_title.misc");
+DATA(0x00acf8b8)
+static t_external_string const k_text_introduction("thieves_guild_intro.misc");
+DATA(0x00acf8a0)
+static t_external_string const k_text_towns("thieves_guild_towns.misc");
+DATA(0x00acf888)
+static t_external_string const k_text_armies("thieves_guild_armies.misc");
+DATA(0x00acf870)
+static t_external_string const k_text_income("thieves_guild_income.misc");
+
+VA(0x00887b40, 0xe26)
+t_thieves_guild_window::t_thieves_guild_window(t_adventure_frame* frame, t_adventure_map& map)
+	: t_window(k_invisible, frame), t_adventure_frame_listener(frame)
+{
+	t_help_block const& help = get_help_block("thieves_guild");
+
+	m_bitmaps = k_thieves_guild_bitmaps.get();
+
+	t_screen_rect         rect;
+	t_screen_point        origin(0, 0);
+	t_bitmap_layer const* layer;
+	t_button*             button;
+	t_text_window*        text_window;
+
+	layer = m_bitmaps->find("background");
+	new t_bitmap_layer_window(layer, origin, this, true);
+
+	t_screen_rect parent_rect = get_parent()->get_client_rect();
+
+	rect = m_bitmaps->get_rect();
+	rect += (parent_rect.size() - rect.size()) / 2;
+	init(rect);
+
+	rect = m_bitmaps->find("ok_button")->get_rect();
+	button = new t_button(g_ok_button.get(), rect.top_left(), this, "");
+	button->set_click_handler(bound_handler(*this, &t_thieves_guild_window::ok_clicked));
+	set_help(button, help, "ok");
+	button->add_hotkey(t_key_event(k_key_enter, 0));
+
+	rect = m_bitmaps->find("title")->get_rect();
+	text_window = new t_text_window(get_font(rect.height()), rect, this, "", t_pixel_24(0, 0, 0), false, false);
+	text_window->set_text(k_text_title);
+	text_window->set_justification(k_justify_center);
+
+	rect = m_bitmaps->find("text")->get_rect();
+	text_window = new t_text_window(get_font(18), rect, this, "", t_pixel_24(0, 0, 0), false, false);
+	text_window->set_text(k_text_introduction);
+	text_window->set_justification(k_justify_center);
+
+	rect = m_bitmaps->find("town_text")->get_rect();
+	text_window = new t_text_window(get_font(rect.height()), rect, this, "", t_pixel_24(0, 0, 0), false, false);
+	text_window->set_text(k_text_towns);
+	text_window->set_justification(k_justify_center);
+
+	rect = m_bitmaps->find("army_text")->get_rect();
+	text_window = new t_text_window(get_font(rect.height()), rect, this, "", t_pixel_24(0, 0, 0), false, false);
+	text_window->set_text(k_text_armies);
+	text_window->set_justification(k_justify_center);
+
+	rect = m_bitmaps->find("income_text")->get_rect();
+	text_window = new t_text_window(get_font(rect.height()), rect, this, "", t_pixel_24(0, 0, 0), false, false);
+	text_window->set_text(k_text_income);
+	text_window->set_justification(k_justify_center);
+
+	show_town_bars(map);
+	show_army_bars(map);
+	show_income_bars(map);
+}
+
+// Lowers the top of a part of a bar. The border is what the part shows above the colored one.
+static void set_bar_height(t_window* window, int height, int maximum, int border)
+{
+	t_screen_rect rect = window->get_screen_rect();
+
+	if (height > maximum)
+		height = maximum;
+	if (height < 1)
+		height = 1;
+	rect.top = rect.bottom - (height + border);
+	window->move_screen_rect(rect, false);
+}
+
+// A bar consists of four parts, one upon the other. Each has a window with the size of its picture, and in it one that hides
+// what is above the height of the bar.
+VA(0x00888b30, 0x1072)
+void t_thieves_guild_window::draw_bar(t_window* parent, t_screen_point point, int value, int maximum, t_player_color color,
+                                      t_window_list& bars)
+{
+	t_bitmap_layer const* black_outline = m_bitmaps->find("black_outline");
+	t_screen_point        black_offset;
+	t_bitmap_layer const* gold_border = m_bitmaps->find("gold_border");
+	t_screen_point        gold_offset;
+	t_bitmap_layer const* inner_outline = m_bitmaps->find("inner_outline");
+	t_screen_point        inner_offset;
+	std::string           name;
+	t_bitmap_layer const* bar;
+	t_window*             window;
+	t_window*             clip_window;
+	t_screen_rect         rect;
+	int                   bar_height;
+	int                   height;
+
+	name = format_string("%s_bar", k_player_color_keyword[color]);
+	bar = m_bitmaps->find(name);
+	bar_height = bar->get_rect().height();
+	black_offset = black_outline->get_rect().top_left() - m_bitmaps->find("red_bar")->get_rect().top_left();
+	gold_offset = gold_border->get_rect().top_left() - m_bitmaps->find("red_bar")->get_rect().top_left();
+	inner_offset = inner_outline->get_rect().top_left() - m_bitmaps->find("red_bar")->get_rect().top_left();
+
+	rect = black_outline->get_rect();
+	window = new t_window(rect - rect.top_left() + point + black_offset, k_transparent, parent);
+	bars.push_back(window);
+	clip_window = new t_window(rect - rect.top_left(), k_invisible, window);
+	bars.push_back(clip_window);
+	bars.push_back(new t_bitmap_layer_window(black_outline, t_screen_point(0, 0), clip_window, false));
+	height = bar_height * value / maximum;
+	set_bar_height(clip_window, height, bar_height, 8);
+
+	rect = gold_border->get_rect();
+	window = new t_window(rect - rect.top_left() + point + gold_offset, k_transparent, parent);
+	bars.push_back(window);
+	clip_window = new t_window(rect - rect.top_left(), k_invisible, window);
+	bars.push_back(clip_window);
+	bars.push_back(new t_bitmap_layer_window(gold_border, t_screen_point(0, 0), clip_window, false));
+	set_bar_height(clip_window, height, bar_height, 6);
+
+	rect = inner_outline->get_rect();
+	window = new t_window(rect - rect.top_left() + point + inner_offset, k_transparent, parent);
+	bars.push_back(window);
+	clip_window = new t_window(rect - rect.top_left(), k_invisible, window);
+	bars.push_back(clip_window);
+	bars.push_back(new t_bitmap_layer_window(inner_outline, t_screen_point(0, 0), clip_window, false));
+	set_bar_height(clip_window, height, bar_height, 2);
+
+	rect = bar->get_rect();
+	window = new t_window(rect - rect.top_left() + point, k_transparent, parent);
+	bars.push_back(window);
+	clip_window = new t_window(rect - rect.top_left(), k_invisible, window);
+	bars.push_back(clip_window);
+	bars.push_back(new t_bitmap_layer_window(bar, t_screen_point(0, 0), clip_window, false));
+	set_bar_height(clip_window, height, bar_height, 0);
+}
+
+VA(0x00889bb0, 0x51c)
+void t_thieves_guild_window::show_town_bars(t_adventure_map& map)
+{
+	int player_count = map.get_players().size();
+	int maximum = map.get_town_count();
+
+	if (maximum == 0)
+		return;
+
+	std::string    name;
+	int            bar_width = m_bitmaps->find("red_bar")->get_rect().width();
+	t_screen_point offset =
+		m_bitmaps->find("town_graph")->get_rect().top_left() - m_bitmaps->find("red_bar")->get_rect().top_left();
+	t_screen_point spacing =
+		m_bitmaps->find("green_bar")->get_rect().top_left() - m_bitmaps->find("red_bar")->get_rect().top_left();
+	t_screen_rect  rect = m_bitmaps->find("town_graph")->get_rect();
+	t_screen_point point = rect.top_left();
+
+	point.x += rect.width() / 2 - ((player_count - 1) * spacing.x + bar_width) / 2;
+	point.y -= offset.y;
+	for (int i = 0; i < player_count; i++)
+	{
+		t_town_list*   towns = map.get_player(i).get_towns(); // never used
+		int            town_count = map.get_player(i).get_town_count();
+		t_player_color color = map.get_player(i).get_color();
+
+		name = format_string("%s_bar", k_player_color_keyword[color]);
+		m_bitmaps->find(name);
+		draw_bar(this, point, town_count, maximum, color, m_town_bars);
+		point.x += spacing.x;
+	}
+}
+
+static int get_player_total_gold_income(t_player* player, t_adventure_map& map)
+{
+	t_material_array income = player->get_income(map.get_day());
+	int              result = 0;
+
+	for (int i = 0; i < k_material_count; i++)
+		result += income[i] / k_material_value[i];
+	return result;
+}
+
+VA(0x0088a0d0, 0x4eb)
+void t_thieves_guild_window::show_income_bars(t_adventure_map& map)
+{
+	int player_count = map.get_players().size();
+	int maximum = map.get_total_income();
+
+	if (maximum == 0)
+		return;
+
+	std::string    name;
+	int            bar_width = m_bitmaps->find("red_bar")->get_rect().width();
+	t_screen_point offset =
+		m_bitmaps->find("town_graph")->get_rect().top_left() - m_bitmaps->find("red_bar")->get_rect().top_left();
+	t_screen_point spacing =
+		m_bitmaps->find("green_bar")->get_rect().top_left() - m_bitmaps->find("red_bar")->get_rect().top_left();
+	t_screen_rect  rect = m_bitmaps->find("income_graph")->get_rect();
+	t_screen_point point = rect.top_left();
+
+	point.x += rect.width() / 2 - ((player_count - 1) * spacing.x + bar_width) / 2;
+	point.y -= offset.y;
+	for (int i = 0; i < player_count; i++)
+	{
+		t_player_color color = map.get_player(i).get_color();
+
+		name = format_string("%s_bar", k_player_color_keyword[color]);
+		m_bitmaps->find(name);
+		draw_bar(this, point, get_player_total_gold_income(&map.get_player(i), map), maximum, color, m_income_bars);
+		point.x += spacing.x;
+	}
+}
+
+VA(0x0088a5c0, 0x4b6)
+void t_thieves_guild_window::show_army_bars(t_adventure_map& map)
+{
+	int            player_count = map.get_players().size();
+	std::string    name;
+	int            bar_width = m_bitmaps->find("red_bar")->get_rect().width();
+	t_screen_point offset =
+		m_bitmaps->find("town_graph")->get_rect().top_left() - m_bitmaps->find("red_bar")->get_rect().top_left();
+	int            spacing = m_bitmaps->find("green_bar")->get_rect().left - m_bitmaps->find("red_bar")->get_rect().left;
+	t_screen_rect  rect = m_bitmaps->find("army_graph")->get_rect();
+	t_screen_point point = rect.top_left();
+	int            maximum = 6000;
+	int            i;
+
+	point.x += rect.width() / 2 - ((player_count - 1) * spacing + bar_width) / 2;
+	point.y -= offset.y;
+	for (i = 0; i < player_count; i++)
+	{
+		int experience = map.get_player(i).get_total_army_experience();
+
+		if (experience > maximum)
+			maximum = experience;
+	}
+	for (i = 0; i < player_count; i++)
+	{
+		t_player_color color = map.get_player(i).get_color();
+
+		name = format_string("%s_bar", k_player_color_keyword[color]);
+		m_bitmaps->find(name);
+		draw_bar(this, point, map.get_player(i).get_total_army_experience(), maximum, color, m_army_bars);
+		point.x += spacing;
+	}
+}
+
+static void close_bars(t_window_list& bars)
+{
+	t_window_list::iterator bar;
+
+	for (bar = bars.begin(); bar != bars.end(); bar++)
+		(*bar)->close(true);
+	bars.clear();
+}
+
+VA(0x0088aa80, 0xf8)
+void t_thieves_guild_window::unknown_c()
+{
+	if (!is_open() || m_frame == 0)
+		return;
+	close_bars(m_army_bars);
+	close_bars(m_income_bars);
+	show_army_bars(*m_frame->get_map());
+	show_income_bars(*m_frame->get_map());
+}
+
+VA(0x0088ab80, 0xf8)
+void t_thieves_guild_window::unknown_14()
+{
+	if (!is_open() || m_frame == 0)
+		return;
+	close_bars(m_town_bars);
+	close_bars(m_income_bars);
+	show_town_bars(*m_frame->get_map());
+	show_income_bars(*m_frame->get_map());
+}
+
+void t_thieves_guild_window::ok_clicked(t_button* button)
+{
+	close(true);
+}

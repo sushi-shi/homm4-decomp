@@ -176,6 +176,10 @@ public:
 	{
 		return m_towns->size();
 	}
+	std::vector<t_counted_ptr<t_quest_origin_site> > const& get_quest_origin_sites() const
+	{
+		return m_quest_origin_sites;
+	}
 	t_town_list*     get_towns();
 	t_material_array get_valued_funds(t_material_array const& funds) const;
 	float            get_weekly_creature_growth(int level) const;
@@ -229,7 +233,15 @@ public:
 	{
 		m_color = color;
 	}
+	void set_computer(bool is_computer)
+	{
+		m_is_computer = is_computer;
+	}
 	void set_funds(t_material_array const& funds);
+	void set_is_computer(bool is_computer)
+	{
+		m_is_computer = is_computer;
+	}
 	void set_key(int color, bool value);
 	void set_local_flag(bool is_local)
 	{
@@ -254,6 +266,12 @@ public:
 		m_seen_town_boosters.set(building);
 	}
 	void set_to_computer();
+	void set_to_player(bool is_computer, bool is_local, unsigned long network_id)
+	{
+		m_is_local = is_local;
+		m_is_computer = is_computer;
+		m_network_id = network_id;
+	}
 	void spend(t_material material, int amount);
 	void spend(t_material_array const& materials);
 	bool write(std::streambuf& stream) const;

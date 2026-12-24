@@ -272,6 +272,7 @@ private:
 	t_counted_ptr<t_chat_processor>           m_chat_processor;
 	t_counted_ptr<t_chat_window>              m_chat_window;
 	t_creature_detail_display                 m_creature_details;
+	int                                       m_unknown_168;    // never used
 	t_counted_ptr<t_day_scroll_window>        m_day_window;
 	int                                       m_scroll_speed;
 	bool                                      m_shroud_turned_on; // by this object, for a network game

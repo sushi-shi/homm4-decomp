@@ -280,6 +280,14 @@ public:
 		m_victory_team = team;
 		m_victory_timer = 3;
 	}
+	int get_total_income() const
+	{
+		return m_total_income;
+	}
+	int get_town_count() const
+	{
+		return m_towns.size();
+	}
 	int get_turn_duration_index() const // 0 without a limit
 	{
 		return m_turn_duration_index;
@@ -719,7 +727,7 @@ private:
 	bool                                  m_standard_victory_condition;
 	char                                  m_unknown_9b5[0x23];
 	t_timed_event_vector                  m_timed_events;
-	char                                  m_unknown_9e8[4];
+	int                                   m_total_income; // of the best player
 	std::list<t_counted_ptr<t_town> >     m_towns;
 	int                                   m_turn_duration_index;
 	int                                   m_turn_time; // what the player has used of it

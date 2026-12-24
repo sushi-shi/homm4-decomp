@@ -223,6 +223,14 @@ public:
 	{
 		return m_nobility_priority;
 	}
+	t_university_diploma const* get_diploma(int university) const // 0 if the hero has learned nothing there
+	{
+		t_university_diploma_array::const_iterator diploma = m_diplomas.find(university);
+
+		if (diploma == m_diplomas.end())
+			return 0;
+		return &(*diploma).second;
+	}
 	t_counted_ptr<t_abstract_town> get_nobility_town() const // that the hero governs
 	{
 		return m_nobility_town;

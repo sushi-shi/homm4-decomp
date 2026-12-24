@@ -788,7 +788,7 @@ bool t_creature_array_window::split_dialog(t_drag_creature* drag, int slot, int 
 	if (!dialog->run_modal(false))
 		return false;
 
-	int moved = dialog->get_dest_count() - dest.get_number();
+	int moved = dialog->get_amount() - dest.get_number();
 
 	if (moved == 0)
 		return false;

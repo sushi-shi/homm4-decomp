@@ -158,6 +158,7 @@ rva	name	reason
 0xc030	?visit@t_artifact_effect_visitor@@UAE_NAAVt_artifact_effect@@@Z	equal bodies; the slot of the function table 0x0097BC74 points here
 0xc030	?visit_ability@t_artifact_effect_visitor@@UAE_NAAVt_give_ability@t_artifact_prop@@@Z	equal bodies; the slot of the function table 0x0097BC74 points here
 0xc030	?visit_aligned_bonus@t_artifact_effect_visitor@@UAE_NAAVt_aligned_bonus_base@t_artifact_prop@@@Z	equal bodies; the slot of the function table 0x0097BC74 points here
+0xc030	?visit_aligned_bonus@t_artifact_value_visitor@@UAE_NAAVt_aligned_bonus_base@t_artifact_prop@@@Z	equal bodies; the slot of the function table 0x0097A95C points here
 0xc030	?visit_cast_once@t_artifact_effect_visitor@@UAE_NAAVt_cast_once_in_combat_base@t_artifact_prop@@@Z	equal bodies; the slot of the function table 0x0097BC74 points here
 0xc030	?visit_combat@t_artifact_effect_visitor@@UAE_NAAVt_combat@t_artifact_prop@@@Z	equal bodies; the slot of the function table 0x0097BC74 points here
 0xc030	?visit_damage@t_artifact_effect_visitor@@UAE_NAAVt_damage_bonus_base@t_artifact_prop@@@Z	equal bodies; the slot of the function table 0x0097BC74 points here
@@ -169,6 +170,7 @@ rva	name	reason
 0xc030	?visit_spell_attack@t_artifact_effect_visitor@@UAE_NAAVt_spell_with_attack_base@t_artifact_prop@@@Z	equal bodies; the slot of the function table 0x0097BC74 points here
 0xc030	?visit_spell_charges@t_artifact_effect_visitor@@UAE_NAAVt_spell_charges_base@t_artifact_prop@@@Z	equal bodies; the slot of the function table 0x0097BC74 points here
 0xc030	?visit_spell_cost@t_artifact_effect_visitor@@UAE_NAAVt_spell_cost_base@t_artifact_prop@@@Z	equal bodies; the slot of the function table 0x0097BC74 points here
+0xc030	?visit_spell_cost@t_artifact_value_visitor@@UAE_NAAVt_spell_cost_base@t_artifact_prop@@@Z	equal bodies; the slot of the function table 0x0097A95C points here
 0xc030	?visit_spell_list@t_artifact_effect_visitor@@UAE_NAAVt_spell_list_effect@t_artifact_prop@@@Z	equal bodies; the slot of the function table 0x0097BC74 points here
 0xc9c0	?get_host_player_id@t_network_peer@@QBEKXZ	equal bodies and references; the copy that was kept stands in -
 0xcc90	?get_network_id@t_player_panel@t_network_setup@@QBEKXZ	equal bodies and references; the copy that was kept stands in -

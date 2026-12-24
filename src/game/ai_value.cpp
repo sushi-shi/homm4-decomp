@@ -1343,6 +1343,7 @@ public:
 	t_artifact_value_visitor(t_creature_stack const* stack, t_creature_array const* army);
 
 	virtual bool visit_ability(t_artifact_prop::t_give_ability& effect);
+	virtual bool visit_aligned_bonus(t_artifact_prop::t_aligned_bonus_base& effect);
 	virtual bool visit_combat(t_artifact_prop::t_combat& effect);
 	virtual bool visit_damage(t_artifact_prop::t_damage_bonus_base& effect);
 	virtual bool visit_growth(t_artifact_prop::t_creature_growth& effect);
@@ -1352,6 +1353,7 @@ public:
 	virtual bool visit_spell(t_artifact_prop::t_single_spell& effect);
 	virtual bool visit_spell_attack(t_artifact_prop::t_spell_with_attack_base& effect);
 	virtual bool visit_spell_charges(t_artifact_prop::t_spell_charges_base& effect);
+	virtual bool visit_spell_cost(t_artifact_prop::t_spell_cost_base& effect);
 	virtual bool visit_spell_list(t_artifact_prop::t_spell_list_effect& effect);
 
 	void clear_value()
@@ -1423,6 +1425,11 @@ bool t_artifact_value_visitor::visit_ability(t_artifact_prop::t_give_ability& ef
 		m_value += m_stack->ai_value() * ai_is_hero_ranged(hero) * 0.0625f ? 1.0f : 0.5f;
 		break;
 	}
+	return false;
+}
+
+bool t_artifact_value_visitor::visit_aligned_bonus(t_artifact_prop::t_aligned_bonus_base& effect)
+{
 	return false;
 }
 
@@ -1622,6 +1629,11 @@ bool t_artifact_value_visitor::visit_spell_charges(t_artifact_prop::t_spell_char
 	if (hero == 0)
 		return false;
 	m_value += ai_value_of_spell(hero, effect.get_spell(), m_army, true);
+	return false;
+}
+
+bool t_artifact_value_visitor::visit_spell_cost(t_artifact_prop::t_spell_cost_base& effect)
+{
 	return false;
 }
 

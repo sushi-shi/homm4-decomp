@@ -1572,13 +1572,8 @@ void t_adventure_ai::mark_army_on_danger_map(t_creature_array* army, bool count_
 
 		t_adventure_object* object = m_map.get_trigger_object(point, army);
 
-		if (object == 0)
-			continue;
-		if (object->get_owner() != m_player)
-			continue;
-		if (army->get_owner() == 0)
-			continue;
-		army->get_ai_data_cache()->increment_bounty(object->ai_value(*this, *army, 1));
+		if (object != 0 && object->get_owner() == m_player && army->get_owner() != 0)
+			army->get_ai_data_cache()->increment_bounty(object->ai_value(*this, *army, 1));
 	}
 }
 
@@ -2478,7 +2473,7 @@ void t_adventure_ai::consider_building_options()
 
 		std::fill(costs, costs + k_town_building_count, 0.0f);
 		std::fill(values, values + k_town_building_count, 0.0f);
-		for (building = (t_town_building)0; building < k_town_building_count; enum_incr(building))
+		for (building = t_town_building(0); building < k_town_building_count; enum_incr(building))
 		{
 			// Retail bug: this leaves out only what the town cannot have and yet allows, that is, nothing.
 			if (!town->is_legal(building) && town->is_enabled(building))
@@ -2494,7 +2489,7 @@ void t_adventure_ai::consider_building_options()
 				town_values[town_index] += values[building];
 		}
 		apply_value_of_building_prerequisites(town, values);
-		for (building = (t_town_building)0; building < k_town_building_count; enum_incr(building))
+		for (building = t_town_building(0); building < k_town_building_count; enum_incr(building))
 		{
 			if (!town->is_legal(building) || town->has(building))
 				continue;
@@ -2503,7 +2498,7 @@ void t_adventure_ai::consider_building_options()
 
 			option.town = town;
 			option.town_index = town_index;
-			option.building = (t_town_building)building;
+			option.building = building;
 			option.value = values[building] / costs[building];
 			options.push_back(option);
 		}
@@ -2627,7 +2622,7 @@ void t_adventure_ai::apply_value_of_building_prerequisites(t_town* town, float* 
 	for (i = 0; i < k_town_building_count; i++)
 		new_values[i] = values[i];
 
-	for (building = (t_town_building)0; building < k_town_building_count; enum_incr(building))
+	for (building = t_town_building(0); building < k_town_building_count; enum_incr(building))
 		ai_distribute_value_to_requirements(town, building, values, new_values);
 }
 
@@ -2744,9 +2739,9 @@ void t_adventure_ai::consider_caravans()
 		if (caravan_towns.size() == 0)
 			return;
 
-		std::list<t_counted_ptr<t_adv_dwelling> >&          dwellings = m_player->get_dwellings();
-		std::list<t_counted_ptr<t_adv_dwelling> >::iterator dwelling_iter = dwellings.begin();
-		std::list<t_counted_ptr<t_adv_dwelling> >::iterator dwelling_end = dwellings.end();
+		std::list<t_counted_ptr<t_adv_dwelling> > const&          dwellings = m_player->get_dwellings();
+		std::list<t_counted_ptr<t_adv_dwelling> >::const_iterator dwelling_iter = dwellings.begin();
+		std::list<t_counted_ptr<t_adv_dwelling> >::const_iterator dwelling_end = dwellings.end();
 
 		while (dwelling_iter != dwelling_end)
 		{
@@ -3791,15 +3786,15 @@ void t_creature_purchaser::calculate_tavern_options(t_town const& town)
 	else
 		building_cost = &get_traits(town.get_town_type(), k_building_tavern).cost;
 
-	int costs[k_hero_class_basic_count];
+	int          costs[k_hero_class_basic_count];
+	t_hero_class hero_class;
 
 	get_hero_hiring_cost(town.get_town_type(), costs);
-	for (i = 0; i < k_hero_class_basic_count; i++)
+	for (hero_class = k_hero_class_knight; hero_class < k_hero_class_basic_count; enum_incr(hero_class))
 	{
-		if (costs[i] == 0 || m_funds[k_gold] < costs[i])
+		if (costs[hero_class] == 0 || m_funds[k_gold] < costs[hero_class])
 			continue;
 
-		t_hero_class                hero_class = (t_hero_class)i;
 		std::vector<t_default_hero> heroes =
 			random(2) == 0 ? m_map->get_unused_heroes(hero_class, true) : m_map->get_unused_heroes(hero_class, false);
 		t_default_hero const& default_hero = heroes[random(heroes.size())];
@@ -3811,7 +3806,7 @@ void t_creature_purchaser::calculate_tavern_options(t_town const& town)
 		option.count = 1;
 		option.total_value = hero->ai_value() + k_hero_bonus;
 		option.value = option.total_value;
-		option.cost[k_gold] = costs[i];
+		option.cost[k_gold] = costs[hero_class];
 		option.building_cost = building_cost;
 		option.building = k_building_tavern;
 		m_heroes.push_back(hero.get());

@@ -28,6 +28,14 @@ public:
 
 	void add(t_creature_stack const* creature, bool released_only, bool living);
 	void enable(int index, bool enabled);
+	int  get_count() const
+	{
+		return m_buttons.size();
+	}
+	t_creature_stack* get_creature(int index) const
+	{
+		return m_creatures[index];
+	}
 	bool is_enabled(int index) const;
 	bool is_selected(int index) const;
 	void select(int index);

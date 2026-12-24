@@ -645,6 +645,7 @@ rva	name	reason
 0x139170	?_Buynode@?$list@V?$t_counted_ptr@Vt_ownable_garrisonable_adv_object@@@@V?$allocator@V?$t_counted_ptr@Vt_ownable_garrisonable_adv_object@@@@@std@@@std@@IAEPAU_Node@12@PAU312@0@Z	equal bodies and references; the copy that was kept stands in army_dialog_base
 0x139170	?_Buynode@?$list@V?$t_counted_ptr@Vt_sanctuary@@@@V?$allocator@V?$t_counted_ptr@Vt_sanctuary@@@@@std@@@std@@IAEPAU_Node@12@PAU312@0@Z	equal bodies and references; the copy that was kept stands in army_dialog_base
 0x139170	?_Buynode@?$list@V?$t_counted_ptr@Vt_window@@@@V?$allocator@V?$t_counted_ptr@Vt_window@@@@@std@@@std@@IAEPAU_Node@12@PAU312@0@Z	equal bodies and references; the copy that was kept stands in army_dialog_base
+0x139780	??_E?$t_bound_handler_2@Vt_dialog_mana_vortex@@PAVt_creature_array_window@@H@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in army_dialog_base
 0x148000	?erase@?$vector@V?$t_counted_ptr@Vt_artifact_effect@@@@V?$allocator@V?$t_counted_ptr@Vt_artifact_effect@@@@@std@@@std@@QAEPAV?$t_counted_ptr@Vt_artifact_effect@@@@PAV3@0@Z	equal bodies and references; the copy that was kept stands in adventure_enemy_marker
 0x148000	?erase@?$vector@V?$t_counted_ptr@Vt_obelisk_reward@@@@V?$allocator@V?$t_counted_ptr@Vt_obelisk_reward@@@@@std@@@std@@QAEPAV?$t_counted_ptr@Vt_obelisk_reward@@@@PAV3@0@Z	equal bodies and references; the copy that was kept stands in artifact
 0x148000	?erase@?$vector@V?$t_counted_ptr@Vt_script_action_execution_context@@@@V?$allocator@V?$t_counted_ptr@Vt_script_action_execution_context@@@@@std@@@std@@QAEPAV?$t_counted_ptr@Vt_script_action_execution_context@@@@PAV3@0@Z	equal bodies and references; the copy that was kept stands in artifact
@@ -793,6 +794,7 @@ rva	name	reason
 0x265f40	??0?$t_artifact_trait@W4t_artifact_type@@@?%C:\Work\game\default_artifacts.cpp293284950@@QAE@ABV01@@Z	equal bodies and references; the copy that was kept is that for t_hero_class
 0x267170	??6?$t_artifact_trait@W4t_artifact_type@@@?%C:\Work\game\default_artifacts.cpp293284950@@QAE?AV01@PAVt_artifact_effect@@@Z	equal bodies and references; the copy that was kept is that for t_hero_class
 0x2671d0	??0?$t_artifact_trait@W4t_hero_class@@@?%C:\Work\game\default_artifacts.cpp293284950@@QAE@W4t_hero_class@@Vt_trait_base@1@@Z	equal bodies and references; the copy that was kept is that for t_artifact_type
+0x26eb00	??_E?$t_bound_handler_2@Vt_dialog_magic_gem@@PAVt_creature_select_window@@PAVt_creature_stack@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in dialog_altar
 0x27e660	??1?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in dialog_campaign_score
 0x27e660	??1t_ability_property@?%C:\Work\game\creature_ability_properties.cpp3045626212@@QAE@XZ	a pair of strings; equal bodies and references; the copy that was kept stands in external_string
 0x27e660	??1t_properties@?%C:\Work\game\scenario_cut_scene_id.cpp1541730225@@QAE@XZ	equal bodies and references; the copy that was kept stands in dialog_campaign_score
@@ -890,6 +892,8 @@ rva	name	reason
 0x3abd90	??1?$pair@W4t_spell@@Ut_artifact_spell_immunity@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in unit_3aa4a0
 0x3acec0	??_G?$pair@$$CBW4t_spell@@Ut_artifact_spell_immunity@@@std@@QAEPAXI@Z	equal bodies and references; the copy that was kept stands in unit_3aa4a0
 0x3b7030	?cancel_click@t_dialog_file@@IAEXPAVt_button@@@Z	equal bodies and references; the copy that was kept stands in new_map_dialog
+0x3b7030	?cancel_click@t_dialog_magic_gem@@IAEXPAVt_button@@@Z	equal bodies and references; the copy that was kept stands in new_map_dialog
+0x3b7030	?cancel_click@t_dialog_mana_vortex@@IAEXPAVt_button@@@Z	equal bodies and references; the copy that was kept stands in new_map_dialog
 0x3b7030	?close_click@t_spellbook_window@@IAEXPAVt_button@@@Z	equal bodies and references; the copy that was kept stands in new_map_dialog
 0x3b75f0	?insert@?$vector@V?$t_counted_ptr@Vt_adventure_object@@@@V?$allocator@V?$t_counted_ptr@Vt_adventure_object@@@@@std@@@std@@QAEPAV?$t_counted_ptr@Vt_adventure_object@@@@PAV3@ABV3@@Z	equal bodies and references; the copy that was kept stands in new_map_dialog
 0x3b75f0	?insert@?$vector@V?$t_counted_ptr@Vt_artifact_effect@@@@V?$allocator@V?$t_counted_ptr@Vt_artifact_effect@@@@@std@@@std@@QAEPAV?$t_counted_ptr@Vt_artifact_effect@@@@PAV3@ABV3@@Z	equal bodies and references; the copy that was kept stands in adventure_ai
@@ -1160,6 +1164,8 @@ rva	name	reason
 0x4a8d40	??_E?$t_bound_handler_1@Vt_dialog_combat_options@@PAVt_button@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window
 0x4a8d40	??_E?$t_bound_handler_1@Vt_dialog_file@@PAVt_button@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window
 0x4a8d40	??_E?$t_bound_handler_1@Vt_dialog_load_game@@PAVt_button@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window
+0x4a8d40	??_E?$t_bound_handler_1@Vt_dialog_magic_gem@@PAVt_button@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window
+0x4a8d40	??_E?$t_bound_handler_1@Vt_dialog_mana_vortex@@PAVt_button@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window
 0x4a8d40	??_E?$t_bound_handler_1@Vt_dialog_options_base@@PAVt_button@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window
 0x4a8d40	??_E?$t_bound_handler_1@Vt_dialog_save_game@@PAVt_button@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window
 0x4a8d40	??_E?$t_bound_handler_1@Vt_options_dialog@@PAVt_button@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window

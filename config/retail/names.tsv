@@ -91,6 +91,7 @@ rva	kind	unit	name
 0x23eab0	function	creature	?get_defense_basic@t_creature_stack@@$4PPPPPPPM@A@BEM_N@Z
 0x23eac0	function	creature	?get_defense_bonus@t_creature_stack@@$4PPPPPPPM@A@BEM_N@Z
 0x23eb10	function	creature	?get_defense_basic@t_creature_stack@@$4PPPPPPPM@CI@BEM_N@Z
+0x2439c0	function	-	??0t_creature_array_window@@QAE@ABUt_screen_point@@PAVt_creature_array@@W4t_layout@0@HPAVt_window@@PAVt_adventure_frame@@_N5@Z
 0x257eb0	function	-	?_Tidy@?$bitset@$0FG@@std@@AAEXK@Z
 0x258610	function	campaign_file_header	??0t_cross_campaign_carryover@@QAE@_N@Z
 0x2586d0	function	campaign_file_header	?read@t_cross_campaign_carryover@@QAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z
@@ -134,6 +135,10 @@ rva	kind	unit	name
 0x2b6c60	function	-	?init_dialog@t_dialog_garrison@@QAEXPAVt_army@@PAVt_ownable_garrisonable_adv_object@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@2@Z
 0x2bef30	function	-	?show_learned_spells@@YAXPAVt_window@@PAVt_hero@@ABUt_skill@@ABV?$vector@W4t_spell@@V?$allocator@W4t_spell@@@std@@@std@@@Z
 0x2bf1b0	function	-	?send_learned_spells@@YAXPAVt_player@@PAVt_hero@@ABUt_skill@@ABV?$vector@W4t_spell@@V?$allocator@W4t_spell@@@std@@@std@@@Z
+0x2c17e0	function	-	??_E?$t_bound_handler_2@Vt_dialog_magic_gem@@PAVt_creature_select_window@@PAVt_creature_stack@@@@W7AEPAXI@Z
+0x2c1800	function	-	??_E?$t_bound_handler_1@Vt_dialog_magic_gem@@PAVt_button@@@@W7AEPAXI@Z
+0x2c37e0	function	-	??_E?$t_bound_handler_1@Vt_dialog_mana_vortex@@PAVt_button@@@@W7AEPAXI@Z
+0x2c3800	function	-	??_E?$t_bound_handler_2@Vt_dialog_mana_vortex@@PAVt_creature_array_window@@H@@W7AEPAXI@Z
 0x32fb30	function	hero	??0t_read_failure_no_message@t_adventure_map@@QAE@XZ
 0x331ef0	function	hero	??1?$map@HV?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@U?$less@H@2@V?$allocator@V?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@@2@@std@@QAE@XZ
 0x334260	function	hero	?insert@?$map@HV?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@U?$less@H@2@V?$allocator@V?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@@2@@std@@QAE?AU?$pair@Viterator@?$_Tree@HU?$pair@$$CBHV?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@@std@@U_Kfn@?$map@HV?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@U?$less@H@2@V?$allocator@V?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@@2@@2@U?$less@H@2@V?$allocator@V?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBHV?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@@2@@Z
@@ -401,6 +406,10 @@ rva	kind	unit	name
 0x586840	data	-	??_7?$t_abstract_function_2@XPAVt_basic_dialog@@PAVt_button@@@@6B@
 0x58684c	data	-	??_7?$t_add_1st_handler_1@PAVt_basic_dialog@@PAVt_button@@@@6B?$t_abstract_function_1@XPAVt_button@@@@@
 0x586858	data	-	??_7?$t_add_1st_handler_1@PAVt_basic_dialog@@PAVt_button@@@@6Bt_counted_object@@@
+0x586ee4	data	-	??_7t_dialog_magic_gem@@6Bt_window@@@
+0x586f50	data	-	??_7t_dialog_magic_gem@@6Bt_adventure_frame_listener@@@
+0x586fa4	data	-	??_7t_dialog_mana_vortex@@6Bt_adventure_frame_listener@@@
+0x586fc0	data	-	??_7t_dialog_mana_vortex@@6Bt_window@@@
 0x587820	data	-	?k_difficulty_icon_names@@3QBQBDB
 0x587834	data	-	?k_difficulty_help_names@@3QBQBDB
 0x58927c	data	-	??_7t_level_up_listener@?%C:\Work\game\hero.cpp220431084@@6B@

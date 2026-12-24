@@ -5268,13 +5268,12 @@ void t_adventure_map::send_event(t_adventure_event_base* event)
 	{
 		t_counted_ptr<t_network_message> message = new t_network_message(k_message_adventure_event);
 
-	t_counted_ptr<t_network_message> message = new t_network_message(k_message_adventure_event);
-
-	put<int>(*message, 1);
-	put<int>(*message, event->get_event_type());
-	if (!event->write(*message))
-		return;
-	get_network_manager()->send(0, message, false, true);
+		put<int>(*message, 1);
+		put<int>(*message, event->get_event_type());
+		if (!event->write(*message))
+			return;
+		get_network_manager()->send(0, message, false, true);
+	}
 }
 
 VA(0x004e3440, 0x133)

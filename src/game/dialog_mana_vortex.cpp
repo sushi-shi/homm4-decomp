@@ -180,23 +180,22 @@ void t_dialog_mana_vortex::close_click(t_button* button)
 	{
 		m_modal_result = 0;
 		close(true);
+		return;
 	}
-	else
-	{
-		t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(0);
-		int                           spell_points = hero->get_maximum_spell_points() * 2;
-		int                           gain = spell_points - hero->get_spell_points();
 
-		hero->set_spell_points(spell_points);
-		dialog->set_text(m_result_text, k_justify_center);
-		dialog->add_ok_button();
-		dialog->add_spell_points(gain);
-		dialog->add_creature(*hero, false);
-		dialog->open(false);
-		dialog->run_modal(false);
-		m_modal_result = 1;
-		close(true);
-	}
+	t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(0);
+	int                           maximum = hero->get_maximum_spell_points();
+	int                           gain = maximum * 2 - hero->get_spell_points();
+
+	hero->set_spell_points(maximum * 2);
+	dialog->set_text(m_result_text, k_justify_center);
+	dialog->add_ok_button();
+	dialog->add_spell_points(gain);
+	dialog->add_creature(*hero, false);
+	dialog->open(false);
+	dialog->run_modal(false);
+	m_modal_result = 1;
+	close(true);
 }
 
 void t_dialog_mana_vortex::cancel_click(t_button* button)

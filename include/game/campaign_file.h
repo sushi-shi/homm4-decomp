@@ -14,6 +14,8 @@ public:
 	virtual ~t_campaign_file();
 
 	t_counted_ptr<t_memory_buffer_counted> get_data_buffer();
+	void                                   load_campaign_file(std::string& name);
+	void                                   load_campaign_file(std::streambuf& stream); // without the version
 	bool                                   read(std::streambuf& stream);
 	void                                   save_campaign_file(std::streambuf& stream) const; // without the version
 	bool                                   write(std::streambuf& stream) const;

@@ -157,10 +157,12 @@ private:
 	void defend_click(t_button* button);
 	void initialize();
 	void net_action_started(t_network_message* message);
+	void net_auto_combat_off(t_network_message* message);
 	void net_begin_move(t_network_message* message);
 	void net_begin_ranged_attack(t_network_message* message);
 	void net_cast_spell(t_network_message* message);
 	void net_drop_player(t_network_message* message);
+	void net_first_action_received(t_network_message* message);
 	void net_move_to_attack(t_network_message* message);
 	void net_retreat();
 	void net_send_first_action_received();

@@ -72,6 +72,8 @@
 #include "va.h"
 #include "windows_game.h"
 
+#include <iostream>
+
 extern t_animation_cache g_sample_cursor;
 extern t_external_string const k_text_cinematic_sound_track; // a number, only where the films have several
 extern t_external_string const k_text_intro_movie;
@@ -264,8 +266,10 @@ static t_player_setup const* find_player_setup(t_counted_ptr<t_adventure_map> ma
 
 	for (int i = 0; i < count; i++)
 	{
-		if (setups[i].color == color)
-			return &setups[i];
+		t_player_setup const& setup = setups[i];
+
+		if (setup.color == color)
+			return &setup;
 	}
 	return 0;
 }
@@ -276,13 +280,15 @@ void set_loaded_game_players(t_counted_ptr<t_adventure_map> map, t_player_setup 
 {
 	unsigned long         local_id = get_network_manager()->get_local_player_id();
 	int                   count = map->get_player_count();
-	unsigned long         last_id = 0;
 	t_player_setup const* setup;
 	int                   i;
 
+	std::vector<t_counted_ptr<t_player> > const& players = map->get_players();
+	unsigned long                                last_id = 0;
+
 	for (i = 0; i < count; i++)
 	{
-		setup = find_player_setup(map, setups, map->get_player(i).get_color());
+		setup = find_player_setup(map, setups, players[i]->get_color());
 		if (setup->is_human)
 		{
 			last_id = setup->network_id;
@@ -291,7 +297,7 @@ void set_loaded_game_players(t_counted_ptr<t_adventure_map> map, t_player_setup 
 	}
 	for (i = 0; i < count; i++)
 	{
-		t_player& player = map->get_player(i);
+		t_player& player = *players[i];
 
 		setup = find_player_setup(map, setups, player.get_color());
 
@@ -312,26 +318,34 @@ void set_loaded_game_players(t_counted_ptr<t_adventure_map> map, t_player_setup 
 	map->update_shroud_transition_maps();
 }
 
+// Not exact: only the choice of registers differs.
 VA(0x0076b800, 0x1bd)
 void set_new_game_players(t_counted_ptr<t_adventure_map> map, t_player_setup const* setups)
 {
-	int           count = map->get_player_count();
-	unsigned long last_id = 0;
-	int           i;
+	int count = map->get_player_count();
+	int i;
+
+	std::vector<t_counted_ptr<t_player> > const& players = map->get_players();
+	unsigned long                                last_id = 0;
 
 	for (i = 0; i < count; i++)
 	{
-		t_player& player = map->get_player(i);
+		t_player& player = *players[i];
 
 		if (player.is_computer())
 			break;
 		for (int j = 0; j < count; j++)
 		{
-			if (setups[j].color == player.get_color())
+			t_player_setup const& setup = setups[j];
+
+			if (player.get_color() == setup.color)
 			{
-				last_id = setups[j].network_id;
-				player.set_local_flag(setups[j].network_id == get_network_manager()->get_local_player_id());
-				player.set_network_player_id(setups[j].network_id);
+				last_id = setup.network_id;
+
+				bool is_local = setup.network_id == get_network_manager()->get_local_player_id();
+
+				player.set_local_flag(is_local);
+				player.set_network_player_id(setup.network_id);
 				break;
 			}
 		}
@@ -339,9 +353,9 @@ void set_new_game_players(t_counted_ptr<t_adventure_map> map, t_player_setup con
 
 	bool is_local = last_id == get_network_manager()->get_local_player_id();
 
-	for (; i < count; i++)
+	for (int j = i; j < count; j++)
 	{
-		t_player& player = map->get_player(i);
+		t_player& player = *players[j];
 
 		player.set_network_player_id(last_id);
 		player.set_local_flag(is_local);
@@ -412,21 +426,23 @@ void launch_gamespy_arcade()
 	t_game_application::exit(0);
 }
 
+// Not exact: the budget is one inlined call too large behind the replacer, so that we inline an assign.
 VA(0x0076c110, 0x2ad)
 bool check_carryin_data(t_campaign_file_header& header)
 {
 	std::vector<std::string> missing;
 
-	if (header.has_required_campaigns(missing))
-		return true;
+	if (!header.has_required_campaigns(missing))
+	{
+		t_keyword_replacer replacer;
 
-	t_keyword_replacer replacer;
-
-	replacer.add("%campaign_name", header.get_name());
-	for (std::vector<std::string>::iterator it = missing.begin(); it != missing.end(); it++)
-		replacer.add_to_list("%other_campaigns", it - missing.begin() + 1, *it);
-	ok_dialog(replacer(k_text_carryin_data_not_available), true, "", false);
-	return false;
+		replacer.add("%campaign_name", header.get_name());
+		for (std::vector<std::string>::iterator it = missing.begin(); it != missing.end(); it++)
+			replacer.add_to_list("%other_campaigns", it - missing.begin() + 1, *it);
+		ok_dialog(replacer(k_text_carryin_data_not_available), true, "", false);
+		return false;
+	}
+	return true;
 }
 
 // One person plays, with the first color that a person can have.
@@ -452,6 +468,7 @@ std::vector<t_player_setup> create_default_player_setup_vector(t_map_header cons
 			setup.is_human = false;
 		setup.name = k_text_human;
 		setup.color = static_cast<t_player_color>(i);
+		setup.alignment = k_town_none;
 		result.push_back(setup);
 	}
 	return result;
@@ -465,10 +482,18 @@ void file_open_failure(t_campaign_file_ref const& file)
 	ok_dialog(replace_keywords(k_text_open_failure, "%file_name", file_name), true, "", false);
 }
 
+// Not exact: the original inlines the ends of both texts; what is dead in it was larger.
 VA(0x0076c800, 0x144)
 void verify_external_strings()
 {
-	ok_dialog("All external strings loaded.", true, "", false);
+	bool is_complete = true;
+
+	// Dead in retail (debug build only): what looks for missing texts, and with it a second message. The
+	// original has the states of its two texts; the words are ours.
+	if (is_complete)
+		ok_dialog("All external strings loaded.", true, "", false);
+	else
+		ok_dialog("External strings are missing.", true, "", false);
 }
 
 namespace
@@ -482,8 +507,8 @@ public:
 	{
 		for (int i = 0; i < t_main_menu::k_item_count; i++)
 		{
-			m_items[i].set_selected(i == index);
-			m_items[i].set_locked(true);
+			items[i].set_selected(i == index);
+			items[i].set_locked(true);
 		}
 	}
 	~t_item_locker();
@@ -531,7 +556,8 @@ t_menu_button* create_menu_button(t_cached_ptr<t_bitmap_group> bitmaps, std::str
 	if (layer == 0)
 		return 0;
 
-	t_menu_button* button = new t_menu_button(layer->get_rect().top_left() - offset, menu, index);
+	t_screen_rect  rect = layer->get_rect();
+	t_menu_button* button = new t_menu_button(rect.top_left() - offset, menu, index);
 
 	set_button_layers(button, bitmaps, name);
 	return button;
@@ -601,6 +627,7 @@ t_main_menu::~t_main_menu()
 }
 
 // GameSpy Arcade starts the game with these arguments.
+// Not exact: the budget for the end of the last empty text is 1 too small.
 VA(0x0076d2b0, 0x700)
 void t_main_menu::process_command_line(t_game_application::t_argument_map const& arguments)
 {
@@ -631,8 +658,9 @@ void t_main_menu::process_command_line(t_game_application::t_argument_map const&
 
 		int result = dialog->run_modal(false);
 
-		if (result != 0)
-			net_host(result == t_host_game::k_result_new_game);
+		if (result == 0)
+			return;
+		net_host(result == t_host_game::k_result_new_game);
 	}
 	else if (arguments.find("join") != end)
 	{
@@ -655,11 +683,13 @@ void t_main_menu::process_command_line(t_game_application::t_argument_map const&
 	}
 }
 
+// Not exact: the original keeps the iterator in another register.
 VA(0x0076d9b0, 0x252)
 void t_main_menu::set_resolution(int width)
 {
-	while (get_children_begin() != get_children_end())
-		(*get_children_begin())->close(true);
+	for (t_window_list::iterator it = get_children_begin(); it != get_children_end(); it = get_children_begin())
+		(*it)->close(true);
+
 	switch (width)
 	{
 	case 800:
@@ -680,15 +710,16 @@ void t_main_menu::set_resolution(int width)
 }
 
 VA(0x0076dc10, 0x295)
-t_button* t_main_menu::create_group(std::string const& text_layer, std::string const& button_name, std::string const& text,
+t_button* t_main_menu::create_group(std::string const& button_name, std::string const& text_layer, std::string const& text,
                                     t_item& item, int index, t_handler_1<t_button*> handler, std::string help)
 {
 	t_help_block const& block = get_help_block("main_menu");
 	t_screen_rect       rect(0, 0, 100, 100);
 	t_pixel_24          color(0, 0, 0);
 	t_pixel_24          drop_shadow_color(200, 200, 200);
+	t_screen_point      offset(0, 0);
 	t_bitmap_layer*     layer = m_bitmaps->find(text_layer);
-	t_button*           button = create_menu_button(m_bitmaps, button_name, this, t_screen_point(0, 0), index);
+	t_button*           button = create_menu_button(m_bitmaps, button_name, this, offset, index);
 
 	button->set_click_handler(handler);
 	set_help(button, block, help);
@@ -704,18 +735,19 @@ t_button* t_main_menu::create_group(std::string const& text_layer, std::string c
 	return button;
 }
 
+// Not exact: the original keeps a zero in a register between the texts of the last two buttons.
 VA(0x0076deb0, 0x8a5)
 void t_main_menu::create_buttons(int width)
 {
-	m_new_game_button = create_group("new_game_text", "new_game", k_text_new_game, m_items[k_item_new_game],
+	m_new_game_button = create_group("new_game", "new_game_text", k_text_new_game, m_items[k_item_new_game],
 	                                 k_item_new_game, bound_handler(*this, &t_main_menu::new_game_clicked), "new_game");
-	create_group("load_game_text", "load_game", k_text_load_game, m_items[k_item_load_game], k_item_load_game,
+	create_group("load_game", "load_game_text", k_text_load_game, m_items[k_item_load_game], k_item_load_game,
 	             bound_handler(*this, &t_main_menu::load_game_clicked), "load_game");
-	create_group("options_text", "options", k_text_options, m_items[k_item_options], k_item_options,
+	create_group("options", "options_text", k_text_options, m_items[k_item_options], k_item_options,
 	             bound_handler(*this, &t_main_menu::options_clicked), "options");
-	create_group("quit_text", "quit", k_text_quit, m_items[k_item_quit], k_item_quit,
+	create_group("quit", "quit_text", k_text_quit, m_items[k_item_quit], k_item_quit,
 	             bound_handler(*this, &t_main_menu::quit_clicked), "quit");
-	m_multiplayer_button = create_group("network_text", "network", k_text_multiplayer, m_items[k_item_multiplayer],
+	m_multiplayer_button = create_group("network", "network_text", k_text_multiplayer, m_items[k_item_multiplayer],
 	                                    k_item_multiplayer, bound_handler(*this, &t_main_menu::multiplayer_clicked),
 	                                    "multiplayer");
 
@@ -778,7 +810,7 @@ void t_main_menu::new_game_clicked(t_button* button)
 	}
 	menu->add_item(k_text_tutorial, bound_handler(*this, &t_main_menu::start_tutorial), "");
 
-	t_screen_rect rect = button->get_screen_rect() - get_screen_rect().top_left();
+	t_screen_rect rect = to_client(button->get_screen_rect());
 
 	menu->open(rect.top_left());
 }
@@ -802,6 +834,7 @@ void t_main_menu::start_scenario()
 	start_new_game(false);
 }
 
+// Not exact: the pointer to the carried data is one to const in the original.
 VA(0x0076ec60, 0x691)
 void t_main_menu::start_tutorial()
 {
@@ -855,6 +888,7 @@ void t_main_menu::start_tutorial()
 	launch_game(map);
 }
 
+// Not exact: the pointer to the carried data is one to const in the original.
 VA(0x0076f320, 0x2ee)
 bool start_new_campaign(t_counted_ptr<t_adventure_map>& map, t_expansion_version version)
 {
@@ -898,6 +932,7 @@ void t_main_menu::launch_game(t_counted_ptr<t_adventure_map> map)
 	launch_new_game(map);
 }
 
+// Not exact: the original calls set_selected in the locker's constructor and inlines it in the destructor; ours calls it in both.
 VA(0x0076f7a0, 0x1a3)
 void t_main_menu::start_new_game(bool unknown)
 {
@@ -914,6 +949,7 @@ void t_main_menu::start_new_game(bool unknown)
 	launch_game(map);
 }
 
+// Not exact: the pointer to the carried data is one to const in the original.
 VA(0x0076f950, 0x57b)
 t_counted_ptr<t_adventure_map> read_game_file(t_window* parent, t_campaign_file_header& header,
                                               t_campaign_file_ref const& file, int scenario, t_difficulty difficulty,
@@ -955,7 +991,7 @@ t_counted_ptr<t_adventure_map> read_game_file(t_window* parent, t_campaign_file_
 		success = map->read_from_map(filter, file, scenario, header.is_multi_scenario(), header.can_choose_position(), handler,
 		                             setups, difficulty, turn_duration, carryover, guards_can_move, is_password_protected);
 	}
-	catch (t_adventure_map::t_read_failure_no_message const&)
+	catch (t_adventure_map::t_read_failure_no_message&)
 	{
 		success = false;
 		shows_error = false;
@@ -1012,7 +1048,7 @@ t_counted_ptr<t_adventure_map> read_saved_game_file(t_window* parent, t_saved_ga
 		                          header.guards_can_move, header.unknown_b0);
 		success = map->read(filter, handler, players);
 	}
-	catch (t_adventure_map::t_read_failure_no_message const&)
+	catch (t_adventure_map::t_read_failure_no_message&)
 	{
 		success = false;
 		shows_error = false;
@@ -1036,8 +1072,9 @@ t_counted_ptr<t_adventure_map> read_saved_game_file(t_window* parent, t_saved_ga
 VA(0x00770540, 0x1c2)
 t_counted_ptr<t_adventure_map> read_saved_game(t_window* parent)
 {
-	t_counted_ptr<t_dialog_load_game> dialog = new t_dialog_load_game(parent, false);
+	t_counted_ptr<t_dialog_load_game> dialog;
 
+	dialog = new t_dialog_load_game(parent, false);
 	if (!dialog->run_modal(false))
 		return 0;
 
@@ -1049,17 +1086,21 @@ t_counted_ptr<t_adventure_map> read_saved_game(t_window* parent)
 VA(0x00770800, 0xde)
 void set_local_player(unsigned long player_id, t_counted_ptr<t_adventure_map> map)
 {
-	if (map == 0)
+	t_adventure_map* adventure_map = map.get();
+
+	if (adventure_map == 0)
 		return;
-	for (int i = 0; i < map->get_player_count(); i++)
+	std::vector<t_counted_ptr<t_player> > const& players = adventure_map->get_players();
+
+	for (int i = 0; i < players.size(); i++)
 	{
-		t_player& player = map->get_player(i);
+		t_player& player = *players[i];
 
 		if (player.get_network_id() == player_id)
 		{
 			player.set_local_flag(true);
 			if (!player.is_computer() && !player.is_eliminated())
-				map->set_local_player(i);
+				adventure_map->set_local_player(i);
 		}
 		else
 			player.set_local_flag(false);
@@ -1095,7 +1136,7 @@ t_counted_ptr<t_adventure_map> read_network_game(t_window* parent, unsigned long
 		map = new t_adventure_map;
 		success = map->read(*buffer, handler, 0);
 	}
-	catch (t_adventure_map::t_read_failure_no_message const&)
+	catch (t_adventure_map::t_read_failure_no_message&)
 	{
 		success = false;
 		shows_error = false;
@@ -1154,6 +1195,7 @@ t_counted_ptr<t_adventure_map> read_restarted_game(t_window* parent, t_adventure
 	                      map->get_turn_duration_index(), map->get_carry_in_data(), map->guards_can_move(), false);
 }
 
+// Not exact: the pointer to the carried data is one to const in the original.
 VA(0x00771070, 0x6d1)
 t_counted_ptr<t_adventure_map> read_next_scenario(t_window* parent, t_adventure_map& map, bool* is_finished)
 {
@@ -1247,6 +1289,7 @@ void launch_saved_game(t_counted_ptr<t_adventure_map> map)
 	frame->start_saved_game();
 }
 
+// Not exact: the budgets of the locker differ, as in start_new_game.
 VA(0x00771850, 0x1f7)
 void t_main_menu::load_game_clicked(t_button* button)
 {
@@ -1283,7 +1326,7 @@ void t_main_menu::multiplayer_clicked(t_button* button)
 	menu->add_item(k_text_host_game, bound_handler(*this, &t_main_menu::host_game_clicked), "");
 	menu->add_item(k_text_join_game, bound_handler(*this, &t_main_menu::join_game_clicked), "");
 
-	t_screen_rect rect = button->get_screen_rect() - get_screen_rect().top_left();
+	t_screen_rect rect = to_client(button->get_screen_rect());
 
 	m_menu_position = rect.top_left();
 	menu->open(m_menu_position);
@@ -1328,7 +1371,7 @@ void t_main_menu::join_game_clicked()
 		get_network_manager()->set_max_payload(k_tcp_ip_payload);
 	else
 		get_network_manager()->set_max_payload(k_ipx_payload);
-	net_join(player_name, address, dialog->get_password());
+	self->net_join(player_name, address, dialog->get_password());
 }
 
 namespace
@@ -1344,6 +1387,7 @@ public:
 };
 }
 
+// Not exact: the original has the state of one more empty text that is never used, and with it smaller budgets.
 VA(0x00772240, 0x5df)
 void t_main_menu::net_join(std::string const& player_name, t_network_address const& address, std::string const& password)
 {
@@ -1372,7 +1416,7 @@ void t_main_menu::net_join(std::string const& player_name, t_network_address con
 	{
 	case 0:
 		get_network_manager()->terminate();
-		break;
+		return;
 	case k_result_invalid_password:
 		ok_dialog(k_text_invalid_password, true, "", false);
 		get_network_manager()->terminate();
@@ -1380,11 +1424,11 @@ void t_main_menu::net_join(std::string const& player_name, t_network_address con
 	case k_result_failed:
 		ok_dialog(k_text_failed_connection, true, "", false);
 		get_network_manager()->terminate();
-		break;
+		return;
 	default:
 		m_message_dialog = 0;
 		if (!manager->is_active())
-			break;
+			return;
 
 		t_counted_ptr<t_network_setup> setup = new t_network_setup(this);
 
@@ -1397,7 +1441,7 @@ void t_main_menu::net_join(std::string const& player_name, t_network_address con
 		if (!setup->run_modal(false))
 		{
 			get_network_manager()->terminate();
-			break;
+			return;
 		}
 		m_message_dialog = new t_basic_dialog(0);
 		m_message_dialog->set_text(k_text_awaiting_state, k_justify_center);
@@ -1440,6 +1484,7 @@ void t_main_menu::host_game(bool is_lan)
 	net_host(result == t_host_game::k_result_new_game);
 }
 
+// Not exact: the pointer to the carried data is one to const in the original.
 VA(0x00772a20, 0xb91)
 void t_main_menu::net_host(bool is_new_game)
 {
@@ -1622,7 +1667,7 @@ void t_main_menu::options_clicked(t_button* button)
 	}
 	menu->add_item(k_text_credits_item, bound_handler(*this, &t_main_menu::credits_clicked), "");
 
-	t_screen_rect rect = button->get_screen_rect() - get_screen_rect().top_left();
+	t_screen_rect rect = to_client(button->get_screen_rect());
 
 	menu->open(rect.top_left());
 }
@@ -1661,8 +1706,9 @@ void t_main_menu::high_score_clicked()
 
 	if (scores != 0)
 	{
-		t_counted_ptr<t_high_score_dialog> dialog = new t_high_score_dialog(parent, *scores, true);
+		t_counted_ptr<t_high_score_dialog> dialog;
 
+		dialog = new t_high_score_dialog(parent, *scores, true);
 		dialog->run_modal(false);
 	}
 }
@@ -1735,6 +1781,7 @@ bool t_main_menu::key_press(char key)
 	return true;
 }
 
+// Not exact: the budgets are two inlined calls too large from the first message on.
 VA(0x00774560, 0x346)
 bool t_main_menu::process_message(t_counted_ptr<t_network_message> message)
 {
@@ -1749,12 +1796,13 @@ bool t_main_menu::process_message(t_counted_ptr<t_network_message> message)
 			get_network_manager()->suspend_messages(true);
 			if (result == 0)
 				m_message_dialog->close_click_result(0, k_result_connected);
-			else if (result == DPNERR_INVALIDPASSWORD)
-				m_message_dialog->close_click_result(0, k_result_invalid_password);
 			else
-				m_message_dialog->close_click_result(0, k_result_failed);
+			{
+				m_message_dialog->close_click_result(
+					0, result == DPNERR_INVALIDPASSWORD ? k_result_invalid_password : k_result_failed);
+			}
 		}
-		break;
+		return true;
 	}
 	case k_message_disconnected:
 	{
@@ -1762,32 +1810,30 @@ bool t_main_menu::process_message(t_counted_ptr<t_network_message> message)
 
 		if (m_message_dialog != 0)
 			m_message_dialog->close_click_result(0, 0);
-		break;
+		return true;
 	}
 	case k_message_map_replaced:
 		net_start_receive_game(message);
-		break;
+		return true;
 	case k_message_setup:
 		m_setup_message = message;
 		message->reset_for_read();
-		break;
+		return true;
 	case k_message_choose_password:
 		net_choose_password(message.get());
-		break;
+		return true;
 	case k_message_enter_password:
 		net_enter_password(message.get());
-		break;
+		return true;
 	case k_message_wrong_password:
 		ok_dialog(k_text_wrong_password, true, "", false);
 		net_enter_password(message.get());
-		break;
+		return true;
 	case k_message_password_canceled:
 		net_password_cancelled(message.get());
-		break;
-	default:
-		return false;
+		return true;
 	}
-	return true;
+	return false;
 }
 
 VA(0x007748b0, 0x2f8)
@@ -1850,7 +1896,7 @@ void t_main_menu::net_enter_password(t_network_message* message)
 		t_counted_ptr<t_network_message> answer = new t_network_message(k_message_password_canceled);
 
 		put(*answer, static_cast<unsigned char>(color));
-		get_network_manager()->send(message->get_sender_id(), answer, false, true);
+		get_network_manager()->send(0, answer, false, true);
 		if (m_message_dialog != 0)
 			m_message_dialog->close_click_result(0, 0);
 	}

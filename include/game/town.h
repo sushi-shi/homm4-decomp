@@ -41,14 +41,6 @@ int const k_population_scale = 700;
 // A spell of a mage guild.
 struct t_guild_spell
 {
-	t_guild_spell()
-	{
-	}
-	t_guild_spell(t_spell new_spell, bool new_is_available)
-		: spell(new_spell), is_available(new_is_available)
-	{
-	}
-
 	t_spell spell;
 	bool    is_available; // the guild has the level for it
 };

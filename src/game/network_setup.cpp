@@ -215,6 +215,7 @@ t_network_setup::~t_network_setup()
 {
 }
 
+// Not exact: only the stack slot of the picture's name differs.
 VA(0x006dd4c0, 0x2f0)
 void t_network_setup::initialize(t_window* parent)
 {
@@ -324,6 +325,7 @@ t_screen_rect t_network_setup::find_rect(std::string const& name) const
 	return layer->get_rect();
 }
 
+// Not exact: only the choice of registers differs.
 VA(0x006ddd20, 0x33c)
 void t_network_setup::set_map_header(t_map_header const& header)
 {
@@ -386,6 +388,7 @@ void t_network_setup::set_map_header(t_map_header const& header)
 	set_panel_handlers();
 }
 
+// Not exact: only the choice of registers differs.
 VA(0x006de060, 0x3e8)
 void t_network_setup::set_saved_game_header(t_saved_game_header const& header)
 {
@@ -469,6 +472,7 @@ void t_network_setup::set_saved_game_header(t_saved_game_header const& header)
 	set_panel_handlers();
 }
 
+// Not exact: the original keeps the last button in a register before it is stored.
 VA(0x006de450, 0x677)
 void t_network_setup::create_buttons()
 {
@@ -808,33 +812,32 @@ void t_network_setup::human_clicked(int index, t_button* button)
 			put(*message, index);
 			put(*message, true);
 			get_network_manager()->send(get_network_manager()->get_host_player_id(), message, false, true);
+			return;
 		}
-		else
-		{
-			m_local_panel = &m_panels[index];
-			m_local_panel->set_network_id(get_network_manager()->get_local_player_id());
-			m_local_panel->set_taken(true);
-			lock_free_panels(true);
+		m_local_panel = &m_panels[index];
+		m_local_panel->set_network_id(get_network_manager()->get_local_player_id());
+		m_local_panel->set_taken(true);
+		lock_free_panels(true);
 
-			t_counted_ptr<t_network_message> message = new t_network_message(k_message_position);
-
-			put(*message, index);
-			put(*message, true);
-			put(*message, get_network_manager()->get_local_player_id());
-			get_network_manager()->send(0, message, false, true);
-		}
-	}
-	else if (&m_panels[index] == m_local_panel)
-	{
 		t_counted_ptr<t_network_message> message = new t_network_message(k_message_position);
 
 		put(*message, index);
-		put(*message, false);
+		put(*message, true);
+		put(*message, get_network_manager()->get_local_player_id());
 		get_network_manager()->send(0, message, false, true);
-		m_local_panel->set_taken(false);
-		m_local_panel = 0;
-		lock_free_panels(false);
+		return;
 	}
+	if (&m_panels[index] != m_local_panel)
+		return;
+
+	t_counted_ptr<t_network_message> message = new t_network_message(k_message_position);
+
+	put(*message, index);
+	put(*message, false);
+	get_network_manager()->send(0, message, false, true);
+	m_local_panel->set_taken(false);
+	m_local_panel = 0;
+	lock_free_panels(false);
 }
 
 VA(0x006e1ff0, 0x1b1)
@@ -970,6 +973,7 @@ void t_network_setup::chat_entered(t_text_edit_window* window)
 	get_network_manager()->send(0, message, false, true);
 }
 
+// Not exact: the original has the state of one more object that is never used.
 VA(0x006e3220, 0x16b6)
 void t_network_setup::create_text()
 {
@@ -1038,6 +1042,7 @@ void t_network_setup::create_text()
 	set_help(m_turn_limit_window, help, "turn_time");
 }
 
+// Not exact: the original calls remove_player, which we inline here.
 VA(0x006e48e0, 0x76c)
 bool t_network_setup::process_message(t_counted_ptr<t_network_message> message)
 {
@@ -1170,19 +1175,7 @@ void t_network_setup::remove_player(unsigned long id)
 			break;
 		}
 	}
-
-	bool locked = m_local_panel != 0;
-
-	for (int j = 1; j <= k_last_panel; j++)
-	{
-		t_player_panel& panel = m_panels[j];
-
-		if (panel.can_be_human() && !panel.is_taken())
-		{
-			panel.get_human_button()->set_locked(locked);
-			panel.set_name_dimmed(locked);
-		}
-	}
+	lock_free_panels(m_local_panel != 0);
 }
 
 VA(0x006e5270, 0x1c6)
@@ -1200,7 +1193,7 @@ void t_network_setup::update_player_list()
 	t_network_peer::t_player_map::const_iterator end = players.end();
 	int                                          i = 0;
 
-	for (; it != end; ++it)
+	while (it != end)
 	{
 		if (it->first != local_id)
 		{
@@ -1210,6 +1203,7 @@ void t_network_setup::update_player_list()
 			m_player_ids[i] = it->first;
 			i++;
 		}
+		++it;
 	}
 	for (i = players.size() - 1; i < k_other_player_count; i++)
 	{
@@ -1269,6 +1263,7 @@ t_difficulty t_network_setup::get_difficulty() const
 	return m_difficulty;
 }
 
+// Not exact: the original keeps this on the stack too.
 VA(0x006e5550, 0x39e)
 bool t_network_setup::send_setup(unsigned long id)
 {
@@ -1289,6 +1284,7 @@ bool t_network_setup::send_setup(unsigned long id)
 	return get_network_manager()->send(id, message_ptr, false, true);
 }
 
+// Not exact: the budget is nine inlined calls too small for the release of the message in front of the second return.
 VA(0x006e58f0, 0x418)
 bool t_network_setup::receive_setup(t_counted_ptr<t_network_message> message)
 {
@@ -1304,7 +1300,7 @@ bool t_network_setup::receive_setup(t_counted_ptr<t_network_message> message)
 	m_conditions_window->set_text(conditions);
 	m_difficulty = get<t_difficulty>(*message);
 	set_difficulty(m_difficulty);
-	m_host_id = get<unsigned long>(*message);
+	*message >> m_host_id;
 	*message >> m_guards_move;
 	set_guards_move(m_guards_move);
 	*message >> m_turn_limit;
@@ -1360,8 +1356,8 @@ void t_network_setup::receive_position_request(t_counted_ptr<t_network_message> 
 		put(*reply, taken);
 		put(*reply, message->get_sender_id());
 		get_network_manager()->send(0, reply, false, true);
-		update_begin_button();
 	}
+	update_begin_button();
 }
 
 VA(0x006e6040, 0x2ba)
@@ -1376,10 +1372,10 @@ void t_network_setup::receive_position(t_counted_ptr<t_network_message> message)
 	if (!taken)
 		id = message->get_sender_id();
 	else
-		id = get<unsigned long>(*message);
+		*message >> id;
 
 	t_player_panel& panel = m_panels[index];
-	bool            is_local = is_local_player(id);
+	bool            is_local = id == get_network_manager()->get_local_player_id();
 
 	panel.set_network_id(id);
 	panel.set_taken(taken);

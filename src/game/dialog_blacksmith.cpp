@@ -41,9 +41,8 @@ VA(0x00670d90, 0x1429)
 void t_dialog_blacksmith::init_dialog(t_window* parent, t_army* army, t_artifact const* potions, t_artifact const* items,
                                       t_artifact const* special_item, std::string const& title)
 {
-	m_army = army;
-
 	t_screen_rect         rect;
+	t_screen_rect         parent_rect;
 	t_bitmap_layer const* layer;
 	t_window*             window;
 	t_window*             background;
@@ -51,7 +50,8 @@ void t_dialog_blacksmith::init_dialog(t_window* parent, t_army* army, t_artifact
 	t_button*             button;
 	int                   i;
 
-	m_player = m_army->get_owner();
+	m_army = army;
+	m_player = army->get_owner();
 	m_gold = m_player->get_funds()[k_gold];
 	m_total_cost = 0;
 	for (i = 0; i < k_item_count; i++)
@@ -68,27 +68,26 @@ void t_dialog_blacksmith::init_dialog(t_window* parent, t_army* army, t_artifact
 	m_army_was_shown = false;
 	m_bitmaps = k_layout.get();
 
-	t_screen_rect other_rect = get_parent()->get_client_rect();
-
+	parent_rect = get_parent()->get_client_rect();
 	rect = m_bitmaps->get_rect();
-	rect += (other_rect.size() - rect.size()) / 2;
+	rect += (parent_rect.size() - rect.size()) / 2;
 	init(rect);
 
 	t_screen_point point(0, 0);
 
 	layer = m_bitmaps->find("top");
-	new t_bitmap_layer_window(layer, point, this, true);
+	window = new t_bitmap_layer_window(layer, point, this, true);
 	layer = m_bitmaps->find("left");
-	new t_bitmap_layer_window(layer, point, this, true);
+	window = new t_bitmap_layer_window(layer, point, this, true);
 	layer = m_bitmaps->find("bottom");
-	new t_bitmap_layer_window(layer, point, this, true);
+	window = new t_bitmap_layer_window(layer, point, this, true);
 	layer = m_bitmaps->find("right");
-	new t_bitmap_layer_window(layer, point, this, true);
+	window = new t_bitmap_layer_window(layer, point, this, true);
 	layer = m_bitmaps->find("background");
 	background = new t_bitmap_layer_window(layer, point, this, true);
 	point = -layer->get_rect().top_left();
 	layer = m_bitmaps->find("border");
-	new t_bitmap_layer_window(layer, point, background, true);
+	window = new t_bitmap_layer_window(layer, point, background, true);
 
 	m_item_bitmaps = k_town_bitmaps[k_town_type_count].get();
 	layer = m_item_bitmaps->find("bg_picture");
@@ -99,12 +98,15 @@ void t_dialog_blacksmith::init_dialog(t_window* parent, t_army* army, t_artifact
 
 	rect = m_bitmaps->find("title_banner")->get_rect();
 	text_window = new t_text_window(get_font(rect.height()), rect, this, title, t_pixel_24(0, 0, 0), false, false);
-	text_window->set_justification(k_justify_center);
+	text_window->set_center_horizontal(true);
 
 	for (i = 0; i < k_item_count; i++)
 		create_item_display(i == 1 ? *special_item : *items++, "item", window, &m_items[i], i);
 	for (i = 0; i < k_potion_count; i++)
-		create_item_display(potions[i], "potion", window, &m_potions[i], i);
+	{
+		create_item_display(*potions, "potion", window, &m_potions[i], i);
+		potions++;
+	}
 
 	rect = m_bitmaps->find("kingdom_gold_text")->get_rect();
 	m_gold_window = new t_text_window(get_font(16), rect, this, abbreviate_number(m_gold, rect.width()),
@@ -116,6 +118,7 @@ void t_dialog_blacksmith::init_dialog(t_window* parent, t_army* army, t_artifact
 	m_total_cost_window->set_justification(k_justify_center);
 	m_total_cost_window->set_center_vertical(true);
 
+	t_screen_point      position;
 	t_help_block const& help = get_help_block("shared");
 
 	rect = m_bitmaps->find("close_button")->get_rect();
@@ -124,10 +127,8 @@ void t_dialog_blacksmith::init_dialog(t_window* parent, t_army* army, t_artifact
 	button->add_hotkey(t_key_event(k_key_enter, 0));
 	set_help(button, help, "ok");
 
-
-	t_screen_rect buy_rect = m_bitmaps->find("purchase_button_pressed")->get_rect();
-
-	m_buy_button = new t_button(k_buy_button.get(), buy_rect.top_left(), this, "");
+	position = m_bitmaps->find("purchase_button_pressed")->get_rect().top_left();
+	m_buy_button = new t_button(k_buy_button.get(), position, this, "");
 	m_buy_button->set_click_handler(bound_handler(*this, &t_dialog_blacksmith::buy_click));
 	m_buy_button->enable(false);
 	set_help(m_buy_button, help, "buy");
@@ -199,7 +200,7 @@ void t_dialog_blacksmith::create_item_display(t_artifact const& artifact, char c
 	sprintf(icon_name, "icon_%s_%d", kind, number);
 
 	t_screen_rect                icon_rect = m_item_bitmaps->find(icon_name)->get_rect();
-	t_cached_ptr<t_bitmap_layer> icon = get_artifact_spell_icon(artifact, icon_rect.width());
+	t_cached_ptr<t_bitmap_layer> icon = get_artifact_spell_icon(artifact, icon_rect.height());
 
 	if (icon.get() != 0)
 	{
@@ -241,7 +242,7 @@ void t_dialog_blacksmith::create_item_display(t_artifact const& artifact, char c
 	new t_bitmap_layer_window(layer, rect.top_left(), parent, true);
 	item->m_count_window = new t_text_window(get_font(rect.height() * 2 / 3), rect, parent,
 	                                         format_string("%i", item->m_count), t_pixel_24(0, 0, 0), false, false);
-	item->m_count_window->set_justification(k_justify_center);
+	item->m_count_window->set_center_horizontal(true);
 	item->m_count_window->set_center_vertical(true);
 
 	sprintf(name, "text_%s", item_name);

@@ -152,6 +152,7 @@ rva	kind	unit	name
 0xe8b70	function	-	??0?$pair@$$CBIV?$t_counted_ptr@Vt_adventure_object@@@@@std@@QAE@ABIABV?$t_counted_ptr@Vt_adventure_object@@@@@Z
 0xe9e10	function	-	?_Destroy@?$vector@Vt_carryover_artifact@@V?$allocator@Vt_carryover_artifact@@@std@@@std@@IAEXPAVt_carryover_artifact@@0@Z
 0xe9e40	function	-	?flip@?$bitset@$0EK@@std@@QAEAAV12@XZ
+0xe9e70	function	-	?test@?$bitset@$0EK@@std@@QBE_NI@Z
 0xe9eb0	function	-	?_Tidy@?$bitset@$0EK@@std@@AAEXK@Z
 0xe9ee0	function	-	?_Xran@?$bitset@$0EK@@std@@ABEXXZ
 0xf0fe0	function	-	??0?$t_static_vector@H$0EK@@@QAE@XZ

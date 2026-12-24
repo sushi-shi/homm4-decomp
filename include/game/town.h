@@ -95,6 +95,10 @@ public:
 	t_town_type           get_library_type(t_town_building building) const;
 	int                   get_population(t_creature_type creature);
 	int                   get_population(int dwelling) const;
+	t_creature_type       get_portal_creature() const
+	{
+		return m_portal_creature;
+	}
 	int                   get_portal_population() const;
 	t_terrain_type get_terrain() const
 	{
@@ -113,6 +117,10 @@ public:
 	{
 		return m_spells;
 	}
+	t_town_type get_town_type() const
+	{
+		return m_type;
+	}
 	bool has_built() const; // on this day
 	// Whether the town can ever have the building, or with the requirements, whether it can come to it by building.
 	bool is_enabled(t_town_building building, bool check_requirements = true) const;
@@ -121,6 +129,10 @@ public:
 	void set_start_population();
 	void setup_school_skills(t_skill_set allowed_skills, t_skill_set required_skills, t_skill_set map_skills);
 	int  hire_creatures(t_creature_type type, int count, int gold_cost);
+	void set_portal_creature(t_creature_type creature)
+	{
+		m_portal_creature = creature;
+	}
 	int  use_portal(int count, int gold_cost);
 	void use_up_mana_vortex();
 

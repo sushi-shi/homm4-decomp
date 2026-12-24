@@ -10,7 +10,9 @@ class t_combat_creature;
 
 enum t_combat_action_message_priority
 {
-	k_combat_action_message_priority_2 = 2 // of an empty message, and of what a spell or an ability does
+	k_combat_action_message_priority_1 = 1, // of an attack
+	k_combat_action_message_priority_2 = 2, // of an empty message, and of what a spell or an ability does
+	k_combat_action_message_priority_4 = 4  // of a stolen enchantment
 };
 
 class t_combat_action_message

@@ -9,6 +9,8 @@
 #include "combat_context.h"
 #include "combat_result.h"
 #include "counted_ptr.h"
+#include "town_image_level.h"
+#include "town_type.h"
 #include "window.h"
 
 class t_army;
@@ -19,11 +21,15 @@ class t_combat_action_message_displayer;
 class t_combat_target;
 class t_combat_termination_listener;
 class t_saved_combat;
+struct t_combat_escape_data;
 
 class t_combat_window : public t_window
 {
 public:
 	t_combat_window(t_saved_combat& saved_combat, t_window* parent);
+	t_combat_window(t_combat_context* context, t_window* parent, int const* dampener_bonuses, t_combat_escape_data const* escape_data,
+	                t_town_image_level castle_level, t_town_type town_type, bool is_town, bool is_garrison,
+	                t_town_type attacker_boat_type, t_town_type defender_boat_type, int seed);
 
 	void add_termination_listener(t_combat_termination_listener* listener);
 	bool declined_retreat() const // the name is a guess, like the next one
@@ -90,6 +96,17 @@ public:
 	void net_send_begin_move(t_map_point_2d const& position);
 	void net_send_begin_ranged_attack(t_combat_target const& target);
 	void net_send_move_to_attack(t_combat_target const& target, t_map_point_2d const& position, bool returns);
+
+	void display_creature_ready(t_combat_creature const* creature);
+	void enable_all_buttons(bool enabled);
+	void enable_auto_combat(bool enabled);
+	void enable_cancel_spell(bool enabled);
+	void enable_cast_spell(bool enabled);
+	void enable_options(bool enabled);
+	void enable_wait(bool enabled);
+	void process_action_messages();
+	void set_cursor_mode(t_combat_cursor_mode mode);
+	void show_cancel_spell_button(bool is_shown);
 
 private:
 	unsigned char                   m_unknown_c4[0x104 - 0xc4];

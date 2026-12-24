@@ -72,6 +72,10 @@ inline bool operator<(t_terrain_bit_cost const& left, t_terrain_bit_cost const& 
 class t_terrain_bit_cost_array : public std::vector<t_terrain_bit_cost>
 {
 public:
+	t_terrain_bit_cost_array()
+	{
+	}
+
 	void compute(t_combat_creature const& creature);
 };
 

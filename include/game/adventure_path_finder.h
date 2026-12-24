@@ -7,6 +7,7 @@
 #define ADVENTURE_PATH_FINDER_H
 
 #include <list>
+#include <queue>
 #include <vector>
 
 #include "adventure_enemy_marker.h"
@@ -24,14 +25,22 @@ class t_creature_array;
 
 enum t_direction;
 
-// How an army comes to a cell. The names of the constants are missing.
-enum t_army_path_state
+struct t_path_step;
+
+// Whether the first point comes after the second one.
+class t_compare_adjusted_move_cost
 {
-	k_army_path_state_0,
-	k_army_path_state_1,
-	k_army_path_state_2, // it goes on board of a ship there
-	k_army_path_state_3,
-	k_army_path_state_4 // it comes out of a gateway there
+public:
+	bool operator()(t_adventure_path_point const& left, t_adventure_path_point const& right) const
+	{
+		return left.adjusted_move_cost > right.adjusted_move_cost;
+	}
+};
+
+// The points from which the search goes on, the nearest first.
+class t_adventure_path_queue
+	: public std::priority_queue<t_adventure_path_point, std::vector<t_adventure_path_point>, t_compare_adjusted_move_cost>
+{
 };
 
 class t_adventure_path_finder : public t_adventure_enemy_marker
@@ -42,7 +51,8 @@ public:
 	bool                         can_summon_boat();
 	t_adventure_path_data const& get_data(t_adv_map_point const& point);
 	// The path is empty if there is none.
-	bool                         get_path(t_adv_map_point point, t_adventure_path& path, unsigned int unknown = -1);
+	bool                         get_path(t_adv_map_point point, t_adventure_path& path,
+	                                      unsigned int limit = -1);
 	t_path_search_type           get_search_type() const
 	{
 		return m_path_type;
@@ -51,17 +61,37 @@ public:
 	void handler_based_search(t_handler_2<t_adventure_path_point const&, bool&> handler);
 	void initialize();
 	// The place can be reached from the point.
-	bool push(t_adv_map_point const& place, t_adventure_path_point const& point, unsigned int unknown_1,
-	          unsigned int unknown_2, float danger, t_army_path_state state);
-	void seed_position(std::list<t_adv_map_point>& points, unsigned int unknown);
-	void set_danger_map(t_counted_ptr<t_danger_map> map);
+	bool push(t_adv_map_point const& place, t_adventure_path_point const& point, unsigned int move_cost,
+	          unsigned int penalty, float barrier, t_army_path_state state);
+	// Puts the points that the search comes to, up to the limit of movement, behind the others in the list. The kind of search
+	// tells which of them.
+	void seed_position(std::list<t_adv_map_point>& points, unsigned int limit);
+	void set_danger_map(t_counted_ptr<t_danger_map> map)
+	{
+		m_danger_map = map;
+	}
 
-private:
-	char                        m_unknown_2c[4];
+protected:
+	bool                check_danger(t_path_step& step) const;
+	t_adventure_object* check_trigger(t_path_step& step) const;
+	bool                check_water(t_path_step& step);
+	bool                enter_blocked_tile(t_path_step& step);
+	bool                push(t_path_step& step);
+	// Until the destination is reached, the limit of movement is passed or the handler says that this is enough.
+	void                search_to(t_adv_map_point const* destination, unsigned int limit,
+	                              t_handler_2<t_adventure_path_point const&, bool&> handler);
+	bool                validate_danger(t_adventure_path_point const& point);
+	bool                validate_point(t_adventure_path_point const& point);
+
+	bool                        m_can_summon_boat;
 	t_counted_ptr<t_danger_map> m_danger_map;
-	char                        m_unknown_34[8];
-	t_vector_set<int>           m_unknown_3c;
-	char                        m_unknown_4c[0x24];
+	int                         m_max_movement[2]; // on land and at sea
+	t_adventure_path_queue      m_queue;
+	int                         m_area_size;   // the patrol keeps to a square around the start
+	int                         m_area_radius;
+	t_adv_map_point             m_start;
+	bool                        m_boat_checked;
+	std::list<t_adv_map_point>* m_seeds;
 };
 
 // The first enemy army that guards the point; its direction from there comes into *direction.

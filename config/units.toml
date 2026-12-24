@@ -2285,7 +2285,6 @@ unit = "creature_bank"
 source = "src/game/creature_bank.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
-
 [[unit]]
 unit = "adv_dwelling"
 source = "src/game/adv_dwelling.cpp"
@@ -2627,6 +2626,21 @@ source = "src/game/network_player_panel.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "unit_2daef0"
+source = "src/game/network_setup.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_network_join"
+source = "src/game/dialog_network_join.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "main_menu"
+source = "src/game/main_menu.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "buy_building_detail"
 source = "src/game/buy_building_detail.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
@@ -2931,4 +2945,164 @@ flags = "game_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "martyr"
 source = "src/game/martyr.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "kingdom_overview_window"
+source = "src/game/kingdom_overview_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_2a0920"
+source = "src/game/dialog_coliseum.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_2bedc0"
+source = "src/game/dialog_learned_spells.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adventure_path_finder"
+source = "src/game/adventure_path_finder.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "transition_calculator"
+source = "src/game/transition_calculator.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "castle_window"
+source = "src/game/castle_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "mage_guild_window"
+source = "src/game/mage_guild_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "war_institute"
+source = "src/game/war_institute.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "library"
+source = "src/game/library.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "town_list_window"
+source = "src/game/town_list_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "army_info_window"
+source = "src/game/army_info_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "quest_log_window"
+source = "src/game/quest_log_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "puzzle_window"
+source = "src/game/puzzle_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "treasure_chest_window"
+source = "src/game/treasure_chest_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "skill_choice_dialog"
+source = "src/game/skill_choice_dialog.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "hero_portrait"
+source = "src/game/hero_portrait.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_view_world"
+source = "src/game/dialog_view_world.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "quest_site"
+source = "src/game/quest_site.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "carryover_data"
+source = "src/game/carryover_data.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_object_strings"
+source = "src/game/adv_object_strings.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adventure_frame"
+source = "src/game/adventure_frame.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adventure_spell"
+source = "src/game/adventure_spell.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "resurrect_heroes"
+source = "src/game/resurrect_heroes.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "estimate_outcome"
+source = "src/game/estimate_outcome.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "automatic_spells"
+source = "src/game/automatic_spells.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "run_combat"
+source = "src/game/run_combat.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "beastmaster_hut"
+source = "src/game/beastmaster_hut.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "seminary_window"
+source = "src/game/seminary_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "school_of_magic"
+source = "src/game/school_of_magic.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "magic_university"
+source = "src/game/magic_university.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "skeleton_transformer_window"
+source = "src/game/skeleton_transformer_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "thieves_guild_window"
+source = "src/game/thieves_guild_window.cpp"
 flags = "game_o2_ob2_mt_gx_gr"

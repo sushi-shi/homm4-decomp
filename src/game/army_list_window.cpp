@@ -373,7 +373,7 @@ void t_army_list_window::move_selection_over_sleepers(int distance, bool wrap)
 VA(0x00542d60, 0xcf)
 t_army* t_army_list_window::move_selection(int distance, bool wrap)
 {
-	if (m_armies == 0 || m_armies->size() == 0)
+	if (m_armies == 0 || m_armies->empty())
 		return 0;
 
 	int index = m_selected + distance;

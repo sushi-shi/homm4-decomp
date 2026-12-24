@@ -18,6 +18,11 @@ public:
 	                               t_adventure_frame* frame);
 	virtual float ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const;
 
+	int get_gold() const
+	{
+		return m_gold;
+	}
+
 protected:
 	virtual void initialize(t_adventure_map& map);
 	virtual bool read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version);

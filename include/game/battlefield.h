@@ -47,6 +47,7 @@
 #include "timed_callback.h"
 #include "town_image_level.h"
 #include "town_type.h"
+#include "uncopyable.h"
 
 class t_abstract_combat_object;
 class t_animation;
@@ -76,6 +77,7 @@ class t_combat_object_base;
 class t_combat_object_model_cache;
 class t_combat_spell;
 class t_combat_target;
+class t_combat_user_action;
 class t_combat_window;
 class t_counted_animation;
 class t_creature_array;
@@ -138,7 +140,7 @@ enum t_combat_state
 	k_combat_state_automatic_turn,
 	k_combat_state_player_turn,
 	k_combat_state_remote_turn, // on the other computer
-	k_combat_state_unknown_4,
+	k_combat_state_computer_turn,
 	k_combat_state_action,
 	k_combat_state_ended
 };
@@ -147,7 +149,7 @@ int const k_melee_cursor_count = 16;
 
 typedef std::list<t_counted_ptr<t_stationary_combat_object> > t_stationary_combat_object_list;
 
-class t_battlefield : public t_counted_object, public t_idle_processor
+class t_battlefield : public t_counted_object, private t_uncopyable, public t_idle_processor
 {
 public:
 	class t_end_damage_spell_data
@@ -305,7 +307,7 @@ public:
 	void                                select_targets(t_combat_creature_list const& targets);
 	void                                select_targets(t_map_point_2d const& position, int radius);
 	void                                select_targets(t_map_point_2d const& position, t_combat_creature const& attacker);
-	void                                set_auto_combat(bool defender, bool enabled);
+	void                                set_auto_combat(bool is_local, bool enabled);
 	void                                set_buttons();
 	void                                set_combat_window(t_combat_window* window);
 	void                                set_current_action(t_combat_actor& actor, t_combat_actor_action_id action, int frame);
@@ -372,6 +374,18 @@ public:
 	bool                                can_see(t_combat_creature const& creature, t_combat_creature const& target) const;
 	bool                                can_see_cell(t_combat_creature const& creature, t_map_point_2d const& position) const;
 	bool                                can_shoot(t_combat_creature const& creature) const;
+	bool                                enemy_adjacent(t_combat_creature const& creature) const
+	{
+		return m_data_cache.get_interferes_with_creature_list(creature).size() != 0;
+	}
+	t_combat_creature_list::const_iterator creatures_begin() const
+	{
+		return m_creatures.begin();
+	}
+	t_combat_creature_list::const_iterator creatures_end() const
+	{
+		return m_creatures.end();
+	}
 	t_combat_creature_list::iterator    creatures_begin()
 	{
 		return m_creatures.begin();
@@ -536,6 +550,7 @@ public:
 	bool                                has_gate() const;
 	bool                                is_computer_controlled(bool defender) const;
 	bool                                is_computer_controlled(t_combat_creature const& creature) const;
+	bool                                is_remote_controlled(t_combat_creature const& creature) const;
 	bool                                is_sea_battle() const
 	{
 		return m_is_sea_battle;
@@ -631,13 +646,6 @@ public:
 	bool                                write(std::streambuf& stream) const;
 
 protected:
-	// An action that waits until all animations have ended.
-	struct t_delayed_action
-	{
-		t_handler handler;
-		bool      unknown_4;
-	};
-
 	typedef t_isometric_vertex_map<t_battlefield_cell_vertex> t_vertex_map;
 
 	void                                begin_area_effect_attack(t_combat_creature& creature, t_map_point_3d const& target, bool);
@@ -687,11 +695,10 @@ protected:
 	void                                set_preset_passability_maps(
 		std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > const& preset_maps);
 	void                                set_transparency();
-	bool                                shackles_of_war_present(bool defender, std::string* text) const;
+	bool                                shackles_of_war_present(std::string* text) const;
 	void                                update_morale();
 	void                                update_retaliation();
 
-	unsigned char                                     m_unknown_024[4]; // nothing reads or writes it
 	t_counted_ptr<t_combat_creature>                  m_acting_creature;
 	t_creature_array*                                 m_armies[2];
 	std::list<t_counted_ptr<t_attackable_obstacle> >  m_attackable_obstacles;
@@ -709,7 +716,7 @@ protected:
 	t_combat_creature_list                            m_creatures;
 	t_combat_cursor_mode                              m_cursor_mode;
 	t_counted_ptr<t_combat_creature>                  m_shading_creature; // whose reach is shown
-	t_counted_ptr<t_combat_creature>                  m_unknown_0e4;
+	t_counted_ptr<t_combat_user_action>                  m_user_action;
 	mutable t_ai_combat_data_cache                    m_data_cache;
 	t_counted_ptr<t_combat_spell>                     m_default_spell;
 	t_owned_ptr<t_combat_non_blocking_message_displayer> m_message_displayer;
@@ -719,8 +726,8 @@ protected:
 	int                                               m_distance;
 	std::list<t_counted_ptr<t_timed_window> >         m_drift_windows;
 	t_handler_1<t_combat_creature&>                   m_end_animation_handler;
-	bool                                              m_unknown_328[2];
-	t_combat_creature_list                            m_unknown_32c;
+	bool                                              m_used_town_gate[2];
+	t_combat_creature_list                            m_removed_creatures;
 	t_bitmap_cursor                                   m_fly_cursor;
 	t_counted_ptr<t_castle_gate>                      m_gate;
 	t_owned_ptr<t_cached_grail_data_source>           m_grail_data[2];
@@ -737,15 +744,15 @@ protected:
 	t_owned_ptr<t_combat_random_number_generator>     m_random;
 	int                                               m_magic_dampener_bonus[2]; // in percent, for the attacker and the defender
 	t_bitmap_cursor                                   m_melee_cursors[k_melee_cursor_count];
-	int                                               m_initial_morale[2];
+	int                                               m_morale_changes[2];
 	t_counted_ptr<t_combat_area_shader>               m_area_shader;
 	t_timed_callback                                  m_shading_callback;
 	long                                              m_next_battlefield_id;
 	long                                              m_next_stationary_object_id;
 	t_bitmap_cursor                                   m_normal_cursor;
 	t_combat_object_list                              m_objects; // those with a smaller depth stand behind
-	int                                               m_morale[2];
-	std::list<t_delayed_action>                       m_delayed_actions;
+	int                                               m_initial_hits[2];
+	std::list<t_handler>                               m_delayed_actions; // wait until all animations have ended
 	t_player*                                         m_players[2];
 	t_combat_escape_data const*                       m_escape_data;
 	bool                                              m_lost_remote_player[2];

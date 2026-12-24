@@ -25,6 +25,10 @@ public:
 	{
 		return m_quest_log_entry;
 	}
+	std::string const& get_proposal_message() const
+	{
+		return m_proposal_message;
+	}
 
 	virtual std::string get_name() const;
 	virtual int         get_version() const = 0;
@@ -47,6 +51,14 @@ protected:
 
 	bool                                        get_completed(t_player_color color) const;
 	t_abstract_script_boolean_expression const& get_completion_condition() const;
+	std::string const&                          get_progress_message() const
+	{
+		return m_progress_message;
+	}
+	std::string const& get_site_name() const
+	{
+		return m_site_name;
+	}
 	t_abstract_script_action const&             get_triggered_script() const;
 	bool                                        get_visited(t_player_color color) const;
 	bool                                        is_completed(t_creature_array const& army) const;
@@ -59,11 +71,11 @@ protected:
 
 	t_counted_ptr<t_abstract_script_action>             m_triggered_script; // on every visit
 	t_counted_ptr<t_abstract_script_boolean_expression> m_completion_condition;
-	std::string                                         m_revisited_text;
-	std::string                                         m_initial_text;
+	std::string                                         m_progress_message; // on a visit before the quest is completed
+	std::string                                         m_proposal_message; // on the first visit
 	std::string                                         m_quest_log_entry;
 	std::bitset<k_player_color_count>                   m_completed; // by the players
-	std::string                                         m_name;
+	std::string                                         m_site_name;
 	std::bitset<k_player_color_count>                   m_visited; // by the players
 };
 

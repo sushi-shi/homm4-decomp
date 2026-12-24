@@ -118,8 +118,8 @@ bool t_quest_origin_site::read_version(std::streambuf& stream, int version, int*
 		return false;
 	if (version < 1)
 		return true;
-	if (!read_string16(stream, m_name) || !read_string16(stream, m_quest_log_entry)
-	    || !read_string16(stream, m_initial_text) || !read_string16(stream, m_revisited_text))
+	if (!read_string16(stream, m_site_name) || !read_string16(stream, m_quest_log_entry)
+	    || !read_string16(stream, m_proposal_message) || !read_string16(stream, m_progress_message))
 		return false;
 
 	int visited;
@@ -177,8 +177,8 @@ bool t_quest_origin_site::read_from_map_impl(std::streambuf& stream, t_progress_
 {
 	if (version < 1)
 		return true;
-	if (!read_string16(stream, m_name) || !read_string16(stream, m_quest_log_entry)
-	    || !read_string16(stream, m_initial_text) || !read_string16(stream, m_revisited_text))
+	if (!read_string16(stream, m_site_name) || !read_string16(stream, m_quest_log_entry)
+	    || !read_string16(stream, m_proposal_message) || !read_string16(stream, m_progress_message))
 		return false;
 
 	t_counted_ptr<t_abstract_script_action> script = t_abstract_script_action::reconstruct_from_map(stream);
@@ -207,8 +207,8 @@ VA(0x007edb50, 0x2e3)
 bool t_quest_origin_site::write_impl(std::streambuf& stream) const
 {
 	put<short>(stream, k_site_version);
-	if (!write_string16(stream, m_name) || !write_string16(stream, m_quest_log_entry)
-	    || !write_string16(stream, m_initial_text) || !write_string16(stream, m_revisited_text))
+	if (!write_string16(stream, m_site_name) || !write_string16(stream, m_quest_log_entry)
+	    || !write_string16(stream, m_proposal_message) || !write_string16(stream, m_progress_message))
 		return false;
 
 	int visited = 0;
@@ -273,7 +273,7 @@ inline bool t_quest_origin_site::get_completed(t_player_color color) const
 VA(0x007edef0, 0x12e)
 std::string t_quest_origin_site::get_name() const
 {
-	return m_name;
+	return get_site_name();
 }
 
 VA(0x007ee020, 0x270)
@@ -334,7 +334,7 @@ void t_quest_origin_site::activate_trigger(t_army* army, t_adv_map_point const& 
 VA(0x007ee670, 0x2b2)
 void t_quest_origin_site::on_initial_visit(t_army* army, t_level_map_point_2d point, t_direction direction, t_adventure_frame* frame)
 {
-	std::string const& text = m_initial_text;
+	std::string const& text = get_proposal_message();
 
 	if (!text.empty() && !army->get_owner()->is_computer())
 	{
@@ -371,7 +371,7 @@ void t_quest_origin_site::on_completed(t_army* army, t_level_map_point_2d point,
 VA(0x007ee9d0, 0x1e6)
 void t_quest_origin_site::on_revisited(t_army* army, t_level_map_point_2d point, t_direction direction, t_adventure_frame* frame)
 {
-	std::string const& text = m_revisited_text;
+	std::string const& text = get_progress_message();
 
 	if (!text.empty() && !army->get_owner()->is_computer())
 	{
@@ -559,7 +559,7 @@ inline bool t_quest_site::write_impl(std::streambuf& stream) const
 VA(0x007ef5d0, 0x199)
 void t_quest_site::on_complete(t_army* army, t_level_map_point_2d point, t_direction direction, t_adventure_frame* frame)
 {
-	std::string const& text = m_completion_question;
+	std::string const& text = get_completion_question();
 
 	if (!text.empty() && !army->get_owner()->is_computer())
 	{

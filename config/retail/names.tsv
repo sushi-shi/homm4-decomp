@@ -289,6 +289,14 @@ rva	kind	unit	name
 0x570ff0	data	-	??_8t_stationary_adventure_object@@7Bt_adventure_object@@@
 0x570ffc	data	-	??_8t_stationary_adventure_object@@7Bt_abstract_stationary_adv_object@@@
 0x5736c4	data	hero	??_7t_read_failure_no_message@t_adventure_map@@6B@
+0x5763d4	data	-	??_7t_adv_object_deletion_marker@@6Bt_adv_object_map_info@@@
+0x576414	data	-	??_7t_adv_object_deletion_marker@@6B@
+0x576550	data	-	??_8t_adv_object_deletion_marker@@7Bt_abstract_stationary_adv_object@@@
+0x57655c	data	-	??_8t_adv_object_deletion_marker@@7Bt_adventure_object@@@
+0x577474	data	-	??_7t_adv_sign@@6Bt_adv_object_map_info@@@
+0x5774b4	data	-	??_7t_adv_sign@@6B@
+0x5775f0	data	-	??_8t_adv_sign@@7Bt_adventure_object@@@
+0x5775fc	data	-	??_8t_adv_sign@@7Bt_abstract_stationary_adv_object@@@
 0x578df4	data	-	??_8?$basic_ofstream@DU?$char_traits@D@std@@@std@@7B@
 0x578e14	data	-	__real@4@3fff8000000000000000
 0x578e40	data	-	__real@4@3ff8a3d70a3d70a3d800
@@ -420,9 +428,12 @@ rva	kind	unit	name
 0x68dae4	data	-	?_Nil@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@Ut_string_insensitive_less@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@2@Ut_string_insensitive_less@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@1PAU_Node@12@A
 0x68def0	data	adv_actor_model_definition	_k_tile_size
 0x68ef58	data	-	?k_map_needs_addition@@3Vt_external_string@@B
+0x68f0e0	data	adv_object_deletion_marker	_k_tile_size
 0x68f4e0	data	adv_object_model	_k_tile_size
 0x697e6c	data	-	?_Nilrefs@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_adv_object_type@@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_adv_object_type@@Ut_string_insensitive_less@@V?$allocator@W4t_adv_object_type@@@2@@2@Ut_string_insensitive_less@@V?$allocator@W4t_adv_object_type@@@2@@std@@1IA
 0x697e70	data	-	?_Nil@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_adv_object_type@@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_adv_object_type@@Ut_string_insensitive_less@@V?$allocator@W4t_adv_object_type@@@2@@2@Ut_string_insensitive_less@@V?$allocator@W4t_adv_object_type@@@2@@std@@1PAU_Node@12@A
+0x697ed0	data	-	_k_default_text
+0x697ee8	data	adv_sign	_k_tile_size
 0x6982a4	data	-	?_Nil@?$_Tree@V?$t_counted_ptr@Vt_caravan@@@@V1@U_Kfn@?$multiset@V?$t_counted_ptr@Vt_caravan@@@@Vt_caravan_sorting_predicate@@V?$allocator@V?$t_counted_ptr@Vt_caravan@@@@@std@@@std@@Vt_caravan_sorting_predicate@@V?$allocator@V?$t_counted_ptr@Vt_caravan@@@@@4@@std@@1PAU_Node@12@A
 0x698b98	data	-	?k_text_quit_title@@3Vt_external_string@@B
 0x6990e0	data	-	?k_text_quit@@3Vt_external_string@@B

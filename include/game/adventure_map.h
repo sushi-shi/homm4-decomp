@@ -104,6 +104,7 @@ public:
 		m_default_heroes.use(biography_id, portrait_id);
 	}
 	// What is left of the data of the map before while the map is read, later the data for the next map.
+	void                            add_deletion_marker(std::string const& name, t_adv_map_point const& point);
 	t_counted_ptr<t_carryover_data> build_carry_out_data(); // stores it first if that has not happened
 	t_counted_ptr<t_carryover_data> get_carry_in_data();
 	int             get_or_add_player_number(t_player_color color);

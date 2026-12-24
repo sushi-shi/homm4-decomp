@@ -1473,3 +1473,13 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "carryover_hero"
 source = "src/game/carryover_hero.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_sign"
+source = "src/game/adv_sign.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_object_deletion_marker"
+source = "src/game/adv_object_deletion_marker.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

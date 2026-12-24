@@ -18,6 +18,7 @@ class t_string_vector;
 class t_font_bitmap : public t_abstract_bitmap<unsigned char>
 {
 public:
+	void create(int width, int height, int leading_space, int trailing_space);
 	void draw_to(t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point, unsigned short color, bool has_drop_shadow,
 	             unsigned short drop_shadow_color) const;
 	// The empty columns in front of the picture, unless the character is the first of its line, and behind it.
@@ -30,6 +31,7 @@ public:
 		return m_trailing_space;
 	}
 	bool read(std::streambuf& stream, int version);
+	bool write(std::streambuf& stream) const;
 
 protected:
 	int                        m_leading_space;
@@ -41,6 +43,7 @@ class t_font
 {
 public:
 	t_font();
+	t_font(int first_character, int height, int unknown_10, int unknown_4, int character_count);
 	virtual ~t_font();
 
 	void draw_to(t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point, char const* text, unsigned short color,
@@ -68,14 +71,15 @@ public:
 	// text is at least four times as wide as high.
 	int wrap_text(t_string_vector& result, char const* text, int width) const;
 	int wrap_text(t_string_vector& result, char const* text, int width, int max_width) const;
-	int longest_word_length(char const* text) const;
+	int  longest_word_length(char const* text) const;
+	bool write(std::streambuf& stream) const;
 
 	// The first character stands for those that the font does not have.
 	t_font_bitmap* get_character(unsigned char character) const
 	{
-		int index = character - m_first_character;
-
 		assert(m_characters);
+
+		int index = character - m_first_character;
 		if (index < 0 || index >= m_character_count)
 			index = 0;
 		return m_characters + index;

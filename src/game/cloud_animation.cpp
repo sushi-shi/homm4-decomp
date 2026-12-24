@@ -11,7 +11,7 @@
 
 VA(0x005d3a30, 0xec)
 t_cloud_animation::t_cloud_animation(t_battlefield& battlefield, t_combat_actor& actor)
-	: t_counted_idle_processor(0, 50), t_counted_animation(battlefield), m_actor(actor)
+	: t_counted_idle_processor(50), t_counted_animation(battlefield), m_actor(actor)
 {
 	set_delay(100000 / (actor.get_frames_per_second() * get_combat_animation_speed()));
 	m_battlefield.preload(actor, k_combat_actor_action_walk, k_direction_northeast);
@@ -117,7 +117,7 @@ protected:
 } // namespace
 
 t_boulder_animation::t_boulder_animation(t_battlefield& battlefield, t_combat_actor& actor)
-	: t_counted_idle_processor(0, 50), t_counted_animation(battlefield), m_actor(actor)
+	: t_counted_idle_processor(50), t_counted_animation(battlefield), m_actor(actor)
 {
 	set_delay(100000 / (actor.get_frames_per_second() * get_combat_animation_speed()));
 }

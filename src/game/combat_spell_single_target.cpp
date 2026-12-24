@@ -2275,11 +2275,6 @@ struct t_potion_spell_data
 };
 }
 
-inline t_map_point_2d get_cell(t_map_point_2d const& position)
-{
-	return position >> 4;
-}
-
 namespace
 {
 VA(0x0061acf0, 0x1a3)
@@ -3423,9 +3418,9 @@ double t_spell_reflexes::get_cancel_weight(t_combat_creature const& target) cons
 	if (spellcasting_is_worthwhile(m_battlefield, false)
 	    && spellcasting_is_worthwhile(m_battlefield, true) && get_approximate_lifespan(m_battlefield, target) >= 2)
 	{
-		double average = (target.get_damage_low() + target.get_damage_high()) * 0.5;
-		double value = target.get_offense(false) * target.get_number() * target.get_ai_melee_reduction() * average * 0.5;
+		double value = (target.get_damage_low() + target.get_damage_high()) * 0.5;
 
+		value = target.get_offense(false) * target.get_number() * target.get_ai_melee_reduction() * value * 0.5;
 		if (target.belongs_to_defender() == m_caster->get_controller())
 			return -value;
 		return value;

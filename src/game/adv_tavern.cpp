@@ -40,7 +40,7 @@ void t_adv_tavern::activate_trigger(t_army* army, t_adv_map_point const& point, 
 {
 	t_counted_ptr<t_hire_hero_dialog> dialog;
 	t_player*                         player = army->get_owner();
-	int                               costs[k_hero_class_count];
+	int                               costs[k_hero_class_basic_count];
 	int                               gold = player->get_funds()[k_gold];
 
 	get_hero_hiring_cost(k_town_none, costs);

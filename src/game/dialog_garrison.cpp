@@ -251,7 +251,7 @@ void t_dialog_garrison::check_drag_drop(t_creature_array_window::t_drag_drop_val
 		is_valid = false;
 		return;
 	}
-	if (drag->get_data()->get_const_hero() != 0)
+	if (drag->get_data()->get_hero() != 0)
 	{
 		is_valid = false;
 		return;

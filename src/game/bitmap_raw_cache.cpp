@@ -37,6 +37,7 @@ t_bitmap_raw_16* t_bitmap_raw_cache_data::do_read(std::streambuf& stream, t_prog
 
 VA(0x00599ae0, 0xc4)
 t_bitmap_raw_cache::t_bitmap_raw_cache(std::string const& name)
+	: t_abstract_cache<t_bitmap_raw_16>(0)
 {
 	set(new t_bitmap_raw_cache_data(name));
 }

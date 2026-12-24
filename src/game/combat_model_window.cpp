@@ -11,6 +11,7 @@
 #include "combat_actor_model.h"
 #include "combat_actor_model_cache.h"
 #include "creature_traits.h"
+#include "enum_operators.h"
 #include "format_string.h"
 #include "hero.h"
 #include "idle_processor.h"
@@ -65,13 +66,14 @@ VA(0x00604000, 0x1e8)
 t_backdrop_cache_set::t_backdrop_cache_set(double scale)
 {
 	std::string name;
+	t_town_type town_type;
 
 	m_scale = scale;
-	for (int i = 0; i < k_town_type_count; i++)
+	for (town_type = static_cast<t_town_type>(0); town_type < k_town_type_count; enum_incr(town_type))
 	{
 		name = "control.creature_model.";
-		name += k_town_keyword[i];
-		m_caches[i] = t_bitmap_group_cache(name, scale);
+		name += k_town_keyword[town_type];
+		m_caches[town_type] = t_bitmap_group_cache(name, scale);
 	}
 }
 
@@ -292,28 +294,31 @@ VA(0x006058f0, 0x577)
 void t_combat_model_window::set(t_cached_ptr<t_combat_actor_model> model, int count)
 {
 	t_abstract_cache<t_actor_sequence> cache;
+	t_screen_rect                      rect;
+	t_screen_rect                      place;
 	t_cached_ptr<t_actor_sequence>     sequence;
 	std::string                        name;
 	t_screen_point                     position(0, 0);
 	int                                footprint_size = model->get_footprint_size();
 
 	m_actors.clear();
+
 	t_combat_actor_action_id action = model->has_action(k_combat_actor_action_walk, k_direction_southwest)
 	                                      ? k_combat_actor_action_walk
 	                                      : k_combat_actor_action_wait;
 
 	cache = model->get_sequence_cache(action, k_direction_southwest);
 	sequence = cache.get(0);
+	rect = sequence->get_rect();
 
-	t_screen_rect rect = sequence->get_rect();
-	int           footprint_height = footprint_size * 16 * m_scale;
+	int footprint_height = footprint_size * 16 * m_scale;
 
 	// As many creatures as fit into the window.
 	for (; count > 1; count--)
 	{
 		name = format_string("1_of_%i", count);
 
-		t_screen_rect place = m_layout->find(name)->get_rect();
+		place = m_layout->find(name)->get_rect();
 
 		if (!(place.width() * m_scale < rect.width() || place.height() * m_scale < rect.height()))
 			break;
@@ -322,17 +327,14 @@ void t_combat_model_window::set(t_cached_ptr<t_combat_actor_model> model, int co
 	{
 		name = format_string("%i_of_%i", i, count);
 
-		t_screen_rect place = m_layout->find(name)->get_rect();
+		place = m_layout->find(name)->get_rect();
 
-		position.x = (place.left + place.right) * m_scale / -2;
-		position.y = (place.top + place.bottom) * m_scale / -2 + rect.height() / 2 - footprint_height;
+		position.x = (place.left + place.right) * m_scale / 2;
+		position.y = (place.top + place.bottom) * m_scale / 2 + rect.height() / 2 - footprint_height;
 		m_actors.push_back(new t_combat_actor_display(model, position, this));
 	}
 
-	t_screen_rect backdrop_rect = m_backdrop->get_rect();
-
-	m_backdrop_origin.x = (get_width() - backdrop_rect.width()) / 2;
-	m_backdrop_origin.y = (get_height() - backdrop_rect.height()) / 2;
+	m_backdrop_origin = (get_screen_rect().size() - m_backdrop->get_rect().size()) / 2;
 	invalidate();
 }
 
@@ -344,7 +346,11 @@ void t_combat_model_window::paint(t_paint_surface& surface)
 	int                                              i;
 
 	if (m_backdrop != 0)
-		(*m_backdrop)[0].draw_to(rect - m_backdrop_origin, *bitmap, t_screen_point(0, 0));
+	{
+		t_bitmap_layer const& layer = **m_backdrop->begin();
+
+		layer.draw_to(rect - m_backdrop_origin, *bitmap);
+	}
 	for (i = 0; i < m_actors.size(); i++)
 		m_actors[i]->draw_shadow_to(0, *bitmap, m_actors[i]->get_screen_point() - rect.top_left());
 	for (i = 0; i < m_actors.size(); i++)

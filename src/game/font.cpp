@@ -15,6 +15,15 @@ char const t_resource_traits<t_font>::prefix[] = "font";
 DATA(0x00988788)
 char const t_resource_traits<t_font>::extension[] = "fnt";
 
+// Dead in retail (never called).
+void t_font_bitmap::create(int width, int height, int leading_space, int trailing_space)
+{
+	m_leading_space = leading_space;
+	m_trailing_space = trailing_space;
+	m_data.resize(width * height);
+	init(width, height, width, m_data.begin());
+}
+
 VA(0x0071b820, 0x280)
 void t_font_bitmap::draw_to(t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point, unsigned short color,
                             bool has_drop_shadow, unsigned short drop_shadow_color) const
@@ -85,11 +94,33 @@ bool t_font_bitmap::read(std::streambuf& stream, int version)
 	return true;
 }
 
+// Dead in retail (never called).
+bool t_font_bitmap::write(std::streambuf& stream) const
+{
+	int width = get_width();
+	int height = get_height();
+
+	stream << width << height << m_leading_space << m_trailing_space;
+	::write(stream, m_data.begin(), get_width() * get_height());
+	return true;
+}
+
 VA(0x0071bc40, 0x11)
 t_font::t_font()
 {
 	m_character_count = 0;
 	m_characters = 0;
+}
+
+// Dead in retail (never called).
+t_font::t_font(int first_character, int height, int unknown_10, int unknown_4, int character_count)
+{
+	m_first_character = first_character;
+	m_height = height;
+	m_unknown_10 = unknown_10;
+	m_unknown_4 = unknown_4;
+	m_characters = new t_font_bitmap[character_count];
+	m_character_count = character_count;
 }
 
 t_font::~t_font()
@@ -200,6 +231,23 @@ bool t_font::read(std::streambuf& stream)
 	for (int i = 0; i < m_character_count; i++)
 	{
 		if (!m_characters[i].read(stream, version))
+			return false;
+	}
+	return true;
+}
+
+// Dead in retail (never called).
+bool t_font::write(std::streambuf& stream) const
+{
+	put<unsigned short>(stream, 1);
+	stream.sputc(m_first_character);
+	stream.sputc(m_height);
+	stream.sputc(m_unknown_10);
+	stream.sputc(m_unknown_4);
+	stream.sputc(m_character_count);
+	for (int i = 0; i < m_character_count; i++)
+	{
+		if (!m_characters[i].write(stream))
 			return false;
 	}
 	return true;

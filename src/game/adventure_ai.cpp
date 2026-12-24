@@ -2000,56 +2000,55 @@ void t_adventure_ai::process_wandering_army(t_army& army)
 	t_adv_map_point position = army.get_position();
 	int             movement = army.get_movement() / 2;
 	int             tries = 0;
-	int             new_direction;
+	bool            is_changed;
 	t_wander_target target;
 
-	while (true)
+	do
 	{
-		bool any_direction = random(4) == 0;
+		int new_direction;
+
+		is_changed = false;
+
+		bool any_direction = random(0, 3) == 0;
 
 		target = select_wandering_destination(army, direction, movement, false, any_direction, new_direction);
-		if (target == k_wander_nowhere)
+		if (target == k_wander_nowhere && direction != -1)
 		{
-			if (direction == -1)
-				break;
 			direction = new_direction;
 			army.ai_set_wander_direction(direction);
-			if (tries++ >= 2)
-				break;
+			is_changed = true;
 		}
-		else
+		else if (target != k_wander_nowhere)
 		{
 			if (any_direction)
 			{
 				t_adventure_path const& path = army.get_path();
 
-				if (!path.empty())
+				if (path.size() > 0)
 				{
-					t_adventure_path_point const& step = path.front();
-					double                        angle;
+					int    column_offset = path[0].column - position.column;
+					int    row_offset = path[0].row - position.row;
+					double angle;
 
-					direction = offset_to_direction(step.row - position.row, step.column - position.column, angle);
+					direction = offset_to_direction(row_offset, column_offset, angle);
 				}
 			}
 			else if (direction == -1)
 				direction = new_direction;
-			break;
 		}
-	}
+	} while (is_changed && tries++ < 2);
 
 	int chance = army.get_patrol_radius() == -1 ? 3 : 2;
 
 	// Now and then it stays where it is.
-	if (target == k_wander_free_cell && random(chance + 1) == 0)
+	if (target == k_wander_free_cell && random(0, chance) == 0)
 		return;
 
 	t_adventure_path const& path = army.get_path();
 
-	if (!path.empty())
+	if (path.size() > 0)
 	{
-		t_adv_map_point const& next = path.front();
-
-		if (next != army.get_position())
+		if (path[0] != army.get_position())
 		{
 			t_counted_ptr<t_army_mover> mover = new t_army_mover(army.get_map_window(), &army, true, 0);
 
@@ -2059,6 +2058,8 @@ void t_adventure_ai::process_wandering_army(t_army& army)
 	}
 	if (target == k_wander_free_cell)
 	{
+		int new_direction;
+
 		target = select_wandering_destination(army, direction, movement, true, false, new_direction);
 		if (target == k_wander_enemy)
 		{
@@ -2112,7 +2113,7 @@ t_adventure_ai::t_wander_target t_adventure_ai::select_wandering_destination(t_a
 		int column_offset = point.column - start.column;
 		int row_offset = point.row - start.row;
 
-		if (column_offset * column_offset + row_offset * row_offset > 36)
+		if (row_offset * row_offset + column_offset * column_offset > 36)
 			continue;
 
 		int patrol_radius = army.get_patrol_radius();
@@ -2246,7 +2247,7 @@ t_adventure_ai::t_wander_target t_adventure_ai::select_wandering_destination(t_a
 	int direction_count = directions.size();
 
 	if (direction_count != 0)
-		new_direction = directions[direction_count > 1 ? random(direction_count) : 0];
+		new_direction = directions[direction_count > 1 ? random(0, direction_count - 1) : 0];
 	else
 		new_direction = 0;
 	if (enemy_cost != -1)
@@ -2260,27 +2261,29 @@ t_adventure_ai::t_wander_target t_adventure_ai::select_wandering_destination(t_a
 		army.set_path(path);
 		return k_wander_enemy;
 	}
-
-	std::vector<t_adv_map_point>* candidates;
-
-	if (direction == -1 && !any_direction)
-		candidates = &direction_destinations[new_direction];
 	else
-		candidates = &destinations;
+	{
+		std::vector<t_adv_map_point>* candidates;
 
-	int count = candidates->size();
+		if (direction == -1 && !any_direction)
+			candidates = &direction_destinations[new_direction];
+		else
+			candidates = &destinations;
 
-	if (count == 0)
-		return k_wander_nowhere;
+		int count = candidates->size();
 
-	t_adventure_path path;
+		if (count == 0)
+			return k_wander_nowhere;
 
-	if (count == 1)
-		path_finder.get_path((*candidates)[0], path);
-	else
-		path_finder.get_path((*candidates)[random(count)], path);
-	army.set_path(path);
-	return k_wander_free_cell;
+		t_adventure_path path;
+
+		if (count == 1)
+			path_finder.get_path((*candidates)[0], path);
+		else
+			path_finder.get_path((*candidates)[random(0, count - 1)], path);
+		army.set_path(path);
+		return k_wander_free_cell;
+	}
 }
 
 namespace
@@ -3750,7 +3753,7 @@ void t_creature_purchaser::calculate_dwelling_purchase_options(t_adv_dwelling co
 VA(0x004880f0, 0x52c)
 void t_creature_purchaser::calculate_tavern_options(t_town const& town)
 {
-	bool has_tavern = town.get_buildings()[k_building_tavern];
+	bool has_tavern = town.has(k_building_tavern);
 
 	if (!has_tavern
 	    && (m_has_built || town.get_tavern_delay() != 0 || !town.can_buy(k_building_tavern)
@@ -3764,54 +3767,54 @@ void t_creature_purchaser::calculate_tavern_options(t_town const& town)
 	if (max_hero_count > 4)
 		max_hero_count = 4;
 
-	if (town.get_ai()->get_hero_count() >= max_hero_count)
-		return;
-	if (town.get_tavern_delay() != 0)
-		return;
-	if (!m_army->can_add_hero() && (m_other.get() == 0 || !m_other->can_add_hero()))
-		return;
+	int hero_count = town.get_ai()->get_hero_count();
 
-	int i;
-
-	for (i = 0; i < t_creature_array::k_size; i++)
+	if (hero_count >= max_hero_count)
+		return;
+	if (town.get_tavern_delay() == 0
+	    && (m_army->can_add_hero() || m_other.get() != 0 && m_other->can_add_hero()))
 	{
-		if ((*m_army)[i].get_const_hero() != 0)
-			return;
-	}
+		for (int i = 0; i < t_creature_array::k_size; i++)
+		{
+			if ((*m_army)[i].get_const_hero() != 0)
+				return;
+		}
 
-	t_material_array const* building_cost;
+		t_material_array const* building_cost;
 
-	if (has_tavern)
-		building_cost = 0;
-	else
-		building_cost = &get_traits(town.get_town_type(), k_building_tavern).cost;
+		if (has_tavern)
+			building_cost = 0;
+		else
+			building_cost = &get_traits(town.get_town_type(), k_building_tavern).cost;
 
-	int          costs[k_hero_class_basic_count];
-	t_hero_class hero_class;
+		int costs[k_hero_class_basic_count];
 
-	get_hero_hiring_cost(town.get_town_type(), costs);
-	for (hero_class = k_hero_class_knight; hero_class < k_hero_class_basic_count; enum_incr(hero_class))
-	{
-		if (costs[hero_class] == 0 || m_funds[k_gold] < costs[hero_class])
-			continue;
+		get_hero_hiring_cost(town.get_town_type(), costs);
+		for (t_hero_class hero_class = (t_hero_class)0; hero_class < k_hero_class_basic_count; enum_incr(hero_class))
+		{
+			int const& cost = costs[hero_class];
 
-		std::vector<t_default_hero> heroes =
-			random(2) == 0 ? m_map->get_unused_heroes(hero_class, true) : m_map->get_unused_heroes(hero_class, false);
-		t_default_hero const& default_hero = heroes[random(heroes.size())];
-		t_counted_ptr<t_hero> hero = m_map->create_hero(default_hero, get_alignment(hero_class));
-		t_production_option   option;
+			if (cost == 0 || m_funds[k_gold] < cost)
+				continue;
 
-		option.hero = hero;
-		option.type = k_creature_none;
-		option.count = 1;
-		option.total_value = hero->ai_value() + k_hero_bonus;
-		option.value = option.total_value;
-		option.cost[k_gold] = costs[hero_class];
-		option.building_cost = building_cost;
-		option.building = k_building_tavern;
-		m_heroes.push_back(hero.get());
-		m_default_heroes.push_back(default_hero);
-		m_options.push_back(option);
+			std::vector<t_default_hero> heroes =
+				random(2) == 0 ? m_map->get_unused_heroes(hero_class, true) : m_map->get_unused_heroes(hero_class, false);
+			t_default_hero const& default_hero = heroes[random(0, heroes.size() - 1)];
+			t_counted_ptr<t_hero> hero = m_map->create_hero(default_hero, get_alignment(hero_class));
+			t_production_option   option;
+
+			option.type = k_creature_none;
+			option.hero = hero;
+			option.count = 1;
+			option.total_value = hero->ai_value() + k_hero_bonus;
+			option.value = option.total_value;
+			option.cost[k_gold] = cost;
+			option.building_cost = building_cost;
+			option.building = k_building_tavern;
+			m_stacks.push_back(hero);
+			m_default_heroes.push_back(default_hero);
+			m_options.push_back(option);
+		}
 	}
 }
 

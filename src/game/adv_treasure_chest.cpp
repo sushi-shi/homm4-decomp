@@ -137,7 +137,11 @@ void t_adv_treasure_chest::activate_trigger(t_army* army, t_adv_map_point const&
 			if (result == 0)
 				player->gain(k_gold, m_gold);
 			else
-				army->get_creatures().add_experience(m_gold - 500, frame, true);
+			{
+				int experience = m_gold - 500;
+
+				army->get_creatures().add_experience(experience, frame, true);
+			}
 		}
 		else
 		{

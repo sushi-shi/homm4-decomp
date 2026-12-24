@@ -249,8 +249,12 @@ void t_army_mover::start_new_square()
 	if (m_distance == 0)
 		return;
 
-	t_adventure_map&              map = *m_army->get_map();
-	t_adventure_path_point const& point = m_path[++m_path_index];
+	t_adventure_map& map = *m_army->get_map();
+
+	m_path_index++;
+	assert(m_path_index < m_path.size());
+
+	t_adventure_path_point const& point = m_path[m_path_index];
 
 	m_is_visible = !m_army->hidden_by_fog_of_war(map.get_local_player().get_team());
 	if (point.direction & 1)
@@ -355,8 +359,8 @@ void t_army_mover::prepare_move(int frame)
 	{
 		if (length > 0)
 		{
-			m_step = m_step * length / m_speed;
 			m_speed = length;
+			m_step = m_step * length / m_square_distance;
 		}
 	}
 	else if (length > m_speed && m_speed > 0)

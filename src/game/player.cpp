@@ -1277,7 +1277,7 @@ void receive_player_funds(t_adventure_frame* frame, t_network_message* message)
 		t_player& player = frame->get_map()->get_local_player();
 
 		::read(*message, &player.m_funds, sizeof(player.m_funds));
-		frame->update_materials();
+		frame->update_funds();
 	}
 	catch (std::exception& error)
 	{

@@ -4,6 +4,8 @@
 #ifndef MAP_SEGMENT_OVERLAY_H
 #define MAP_SEGMENT_OVERLAY_H
 
+#include <assert.h>
+#include <cassert>
 #include <vector>
 
 #include "map_rect_2d.h"
@@ -13,7 +15,7 @@ class t_map_segment_overlay
 {
 public:
 	t_map_segment_overlay(t_map_rect_2d const& extent, t_type const& value)
-		: m_extent(extent), m_data((extent.bottom() - extent.top()) * (extent.right() - extent.left()), value)
+		: m_extent(extent), m_data(extent.height() * extent.width(), value)
 	{
 	}
 
@@ -30,8 +32,12 @@ public:
 private:
 	unsigned compute_index(t_map_point_2d point) const
 	{
+		assert(point.row >= m_extent.top_left.row);
+		assert(point.column >= m_extent.top_left.column);
+		assert(point.row < m_extent.bottom_right.row);
+		assert(point.column < m_extent.bottom_right.column);
 		point -= m_extent.top_left;
-		return point.row * (m_extent.right() - m_extent.left()) + point.column;
+		return point.row * m_extent.width() + point.column;
 	}
 
 	t_map_rect_2d       m_extent;

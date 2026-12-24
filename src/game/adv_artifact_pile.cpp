@@ -124,7 +124,9 @@ bool t_adv_artifact_pile::is_visible_to(int team) const
 {
 	if (!get_enable_shroud())
 		return true;
-	if ((*get_map())[get_position()].get_visibility(team) == k_tile_visible)
+	t_adventure_tile const& tile = (*get_map())[get_position()];
+
+	if (tile.get_visibility(team) == k_tile_visible)
 		return true;
 	if (team < 0)
 		return true;

@@ -55,7 +55,7 @@ void t_adventure_event_visiblity::undo_event(t_adventure_map* map, t_saved_game_
 VA(0x0049ebd0, 0x14c)
 bool t_adventure_event_visiblity::read(std::streambuf& stream, int version)
 {
-	m_direction = static_cast<t_direction>(get<int>(stream));
+	m_direction = get<t_direction>(stream);
 	stream >> m_point;
 	m_remover_id = get<unsigned int>(stream);
 	return t_adventure_event_base::read(stream, version);

@@ -75,8 +75,10 @@ namespace
 	};
 
 	VA(0x006fd070, 0xa24)
-	t_abstract_cache<t_bitmap_layer>& get_cache(t_icon_layer_id id)
+	t_abstract_cache<t_bitmap_layer>& get_cache(t_icon_layer_id layer_id)
 	{
+		assert(layer_id >= 0 && layer_id < k_icon_layer_count);
+
 		DATA(0x00aba390)
 		static t_bitmap_group_cache group("icons.view_world");
 		DATA(0x00aba290)
@@ -104,7 +106,7 @@ namespace
 			t_bitmap_layer_cache(group, "wood"),
 		};
 
-		return caches[id];
+		return caches[layer_id];
 	}
 
 	class t_simple_icon_window : public t_bitmap_layer_cache_window
@@ -337,7 +339,12 @@ namespace
 			int                     level;
 		};
 
-		static t_scaled_adventure_map_drawer::t_scale const k_scale[k_zoom_level_count];
+		struct t_zoom_level_properties
+		{
+			t_scaled_adventure_map_drawer::t_scale scale;
+		};
+
+		static t_zoom_level_properties const k_zoom_level_properties_array[k_zoom_level_count];
 
 		void create_icons();
 		void drag(t_screen_point const& point);
@@ -360,16 +367,17 @@ namespace
 	};
 
 	DATA(0x00987b5c)
-	t_scaled_adventure_map_drawer::t_scale const t_map_pane::k_scale[k_zoom_level_count] = {
-		t_scaled_adventure_map_drawer::k_scale_2, t_scaled_adventure_map_drawer::k_scale_4,
-		t_scaled_adventure_map_drawer::k_scale_8,
+	t_map_pane::t_zoom_level_properties const t_map_pane::k_zoom_level_properties_array[k_zoom_level_count] = {
+		{ t_scaled_adventure_map_drawer::k_scale_2 },
+		{ t_scaled_adventure_map_drawer::k_scale_4 },
+		{ t_scaled_adventure_map_drawer::k_scale_8 },
 	};
 
 	VA(0x006fe460, 0x23)
 	t_screen_point t_map_pane::get_viewport_size(t_screen_point const& size, t_zoom_level zoom_level)
 	{
 		assert(zoom_level >= 0 && zoom_level < k_zoom_level_count);
-		return unscale(size, k_scale[zoom_level]);
+		return unscale(size, k_zoom_level_properties_array[zoom_level].scale);
 	}
 
 	VA(0x006fe490, 0x19c)
@@ -442,8 +450,8 @@ namespace
 		if (point == m_viewport_pos)
 			return;
 
-		t_screen_point old_pos = scale(m_viewport_pos, k_scale[m_zoom_level]);
-		t_screen_point new_pos = scale(point, k_scale[m_zoom_level]);
+		t_screen_point old_pos = scale(m_viewport_pos, k_zoom_level_properties_array[m_zoom_level].scale);
+		t_screen_point new_pos = scale(point, k_zoom_level_properties_array[m_zoom_level].scale);
 
 		m_viewport_pos = point;
 		if (new_pos == old_pos)
@@ -668,7 +676,7 @@ namespace
 	// The user pulls the map with the mouse.
 	void t_map_pane::drag(t_screen_point const& point)
 	{
-		t_scaled_adventure_map_drawer::t_scale map_scale = k_scale[m_zoom_level];
+		t_scaled_adventure_map_drawer::t_scale map_scale = k_zoom_level_properties_array[m_zoom_level].scale;
 		t_screen_point viewport_pos = unscale(scale(m_viewport_pos, map_scale) + (m_drag_point - point), map_scale);
 
 		m_drag_point = point;
@@ -678,7 +686,7 @@ namespace
 	VA(0x006ff670, 0x3d1)
 	void t_map_pane::draw_map_to_buffer(t_screen_rect const& rect)
 	{
-		t_scaled_adventure_map_drawer::t_scale map_scale = k_scale[m_zoom_level];
+		t_scaled_adventure_map_drawer::t_scale map_scale = k_zoom_level_properties_array[m_zoom_level].scale;
 		t_screen_point                         viewport_pos = scale(m_viewport_pos, map_scale);
 		t_screen_point                         size(m_buffer->get_width(), m_buffer->get_height());
 
@@ -759,7 +767,7 @@ namespace
 	void t_map_pane::place_icon(t_window& window, t_screen_point point)
 	{
 		point -= m_viewport_pos;
-		point = scale(point, k_scale[m_zoom_level]);
+		point = scale(point, k_zoom_level_properties_array[m_zoom_level].scale);
 
 		t_screen_point size = window.get_screen_rect().size();
 

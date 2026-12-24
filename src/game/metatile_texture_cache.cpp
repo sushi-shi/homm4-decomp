@@ -20,9 +20,9 @@ namespace
 		t_texture_cache const* const* caches;
 	};
 
-	typedef t_texture_info const* const t_terrain_texture_info_array[k_terrain_type_count];
+	typedef t_texture_info const* const t_terrain_texture_info_array[k_terrain_count];
 	typedef t_texture_info const        t_road_texture_info_array[k_road_type_count - 1];
-	typedef t_texture_ptr_vector*       t_terrain_texture_ptr_array[k_terrain_type_count];
+	typedef t_texture_ptr_vector*       t_terrain_texture_ptr_array[k_terrain_count];
 	typedef t_texture_ptr_vector        t_road_texture_ptr_array[k_road_type_count - 1];
 
 	VA(0x00797650, 0x1fc1)
@@ -132,7 +132,7 @@ namespace
 		DATA(0x0098c9f8) static t_texture_info const personal_combat_info[] = { { 2, personal_combat_caches } };
 
 		DATA(0x0098ca00)
-		static t_texture_info const* const terrain_info[k_terrain_type_count] = {
+		static t_texture_info const* const terrain_info[k_terrain_count] = {
 			water_info,
 			grass_info,
 			rough_info,
@@ -221,7 +221,7 @@ namespace
 		DATA(0x00abf8e0) static t_texture_ptr_vector personal_combat_textures[1];
 
 		DATA(0x00a732a8)
-		static t_texture_ptr_vector* terrain_textures[k_terrain_type_count] = {
+		static t_texture_ptr_vector* terrain_textures[k_terrain_count] = {
 			water_textures,
 			grass_textures,
 			rough_textures,
@@ -247,7 +247,7 @@ namespace
 
 		if (is_first_terrain_call)
 		{
-			for (int type = 0; type < k_terrain_type_count; type++)
+			for (int type = 0; type < k_terrain_count; type++)
 			{
 				int subtype_count = get_terrain_subtype_count(static_cast<t_terrain_type>(type));
 
@@ -312,7 +312,7 @@ int get_metatile_texture_count(t_road_type road_type)
 VA(0x0079a900, 0x42)
 int get_metatile_texture_count(t_terrain_type terrain, int terrain_subtype)
 {
-	assert(terrain >= 0 && terrain < k_terrain_type_count);
+	assert(terrain >= 0 && terrain < k_terrain_count);
 	assert(terrain_subtype >= 0 && terrain_subtype < get_terrain_subtype_count(terrain));
 	return get_terrain_texture_info(terrain, terrain_subtype).count;
 }
@@ -334,7 +334,7 @@ t_cached_ptr<t_metatile_texture> get_metatile_texture(t_road_type road_type, int
 VA(0x0079aae0, 0x19e)
 t_cached_ptr<t_metatile_texture> get_metatile_texture(t_terrain_type terrain, int terrain_subtype, int texture_num)
 {
-	assert(terrain >= 0 && terrain < k_terrain_type_count);
+	assert(terrain >= 0 && terrain < k_terrain_count);
 	assert(terrain_subtype >= 0 && terrain_subtype < get_terrain_subtype_count(terrain));
 	assert(texture_num >= 0 && texture_num < get_metatile_texture_count(terrain, terrain_subtype));
 

@@ -549,7 +549,7 @@ t_counted_ptr<t_creature_stack> t_creature::clone() const
 }
 
 VA(0x0063e700, 0xa5)
-int t_creature::get_magic_resistance(t_player const* player, t_spell spell) const
+int t_creature::get_magic_resistance(int percentage, t_spell spell) const
 {
 	if (::has_ability(m_type, k_ability_magic_immunity))
 		return 100;

@@ -73,9 +73,9 @@ public:
 			construct(ptr);
 		else
 		{
-			t_type*                  old_ptr = get();
-			t_shared_ptr_base const* previous = m_previous;
 			t_shared_ptr_base const* next = m_next;
+			t_shared_ptr_base const* previous = m_previous;
+			t_type*                  old_ptr = get();
 
 			construct(ptr);
 			if (next == this)
@@ -100,6 +100,27 @@ public:
 	t_type* operator->() const
 	{
 		return get();
+	}
+	// The object is only given away when no other pointer shares it.
+	std::auto_ptr<t_type> release()
+	{
+		if (get() == 0)
+			return std::auto_ptr<t_type>(0);
+		if (m_next == this)
+		{
+			std::auto_ptr<t_type> result(get());
+
+			set(0);
+			return result;
+		}
+		m_previous->m_next = m_next;
+		m_next->m_previous = m_previous;
+		set(0);
+		return std::auto_ptr<t_type>(0);
+	}
+	bool unique() const
+	{
+		return m_next == this && get() != 0;
 	}
 	bool operator==(t_type const* ptr) const
 	{

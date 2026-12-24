@@ -41,7 +41,7 @@ public:
 	virtual int                          get_experience_value(int count) const; // of the whole stack if count is negative
 	virtual int                          get_hit_points() const;
 	virtual void                         get_income(int days, t_material_array& result) const;
-	virtual int                          get_magic_resistance(t_player const* player, t_spell spell) const;
+	virtual int                          get_magic_resistance(int percentage, t_spell spell) const;
 	virtual int                          get_maximum_spell_points() const;
 	virtual t_missile_type               get_missile_type() const;
 	virtual int                          get_morale(t_creature_array const& army) const;

@@ -3,18 +3,40 @@
 #define GAME_APPLICATION_H
 
 #include "screen_point.h"
+#include "string_insensitive_compare.h"
+
+#include <map>
+#include <string>
 
 class t_window;
+struct t_mouse_event;
 
 class t_game_application
 {
 public:
-	static void close_help_balloon();
-	static void exit(int code);
-	static bool is_cursor_visible();
-	static void set_cursor_visible(bool visible);
-	static void update_cursor();
-	static void update_cursor(t_window* window, t_screen_point const& point);
+	typedef std::map<std::string, std::string, t_string_insensitive_less> t_argument_map;
+
+	t_game_application();
+	virtual ~t_game_application();
+
+	static void                      close_help_balloon();
+	void                             create_arguments_map(std::string const& arguments);
+	static void                      exit(int code);
+	static t_game_application const& get();
+	// Returns how many milliseconds the caller may wait before the next call.
+	virtual unsigned long idle();
+	static bool           is_cursor_visible();
+	virtual bool          menu_click(int item);
+	void                  mouse_move(t_window* window, t_mouse_event& event);
+	virtual int           run();
+	static void           set_cursor_visible(bool visible);
+	static void           update_cursor();
+	static void           update_cursor(t_window* window, t_screen_point const& point);
+
+protected:
+	virtual void initialize();
+
+	t_argument_map m_arguments; // of the command line
 };
 
 #endif

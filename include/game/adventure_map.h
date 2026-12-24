@@ -5,6 +5,7 @@
 #ifndef ADVENTURE_MAP_H
 #define ADVENTURE_MAP_H
 
+#include <exception>
 #include <string>
 #include <vector>
 
@@ -12,11 +13,13 @@
 #include "adventure_tile.h"
 #include "counted_object.h"
 #include "counted_ptr.h"
+#include "default_heroes.h"
 #include "difficulty.h"
 #include "isometric_map.h"
 #include "path_search_type.h"
 #include "player.h"
 #include "shroud_transition_map.h"
+#include "skill_set.h"
 #include "uncopyable.h"
 
 class t_adventure_ai;
@@ -32,6 +35,11 @@ class t_town;
 class t_adventure_map : public t_abstract_adventure_map, public t_counted_object, private t_uncopyable
 {
 public:
+	// The player has been told already why the map cannot be read.
+	class t_read_failure_no_message : public std::exception
+	{
+	};
+
 	virtual ~t_adventure_map();
 
 	// The number of days since the start of the game.
@@ -53,6 +61,24 @@ public:
 	void            add(t_army* army);
 	void            add_respawn_point(t_respawn_point const& point);
 	void            cache_adventure_object_state(t_adventure_object* object);
+	void            add_mapped_name(std::string const& name, t_hero* hero);
+	t_skill_set const& get_allowed_skills() const
+	{
+		return m_allowed_skills;
+	}
+	t_default_hero  get_generic_hero(int portrait_id) const
+	{
+		return m_default_heroes.get_generic(portrait_id);
+	}
+	std::vector<t_default_hero> get_unused_heroes(t_hero_class hero_class, bool is_male) const;
+	bool            is_hero_portrait_used(int portrait_id) const
+	{
+		return m_default_heroes.is_portrait_used(portrait_id);
+	}
+	void            record_hero_usage(int biography_id, int portrait_id)
+	{
+		m_default_heroes.use(biography_id, portrait_id);
+	}
 	int             get_or_add_player_number(t_player_color color);
 	int             get_player_number(t_player_color color) const; // less than 0 if nobody plays the color
 	bool            get_boolean_script_variable(std::string const& name, bool& value) const;
@@ -150,9 +176,12 @@ private:
 		int                               m_unknown_8;
 	};
 
-	char                                  m_unknown_10[0xdc];
+	char                                  m_unknown_10[0x34];
+	t_skill_set                           m_allowed_skills;
+	char                                  m_unknown_4c[0xa0];
 	int                                   m_day;
-	char                                  m_unknown_f0[0x180];
+	t_default_hero_list                   m_default_heroes;
+	char                                  m_unknown_120[0x150];
 	bool                                  m_guards_can_move;
 	char                                  m_unknown_271[7];
 	int                                   m_local_player; // the player at this computer

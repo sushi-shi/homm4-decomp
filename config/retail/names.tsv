@@ -211,10 +211,10 @@ rva	kind	unit	name
 0x155df0	function	attack	??_Et_devour@?%C:\Work\game\attack.cpp230963665@@W7AEPAXI@Z
 0x155e00	function	attack	??_E?$t_handler_base_1@PAVt_window@@@@W7AEPAXI@Z
 0x157150	function	automatic_spells	_$E15
-0x164b40	function	battlefield	_$E186
-0x164b50	function	battlefield	_$E185
-0x164b60	function	battlefield	_$E184
-0x164b70	function	battlefield	_$E183
+0x164b40	function	battlefield	_$E190
+0x164b50	function	battlefield	_$E189
+0x164b60	function	battlefield	_$E188
+0x164b70	function	battlefield	_$E187
 0x16b250	function	battlefield	_$E236
 0x178d10	function	-	??4?$t_isometric_vertex_map@Vt_battlefield_cell_vertex@@@@QAEAAV0@ABV0@@Z
 0x17bdf0	function	-	??1t_combat_area_shader_map@@QAE@XZ
@@ -2787,6 +2787,8 @@ rva	kind	unit	name
 0x6aa440	data	combat_obstruction_finder	_k_unknown_battlefield_size_1
 0x6aa448	data	combat_obstruction_finder	_k_battlefield_size
 0x6aa450	data	combat_obstruction_finder	_k_tile_size
+0x6aa458	data	combat_path_finder	_?offsets@?3??generate_paths@t_combat_path_finder@@MAEXXZ@4PBUt_map_point_2d@@B
+0x6aa45c	data	combat_path_finder	_?$S60@?3??generate_paths@t_combat_path_finder@@MAEXXZ@4EA
 0x6aa460	data	combat_path_finder	_k_unknown_battlefield_size_4
 0x6aa468	data	combat_path_finder	_k_half_battlefield_cell
 0x6aa470	data	combat_path_finder	_k_unknown_battlefield_size_2

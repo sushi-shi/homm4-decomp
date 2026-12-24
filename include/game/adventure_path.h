@@ -29,11 +29,6 @@ enum t_army_path_state
 // for those that the player sees.
 struct t_adventure_path_data
 {
-	t_adventure_path_data()
-	{
-		memset(this, 0, sizeof(*this));
-	}
-
 	unsigned        is_reached : 1;
 	t_direction     direction : 5; // of the last step
 	unsigned        blocked_by_enemy : 1; // the way leads through the reach of an enemy
@@ -56,7 +51,7 @@ struct t_adventure_path_data
 	unsigned int      unknown_2c; // the movement that is left when the army comes here
 	t_army_path_state unknown_30; // a ship can only be boarded where it is 0
 	unsigned short    step_count;
-	float             unknown_38;
+	float             value;              // what the cell is worth for the computer player
 };
 
 struct t_adventure_path_point : public t_adventure_path_data, public t_adv_map_point

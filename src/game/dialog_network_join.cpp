@@ -168,8 +168,7 @@ namespace
 	VA(0x006cf5e0, 0x1f)
 	void t_simple_hidden_button::left_double_click(t_mouse_event const& event)
 	{
-		if (m_double_click_handler != 0)
-			m_double_click_handler(m_value);
+		m_double_click_handler(m_value);
 	}
 
 	VA(0x006cf600, 0xe2)
@@ -188,8 +187,7 @@ namespace
 		if (m_is_pressed)
 		{
 			m_is_pressed = false;
-			if (m_click_handler != 0)
-				m_click_handler(m_value);
+			m_click_handler(m_value);
 		}
 	}
 }
@@ -215,24 +213,13 @@ static inline bool is_same_session(GUID const& left, GUID const& right)
 	       && left.Data4[6] == right.Data4[6] && left.Data4[7] == right.Data4[7];
 }
 
-inline bool t_network_join::has_server(GUID const& session_id) const
-{
-	int count = m_servers.size();
-
-	for (int i = 0; i < count; i++)
-	{
-		if (is_same_session(m_servers[i].session_id, session_id))
-			return true;
-	}
-	return false;
-}
-
 inline void t_network_join::move_selection()
 {
 	if (m_selected_row > 0 && m_selected_row <= k_visible_row_count)
 		m_selection->move(m_row_positions[m_selected_row]);
 }
 
+// Not exact: the original calls the second assignment of a counted pointer that we inline.
 VA(0x006cf720, 0x6cd)
 t_network_join::t_network_join(t_window* parent)
 	: t_window(k_invisible, parent)
@@ -266,11 +253,6 @@ t_network_join::t_network_join(t_window* parent)
 	create_buttons();
 	init(rect);
 	show_servers(1);
-}
-
-VA(0x006cfe10, 0x219)
-t_network_join::~t_network_join()
-{
 }
 
 VA(0x006d0030, 0x65)
@@ -320,7 +302,7 @@ void t_network_join::server_name_clicked(int id)
 
 void t_network_join::back_clicked(t_button* button)
 {
-	close(false);
+	close(true);
 }
 
 VA(0x006d0260, 0x8)
@@ -387,6 +369,7 @@ void t_network_join::enumerate_servers()
 	{
 		manager->terminate();
 		ok_dialog(k_text_enumeration_failed, true, "", false);
+		return;
 	}
 }
 
@@ -397,6 +380,7 @@ void t_network_join::on_close()
 	get_network_manager()->remove_message_processor(this);
 }
 
+// Not exact: the original calls the conversion of the last text, which we inline.
 VA(0x006d0970, 0x447)
 void t_network_join::join_clicked(t_button* button)
 {
@@ -444,6 +428,7 @@ void t_network_join::refresh_clicked(t_button* button)
 	enumerate_servers();
 }
 
+// Not exact: the original does not inline the assignment of the first empty text.
 VA(0x006d0ec0, 0x277)
 void t_network_join::select_server(int row)
 {
@@ -694,11 +679,13 @@ void t_network_join::create_buttons()
 	m_scrollbar->set_visible(false);
 }
 
+// Not exact: the original has another unused local object with a destructor.
 VA(0x006d3cb0, 0x12ec)
 void t_network_join::create_text()
 {
-	t_help_block const& help = get_help_block("multiplayer_join");
-	t_screen_point      offset = -m_background->get_screen_rect().top_left();
+	t_help_block const&    help = get_help_block("multiplayer_join");
+	t_counted_ptr<t_window> unused; // not used
+	t_screen_point         offset = -m_background->get_screen_rect().top_left();
 
 	m_text_color = t_pixel_24(0, 0, 0);
 	m_shadow_color = t_pixel_24(200, 200, 200);
@@ -847,6 +834,7 @@ std::string const& t_network_join::get_password() const
 }
 
 // Adds the games that are not in the list yet.
+// Not exact: the original keeps the address of the listed session id on the stack.
 VA(0x006d5d80, 0x37e)
 void t_network_join::update_servers()
 {
@@ -859,11 +847,25 @@ void t_network_join::update_servers()
 	t_network_peer::t_host_list::const_iterator host = hosts.begin();
 	t_network_peer::t_host_list::const_iterator end = hosts.end();
 
-	for (; host != end; host++)
+	while (host != end)
 	{
 		if (host->is_started)
+		{
+			host++;
 			continue;
-		if (!has_server(host->id))
+		}
+		int  count = m_servers.size();
+		bool is_known = false;
+
+		for (int i = 0; i < count; i++)
+		{
+			if (is_same_session(m_servers[i].session_id, host->id))
+			{
+				is_known = true;
+				break;
+			}
+		}
+		if (!is_known)
 		{
 			t_server_info server;
 
@@ -880,6 +882,7 @@ void t_network_join::update_servers()
 			m_servers.push_back(server);
 			show_servers(m_first_server);
 		}
+		host++;
 	}
 	if (m_servers.size() <= k_visible_row_count)
 		m_scrollbar->set_visible(false);

@@ -16,7 +16,7 @@
 #include "handler.h"
 #include "hero_keyword_replacer.h"
 #include "interface_help.h"
-#include "minimum.h"
+#include "minimum_maximum.h"
 #include "player.h"
 #include "resurrect_heroes.h"
 #include "simple_dialog.h"
@@ -415,7 +415,7 @@ bool t_dialog_caravan_creation::init_dialog()
 
 	t_screen_rect name_rect = layer->get_rect();
 	int           count =
-		minimum(k_visible_count, maximum(m_locations[k_to_town].size(), m_locations[k_from_town].size()));
+		minimum<unsigned int>(k_visible_count, maximum(m_locations[k_to_town].size(), m_locations[k_from_town].size()));
 
 	for (int i = 0; i < count; i++)
 	{
@@ -1071,7 +1071,7 @@ void t_dialog_caravan_creation::update_text_and_creators()
 
 		result = get_travel_time_from_origin(m_selection[m_location_type], days);
 
-		int                     count = dwelling->get_creature_count();
+		int                     count = dwelling->get_population();
 		t_creature_type         type = static_cast<t_creature_type>(dwelling->get_major_subtype());
 		t_creature              creature(type, count);
 		t_hero_keyword_replacer replacer;

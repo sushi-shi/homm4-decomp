@@ -15,7 +15,7 @@
 #include "handler.h"
 #include "interface_help.h"
 #include "keyword_replacer.h"
-#include "minimum.h"
+#include "minimum_maximum.h"
 #include "player.h"
 #include "player_color.h"
 #include "scrollbar.h"
@@ -141,7 +141,7 @@ bool t_dialog_caravan_view::init_dialog(t_town* town)
 	set_help(button, help, "close");
 	m_position = 0;
 
-	int count = minimum(k_visible_count, m_caravans.size());
+	int count = minimum<unsigned int>(k_visible_count, m_caravans.size());
 
 	layer = m_bitmaps->find("caravan_1");
 
@@ -257,7 +257,7 @@ void t_dialog_caravan_view::scroll(t_scrollbar* scrollbar, int position)
 {
 	m_position = position;
 
-	int count = minimum(k_visible_count, m_caravans.size());
+	int count = minimum<unsigned int>(k_visible_count, m_caravans.size());
 
 	for (int i = 0; i < count; i++)
 		update_visible(i);

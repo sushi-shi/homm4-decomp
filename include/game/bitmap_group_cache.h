@@ -11,6 +11,7 @@ class t_bitmap_group_cache : public t_abstract_cache<t_bitmap_group>
 {
 public:
 	t_bitmap_group_cache()
+		: t_abstract_cache<t_bitmap_group>(0)
 	{
 	}
 	t_bitmap_group_cache(std::string const& name, double scale = 1.0);

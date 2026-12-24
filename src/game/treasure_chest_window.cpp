@@ -42,10 +42,11 @@ t_treasure_chest_window::t_treasure_chest_window(t_window* parent, t_adv_treasur
 	init(rect);
 
 	t_screen_point origin;
+	t_screen_point offset(0, 0);
 
 	layer = m_bitmaps->find("background");
 	origin = layer->get_rect().top_left();
-	window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	window = new t_bitmap_layer_window(layer, offset, this, true);
 	m_background = new t_window(layer->get_rect() - origin, k_invisible, window);
 
 	layer = m_bitmaps->find("ok_button");
@@ -55,13 +56,13 @@ t_treasure_chest_window::t_treasure_chest_window(t_window* parent, t_adv_treasur
 	button->add_hotkey(t_key_event(k_key_enter, 0));
 
 	layer = m_bitmaps->find("top");
-	new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	window = new t_bitmap_layer_window(layer, offset, this, true);
 	layer = m_bitmaps->find("left");
-	new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	window = new t_bitmap_layer_window(layer, offset, this, true);
 	layer = m_bitmaps->find("bottom");
-	new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	window = new t_bitmap_layer_window(layer, offset, this, true);
 	layer = m_bitmaps->find("right");
-	new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	window = new t_bitmap_layer_window(layer, offset, this, true);
 
 	create_buttons(origin);
 	create_labels(origin);
@@ -70,16 +71,16 @@ t_treasure_chest_window::t_treasure_chest_window(t_window* parent, t_adv_treasur
 VA(0x008c7c40, 0x5a0)
 void t_treasure_chest_window::create_buttons(t_screen_point origin)
 {
-	t_screen_rect                rect;
 	t_cached_ptr<t_bitmap_group> frames = k_skill_frames.get();
+	t_screen_point               icon_point;
+	t_screen_rect                rect;
 	t_help_block const&          help = get_help_block("material_display");
 	t_help_block const&          shared_help = get_help_block("shared");
-	t_bitmap_layer const*        layer;
 
 	rect = m_bitmaps->find("gold_icon")->get_rect();
 	m_gold_button = new t_toggle_button(rect.top_left(), this, true);
 	create_frame_button(m_gold_button, frames, m_bitmaps, "gold");
-	layer = frames->find("icon");
+	icon_point = frames->find("icon")->get_rect().top_left();
 	m_gold_button->set_click_handler(bound_handler(*this, &t_treasure_chest_window::gold_change));
 	set_help(m_gold_button, help, "gold");
 	m_buttons.add(m_gold_button);
@@ -87,7 +88,7 @@ void t_treasure_chest_window::create_buttons(t_screen_point origin)
 	rect = m_bitmaps->find("experience_icon")->get_rect();
 	m_experience_button = new t_toggle_button(rect.top_left(), this, true);
 	create_frame_button(m_experience_button, frames, m_bitmaps, "experience");
-	layer = frames->find("icon");
+	icon_point = frames->find("icon")->get_rect().top_left();
 	m_experience_button->set_click_handler(bound_handler(*this, &t_treasure_chest_window::exp_change));
 	set_help(m_experience_button, shared_help, "experience");
 	m_buttons.add(m_experience_button);

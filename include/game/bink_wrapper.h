@@ -1,15 +1,19 @@
 // A film that the Bink library plays into a bitmap.
 //
-// Partial: the functions that other units call and the size. The members are those that the constructor (0x0058d540),
-// next_frame (0x0058d970) and cleanup (0x0058de30) use; what nobody has read yet has a neutral name.
+// Evidence: the constructor (0x0058d540), next_frame (0x0058d970), cleanup (0x0058de30) and open_bink_stream (0x0058dad0)
+// have the members; the debug map has the names of the functions, those of the members are ours.
 #ifndef BINK_WRAPPER_H
 #define BINK_WRAPPER_H
 
+#include <list>
 #include <string>
 
-#include "counted_ptr.h"
 #include "abstract_bitmap.h"
+#include "abstract_file.h"
+#include "counted_ptr.h"
+#include "direct_sound_wrapper.h"
 #include "owned_ptr.h"
+#include "screen_rect.h"
 
 struct BINK;
 
@@ -19,24 +23,56 @@ public:
 	t_bink_wrapper();
 	virtual ~t_bink_wrapper();
 
+	void                                                cleanup();
+	t_owned_ptr<t_memory_bitmap<unsigned short> > const& get_bink_bitmap() const
+	{
+		return m_bitmap;
+	}
+	t_screen_rect get_bink_rect() const; // the size of the film
+	// Adds what the last picture changed.
+	void         get_dirty_screen_rects(std::list<t_screen_rect>& rects) const;
 	unsigned int get_total_time(); // in milliseconds
-	void         pause();
+	bool         is_bink_open()
+	{
+		return m_bink != 0;
+	}
+	bool is_finished_playing()
+	{
+		return m_is_finished;
+	}
+	// True once for each picture.
+	bool is_new_frame()
+	{
+		bool result = m_is_new_frame;
+
+		m_is_new_frame = false;
+		return result;
+	}
+	// The volume is not used: the one of the options counts.
+	bool open_bink_stream(bool loops, int volume, bool has_sound_track, int sound_track);
+	void pause();
+	void reset_vars();
+	void set_bink_resource_name(std::string name);
+	// Shows the next picture when its time has come.
+	void step_bink();
 
 protected:
-	BINK*                                      m_bink;
-	std::string                                m_unknown_08;
-	int                                        m_unknown_18;
-	std::string                                m_unknown_1c;
+	void next_frame(); // decodes a picture into the bitmap
+
+	BINK*                                         m_bink;
+	int                                           m_unknown_08;
+	std::string                                   m_unknown_0c;
+	std::string                                   m_resource_name;
 	t_owned_ptr<t_memory_bitmap<unsigned short> > m_bitmap;
-	std::string                                m_unknown_30;
-	t_counted_ptr<t_counted_object>            m_unknown_40;
-	bool                                       m_is_finished;
-	bool                                       m_is_new_frame;
-	bool                                       m_unknown_46;
-	t_counted_ptr<t_counted_object>            m_unknown_48;
-	int                                        m_unknown_4c;
-	int                                        m_unknown_50;
-	bool                                       m_unknown_54;
+	std::string                                   m_unknown_30;
+	t_counted_ptr<t_abstract_file>                m_file;
+	bool                                          m_is_finished;
+	bool                                          m_is_new_frame;
+	bool                                          m_loops;
+	t_counted_ptr<t_direct_sound_wrapper_base>    m_direct_sound;
+	int                                           m_volume;
+	int                                           m_surface_type; // the kind of the pixels
+	bool                                          m_is_frame_due;
 };
 
 #endif

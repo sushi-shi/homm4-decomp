@@ -62,6 +62,7 @@ class t_win_lose_window;
 struct t_adv_map_point;
 struct t_spellbook_window_data;
 
+enum t_creature_array_window_change_type;
 enum t_expansion_version;
 enum t_direction;
 
@@ -78,6 +79,7 @@ public:
 	virtual ~t_adventure_frame();
 
 	void                    add_listener(t_adventure_frame_listener* listener);
+	void                    add_to_non_permanent_windows_list(t_counted_ptr<t_window> window);
 	bool                    ai_cast_summon_boat(t_creature_array& army, t_hero& hero, t_adv_map_point const& point);
 	bool                    attach_normal_adventure_map();
 	bool                    attach_replay_adventure_map();
@@ -88,6 +90,7 @@ public:
 	bool                    cast_adventure_spell(t_creature_array& army, int caster, t_spellbook_window_data const& data,
 	                                             t_town* town);
 	void                    call_listeners(void (t_adventure_frame_listener::*function)());
+	void                    center_view_on_selected_creature();
 	void                    check_for_event_triggers();
 	bool                    close_modal_dialog(); // true if there is none
 	t_army*                 create_army(t_adventure_object* source, t_army* army, t_army* old_army); // puts it next to the source
@@ -126,10 +129,12 @@ public:
 	virtual bool            key_press(char character);
 	virtual bool            key_up(t_key_event event);
 	void                    keyboard_move_army(t_direction direction);
+	void                    keyboard_scroll(t_direction direction); // until the key is released
 	void                    main_menu();
 	void                    marketplace();
 	virtual bool            menu_click(int item);
 	virtual void            mouse_move(t_mouse_event const& event);
+	void                    net_handoff_turn(unsigned long player_id, bool starts_game); // to the computer of the next player
 	void                    net_send_begin_turn(int player_number);
 	void                    net_send_delta_update(unsigned long player_id, bool starts_game);
 	void                    net_send_full_update(unsigned long player_id, bool starts_game); // to all with player_id 0
@@ -155,13 +160,15 @@ public:
 	void                    run_army_dialog(t_army* left_army, t_army* right_army, int selected, bool triggers_events,
 	                                        t_handler handler);
 	void                    select_army(t_army* army);
-	void                    select_town(t_town* town, bool without_music);
+	void                    select_first_item(); // an army, or a town without armies
+	void                    select_town(t_town* town, bool with_music);
 	void                    set_day(int day);
 	void                    set_in_combat(bool in_combat);
 	void                    set_team_view();
 	void                    set_team_view(int team);
 	void                    set_view_level(int level);
 	void                    show_player_info();
+	void                    sleep_selected_army(bool sleeping);
 	void                    start_army_moving(t_army* army);
 	void                    start_network_game(t_counted_ptr<t_adventure_map> map);
 	void                    start_new_game(t_counted_ptr<t_adventure_map> map);
@@ -192,7 +199,7 @@ protected:
 	void        create_adventure_map_window();
 	t_button*   create_button(char const* name, t_button_cache const& cache, t_screen_point point);
 	void        create_buttons();
-	void        creature_array_changed(int change);
+	void        creature_array_changed(t_creature_array_window_change_type change);
 	void        creature_double_click(t_creature_array_window* window, int index);
 	void        dig();
 	void        end_turn_animation_finished(t_window* window);
@@ -287,7 +294,7 @@ private:
 	bool                                      m_in_combat;
 	bool                                      m_is_replaying;
 	t_cached_ptr<t_bitmap_group>              m_bitmaps;        // of the frame, for the resolution
-	std::list<t_counted_ptr<t_window> >       m_controls;
+	std::list<t_counted_ptr<t_window> >       m_non_permanent_windows; // made again for each resolution
 	int                                       m_key_scroll_direction;
 	std::bitset<6>                            m_unknown_1cc;
 	t_listener_list                           m_listeners;
@@ -335,6 +342,8 @@ private:
 
 // Asks for the artifact that a menu command of the cheats gives.
 bool create_artifact_cheat(int command, t_artifact& artifact);
+// Leaves out the menu commands for the creatures of an addition that is not installed.
+void disable_newer_creature_cheats();
 
 // Asks for a name and saves the game. The combat may be 0. False if the player cancels it.
 bool write_saved_game(t_window* parent, t_adventure_map* map, t_saved_combat* combat);

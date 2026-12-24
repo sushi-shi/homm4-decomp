@@ -43,9 +43,9 @@ static t_bitmap_group_cache k_difficulty_icons("icons.difficulty_60");
 DATA(0x00ab82c0)
 static t_bitmap_group_cache k_map_size_icons("icons.map_size");
 DATA(0x00ab82a8)
-static t_external_string const k_text_guards_move("guards_move.shared");
+extern t_external_string const k_text_guards_move("guards_move.shared");
 DATA(0x00ab8290)
-static t_external_string const k_text_guards_dont_move("guards_dont_move.shared");
+extern t_external_string const k_text_guards_dont_move("guards_dont_move.shared");
 
 DATA(0x00a659fc)
 static char const* const k_map_size_help_names[4] = {"small_map", "medium_map", "large_map", "extra_large_map"};

@@ -41,6 +41,10 @@ public:
 	{
 		return m_frame;
 	}
+	t_level_map_point_2d get_level_map_point(t_screen_point const& point) const
+	{
+		return t_level_map_point_2d(get_map_point(point), get_view_level());
+	}
 	t_adventure_map&       get_map();
 	t_adventure_map const& get_map() const;
 	void               move_view(t_screen_point point);

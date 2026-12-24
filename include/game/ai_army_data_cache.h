@@ -55,6 +55,10 @@ public:
 	{
 		return m_urgent_target;
 	}
+	bool get_unknown_40() const // is never set
+	{
+		return m_unknown_40;
+	}
 	bool has_moved_once() const
 	{
 		return m_has_moved_once;

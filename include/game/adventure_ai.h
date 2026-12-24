@@ -42,11 +42,12 @@ struct t_compare_creature_array_pair
 	bool operator()(std::pair<t_creature_array const*, t_creature_array const*> const& left,
 	                std::pair<t_creature_array const*, t_creature_array const*> const& right) const
 	{
-		if (left.first < right.first)
+		// Retail bug: this is the order of the two objects, not that of the armies, so a pair is never found again.
+		if (&left.first < &right.first)
 			return true;
-		if (left.first > right.first)
+		if (&left.first > &right.first)
 			return false;
-		return left.second < right.second;
+		return &left.second < &right.second;
 	}
 };
 
@@ -93,10 +94,18 @@ public:
 	float value_of_creature_swap(t_adventure_ai const& ai, t_creature_array const& left, t_creature_array const& right);
 
 private:
+	struct t_distance_point
+	{
+		int unknown_0;
+		int unknown_4;
+	};
+
+	// Nothing puts one into the map any more.
 	struct t_distance_map_info
 	{
-		std::list<t_adv_map_point> points;
-		std::list<t_adv_map_point> unknown_c;
+		std::vector<t_distance_point> points;
+		t_adv_map_point               position;
+		int                           unknown_20;
 	};
 
 	typedef std::pair<t_creature_array const*, t_creature_array const*>                     t_creature_array_pair;
@@ -126,6 +135,10 @@ public:
 		return m_cache;
 	}
 	t_adventure_path const& get_current_path() const; // of the army that it moves
+	int                     get_hero_count() const
+	{
+		return m_hero_count;
+	}
 	float                   get_land_coverage() const;  // the part of the map that is land
 	float                   get_rough_coverage() const; // the part of the map where an army moves slowly
 	t_material_array const& get_ship_cost() const
@@ -160,7 +173,7 @@ protected:
 		k_wander_enemy
 	};
 
-	void  apply_trim(int step, int step_count, t_adv_map_point const& destination);
+	void  apply_trim(int step, int last_step, t_adv_map_point const& destination);
 	void  attempt_move(t_adv_map_point const& destination, bool can_change);
 	void  build_danger_map();
 	void  calculate_land_coverage();
@@ -182,9 +195,11 @@ protected:
 	void  count_assets();
 	void  find_potential_destinations(std::vector<t_adv_map_point>& destinations, int movement, bool keep_values);
 	bool  get_next_army(); // the most valuable that can still move
+	void  get_point_indices(t_adv_map_point const& point, int& danger_index, int& value_index); // for the two maps
 	float get_product_value(t_town* town, t_town_building building);
 	void  log_path(int trimmed_step);
 	void  mark_army_on_danger_map(t_creature_array* army, bool count_bounty);
+	void  mark_object_on_value_map(t_adventure_object const& object, float value);
 	void  mark_shipyards();
 	void  move_current_army();
 	void  process_garrisoned_army();
@@ -195,6 +210,7 @@ protected:
 	t_wander_target select_wandering_destination(t_army& army, int direction, int movement, bool only_enemies,
 	                                             bool any_direction, int& new_direction);
 	void  set_current_army(t_creature_array* army, bool build_map);
+	bool  skip_danger_validation(t_creature_array* army) const;
 	void  start_turn();
 	void  trim_path(t_adv_map_point const& destination);
 
@@ -266,7 +282,9 @@ private:
 // The place of a cell in the maps of the computer player, such as t_danger_map.
 int get_map_index(t_adventure_map& map, t_adv_map_point const& point);
 // The computer player tries changes on a copy.
-std::auto_ptr<t_creature_array> ai_copy_of_creature_array(t_creature_array const& army);
+std::auto_ptr<t_creature_array> ai_copy_of_creature_array(t_creature_array const& army); // with the same stacks
+std::auto_ptr<t_creature_array> ai_deep_copy_of_creature_array(t_creature_array const& army);
+std::auto_ptr<t_creature_array> ai_deep_copy_of_creature_array_minus_hero(t_creature_array const& army); // with the same heroes
 // Gives the best creatures to one of the two armies; true if it can be done. The flag tells if anything has changed.
 bool  shuffle_armies(t_adventure_ai const& ai, t_creature_array& left, t_creature_array& right, bool& changed, bool unknown);
 // Moves creatures and artifacts into the first army.

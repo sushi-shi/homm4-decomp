@@ -2351,8 +2351,8 @@ void t_adventure_ai::process_guarding_army(t_army& army)
 
 				if (path_finder.get_path(point, path))
 				{
-					is_attacking = true;
 					enemy_player = enemy->get_owner();
+					is_attacking = true;
 					army.set_path(path);
 					break;
 				}
@@ -2375,8 +2375,8 @@ void t_adventure_ai::process_guarding_army(t_army& army)
 
 				if (path_finder.get_path(point, path))
 				{
-					is_attacking = true;
 					enemy_player = object->get_owner();
+					is_attacking = true;
 					army.set_path(path);
 					break;
 				}

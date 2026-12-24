@@ -35,6 +35,7 @@
 #define private public
 #define protected public
 #include "adv_actor_model_definition.h"
+#include "battlefield_preset_map.h"
 #include "bitmap_group_24.h"
 #include "bitmap_raw.h"
 #include "combat_actor_model_definition.h"
@@ -329,6 +330,30 @@ namespace
 		return true;
 	}
 
+	// The rows as the file has them, from the last to the first, a byte for each cell. The game drops the two numbers in
+	// front of them. It takes the map without its picture if the layers cannot be read.
+	bool read_battlefield_preset_map(std::streambuf& stream)
+	{
+		t_battlefield_preset_map map;
+
+		if (!map.read(stream))
+			return false;
+
+		t_battlefield_passablity_map const& cells = *map.m_passability_map;
+		t_map_point_2d                      point;
+
+		number("size", cells.m_size);
+		number("tile height", cells.m_tile_height);
+		numbers("view size", 2, &cells.m_view_size.x);
+		for (point.row = cells.get_size() - 1; point.row >= 0; point.row--)
+		{
+			point.column = cells.get_row_start(point.row);
+			block("row", &cells.get(point), cells.get_row_size(point.row));
+		}
+		show(map.m_bitmap_group);
+		return true;
+	}
+
 	// The game drops the version, and prefers the keyword to the number of the type if they do not fit.
 	void show(t_combat_object_model_base const& model)
 	{
@@ -395,6 +420,7 @@ namespace
 
 	t_reader const k_readers[] = {
 		{ "adv_actor", read_adv_actor },
+		{ "battlefield_preset_map", read_battlefield_preset_map },
 		{ "bitmap_raw", read_bitmap_raw },
 		{ "castle", read_castle },
 		{ "combat_actor", read_combat_actor },

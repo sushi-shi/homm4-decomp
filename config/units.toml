@@ -1308,3 +1308,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "default_artifacts"
 source = "src/game/default_artifacts.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "campaign_file_ref"
+source = "src/game/campaign_file_ref.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

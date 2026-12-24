@@ -1642,3 +1642,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "combat_terrain_map"
 source = "src/game/combat_terrain_map.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "combat_reader"
+source = "src/game/combat_reader.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

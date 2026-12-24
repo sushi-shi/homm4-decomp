@@ -6,6 +6,7 @@
 #define ADVENTURE_MAP_H
 
 #include <exception>
+#include <map>
 #include <string>
 #include <vector>
 
@@ -115,6 +116,17 @@ public:
 	{
 		return *m_objects[number].object;
 	}
+	t_adventure_object* get_object_by_global_id(unsigned int id)
+	{
+		if (id == 0)
+			return 0;
+
+		t_global_id_map::iterator result = m_global_ids.find(id);
+
+		if (result == m_global_ids.end())
+			return 0;
+		return result->second.get();
+	}
 	t_adventure_tile& get_adv_tile(t_level_map_point_2d const& point)
 	{
 		return m_tiles.get(point);
@@ -166,6 +178,8 @@ public:
 	}
 
 private:
+	typedef std::map<unsigned int, t_counted_ptr<t_adventure_object> > t_global_id_map;
+
 	struct t_object_node
 	{
 		t_object_node();
@@ -181,7 +195,8 @@ private:
 	char                                  m_unknown_4c[0xa0];
 	int                                   m_day;
 	t_default_hero_list                   m_default_heroes;
-	char                                  m_unknown_120[0x150];
+	char                                  m_unknown_120[0x140];
+	t_global_id_map                       m_global_ids;
 	bool                                  m_guards_can_move;
 	char                                  m_unknown_271[7];
 	int                                   m_local_player; // the player at this computer

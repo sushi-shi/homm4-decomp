@@ -3,6 +3,7 @@
 #include "hero.h"
 
 #include <algorithm>
+#include <map>
 #include <math.h>
 
 #include "abstract_grail_data_source.h"
@@ -25,6 +26,7 @@
 #include "creature_traits.h"
 #include "default_artifacts.h"
 #include "default_heroes.h"
+#include "enum_operators.h"
 #include "external_string.h"
 #include "get_artifact_damage_modifier.h"
 #include "hero_carryover_data.h"
@@ -146,6 +148,52 @@ DATA(0x00989248)
 static int const k_nobility_power[k_skill_mastery_count + 1] = {0, 10, 20, 30, 40, 50};
 DATA(0x00989260)
 static int const k_magic_resistance[k_skill_mastery_count + 1] = {0, 30, 50, 70, 80, 100};
+
+namespace
+{
+
+// The events of the oldest saved games: a script without conditions and effects.
+bool read_old_built_in_event(std::streambuf& stream, int script_version, t_ownable_built_in_event& event)
+{
+	if (!get<bool>(stream))
+		return true;
+
+	t_counted_ptr<t_abstract_script_action> script = t_abstract_script_action::reconstruct(stream, script_version);
+
+	if (script.get() == 0)
+		return false;
+	event.set_script(script);
+	return true;
+}
+
+VA(0x00727d60, 0x1b4)
+bool read_old_timed_event(std::streambuf& stream, int script_version, t_ownable_timed_event& event)
+{
+	int  first_occurrence = get<unsigned short>(stream);
+	int  recurrence_interval = get<unsigned short>(stream);
+	bool has_executed = false;
+
+	if (script_version >= 1)
+	{
+		get<bool>(stream);
+		has_executed = get<bool>(stream);
+	}
+
+	t_counted_ptr<t_abstract_script_action> script = t_abstract_script_action::reconstruct(stream, script_version);
+
+	if (script.get() == 0)
+		return false;
+	event.set_first_occurrence(first_occurrence);
+	event.set_recurrence_interval(recurrence_interval);
+	if (has_executed)
+		event.set_execution_flag();
+	else
+		event.clear_execution_flag();
+	event.set_script(script);
+	return true;
+}
+
+} // namespace
 
 VA(0x007282b0, 0x1ba)
 void t_hero::initialize()
@@ -329,7 +377,7 @@ std::vector<t_skill> t_hero::get_upgradable_skills() const
 	std::vector<t_skill> result;
 	t_skill              skill;
 
-	for (skill.type = t_skill_type(0); skill.type < k_skill_type_count; skill.type = t_skill_type(skill.type + 1))
+	for (skill.type = t_skill_type(0); skill.type < k_skill_type_count; enum_incr(skill.type))
 	{
 		skill.mastery = m_skills[skill.type];
 		get_primary_skill(skill.type);
@@ -479,12 +527,6 @@ bool t_hero::equip(t_artifact const& artifact, t_artifact_slot slot)
 	return true;
 }
 
-// Evidence: the compiler copies equip() and read_artifacts_from_map() as the original only if the loops over the slots call
-// a small function here.
-inline t_artifact_slot& operator++(t_artifact_slot& slot)
-{
-	return slot = t_artifact_slot(slot + 1);
-}
 
 VA(0x0072a4f0, 0x1f7)
 bool t_hero::equip(t_artifact const& artifact)
@@ -499,7 +541,7 @@ bool t_hero::equip(t_artifact const& artifact)
 	switch (slot)
 	{
 	case k_artifact_slot_miscellaneous:
-		for (i = k_artifact_slot_misc_1; i <= k_artifact_slot_misc_4; ++i)
+		for (i = k_artifact_slot_misc_1; i <= k_artifact_slot_misc_4; enum_incr(i))
 		{
 			if (equip(artifact, i))
 				return true;
@@ -590,7 +632,7 @@ void t_hero::add_primary_skill(std::vector<t_skill>& choices, t_adventure_map co
 	std::vector<t_skill> skills;
 	t_skill              skill;
 
-	for (skill.type = t_skill_type(0); skill.type < k_primary_skill_count; skill.type = t_skill_type(skill.type + 1))
+	for (skill.type = t_skill_type(0); skill.type < k_primary_skill_count; enum_incr(skill.type))
 	{
 		if (chosen[skill.type])
 			continue;
@@ -1404,12 +1446,126 @@ bool t_hero::read_artifacts_from_map(std::streambuf& stream, int version)
 	std::fill(m_artifacts, m_artifacts + k_artifact_slot_count, t_artifact());
 	if (version >= k_map_version_artifacts)
 	{
-		for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_count; ++slot)
+		for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_count; enum_incr(slot))
 		{
 			if (get<bool>(stream) && !::read_from_map(stream, m_artifacts[slot]))
 				return false;
 		}
 	}
+	return true;
+}
+
+// Retail bug: a timed event that cannot be read is taken over as it is; the other events end the reading.
+VA(0x0072fb50, 0xb38)
+bool t_hero::read_events(std::streambuf& stream, int version)
+{
+	int i;
+	int script_version = 0;
+
+	if (version < 4)
+		return true;
+	if (version > 4)
+		script_version = get<unsigned short>(stream);
+	for (i = 0; i < k_built_in_event_count; i++)
+	{
+		t_counted_ptr<t_ownable_built_in_event> event = new t_ownable_built_in_event;
+
+		if (version < 10)
+		{
+			if (!read_old_built_in_event(stream, script_version, *event))
+				return false;
+		}
+		else if (!event->read(stream, script_version))
+			return false;
+		m_built_in_events[i] = event;
+	}
+
+	std::vector<t_counted_ptr<t_ownable_timed_event> >       timed_events;
+	std::vector<t_counted_ptr<t_ownable_triggerable_event> > triggerable_events;
+	std::vector<t_counted_ptr<t_ownable_continuous_event> >  continuous_events;
+	int                                                      count = get<unsigned short>(stream);
+
+	timed_events.reserve(count);
+	for (i = 0; i < count; i++)
+	{
+		t_counted_ptr<t_ownable_timed_event> event = new t_ownable_timed_event;
+
+		if (version < 10)
+			read_old_timed_event(stream, script_version, *event);
+		else
+			event->read(stream, script_version);
+		timed_events.push_back(event);
+	}
+	count = get<unsigned short>(stream);
+	if (version < 10)
+	{
+		// The triggerable and the continuous events stand in one list.
+		while (count > 0)
+		{
+			std::string name;
+
+			if (!read_string16(stream, name))
+				return false;
+
+			bool is_continuous = get<bool>(stream);
+			bool run_only_during_owners_turn = true;
+
+			if (version >= 1)
+			{
+				run_only_during_owners_turn = get<bool>(stream);
+				get<bool>(stream);
+			}
+
+			t_counted_ptr<t_abstract_script_action> script = t_abstract_script_action::reconstruct(stream, script_version);
+
+			if (script.get() == 0)
+				return false;
+			if (is_continuous)
+			{
+				t_counted_ptr<t_ownable_continuous_event> event = new t_ownable_continuous_event;
+
+				event->set_run_only_during_owners_turn(run_only_during_owners_turn);
+				event->set_script(script);
+				continuous_events.push_back(event);
+			}
+			else
+			{
+				t_counted_ptr<t_ownable_triggerable_event> event = new t_ownable_triggerable_event;
+
+				event->set_name(name);
+				event->set_script(script);
+				triggerable_events.push_back(event);
+			}
+			count--;
+		}
+	}
+	else
+	{
+		triggerable_events.reserve(count);
+		while (count > 0)
+		{
+			t_counted_ptr<t_ownable_triggerable_event> event = new t_ownable_triggerable_event;
+
+			if (!event->read(stream, script_version))
+				return false;
+			triggerable_events.push_back(event);
+			count--;
+		}
+		count = get<unsigned short>(stream);
+		continuous_events.reserve(count);
+		while (count > 0)
+		{
+			t_counted_ptr<t_ownable_continuous_event> event = new t_ownable_continuous_event;
+
+			if (!event->read(stream, script_version))
+				return false;
+			continuous_events.push_back(event);
+			count--;
+		}
+	}
+	m_timed_events.swap(timed_events);
+	m_triggerable_events.swap(triggerable_events);
+	m_continuous_events.swap(continuous_events);
 	return true;
 }
 
@@ -1595,6 +1751,33 @@ void t_hero::learn_skill(t_skill const& skill, t_player* player)
 	learn_skill(skill, player, true);
 }
 
+VA(0x00730dc0, 0x140)
+bool t_hero::has_ability(t_creature_ability ability) const
+{
+	if (artifact_gives_ability(*this, ability))
+		return true;
+	switch (ability)
+	{
+	case k_ability_first_strike:
+		return m_skills[k_skill_combat] >= k_mastery_expert;
+	case k_ability_strikes_twice:
+		return m_skills[k_skill_combat] >= k_mastery_grandmaster;
+	case k_ability_ranged:
+		return m_skills[k_skill_archery] >= k_mastery_basic || artifact_gives_ability(*this, k_ability_ranged);
+	case k_ability_siege_machine:
+		return m_skills[k_skill_archery] >= k_mastery_advanced;
+	case k_ability_long_range:
+		return m_skills[k_skill_archery] >= k_mastery_expert;
+	case k_ability_ranged_first_strike:
+		return m_skills[k_skill_archery] >= k_mastery_master;
+	case k_ability_shoots_twice:
+		return m_skills[k_skill_archery] >= k_mastery_grandmaster;
+	case k_ability_normal_melee:
+		return true;
+	}
+	return false;
+}
+
 VA(0x00730f00, 0x329)
 bool t_hero::preplacement(t_adventure_map& map, int pass, t_player* player)
 {
@@ -1635,7 +1818,7 @@ void t_hero::derandomize(t_adventure_map& map, t_player* player)
 			t_town_type               alignment = player->get_alignment();
 			std::vector<t_hero_class> classes;
 
-			for (t_hero_class i = t_hero_class(0); i < k_hero_class_basic_count; i = t_hero_class(i + 1))
+			for (t_hero_class i = t_hero_class(0); i < k_hero_class_basic_count; enum_incr(i))
 			{
 				if (::get_alignment(i) == alignment)
 					classes.push_back(i);
@@ -1865,6 +2048,56 @@ int t_hero::get_stoning_chance() const
 	return 500 / (m_level + 10);
 }
 
+typedef std::map<int, std::vector<t_artifact_type> > t_artifact_set_map;
+
+// Adds the artifact to those that the hero wears of its sets. The visitor gets the effects of a set as soon as it is complete.
+static bool accept_combined_effects(t_artifact_set_map& sets, t_artifact const& artifact, t_artifact_effect_visitor& visitor)
+{
+	int count = artifact.get_effects().size();
+
+	for (int i = 0; i < count; i++)
+	{
+		t_counted_ptr<t_artifact_effect> effect = artifact.get_effects()[i];
+
+		if (effect->get_effect() != k_artifact_effect_combined)
+			continue;
+
+		t_artifact_prop::t_combined_effect* combined = static_cast<t_artifact_prop::t_combined_effect*>(effect.get());
+		std::pair<t_artifact_set_map::iterator, bool> result
+			= sets.insert(t_artifact_set_map::value_type(combined->get_set(), std::vector<t_artifact_type>()));
+		std::vector<t_artifact_type>& artifacts = result.first->second;
+
+		if (!result.second && artifacts.empty())
+			continue;
+
+		std::vector<t_artifact_type>::iterator position
+			= std::find(artifacts.begin(), artifacts.end(), artifact.get_icon());
+
+		if (position == artifacts.end())
+			artifacts.push_back(artifact.get_icon());
+		if (artifacts.size() == combined->get_artifacts().size() && combined->accept_effects(visitor))
+			return true;
+	}
+	return false;
+}
+
+VA(0x00731c20, 0x2c5)
+bool t_hero::accept(t_artifact_effect_visitor& visitor) const
+{
+	t_artifact_set_map sets;
+
+	for (int i = 0; i < k_artifact_slot_count; i++)
+	{
+		t_artifact const& artifact = m_artifacts[i];
+
+		if (artifact.is_combined() && accept_combined_effects(sets, artifact, visitor))
+			return true;
+		if (artifact.accept(visitor))
+			return true;
+	}
+	return m_class_ability.accept(visitor);
+}
+
 VA(0x00731ff0, 0x6c)
 float t_hero::get_defense_bonus(bool ranged) const
 {
@@ -2086,6 +2319,49 @@ bool t_hero::process_triggerable_events(t_adventure_map& map, std::string const&
 	return result;
 }
 
+VA(0x00732aa0, 0x271)
+void t_hero::read_postplacement(t_adventure_map& map)
+{
+	if (m_was_named_by_map)
+		map.add_mapped_name(get_name(false, -1), this);
+	if (m_nobility_town_id != 0)
+	{
+		t_abstract_town* town = dynamic_cast<t_abstract_town*>(map.get_object_by_global_id(m_nobility_town_id));
+
+		if (m_nobility_town != 0)
+			m_nobility_town->remove_hero_from_nobility_list(this);
+		m_nobility_town = town;
+		if (town != 0)
+			town->add_hero_to_nobility_list(this);
+	}
+	else if (!(m_nobility_town_location == k_nowhere))
+	{
+		// Older games have the place of the town.
+		t_level_map_point_2d location = m_nobility_town_location;
+		t_adventure_tile&    tile = map.get_adv_tile(location);
+
+		for (int const* number = tile.triggers_begin(false); number != tile.triggers_end(false); ++number)
+		{
+			t_abstract_adv_object* object = &map.get_object(*number);
+			t_abstract_town*       town = dynamic_cast<t_abstract_town*>(object);
+
+			if (town != 0)
+			{
+				if (m_nobility_town != 0)
+					m_nobility_town->remove_hero_from_nobility_list(this);
+				m_nobility_town = town;
+				town->add_hero_to_nobility_list(this);
+				break;
+			}
+		}
+	}
+	else
+		clear_nobility_town();
+	m_nobility_town_location = k_not_read;
+	m_nobility_town_id = 0;
+	t_stack_with_backpack::read_postplacement(map);
+}
+
 VA(0x00732d20, 0x42)
 void t_hero::clear_nobility_town()
 {
@@ -2184,7 +2460,7 @@ void t_hero::store(t_hero_carryover_data& data) const
 	data.set_is_male(is_male());
 	data.set_spellbook(m_known_spells);
 	data.set_use_spellcaster_model(m_uses_spellcaster_model);
-	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_count; ++slot)
+	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_count; enum_incr(slot))
 		data.set_artifact(slot, m_artifacts[slot]);
 
 	std::vector<t_artifact> backpack;

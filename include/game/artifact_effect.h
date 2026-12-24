@@ -510,6 +510,15 @@ namespace t_artifact_prop
 	class t_combined_effect : public t_artifact_effect
 	{
 	public:
+		std::vector<t_artifact_type> const& get_artifacts() const
+		{
+			return m_artifacts;
+		}
+		int get_set() const
+		{
+			return m_set;
+		}
+
 		// What the hero gets from the effects of the set.
 		bool accept_effects(t_artifact_effect_visitor& visitor);
 

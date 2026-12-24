@@ -25,6 +25,7 @@
 #include "town_building.h"
 
 class t_network_message;
+class t_army;
 class t_army_array;
 class t_window;
 enum t_combat_result;
@@ -91,7 +92,19 @@ public:
 	t_ai_town_data_cache* get_ai_town_data_cache() const;
 	int                   get_gold_production() const;
 	int                   get_growth(t_town_building building) const;
+	int                   get_last_treasury_bonus() const
+	{
+		return m_treasury_income >> 8;
+	}
+	t_counted_ptr<t_army> get_last_visiting_army() const
+	{
+		return m_last_visiting_army;
+	}
 	t_town_type           get_library_type(t_town_building building) const;
+	unsigned char         get_mana_vortex_delay() const // in days, until it can be used again
+	{
+		return m_mana_vortex_delay;
+	}
 	int                   get_population(t_creature_type creature);
 	int                   get_population(int dwelling) const;
 	t_creature_type       get_portal_creature() const
@@ -99,7 +112,7 @@ public:
 		return m_portal_creature;
 	}
 	int                   get_portal_population() const;
-	int                   get_tavern_delay() const // in days, until there is a new hero
+	int get_tavern_delay() const // in days, until a hero can be hired again
 	{
 		return m_tavern_delay;
 	}
@@ -116,6 +129,10 @@ public:
 		return m_prisoners;
 	}
 	std::string           get_requirements_text(t_town_building building) const;
+	std::vector<t_skill_type> const& get_school_skills() const
+	{
+		return m_school_skills;
+	}
 	std::vector<t_guild_spell> const& get_spells() const // of the mage guild
 	{
 		return m_spells;
@@ -136,9 +153,13 @@ public:
 	{
 		m_portal_creature = creature;
 	}
-	void set_tavern_delay(int delay)
+	void set_tavern_delay(int days)
 	{
-		m_tavern_delay = delay;
+		m_tavern_delay = days;
+	}
+	void set_visiting_army(t_counted_ptr<t_army> army)
+	{
+		m_last_visiting_army = army;
 	}
 	int  use_portal(int count, int gold_cost);
 	void use_up_mana_vortex();
@@ -204,8 +225,8 @@ private:
 
 	t_owned_ptr<t_ai_town_data_cache> m_ai_data_cache;
 	unsigned char                     m_building_delay; // in days, until the town can build again
-	t_counted_ptr<t_caravan>          m_caravan;
-	int                               m_treasury_income; // of the next day, in parts of 256
+	t_counted_ptr<t_army>             m_last_visiting_army;
+	unsigned int                      m_treasury_income; // of the next day, in parts of 256
 	unsigned char                     m_mana_vortex_delay;
 	int                               m_population[k_dwelling_count]; // of each dwelling, in parts of a creature
 	int                               m_portal_population;

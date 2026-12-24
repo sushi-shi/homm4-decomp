@@ -33,21 +33,23 @@ VA(0x007eaf50, 0x809)
 t_quest_log_window::t_quest_log_window(t_window* parent, t_adventure_frame* frame)
 	: t_window(k_invisible, parent), t_adventure_frame_listener(frame)
 {
-	t_screen_rect         rect;
 	t_bitmap_layer const* layer;
+	t_window*             window;
 	t_button*             button;
 	t_text_window*        text_window;
-	t_screen_rect         parent_rect;
 
 	m_map = frame->get_map();
 	m_bitmaps = k_quest_log_bitmaps.get();
 
+	t_screen_rect  rect;
 	t_screen_point point(0, 0);
 
 	layer = m_bitmaps->find("background");
-	new t_bitmap_layer_window(layer, point, this, true);
+	window = new t_bitmap_layer_window(layer, point, this, true);
 	layer = m_bitmaps->find("title_scroll");
-	new t_bitmap_layer_window(layer, point, this, true);
+	window = new t_bitmap_layer_window(layer, point, this, true);
+
+	t_screen_rect parent_rect;
 
 	parent_rect = get_parent()->get_client_rect();
 	rect = m_bitmaps->get_rect();
@@ -95,11 +97,10 @@ void t_quest_log_window::gather_data()
 		if (tent == 0 || !player.has_key(tent->get_guard_color()))
 			continue;
 
-		t_adventure_object const& object = *tent;
-		t_quest_entry             entry;
+		t_quest_entry entry;
 
-		entry.text = object.get_balloon_help().c_str();
-		entry.position = object.get_position();
+		entry.text = tent->get_name().c_str();
+		entry.position = tent->get_position();
 		m_quests.push_back(entry);
 	}
 }
@@ -112,6 +113,8 @@ void t_quest_log_window::create_quests_windows()
 	t_screen_point          text_offset;
 	t_screen_point          frame_offset;
 	t_screen_point          map_offset;
+	t_screen_point          point(0, 0);
+	t_screen_point          position;
 	t_counted_ptr<t_window> window;
 	t_bitmap_layer*         marker;
 	t_bitmap_layer const*   background;
@@ -136,39 +139,46 @@ void t_quest_log_window::create_quests_windows()
 	frame_offset = layer->get_rect().top_left() - m_bitmaps->find("quest_1")->get_rect().top_left();
 	map_offset = m_bitmaps->find("mini_map")->get_rect().top_left() - m_bitmaps->find("quest_1")->get_rect().top_left();
 
-	for (i = 0; i < m_quests.size() && i < k_visible_quests; i++)
+	i = 0;
+	while (i < m_quests.size() && i < k_visible_quests)
 	{
-		name = format_string("quest_%i", i + 1);
+		i++;
+		name = format_string("quest_%i", i);
+		point = m_bitmaps->find(name)->get_rect().top_left();
+		position = point + background_offset;
+		window = new t_bitmap_layer_window(background, position, this, true);
 
-		t_screen_point point = m_bitmaps->find(name)->get_rect().top_left();
-
-		window = new t_bitmap_layer_window(background, point + background_offset, this, true);
-
+		position = point + text_offset;
 		rect = m_bitmaps->find("quest_text")->get_rect();
 		rect -= m_bitmaps->find("quest_text")->get_rect().top_left();
-		rect += point + text_offset;
+		rect += position;
 
 		t_text_window* text_window = new t_text_window(get_font(20), rect, this, "", t_pixel_24(0, 0, 0), false, false);
 
 		text_window->set_justification(k_justify_center);
 		m_text_windows.push_back(text_window);
 
-		t_screen_point frame_point = point + frame_offset;
-		t_button*      button = new t_button(point + map_offset, this);
+		t_screen_point frame_position;
+		t_screen_point map_position;
+
+		frame_position = point + frame_offset;
+		map_position = point + map_offset;
+
+		t_button* button = new t_button(map_position, this);
 
 		rect = m_bitmaps->find("mini_map")->get_rect();
-		rect = t_screen_rect(0, 0, rect.width(), rect.height());
+		rect -= rect.top_left();
 
 		t_center_map_window* map_window = new t_center_map_window(*m_map, rect, m_frame->get_map_window(), button);
 
 		button->enable(true);
 		button->update_size();
-		button->set_click_handler(add_2nd_argument(bound_handler(*this, &t_quest_log_window::mini_map_clicked), i));
+		button->set_click_handler(add_2nd_argument(bound_handler(*this, &t_quest_log_window::mini_map_clicked), i - 1));
 		m_buttons.push_back(button);
 		m_maps.push_back(map_window);
 
 		layer = m_bitmaps->find("frame");
-		window = new t_bitmap_layer_window(layer, frame_point - layer->get_rect().top_left(), this, true);
+		window = new t_bitmap_layer_window(layer, frame_position - layer->get_rect().top_left(), this, true);
 		window = new t_bitmap_layer_window(marker, t_screen_point(0, 0), map_window, true);
 		m_markers.push_back(window);
 	}
@@ -188,21 +198,23 @@ void t_quest_log_window::create_quests_windows()
 VA(0x007ecca0, 0x1c1)
 void t_quest_log_window::show_quests(int first)
 {
-	int i;
+	int           i = 0;
+	int           quest = first;
+	t_screen_rect rect;
 
 	if (m_quests.size() == 0)
 		return;
 
 	t_center_map_window* map_window = m_maps[0];
 
-	for (i = 0; first + i < m_quests.size() && i < k_visible_quests; i++)
+	while (quest < m_quests.size() && i < k_visible_quests)
 	{
-		m_text_windows[i]->set_text(m_quests[first + i].text);
-		m_maps[i]->set_view_level(m_quests[first + i].position.level);
-
-		t_screen_rect rect = map_window->get_tile_rect(m_quests[first + i].position);
-
+		m_text_windows[i]->set_text(m_quests[quest].text);
+		m_maps[i]->set_view_level(m_quests[quest].position.level);
+		rect = map_window->get_tile_rect(m_quests[quest].position);
 		m_markers[i]->move(rect.top_left());
+		i++;
+		quest++;
 	}
 }
 
@@ -218,5 +230,7 @@ void t_quest_log_window::mini_map_clicked(t_button* button, int index)
 {
 	t_screen_point point = m_map->get_screen_point(m_quests[m_first_quest + index].position);
 
-	m_map->get_map_window()->center_view(point);
+	t_adventure_map_window* map_window = m_map->get_map_window();
+
+	map_window->center_view(point);
 }

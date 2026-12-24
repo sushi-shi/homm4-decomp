@@ -5,8 +5,6 @@
 #ifndef THIEVES_GUILD_WINDOW_H
 #define THIEVES_GUILD_WINDOW_H
 
-#include <list>
-
 #include "adventure_frame_listener.h"
 #include "bitmap_group.h"
 #include "cached_ptr.h"
@@ -14,6 +12,7 @@
 #include "player_color.h"
 #include "screen_point.h"
 #include "window.h"
+#include "window_rect.h"
 
 class t_adventure_frame;
 class t_adventure_map;
@@ -28,18 +27,16 @@ public:
 	virtual void unknown_14(); // the towns have changed
 
 protected:
-	typedef std::list<t_counted_ptr<t_window> > t_bar_list;
-
-	void draw_bar(t_window* parent, t_screen_point point, int value, int maximum, t_player_color color, t_bar_list& bars);
+	void draw_bar(t_window* parent, t_screen_point point, int value, int maximum, t_player_color color, t_window_list& bars);
 	void ok_clicked(t_button* button);
 	void show_army_bars(t_adventure_map& map);
 	void show_income_bars(t_adventure_map& map);
 	void show_town_bars(t_adventure_map& map);
 
 	t_cached_ptr<t_bitmap_group> m_bitmaps;
-	t_bar_list                   m_army_bars;
-	t_bar_list                   m_income_bars;
-	t_bar_list                   m_town_bars;
+	t_window_list                m_army_bars;
+	t_window_list                m_income_bars;
+	t_window_list                m_town_bars;
 };
 
 #endif

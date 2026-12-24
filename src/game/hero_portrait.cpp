@@ -414,7 +414,7 @@ t_cached_ptr<t_bitmap_layer> get_dead_portrait(int size)
 
 	if (!is_found)
 	{
-		portrait_id = g_small_portraits.find("dead");
+		portrait_id = find_hero_portrait("dead");
 		is_found = true;
 	}
 	return get_hero_portrait(portrait_id, size);
@@ -434,8 +434,8 @@ void initialize_available_portraits()
 {
 	DATA(0x00abd6c8)
 	static bool is_initialized = false;
-	int         i;
-	int         j;
+	unsigned int i;
+	unsigned int j;
 
 	if (is_initialized)
 		return;
@@ -449,7 +449,7 @@ void initialize_available_portraits()
 			{
 				if (_stricmp(k_gathering_storm_portraits[i], k_portraits[j].name) == 0)
 				{
-					g_available_portraits.reset(j);
+					g_available_portraits[j] = false;
 					break;
 				}
 			}
@@ -463,7 +463,7 @@ void initialize_available_portraits()
 			{
 				if (_stricmp(k_winds_of_war_portraits[i], k_portraits[j].name) == 0)
 				{
-					g_available_portraits.reset(j);
+					g_available_portraits[j] = false;
 					break;
 				}
 			}

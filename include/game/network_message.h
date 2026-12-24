@@ -77,8 +77,20 @@ enum t_network_message_type
 	k_message_booty_distributed = 50, // followed by the creatures with their artifacts
 	k_message_prisoners = 51,         // followed by the names of the heroes and of the town
 	k_message_gateway_battle = 52, // see gateway_base.h
+	k_message_action_started = 53,        // followed by the number of the action and, except for the first, by the random seed
+	k_message_first_action_received = 54,
+	k_message_begin_move = 55,            // followed by the position
+	k_message_begin_ranged_attack = 56,   // followed by the target
+	k_message_move_to_attack = 57,        // followed by the target, the position and a flag for the way back
 	k_message_cast_spell = 58,
+	k_message_wait = 59,
+	k_message_defend = 60,
+	k_message_auto_combat_on = 61,
+	k_message_auto_combat_off = 62,
 	k_message_retreat = 63,
+	k_message_request_surrender = 64,
+	k_message_surrender_answer = 65,      // followed by a flag
+	k_message_skip_creature_id = 66,
 	k_message_no_retreat = 67      // the other computer player goes on with the combat
 };
 

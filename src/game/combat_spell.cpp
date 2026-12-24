@@ -43,8 +43,8 @@ t_combat_spell::t_combat_spell(t_battlefield& battlefield, t_spell spell) : m_ba
 	m_is_from_artifact = false;
 	m_artifact_slot = k_artifact_slot_none;
 	m_backpack_index = -1;
-	m_cast_spell = spell;
 	m_spell = spell;
+	m_cast_spell = spell;
 	m_caster = battlefield.get_acting_creature();
 	m_artifact_type = k_artifact_none;
 }
@@ -85,11 +85,11 @@ std::string t_combat_spell::get_action_text(bool mirrored) const
 	{
 		if (m_is_from_artifact)
 			return replace_keywords(k_combat_action_mirror_artifact, "%artifact", m_artifact_name);
-		return replace_keywords(k_combat_action_mirror_spell, "%spell", get_short_spell_name(m_spell));
+		return replace_keywords(k_combat_action_mirror_spell, "%spell", get_short_spell_name(m_cast_spell));
 	}
 	if (m_is_from_artifact)
 		return replace_keywords(k_combat_action_use_artifact, "%artifact", m_artifact_name);
-	return replace_keywords(k_combat_action_cast_spell, "%spell", get_short_spell_name(m_spell));
+	return replace_keywords(k_combat_action_cast_spell, "%spell", get_short_spell_name(m_cast_spell));
 }
 
 void t_combat_spell::left_button_down(t_screen_point const& point)
@@ -104,7 +104,7 @@ void t_combat_spell::execute_mirror_spell(t_counted_ptr<t_combat_creature> targe
 VA(0x00612160, 0x1d)
 bool t_combat_spell::can_cast_on(t_combat_creature* target, std::string* reason) const
 {
-	return ::can_cast(*m_caster, m_cast_spell, *target, reason);
+	return ::can_cast(*m_caster, m_spell, *target, reason);
 }
 
 t_mouse_window* t_combat_spell::mouse_move(t_screen_point const& point, std::string& help_text)
@@ -149,7 +149,7 @@ void t_combat_spell::pay_cost()
 	battlefield.get_data_cache().clear_paths();
 	if (!m_is_from_artifact)
 	{
-		int cost = m_caster->get_spell_cost(m_cast_spell);
+		int cost = m_caster->get_spell_cost(m_spell);
 
 		if (m_caster->is_active(k_spell_magic_leech) && cost > 1)
 			battlefield.add_action(new t_magic_leech_action(m_caster, cost / 2), false);
@@ -180,9 +180,9 @@ void t_combat_spell::pay_cost()
 
 		t_spell_charges* charges = dynamic_cast<t_spell_charges*>(effect);
 
-		if (charges != 0 && charges->get_spell() == m_cast_spell)
+		if (charges != 0 && charges->get_spell() == m_spell)
 		{
-			charges->use_spell_points(get_spell_cost(m_cast_spell));
+			charges->use_spell_points(get_spell_cost(m_spell));
 			return;
 		}
 	}
@@ -207,7 +207,7 @@ static void execute_spell_shackle(t_counted_ptr<t_combat_creature> creature, int
 VA(0x00612790, 0xd2)
 void t_combat_spell::play_sound() const
 {
-	t_cached_ptr<t_sound> sound = get_combat_sound(m_cast_spell);
+	t_cached_ptr<t_sound> sound = get_combat_sound(m_spell);
 
 	if (sound != 0)
 		sound->play(get_sound_volume(), false, false);
@@ -253,7 +253,7 @@ void t_combat_spell::net_send_spell(t_spell spell, t_combat_target_list const& t
 			target->write(*message);
 		get_network_manager()->send(window->get_remote_opponent_player_id(), message, false, true);
 	}
-	catch (std::exception&)
+	catch (std::exception& error)
 	{
 	}
 }
@@ -261,7 +261,7 @@ void t_combat_spell::net_send_spell(t_spell spell, t_combat_target_list const& t
 VA(0x00612be0, 0x11)
 void t_combat_spell::net_send_spell(t_combat_target_list const& targets)
 {
-	net_send_spell(m_cast_spell, targets);
+	net_send_spell(m_spell, targets);
 }
 
 DATA(0x00aae300)

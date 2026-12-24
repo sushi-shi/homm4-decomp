@@ -27,7 +27,9 @@ public:
 	                              t_object_subimage_info const*, int>
 		t_const_reverse_iterator;
 
-	virtual ~t_adventure_map_view_cell();
+	virtual ~t_adventure_map_view_cell()
+	{
+	}
 
 	// From the farthest to the nearest.
 	t_object_subimage_info const* object_subimage_begin() const
@@ -46,6 +48,23 @@ public:
 	{
 		return t_const_reverse_iterator(object_subimage_begin());
 	}
+	t_object_subimage_info* object_subimage_begin()
+	{
+		return m_object_subimages->begin();
+	}
+	t_object_subimage_info* object_subimage_end()
+	{
+		return m_object_subimages->end();
+	}
+	t_object_subimage_info* object_subimage_erase(t_object_subimage_info* position)
+	{
+		return m_object_subimages->erase(position);
+	}
+	t_object_subimage_info* object_subimage_insert(t_object_subimage_info* position, t_object_subimage_info info)
+	{
+		return m_object_subimages->insert(position, info);
+	}
+
 	// The numbers of the objects whose shadows reach into the cell.
 	int const* shadow_begin() const
 	{
@@ -55,6 +74,8 @@ public:
 	{
 		return m_shadows->end();
 	}
+	void       shadow_erase(int object_id);
+	int const* shadow_insert(int object_id); // each object is there once
 
 private:
 	t_copy_on_write_ptr<std::vector<t_object_subimage_info> > m_object_subimages;

@@ -266,7 +266,15 @@ public:
 		m_seen_town_boosters.set(building);
 	}
 	void set_to_computer();
-	void set_to_player(bool is_local, bool is_computer, unsigned long network_id)
+	bool get_unknown_e4() const
+	{
+		return m_unknown_e4;
+	}
+	void set_unknown_e4(bool value)
+	{
+		m_unknown_e4 = value;
+	}
+	void set_to_player(bool is_computer, bool is_local, unsigned long network_id)
 	{
 		m_is_local = is_local;
 		m_is_computer = is_computer;

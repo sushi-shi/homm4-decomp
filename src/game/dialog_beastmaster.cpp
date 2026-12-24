@@ -119,17 +119,17 @@ t_dialog_beastmaster::t_dialog_beastmaster(std::vector<t_hero*> const& heroes, t
 	m_hero_window->select_all();
 	m_hero_window->set_handler(bound_handler(*this, &t_dialog_beastmaster::selection_change));
 
-	t_counted_ptr<t_button> held_button; // keeps the last button until the end of the function
+	t_handler_1<t_button*> handler;
 
 	position = m_bitmaps->find("learn_button")->get_rect().top_left() + origin;
 	m_learn_button = new t_button(k_learn_button.get(), position, background, "");
-	m_learn_button->set_click_handler(bound_handler(*this, &t_dialog_beastmaster::learn_clicked));
-	held_button = m_learn_button;
+	handler = bound_handler(*this, &t_dialog_beastmaster::learn_clicked);
+	m_learn_button->set_click_handler(handler);
 	set_help(m_learn_button, help, "learn");
 	position = m_bitmaps->find("close_button")->get_rect().top_left() + origin;
 	button = new t_button(g_ok_button.get(), position, background, "");
-	button->set_click_handler(bound_handler(*this, &t_dialog_beastmaster::close_clicked));
-	held_button = button;
+	handler = bound_handler(*this, &t_dialog_beastmaster::close_clicked);
+	button->set_click_handler(handler);
 	button->add_hotkey(t_key_event(k_key_enter, 0));
 	set_help(button, help, "ok");
 

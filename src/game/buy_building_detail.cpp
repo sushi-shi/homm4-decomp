@@ -63,7 +63,7 @@ t_buy_building_detail::t_buy_building_detail(t_town* town, t_town_building build
 
 	text = k_text_title;
 	text_window = new t_text_window(get_font(text_rect.height()), text_rect, this, text, t_pixel_24(0, 0, 0), false, false);
-	text_window->set_justification(k_justify_center);
+	text_window->set_center_horizontal(true);
 	text_window->set_center_vertical(true);
 	text_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 
@@ -80,18 +80,19 @@ t_buy_building_detail::t_buy_building_detail(t_town* town, t_town_building build
 
 	text_rect = bitmaps->find("structure_name")->get_rect();
 	text_window = new t_text_window(get_font(14), text_rect, this, traits.name.c_str(), t_pixel_24(0, 0, 0), false, false);
-	text_window->set_justification(k_justify_center);
+	text_window->set_center_horizontal(true);
 	text_window->set_center_vertical(true);
 	text_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 
 	layer = bitmaps->find("description");
 	text_rect = layer->get_rect();
 	text_window = new t_text_window(get_font(18), text_rect, this, traits.help_text, t_pixel_24(0, 0, 0), false, false);
-	text_window->set_justification(k_justify_center);
+	text_window->set_center_horizontal(true);
 	text_window->set_center_vertical(true);
 	text_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 
-	int player_number = town->get_map()->get_local_player_number();
+	t_adventure_map* map = town->get_map();
+	int              player_number = map->get_local_player_number();
 
 	layer = bitmaps->find("requirements");
 	if (town->has(building))
@@ -107,7 +108,7 @@ t_buy_building_detail::t_buy_building_detail(t_town* town, t_town_building build
 	else
 		text = town->get_requirements_text(building);
 	text_window = new t_text_window(get_font(19), layer->get_rect(), this, text, t_pixel_24(0, 0, 0), false, false);
-	text_window->set_justification(k_justify_center);
+	text_window->set_center_horizontal(true);
 	text_window->set_center_vertical(true);
 	text_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 
@@ -187,7 +188,7 @@ void t_buy_building_detail::create_material_icons(t_material_array const& cost)
 			text_rect = m_bitmaps->find(format_string("resource_%i_text", number))->get_rect();
 			text_window = new t_text_window(get_font(text_rect.height()), text_rect, this, text, t_pixel_24(0, 0, 0), false,
 			                                false);
-			text_window->set_justification(k_justify_center);
+			text_window->set_center_horizontal(true);
 			number++;
 		}
 	}

@@ -104,7 +104,7 @@ t_dialog_charm::t_dialog_charm(t_creature_array const& diplomacy_creatures, t_cr
 		t_text_window* text_window =
 			new t_text_window(get_font(20), layer->get_rect(), this, text, t_pixel_24(0, 0, 0), false, false);
 
-		text_window->set_justification(k_justify_center);
+		text_window->set_center_horizontal(true);
 		text_window->set_center_vertical(true);
 		text_window->set_drop_shadow(true, t_pixel_24(0, 0, 0));
 	}
@@ -203,7 +203,7 @@ void t_dialog_charm::set_diplomacy(t_window* parent, t_screen_point const& origi
 	rect = m_bitmaps->find("gold_text")->get_rect() - origin;
 	text = format_string("%i", m_diplomacy_cost);
 	text_window = new t_text_window(get_font(rect.height()), rect, parent, text, t_pixel_24(0, 0, 0), false, false);
-	text_window->set_justification(k_justify_center);
+	text_window->set_center_horizontal(true);
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	rect = m_bitmaps->find("diplomacy")->get_rect() - origin;
 	skill.type = k_skill_diplomacy;

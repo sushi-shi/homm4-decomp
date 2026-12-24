@@ -218,7 +218,7 @@ void t_spell_sparks::execute(t_combat_creature& target)
 
 	pay_cost();
 	m_battlefield.set_spell(0);
-	power = target.get_spell_power(m_cast_spell, -1);
+	power = target.get_spell_power(m_spell, -1);
 	cast(m_caster, direction, power, targets, false);
 	iterator = targets.begin();
 	end = targets.end();
@@ -251,20 +251,20 @@ t_mouse_window* t_spell_sparks::mouse_move(t_screen_point const& point, std::str
 	cursor = m_battlefield.get_blocked_cursor();
 	if (creature == 0)
 	{
-		help_text = replace_spell_keywords(k_text_no_enemies, *m_caster, m_cast_spell, 0);
+		help_text = replace_spell_keywords(k_text_no_enemies, *m_caster, m_spell, 0);
 		return cursor;
 	}
 	cursor = m_battlefield.get_spell_cannot_cast_cursor();
-	if (!::can_cast(*m_caster, m_cast_spell, *creature, &help_text))
+	if (!::can_cast(*m_caster, m_spell, *creature, &help_text))
 		return cursor;
 	if (!m_battlefield.get_attack_angle(point, creature, angle))
 	{
-		help_text = replace_spell_keywords(k_text_no_angle, *m_caster, m_cast_spell, creature);
+		help_text = replace_spell_keywords(k_text_no_angle, *m_caster, m_spell, creature);
 		return cursor;
 	}
 	if (angle.path_cost > m_caster->get_combat_movement())
 	{
-		help_text = replace_spell_keywords(k_text_too_far, *m_caster, m_cast_spell, creature);
+		help_text = replace_spell_keywords(k_text_too_far, *m_caster, m_spell, creature);
 		return cursor;
 	}
 
@@ -313,7 +313,7 @@ bool t_spell_sparks::left_click(t_screen_point const& point)
 
 	if (creature == 0)
 		return false;
-	if (!::can_cast(*m_caster, m_cast_spell, *creature, 0))
+	if (!::can_cast(*m_caster, m_spell, *creature, 0))
 		return false;
 
 	t_attack_angle angle;

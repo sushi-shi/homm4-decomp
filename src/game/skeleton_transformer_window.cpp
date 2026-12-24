@@ -82,8 +82,33 @@ static char const* const k_ring_names[3][3] = {
 	{"bottom_left", "bottom", "bottom_right"},
 };
 
+VA(0x0084b6d0, 0x31e)
 static void create_creature_button(t_button* button, t_screen_point& point, std::string const& name,
-                                   t_cached_ptr<t_bitmap_group> bitmaps);
+                                   t_cached_ptr<t_bitmap_group> bitmaps)
+{
+	t_screen_rect         window_rect;
+	t_bitmap_layer const* layer = bitmaps->find(name);
+	t_screen_rect         rect = layer->get_rect();
+	t_window*             window;
+
+	window_rect = t_screen_rect(0, 0, 0, 0);
+	window = new t_window(window_rect, t_window::k_invisible, button);
+	new t_bitmap_layer_window(layer, -rect.top_left(), window, true);
+	window->set_size_from_children();
+	button->set_released_image(window);
+
+	layer = bitmaps->find(name + "_highlight");
+	window = new t_window(window_rect, t_window::k_invisible, button);
+	new t_bitmap_layer_window(layer, -rect.top_left(), window, true);
+	window->set_size_from_children();
+	button->set_pressed_image(window);
+
+	layer = bitmaps->find(name + "_disabled");
+	window = new t_window(window_rect, t_window::k_invisible, button);
+	new t_bitmap_layer_window(layer, -rect.top_left(), window, true);
+	window->set_size_from_children();
+	button->set_disabled_image(window);
+}
 
 VA(0x0084ac40, 0xa84)
 t_creature_select_array_window::t_creature_select_array_window(t_screen_rect const& rect, t_creature_array* army,
@@ -162,34 +187,6 @@ t_creature_select_array_window::t_creature_select_array_window(t_screen_rect con
 		items.push_back(*item);
 	}
 	set_size_from_children();
-}
-
-VA(0x0084b6d0, 0x31e)
-static void create_creature_button(t_button* button, t_screen_point& point, std::string const& name,
-                                   t_cached_ptr<t_bitmap_group> bitmaps)
-{
-	t_screen_rect         window_rect;
-	t_bitmap_layer const* layer = bitmaps->find(name);
-	t_screen_rect         rect = layer->get_rect();
-	t_window*             window;
-
-	window_rect = t_screen_rect(0, 0, 0, 0);
-	window = new t_window(window_rect, t_window::k_invisible, button);
-	new t_bitmap_layer_window(layer, -rect.top_left(), window, true);
-	window->set_size_from_children();
-	button->set_released_image(window);
-
-	layer = bitmaps->find(name + "_highlight");
-	window = new t_window(window_rect, t_window::k_invisible, button);
-	new t_bitmap_layer_window(layer, -rect.top_left(), window, true);
-	window->set_size_from_children();
-	button->set_pressed_image(window);
-
-	layer = bitmaps->find(name + "_disabled");
-	window = new t_window(window_rect, t_window::k_invisible, button);
-	new t_bitmap_layer_window(layer, -rect.top_left(), window, true);
-	window->set_size_from_children();
-	button->set_disabled_image(window);
 }
 
 VA(0x0084bab0, 0xe07)

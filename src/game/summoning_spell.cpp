@@ -155,7 +155,7 @@ bool t_summoning_spell::begin_casting()
 			return false;
 		}
 	}
-	battlefield.begin_spell(m_creature);
+	m_battlefield.begin_spell(m_creature);
 	return true;
 }
 
@@ -351,9 +351,8 @@ double t_summon_phantom::ai_weight(t_combat_creature const& target) const
 			value = ranged_value;
 	}
 
-	double factor = get_friendly_weighing_factor(m_battlefield, m_caster->get_controller());
-
-	return power * value / target.get_hit_points() * factor * 0.5;
+	return power * value / target.get_hit_points() * get_friendly_weighing_factor(m_battlefield, m_caster->get_controller())
+	       * 0.5;
 }
 
 VA(0x0087cfb0, 0x91)

@@ -125,6 +125,7 @@ void t_window::init(t_screen_rect const& rect)
 VA(0x0071eb70, 0x1d3)
 void t_window::open(t_screen_rect const& rect, t_window* parent)
 {
+	assert(!is_open());
 	if (is_open())
 		return;
 

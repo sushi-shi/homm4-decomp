@@ -258,9 +258,8 @@ void t_creature_bank::activate_trigger(t_army* army, t_adv_map_point const& poin
 	if (is_human)
 	{
 		t_skill_mastery level = get_information_level();
-		bool            approximate = level < k_mastery_advanced;
 
-		replacer.add_creatures(*this, approximate);
+		replacer.add_creatures(*this, level < k_mastery_advanced);
 		text = replacer(get_text("initial"));
 
 		t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(0);
@@ -268,7 +267,7 @@ void t_creature_bank::activate_trigger(t_army* army, t_adv_map_point const& poin
 		if (level >= k_mastery_expert)
 			text += "  " + get_outcome_text(*this);
 		dialog->set_text(text, k_justify_center);
-		dialog->add_creatures(*this, approximate);
+		dialog->add_creatures(*this, level < k_mastery_advanced);
 		dialog->add_cancel_button();
 		dialog->add_ok_button();
 		dialog->set_default_result(0);
@@ -284,8 +283,9 @@ void t_creature_bank::activate_trigger(t_army* army, t_adv_map_point const& poin
 			play_music(music);
 	}
 
-	t_counted_ptr<t_combat_context_adv_object> context = new t_combat_context_adv_object(army, this, point, 0, 0);
+	t_counted_ptr<t_combat_context_adv_object> context;
 
+	context = new t_combat_context_adv_object(army, this, point, 0, 0);
 	run_combat(*context, false, false);
 }
 

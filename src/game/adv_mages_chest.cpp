@@ -48,8 +48,10 @@ void t_adv_mages_chest::activate_trigger(t_army* army, t_adv_map_point const& po
 		army->add(artifact);
 
 		std::string                                text;
-		// Not used. Evidence: this function clears it at +0x68 of the frame and gives it an exception state of its own (7)
-		// between text and icon; the debug build calls a constructor and a destructor there.
+		// Dead in retail (never used):
+		//
+		// Evidence: this function clears it at +0x68 of the frame and gives it an exception state of its own (7) between
+		// text and icon; the debug build calls a constructor and a destructor there.
 		t_counted_ptr<t_bitmap_layer_cache_window> window;
 		t_cached_ptr<t_bitmap_layer>               icon = get_icon(m_artifact);
 		t_basic_dialog*                            dialog = new t_basic_dialog(0);
@@ -82,7 +84,7 @@ void t_adv_mages_chest::initialize(t_adventure_map& map)
 
 bool t_adv_mages_chest::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
 {
-	m_artifact = static_cast<t_artifact_type>(get<int>(stream));
+	m_artifact = get<t_artifact_type>(stream);
 	return true;
 }
 
@@ -130,7 +132,7 @@ VA(0x00444740, 0x4b)
 bool t_adv_shipwreck_survivor::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
 {
 	if (version > 0)
-		m_artifact = static_cast<t_artifact_type>(get<int>(stream));
+		m_artifact = get<t_artifact_type>(stream);
 	return true;
 }
 

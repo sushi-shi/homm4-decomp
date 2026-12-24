@@ -180,7 +180,7 @@ public:
 	void                    update_army();
 	bool                    update_army(t_army* army);
 	void                    update_buttons();
-	void                    update_materials();
+	void                    update_funds();
 	void                    update_towns();
 
 protected:
@@ -216,8 +216,9 @@ protected:
 	void        load_game();
 	void        materials_cheat();
 	void        net_adventure_event(t_counted_ptr<t_network_message> message);
+	void        net_async_disconnected(long reason);
+	void        net_async_drop_player(unsigned long player_id);
 	void        net_connection_lost();
-	void        net_disconnected(long reason);
 	void        net_drop(char const* text);
 	void        net_drop_player(unsigned long player_id);
 	void        net_game_over(t_counted_ptr<t_network_message> message);

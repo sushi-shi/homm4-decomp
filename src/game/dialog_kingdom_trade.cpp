@@ -232,13 +232,6 @@ void t_dialog_kingdom_trade::show_material_amount()
 	m_give_icon->set_bitmap(layer, true);
 }
 
-VA(0x006bebc0, 0x13)
-void t_dialog_kingdom_trade::unknown_10()
-{
-	if (is_open())
-		show_material_amount();
-}
-
 VA(0x006be9c0, 0x92)
 void t_dialog_kingdom_trade::scrollbar_move(t_scrollbar* scrollbar, int position)
 {
@@ -288,6 +281,13 @@ VA(0x006beba0, 0x15)
 void t_dialog_kingdom_trade::max_clicked(t_button* button)
 {
 	m_scrollbar->set_position(m_maximum);
+}
+
+VA(0x006bebc0, 0x13)
+void t_dialog_kingdom_trade::unknown_10()
+{
+	if (is_open())
+		show_material_amount();
 }
 
 void t_dialog_kingdom_trade::close_click(t_button* button)

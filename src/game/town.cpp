@@ -3180,7 +3180,7 @@ void t_town::pathing_destination_query(t_adventure_path_point const& point, t_ad
 	if (!has(k_building_shipyard))
 		return;
 
-	t_path_search_type type = finder.get_search_type();
+	t_path_search_type type = finder.get_path_type();
 
 	if (type == k_path_search_7)
 	{

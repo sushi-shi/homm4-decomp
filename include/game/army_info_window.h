@@ -38,10 +38,7 @@ public:
 
 protected:
 	void army_select(t_creature_info_window* window, int slot);
-	void close_click(t_button* button)
-	{
-		close(true);
-	}
+	void close_click(t_button* button);
 	void create_buttons();
 	void create_icons();
 	void create_text_windows();

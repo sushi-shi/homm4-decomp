@@ -66,6 +66,12 @@ void t_basic_dialog::add_button(t_button* button)
 	m_buttons.push_back(button);
 }
 
+// Dead in retail (never called).
+void t_basic_dialog::close_click(t_button* button)
+{
+	close(true);
+}
+
 VA(0x005582d0, 0x11)
 void t_basic_dialog::close_click_result(t_button* button, int result)
 {
@@ -480,6 +486,14 @@ static t_window_background* create_text_background(t_screen_rect const& rect, t_
 	return result;
 }
 
+// Dead in retail (never called).
+void t_basic_dialog::set_font(t_cached_ptr<t_font> font)
+{
+	m_font = font;
+	if (m_text != 0)
+		m_text->set_font(font);
+}
+
 VA(0x00559760, 0x393)
 void t_basic_dialog::set_text(std::string const& text, t_justification justification)
 {
@@ -504,6 +518,23 @@ void t_basic_dialog::set_text(std::string const& text, t_justification justifica
 	}
 	else
 		m_text->set_text(text.c_str());
+}
+
+// Dead in retail (never called).
+void t_basic_dialog::set_color(t_pixel_24 color)
+{
+	m_color = color;
+	if (m_text != 0)
+		m_text->set_color(m_color);
+}
+
+// Dead in retail (never called).
+void t_basic_dialog::set_drop_shadow(bool enabled, t_pixel_24 color)
+{
+	m_has_drop_shadow = enabled;
+	m_drop_shadow_color = color;
+	if (m_text != 0)
+		m_text->set_drop_shadow(enabled, color);
 }
 
 VA(0x00559b00, 0x299)
@@ -730,8 +761,8 @@ void t_basic_dialog::add_hit_points(int amount, bool is_percentage)
 VA(0x0055c300, 0x448)
 void t_basic_dialog::add_artifact(t_artifact const& artifact, int count, bool show_frame)
 {
-	t_counted_ptr<t_window> icon;
-	std::string             name;
+	t_counted_ptr<t_artifact_icon> icon;
+	std::string                    name;
 
 	if (count == 1)
 		name = artifact.get_name(false);

@@ -52,7 +52,7 @@ void t_flotsam::activate_trigger(t_army* army, t_adv_map_point const& point, t_d
 		dialog->add_materials(materials, true);
 		dialog->set_text(text, k_justify_center);
 		dialog->add_ok_button();
-		frame->update_materials();
+		frame->update_funds();
 		dialog->set_title(get_name());
 		dialog->open(get_dialog_bottom(point), true, k_align_bottom, false);
 

@@ -32,10 +32,10 @@ KINDS = {
     "number for an enum": "a case or a comparison with a bare number although the other side is an enum",
     "enum kept as int": "an int that receives a value of an enum",
     "bare number": "3 or more, outside of constants, tables and enums",
-    "static_cast": "",
+    "needless cast": "to the type that the value has already, or a step of an enum without enum_add or enum_incr",
     "reinterpret_cast": "",
     "const_cast": "",
-    "C cast": "(type)x and type(x)",
+    "C cast": "(type)x",
     "placeholder": "a declaration whose name says that its meaning is not known",
     "same class twice": "a class of this name with a body in several files",
     "same enum twice": "two enumerators of these names in another enum too",
@@ -91,7 +91,46 @@ def several(rows: list[tuple], what) -> list[list[tuple]]:
     return [list(group.values()) for group in groups.values() if len(group) > 1]
 
 
+def claimed(file: str, line: int) -> bool:
+    """The declaration has an address of its own in the game: a claim stands right above it."""
+    return line > 1 and re.match(r"\s*(VA|DATA)\(", scan.texts()[ROOT / file].split("\n")[line - 2]) is not None
+
+
+def known() -> set[str]:
+    """`class::function` for every function of the debug build, constructors as `class::class`, others as `unit::function`."""
+    operators = {"?4": "=", "?5": ">>", "?6": "<<", "?8": "==", "?9": "!=", "?R": "()", "?Y": "+=", "?Z": "-="}
+    found = set()
+    for table in ("shapes.tsv", "functions.tsv"):
+        for row in tsv.read(tables.SYMBOLS / table):
+            if parts := re.match(r"\?(\?[0-9A-Z]|\w+@)(?:(?:\?\$)?(\w+)@)?", row["name"]):
+                name, owner = parts[1], parts[2] or row["unit"]
+                found.add(f"{owner}::" + (owner if name == "?0" else "~" + owner if name == "?1" else
+                                          "operator" + operators[name] if name in operators else name.strip("@")))
+    return found
+
+
+def written(sites: dict[str, list]) -> None:
+    """Leaves out the copy functions that the debug build has as ordinary functions of a source: the original wrote them out."""
+    ordinary = set()
+    for row in tsv.read(tables.SYMBOLS / "shapes.tsv"):
+        if row["kind"] == "ordinary" and (parts := re.match(r"\?\?([04])(\w+)@@", row["name"])):
+            ordinary.add((parts[1], parts[2]))
+
+    def original(detail: str, text: str) -> bool:
+        name = re.search(r"(\w+)::(?:\1|operator=)\(", text)
+        return name is not None and ("4" if detail == "assignment operator" else "0", name[1]) in ordinary
+
+    sites["compiler expansion"] = [site for site in sites["compiler expansion"] if not original(site[0], site[3])]
+
+
 def twice(records: dict[str, list], sites: dict[str, list]) -> None:
+    ours = known()
+
+    def original(row: tuple) -> bool:
+        """The game or the debug build has this copy, so the original wrote it twice as well."""
+        owner, _, name = re.sub(r"<.*?>", "", row[0]).rpartition("::")
+        return claimed(row[2], row[3]) or f"{owner.split('::')[-1].strip('-') or Path(row[2]).stem}::{name}" in ours
+
     def add(kind: str, detail: str, group: list[tuple]) -> None:
         files = ", ".join(sorted({f"{Path(file).name}:{line}" for _, _, file, line in group}))
         for name, _, file, line in sorted(group, key=lambda row: row[2:])[1:]:
@@ -109,13 +148,19 @@ def twice(records: dict[str, list], sites: dict[str, list]) -> None:
             if len({name for name, _ in json.loads(one[1])} & {name for name, _ in json.loads(other[1])}) > 1:
                 add("same enum twice", "", [one, other])
     for group in several(records["constant"], lambda row: (row[0].split("::")[-1], row[1]) if "version" not in row[0] else None):
+        if all(claimed(*row[2:]) for row in group):
+            continue
         add("same constant twice", "text" if '"' in group[0][1] else "value", group)
     for group in several(records["table"], lambda row: row[1]):
+        if all(claimed(*row[2:]) for row in group):
+            continue
         add("same table twice", "", group)
     for group in several(records["function"], lambda row: row[1] if row[1].count(" ") >= 14 else None):
         owners, names = zip(*(re.sub(r"<.*?>", "", row[0]).rpartition("::")[::2] for row in group))
-        if len(set(zip(owners, names))) == 1 and owners[0] not in ("", "-"):
+        if len(set(zip(owners, names))) == 1 and (owners[0] not in ("", "-") or len({row[2] for row in group}) == 1):
             continue                                        # overloads, for const and not const above all
+        if all(map(original, group)):
+            continue
         free = all(owner in ("", "-") for owner in owners)
         add("same function twice", ("free" if free else "member") + (", same name" if len(set(names)) == 1 else ""), group)
     sites["declared in a source"] += [("variable" if "extern" in text and "(" not in text else "function", file, line, name)
@@ -160,6 +205,7 @@ def proven(sites: dict[str, list]) -> None:
 
 def measure(names: list[str]) -> tuple[dict[str, list], list[str]]:
     sites, records, errors = scan.gather(names)
+    written(sites)
     twice(records, sites)
     proven(sites)
     for path in dict.fromkeys(path for name in names for path in scan.owners()[name]):

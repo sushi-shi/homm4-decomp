@@ -106,13 +106,18 @@ static bool is_better(t_ai_area_target const& left, t_ai_area_target const& righ
 static void insert_target(t_ai_area_target_list& targets, t_ai_area_target const& target, bool defender)
 {
 	t_ai_area_target_list::iterator iterator = targets.begin();
+	t_ai_area_target_list::iterator old;
 
 	while (iterator != targets.end())
 	{
 		if (is_better(*iterator, target, defender))
 			return;
 		if (is_better(target, *iterator, defender))
-			targets.erase(iterator++);
+		{
+			old = iterator;
+			++iterator;
+			targets.erase(old);
+		}
 		else
 			++iterator;
 	}
@@ -132,6 +137,7 @@ void t_area_spell::evaluate_target(t_map_point_2d const& position, t_ai_area_tar
 		return;
 
 	t_combat_creature_list::iterator iterator = target.creatures.begin();
+	t_combat_creature_list::iterator end = target.creatures.end(); // not used
 
 	target.value = 0.0;
 	for (; iterator != target.creatures.end(); iterator++)
@@ -199,6 +205,7 @@ void t_area_spell::evaluate_targets(t_ai_area_target_list& targets) const
 {
 	t_battlefield&                   battlefield = m_battlefield;
 	t_combat_creature_list::iterator end = battlefield.creatures_end();
+	t_combat_creature_list::iterator other;
 	t_combat_creature_list::iterator iterator = battlefield.creatures_begin();
 
 	for (; iterator != end; ++iterator)
@@ -215,14 +222,11 @@ void t_area_spell::evaluate_targets(t_ai_area_target_list& targets) const
 
 			position = creature->get_footprint_center() >> 4;
 
-			t_map_point_2d start = m_caster->get_footprint_center();
-
-			position = creature->get_impact_point(start >> 4, position);
+			position = creature->get_impact_point(get_cell(m_caster->get_footprint_center()), position);
 			evaluate_target(position, targets);
 		}
 
-		t_combat_creature_list::iterator other = iterator;
-
+		other = iterator;
 		for (++other; other != end; ++other)
 		{
 			t_combat_creature* other_creature = *other;
@@ -349,6 +353,7 @@ void t_area_spell::launch(t_missile_type type, t_counted_ptr<t_combat_creature> 
 	t_map_point_2d                                                cell;
 	t_combat_creature_list                                        targets;
 	t_combat_creature_list::iterator                              iterator;
+	t_combat_creature_list::iterator                              list_end;
 	t_ranged_result                                               result;
 	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_2);
 
@@ -360,7 +365,9 @@ void t_area_spell::launch(t_missile_type type, t_counted_ptr<t_combat_creature> 
 	if (creature != 0)
 		position = creature->get_impact_point(cell, position);
 	targets = get_targets(caster, position);
-	for (iterator = targets.begin(); iterator != targets.end(); iterator++)
+	iterator = targets.begin();
+	list_end = targets.end(); // not used
+	for (; iterator != targets.end(); iterator++)
 		m_battlefield.preload_flinch(**iterator);
 	end.row = position.row;
 	end.column = position.column;
@@ -684,10 +691,11 @@ void t_armageddon::execute(t_combat_creature& target)
 	m_releaser.display_action_message(message);
 	for (; iterator != end; iterator++)
 	{
-		if (!can_affect(*m_caster, m_spell, **iterator))
-			continue;
-		position = (*iterator)->get_footprint_center() >> 4;
-		m_releaser.add(position);
+		if (can_affect(*m_caster, m_spell, **iterator))
+		{
+			position = get_cell((*iterator)->get_footprint_center());
+			m_releaser.add(position);
+		}
 	}
 	play_sound();
 	m_releaser.start();
@@ -715,7 +723,7 @@ t_combat_spell::t_action_list t_armageddon::generate_combat_ai_action_list(t_com
 VA(0x00719130, 0x1b4)
 void t_armageddon::impact(t_counted_ptr<t_combat_creature> attacker, t_map_point_2d position, bool mirrored)
 {
-	t_map_point_2d     cell = position >> 4;
+	t_map_point_2d     cell = get_cell(position);
 	t_combat_creature* creature = m_battlefield.get_creature(cell);
 	int                power = attacker->get_spell_power(m_spell, -1);
 
@@ -742,11 +750,13 @@ void t_fireball_releaser::set(t_armageddon* spell)
 VA(0x00719380, 0x33e)
 void t_fireball_releaser::on_idle()
 {
+	int                                                           count = 1;
+	t_map_point_2d                                                target;
 	t_handler_2<t_counted_ptr<t_combat_creature>, t_map_point_2d> handler;
 	t_map_point_3d                                                end;
 	t_map_point_3d                                                start;
 	t_map_point_3d                                                offset;
-	double                                                        distance = 640.0;
+	float                                                         distance = 640.0;
 	double                                                        angle = k_pi;
 	double                                                        elevation = k_pi * 0.25;
 
@@ -755,24 +765,22 @@ void t_fireball_releaser::on_idle()
 	offset.height = sin(elevation) * distance;
 	handler = add_3rd_argument(bound_handler(*m_spell, &t_armageddon::impact), false);
 
-	int count = 0;
-
-	do
+	while (count-- != 0)
 	{
 		int index = random(m_targets.size());
 
-		t_map_point_2d target = m_targets[index];
-		m_targets.erase(&m_targets[index]);
+		target = m_targets[index];
+		m_targets.erase(m_targets.begin() + index);
 		end = m_battlefield.get_cell_center(target);
 		start = compute_origin(end, offset);
-		m_battlefield.launch_missile(k_missile_armageddon, *m_spell->get_caster(), start, end, handler, m_message);
+		m_battlefield.launch_missile(k_missile_armageddon, *m_spell->get_caster(), start, end, handler, get_action_message());
 		if (m_targets.size() == 0)
 		{
 			animation_ended();
 			suspend_idle_processing();
 			return;
 		}
-	} while (count-- != 0);
+	}
 }
 
 VA(0x007196c0, 0x162)

@@ -23,7 +23,6 @@
 
 #include "va.h"
 
-extern t_button_cache const k_close_button;
 extern t_button_cache const k_learn_button;
 
 static int const k_maximum_primary_skills = 5;

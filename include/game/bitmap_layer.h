@@ -53,7 +53,7 @@ public:
 	}
 	void draw_to(t_screen_rect rect, t_abstract_bitmap<unsigned short>& bitmap) const
 	{
-		draw(rect, bitmap, rect.top_left());
+		draw(rect, bitmap, t_screen_point(0, 0));
 	}
 	// An opacity of 15 covers what is there.
 	void draw_to(t_screen_rect rect, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point, int opacity) const

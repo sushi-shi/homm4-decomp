@@ -25,8 +25,6 @@
 
 #include "va.h"
 
-extern t_external_string const k_choose_lord_title;
-
 DATA(0x00ab8d30)
 t_external_string const k_choose_lord_title("choose_lord.title");
 DATA(0x00ab8d18)

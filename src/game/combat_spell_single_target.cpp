@@ -2270,11 +2270,6 @@ struct t_potion_spell_data
 };
 }
 
-inline t_map_point_2d get_cell(t_map_point_2d const& position)
-{
-	return position >> 4;
-}
-
 namespace
 {
 VA(0x0061acf0, 0x1a3)

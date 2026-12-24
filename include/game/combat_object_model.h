@@ -13,6 +13,7 @@ class t_combat_object_model_24 : public t_combat_object_model_base, public t_ima
 {
 public:
 	bool read(std::streambuf& stream);
+	bool write(std::streambuf& stream) const;
 };
 
 #endif

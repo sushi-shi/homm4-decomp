@@ -31,7 +31,7 @@ namespace
 	int const k_production[k_material_count] = { 1000, 10, 10, 5, 5, 5, 5 };
 
 	DATA(0x00a874fc)
-	char const* const k_model_names[k_material_count] =
+	char const* k_model_names[k_material_count] =
 	{
 		"",
 		"mine.weekly.woodcutters_cottage",
@@ -244,7 +244,7 @@ VA(0x008cd090, 0xfb)
 void t_random_weekly_generator::place(t_adventure_map& map, t_adv_map_point const& point)
 {
 	t_counted_ptr<t_weekly_generator> generator;
-	t_material                        material = static_cast<t_material>(random(k_wood, k_gems));
+	t_material                        material = random(k_wood, k_gems);
 
 	generator = new t_weekly_generator(material, get_player_color());
 	copy_events(*generator, *this);

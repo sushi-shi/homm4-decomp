@@ -655,7 +655,7 @@ static t_artifact_effect* get_combined_effect(int set)
 {
 	t_effect<t_combined_effect, k_artifact_effect_combined>* result =
 		new t_effect<t_combined_effect, k_artifact_effect_combined>;
-	t_artifact_effect_list            effects; // not used
+	t_artifact_effect_list            effects; // Dead in retail (never used)
 	std::vector<t_artifact_type>      artifacts;
 	t_artifact_trait<t_artifact_type> trait;
 

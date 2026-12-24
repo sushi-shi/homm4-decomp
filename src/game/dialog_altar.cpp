@@ -160,7 +160,9 @@ void t_dialog_altar::close_click(t_button* button)
 	{
 		for (t_skill_type type = k_skill_tactics; type < k_skill_type_count; enum_incr(type))
 		{
-			if (get_primary_skill(type) != m_skill)
+			t_skill_type primary = get_primary_skill(type);
+
+			if (primary != m_skill)
 				continue;
 
 			t_skill_mastery mastery = m_hero->get_skill(type);
@@ -190,7 +192,7 @@ void t_dialog_altar::close_click(t_button* button)
 	}
 	if (skills.empty())
 		skills = all_skills;
-	index = random(skills.size());
+	index = random(0, skills.size() - 1);
 
 	std::vector<t_hero*> heroes;
 

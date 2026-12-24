@@ -5,7 +5,6 @@
 #include <algorithm>
 #include <bitset>
 #include <functional>
-#include <iostream>
 #include <limits>
 #include <math.h>
 
@@ -97,8 +96,6 @@ double const k_wander_angle = k_pi * 0.49f;
 DATA(0x00a98208)
 double const k_direction_angles[] = { k_pi,          k_three_quarters_pi, k_half_pi, k_quarter_pi, 0, -k_quarter_pi, -k_half_pi,
 	                                  -k_three_quarters_pi, -k_pi };
-
-float const k_danger_limit = 0.95f; // no army goes where it is this dangerous
 
 int const k_caravan_movement = 3000; // of a caravan in a day
 
@@ -1257,11 +1254,11 @@ float t_adventure_ai::calculate_value_of_location(t_adv_map_point const& point)
 
 	if (ignore_pathing_danger())
 	{
-		if (danger < k_danger_limit)
+		if (danger < 0.95f)
 			return m_value_map[value_index] * k_value_scale / data.move_cost;
 		return 0;
 	}
-	if (total_danger >= k_danger_limit)
+	if (total_danger >= 0.95f)
 		return 0;
 
 	float loss = total_danger * m_army_value;
@@ -1316,7 +1313,7 @@ bool t_adventure_ai::choose_destination(int movement, t_adv_map_point& destinati
 		float                        danger = (*m_danger_map)[index];
 		t_adventure_path_data const& data = m_path_finder.get_existing_data(destination);
 
-		m_log << format_string("Picked: (%d,%d,%d)-MC:%d V:%.2f DV:%.2f MDV:%.2f\n", destination.row, destination.column,
+		m_log << format_string("Picked: (%d,%d,%d) - MC:%d V:%.2f DV:%.2f MDV:%.2f\n", destination.row, destination.column,
 		                       destination.level, data.move_cost, value, danger, data.danger);
 		m_log.flush();
 	}
@@ -1370,7 +1367,7 @@ void t_adventure_ai::find_potential_destinations(std::vector<t_adv_map_point>& d
 			t_adventure_tile const& tile = m_map.get_adv_tile(point);
 			float                   danger = (*m_danger_map)[map_index];
 			float                   total_danger = danger + data.danger;
-			bool                    is_dangerous = total_danger > k_danger_limit;
+			bool                    is_dangerous = total_danger > 0.95f;
 			bool                    is_trigger = tile.is_trigger(point.on_bridge);
 
 			if (!is_trigger && (seeks_safety && !is_dangerous || m_is_in_danger && danger < 1.0f) && !m_has_single_threat)
@@ -1413,7 +1410,7 @@ void t_adventure_ai::find_potential_destinations(std::vector<t_adv_map_point>& d
 			{
 				t_ai_town_data_cache* town_data = town->get_ai_town_data_cache();
 
-				if (impending_defeat() || town_data->is_threatened() && town_data->get_value_drop() >= k_danger_limit)
+				if (impending_defeat() || town_data->is_threatened() && town_data->get_value_drop() >= 0.95f)
 				{
 					m_urgent_destinations.push_back(point);
 					destinations.push_back(point);
@@ -1438,7 +1435,7 @@ void t_adventure_ai::find_potential_destinations(std::vector<t_adv_map_point>& d
 			}
 			if (m_is_logging)
 			{
-				m_log << format_string("  (%3d,%3d,%3d)-V:%.2f ", point.row, point.column, point.level, data.value);
+				m_log << format_string("  (%3d,%3d,%3d) - V:%.2f ", point.row, point.column, point.level, data.value);
 				if (data.barrier != 0)
 					m_log << format_string("BV:%.2f ", data.barrier);
 				if (total_danger != 0)
@@ -1692,7 +1689,7 @@ void t_adventure_ai::trim_path(t_adv_map_point const& destination)
 				{
 					m_army_data->set_sleeping(true);
 					if (m_is_logging)
-						m_log << "Sleeping-1 step danger";
+						m_log << "Sleeping - 1 step danger";
 				}
 				return;
 			}
@@ -1738,7 +1735,7 @@ void t_adventure_ai::apply_trim(int step, int last_step, t_adv_map_point const& 
 		{
 			m_army_data->set_sleeping(true);
 			if (m_is_logging)
-				m_log << "Sleep-(No safe step)\n";
+				m_log << "Sleep - (No safe step)\n";
 			return;
 		}
 	}
@@ -2644,7 +2641,7 @@ bool t_adventure_ai::consider_alternate_destinations(bool enemies_changed)
 	int   index = get_map_index(m_map, m_army->get_position());
 	float danger = (*m_danger_map)[index];
 
-	if (danger >= k_danger_limit)
+	if (danger >= 0.95f)
 		return false;
 
 	float value = 0;
@@ -2675,7 +2672,7 @@ int t_adventure_ai::calculate_value_of_alt_location(t_adv_map_point const& point
 	float danger = (*m_danger_map)[danger_index];
 	float total_danger = danger + data.danger;
 
-	if (total_danger >= k_danger_limit)
+	if (total_danger >= 0.95f)
 		return -1;
 
 	float loss = total_danger * m_army_value;
@@ -2937,10 +2934,10 @@ void t_adventure_ai::set_current_army(t_creature_array* army, bool build_map)
 		build_danger_map();
 	}
 	m_current_danger = (*m_danger_map)[m_position_index];
-	m_is_in_danger = m_current_danger >= k_danger_limit;
+	m_is_in_danger = m_current_danger >= 0.95f;
 	if (m_is_logging)
 	{
-		m_log << format_string("< (%3d,%3d,%3d)-#%d (MPs: %d)>\n", m_position.row, m_position.column, m_position.level,
+		m_log << format_string("< (%3d,%3d,%3d) - #%d (MPs: %d)>\n", m_position.row, m_position.column, m_position.level,
 		                       m_move_number, m_army->get_movement());
 		m_log.flush();
 	}

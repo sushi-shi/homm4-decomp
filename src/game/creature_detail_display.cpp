@@ -31,7 +31,7 @@ extern t_external_string const k_text_spell_points;
 DATA(0x00ab0bf0)
 extern t_external_string const k_text_hero_level("hero_level.dialog");
 DATA(0x00ab0bd8)
-static t_external_string const k_text_movement("movement.dialog");
+extern t_external_string const k_text_movement("movement.dialog");
 
 namespace
 {

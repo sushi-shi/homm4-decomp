@@ -2620,7 +2620,7 @@ static void clear_danger(t_adventure_map& map)
 {
 	int                  size = map.get_size();
 	int                  level_count = map.get_num_levels();
-	t_level_map_point_2d point;
+	t_adv_map_point      point;
 
 	for (point.level = 0; point.level < level_count; point.level++)
 	{
@@ -3339,6 +3339,7 @@ std::string t_adventure_map::get_random_name(t_qualified_adv_object_type const& 
 
 	t_bool_array& used = m_used_names[index];
 
+	assert(used.size() <= names.size());
 	if (used.size() < names.size())
 		used.resize(names.size());
 
@@ -3368,6 +3369,7 @@ std::string t_adventure_map::get_random_name(t_qualified_adv_object_type const& 
 			return *name;
 		}
 	}
+	assert(false);
 	return get_string(type, "name");
 }
 
@@ -3644,20 +3646,24 @@ void t_adventure_map::calculate_ferry_groups() const
 
 		t_ferry_group             group;
 		int                       size = get_size();
-		t_bool_array              tested(size * size, false);
+		t_bool_array              tested;
+
+		tested.resize(size * size, false);
+
+		t_level_map_point_2d      point;
 		t_level_map_point_2d_list points;
-		t_point_map::iterator     i;
 
 		calculate_ferry_groups_add_ferry(ferry->first.get(), points, tested, group_number, group, ferry_points);
 		while (!points.empty())
 		{
-			t_level_map_point_2d point = points.front();
-
+			point = points.front();
 			points.pop_front();
 			assert(is_valid(point) && is_ocean(point));
 			if (!is_valid(point) || !is_ocean(point))
 				continue;
-			i = point_ferries.find(point);
+
+			t_point_map::iterator i = point_ferries.find(point);
+
 			while (i != point_ferries.end() && i->first == point)
 			{
 				calculate_ferry_groups_add_ferry(i->second, points, tested, group_number, group, ferry_points);
@@ -3681,7 +3687,7 @@ void t_adventure_map::calculate_ferry_groups() const
 VA(0x004dba40, 0x1b7)
 void t_adventure_map::add_gateway(t_counted_ptr<t_gateway> const& gateway)
 {
-	int type = gateway->get_major_subtype();
+	int type = gateway->get_gateway_type();
 
 	if (type < 0 || type >= k_gateway_type_count)
 		return;
@@ -3703,7 +3709,7 @@ void t_adventure_map::add_subterranean_gate(t_counted_ptr<t_adv_subterranean_gat
 VA(0x004dbe70, 0x1b7)
 void t_adventure_map::add_teleporter_exit(t_counted_ptr<t_adv_teleporter_exit> const& exit)
 {
-	int type = exit->get_major_subtype();
+	int type = exit->get_teleporter_type();
 
 	if (type < 0 || type >= k_gateway_type_count)
 		return;
@@ -3777,7 +3783,7 @@ void t_adventure_map::remove_ferry(t_counted_const_ptr<t_adv_ferry> const& ferry
 VA(0x004dc740, 0xae)
 void t_adventure_map::remove_gateway(t_counted_ptr<t_gateway> const& gateway)
 {
-	int type = gateway->get_major_subtype();
+	int type = gateway->get_gateway_type();
 
 	if (type < 0 || type >= k_gateway_type_count)
 		return;
@@ -3813,7 +3819,7 @@ void t_adventure_map::remove_subterranean_gate(t_counted_ptr<t_adv_subterranean_
 VA(0x004dc890, 0xae)
 void t_adventure_map::remove_teleporter_exit(t_counted_ptr<t_adv_teleporter_exit> const& exit)
 {
-	int type = exit->get_major_subtype();
+	int type = exit->get_teleporter_type();
 
 	if (type < 0 || type >= k_gateway_type_count)
 		return;

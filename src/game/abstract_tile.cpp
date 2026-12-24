@@ -104,7 +104,7 @@ void t_abstract_tile::set_anti_stealth(int player_number, t_skill_mastery level)
 
 	player_number *= k_visibility_bits;
 
-	int state = (m_visibility_data >> player_number) & k_visibility_mask;
+	char state = (m_visibility_data >> player_number) & k_visibility_mask;
 
 	if (state >= k_tile_visible)
 		m_visibility_data = (m_visibility_data & ~(k_visibility_mask << player_number))

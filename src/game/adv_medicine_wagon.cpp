@@ -61,7 +61,7 @@ void t_adv_medicine_wagon::activate_trigger(t_army* army, t_adv_map_point const&
 			army->add(artifacts[i]);
 		}
 		else
-			ai_give_artifact_to_army(*static_cast<t_creature_array*>(army), get_default_artifact(m_potions[i]));
+			ai_give_artifact_to_army(army->get_creatures(), get_default_artifact(m_potions[i]));
 	}
 	destroy();
 	if (!player->is_computer())

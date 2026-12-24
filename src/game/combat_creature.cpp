@@ -889,7 +889,7 @@ void t_combat_creature::on_moved(bool teleported)
 	if (teleported)
 		battlefield.add_threat(this);
 	battlefield.set_creature_drawing_order(*this);
-	refresh_label_position(false);
+	refresh_label_position(true);
 	if (m_active_spell_window != 0)
 	{
 		t_screen_point position = get_animation_position(m_active_spell_animation.get());
@@ -1237,9 +1237,9 @@ static int adjust_projected_damage(t_combat_creature const& attacker, int number
 
 			if (chance * number >= 500)
 			{
-				float factor = chance * 0.001 * number;
+				double factor = chance * 0.001 * number;
 
-				damage += int(creature->get_hit_points() * factor);
+				damage += int(factor * creature->get_hit_points());
 			}
 		}
 	}
@@ -1603,8 +1603,9 @@ double t_combat_creature::get_combat_value() const
 	double defense = (melee_defense + ranged_defense) * 0.5;
 	double spellcasting_value = get_ai_spellcasting_value_per_hit() * hits;
 	double value = melee_value;
+	t_battlefield const& battlefield = m_battlefield;
 
-	if (melee_value < ranged_value && m_battlefield.can_shoot(*this))
+	if (melee_value < ranged_value && battlefield.can_shoot(*this))
 		value = ranged_value;
 	if (value < spellcasting_value)
 		value = spellcasting_value;
@@ -1904,13 +1905,13 @@ t_creature_influence_bonus::t_creature_influence_bonus()
 	speed = 0;
 	spell_cost = 0;
 	is_binding = false;
+	tactics_speed = 0;
+	tactics_move = 0;
+	tactics_offense = 0;
 	tactics_defense = 0;
 	leadership_luck = 0;
 	leadership_morale = 0;
 	magic_resistance = 0;
-	tactics_offense = 0;
-	tactics_move = 0;
-	tactics_speed = 0;
 }
 
 t_creature_influence::t_creature_influence(t_creature_influence_bonus const& bonus, t_combat_creature* new_creature)
@@ -2492,7 +2493,7 @@ int t_combat_creature::add_damage(int damage, t_combat_creature* attacker, bool 
 
 		if (hits < 0)
 			hits = 0;
-		if (martyr_damage > hits)
+		if (hits < martyr_damage)
 			martyr_damage = hits;
 		damage -= martyr_damage;
 		if (martyr_damage > 0)
@@ -3191,7 +3192,7 @@ t_direction t_combat_creature::get_wait_direction(t_direction direction, t_map_p
 	}
 	if (nearest == 0)
 	{
-		if (direction > k_direction_southeast)
+		if (direction > k_direction_south)
 			return counter_clockwise(direction, 1);
 		return clockwise(direction, 1);
 	}
@@ -3329,7 +3330,9 @@ bool t_combat_creature::interferes(t_map_point_2d const& center, int angle, t_co
 
 	int target_angle = get_angle(center, target_center);
 
-	return get_difference(target_angle, angle) * 2 <= get_arc_threat();
+	if (get_difference(target_angle, angle) * 2 > get_arc_threat())
+		return false;
+	return true;
 }
 
 VA(0x005f6750, 0x7a)
@@ -3426,7 +3429,10 @@ void t_combat_creature::remove_from_tower()
 	t_battlefield&              battlefield = m_battlefield;
 	t_map_point_2d              position = get_cell_position();
 	int                         half_size = get_footprint_size() >> 1;
-	t_stationary_combat_object* tower = battlefield.get_cell(position + t_map_point_2d(half_size, half_size)).get_obstacle();
+
+	position += t_map_point_2d(half_size, half_size);
+
+	t_stationary_combat_object* tower = battlefield.get_cell(position).get_obstacle();
 
 	battlefield.unstamp(this, tower->get_footprint(), tower->get_cell_position());
 	battlefield.stamp(this, get_footprint(), get_cell_position());
@@ -3879,10 +3885,13 @@ double t_combat_creature::get_damage_decrease_ai_value(double amount, bool range
 	double damage = (get_damage_low() + get_damage_high()) * 0.5;
 	double factor = (get_attacks(ranged) + 1) * get_offense(ranged) * get_number() * 0.5;
 
-	factor *= ranged ? get_ai_ranged_reduction() : get_ai_melee_reduction();
+	if (ranged)
+		factor *= get_ai_ranged_reduction();
+	else
+		factor *= get_ai_melee_reduction();
 
 	double old_value = factor * damage;
-	double new_value = (damage - amount) * factor;
+	double new_value = factor * (damage - amount);
 	double other_value = get_ai_spellcasting_value_per_hit();
 	double tactics_value = get_ai_tactics_value_per_hit();
 
@@ -4170,9 +4179,10 @@ void t_combat_creature::add_creatures(int hits)
 {
 	t_counted_ptr<t_creature> creature;
 	int                       old_number = get_number();
-	int                       total = get_total_hits(false, k_spell_none) + hits;
+	int                       number = get_total_hits(false, k_spell_none) + hits;
 	int                       hit_points = get_hit_points();
-	int                       number = (total + hit_points - 1) / hit_points - old_number;
+
+	number = (number + hit_points - 1) / hit_points - old_number;
 
 	if (number > 0)
 	{

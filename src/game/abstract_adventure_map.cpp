@@ -215,9 +215,7 @@ namespace
 		assert(cell.x >= 0);
 		assert(cell.y >= 0);
 
-		t_block& block = *(*m_blocks)[row_start + offset.x];
-
-		return block[cell.y][cell.x];
+		return (*(*m_blocks)[row_start + offset.x])[cell.y][cell.x];
 	}
 
 	t_adventure_map_view_cell const& t_adventure_map_view_cell_grid::get(t_screen_point const& point) const

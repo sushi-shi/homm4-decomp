@@ -1,8 +1,6 @@
 #include "precompiled.h"
 #include "saved_combat.h"
 
-#include <iostream>
-
 #include "adventure_frame.h"
 #include "adventure_map.h"
 #include "adventure_map_window.h"
@@ -25,6 +23,8 @@
 #include "town.h"
 #include "turn_duration_timer.h"
 #include "va.h"
+
+#include <iostream>
 
 VA(0x0080d400, 0x65)
 t_saved_combat::t_saved_combat()

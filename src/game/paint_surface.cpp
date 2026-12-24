@@ -18,7 +18,7 @@ t_paint_surface::t_paint_surface(t_screen_point surface_origin, IDirectDrawSurfa
 	m_surface = surface;
 	m_window_origin = window_origin;
 	m_screen_rect = screen_rect;
-	m_unknown_18 = false;
+	m_is_changed = false;
 }
 
 VA(0x007d7ac0, 0x7)

@@ -176,7 +176,7 @@ def run(args: argparse.Namespace) -> int:
 [vc6]   ends       {sum(ends.values()):,} pairs of jumps, {ends['joined']} joined, {ends['too small']} left for their size; {count['fall joined'] + count['fall different']:,} jumps with the code in front of their label, {count['fall joined']:,} joined
 [vc6]   exits      {count['exit copied'] + count['exit left'] + count['exit moved']:,} blocks, {count['exit copied']:,} copied, {count['exit moved']} moved; {count['depends']} of all these depend on the frame of the function before
 [vc6]   operands   {count['pairs']:,} pairs in order, {count['pairs by hash']:,} by their hashes; {count['variables ranked']:,} hashes of variables, {count['values ranked']:,} of values
-[vc6]   registers  {count['groups']:,} groups by the cost of {8 * count['groups']:,} registers, their priorities from {count['blocks']:,} blocks, {count['sets']:,} sets of registers left; {count['temporaries']:,} temporaries, {count['in turn']:,} in turn, {count['wanted']:,} where wanted; {count['split']:,} values taken out of an instruction
+[vc6]   registers  {count['groups']:,} groups by the cost of {8 * count['groups']:,} registers, their priorities from {count['blocks']:,} blocks, {count['sets']:,} sets of registers left; {count['temporaries']:,} temporaries, {count['in turn']:,} in turn, {count['wanted']:,} where wanted, {count['taken from another value']} taken from another value, which has no rule; {count['split']:,} values taken out of an instruction
 [vc6]   frames     {count['values']:,} values in {count['bins']:,} places""")
     if unread:
         raise SystemExit(f"[vc6] {len(unread)} of {len(units)} units cannot be read: {', '.join(unread)}")

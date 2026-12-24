@@ -2798,6 +2798,7 @@ int t_adventure_map::get_next_object_id(int object_id) const
 {
 	if (object_id == -1)
 		return -1;
+	assert(object_id < m_objects.size() && object_id >= 0);
 	return m_objects[object_id].next;
 }
 

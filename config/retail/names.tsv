@@ -1096,6 +1096,7 @@ rva	kind	unit	name
 0x574a48	data	-	??_8t_adv_ferry@@7Bt_adventure_object@@@
 0x574a54	data	-	??_8t_adv_ferry@@7Bt_abstract_stationary_adv_object@@@
 0x574a70	data	-	__real@4@3ffccccccd0000000000
+0x574a78	data	adv_fountain	_k_bonus
 0x574a84	data	-	??_7t_adv_fountain@@6Bt_adv_object_map_info@@@
 0x574ac4	data	-	??_7t_adv_fountain@@6B@
 0x574c00	data	-	??_8t_adv_fountain@@7Bt_adventure_object@@@
@@ -1154,6 +1155,7 @@ rva	kind	unit	name
 0x5760b0	data	-	??_7t_adv_pathfinder@@6B@
 0x5761f0	data	-	??_8t_adv_pathfinder@@7Bt_adventure_object@@@
 0x5761fc	data	-	??_8t_adv_pathfinder@@7Bt_abstract_stationary_adv_object@@@
+0x576218	data	adv_obelisk	_k_default_radius
 0x576228	data	-	??_7t_adv_obelisk@@6Bt_adv_object_map_info@@@
 0x576268	data	-	??_7t_adv_obelisk@@6B@
 0x5763a4	data	-	??_8t_adv_obelisk@@7Bt_adventure_object@@@

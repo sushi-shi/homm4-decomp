@@ -28,9 +28,6 @@ namespace
 
 	typedef std::map<double, t_bitmap_array>       t_bitmap_array_map;
 	typedef std::map<double, t_bitmap_group_cache> t_cache_map;
-
-	DATA(0x0098ebb8)
-	char const* const k_color_names[k_bitmap_count] = {"red", "blue", "green", "orange", "purple", "teal", "gray"};
 }
 
 VA(0x00600100, 0x11e)
@@ -63,7 +60,7 @@ void t_combat_label::set_creature(t_combat_creature const* creature, t_player_co
 		for (i = 0; i < k_bitmap_count; i++)
 		{
 			name = "icons.combat_labels.";
-			name += k_color_names[i];
+			name += k_player_color_keyword[i];
 			bitmaps.caches[i] = t_bitmap_group_cache(name, scale);
 		}
 		caches_by_scale.insert(std::make_pair(scale, bitmaps));

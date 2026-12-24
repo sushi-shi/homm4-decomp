@@ -253,10 +253,6 @@ public:
 	}
 	t_artifact_type             get_random_artifact(t_artifact_level level);
 	t_artifact_type             get_random_artifact(t_artifact_level const* levels, int count);
-	int                         get_new_single_use_id()
-	{
-		return m_next_single_use_id++;
-	}
 	void set_cheater(bool is_cheater)
 	{
 		m_is_cheater = is_cheater;

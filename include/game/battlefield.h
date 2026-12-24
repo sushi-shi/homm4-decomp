@@ -22,6 +22,7 @@
 #include "counted_object.h"
 #include "counted_ptr.h"
 #include "combat_random_number_generator.h"
+#include "creature_type.h"
 #include "difficulty.h"
 #include "direction.h"
 #include "handler.h"

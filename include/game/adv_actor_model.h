@@ -35,8 +35,8 @@ private:
 	struct t_sequence_info
 	{
 		t_sequence_info()
+			: is_loaded(false)
 		{
-			is_loaded = false;
 		}
 
 		bool                           is_loaded;

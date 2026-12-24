@@ -160,6 +160,7 @@ private:
 	void place_combatants(t_town_image_level castle_level);
 	void retreat_click(t_button* button);
 	void surrender_click(t_button* button);
+	void update_movement_shading();
 	void update_status_icons();
 	void wait_click(t_button* button);
 

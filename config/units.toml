@@ -3009,7 +3009,7 @@ flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
 unit = "unit_3117a0"
-source = "src/game/show_enemy_charm_result.cpp"
+source = "src/game/enemy_charm_result.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
@@ -3320,4 +3320,9 @@ flags = "game_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "new_map_options_dialog"
 source = "src/game/new_map_options_dialog.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "combat_window"
+source = "src/game/combat_window.cpp"
 flags = "game_o2_ob2_mt_gx_gr"

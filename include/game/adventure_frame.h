@@ -38,6 +38,7 @@
 class t_mini_map_window;
 class t_adventure_frame_listener;
 class t_adventure_map;
+class t_saved_combat;
 class t_turn_duration_timer;
 class t_button;
 class t_artifact;
@@ -132,6 +133,7 @@ public:
 	virtual void            mouse_move(t_mouse_event const& event);
 	void                    net_send_begin_turn(int player_number);
 	void                    net_send_delta_update(unsigned long player_id, bool starts_game);
+	void                    net_send_map(unsigned long player_id, bool starts_game); // what has changed, or all of it
 	void                    net_send_full_update(unsigned long player_id, bool starts_game); // to all with player_id 0
 	void                    net_send_hold_updates(bool held);
 	void                    net_send_player_retired(int player_number);
@@ -155,7 +157,7 @@ public:
 	void                    run_army_dialog(t_army* left_army, t_army* right_army, int selected, bool triggers_events,
 	                                        t_handler handler);
 	void                    select_army(t_army* army);
-	void                    select_town(t_town* town, bool without_music);
+	void                    select_town(t_town* town, bool with_music);
 	void                    set_day(int day);
 	void                    set_in_combat(bool in_combat);
 	void                    set_team_view();
@@ -337,5 +339,8 @@ private:
 bool create_artifact_cheat(int command, t_artifact& artifact);
 // Leaves out the menu commands for the creatures of an addition that is not installed.
 void disable_newer_creature_cheats();
+
+// Asks for a name and saves the game. The combat may be 0. False if the player cancels it.
+bool write_saved_game(t_window* parent, t_adventure_map* map, t_saved_combat* combat);
 
 #endif

@@ -1,0 +1,97 @@
+// An object of the battlefield that moves: a creature with the pictures of its model.
+//
+// Evidence: partial. The virtual functions stand in the order of the table 0x00982540 of t_combat_creature, the members come from
+// the constructor 0x005D5060, the setters behind it and the reader 0x005D5C90.
+#ifndef COMBAT_ACTOR_H
+#define COMBAT_ACTOR_H
+
+#include "abstract_combat_object.h"
+#include "cached_ptr.h"
+#include "combat_actor_action.h"
+#include "counted_ptr.h"
+#include "direction.h"
+#include "screen_rect.h"
+
+class t_combat_actor_model;
+class t_counted_idle_processor;
+
+class t_combat_actor : public t_abstract_combat_object
+{
+public:
+	t_combat_actor(t_battlefield* battlefield);
+	t_combat_actor(t_battlefield* battlefield, t_cached_ptr<t_combat_actor_model> model, t_combat_actor_action_id action,
+	               t_direction direction);
+	virtual ~t_combat_actor();
+
+	virtual bool          blocks_movement() const;
+	virtual void          draw_shadow_to(unsigned long time, t_screen_rect const& source, t_abstract_bitmap<unsigned short>& bitmap,
+	                                     t_screen_point const& position) const;
+	virtual void          draw_shadow_to(unsigned long time, t_abstract_bitmap<unsigned short>& bitmap,
+	                                     t_screen_point const& position) const;
+	virtual void          draw_to(unsigned long time, t_screen_rect const& source, t_abstract_bitmap<unsigned short>& bitmap,
+	                              t_screen_point const& position) const;
+	virtual void          draw_to(unsigned long time, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& position) const;
+	virtual int           get_footprint_size() const;
+	virtual int           get_height() const;
+	virtual t_screen_rect get_rect() const;
+	virtual t_screen_rect get_rect(unsigned long time) const;
+	virtual t_screen_rect get_shadow_rect() const;
+	virtual t_screen_rect get_shadow_rect(unsigned long time) const;
+	virtual bool          hit_test(unsigned long time, t_screen_point const& point) const;
+	virtual bool          is_animated() const;
+	virtual bool          is_permanent() const;
+	virtual bool          is_underlay() const;
+	virtual bool          needs_redrawing(unsigned long old_time, unsigned long new_time) const;
+
+	t_counted_ptr<t_counted_idle_processor> get_animation() const;
+	t_map_point_3d                          get_body_center() const;
+	t_combat_actor_action_id                get_current_action() const
+	{
+		return m_current_action;
+	}
+	t_direction get_current_direction() const
+	{
+		return m_current_direction;
+	}
+	int get_current_frame_num() const
+	{
+		return m_current_frame;
+	}
+	int            get_frame_count() const;
+	int            get_frame_count(t_combat_actor_action_id action) const;
+	int            get_frames_per_second() const;
+	int            get_frames_per_second(t_combat_actor_action_id action) const;
+	int            get_key_frame(t_combat_actor_action_id action) const;
+	t_map_point_3d get_missile_offset() const;
+	int            get_postwalk_distance() const;
+	int            get_prewalk_distance() const;
+	t_map_point_3d get_spell_origin() const;
+	int            get_walk_distance() const;
+	bool           has_action(t_combat_actor_action_id action, t_direction direction) const;
+	void           set_animation(t_counted_idle_processor* animation);
+	void           set_color(int brightness, int saturation, int hue_1, int hue_2); // the order is a guess
+	void           set_current_action(t_combat_actor_action_id action, int frame);
+	void           set_current_direction(t_direction direction);
+	void           set_current_frame_num(int frame);
+	void           set_model(t_cached_ptr<t_combat_actor_model> model);
+	void           set_saturation(int saturation);
+
+protected:
+	virtual bool read(t_combat_reader& reader);
+	virtual bool write(t_combat_writer& writer) const;
+
+private:
+	t_counted_ptr<t_counted_idle_processor> m_animation;
+	int                                     m_brightness; // 256 for the colors of the model
+	t_combat_actor_action_id                m_current_action;
+	t_direction                             m_current_direction;
+	int                                     m_current_frame;
+	int                                     m_unknown_74[3]; // the first points to an object that the actor owns
+	int                                     m_unknown_80;    // two numbers of set_color, 0 for the colors of the model
+	int                                     m_unknown_84;
+	t_cached_ptr<t_combat_actor_model>      m_model;
+	int                                     m_saturation; // 256 for the colors of the model
+	bool                                    m_is_shadow_enabled;
+};
+
+#endif

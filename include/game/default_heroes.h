@@ -33,7 +33,7 @@ public:
 	{
 		return m_portrait_use_counts[portrait_id] > 0;
 	}
-	void use(int portrait_id, int biography_id)
+	void use(int biography_id, int portrait_id)
 	{
 		m_portrait_use_counts[portrait_id]++;
 		m_biography_use_counts[biography_id]++;

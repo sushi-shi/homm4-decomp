@@ -11,7 +11,7 @@
 
 // The words of the terrains in the tables of the game.
 DATA(0x009958d8)
-char const* const k_terrain_keyword[k_terrain_type_count] = {
+char const* const k_terrain_keyword[k_terrain_count] = {
 	"water",
 	"grass",
 	"rough",
@@ -177,12 +177,12 @@ static t_external_string const k_stone_rock_description("rock.Stone.terrain.desc
 VA(0x00884080, 0x45)
 t_terrain_type get_terrain_type(std::string const& keyword)
 {
-	for (int terrain = 0; terrain < k_terrain_type_count; terrain++)
+	for (int terrain = 0; terrain < k_terrain_count; terrain++)
 	{
 		if (_strcmpi(keyword.c_str(), k_terrain_keyword[terrain]) == 0)
 			return static_cast<t_terrain_type>(terrain);
 	}
-	return k_terrain_type_count;
+	return k_terrain_count;
 }
 
 namespace
@@ -209,7 +209,7 @@ namespace
 		t_terrain_type_properties_base const* subtypes;
 	};
 
-	typedef t_terrain_type_properties const t_terrain_type_properties_array[k_terrain_type_count];
+	typedef t_terrain_type_properties const t_terrain_type_properties_array[k_terrain_count];
 
 	VA(0x008840d0, 0x620)
 	t_terrain_type_properties_array& get_terrain_type_properties_array()
@@ -300,7 +300,7 @@ namespace
 			t_terrain_type_properties_base(k_special_combat_name, k_special_combat_description)
 		};
 		DATA(0x00acf008)
-		static t_terrain_type_properties const k_terrain_properties_array[k_terrain_type_count] = {
+		static t_terrain_type_properties const k_terrain_properties_array[k_terrain_count] = {
 			t_terrain_type_properties(k_terrain_water, k_water),
 			t_terrain_type_properties(k_terrain_grass, k_grass),
 			t_terrain_type_properties(k_terrain_rough, k_rough),
@@ -330,7 +330,7 @@ namespace
 {
 	inline t_terrain_type_properties const& get_terrain_type_properties(t_terrain_type terrain)
 	{
-		assert(terrain >= 0 && terrain < k_terrain_type_count);
+		assert(terrain >= 0 && terrain < k_terrain_count);
 
 		DATA(0x00ad3a88)
 		static t_terrain_type_properties_array& properties_array = get_terrain_type_properties_array();
@@ -348,7 +348,7 @@ t_terrain_type get_basic_terrain(t_terrain_type terrain)
 VA(0x00884870, 0x46)
 std::string const& get_terrain_type_name(t_terrain_type terrain, int subtype)
 {
-	assert(terrain >= 0 && terrain < k_terrain_type_count);
+	assert(terrain >= 0 && terrain < k_terrain_count);
 	assert(subtype >= 0 && subtype < get_terrain_subtype_count(terrain));
 	return get_terrain_type_properties(terrain).subtypes[subtype].name;
 }
@@ -356,7 +356,7 @@ std::string const& get_terrain_type_name(t_terrain_type terrain, int subtype)
 VA(0x008848c0, 0x47)
 std::string const& get_terrain_type_description(t_terrain_type terrain, int subtype)
 {
-	assert(terrain >= 0 && terrain < k_terrain_type_count);
+	assert(terrain >= 0 && terrain < k_terrain_count);
 	assert(subtype >= 0 && subtype < get_terrain_subtype_count(terrain));
 	return get_terrain_type_properties(terrain).subtypes[subtype].description;
 }
@@ -395,10 +395,10 @@ namespace
 {
 	inline t_terrain_type_properties_base const& get_rock_terrain_type_properties(t_rock_terrain_type type)
 	{
-		assert(type >= 0 && type < k_rock_terrain_type_count);
+		assert(type >= 0 && type < k_rock_terrain_count);
 
 		DATA(0x00acf848)
-		static t_terrain_type_properties_base const k_rock_properties_array[k_rock_terrain_type_count] = {
+		static t_terrain_type_properties_base const k_rock_properties_array[k_rock_terrain_count] = {
 			t_terrain_type_properties_base(k_no_rock_name, k_no_rock_description),
 			t_terrain_type_properties_base(k_cave_rock_name, k_cave_rock_description),
 			t_terrain_type_properties_base(k_stone_rock_name, k_stone_rock_description)

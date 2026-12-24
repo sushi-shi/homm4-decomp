@@ -5,6 +5,7 @@
 #ifndef ADVENTURE_MAP_H
 #define ADVENTURE_MAP_H
 
+#include <exception>
 #include <string>
 #include <vector>
 
@@ -34,6 +35,11 @@ class t_town;
 class t_adventure_map : public t_abstract_adventure_map, public t_counted_object, private t_uncopyable
 {
 public:
+	// The player has been told already why the map cannot be read.
+	class t_read_failure_no_message : public std::exception
+	{
+	};
+
 	virtual ~t_adventure_map();
 
 	// The number of days since the start of the game.
@@ -69,9 +75,9 @@ public:
 	{
 		return m_default_heroes.is_portrait_used(portrait_id);
 	}
-	void            record_hero_usage(int portrait_id, int biography_id)
+	void            record_hero_usage(int biography_id, int portrait_id)
 	{
-		m_default_heroes.use(portrait_id, biography_id);
+		m_default_heroes.use(biography_id, portrait_id);
 	}
 	int             get_or_add_player_number(t_player_color color);
 	int             get_player_number(t_player_color color) const; // less than 0 if nobody plays the color

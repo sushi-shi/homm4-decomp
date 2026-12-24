@@ -152,7 +152,7 @@ void t_metatile_map::t_impl::randomize_metatile_data(long seed)
 	{
 		t_metatile_info& metatile_info = metatile_data->metatile_info;
 
-		for (t_terrain_type terrain = k_terrain_water; terrain < k_terrain_type_count; enum_incr(terrain))
+		for (t_terrain_type terrain = k_terrain_water; terrain < k_terrain_count; enum_incr(terrain))
 		{
 			int subtype_count = get_terrain_subtype_count(terrain);
 

@@ -491,6 +491,7 @@ rva	name	reason
 0x14670	?insert@?$vector@PAVt_map_renderer@@V?$allocator@PAVt_map_renderer@@@std@@@std@@QAEXPAPAVt_map_renderer@@IABQAV3@@Z	equal bodies and references; the copy that was kept stands in abstract_tile
 0x14670	?insert@?$vector@PAVt_mini_map_renderer@@V?$allocator@PAVt_mini_map_renderer@@@std@@@std@@QAEXPAPAVt_mini_map_renderer@@IABQAV3@@Z	equal bodies and references; the copy that was kept stands in abstract_tile
 0x14670	?insert@?$vector@PAVt_pixel_mask_viewer@@V?$allocator@PAVt_pixel_mask_viewer@@@std@@@std@@QAEXPAPAVt_pixel_mask_viewer@@IABQAV3@@Z	equal bodies and references; the copy that was kept stands in abstract_tile
+0x14670	?insert@?$vector@PAVt_stationary_combat_object@@V?$allocator@PAVt_stationary_combat_object@@@std@@@std@@QAEXPAPAVt_stationary_combat_object@@IABQAV3@@Z	equal bodies and references; the copy that was kept stands in abstract_tile
 0x14670	?insert@?$vector@PAVt_text_window@@V?$allocator@PAVt_text_window@@@std@@@std@@QAEXPAPAVt_text_window@@IABQAV3@@Z	equal bodies and references; the copy that was kept stands in -
 0x14670	?insert@?$vector@PAVt_toggle_button@@V?$allocator@PAVt_toggle_button@@@std@@@std@@QAEXPAPAVt_toggle_button@@IABQAV3@@Z	equal bodies and references; the copy that was kept stands in abstract_tile
 0x14670	?insert@?$vector@PAVt_window@@V?$allocator@PAVt_window@@@std@@@std@@QAEXPAPAVt_window@@IABQAV3@@Z	equal bodies and references; the copy that was kept stands in abstract_tile
@@ -740,7 +741,6 @@ rva	name	reason
 0x23340	??1t_adjusted_bitmap_cache@@UAE@XZ	equal bodies and references; the copy that was kept stands in adjusted_bitmap_cache
 0x23340	??1t_bitmap_group_cache@@UAE@XZ	equal bodies and references; the copy that was kept stands in adjusted_bitmap_cache
 0x23340	??1t_layout_cache@?%C:\Work\game\town_window.cpp2264030838@@UAE@XZ	equal bodies and references; the copy that was kept stands in adjusted_bitmap_cache
-0x23500	??1?$t_cached_ptr@Vt_font@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adjusted_bitmap_cache
 0x23580	?construct@?$t_shared_array@E@@IAEXPAE@Z	equal bodies and references; the copy that was kept stands in adjusted_bitmap_cache
 0x23580	?construct@?$t_shared_array@G@@IAEXPAG@Z	equal bodies and references; the copy that was kept stands in adjusted_bitmap_cache
 0x23580	?construct@?$t_shared_array@Ut_bitmap_row@@@@IAEXPAUt_bitmap_row@@@Z	equal bodies and references; the copy that was kept stands in adjusted_bitmap_cache

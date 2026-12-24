@@ -3281,6 +3281,7 @@ rva	name	reason
 0x4a8d60	??_G?$t_bound_handler_2@Vt_spellbook_window@@PAVt_button@@H@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window
 0x4a8d60	??_G?$t_bound_handler_2@Vt_town_list_window@@PAVt_button@@H@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window
 0x4a8d60	??_G?$t_bound_handler_2@Vt_window_background@@PAVt_button@@H@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window
+0x4a8d60	??_E?$t_handler_base_2@PAVt_button@@H@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window
 0x4a8d80	??1?$t_bound_handler_2@Vt_army_list_window@@PAVt_button@@H@@UAE@XZ	equal bodies and references; the copy that was kept stands in town_prison_window
 0x4a8d80	??1?$t_bound_handler_2@Vt_basic_dialog@@PAVt_button@@H@@UAE@XZ	equal bodies and references; the copy that was kept stands in town_prison_window
 0x4a8d80	??1?$t_bound_handler_2@Vt_buy_building_window@@PAVt_button@@H@@UAE@XZ	equal bodies and references; the copy that was kept stands in town_prison_window

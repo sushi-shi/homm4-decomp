@@ -44,7 +44,7 @@ class t_army_dialog_base : public t_bitmap_layer_window,
 {
 public:
 	// The army may be 0.
-	t_army_dialog_base(t_creature_array* creatures, t_army* army, t_adventure_frame* frame, int slot);
+	t_army_dialog_base(t_creature_array* creatures, t_army* army, t_adventure_frame* frame, int selected_slot);
 
 	virtual void accept_artifact_drag(t_drag_artifact* drag, t_drag_artifact_source* window);
 	virtual void artifact_accepted(t_drag_artifact_source* source, t_window* window);

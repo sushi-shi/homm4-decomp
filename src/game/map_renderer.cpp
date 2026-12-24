@@ -3800,6 +3800,190 @@ void t_map_renderer::move_view(t_screen_point const& pos)
 	on_rects_dirtied(rects);
 }
 
+// The same for a new size too. What the old buffers hold of the new view is copied. The buffers of the ground and of the
+// darkness wrap around at their origin, so each has up to four parts:
+//
+//      +-------+----+
+//      |   4   | 3  |      1: the upper left part of the view, which begins at the origin
+//      +-------+----+ <- origin
+//      |   2   | 1  |
+//      +-------+----+
+//
+VA(0x00784c80, 0x14cf)
+void t_map_renderer::move_view(t_screen_point const& pos, t_screen_point const& size)
+{
+	t_impl* impl = m_impl.get();
+
+	impl->m_sorted_dirty_list.preallocate_quadtree_nodes(t_screen_rect(pos, pos + size));
+	if (size == impl->m_view_size)
+	{
+		move_view(pos);
+		return;
+	}
+
+	t_screen_point old_pos = impl->m_view_pos;
+	t_screen_point old_size = impl->m_view_size;
+
+	impl->m_view_pos = pos;
+	impl->m_view_size = size;
+	on_view_moved(impl->m_view_level, impl->m_view_pos, impl->m_view_size);
+	if (size.x > 0 && size.y > 0)
+	{
+		t_shared_ptr<t_abstract_bitmap<unsigned short> > back_buffer = impl->m_back_buffer;
+		t_owned_ptr<t_memory_bitmap<unsigned short> >    terrain_buffer(new t_memory_bitmap<unsigned short>(size.x, size.y));
+		t_owned_ptr<t_memory_bitmap<unsigned char> >     shroud_mask;
+
+		if (impl->m_team_view >= 0)
+			shroud_mask.reset(new t_memory_bitmap<unsigned char>(size.x, size.y));
+		impl->m_back_buffer = create_back_buffer(size);
+		impl->m_terrain_buffer.swap(terrain_buffer);
+		impl->m_shroud_mask.swap(shroud_mask);
+		if (back_buffer.get() != 0)
+		{
+			t_screen_rect new_rect(pos, pos + size);
+			t_screen_rect old_rect(old_pos, old_pos + old_size);
+
+			if (intersect(new_rect, old_rect))
+			{
+				t_screen_rect rect = intersection(new_rect, old_rect);
+
+				bit_blt(*impl->m_back_buffer, rect.top_left() - pos, *back_buffer, rect.top_left() - old_pos, rect.size());
+				impl->m_sorted_dirty_list.intersect(rect - old_pos);
+				impl->m_sorted_dirty_list.offset(old_pos - pos);
+
+				t_screen_rect part = old_rect;
+
+				part.right -= impl->m_origin.x;
+				part.bottom -= impl->m_origin.y;
+				if (intersect(new_rect, part))
+				{
+					t_screen_rect  rect = intersection(new_rect, part);
+					t_screen_point dest_point = rect.top_left() - pos;
+					t_screen_point source_point = rect.top_left() - old_pos + impl->m_origin;
+					t_screen_point rect_size = rect.size();
+
+					bit_blt(*impl->m_terrain_buffer, dest_point, *terrain_buffer, source_point, rect_size);
+					if (impl->m_team_view >= 0)
+						bit_blt(*impl->m_shroud_mask, dest_point, *shroud_mask, source_point, rect_size);
+				}
+				part.left = part.right;
+				part.right = old_rect.right;
+				if (intersect(new_rect, part))
+				{
+					t_screen_rect  rect = intersection(new_rect, part);
+					t_screen_point dest_point = rect.top_left() - pos;
+					t_screen_point source_point = rect.top_left() - old_pos + impl->m_origin - t_screen_point(old_size.x, 0);
+					t_screen_point rect_size = rect.size();
+
+					bit_blt(*impl->m_terrain_buffer, dest_point, *terrain_buffer, source_point, rect_size);
+					if (impl->m_team_view >= 0)
+						bit_blt(*impl->m_shroud_mask, dest_point, *shroud_mask, source_point, rect_size);
+				}
+				part.left = old_rect.left;
+				part.right = old_rect.right - impl->m_origin.x;
+				part.top = part.bottom;
+				part.bottom = old_rect.bottom;
+				if (intersect(new_rect, part))
+				{
+					t_screen_rect  rect = intersection(new_rect, part);
+					t_screen_point dest_point = rect.top_left() - pos;
+					t_screen_point source_point = rect.top_left() - old_pos + impl->m_origin - t_screen_point(0, old_size.y);
+					t_screen_point rect_size = rect.size();
+
+					bit_blt(*impl->m_terrain_buffer, dest_point, *terrain_buffer, source_point, rect_size);
+					if (impl->m_team_view >= 0)
+						bit_blt(*impl->m_shroud_mask, dest_point, *shroud_mask, source_point, rect_size);
+				}
+				part.left = part.right;
+				part.right = old_rect.right;
+				if (intersect(new_rect, part))
+				{
+					t_screen_rect  rect = intersection(new_rect, part);
+					t_screen_point dest_point = rect.top_left() - pos;
+					t_screen_point source_point = rect.top_left() - old_pos + impl->m_origin - old_size;
+					t_screen_point rect_size = rect.size();
+
+					bit_blt(*impl->m_terrain_buffer, dest_point, *terrain_buffer, source_point, rect_size);
+					if (impl->m_team_view >= 0)
+						bit_blt(*impl->m_shroud_mask, dest_point, *shroud_mask, source_point, rect_size);
+				}
+			}
+		}
+		back_buffer = 0;
+		terrain_buffer.reset(0);
+		shroud_mask.reset(0);
+		impl->m_origin = t_screen_point(0, 0);
+		impl->reevaluate_animating_object_ids();
+
+		t_screen_rect new_columns;
+
+		new_columns.top = 0;
+		new_columns.bottom = size.y;
+
+		t_screen_rect new_rows;
+
+		new_rows.left = 0;
+		new_rows.right = size.x;
+		if (old_pos.x > pos.x)
+		{
+			new_columns.left = 0;
+			new_columns.right = old_pos.x - pos.x;
+			if (new_columns.right > size.x)
+				new_columns.right = size.x;
+			new_rows.left = new_columns.right;
+			impl->update_terrain_buffer(new_columns);
+			impl->update_shroud_mask(new_columns);
+			impl->m_sorted_dirty_list.insert(new_columns, false);
+			impl->record_animating_object_ids_in_rect(new_columns);
+		}
+		if (pos.x + size.x > old_pos.x + old_size.x)
+		{
+			new_columns.left = old_pos.x - pos.x + old_size.x;
+			if (new_columns.left < 0)
+				new_columns.left = 0;
+			new_columns.right = size.x;
+			new_rows.right = new_columns.left;
+			impl->update_terrain_buffer(new_columns);
+			impl->update_shroud_mask(new_columns);
+			impl->m_sorted_dirty_list.insert(new_columns, false);
+			impl->record_animating_object_ids_in_rect(new_columns);
+		}
+		if (old_pos.y > pos.y)
+		{
+			new_rows.top = 0;
+			new_rows.bottom = old_pos.y - pos.y;
+			if (new_rows.bottom > size.y)
+				new_rows.bottom = size.y;
+			impl->update_terrain_buffer(new_rows);
+			impl->update_shroud_mask(new_rows);
+			impl->m_sorted_dirty_list.insert(new_rows, false);
+			impl->record_animating_object_ids_in_rect(new_rows);
+		}
+		if (pos.y + size.y > old_pos.y + old_size.y)
+		{
+			new_rows.top = old_pos.y - pos.y + old_size.y;
+			if (new_rows.top < 0)
+				new_rows.top = 0;
+			new_rows.bottom = size.y;
+			impl->update_terrain_buffer(new_rows);
+			impl->update_shroud_mask(new_rows);
+			impl->m_sorted_dirty_list.insert(new_rows, false);
+			impl->record_animating_object_ids_in_rect(new_rows);
+		}
+
+		std::vector<t_screen_rect> rects(1, t_screen_rect(0, 0, impl->m_view_size.x, impl->m_view_size.y));
+
+		on_rects_dirtied(rects);
+	}
+	else
+	{
+		impl->m_back_buffer = 0;
+		impl->m_terrain_buffer.reset(0);
+		impl->m_shroud_mask.reset(0);
+		impl->clear_animating_object_ids();
+	}
+}
+
 VA(0x00786150, 0x138)
 void t_map_renderer::refresh()
 {

@@ -64,14 +64,6 @@ struct t_creature_influence_bonus
 {
 	t_creature_influence_bonus();
 
-	bool is_empty() const // a new function of the game, the name is a guess
-	{
-		return abilities.size() == 0 && defense == 0 && luck == 0 && morale == 0 && movement == 0 && offense == 0 && speed == 0
-		       && spell_cost == 0 && immunities.size() == 0 && spells.size() == 0 && !is_binding && tactics_defense == 0
-		       && leadership_luck == 0 && leadership_morale == 0 && magic_resistance == 0 && tactics_offense == 0
-		       && tactics_move == 0 && tactics_speed == 0;
-	}
-
 	std::vector<t_creature_ability>        abilities;
 	int                                    defense; // the numbers from here to speed come from artifacts
 	int                                    luck;
@@ -92,17 +84,19 @@ struct t_creature_influence_bonus
 	int                                    tactics_speed;
 };
 
+struct t_creature_influence;
+
+class t_influence_list : public std::list< t_counted_ptr<t_creature_influence> >
+{
+};
+
 // One end of an influence. Both creatures keep one in a list, and each knows its counterpart there.
 struct t_creature_influence : public t_counted_object, public t_creature_influence_bonus
 {
-	class t_list : public std::list< t_counted_ptr<t_creature_influence> >
-	{
-	};
-
 	t_creature_influence(t_creature_influence_bonus const& bonus, t_combat_creature* new_creature);
 
 	t_counted_ptr<t_combat_creature> creature; // at the other end
-	t_list::iterator                 position; // of the counterpart
+	t_influence_list::iterator       position; // of the counterpart
 };
 
 // What the computer player knows about a creature until something changes.
@@ -357,8 +351,14 @@ public:
 	int                      get_morale_without_spells() const;
 	int                      get_new_poison() const;
 	t_combat_path_finder&    get_path_finder(bool unknown) const;
-	bool                     get_plague_checked() const;
-	bool                     get_poison_checked() const;
+	bool                     get_plague_checked() const
+	{
+		return m_plague_checked;
+	}
+	bool                     get_poison_checked() const
+	{
+		return m_poison_checked;
+	}
 	t_map_point_3d           get_position_in_tower(t_stationary_combat_object* tower) const;
 	t_combat_cursor_mode     get_preferred_action() const
 	{
@@ -574,8 +574,14 @@ public:
 	{
 		m_number = number;
 	}
-	void                     set_plague_checked(bool checked);
-	void                     set_poison_checked(bool checked);
+	void                     set_plague_checked(bool checked)
+	{
+		m_plague_checked = checked;
+	}
+	void                     set_poison_checked(bool checked)
+	{
+		m_poison_checked = checked;
+	}
 	void                     set_preferred_action(t_combat_cursor_mode action)
 	{
 		m_preferred_action = action;
@@ -655,8 +661,8 @@ private:
 	bool                                    m_has_regenerated;
 	bool                                    m_in_water; // or in quicksand
 	bool                                    m_influence_set;
-	t_creature_influence::t_list            m_influences_given;
-	t_creature_influence::t_list            m_influences_received;
+	t_influence_list                        m_influences_given;
+	t_influence_list                        m_influences_received;
 	int                                     m_last_losses; // of resolve_damage
 	int                                     m_guardian_robe;
 	bool                                    m_abilities[k_ability_count]; // of artifacts, its own and those of others

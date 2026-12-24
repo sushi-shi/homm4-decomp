@@ -791,6 +791,7 @@ rva	kind	unit	name
 0x5d0290	data	-	__TI2?AVlogic_error@std@@
 0x5d2f68	data	-	__TI2?AVt_read_failure_no_message@t_adventure_map@@
 0x5e46b8	data	-	__TI3?AV?$t_constructor_failure@V?$t_dib_section@G@@Vruntime_error@std@@@@
+0x5e4750	data	-	__TI2?AVruntime_error@std@@
 0x6016e0	data	-	__TI3?AV?$t_constructor_failure@Vt_deflate_filter@@Vruntime_error@std@@@@
 0x601870	data	-	__TI3?AVt_data_error@t_inflate_filter@@
 0x601880	data	-	__TI1_N
@@ -877,6 +878,7 @@ rva	kind	unit	name
 0x699370	data	adventure_map	_?is_initialized@?1??get_respawn_as_water_creature@?%c:\work\game\adventure_map.cpp@@YAABV?$bitset@$0EK@@std@@XZ@4_NA
 0x699378	data	-	?_Nil@?$_Tree@W4t_artifact_type@@U?$pair@$$CBW4t_artifact_type@@W4t_ai_importance@@@std@@U_Kfn@?$map@W4t_artifact_type@@W4t_ai_importance@@U?$less@W4t_artifact_type@@@std@@V?$allocator@W4t_ai_importance@@@4@@3@U?$less@W4t_artifact_type@@@3@V?$allocator@W4t_ai_importance@@@3@@std@@1PAU_Node@12@A
 0x6993ac	data	-	?_Nil@?$_Tree@W4t_spell@@U?$pair@$$CBW4t_spell@@W4t_ai_importance@@@std@@U_Kfn@?$map@W4t_spell@@W4t_ai_importance@@U?$less@W4t_spell@@@std@@V?$allocator@W4t_ai_importance@@@4@@3@U?$less@W4t_spell@@@3@V?$allocator@W4t_ai_importance@@@3@@std@@1PAU_Node@12@A
+0x699460	data	adventure_map_window	_k_tile_size
 0x699470	data	adventure_map_window_base	_k_tile_size
 0x699488	data	adventure_object	_k_tile_size
 0x699498	data	adventure_object_memory_cache	_k_tile_size

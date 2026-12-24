@@ -2009,3 +2009,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "adventure_map_window_base"
 source = "src/game/adventure_map_window_base.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adventure_map_window"
+source = "src/game/adventure_map_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

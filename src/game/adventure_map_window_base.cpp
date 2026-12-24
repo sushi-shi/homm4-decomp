@@ -24,6 +24,12 @@ t_adventure_map& t_adventure_map_window_base::get_map()
 	return *m_map;
 }
 
+// Folded with the one above.
+t_adventure_map const& t_adventure_map_window_base::get_map() const
+{
+	return *m_map;
+}
+
 VA(0x004f8f40, 0xa6)
 void t_adventure_map_window_base::move_view(t_screen_point point)
 {

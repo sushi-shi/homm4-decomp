@@ -50,6 +50,7 @@ class t_adventure_ai;
 class t_adventure_frame;
 class t_adventure_map_window;
 class t_adventure_object;
+class t_adventure_path;
 class t_army;
 class t_ownable_garrisonable_adv_object;
 class t_hero;
@@ -92,6 +93,10 @@ public:
 	void            add(t_army* army);
 	void            add(t_ownable_garrisonable_adv_object* garrison);
 	void            add(t_town* town);
+	void            attach(t_adventure_map_window* window); // 0 when it closes
+	void            clear_path();
+	void            clear_selection();
+	void            display_path(t_adventure_path const& path, int movement); // that the army still has
 	void            add_to_total_income(int amount); // of gold in a day, from all towns
 	void            add_obelisk_marker(t_obelisk_color color, t_obelisk_marker const& marker)
 	{
@@ -187,6 +192,7 @@ public:
 	}
 	// The object that an army sets off when it comes to the point from the direction.
 	t_adventure_object* get_trigger_object(t_adv_map_point const& point, t_direction direction, t_creature_array const* army) const;
+	t_adventure_object* get_trigger_object(t_adv_map_point const& point, t_creature_array const* army) const;
 	// The points whose visibility changes come into the set.
 	void increase_visibility(int team, t_level_map_point_2d const& point, t_map_point_2d const& size, int scouting_range,
 	                         int attack_range, t_skill_mastery anti_stealth, t_vector_set<t_visibility_point>& changes);
@@ -240,6 +246,15 @@ public:
 	{
 		return m_tiles.get(point);
 	}
+	bool is_blocked(t_adv_map_point const& point) const
+	{
+		return get_adv_tile(point).is_blocked(point.on_bridge);
+	}
+	bool is_blocked(t_adv_map_point const& point, t_direction direction) const;
+	bool is_trigger(t_adv_map_point point)
+	{
+		return get_adv_tile(point).is_trigger(point.on_bridge);
+	}
 	bool is_open(t_adv_map_point const& point, t_creature_array const& army) const // to the army
 	{
 		t_adventure_tile const& tile = get_adv_tile(point);
@@ -248,9 +263,7 @@ public:
 	}
 	bool is_ocean(t_level_map_point_2d const& point) const
 	{
-		t_adventure_tile const& tile = get_adv_tile(point);
-
-		return !tile.is_land();
+		return !get_adv_tile(point).is_land();
 	}
 	bool is_cheater() const
 	{

@@ -41,7 +41,8 @@ public:
 	{
 		return m_frame;
 	}
-	t_adventure_map&   get_map();
+	t_adventure_map&       get_map();
+	t_adventure_map const& get_map() const;
 	void               move_view(t_screen_point point);
 
 protected:
@@ -83,6 +84,10 @@ public:
 	{
 		return m_normal_cursor;
 	}
+	t_army*                     get_attacking_army() const
+	{
+		return m_enemy_army;
+	}
 	t_adventure_object*         get_object(t_screen_point point) const;
 	t_counted_ptr<t_army_mover> get_object_mover()
 	{
@@ -115,13 +120,16 @@ public:
 
 protected:
 	virtual t_shared_ptr<t_abstract_bitmap<unsigned short> > create_back_buffer(t_screen_point const& size);
+	void                   drag(t_screen_point point);
 	bool                   get_bridge_point(t_screen_point const& point, t_adv_map_point& result) const;
 	t_bitmap_cursor const& get_move_cursor(t_adventure_path_point const& point) const;
 	t_mouse_window*        get_new_cursor(t_screen_point point) const;
 	bool                   get_path_point(t_adv_map_point const& point, t_adventure_path_point& result) const;
 	bool                   get_path_point(t_screen_point const& point, t_adventure_path_point& result) const;
+	bool                   hidden_by_fog_of_war(t_adventure_object const& object) const;
 	virtual void           on_rects_dirtied(std::vector<t_screen_rect> const& rects);
 	virtual void           on_view_moved(int level, t_screen_point const& pos, t_screen_point const& size);
+	void                   update_cursor(t_screen_point point);
 
 	t_bitmap_cursor                              m_activate_cursor;
 	t_bitmap_cursor                              m_boat_activate_cursor;

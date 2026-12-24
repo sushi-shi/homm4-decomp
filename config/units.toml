@@ -1308,3 +1308,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "debug_message"
 source = "src/game/debug_message.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "windows_game"
+source = "src/game/windows_game.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

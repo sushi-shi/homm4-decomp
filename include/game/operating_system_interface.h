@@ -7,7 +7,8 @@
 class t_operating_system_interface
 {
 public:
-	static HWND get_game_windows_handle();
+	static HWND      get_game_windows_handle();
+	static HINSTANCE get_game_windows_instance();
 };
 
 #endif

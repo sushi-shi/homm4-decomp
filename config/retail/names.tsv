@@ -210,6 +210,9 @@ rva	kind	unit	name
 0x4d5410	function	-	@inflateInit_@12
 0x4d5860	function	-	@uncompress@16
 0x4d58f0	function	-	@compress2@20
+0x4d9886	function	-	_VerQueryValueA@16
+0x4d988c	function	-	_GetFileVersionInfoA@16
+0x4d9892	function	-	_GetFileVersionInfoSizeA@8
 0x4f1a44	function	-	??1_Winit@std@@QAE@XZ
 0x570368	data	-	?npos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@2IB
 0x57036c	data	-	?_C@?1??_Nullstr@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAPBDXZ@4DB
@@ -278,6 +281,7 @@ rva	kind	unit	name
 0x599424	data	inftrees	_cplext
 0x5994a0	data	inftrees	_cpdist
 0x599518	data	inftrees	_cpdext
+0x5995f0	data	-	_IID_IDirectDraw7
 0x5cf238	data	-	__TI2?AVt_streambuf_read_failure@@
 0x5cf2b0	data	-	__TI2?AVt_streambuf_write_failure@@
 0x5d0218	data	-	__TI3?AVout_of_range@std@@
@@ -299,7 +303,6 @@ rva	kind	unit	name
 0x67d3d8	data	-	??_R0?AVt_give_spell_execution_context@?%C:\Work\game\script_give_spell.cpp201331302@@@8
 0x67d8b0	data	-	??_R0?AVt_increase_movement_execution_context@?%C:\Work\game\script_increase_cur_movement.cpp146017142@@@8
 0x67da80	data	-	??_R0?AVt_increase_experience_execution_context@?%C:\Work\game\script_increase_experience.cpp3127915469@@@8
-0x687760	data	-	?g_screen_resolutions@@3PAUt_screen_resolution@@A
 0x687b08	data	deflate	_?my_version@?1??deflateInit2_@@9@9
 0x687b7c	data	-	_z_errmsg
 0x687c18	data	trees	_static_l_desc
@@ -392,6 +395,8 @@ rva	kind	unit	name
 0x6c705d	data	sorted_clip_list	__Ios_init
 0x6d1d60	data	transition_mask	_k_tile_size
 0x6d2000	data	transitions	_k_tile_size
+0x6d2524	data	windows_game	__Wios_init
+0x6d2525	data	windows_game	__Ios_init
 0x6d3540	data	-	?_Global@_Locimp@locale@std@@0PAV123@A
 0x6d3a8c	data	-	??_B?1???k_factory@?$t_script_action_base@$0DF@Vt_script_win_game@@@@$D@@9@51
 0x6d3a90	data	-	?k_factory@?$t_script_action_base@$0DF@Vt_script_win_game@@@@0V?$t_script_action_factory@$0DF@@@B

@@ -20,7 +20,7 @@ from pathlib import Path
 
 from homm4.build import build, configure
 from homm4.compile import cc
-from homm4.core import coff, tables
+from homm4.core import coff, hold, tables
 from homm4.core.project import ROOT, sources
 from homm4.core.tables import Shape
 from homm4.model import plain
@@ -284,6 +284,8 @@ def show(lines: SourceMap | None, start: int, end: int) -> None:
 
 
 def run(args: argparse.Namespace) -> int:
+    if not args.target:
+        hold.refuse("`homm4 sema shape` without a target", "name the unit or the function you work on.")
     known = sources()
     units = [target for target in args.target if target in known] if args.target else list(known)
     make(units)

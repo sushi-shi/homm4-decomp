@@ -15,7 +15,7 @@ import subprocess
 from homm4.build import configure
 from homm4.compare import normalize
 from homm4.compile import claim_comments
-from homm4.core import tsv
+from homm4.core import hold, tsv
 from homm4.core.project import ROOT
 from homm4.match import status
 
@@ -52,6 +52,9 @@ def main(argv: list[str] | None = None) -> int:
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--fast", nargs="+", metavar="U", help="only these units")
     units = parser.parse_args(argv).fast
+    if units is None or len(units) > hold.MANY:
+        hold.refuse("a build of all units" if units is None else f"a build of {len(units)} units at once",
+                    "build the unit you work on, `homm4 build --fast UNIT`, and commit it.")
     if claim_comments.main([]):
         raise SystemExit("[build] `homm4 claim-comments --fix` moves the comments up")
     ninja(configure.configure(units), units or ["all"])

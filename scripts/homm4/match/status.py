@@ -24,7 +24,7 @@ from collections import Counter, defaultdict
 from homm4 import model
 from homm4.compare import normalize, report
 from homm4.compile.claims import CLAIMS
-from homm4.core import tables, tsv
+from homm4.core import hold, tables, tsv
 from homm4.core.pe import Pe
 from homm4.core.post_link import VIEW
 from homm4.core.project import ROOT, sources
@@ -77,9 +77,9 @@ class Total:
         sizes = {function.rva: function.size for function in tables.functions()}
         self.count, self.bytes = len(rvas), sum(sizes[rva] for rva in rvas)
         scored = [(rows[rva], sizes[rva]) for rva in rvas if rva in rows]
-        self.exact = {key: sum(exact(getattr(row, key)) for row, _ in scored) for key in ("cur", "max", "hist")}
+        self.exact = {key: sum(exact(getattr(row, key)) for row, _ in scored) for key in ("cur", "max")}
         self.weighted = {key: sum((getattr(row, key) or 0.0) * size for row, size in scored) / self.bytes
-                         for key in ("cur", "max", "hist")}
+                         for key in ("cur", "max")}
 
 
 def totals(rows: dict[int, Row]) -> tuple[Total, dict[str, Total]]:
@@ -98,7 +98,10 @@ def overall_line(whole: Total) -> str:
 
 
 def movements(units: list[str]) -> None:
-    """What a fast build changed against the ledger. Nothing is banked."""
+    """What a fast build changed against the ledger. Nothing is banked.
+
+    If the text of a function stayed and its score fell, the state of the compiler moved. That is told of exact functions only.
+    """
     before, after = ledger.read(), projected(units)
     for unit in units:
         rows = {rva: row for rva, row in after.items() if row.unit == unit}
@@ -117,7 +120,7 @@ def movements(units: list[str]) -> None:
             elif new.max < old.max - EPS:
                 held = old.cur is not None and abs(new.cur - old.cur) <= EPS
                 lines.append(f"{percent(old.max)}% -> {percent(new.max)}% MAX  {new.name} [{'RESET' if held else 'CHANGED-CUR'}]")
-            elif old.cur is not None and new.cur < old.cur - EPS:
+            elif exact(old.cur) and not exact(new.cur):
                 lines.append(f"CUR {percent(old.cur)}% -> {percent(new.cur)}% (MAX held)  {new.name}")
         print("\n".join(f"[build]   {line}" for line in lines or ["no MAX change"]))
 
@@ -154,12 +157,12 @@ def functions(args: argparse.Namespace) -> int:
         picked.append((rva, row))
     if args.json:
         print(json.dumps([{"rva": f"{rva:#x}", "va": f"{rva + base:#x}", "unit": row.unit, "fn": row.name,
-                           "cur": row.cur, "max": row.max, "hist": row.hist} for rva, row in picked], indent=1))
+                           "cur": row.cur, "max": row.max} for rva, row in picked], indent=1))
         return 0
-    print(f"  {'VA':<10} {'CUR':>7} {'MAX':>7} {'HIST':>7}  unit  function")
+    print(f"  {'VA':<10} {'CUR':>7} {'MAX':>7}  unit  function")
     for rva, row in picked:
         now = "MISSING" if row.cur is None else percent(row.cur)
-        print(f"  {rva + base:#x}   {now:>7} {percent(row.max):>7} {percent(row.hist):>7}  {row.unit}  {row.name}")
+        print(f"  {rva + base:#x}   {now:>7} {percent(row.max):>7}  {row.unit}  {row.name}")
     print(f"  {len(picked)} functions")
     return 0
 
@@ -189,8 +192,7 @@ def check() -> int:
             continue
         kind = "RESET" if old.cur is not None and abs((new.cur or 0) - old.cur) <= EPS else "CHANGED-CUR"
         count += 1
-        print(f"[status] {kind} SOURCE-EDIT MAX DROP {new.unit} {new.name}: {percent(old.max)}% -> {percent(new.max)}% "
-              f"(HIST held at {percent(new.hist)}%)")
+        print(f"[status] {kind} SOURCE-EDIT MAX DROP {new.unit} {new.name}: {percent(old.max)}% -> {percent(new.max)}%")
     print(f"[status] {count} changed functions score below their earlier text" if count else
           f"[status] no source edit lowered MAX ({len(before)} banked functions)")
     return 0
@@ -202,7 +204,7 @@ def page(rows: dict[int, Row]) -> str:
              f"**Heroes of Might and Magic IV Complete 3.0: {whole.weighted['max']:.2f}% matched (MAX)**", "",
              f"- Functions exact: {whole.exact['max']:,} / {whole.count:,}",
              f"- Weighted by size over {whole.bytes:,} bytes of code. CUR {whole.exact['cur']:,} exact "
-             f"({whole.weighted['cur']:.2f}%), HIST {whole.exact['hist']:,} exact ({whole.weighted['hist']:.2f}%).",
+             f"({whole.weighted['cur']:.2f}%).",
              f"- Units with source: {len(units)} / {sum(unit.lib in COUNTED for unit in tables.link_order())}", "",
              "| Unit | Functions exact MAX | Fuzzy MAX | Fuzzy CUR |", "|:---|---:|---:|---:|"]
     lines += [f"| `{unit}` | {total.exact['max']} / {total.count} | {total.weighted['max']:.2f}% | "
@@ -242,6 +244,8 @@ def main(argv: list[str] | None = None) -> int:
         return functions(args)
     if args.command == "diff":
         return diff(args.against)
+    if args.command:
+        hold.refuse(f"`homm4 status {args.command}`", "`homm4 status functions --unit UNIT` shows the scores of a unit.")
     return {"check": check, "update": update, None: summary}[args.command]()
 
 

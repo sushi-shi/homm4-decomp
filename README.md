@@ -23,6 +23,10 @@ homm4 build
 compiles every unit that has source, compares it with the game and prints the scores. Everything it writes is in
 `build/`, which Git ignores.
 
+For now `homm4 build` without `--fast` refuses to start, like the tests and the other checks: first we match as many
+functions as possible ([AGENTS.md](AGENTS.md#the-order-of-the-work)). A fresh checkout needs that first build once:
+`HOMM4_ALLOW_CHECKS=1 homm4 build`.
+
 ## Working on a function
 
 ```sh

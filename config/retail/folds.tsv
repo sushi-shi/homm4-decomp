@@ -912,6 +912,7 @@ rva	name	reason
 0x40b90	??1?$list@Ut_skill@@V?$allocator@Ut_skill@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in adv_ferry
 0x40b90	??1?$list@Viterator@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@V?$allocator@Viterator@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@@3@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in adv_obelisk
 0x40b90	??1?$list@Vt_respawn_point@@V?$allocator@Vt_respawn_point@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in adv_ferry
+0x40b90	??1?$list@W4t_creature_type@@V?$allocator@W4t_creature_type@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in adv_ferry
 0x40b90	??1?$list@W4t_player_color@@V?$allocator@W4t_player_color@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in adv_ferry
 0x40b90	??1?$list@W4t_spell@@V?$allocator@W4t_spell@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in adv_ferry
 0x40b90	??1t_level_map_point_2d_list@@QAE@XZ	equal bodies and references; the copy that was kept stands in adv_ferry
@@ -1413,6 +1414,7 @@ rva	name	reason
 0xe69a0	??1?$list@V?$t_counted_ptr@Vt_abstract_combat_ai_action@@@@V?$allocator@V?$t_counted_ptr@Vt_abstract_combat_ai_action@@@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_map
 0xe69a0	??1?$list@V?$t_counted_ptr@Vt_abstract_combat_object@@@@V?$allocator@V?$t_counted_ptr@Vt_abstract_combat_object@@@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in dialog_choose_lord
 0xe69a0	??1?$list@V?$t_counted_ptr@Vt_adv_dwelling@@@@V?$allocator@V?$t_counted_ptr@Vt_adv_dwelling@@@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_map
+0xe69a0	??1?$list@V?$t_counted_ptr@Vt_adventure_event_base@@@@V?$allocator@V?$t_counted_ptr@Vt_adventure_event_base@@@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_map
 0xe69a0	??1?$list@V?$t_counted_ptr@Vt_adventure_object@@@@V?$allocator@V?$t_counted_ptr@Vt_adventure_object@@@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_map
 0xe69a0	??1?$list@V?$t_counted_ptr@Vt_army@@@@V?$allocator@V?$t_counted_ptr@Vt_army@@@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in dialog_choose_lord
 0xe69a0	??1?$list@V?$t_counted_ptr@Vt_attackable_obstacle@@@@V?$allocator@V?$t_counted_ptr@Vt_attackable_obstacle@@@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in dialog_choose_lord
@@ -2109,6 +2111,7 @@ rva	name	reason
 0x17d030	?erase@?$list@V?$t_counted_ptr@Vt_adv_dwelling@@@@V?$allocator@V?$t_counted_ptr@Vt_adv_dwelling@@@@@std@@@std@@QAE?AViterator@12@V312@0@Z	equal bodies and references; the copy that was kept stands in battlefield
 0x17d030	?erase@?$list@V?$t_counted_ptr@Vt_adv_shipyard@@@@V?$allocator@V?$t_counted_ptr@Vt_adv_shipyard@@@@@std@@@std@@QAE?AViterator@12@V312@0@Z	equal bodies and references; the copy that was kept stands in ai_combat_data_cache
 0x17d030	?erase@?$list@V?$t_counted_ptr@Vt_adventure_event_base@@@@V?$allocator@V?$t_counted_ptr@Vt_adventure_event_base@@@@@std@@@std@@QAE?AViterator@12@V312@0@Z	equal bodies and references; the copy that was kept stands in ai_combat_data_cache
+0x17d030	?erase@?$list@V?$t_counted_ptr@Vt_army@@@@V?$allocator@V?$t_counted_ptr@Vt_army@@@@@std@@@std@@QAE?AViterator@12@V312@0@Z	equal bodies and references; the copy that was kept stands in ai_combat_data_cache
 0x17d030	?erase@?$list@V?$t_counted_ptr@Vt_attackable_obstacle@@@@V?$allocator@V?$t_counted_ptr@Vt_attackable_obstacle@@@@@std@@@std@@QAE?AViterator@12@V312@0@Z	equal bodies and references; the copy that was kept stands in ai_combat_data_cache
 0x17d030	?erase@?$list@V?$t_counted_ptr@Vt_creature_array_wrapper@@@@V?$allocator@V?$t_counted_ptr@Vt_creature_array_wrapper@@@@@std@@@std@@QAE?AViterator@12@V312@0@Z	equal bodies and references; the copy that was kept stands in battlefield
 0x17d030	?erase@?$list@V?$t_counted_ptr@Vt_network_message@@@@V?$allocator@V?$t_counted_ptr@Vt_network_message@@@@@std@@@std@@QAE?AViterator@12@V312@0@Z	equal bodies and references; the copy that was kept stands in -

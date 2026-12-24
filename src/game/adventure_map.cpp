@@ -913,47 +913,49 @@ bool t_adventure_map::set_players(t_map_header const& header, t_player_setup con
 {
 	if (setups == 0)
 		return true;
-
-	std::vector<t_counted_ptr<t_player> > players;
-	int                                   i;
-
-	for (i = 0; i < header.player_count; i++)
+	else
 	{
-		t_player_setup const& setup = setups[i];
+		std::vector<t_counted_ptr<t_player> > players;
+		int                                   i;
 
-		if (setup.is_human)
+		for (i = 0; i < header.player_count; i++)
 		{
-			t_counted_ptr<t_player> player = new t_player(this, false, header.team[setup.color]);
+			t_player_setup const& setup = setups[i];
 
-			player->set_color(setup.color);
-			player->set_name(setup.name);
-			set_alignment(setup, *player, header);
-			player->set_unknown_e4(header.can_be_human[setup.color]);
-			players.push_back(player);
+			if (setup.is_human)
+			{
+				t_counted_ptr<t_player> player = new t_player(this, false, header.team[setup.color]);
+
+				player->set_color(setup.color);
+				player->set_name(setup.name);
+				set_alignment(setup, *player, header);
+				player->set_unknown_e4(header.can_be_human[setup.color]);
+				players.push_back(player);
+			}
 		}
-	}
-	for (i = 0; i < header.player_count; i++)
-	{
-		t_player_setup const& setup = setups[i];
-
-		if (!setup.is_human)
+		for (i = 0; i < header.player_count; i++)
 		{
-			t_counted_ptr<t_player> player = new t_player(this, true, header.team[setup.color]);
+			t_player_setup const& setup = setups[i];
 
-			player->set_color(setup.color);
-			player->set_name(setup.name);
-			set_alignment(setup, *player, header);
-			player->set_unknown_e4(header.can_be_human[setup.color]);
-			players.push_back(player);
+			if (!setup.is_human)
+			{
+				t_counted_ptr<t_player> player = new t_player(this, true, header.team[setup.color]);
+
+				player->set_color(setup.color);
+				player->set_name(setup.name);
+				set_alignment(setup, *player, header);
+				player->set_unknown_e4(header.can_be_human[setup.color]);
+				players.push_back(player);
+			}
 		}
-	}
-	m_players.swap(players);
+		m_players.swap(players);
 
-	initialize_players(m_difficulty);
-	create_shroud_transition_maps();
-	m_current_player = 0;
-	m_local_player = 0;
-	return true;
+		initialize_players(m_difficulty);
+		create_shroud_transition_maps();
+		m_current_player = 0;
+		m_local_player = 0;
+		return true;
+	}
 }
 
 VA(0x004cf9a0, 0xe4)
@@ -2246,7 +2248,7 @@ void t_adventure_map::stamp_object_height(t_adventure_object const& object)
 
 			if (vertex_height != 0)
 			{
-				t_adventure_tile_vertex& vertex = m_vertices.get(position + point);
+				t_adventure_tile_vertex& vertex = m_vertices.get(point + position);
 
 				vertex_height += height;
 				if (vertex.get_bridge_height() < vertex_height)

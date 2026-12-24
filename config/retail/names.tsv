@@ -440,7 +440,6 @@ rva	kind	unit	name
 0x2cf540	function	-	??_Gt_simple_hidden_button@?%C:\Work\game\dialog_network_join.cpp289207592@@UAEPAXI@Z
 0x2cf560	function	-	??1t_simple_hidden_button@?%C:\Work\game\dialog_network_join.cpp289207592@@UAE@XZ
 0x2cfdf0	function	-	??_Gt_network_join@@UAEPAXI@Z
-0x2cfe10	function	-	??1t_network_join@@UAE@XZ
 0x2d0dc0	function	-	??1t_server_info@@QAE@XZ
 0x2d6110	function	-	??1?$vector@Ut_server_info@@V?$allocator@Ut_server_info@@@std@@@std@@QAE@XZ
 0x2d6150	function	-	?_Destroy@?$vector@Ut_server_info@@V?$allocator@Ut_server_info@@@std@@@std@@IAEXPAUt_server_info@@0@Z

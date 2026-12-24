@@ -161,9 +161,9 @@ namespace
 	public:
 		t_backdrop_caches(double scale);
 
-		t_bitmap_group_cache& get(t_town_type town, t_terrain_type terrain)
+		t_bitmap_group_cache* operator[](t_town_type town)
 		{
-			return m_caches[town][terrain];
+			return m_caches[town];
 		}
 		double get_scale() const
 		{
@@ -1777,9 +1777,10 @@ int t_town_window::get_load_time(t_town* town)
 	return result;
 }
 
-//TMP VA(0x008b6230, 0x164)
+VA(0x008b6230, 0x164)
 static t_bitmap_group_cache& get_backdrop(t_town_type type, t_terrain_type terrain, double scale)
 {
+	DATA(0x00ad0840)
 	static std::vector<t_backdrop_caches> arrays;
 	int                                   i;
 
@@ -1790,7 +1791,7 @@ static t_bitmap_group_cache& get_backdrop(t_town_type type, t_terrain_type terra
 	}
 	if (i == arrays.size())
 		arrays.push_back(t_backdrop_caches(scale));
-	return arrays[i].get(type, terrain);
+	return arrays[i][type][terrain];
 }
 
 VA(0x008b6410, 0x9c)
@@ -1805,8 +1806,6 @@ void t_town_window::enter_town()
 	update_creature_windows();
 	update_nobility_display();
 }
-
-t_cached_ptr<t_bitmap_group> get_highlight(t_town_type type);
 
 VA(0x008b64b0, 0x51c)
 void t_town_window::set_new_town(t_town* town, t_progress_handler* handler)
@@ -1851,9 +1850,15 @@ void t_town_window::set_new_town(t_town* town, t_progress_handler* handler)
 		m_backdrop = get_backdrop(type, terrain, get_scale_factor()).get(handler);
 
 		t_bitmap_group::iterator layer_ptr = m_backdrop->begin();
-		t_bitmap_layer*          layer = (*layer_ptr++).get();
-		t_screen_rect            rect = m_bitmaps->find("town_image")->get_rect();
-		int                      top = rect.bottom - layer->get_rect().height();
+		t_bitmap_layer*          layer = (*layer_ptr).get();
+		t_bitmap_layer*          town_image;
+		t_screen_rect            rect;
+		int                      top;
+
+		layer_ptr++;
+		town_image = m_bitmaps->find("town_image");
+		rect = town_image->get_rect();
+		top = rect.bottom - layer->get_rect().height();
 
 		if (m_backdrop_window != 0)
 			m_backdrop_window->set_bitmap(layer, false);
@@ -1865,7 +1870,7 @@ void t_town_window::set_new_town(t_town* town, t_progress_handler* handler)
 		if (old_type != type)
 			create_building_windows();
 
-		std::list<t_counted_ptr<t_bitmap_layer_window> >::iterator window;
+		t_window_list::iterator window;
 
 		for (window = m_backdrop_layers.begin(); window != m_backdrop_layers.end(); window++)
 			(*window)->close(true);
@@ -1927,19 +1932,17 @@ void t_town_window::create_dwelling_icons()
 		new t_bitmap_layer_window(layer, -origin, m_background, true);
 	for (i = 0; i < k_dwelling_icon_count; i++)
 	{
-		t_dwelling_icon& icon = m_dwelling_icons[i];
-
-		if (icon.portrait == 0)
+		if (m_dwelling_icons[i].portrait == 0)
 			continue;
 
-		t_screen_point point = m_background->to_client(icon.button->get_screen_rect().top_left());
+		t_screen_point point = m_background->to_client(m_dwelling_icons[i].button->get_screen_rect().top_left());
 
-		icon.inset = new t_bitmap_layer_window(inset_layer, point - portrait_rect.top_left(), m_background, true);
-		icon.inset->set_visible(false);
-		icon.text = new t_text_window(get_font(text_rect.height()), text_rect, icon.inset, "", t_pixel_24(0, 0, 0), false,
+		m_dwelling_icons[i].inset = new t_bitmap_layer_window(inset_layer, point - portrait_rect.top_left(), m_background, true);
+		m_dwelling_icons[i].inset->set_visible(false);
+		m_dwelling_icons[i].text = new t_text_window(get_font(text_rect.height()), text_rect, m_dwelling_icons[i].inset, "", t_pixel_24(0, 0, 0), false,
 		                              false);
-		icon.text->set_justification(k_justify_center);
-		icon.text->set_drop_shadow(true, t_pixel_24(200, 200, 200));
+		m_dwelling_icons[i].text->set_justification(k_justify_center);
+		m_dwelling_icons[i].text->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	}
 }
 
@@ -2099,12 +2102,17 @@ void t_town_window::skeleton_transformer(t_button* button)
 	update_creature_windows();
 }
 
+static void close_cheat_dialog()
+{
+	if (g_cheat_dialog != 0 && g_cheat_dialog->is_open())
+		g_cheat_dialog->close(true);
+}
+
 VA(0x008b8630, 0x47)
 void t_town_window::on_close()
 {
 	stop_listening();
-	if (g_cheat_dialog != 0 && g_cheat_dialog->is_open())
-		g_cheat_dialog->close(true);
+	close_cheat_dialog();
 	g_cheat_dialog = 0;
 }
 
@@ -2700,8 +2708,7 @@ bool t_town_window::key_down(t_key_event event)
 	}
 	if (event.check_key_event(k_key_tab, 0))
 	{
-		if (g_cheat_dialog != 0 && g_cheat_dialog->is_open())
-			g_cheat_dialog->close(true);
+		close_cheat_dialog();
 		if (!m_frame->get_map()->is_network())
 		{
 			g_cheat_dialog = 0;

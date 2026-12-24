@@ -982,6 +982,7 @@ void t_adventure_frame::restart_game()
 {
 	if (!yes_no_dialog(k_text_confirm_restart))
 		return;
+	assert(m_map_window);
 	replay_turn_finish();
 	if (!m_map_window->halt_movement())
 		return;
@@ -2535,7 +2536,7 @@ void t_adventure_frame::options()
 		else if (m_map_window != 0)
 		{
 			t_screen_point       center = m_map_window->get_view_pos() + m_map_window->get_view_size() / 2;
-			t_level_map_point_2d position = m_map_window->get_level_map_point(center);
+			t_level_map_point_2d position(m_map_window->get_map_point(center), m_map_window->get_view_level());
 
 			update_active_sounds(position, *m_map);
 		}
@@ -3121,7 +3122,7 @@ void execute_learn_skill_cheat(std::pair<t_army*, t_hero*> army_and_hero, t_skil
 	bool               first = true;
 
 	skills.push_back(skill);
-	while (skills.size() != 0)
+	while (!skills.empty())
 	{
 		skill = skills.back();
 		skills.pop_back();

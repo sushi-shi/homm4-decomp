@@ -1133,3 +1133,13 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "spell_icon"
 source = "src/game/spell_icon.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "bitmap_cursor"
+source = "src/game/bitmap_cursor.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "creature_icon_window"
+source = "src/game/creature_icon_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

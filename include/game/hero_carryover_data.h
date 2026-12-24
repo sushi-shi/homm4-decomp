@@ -6,6 +6,7 @@
 #define HERO_CARRYOVER_DATA_H
 
 #include <algorithm>
+#include <assert.h>
 #include <bitset>
 #include <string>
 
@@ -28,6 +29,7 @@ public:
 	}
 	t_artifact const& get_artifact(t_artifact_slot slot) const
 	{
+		assert(slot >= 0 && slot < k_artifact_slot_count);
 		return m_artifacts[slot];
 	}
 	t_artifact_list const& get_backpack() const
@@ -44,6 +46,7 @@ public:
 	}
 	int get_bonus(t_stat_type stat) const
 	{
+		assert(stat >= 0 && stat < k_stat_count);
 		return m_bonuses[stat];
 	}
 	t_hero_class get_class() const
@@ -56,6 +59,7 @@ public:
 	}
 	t_skill_mastery get_mastery(t_skill_type skill) const
 	{
+		assert(skill >= 0 && skill < k_skill_type_count);
 		return m_skills[skill];
 	}
 	std::string const& get_name() const
@@ -80,10 +84,12 @@ public:
 	}
 	void set_alignment(t_town_type alignment)
 	{
+		assert(alignment >= 0 && alignment < k_town_type_count);
 		m_alignment = alignment;
 	}
 	void set_artifact(t_artifact_slot slot, t_artifact const& artifact)
 	{
+		assert(slot >= 0 && slot < k_artifact_slot_count);
 		m_artifacts[slot] = artifact;
 	}
 	void set_backpack(std::vector<t_artifact> const& backpack)
@@ -104,6 +110,7 @@ public:
 	}
 	void set_class(t_hero_class new_class)
 	{
+		assert(new_class >= 0 && new_class < k_hero_class_count);
 		m_class = new_class;
 	}
 	void set_experience(int experience)
@@ -120,6 +127,8 @@ public:
 	}
 	void set_mastery(t_skill_type skill, t_skill_mastery mastery)
 	{
+		assert(skill >= 0 && skill < k_skill_type_count);
+		assert(mastery >= k_mastery_none && mastery < k_skill_mastery_count);
 		m_skills[skill] = mastery;
 	}
 	void set_name(std::string const& name)

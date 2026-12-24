@@ -98,6 +98,11 @@ public:
 	virtual void set_spell(t_spell spell, t_combat_action_message const& message, int power, t_spell_source source) = 0;
 
 	void add_immunity(t_artifact_spell_immunity const& immunity);
+	bool can_remove(t_spell spell) const // not if an artifact or another creature gives it
+	{
+		return !m_spell_effects[spell].sources[k_spell_source_artifact]
+		       && !m_spell_effects[spell].sources[k_spell_source_influence];
+	}
 	bool belongs_to_defender() const
 	{
 		return m_belongs_to_defender;
@@ -113,6 +118,14 @@ public:
 	int  get_permanent_deaths() const
 	{
 		return m_permanent_deaths;
+	}
+	int  get_salvageable_bodies() const // that can still be brought back to life
+	{
+		int bodies = get_original_number() - m_permanent_deaths - get_number();
+
+		if (bodies < 0)
+			return 0;
+		return bodies;
 	}
 	int  get_spell_power(t_spell spell, int base) const;
 	bool has_artifact_immunity(t_spell spell, std::string* artifact_name) const;

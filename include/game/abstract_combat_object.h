@@ -37,7 +37,10 @@ public:
 	virtual bool is_creature() const;
 	virtual bool is_permanent() const;
 
-	t_map_point_2d            get_cell_position() const;
+	t_map_point_2d            get_cell_position() const
+	{
+		return m_position >> 4;
+	}
 	t_map_rect_2d             get_cell_rect() const;
 	t_combat_footprint const& get_footprint() const;
 	t_map_point_2d            get_footprint_center(t_map_point_2d const& position) const;

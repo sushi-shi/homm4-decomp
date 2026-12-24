@@ -7,7 +7,12 @@
 
 #include <bitset>
 #include <exception>
+<<<<<<< HEAD
+#include <map>
+||||||| 577da2a
+=======
 #include <streambuf>
+>>>>>>> lane/codecs
 #include <string>
 #include <vector>
 
@@ -86,7 +91,10 @@ public:
 	{
 		return m_default_heroes.get_generic(portrait_id);
 	}
-	std::vector<t_default_hero> get_unused_heroes(t_hero_class hero_class, bool is_male) const;
+	std::vector<t_default_hero> get_unused_heroes(t_hero_class hero_class, bool is_male) const
+	{
+		return m_default_heroes.get_unused(hero_class, is_male);
+	}
 	bool            is_hero_portrait_used(int portrait_id) const
 	{
 		return m_default_heroes.is_portrait_used(portrait_id);
@@ -137,6 +145,17 @@ public:
 	t_adventure_object& get_adv_object(int number)
 	{
 		return *m_objects[number].object;
+	}
+	t_adventure_object* get_object_by_global_id(unsigned int id)
+	{
+		if (id == 0)
+			return 0;
+
+		t_global_id_map::iterator result = m_global_ids.find(id);
+
+		if (result == m_global_ids.end())
+			return 0;
+		return result->second.get();
 	}
 	t_adventure_tile& get_adv_tile(t_level_map_point_2d const& point)
 	{
@@ -212,11 +231,17 @@ protected:
 	bool set_players(t_map_header const& header, t_player_setup const* setups);
 
 private:
+<<<<<<< HEAD
+	typedef std::map<unsigned int, t_counted_ptr<t_adventure_object> > t_global_id_map;
+
+||||||| 577da2a
+=======
 	typedef std::vector<t_counted_ptr<t_global_continuous_event> >  t_continuous_event_vector;
 	typedef std::vector<t_counted_ptr<t_global_placed_event> >      t_placed_event_vector;
 	typedef std::vector<t_counted_ptr<t_global_timed_event> >       t_timed_event_vector;
 	typedef std::vector<t_counted_ptr<t_global_triggerable_event> > t_triggerable_event_vector;
 
+>>>>>>> lane/codecs
 	struct t_object_node
 	{
 		t_object_node();
@@ -243,6 +268,12 @@ private:
 	char                                  m_unknown_d9[0x13];
 	int                                   m_day;
 	t_default_hero_list                   m_default_heroes;
+<<<<<<< HEAD
+	char                                  m_unknown_120[0x140];
+	t_global_id_map                       m_global_ids;
+||||||| 577da2a
+	char                                  m_unknown_120[0x150];
+=======
 	char                                  m_unknown_120[0x10];
 	t_scenario_cut_scene_info             m_epilogue;
 	char                                  m_unknown_148[0xc8];
@@ -252,6 +283,7 @@ private:
 	char                                  m_unknown_21c[0x40];
 	t_adventure_global_id_factory         m_global_id_factory;
 	char                                  m_unknown_260[0x10];
+>>>>>>> lane/codecs
 	bool                                  m_guards_can_move;
 	char                                  m_unknown_271[7];
 	int                                   m_local_player; // the player at this computer

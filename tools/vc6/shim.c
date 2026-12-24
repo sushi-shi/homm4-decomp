@@ -522,10 +522,12 @@ static void __cdecl onInstruction(Registers *r)
 }
 
 /* An operand of an expression: its rank, what it is, the number of its symbol, a name. `v` is a variable or parameter,
- * `a` the address of one, `c` the result of a call, with the function, `-` something else. */
+ * `a` the address of one, `c` the result of a call, with the function, `e` the value of an expression that the function
+ * uses again, `l` a load through such a value, `-` something else. */
 static void ranked(const Byte *t)
 {
     const Byte *symbol = t[8] >= 1 && t[8] <= 3 ? *(Byte **)(t + 0x14) : 0, *made;
+    const Byte *base = (t[8] == 5 || t[8] == 6) && !DWORD_AT(t, 0x2c) ? *(Byte **)(t + 0x28) : t;
     const char *name;
     char what = '-';
     if (symbol && (symbol[4] == 4 || symbol[4] == 5))
@@ -536,7 +538,11 @@ static void ranked(const Byte *t)
         symbol = *(Byte **)(made + 0x14);
         what = 'c';
     }
-    name = what == 'c' ? *(char **)(symbol + 0x18) : what != '-' && *(Byte **)symbol ? *(char **)(*(Byte **)symbol + 0x18) : 0;
+    else if (base && (base[8] == 1 || base[8] == 2) && (made = *(Byte **)(base + 0x14))[4] == 3 && !DWORD_AT(made, 0x14)) {
+        symbol = made;
+        what = base == t ? 'e' : 'l';
+    }
+    name = what == 'c' ? *(char **)(symbol + 0x18) : (what == 'v' || what == 'a') && *(Byte **)symbol ? *(char **)(*(Byte **)symbol + 0x18) : 0;
     fprintf(registers, "\t%lx\t%c\t%lu\t%s", DWORD_AT(t, 0x0c), what,
             what == '-' ? 0 : DWORD_AT(symbol, what == 'c' ? 0x28 : 0x1c), name ? name : "");
 }

@@ -1365,16 +1365,6 @@ source = "src/game/map_header.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "unit_1ad520"
-source = "src/game/campaign_position_choice.cpp"
-flags = "game_o2_ob2_mt_gx_gr"
-
-[[unit]]
-unit = "campaign_file_header"
-source = "src/game/campaign_file_header.cpp"
-flags = "game_o2_ob2_mt_gx_gr"
-
-[[unit]]
 unit = "options"
 source = "src/game/options.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
@@ -1392,6 +1382,26 @@ flags = "game_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "keyword_replacer"
 source = "src/game/keyword_replacer.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "can_cast"
+source = "src/game/can_cast.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "spellbook_window"
+source = "src/game/spellbook_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_1ad520"
+source = "src/game/campaign_position_choice.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "campaign_file_header"
+source = "src/game/campaign_file_header.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]

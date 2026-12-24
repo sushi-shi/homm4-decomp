@@ -84,13 +84,13 @@ t_dialog_coliseum::t_dialog_coliseum(t_adventure_frame* frame, t_adv_coliseum* c
 		hero_window->select(best);
 	}
 	hero_window->set_handler(discard_1st_argument<t_creature_select_window*, t_creature_stack*>(
-		bound_handler(*this, &t_dialog_coliseum::hero_selection_change)));
+		bound_handler(*this, &t_dialog_coliseum::hero_selection_change).get()));
 
 	t_counted_ptr<t_creature> creature = coliseum->get_opponent(*m_hero, true);
 
 	layer = m_bitmaps->find("icon");
 	rect = layer->get_rect();
-	m_creature_window = new t_creature_icon_window(rect, window, creature.get(), false);
+	m_creature_window = new t_creature_icon_window(rect, window, creature, false);
 	m_creature_window->set_right_click_text(creature->get_right_click_text());
 	rect = m_bitmaps->find("icon_text")->get_rect();
 
@@ -101,10 +101,10 @@ t_dialog_coliseum::t_dialog_coliseum(t_adventure_frame* frame, t_adv_coliseum* c
 	m_creature_text->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	set_help(m_creature_text, help, "creature");
 
-	t_screen_rect parent_rect = get_parent()->get_client_rect();
+	t_screen_point size = get_parent()->get_client_rect().size();
 
 	rect = m_bitmaps->get_rect();
-	rect += (parent_rect.size() - rect.size()) / 2;
+	rect += (size - rect.size()) / 2;
 	init(rect);
 }
 
@@ -129,7 +129,7 @@ void t_dialog_coliseum::hero_selection_change(t_creature_stack* stack)
 
 	t_counted_ptr<t_creature> creature = m_coliseum->get_opponent(*m_hero, true);
 
-	m_creature_window->set_creature(creature.get(), false);
+	m_creature_window->set_creature(creature, false);
 	m_creature_window->set_right_click_text(creature->get_right_click_text());
 
 	std::string text = format_string("%i ", creature->get_number()) + creature->get_name(false, -1);

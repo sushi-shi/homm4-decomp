@@ -278,7 +278,8 @@ bool t_hero_carryover_data::read(std::streambuf& stream, int forced_version)
 
 		if (mastery < k_mastery_none || mastery >= k_skill_mastery_count)
 			return false;
-		m_skills[skill] = static_cast<t_skill_mastery>(mastery);
+		else
+			m_skills[skill] = static_cast<t_skill_mastery>(mastery);
 	}
 	if (!::read(stream, m_spellbook))
 		return false;

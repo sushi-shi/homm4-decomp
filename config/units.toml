@@ -2151,3 +2151,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "hero_keyword_replacer"
 source = "src/game/hero_keyword_replacer.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "default_heroes"
+source = "src/game/default_heroes.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

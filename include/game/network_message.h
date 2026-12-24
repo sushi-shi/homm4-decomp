@@ -33,7 +33,9 @@ enum t_network_message_type
 	k_message_player_funds = 41,
 	k_message_necromancy_results = 48,
 	k_message_gateway_battle = 52, // see gateway_base.h
-	k_message_cast_spell = 58
+	k_message_cast_spell = 58,
+	k_message_retreat = 63,
+	k_message_no_retreat = 67      // the other computer player goes on with the combat
 };
 
 #endif

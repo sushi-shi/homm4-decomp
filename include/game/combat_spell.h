@@ -47,6 +47,10 @@ public:
 	virtual bool            left_click(t_screen_point const& point);
 
 	std::string                      get_action_text(bool mirrored) const;
+	t_spell                          get_spell() const
+	{
+		return m_spell;
+	}
 	t_artifact_type                  get_artifact_type() const
 	{
 		return m_artifact_type;

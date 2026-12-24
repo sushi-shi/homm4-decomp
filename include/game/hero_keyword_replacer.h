@@ -33,6 +33,7 @@ public:
 	void add_artifact(t_artifact const& artifact);
 	void add_creatures(t_creature_array const& army, bool approximate);
 	void add_hero(t_hero const* hero);
+	void add_skill(t_skill const& skill);
 
 	virtual void add_material(int amount, t_material material);
 

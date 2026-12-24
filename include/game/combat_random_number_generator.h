@@ -11,6 +11,14 @@ class t_battlefield;
 enum t_combat_random_purpose
 {
 	k_combat_random_damage       = 0,
+	k_combat_random_ai_melee        = 2, // 2 to 9: see t_abstract_combat_ai_action::set_weight
+	k_combat_random_ai_move         = 3,
+	k_combat_random_ai_ranged_area  = 4,
+	k_combat_random_ai_ranged       = 5,
+	k_combat_random_ai_spell        = 8,
+	k_combat_random_ai_spell_target = 9,
+	k_combat_random_ai_retreat      = 10,
+	k_combat_random_ai_point        = 11,
 	k_combat_random_block        = 17,
 	k_combat_random_luck         = 27,
 	k_combat_random_morale       = 28
@@ -24,6 +32,7 @@ public:
 	int operator()(int creature_id_1, int creature_id_2, int purpose); // creature ids: 0 for none
 	int operator()(int maximum, int creature_id_1, int creature_id_2, int purpose);
 	int operator()(int minimum, int maximum, int creature_id_1, int creature_id_2, int purpose);
+	double operator()(double maximum, int id_1, int id_2, int purpose);
 
 	long get_seed() const
 	{

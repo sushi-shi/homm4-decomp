@@ -1989,3 +1989,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "combat_path_finder_base"
 source = "src/game/combat_path_finder_base.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "combat_ai"
+source = "src/game/combat_ai.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

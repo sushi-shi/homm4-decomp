@@ -121,6 +121,9 @@ events in the form of the map (0x007D7270).
 | events | from 2: `uint16` version of the scripts, then 4 built-in events (attacked, captured, defended, visited) and, each with a `uint16` count, the timed, triggerable and continuous events |
 | `bool` | from 3: the owner may take the garrison away; before that always |
 
+A garrison (`t_adv_garrison::read` 0x004423A0) has the version 6 of its own in front. Below 6 this part has no version:
+it is the garrison's less 1, and a garrison of version 0 has no data.
+
 In a map (`read_from_map` 0x007D3F60, `read_data_from_map` 0x007D3FB0):
 
 | Type | Meaning |

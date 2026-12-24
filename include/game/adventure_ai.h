@@ -41,5 +41,6 @@ private:
 // Gives the best creatures to one of the two armies; true if it can be done. The flag tells if anything has changed.
 bool  shuffle_armies(t_adventure_ai const& ai, t_creature_array& left, t_creature_array& right, bool& changed, bool unknown);
 float value_of_combat(t_creature_array const* attacker, t_creature_array const* defender);
+float value_lost_in_combat(t_creature_array const* attacker, t_creature_array const* defender, bool unknown);
 
 #endif

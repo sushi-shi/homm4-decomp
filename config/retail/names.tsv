@@ -8,6 +8,8 @@ rva	kind	unit	name
 0x10340	function	campaign_file_header	?find_resource@t_abstract_resource_cache_base@@IAE_NPBUt_resource_directory@@@Z
 0x31b40	function	-	?_Xran@?$bitset@$0PI@@std@@ABEXXZ
 0x33c80	function	-	?drop_graveyard_artifacts@t_adv_artifact_pile@@SAXAAVt_creature_array@@PAVt_player@@@Z
+0x430a0	function	adv_garrison	?get_castle_level@t_adv_garrison@@$4PPPPPPPM@A@BE?AW4t_town_image_level@@XZ
+0x430b0	function	adv_garrison	?get_creature_array@t_creature_array@@WEM@AEPAV1@XZ
 0x0b6aa0	function	-	?update_materials@t_adventure_frame@@QAEXXZ
 0xc5df0	function	-	?game_over@t_adventure_frame@@QAEXW4t_game_over_result@@H_N@Z
 0xc6700	function	-	?get_turn_duration_timer@t_adventure_frame@@QBE?AV?$t_counted_ptr@Vt_turn_duration_timer@@@@XZ
@@ -326,6 +328,11 @@ rva	kind	unit	name
 0x570ff0	data	-	??_8t_stationary_adventure_object@@7Bt_adventure_object@@@
 0x570ffc	data	-	??_8t_stationary_adventure_object@@7Bt_abstract_stationary_adv_object@@@
 0x5736c4	data	hero	??_7t_read_failure_no_message@t_adventure_map@@6B@
+0x574c30	data	-	??_7t_adv_garrison@@6Bt_adv_object_map_info@@@
+0x574c70	data	-	??_7t_adv_garrison@@6B@
+0x574df0	data	-	??_8t_adv_garrison@@7B@
+0x574df8	data	-	??_8t_adv_garrison@@7Bt_adventure_object@@@
+0x574e04	data	-	??_8t_adv_garrison@@7Bt_abstract_stationary_adv_object@@@
 0x578df4	data	-	??_8?$basic_ofstream@DU?$char_traits@D@std@@@std@@7B@
 0x578e14	data	-	__real@4@3fff8000000000000000
 0x578e40	data	-	__real@4@3ff8a3d70a3d70a3d800
@@ -492,6 +499,8 @@ rva	kind	unit	name
 0x68dae4	data	-	?_Nil@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@Ut_string_insensitive_less@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@2@Ut_string_insensitive_less@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@1PAU_Node@12@A
 0x68def0	data	adv_actor_model_definition	_k_tile_size
 0x68ef58	data	-	?k_map_needs_addition@@3Vt_external_string@@B
+0x68f024	data	adv_garrison	_g_garrison_registration
+0x68f028	data	adv_garrison	_k_tile_size
 0x68f4e0	data	adv_object_model	_k_tile_size
 0x697e6c	data	-	?_Nilrefs@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_adv_object_type@@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_adv_object_type@@Ut_string_insensitive_less@@V?$allocator@W4t_adv_object_type@@@2@@2@Ut_string_insensitive_less@@V?$allocator@W4t_adv_object_type@@@2@@std@@1IA
 0x697e70	data	-	?_Nil@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_adv_object_type@@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_adv_object_type@@Ut_string_insensitive_less@@V?$allocator@W4t_adv_object_type@@@2@@2@Ut_string_insensitive_less@@V?$allocator@W4t_adv_object_type@@@2@@std@@1PAU_Node@12@A

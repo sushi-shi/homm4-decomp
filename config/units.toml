@@ -1435,6 +1435,11 @@ source = "src/game/obelisk_reward.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "object_registration"
+source = "src/game/object_registration.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "windows_game"
 source = "src/game/windows_game.cpp"
 flags = "game_o2_ob2_mt_gx_gr"

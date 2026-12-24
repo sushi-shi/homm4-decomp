@@ -1,13 +1,40 @@
-// Makes the objects of the adventure map from the names of their models.
-//
-// Evidence: only what the units matched so far need is described. The debug map has the names of the functions.
+// Makes the objects of the adventure map from the names of their models. A class registers itself for a type of
+// object with a static t_object_registration; it may do so for one subtype only.
 #ifndef OBJECT_REGISTRATION_H
 #define OBJECT_REGISTRATION_H
 
 #include <string>
 
-class t_qualified_adv_object_type;
+#include "adv_object_type.h"
+
 class t_stationary_adventure_object;
+
+class t_object_factory_base
+{
+public:
+	virtual t_stationary_adventure_object* create(std::string const&                 model_name,
+	                                              t_qualified_adv_object_type const& type) const = 0;
+};
+
+template <class t_object>
+class t_object_factory : public t_object_factory_base
+{
+public:
+	virtual t_stationary_adventure_object* create(std::string const&                 model_name,
+	                                              t_qualified_adv_object_type const& type) const
+	{
+		return new t_object(model_name);
+	}
+};
+
+class t_object_registration_base
+{
+public:
+	t_object_registration_base(t_adv_object_type type, t_object_factory_base const* factory);
+	t_object_registration_base(t_adv_object_type type, int major_subtype, t_object_factory_base const* factory);
+	t_object_registration_base(t_adv_object_type type, int major_subtype, int minor_subtype,
+	                           t_object_factory_base const* factory);
+};
 
 t_stationary_adventure_object* create_adv_object(std::string const& model_name);
 t_stationary_adventure_object* create_adv_object(std::string const& model_name, t_qualified_adv_object_type const& type);

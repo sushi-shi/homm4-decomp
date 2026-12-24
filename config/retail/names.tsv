@@ -117,8 +117,8 @@ rva	kind	unit	name
 0x3ad5a0	function	-	?send_new_class@@YAXPAVt_player@@PAVt_hero@@@Z
 0x3c8510	function	-	?build_tile_color_table@@YAXHAAV?$vector@GV?$allocator@G@std@@@std@@@Z
 0x3d3ab0	function	-	?test@?$bitset@$06@std@@QBE_NI@Z
-0x3d79b0	function	owned_scriptable_adv_object	_$E33
-0x3d79d0	function	owned_scriptable_adv_object	_$E47
+0x3d79b0	function	owned_scriptable_adv_object	_$E42
+0x3d79d0	function	owned_scriptable_adv_object	_$E52
 0x3d8e40	function	-	??1t_string_pair@@QAE@XZ
 0x3e6680	function	-	??_9@$BCI@AE
 0x3f0aa0	function	-	?k_factory@?$t_script_boolean_expression_base@$04Vt_script_expression_false@@@@$E

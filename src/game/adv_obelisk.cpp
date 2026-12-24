@@ -137,25 +137,29 @@ void t_adv_obelisk::activate_trigger(t_army* army, t_adv_map_point const& point,
 VA(0x00449c60, 0x7ab)
 void t_adv_obelisk::place_artifact(t_adventure_map* map, t_army* army)
 {
-	t_level_map_point_2d                                       center;
-	t_level_map_point_2d                                       point;
-	t_obelisk_color                                            color = static_cast<t_obelisk_color>(get_major_subtype());
-	std::vector<t_level_map_point_2d>                          centers;
-	std::vector<t_level_map_point_2d>                          candidates;
+	t_level_map_point_2d                        center;
+	t_level_map_point_2d                        point;
+	t_map_point_2d                              size;
+	t_map_point_2d                              offset;
+	t_obelisk_color                             color = static_cast<t_obelisk_color>(get_major_subtype());
+	std::vector<t_level_map_point_2d>           centers;
+	std::vector<t_level_map_point_2d>           candidates;
 	std::vector<t_stationary_adventure_object*> decorations;
-	std::vector<t_level_map_point_2d>                          decoration_positions;
-	std::vector<int>                                           radii;
-	std::list<t_obelisk_marker>                                markers = map->get_obelisk_markers(color);
-	t_map_point_2d                                             size;
-	int                                                        i;
+	std::vector<t_level_map_point_2d>           decoration_positions;
+	std::vector<int>                            radii;
+	std::list<t_obelisk_marker>                 markers = map->get_obelisk_markers(color);
+	int                                         i;
 
-	if (markers.size() > 0)
+	if (markers.size() != 0)
 	{
-		for (std::list<t_obelisk_marker>::iterator marker = markers.begin(); marker != markers.end(); ++marker)
+		std::list<t_obelisk_marker>::iterator marker = markers.begin();
+
+		while (marker != markers.end())
 		{
 			center = marker->get_location();
 			centers.push_back(center);
 			radii.push_back(marker->get_radius());
+			marker++;
 		}
 		size = t_map_point_2d(1, 1);
 	}
@@ -169,22 +173,19 @@ void t_adv_obelisk::place_artifact(t_adventure_map* map, t_army* army)
 	for (i = 0; i < centers.size(); i++)
 	{
 		int extent = (radii[i] + 0.5) * 0.5;
-		int row;
-		int column;
 
-		for (row = -extent; row < size.row + extent; row++)
+		for (offset.row = -extent; offset.row < size.row + extent; offset.row++)
 		{
-			for (column = -extent; column < size.column + extent; column++)
+			for (offset.column = -extent; offset.column < size.column + extent; offset.column++)
 			{
 				int j;
 
 				for (j = 0; j < 8; j++)
 				{
-					point = centers[i];
-					point += t_map_point_2d(row, column);
+					point = centers[i] + offset;
 					if (!map->is_valid(point))
 						continue;
-					if (!map->get_adv_tile(point).is_land())
+					if (!map->is_land(point))
 						continue;
 					if (distance(point - centers[i]) > radii[i])
 						continue;

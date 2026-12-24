@@ -3,6 +3,7 @@
 #include "hero.h"
 
 #include <algorithm>
+#include <assert.h>
 #include <map>
 #include <math.h>
 
@@ -639,7 +640,7 @@ void t_hero::add_primary_skill(std::vector<t_skill>& choices, t_adventure_map co
 		skill.mastery = t_skill_mastery(get_skill(skill.type) + 1);
 		if (skill.mastery != k_mastery_basic)
 			continue;
-		if (!map.get_allowed_skills().test(skill.type))
+		if (!map.get_allowed_skills()[skill.type])
 			continue;
 		if (can_learn(skill))
 			skills.push_back(skill);
@@ -650,6 +651,189 @@ void t_hero::add_primary_skill(std::vector<t_skill>& choices, t_adventure_map co
 		chosen[skill.type] = true;
 		choices.push_back(skill);
 	}
+}
+
+// Offers one more level of a skill that the hero can learn at once: one of a primary skill that has none among the
+// choices yet, and at first one of the class. False if there is none.
+//
+// Retail bug: a primary skill is drawn, but then its number is not used, and the skill comes from all of them.
+VA(0x0072b010, 0x44b)
+static bool increase_existing_skills(t_hero const& hero, std::vector<t_skill>& choices, t_adventure_map const& map,
+                                     bool* chosen)
+{
+	std::bitset<k_primary_skill_count> not_offered;
+	std::bitset<k_primary_skill_count> available;
+	std::vector<t_skill>               skills;
+	t_skill                            skill;
+	int                                i;
+
+	not_offered.set();
+	available.reset();
+	for (i = 0; i < choices.size(); i++)
+		not_offered[get_primary_skill(choices[i].type)] = false;
+	for (skill.type = t_skill_type(0); skill.type < k_skill_type_count; enum_incr(skill.type))
+	{
+		if (chosen[skill.type])
+			continue;
+
+		t_skill_type primary_skill = get_primary_skill(skill.type);
+
+		if (hero.get_skill(primary_skill) == k_mastery_none)
+			continue;
+		skill.mastery = t_skill_mastery(hero.get_skill(skill.type) + 1);
+		if (skill.mastery >= k_skill_mastery_count || !hero.can_learn(skill))
+			continue;
+		if (skill.mastery == k_mastery_basic && !map.get_allowed_skills()[skill.type])
+			continue;
+		skills.push_back(skill);
+		available[primary_skill] = true;
+	}
+	if (skills.empty())
+		return false;
+	if (choices.size() < 2)
+	{
+		std::vector<t_skill> const&        starting_skills = get_starting_skills(hero.get_class());
+		std::bitset<k_primary_skill_count> of_class;
+
+		of_class.reset();
+		for (i = 0; i < starting_skills.size(); i++)
+		{
+			if (starting_skills[i].type >= k_primary_skill_count)
+				continue;
+			of_class[starting_skills[i].type] = true;
+		}
+		of_class &= available;
+		if (of_class.count() > 0)
+			available = of_class;
+	}
+	not_offered &= available;
+	if (not_offered.count() > 0)
+		available = not_offered;
+
+	int number = random(available.count());
+
+	for (skill.type = t_skill_type(0); skill.type < k_primary_skill_count; enum_incr(skill.type))
+	{
+		if (!available[skill.type])
+			continue;
+		if (number-- == 0)
+			break;
+	}
+	i = skills.size();
+	while (i--)
+	{
+		t_skill_type primary_skill = get_primary_skill(skills[i].type);
+
+		if (!available[primary_skill])
+			skills.erase(skills.begin() + i);
+	}
+	assert(skills.size() > 0);
+	skill = skills[random(skills.size())];
+	chosen[skill.type] = true;
+	choices.push_back(skill);
+	return true;
+}
+
+// Three skills if there are as many: levels of the skills that the hero has, or a new primary skill.
+VA(0x0072aa10, 0x5fc)
+std::vector<t_skill> t_hero::get_skill_choices(t_adventure_map const& map)
+{
+	std::vector<t_skill> choices;
+	std::vector<t_skill> skills;
+	t_skill              skill;
+	bool                 has_new_skill = false;
+	t_skill_set const&   allowed_skills = map.get_allowed_skills();
+	bool                 chosen[k_skill_type_count];
+
+	memset(chosen, 0, sizeof(chosen));
+
+	int primary_skill_count = get_primary_skill_count();
+
+	increase_existing_skills(*this, choices, map, chosen);
+	increase_existing_skills(*this, choices, map, chosen);
+	if (primary_skill_count == k_maximum_primary_skills)
+		increase_existing_skills(*this, choices, map, chosen);
+	if (choices.size() < 3 && !chosen[k_skill_toughness])
+	{
+		// Toughness comes back every third level.
+		if (m_skills[k_skill_toughness] < k_mastery_grandmaster
+		    && (primary_skill_count < k_maximum_primary_skills || get_skill(k_skill_toughness) > k_mastery_none)
+		    && m_level >= m_last_toughness_offer + 3 && allowed_skills.test(k_skill_toughness))
+		{
+			skill.type = k_skill_toughness;
+			skill.mastery = t_skill_mastery(get_skill(k_skill_toughness) + 1);
+			chosen[skill.type] = true;
+			choices.push_back(skill);
+			if (skill.mastery == k_mastery_basic)
+				has_new_skill = true;
+		}
+	}
+	if (choices.size() < 3)
+	{
+		int total = 0;
+
+		for (skill.type = t_skill_type(0); skill.type < k_skill_type_count; enum_incr(skill.type))
+			total += m_skills[skill.type] + 1;
+		if (total / 6 < primary_skill_count)
+			increase_existing_skills(*this, choices, map, chosen);
+		else if (primary_skill_count < k_maximum_primary_skills)
+		{
+			add_primary_skill(choices, map, chosen);
+			has_new_skill = true;
+		}
+	}
+	if (choices.size() >= 2 && !has_new_skill)
+		return choices;
+	while (choices.size() < 3)
+	{
+		skills.clear();
+		for (skill.type = t_skill_type(0); skill.type < k_skill_type_count; enum_incr(skill.type))
+		{
+			if (chosen[skill.type])
+				continue;
+			skill.mastery = t_skill_mastery(m_skills[skill.type] + 1);
+			if (skill.mastery == k_mastery_basic && !map.get_allowed_skills()[skill.type])
+				continue;
+			if (primary_skill_count >= k_maximum_primary_skills && skill.type < k_primary_skill_count
+			    && skill.mastery == k_mastery_basic)
+				continue;
+			if (skill.mastery < k_skill_mastery_count && can_learn(skill))
+				skills.push_back(skill);
+		}
+		skill = choose_skill(skills);
+		if (skill.type == k_skill_none)
+			break;
+		chosen[skill.type] = true;
+		choices.push_back(skill);
+	}
+	while (choices.size() < 3)
+	{
+		skills.clear();
+		for (skill.type = t_skill_type(0); skill.type < k_skill_type_count; enum_incr(skill.type))
+		{
+			if (chosen[skill.type])
+				continue;
+			skill.mastery = t_skill_mastery(m_skills[skill.type] + 1);
+			if (skill.mastery == k_mastery_basic && !map.get_allowed_skills()[skill.type])
+				continue;
+			if (primary_skill_count >= k_maximum_primary_skills && skill.type < k_primary_skill_count
+			    && skill.mastery == k_mastery_basic)
+				continue;
+			if (skill.mastery < k_skill_mastery_count && can_learn(skill))
+				skills.push_back(skill);
+		}
+		if (skills.size() == 0)
+			break;
+		skill = skills[random(skills.size())];
+		chosen[skill.type] = true;
+		choices.push_back(skill);
+	}
+	for (int i = 0; i < choices.size(); i++)
+	{
+		if (choices[i].type == k_skill_toughness)
+			m_last_toughness_offer = m_level;
+	}
+	return choices;
 }
 
 VA(0x0072b460, 0x25)

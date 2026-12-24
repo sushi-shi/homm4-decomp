@@ -184,6 +184,7 @@ rva	name	reason
 0x2e870	??1?$vector@W4t_creature_type@@V?$allocator@W4t_creature_type@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in adv_altar
 0x2e870	??1?$vector@W4t_hero_class@@V?$allocator@W4t_hero_class@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in adv_altar
 0x2e870	??1?$vector@W4t_skill_type@@V?$allocator@W4t_skill_type@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in combat_path_finder
+0x2e870	??1?$vector@_NV?$allocator@_N@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in adv_altar
 0x2e870	??1t_abilities@?%C:\Work\game\creature_traits.cpp366620907@@QAE@XZ	equal bodies and references; the copy that was kept stands in combat_path_finder
 0x2e870	??1t_hero_class_keyword_list@?%C:\Work\game\hero_class_properties.cpp317120639@@QAE@XZ	equal bodies and references; the copy that was kept stands in combat_path_finder
 0x35290	?_Construct@std@@YAXPACABC@Z	equal bodies and references; the copy that was kept stands in abstract_adventure_map

@@ -49,6 +49,7 @@
 static int const k_map_version_artifacts = 7;
 static int const k_max_level = 70;
 static int const k_archery_shots = 12;
+static int const k_last_backpack_place = 32000;
 static int const k_maximum_primary_skills = 5;
 
 DATA(0x00abaeb0)
@@ -200,6 +201,55 @@ t_hero::t_hero(t_default_hero const& hero, t_town_type alignment)
 	m_spell_points = get_maximum_spell_points();
 	m_unknown_9c = -1;
 	m_ai_spell_offense = 0;
+}
+
+static int get_level_of_experience(int experience);
+
+VA(0x00728db0, 0x6c8)
+t_hero::t_hero(t_hero_carryover_data const& data)
+{
+	int i;
+
+	initialize();
+	m_alignment = data.get_alignment();
+	m_name = data.get_name();
+	m_was_named_by_map = data.is_named_by_map();
+	m_biography = data.get_biography();
+	m_biography_id = data.get_biography_id();
+	set_class(data.get_class());
+	m_portrait_id = data.get_portrait_id();
+	m_gender = data.is_male() ? k_gender_male : k_gender_female;
+	m_experience = data.get_experience();
+	m_level = get_level_of_experience(m_experience);
+	m_known_spells = data.get_spellbook();
+	m_uses_spellcaster_model = data.use_spellcaster_model();
+	if (m_biography_id >= 0)
+	{
+		t_default_hero hero = get_default_hero(m_biography_id);
+
+		m_ranged_model_name = hero.ranged_model_name;
+		m_model_name = hero.model_name;
+	}
+	else
+	{
+		m_ranged_model_name.erase();
+		m_model_name.erase();
+	}
+	for (i = 0; i < k_artifact_slot_count; i++)
+		m_artifacts[i] = data.get_artifact(t_artifact_slot(i));
+
+	t_artifact_list::const_iterator artifact = data.get_backpack().begin();
+	t_artifact_list::const_iterator end = data.get_backpack().end();
+
+	for (; artifact != end; ++artifact)
+		add_to_backpack(*artifact, k_last_backpack_place);
+	for (i = 0; i < k_skill_type_count; i++)
+		m_skills[i] = data.get_mastery(t_skill_type(i));
+	for (i = 0; i < k_stat_count; i++)
+	{
+		if (data.get_bonus(t_stat_type(i)) != 0)
+			add_bonus(t_stat_type(i), data.get_bonus(t_stat_type(i)));
+	}
 }
 
 VA(0x00729480, 0x2cd)
@@ -412,6 +462,11 @@ bool t_hero::equip(t_artifact const& artifact, t_artifact_slot slot)
 	return true;
 }
 
+inline t_artifact_slot& operator++(t_artifact_slot& slot)
+{
+	return slot = t_artifact_slot(slot + 1);
+}
+
 VA(0x0072a4f0, 0x1f7)
 bool t_hero::equip(t_artifact const& artifact)
 {
@@ -420,21 +475,21 @@ bool t_hero::equip(t_artifact const& artifact)
 	if (slot < k_artifact_slot_count)
 		return equip(artifact, slot);
 
-	int i;
+	t_artifact_slot i;
 
 	switch (slot)
 	{
+	case k_artifact_slot_miscellaneous:
+		for (i = k_artifact_slot_misc_1; i <= k_artifact_slot_misc_4; ++i)
+		{
+			if (equip(artifact, i))
+				return true;
+		}
+		return false;
 	case k_artifact_slot_both_hands:
 		if (m_artifacts[k_artifact_slot_left_hand].get_icon() != k_artifact_none)
 			return false;
 		return equip(artifact, k_artifact_slot_right_hand);
-	case k_artifact_slot_miscellaneous:
-		for (i = k_artifact_slot_misc_1; i <= k_artifact_slot_misc_4; i++)
-		{
-			if (equip(artifact, t_artifact_slot(i)))
-				return true;
-		}
-		return false;
 	case k_artifact_slot_ring:
 		if (equip(artifact, k_artifact_slot_right_ring))
 			return true;
@@ -568,6 +623,23 @@ int t_hero::get_experience(int level)
 		k_experience_table.push_back(last - int((last - previous) * -0.012) * 100);
 	}
 	return k_experience_table[level];
+}
+
+// The level that belongs to this experience.
+static int get_level_of_experience(int experience)
+{
+	int level = k_experience_table.size();
+
+	if (level == 0)
+		level = 10;
+	while (t_hero::get_experience(level) < experience && k_experience_table.size() < k_max_level - 1)
+		level *= 2;
+
+	std::vector<int>::iterator next = std::lower_bound(k_experience_table.begin(), k_experience_table.end(), experience);
+
+	if (*next == experience)
+		++next;
+	return next - k_experience_table.begin();
 }
 
 VA(0x0072b5d0, 0x99)
@@ -970,6 +1042,207 @@ VA(0x0072e220, 0xf)
 t_missile_type t_hero::get_missile_type() const
 {
 	return m_uses_spellcaster_model ? k_missile_magic : k_missile_arrow;
+}
+
+VA(0x0072e230, 0x75e)
+bool t_hero::write(std::streambuf& stream) const
+{
+	write_header(stream);
+	put(stream, m_alignment);
+	for (int i = 0; i < k_artifact_slot_count; i++)
+		m_artifacts[i].write(stream);
+	write_string16(stream, m_biography);
+	put<short>(stream, m_biography_id);
+	put<int>(stream, m_class);
+	put(stream, m_uses_spellcaster_model);
+	put<long>(stream, m_experience);
+	put<char>(stream, is_male());
+	put<short>(stream, m_level);
+	write_string16(stream, m_name);
+	put<short>(stream, m_portrait_id);
+	::write(stream, m_skills, sizeof(m_skills));
+	put<short>(stream, m_diplomas.size());
+
+	for (t_university_diploma_array::const_iterator diploma = m_diplomas.begin(); diploma != m_diplomas.end(); ++diploma)
+	{
+		put<long>(stream, diploma->first);
+		::write(stream, &diploma->second, sizeof(diploma->second));
+	}
+	::write(stream, m_known_spells);
+	put<short>(stream, m_spell_points);
+	put<short>(stream, m_summoning_points);
+	put(stream, m_is_dead);
+	put<short>(stream, m_wounds);
+	put<int>(stream, m_visited.size());
+	::write(stream, m_visited.begin(), m_visited.size());
+	put<int>(stream, m_eluded_armies.size());
+
+	for (std::set<int>::const_iterator army = m_eluded_armies.begin(); army != m_eluded_armies.end(); ++army)
+		put<long>(stream, *army);
+	put<char>(stream, m_well_recharge_level);
+	put<char>(stream, m_unknown_7a0);
+	put<char>(stream, m_is_imprisoned);
+	put(stream, m_was_named_by_map);
+	if (m_nobility_town == 0)
+		write_adventure_global_id(stream, 0);
+	else
+		write_adventure_global_id(stream, m_nobility_town->get_global_id());
+	put(stream, m_nobility_priority);
+	put<short>(stream, m_sphinx_count);
+	write_events(stream);
+	put<char>(stream, m_ai_importance);
+	put<char>(stream, m_max_experience_flag);
+	return write_string16(stream, m_ranged_model_name) && write_string16(stream, m_model_name);
+}
+
+VA(0x0072e990, 0xb46)
+bool t_hero::read(std::streambuf& stream)
+{
+	int version;
+
+	if (!read_header(stream, version))
+		return false;
+	m_alignment = get<t_town_type>(stream);
+	for (int i = 0; i < k_artifact_slot_count; i++)
+	{
+		if (!m_artifacts[i].read(stream))
+			return false;
+	}
+	if (!read_string16(stream, m_biography))
+		return false;
+	if (version >= 15)
+		m_biography_id = get<short>(stream);
+	else
+		m_biography_id = -1;
+	set_class(get<t_hero_class>(stream));
+	if (version >= 16)
+		m_uses_spellcaster_model = get<bool>(stream);
+	else
+		m_uses_spellcaster_model = is_spellcaster(get_class());
+	m_experience = get<int>(stream);
+	m_gender = get<bool>(stream) ? k_gender_male : k_gender_female;
+	m_level = get<unsigned short>(stream);
+	if (!read_string16(stream, m_name))
+		return false;
+	m_portrait_id = get<unsigned short>(stream);
+	::read(stream, m_skills, sizeof(m_skills));
+	if (version >= 17)
+	{
+		int                  count = get<unsigned short>(stream);
+		t_university_diploma diploma;
+
+		while (count--)
+		{
+			int university = get<int>(stream);
+
+			::read(stream, &diploma, sizeof(diploma));
+			m_diplomas.insert(t_university_diploma_array::value_type(university, diploma));
+		}
+	}
+	if (version == 0)
+	{
+		if (!read_version(stream, m_known_spells, 0))
+			return false;
+	}
+	else
+		::read(stream, m_known_spells);
+	m_spell_points = get<unsigned short>(stream);
+	if (version < 21)
+		m_summoning_points = 0;
+	else
+		m_summoning_points = get<unsigned short>(stream);
+	if (version < 3)
+	{
+		m_is_dead = false;
+		m_wounds = 0;
+	}
+	else
+	{
+		m_is_dead = get<bool>(stream);
+		m_wounds = get<unsigned short>(stream);
+	}
+
+	int visited_count = get<int>(stream);
+
+	m_visited.resize(visited_count);
+	::read(stream, m_visited.begin(), m_visited.size());
+	if (version >= 19)
+	{
+		int count = get<int>(stream);
+
+		m_eluded_armies.clear();
+		while (count--)
+			m_eluded_armies.insert(get<int>(stream));
+	}
+	m_well_recharge_level = get<unsigned char>(stream);
+	m_unknown_7a0 = get<unsigned char>(stream);
+	if (version < 20)
+		m_is_imprisoned = false;
+	else
+		m_is_imprisoned = get<char>(stream) != 0;
+	if (version < 8)
+		m_was_named_by_map = false;
+	else
+		m_was_named_by_map = get<bool>(stream);
+	if (version < 9)
+	{
+		m_nobility_town_id = 0;
+		m_nobility_town_location = k_nowhere;
+	}
+	else if (version < 14)
+	{
+		m_nobility_town_id = 0;
+		m_nobility_town_location.row = get<int>(stream);
+		m_nobility_town_location.column = get<int>(stream);
+		m_nobility_town_location.level = get<int>(stream);
+	}
+	else
+	{
+		m_nobility_town_id = read_adventure_global_id(stream);
+		m_nobility_town_location = k_nowhere;
+	}
+	if (version < 11)
+		m_nobility_priority = 0;
+	else
+		m_nobility_priority = get<int>(stream);
+	if (version < 12)
+		m_sphinx_count = 0;
+	else
+		m_sphinx_count = get<unsigned short>(stream);
+	if (!read_events(stream, version))
+		return false;
+	if (version < 14)
+		m_ai_importance = 0;
+	else
+		m_ai_importance = get<unsigned char>(stream);
+	if (version < 22)
+		m_max_experience_flag = false;
+	else
+		m_max_experience_flag = get<char>(stream) != 0;
+	if (version < 23)
+	{
+		if (m_biography_id > -1)
+		{
+			t_default_hero hero = get_default_hero(m_biography_id);
+
+			m_ranged_model_name = hero.ranged_model_name;
+			m_model_name = hero.model_name;
+		}
+		else
+		{
+			m_model_name.erase();
+			m_ranged_model_name.erase();
+		}
+	}
+	else
+	{
+		if (!read_string16(stream, m_ranged_model_name))
+			return false;
+		if (!read_string16(stream, m_model_name))
+			return false;
+	}
+	update_artifact_spells();
+	return true;
 }
 
 VA(0x0072f940, 0x1e1)

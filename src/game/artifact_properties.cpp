@@ -3,6 +3,7 @@
 
 #include "artifact_properties.h"
 
+#include <assert.h>
 #include <ctype.h>
 #include <stdlib.h>
 #include <string.h>
@@ -217,6 +218,8 @@ static t_artifact_properties const& get_properties(t_artifact_type artifact)
 VA(0x0054fee0, 0x3ba)
 t_cached_ptr<t_bitmap_layer> get_icon(t_artifact_type artifact)
 {
+	assert(!is_cut(artifact));
+
 	DATA(0x00a9a5f0)
 	static t_bitmap_pool        s_icons;
 	DATA(0x00a9a5d0)
@@ -255,24 +258,28 @@ t_cached_ptr<t_bitmap_layer> get_icon(t_artifact_type artifact)
 VA(0x00550ac0, 0x11)
 t_artifact_slot get_slot(t_artifact_type artifact)
 {
+	assert(!is_cut(artifact));
 	return get_properties(artifact).slot;
 }
 
 VA(0x00550ae0, 0x11)
 t_artifact_level get_level(t_artifact_type artifact)
 {
+	assert(!is_cut(artifact));
 	return get_properties(artifact).level;
 }
 
 VA(0x00550b00, 0x11)
 int get_cost(t_artifact_type artifact)
 {
+	assert(!is_cut(artifact));
 	return get_properties(artifact).cost;
 }
 
 VA(0x00550b20, 0x12c)
 std::string get_name(t_artifact_type artifact, bool with_article)
 {
+	assert(!is_cut(artifact));
 	if (with_article)
 		return get_properties(artifact).name_with_article;
 	return get_properties(artifact).name;
@@ -281,24 +288,29 @@ std::string get_name(t_artifact_type artifact, bool with_article)
 VA(0x00550c50, 0x12f)
 std::string get_help_text(t_artifact_type artifact)
 {
+	assert(!is_cut(artifact));
 	return get_properties(artifact).help_text;
 }
 
 VA(0x00550d80, 0x12f)
 std::string get_pickup_text(t_artifact_type artifact)
 {
+	assert(!is_cut(artifact));
 	return get_properties(artifact).pickup_text;
 }
 
 VA(0x00550eb0, 0x11)
 bool allowed_by_default(t_artifact_type artifact)
 {
+	assert(!is_cut(artifact));
 	return get_properties(artifact).allowed_by_default;
 }
 
 VA(0x00550ed0, 0x1df)
 t_spell get_potion_effect(t_artifact_type artifact)
 {
+	assert(!is_cut(artifact));
+
 	struct t_potion
 	{
 		t_artifact_type artifact;
@@ -351,6 +363,7 @@ t_spell get_potion_effect(t_artifact_type artifact)
 VA(0x005510b0, 0x11)
 bool is_cut(t_artifact_type artifact)
 {
+	assert(artifact >= 0 && artifact < k_artifact_type_count);
 	return get_properties(artifact).is_cut;
 }
 

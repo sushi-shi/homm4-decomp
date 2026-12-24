@@ -215,7 +215,7 @@ void t_skill_choice_dialog::set_skill_icons(t_skill_mastery const* skills)
 		if (mastery == k_mastery_none)
 			continue;
 
-		int primary = get_primary_skill(skill);
+		t_skill_type primary = get_primary_skill(skill);
 
 		if (rows[primary] == -1)
 		{

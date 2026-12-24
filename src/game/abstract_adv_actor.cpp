@@ -71,7 +71,9 @@ t_highlight_subimage::t_highlight_subimage()
 
 int t_highlight_subimage::compute_frame(unsigned long time) const
 {
-	return (time + m_time_offset) / m_animation->get_frame_delay() % get_frame_count();
+	t_animation const& animation = *m_animation;
+
+	return (time + m_time_offset) / animation.get_frame_delay() % animation.get_frame_count();
 }
 
 VA(0x004027a0, 0x194)

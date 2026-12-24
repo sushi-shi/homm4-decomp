@@ -109,12 +109,10 @@ void t_adv_abandoned_mine::activate_trigger(t_army* army, t_adv_map_point const&
 
 		context = new t_combat_context_adv_object(army, this, get_position(), 0, 0);
 		run_combat(*context, false, false);
+		return;
 	}
-	else
-	{
-		execute_script(k_garrison_event_captured, army);
-		visit(army, frame, *this);
-	}
+	execute_script(k_garrison_event_captured, army);
+	visit(army, frame, *this);
 }
 
 VA(0x00424320, 0x54)
@@ -157,7 +155,8 @@ void t_adv_abandoned_mine::visit(t_army* army, t_adventure_frame* frame, t_creat
 		ok_dialog(mine->get_text("no_heroes"), true, "", false);
 		return;
 	}
-	mine->set_owner(army->get_owner_number());
+	else
+		mine->set_owner(army->get_owner_number());
 	if (!army->get_owner()->is_computer())
 	{
 		std::string                   text;
@@ -171,6 +170,7 @@ void t_adv_abandoned_mine::visit(t_army* army, t_adventure_frame* frame, t_creat
 		{
 			t_hero_keyword_replacer replacer;
 
+			replacer.add_creatures(losses, true);
 			replacer.add("%material", material_text);
 			text = replacer(get_text("defeat"));
 		}

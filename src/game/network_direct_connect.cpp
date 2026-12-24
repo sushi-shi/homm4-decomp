@@ -18,7 +18,7 @@
 #include "va.h"
 
 DATA(0x00ab94b8)
-static std::string const k_product_name = "HoMM4"; // not used, but the original constructs it
+static std::string const k_product_name = "HoMM4"; // Dead in retail (never used)
 DATA(0x00ab94a8)
 static std::string const k_ip_address_value_name = "Multiplayer_IP";
 DATA(0x00ab94a0)
@@ -93,7 +93,7 @@ void t_network_direct_connect::create_text()
 {
 	t_help_block const&     help = get_help_block("multiplayer_directconnect");
 	t_screen_point          offset = -m_background->get_screen_rect().top_left();
-	t_counted_ptr<t_window> window; // not used, but the numbers of the exception states show it
+	t_counted_ptr<t_window> window; // Dead in retail (never used)
 	t_screen_rect           rect;
 	t_text_window*          text_window;
 

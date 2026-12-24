@@ -10,6 +10,8 @@
 #include "combat_spell_registration.h"
 #include "va.h"
 
+#include <assert.h>
+
 VA(0x0040bb60, 0x2a)
 void t_combat_ai_spell_action::perform_action()
 {
@@ -33,6 +35,7 @@ double get_cancel_value(t_battlefield& battlefield, t_combat_creature const& cre
 	for (; iter != end; ++iter)
 	{
 		spell = create_combat_spell(battlefield, *iter);
+		assert(spell != 0);
 		if (spell == 0)
 			continue;
 		spell->set_caster(caster);

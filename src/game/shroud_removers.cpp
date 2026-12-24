@@ -1,0 +1,385 @@
+#include "precompiled.h"
+
+#include "shroud_removers.h"
+
+#include "adventure_frame.h"
+#include "adventure_map.h"
+#include "adventure_map_window.h"
+#include "adventure_sounds.h"
+#include "army.h"
+#include "basic_dialog.h"
+#include "external_string.h"
+#include "footprint.h"
+#include "handler.h"
+#include "keyword_replacer.h"
+#include "music.h"
+#include "object_registration.h"
+#include "player.h"
+#include "sound.h"
+#include "sound_configurations.h"
+#include "streambuf_operators.h"
+#include "tile_size.h"
+#include "visibility_point.h"
+
+#include "va.h"
+
+namespace
+{
+	float const k_ai_value = 750.0f;
+
+	int const k_cartographer_range = 36;
+	int const k_eye_range = 9;
+	int const k_tower_range = 24;
+
+	t_object_registration<t_cartographer> k_cartographer_registration(k_adv_object_cartographer);
+	t_object_registration<t_magi_hut>     k_magi_hut_registration(k_adv_object_hut_of_the_magi);
+	t_object_registration<t_tower>        k_tower_registration(k_adv_object_tower);
+
+	t_external_string const k_first_visit_text("first_visit.shroud_removers");
+	t_external_string const k_revisit_text("re_visit.shroud_removers");
+	t_external_string const k_magi_first_visit_text("first_visit_magi.shroud_removers");
+	t_external_string const k_magi_revisit_text("re_visit_magi.shroud_removers");
+}
+
+VA(0x00841ef0, 0x11a)
+t_shroud_remover::t_shroud_remover(t_stationary_adventure_object const& other)
+	: t_stationary_adventure_object(other)
+{
+}
+
+int t_shroud_remover::get_version() const
+{
+	return 1;
+}
+
+bool t_shroud_remover::write(std::streambuf& stream) const
+{
+	put(stream, m_visited);
+	return true;
+}
+
+VA(0x00842010, 0x34)
+bool t_shroud_remover::get_visited(unsigned int team)
+{
+	return m_visited.test(team);
+}
+
+VA(0x00842050, 0x34)
+void t_shroud_remover::set_visited(unsigned int team)
+{
+	m_visited.set(team);
+}
+
+VA(0x00842120, 0x56)
+float t_shroud_remover::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int unknown) const
+{
+	if (m_visited.test(army.get_owner()->get_team()))
+		return 0;
+	return k_ai_value;
+}
+
+VA(0x00842180, 0x73)
+void t_shroud_remover::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
+                                        t_adventure_frame* frame)
+{
+	t_player* owner = army->get_owner();
+
+	if (owner == 0)
+		return;
+	army->get_map()->record_visiblity_event(army, point, direction, this);
+	m_visited.set(owner->get_team());
+}
+
+void t_shroud_remover::do_logic(t_army* army, t_adv_map_point const& point, t_direction direction, t_adventure_frame* frame)
+{
+}
+
+void t_shroud_remover::show_dialog(bool visited, t_adv_map_point const& point)
+{
+}
+
+VA(0x00842200, 0x53)
+bool t_shroud_remover::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
+{
+	if (version > 0)
+		m_visited = get<std::bitset<k_player_color_count> >(stream);
+	return true;
+}
+
+VA(0x00842260, 0xc0)
+t_cartographer::t_cartographer(t_stationary_adventure_object const& other)
+	: t_shroud_remover(other)
+{
+}
+
+VA(0x008423b0, 0x91)
+void t_cartographer::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
+                                      t_adventure_frame* frame)
+{
+	if (army == 0 || frame == 0)
+		return;
+
+	bool visited = get_visited(army->get_owner()->get_team());
+
+	do_logic(army, point, direction, frame);
+	if (army->get_owner() != 0 && !army->get_owner()->is_computer())
+		show_dialog(visited, point);
+}
+
+VA(0x00842450, 0x18d)
+void t_cartographer::do_logic(t_army* army, t_adv_map_point const& point, t_direction direction,
+                              t_adventure_frame* frame)
+{
+	if (army == 0 || frame == 0)
+		return;
+
+	t_vector_set<t_visibility_point> changes;
+	t_adventure_map*                 map = frame->get_map();
+
+	bool visited = get_visited(army->get_owner()->get_team());
+
+	t_shroud_remover::activate_trigger(army, point, direction, frame);
+
+	t_player* owner = army->get_owner();
+
+	if (map != 0)
+	{
+		t_map_point_2d size = get_footprint().get_size();
+
+		if (owner != 0)
+		{
+			map->increase_visibility(owner->get_team(), point, size, k_cartographer_range, k_tile_explored, changes,
+			                         k_increase_visibility_2);
+			map->increase_visibility(owner->get_team(), point, size, k_tower_range, k_tile_explored, changes, k_increase_visibility_1);
+			map->on_visibility_changed(owner->get_team(), point.level, changes);
+		}
+	}
+}
+
+VA(0x008425e0, 0x3a1)
+void t_cartographer::show_dialog(bool visited, t_adv_map_point const& point)
+{
+	std::string     text;
+	t_basic_dialog* dialog = new t_basic_dialog(0);
+
+	if (!visited)
+		text = replace_keywords(k_first_visit_text, "%name", get_name());
+	else
+		text = replace_keywords(k_revisit_text, "%name", get_name());
+	dialog->set_text(text, k_justify_center);
+	dialog->add_ok_button();
+	dialog->set_title(get_name());
+	dialog->open(get_dialog_bottom(point), true, k_align_bottom, false);
+
+	t_sound_cache music = get_music_playing();
+
+	stop_music();
+	get_dialog_sound(k_dialog_sound_tower)->play(get_sound_volume(), false, false);
+	dialog->run_modal(false);
+	play_music(music);
+}
+
+VA(0x00842990, 0xfe)
+t_magi_hut::t_magi_hut(t_stationary_adventure_object const& other)
+	: t_shroud_remover(other), t_idle_processor(1, 3000)
+{
+	m_is_eye_visible = false;
+	m_old_level = -1;
+	m_team = -1;
+}
+
+VA(0x00842b60, 0x274)
+void t_magi_hut::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
+                                  t_adventure_frame* frame)
+{
+	if (army == 0 || frame == 0)
+		return;
+	m_old_position = frame->get_map_window()->get_view_pos();
+	m_old_level = frame->get_map_window()->get_view_level();
+	m_is_first_eye = true;
+	if (army->get_owner() != 0)
+		m_team = army->get_owner()->get_team();
+	else
+		m_team = -1;
+	if (army->get_owner() != 0 && !army->get_owner()->is_computer())
+	{
+		bool visited = get_visited(army->get_owner()->get_team());
+
+		t_shroud_remover::activate_trigger(army, point, direction, frame);
+		show_dialog(visited, point);
+		m_input.reset(new t_override_input);
+
+		t_handler handler = bound_handler(*this, &t_magi_hut::cancel);
+
+		m_input->set_input_handler(handler);
+		resume_idle_processing();
+		on_idle();
+	}
+	else
+		do_logic(army, point, direction, frame);
+}
+
+VA(0x00842de0, 0x8d)
+void t_magi_hut::do_logic(t_army* army, t_adv_map_point const& point, t_direction direction,
+                          t_adventure_frame* frame)
+{
+	t_shroud_remover::activate_trigger(army, point, direction, frame);
+	while (visit_next_eye(k_tile_explored))
+	{
+	}
+}
+
+VA(0x00842e70, 0x76)
+void t_magi_hut::cancel()
+{
+	while (visit_next_eye(k_tile_explored))
+	{
+	}
+	m_input.reset();
+	get_map_window()->move_view(m_old_position);
+	get_map_window()->get_frame()->set_view_level(m_old_level);
+	suspend_idle_processing();
+}
+
+VA(0x00842ef0, 0x86)
+void t_magi_hut::on_idle()
+{
+	if (!visit_next_eye(k_tile_visible))
+		cancel();
+}
+
+// Goes on to the next eye that belongs to the hut. The result is false if there is none.
+VA(0x00842f80, 0x2f4)
+bool t_magi_hut::visit_next_eye(t_tile_visibility visibility)
+{
+	if (m_team >= 0)
+	{
+		t_vector_set<t_visibility_point> changes;
+
+		if (m_is_first_eye)
+		{
+			m_eye = get_map()->get_magi_eyes().begin();
+			m_is_first_eye = false;
+		}
+		else if (m_eye != get_map()->get_magi_eyes().end())
+		{
+			if (m_is_eye_visible)
+			{
+				m_is_eye_visible = false;
+				get_map()->remove_visibility(m_team, m_eye->get_position(), m_eye->get_footprint().get_size(), k_eye_range, changes);
+				get_map()->on_visibility_changed(m_team, m_eye->get_position().level, changes);
+				changes.clear();
+			}
+			m_eye++;
+		}
+		while (m_eye != get_map()->get_magi_eyes().end() && m_eye->get_major_subtype() != get_major_subtype())
+			m_eye++;
+		if (m_eye != get_map()->get_magi_eyes().end())
+		{
+			get_map()->increase_visibility(m_team, m_eye->get_position(), m_eye->get_footprint().get_size(), k_eye_range, visibility,
+			                               changes, k_increase_visibility_0);
+			get_map()->on_visibility_changed(m_team, m_eye->get_position().level, changes);
+			if (visibility == k_tile_visible)
+			{
+				get_map_window()->center_view(m_eye->get_position());
+				m_is_eye_visible = true;
+			}
+			return true;
+		}
+	}
+	return false;
+}
+
+VA(0x00843280, 0x275)
+void t_magi_hut::show_dialog(bool visited, t_adv_map_point const& point)
+{
+	std::string     text;
+	t_basic_dialog* dialog = new t_basic_dialog(0);
+
+	if (!visited)
+		text = k_magi_first_visit_text;
+	else
+		text = k_magi_revisit_text;
+	dialog->set_text(text, k_justify_center);
+	dialog->add_ok_button();
+	dialog->set_title(get_name());
+	dialog->open(get_dialog_bottom(point), true, k_align_bottom, false);
+
+	t_sound_cache music = get_music_playing();
+
+	stop_music();
+	get_dialog_sound(k_dialog_sound_tower)->play(get_sound_volume(), false, false);
+	dialog->run_modal(false);
+	play_music(music);
+}
+
+VA(0x00843500, 0xc0)
+t_tower::t_tower(t_stationary_adventure_object const& other)
+	: t_shroud_remover(other)
+{
+}
+
+// Folded with the one of the cartographer.
+void t_tower::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
+                               t_adventure_frame* frame)
+{
+	if (army == 0 || frame == 0)
+		return;
+
+	bool visited = get_visited(army->get_owner()->get_team());
+
+	do_logic(army, point, direction, frame);
+	if (army->get_owner() != 0 && !army->get_owner()->is_computer())
+		show_dialog(visited, point);
+}
+
+VA(0x00843650, 0x197)
+void t_tower::do_logic(t_army* army, t_adv_map_point const& point, t_direction direction,
+                       t_adventure_frame* frame)
+{
+	if (army == 0 || frame == 0)
+		return;
+
+	t_vector_set<t_visibility_point> changes;
+	t_adventure_map*                 map = frame->get_map();
+
+	bool visited = get_visited(army->get_owner()->get_team());
+
+	t_shroud_remover::activate_trigger(army, point, direction, frame);
+
+	t_player* owner = army->get_owner();
+
+	if (map != 0)
+	{
+		t_map_point_2d size = get_footprint().get_size();
+
+		if (owner != 0)
+		{
+			map->increase_visibility(owner->get_team(), point, size, k_tower_range, k_tile_explored, changes, k_increase_visibility_0);
+			map->on_visibility_changed(owner->get_team(), point.level, changes);
+		}
+	}
+}
+
+VA(0x008437f0, 0x3a1)
+void t_tower::show_dialog(bool visited, t_adv_map_point const& point)
+{
+	std::string     text;
+	t_basic_dialog* dialog = new t_basic_dialog(0);
+
+	if (!visited)
+		text = replace_keywords(k_first_visit_text, "%name", get_name());
+	else
+		text = replace_keywords(k_revisit_text, "%name", get_name());
+	dialog->set_text(text, k_justify_center);
+	dialog->add_ok_button();
+	dialog->set_title(get_name());
+	dialog->open(get_dialog_bottom(point), true, k_align_bottom, false);
+
+	t_sound_cache music = get_music_playing();
+
+	stop_music();
+	get_dialog_sound(k_dialog_sound_tower)->play(get_sound_volume(), false, false);
+	dialog->run_modal(false);
+	play_music(music);
+}

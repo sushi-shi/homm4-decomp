@@ -14,6 +14,7 @@
 #include <vector>
 
 #include "ai_combat_data_cache.h"
+#include "animation.h"
 #include "attack.h"
 #include "battlefield_cell.h"
 #include "battlefield_metrics.h"
@@ -50,6 +51,7 @@
 class t_abstract_combat_object;
 class t_animation;
 class t_abstract_grail_data_source;
+class t_attack_angle_list;
 class t_attackable_object;
 class t_attackable_obstacle;
 class t_battlefield_preset_map_in_game;
@@ -71,6 +73,7 @@ class t_combat_non_blocking_message_displayer;
 class t_combat_object_model_cache;
 class t_combat_path;
 class t_combat_object_base;
+class t_combat_object_model_cache;
 class t_combat_spell;
 class t_combat_target;
 class t_combat_window;
@@ -90,6 +93,7 @@ struct t_map_point_2d;
 struct t_map_point_3d;
 struct t_pixel_24;
 struct t_screen_point;
+struct t_skill;
 
 // The little picture beside a text that rises from a creature.
 //
@@ -214,6 +218,15 @@ public:
 	                                                    t_ranged_result& result) const;
 	bool                                can_surrender(bool defender, std::string* text) const;
 	t_screen_point                      cell_to_screen_point(t_map_point_3d const& position) const;
+	// Of the upper corner of a cell.
+	t_screen_point                      cell_to_screen_point(t_map_point_2d const& position) const
+	{
+		return cell_to_screen_point(t_map_point_3d(position, get_cell_vertex(position).get_height()));
+	}
+	t_combat_cursor_mode                get_preferred_action() const
+	{
+		return m_cursor_mode;
+	}
 	void                                change_model(t_combat_creature& creature, t_cached_ptr<t_combat_actor_model> model);
 	bool                                can_force_surrender(bool defender, t_hero*& hero, t_skill& skill) const;
 	void                                check_gate_close();
@@ -291,6 +304,7 @@ public:
 	void                                select_next_creature();
 	void                                select_targets(t_combat_creature_list const& targets);
 	void                                select_targets(t_map_point_2d const& position, int radius);
+	void                                select_targets(t_map_point_2d const& position, t_combat_creature const& attacker);
 	void                                set_auto_combat(bool defender, bool enabled);
 	void                                set_buttons();
 	void                                set_combat_window(t_combat_window* window);
@@ -313,6 +327,9 @@ public:
 	void                                animation_ended(t_counted_animation* animation);
 	void                                animation_started(t_counted_animation* animation);
 	void                                begin_action(bool);
+	// The creature goes along the path. The handler is called when it has arrived.
+	bool                                begin_move(t_combat_creature& creature, t_combat_path& path, t_map_point_2d destination,
+	                                               t_handler_1<t_combat_creature&> handler, t_combat_action_message const& message);
 	void                                begin_spell(t_combat_creature const* target);
 	void                                begin_spell(t_combat_creature const* target, t_handler_1<t_combat_creature&> handler,
 	                                                t_handler_1<t_combat_creature&> end_handler, t_combat_action_message const& message);
@@ -335,6 +352,10 @@ public:
 	                                                    t_screen_point const& point) const;
 	t_mouse_window*                     get_spell_cannot_cast_cursor() const;
 	t_mouse_window*                     get_spell_cursor() const;
+	t_cached_ptr<t_animation>           get_spell_cursor_animation() const
+	{
+		return m_spell_cursor_animation;
+	}
 	void                                select_target(t_combat_creature* target);
 	void                                add_action(t_handler action, bool unknown);
 	void                                add_damage_text(t_combat_creature const& creature, int damage, int losses);
@@ -367,6 +388,17 @@ public:
 	void                                added(t_attackable_obstacle* obstacle);
 	int                                 compute_terrain_height(t_map_point_2d const& position) const; // in parts of a cell
 	int                                 compute_terrain_height(t_map_point_2d const& position, t_map_point_2d const& size) const;
+	// The gate, the towers and the walls.
+	t_stationary_combat_object_list::iterator castle_begin()
+	{
+		return m_stationary_objects.begin();
+	}
+	t_stationary_combat_object_list::iterator castle_end()
+	{
+		return m_stationary_objects.end();
+	}
+	bool                                gate_is_blocked() const; // by a creature that stands in it
+	bool                                gate_is_open() const;
 	t_combat_creature*                  get_acting_creature() const;
 	t_combat_creature_list              get_area_targets(t_map_point_2d const& point, t_combat_creature const& attacker) const;
 	t_combat_creature_list              get_area_targets(t_map_point_2d const& point, int radius, bool is_fire) const;
@@ -383,7 +415,19 @@ public:
 	{
 		return m_base_height;
 	}
+	t_town_image_level                  get_castle_level() const
+	{
+		return m_castle_level;
+	}
+	int                                 get_castle_row() const
+	{
+		return m_castle_row;
+	}
 	double                              get_castle_wall_bonus() const;
+	t_counted_ptr<t_castle_gate>        get_gate() const
+	{
+		return m_gate;
+	}
 	t_battlefield_cell&                 get_cell(t_map_point_2d const& position)
 	{
 		return m_map.get(t_level_map_point_2d(position, 0));
@@ -442,6 +486,10 @@ public:
 	{
 		return (*m_random)(creature_id_1, creature_id_2, purpose);
 	}
+	t_combat_random_number_generator&   get_random() const
+	{
+		return *m_random;
+	}
 	int                                 get_random(int minimum, int maximum, int creature_id_1, int creature_id_2, int purpose) const
 	{
 		return (*m_random)(creature_id_1, creature_id_2, purpose) % (maximum - minimum + 1) + minimum;
@@ -453,6 +501,18 @@ public:
 	                                                      t_ranged_result& result, bool unknown,
 	                                                      t_combat_creature const* ignored) const;
 	int                                 get_retaliation_time_stamp() const;
+	bool                                get_retreat_checked(bool defender) const
+	{
+		return m_retreat_checked[defender];
+	}
+	int                                 get_row_end(int row) const
+	{
+		return m_map.get_row_end(row);
+	}
+	int                                 get_row_start(int row) const
+	{
+		return m_map.get_row_start(row);
+	}
 	int                                 get_size() const
 	{
 		return m_map.get_size();
@@ -472,21 +532,11 @@ public:
 		return m_window;
 	}
 	void                                invalidate(t_abstract_combat_object& object) const;
-	bool                                gate_is_blocked() const; // by a creature that stands in it
-	bool                                gate_is_open() const;
 	t_map_point_2d                      get_gate_position() const;
 	t_map_rect_2d                       get_gate_rect() const;
 	// In which directions a creature cannot go from a cell without a fight.
 	void                                get_impeded_angles(t_combat_creature const& creature, t_map_point_2d const& position,
 	                                                       bool* result) const;
-	t_town_image_level                  get_castle_level() const
-	{
-		return m_castle_level;
-	}
-	int                                 get_castle_row() const
-	{
-		return m_castle_row;
-	}
 	bool                                has_gate() const;
 	bool                                is_computer_controlled(bool defender) const;
 	bool                                is_computer_controlled(t_combat_creature const& creature) const;
@@ -528,6 +578,7 @@ public:
 	bool                                off_map(t_combat_object_base const& object, t_map_point_2d const& position) const;
 	void                                place_object(t_counted_ptr<t_abstract_combat_object> object, t_map_point_3d const& position);
 	void                                place_object(t_counted_ptr<t_abstract_combat_object> object, t_map_point_2d const& position);
+	void                                place_obstacle(t_combat_object_model_cache const& model, t_map_point_2d const& position);
 	void                                preload(t_combat_actor& actor, t_combat_actor_action_id action, t_direction direction);
 	void                                remove(t_combat_creature* creature);
 	void                                launch_missile(t_missile_type type, t_combat_creature& creature, t_map_point_3d const& start,
@@ -535,7 +586,6 @@ public:
 	                                                   t_handler_2<t_counted_ptr<t_combat_creature>, t_map_point_2d> handler,
 	                                                   t_combat_action_message const& message);
 	long                                get_new_stationary_object_id();
-	void                                place_obstacle(t_combat_object_model_cache const& model, t_map_point_2d const& position);
 	void                                remove_object(t_counted_ptr<t_abstract_combat_object> object);
 	bool                                read(std::streambuf& stream, t_combat_context* context);
 	void                                remove_creature_label(t_abstract_combat_object* label);
@@ -552,6 +602,10 @@ public:
 	void                                remove_gate(t_stationary_combat_object* object);
 	void                                removed(t_attackable_obstacle* obstacle);
 	void                                set_drawing_order(t_abstract_combat_object& object);
+	void                                set_retreat_checked(bool defender, bool checked)
+	{
+		m_retreat_checked[defender] = checked;
+	}
 	void                                set_spell(t_counted_ptr<t_combat_spell> spell)
 	{
 		m_spell = spell;
@@ -611,8 +665,6 @@ protected:
 	void                                end_pre_action_animation(t_window* window, t_combat_creature& creature);
 	void                                end_ranged_attack(int unknown);
 	void                                end_strike_and_return(t_combat_creature& creature, t_direction direction);
-	bool                                begin_move(t_combat_creature& creature, t_combat_path& path, t_map_point_2d position,
-	                                               t_handler_1<t_combat_creature&> handler, t_combat_action_message const& message);
 	int                                 get_ranged_damage(t_combat_creature const& creature, t_combat_creature const& target) const;
 	t_map_point_2d                      get_waypoint(t_map_point_2d const& position) const;
 	void                                initialize(int seed);
@@ -726,6 +778,8 @@ protected:
 	t_stationary_combat_object_list                   m_stationary_objects;
 };
 
+int         get_area_attack_radius(t_combat_creature const& creature); // in cells
+bool        is_hero_or_catapult(t_combat_creature const& creature); // the name is a guess
 t_direction get_direction(t_combat_object_base const& object, t_map_point_2d position, t_combat_object_base const& target,
                           t_map_point_2d target_position);
 inline t_direction get_direction(t_combat_object_base const& object, t_combat_object_base const& target)

@@ -5,12 +5,12 @@
 #ifndef COMBAT_WINDOW_H
 #define COMBAT_WINDOW_H
 
-#include "army.h"
 #include "battlefield.h"
-#include "battlefield_terrain_map.h"
 #include "combat_context.h"
 #include "combat_result.h"
 #include "counted_ptr.h"
+#include "town_image_level.h"
+#include "town_type.h"
 #include "window.h"
 
 class t_army;
@@ -21,11 +21,15 @@ class t_combat_action_message_displayer;
 class t_combat_target;
 class t_combat_termination_listener;
 class t_saved_combat;
+struct t_combat_escape_data;
 
 class t_combat_window : public t_window
 {
 public:
 	t_combat_window(t_saved_combat& saved_combat, t_window* parent);
+	t_combat_window(t_combat_context* context, t_window* parent, int const* dampener_bonuses, t_combat_escape_data const* escape_data,
+	                t_town_image_level castle_level, t_town_type town_type, bool is_town, bool is_garrison,
+	                t_town_type attacker_boat_type, t_town_type defender_boat_type, int seed);
 
 	void add_termination_listener(t_combat_termination_listener* listener);
 	bool declined_retreat() const // the name is a guess, like the next one

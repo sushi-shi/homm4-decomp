@@ -97,6 +97,16 @@ private:
 	t_copy_on_write_ptr<t_impl> m_impl;
 };
 
+// Where an object is drawn when it stands on the point.
+inline t_screen_point get_screen_point(t_abstract_adventure_map const& map, t_abstract_adv_object const& object,
+                                       t_level_map_point_2d const& point)
+{
+	t_screen_point result = map.get_screen_point(point);
+
+	result.y -= map.compute_height(object, point);
+	return result;
+}
+
 // Whether a team sees nothing of an object, or saw it once but does not see it now.
 bool is_under_fog_of_war(t_abstract_adventure_map const& adventure_map, int team, int object_id);
 bool is_under_shroud(t_abstract_adventure_map const& adventure_map, int team, int object_id);

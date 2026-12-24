@@ -21,6 +21,10 @@ public:
 	virtual bool           is_left_edge_trigger(t_map_point_2d const& point) const;
 	virtual bool           is_right_edge_trigger(t_map_point_2d const& point) const;
 	virtual bool           is_trigger_cell(t_map_point_2d const& point) const;
+
+protected:
+	virtual t_abstract_cache<t_actor_sequence> get_cache(std::string const& name, t_screen_point const& offset) const;
+	virtual t_cached_ptr<t_actor_sequence>     get_sequence_ptr(t_adv_actor_action_id action, t_direction direction) const;
 };
 
 #endif

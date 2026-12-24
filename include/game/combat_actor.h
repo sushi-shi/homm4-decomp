@@ -5,13 +5,19 @@
 #ifndef COMBAT_ACTOR_H
 #define COMBAT_ACTOR_H
 
+#include <assert.h>
+
 #include "abstract_combat_object.h"
 #include "cached_ptr.h"
 #include "combat_actor_action.h"
 #include "counted_ptr.h"
 #include "direction.h"
+#include "owned_ptr.h"
+#include "screen_point.h"
 #include "screen_rect.h"
 
+class t_actor_sequence;
+class t_bitmap_layer;
 class t_combat_actor_model;
 class t_counted_idle_processor;
 
@@ -72,10 +78,11 @@ public:
 	int            get_frames_per_second(t_combat_actor_action_id action) const;
 	int            get_hue_delta() const
 	{
-		return m_hue_delta;
+		return m_hue_amount;
 	}
 	int            get_key_frame(t_combat_actor_action_id action) const;
 	t_map_point_3d get_missile_offset() const;
+	t_combat_actor_model const& get_model() const;
 	int            get_postwalk_distance() const;
 	int            get_prewalk_distance() const;
 	int            get_saturation() const
@@ -90,7 +97,7 @@ public:
 		return has_action(action, m_current_direction);
 	}
 	void           set_animation(t_counted_idle_processor* animation);
-	void           set_color(int unknown, int hue_delta, int saturation, int brightness);
+	void           set_color(int hue, int hue_amount, int saturation, int brightness);
 	void           set_current_action(t_combat_actor_action_id action, int frame);
 	void           set_current_direction(t_direction direction);
 	void           set_current_frame_num(int frame);
@@ -98,6 +105,7 @@ public:
 	void           set_saturation(int saturation);
 
 protected:
+	void         initialize();
 	virtual bool read(t_combat_reader& reader);
 	virtual bool write(t_combat_writer& writer) const;
 
@@ -106,9 +114,10 @@ protected:
 	t_combat_actor_action_id                m_current_action;
 	t_direction                             m_current_direction;
 	int                                     m_current_frame;
-	int                                     m_unknown_74[3]; // the first points to an object that the actor owns
-	int                                     m_hue_delta;     // 0 for the colors of the model
-	int                                     m_unknown_84;    // of the color as well
+	t_owned_ptr<t_bitmap_layer>             m_adjusted_frame; // the current one in other colors, 0 for the colors of the model
+	t_screen_point                          m_adjusted_frame_offset;
+	int                                     m_hue_amount; // 0 for the colors of the model
+	int                                     m_hue;
 	t_cached_ptr<t_combat_actor_model>      m_model;
 	int                                     m_saturation; // 256 for the colors of the model
 	bool                                    m_is_shadow_enabled;

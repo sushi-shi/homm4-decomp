@@ -171,7 +171,7 @@ t_combat_creature::t_combat_creature(t_battlefield& battlefield, t_creature_stac
 	t_counted_ptr<t_combat_label> label;
 	t_player_color                color = m_battlefield.get_player_color(defender);
 
-	if (has_action(k_combat_actor_action_base_frame, get_current_direction()))
+	if (has_action(k_combat_actor_action_base_frame))
 		set_current_action(k_combat_actor_action_base_frame, 0);
 	else
 		set_current_action(k_combat_actor_action_wait, 0);
@@ -253,6 +253,17 @@ VA(0x005ebec0, 0x10)
 t_abstract_grail_data_source const& t_combat_creature::get_grail_data() const
 {
 	return m_battlefield.get_grail_data(m_belongs_to_defender);
+}
+
+VA(0x005ebed0, 0xbf)
+bool t_combat_creature::can_use_rebirth() const
+{
+	if (is_active(k_spell_clone) || get_salvageable_bodies() == 0)
+		return false;
+	if (is_active(k_spell_guardian_angel))
+		return true;
+	return has_ability(k_ability_rebirth) && get_spell_points() >= get_spell_cost(k_spell_rebirth)
+	       && can_affect(k_spell_rebirth, *this);
 }
 
 VA(0x005ebf90, 0x9d)
@@ -4204,14 +4215,14 @@ bool t_combat_creature::read(t_combat_reader& reader)
 
 	int brightness = m_brightness;
 	int saturation = m_saturation;
-	int unknown_84 = m_unknown_84;
-	int hue_delta = m_hue_delta;
+	int hue = m_hue;
+	int hue_amount = m_hue_amount;
 
-	m_unknown_84 = 0;
-	m_hue_delta = 0;
+	m_hue = 0;
+	m_hue_amount = 0;
 	m_saturation = 256;
 	m_brightness = 256;
-	set_color(unknown_84, hue_delta, saturation, brightness);
+	set_color(hue, hue_amount, saturation, brightness);
 	set_wait_animation();
 	return true;
 }

@@ -17,13 +17,14 @@ public:
 	virtual bool            begin_casting();
 	virtual void            begin_remote_casting(std::list<t_combat_target> const& targets);
 	virtual bool            can_cast(t_screen_point const& point) const;
-	virtual bool            can_cast_on(t_map_point_2d const& cell, std::string* reason) const = 0;
-	virtual int             get_size() const = 0; // in cells
 	virtual void            initiate_remote_casting();
 	virtual t_mouse_window* mouse_move(t_screen_point const& point, std::string& help_text);
 	virtual bool            left_click(t_screen_point const& point);
 
 protected:
+	virtual bool can_cast_here(t_map_point_2d const& cell, std::string* reason) const = 0;
+	virtual int  get_footprint_size() const = 0; // in cells
+
 	t_map_point_2d                          m_target_cell;
 	t_counted_ptr<t_abstract_combat_object> m_shadow;
 };

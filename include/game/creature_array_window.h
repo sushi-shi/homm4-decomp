@@ -84,6 +84,10 @@ public:
 	{
 		return m_army;
 	}
+	t_handler_2<t_drag_drop_validate_data const&, bool&> get_drag_validate_handler() const
+	{
+		return m_drag_validate_handler;
+	}
 	int get_frame_height() const;
 	int get_selected_slot() const // below 0 without a selection
 	{

@@ -282,6 +282,8 @@ rva	kind	unit	name
 0x6bdc29	data	high_scores	__Ios_init
 0x6bdcf8	data	-	??_B?1???g_default_body_ref@?$t_copy_on_write_ptr@V?$vector@Ut_isometric_map_row_data@@$E@@9@51
 0x6bde50	data	-	_k_tile_size
+0x6bf888	data	metatile_map	_k_metatile_size
+0x6bf890	data	metatile_map	_k_tile_size
 0x6bf898	data	metatile_texture	_k_metatile_size
 0x6bf8a0	data	metatile_texture	_k_tile_size
 0x6bfab8	data	-	??_B?1??get_road_texture_info@?%C:\Work\game\metatile_texture_cache.cpp1667115996@@YAABUt_texture_info@1@W4t_road_type@@@Z@51

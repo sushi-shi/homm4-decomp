@@ -1648,3 +1648,23 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "mana_source"
 source = "src/game/mana_source.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_object_flag"
+source = "src/game/adv_object_flag.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "abstract_stationary_adv_object"
+source = "src/game/abstract_stationary_adv_object.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_object_map_info"
+source = "src/game/adv_object_map_info.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "stationary_adventure_object"
+source = "src/game/stationary_adventure_object.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

@@ -133,6 +133,8 @@ rva	kind	unit	name
 0x2826a0	function	-	??_E?$t_handler_base_2@PAVt_button@@W4t_standard_campaign_id@@@@W7AEPAXI@Z
 0x2826b0	function	-	??_E?$t_discard_1st_handler_2@PAVt_button@@W4t_standard_campaign_id@@@@W7AEPAXI@Z
 0x29b8e0	function	-	??_E?$t_bound_handler_1@Vt_dialog_charm@@PAVt_button@@@@W7AEPAXI@Z
+0x29eec0	function	-	??_E?$t_bound_handler_2@Vt_dialog_choose_lord@@PAVt_button@@H@@W7AEPAXI@Z
+0x29eee0	function	-	??_E?$t_bound_handler_1@Vt_dialog_choose_lord@@PAVt_button@@@@W7AEPAXI@Z
 0x2a0900	function	-	??_E?$t_bound_handler@Vt_cinematic_window@@@@W7AEPAXI@Z
 0x2a0910	function	-	??_E?$t_bound_handler_1@Vt_cinematic_window@@PAVt_window@@@@W7AEPAXI@Z
 0x2a97a0	function	-	?bound_handler@@YA?AV?$t_handler_2@PAVt_basic_dialog@@PAVt_button@@@@AAVt_dialog_combat_options@@P82@AEXPAVt_basic_dialog@@PAVt_button@@@Z@Z
@@ -1011,3 +1013,6 @@ rva	kind	unit	name
 0x584dc4	data	-	??_8t_creature_array_wrapper@@7B@
 0x6b9420	data	dialog_necromancy	__Wios_init
 0x6b9421	data	dialog_necromancy	__Ios_init
+0x5864c0	data	-	??_7t_dialog_choose_lord@@6Bt_window@@@
+0x5864a4	data	-	??_7t_dialog_choose_lord@@6Bt_adventure_frame_listener@@@
+0x29eef0	function	-	??_E?$t_bound_handler_2@Vt_dialog_choose_lord@@PAVt_scrollbar@@H@@W7AEPAXI@Z

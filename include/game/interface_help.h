@@ -20,6 +20,9 @@ class t_help_block
 public:
 	// Without regard to case. The texts are empty if there is no such item.
 	t_item_help const& operator[](std::string const& keyword) const;
+
+	std::string get_help(std::string const& keyword) const;
+	std::string get_name(std::string const& keyword) const;
 };
 
 t_help_block const& get_help_block(std::string const& name);

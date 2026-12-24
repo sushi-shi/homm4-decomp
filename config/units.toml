@@ -1628,3 +1628,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "dialog_charm"
 source = "src/game/dialog_charm.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_choose_lord"
+source = "src/game/dialog_choose_lord.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

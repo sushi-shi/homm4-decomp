@@ -1052,17 +1052,17 @@ void t_hero::check_level(t_adventure_map const& map, t_adventure_frame* frame, t
 static inline t_skill ai_choose_skill(t_hero const& hero, std::vector<t_skill> const& choices)
 {
 	int i;
-	int mastery = hero.get_level() / 3 - 1;
+	int toughness = hero.get_level() / 3 - 1;
 
 	for (i = 0; i < choices.size(); i++)
 	{
-		if (choices[i].type == k_skill_toughness && choices[i].mastery <= mastery)
+		if (choices[i].type == k_skill_toughness && choices[i].mastery <= toughness)
 			return choices[i];
 	}
-	mastery = hero.get_level() / 6 - 1;
+	int resistance = hero.get_level() / 6 - 1;
 	for (i = 0; i < choices.size(); i++)
 	{
-		if (choices[i].type == k_skill_resistance && choices[i].mastery <= mastery)
+		if (choices[i].type == k_skill_resistance && choices[i].mastery <= resistance)
 			return choices[i];
 	}
 	return choices[random(choices.size())];
@@ -1076,7 +1076,7 @@ void t_hero::check_level(t_adventure_map const& map, t_window* window, t_adventu
 	if (player != 0 && player->has_max_level() && level > player->get_max_level())
 		level = player->get_max_level();
 
-	bool ask = player != 0 && !player->is_computer() && window != 0 && frame != 0 && !m_max_experience_flag;
+	bool ask = player != 0 && !player->is_computer() && window != 0 && frame != 0 && !get_max_experience_flag();
 
 	if (ask && level > m_level && frame->get_map_window() != 0)
 		frame->get_map_window()->halt_movement();
@@ -1138,12 +1138,12 @@ void t_hero::check_level(t_adventure_map const& map, t_window* window, t_adventu
 			learn_skill(skill, player, ask);
 		m_wounds = get_hit_points() - get_hit_points() * health / 100;
 	}
-	if (player != 0 && player->has_max_level() && m_experience > get_experience(player->get_max_level()))
+	if (player != 0 && player->has_max_level() && get_experience() > get_experience(player->get_max_level()))
 	{
 		m_experience = get_experience(player->get_max_level());
 		if (ask)
 		{
-			m_max_experience_flag = true;
+			set_max_experience_flag();
 			if (player->is_local())
 				show_max_level_reached(*this, window);
 			else

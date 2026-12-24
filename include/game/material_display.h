@@ -30,6 +30,10 @@ public:
 	// The layers have the names of the materials, those of the places for the numbers end in "_number".
 	void init(t_cached_ptr<t_bitmap_group> bitmaps, t_player* player, t_screen_point origin, t_window* parent);
 	void set_material_visible(t_material material, bool visible);
+	void set_player(t_player* player) // shown at the next update
+	{
+		m_player = player;
+	}
 	void set_visible(bool visible);
 	void update();
 

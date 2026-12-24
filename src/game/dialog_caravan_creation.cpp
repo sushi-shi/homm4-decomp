@@ -1071,7 +1071,7 @@ void t_dialog_caravan_creation::update_text_and_creators()
 
 		result = get_travel_time_from_origin(m_selection[m_location_type], days);
 
-		int                     count = dwelling->get_creature_count();
+		int                     count = dwelling->get_population();
 		t_creature_type         type = static_cast<t_creature_type>(dwelling->get_major_subtype());
 		t_creature              creature(type, count);
 		t_hero_keyword_replacer replacer;

@@ -182,6 +182,7 @@ protected:
 	void  count_assets();
 	void  find_potential_destinations(std::vector<t_adv_map_point>& destinations, int movement, bool keep_values);
 	bool  get_next_army(); // the most valuable that can still move
+	void  get_point_indices(t_adv_map_point const& point, int& danger_index, int& value_index); // for the two maps
 	float get_product_value(t_town* town, t_town_building building);
 	void  log_path(int trimmed_step);
 	void  mark_army_on_danger_map(t_creature_array* army, bool count_bounty);
@@ -266,7 +267,9 @@ private:
 // The place of a cell in the maps of the computer player, such as t_danger_map.
 int get_map_index(t_adventure_map& map, t_adv_map_point const& point);
 // The computer player tries changes on a copy.
-std::auto_ptr<t_creature_array> ai_copy_of_creature_array(t_creature_array const& army);
+std::auto_ptr<t_creature_array> ai_copy_of_creature_array(t_creature_array const& army); // with the same stacks
+std::auto_ptr<t_creature_array> ai_deep_copy_of_creature_array(t_creature_array const& army);
+std::auto_ptr<t_creature_array> ai_deep_copy_of_creature_array_minus_hero(t_creature_array const& army); // with the same heroes
 // Gives the best creatures to one of the two armies; true if it can be done. The flag tells if anything has changed.
 bool  shuffle_armies(t_adventure_ai const& ai, t_creature_array& left, t_creature_array& right, bool& changed, bool unknown);
 // Moves creatures and artifacts into the first army.

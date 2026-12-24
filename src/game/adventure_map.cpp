@@ -3843,7 +3843,13 @@ bool t_adventure_map::read_events(std::streambuf& stream, int version)
 	{
 		t_counted_ptr<t_global_timed_event> event = new t_global_timed_event;
 
-		if (!(version < 8 ? read_old_timed_event(stream, version, *event) : event->read(stream, script_version)))
+		bool success;
+
+		if (version < 8)
+			success = read_old_timed_event(stream, version, *event);
+		else
+			success = event->read(stream, script_version);
+		if (!success)
 			return false;
 		timed_events.push_back(event);
 		count--;
@@ -3869,7 +3875,7 @@ bool t_adventure_map::read_events(std::streambuf& stream, int version)
 
 			t_counted_ptr<t_abstract_script_action> script = t_abstract_script_action::reconstruct(stream, version);
 
-			if (!script)
+			if (script.get() == 0)
 				return false;
 			if (is_continuous)
 			{
@@ -4450,6 +4456,8 @@ bool t_adventure_map::read_obelisk_data(std::streambuf& stream, int version)
 {
 	for (int color = 0; color < k_obelisk_color_count; color++)
 	{
+		std::list<t_obelisk_marker>& markers = m_obelisk_markers[color];
+
 		if (version >= 9)
 		{
 			int count = get<int>(stream);
@@ -4457,7 +4465,10 @@ bool t_adventure_map::read_obelisk_data(std::streambuf& stream, int version)
 			while (count != 0)
 			{
 				count--;
-				if (!m_obelisk_markers[color].insert(m_obelisk_markers[color].end(), t_obelisk_marker())->read(stream))
+
+				std::list<t_obelisk_marker>::iterator i = markers.insert(markers.end(), t_obelisk_marker());
+
+				if (!i->read(stream))
 					return false;
 			}
 		}
@@ -5227,7 +5238,10 @@ t_counted_ptr<t_adventure_map> t_adventure_map::create_replay_map(t_progress_han
 	map->rollback_replay_events(m_current_player);
 	map->use_replay_shroud();
 	map->set_is_replay_map(true);
-	for (std::list<t_counted_ptr<t_army> >::iterator army = m_armies.begin(); army != m_armies.end(); army++)
+
+	std::list<t_counted_ptr<t_army> >::iterator army;
+
+	for (army = m_armies.begin(); army != m_armies.end(); army++)
 		(*army)->update_state();
 	return map;
 }
@@ -5544,9 +5558,9 @@ void t_adventure_map::update_event_buffer()
 			first_tick = (*i)->get_last_event_tick();
 	}
 
-	std::list<t_counted_ptr<t_adventure_event_base> >::iterator event = m_events.begin();
-	std::list<t_counted_ptr<t_adventure_event_base> >::iterator first = event;
+	std::list<t_counted_ptr<t_adventure_event_base> >::iterator first = m_events.begin();
 	std::list<t_counted_ptr<t_adventure_event_base> >::iterator last = m_events.end();
+	std::list<t_counted_ptr<t_adventure_event_base> >::iterator event = first;
 
 	if (event != m_events.end() && (*event)->get_event_tick() >= first_tick)
 		return;
@@ -5953,7 +5967,7 @@ void t_adventure_map::process_day_end(t_adventure_frame* frame)
 	frame->net_send_hold_updates(true);
 	process_new_day();
 	frame->net_send_hold_updates(false);
-	frame->set_day(m_day);
+	frame->set_day(get_day());
 	decrement_victory_timer();
 }
 

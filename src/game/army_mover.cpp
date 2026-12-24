@@ -110,7 +110,7 @@ void t_army_mover::initialize(t_adventure_map_window* window, t_army* army, bool
 						stops_here = true;
 				}
 			}
-			if (point.visible_enemy_can_attack || enemy_has_seen_army)
+			if (path_finder != 0 && (point.visible_enemy_can_attack || enemy_has_seen_army))
 			{
 				if (enemy_has_seen_army)
 				{
@@ -281,8 +281,8 @@ void t_army_mover::prepare_move(int frame)
 		prewalk_length = definition.get_prewalk_length() * (frame_count - frame) / frame_count;
 
 	int walk_count = 0;
-	int walk_distance;
-	int total;
+	int walk_distance = 0;
+	int total = 0;
 	int length;
 
 	if (action != k_adv_actor_action_postwalk)
@@ -335,6 +335,8 @@ void t_army_mover::prepare_move(int frame)
 			m_steps_left = 1;
 	}
 
+	assert(m_path_index < m_path.size());
+
 	t_adventure_path_point const& point = m_path[m_path_index];
 
 	start = get_screen_point(map, *m_army, m_army->get_position()) + m_army->get_frame_offset();
@@ -353,6 +355,7 @@ void t_army_mover::prepare_move(int frame)
 	}
 	else if (length > m_speed && m_speed > 0)
 		m_steps_left = (m_steps_left * m_speed + length - 1) / length;
+	assert(m_steps_left > 0);
 	m_scale = m_steps_left;
 	m_square_distance *= m_steps_left;
 	m_half_distance *= m_steps_left;

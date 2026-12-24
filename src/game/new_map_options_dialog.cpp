@@ -179,28 +179,34 @@ void t_new_map_options_dialog::human_checkbox_click(t_button* button, int player
 VA(0x007bfab0, 0x3c1)
 void t_new_map_options_dialog::set_color(int player, t_player_color color)
 {
-	int team_number = m_team_numbers[m_header->team[color]];
+	int team = m_header->team[color];
+	int team_number = m_team_numbers[team];
 
 	m_setups[player].color = color;
 	m_controls[player].color_banner->set_frame(k_player_color_keyword[color]);
 	m_controls[player].team_banner->set_frame(k_player_color_keyword[color]);
 	m_controls[player].team_number->set_frame(format_string("team_%d", team_number + 1));
 
-	std::string           name = k_player_color_keyword[color];
-	t_bitmap_layer const* layer;
+	t_player_setup_controls& controls = m_controls[player];
+	std::string              name;
+	t_color_button_images*   images;
+	t_bitmap_layer const*    layer;
 
+	name = k_player_color_keyword[color];
+	images = &controls.color_up_images;
 	layer = m_arrow_bitmaps->find(name + "_up_released");
-	m_controls[player].color_up_images.released->set_bitmap(layer, false);
+	images->released->set_bitmap(layer, false);
 	layer = m_arrow_bitmaps->find(name + "_up_pressed");
-	m_controls[player].color_up_images.pressed->set_bitmap(layer, false);
+	images->pressed->set_bitmap(layer, false);
 	layer = m_arrow_bitmaps->find(name + "_up_highlighted");
-	m_controls[player].color_up_images.highlighted->set_bitmap(layer, false);
+	images->highlighted->set_bitmap(layer, false);
+	images = &controls.color_down_images;
 	layer = m_arrow_bitmaps->find(name + "_down_released");
-	m_controls[player].color_down_images.released->set_bitmap(layer, false);
+	images->released->set_bitmap(layer, false);
 	layer = m_arrow_bitmaps->find(name + "_down_pressed");
-	m_controls[player].color_down_images.pressed->set_bitmap(layer, false);
+	images->pressed->set_bitmap(layer, false);
 	layer = m_arrow_bitmaps->find(name + "_down_highlighted");
-	m_controls[player].color_down_images.highlighted->set_bitmap(layer, false);
+	images->highlighted->set_bitmap(layer, false);
 }
 
 DATA(0x00ac0628) static t_external_string const k_text_random_alignment("new_map_random_alignment.misc");
@@ -326,7 +332,7 @@ void t_new_map_options_dialog::change_color(t_button* button, int player, int ch
 // Retail bug: these loops look at the gray of no player too, and so behind the arrays.
 static bool has_human_members(t_map_header const& header, int team)
 {
-	for (t_player_color color = k_player_red; color <= k_player_gray; enum_incr(color))
+	for (t_player_color color = k_player_red; color < k_player_color_count + 1; enum_incr(color))
 	{
 		if (header.is_present[color] && header.can_be_human[color] && header.team[color] == team)
 			return true;
@@ -338,7 +344,7 @@ static t_player_color get_first_color(t_map_header const& header, int team)
 {
 	t_player_color color;
 
-	for (color = k_player_red; color <= k_player_gray; enum_incr(color))
+	for (color = k_player_red; color < k_player_color_count + 1; enum_incr(color))
 	{
 		if (header.is_present[color] && header.team[color] == team)
 			break;
@@ -372,13 +378,13 @@ bool t_compare_setups::operator()(t_player_setup const& left, t_player_setup con
 
 	if (left_team != right_team)
 	{
-		if (has_human_members(m_header, left_team))
+		if (!has_human_members(m_header, left_team))
 		{
-			if (!has_human_members(m_header, right_team))
-				return true;
+			if (has_human_members(m_header, right_team))
+				return false;
 		}
-		else if (has_human_members(m_header, right_team))
-			return false;
+		else if (!has_human_members(m_header, right_team))
+			return true;
 		return get_first_color(m_header, left_team) < get_first_color(m_header, right_team);
 	}
 	if (m_header.can_be_human[left.color] && !m_header.can_be_human[right.color])
@@ -412,8 +418,9 @@ void t_new_map_options_dialog::set_controls()
 
 	for (color = k_player_red; color < k_player_color_count; enum_incr(color))
 	{
-		if (m_header->is_present[color])
-			m_setups[count++].color = color;
+		if (!m_header->is_present[color])
+			continue;
+		m_setups[count++].color = color;
 	}
 	std::sort(m_setups, m_setups + count, t_compare_setups(*m_header));
 
@@ -423,7 +430,9 @@ void t_new_map_options_dialog::set_controls()
 		m_team_numbers[i] = -1;
 	for (i = 0; i < count; i++)
 	{
-		int team = m_header->team[m_setups[i].color];
+		color = m_setups[i].color;
+
+		int team = m_header->team[color];
 
 		if (m_team_numbers[team] < 0)
 			m_team_numbers[team] = team_count++;
@@ -460,11 +469,8 @@ void t_new_map_options_dialog::set_controls()
 				if (m_header->alignments[color].test(setup.alignment))
 					break;
 			}
-		}
-		else
-		{
-			controls.alignment_down_button->enable(true);
-			controls.alignment_up_button->enable(true);
+			controls.alignment_down_button->enable(false);
+			controls.alignment_up_button->enable(false);
 		}
 		controls.name_window->set_text(setup.name);
 		controls.name_window->enable(setup.is_human);

@@ -430,6 +430,12 @@ public:
 	                                    t_map_point_2d const& target_position) const;
 	bool                     interferes(t_combat_creature const& target) const;
 	bool                     is_busy() const;
+	bool                     is_flying() const
+	{
+		if (is_active(k_spell_bind_flyer))
+			return false;
+		return has_ability(k_ability_flying) || is_active(k_spell_flight);
+	}
 	bool                     is_incapacitated() const;
 	bool                     is_ranged() const
 	{

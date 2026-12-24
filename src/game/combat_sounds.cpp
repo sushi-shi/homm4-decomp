@@ -54,6 +54,7 @@ static t_cached_ptr<t_sound> get_sound(t_town_type alignment, bool is_mage, bool
 	DATA(0x00aae2fa)
 	static bool hero_sounds_are_set = false;
 
+	t_town_type              i;
 	t_hero_combat_model_type type;
 
 	if (!hero_sounds_are_set)
@@ -61,7 +62,7 @@ static t_cached_ptr<t_sound> get_sound(t_town_type alignment, bool is_mage, bool
 		std::string prefix;
 		std::string name;
 
-		for (t_town_type i = k_town_life; i < k_town_type_count; enum_incr(i))
+		for (i = k_town_life; i < k_town_type_count; enum_incr(i))
 			for (type = k_hero_model_fighter; type < k_hero_model_count; enum_incr(type))
 				for (int j = 0; j < 2; j++)
 				{

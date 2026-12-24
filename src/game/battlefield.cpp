@@ -414,11 +414,11 @@ static t_cached_ptr<t_combat_castle> get_castle(t_town_image_level level, t_town
 		s_is_initialized = true;
 		for (int i = 0; i < k_town_type_count; i++)
 		{
-			for (int j = k_town_image_fort; j < k_town_image_level_count; j++)
+			for (t_town_image_level j = k_town_image_fort; j < k_town_image_level_count; enum_incr(j))
 			{
 				name = k_town_keyword[i];
 				name += ".";
-				name += get_town_image_keyword(t_town_image_level(j));
+				name += get_town_image_keyword(j);
 				s_castles[i][j - 1] = t_pointer_cache<t_combat_castle>(name);
 			}
 		}

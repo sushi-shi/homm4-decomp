@@ -2049,3 +2049,33 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "combat_ai_wait_action"
 source = "src/game/combat_ai_wait_action.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "pathfinding_subject"
+source = "src/game/persistant_grail_data_source.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_3c8510"
+source = "src/game/tile_color_table.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_35cec0"
+source = "src/game/unit_35cec0.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_392110"
+source = "src/game/unit_392110.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_3c87d0"
+source = "src/game/unit_3c87d0.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "owned_creature_array"
+source = "src/game/owned_creature_array.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

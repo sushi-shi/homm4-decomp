@@ -275,7 +275,6 @@ rva	kind	unit	name
 0x3abd90	function	-	??1t_linkage_data@@QAE@XZ
 0x3ad090	function	-	?show_new_class@@YAXPAVt_hero@@@Z
 0x3ad5a0	function	-	?send_new_class@@YAXPAVt_player@@PAVt_hero@@@Z
-0x3c8510	function	-	?build_tile_color_table@@YAXHAAV?$vector@GV?$allocator@G@std@@@std@@@Z
 0x3d3ab0	function	-	?test@?$bitset@$06@std@@QBE_NI@Z
 0x3d8e40	function	-	??1t_string_pair@@QAE@XZ
 0x3e6680	function	-	??_9@$BCI@AE
@@ -719,6 +718,7 @@ rva	kind	unit	name
 0x58cf48	data	-	??_8t_adv_vein@@7Bt_adventure_object@@@
 0x58cf54	data	-	??_8t_adv_vein@@7Bt_abstract_stationary_adv_object@@@
 0x58cf68	data	mini_map_renderer	_?color_table@?1??get_terrain_color_source_table@?%C:\Work\game\mini_map_renderer.cpp1461324839@@YAAAY0BD@QBUt_pixel_24@@XZ@4QBQBU3@B
+0x58d320	data	-	??_7t_persistant_grail_data_source@@6B@
 0x58d73c	data	-	??_7t_adv_obelisk_marker@@6Bt_adv_object_map_info@@@
 0x58d77c	data	-	??_7t_adv_obelisk_marker@@6B@
 0x58d8b8	data	-	??_8t_adv_obelisk_marker@@7Bt_abstract_stationary_adv_object@@@
@@ -1301,6 +1301,7 @@ rva	kind	unit	name
 0x6c12c0	data	overlay_adv_object_image	_k_tile_size
 0x6c12d0	data	ownable_garrisonable_adv_object	_k_tile_size
 0x6c12e0	data	owned_adv_object	_k_tile_size
+0x6c12f0	data	owned_creature_array	_k_tile_size
 0x6c13e8	data	player	_?k_no_password@?1??get_password@t_player@@QBEABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ@4V34@B
 0x6c13f8	data	player	_?$S31@?1??get_password@t_player@@QBEABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ@4EA
 0x6c1414	data	player	__Wios_init

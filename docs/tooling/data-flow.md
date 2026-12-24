@@ -53,6 +53,18 @@ The order of the functions is compared without a link, by `homm4 order`:
  objdiff/raw/  link-order.tsv -------------------> order ----> text
 ```
 
+The link, `homm4 link`. It takes the objects of the last build, compiles nothing, and sorts what LINK does not find by its cause.
+SmartHeap, one object of Miles and the DirectX 8 GUIDs are cut out of the executable (`stand-ins.tsv`); it prints how many bytes that is:
+
+```
+ objdiff/base/  link-order.tsv --------------------------+
+ gen/link_view.exe  relocs.tsv  stand-ins.tsv            |
+ vendor-imports.tsv ------------------------> link/*.lib +--> LINK --> link/heroes4.exe  link/heroes4.map
+                                                         |                  |
+ src/game/heroes4.rc ----------> link/heroes4.res -------+                  +--> link/unresolved.tsv
+ the libraries of Visual C++ ----------------------------+
+```
+
 What the cleanup reads, `homm4 debt`: one line for each kind of thing that a reconstruction leaves in the source and its authors
 would not have written. `homm4 build --fast` asks it for the few kinds that move the inliner and prints a line for a unit that has a
 place without a review.
@@ -127,6 +139,7 @@ These commands make tracked tables. They are run by hand, with `--write`, when t
  link_view.exe -- census ------------------> functions.tsv  relocs.tsv  runtime-map.tsv
  homm4-symbols -- import-symbols ----------> symbols/*.tsv
  functions.tsv, symbols/*.tsv, relocs -----> link-order --> link-order.tsv
+ unit-names.tsv ---------------------------/
 ```
 
 `homm4 delink` checks the census: every byte of `.text` must lie in exactly one function, piece of padding,

@@ -49,8 +49,9 @@ void t_adventure_event_teleport::undo_event(t_adventure_map* map, t_saved_game_h
 	t_adventure_object* object = map->get_adventure_object_with_gid(m_object_id);
 	t_army*             army = dynamic_cast<t_army*>(object);
 
-	if (army != 0)
-		army->teleport(m_from);
+	if (army == 0)
+		return;
+	army->teleport(m_from);
 }
 
 VA(0x0049d5e0, 0x22e)

@@ -388,8 +388,7 @@ t_mouse_window* t_quicksand_spell::mouse_move(t_screen_point const& point, std::
 	{
 		// Retail bug: this gives the same cell in each step, the sum is not used.
 		sum += offset;
-		current = offset / steps;
-		current += last;
+		current = offset / steps + last;
 		if (!can_cast(current))
 			continue;
 		if (std::find(m_points.begin(), m_points.end(), current) != m_points.end())

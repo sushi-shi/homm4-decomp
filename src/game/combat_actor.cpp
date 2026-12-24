@@ -280,8 +280,9 @@ void t_combat_actor::set_color(int hue, int hue_amount, int saturation, int brig
 
 	t_cached_ptr<t_actor_sequence> sequence = m_model->get_sequence_ptr(m_current_action, m_current_direction);
 
-	m_adjusted_frame.reset(
-	    sequence->get_frame_ptr(m_current_frame)->adjust_color(hue, hue_amount, saturation, brightness));
+	t_bitmap_layer const* frame = sequence->get_frame_ptr(m_current_frame);
+
+	m_adjusted_frame.reset(frame->adjust_color(hue, hue_amount, saturation, brightness));
 	m_adjusted_frame_offset = sequence->get_offset();
 }
 
@@ -290,22 +291,23 @@ void t_combat_actor::set_saturation(int saturation)
 {
 	if (saturation == m_saturation)
 		return;
-	if (m_hue_amount == 0 && m_brightness == 256)
+	if (m_hue_amount != 0 || m_brightness != 256)
 	{
-		m_saturation = saturation;
-		if (saturation == 256)
-		{
-			m_adjusted_frame.reset();
-			return;
-		}
-
-		t_cached_ptr<t_actor_sequence> sequence = m_model->get_sequence_ptr(m_current_action, m_current_direction);
-
-		m_adjusted_frame.reset(sequence->get_frame_ptr(m_current_frame)->adjust_saturation(saturation));
-		m_adjusted_frame_offset = sequence->get_offset();
-	}
-	else
 		set_color(m_hue, m_hue_amount, saturation, m_brightness);
+		return;
+	}
+	m_saturation = saturation;
+	if (saturation == 256)
+	{
+		m_adjusted_frame.reset();
+		return;
+	}
+
+	t_cached_ptr<t_actor_sequence> sequence = m_model->get_sequence_ptr(m_current_action, m_current_direction);
+	t_bitmap_layer const*          frame = sequence->get_frame_ptr(m_current_frame);
+
+	m_adjusted_frame.reset(frame->adjust_saturation(saturation));
+	m_adjusted_frame_offset = sequence->get_offset();
 }
 
 VA(0x005d5b50, 0x49)

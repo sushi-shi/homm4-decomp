@@ -385,7 +385,7 @@ void t_animate_dead::cast_and_mirror(t_counted_ptr<t_combat_creature> target, in
 	creature = battlefield.find_summoned_creature(m_spell, get_creature_type(*target), caster.get_controller());
 	if (creature != 0)
 	{
-		creature->add_creatures(bodies);
+		creature->add_creatures(hits);
 		if (target->get_number() == 0 && target->get_salvageable_bodies() <= bodies)
 			target->fade_out(message);
 	}
@@ -397,7 +397,7 @@ void t_animate_dead::cast_and_mirror(t_counted_ptr<t_combat_creature> target, in
 			return;
 		if (target->get_number() == 0 && target->get_salvageable_bodies() <= bodies)
 		{
-			if (creature->get_cell_position() != target->get_cell_position()
+			if (target->get_cell_position() != creature->get_cell_position()
 			    || target->get_creature_type() != creature->get_creature_type())
 				target->fade_out(message);
 			else
@@ -667,12 +667,14 @@ void t_acid::potion_impact(t_counted_ptr<t_combat_creature> attacker, t_map_poin
 	m_battlefield.start_animation(*m_target, m_spell, message);
 	if (m_target->get_number() == 0)
 	{
-		m_target->remove_bodies(m_target->get_salvageable_bodies());
+		int bodies = m_target->get_salvageable_bodies();
+
+		m_target->remove_bodies(bodies);
 		m_target->fade_out(message);
 		return;
 	}
 	m_target->set_spell(m_spell, message, 0, k_spell_source_cast);
-	m_target->set_animation(k_combat_actor_action_flinch, m_target->get_current_direction());
+	m_target->set_animation(k_combat_actor_action_flinch);
 }
 
 double t_acid::get_cancel_weight(t_combat_creature const& target) const

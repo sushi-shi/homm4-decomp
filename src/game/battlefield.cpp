@@ -362,7 +362,7 @@ t_battlefield::t_battlefield(t_combat_context& context, t_screen_point const& vi
 	initialize(seed);
 	m_combat_window = window;
 	m_is_sea_battle = is_sea_battle;
-	m_castle_level = m_armies[1]->get_castle_level();
+	m_castle_level = context.get_defender()->get_castle_level();
 
 	t_town* town = context.get_town();
 
@@ -752,7 +752,7 @@ void t_battlefield::set_preset_passability_maps(std::vector<t_cached_ptr<t_battl
 
 		if (m_map.get_size() != map->get_size())
 			continue;
-		for (unsigned int row = m_map.get_size(); row-- > 0;)
+		for (unsigned int row = m_map.get_size(); row-- != 0;)
 		{
 			point.row = row;
 			point.column = m_map.get_row_start(row);
@@ -1167,13 +1167,13 @@ void t_battlefield::set_drawing_order(t_abstract_combat_object& object)
 	{
 		if (depth < (*prior_iterator(place))->get_depth())
 			break;
-		place--;
+		--place;
 	}
 	while (place != m_objects.end())
 	{
 		if (depth > (*place)->get_depth())
 			break;
-		place++;
+		++place;
 	}
 	m_objects.splice(place, list, position);
 	invalidate(object);
@@ -1334,14 +1334,14 @@ bool t_battlefield::raw_cell_hit_test(t_point_2d<t_rational<int> > const& point,
 	if (point.x >= corner.x)
 	{
 		distance = corner.x + s_half_cell_width - point.x;
-		is_left = false;
 		vertex.column++;
+		is_left = false;
 	}
 	else
 	{
 		distance = point.x - (corner.x - s_half_cell_width);
-		is_left = true;
 		vertex.row++;
+		is_left = true;
 	}
 
 	t_battlefield_cell_vertex const& top = get_cell_vertex(vertex);
@@ -1382,9 +1382,7 @@ t_screen_point t_battlefield::cell_to_screen_point(t_map_point_3d const& positio
 
 	result.x = round_to_nearest(x * ratio.x);
 
-	t_rational<int> y(m_base_height - position.height + result.y);
-
-	result.y = round_to_nearest(y * ratio.y);
+	result.y = round_to_nearest(t_rational<int>(m_base_height - position.height + result.y) * ratio.y);
 	return result;
 }
 
@@ -1404,9 +1402,7 @@ t_screen_point t_battlefield::subcell_to_screen_point(t_map_point_3d const& posi
 
 	result.x = round_toward_zero(x * ratio.x);
 
-	t_rational<int> y(m_base_height - position.height + result.y);
-
-	result.y = round_toward_zero(y * ratio.y);
+	result.y = round_toward_zero(t_rational<int>(m_base_height - position.height + result.y) * ratio.y);
 	return result;
 }
 
@@ -1665,8 +1661,8 @@ void t_battlefield::add_damage_text(t_combat_creature const& creature, int damag
 
 	t_screen_point  drift(-1, -1);
 	t_screen_point  size(0, 0);
-	int             delay = 300000 / get_combat_animation_speed();
-	t_timed_window* window = new t_timed_window(point, m_window, 100, drift, delay);
+	int             duration = 300000 / get_combat_animation_speed();
+	t_timed_window* window = new t_timed_window(point, m_window, duration, drift, 100);
 
 	if (get_show_combat_damage())
 	{
@@ -1755,10 +1751,10 @@ void t_battlefield::add_text(t_abstract_combat_object& object, std::string const
 	position.height += object.get_height();
 	point = subcell_to_screen_point(position);
 	t_screen_point  drift(-1, -1);
-	int             delay = 300000 / get_combat_animation_speed();
-	t_timed_window* window = new t_timed_window(point, m_window, 100, drift, delay);
+	int             duration = 300000 / get_combat_animation_speed();
+	t_timed_window* window = new t_timed_window(point, m_window, duration, drift, 100);
 	t_text_window*  text_window
-		= new t_text_window(get_font(int(get_battlefield_view_size(m_view_size).size.x * (40.0 / k_battlefield_width))),
+		= new t_text_window(get_font(int(get_model_scale() * 40.0)),
 	                        t_screen_point(0, 0), window, text, color);
 
 	text_window->set_drop_shadow(true, t_pixel_24(0, 0, 0));
@@ -1800,10 +1796,10 @@ void t_battlefield::add_drift_window(t_timed_window* window)
 
 	t_screen_point total = window->get_total_drift();
 
-	if (local.left + total.x < 0)
-		drift.x = 0;
 	if (local.top + total.y < 0)
 		drift.y = 0;
+	if (local.left + total.x < 0)
+		drift.x = 0;
 	window->set_drift(drift);
 
 	t_handler_1<t_window*> handler;
@@ -2248,7 +2244,7 @@ void t_battlefield::check_ranged_retaliation(t_combat_creature* creature, t_comb
 		begin_area_effect_attack(*creature, victim->get_body_center(), true);
 	else
 		begin_ranged_attack(*creature, *victim, true);
-	if (victim != target)
+	if (target != victim)
 		preload_flinch(*victim);
 	else
 	{
@@ -2760,6 +2756,8 @@ bool t_battlefield::begin_move(t_combat_creature& creature, t_combat_path& path,
 		end <<= 4;
 		end.height = compute_terrain_height_under_object(creature, end);
 
+		// Retail bug: `end` counts sixteenths of a cell here, but get_tower takes a cell. So it finds no tower: a creature that
+		// flies or teleports onto a tower goes to the ground under it and stands on top only after it has arrived.
 		t_stationary_combat_object* tower = get_tower(end, creature.get_footprint());
 
 		if (tower != 0)
@@ -5412,12 +5410,15 @@ void t_battlefield::use_town_gate()
 
 	assert(!m_used_town_gate[defender]);
 
-	t_combat_creature_list::iterator position = m_creatures.begin();
+	t_combat_creature_list::iterator current;
+	t_combat_creature_list::iterator next;
 
-	while (position != m_creatures.end())
+	for (current = m_creatures.begin(); current != m_creatures.end(); current = next)
 	{
-		t_combat_creature_list::iterator current = position++;
-		t_combat_creature const*         creature = *current;
+		next = current;
+		++next;
+
+		t_combat_creature const* creature = *current;
 
 		if (creature->belongs_to_defender() == defender && !creature->is_summoned())
 		{
@@ -5523,6 +5524,7 @@ void t_battlefield::mark_gate(bool is_open)
 	t_map_rect_2d  rect;
 	t_map_point_2d cell;
 
+	assert(m_gate != 0);
 	rect = m_gate->get_open_rect();
 	for (cell.row = rect.top(); cell.row < rect.bottom(); cell.row++)
 	{

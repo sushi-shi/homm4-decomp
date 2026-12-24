@@ -310,8 +310,8 @@ namespace
 			: m_context(context), m_window(window), m_is_garrison(is_garrison), m_escape_data(escape_data),
 			  m_town_type(town_type), m_castle_level(castle_level)
 		{
-			m_dampener_bonuses[0] = dampener_bonuses[0];
-			m_dampener_bonuses[1] = dampener_bonuses[1];
+			for (int i = 0; i < 2; i++)
+				m_dampener_bonuses[i] = dampener_bonuses[i];
 		}
 
 		virtual t_counted_ptr<t_battlefield> create(t_screen_point const& view_size, t_battlefield_terrain_map& map,
@@ -778,8 +778,10 @@ void set_height(t_battlefield_terrain_map& map, t_map_point_2d const& first, t_m
 		return;
 	}
 
-	int low = k_normal_height - distance * k_height_step;
-	int high = k_normal_height + distance * k_height_step;
+	distance *= k_height_step;
+
+	int low = k_normal_height - distance;
+	int high = k_normal_height + distance;
 	int height;
 
 	if (map.is_valid(first))
@@ -1119,8 +1121,10 @@ static void choose_height(t_battlefield_terrain_map& map, t_map_rect_2d const& r
 		return;
 	}
 
-	int low = k_normal_height - distance * k_height_step;
-	int high = k_normal_height + distance * k_height_step;
+	distance *= k_height_step;
+
+	int low = k_normal_height - distance;
+	int high = k_normal_height + distance;
 	int height = add_point(map, rect.top_left, point, low, high);
 
 	height += add_point(map, rect.top_right(), point, low, high);
@@ -1752,7 +1756,7 @@ static void place_army(t_battlefield& battlefield, t_creature_array& army, t_for
 			else
 				move_away_from_wall(battlefield, *creature);
 		}
-		if (army[i].get_hero() != 0)
+		if (army[i].get_const_hero() != 0)
 		{
 			t_cast_once_visitor visitor(creature);
 
@@ -2300,13 +2304,13 @@ bool t_combat_window::menu_click(int item)
 			{
 				switch (item)
 				{
-					case k_cheat_win_combat:
+					case k_cheat_lose_combat:
 						if (is_defender)
 							force_combat_termination(k_combat_result_4);
 						else
 							force_combat_termination(k_combat_result_0);
 						return true;
-					case k_cheat_lose_combat:
+					case k_cheat_win_combat:
 						if (is_defender)
 							force_combat_termination(k_combat_result_0);
 						else

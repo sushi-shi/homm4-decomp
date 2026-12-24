@@ -53,7 +53,7 @@ void t_magic_university::activate_trigger(t_army* army, t_adv_map_point const& p
 {
 	std::vector<t_hero*> heroes;
 	t_creature_array*    creatures = &army->get_creatures();
-	std::string          name;
+	std::string          name; // Dead in retail (never used)
 	t_hero*              hero;
 	int                  i;
 
@@ -192,7 +192,7 @@ bool t_magic_university::read(std::streambuf& stream, t_qualified_adv_object_typ
 		return true;
 	}
 	if (version < 2)
-		get<int>(stream);
+		int count = get<int>(stream); // not used
 	for (i = 0; i < k_skill_count; i++)
 		m_skills.push_back(static_cast<t_skill_type>(get<unsigned char>(stream)));
 	return m_visited_players.read(stream);

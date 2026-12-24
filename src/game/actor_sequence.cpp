@@ -2,11 +2,17 @@
 
 #include "actor_sequence.h"
 
+#include "resource_traits.h"
 #include "streambuf_operators.h"
 #include "va.h"
 
 #include <assert.h>
 #include <utility>
+
+DATA(0x009716f8)
+char const t_resource_traits<t_actor_sequence_24>::prefix[] = "actor_sequence";
+DATA(0x00971708)
+char const t_resource_traits<t_actor_sequence_24>::extension[] = "psd";
 
 VA(0x0041bbc0, 0x18a)
 t_actor_sequence_24::t_actor_sequence_24()

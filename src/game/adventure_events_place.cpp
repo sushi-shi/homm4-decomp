@@ -27,7 +27,7 @@ t_adventure_event_place::t_adventure_event_place(t_adventure_object* object)
 VA(0x0049b8b0, 0x46)
 void t_adventure_event_place::execute_event(t_adventure_map* map, t_saved_game_header const& header)
 {
-	m_object->size();
+	int size = m_object->size(); // not used
 	t_adventure_event_functions::create_and_place_adv_object(map, m_object, header);
 	m_end_time = get_time();
 }

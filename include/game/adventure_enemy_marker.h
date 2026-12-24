@@ -74,7 +74,7 @@ public:
 	}
 	bool point_exists(t_adv_map_point const& point) const // whether somebody has asked for it
 	{
-		return m_data[calculate_data_index(point)] != 0;
+		return m_data[calculate_data_index(point)];
 	}
 	void set_parent(t_adventure_enemy_marker* parent)
 	{

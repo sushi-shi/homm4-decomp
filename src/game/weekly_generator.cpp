@@ -105,7 +105,7 @@ void t_weekly_generator::activate_trigger(t_army* army, t_adv_map_point const& p
 	{
 		std::string     text;
 		std::string     name = get_name();
-		std::string     title;
+		std::string     title; // Dead in retail (never used)
 		t_basic_dialog* dialog = new t_basic_dialog(0);
 
 		frame->update();

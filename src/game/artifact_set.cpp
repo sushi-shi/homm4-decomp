@@ -49,7 +49,7 @@ bool t_artifact_set::write(std::streambuf& stream) const
 	put<short>(stream, k_version);
 	put<unsigned short>(stream, size());
 
-	int                          byte_count = (size() + k_bits_per_byte - 1) / k_bits_per_byte;
+	unsigned short               byte_count = (size() + k_bits_per_byte - 1) / k_bits_per_byte;
 	t_owned_array<unsigned char> buffer(new unsigned char[byte_count]);
 
 	memset(buffer.get(), 0, byte_count);
@@ -64,7 +64,7 @@ bool t_artifact_set::write(std::streambuf& stream) const
 VA(0x00551980, 0x207)
 bool t_artifact_set::read_impl(std::streambuf& stream, int& count)
 {
-	get<short>(stream); // the version
+	short version = get<short>(stream); // not used
 
 	unsigned short bit_count = get<unsigned short>(stream);
 

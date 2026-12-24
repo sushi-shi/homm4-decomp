@@ -51,7 +51,9 @@ int t_adventure_object_memory_cache::decrement()
 VA(0x004fb860, 0x124)
 bool t_adventure_object_memory_cache::read(std::streambuf& stream)
 {
-	if (get<int>(stream) != 0)
+	int size = get<int>(stream);
+
+	if (size != 0)
 	{
 		if (m_data == 0)
 			m_data = new t_memory_buffer_counted(200);
@@ -139,12 +141,11 @@ bool t_adventure_object_cache_manager::attach_adv_objects_to_their_cache(t_adven
 	{
 		t_adventure_object* object = map->get_adventure_object_with_gid(cache->first);
 
-		if (object != 0)
-		{
-			object->set_global_id_for_memory_cache(object->get_global_id());
-			object->set_cache_for_memory_cache(cache->second);
-			object->set_adventure_manager_for_memory_cache(map);
-		}
+		if (object == 0)
+			continue;
+		object->set_global_id_for_memory_cache(object->get_global_id());
+		object->set_cache_for_memory_cache(cache->second);
+		object->set_adventure_manager_for_memory_cache(map);
 	}
 	return true;
 }
@@ -191,11 +192,10 @@ void t_adventure_object_cache_manager::remove(t_adventure_object* object)
 
 void t_adventure_object_cache_manager::remove(unsigned int global_id)
 {
-	if (!is_empty(global_id))
-	{
-		m_caches[global_id] = 0;
-		m_caches.erase(global_id);
-	}
+	if (is_empty(global_id) == true)
+		return;
+	m_caches[global_id] = 0;
+	m_caches.erase(global_id);
 }
 
 VA(0x004fc2b0, 0x6c)
@@ -203,8 +203,9 @@ void t_adventure_object_cache_manager::update(t_adventure_object* object)
 {
 	unsigned int global_id = object->get_global_id();
 
-	if (!is_empty(global_id))
-		m_caches[global_id]->update_state(object);
+	if (is_empty(global_id) == true)
+		return;
+	m_caches[global_id]->update_state(object);
 }
 
 VA(0x004fc320, 0x6c)
@@ -240,9 +241,11 @@ bool t_adventure_object_cache_manager::read(std::streambuf& stream)
 VA(0x004fc560, 0xad)
 bool t_adventure_object_cache_manager::write(std::streambuf& stream)
 {
-	t_cache_map::iterator cache;
+	unsigned int count = m_caches.size();
 
-	put<int>(stream, m_caches.size());
+	put<int>(stream, count);
+
+	t_cache_map::iterator cache;
 	for (cache = m_caches.begin(); cache != m_caches.end(); cache++)
 	{
 		write_adventure_global_id(stream, cache->first);

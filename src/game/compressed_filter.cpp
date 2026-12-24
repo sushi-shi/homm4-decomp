@@ -363,7 +363,7 @@ t_inflate_filter::t_inflate_filter(std::streambuf& stream, long compression)
 
 			if ((flags & k_reserved) != 0)
 				throw t_data_error();
-			for (int i = 6; i > 0; --i)       // time, flags and system
+			for (int i = 6; i > 0; --i) // time, flags and system
 				must_get_char();
 			if ((flags & k_extra_field) != 0)
 			{

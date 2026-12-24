@@ -198,7 +198,6 @@ static void set_bar_height(int value, int maximum, t_window* bar, t_window* imag
 	window->set_help_balloon_text(text);
 }
 
-// The game asks for the movement without the test for a missing army, and passes the two values of the empty ring apart.
 VA(0x00541830, 0xe9f)
 void t_army_list_window::update()
 {
@@ -231,10 +230,13 @@ void t_army_list_window::update()
 			text = replace_keywords(k_text_creature, "%number", format_string("%i", leader.get_number()), "%name",
 			                        leader.get_name(false, -1));
 		item.portrait->set_right_click_text(text);
-		item.background->set_visible(!item.portrait->get_bitmap());
+		if (item.portrait->get_bitmap() != 0)
+			item.background->set_visible(false);
+		else
+			item.background->set_visible(true);
 
 		int const max_movement = 1500;
-		int movement = army->get_creatures().get_movement();
+		int       movement = army->get_movement();
 
 		if (movement < army->get_next_step_cost())
 			movement = 0;
@@ -242,7 +244,10 @@ void t_army_list_window::update()
 		set_bar_height(movement, max_movement, item.move_bar, item.move_image, item.move_window, text);
 		item.move_image->set_right_click_text(help.get_help("army_ring_distance"));
 
-		int strength = (log(army->get_creatures().get_experience_value()) - log(100.0)) * 1000.0;
+		int strength = army->get_creatures().get_experience_value();
+
+		strength = (log(strength) - log(100.0)) * 1000.0;
+
 		int maximum = (log(18000.0) - log(100.0)) * 1000.0;
 
 		set_bar_height(strength, maximum, item.strength_bar, item.strength_image, item.strength_window, help.get_name("army_ring_strength"));
@@ -263,9 +268,7 @@ void t_army_list_window::update()
 		item.strength_window->set_visible(false);
 		if (m_hide_empty_rings && i > 0)
 		{
-			bool    is_frame_visible = false;
-
-		item.frame->set_visible(is_frame_visible);
+			item.frame->set_visible(false);
 			item.highlight->set_visible(false);
 			item.background->set_visible(false);
 		}

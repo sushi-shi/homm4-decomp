@@ -13,13 +13,16 @@ Facts, each stored once. `build/` is made from them and from the source.
 | `symbols/shapes.tsv` | sizes of the debug build's functions and the offsets of their calls: `unit kind size name calls` | `homm4 import-symbols` |
 | `symbols/variables.tsv` | the debug build's variables, and the conditions of the asserts in its headers: `unit kind size name` | `homm4 import-symbols` |
 | `reviews/debt.tsv` | places that `homm4 debt` finds and that stay, with the reason: `kind file text reason` | hand |
-| `retail/post-link-edits.tsv` | bytes that changed after linking: GOG's patches, SafeDisc's decoys | hand |
+| `retail/post-link-edits.tsv` | bytes that changed after linking: GOG's patches in the code and the header, SafeDisc's decoys | hand |
 | `retail/functions.tsv` | start and size of every function | `homm4 census --write` |
 | `retail/relocs.tsv` | every absolute address in `.text` | `homm4 census --write` |
 | `retail/runtime-map.tsv` | functions of the C and C++ runtime, found by their bytes | `homm4 census --write` |
 | `retail/link-order.tsv` | which unit owns which addresses | `homm4 link-order --write` |
+| `retail/unit-names.tsv` | units that no symbol names | hand |
 | `retail/names.tsv` | names that no source line can claim | hand |
 | `retail/folds.tsv` | further names of functions that the linker folded, with the reason | hand |
+| `retail/vendor-imports.tsv` | what Bink's and Miles's DLLs supply: `dll name hint symbol` | hand, from the import table |
+| `retail/stand-ins.tsv` | ranges of the executable that stand for vendor libraries we do not have | hand |
 | `retail/source-times.tsv` | compile times of the units with an unnamed namespace | hand, from RTTI names |
 | `vc6/builds.toml` | the compiler's DLLs that `homm4 vc6` knows, by hash | hand |
 | `vc6/names.tsv` | names of places in these DLLs, with the address in one build | hand |

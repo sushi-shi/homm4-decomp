@@ -21,6 +21,7 @@ only sets guards and calls atexit, and it still belongs to the object in front.
            order   no function is known, but as many objects as gaps are left here
            moved   the unit stands out of the alphabet's order: all its known functions are of one object
            class   only Complete has the unit; a class of its unnamed namespace names it
+           hand    config/retail/unit-names.tsv names it, and says why
            -       only Complete has the unit, and its name is not known: unit_<rva>
            lib     a library behind the game's objects
 
@@ -147,6 +148,13 @@ def derive(image: Pe) -> list[tuple[str, int, str, str]]:
     segment = {unit: bisect_left(posts, rva) for unit, rva in first.items()}
     for unit, at in segment.items():
         holds[at].append(unit)
+    # An initializer is named by its place in the debug map. When it is all that two objects would share one fence post for, the
+    # first of them does not exist any more: the initializer is that of the second.
+    proven = {place[name.unit] for name in tables.names().values() if name.kind != "init" and name.unit in place}
+    for inside in holds.values():
+        for unit in [unit for unit in inside if len(inside) > 1 and units[unit] in fenced and unit not in proven]:
+            inside.remove(unit)
+            del first[unit]
     result = {unit: (rva, "name") for unit, rva in first.items()}
     later = later_rounds(image, posts)
     entries = sorted(table.keys() - later)
@@ -243,7 +251,14 @@ def derive(image: Pe) -> list[tuple[str, int, str, str]]:
     moved = {start: owners.pop() for start, owners in inside.items() if len(owners) == 1}
     rows = [(units[moved[start]], start, lib, "moved") if basis == "-" and moved.get(start) in missing
             else (unit, start, lib, basis) for unit, start, lib, basis in rows]
-    missing = [units[unit] for unit in missing if (units[unit], "moved") not in {(row[0], row[3]) for row in rows}]
+    given = tables.unit_names()
+    if lost := given.keys() - {start for _, start, _, _ in rows}:
+        raise SystemExit(f"{tables.UNIT_NAMES}: no unit starts at " + ", ".join(map(hex, sorted(lost))))
+    rows = [(given[start], start, lib, "hand") if start in given else (unit, start, lib, basis)
+            for unit, start, lib, basis in rows]
+    if twice := [unit for unit, count in Counter(row[0] for row in rows).items() if count > 1]:
+        raise SystemExit(f"[link-order] two units have the name {', '.join(twice)}")
+    missing = [unit for unit in units if unit not in {row[0] for row in rows}]
     zlib = {name.unit: name.rva for _, name in sorted(tables.names().items(), reverse=True)
             if name.unit in {unit for unit, lib, _ in tables.debug_units() if lib == "zlib"}
             and END <= name.rva < LIBRARIES[0][0]} | ZLIB
@@ -262,7 +277,8 @@ def main(argv: list[str] | None = None) -> int:
     rows = derive(Pe(VIEW))
     bases = Counter(basis for *_, basis in rows)
     print(f"[link-order] {len(rows)} units: " + ", ".join(f"{count} {basis}" for basis, count in bases.items()))
-    new = [unit for unit, _, lib, basis in rows if basis in ("class", "-")]
+    debug = {unit for unit, *_ in tables.debug_units()}
+    new = [unit for unit, _, lib, _ in rows if lib == "-" and unit not in debug]
     print(f"[link-order] only Complete has {len(new)}: {', '.join(new)}")
     if args.write:
         tsv.write(tables.LINK_ORDER, ["unit", "start", "lib", "basis"],

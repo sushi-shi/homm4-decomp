@@ -41,7 +41,9 @@ t_adv_actor_model& t_adv_actor_model::operator=(t_adv_actor_model const& other)
 VA(0x00428d40, 0x12)
 t_map_point_2d t_adv_actor_model::get_size() const
 {
-	return t_map_point_2d(get_footprint_size(), get_footprint_size());
+	int size = get_footprint_size();
+
+	return t_map_point_2d(size, size);
 }
 
 bool t_adv_actor_model::are_any_cells_flat() const

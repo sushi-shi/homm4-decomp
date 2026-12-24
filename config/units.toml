@@ -179,7 +179,7 @@ source = "src/game/sound_configurations.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "unit_3e7820"
+unit = "precompiled"
 source = "src/game/precompiled.cpp"
 flags = "game_o2_ob2_mt_gx_gr_yc"
 
@@ -1414,7 +1414,7 @@ source = "src/game/spellbook_window.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "unit_1ad520"
+unit = "campaign_position_choice"
 source = "src/game/campaign_position_choice.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
@@ -1723,10 +1723,8 @@ unit = "combat_spell_cell_target"
 source = "src/game/combat_spell_cell_target.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
-# The object is combat_target. link-order.tsv gives it the name of the object in front of it, which stands at unit_2246e0:
-# 0x006246f0 fills the table of combat_start_position.
 [[unit]]
-unit = "combat_start_position"
+unit = "combat_target"
 source = "src/game/combat_target.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
@@ -1876,7 +1874,7 @@ source = "src/game/hire_hero_dialog.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "unit_247db0"
+unit = "creature_array_wrapper"
 source = "src/game/creature_array_wrapper.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
@@ -2051,17 +2049,17 @@ source = "src/game/combat_context_army.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "unit_1e9a10"
+unit = "combat_context_coliseum"
 source = "src/game/combat_context_coliseum.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "unit_1e78f0"
+unit = "combat_area_shader"
 source = "src/game/combat_area_shader.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "unit_1e8870"
+unit = "combat_area_shader_map"
 source = "src/game/combat_area_shader_map.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
@@ -2071,22 +2069,22 @@ source = "src/game/combat_creature_icon.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "unit_1fe9e0"
+unit = "combat_grid_colors"
 source = "src/game/combat_grid_colors.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "unit_2034c0"
+unit = "combat_random_number_generator"
 source = "src/game/combat_random_number_generator.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "unit_2246e0"
+unit = "combat_start_position"
 source = "src/game/combat_start_position.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "unit_2103d0"
+unit = "combat_results_listener"
 source = "src/game/combat_results_listener.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
@@ -2131,12 +2129,12 @@ source = "src/game/combat_ai_wait_action.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "pathfinding_subject"
+unit = "persistant_grail_data_source"
 source = "src/game/persistant_grail_data_source.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "unit_3c8510"
+unit = "tile_color_table"
 source = "src/game/tile_color_table.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
@@ -2153,11 +2151,6 @@ flags = "game_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "unit_3c87d0"
 source = "src/game/unit_3c87d0.cpp"
-flags = "game_o2_ob2_mt_gx_gr"
-
-[[unit]]
-unit = "owned_creature_array"
-source = "src/game/owned_creature_array.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
@@ -2426,13 +2419,13 @@ source = "src/game/dialog_campaign.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "unit_2c8a00"
-source = "src/game/network_direct_connect.cpp"
+unit = "dialog_network_direct_connect"
+source = "src/game/dialog_network_direct_connect.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "unit_2ca310"
-source = "src/game/host_game.cpp"
+unit = "dialog_network_host_game"
+source = "src/game/dialog_network_host_game.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
@@ -2561,37 +2554,37 @@ source = "src/game/adventure_treasure_map.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "unit_3a4f90"
+unit = "network_address"
 source = "src/game/network_address.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "unit_3a53f0"
+unit = "network_application_description"
 source = "src/game/network_application_description.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "unit_3a4e80"
+unit = "network"
 source = "src/game/network.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "unit_3a7540"
+unit = "network_lobby"
 source = "src/game/network_lobby.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "unit_3a7580"
+unit = "network_manager"
 source = "src/game/network_manager.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "unit_3aa290"
+unit = "network_message"
 source = "src/game/network_message.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "unit_3aa4a0"
+unit = "network_peer"
 source = "src/game/network_peer.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
@@ -2601,7 +2594,7 @@ source = "src/game/network_combat.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "unit_3a6ea0"
+unit = "network_event_playback"
 source = "src/game/network_event_playback.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
@@ -2616,18 +2609,18 @@ source = "src/game/chat_window.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "unit_2ecfc0"
+unit = "dialog_password"
 source = "src/game/dialog_password.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "unit_2e7f60"
-source = "src/game/network_player_panel.cpp"
+unit = "dialog_network_setup_player_panel"
+source = "src/game/dialog_network_setup_player_panel.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "unit_2daef0"
-source = "src/game/network_setup.cpp"
+unit = "dialog_network_setup"
+source = "src/game/dialog_network_setup.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
@@ -2666,13 +2659,13 @@ source = "src/game/creature_info_window.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "unit_258900"
-source = "src/game/unit_258900.cpp"
+unit = "day_scroll_window"
+source = "src/game/day_scroll_window.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "unit_2585b0"
-source = "src/game/unit_2585b0.cpp"
+unit = "cross_campaign_carryover"
+source = "src/game/cross_campaign_carryover.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
@@ -2735,30 +2728,28 @@ unit = "placed_event_trigger"
 source = "src/game/placed_event_trigger.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
-# The object is named after t_adventure_event_playback_base. link-order.tsv gives it the name of the object behind it, which
-# stands at unit_99000.
 [[unit]]
-unit = "adventure_events_base"
+unit = "adventure_event_playback_base"
 source = "src/game/adventure_event_playback_base.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "unit_99000"
+unit = "adventure_events_base"
 source = "src/game/adventure_events_base.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "unit_99ca0"
+unit = "adventure_events_create_caravan"
 source = "src/game/adventure_events_create_caravan.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "unit_9a170"
+unit = "adventure_events_destroy_caravan"
 source = "src/game/adventure_events_destroy_caravan.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "unit_9e190"
+unit = "adventure_events_update_caravan"
 source = "src/game/adventure_events_update_caravan.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
@@ -2878,22 +2869,22 @@ source = "src/game/spell_displacement.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "unit_45eda0"
+unit = "spell_artifact_cost"
 source = "src/game/spell_artifact_cost.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "unit_439cd0"
+unit = "scroll_window"
 source = "src/game/scroll_window.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "unit_44d570"
+unit = "skill"
 source = "src/game/skill.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "unit_48c4f0"
+unit = "timed_callback"
 source = "src/game/timed_callback.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
@@ -2998,7 +2989,7 @@ source = "src/game/abstract_resource_cache.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "unit_3a510"
+unit = "adv_coliseum"
 source = "src/game/adv_coliseum.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
@@ -3008,17 +2999,17 @@ source = "src/game/abstract_adventure_map.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "unit_3117a0"
+unit = "enemy_charm_result"
 source = "src/game/enemy_charm_result.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "unit_3273c0"
+unit = "get_application_guid"
 source = "src/game/get_application_guid.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "unit_4c8e80"
+unit = "turn_duration_timer"
 source = "src/game/turn_duration_timer.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
@@ -3053,12 +3044,12 @@ source = "src/game/kingdom_overview_window.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "unit_2a0920"
+unit = "dialog_coliseum"
 source = "src/game/dialog_coliseum.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "unit_2bedc0"
+unit = "dialog_learned_spells"
 source = "src/game/dialog_learned_spells.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
@@ -3263,32 +3254,32 @@ source = "src/game/material_pile.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "unit_3e5af0"
+unit = "player_scroll_window"
 source = "src/game/player_scroll_window.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "unit_3e66d0"
+unit = "combat_escape_data"
 source = "src/game/combat_escape_data.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "unit_1b8610"
+unit = "caravan_memory_cache"
 source = "src/game/caravan_memory_cache.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "unit_3d89a0"
+unit = "password_challenge_listener"
 source = "src/game/password_challenge_listener.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "unit_3da1a0"
+unit = "password_entry_listener"
 source = "src/game/password_entry_listener.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "unit_3db460"
+unit = "network_player_map"
 source = "src/game/network_player_map.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
@@ -3353,8 +3344,8 @@ source = "src/game/combat_object_visitor.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "unit_1d1190"
-source = "src/game/unit_1d1190.cpp"
+unit = "circle_calculator"
+source = "src/game/circle_calculator.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
@@ -3378,6 +3369,6 @@ source = "src/game/unit_4d3e50.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "unit_ca8f0"
+unit = "adventure_frame_listener"
 source = "src/game/adventure_frame_listener.cpp"
 flags = "game_o2_ob2_mt_gx_gr"

@@ -98,7 +98,7 @@ VA(0x0075dbe0, 0x409)
 void t_luck_object::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction, t_adventure_frame* frame)
 {
 	bool              has_effect = false;
-	t_creature_array& creatures = *army;
+	t_creature_array& creatures = army->get_creatures();
 
 	for (int i = 0; i < t_creature_array::k_size; i++)
 	{
@@ -141,7 +141,7 @@ bool t_luck_object::visited(t_army const* army) const
 	if (army == 0)
 		return false;
 
-	t_creature_array const& creatures = *army;
+	t_creature_array const& creatures = army->get_creatures();
 
 	for (int i = 0; i < t_creature_array::k_size; i++)
 	{
@@ -164,7 +164,8 @@ extern t_external_string const k_text_no_benefit;
 VA(0x0075e010, 0x228)
 std::string t_luck_object::get_balloon_help() const
 {
-	t_army* army = get_adventure_frame()->get_selected_army();
+	t_adventure_frame* frame = get_adventure_frame();
+	t_army*            army = frame->get_selected_army();
 
 	if (visited(army))
 	{

@@ -1,0 +1,55 @@
+# Names of objects that no symbol gives: 45 objects only Complete has, one with nothing but tables, and five that
+# `homm4 link-order` would give their neighbour's name, because the initializer in them was named by its place in the debug map.
+# The objects were linked in the order of their names, so a name is wrong when the alphabet does not allow it.
+start	unit	why
+0x3a510	adv_coliseum	what it defines; the alphabet allows it
+0x98dc0	adventure_event_playback_base	t_adventure_event_playback_base; the initializer was named after the object behind it
+0x99000	adventure_events_base	eleven ordinary functions of adventure_events_base
+0x99ca0	adventure_events_create_caravan	what it defines; the alphabet allows it
+0x9a170	adventure_events_destroy_caravan	what it defines; the alphabet allows it
+0x9e190	adventure_events_update_caravan	what it defines; the alphabet allows it
+0xca8f0	adventure_frame_listener	what it defines; the alphabet allows it
+0x1ad520	campaign_position_choice	what it defines; the alphabet allows it
+0x1b8610	caravan_memory_cache	what it defines; the alphabet allows it
+0x1d1190	circle_calculator	its tables, which the map of 2002 gives circle_calculator, stand in .rdata in front of those of clip_list; it has no code
+0x1e78f0	combat_area_shader	what it defines; the alphabet allows it
+0x1e8870	combat_area_shader_map	what it defines; the alphabet allows it
+0x1e9a10	combat_context_coliseum	what it defines; the alphabet allows it
+0x1fe9e0	combat_grid_colors	what it defines; the alphabet allows it
+0x2034c0	combat_random_number_generator	what it defines; not the original name, which stood between combat_label and combat_model_window
+0x2103d0	combat_results_listener	what it defines; the alphabet allows it
+0x2246e0	combat_start_position	the initializer of its table; the debug build has it here too
+0x224c50	combat_target	t_combat_target; the initializer was named after the object in front of it
+0x247db0	creature_array_wrapper	what it defines; the alphabet allows it
+0x2585b0	cross_campaign_carryover	what it defines; the alphabet allows it
+0x258900	day_scroll_window	what it defines; the alphabet allows it
+0x2a0920	dialog_coliseum	what it defines; the alphabet allows it
+0x2bedc0	dialog_learned_spells	what it defines; the alphabet allows it
+0x2c8a00	dialog_network_direct_connect	t_network_direct_connect: t_network_join is in the proven dialog_network_join, and the alphabet asks for this place
+0x2ca310	dialog_network_host_game	t_host_game: t_network_join is in the proven dialog_network_join, and the alphabet asks for this place
+0x2daef0	dialog_network_setup	t_network_setup: t_network_join is in the proven dialog_network_join, and the alphabet asks for this place
+0x2e7f60	dialog_network_setup_player_panel	t_network_setup::t_player_panel; the alphabet asks for a name behind dialog_network_setup
+0x2ecfc0	dialog_password	what it defines; the alphabet allows it
+0x3117a0	enemy_charm_result	what it defines; the alphabet allows it
+0x3273c0	get_application_guid	what it defines; not the original name, which stood between global_event and help_balloon
+0x3a4e80	network	what it defines; the alphabet allows it
+0x3a4f90	network_address	what it defines; the alphabet allows it
+0x3a53f0	network_application_description	what it defines; the alphabet allows it
+0x3a6ea0	network_event_playback	what it defines; the alphabet allows it
+0x3a7540	network_lobby	what it defines; the alphabet allows it
+0x3a7580	network_manager	what it defines; the alphabet allows it
+0x3aa290	network_message	what it defines; the alphabet allows it
+0x3aa4a0	network_peer	what it defines; the alphabet allows it
+0x3c8510	tile_color_table	what it defines; not the original name, which stood between object_registration and obstacle_type
+0x3d89a0	password_challenge_listener	what it defines; the alphabet allows it
+0x3da1a0	password_entry_listener	what it defines; the alphabet allows it
+0x3db460	network_player_map	what it defines; not the original name, which stood between password_entry_listener and path_arrow
+0x3dc070	persistant_grail_data_source	t_persistant_grail_data_source; the debug build had pathfinding_subject here
+0x3e5af0	player_scroll_window	what it defines; the alphabet allows it
+0x3e66d0	combat_escape_data	what it defines; not the original name, which stood between popup_window and precompiled
+0x3e7820	precompiled	the object of /Yc: a lone initializer between popup_window and profile
+0x439cd0	scroll_window	what it defines; the alphabet allows it
+0x44d570	skill	what it defines; the alphabet allows it
+0x45eda0	spell_artifact_cost	what it defines; the alphabet allows it
+0x48c4f0	timed_callback	what it defines; the alphabet allows it
+0x4c8e80	turn_duration_timer	what it defines; the alphabet allows it

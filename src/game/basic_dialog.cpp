@@ -607,7 +607,7 @@ void t_basic_dialog::add_experience(int experience, t_hero* hero)
 	t_counted_ptr<t_window>      portrait_window;
 	t_cached_ptr<t_bitmap_group> rings;
 	t_screen_point               portrait_origin;
-	t_pixel_24                   color(0, 0, 0);
+	t_pixel_24                   color(0, 0, 0); // Dead in retail (never read)
 	t_cached_ptr<t_font>         font = get_font(18);
 	t_screen_rect                rect(0, 0, 0, 0);
 	t_screen_point               icon_origin;
@@ -648,7 +648,7 @@ VA(0x0055aec0, 0x241)
 void t_basic_dialog::add_experience_icon()
 {
 	t_cached_ptr<t_bitmap_group> icons;
-	std::string                  text;
+	std::string                  text; // Dead in retail (never used)
 
 	icons = k_stat_icons_82.get();
 

@@ -106,6 +106,9 @@ inline int square(int const& value)
 	return value * value;
 }
 
+DATA(0x00a99350)
+extern t_external_string const k_text_password_incorrect("password_incorrect_message");
+
 namespace
 {
 	unsigned int const k_first_global_id = 1;
@@ -115,9 +118,6 @@ namespace
 	int const k_map_progress = 500000; // each of the big parts of the map counts as much as this many bytes
 	int const k_object_progress = 50000; // the same for all objects of a saved game
 	int const k_progress_per_object = 10;
-
-	DATA(0x00a99350)
-	t_external_string const k_text_password_incorrect("password_incorrect_message");
 
 	// To the cell on the other side of each of the two edges that a tile counts for itself.
 	DATA(0x00a99340)
@@ -913,47 +913,49 @@ bool t_adventure_map::set_players(t_map_header const& header, t_player_setup con
 {
 	if (setups == 0)
 		return true;
-
-	std::vector<t_counted_ptr<t_player> > players;
-	int                                   i;
-
-	for (i = 0; i < header.player_count; i++)
+	else
 	{
-		t_player_setup const& setup = setups[i];
+		std::vector<t_counted_ptr<t_player> > players;
+		int                                   i;
 
-		if (setup.is_human)
+		for (i = 0; i < header.player_count; i++)
 		{
-			t_counted_ptr<t_player> player = new t_player(this, false, header.team[setup.color]);
+			t_player_setup const& setup = setups[i];
 
-			player->set_color(setup.color);
-			player->set_name(setup.name);
-			set_alignment(setup, *player, header);
-			player->set_unknown_e4(header.can_be_human[setup.color]);
-			players.push_back(player);
+			if (setup.is_human)
+			{
+				t_counted_ptr<t_player> player = new t_player(this, false, header.team[setup.color]);
+
+				player->set_color(setup.color);
+				player->set_name(setup.name);
+				set_alignment(setup, *player, header);
+				player->set_unknown_e4(header.can_be_human[setup.color]);
+				players.push_back(player);
+			}
 		}
-	}
-	for (i = 0; i < header.player_count; i++)
-	{
-		t_player_setup const& setup = setups[i];
-
-		if (!setup.is_human)
+		for (i = 0; i < header.player_count; i++)
 		{
-			t_counted_ptr<t_player> player = new t_player(this, true, header.team[setup.color]);
+			t_player_setup const& setup = setups[i];
 
-			player->set_color(setup.color);
-			player->set_name(setup.name);
-			set_alignment(setup, *player, header);
-			player->set_unknown_e4(header.can_be_human[setup.color]);
-			players.push_back(player);
+			if (!setup.is_human)
+			{
+				t_counted_ptr<t_player> player = new t_player(this, true, header.team[setup.color]);
+
+				player->set_color(setup.color);
+				player->set_name(setup.name);
+				set_alignment(setup, *player, header);
+				player->set_unknown_e4(header.can_be_human[setup.color]);
+				players.push_back(player);
+			}
 		}
-	}
-	m_players.swap(players);
+		m_players.swap(players);
 
-	initialize_players(m_difficulty);
-	create_shroud_transition_maps();
-	m_current_player = 0;
-	m_local_player = 0;
-	return true;
+		initialize_players(m_difficulty);
+		create_shroud_transition_maps();
+		m_current_player = 0;
+		m_local_player = 0;
+		return true;
+	}
 }
 
 VA(0x004cf9a0, 0xe4)
@@ -2247,7 +2249,7 @@ void t_adventure_map::stamp_object_height(t_adventure_object const& object)
 
 			if (vertex_height != 0)
 			{
-				t_adventure_tile_vertex& vertex = m_vertices.get(position + point);
+				t_adventure_tile_vertex& vertex = m_vertices.get(point + position);
 
 				vertex_height += height;
 				if (vertex.get_bridge_height() < vertex_height)
@@ -2994,6 +2996,8 @@ void t_adventure_map::process_new_day()
 		if (!m_players[i]->is_computer())
 			team_is_human[m_players[i]->get_team()] = true;
 	}
+	// Retail bug: the "!" stands inside the brackets. Team 0 looks at team 1, and every other team looks at team 0, so the
+	// computer players get the income of a difficulty if that team has a human player, not if their own team has none.
 	for (i = 0; i < m_players.size(); i++)
 	{
 		if (team_is_human[!m_players[i]->get_team()])

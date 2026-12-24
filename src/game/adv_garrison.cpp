@@ -150,8 +150,9 @@ t_bitmap_cursor const& t_adv_garrison::get_cursor(t_adventure_map_window const& 
 
 void t_adv_garrison::left_double_click(t_mouse_event const& event, t_adventure_frame* frame)
 {
-	if (m_map->get_local_player_number() == get_owner_number())
-		run_garrison_dialog(0);
+	if (m_map->get_local_player_number() != get_owner_number())
+		return;
+	run_garrison_dialog(0);
 }
 
 VA(0x00442a60, 0x2b)

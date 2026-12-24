@@ -1975,6 +1975,7 @@ rva	kind	unit	name
 0x699aa8	data	ai_combat_data_cache	_k_half_battlefield_cell
 0x699ab0	data	ai_combat_data_cache	_k_unknown_battlefield_size_2
 0x699ab8	data	ai_combat_data_cache	_k_unknown_battlefield_size_1
+0x699ac8	data	ai_combat_data_cache	_k_tile_size
 0x699ac0	data	ai_combat_data_cache	_k_battlefield_size
 0x699ad0	data	-	?_Nilrefs@?$_Tree@V?$t_counted_ptr@Vt_area_effect_point@@@@V1@U_Kfn@?$set@V?$t_counted_ptr@Vt_area_effect_point@@@@Vt_area_effect_set_predicate@@V?$allocator@V?$t_counted_ptr@Vt_area_effect_point@@@@@std@@@std@@Vt_area_effect_set_predicate@@V?$allocator@V?$t_counted_ptr@Vt_area_effect_point@@@@@4@@std@@1IA
 0x699ad4	data	-	?_Nil@?$_Tree@V?$t_counted_ptr@Vt_area_effect_point@@@@V1@U_Kfn@?$set@V?$t_counted_ptr@Vt_area_effect_point@@@@Vt_area_effect_set_predicate@@V?$allocator@V?$t_counted_ptr@Vt_area_effect_point@@@@@std@@@std@@Vt_area_effect_set_predicate@@V?$allocator@V?$t_counted_ptr@Vt_area_effect_point@@@@@4@@std@@1PAU_Node@12@A

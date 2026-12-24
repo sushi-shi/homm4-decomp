@@ -2014,3 +2014,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "combat_actor_model"
 source = "src/game/combat_actor_model.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "combat_actor_model_cache"
+source = "src/game/combat_actor_model_cache.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

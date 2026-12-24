@@ -644,6 +644,7 @@ rva	name	reason
 0x7a010	??1t_town_prisoner@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x07a010	??1?$t_counted_ptr@Vt_buy_building_detail@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x07a010	??1?$t_handler_2@PAVt_button@@PAUt_blacksmith_item_struct@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
+0x07a010	??1?$t_handler_2@PAVt_creature_info_window@@H@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x89b20	??1t_combat_escape_data@@QAE@XZ	equal bodies and references; the copy that was kept stands here
 0x8bf90	?pop_back@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@QAEXXZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x8c060	??4?$list@Viterator@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@V?$allocator@Viterator@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@@3@@std@@QAEAAV01@ABV01@@Z	equal bodies and references; the copy that was kept stands in adventure_ai

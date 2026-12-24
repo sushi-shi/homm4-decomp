@@ -109,7 +109,7 @@ public:
 	{
 		return m_belongs_to_defender;
 	}
-	t_creature_stack* get_creature_stack() const; // not inline
+	t_creature_stack* get_creature_stack() const;
 	int               get_effect_power(t_spell spell) const
 	{
 		return m_spell_effects[spell].power;

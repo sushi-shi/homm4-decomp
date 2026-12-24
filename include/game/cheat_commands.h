@@ -2,7 +2,7 @@
 #ifndef CHEAT_COMMANDS_H
 #define CHEAT_COMMANDS_H
 
-// The names are ours, from the texts that the player types.
+// Evidence: the names are ours, from the texts that the player types.
 enum t_cheat_command
 {
 	k_cheat_free_materials = 0x8004,

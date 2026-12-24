@@ -17,7 +17,7 @@ public:
 	t_simple_adv_object_image_base()
 	{
 	}
-	// From an image with other colors. This must stand before the copying constructor, or VC6 takes the two for the same (C2535).
+	// From an image with other colors. It must stand before the copy constructor, or VC6 takes the two for one.
 	template <class t_other_base, class t_other_derived, class t_other_sequence>
 	t_simple_adv_object_image_base(
 		t_simple_adv_object_image_base<t_other_base, t_other_derived, t_other_sequence> const& other)

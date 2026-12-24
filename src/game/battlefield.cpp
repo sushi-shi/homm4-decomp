@@ -2778,42 +2778,42 @@ bool t_battlefield::begin_move(t_combat_creature& creature, t_combat_path& path,
 		animation = new t_play_combat_walk(creature, path, handler);
 		animation->display_action_message(message);
 		creature.t_combat_actor::set_animation(animation);
+		return true;
+	}
+
+	t_map_point_3d end(position, 0);
+
+	end <<= 4;
+
+	int            half_size = creature.get_half_footprint_size();
+	t_map_point_2d center(end.row + half_size, end.column + half_size);
+
+	end.height = compute_terrain_height(center);
+
+	t_stationary_combat_object* tower = get_tower(end, creature.get_footprint());
+
+	if (tower != 0)
+		end = creature.get_position_in_tower(tower);
+	if (creature.is_in_tower())
+		creature.remove_from_tower();
+	if (creature.has_ability(k_ability_teleport))
+	{
+		t_counted_ptr<t_teleport_ability> animation;
+
+		animation = new t_teleport_ability(creature, end, handler);
+		animation->display_action_message(message);
+		creature.t_combat_actor::set_animation(animation);
+		return true;
 	}
 	else
 	{
-		t_map_point_3d end(position, 0);
+		t_counted_ptr<t_play_combat_flight> animation;
 
-		end <<= 4;
-
-		int            half_size = creature.get_half_footprint_size();
-		t_map_point_2d center(end.row + half_size, end.column + half_size);
-
-		end.height = compute_terrain_height(center);
-
-		t_stationary_combat_object* tower = get_tower(end, creature.get_footprint());
-
-		if (tower != 0)
-			end = creature.get_position_in_tower(tower);
-		if (creature.is_in_tower())
-			creature.remove_from_tower();
-		if (creature.has_ability(k_ability_teleport))
-		{
-			t_counted_ptr<t_teleport_ability> animation;
-
-			animation = new t_teleport_ability(creature, end, handler);
-			animation->display_action_message(message);
-			creature.t_combat_actor::set_animation(animation);
-		}
-		else
-		{
-			t_counted_ptr<t_play_combat_flight> animation;
-
-			animation = new t_play_combat_flight(creature, end, handler);
-			animation->display_action_message(message);
-			creature.t_combat_actor::set_animation(animation);
-		}
+		animation = new t_play_combat_flight(creature, end, handler);
+		animation->display_action_message(message);
+		creature.t_combat_actor::set_animation(animation);
+		return true;
 	}
-	return true;
 }
 
 VA(0x0056c3d0, 0x8a)

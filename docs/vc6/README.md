@@ -73,6 +73,10 @@ second pass reads both.
   4-8, log2 of the alignment + 1 in bits 9-11, flags above. A structure of 32 bytes or more has the size 0 and its real
   size behind the code. A type with `__declspec(align)` takes a third byte; `C2.DLL` of SP5 refuses such types
   (C1600, unsupported data type), so none of the game's code has one.
+- **The record of a function** (`readSymbolRecord`) says what it returns: the code of the type, a byte for the storage, the
+  size. The size stands only there, so the code of a structure without a size has none behind it, unlike in an operand. Only a
+  plain structure like `RECT` counts as itself. A class with a constructor, a destructor, an assignment, a virtual function, a base,
+  a private member, or a member of such a class is returned in memory and counts as a pointer.
 - **Do not use `/d1il` to keep the files of a C++ unit.** It works, but it moves the heap of the first pass, and with it the order
   of some data. The shim copies the files of an unchanged compile. `/d2il` and the like are not needed either: the shim
   puts saved files in place of new ones.

@@ -640,6 +640,8 @@ rva	name	reason
 0x40b90	??1t_level_map_point_2d_list@@QAE@XZ	equal bodies and references; the copy that was kept stands in adv_ferry
 0x40b90	??1t_map_point_2d_list@@QAE@XZ	equal bodies and references; the copy that was kept stands in adv_obelisk
 0x40b90	??1t_spell_list@@QAE@XZ	equal bodies and references; the copy that was kept stands in adv_ferry
+0x40b90	??1?$list@PAVt_adventure_tile@@V?$allocator@PAVt_adventure_tile@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in adv_obelisk
+0x40b90	??1?$list@PAVt_creature_array@@V?$allocator@PAVt_creature_array@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in adv_obelisk
 0x40be0	??0t_level_map_point_2d_list@@QAE@ABV0@@Z	equal bodies and references; the copy that was kept stands in adv_ferry
 0x40f40	??A?$vector@PAVt_hero@@V?$allocator@PAVt_hero@@@std@@@std@@QAEAAPAVt_hero@@I@Z	equal bodies and references; the copy that was kept stands in adv_ferry
 0x40f40	??A?$vector@PAVt_stationary_combat_object@@V?$allocator@PAVt_stationary_combat_object@@@std@@@std@@QAEAAPAVt_stationary_combat_object@@I@Z	equal bodies and references; the copy that was kept stands in adv_ferry
@@ -1715,6 +1717,7 @@ rva	name	reason
 0x313340	??1?$t_shared_ptr@Vt_bitmap_layer@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in external_resource
 0x313340	??1t_compressed_buffer_base@@QAE@XZ	equal bodies and references; the copy that was kept stands in external_resource
 0x313340	??1?$t_shared_ptr@Vt_creature_purchaser@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in external_resource
+0x313340	??1?$t_shared_ptr@Vt_creature_array@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in external_resource
 0x31a240	??1?$list@Ut_ai_area_target@@V?$allocator@Ut_ai_area_target@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in fireball
 0x31ad70	??1?$t_bound_handler_3@Vt_acid@?%C:\Work\game\resurrection_spell.cpp3157725743@@V?$t_counted_ptr@Vt_combat_creature@@@@Ut_map_point_2d@@_N@@UAE@XZ	equal bodies and references; the copy that was kept stands in fireball
 0x31d240	??_E?$t_bound_handler_1@Vt_dialog_garrison@@AAUt_split_min_max_data@t_creature_array_window@@@@UAEPAXI@Z	equal bodies and references; it is the one of the base class, which stands in this unit

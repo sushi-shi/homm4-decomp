@@ -34,6 +34,7 @@
 #include "hero.h"
 #include "hero_class_properties.h"
 #include "keyword_replacer.h"
+#include "options.h"
 #include "override_input_handler.h"
 #include "ownable_garrisonable_adv_object.h"
 #include "owned_ptr.h"
@@ -96,8 +97,22 @@ double const k_direction_angles[] = { k_pi,          k_three_quarters_pi, k_half
 
 int const k_caravan_movement = 3000; // of a caravan in a day
 
-DATA(0x00a981b8)
-t_external_string const k_next_player("next_player.misc");
+int const k_first_dwelling = k_building_dwelling_1;
+int const k_last_dwelling = k_building_dwelling_8;
+
+bool is_fixed_army(t_creature_array const& army)
+{
+	return army.get_patrol_radius() != -1 || army.get_importance() != 0;
+}
+
+void apply_locks(t_creature_array const& army, std::bitset<t_creature_array::k_size>& locks)
+{
+	for (int i = 0; i < t_creature_array::k_size; i++)
+	{
+		if (army[i].get_number() != 0)
+			locks.set(i);
+	}
+}
 
 } // namespace
 
@@ -154,34 +169,23 @@ static void set_combat_effectiveness(t_simulated_combat& combat, t_creature_arra
 	}
 }
 
-// Finds the best discount that an army of its owner beside the town, or its garrison, has for hiring.
-class t_recruitment_discount_scanner
-{
-public:
-	t_recruitment_discount_scanner(t_town const& town)
-		: m_map(town.get_map()), m_town(town)
-	{
-		t_adv_map_point point;
-
-		m_discount = town.get_garrison().get_recruitment_discount();
-		town.scan_adjacent_spaces(bound_handler(*this, &t_recruitment_discount_scanner::scan), point);
-	}
-
-	int get_discount() const // in percent
-	{
-		return m_discount;
-	}
-
-private:
-	void scan(t_adv_map_point const& point, t_adv_map_point const& town_point, bool& stop);
-
-	int              m_discount;
-	t_adventure_map* m_map;
-	t_town const&    m_town;
-};
-
 namespace
 {
+
+DATA(0x00a981b8)
+t_external_string const k_next_player("next_player.misc");
+
+int count_heroes(t_creature_array const* army)
+{
+	int result = 0;
+
+	for (int i = 0; i < t_creature_array::k_size; i++)
+	{
+		if ((*army)[i].get_const_hero() != 0)
+			result++;
+	}
+	return result;
+}
 
 // The cell in front of the object, from where an army enters it.
 VA(0x004795b0, 0x153)
@@ -307,6 +311,32 @@ t_adv_map_point t_value_pathfinding_subject::get_position() const
 {
 	return m_object->get_position();
 }
+
+// Finds the best discount that an army of its owner beside the town, or its garrison, has for hiring.
+class t_recruitment_discount_scanner
+{
+public:
+	t_recruitment_discount_scanner(t_town const& town)
+		: m_map(town.get_map()), m_town(town)
+	{
+		t_adv_map_point point;
+
+		m_discount = town.get_garrison().get_recruitment_discount();
+		town.scan_adjacent_spaces(bound_handler(*this, &t_recruitment_discount_scanner::scan), point);
+	}
+
+	int get_discount() const // in percent
+	{
+		return m_discount;
+	}
+
+private:
+	void scan(t_adv_map_point const& point, t_adv_map_point const& town_point, bool& stop);
+
+	int              m_discount;
+	t_adventure_map* m_map;
+	t_town const&    m_town;
+};
 
 // Moves an army of the computer player, who can change its mind on the way.
 class t_ai_army_mover : public t_army_mover
@@ -453,6 +483,266 @@ t_adventure_ai::~t_adventure_ai()
 {
 }
 
+VA(0x0047b720, 0x5d7)
+void t_adventure_ai::do_turn(t_adventure_frame* frame)
+{
+	t_owned_ptr<t_override_input> override_input;
+
+	if (get_enable_auto_play())
+		override_input.reset(new t_override_input);
+	t_game_application::set_cursor_visible(false);
+	m_player = &m_map.get_current_player();
+	if (!m_player->is_computer())
+		return;
+
+	PROFILE_BLOCK("t_adventure_ai::do_turn()", 595);
+
+	m_team = m_player->get_team();
+
+	t_player_color     color = m_player->get_color();
+	t_ai_progress_bar* progress_bar =
+		new t_ai_progress_bar(frame, k_player_color_keyword[color], get_player_color_name(color).c_str());
+
+	m_progress_handler = progress_bar->get_handler();
+	if (m_is_logging)
+	{
+		m_log << '<' << get_player_color_name(m_player->get_color()).c_str() << ">\n";
+		m_log.flush();
+	}
+	start_turn();
+
+	t_creature_array*                 army = m_army;
+	t_counted_ptr<t_adventure_object> object; // keeps the army alive
+
+	if (army != 0)
+		object = army->get_adventure_object();
+	while (!m_map.is_game_over() && get_next_army())
+	{
+		move_current_army();
+		m_cache.reset_army();
+		m_move_number++;
+		if (army != m_army && !m_map.is_game_over())
+		{
+			m_progress_handler->increment(1);
+			army = m_army;
+			if (army != 0)
+				object = army->get_adventure_object();
+		}
+	}
+	if (m_map.is_game_over())
+	{
+		t_game_application::set_cursor_visible(true);
+		return;
+	}
+	reinforce_threatened_towns();
+	m_player->ai_calculate_reserved_funds(m_map.get_day() + 1);
+	consider_building_options();
+	consider_caravans();
+	clear_shipyards();
+	m_cache.reset_player();
+	if (m_is_logging)
+	{
+		m_log << "<**>\n";
+		m_log.flush();
+	}
+	progress_bar->close(true);
+	t_game_application::set_cursor_visible(true);
+}
+
+VA(0x0047bd10, 0x28e)
+void t_adventure_ai::start_turn()
+{
+	PROFILE_BLOCK("t_adventure_ai::start_turn()", 666);
+
+	m_army_count = 0;
+	m_hero_count = 0;
+	m_last_army = 0;
+	m_has_single_threat = false;
+	m_threat_is_known = false;
+	m_has_explored = false;
+	m_player->ai_start_turn(m_map);
+	count_assets();
+	m_progress_handler->set_maximum(m_army_count + 1);
+
+	std::list<t_counted_ptr<t_army> >::iterator army_iter = m_map.get_armies_begin();
+	std::list<t_counted_ptr<t_army> >::iterator army_end = m_map.get_armies_end();
+
+	while (army_iter != army_end)
+	{
+		t_counted_ptr<t_army> army = *army_iter++;
+
+		army->get_creatures().ai_start_turn();
+	}
+
+	std::list<t_counted_ptr<t_town> >::iterator town_iter = m_map.get_towns_begin();
+	std::list<t_counted_ptr<t_town> >::iterator town_end = m_map.get_towns_end();
+
+	while (town_iter != town_end)
+	{
+		t_counted_ptr<t_town> town = *town_iter++;
+
+		town->get_ai_town_data_cache()->start_turn();
+		town->get_garrison().ai_start_turn();
+	}
+
+	std::list<t_counted_ptr<t_ownable_garrisonable_adv_object> >::iterator garrison_iter = m_map.get_garrisons_begin();
+	std::list<t_counted_ptr<t_ownable_garrisonable_adv_object> >::iterator garrison_end = m_map.get_garrisons_end();
+
+	while (garrison_iter != garrison_end)
+		(*garrison_iter++)->ai_start_turn();
+	calculate_threat();
+	consider_army_creation();
+}
+
+VA(0x0047bfb0, 0x1bb)
+void t_adventure_ai::count_assets()
+{
+	t_town_list::iterator town_iter = m_player->get_towns()->begin();
+	t_town_list::iterator town_end = m_player->get_towns()->end();
+
+	while (town_iter != town_end)
+	{
+		t_counted_ptr<t_town> town = *town_iter++;
+
+		if (town->get_garrison().is_alive())
+		{
+			m_hero_count += count_heroes(town);
+			m_army_count++;
+		}
+	}
+
+	t_army_array::iterator army_iter = m_player->get_armies()->begin();
+	t_army_array::iterator army_end = m_player->get_armies()->end();
+
+	while (army_iter != army_end)
+	{
+		t_counted_ptr<t_army> army = *army_iter++;
+
+		if (!army->is_graveyard())
+		{
+			m_hero_count += count_heroes(army);
+			m_army_count++;
+		}
+	}
+}
+
+// Sends the garrisons out that have somewhere to go.
+VA(0x0047c170, 0x3a5)
+void t_adventure_ai::consider_army_creation()
+{
+	if (!can_create_army())
+		return;
+
+	t_town_list::iterator      iter = m_player->get_towns()->begin();
+	t_town_list::iterator      end = m_player->get_towns()->end();
+	std::list<t_creation_info> infos;
+
+	while (iter != end)
+	{
+		t_counted_ptr<t_town> town = *iter++;
+		t_creature_array*     garrison = town;
+
+		if (garrison->empty())
+			continue;
+
+		t_adv_map_point point;
+
+		if (!garrison->get_virtual_position(point))
+			continue;
+
+		t_creation_info info(town);
+
+		if (town->get_garrison().empty())
+			continue;
+		set_current_army(garrison, true);
+
+		int             movement = m_army->get_movement();
+		t_adv_map_point destination;
+		float           value;
+
+		if (m_map.get_day() % 3 == 0 || m_army_count == 0)
+			movement = std::numeric_limits<int>::max();
+		if (choose_destination(movement, destination, value))
+		{
+			info.cache_garrison(value);
+			infos.insert(std::lower_bound(infos.begin(), infos.end(), info, t_creation_comparison()), info);
+		}
+		else
+			town->get_garrison().clear();
+		set_current_army(0, true);
+	}
+
+	std::list<t_creation_info>::iterator info_iter = infos.begin();
+	std::list<t_creation_info>::iterator info_end = infos.end();
+
+	while (info_iter != info_end)
+	{
+		if (!can_create_army())
+			break;
+
+		t_creation_info& info = *info_iter++;
+
+		if (m_player->ai_get_discretionary_funds() > info.purchaser->get_cost())
+		{
+			info.town->get_garrison().swap_creatures(*info.army);
+			info.purchaser->apply_charges(*info.town);
+		}
+	}
+}
+
+namespace
+{
+
+// The most valuable first.
+class t_compare_town_value
+{
+public:
+	t_compare_town_value(t_adventure_ai const& ai)
+		: m_ai(ai)
+	{
+	}
+
+	bool operator()(t_counted_ptr<t_town> const& left, t_counted_ptr<t_town> const& right) const
+	{
+		return m_ai.get_cache().get_ai_value(left) > m_ai.get_cache().get_ai_value(right);
+	}
+
+private:
+	t_adventure_ai const& m_ai;
+};
+
+} // namespace
+
+VA(0x0047c5e0, 0x18c)
+void t_adventure_ai::reinforce_threatened_towns()
+{
+	t_town_list* towns = m_player->get_towns();
+
+	if (towns == 0)
+		return;
+
+	std::vector<t_counted_ptr<t_town> > threatened;
+	t_town_list::iterator               iter = towns->begin();
+	t_town_list::iterator               end = towns->end();
+
+	while (iter != end)
+	{
+		t_counted_ptr<t_town> town = *iter++;
+
+		if (town->get_ai_town_data_cache()->is_threatened())
+			threatened.insert(std::lower_bound(threatened.begin(), threatened.end(), town, t_compare_town_value(*this)),
+			                  town);
+	}
+	iter = threatened.begin();
+	end = threatened.end();
+	while (iter != end)
+	{
+		t_counted_ptr<t_town> town = *iter++;
+
+		reinforce_threatened_town(town);
+	}
+}
+
 VA(0x0047c770, 0xf2)
 void t_recruitment_discount_scanner::scan(t_adv_map_point const& point, t_adv_map_point const& town_point, bool& stop)
 {
@@ -475,6 +765,370 @@ void t_recruitment_discount_scanner::scan(t_adv_map_point const& point, t_adv_ma
 
 		if (discount > m_discount)
 			m_discount = discount;
+	}
+}
+
+// Hires for the garrison until it can stand up to the enemies, the strongest creatures first.
+VA(0x0047c870, 0x355)
+void t_adventure_ai::reinforce_threatened_town(t_counted_ptr<t_town> town)
+{
+	t_ai_town_data_cache*        town_data = town->get_ai_town_data_cache();
+	std::list<t_creature_array*> threats;
+	float                        value_drop;
+
+	town_data->get_threat_list(threats, 0);
+	if (threats.empty())
+		return;
+	if (!town->get_garrison().empty() && survives_combat_series(town, &threats, value_drop))
+		return;
+
+	t_recruitment_discount_scanner scanner(*town);
+	int                            discount = scanner.get_discount();
+
+	for (int building = k_last_dwelling; building >= k_first_dwelling; building--)
+	{
+		if (!town->has((t_town_building)building))
+			continue;
+
+		t_creature_type creature = get_traits(town->get_town_type(), (t_town_building)building).creature;
+		int             population = town->get_population(creature);
+
+		if (population == 0)
+			continue;
+
+		t_material_array cost = get_traits(creature).cost;
+
+		if (!town->get_garrison().can_add(creature))
+			continue;
+		cost[k_gold] = (cost[k_gold] * (100 - discount) + 50) / 100;
+
+		int count = m_player->get_funds() / cost;
+
+		if (count > population)
+			count = population;
+		town->hire_creatures(creature, count, cost[k_gold]);
+		if (survives_combat_series(town, &threats, value_drop))
+			break;
+	}
+	town->get_garrison().get_ai_data_cache()->set_sleeping(true);
+	town->update_state();
+}
+
+// Finds out which armies can reach a town of the player.
+VA(0x0047cbd0, 0x4b4)
+void t_adventure_ai::calculate_threat()
+{
+	t_adventure_path_finder path_finder(m_map); // is not used
+
+	path_finder.set_path_type(k_path_search_14);
+
+	std::list<t_counted_ptr<t_army> >::iterator army_iter = m_map.get_armies_begin();
+	std::list<t_counted_ptr<t_army> >::iterator army_end = m_map.get_armies_end();
+
+	while (army_iter != army_end)
+	{
+		t_counted_ptr<t_army> army = *army_iter++;
+		t_player*             owner = army->get_owner();
+
+		if ((t_army*)army == m_army)
+			continue;
+		if (owner != 0)
+		{
+			if (owner->get_team() == m_player->get_team())
+				continue;
+			if (owner->is_eliminated())
+				continue;
+		}
+		if (army->empty())
+			continue;
+		if (army->is_graveyard())
+			continue;
+		if (owner == 0 && army->get_patrol_radius() == -1)
+			continue;
+
+		std::list<t_adv_map_point> const&          points = m_cache.get_danger_points(&m_map, army);
+		std::list<t_adv_map_point>::const_iterator point = points.begin();
+
+		for (; point != points.end(); point++)
+		{
+			t_adventure_object* object = m_map.get_trigger_object(*point, army);
+
+			if (object == 0)
+				continue;
+
+			t_town* town = object->get_town();
+
+			if (town == 0)
+				continue;
+			if (town->get_owner() != m_player)
+				continue;
+			town->get_ai_town_data_cache()->inc_threat(town, army);
+		}
+	}
+
+	t_caravan_set::const_iterator caravan_iter = m_map.get_caravans().begin();
+	t_caravan_set::const_iterator caravan_end = m_map.get_caravans().end();
+
+	while (caravan_iter != caravan_end)
+	{
+		t_counted_ptr<t_caravan> const& caravan = *caravan_iter++;
+
+		if (caravan->get_owner() == m_player)
+			continue;
+
+		t_counted_ptr<t_town> town = caravan->get_destination();
+
+		if (town->get_owner() != m_player)
+			continue;
+		town->get_ai_town_data_cache()->inc_threat(town, caravan);
+	}
+
+	t_town_list::iterator town_iter = m_player->get_towns()->begin();
+	t_town_list::iterator town_end = m_player->get_towns()->end();
+
+	while (town_iter != town_end)
+	{
+		t_town*               town = *town_iter++;
+		t_ai_town_data_cache* town_data = town->get_ai_town_data_cache();
+
+		if (!town_data->is_threatened())
+			continue;
+
+		std::list<t_creature_array*> threats;
+		float                        value_drop = 0;
+
+		town_data->get_threat_list(threats, 0);
+		survives_combat_series(town, &threats, value_drop);
+		town_data->set_value_drop(value_drop);
+	}
+}
+
+namespace
+{
+
+// The weakest army goes first. Returns the army if it can move and is weaker than the best one.
+t_creature_array* determine_best_army(t_creature_array& army, t_creature_array* best, float& best_value, bool& is_last)
+{
+	if (army.get_movement() <= 0)
+		return best;
+	if (army.get_ai_data_cache()->is_sleeping())
+		return best;
+	if (best != 0)
+		is_last = false;
+
+	float value = army.ai_value();
+
+	if (value < best_value || best == 0)
+	{
+		best_value = value;
+		return &army;
+	}
+	return best;
+}
+
+} // namespace
+
+VA(0x0047d0b0, 0x28f)
+bool t_adventure_ai::get_next_army()
+{
+	t_creature_array* best = 0;
+	float             best_value = 0;
+
+	clear_pending_messages();
+	m_moving_last_army = true;
+	if (m_has_alternate_destination)
+		return true;
+
+	t_army_array* armies = m_player->get_armies();
+
+	if (armies != 0)
+	{
+		t_army_array::iterator iter = armies->begin();
+		t_army_array::iterator end = armies->end();
+
+		while (iter != end)
+		{
+			t_counted_ptr<t_army> army = *iter++;
+
+			if (!army->is_graveyard())
+				best = determine_best_army(army->get_creatures(), best, best_value, m_moving_last_army);
+		}
+	}
+	if (can_create_army())
+	{
+		t_town_list::iterator iter = m_player->get_towns()->begin();
+		t_town_list::iterator end = m_player->get_towns()->end();
+
+		while (iter != end)
+		{
+			t_counted_ptr<t_town> town = *iter++;
+
+			if (town->get_garrison().is_alive() && town->get_virtual_position(m_position))
+				best = determine_best_army(town->get_garrison(), best, best_value, m_moving_last_army);
+		}
+	}
+	set_current_army(best, true);
+	return best != 0;
+}
+
+VA(0x0047d340, 0x369)
+void t_adventure_ai::move_current_army()
+{
+	if (m_has_alternate_destination)
+	{
+		if (m_is_logging)
+			m_log << "Moving to ALT\n";
+		attempt_move(m_alternate_destination, false);
+		m_has_alternate_destination = false;
+		return;
+	}
+	process_garrisoned_army();
+	mark_shipyards();
+	if (m_army_data->is_sleeping())
+		return;
+
+	int  movement = m_army->get_movement();
+	bool searches_all = false;
+
+	if (m_moving_last_army && !m_army_data->has_moved_once() || impending_defeat() || m_is_in_danger)
+	{
+		movement = std::numeric_limits<int>::max();
+		searches_all = true;
+	}
+	if (m_moving_last_army)
+		m_last_army = m_army;
+
+	t_adv_map_point destination;
+	float           value;
+	bool            found;
+
+	for (int i = 0; i < 5; i++)
+	{
+		found = choose_destination(movement, destination, value);
+		if (found)
+			break;
+		if (m_army_data->is_sleeping())
+			break;
+		if (searches_all)
+			break;
+		if (i > 2 && m_army_data->has_moved_once())
+			break;
+		movement += m_army->get_max_movement() * 2;
+	}
+	if (!found)
+	{
+		if (m_is_logging)
+			m_log << "Sleeping NVD\n";
+		m_army_data->set_sleeping(true);
+		m_army_data->clear_target();
+		return;
+	}
+	if (m_army_data->is_sleeping())
+		return;
+	if (!m_has_explored && m_map.get_adv_tile(destination).get_visibility(m_team) == k_tile_unexplored)
+		m_has_explored = true;
+	m_army_data->set_target(destination, value, m_path_finder.get_existing_data(destination).move_cost);
+
+	bool can_change = m_urgent_destinations.empty()
+	                  || std::find(m_urgent_destinations.begin(), m_urgent_destinations.end(), destination)
+	                         == m_urgent_destinations.end();
+
+	attempt_move(destination, can_change);
+
+	bool has_moved_once = m_army_data->has_moved_once();
+
+	if (m_army->get_position() == m_position && has_moved_once)
+		m_army_data->set_sleeping(true);
+}
+
+// Before an army leaves a town, it and the garrison take from the town what they can.
+VA(0x0047d6e0, 0x2e6)
+void t_adventure_ai::process_garrisoned_army()
+{
+	m_town_is_threatened = false;
+	m_has_single_threat = false;
+	m_threat = 0;
+
+	t_town* town = m_army->get_town();
+
+	if (town == 0)
+		return;
+	if (town->get_ai_town_data_cache()->is_threatened())
+	{
+		m_town_is_threatened = true;
+		m_has_single_threat = town->get_ai_town_data_cache()->get_threat_map().size() == 1;
+		if (m_has_single_threat)
+			m_threat = town->get_ai_town_data_cache()->get_threat_map().begin()->first;
+		else
+			m_army_data->set_sleeping(true);
+	}
+
+	t_adv_map_point point;
+
+	if (town->find_adjacent_space(point, *m_army))
+	{
+		t_ai_army new_army(town->get_map(), town->get_owner());
+
+		{
+			t_creature_purchaser purchaser(*town, town->get_garrison(), &new_army, true, true);
+
+			purchaser.go_shopping(*town, town->get_garrison(), &new_army, false);
+		}
+		if (!new_army.empty())
+		{
+			t_counted_ptr<t_army> army = new t_army(&new_army);
+
+			army->set_owner(m_map.get_player_number(m_player->get_color()));
+			army->place(m_map, point);
+			army->trigger_events();
+		}
+	}
+	else
+	{
+		t_creature_purchaser purchaser(*town, town->get_garrison(), 0, true, true);
+
+		purchaser.go_shopping(*town, town->get_garrison(), 0, false);
+		m_army_data->set_sleeping(true);
+	}
+}
+
+// A garrison leaves its town, if there is a place in front of it.
+VA(0x0047d9f0, 0x1fb)
+t_army* t_adventure_ai::get_army()
+{
+	t_army* army = m_army->get_army();
+
+	if (army != 0)
+		return army;
+	if (!can_create_army())
+		return 0;
+
+	t_adventure_object* object = m_army->get_adventure_object();
+
+	if (object == 0)
+		return 0;
+
+	t_adv_map_point point;
+
+	if (!object->find_adjacent_space(point, *m_army))
+		return 0;
+
+	t_counted_ptr<t_army> new_army = new t_army(m_army);
+
+	m_army->set_ai_data_cache(new t_ai_army_data_cache);
+	new_army->set_owner(m_map.get_player_number(m_player->get_color()));
+	new_army->place(m_map, point);
+	return new_army;
+}
+
+void t_adventure_ai::clear_shipyards()
+{
+	while (m_shipyard_tiles.size() != 0)
+	{
+		t_adventure_tile* tile = m_shipyard_tiles.back();
+
+		m_shipyard_tiles.pop_back();
+		tile->ai_set_can_build_ship(false, -1);
 	}
 }
 
@@ -1181,20 +1835,6 @@ bool t_adventure_ai::can_create_army() const
 
 namespace
 {
-
-bool is_fixed_army(t_creature_array const& army)
-{
-	return army.get_patrol_radius() != -1 || army.get_importance() != 0;
-}
-
-void apply_locks(t_creature_array const& army, std::bitset<t_creature_array::k_size>& locks)
-{
-	for (int i = 0; i < t_creature_array::k_size; i++)
-	{
-		if (army[i].get_number() != 0)
-			locks.set(i);
-	}
-}
 
 // The greatest value first.
 class t_compare_creature_value

@@ -23,8 +23,8 @@ copied to or from, with a count. A VARIABLE is its symbol, kind (3 a value witho
     pair       line, opcode, OPERAND, OPERAND              an operation of two operands is made
 
 The operand with the larger rank is evaluated first. An OPERAND is its rank, what it is (v a variable or parameter,
-a the address of one, c the result of a call, - something else), the number of its symbol and the name of the variable or
-of the function.
+a the address of one, c the result of a call, e the value of an expression that the function uses again, l a load through
+such a value, - something else), the number of its symbol and the name of the variable or of the function.
 
 The rules stand in docs/vc6/registers.md, and `homm4 vc6 check` proves them.
 """
@@ -125,6 +125,16 @@ class Operand:
     number: int
     name: str
 
+    def hash(self, more: int = 0) -> int:
+        """The last part of the rank if so many symbols of its kind stood further in front."""
+        if self.what == "c":                # the function, and the arguments in the rest
+            return self.rank - folded(self.number) + folded(self.number + more) & 0xFFFF
+        if self.what == "e":
+            return expression_hash(self.number + more)
+        if self.what == "l":                # the value of its address, and the rest
+            return self.rank + (expression_hash(self.number + more) - expression_hash(self.number) << 8) & 0xFFFF
+        return variable_hash(self.number) if self.what == "v" else self.rank & 0xFFFF
+
 
 @dataclass(frozen=True)
 class Pair:
@@ -158,6 +168,11 @@ def folded(number: int) -> int:
 def variable_hash(number: int) -> int:
     """The last part of the rank of a variable."""
     return (folded(number) << 5 | folded(number) >> 11) & 0xFFFF
+
+
+def expression_hash(number: int) -> int:
+    """The same for the value of an expression."""
+    return folded(number) << 6 & 0xFFFF
 
 
 def _numbers(text: str) -> tuple[int, ...]:
@@ -248,10 +263,10 @@ class Replay:
         pair = Pair(int(row[0]), int(row[1], 16), *(Operand(int(rank, 16), what, int(number), name.removeprefix("_"))
                                                     for rank, what, number, name in (row[2:6], row[6:10])))
         for operand in (pair.first, pair.second):
-            if operand.what == "v" and operand.rank >> 16:
-                self.count["variables ranked"] += 1
-                self.expect(operand.rank & 0xFFFF == variable_hash(operand.number),
-                            f"{operand.name} with the number {operand.number} has the hash {operand.rank & 0xFFFF:#x}")
+            if operand.what in ("v", "e") and operand.rank >> 16:
+                self.count["variables ranked" if operand.what == "v" else "values ranked"] += 1
+                self.expect(operand.rank & 0xFFFF == operand.hash(),
+                            f"{operand.name or 'a value'} with the number {operand.number} has the hash {operand.rank & 0xFFFF:#x}")
         if pair.opcode in COMMUTATIVE:
             self.count["pairs"] += 1
             self.count["pairs by hash"] += pair.first.rank >> 16 == pair.second.rank >> 16

@@ -306,6 +306,8 @@ rva	kind	unit	name
 0x5924c4	data	-	??_7t_increase_movement_execution_context@?%C:\Work\game\script_increase_cur_movement.cpp146017142@@6B@
 0x592554	data	-	??_7t_increase_experience_execution_context@?%C:\Work\game\script_increase_experience.cpp3127915469@@6B@
 0x593670	data	scrollbar	??_7t_scrollbar_button@?%C:\Work\game\scrollbar.cpp1417215272@@6B@
+0x5952a4	data	-	??_7t_spellbook_window@@6Bt_adventure_frame_listener@@@
+0x5952c0	data	-	??_7t_spellbook_window@@6Bt_window@@@
 0x595444	data	-	??_7t_split_creatures_dialog@@6Bt_dialog_box@@@
 0x5954b0	data	-	??_7t_split_creatures_dialog@@6Bt_adventure_frame_listener@@@
 0x598480	data	deflate	_configuration_table
@@ -385,6 +387,12 @@ rva	kind	unit	name
 0x699b78	data	army	_k_tile_size
 0x6a5acc	data	campaign_file	__Wios_init
 0x6a5acd	data	campaign_file	__Ios_init
+0x6a60e0	data	can_cast	_k_unknown_battlefield_size_4
+0x6a60e8	data	can_cast	_k_unknown_battlefield_size_3
+0x6a60f0	data	can_cast	_k_unknown_battlefield_size_2
+0x6a60f8	data	can_cast	_k_unknown_battlefield_size_1
+0x6a6100	data	can_cast	_k_battlefield_size
+0x6a6108	data	can_cast	_k_tile_size
 0x6a6770	data	check_artifact_influence	_k_unknown_battlefield_size_4
 0x6a6778	data	check_artifact_influence	_k_unknown_battlefield_size_3
 0x6a6780	data	check_artifact_influence	_k_unknown_battlefield_size_2
@@ -423,6 +431,7 @@ rva	kind	unit	name
 0x6bdc29	data	high_scores	__Ios_init
 0x6bdcf8	data	-	??_B?1???g_default_body_ref@?$t_copy_on_write_ptr@V?$vector@Ut_isometric_map_row_data@@$E@@9@51
 0x6bde50	data	-	_k_tile_size
+0x6be000	data	-	?k_spell_frames@@3Vt_bitmap_group_cache@@A
 0x6bf888	data	metatile_map	_k_metatile_size
 0x6bf890	data	metatile_map	_k_tile_size
 0x6bf898	data	metatile_texture	_k_metatile_size
@@ -470,6 +479,7 @@ rva	kind	unit	name
 0x6c705d	data	sorted_clip_list	__Ios_init
 0x6d1d60	data	transition_mask	_k_tile_size
 0x6d2000	data	transitions	_k_tile_size
+0x6d24dc	data	-	?g_game_keys@@3Ut_game_keys@@A
 0x6d3540	data	-	?_Global@_Locimp@locale@std@@0PAV123@A
 0x6d3a84	data	terrain	??_B?1??get_rock_terrain_type_properties@?%C:\Work\game\terrain.cpp1032423120@@YAABUt_terrain_type_properties_base@1@W4t_rock_terrain_type@@@Z@51
 0x6d3a85	data	terrain	??_B?1??get_road_type_properties@?%C:\Work\game\terrain.cpp1032423120@@YAABUt_terrain_type_properties_base@1@W4t_road_type@@@Z@51

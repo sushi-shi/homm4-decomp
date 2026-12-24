@@ -39,6 +39,10 @@ public:
 	}
 	bool            has_effect(t_artifact_effect_type type) const;
 	bool            is_potion() const;
+	bool            is_wand() const
+	{
+		return m_icon >= k_artifact_wand_of_animate_dead && m_icon <= k_artifact_wand_of_weakness;
+	}
 	std::string     get_name(bool with_article) const
 	{
 		if (with_article)

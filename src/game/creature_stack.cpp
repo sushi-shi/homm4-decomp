@@ -1047,8 +1047,6 @@ bool t_stack_with_backpack::write_header(std::streambuf& stream) const
 	return ::write(stream, m_active_spells);
 }
 
-// Evidence: not exact. The debug build has two more calls between the loop and the swap, and in the release build two more
-// inlined calls after reserve() would give each of the three calls that differ. What they are is not known.
 VA(0x00653760, 0x238)
 bool t_stack_with_backpack::read_from_map(std::streambuf& stream)
 {
@@ -1063,6 +1061,8 @@ bool t_stack_with_backpack::read_from_map(std::streambuf& stream)
 			return false;
 		count--;
 	}
+	if (!t_creature_stack::read_from_map(stream))
+		return false;
 	m_backpack.swap(artifacts);
 	return true;
 }

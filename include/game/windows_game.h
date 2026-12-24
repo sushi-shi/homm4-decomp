@@ -14,6 +14,25 @@
 
 class t_window;
 
+// Which of the keys that scroll the map are down.
+//
+// Evidence: the static function get_game_keys (0x008D2440) fills it, the names of the struct and the variable are guesses.
+struct t_game_keys
+{
+	bool up;
+	bool down;
+	bool left;
+	bool right;
+	bool down_left; // on the number block
+	bool down_right;
+	bool up_left;
+	bool up_right;
+	bool page_up;
+	bool page_down;
+};
+
+extern t_game_keys g_game_keys;
+
 // A handler sees the event before the windows do and sets the bool to keep it from them.
 typedef t_handler_2<t_mouse_event*, bool*> t_mouse_event_handler;
 typedef t_handler_2<t_key_code*, bool*>    t_key_pressed_handler;

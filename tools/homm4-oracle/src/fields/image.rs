@@ -14,7 +14,7 @@
 
 use homm4_image::{
     sort, tile, ActorSequence, AdvObject, Alpha, Animation, CombatObject, Edge, Error, Flatness, Font, Footprint,
-    ImageSequence, Layer, Layering, Layers, Opacity, Palette, Part, Point, RawBitmap, Rect, Rgb, Terrain, Transitions,
+    ImageSequence, Layer, Layering, Layers, Palette, Part, Point, RawBitmap, Rect, Rgb, Terrain, Transitions,
 };
 use homm4_read::Reader;
 
@@ -24,10 +24,13 @@ use super::Fields;
 pub fn image(fields: &mut Fields, kind: &str, reader: &mut Reader<'_>) -> Option<bool> {
     let result: Result<(), Error> = match kind {
         "actor_sequence" => ActorSequence::read(reader).map(|actor| {
-            fields.number("file.version", actor.version);
             fields.sequence(&actor.image);
-            fields.number("owners", actor.owners().count());
-            for (name, uses) in actor.owners() {
+            // The game has them in the order of their names, small and capital letters alike, and the first of two.
+            let mut owners: Vec<_> = actor.owners().collect();
+            owners.sort_by_key(|(name, _)| name.to_ascii_lowercase());
+            owners.dedup_by(|(name, _), (before, _)| name.eq_ignore_ascii_case(before));
+            fields.number("owners", owners.len());
+            for (name, uses) in owners {
                 fields.text("owner", name);
                 fields.number("uses", uses);
             }
@@ -59,11 +62,6 @@ impl Fields {
     fn point(&mut self, label: &str, point: Point) {
         self.number(&format!("{label}.x"), point.x);
         self.number(&format!("{label}.y"), point.y);
-    }
-
-    fn rect(&mut self, label: &str, rect: Rect) {
-        self.point(label, Point { x: rect.left, y: rect.top });
-        self.point(&format!("{label}.end"), Point { x: rect.right, y: rect.bottom });
     }
 
     fn palette(&mut self, palette: Palette<'_>) {
@@ -108,24 +106,31 @@ impl Fields {
     }
 
     fn sequence(&mut self, sequence: &ImageSequence<'_>) {
-        self.number("file.image_version", sequence.version);
-        let layers = self.layers(&sequence.layers);
+        let mut layers: Vec<Layer<'_>> = sequence.layers.iter().collect();
+        sort(&mut layers);
+        layers.retain(ImageSequence::is_used);
         // Two layers can have the same name, but not the same place in the file.
         let place = |layer: Option<Layer<'_>>| {
             let place =
                 layer.and_then(|layer| layers.iter().position(|other| other.name.as_ptr() == layer.name.as_ptr()));
             place.map_or_else(|| "-1".to_owned(), |place| place.to_string())
         };
-        self.point("offset", sequence.offset);
+        let bases = [sequence.base(Part::Image), sequence.base(Part::Shadow)];
+        self.number("sequence type", if bases.iter().any(Option::is_some) { 2 } else { 1 });
+        self.number("base frame", place(bases[0]));
+        self.number("base shadow", place(bases[1]));
+        self.number("layers", layers.len());
+        layers.iter().for_each(|layer| self.layer(layer));
+        self.numbers("offset", [sequence.offset.x, sequence.offset.y]);
         self.number("frames", sequence.frame_count());
         for number in 0..sequence.frame_count() {
-            self.number("image", place(sequence.frame(Part::Image, number)));
+            self.number("frame", place(sequence.frame(Part::Image, number)));
             self.number("shadow", place(sequence.frame(Part::Shadow, number)));
         }
-        self.number("base_image", place(sequence.base(Part::Image)));
-        self.number("base_shadow", place(sequence.base(Part::Shadow)));
-        self.rect("image_rect", sequence.rect(Part::Image));
-        self.rect("shadow_rect", sequence.rect(Part::Shadow));
+        for (label, part) in [("frame extent", Part::Image), ("shadow extent", Part::Shadow)] {
+            let Rect { left, top, right, bottom } = sequence.rect(part);
+            self.numbers(label, [left, top, right, bottom]);
+        }
     }
 
     fn animation(&mut self, animation: &Animation<'_>) {
@@ -220,59 +225,51 @@ impl Fields {
     }
 
     fn font(&mut self, font: &Font<'_>) {
-        self.number("file.version", font.version);
-        self.number("first", font.first);
+        let [unknown_10, unknown_4] = font.unknown;
+        self.number("first character", font.first);
         self.number("height", font.height);
-        font.unknown.iter().for_each(|byte| self.number("unknown", byte));
-        self.number("letters", font.glyphs().count());
+        self.number("unknown 10", unknown_10);
+        self.number("unknown 4", unknown_4);
+        self.number("characters", font.glyphs().count());
         for glyph in font.glyphs() {
             self.number("width", glyph.width);
             self.number("height", glyph.height);
-            self.number("leading", glyph.leading);
-            self.number("trailing", glyph.trailing);
-            for row in glyph.rows() {
-                let (letter, shadow): (Vec<u8>, Vec<u8>) =
-                    row.map(|(letter, shadow)| (letter.level(), shadow.level())).unzip();
-                self.block("alpha", &letter);
-                self.block("shadow", &shadow);
-            }
+            self.number("leading space", glyph.leading);
+            self.number("trailing space", glyph.trailing);
+            let pixels = glyph.rows().flatten().map(|(letter, shadow)| letter.level() << 4 | shadow.level());
+            self.block("pixels", &pixels.collect::<Vec<u8>>());
         }
     }
 
     /// The pixels stand in columns here, as in the file.
+    /// The tiles as they lie in the file. That their runs are read rightly is seen only when a tile is drawn.
     fn terrain(&mut self, terrain: &Terrain<'_>) {
-        for ((x, y), tile) in terrain.tiles() {
-            self.number("tile.x", x);
-            self.number("tile.y", y);
-            for x in 0..tile::WIDTH {
-                // Four bytes for each pixel of the column: its colour and 1, or zeros if it is left out.
-                let (top, rows) = tile::column(x);
-                let mut pixels = vec![[0; 4]; rows.into()];
-                for run in tile.column(x) {
-                    for (pixel, index) in pixels[usize::from(run.top - top)..].iter_mut().zip(run.indices) {
-                        let [blue, green, red] = bytes(terrain.palette.color(*index));
-                        *pixel = [blue, green, red, 1];
-                    }
-                }
-                self.block("pixels", pixels.as_flattened());
-            }
+        self.number("tiles", terrain.tiles().count());
+        for (_, tile) in terrain.tiles() {
+            self.number("size", tile.bytes().len());
+            self.block("runs", tile.bytes());
+            self.numbers("columns", tile.starts());
         }
         self.palette(terrain.palette);
     }
 
+    /// The masks are packed again as they lie in the file: columns, each from a new byte on, the first pixel lowest.
     fn transitions(&mut self, transitions: &Transitions<'_>) {
         self.number("sets", transitions.sets().count());
         for set in transitions.sets() {
             self.text("name", set.name);
             self.number("masks", set.masks().count());
             for mask in set.masks() {
+                let bits = if mask.is_soft() { 4 } else { 1 };
                 self.number("code", mask.code);
-                self.number("bits", if mask.is_soft() { 4 } else { 1 });
-                for x in 0..tile::WIDTH {
+                self.number("bits", bits);
+                let columns = (0..tile::WIDTH).flat_map(|x| {
                     let (top, rows) = tile::column(x);
-                    let levels = (top..top + rows).map(|y| mask.opacity(x, y)).map(Opacity::level);
-                    self.block("alpha", &levels.collect::<Vec<u8>>());
-                }
+                    let levels: Vec<u8> = (top..top + rows).map(|y| mask.opacity(x, y).level()).collect();
+                    let pack = |byte, level: &u8| byte << bits | level & ((1 << bits) - 1);
+                    levels.chunks(8 / bits).map(|pixels| pixels.iter().rev().fold(0, pack)).collect::<Vec<u8>>()
+                });
+                self.block("pixels", &columns.collect::<Vec<u8>>());
             }
         }
     }

@@ -123,6 +123,7 @@ def main(argv: list[str] | None = None) -> int:
     argparse.ArgumentParser(prog="homm4 model", description=__doc__,
                             formatter_class=argparse.RawDescriptionHelpFormatter).parse_args(argv)
     image, functions = Pe(VIEW), {function.rva: function for function in tables.functions()}
+    own = {rva for rva, name in tables.names().items() if name.kind == "static"}
     claimed: dict[int, tuple[str, str, str]] = {}           # rva -> scope, name, where
     data: dict[int, tuple[str, str, str]] = {}
     for unit in sources():
@@ -130,7 +131,8 @@ def main(argv: list[str] | None = None) -> int:
             if row["rva"] == "-":
                 continue
             rva, where = int(row["rva"], 16), f"{row['file']}:{row['line']}"
-            entry = (unit if row["kind"] == "init" or row["name"].startswith("_$") else "-", row["name"], where)
+            private = row["kind"] == "init" or row["name"].startswith("_$") or rva in own
+            entry = (unit if private else "-", row["name"], where)
             table = data if row["kind"] == "data" else claimed
             if rva in table and table[rva] != entry:
                 raise SystemExit(f"[model] {rva + image.base:#x} is claimed twice: {table[rva][1]} at {table[rva][2]}, "

@@ -22,6 +22,11 @@ rva	kind	unit	name
 0x1d3900	function	-	?_Splice@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@IAEXViterator@12@AAV12@00@Z
 0x1d3940	function	-	?_Distance@std@@YAXViterator@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@1@0AAH@Z
 0x1df530	function	-	?replace@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@IIABV12@II@Z
+0x23e940	function	creature	?_Xran@?$bitset@$0FG@@std@@ABEXXZ
+0x23eab0	function	creature	?get_defense_basic@t_creature_stack@@$4PPPPPPPM@A@BEM_N@Z
+0x23eac0	function	creature	?get_defense_bonus@t_creature_stack@@$4PPPPPPPM@A@BEM_N@Z
+0x23eb10	function	creature	?get_defense_basic@t_creature_stack@@$4PPPPPPPM@CI@BEM_N@Z
+0x257eb0	function	-	?_Tidy@?$bitset@$0FG@@std@@AAEXK@Z
 0x2b5dc0	function	-	?run_full_army_dialog@@YAXPAVt_player@@PAVt_adventure_frame@@AAVt_creature_array@@2@Z
 0x32bc80	function	-	?check_level@t_hero@@QAEXABVt_adventure_map@@PAVt_adventure_frame@@PAVt_player@@@Z
 0x32c420	function	-	?add_experience_level@t_hero@@QAEHXZ
@@ -31,6 +36,7 @@ rva	kind	unit	name
 0x348f80	function	-	??_Gt_idle_processor_no_delay@@UAEPAXI@Z
 0x34e320	function	-	?g_default_body_ref@?$t_copy_on_write_ptr@V?$vector@Ut_isometric_map_row_data@@$E
 0x3d3ab0	function	-	?test@?$bitset@$06@std@@QBE_NI@Z
+0x3d8e40	function	-	??1t_string_pair@@QAE@XZ
 0x3e6680	function	-	??_9@$BCI@AE
 0x3f0aa0	function	-	?k_factory@?$t_script_boolean_expression_base@$04Vt_script_expression_false@@@@$E
 0x3f0ac0	function	-	?k_factory@?$t_script_boolean_expression_base@$0BG@Vt_script_expression_true@@@@$E
@@ -40,6 +46,7 @@ rva	kind	unit	name
 0x3f0b40	function	-	?k_factory@?$t_script_numeric_expression_base@$01Vt_script_expression_day_of_week@@@@$E
 0x3f0b60	function	-	?k_factory@?$t_script_numeric_expression_base@$00Vt_script_expression_day@@@@$E
 0x3f0b80	function	-	?k_factory@?$t_script_action_base@$0CK@Vt_script_sequence@@@@$E
+0x40fee0	function	-	?convert_to_16_bit@@YAGABUt_pixel_24@@@Z
 0x41d690	function	-	?k_factory@?$t_script_action_base@$0BK@Vt_script_increase_cur_spell_points@@@@$E
 0x41d6b0	function	-	?k_factory@?$t_script_action_base@$07Vt_script_decrease_cur_spell_points@@@@$E
 0x41d8e0	function	script_adjust_cur_spell_points	?execute@?$t_script_hero_adjustment_action@G@@MBEXABUt_script_context_army@@AAV?$t_counted_ptr@Vt_script_action_execution_context@@@@@Z
@@ -165,7 +172,6 @@ rva	kind	unit	name
 0x437c50	function	-	?k_factory@?$t_script_action_base@$0DF@Vt_script_win_game@@@@$E
 0x43c000	function	scrollbar	??_Gt_scrollbar_button@?%C:\Work\game\scrollbar.cpp1417215272@@UAEPAXI@Z
 0x43c020	function	scrollbar	??1t_scrollbar_button@?%C:\Work\game\scrollbar.cpp1417215272@@UAE@XZ
-0x444ce0	function	-	?ok_dialog@@YAXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N01@Z
 0x47de30	function	-	??4t_string_vector@@QAEAAV0@ABV0@@Z
 0x4cebc0	function	-	??0t_window_list@@QAE@ABV0@@Z
 0x4d3e70	function	-	@deflateInit_@16
@@ -176,9 +182,24 @@ rva	kind	unit	name
 0x570368	data	-	?npos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@2IB
 0x57036c	data	-	?_C@?1??_Nullstr@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAPBDXZ@4DB
 0x5709d8	data	-	?k_subtype_count_array@?1??get_terrain_subtype_count@@YAHW4t_terrain_type@@@Z@4QBHB
+0x57a7a0	data	-	?k_ai_value_of_experience@@3MB
 0x57bc34	data	-	??_7?$t_effect@Vt_cast_once_in_combat_base@t_artifact_prop@@$0DK@@t_artifact_prop@@6B@
 0x57bc54	data	-	??_7?$t_effect@Vt_combined_effect@t_artifact_prop@@$0DL@@t_artifact_prop@@6B@
 0x57d640	data	-	?prefix@?$t_resource_traits@Vt_bitmap_group_24@@@@2QBDB
+0x584614	data	-	??_7t_creature@@6Bt_has_defense@@@
+0x584624	data	-	??_7t_creature@@6Bt_abstract_creature@@@
+0x58469c	data	-	??_7t_creature@@6B@
+0x584794	data	-	??_7t_stack_with_backpack@@6Bt_has_defense@@@
+0x5847a4	data	-	??_7t_stack_with_backpack@@6Bt_abstract_creature@@@
+0x58481c	data	-	??_7t_stack_with_backpack@@6B@
+0x584910	data	-	??_8t_creature@@7B@
+0x58491c	data	-	??_7t_creature_stack@@6Bt_has_defense@@@
+0x58492c	data	-	??_7t_creature_stack@@6Bt_abstract_creature@@@
+0x5849a4	data	-	??_7t_creature_stack@@6B@
+0x584a98	data	-	??_8t_creature_stack@@7B@
+0x589288	data	-	??_7t_hero@@6Bt_has_defense@@@
+0x589298	data	-	??_7t_hero@@6Bt_abstract_creature@@@
+0x589310	data	-	??_7t_hero@@6B@
 0x59130c	data	-	??_7t_adjust_spell_points_execution_context@?%C:\Work\game\script_adjust_cur_spell_points.cpp14077997@@6B@
 0x591414	data	-	??_7t_adjust_attribute_execution_context@?%C:\Work\game\script_adjust_hero_attribute.cpp165677264@@6B@
 0x591684	data	-	??_7t_adjust_attribute_execution_context@?%C:\Work\game\script_adjust_luck_or_morale.cpp207934936@@6B@
@@ -241,6 +262,7 @@ rva	kind	unit	name
 0x68d738	data	-	??_C@_00A@?$AA@
 0x68da50	data	-	?_Nilrefs@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HUt_string_insensitive_less@@V?$allocator@H@2@@2@Ut_string_insensitive_less@@V?$allocator@H@2@@std@@1IA
 0x68da54	data	-	?_Nil@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HUt_string_insensitive_less@@V?$allocator@H@2@@2@Ut_string_insensitive_less@@V?$allocator@H@2@@std@@1PAU_Node@12@A
+0x68da58	data	-	??_B?1???g_default_body_ref@?$t_copy_on_write_ptr@Vt_impl@t_actor_sequence_24@@@@$E@@9@51
 0x68def0	data	adv_actor_model_definition	_k_tile_size
 0x699378	data	-	?_Nil@?$_Tree@W4t_artifact_type@@U?$pair@$$CBW4t_artifact_type@@W4t_ai_importance@@@std@@U_Kfn@?$map@W4t_artifact_type@@W4t_ai_importance@@U?$less@W4t_artifact_type@@@std@@V?$allocator@W4t_ai_importance@@@4@@3@U?$less@W4t_artifact_type@@@3@V?$allocator@W4t_ai_importance@@@3@@std@@1PAU_Node@12@A
 0x6993ac	data	-	?_Nil@?$_Tree@W4t_spell@@U?$pair@$$CBW4t_spell@@W4t_ai_importance@@@std@@U_Kfn@?$map@W4t_spell@@W4t_ai_importance@@U?$less@W4t_spell@@@std@@V?$allocator@W4t_ai_importance@@@4@@3@U?$less@W4t_spell@@@3@V?$allocator@W4t_ai_importance@@@3@@std@@1PAU_Node@12@A
@@ -253,6 +275,8 @@ rva	kind	unit	name
 0x6a6a38	data	combat_actor_model_definition	_k_unknown_battlefield_size_1
 0x6a6a40	data	combat_actor_model_definition	_k_battlefield_size
 0x6a6a48	data	combat_actor_model_definition	_k_tile_size
+0x6af150	data	creature	_k_tile_size
+0x6af158	data	creature	_s_initializer
 0x6bdc20	data	high_scores	_k_tile_size
 0x6bdc28	data	high_scores	__Wios_init
 0x6bdc29	data	high_scores	__Ios_init
@@ -495,7 +519,7 @@ rva	kind	unit	name
 0x6d3e20	data	-	??_B?1??get_road_texture_ptr@?%C:\Work\game\metatile_texture_cache.cpp1667115996@@YAAAV?$t_cached_ptr@Vt_metatile_texture@@@@W4t_road_type@@H@Z@51
 0x6d3e28	data	-	??_B?1??get_terrain_texture_info@?%C:\Work\game\metatile_texture_cache.cpp1667115996@@YAABUt_texture_info@1@W4t_terrain_type@@H@Z@51
 0x6d3fc8	data	-	??_B?1???g_default_body_ref@?$t_copy_on_write_ptr@V?$vector@Ut_isometric_map_row_data@@$D@@9@51
-0x6d3fcc	data	-	?g_default_body_ref@?$t_copy_on_write_ptr@V?$vector@Ut_isometric_map_row_data@@V?$allocator@Ut_isometric_map_row_data@@@std@@@std@@@@0U?$t_default_body_ref@V?$vector@Ut_isometric_map_row_data@@V?$allocator@Ut_isometric_map_row_data@@@std@@@std@@@copy_on_write_ptr_details@@A
+0x6d3fcc	data	-	?g_default_body_ref@?$t_copy_on_write_ptr@V?$vector@Ut_isometric_map_row_data@@V?$allocator@Ut_isometric_map_row_data@@@std@@@std@@@@0V?$t_default_body_ref@V?$vector@Ut_isometric_map_row_data@@V?$allocator@Ut_isometric_map_row_data@@@std@@@std@@@copy_on_write_ptr_details@@A
 0x6d3fd0	data	-	??_B?1??compute_extents@?%C:\Work\game\image_sequence.cpp302297367@@YAXABVt_bitmap_group@@ABV?$vector@Vt_image_sequence_frame_info@@V?$allocator@Vt_image_sequence_frame_info@@@std@@@std@@AAUt_screen_rect@@2@Z@51
 0x6d3fd4	data	-	?k_invalid_index@?1??compute_extents@?%C:\Work\game\image_sequence.cpp302297367@@YAXABVt_bitmap_group@@ABV?$vector@Vt_image_sequence_frame_info@@V?$allocator@Vt_image_sequence_frame_info@@@std@@@std@@AAUt_screen_rect@@2@Z@4KB
 0x6d3fd8	data	-	??_B?1??compute_extents@?%C:\Work\game\image_sequence.cpp302297367@@YAXABVt_bitmap_group_24@@ABV?$vector@Vt_image_sequence_frame_info@@V?$allocator@Vt_image_sequence_frame_info@@@std@@@std@@AAUt_screen_rect@@2@Z@51
@@ -504,6 +528,8 @@ rva	kind	unit	name
 0x6d3fe9	data	convert_16_bit	??_B?1??get_pixel_mask_viewer_ptrs@?%C:\Work\game\convert_16_bit.cpp2494427433@@YAAAV?$t_vector_set@PAVt_pixel_mask_viewer@@U?$less@PAVt_pixel_mask_viewer@@@std@@V?$allocator@PAVt_pixel_mask_viewer@@@3@@@XZ@51
 0x6d4000	data	cache_base	??_B?1??get_free_list@?%C:\Work\game\cache_base.cpp2323912537@@YAAAVt_cache_base_list@@XZ@51
 0x6d417a	data	-	??_B?1???id@?$codecvt@DDH@std@@$D@@9@51
+0x6d41e0	data	-	??_B?1???g_default_body_ref@?$t_copy_on_write_ptr@Vt_impl@t_actor_sequence_24@@@@$D@@9@51
+0x6d41e4	data	-	?g_default_body_ref@?$t_copy_on_write_ptr@Vt_impl@t_actor_sequence_24@@@@0V?$t_default_body_ref@Vt_impl@t_actor_sequence_24@@@copy_on_write_ptr_details@@A
 0x6d41ec	data	-	??_B?1???g_default_body_ref@?$t_copy_on_write_ptr@V?$vector@Vt_shroud_transition@@$D@@9@51
 0x6d4200	data	-	?g_factory_ptr_table@?$t_expression_type_details@Vt_abstract_script_boolean_expression@@@?%C:\Work\game\abstract_script_expression.cpp183311773@@0PAPBV?$t_abstract_script_expression_factory@Vt_abstract_script_boolean_expression@@@@A
 0x6d4260	data	-	?g_factory_ptr_table@?$t_expression_type_details@Vt_abstract_script_numeric_expression@@@?%C:\Work\game\abstract_script_expression.cpp183311773@@0PAPBV?$t_abstract_script_expression_factory@Vt_abstract_script_numeric_expression@@@@A

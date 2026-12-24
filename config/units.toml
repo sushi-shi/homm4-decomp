@@ -849,6 +849,11 @@ source = "src/game/image_sequence.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "scale_bitmap"
+source = "src/game/scale_bitmap.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "blend_window"
 source = "src/game/blend_window.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
@@ -897,6 +902,37 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "window_paint_surface"
 source = "src/game/window_paint_surface.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_box_bitmaps"
+source = "src/game/dialog_box_bitmaps.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_box"
+source = "src/game/dialog_box.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "window_background"
+source = "src/game/window_background.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "simple_dialog"
+source = "src/game/simple_dialog.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "progress_bar_dialog"
+source = "src/game/progress_bar_dialog.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "basic_dialog"
+source = "src/game/basic_dialog.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
 
 [[unit]]
 unit = "material_values"
@@ -1036,4 +1072,29 @@ flags = "game_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "draw_adventure_tile"
 source = "src/game/draw_adventure_tile.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "actor_sequence"
+source = "src/game/actor_sequence.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "creature_stack"
+source = "src/game/creature_stack.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "creature"
+source = "src/game/creature.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "building_traits"
+source = "src/game/building_traits.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "creature_traits"
+source = "src/game/creature_traits.cpp"
 flags = "game_o2_ob2_mt_gx_gr"

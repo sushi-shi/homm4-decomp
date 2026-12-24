@@ -35,6 +35,8 @@ public:
 class t_abstract_creature : virtual public t_has_defense
 {
 public:
+	virtual ~t_abstract_creature();
+
 	virtual bool              can_cast(t_spell spell) const = 0;
 	virtual t_town_type       get_alignment() const = 0;
 	virtual t_artifact const& get_artifact(t_artifact_slot slot) const = 0;
@@ -64,6 +66,10 @@ public:
 	virtual bool has_ability(t_creature_ability ability) const = 0;
 	virtual bool knows_spell(t_spell spell) const = 0;
 	virtual t_artifact remove_backpack(int index) = 0;
+
+	bool  can_cast_spells() const;
+	float get_damage_modifier(t_has_defense const& defender, bool ranged, float attack_factor) const;
+	int   get_range_effect(int range, bool behind_wall) const;
 
 	t_hero* get_hero() // 0 for creatures
 	{

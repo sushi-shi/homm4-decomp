@@ -190,6 +190,7 @@ class Census:
         code, body = self.code, Body(start, start)
         work: list[tuple[int, str]] = [(start, "start")]
         bounds: dict[int, int | None] = {start: None}
+        switches: set[int] = set()
         while work:
             at, how = heapq.heappop(work)
             if at in body.sites:
@@ -198,7 +199,7 @@ class Census:
                 body.tails.add(at)
                 continue
             bound = bounds.get(at)
-            while at not in body.sites:
+            while at not in body.sites and at not in switches:
                 step = code[at]
                 if step is None:
                     return None
@@ -224,6 +225,7 @@ class Census:
                     bounds.setdefault(step.target, bound)
                     heapq.heappush(work, (step.target, step.flow))
                 elif step.switch is not None:
+                    switches.add(step.switch)   # ends the code in front, also behind a call that never returns
                     targets = self.table(step.switch)
                     body.tables.append((step.switch, 4 * len(targets), "jump"))
                     for target in targets:

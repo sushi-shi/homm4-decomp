@@ -121,7 +121,7 @@ t_adventure_object* t_dialog_caravan_creation::t_location_ptr::operator->()
 VA(0x00687820, 0x25d)
 t_dialog_caravan_creation::t_dialog_caravan_creation(t_adventure_map* map, t_town_window* town_window,
                                                      t_adventure_frame* frame, t_town* town)
-	: t_window(k_invisible, town_window), t_adventure_frame_listener(frame), m_image(t_adv_object_list_image::k_mode_1),
+	: t_window(k_invisible, town_window), t_adventure_frame_listener(frame), m_image(t_adv_object_list_image::k_mode_large),
 	  m_map(map), m_town_window(town_window), m_town(town), m_path_finder(*map)
 {
 }

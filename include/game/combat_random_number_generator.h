@@ -41,6 +41,10 @@ public:
 	{
 		return (*this)(creature_id_1, creature_id_2, purpose) % maximum;
 	}
+	unsigned int operator()(unsigned int maximum, int creature_id_1, int creature_id_2, int purpose)
+	{
+		return (*this)(creature_id_1, creature_id_2, purpose) % maximum;
+	}
 	int operator()(int minimum, int maximum, int creature_id_1, int creature_id_2, int purpose)
 	{
 		return (*this)(creature_id_1, creature_id_2, purpose) % (maximum - minimum + 1) + minimum;

@@ -426,7 +426,7 @@ void launch_gamespy_arcade()
 	t_game_application::exit(0);
 }
 
-// Not exact: the budget is one inlined call too large behind the replacer, so that we inline an assign.
+// Not exact: the last destructor of `missing` gets 40 too little, so that we call the destructor of a text there.
 VA(0x0076c110, 0x2ad)
 bool check_carryin_data(t_campaign_file_header& header)
 {
@@ -438,11 +438,12 @@ bool check_carryin_data(t_campaign_file_header& header)
 
 		replacer.add("%campaign_name", header.get_name());
 		for (std::vector<std::string>::iterator it = missing.begin(); it != missing.end(); it++)
-			replacer.add_to_list("%other_campaigns", it - missing.begin() + 1, *it);
+			replacer.add_to_list("%other_campaigns", std::distance(missing.begin(), it) + 1, *it);
 		ok_dialog(replacer(k_text_carryin_data_not_available), true, "", false);
 		return false;
 	}
-	return true;
+	else
+		return true;
 }
 
 // One person plays, with the first color that a person can have.

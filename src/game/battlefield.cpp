@@ -2327,35 +2327,31 @@ void t_battlefield::begin_ranged_attack(t_combat_creature* target)
 
 	begin_action(true);
 	m_target = target;
-	if (!target->has_retaliated() && target->has_ability(k_ability_ranged) && !target->is_active(k_spell_forgetfulness)
-	    && target->get_shots() > 0 && !enemy_adjacent(*target))
-	{
-		bool            is_first = creature->has_ability(k_ability_ranged_first_strike);
-		bool            target_is_first = target->has_ability(k_ability_ranged_first_strike);
-		t_ranged_result result;
-
-		if (!target->is_awake())
-			target_is_first = false;
-		get_ranged_target(*target, creature->get_footprint_center(), result, false, 0);
-		if (is_first && !target_is_first)
-		{
-			add_action(bound_handler(*this, &t_battlefield::begin_ranged_retaliation), false);
-			begin_ranged_attack(*creature, *target, false);
-			preload_flinch(*target);
-		}
-		else
-		{
-			add_action(add_argument(bound_handler(*this, &t_battlefield::end_ranged_attack), attacks - 1), false);
-			begin_ranged_attack(*creature, *target, false);
-			check_ranged_retaliation(target, m_acting_creature);
-		}
-	}
-	else
+	if (target->has_retaliated() || !can_shoot(*target))
 	{
 		add_action(add_argument(bound_handler(*this, &t_battlefield::end_ranged_attack), attacks - 1), false);
 		begin_ranged_attack(*creature, *target, false);
 		preload_flinch(*target);
+		return;
 	}
+
+	bool            is_first = creature->has_ability(k_ability_ranged_first_strike);
+	bool            target_is_first = target->has_ability(k_ability_ranged_first_strike);
+	t_ranged_result result;
+
+	if (!target->is_awake())
+		target_is_first = false;
+	get_ranged_target(*target, creature->get_footprint_center(), result, false, 0);
+	if (!is_first || target_is_first)
+	{
+		add_action(add_argument(bound_handler(*this, &t_battlefield::end_ranged_attack), attacks - 1), false);
+		begin_ranged_attack(*creature, *target, false);
+		check_ranged_retaliation(target, m_acting_creature);
+		return;
+	}
+	add_action(bound_handler(*this, &t_battlefield::begin_ranged_retaliation), false);
+	begin_ranged_attack(*creature, *target, false);
+	preload_flinch(*target);
 }
 
 VA(0x00569a30, 0xb3)

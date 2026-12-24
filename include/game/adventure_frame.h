@@ -51,7 +51,7 @@ public:
 	void                    update_materials();
 
 private:
-	char             m_unknown_90[0xf8];
+	char             m_unknown_90[0xa8];
 	t_adventure_map* m_replay_map;
 };
 

@@ -446,12 +446,14 @@ rva	name	reason
 0x7a010	??1?$t_counted_ptr@Vt_wave@?%c:\work\game\sound_cache.cpp@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x7a010	??1?$t_counted_ptr@Vt_weekly_generator@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x7a010	??1?$t_counted_ptr@Vt_window_background@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
+0x7a010	??1?$t_handler_1@AAUt_split_min_max_data@t_creature_array_window@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x7a010	??1?$t_handler_1@H@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x7a010	??1?$t_handler_1@PAVt_button@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x7a010	??1?$t_handler_1@PAVt_text_edit_window@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x7a010	??1?$t_handler_1@PAVt_window@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x7a010	??1?$t_handler_1@W4t_standard_campaign_id@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x7a010	??1?$t_handler_2@ABUt_adv_map_point@@AA_N@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
+0x7a010	??1?$t_handler_2@ABUt_drag_drop_validate_data@t_creature_array_window@@AA_N@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x7a010	??1?$t_handler_2@PADPA_N@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x7a010	??1?$t_handler_2@PAUt_mouse_event@@PA_N@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x7a010	??1?$t_handler_2@PAVt_basic_dialog@@PAVt_button@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
@@ -884,6 +886,7 @@ rva	name	reason
 0x2b4790	??_E?$t_bound_handler_2@Vt_dialog_file@@PAVt_scrollbar@@H@@W7AEPAXI@Z	equal bodies and references; the copy that was kept stands here under the name of dialog_file
 0x2b47a0	??_E?$t_bound_handler_1@Vt_dialog_file@@PAVt_button@@@@W7AEPAXI@Z	equal bodies and references; the copy that was kept stands here under the name of dialog_file
 0x2b47b0	??_E?$t_bound_handler_2@Vt_dialog_file@@PAVt_button@@H@@W7AEPAXI@Z	equal bodies and references; the copy that was kept stands here under the name of dialog_file
+0x2b8d70	??1?$t_handler_base_2@ABUt_drag_drop_validate_data@t_creature_array_window@@AA_N@@UAE@XZ	equal bodies and references; the copy that was kept stands in dialog_garrison
 0x2bff00	?end_edit@t_dialog_save_game@@IAEXPAVt_text_edit_window@@@Z	equal bodies and references; the copy that was kept stands in dialog_load_game
 0x2bff00	?save_click@t_dialog_save_game@@IAEXPAVt_button@@@Z	equal bodies and references; the copy that was kept stands in dialog_load_game
 0x2bff90	??_E?$t_bound_handler_1@Vt_dialog_load_game@@PAVt_button@@@@W7AEPAXI@Z	equal bodies and references; the copy that was kept stands here under the name of dialog_load_game

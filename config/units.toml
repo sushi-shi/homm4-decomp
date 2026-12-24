@@ -1598,3 +1598,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "drag_creature"
 source = "src/game/drag_creature.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "foreign_creature_array_window_controls"
+source = "src/game/foreign_creature_array_window_controls.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

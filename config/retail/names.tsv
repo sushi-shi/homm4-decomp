@@ -1005,3 +1005,4 @@ rva	kind	unit	name
 0x244960	function	creature_array_window	??0t_creature_windows@t_creature_array_window@@QAE@XZ
 0x584d14	data	-	??_7?$t_discard_handler_1@H@@6B?$t_abstract_function_1@XH@@@
 0x584d20	data	-	??_7?$t_discard_handler_1@H@@6Bt_counted_object@@@
+0x6ba8a8	data	foreign_creature_array_window_controls	_k_tile_size

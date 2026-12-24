@@ -16,6 +16,10 @@ struct t_pixel_24
 		: blue(color), green(color >> 8), red(color >> 16)
 	{
 	}
+	operator unsigned long() const
+	{
+		return blue | (green << 8) | (red << 16);
+	}
 
 	unsigned char blue;
 	unsigned char green;

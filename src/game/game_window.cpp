@@ -877,7 +877,7 @@ void t_window::set_keyboard_focus()
 }
 
 VA(0x00721180, 0x29)
-void t_window::clear_keyboard_focus()
+void t_window::release_keyboard_focus()
 {
 	g_keyboard_focus = 0;
 }

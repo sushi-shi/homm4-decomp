@@ -1470,12 +1470,12 @@ void t_adventure_map::write(std::streambuf& stream, t_progress_handler* handler,
 	put<char>(stream, m_can_choose_position);
 	write_terrain_map(stream);
 
-	int size = m_tiles.get_size() + 1;
 	int level_count = m_tiles.get_levels();
+	int size = m_tiles.get_size();
 
 	for (int level = 0; level < level_count; level++)
 	{
-		for (int row = 0; row < size; row++)
+		for (int row = 0; row < size + 1; row++)
 		{
 			t_adventure_tile_vertex const* vertex
 				= &m_vertices.get(t_level_map_point_2d(row, m_vertices.get_row_start(row), level));
@@ -1495,40 +1495,91 @@ void t_adventure_map::write(std::streambuf& stream, t_progress_handler* handler,
 	for (i = 0; i < m_players.size(); i++)
 		m_players[i]->write(stream);
 	if (!write_shroud_transition_maps(stream))
+	{
+		assert(false);
 		return;
+	}
 	put<char>(stream, 0);
 	if (!write_events(stream))
+	{
+		assert(false);
 		return;
+	}
 	if (!write_script_variable_maps(stream))
+	{
+		assert(false);
 		return;
+	}
 	if (!write_deletion_marker_map(stream))
+	{
+		assert(false);
 		return;
+	}
 	if (!write_obelisk_data(stream))
+	{
+		assert(false);
 		return;
+	}
 	if (!write_allowed_artifacts(stream))
+	{
+		assert(false);
 		return;
+	}
 	if (!write_allowed_heroes(stream))
+	{
+		assert(false);
 		return;
+	}
 	if (!write_allowed_skills(stream))
+	{
+		assert(false);
 		return;
+	}
 	if (!write_allowed_spells(stream))
+	{
+		assert(false);
 		return;
+	}
 	if (!write_winloss_strings(stream))
+	{
+		assert(false);
 		return;
+	}
 	if (!write_monthly_creatures(stream))
+	{
+		assert(false);
 		return;
+	}
 	if (!m_ai->write(stream))
+	{
+		assert(false);
 		return;
+	}
 	if (!write_ai_importance_maps(stream))
+	{
+		assert(false);
 		return;
+	}
 	if (!write_cut_scene_info(stream))
+	{
+		assert(false);
 		return;
+	}
 	if (!write_carryover_artifacts(stream))
+	{
+		assert(false);
 		return;
+	}
 	if (!write_carryover_data(stream))
+	{
+		assert(false);
 		return;
+	}
 	if (!write_defeated_heroes(stream))
+	{
+		assert(false);
 		return;
+	}
 
 	int                                        object_count = 0;
 	std::vector<t_object_node>::const_iterator node;
@@ -1546,15 +1597,27 @@ void t_adventure_map::write(std::streambuf& stream, t_progress_handler* handler,
 		{
 			handler->increment(k_progress_per_object);
 			if (!write_adventure_object(stream, header, node->object.get()))
+			{
+				assert(false);
 				return;
+			}
 		}
 	}
 	if (!write_caravans(stream))
+	{
+		assert(false);
 		return;
+	}
 	if (!write_replay_event_state_cache(stream))
+	{
+		assert(false);
 		return;
+	}
 	if (!write_replay_events(stream))
+	{
+		assert(false);
 		return;
+	}
 	m_global_id_factory.write(stream);
 	put(stream, m_event_tick);
 	if (combat == 0)
@@ -1563,7 +1626,10 @@ void t_adventure_map::write(std::streambuf& stream, t_progress_handler* handler,
 	{
 		put<char>(stream, 1);
 		if (!combat->write(stream))
+		{
+			assert(false);
 			return;
+		}
 	}
 	put(stream, m_standard_victory_condition);
 	put(stream, m_victory_timer);

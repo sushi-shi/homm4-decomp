@@ -383,7 +383,9 @@ public:
 	int                      get_spell_damage(t_combat_creature const& target, t_spell spell,
 	                                          t_abstract_grail_data_source const& grail_data) const
 	{
-		return get_spell_damage(target, spell, get_spell_power(spell, grail_data, -1));
+		int power = get_spell_power(spell, grail_data, -1);
+
+		return get_spell_damage(target, spell, power);
 	}
 	int                      get_stoning_chance(t_combat_creature const& target) const;
 	int                      get_tactics_defense_bonus() const;

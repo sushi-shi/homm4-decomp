@@ -1508,3 +1508,13 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "dialog_resurrect"
 source = "src/game/dialog_resurrect.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "battlefield_preset_map_cache"
+source = "src/game/battlefield_preset_map_cache.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "battlefield_preset_map_in_game"
+source = "src/game/battlefield_preset_map_in_game.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

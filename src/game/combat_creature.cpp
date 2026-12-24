@@ -2057,13 +2057,15 @@ void t_combat_creature::check_influences()
 	}
 	for (spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 	{
-		if (m_spell_effects[spell].is_active && m_spell_effects[spell].sources[k_spell_source_influence] && !spells[spell])
+		t_spell_effect& effect = m_spell_effects[spell];
+
+		if (effect.is_active && effect.sources[k_spell_source_influence] && !spells[spell])
 		{
-			m_spell_effects[spell].sources[k_spell_source_influence] = false;
-			if (!m_spell_effects[spell].sources[k_spell_source_cast] && !m_spell_effects[spell].sources[k_spell_source_artifact])
+			effect.sources[k_spell_source_influence] = false;
+			if (!effect.sources[k_spell_source_cast] && !effect.sources[k_spell_source_artifact])
 				clear_spell(spell, t_combat_action_message());
 		}
-		if (!m_spell_effects[spell].is_active && spells[spell])
+		if (!effect.is_active && spells[spell])
 			set_spell(spell, t_combat_action_message(), 0, k_spell_source_influence);
 	}
 	m_defense_bonus += defense;
@@ -2115,8 +2117,8 @@ int t_combat_creature::get_edge_distance(t_combat_object_base const& object, t_m
 	int length = sqrt(delta.row + delta.column) + 0.5;
 
 	length -= get_footprint_size() << 3;
-	length += 8 - (object.get_footprint_size() << 3);
-	return length >> 4;
+	length -= object.get_footprint_size() << 3;
+	return (length + 8) >> 4;
 }
 
 static bool check_water(t_combat_creature const& creature)

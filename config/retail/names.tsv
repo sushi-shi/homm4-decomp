@@ -2498,6 +2498,10 @@ rva	kind	unit	name
 0x6a0c40	data	automatic_spells	_?$S14@?1??get_automatic_spells@@YAABV?$vector@Ut_automatic_spell_set@@V?$allocator@Ut_automatic_spell_set@@@std@@@std@@XZ@4EA
 0x6a1060	data	battlefield	_?s_scales@?1??get_message_icon@@YA?AV?$t_cached_ptr@Vt_bitmap_group@@@@N@Z@4V?$vector@NV?$allocator@N@std@@@std@@A
 0x6a1070	data	battlefield	_?s_caches@?1??get_message_icon@@YA?AV?$t_cached_ptr@Vt_bitmap_group@@@@N@Z@4V?$vector@Vt_bitmap_group_cache@@V?$allocator@Vt_bitmap_group_cache@@@std@@@std@@A
+0x6a1100	data	battlefield	_?s_half_cell_height@?1??raw_cell_hit_test@t_battlefield@@IBE_NABU?$t_point_2d@V?$t_rational@H@@@@AAUt_map_point_2d@@@Z@4V?$t_rational@H@@B
+0x6a1108	data	battlefield	_?s_cell_height@?1??raw_cell_hit_test@t_battlefield@@IBE_NABU?$t_point_2d@V?$t_rational@H@@@@AAUt_map_point_2d@@@Z@4V?$t_rational@H@@B
+0x6a1110	data	battlefield	_?s_half_cell_width@?1??raw_cell_hit_test@t_battlefield@@IBE_NABU?$t_point_2d@V?$t_rational@H@@@@AAUt_map_point_2d@@@Z@4V?$t_rational@H@@B
+0x6a1118	data	battlefield	_?s_cell_width@?1??raw_cell_hit_test@t_battlefield@@IBE_NABU?$t_point_2d@V?$t_rational@H@@@@AAUt_map_point_2d@@@Z@4V?$t_rational@H@@B
 0x6a1160	data	battlefield	_?s_castles@?3??get_castle@@YA?AV?$t_cached_ptr@Vt_combat_castle@@@@W4t_town_image_level@@W4t_town_type@@@Z@4PAY02V?$t_pointer_cache@Vt_combat_castle@@@@A
 0x6a12c4	data	battlefield	__Wios_init
 0x6a12c5	data	battlefield	__Ios_init

@@ -29,6 +29,7 @@ rva	kind	unit	name
 0xe79e0	function	-	?_Tidy@?$bitset@$0PI@@std@@AAEXK@Z
 0xe9e10	function	-	?_Destroy@?$vector@Vt_carryover_artifact@@V?$allocator@Vt_carryover_artifact@@@std@@@std@@IAEXPAVt_carryover_artifact@@0@Z
 0x0e9ee0	function	-	?_Xran@?$bitset@$0EK@@std@@ABEXXZ
+0x106b10	data	adventure_spell	??0t_dialog_adv_spell_target@@QAE@PAVt_window@@PAVt_adventure_frame@@@Z
 0x10a440	function	adventure_spell_effect	?accept@t_adventure_spell_effect@@$4PPPPPPPM@A@AEXAAVt_abstract_adv_object_visitor@@@Z
 0x10a450	function	adventure_spell_effect	?animates@t_adventure_spell_effect@@$4PPPPPPPM@A@BE_NXZ
 0x10a4b0	function	adventure_spell_effect	?get_subimage_count@t_adventure_spell_effect@@$4PPPPPPPM@A@BEHXZ
@@ -572,6 +573,12 @@ rva	kind	unit	name
 0x578e40	data	-	__real@4@3ff8a3d70a3d70a3d800
 0x57978c	data	-	??_7t_network_message_processor@@6B@
 0x579b90	data	-	??_8t_adventure_object@@7B@
+0x579e28	data	adventure_spell	??_7t_dialog_healing_target@@6Bt_adventure_frame_listener@@@
+0x579e44	data	-	??_7t_dialog_healing_target@@6Bt_dialog_box@@@
+0x579eb4	data	adventure_spell	??_7t_dialog_adv_spell_target@@6Bt_adventure_frame_listener@@@
+0x579ed0	data	-	??_7t_dialog_adv_spell_target@@6Bt_dialog_box@@@
+0x579f40	data	adventure_spell	??_7t_dialog_mana_target@@6Bt_adventure_frame_listener@@@
+0x579f5c	data	adventure_spell	??_7t_dialog_mana_target@@6Bt_dialog_box@@@
 0x579fd4	data	-	??_7t_adventure_spell_effect@@6Bt_adv_object_map_info@@@
 0x57a014	data	adventure_spell_effect	??_7t_adventure_spell_effect@@6Bt_abstract_adv_object@@@
 0x57a094	data	-	??_7t_adventure_spell_effect@@6B@
@@ -948,6 +955,7 @@ rva	kind	unit	name
 0x699498	data	adventure_object_memory_cache	_k_tile_size
 0x6994a0	data	-	?_Nilrefs@?$_Tree@IU?$pair@$$CBIV?$t_counted_ptr@Vt_adventure_object_memory_cache@@@@@std@@U_Kfn@?$map@IV?$t_counted_ptr@Vt_adventure_object_memory_cache@@@@U?$less@I@std@@V?$allocator@V?$t_counted_ptr@Vt_adventure_object_memory_cache@@@@@3@@2@U?$less@I@2@V?$allocator@V?$t_counted_ptr@Vt_adventure_object_memory_cache@@@@@2@@std@@1IA
 0x6994a4	data	-	?_Nil@?$_Tree@IU?$pair@$$CBIV?$t_counted_ptr@Vt_adventure_object_memory_cache@@@@@std@@U_Kfn@?$map@IV?$t_counted_ptr@Vt_adventure_object_memory_cache@@@@U?$less@I@std@@V?$allocator@V?$t_counted_ptr@Vt_adventure_object_memory_cache@@@@@3@@2@U?$less@I@2@V?$allocator@V?$t_counted_ptr@Vt_adventure_object_memory_cache@@@@@2@@std@@1PAU_Node@12@A
+0x699a58	data	adventure_spell	_k_tile_size
 0x699a68	data	adventure_spell_effect	_?animation@?1??get_animation@t_adv_mire_effect@@CA?AV?$t_cached_ptr@Vt_animation@@@@XZ@4Vt_animation_cache@@A
 0x699a74	data	adventure_spell_effect	_?$S48@?1??get_animation@t_adv_mire_effect@@CA?AV?$t_cached_ptr@Vt_animation@@@@XZ@4EA
 0x699a78	data	adventure_spell_effect	_?animation@?1??get_animation@t_adv_magic_resistance_effect@@CA?AV?$t_cached_ptr@Vt_animation@@@@XZ@4Vt_animation_cache@@A

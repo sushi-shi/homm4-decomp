@@ -2079,3 +2079,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "adventure_spell_effect"
 source = "src/game/adventure_spell_effect.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adventure_spell"
+source = "src/game/adventure_spell.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

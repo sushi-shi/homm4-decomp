@@ -67,6 +67,10 @@ public:
 	bool read(std::streambuf& stream, unsigned short version);
 	void remove(t_abstract_combat_object* object);
 	void remove_threat(t_combat_creature* creature);
+	void set_quicksand(bool value)
+	{
+		m_is_quicksand = value;
+	}
 	void set_terrain_type(t_terrain_type type, int subtype);
 	bool write(std::streambuf& stream) const;
 

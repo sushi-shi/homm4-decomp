@@ -252,6 +252,7 @@ public:
 	                                                             t_attack_angle const& angle, bool unknown_1, bool unknown_2) const;
 	long                                get_new_battlefield_id();
 	t_mouse_window*                     get_new_cursor(t_screen_point point);
+	t_mouse_window*                     get_normal_cursor() const;
 	t_player_color                      get_player_color(bool defender) const;
 	t_player**                          get_players()
 	{

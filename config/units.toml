@@ -2024,3 +2024,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "teleport_ability"
 source = "src/game/teleport_ability.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "quicksand"
+source = "src/game/quicksand.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

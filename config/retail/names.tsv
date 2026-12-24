@@ -717,6 +717,9 @@ rva	kind	unit	name
 0x58e240	data	-	??_8t_ownable_garrisonable_adv_object@@7Bt_abstract_stationary_adv_object@@@
 0x58eb54	data	player	??_7t_player@@6Bt_counted_object@@@
 0x58eb5c	data	player	??_7t_player@@6Bt_abstract_grail_data_source@@@
+0x58fab4	data	quicksand	??_7t_quicksand_creator@?%C:\work\game\quicksand.cpp291014024@@6B@
+0x58fac4	data	quicksand	??_7t_quicksand_creator@?%C:\work\game\quicksand.cpp291014024@@6Bt_counted_object@@@
+0x58facc	data	quicksand	??_7t_quicksand_creator@?%C:\work\game\quicksand.cpp291014024@@6Bt_idle_processor@@@
 0x58fb4c	data	-	??_7t_random_monster_base@@6Bt_adv_object_map_info@@@
 0x58fb8c	data	-	??_7t_random_monster_base@@6B@
 0x58fcd0	data	-	??_8t_random_monster_base@@7Bt_adventure_object@@@
@@ -1223,6 +1226,13 @@ rva	kind	unit	name
 0x6c1414	data	player	__Wios_init
 0x6c1415	data	player	__Ios_init
 0x6c1418	data	player	_k_tile_size
+0x6c1690	data	quicksand	_?models@?1??get_quicksand_model@@YA?AV?$t_cached_ptr@Vt_combat_actor_model@@@@N@Z@4Vt_combat_actor_model_cache_set@@A
+0x6c16c8	data	quicksand	_k_unknown_battlefield_size_4
+0x6c16d0	data	quicksand	_k_half_battlefield_cell
+0x6c16d8	data	quicksand	_k_unknown_battlefield_size_2
+0x6c16e0	data	quicksand	_k_unknown_battlefield_size_1
+0x6c16e8	data	quicksand	_k_battlefield_size
+0x6c16f0	data	quicksand	_k_tile_size
 0x6c16f8	data	-	?random@@3Vt_random_number_generator@@A
 0x6c1704	data	-	_?peasant_experience@?4??place@t_random_monster_base@@UAEXAAVt_adventure_map@@ABUt_adv_map_point@@@Z@4HB
 0x6c1708	data	-	_?$S43@?4??place@t_random_monster_base@@UAEXAAVt_adventure_map@@ABUt_adv_map_point@@@Z@4EA

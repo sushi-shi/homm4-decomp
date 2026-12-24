@@ -1190,11 +1190,12 @@ void t_battlefield::change_model(t_combat_creature& creature, t_cached_ptr<t_com
 	if (old_size != new_size)
 	{
 		t_map_point_3d position = creature.get_footprint_center();
+		int            offset = new_size << 3;
 
-		position.column -= new_size << 3;
-		position.row -= new_size << 3;
-		position.column &= ~15;
+		position.row -= offset;
+		position.column -= offset;
 		position.row &= ~15;
+		position.column &= ~15;
 		position.height = compute_terrain_height_under_object(creature, position);
 		creature.on_moving();
 		unstamp(&creature, creature.get_footprint(), creature.get_cell_position());
@@ -1214,12 +1215,14 @@ void t_battlefield::change_model(t_combat_creature& creature, t_cached_ptr<t_com
 VA(0x005640a0, 0x1c0)
 void t_battlefield::move_object(t_abstract_combat_object& object, t_map_point_3d const& position)
 {
-	assert(object.get_list_position() != t_combat_object_list::iterator());
+	assert(object.get_list_position() != 0);
 	if (position == object.get_position())
 		return;
 
-	t_map_point_3d old_cell = object.get_position() >> 4;
-	t_map_point_2d new_cell(position.row >> 4, position.column >> 4);
+	t_map_point_2d old_cell = object.get_cell_position();
+	t_map_point_2d new_cell = position;
+
+	new_cell >>= 4;
 
 	invalidate(object);
 	if (new_cell != old_cell)

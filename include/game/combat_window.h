@@ -93,6 +93,7 @@ public:
 	void net_send_begin_ranged_attack(t_combat_target const& target);
 	void net_send_move_to_attack(t_combat_target const& target, t_map_point_2d const& position, bool returns);
 
+	void display_creature_ready(t_combat_creature const* creature);
 	void enable_all_buttons(bool enabled);
 	void enable_auto_combat(bool enabled);
 	void enable_cancel_spell(bool enabled);

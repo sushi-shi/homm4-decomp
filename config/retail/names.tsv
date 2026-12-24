@@ -928,6 +928,8 @@ rva	kind	unit	name
 0x6a0c18	data	attackable_obstacle	_k_unknown_battlefield_size_1
 0x6a0c20	data	attackable_obstacle	_k_battlefield_size
 0x6a0c28	data	attackable_obstacle	_k_tile_size
+0x6a1060	data	battlefield	_?s_scales@?1??get_message_icon@@YA?AV?$t_cached_ptr@Vt_bitmap_group@@@@N@Z@4V?$vector@NV?$allocator@N@std@@@std@@A
+0x6a1070	data	battlefield	_?s_caches@?1??get_message_icon@@YA?AV?$t_cached_ptr@Vt_bitmap_group@@@@N@Z@4V?$vector@Vt_bitmap_group_cache@@V?$allocator@Vt_bitmap_group_cache@@@std@@@std@@A
 0x6a1160	data	battlefield	_?s_castles@?3??get_castle@@YA?AV?$t_cached_ptr@Vt_combat_castle@@@@W4t_town_image_level@@W4t_town_type@@@Z@4PAY02V?$t_pointer_cache@Vt_combat_castle@@@@A
 0x6a12c8	data	battlefield	_k_unknown_battlefield_size_4
 0x6a12d0	data	battlefield	_k_half_battlefield_cell

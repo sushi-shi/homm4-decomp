@@ -255,7 +255,11 @@ public:
 	void                     clear_martyr_clients();
 	void                     clear_spell(t_spell spell, t_combat_action_message const& message);
 	void                     decrement_durations();
-	void                     expend_shot();
+	void                     expend_shot()
+	{
+		if (!has_ability(k_ability_unlimited_shots))
+			m_shots--;
+	}
 	void                     fade_in(t_combat_action_message const& message);
 	void                     fade_out(t_combat_action_message const& message);
 	void                     fade_out(t_handler handler, t_combat_action_message const& message);

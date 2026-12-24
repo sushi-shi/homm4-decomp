@@ -97,12 +97,18 @@ struct t_screen_point;
 // kill_permanently (0x005F3D20) shows 1, resurrect (0x005F38F0) 2 and show_angels (0x005F4D60) 4.
 enum t_message_icon
 {
-	k_message_icon_none           = -1,
-	k_message_icon_killed         = 1,
-	k_message_icon_resurrected    = 2,
-	k_message_icon_guardian_angel = 4,
-	k_message_icon_spell_points   = 5,
-	k_message_icon_absorbed       = 8
+	k_message_icon_none = -1,
+	k_message_icon_damage,
+	k_message_icon_killed,
+	k_message_icon_resurrected,
+	k_message_icon_stoned,
+	k_message_icon_guardian_angel,
+	k_message_icon_spell_points,
+	k_message_icon_good_luck,
+	k_message_icon_bad_luck,
+	k_message_icon_absorbed,
+
+	k_message_icon_count
 };
 
 enum t_wall_bonus
@@ -348,6 +354,7 @@ public:
 	int                                 compute_terrain_height(t_map_point_2d const& position) const; // in parts of a cell
 	int                                 compute_terrain_height(t_map_point_2d const& position, t_map_point_2d const& size) const;
 	t_combat_creature*                  get_acting_creature() const;
+	t_combat_creature_list              get_area_targets(t_map_point_2d const& point, t_combat_creature const& attacker) const;
 	t_combat_creature_list              get_area_targets(t_map_point_2d const& point, int radius, bool is_fire) const;
 	t_creature_array**                  get_armies()
 	{
@@ -559,7 +566,7 @@ public:
 	void                                use_town_gate();
 	bool                                write(std::streambuf& stream) const;
 
-private:
+protected:
 	// An action that waits until all animations have ended.
 	struct t_delayed_action
 	{
@@ -656,7 +663,7 @@ private:
 	t_owned_ptr<t_cached_grail_data_source>           m_grail_data[2];
 	bool                                              m_has_acted;
 	std::string                                       m_help_text;
-	t_counted_ptr<t_window>                           m_waiting_window;
+	t_counted_ptr<t_window>                           m_creature_dialog;
 	t_bitmap_cursor                                   m_info_cursor;
 	bool                                              m_is_sea_battle;
 	bool                                              m_is_town_battle;
@@ -694,7 +701,7 @@ private:
 	t_cached_ptr<t_animation>                         m_spell_cursor_animation;
 	t_map_point_2d                                    m_start_position; // of the acting creature
 	t_combat_state                                    m_state;
-	t_counted_ptr<t_combat_creature>                  m_target_creature;
+	t_counted_ptr<t_abstract_combat_object>           m_target;
 	t_map_point_3d                                    m_target_position;
 	t_bitmap_cursor                                   m_tower_cursor;
 	int                                               m_turn;

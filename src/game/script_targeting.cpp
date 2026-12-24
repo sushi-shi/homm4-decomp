@@ -10,6 +10,8 @@
 #include "player.h"
 #include "va.h"
 
+#include <assert.h>
+
 VA(0x00836AA0, 0xd0)
 t_hero const* select_hero_by_target(t_script_hero_target target, t_creature_array const* garrison, t_hero const* hero,
                                     t_creature_array const* army, t_creature_array const* other_army)
@@ -68,10 +70,12 @@ t_player const* select_player_by_target(t_script_player_target target, t_adventu
 				return player;
 			return object != 0 ? object->get_owner() : 0;
 		case k_script_player_target_current:
+			assert(map != 0);
 			return map != 0 ? &map->get_current_player() : 0;
 		case k_script_player_target_other:
 			return other_player;
 		default:
+			assert(map != 0);
 			return map != 0 ? map->get_player(get_player_color(target)) : 0;
 	}
 }

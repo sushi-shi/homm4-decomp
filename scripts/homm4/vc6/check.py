@@ -7,7 +7,8 @@
     flow     every equal end that is joined or left and every exit that is copied or left is the one that homm4.vc6.flow
              works out, and each function finds the state that the frame of the one before it left
     registers   every choice of a register and every place in the frame is the one that homm4.vc6.allocation
-                works out
+                works out; the operands of + * & | stand in the order of their ranks, and the hash of a variable is that
+                of its number
     cost     the counted tuples of each function are the cost in its record, and what the second pass read
 """
 from __future__ import annotations
@@ -92,7 +93,8 @@ def run(args: argparse.Namespace) -> int:
     ends = {what: count[f"end {what}"] + count[f"front {what}"] for what in ("joined", "too small", "different")}
     proofs = {"function": count["functions"], "budget": count["budgets"], "joined end": ends["joined"],
               "copied exit": count["exit copied"], "group": count["groups"], "temporary in turn": count["in turn"],
-              "temporary where wanted": count["wanted"], "value taken out": count["split"], "place in the frame": count["bins"]}
+              "temporary where wanted": count["wanted"], "value taken out": count["split"], "place in the frame": count["bins"],
+              "pair that a hash decides": count["pairs by hash"]}
     if missing := [what for what, found in proofs.items() if not found]:
         raise SystemExit(f"[vc6] {count['units']} units, {failed or 'none'} with a difference, but they prove nothing about: "
                          f"{', '.join(missing)}. Name more units, or none for all")
@@ -102,6 +104,7 @@ def run(args: argparse.Namespace) -> int:
 [vc6]   decisions  {count['calls']:,} calls, {count['copies']:,} replaced by a copy; {count['budgets']:,} budgets
 [vc6]   ends       {sum(ends.values()):,} pairs of jumps, {ends['joined']} joined, {ends['too small']} left for their size; {count['fall joined'] + count['fall different']:,} jumps with the code in front of their label, {count['fall joined']:,} joined
 [vc6]   exits      {count['exit copied'] + count['exit left'] + count['exit moved']:,} blocks, {count['exit copied']:,} copied, {count['exit moved']} moved; {count['depends']} of all these depend on the frame of the function before
+[vc6]   operands   {count['pairs']:,} pairs in order, {count['pairs by hash']:,} by their hashes; {count['variables ranked']:,} hashes of variables
 [vc6]   registers  {count['groups']:,} groups by the cost of {8 * count['groups']:,} registers, their priorities from {count['blocks']:,} blocks, {count['sets']:,} sets of registers left; {count['temporaries']:,} temporaries, {count['in turn']:,} in turn, {count['wanted']:,} where wanted; {count['split']:,} values taken out of an instruction
 [vc6]   frames     {count['values']:,} values in {count['bins']:,} places""")
     return int(bool(failed))

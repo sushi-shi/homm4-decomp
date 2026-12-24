@@ -2886,8 +2886,9 @@ int t_combat_creature::get_edge_distance(t_map_point_2d const& position) const
 VA(0x005f4540, 0x6e)
 int t_combat_creature::get_edge_subcell_distance(t_map_point_2d const& position) const
 {
-	t_map_point_2d delta = position - get_footprint_center();
+	t_map_point_2d delta;
 
+	delta = position - get_footprint_center();
 	return int(sqrt(double(delta.row * delta.row + delta.column * delta.column)) + 0.5) - (get_footprint_size() << 3);
 }
 

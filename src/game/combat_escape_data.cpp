@@ -144,10 +144,7 @@ void t_combat_escape_data::find_towns(t_adventure_map* map, t_creature_array* co
 VA(0x007e6e10, 0x4f8)
 bool t_combat_escape_data::read(std::streambuf& stream)
 {
-	unsigned short version;
-
-	stream >> version;
-	if (version > k_version)
+	if (get<unsigned short>(stream) > k_version)
 		return false;
 	for (int i = 0; i < 2; i++)
 	{

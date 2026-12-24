@@ -282,10 +282,7 @@ void t_scenario_dialog::create_icons()
 	t_screen_point                origin = -m_background->get_screen_rect().top_left();
 	t_scenario_cut_scene_image_id image_id;
 
-	if (m_is_prologue)
-		image_id = map_header.prologue.get_image_id();
-	else
-		image_id = map_header.epilogue.get_image_id();
+	image_id = m_is_prologue ? map_header.prologue.get_image_id() : map_header.epilogue.get_image_id();
 	if (image_id >= 0 && image_id < k_scenario_cut_scene_image_count && is_available(image_id))
 	{
 		m_picture_bitmaps = get_cache(image_id).get();

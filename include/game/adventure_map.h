@@ -495,8 +495,8 @@ public:
 	{
 		return get_adv_tile(point).is_land();
 	}
-	// Evidence: in the 2002 build it has one call, and is_land has four, with the tile in a local and two tests. Our is_land
-	// is still too short for that.
+	// Evidence: in the 2002 build it has one call. is_land had the tile in a local there and made the two tests that
+	// t_abstract_adventure_tile::is_land makes now.
 	bool is_ocean(t_level_map_point_2d const& point) const
 	{
 		return !is_land(point);

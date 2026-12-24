@@ -279,7 +279,8 @@ void t_mage_guild_window::create_hero_icons()
 	int             i;
 
 	layer = m_frame_bitmaps->find("hero_frame");
-	origin = layer->get_rect().top_left();
+	rect = layer->get_rect();
+	origin = rect.top_left();
 	rect = m_frame_bitmaps->find("hero_portrait")->get_rect();
 	portrait_origin = rect.top_left() - origin;
 	text_rect = m_frame_bitmaps->find("hero_text")->get_rect() - origin;

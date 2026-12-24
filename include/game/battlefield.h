@@ -644,6 +644,8 @@ public:
 	}
 	void                                stamp(t_abstract_combat_object* object, t_combat_footprint const& footprint,
 	                                          t_map_point_2d const& position);
+	bool                                show_bad_morale();
+	bool                                show_good_morale();
 	void                                start_animation(t_combat_creature& creature, t_spell spell, t_combat_action_message const& message);
 	void                                start_animation(t_combat_creature& creature, t_spell spell, t_handler_1<t_window*> handler,
 	                                                    t_combat_action_message const& message);

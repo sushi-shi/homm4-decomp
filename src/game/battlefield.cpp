@@ -1979,6 +1979,49 @@ void t_battlefield::remote_action_started(unsigned int action_id)
 	}
 }
 
+// Starts the animation of every creature whose good morale lets it act again.
+bool t_battlefield::show_good_morale()
+{
+	bool                             shown = false;
+	t_combat_creature_list::iterator position;
+
+	for (position = m_creatures.begin(); position != m_creatures.end(); ++position)
+	{
+		t_combat_creature* other = *position;
+
+		if (other->get_number() != 0 && !other->is_incapacitated() && !other->has_moved() && other->got_good_morale()
+		    && other->show_morale_animation())
+			shown = true;
+	}
+	return shown;
+}
+
+bool t_battlefield::show_bad_morale()
+{
+	bool                             shown = false;
+	t_combat_creature_list::iterator position;
+
+	for (position = m_creatures.begin(); position != m_creatures.end(); ++position)
+	{
+		t_combat_creature* other = *position;
+
+		if (other->get_number() != 0 && !other->is_incapacitated() && !other->has_moved() && other->show_morale_animation())
+			shown = true;
+	}
+	return shown;
+}
+
+void t_battlefield::update_retaliation()
+{
+	t_combat_creature_list::iterator position;
+	t_combat_creature_list::iterator stop;
+	int                              time = get_retaliation_time_stamp();
+
+	stop = m_creatures.end();
+	for (position = m_creatures.begin(); position != stop; ++position)
+		(*position)->update_retaliation(time);
+}
+
 DATA(0x00a58c68)
 static t_spell const k_incapacitating_spells[]
 	= { k_spell_blind, k_spell_stun, k_spell_terror, k_spell_confusion, k_spell_summon_stinkbug };
@@ -2013,27 +2056,9 @@ bool t_battlefield::set_acting(t_combat_creature* creature)
 	if (m_animation_count > 0)
 		return true;
 
-	bool                             shown = false;
-	t_combat_creature_list::iterator position;
-
-	for (position = m_creatures.begin(); position != m_creatures.end(); ++position)
-	{
-		t_combat_creature* other = *position;
-
-		if (other->get_number() != 0 && !other->is_incapacitated() && !other->has_moved() && other->got_good_morale()
-		    && other->show_morale_animation())
-			shown = true;
-	}
-	if (shown)
+	if (show_good_morale())
 		return m_acting_creature->got_good_morale();
-	for (position = m_creatures.begin(); position != m_creatures.end(); ++position)
-	{
-		t_combat_creature* other = *position;
-
-		if (other->get_number() != 0 && !other->is_incapacitated() && !other->has_moved() && other->show_morale_animation())
-			shown = true;
-	}
-	if (shown)
+	if (show_bad_morale())
 		return !m_acting_creature->got_bad_morale();
 	if (check_regeneration(*creature))
 		return true;
@@ -2101,11 +2126,7 @@ bool t_battlefield::set_acting(t_combat_creature* creature)
 	m_combat_window->display_creature_ready(creature);
 	m_user_action = 0;
 
-	int                              speed = m_acting_creature->get_adjusted_speed();
-	t_combat_creature_list::iterator stop = m_creatures.end();
-
-	for (position = m_creatures.begin(); position != stop; ++position)
-		(*position)->update_retaliation(speed);
+	update_retaliation();
 
 	t_counted_ptr<t_battlefield> reference = this;
 

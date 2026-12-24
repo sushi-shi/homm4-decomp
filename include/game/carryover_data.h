@@ -6,6 +6,7 @@
 #include <vector>
 
 #include "artifact.h"
+#include "artifact_set.h"
 #include "counted_object.h"
 #include "counted_ptr.h"
 #include "player_color.h"
@@ -33,8 +34,15 @@ struct t_scenario_score
 class t_carryover_data : public t_counted_object
 {
 public:
+	t_carryover_data()
+	{
+	}
+	t_carryover_data(t_carryover_data const& other);
+
 	bool append(std::streambuf& stream); // adds what another campaign has kept
 	void distribute_human_heroes();
+	std::vector<t_carryover_artifact> retrieve_artifacts(t_artifact_set const& artifacts);
+	void                              take_artifacts_from_heroes(t_artifact_set const& artifacts);
 
 private:
 	std::vector<t_carryover_artifact>                   m_artifacts[k_artifact_type_count];

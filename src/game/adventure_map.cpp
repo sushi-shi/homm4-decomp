@@ -5,6 +5,7 @@
 #include <list>
 
 #include "adv_object_type.h"
+#include "adv_subterranean_gate.h"
 #include "adventure_object.h"
 #include "army.h"
 #include "artifact_properties.h"
@@ -19,11 +20,18 @@
 #include "abstract_script_action.h"
 #include "spell_properties.h"
 #include "streambuf_operators.h"
+#include "town_list.h"
 #include "va.h"
 
 namespace
 {
+	unsigned int const k_first_global_id = 1;
+
 	int const k_map_progress = 500000; // each of the big parts of the map counts as much as this many bytes
+
+	// To the cell on the other side of each of the two edges that a tile counts for itself.
+	DATA(0x00a99340)
+	t_map_point_2d const k_edge_offset[2] = { t_map_point_2d(0, 1), t_map_point_2d(1, 0) };
 
 	struct t_object_position
 	{
@@ -87,6 +95,51 @@ namespace
 	void handle_allowed_artifacts(t_artifact_type artifact, bool& value)
 	{
 		value = !is_cut(artifact) && allowed_by_default(artifact);
+	}
+
+	void distribute_artifacts(t_carryover_data& carryover_data, t_adventure_map& map, bool to_all_players);
+
+	void mark_cell_as_impassable(t_adventure_map& map, t_adv_map_point point, t_adventure_tile& tile)
+	{
+		for (int i = 0; i < 2; i++)
+		{
+			tile.change_edge_block_count(i == 1, point.on_bridge, 1);
+
+			t_level_map_point_2d neighbor = point + k_edge_offset[i];
+
+			if (map.is_valid(neighbor))
+			{
+				t_adventure_tile& neighbor_tile = map.get_adv_tile(neighbor);
+
+				neighbor_tile.change_edge_block_count(i == 1, point.on_bridge, 1);
+			}
+		}
+		if (!point.on_bridge)
+			tile.increment_block();
+	}
+
+	VA(0x004cb980, 0x20f)
+	void mark_lava_rivers(t_adventure_map& map)
+	{
+		t_adv_map_point point;
+
+		point.on_bridge = false;
+		for (point.level = 0; point.level < map.get_num_levels(); point.level++)
+		{
+			for (point.row = 0; point.row < map.get_size(); point.row++)
+			{
+				for (point.column = 0; point.column < map.get_size(); point.column++)
+				{
+					if (map.is_valid(point))
+					{
+						t_adventure_tile& tile = map.get_adv_tile(point);
+
+						if (tile.get_terrain() == k_terrain_lava)
+							mark_cell_as_impassable(map, point, tile);
+					}
+				}
+			}
+		}
 	}
 }
 
@@ -277,6 +330,16 @@ bool t_adventure_map::read_placed_events_from_map(std::streambuf& stream, t_map_
 	return true;
 }
 
+bool t_adventure_map::read_obelisk_data_from_map(std::streambuf& stream, t_map_header const& header)
+{
+	for (t_obelisk_color color = t_obelisk_color(0); color < k_obelisk_color_count; enum_incr(color))
+	{
+		if (!m_obelisk_data[color].read_from_map(color, stream, header.version))
+			return false;
+	}
+	return true;
+}
+
 VA(0x004d0530, 0x215)
 bool t_adventure_map::read_player_data_body_from_map(std::streambuf& stream, t_map_header const& header)
 {
@@ -357,6 +420,22 @@ bool t_adventure_map::read_allowed_heroes_from_map(std::streambuf& stream, t_map
 	return true;
 }
 
+bool t_adventure_map::read_allowed_skills_from_map(std::streambuf& stream, t_map_header const& header)
+{
+	bool is_changed = false;
+
+	if (header.version >= 18)
+		is_changed = get<unsigned char>(stream) != 0;
+	if (is_changed)
+	{
+		if (!m_allowed_skills.read(stream))
+			return false;
+	}
+	else
+		m_allowed_skills = ~t_skill_set();
+	return true;
+}
+
 VA(0x004d0c10, 0x2f3)
 bool t_adventure_map::read_allowed_spells_from_map(std::streambuf& stream, t_map_header const& header)
 {
@@ -387,6 +466,21 @@ bool t_adventure_map::read_allowed_spells_from_map(std::streambuf& stream, t_map
 	return true;
 }
 
+bool t_adventure_map::read_carryover_artifacts_from_map(std::streambuf& stream, t_map_header const& header)
+{
+	if (header.version >= 22)
+	{
+		if (!m_carryover_artifacts.read(stream, false) || !m_unknown_b0.read(stream, false))
+			return false;
+	}
+	else
+	{
+		m_carryover_artifacts.reset();
+		m_unknown_b0.reset();
+	}
+	return true;
+}
+
 VA(0x004d1080, 0x24f)
 bool t_adventure_map::read_cut_scene_info_from_map(std::streambuf& stream, t_map_header const& header)
 {
@@ -407,5 +501,170 @@ bool t_adventure_map::read_cut_scene_info_from_map(std::streambuf& stream, t_map
 		m_prologue = t_scenario_cut_scene_info();
 		m_epilogue = t_scenario_cut_scene_info();
 	}
+	return true;
+}
+
+bool t_adventure_map::read_ai_importance_maps_from_map(std::streambuf& stream, t_map_header const& header)
+{
+	if (header.version < 23)
+	{
+		m_artifact_importance.clear();
+		m_spell_importance.clear();
+		m_unknown_6b4.clear();
+		return true;
+	}
+	return m_artifact_importance.read(stream) && m_spell_importance.read(stream) && m_unknown_6b4.read(stream);
+}
+
+VA(0x004d12d0, 0xca8)
+bool t_adventure_map::read_from_map(std::streambuf& stream, t_campaign_file_ref const& campaign, int map_number,
+                                    bool unknown_399, bool unknown_398, t_progress_handler* handler,
+                                    t_player_setup const* setups, t_difficulty difficulty, int unknown_9f8,
+                                    t_counted_ptr<t_carryover_data> carryover_data, bool guards_can_move,
+                                    bool unknown_618)
+{
+	t_map_header header;
+
+	m_global_id_factory.set_id_counter(k_first_global_id);
+	m_guards_can_move = guards_can_move;
+	m_unknown_618 = unknown_618;
+	if (handler != 0)
+		handler->increment_maximum(k_map_progress);
+	if (!::read(stream, header, handler))
+		return false;
+	initialize(header.size, header.level_count, header.unknown_30, difficulty, unknown_9f8, header.expansion);
+	m_victory_condition = header.victory_condition;
+	m_loss_condition = header.loss_condition;
+	m_old_carryover_data = carryover_data;
+	if (m_old_carryover_data != 0)
+	{
+		m_carryover_data = new t_carryover_data(*m_old_carryover_data);
+		if (unknown_399 && unknown_398)
+			m_carryover_data->distribute_human_heroes();
+	}
+	else
+		m_carryover_data = 0;
+	m_is_reading_map = true;
+	if (!set_players(header, setups) || !read_timed_events_from_map(stream, header)
+	    || !read_triggerable_events_from_map(stream, header) || !read_continuous_events_from_map(stream, header)
+	    || !read_placed_events_from_map(stream, header) || !read_obelisk_data_from_map(stream, header)
+	    || !read_player_data_body_from_map(stream, header) || !read_allowed_artifacts_from_map(stream, header)
+	    || !read_allowed_heroes_from_map(stream, header) || !read_allowed_skills_from_map(stream, header)
+	    || !read_allowed_spells_from_map(stream, header) || !read_cut_scene_info_from_map(stream, header)
+	    || !read_carryover_artifacts_from_map(stream, header) || !read_ai_importance_maps_from_map(stream, header))
+		return false;
+
+	t_object_position_list objects;
+
+	if (!read_objects(stream, objects, handler, header.version))
+		return false;
+
+	t_level_map_point_2d point;
+
+	m_campaign = campaign;
+	m_map_number = map_number;
+	m_unknown_399 = unknown_399;
+	m_unknown_398 = unknown_398;
+	m_unknown_36c = header.unknown_30;
+	m_day = 0;
+	set_map_name(header.name);
+	set_map_difficulty(static_cast<t_difficulty>(header.difficulty));
+	set_map_description(header.description);
+
+	for (point.level = 0; point.level < header.level_count; point.level++)
+	{
+		for (point.row = 0; point.row < header.size; point.row++)
+		{
+			point.column = m_tiles.get_row_start(point.row);
+
+			t_adventure_tile* tile = &m_tiles.get(point);
+			int               count = m_tiles.get_row_size(point.row);
+
+			while (count-- != 0)
+			{
+				tile->read(stream, get_tile_version_from_map_version(header.version));
+				tile++;
+			}
+		}
+	}
+	if (header.version >= 2)
+		read_heights(stream, handler);
+	mark_lava_rivers(*this);
+
+	t_object_position_list::iterator end = objects.end();
+	t_object_position_list::iterator object;
+
+	{
+		std::list<t_adventure_object*> waiting;
+
+		for (object = objects.begin(); object != end; ++object)
+		{
+			if (object->object->preplacement(*this, 0))
+				waiting.push_back(object->object.get());
+		}
+
+		int pass = 1;
+
+		while (!waiting.empty())
+		{
+			std::list<t_adventure_object*>::iterator current = waiting.begin();
+			std::list<t_adventure_object*>::iterator waiting_end = waiting.end();
+
+			while (current != waiting_end)
+			{
+				if (!(*current)->preplacement(*this, pass))
+					current = waiting.erase(current);
+				else
+					++current;
+			}
+			pass++;
+		}
+	}
+	for (object = objects.begin(); object != end; ++object)
+		object->object->place(*this, t_adv_map_point(object->position, false));
+
+	int id;
+
+	for (id = get_first_object_id(); id != -1; id = get_next_object_id(id))
+		m_objects[id].object->initialize(*this);
+	for (int color = 0; color < k_player_color_count; color++)
+	{
+		m_loss_condition_strings[color] = header.loss_condition;
+		m_victory_condition_strings[color] = header.victory_condition;
+	}
+	m_standard_victory_condition = header.unknown_64;
+	if (m_standard_victory_condition)
+	{
+		if (which_team_owns_all_towns() == -1)
+		{
+			bool has_opponent = false;
+
+			for (int i = 0; i < m_players.size(); i++)
+			{
+				if (header.is_present[m_players[i]->get_color()] && m_players[i]->get_town_count() > 0)
+				{
+					has_opponent = true;
+					break;
+				}
+			}
+			m_standard_victory_condition = has_opponent;
+		}
+		else
+			m_standard_victory_condition = false;
+	}
+	for (int i = 0; i < m_players.size(); i++)
+	{
+		m_players[i]->record_replay_shroud();
+		if (m_players[i]->is_computer() && m_players[i]->has_lost())
+			m_players[i]->eliminate();
+	}
+	choose_next_month_creature();
+	m_unknown_66c = true;
+	for (id = m_first_object_id; id != -1; id = m_objects[id].next)
+		m_objects[id].object->unknown_64();
+	t_adv_subterranean_gate::calculate_pairs(this);
+	if (m_carryover_data != 0)
+		distribute_artifacts(*m_carryover_data, *this, unknown_399 && unknown_398);
+	m_is_reading_map = false;
 	return true;
 }

@@ -1,8 +1,8 @@
 // The ground of a tile of the adventure map: its terrain, the transitions to its neighbors and what
-// each player can see of it.
+// each player can see of it. And the corners of the tiles, which have the heights and the light.
 //
-// Evidence: only what the headers need is described. The debug map has the names of the functions
-// and classes.
+// Evidence: the debug map has the names of the functions and classes. The bits of the transitions and of the terrain are
+// those that the drawing functions of map_renderer read.
 #ifndef ABSTRACT_TILE_H
 #define ABSTRACT_TILE_H
 
@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "copy_on_write_ptr.h"
+#include "terrain.h"
 
 enum t_skill_mastery;
 
@@ -18,33 +19,100 @@ enum t_tile_visibility
 {
 	k_tile_unexplored,
 	k_tile_explored,
-	k_tile_visible
+	k_tile_visible,
+	k_tile_visibility_count
 };
 
+// A terrain that reaches into the tile from its neighbors, and the mask that says where.
 class t_terrain_transition
 {
+public:
+	unsigned get_id() const // of the mask in its set
+	{
+		return m_id;
+	}
+	unsigned get_mask_set() const
+	{
+		return m_mask_set;
+	}
+	t_terrain_type get_terrain() const
+	{
+		return static_cast<t_terrain_type>(m_terrain);
+	}
+	int get_terrain_subtype() const
+	{
+		return m_terrain_subtype;
+	}
+
 private:
-	unsigned m_data;
+	unsigned m_terrain : 5;
+	unsigned m_terrain_subtype : 1;
+	unsigned m_id : 9;
+	unsigned m_mask_set : 5;
 };
 
 class t_road_transition
 {
+public:
+	unsigned get_id() const
+	{
+		return m_id;
+	}
+	unsigned get_mask_set() const
+	{
+		return m_mask_set;
+	}
+	// Without a road the mask cuts a piece out of the roads below.
+	t_road_type get_road_type() const
+	{
+		return static_cast<t_road_type>(m_road_type);
+	}
+
 private:
-	unsigned short m_data;
+	unsigned short m_road_type : 2;
+	unsigned short m_id : 9;
+	unsigned short m_mask_set : 5;
 };
 
 class t_abstract_tile
 {
 public:
 	t_abstract_tile()
-		: m_terrain_data(0), m_visibility_data(compute_default_visibility_data())
+		: m_terrain(k_terrain_water), m_terrain_subtype(0), m_road_type(k_road_none), m_rock_terrain_type(k_rock_none),
+		  m_has_rock_terrain_transition(false), m_visibility_data(compute_default_visibility_data())
 	{
 	}
 
-	t_skill_mastery get_anti_stealth(int player_number) const;
-	int             get_road_transition_count() const
+	t_skill_mastery          get_anti_stealth(int player_number) const;
+	t_road_transition const& get_road_transition(int index) const
+	{
+		assert(index >= 0 && index < get_road_transition_count());
+		return m_transition_info->road_transitions[index];
+	}
+	int get_road_transition_count() const
 	{
 		return m_transition_info->road_transitions.size();
+	}
+	t_road_type get_road_type() const
+	{
+		return static_cast<t_road_type>(m_road_type);
+	}
+	t_rock_terrain_type get_rock_terrain_type() const
+	{
+		return static_cast<t_rock_terrain_type>(m_rock_terrain_type);
+	}
+	t_terrain_type get_terrain() const
+	{
+		return static_cast<t_terrain_type>(m_terrain);
+	}
+	int get_terrain_subtype() const
+	{
+		return m_terrain_subtype;
+	}
+	t_terrain_transition const& get_terrain_transition(int index) const
+	{
+		assert(index >= 0 && index < get_terrain_transition_count());
+		return m_transition_info->terrain_transitions[index];
 	}
 	int get_terrain_transition_count() const
 	{
@@ -52,6 +120,11 @@ public:
 	}
 	t_tile_visibility get_visibility(int player_number) const;
 	bool              read(std::streambuf& stream, int version);
+	// The rock covers only a part of the tile.
+	bool has_rock_terrain_transition() const
+	{
+		return m_has_rock_terrain_transition;
+	}
 
 protected:
 	~t_abstract_tile()
@@ -67,8 +140,11 @@ private:
 
 	static unsigned long compute_default_visibility_data();
 
-	// The terrain, its variant, the road and the rock; the bits of each are not known yet.
-	unsigned                               m_terrain_data : 11;
+	unsigned                               m_terrain : 5;
+	unsigned                               m_terrain_subtype : 1;
+	unsigned                               m_road_type : 2;
+	unsigned                               m_rock_terrain_type : 2;
+	unsigned                               m_has_rock_terrain_transition : 1;
 	unsigned                               m_visibility_data : 21;
 	t_copy_on_write_ptr<t_transition_info> m_transition_info;
 };
@@ -76,14 +152,29 @@ private:
 class t_abstract_tile_vertex
 {
 public:
-	t_abstract_tile_vertex();
+	t_abstract_tile_vertex()
+		: m_height(0), m_light(get_default_light())
+	{
+	}
 
 	int get_height() const
 	{
 		return m_height;
 	}
+	int get_light() const
+	{
+		return m_light;
+	}
 
 protected:
+	static int compute_default_light();
+	static int get_default_light()
+	{
+		static int light = compute_default_light();
+
+		return light;
+	}
+
 	unsigned short m_height;
 	unsigned short m_light;
 };

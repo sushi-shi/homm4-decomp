@@ -12,6 +12,7 @@
 #include <vector>
 
 #include "abstract_adventure_map.h"
+#include "adventure_object_global_id.h"
 #include "adventure_tile.h"
 #include "artifact_ai_importance_map.h"
 #include "artifact_set.h"
@@ -190,11 +191,15 @@ public:
 protected:
 	void choose_next_month_creature();
 	void initialize(int size, int level_count, int unknown_36c, t_difficulty difficulty, int unknown_9f8, int expansion);
+	bool read_ai_importance_maps_from_map(std::streambuf& stream, t_map_header const& header);
 	bool read_allowed_artifacts_from_map(std::streambuf& stream, t_map_header const& header);
 	bool read_allowed_heroes_from_map(std::streambuf& stream, t_map_header const& header);
+	bool read_allowed_skills_from_map(std::streambuf& stream, t_map_header const& header);
 	bool read_allowed_spells_from_map(std::streambuf& stream, t_map_header const& header);
+	bool read_carryover_artifacts_from_map(std::streambuf& stream, t_map_header const& header);
 	bool read_continuous_events_from_map(std::streambuf& stream, t_map_header const& header);
 	bool read_cut_scene_info_from_map(std::streambuf& stream, t_map_header const& header);
+	bool read_obelisk_data_from_map(std::streambuf& stream, t_map_header const& header);
 	void read_heights(std::streambuf& stream, t_progress_handler* handler);
 	bool read_placed_events_from_map(std::streambuf& stream, t_map_header const& header);
 	bool read_player_data_body_from_map(std::streambuf& stream, t_map_header const& header);
@@ -214,7 +219,7 @@ private:
 		~t_object_node();
 
 		t_counted_ptr<t_adventure_object> object;
-		int                               m_unknown_4;
+		int                               next; // -1 for none
 		int                               m_unknown_8;
 	};
 
@@ -226,8 +231,8 @@ private:
 	char                                  m_unknown_64[0xc];
 	t_artifact_ai_importance_map          m_artifact_importance;
 	char                                  m_unknown_80[0x10];
-	t_artifact_set                        m_unknown_90;     // from version 22 of the map
-	t_artifact_set                        m_unknown_b0;     // from version 22 of the map
+	t_artifact_set                        m_carryover_artifacts; // that the heroes of the map before give away
+	t_artifact_set                        m_unknown_b0;
 	t_counted_ptr<t_carryover_data>       m_old_carryover_data; // as it came from the map before
 	t_counted_ptr<t_carryover_data>       m_carryover_data;
 	bool                                  m_is_reading_map;
@@ -241,7 +246,8 @@ private:
 	char                                  m_unknown_214[4];
 	int                                   m_first_object_id;
 	char                                  m_unknown_21c[0x40];
-	char                                  m_unknown_25c[0x14];
+	t_adventure_global_id_factory         m_global_id_factory;
+	char                                  m_unknown_260[0x10];
 	bool                                  m_guards_can_move;
 	char                                  m_unknown_271[7];
 	int                                   m_local_player; // the player at this computer
@@ -252,7 +258,7 @@ private:
 	std::string                           m_loss_condition; // of the map
 	int                                   m_map_number;     // in the campaign
 	char                                  m_unknown_35c[0x10];
-	int                                   m_unknown_36c;
+	int                                   m_unknown_36c;   // t_map_header::unknown_30
 	char                                  m_unknown_370[0x14];
 	std::string                           m_victory_condition; // of the map
 	char                                  m_unknown_394[4];

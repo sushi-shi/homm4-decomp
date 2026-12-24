@@ -35,6 +35,7 @@ public:
 	int            get_size() const;
 	int            get_vertex_row_end(int row) const;
 	int            get_vertex_row_start(int row) const;
+	bool           is_valid(t_level_map_point_2d const& point) const;
 	t_screen_point get_view_size() const;
 
 protected:

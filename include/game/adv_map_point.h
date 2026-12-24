@@ -66,6 +66,14 @@ inline bool operator!=(t_adv_map_point const& left, t_adv_map_point const& right
 	return !(left == right);
 }
 
+inline t_adv_map_point operator+(t_adv_map_point const& left, t_map_point_2d const& right)
+{
+	t_adv_map_point result = left;
+
+	result += right;
+	return result;
+}
+
 inline t_adv_map_point operator-(t_adv_map_point const& left, t_level_map_point_2d const& right)
 {
 	t_adv_map_point result = left;

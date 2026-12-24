@@ -14,6 +14,8 @@ rva	kind	unit	name
 0x0c8d20	function	-	??C?$t_counted_ptr@Vt_network_manager@@@@QBEPAVt_network_manager@@XZ
 0xca8f0	function	-	??0t_adventure_frame_listener@@QAE@PAVt_adventure_frame@@@Z
 0xca940	function	-	??1t_adventure_frame_listener@@UAE@XZ
+0xcb680	function	adventure_map	?distribute_artifacts@?%c:\work\game\adventure_map.cpp@@YAXAAVt_carryover_data@@AAVt_adventure_map@@_N@Z
+0xce030	function	adventure_map	?initialize@t_adventure_map@@IAEXHHHW4t_difficulty@@HH@Z
 0x0e2590	function	-	?record_replay_shroud@t_adventure_map@@QAE_NAAVt_memory_buffer@@0@Z
 0x0e3fd0	function	-	?record_update_event@t_adventure_map@@QAE_NPAVt_adventure_object@@_N@Z
 0x0e4b70	function	-	?update_event_buffer@t_adventure_map@@QAEXXZ
@@ -51,6 +53,7 @@ rva	kind	unit	name
 0x1acf10	function	campaign_file_header	??0?$t_abstract_resource_cache_data@Vt_cross_campaign_carryover@@@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
 0x1ad4f0	function	campaign_file_ref	??1t_write_helper@?%C:\Work\game\campaign_file_ref.cpp290208003@@QAE@XZ
 0x1ad6c0	function	unit_1ad520	??0t_position@t_campaign_position_choice@@QAE@XZ
+0x1bd290	function	carryover_data	?distribute_human_heroes@t_carryover_data@@QAEXXZ
 0x1d12a0	function	clip_list	_$E15
 0x1d3900	function	-	?_Splice@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@IAEXViterator@12@AAV12@00@Z
 0x1d3940	function	-	?_Distance@std@@YAXViterator@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@1@0AAH@Z

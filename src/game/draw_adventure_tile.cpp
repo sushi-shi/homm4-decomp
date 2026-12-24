@@ -209,7 +209,7 @@ namespace
 
 				for (int column = start_column; column < stop_column; column++)
 				{
-					int start_y = top_y + (left_y - top_y) * (31 - column) / 32;
+					int start_y = top_y + (left_y - top_y) * (32 - column - 1) / 32;
 					int stop_y = left_y + (bottom_y - left_y) * column / 32;
 
 					if (start_y < draw_rect.bottom && stop_y > draw_rect.top)
@@ -251,7 +251,7 @@ namespace
 				for (int column = start_column; column < stop_column; column++)
 				{
 					int start_y = top_y + (right_y - top_y) * column / 32;
-					int stop_y = right_y + (bottom_y - right_y) * (31 - column) / 32;
+					int stop_y = right_y + (bottom_y - right_y) * (32 - column - 1) / 32;
 
 					if (start_y < draw_rect.bottom && stop_y > draw_rect.top)
 					{
@@ -275,6 +275,56 @@ namespace
 					}
 				}
 			}
+		}
+	}
+
+	// Mixes an opacity into another one, by the 4 bits of a mask; 15 covers it.
+	inline unsigned char alpha_half(unsigned char alpha)
+	{
+		return alpha >> 1;
+	}
+
+	inline unsigned char alpha_4th(unsigned char alpha)
+	{
+		return alpha >> 2;
+	}
+
+	inline unsigned char alpha_8th(unsigned char alpha)
+	{
+		return alpha >> 3;
+	}
+
+	inline unsigned char alpha_blend_alpha(unsigned char background, unsigned char alpha, unsigned int opacity)
+	{
+		switch (opacity)
+		{
+			case 0:
+				return background;
+			case 2:
+				return background - alpha_8th(background) + alpha_8th(alpha);
+			case 4:
+				return background - alpha_4th(background) + alpha_4th(alpha);
+			case 8:
+				return background - alpha_half(background) + alpha_half(alpha);
+			case 11:
+				return alpha - alpha_4th(alpha) + alpha_4th(background);
+			case 13:
+				return alpha - alpha_8th(alpha) + alpha_8th(background);
+			case 15:
+				return alpha;
+			case 9:
+			case 10:
+			case 12:
+			case 14:
+				opacity++;
+			case 1:
+			case 3:
+			case 5:
+			case 6:
+			case 7:
+				return (background * (16 - opacity) + alpha * opacity) >> 4;
+			default:
+				return alpha;
 		}
 	}
 }
@@ -697,19 +747,17 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 
 		for (int column = start_column; column < stop_column; column++)
 		{
-			int start_y = top_y + (left_y - top_y) * (31 - column) / 32;
+			int start_y = top_y + (left_y - top_y) * (32 - column - 1) / 32;
 			int stop_y = left_y + (bottom_y - left_y) * column / 32;
 			int height = stop_y - start_y;
 
 			if (start_y < draw_rect.bottom && stop_y > draw_rect.top && height > 0)
 			{
-				bool                 is_transparent = true;
-				int start_row = (31 - column) / 2;
-				int texture_height = 31 - start_row;
-
-				texture_height -= start_row;
+				int start_row = (32 - column - 1) / 2;
+				int texture_height = 32 - start_row * 2 - 1;
 
 				unsigned char const* source_ptr = source.get_column_ptr(column);
+				bool                 is_transparent = true;
 				int                  light_step = (bottom_light - top_light) / height;
 				int                  pixel_light = top_light;
 				int                  count = *source_ptr++;
@@ -822,18 +870,16 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 		for (int column = start_column; column < stop_column; column++)
 		{
 			int start_y = top_y + (right_y - top_y) * column / 32;
-			int stop_y = right_y + (bottom_y - right_y) * (31 - column) / 32;
+			int stop_y = right_y + (bottom_y - right_y) * (32 - column - 1) / 32;
 			int height = stop_y - start_y;
 
 			if (start_y < draw_rect.bottom && stop_y > draw_rect.top && height > 0)
 			{
-				bool                 is_transparent = true;
 				int start_row = column / 2;
-				int texture_height = 31 - start_row;
-
-				texture_height -= start_row;
+				int texture_height = 32 - start_row * 2 - 1;
 
 				unsigned char const* source_ptr = source.get_column_ptr(column + 32);
+				bool                 is_transparent = true;
 				int                  light_step = (bottom_light - top_light) / height;
 				int                  pixel_light = top_light;
 				int                  count = *source_ptr++;
@@ -928,6 +974,330 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 	}
 }
 
+VA(0x0070fcf0, 0x748)
+void fill_adventure_tile_alpha_mask(unsigned char alpha, unsigned char background, t_abstract_bitmap<unsigned char>& bitmap,
+                                    t_screen_point const& pos, t_screen_rect const& clip_rect,
+                                    t_quad<int> const& heights, t_transition_mask const& mask)
+{
+	assert(is_normalized(clip_rect));
+	assert(mask.get_bits() == 4);
+
+	int left_y = pos.y - heights.left + 16;
+	int top_y = pos.y - heights.top;
+	int right_y = pos.y - heights.right + 16;
+	int bottom_y = pos.y - heights.bottom + 32;
+
+	t_screen_rect draw_rect;
+
+	draw_rect.left = pos.x;
+	draw_rect.top = top_y < left_y ? top_y : left_y;
+	draw_rect.right = pos.x + 32;
+	draw_rect.bottom = bottom_y > left_y ? bottom_y : left_y;
+	if (intersect(draw_rect, clip_rect))
+	{
+		draw_rect = intersection(draw_rect, clip_rect);
+
+		int start_column = draw_rect.left - pos.x;
+		int stop_column = draw_rect.right - pos.x;
+
+		for (int column = start_column; column < stop_column; column++)
+		{
+			int start_y = top_y + (left_y - top_y) * (32 - column - 1) / 32;
+			int stop_y = left_y + (bottom_y - left_y) * column / 32;
+			int height = stop_y - start_y;
+
+			if (start_y < draw_rect.bottom && stop_y > draw_rect.top && height > 0)
+			{
+				int start_row = (32 - column - 1) / 2;
+				int mask_height = 32 - start_row * 2 - 1;
+
+				unsigned char const* mask_ptr = mask.get_column(column);
+				int                  mask_shift = 0;
+				int                  y;
+				int                  error;
+
+				if (start_y > draw_rect.top)
+				{
+					y = start_y;
+					error = 0;
+				}
+				else
+				{
+					y = draw_rect.top;
+
+					int offset = (draw_rect.top - start_y) * mask_height;
+					int skipped = offset / height;
+
+					error = offset % height;
+					mask_ptr += skipped >> 1;
+					if (skipped & 1)
+					{
+						mask_shift = 4 - mask_shift;
+						if (mask_shift == 0)
+							mask_ptr++;
+					}
+				}
+
+				unsigned char* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column;
+				int            row_stop = stop_y < draw_rect.bottom ? stop_y : draw_rect.bottom;
+				int            row_count = row_stop - y;
+
+				while (true)
+				{
+					*dest_ptr = alpha_blend_alpha(background, alpha, (*mask_ptr >> mask_shift) & 15);
+					row_count--;
+					if (row_count <= 0)
+						break;
+					dest_ptr = bitmap.advance_line(dest_ptr);
+					error += mask_height;
+					while (error >= height)
+					{
+						mask_shift = 4 - mask_shift;
+						if (mask_shift == 0)
+							mask_ptr++;
+						error -= height;
+					}
+				}
+			}
+		}
+	}
+
+	draw_rect.left = pos.x + 32;
+	draw_rect.top = top_y < right_y ? top_y : right_y;
+	draw_rect.right = pos.x + 64;
+	draw_rect.bottom = bottom_y > right_y ? bottom_y : right_y;
+	if (intersect(draw_rect, clip_rect))
+	{
+		draw_rect = intersection(draw_rect, clip_rect);
+
+		int start_column = draw_rect.left - pos.x - 32;
+		int stop_column = draw_rect.right - pos.x - 32;
+
+		for (int column = start_column; column < stop_column; column++)
+		{
+			int start_y = top_y + (right_y - top_y) * column / 32;
+			int stop_y = right_y + (bottom_y - right_y) * (32 - column - 1) / 32;
+			int height = stop_y - start_y;
+
+			if (start_y < draw_rect.bottom && stop_y > draw_rect.top && height > 0)
+			{
+				int start_row = column / 2;
+				int mask_height = 32 - start_row * 2 - 1;
+
+				unsigned char const* mask_ptr = mask.get_column(column + 32);
+				int                  mask_shift = 0;
+				int                  y;
+				int                  error;
+
+				if (start_y > draw_rect.top)
+				{
+					y = start_y;
+					error = 0;
+				}
+				else
+				{
+					y = draw_rect.top;
+
+					int offset = (draw_rect.top - start_y) * mask_height;
+					int skipped = offset / height;
+
+					error = offset % height;
+					mask_ptr += skipped >> 1;
+					if (skipped & 1)
+					{
+						mask_shift = 4 - mask_shift;
+						if (mask_shift == 0)
+							mask_ptr++;
+					}
+				}
+
+				unsigned char* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column + 32;
+				int            row_stop = stop_y < draw_rect.bottom ? stop_y : draw_rect.bottom;
+				int            row_count = row_stop - y;
+
+				while (true)
+				{
+					*dest_ptr = alpha_blend_alpha(background, alpha, (*mask_ptr >> mask_shift) & 15);
+					row_count--;
+					if (row_count <= 0)
+						break;
+					dest_ptr = bitmap.advance_line(dest_ptr);
+					error += mask_height;
+					while (error >= height)
+					{
+						mask_shift = 4 - mask_shift;
+						if (mask_shift == 0)
+							mask_ptr++;
+						error -= height;
+					}
+				}
+			}
+		}
+	}
+}
+
+VA(0x00710440, 0x710)
+void compose_adventure_tile_alpha_mask(unsigned char alpha, t_abstract_bitmap<unsigned char>& bitmap,
+                                    t_screen_point const& pos, t_screen_rect const& clip_rect,
+                                    t_quad<int> const& heights, t_transition_mask const& mask)
+{
+	assert(is_normalized(clip_rect));
+	assert(mask.get_bits() == 4);
+
+	int left_y = pos.y - heights.left + 16;
+	int top_y = pos.y - heights.top;
+	int right_y = pos.y - heights.right + 16;
+	int bottom_y = pos.y - heights.bottom + 32;
+
+	t_screen_rect draw_rect;
+
+	draw_rect.left = pos.x;
+	draw_rect.top = top_y < left_y ? top_y : left_y;
+	draw_rect.right = pos.x + 32;
+	draw_rect.bottom = bottom_y > left_y ? bottom_y : left_y;
+	if (intersect(draw_rect, clip_rect))
+	{
+		draw_rect = intersection(draw_rect, clip_rect);
+
+		int start_column = draw_rect.left - pos.x;
+		int stop_column = draw_rect.right - pos.x;
+
+		for (int column = start_column; column < stop_column; column++)
+		{
+			int start_y = top_y + (left_y - top_y) * (32 - column - 1) / 32;
+			int stop_y = left_y + (bottom_y - left_y) * column / 32;
+			int height = stop_y - start_y;
+
+			if (start_y < draw_rect.bottom && stop_y > draw_rect.top && height > 0)
+			{
+				int start_row = (32 - column - 1) / 2;
+				int mask_height = 32 - start_row * 2 - 1;
+
+				unsigned char const* mask_ptr = mask.get_column(column);
+				int                  mask_shift = 0;
+				int                  y;
+				int                  error;
+
+				if (start_y > draw_rect.top)
+				{
+					y = start_y;
+					error = 0;
+				}
+				else
+				{
+					y = draw_rect.top;
+
+					int offset = (draw_rect.top - start_y) * mask_height;
+					int skipped = offset / height;
+
+					error = offset % height;
+					mask_ptr += skipped >> 1;
+					if (skipped & 1)
+					{
+						mask_shift = 4 - mask_shift;
+						if (mask_shift == 0)
+							mask_ptr++;
+					}
+				}
+
+				unsigned char* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column;
+				int            row_stop = stop_y < draw_rect.bottom ? stop_y : draw_rect.bottom;
+				int            row_count = row_stop - y;
+
+				while (true)
+				{
+					*dest_ptr = alpha_blend_alpha(*dest_ptr, alpha, (*mask_ptr >> mask_shift) & 15);
+					row_count--;
+					if (row_count <= 0)
+						break;
+					dest_ptr = bitmap.advance_line(dest_ptr);
+					error += mask_height;
+					while (error >= height)
+					{
+						mask_shift = 4 - mask_shift;
+						if (mask_shift == 0)
+							mask_ptr++;
+						error -= height;
+					}
+				}
+			}
+		}
+	}
+
+	draw_rect.left = pos.x + 32;
+	draw_rect.top = top_y < right_y ? top_y : right_y;
+	draw_rect.right = pos.x + 64;
+	draw_rect.bottom = bottom_y > right_y ? bottom_y : right_y;
+	if (intersect(draw_rect, clip_rect))
+	{
+		draw_rect = intersection(draw_rect, clip_rect);
+
+		int start_column = draw_rect.left - pos.x - 32;
+		int stop_column = draw_rect.right - pos.x - 32;
+
+		for (int column = start_column; column < stop_column; column++)
+		{
+			int start_y = top_y + (right_y - top_y) * column / 32;
+			int stop_y = right_y + (bottom_y - right_y) * (32 - column - 1) / 32;
+			int height = stop_y - start_y;
+
+			if (start_y < draw_rect.bottom && stop_y > draw_rect.top && height > 0)
+			{
+				int start_row = column / 2;
+				int mask_height = 32 - start_row * 2 - 1;
+
+				unsigned char const* mask_ptr = mask.get_column(column + 32);
+				int                  mask_shift = 0;
+				int                  y;
+				int                  error;
+
+				if (start_y > draw_rect.top)
+				{
+					y = start_y;
+					error = 0;
+				}
+				else
+				{
+					y = draw_rect.top;
+
+					int offset = (draw_rect.top - start_y) * mask_height;
+					int skipped = offset / height;
+
+					error = offset % height;
+					mask_ptr += skipped >> 1;
+					if (skipped & 1)
+					{
+						mask_shift = 4 - mask_shift;
+						if (mask_shift == 0)
+							mask_ptr++;
+					}
+				}
+
+				unsigned char* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column + 32;
+				int            row_stop = stop_y < draw_rect.bottom ? stop_y : draw_rect.bottom;
+				int            row_count = row_stop - y;
+
+				while (true)
+				{
+					*dest_ptr = alpha_blend_alpha(*dest_ptr, alpha, (*mask_ptr >> mask_shift) & 15);
+					row_count--;
+					if (row_count <= 0)
+						break;
+					dest_ptr = bitmap.advance_line(dest_ptr);
+					error += mask_height;
+					while (error >= height)
+					{
+						mask_shift = 4 - mask_shift;
+						if (mask_shift == 0)
+							mask_ptr++;
+						error -= height;
+					}
+				}
+			}
+		}
+	}
+}
+
 VA(0x00710b50, 0x26)
 void shade_adventure_tile(unsigned short color, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& pos,
                                t_screen_rect const& clip_rect, t_quad<int> const& heights)
@@ -971,7 +1341,7 @@ void shade_adventure_tile_quarter(unsigned short color, t_abstract_bitmap<unsign
 
 			for (int column = start_column; column < stop_column; column++)
 			{
-				int start_y = top_y + (left_y - top_y) * (31 - column) / 32;
+				int start_y = top_y + (left_y - top_y) * (32 - column - 1) / 32;
 				int stop_y = left_y + (bottom_y - left_y) * column / 32;
 				int middle_y = start_y + (stop_y - start_y) / 2;
 
@@ -1019,7 +1389,7 @@ void shade_adventure_tile_quarter(unsigned short color, t_abstract_bitmap<unsign
 			for (int column = start_column; column < stop_column; column++)
 			{
 				int start_y = top_y + (right_y - top_y) * column / 32;
-				int stop_y = right_y + (bottom_y - right_y) * (31 - column) / 32;
+				int stop_y = right_y + (bottom_y - right_y) * (32 - column - 1) / 32;
 				int middle_y = start_y + (stop_y - start_y) / 2;
 
 				if (top)

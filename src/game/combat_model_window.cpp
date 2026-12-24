@@ -344,7 +344,11 @@ void t_combat_model_window::paint(t_paint_surface& surface)
 	int                                              i;
 
 	if (m_backdrop != 0)
-		(*m_backdrop)[0].draw_to(rect - m_backdrop_origin, *bitmap, t_screen_point(0, 0));
+	{
+		t_bitmap_layer const& layer = **m_backdrop->begin();
+
+		layer.draw_to(rect - m_backdrop_origin, *bitmap);
+	}
 	for (i = 0; i < m_actors.size(); i++)
 		m_actors[i]->draw_shadow_to(0, *bitmap, m_actors[i]->get_screen_point() - rect.top_left());
 	for (i = 0; i < m_actors.size(); i++)

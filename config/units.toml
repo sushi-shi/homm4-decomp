@@ -869,6 +869,11 @@ source = "src/game/scaled_adventure_map_drawer.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "dump_entire_map_image"
+source = "src/game/dump_entire_map_image.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "transition_mask"
 source = "src/game/transition_mask.cpp"
 flags = "game_o2_ob2_mt_gx_gr"

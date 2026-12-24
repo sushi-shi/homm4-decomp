@@ -54,7 +54,7 @@ class t_shroud_transition_map : public t_isometric_map<t_copy_on_write_ptr<std::
 public:
 	t_shroud_transition_map(int size, int level_count)
 		: t_isometric_map<t_copy_on_write_ptr<std::vector<t_shroud_transition> > >(
-			  size, 32, level_count, t_copy_on_write_ptr<std::vector<t_shroud_transition> >())
+			  size, level_count, 32, t_copy_on_write_ptr<std::vector<t_shroud_transition> >())
 	{
 	}
 

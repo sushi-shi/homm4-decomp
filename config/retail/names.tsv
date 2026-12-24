@@ -53,6 +53,7 @@ rva	kind	unit	name
 0x14deb0	function	-	??_G?$t_effect@Vt_combined_effect@t_artifact_prop@@$0DL@@t_artifact_prop@@UAEPAXI@Z
 0x14e4f0	function	-	??1?$t_effect@Vt_combined_effect@t_artifact_prop@@$0DL@@t_artifact_prop@@UAE@XZ
 0x15f840	function	-	??0t_battlefield@@QAE@PAVt_creature_array@@0ABUt_combat_escape_data@@H@Z
+0x16bc30	function	-	?begin_move@t_battlefield@@QAE_NAAVt_combat_creature@@AAVt_combat_path@@Ut_map_point_2d@@V?$t_handler_1@AAVt_combat_creature@@@@ABVt_combat_action_message@@@Z
 0x170f30	function	-	?get_creature@t_battlefield@@QBEPAVt_combat_creature@@H@Z
 0x170f70	function	-	?get_stationary_object@t_battlefield@@QBE?AV?$t_counted_ptr@Vt_stationary_combat_object@@@@H@Z
 0x1769b0	function	-	?get_area_targets@t_battlefield@@QBE?AVt_combat_creature_list@@ABUt_map_point_2d@@H_N@Z
@@ -138,6 +139,7 @@ rva	kind	unit	name
 0x23eb10	function	creature	?get_defense_basic@t_creature_stack@@$4PPPPPPPM@CI@BEM_N@Z
 0x244960	function	creature_array_window	??0t_creature_windows@t_creature_array_window@@QAE@XZ
 0x3135e0	function	-	?s_strings@?1??get_string_vector@?%C:\Work\game\external_string.cpp1046215982@@YAAAV?$vector@U?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@V?$allocator@U?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@@2@@std@@XZ@$AV23@A
+0x3d8950	function	-	??Rt_combat_random_number_generator@@QAEIIHHH@Z
 0x3dcb50	function	-	?get_subimage_count@t_placed_event_trigger@@$4PPPPPPPM@A@BEHXZ
 0x3fec30	function	-	??0t_resource_directory@@QAE@XZ
 0x45f2f0	function	-	?get_spell_artifact_cost@@YAHW4t_artifact_type@@H@Z
@@ -1269,6 +1271,12 @@ rva	kind	unit	name
 0x6c12c0	data	overlay_adv_object_image	_k_tile_size
 0x6c12d0	data	ownable_garrisonable_adv_object	_k_tile_size
 0x6c12e0	data	owned_adv_object	_k_tile_size
+0x6c12f8	data	panic	_k_unknown_battlefield_size_4
+0x6c1300	data	panic	_k_half_battlefield_cell
+0x6c1308	data	panic	_k_unknown_battlefield_size_2
+0x6c1310	data	panic	_k_unknown_battlefield_size_1
+0x6c1318	data	panic	_k_battlefield_size
+0x6c1320	data	panic	_k_tile_size
 0x6c1348	data	placed_event_trigger	_k_tile_size
 0x6c13e8	data	player	_?k_no_password@?1??get_password@t_player@@QBEABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ@4V34@B
 0x6c13f8	data	player	_?$S31@?1??get_password@t_player@@QBEABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ@4EA

@@ -43,6 +43,7 @@ class t_combat_action_message;
 class t_combat_actor;
 class t_combat_context;
 class t_combat_creature;
+class t_combat_path;
 class t_combat_footprint;
 class t_combat_object_base;
 class t_combat_spell;
@@ -176,6 +177,7 @@ public:
 		return m_creatures.end();
 	}
 	void                                end_animation(t_combat_creature& creature);
+	void                                end_walk(t_combat_creature& creature);
 	void                                added(t_attackable_obstacle* obstacle);
 	int                                 compute_terrain_height(t_map_point_2d const& position) const; // in parts of a cell
 	int                                 compute_terrain_height(t_map_point_2d const& position, t_map_point_2d const& size) const;
@@ -246,6 +248,10 @@ public:
 	int                                 get_random(int creature_id_1, int creature_id_2, int purpose) const
 	{
 		return (*m_random)(creature_id_1, creature_id_2, purpose);
+	}
+	t_combat_random_number_generator&   get_random() const
+	{
+		return *m_random;
 	}
 	int                                 get_random(int minimum, int maximum, int creature_id_1, int creature_id_2, int purpose) const
 	{
@@ -361,6 +367,8 @@ public:
 	void                                update_state();
 	void                                use_town_gate();
 	bool                                write(std::streambuf& stream) const;
+	bool                                begin_move(t_combat_creature& creature, t_combat_path& path, t_map_point_2d position,
+	                                               t_handler_1<t_combat_creature&> handler, t_combat_action_message const& message);
 
 private:
 	unsigned char                                 m_unknown_024[0x2c - 0x24];

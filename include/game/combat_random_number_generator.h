@@ -13,7 +13,8 @@ enum t_combat_random_purpose
 	k_combat_random_damage       = 0,
 	k_combat_random_block        = 17,
 	k_combat_random_luck         = 27,
-	k_combat_random_morale       = 28
+	k_combat_random_morale       = 28,
+	k_combat_random_panic        = 29
 };
 
 class t_combat_random_number_generator
@@ -22,7 +23,10 @@ public:
 	t_combat_random_number_generator(long seed, t_battlefield const* battlefield);
 
 	int operator()(int creature_id_1, int creature_id_2, int purpose); // creature ids: 0 for none
-	int operator()(int maximum, int creature_id_1, int creature_id_2, int purpose);
+	unsigned int operator()(unsigned int maximum, int creature_id_1, int creature_id_2, int purpose)
+	{
+		return (*this)(creature_id_1, creature_id_2, purpose) % maximum;
+	}
 	int operator()(int minimum, int maximum, int creature_id_1, int creature_id_2, int purpose);
 
 	long get_seed() const

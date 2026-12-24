@@ -1201,6 +1201,7 @@ rva	kind	unit	name
 0x589438	data	-	??_8t_stack_with_backpack@@7B@
 0x58a5dc	data	-	??_7t_hire_hero_dialog@@6Bt_adventure_frame_listener@@@
 0x58a5f8	data	-	??_7t_hire_hero_dialog@@6Bt_dialog_box@@@
+0x58a9ec	data	-	??_7t_library@@6Bt_adv_object_map_info@@@
 0x58aba8	data	-	??_7t_lighthouse@@6Bt_adv_object_map_info@@@
 0x58abe8	data	-	??_7t_lighthouse@@6B@
 0x58ad2c	data	-	??_8t_lighthouse@@7Bt_adventure_object@@@
@@ -1375,6 +1376,7 @@ rva	kind	unit	name
 0x5961c4	data	-	??_8t_outpost@@7Bt_abstract_stationary_adv_object@@@
 0x596574	data	-	??_7t_town_prison_window@@6Bt_window@@@
 0x5965e0	data	-	??_7t_town_prison_window@@6Bt_adventure_frame_listener@@@
+0x597e34	data	-	??_7t_war_institute@@6Bt_adv_object_map_info@@@
 0x598020	data	-	??_7t_weekly_generator@@6Bt_adv_object_map_info@@@
 0x598060	data	-	??_7t_weekly_generator@@6B@
 0x5981a4	data	-	??_8t_weekly_generator@@7Bt_adventure_object@@@
@@ -2472,6 +2474,7 @@ rva	kind	unit	name
 0x6d2028	data	translation_animation	_k_unknown_battlefield_size_1
 0x6d2030	data	translation_animation	_k_battlefield_size
 0x6d2038	data	translation_animation	_k_tile_size
+0x6d2088	data	war_institute	_k_tile_size
 0x6d20a0	data	weekly_generator	_k_tile_size
 0x6d2524	data	windows_game	__Wios_init
 0x6d2525	data	windows_game	__Ios_init

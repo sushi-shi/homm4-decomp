@@ -2912,3 +2912,13 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "adventure_spell_effect"
 source = "src/game/adventure_spell_effect.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "war_institute"
+source = "src/game/war_institute.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "library"
+source = "src/game/library.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

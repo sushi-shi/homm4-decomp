@@ -1,11 +1,11 @@
 <!-- Written by `homm4 status update`; do not edit. -->
 # Scores
 
-**Heroes of Might and Magic IV Complete 3.0: 27.97% matched (MAX)**
+**Heroes of Might and Magic IV Complete 3.0: 28.50% matched (MAX)**
 
-- Functions exact: 6,915 / 23,570
-- Weighted by size over 4,898,594 bytes of code. CUR 6,914 exact (27.97%), HIST 6,915 exact (27.97%).
-- Units with source: 277 / 657
+- Functions exact: 6,980 / 23,570
+- Weighted by size over 4,898,594 bytes of code. CUR 6,980 exact (28.50%), HIST 6,980 exact (28.50%).
+- Units with source: 279 / 657
 
 | Unit | Functions exact MAX | Fuzzy MAX | Fuzzy CUR |
 |:---|---:|---:|---:|
@@ -21,7 +21,7 @@
 | `adv_actor_model_definition` | 4 / 4 | 100.00% | 100.00% |
 | `adv_object_model` | 33 / 33 | 100.00% | 100.00% |
 | `adv_object_type` | 155 / 155 | 100.00% | 100.00% |
-| `adventure_map` | 52 / 550 | 10.22% | 10.22% |
+| `adventure_map` | 53 / 550 | 10.24% | 10.24% |
 | `alignment_relationship` | 2 / 2 | 100.00% | 100.00% |
 | `animated_window` | 7 / 7 | 100.00% | 100.00% |
 | `animation` | 4 / 4 | 100.00% | 100.00% |
@@ -63,6 +63,7 @@
 | `campaign_file_ref` | 10 / 10 | 100.00% | 100.00% |
 | `unit_1ad520` | 2 / 5 | 97.68% | 97.68% |
 | `can_cast` | 216 / 216 | 100.00% | 100.00% |
+| `carryover_hero` | 14 / 14 | 100.00% | 100.00% |
 | `check_artifact_influence` | 25 / 25 | 100.00% | 100.00% |
 | `clip_list` | 36 / 36 | 100.00% | 100.00% |
 | `combat_actor_action` | 7 / 7 | 100.00% | 100.00% |
@@ -126,7 +127,7 @@
 | `linkage_data` | 8 / 8 | 100.00% | 100.00% |
 | `luck_icon_window` | 16 / 16 | 100.00% | 100.00% |
 | `map_header` | 8 / 8 | 100.00% | 100.00% |
-| `map_renderer` | 160 / 184 | 83.07% | 83.04% |
+| `map_renderer` | 173 / 184 | 98.16% | 98.16% |
 | `material_icons` | 10 / 10 | 100.00% | 100.00% |
 | `material_names` | 5 / 5 | 100.00% | 100.00% |
 | `material_values` | 5 / 5 | 100.00% | 100.00% |
@@ -153,6 +154,7 @@
 | `overlay_adv_object_image` | 121 / 121 | 100.00% | 100.00% |
 | `override_input_handler` | 29 / 29 | 100.00% | 100.00% |
 | `ownable_event` | 13 / 13 | 100.00% | 100.00% |
+| `ownable_garrisonable_adv_object` | 37 / 38 | 99.81% | 99.81% |
 | `owned_adv_object` | 13 / 13 | 100.00% | 100.00% |
 | `owned_scriptable_adv_object` | 9 / 9 | 100.00% | 100.00% |
 | `paint_surface` | 11 / 11 | 100.00% | 100.00% |

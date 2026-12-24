@@ -325,10 +325,18 @@ includes. Counted over all of heroes4.exe:
 | 1180, 1024; 64, 32; 32, 16; 8, 8; 2, 1 | 84 | `battlefield_size.h` |
 | 640, 320 | 7 | not named yet: `battlefield_window`, `draw_adventure_tile`, `draw_terrain`, `map_renderer`, `metatile_map`, `metatile_texture`, `metatile_texture_cache` |
 | calls `ios_base::Init` 0x008f1321 and `_Winit` 0x008f18c3 | 43 | `<iostream>` |
+| the default body of `t_copy_on_write_ptr<vector<int> >` | 180 | `adventure_tile.h`: the inline constructor of `t_adventure_tile` names it |
+| that of `t_transition_info`, but not the one above | 15 | `abstract_tile.h` without `adventure_tile.h`: `map_renderer`, `draw_terrain`, `micro_map_window` and others |
 
 Such a missing constant changes more than its own function. `read` of the adventure actors at `0x0042cfc0` stood at
 97.27% until its unit had `k_tile_size`; then VC6 joined two equal ends as in the original. So when the build reports
 an initializer as missing, find its header before you try other forms of a function.
+
+The build pairs the initializers of a unit in their order. If ours are not as many as the executable's, it pairs only
+those whose bytes leave no choice. So no row of `names.tsv` is needed for an `_$E`, and its number does not matter.
+
+An inline constructor in a class that has a `t_copy_on_write_ptr` changes the initializers of every unit that includes
+the class. Build those units before you add or remove one.
 
 ## Where the bodies of a template stand
 
@@ -359,6 +367,22 @@ All `script_*` units are exact. What decided about their code again and again:
 - A static function defined behind its user is compiled behind it.
 - Statics inside of functions lie in `.bss` in the order of their declarations.
 - The operands of a comparison and the declarations of locals keep the order of the source.
+
+## What the units of heroes, armies, towns and maps showed
+
+- `homm4 vc6 predict-inline` says "N sites more" when the original has more calls that can be copied. Nearly always that
+  is a getter: `get_class()` for `m_class`. The same is true when the scratch registers EAX, ECX and EDX are off by one
+  from some load on.
+- `sema diff --asm` masks numbers. A function at 99.9% without a difference there has a wrong constant, slot or name.
+- `if (a) return x; if (b) return x; return y;` and `if (a || b) return x; return y;` lay out their blocks differently.
+- `return a && b` gives `mov eax, 1`; through a `bool` variable it gives `mov al, 1`.
+- `spell_points >= cost` and `cost <= spell_points` give `setge` and `setle`.
+- A copy of a struct followed by a new value for one member keeps the first store; a copy member by member drops it.
+- The order of the cases of a `switch` decides which copies the budget still allows, not only the order of the blocks.
+- A destructor is copied without exception states if the unit compiled that destructor before.
+- `for (...; true; ...)` with a `break` gives a loop that is not rotated.
+- A callee can be exact and still wrong: judge an inline function by its callers. `default: __assume(0)` in one left it
+  exact and cost its callers 8 to 10 points.
 
 ## What is not compared
 

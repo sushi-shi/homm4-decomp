@@ -13,6 +13,7 @@
 #include "combat_creature_list.h"
 #include "combat_spell_registration.h"
 #include "combat_spell_single_target.h"
+#include "enum_operators.h"
 #include "external_string.h"
 #include "format_string.h"
 #include "handler.h"
@@ -285,7 +286,7 @@ bool t_divine_intervention::cast_on(t_counted_ptr<t_combat_creature> caster, t_c
 	}
 	if (target->get_wounds() > 0 || target->get_number() == 0)
 	{
-		if (target->get_const_hero() == 0)
+		if (target->get_hero() == 0)
 			target->heal(power);
 		else
 		{
@@ -325,15 +326,12 @@ double t_divine_intervention::ai_weight(t_combat_creature const& target) const
 	double       value = target.get_ai_value_per_hit() * power;
 	t_spell_list spells;
 
-	for (int i = 0; i < k_spell_count; i++)
+	for (t_spell spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 	{
-		t_spell spell = static_cast<t_spell>(i);
-
 		if (target.is_active(spell) && is_curse(spell))
 			spells.push_back(spell);
 	}
-	value += get_cancel_value(m_battlefield, target, spells);
-	return value;
+	return value + get_cancel_value(m_battlefield, target, spells);
 }
 
 double t_divine_intervention::get_cancel_weight(t_combat_creature const&) const
@@ -797,14 +795,15 @@ double t_spell_necromancy_ward::ai_weight(t_combat_creature const& target) const
 	if (get_approximate_battle_length(m_battlefield) < 2)
 		return 0.0;
 
-	t_combat_creature_list::iterator iterator = m_battlefield.creatures_begin();
-	t_combat_creature_list::iterator end = m_battlefield.creatures_end();
+	t_battlefield&                   battlefield = m_battlefield;
+	t_combat_creature_list::iterator iterator = battlefield.creatures_begin();
+	t_combat_creature_list::iterator end = battlefield.creatures_end();
 	double                           friendly_value = 0.0;
 	double                           enemy_value = 0.0;
 	int                              bodies = target.get_salvageable_bodies();
 	double                           maximum = target.get_hit_points() * target.get_ai_value_per_hit() * bodies;
 
-	for (; iterator != end; iterator++)
+	for (; iterator != end; ++iterator)
 	{
 		t_combat_creature const& creature = **iterator;
 

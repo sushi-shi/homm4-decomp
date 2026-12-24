@@ -25,6 +25,8 @@
 
 #include "va.h"
 
+#include <assert.h>
+
 namespace
 {
 	int const k_price = 2000;
@@ -51,7 +53,7 @@ void t_magic_university::activate_trigger(t_army* army, t_adv_map_point const& p
 {
 	std::vector<t_hero*> heroes;
 	t_creature_array*    creatures = &army->get_creatures();
-	std::string          name;
+	std::string          name; // Dead in retail (never used)
 	t_hero*              hero;
 	int                  i;
 
@@ -134,6 +136,9 @@ VA(0x00766830, 0x244)
 void t_magic_university::set_available_skills()
 {
 	t_adventure_map* map = get_map();
+
+	assert(map != 0);
+
 	t_skill_set      used_skills;
 	t_skill_set      skills = m_allowed_skills & map->get_allowed_skills();
 	t_skill_set      preferred_skills = m_preferred_skills;

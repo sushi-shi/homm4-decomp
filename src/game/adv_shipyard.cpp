@@ -198,13 +198,16 @@ bool t_adv_shipyard::find_new_ship_position(t_adv_map_point& result) const
 	rect.top_left.column = position.column - k_ship_distance;
 	rect.bottom_right.row = position.row;
 	rect.bottom_right.column = position.column + size.column;
-	return ::find_new_ship_position(m_map, result, rect);
+	if (::find_new_ship_position(m_map, result, rect))
+		return true;
+	return false;
 }
 
 VA(0x0046a960, 0xd)
 void t_adv_shipyard::read_postplacement(t_adventure_map& map)
 {
 	map.add_shipyard(*this);
+	t_owned_scriptable_adv_object::read_postplacement(map);
 }
 
 VA(0x0046a970, 0x28)

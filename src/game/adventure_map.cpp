@@ -663,7 +663,7 @@ void t_adventure_map::initialize(int size, int level_count, int terrain_random_s
 	m_teleporter_exits.resize(k_gateway_type_count);
 	m_obelisk_completed.reset();
 	m_obelisk_treasures_placed.reset();
-	m_whirlpools.clear();
+	m_used_names.clear();
 	m_artifact_importance.clear();
 	m_spell_importance.clear();
 	m_unknown_6b4.clear();
@@ -1080,6 +1080,7 @@ bool t_adventure_map::read_obelisk_data_from_map(std::streambuf& stream, t_map_h
 	return true;
 }
 
+// Not exact: the frame has 12 bytes more, as without the block for max_level. The 2002 build had no such variable.
 VA(0x004d0530, 0x215)
 bool t_adventure_map::read_player_data_body_from_map(std::streambuf& stream, t_map_header const& header)
 {
@@ -2760,7 +2761,7 @@ void t_adventure_map::display_path(t_adventure_path const& path, int movement)
 			next_direction = direction = k_direction_count;
 		else
 			next_direction = path[count - 1].direction;
-		if (point.unknown_2c > movement)
+		if (point.move_cost > movement)
 			color = k_path_arrow_red;
 		else
 			color = get_adv_tile(point).is_dangerous(point.on_bridge) ? k_path_arrow_yellow : k_path_arrow_green;
@@ -3299,11 +3300,10 @@ t_artifact_type t_adventure_map::get_random_artifact(t_artifact_type const* arti
 		}
 	}
 
-	int index = random(count);
-
+	count = random(count);
 	for (i = 0; i < artifact_count; i++)
 	{
-		if (!m_used_artifacts[artifacts[i]] && --index < 0)
+		if (!m_used_artifacts[artifacts[i]] && --count < 0)
 			break;
 	}
 	m_used_artifacts.set(artifacts[i]);
@@ -3368,46 +3368,48 @@ std::string t_adventure_map::get_random_name(t_qualified_adv_object_type const& 
 
 	if (index == -1)
 		return "";
-
-	t_string_vector const& names = get_random_name_list(index);
-
-	if (m_used_names.size() <= index)
-		m_used_names.resize(index + 1);
-
-	t_bool_array& used = m_used_names[index];
-
-	assert(used.size() == 0 || used.size() == names.size());
-	if (used.size() < names.size())
-		used.resize(names.size());
-
-	t_bool_array::iterator i;
-	int                    count = 0;
-
-	for (i = used.begin(); i != used.end(); i++)
+	else
 	{
-		if (!*i)
-			count++;
-	}
-	if (count == 0)
-	{
+		t_string_vector const& names = get_random_name_list(index);
+
+		if (m_used_names.size() <= index)
+			m_used_names.resize(index + 1);
+
+		t_bool_array& used = m_used_names[index];
+
+		assert(used.size() == 0 || used.size() == names.size());
+		if (used.size() < names.size())
+			used.resize(names.size());
+
+		t_bool_array::iterator i;
+		int                    count = 0;
+
 		for (i = used.begin(); i != used.end(); i++)
-			*i = false;
-		count = used.size();
-	}
-
-	int                             number = random(1, count);
-	t_string_vector::const_iterator name = names.begin();
-
-	for (i = used.begin(); i != used.end(); i++, name++)
-	{
-		if (!*i && --number == 0)
 		{
-			*i = true;
-			return *name;
+			if (!*i)
+				count++;
 		}
+		if (count == 0)
+		{
+			for (i = used.begin(); i != used.end(); i++)
+				*i = false;
+			count = used.size();
+		}
+
+		int                             number = random(1, count);
+		t_string_vector::const_iterator name = names.begin();
+
+		for (i = used.begin(); i != used.end(); i++, name++)
+		{
+			if (!*i && --number == 0)
+			{
+				*i = true;
+				return *name;
+			}
+		}
+		assert(false);
+		return get_string(type, "name");
 	}
-	assert(false);
-	return get_string(type, "name");
 }
 
 VA(0x004da1c0, 0x18d)
@@ -5137,6 +5139,19 @@ void t_adventure_map::rebuild_shroud_transitions(int team)
 	}
 }
 
+// The game has only the copy in read_shroud_transition_maps.
+// Evidence: the function of this name in the 2002 build has these calls and this loop, with the other function in it.
+void t_adventure_map::rebuild_shroud_transitions()
+{
+	create_shroud_transition_maps();
+	for (int team = 0; team < k_player_color_count; team++)
+	{
+		if (m_shroud_transition_maps[team].get() == 0)
+			continue;
+		rebuild_shroud_transitions(team);
+	}
+}
+
 // After a player has changed between a human and the computer.
 VA(0x004e1980, 0x206)
 void t_adventure_map::update_shroud_transition_maps()
@@ -5217,22 +5232,15 @@ bool t_adventure_map::write_shroud_transition_maps(std::streambuf& stream) const
 VA(0x004e1e40, 0x4fb)
 bool t_adventure_map::read_shroud_transition_maps(std::streambuf& stream, int version)
 {
-	int team;
-
 	if (version < 17)
 	{
-		create_shroud_transition_maps();
-		for (team = 0; team < k_player_color_count; team++)
-		{
-			if (m_shroud_transition_maps[team].get() != 0)
-				rebuild_shroud_transitions(team);
-		}
+		rebuild_shroud_transitions();
 		return true;
 	}
 
 	std::bitset<k_player_color_count> is_present = get_bitset<k_player_color_count>(stream);
 
-	for (team = 0; team < k_player_color_count; team++)
+	for (int team = 0; team < k_player_color_count; team++)
 	{
 		if (!is_present[team])
 			continue;
@@ -5748,12 +5756,9 @@ void t_adventure_map::update_event_buffer()
 			first_tick = (*i)->get_last_event_tick();
 	}
 
-	std::list<t_counted_ptr<t_adventure_event_base> >::iterator event;
 	std::list<t_counted_ptr<t_adventure_event_base> >::iterator first = m_events.begin();
-
-	event = first;
-
 	std::list<t_counted_ptr<t_adventure_event_base> >::iterator last = m_events.end();
+	std::list<t_counted_ptr<t_adventure_event_base> >::iterator event = m_events.begin();
 
 	if (event != m_events.end() && (*event)->get_event_tick() >= first_tick)
 		return;
@@ -6026,7 +6031,7 @@ void t_adventure_map::store_carry_out_data()
 
 		for (; i != end; i++)
 		{
-			t_creature_stack& stack = **i;
+			t_creature_stack const& stack = **i;
 
 			if (stack.get_hero() != 0)
 			{

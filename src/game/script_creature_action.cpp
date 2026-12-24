@@ -125,9 +125,7 @@ void t_script_give_creatures::do_action(t_creature_array*                       
 			can_add = true;
 	}
 	if (can_add)
-	{
 		army->add(get_creature_type(), get_quantity(), -1);
-	}
 	else
 	{
 		if (army->get_owner() != 0 && army->get_owner()->is_computer())
@@ -136,9 +134,7 @@ void t_script_give_creatures::do_action(t_creature_array*                       
 		t_counted_object* object = dynamic_cast<t_counted_object*>(army);
 
 		if (object != 0)
-		{
 			context->set_army(object);
-		}
 		else
 		{
 			t_creature_array creatures;

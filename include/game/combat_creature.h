@@ -225,7 +225,7 @@ public:
 	void                     change_active_spell_effect();
 	void                     change_morale(int amount)
 	{
-		m_morale_bonus += amount;
+		m_morale += amount;
 	}
 	void                     change_spell_points(int amount);
 	bool                     check_cowardice(t_combat_creature const& target) const;
@@ -414,19 +414,6 @@ public:
 		return m_got_good_luck;
 	}
 	bool                     got_good_morale() const;
-	int                      get_area_attack_radius() const // in parts of a cell; the name is a guess
-	{
-		switch (get_creature_type())
-		{
-		case k_creature_catapult:
-			return 128;
-		case k_creature_none:
-		case k_creature_cyclops:
-		case k_creature_gargantuan:
-			return 80;
-		}
-		return 0;
-	}
 	bool                     has_area_effect_attack() const;
 	bool                     has_damage_spells() const;
 	bool                     has_leeched() const

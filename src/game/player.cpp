@@ -915,6 +915,7 @@ void t_player::ai_start_turn(t_adventure_map& map)
 
 			t_creature_type          creature = get_traits(type, building).creature;
 			t_creature_traits const& traits = get_traits(creature);
+			// Retail bug: the bonus is at most 50 percent, so the division gives 0 and the computer does not count a noble.
 			float                    factor = 1.0f + town.get_nobility_bonus() / 100;
 
 			if (town.has(k_building_breeding_pit))
@@ -1127,7 +1128,7 @@ void t_player::ai_calculate_artifact_values(t_creature_array const& army, int* c
 	}
 }
 
-// Folded with t_combat_object_base::is_permanent (0x0040f390).
+// Evidence: folded with t_combat_object_base::is_permanent (0x0040f390).
 unsigned char t_player::get_building_delay() const
 {
 	return 1;

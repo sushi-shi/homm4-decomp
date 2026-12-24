@@ -130,12 +130,17 @@ namespace
 		t_cached_ptr<t_table>    table = cache.get();
 		t_table::iterator        row;
 
-		for (row = table->begin() + 2; row != table->end(); row++)
+		row = table->begin();
+		row++;
+		row++;
+		for (; row != table->end(); row++)
 		{
-			if ((*row).begin()[k_column_keyword].size() == 0)
+			t_string_vector const& cells = *row;
+
+			if (cells[k_column_keyword].size() == 0)
 				continue;
 
-			t_creature_bank_type type = get_creature_bank_type((*row).begin()[k_column_keyword]);
+			t_creature_bank_type type = get_creature_bank_type(cells[k_column_keyword]);
 			int                  i;
 
 			if (type < 0)
@@ -145,25 +150,24 @@ namespace
 
 			for (i = 0; i < k_creature_kinds; i++)
 			{
-				int             column = i * k_columns_of_creature;
-				t_creature_type creature = get_creature((*row).begin()[k_column_creatures + column + 2]);
+				t_creature_type creature = get_creature(cells[k_column_creatures + i * k_columns_of_creature + 2]);
 
 				if (creature == k_creature_none)
 					continue;
 				traits.creatures.push_back(creature);
-				traits.counts.push_back(atoi((*row).begin()[k_column_creatures + column].c_str()));
-				traits.growth.push_back(atof((*row).begin()[k_column_creatures + column + 1].c_str()) * k_growth_scale);
+				traits.counts.push_back(atoi(cells[k_column_creatures + i * k_columns_of_creature].c_str()));
+				traits.growth.push_back(atof(cells[k_column_creatures + i * k_columns_of_creature + 1].c_str()) * k_growth_scale);
 			}
 			for (i = 0; i < k_material_count; i++)
 			{
-				traits.start_materials[i] = atoi((*row).begin()[k_column_start_materials + i].c_str());
-				traits.growth_materials[i] = atoi((*row).begin()[k_column_growth_materials + i].c_str());
+				traits.start_materials[i] = atoi(cells[k_column_start_materials + i].c_str());
+				traits.growth_materials[i] = atoi(cells[k_column_growth_materials + i].c_str());
 			}
-			traits.start_artifacts = atoi((*row).begin()[k_column_start_artifacts].c_str());
-			traits.growth_artifacts = atoi((*row).begin()[k_column_growth_artifacts].c_str());
+			traits.start_artifacts = atoi(cells[k_column_start_artifacts].c_str());
+			traits.growth_artifacts = atoi(cells[k_column_growth_artifacts].c_str());
 
-			int parchments = atoi((*row).begin()[k_column_parchments].c_str());
-			int scrolls = atoi((*row).begin()[k_column_scrolls].c_str());
+			int parchments = atoi(cells[k_column_parchments].c_str());
+			int scrolls = atoi(cells[k_column_scrolls].c_str());
 
 			traits.maximum[k_reward_parchment_1] = parchments;
 			traits.maximum[k_reward_parchment_2] = parchments;
@@ -175,12 +179,12 @@ namespace
 			traits.maximum[k_reward_scroll_3] = scrolls;
 			traits.maximum[k_reward_scroll_4] = scrolls;
 			traits.maximum[k_reward_scroll_5] = scrolls;
-			traits.maximum[k_reward_potion] = atoi((*row).begin()[k_column_potions].c_str());
-			traits.maximum[k_reward_item] = atoi((*row).begin()[k_column_items].c_str());
-			traits.maximum[k_reward_treasure] = atoi((*row).begin()[k_column_treasures].c_str());
-			traits.maximum[k_reward_minor] = atoi((*row).begin()[k_column_minors].c_str());
-			traits.maximum[k_reward_major] = atoi((*row).begin()[k_column_majors].c_str());
-			traits.maximum_artifacts = atoi((*row).begin()[k_column_artifacts].c_str());
+			traits.maximum[k_reward_potion] = atoi(cells[k_column_potions].c_str());
+			traits.maximum[k_reward_item] = atoi(cells[k_column_items].c_str());
+			traits.maximum[k_reward_treasure] = atoi(cells[k_column_treasures].c_str());
+			traits.maximum[k_reward_minor] = atoi(cells[k_column_minors].c_str());
+			traits.maximum[k_reward_major] = atoi(cells[k_column_majors].c_str());
+			traits.maximum_artifacts = atoi(cells[k_column_artifacts].c_str());
 
 			int experience = 0;
 

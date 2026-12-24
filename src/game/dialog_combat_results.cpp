@@ -147,7 +147,7 @@ static void set_creature(t_bitmap_layer_cache_window* window, t_abstract_creatur
 
 	portrait = creature->get_portrait(size, living);
 	window->set_bitmap(portrait, false);
-	window->set_right_click_text(creature->get_name(false, -1));
+	window->set_help_balloon_text(creature->get_name(false, -1));
 }
 
 VA(0x006aa620, 0x841)
@@ -156,7 +156,7 @@ void t_combat_results_dialog::create_icons()
 	t_screen_point               origin(0, 0);
 	t_screen_rect                rect;
 	t_bitmap_layer*              layer;
-	t_bitmap_layer_window*       window;
+	t_window*                    window;
 	t_bitmap_layer_cache_window* portrait;
 	t_creature_select_window*    creatures;
 	bool                         winner = false;

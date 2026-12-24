@@ -45,7 +45,9 @@ unsigned short t_caravan_memory_cache::get_version() const
 
 inline bool t_caravan_memory_cache::read(std::streambuf& stream)
 {
-	if (get<bool>(stream))
+	bool has_data = get<bool>(stream);
+
+	if (has_data)
 	{
 		m_data = new t_memory_buffer_counted(200);
 		if (!m_data->read(stream))

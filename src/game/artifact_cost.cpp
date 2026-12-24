@@ -15,10 +15,7 @@ namespace
 	class t_cost_visitor : public t_artifact_effect_visitor
 	{
 	public:
-		t_cost_visitor(int cost)
-			: m_cost(cost)
-		{
-		}
+		t_cost_visitor(int cost);
 
 		virtual bool visit_spell(t_artifact_prop::t_single_spell& effect);
 
@@ -30,6 +27,13 @@ namespace
 	private:
 		int m_cost;
 	};
+
+	// Evidence: the virtual members that the compiler makes stand in front of visit_spell, so the constructor stood there. It is
+	// expanded everywhere.
+	t_cost_visitor::t_cost_visitor(int cost)
+		: m_cost(cost)
+	{
+	}
 
 	VA(0x005486e0, 0x2e)
 	bool t_cost_visitor::visit_spell(t_artifact_prop::t_single_spell& effect)

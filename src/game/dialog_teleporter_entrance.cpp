@@ -24,7 +24,7 @@
 namespace
 {
 t_bitmap_group_cache k_teleporter_bitmaps("dialog.teleporter");
-t_bitmap_group_cache k_teleporter_icons("icons.teleporter"); // not used, but the original constructs it
+t_bitmap_group_cache k_teleporter_icons("icons.teleporter"); // Dead in retail (never used)
 } // namespace
 
 int const k_exits_shown = 3;
@@ -78,7 +78,7 @@ t_dialog_teleporter_entrance::t_dialog_teleporter_entrance(t_adventure_frame* fr
 {
 }
 
-// Still open: the constructor of the unused handler, which the original copies; its budget is one unit larger.
+// Evidence: not exact, the original copies the constructor of the unused handler; its budget is one unit larger.
 VA(0x006f89e0, 0x1706)
 void t_dialog_teleporter_entrance::init_dialog(t_level_map_point_2d_list exits, std::vector<std::string> names, int selected,
                                                std::string const& title, std::string const& text)
@@ -92,7 +92,7 @@ void t_dialog_teleporter_entrance::init_dialog(t_level_map_point_2d_list exits, 
 	t_text_window*          text_window;
 	t_window*               window;
 	t_adventure_map*        map = m_frame->get_map();
-	t_adventure_map_window* map_window = map->get_map_window(); // not used, but the original has the call
+	t_adventure_map_window* map_window = map->get_map_window(); // Dead in retail (never used)
 	t_help_block const&     help = get_help_block("shared");
 
 	m_first_exit = 0;
@@ -146,7 +146,7 @@ void t_dialog_teleporter_entrance::init_dialog(t_level_map_point_2d_list exits, 
 
 	if (exits.size() > k_exits_shown)
 	{
-		t_handler_2<t_scrollbar*, int> handler; // not used, but the original releases its pointer at the end
+		t_handler_2<t_scrollbar*, int> handler; // Dead in retail (never used)
 
 		rect = m_bitmaps->find("slide_bar")->get_rect();
 		m_scrollbar = new t_scrollbar(rect.top_left(), rect.height(), this, 0, 0, true);

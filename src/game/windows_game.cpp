@@ -737,7 +737,6 @@ static void create_back_buffer()
 		g_back_buffer = 0;
 }
 
-
 static void change_frame_size(int width, int height)
 {
 	if (g_back_buffer == 0)
@@ -771,48 +770,49 @@ static void handle_size(int type, int width, int height)
 }
 
 DATA(0x00a877c8)
-static t_key_code_pair k_key_codes[] = { { VK_BACK, k_key_backspace },
-	                                           { VK_TAB, k_key_tab },
-	                                           { VK_RETURN, k_key_enter },
-	                                           { VK_ESCAPE, k_key_escape },
-	                                           { VK_PRIOR, k_key_page_up },
-	                                           { VK_NEXT, k_key_page_down },
-	                                           { VK_END, k_key_end },
-	                                           { VK_HOME, k_key_home },
-	                                           { VK_LEFT, k_key_left },
-	                                           { VK_UP, k_key_up },
-	                                           { VK_RIGHT, k_key_right },
-	                                           { VK_DOWN, k_key_down },
-	                                           { VK_INSERT, k_key_insert },
-	                                           { VK_DELETE, k_key_delete },
-	                                           { VK_NUMPAD0, k_keypad_0 },
-	                                           { VK_NUMPAD1, k_keypad_1 },
-	                                           { VK_NUMPAD2, k_keypad_2 },
-	                                           { VK_NUMPAD3, k_keypad_3 },
-	                                           { VK_NUMPAD4, k_keypad_4 },
-	                                           { VK_NUMPAD5, k_keypad_5 },
-	                                           { VK_NUMPAD6, k_keypad_6 },
-	                                           { VK_NUMPAD7, k_keypad_7 },
-	                                           { VK_NUMPAD8, k_keypad_8 },
-	                                           { VK_NUMPAD9, k_keypad_9 },
-	                                           { VK_MULTIPLY, k_keypad_multiply },
-	                                           { VK_ADD, k_keypad_add },
-	                                           { VK_SUBTRACT, k_keypad_subtract },
-	                                           { VK_DECIMAL, k_keypad_decimal },
-	                                           { VK_DIVIDE, k_keypad_divide },
-	                                           { VK_F1, k_key_f1 },
-	                                           { VK_F2, k_key_f2 },
-	                                           { VK_F3, k_key_f3 },
-	                                           { VK_F4, k_key_f4 },
-	                                           { VK_F5, k_key_f5 },
-	                                           { VK_F6, k_key_f6 },
-	                                           { VK_F7, k_key_f7 },
-	                                           { VK_F8, k_key_f8 },
-	                                           { VK_F9, k_key_f9 },
-	                                           { VK_F10, k_key_f10 },
-	                                           { VK_F11, k_key_f11 },
-	                                           { VK_F12, k_key_f12 } };
-
+static t_key_code_pair k_key_codes[] = {
+	{ VK_BACK, k_key_backspace },
+	{ VK_TAB, k_key_tab },
+	{ VK_RETURN, k_key_enter },
+	{ VK_ESCAPE, k_key_escape },
+	{ VK_PRIOR, k_key_page_up },
+	{ VK_NEXT, k_key_page_down },
+	{ VK_END, k_key_end },
+	{ VK_HOME, k_key_home },
+	{ VK_LEFT, k_key_left },
+	{ VK_UP, k_key_up },
+	{ VK_RIGHT, k_key_right },
+	{ VK_DOWN, k_key_down },
+	{ VK_INSERT, k_key_insert },
+	{ VK_DELETE, k_key_delete },
+	{ VK_NUMPAD0, k_keypad_0 },
+	{ VK_NUMPAD1, k_keypad_1 },
+	{ VK_NUMPAD2, k_keypad_2 },
+	{ VK_NUMPAD3, k_keypad_3 },
+	{ VK_NUMPAD4, k_keypad_4 },
+	{ VK_NUMPAD5, k_keypad_5 },
+	{ VK_NUMPAD6, k_keypad_6 },
+	{ VK_NUMPAD7, k_keypad_7 },
+	{ VK_NUMPAD8, k_keypad_8 },
+	{ VK_NUMPAD9, k_keypad_9 },
+	{ VK_MULTIPLY, k_keypad_multiply },
+	{ VK_ADD, k_keypad_add },
+	{ VK_SUBTRACT, k_keypad_subtract },
+	{ VK_DECIMAL, k_keypad_decimal },
+	{ VK_DIVIDE, k_keypad_divide },
+	{ VK_F1, k_key_f1 },
+	{ VK_F2, k_key_f2 },
+	{ VK_F3, k_key_f3 },
+	{ VK_F4, k_key_f4 },
+	{ VK_F5, k_key_f5 },
+	{ VK_F6, k_key_f6 },
+	{ VK_F7, k_key_f7 },
+	{ VK_F8, k_key_f8 },
+	{ VK_F9, k_key_f9 },
+	{ VK_F10, k_key_f10 },
+	{ VK_F11, k_key_f11 },
+	{ VK_F12, k_key_f12 }
+};
 
 // Retail bug: the codes from 32 to 127 are taken for those of characters before the table is asked. So minus, point and
 // slash of the number pad come out as the codes 109 to 111 of Windows, which are point and slash here.

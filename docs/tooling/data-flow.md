@@ -54,7 +54,8 @@ The order of the functions is compared without a link, by `homm4 order`:
 ```
 
 What the cleanup reads, `homm4 debt`: one line for each kind of thing that a reconstruction leaves in the source and its authors
-would not have written. No step reads its result.
+would not have written. `homm4 build --fast` asks it for the few kinds that move the inliner and prints a line for a unit that has a
+place without a review.
 
 ```
  src/  include/ ---------- scan, with libclang --> debt/UNIT.json
@@ -102,7 +103,9 @@ And what `homm4 vc6` makes to look into the compiler ([its documents](../vc6/REA
 - **`sema shape` ends in text.** It compares our source with the debug build of October 2002, and nothing reads its result
   or the objects in `debug/`. `homm4 build` does not make them.
   `--helpers` turns it into the search for lost helpers: which inline functions a unit used first in 2002 (`lost`), which only ours
-  calls that early (`extra`), and which of its functions have fewer calls than there. One of those has the helper written out.
+  calls that early (`extra`), and which of its functions have fewer calls than there (`calls`). One of those has the helper written
+  out. `called` is a helper that our unit calls but keeps in a source file, `absent` an ordinary function that ours lacks. `name` is one
+  of ours that stands in 2002 under another name: class, signature and calls agree.
 - **`vc6` ends in text too.** The objects of the copied compiler are compared with those of the untouched one and
   deleted; none of them reaches `objdiff/`. `vc6 predict-inline` also reads our object and `raw/`, as `sema` does.
 - **`order` ends in text.** A function of ours that stands elsewhere than in the executable was defined in another place, or
@@ -124,6 +127,7 @@ These commands make tracked tables. They are run by hand, with `--write`, when t
  link_view.exe -- census ------------------> functions.tsv  relocs.tsv  runtime-map.tsv
  homm4-symbols -- import-symbols ----------> symbols/*.tsv
  functions.tsv, symbols/*.tsv, relocs -----> link-order --> link-order.tsv
+ unit-names.tsv ---------------------------/
 ```
 
 `homm4 delink` checks the census: every byte of `.text` must lie in exactly one function, piece of padding,

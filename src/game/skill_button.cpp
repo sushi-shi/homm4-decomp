@@ -15,7 +15,7 @@ t_bitmap_group_cache const k_skill_frames("button.skill_frame");
 VA(0x0084d7a0, 0x3f5)
 void create_skill_button(t_button* button, t_skill const& skill, t_cached_ptr<t_bitmap_group> const& frames, bool is_empty)
 {
-	t_cached_ptr<t_bitmap_group> icons;
+	t_cached_ptr<t_bitmap_group> icons; // Dead in retail (never used)
 	t_screen_rect                rect;
 	t_screen_rect                icon_rect;
 	t_bitmap_layer const*        frame;

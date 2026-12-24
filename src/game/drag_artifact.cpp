@@ -69,7 +69,7 @@ t_drag_artifact::~t_drag_artifact()
 {
 	if (m_artifact.get_icon() != k_artifact_none)
 		m_source->restore(m_artifact);
-	m_source->drag_ended();
+	m_source->update();
 }
 
 VA(0x00706b20, 0x163)

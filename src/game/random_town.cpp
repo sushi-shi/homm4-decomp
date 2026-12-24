@@ -61,7 +61,7 @@ bool t_random_town::preplacement(t_adventure_map& map, int player_number)
 		if (alignment != t_linkage_data::k_link_random && alignment != t_linkage_data::k_link_unknown)
 			m_type = t_linkage_data::link_alignment_to_town_type(alignment);
 		else if (get_player_color() == k_player_gray)
-			m_type = static_cast<t_town_type>(random(k_town_type_count));
+			m_type = random(k_town_type_count);
 		else
 			m_type = map.get_player(map.get_player_number(get_player_color())).get_alignment();
 

@@ -328,7 +328,8 @@ bool t_spell_attack_visitor::visit_spell_attack(t_artifact_prop::t_spell_with_at
 	if (!effect.affects(m_ranged))
 		return false;
 
-	std::string text;
+	t_battlefield& battlefield = m_attacker.get_battlefield(); // not used
+	std::string    text;
 
 	text = replace_keywords(k_combat_action_cause_effect, "%spell", get_short_spell_name(effect.get_spell()));
 	cast_and_mirror(&m_attacker, &m_target, effect.get_spell(), text);

@@ -113,7 +113,7 @@ VA(0x005488a0, 0xa9)
 bool t_artifact_effect::read(std::streambuf& stream)
 {
 	m_target = t_artifact_target(get<unsigned char>(stream));
-	get<unsigned char>(stream); // not used
+	get<unsigned char>(stream); // nothing asks for this byte
 	m_amount = get<unsigned long>(stream);
 	return true;
 }
@@ -402,7 +402,7 @@ int t_single_spell::get_level() const
 	return get_spell_level(m_spell);
 }
 
-// The name of the class is certain, that of the function in the visitor is ours.
+// Evidence: the name of the class is certain, that of the function in the visitor is ours.
 VA(0x0054aed0, 0xf)
 bool t_cast_once_in_combat_base::accept(t_artifact_effect_visitor& visitor)
 {

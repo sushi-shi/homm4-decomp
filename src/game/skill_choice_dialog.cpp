@@ -147,8 +147,6 @@ t_skill_choice_dialog::t_skill_choice_dialog(t_hero& hero, t_window* parent, t_a
 
 	// The skills to choose from.
 	std::string            name;
-	t_screen_point         position;
-	t_screen_rect          frame_rect;
 	t_handler_1<t_button*> handler;
 	t_toggle_button*       button;
 	t_screen_point         frame_offset;
@@ -215,7 +213,7 @@ void t_skill_choice_dialog::set_skill_icons(t_skill_mastery const* skills)
 		if (mastery == k_mastery_none)
 			continue;
 
-		int primary = get_primary_skill(skill);
+		t_skill_type primary = get_primary_skill(skill);
 
 		if (rows[primary] == -1)
 		{

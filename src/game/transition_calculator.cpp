@@ -34,8 +34,8 @@ public:
 	t_full_terrain_type(t_terrain_type type, int subtype)
 		: m_type(type), m_subtype(subtype)
 	{
-		assert(type >= 0 && type < k_terrain_count);
-		assert(subtype >= 0 && subtype < get_terrain_subtype_count(type));
+		assert(m_type >= 0 && m_type < k_terrain_count);
+		assert(m_subtype >= 0 && m_subtype < get_terrain_subtype_count(m_type));
 	}
 
 	operator t_terrain_type() const
@@ -312,10 +312,10 @@ public:
 	{
 		memset(m_codes, 0, sizeof(m_codes));
 	}
-	unsigned char& operator[](t_road_type type)
+	unsigned char& operator[](t_road_type index)
 	{
-		assert(type >= 0 && type < k_road_type_count);
-		return m_codes[type];
+		assert(index >= 0 && index < k_road_type_count);
+		return m_codes[index];
 	}
 
 private:
@@ -329,10 +329,10 @@ public:
 	{
 		memset(m_codes, 0, sizeof(m_codes));
 	}
-	unsigned char& operator[](t_tile_visibility type)
+	unsigned char& operator[](t_tile_visibility index)
 	{
-		assert(type >= 0 && type < k_tile_visibility_count);
-		return m_codes[type];
+		assert(index >= 0 && index < k_tile_visibility_count);
+		return m_codes[index];
 	}
 
 private:
@@ -356,12 +356,12 @@ struct t_terrain_transition_traits : public t_terrain_transition_traits_base
 	typedef t_terrain_transition      t_transition;
 	typedef t_full_terrain_type       t_type;
 
-	static t_full_terrain_type get_evaluation_type(int number)
+	static t_full_terrain_type get_evaluation_type(int evaluation_num)
 	{
 		static std::vector<t_full_terrain_type> const& types = get_terrain_evaluation_type_vector();
 
-		assert(number >= 0 && number < types.size());
-		return types[number];
+		assert(evaluation_num >= 0 && evaluation_num < types.size());
+		return types[evaluation_num];
 	}
 	static int get_evaluation_type_count()
 	{
@@ -391,10 +391,10 @@ struct t_road_transition_traits : public t_terrain_transition_traits_base
 	typedef t_road_transition      t_transition;
 	typedef t_road_type            t_type;
 
-	static t_road_type get_evaluation_type(int number)
+	static t_road_type get_evaluation_type(int evaluation_num)
 	{
-		assert(number >= 0 && number < k_road_type_count);
-		return static_cast<t_road_type>(k_road_type_count - 1 - number);
+		assert(evaluation_num >= 0 && evaluation_num < k_road_type_count);
+		return static_cast<t_road_type>(k_road_type_count - 1 - evaluation_num);
 	}
 	static int get_evaluation_type_count()
 	{
@@ -434,11 +434,11 @@ struct t_shroud_tile
 	}
 	t_shroud_tile(t_abstract_adventure_tile const* new_tile, int new_team)
 	{
-		tile = new_tile;
+		tile_ptr = new_tile;
 		team = new_team;
 	}
 
-	t_abstract_adventure_tile const* tile;
+	t_abstract_adventure_tile const* tile_ptr;
 	int                              team;
 };
 
@@ -450,10 +450,10 @@ struct t_shroud_transition_traits
 	typedef t_shroud_transition      t_transition;
 	typedef t_tile_visibility        t_type;
 
-	static t_tile_visibility get_evaluation_type(int number)
+	static t_tile_visibility get_evaluation_type(int evaluation_num)
 	{
-		assert(number >= 0 && number < k_tile_visibility_count);
-		return static_cast<t_tile_visibility>(number);
+		assert(evaluation_num >= 0 && evaluation_num < k_tile_visibility_count);
+		return static_cast<t_tile_visibility>(evaluation_num);
 	}
 	static int get_evaluation_type_count()
 	{
@@ -462,8 +462,8 @@ struct t_shroud_transition_traits
 	static t_shroud_tile get_tile(t_shroud_map const& map, t_level_map_point_2d const& point, t_direction direction);
 	static t_tile_visibility get_type(t_shroud_tile tile)
 	{
-		assert(tile.tile != 0);
-		return tile.tile->get_visibility(tile.team);
+		assert(tile.tile_ptr != 0);
+		return tile.tile_ptr->get_visibility(tile.team);
 	}
 	static t_tile_visibility get_type(t_shroud_transition const& transition)
 	{
@@ -496,6 +496,7 @@ t_shroud_tile t_shroud_transition_traits::get_tile(t_shroud_map const& map, t_le
 	t_level_map_point_2d neighbor = point + get_direction_offset(direction);
 
 	clamp_to_map(map.map, neighbor);
+
 	int team = map.team;
 
 	return t_shroud_tile(&map.map.get_const_tile(neighbor), team);

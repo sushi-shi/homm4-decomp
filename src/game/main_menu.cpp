@@ -426,11 +426,11 @@ void launch_gamespy_arcade()
 	t_game_application::exit(0);
 }
 
-// Not exact: the budget is one inlined call too large behind the replacer, so that we inline an assign.
+// Not exact: the last destructor of `missing` gets 40 too little, so that we call the destructor of a text there.
 VA(0x0076c110, 0x2ad)
 bool check_carryin_data(t_campaign_file_header& header)
 {
-	std::vector<std::string> missing;
+	t_string_vector missing;
 
 	if (!header.has_required_campaigns(missing))
 	{
@@ -438,11 +438,12 @@ bool check_carryin_data(t_campaign_file_header& header)
 
 		replacer.add("%campaign_name", header.get_name());
 		for (std::vector<std::string>::iterator it = missing.begin(); it != missing.end(); it++)
-			replacer.add_to_list("%other_campaigns", it - missing.begin() + 1, *it);
+			replacer.add_to_list("%other_campaigns", std::distance(missing.begin(), it) + 1, *it);
 		ok_dialog(replacer(k_text_carryin_data_not_available), true, "", false);
 		return false;
 	}
-	return true;
+	else
+		return true;
 }
 
 // One person plays, with the first color that a person can have.
@@ -627,7 +628,6 @@ t_main_menu::~t_main_menu()
 }
 
 // GameSpy Arcade starts the game with these arguments.
-// Not exact: the budget for the end of the last empty text is 1 too small.
 VA(0x0076d2b0, 0x700)
 void t_main_menu::process_command_line(t_game_application::t_argument_map const& arguments)
 {
@@ -660,7 +660,8 @@ void t_main_menu::process_command_line(t_game_application::t_argument_map const&
 
 		if (result == 0)
 			return;
-		net_host(result == t_host_game::k_result_new_game);
+		else
+			net_host(result == t_host_game::k_result_new_game);
 	}
 	else if (arguments.find("join") != end)
 	{
@@ -1390,7 +1391,7 @@ public:
 };
 }
 
-// Not exact: four budgets; the end that is never reached was longer.
+// Not exact: five budgets; about 110 tuples fewer in the function itself give all of them.
 VA(0x00772240, 0x5df)
 void t_main_menu::net_join(std::string const& player_name, t_network_address const& address, std::string const& password)
 {
@@ -1448,17 +1449,17 @@ void t_main_menu::net_join(std::string const& player_name, t_network_address con
 				get_network_manager()->terminate();
 				return;
 			}
-			m_message_dialog = new t_basic_dialog(0);
-			m_message_dialog->set_text(k_text_awaiting_state, k_justify_center);
-			m_message_dialog->open(false);
-			m_message_dialog->run_modal(false);
-			m_message_dialog = 0;
-			return;
+			else
+			{
+				m_message_dialog = new t_basic_dialog(0);
+				m_message_dialog->set_text(k_text_awaiting_state, k_justify_center);
+				m_message_dialog->open(false);
+				m_message_dialog->run_modal(false);
+				m_message_dialog = 0;
+				return;
+			}
 		}
 	}
-
-	// Dead in retail (never reached): the exception states show an end with one object, and nothing more of it.
-	ok_dialog(k_text_failed_connection, true, "", false);
 }
 
 VA(0x00772850, 0x8)
@@ -1493,7 +1494,7 @@ void t_main_menu::host_game(bool is_lan)
 	net_host(result == t_host_game::k_result_new_game);
 }
 
-// Not exact: three budgets, and the exits are joined otherwise.
+// Not exact: two budgets, and the shared end of the function stands behind the choice of a saved game.
 VA(0x00772a20, 0xb91)
 void t_main_menu::net_host(bool is_new_game)
 {
@@ -1581,6 +1582,7 @@ void t_main_menu::net_host(bool is_new_game)
 			return;
 		}
 		launch_game(map);
+		return;
 	}
 	else
 	{
@@ -1622,8 +1624,12 @@ void t_main_menu::net_host(bool is_new_game)
 
 		if (map == 0)
 			return;
-		set_loaded_game_players(map, setups);
-		launch_saved_game(map);
+		else
+		{
+			set_loaded_game_players(map, setups);
+			launch_saved_game(map);
+			return;
+		}
 	}
 }
 

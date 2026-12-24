@@ -25,14 +25,6 @@ t_actor_sequence_24::~t_actor_sequence_24()
 }
 
 // Dead in retail (never called).
-t_actor_sequence_24& t_actor_sequence_24::operator=(t_actor_sequence_24 const& other)
-{
-	t_image_sequence_24::operator=(other);
-	m_impl = other.m_impl;
-	return *this;
-}
-
-// Dead in retail (never called).
 void t_actor_sequence_24::add_owner_name(std::string const& name)
 {
 	assert(!name.empty());
@@ -167,4 +159,12 @@ bool t_actor_sequence_24::write(std::streambuf& stream) const
 		return false;
 	}
 	return true;
+}
+
+// Dead in retail (never called).
+t_actor_sequence_24& t_actor_sequence_24::operator=(t_actor_sequence_24 const& other)
+{
+	t_image_sequence_24::operator=(other);
+	m_impl = other.m_impl;
+	return *this;
 }

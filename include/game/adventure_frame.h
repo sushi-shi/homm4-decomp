@@ -154,6 +154,8 @@ public:
 	void                    remove_listener(t_adventure_frame_listener* listener);
 	void                    replay_turn();
 	void                    replay_turn_finish();
+	void                    pause_playback();
+	void                    resume_playback();
 	void                    reset_pathfinder();
 	void                    resize_view(t_screen_rect const& rect);
 	void                    run_army_dialog(t_army* left_army, t_army* right_army, int selected, bool triggers_events,

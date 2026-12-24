@@ -8,6 +8,7 @@
 #include "creature_array_window.h"
 #include "creature_stack.h"
 #include "creature_traits.h"
+#include "enum_operators.h"
 #include "external_string.h"
 #include "font.h"
 #include "format_string.h"
@@ -81,7 +82,7 @@ void t_creature_detail_display::create(t_cached_ptr<t_bitmap_group> bitmaps, t_w
 	m_movement_text = create_text("creature_move", "move_text", k_text_movement, 12);
 	m_spell_points_text = create_text("creature_mana", "mana_text", k_text_spell_points, 12);
 
-	t_screen_point position; // never used
+	t_screen_point position; // Dead in retail (never used)
 
 	layer = bitmaps->find("morale");
 	if (layer == 0)
@@ -146,7 +147,7 @@ void t_creature_detail_display::select_creature(t_creature_array_window* window,
 	}
 
 	t_creature_stack& stack = (*army)[slot];
-	t_hero const*     hero = stack.get_const_hero();
+	t_hero const*     hero = stack.get_hero();
 
 	m_class_text->set_visible(hero != 0);
 	if (hero == 0)
@@ -236,18 +237,19 @@ void t_creature_detail_display::set_skills(t_hero const& hero)
 {
 	std::vector<t_skill> skills;
 	int                  totals[k_primary_skill_count];
+	t_skill_type         type;
 	int                  i;
 	int                  count;
 
 	memset(totals, 0, sizeof(totals));
-	for (i = 0; i < k_skill_type_count; i++)
+	for (type = k_skill_tactics; type < k_skill_type_count; enum_incr(type))
 	{
-		t_skill_mastery mastery = hero.get_skill(t_skill_type(i));
+		t_skill_mastery mastery = hero.get_skill(type);
 
 		if (mastery == k_mastery_none)
 			continue;
-		skills.push_back(t_skill(t_skill_type(i), mastery));
-		totals[get_primary_skill(t_skill_type(i))] += mastery + 1;
+		skills.push_back(t_skill(type, mastery));
+		totals[get_primary_skill(type)] += mastery + 1;
 	}
 	std::sort(skills.begin(), skills.end(), t_sort_by_primary(totals));
 	count = skills.size();

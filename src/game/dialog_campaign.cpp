@@ -128,15 +128,14 @@ t_toggle_button* t_scenario_dialog::add_tab(char const* name, std::string const&
 {
 	t_screen_rect         rect;
 	std::string           base_name = name;
+	t_screen_point        origin;
 	t_help_block const&   help = get_help_block("campaign");
 	t_bitmap_layer const* layer = m_bitmaps->find((base_name + "_pressed").c_str());
 
 	if (layer == 0)
 		return 0;
 	rect = layer->get_rect();
-
-	t_screen_point origin = rect.top_left();
-
+	origin = rect.top_left();
 	rect -= origin;
 	rect.top = 14;
 
@@ -233,13 +232,13 @@ t_screen_point t_scenario_dialog::find_location(std::string const& name) const
 DATA(0x00ab8150)
 static t_external_string const k_text_begin("begin");
 DATA(0x00ab8138)
-static t_external_string const k_text_play_map("play_map"); // not used, but the original constructs it
+static t_external_string const k_text_play_map("play_map"); // Dead in retail (never used)
 
 VA(0x00679530, 0x92d)
 void t_scenario_dialog::create_buttons()
 {
 	t_screen_point      origin;
-	t_screen_rect       rect; // not used, but the build of 2002 constructs it
+	t_screen_rect       rect; // Dead in retail (never used)
 	t_help_block const& shared_help = get_help_block("shared");
 	t_help_block const& help = get_help_block("campaign");
 	t_button*           button;
@@ -273,7 +272,7 @@ void t_scenario_dialog::create_buttons()
 	set_help(pause_button, help, "pause_button");
 }
 
-// Still open: the inliner has 1 to 32 units more for the strings here than in the original.
+// Evidence: not exact, the inliner has 1 to 32 units more for the strings here than in the original.
 VA(0x00679e60, 0xcbd)
 void t_scenario_dialog::create_icons()
 {
@@ -481,7 +480,7 @@ static t_external_string const k_text_carryover("carryover.campaign");
 VA(0x0067c010, 0x447)
 void t_scenario_dialog::create_scenario_details_controls()
 {
-	t_screen_point      origin; // not used, but the build of 2002 constructs it
+	t_screen_point      origin; // Dead in retail (never used)
 	t_help_block const& help = get_help_block("campaign");
 	t_map_header const& map_header = m_header->get_map_header(m_scenario);
 
@@ -676,8 +675,8 @@ VA(0x0067cfc0, 0x39c)
 void t_multi_scenario_dialog::create_buttons()
 {
 	t_screen_point      origin;
-	t_screen_rect       rect; // not used, but the build of 2002 constructs it
-	t_help_block const& shared_help = get_help_block("shared"); // not used, but the original asks for it
+	t_screen_rect       rect; // Dead in retail (never used)
+	t_help_block const& shared_help = get_help_block("shared"); // Dead in retail (never used)
 	t_help_block const& help = get_help_block("campaign");
 
 	if (m_is_prologue && m_scenario == 0)
@@ -697,8 +696,8 @@ void t_multi_scenario_dialog::create_buttons()
 VA(0x0067d360, 0x247)
 void t_multi_scenario_dialog::create_campaign_info_controls()
 {
-	t_screen_point      origin; // not used, but the build of 2002 constructs it
-	t_help_block const& help = get_help_block("campaign"); // not used, but the original asks for it
+	t_screen_point      origin; // Dead in retail (never used)
+	t_help_block const& help = get_help_block("campaign"); // Dead in retail (never used)
 	t_map_header const& map_header = m_multi_header->get_map_header(m_scenario);
 
 	m_campaign_info_window = new t_window(get_client_rect(), k_invisible, this);

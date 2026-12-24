@@ -13,6 +13,7 @@ FUNCTIONS = RETAIL / "functions.tsv"
 RELOCS = RETAIL / "relocs.tsv"
 RUNTIME_MAP = RETAIL / "runtime-map.tsv"
 LINK_ORDER = RETAIL / "link-order.tsv"
+UNIT_NAMES = RETAIL / "unit-names.tsv"
 FOLDS = RETAIL / "folds.tsv"
 BY_HAND = RETAIL / "names.tsv"
 SYMBOLS = ROOT / "config/symbols"
@@ -118,6 +119,12 @@ def link_order() -> list[Unit]:
         if after.start <= before.start:
             raise SystemExit(f"{LINK_ORDER}: {after.unit} does not start behind {before.unit}")
     return units
+
+
+@cache
+def unit_names() -> dict[int, str]:
+    """The start of a unit that no symbol names -> its name."""
+    return {int(row["start"], 16): row["unit"] for row in tsv.read(UNIT_NAMES)}
 
 
 def unit_of(rva: int) -> str:

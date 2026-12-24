@@ -40,6 +40,7 @@
 #include "tile_color_map.h"
 #include "tile_size.h"
 #include "transitions.h"
+#include "uncopyable.h"
 #include "va.h"
 #include "vector_set.h"
 #include "visibility_point.h"
@@ -681,20 +682,19 @@ namespace
 	void wrap_draw_helper(t_abstract_bitmap<unsigned short>& dest, t_screen_point dest_point, t_source const& source,
 	                      t_screen_point source_point, t_screen_point size, t_func func)
 	{
-		int source_width = source.get_width();
-		int source_height = source.get_height();
+		t_screen_point source_size(source.get_width(), source.get_height());
 
-		source_point.x = positive_modulo(source_point.x, source_width);
-		source_point.y = positive_modulo(source_point.y, source_height);
-
-		int source_y = source_point.y;
+		assert(source_size.x > 0);
+		assert(source_size.y > 0);
+		source_point.x = positive_modulo(source_point.x, source_size.x);
+		source_point.y = positive_modulo(source_point.y, source_size.y);
 
 		while (true)
 		{
 			int height = size.y;
 
-			if (height > source_height - source_y)
-				height = source_height - source_y;
+			if (height > source_size.y - source_point.y)
+				height = source_size.y - source_point.y;
 
 			int dest_x = dest_point.x;
 			int width_left = size.x;
@@ -704,9 +704,9 @@ namespace
 			{
 				int width = width_left;
 
-				if (width > source_width - source_x)
-					width = source_width - source_x;
-				func(source, t_screen_rect(source_x, source_y, source_x + width, source_y + height), dest,
+				if (width > source_size.x - source_x)
+					width = source_size.x - source_x;
+				func(source, t_screen_rect(t_screen_point(source_x, source_point.y), t_screen_point(width, height)), dest,
 				     t_screen_point(dest_x, dest_point.y));
 				width_left -= width;
 				if (width_left <= 0)
@@ -718,7 +718,7 @@ namespace
 			if (size.y <= 0)
 				break;
 			dest_point.y += height;
-			source_y = 0;
+			source_point.y = 0;
 		}
 	}
 
@@ -1167,7 +1167,7 @@ namespace
 
 	// One line of pixels.
 	template <class t_pixel>
-	class t_bitmap_1d
+	class t_bitmap_1d : private t_uncopyable
 	{
 	public:
 		t_bitmap_1d(int size)
@@ -3836,7 +3836,7 @@ void t_map_renderer::move_view(t_screen_point const& pos, t_screen_point const& 
 	on_view_moved(impl->m_view_level, impl->m_view_pos, impl->m_view_size);
 	if (size.x > 0 && size.y > 0)
 	{
-		t_shared_ptr<t_abstract_bitmap<unsigned short> > back_buffer = impl->m_back_buffer;
+		t_shared_ptr<t_abstract_bitmap<unsigned short> > back_buffer(impl->m_back_buffer);
 		t_owned_ptr<t_memory_bitmap<unsigned short> >    terrain_buffer(new t_memory_bitmap<unsigned short>(size.x, size.y));
 		t_owned_ptr<t_memory_bitmap<unsigned char> >     shroud_mask;
 
@@ -3956,7 +3956,7 @@ void t_map_renderer::move_view(t_screen_point const& pos, t_screen_point const& 
 		}
 		if (pos.x + size.x > old_pos.x + old_size.x)
 		{
-			new_columns.left = old_pos.x - pos.x + old_size.x;
+			new_columns.left = size.x - ((pos.x + size.x) - (old_pos.x + old_size.x));
 			if (new_columns.left < 0)
 				new_columns.left = 0;
 			new_columns.right = size.x;
@@ -3979,7 +3979,7 @@ void t_map_renderer::move_view(t_screen_point const& pos, t_screen_point const& 
 		}
 		if (pos.y + size.y > old_pos.y + old_size.y)
 		{
-			new_rows.top = old_pos.y - pos.y + old_size.y;
+			new_rows.top = size.y - ((pos.y + size.y) - (old_pos.y + old_size.y));
 			if (new_rows.top < 0)
 				new_rows.top = 0;
 			new_rows.bottom = size.y;

@@ -182,7 +182,7 @@ void t_score_dialog::create_icons()
 	t_cached_ptr<t_bitmap_layer> portrait;
 	t_bitmap_layer const*        layer;
 	t_bitmap_layer_cache_window* window;
-	t_bitmap_layer_window*       layer_window;
+	t_window*                    layer_window;
 
 	layer = m_bitmaps->find("hero_portrait");
 	window = new t_bitmap_layer_cache_window(t_cached_ptr<t_bitmap_layer>(), layer->get_rect().top_left(), this, false);

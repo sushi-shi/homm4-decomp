@@ -334,6 +334,7 @@ t_creature_array_window::t_creature_array_window(t_screen_point const& point, t_
 	t_cached_ptr<t_font>  font = get_font(text_rect.height());
 	int                   i;
 
+	position = t_screen_point(0, 0);
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
 		int                   ring_row = k_ring_places[layout][i].row;

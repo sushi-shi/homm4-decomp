@@ -89,6 +89,20 @@ t_combat_creature::t_combat_creature(t_battlefield& battlefield)
 	initialize();
 }
 
+// Takes over the spells that work on the stack; only the guardian angel stays there.
+void t_combat_creature::transfer_spells(t_creature_stack* stack)
+{
+	for (t_spell spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
+	{
+		if (spell_is(spell, k_spell_property_combat, true) && stack->is_spell_active(spell))
+		{
+			set_spell(spell, t_combat_action_message(), get_spell_power(spell, -1), k_spell_source_cast);
+			if (spell != k_spell_guardian_angel)
+				stack->set_spell(spell, false);
+		}
+	}
+}
+
 VA(0x005eb4a0, 0x73d)
 t_combat_creature::t_combat_creature(t_battlefield& battlefield, t_creature_stack* stack, int place, t_creature_array const* army,
                                      double scale, bool defender)
@@ -99,16 +113,7 @@ t_combat_creature::t_combat_creature(t_battlefield& battlefield, t_creature_stac
 	m_wounds = stack->get_wounds();
 	m_defense_skill_bonus[0] = stack->get_defense_bonus(false);
 	m_defense_skill_bonus[1] = stack->get_defense_bonus(true);
-
-	for (t_spell spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
-	{
-		if (spell_is(spell, k_spell_property_combat, true) && stack->is_spell_active(spell))
-		{
-			set_spell(spell, t_combat_action_message(), get_spell_power(spell, -1), k_spell_source_cast);
-			if (spell != k_spell_guardian_angel)
-				stack->set_spell(spell, false);
-		}
-	}
+	transfer_spells(stack);
 	m_creature_id = m_battlefield.get_new_battlefield_id();
 	m_morale = stack->get_morale();
 	if (army != 0)
@@ -120,8 +125,8 @@ t_combat_creature::t_combat_creature(t_battlefield& battlefield, t_creature_stac
 		m_abilities[ability] = value;
 		m_own_abilities[ability] = value;
 	}
-	if (has_ability(k_ability_spell_vulnerability))
-		set_spell(k_spell_steal_enchantment, t_combat_action_message(), 0, k_spell_source_artifact);
+	if (has_ability(k_ability_stone_skin))
+		set_spell(k_spell_stoneskin, t_combat_action_message(), 0, k_spell_source_artifact);
 	if (stack->has_ability(k_ability_block))
 		m_block_chance = 30;
 	check_artifacts(*this);
@@ -144,7 +149,7 @@ t_combat_creature::t_combat_creature(t_battlefield& battlefield, t_creature_stac
 	}
 	else
 	{
-		for (spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
+		for (t_spell spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 		{
 			if (!is_single_target(spell))
 				continue;
@@ -173,7 +178,10 @@ t_combat_creature::t_combat_creature(t_battlefield& battlefield, t_creature_stac
 		set_current_action(k_combat_actor_action_base_frame, 0);
 	else
 		set_current_action(k_combat_actor_action_wait, 0);
-	set_current_direction(defender ? k_direction_southwest : k_direction_northeast);
+	if (defender)
+		set_current_direction(k_direction_southwest);
+	else
+		set_current_direction(k_direction_northeast);
 	label = new t_combat_label(*this, color, scale);
 	m_morale_roll = m_battlefield.get_random(0, m_creature_id, k_combat_random_morale) % 10;
 	m_got_good_morale = false;
@@ -805,8 +813,7 @@ void t_combat_creature::set_animation(t_combat_actor_action_id action, t_directi
 
 	if (action == k_combat_actor_action_wait)
 	{
-		if (get_number() != 0)
-			set_animation(action, get_wait_direction(m_current_direction), t_handler_1<t_combat_creature&>());
+		set_wait_animation();
 		return;
 	}
 	if (action != k_combat_actor_action_fidget)
@@ -2050,13 +2057,15 @@ void t_combat_creature::check_influences()
 	}
 	for (spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 	{
-		if (m_spell_effects[spell].is_active && m_spell_effects[spell].sources[k_spell_source_influence] && !spells[spell])
+		t_spell_effect& effect = m_spell_effects[spell];
+
+		if (effect.is_active && effect.sources[k_spell_source_influence] && !spells[spell])
 		{
-			m_spell_effects[spell].sources[k_spell_source_influence] = false;
-			if (!m_spell_effects[spell].sources[k_spell_source_cast] && !m_spell_effects[spell].sources[k_spell_source_artifact])
+			effect.sources[k_spell_source_influence] = false;
+			if (!effect.sources[k_spell_source_cast] && !effect.sources[k_spell_source_artifact])
 				clear_spell(spell, t_combat_action_message());
 		}
-		if (!m_spell_effects[spell].is_active && spells[spell])
+		if (!effect.is_active && spells[spell])
 			set_spell(spell, t_combat_action_message(), 0, k_spell_source_influence);
 	}
 	m_defense_bonus += defense;
@@ -2108,8 +2117,8 @@ int t_combat_creature::get_edge_distance(t_combat_object_base const& object, t_m
 	int length = sqrt(delta.row + delta.column) + 0.5;
 
 	length -= get_footprint_size() << 3;
-	length += 8 - (object.get_footprint_size() << 3);
-	return length >> 4;
+	length -= object.get_footprint_size() << 3;
+	return (length + 8) >> 4;
 }
 
 static bool check_water(t_combat_creature const& creature)
@@ -2118,17 +2127,21 @@ static bool check_water(t_combat_creature const& creature)
 	t_combat_footprint const& footprint = creature.get_footprint();
 	t_map_point_2d            position = creature.get_cell_position();
 	int                       size = footprint.get_size();
-	bool const*               cell = footprint[0];
+	bool const*               cell = footprint.get();
+	t_map_point_2d            offset;
+	t_map_point_2d            point;
 
-	for (int row = 0; row < size; row++)
+	for (offset.row = 0; offset.row < size; offset.row++)
 	{
-		for (int column = 0; column < size; column++)
+		for (offset.column = 0; offset.column < size; offset.column++)
 		{
 			if (*cell++)
 			{
-				t_battlefield_cell const& battlefield_cell = battlefield.get_cell(position + t_map_point_2d(row, column));
+				point = position + offset;
 
-				if (battlefield_cell.is_quicksand() || battlefield_cell.get_terrain_type() == k_terrain_water)
+				t_battlefield_cell const& battlefield_cell = battlefield.get_cell(point);
+
+				if (battlefield_cell.is_quicksand() || battlefield_cell.get_terrain_type() == k_terrain_river)
 					return true;
 			}
 		}
@@ -2142,15 +2155,19 @@ static bool check_brush_bonus(t_combat_creature const& creature)
 	t_combat_footprint const& footprint = creature.get_footprint();
 	t_map_point_2d            position = creature.get_cell_position();
 	int                       size = footprint.get_size();
-	bool const*               cell = footprint[0];
+	bool const*               cell = footprint.get();
+	t_map_point_2d            offset;
+	t_map_point_2d            point;
 
-	for (int row = 0; row < size; row++)
+	for (offset.row = 0; offset.row < size; offset.row++)
 	{
-		for (int column = 0; column < size; column++)
+		for (offset.column = 0; offset.column < size; offset.column++)
 		{
 			if (*cell++)
 			{
-				t_battlefield_cell const& battlefield_cell = battlefield.get_cell(position + t_map_point_2d(row, column));
+				point = position + offset;
+
+				t_battlefield_cell const& battlefield_cell = battlefield.get_cell(point);
 
 				if (battlefield_cell.has_brush() && creature.is_native_terrain(battlefield_cell.get_terrain_type()))
 					return true;
@@ -2267,14 +2284,16 @@ int t_combat_creature::get_spell_chance(t_combat_creature const& target, t_spell
 {
 	if (!can_affect(*this, spell, target))
 		return 0;
-	if (can_resist(spell) || (can_resist_if_enemy(spell) && target.controlled_by(false) != controlled_by(false)))
+	if ((can_resist(spell) || (can_resist_if_enemy(spell) && controlled_by(false) != target.controlled_by(false)))
+	    && !has_ability(k_ability_ignore_magic_resistance))
 	{
-		if (!has_ability(k_ability_ignore_magic_resistance))
-		{
-			if (has_ability(k_ability_ignore_wards))
-				return 100 - target.get_magic_resistance(k_spell_none);
-			return 100 - target.get_magic_resistance(spell);
-		}
+		int chance;
+
+		if (has_ability(k_ability_ignore_wards))
+			chance = 100 - target.get_magic_resistance(k_spell_none);
+		else
+			chance = 100 - target.get_magic_resistance(spell);
+		return chance;
 	}
 	return 100;
 }
@@ -2357,7 +2376,7 @@ void t_combat_creature::clear_spell(t_spell spell, t_combat_action_message const
 
 int t_combat_creature::get_spell_damage(t_combat_creature const& target, t_spell spell, int power) const
 {
-	if (!can_affect(target, spell, *this))
+	if (!can_affect(*this, spell, target))
 		return 0;
 	return target.modify_spell_damage(this, power, spell);
 }
@@ -4222,7 +4241,11 @@ static bool read_abilities(std::streambuf& stream, bool* abilities)
 	int count = get<unsigned short>(stream);
 
 	while (count-- != 0)
-		abilities[get<short>(stream)] = true;
+	{
+		t_creature_ability ability = t_creature_ability(get<short>(stream));
+
+		abilities[ability] = true;
+	}
 	return true;
 }
 
@@ -4317,10 +4340,10 @@ bool t_combat_creature::read(t_combat_reader& reader)
 	m_speed_bonus = get<short>(stream);
 	m_terrain_bonus = 0;
 	m_waiting = get<unsigned char>(stream) != 0;
-	if (version < 1)
-		m_is_elevated = false;
-	else
+	if (version >= 1)
 		m_is_elevated = get<bool>(stream);
+	else
+		m_is_elevated = false;
 	// In an older game the sanctuary had no end.
 	if (version < 3 && m_spell_effects[k_spell_sanctuary].is_active && m_spell_effects[k_spell_sanctuary].duration <= 0)
 		m_spell_effects[k_spell_sanctuary].duration = 6;
@@ -4332,10 +4355,10 @@ bool t_combat_creature::read(t_combat_reader& reader)
 	set_sounds();
 	change_active_spell_effect();
 
-	int brightness = m_brightness;
-	int saturation = m_saturation;
 	int hue = m_hue;
 	int hue_amount = m_hue_amount;
+	int saturation = m_saturation;
+	int brightness = m_brightness;
 
 	m_hue = 0;
 	m_hue_amount = 0;
@@ -4501,11 +4524,13 @@ void t_pain_mirror_action::execute(t_window* window)
 VA(0x005fb2d0, 0x138)
 void t_pain_mirror_action::operator()()
 {
-	m_battlefield.resolve_attacks();
+	t_battlefield& battlefield = m_battlefield;
+
+	battlefield.resolve_attacks();
 	if (m_attacker->get_number() == 0 || m_damage <= 0)
 		return;
 
 	t_combat_action_message message(*m_creature, k_combat_action_pain_mirror_effect, k_combat_action_message_priority_2);
 
-	m_battlefield.start_animation(*m_creature, k_spell_pain_mirror, new t_delay_effect(this), message);
+	battlefield.start_animation(*m_creature, k_spell_pain_mirror, new t_delay_effect(this), message);
 }

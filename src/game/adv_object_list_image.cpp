@@ -158,7 +158,11 @@ void t_adv_object_list_image::set_dwelling(t_adv_dwelling* dwelling)
 		t_adv_map_point position;
 
 		if (dwelling->get_trigger_cell(position))
-			m_terrain = (*dwelling->get_map())[position].get_terrain();
+		{
+			t_adventure_map& map = *dwelling->get_map();
+
+			m_terrain = map[position].get_terrain();
+		}
 		else
 			m_terrain = k_terrain_grass;
 		m_terrain = get_basic_terrain(m_terrain);

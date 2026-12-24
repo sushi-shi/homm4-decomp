@@ -905,8 +905,10 @@ void t_army_dialog_base::select(t_creature_array_window* window, int slot)
 		int needed_experience = hero->get_experience_needed_for_next_level();
 
 		if (needed_experience != 0)
+		{
 			help_text = replace_keywords(get_element_help("shared", "show_experience"), "%amount",
 			                             format_string("%d", hero->get_experience_needed_for_next_level()));
+		}
 		else
 			help_text = get_element_help("shared", "show_experience_full");
 		m_experience_icon->set_right_click_text(help_text);

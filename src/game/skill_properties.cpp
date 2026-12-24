@@ -238,8 +238,8 @@ static void set_requirements()
 		set_magic_requirements(magic_skills[i][0], magic_skills[i] + 1);
 
 	// Stealth alone needs the same mastery of its primary skill.
-	for (i = k_mastery_basic; i <= k_mastery_grandmaster; i++)
-		k_skill_properties[k_skill_stealth][i].requirements.clear();
+	for (t_skill_mastery mastery = k_mastery_basic; mastery <= k_mastery_grandmaster; enum_incr(mastery))
+		k_skill_properties[k_skill_stealth][mastery].requirements.clear();
 	set_requirements(k_skill_stealth, k_skill_scouting, k_stealth_masteries);
 
 	t_skill_mastery const masteries[] =

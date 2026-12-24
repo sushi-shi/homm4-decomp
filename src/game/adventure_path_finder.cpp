@@ -325,12 +325,17 @@ bool t_adventure_path_finder::push(t_path_step& step)
 		if (m_path_type == k_path_search_2)
 			step.to.adjusted_move_cost += k_enemy_penalty;
 	}
+	// The debug build has two assertions here; what the second one says is a guess.
+	assert(step.to.previous == step.from);
 	assert(!(step.to.previous == step.to));
 	data = step.to;
 	if (!step.to.is_reached)
 		return false;
-	m_queue.push(step.to);
-	return true;
+	else
+	{
+		m_queue.push(step.to);
+		return true;
+	}
 }
 
 VA(0x004fe990, 0xea)
@@ -409,9 +414,7 @@ bool t_adventure_path_finder::check_water(t_path_step& step)
 		}
 		return true;
 	}
-	if (step.to.on_bridge)
-		return true;
-	if (m_map->is_land(step.to))
+	if (step.to.on_bridge || m_map->is_land(step.to))
 		return true;
 	if (m_path_type == k_path_search_9 || m_path_type == k_path_search_8 || m_path_type == k_path_search_6)
 		return true;
@@ -435,14 +438,16 @@ bool t_adventure_path_finder::check_water(t_path_step& step)
 	if (m_path_type != k_path_search_7)
 		return false;
 	if (can_summon_boat())
-	{
 		step.to.barrier = 1000.0f;
-		step.to.unknown_30 = k_army_path_state_2;
-		return true;
+	else
+	{
+		if (!step.tile->ai_can_build_ship())
+			return false;
+
+		t_adventure_ai const& ai = m_map->get_ai();
+
+		step.to.barrier = ai.get_ship_construction_barrier();
 	}
-	if (!step.tile->ai_can_build_ship())
-		return false;
-	step.to.barrier = m_map->get_ai().get_ship_construction_barrier();
 	step.to.unknown_30 = k_army_path_state_2;
 	return true;
 }
@@ -504,6 +509,7 @@ void t_adventure_path_finder::search_to(t_adv_map_point const* destination, unsi
                                         t_handler_2<t_adventure_path_point const&, bool&> handler)
 {
 	bool is_simple = m_path_type == k_path_search_0 || m_path_type == k_path_search_1;
+	bool is_computer_search = m_path_type == k_path_search_7; // Dead in retail (never read); which type is a guess.
 	bool at_sea = m_army->is_boat() || m_army->is_aquatic();
 	static t_profile_marker marker("search to", format_string("%s(%d)", __FILE__, 688)); // __LINE__ of the original
 	t_profile_timer         timer(marker, true);
@@ -526,8 +532,8 @@ void t_adventure_path_finder::search_to(t_adv_map_point const* destination, unsi
 	t_adv_map_point            points[k_direction_count];
 	bool                       blocked[k_direction_count];
 	bool                       valid[k_direction_count];
-	t_player*                  owner = m_army->get_owner();
-	bool                       is_computer = owner != 0 && owner->is_computer();
+	t_player const*            owner = m_army->get_owner();
+	bool                       is_computer = owner != 0 ? owner->is_computer() : false;
 	std::list<t_adv_map_point> beyond_limit;
 	t_adventure_ai const&      ai = m_map->get_ai();
 	t_path_step                step;
@@ -580,7 +586,7 @@ void t_adventure_path_finder::search_to(t_adv_map_point const* destination, unsi
 			if ((m_path_type == k_path_search_0 || (m_path_type == k_path_search_15 && step.from.step_count > 1))
 			    && step.from.visible_enemy_can_attack && step.from.visible_enemy_direction != step.direction)
 				continue;
-			step.to = t_adventure_path_point(points[step.direction]);
+			step.to = points[step.direction];
 			if (!is_simple && m_start == step.to)
 				continue;
 			step.trigger_is_known = false;
@@ -603,7 +609,12 @@ void t_adventure_path_finder::search_to(t_adv_map_point const* destination, unsi
 			{
 				step.to.move_cost = terrain_costs[step.tile->get_terrain()];
 				if (tile.get_road_type() != k_road_none && step.tile->get_road_type() != k_road_none)
-					step.to.move_cost = step.tile->get_road_type() == k_road_dirt ? 100 : 75;
+				{
+					if (step.tile->get_road_type() == k_road_dirt)
+						step.to.move_cost = 100;
+					else
+						step.to.move_cost = 75;
+				}
 			}
 			if (step.direction & 1)
 				step.to.move_cost += step.to.move_cost / 2;
@@ -618,15 +629,16 @@ void t_adventure_path_finder::search_to(t_adv_map_point const* destination, unsi
 				step.to.unknown_2c = m_max_movement[step.to.unknown_30 == k_army_path_state_2];
 			else
 				step.to.unknown_2c = step.from.unknown_2c - step.to.move_cost;
-			step.to.adjusted_move_cost = step.to.adjusted_move_cost + step.to.move_cost + step.from.adjusted_move_cost;
-			assert(step.to.adjusted_move_cost >= step.from.adjusted_move_cost);
-			step.to.move_cost += step.from.move_cost;
+			step.to.adjusted_move_cost += step.to.move_cost;
+			step.to.adjusted_move_cost += step.from.adjusted_move_cost;
 			step.to.is_reached = true;
 			step.to.was_visited = true;
+			step.to.move_cost += step.from.move_cost;
 			step.to.previous = step.from;
 			step.to.direction = step.direction;
 			step.to.blocked_by_enemy = step.from.blocked_by_enemy;
 			step.to.step_count = step.from.step_count + 1;
+			assert(step.to.adjusted_move_cost >= step.from.adjusted_move_cost);
 			if (is_simple)
 				push(step);
 			else if (validate_point(step.to) && push(step))
@@ -726,6 +738,7 @@ t_adventure_path_data const& t_adventure_path_finder::get_data(t_adv_map_point c
 	return m_path_map.get(point, true);
 }
 
+// Not exact: the game keeps data.previous.column in a register and the address of m_path_map in the frame.
 VA(0x00500160, 0x238)
 bool t_adventure_path_finder::get_path(t_adv_map_point point, t_adventure_path& path, unsigned int limit)
 {
@@ -778,11 +791,13 @@ bool t_adventure_path_finder::push(t_adv_map_point const& place, t_adventure_pat
 	if (state == k_army_path_state_4)
 		state = point.unknown_30;
 	else if (state == k_army_path_state_5)
-		state = m_map->is_land(place) ? k_army_path_state_0 : k_army_path_state_2;
-	step.to.adjusted_move_cost = point.adjusted_move_cost + move_cost + penalty;
-	step.to.barrier = point.barrier + barrier;
+		state = m_map->is_ocean(place) ? k_army_path_state_2 : k_army_path_state_0;
+
+	unsigned int adjusted_move_cost = point.adjusted_move_cost + move_cost + penalty;
+
 	step.to.move_cost = point.move_cost + move_cost;
-	step.to.adjusted_move_cost += k_barrier_weight * barrier;
+	step.to.barrier = point.barrier + barrier;
+	step.to.adjusted_move_cost = adjusted_move_cost + k_barrier_weight * barrier;
 	step.to.is_reached = true;
 	step.to.was_visited = true;
 	step.to.previous = point;

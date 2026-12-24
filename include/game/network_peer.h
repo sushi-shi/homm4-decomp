@@ -57,6 +57,8 @@ public:
 	t_host_list const& get_hosts() const;
 
 private:
+	void close();
+
 	t_host_list                   m_hosts;
 	unsigned long                 m_host_player_id;
 	t_data_lock                   m_lock;

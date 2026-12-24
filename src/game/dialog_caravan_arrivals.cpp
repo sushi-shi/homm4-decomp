@@ -45,7 +45,7 @@ t_dialog_caravan_arrivals::t_dialog_caravan_arrivals(t_town_window* town_window,
 {
 }
 
-// Not exact: the game calls string::_Eos for the last help text, ours copies it.
+// Evidence: not exact, the game calls string::_Eos for the last help text, ours copies it.
 VA(0x00682e10, 0x2171)
 bool t_dialog_caravan_arrivals::init_dialog(t_creature_array* visiting_army)
 {

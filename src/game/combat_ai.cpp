@@ -527,7 +527,7 @@ static t_external_string const k_text_forced_surrender("forced_surrender.combat"
 
 // Asks the player of the other side whether the computer player may surrender.
 VA(0x005e1cb0, 0x3ab)
-static bool request_surrender(t_battlefield& battlefield, bool defender, bool& was_forced)
+bool request_surrender(t_battlefield& battlefield, bool defender, bool& was_forced)
 {
 	std::string             cost = format_string("%i", battlefield.calculate_surrender_cost(defender));
 	std::string             text;

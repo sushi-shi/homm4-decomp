@@ -341,25 +341,26 @@ t_creature_array_window::t_creature_array_window(t_screen_point const& point, t_
 		t_bitmap_layer const* ring = rings[ring_row][ring_column];
 		t_screen_point        offset = -ring->get_rect().top_left();
 		t_window*             target = new t_drop_target(portrait_rect + position + offset, this, i);
+		t_creature_windows&   window = m_windows[i];
 
-		m_windows[i].m_portrait =
+		window.m_portrait =
 			new t_bitmap_layer_cache_window(t_cached_ptr<t_bitmap_layer>(), t_screen_point(0, 0), target, true);
-		m_windows[i].m_ring = new t_bitmap_layer_window(ring, position + offset, this, true);
-		m_windows[i].m_highlight =
+		window.m_ring = new t_bitmap_layer_window(ring, position + offset, this, true);
+		window.m_highlight =
 			new t_bitmap_layer_window(highlights[ring_row][ring_column], position + offset, this, true);
-		m_windows[i].m_highlight->set_visible(false);
-		m_windows[i].m_disabled =
+		window.m_highlight->set_visible(false);
+		window.m_disabled =
 			new t_bitmap_layer_window(disabled[ring_row][ring_column], position + offset, this, true);
-		m_windows[i].m_disabled->set_visible(false);
-		m_windows[i].m_inset = new t_bitmap_layer_window(inset, position + offset, this, true);
-		m_windows[i].m_inset->set_visible(false);
-		m_windows[i].m_number =
-			new t_text_window(font, text_rect, m_windows[i].m_inset, "", t_pixel_24(0, 0, 0), false, false);
-		m_windows[i].m_number->set_justification(k_justify_center);
-		m_windows[i].m_number->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-		m_windows[i].m_mana.create(mana_bar, mana_bar_border, -inset_origin, m_windows[i].m_inset);
-		m_windows[i].m_health.create(health_bar, health_bar_border, -inset_origin, m_windows[i].m_inset);
-		m_windows[i].m_transfer_charge = 0;
+		window.m_disabled->set_visible(false);
+		window.m_inset = new t_bitmap_layer_window(inset, position + offset, this, true);
+		window.m_inset->set_visible(false);
+		window.m_number =
+			new t_text_window(font, text_rect, window.m_inset, "", t_pixel_24(0, 0, 0), false, false);
+		window.m_number->set_justification(k_justify_center);
+		window.m_number->set_drop_shadow(true, t_pixel_24(200, 200, 200));
+		window.m_mana.create(mana_bar, mana_bar_border, -inset_origin, window.m_inset);
+		window.m_health.create(health_bar, health_bar_border, -inset_origin, window.m_inset);
+		window.m_transfer_charge = 0;
 		if (layout != k_layout_columns)
 			position.x += ring->get_width();
 		else if (ring_row == 0)
@@ -381,6 +382,12 @@ t_creature_array_window::~t_creature_array_window()
 {
 	if (m_linked_windows != 0)
 		m_linked_windows->on_destroy_window(this);
+}
+
+// Folded with t_army_dialog_base::on_close.
+void t_creature_array_window::on_close()
+{
+	cancel_drag();
 }
 
 VA(0x00644cb0, 0x15)
@@ -413,18 +420,19 @@ void t_creature_array_window::update(bool dragging)
 	}
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
-		t_creature_stack& stack = (*m_army)[i];
+		t_creature_stack&   stack = (*m_army)[i];
+		t_creature_windows& window = m_windows[i];
 		std::string       help = stack.get_right_click_text();
 
-		m_windows[i].m_portrait->set_bitmap(stack.get_portrait(52, false), false);
+		window.m_portrait->set_bitmap(stack.get_portrait(52, false), false);
 		if (stack.get_number() == 0)
 		{
-			m_windows[i].m_inset->set_visible(false);
-			m_windows[i].m_portrait->set_help_balloon_text("");
-			m_windows[i].m_portrait->set_right_click_text(help);
+			window.m_inset->set_visible(false);
+			window.m_portrait->set_help_balloon_text("");
+			window.m_portrait->set_right_click_text(help);
 			continue;
 		}
-		m_windows[i].m_inset->set_visible(true);
+		window.m_inset->set_visible(true);
 		if (stack.get_creature() == 0)
 		{
 			int hit_points = stack.get_hit_points() - stack.get_wounds();
@@ -433,25 +441,25 @@ void t_creature_array_window::update(bool dragging)
 			text += format_string("\n%i/%i %s\n%i/%i %s", hit_points, stack.get_hit_points(), k_text_hit_points.c_str(),
 			                      stack.get_spell_points(), stack.get_maximum_spell_points(),
 			                      k_text_spell_points.c_str());
-			m_windows[i].m_mana.set_visible(true);
-			m_windows[i].m_health.set_visible(true);
-			m_windows[i].m_health.set(stack.get_hit_points() - stack.get_wounds(), stack.get_hit_points());
-			m_windows[i].m_mana.set(stack.get_spell_points(), stack.get_maximum_spell_points());
-			m_windows[i].m_number->set_visible(false);
+			window.m_mana.set_visible(true);
+			window.m_health.set_visible(true);
+			window.m_health.set(stack.get_hit_points() - stack.get_wounds(), stack.get_hit_points());
+			window.m_mana.set(stack.get_spell_points(), stack.get_maximum_spell_points());
+			window.m_number->set_visible(false);
 		}
 		else
 		{
 			text = format_string("%i ", stack.get_number()) + stack.get_name(false, -1);
-			m_windows[i].m_mana.set_visible(false);
-			m_windows[i].m_health.set_visible(false);
-			m_windows[i].m_number->set_visible(true);
-			m_windows[i].m_number->set_text(abbreviate_number(stack.get_number(), *m_windows[i].m_number->get_font(),
-			                                                  m_windows[i].m_number->get_width()));
+			window.m_mana.set_visible(false);
+			window.m_health.set_visible(false);
+			window.m_number->set_visible(true);
+			window.m_number->set_text(abbreviate_number(stack.get_number(), *window.m_number->get_font(),
+			                                                  window.m_number->get_width()));
 		}
-		m_windows[i].m_portrait->set_help_balloon_text(text);
-		m_windows[i].m_portrait->set_right_click_text(help);
-		m_windows[i].m_inset->set_help_balloon_text(text);
-		m_windows[i].m_inset->set_right_click_text(help);
+		window.m_portrait->set_help_balloon_text(text);
+		window.m_portrait->set_right_click_text(help);
+		window.m_inset->set_help_balloon_text(text);
+		window.m_inset->set_right_click_text(help);
 	}
 	if (m_in_divide_mode)
 	{
@@ -460,14 +468,18 @@ void t_creature_array_window::update(bool dragging)
 			m_divide_cursor_bitmaps = g_divide_cursor.get(0);
 
 			t_bitmap_layer const* layer = &(*m_divide_cursor_bitmaps)[0];
+			t_screen_point        size = layer->get_rect().bottom_right();
+			t_screen_point        hot_spot(size.x / 2, size.y / 2);
 
-			m_divide_cursor = new t_mouse_window(layer->get_rect().bottom_right() / 2);
+			m_divide_cursor = new t_mouse_window(hot_spot);
 			m_divide_cursor->set_visible(false);
 			new t_bitmap_layer_window(layer, t_screen_point(0, 0), m_divide_cursor, true);
 		}
 		for (i = 0; i < t_creature_array::k_size; i++)
 		{
-			if ((*m_army)[i].get_number() > 1)
+			t_creature_stack& stack = (*m_army)[i];
+
+			if (stack.get_number() > 1)
 				m_windows[i].m_portrait->set_cursor(m_divide_cursor, true);
 		}
 	}
@@ -836,7 +848,7 @@ void t_creature_array_window::accept_artifact_drag(t_drag_artifact* drag, int sl
 
 	(*m_army)[slot].add(artifact, true);
 	drag->accepted(this);
-	changed(k_creature_array_change_artifact);
+	m_change_handler(k_creature_array_change_artifact);
 }
 
 VA(0x00646c50, 0xe5)
@@ -867,9 +879,9 @@ void t_creature_array_window::accept_creature_drag(t_drag_creature* drag, int sl
 	if (source_slot == slot && source == this)
 		return;
 
-	t_creature_stack&               dest = (*m_army)[slot];
 	int                             cost = 0;
 	int                             other_cost = 0;
+	t_creature_stack&               dest = (*m_army)[slot];
 	t_counted_ptr<t_creature_stack> stack;
 	t_creature_array*               source_army = source->m_army;
 

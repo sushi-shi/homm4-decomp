@@ -26,7 +26,8 @@ public:
 
 	virtual void close_dialog()
 	{
-		close(true);
+		if (is_open())
+			close(true);
 	}
 
 protected:

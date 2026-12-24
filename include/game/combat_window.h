@@ -6,7 +6,6 @@
 
 #include <list>
 
-#include "battlefield.h"
 #include "bitmap_group.h"
 #include "cached_ptr.h"
 #include "combat_action_message.h"
@@ -20,6 +19,7 @@
 #include "window.h"
 
 class t_army;
+class t_battlefield;
 class t_battlefield_creator;
 class t_battlefield_terrain_map;
 class t_battlefield_window;
@@ -27,6 +27,7 @@ class t_bitmap_layer_window;
 class t_button;
 class t_chat_window;
 class t_combat_action_message_displayer;
+class t_combat_creature;
 class t_combat_creature_icon;
 class t_combat_target;
 class t_combat_termination_listener;
@@ -35,6 +36,7 @@ class t_saved_combat;
 class t_spell_icon_window;
 class t_text_window;
 class t_toggle_button;
+struct t_map_point_2d;
 struct t_combat_escape_data;
 
 class t_combat_window : public t_window, public t_network_message_processor

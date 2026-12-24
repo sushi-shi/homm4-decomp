@@ -226,6 +226,13 @@ void t_dialog_tree_of_knowledge::close_clicked(t_button* button)
 	close(true);
 }
 
+// Folded with t_dialog_choose_lord::close_dialog.
+void t_dialog_tree_of_knowledge::close_dialog()
+{
+	if (is_open())
+		close_clicked(0);
+}
+
 VA(0x006fcbf0, 0x7d)
 std::vector<t_hero*> t_dialog_tree_of_knowledge::get_selected_heroes()
 {

@@ -115,6 +115,13 @@ void t_dialog_coliseum::cancel_clicked()
 	close(true);
 }
 
+// Folded with t_dialog_choose_lord::close_dialog.
+void t_dialog_coliseum::close_dialog()
+{
+	if (is_open())
+		cancel_clicked();
+}
+
 VA(0x006a1da0, 0xf)
 void t_dialog_coliseum::ok_clicked()
 {

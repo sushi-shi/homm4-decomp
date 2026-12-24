@@ -117,7 +117,9 @@ void t_seminary_window::create_skill_buttons()
 VA(0x0083e2f0, 0x177)
 t_skill t_seminary_window::get_learnable_skill(t_hero& hero, t_skill skill)
 {
-	if (hero.get_skill(get_primary_skill(skill.type)) == k_mastery_none
+	t_skill_type primary_skill = get_primary_skill(skill.type);
+
+	if (hero.get_skill(primary_skill) == k_mastery_none
 	    && hero.get_primary_skill_count() == k_maximum_primary_skills)
 		return skill;
 	while (!hero.can_learn(skill) && hero.get_skill(skill.type) < skill.mastery)
@@ -329,7 +331,8 @@ void t_seminary_window::set_text()
 	{
 		if (m_hero->get_skill(skill.type) >= skill.mastery)
 		{
-			t_university_diploma const* diploma = m_hero->get_diploma(m_object->get_global_id());
+			int                         university = m_object->get_global_id();
+			t_university_diploma const* diploma = m_hero->get_diploma(university);
 
 			if (diploma == 0 || diploma->skills[m_skill_index] != skill)
 				text = m_object->get_text("university_skill_known");
@@ -449,4 +452,11 @@ void t_seminary_window::buy_clicked(t_button* button)
 void t_seminary_window::close_clicked(t_button* button)
 {
 	close(true);
+}
+
+VA(0x00840b10, 0x15)
+void t_seminary_window::close_dialog()
+{
+	if (is_open())
+		close_clicked(0);
 }

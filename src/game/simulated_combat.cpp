@@ -370,7 +370,7 @@ t_simulated_combat::t_simulated_combat(t_creature_array& attacker, t_player* att
 	m_armies[1] = &defender;
 	m_magic_dampener[0] = attacker_magic_dampener;
 	m_magic_dampener[1] = defender_magic_dampener;
-	m_unknown_38 = false;
+	m_keeps_artifacts = false;
 	for (i = 0; i < 2; i++)
 	{
 		t_abstract_grail_data_source const& grail_data = m_armies[i]->get_grail_data();
@@ -411,7 +411,7 @@ t_simulated_combat::t_simulated_combat(t_creature_array** armies, t_player** pla
 	m_magic_dampener[1] = defender_magic_dampener;
 	m_casts_spells[0] = true;
 	m_casts_spells[1] = true;
-	m_unknown_38 = false;
+	m_keeps_artifacts = false;
 	for (i = 0; i < 2; i++)
 	{
 		m_armies[i] = armies[i];
@@ -560,7 +560,7 @@ void t_simulated_combat::cast_summoning(t_simulated_combat_creature& caster, t_s
 	creature->set_defense(m_defense[defender]);
 	creature->set_position(caster.get_position());
 	creature->set_moved(true);
-	add(creature);
+	m_creatures.push_back(creature);
 }
 
 VA(0x00847410, 0x3ad)
@@ -801,10 +801,10 @@ int t_simulated_combat::choose_spell(t_simulated_combat_creature const& caster, 
 			continue;
 		if (spell != k_spell_none && value <= best)
 			continue;
-		best = value;
 		spell = new_spell;
 		target = new_target;
 		second_target = new_second_target;
+		best = value;
 	}
 	return best;
 }
@@ -1111,6 +1111,12 @@ void t_simulated_combat::report_results(t_adventure_frame* frame)
 		report_combat_results(m_armies, m_players, m_losses, m_result, frame, m_town != 0, m_leaders, m_escape_data);
 }
 
+VA(0x008488d0, 0xa)
+void t_simulated_combat::set_keeps_artifacts(bool keeps_artifacts)
+{
+	m_keeps_artifacts = keeps_artifacts;
+}
+
 VA(0x008488e0, 0x102)
 void t_simulated_combat::record_results(t_adventure_frame* frame)
 {
@@ -1132,7 +1138,7 @@ void t_simulated_combat::record_results(t_adventure_frame* frame)
 	{
 		t_simulated_combat_creature* other = *creature;
 
-		if (!m_unknown_38)
+		if (!m_keeps_artifacts)
 			other->redistribute_artifacts(m_armies, m_artifacts);
 		other->record_losses(m_losses);
 		other->update_original_army(m_armies);
@@ -1154,7 +1160,7 @@ void t_simulated_combat::finalize_combat(t_adventure_frame* frame, bool const* a
 			(*m_armies[i])[j].clear_temporary_bonuses();
 	}
 	post_process_apply_combat_surrender(m_armies, m_players, m_losses, m_result, m_location, frame, m_town, m_artifacts,
-	                                    m_unknown_38, are_real_armies, prisoners, m_escape_data);
+	                                    m_keeps_artifacts, are_real_armies, prisoners, m_escape_data);
 }
 
 VA(0x00848a80, 0x76)

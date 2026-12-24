@@ -204,6 +204,13 @@ void t_dialog_mana_vortex::cancel_click(t_button* button)
 	close(true);
 }
 
+// Folded with t_dialog_choose_lord::close_dialog.
+void t_dialog_mana_vortex::close_dialog()
+{
+	if (is_open())
+		cancel_click(0);
+}
+
 DATA(0x00ab9390)
 static t_external_string const k_text_gain("mana_vortex_dialog.icon_text");
 

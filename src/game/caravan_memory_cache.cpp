@@ -31,6 +31,12 @@ bool t_caravan_memory_cache::update_state(t_caravan* caravan)
 	return true;
 }
 
+// Folded with t_adventure_object_memory_cache::get_data_buffer.
+t_counted_ptr<t_memory_buffer_counted> const& t_caravan_memory_cache::get_data_buffer()
+{
+	return m_data;
+}
+
 VA(0x005b8790, 0x5)
 unsigned short t_caravan_memory_cache::get_version() const
 {

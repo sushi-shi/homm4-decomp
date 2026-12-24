@@ -7,7 +7,6 @@
 #include "actor_model_functions.h"
 #include "actor_sequence.h"
 #include "actor_sequence_cache.h"
-#include "tile_size.h"
 #include "va.h"
 
 VA(0x00428940, 0x7)

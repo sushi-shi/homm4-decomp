@@ -491,7 +491,9 @@ namespace
 
 	inline int positive_modulo(int value, int divisor)
 	{
-		return value < 0 ? divisor - (-1 - value) % divisor - 1 : value % divisor;
+		if (value >= 0)
+			return value % divisor;
+		return divisor - (-1 - value) % divisor - 1;
 	}
 
 	template <class t_pixel>
@@ -510,8 +512,8 @@ namespace
 		for (int row = 0; row < size.y; row++)
 		{
 			memcpy(dest_line, source_line, byte_count);
-			dest_line = dest.advance_line(dest_line, 1);
-			source_line = source.advance_line(source_line, 1);
+			dest_line = dest.advance_line(dest_line);
+			source_line = source.advance_line(source_line);
 		}
 	}
 
@@ -686,33 +688,36 @@ namespace
 		source_point.y = positive_modulo(source_point.y, source_height);
 
 		int source_y = source_point.y;
-		int dest_y = dest_point.y;
 
-		while (size.y > 0)
+		while (true)
 		{
-			int height = source_height - source_y;
+			int height = size.y;
 
-			if (height > size.y)
-				height = size.y;
+			if (height > source_height - source_y)
+				height = source_height - source_y;
 
-			int source_x = source_point.x;
 			int dest_x = dest_point.x;
 			int width_left = size.x;
+			int source_x = source_point.x;
 
-			while (width_left > 0)
+			while (true)
 			{
-				int width = source_width - source_x;
+				int width = width_left;
 
-				if (width > width_left)
-					width = width_left;
+				if (width > source_width - source_x)
+					width = source_width - source_x;
 				func(source, t_screen_rect(source_x, source_y, source_x + width, source_y + height), dest,
-				     t_screen_point(dest_x, dest_y));
-				dest_x += width;
+				     t_screen_point(dest_x, dest_point.y));
 				width_left -= width;
+				if (width_left <= 0)
+					break;
+				dest_x += width;
 				source_x = 0;
 			}
-			dest_y += height;
 			size.y -= height;
+			if (size.y <= 0)
+				break;
+			dest_point.y += height;
 			source_y = 0;
 		}
 	}
@@ -2611,18 +2616,16 @@ void t_map_renderer::t_impl::draw_map_margins(t_screen_rect const& rect)
 VA(0x0077fd10, 0x96b)
 void t_map_renderer::t_impl::draw_objects(t_screen_rect const& rect)
 {
-	int            start_column = (rect.left + m_view_pos.x) >> 5;
-	int            start_row = (rect.top + m_view_pos.y) >> 5;
-	int            stop_column = (rect.right + m_view_pos.x + 31) >> 5;
-	int            stop_row = (rect.bottom + m_view_pos.y + 31) >> 5;
+	t_screen_rect  cells((rect.left + m_view_pos.x) >> 5, (rect.top + m_view_pos.y) >> 5, (rect.right + m_view_pos.x + 31) >> 5,
+	                     (rect.bottom + m_view_pos.y + 31) >> 5);
 	t_screen_point cell_point;
 	t_screen_rect  clip_rect;
 
-	for (cell_point.y = start_row; cell_point.y < stop_row; cell_point.y++)
+	for (cell_point.y = cells.top; cell_point.y < cells.bottom; cell_point.y++)
 	{
-		for (cell_point.x = start_column; cell_point.x < stop_column; cell_point.x++)
+		for (cell_point.x = cells.left; cell_point.x < cells.right; cell_point.x++)
 		{
-			t_screen_point cell_pos = cell_point << 5;
+			t_screen_point cell_pos(cell_point.x << 5, cell_point.y << 5);
 
 			cell_pos -= m_view_pos;
 
@@ -3157,7 +3160,9 @@ void t_map_renderer::t_impl::on_visibility_changed(int team, int level, t_vector
 VA(0x00782cf0, 0x492)
 void t_map_renderer::t_impl::record_animating_object_ids_in_rect(t_screen_rect const& rect)
 {
-	if (rect.width() <= 0 || rect.height() <= 0)
+	if (rect.width() <= 0)
+		return;
+	if (rect.height() <= 0)
 		return;
 
 	t_screen_point map_view_size = m_map.get_view_size();
@@ -3841,8 +3846,8 @@ void t_map_renderer::move_view(t_screen_point const& pos, t_screen_point const& 
 		assert(impl->m_back_buffer.get() != 0);
 		assert(impl->m_back_buffer->get_width() == size.x);
 		assert(impl->m_back_buffer->get_height() == size.y);
-		impl->m_terrain_buffer.swap(terrain_buffer);
-		impl->m_shroud_mask.swap(shroud_mask);
+		terrain_buffer.swap(impl->m_terrain_buffer);
+		shroud_mask.swap(impl->m_shroud_mask);
 		if (back_buffer.get() != 0)
 		{
 			assert(terrain_buffer.get() != 0);

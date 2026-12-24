@@ -33,6 +33,7 @@ public:
 	virtual void  place(t_adventure_map& map, t_adv_map_point const& point);
 	virtual void  process_new_day();
 	virtual bool  read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version);
+	virtual bool  read_from_map(std::streambuf& stream, t_progress_handler* handler);
 	virtual void  right_click(t_mouse_event const& event, t_adventure_frame* frame);
 	virtual void  set_owner(int player_number);
 	virtual bool  write(std::streambuf& stream) const;

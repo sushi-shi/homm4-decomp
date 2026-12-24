@@ -3,7 +3,6 @@
 #include "adv_tree_of_knowledge.h"
 
 #include "adventure_frame.h"
-#include "adventure_map.h"
 #include "adventure_sounds.h"
 #include "army.h"
 #include "basic_dialog.h"
@@ -27,7 +26,7 @@ namespace
 	int const k_gold_cost = 2500;
 	int const k_version = 1;
 
-	t_object_registration<t_adv_tree_of_knowledge> k_registration(k_adv_object_tree_of_knowledge);
+	t_object_registration<t_adv_tree_of_knowledge> registration(k_adv_object_tree_of_knowledge);
 }
 
 VA(0x004759c0, 0x165)
@@ -73,7 +72,7 @@ void t_adv_tree_of_knowledge::activate_trigger(t_army* army, t_adv_map_point con
 
 	std::string text;
 
-	if (heroes.size() != 0 && !has_learner)
+	if (heroes.size() > 0 && !has_learner)
 	{
 		text = get_text("heroes_full");
 		ok_dialog(text, get_dialog_bottom(point), "", false);
@@ -91,7 +90,7 @@ void t_adv_tree_of_knowledge::activate_trigger(t_army* army, t_adv_map_point con
 	}
 	if (!has_buyer)
 	{
-		if (heroes.size() != 0)
+		if (heroes.size() > 0)
 		{
 			text = get_text("Empty");
 			ok_dialog(text, get_dialog_bottom(point), "", false);

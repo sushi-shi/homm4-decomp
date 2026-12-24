@@ -29,6 +29,8 @@ public:
 		return m_selected_heroes;
 	}
 
+	virtual void close_dialog();
+
 protected:
 	void close_clicked(t_button* button);
 	void learn_clicked(t_button* button);

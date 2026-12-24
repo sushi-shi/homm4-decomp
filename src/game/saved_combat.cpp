@@ -1,14 +1,13 @@
 #include "precompiled.h"
 #include "saved_combat.h"
 
-#include <iostream>
-
 #include "adventure_frame.h"
 #include "adventure_map.h"
 #include "adventure_map_window.h"
 #include "adventure_object.h"
 #include "adventure_object_global_id.h"
 #include "army.h"
+#include "battlefield.h"
 #include "combat_context_adv_object.h"
 #include "combat_context_army.h"
 #include "combat_context_coliseum.h"
@@ -25,6 +24,8 @@
 #include "town.h"
 #include "turn_duration_timer.h"
 #include "va.h"
+
+#include <iostream>
 
 VA(0x0080d400, 0x65)
 t_saved_combat::t_saved_combat()
@@ -48,6 +49,12 @@ VA(0x0080d780, 0x14a)
 t_saved_combat::t_saved_combat(t_counted_ptr<t_combat_context> context, t_combat_escape_data const& escape_data, int seed)
 	: m_seed(seed), m_context(context), m_is_remote(true), m_escape_data(escape_data)
 {
+}
+
+// Folded with t_potential_creature::get_footprint_size.
+t_combat_context* t_saved_combat::get_context() const
+{
+	return m_context.get();
 }
 
 DATA(0x00ac1c00)
@@ -222,6 +229,12 @@ bool t_saved_combat::launch(t_adventure_map* map, t_adventure_frame* frame)
 			map->resume_turn(frame);
 	}
 	return true;
+}
+
+// Folded with t_town::get_ai_town_data_cache.
+t_battlefield_terrain_map* t_saved_combat::get_terrain_map()
+{
+	return m_terrain_map.get();
 }
 
 VA(0x0080e6c0, 0xa0)

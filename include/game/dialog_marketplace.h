@@ -24,6 +24,8 @@ public:
 	t_dialog_marketplace(t_window* parent, t_adventure_frame* frame);
 
 	void init_dialog(t_window* parent, std::string const& title, std::string const& text, int exchange_rate);
+
+	virtual void close_dialog();
 	virtual void unknown_10();
 
 protected:

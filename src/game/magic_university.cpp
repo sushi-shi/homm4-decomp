@@ -157,9 +157,9 @@ void t_magic_university::set_available_skills()
 
 		t_skill_type skill = select_skill_from_set(skills, preferred_skills);
 
-		skills.reset(skill);
-		preferred_skills.reset(skill);
-		used_skills.set(skill, true);
+		skills[skill] = false;
+		preferred_skills[skill] = false;
+		used_skills[skill] = true;
 		m_skills.push_back(skill);
 	}
 }

@@ -189,38 +189,7 @@ static inline bool is_human(t_player const* player)
 	return player != 0 && !player->is_computer() && !player->is_eliminated();
 }
 
-// A combat between computer players is always a quick one. All players who take part have to want it: the one at another
-// computer is asked, and it is a quick one when that player does not answer.
-static bool can_be_quick_combat(bool is_attacker_human, bool is_defender_human, bool is_defender_remote,
-                                t_player const* defending_player)
-{
-	if (is_attacker_human)
-	{
-		if (!is_defender_human || !is_defender_remote)
-			return use_quick_combat();
-		if (!use_quick_combat())
-			return false;
-	}
-	else
-	{
-		if (!is_defender_human)
-			return true;
-		if (!is_defender_remote)
-			return use_quick_combat();
-	}
-
-	t_counted_ptr<t_network_message> question = new t_network_message(k_message_quick_combat_question);
-	t_quick_combat_response_listener listener(defending_player->get_network_id());
-
-	if (!get_network_manager()->send(defending_player->get_network_id(), question, false, true))
-		return true;
-	while (!listener.is_finished())
-		process_message();
-	if (listener.is_player_gone())
-		return true;
-	return listener.get_response();
-}
-
+// Not exact: the game keeps three calls of use_quick_combat and copies the destructor of the artifact list.
 VA(0x0080a080, 0xae0)
 void run_combat(t_combat_context& context, bool defender_gives_up, bool is_quick_combat)
 {
@@ -231,7 +200,8 @@ void run_combat(t_combat_context& context, bool defender_gives_up, bool is_quick
 	t_adventure_map*                 map = context.get_adventure_map();
 	t_adv_map_point const&           location = context.get_location();
 	t_town*                          town = context.get_town();
-	t_counted_ptr<t_adventure_frame> frame = context.get_adventure_frame();
+	t_adventure_frame*               frame = context.get_adventure_frame();
+	t_counted_ptr<t_adventure_frame> frame_ptr = frame; // keeps it until the end
 	t_counted_ptr<t_army>            new_army;
 	t_turn_duration_timer_suspender  timer_suspender(frame->get_turn_duration_timer());
 	t_script_context_hero            attacker_context(map, 0, attacker, attacking_player, defender, defending_player, &location);
@@ -260,10 +230,64 @@ void run_combat(t_combat_context& context, bool defender_gives_up, bool is_quick
 	int             seed = random();
 	t_combat_result result;
 
-	if (!defender->empty() && !defender_gives_up)
+	if (defender->empty() || defender_gives_up)
+	{
+		t_creature_array losses[2];
+
+		result = k_combat_result_4;
+		run_result_scripts(context, losses, result);
+
+		t_artifact_list artifacts;
+		t_player*       players[2] = {attacking_player, defending_player};
+
+		if (!context.keeps_artifacts())
+			strip_artifacts(*defender, artifacts);
+		defender->clear();
+		post_process_apply_combat_results(armies, players, context.get_losses(), result, context.get_location(), frame,
+		                                  context.get_town());
+		post_process_apply_combat_surrender(armies, players, context.get_losses(), result, context.get_location(), frame,
+		                                    context.get_town(), artifacts, context.keeps_artifacts(),
+		                                    context.get_are_real_armies(), new_army, escape_data);
+	}
+	else
 	{
 		if (!is_quick_combat)
-			is_quick_combat = can_be_quick_combat(is_attacker_human, is_defender_human, is_defender_remote, defending_player);
+		{
+			// A combat between computer players is always a quick one. All players who take part have to want it: the one at
+			// another computer is asked, and it is a quick one when that player does not answer.
+			bool has_to_ask = false;
+
+			if (!is_attacker_human)
+			{
+				if (!is_defender_human)
+					is_quick_combat = true;
+				else if (!is_defender_remote)
+					is_quick_combat = use_quick_combat();
+				else
+					has_to_ask = true;
+			}
+			else if (!is_defender_human || !is_defender_remote)
+				is_quick_combat = use_quick_combat();
+			else
+				has_to_ask = use_quick_combat();
+			if (has_to_ask)
+			{
+				t_counted_ptr<t_network_message> question = new t_network_message(k_message_quick_combat_question);
+				t_quick_combat_response_listener listener(defending_player->get_network_id());
+
+				if (!get_network_manager()->send(defending_player->get_network_id(), question, false, true))
+					is_quick_combat = true;
+				else
+				{
+					while (!listener.is_finished())
+						process_message();
+					if (listener.is_player_gone())
+						is_quick_combat = true;
+					else
+						is_quick_combat = listener.get_response();
+				}
+			}
+		}
 		if (!is_quick_combat && is_defender_remote)
 		{
 			try
@@ -332,46 +356,29 @@ void run_combat(t_combat_context& context, bool defender_gives_up, bool is_quick
 			if (!map->is_game_over())
 				combat.finalize_combat(frame, context.get_are_real_armies(), new_army);
 		}
-		else if (is_defender_remote && !is_attacker_human)
-		{
-			t_combat_results_listener listener(context, defending_player->get_network_id(), escape_data);
-
-			listener.wait_for_results();
-			result = listener.get_result();
-			new_army = listener.get_new_army_ptr();
-		}
 		else
 		{
-			if (!is_attacker_human && is_defender_human && &map->get_local_player() != defending_player)
+			if (!is_attacker_human && is_defender_human && !is_defender_remote && &map->get_local_player() != defending_player)
 				request_player(*map, defending_player, false);
+			if (is_defender_remote && !is_attacker_human)
+			{
+				t_combat_results_listener listener(context, defending_player->get_network_id(), escape_data);
 
-			t_counted_ptr<t_combat_window> window;
+				listener.wait_for_results();
+				result = listener.get_result();
+				new_army = listener.get_new_army_ptr();
+			}
+			else
+			{
+				t_counted_ptr<t_combat_window> window;
 
-			window = new t_combat_window(&context, 0, &escape_data, seed);
-			window->start();
-			window->run_modal(false);
-			result = window->get_result();
-			new_army = window->get_new_army_ptr();
+				window = new t_combat_window(&context, 0, &escape_data, seed);
+				window->start();
+				window->run_modal(false);
+				result = window->get_result();
+				new_army = window->get_new_army_ptr();
+			}
 		}
-	}
-	else
-	{
-		t_creature_array losses[2];
-
-		result = k_combat_result_4;
-		run_result_scripts(context, losses, result);
-
-		t_artifact_list artifacts;
-		t_player*       players[2] = {attacking_player, defending_player};
-
-		if (!context.keeps_artifacts())
-			strip_artifacts(*defender, artifacts);
-		defender->clear();
-		post_process_apply_combat_results(armies, players, context.get_losses(), result, context.get_location(), frame,
-		                                  context.get_town());
-		post_process_apply_combat_surrender(armies, players, context.get_losses(), result, context.get_location(), frame,
-		                                    context.get_town(), artifacts, context.keeps_artifacts(),
-		                                    context.get_are_real_armies(), new_army, escape_data);
 	}
 	on_combat_end(context, result, new_army);
 }

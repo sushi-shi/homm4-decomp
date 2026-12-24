@@ -69,7 +69,7 @@ namespace
 		put(stream, data.unknown_30);
 		put(stream, data.barrier);
 		put(stream, data.danger);
-		put(stream, data.unknown_38);
+		put(stream, data.value);
 		put<unsigned int>(stream, data.is_reached);
 		put<unsigned int>(stream, data.blocked_by_enemy);
 		put<unsigned int>(stream, data.was_visited);
@@ -97,7 +97,7 @@ namespace
 		data.unknown_30 = get<t_army_path_state>(stream);
 		data.barrier = get<float>(stream);
 		data.danger = get<float>(stream);
-		data.unknown_38 = get<float>(stream);
+		data.value = get<float>(stream);
 		data.enemy = 0;
 		data.is_reached = get<unsigned int>(stream);
 		data.blocked_by_enemy = get<unsigned int>(stream);
@@ -871,7 +871,7 @@ namespace
 		unsigned int      move_cost;
 		unsigned int      unknown_2c;
 		t_army_path_state unknown_30;
-		float             unknown_38;
+		float             value;
 	};
 
 	struct t_adventure_path_point_old : public t_adventure_path_data_old, public t_adv_map_point
@@ -918,7 +918,7 @@ bool t_adventure_path::read(std::streambuf& stream, int version)
 			point.move_cost = old_point.move_cost;
 			point.unknown_2c = old_point.unknown_2c;
 			point.unknown_30 = old_point.unknown_30;
-			point.unknown_38 = old_point.unknown_38;
+			point.value = old_point.value;
 			point.step_count = 0;
 			push_back(point);
 		}

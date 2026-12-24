@@ -14,6 +14,31 @@ public:
 	t_new_game_details_dialog(bool show_size, bool show_difficulty, bool show_players, bool show_human_players,
 	                          bool show_allies, bool show_map_type, t_window* parent);
 
+	bool allies_checked() const
+	{
+		return m_show_allies;
+	}
+	bool difficulty_checked() const
+	{
+		return m_show_difficulty;
+	}
+	bool humans_checked() const
+	{
+		return m_show_human_players;
+	}
+	bool map_type_checked() const
+	{
+		return m_show_map_type;
+	}
+	bool players_checked() const
+	{
+		return m_show_players;
+	}
+	bool size_checked() const
+	{
+		return m_show_size;
+	}
+
 protected:
 	// One line: an icon, a check box that changes the flag and a text.
 	void add_item(std::string const& name, bool* flag, std::string const& text, t_bitmap_group* layout);

@@ -11,6 +11,8 @@
 #include "abstract_tile.h"
 #include "copy_on_write_ptr.h"
 
+class t_abstract_adventure_map;
+
 class t_abstract_adventure_tile_vertex : public t_abstract_tile_vertex
 {
 };
@@ -30,7 +32,12 @@ public:
 	}
 
 private:
-	t_copy_on_write_ptr<std::vector<int> > m_intersecting_object_ids;
+	friend class t_abstract_adventure_map;
+
+	void add_intersecting_object_id(int object_id);
+	void remove_intersecting_object_id(int object_id);
+
+	t_copy_on_write_ptr<std::vector<int> > m_intersecting_object_ids; // sorted
 };
 
 #endif

@@ -23,6 +23,19 @@ public:
 	void                             create_arguments_map(std::string const& arguments);
 	static void                      exit(int code);
 	static t_game_application const& get();
+	bool                             get_command_line_argument(std::string const& name, std::string& value) const
+	{
+		t_argument_map::const_iterator argument = m_arguments.find(name);
+
+		if (argument == m_arguments.end())
+			return false;
+		value = argument->second;
+		return true;
+	}
+	t_argument_map const& get_command_line_arguments_map() const
+	{
+		return m_arguments;
+	}
 	// Returns how many milliseconds the caller may wait before the next call.
 	virtual unsigned long idle();
 	static bool           is_cursor_visible();

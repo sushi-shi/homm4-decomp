@@ -123,10 +123,10 @@ VA(0x0087bdd0, 0x3e7)
 bool t_summoning_spell::begin_casting()
 {
 	t_combat_creature* caster = get_caster();
-	t_creature_type    type = get_summoned_creature(m_cast_spell);
-	int                number = caster->get_spell_power(m_cast_spell, -1);
+	t_creature_type    type = get_summoned_creature(m_spell);
+	int                number = caster->get_spell_power(m_spell, -1);
 	t_battlefield&     battlefield = m_battlefield;
-	t_combat_creature* summoned = battlefield.find_summoned_creature(m_cast_spell, type, caster->get_controller());
+	t_combat_creature* summoned = battlefield.find_summoned_creature(m_spell, type, caster->get_controller());
 
 	if (summoned != 0)
 	{
@@ -175,11 +175,11 @@ void t_summoning_spell::execute(t_combat_creature& caster)
 		battlefield.place_object(m_creature, t_map_point_2d(m_creature->get_position()));
 		m_creature->set_wait_animation();
 		m_creature->set_influence();
-		m_creature->set_spell(m_cast_spell, message, 0, k_spell_source_cast);
+		m_creature->set_spell(m_spell, message, 0, k_spell_source_cast);
 		m_creature->fade_in(message);
 	}
 	else
-		m_creature->resurrect(caster.get_spell_power(m_cast_spell, -1) * m_creature->get_hit_points(), true);
+		m_creature->resurrect(caster.get_spell_power(m_spell, -1) * m_creature->get_hit_points(), true);
 	play_sound();
 }
 
@@ -258,8 +258,8 @@ t_combat_spell::t_action_list t_summoning_spell::generate_combat_ai_action_list(
 {
 	t_action_list      list;
 	t_combat_creature* caster = get_caster();
-	t_creature_type    type = get_summoned_creature(m_cast_spell);
-	int                number = caster->get_spell_power(m_cast_spell, -1);
+	t_creature_type    type = get_summoned_creature(m_spell);
+	int                number = caster->get_spell_power(m_spell, -1);
 	t_battlefield&     battlefield = m_battlefield;
 
 	if (!spellcasting_is_worthwhile(m_battlefield, m_caster->get_controller()))
@@ -268,7 +268,7 @@ t_combat_spell::t_action_list t_summoning_spell::generate_combat_ai_action_list(
 		return list;
 
 	double             weight;
-	t_combat_creature* summoned = battlefield.find_summoned_creature(m_cast_spell, type, caster->get_controller());
+	t_combat_creature* summoned = battlefield.find_summoned_creature(m_spell, type, caster->get_controller());
 
 	if (summoned != 0)
 		weight = summoned->get_hit_points() * summoned->get_ai_value_per_hit() * number;
@@ -332,7 +332,7 @@ VA(0x0087ccb0, 0x2f4)
 double t_summon_phantom::ai_weight(t_combat_creature const& target) const
 {
 	t_combat_creature* caster = get_caster();
-	int                power = caster->get_spell_power(m_cast_spell, -1);
+	int                power = caster->get_spell_power(m_spell, -1);
 	t_battlefield&     battlefield = m_battlefield;
 
 	if (target.get_const_hero() != 0)
@@ -389,7 +389,7 @@ void t_summon_phantom::cast_and_mirror(t_counted_ptr<t_combat_creature> target, 
 	t_creature_array&                army = battlefield.get_army(m_caster->get_controller());
 	t_combat_action_message          message(*m_caster, get_action_text(false), k_combat_action_message_priority_2);
 	t_counted_ptr<t_translation_animation> animation;
-	t_combat_creature*               summoned = battlefield.find_summoned_creature(m_cast_spell, target->get_creature_type(),
+	t_combat_creature*               summoned = battlefield.find_summoned_creature(m_spell, target->get_creature_type(),
 	                                                                               caster->get_controller());
 
 	if (summoned != 0)
@@ -423,5 +423,5 @@ void t_summon_phantom::cast_and_mirror(t_counted_ptr<t_combat_creature> target, 
 	creature->set_animation(animation);
 	creature->set_influence();
 	play_sound();
-	creature->set_spell(m_cast_spell, message, 0, k_spell_source_cast);
+	creature->set_spell(m_spell, message, 0, k_spell_source_cast);
 }

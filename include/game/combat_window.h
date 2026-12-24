@@ -101,6 +101,10 @@ public:
 	{
 		return defender ? m_is_defender || !m_is_network_game : !m_is_defender;
 	}
+	bool is_defender() const
+	{
+		return m_is_defender;
+	}
 	// Whether the side is played on another computer. The name is a guess.
 	bool is_remote(bool defender) const
 	{
@@ -152,15 +156,19 @@ private:
 	void create_displays(t_window* background);
 	void defend_click(t_button* button);
 	void initialize();
+	void net_action_started(t_network_message* message);
+	void net_begin_move(t_network_message* message);
+	void net_begin_ranged_attack(t_network_message* message);
 	void net_cast_spell(t_network_message* message);
 	void net_drop_player(t_network_message* message);
+	void net_move_to_attack(t_network_message* message);
+	void net_retreat();
 	void net_send_first_action_received();
 	void net_surrender_requested(t_network_message* message);
 	void options_click(t_button* button);
 	void place_combatants(t_town_image_level castle_level);
 	void retreat_click(t_button* button);
 	void surrender_click(t_button* button);
-	void update_movement_shading();
 	void update_status_icons();
 	void wait_click(t_button* button);
 

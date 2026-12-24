@@ -39,8 +39,8 @@ static t_button* create_kingdom_trade_player_button(t_screen_point& point, t_win
                                                     t_help_block const& help)
 {
 	t_cached_ptr<t_bitmap_group> banners = g_banners_55.get(0);
-	t_button*                    button = new t_button(point, parent);
 	t_screen_point               origin(0, 0);
+	t_button*                    button = new t_button(point, parent);
 	t_bitmap_layer*              layer = banners->find(k_player_color_keyword[color]);
 	t_bitmap_layer_window*       window = new t_bitmap_layer_window(layer, origin, button, true);
 
@@ -56,8 +56,8 @@ static t_button* create_kingdom_trade_material_button(t_screen_point& point, t_w
                                                       std::string keyword, t_help_block const& help)
 {
 	t_cached_ptr<t_bitmap_group> icons = g_material_icons_64.get(0);
-	t_button*                    button = new t_button(point, parent);
 	t_screen_point               origin(0, 0);
+	t_button*                    button = new t_button(point, parent);
 	t_bitmap_layer*              layer = icons->find(g_material_keywords[material]);
 	t_bitmap_layer_window*       window = new t_bitmap_layer_window(layer, origin, button, true);
 
@@ -72,12 +72,12 @@ VA(0x006bc6a0, 0x1e0f)
 void t_dialog_kingdom_trade::init_dialog(std::string const& title, std::string const& text)
 {
 	t_screen_point               offset(0, 0);
-	t_screen_rect                rect(0, 0, 0, 0);
+	t_screen_point               position(0, 0);
+	t_screen_rect                rect;
 	t_cached_ptr<t_bitmap_group> icons = g_material_icons_64.get(0);
 
-	get_help_block("material_display");
-
-	t_help_block const& help = get_help_block("kingdom_trade");
+	t_help_block const&          material_help = get_help_block("material_display");
+	t_help_block const&          help = get_help_block("kingdom_trade");
 
 	m_player = &m_frame->get_map()->get_local_player();
 	m_gold = m_player->get_funds()[k_gold];
@@ -91,19 +91,22 @@ void t_dialog_kingdom_trade::init_dialog(std::string const& title, std::string c
 	m_flag_highlight = new t_bitmap_layer_window(layer, -rect.top_left(), this, true);
 	m_flag_highlight->update_size();
 
-	t_screen_rect  first_rect = m_bitmaps->find("flag_1")->get_rect();
-	t_screen_point flag_offset = first_rect.top_left() - rect.top_left();
+	t_screen_point flag_offset = rect.top_left();
 
+	position = m_bitmaps->find("flag_1")->get_rect().top_left();
+	flag_offset = position - rect.top_left();
 	layer = m_bitmaps->find("frame");
 	rect = layer->get_rect();
 	m_material_frame = new t_bitmap_layer_window(layer, -rect.top_left(), this, true);
 	m_material_frame->update_size();
 
-	first_rect = m_bitmaps->find("gold_icon")->get_rect();
+	t_screen_point icon_offset = rect.top_left();
 
-	t_screen_point icon_offset = first_rect.top_left() - rect.top_left();
-	std::string    name;
-	int            i;
+	position = m_bitmaps->find("gold_icon")->get_rect().top_left();
+	icon_offset = position - rect.top_left();
+
+	std::string name;
+	int         i;
 
 	for (i = 0; i < k_material_count; i++)
 	{
@@ -124,18 +127,19 @@ void t_dialog_kingdom_trade::init_dialog(std::string const& title, std::string c
 
 	for (i = 0; i < m_frame->get_map()->get_player_count(); i++)
 	{
-		t_player* player = &m_frame->get_map()->get_player(i);
+		t_player* player = m_frame->get_map()->get_players()[i];
 
-		if (!is_ally(m_player, player))
-			continue;
-		rect = m_bitmaps->find(format_string("flag_%d", flag_count + 1))->get_rect();
-		m_flag_buttons[flag_count] =
-			create_kingdom_trade_player_button(rect.top_left(), background, player->get_color(), help);
-		m_flag_colors[flag_count] = player->get_color();
-		m_flag_buttons[flag_count]->set_click_handler(
-			add_2nd_argument(bound_handler(*this, &t_dialog_kingdom_trade::flag_clicked), flag_count));
-		m_flag_positions.push_back(rect.top_left() - flag_offset);
-		flag_count++;
+		if (is_ally(m_player, player))
+		{
+			rect = m_bitmaps->find(format_string("flag_%d", flag_count + 1))->get_rect();
+			m_flag_buttons[flag_count] =
+				create_kingdom_trade_player_button(rect.top_left(), background, player->get_color(), help);
+			m_flag_colors[flag_count] = player->get_color();
+			m_flag_buttons[flag_count]->set_click_handler(
+				add_2nd_argument(bound_handler(*this, &t_dialog_kingdom_trade::flag_clicked), flag_count));
+			m_flag_positions.push_back(rect.top_left() - flag_offset);
+			flag_count++;
+		}
 	}
 	for (; flag_count < sizeof(m_flag_colors) / sizeof(m_flag_colors[0]); flag_count++)
 	{
@@ -152,15 +156,14 @@ void t_dialog_kingdom_trade::init_dialog(std::string const& title, std::string c
 	close_button->set_click_handler(bound_handler(*this, &t_dialog_kingdom_trade::close_click));
 	close_button->add_hotkey(t_key_event(k_key_escape, 0));
 
-	m_bitmaps->find("give_released");
+	position = m_bitmaps->find("give_released")->get_rect().top_left() + offset;
 	m_give_button = create_button(m_bitmaps, "give", this, t_screen_point(0, 0));
 	handler = bound_handler(*this, &t_dialog_kingdom_trade::give_clicked);
 	m_give_button->set_click_handler(handler);
 	set_help(m_give_button, help, "give");
 
-	t_screen_point point = m_bitmaps->find("max_button")->get_rect().top_left() + offset;
-
-	m_max_button = new t_button(g_max_button.get(0), point, this, "");
+	position = m_bitmaps->find("max_button")->get_rect().top_left() + offset;
+	m_max_button = new t_button(g_max_button.get(0), position, this, "");
 	handler = bound_handler(*this, &t_dialog_kingdom_trade::max_clicked);
 	m_max_button->set_click_handler(handler);
 	set_help(m_max_button, help, "maximum");
@@ -176,15 +179,15 @@ void t_dialog_kingdom_trade::init_dialog(std::string const& title, std::string c
 
 	rect = m_bitmaps->find("title")->get_rect() + offset;
 	window = new t_text_window(get_font(20), rect, this, title, t_pixel_24(0, 0, 0), false, false);
-	window->set_center_horizontal(true);
+	window->set_justification(k_justify_center);
 	window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	rect = m_bitmaps->find("text")->get_rect() + offset;
 	window = new t_text_window(get_font(20), rect, this, text, t_pixel_24(0, 0, 0), false, false);
-	window->set_center_horizontal(true);
+	window->set_justification(k_justify_center);
 	window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	rect = m_bitmaps->find("allies")->get_rect() + offset;
 	window = new t_text_window(get_font(rect.height()), rect, this, k_text_allies, t_pixel_24(0, 0, 0), false, false);
-	window->set_center_horizontal(true);
+	window->set_justification(k_justify_center);
 	window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 
 	std::string text_name;
@@ -194,23 +197,21 @@ void t_dialog_kingdom_trade::init_dialog(std::string const& title, std::string c
 		text_name = format_string("%s_text", g_material_keywords[i]);
 		rect = m_bitmaps->find(text_name)->get_rect();
 		m_material_texts[i] = new t_text_window(get_font(16), rect, this, "", t_pixel_24(0, 0, 0), false, false);
-		m_material_texts[i]->set_center_horizontal(true);
+		m_material_texts[i]->set_justification(k_justify_center);
 	}
 	rect = m_bitmaps->find("give_text")->get_rect() + offset;
 	m_amount_text = new t_text_window(get_font(rect.height()), rect, this, "", t_pixel_24(0, 0, 0), false, false);
-	m_amount_text->set_center_horizontal(true);
+	m_amount_text->set_justification(k_justify_center);
 	m_amount_text->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	flag_clicked(0, 0);
 	material_clicked(0, 0);
 	m_amount_text->set_text("0");
 	show_material_amount();
 
-	t_screen_point position(get_parent()->get_width(), get_parent()->get_height());
+	t_screen_rect parent_rect = get_parent()->get_client_rect();
 
 	rect = m_bitmaps->get_rect();
-	position.x -= rect.width();
-	position.y -= rect.height();
-	rect += position / 2;
+	rect += (parent_rect.size() - rect.size()) / 2;
 	init(rect);
 }
 

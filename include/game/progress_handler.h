@@ -30,7 +30,7 @@ public:
 	}
 	void set_maximum(int maximum)
 	{
-		if (m_maximum != maximum)
+		if (maximum != m_maximum)
 		{
 			m_maximum = maximum;
 			update_progress();

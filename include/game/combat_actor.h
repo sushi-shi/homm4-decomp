@@ -53,7 +53,10 @@ public:
 	{
 		m_is_shadow_enabled = enabled;
 	}
-	t_counted_ptr<t_counted_idle_processor> get_animation() const;
+	t_counted_ptr<t_counted_idle_processor> get_animation() const
+	{
+		return m_animation;
+	}
 	t_map_point_3d                          get_body_center() const;
 	int                                     get_brightness() const
 	{

@@ -143,12 +143,12 @@ t_dialog_booty::t_dialog_booty(t_window* parent, t_adventure_frame* frame, t_cre
 	layer = m_bitmaps->find("title");
 	text_window = new t_text_window(get_font(20), layer->get_rect(), background, title, t_pixel_24(0, 0, 0), false, false);
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
-	text_window->set_center_horizontal(true);
+	text_window->set_justification(k_justify_center);
 
 	layer = m_bitmaps->find("text");
 	text_window = new t_text_window(get_font(16), layer->get_rect(), background, text, t_pixel_24(0, 0, 0), false, false);
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
-	text_window->set_center_horizontal(true);
+	text_window->set_justification(k_justify_center);
 
 	t_button* button;
 
@@ -180,7 +180,7 @@ t_dialog_booty::t_dialog_booty(t_window* parent, t_adventure_frame* frame, t_cre
 			m_displays[i].m_frame = new t_bitmap_layer_window(released, rect.top_left(), background, true);
 			m_displays[i].m_highlight = new t_bitmap_layer_window(highlighted, rect.top_left(), background, true);
 			m_displays[i].m_source
-				= new t_drag_artifact_source(icon_rect + rect.top_left(), k_artifact_slot_none, this, background);
+				= new t_drag_artifact_source(rect + icon_rect.top_left(), k_artifact_slot_none, this, background);
 		}
 	}
 
@@ -197,7 +197,7 @@ t_dialog_booty::t_dialog_booty(t_window* parent, t_adventure_frame* frame, t_cre
 
 	t_screen_rect rect = m_bitmaps->get_rect();
 
-	rect += (get_parent()->get_screen_rect().size() - rect.size()) / 2;
+	rect += (get_parent()->get_client_rect().size() - rect.size()) / 2;
 	init(rect);
 	update_booty_display();
 }
@@ -338,7 +338,7 @@ bool send_booty(t_player* player, t_creature_array& creatures, t_artifact_list& 
 		if (!listener.wait_for_answer())
 			return false;
 	}
-	catch (std::exception&)
+	catch (std::exception& error)
 	{
 		return false;
 	}
@@ -386,7 +386,7 @@ void receive_booty(t_adventure_frame* frame, t_adventure_map* map, t_network_mes
 		creatures->write(*answer);
 		get_network_manager()->send(message->get_sender_id(), answer, false, true);
 	}
-	catch (std::exception&)
+	catch (std::exception& error)
 	{
 	}
 }

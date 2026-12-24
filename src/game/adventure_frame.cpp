@@ -1090,9 +1090,7 @@ void t_adventure_frame::net_map_replace(t_counted_ptr<t_network_message> message
 		autosave_game();
 	}
 	else
-	{
 		show_player_scroll_window();
-	}
 }
 
 VA(0x004a9230, 0x54d)
@@ -1144,9 +1142,7 @@ void t_adventure_frame::net_map_delta(t_counted_ptr<t_network_message> message)
 			do_end_turn(false);
 		}
 		else
-		{
 			start_human_turn();
-		}
 		if (!m_map->is_game_over())
 			autosave_game();
 	}
@@ -1204,9 +1200,7 @@ void t_adventure_frame::move_selected_army(t_button* button)
 		start_army_moving(m_selected_army.get());
 	}
 	else
-	{
 		m_map_window->halt_movement();
-	}
 }
 
 // Dead in retail (never read):
@@ -1588,9 +1582,7 @@ void t_adventure_frame::set_resolution(int resolution)
 		m_gold.init(m_bitmaps, &m_map->get_local_player(), gold_layer->get_rect().top_left(), m_gold_bar.get());
 	}
 	else
-	{
 		m_materials.init(m_bitmaps, &m_map->get_local_player(), right_layer->get_rect().top_left(), m_right_window);
-	}
 
 	t_screen_rect rect;
 	t_screen_rect frame_rect;
@@ -1826,9 +1818,7 @@ void t_adventure_frame::process_arriving_caravans_generate_external_armies(t_tow
 				}
 			}
 			else if (is_blocked)
-			{
 				continue;
-			}
 
 			bool can_create_army;
 			bool no_space;
@@ -2085,9 +2075,7 @@ void t_adventure_frame::force_end_turn()
 	if (m_playback != 0)
 	{
 		if (m_playback->unknown_10())
-		{
 			replay_turn_finish();
-		}
 		else
 		{
 			m_end_turn_callback.start(0, bound_handler(*this, &t_adventure_frame::force_end_turn));
@@ -2235,9 +2223,7 @@ void t_adventure_frame::show_player_scroll_window()
 		m_player_window->init(m_scroll_position, m_right_window, &m_map->get_current_player());
 	}
 	else
-	{
 		m_player_window->set_player(&m_map->get_current_player());
-	}
 }
 
 DATA(0x00a988c0)
@@ -2293,9 +2279,7 @@ void t_adventure_frame::start_human_turn()
 		if (days > 0)
 		{
 			if (days == 1)
-			{
 				ok_dialog(k_text_victory_pending_singular, false);
-			}
 			else
 			{
 				std::string text = replace_keywords(k_text_victory_pending_plural, "%days", format_string("%d", days));
@@ -2314,9 +2298,7 @@ void t_adventure_frame::start_human_turn()
 		int days = m_map->get_victory_timer();
 
 		if (days == 1)
-		{
 			ok_dialog(k_text_defeat_pending_singular, false);
-		}
 		else
 		{
 			std::string text = replace_keywords(k_text_defeat_pending_plural, "%days", format_string("%d", days));
@@ -2530,9 +2512,7 @@ void t_adventure_frame::options()
 		t_creature_array* army = get_selected_creatures();
 
 		if (army != 0)
-		{
 			update_active_sounds(army->get_position(), *m_map);
-		}
 		else if (m_map_window != 0)
 		{
 			t_screen_point       center = m_map_window->get_view_pos() + m_map_window->get_view_size() / 2;
@@ -2740,9 +2720,7 @@ void t_adventure_frame::select_town(t_town* town, bool with_music)
 		update_active_sounds(town_position, *m_map);
 	}
 	else if (m_army_window != 0)
-	{
 		m_army_window->set_army(0);
-	}
 	m_map->clear_selection();
 }
 
@@ -3345,9 +3323,7 @@ t_army* t_adventure_frame::create_army(t_adventure_object* source, t_army* army,
 			select_army(army);
 	}
 	else if (!update_army(army))
-	{
 		return 0;
-	}
 	return army;
 }
 
@@ -3840,9 +3816,7 @@ void t_adventure_frame::set_army_mode(bool army_mode)
 		if (m_army_window != 0)
 		{
 			if (m_selected_army == 0)
-			{
 				m_army_window->set_army(0);
-			}
 			else
 			{
 				m_army_window->set_army(m_selected_army.get());
@@ -3857,9 +3831,7 @@ void t_adventure_frame::set_army_mode(bool army_mode)
 		if (m_army_window != 0)
 		{
 			if (m_selected_town == 0)
-			{
 				m_army_window->set_army(0);
-			}
 			else
 			{
 				m_army_window->set_army(&m_selected_town->get_garrison());
@@ -3989,9 +3961,7 @@ void t_adventure_frame::on_idle()
 		m_key_scroll_direction = get_key_direction();
 	}
 	else
-	{
 		m_keys_scroll = false;
-	}
 }
 
 // Evidence: the debug map has the name; every caller has it inline, so the linker dropped its own copy.
@@ -4009,13 +3979,9 @@ void t_adventure_frame::select_first_item()
 	t_player& player = m_map->get_local_player();
 
 	if (player.get_armies()->size() > 0)
-	{
 		select_army(player.get_armies()->front());
-	}
 	else if (player.get_towns()->size() > 0)
-	{
 		select_town(player.get_towns()->front(), true);
-	}
 	else
 	{
 		select_army(0);
@@ -4049,9 +4015,7 @@ void t_adventure_frame::keyboard_move_army(t_direction direction)
 		}
 	}
 	else
-	{
 		m_map_window->halt_movement();
-	}
 }
 
 DATA(0x00a992c8)
@@ -4078,9 +4042,7 @@ bool t_adventure_frame::key_down(t_key_event event)
 		if (m_chat_processor != 0)
 		{
 			if (m_chat_window == 0)
-			{
 				m_chat_window = new t_chat_window(this, m_chat_processor);
-			}
 			else
 			{
 				m_chat_window->close(true);
@@ -5065,9 +5027,7 @@ void t_adventure_frame::net_handoff_turn(unsigned long player_id, bool starts_ga
 		net_send_full_update(0, starts_game);
 	}
 	else
-	{
 		net_send_delta_update(player_id, starts_game);
-	}
 }
 
 VA(0x004c32d0, 0x18b)

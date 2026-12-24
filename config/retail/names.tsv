@@ -3128,3 +3128,14 @@ rva	kind	unit	name
 0x376930	function	-	??_E?$t_bound_handler_1@Vt_main_menu@@W4t_expansion_version@@@@W7AEPAXI@Z
 0x376920	function	-	??_E?$t_bound_handler@Vt_main_menu@@@@W7AEPAXI@Z
 0x376910	function	-	??_E?$t_bound_handler_1@Vt_main_menu@@PAVt_button@@@@W7AEPAXI@Z
+0x6be540	data	-	?_Nilrefs@?$_Tree@W4t_player_color@@U?$pair@$$CBW4t_player_color@@K@std@@U_Kfn@?$map@W4t_player_color@@KU?$less@W4t_player_color@@@std@@V?$allocator@K@3@@3@U?$less@W4t_player_color@@@3@V?$allocator@K@3@@std@@1IA
+0x3db460	function	-	??0t_network_player_map@@QAE@XZ
+0x3db510	function	-	??0t_network_player_map@@QAE@PBUt_player_setup@@@Z
+0x579814	data	-	??_7?$t_abstract_function_1@XW4t_expansion_version@@@@6B@
+0x58bb5c	data	-	??_7?$t_bound_handler_1@Vt_main_menu@@W4t_expansion_version@@@@6Bt_counted_object@@@
+0x58bb50	data	-	??_7?$t_bound_handler_1@Vt_main_menu@@W4t_expansion_version@@@@6B?$t_abstract_function_1@XW4t_expansion_version@@@@@
+0xe1980	function	-	?update_shroud_transition_maps@t_adventure_map@@QAEXXZ
+0x58babc	data	-	??_7t_main_menu@@6Bt_window@@@
+0x699350	data	-	?k_text_wrong_password@@3Vt_external_string@@B
+0x2e65c0	function	unit_2daef0	??1?$vector@Ut_unknown_item@t_network_setup@@V?$allocator@Ut_unknown_item@t_network_setup@@@std@@@std@@QAE@XZ
+0x64c988	data	-	??_R0?AVt_read_failure_no_message@t_adventure_map@@@8

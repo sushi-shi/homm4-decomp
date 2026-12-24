@@ -106,7 +106,7 @@ public:
 
 protected:
 	void         create_buttons(int width);
-	t_button*    create_group(std::string const& text_layer, std::string const& button_name, std::string const& text,
+	t_button*    create_group(std::string const& button_name, std::string const& text_layer, std::string const& text,
 	                          t_item& item, int index, t_handler_1<t_button*> handler, std::string help);
 	void         credits_clicked();
 	void         high_score_clicked();

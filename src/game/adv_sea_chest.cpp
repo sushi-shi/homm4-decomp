@@ -143,7 +143,7 @@ void t_adv_sea_chest::initialize(t_adventure_map& map)
 VA(0x00469850, 0x79)
 bool t_adv_sea_chest::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
 {
-	m_artifact = static_cast<t_artifact_type>(get<int>(stream));
+	m_artifact = get<t_artifact_type>(stream);
 	m_gold = get<int>(stream);
 	return true;
 }

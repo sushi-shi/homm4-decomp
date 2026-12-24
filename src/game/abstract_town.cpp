@@ -306,7 +306,7 @@ bool t_abstract_town::read(std::streambuf& stream, t_qualified_adv_object_type c
 		m_name_is_custom = !m_name.empty();
 	else
 		m_name_is_custom = get<bool>(stream);
-	m_type = (t_town_type)get<int>(stream);
+	m_type = get<t_town_type>(stream);
 	read_events(stream, version);
 	if (version < 16)
 		m_ai_importance = 0;

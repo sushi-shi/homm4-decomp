@@ -203,9 +203,9 @@ DATA(0x00a99138)
 static t_button_cache const k_view_world_button("button.view_world");
 DATA(0x00a99128)
 static t_button_cache const k_thieves_guild_button("button.thieves_guild");
-t_external_string const k_text_save("save.dialog");
-t_external_string const k_text_cancel("cancel");
-t_external_string const k_text_quit("quit");
+extern t_external_string const k_text_save("save.dialog");
+extern t_external_string const k_text_cancel("cancel");
+extern t_external_string const k_text_quit("quit");
 DATA(0x00a990c8)
 static t_external_string const k_text_game_menu("game_menu");
 DATA(0x00a990b0)
@@ -307,8 +307,6 @@ static t_external_string const k_text_army_sleep("army_sleep.misc");
 
 DATA(0x00a98c70)
 static t_counted_ptr<t_basic_dialog> s_quit_dialog;
-DATA(0x00a98c6c)
-static t_counted_ptr<t_dialog_cheat> s_cheat_dialog;
 
 // The state of the screen belongs to one player: the other one at the computer must not see it.
 class t_player_info_hider
@@ -362,7 +360,8 @@ void set_visible_materials(t_material_display& display, bool only_gold)
 }
 }
 
-static t_counted_ptr<t_window> s_win_lose_window;
+DATA(0x00a98c6c)
+static t_counted_ptr<t_dialog_cheat> s_cheat_dialog;
 
 VA(0x004a32a0, 0xed)
 static int get_local_player_number(t_counted_ptr<t_adventure_map> map)
@@ -577,11 +576,11 @@ t_adventure_frame::~t_adventure_frame()
 	call_listeners(&t_adventure_frame_listener::on_frame_closed);
 	if (m_map_window != 0)
 		m_map_window->set_frame(0);
-	if (s_win_lose_window != 0)
+	if (s_cheat_dialog != 0)
 	{
-		if (s_win_lose_window->is_open())
-			s_win_lose_window->close(true);
-		s_win_lose_window = 0;
+		if (s_cheat_dialog->is_open())
+			s_cheat_dialog->close(true);
+		s_cheat_dialog = 0;
 	}
 	get_network_manager()->remove_message_processor(this);
 	if (m_cheat_menu_removed)
@@ -610,7 +609,7 @@ DATA(0x00a98bc8)
 static t_external_string const k_text_main_menu("main_menu");
 DATA(0x00a98bb0)
 static t_external_string const k_text_options("options");
-t_external_string const k_text_quit_title("quit");
+extern t_external_string const k_text_quit_title("quit");
 
 VA(0x004a5910, 0x55)
 void t_adventure_frame::materials_cheat()
@@ -1687,7 +1686,7 @@ void t_adventure_frame::creature_double_click(t_creature_array_window* window, i
 }
 
 VA(0x004af200, 0x81)
-void t_adventure_frame::creature_array_changed(int change)
+void t_adventure_frame::creature_array_changed(t_creature_array_window_change_type change)
 {
 	switch (change)
 	{
@@ -2133,6 +2132,7 @@ void t_adventure_frame::end_turn_click(t_button* button)
 	close_active_sounds();
 
 	t_sound_cache        music = get_music_playing();
+	DATA(0x00a988d8)
 	static t_sound_cache end_turn_music("end_turn");
 
 	play_music(end_turn_music);

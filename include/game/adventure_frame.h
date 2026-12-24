@@ -191,7 +191,7 @@ protected:
 	void        create_adventure_map_window();
 	t_button*   create_button(char const* name, t_button_cache const& cache, t_screen_point point);
 	void        create_buttons();
-	void        creature_array_changed(int change);
+	void        creature_array_changed(t_creature_array_window_change_type change);
 	void        creature_double_click(t_creature_array_window* window, int index);
 	void        dig();
 	void        end_turn_animation_finished(t_window* window);
@@ -271,6 +271,7 @@ private:
 	t_counted_ptr<t_chat_processor>           m_chat_processor;
 	t_counted_ptr<t_chat_window>              m_chat_window;
 	t_creature_detail_display                 m_creature_details;
+	int                                       m_unknown_168;    // never set
 	t_counted_ptr<t_day_scroll_window>        m_day_window;
 	int                                       m_scroll_speed;
 	bool                                      m_shroud_turned_on; // by this object, for a network game

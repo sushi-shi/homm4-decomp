@@ -41,14 +41,6 @@ int const k_population_scale = 700;
 // A spell of a mage guild.
 struct t_guild_spell
 {
-	t_guild_spell()
-	{
-	}
-	t_guild_spell(t_spell new_spell, bool new_is_available)
-		: spell(new_spell), is_available(new_is_available)
-	{
-	}
-
 	t_spell spell;
 	bool    is_available; // the guild has the level for it
 };
@@ -167,11 +159,14 @@ public:
 	virtual void                   activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
 	                                                t_adventure_frame* frame);
 	virtual float                  ai_activation_value_drop(t_creature_array const& army) const;
-	virtual float                  ai_value(t_adventure_ai const& ai, t_creature_array const& army, int unknown) const;
+	virtual float                  ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const;
 	virtual void                   destroy();
 	virtual t_skill_mastery        get_anti_stealth_level() const;
 	virtual t_bitmap_cursor const& get_cursor(t_adventure_map_window const& window, t_army const* army) const;
-	virtual t_town*                get_town();
+	virtual t_town* get_town()
+	{
+		return this;
+	}
 	virtual int                    get_version() const;
 	virtual bool                   get_virtual_position(t_adv_map_point& result) const;
 	virtual void                   initialize(t_adventure_map& map);

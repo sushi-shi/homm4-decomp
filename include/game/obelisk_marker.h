@@ -12,6 +12,7 @@ class t_obelisk_marker
 {
 public:
 	t_obelisk_marker()
+		: m_radius(0)
 	{
 	}
 	t_obelisk_marker(t_level_map_point_2d const& position, unsigned short radius)

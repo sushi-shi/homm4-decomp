@@ -178,7 +178,6 @@ void t_network_setup::t_player_panel::initialize_frame_names()
 	}
 }
 
-// Not exact: the exception of the put in the loop is made by a call; the budget of ours has 1 too much.
 VA(0x006e8c20, 0x27b)
 bool t_network_setup::t_player_panel::write(std::streambuf& stream) const
 {
@@ -188,27 +187,29 @@ bool t_network_setup::t_player_panel::write(std::streambuf& stream) const
 	put(stream, m_is_ready);
 	write_string16(stream, m_name_window->get_text());
 	put(stream, m_color);
-	put(stream, m_team);
+	stream << m_team;
 
 	int count = m_alignments.size();
 
-	put(stream, count);
+	stream << count;
 	for (int i = 0; i < count; i++)
 	{
 		int alignment = m_alignments[i];
 
-		put(stream, alignment);
+		stream << alignment;
 	}
-	put(stream, m_alignment);
+	stream << m_alignment;
 	return true;
 }
 
-// Not exact: the original calls resize; the budget of ours is 3 too large for that.
+// Not exact: the original calls resize, whose budget is a little too large in ours.
 VA(0x006e8ea0, 0x3a2)
 bool t_network_setup::t_player_panel::read(std::streambuf& stream)
 {
-	m_network_id = get<unsigned long>(stream);
-	set_network_id(m_network_id);
+	unsigned long id;
+
+	stream >> id;
+	set_network_id(id);
 	stream >> m_can_be_human;
 	set_can_be_human(m_can_be_human);
 	stream >> m_is_taken;
@@ -222,10 +223,7 @@ bool t_network_setup::t_player_panel::read(std::streambuf& stream)
 	read_string16(stream, name);
 	set_name(name);
 	m_name_window->set_text(name);
-	int color;
-
-	stream >> color;
-	set_color((t_player_color)color);
+	set_color(get<t_player_color>(stream));
 	stream >> m_team;
 	set_team(m_team);
 
@@ -234,7 +232,12 @@ bool t_network_setup::t_player_panel::read(std::streambuf& stream)
 	stream >> count;
 	m_alignments.resize(count);
 	for (int i = 0; i < count; i++)
-		m_alignments[i] = get<int>(stream);
+	{
+		int alignment;
+
+		stream >> alignment;
+		m_alignments[i] = alignment;
+	}
 	stream >> m_alignment;
 	select_alignment(m_alignment);
 	return true;

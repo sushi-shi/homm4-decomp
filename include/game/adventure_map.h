@@ -247,6 +247,7 @@ public:
 	void            process_placed_events(std::string const& name, t_army& army, t_counted_ptr<t_adventure_object> object);
 	void            remove_by_deletion_marker(std::string const& name); // removes the objects with this marker
 	void            set_boolean_script_variable(std::string const& name, bool value);
+	void            attach_event_to_adventure_map(t_adventure_event_base* event);
 	void            attach_event_to_adventure_map(t_adventure_object* object, t_adventure_event_base* event);
 	bool            record_remove_event(t_adventure_object* object);
 	bool            record_set_owner_event(t_owned_adv_object* object, int player_number);
@@ -369,6 +370,7 @@ public:
 	void                              remove_teleporter_exit(t_counted_ptr<t_adv_teleporter_exit> const& exit);
 	bool                              activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
 	                                                   t_adventure_frame* frame);
+	void assign_global_id(t_adventure_object* object, unsigned int const& global_id);
 	t_adventure_object*               get_adventure_object_with_gid(unsigned int const& global_id);
 	t_adventure_object_cache_manager* get_cache_manager();
 	t_hero*         create_hero(t_default_hero const& hero, t_town_type alignment) const;
@@ -608,6 +610,7 @@ public:
 	}
 	float        get_percent_explored(int team) const; // 1 for all of the map
 	int          get_team_lighthouse_count(int player_number) const;
+	void         initialize_players(t_difficulty difficulty);
 	bool         has_human_players(int team) const;
 	int          which_team_owns_all_towns() const; // -1 if there is none
 	int get_saved_game_version() const
@@ -671,6 +674,9 @@ protected:
 	void initialize();
 	void initialize(int size, int level_count, int unknown_36c, t_difficulty difficulty, int unknown_9f8, int expansion);
 	void process_new_day();
+	void begin_neutral_turn(); // of the objects that have no owner
+	int  get_next_player() const;
+	void rollback_replay_events(int player_number);
 	bool is_permanently_blocked(t_adv_map_point const& point) const;
 	bool read_deletion_marker_map(std::streambuf& stream, int version);
 	bool read_events(std::streambuf& stream, int version);
@@ -690,6 +696,26 @@ protected:
 	bool read_terrain_map(std::streambuf& stream, int version);
 	bool read_winloss_strings(std::streambuf& stream, int version);
 	bool write_allowed_spells(std::streambuf& stream) const;
+	bool read_ai_importance_maps(std::streambuf& stream, int version);
+	bool read_allowed_artifacts(std::streambuf& stream, int version);
+	bool read_allowed_skills(std::streambuf& stream, int version);
+	bool read_carryover_artifacts(std::streambuf& stream, int version);
+	bool read_cut_scene_info(std::streambuf& stream, int version);
+	bool read_monthly_creatures(std::streambuf& stream, int version);
+	bool read_replay_event_state_cache(std::streambuf& stream);
+	bool write_ai_importance_maps(std::streambuf& stream) const;
+	bool write_allowed_artifacts(std::streambuf& stream) const;
+	bool write_allowed_heroes(std::streambuf& stream) const;
+	bool write_allowed_skills(std::streambuf& stream) const;
+	bool write_carryover_artifacts(std::streambuf& stream) const;
+	bool write_carryover_data(std::streambuf& stream) const;
+	bool write_cut_scene_info(std::streambuf& stream) const;
+	bool write_defeated_heroes(std::streambuf& stream) const;
+	bool write_replay_event_state_cache(std::streambuf& stream) const;
+	bool write_winloss_strings(std::streambuf& stream) const;
+	bool record_placement_event(t_adventure_object* object, t_level_map_point_2d position);
+	void calculate_ferry_groups_push(t_level_map_point_2d const& point, t_level_map_point_2d_list& points,
+	                                 t_bool_array& tested) const;
 	bool write_caravans(std::streambuf& stream) const;
 	bool write_monthly_creatures(std::streambuf& stream) const;
 	bool write_replay_events(std::streambuf& stream) const;
@@ -737,9 +763,6 @@ private:
 
 	struct t_object_node
 	{
-		t_object_node();
-		~t_object_node();
-
 		t_counted_ptr<t_adventure_object> object;
 		int                               next; // -1 for none; of a free node: the next free one
 		int                               previous;

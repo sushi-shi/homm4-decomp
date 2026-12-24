@@ -3326,3 +3326,58 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "combat_window"
 source = "src/game/combat_window.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "color_count"
+source = "src/game/color_count.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "color_cube"
+source = "src/game/color_cube.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "color_sum"
+source = "src/game/color_sum.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "palette_creator"
+source = "src/game/palette_creator.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "combat_object_visitor"
+source = "src/game/combat_object_visitor.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_1d1190"
+source = "src/game/unit_1d1190.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_23bd80"
+source = "src/game/unit_23bd80.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_4c9ac0"
+source = "src/game/unit_4c9ac0.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_4d3e30"
+source = "src/game/unit_4d3e30.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_4d3e50"
+source = "src/game/unit_4d3e50.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_ca8f0"
+source = "src/game/adventure_frame_listener.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

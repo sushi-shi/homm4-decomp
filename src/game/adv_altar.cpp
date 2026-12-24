@@ -93,11 +93,11 @@ void t_adv_altar::activate_trigger(t_army* army, t_adv_map_point const& point, t
 
 	t_creature_array&    creatures = army->get_creatures();
 	std::vector<t_hero*> heroes;
-	t_skill_type         skill = m_skill;
 	bool                 has_heroes = false;
 	bool                 is_denied = false;
 	bool                 are_dead = true;
-	std::string          text;
+	t_skill_type         skill = m_skill;
+	std::vector<t_hero*> denied_heroes; // not used: retail builds and frees a second vector
 	int                  i;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
@@ -125,6 +125,9 @@ void t_adv_altar::activate_trigger(t_army* army, t_adv_map_point const& point, t
 		}
 		heroes.push_back(hero);
 	}
+
+	std::string text;
+
 	if (!has_heroes)
 	{
 		text = get_text("no_heroes");
@@ -173,36 +176,39 @@ void t_adv_altar::select_skill_for_computer(t_army& army)
 
 		if (hero == 0 || hero->is_dead())
 			continue;
-		if (hero->get_skill(m_skill) == k_mastery_none)
+
+		t_skill_mastery mastery = hero->get_skill(m_skill);
+
+		if (mastery == k_mastery_none)
 		{
 			if (!ai_wants_primary_skill(hero, m_skill, &army) || hero->get_primary_skill_count() >= k_maximum_primary_skills)
 				continue;
 
-			t_skill skill(m_skill, k_mastery_basic);
+			t_skill skill(m_skill, enum_add(mastery, 1));
 			float   value = ai_value_of_skill_increase(hero, skill, &army, true) + k_base_value;
 
 			if (value > best_value)
 			{
 				best_value = value;
 				best_hero = hero;
-				best_skill = skill.type;
+				best_skill = m_skill;
 			}
 		}
 		else
 		{
 			t_skill_type type = hero_can_learn_more_skill(m_skill, hero);
 
-			if (type == k_skill_none)
-				continue;
-
-			t_skill skill(type, enum_add(hero->get_skill(type), 1));
-			float   value = ai_value_of_skill_increase(hero, skill, &army, true) + k_base_value;
-
-			if (value > best_value)
+			if (type != k_skill_none)
 			{
-				best_value = value;
-				best_hero = hero;
-				best_skill = type;
+				t_skill skill(type, enum_add(hero->get_skill(type), 1));
+				float   value = ai_value_of_skill_increase(hero, skill, &army, true) + k_base_value;
+
+				if (value > best_value)
+				{
+					best_value = value;
+					best_hero = hero;
+					best_skill = type;
+				}
 			}
 		}
 	}
@@ -234,29 +240,31 @@ float t_adv_altar::ai_value(t_adventure_ai const& ai, t_creature_array const& ar
 		if (hero == 0 || hero->is_dead())
 			continue;
 
-		if (hero->get_skill(m_skill) == k_mastery_none)
+		t_skill_mastery mastery = hero->get_skill(m_skill);
+
+		if (mastery == k_mastery_none)
 		{
-			if (!ai_wants_primary_skill(hero, m_skill, &army) || hero->get_primary_skill_count() >= k_maximum_primary_skills)
-				continue;
+			if (ai_wants_primary_skill(hero, m_skill, &army) && hero->get_primary_skill_count() < k_maximum_primary_skills)
+			{
+				t_skill skill(m_skill, enum_add(mastery, 1));
+				float   value = ai_value_of_skill_increase(hero, skill, &army, true) + k_base_value;
 
-			t_skill skill(m_skill, k_mastery_basic);
-			float   value = ai_value_of_skill_increase(hero, skill, &army, true) + k_base_value;
-
-			if (value > best_value)
-				best_value = value;
+				if (value > best_value)
+					best_value = value;
+			}
 		}
 		else
 		{
 			t_skill_type type = hero_can_learn_more_skill(m_skill, hero);
 
-			if (type == k_skill_none)
-				continue;
+			if (type != k_skill_none)
+			{
+				t_skill skill(type, enum_add(hero->get_skill(type), 1));
+				float   value = ai_value_of_skill_increase(hero, skill, &army, true) + k_base_value;
 
-			t_skill skill(type, enum_add(hero->get_skill(type), 1));
-			float   value = ai_value_of_skill_increase(hero, skill, &army, true) + k_base_value;
-
-			if (value > best_value)
-				best_value = value;
+				if (value > best_value)
+					best_value = value;
+			}
 		}
 	}
 	return best_value;
@@ -264,7 +272,7 @@ float t_adv_altar::ai_value(t_adventure_ai const& ai, t_creature_array const& ar
 
 VA(0x0042e2b0, 0x131)
 t_random_altar::t_random_altar(std::string const& model_name)
-	: t_stationary_adventure_object(model_name), m_skills(0x1ff), m_linkage_data(true), m_skill(k_skill_life)
+	: t_stationary_adventure_object(model_name), m_skills(~std::bitset<k_primary_skill_count>()), m_linkage_data(true), m_skill(k_skill_life)
 {
 }
 

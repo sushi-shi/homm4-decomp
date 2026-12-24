@@ -32,8 +32,7 @@ public:
 	// 0 to 32767
 	int operator()()
 	{
-		m_seed = m_seed * 214013 + 2531011;
-		return (m_seed >> 16) & 0x7fff;
+		return ((m_seed = m_seed * 214013 + 2531011) >> 16) & 0x7fff;
 	}
 	// 0 to count - 1
 	int operator()(int count)
@@ -71,7 +70,7 @@ public:
 		return (t_player_color)((*this)() % count);
 	}
 	// Both limits are possible results.
-	t_town_building operator()(t_town_building minimum, t_town_building maximum)
+	t_town_building operator()(int minimum, t_town_building maximum)
 	{
 		return (t_town_building)((*this)() % (maximum - minimum + 1) + minimum);
 	}

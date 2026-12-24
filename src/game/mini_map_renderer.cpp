@@ -619,26 +619,25 @@ void t_mini_map_renderer::t_impl::draw(t_screen_rect const& rect)
 		int                  view_area = m_view_size.x * m_view_size.y;
 		unsigned short*      line = m_back_buffer->advance_line(m_back_buffer->get_data_ptr(), rect.top) + rect.left;
 		t_screen_point       point;
-		int                  line_row = (rect.top * m_view_size.x - rect.left * m_view_size.y + view_area) * map_size;
-		int                  line_column = (rect.top * m_view_size.x + rect.left * m_view_size.y) * map_size;
+		t_map_point_2d       line_start((rect.top * m_view_size.x - rect.left * m_view_size.y + view_area) * map_size,
+		                                (rect.top * m_view_size.x + rect.left * m_view_size.y) * map_size);
 
 		for (point.y = rect.top; point.y < rect.bottom; point.y++)
 		{
 			unsigned short* dest = line;
-			int             row = line_row;
-			int             column = line_column;
+			t_map_point_2d  start = line_start;
 
 			for (point.x = rect.left; point.x < rect.right; point.x++)
 			{
-				t_level_map_point_2d map_point(row / (view_area * 2), column / (view_area * 2), m_view_level);
+				t_level_map_point_2d map_point(start / (view_area * 2), m_view_level);
 
 				*dest++ = get_color(m_map, shroud_transition_map, m_tile_color_map.get(), tile_colors, m_team_view, map_point,
 				                    (point.x & 1) != 0, (point.y & 1) != 0);
-				row -= right_step;
-				column += right_step;
+				start.row -= right_step;
+				start.column += right_step;
 			}
-			line_row += down_step;
-			line_column += down_step;
+			line_start.row += down_step;
+			line_start.column += down_step;
 			line = m_back_buffer->advance_line(line);
 		}
 
@@ -650,8 +649,8 @@ void t_mini_map_renderer::t_impl::draw(t_screen_rect const& rect)
 		frame.bottom++;
 		if (intersect(frame, rect))
 		{
-			unsigned short white = convert_to_16_bit(255, 255, 255);
 			unsigned short black = convert_to_16_bit(0, 0, 0);
+			unsigned short white = convert_to_16_bit(255, 255, 255);
 
 			draw_rect(frame, *m_back_buffer, black, rect);
 			frame.left++;
@@ -669,12 +668,13 @@ void t_mini_map_renderer::t_impl::draw(t_screen_rect const& rect)
 VA(0x007a0800, 0xe4)
 t_screen_rect t_mini_map_renderer::t_impl::get_object_extent(int object_id) const
 {
-	int                  map_size = m_map.get_size();
-	t_map_point_2d       size = m_map.get_object(object_id).get_footprint().get_size();
-	t_level_map_point_2d point = m_map.get_object_pos(object_id);
-	t_map_point_2d       left(point.row + size.row, point.column);
-	t_map_point_2d       right(point.row, point.column + size.column);
-	t_map_point_2d       bottom = point + size;
+	int                          map_size = m_map.get_size();
+	t_abstract_adv_object const& object = m_map.get_object(object_id);
+	t_map_point_2d const&        size = object.get_footprint().get_size();
+	t_map_point_2d const&        point = m_map.get_object_pos(object_id);
+	t_map_point_2d               left(point.row + size.row, point.column);
+	t_map_point_2d               right(point.row, point.column + size.column);
+	t_map_point_2d               bottom = point + size;
 
 	return t_screen_rect(((left.column - left.row) * 2 + map_size) * m_view_size.x / (map_size * 2),
 	                     ((point.row + point.column) * 2 - map_size) * m_view_size.y / (map_size * 2),
@@ -925,9 +925,8 @@ void t_mini_map_renderer::set_viewport_rect(t_screen_rect const& rect)
 	if (new_rect == old_rect)
 		return;
 
-	t_screen_rect view_rect(0, 0, impl->m_view_size.x, impl->m_view_size.y);
+	t_screen_rect view_rect(t_screen_point(0, 0), impl->m_view_size);
 	t_clip_list   clip_list;
-
 
 	invalidate_viewport_rect(old_rect, view_rect, clip_list);
 	invalidate_viewport_rect(new_rect, view_rect, clip_list);

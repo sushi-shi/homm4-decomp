@@ -93,6 +93,13 @@ inline std::streambuf& operator>>(std::streambuf& stream, std::string& value)
 	return stream;
 }
 
+inline std::streambuf& operator>>(std::streambuf& stream, unsigned long& value)
+{
+	if (read(stream, &value, sizeof(value)) != sizeof(value))
+		throw t_streambuf_read_failure();
+	return stream;
+}
+
 inline std::streambuf& operator<<(std::streambuf& stream, unsigned char const& value)
 {
 	if (write(stream, &value, sizeof(value)) != sizeof(value))

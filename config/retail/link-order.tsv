@@ -24,7 +24,7 @@ actor_sequence_cache	0x1e9e0	-	name
 adjusted_animation_cache	0x220c0	-	name
 adjusted_bitmap_cache	0x22b80	-	name
 adv_abandoned_mine	0x23630	-	name
-adv_actor_action	0x28880	-	name
+adv_actor_action	0x283d0	-	name
 adv_actor_model	0x28910	-	name
 adv_actor_model_cache	0x2a810	-	name
 adv_actor_model_definition	0x2cfa0	-	name
@@ -97,7 +97,7 @@ adventure_events_update	0x9da20	-	name
 unit_9e190	0x9e190	-	-
 adventure_events_visiblity	0x9ea00	-	name
 adventure_frame	0x9eee0	-	name
-unit_ca6d0	0xca6d0	-	-
+unit_ca8f0	0xca8f0	-	-
 adventure_map	0xca9b0	-	name
 adventure_map_window	0xf43d0	-	name
 adventure_map_window_base	0xf8e30	-	name
@@ -146,7 +146,7 @@ battlefield_metrics	0x184030	-	name
 battlefield_passablity_map	0x184310	-	name
 battlefield_preset_map	0x184790	-	name
 battlefield_preset_map_cache	0x184fc0	-	name
-battlefield_preset_map_in_game	0x185440	-	name
+battlefield_preset_map_in_game	0x185420	-	name
 battlefield_terrain_map	0x185570	-	name
 battlefield_window	0x1870b0	-	name
 beastmaster_hut	0x18aaa0	-	name
@@ -179,7 +179,7 @@ cache_base	0x1a7e70	-	name
 cached_grail_data_source	0x1a83b0	-	name
 campaign_file	0x1a8490	-	name
 campaign_file_header	0x1a8670	-	name
-campaign_file_ref	0x1acff0	-	name
+campaign_file_ref	0x1acfd0	-	name
 unit_1ad520	0x1ad520	-	-
 campaign_position_choice_dialog	0x1adba0	-	class
 campfire	0x1aeb30	-	name
@@ -198,9 +198,9 @@ check_artifact_influence	0x1cfe80	-	name
 unit_1d1190	0x1d1190	-	-
 clip_list	0x1d11b0	-	name
 cloud_animation	0x1d3980	-	class
-unit_1d4570	0x1d4570	-	-
-unit_1d4590	0x1d4590	-	-
-unit_1d45b0	0x1d45b0	-	-
+color_count	0x1d4570	-	order
+color_cube	0x1d4590	-	order
+color_sum	0x1d45b0	-	order
 combat_action_message	0x1d45d0	-	name
 combat_action_message_displayer	0x1d4c10	-	name
 combat_actor	0x1d4fb0	-	name
@@ -235,7 +235,7 @@ combat_object_fader	0x206690	-	name
 combat_object_model	0x206a90	-	name
 combat_object_model_cache	0x206f00	-	name
 combat_object_registration	0x2088b0	-	name
-unit_208960	0x208960	-	-
+combat_object_visitor	0x208960	-	order
 combat_obstacle_placer	0x208980	-	name
 combat_obstruction_finder	0x20b7d0	-	name
 combat_path_finder	0x20c650	-	name
@@ -454,7 +454,7 @@ owned_adv_object	0x3d6b90	-	name
 owned_creature_array	0x3d6f30	-	name
 owned_scriptable_adv_object	0x3d6f50	-	name
 paint_surface	0x3d7a30	-	name
-unit_3d7ea0	0x3d7ea0	-	-
+palette_creator	0x3d7ea0	-	order
 panic	0x3d7ec0	-	name
 unit_3d89a0	0x3d89a0	-	-
 unit_3da1a0	0x3da1a0	-	-
@@ -559,7 +559,7 @@ select_skill_from_set	0x43ce40	-	name
 selection_marker	0x43cf50	-	name
 seminary_window	0x43d390	-	name
 sequence_loader	0x440db0	-	name
-shared_file	0x4413d0	-	name
+shared_file	0x4413b0	-	name
 shroud_removers	0x441a30	-	name
 signal	0x4441c0	-	name
 simple_adv_object_image	0x444260	-	name
@@ -608,7 +608,7 @@ table	0x47d820	-	name
 teleport_ability	0x47e010	-	name
 teleport_spell	0x47e4c0	-	name
 terrain	0x47f620	-	name
-text_edit_window	0x484bf0	-	name
+text_edit_window	0x484b70	-	name
 text_window	0x4858e0	-	name
 thieves_guild_window	0x4874c0	-	name
 thread	0x48ad80	-	name

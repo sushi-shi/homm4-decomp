@@ -839,6 +839,7 @@ rva	name	reason
 0x425b10	??1t_campaign_file_header@@UAE@XZ	equal bodies and references; the copy that was kept stands in script_creature_action
 0x425b10	??1t_campaign_file_ref_body@@UAE@XZ	equal bodies and references; the copy that was kept stands in script_creature_action
 0x425b10	??1t_counted_object@@UAE@XZ	equal bodies and references; the copy that was kept stands in script_creature_action
+0x425b10	??1t_obelisk_reward@@UAE@XZ	equal bodies and references; the copy that was kept stands in script_creature_action
 0x425b10	??1t_script_action_execution_context@@UAE@XZ	equal bodies and references; the copy that was kept stands in script_creature_action
 0x425b10	??1t_script_army_boolean_expression@@UAE@XZ	equal bodies and references; the copy that was kept stands in script_creature_action
 0x425b10	??1t_script_player_action@@UAE@XZ	equal bodies and references; the copy that was kept stands in script_creature_action

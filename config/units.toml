@@ -1408,3 +1408,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "bool_array"
 source = "src/game/bool_array.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "obelisk_reward"
+source = "src/game/obelisk_reward.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

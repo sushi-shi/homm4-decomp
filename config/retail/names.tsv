@@ -62,9 +62,11 @@ rva	kind	unit	name
 0xc90a0	function	-	?bound_handler@@YA?AV?$t_handler_2@PAVt_town@@_N@@AAVt_adventure_frame@@P82@AEXPAVt_town@@_N@Z@Z
 0xc9100	function	-	?add_2nd_argument@@YA?AV?$t_handler_1@PAVt_town@@@@V?$t_handler_2@PAVt_town@@_N@@_N@Z
 0xc9280	function	-	?bound_handler@@YA?AV?$t_handler_1@W4t_creature_array_window_change_type@@@@AAVt_adventure_frame@@P82@AEXW4t_creature_array_window_change_type@@@Z@Z
+0xc92e0	function	-	??_G?$t_abstract_function_1@XW4t_creature_array_window_change_type@@@@UAEPAXI@Z
 0xc97e0	function	-	?_Destroy@std@@YAXPAV?$t_counted_ptr@Vt_network_message@@@@@Z
 0xc97f0	function	-	?_Construct@std@@YAXPAU?$pair@$$CBKV?$list@V?$t_counted_ptr@Vt_network_message@@@@V?$allocator@V?$t_counted_ptr@Vt_network_message@@@@@std@@@std@@@1@ABU21@@Z
 0xc9910	function	-	??_G?$pair@$$CBKV?$list@V?$t_counted_ptr@Vt_network_message@@@@V?$allocator@V?$t_counted_ptr@Vt_network_message@@@@@std@@@std@@@std@@QAEPAXI@Z
+0xc9950	function	-	??R?$t_add_2nd_handler_1@PAVt_town@@_N@@UAEXPAVt_town@@@Z
 0xc9a80	function	-	??_G?$t_abstract_function_1@XW4t_expansion_version@@@@UAEPAXI@Z
 0xc9aa0	function	-	??_G?$t_add_handler@W4t_expansion_version@@@@UAEPAXI@Z
 0xc9ae0	function	-	??_G?$t_bound_handler_2@Vt_adventure_frame@@PAVt_town@@_N@@UAEPAXI@Z

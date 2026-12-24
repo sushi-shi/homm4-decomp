@@ -2335,13 +2335,12 @@ void t_battlefield::begin_ranged_attack(t_combat_creature* target)
 		return;
 	}
 
-	bool            is_first = creature->has_ability(k_ability_ranged_first_strike);
-	bool            target_is_first = target->has_ability(k_ability_ranged_first_strike);
-	t_ranged_result result;
+	bool is_first = creature->has_ability(k_ability_ranged_first_strike);
+	bool target_is_first = target->has_ability(k_ability_ranged_first_strike);
 
 	if (!target->is_awake())
 		target_is_first = false;
-	get_ranged_target(*target, creature->get_footprint_center(), result, false, 0);
+	get_ranged_target(*target, *creature);
 	if (!is_first || target_is_first)
 	{
 		add_action(add_argument(bound_handler(*this, &t_battlefield::end_ranged_attack), attacks - 1), false);

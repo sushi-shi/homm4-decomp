@@ -24,9 +24,20 @@ public:
 
 	virtual int read(void* data, unsigned long size);
 
+	static bool get_mp3_stream(t_mp3_stream* stream, t_sound_header const& header);
+	static bool intitialize_asi_interface();
+	static bool is_asi_active();
+	static void shutdown_asi_interface();
+
 protected:
 	t_owned_ptr<t_mp3_data> m_data;
-	int                     m_stream; // of the decoder
+	long                    m_stream; // of the decoder, 0 without one
+
+private:
+	static long __stdcall stream_callback(unsigned long user, void* data, long size, long offset);
+
+	static bool g_Miles_is_initialized;
+	static bool g_ASI_is_intitalized;
 };
 
 #endif

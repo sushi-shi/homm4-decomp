@@ -1,0 +1,154 @@
+#include "precompiled.h"
+
+#include "mp3_stream.h"
+
+#include <mss.h>
+
+#include "va.h"
+
+namespace
+{
+	DATA(0x00ac005c)
+	ASI_ERROR ASI_error;
+	DATA(0x00ac0048)
+	ASI_STREAM_ATTRIBUTE ASI_stream_attribute;
+	DATA(0x00ac0058)
+	ASI_STREAM_OPEN ASI_stream_open;
+	DATA(0x00ac0050)
+	ASI_STREAM_SEEK ASI_stream_seek;
+	DATA(0x00ac004c)
+	ASI_STREAM_CLOSE ASI_stream_close;
+	DATA(0x00ac0054)
+	ASI_STREAM_PROCESS ASI_stream_process;
+	DATA(0x00ac0044)
+	ASI_STREAM_SET_PREFERENCE ASI_stream_set_preference;
+
+	DATA(0x00ac003c)
+	HATTRIB request_rate_function;
+	DATA(0x00ac0038)
+	HATTRIB request_sample_bits_function;
+	DATA(0x00ac0034)
+	HATTRIB request_channels_function;
+	DATA(0x00ac0030)
+	HATTRIB request_layer_function;
+
+	DATA(0x00a73ee8)
+	RIB_INTERFACE_ENTRY ASICODEC[] = {
+		{ RIB_FUNCTION, "ASI_error", &ASI_error, RIB_NONE },
+	};
+
+	DATA(0x00a73ef8)
+	RIB_INTERFACE_ENTRY miles_function_table[] = {
+		{ RIB_FUNCTION, "ASI_stream_attribute", &ASI_stream_attribute, RIB_NONE },
+		{ RIB_FUNCTION, "ASI_stream_open", &ASI_stream_open, RIB_NONE },
+		{ RIB_FUNCTION, "ASI_stream_seek", &ASI_stream_seek, RIB_NONE },
+		{ RIB_FUNCTION, "ASI_stream_close", &ASI_stream_close, RIB_NONE },
+		{ RIB_FUNCTION, "ASI_stream_process", &ASI_stream_process, RIB_NONE },
+		{ RIB_FUNCTION, "ASI_stream_set_preference", &ASI_stream_set_preference, RIB_NONE },
+		{ RIB_PREFERENCE, "Raw source sample rate", &request_rate_function, RIB_NONE },
+		{ RIB_PREFERENCE, "Raw source sample width", &request_sample_bits_function, RIB_NONE },
+		{ RIB_PREFERENCE, "Raw source channels", &request_channels_function, RIB_NONE },
+		{ RIB_PREFERENCE, "Layer", &request_layer_function, RIB_NONE },
+	};
+
+	DATA(0x00ac0040)
+	HPROVIDER mp3_decoder;
+}
+
+DATA(0x00ac0062)
+bool t_mp3_stream::g_Miles_is_initialized;
+DATA(0x00ac0061)
+bool t_mp3_stream::g_ASI_is_intitalized;
+
+VA(0x007a3db0, 0x7)
+t_mp3_data::~t_mp3_data()
+{
+}
+
+bool t_mp3_stream::is_asi_active()
+{
+	return g_ASI_is_intitalized;
+}
+
+VA(0x007a3de0, 0xd)
+void t_mp3_stream::shutdown_asi_interface()
+{
+	g_ASI_is_intitalized = false;
+	AIL_shutdown();
+}
+
+VA(0x007a3df0, 0x2b)
+long __stdcall t_mp3_stream::stream_callback(unsigned long user, void* data, long size, long offset)
+{
+	t_mp3_stream* stream = reinterpret_cast<t_mp3_stream*>(user);
+
+	if (offset != -1 && offset != 0)
+		return 0;
+	return stream->m_data->read(data, size);
+}
+
+bool t_mp3_stream::intitialize_asi_interface()
+{
+	if (g_Miles_is_initialized == true)
+	{
+		if (mp3_decoder == 0)
+			return false;
+		return true;
+	}
+
+	g_Miles_is_initialized = true;
+	AIL_startup();
+	mp3_decoder = RIB_find_files_provider("ASI codec", "Input file types", "a.mp3", "Output file types", "a.raw");
+	if (mp3_decoder == 0)
+		return false;
+	RIB_request(mp3_decoder, "ASI codec", ASICODEC);
+	RIB_request(mp3_decoder, "ASI stream", miles_function_table);
+	g_ASI_is_intitalized = true;
+	return true;
+}
+
+bool t_mp3_stream::get_mp3_stream(t_mp3_stream* stream, t_sound_header const& header)
+{
+	if (!intitialize_asi_interface())
+		return false;
+
+	HASISTREAM asi_stream = ASI_stream_open(reinterpret_cast<unsigned long>(stream), stream_callback, 0);
+
+	if (asi_stream == 0)
+		return false;
+
+	int layer = 3;
+	int sample_rate = header.get_samples_per_second();
+	int sample_bits = header.get_bits_per_sample();
+	int channels = header.get_channels();
+
+	ASI_stream_set_preference(asi_stream, request_layer_function, &layer);
+	ASI_stream_set_preference(asi_stream, request_rate_function, &sample_rate);
+	ASI_stream_set_preference(asi_stream, request_sample_bits_function, &sample_bits);
+	ASI_stream_set_preference(asi_stream, request_channels_function, &channels);
+	stream->m_stream = asi_stream;
+	return true;
+}
+
+VA(0x007a3e20, 0x16a)
+t_mp3_stream::t_mp3_stream(t_mp3_data* data, t_sound_header const& header)
+	: m_data(data)
+{
+	m_stream = 0;
+	get_mp3_stream(this, header);
+}
+
+VA(0x007a3fb0, 0x6b)
+t_mp3_stream::~t_mp3_stream()
+{
+	if (m_stream != 0 && is_asi_active())
+		ASI_stream_close(m_stream);
+}
+
+VA(0x007a4020, 0x2a)
+int t_mp3_stream::read(void* data, unsigned long size)
+{
+	if (m_stream == 0 || !is_asi_active())
+		return 0;
+	return ASI_stream_process(m_stream, data, size);
+}

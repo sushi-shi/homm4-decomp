@@ -1,11 +1,11 @@
 <!-- Written by `homm4 status update`; do not edit. -->
 # Scores
 
-**Heroes of Might and Magic IV Complete 3.0: 6.86% matched (MAX)**
+**Heroes of Might and Magic IV Complete 3.0: 9.10% matched (MAX)**
 
-- Functions exact: 2,130 / 23,570
-- Weighted by size over 4,898,595 bytes of code. CUR 2,130 exact (6.86%), HIST 2,130 exact (6.86%).
-- Units with source: 144 / 657
+- Functions exact: 2,861 / 23,570
+- Weighted by size over 4,898,595 bytes of code. CUR 2,861 exact (9.10%), HIST 2,861 exact (9.10%).
+- Units with source: 189 / 657
 
 | Unit | Functions exact MAX | Fuzzy MAX | Fuzzy CUR |
 |:---|---:|---:|---:|
@@ -16,17 +16,26 @@
 | `abstract_script_expression` | 13 / 13 | 100.00% | 100.00% |
 | `adv_actor_action` | 2 / 2 | 100.00% | 100.00% |
 | `adv_actor_model_definition` | 4 / 4 | 100.00% | 100.00% |
+| `alignment_relationship` | 2 / 2 | 100.00% | 100.00% |
 | `animated_window` | 7 / 7 | 100.00% | 100.00% |
 | `animation` | 4 / 4 | 100.00% | 100.00% |
+| `artifact` | 9 / 9 | 100.00% | 100.00% |
+| `artifact_ai_importance_map` | 5 / 5 | 100.00% | 100.00% |
+| `artifact_effect` | 246 / 247 | 99.99% | 99.99% |
+| `artifact_effect_visitor` | 3 / 3 | 100.00% | 100.00% |
+| `artifact_keyword` | 20 / 20 | 100.00% | 100.00% |
+| `artifact_prop_ability` | 7 / 7 | 100.00% | 100.00% |
+| `artifact_set` | 5 / 5 | 100.00% | 100.00% |
 | `battlefield_passablity_map` | 6 / 6 | 100.00% | 100.00% |
 | `battlefield_preset_map` | 9 / 9 | 100.00% | 100.00% |
 | `bitmap_group` | 22 / 22 | 100.00% | 100.00% |
-| `bitmap_group_window` | 9 / 10 | 97.89% | 97.89% |
+| `bitmap_group_window` | 10 / 10 | 100.00% | 100.00% |
 | `bitmap_layer` | 51 / 54 | 92.71% | 92.71% |
 | `bitmap_layer_cache_window` | 5 / 5 | 100.00% | 100.00% |
 | `bitmap_layer_window` | 6 / 6 | 100.00% | 100.00% |
 | `bitmap_raw` | 11 / 11 | 100.00% | 100.00% |
 | `bitmap_raw_window` | 5 / 5 | 100.00% | 100.00% |
+| `blend_window` | 3 / 3 | 100.00% | 100.00% |
 | `blended_bitmap_window` | 5 / 5 | 100.00% | 100.00% |
 | `buffer_window` | 12 / 12 | 100.00% | 100.00% |
 | `button` | 24 / 24 | 100.00% | 100.00% |
@@ -41,35 +50,55 @@
 | `combat_header_table` | 22 / 22 | 100.00% | 100.00% |
 | `combat_object_model` | 3 / 4 | 96.23% | 96.23% |
 | `combat_object_registration` | 3 / 3 | 100.00% | 100.00% |
+| `combat_sounds` | 9 / 9 | 100.00% | 100.00% |
 | `combat_spell_registration` | 4 / 4 | 100.00% | 100.00% |
 | `compressed_filter` | 21 / 21 | 100.00% | 100.00% |
 | `continuous_event` | 2 / 2 | 100.00% | 100.00% |
 | `convert_16_bit` | 8 / 8 | 100.00% | 100.00% |
+| `creature_ability_properties` | 14 / 15 | 97.33% | 97.33% |
+| `creature_bank_type` | 6 / 6 | 100.00% | 100.00% |
+| `creature_type` | 7 / 7 | 100.00% | 100.00% |
 | `data_lock` | 5 / 5 | 100.00% | 100.00% |
+| `direct_paint_surface` | 8 / 8 | 100.00% | 100.00% |
+| `direct_surface_16` | 6 / 6 | 100.00% | 100.00% |
 | `drag_object` | 3 / 3 | 100.00% | 100.00% |
 | `enum_map` | 3 / 3 | 100.00% | 100.00% |
 | `external_resource` | 12 / 12 | 100.00% | 100.00% |
+| `font` | 17 / 17 | 100.00% | 100.00% |
 | `footprint` | 4 / 4 | 100.00% | 100.00% |
 | `game_time` | 2 / 2 | 100.00% | 100.00% |
 | `game_window` | 95 / 95 | 100.00% | 100.00% |
 | `global_event` | 13 / 13 | 100.00% | 100.00% |
+| `help_balloon` | 6 / 6 | 100.00% | 100.00% |
 | `high_scores` | 151 / 151 | 100.00% | 100.00% |
 | `hue_pixel` | 7 / 7 | 100.00% | 100.00% |
 | `idle_processor` | 18 / 18 | 100.00% | 100.00% |
+| `image_sequence` | 14 / 15 | 99.85% | 99.85% |
 | `isometric_map` | 13 / 13 | 100.00% | 100.00% |
+| `link_type` | 2 / 2 | 100.00% | 100.00% |
+| `linkage_data` | 8 / 8 | 100.00% | 100.00% |
+| `material_names` | 5 / 5 | 100.00% | 100.00% |
+| `material_values` | 5 / 5 | 100.00% | 100.00% |
 | `memory_buffer` | 35 / 35 | 100.00% | 100.00% |
 | `memory_window` | 12 / 12 | 100.00% | 100.00% |
+| `missile_type` | 4 / 4 | 100.00% | 100.00% |
 | `mouse_window` | 5 / 5 | 100.00% | 100.00% |
+| `mp3_stream` | 9 / 9 | 100.00% | 100.00% |
+| `music` | 17 / 17 | 100.00% | 100.00% |
 | `null_grail_data_source` | 5 / 5 | 100.00% | 100.00% |
+| `obelisk_reward_type` | 4 / 4 | 100.00% | 100.00% |
 | `obstacle_type` | 7 / 7 | 100.00% | 100.00% |
 | `os_file` | 12 / 12 | 100.00% | 100.00% |
 | `override_input_handler` | 29 / 29 | 100.00% | 100.00% |
 | `ownable_event` | 13 / 13 | 100.00% | 100.00% |
+| `paint_surface` | 10 / 11 | 95.90% | 95.90% |
 | `pixel_format` | 2 / 2 | 100.00% | 100.00% |
+| `player_color` | 3 / 3 | 100.00% | 100.00% |
 | `popup_window` | 19 / 19 | 100.00% | 100.00% |
 | `unit_3e7820` | 1 / 1 | 100.00% | 100.00% |
 | `progress_bar` | 10 / 10 | 100.00% | 100.00% |
 | `progress_handler` | 2 / 2 | 100.00% | 100.00% |
+| `random_monster_experience` | 4 / 4 | 100.00% | 100.00% |
 | `resource_file` | 7 / 7 | 100.00% | 100.00% |
 | `resource_file_dir` | 22 / 22 | 100.00% | 100.00% |
 | `script_action_type` | 19 / 19 | 100.00% | 100.00% |
@@ -118,28 +147,44 @@
 | `script_trigger_event` | 12 / 12 | 100.00% | 100.00% |
 | `script_variable_expression` | 16 / 16 | 100.00% | 100.00% |
 | `script_victory` | 23 / 23 | 100.00% | 100.00% |
+| `scroll_menu` | 29 / 29 | 100.00% | 100.00% |
 | `scrollbar` | 42 / 43 | 98.44% | 98.44% |
 | `scrollbar_bitmaps` | 4 / 4 | 100.00% | 100.00% |
+| `select_skill_from_set` | 2 / 2 | 100.00% | 100.00% |
 | `shared_file` | 10 / 10 | 100.00% | 100.00% |
 | `signal` | 5 / 5 | 100.00% | 100.00% |
-| `sound` | 3 / 41 | 4.81% | 4.81% |
+| `skill_set` | 5 / 5 | 100.00% | 100.00% |
+| `sound` | 40 / 41 | 98.84% | 98.84% |
 | `sound_cache` | 33 / 33 | 100.00% | 100.00% |
 | `sound_configurations` | 4 / 4 | 100.00% | 100.00% |
+| `spell_ai_importance_map` | 5 / 5 | 100.00% | 100.00% |
+| `spell_set` | 11 / 11 | 100.00% | 100.00% |
 | `standard_c_file` | 10 / 10 | 100.00% | 100.00% |
+| `standard_campaign_id` | 4 / 4 | 100.00% | 100.00% |
+| `standard_fonts` | 49 / 49 | 100.00% | 100.00% |
 | `streambuf_operators` | 3 / 3 | 100.00% | 100.00% |
 | `string_insensitive_compare` | 3 / 3 | 100.00% | 100.00% |
 | `string_table` | 7 / 7 | 100.00% | 100.00% |
 | `string_vector` | 2 / 2 | 100.00% | 100.00% |
 | `strip_resource_name` | 5 / 5 | 100.00% | 100.00% |
+| `surface_description` | 5 / 5 | 100.00% | 100.00% |
 | `table` | 5 / 5 | 100.00% | 100.00% |
+| `text_edit_window` | 16 / 16 | 100.00% | 100.00% |
+| `text_window` | 30 / 30 | 100.00% | 100.00% |
 | `thread` | 8 / 8 | 100.00% | 100.00% |
 | `timed_event` | 5 / 5 | 100.00% | 100.00% |
 | `timed_window` | 8 / 8 | 100.00% | 100.00% |
 | `toggle_button` | 10 / 10 | 100.00% | 100.00% |
+| `town_properties` | 6 / 6 | 100.00% | 100.00% |
+| `town_school_skills` | 5 / 5 | 100.00% | 100.00% |
 | `town_type` | 2 / 2 | 100.00% | 100.00% |
+| `town_type_set` | 3 / 3 | 100.00% | 100.00% |
+| `transition_mask` | 21 / 21 | 100.00% | 100.00% |
+| `transitions` | 35 / 35 | 100.00% | 100.00% |
 | `triggerable_event` | 4 / 4 | 100.00% | 100.00% |
 | `wave_stream` | 5 / 5 | 100.00% | 100.00% |
 | `window_clip_list` | 23 / 23 | 100.00% | 100.00% |
+| `window_paint_surface` | 9 / 9 | 100.00% | 100.00% |
 | `deflate` | 14 / 14 | 100.00% | 100.00% |
 | `crc32` | 1 / 1 | 100.00% | 100.00% |
 | `inflate` | 5 / 5 | 100.00% | 100.00% |

@@ -1,0 +1,108 @@
+# Registers and places in the frame
+
+When a function has the calls and the shape of the original and still differs, a value has another register, or another
+place in the frame. `homm4 vc6 registers TARGET` names the first such value in the order in which the compiler decides, and
+what decided it. Look only at that one: every later decision knows the earlier ones, and most differences follow from the first.
+
+`homm4 vc6 check` works out all decisions from the rules below and compares them with what the compiler did. Names in `code
+style` are places of `config/vc6/names.tsv`.
+
+```
+ allocateRegisters      groups: values that live over more than one statement      by priority
+        |
+ scratchRequest         temporaries: values inside of one statement                in the order of the code
+        |
+ freeRegister           values of memory, taken out of an instruction              each block from its end
+        |
+ assignStackBins        the frame: values that have no register                    by size and references
+```
+
+A value that a call or an instruction wants in one register (arguments in ECX, results in EAX, `rep movs`, the count of a
+shift) is not decided here. It bars its register for all values that live there.
+
+## Groups
+
+A group is one life of a variable, of a parameter, of a constant, or of a value that the compiler computes once and uses again.
+Two lives of one variable that do not touch are two groups. So it matters where a variable is set again, and
+in which scope it is declared, but not its name.
+
+**Priority.** For each block of the code, with F = number of different values that the block refers to x 2^(depth of loops):
+
+- the block refers to the group: + F for each reference;
+- the group only lives through it: - F.
+
+The blocks are those that jumps and labels make, and a call that was replaced by a copy brings its own. A short life with many
+references comes first; a long one through large blocks that do not use it comes late.
+
+**Order** (`nextGroup`). The largest priority first. Equal: the group whose last definition stands in a later block. Still equal:
+the one with the higher number, the one that the compiler met later.
+A group that would not save anything (its weight is 0 or less) goes to the end, and stays in memory when it comes again. A
+constant has one chance more: a register that it is copied to, if that is still free.
+
+A value whose definition can be repeated at its use waits for the groups that the definition reads.
+
+**Choice** (`chooseGroupRegister`). Of the registers that are left for the group, the one with the lowest cost; for equal costs the
+first of EAX ECX EDX ESI EDI EBX EBP. The cost of a register is
+
+- - 1 for each copy between the group and this register (an argument that goes into ECX, a result that comes in EAX);
+- + 1 for each such copy of another group that lives at the same time, has no register yet, and could still have this one;
+- + 100 x weight of such a group if this is the last register left for it.
+
+**What is left for a group.** All registers but those that a call or an instruction in its life uses, and those that got into groups
+that live at the same time and came before it. A value that is used as a byte needs EAX, ECX, EDX or EBX. Where such a
+value lives and three of these four are in use, the groups there that can do without lose all four (`byteRegisterKept`,
+`byteRegisterLeft`).
+
+If too many values live at one place, the compiler cuts one of them in two, and all begins again with the priorities.
+
+## Temporaries
+
+The value of `a + b` on its way into a call is a temporary. They come in the order of the code (`scratchRequest`):
+
+1. The value goes on into a certain register, and that one is free: this one.
+2. Else EAX, ECX and EDX in turn: from `scratchCursor` on, the first that is free. The turn goes on behind it. Only this
+   step moves the turn, and it goes on over the whole function.
+3. Else the first free register in the order above.
+
+So a temporary that is one step off means that one more or one fewer took part in the turn before it. The usual cause is a
+getter: its result, copied in place, comes in EAX without a turn, and the same field read directly takes one.
+
+## Values taken out
+
+Late, the compiler replaces `cmp [edx+4], eax` by a load into a free register and `cmp ecx, eax`, in each block from its end
+(`freeRegister`). First come the registers that the function has used already, in turn, beginning at each block anew; then
+any free one, in the order above.
+
+## The frame
+
+Every value without a register gets a place, and values that do not live at the same time can share it (`assignStackBins`).
+
+1. The values stand in a list by size, the smallest first, then by references, the most first. Of equal ones, that comes first
+   whose last reference stands first in the code. An address that is taken counts as one reference.
+2. Each value takes the first place of a parameter that is large enough and free for its life; else the last of the places made
+   so far whose size is at least half of its own; else a new one. A place grows to its largest value and adds up the
+   references. In a frame by ESP of 0x70 bytes or more the places of the parameters are left alone.
+3. If the places take more than 0x80 bytes, they are sorted by references for each byte (`sortBins`, thousandths, rounded down).
+   This sort does not keep the order of equal ones.
+4. The first place is the nearest to the register that the frame is addressed by: the lowest one by ESP, the highest one by EBP.
+
+Declarations have no order here. An exchange of two objects of the same class comes from the number of references, from
+the life of one of them, or from the order in which the constructors run.
+
+## From the answer to the source
+
+| The command says | Look for |
+|---|---|
+| was free and costs the same; X has it in the original, *it came first* | the priority of X. It needs a reference more, a shorter life, or other values in its blocks; or the value named has one reference too many. With equal priorities: which of the two is set in a later block. To swap the operands of a `+` changed nothing in the three places where it was tried |
+| was taken, there the two do not live at the same time | the scope or the last use of one of them; a value computed again instead of kept |
+| was free, but dearer | an argument or a result that goes through that register, in a call that ours has in another order |
+| was not possible | a call or a copied function inside of the life of the value in ours that stands behind it in the original |
+| EAX, ECX and EDX go in turn | a getter for a field, or a field for a getter, before the line; then a temporary more in an expression |
+| another place in the frame | an object more or fewer, a reference more, a copy instead of a reference to it |
+| the code first has another form | begin there, and try each such place before the registers: a value computed one statement earlier can also set right a register further down. Leave out a `mov` between registers or from the frame: these follow from the registers |
+
+## What is not worked out
+
+The replay takes three things from the trace: the weight of a group (what a register for it saves), the registers that calls
+and instructions bar when a group is seen for the first time, and which value is cut when there are too many. Everything
+else in this file is predicted.

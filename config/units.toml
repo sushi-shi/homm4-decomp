@@ -774,6 +774,16 @@ source = "src/game/wave_stream.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "mp3_stream"
+source = "src/game/mp3_stream.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "music"
+source = "src/game/music.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "bitmap_layer_cache_window"
 source = "src/game/bitmap_layer_cache_window.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
@@ -796,6 +806,36 @@ flags = "game_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "animated_window"
 source = "src/game/animated_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "combat_sounds"
+source = "src/game/combat_sounds.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "font"
+source = "src/game/font.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "standard_fonts"
+source = "src/game/standard_fonts.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "transition_mask"
+source = "src/game/transition_mask.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "transitions"
+source = "src/game/transitions.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "image_sequence"
+source = "src/game/image_sequence.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
@@ -876,4 +916,140 @@ flags = "game_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "basic_dialog"
 source = "src/game/basic_dialog.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+
+[[unit]]
+unit = "material_values"
+source = "src/game/material_values.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "material_names"
+source = "src/game/material_names.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "alignment_relationship"
+source = "src/game/alignment_relationship.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "player_color"
+source = "src/game/player_color.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "town_type_set"
+source = "src/game/town_type_set.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "town_school_skills"
+source = "src/game/town_school_skills.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "random_monster_experience"
+source = "src/game/random_monster_experience.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "select_skill_from_set"
+source = "src/game/select_skill_from_set.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "skill_set"
+source = "src/game/skill_set.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "spell_set"
+source = "src/game/spell_set.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "creature_type"
+source = "src/game/creature_type.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "creature_bank_type"
+source = "src/game/creature_bank_type.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "artifact_keyword"
+source = "src/game/artifact_keyword.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "artifact_effect_visitor"
+source = "src/game/artifact_effect_visitor.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "creature_ability_properties"
+source = "src/game/creature_ability_properties.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "artifact_prop_ability"
+source = "src/game/artifact_prop_ability.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "artifact_effect"
+source = "src/game/artifact_effect.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "artifact"
+source = "src/game/artifact.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "artifact_set"
+source = "src/game/artifact_set.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "artifact_ai_importance_map"
+source = "src/game/artifact_ai_importance_map.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "spell_ai_importance_map"
+source = "src/game/spell_ai_importance_map.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "missile_type"
+source = "src/game/missile_type.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "obelisk_reward_type"
+source = "src/game/obelisk_reward_type.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "standard_campaign_id"
+source = "src/game/standard_campaign_id.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "link_type"
+source = "src/game/link_type.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "linkage_data"
+source = "src/game/linkage_data.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "town_properties"
+source = "src/game/town_properties.cpp"
 flags = "game_o2_ob2_mt_gx_gr"

@@ -7,6 +7,11 @@
 int string_insensitive_compare(std::string const& left, std::string const& right);
 int string_insensitive_compare(std::string const& left, char const* right);
 
+inline int string_insensitive_compare(char const* left, std::string const& right)
+{
+	return -string_insensitive_compare(right, left);
+}
+
 struct t_string_insensitive_less
 {
 	bool operator()(std::string const& left, std::string const& right) const

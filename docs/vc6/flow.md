@@ -29,12 +29,15 @@ stands before it:
 
 - a function that our unit lacks. An initializer of a constant is one, and has a frame by ESP: `read` at `0x0042cfc0` is exact
   only behind the initializer of `k_tile_size`;
-- the order in which the compiler takes the functions. It goes through the list of the unit's bodies and begins again at
-  its head after each function, because that function may need one that was passed over. So an inline function
-  comes right behind the first function that calls it, unless one further up in the list is needed too.
-  With `/Yu` the functions of the precompiled header do not stand at the head any more: the copy constructor at `0x0063afa0`
-  is exact only with the precompiled header, because no function of `<stdexcept>` and `<locale>` comes between it and the
-  constructor with a `try` block that throws it.
+- the order in which the compiler takes the functions. After each function it takes, of those that are needed and not yet
+  compiled, the one whose tuples stand first in `ex`. An ordinary function is needed from the start, an inline or
+  static one as soon as a compiled function refers to it. So an inline function of a header comes right behind the first
+  function that calls it: its tuples stand before those of every function that is still open.
+  The functions of a precompiled header keep the places that they had in the compile with `/Yc`, and the places of the
+  unit's own functions begin at 0 as well. So one of the header can have to wait until the unit's own functions with lower
+  places are done. The copy constructor at `0x0063afa0` is exact only that way: `runtime_error(string const &)` stands at
+  0x332A in our `.pch` and the constructor at 0x4EF in its unit, so no function of `<stdexcept>` and `<locale>`
+  comes between it and the constructor with a `try` block that throws it.
 
 ## Two jumps to one label
 

@@ -631,7 +631,7 @@ void t_combat_obstacle_placer::examine(t_map_point_2d const& point)
 
 	int number = m_battlefield.get_random(point.row, point.column, 34) % total;
 
-	for (place = weights.begin(); place != stop; ++place)
+	for (place = weights.begin(); place != stop; place++)
 	{
 		choice = *place;
 		number -= choice.weight;

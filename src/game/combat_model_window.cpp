@@ -263,7 +263,7 @@ void t_combat_model_window::set(t_town_type town_type)
 }
 
 VA(0x006058f0, 0x577)
-void t_combat_model_window::set(t_cached_ptr<t_combat_actor_model> model, int maximum)
+void t_combat_model_window::set(t_cached_ptr<t_combat_actor_model> model, int count)
 {
 	t_abstract_cache<t_actor_sequence> cache;
 	t_cached_ptr<t_actor_sequence>     sequence;
@@ -272,18 +272,18 @@ void t_combat_model_window::set(t_cached_ptr<t_combat_actor_model> model, int ma
 	int                                footprint_size = model->get_footprint_size();
 
 	m_actors.clear();
-	cache = model->get_sequence_cache(model->has_action(k_combat_actor_action_walk, k_direction_southwest) ? k_combat_actor_action_walk
-	                                                                                            : k_combat_actor_action_wait,
-	                                  k_direction_southwest);
+	t_combat_actor_action_id action = model->has_action(k_combat_actor_action_walk, k_direction_southwest)
+	                                      ? k_combat_actor_action_walk
+	                                      : k_combat_actor_action_wait;
+
+	cache = model->get_sequence_cache(action, k_direction_southwest);
 	sequence = cache.get(0);
 
 	t_screen_rect rect = sequence->get_rect();
 	int           footprint_height = footprint_size * 16 * m_scale;
 
 	// As many creatures as fit into the window.
-	int count;
-
-	for (count = maximum; count > 1; count--)
+	for (; count > 1; count--)
 	{
 		name = format_string("1_of_%i", count);
 
@@ -318,11 +318,7 @@ void t_combat_model_window::paint(t_paint_surface& surface)
 	int                                              i;
 
 	if (m_backdrop != 0)
-	{
-		t_bitmap_layer& layer = (*m_backdrop)[0];
-
-		layer.draw_to(rect - m_backdrop_origin, *bitmap, t_screen_point(0, 0));
-	}
+		(*m_backdrop)[0].draw_to(rect - m_backdrop_origin, *bitmap, t_screen_point(0, 0));
 	for (i = 0; i < m_actors.size(); i++)
 		m_actors[i]->draw_shadow_to(0, *bitmap, m_actors[i]->get_screen_point() - rect.top_left());
 	for (i = 0; i < m_actors.size(); i++)

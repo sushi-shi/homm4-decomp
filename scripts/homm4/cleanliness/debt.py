@@ -52,7 +52,7 @@ KINDS = {
     "evidence": "an Evidence paragraph longer than six lines",
     "address in a comment": "outside of an Evidence paragraph",
     "score in a comment": "a percentage, or what makes a function exact",
-    "said to be unused": "a comment that calls a variable unused",
+    "said to be unused": "a comment that calls something unused, without the heading Dead in retail",
 }
 ADDRESS = re.compile(r"\b0x00[0-9a-f]{6}\b|\b0x[4-9a][0-9a-f]{5}\b", re.I)
 SCORE = re.compile(r"\b\d+(\.\d+)?%|\b(stays?|makes?|keeps?|is|are|becomes?) (not )?exact\b|\bbyte[- ]exact\b", re.I)
@@ -78,7 +78,7 @@ def comments(name: str, text: str, sites: dict[str, list]) -> None:
                     sites["score in a comment"].append(("in evidence" if evidence else "", name, number, line))
         at = max(at, start + 1)
     for number, line in enumerate(lines, 1):
-        if (comment := line.partition("//")[2]) and UNUSED.search(comment):
+        if (comment := line.partition("//")[2]) and UNUSED.search(comment) and "Dead in retail" not in comment:
             sites["said to be unused"].append(("", name, number, line.strip()))
 
 
@@ -128,10 +128,12 @@ def proven(sites: dict[str, list]) -> None:
     words = {word for text in code.values() for word in re.findall(r"\w+", text)}
     flat = re.sub(r"\s+", "", " ".join(code.values()))
     own = {row["unit"] for row in tsv.read(tables.SYMBOLS / "units.tsv")}
+    # The tables name a unit after its object, and so its source. Some of our units have the name of a neighbor.
+    source = {**scan.units(), **{path.stem: path for path in scan.units().values()}}
 
     def add(detail: str, unit: str, text: str) -> None:
         if unit in own:
-            path = scan.units().get(unit)
+            path = source.get(unit)
             sites["proven name"].append((detail, str(path.relative_to(ROOT)) if path else f"({unit})", 0, text))
 
     types = {}
@@ -139,10 +141,10 @@ def proven(sites: dict[str, list]) -> None:
         if row["kind"] == "assert":
             if "assert(" + re.sub(r"\s+|\.\.\.$", "", row["name"]) not in flat:
                 add("assert", row["unit"], row["name"])
-        elif re.match(r"\?(\w+)@(?!\?\$)", row["name"]) and row["unit"] in scan.units():
+        elif re.match(r"\?(\w+)@(?!\?\$)", row["name"]) and row["unit"] in source:
             # A variable is defined in its unit: the word elsewhere is another thing.
             name = row["name"][1:].partition("@")[0]
-            if not re.search(rf"\b{name}\b", code[scan.units()[row["unit"]]]):
+            if not re.search(rf"\b{name}\b", code[source[row["unit"]]]):
                 add("variable", row["unit"], row["name"])
         elif (name := row["name"][1:].partition("@")[0]) not in words:
             add("variable", row["unit"], row["name"])
@@ -152,7 +154,7 @@ def proven(sites: dict[str, list]) -> None:
                 types.setdefault(name, row["unit"])
     for name, unit in types.items():
         # A unit without a function or a table lost all of them to the linker, and its types with them.
-        if name not in words and "{" in code.get(scan.units().get(unit), ""):
+        if name not in words and "{" in code.get(source.get(unit), ""):
             add("type", unit, name)
 
 

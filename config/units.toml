@@ -812,3 +812,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "combat_sounds"
 source = "src/game/combat_sounds.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "font"
+source = "src/game/font.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

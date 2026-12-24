@@ -11,6 +11,7 @@ rva	kind	unit	name
 0x3b590	function	-	?get_opponent@t_adv_coliseum@@QBE?AV?$t_counted_ptr@Vt_creature@@@@ABVt_creature_stack@@_N@Z
 0x430a0	function	adv_garrison	?get_castle_level@t_adv_garrison@@$4PPPPPPPM@A@BE?AW4t_town_image_level@@XZ
 0x430b0	function	adv_garrison	?get_creature_array@t_creature_array@@WEM@AEPAV1@XZ
+0x79710	function	-	?request_player@@YAXAAVt_adventure_map@@PBVt_player@@_N@Z
 0x94890	function	-	?bound_handler@@YA?AV?$t_handler_1@ABUt_adv_map_point@@@@AAVt_pathfinding_subject@@P82@AEXABUt_adv_map_point@@@Z@Z
 0x98e80	function	-	??_Gt_adventure_event_playback_base@@UAEPAXI@Z
 0x98ea0	function	-	??1t_adventure_event_playback_base@@UAE@XZ
@@ -80,6 +81,12 @@ rva	kind	unit	name
 0x14deb0	function	-	??_G?$t_effect@Vt_combined_effect@t_artifact_prop@@$0DL@@t_artifact_prop@@UAEPAXI@Z
 0x14e4f0	function	-	??1?$t_effect@Vt_combined_effect@t_artifact_prop@@$0DL@@t_artifact_prop@@UAE@XZ
 0x151de0	function	artifact_spell_icon	?get_artifact_spell_icon@@YA?AV?$t_cached_ptr@Vt_bitmap_layer@@@@ABVt_artifact@@H@Z
+0x155d30	function	attack	??_Et_vampirism@?%C:\Work\game\attack.cpp230963665@@W7AEPAXI@Z
+0x155d50	function	attack	??_Et_delayed_effect@@W7AEPAXI@Z
+0x155d80	function	attack	??_E?$t_handler_base_1@V?$t_counted_ptr@Vt_combat_creature@@@@@@W7AEPAXI@Z
+0x155d90	function	attack	??_E?$t_handler_base_2@V?$t_counted_ptr@Vt_combat_creature@@@@H@@W7AEPAXI@Z
+0x155df0	function	attack	??_Et_devour@?%C:\Work\game\attack.cpp230963665@@W7AEPAXI@Z
+0x155e00	function	attack	??_E?$t_handler_base_1@PAVt_window@@@@W7AEPAXI@Z
 0x157150	function	automatic_spells	_$E15
 0x16e110	function	-	?show_multi_attack_targets@t_battlefield@@QAEXAAVt_combat_creature@@AAVt_attackable_object@@ABUt_screen_point@@_N@Z
 0x16ff60	function	-	?get_ranged_target@t_battlefield@@QBEPAVt_combat_creature@@ABV2@ABUt_map_point_2d@@AAW4t_ranged_result@@_NPBV2@@Z
@@ -340,6 +347,7 @@ rva	kind	unit	name
 0x2a9950	function	-	??1?$t_add_1st_handler_1@PAVt_basic_dialog@@PAVt_button@@@@UAE@XZ
 0x2a99e0	function	-	??_E?$t_add_1st_handler_1@PAVt_basic_dialog@@PAVt_button@@@@W7AEPAXI@Z
 0x2a9a00	function	-	??_E?$t_bound_handler_2@Vt_dialog_combat_options@@PAVt_basic_dialog@@PAVt_button@@@@W7AEPAXI@Z
+0x2a9e30	data	report_combat_results	??0t_combat_results_dialog@@QAE@PAVt_window@@PAPAVt_creature_array@@_NPAV2@W4t_combat_result@@2AAY01V?$t_counted_ptr@Vt_creature_stack@@@@ABUt_combat_escape_data@@@Z
 0x2aeec0	function	-	??_E?$t_bound_handler_1@Vt_dialog_enemy_runs@@PAVt_button@@@@W7AEPAXI@Z
 0x2b4840	function	dialog_full_army	??_Gt_dialog_full_army@?%C:\Work\game\dialog_full_army.cpp663117815@@UAEPAXI@Z
 0x2b4860	function	dialog_full_army	??1t_dialog_full_army@?%C:\Work\game\dialog_full_army.cpp663117815@@UAE@XZ
@@ -513,11 +521,6 @@ rva	kind	unit	name
 0x3faff0	function	-	?test@?$bitset@$0FG@@std@@QBE_NI@Z
 0x3fb120	function	-	??_E?$t_bound_handler_2@Vt_recruit_dialog@@PAVt_scrollbar@@H@@W7AEPAXI@Z
 0x3fb130	function	-	??_E?$t_bound_handler_1@Vt_recruit_dialog@@PAVt_button@@@@W7AEPAXI@Z
-0x3fc440	function	-	?report_combat_results@@YAXPAPAVt_creature_array@@PAPAVt_player@@PAV1@W4t_combat_result@@PAVt_window@@_NAAY01V?$t_counted_ptr@Vt_creature_stack@@@@ABUt_combat_escape_data@@@Z
-0x3fc5b0	function	-	?send_combat_report@@YAXPAPAVt_creature_array@@PBHPBV1@W4t_combat_result@@PBVt_town@@AAY01V?$t_counted_ptr@Vt_creature_stack@@@@ABUt_combat_escape_data@@@Z
-0x3fcdb0	function	-	?post_process_combat_results@@YAXPAPAVt_creature_array@@PAPAVt_player@@PAV1@W4t_combat_result@@PAVt_window@@PBVt_town@@ABUt_combat_escape_data@@@Z
-0x3fd530	function	-	?post_process_apply_combat_surrender@@YAXPAPAVt_creature_array@@PAPAVt_player@@PAV1@W4t_combat_result@@ABUt_adv_map_point@@PAVt_window@@PAVt_town@@Vt_artifact_list@@_NPB_NAAV?$t_counted_ptr@Vt_army@@@@ABUt_combat_escape_data@@@Z
-0x3fe790	function	-	?post_process_apply_combat_results@@YAXPAPAVt_creature_array@@PAPAVt_player@@PBV1@W4t_combat_result@@ABUt_adv_map_point@@PAVt_adventure_frame@@PAVt_town@@@Z
 0x3fec30	function	-	??0t_resource_directory@@QAE@XZ
 0x40ab70	function	-	?get_new_army_ptr@t_combat_results_listener@@QBE?AV?$t_counted_ptr@Vt_army@@@@XZ
 0x40d250	function	-	??_E?$t_bound_handler_2@Vt_dialog_sanctuary@?%C:\Work\game\sanctuary.cpp67757216@@PAVt_button@@H@@W7AEPAXI@Z
@@ -686,7 +689,7 @@ rva	kind	unit	name
 0x57066c	data	-	??_7t_abstract_combat_creature@@6B@
 0x5707ac	data	-	??_8t_abstract_combat_creature@@7B@
 0x5709b8	data	-	??_8t_abstract_stationary_adv_object@@7B@
-0x570a90	data	-	__real@8@bffe8000000000000000
+0x570a90	data	-	__real@8@3ffe8000000000000000
 0x570c88	data	-	??_7t_owned_adv_object@@6Bt_adv_object_map_info@@@
 0x570cc8	data	-	??_7t_owned_adv_object@@6B@
 0x570e4c	data	-	??_8t_abstract_town@@7B@
@@ -1621,6 +1624,12 @@ rva	kind	unit	name
 0x69a020	data	army_mover	_?profile_marker@?9??finish_path@t_army_mover@@IAEXXZ@4Vt_profile_marker@@A
 0x69a048	data	army_mover	_?profile_marker@?1??finish_path@t_army_mover@@IAEXXZ@4Vt_profile_marker@@A
 0x69a078	data	army_mover	_k_tile_size
+0x6a0b88	data	attack	_k_unknown_battlefield_size_4
+0x6a0b90	data	attack	_k_half_battlefield_cell
+0x6a0b98	data	attack	_k_unknown_battlefield_size_2
+0x6a0ba0	data	attack	_k_unknown_battlefield_size_1
+0x6a0ba8	data	attack	_k_battlefield_size
+0x6a0bb0	data	attack	_k_tile_size
 0x6a0bb8	data	attackable_object	_k_unknown_battlefield_size_4
 0x6a0bc0	data	attackable_object	_k_half_battlefield_cell
 0x6a0bc8	data	attackable_object	_k_unknown_battlefield_size_2
@@ -2311,9 +2320,9 @@ rva	kind	unit	name
 0x6c1718	data	random_monster	_k_tile_size
 0x6c18d0	data	random_town	_k_tile_size
 0x6c1970	data	replay_mover	_k_tile_size
-0x6c19b0	data	report_combat_results	?k_text_booty_plural@@3Vt_external_string@@B
-0x6c19c8	data	report_combat_results	?k_text_booty_singular@@3Vt_external_string@@B
-0x6c19e0	data	report_combat_results	?k_text_booty_title@@3Vt_external_string@@B
+0x6c19f4	data	report_combat_results	__Wios_init
+0x6c19f5	data	report_combat_results	__Ios_init
+0x6c19f8	data	report_combat_results	_k_tile_size
 0x6c1a48	data	respawn_point	_k_tile_size
 0x6c1a50	data	resurrection_spell	_k_text_sacrifice_client
 0x6c1a68	data	resurrection_spell	_k_text_sacrifice_are
@@ -2755,4 +2764,3 @@ rva	kind	unit	name
 0x6d42c0	data	battlefield_terrain_map	?g_default_body_ref@?$t_copy_on_write_ptr@Ut_transition_info@t_abstract_tile@@@@0V?$t_default_body_ref@Ut_transition_info@t_abstract_tile@@@copy_on_write_ptr_details@@A
 0x6d42c4	data	-	??_B?1???g_default_body_ref@?$t_copy_on_write_ptr@Ut_transition_info@t_abstract_tile@@@@$D@@9@51
 0x6d4300	data	-	??_B?1???id@?$ctype@G@std@@$D@@9@51
-0x79710	function	-	?request_player@@YAXAAVt_adventure_map@@PBVt_player@@_N@Z

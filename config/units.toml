@@ -2942,3 +2942,13 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "martyr"
 source = "src/game/martyr.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "report_combat_results"
+source = "src/game/report_combat_results.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "attack"
+source = "src/game/attack.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

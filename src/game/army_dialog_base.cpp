@@ -878,13 +878,9 @@ void t_army_dialog_base::select(t_creature_array_window* window, int slot)
 	t_creature_stack& stack = (*army)[slot];
 
 	if (stack.get_number() == 0)
-	{
 		return;
-	}
 	if (army != m_selected_army || slot != m_selected_slot)
-	{
 		m_backpack_offset = 0;
-	}
 	m_selected_army = army;
 	m_selected_slot = slot;
 	m_selected_window = window;
@@ -922,9 +918,7 @@ void t_army_dialog_base::select(t_creature_array_window* window, int slot)
 			                             format_string("%d", hero->get_experience_needed_for_next_level()));
 		}
 		else
-		{
 			help_text = get_element_help("shared", "show_experience_full");
-		}
 		m_experience_icon->set_right_click_text(help_text);
 		m_inventory_bitmaps = get_inventory_bitmap(hero);
 		m_hero_inventory->set_bitmap(m_inventory_bitmaps->find("background"), false);
@@ -944,17 +938,13 @@ void t_army_dialog_base::select(t_creature_array_window* window, int slot)
 		m_model_window->set(creature->get_creature_type());
 		m_experience_icon->set_right_click_text(get_element_help("shared", "creature_experience"));
 		if (stack.can_cast_spells())
-		{
 			m_spellbook_button->set_visible(true);
-		}
 		m_portrait_button->set_click_handler(0);
 		m_portrait_button->set_right_click_text(creature->get_traits().short_help_text);
 		m_portrait_button->reset_hotkeys();
 	}
 	if (m_dismiss_button.get() != 0)
-	{
 		m_dismiss_button->enable(!is_restricted(m_selected_army));
-	}
 	m_formation_buttons.set_visible(true);
 	m_formation_buttons.select(m_selected_army->get_formation());
 	m_formation_buttons.enable(!is_restricted(m_selected_army));

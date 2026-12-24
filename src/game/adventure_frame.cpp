@@ -4433,9 +4433,8 @@ bool t_adventure_frame::process_message(t_counted_ptr<t_network_message> message
 	}
 	case k_message_map_changed:
 	{
-		int       count = m_map->get_player_count();
-		int       i;
-		t_player* player;
+		int count = m_map->get_player_count();
+		int i;
 
 		for (i = 0; i < count; i++)
 		{
@@ -4447,9 +4446,7 @@ bool t_adventure_frame::process_message(t_counted_ptr<t_network_message> message
 		unsigned long player_id = message->get_sender_id();
 
 		if (i == count)
-			player = &m_map->get_current_player();
-		else
-			player = &m_map->get_player(i);
+			player_id = m_map->get_current_player().get_network_id();
 
 		std::pair<t_message_map::iterator, bool> result =
 		    m_messages.insert(t_message_map::value_type(message->get_sender_id(), t_message_list()));

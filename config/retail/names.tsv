@@ -346,6 +346,12 @@ rva	kind	unit	name
 0x699b78	data	army	_k_tile_size
 0x6a5acc	data	campaign_file	__Wios_init
 0x6a5acd	data	campaign_file	__Ios_init
+0x6a6770	data	check_artifact_influence	_k_unknown_battlefield_size_4
+0x6a6778	data	check_artifact_influence	_k_unknown_battlefield_size_3
+0x6a6780	data	check_artifact_influence	_k_unknown_battlefield_size_2
+0x6a6788	data	check_artifact_influence	_k_unknown_battlefield_size_1
+0x6a6790	data	check_artifact_influence	_k_battlefield_size
+0x6a6798	data	check_artifact_influence	_k_tile_size
 0x6a67a4	data	clip_list	_?$S14@?1??get_global_free_rect_list@@YA?AV?$t_counted_ptr@Vt_rect_list_cache@@@@XZ@4EA
 0x6a6a20	data	combat_actor_model_definition	_k_unknown_battlefield_size_4
 0x6a6a28	data	combat_actor_model_definition	_k_unknown_battlefield_size_3

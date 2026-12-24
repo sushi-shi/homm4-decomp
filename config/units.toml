@@ -1027,3 +1027,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "town_properties"
 source = "src/game/town_properties.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "actor_sequence"
+source = "src/game/actor_sequence.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

@@ -9,8 +9,9 @@ namespace copy_on_write_ptr_details
 {
 
 template <class t_type>
-struct t_body
+class t_body
 {
+public:
 	t_body()
 		: count(1)
 	{
@@ -25,8 +26,9 @@ struct t_body
 };
 
 template <class t_type>
-struct t_default_body_ref
+class t_default_body_ref
 {
+public:
 	~t_default_body_ref();
 
 	t_body<t_type>* m_body;

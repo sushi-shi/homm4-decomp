@@ -717,7 +717,7 @@ namespace
 		}
 	}
 
-	void wrap_draw(t_abstract_bitmap<unsigned short>& dest, t_screen_point const& dest_point, t_bitmap_layer const& layer,
+	inline void wrap_draw(t_abstract_bitmap<unsigned short>& dest, t_screen_point const& dest_point, t_bitmap_layer const& layer,
 	               t_screen_point const& source_point, t_screen_point const& size)
 	{
 		wrap_draw_helper(dest, dest_point, layer, source_point, size, t_bitmap_layer_draw_to_func());
@@ -1493,8 +1493,8 @@ public:
 	class t_draw_tile_color_func
 	{
 	public:
-		t_draw_tile_color_func(t_abstract_adventure_map const& adventure_map, t_abstract_bitmap<unsigned short>& dest,
-		                       t_tile_color_map const& tile_color_map)
+		t_draw_tile_color_func(t_abstract_adventure_map const& adventure_map, t_tile_color_map const& tile_color_map,
+		                       t_abstract_bitmap<unsigned short>& dest)
 			: m_map(adventure_map), m_dest(dest), m_tile_color_map(tile_color_map)
 		{
 			build_tile_color_table(m_tile_color_map.get_max_color() + 1, m_colors);
@@ -2919,7 +2919,7 @@ VA(0x00781780, 0xca)
 void t_map_renderer::t_impl::draw_tile_colors(t_screen_rect const& rect)
 {
 	enumerate_tile_points_within_screen_rect(t_draw_terrain_map_adapter(*this), m_view_level, rect + m_view_pos, rect.top_left(),
-	                                         t_draw_tile_color_func(m_map, *m_back_buffer, *m_tile_color_map));
+	                                         t_draw_tile_color_func(m_map, *m_tile_color_map, *m_back_buffer));
 }
 
 VA(0x00781a40, 0x2e4)

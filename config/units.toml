@@ -1258,7 +1258,6 @@ unit = "material_icons"
 source = "src/game/material_icons.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
-
 [[unit]]
 unit = "spell_icon"
 source = "src/game/spell_icon.cpp"
@@ -1557,4 +1556,19 @@ flags = "game_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "mini_map_renderer"
 source = "src/game/mini_map_renderer.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "weekly_generator"
+source = "src/game/weekly_generator.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_windmill"
+source = "src/game/adv_windmill.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_cinematic"
+source = "src/game/dialog_cinematic.cpp"
 flags = "game_o2_ob2_mt_gx_gr"

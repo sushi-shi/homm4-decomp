@@ -30,6 +30,18 @@ public:
 	}
 };
 
+// For the classes whose constructor wants the type too, because the subtype decides about more than the picture.
+template <class t_object>
+class t_object_factory_with_type : public t_object_factory_base
+{
+public:
+	virtual t_stationary_adventure_object* create(std::string const&                 model_name,
+	                                              t_qualified_adv_object_type const& type) const
+	{
+		return new t_object(model_name, type);
+	}
+};
+
 class t_object_registration_base
 {
 public:
@@ -54,6 +66,19 @@ public:
 
 private:
 	t_object_factory<t_object> m_factory;
+};
+
+template <class t_object>
+class t_register_with_type : public t_object_registration_base
+{
+public:
+	t_register_with_type(t_adv_object_type type)
+		: t_object_registration_base(type, &m_factory)
+	{
+	}
+
+private:
+	t_object_factory_with_type<t_object> m_factory;
 };
 
 t_stationary_adventure_object* create_adv_object(std::string const& model_name);

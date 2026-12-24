@@ -331,6 +331,18 @@ inline bool same_team(t_player const* left, t_player const* right)
 	return left != 0 && right != 0 && left->get_team() == right->get_team();
 }
 
+// Another player of the same team; both still play.
+inline bool is_ally(t_player const* left, t_player const* right)
+{
+	if (left == right)
+		return false;
+	if (left == 0 || right == 0)
+		return false;
+	if (left->get_team() != right->get_team())
+		return false;
+	return !left->is_eliminated() && !right->is_eliminated();
+}
+
 // The town of the player or of an ally that is nearest to the start, but not nearer than the minimum distance, and a cell
 // next to it where the army can stand. 0 if there is none; the flags then tell what was in the way.
 t_town* find_nearest_town(t_adventure_map* map, t_player* player, t_adv_map_point const& start, t_adv_map_point& destination,

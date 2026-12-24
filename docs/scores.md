@@ -4,7 +4,7 @@
 **Heroes of Might and Magic IV Complete 3.0: 30.26% matched (MAX)**
 
 - Functions exact: 7,367 / 23,570
-- Weighted by size over 4,898,594 bytes of code. CUR 7,367 exact (30.26%), HIST 7,367 exact (30.26%).
+- Weighted by size over 4,898,594 bytes of code. CUR 7,367 exact (30.26%).
 - Units with source: 291 / 657
 
 | Unit | Functions exact MAX | Fuzzy MAX | Fuzzy CUR |

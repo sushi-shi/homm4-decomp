@@ -41,7 +41,7 @@ rva	kind	unit	name
 0x182f60	function	-	??4?$list@V?$t_counted_ptr@Vt_stationary_combat_object@@@@V?$allocator@V?$t_counted_ptr@Vt_stationary_combat_object@@@@@std@@@std@@QAEAAV01@ABV01@@Z
 0x183580	function	-	??_9@$BCE@AE
 0x187c30	function	battlefield_window	??1t_battle_view_cells@@QAE@XZ
-0x1a9740	function	campaign_file_header	??1t_position@t_campaign_position_choice@@QAE@XZ
+0x18d420	function	-	?bink_exists@@YA_NV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
 0x1a9740	function	-	??1t_position@t_campaign_position_choice@@QAE@XZ
 0x1a9a40	function	campaign_file_header	??1t_resource_directory@@QAE@XZ
 0x1a9c10	function	campaign_file_header	??1?$t_abstract_cache@Vt_cross_campaign_carryover@@@@UAE@XZ
@@ -128,6 +128,8 @@ rva	kind	unit	name
 0x282690	function	-	??_E?$t_add_2nd_handler_1@PAVt_button@@W4t_standard_campaign_id@@@@W7AEPAXI@Z
 0x2826a0	function	-	??_E?$t_handler_base_2@PAVt_button@@W4t_standard_campaign_id@@@@W7AEPAXI@Z
 0x2826b0	function	-	??_E?$t_discard_1st_handler_2@PAVt_button@@W4t_standard_campaign_id@@@@W7AEPAXI@Z
+0x2a0900	function	-	??_E?$t_bound_handler@Vt_cinematic_window@@@@W7AEPAXI@Z
+0x2a0910	function	-	??_E?$t_bound_handler_1@Vt_cinematic_window@@PAVt_window@@@@W7AEPAXI@Z
 0x2a97a0	function	-	?bound_handler@@YA?AV?$t_handler_2@PAVt_basic_dialog@@PAVt_button@@@@AAVt_dialog_combat_options@@P82@AEXPAVt_basic_dialog@@PAVt_button@@@Z@Z
 0x2a9800	function	-	?add_1st_argument@@YA?AV?$t_handler_1@PAVt_button@@@@V?$t_handler_2@PAVt_basic_dialog@@PAVt_button@@@@PAVt_basic_dialog@@@Z
 0x2a98c0	function	-	??_G?$t_bound_handler_2@Vt_dialog_combat_options@@PAVt_basic_dialog@@PAVt_button@@@@UAEPAXI@Z
@@ -344,6 +346,8 @@ rva	kind	unit	name
 0x570ff0	data	-	??_8t_stationary_adventure_object@@7Bt_adventure_object@@@
 0x570ffc	data	-	??_8t_stationary_adventure_object@@7Bt_abstract_stationary_adv_object@@@
 0x5736c4	data	hero	??_7t_read_failure_no_message@t_adventure_map@@6B@
+0x5743d0	data	-	??_7t_owned_scriptable_adv_object@@6Bt_adv_object_map_info@@@
+0x574410	data	-	??_7t_owned_scriptable_adv_object@@6B@
 0x574c30	data	-	??_7t_adv_garrison@@6Bt_adv_object_map_info@@@
 0x574c70	data	-	??_7t_adv_garrison@@6B@
 0x574df0	data	-	??_8t_adv_garrison@@7B@
@@ -361,6 +365,10 @@ rva	kind	unit	name
 0x5774b4	data	-	??_7t_adv_sign@@6B@
 0x5775f0	data	-	??_8t_adv_sign@@7Bt_adventure_object@@@
 0x5775fc	data	-	??_8t_adv_sign@@7Bt_abstract_stationary_adv_object@@@
+0x578a4c	data	-	??_7t_adv_windmill@@6Bt_adv_object_map_info@@@
+0x578a8c	data	-	??_7t_adv_windmill@@6B@
+0x578bd0	data	-	??_8t_adv_windmill@@7Bt_adventure_object@@@
+0x578bdc	data	-	??_8t_adv_windmill@@7Bt_abstract_stationary_adv_object@@@
 0x578df4	data	-	??_8?$basic_ofstream@DU?$char_traits@D@std@@@std@@7B@
 0x578e14	data	-	__real@4@3fff8000000000000000
 0x578e40	data	-	__real@4@3ff8a3d70a3d70a3d800
@@ -479,6 +487,14 @@ rva	kind	unit	name
 0x5952c0	data	-	??_7t_spellbook_window@@6Bt_window@@@
 0x595444	data	-	??_7t_split_creatures_dialog@@6Bt_dialog_box@@@
 0x5954b0	data	-	??_7t_split_creatures_dialog@@6Bt_adventure_frame_listener@@@
+0x598020	data	-	??_7t_weekly_generator@@6Bt_adv_object_map_info@@@
+0x598060	data	-	??_7t_weekly_generator@@6B@
+0x5981a4	data	-	??_8t_weekly_generator@@7Bt_adventure_object@@@
+0x5981b0	data	-	??_8t_weekly_generator@@7Bt_abstract_stationary_adv_object@@@
+0x5981c0	data	-	??_7t_random_weekly_generator@@6Bt_adv_object_map_info@@@
+0x598200	data	-	??_7t_random_weekly_generator@@6B@
+0x598344	data	-	??_8t_random_weekly_generator@@7Bt_adventure_object@@@
+0x598350	data	-	??_8t_random_weekly_generator@@7Bt_abstract_stationary_adv_object@@@
 0x598480	data	deflate	_configuration_table
 0x5984f8	data	crc32	_crc_table
 0x5988fc	data	trees	_extra_lbits
@@ -730,6 +746,7 @@ rva	kind	unit	name
 0x6c705d	data	sorted_clip_list	__Ios_init
 0x6d1d60	data	transition_mask	_k_tile_size
 0x6d2000	data	transitions	_k_tile_size
+0x6d20a0	data	weekly_generator	_k_tile_size
 0x6d2524	data	windows_game	__Wios_init
 0x6d2525	data	windows_game	__Ios_init
 0x6d3540	data	-	?_Global@_Locimp@locale@std@@0PAV123@A

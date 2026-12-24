@@ -31,6 +31,7 @@ public:
 		return m_moving_last_army;
 	}
 	void  reset_danger();
+	float scale_for_aggression(t_player const* player, t_player const* victim) const; // 0 for an ally
 	float scale_for_combat_aggression(t_player const* attacker, t_player const* defender) const;
 
 private:

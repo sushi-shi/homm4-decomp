@@ -87,6 +87,7 @@ public:
 	{
 		m_obelisk_markers[color].push_back(marker);
 	}
+	void            add_to_total_income(int amount);
 	void            add_respawn_point(t_respawn_point const& point);
 	void            cache_adventure_object_state(t_adventure_object* object);
 	void            add_mapped_name(std::string const& name, t_hero* hero);

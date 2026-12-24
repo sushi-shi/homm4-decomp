@@ -26,7 +26,7 @@ Each fact is stored once, and each step reads only the steps before it: `docs/to
 
 - Never edit `config/symbols/`. Correct homm4-symbols and import again.
 - `homm4 parity DATA` compares the game's readers with those in `tools/` over all files of the game; see
-  [docs/formats](docs/formats/README.md). Run it for the kinds whose reader a change touches.
+  [docs/formats](docs/formats/README.md).
 - `homm4 status update` alone writes `config/match_baseline.tsv` and `docs/scores.md`. No other step
   reads them to make a target or a comparison.
 - Everything else goes to `build/`, which can be deleted at any time.
@@ -34,10 +34,20 @@ Each fact is stored once, and each step reads only the steps before it: `docs/to
   inside a function or a new process.
 - One parser for each format, in `core`. If it lacks something, extend it.
 
+## The order of the work
+
+Decided by the user on 2026-12-24.
+
+1. **Now: match as many functions as possible.** Write a unit as a whole, give a function that is not exact two or three informed
+   attempts, commit the unit and take the next one. No checks: they would take minutes of a shared machine after each
+   change. `scripts/homm4/core/hold.py` lists the commands that refuse to start, and says how the user ends that.
+2. **When most of the game has source and we get stuck:** all checks, CUR 100% for every function, the link order, then `.rdata`,
+   `.data` and `.bss`.
+
 ## Matching loop
 
-    homm4 sema disasm 0x00401000
-    homm4 build --fast abbreviate_number
+    homm4 sema read 0x00401000 0x00401450       short form of the machine code; `c` gives Ghidra's C, `find` looks up names
+    homm4 build --fast abbreviate_number        what is still open in the unit
     homm4 sema diff 0x00401000 --summary
     homm4 sema diff 0x00401000 --source
 
@@ -47,12 +57,14 @@ Each fact is stored once, and each step reads only the steps before it: `docs/to
 4. Commit the source.
 
 - The goal is CUR 100% for every function. CUR is what the tree compiles to now, MAX the best score of
-  this source text, HIST the best of any text. CUR <= MAX <= HIST.
-- An exact function stays exact. If an edit elsewhere in the unit lowers it, find the cause.
-- A lower score on a function that is not exact does not refute a proven helper, type or declaration.
+  this source text. CUR <= MAX.
+- MAX counts for now. If an edit elsewhere moved the state of the compiler and a function fell, exact or not, leave it alone:
+  its MAX stays. CUR 100% is work for the second phase.
+- A lower score does not refute a proven helper, type or declaration.
 - `unnamed`, `handler` and `constant` lines of a build say why a reference does not match. Settle
   them by a claim or a row with a reason. Never settle them by guessing.
-- Build only the units you change. Do not run whole builds or the tests as routine.
+- Build only the units you change. Whole builds, the tests, `homm4 parity`, `homm4 vc6 check` and
+  `homm4 status update` are switched off and refuse to start: see [the order of the work](#the-order-of-the-work).
 - If the logic of a body is unproven, compare its behaviour with the retail code before you blame the
   compiler.
 
@@ -124,7 +136,7 @@ Each fact is stored once, and each step reads only the steps before it: `docs/to
 
 - One worktree for each worker: `homm4 worktree new PATH -b BRANCH`. Work on the SSD, under
   `/home/sheep/src`.
-- Workers commit source. The coordinator integrates and runs `homm4 status update`.
+- Workers commit source. The coordinator integrates it, and banks the scores with `homm4 status update` when the checks run.
 - Name the files you add to a commit. Scratch files belong in `build/`.
 - Run long jobs with `nice` and at most six compile processes. The machine is shared.
 - This repository is local. Do not add a remote or push. Never commit executables, original game files

@@ -14,7 +14,7 @@
 
 use homm4_image::{
     sort, tile, ActorSequence, AdvObject, Alpha, Animation, CombatObject, Edge, Error, Flatness, Font, Footprint,
-    ImageSequence, Layer, Layering, Layers, Opacity, Palette, Part, Point, RawBitmap, Rect, Rgb, Terrain, Transitions,
+    ImageSequence, Layer, Layering, Layers, Palette, Part, Point, RawBitmap, Rect, Rgb, Terrain, Transitions,
 };
 use homm4_read::Reader;
 
@@ -220,22 +220,19 @@ impl Fields {
     }
 
     fn font(&mut self, font: &Font<'_>) {
-        self.number("file.version", font.version);
-        self.number("first", font.first);
+        let [unknown_10, unknown_4] = font.unknown;
+        self.number("first character", font.first);
         self.number("height", font.height);
-        font.unknown.iter().for_each(|byte| self.number("unknown", byte));
-        self.number("letters", font.glyphs().count());
+        self.number("unknown 10", unknown_10);
+        self.number("unknown 4", unknown_4);
+        self.number("characters", font.glyphs().count());
         for glyph in font.glyphs() {
             self.number("width", glyph.width);
             self.number("height", glyph.height);
-            self.number("leading", glyph.leading);
-            self.number("trailing", glyph.trailing);
-            for row in glyph.rows() {
-                let (letter, shadow): (Vec<u8>, Vec<u8>) =
-                    row.map(|(letter, shadow)| (letter.level(), shadow.level())).unzip();
-                self.block("alpha", &letter);
-                self.block("shadow", &shadow);
-            }
+            self.number("leading space", glyph.leading);
+            self.number("trailing space", glyph.trailing);
+            let pixels = glyph.rows().flatten().map(|(letter, shadow)| letter.level() << 4 | shadow.level());
+            self.block("pixels", &pixels.collect::<Vec<u8>>());
         }
     }
 
@@ -260,19 +257,23 @@ impl Fields {
         self.palette(terrain.palette);
     }
 
+    /// The masks are packed again as they lie in the file: columns, each from a new byte on, the first pixel lowest.
     fn transitions(&mut self, transitions: &Transitions<'_>) {
         self.number("sets", transitions.sets().count());
         for set in transitions.sets() {
             self.text("name", set.name);
             self.number("masks", set.masks().count());
             for mask in set.masks() {
+                let bits = if mask.is_soft() { 4 } else { 1 };
                 self.number("code", mask.code);
-                self.number("bits", if mask.is_soft() { 4 } else { 1 });
-                for x in 0..tile::WIDTH {
+                self.number("bits", bits);
+                let columns = (0..tile::WIDTH).flat_map(|x| {
                     let (top, rows) = tile::column(x);
-                    let levels = (top..top + rows).map(|y| mask.opacity(x, y)).map(Opacity::level);
-                    self.block("alpha", &levels.collect::<Vec<u8>>());
-                }
+                    let levels: Vec<u8> = (top..top + rows).map(|y| mask.opacity(x, y).level()).collect();
+                    let pack = |byte, level: &u8| byte << bits | level & ((1 << bits) - 1);
+                    levels.chunks(8 / bits).map(|pixels| pixels.iter().rev().fold(0, pack)).collect::<Vec<u8>>()
+                });
+                self.block("pixels", &columns.collect::<Vec<u8>>());
             }
         }
     }

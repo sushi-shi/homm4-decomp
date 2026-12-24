@@ -4,9 +4,18 @@
 # unit: the unit of a static, or `-` for a name that every unit may use.
 rva	kind	unit	name
 0x24d0	function	-	?id@?$ctype@G@std@@$E
+0x31b40	function	-	?_Xran@?$bitset@$0PI@@std@@ABEXXZ
 0x33c80	function	-	?drop_graveyard_artifacts@t_adv_artifact_pile@@SAXAAVt_creature_array@@PAVt_player@@@Z
 0xc5df0	function	-	?game_over@t_adventure_frame@@QAEXW4t_game_over_result@@H_N@Z
 0xc7290	function	-	?test@?$bitset@$05@std@@QBE_NI@Z
+0x14dbc0	function	-	?create@?$t_effect@Vt_cast_once_in_combat_base@t_artifact_prop@@$0DK@@t_artifact_prop@@SAPAVt_artifact_effect@@XZ
+0x14dbf0	function	-	?clone@?$t_effect@Vt_cast_once_in_combat_base@t_artifact_prop@@$0DK@@t_artifact_prop@@UBEPAVt_artifact_effect@@XZ
+0x14dc40	function	-	?get_effect@?$t_effect@Vt_cast_once_in_combat_base@t_artifact_prop@@$0DK@@t_artifact_prop@@UBE?AW4t_artifact_effect_type@@XZ
+0x14dc50	function	-	?create@?$t_effect@Vt_combined_effect@t_artifact_prop@@$0DL@@t_artifact_prop@@SAPAVt_artifact_effect@@XZ
+0x14dca0	function	-	?clone@?$t_effect@Vt_combined_effect@t_artifact_prop@@$0DL@@t_artifact_prop@@UBEPAVt_artifact_effect@@XZ
+0x14de00	function	-	?get_effect@?$t_effect@Vt_combined_effect@t_artifact_prop@@$0DL@@t_artifact_prop@@UBE?AW4t_artifact_effect_type@@XZ
+0x14deb0	function	-	??_G?$t_effect@Vt_combined_effect@t_artifact_prop@@$0DL@@t_artifact_prop@@UAEPAXI@Z
+0x14e4f0	function	-	??1?$t_effect@Vt_combined_effect@t_artifact_prop@@$0DL@@t_artifact_prop@@UAE@XZ
 0x182f60	function	-	??4?$list@V?$t_counted_ptr@Vt_stationary_combat_object@@@@V?$allocator@V?$t_counted_ptr@Vt_stationary_combat_object@@@@@std@@@std@@QAEAAV01@ABV01@@Z
 0x183580	function	-	??_9@$BCE@AE
 0x1d12a0	function	clip_list	_$E15
@@ -166,6 +175,8 @@ rva	kind	unit	name
 0x4f1a44	function	-	??1_Winit@std@@QAE@XZ
 0x570368	data	-	?npos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@2IB
 0x57036c	data	-	?_C@?1??_Nullstr@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAPBDXZ@4DB
+0x57bc34	data	-	??_7?$t_effect@Vt_cast_once_in_combat_base@t_artifact_prop@@$0DK@@t_artifact_prop@@6B@
+0x57bc54	data	-	??_7?$t_effect@Vt_combined_effect@t_artifact_prop@@$0DL@@t_artifact_prop@@6B@
 0x57d640	data	-	?prefix@?$t_resource_traits@Vt_bitmap_group_24@@@@2QBDB
 0x59130c	data	-	??_7t_adjust_spell_points_execution_context@?%C:\Work\game\script_adjust_cur_spell_points.cpp14077997@@6B@
 0x591414	data	-	??_7t_adjust_attribute_execution_context@?%C:\Work\game\script_adjust_hero_attribute.cpp165677264@@6B@
@@ -230,6 +241,10 @@ rva	kind	unit	name
 0x68da50	data	-	?_Nilrefs@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HUt_string_insensitive_less@@V?$allocator@H@2@@2@Ut_string_insensitive_less@@V?$allocator@H@2@@std@@1IA
 0x68da54	data	-	?_Nil@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HUt_string_insensitive_less@@V?$allocator@H@2@@2@Ut_string_insensitive_less@@V?$allocator@H@2@@std@@1PAU_Node@12@A
 0x68def0	data	adv_actor_model_definition	_k_tile_size
+0x699378	data	-	?_Nil@?$_Tree@W4t_artifact_type@@U?$pair@$$CBW4t_artifact_type@@W4t_ai_importance@@@std@@U_Kfn@?$map@W4t_artifact_type@@W4t_ai_importance@@U?$less@W4t_artifact_type@@@std@@V?$allocator@W4t_ai_importance@@@4@@3@U?$less@W4t_artifact_type@@@3@V?$allocator@W4t_ai_importance@@@3@@std@@1PAU_Node@12@A
+0x6993ac	data	-	?_Nil@?$_Tree@W4t_spell@@U?$pair@$$CBW4t_spell@@W4t_ai_importance@@@std@@U_Kfn@?$map@W4t_spell@@W4t_ai_importance@@U?$less@W4t_spell@@@std@@V?$allocator@W4t_ai_importance@@@4@@3@U?$less@W4t_spell@@@3@V?$allocator@W4t_ai_importance@@@3@@std@@1PAU_Node@12@A
+0x699b30	data	-	?_Nilrefs@?$_Tree@W4t_spell@@W41@U_Kfn@?$set@W4t_spell@@U?$less@W4t_spell@@@std@@V?$allocator@W4t_spell@@@3@@std@@U?$less@W4t_spell@@@4@V?$allocator@W4t_spell@@@4@@std@@1IA
+0x699b34	data	-	?_Nil@?$_Tree@W4t_spell@@W41@U_Kfn@?$set@W4t_spell@@U?$less@W4t_spell@@@std@@V?$allocator@W4t_spell@@@3@@std@@U?$less@W4t_spell@@@4@V?$allocator@W4t_spell@@@4@@std@@1PAU_Node@12@A
 0x6a67a4	data	clip_list	_?$S14@?1??get_global_free_rect_list@@YA?AV?$t_counted_ptr@Vt_rect_list_cache@@@@XZ@4EA
 0x6a6a20	data	combat_actor_model_definition	_k_unknown_battlefield_size_4
 0x6a6a28	data	combat_actor_model_definition	_k_unknown_battlefield_size_3
@@ -241,6 +256,7 @@ rva	kind	unit	name
 0x6bdc28	data	high_scores	__Wios_init
 0x6bdc29	data	high_scores	__Ios_init
 0x6bdcf8	data	-	??_B?1???g_default_body_ref@?$t_copy_on_write_ptr@V?$vector@Ut_isometric_map_row_data@@$E@@9@51
+0x6bde50	data	-	_k_tile_size
 0x6c16f8	data	-	?random@@3Vt_random_number_generator@@A
 0x6c35ec	data	-	?_Nilrefs@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_action_type@@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_action_type@@Ut_string_insensitive_less@@V?$allocator@W4t_script_action_type@@@2@@2@Ut_string_insensitive_less@@V?$allocator@W4t_script_action_type@@@2@@std@@1IA
 0x6c35f0	data	-	?_Nil@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_action_type@@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_action_type@@Ut_string_insensitive_less@@V?$allocator@W4t_script_action_type@@@2@@2@Ut_string_insensitive_less@@V?$allocator@W4t_script_action_type@@@2@@std@@1PAU_Node@12@A

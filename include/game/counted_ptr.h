@@ -36,7 +36,7 @@ public:
 	}
 	t_counted_ptr_base& operator=(t_counted_ptr_base const& other)
 	{
-		t_counted_object const* object = other.m_object;
+		t_counted_object* object = (t_counted_object*)other.m_object;
 
 		object->add_reference();
 		m_object->remove_reference();

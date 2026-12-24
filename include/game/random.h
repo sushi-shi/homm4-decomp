@@ -71,7 +71,7 @@ public:
 		return (t_player_color)((*this)() % count);
 	}
 	// Both limits are possible results.
-	t_town_building operator()(t_town_building minimum, t_town_building maximum)
+	t_town_building operator()(int minimum, t_town_building maximum)
 	{
 		return (t_town_building)((*this)() % (maximum - minimum + 1) + minimum);
 	}

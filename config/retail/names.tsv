@@ -844,6 +844,7 @@ rva	kind	unit	name
 0x48ad60	function	-	??_E?$t_bound_handler_1@Vt_thieves_guild_window@@PAVt_button@@@@W7AEPAXI@Z
 0x48b390	function	threat_footprint	_$E17
 0x48c510	function	unit_48c4f0	??_Gt_timed_callback@@UAEPAXI@Z
+0x4a3180	function	town	?get_creature_array@t_creature_array@@WBAI@AEPAV1@XZ
 0x4a6440	function	town_list_window	??_E?$t_bound_handler_2@Vt_town_list_window@@PAVt_scrollbar@@H@@W7AEPAXI@Z
 0x4a6450	function	town_list_window	??_E?$t_bound_handler_2@Vt_town_list_window@@PAVt_button@@H@@W7AEPAXI@Z
 0x4a8e30	function	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z

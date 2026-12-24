@@ -1127,8 +1127,11 @@ void t_town::set_terrain()
 			if (terrain < k_terrain_grass || terrain > k_terrain_subterranean)
 				continue;
 
-			t_map_point_2d offset = position - cell;
-			int            distance = distance_squared(offset);
+			t_map_point_2d offset = position;
+
+			offset -= cell;
+
+			int distance = distance_squared(offset);
 
 			if (distance <= best_distance)
 			{
@@ -1609,7 +1612,7 @@ void t_town::activate_trigger(t_army* army, t_adv_map_point const& point, t_dire
 		t_combat_result result;
 		t_adv_map_point destination = point + get_direction_offset(direction);
 
-		army_attacks_town(army, destination, point, frame, result);
+		army_attacks_town(army, point, destination, frame, result);
 	}
 	else
 		army_visits_town(army, frame, false);
@@ -1671,13 +1674,12 @@ void t_town::free_prisoners()
 		if (team != player.get_team())
 			continue;
 
-		int  new_owner = player_number;
 		bool is_placed;
 
 		if (player.is_eliminated())
-			new_owner = get_owner_number();
+			player_number = get_owner_number();
 		hero = m_prisoners[i].hero;
-		if (get_owner_number() == new_owner && can_add_hero())
+		if (get_owner_number() == player_number && can_add_hero())
 		{
 			add(hero, -1);
 			is_placed = true;
@@ -1693,7 +1695,7 @@ void t_town::free_prisoners()
 				{
 					t_army* army = (*armies)[j].get();
 
-					if (new_owner != army->get_owner_number())
+					if (player_number != army->get_owner_number())
 						continue;
 					if (army->can_add_hero())
 					{
@@ -1704,7 +1706,7 @@ void t_town::free_prisoners()
 				}
 			}
 			if (!is_placed)
-				is_placed = create_nearby_army_with_hero(armies.get(), map, this, new_owner, hero);
+				is_placed = create_nearby_army_with_hero(armies.get(), map, this, player_number, hero);
 		}
 		if (is_placed)
 		{
@@ -1876,7 +1878,7 @@ void t_town::display_growth_breakdown_window(t_town_building building, t_window*
 		if (hero != 0)
 		{
 			growth = (hero->get_skill_power(k_skill_nobility) + 100) * base_growth / 100;
-			nobility_growth = growth - base_growth;
+			nobility_growth = growth - previous_growth;
 			needs_decimal = number_needs_decimal(nobility_growth);
 			previous_growth = growth;
 		}
@@ -2533,9 +2535,12 @@ void t_town::create_spells(std::bitset<k_spell_count> const& required_spells,
 			std::bitset<k_spell_count> candidates;
 
 			get_spells_of_level(possible_spells, alignment, level);
+
+			std::bitset<k_spell_count> const& map_spells = map.get_allowed_spells();
+
 			candidates = possible_spells;
 			candidates &= allowed_spells;
-			candidates &= map.get_allowed_spells();
+			candidates &= map_spells;
 			if (count > 0 && add_high_priority_spell(spells, chosen_spells, candidates, map))
 				count--;
 			while (count != 0)
@@ -2720,12 +2725,12 @@ void t_town::setup_school_skills(t_skill_set allowed_skills, t_skill_set require
 		unsigned int number = random(skills->count());
 		t_skill_type skill = static_cast<t_skill_type>(0);
 
-		while (!(*skills)[skill])
+		while (!skills->at(skill))
 			enum_incr(skill);
 		while (number != 0)
 		{
 			enum_incr(skill);
-			while (!(*skills)[skill])
+			while (!skills->at(skill))
 				enum_incr(skill);
 			number--;
 		}
@@ -2854,9 +2859,9 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 			while (count--)
 				seminary_skills.push_back(static_cast<t_skill_type>(get<unsigned char>(stream)));
 		}
-		if (m_type == k_town_life || m_type == k_town_order)
+		if (get_type() == k_town_life || get_type() == k_town_order)
 		{
-			bool needs_skills = !(m_type == k_town_life ? has_abbey_skills : has_seminary_skills);
+			bool needs_skills = !(get_type() == k_town_life ? has_abbey_skills : has_seminary_skills);
 
 			if (needs_skills)
 			{
@@ -3050,7 +3055,7 @@ bool t_town::process_continuous_events(t_adventure_map& map)
 	{
 		t_hero* hero = (*this)[i].get_hero();
 
-		if (hero != 0 && hero->process_continuous_events(map, this, get_owner(), &get_position()))
+		if (hero != 0 && hero->process_continuous_events(map, &get_garrison(), get_owner(), &get_position()))
 			result = true;
 	}
 	return result;
@@ -3355,7 +3360,7 @@ void t_town::kill_arrived_caravans(t_army* army)
 
 	if (!victor_is_local)
 	{
-		std::set<t_player*>::iterator loser;
+		std::set<t_player*>::const_iterator loser;
 
 		for (loser = losers.begin(); !loser_is_local && loser != losers.end(); loser++)
 		{
@@ -3400,7 +3405,7 @@ void t_town::kill_arrived_caravans(t_army* army)
 			ok_dialog(text);
 		}
 
-		std::set<t_player*>::iterator loser;
+		std::set<t_player*>::const_iterator loser;
 
 		for (loser = losers.begin(); loser != losers.end(); loser++)
 		{
@@ -3618,9 +3623,7 @@ float t_town::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i
 	{
 		float result = value_of_combat(&army, &get_garrison());
 
-		if (result >= 0)
-			return k_ai_town_value;
-		return result;
+		return result >= 0 ? k_ai_town_value : result;
 	}
 	return k_ai_town_value;
 }

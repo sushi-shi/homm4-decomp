@@ -47,5 +47,6 @@ private:
 
 int            get_default_biography_id_from_portrait_id(int portrait_id);
 t_default_hero get_default_hero(int biography_id);
+std::string    get_default_name(int biography_id);
 
 #endif

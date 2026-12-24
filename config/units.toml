@@ -1418,3 +1418,13 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "dialog_campaign_selection"
 source = "src/game/dialog_campaign_selection.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_1ad520"
+source = "src/game/campaign_position_choice.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "campaign_position_choice_dialog"
+source = "src/game/campaign_position_choice_dialog.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

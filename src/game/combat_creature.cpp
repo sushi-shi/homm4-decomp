@@ -4215,14 +4215,14 @@ bool t_combat_creature::read(t_combat_reader& reader)
 
 	int brightness = m_brightness;
 	int saturation = m_saturation;
-	int unknown_84 = m_unknown_84;
-	int hue_delta = m_hue_delta;
+	int hue = m_hue;
+	int hue_amount = m_hue_amount;
 
-	m_unknown_84 = 0;
-	m_hue_delta = 0;
+	m_hue = 0;
+	m_hue_amount = 0;
 	m_saturation = 256;
 	m_brightness = 256;
-	set_color(unknown_84, hue_delta, saturation, brightness);
+	set_color(hue, hue_amount, saturation, brightness);
 	set_wait_animation();
 	return true;
 }

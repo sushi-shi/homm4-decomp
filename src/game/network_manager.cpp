@@ -1,0 +1,518 @@
+#include "precompiled.h"
+
+#include <winsock2.h>
+
+#include "network_manager.h"
+
+#include <algorithm>
+#include <dplay8.h>
+
+#include "constructor_failure.h"
+#include "flag_guard.h"
+#include "format_string.h"
+#include "game_time.h"
+#include "network_message_processor.h"
+#include "owned_array.h"
+#include "streambuf_operators.h"
+#include "va.h"
+
+// The library is compiled with /Gr.
+#define ZEXPORT __fastcall
+#include "zlib.h"
+#include "windows_game.h"
+
+VA(0x007a7580, 0xc9)
+t_network_message_processor_registration::t_network_message_processor_registration(t_network_message_processor* processor)
+	: m_processor(processor)
+{
+	get_network_manager()->add_message_processor(processor);
+}
+
+VA(0x007a7650, 0x82)
+t_network_message_processor_registration::~t_network_message_processor_registration()
+{
+	get_network_manager()->remove_message_processor(m_processor);
+}
+
+VA(0x007a76e0, 0x121)
+t_network_manager::t_network_manager()
+	: t_idle_processor(0, 20), m_accepts_players(false), m_operation(0), m_handler(0), m_is_connected(false),
+	  m_host_search_finished(true), m_host_search(0), m_local_player_id(0), m_max_payload(0x1400), m_is_suspended(false)
+{
+}
+
+VA(0x007a7940, 0x19a)
+t_network_manager::~t_network_manager()
+{
+	disconnect();
+}
+
+// Not exact: at the end the original loads `description` again, ours copies it from ECX.
+VA(0x007a7ae0, 0xbf)
+void t_network_manager::set_accepting_players(bool accepting_players)
+{
+	m_accepts_players = accepting_players;
+	if (!accepting_players && m_peer.get() != 0)
+	{
+		t_owned_ptr<t_network_application_description> description(m_peer->get_session_description());
+
+		if (description.get() != 0)
+		{
+			t_network_application_data* data = description->get_application_data();
+
+			if (data != 0)
+			{
+				data->is_started = true;
+				m_peer->set_session_description(*description);
+			}
+		}
+	}
+}
+
+VA(0x007a7ba0, 0xb)
+bool t_network_manager::is_active() const
+{
+	return m_peer.get() != 0;
+}
+
+VA(0x007a7bb0, 0xcc)
+bool t_network_manager::create_peer(t_notification_handler* handler)
+{
+	if (m_peer.get() != 0)
+		m_peer.reset();
+	if (handler == 0)
+		m_handler = this;
+	else
+		m_handler = handler;
+
+	t_network_peer* peer;
+
+	try
+	{
+		peer = new t_network_peer(&DirectPlayMessageHandler, this);
+	}
+	catch (t_constructor_failure<t_network_peer> const&)
+	{
+		return false;
+	}
+	m_peer.reset(peer);
+	return true;
+}
+
+VA(0x007a7c80, 0x2d)
+bool t_network_manager::start_host(std::string const& player_name, t_network_application_description const& description,
+                                   t_network_address const& address)
+{
+	create_peer(0);
+	m_peer->set_player_name(player_name);
+	return m_peer->host(description, address);
+}
+
+VA(0x007a7cb0, 0x31)
+bool t_network_manager::start_join(std::string const& player_name, t_network_application_description const& description,
+                                   t_network_address const& address)
+{
+	create_peer(0);
+	m_peer->set_player_name(player_name);
+	return m_peer->connect(description, address, &m_operation);
+}
+
+VA(0x007a7cf0, 0xd7)
+bool t_network_manager::send(unsigned long player_id, t_counted_ptr<t_network_message> message, bool in_one_piece,
+                             bool returns_at_once)
+{
+	if (m_peer.get() == 0)
+		return false;
+	return m_peer->send(player_id, message, in_one_piece, returns_at_once);
+}
+
+VA(0x007a7dd0, 0x22)
+long __stdcall t_network_manager::DirectPlayMessageHandler(void* context, unsigned long message_id, void* message)
+{
+	if (context != 0)
+		return static_cast<t_network_manager*>(context)->handle_message(message_id, message);
+	return E_POINTER;
+}
+
+VA(0x007a7e00, 0x24c)
+long t_network_manager::handle_message(unsigned long message_id, void* message)
+{
+	switch (message_id)
+	{
+	case DPN_MSGID_HOST_MIGRATE:
+		m_peer->set_host_player_id(static_cast<DPNMSG_HOST_MIGRATE*>(message)->dpnidNewHost);
+		break;
+
+	case DPN_MSGID_CONNECT_COMPLETE:
+		m_is_connected = true;
+		m_handler->connected(static_cast<DPNMSG_CONNECT_COMPLETE*>(message)->hResultCode);
+		break;
+
+	case DPN_MSGID_INDICATE_CONNECT:
+		return m_accepts_players ? DPN_OK : DPNERR_HOSTREJECTEDCONNECTION;
+
+	case DPN_MSGID_TERMINATE_SESSION:
+		m_is_connected = false;
+		m_handler->disconnected(static_cast<DPNMSG_TERMINATE_SESSION*>(message)->hResultCode);
+		break;
+
+	case DPN_MSGID_CREATE_PLAYER:
+		m_handler->create_player(static_cast<DPNMSG_CREATE_PLAYER*>(message)->dpnidPlayer);
+		break;
+
+	case DPN_MSGID_DESTROY_PLAYER:
+	{
+		DPNMSG_DESTROY_PLAYER* details = static_cast<DPNMSG_DESTROY_PLAYER*>(message);
+
+		m_handler->destroy_player(details->dpnidPlayer, details->dwReason);
+		break;
+	}
+
+	case DPN_MSGID_RECEIVE:
+	{
+		DPNMSG_RECEIVE* details = static_cast<DPNMSG_RECEIVE*>(message);
+
+		m_handler->receive(details->dpnidSender, details->pReceiveData, details->dwReceiveDataSize, details->hBufferHandle);
+		break;
+	}
+
+	case DPN_MSGID_ENUM_HOSTS_RESPONSE:
+		m_peer->add_host(static_cast<DPNMSG_ENUM_HOSTS_RESPONSE*>(message));
+		add_message(new t_network_message(k_message_host_found));
+		break;
+
+	case DPN_MSGID_ASYNC_OP_COMPLETE:
+		if (static_cast<DPNMSG_ASYNC_OP_COMPLETE*>(message)->hAsyncOp == m_host_search)
+		{
+			m_host_search_finished = true;
+			m_host_search = 0;
+			add_message(new t_network_message(k_message_host_search_finished));
+		}
+		break;
+
+	case DPN_MSGID_ENUM_HOSTS_QUERY:
+		return DPN_OK;
+	}
+	return DPN_OK;
+}
+
+VA(0x007a8050, 0xb3)
+void t_network_manager::connected(long result)
+{
+	t_network_message* message = new t_network_message(k_message_connected);
+
+	put(*message, result);
+	add_message(message);
+}
+
+VA(0x007a8110, 0xb3)
+void t_network_manager::disconnected(long result)
+{
+	t_network_message* message = new t_network_message(k_message_disconnected);
+
+	put(*message, result);
+	add_message(message);
+}
+
+VA(0x007a81d0, 0x10c)
+void t_network_manager::create_player(unsigned long player_id)
+{
+	t_network_player_info info = m_peer->add_player(player_id);
+
+	if (info.is_local)
+		m_local_player_id = player_id;
+
+	t_network_message* message = new t_network_message(k_message_player_joined);
+
+	put(*message, player_id);
+	add_message(message);
+}
+
+VA(0x007a82e0, 0x104)
+void t_network_manager::destroy_player(unsigned long player_id, unsigned long reason)
+{
+	if (m_peer.get() == 0)
+		return;
+	m_peer->remove_player(player_id);
+
+	t_network_message* message = new t_network_message(k_message_player_left);
+
+	put(*message, player_id);
+	put(*message, reason);
+	add_message(message);
+}
+
+// Not exact: `bytes` begins in EAX, not EDI, and lower_bound is a copy in erase, where the original has a call.
+VA(0x007a83f0, 0x5e2)
+void t_network_manager::receive(unsigned long player_id, void* data, unsigned long size, unsigned long handle)
+{
+	char const* bytes = static_cast<char const*>(data);
+	bool        in_pieces = *reinterpret_cast<bool const*>(bytes);
+
+	bytes++;
+	if (!in_pieces)
+	{
+		unsigned long message_size = *reinterpret_cast<unsigned long const*>(bytes);
+
+		bytes += sizeof(message_size);
+
+		t_owned_array<char> buffer(new char[message_size]);
+
+		uncompress(reinterpret_cast<unsigned char*>(buffer.get()), &message_size, reinterpret_cast<unsigned char const*>(bytes),
+		           size - 1);
+		if (g_network_log_enabled)
+		{
+			g_network_receive_log << format_string("Receiving unfragmented msg *%d* : (%d)-%d\n", get_time(), player_id,
+			                                       size - 1).c_str();
+			g_network_receive_log.flush();
+		}
+
+		t_network_message* message = new t_network_message(buffer.get(), message_size);
+
+		message->set_sender_id(player_id);
+		add_message(message);
+	}
+	else
+	{
+		std::pair<t_partial_message_map::iterator, bool> position;
+
+		position = m_partial_messages.insert(t_partial_message_map::value_type(player_id, t_partial_message()));
+
+		t_partial_message& partial_message = (*position.first).second;
+
+		if (position.second == true)
+		{
+			partial_message.bytes_left = *reinterpret_cast<int const*>(bytes);
+			bytes += sizeof(int);
+			partial_message.size = *reinterpret_cast<unsigned long const*>(bytes);
+			bytes += sizeof(unsigned long);
+			partial_message.buffer = std::auto_ptr<t_memory_buffer>(new t_memory_buffer);
+			if (g_network_log_enabled)
+			{
+				g_network_receive_log << format_string("Started building msg *%d* : (%d) %d\n", get_time() / 100, player_id,
+				                                       partial_message.bytes_left).c_str();
+				g_network_receive_log.flush();
+			}
+		}
+
+		int count = partial_message.bytes_left;
+
+		if (count > m_max_payload)
+			count = m_max_payload;
+		partial_message.buffer->sputn(bytes, count);
+		if (g_network_log_enabled)
+		{
+			g_network_receive_log << format_string("Received bytes *%d*: (%d)-%d %d\n", get_time() / 100, player_id, count,
+			                                       partial_message.bytes_left).c_str();
+			g_network_receive_log.flush();
+		}
+		partial_message.bytes_left -= count;
+		if (partial_message.bytes_left == 0)
+		{
+			if (g_network_log_enabled)
+			{
+				g_network_receive_log << format_string("Received complete *%d*: (%d)\n", get_time() / 100, player_id).c_str();
+				g_network_receive_log.flush();
+			}
+			partial_message.buffer->compact();
+			partial_message.buffer->reset_for_read();
+
+			int                 compressed_size = partial_message.buffer->size();
+			t_owned_array<char> buffer(new char[partial_message.size]);
+
+			uncompress(reinterpret_cast<unsigned char*>(buffer.get()), &partial_message.size,
+			           reinterpret_cast<unsigned char*>(partial_message.buffer->get_buffer()), compressed_size);
+
+			t_network_message* message = new t_network_message(buffer.get(), partial_message.size);
+
+			message->set_sender_id(player_id);
+			add_message(message);
+			m_partial_messages.erase(player_id);
+		}
+	}
+}
+
+VA(0x007a8a20, 0xdc)
+void t_network_manager::add_message(t_counted_ptr<t_network_message> message)
+{
+	message->compact();
+	message->reset_for_read();
+
+	t_data_locker locker(m_lock);
+
+	m_messages.push_back(message);
+}
+
+VA(0x007a8b10, 0x2a0)
+void t_network_manager::on_idle()
+{
+	static bool                      s_is_running = false;
+	t_counted_ptr<t_network_manager> this_manager = this;
+	t_counted_ptr<t_network_message> message;
+
+	if (s_is_running || m_is_suspended)
+		return;
+
+	t_flag_guard guard(s_is_running);
+
+	{
+		t_data_locker locker(m_lock);
+
+		if (m_messages.empty())
+			return;
+		message = m_messages.front();
+		m_messages.pop_front();
+	}
+
+	t_processor_list           processors = m_processors;
+	t_processor_list::iterator position = processors.begin();
+	t_processor_list::iterator end = processors.end();
+
+	while (position != end)
+	{
+		t_network_message_processor* processor = *position;
+
+		if (processor->process_message(message) || m_is_suspended)
+			break;
+		position++;
+		// The processor can have removed others.
+		while (position != end && std::find(m_processors.begin(), m_processors.end(), *position) == m_processors.end())
+			position++;
+		message->reset_for_read();
+	}
+	guard.release();
+	if (position != end && std::find(m_processors.begin(), m_processors.end(), *position) != m_processors.end())
+		(*position)->message_processed();
+}
+
+VA(0x007a8db0, 0x57)
+void t_network_manager::add_message_processor(t_network_message_processor* processor)
+{
+	m_processors.push_front(processor);
+}
+
+VA(0x007a8e10, 0x4b)
+void t_network_manager::remove_message_processor(t_network_message_processor* processor)
+{
+	t_processor_list::iterator position;
+
+	for (position = m_processors.begin(); position != m_processors.end(); position++)
+	{
+		if (*position == processor)
+		{
+			m_processors.erase(position);
+			break;
+		}
+	}
+}
+
+void t_network_manager::disconnect()
+{
+	m_local_player_id = 0;
+	m_accepts_players = false;
+	if (m_handler != this)
+		m_handler = 0;
+	m_peer.reset();
+}
+
+VA(0x007a8e60, 0x8d)
+void t_network_manager::terminate()
+{
+	if (m_peer.get() != 0 && m_peer->cancel_async_operation(m_operation))
+		m_operation = 0;
+	clear_pending_messages();
+	m_processors.clear();
+	disconnect();
+}
+
+VA(0x007a8ef0, 0x1ac)
+bool t_network_manager::get_player_name(unsigned long player_id, std::string& result) const
+{
+	t_network_player_info info;
+
+	if (!m_peer->get_player_info(player_id, info))
+		return false;
+	result = info.name;
+	return true;
+}
+
+VA(0x007a90a0, 0x2e)
+bool t_network_manager::enumerate_hosts(t_network_address const& address)
+{
+	create_peer(0);
+
+	bool result = m_peer->enumerate_hosts(address, &m_operation);
+
+	m_host_search = m_operation;
+	m_host_search_finished = !result;
+	return result;
+}
+
+VA(0x007a90d0, 0x4)
+t_network_peer* t_network_manager::get_peer() const
+{
+	return m_peer.get();
+}
+
+VA(0x007a90e0, 0xf)
+unsigned long t_network_manager::get_host_player_id() const
+{
+	if (m_peer.get() != 0)
+		return m_peer->get_host_player_id();
+	return 0;
+}
+
+VA(0x007a90f0, 0x18a)
+bool t_network_manager::get_local_ip_address(std::string& result) const
+{
+	if (m_peer.get() == 0)
+		return false;
+
+	char        name[256];
+	sockaddr_in address;
+
+	address.sin_addr.s_addr = 0;
+	if (gethostname(name, sizeof(name) - 1) != SOCKET_ERROR)
+	{
+		hostent* host = gethostbyname(name);
+
+		if (host != 0)
+			address.sin_addr = *reinterpret_cast<in_addr*>(host->h_addr_list[0]);
+	}
+	if (address.sin_addr.s_addr == 0)
+	{
+		// The connection only tells through which of its own addresses this computer reaches others.
+		SOCKET connection = socket(AF_INET, SOCK_DGRAM, 0);
+
+		if (connection != INVALID_SOCKET)
+		{
+			sockaddr_in remote_address;
+
+			remote_address.sin_family = AF_INET;
+			remote_address.sin_port = htons(IPPORT_ECHO);
+			remote_address.sin_addr.s_addr = inet_addr("128.127.50.1");
+			if (::connect(connection, reinterpret_cast<sockaddr*>(&remote_address), sizeof(remote_address)) != SOCKET_ERROR)
+			{
+				int length = sizeof(address);
+
+				getsockname(connection, reinterpret_cast<sockaddr*>(&address), &length);
+			}
+			closesocket(connection);
+		}
+	}
+	result = inet_ntoa(address.sin_addr);
+	return true;
+}
+
+VA(0x007a9280, 0x14)
+void t_network_manager::kick_player(unsigned long player_id)
+{
+	if (m_peer.get() != 0)
+		m_peer->destroy_peer(player_id);
+}
+
+VA(0x007a92a0, 0xa)
+void t_network_manager::suspend_messages(bool suspended)
+{
+	m_is_suspended = suspended;
+}

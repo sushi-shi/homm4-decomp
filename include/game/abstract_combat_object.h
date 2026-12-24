@@ -46,7 +46,7 @@ public:
 	t_combat_footprint const& get_footprint() const;
 	t_map_point_3d            get_footprint_center() const
 	{
-		int half_size = get_half_footprint_size();
+		int half_size = get_footprint_size() << 3;
 
 		return m_position + t_map_point_2d(half_size, half_size);
 	}

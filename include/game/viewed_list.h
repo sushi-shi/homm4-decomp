@@ -2,6 +2,7 @@
 #ifndef VIEWED_LIST_H
 #define VIEWED_LIST_H
 
+#include <algorithm>
 #include <vector>
 
 #include "list_viewer.h"
@@ -17,6 +18,18 @@ public:
 	}
 	virtual ~t_viewed_list();
 
+	void attach(t_list_viewer* viewer)
+	{
+		if (std::find(m_viewers.begin(), m_viewers.end(), viewer) == m_viewers.end())
+			m_viewers.push_back(viewer);
+	}
+	void detach(t_list_viewer* viewer)
+	{
+		std::vector<t_list_viewer*>::iterator i = std::find(m_viewers.begin(), m_viewers.end(), viewer);
+
+		if (i != m_viewers.end())
+			m_viewers.erase(i);
+	}
 	void erase(iterator position);
 	void insert(iterator position, t_type const& value);
 	void push_back(t_type const& value);

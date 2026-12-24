@@ -50,8 +50,8 @@ protected:
 };
 
 // The exit that the computer meant when it chose the path: the next cell of the path after the point is beside it.
-template <class t_exit>
-t_gateway_base const* ai_select_gateway_exit(t_adventure_path const& path, std::vector<t_counted_ptr<t_exit> >& exits,
+template <class t_exit_pointer>
+t_gateway_base const* ai_select_gateway_exit(t_adventure_path const& path, std::vector<t_exit_pointer>& exits,
                                              t_gateway_base const* entrance, t_creature_array* army, t_adv_map_point point)
 {
 	int          count = path.size();

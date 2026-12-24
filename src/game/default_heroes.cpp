@@ -1,0 +1,353 @@
+#include "precompiled.h"
+
+#include "default_heroes.h"
+
+#include <algorithm>
+#include <ctype.h>
+#include <limits.h>
+#include <string.h>
+
+#include "cached_ptr.h"
+#include "hero_class_properties.h"
+#include "hero_portrait.h"
+#include "pointer_cache.h"
+#include "streambuf_operators.h"
+#include "table.h"
+#include "va.h"
+
+namespace
+{
+	struct t_hero_biography
+	{
+		std::string  keyword;
+		int          portrait_id; // -1 without one
+		std::string  name;
+		bool         is_male;
+		bool         is_generic; // can stand for a hero of every class
+		t_hero_class hero_class;
+		std::string  text;
+		bool         is_allowed;   // on a map that does not say which heroes it allows
+		bool         is_available; // not if its addition is not installed
+		std::string  model_name;
+		std::string  ranged_model_name;
+	};
+
+	// The heroes that were used least come first.
+	class t_sort_biography
+	{
+	public:
+		t_sort_biography(int const* use_counts)
+			: m_use_counts(use_counts)
+		{
+		}
+
+		bool operator()(int left, int right) const
+		{
+			if (m_use_counts[left] != m_use_counts[right])
+				return m_use_counts[left] < m_use_counts[right];
+			return left < right;
+		}
+
+	private:
+		int const* m_use_counts;
+	};
+
+	DATA(0x00ab7f60)
+	std::vector<t_hero_biography> g_biographies;
+	DATA(0x00ab7f58)
+	t_pointer_cache<t_table>      g_hero_table("heroes");
+	DATA(0x00ab7f48)
+	std::vector<int>              g_portrait_biographies; // the place in the table for each portrait, or -1
+	DATA(0x00ab7f70)
+	bool                          g_table_is_read;
+
+	VA(0x006675e0, 0x5af)
+	void read_table_helper()
+	{
+		t_cached_ptr<t_table>         table = g_hero_table.get(0);
+		t_table::const_iterator       row = table->begin();
+		t_hero_biography              biography;
+		std::vector<t_hero_biography> biographies;
+		std::vector<int>              portrait_biographies(get_hero_portrait_count(), -1);
+		std::string                   prefix = "hero.";
+
+		for (++row; row != table->end(); ++row)
+		{
+			if ((*row)[0].empty())
+				continue;
+			biography.keyword = (*row)[0];
+			biography.portrait_id = find_hero_portrait(biography.keyword);
+			biography.name = (*row)[1];
+			biography.is_male = _strcmpi((*row)[2].c_str(), "male") == 0;
+			biography.is_generic = _strcmpi((*row)[3].c_str(), "generic") == 0;
+			biography.hero_class = get_hero_class((*row)[3]);
+			biography.text = (*row)[4];
+
+			std::string allowed = (*row)[5];
+			int         i;
+
+			for (i = 0; i < allowed.size(); i++)
+			{
+				if (!isspace(allowed[i]))
+					break;
+			}
+			biography.is_allowed = i < allowed.size();
+			if (row->size() > 7)
+			{
+				biography.model_name = prefix + (*row)[6];
+				biography.ranged_model_name = prefix + (*row)[7];
+			}
+			if (biography.portrait_id >= 0)
+			{
+				portrait_biographies[biography.portrait_id] = biographies.size();
+				biography.is_available = is_hero_portrait_available(biography.portrait_id);
+			}
+			else
+				biography.is_available = true;
+			biographies.push_back(biography);
+		}
+		g_biographies = biographies;
+		g_portrait_biographies.swap(portrait_biographies);
+	}
+
+	inline void read_table()
+	{
+		if (!g_table_is_read)
+		{
+			read_table_helper();
+			g_table_is_read = true;
+		}
+	}
+}
+
+VA(0x00667c90, 0x271)
+t_default_hero_list::t_default_hero_list()
+{
+	read_table();
+
+	int maximum = 0;
+	int i;
+
+	for (i = 0; i < g_biographies.size(); i++)
+	{
+		int portrait_id = g_biographies[i].portrait_id;
+
+		if (portrait_id > maximum)
+			maximum = portrait_id;
+	}
+	m_portrait_use_counts.insert(m_portrait_use_counts.end(), maximum + 1, 0);
+	m_biography_use_counts.insert(m_biography_use_counts.end(), g_biographies.size(), 0);
+}
+
+VA(0x00667f10, 0x2c3)
+t_default_hero t_default_hero_list::get_generic(int portrait_id) const
+{
+	t_hero_biography const& original = g_biographies[g_portrait_biographies[portrait_id]];
+	t_hero_class            hero_class = original.hero_class;
+	bool                    is_male = original.is_male;
+	int                     minimum = INT_MAX;
+	int                     size = g_biographies.size();
+	int                     best;
+	int                     i;
+
+	for (i = 0; i < size; i++)
+	{
+		t_hero_biography const& candidate = g_biographies[i];
+
+		if (candidate.is_male != is_male)
+			continue;
+		if (!candidate.is_generic)
+			continue;
+		if (!candidate.is_available)
+			continue;
+
+		int use_count = m_biography_use_counts[i];
+
+		if (use_count >= minimum)
+			continue;
+		minimum = use_count;
+		best = i;
+	}
+
+	t_hero_biography const& biography = g_biographies[best];
+	t_default_hero          result;
+
+	result.biography = biography.text;
+	result.hero_class = hero_class;
+	result.biography_id = best;
+	result.is_male = is_male;
+	result.name = biography.name;
+	result.portrait_id = portrait_id;
+	result.ranged_model_name = biography.ranged_model_name;
+	result.model_name = biography.model_name;
+	return result;
+}
+
+// Differs in one address, [ecx+eax] for our [eax+ecx], in the third loop.
+VA(0x006681e0, 0x6d9)
+std::vector<t_default_hero> t_default_hero_list::get_unused(t_hero_class hero_class, bool is_male) const
+{
+	std::vector<t_default_hero> result;
+	t_default_hero              hero;
+	int                         minimum = INT_MAX;
+	int                         i;
+
+	for (i = 0; i < g_biographies.size(); i++)
+	{
+		t_hero_biography const& biography = g_biographies[i];
+
+		if (biography.hero_class != hero_class)
+			continue;
+		if (biography.is_male != is_male)
+			continue;
+		if (biography.is_generic)
+			continue;
+		if (!biography.is_available)
+			continue;
+		if (biography.portrait_id < 0)
+			continue;
+		if (biography.portrait_id < m_allowed_portraits.size() && !m_allowed_portraits[biography.portrait_id])
+			continue;
+
+		int use_count = m_portrait_use_counts[biography.portrait_id];
+
+		if (use_count < minimum)
+			minimum = use_count;
+	}
+	for (i = 0; i < g_biographies.size(); i++)
+	{
+		t_hero_biography const& biography = g_biographies[i];
+
+		if (biography.hero_class != hero_class)
+			continue;
+		if (biography.is_male != is_male)
+			continue;
+		if (biography.is_generic)
+			continue;
+		if (!biography.is_available)
+			continue;
+		if (biography.portrait_id < 0)
+			continue;
+		if (biography.portrait_id < m_allowed_portraits.size() && !m_allowed_portraits[biography.portrait_id])
+			continue;
+		if (m_portrait_use_counts[biography.portrait_id] > minimum)
+			continue;
+		hero.portrait_id = biography.portrait_id;
+		hero.hero_class = biography.hero_class;
+		hero.is_male = biography.is_male;
+		hero.biography_id = i;
+		hero.name = biography.name;
+		hero.biography = biography.text;
+		hero.ranged_model_name = biography.ranged_model_name;
+		hero.model_name = biography.model_name;
+		result.push_back(hero);
+	}
+	if (minimum == 0)
+		return result;
+
+	// All of them have been used: other names for the same faces.
+	std::vector<int> generic;
+	int              next;
+
+	for (i = 0; i < g_biographies.size(); i++)
+	{
+		t_hero_biography const& biography = g_biographies[i];
+
+		if (biography.is_male != is_male)
+			continue;
+		if (!biography.is_generic)
+			continue;
+		if (!biography.is_available)
+			continue;
+		if (biography.portrait_id >= 0 && biography.portrait_id < m_allowed_portraits.size()
+		    && !m_allowed_portraits[biography.portrait_id])
+			continue;
+		generic.push_back(i);
+	}
+	std::sort(generic.begin(), generic.end(), t_sort_biography(m_biography_use_counts.begin()));
+	next = 0;
+	for (i = 0; i < result.size(); i++)
+	{
+		int                     biography_id = generic[next];
+		t_hero_biography const& biography = g_biographies[biography_id];
+
+		result[i].biography_id = biography_id;
+		result[i].name = biography.name;
+		result[i].biography = biography.text;
+		result[i].ranged_model_name = biography.ranged_model_name;
+		result[i].model_name = biography.model_name;
+		next++;
+		if (next == generic.size())
+			next = 0;
+	}
+	return result;
+}
+
+VA(0x006689b0, 0xde)
+bool t_default_hero_list::write(std::streambuf& stream) const
+{
+	put<unsigned short>(stream, m_portrait_use_counts.size());
+	::write(stream, m_portrait_use_counts.begin(), m_portrait_use_counts.size() * sizeof(int));
+	put<unsigned short>(stream, m_biography_use_counts.size());
+	::write(stream, m_biography_use_counts.begin(), m_biography_use_counts.size() * sizeof(int));
+	return true;
+}
+
+VA(0x00668a90, 0x169)
+bool t_default_hero_list::read(std::streambuf& stream)
+{
+	int size;
+
+	size = get<unsigned short>(stream);
+	m_portrait_use_counts.resize(size);
+	::read(stream, m_portrait_use_counts.begin(), size * sizeof(int));
+	size = get<unsigned short>(stream);
+	m_biography_use_counts.resize(size);
+	::read(stream, m_biography_use_counts.begin(), size * sizeof(int));
+	return true;
+}
+
+VA(0x00668c00, 0x30)
+int get_default_biography_id_from_portrait_id(int portrait_id)
+{
+	read_table();
+	return g_portrait_biographies[portrait_id];
+}
+
+VA(0x00668c30, 0x252)
+t_default_hero get_default_hero(int biography_id)
+{
+	read_table();
+
+	t_hero_biography const& biography = g_biographies[biography_id];
+	t_default_hero          result;
+
+	result.biography = biography.text;
+	result.biography_id = biography_id;
+	result.hero_class = biography.hero_class;
+	result.is_male = biography.is_male;
+	result.name = biography.name;
+	result.portrait_id = biography.portrait_id;
+	result.ranged_model_name = biography.ranged_model_name;
+	result.model_name = biography.model_name;
+	return result;
+}
+
+VA(0x00668e90, 0x149)
+std::string get_default_name(int biography_id)
+{
+	read_table();
+	return g_biographies[biography_id].name;
+}
+
+VA(0x00668fe0, 0x61)
+bool hero_allowed_by_default(int portrait_id)
+{
+	read_table();
+
+	int biography_id = g_portrait_biographies[portrait_id];
+
+	if (biography_id < 0 || biography_id >= g_biographies.size())
+		return false;
+	return g_biographies[biography_id].is_allowed;
+}

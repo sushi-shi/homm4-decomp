@@ -35,9 +35,7 @@ public:
 	}
 
 	virtual void perform_action();
-	virtual void weigh_action(t_combat_ai const& ai)
-	{
-	}
+	virtual void weigh_action(t_combat_ai const& ai);
 };
 
 // What the end of all these spells is worth to the caster.

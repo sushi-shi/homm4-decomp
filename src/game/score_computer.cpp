@@ -16,6 +16,7 @@
 #include "creature_array.h"
 #include "creature_stack.h"
 #include "creature_traits.h"
+#include "enum_operators.h"
 #include "hero.h"
 #include "installed_expansion.h"
 #include "map_size.h"
@@ -365,7 +366,7 @@ t_creature_type get_rank_creature(int score, int max_score)
 		int expansion = get_installed_expansion();
 
 		creatures.reserve(k_creature_count);
-		for (t_creature_type type = t_creature_type(0); type < k_creature_count; type = t_creature_type(type + 1))
+		for (t_creature_type type = t_creature_type(0); type < k_creature_count; enum_incr(type))
 		{
 			if (get_traits(type).expansion <= expansion)
 				creatures.push_back(type);

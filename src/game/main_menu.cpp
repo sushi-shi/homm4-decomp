@@ -430,7 +430,7 @@ void launch_gamespy_arcade()
 VA(0x0076c110, 0x2ad)
 bool check_carryin_data(t_campaign_file_header& header)
 {
-	std::vector<std::string> missing;
+	t_string_vector missing;
 
 	if (!header.has_required_campaigns(missing))
 	{

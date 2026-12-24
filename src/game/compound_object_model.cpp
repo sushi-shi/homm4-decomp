@@ -29,6 +29,14 @@ t_screen_point get_base_point(t_map_point_3d const& point, double scale)
 	return result;
 }
 
+// Cuts the area of the lines out of every picture.
+static void copy_bitmaps(t_bitmap_group const& source, t_bitmap_group& dest, t_screen_point const& origin,
+                         std::vector<t_bitmap_line> const& lines)
+{
+	for (int i = 0; i < source.size(); i++)
+		dest.push_back(source[i].copy(origin, lines));
+}
+
 VA(0x00638b80, 0xb70)
 t_compound_object_model::t_compound_object_model(t_combat_object_model_24 const& model, double scale)
 {
@@ -61,22 +69,29 @@ t_compound_object_model::t_compound_object_model(t_combat_object_model_24 const&
 		return;
 	}
 
-	t_map_point_3d             point;
+	t_map_point_3d             point(0, 0, 0);
 	t_screen_rect              rect = frames.get_rect();
 	t_screen_point             origin;
+	t_screen_point             top_point;
+	t_screen_point             left_point;
+	t_screen_point             right_point;
+	t_screen_point             bottom_point;
 	std::vector<t_bitmap_line> lines;
 	int                        width = rect.width();
+	t_map_point_2d             left_offset(segment_size, 0);
+	t_map_point_2d             right_offset(0, segment_size);
+	t_map_point_2d             bottom_offset(segment_size, segment_size);
 
 	point.height = model.get_height();
 	for (point.row = 0; point.row < m_footprint_size.row; point.row += segment_size)
 	{
 		for (point.column = 0; point.column < m_footprint_size.column; point.column += segment_size)
 		{
-			t_screen_point top_point = get_base_point(point, scale) - model.get_offset();
-			t_screen_point left_point = get_base_point(point + t_map_point_2d(segment_size, 0), scale) - model.get_offset();
-			t_screen_point right_point = get_base_point(point + t_map_point_2d(0, segment_size), scale) - model.get_offset();
-			t_screen_point bottom_point
-			    = get_base_point(point + t_map_point_2d(segment_size, segment_size), scale) - model.get_offset();
+			top_point = get_base_point(point, scale) - model.get_offset();
+			left_point = get_base_point(point + left_offset, scale) - model.get_offset();
+			right_point = get_base_point(point + right_offset, scale) - model.get_offset();
+			bottom_point = get_base_point(point + bottom_offset, scale) - model.get_offset();
+
 			t_bitmap_line line;
 			int           top_x;
 			int           left_x;
@@ -131,10 +146,10 @@ t_compound_object_model::t_compound_object_model(t_combat_object_model_24 const&
 					line.left = 0;
 				if (point.column + segment_size != m_footprint_size.column)
 					line.right = right_x - distance;
-				else if (point.row != 0)
-					line.right = right_x;
-				else
+				else if (point.row == 0)
 					line.right = width;
+				else
+					line.right = right_x;
 				lines.push_back(line);
 			}
 			if (point.row + segment_size == m_footprint_size.row || point.column + segment_size == m_footprint_size.column)
@@ -147,25 +162,25 @@ t_compound_object_model::t_compound_object_model(t_combat_object_model_24 const&
 					line.left = 0;
 				if (point.column + segment_size != m_footprint_size.column)
 					line.right = top_x;
-				else if (point.row != 0)
-					line.right = right_x;
-				else
+				else if (point.row == 0)
 					line.right = width;
+				else
+					line.right = right_x;
 				for (y = top_point.y + lower_height + upper_height; y < rect.bottom; y++)
 					lines.push_back(line);
 			}
 
 			t_bitmap_group segment_frames;
 
-			for (i = 0; i < frames.size(); i++)
-				segment_frames.push_back(frames[i].copy(origin, lines));
-			if (segment_frames.get_rect().width() != 0)
-			{
-				t_object_segment* segment = new t_object_segment(model, segment_size, point << 4, model, segment_frames);
+			copy_bitmaps(frames, segment_frames, origin, lines);
+			if (segment_frames.get_rect().width() == 0)
+				continue;
 
-				segment->set_offset(t_screen_point(-top_point.x, -(int)(top_point.y + point.height * scale)));
-				m_segments.push_back(segment);
-			}
+			t_object_segment* segment = new t_object_segment(model, segment_size, point << 4, model, segment_frames);
+
+			top_point.y += point.height * scale;
+			segment->set_offset(-top_point);
+			m_segments.push_back(segment);
 		}
 	}
 }

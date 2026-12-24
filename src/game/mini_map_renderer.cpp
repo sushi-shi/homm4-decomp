@@ -393,21 +393,13 @@ namespace
 	bool transitions_to_unexplored(t_shroud_transition_map const& shroud_transition_map, t_level_map_point_2d const& point)
 	{
 		std::vector<t_shroud_transition> const&          transitions = shroud_transition_map.get_transitions(point);
-		std::vector<t_shroud_transition>::const_iterator iterator;
+		std::vector<t_shroud_transition>::const_iterator iterator = transitions.begin();
+		std::vector<t_shroud_transition>::const_iterator stop = transitions.end();
 
-		for (iterator = transitions.begin(); iterator != transitions.end(); ++iterator)
+		for (; iterator != stop; ++iterator)
 			if (iterator->get_visibility() == k_tile_unexplored)
 				return true;
 		return false;
-	}
-
-	// Mixes two colors; the opacity is that of the first one, in 16 parts.
-	inline int blend(int left, int right, int opacity)
-	{
-		int red_blue = (left & g_red_blue_16_bit_mask) * opacity + (right & g_red_blue_16_bit_mask) * (16 - opacity);
-		int green = (left & g_green_16_bit_mask) * opacity + (right & g_green_16_bit_mask) * (16 - opacity);
-
-		return ((red_blue & g_red_blue_16_bit_mask_shifted) + (green & g_green_16_bit_mask_shifted)) >> 4;
 	}
 
 	// The border of the unexplored area is darker, and so is what shines through on its other side.
@@ -431,16 +423,14 @@ namespace
 		{
 			color = 0;
 			if (shroud_transition_map != 0 && !shroud_transition_map->get_transitions(point).empty())
-			{
-				color = get_lit_terrain_color(adventure_map, point, tile, team, is_odd_column, is_odd_row);
-				color = blend(color, 0, 5);
-			}
+				color = alpha_blend16(
+				    color, get_lit_terrain_color(adventure_map, point, tile, team, is_odd_column, is_odd_row), 5);
 		}
 		else
 		{
 			color = get_lit_terrain_color(adventure_map, point, tile, team, is_odd_column, is_odd_row);
 			if (shroud_transition_map != 0 && transitions_to_unexplored(*shroud_transition_map, point))
-				color = blend(0, color, 5);
+				color = alpha_blend16(color, 0, 5);
 		}
 		return color;
 	}
@@ -922,15 +912,15 @@ void t_mini_map_renderer::set_viewport_rect(t_screen_rect const& rect)
 	t_screen_rect new_rect = view_to_mini(rect);
 
 	impl->m_viewport_rect = rect;
-	if (new_rect == old_rect)
-		return;
+	if (new_rect != old_rect)
+	{
+		t_screen_rect view_rect(t_screen_point(0, 0), impl->m_view_size);
+		t_clip_list   clip_list;
 
-	t_screen_rect view_rect(t_screen_point(0, 0), impl->m_view_size);
-	t_clip_list   clip_list;
-
-	invalidate_viewport_rect(old_rect, view_rect, clip_list);
-	invalidate_viewport_rect(new_rect, view_rect, clip_list);
-	impl->dirty(clip_list);
+		invalidate_viewport_rect(old_rect, view_rect, clip_list);
+		invalidate_viewport_rect(new_rect, view_rect, clip_list);
+		impl->dirty(clip_list);
+	}
 }
 
 VA(0x007a1120, 0x8c)

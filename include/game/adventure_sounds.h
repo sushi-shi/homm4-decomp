@@ -8,6 +8,7 @@ class t_sound;
 
 enum t_dialog_sound_type
 {
+	k_dialog_sound_military = 10, // dialogue.military
 	k_dialog_sound_button = 31 // miscellaneous.button
 };
 

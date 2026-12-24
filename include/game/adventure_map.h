@@ -43,6 +43,7 @@ class t_adventure_frame;
 class t_adventure_map_window;
 class t_adventure_object;
 class t_army;
+class t_ownable_garrisonable_adv_object;
 class t_hero;
 class t_map_header;
 class t_owned_adv_object;
@@ -78,6 +79,7 @@ public:
 		return *m_players[m_local_player];
 	}
 	void            add(t_army* army);
+	void            add(t_ownable_garrisonable_adv_object* garrison);
 	void            add_respawn_point(t_respawn_point const& point);
 	void            cache_adventure_object_state(t_adventure_object* object);
 	void            add_mapped_name(std::string const& name, t_hero* hero);
@@ -130,6 +132,7 @@ public:
 	                   t_difficulty difficulty, int unknown_9f8, t_counted_ptr<t_carryover_data> carryover_data,
 	                   bool guards_can_move, bool unknown_618);
 	void            remove(t_army* army);
+	void            remove(t_ownable_garrisonable_adv_object* garrison);
 	void            set_loss_condition_string(t_player_color color, std::string const& text)
 	{
 		assert((color > k_player_none) && (color < k_player_gray));

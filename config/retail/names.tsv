@@ -1057,6 +1057,7 @@ rva	kind	unit	name
 0x6a6a38	data	combat_actor_model_definition	_k_unknown_battlefield_size_1
 0x6a6a40	data	combat_actor_model_definition	_k_battlefield_size
 0x6a6a48	data	combat_actor_model_definition	_k_tile_size
+0x6a6d18	data	combat_context_army	_k_tile_size
 0x6a6d44	data	combat_creature	_?colors@?1??get_message_color@t_combat_creature@@QBEABUt_pixel_24@@XZ@4QBU3@B
 0x6a6dd8	data	combat_creature	_k_unknown_battlefield_size_4
 0x6a6de0	data	combat_creature	_k_half_battlefield_cell

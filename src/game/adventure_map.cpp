@@ -513,8 +513,9 @@ namespace
 VA(0x004cbb90, 0x7a)
 t_map_rect_2d get_visibility_rect(t_map_point_2d const& point, int size, int map_size)
 {
-	t_map_rect_2d rect((point.row - 2 * size) / 2, (point.column - 2 * size) / 2, (point.row + 2 * size + 1) / 2 + 1,
-	                   (point.column + 2 * size + 1) / 2 + 1);
+	int           double_size = 2 * size;
+	t_map_rect_2d rect((point.row - double_size) / 2, (point.column - double_size) / 2,
+	                   (point.row + double_size + 1) / 2 + 1, (point.column + double_size + 1) / 2 + 1);
 	t_map_rect_2d map_rect(0, 0, map_size, map_size);
 
 	assert(intersect(rect, map_rect));

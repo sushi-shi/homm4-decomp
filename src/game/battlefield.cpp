@@ -4270,6 +4270,8 @@ void t_battlefield::wait_action()
 	select_next_creature();
 }
 
+typedef t_artifact_prop::t_effect<t_artifact_prop::t_spell_charges_base, k_artifact_effect_spell_charges> t_spell_charges;
+
 // The wands of the creature are as full as before the combat.
 VA(0x00573580, 0x6f)
 static void reset_wands(t_combat_creature& creature)
@@ -4283,7 +4285,7 @@ static void reset_wands(t_combat_creature& creature)
 
 		for (effect = effects.begin(); effect != stop; ++effect)
 		{
-			t_artifact_prop::t_spell_charges_base* charges = dynamic_cast<t_artifact_prop::t_spell_charges_base*>(effect->get());
+			t_spell_charges* charges = dynamic_cast<t_spell_charges*>(effect->get());
 
 			if (charges != 0)
 				charges->reset_spell_points();

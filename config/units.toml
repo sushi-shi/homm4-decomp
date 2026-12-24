@@ -824,6 +824,16 @@ source = "src/game/standard_fonts.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "metatile_texture"
+source = "src/game/metatile_texture.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "metatile_texture_cache"
+source = "src/game/metatile_texture_cache.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "transition_mask"
 source = "src/game/transition_mask.cpp"
 flags = "game_o2_ob2_mt_gx_gr"

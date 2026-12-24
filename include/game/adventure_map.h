@@ -495,9 +495,12 @@ public:
 	{
 		return get_adv_tile(point).is_land();
 	}
+	// Evidence: its callers have the tile in a local, those of is_land do not.
 	bool is_ocean(t_level_map_point_2d const& point) const
 	{
-		return !get_adv_tile(point).is_land();
+		t_adventure_tile const& tile = get_adv_tile(point);
+
+		return !tile.is_land();
 	}
 	bool is_cheater() const
 	{

@@ -1937,8 +1937,9 @@ VA(0x005f0f00, 0x3e7)
 bool t_combat_creature::check_influence(t_combat_creature* target)
 {
 	t_creature_influence_bonus bonus;
+	t_hero*                    hero = get_hero();
 
-	if (get_hero() == 0)
+	if (hero == 0)
 		return false;
 	if (target == this)
 		return false;
@@ -1955,13 +1956,15 @@ bool t_combat_creature::check_influence(t_combat_creature* target)
 		bonus.leadership_morale = get_leadership_morale_bonus();
 		bonus.tactics_move = get_tactics_move_bonus();
 	}
-	if (bonus.abilities.empty() && bonus.defense == 0 && bonus.luck == 0 && bonus.morale == 0 && bonus.movement == 0
-	    && bonus.offense == 0 && bonus.speed == 0 && bonus.spell_cost == 0 && bonus.immunities.empty() && bonus.spells.empty()
-	    && !bonus.is_binding && bonus.tactics_defense == 0 && bonus.leadership_luck == 0 && bonus.leadership_morale == 0
-	    && bonus.magic_resistance == 0 && bonus.tactics_offense == 0 && bonus.tactics_move == 0 && bonus.tactics_speed == 0)
-		return false;
-	add_influence(target, bonus);
-	return true;
+	if (!bonus.abilities.empty() || bonus.defense != 0 || bonus.luck != 0 || bonus.morale != 0 || bonus.movement != 0
+	    || bonus.offense != 0 || bonus.speed != 0 || bonus.spell_cost != 0 || !bonus.immunities.empty() || !bonus.spells.empty()
+	    || bonus.is_binding || bonus.tactics_defense != 0 || bonus.leadership_luck != 0 || bonus.leadership_morale != 0
+	    || bonus.magic_resistance != 0 || bonus.tactics_offense != 0 || bonus.tactics_move != 0 || bonus.tactics_speed != 0)
+	{
+		add_influence(target, bonus);
+		return true;
+	}
+	return false;
 }
 
 VA(0x005f12f0, 0x7fc)

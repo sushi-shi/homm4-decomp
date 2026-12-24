@@ -185,7 +185,7 @@ class Function:
 
     @property
     def score(self) -> float | None:
-        return report.functions(self.unit).get(self.name) if self.compiled else None
+        return report.functions(self.unit).get(model.plain(self.name)) if self.compiled else None
 
     @property
     def findings(self) -> list[tuple[str, str]]:

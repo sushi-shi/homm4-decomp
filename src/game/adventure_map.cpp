@@ -5711,12 +5711,9 @@ void t_adventure_map::update_event_buffer()
 			first_tick = (*i)->get_last_event_tick();
 	}
 
-	std::list<t_counted_ptr<t_adventure_event_base> >::iterator event;
 	std::list<t_counted_ptr<t_adventure_event_base> >::iterator first = m_events.begin();
-
-	event = first;
-
 	std::list<t_counted_ptr<t_adventure_event_base> >::iterator last = m_events.end();
+	std::list<t_counted_ptr<t_adventure_event_base> >::iterator event = m_events.begin();
 
 	if (event != m_events.end() && (*event)->get_event_tick() >= first_tick)
 		return;
@@ -5989,7 +5986,7 @@ void t_adventure_map::store_carry_out_data()
 
 		for (; i != end; i++)
 		{
-			t_creature_stack& stack = **i;
+			t_creature_stack const& stack = **i;
 
 			if (stack.get_hero() != 0)
 			{

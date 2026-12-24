@@ -3084,25 +3084,28 @@ void t_ai_army_builder::build_initial_armies(t_creature_array const& army, t_cre
 	add_army(army);
 	add_army(other);
 
-	unsigned int              count = m_creatures.size();
+	int                       count = m_creatures.size();
 	t_creature_list::iterator iter = m_creatures.begin();
 	t_creature_list::iterator end = m_creatures.end();
-	int                       rest = count - t_creature_array::k_size;
+	int                       strong_count = 0;
+	int                       weak_count = count - t_creature_array::k_size;
 
-	if (rest > 0)
+	if (weak_count > 0)
 	{
-		count -= rest;
-		while (rest--)
+		strong_count = count - weak_count;
+		while (weak_count--)
 		{
 			assert(iter != end);
-			m_weak_army.swap(*iter, rest);
+			m_weak_army.swap(*iter, weak_count);
 			iter++;
 		}
 	}
-	while (count--)
+	else
+		strong_count = count;
+	while (strong_count--)
 	{
 		assert(iter != end);
-		m_strong_army.swap(*iter, count);
+		m_strong_army.swap(*iter, strong_count);
 		iter++;
 	}
 }

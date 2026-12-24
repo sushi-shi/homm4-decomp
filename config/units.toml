@@ -1114,6 +1114,11 @@ source = "src/game/draw_terrain.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "map_renderer"
+source = "src/game/map_renderer.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "draw_adventure_tile"
 source = "src/game/draw_adventure_tile.cpp"
 flags = "game_o2_ob2_mt_gx_gr"

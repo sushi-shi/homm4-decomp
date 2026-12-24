@@ -59,6 +59,7 @@ protected:
 
 private:
 	class t_impl;
+	friend class t_impl;
 
 	t_owned_ptr<t_impl> m_impl;
 };

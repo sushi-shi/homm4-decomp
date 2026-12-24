@@ -6,6 +6,7 @@
 #include "screen_rect.h"
 #include "window_rect.h"
 
+#include <algorithm>
 #include <list>
 
 // Keeps the nodes of cleared lists for the next ones.
@@ -41,6 +42,7 @@ public:
 	bool                                     intersects(t_screen_rect const& rect) const;
 	void                                     merge_rectangles();
 	void                                     offset(t_screen_point const& distance);
+	void                                     swap(t_clip_list& other);
 
 protected:
 	friend t_clip_list intersection(t_clip_list const& list, t_screen_rect const& rect);
@@ -83,6 +85,12 @@ inline std::list<t_screen_rect>::const_iterator t_clip_list::end() const
 inline t_screen_rect const& t_clip_list::get_extent() const
 {
 	return m_extent;
+}
+
+inline void t_clip_list::swap(t_clip_list& other)
+{
+	std::swap(m_extent, other.m_extent);
+	m_rects.swap(other.m_rects);
 }
 
 t_clip_list intersection(t_clip_list const& list, t_screen_rect const& rect);

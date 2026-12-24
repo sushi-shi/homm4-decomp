@@ -6,6 +6,7 @@
 #define ADV_MAP_POINT_H
 
 #include "map_point_2d.h"
+#include "map_point_3d.h"
 
 struct t_level_map_point_2d : public t_map_point_2d
 {
@@ -36,6 +37,25 @@ inline bool operator==(t_level_map_point_2d const& left, t_level_map_point_2d co
 {
 	return (t_map_point_2d const&)left == right && left.level == right.level;
 }
+
+inline t_level_map_point_2d operator-(t_level_map_point_2d const& left, t_level_map_point_2d const& right)
+{
+	t_level_map_point_2d result = left;
+
+	result -= right;
+	return result;
+}
+
+// The same with the height above the ground.
+struct t_level_map_point_3d : public t_map_point_3d
+{
+	t_level_map_point_3d(t_level_map_point_2d const& point, int new_height)
+		: t_map_point_3d(point, new_height), level(point.level)
+	{
+	}
+
+	int level;
+};
 
 struct t_adv_map_point : public t_level_map_point_2d
 {

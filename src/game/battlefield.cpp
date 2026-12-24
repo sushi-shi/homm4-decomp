@@ -703,7 +703,7 @@ void t_battlefield::place_castle(t_combat_castle const& castle, std::vector<t_co
 		model = cache.get();
 		position = items[i].position;
 
-		int row = (position.row >> 4) + model->get_footprint_size().row;
+		int row = model->get_footprint_size().row + (position.row >> 4);
 
 		if (row > m_castle_row)
 			m_castle_row = row;

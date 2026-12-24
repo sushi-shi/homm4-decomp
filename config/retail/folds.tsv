@@ -321,6 +321,7 @@ rva	name	reason
 0x1e5a0	??4?$t_shared_array@E@@QAEAAV0@ABV0@@Z	equal bodies and references; the copy that was kept stands in actor_sequence
 0x1e8f0	?assign@?$t_shared_array@Ut_bitmap_row@@@@IAEXPAUt_bitmap_row@@ABVt_shared_ptr_base@@@Z	equal bodies and references; the copy that was kept stands in actor_sequence
 0x1e990	?g_default_body_ref@?$t_copy_on_write_ptr@Vt_impl@t_actor_sequence_24@@@@$E	equal bodies and references; the copy that was kept stands in actor_sequence
+0x1efc0	??1?$t_abstract_cache@Vt_actor_sequence@@@@UAE@XZ	equal bodies and references; the copy that was kept stands in actor_sequence_cache
 0x22060	?add_link@?$t_shared_array@E@@IBEXABVt_shared_ptr_base@@@Z	equal bodies and references; the copy that was kept stands in actor_sequence_cache
 0x22060	?add_link@?$t_shared_array@Ut_bitmap_row@@@@IBEXABVt_shared_ptr_base@@@Z	equal bodies and references; the copy that was kept stands in actor_sequence_cache
 0x22060	?add_link@?$t_shared_ptr@V?$t_abstract_bitmap@G@@@@IBEXABVt_shared_ptr_base@@@Z	equal bodies and references; the copy that was kept stands in actor_sequence_cache
@@ -338,6 +339,7 @@ rva	name	reason
 0x29290	??Yt_map_point_2d@@QAEAAU0@ABU0@@Z	equal bodies and references; the copy that was kept stands in abstract_adv_actor
 0x2cf60	??1?$t_owned_ptr@V?$basic_filebuf@DU?$char_traits@D@std@@@std@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adv_actor_model_cache
 0x2cf60	??1?$t_owned_ptr@V?$basic_streambuf@DU?$char_traits@D@std@@@std@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adv_actor_model_cache
+0x2cf60	??1?$t_owned_ptr@Vt_bitmap_layer@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adv_actor_model_cache
 0x2cf60	??1?$t_owned_ptr@V?$t_abstract_bitmap@G@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in combat_actor_model_cache
 0x2cf60	??1?$t_owned_ptr@V?$t_memory_bitmap@E@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in combat_actor_model_cache
 0x2cf60	??1?$t_owned_ptr@V?$t_memory_bitmap@G@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in combat_actor_model_cache

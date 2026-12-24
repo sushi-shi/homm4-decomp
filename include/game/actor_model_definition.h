@@ -102,7 +102,8 @@ public:
 	{
 		k_action_count = t_traits::k_action_count,
 		k_min_footprint_size = t_traits::k_min_footprint_size,
-		k_max_footprint_size = t_traits::k_max_footprint_size
+		k_max_footprint_size = t_traits::k_max_footprint_size,
+		k_cell_height = t_traits::k_cell_height
 	};
 
 	t_actor_model_definition()

@@ -171,6 +171,10 @@ rva	kind	unit	name
 0x282690	function	-	??_E?$t_add_2nd_handler_1@PAVt_button@@W4t_standard_campaign_id@@@@W7AEPAXI@Z
 0x2826a0	function	-	??_E?$t_handler_base_2@PAVt_button@@W4t_standard_campaign_id@@@@W7AEPAXI@Z
 0x2826b0	function	-	??_E?$t_discard_1st_handler_2@PAVt_button@@W4t_standard_campaign_id@@@@W7AEPAXI@Z
+0x285380	function	dialog_caravan_arrivals	??_E?$t_bound_handler_2@Vt_dialog_caravan_arrivals@@PAVt_scrollbar@@H@@W7AEPAXI@Z
+0x285390	function	dialog_caravan_arrivals	??_E?$t_bound_handler_1@Vt_dialog_caravan_arrivals@@PAVt_button@@@@W7AEPAXI@Z
+0x2853b0	function	dialog_caravan_arrivals	??_E?$t_bound_handler_1@Vt_dialog_caravan_arrivals@@H@@W7AEPAXI@Z
+0x2853c0	function	dialog_caravan_arrivals	??_E?$t_bound_handler@Vt_dialog_caravan_arrivals@@@@W7AEPAXI@Z
 0x29b8e0	function	-	??_E?$t_bound_handler_1@Vt_dialog_charm@@PAVt_button@@@@W7AEPAXI@Z
 0x29eec0	function	-	??_E?$t_bound_handler_2@Vt_dialog_choose_lord@@PAVt_button@@H@@W7AEPAXI@Z
 0x29eee0	function	-	??_E?$t_bound_handler_1@Vt_dialog_choose_lord@@PAVt_button@@@@W7AEPAXI@Z
@@ -636,6 +640,10 @@ rva	kind	unit	name
 0x586068	data	-	??_7?$t_abstract_function_2@XPAVt_button@@W4t_standard_campaign_id@@@@6B@
 0x586074	data	-	??_7?$t_add_2nd_handler_1@PAVt_button@@W4t_standard_campaign_id@@@@6B?$t_abstract_function_1@XPAVt_button@@@@@
 0x586080	data	-	??_7?$t_add_2nd_handler_1@PAVt_button@@W4t_standard_campaign_id@@@@6Bt_counted_object@@@
+0x586094	data	-	??_7t_dialog_caravan_arrivals@@6Bt_adventure_frame_listener@@@
+0x5860b0	data	-	??_7t_dialog_caravan_arrivals@@6Bt_window@@@
+0x586254	data	-	??_7t_dialog_caravan_initial@@6Bt_adventure_frame_listener@@@
+0x586270	data	-	??_7t_dialog_caravan_initial@@6Bt_window@@@
 0x5864a4	data	-	??_7t_dialog_choose_lord@@6Bt_adventure_frame_listener@@@
 0x5864c0	data	-	??_7t_dialog_choose_lord@@6Bt_window@@@
 0x58682c	data	-	??_7?$t_bound_handler_2@Vt_dialog_combat_options@@PAVt_basic_dialog@@PAVt_button@@@@6B?$t_abstract_function_2@XPAVt_basic_dialog@@PAVt_button@@@@@
@@ -1133,6 +1141,7 @@ rva	kind	unit	name
 0x6b85d8	data	dialog_campaign_selection	_k_tile_size
 0x6b85e0	data	dialog_campaign_selection	_?is_initialized@?1??get_splashscreen_cache@@YAAAVt_bitmap_group_cache@@HW4t_expansion_version@@@Z@4_NA
 0x6b85e1	data	dialog_campaign_selection	_?is_initialized@?1??get_grayed_splashscreen_cache@@YAAAVt_bitmap_group_cache@@HW4t_expansion_version@@@Z@4_NA
+0x6b8660	data	dialog_caravan_arrivals	_k_tile_size
 0x6b91a0	data	dialog_file	_k_tile_size
 0x6b91f4	data	dialog_full_army	__Wios_init
 0x6b91f5	data	dialog_full_army	__Ios_init

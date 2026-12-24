@@ -1994,3 +1994,19 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "combat_ai"
 source = "src/game/combat_ai.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_caravan_arrivals"
+source = "src/game/dialog_caravan_arrivals.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_caravan_initial"
+source = "src/game/dialog_caravan_initial.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "score_computer"
+source = "src/game/score_computer.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+

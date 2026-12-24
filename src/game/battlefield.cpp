@@ -1570,37 +1570,35 @@ void t_battlefield::set_buttons()
 {
 	if (m_combat_window == 0 || !m_combat_window->is_open())
 		return;
-	if (m_state == k_combat_state_player_turn && !m_is_dialog_delay)
-	{
-		m_cursor_mode = m_acting_creature->get_preferred_action();
-		if (m_cursor_mode == k_combat_cursor_mode_spell && m_acting_creature->get_spell_points() == 0)
-			m_cursor_mode = k_combat_cursor_mode_ranged;
-		if (m_cursor_mode == k_combat_cursor_mode_ranged && !can_shoot(*m_acting_creature))
-			m_cursor_mode = k_combat_cursor_mode_melee_no_return;
-		m_combat_window->set_cursor_mode(m_cursor_mode);
-		if (m_spell == 0)
-		{
-			m_combat_window->enable_all_buttons(true);
-			m_combat_window->enable_cast_spell(m_acting_creature->can_cast_spells());
-			m_combat_window->enable_wait(!m_acting_creature->is_waiting());
-			m_combat_window->show_cancel_spell_button(false);
-		}
-		else
-		{
-			m_combat_window->enable_all_buttons(false);
-			m_combat_window->enable_cancel_spell(true);
-			m_combat_window->show_cancel_spell_button(true);
-		}
-		m_combat_window->enable_options(true);
-	}
-	else
+	if (m_state != k_combat_state_player_turn || m_is_dialog_delay)
 	{
 		m_combat_window->enable_all_buttons(false);
 		m_combat_window->show_cancel_spell_button(false);
 		if (m_state != k_combat_state_ended
 		    && (m_combat_window->is_local(false) && m_auto_combat[0] || m_combat_window->is_local(true) && m_auto_combat[1]))
 			m_combat_window->enable_auto_combat(true);
+		return;
 	}
+	m_cursor_mode = m_acting_creature->get_preferred_action();
+	if (m_cursor_mode == k_combat_cursor_mode_spell && m_acting_creature->get_spell_points() == 0)
+		m_cursor_mode = k_combat_cursor_mode_ranged;
+	if (m_cursor_mode == k_combat_cursor_mode_ranged && !can_shoot(*m_acting_creature))
+		m_cursor_mode = k_combat_cursor_mode_melee_no_return;
+	m_combat_window->set_cursor_mode(m_cursor_mode);
+	if (m_spell == 0)
+	{
+		m_combat_window->enable_all_buttons(true);
+		m_combat_window->enable_cast_spell(m_acting_creature->can_cast_spells());
+		m_combat_window->enable_wait(!m_acting_creature->is_waiting());
+		m_combat_window->show_cancel_spell_button(false);
+	}
+	else
+	{
+		m_combat_window->enable_all_buttons(false);
+		m_combat_window->enable_cancel_spell(true);
+		m_combat_window->show_cancel_spell_button(true);
+	}
+	m_combat_window->enable_options(true);
 }
 
 VA(0x005657b0, 0x22)

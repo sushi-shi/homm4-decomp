@@ -585,3 +585,23 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "bitmap_group"
 source = "src/game/bitmap_group.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "bitmap_layer_cache_window"
+source = "src/game/bitmap_layer_cache_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "bitmap_raw_window"
+source = "src/game/bitmap_raw_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "blended_bitmap_window"
+source = "src/game/blended_bitmap_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "bitmap_group_window"
+source = "src/game/bitmap_group_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

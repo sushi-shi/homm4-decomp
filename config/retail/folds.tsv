@@ -132,6 +132,7 @@ rva	name	reason
 0x1177a0	?_Construct@std@@YAXPAUt_empty_block@t_resource_file_dir@@ABU23@@Z	equal bodies and references; the copy that was kept stands in ai_combat_data_cache
 0x118600	?size@?$vector@IV?$allocator@I@std@@@std@@QBEIXZ	equal bodies and references; the copy that was kept stands in ai_combat_data_cache
 0x118600	?size@?$vector@V?$t_counted_ptr@Vt_abstract_script_action@@@@V?$allocator@V?$t_counted_ptr@Vt_abstract_script_action@@@@@std@@@std@@QBEIXZ	equal bodies and references; the copy that was kept stands in ai_combat_data_cache
+0x128c40	??1t_bitmap_raw_window@@UAE@XZ	equal bodies and references; the copy that was kept stands in army_dialog
 0x12a0b0	??1?$vector@V?$t_counted_ptr@Vt_abstract_script_action@@@@V?$allocator@V?$t_counted_ptr@Vt_abstract_script_action@@@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in army_dialog
 0x137630	?get_click_handler@t_button@@QBE?AV?$t_handler_1@PAVt_button@@@@XZ	equal bodies and references; the copy that was kept stands in army_dialog_base
 0x139170	?_Buynode@?$list@V?$t_counted_ptr@Vt_window@@@@V?$allocator@V?$t_counted_ptr@Vt_window@@@@@std@@@std@@IAEPAU_Node@12@PAU312@0@Z	equal bodies and references; the copy that was kept stands in army_dialog_base

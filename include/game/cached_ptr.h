@@ -94,9 +94,17 @@ public:
 	{
 		return *m_data;
 	}
+	operator t_type*() const
+	{
+		return m_data;
+	}
 	t_type* operator->() const
 	{
 		return m_data;
+	}
+	bool operator==(t_type const* data) const
+	{
+		return m_data == data;
 	}
 	bool operator!=(t_type const* data) const
 	{

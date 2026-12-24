@@ -1326,12 +1326,12 @@ bool t_battlefield::raw_cell_hit_test(t_point_2d<t_rational<int> > const& point,
 	}
 
 	t_battlefield_cell_vertex const& top = get_cell_vertex(vertex);
-	int                              height = m_base_height - top.get_height() + (corner.y + 8);
+	int                              height = m_base_height - top.get_height() + corner.y + 8;
 
 	while (m_map.is_valid(t_level_map_point_2d(cell, 0)))
 	{
 		t_battlefield_cell_vertex const& next = get_cell_vertex(cell + t_map_point_2d(1, 1));
-		int                              bottom = corner.y + 16 + m_base_height - next.get_height();
+		int                              bottom = m_base_height - next.get_height() + corner.y + 16;
 
 		if (point.y < height + (bottom - height) * distance / s_half_cell_width)
 		{

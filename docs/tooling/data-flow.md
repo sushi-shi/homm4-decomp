@@ -54,7 +54,8 @@ The order of the functions is compared without a link, by `homm4 order`:
 ```
 
 What the cleanup reads, `homm4 debt`: one line for each kind of thing that a reconstruction leaves in the source and its authors
-would not have written. No step reads its result.
+would not have written. `homm4 build --fast` asks it for the few kinds that move the inliner and prints a line for a unit that has a
+place without a review.
 
 ```
  src/  include/ ---------- scan, with libclang --> debt/UNIT.json

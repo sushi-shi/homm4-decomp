@@ -41,7 +41,11 @@ bool t_spell_ai_importance_map::write(std::streambuf& stream) const
 {
 	put(stream, k_spell_map_version);
 	put<unsigned short>(stream, size());
-	for (const_iterator i = begin(); i != end(); ++i)
+
+	const_iterator i;
+
+
+	for (i = begin(); i != end(); ++i)
 	{
 		put<unsigned short>(stream, i->first);
 		put<unsigned char>(stream, i->second);

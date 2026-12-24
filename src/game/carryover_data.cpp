@@ -21,11 +21,11 @@ namespace
 	VA(0x005ba530, 0x20)
 	int get_power(t_hero_carryover_data const& hero)
 	{
-		int result = 0;
-		int i;
+		int          result = 0;
+		t_skill_type skill;
 
-		for (i = 0; i < k_skill_type_count; i++)
-			result += hero.get_mastery(static_cast<t_skill_type>(i)) + 1;
+		for (skill = static_cast<t_skill_type>(0); skill < k_skill_type_count; enum_incr(skill))
+			result += hero.get_mastery(skill) + 1;
 		return result;
 	}
 
@@ -51,6 +51,8 @@ namespace
 	template <class t_iterator, class t_predicate>
 	void up_heap(t_iterator begin, t_iterator changed, t_predicate predicate)
 	{
+		assert(changed >= begin);
+
 		unsigned int index = changed - begin;
 
 		while (index > 0)
@@ -69,22 +71,42 @@ namespace
 	template <class t_iterator, class t_predicate>
 	void down_heap(t_iterator begin, t_iterator end, t_iterator changed, t_predicate predicate)
 	{
+		assert(changed >= begin && changed < end);
+
 		unsigned int size = end - begin;
 		unsigned int index = changed - begin;
 
 		while (true)
 		{
-			unsigned int child_index = compute_child_index(index);
+			unsigned int left_index = compute_child_index(index);
 
-			if (child_index >= size)
+			if (left_index >= size)
 				break;
 
-			t_iterator child = begin + child_index;
+			unsigned int right_index = left_index + 1;
+			t_iterator   left = begin + left_index;
+			unsigned int child_index;
+			t_iterator   child;
 
-			if (child_index + 1 < size && predicate(*child, begin[child_index + 1]))
+			if (right_index >= size)
 			{
-				child_index++;
-				child = begin + child_index;
+				child_index = left_index;
+				child = left;
+			}
+			else
+			{
+				t_iterator right = begin + right_index;
+
+				if (predicate(*left, *right))
+				{
+					child_index = right_index;
+					child = right;
+				}
+				else
+				{
+					child_index = left_index;
+					child = left;
+				}
 			}
 			if (!predicate(*changed, *child))
 				break;
@@ -98,6 +120,8 @@ namespace
 	template <class t_iterator, class t_predicate>
 	void adjust_heap(t_iterator begin, t_iterator end, t_iterator changed, t_predicate predicate)
 	{
+		assert(changed >= begin && changed < end);
+
 		unsigned int index = changed - begin;
 
 		if (index > 0 && predicate(begin[compute_parent_index(index)], *changed))
@@ -110,12 +134,12 @@ namespace
 	template <class t_iterator, class t_predicate>
 	void pop_heap_element(t_iterator begin, t_iterator end, t_iterator element, t_predicate predicate)
 	{
+		assert(element >= begin && element < end);
 		end--;
-		if (element != end)
-		{
-			std::iter_swap(element, end);
-			adjust_heap(begin, end, element, predicate);
-		}
+		if (element == end)
+			return;
+		std::iter_swap(element, end);
+		adjust_heap(begin, end, element, predicate);
 	}
 
 	bool read_hero_pool(std::streambuf& stream, std::vector< t_counted_ptr<t_hero_carryover_data> >& pool, int forced_version)
@@ -153,6 +177,7 @@ namespace
 	VA(0x005ba550, 0x9a)
 	void add_hero_to_pool(std::vector< t_counted_ptr<t_hero_carryover_data> >& pool, t_counted_ptr<t_hero_carryover_data> hero)
 	{
+		assert(hero.get() != 0);
 		pool.push_back(hero);
 		std::push_heap(pool.begin(), pool.end(), t_sort_by_power());
 	}
@@ -366,17 +391,18 @@ VA(0x005bb9a0, 0x277)
 t_carryover_data::t_carryover_data(t_carryover_data const& other)
 	: m_scenario_scores(other.m_scenario_scores)
 {
-	int i;
+	t_player_color color;
 
 	std::copy(other.m_artifacts, other.m_artifacts + k_artifact_type_count, m_artifacts);
-	for (i = 0; i < k_player_color_count; i++)
-		m_heroes[i].swap(copy(other.m_heroes[i]));
-	m_human_heroes.swap(copy(other.m_human_heroes));
+	for (color = static_cast<t_player_color>(0); color < k_player_color_count; enum_incr(color))
+		copy(other.m_heroes[color]).swap(m_heroes[color]);
+	copy(other.m_human_heroes).swap(m_human_heroes);
 }
 
 VA(0x005bbc20, 0x79)
 void t_carryover_data::add(t_counted_ptr<t_hero_carryover_data> hero, t_player_color color)
 {
+	assert(color >= 0 && color < k_player_color_count);
 	add_hero_to_pool(m_heroes[color], hero);
 }
 
@@ -538,6 +564,7 @@ std::vector<t_carryover_artifact> t_carryover_data::retrieve_artifacts(t_artifac
 VA(0x005bcd70, 0x2d)
 t_counted_ptr<t_hero_carryover_data> t_carryover_data::retrieve_most_powerful_hero(t_player_color color)
 {
+	assert(color >= 0 && color < k_player_color_count);
 	return retrieve_most_powerful_hero_from_pool(m_heroes[color]);
 }
 
@@ -551,17 +578,17 @@ VA(0x005bcdd0, 0x185)
 t_counted_ptr<t_hero_carryover_data> t_carryover_data::retrieve_named_hero(std::string const& name)
 {
 	t_counted_ptr<t_hero_carryover_data> hero = retrieve_named_hero_from_pool(name, m_human_heroes);
-	int                                  i;
+	t_player_color                       color;
 
 	if (hero.get() != 0)
 		return hero;
-	for (i = 0; i < k_player_color_count; i++)
+	for (color = static_cast<t_player_color>(0); color < k_player_color_count; enum_incr(color))
 	{
-		hero = retrieve_named_hero_from_pool(name, m_heroes[i]);
+		hero = retrieve_named_hero_from_pool(name, m_heroes[color]);
 		if (hero.get() != 0)
 			return hero;
 	}
-	return 0;
+	return hero;
 }
 
 VA(0x005bcf60, 0x303)

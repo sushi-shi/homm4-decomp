@@ -406,12 +406,6 @@ t_metatile_map::~t_metatile_map()
 {
 }
 
-t_metatile_map& t_metatile_map::operator=(t_metatile_map const& other)
-{
-	m_impl.reset(new t_impl(*other.m_impl));
-	return *this;
-}
-
 VA(0x00795da0, 0x36)
 t_metatile_map::t_metatile_info const& t_metatile_map::get_metatile_info(t_level_map_point_2d const& metatile_point) const
 {
@@ -422,6 +416,12 @@ VA(0x00795de0, 0x87)
 t_metatile_map::t_tile_info const& t_metatile_map::get_tile_info(t_level_map_point_2d const& tile_point) const
 {
 	return m_impl->get_tile_info(tile_point);
+}
+
+t_metatile_map& t_metatile_map::operator=(t_metatile_map const& other)
+{
+	m_impl.reset(new t_impl(*other.m_impl));
+	return *this;
 }
 
 t_metatile_map::t_tile_info::t_tile_info(t_tile_info const& other)

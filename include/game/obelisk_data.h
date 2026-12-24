@@ -17,7 +17,6 @@ class t_obelisk_data
 {
 public:
 	t_obelisk_data();
-	~t_obelisk_data();
 
 	unsigned short get_needed_count() const
 	{

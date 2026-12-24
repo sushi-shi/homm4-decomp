@@ -516,9 +516,7 @@ int t_inflate_filter::underflow_compress()
 					}
 				}
 				else
-				{
 					assert(0);
-				}
 			}
 			else
 			{

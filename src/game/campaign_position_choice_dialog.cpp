@@ -21,7 +21,7 @@
 
 #include "va.h"
 
-// Our names: main_menu_player.misc of main_menu and Player.new_game of new_map_options_dialog.
+// Evidence: the names are ours, for main_menu_player.misc of main_menu and Player.new_game of new_map_options_dialog.
 extern t_external_string const k_text_human;
 extern t_external_string const k_text_player;
 

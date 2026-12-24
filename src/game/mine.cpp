@@ -245,9 +245,7 @@ void t_mine::visit(t_army* army, t_adventure_frame* frame, bool after_combat)
 			dialog->run_modal(false);
 		}
 		else
-		{
 			report_capture(get_map(), get_owner(), army == 0 ? 0 : army->get_owner());
-		}
 	}
 	else
 	{

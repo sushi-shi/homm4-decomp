@@ -4,14 +4,14 @@
 
 #include "va.h"
 
-bool t_script_numeric_literal::read(std::streambuf& stream, int version)
+VA(0x00830650, 0x43)
+bool t_script_numeric_literal::read_from_map(std::streambuf& stream, int version)
 {
 	m_value = get<long>(stream);
 	return true;
 }
 
-VA(0x00830650, 0x43)
-bool t_script_numeric_literal::read_from_map(std::streambuf& stream, int version)
+bool t_script_numeric_literal::read(std::streambuf& stream, int version)
 {
 	m_value = get<long>(stream);
 	return true;

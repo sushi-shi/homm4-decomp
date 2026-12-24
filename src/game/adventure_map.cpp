@@ -2033,7 +2033,7 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 		m_obelisk_completed = get_bitset<k_obelisk_color_count>(stream);
 	if (header.version == 44 && m_is_multi_scenario)
 	{
-		for (i = 0; i < m_map_number; i++)
+		for (i = 0; i < get_map_number(); i++)
 		{
 			int score = get<int>(stream);
 

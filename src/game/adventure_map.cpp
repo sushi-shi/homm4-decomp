@@ -2620,7 +2620,7 @@ static void clear_danger(t_adventure_map& map)
 {
 	int                  size = map.get_size();
 	int                  level_count = map.get_num_levels();
-	t_level_map_point_2d point;
+	t_adv_map_point      point;
 
 	for (point.level = 0; point.level < level_count; point.level++)
 	{
@@ -3339,6 +3339,7 @@ std::string t_adventure_map::get_random_name(t_qualified_adv_object_type const& 
 
 	t_bool_array& used = m_used_names[index];
 
+	assert(used.size() <= names.size());
 	if (used.size() < names.size())
 		used.resize(names.size());
 
@@ -3368,6 +3369,7 @@ std::string t_adventure_map::get_random_name(t_qualified_adv_object_type const& 
 			return *name;
 		}
 	}
+	assert(false);
 	return get_string(type, "name");
 }
 

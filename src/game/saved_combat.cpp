@@ -41,7 +41,7 @@ t_saved_combat::t_saved_combat(t_combat_window& window)
 	m_context = window.get_context();
 	m_terrain_map = window.get_terrain_map();
 	m_escape_data = window.get_battlefield()->get_escape_data();
-	m_seed = m_battlefield->get_random_seed();
+	m_seed = m_battlefield->get_random().get_seed();
 	m_is_remote = false;
 }
 

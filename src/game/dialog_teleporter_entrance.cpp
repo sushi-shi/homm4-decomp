@@ -113,8 +113,6 @@ void t_dialog_teleporter_entrance::init_dialog(t_level_map_point_2d_list exits, 
 
 	t_screen_point text_origin(0, 0);
 
-
-
 	m_bitmaps = k_teleporter_bitmaps.get();
 	layer = m_bitmaps->find("background");
 	window = new t_bitmap_layer_window(layer, origin, this, true);

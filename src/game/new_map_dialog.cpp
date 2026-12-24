@@ -199,7 +199,7 @@ public:
 
 		if (left_is_folder && !right_is_folder)
 			return true;
-		if (!left_is_folder && right_is_folder)
+		if (right_is_folder && !left_is_folder)
 			return false;
 
 		int result = string_insensitive_compare(left->get_name(), right->get_name());
@@ -209,89 +209,89 @@ public:
 	}
 };
 
-class t_sort_allies
+class t_sort_allies : public t_sort_name
 {
 public:
 	bool operator()(t_counted_ptr<t_new_map_file_info> const& left, t_counted_ptr<t_new_map_file_info> const& right)
 	{
 		if (left->is_folder() || right->is_folder())
-			return t_sort_name()(left, right);
+			return t_sort_name::operator()(left, right);
 
 		int left_value = get_map_header(*left).human_team_count;
 		int right_value = get_map_header(*right).human_team_count;
 
-		return left_value < right_value || left_value == right_value && t_sort_name()(left, right);
+		return left_value < right_value || left_value == right_value && t_sort_name::operator()(left, right);
 	}
 };
 
-class t_sort_difficulty
+class t_sort_difficulty : public t_sort_name
 {
 public:
 	bool operator()(t_counted_ptr<t_new_map_file_info> const& left, t_counted_ptr<t_new_map_file_info> const& right)
 	{
 		if (left->is_folder() || right->is_folder())
-			return t_sort_name()(left, right);
+			return t_sort_name::operator()(left, right);
 
 		int left_value = get_map_header(*left).difficulty;
 		int right_value = get_map_header(*right).difficulty;
 
-		return left_value < right_value || left_value == right_value && t_sort_name()(left, right);
+		return left_value < right_value || left_value == right_value && t_sort_name::operator()(left, right);
 	}
 };
 
-class t_sort_humans
+class t_sort_humans : public t_sort_name
 {
 public:
 	bool operator()(t_counted_ptr<t_new_map_file_info> const& left, t_counted_ptr<t_new_map_file_info> const& right)
 	{
 		if (left->is_folder() || right->is_folder())
-			return t_sort_name()(left, right);
+			return t_sort_name::operator()(left, right);
 
 		int left_value = get_map_header(*left).human_player_count;
 		int right_value = get_map_header(*right).human_player_count;
 
-		return left_value < right_value || left_value == right_value && t_sort_name()(left, right);
+		return left_value < right_value || left_value == right_value && t_sort_name::operator()(left, right);
 	}
 };
 
-class t_sort_players
+class t_sort_players : public t_sort_name
 {
 public:
 	bool operator()(t_counted_ptr<t_new_map_file_info> const& left, t_counted_ptr<t_new_map_file_info> const& right)
 	{
 		if (left->is_folder() || right->is_folder())
-			return t_sort_name()(left, right);
+			return t_sort_name::operator()(left, right);
 
 		int left_value = get_map_header(*left).player_count;
 		int right_value = get_map_header(*right).player_count;
 
-		return left_value < right_value || left_value == right_value && t_sort_name()(left, right);
+		return left_value < right_value || left_value == right_value && t_sort_name::operator()(left, right);
 	}
 };
 
-class t_sort_size
+class t_sort_size : public t_sort_name
 {
 public:
 	bool operator()(t_counted_ptr<t_new_map_file_info> const& left, t_counted_ptr<t_new_map_file_info> const& right)
 	{
 		if (left->is_folder() || right->is_folder())
-			return t_sort_name()(left, right);
+			return t_sort_name::operator()(left, right);
 
 		int left_value = get_map_header(*left).size;
 		int right_value = get_map_header(*right).size;
 
-		return left_value < right_value || left_value == right_value && t_sort_name()(left, right);
+		return left_value < right_value || left_value == right_value && t_sort_name::operator()(left, right);
 	}
 };
 
 // The maps for the last addition stand in front.
-class t_sort_map_type
+class t_sort_map_type : public t_sort_name
 {
 public:
 	bool operator()(t_counted_ptr<t_new_map_file_info> const& left, t_counted_ptr<t_new_map_file_info> const& right)
 	{
 		if (left->is_folder() || right->is_folder())
-			return t_sort_name()(left, right);
+			return t_sort_name::operator()(left, right);
 
 		t_map_header const& left_header = get_map_header(*left);
 		t_map_header const& right_header = get_map_header(*right);
@@ -301,7 +301,7 @@ public:
 		if (left_header.expansion > right_header.expansion)
 			return true;
 		return left_header.unknown_d4 < right_header.unknown_d4
-		       || left_header.unknown_d4 == right_header.unknown_d4 && t_sort_name()(left, right);
+		       || left_header.unknown_d4 == right_header.unknown_d4 && t_sort_name::operator()(left, right);
 	}
 };
 
@@ -562,7 +562,7 @@ void t_new_map_item::set(t_new_map_file_info const& info)
 		std::string const& name = info.get_name();
 		std::string        text = "[";
 
-		if (name == "..")
+		if (name.compare("..") == 0)
 			text += k_text_parent_folder;
 		else
 			text += name;
@@ -712,16 +712,15 @@ VA(0x007b3ce0, 0x17d1)
 void t_new_map_dialog::create_controls()
 {
 	t_screen_point        origin = -m_background->get_screen_rect().top_left();
+	t_screen_point        point;
 	t_help_block const&   help_block = get_help_block("file_open");
 	t_bitmap_layer const* layer = m_bitmaps->find("choose_file_grid");
 
 	m_grid = new t_bitmap_layer_window(layer, origin, m_background.get(), true);
 	m_line_rect = m_bitmaps->find("line_width")->get_rect() - layer->get_rect().top_left();
-
-	t_screen_point title_point = m_bitmaps->find("map_title")->get_rect().top_left() - layer->get_rect().top_left();
-
+	point = m_bitmaps->find("map_title")->get_rect().top_left() - layer->get_rect().top_left();
 	m_sort_order = k_sort_map_type;
-	m_name_button = new t_toggle_button(title_point, m_grid.get(), true);
+	m_name_button = new t_toggle_button(point, m_grid.get(), true);
 
 	t_text_window* title = new t_text_window(get_font(40), t_screen_rect(0, 0, layer->get_width() - 8, 44),
 	                                         m_name_button.get(), k_text_map_name, t_pixel_24(0, 0, 0), false, false);
@@ -738,44 +737,46 @@ void t_new_map_dialog::create_controls()
 	m_show_allies = false;
 	m_show_map_type = true;
 
-	std::string   name;
-	t_screen_rect grid_rect = layer->get_rect();
+	t_screen_point grid_origin;
+	int            i = 0;
+	std::string    name;
 
+	grid_origin = layer->get_rect().top_left();
 	m_items.reserve(k_line_count);
-	for (int i = 0; i < k_line_count; i++)
+	while (i < k_line_count)
 	{
 		name = format_string("map_%d", i + 1);
+		point = m_bitmaps->find(name)->get_rect().top_left() - grid_origin;
 
-		t_screen_point point = m_bitmaps->find(name)->get_rect().top_left() - grid_rect.top_left();
-		int            name_x = point.x - m_line_rect.left;
+		int name_x = point.x - m_line_rect.left;
 
 		point.x = m_line_rect.left;
 		m_items.push_back(t_new_map_item(this, m_map_type_icons));
 		m_items[i].init(point, m_grid.get(), m_file_buttons, m_line_rect, name_x, i,
 		                bound_handler(*this, &t_new_map_dialog::file_clicked),
 		                bound_handler(*this, &t_new_map_dialog::file_double_clicked), m_column_width);
+		i++;
 	}
 
 	t_bitmap_layer const* line_layer = m_bitmaps->find("vertical_line");
 	int                   line_width = line_layer->get_width();
-	t_screen_point        line_point(m_grid->get_width() - line_width * 2 - m_column_width,
-	                                 line_layer->get_rect().top - layer->get_rect().top);
 
-	line_point -= line_layer->get_rect().top_left();
+	point.x = m_grid->get_width() - line_width * 2 - m_column_width;
+	point.y = line_layer->get_rect().top - layer->get_rect().top;
+	point -= line_layer->get_rect().top_left();
 	for (int column = 0; column < 7; column++)
 	{
-		m_vertical_lines.push_back(new t_bitmap_layer_window(line_layer, line_point, m_grid.get(), true));
-		line_point.x -= m_column_width + line_width;
+		m_vertical_lines.push_back(new t_bitmap_layer_window(line_layer, point, m_grid.get(), true));
+		point.x -= m_column_width + line_width;
 	}
 
-	t_screen_rect scrollbar_rect = m_background->to_client(m_bitmaps->find("scrollbar")->get_rect());
+	line_layer = m_bitmaps->find("scrollbar");
 
-	m_scrollbar = new t_scrollbar(scrollbar_rect.top_left(), scrollbar_rect.height(), m_background.get(), 0, 0, true);
+	t_screen_rect rect = m_background->to_client(line_layer->get_rect());
+
+	m_scrollbar = new t_scrollbar(rect.top_left(), rect.height(), m_background.get(), 0, 0, true);
 	m_scrollbar->set_handler(bound_handler(*this, &t_new_map_dialog::file_scroll));
 	m_scrollbar->set_page_size(m_items.size());
-
-	t_screen_point grid_origin = layer->get_rect().top_left();
-
 	m_size_button = create_toggle_button("size", grid_origin, k_sort_size, m_grid.get());
 	set_help(m_size_button.get(), help_block, "size");
 	m_difficulty_button = create_toggle_button("difficulty", grid_origin, k_sort_difficulty, m_grid.get());
@@ -789,11 +790,9 @@ void t_new_map_dialog::create_controls()
 	m_map_type_button = create_toggle_button("map_type", grid_origin, k_sort_map_type, m_grid.get());
 	set_help(m_map_type_button.get(), help_block, "map_type");
 	new t_bitmap_layer_window(m_bitmaps->find("description_box"), origin, m_background.get(), true);
-
-	t_screen_rect description_rect = m_bitmaps->find("description")->get_rect() + origin;
-
-	m_description_window = new t_text_window(get_font(16), description_rect, m_background.get(), "", t_pixel_24(0, 0, 0),
-	                                         false, false);
+	rect = m_bitmaps->find("description")->get_rect() + origin;
+	m_description_window = new t_text_window(get_font(16), rect, m_background.get(), "", t_pixel_24(0, 0, 0), false,
+	                                         false);
 	m_description_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 
 	t_button* button = new t_button(g_large_button.get(), find_location("details_button"), m_background.get(), k_text_details);

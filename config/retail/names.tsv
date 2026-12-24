@@ -541,6 +541,12 @@ rva	kind	unit	name
 0x3acd20	function	-	?_Construct@std@@YAXPAU?$pair@$$CBKUt_network_player_info@@@1@ABU21@@Z
 0x3acea0	function	-	??_Gt_network_host_info@@QAEPAXI@Z
 0x3acec0	function	-	??_G?$pair@$$CBKUt_network_player_info@@@std@@QAEPAXI@Z
+0x3b9890	function	new_map_dialog	?_Sort_0@std@@YAXPAV?$t_counted_ptr@Vt_new_map_file_info@@@@0Vt_sort_map_type@?%C:\Work\game\new_map_dialog.cpp2259221435@@0@Z
+0x3b9b00	function	new_map_dialog	??Rt_sort_map_type@?%C:\Work\game\new_map_dialog.cpp2259221435@@QAE_NABV?$t_counted_ptr@Vt_new_map_file_info@@@@0@Z
+0x3baaa0	function	new_map_dialog	?_Sort@std@@YAXPAV?$t_counted_ptr@Vt_new_map_file_info@@@@0Vt_sort_map_type@?%C:\Work\game\new_map_dialog.cpp2259221435@@0@Z
+0x3bab70	function	new_map_dialog	?_Unguarded_insert@std@@YAXPAV?$t_counted_ptr@Vt_new_map_file_info@@@@V2@Vt_sort_map_type@?%C:\Work\game\new_map_dialog.cpp2259221435@@@Z
+0x3bcf90	function	new_map_dialog	?_Median@std@@YA?AV?$t_counted_ptr@Vt_new_map_file_info@@@@V2@00Vt_sort_map_type@?%C:\Work\game\new_map_dialog.cpp2259221435@@@Z
+0x3bd310	function	new_map_dialog	?_Unguarded_partition@std@@YAPAV?$t_counted_ptr@Vt_new_map_file_info@@@@PAV2@0V2@Vt_sort_map_type@?%C:\Work\game\new_map_dialog.cpp2259221435@@@Z
 0x3d3ab0	function	-	?test@?$bitset@$06@std@@QBE_NI@Z
 0x3d8950	function	-	??Rt_combat_random_number_generator@@QAEIIHHH@Z
 0x3d8e40	function	-	??1t_string_pair@@QAE@XZ
@@ -1498,6 +1504,7 @@ rva	kind	unit	name
 0x5952c0	data	-	??_7t_spellbook_window@@6Bt_window@@@
 0x595444	data	-	??_7t_split_creatures_dialog@@6Bt_dialog_box@@@
 0x5954b0	data	-	??_7t_split_creatures_dialog@@6Bt_adventure_frame_listener@@@
+0x595630	data	heroes4	?prefix@?$t_resource_traits@Vt_string_table@@@@2QBDB
 0x595b54	data	-	??_7t_thieves_guild_window@@6Bt_adventure_frame_listener@@@
 0x595b70	data	-	??_7t_thieves_guild_window@@6Bt_window@@@
 0x595c04	data	unit_48c4f0	??_7t_timed_callback@@6B@
@@ -2300,6 +2307,9 @@ rva	kind	unit	name
 0x6baed4	data	-	?_Nil@?$_Tree@HU?$pair@$$CBHUt_university_diploma@@@std@@U_Kfn@?$map@HUt_university_diploma@@U?$less@H@std@@V?$allocator@Ut_university_diploma@@@3@@2@U?$less@H@2@V?$allocator@Ut_university_diploma@@@2@@std@@1PAU_Node@12@A
 0x6baed8	data	hero	?_Nilrefs@?$_Tree@HU?$pair@$$CBHV?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@@std@@U_Kfn@?$map@HV?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@U?$less@H@2@V?$allocator@V?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@@2@@2@U?$less@H@2@V?$allocator@V?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@@2@@std@@1IA
 0x6baedc	data	hero	?_Nil@?$_Tree@HU?$pair@$$CBHV?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@@std@@U_Kfn@?$map@HV?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@U?$less@H@2@V?$allocator@V?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@@2@@2@U?$less@H@2@V?$allocator@V?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@@2@@std@@1PAU_Node@12@A
+0x6bd81c	data	heroes4	__Wios_init
+0x6bd81d	data	heroes4	__Ios_init
+0x6bd820	data	heroes4	_k_tile_size
 0x6bdc20	data	high_scores	_k_tile_size
 0x6bdc28	data	high_scores	__Wios_init
 0x6bdc29	data	high_scores	__Ios_init
@@ -2413,6 +2423,8 @@ rva	kind	unit	name
 0x6c0238	data	-	?_Nilrefs@?$_Tree@KU?$pair@$$CBKUt_network_player_info@@@std@@U_Kfn@?$map@KUt_network_player_info@@U?$less@K@std@@V?$allocator@Ut_network_player_info@@@3@@2@U?$less@K@2@V?$allocator@Ut_network_player_info@@@2@@std@@1IA
 0x6c0254	data	network_session	__Wios_init
 0x6c0255	data	network_session	__Ios_init
+0x6c036c	data	new_map_dialog	_k_title_height
+0x6c0370	data	new_map_dialog	_k_title_margin
 0x6c08b8	data	obelisk_marker	_k_tile_size
 0x6c1148	data	open_gate_animation	_k_unknown_battlefield_size_4
 0x6c1150	data	open_gate_animation	_k_half_battlefield_cell

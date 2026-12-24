@@ -1223,7 +1223,7 @@ double t_spell_fear::ai_weight(t_combat_creature const& target) const
 	int                              enemies = 0;
 	int                              frightened = 0;
 
-	for (; iterator != end; iterator++)
+	for (; iterator != end; ++iterator)
 	{
 		t_combat_creature* creature = *iterator;
 
@@ -1232,9 +1232,7 @@ double t_spell_fear::ai_weight(t_combat_creature const& target) const
 		if (creature->belongs_to_defender() == target.get_controller())
 			continue;
 		enemies++;
-		if (creature->is_active(k_spell_stun))
-			continue;
-		if (creature->is_active(k_spell_frozen))
+		if (creature->is_active(k_spell_stun) || creature->is_active(k_spell_frozen))
 			continue;
 		if (!can_affect(k_spell_fear_effect, *creature))
 			continue;
@@ -1411,7 +1409,7 @@ double t_spell_fire_aura::get_value(t_combat_creature const& target, int power) 
 	t_combat_creature_list::iterator end = battlefield.creatures_end();
 	int damage = (target.get_damage_low() + target.get_damage_high()) * (target.get_attacks(false) + 1) * target.get_number() / 4;
 
-	for (; iterator != end; iterator++)
+	for (; iterator != end; ++iterator)
 	{
 		t_combat_creature* creature = *iterator;
 
@@ -1443,10 +1441,7 @@ double t_spell_fire_aura::get_value(t_combat_creature const& target, int power) 
 
 	best_value *= reduction;
 
-	double own_value = target.get_number();
-
-	own_value *= target.get_hit_points();
-	own_value *= target.get_ai_value_per_hit();
+	double own_value = target.get_ai_value_per_hit() * target.get_number() * target.get_hit_points();
 
 	double melee_value = target.get_offense(false) * damage * reduction;
 
@@ -2957,7 +2952,7 @@ bool t_hand_of_death::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted
 	target->kill(power);
 	m_battlefield.add_text(*target, format_string("-%i", power), target->get_message_color(), k_message_icon_killed);
 	if (target->get_number() > 0)
-		target->set_animation(k_combat_actor_action_flinch, target->get_current_direction(), message);
+		target->set_animation(k_combat_actor_action_flinch, message);
 	else
 		target->animate_death(true, message);
 	return true;
@@ -3389,10 +3384,7 @@ double t_spell_reflexes::ai_weight(t_combat_creature const& target) const
 		return 0.0;
 
 	double average = (target.get_damage_low() + target.get_damage_high()) * 0.5;
-	double damage = target.get_offense(false);
-
-	damage *= target.get_number();
-	damage *= target.get_ai_melee_reduction() * average * 0.5;
+	double damage = average * target.get_number() * target.get_offense(false) * 0.5 * target.get_ai_melee_reduction();
 
 	double value = target.get_attacks(false) + 1;
 	double new_value = value + 1.0;
@@ -3493,7 +3485,7 @@ double t_spell_slayer::get_value(t_combat_creature const& target, bool ranged) c
 	                                          * target.get_number() / 4;
 	int                              new_damage = damage * 3 / 2;
 
-	for (; iterator != end; iterator++)
+	for (; iterator != end; ++iterator)
 	{
 		t_combat_creature* creature = *iterator;
 
@@ -3504,7 +3496,7 @@ double t_spell_slayer::get_value(t_combat_creature const& target, bool ranged) c
 		if (creature->is_active(k_spell_sanctuary))
 			continue;
 
-		double value = creature->get_total_hits(false, k_spell_none) * creature->get_ai_value_per_hit();
+		double value = creature->get_ai_value_per_hit() * creature->get_total_hits(false, k_spell_none);
 
 		total_value += value;
 		if (!creature->is_giant())
@@ -3536,11 +3528,10 @@ double t_spell_slayer::get_value(t_combat_creature const& target, bool ranged) c
 		total_bonus += bonus * value;
 	}
 
-	double result = target.get_offense(ranged) / total_value * total_bonus;
-
+	total_bonus *= target.get_offense(ranged) / total_value;
 	if (!ranged)
-		result *= target.get_ai_melee_reduction();
-	return result;
+		total_bonus *= target.get_ai_melee_reduction();
+	return total_bonus;
 }
 
 VA(0x0061f5e0, 0x106)

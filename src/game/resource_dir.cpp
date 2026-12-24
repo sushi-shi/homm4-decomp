@@ -100,9 +100,12 @@ void add_resource_folder(char const* folder)
 				add_alias(file_dir[0].m_alias, find_data.name, g_directory);
 				continue;
 			}
-			entry.m_offset = file_dir[0].m_offset;
-			file.pubseekpos(entry.m_offset + file_dir[0].get_length() - 4);
-			entry.m_length = get<int>(file);
+			else
+			{
+				entry.m_offset = file_dir[0].m_offset;
+				file.pubseekpos(entry.m_offset + file_dir[0].get_length() - 4);
+				entry.m_length = get<int>(file);
+			}
 		}
 		entry.m_file = new t_external_resource(folder, find_data.name);
 

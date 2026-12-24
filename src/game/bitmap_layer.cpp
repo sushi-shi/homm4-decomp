@@ -223,6 +223,189 @@ t_bitmap_layer* t_bitmap_layer_16::adjust_saturation(int saturation) const
 	return result;
 }
 
+VA(0x005910d0, 0x84b)
+t_bitmap_layer* t_bitmap_layer_16::copy(t_screen_point const& origin, std::vector<t_bitmap_line> const& lines) const
+{
+	t_screen_rect               rect;
+	std::vector<t_bitmap_row>   rows;
+	std::vector<unsigned short> data;
+	std::vector<unsigned char>  alpha_mask;
+	int                         line_count = lines.size();
+	int                         first_row = origin.y - m_rect.top;
+	int                         first_line = 0;
+
+	if (first_row < 0)
+	{
+		first_line = -first_row;
+		first_row = 0;
+	}
+
+	int row_count = m_rect.height() - first_row;
+
+	if (row_count + first_line > line_count)
+		row_count = line_count - first_line;
+
+	rect.left = m_rect.right;
+	rect.top = m_rect.top + first_row;
+	rect.right = m_rect.left;
+	rect.bottom = rect.top;
+
+	int size = get_data_size();
+
+	rows.reserve(row_count);
+	data.resize(size);
+	alpha_mask.resize((size + 1) >> 1);
+
+	t_bitmap_row const* row = m_rows.get() + first_row;
+	int                 alpha_depth = m_alpha_depth;
+	int                 offset = 0;
+	int                 y = first_row;
+	int                 right;
+
+	while (y < first_row + row_count)
+	{
+		int left = lines[first_line].left - m_rect.left + origin.x;
+
+		if (left < row->left)
+			left = row->left;
+
+		right = lines[first_line++].right - m_rect.left + origin.x;
+
+		if (right > row->right)
+			right = row->right;
+		if (right < left)
+			right = left;
+
+		t_bitmap_row new_row;
+
+		new_row.offset = offset;
+		if (left < right)
+		{
+			int                   source_offset = row->offset - row->left + left;
+			int                   count = right - left;
+			unsigned short const* source = &m_data[source_offset];
+			unsigned short*       dest = &data[offset];
+			unsigned char*        alpha_dest = &alpha_mask[offset >> 1];
+			int                   dest_shift = (offset & 1) << 2;
+
+			if (m_alpha_mask.get() == 0)
+			{
+				memcpy(dest, source, count * sizeof(unsigned short));
+				offset += count;
+				if (dest_shift != 0)
+				{
+					*alpha_dest++ |= 0xf0;
+					count--;
+				}
+				memset(alpha_dest, 0xff, count >> 1);
+				if (count & 1)
+					alpha_dest[count >> 1] = 0x0f;
+			}
+			else
+			{
+				int                  source_offset = row->offset - row->left + left;
+				bool                 is_started = false;
+				int                  start = left;
+				int                  i = 0;
+				unsigned char const* alpha_source = m_alpha_mask.get() + (source_offset >> 1);
+				int                  source_shift = (source_offset & 1) << 2;
+
+				for (; i < count; i++)
+				{
+					int alpha = (*alpha_source >> source_shift) & 0xf;
+
+					source_shift = 4 - source_shift;
+					if (source_shift == 0)
+						alpha_source++;
+					if (alpha != 0)
+						right = start + i + 1;
+					if (alpha != 0 || is_started)
+					{
+						is_started = true;
+						if (dest_shift == 0)
+						{
+							*alpha_dest = alpha;
+							dest_shift = 4;
+						}
+						else
+						{
+							*alpha_dest++ |= alpha << 4;
+							dest_shift = 0;
+						}
+						*dest++ = *source;
+					}
+					else
+					{
+						left++;
+					}
+					source++;
+				}
+				if (right < left)
+					right = left;
+				offset += right - left;
+			}
+		}
+		row++;
+		y++;
+		new_row.left = left;
+		new_row.right = right;
+		if (offset > 0)
+		{
+			rows.push_back(new_row);
+			if (right > left)
+				rect.bottom = rect.top + rows.size();
+			if (left + m_rect.left < rect.left)
+			{
+				rect.left = left + m_rect.left;
+				if (rows.size() > 1)
+					alpha_depth = 4;
+			}
+			if (right + m_rect.left > rect.right)
+			{
+				rect.right = right + m_rect.left;
+				if (rows.size() > 1)
+					alpha_depth = 4;
+			}
+		}
+		else
+		{
+			rect.top++;
+		}
+	}
+	if (rect.right < rect.left)
+		rect.right = rect.left;
+	if (rect.bottom < rect.top)
+		rect.bottom = rect.top;
+	if (rect.left > m_rect.left)
+	{
+		int distance = rect.left - m_rect.left;
+		int i = rows.size();
+
+		while (i--)
+		{
+			rows[i].left -= distance;
+			rows[i].right -= distance;
+		}
+	}
+
+	t_shared_array<unsigned short> new_data;
+	t_shared_array<unsigned char>  new_alpha_mask;
+
+	if (offset > 0)
+	{
+		new_data = new unsigned short[offset];
+		memcpy(new_data.get(), data.begin(), offset * sizeof(unsigned short));
+		if (alpha_depth > 0)
+		{
+			int alpha_size = (offset + 1) >> 1;
+
+			new_alpha_mask = new unsigned char[alpha_size];
+			memcpy(new_alpha_mask.get(), alpha_mask.begin(), alpha_size);
+		}
+	}
+	return new t_bitmap_layer_16(m_name, rect, alpha_depth, rows.begin(), new_data, new_alpha_mask);
+}
+
 bool t_bitmap_layer_16::data_contains(int offset) const
 {
 	return true;
@@ -622,6 +805,192 @@ t_bitmap_layer* t_paletted_16_layer::adjust_saturation(int saturation) const
 		*color++ = pixel.get_color();
 	}
 	return result;
+}
+
+VA(0x00593230, 0x843)
+t_bitmap_layer* t_paletted_16_layer::copy(t_screen_point const& origin, std::vector<t_bitmap_line> const& lines) const
+{
+	t_screen_rect               rect;
+	std::vector<t_bitmap_row>   rows;
+	std::vector<unsigned char>  data;
+	std::vector<unsigned char>  alpha_mask;
+	int                         line_count = lines.size();
+	int                         first_row = origin.y - m_rect.top;
+	int                         first_line = 0;
+
+	if (first_row < 0)
+	{
+		first_line = -first_row;
+		first_row = 0;
+	}
+
+	int row_count = m_rect.height() - first_row;
+
+	if (row_count + first_line > line_count)
+		row_count = line_count - first_line;
+
+	rect.left = m_rect.right;
+	rect.top = m_rect.top + first_row;
+	rect.right = m_rect.left;
+	rect.bottom = rect.top;
+
+	int size = get_data_size();
+
+	rows.reserve(row_count);
+	data.resize(size);
+	alpha_mask.resize((size + 1) >> 1);
+
+	t_bitmap_row const* row = m_rows.get() + first_row;
+	int                 alpha_depth = m_alpha_depth;
+	int                 offset = 0;
+	int                 y = first_row;
+	int                 right;
+
+	while (y < first_row + row_count)
+	{
+		int left = lines[first_line].left - m_rect.left + origin.x;
+
+		if (left < row->left)
+			left = row->left;
+
+		right = lines[first_line++].right - m_rect.left + origin.x;
+
+		if (right > row->right)
+			right = row->right;
+		if (right < left)
+			right = left;
+
+		t_bitmap_row new_row;
+
+		new_row.offset = offset;
+		if (left < right)
+		{
+			int                   source_offset = row->offset - row->left + left;
+			int                   count = right - left;
+			unsigned char const* source = &m_data[source_offset];
+			unsigned char*       dest = &data[offset];
+			unsigned char*        alpha_dest = &alpha_mask[offset >> 1];
+			int                   dest_shift = (offset & 1) << 2;
+
+			if (m_alpha_mask.get() == 0)
+			{
+				if (alpha_depth > 0)
+				{
+					while (left < right && *source == 0)
+					{
+						left++;
+						source++;
+					}
+					while (left < right && source[right - left - 1] == 0)
+						right--;
+					count = right - left;
+				}
+				memcpy(dest, source, count);
+				offset += count;
+			}
+			else
+			{
+				int                  source_offset = row->offset - row->left + left;
+				bool                 is_started = false;
+				int                  start = left;
+				int                  i = 0;
+				unsigned char const* alpha_source = m_alpha_mask.get() + (source_offset >> 1);
+				int                  source_shift = (source_offset & 1) << 2;
+
+				for (; i < count; i++)
+				{
+					int alpha = (*alpha_source >> source_shift) & 0xf;
+
+					source_shift = 4 - source_shift;
+					if (source_shift == 0)
+						alpha_source++;
+					if (alpha != 0)
+						right = start + i + 1;
+					if (alpha != 0 || is_started)
+					{
+						is_started = true;
+						if (dest_shift == 0)
+						{
+							*alpha_dest = alpha;
+							dest_shift = 4;
+						}
+						else
+						{
+							*alpha_dest++ |= alpha << 4;
+							dest_shift = 0;
+						}
+						*dest++ = *source;
+					}
+					else
+					{
+						left++;
+					}
+					source++;
+				}
+				if (right < left)
+					right = left;
+				offset += right - left;
+			}
+		}
+		row++;
+		y++;
+		new_row.left = left;
+		new_row.right = right;
+		if (offset > 0)
+		{
+			rows.push_back(new_row);
+			if (right > left)
+				rect.bottom = rect.top + rows.size();
+			if (left + m_rect.left < rect.left)
+			{
+				rect.left = left + m_rect.left;
+				if (alpha_depth == 0 && rows.size() > 1)
+					alpha_depth = 1;
+			}
+			if (right + m_rect.left > rect.right)
+			{
+				rect.right = right + m_rect.left;
+				if (alpha_depth == 0 && rows.size() > 1)
+					alpha_depth = 1;
+			}
+		}
+		else
+		{
+			rect.top++;
+		}
+	}
+	if (rect.right < rect.left)
+		rect.right = rect.left;
+	if (rect.bottom < rect.top)
+		rect.bottom = rect.top;
+	if (rect.left > m_rect.left)
+	{
+		int distance = rect.left - m_rect.left;
+		int i = rows.size();
+
+		while (i--)
+		{
+			rows[i].left -= distance;
+			rows[i].right -= distance;
+		}
+	}
+
+	t_shared_array<unsigned char> new_data;
+	t_shared_array<unsigned char> new_alpha_mask;
+
+	if (offset > 0)
+	{
+		new_data = new unsigned char[offset];
+		memcpy(new_data.get(), data.begin(), offset);
+		if (alpha_depth > 0)
+		{
+			int alpha_size = (offset + 1) >> 1;
+
+			new_alpha_mask = new unsigned char[alpha_size];
+			memcpy(new_alpha_mask.get(), alpha_mask.begin(), alpha_size);
+		}
+	}
+	return new t_paletted_16_layer(m_name, rect, alpha_depth, m_palette, rows.begin(), new_data, new_alpha_mask);
 }
 
 static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_screen_point dest_point,
@@ -1174,6 +1543,35 @@ bool t_bitmap_layer_24::read(std::streambuf& stream, t_progress_handler* handler
 			m_block_alpha = new unsigned char[block_size];
 			::read(stream, m_block_alpha.get(), block_size, handler);
 		}
+	}
+	return true;
+}
+
+// Dead in retail (never called). The size of the blocks is that of version 1.
+bool t_bitmap_layer_24::write(std::streambuf& stream) const
+{
+	put<unsigned short>(stream, m_palette.size());
+	put<unsigned short>(stream, 1);
+	::write(stream, m_palette.begin(), m_palette.size() * sizeof(t_pixel_24));
+	if (!write_string16(stream, m_name))
+		return false;
+	stream.sputc(m_alpha_depth);
+	::write(stream, &m_rect, sizeof(m_rect));
+	if (m_rect.height() <= 0)
+		return true;
+	::write(stream, m_rows.get(), m_rect.height() * sizeof(t_bitmap_row));
+
+	t_bitmap_row const& row = m_rows[m_rect.height() - 1];
+	int                 size = row.get_width() + row.offset;
+
+	::write(stream, m_data.get(), size);
+	if (m_alpha_depth >= 4)
+	{
+		int alpha_size = (size + 1) >> 1;
+		int block_size = (size + 0x83) >> 7;
+
+		::write(stream, m_alpha_mask.get(), alpha_size);
+		::write(stream, m_block_alpha.get(), block_size);
 	}
 	return true;
 }

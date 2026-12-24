@@ -19,6 +19,9 @@ public:
 	virtual bool read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version);
 	virtual bool unknown_ac() const;
 	virtual bool write(std::streambuf& stream) const;
+
+private:
+	char m_unknown_44[4];
 };
 
 class t_owned_adv_object : public t_stationary_adventure_object
@@ -28,6 +31,9 @@ public:
 
 protected:
 	virtual int compute_scouting_range() const;
+
+private:
+	char m_unknown_48[0xc];
 };
 
 #endif

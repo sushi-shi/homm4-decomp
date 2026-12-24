@@ -1,0 +1,79 @@
+#include "precompiled.h"
+
+#include "script_material_quantity.h"
+
+#include "creature_array.h"
+#include "player.h"
+#include "script_context.h"
+#include "script_targeting.h"
+#include "streambuf_operators.h"
+#include "va.h"
+
+bool t_script_material_quantity::read_from_map(std::streambuf& stream, int version)
+{
+	if (!t_script_targeted_numeric_expression<t_script_player_target>::read_from_map(stream, version))
+		return false;
+	m_material = static_cast<t_material>(get<unsigned char>(stream));
+	return m_material >= 0 && m_material < k_material_count;
+}
+
+VA(0x00830320, 0xa4)
+bool t_script_material_quantity::read(std::streambuf& stream, int version)
+{
+	if (!t_script_targeted_numeric_expression<t_script_player_target>::read(stream, version))
+		return false;
+	// Older files have only gold.
+	if (version < 3)
+		m_material = k_gold;
+	else
+		m_material = get<t_material>(stream);
+	return m_material >= 0 && m_material < k_material_count;
+}
+
+bool t_script_material_quantity::write(std::streambuf& stream) const
+{
+	if (!t_script_targeted_numeric_expression<t_script_player_target>::write(stream))
+		return false;
+	put(stream, m_material);
+	return true;
+}
+
+VA(0x008303D0, 0x39)
+int t_script_material_quantity::evaluate(t_expression_context_hero const& context) const
+{
+	t_player const* player = select_player_by_target(get_target(), context.adventure_map, 0, context.player, context.other_player);
+
+	return player != 0 ? player->get_materials()[get_material()] : 0;
+}
+
+VA(0x00830410, 0x54)
+int t_script_material_quantity::evaluate(t_expression_context_town const& context) const
+{
+	t_player const* player = select_player_by_target(get_target(), context.adventure_map, context.object,
+	                                                 context.army != 0 ? context.army->get_owner() : 0, context.other_player);
+
+	return player != 0 ? player->get_materials()[get_material()] : 0;
+}
+
+int t_script_material_quantity::evaluate(t_expression_context_object const& context) const
+{
+	t_player const* player = select_player_by_target(get_target(), context.adventure_map, 0, 0, 0);
+
+	return player != 0 ? player->get_materials()[get_material()] : 0;
+}
+
+VA(0x00830470, 0x39)
+int t_script_material_quantity::evaluate(t_expression_context_army const& context) const
+{
+	t_player const* player = select_player_by_target(get_target(), context.adventure_map, 0, context.player, context.other_player);
+
+	return player != 0 ? player->get_materials()[get_material()] : 0;
+}
+
+VA(0x008304B0, 0x34)
+int t_script_material_quantity::evaluate(t_expression_context_global const& context) const
+{
+	t_player const* player = select_player_by_target(get_target(), context.adventure_map, 0, 0, 0);
+
+	return player != 0 ? player->get_materials()[get_material()] : 0;
+}

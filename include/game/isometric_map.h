@@ -61,9 +61,8 @@ public:
 	}
 	int get_row_size(int row) const
 	{
-		t_isometric_map_row_data const& data = (*m_rows)[row];
-
-		return data.end - data.start;
+		assert(row >= 0 && row < m_size);
+		return get_row_end(row) - get_row_start(row);
 	}
 	int get_row_start(int row) const
 	{
@@ -112,6 +111,13 @@ protected:
 class t_isometric_tile_map_base : public t_isometric_map_base_base
 {
 protected:
+	t_isometric_tile_map_base()
+	{
+	}
+	~t_isometric_tile_map_base()
+	{
+	}
+
 	void initialize(int size, int tile_height);
 	void initialize(t_screen_point const& view_size, int tile_height);
 	void initialize(int size, int tile_height, t_screen_point const& view_size)
@@ -124,6 +130,13 @@ protected:
 class t_isometric_vertex_map_base : public t_isometric_map_base_base
 {
 protected:
+	t_isometric_vertex_map_base()
+	{
+	}
+	~t_isometric_vertex_map_base()
+	{
+	}
+
 	void initialize(int size, int tile_height);
 	void initialize(t_screen_point const& view_size, int tile_height);
 	void initialize(int size, int tile_height, t_screen_point const& view_size);
@@ -137,25 +150,25 @@ public:
 	{
 		assert(point.row >= 0 && point.row < get_size() && point.column >= get_row_start( point.row ) && point.column < get_row_end( point.row ));
 		assert(m_levels == 1);
-		return m_values[get_row_offset(point.row) + point.column];
+		return m_values[point.column + get_row_offset(point.row)];
 	}
 	t_type const& get(t_map_point_2d const& point) const
 	{
 		assert(point.row >= 0 && point.row < get_size() && point.column >= get_row_start( point.row ) && point.column < get_row_end( point.row ));
 		assert(m_levels == 1);
-		return m_values[get_row_offset(point.row) + point.column];
+		return m_values[point.column + get_row_offset(point.row)];
 	}
 	t_type& get(t_level_map_point_2d const& point)
 	{
 		assert(point.row >= 0 && point.row < get_size() && point.column >= get_row_start( point.row ) && point.column < get_row_end( point.row ));
 		assert(point.level >= 0 && point.level < m_levels);
-		return m_values[get_row_offset(point.row) + point.column + point.level * m_cell_count];
+		return m_values[point.column + get_row_offset(point.row) + point.level * m_cell_count];
 	}
 	t_type const& get(t_level_map_point_2d const& point) const
 	{
 		assert(point.row >= 0 && point.row < get_size() && point.column >= get_row_start( point.row ) && point.column < get_row_end( point.row ));
 		assert(point.level >= 0 && point.level < m_levels);
-		return m_values[get_row_offset(point.row) + point.column + point.level * m_cell_count];
+		return m_values[point.column + get_row_offset(point.row) + point.level * m_cell_count];
 	}
 	int get_levels() const
 	{
@@ -197,6 +210,9 @@ protected:
 	t_basic_isometric_map(t_screen_point const& view_size, int tile_height, t_type const& value)
 	{
 		initialize(view_size, tile_height, value);
+	}
+	~t_basic_isometric_map()
+	{
 	}
 
 	int                 m_levels;

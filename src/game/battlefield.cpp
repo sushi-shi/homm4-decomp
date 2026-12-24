@@ -5116,8 +5116,8 @@ static void check_transparency(t_abstract_combat_object& object, t_battlefield& 
 		rect = object.get_rect() + object.get_screen_position();
 		rect.left -= 15;
 		rect.top -= 15;
-		rect.right += 15;
 		rect.bottom += 15;
+		rect.right += 15;
 		depth = object.get_depth();
 		for (i = rects.size() - 1; i >= 0; i--)
 		{
@@ -5625,7 +5625,7 @@ static int const k_battlefield_version = 6; // of the saved combat
 
 static bool read_cell_map(std::streambuf& stream, t_isometric_map<t_battlefield_cell>& map, int file_version)
 {
-	t_map_point_2d position(0, 0);
+	t_map_point_2d position;
 	unsigned short version;
 	int            size;
 
@@ -5654,7 +5654,7 @@ static bool read_cell_map(std::streambuf& stream, t_isometric_map<t_battlefield_
 
 static bool read_vertex_map(std::streambuf& stream, t_isometric_vertex_map<t_battlefield_cell_vertex>& map)
 {
-	t_map_point_2d position(0, 0);
+	t_map_point_2d position;
 	int            size = get<unsigned short>(stream);
 
 	map = t_isometric_vertex_map<t_battlefield_cell_vertex>(size, 16, k_battlefield_size,
@@ -5680,7 +5680,7 @@ bool t_battlefield::read(std::streambuf& stream, t_combat_context* context)
 {
 	int            version = get<unsigned short>(stream);
 	unsigned short object_version;
-	unsigned int   count;
+	unsigned int   count = 0;
 	int            i;
 
 	if (version < 0 || version > k_battlefield_version)
@@ -5736,18 +5736,30 @@ bool t_battlefield::read(std::streambuf& stream, t_combat_context* context)
 	m_acting_creature = reader.read_creature();
 	count = get<unsigned int>(stream);
 	while (count-- != 0)
-		m_attackable_obstacles.push_back(reader.read_attackable_obstacle());
+	{
+		t_attackable_obstacle* obstacle = reader.read_attackable_obstacle();
+
+		m_attackable_obstacles.push_back(obstacle);
+	}
 	m_gate = reader.read_gate();
 	stream.sgetn((char*)m_initial_hits, sizeof(m_initial_hits));
 	count = get<unsigned int>(stream);
 	while (count-- != 0)
-		m_selected_creatures.push_back(reader.read_creature());
+	{
+		t_combat_creature* creature = reader.read_creature();
+
+		m_selected_creatures.push_back(creature);
+	}
 	m_state = k_combat_state_none;
 	m_turn = get<int>(stream);
 	count = get<unsigned int>(stream);
 	m_stationary_objects.clear();
 	while (count-- != 0)
-		m_stationary_objects.push_back(reader.read_stationary_object());
+	{
+		t_stationary_combat_object* object = reader.read_stationary_object();
+
+		m_stationary_objects.push_back(object);
+	}
 	if (version < 4)
 	{
 		for (i = 0; i < 2; i++)
@@ -5796,7 +5808,7 @@ bool t_battlefield::read(std::streambuf& stream, t_combat_context* context)
 
 static bool write_cell_map(std::streambuf& stream, t_isometric_map<t_battlefield_cell> const& map)
 {
-	t_map_point_2d position(0, 0);
+	t_map_point_2d position;
 
 	put<short>(stream, t_battlefield_cell::get_version());
 	put<short>(stream, map.get_size());
@@ -5819,7 +5831,7 @@ static bool write_cell_map(std::streambuf& stream, t_isometric_map<t_battlefield
 
 static bool write_vertex_map(std::streambuf& stream, t_isometric_vertex_map<t_battlefield_cell_vertex> const& map)
 {
-	t_map_point_2d position(0, 0);
+	t_map_point_2d position;
 
 	put<short>(stream, map.get_size() - 1);
 	for (position.row = 0; position.row < map.get_size(); position.row++)
@@ -5864,7 +5876,7 @@ bool t_battlefield::write(std::streambuf& stream) const
 
 	t_combat_object_list::const_iterator object;
 	t_combat_object_list::const_iterator stop = m_objects.end();
-	int                                           count = m_objects.size();
+	int                                  count = m_objects.size();
 
 	for (object = m_objects.begin(); object != stop; ++object)
 	{
@@ -5895,9 +5907,9 @@ bool t_battlefield::write(std::streambuf& stream) const
 	put<long>(stream, m_turn);
 	put<int>(stream, m_stationary_objects.size());
 
-	t_stationary_combat_object_list::const_iterator stationary_object = m_stationary_objects.begin();
+	t_stationary_combat_object_list::const_iterator stationary_object;
 
-	for (; stationary_object != m_stationary_objects.end(); ++stationary_object)
+	for (stationary_object = m_stationary_objects.begin(); stationary_object != m_stationary_objects.end(); ++stationary_object)
 		writer.write(*stationary_object);
 	for (i = 0; i < 2; i++)
 		put<unsigned char>(stream, m_magic_dampener_bonus[i]);

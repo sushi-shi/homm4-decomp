@@ -13,7 +13,7 @@ bool t_bool_array::read(std::streambuf& stream)
 
 	resize(count);
 	if (count > 0)
-		stream.sgetn(reinterpret_cast<char*>(begin()), count);
+		::read(stream, begin(), count);
 	return true;
 }
 
@@ -22,6 +22,6 @@ bool t_bool_array::write(std::streambuf& stream) const
 {
 	put<unsigned short>(stream, size());
 	if (size() > 0)
-		stream.sputn(reinterpret_cast<char const*>(begin()), size());
+		::write(stream, begin(), size());
 	return true;
 }

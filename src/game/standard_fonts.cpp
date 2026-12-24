@@ -85,9 +85,11 @@ VA(0x00875bc0, 0x62)
 t_cached_ptr<t_font> get_font(int height)
 {
 	// The search leaves out the last font, so that it always finds one.
-	t_sized_font* font = std::lower_bound(g_fonts, g_fonts + k_font_count - 1, height, t_search_font());
+	t_sized_font* begin = g_fonts;
+	t_sized_font* end = g_fonts + k_font_count - 1;
+	t_sized_font* font = std::lower_bound(begin, end, height, t_search_font());
 
-	if (font != g_fonts && font->height > height)
+	if (font != begin && font->height > height)
 		font--;
 	return font->cache->get();
 }

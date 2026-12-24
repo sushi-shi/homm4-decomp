@@ -51,7 +51,9 @@ t_receive_spell::t_receive_spell(t_counted_ptr<t_combat_creature> creature, t_sp
 VA(0x00877f10, 0x68)
 void t_receive_spell::operator()(t_counted_ptr<t_combat_creature>, t_map_point_2d)
 {
-	m_creature->get_battlefield().start_animation(*m_creature, m_spell, m_message);
+	t_battlefield& battlefield = m_creature->get_battlefield();
+
+	battlefield.start_animation(*m_creature, m_spell, m_message);
 }
 
 double t_steal_enchantment::ai_weight(t_combat_creature const&) const

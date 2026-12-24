@@ -103,7 +103,7 @@ namespace
 
 	DATA(0x00aafc30)
 	t_enum_map<t_creature_ability> const k_ability_map(
-		k_ability_keywords, k_ability_keywords + k_ability_keyword_count, k_ability_count, t_creature_ability(-1));
+		k_ability_keywords, k_ability_keywords + k_ability_keyword_count, k_ability_count, k_ability_none);
 
 	DATA(0x00aafc28)
 	t_bitmap_group_cache const k_ability_icons("icons.skills.creature.52");

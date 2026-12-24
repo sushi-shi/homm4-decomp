@@ -138,6 +138,8 @@ rva	name	reason
 0xf610	?cheat_input_change@t_dialog_cheat@@AAEXPAVt_text_edit_window@@@Z	equal bodies and references; the copy that was kept stands in abstract_combat_object
 0xf610	?initialize@t_adventure_object@@UAEXAAVt_adventure_map@@@Z	an empty function with one argument; the copy that was kept stands in abstract_combat_object
 0xf610	?left_button_up@t_toggle_button@@UAEXABUt_mouse_event@@@Z	an empty function that takes one argument; slot 0x28 of the vtable
+0xf610	?name_change@t_score_dialog@@IAEXPAVt_text_edit_window@@@Z	equal bodies and references; the copy that was kept stands in abstract_combat_object
+0xf610	?name_finished@t_score_dialog@@IAEXPAVt_text_edit_window@@@Z	equal bodies and references; the copy that was kept stands in abstract_combat_object
 0xf610	?player_name_change@t_impl@t_high_score_dialog@@QAEXPAVt_text_edit_window@@@Z	equal bodies; the copy that was kept has another name
 0xf610	?read_postplacement@t_creature_stack@@UAEXAAVt_adventure_map@@@Z	equal bodies and references; the copy that was kept stands in abstract_combat_object
 0xfbd0	??B?$t_counted_ptr@Vt_button@@@@QBEPAVt_button@@XZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
@@ -1147,6 +1149,7 @@ rva	name	reason
 0x347fe0	??_E?$t_bound_handler_1@Vt_dialog_cheat@@PAVt_text_edit_window@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in hire_hero_dialog
 0x347fe0	??_E?$t_bound_handler_1@Vt_dialog_save_game@@PAVt_text_edit_window@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in hire_hero_dialog
 0x347fe0	??_E?$t_bound_handler_1@Vt_impl@t_high_score_dialog@@PAVt_text_edit_window@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in hire_hero_dialog
+0x347fe0	??_E?$t_bound_handler_1@Vt_score_dialog@@PAVt_text_edit_window@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in hire_hero_dialog
 0x350b70	?find@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@Ut_string_insensitive_less@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@2@Ut_string_insensitive_less@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE?AViterator@12@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z	equal bodies and references; the copy that was kept stands in adv_object_strings
 0x3767e0	?assign@?$t_cached_ptr@Vt_adv_actor_model@@@@AAEXPAVt_adv_actor_model@@ABVt_cached_ptr_base@@@Z	equal bodies and references; the copy that was kept stands in main_menu
 0x3767e0	?assign@?$t_cached_ptr@Vt_adv_object_model@@@@AAEXPAVt_adv_object_model@@ABVt_cached_ptr_base@@@Z	equal bodies and references; the copy that was kept stands in main_menu
@@ -1518,6 +1521,7 @@ rva	name	reason
 0x4a8d40	??_E?$t_bound_handler_1@Vt_impl@t_high_score_dialog@@PAVt_button@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window
 0x4a8d40	??_E?$t_bound_handler_1@Vt_options_dialog@@PAVt_button@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window
 0x4a8d40	??_E?$t_bound_handler_1@Vt_scenario_info_window@@PAVt_button@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window
+0x4a8d40	??_E?$t_bound_handler_1@Vt_score_dialog@@PAVt_button@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window
 0x4a8d40	??_E?$t_bound_handler_1@Vt_scrollbar@@PAVt_button@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window
 0x4a8d40	??_E?$t_bound_handler_1@Vt_text_window@@PAVt_button@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window
 0x4a8d40	??_G?$t_bound_handler_1@Vt_spellbook_detail_window@@PAVt_button@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window

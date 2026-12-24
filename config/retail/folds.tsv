@@ -23,6 +23,7 @@ rva	name	reason
 0xb620	??0?$vector@HV?$allocator@H@std@@@std@@QAE@ABV?$allocator@H@1@@Z	equal bodies and references; the copy that was kept stands in abstract_adventure_map
 0xb620	??0?$vector@Ut_pixel_24@@V?$allocator@Ut_pixel_24@@@std@@@std@@QAE@ABV?$allocator@Ut_pixel_24@@@1@@Z	equal bodies and references; the copy that was kept stands in abstract_adventure_map
 0xb620	??0?$vector@Ut_skill@@V?$allocator@Ut_skill@@@std@@@std@@QAE@ABV?$allocator@Ut_skill@@@1@@Z	equal bodies and references; the copy that was kept stands in abstract_adventure_map
+0xb620	??0?$vector@Ut_string_pair@@V?$allocator@Ut_string_pair@@@std@@@std@@QAE@ABV?$allocator@Ut_string_pair@@@1@@Z	equal bodies and references; the copy that was kept stands in abstract_adventure_map
 0xb620	??0?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE@ABV?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@1@@Z	equal bodies and references; the copy that was kept stands in abstract_adventure_map
 0xb620	??0?$vector@Vt_artifact@@V?$allocator@Vt_artifact@@@std@@@std@@QAE@ABV?$allocator@Vt_artifact@@@1@@Z	equal bodies and references; the copy that was kept stands in abstract_adventure_map
 0xb620	??0?$vector@Vt_bitmap_layer_24@@V?$allocator@Vt_bitmap_layer_24@@@std@@@std@@QAE@ABV?$allocator@Vt_bitmap_layer_24@@@1@@Z	equal bodies and references; the copy that was kept stands in abstract_adventure_map

@@ -1,0 +1,51 @@
+// The heroes that the game has for every class: their names, faces and stories.
+//
+// Evidence: the constructor of t_hero and get_generic() fix the members; the debug map has the names of the functions.
+#ifndef DEFAULT_HEROES_H
+#define DEFAULT_HEROES_H
+
+#include <string>
+#include <vector>
+
+#include "hero_class.h"
+
+struct t_default_hero
+{
+	std::string  biography;
+	int          biography_id; // the place in the table, -1 for a hero of the map
+	t_hero_class hero_class;
+	bool         is_male;
+	std::string  name;
+	int          portrait_id;
+	std::string  model_name;        // of the hero on the map and in combat, empty for the model of the town
+	std::string  ranged_model_name; // in combat, if the hero shoots
+};
+
+// How often a map has used each hero already.
+class t_default_hero_list
+{
+public:
+	t_default_hero_list();
+
+	t_default_hero              get_generic(int portrait_id) const; // the same face with the name that was used least
+	std::vector<t_default_hero> get_unused(t_hero_class hero_class, bool is_male) const;
+	bool                        is_portrait_used(int portrait_id) const
+	{
+		return m_portrait_use_counts[portrait_id] > 0;
+	}
+	void use(int biography_id, int portrait_id)
+	{
+		m_portrait_use_counts[portrait_id]++;
+		m_biography_use_counts[biography_id]++;
+	}
+
+private:
+	std::vector<int> m_portrait_use_counts;
+	std::vector<int> m_biography_use_counts;
+	char             m_unknown_20[0x10]; // which portraits the map allows
+};
+
+int            get_default_biography_id_from_portrait_id(int portrait_id);
+t_default_hero get_default_hero(int biography_id);
+
+#endif

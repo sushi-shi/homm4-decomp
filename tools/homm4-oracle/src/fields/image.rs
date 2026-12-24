@@ -13,8 +13,9 @@
 //! sequence of version 3, and whether the blocks are stored if a layer has no levels.
 
 use homm4_image::{
-    sort, tile, ActorSequence, AdvObject, Alpha, Animation, CombatObject, Edge, Error, Flatness, Font, Footprint,
-    ImageSequence, Layer, Layering, Layers, Palette, Part, Point, RawBitmap, Rect, Rgb, Terrain, Transitions,
+    on_screen, sort, tile, tile::Mask, ActorSequence, AdvObject, Alpha, Animation, CombatObject, Edge, Error, Flatness,
+    Font, Footprint, ImageSequence, Layer, Layering, Layers, Opacity, Palette, Part, Point, RawBitmap, Rect, Rgb,
+    Surface, Terrain, Transitions,
 };
 use homm4_read::Reader;
 
@@ -45,11 +46,54 @@ pub fn image(fields: &mut Fields, kind: &str, reader: &mut Reader<'_>) -> Option
         "combat_object" => CombatObject::read(reader).map(|object| fields.combat_object(&object)),
         "font" => Font::read(reader).map(|font| fields.font(&font)),
         "layers" => Layers::read(reader).map(|layers| drop(fields.layers(&layers))),
+        "layers_drawn" => Layers::read(reader).map(|layers| fields.drawn_layers(&layers)),
         "terrain" => Terrain::read(reader).map(|terrain| fields.terrain(&terrain)),
         "transition" => Transitions::read(reader).map(|transitions| fields.transitions(&transitions)),
         _ => return None,
     };
     Some(result.is_ok())
+}
+
+/// The ground below everything that is drawn: 0x2d14 on a screen of 16 bits.
+const GROUND: Rgb = [5, 40, 20];
+
+/// The colours of a palette as the screen has them.
+fn screen_colors(palette: Palette<'_>) -> Vec<u8> {
+    let colors = (0..=u8::MAX).take(palette.len());
+    colors.flat_map(|index| bytes(on_screen(palette.color(index)))).collect()
+}
+
+/// What the game draws of the tiles of a terrain: each one whole, and through a mask that is the next one each time.
+///
+/// `drawn` counts the tiles of all files.
+pub fn drawn_terrain(fields: &mut Fields, reader: &mut Reader<'_>, masks: &[Vec<Mask<'_>>], drawn: &mut usize) -> bool {
+    const WIDTH: usize = tile::WIDTH as usize;
+    let (Ok(terrain), Some(first)) = (Terrain::read(reader), masks.first()) else { return false };
+    let colors = screen_colors(terrain.palette);
+    let mut terrain = terrain;
+    terrain.palette = Palette::new(&colors);
+    fields.number("tiles", terrain.tiles().count());
+    for (_, tile) in terrain.tiles() {
+        let number = *drawn % (masks.len() * first.len());
+        *drawn += 1;
+        let mask = &masks[number / first.len()][number % first.len()];
+        for (label, mask) in [("row", None), ("masked row", Some(mask))] {
+            if let Some(mask) = mask {
+                fields.number("mask", number);
+                fields.number("bits", if mask.is_soft() { 4 } else { 1 });
+            }
+            let mut pixels = [GROUND; WIDTH * 32];
+            terrain.draw(&tile, mask, &mut Surface::new(&mut pixels, WIDTH), Point::default());
+            fields.screen(label, &pixels, WIDTH);
+        }
+    }
+    true
+}
+
+/// The masks of the resource `transition`, set by set.
+pub fn masks(bytes: &[u8]) -> Result<Vec<Vec<Mask<'_>>>, Error> {
+    let transitions = Transitions::read(&mut Reader::new(bytes))?;
+    Ok(transitions.sets().map(|set| set.masks().collect()).collect())
 }
 
 /// Blue, green, red, as they lie in the file.
@@ -59,11 +103,6 @@ fn bytes(color: Rgb) -> [u8; 3] {
 }
 
 impl Fields {
-    fn point(&mut self, label: &str, point: Point) {
-        self.number(&format!("{label}.x"), point.x);
-        self.number(&format!("{label}.y"), point.y);
-    }
-
     fn palette(&mut self, palette: Palette<'_>) {
         let colors: Vec<u8> = (0..=u8::MAX).take(palette.len()).flat_map(|index| bytes(palette.color(index))).collect();
         self.number("colors", palette.len());
@@ -77,6 +116,38 @@ impl Fields {
         self.number("layers", layers.len());
         layers.iter().for_each(|layer| self.layer(layer));
         layers
+    }
+
+    /// The rows of a drawing, as a screen of 16 bits has them.
+    fn screen(&mut self, label: &str, pixels: &[Rgb], width: usize) {
+        for row in pixels.chunks(width) {
+            let row = row.iter().flat_map(|&[red, green, blue]| {
+                (u16::from(red) << 11 | u16::from(green) << 5 | u16::from(blue)).to_le_bytes()
+            });
+            self.block(label, &row.collect::<Vec<u8>>());
+        }
+    }
+
+    /// Each layer by itself, once as it is and once with an opacity of 7.
+    fn drawn_layers(&mut self, layers: &Layers<'_>) {
+        let mut layers: Vec<Layer<'_>> = layers.iter().collect();
+        sort(&mut layers);
+        self.number("layers", layers.len());
+        for mut layer in layers {
+            let Rect { left, top, right, bottom } = layer.rect;
+            self.text("name", layer.name);
+            self.numbers("size", [right.wrapping_sub(left), bottom.wrapping_sub(top)]);
+            let colors = screen_colors(layer.palette);
+            layer.palette = Palette::new(&colors);
+            let (width, height) = (layer.rect.width() as usize, layer.rect.height() as usize);
+            for (label, opacity) in [("row", 15), ("faint row", 7)] {
+                let opacity = Opacity::new(opacity).unwrap_or(Opacity::FULL);
+                let mut pixels = vec![GROUND; width * height];
+                let surface = &mut Surface::new(&mut pixels, width);
+                layer.draw(surface, layer.rect, Point::default(), opacity);
+                self.screen(label, &pixels, width.max(1));
+            }
+        }
     }
 
     fn layer(&mut self, layer: &Layer<'_>) {
@@ -147,39 +218,41 @@ impl Fields {
         }
     }
 
+    /// In the order of the game, eight in a byte, the first lowest.
+    fn flags(&mut self, label: &str, flags: impl IntoIterator<Item = bool>) {
+        let flags: Vec<bool> = flags.into_iter().collect();
+        let bytes = flags.chunks(8).map(|eight| eight.iter().rev().fold(0, |byte, flag| byte << 1 | u8::from(*flag)));
+        self.block(label, &bytes.collect::<Vec<u8>>());
+    }
+
+    /// The game calls x the row and y the column.
     fn footprint(&mut self, footprint: &Footprint<'_>) {
         let (width, height) = (footprint.width, footprint.height);
-        self.number("footprint.x", width);
-        self.number("footprint.y", height);
         let cells = (0..height).flat_map(|y| (0..width).map(move |x| (x, y)));
         let left = (0..=height).flat_map(|y| (0..width).map(move |x| (Edge::Left, x, y)));
         let right = (0..=width).flat_map(|x| (0..height).map(move |y| (Edge::Right, x, y)));
         let vertices = (0..=width).flat_map(|x| (0..=height).map(move |y| (x, y)));
+        let is_trigger = |(edge, x, y)| footprint.is_trigger(edge, x, y).unwrap_or(false);
+        let is_blocked = |(edge, x, y)| footprint.is_blocked(edge, x, y);
 
-        let cells: Vec<u8> = cells.map(|(x, y)| footprint.is_impassable(x, y).into()).collect();
-        self.block("impassable", &cells);
-        let edges = [("left", left.collect::<Vec<_>>()), ("right", right.collect())];
-        for (label, edges) in &edges {
-            let triggers = edges.iter().map(|&(edge, x, y)| footprint.is_trigger(edge, x, y).map(u8::from));
-            if let Some(triggers) = triggers.collect::<Option<Vec<u8>>>() {
-                self.block(&format!("{label}_triggers"), &triggers);
-            }
-        }
-        for (label, edges) in &edges {
-            let blocked = edges.iter().flat_map(|&(edge, x, y)| footprint.is_blocked(edge, x, y).map(u8::from));
-            self.block(&format!("{label}_blocked"), &blocked.collect::<Vec<u8>>());
-        }
-        let heights: Vec<u8> = vertices.map(|(x, y)| footprint.vertex_height(x, y)).collect();
-        self.block("heights", &heights);
+        self.number("rows", width);
+        self.number("columns", height);
+        self.flags("impassable cells", cells.map(|(x, y)| footprint.is_impassable(x, y)));
+        self.flags("left edge triggers", left.clone().map(is_trigger));
+        self.flags("right edge triggers", right.clone().map(is_trigger));
+        self.flags("blocked left edges", left.flat_map(is_blocked));
+        self.flags("blocked right edges", right.flat_map(is_blocked));
+        self.block("vertex heights", &vertices.map(|(x, y)| footprint.vertex_height(x, y)).collect::<Vec<u8>>());
     }
 
     fn adv_object(&mut self, object: &AdvObject<'_>) {
-        self.number("file.version", object.version);
-        self.number("frames_per_second", object.frames_per_second);
+        self.number("frames per second", object.frames_per_second);
         self.footprint(&object.footprint);
-        for named in object.kind.into_iter().flatten() {
-            self.number("file.type", named.number);
-            self.text("type", named.name);
+        // The game goes by the names. A type without subtypes has empty ones.
+        for (label, named) in ["type", "major subtype", "minor subtype"].iter().zip(object.kind.into_iter().flatten()) {
+            if !named.name.is_empty() {
+                self.text(label, named.name);
+            }
         }
         let flatness = match object.flatness {
             Flatness::None => 0,
@@ -187,25 +260,23 @@ impl Fields {
             Flatness::All => 2,
         };
         self.number("flatness", flatness);
-        self.number("has_flag", u8::from(object.flag.is_some()));
+        self.flag("has flag", object.flag.is_some());
         if let Some(flag) = object.flag {
-            self.point("flag", flag);
+            self.numbers("flag offset", [flag.x, flag.y]);
         }
-        self.number("underlay", u8::from(matches!(object.layering, Layering::Underlay)));
+        self.flag("is underlay", matches!(object.layering, Layering::Underlay));
         self.sequence(&object.image);
         if let Layering::Overlay(depths) = object.layering {
-            self.number("depths", depths.columns().count());
-            depths.columns().for_each(|depth| self.number("depth", depth));
+            self.number("image columns", depths.columns().count());
+            self.numbers("depth offsets", depths.columns());
         }
     }
 
     fn combat_object(&mut self, object: &CombatObject<'_>) {
-        self.number("file.version", object.version);
-        self.number("footprint.x", object.footprint.0);
-        self.number("footprint.y", object.footprint.1);
+        self.numbers("footprint", [object.footprint.0, object.footprint.1]);
         self.number("height", object.height);
-        self.number("frames_per_second", object.frames_per_second);
-        self.number("underlay", u8::from(object.is_underlay));
+        self.number("frames per second", object.frames_per_second);
+        self.flag("underlay", object.is_underlay);
         let answers = object.obstacle.map_or([false; 5], |obstacle| {
             [
                 obstacle.blocks_movement,
@@ -215,12 +286,10 @@ impl Fields {
                 obstacle.obscures_vision,
             ]
         });
-        let labels = ["blocks_movement", "can_be_destroyed", "can_be_summoned", "hinders_movement", "obscures_vision"];
-        labels.iter().zip(answers).for_each(|(label, answer)| self.number(label, u8::from(answer)));
-        if let Some(obstacle) = object.obstacle {
-            self.number("file.type", obstacle.kind.number);
-            self.text("type", obstacle.kind.name);
-        }
+        let labels = ["blocks movement", "can be destroyed", "can be summoned", "hinders movement", "obscures vision"];
+        labels.iter().zip(answers).for_each(|(label, answer)| self.flag(label, answer));
+        // A file of version 0 has no type, and the game takes the last one.
+        self.text("type", object.obstacle.map_or(b"special", |obstacle| obstacle.kind.name));
         self.sequence(&object.image);
     }
 

@@ -24,6 +24,9 @@ pub fn write(archives: &[Archive], files: &[loose::File], kind: &str, path: &Pat
     let fail = |error: std::io::Error| format!("{}: {error}", path.display());
     let mut out = BufWriter::new(File::create(path).map_err(fail)?);
     let mut sources = Vec::new();
+    let mut drawn = 0;
+    // What is drawn is a second look at the same members.
+    let member = kind.strip_suffix("_drawn").unwrap_or(kind);
     for archive in archives {
         if kind == "archive" {
             let mut fields = Fields(String::new());
@@ -33,11 +36,22 @@ pub fn write(archives: &[Archive], files: &[loose::File], kind: &str, path: &Pat
             continue;
         }
         let mut entries = archive.entries();
-        entries.retain(|entry| extent(entry).is_some() && census::kind(entry.name) == kind);
+        let unpack =
+            |entry: &Entry<'_>| Ok::<_, Failure>(archive.unpack(entry, archive.packed(entry)?)?.unwrap_or_default());
+        let transitions =
+            entries.iter().find(|entry| kind == "terrain_drawn" && census::kind(entry.name) == "transition");
+        let transitions = transitions.map(unpack).transpose()?;
+        let masks = transitions.as_deref().map(image::masks).transpose().map_err(|error| error.to_string())?;
+        entries.retain(|entry| extent(entry).is_some() && census::kind(entry.name) == member);
         entries.sort_by_key(|entry| extent(entry).map(|extent| extent.offset));
         for entry in &entries {
-            let bytes = archive.unpack(entry, archive.packed(entry)?)?.unwrap_or_default();
-            let fields = fields(kind, &bytes)?;
+            let bytes = unpack(entry)?;
+            let fields = match &masks {
+                Some(masks) => {
+                    finish(&bytes, |fields, reader| Ok(image::drawn_terrain(fields, reader, masks, &mut drawn)))?
+                }
+                None => fields(kind, &bytes)?,
+            };
             write!(out, "@ {kind} {}/{}\n{fields}", archive.name(), latin1(entry.name)).map_err(fail)?;
         }
         if !entries.is_empty() {
@@ -58,29 +72,41 @@ pub fn write(archives: &[Archive], files: &[loose::File], kind: &str, path: &Pat
 /// # Errors
 /// When there is no reader for the kind.
 pub fn fields(kind: &str, bytes: &[u8]) -> Result<String, Failure> {
+    finish(bytes, |fields, reader| read(kind, fields, reader))
+}
+
+/// The fields that a reader writes and how many bytes it leaves, or `refused`.
+fn finish(
+    bytes: &[u8],
+    read: impl FnOnce(&mut Fields, &mut Reader<'_>) -> Result<bool, Failure>,
+) -> Result<String, Failure> {
     let mut reader = Reader::new(bytes);
     let mut fields = Fields(String::new());
-    let read = match kind {
-        "adv_actor" => fields.adv_actor(&mut reader).is_ok(),
-        "battlefield_preset_map" => fields.battlefield(&mut reader).is_some(),
-        "brushes" => fields.editor_brushes(&mut reader).is_ok(),
-        "castle" => fields.castle(&mut reader).is_ok(),
-        "combat_actor" => fields.combat_actor(&mut reader).is_ok(),
-        "combat_header_table_cache" => fields.obstacles(&mut reader).is_ok(),
-        "game_maps" => fields.member(&mut reader).is_ok(),
-        "h4c" => fields.campaign(&mut reader).is_ok(),
-        "high_scores" => fields.high_scores(&mut reader).is_ok(),
-        "palette" => fields.editor_palette(&mut reader).is_ok(),
-        "sound" => fields.sound(&mut reader).is_ok(),
-        "strings" => fields.strings(&mut reader).is_ok(),
-        "table" => fields.table(&mut reader).is_ok(),
-        _ => image::image(&mut fields, kind, &mut reader).ok_or_else(|| format!("no fields for the kind {kind}"))?,
-    };
-    if !read {
+    if !read(&mut fields, &mut reader)? {
         return Ok("refused\n".to_owned());
     }
     fields.number("rest", bytes.len() - reader.at());
     Ok(fields.0)
+}
+
+/// Whether the reader of the kind takes the bytes.
+fn read(kind: &str, fields: &mut Fields, reader: &mut Reader<'_>) -> Result<bool, Failure> {
+    Ok(match kind {
+        "adv_actor" => fields.adv_actor(reader).is_ok(),
+        "battlefield_preset_map" => fields.battlefield(reader).is_some(),
+        "brushes" => fields.editor_brushes(reader).is_ok(),
+        "castle" => fields.castle(reader).is_ok(),
+        "combat_actor" => fields.combat_actor(reader).is_ok(),
+        "combat_header_table_cache" => fields.obstacles(reader).is_ok(),
+        "game_maps" => fields.member(reader).is_ok(),
+        "h4c" => fields.campaign(reader).is_ok(),
+        "high_scores" => fields.high_scores(reader).is_ok(),
+        "palette" => fields.editor_palette(reader).is_ok(),
+        "sound" => fields.sound(reader).is_ok(),
+        "strings" => fields.strings(reader).is_ok(),
+        "table" => fields.table(reader).is_ok(),
+        _ => image::image(fields, kind, reader).ok_or_else(|| format!("no fields for the kind {kind}"))?,
+    })
 }
 
 /// The lines so far.

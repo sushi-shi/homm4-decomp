@@ -839,6 +839,11 @@ source = "src/game/standard_fonts.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "metatile_map"
+source = "src/game/metatile_map.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "metatile_texture"
 source = "src/game/metatile_texture.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
@@ -846,6 +851,26 @@ flags = "game_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "metatile_texture_cache"
 source = "src/game/metatile_texture_cache.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "terrain"
+source = "src/game/terrain.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "transition_coordinates"
+source = "src/game/transition_coordinates.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "scaled_adventure_map_drawer"
+source = "src/game/scaled_adventure_map_drawer.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dump_entire_map_image"
+source = "src/game/dump_entire_map_image.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
@@ -1084,6 +1109,11 @@ source = "src/game/town_properties.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "draw_terrain"
+source = "src/game/draw_terrain.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "draw_adventure_tile"
 source = "src/game/draw_adventure_tile.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
@@ -1285,6 +1315,21 @@ source = "src/game/get_artifact_damage_modifier.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "default_artifacts"
+source = "src/game/default_artifacts.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "campaign_file_ref"
+source = "src/game/campaign_file_ref.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "hero"
+source = "src/game/hero.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "game_application"
 source = "src/game/game_application.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
@@ -1300,6 +1345,26 @@ source = "src/game/configuration.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "campaign_file"
+source = "src/game/campaign_file.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "scenario_cut_scene_id"
+source = "src/game/scenario_cut_scene_id.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "scenario_cut_scene_info"
+source = "src/game/scenario_cut_scene_info.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "map_header"
+source = "src/game/map_header.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "options"
 source = "src/game/options.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
@@ -1312,4 +1377,14 @@ flags = "game_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "windows_game"
 source = "src/game/windows_game.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "check_artifact_influence"
+source = "src/game/check_artifact_influence.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "keyword_replacer"
+source = "src/game/keyword_replacer.cpp"
 flags = "game_o2_ob2_mt_gx_gr"

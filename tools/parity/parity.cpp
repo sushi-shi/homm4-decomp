@@ -42,13 +42,16 @@
 #include "actor_sequence.h"
 #include "adv_actor_model_definition.h"
 #include "adv_object_model.h"
+#include "adv_object_type_properties.h"
 #include "animation.h"
 #include "battlefield_preset_map.h"
+#include "bitmap_group.h"
 #include "bitmap_group_24.h"
 #include "bitmap_raw.h"
 #include "combat_actor_model_definition.h"
 #include "combat_castle.h"
 #include "combat_header_table.h"
+#include "combat_object_model.h"
 #include "compressed_filter.h"
 #include "convert_16_bit.h"
 #include "external_resource.h"
@@ -207,6 +210,18 @@ namespace
 		for (int y = 0; y < bitmap.get_height(); y++)
 		{
 			block("row", row, bitmap.get_width() * sizeof(t_pixel_24));
+			row = bitmap.advance_line(row);
+		}
+	}
+
+	// The pixels as the game drew them, with 16 bits.
+	void show_rows(char const* label, t_abstract_bitmap<unsigned short> const& bitmap)
+	{
+		unsigned short const* row = bitmap.get_data_ptr();
+
+		for (int y = 0; y < bitmap.get_height(); y++)
+		{
+			block(label, row, bitmap.get_width() * sizeof(unsigned short));
 			row = bitmap.advance_line(row);
 		}
 	}
@@ -417,9 +432,19 @@ namespace
 		flags("blocked left edges", model.m_left_edges_blocked);
 		flags("blocked right edges", model.m_right_edges_blocked);
 		block("vertex heights", model.m_vertex_heights.begin(), model.m_vertex_heights.size());
-		number("type", model.m_type.m_type);
-		number("major subtype", model.m_type.m_major_subtype);
-		number("minor subtype", model.m_type.m_minor_subtype);
+
+		// The files have numbers and names, and the game goes by the names that it knows. So the names are shown.
+		t_adv_object_type_properties const& type = get_adv_object_type_properties(model.m_type.get());
+
+		text("type", type.get_keyword());
+		if (type.has_subtypes())
+		{
+			t_adv_object_major_subtype_properties const& major = type.get_subtype_properties(model.m_type.major_subtype());
+
+			text("major subtype", major.get_keyword());
+			if (major.has_subtypes())
+				text("minor subtype", major.get_subtype_properties(model.m_type.minor_subtype()).get_keyword());
+		}
 		number("flatness", model.m_flatness);
 		flag("has flag", model.m_has_flag);
 		if (model.m_has_flag)
@@ -536,7 +561,7 @@ namespace
 		return true;
 	}
 
-	// The game drops the version, and prefers the keyword to the number of the type if they do not fit.
+	// The game drops the version.
 	void show(t_combat_object_model_base const& model)
 	{
 		numbers("footprint", 2, &model.m_footprint_size.row);
@@ -548,8 +573,19 @@ namespace
 		flag("can be summoned", model.m_can_be_summoned);
 		flag("hinders movement", model.m_hinders_movement);
 		flag("obscures vision", model.m_obscures_vision);
-		number("type", model.m_type);
-		text("keyword", get_obstacle_keyword(model.m_type));
+	}
+
+	// The game prefers the keyword to the number of the type if they do not fit, so the keyword of the type is shown.
+	bool read_combat_object(std::streambuf& stream)
+	{
+		t_combat_object_model_24 model;
+
+		if (!model.read(stream))
+			return false;
+		show(static_cast<t_combat_object_model_base const&>(model));
+		text("type", get_obstacle_keyword(model.t_combat_object_model_base::m_type));
+		show(static_cast<t_image_sequence_24 const&>(model));
+		return true;
 	}
 
 	bool read_combat_header_table(std::streambuf& stream)
@@ -567,6 +603,8 @@ namespace
 		{
 			text("name", table.m_obstacles[i].name);
 			show(table.m_obstacles[i].model);
+			number("type", table.m_obstacles[i].model.m_type);
+			text("keyword", get_obstacle_keyword(table.m_obstacles[i].model.m_type));
 		}
 		return true;
 	}
@@ -684,7 +722,6 @@ namespace
 	void show_tile(char const* label, t_composite_tile_texture const& tile)
 	{
 		t_memory_bitmap<unsigned short> bitmap(k_adventure_tile_width, 32);
-		unsigned short const*           row = bitmap.get_data_ptr();
 
 		fill(bitmap, bitmap.get_rect(), k_ground);
 		for (int column = 0; column < k_adventure_tile_width; column++)
@@ -699,11 +736,7 @@ namespace
 				dest = bitmap.advance_line(dest);
 			}
 		}
-		for (int y = 0; y < bitmap.get_height(); y++)
-		{
-			block(label, row, bitmap.get_width() * sizeof(unsigned short));
-			row = bitmap.advance_line(row);
-		}
+		show_rows(label, bitmap);
 	}
 
 	// Every tile, drawn by the game: whole, and through one of the masks. The game draws into a tile that keeps its columns
@@ -742,6 +775,46 @@ namespace
 		return true;
 	}
 
+	// A layer alone in a bitmap of its size, which had the color k_ground before.
+	void show_layer(char const* label, t_bitmap_layer const& layer, int opacity)
+	{
+		t_memory_bitmap<unsigned short> bitmap(layer.get_width(), layer.get_height());
+
+		fill(bitmap, bitmap.get_rect(), k_ground);
+		layer.draw_to(bitmap, -layer.get_rect().top_left(), opacity);
+		show_rows(label, bitmap);
+	}
+
+	// Every layer, drawn by the game: covering the ground, and with an opacity of 7 of 15. The constructor of the group
+	// makes a t_paletted_16_layer of each.
+	bool read_drawn_layers(std::streambuf& stream)
+	{
+		t_bitmap_group_24 group_24;
+
+		if (!group_24.read(stream))
+			return false;
+		set_pixel_masks(0xf800, 0x07e0, 0x001f);
+
+		t_bitmap_group group(group_24);
+
+		number("layers", group.size());
+		for (int i = 0; i < group.size(); i++)
+		{
+			t_bitmap_layer const& layer = group[i];
+			int const             size[] = { layer.get_width(), layer.get_height() };
+
+			if (dynamic_cast<t_paletted_16_layer const*>(&layer) == NULL)
+				throw std::logic_error("a layer of another class");
+			text("name", layer.get_name());
+			numbers("size", 2, size);
+			if (size[0] <= 0 || size[1] <= 0)
+				continue;
+			show_layer("row", layer, 15);
+			show_layer("faint row", layer, 7);
+		}
+		return true;
+	}
+
 	struct t_reader
 	{
 		char const* kind;
@@ -760,9 +833,11 @@ namespace
 		{ "castle", read_castle },
 		{ "combat_actor", read_combat_actor },
 		{ "combat_header_table_cache", read_combat_header_table },
+		{ "combat_object", read_combat_object },
 		{ "font", read_font },
 		{ "high_scores", read_high_scores },
 		{ "layers", read_layers },
+		{ "layers_drawn", read_drawn_layers, "layers" },
 		{ "sound", read_sound },
 		{ "strings", read_strings },
 		{ "table", read_table },

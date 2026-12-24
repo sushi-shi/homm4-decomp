@@ -2,6 +2,7 @@
 
 #include "draw_adventure_tile.h"
 
+#include "abstract_tile.h"
 #include "convert_16_bit.h"
 #include "va.h"
 

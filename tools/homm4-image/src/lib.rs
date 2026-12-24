@@ -37,7 +37,7 @@ pub use layer::{sort, Alpha, Block, Layer, Layers, Levels, Palette, Pixel, Row};
 pub use object::{AdvObject, CombatObject, Depths, Edge, Flatness, Footprint, Layering, Named, Obstacle};
 pub use raw::RawBitmap;
 pub use sequence::{ActorSequence, ImageSequence, Part};
-pub use surface::{Opacity, Rgb, Surface};
+pub use surface::{on_screen, Opacity, Rgb, Surface};
 pub use tile::{Terrain, Transitions};
 
 /// Why a member cannot be read.

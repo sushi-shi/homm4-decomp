@@ -50,15 +50,15 @@ size_t const k_terrain_mastery_count = sizeof(k_terrain_masteries) / sizeof(k_te
 // Retail bug: the table has a place for each terrain, not for each statistic.
 t_terrain_type get_terrain_type(t_stat_type stat)
 {
-	static t_terrain_type s_terrains[k_terrain_type_count];
+	static t_terrain_type s_terrains[k_terrain_count];
 	static bool           s_terrains_initialized = false;
 
 	if (!s_terrains_initialized)
 	{
 		int i;
 
-		for (i = 0; i < k_terrain_type_count; i++)
-			s_terrains[i] = k_terrain_type_count;
+		for (i = 0; i < k_terrain_count; i++)
+			s_terrains[i] = k_terrain_count;
 		for (i = 0; i < k_terrain_mastery_count; i++)
 			s_terrains[k_terrain_masteries[i].stat] = k_terrain_masteries[i].terrain;
 		s_terrains_initialized = true;
@@ -280,13 +280,13 @@ int get_terrain_cost(t_terrain_type terrain)
 	DATA(0x00ab0d46)
 	static bool s_costs_initialized = false;
 	DATA(0x00ab0c6c)
-	static int  s_costs[k_terrain_type_count];
+	static int  s_costs[k_terrain_count];
 
 	if (!s_costs_initialized)
 	{
 		int i;
 
-		for (i = 0; i < k_terrain_type_count; i++)
+		for (i = 0; i < k_terrain_count; i++)
 			s_costs[i] = 100;
 		s_costs_initialized = true;
 		for (i = 0; i < k_terrain_cost_count; i++)
@@ -876,7 +876,7 @@ bool t_creature_stack::set_spell(t_spell spell, bool active)
 }
 
 VA(0x00652650, 0x5)
-int t_creature_stack::get_magic_resistance(t_player const* player, t_spell spell) const
+int t_creature_stack::get_magic_resistance(int percentage, t_spell spell) const
 {
 	return 0;
 }

@@ -349,6 +349,7 @@ rva	kind	unit	name
 0x6afc78	data	creature_array	_k_tile_size
 0x6ba630	data	draw_terrain	_k_metatile_size
 0x6ba638	data	draw_terrain	_k_tile_size
+0x6ba648	data	dump_entire_map_image	_k_tile_size
 0x6bae50	data	-	?k_max_level_reached@@3Vt_external_string@@B
 0x6bdc20	data	high_scores	_k_tile_size
 0x6bdc28	data	high_scores	__Wios_init
@@ -370,6 +371,8 @@ rva	kind	unit	name
 0x6c1415	data	player	__Ios_init
 0x6c1418	data	player	_k_tile_size
 0x6c16f8	data	-	?random@@3Vt_random_number_generator@@A
+0x6c1c50	data	scaled_adventure_map_drawer	_k_buffer_size
+0x6c1c58	data	scaled_adventure_map_drawer	_k_tile_size
 0x6c35ec	data	-	?_Nilrefs@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_action_type@@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_action_type@@Ut_string_insensitive_less@@V?$allocator@W4t_script_action_type@@@2@@2@Ut_string_insensitive_less@@V?$allocator@W4t_script_action_type@@@2@@std@@1IA
 0x6c35f0	data	-	?_Nil@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_action_type@@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_action_type@@Ut_string_insensitive_less@@V?$allocator@W4t_script_action_type@@@2@@2@Ut_string_insensitive_less@@V?$allocator@W4t_script_action_type@@@2@@std@@1PAU_Node@12@A
 0x6c3620	data	script_branch_action	_k_tile_size

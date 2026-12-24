@@ -394,6 +394,7 @@ public:
 	}
 	void                     set_ability(t_creature_ability ability, bool value)
 	{
+		m_abilities[ability] = value;
 		m_own_abilities[ability] = value;
 	}
 	void                     set_active_shadow(bool visible);

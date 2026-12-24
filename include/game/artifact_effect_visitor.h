@@ -59,7 +59,7 @@ public:
 		m_artifact = artifact;
 	}
 
-private:
+protected:
 	t_artifact const* m_artifact;
 };
 

@@ -1308,3 +1308,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "default_artifacts"
 source = "src/game/default_artifacts.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "check_artifact_influence"
+source = "src/game/check_artifact_influence.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

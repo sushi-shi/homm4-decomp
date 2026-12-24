@@ -8,6 +8,7 @@
 
 #include <streambuf>
 
+#include "battlefield_size.h"
 #include "combat_saveable_object.h"
 #include "counted_ptr.h"
 #include "map_point_3d.h"

@@ -485,7 +485,7 @@ inline int t_town_window::get_recruitment_discount() const
 
 VA(0x008ac0c0, 0xf64)
 t_town_window::t_town_window(t_town* town, t_army* army, t_adventure_frame* frame)
-	: t_window(k_opaque, frame), t_adventure_frame_listener(frame), m_icon_detail(0), m_text_detail(0), m_town(0)
+	: t_window(k_opaque, frame), t_adventure_frame_listener(frame), m_town(0)
 {
 	t_visiting_army_selector    selector;
 	t_progress_bar_dialog*      dialog;

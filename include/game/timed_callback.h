@@ -12,9 +12,6 @@ class t_timed_callback : public t_idle_processor
 {
 public:
 	t_timed_callback();
-	virtual ~t_timed_callback()
-	{
-	}
 
 	virtual void on_idle();
 

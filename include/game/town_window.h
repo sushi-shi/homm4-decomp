@@ -49,11 +49,6 @@ class t_town_window : public t_window, public t_network_message_processor, publi
 public:
 	struct t_dwelling_icon
 	{
-		t_dwelling_icon()
-			: button(0)
-		{
-		}
-
 		t_counted_ptr<t_bitmap_layer_cache_window> portrait;
 		t_creature_type                            creature;
 		t_button*                                  button; // 0 if the image has no place for it
@@ -185,7 +180,7 @@ protected:
 	t_counted_ptr<t_army>                             m_temporary_army; // takes the creatures that leave the garrison
 	t_cached_ptr<t_bitmap_group>                      m_backdrop;
 	t_counted_ptr<t_bitmap_layer_window>              m_backdrop_window;
-	std::list<t_counted_ptr<t_bitmap_layer_window> >  m_backdrop_layers;
+	t_window_list                                     m_backdrop_layers;
 	t_town*                                           m_town;
 	t_town_list_window*                               m_town_list;
 	t_counted_ptr<t_text_window>                      m_name_window;

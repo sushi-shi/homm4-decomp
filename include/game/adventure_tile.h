@@ -1,0 +1,54 @@
+// A tile of the adventure map with what the objects on it do to an army that wants to pass.
+//
+// Evidence: the functions of the units adventure_map and army that the compiler expanded; the debug map has the names. The
+// members that the units matched so far do not use are open.
+#ifndef ADVENTURE_TILE_H
+#define ADVENTURE_TILE_H
+
+#include <vector>
+
+#include "abstract_adventure_tile.h"
+
+class t_adventure_map;
+class t_creature_array;
+
+enum t_path_search_type;
+
+class t_adventure_tile : public t_abstract_adventure_tile
+{
+public:
+	t_adventure_tile();
+
+	bool blocks_army(t_creature_array const& army, t_adventure_map const& map, bool on_bridge, t_path_search_type search_type) const;
+	bool has_bridge() const
+	{
+		return m_bridge_count > 0;
+	}
+	bool has_ramp() const // the way up to a bridge
+	{
+		return m_ramp_count > 0;
+	}
+	bool is_trigger(bool on_bridge) const
+	{
+		return m_triggers[on_bridge].size() > 0;
+	}
+	int const* triggers_begin(bool on_bridge) const // the numbers of the objects that an army here sets off
+	{
+		return m_triggers[on_bridge].begin();
+	}
+	int const* triggers_end(bool on_bridge) const
+	{
+		return m_triggers[on_bridge].end();
+	}
+
+private:
+	char             m_unknown_c[8];
+	unsigned char    m_block_count;
+	unsigned char    m_bridge_count;
+	char             m_unknown_16[6];
+	unsigned char    m_ramp_count;
+	char             m_unknown_1d[7];
+	std::vector<int> m_triggers[2]; // on the ground and on a bridge
+};
+
+#endif

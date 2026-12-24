@@ -703,8 +703,8 @@ static t_artifact_effect* get_combined_effect(int set)
 
 // Adds the spells of an alignment.
 //
-// Evidence: the compiler left no function of its own. What the five callers copy and what they call asks for a body of
-// this cost, and the plain loop over t_spell is too short for it. The loop over numbers is a guess that fits.
+// Evidence: none for this body. The compiler left no function of its own, so the body was chosen from about 15 only by
+// its cost, which decides what the five callers copy and what they call. The plain loop over t_spell is too short for it.
 static void add_spells(t_spell_list_effect* effect, t_town_type alignment)
 {
 	for (int i = 0; i < k_spell_count; i++)

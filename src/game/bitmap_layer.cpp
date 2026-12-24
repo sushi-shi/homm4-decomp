@@ -223,6 +223,11 @@ t_bitmap_layer* t_bitmap_layer_16::adjust_saturation(int saturation) const
 	return result;
 }
 
+// The part of the layer that the lines cover. Transparent pixels at both ends of a line are left out, and so are the
+// lines above the first pixel.
+//
+// Evidence: the debug build has room for one more variable that is set to 0 in front of row_count: here and in the copy of the
+// paletted layer it is `i`, which the loops below set again.
 VA(0x005910d0, 0x84b)
 t_bitmap_layer* t_bitmap_layer_16::copy(t_screen_point const& origin, std::vector<t_bitmap_line> const& lines) const
 {
@@ -233,6 +238,7 @@ t_bitmap_layer* t_bitmap_layer_16::copy(t_screen_point const& origin, std::vecto
 	int                         line_count = lines.size();
 	int                         first_row = origin.y - m_rect.top;
 	int                         first_line = 0;
+	int                         i = 0;
 
 	if (first_row < 0)
 	{
@@ -245,10 +251,10 @@ t_bitmap_layer* t_bitmap_layer_16::copy(t_screen_point const& origin, std::vecto
 	if (row_count + first_line > line_count)
 		row_count = line_count - first_line;
 
-	rect.left = m_rect.right;
 	rect.top = m_rect.top + first_row;
-	rect.right = m_rect.left;
 	rect.bottom = rect.top;
+	rect.left = m_rect.right;
+	rect.right = m_rect.left;
 
 	int size = get_data_size();
 
@@ -261,6 +267,8 @@ t_bitmap_layer* t_bitmap_layer_16::copy(t_screen_point const& origin, std::vecto
 	int                 offset = 0;
 	int                 y = first_row;
 	int                 right;
+	int                 source_offset;
+	t_bitmap_row        new_row;
 
 	while (y < first_row + row_count)
 	{
@@ -276,41 +284,44 @@ t_bitmap_layer* t_bitmap_layer_16::copy(t_screen_point const& origin, std::vecto
 		if (right < left)
 			right = left;
 
-		t_bitmap_row new_row;
-
 		new_row.offset = offset;
 		if (left < right)
 		{
-			int                   source_offset = row->offset - row->left + left;
+			source_offset = row->offset - row->left + left;
+
 			int                   count = right - left;
 			unsigned short const* source = &m_data[source_offset];
 			unsigned short*       dest = &data[offset];
-			unsigned char*        alpha_dest = &alpha_mask[offset >> 1];
+			int                   dest_offset = offset >> 1;
 			int                   dest_shift = (offset & 1) << 2;
+			unsigned char*        alpha_dest = alpha_mask.begin() + dest_offset;
 
 			if (m_alpha_mask.get() == 0)
 			{
-				memcpy(dest, source, count * sizeof(unsigned short));
+				memcpy(dest, source, count << 1);
 				offset += count;
 				if (dest_shift != 0)
 				{
 					*alpha_dest++ |= 0xf0;
+					dest_shift = 0;
 					count--;
 				}
 				memset(alpha_dest, 0xff, count >> 1);
 				if (count & 1)
-					alpha_dest[count >> 1] = 0x0f;
+				{
+					alpha_dest += count >> 1;
+					*alpha_dest = 0x0f;
+				}
 			}
 			else
 			{
-				int                  source_offset = row->offset - row->left + left;
-				bool                 is_started = false;
-				int                  start = left;
-				int                  i = 0;
-				unsigned char const* alpha_source = m_alpha_mask.get() + (source_offset >> 1);
+				int                  alpha_offset = source_offset >> 1;
 				int                  source_shift = (source_offset & 1) << 2;
+				unsigned char const* alpha_source = m_alpha_mask.get() + alpha_offset;
+				bool                 is_started = false;
+				int                  next = left + 1;
 
-				for (; i < count; i++)
+				for (i = 0; i < count; i++)
 				{
 					int alpha = (*alpha_source >> source_shift) & 0xf;
 
@@ -318,8 +329,13 @@ t_bitmap_layer* t_bitmap_layer_16::copy(t_screen_point const& origin, std::vecto
 					if (source_shift == 0)
 						alpha_source++;
 					if (alpha != 0)
-						right = start + i + 1;
-					if (alpha != 0 || is_started)
+						right = i + next;
+					if (alpha == 0 && !is_started)
+					{
+						left++;
+						source++;
+					}
+					else
 					{
 						is_started = true;
 						if (dest_shift == 0)
@@ -332,23 +348,18 @@ t_bitmap_layer* t_bitmap_layer_16::copy(t_screen_point const& origin, std::vecto
 							*alpha_dest++ |= alpha << 4;
 							dest_shift = 0;
 						}
-						*dest++ = *source;
+						*dest++ = *source++;
 					}
-					else
-					{
-						left++;
-					}
-					source++;
 				}
 				if (right < left)
 					right = left;
 				offset += right - left;
 			}
 		}
-		row++;
-		y++;
 		new_row.left = left;
 		new_row.right = right;
+		row++;
+		y++;
 		if (offset > 0)
 		{
 			rows.push_back(new_row);
@@ -379,8 +390,8 @@ t_bitmap_layer* t_bitmap_layer_16::copy(t_screen_point const& origin, std::vecto
 	if (rect.left > m_rect.left)
 	{
 		int distance = rect.left - m_rect.left;
-		int i = rows.size();
 
+		i = rows.size();
 		while (i--)
 		{
 			rows[i].left -= distance;
@@ -394,7 +405,7 @@ t_bitmap_layer* t_bitmap_layer_16::copy(t_screen_point const& origin, std::vecto
 	if (offset > 0)
 	{
 		new_data = new unsigned short[offset];
-		memcpy(new_data.get(), data.begin(), offset * sizeof(unsigned short));
+		memcpy(new_data.get(), data.begin(), offset << 1);
 		if (alpha_depth > 0)
 		{
 			int alpha_size = (offset + 1) >> 1;
@@ -817,6 +828,7 @@ t_bitmap_layer* t_paletted_16_layer::copy(t_screen_point const& origin, std::vec
 	int                         line_count = lines.size();
 	int                         first_row = origin.y - m_rect.top;
 	int                         first_line = 0;
+	int                         i = 0;
 
 	if (first_row < 0)
 	{
@@ -829,10 +841,10 @@ t_bitmap_layer* t_paletted_16_layer::copy(t_screen_point const& origin, std::vec
 	if (row_count + first_line > line_count)
 		row_count = line_count - first_line;
 
-	rect.left = m_rect.right;
 	rect.top = m_rect.top + first_row;
-	rect.right = m_rect.left;
 	rect.bottom = rect.top;
+	rect.left = m_rect.right;
+	rect.right = m_rect.left;
 
 	int size = get_data_size();
 
@@ -845,6 +857,8 @@ t_bitmap_layer* t_paletted_16_layer::copy(t_screen_point const& origin, std::vec
 	int                 offset = 0;
 	int                 y = first_row;
 	int                 right;
+	int                 source_offset;
+	t_bitmap_row        new_row;
 
 	while (y < first_row + row_count)
 	{
@@ -860,17 +874,17 @@ t_bitmap_layer* t_paletted_16_layer::copy(t_screen_point const& origin, std::vec
 		if (right < left)
 			right = left;
 
-		t_bitmap_row new_row;
-
 		new_row.offset = offset;
 		if (left < right)
 		{
-			int                   source_offset = row->offset - row->left + left;
-			int                   count = right - left;
+			source_offset = row->offset - row->left + left;
+
+			int                  count = right - left;
 			unsigned char const* source = &m_data[source_offset];
 			unsigned char*       dest = &data[offset];
-			unsigned char*        alpha_dest = &alpha_mask[offset >> 1];
-			int                   dest_shift = (offset & 1) << 2;
+			int                  dest_offset = offset >> 1;
+			int                  dest_shift = (offset & 1) << 2;
+			unsigned char*       alpha_dest = alpha_mask.begin() + dest_offset;
 
 			if (m_alpha_mask.get() == 0)
 			{
@@ -890,14 +904,13 @@ t_bitmap_layer* t_paletted_16_layer::copy(t_screen_point const& origin, std::vec
 			}
 			else
 			{
-				int                  source_offset = row->offset - row->left + left;
-				bool                 is_started = false;
-				int                  start = left;
-				int                  i = 0;
-				unsigned char const* alpha_source = m_alpha_mask.get() + (source_offset >> 1);
+				int                  alpha_offset = source_offset >> 1;
 				int                  source_shift = (source_offset & 1) << 2;
+				unsigned char const* alpha_source = m_alpha_mask.get() + alpha_offset;
+				bool                 is_started = false;
+				int                  next = left + 1;
 
-				for (; i < count; i++)
+				for (i = 0; i < count; i++)
 				{
 					int alpha = (*alpha_source >> source_shift) & 0xf;
 
@@ -905,8 +918,13 @@ t_bitmap_layer* t_paletted_16_layer::copy(t_screen_point const& origin, std::vec
 					if (source_shift == 0)
 						alpha_source++;
 					if (alpha != 0)
-						right = start + i + 1;
-					if (alpha != 0 || is_started)
+						right = i + next;
+					if (alpha == 0 && !is_started)
+					{
+						left++;
+						source++;
+					}
+					else
 					{
 						is_started = true;
 						if (dest_shift == 0)
@@ -919,23 +937,18 @@ t_bitmap_layer* t_paletted_16_layer::copy(t_screen_point const& origin, std::vec
 							*alpha_dest++ |= alpha << 4;
 							dest_shift = 0;
 						}
-						*dest++ = *source;
+						*dest++ = *source++;
 					}
-					else
-					{
-						left++;
-					}
-					source++;
 				}
 				if (right < left)
 					right = left;
 				offset += right - left;
 			}
 		}
-		row++;
-		y++;
 		new_row.left = left;
 		new_row.right = right;
+		row++;
+		y++;
 		if (offset > 0)
 		{
 			rows.push_back(new_row);
@@ -966,8 +979,8 @@ t_bitmap_layer* t_paletted_16_layer::copy(t_screen_point const& origin, std::vec
 	if (rect.left > m_rect.left)
 	{
 		int distance = rect.left - m_rect.left;
-		int i = rows.size();
 
+		i = rows.size();
 		while (i--)
 		{
 			rows[i].left -= distance;
@@ -1152,10 +1165,9 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 					offset += count;
 					while (count--)
 					{
-						int pixel = *source++;
-
-						if (pixel != 0)
-							*dest_ptr = palette[pixel];
+						if (*source != 0)
+							*dest_ptr = palette[*source];
+						source++;
 						dest_ptr++;
 					}
 					break;
@@ -1173,20 +1185,102 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 
 					offset += count;
 
+					DATA(0x00aa1460)
+					static unsigned long        background;
+					DATA(0x00aa1464)
+					static unsigned long        source_high;
+					DATA(0x00aa1468)
+					static unsigned long        source_low;
+					DATA(0x00aa146c)
+					static unsigned long        alpha;
+					DATA(0x00aa1470)
+					static unsigned long        pixels;
+					DATA(0x00aa1474)
+					static unsigned long*       dest_pair;
+					DATA(0x00aa1478)
+					static unsigned long const* source_long;
+					DATA(0x00aa147c)
+					static unsigned long const* alpha_long;
+
 					int odd = count & 1;
 
 					count >>= 1;
-					while (count--)
-					{
-						int alpha = *alpha_ptr++;
+					alpha_long = reinterpret_cast<unsigned long const*>(alpha_ptr);
+					source_long = reinterpret_cast<unsigned long const*>(source);
+					dest_pair = reinterpret_cast<unsigned long*>(dest_ptr);
+					pixels = 0;
 
-						*dest_ptr = alpha_blend16(*dest_ptr, palette[*source++], alpha & 0xf);
-						dest_ptr++;
-						*dest_ptr = alpha_blend16(*dest_ptr, palette[*source++], alpha >> 4);
+					int pairs = count;
+
+					// A pass blends up to four pairs: eight pixels, with four bytes of alpha.
+					while (count)
+					{
+						if (count < 4)
+						{
+							alpha = 0;
+							memcpy(&alpha, alpha_long, count);
+							if (count <= 2)
+							{
+								source_low = 0;
+								memcpy(&source_low, source_long, count << 1);
+							}
+							else
+							{
+								source_low = *source_long++;
+								source_high = *reinterpret_cast<unsigned short const*>(source_long);
+							}
+						}
+						else
+						{
+							alpha = *alpha_long++;
+							source_low = *source_long++;
+							source_high = *source_long++;
+						}
+
+						background = *dest_pair;
+						pixels = alpha_blend16(background & 0xffff, palette[source_low & 0xff], alpha & 0xf);
+						pixels |= alpha_blend16(background >> 16, palette[(source_low >> 8) & 0xff], (alpha >> 4) & 0xf) << 16;
+						*dest_pair = pixels;
+						count--;
+						if (count <= 0)
+							break;
+						dest_pair++;
+
+						background = *dest_pair;
+						pixels = alpha_blend16(background & 0xffff, palette[(source_low >> 16) & 0xff], (alpha >> 8) & 0xf);
+						pixels |= alpha_blend16(background >> 16, palette[(source_low >> 24) & 0xff], (alpha >> 12) & 0xf) << 16;
+						*dest_pair = pixels;
+						count--;
+						if (count <= 0)
+							break;
+						dest_pair++;
+
+						background = *dest_pair;
+						pixels = alpha_blend16(background & 0xffff, palette[source_high & 0xff], (alpha >> 16) & 0xf);
+						pixels |= alpha_blend16(background >> 16, palette[(source_high >> 8) & 0xff], (alpha >> 20) & 0xf) << 16;
+						*dest_pair = pixels;
+						count--;
+						if (count <= 0)
+							break;
+						dest_pair++;
+
+						background = *dest_pair;
+						pixels = alpha_blend16(background & 0xffff, palette[(source_high >> 16) & 0xff], (alpha >> 24) & 0xf);
+						pixels |= alpha_blend16(background >> 16, palette[source_high >> 24], alpha >> 28) << 16;
+						*dest_pair = pixels;
+						count--;
+						if (count <= 0)
+							break;
+						dest_pair++;
+					}
+					dest_ptr += pairs << 1;
+					source += pairs << 1;
+					alpha_ptr += pairs;
+					if (odd)
+					{
+						*dest_ptr = alpha_blend16(*dest_ptr, palette[*source++], *alpha_ptr & 0xf);
 						dest_ptr++;
 					}
-					if (odd)
-						*dest_ptr = alpha_blend16(*dest_ptr, palette[*source], *alpha_ptr & 0xf);
 					break;
 				}
 				}

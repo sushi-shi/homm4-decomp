@@ -6,6 +6,7 @@
 
 enum t_creature_ability
 {
+	k_ability_none = -1,
 	k_ability_3_headed_attack,
 	k_ability_aging,
 	k_ability_area_effect,

@@ -39,8 +39,8 @@ namespace
 	class t_scrollbar_button : public t_button
 	{
 	public:
-		t_scrollbar_button(t_window* parent)
-			: t_button(t_screen_point(0, 0), parent)
+		t_scrollbar_button(t_screen_point point, t_window* parent)
+			: t_button(point, parent)
 		{
 		}
 
@@ -280,8 +280,8 @@ void t_scrollbar::init(t_screen_point point, int length, int min_value, int max_
 	m_bitmaps = bitmaps;
 	m_is_dragging = false;
 
-	t_scrollbar_button* up_button = new t_scrollbar_button(this);
-	t_scrollbar_button* down_button = new t_scrollbar_button(this);
+	t_scrollbar_button* up_button = new t_scrollbar_button(t_screen_point(0, 0), this);
+	t_scrollbar_button* down_button = new t_scrollbar_button(t_screen_point(0, 0), this);
 	t_screen_point      up_origin;
 	t_screen_point      down_origin;
 
@@ -305,7 +305,7 @@ void t_scrollbar::init(t_screen_point point, int length, int min_value, int max_
 	m_is_vertical = is_vertical;
 	m_page_size = (m_max_value - m_min_value) / 5;
 
-	t_screen_rect background_rect = background->get_rect();
+	t_screen_point origin = background->get_rect().top_left();
 
 	up_button->move(up_origin);
 	if (is_vertical)
@@ -320,19 +320,19 @@ void t_scrollbar::init(t_screen_point point, int length, int min_value, int max_
 			width = other_width;
 		m_transparency = k_invisible;
 		rect = t_screen_rect(point.x, point.y, point.x + width, point.y + length);
-		m_rect.left = background_rect.left;
+		m_rect.left = origin.x;
 		m_rect.top = up_button->get_height();
 		m_rect.right = background->get_rect().right;
 		m_rect.bottom = rect.height() - down_button->get_height();
 
-		t_screen_point origin = background_rect.top_left();
-		t_screen_point position;
+		t_screen_point position(0, 0);
 		int            height = m_rect.height();
 		t_window*      window = new t_window(m_rect, k_invisible, this);
 
 		while (position.y < height)
 		{
-			new t_bitmap_layer_window(background, position - origin, window, true);
+			t_bitmap_layer_window* tile = new t_bitmap_layer_window(background, position - origin, window, true);
+
 			position.y += background->get_height();
 		}
 		if (thumb != 0 && m_rect.height() >= thumb->get_height())
@@ -354,18 +354,18 @@ void t_scrollbar::init(t_screen_point point, int length, int min_value, int max_
 			height = other_height;
 		rect = t_screen_rect(point.x, point.y, point.x + length, point.y + height);
 		m_rect.left = up_button->get_width();
-		m_rect.top = background_rect.top;
+		m_rect.top = origin.y;
 		m_rect.right = rect.width() - down_button->get_width();
 		m_rect.bottom = background->get_rect().bottom;
 
-		t_screen_point origin = background_rect.top_left();
-		t_screen_point position;
+		t_screen_point position(0, 0);
 		int            width = m_rect.width();
 		t_window*      window = new t_window(m_rect, k_invisible, this);
 
 		while (position.x < width)
 		{
-			new t_bitmap_layer_window(background, position - origin, window, true);
+			t_bitmap_layer_window* tile = new t_bitmap_layer_window(background, position - origin, window, true);
+
 			position.x += background->get_width();
 		}
 		if (thumb != 0 && m_rect.width() >= thumb->get_width())

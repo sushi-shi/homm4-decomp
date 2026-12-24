@@ -72,6 +72,8 @@ sortOperandList	C2.DLL	function	0xe725	sort a list of operands
 compareOperandRanks	C2.DLL	function	0xe12f	compare two operands, larger rank first
 computeOperandRank	C2.DLL	function	0xd19e	rank: demand, cost, hash
 hashOperand	C2.DLL	function	0xd25d	the hash in a rank
+cutExpression	C2.DLL	function	0xd818	make steps of an expression, the innermost first
+operandsEvaluated	C2.DLL	hook	0xd892	the operands of a step that is cut: of two, the one with the larger rank is evaluated first; EBX the tuple
 sameTreeTest	C2.DLL	hook	0xe2ff	whether two operands of a commutative tuple are the same
 makeExpressionValueOperand	C2.DLL	hook	0x6ab4	ECX opcode, EDX type, two operands on the stack
 expressionValueSymbolReady	C2.DLL	hook	0x6ac8	EAX the symbol of the value

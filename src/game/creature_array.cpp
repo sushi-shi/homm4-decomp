@@ -1,0 +1,1576 @@
+#include "precompiled.h"
+
+#include "creature_array.h"
+
+#include <algorithm>
+#include <assert.h>
+#include <bitset>
+
+#include "adventure_frame.h"
+#include "adventure_map.h"
+#include "ai_value.h"
+#include "alignment_relationship.h"
+#include "basic_dialog.h"
+#include "building_traits.h"
+#include "creature.h"
+#include "external_string.h"
+#include "get_artifact_damage_modifier.h"
+#include "hero.h"
+#include "hero_keyword_replacer.h"
+#include "null_grail_data_source.h"
+#include "player.h"
+#include "skill_type.h"
+#include "streambuf_operators.h"
+#include "terrain_type.h"
+#include "tile_size.h"
+#include "va.h"
+
+int const k_map_version = 0;
+int const k_version = 3;
+
+VA(0x0063f3c0, 0x1bd)
+t_creature_array::t_creature_array()
+	: m_importance(k_ai_importance_normal), m_patrol_type(k_patrol_none), m_patrol_radius(-1)
+{
+	for (int i = 0; i < k_size; i++)
+		m_stacks[i] = new t_creature_stack;
+	m_initial_location.row = -1;
+	m_initial_location.column = -1;
+	m_initial_location.level = -1;
+	m_initial_location.on_bridge = false;
+	m_formation = k_formation_0;
+	m_ai_data_cache = new t_ai_army_data_cache;
+}
+
+VA(0x0063f5b0, 0x1e2)
+t_creature_array::t_creature_array(t_creature_array* other)
+	: m_initial_location(other->m_initial_location), m_patrol_type(other->m_patrol_type),
+	  m_patrol_radius(other->m_patrol_radius)
+{
+	for (int i = 0; i < k_size; i++)
+		m_stacks[i] = other->m_stacks[i];
+	other->clear();
+	m_importance = other->m_importance;
+	m_formation = other->m_formation;
+	m_ai_data_cache = other->m_ai_data_cache;
+	other->m_ai_data_cache = new t_ai_army_data_cache;
+}
+
+// Dead in retail (never called):
+void t_creature_array::move_creatures_from(t_creature_array& other)
+{
+	for (int i = 0; i < k_size; i++)
+		m_stacks[i] = other.m_stacks[i];
+	other.clear();
+	post_change();
+}
+
+VA(0x0063f7a0, 0x85)
+t_creature_array::~t_creature_array()
+{
+}
+
+VA(0x0063f830, 0xaa)
+void t_creature_array::clear()
+{
+	for (int i = 0; i < k_size; i++)
+	{
+		if (m_stacks[i]->get_number() != 0)
+			m_stacks[i] = new t_creature_stack;
+	}
+	post_change();
+}
+
+VA(0x0063f8e0, 0x9d)
+void t_creature_array::clear(int index)
+{
+	if (m_stacks[index]->get_number() != 0)
+		m_stacks[index] = new t_creature_stack;
+	post_change();
+}
+
+VA(0x0063f980, 0x1c)
+int t_creature_array::find(t_hero const* hero) const
+{
+	for (int i = 0; i < k_size; i++)
+	{
+		if (&(*this)[i] == hero)
+			return i;
+	}
+	return -1;
+}
+
+VA(0x0063f9a0, 0x45)
+int t_creature_array::find(t_creature_type type) const
+{
+	for (int i = 0; i < k_size; i++)
+	{
+		if (m_stacks[i]->get_creature() != 0 && m_stacks[i]->get_creature()->get_creature_type() == type)
+			return i;
+	}
+	return -1;
+}
+
+VA(0x0063f9f0, 0x19)
+t_abstract_grail_data_source const& t_creature_array::get_grail_data() const
+{
+	t_player* owner = get_owner();
+
+	if (owner == 0)
+		return t_null_grail_data_source::get();
+	return *owner;
+}
+
+VA(0x0063fa10, 0x28)
+int t_creature_array::get_hero_count() const
+{
+	int result = 0;
+
+	for (int i = 0; i < k_size; i++)
+	{
+		if (m_stacks[i]->get_hero() != 0)
+			result++;
+	}
+	return result;
+}
+
+VA(0x0063fa40, 0x36)
+int t_creature_array::get_living_hero_count() const
+{
+	int result = 0;
+
+	for (int i = 0; i < k_size; i++)
+	{
+		if (m_stacks[i]->get_hero() != 0 && !m_stacks[i]->is_dead())
+			result++;
+	}
+	return result;
+}
+
+VA(0x0063fa80, 0x1d)
+int t_creature_array::get_magic_dampener_bonus() const
+{
+	t_player* owner = get_owner();
+
+	if (owner != 0)
+		return owner->get_magic_dampener_bonus();
+	return 0;
+}
+
+VA(0x0063faa0, 0x15a)
+bool t_creature_array::add(t_counted_ptr<t_creature_stack> stack, int index)
+{
+	if (index < 0)
+	{
+		for (index = 0; index < k_size; index++)
+		{
+			if (m_stacks[index]->get_number() > 0 && m_stacks[index]->can_add(*stack))
+				break;
+		}
+		if (index == k_size)
+		{
+			for (index = 0; index < k_size; index++)
+			{
+				if (m_stacks[index]->can_add(*stack))
+					break;
+			}
+			if (index == k_size)
+				return false;
+		}
+	}
+	if (!m_stacks[index]->can_add(*stack))
+		return false;
+	if (m_stacks[index]->get_number() == 0)
+		m_stacks[index] = stack;
+	else
+		m_stacks[index]->get_creature()->add(*stack->get_creature());
+	post_change();
+	return true;
+}
+
+VA(0x0063fc00, 0x4a)
+void t_creature_array::remove(int count, int index)
+{
+	if (m_stacks[index]->get_number() == count)
+		clear(index);
+	else
+		m_stacks[index]->remove(count);
+	post_change();
+}
+
+VA(0x0063fc50, 0x2f)
+bool t_creature_array::can_add(t_creature_type type) const
+{
+	for (int i = 0; i < k_size; i++)
+	{
+		if (m_stacks[i]->can_add(type))
+			return true;
+	}
+	return false;
+}
+
+VA(0x0063fc80, 0x29)
+bool t_creature_array::can_add_hero() const
+{
+	for (int i = 0; i < k_size; i++)
+	{
+		if (m_stacks[i]->get_number() == 0)
+			return true;
+	}
+	return false;
+}
+
+VA(0x0063fcb0, 0x29)
+bool t_creature_array::empty() const
+{
+	for (int i = 0; i < k_size; i++)
+	{
+		if (m_stacks[i]->get_number() > 0)
+			return false;
+	}
+	return true;
+}
+
+// Dead in retail (never called):
+int t_creature_array::get_empty_slot_count() const
+{
+	int result = 0;
+
+	for (int i = 0; i < k_size; i++)
+	{
+		if (m_stacks[i]->get_number() == 0)
+			result++;
+	}
+	return result;
+}
+
+VA(0x0063fce0, 0x35)
+int t_creature_array::get_fastest_raw_move() const
+{
+	int result = 0;
+
+	for (int i = 0; i < k_size; i++)
+	{
+		t_creature_stack const& stack = *m_stacks[i];
+
+		if (stack.get_creature() == 0)
+			continue;
+
+		int movement = stack.get_raw_adventure_movement();
+
+		if (movement > result)
+			result = movement;
+	}
+	return result;
+}
+
+VA(0x0063fd20, 0x2b)
+void t_creature_array::expend_all_movement()
+{
+	for (int i = 0; i < k_size; i++)
+	{
+		if (m_stacks[i]->get_number() == 0)
+			continue;
+		m_stacks[i]->set_raw_adventure_movement(0);
+	}
+}
+
+VA(0x0063fd50, 0xd1)
+void t_creature_array::expend_most_movement(int remaining)
+{
+	bool  at_sea = is_boat();
+	float bonus = get_move_bonus(at_sea);
+	float multiplier = get_move_multiplier(at_sea);
+	float fastest_movement = get_fastest_raw_move();
+
+	for (int i = 0; i < k_size; i++)
+	{
+		t_creature_stack& stack = *m_stacks[i];
+
+		if (stack.get_number() == 0)
+			continue;
+
+		float modifier = stack.get_adventure_movement_modifier(bonus, multiplier, fastest_movement);
+		int   movement = stack.get_raw_adventure_movement_left() * modifier;
+
+		if (movement > remaining && modifier > 0.0)
+			stack.set_raw_adventure_movement(remaining / modifier);
+	}
+}
+
+VA(0x0063fe30, 0xc9)
+int t_creature_array::get_move_cost(t_terrain_type terrain) const
+{
+	int result = 0;
+	int i;
+
+	for (i = 0; i < k_size; i++)
+	{
+		t_creature_stack const& stack = *m_stacks[i];
+
+		if (stack.get_number() == 0 || stack.is_dead() || stack.get_hero() != 0)
+			continue;
+
+		int cost = stack.get_move_cost(terrain);
+
+		if (result < cost)
+			result = cost;
+	}
+	if (result == 0)
+		result = get_terrain_cost(terrain);
+	for (i = 0; i < k_size; i++)
+	{
+		t_creature_stack const& stack = *m_stacks[i];
+
+		if (stack.get_number() == 0 || stack.is_dead())
+			continue;
+
+		int cost = stack.get_army_move_cost(terrain);
+
+		if (result > cost)
+			result = cost;
+	}
+	return result;
+}
+
+VA(0x0063ff00, 0x124)
+int t_creature_array::get_leader_index() const
+{
+	int                     result = 0;
+	t_creature_stack const* leader = &*m_stacks[0];
+	t_hero const*           leading_hero = leader->get_hero();
+
+	for (int i = 0; i < k_size; i++)
+	{
+		if (m_stacks[i]->get_number() == 0)
+			continue;
+
+		t_hero const* hero = m_stacks[i]->get_hero();
+
+		if (leader->get_number() > 0)
+		{
+			if (!leader->is_dead() && m_stacks[i]->is_dead())
+				continue;
+			if (leader->is_dead() == m_stacks[i]->is_dead())
+			{
+				if (leading_hero != 0)
+				{
+					if (hero == 0)
+						continue;
+					if (leading_hero->get_level() >= hero->get_level())
+						continue;
+				}
+				else if (hero == 0)
+				{
+					if (get_traits(leader->get_creature()->get_creature_type()).experience
+					    >= get_traits(m_stacks[i]->get_creature()->get_creature_type()).experience)
+						continue;
+				}
+			}
+		}
+		result = i;
+		leader = &*m_stacks[i];
+		leading_hero = hero;
+	}
+	return result;
+}
+
+VA(0x00640030, 0xb3)
+t_hero* t_creature_array::get_strongest_hero()
+{
+	t_hero* result = 0;
+	int     best_strength = -1;
+
+	for (int i = 0; i < k_size; i++)
+	{
+		t_hero* hero = m_stacks[i]->get_hero();
+
+		if (hero != 0 && !hero->is_dead())
+		{
+			int                         strength = 0;
+			std::vector<t_skill> const& skills = hero->get_skills();
+			int                         count = skills.size();
+
+			for (int j = 0; j < count; j++)
+				strength += skills[j].mastery + 1;
+			if (strength > best_strength)
+			{
+				result = hero;
+				best_strength = strength;
+			}
+		}
+	}
+	return result;
+}
+
+VA(0x006400f0, 0x5)
+t_hero const* t_creature_array::get_strongest_hero() const
+{
+	return const_cast<t_creature_array*>(this)->get_strongest_hero();
+}
+
+VA(0x00640100, 0xbd)
+t_hero* t_creature_array::get_weakest_hero()
+{
+	t_hero* result = 0;
+	int     best_strength = -1;
+
+	for (int i = 0; i < k_size; i++)
+	{
+		t_hero* hero = m_stacks[i]->get_hero();
+
+		if (hero != 0 && !hero->is_dead())
+		{
+			int                         strength = 0;
+			std::vector<t_skill> const& skills = hero->get_skills();
+			int                         count = skills.size();
+
+			for (int j = 0; j < count; j++)
+				strength += skills[j].mastery + 1;
+			if (strength < best_strength || best_strength == -1)
+			{
+				best_strength = strength;
+				result = hero;
+			}
+		}
+	}
+	return result;
+}
+
+VA(0x006401c0, 0x5)
+t_hero const* t_creature_array::get_weakest_hero() const
+{
+	return const_cast<t_creature_array*>(this)->get_weakest_hero();
+}
+
+VA(0x006401d0, 0x3b)
+t_hero* t_creature_array::get_any_hero()
+{
+	for (int i = 0; i < k_size; i++)
+	{
+		t_hero* hero = m_stacks[i]->get_hero();
+
+		if (hero != 0 && !hero->is_dead())
+			return hero;
+	}
+	return 0;
+}
+
+VA(0x00640210, 0x5)
+t_hero const* t_creature_array::get_any_hero() const
+{
+	return const_cast<t_creature_array*>(this)->get_any_hero();
+}
+
+bool t_creature_array::is_graveyard() const
+{
+	return false;
+}
+
+VA(0x00640220, 0x8a)
+void t_creature_array::process_new_day(bool in_town)
+{
+	t_adventure_map* map = get_map();
+	t_player*        owner = get_owner();
+	int              day = 0;
+	bool             at_sea = is_boat();
+
+	if (map != 0)
+		day = map->get_day();
+	for (int i = 0; i < k_size; i++)
+	{
+		if (m_stacks[i]->get_number() == 0)
+			continue;
+		m_stacks[i]->process_new_day(owner, in_town, this, day);
+	}
+}
+
+VA(0x006402b0, 0x2f)
+bool t_creature_array::add(t_artifact const& artifact)
+{
+	if (empty())
+		return false;
+	return get_leader().add(artifact, true);
+}
+
+VA(0x006402e0, 0x26)
+void t_creature_array::learn_spells(t_town const* town)
+{
+	for (int i = 0; i < k_size; i++)
+		m_stacks[i]->learn_spells(town);
+}
+
+VA(0x00640310, 0x9f)
+int t_creature_array::get_morale(t_town_type alignment) const
+{
+	DATA(0x00a643f8)
+	static int k_adjustments[] = { 0, -1, -2, -5 };
+
+	bool present[k_town_type_count];
+	bool undead = false;
+	int  result = 1;
+	int  i;
+
+	memset(present, 0, sizeof(present));
+	for (i = 0; i < k_size; i++)
+	{
+		if (m_stacks[i]->get_number() == 0)
+			continue;
+		present[m_stacks[i]->get_alignment()] = true;
+		if (m_stacks[i]->is_undead())
+			undead = true;
+	}
+	for (i = 0; i < k_town_type_count; i++)
+	{
+		if (present[i])
+			result += k_adjustments[get_alignment_relationship(alignment, t_town_type(i))];
+	}
+	if (undead && alignment != k_town_death)
+		result -= 2;
+	return result;
+}
+
+VA(0x006403b0, 0x2c5)
+bool t_creature_array::write(std::streambuf& stream) const
+{
+	put<unsigned short>(stream, k_version);
+	for (int i = 0; i < k_size; i++)
+	{
+		t_creature const* creature = m_stacks[i]->get_creature();
+
+		if (creature != 0)
+		{
+			put<char>(stream, 1);
+			creature->write(stream);
+			continue;
+		}
+
+		t_hero const* hero = m_stacks[i]->get_hero();
+
+		if (hero != 0)
+		{
+			put<char>(stream, 2);
+			hero->write(stream);
+			continue;
+		}
+		put<char>(stream, 0);
+	}
+	put<long>(stream, m_initial_location.row);
+	put<long>(stream, m_initial_location.column);
+	put<char>(stream, m_initial_location.level);
+	put<char>(stream, m_initial_location.on_bridge);
+	put<char>(stream, m_patrol_type);
+	put<char>(stream, m_patrol_radius);
+	put<char>(stream, m_formation);
+	put<t_ai_importance>(stream, m_importance);
+	return true;
+}
+
+VA(0x00640680, 0x405)
+bool t_creature_array::read_version(std::streambuf& stream, int version)
+{
+	if (version < 0 || version > k_version)
+		return false;
+
+	for (int i = 0; i < k_size; i++)
+	{
+		t_counted_ptr<t_creature_stack> old_stack = m_stacks[i];
+
+		switch (get<unsigned char>(stream))
+		{
+		case 0:
+			m_stacks[i] = new t_creature_stack;
+			break;
+		case 1:
+			m_stacks[i] = new t_creature;
+			break;
+		case 2:
+			m_stacks[i] = new t_hero;
+			break;
+		default:
+			return false;
+		}
+		if (!m_stacks[i]->read(stream))
+		{
+			m_stacks[i] = old_stack;
+			return false;
+		}
+	}
+	if (version >= 1)
+	{
+		m_initial_location.row = get<int>(stream);
+		m_initial_location.column = get<int>(stream);
+		m_initial_location.level = get<char>(stream);
+		m_initial_location.on_bridge = get<char>(stream) != 0;
+		m_patrol_type = t_patrol_type(get<unsigned char>(stream));
+		m_patrol_radius = get<char>(stream);
+	}
+	else
+	{
+		m_initial_location.row = -1;
+		m_initial_location.column = -1;
+		m_initial_location.level = -1;
+		m_initial_location.on_bridge = false;
+	}
+	if (version < 2)
+		m_formation = k_formation_0;
+	else
+		m_formation = t_formation_type(get<char>(stream));
+	if (version < 3)
+		m_importance = k_ai_importance_normal;
+	else
+		m_importance = get<t_ai_importance>(stream);
+	post_change();
+	return true;
+}
+
+VA(0x00640a90, 0x50)
+bool t_creature_array::read(std::streambuf& stream)
+{
+	int version = get<unsigned short>(stream);
+
+	return read_version(stream, version);
+}
+
+VA(0x00640ae0, 0x64)
+void t_creature_array::read_postplacement(t_adventure_map& map)
+{
+	if (m_initial_location.level == -1)
+		m_initial_location = get_position();
+	for (int i = 0; i < k_size; i++)
+		m_stacks[i]->read_postplacement(map);
+}
+
+namespace
+{
+	VA(0x00640b50, 0x1af)
+	t_counted_ptr<t_creature_stack> reconstruct_stack_from_map(std::streambuf& stream)
+	{
+		t_counted_ptr<t_creature_stack> result;
+
+		int kind = get<char>(stream);
+
+		switch (kind)
+		{
+		case -1:
+			result = new t_creature_stack;
+			break;
+		case 0:
+			result = new t_creature;
+			break;
+		case 1:
+			result = new t_hero;
+			break;
+		default:
+			return 0;
+		}
+		if (!result->read_from_map(stream))
+			return 0;
+		return result;
+	}
+}
+
+VA(0x00640d00, 0x18a)
+bool t_creature_array::read_from_map(std::streambuf& stream)
+{
+	int version = get<unsigned short>(stream);
+
+	if (version < 0 || version > k_map_version)
+		return false;
+
+	t_counted_ptr<t_creature_stack> stacks[k_size];
+
+	for (int i = 0; i < k_size; i++)
+	{
+		stacks[i] = reconstruct_stack_from_map(stream);
+		if (stacks[i] == 0)
+			return false;
+	}
+	std::copy(stacks, stacks + k_size, m_stacks);
+	post_change();
+	return true;
+}
+
+VA(0x00640e90, 0x1f6)
+bool t_creature_array::read_summary_from_map(std::streambuf& stream)
+{
+	int version = get<unsigned short>(stream);
+
+	if (version < 0 || version > k_map_version)
+		return false;
+
+	t_counted_ptr<t_creature_stack> stacks[k_size];
+
+	stacks[0] = reconstruct_stack_from_map(stream);
+	if (stacks[0] == 0)
+		return false;
+	for (int i = 1; i < k_size; i++)
+		stacks[i] = new t_creature_stack;
+	std::copy(stacks, stacks + k_size, m_stacks);
+	post_change();
+	return true;
+}
+
+VA(0x00641090, 0x3a)
+void t_creature_array::initialize()
+{
+	m_initial_location = get_position();
+}
+
+VA(0x006410d0, 0xfd)
+bool t_creature_array::add(t_creature_type type, int count, int index)
+{
+	t_counted_ptr<t_creature_stack> stack;
+
+	stack = new t_creature(type, count);
+	stack->process_new_day(0, false, 0, 0);
+	return add(stack, index);
+}
+
+VA(0x006411d0, 0x28)
+int t_creature_array::get_experience_value() const
+{
+	int result = 0;
+
+	for (int i = 0; i < k_size; i++)
+		result += m_stacks[i]->get_experience_value(-1);
+	return result;
+}
+
+DATA(0x00aafc60)
+static t_external_string const k_max_level_reached_multiple("max_level_reached_multiple.misc");
+
+// Evidence: in the original the first loop keeps the hero in ESI and the weights in EDI, and the loop that collects the
+// heroes counts bytes instead of moving a pointer. The debug build passes the map, the player and the window to
+// t_hero::add_experience, and calls the same functions in the same order as this source.
+VA(0x00641310, 0x511)
+void t_creature_array::add_experience(int experience, t_adventure_frame* frame, bool equally)
+{
+	int weights[k_size];
+	int total_weight = 0;
+	int i;
+
+	for (i = 0; i < k_size; i++)
+	{
+		t_hero* hero = m_stacks[i]->get_hero();
+
+		if (hero != 0 && !hero->is_dead())
+		{
+			if (equally)
+				weights[i] = 1;
+			else
+				weights[i] = hero->get_level() + 2;
+			total_weight += weights[i];
+		}
+		else
+			weights[i] = 0;
+	}
+	if (total_weight == 0)
+		return;
+
+	bool      any_at_limit = false;
+	t_player* owner = get_owner();
+	bool      at_limit[k_size];
+	int       gains[k_size];
+	t_hero*   heroes[k_size];
+
+	memset(at_limit, 0, sizeof(at_limit));
+	memset(gains, 0, sizeof(gains));
+	for (i = 0; i < k_size; i++)
+		heroes[i] = (*this)[i].get_hero();
+
+	bool again = true;
+
+	while (experience > 0 && again)
+	{
+		int weight_left = total_weight;
+
+		for (i = 0; i < k_size; i++)
+		{
+			if (heroes[i] != 0 && !heroes[i]->is_dead() && !at_limit[i])
+			{
+				int gain = float(weights[i]) * experience / weight_left + 0.5;
+
+				experience -= gain;
+				gains[i] += gain;
+				weight_left -= weights[i];
+			}
+		}
+		if (owner != 0 && owner->has_max_level())
+		{
+			again = false;
+			for (i = 0; i < k_size; i++)
+			{
+				if (heroes[i] != 0 && !heroes[i]->is_dead() && !at_limit[i])
+				{
+					int limit = t_hero::get_experience(owner->get_max_level());
+					int new_experience = heroes[i]->get_experience() + gains[i];
+
+					if (new_experience > limit)
+					{
+						experience += new_experience - limit;
+						at_limit[i] = true;
+						any_at_limit = true;
+						gains[i] = limit - heroes[i]->get_experience();
+						total_weight -= weights[i];
+						again = true;
+					}
+				}
+			}
+		}
+	}
+
+	for (i = 0; i < k_size; i++)
+	{
+		if (heroes[i] != 0)
+			heroes[i]->add_experience(gains[i], get_map(), owner, frame);
+	}
+
+	if (any_at_limit && !get_owner()->is_computer())
+	{
+		std::vector<t_hero*> limited_heroes;
+
+		for (i = 0; i < k_size; i++)
+		{
+			if (at_limit[i] && !heroes[i]->get_max_experience_flag())
+			{
+				limited_heroes.push_back(heroes[i]);
+				heroes[i]->set_max_experience_flag();
+			}
+		}
+		if (limited_heroes.size() != 0)
+		{
+			t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(frame);
+
+			dialog->add_experience_icon();
+
+			std::string text;
+
+			if (limited_heroes.size() == 1)
+				text = replace_keywords(k_max_level_reached, limited_heroes[0]);
+			else
+				text = replace_keywords(k_max_level_reached_multiple, limited_heroes);
+			dialog->set_text(text, k_justify_center);
+			dialog->add_ok_button();
+			dialog->set_title(k_max_level_reached_title);
+			dialog->open(false);
+			dialog->run_modal(false);
+		}
+	}
+}
+
+VA(0x00641830, 0x135)
+void t_creature_array::consolidate()
+{
+	t_counted_ptr<t_creature_stack> stack;
+
+	for (int i = 1; i < k_size; i++)
+	{
+		stack = m_stacks[i];
+		if (stack->get_number() == 0)
+			continue;
+		if (stack->get_creature_type() == k_creature_none)
+			continue;
+		for (int j = 0; j < i; j++)
+		{
+			if (m_stacks[j]->get_creature_type() == stack->get_creature_type())
+			{
+				m_stacks[j]->get_creature()->add(*stack->get_creature());
+				clear(i);
+				break;
+			}
+		}
+	}
+	post_change();
+}
+
+VA(0x00641970, 0xe9)
+bool can_combine(t_creature_array const& left, t_creature_array const& right)
+{
+	std::bitset<k_creature_count> types;
+	int                           hero_count = 0;
+
+	types.reset();
+	for (int i = 0; i < 2; i++)
+	{
+		t_creature_array const& army = i == 0 ? left : right;
+
+		for (int j = 0; j < t_creature_array::k_size; j++)
+		{
+			t_creature_stack const& stack = army[j];
+
+			if (stack.get_number() == 0)
+				continue;
+			if (stack.get_hero() != 0)
+			{
+				hero_count++;
+				continue;
+			}
+
+			t_creature_type type = stack.get_creature_type();
+
+			if (type != k_creature_none)
+				types.set(type);
+		}
+	}
+	return types.count() + hero_count <= t_creature_array::k_size;
+}
+
+VA(0x00641a60, 0x4d)
+bool t_creature_array::preplacement(t_adventure_map& map, int player_number, t_player* player)
+{
+	bool result = false;
+
+	for (int i = 0; i < k_size; i++)
+	{
+		if (m_stacks[i]->preplacement(map, player_number, player) || result)
+			result = true;
+	}
+	return result;
+}
+
+// Retail bug: the formations are not exchanged.
+VA(0x00641ab0, 0xd0)
+void t_creature_array::swap(t_creature_array& other)
+{
+	std::swap(m_initial_location, other.m_initial_location);
+	std::swap(m_patrol_type, other.m_patrol_type);
+	std::swap(m_patrol_radius, other.m_patrol_radius);
+	std::swap(m_ai_data_cache, other.m_ai_data_cache);
+	std::swap(m_importance, other.m_importance);
+	std::swap_ranges(m_stacks, m_stacks + k_size, other.m_stacks);
+	post_change();
+	other.post_change();
+}
+
+VA(0x00641b80, 0x48)
+void t_creature_array::swap_creatures(t_creature_array& other)
+{
+	std::swap_ranges(m_stacks, m_stacks + k_size, other.m_stacks);
+	post_change();
+	other.post_change();
+}
+
+// Dead in retail (never called):
+t_skill_mastery t_creature_array::get_skill(t_skill_type skill, t_hero** hero) const
+{
+	t_skill_mastery result = k_mastery_none;
+
+	if (hero != 0)
+		*hero = 0;
+	for (int i = 0; i < k_size; i++)
+	{
+		if (m_stacks[i]->get_number() == 0 || m_stacks[i]->is_dead())
+			continue;
+
+		t_skill_mastery mastery = m_stacks[i]->get_skill(skill);
+
+		if (mastery > result)
+		{
+			result = mastery;
+			if (hero != 0)
+				*hero = const_cast<t_hero*>(m_stacks[i]->get_hero());
+		}
+	}
+	return result;
+}
+
+VA(0x00641bd0, 0x96)
+t_hero const* t_creature_array::get_most_powerful_skill_const(t_skill_type skill) const
+{
+	t_hero const* result = 0;
+	int           best_power = 0;
+
+	for (int i = 0; i < k_size; i++)
+	{
+		t_hero const* hero = m_stacks[i]->get_hero();
+
+		if (hero != 0 && hero->get_number() != 0 && !hero->is_dead() && hero->get_wounds() < hero->get_hit_points())
+		{
+			int power = hero->get_skill_power(skill);
+
+			if (power > best_power)
+			{
+				result = hero;
+				best_power = power;
+			}
+		}
+	}
+	return result;
+}
+
+VA(0x00641c70, 0x1f)
+int t_creature_array::get_most_powerful_skill_power(t_skill_type skill) const
+{
+	t_hero const* hero = get_most_powerful_skill(skill);
+
+	if (hero == 0)
+		return 0;
+	return hero->get_skill_power(skill);
+}
+
+VA(0x00641c90, 0x2e)
+void t_creature_array::add_bonus(t_stat_type stat, int amount)
+{
+	for (int i = 0; i < k_size; i++)
+	{
+		if (m_stacks[i] != 0)
+			m_stacks[i]->add_temp_bonus(stat, amount);
+	}
+}
+
+VA(0x00641cc0, 0x36)
+int t_creature_array::get_recruitment_discount() const
+{
+	int result = 0;
+
+	for (int i = 0; i < k_size; i++)
+	{
+		t_hero const* hero = m_stacks[i]->get_hero();
+
+		if (hero == 0)
+			continue;
+
+		int discount = get_artifact_recruitment_discount(*hero);
+
+		if (result < discount)
+			result = discount;
+	}
+	return result;
+}
+
+VA(0x00641d00, 0x35)
+bool t_creature_array::has_seamans_hat() const
+{
+	for (int i = 0; i < k_size; i++)
+	{
+		t_hero const* hero = m_stacks[i]->get_hero();
+
+		if (hero == 0)
+			continue;
+		if (::has_seamans_hat(*hero))
+			return true;
+	}
+	return false;
+}
+
+VA(0x00641d40, 0xc9)
+void t_creature_array::change_movement(int amount)
+{
+	bool  at_sea = is_boat();
+	float bonus = get_move_bonus(at_sea);
+	float multiplier = get_move_multiplier(at_sea);
+	float fastest_movement = get_fastest_raw_move();
+
+	for (int i = 0; i < k_size; i++)
+	{
+		t_creature_stack& stack = *m_stacks[i];
+
+		if (stack.get_number() == 0 || stack.is_dead())
+			continue;
+
+		float modifier = stack.get_adventure_movement_modifier(bonus, multiplier, fastest_movement);
+
+		stack.change_raw_adventure_movement(amount / modifier);
+	}
+}
+
+VA(0x00641e10, 0xc4)
+int t_creature_array::get_movement(bool at_sea) const
+{
+	float bonus = get_move_bonus(at_sea);
+	float multiplier = get_move_multiplier(at_sea);
+	float fastest_movement = get_fastest_raw_move();
+	bool  first = true;
+	int   result = 0;
+
+	for (int i = 0; i < k_size; i++)
+	{
+		t_creature_stack const& stack = *m_stacks[i];
+
+		if (stack.get_number() == 0 || m_stacks[i]->is_dead())
+			continue;
+
+		float modifier = stack.get_adventure_movement_modifier(bonus, multiplier, fastest_movement);
+		int   movement = stack.get_raw_adventure_movement_left() * modifier + 0.5;
+
+		if (first || result > movement)
+			result = movement;
+		first = false;
+	}
+	return result;
+}
+
+VA(0x00641ee0, 0xd4)
+int t_creature_array::get_max_movement(bool at_sea) const
+{
+	float bonus = get_move_bonus(at_sea);
+	float multiplier = get_move_multiplier(at_sea);
+	float fastest_movement = get_fastest_raw_move();
+	bool  first = true;
+	int   result = 0;
+
+	for (int i = 0; i < k_size; i++)
+	{
+		t_creature_stack const& stack = *m_stacks[i];
+
+		if (stack.get_number() == 0 || m_stacks[i]->is_dead())
+			continue;
+
+		float modifier = stack.get_adventure_movement_modifier(bonus, multiplier, fastest_movement);
+		int   movement = stack.get_raw_adventure_movement() * modifier + 0.5;
+
+		if (first || result > movement)
+			result = movement;
+		first = false;
+	}
+	return result;
+}
+
+VA(0x00641fc0, 0x8e)
+bool t_creature_array::add_move_bonus(int amount, t_qualified_adv_object_type const& source, int time)
+{
+	bool result = false;
+
+	for (int i = 0; i < k_size; i++)
+	{
+		t_creature_stack& stack = *m_stacks[i];
+
+		if (stack.get_number() == 0)
+			continue;
+		if (stack.get_bonus_time(source) == 0)
+			stack.change_raw_adventure_movement(amount);
+		if (stack.add_timed_bonus(k_stat_adventure_movement, amount, source, time))
+			result = true;
+	}
+	return result;
+}
+
+VA(0x00642050, 0x54)
+int t_creature_array::get_shortest_bonus(t_qualified_adv_object_type const& source) const
+{
+	int  result = 0;
+	bool found = false;
+
+	for (int i = 0; i < k_size; i++)
+	{
+		t_creature_stack const& stack = *m_stacks[i];
+
+		if (stack.get_number() == 0)
+			continue;
+
+		int time = stack.get_bonus_time(source);
+
+		if (found && time > result)
+			continue;
+		result = time;
+		found = true;
+	}
+	return result;
+}
+
+void t_creature_array::post_change()
+{
+}
+
+VA(0x006420b0, 0x36)
+void t_creature_array::visit_town(t_abstract_town* town)
+{
+	for (int i = 0; i < k_size; i++)
+	{
+		t_hero* hero = m_stacks[i]->get_hero();
+
+		if (hero != 0)
+			hero->visit_town(town, *this);
+	}
+}
+
+VA(0x006420f0, 0xa)
+void t_creature_array::set_patrol_radius(signed char radius)
+{
+	m_patrol_radius = radius;
+}
+
+VA(0x00642100, 0xa)
+void t_creature_array::set_patrol_type(t_patrol_type type)
+{
+	m_patrol_type = type;
+}
+
+VA(0x00642110, 0x45)
+bool t_creature_array::is_in_patrol_radius(t_adv_map_point const& point) const
+{
+	if (m_patrol_radius != -1)
+	{
+		int rows = point.row - m_initial_location.row;
+		int columns = point.column - m_initial_location.column;
+
+		return rows * rows + columns * columns <= m_patrol_radius * m_patrol_radius;
+	}
+	return true;
+}
+
+VA(0x00642160, 0x69)
+float t_creature_array::ai_value() const
+{
+	float modifier = ai_bonus_for_generalship_skills(this, false) + 1.0f;
+	float result = 0;
+
+	for (int i = 0; i < k_size; i++)
+	{
+		t_creature_stack const& stack = *m_stacks[i];
+		float                   value = stack.ai_value(this);
+
+		if (stack.get_creature() != 0)
+			value *= modifier;
+		result += value;
+	}
+	return result;
+}
+
+VA(0x006421d0, 0x82)
+float t_creature_array::ai_value_including_dead() const
+{
+	float modifier = ai_bonus_for_generalship_skills(this, true) + 1.0f;
+	float result = 0;
+
+	for (int i = 0; i < k_size; i++)
+	{
+		t_creature_stack const& stack = *m_stacks[i];
+		t_hero const*           hero = stack.get_hero();
+		float                   value;
+
+		if (hero == 0)
+			value = stack.ai_value(this);
+		else
+			value = hero->ai_value_including_dead();
+		if (stack.get_creature() != 0)
+			value *= modifier;
+		result += value;
+	}
+	return result;
+}
+
+VA(0x00642260, 0x60)
+float t_creature_array::ai_value_creatures(bool unknown) const
+{
+	float modifier = ai_bonus_for_generalship_skills(this, false) + 1.0f;
+	float result = 0;
+
+	for (int i = 0; i < k_size; i++)
+	{
+		t_creature_stack const& stack = *m_stacks[i];
+
+		if (stack.get_creature() != 0)
+			result += stack.ai_value() * modifier;
+	}
+	return result;
+}
+
+VA(0x006422c0, 0x8d)
+t_creature_stack const* t_creature_array::ai_get_most_powerful(float& best, float& total) const
+{
+	float                   modifier = ai_bonus_for_generalship_skills(this, false) + 1.0f;
+	t_creature_stack const* result = 0;
+
+	total = 0;
+	best = 0;
+	for (int i = 0; i < k_size; i++)
+	{
+		t_creature_stack const& stack = *m_stacks[i];
+		float                   value = stack.ai_value();
+
+		if (stack.get_creature() != 0)
+			value *= modifier;
+		if (best < value)
+		{
+			best = value;
+			result = &stack;
+		}
+		total += value;
+	}
+	return result;
+}
+
+VA(0x00642350, 0x26)
+int t_creature_array::compute_scouting_range() const
+{
+	int result = 0;
+
+	for (int i = 0; i < k_size; i++)
+	{
+		int range = m_stacks[i]->compute_scouting_range();
+
+		if (range > result)
+			result = range;
+	}
+	return result;
+}
+
+// Dead in retail (never called):
+bool t_creature_array::is_full_army() const
+{
+	for (int i = 0; i < k_size; i++)
+	{
+		if (m_stacks[i]->get_number() == 0)
+			return false;
+	}
+	return true;
+}
+
+VA(0x00642380, 0x80)
+void t_creature_array::ai_start_turn()
+{
+	m_ai_data_cache->start_turn();
+	for (int i = 0; i < k_size; i++)
+		m_stacks[i]->ai_start_turn();
+}
+
+VA(0x00642400, 0x4)
+t_adv_map_point const& t_creature_array::get_initial_location() const
+{
+	return m_initial_location;
+}
+
+t_ai_army_data_cache* t_creature_array::get_ai_data_cache() const
+{
+	return m_ai_data_cache.get();
+}
+
+VA(0x00642410, 0x75)
+void t_creature_array::set_ai_data_cache(t_counted_ptr<t_ai_army_data_cache> cache)
+{
+	m_ai_data_cache = cache;
+}
+
+VA(0x00642490, 0x20)
+void t_creature_array::set_initial_location(t_adv_map_point const& location)
+{
+	m_initial_location = location;
+}
+
+VA(0x006424b0, 0x189)
+void t_creature_array::copy_extra_properties(t_creature_array const& other)
+{
+	m_initial_location = other.m_initial_location;
+	m_patrol_type = other.m_patrol_type;
+	m_patrol_radius = other.m_patrol_radius;
+	m_importance = other.m_importance;
+	*m_ai_data_cache = *other.m_ai_data_cache;
+}
+
+VA(0x00642640, 0x36)
+void t_creature_array::on_begin_turn()
+{
+	t_player* owner = get_owner();
+
+	for (int i = 0; i < k_size; i++)
+		m_stacks[i]->on_begin_turn(owner, this);
+}
+
+VA(0x00642680, 0x36)
+void t_creature_array::on_end_turn()
+{
+	t_player* owner = get_owner();
+
+	for (int i = 0; i < k_size; i++)
+		m_stacks[i]->on_end_turn(owner, this);
+}
+
+t_creature_array* t_creature_array::get_creature_array()
+{
+	return this;
+}
+
+VA(0x006426c0, 0x73)
+float t_creature_array::get_movement_modifier(t_creature_stack const& stack, bool at_sea) const
+{
+	float bonus = get_move_bonus(at_sea);
+	float multiplier = get_move_multiplier(at_sea);
+	float fastest_movement = 0;
+
+	if (stack.get_hero() != 0)
+		fastest_movement = get_fastest_raw_move();
+	return stack.get_adventure_movement_modifier(bonus, multiplier, fastest_movement);
+}
+
+VA(0x00642740, 0x8e)
+int t_creature_array::get_move_bonus(bool at_sea) const
+{
+	int result = 0;
+
+	for (int i = 0; i < k_size; i++)
+	{
+		int bonus = m_stacks[i]->get_army_move_bonus(at_sea);
+
+		if (result < bonus)
+			result = bonus;
+	}
+	if (at_sea && get_map() != 0)
+	{
+		if (get_map()->get_team_lighthouse_count(get_owner_number()) > 0)
+			result += 1000;
+	}
+	return result;
+}
+
+VA(0x006427d0, 0x50)
+float t_creature_array::get_move_multiplier(bool at_sea) const
+{
+	if (at_sea)
+		return 0;
+
+	float result = 1.0f;
+
+	for (int i = 0; i < k_size; i++)
+	{
+		float multiplier = m_stacks[i]->get_army_move_multiplier(at_sea);
+
+		if (result < multiplier)
+			result = multiplier;
+	}
+	return result;
+}
+
+VA(0x00642820, 0x37)
+bool t_creature_array::is_alive() const
+{
+	for (int i = 0; i < k_size; i++)
+	{
+		if (m_stacks[i]->get_number() > 0 && !m_stacks[i]->is_dead())
+			return true;
+	}
+	return false;
+}
+
+VA(0x00642860, 0x36)
+t_skill_mastery t_creature_array::get_anti_stealth_level() const
+{
+	t_skill_mastery result = k_mastery_none;
+
+	for (int i = 0; i < k_size; i++)
+	{
+		if (m_stacks[i]->get_number() <= 0)
+			continue;
+
+		t_skill_mastery level = m_stacks[i]->get_anti_stealth_level();
+
+		if (result < level)
+			result = level;
+	}
+	return result;
+}
+
+VA(0x006428a0, 0x6a)
+t_skill_mastery t_creature_array::get_stealth_level() const
+{
+	t_skill_mastery result = k_mastery_grandmaster;
+	bool            found = false;
+
+	for (int i = 0; i < k_size; i++)
+	{
+		t_creature_stack const& stack = *m_stacks[i];
+
+		if (stack.get_number() <= 0 || stack.is_dead())
+			continue;
+		found = true;
+
+		t_skill_mastery level = stack.get_stealth_level();
+
+		if (result > level)
+			result = level;
+	}
+	if (!found)
+		return k_mastery_none;
+	return result;
+}
+
+void t_creature_array::set_in_combat(bool in_combat)
+{
+}
+
+VA(0x00642910, 0x5f)
+bool t_creature_array::is_aquatic() const
+{
+	if (get_owner() != 0)
+		return false;
+
+	bool result = false;
+
+	for (int i = 0; i < k_size; i++)
+	{
+		if (m_stacks[i]->get_const_hero() != 0)
+			return false;
+
+		t_creature_type type = m_stacks[i]->get_creature_type();
+
+		if (type == k_creature_none)
+			continue;
+		if (type != k_creature_sea_monster && type != k_creature_mermaid)
+			return false;
+		result = true;
+	}
+	return result;
+}
+
+VA(0x00642970, 0xf0)
+void t_creature_array::check_hero_levels(bool show_dialogs)
+{
+	for (int i = 0; i < k_size; i++)
+	{
+		t_hero* hero = m_stacks[i]->get_hero();
+
+		if (hero != 0)
+		{
+			t_adventure_frame* frame = show_dialogs ? get_adventure_frame() : 0;
+
+			hero->check_level(*get_map(), frame, get_owner());
+			if (show_dialogs && get_owner() != 0 && !get_owner()->is_computer())
+				hero->update_class(get_owner());
+			else
+				hero->update_class();
+		}
+	}
+}
+
+DATA(0x00984aa8)
+static int const k_ranged_slots[] = { 3, 1, 5 };
+DATA(0x00984ab4)
+static int const k_melee_slots[] = { 2, 4, 0, 6 };
+
+static int choose_slot(t_creature_array const& army, t_creature_type type, int const* slots, int count);
+
+VA(0x00642a60, 0x8d)
+void add_start_creature(t_creature_array& army, t_town_type town, t_town_building building)
+{
+	t_creature_type          type = get_traits(town, building).creature;
+	t_creature_traits const& traits = get_traits(type);
+	int                      count = traits.growth;
+	int                      slot;
+
+	if (traits.has_ability(k_ability_ranged))
+	{
+		slot = choose_slot(army, type, k_ranged_slots, 3);
+		if (slot < 0)
+			slot = choose_slot(army, type, k_melee_slots, 4);
+	}
+	else
+	{
+		slot = choose_slot(army, type, k_melee_slots, 4);
+		if (slot < 0)
+			slot = choose_slot(army, type, k_ranged_slots, 3);
+	}
+	if (slot >= 0)
+		army.add(type, count, slot);
+}
+
+//VA(0x00642af0, 0x46)
+static int choose_slot(t_creature_array const& army, t_creature_type type, int const* slots, int count)
+{
+	for (int i = 0; i < count; i++)
+	{
+		if (army[slots[i]].can_add(type))
+			return slots[i];
+	}
+	return -1;
+}

@@ -271,6 +271,7 @@ static void __cdecl onExitCopied(Registers *r)
 /* ---- the events of the register allocator --------------------------------------------------------------------- */
 
 #define RECORD_HANDLE(r) DWORD_AT(r, 0x1c)
+#define CALL 0x184                              /* opcode */
 
 /* A set: chunks of first member, next chunk, 32 bits. */
 static void members(const Byte *set)
@@ -516,6 +517,38 @@ static void __cdecl onInstruction(Registers *r)
     fprintf(registers, "\n");
 }
 
+/* An operand of an expression: its rank, what it is, the number of its symbol, a name. `v` is a variable or parameter,
+ * `a` the address of one, `c` the result of a call, with the function, `-` something else. */
+static void ranked(const Byte *t)
+{
+    const Byte *symbol = t[8] >= 1 && t[8] <= 3 ? *(Byte **)(t + 0x14) : 0, *made;
+    const char *name;
+    char what = '-';
+    if (symbol && (symbol[4] == 4 || symbol[4] == 5))
+        what = t[8] == 3 ? 'a' : 'v';
+    else if (symbol && symbol[4] == 3 && (made = *(Byte **)(symbol + 0x14)) != 0 && !IsBadReadPtr(made, 0x1c)
+             && (SHORT_AT(made, 4) & 0xffff) == CALL && (made = *(Byte **)(made + 0x18)) != 0 && !IsBadReadPtr(made, 0x18)
+             && made[8] == 4 && !IsBadReadPtr(*(Byte **)(made + 0x14), 0x2c)) {
+        symbol = *(Byte **)(made + 0x14);
+        what = 'c';
+    }
+    name = what == 'c' ? *(char **)(symbol + 0x18) : what != '-' && *(Byte **)symbol ? *(char **)(*(Byte **)symbol + 0x18) : 0;
+    fprintf(registers, "\t%lx\t%c\t%lu\t%s", DWORD_AT(t, 0x0c), what,
+            what == '-' ? 0 : DWORD_AT(symbol, what == 'c' ? 0x28 : 0x1c), name ? name : "");
+}
+
+/* The step EBX of an expression is made. Of two operands the one with the larger rank is evaluated first. */
+static void __cdecl onOperands(Registers *r)
+{
+    const Byte *t = (Byte *)r->ebx, *first = *(Byte **)(t + 0x18);
+    if (!first || !NEXT(first) || NEXT(NEXT(first))) return;
+    here();
+    fprintf(registers, "pair\t%u\t%x", SHORT_AT(t, 0x10) & 0xffff, SHORT_AT(t, 4) & 0xffff);
+    ranked(first);
+    ranked(NEXT(first));
+    fprintf(registers, "\n");
+}
+
 /* ---- hooks --------------------------------------------------------------------------------------------------- */
 
 typedef struct {
@@ -569,6 +602,7 @@ static const Hook registerHooks[] = {
     {HOOK_assignStackBins, onStackValues},
     {HOOK_stackBinsReady, onBins},
     {HOOK_instructionWritten, onInstruction},
+    {HOOK_operandsEvaluated, onOperands},
 };
 
 static void relative(Byte *at, Byte opcode, const Byte *to)

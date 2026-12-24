@@ -3,6 +3,7 @@
 #include "creature_traits.h"
 
 #include <algorithm>
+#include <assert.h>
 #include <ctype.h>
 #include <stdlib.h>
 
@@ -305,12 +306,6 @@ t_creature_traits const& get_traits(t_creature_type type)
 	return s_creature_traits[type];
 }
 
-static void set_expansion(t_creature_traits& traits, int expansion, bool enabled)
-{
-	traits.enabled = enabled;
-	traits.expansion = expansion;
-}
-
 VA(0x006555c0, 0x9cf)
 static void read_traits()
 {
@@ -379,17 +374,27 @@ static void read_traits()
 
 	enabled = get_installed_expansion() >= 1;
 	for (i = 0; i < k_gathering_storm_count; i++)
-		set_expansion(s_creature_traits[k_gathering_storm_creatures[i]], 1, enabled);
+	{
+		t_creature_traits& traits = s_creature_traits[k_gathering_storm_creatures[i]];
+
+		traits.enabled = enabled;
+		traits.expansion = 1;
+	}
 	enabled = get_installed_expansion() >= 2;
 	for (i = 0; i < k_winds_of_war_count; i++)
-		set_expansion(s_creature_traits[k_winds_of_war_creatures[i]], 2, enabled);
+	{
+		t_creature_traits& traits = s_creature_traits[k_winds_of_war_creatures[i]];
+
+		traits.enabled = enabled;
+		traits.expansion = 2;
+	}
 	set_creature_dwellings();
 	set_portraits();
 	set_abilities();
 }
 
-// Evidence: the vector assignment asks for the capacity first and then for the size in the original, ours the other
-// way. The statements are those of the debug build (equal size and call offsets).
+// Evidence: 99.80%, and the debug build has the same size and the same seven calls. In the vector's assignment the original
+// asks for capacity() before size(); a hash decides that (docs/matching/README.md, The precompiled header).
 VA(0x00655f90, 0x18f)
 static void set_abilities()
 {

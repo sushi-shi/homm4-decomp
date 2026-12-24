@@ -5,10 +5,12 @@
 #define HERO_H
 
 #include <bitset>
+#include <vector>
 
 #include "artifact.h"
 #include "creature_stack.h"
 #include "script_context.h"
+#include "skill.h"
 
 // The scripts of a hero that something other than time starts. The names are ours; what the first is for is not known.
 enum t_hero_scriptable_event
@@ -18,9 +20,15 @@ enum t_hero_scriptable_event
 	k_hero_event_battle_won
 };
 
+class t_abstract_town;
 class t_adventure_frame;
 class t_artifact_effect_visitor;
+class t_external_string;
 struct t_skill;
+
+// When a hero has all the experience that a map allows.
+extern t_external_string const k_max_level_reached;
+extern t_external_string const k_max_level_reached_title;
 
 // The names are ours.
 enum t_gender
@@ -32,6 +40,8 @@ enum t_gender
 class t_hero : public t_stack_with_backpack
 {
 public:
+	t_hero();
+
 	virtual ~t_hero();
 
 	virtual float ai_value_including_dead() const;
@@ -51,9 +61,13 @@ public:
 	{
 		m_book_spells.set(spell);
 	}
-	void add_experience(int experience)
+	// With a player and a map the hero may choose skills for the levels that it reaches.
+	void add_experience(int experience, t_adventure_map const* map = 0, t_player* player = 0,
+	                    t_adventure_frame* frame = 0)
 	{
 		m_experience += experience;
+		if (frame != 0 && player != 0 && map != 0)
+			check_level(*map, frame, player);
 	}
 	int  add_experience_level(); // returns the experience that the hero got for it
 	void add_scroll_spell(t_spell spell)
@@ -62,7 +76,25 @@ public:
 	}
 	bool can_learn(t_skill const& skill) const;
 	void check_level(t_adventure_map const& map, t_adventure_frame* frame, t_player* player);
-	void execute_script(t_hero_scriptable_event event, t_script_context_hero const& context);
+	static int get_experience(int level); // that a hero of the level has
+	int        get_experience() const
+	{
+		return m_experience;
+	}
+	bool get_max_experience_flag() const
+	{
+		return m_max_experience_flag;
+	}
+	void set_max_experience_flag()
+	{
+		m_max_experience_flag = true;
+	}
+	int                  get_skill_power(t_skill_type skill) const;
+	std::vector<t_skill> get_skills() const;
+	bool                 update_class();
+	bool                 update_class(t_player* player); // tells the player about it
+	void                 visit_town(t_abstract_town* town, t_creature_array const& army);
+	void                 execute_script(t_hero_scriptable_event event, t_script_context_hero const& context);
 
 	bool in_spellbook(t_spell spell) const
 	{
@@ -112,14 +144,15 @@ private:
 	t_gender                   m_gender;
 	char                       m_unknown_638[0x68];
 	int                        m_level;
-	char                       m_unknown_6a4[0x34];
+	bool                       m_max_experience_flag; // the player knows that the hero has all the experience of the map
+	char                       m_unknown_6a5[0x33];
 	std::bitset<k_spell_count> m_scroll_spells; // from the scrolls among the artifacts
 	char                       m_unknown_6f0[0x90];
 	std::bitset<k_spell_count> m_known_spells;
 	int                        m_spell_points;
 	char                       m_unknown_79c[0x38];
 	bool                       m_uses_spellcaster_model;
-	char                       m_unknown_7d5[0x17];
+	char                       m_unknown_7d5[0x1b];
 };
 
 #endif

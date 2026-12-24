@@ -58,8 +58,8 @@ class t_ownable_timed_event : public t_timed_event, public t_ownable_event
 {
 public:
 	t_ownable_timed_event()
+		: m_has_executed(false)
 	{
-		m_has_executed = false;
 	}
 
 	void clear_execution_flag()
@@ -100,8 +100,8 @@ class t_ownable_continuous_event : public t_continuous_event, public t_ownable_e
 {
 public:
 	t_ownable_continuous_event()
+		: m_run_only_during_owners_turn(true)
 	{
-		m_run_only_during_owners_turn = false;
 	}
 
 	bool get_run_only_during_owners_turn() const

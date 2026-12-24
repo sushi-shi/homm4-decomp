@@ -1226,10 +1226,11 @@ int t_adv_object_type_properties::get_subtype_value(std::string const& keyword) 
 VA(0x00465b00, 0x5e)
 t_adv_object_type_properties const& get_adv_object_type_properties(t_adv_object_type type)
 {
+	assert(type >= 0 && type < k_adv_object_type_count);
+
 	DATA(0x00a8f55c)
 	static t_properties_array const& properties = get_properties_array();
 
-	assert(type >= 0 && type < k_adv_object_type_count);
 	return properties[type];
 }
 

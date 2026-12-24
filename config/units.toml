@@ -1558,7 +1558,6 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "ai_value"
 source = "src/game/ai_value.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
-||||||| bf8c2e5
 
 
 [[unit]]

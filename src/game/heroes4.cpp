@@ -139,10 +139,10 @@ unsigned long t_game::idle()
 }
 
 DATA(0x00abd7b8) static t_external_string const k_text_access_cheat_menu("access_cheat_menu.cheats");
-DATA(0x00abd7a0) static t_external_string const k_text_intro_movie("intro movie");
+DATA(0x00abd7a0) extern t_external_string const k_text_intro_movie("intro movie");
 DATA(0x00abd788) extern t_external_string const k_text_cinematic_sound_track("intro movie sound track");
-DATA(0x00abd770) static t_external_string const k_text_storm_intro_movie("storm intro movie");
-DATA(0x00abd758) static t_external_string const k_text_wow_intro_movie("wow intro movie");
+DATA(0x00abd770) extern t_external_string const k_text_storm_intro_movie("storm intro movie");
+DATA(0x00abd758) extern t_external_string const k_text_wow_intro_movie("wow intro movie");
 DATA(0x00abd740) static t_external_string const k_text_missing_components("missing_components");
 DATA(0x00abd728) static t_external_string const k_text_missing_x2_components("missing_x2_components");
 DATA(0x00abd710) static t_external_string const k_text_prerelease_register("prerelease_register.misc"); // not used

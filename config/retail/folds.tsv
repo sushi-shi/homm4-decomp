@@ -3357,3 +3357,7 @@ rva	name	reason
 0x7e66d0	??0t_combat_escape_data@@QAE@XZ	equal bodies and references; the copy that was kept stands in -
 0x7e6740	?find_towns@t_combat_escape_data@@QAEXPAVt_adventure_map@@PBQAVt_creature_array@@ABUt_adv_map_point@@PBVt_town@@PBVt_ownable_garrisonable_adv_object@@@Z	equal bodies and references; the copy that was kept stands in -
 0x7e7310	?write@t_combat_escape_data@@QBE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	equal bodies and references; the copy that was kept stands in -
+0x198f0	??0?$t_counted_const_ptr@Vt_carryover_data@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in -
+0x3f31a0	??0?$t_counted_const_ptr@Vt_carryover_data@@@@QAE@ABV0@@Z	equal bodies and references; the copy that was kept stands in -
+0x3f31a0	??0?$t_counted_const_ptr@Vt_carryover_data@@@@QAE@ABV?$t_counted_ptr@Vt_carryover_data@@@@@Z	equal bodies and references; the copy that was kept stands in -
+0x7a010	??1?$t_counted_const_ptr@Vt_carryover_data@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai

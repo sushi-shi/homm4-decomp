@@ -1265,7 +1265,7 @@ VA(0x004d12d0, 0xca8)
 bool t_adventure_map::read_from_map(std::streambuf& stream, t_campaign_file_ref const& campaign, int map_number,
                                     bool is_multi_scenario, bool can_choose_position, t_progress_handler* handler,
                                     t_player_setup const* setups, t_difficulty difficulty, int unknown_9f8,
-                                    t_counted_ptr<t_carryover_data> carryover_data, bool guards_can_move,
+                                    t_counted_const_ptr<t_carryover_data> carryover_data, bool guards_can_move,
                                     bool unknown_618)
 {
 	t_map_header header;
@@ -5951,7 +5951,7 @@ bool t_adventure_map::has_empty_boat(t_player const& player)
 }
 
 VA(0x004e5990, 0x20)
-t_counted_ptr<t_carryover_data> t_adventure_map::get_carry_in_data()
+t_counted_const_ptr<t_carryover_data> t_adventure_map::get_carry_in_data()
 {
 	return m_carry_in_data;
 }

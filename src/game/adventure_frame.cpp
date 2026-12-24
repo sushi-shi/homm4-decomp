@@ -823,7 +823,7 @@ void t_adventure_frame::new_scenario()
 }
 
 DATA(0x00a98b58)
-static t_external_string const k_text_new_campaigns[k_expansion_version_count] = {
+extern t_external_string const k_text_new_campaigns[k_expansion_version_count] = {
 	t_external_string("storm_new_campaign_original"),
 	t_external_string("storm_new_campaign_storm"),
 	t_external_string("new_campaign_x2"),

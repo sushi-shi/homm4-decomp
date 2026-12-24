@@ -56,7 +56,7 @@ rva	kind	unit	name
 0x9a780	function	-	??_Et_adventure_events_destroy_caravan@@W7AEPAXI@Z
 0x9e2c0	function	-	??_Gt_adventure_event_update_caravan@@UAEPAXI@Z
 0x9e9f0	function	-	??_Et_adventure_event_update_caravan@@W7AEPAXI@Z
-0xa46a0	function	adventure_frame	??1t_timed_callback@@UAE@XZ
+0xa46a0	function	-	??1t_timed_callback@@UAE@XZ
 0xa4760	function	-	??1?$map@KV?$list@V?$t_counted_ptr@Vt_network_message@@@@V?$allocator@V?$t_counted_ptr@Vt_network_message@@@@@std@@@std@@U?$less@K@2@V?$allocator@V?$list@V?$t_counted_ptr@Vt_network_message@@@@V?$allocator@V?$t_counted_ptr@Vt_network_message@@@@@std@@@std@@@2@@std@@QAE@XZ
 0xa8ef0	function	-	?get_saved_combat@t_adventure_map@@QBE?AV?$t_counted_ptr@Vt_saved_combat@@@@XZ
 0xa9220	function	-	?get_local_player_id@t_network_manager@@QBEKXZ

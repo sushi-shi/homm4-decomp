@@ -52,6 +52,7 @@ public:
 	}
 	t_adventure_map*        get_map() const;
 	t_adventure_map_window* get_map_window() const;
+	int                     get_team_view() const; // whose shroud is drawn
 	t_army*                 get_selected_army() const;
 	t_counted_ptr<t_turn_duration_timer> get_turn_duration_timer() const; // 0 without a limit
 	void                    refresh_path();

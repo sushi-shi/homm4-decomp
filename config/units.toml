@@ -2054,3 +2054,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "army_dialog"
 source = "src/game/army_dialog.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "kingdom_overview_window"
+source = "src/game/kingdom_overview_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

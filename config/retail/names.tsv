@@ -1627,3 +1627,9 @@ rva	kind	unit	name
 0x699ba0	data	army_dialog	_k_tile_size
 0x12b650	function	army_dialog	??_E?$t_bound_handler@Vt_army_dialog@@@@W7AEPAXI@Z
 0x12b660	function	army_dialog	??_E?$t_bound_handler_2@Vt_army_dialog@@ABUt_drag_drop_validate_data@t_creature_array_window@@AA_N@@W7AEPAXI@Z
+0x35b990	function	kingdom_overview_window	??_E?$t_bound_handler_1@Vt_kingdom_overview_window@@PAVt_button@@@@W7AEPAXI@Z
+0x35b9a0	function	kingdom_overview_window	??_E?$t_bound_handler_2@Vt_kingdom_overview_window@@PAVt_scrollbar@@H@@W7AEPAXI@Z
+0x35b9d0	function	kingdom_overview_window	??_E?$t_bound_handler_2@Vt_kingdom_overview_window@@PAVt_button@@H@@W7AEPAXI@Z
+0x6bde28	data	kingdom_overview_window	_k_tile_size
+0x58a864	data	-	??_7t_kingdom_overview_window@@6Bt_window@@@
+0x58a8d0	data	-	??_7t_kingdom_overview_window@@6Bt_adventure_frame_listener@@@

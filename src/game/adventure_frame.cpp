@@ -946,7 +946,7 @@ void t_adventure_frame::retire()
 
 			if (other.get_network_id() == player_id)
 			{
-				other.set_to_player(true, true, 0);
+				other.set_to_local_computer();
 				other.set_network_player_id(next_player.get_network_id());
 			}
 		}
@@ -4844,7 +4844,7 @@ void t_adventure_frame::net_connection_lost()
 		{
 			if (players[i]->get_network_id() != player_id)
 			{
-				players[i]->set_to_player(true, true, 0);
+				players[i]->set_to_local_computer();
 				players[i]->set_network_player_id(player_id);
 			}
 		}
@@ -4865,7 +4865,7 @@ void t_adventure_frame::net_connection_lost()
 		{
 			if (!players[i]->is_computer() && !players[i]->is_local())
 			{
-				players[i]->set_to_player(true, true, 0);
+				players[i]->set_to_local_computer();
 				players[i]->set_network_player_id(player_id);
 			}
 		}
@@ -4905,7 +4905,7 @@ void t_adventure_frame::net_drop_player(unsigned long player_id)
 			{
 				if (players[j]->get_network_id() == player_id)
 				{
-					players[j]->set_to_player(true, true, 0);
+					players[j]->set_to_local_computer();
 					players[j]->set_network_player_id(players[next]->get_network_id());
 				}
 			}
@@ -4921,7 +4921,7 @@ void t_adventure_frame::net_drop_player(unsigned long player_id)
 			{
 				if (players[j]->get_network_id() == player_id)
 				{
-					players[j]->set_to_player(true, true, 0);
+					players[j]->set_to_local_computer();
 					players[j]->set_network_player_id(players[next]->get_network_id());
 				}
 			}
@@ -4956,7 +4956,10 @@ void t_adventure_frame::net_drop_player(unsigned long player_id)
 				t_player& player = *new_players[j];
 
 				if (player.get_network_id() == player_id)
-					player.set_to_player(true, true, local_id);
+				{
+					player.set_to_local_computer();
+					player.set_network_player_id(local_id);
+				}
 			}
 			m_full_update_needed = true;
 			m_playback = 0;
@@ -5100,7 +5103,7 @@ void t_adventure_frame::net_player_retired(t_network_message* message)
 
 		if (other.get_network_id() == player_id)
 		{
-			other.set_to_player(true, true, 0);
+			other.set_to_local_computer();
 			other.set_network_player_id(next_player.get_network_id());
 		}
 	}

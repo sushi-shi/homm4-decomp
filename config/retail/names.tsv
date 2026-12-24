@@ -2485,11 +2485,6 @@ rva	kind	unit	name
 0x6c0238	data	-	?_Nilrefs@?$_Tree@KU?$pair@$$CBKUt_network_player_info@@@std@@U_Kfn@?$map@KUt_network_player_info@@U?$less@K@std@@V?$allocator@Ut_network_player_info@@@3@@2@U?$less@K@2@V?$allocator@Ut_network_player_info@@@2@@std@@1IA
 0x6c0254	data	network_session	__Wios_init
 0x6c0255	data	network_session	__Ios_init
-0x6c03d8	data	-	?k_text_cancel_button@@3Vt_external_string@@B
-0x6c0460	data	-	?k_map_needs_second_addition@@3Vt_external_string@@B
-0x6c0558	data	-	?k_text_difficulty_help@@3QBVt_external_string@@B
-0x6c05c0	data	-	?k_text_difficulty_names@@3QBVt_external_string@@B
-0x6c0670	data	-	?k_text_player@@3Vt_external_string@@B
 0x6c08b8	data	obelisk_marker	_k_tile_size
 0x6c1148	data	open_gate_animation	_k_unknown_battlefield_size_4
 0x6c1150	data	open_gate_animation	_k_half_battlefield_cell

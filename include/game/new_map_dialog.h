@@ -185,7 +185,7 @@ protected:
 	t_counted_ptr<t_toggle_button>                    m_size_button;
 	t_sort_order                                      m_sort_order;      // after a folder has been read
 	t_sort_order                                      m_last_sort_order; // a second click on it turns the order round
-	std::vector<t_counted_ptr<t_window> >             m_unknown_194; // not used: shown by the constructor and the destructor
+	t_button_group                                    m_unknown_194; // not used: shown by the constructor and the destructor
 	std::list<t_counted_ptr<t_bitmap_layer_window> >  m_vertical_lines;
 	t_counted_ptr<t_window>                           m_unknown_1b0; // not used: only the constructor sets it to 0
 	int                                               m_top_line;

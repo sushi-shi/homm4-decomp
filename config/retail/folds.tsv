@@ -2834,6 +2834,7 @@ rva	name	reason
 0x3d2470	??4?$t_overlay_adv_object_subimage_base@Vt_adv_object_subimage_24@@Vt_overlay_adv_object_image_24@@@@QAEAAV0@ABV0@@Z	equal bodies and references; the copy that was kept stands in overlay_adv_object_image
 0x3d2490	??4t_adv_object_subimage_24@@QAEAAV0@ABV0@@Z	equal bodies and references; the copy that was kept stands in overlay_adv_object_image
 0x3d5240	?read_postplacement@t_abstract_town@@UAEXAAVt_adventure_map@@@Z	equal bodies and references; the copy that was kept stands in ownable_garrisonable_adv_object
+0x3d5240	?read_postplacement@t_sanctuary@@UAEXAAVt_adventure_map@@@Z	equal bodies and references; the copy that was kept stands in ownable_garrisonable_adv_object
 0x3d6a90	?copy@std@@YAPAV?$t_counted_ptr@Vt_artifact_effect@@@@PBV2@0PAV2@@Z	equal bodies and references; the copy that was kept stands in adv_abandoned_mine
 0x3d6a90	?copy@std@@YAPAV?$t_counted_ptr@Vt_obelisk_reward@@@@PAV2@00@Z	equal bodies and references; the copy that was kept stands in ownable_garrisonable_adv_object
 0x3d6a90	?copy@std@@YAPAV?$t_counted_ptr@Vt_ownable_continuous_event@@@@PBV2@0PAV2@@Z	equal bodies and references; the copy that was kept stands in ownable_garrisonable_adv_object

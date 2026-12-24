@@ -445,7 +445,10 @@ public:
 	int                      project_ranged_damage(t_combat_creature const& target, int& damage,
 	                                               t_combat_creature const*& retaliation_target) const;
 	void                     refresh_label_position(bool moved);
-	void                     remove_bodies(int count);
+	void                     remove_bodies(int count)
+	{
+		m_permanent_deaths += count;
+	}
 	void                     remove_from_map();
 	void                     remove_from_tower();
 	void                     remove_martyr_client(t_counted_ptr<t_combat_creature> client);

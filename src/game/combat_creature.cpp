@@ -1065,7 +1065,7 @@ float t_combat_creature::get_offense(bool ranged) const
 	if (m_got_bad_morale)
 		offense *= 0.8f;
 	if (m_cheating_state != k_cheating_none)
-		offense += 10.0f;
+		offense += 10.0;
 	return offense;
 }
 

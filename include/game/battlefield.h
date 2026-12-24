@@ -84,6 +84,15 @@ enum t_ranged_result
 	k_ranged_result_blocked
 };
 
+// Evidence: the names of the values are guesses, their use is not: 1 is set for a creature that acts by itself, 2 is asked for
+// before a player's action goes to the other computer, 5 is set when an action begins.
+enum t_combat_state
+{
+	k_combat_state_automatic_turn = 1,
+	k_combat_state_player_turn = 2,
+	k_combat_state_action = 5
+};
+
 class t_battlefield : public t_counted_object, public t_idle_processor
 {
 public:
@@ -109,6 +118,8 @@ public:
 	}
 
 	void                                add(t_combat_creature* creature);
+	void                                add_prompt(t_combat_creature& creature, std::string const& text);
+	void                                begin_action(bool);
 	void                                begin_spell(t_combat_creature const* target);
 	void                                begin_spell(t_combat_creature const* target, t_handler_1<t_combat_creature&> handler,
 	                                                t_handler_1<t_combat_creature&> end_handler, t_combat_action_message const& message);
@@ -122,7 +133,12 @@ public:
 	bool                                cell_hit_test(t_screen_point const& point, t_map_point_2d& cell) const;
 	int                                 compute_terrain_height_under_object(t_abstract_combat_object const& object,
 	                                                                        t_map_point_2d const& position) const;
+	t_combat_creature*                  find_summoned_creature(t_spell spell, t_creature_type type, bool defender);
 	t_mouse_window*                     get_blocked_cursor() const;
+	t_combat_creature_list              get_creatures_with_casualties(t_screen_point const& point, bool, bool) const;
+	t_combat_creature_list              get_resurrection_targets(t_screen_point const& point, bool defender, t_spell spell) const;
+	bool                                object_hit_test(t_abstract_combat_object const& object, unsigned long time,
+	                                                    t_screen_point const& point) const;
 	t_mouse_window*                     get_spell_cannot_cast_cursor() const;
 	t_mouse_window*                     get_spell_cursor() const;
 	void                                select_target(t_combat_creature* target);
@@ -223,6 +239,10 @@ public:
 	}
 	t_stationary_combat_object*         get_tower(t_map_point_2d const& position, t_combat_footprint const& footprint) const;
 	t_screen_point const&               get_view_size() const;
+	t_combat_state                      get_state() const
+	{
+		return m_state;
+	}
 	t_battlefield_window*               get_window() const
 	{
 		return m_window;
@@ -328,7 +348,9 @@ private:
 	t_combat_escape_data const*                   m_escape_data;
 	unsigned char                                 m_unknown_474[0x4e0 - 0x474];
 	t_counted_ptr<t_combat_spell>                 m_spell; // that the player casts now
-	unsigned char                                 m_unknown_4e4[0x524 - 0x4e4];
+	unsigned char                                 m_unknown_4e4[0x500 - 0x4e4];
+	t_combat_state                                m_state;
+	unsigned char                                 m_unknown_504[0x524 - 0x504];
 	t_battlefield_window*                         m_window; // 0 if the player does not watch
 };
 

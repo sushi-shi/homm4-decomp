@@ -3475,10 +3475,7 @@ bool t_battlefield::get_attack_angle(t_screen_point point, t_attackable_object* 
 
 	t_abstract_combat_object const* object = target->get_object();
 	t_map_point_3d                  position = object->get_footprint_center();
-	t_screen_point                  center;
-
-	center = subcell_to_screen_point(position);
-
+	t_screen_point                  center = subcell_to_screen_point(position);
 	int                             y = (center.y - point.y) / 2;
 	int                             x = center.x - point.x;
 	int                             mouse_angle = 45 - int(atan2(double(y), double(x)) * -180.0 / k_pi);
@@ -3706,18 +3703,20 @@ t_wall_bonus t_battlefield::crosses_wall(t_combat_creature const& attacker, t_at
 VA(0x00570550, 0xc0)
 bool t_battlefield::can_see_subcell(t_combat_creature const& creature, t_map_point_2d const& position, t_ranged_result& result) const
 {
+	assert(is_valid(position >> 4));
+
 	t_combat_creature* target = get_ranged_target(creature, position, result, false, 0);
 
 	if (result == k_ranged_result_blocked)
 		return false;
-	if (target == 0)
+	else if (target == 0)
 		return true;
 
 	t_map_point_2d start = creature.get_footprint_center();
 	t_map_point_2d end = target->get_footprint_center();
 	t_map_point_2d distance = end - start;
 	t_map_point_2d offset = position - end;
-	int            product = offset.row * distance.row + offset.column * distance.column;
+	int            product = distance.column * offset.column + distance.row * offset.row;
 
 	return product <= 0;
 }
@@ -5387,6 +5386,9 @@ void t_battlefield::use_town_gate()
 {
 	t_combat_action_message message(*m_acting_creature, get_short_spell_name(k_spell_town_gate), k_combat_action_message_priority_2);
 	bool                    defender = m_acting_creature->get_controller();
+
+	assert(!m_used_town_gate[defender]);
+
 	t_combat_creature_list::iterator position = m_creatures.begin();
 
 	while (position != m_creatures.end())
@@ -5886,7 +5888,7 @@ bool t_battlefield::write(std::streambuf& stream) const
 	put<unsigned short>(stream, m_castle_inside_row);
 	if (!write_cell_map(stream, m_map))
 		return false;
-	if (!write_vertex_map(stream, m_vertices))
+	else if (!write_vertex_map(stream, m_vertices))
 		return false;
 	put<char>(stream, m_cursor_mode);
 	put<char>(stream, m_is_sea_battle);

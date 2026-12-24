@@ -60,7 +60,6 @@ struct t_town_prisoner
 	int                   player_number; // whom the hero belongs to
 };
 
-bool is_legal(t_town_type town, t_town_building building); // whether such a town can have the building
 void ai_distribute_value_to_requirements(t_town* town, t_town_building building, float const* values, float* result);
 
 class t_town : public t_abstract_town

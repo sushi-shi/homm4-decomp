@@ -454,7 +454,7 @@ public:
 	}
 	bool is_blocked(t_adv_map_point const& point) const
 	{
-		return get_adv_tile(point).is_blocked(point.on_bridge);
+		return m_tiles.get(point).is_blocked(point.on_bridge);
 	}
 	bool is_blocked(t_adv_map_point const& point, t_direction direction) const;
 	// Whether something at the two cells beside a diagonal step stands in its way.

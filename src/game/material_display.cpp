@@ -74,7 +74,7 @@ void t_material_display::set_visible(bool visible)
 	m_is_visible = visible;
 	for (int i = 0; i < k_material_count; i++)
 	{
-		if (!m_visible_materials.test(i))
+		if (!m_visible_materials[i])
 			continue;
 		if (m_icons[i] != 0)
 			m_icons[i]->set_visible(m_is_visible);

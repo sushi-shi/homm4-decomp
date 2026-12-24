@@ -8,7 +8,7 @@
 #include "streambuf_operators.h"
 #include "va.h"
 
-static unsigned short const k_version = 0;
+static int const k_version = 0;
 
 inline t_caravan_memory_cache::t_caravan_memory_cache()
 {
@@ -102,7 +102,8 @@ t_caravan_memory_cache* t_caravan_cache_manager::get_memory_cache(t_caravan* car
 VA(0x005b8aa0, 0x163)
 void t_caravan_cache_manager::insert(t_caravan* caravan)
 {
-	t_cache_map::value_type value(caravan->get_id(), new t_caravan_memory_cache);
+	unsigned int            id = caravan->get_id();
+	t_cache_map::value_type value(id, new t_caravan_memory_cache);
 	t_caravan_memory_cache* cache = m_caches.insert(value).first->second;
 
 	cache->update_state(caravan);
@@ -133,7 +134,7 @@ bool t_caravan_cache_manager::read(std::streambuf& stream)
 
 	unsigned int count = get<unsigned int>(stream);
 
-	for (unsigned int i = 0; i < count; i++)
+	while (count > 0)
 	{
 		unsigned int                          id = get<unsigned int>(stream);
 		t_counted_ptr<t_caravan_memory_cache> cache = new t_caravan_memory_cache;
@@ -142,6 +143,7 @@ bool t_caravan_cache_manager::read(std::streambuf& stream)
 			return false;
 		if (!m_caches.insert(t_cache_map::value_type(id, cache)).second)
 			return false;
+		count--;
 	}
 	return true;
 }

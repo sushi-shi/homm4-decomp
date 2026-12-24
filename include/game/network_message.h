@@ -90,7 +90,7 @@ enum t_network_message_type
 	k_message_retreat = 63,
 	k_message_request_surrender = 64,
 	k_message_surrender_answer = 65,      // followed by a flag
-	k_message_skip_creature = 66,
+	k_message_skip_creature_id = 66,
 	k_message_no_retreat = 67      // the other computer player goes on with the combat
 };
 

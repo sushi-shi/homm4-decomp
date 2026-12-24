@@ -1042,3 +1042,13 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "actor_sequence"
 source = "src/game/actor_sequence.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "creature_stack"
+source = "src/game/creature_stack.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "creature"
+source = "src/game/creature.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

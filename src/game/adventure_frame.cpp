@@ -615,6 +615,12 @@ t_adventure_frame::~t_adventure_frame()
 		set_enable_shroud(false);
 }
 
+// Evidence: the debug map has the name; every caller has it inline, so the linker dropped its own copy.
+void t_adventure_frame::add_to_non_permanent_windows_list(t_counted_ptr<t_window> window)
+{
+	m_non_permanent_windows.push_back(window);
+}
+
 DATA(0x00a98c58)
 static t_external_string const k_text_new_scenario("new_scenario");
 DATA(0x00a98c40)
@@ -761,21 +767,7 @@ void t_adventure_frame::initialize()
 			ok_dialog(replace_keywords(k_text_player_turn, "%player_name", m_map->get_current_player().get_name()));
 		}
 
-		t_player& local_player = m_map->get_local_player();
-
-		if (local_player.get_armies()->size() > 0)
-		{
-			select_army((*local_player.get_armies())[0]);
-		}
-		else if (local_player.get_towns()->size() > 0)
-		{
-			select_town((*local_player.get_towns())[0], true);
-		}
-		else
-		{
-			select_army(0);
-			select_town(0, true);
-		}
+		select_first_item();
 		update();
 		refresh_path();
 		if (!m_map->is_unknown_273())
@@ -979,7 +971,7 @@ void t_adventure_frame::retire()
 			}
 		}
 
-		net_send_map(next_player.get_network_id(), false);
+		net_handoff_turn(next_player.get_network_id(), false);
 	}
 	else
 	{
@@ -1503,9 +1495,9 @@ void t_adventure_frame::set_resolution(int resolution)
 {
 	std::list<t_counted_ptr<t_window> >::iterator i;
 
-	for (i = m_controls.begin(); i != m_controls.end(); i++)
+	for (i = m_non_permanent_windows.begin(); i != m_non_permanent_windows.end(); i++)
 		(*i)->close(true);
-	m_controls.clear();
+	m_non_permanent_windows.clear();
 	if (m_map_window != 0)
 	{
 		m_map_window->close(true);
@@ -1553,23 +1545,23 @@ void t_adventure_frame::set_resolution(int resolution)
 		m_resources_bar->set_released_image(
 			new t_bitmap_layer_window(resources_layer, t_screen_point(0, 0), m_resources_bar.get(), true));
 		m_resources_bar->set_visible(false);
-		m_controls.push_back(m_resources_bar.get());
+		add_to_non_permanent_windows_list(m_resources_bar.get());
 		m_gold_bar = new t_button(t_screen_point(0, 0), this);
 		m_gold_bar->set_click_handler(bound_handler(*this, &t_adventure_frame::gold_bar_clicked));
 		gold_layer = m_bitmaps->find("gold_background");
 		m_gold_bar->set_released_image(new t_bitmap_layer_window(gold_layer, t_screen_point(0, 0), m_gold_bar.get(), true));
-		m_controls.push_back(m_gold_bar.get());
+		add_to_non_permanent_windows_list(m_gold_bar.get());
 	}
-	m_controls.push_back(new t_bitmap_layer_window(m_bitmaps->find("top"), t_screen_point(0, 0), this, true));
-	m_controls.push_back(new t_bitmap_layer_window(m_bitmaps->find("top_border"), t_screen_point(0, 0), this, true));
-	m_controls.push_back(new t_bitmap_layer_window(m_bitmaps->find("left"), t_screen_point(0, 0), this, true));
-	m_controls.push_back(new t_bitmap_layer_window(m_bitmaps->find("left_border"), t_screen_point(0, 0), this, true));
+	add_to_non_permanent_windows_list(new t_bitmap_layer_window(m_bitmaps->find("top"), t_screen_point(0, 0), this, true));
+	add_to_non_permanent_windows_list(new t_bitmap_layer_window(m_bitmaps->find("top_border"), t_screen_point(0, 0), this, true));
+	add_to_non_permanent_windows_list(new t_bitmap_layer_window(m_bitmaps->find("left"), t_screen_point(0, 0), this, true));
+	add_to_non_permanent_windows_list(new t_bitmap_layer_window(m_bitmaps->find("left_border"), t_screen_point(0, 0), this, true));
 	right_layer = m_bitmaps->find("right");
 	m_right_window = new t_bitmap_layer_window(right_layer, t_screen_point(0, 0), this, true);
-	m_controls.push_back(m_right_window);
-	m_controls.push_back(new t_bitmap_layer_window(m_bitmaps->find("right_border"), t_screen_point(0, 0), this, true));
-	m_controls.push_back(new t_bitmap_layer_window(m_bitmaps->find("bottom"), t_screen_point(0, 0), this, true));
-	m_controls.push_back(new t_bitmap_layer_window(m_bitmaps->find("bottom_border"), t_screen_point(0, 0), this, true));
+	add_to_non_permanent_windows_list(m_right_window);
+	add_to_non_permanent_windows_list(new t_bitmap_layer_window(m_bitmaps->find("right_border"), t_screen_point(0, 0), this, true));
+	add_to_non_permanent_windows_list(new t_bitmap_layer_window(m_bitmaps->find("bottom"), t_screen_point(0, 0), this, true));
+	add_to_non_permanent_windows_list(new t_bitmap_layer_window(m_bitmaps->find("bottom_border"), t_screen_point(0, 0), this, true));
 	create_adventure_map_window();
 
 	t_screen_point origin = m_right_window->get_screen_rect().top_left() - get_screen_rect().top_left();
@@ -2198,22 +2190,9 @@ void t_adventure_frame::do_end_turn(bool is_resumed)
 		if (!is_resumed)
 			player.on_begin_turn();
 		is_resumed = false;
-		if (player.is_local())
+		if (!player.is_local())
 		{
-			net_send_begin_turn(m_map->get_current_player_number());
-			if (!player.is_computer())
-				break;
-			process_arriving_caravans();
-			m_map->process_timed_events(this);
-			update();
-			if (!m_map->is_game_over())
-				m_map->get_ai().do_turn(this);
-			if (get_enable_auto_play())
-				autosave_game();
-		}
-		else
-		{
-			net_send_map(player.get_network_id(), true);
+			net_handoff_turn(player.get_network_id(), true);
 
 			t_saved_game_header header;
 
@@ -2228,13 +2207,25 @@ void t_adventure_frame::do_end_turn(bool is_resumed)
 			update();
 			return;
 		}
+		net_send_begin_turn(m_map->get_current_player_number());
+		if (!player.is_computer())
+		{
+			if (m_map->is_game_over())
+				return;
+			start_human_turn();
+			if (m_map->is_game_over())
+				return;
+			autosave_game();
+			return;
+		}
+		process_arriving_caravans();
+		m_map->process_timed_events(this);
+		update();
+		if (!m_map->is_game_over())
+			m_map->get_ai().do_turn(this);
+		if (get_enable_auto_play())
+			autosave_game();
 	}
-	if (m_map->is_game_over())
-		return;
-	start_human_turn();
-	if (m_map->is_game_over())
-		return;
-	autosave_game();
 }
 
 VA(0x004b31b0, 0x11c)
@@ -2284,21 +2275,7 @@ void t_adventure_frame::start_human_turn()
 			ok_dialog(replace_keywords(k_text_player_turn, "%player_name", m_map->get_current_player().get_name()));
 		}
 
-		t_player& local_player = m_map->get_local_player();
-
-		if (local_player.get_armies()->size() > 0)
-		{
-			select_army((*local_player.get_armies())[0]);
-		}
-		else if (local_player.get_towns()->size() > 0)
-		{
-			select_town((*local_player.get_towns())[0], true);
-		}
-		else
-		{
-			select_army(0);
-			select_town(0, true);
-		}
+		select_first_item();
 		update();
 		refresh_path();
 		if (m_map->get_day() != 0 && m_map->get_day() % 28 == 0)
@@ -3987,6 +3964,35 @@ void t_adventure_frame::on_idle()
 	}
 }
 
+// Evidence: the debug map has the name; every caller has it inline, so the linker dropped its own copy.
+void t_adventure_frame::keyboard_scroll(t_direction direction)
+{
+	m_keys_scroll = true;
+	m_key_scroll_direction = direction;
+	if (!is_active())
+		resume_idle_processing();
+}
+
+// Evidence: the debug map has the name; every caller has it inline, so the linker dropped its own copy.
+void t_adventure_frame::select_first_item()
+{
+	t_player& player = m_map->get_local_player();
+
+	if (player.get_armies()->size() > 0)
+	{
+		select_army((*player.get_armies())[0]);
+	}
+	else if (player.get_towns()->size() > 0)
+	{
+		select_town((*player.get_towns())[0], true);
+	}
+	else
+	{
+		select_army(0);
+		select_town(0, true);
+	}
+}
+
 VA(0x004be3e0, 0x27f)
 void t_adventure_frame::keyboard_move_army(t_direction direction)
 {
@@ -4184,23 +4190,11 @@ bool t_adventure_frame::key_down(t_key_event event)
 	}
 	else if (event.check_key_event(k_hotkeys_wake_army.c_str()[0], 0))
 	{
-		t_army* army = get_selected_army();
-
-		if (army != 0)
-		{
-			army->set_sleeping(false);
-			ok_dialog(k_text_army_wake, false);
-		}
+		sleep_selected_army(false);
 	}
 	else if (event.check_key_event(k_hotkeys_sleep_army.c_str()[0], 0))
 	{
-		t_army* army = get_selected_army();
-
-		if (army != 0)
-		{
-			army->set_sleeping(true);
-			ok_dialog(k_text_army_sleep, false);
-		}
+		sleep_selected_army(true);
 	}
 	else if (event.check_key_event(k_hotkeys_puzzle.c_str()[0], 0))
 	{
@@ -4222,20 +4216,7 @@ bool t_adventure_frame::key_down(t_key_event event)
 	}
 	else if (event.check_key_event(k_key_home, 0))
 	{
-		t_creature_array* creatures = get_selected_creatures();
-
-		if (creatures != 0)
-		{
-			t_adventure_object* object = creatures->get_adventure_object();
-
-			if (object != 0)
-			{
-				t_adv_map_point point;
-
-				if (object->get_trigger_cell(point))
-					m_map_window->center_view(point);
-			}
-		}
+		center_view_on_selected_creature();
 	}
 	else if (event.code != k_key_left && event.code != k_key_up && event.code != k_key_down && event.code != k_key_right
 	         && event.code != k_keypad_1 && event.code != k_keypad_2 && event.code != k_keypad_3 && event.code != k_keypad_4
@@ -4260,10 +4241,7 @@ bool t_adventure_frame::key_down(t_key_event event)
 
 		if (event.control_key)
 		{
-			m_keys_scroll = true;
-			m_key_scroll_direction = direction;
-			if (!is_active())
-				resume_idle_processing();
+			keyboard_scroll(direction);
 		}
 		else
 		{
@@ -5002,9 +4980,8 @@ void t_adventure_frame::net_send_delta_update(unsigned long player_id, bool star
 	t_game_application::set_cursor_visible(true);
 }
 
-// Evidence: both callers have it inline, so the linker dropped its own copy. The scroll window is a call in them and a copy in
-// process_queued_messages, so they reach it through a function of their own.
-void t_adventure_frame::net_send_map(unsigned long player_id, bool starts_game)
+// Evidence: the debug map has the name, there with the number alone; both callers have it inline, so the linker dropped its own copy.
+void t_adventure_frame::net_handoff_turn(unsigned long player_id, bool starts_game)
 {
 	show_player_scroll_window();
 	if (m_full_update_needed)
@@ -5538,6 +5515,40 @@ void t_adventure_frame::toggle_players_as_ai(bool enabled)
 			t_player& player = m_map->get_player(i);
 
 			player.set_to_player(s_saved_players[i].is_computer, s_saved_players[i].is_local, s_saved_players[i].network_id);
+		}
+	}
+}
+
+// Evidence: the debug map has the name; every caller has it inline, so the linker dropped its own copy.
+void t_adventure_frame::sleep_selected_army(bool sleeping)
+{
+	t_army* army = get_selected_army();
+
+	if (army != 0)
+	{
+		army->set_sleeping(sleeping);
+		if (sleeping)
+			ok_dialog(k_text_army_sleep, false);
+		else
+			ok_dialog(k_text_army_wake, false);
+	}
+}
+
+// Evidence: the debug map has the name; every caller has it inline, so the linker dropped its own copy.
+void t_adventure_frame::center_view_on_selected_creature()
+{
+	t_creature_array* creatures = get_selected_creatures();
+
+	if (creatures != 0)
+	{
+		t_adventure_object* object = creatures->get_adventure_object();
+
+		if (object != 0)
+		{
+			t_adv_map_point point;
+
+			if (object->get_trigger_cell(point))
+				m_map_window->center_view(point);
 		}
 	}
 }

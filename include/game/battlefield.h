@@ -699,7 +699,6 @@ protected:
 	void                                update_morale();
 	void                                update_retaliation();
 
-	unsigned char                                     m_unknown_024[4]; // nothing reads or writes it
 	t_counted_ptr<t_combat_creature>                  m_acting_creature;
 	t_creature_array*                                 m_armies[2];
 	std::list<t_counted_ptr<t_attackable_obstacle> >  m_attackable_obstacles;

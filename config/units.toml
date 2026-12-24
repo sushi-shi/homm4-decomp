@@ -2029,3 +2029,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "creature_info_window"
 source = "src/game/creature_info_window.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_258900"
+source = "src/game/unit_258900.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

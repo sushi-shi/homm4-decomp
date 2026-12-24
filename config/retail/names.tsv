@@ -146,6 +146,7 @@ rva	kind	unit	name
 0x257eb0	function	-	?_Tidy@?$bitset@$0FG@@std@@AAEXK@Z
 0x258610	function	campaign_file_header	??0t_cross_campaign_carryover@@QAE@_N@Z
 0x2586d0	function	campaign_file_header	?read@t_cross_campaign_carryover@@QAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z
+0x258d60	function	-	??_Gt_day_scroll_window@@UAEPAXI@Z
 0x266590	function	-	??0?$t_effect@Vt_cast_once_in_combat_base@t_artifact_prop@@$0DK@@t_artifact_prop@@QAE@XZ
 0x266dd0	function	-	??0t_combined_effect@t_artifact_prop@@QAE@XZ
 0x266e30	function	-	??_Gt_combined_effect@t_artifact_prop@@UAEPAXI@Z
@@ -415,6 +416,10 @@ rva	kind	unit	name
 0x437c10	function	-	?k_factory@?$t_script_action_base@$0BB@Vt_script_action_disable_std_victory_condition@@@@$E
 0x437c30	function	-	?k_factory@?$t_script_action_base@$0CG@Vt_script_lose_game@@@@$E
 0x437c50	function	-	?k_factory@?$t_script_action_base@$0DF@Vt_script_win_game@@@@$E
+0x43a140	function	-	??0t_scroll_window@@QAE@XZ
+0x43a320	function	-	?init@t_scroll_window@@QAEXABUt_screen_point@@PAVt_window@@H@Z
+0x43a990	function	-	?set_text@t_scroll_window@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+0x43a9e0	function	-	?get_text_window@t_scroll_window@@QBEPAVt_clickable_text@@XZ
 0x43c000	function	scrollbar	??_Gt_scrollbar_button@?%C:\Work\game\scrollbar.cpp1417215272@@UAEPAXI@Z
 0x43c020	function	scrollbar	??1t_scrollbar_button@?%C:\Work\game\scrollbar.cpp1417215272@@UAE@XZ
 0x44d570	function	-	?read@@YA_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@AAUt_skill@@@Z
@@ -632,6 +637,8 @@ rva	kind	unit	name
 0x584d8c	data	-	??_7t_creature_array_wrapper@@6Bt_creature_array@@@
 0x584dc4	data	-	??_8t_creature_array_wrapper@@7B@
 0x5857c0	data	campaign_file_header	?prefix@?$t_resource_traits@Vt_cross_campaign_carryover@@@@2QBDB
+0x5857fc	data	unit_258900	??_7t_day_scroll_window@@6Bt_counted_object@@@
+0x585804	data	unit_258900	??_7t_day_scroll_window@@6Bt_idle_processor@@@
 0x5858c8	data	-	??_7t_combined_effect@t_artifact_prop@@6B@
 0x585974	data	-	??_7t_dialog_altar@@6Bt_window@@@
 0x5859e0	data	-	??_7t_dialog_altar@@6Bt_adventure_frame_listener@@@

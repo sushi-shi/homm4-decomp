@@ -2234,7 +2234,7 @@ void t_battlefield::begin_ranged_attack(t_combat_creature* target)
 	{
 		add_action(add_argument(bound_handler(*this, &t_battlefield::end_ranged_attack), attacks - 1), false);
 		begin_ranged_attack(*creature, *target, false);
-		preload_flinch(*target, target->get_current_direction());
+		preload_flinch(*target);
 	}
 }
 

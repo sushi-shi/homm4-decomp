@@ -2660,6 +2660,7 @@ rva	name	reason
 0x444050	??_Et_devour@?%C:\Work\game\attack.cpp230963665@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in shroud_removers
 0x444050	??_G?$t_bound_handler@Vt_battlefield@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands here
 0x444050	??_G?$t_bound_handler@Vt_combat_creature@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands here
+0x444050	??_E?$t_bound_handler@Vt_army_dialog_base@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in shroud_removers
 0x444070	??1t_delayed_effect@@UAE@XZ	equal bodies and references; the copy that was kept stands in shroud_removers
 0x444070	??1t_handler_base@@UAE@XZ	equal bodies and references; the copy that was kept stands in shroud_removers
 0x4459d0	??0?$map@W4t_spell@@Ut_artifact_spell_immunity@@U?$less@W4t_spell@@@std@@V?$allocator@Ut_artifact_spell_immunity@@@4@@std@@QAE@ABV01@@Z	equal bodies and references; the copy that was kept stands in simulated_combat

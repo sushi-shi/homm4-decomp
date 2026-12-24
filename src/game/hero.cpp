@@ -265,8 +265,6 @@ static int get_level_of_experience(int experience);
 VA(0x00728db0, 0x6c8)
 t_hero::t_hero(t_hero_carryover_data const& data)
 {
-	int i;
-
 	initialize();
 	m_alignment = data.get_alignment();
 	m_name = data.get_name();
@@ -292,20 +290,21 @@ t_hero::t_hero(t_hero_carryover_data const& data)
 		m_ranged_model_name.erase();
 		m_model_name.erase();
 	}
-	for (i = 0; i < k_artifact_slot_count; i++)
-		m_artifacts[i] = data.get_artifact(t_artifact_slot(i));
+	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_count; enum_incr(slot))
+		m_artifacts[slot] = data.get_artifact(slot);
 
-	t_artifact_list::const_iterator end = data.get_backpack().end();
-	t_artifact_list::const_iterator artifact = data.get_backpack().begin();
+	t_artifact_list const&          backpack = data.get_backpack();
+	t_artifact_list::const_iterator end = backpack.end();
+	t_artifact_list::const_iterator artifact = backpack.begin();
 
 	for (; artifact != end; ++artifact)
 		add_to_backpack(*artifact, k_last_backpack_place);
-	for (i = 0; i < k_skill_type_count; i++)
-		m_skills[i] = data.get_mastery(t_skill_type(i));
-	for (i = 0; i < k_stat_count; i++)
+	for (t_skill_type skill = t_skill_type(0); skill < k_skill_type_count; enum_incr(skill))
+		m_skills[skill] = data.get_mastery(skill);
+	for (t_stat_type stat = t_stat_type(0); stat < k_stat_count; enum_incr(stat))
 	{
-		if (data.get_bonus(t_stat_type(i)) != 0)
-			add_bonus(t_stat_type(i), data.get_bonus(t_stat_type(i)));
+		if (data.get_bonus(stat) != 0)
+			add_bonus(stat, data.get_bonus(stat));
 	}
 }
 
@@ -319,7 +318,7 @@ VA(0x00729750, 0x21c)
 void t_hero::set_class(t_hero_class new_class)
 {
 	m_class = new_class;
-	if (new_class != k_hero_class_none)
+	if (m_class != k_hero_class_none)
 		m_class_ability = get_class_ability(new_class);
 }
 
@@ -1011,7 +1010,7 @@ static t_external_string const k_she("she.hero");
 VA(0x0072cb10, 0x155)
 std::string t_hero::get_pronoun() const
 {
-	if (m_gender == k_gender_male)
+	if (is_male())
 		return k_he;
 	return k_she;
 }
@@ -1024,7 +1023,7 @@ static t_external_string const k_her("her.hero");
 VA(0x0072ce90, 0x155)
 std::string t_hero::get_possessive_pronoun() const
 {
-	if (m_gender == k_gender_male)
+	if (is_male())
 		return k_his;
 	return k_her;
 }
@@ -1034,12 +1033,13 @@ static t_external_string const k_him("him.hero");
 DATA(0x00abada8)
 static t_external_string const k_accusative_her("her.accusative.hero");
 
+// Retail bug: it answers with the possessive form, and k_accusative_her is never used. In English both are "her".
 VA(0x0072d210, 0x155)
 std::string t_hero::get_accusative_pronoun() const
 {
-	if (m_gender == k_gender_male)
+	if (is_male())
 		return k_him;
-	return k_accusative_her;
+	return k_her;
 }
 
 DATA(0x00abad90)
@@ -1050,7 +1050,7 @@ static t_external_string const k_herself("herself.hero");
 VA(0x0072d590, 0x155)
 std::string t_hero::get_reflexive_pronoun() const
 {
-	if (m_gender == k_gender_male)
+	if (is_male())
 		return k_himself;
 	return k_herself;
 }
@@ -2213,7 +2213,7 @@ int t_hero::get_army_move_cost(t_terrain_type terrain) const
 	{
 		result -= k_pathfinding_cost_reduction[m_skills[k_skill_pathfinding] + 1];
 		if (result < 100 || has_terrain_mastery(terrain) || has_terrain_artifact(*this, terrain))
-			return 100;
+			result = 100;
 	}
 	return result;
 }

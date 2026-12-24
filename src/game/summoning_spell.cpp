@@ -62,9 +62,9 @@ bool place_summoned_creature(t_combat_creature const& caster, t_combat_creature*
 	t_battlefield&                battlefield = caster.get_battlefield();
 	t_map_point_2d                center = caster.get_footprint_center();
 	t_map_point_2d                position;
-	t_map_point_2d_list           points;
 	t_map_point_2d_list::iterator iterator;
 	t_map_point_2d_list::iterator current;
+	t_map_point_2d_list           points;
 	int                           half_size = creature->get_half_footprint_size();
 
 	points = battlefield.get_placement_points(center, *creature, 64);

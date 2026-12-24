@@ -12,6 +12,8 @@ class t_network_message : public t_counted_object, public t_memory_buffer
 public:
 	t_network_message(int type);
 
+	int get_type(); // reads it from the message
+
 private:
 	char m_unknown_78[4];
 };
@@ -19,6 +21,10 @@ private:
 // The names are ours.
 enum t_network_message_type
 {
+	k_message_player_left = 3, // followed by the number of the player
+	k_message_choose_skill = 32,
+	k_message_skill_chosen = 33,
+	k_message_max_level_reached = 34,
 	k_message_player_funds = 41
 };
 

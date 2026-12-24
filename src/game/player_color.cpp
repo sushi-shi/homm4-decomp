@@ -7,6 +7,18 @@
 
 #include <assert.h>
 
+DATA(0x0098ebb8)
+extern char const* const k_player_color_keyword[k_player_color_count + 1] =
+{
+	"red",
+	"blue",
+	"green",
+	"orange",
+	"purple",
+	"teal",
+	"gray"
+};
+
 VA(0x007e5720, 0x388)
 std::string get_player_color_name(t_player_color color)
 {

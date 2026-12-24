@@ -16,7 +16,7 @@ namespace
 	int const k_oldest_version = 20;
 	int const k_version_with_cut_scenes = 24;
 	int const k_version_with_unknown_64 = 25;
-	int const k_version_with_unknown_c4 = 27;
+	int const k_version_with_carryover_description = 27;
 	int const k_version_with_expansion = 28;
 	int const k_version_with_unknown_d4 = 29;
 	int const k_current_version = 29;
@@ -156,13 +156,13 @@ bool read(std::streambuf& stream, t_map_header& header, t_progress_handler* hand
 		header.prologue = t_scenario_cut_scene_info();
 		header.epilogue = t_scenario_cut_scene_info();
 	}
-	if (header.version >= k_version_with_unknown_c4)
+	if (header.version >= k_version_with_carryover_description)
 	{
-		if (!read_string16(stream, header.unknown_c4))
+		if (!read_string16(stream, header.carryover_description))
 			return false;
 	}
 	else
-		header.unknown_c4 = std::string();
+		header.carryover_description = std::string();
 	if (header.version < k_version_with_unknown_d4)
 		header.unknown_d4 = false;
 	else

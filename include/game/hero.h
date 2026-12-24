@@ -325,14 +325,20 @@ private:
 		k_built_in_event_count = 3
 	};
 
+	bool read_ai_importance_from_map(std::streambuf& stream, int version);
 	bool read_artifacts_from_map(std::streambuf& stream, int version);
 	bool read_bonuses_from_map(std::streambuf& stream, int version);
+	bool read_built_in_events_from_map(std::streambuf& stream, int version);
+	bool read_continuous_events_from_map(std::streambuf& stream, int version);
 	bool read_events(std::streambuf& stream, int version);
 	bool read_gender_from_map(std::streambuf& stream);
 	bool read_hero_class_from_map(std::streambuf& stream);
 	bool read_level_from_map(std::streambuf& stream, int version);
 	bool read_name_from_map(std::streambuf& stream, int version);
 	bool read_portrait_id_from_map(std::streambuf& stream);
+	bool read_spellbook_from_map(std::streambuf& stream, int version);
+	bool read_timed_events_from_map(std::streambuf& stream, int version);
+	bool read_triggerable_events_from_map(std::streambuf& stream, int version);
 	bool write_events(std::streambuf& stream) const;
 
 	int                                                     m_unknown_9c;       // for the computer player

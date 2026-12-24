@@ -21,6 +21,7 @@
 #include "obelisk_color.h"
 #include "player_color.h"
 #include "town_building.h"
+#include "town_list.h"
 #include "town_type.h"
 #include "vector_set.h"
 
@@ -41,7 +42,7 @@ class t_quest_origin_site;
 class t_sanctuary;
 class t_tile_visibility_data;
 class t_town;
-class t_town_list;
+
 template <class t_type>
 class t_map_segment_overlay;
 
@@ -165,6 +166,10 @@ public:
 		return m_team;
 	}
 	int              get_total_army_experience() const;
+	int              get_town_count() const
+	{
+		return m_towns->size();
+	}
 	t_town_list*     get_towns();
 	t_material_array get_valued_funds(t_material_array const& funds) const;
 	float            get_weekly_creature_growth(int level) const;

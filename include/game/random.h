@@ -2,10 +2,11 @@
 // can save and set.
 //
 // Evidence: the debug map has the class and the object `random`. It has more overloads than these:
-// for real numbers, and for t_town_type, t_material, t_hero_class and t_town_building.
+// for real numbers, and for t_town_type, t_material and t_town_building.
 #ifndef RANDOM_H
 #define RANDOM_H
 
+#include "hero_class.h"
 #include "player_color.h"
 
 class t_random_number_generator
@@ -46,6 +47,10 @@ public:
 		return (*this)() % (maximum - minimum + 1) + minimum;
 	}
 
+	t_hero_class operator()(t_hero_class count)
+	{
+		return (t_hero_class)((*this)() % count);
+	}
 	t_player_color operator()(t_player_color count)
 	{
 		return (t_player_color)((*this)() % count);

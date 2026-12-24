@@ -1,0 +1,54 @@
+// What a campaign keeps from one of its maps for the next: heroes, artifacts and scores.
+#ifndef CARRYOVER_DATA_H
+#define CARRYOVER_DATA_H
+
+#include <streambuf>
+#include <vector>
+
+#include "artifact.h"
+#include "artifact_set.h"
+#include "counted_object.h"
+#include "counted_ptr.h"
+#include "player_color.h"
+
+class t_hero_carryover_data;
+
+// Evidence: operator= (0x005bc550) copies a t_artifact and get_player_color (0x005bb990) returns what follows it.
+class t_carryover_artifact : public t_artifact
+{
+public:
+	t_player_color get_player_color() const;
+
+private:
+	t_player_color m_player_color;
+};
+
+struct t_scenario_score
+{
+	int m_unknown_0;
+	int m_unknown_4;
+};
+
+// Evidence: the constructor, a copy of which stands in create_carryover_data (0x005aa580), gives the size 0x1008 and the
+// places. The debug map has the names of the class and of its functions.
+class t_carryover_data : public t_counted_object
+{
+public:
+	t_carryover_data()
+	{
+	}
+	t_carryover_data(t_carryover_data const& other);
+
+	bool append(std::streambuf& stream); // adds what another campaign has kept
+	void distribute_human_heroes();
+	std::vector<t_carryover_artifact> retrieve_artifacts(t_artifact_set const& artifacts);
+	void                              take_artifacts_from_heroes(t_artifact_set const& artifacts);
+
+private:
+	std::vector<t_carryover_artifact>                   m_artifacts[k_artifact_type_count];
+	std::vector< t_counted_ptr<t_hero_carryover_data> > m_heroes[k_player_color_count];
+	std::vector< t_counted_ptr<t_hero_carryover_data> > m_human_heroes;
+	std::vector<t_scenario_score>                       m_scenario_scores;
+};
+
+#endif

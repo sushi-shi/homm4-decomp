@@ -15,6 +15,19 @@ public:
 	t_direct_surface_16(int width, int height, IDirectDraw7* direct_draw, int red_mask, int green_mask, int blue_mask);
 	virtual ~t_direct_surface_16();
 
+	int get_height() const
+	{
+		return m_height;
+	}
+	IDirectDrawSurface7* get_surface()
+	{
+		return m_surface;
+	}
+	int get_width() const
+	{
+		return m_width;
+	}
+
 private:
 	int                  m_width;
 	int                  m_height;

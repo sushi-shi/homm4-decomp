@@ -9,6 +9,7 @@
 #include "idle_processor.h"
 #include "window.h"
 
+class t_adventure_map;
 class t_adventure_map_window;
 class t_army;
 class t_button;

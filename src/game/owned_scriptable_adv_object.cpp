@@ -11,6 +11,9 @@
 #include "string_insensitive_compare.h"
 #include "va.h"
 
+// Evidence: the original has no initializer of tile_size.h, which adventure_map.h brings to 16 other units. So it knew
+// t_adventure_map from somewhere else; from where is not known.
+
 static int const k_version = 2;
 
 VA(0x007d6f50, 0x1d5)

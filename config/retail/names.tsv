@@ -12,6 +12,7 @@ rva	kind	unit	name
 0x430a0	function	adv_garrison	?get_castle_level@t_adv_garrison@@$4PPPPPPPM@A@BE?AW4t_town_image_level@@XZ
 0x430b0	function	adv_garrison	?get_creature_array@t_creature_array@@WEM@AEPAV1@XZ
 0x94890	function	-	?bound_handler@@YA?AV?$t_handler_1@ABUt_adv_map_point@@@@AAVt_pathfinding_subject@@P82@AEXABUt_adv_map_point@@@Z@Z
+0xa46a0	data	unit_48c4f0	??1t_timed_callback@@UAE@XZ
 0x0b6aa0	function	-	?update_materials@t_adventure_frame@@QAEXXZ
 0xbe050	function	-	?set_in_combat@t_adventure_frame@@QAEX_N@Z
 0xc5df0	function	-	?game_over@t_adventure_frame@@QAEXW4t_game_over_result@@H_N@Z
@@ -415,13 +416,14 @@ rva	kind	unit	name
 0x43aa10	function	unit_439cd0	??_Et_scroll_window@@WBM@AEPAXI@Z
 0x43c000	function	scrollbar	??_Gt_scrollbar_button@?%C:\Work\game\scrollbar.cpp1417215272@@UAEPAXI@Z
 0x43c020	function	scrollbar	??1t_scrollbar_button@?%C:\Work\game\scrollbar.cpp1417215272@@UAE@XZ
-0x44d570	function	-	?read@@YA_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@AAUt_skill@@@Z
 0x4566e0	function	skill_properties	?size@?$vector@Ut_skill_properties@?%C:\Work\game\skill_properties.cpp284942587@@V?$allocator@Ut_skill_properties@?%C:\Work\game\skill_properties.cpp284942587@@@std@@@std@@QBEIXZ
 0x47b620	function	summon_obstacle	_$E70
 0x47b8b0	function	summon_obstacle	??_E?$t_bound_handler@Vt_summon_smoke@?%C:\Work\game\summon_obstacle.cpp224705972@@@@W7AEPAXI@Z
 0x47b8c0	function	summon_obstacle	??_E?$t_bound_handler_2@Vt_summon_smoke@?%C:\Work\game\summon_obstacle.cpp224705972@@V?$t_counted_ptr@Vt_combat_creature@@@@Ut_map_point_2d@@@@W7AEPAXI@Z
 0x47de30	function	-	??4t_string_vector@@QAEAAV0@ABV0@@Z
 0x47f610	function	teleport_spell	??_E?$t_bound_handler@Vt_teleport_spell@@@@W7AEPAXI@Z
+0x48c510	function	unit_48c4f0	??_Gt_timed_callback@@UAEPAXI@Z
+0x4a46a0	function	adventure_frame	??1t_timed_callback@@UAE@XZ
 0x4a8e30	function	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
 0x4a8e40	function	town_prison_window	??_E?$t_bound_handler_2@Vt_town_prison_window@@PAVt_button@@H@@W7AEPAXI@Z
 0x4a8e60	function	town_prison_window	??_E?$t_bound_handler_2@Vt_town_prison_window@@PAVt_scrollbar@@H@@W7AEPAXI@Z
@@ -766,6 +768,7 @@ rva	kind	unit	name
 0x5952c0	data	-	??_7t_spellbook_window@@6Bt_window@@@
 0x595444	data	-	??_7t_split_creatures_dialog@@6Bt_dialog_box@@@
 0x5954b0	data	-	??_7t_split_creatures_dialog@@6Bt_adventure_frame_listener@@@
+0x595c04	data	unit_48c4f0	??_7t_timed_callback@@6B@
 0x596008	data	-	??_8t_town@@7B@
 0x596010	data	-	??_8t_town@@7Bt_adventure_object@@@
 0x59601c	data	-	??_8t_town@@7Bt_abstract_stationary_adv_object@@@

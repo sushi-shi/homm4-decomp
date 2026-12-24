@@ -42,7 +42,7 @@ bool t_campaign_file::read(std::streambuf& stream)
 // Dead in retail (never called):
 bool t_campaign_file::write(std::streambuf& stream) const
 {
-	int version = k_campaign_file_version;
+	unsigned char version = k_campaign_file_version;
 
 	put<int>(stream, version);
 	m_data_buffer->write(stream);

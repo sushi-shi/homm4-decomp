@@ -23,16 +23,6 @@ rva	kind	unit	name
 0x9e9f0	function	-	??_Et_adventure_event_update_caravan@@W7AEPAXI@Z
 0xa46a0	data	unit_48c4f0	??1t_timed_callback@@UAE@XZ
 0xb2920	function	-	??1t_flag_guard@@QAE@XZ
-0x0b6aa0	function	-	?update_materials@t_adventure_frame@@QAEXXZ
-0xbbb20	data	-	?get_cannot_act_text@t_adventure_frame@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
-0xbbb20	function	-	?get_cannot_act_text@t_adventure_frame@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
-0x0bbb20	function	-	?get_cannot_act_text@t_adventure_frame@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
-0xbe050	function	-	?set_in_combat@t_adventure_frame@@QAEX_N@Z
-0xc5df0	function	-	?game_over@t_adventure_frame@@QAEXW4t_game_over_result@@H_N@Z
-0xc6700	function	-	?get_turn_duration_timer@t_adventure_frame@@QBE?AV?$t_counted_ptr@Vt_turn_duration_timer@@@@XZ
-0xc6720	function	-	?get_displayed_player_number@t_adventure_frame@@QBEHXZ
-0xc6750	function	-	?get_displayed_day@t_adventure_frame@@QBEHXZ
-0xc6960	function	-	?update_after_event@t_adventure_frame@@QAEXXZ
 0xc7290	function	-	?test@?$bitset@$05@std@@QBE_NI@Z
 0x0c8d20	function	-	??C?$t_counted_ptr@Vt_network_manager@@@@QBEPAVt_network_manager@@XZ
 0xca8f0	function	-	??0t_adventure_frame_listener@@QAE@PAVt_adventure_frame@@@Z

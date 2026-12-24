@@ -26,7 +26,7 @@ class t_adventure_object_cache_manager;
 class t_adventure_object_memory_cache;
 struct t_bitmap_cursor;
 class t_footprint;
-class t_mouse_event;
+struct t_mouse_event;
 class t_progress_handler;
 class t_tile_visibility_data;
 template <class t_pixel>

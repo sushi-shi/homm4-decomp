@@ -57,6 +57,8 @@ protected:
 class t_abstract_combat_object : public t_combat_saveable_object, public t_combat_object_base
 {
 public:
+	typedef std::list<t_counted_ptr<t_abstract_combat_object> > t_list;
+
 	t_abstract_combat_object(t_battlefield* battlefield);
 	virtual ~t_abstract_combat_object();
 
@@ -104,6 +106,14 @@ public:
 	{
 		return m_alpha;
 	}
+	t_list::iterator get_list_position() const
+	{
+		return m_list_position;
+	}
+	int  get_maximum_alpha() const
+	{
+		return m_maximum_alpha;
+	}
 	t_screen_point const& get_screen_position() const
 	{
 		return m_screen_position;
@@ -112,13 +122,45 @@ public:
 	{
 		return m_shadow_screen_point;
 	}
+	t_screen_rect const& get_shadow_view_rect() const // in the cells of t_battlefield_window
+	{
+		return m_shadow_view_rect;
+	}
+	t_screen_rect const& get_view_rect() const
+	{
+		return m_view_rect;
+	}
 	bool is_fading() const
 	{
 		return m_fader.get() != 0;
 	}
+	bool is_on_draw_list() const
+	{
+		return m_is_on_draw_list;
+	}
 	void move(t_battlefield& battlefield, t_map_point_3d const& position);
+	void set_list_position(t_list::iterator position)
+	{
+		m_list_position = position;
+	}
+	void set_maximum_alpha(int alpha)
+	{
+		m_maximum_alpha = alpha;
+	}
+	void set_on_draw_list(bool is_on_list)
+	{
+		m_is_on_draw_list = is_on_list;
+	}
 	void set_screen_position(t_screen_point const& position);
 	void set_shadow_displacement(int displacement, t_battlefield const& battlefield);
+	void set_shadow_view_rect(t_screen_rect const& rect)
+	{
+		m_shadow_view_rect = rect;
+	}
+	void set_view_rect(t_screen_rect const& rect)
+	{
+		m_view_rect = rect;
+	}
 
 protected:
 	static unsigned short get_version();
@@ -129,14 +171,14 @@ protected:
 private:
 	int                                  m_alpha; // 0 to 15
 	t_counted_ptr<t_combat_object_fader> m_fader;
-	int                                  m_unknown_20; // not 0 while it is drawn: set_alpha asks for it before invalidate
-	int                                  m_unknown_24; // 15, goes into a saved game behind the alpha
-	bool                                 m_unknown_28;
+	t_list::iterator                     m_list_position; // among the objects of the battlefield; 0 while it is not there
+	int                                  m_maximum_alpha; // 15, goes into a saved game behind the alpha
+	bool                                 m_is_on_draw_list;
 	t_screen_point                       m_screen_position;
 	int                                  m_shadow_displacement;
 	t_screen_point                       m_shadow_screen_point;
-	t_screen_rect                        m_view_rect;
 	t_screen_rect                        m_shadow_view_rect;
+	t_screen_rect                        m_view_rect;
 };
 
 #endif

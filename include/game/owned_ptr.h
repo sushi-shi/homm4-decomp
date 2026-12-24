@@ -23,6 +23,13 @@ public:
 	{
 		delete m_ptr;
 	}
+	t_owned_ptr& operator=(std::auto_ptr<t_type> ptr)
+	{
+		assert(ptr.get() == 0 || ptr.get() != m_ptr);
+		delete m_ptr;
+		m_ptr = ptr.release();
+		return *this;
+	}
 
 	t_type* get() const
 	{

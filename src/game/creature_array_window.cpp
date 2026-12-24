@@ -293,7 +293,7 @@ VA(0x006439c0, 0xf78)
 t_creature_array_window::t_creature_array_window(t_screen_point const& point, t_creature_array* army, t_layout layout,
                                                  int transfer_cost, t_window* parent, t_adventure_frame* frame,
                                                  bool accepts_others, bool allow_drags)
-	: t_window(t_screen_rect(point, t_screen_point(0, 0)), k_invisible, parent), m_army(army)
+	: t_window(t_screen_rect(point.x, point.y, point.x, point.y), k_invisible, parent), m_army(army)
 {
 	m_rings = g_creature_rings.get(0);
 	m_transfer_cost = transfer_cost;

@@ -60,3 +60,29 @@ When number and keyword disagree, the keyword decides.
 | `int8` | from 1: how far it goes, -1 without a limit |
 | `int8` | from 2: formation |
 | `int32` | from 3: importance for the computer player |
+
+## Player
+
+`write` 0x007E21E0, `read` 0x007E2600. A map holds the same with version 0: no version, no name, no color, and the
+alignment as an `int32`.
+
+| Type | Meaning |
+|---|---|
+| `uint16` | version, 12 |
+| text | from 2: name |
+| `uint8` | from 1: color |
+| `uint8` | alignment |
+| `bool` | played by the computer |
+| 7 × `int32` | gold, wood, ore, crystals, sulfur, mercury, gems |
+| `uint8` | team |
+| 6 × `bool` | from 3: the keys of the keymasters |
+| 12 × `uint8` | from 4: obelisks seen, by color |
+| `bool`, `uint16` | from 5: whether heroes have a highest level; if so, the level |
+| `uint32` | from 6: number of the computer in a network game |
+| `uint8` | from 7: importance for the computer players |
+| `bool`, `bool` | from 8: out of the game; to be put out of the game |
+| 43 bits | from 9: buildings whose help text the player has seen, one bit each in 6 bytes |
+| `bool` | from 10: unknown |
+| `uint32` | from 11: turn up to which the player has seen the events |
+| 2 × buffer | from 11: shroud and terrain for the replay of the other turns |
+| `bool`, text | from 12: whether there is a password; if so, the password |

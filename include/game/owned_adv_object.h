@@ -15,6 +15,8 @@ class t_abstract_stationary_adv_object : virtual public t_abstract_adv_object
 class t_stationary_adventure_object : public t_abstract_stationary_adv_object, public t_adventure_object
 {
 public:
+	int get_major_subtype() const;
+
 	virtual bool write_object(std::streambuf& stream) const;
 	virtual bool read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version);
 	virtual bool unknown_ac() const;

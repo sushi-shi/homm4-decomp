@@ -1113,3 +1113,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "creature_traits"
 source = "src/game/creature_traits.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "player"
+source = "src/game/player.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

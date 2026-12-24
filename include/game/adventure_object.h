@@ -10,11 +10,15 @@
 
 #include "adv_object_map_info.h"
 #include "counted_object.h"
+#include "handler.h"
 
 class t_adventure_map_window;
 class t_bitmap_cursor;
 class t_mouse_event;
 class t_progress_handler;
+class t_tile_visibility_data;
+template <class t_type>
+class t_map_segment_overlay;
 
 enum t_adv_object_icon_type;
 enum t_skill_mastery;
@@ -81,8 +85,21 @@ public:
 	virtual bool                   trigger_event(t_army& army);
 	virtual void                   update_state();
 
+	// A number that the map gives each of its objects, in the order in which they come to it.
+	unsigned int get_global_id() const
+	{
+		return m_global_id;
+	}
+	// Finds a cell next to the object where the army can stand; the handler may rule out cells.
+	bool find_adjacent_space(t_adv_map_point& result, t_creature_array const& army,
+	                         t_handler_2<t_adv_map_point const&, bool&> filter) const;
+	bool get_trigger_cell(t_adv_map_point& result) const;
+	void mark_visibility(int player_number, t_map_segment_overlay<t_tile_visibility_data>& overlay) const;
+
 private:
-	char m_unknown_1c[0x24];
+	char         m_unknown_1c[4];
+	unsigned int m_global_id;
+	char         m_unknown_24[0x1c];
 };
 
 #endif

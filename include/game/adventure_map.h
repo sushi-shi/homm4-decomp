@@ -32,6 +32,10 @@ public:
 	{
 		return m_day;
 	}
+	unsigned int    get_event_tick() const; // counts the turns of the players
+	void            increment_event_tick();
+	bool            record_replay_shroud(t_memory_buffer& terrain, t_memory_buffer& shroud);
+	void            update_event_buffer();
 	t_player const& get_current_player() const;
 	t_adventure_ai& get_ai();
 	t_player& get_local_player() const
@@ -72,6 +76,14 @@ public:
 		if (number < 0)
 			return 0;
 		return m_players[number].get();
+	}
+	t_player& get_player(int number) const
+	{
+		return *m_players[number];
+	}
+	int get_player_count() const
+	{
+		return m_players.size();
 	}
 	int          get_team_lighthouse_count(int player_number) const;
 	t_difficulty get_difficulty() const

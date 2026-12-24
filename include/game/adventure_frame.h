@@ -22,9 +22,11 @@ class t_adventure_frame : public t_window, public t_idle_processor
 public:
 	void                    game_over(t_game_over_result result, int team, bool unknown);
 	void                    evaluate_victory_condition();
+	t_adventure_map*        get_map() const;
 	t_adventure_map_window* get_map_window() const;
 	void                    update();
 	bool                    update_army(t_army* army);
+	void                    update_materials();
 };
 
 #endif

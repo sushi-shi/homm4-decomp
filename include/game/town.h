@@ -134,6 +134,7 @@ public:
 		return m_type;
 	}
 	bool has_built() const; // on this day
+	void init();
 	// Whether the town can ever have the building, or with the requirements, whether it can come to it by building.
 	bool is_enabled(t_town_building building, bool check_requirements = true) const;
 	void set_start_buildings();
@@ -215,7 +216,6 @@ private:
 		t_skill_set                required_skills;
 	};
 
-	void init();
 	void remove_mage_guilds();
 
 	t_owned_ptr<t_ai_town_data_cache> m_ai_data_cache;

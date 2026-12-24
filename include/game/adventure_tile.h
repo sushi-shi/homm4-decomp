@@ -2,9 +2,11 @@
 //
 // Evidence: the functions of the units adventure_map and army that the compiler expanded; the debug map has the names. The
 // members that the units matched so far do not use are open.
+// The constructor is inline: the debug build has it in a section of its own, and t_adventure_map::initialize holds its copy.
 #ifndef ADVENTURE_TILE_H
 #define ADVENTURE_TILE_H
 
+#include <string.h>
 #include <vector>
 
 #include "abstract_adventure_tile.h"
@@ -17,7 +19,22 @@ enum t_path_search_type;
 class t_adventure_tile : public t_abstract_adventure_tile
 {
 public:
-	t_adventure_tile();
+	t_adventure_tile()
+	{
+		m_block_count = 0;
+		m_bridge_count = 0;
+		m_unknown_d = 0;
+		m_unknown_e = 0;
+		m_unknown_1a = 0;
+		m_unknown_1b = 0;
+		m_ramp_count = 0;
+		m_unknown_1f = 0;
+		m_unknown_20 = 0;
+		m_unknown_c = 0;
+		m_unknown_10 = -1;
+		memset(m_edge_block_counts, 0, sizeof(m_edge_block_counts));
+		memset(m_unknown_1d, 0, sizeof(m_unknown_1d));
+	}
 
 	bool blocks_army(t_creature_array const& army, t_adventure_map const& map, bool on_bridge, t_path_search_type search_type) const;
 	bool has_bridge() const
@@ -50,13 +67,19 @@ public:
 	}
 
 private:
-	char             m_unknown_c[8];
+	char             m_unknown_c;
+	char             m_unknown_d;
+	char             m_unknown_e;
+	int              m_unknown_10;
 	unsigned char    m_block_count;
 	unsigned char    m_bridge_count;
 	unsigned char    m_edge_block_counts[2][2]; // by edge, on the ground and on a bridge
-	char             m_unknown_1a[2];
+	char             m_unknown_1a;
+	char             m_unknown_1b;
 	unsigned char    m_ramp_count;
-	char             m_unknown_1d[7];
+	char             m_unknown_1d[2];
+	char             m_unknown_1f;
+	char             m_unknown_20;
 	std::vector<int> m_triggers[2]; // on the ground and on a bridge
 };
 

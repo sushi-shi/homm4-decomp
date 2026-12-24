@@ -280,12 +280,11 @@ rva	name	reason
 0xf380	?animates@t_adventure_spell_effect@@UBE_NXZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
 0xf380	?are_any_cells_flat@t_graveyard_footprint@?%C:\Work\game\army.cpp152251695@@EBE_NXZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
 0xf380	?are_any_cells_impassable@t_graveyard_footprint@?%C:\Work\game\army.cpp152251695@@EBE_NXZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
-0xf390	?ai_wants_primary_skill@@YA_NPBVt_hero@@W4t_skill_type@@PBVt_creature_array@@@Z	equal bodies and references; the copy that was kept stands in abstract_combat_object
+0xf390	?ai_wants_primary_skill@@YA_NPBVt_hero@@W4t_skill_type@@PBVt_creature_array@@@Z	a body that only returns true; the copy that was kept stands in abstract_combat_object
 0xf390	?can_be_hidden@t_army@@UBE_NXZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
 0xf390	?get_building_delay@t_player@@QBEEXZ	a function that returns 1, called by t_town::buy_building; the copy that was kept stands in combat_object_base
 0xf390	?is_actor@t_actor@@UBE_NXZ	a function that returns true, called by the table of t_army; the copy that was kept stands in combat_object_base
 0xf390	?is_removable@t_army@@UBE_NXZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
-0xf390	?ai_wants_primary_skill@@YA_NPBVt_hero@@W4t_skill_type@@PBVt_creature_array@@@Z	a body that only returns true; the copy that was kept stands in abstract_combat_object
 0xf470	?get_subimage_count@t_placed_event_trigger@@UBEHXZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
 0xf470	?get_version@t_adventure_object@@UBEHXZ	returns 0; the copy that was kept stands in abstract_combat_object
 0xf600	??1t_key_event@@QAE@XZ	an empty function; the copy that was kept stands in abstract_combat_object
@@ -2687,16 +2686,16 @@ rva	name	reason
 0x4191d0	?cancel_clicked@t_campaign_selection_dialog@@IAEXPAVt_button@@@Z	equal bodies and references; the copy that was kept stands in scenario_info_window
 0x4191d0	?close_click@t_blacksmith_window@@IAEXPAVt_button@@@Z	equal bodies and references; the copy that was kept stands in scenario_info_window
 0x4191d0	?close_click@t_castle_window@@IAEXPAVt_button@@@Z	equal bodies and references; the copy that was kept stands in scenario_info_window
+0x4191d0	?close_click@t_dialog_combat_creature@@IAEXPAVt_button@@@Z	equal bodies and references; the copy that was kept stands in scenario_info_window
 0x4191d0	?close_click@t_mage_guild_window@@IAEXPAVt_button@@@Z	equal bodies and references; the copy that was kept stands in scenario_info_window
+0x4191d0	?close_click@t_skeleton_transformer_window@@IAEXPAVt_button@@@Z	equal bodies and references; the copy that was kept stands in scenario_info_window
 0x4191d0	?close_click@t_skill_choice_dialog@@IAEXPAVt_button@@@Z	equal bodies and references; the copy that was kept stands in scenario_info_window
 0x4191d0	?close_click@t_town_prison_window@@AAEXPAVt_button@@@Z	equal bodies and references; the copy that was kept stands in scenario_info_window
 0x4191d0	?close_click@t_treasure_chest_window@@IAEXPAVt_button@@@Z	equal bodies and references; the copy that was kept stands in scenario_info_window
 0x4191d0	?close_clicked@t_dialog_caravan_view@@AAEXPAVt_button@@@Z	equal bodies and references; the copy that was kept stands in scenario_info_window
 0x4191d0	?close_clicked@t_quest_log_window@@IAEXPAVt_button@@@Z	equal bodies and references; the copy that was kept stands in scenario_info_window
 0x4191d0	?close_clicked@t_seminary_window@@IAEXPAVt_button@@@Z	equal bodies and references; the copy that was kept stands in scenario_info_window
-0x4191d0	?close_click@t_dialog_combat_creature@@IAEXPAVt_button@@@Z	equal bodies and references; the copy that was kept stands in scenario_info_window
 0x4191d0	?ok_clicked@t_thieves_guild_window@@IAEXPAVt_button@@@Z	equal bodies and references; the copy that was kept stands in scenario_info_window
-0x4191d0	?close_click@t_skeleton_transformer_window@@IAEXPAVt_button@@@Z	equal bodies and references; the copy that was kept stands in scenario_info_window
 0x4192c0	??_E?$t_bound_handler_1@Vt_scenario_info_window@@PAVt_button@@@@W7AEPAXI@Z	equal bodies and references; the copy that was kept stands here under the name of scenario_info_window
 0x425b10	??1?$t_script_targeted_boolean_expression@W4t_script_army_target@@@@UAE@XZ	equal bodies and references; the copy that was kept stands in script_creature_action
 0x425b10	??1t_abstract_combat_ai_action@@UAE@XZ	equal bodies and references; the copy that was kept stands in script_creature_action

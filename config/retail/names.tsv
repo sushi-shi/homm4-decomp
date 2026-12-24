@@ -135,6 +135,7 @@ rva	kind	unit	name
 0xf43b0	function	-	??_Et_adventure_map@@W7AEPAXI@Z
 0xf8e20	function	-	??_E?$t_bound_handler@Vt_army_mover@@@@W7AEPAXI@Z
 0xfff20	function	adventure_path_finder	_$E50
+0x139860	function	army_dialog_base	??_E?$t_bound_handler@Vt_army_dialog_base@@@@W7AEPAXI@Z
 0x106b10	data	adventure_spell	??0t_dialog_adv_spell_target@@QAE@PAVt_window@@PAVt_adventure_frame@@@Z
 0x10a440	function	adventure_spell_effect	?accept@t_adventure_spell_effect@@$4PPPPPPPM@A@AEXAAVt_abstract_adv_object_visitor@@@Z
 0x10a450	function	adventure_spell_effect	?animates@t_adventure_spell_effect@@$4PPPPPPPM@A@BE_NXZ
@@ -704,6 +705,7 @@ rva	kind	unit	name
 0x35b990	function	kingdom_overview_window	??_E?$t_bound_handler_1@Vt_kingdom_overview_window@@PAVt_button@@@@W7AEPAXI@Z
 0x35b9a0	function	kingdom_overview_window	??_E?$t_bound_handler_2@Vt_kingdom_overview_window@@PAVt_scrollbar@@H@@W7AEPAXI@Z
 0x35b9d0	function	kingdom_overview_window	??_E?$t_bound_handler_2@Vt_kingdom_overview_window@@PAVt_button@@H@@W7AEPAXI@Z
+0x35b9f0	function	kingdom_overview_window	??_E?$t_handler_base_2@PAVt_button@@H@@W7AEPAXI@Z
 0x3653b0	function	-	??_E?$t_bound_handler_1@Vt_mage_guild_window@@PAVt_button@@@@W7AEPAXI@Z
 0x370710	function	-	??1t_network_player_map@@QAE@XZ
 0x372820	function	-	??1t_network_application_description@@QAE@XZ

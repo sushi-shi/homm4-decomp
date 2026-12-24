@@ -619,6 +619,10 @@ void t_spellbook_window::create_labels(t_screen_point origin)
 	points->set_drop_shadow(true, t_pixel_24(0, 0, 0));
 }
 
+// Evidence: the debug build constructs its locals in this order, one constructor call for each: one without arguments,
+// window_rect, five without arguments, layer_name, three without arguments. These are two more objects of the kind of
+// t_screen_rect or t_screen_point than the function uses. image_rect stands for one of them; its name, its type and its
+// place among the last three are guesses. information_position may be the other one.
 VA(0x0086c800, 0x1069)
 void t_spellbook_window::create_spell_icons(t_screen_point origin)
 {
@@ -626,7 +630,6 @@ void t_spellbook_window::create_spell_icons(t_screen_point origin)
 	t_screen_point columns[2];
 	t_screen_point rows[k_spells_per_page / 2];
 	t_screen_rect  rect;
-	t_screen_rect  icon_rect;
 	t_screen_rect  window_rect(0, 0, 0, 0); // stays empty, the window takes its size from its children
 	t_screen_rect  name_rect;
 	t_screen_rect  cost_rect;
@@ -634,6 +637,7 @@ void t_spellbook_window::create_spell_icons(t_screen_point origin)
 	t_screen_rect  cost_background_rect;
 	t_screen_point artifact_offset;
 	std::string    layer_name;
+	t_screen_rect  icon_rect;
 	t_screen_rect  image_rect; // is never used
 	int            i;
 	int            row;
@@ -903,10 +907,9 @@ static std::string get_cost_string(t_spellbook_window_data const& data, int cost
 	return format_string("%i ", data.potion_count) + static_cast<std::string const&>(k_text_potions);
 }
 
-// Evidence: the rectangle of the wand's charges is a reconstruction. Its right side is never stored before it is
-// computed, so the sides were set one by one. One more use of m_charge_windows[i], of which no code is left, is
-// proven by its effect: without it VC6 walks the window tables with pointers, and the game indexes them. That this
-// use was the width of the window is a guess.
+// Evidence: the sides of the wand's rectangle. The debug build has the calls of width() and height() in front of the one
+// in the last line, each followed by the 14 bytes of `x = y + result`, and between those two and the last line one more
+// assignment of 4 bytes, of which the game has nothing left and which is not written here.
 VA(0x0086e5f0, 0xfdb)
 void t_spellbook_window::scroll_spells(int index)
 {
@@ -954,7 +957,7 @@ void t_spellbook_window::scroll_spells(int index)
 				frame = m_frames->find("generic");
 			else
 				frame = m_frames->find(k_town_keyword[alignment]);
-			rect = frame->get_rect();
+			rect = frame->get_rect(); // is never used; the debug build has the call and the copy
 			m_frame_windows[i]->set_bitmap(frame, false);
 			m_frame_windows[i]->set_visible(true);
 			m_name_backgrounds[i]->set_visible(true);
@@ -972,12 +975,12 @@ void t_spellbook_window::scroll_spells(int index)
 			{
 				t_screen_rect rect = m_bitmaps->find("cost")->get_rect(); // is replaced at once
 				t_screen_rect window_rect = m_charge_windows[i]->to_parent(m_charge_windows[i]->get_screen_rect());
-				int           width = m_charge_windows[i]->get_width(); // is never used
 				double        part = static_cast<double>(data.spell_points) / data.max_spell_points;
 
 				rect.left = window_rect.left;
 				rect.top = window_rect.top;
-				rect.bottom = window_rect.bottom;
+				rect.right = rect.left + window_rect.width();
+				rect.bottom = rect.top + window_rect.height();
 				rect.right = window_rect.width() * part + window_rect.left;
 				m_charge_windows[i]->move(rect, true);
 				m_charge_windows[i]->set_visible(true);
@@ -1195,6 +1198,8 @@ void t_spellbook_detail_window::set_spell(t_spellbook_window_data const& data)
 	else
 		frame = m_frames->find(k_town_keyword[alignment]);
 
+	// Evidence: the debug build has one call here that takes `this` and one address, and its result is not used. That the
+	// call is get_rect is a reading, after scroll_spells, which has it in the same place.
 	t_screen_rect rect = frame->get_rect(); // is never used
 
 	m_frame->set_bitmap(frame, false);

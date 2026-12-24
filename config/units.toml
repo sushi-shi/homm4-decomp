@@ -2079,3 +2079,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "steal_enchantment"
 source = "src/game/steal_enchantment.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "spell_sparks"
+source = "src/game/spell_sparks.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

@@ -1422,6 +1422,13 @@ rva	kind	unit	name
 0x6c7090	data	spell_actor_animation	_k_unknown_battlefield_size_1
 0x6c7098	data	spell_actor_animation	_k_battlefield_size
 0x6c70a0	data	spell_actor_animation	_k_tile_size
+0x6cea34	data	spell_sparks	_k_registration
+0x6cea68	data	spell_sparks	_k_unknown_battlefield_size_4
+0x6cea70	data	spell_sparks	_k_half_battlefield_cell
+0x6cea78	data	spell_sparks	_k_unknown_battlefield_size_2
+0x6cea80	data	spell_sparks	_k_unknown_battlefield_size_1
+0x6cea88	data	spell_sparks	_k_battlefield_size
+0x6cea90	data	spell_sparks	_k_tile_size
 0x6cedc0	data	stationary_adventure_object	_k_tile_size
 0x6cedc8	data	stationary_combat_object	__Wios_init
 0x6cedc9	data	stationary_combat_object	__Ios_init

@@ -167,6 +167,7 @@ public:
 	void            set_boolean_script_variable(std::string const& name, bool value);
 	bool            record_set_owner_event(t_owned_adv_object* object, int player_number);
 	bool            record_update_event(t_adventure_object* object, bool unknown);
+	bool            record_update_event(t_caravan* caravan);
 	bool            record_teleport_event(t_adventure_object* object, t_adv_map_point from, t_level_map_point_2d to);
 	// map_number: which of the maps of the campaign it is.
 	void start_event_record();
@@ -235,6 +236,10 @@ public:
 		if (result == m_global_ids.end())
 			return 0;
 		return result->second.get();
+	}
+	int get_new_caravan_id()
+	{
+		return m_next_caravan_id++;
 	}
 	t_adventure_tile& get_adv_tile(t_level_map_point_2d const& point)
 	{
@@ -445,7 +450,9 @@ private:
 	char                                  m_unknown_394[4];
 	bool                                  m_can_choose_position;
 	bool                                  m_is_multi_scenario;
-	char                                  m_unknown_39a[0xda];
+	char                                  m_unknown_39a[2];
+	int                                   m_next_caravan_id;
+	char                                  m_unknown_3a0[0xd4];
 	t_obelisk_data                        m_obelisk_data[k_obelisk_color_count];
 	std::list<t_obelisk_marker>           m_obelisk_markers[k_obelisk_color_count];
 	char                                  m_unknown_5f4[4];

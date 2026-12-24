@@ -2009,3 +2009,13 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "score_computer"
 source = "src/game/score_computer.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "caravan"
+source = "src/game/caravan.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "caravan_set"
+source = "src/game/caravan_set.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

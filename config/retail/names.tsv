@@ -1569,4 +1569,11 @@ rva	kind	unit	name
 0x298c70	function	dialog_caravan_view	??_E?$t_handler_base_2@PAVt_creature_info_window@@H@@W7AEPAXI@Z
 0x298c80	function	dialog_caravan_view	??_E?$t_bound_handler_2@Vt_dialog_caravan_view@@PAVt_scrollbar@@H@@W7AEPAXI@Z
 0x298c90	function	dialog_caravan_view	??_E?$t_bound_handler_1@Vt_dialog_caravan_view@@PAVt_button@@@@W7AEPAXI@Z
-0xc6750	function	adventure_frame	?get_displayed_day@t_adventure_frame@@QBEHXZ
+0xc6750	function	-	?get_displayed_day@t_adventure_frame@@QBEHXZ
+0xc6720	function	-	?get_displayed_player_number@t_adventure_frame@@QBEHXZ
+0x6a6118	data	caravan	_k_tile_size
+0x57ea34	data	-	??_8t_caravan@@7B@
+0xe4220	data	-	?record_update_event@t_adventure_map@@QAE_NPAVt_caravan@@@Z
+0x57ea30	data	-	??_7t_caravan@@6B@
+0x57e9f4	data	-	??_7t_caravan@@6Bt_creature_array@@@
+0x57e9b4	data	-	??_7t_caravan@@6Bt_adv_object_map_info@@@

@@ -20,10 +20,7 @@ class t_quest_origin_site : public t_stationary_adventure_object
 public:
 	t_quest_origin_site(t_stationary_adventure_object const& other);
 
-	std::string const& get_quest_log_entry() const
-	{
-		return m_quest_log_entry;
-	}
+	std::string const& get_quest_log_entry() const;
 
 	virtual std::string get_name() const;
 	virtual void        initialize(t_adventure_map& map);

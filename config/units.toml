@@ -3016,3 +3016,18 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "dialog_view_world"
 source = "src/game/dialog_view_world.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "quest_site"
+source = "src/game/quest_site.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "carryover_data"
+source = "src/game/carryover_data.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_object_strings"
+source = "src/game/adv_object_strings.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

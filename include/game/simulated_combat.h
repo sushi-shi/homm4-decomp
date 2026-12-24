@@ -23,7 +23,7 @@ class t_adventure_frame;
 class t_adventure_map;
 class t_army;
 class t_combat_creature;
-class t_combat_town_info;
+struct t_combat_escape_data;
 class t_creature_stack;
 class t_player;
 class t_town;
@@ -129,11 +129,11 @@ class t_simulated_combat
 public:
 	t_simulated_combat(t_creature_array& attacker, t_player* attacking_player, int attacker_magic_dampener,
 	                   t_creature_array& defender, t_player* defending_player, int defender_magic_dampener, t_adventure_map& map,
-	                   t_adv_map_point const& location, t_town* town, t_combat_town_info const& town_info);
+	                   t_adv_map_point const& location, t_town* town, t_combat_escape_data const& escape_data);
 	t_simulated_combat(t_creature_array** armies, t_player** players, t_town* town, t_adv_map_point const& location, bool at_sea,
 	                   t_abstract_grail_data_source const& attacker_grail_data, int attacker_magic_dampener,
 	                   t_abstract_grail_data_source const& defender_grail_data, int defender_magic_dampener,
-	                   t_combat_town_info const& town_info);
+	                   t_combat_escape_data const& escape_data);
 	~t_simulated_combat();
 
 	void add(t_simulated_combat_creature* creature);
@@ -191,7 +191,7 @@ protected:
 	t_creature_array                          m_losses[2];
 	int                                       m_magic_dampener[2];
 	t_player*                                 m_players[2];
-	t_combat_town_info const&                 m_town_info;
+	t_combat_escape_data const&                 m_escape_data;
 	t_combat_result                           m_result;
 	bool                                      m_at_sea;
 	bool                                      m_casts_spells[2];

@@ -1,7 +1,6 @@
 // What happens after a combat: the losses, the booty, and the dialogs that tell of it.
 //
-// Evidence: partial. The debug map has the names. t_combat_town_info is not in the debug build, the game has its name in the
-// types of the functions.
+// Evidence: partial. The debug map has the names.
 #ifndef REPORT_COMBAT_RESULTS_H
 #define REPORT_COMBAT_RESULTS_H
 
@@ -10,7 +9,7 @@
 #include "counted_ptr.h"
 
 class t_army;
-class t_combat_town_info;
+struct t_combat_escape_data;
 class t_creature_array;
 class t_creature_stack;
 class t_hero;
@@ -25,15 +24,15 @@ t_hero* do_resurrection(t_creature_array& army, t_creature_array const& losses, 
 void    post_process_apply_combat_surrender(t_creature_array** armies, t_player** players, t_creature_array* losses,
                                             t_combat_result result, t_adv_map_point const& location, t_window* window,
                                             t_town* town, t_artifact_list artifacts, bool unknown, bool const* are_real_armies,
-                                            t_counted_ptr<t_army>& prisoners, t_combat_town_info const& town_info);
+                                            t_counted_ptr<t_army>& prisoners, t_combat_escape_data const& escape_data);
 void    post_process_combat_results(t_creature_array** armies, t_player** players, t_creature_array* losses,
                                     t_combat_result result, t_window* window, t_town const* town,
-                                    t_combat_town_info const& town_info);
+                                    t_combat_escape_data const& escape_data);
 void    report_combat_results(t_creature_array** armies, t_player** players, t_creature_array* losses, t_combat_result result,
                               t_window* window, bool in_town, t_counted_ptr<t_creature_stack> (&leaders)[2],
-                              t_combat_town_info const& town_info);
+                              t_combat_escape_data const& escape_data);
 void    send_combat_report(t_creature_array** armies, int const* player_numbers, t_creature_array const* losses,
                            t_combat_result result, t_town const* town, t_counted_ptr<t_creature_stack> (&leaders)[2],
-                           t_combat_town_info const& town_info);
+                           t_combat_escape_data const& escape_data);
 
 #endif

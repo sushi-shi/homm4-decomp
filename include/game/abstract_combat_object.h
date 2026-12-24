@@ -6,6 +6,7 @@
 #ifndef ABSTRACT_COMBAT_OBJECT_H
 #define ABSTRACT_COMBAT_OBJECT_H
 
+#include <list>
 #include <streambuf>
 
 #include "battlefield_size.h"
@@ -70,7 +71,6 @@ public:
 	typedef std::list<t_counted_ptr<t_abstract_combat_object> > t_list;
 
 	t_abstract_combat_object(t_battlefield* battlefield);
-	virtual ~t_abstract_combat_object();
 
 	virtual bool                 blocks_movement() const;
 	virtual void                 draw_shadow_to(unsigned long time, t_screen_rect const& source, t_abstract_bitmap<unsigned short>& bitmap,

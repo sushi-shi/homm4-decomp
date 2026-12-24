@@ -361,8 +361,8 @@ VA(0x008462f0, 0x342)
 t_simulated_combat::t_simulated_combat(t_creature_array& attacker, t_player* attacking_player, int attacker_magic_dampener,
                                        t_creature_array& defender, t_player* defending_player, int defender_magic_dampener,
                                        t_adventure_map& map, t_adv_map_point const& location, t_town* town,
-                                       t_combat_town_info const& town_info)
-	: m_town_info(town_info)
+                                       t_combat_escape_data const& escape_data)
+	: m_escape_data(escape_data)
 {
 	int i;
 
@@ -397,8 +397,8 @@ VA(0x00846850, 0x291)
 t_simulated_combat::t_simulated_combat(t_creature_array** armies, t_player** players, t_town* town, t_adv_map_point const& location,
                                        bool at_sea, t_abstract_grail_data_source const& attacker_grail_data,
                                        int attacker_magic_dampener, t_abstract_grail_data_source const& defender_grail_data,
-                                       int defender_magic_dampener, t_combat_town_info const& town_info)
-	: m_town_info(town_info)
+                                       int defender_magic_dampener, t_combat_escape_data const& escape_data)
+	: m_escape_data(escape_data)
 {
 	t_adventure_map* map = armies[0]->get_map();
 	int              i;
@@ -1105,10 +1105,10 @@ void t_simulated_combat::report_results(t_adventure_frame* frame)
 			else
 				player_numbers[i] = -1;
 		}
-		send_combat_report(m_armies, player_numbers, m_losses, m_result, m_town, m_leaders, m_town_info);
+		send_combat_report(m_armies, player_numbers, m_losses, m_result, m_town, m_leaders, m_escape_data);
 	}
 	if (local)
-		report_combat_results(m_armies, m_players, m_losses, m_result, frame, m_town != 0, m_leaders, m_town_info);
+		report_combat_results(m_armies, m_players, m_losses, m_result, frame, m_town != 0, m_leaders, m_escape_data);
 }
 
 VA(0x008488e0, 0x102)
@@ -1142,7 +1142,7 @@ void t_simulated_combat::record_results(t_adventure_frame* frame)
 		if (m_players[i] == 0 || m_players[i]->is_computer())
 			m_armies[i]->consolidate();
 	}
-	post_process_combat_results(m_armies, m_players, m_losses, m_result, frame, m_town, m_town_info);
+	post_process_combat_results(m_armies, m_players, m_losses, m_result, frame, m_town, m_escape_data);
 }
 
 VA(0x008489f0, 0x83)
@@ -1154,7 +1154,7 @@ void t_simulated_combat::finalize_combat(t_adventure_frame* frame, bool const* a
 			(*m_armies[i])[j].clear_temporary_bonuses();
 	}
 	post_process_apply_combat_surrender(m_armies, m_players, m_losses, m_result, m_location, frame, m_town, m_artifacts,
-	                                    m_unknown_38, are_real_armies, prisoners, m_town_info);
+	                                    m_unknown_38, are_real_armies, prisoners, m_escape_data);
 }
 
 VA(0x00848a80, 0x76)

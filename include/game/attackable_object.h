@@ -22,8 +22,9 @@ class t_attackable_object : virtual public t_abstract_target, virtual public t_h
 {
 public:
 	t_attackable_object()
-		: m_is_elevated(false), m_new_damage(0)
 	{
+		m_is_elevated = false;
+		m_new_damage = 0;
 	}
 
 	// Returns the damage that the object can still take.

@@ -33,9 +33,9 @@ public:
 	{
 		m_terrain_maps.clear();
 	}
-	int                           get_approximate_battle_length()
+	int                           get_approximate_battle_length() // in turns
 	{
-		if (m_approximate_battle_length < 0)
+		if (m_approximate_battle_length == -1)
 			calculate_approximate_battle_length();
 		return m_approximate_battle_length;
 	}
@@ -61,7 +61,7 @@ public:
 	t_combat_terrain_map const&   get_terrain_map(int footprint_size);
 	double                        get_total_combat_value(bool defender)
 	{
-		if (m_total_combat_values[defender] < 0.0)
+		if (m_total_combat_values[0] < 0.0)
 			generate_total_combat_values();
 		return m_total_combat_values[defender];
 	}

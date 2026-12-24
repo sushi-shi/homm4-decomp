@@ -1,11 +1,16 @@
 // Read and write the objects of a saved combat. An object that several others point to is stored once.
 //
-// Evidence: partial. t_combat_creature::read (0x005F97A0) and write (0x005FA430) show the battlefield and the stream, the debug
+// Evidence: t_combat_creature::read (0x005F97A0) and write (0x005FA430) show the battlefield and the stream, the debug
 // map names get_battlefield and get_stream.
 #ifndef COMBAT_READER_H
 #define COMBAT_READER_H
 
+#include <map>
 #include <streambuf>
+#include <vector>
+
+#include "combat_saveable_object.h"
+#include "counted_ptr.h"
 
 class t_abstract_combat_object;
 class t_attackable_obstacle;
@@ -13,7 +18,6 @@ class t_battlefield;
 class t_castle_gate;
 class t_combat_creature;
 class t_combat_label;
-class t_combat_saveable_object;
 class t_compound_object;
 class t_stationary_combat_object;
 
@@ -28,6 +32,10 @@ public:
 	{
 		return m_stream;
 	}
+	unsigned short get_version() const
+	{
+		return m_version;
+	}
 	t_abstract_combat_object*   read_abstract_object();
 	t_attackable_obstacle*      read_attackable_obstacle();
 	t_compound_object*          read_compound_object();
@@ -39,10 +47,10 @@ public:
 private:
 	t_combat_saveable_object* read_object();
 
-	int             m_unknown_00;
-	t_battlefield&  m_battlefield;
-	unsigned char   m_unknown_08[0x18 - 8];
-	std::streambuf& m_stream;
+	unsigned short                                        m_version; // of the saved combat
+	t_battlefield&                                        m_battlefield;
+	std::vector<t_counted_ptr<t_combat_saveable_object> > m_objects; // that were read already, the first has the number 1
+	std::streambuf&                                       m_stream;
 };
 
 class t_combat_writer
@@ -59,9 +67,9 @@ public:
 	bool write(t_combat_saveable_object const* object);
 
 private:
-	t_battlefield const& m_battlefield;
-	unsigned char        m_unknown_04[0x14 - 4]; // the numbers of the objects that are stored already
-	std::streambuf&      m_stream;
+	t_battlefield const&                                         m_battlefield;
+	std::map<t_counted_const_ptr<t_combat_saveable_object>, int> m_objects; // that are stored already, and their numbers
+	std::streambuf&                                              m_stream;
 };
 
 #endif

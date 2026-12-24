@@ -184,18 +184,34 @@ public:
 	{
 		return m_map_id >= 0;
 	}
+	t_adventure_map_window* get_map_window() const; // 0 if the object is not on a map or nobody sees it
+	// Whether the player does not see the object now, or never saw it.
+	bool hidden_by_fog_of_war(int player_number) const;
+	bool hidden_by_shroud(int team) const;
+	bool is_under_fog_of_war(int team) const; // the same without regard to the options and to the kind of object
+	bool is_under_shroud(int team) const;
+	void float_object();
 	void move(t_adv_map_point const& point);
 	// The object is drawn anew when as many moves have ended as were begun.
 	void on_move_begin();
 	void on_move_end();
+	void sink_object();
 	// Finds a cell next to the object where the army can stand; the handler may rule out cells.
 	bool find_adjacent_space(t_adv_map_point& result, t_creature_array const& army,
-	                         t_handler_2<t_adv_map_point const&, bool&> filter) const;
+	                         t_handler_2<t_adv_map_point const&, bool&> filter
+	                         = t_handler_2<t_adv_map_point const&, bool&>()) const;
+	bool find_adjacent_space(t_adv_map_point& result, t_creature_array const& army, bool at_sea,
+	                         t_handler_2<t_adv_map_point const&, bool&> filter
+	                         = t_handler_2<t_adv_map_point const&, bool&>()) const;
 	// Finds the nearest cell that the army can reach from the object.
 	bool find_nearby_space(t_adv_map_point& result, t_creature_array const& army) const;
 	t_skill_mastery get_information_level() const; // what the local player may know of it; less than 0 for nothing
+	// Calls the handler with each cell next to the object that sets it off, and with the cell of the object there, until it
+	// accepts one.
+	bool            scan_adjacent_spaces(t_handler_3<t_adv_map_point const&, t_adv_map_point const&, bool&> handler,
+	                                     t_adv_map_point& result) const;
 	bool            get_trigger_cell(t_adv_map_point& result) const;
-	void mark_visibility(int player_number, t_map_segment_overlay<t_tile_visibility_data>& overlay) const;
+	void            mark_visibility(int level, t_map_segment_overlay<t_tile_visibility_data>& overlay) const;
 
 protected:
 	void on_owner_changed(int new_player_number, int old_player_number);

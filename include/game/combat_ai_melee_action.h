@@ -4,20 +4,7 @@
 #ifndef COMBAT_AI_MELEE_ACTION_H
 #define COMBAT_AI_MELEE_ACTION_H
 
-#include "counted_object.h"
-
-class t_combat_ai;
-
-class t_abstract_combat_ai_action : public t_counted_object
-{
-public:
-	virtual ~t_abstract_combat_ai_action()
-	{
-	}
-
-	virtual void perform_action() = 0;
-	virtual void weigh_action(t_combat_ai const& ai) = 0;
-};
+#include "abstract_combat_ai_action.h"
 
 class t_combat_ai_melee_action : public t_abstract_combat_ai_action
 {

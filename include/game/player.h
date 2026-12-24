@@ -109,6 +109,7 @@ public:
 	{
 		return m_battle_score;
 	}
+	unsigned char       get_building_delay() const; // in days, after a town has built
 	unsigned int get_battles_won() const
 	{
 		return m_battles_won;
@@ -257,6 +258,7 @@ public:
 	void  ai_calculate_resource_demand(int day);
 	float ai_get_artifact_value(t_artifact_level level) const;
 	int   ai_get_discretionary_amount(int material) const;
+	t_material_array const& ai_get_discretionary_funds() const;
 	void  ai_set_discretionary_funds(t_material_array const& funds);
 	void  ai_spend_discretionary(t_material_array const& materials);
 	void  ai_start_turn(t_adventure_map& map);

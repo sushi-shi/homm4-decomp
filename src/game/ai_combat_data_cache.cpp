@@ -152,7 +152,7 @@ static int predict_combat(t_battlefield& battlefield, bool attacker_casts_spells
 	t_simulated_combat      combat(battlefield.get_armies(), battlefield.get_players(), context.get_town(),
 	                               context.get_location(), battlefield.is_sea_battle(), battlefield.get_grail_data(false),
 	                               battlefield.get_magic_dampener_bonus(false), battlefield.get_grail_data(true),
-	                               battlefield.get_magic_dampener_bonus(true), battlefield.get_town_info());
+	                               battlefield.get_magic_dampener_bonus(true), battlefield.get_escape_data());
 	t_simulated_creature_index       index;
 	t_combat_creature_list::iterator iter = battlefield.creatures_begin();
 	t_combat_creature_list::iterator end = battlefield.creatures_end();

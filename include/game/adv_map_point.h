@@ -23,6 +23,11 @@ struct t_level_map_point_2d : public t_map_point_2d
 	{
 	}
 
+	t_level_map_point_2d& operator+=(t_map_point_2d const& other)
+	{
+		t_map_point_2d::operator+=(other);
+		return *this;
+	}
 	t_level_map_point_2d& operator-=(t_level_map_point_2d const& other)
 	{
 		t_map_point_2d::operator-=(other);
@@ -36,6 +41,19 @@ struct t_level_map_point_2d : public t_map_point_2d
 inline bool operator==(t_level_map_point_2d const& left, t_level_map_point_2d const& right)
 {
 	return (t_map_point_2d const&)left == right && left.level == right.level;
+}
+
+inline t_level_map_point_2d operator+(t_level_map_point_2d const& left, t_map_point_2d const& right)
+{
+	t_level_map_point_2d result = left;
+
+	result += right;
+	return result;
+}
+
+inline t_level_map_point_2d operator+(t_map_point_2d const& left, t_level_map_point_2d const& right)
+{
+	return right + left;
 }
 
 inline t_level_map_point_2d operator-(t_level_map_point_2d const& left, t_level_map_point_2d const& right)

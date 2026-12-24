@@ -134,7 +134,8 @@ enum t_combat_state
 	k_combat_state_automatic_turn,
 	k_combat_state_player_turn,
 	k_combat_state_remote_turn, // on the other computer
-	k_combat_state_action = 5,
+	k_combat_state_unknown_4,
+	k_combat_state_action,
 	k_combat_state_ended
 };
 
@@ -155,9 +156,9 @@ public:
 		t_spell                        get_spell() const;
 
 	private:
-		t_counted_ptr<t_combat_creature> m_creature;
-		t_spell                          m_spell;
-		t_combat_action_message          m_message;
+		t_combat_creature*      m_creature;
+		t_spell                 m_spell;
+		t_combat_action_message m_message;
 	};
 
 	class t_missile_strike_data
@@ -231,6 +232,15 @@ public:
 	bool                                get_attack_angle(t_screen_point point, t_attackable_object* target, t_attack_angle& angle) const;
 	void                                get_attack_angles(t_combat_creature const& creature, t_attackable_object const& target,
 	                                                      t_attack_angle_list& result) const;
+	t_map_point_3d                      get_cell_center(t_map_point_2d const& position) const
+	{
+		t_map_point_3d result(position, 0);
+
+		result <<= 4;
+		result += k_half_battlefield_cell;
+		result.height = compute_terrain_height(result);
+		return result;
+	}
 	t_battlefield_cell_vertex const&    get_cell_vertex(t_map_point_2d const& position) const
 	{
 		return m_vertices.get(t_level_map_point_2d(position, 0));

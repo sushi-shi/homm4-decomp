@@ -100,6 +100,7 @@ public:
 	void enable_cast_spell(bool enabled);
 	void enable_options(bool enabled);
 	void enable_wait(bool enabled);
+	void process_action_messages();
 	void set_cursor_mode(t_combat_cursor_mode mode);
 	void show_cancel_spell_button(bool is_shown);
 

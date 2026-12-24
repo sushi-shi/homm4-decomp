@@ -2566,6 +2566,7 @@ rva	name	reason
 0x347f60	??_E?$t_bound_handler_2@Vt_town_prison_window@@PAVt_scrollbar@@H@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in hire_hero_dialog
 0x347f60	??_G?$t_bound_handler_2@Vt_army_list_window@@PAVt_scrollbar@@H@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in hire_hero_dialog
 0x347f60	??_G?$t_bound_handler_2@Vt_town_list_window@@PAVt_scrollbar@@H@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in hire_hero_dialog
+0x347f60	??_E?$t_bound_handler_2@Vt_dialog_combat_creature@@PAVt_scrollbar@@H@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in hire_hero_dialog
 0x347fe0	??_E?$t_bound_handler_1@Vt_chat_window@@PAVt_text_edit_window@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in -
 0x347fe0	??_E?$t_bound_handler_1@Vt_dialog_cheat@@PAVt_text_edit_window@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in hire_hero_dialog
 0x347fe0	??_E?$t_bound_handler_1@Vt_dialog_save_game@@PAVt_text_edit_window@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in hire_hero_dialog

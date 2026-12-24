@@ -295,13 +295,18 @@ public:
 
 		t_map_header const& left_header = get_map_header(*left);
 		t_map_header const& right_header = get_map_header(*right);
+		int                 left_expansion = left_header.expansion;
+		int                 right_expansion = right_header.expansion;
 
-		if (left_header.expansion < right_header.expansion)
+		if (left_expansion < right_expansion)
 			return false;
-		if (left_header.expansion > right_header.expansion)
+		if (left_expansion > right_expansion)
 			return true;
-		return left_header.unknown_d4 < right_header.unknown_d4
-		       || left_header.unknown_d4 == right_header.unknown_d4 && t_sort_name::operator()(left, right);
+
+		bool left_value = left_header.unknown_d4;
+		bool right_value = right_header.unknown_d4;
+
+		return left_value < right_value || left_value == right_value && t_sort_name::operator()(left, right);
 	}
 };
 
@@ -549,12 +554,12 @@ VA(0x007b1c60, 0x975)
 void t_new_map_item::set(t_new_map_file_info const& info)
 {
 	t_help_block const& help_block = get_help_block("file_open");
-	t_screen_point      difficulty_point = m_difficulty_window->get_screen_rect().top_left();
+	t_screen_point      difficulty_point;
+	t_screen_point      map_type_point;
 
+	difficulty_point = m_difficulty_window->get_screen_rect().top_left();
 	difficulty_point.x += m_difficulty_window->get_width() / 2;
-
-	t_screen_point map_type_point = m_map_type_window->get_screen_rect().top_left();
-
+	map_type_point = m_map_type_window->get_screen_rect().top_left();
 	map_type_point.x += m_map_type_window->get_width() / 2;
 
 	if (info.is_folder())
@@ -728,6 +733,9 @@ void t_new_map_dialog::create_controls()
 	title->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	title->set_center_vertical(true);
 	m_name_button->set_released_image(title);
+
+	t_screen_point title_origin = layer->get_rect().top_left(); // not used, but the debug build of 2002 constructs it here
+
 	m_name_button->set_click_handler(add_2nd_argument(bound_handler(*this, &t_new_map_dialog::sort_maps), k_sort_name));
 	m_header_buttons.add(m_name_button.get());
 	m_show_size = true;
@@ -777,19 +785,22 @@ void t_new_map_dialog::create_controls()
 	m_scrollbar = new t_scrollbar(rect.top_left(), rect.height(), m_background.get(), 0, 0, true);
 	m_scrollbar->set_handler(bound_handler(*this, &t_new_map_dialog::file_scroll));
 	m_scrollbar->set_page_size(m_items.size());
-	m_size_button = create_toggle_button("size", grid_origin, k_sort_size, m_grid.get());
+
+	t_screen_point button_origin = layer->get_rect().top_left();
+
+	m_size_button = create_toggle_button("size", button_origin, k_sort_size, m_grid.get());
 	set_help(m_size_button.get(), help_block, "size");
-	m_difficulty_button = create_toggle_button("difficulty", grid_origin, k_sort_difficulty, m_grid.get());
+	m_difficulty_button = create_toggle_button("difficulty", button_origin, k_sort_difficulty, m_grid.get());
 	set_help(m_difficulty_button.get(), help_block, "difficulty");
-	m_players_button = create_toggle_button("players", grid_origin, k_sort_players, m_grid.get());
+	m_players_button = create_toggle_button("players", button_origin, k_sort_players, m_grid.get());
 	set_help(m_players_button.get(), help_block, "players");
-	m_humans_button = create_toggle_button("humans", grid_origin, k_sort_humans, m_grid.get());
+	m_humans_button = create_toggle_button("humans", button_origin, k_sort_humans, m_grid.get());
 	set_help(m_humans_button.get(), help_block, "human players");
-	m_allies_button = create_toggle_button("allies", grid_origin, k_sort_allies, m_grid.get());
+	m_allies_button = create_toggle_button("allies", button_origin, k_sort_allies, m_grid.get());
 	set_help(m_allies_button.get(), help_block, "allied");
-	m_map_type_button = create_toggle_button("map_type", grid_origin, k_sort_map_type, m_grid.get());
+	m_map_type_button = create_toggle_button("map_type", button_origin, k_sort_map_type, m_grid.get());
 	set_help(m_map_type_button.get(), help_block, "map_type");
-	new t_bitmap_layer_window(m_bitmaps->find("description_box"), origin, m_background.get(), true);
+	t_window* window = new t_bitmap_layer_window(m_bitmaps->find("description_box"), origin, m_background.get(), true);
 	rect = m_bitmaps->find("description")->get_rect() + origin;
 	m_description_window = new t_text_window(get_font(16), rect, m_background.get(), "", t_pixel_24(0, 0, 0), false,
 	                                         false);

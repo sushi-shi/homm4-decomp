@@ -81,8 +81,7 @@ void t_war_institute::activate_trigger(t_army* army, t_adv_map_point const& poin
 				continue;
 
 			std::vector<t_skill> skills = get_upgradable_skills(hero);
-
-			int                  index = random(skills.size());
+			int                  index = random(0, skills.size() - 1);
 
 			hero->learn_skill(skills[index]);
 			hero->update_class();
@@ -160,7 +159,7 @@ void t_war_institute::activate_trigger(t_army* army, t_adv_map_point const& poin
 	{
 		skills = get_upgradable_skills(buyers[i]);
 
-		int index = random(skills.size());
+		int index = random(0, skills.size() - 1);
 
 		buyers[i]->learn_skill(skills[index], army->get_owner());
 		show_upgraded_hero_skill(buyers[i], skills[index], dialog);
@@ -176,11 +175,14 @@ void t_war_institute::activate_trigger(t_army* army, t_adv_map_point const& poin
 VA(0x008cae90, 0x423)
 static void show_upgraded_hero_skill(t_hero* hero, t_skill skill, t_basic_dialog* dialog)
 {
-	t_screen_rect rect;
-	t_window*     window = new t_window(t_screen_rect(0, 0, 0, 0), t_window::k_invisible, dialog);
-	t_window*     icon = new t_skill_icon(skill, t_screen_rect(0, 0, 40, 52), window);
-	int           center = icon->get_width() / 2;
-	int           y = icon->get_height() + 5;
+	t_screen_rect  rect;
+	t_screen_point center;
+	t_window*      window = new t_window(t_screen_rect(0, 0, 0, 0), t_window::k_invisible, dialog);
+	t_window*      icon = new t_skill_icon(skill, t_screen_rect(0, 0, 40, 52), window);
+
+	center.x = icon->get_width() / 2;
+	center.y = icon->get_height();
+	center.y += 5;
 
 	t_string_vector      lines;
 	std::string          name = get_name(skill);
@@ -190,14 +192,14 @@ static void show_upgraded_hero_skill(t_hero* hero, t_skill skill, t_basic_dialog
 	rect.top = 0;
 	rect.right = font->wrap_text(lines, name.c_str(), 50, 100);
 	rect.bottom = lines.size() * font->get_height();
-	rect -= t_screen_point(rect.width() / 2, 0);
-	rect += t_screen_point(center, y);
+	rect -= t_screen_point(rect.right / 2, 0);
+	rect += center;
 
 	t_text_window* text_window = new t_text_window(font, rect, window, name, t_pixel_24(0, 0, 0), false, false);
 
 	text_window->set_center_horizontal(true);
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
-	y += 45;
+	center.y += 45;
 
 	rect = t_screen_rect(0, 0, 52, 52);
 
@@ -205,7 +207,7 @@ static void show_upgraded_hero_skill(t_hero* hero, t_skill skill, t_basic_dialog
 
 	rect = portrait->get_client_rect();
 	rect -= t_screen_point(rect.width() / 2, 0);
-	rect += t_screen_point(center, y);
+	rect += center;
 	portrait->move(rect, true);
 	window->set_size_from_children();
 	dialog->add_display_window(window, hero->get_name(false, -1));
@@ -241,7 +243,7 @@ std::vector<t_skill> t_war_institute::get_upgradable_skills(t_hero* hero) const
 
 		for (skill = hero_skills.begin(); skill != hero_skills.end(); skill++)
 		{
-			if (set->test(skill->type))
+			if ((*set)[skill->type])
 				result.push_back(*skill);
 		}
 		if (!result.empty())

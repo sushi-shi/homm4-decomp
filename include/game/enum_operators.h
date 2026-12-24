@@ -35,13 +35,19 @@ inline t_enum enum_decr(t_enum& value, int amount)
 template <class t_enum>
 inline t_enum enum_add(t_enum value, int amount)
 {
-	return enum_incr(value, amount);
+	t_enum result = value;
+
+	enum_incr(result, amount);
+	return result;
 }
 
 template <class t_enum>
 inline t_enum enum_subtract(t_enum value, int amount)
 {
-	return enum_decr(value, amount);
+	t_enum result = value;
+
+	enum_decr(result, amount);
+	return result;
 }
 
 #endif

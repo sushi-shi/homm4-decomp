@@ -28,6 +28,8 @@ public:
 	virtual void  right_click(t_mouse_event const& event, t_adventure_frame* frame);
 	virtual bool  write(std::streambuf& stream) const;
 
+	void select_heroes_dialog(std::vector<t_hero*> const& heroes, t_adventure_frame* frame, t_army* army);
+
 protected:
 	enum
 	{

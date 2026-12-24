@@ -386,8 +386,8 @@ class Writer:
         self.object.symbols.append(coff.Symbol(name, 0, len(self.object.sections), coff.FUNCTION_TYPE, coff.EXTERNAL))
 
 
-def of(unit: str, image: Pe) -> Comparison:
-    """The comparison of a unit whose two objects are up to date."""
+def of(unit: str, image: Pe, ours: coff.Coff | None = None) -> Comparison:
+    """The comparison of a unit whose two objects are up to date, or of another object in place of ours."""
     funclets, stubs = {}, {}
     for row in tsv.read(FUNCLETS):
         if row["state"] == "-1":
@@ -396,7 +396,7 @@ def of(unit: str, image: Pe) -> Comparison:
             funclets[int(row["rva"], 16)] = int(row["size"], 16)
     sizes = {function.rva: function.size for function in tables.functions()}
     theirs = retail_functions(coff.Coff.read(RAW / f"{unit}.obj"), sizes, image.base)
-    return Comparison(coff.Coff.read(BASE / f"{unit}.obj"), theirs, model.Names(unit, image), image, funclets, stubs)
+    return Comparison(ours or coff.Coff.read(BASE / f"{unit}.obj"), theirs, model.Names(unit, image), image, funclets, stubs)
 
 
 def main(argv: list[str] | None = None) -> int:

@@ -229,11 +229,15 @@ def helpers(unit: str) -> bool:
     text = {name: short(spelling) for name, spelling in full.items()}
     inline = [row for row in own if (row.ours or row.debug).kind == "inline"            # and written by the game's authors
               and not re.match(r"std::|\[thunk\]|.*`(?:vector|scalar) deleting", full[row.name])]
-    lost = [row for row in inline if row.verdict == ABSENT]
+    called = {plain(call) for row in own if row.ours for _, call in row.ours.calls}
+    lost = [row for row in inline if row.verdict == ABSENT and plain(row.name) not in called]
+    moved = [row for row in inline if row.verdict == ABSENT and plain(row.name) in called]
     extra = [row for row in inline if row.verdict == NEW or not row.used]
     print(f"[{unit}: {len(lost)} inline functions used first here in 2002 and not by ours, {len(extra)} the other way]")
     for row in lost:
         print(f"  lost    {text[row.name]}")
+    for row in moved:
+        print(f"  called  {text[row.name]}  [ours stands in a source file, that of 2002 in a header]")
     for row in extra:
         callers = [text[other.name] for other in own if other.ours and any(call == row.name for _, call in other.ours.calls)]
         print(f"  extra   {text[row.name]}  [{f'first in {row.debug.unit}' if row.debug else 'nowhere in 2002'}]"

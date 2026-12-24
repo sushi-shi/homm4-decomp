@@ -4,6 +4,8 @@
 #ifndef TERRAIN_TYPE_H
 #define TERRAIN_TYPE_H
 
+#include <assert.h>
+
 enum t_terrain_type
 {
 	k_terrain_water,
@@ -31,6 +33,7 @@ enum t_terrain_type
 // Where an army needs a boat.
 inline bool is_water_terrain(t_terrain_type terrain)
 {
+	assert(terrain >= 0 && terrain < k_terrain_count);
 	return terrain == k_terrain_water || terrain == k_terrain_river || terrain == k_terrain_lava
 	       || terrain == k_terrain_ice;
 }

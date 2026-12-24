@@ -45,13 +45,10 @@ public:
 	{
 		m_frame_order = order;
 	}
-	void set_x_is_valid(bool is_valid)
+	void set_is_valid(bool x_is_valid, bool y_is_valid)
 	{
-		m_x_is_valid = is_valid;
-	}
-	void set_y_is_valid(bool is_valid)
-	{
-		m_y_is_valid = is_valid;
+		m_x_is_valid = x_is_valid;
+		m_y_is_valid = y_is_valid;
 	}
 	bool x_is_valid() const
 	{

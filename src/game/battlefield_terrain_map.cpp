@@ -131,9 +131,10 @@ void t_battlefield_terrain_map::establish_transitions()
 
 	for (point.row = 0; point.row < size; point.row++)
 	{
+		int start = impl.m_tiles.get_row_start(point.row);
 		int stop = impl.m_tiles.get_row_end(point.row);
 
-		for (point.column = impl.m_tiles.get_row_start(point.row); point.column < stop; point.column++)
+		for (point.column = start; point.column < stop; point.column++)
 			calculator.set_transitions(impl, point);
 	}
 }
@@ -337,7 +338,8 @@ void t_battlefield_terrain_map::reset_height(t_map_point_2d const& point, int he
 				continue;
 
 			t_battlefield_terrain_tile_vertex& other = get_tile_vertex(neighbor);
-			int                                difference = other.get_height() - current_height;
+			int                                other_height = other.get_height();
+			int                                difference = other_height - current_height;
 			int                                maximum;
 
 			if (direction & 1)

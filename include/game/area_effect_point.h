@@ -10,6 +10,7 @@
 #include "counted_object.h"
 #include "counted_ptr.h"
 #include "map_point_2d_list.h"
+#include "uncopyable.h"
 
 enum t_area_effect_shape
 {
@@ -24,7 +25,7 @@ enum t_area_effect_shape
 	k_area_effect_shape_count
 };
 
-class t_area_effect_point : public t_counted_object
+class t_area_effect_point : public t_counted_object, private t_uncopyable
 {
 public:
 	t_area_effect_point()

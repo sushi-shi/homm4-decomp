@@ -10,7 +10,7 @@
 namespace
 {
 	DATA(0x00a73cb8)
-	t_char_ptr_pair const k_missile_keywords[] = {
+	t_char_ptr_pair k_missile_keywords[] = {
 		{ k_missile_armageddon, "armageddon" },
 		{ k_missile_arrow, "arrow" },
 		{ k_missile_axe, "axe" },

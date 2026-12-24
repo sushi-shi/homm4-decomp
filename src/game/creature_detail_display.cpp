@@ -44,7 +44,18 @@ namespace
 		{
 		}
 
-		bool operator()(t_skill const& left, t_skill const& right) const;
+		VA(0x0064dbc0, 0x65)
+		bool operator()(t_skill const& left, t_skill const& right) const
+		{
+			t_skill_type left_primary = get_primary_skill(left.type);
+			t_skill_type right_primary = get_primary_skill(right.type);
+
+			if (left_primary == right_primary)
+				return left.type < right.type;
+			if (m_totals[left_primary] != m_totals[right_primary])
+				return m_totals[left_primary] > m_totals[right_primary];
+			return left_primary < right_primary;
+		}
 
 	private:
 		int const* m_totals;
@@ -246,17 +257,4 @@ void t_creature_detail_display::set_skills(t_hero const& hero)
 		m_skill_icons[i]->set_skill(skills[i]);
 	for (; i < k_skill_icon_count; i++)
 		m_skill_icons[i]->set_skill(t_skill());
-}
-
-VA(0x0064dbc0, 0x65)
-bool t_sort_by_primary::operator()(t_skill const& left, t_skill const& right) const
-{
-	t_skill_type left_primary = get_primary_skill(left.type);
-	t_skill_type right_primary = get_primary_skill(right.type);
-
-	if (left_primary == right_primary)
-		return left.type < right.type;
-	if (m_totals[left_primary] != m_totals[right_primary])
-		return m_totals[left_primary] > m_totals[right_primary];
-	return left_primary < right_primary;
 }

@@ -49,7 +49,7 @@ void t_adventure_event_set_action::undo_event(t_adventure_map* map, t_saved_game
 VA(0x0049c910, 0x52)
 bool t_adventure_event_set_action::read(std::streambuf& stream, int version)
 {
-	m_action = static_cast<t_adv_actor_action_id>(get<int>(stream));
+	m_action = get<t_adv_actor_action_id>(stream);
 	return t_adventure_event_base::read(stream, version);
 }
 

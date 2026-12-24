@@ -4,6 +4,8 @@
 #ifndef OWNED_ADV_OBJECT_H
 #define OWNED_ADV_OBJECT_H
 
+#include <assert.h>
+
 #include "adventure_object.h"
 #include "player_color.h"
 #include "stationary_adventure_object.h"
@@ -14,7 +16,7 @@ public:
 	t_owned_adv_object(std::string const& model_name)
 		: t_stationary_adventure_object(model_name)
 	{
-		m_owner_number = -1;
+		m_owner = -1;
 		m_initial_color = k_player_gray;
 		m_scouting_range = 0;
 	}
@@ -22,7 +24,7 @@ public:
 	virtual void           destroy();
 	virtual int            get_owner_number() const
 	{
-		return m_owner_number;
+		return m_owner;
 	}
 	virtual t_player_color get_player_color() const;
 	virtual int            get_scouting_range() const;
@@ -35,13 +37,15 @@ public:
 
 protected:
 	virtual int compute_scouting_range() const;
-	void        set_initial_color(t_player_color color)
+	void        set_initial_color(t_player_color new_player_color)
 	{
-		m_initial_color = color;
+		assert(new_player_color >= 0 && new_player_color < k_player_color_count + 1);
+		assert(m_owner < 0);
+		m_initial_color = new_player_color;
 	}
 	void setup_flag_color();
 
-	int            m_owner_number;
+	int            m_owner;
 	t_player_color m_initial_color; // the owner that the map gives, until the map is ready to number the players
 	int            m_scouting_range;
 };

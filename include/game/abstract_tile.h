@@ -239,8 +239,11 @@ class t_abstract_tile_vertex
 {
 public:
 	t_abstract_tile_vertex()
-		: m_height(0), m_light(get_default_light())
+		: m_height(0)
 	{
+		static int light = compute_default_light();
+
+		m_light = light;
 	}
 
 	int get_height() const
@@ -264,13 +267,6 @@ public:
 protected:
 	~t_abstract_tile_vertex()
 	{
-	}
-
-	static int get_default_light()
-	{
-		static int light = compute_default_light();
-
-		return light;
 	}
 
 	unsigned short m_height;

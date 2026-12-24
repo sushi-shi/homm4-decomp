@@ -40,7 +40,7 @@ public:
 	{
 		t_type multiple = least_common_multiple(m_denominator, other.m_denominator);
 
-		m_numerator = multiple / m_denominator * m_numerator + multiple / other.m_denominator * other.m_numerator;
+		m_numerator = m_numerator * (multiple / m_denominator) + other.m_numerator * (multiple / other.m_denominator);
 		m_denominator = multiple;
 		normalize();
 		return *this;
@@ -49,7 +49,7 @@ public:
 	{
 		t_type multiple = least_common_multiple(m_denominator, other.m_denominator);
 
-		m_numerator = multiple / m_denominator * m_numerator - multiple / other.m_denominator * other.m_numerator;
+		m_numerator = m_numerator * (multiple / m_denominator) - other.m_numerator * (multiple / other.m_denominator);
 		m_denominator = multiple;
 		normalize();
 		return *this;

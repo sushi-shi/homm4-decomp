@@ -88,20 +88,18 @@ static char const* const k_model_names[k_path_arrow_color_count][k_direction_cou
 	}
 };
 
-static std::string get_model_name(t_direction direction, t_direction next_direction, t_path_arrow_color color);
-
-VA(0x007dbb30, 0x156)
-t_path_arrow::t_path_arrow(t_direction direction, t_direction next_direction, t_path_arrow_color color)
-	: t_stationary_adventure_object(::get_model_name(direction, next_direction, color))
-{
-}
-
 VA(0x007dbc90, 0xe1)
 static std::string get_model_name(t_direction direction, t_direction next_direction, t_path_arrow_color color)
 {
 	int turn = (next_direction - direction) & 7;
 
 	return k_model_names[color][turn][direction];
+}
+
+VA(0x007dbb30, 0x156)
+t_path_arrow::t_path_arrow(t_direction direction, t_direction next_direction, t_path_arrow_color color)
+	: t_stationary_adventure_object(::get_model_name(direction, next_direction, color))
+{
 }
 
 VA(0x007dbe10, 0x138)

@@ -98,6 +98,32 @@ bool t_combat_object_model_base::read(std::streambuf& stream)
 	return true;
 }
 
+// Dead in retail (never called).
+bool t_combat_object_model_base::write(std::streambuf& stream) const
+{
+	try
+	{
+		put<unsigned short>(stream, 2);
+		put<unsigned char>(stream, m_footprint_size.row);
+		put<unsigned char>(stream, m_footprint_size.column);
+		put<unsigned char>(stream, get_height());
+		put<unsigned char>(stream, get_frames_per_second());
+		put<unsigned char>(stream, is_underlay());
+		put<bool>(stream, m_blocks_movement);
+		put<bool>(stream, m_can_be_destroyed);
+		put<bool>(stream, m_can_be_summoned);
+		put<bool>(stream, m_hinders_movement);
+		put<bool>(stream, m_obscures_vision);
+		put<short>(stream, m_type);
+		write_string16(stream, get_obstacle_keyword(m_type));
+	}
+	catch (t_streambuf_write_failure const&)
+	{
+		return false;
+	}
+	return true;
+}
+
 VA(0x00606eb0, 0x2a)
 bool t_combat_object_model_24::read(std::streambuf& stream)
 {
@@ -106,4 +132,12 @@ bool t_combat_object_model_24::read(std::streambuf& stream)
 	if (!t_image_sequence_24::read(stream))
 		return false;
 	return true;
+}
+
+// Dead in retail (never called).
+bool t_combat_object_model_24::write(std::streambuf& stream) const
+{
+	if (!t_combat_object_model_base::write(stream))
+		return false;
+	return t_image_sequence_24::write(stream);
 }

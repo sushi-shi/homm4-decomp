@@ -110,6 +110,9 @@ public:
 	}
 
 	bool read(std::streambuf& stream);
+	bool write(std::streambuf& stream) const;
+
+
 
 	t_map_point_2d const& get_footprint_size() const
 	{

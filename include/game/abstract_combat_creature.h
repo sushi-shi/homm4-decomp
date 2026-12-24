@@ -148,6 +148,18 @@ public:
 	int  modify_spell_damage(t_abstract_combat_creature const* caster, int damage, t_spell spell) const;
 	void record_losses(t_creature_array* losses) const;
 	void redistribute_artifacts(t_creature_array** armies, t_artifact_list& artifacts);
+	void set_moved(bool moved)
+	{
+		m_has_moved = moved;
+	}
+	void set_retaliated(bool retaliated)
+	{
+		m_has_retaliated = retaliated;
+	}
+	void set_spell_points(int spell_points)
+	{
+		m_spell_points = spell_points;
+	}
 	void update_original_army(t_creature_array** armies);
 
 protected:

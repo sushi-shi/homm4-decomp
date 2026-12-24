@@ -76,6 +76,10 @@ public:
 		: t_object_registration_base(type, &m_factory)
 	{
 	}
+	t_register_with_type(t_adv_object_type type, int major_subtype)
+		: t_object_registration_base(type, major_subtype, &m_factory)
+	{
+	}
 
 private:
 	t_object_factory_with_type<t_object> m_factory;

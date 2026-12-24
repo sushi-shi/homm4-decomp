@@ -7,7 +7,9 @@
 #define RANDOM_H
 
 #include "hero_class.h"
+#include "material.h"
 #include "player_color.h"
+#include "town_building.h"
 
 class t_random_number_generator
 {
@@ -47,6 +49,10 @@ public:
 		return (*this)() % (maximum - minimum + 1) + minimum;
 	}
 
+	t_material operator()(int minimum, t_material maximum)
+	{
+		return (t_material)((*this)() % (maximum - minimum + 1) + minimum);
+	}
 	t_hero_class operator()(t_hero_class count)
 	{
 		return (t_hero_class)((*this)() % count);
@@ -54,6 +60,11 @@ public:
 	t_player_color operator()(t_player_color count)
 	{
 		return (t_player_color)((*this)() % count);
+	}
+	// Both limits are possible results.
+	t_town_building operator()(t_town_building minimum, t_town_building maximum)
+	{
+		return (t_town_building)((*this)() % (maximum - minimum + 1) + minimum);
 	}
 
 private:

@@ -1554,6 +1554,156 @@ source = "src/game/combat_creature.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "ai_value"
+source = "src/game/ai_value.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "weekly_generator"
+source = "src/game/weekly_generator.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_windmill"
+source = "src/game/adv_windmill.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_altar"
+source = "src/game/adv_altar.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "single_use_object"
+source = "src/game/single_use_object.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "campfire"
+source = "src/game/campfire.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "flotsam"
+source = "src/game/flotsam.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "academy"
+source = "src/game/academy.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_arena"
+source = "src/game/adv_arena.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_training_grounds"
+source = "src/game/adv_training_grounds.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_tree_of_knowledge"
+source = "src/game/adv_tree_of_knowledge.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_magic_gem"
+source = "src/game/adv_magic_gem.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_sacred_fountain"
+source = "src/game/adv_sacred_fountain.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_ocean_bottle"
+source = "src/game/adv_ocean_bottle.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_fountain"
+source = "src/game/adv_fountain.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_cinematic"
+source = "src/game/dialog_cinematic.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_mages_chest"
+source = "src/game/adv_mages_chest.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_treasure_chest"
+source = "src/game/adv_treasure_chest.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_sea_chest"
+source = "src/game/adv_sea_chest.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "mana_source"
+source = "src/game/mana_source.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_object_flag"
+source = "src/game/adv_object_flag.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "abstract_stationary_adv_object"
+source = "src/game/abstract_stationary_adv_object.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_object_map_info"
+source = "src/game/adv_object_map_info.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "stationary_adventure_object"
+source = "src/game/stationary_adventure_object.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adventure_object"
+source = "src/game/adventure_object.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adventure_object_memory_cache"
+source = "src/game/adventure_object_memory_cache.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "gateway_base"
+source = "src/game/gateway_base.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "gateway"
+source = "src/game/gateway.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_teleporter_entrance"
+source = "src/game/adv_teleporter_entrance.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_teleporter_exit"
+source = "src/game/adv_teleporter_exit.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "mini_map_renderer"
 source = "src/game/mini_map_renderer.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
@@ -1578,21 +1728,6 @@ flags = "game_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "combat_start_position"
 source = "src/game/combat_target.cpp"
-flags = "game_o2_ob2_mt_gx_gr"
-
-[[unit]]
-unit = "weekly_generator"
-source = "src/game/weekly_generator.cpp"
-flags = "game_o2_ob2_mt_gx_gr"
-
-[[unit]]
-unit = "adv_windmill"
-source = "src/game/adv_windmill.cpp"
-flags = "game_o2_ob2_mt_gx_gr"
-
-[[unit]]
-unit = "dialog_cinematic"
-source = "src/game/dialog_cinematic.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
@@ -1686,6 +1821,171 @@ source = "src/game/resurrection_spell.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "town"
+source = "src/game/town.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "random_town"
+source = "src/game/random_town.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "mine"
+source = "src/game/mine.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "creature_array_window"
+source = "src/game/creature_array_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "drag_artifact"
+source = "src/game/drag_artifact.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "drag_creature"
+source = "src/game/drag_creature.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "foreign_creature_array_window_controls"
+source = "src/game/foreign_creature_array_window_controls.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "town_prison_window"
+source = "src/game/town_prison_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_kingdom_trade"
+source = "src/game/dialog_kingdom_trade.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_marketplace"
+source = "src/game/dialog_marketplace.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "hire_hero_dialog"
+source = "src/game/hire_hero_dialog.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_247db0"
+source = "src/game/creature_array_wrapper.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_full_army"
+source = "src/game/dialog_full_army.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "town_drawing"
+source = "src/game/town_drawing.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "army_list"
+source = "src/game/army_list.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_magic_gem"
+source = "src/game/dialog_magic_gem.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_mana_vortex"
+source = "src/game/dialog_mana_vortex.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_tree_of_knowledge"
+source = "src/game/dialog_tree_of_knowledge.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_war_institute"
+source = "src/game/dialog_war_institute.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_altar"
+source = "src/game/dialog_altar.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_beastmaster"
+source = "src/game/dialog_beastmaster.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_school_of_magic"
+source = "src/game/dialog_school_of_magic.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_enemy_runs"
+source = "src/game/dialog_enemy_runs.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_necromancy"
+source = "src/game/dialog_necromancy.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_adv_spell_target"
+source = "src/game/dialog_adv_spell_target.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_charm"
+source = "src/game/dialog_charm.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_choose_lord"
+source = "src/game/dialog_choose_lord.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "cheats"
+source = "src/game/cheats.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_campaign_score"
+source = "src/game/dialog_campaign_score.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_high_score"
+source = "src/game/dialog_high_score.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "ai_town_data_cache"
+source = "src/game/ai_town_data_cache.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "simulated_combat"
+source = "src/game/simulated_combat.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "ai_combat_data_cache"
+source = "src/game/ai_combat_data_cache.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "combat_path_finder_base"
 source = "src/game/combat_path_finder_base.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
@@ -1698,4 +1998,19 @@ flags = "game_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "combat_obstruction_finder"
 source = "src/game/combat_obstruction_finder.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_caravan_arrivals"
+source = "src/game/dialog_caravan_arrivals.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_caravan_initial"
+source = "src/game/dialog_caravan_initial.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "score_computer"
+source = "src/game/score_computer.cpp"
 flags = "game_o2_ob2_mt_gx_gr"

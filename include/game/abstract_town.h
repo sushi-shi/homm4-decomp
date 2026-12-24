@@ -100,11 +100,11 @@ protected:
 	virtual int  compute_scouting_range() const;
 	virtual void post_change();
 	bool read_map_data(std::streambuf& stream, t_progress_handler* handler, bool& has_custom_garrison,
-	                   bool& has_custom_buildings, bool& has_custom_school_skills, t_skill_set& required_skills,
-	                   t_skill_set& excluded_skills);
+	                   bool& has_custom_buildings, bool& has_custom_school_skills, t_skill_set& allowed_skills,
+	                   t_skill_set& required_skills);
 	bool read_map_data(std::streambuf& stream, t_progress_handler* handler, bool& has_custom_garrison,
-	                   bool& has_custom_buildings, bool& has_custom_school_skills, t_skill_set& required_skills,
-	                   t_skill_set& excluded_skills, int version);
+	                   bool& has_custom_buildings, bool& has_custom_school_skills, t_skill_set& allowed_skills,
+	                   t_skill_set& required_skills, int version);
 
 private:
 	bool read_ai_importance_from_map(std::streambuf& stream, int version);
@@ -115,12 +115,13 @@ private:
 	bool read_garrison_from_map(std::streambuf& stream, int version, bool& is_custom);
 	bool read_name_from_map(std::streambuf& stream, int version);
 	bool read_player_color_from_map(std::streambuf& stream, int version);
-	bool read_school_skills_from_map(std::streambuf& stream, int version, bool& is_custom, t_skill_set& required_skills,
-	                                 t_skill_set& excluded_skills);
+	bool read_school_skills_from_map(std::streambuf& stream, int version, bool& is_custom, t_skill_set& allowed_skills,
+	                                 t_skill_set& required_skills);
 	bool read_timed_events_from_map(std::streambuf& stream, int version);
 	bool read_triggerable_events_from_map(std::streambuf& stream, int version);
 	bool write_events(std::streambuf& stream) const;
 
+protected:
 	int                                                      m_ai_importance; // that the author of the map gives
 	std::bitset<k_town_building_count>                       m_buildings;     // that stand
 	t_counted_ptr<t_ownable_built_in_event>                  m_built_in_events[k_town_scriptable_event_count];

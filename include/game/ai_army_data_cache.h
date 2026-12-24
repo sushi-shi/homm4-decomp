@@ -27,6 +27,10 @@ public:
 	{
 		return m_bounty;
 	}
+	void inc_threat(t_town* town)
+	{
+		m_threats.push_back(town);
+	}
 	void start_turn()
 	{
 		m_unknown_e = false;

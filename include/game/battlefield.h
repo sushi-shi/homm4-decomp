@@ -23,6 +23,7 @@
 #include "counted_ptr.h"
 #include "creature_type.h"
 #include "combat_random_number_generator.h"
+#include "creature_type.h"
 #include "difficulty.h"
 #include "direction.h"
 #include "handler.h"
@@ -49,6 +50,7 @@ class t_combat_spell;
 class t_combat_window;
 class t_creature_array;
 class t_mouse_window;
+class t_player;
 class t_stationary_combat_object;
 class t_window;
 
@@ -179,6 +181,11 @@ public:
 	int                                 compute_terrain_height(t_map_point_2d const& position) const; // in parts of a cell
 	int                                 compute_terrain_height(t_map_point_2d const& position, t_map_point_2d const& size) const;
 	t_combat_creature*                  get_acting_creature() const;
+	t_combat_creature_list              get_area_targets(t_map_point_2d const& point, int radius, bool is_fire) const;
+	t_creature_array**                  get_armies()
+	{
+		return m_armies;
+	}
 	int                                 get_active_creature_count(bool defender) const;
 	t_creature_array&                   get_army(bool defender) const;
 	void                                get_berserk_targets(t_combat_creature const& creature, t_combat_creature_list& result) const;
@@ -228,6 +235,10 @@ public:
 	long                                get_new_battlefield_id();
 	t_mouse_window*                     get_new_cursor(t_screen_point point);
 	t_player_color                      get_player_color(bool defender) const;
+	t_player**                          get_players()
+	{
+		return m_players;
+	}
 	// New functions of the game, the name is a guess. Both players of a network game get the same numbers.
 	long                                get_random_seed() const
 	{
@@ -365,7 +376,9 @@ public:
 	bool                                write(std::streambuf& stream) const;
 
 private:
-	unsigned char                                 m_unknown_024[0x50 - 0x24];
+	unsigned char                                 m_unknown_024[0x2c - 0x24];
+	t_creature_array*                             m_armies[2];
+	unsigned char                                 m_unknown_034[0x50 - 0x34];
 	int                                           m_base_height;
 	unsigned char                                 m_unknown_054[0x64 - 0x54];
 	int                                           m_wall_row;
@@ -385,7 +398,8 @@ private:
 	int                                           m_next_stationary_object_id;
 	unsigned char                                 m_unknown_440[0x448 - 0x440];
 	t_combat_object_list                          m_objects; // those with a smaller depth stand behind
-	unsigned char                                 m_unknown_454[0x470 - 0x454];
+	unsigned char                                 m_unknown_454[0x468 - 0x454];
+	t_player*                                     m_players[2];
 	t_combat_escape_data const*                   m_escape_data;
 	unsigned char                                 m_unknown_474[0x4e0 - 0x474];
 	t_counted_ptr<t_combat_spell>                 m_spell; // that the player casts now

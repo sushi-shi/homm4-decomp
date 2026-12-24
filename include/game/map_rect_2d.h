@@ -1,4 +1,4 @@
-// A rectangle of the cells of a map.
+// A rectangle of the cells of a map. The bottom row and the right column lie outside.
 //
 // Evidence: the debug build has the functions, and their sizes there show the two points.
 #ifndef MAP_RECT_2D_H
@@ -67,6 +67,20 @@ struct t_map_rect_2d
 	t_map_point_2d top_left;
 	t_map_point_2d bottom_right;
 };
+
+inline bool intersect(t_map_rect_2d const& left, t_map_rect_2d const& right)
+{
+	return left.left() < right.right() && right.left() < left.right() && left.top() < right.bottom()
+	       && right.top() < left.bottom();
+}
+
+inline t_map_rect_2d intersection(t_map_rect_2d const& left, t_map_rect_2d const& right)
+{
+	return t_map_rect_2d(left.top() > right.top() ? left.top() : right.top(),
+	                     left.left() > right.left() ? left.left() : right.left(),
+	                     left.bottom() < right.bottom() ? left.bottom() : right.bottom(),
+	                     left.right() < right.right() ? left.right() : right.right());
+}
 
 // Around both.
 inline t_map_rect_2d get_extent(t_map_rect_2d const& left, t_map_rect_2d const& right)

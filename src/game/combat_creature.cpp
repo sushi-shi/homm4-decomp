@@ -3312,7 +3312,7 @@ bool t_combat_creature::interferes(t_map_point_2d const& center, int angle, t_co
 		return false;
 	if (target.is_in_tower())
 		return false;
-	if (get_controller() == target.get_controller() && !is_active(k_spell_berserk))
+	if (target.get_controller() == get_controller() && !is_active(k_spell_berserk))
 		return false;
 	if (!target.is_alive())
 		return false;

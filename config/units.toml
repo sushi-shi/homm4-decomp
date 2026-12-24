@@ -1128,3 +1128,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "creature_traits"
 source = "src/game/creature_traits.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "spell_icon"
+source = "src/game/spell_icon.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

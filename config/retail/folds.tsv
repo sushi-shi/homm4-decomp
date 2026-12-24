@@ -293,6 +293,7 @@ rva	name	reason
 0x434da0	??1?$t_script_action_factory@$05@@QAE@XZ	equal bodies and references; the copy that was kept stands in script_set_player_message
 0x434da0	??1?$t_script_action_factory@$06@@QAE@XZ	equal bodies and references; the copy that was kept stands in script_set_player_message
 0x434da0	??1?$t_script_action_factory@$07@@QAE@XZ	equal bodies and references; the copy that was kept stands in script_set_player_message
+0x434da0	??1?$t_script_action_factory@$08@@QAE@XZ	equal bodies and references; the copy that was kept stands in script_set_player_message
 0x434da0	??1?$t_script_action_factory@$09@@QAE@XZ	equal bodies and references; the copy that was kept stands in script_set_player_message
 0x434da0	??1?$t_script_action_factory@$0A@@@QAE@XZ	equal bodies and references; the copy that was kept stands in script_set_player_message
 0x434da0	??1?$t_script_action_factory@$0BA@@@QAE@XZ	equal bodies and references; the copy that was kept stands in script_set_player_message
@@ -306,12 +307,16 @@ rva	name	reason
 0x434da0	??1?$t_script_action_factory@$0BI@@@QAE@XZ	equal bodies and references; the copy that was kept stands in script_set_player_message
 0x434da0	??1?$t_script_action_factory@$0BJ@@@QAE@XZ	equal bodies and references; the copy that was kept stands in script_set_player_message
 0x434da0	??1?$t_script_action_factory@$0BK@@@QAE@XZ	equal bodies and references; the copy that was kept stands in script_set_player_message
+0x434da0	??1?$t_script_action_factory@$0BL@@@QAE@XZ	equal bodies and references; the copy that was kept stands in script_set_player_message
 0x434da0	??1?$t_script_action_factory@$0BM@@@QAE@XZ	equal bodies and references; the copy that was kept stands in script_set_player_message
 0x434da0	??1?$t_script_action_factory@$0BN@@@QAE@XZ	equal bodies and references; the copy that was kept stands in script_set_player_message
 0x434da0	??1?$t_script_action_factory@$0BO@@@QAE@XZ	equal bodies and references; the copy that was kept stands in script_set_player_message
+0x434da0	??1?$t_script_action_factory@$0BP@@@QAE@XZ	equal bodies and references; the copy that was kept stands in script_set_player_message
+0x434da0	??1?$t_script_action_factory@$0CA@@@QAE@XZ	equal bodies and references; the copy that was kept stands in script_set_player_message
 0x434da0	??1?$t_script_action_factory@$0CB@@@QAE@XZ	equal bodies and references; the copy that was kept stands in script_set_player_message
 0x434da0	??1?$t_script_action_factory@$0CC@@@QAE@XZ	equal bodies and references; the copy that was kept stands in script_set_player_message
 0x434da0	??1?$t_script_action_factory@$0CD@@@QAE@XZ	equal bodies and references; the copy that was kept stands in script_set_player_message
+0x434da0	??1?$t_script_action_factory@$0CE@@@QAE@XZ	equal bodies and references; the copy that was kept stands in script_set_player_message
 0x434da0	??1?$t_script_action_factory@$0CF@@@QAE@XZ	equal bodies and references; the copy that was kept stands in script_set_player_message
 0x434da0	??1?$t_script_action_factory@$0CG@@@QAE@XZ	equal bodies and references; the copy that was kept stands in script_set_player_message
 0x434da0	??1?$t_script_action_factory@$0CH@@@QAE@XZ	equal bodies and references; the copy that was kept stands in script_set_player_message
@@ -327,8 +332,11 @@ rva	name	reason
 0x434da0	??1?$t_script_action_factory@$0DD@@@QAE@XZ	equal bodies and references; the copy that was kept stands in script_set_player_message
 0x434da0	??1?$t_script_action_factory@$0DE@@@QAE@XZ	equal bodies and references; the copy that was kept stands in script_set_player_message
 0x434da0	??1?$t_script_action_factory@$0DF@@@QAE@XZ	equal bodies and references; the copy that was kept stands in script_set_player_message
+0x434da0	??1?$t_script_action_factory@$0L@@@QAE@XZ	equal bodies and references; the copy that was kept stands in script_set_player_message
+0x434da0	??1?$t_script_action_factory@$0M@@@QAE@XZ	equal bodies and references; the copy that was kept stands in script_set_player_message
 0x434da0	??1?$t_script_action_factory@$0N@@@QAE@XZ	equal bodies and references; the copy that was kept stands in script_set_player_message
 0x434da0	??1?$t_script_action_factory@$0O@@@QAE@XZ	equal bodies and references; the copy that was kept stands in script_set_player_message
+0x434da0	??1?$t_script_action_factory@$0P@@@QAE@XZ	equal bodies and references; the copy that was kept stands in script_set_player_message
 0x436d40	?select_army_by_target@@YAPAVt_creature_array@@W4t_script_army_target@@PAV1@11@Z	the overload without const; it has the same body once the compiler has copied the other one into it
 0x4380e0	??1t_idle_processor_no_delay@@UAE@XZ	the linker took the copy of an earlier unit, army_mover, which only jumps to ~t_idle_processor; an equal one was kept in scroll_menu
 0x43ab70	??1?$t_abstract_cache@Vt_scrollbar_bitmaps@@@@UAE@XZ	equal bodies and references; the copy that was kept stands in scrollbar

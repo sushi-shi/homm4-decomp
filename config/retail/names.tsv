@@ -38,12 +38,13 @@ rva	kind	unit	name
 0x41d960	function	script_adjust_cur_spell_points	?execute@?$t_script_hero_adjustment_action@G@@MBEXABUt_script_context_hero@@AAV?$t_counted_ptr@Vt_script_action_execution_context@@@@@Z
 0x41e360	function	-	?k_factory@?$t_script_action_base@$0CE@Vt_script_hero_increase_speed@@@@$E
 0x41e380	function	-	?k_factory@?$t_script_action_base@$0CA@Vt_script_hero_increase_max_spell_points@@@@$E
-0x41e3a0	function	-	?k_factory@?$t_script_action_base@$0BP@Vt_script_hero_increase_attack@@@@$E
+0x41e3a0	function	-	?k_factory@?$t_script_action_base@$0BP@Vt_script_hero_increase_defense@@@@$E
 0x41e3c0	function	-	?k_factory@?$t_script_action_base@$0BL@Vt_script_hero_increase_attack@@@@$E
 0x41e3e0	function	-	?k_factory@?$t_script_action_base@$0P@Vt_script_hero_decrease_speed@@@@$E
 0x41e400	function	-	?k_factory@?$t_script_action_base@$0M@Vt_script_hero_decrease_max_spell_points@@@@$E
 0x41e420	function	-	?k_factory@?$t_script_action_base@$0L@Vt_script_hero_decrease_defense@@@@$E
 0x41e440	function	-	?k_factory@?$t_script_action_base@$08Vt_script_hero_decrease_attack@@@@$E
+0x41eab0	function	script_adjust_hero_attribute	?clone@?$t_script_action_base@$0BP@Vt_script_hero_increase_defense@@@@UBE?AV?$t_counted_ptr@Vt_abstract_script_action@@@@XZ
 0x41efe0	function	-	?k_factory@?$t_script_action_base@$0CB@Vt_script_increase_morale@@@@$E
 0x41f000	function	-	?k_factory@?$t_script_action_base@$0N@Vt_script_decrease_morale@@@@$E
 0x41f020	function	-	?k_factory@?$t_script_action_base@$0BO@Vt_script_increase_luck@@@@$E
@@ -167,6 +168,7 @@ rva	kind	unit	name
 0x57036c	data	-	?_C@?1??_Nullstr@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAPBDXZ@4DB
 0x57d640	data	-	?prefix@?$t_resource_traits@Vt_bitmap_group_24@@@@2QBDB
 0x59130c	data	-	??_7t_adjust_spell_points_execution_context@?%C:\Work\game\script_adjust_cur_spell_points.cpp14077997@@6B@
+0x591414	data	-	??_7t_adjust_attribute_execution_context@?%C:\Work\game\script_adjust_hero_attribute.cpp165677264@@6B@
 0x591684	data	-	??_7t_adjust_attribute_execution_context@?%C:\Work\game\script_adjust_luck_or_morale.cpp207934936@@6B@
 0x591bf4	data	-	??_7t_artifact_execution_context@?%C:\Work\game\script_artifact_action.cpp2923925415@@6B@
 0x591bfc	data	-	??_7t_script_action_execution_context@@6B@
@@ -204,6 +206,7 @@ rva	kind	unit	name
 0x663bf8	data	-	??_R0_N@8
 0x67a520	data	-	??_R0?AVt_script_action_execution_context@@@8
 0x67a550	data	-	??_R0?AVt_adjust_spell_points_execution_context@?%C:\Work\game\script_adjust_cur_spell_points.cpp14077997@@@8
+0x67a850	data	-	??_R0?AVt_adjust_attribute_execution_context@?%C:\Work\game\script_adjust_hero_attribute.cpp165677264@@@8
 0x67b000	data	-	??_R0?AVt_adjust_attribute_execution_context@?%C:\Work\game\script_adjust_luck_or_morale.cpp207934936@@@8
 0x67c000	data	-	??_R0?AVt_artifact_execution_context@?%C:\Work\game\script_artifact_action.cpp2923925415@@@8
 0x67c240	data	-	??_R0?AVt_branch_execution_context@?%C:\Work\game\script_branch_action.cpp200219281@@@8
@@ -438,8 +441,8 @@ rva	kind	unit	name
 0x6d3d30	data	-	?k_factory@?$t_script_action_base@$0P@Vt_script_hero_decrease_speed@@@@0V?$t_script_action_factory@$0P@@@B
 0x6d3d34	data	-	??_B?1???k_factory@?$t_script_action_base@$0BL@Vt_script_hero_increase_attack@@@@$D@@9@51
 0x6d3d38	data	-	?k_factory@?$t_script_action_base@$0BL@Vt_script_hero_increase_attack@@@@0V?$t_script_action_factory@$0BL@@@B
-0x6d3d3c	data	-	??_B?1???k_factory@?$t_script_action_base@$0BP@Vt_script_hero_increase_attack@@@@$D@@9@51
-0x6d3d40	data	-	?k_factory@?$t_script_action_base@$0BP@Vt_script_hero_increase_attack@@@@0V?$t_script_action_factory@$0BP@@@B
+0x6d3d3c	data	-	??_B?1???k_factory@?$t_script_action_base@$0BP@Vt_script_hero_increase_defense@@@@$D@@9@51
+0x6d3d40	data	-	?k_factory@?$t_script_action_base@$0BP@Vt_script_hero_increase_defense@@@@0V?$t_script_action_factory@$0BP@@@B
 0x6d3d44	data	-	??_B?1???k_factory@?$t_script_action_base@$0CA@Vt_script_hero_increase_max_spell_points@@@@$D@@9@51
 0x6d3d48	data	-	?k_factory@?$t_script_action_base@$0CA@Vt_script_hero_increase_max_spell_points@@@@0V?$t_script_action_factory@$0CA@@@B
 0x6d3d4c	data	-	??_B?1???k_factory@?$t_script_action_base@$0CE@Vt_script_hero_increase_speed@@@@$D@@9@51

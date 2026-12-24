@@ -752,3 +752,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "script_give_skill"
 source = "src/game/script_give_skill.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_adjust_hero_attribute"
+source = "src/game/script_adjust_hero_attribute.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

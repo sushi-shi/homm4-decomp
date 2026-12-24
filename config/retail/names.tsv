@@ -1071,3 +1071,11 @@ rva	kind	unit	name
 0x5860b0	data	-	??_7t_dialog_caravan_arrivals@@6Bt_window@@@
 0x586270	data	-	??_7t_dialog_caravan_initial@@6Bt_window@@@
 0x586254	data	-	??_7t_dialog_caravan_initial@@6Bt_adventure_frame_listener@@@
+0x586338	data	-	??_7t_dialog_caravan_view@@6Bt_window@@@
+0x58631c	data	-	??_7t_dialog_caravan_view@@6Bt_adventure_frame_listener@@@
+0x6b8bc0	data	dialog_caravan_view	_k_tile_size
+0x2345f0	data	-	??0t_visible_caravan@t_dialog_caravan_view@@QAE@XZ
+0x298c70	function	dialog_caravan_view	??_E?$t_handler_base_2@PAVt_creature_info_window@@H@@W7AEPAXI@Z
+0x298c80	function	dialog_caravan_view	??_E?$t_bound_handler_2@Vt_dialog_caravan_view@@PAVt_scrollbar@@H@@W7AEPAXI@Z
+0x298c90	function	dialog_caravan_view	??_E?$t_bound_handler_1@Vt_dialog_caravan_view@@PAVt_button@@@@W7AEPAXI@Z
+0xc6750	function	adventure_frame	?get_displayed_day@t_adventure_frame@@QBEHXZ

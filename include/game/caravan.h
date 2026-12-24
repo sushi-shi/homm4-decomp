@@ -22,7 +22,8 @@ public:
 	{
 		return m_destination;
 	}
-	bool has_arrived() const;
+	std::string get_origin_name() const;
+	bool        has_arrived() const;
 
 private:
 	int                   m_arrival_day;

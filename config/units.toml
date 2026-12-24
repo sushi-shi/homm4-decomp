@@ -1653,3 +1653,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "dialog_caravan_initial"
 source = "src/game/dialog_caravan_initial.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_caravan_view"
+source = "src/game/dialog_caravan_view.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

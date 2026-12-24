@@ -4,12 +4,12 @@
 
 inline unsigned int const& maximum(unsigned int const& left, unsigned int const& right)
 {
-	return left > right ? left : right;
+	return left < right ? right : left;
 }
 
 inline unsigned int const& minimum(unsigned int const& left, unsigned int const& right)
 {
-	return left < right ? left : right;
+	return right < left ? right : left;
 }
 
 #endif

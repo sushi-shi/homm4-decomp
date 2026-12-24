@@ -32,6 +32,7 @@ public:
 	void                    game_over(t_game_over_result result, int team, bool unknown);
 	void                    destroy_army(t_counted_ptr<t_army> army);
 	void                    evaluate_victory_condition();
+	int                     get_displayed_day() const; // of the turn that is shown
 	t_adventure_map*        get_replay_map() const // 0 unless the frame shows the turn of another player again
 	{
 		return m_replay_map;

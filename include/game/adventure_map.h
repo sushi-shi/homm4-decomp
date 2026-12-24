@@ -102,6 +102,10 @@ public:
 	{
 		return m_allowed_spells;
 	}
+	t_caravan_set& get_caravans()
+	{
+		return m_caravans;
+	}
 	t_caravan_set const& get_caravans() const
 	{
 		return m_caravans;

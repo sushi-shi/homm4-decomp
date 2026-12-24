@@ -196,9 +196,7 @@ void t_castle_window::create_creature_window(t_screen_rect& position, t_creature
 {
 	t_screen_rect  rect;
 	t_screen_rect  monster_rect = m_bitmaps->find("Monster_1")->get_rect();
-	t_screen_point origin = -monster_rect.top_left();
-
-	origin += position.top_left();
+	t_screen_point origin = -monster_rect.top_left() + position.top_left();
 
 	std::string               name;
 	t_creature_traits const&  traits = get_traits(type);
@@ -223,9 +221,9 @@ void t_castle_window::create_creature_window(t_screen_rect& position, t_creature
 	t_window* model_parent = new t_window(t_screen_rect(0, 0, 0, 0), k_invisible, m_creature_buttons[index]);
 
 	rect -= rect.top_left();
-	window.m_model_window = new t_combat_model_window(rect, model_parent);
-	window.m_model_window->set(m_town->get_type());
-	window.m_model_window->set(type);
+	m_creature_windows[index].m_model_window = new t_combat_model_window(rect, model_parent);
+	m_creature_windows[index].m_model_window->set(m_town->get_type());
+	m_creature_windows[index].m_model_window->set(type);
 	model_parent->set_size_from_children();
 	m_creature_buttons[index]->set_released_image(model_parent);
 
@@ -309,14 +307,13 @@ void t_castle_window::create_creature_window(t_screen_rect& position, t_creature
 
 	t_counted_ptr<t_skill_icon>     icon_window;
 	std::vector<t_creature_ability> abilities = traits.ability_list;
+	t_screen_point                  point;
 
 	for (i = 0; i < t_castle_creature_window::k_ability_count; i++)
 	{
 		rect = t_screen_rect(0, 0, 52, 52);
-
-		t_screen_rect icon_rect = m_bitmaps->find(format_string("ability_%i", i + 1))->get_rect();
-
-		rect += icon_rect.top_left();
+		point = m_bitmaps->find(format_string("ability_%i", i + 1))->get_rect().top_left();
+		rect += point;
 		rect += origin;
 		m_creature_windows[index].m_ability_icons[i] = new t_skill_icon(rect, this);
 	}

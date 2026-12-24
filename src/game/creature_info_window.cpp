@@ -62,8 +62,10 @@ static t_ring_position const k_layouts[][t_creature_array::k_size] = {
 };
 
 t_portrait_window::t_portrait_window(t_screen_rect const& rect, t_creature_info_window* window, int slot)
-	: t_window(rect, k_transparent, window), m_window(window), m_slot(slot)
+	: t_window(rect, k_transparent, window)
 {
+	m_window = window;
+	m_slot = slot;
 }
 
 VA(0x0064e3b0, 0x91)
@@ -113,7 +115,7 @@ t_creature_info_window::t_creature_info_window(t_screen_point const& point, t_cr
 
 	t_bitmap_layer const* rings[k_ring_rows][k_ring_columns];
 	t_bitmap_layer const* highlighted_rings[k_ring_rows][k_ring_columns];
-	t_screen_point        origin; // not used, but the debug build of 2002 constructs it here
+	t_screen_point        position;
 	std::string           name;
 	int                   row;
 	int                   column;
@@ -130,22 +132,23 @@ t_creature_info_window::t_creature_info_window(t_screen_point const& point, t_cr
 	}
 
 	t_screen_rect         portrait_rect = m_ring_bitmaps->find("portrait")->get_rect();
-	t_screen_point        position;
-	t_screen_point        offset; // not used either
+	t_screen_point        ring_origin;
 	t_bitmap_layer const* inset = m_ring_bitmaps->find("inset");
 	t_bitmap_layer const* inset_text = m_ring_bitmaps->find("inset_text");
-	t_screen_rect         inset_rect = inset_text->get_rect() - inset->get_rect().top_left();
+	t_screen_point        inset_origin = inset->get_rect().top_left();
+	t_screen_rect         inset_rect = inset_text->get_rect() - inset_origin;
 	t_cached_ptr<t_font>  font = get_font(inset_rect.height());
 	t_screen_rect         number_rect = m_ring_bitmaps->find("number_text")->get_rect();
 	int                   i;
 
+	position.x = 0;
+	position.y = 0;
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
 		row = k_layouts[layout][i].row;
 		column = k_layouts[layout][i].column;
 
 		t_window*                   window = 0;
-		t_screen_point              ring_origin;
 		t_creature_portrait_window& portrait = m_portraits[i];
 		t_bitmap_layer const*       ring = rings[row][column];
 

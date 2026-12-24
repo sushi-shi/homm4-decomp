@@ -149,6 +149,8 @@ rva	kind	unit	name
 0x2c1800	function	-	??_E?$t_bound_handler_1@Vt_dialog_magic_gem@@PAVt_button@@@@W7AEPAXI@Z
 0x2c37e0	function	-	??_E?$t_bound_handler_1@Vt_dialog_mana_vortex@@PAVt_button@@@@W7AEPAXI@Z
 0x2c3800	function	-	??_E?$t_bound_handler_2@Vt_dialog_mana_vortex@@PAVt_creature_array_window@@H@@W7AEPAXI@Z
+0x2fce00	function	-	??_E?$t_bound_handler_2@Vt_dialog_tree_of_knowledge@@PAVt_creature_select_window@@PAVt_creature_stack@@@@W7AEPAXI@Z
+0x2fce10	function	-	??_E?$t_bound_handler_1@Vt_dialog_tree_of_knowledge@@PAVt_button@@@@W7AEPAXI@Z
 0x32fb30	function	hero	??0t_read_failure_no_message@t_adventure_map@@QAE@XZ
 0x331ef0	function	hero	??1?$map@HV?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@U?$less@H@2@V?$allocator@V?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@@2@@std@@QAE@XZ
 0x334260	function	hero	?insert@?$map@HV?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@U?$less@H@2@V?$allocator@V?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@@2@@std@@QAE?AU?$pair@Viterator@?$_Tree@HU?$pair@$$CBHV?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@@std@@U_Kfn@?$map@HV?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@U?$less@H@2@V?$allocator@V?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@@2@@2@U?$less@H@2@V?$allocator@V?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBHV?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@@2@@Z
@@ -447,6 +449,8 @@ rva	kind	unit	name
 0x586fc0	data	-	??_7t_dialog_mana_vortex@@6Bt_window@@@
 0x587820	data	-	?k_difficulty_icon_names@@3QBQBDB
 0x587834	data	-	?k_difficulty_help_names@@3QBQBDB
+0x587a3c	data	-	??_7t_dialog_tree_of_knowledge@@6Bt_adventure_frame_listener@@@
+0x587a58	data	-	??_7t_dialog_tree_of_knowledge@@6Bt_window@@@
 0x58927c	data	-	??_7t_level_up_listener@?%C:\Work\game\hero.cpp220431084@@6B@
 0x589288	data	-	??_7t_hero@@6Bt_has_defense@@@
 0x589298	data	-	??_7t_hero@@6Bt_abstract_creature@@@

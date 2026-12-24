@@ -40,16 +40,17 @@ void t_dialog_mana_vortex::init_dialog(t_creature_array* army, t_creature_array*
 	t_screen_point        origin(0, 0);
 	t_screen_rect         rect;
 	t_bitmap_layer const* layer;
+	t_window*             window;
 	t_text_window*        text_window;
 	t_button*             button;
 
 	m_bitmaps = k_mana_vortex_bitmaps.get();
 	layer = m_bitmaps->find("background");
-	new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this, true);
 	if (second_army != 0)
 	{
 		layer = m_bitmaps->find("double_ring_background");
-		new t_bitmap_layer_window(layer, origin, this, true);
+		window = new t_bitmap_layer_window(layer, origin, this, true);
 
 		t_screen_point position = m_bitmaps->find("hero_rings_double")->get_rect().top_left() + origin;
 
@@ -69,7 +70,7 @@ void t_dialog_mana_vortex::init_dialog(t_creature_array* army, t_creature_array*
 	else
 	{
 		layer = m_bitmaps->find("single_ring_background");
-		new t_bitmap_layer_window(layer, origin, this, true);
+		window = new t_bitmap_layer_window(layer, origin, this, true);
 
 		t_screen_point position = m_bitmaps->find("hero_rings_single")->get_rect().top_left() + origin;
 
@@ -94,7 +95,7 @@ void t_dialog_mana_vortex::init_dialog(t_creature_array* army, t_creature_array*
 
 	rect = m_bitmaps->find("icon")->get_rect() + origin;
 	layer = icons->find("spell_points");
-	new t_bitmap_layer_window(layer, rect.top_left(), this, true);
+	window = new t_bitmap_layer_window(layer, rect.top_left(), this, true);
 	rect = m_bitmaps->find("icon_text")->get_rect() + origin;
 	m_gain_window = new t_text_window(get_font(16), rect, this, "", t_pixel_24(0, 0, 0), false, false);
 	m_gain_window->set_justification(k_justify_center);

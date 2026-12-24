@@ -95,6 +95,7 @@ void t_dialog_magic_gem::init_dialog(std::vector<t_hero*> const& heroes, t_magic
 	t_screen_point        position(0, 0);
 	t_screen_rect         rect;
 	t_bitmap_layer const* layer;
+	t_window*             window;
 	t_text_window*        text_window;
 	t_button*             button;
 	int                   i;
@@ -102,7 +103,7 @@ void t_dialog_magic_gem::init_dialog(std::vector<t_hero*> const& heroes, t_magic
 	m_type = type;
 	m_bitmaps = k_pick_hero_bitmaps.get();
 	layer = m_bitmaps->find("background");
-	new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this, true);
 
 	position = m_bitmaps->find("hero_rings")->get_rect().top_left() + origin;
 	m_hero_window = new t_creature_toggle_window(position, this);
@@ -160,7 +161,7 @@ void t_dialog_magic_gem::init_dialog(std::vector<t_hero*> const& heroes, t_magic
 		icon_text = "+2";
 		break;
 	}
-	new t_bitmap_group_window(icons, position, icon_name, this);
+	window = new t_bitmap_group_window(icons, position, icon_name, this);
 	rect = m_bitmaps->find("icon_text")->get_rect() + origin;
 	text_window = new t_text_window(get_font(rect.height()), rect, this, icon_text, t_pixel_24(0, 0, 0), false, false);
 	text_window->set_justification(k_justify_center);

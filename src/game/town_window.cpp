@@ -1188,7 +1188,10 @@ void t_town_window::build_all()
 	if (m_army != 0)
 		m_army->get_creatures().learn_spells(m_town);
 	m_town->check_bonus_buildings(m_army, this, true);
-	update_creature_windows();
+	if (m_garrison_window != 0)
+		m_garrison_window->update(false);
+	if (m_army_window != 0)
+		m_army_window->update(false);
 	update_nobility_display();
 }
 
@@ -1356,7 +1359,7 @@ inline t_layout_array& get_layout_array()
 
 	for (i = 0; i < layout_arrays.size(); i++)
 	{
-		if (layout_arrays[i].get_scale() == scale)
+		if (scale == layout_arrays[i].get_scale())
 			break;
 	}
 	if (i == layout_arrays.size())

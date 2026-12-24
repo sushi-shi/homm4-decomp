@@ -29,6 +29,7 @@
 #include "difficulty.h"
 #include "global_event.h"
 #include "isometric_map.h"
+#include "map_size.h"
 #include "obelisk_data.h"
 #include "obelisk_marker.h"
 #include "path_search_type.h"
@@ -193,6 +194,10 @@ public:
 
 		return !tile.is_land();
 	}
+	bool is_cheater() const
+	{
+		return m_is_cheater;
+	}
 	void set_cheater(bool is_cheater)
 	{
 		m_is_cheater = is_cheater;
@@ -212,6 +217,18 @@ public:
 	t_artifact_set const& get_carry_in_artifacts() const
 	{
 		return m_carry_in_artifacts;
+	}
+	t_map_size get_map_size_type() const
+	{
+		int size = get_size();
+
+		if (size <= 76)
+			return k_map_size_small;
+		if (size <= 152)
+			return k_map_size_medium;
+		if (size <= 228)
+			return k_map_size_large;
+		return k_map_size_extra_large;
 	}
 	bool is_multi_scenario() const // part of a campaign
 	{
@@ -252,6 +269,7 @@ public:
 	{
 		return m_players.size();
 	}
+	float        get_percent_explored(int team) const; // 1 for all of the map
 	int          get_team_lighthouse_count(int player_number) const;
 	bool         has_human_players(int team) const;
 	int          which_team_owns_all_towns() const; // -1 if there is none

@@ -208,7 +208,7 @@ protected:
 		: m_levels(0)
 	{
 	}
-	t_basic_isometric_map(int size, int tile_height, int levels, t_type const& value)
+	t_basic_isometric_map(int size, int levels, int tile_height, t_type const& value)
 	{
 		initialize(size, tile_height, levels, value);
 	}
@@ -237,8 +237,8 @@ public:
 	t_isometric_map()
 	{
 	}
-	t_isometric_map(int size, int tile_height, int levels, t_type const& value)
-		: t_base(size, tile_height, levels, value)
+	t_isometric_map(int size, int levels, int tile_height, t_type const& value)
+		: t_base(size, levels, tile_height, value)
 	{
 	}
 	t_isometric_map(int size, int tile_height, t_screen_point const& view_size, t_type const& value)
@@ -260,8 +260,8 @@ public:
 	t_isometric_vertex_map()
 	{
 	}
-	t_isometric_vertex_map(int size, int tile_height, int levels, t_type const& value)
-		: t_base(size, tile_height, levels, value)
+	t_isometric_vertex_map(int size, int levels, int tile_height, t_type const& value)
+		: t_base(size, levels, tile_height, value)
 	{
 	}
 	t_isometric_vertex_map(int size, int tile_height, t_screen_point const& view_size, t_type const& value)

@@ -148,6 +148,13 @@ void t_dialog_beastmaster::close_clicked(t_button* button)
 	close(true);
 }
 
+// Folded with t_dialog_choose_lord::close_dialog.
+void t_dialog_beastmaster::close_dialog()
+{
+	if (is_open())
+		close_clicked(0);
+}
+
 VA(0x00670940, 0xaf)
 void t_dialog_beastmaster::learn_clicked(t_button* button)
 {

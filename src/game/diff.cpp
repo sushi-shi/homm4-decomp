@@ -136,9 +136,9 @@ void apply_diff(char const* old_buffer, t_memory_buffer& result, std::streambuf&
 	int                 buffer_size = 0;
 	t_owned_array<char> buffer;
 	int                 position = 0;
-	unsigned char       type;
+	unsigned char       type = 0;
 
-	while (type = 0, stream >> type, true)
+	while (read(stream, &type, sizeof(type)) == sizeof(type))
 	{
 		if (type == k_diff_same)
 		{
@@ -168,6 +168,8 @@ void apply_diff(char const* old_buffer, t_memory_buffer& result, std::streambuf&
 			position += old_count;
 		}
 		else
-			break;
+			return;
+		type = 0;
 	}
+	throw t_streambuf_read_failure();
 }

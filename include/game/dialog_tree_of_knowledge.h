@@ -32,6 +32,8 @@ public:
 	void init_dialog(std::vector<t_hero*> const& heroes, std::string const& title, std::string const& text,
 	                 std::string const& disabled_help, t_single_use_object const& object, t_army* army, int price_type);
 
+	virtual void close_dialog();
+
 protected:
 	void buy_clicked(t_button* button);
 	void close_clicked(t_button* button);

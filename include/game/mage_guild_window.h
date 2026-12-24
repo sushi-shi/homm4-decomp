@@ -42,6 +42,8 @@ class t_mage_guild_window : public t_window, public t_adventure_frame_listener
 public:
 	t_mage_guild_window(t_town const* town, t_army const* army, t_window* parent, t_adventure_frame* frame);
 
+	virtual void close_dialog();
+
 protected:
 	enum
 	{

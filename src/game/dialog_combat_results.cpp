@@ -5,6 +5,7 @@
 
 #include <string>
 
+#include "adventure_map.h"
 #include "bink_window.h"
 #include "bitmap_group_cache.h"
 #include "bitmap_layer.h"

@@ -23,13 +23,14 @@ class t_adv_blacksmith_base : public t_single_use_object
 public:
 	t_adv_blacksmith_base(std::string const& model_name);
 
-	virtual void activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
-	                              t_adventure_frame* frame);
-	virtual int  get_version() const;
-	virtual void place(t_adventure_map& map, t_adv_map_point const& point);
-	virtual bool read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version);
-	virtual void right_click(t_mouse_event const& event, t_adventure_frame* frame);
-	virtual bool write(std::streambuf& stream) const;
+	virtual void  activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
+	                               t_adventure_frame* frame);
+	virtual float ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const;
+	virtual int   get_version() const;
+	virtual void  place(t_adventure_map& map, t_adv_map_point const& point);
+	virtual bool  read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version);
+	virtual void  right_click(t_mouse_event const& event, t_adventure_frame* frame);
+	virtual bool  write(std::streambuf& stream) const;
 
 protected:
 	enum
@@ -52,8 +53,6 @@ class t_adv_blacksmith : public t_adv_blacksmith_base
 {
 public:
 	t_adv_blacksmith(std::string const& model_name);
-
-	virtual float ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const;
 
 protected:
 	virtual void create_items_list();

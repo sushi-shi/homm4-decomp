@@ -139,6 +139,13 @@ void t_mage_guild_window::close_click(t_button* button)
 	close(true);
 }
 
+// Folded with t_scenario_info_window::close_dialog.
+void t_mage_guild_window::close_dialog()
+{
+	if (is_open())
+		close_click(0);
+}
+
 DATA(0x00abdfa0)
 static t_button_cache k_mage_guild_close_button("button.mage_guild.close");
 DATA(0x00abdf90)

@@ -247,7 +247,7 @@ t_composite_transition_mask& t_composite_transition_mask::operator&=(t_transitio
 
 namespace
 {
-	//VA(0x00709820, 0x6ec)
+	VA(0x00709820, 0x6f0)
 	inline unsigned short do_apply_lighting(unsigned short color, int light, bool is_odd_row, bool is_odd_column)
 	{
 		light += 0x100;
@@ -275,40 +275,43 @@ namespace
 			case 0:
 				return 0;
 			case 1:
-				return color - light_16th(color) - light_8th(color) - light_4th(color) - light_half(color);
+				return color - light_half(color) - light_4th(color) - light_8th(color) - light_16th(color);
 			case 2:
-				return color - light_8th(color) - light_4th(color) - light_half(color);
+				return color - light_half(color) - light_4th(color) - light_8th(color);
 			case 3:
-				return color - light_16th(color) - light_4th(color) - light_half(color);
+				return color - light_half(color) - light_4th(color) - light_16th(color);
 			case 4:
-				return color - light_4th(color) - light_half(color);
+				return color - light_half(color) - light_4th(color);
 			case 5:
-				return color - light_16th(color) - light_8th(color) - light_half(color);
+				return color - light_half(color) - light_8th(color) - light_16th(color);
 			case 6:
-				return color - light_8th(color) - light_half(color);
+				return color - light_half(color) - light_8th(color);
 			case 7:
-				return color - light_16th(color) - light_half(color);
+				return color - light_half(color) - light_16th(color);
 			case 8:
 				return color - light_half(color);
 			case 9:
-				return color - light_16th(color) - light_8th(color) - light_4th(color);
+				return color - light_4th(color) - light_8th(color) - light_16th(color);
 			case 10:
-				return color - light_8th(color) - light_4th(color);
+				return color - light_4th(color) - light_8th(color);
 			case 11:
-				return color - light_16th(color) - light_4th(color);
+				return color - light_4th(color) - light_16th(color);
 			case 12:
 				return color - light_4th(color);
 			case 13:
-				return color - light_16th(color) - light_8th(color);
+				return color - light_8th(color) - light_16th(color);
 			case 14:
 				return color - light_8th(color);
 			case 15:
 				return color - light_16th(color);
 			case 16:
 				return color;
+#ifdef NDEBUG
 			default:
 				__assume(0);
+#endif
 			}
+			return 0;
 		}
 
 		int more;
@@ -322,43 +325,43 @@ namespace
 			more = light_8th(color);
 			break;
 		case 19:
-			more = light_16th(color) + light_8th(color);
+			more = light_8th(color) + light_16th(color);
 			break;
 		case 20:
 			more = light_4th(color);
 			break;
 		case 21:
-			more = light_16th(color) + light_4th(color);
+			more = light_4th(color) + light_16th(color);
 			break;
 		case 22:
-			more = light_8th(color) + light_4th(color);
+			more = light_4th(color) + light_8th(color);
 			break;
 		case 23:
-			more = light_16th(color) + light_8th(color) + light_4th(color);
+			more = light_4th(color) + light_8th(color) + light_16th(color);
 			break;
 		case 24:
 			more = light_half(color);
 			break;
 		case 25:
-			more = light_16th(color) + light_half(color);
+			more = light_half(color) + light_16th(color);
 			break;
 		case 26:
-			more = light_8th(color) + light_half(color);
+			more = light_half(color) + light_8th(color);
 			break;
 		case 27:
-			more = light_16th(color) + light_8th(color) + light_half(color);
+			more = light_half(color) + light_8th(color) + light_16th(color);
 			break;
 		case 28:
-			more = light_4th(color) + light_half(color);
+			more = light_half(color) + light_4th(color);
 			break;
 		case 29:
-			more = light_16th(color) + light_4th(color) + light_half(color);
+			more = light_half(color) + light_4th(color) + light_16th(color);
 			break;
 		case 30:
-			more = light_8th(color) + light_4th(color) + light_half(color);
+			more = light_half(color) + light_4th(color) + light_8th(color);
 			break;
 		case 31:
-			more = light_16th(color) + light_8th(color) + light_4th(color) + light_half(color);
+			more = light_half(color) + light_4th(color) + light_8th(color) + light_16th(color);
 			break;
 		case 32:
 			more = color;
@@ -371,11 +374,20 @@ namespace
 		if (result & g_overflow_mask)
 		{
 			if (result & g_blue_overflow_mask)
-				result = (result & g_inverted_blue_overflow_mask) | g_blue_16_bit_mask;
+			{
+				result &= g_inverted_blue_overflow_mask;
+				result |= g_blue_16_bit_mask;
+			}
 			if (result & g_green_overflow_mask)
-				result = (result & g_inverted_green_overflow_mask) | g_green_16_bit_mask;
+			{
+				result &= g_inverted_green_overflow_mask;
+				result |= g_green_16_bit_mask;
+			}
 			if (result & g_red_overflow_mask)
-				result = (result & g_inverted_red_overflow_mask) | g_red_16_bit_mask;
+			{
+				result &= g_inverted_red_overflow_mask;
+				result |= g_red_16_bit_mask;
+			}
 		}
 		return result | low_bits;
 	}

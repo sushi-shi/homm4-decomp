@@ -1,32 +1,82 @@
 // The base of everything that stands on the adventure map.
 //
-// Evidence: the type information of the executable has the bases of all these classes and their places. Only the
-// functions that the units matched so far use are declared.
+// Evidence: the type information of the executable has the bases of all these classes and their places. The virtual
+// functions are in the order of the vftables 0x00971054 and 0x00970C88 + 0xC8; the constructor (0x004F93B0) and the short
+// functions of the unit adventure_object fix the members.
 #ifndef ADVENTURE_OBJECT_H
 #define ADVENTURE_OBJECT_H
 
+#include <memory>
 #include <streambuf>
 #include <string>
 
+#include "adv_map_point.h"
 #include "adv_object_map_info.h"
 #include "counted_object.h"
 #include "handler.h"
+#include "player_color.h"
+#include "screen_point.h"
+#include "screen_rect.h"
 
+class t_abstract_adv_object_visitor;
+class t_adventure_path_finder;
+struct t_adventure_path_point;
 class t_adventure_map_window;
 class t_bitmap_cursor;
+class t_footprint;
 class t_mouse_event;
 class t_progress_handler;
 class t_tile_visibility_data;
+template <class t_pixel>
+class t_abstract_bitmap;
 template <class t_type>
 class t_map_segment_overlay;
 
+enum t_combat_result;
+enum t_direction;
+enum t_path_search_type;
 enum t_adv_object_icon_type;
 enum t_skill_mastery;
 
 class t_abstract_adv_object
 {
 public:
-	virtual ~t_abstract_adv_object(); // 30 more virtual functions follow
+	virtual ~t_abstract_adv_object();
+
+	virtual void                                 accept(t_abstract_adv_object_visitor& visitor);
+	virtual void                                 accept(t_abstract_adv_object_visitor& visitor) const;
+	virtual bool                                 animates() const = 0;
+	virtual bool                                 can_be_hidden() const;
+	virtual std::auto_ptr<t_abstract_adv_object> clone() const = 0;
+	virtual void draw_shadow_to(unsigned long time, t_screen_rect const& clip, t_abstract_bitmap<unsigned short>& destination,
+	                            t_screen_point const& point) const;
+	virtual void draw_shadow_to(unsigned long time, t_abstract_bitmap<unsigned short>& destination, t_screen_point const& point) const;
+	virtual void draw_subimage_to(int subimage, unsigned long time, t_screen_rect const& clip,
+	                              t_abstract_bitmap<unsigned short>& destination, t_screen_point const& point, int unknown) const;
+	virtual void draw_subimage_to(int subimage, unsigned long time, t_abstract_bitmap<unsigned short>& destination,
+	                              t_screen_point const& point) const;
+	virtual void draw_to(unsigned long time, t_screen_rect const& clip, t_abstract_bitmap<unsigned short>& destination,
+	                     t_screen_point const& point) const;
+	virtual void draw_to(unsigned long time, t_abstract_bitmap<unsigned short>& destination, t_screen_point const& point) const;
+	virtual t_footprint const& get_footprint() const = 0;
+	virtual t_player_color     get_player_color() const;
+	virtual t_screen_rect      get_rect() const;
+	virtual t_screen_rect      get_rect(unsigned long time) const;
+	virtual t_screen_rect      get_shadow_rect() const;
+	virtual t_screen_rect      get_shadow_rect(unsigned long time) const;
+	virtual int                get_subimage_count() const;
+	virtual int                get_subimage_depth_offset(int subimage) const;
+	virtual t_screen_rect      get_subimage_rect(int subimage) const;
+	virtual t_screen_rect      get_subimage_rect(int subimage, unsigned long time) const;
+	virtual bool               hit_test(unsigned long time, t_screen_point const& point) const;
+	virtual bool               is_decorative() const;
+	virtual bool               is_visible_to(int player_number) const;
+	virtual bool               needs_redrawing(unsigned long old_time, unsigned long new_time) const;
+	virtual bool               subimage_animates(int subimage) const;
+	virtual bool               subimage_is_underlay(int subimage) const;
+	virtual bool               subimage_needs_redrawing(int subimage, unsigned long old_time, unsigned long new_time) const;
+	virtual bool               uses_bridge_heights() const;
+	virtual bool               visible_through_obstacles(int subimage) const;
 };
 
 class t_adventure_object_memory_cache_refrence
@@ -46,10 +96,11 @@ public:
 
 	virtual std::string                get_name() const = 0;
 	virtual std::string                get_balloon_help() const;
-	virtual void                   unknown_0c();
+	virtual void                   activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
+	                                                t_adventure_frame* frame);
 	virtual float                      ai_value(t_adventure_ai const& ai, t_creature_array const& army, int unknown) const;
 	virtual float                      ai_activation_value_drop(t_creature_array const& army) const;
-	virtual void                   unknown_18();
+	virtual bool                   blocks_army(t_creature_array const& army, t_path_search_type search_type) const;
 	virtual void                   destroy();
 	virtual t_bitmap_cursor const&     get_cursor(t_adventure_map_window const& window, t_army const* army) const;
 	virtual t_skill_mastery            get_anti_stealth_level() const;
@@ -66,11 +117,12 @@ public:
 	virtual void                   left_double_click(t_mouse_event const& event, t_adventure_frame* frame);
 	virtual void                   on_adventure_map_destruction();
 	virtual void                   on_begin_turn();
-	virtual void                   unknown_5c();
+	virtual void                   on_combat_end(t_army* army, t_combat_result result, t_creature_array* enemy,
+	                                             t_adventure_frame* frame);
 	virtual void                   on_end_turn();
 	virtual void                   unknown_64();
 	virtual void                   on_removed();
-	virtual void                   unknown_6c();
+	virtual void                   pathing_destination_query(t_adventure_path_point const& point, t_adventure_path_finder& finder) const;
 	virtual void                   place(t_adventure_map& map, t_adv_map_point const& point);
 	virtual bool                   preplacement(t_adventure_map& map, int player_number);
 	virtual void                   preprocess_new_day();
@@ -90,16 +142,38 @@ public:
 	{
 		return m_global_id;
 	}
+	int get_map_id() const // less than 0 if the object is not on the map
+	{
+		return m_map_id;
+	}
+	bool is_floating() const
+	{
+		return m_is_floating;
+	}
+	bool is_on_map() const
+	{
+		return m_map_id >= 0;
+	}
+	// The object is drawn anew when as many moves have ended as were begun.
+	void on_move_begin();
+	void on_move_end();
 	// Finds a cell next to the object where the army can stand; the handler may rule out cells.
 	bool find_adjacent_space(t_adv_map_point& result, t_creature_array const& army,
 	                         t_handler_2<t_adv_map_point const&, bool&> filter) const;
 	bool get_trigger_cell(t_adv_map_point& result) const;
 	void mark_visibility(int player_number, t_map_segment_overlay<t_tile_visibility_data>& overlay) const;
 
-private:
-	char         m_unknown_1c[4];
-	unsigned int m_global_id;
-	char         m_unknown_24[0x1c];
+protected:
+	void on_owner_changed(int new_player_number, int old_player_number);
+	void on_scouting_range_changed(int new_range, int old_range);
+
+	bool             m_event_recordable;
+	bool             m_is_floating; // is drawn above the ground
+	unsigned int     m_global_id;
+	t_adventure_map* m_map;
+	int              m_map_id;
+	t_adv_map_point  m_position;
+	int              m_move_count;
 };
 
 #endif

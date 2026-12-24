@@ -1,41 +1,77 @@
 // The objects that do not move, and those of them that a player can own.
 //
-// Evidence: as for adventure_object.h.
+// Evidence: as for adventure_object.h; the unit owned_adv_object has all the members of its class.
 #ifndef OWNED_ADV_OBJECT_H
 #define OWNED_ADV_OBJECT_H
 
 #include "adventure_object.h"
+#include "player_color.h"
 
 class t_qualified_adv_object_type;
 
 class t_abstract_stationary_adv_object : virtual public t_abstract_adv_object
 {
+public:
+	t_abstract_stationary_adv_object(std::string const& model_name);
+	virtual ~t_abstract_stationary_adv_object();
+
+	virtual void               accept(t_abstract_adv_object_visitor& visitor);
+	virtual void               accept(t_abstract_adv_object_visitor& visitor) const;
+	virtual bool               animates() const;
+	virtual t_footprint const& get_footprint() const;
+
+protected:
+	void set_flag_color(t_player_color color);
+
+private:
+	char m_unknown_4[4];
 };
 
 class t_stationary_adventure_object : public t_abstract_stationary_adv_object, public t_adventure_object
 {
 public:
+	t_stationary_adventure_object(std::string const& model_name)
+		: t_abstract_stationary_adv_object(model_name)
+	{
+	}
+
 	int get_major_subtype() const;
 
 	virtual bool write_object(std::streambuf& stream) const;
 	virtual bool read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version);
-	virtual bool unknown_ac() const;
+	virtual bool is_deleted_by_deletion_marker() const;
 	virtual bool write(std::streambuf& stream) const;
-
-private:
-	char m_unknown_44[4];
 };
 
 class t_owned_adv_object : public t_stationary_adventure_object
 {
 public:
-	virtual void set_owner(int player_number);
+	t_owned_adv_object(std::string const& model_name)
+		: t_stationary_adventure_object(model_name), m_owner_number(-1), m_initial_color(k_player_neutral), m_scouting_range(0)
+	{
+	}
+
+	virtual void           destroy();
+	virtual int            get_owner_number() const
+	{
+		return m_owner_number;
+	}
+	virtual t_player_color get_player_color() const;
+	virtual int            get_scouting_range() const;
+	virtual void           initialize(t_adventure_map& map);
+	virtual void           place(t_adventure_map& map, t_adv_map_point const& point);
+	virtual bool           read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version);
+	virtual void           set_owner(int player_number); // less than 0 for nobody
+	virtual void           update_state();
+	virtual bool           write(std::streambuf& stream) const;
 
 protected:
 	virtual int compute_scouting_range() const;
+	void        setup_flag_color();
 
-private:
-	char m_unknown_48[0xc];
+	int            m_owner_number;
+	t_player_color m_initial_color; // the owner that the map gives, until the map is ready to number the players
+	int            m_scouting_range;
 };
 
 #endif

@@ -20,6 +20,7 @@ class t_adventure_ai;
 class t_adventure_frame;
 class t_adventure_map_window;
 class t_hero;
+class t_owned_adv_object;
 class t_town;
 
 class t_adventure_map : public t_abstract_adventure_map, public t_counted_object, private t_uncopyable
@@ -37,11 +38,13 @@ public:
 	bool            record_replay_shroud(t_memory_buffer& terrain, t_memory_buffer& shroud);
 	void            update_event_buffer();
 	t_player const& get_current_player() const;
+	t_player&       get_current_player();
 	t_adventure_ai& get_ai();
 	t_player& get_local_player() const
 	{
 		return *m_players[m_local_player];
 	}
+	int             get_or_add_player_number(t_player_color color);
 	int             get_player_number(t_player_color color) const; // less than 0 if nobody plays the color
 	bool            get_boolean_script_variable(std::string const& name, bool& value) const;
 	t_adventure_map_window* get_map_window() const;
@@ -55,6 +58,7 @@ public:
 	void            process_triggerable_events(std::string const& name, t_adventure_frame* frame);
 	void            remove_by_deletion_marker(std::string const& name); // removes the objects with this marker
 	void            set_boolean_script_variable(std::string const& name, bool value);
+	bool            record_set_owner_event(t_owned_adv_object* object, int player_number);
 	void            set_loss_condition_string(t_player_color color, std::string const& text)
 	{
 		m_loss_condition_strings[color] = text;

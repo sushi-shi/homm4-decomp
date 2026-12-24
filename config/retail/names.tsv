@@ -47,6 +47,8 @@ rva	kind	unit	name
 0x3a7cf0	function	-	?send@t_network_manager@@QAE_NKV?$t_counted_ptr@Vt_network_message@@@@_N1@Z
 0x3aa370	function	-	??0t_network_message@@QAE@H@Z
 0x3d3ab0	function	-	?test@?$bitset@$06@std@@QBE_NI@Z
+0x3d79b0	function	owned_scriptable_adv_object	_$E31
+0x3d79d0	function	owned_scriptable_adv_object	_$E45
 0x3d8e40	function	-	??1t_string_pair@@QAE@XZ
 0x3e6680	function	-	??_9@$BCI@AE
 0x3f0aa0	function	-	?k_factory@?$t_script_boolean_expression_base@$04Vt_script_expression_false@@@@$E
@@ -307,6 +309,7 @@ rva	kind	unit	name
 0x6bfab8	data	-	??_B?1??get_road_texture_info@?%C:\Work\game\metatile_texture_cache.cpp1667115996@@YAABUt_texture_info@1@W4t_road_type@@@Z@51
 0x6bfe70	data	metatile_texture_cache	_k_metatile_size
 0x6bfe78	data	metatile_texture_cache	_k_tile_size
+0x6c12e0	data	owned_adv_object	_k_tile_size
 0x6c13e8	data	player	_?k_no_password@?1??get_password@t_player@@QBEABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ@4V34@B
 0x6c13f8	data	player	_?$S31@?1??get_password@t_player@@QBEABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ@4EA
 0x6c1414	data	player	__Wios_init

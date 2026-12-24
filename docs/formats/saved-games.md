@@ -86,3 +86,40 @@ alignment as an `int32`.
 | `uint32` | from 11: turn up to which the player has seen the events |
 | 2 × buffer | from 11: shroud and terrain for the replay of the other turns |
 | `bool`, text | from 12: whether there is a password; if so, the password |
+
+## Object that a player can own
+
+`write` 0x0075E510 (the linker kept one copy for several classes), `read` 0x007D6C70.
+
+| Type | Meaning |
+|---|---|
+| `int8` | number of the owner, -1 for nobody |
+
+## Object with an owner and events
+
+`write` 0x007D7190, `read` 0x007D7130. The version is that of the object's class.
+
+| Type | Meaning |
+|---|---|
+| `int8` | from 1: number of the owner, as above |
+| `uint16` | from 2: version of the scripts |
+| `uint16` | from 2: number of events |
+| events | from 2: triggerable events with owner filter |
+
+A map gives the color of the owner (`uint8`, 6 for nobody) in place of the number, no version of the scripts, and the
+events in the form of the map (0x007D7270).
+
+## Events
+
+Every event begins with its script. The parts follow each other in this order; a class has only the parts that its row
+names.
+
+| Part | Type | Meaning |
+|---|---|---|
+| all | script | the action, with the version of the scripts that stands before the list |
+| triggerable, timed, built-in | text | message (0x00705EA0) |
+| triggerable, timed, built-in | 7 × `int32` | gold, wood, ore, crystals, sulfur, mercury, gems |
+| triggerable | text | name |
+| with owner filter | bits | the colors that it happens for, bit 6 for nobody |
+| with owner filter | `bool` | happens for human players |
+| with owner filter | `bool` | happens for computer players |

@@ -300,6 +300,7 @@ t_abilities::t_abilities(t_creature_type type, t_creature_ability ability_1, t_c
 VA(0x006555a0, 0x1b)
 t_creature_traits const& get_traits(t_creature_type type)
 {
+	assert(type != k_creature_none);
 	read_traits();
 	return s_creature_traits[type];
 }
@@ -388,16 +389,19 @@ static void read_traits()
 }
 
 // Evidence: the vector assignment asks for the capacity first and then for the size in the original, ours the other
-// way. The debug build has one call and about 0x26 bytes more in the inner loop, between operator[] and set().
+// way. The statements are those of the debug build (equal size and call offsets).
 VA(0x00655f90, 0x18f)
 static void set_abilities()
 {
 	for (unsigned int i = 0; i < k_abilities_count; i++)
 	{
-		t_abilities const& abilities = k_abilities[i];
-		t_creature_traits& traits = s_creature_traits[abilities.get_type()];
+		t_creature_type type = k_abilities[i].get_type();
 
-		traits.ability_list = abilities;
+		assert(type != k_creature_none);
+
+		t_creature_traits& traits = s_creature_traits[type];
+
+		traits.ability_list = k_abilities[i];
 		for (int j = 0; j < traits.ability_list.size(); j++)
 			traits.abilities.set(traits.ability_list[j]);
 	}
@@ -409,9 +413,9 @@ static void set_creature_dwellings()
 	for (unsigned int i = 0; i < k_dwelling_creature_count; i++)
 	{
 		t_creature_type creature = k_dwelling_creatures[i].creature;
-		t_town_building dwelling = k_dwelling_creatures[i].dwelling;
 
-		s_creature_traits[creature].dwelling = dwelling;
+		assert(creature != k_creature_none);
+		s_creature_traits[creature].dwelling = k_dwelling_creatures[i].dwelling;
 	}
 }
 

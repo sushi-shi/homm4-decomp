@@ -8,6 +8,8 @@ rva	kind	unit	name
 0x33c80	function	-	?drop_graveyard_artifacts@t_adv_artifact_pile@@SAXAAVt_creature_array@@PAVt_player@@@Z
 0xc5df0	function	-	?game_over@t_adventure_frame@@QAEXW4t_game_over_result@@H_N@Z
 0xc7290	function	-	?test@?$bitset@$05@std@@QBE_NI@Z
+0xca8f0	function	-	??0t_adventure_frame_listener@@QAE@PAVt_adventure_frame@@@Z
+0xca940	function	-	??1t_adventure_frame_listener@@UAE@XZ
 0x14dbc0	function	-	?create@?$t_effect@Vt_cast_once_in_combat_base@t_artifact_prop@@$0DK@@t_artifact_prop@@SAPAVt_artifact_effect@@XZ
 0x14dbf0	function	-	?clone@?$t_effect@Vt_cast_once_in_combat_base@t_artifact_prop@@$0DK@@t_artifact_prop@@UBEPAVt_artifact_effect@@XZ
 0x14dc40	function	-	?get_effect@?$t_effect@Vt_cast_once_in_combat_base@t_artifact_prop@@$0DK@@t_artifact_prop@@UBE?AW4t_artifact_effect_type@@XZ
@@ -213,6 +215,8 @@ rva	kind	unit	name
 0x5924c4	data	-	??_7t_increase_movement_execution_context@?%C:\Work\game\script_increase_cur_movement.cpp146017142@@6B@
 0x592554	data	-	??_7t_increase_experience_execution_context@?%C:\Work\game\script_increase_experience.cpp3127915469@@6B@
 0x593670	data	scrollbar	??_7t_scrollbar_button@?%C:\Work\game\scrollbar.cpp1417215272@@6B@
+0x595444	data	-	??_7t_split_creatures_dialog@@6Bt_dialog_box@@@
+0x5954b0	data	-	??_7t_split_creatures_dialog@@6Bt_adventure_frame_listener@@@
 0x598480	data	deflate	_configuration_table
 0x5984f8	data	crc32	_crc_table
 0x5988fc	data	trees	_extra_lbits

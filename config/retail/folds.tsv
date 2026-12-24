@@ -335,6 +335,7 @@ rva	name	reason
 0x235b0	?assign@?$t_shared_ptr@V?$t_abstract_bitmap@G@@@@IAEXPAV?$t_abstract_bitmap@G@@ABVt_shared_ptr_base@@@Z	equal bodies and references; the copy that was kept stands in adventure_map
 0x235b0	?assign@?$t_shared_ptr@V?$t_dib_section@G@@@@IAEXPAV?$t_dib_section@G@@ABVt_shared_ptr_base@@@Z	equal bodies and references; the copy that was kept stands in adventure_map
 0x235b0	?assign@?$t_shared_ptr@Vt_bitmap_layer@@@@IAEXPAVt_bitmap_layer@@ABVt_shared_ptr_base@@@Z	equal bodies and references; the copy that was kept stands in adventure_map
+0x28da0	?is_visible_to@t_abstract_adv_object@@UBE_NH@Z	equal bodies and references; the copy that was kept stands in adv_actor_model
 0x29290	??Yt_map_point_2d@@QAEAAU0@ABU0@@Z	equal bodies and references; the copy that was kept stands in abstract_adv_actor
 0x2cf60	??1?$t_owned_ptr@V?$basic_filebuf@DU?$char_traits@D@std@@@std@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adv_actor_model_cache
 0x2cf60	??1?$t_owned_ptr@V?$basic_streambuf@DU?$char_traits@D@std@@@std@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adv_actor_model_cache
@@ -1135,6 +1136,7 @@ rva	name	reason
 0x247be0	?erase@?$list@W4t_spell@@V?$allocator@W4t_spell@@@std@@@std@@QAE?AViterator@12@V312@@Z	equal bodies and references; the copy that was kept stands in creature_array_window
 0x247f20	?get_max_movement@t_creature_array_wrapper@@UBEH_N@Z	equal bodies and references; the copy that was kept stands in unit_247db0
 0x252640	?preplacement@t_adventure_object@@UAE_NAAVt_adventure_map@@H@Z	returns false after two arguments; the copy that was kept stands in creature_stack
+0x252640	?blocks_army@t_adventure_object@@UBE_NABVt_creature_array@@W4t_path_search_type@@@Z	equal bodies and references; the copy that was kept stands in creature_stack
 0x252650	?copy@t_bitmap_layer_24@@UBEPAVt_bitmap_layer@@ABUt_screen_point@@ABV?$vector@Ut_bitmap_line@@V?$allocator@Ut_bitmap_line@@@std@@@std@@@Z	equal bodies and references; the copy that was kept stands in creature_stack
 0x254240	?erase@?$vector@Ut_int_pixel@?%C:\Work\game\scale_bitmap.cpp61410395@@V?$allocator@Ut_int_pixel@?%C:\Work\game\scale_bitmap.cpp61410395@@@std@@@std@@QAEPAUt_int_pixel@?%C:\Work\game\scale_bitmap.cpp61410395@@PAU34@0@Z	equal bodies and references; the copy that was kept stands in creature_stack
 0x25e9f0	??1t_aligned_bonus_base@t_artifact_prop@@UAE@XZ	equal bodies and references; the copy that was kept stands in artifact_effect

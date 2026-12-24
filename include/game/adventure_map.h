@@ -159,6 +159,7 @@ public:
 	void            process_continuous_events(t_adventure_frame* frame);
 	void            resume_turn(t_adventure_frame* frame); // after a combat
 	void            process_triggerable_events(std::string const& name, t_adventure_frame* frame);
+	void            process_placed_events(std::string const& name, t_army& army, t_counted_ptr<t_adventure_object> object);
 	void            remove_by_deletion_marker(std::string const& name); // removes the objects with this marker
 	void            set_boolean_script_variable(std::string const& name, bool value);
 	bool            record_set_owner_event(t_owned_adv_object* object, int player_number);

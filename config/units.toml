@@ -2049,3 +2049,13 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "random_names"
 source = "src/game/random_names.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "hero_events"
+source = "src/game/hero_events.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "placed_event_trigger"
+source = "src/game/placed_event_trigger.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

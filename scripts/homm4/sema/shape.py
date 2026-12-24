@@ -193,8 +193,8 @@ def functions(selector: str) -> list[Row]:
         selector = index.title(rva)
         if selector.startswith("_$E"):
             die(f"{selector} is an initializer, numbered anew in each unit: homm4 sema shape {tables.unit_of(rva)}")
-    meant = selects(selector)
-    open_ = [shape for shape in tables.shapes() if meant(shape.name)]
+    meant = selects(plain(selector))
+    open_ = [shape for shape in tables.shapes() if meant(plain(shape.name))]
     if not open_:
         die(f"{selector}: no function of the debug map and no unit of config/units.toml has this name")
     found = []

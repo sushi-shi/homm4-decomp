@@ -30,7 +30,6 @@ public:
 	static void shutdown_asi_interface();
 
 protected:
-
 	t_owned_ptr<t_mp3_data> m_data;
 	long                    m_stream; // of the decoder, 0 without one
 

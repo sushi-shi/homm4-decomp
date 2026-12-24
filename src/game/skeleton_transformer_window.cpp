@@ -306,7 +306,9 @@ void t_skeleton_transformer_window::do_transform(t_creature_array* army, int ind
 		new_number = number;
 	if (new_number > 0)
 	{
-		get_combat_sound(*creature, k_combat_actor_action_die)->play(get_sound_volume(), false, false);
+		t_cached_ptr<t_sound> sound = get_combat_sound(*creature, k_combat_actor_action_die);
+
+		sound->play(get_sound_volume(), false, false);
 		army->clear(index);
 		army->add(new_type, new_number, index);
 

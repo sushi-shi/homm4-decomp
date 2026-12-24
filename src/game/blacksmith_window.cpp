@@ -155,15 +155,15 @@ namespace
 DATA(0x00aa14f0)
 extern t_external_string const    k_hotkey_buy("buy.hot_keys");
 DATA(0x00aa14e0)
-static t_button_cache const       k_l_arrow("dialog.blacksmith.l_arrow");
+extern t_button_cache const       k_l_arrow("dialog.blacksmith.l_arrow");
 DATA(0x00aa14d0)
-static t_button_cache const       k_r_arrow("dialog.blacksmith.r_arrow");
+extern t_button_cache const       k_r_arrow("dialog.blacksmith.r_arrow");
 DATA(0x00aa14c8)
-static t_bitmap_group_cache const k_center_box("dialog.blacksmith.center_box");
+extern t_bitmap_group_cache const k_center_box("dialog.blacksmith.center_box");
 DATA(0x00aa14c0)
-static t_bitmap_group_cache const k_layout("dialog.blacksmith.layout");
+extern t_bitmap_group_cache const k_layout("dialog.blacksmith.layout");
 DATA(0x00aa1488)
-static t_bitmap_group_cache const k_town_bitmaps[] =
+extern t_bitmap_group_cache const k_town_bitmaps[] =
 {
 	t_bitmap_group_cache("dialog.blacksmith.life"),
 	t_bitmap_group_cache("dialog.blacksmith.order"),

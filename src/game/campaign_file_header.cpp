@@ -9,8 +9,10 @@
 #include "campaign_file.h"
 #include "campaign_file_ref.h"
 #include "compressed_filter.h"
+#include "cross_campaign_carryover.h"
 #include "external_string.h"
 #include "pointer_cache.h"
+#include "resource_directory.h"
 #include "streambuf_operators.h"
 #include "va.h"
 
@@ -405,6 +407,19 @@ bool t_multi_scenario_campaign_file_header::is_multi_scenario() const
 	return true;
 }
 
+VA(0x005a9850, 0x1eb)
+bool t_multi_scenario_campaign_file_header::has_been_completed() const
+{
+	t_resource_directory directory;
+
+	if (!add_resource_file(k_carryover_file_name, directory))
+		return false;
+
+	t_pointer_cache<t_cross_campaign_carryover> cache(k_internal_prefix + m_name, directory);
+
+	return cache.get() != 0;
+}
+
 VA(0x005a9c30, 0x5ee)
 bool t_multi_scenario_campaign_file_header::read(std::streambuf& stream, t_progress_handler* handler)
 {
@@ -487,6 +502,70 @@ bool t_multi_scenario_campaign_file_header::read(std::streambuf& stream, t_progr
 	m_description.swap(description);
 	m_map_info.swap(map_info);
 	return true;
+}
+
+// Lists the campaigns that must be won before this one.
+VA(0x005aa330, 0x249)
+bool t_multi_scenario_campaign_file_header::has_required_campaigns(std::vector<std::string>& missing) const
+{
+	missing.clear();
+	if (!m_has_carry_in)
+		return true;
+
+	t_resource_directory directory;
+
+	if (!add_resource_file(k_carryover_file_name, directory))
+	{
+		missing = m_carry_in_campaigns;
+		return false;
+	}
+
+	std::vector<std::string>::const_iterator name;
+
+	for (name = m_carry_in_campaigns.begin(); name != m_carry_in_campaigns.end(); name++)
+	{
+		t_pointer_cache<t_cross_campaign_carryover> cache(k_internal_prefix + *name, directory);
+		t_cached_ptr<t_cross_campaign_carryover>    data = cache.get();
+
+		if (data == 0 || !data->has_data())
+			missing.push_back(*name);
+	}
+	return missing.empty();
+}
+
+// Unset if one of the campaigns that this one needs has not been won.
+VA(0x005aa580, 0x3db)
+t_counted_ptr<t_carryover_data> t_multi_scenario_campaign_file_header::create_carryover_data() const
+{
+	t_counted_ptr<t_carryover_data> result(new t_carryover_data);
+
+	if (!m_has_carry_in)
+		return result;
+
+	t_resource_directory directory;
+
+	if (!add_resource_file(k_carryover_file_name, directory))
+		return 0;
+
+	std::vector<std::string>::const_iterator name;
+
+	for (name = m_carry_in_campaigns.begin(); name != m_carry_in_campaigns.end(); name++)
+	{
+		t_pointer_cache<t_cross_campaign_carryover> cache(k_internal_prefix + *name, directory);
+		t_cached_ptr<t_cross_campaign_carryover>    file = cache.get();
+
+		if (file == 0)
+			return 0;
+		if (!file->has_data())
+			return 0;
+
+		t_counted_ptr<t_memory_buffer_counted> data = file->get_data_buffer();
+
+		data->merge_buffers_for_read();
+		if (!result->append(*data))
+			return 0;
+	}
+	return result;
 }
 
 VA(0x005ab3d0, 0x4)

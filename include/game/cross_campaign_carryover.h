@@ -1,0 +1,37 @@
+// What a finished campaign keeps for other campaigns: a resource of data/carryover.dat with the name of the campaign.
+#ifndef CROSS_CAMPAIGN_CARRYOVER_H
+#define CROSS_CAMPAIGN_CARRYOVER_H
+
+#include <streambuf>
+
+#include "counted_ptr.h"
+#include "memory_buffer.h"
+
+class t_cross_campaign_carryover
+{
+public:
+	t_cross_campaign_carryover(bool has_data = true);
+	virtual ~t_cross_campaign_carryover();
+
+	t_counted_ptr<t_memory_buffer_counted> get_data_buffer()
+	{
+		return m_data_buffer;
+	}
+	bool has_data() const
+	{
+		return m_has_data;
+	}
+	bool read(std::streambuf& stream);
+	bool write(std::streambuf& stream) const;
+
+private:
+	t_counted_ptr<t_memory_buffer_counted> m_data_buffer; // a t_carryover_data
+	bool                                   m_has_data;    // else it says only that the campaign was won
+};
+
+inline bool read(std::streambuf& stream, t_cross_campaign_carryover& data)
+{
+	return data.read(stream);
+}
+
+#endif

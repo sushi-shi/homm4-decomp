@@ -19,6 +19,7 @@
 
 namespace
 {
+	DATA(0x00aa5b20)
 	t_object_registration<t_campfire> k_registration(k_adv_object_campfire);
 }
 

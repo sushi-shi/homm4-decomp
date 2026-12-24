@@ -12,8 +12,9 @@ int t_abstract_cache_base::get_load_cost()
 
 VA(0x00410080, 0x165)
 t_abstract_resource_cache_base::t_abstract_resource_cache_base(std::string const& name)
-	: m_name(name), m_data_size(0), m_is_valid(true)
+	: m_name(name), m_is_valid(true)
 {
+	m_data_size = 0;
 }
 
 VA(0x00410210, 0x130)

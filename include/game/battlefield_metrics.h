@@ -7,7 +7,9 @@
 #include "rational.h"
 #include "screen_point.h"
 
-// The names of the values are ours.
+// The width of the screen that a view of the battlefield is for.
+//
+// Evidence: the names of the values are ours.
 enum t_battlefield_view_size_id
 {
 	k_battlefield_view_800,

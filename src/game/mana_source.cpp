@@ -42,10 +42,12 @@ t_mana_source::t_mana_source(std::string const& model_name)
 }
 
 // Puts the portrait of the hero with the points above it into the dialog.
+//
+// Evidence: the 2002 build stores two constants in front of text_rect. Their names are ours.
 static void show_bonus(t_hero* hero, int bonus, t_basic_dialog* dialog)
 {
-	t_screen_point               point;
 	t_screen_rect                rect;
+	t_screen_point               point;
 	t_window*                    window = new t_window(t_screen_rect(0, 0, 0, 0), t_window::k_invisible, dialog);
 	t_cached_ptr<t_bitmap_group> bitmaps;
 	std::string                  text;
@@ -58,7 +60,9 @@ static void show_bonus(t_hero* hero, int bonus, t_basic_dialog* dialog)
 	point.x = icon->get_width() / 2;
 	point.y = icon->get_height() + 5;
 
-	t_screen_rect text_rect(0, icon->get_height() + 5, icon->get_width(), icon->get_height() + 23);
+	int const     k_gap = 5;
+	int const     k_text_height = 18;
+	t_screen_rect text_rect(0, icon->get_height() + k_gap, icon->get_width(), icon->get_height() + k_gap + k_text_height);
 
 	text = format_string("+%i", bonus);
 
@@ -113,7 +117,7 @@ void t_mana_source::activate_trigger(t_army* army, t_adv_map_point const& point,
 		if (level >= charge_rate)
 			continue;
 
-		int bonus = (charge_rate - level) * maximum / 100;
+		int bonus = maximum * (charge_rate - level) / 100;
 		int new_spell_points = spell_points + bonus;
 
 		if (new_spell_points > maximum)
@@ -170,18 +174,17 @@ int t_mana_source::get_charge_rate() const
 	return k_charge_rates[type];
 }
 
+// Evidence: the original calls it in both users, so it costs 175 or more. With one && or `int i` outside of the loop it is less.
 VA(0x00779a00, 0x8a)
 bool t_mana_source::benefits(t_army* army) const
 {
-	int i;
-
 	if (army == 0)
 		return false;
 
 	int               charge_rate = get_charge_rate();
 	t_creature_array& creatures = army->get_creatures();
 
-	for (i = 0; i < t_creature_array::k_size; i++)
+	for (int i = 0; i < t_creature_array::k_size; i++)
 	{
 		t_hero* hero = creatures[i].get_hero();
 
@@ -192,8 +195,9 @@ bool t_mana_source::benefits(t_army* army) const
 		int maximum = hero->get_maximum_spell_points();
 		int level = hero->get_well_recharge_level();
 
-		if (spell_points < maximum && level < get_charge_rate())
-			return true;
+		if (spell_points < maximum)
+			if (level < get_charge_rate())
+				return true;
 	}
 	return false;
 }

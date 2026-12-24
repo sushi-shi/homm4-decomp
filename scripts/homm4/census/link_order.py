@@ -148,6 +148,13 @@ def derive(image: Pe) -> list[tuple[str, int, str, str]]:
     segment = {unit: bisect_left(posts, rva) for unit, rva in first.items()}
     for unit, at in segment.items():
         holds[at].append(unit)
+    # An initializer is named by its place in the debug map. When it is all that two objects would share one fence post for, the
+    # first of them does not exist any more: the initializer is that of the second.
+    proven = {place[name.unit] for name in tables.names().values() if name.kind != "init" and name.unit in place}
+    for inside in holds.values():
+        for unit in [unit for unit in inside if len(inside) > 1 and units[unit] in fenced and unit not in proven]:
+            inside.remove(unit)
+            del first[unit]
     result = {unit: (rva, "name") for unit, rva in first.items()}
     later = later_rounds(image, posts)
     entries = sorted(table.keys() - later)

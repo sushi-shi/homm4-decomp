@@ -283,7 +283,7 @@ void t_adventure_animation_spell_effect::draw_to(unsigned long time, t_screen_re
 
 	t_screen_point offset = get_base_point(*m_animation);
 
-	offset.y -= 16; // half the height of a tile
+	offset.y -= k_adventure_tile_height / 2;
 	layer->draw_to(clip + offset, destination, point + clip.top_left());
 }
 
@@ -292,7 +292,7 @@ t_screen_rect t_adventure_animation_spell_effect::get_rect() const
 {
 	t_screen_point offset = get_base_point(*m_animation);
 
-	offset.y -= 16; // half the height of a tile
+	offset.y -= k_adventure_tile_height / 2;
 	return m_animation->get_rect() - offset;
 }
 

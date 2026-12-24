@@ -40,12 +40,9 @@ namespace
 		return k_tile_visible << (k_player_count * k_visibility_bits);
 	}
 
-	// Without a player: the state behind those of the players.
 	inline int get_visibility_state(unsigned long data, int player_number)
 	{
-		assert(player_number < k_player_count);
-		if (player_number < 0)
-			player_number = k_player_count;
+		assert(player_number >= 0 && player_number <= k_player_count);
 		return (data >> (player_number * k_visibility_bits)) & k_visibility_mask;
 	}
 
@@ -65,19 +62,27 @@ namespace
 
 		unsigned long  result = get_default_visibility_data();
 		unsigned short data = get<unsigned short>(stream);
+		int            shift = 0;
 
 		for (int i = 0; i < k_player_count; i++)
 		{
-			result |= (data & 3) << (i * k_visibility_bits);
+			int state = data & 3;
+
+			result |= state << shift;
 			data >>= 2;
+			shift += k_visibility_bits;
 		}
 		return result;
 	}
 }
 
+// Without a player: the state behind those of the players.
 VA(0x00413640, 0x2b)
 t_skill_mastery t_abstract_tile::get_anti_stealth(int player_number) const
 {
+	if (player_number < 0)
+		player_number = k_player_count;
+
 	int state = get_visibility_state(m_visibility_data, player_number);
 
 	if (state < k_tile_visible)
@@ -88,6 +93,9 @@ t_skill_mastery t_abstract_tile::get_anti_stealth(int player_number) const
 VA(0x00413670, 0x27)
 t_tile_visibility t_abstract_tile::get_visibility(int player_number) const
 {
+	if (player_number < 0)
+		player_number = k_player_count;
+
 	int state = get_visibility_state(m_visibility_data, player_number);
 
 	if (state >= k_tile_visible)
@@ -102,13 +110,13 @@ void t_abstract_tile::set_anti_stealth(int player_number, t_skill_mastery level)
 	if (player_number < 0)
 		player_number = k_player_count;
 
-	player_number *= k_visibility_bits;
-
-	char state = (m_visibility_data >> player_number) & k_visibility_mask;
+	char state = get_visibility_state(m_visibility_data, player_number);
 
 	if (state >= k_tile_visible)
-		m_visibility_data = (m_visibility_data & ~(k_visibility_mask << player_number))
-		                    | ((level + k_tile_visible + 1) << player_number);
+	{
+		player_number *= k_visibility_bits;
+		m_visibility_data = (m_visibility_data & ~(k_visibility_mask << player_number)) | ((level + k_tile_visible + 1) << player_number);
+	}
 }
 
 VA(0x004136f0, 0x4d)
@@ -188,8 +196,10 @@ bool t_abstract_tile::read(std::streambuf& stream, int version)
 	try
 	{
 		terrain = read_terrain_type(stream, version);
-		terrain_subtype
-		    = validate_range(get<unsigned char>(stream), 0, get_terrain_subtype_count(terrain));
+
+		int subtype_count = get_terrain_subtype_count(terrain);
+
+		terrain_subtype = validate_range(get<unsigned char>(stream), 0, subtype_count);
 		road_type = validate_range(static_cast<t_road_type>(get<unsigned char>(stream)), 0, k_road_type_count);
 		if (version >= 1)
 		{
@@ -213,11 +223,8 @@ bool t_abstract_tile::read(std::streambuf& stream, int version)
 		while (count > 0)
 		{
 			terrain_transition->set_terrain(read_terrain_type(stream, version));
-
-			int terrain_subtype_count = get_terrain_subtype_count(terrain_transition->get_terrain());
-
-			terrain_transition->set_terrain_subtype(
-			    validate_range(get<unsigned char>(stream), 0, terrain_subtype_count));
+			subtype_count = get_terrain_subtype_count(terrain_transition->get_terrain());
+			terrain_transition->set_terrain_subtype(validate_range(get<unsigned char>(stream), 0, subtype_count));
 			terrain_transition->set_id(get<unsigned short>(stream));
 			terrain_transition->set_mask_set(get<unsigned char>(stream));
 			++terrain_transition;

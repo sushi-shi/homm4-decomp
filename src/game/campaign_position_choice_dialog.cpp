@@ -14,16 +14,14 @@
 #include "format_string.h"
 #include "handler.h"
 #include "hero_portrait.h"
+#include "main_menu.h"
 #include "map_header.h"
+#include "new_map_options_dialog.h"
 #include "player_setup.h"
 #include "text_window.h"
 #include "toggle_button.h"
 
 #include "va.h"
-
-// Evidence: the names are ours, for main_menu_player.misc of main_menu and Player.new_game of new_map_options_dialog.
-extern t_external_string const k_text_human;
-extern t_external_string const k_text_player;
 
 int const k_portrait_size = 52;
 

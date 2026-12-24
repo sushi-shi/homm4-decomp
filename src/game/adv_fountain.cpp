@@ -16,15 +16,15 @@
 
 namespace
 {
-	// The subtypes of the object.
+	// The subtypes of the object. Two more, the fountains of fortune and of youth, are in luck_object.cpp.
 	//
-	// Evidence: the names are ours, after the spells.
+	// Evidence: the names are those of the subtypes in adv_object_type.cpp.
 	enum t_fountain_type
 	{
-		k_fountain_strength,
-		k_fountain_speed,
-		k_fountain_health,
-		k_fountain_strength_and_health
+		k_fountain_of_strength,
+		k_spring_of_speed,
+		k_fountain_of_vigor,
+		k_pool_of_power
 	};
 
 	DATA(0x00a8f018)
@@ -39,6 +39,8 @@ namespace
 		return ai_value_of_additional_hit_points(hero, amount);
 	}
 
+	// Retail bug: the flag for a shooter is taken for the level of the hero. So all heroes are worth the same, and all
+	// of them are taken for shooters.
 	float ai_additional_damage_value(t_hero const* hero)
 	{
 		float ranged = hero->get_damage_low(1) * 0.2;
@@ -81,7 +83,7 @@ void t_adv_fountain::activate_trigger(t_army* army, t_adv_map_point const& point
 		has_heroes = true;
 		switch (type)
 		{
-			case k_fountain_strength:
+			case k_fountain_of_strength:
 				is_new = !hero->is_spell_active(k_spell_strength);
 				hero->set_spell(k_spell_strength, true);
 				if (is_new && !has_icons)
@@ -90,7 +92,7 @@ void t_adv_fountain::activate_trigger(t_army* army, t_adv_map_point const& point
 					has_icons = true;
 				}
 				break;
-			case k_fountain_speed:
+			case k_spring_of_speed:
 				is_new = !hero->is_spell_active(k_spell_speed);
 				hero->set_spell(k_spell_speed, true);
 				if (is_new && !has_icons)
@@ -99,7 +101,7 @@ void t_adv_fountain::activate_trigger(t_army* army, t_adv_map_point const& point
 					has_icons = true;
 				}
 				break;
-			case k_fountain_health:
+			case k_fountain_of_vigor:
 				is_new = !hero->is_spell_active(k_spell_health_boost);
 				hero->set_spell(k_spell_health_boost, true);
 				if (is_new && !has_icons)
@@ -108,7 +110,7 @@ void t_adv_fountain::activate_trigger(t_army* army, t_adv_map_point const& point
 					has_icons = true;
 				}
 				break;
-			case k_fountain_strength_and_health:
+			case k_pool_of_power:
 				is_new = !hero->is_spell_active(k_spell_strength) || !hero->is_spell_active(k_spell_health_boost);
 				hero->set_spell(k_spell_strength, true);
 				hero->set_spell(k_spell_health_boost, true);
@@ -158,19 +160,19 @@ float t_adv_fountain::ai_value(t_adventure_ai const& ai, t_creature_array const&
 			continue;
 		switch (type)
 		{
-			case k_fountain_strength:
+			case k_fountain_of_strength:
 				if (!hero->is_spell_active(k_spell_strength))
 					result += ai_additional_damage_value(hero);
 				break;
-			case k_fountain_speed:
+			case k_spring_of_speed:
 				if (!hero->is_spell_active(k_spell_speed))
 					result += ai_value_of_additional_speed(hero, 2);
 				break;
-			case k_fountain_health:
+			case k_fountain_of_vigor:
 				if (!hero->is_spell_active(k_spell_health_boost))
 					result += ai_additional_hit_point_value(hero);
 				break;
-			case k_fountain_strength_and_health:
+			case k_pool_of_power:
 				if (!hero->is_spell_active(k_spell_strength))
 					result += ai_additional_damage_value(hero);
 				if (!hero->is_spell_active(k_spell_health_boost))

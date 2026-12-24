@@ -25,7 +25,7 @@ public:
 	virtual void left_double_click(t_mouse_event const& event, t_adventure_frame* frame);
 	virtual void on_removed();
 	virtual void pathing_destination_query(t_adventure_path_point const& point, t_adventure_path_finder& finder) const;
-	virtual bool preplacement(t_adventure_map& map, int player_number);
+	virtual bool preplacement(t_adventure_map& map, int pass);
 	virtual bool read_from_map(std::streambuf& stream, t_progress_handler* handler);
 	virtual void read_postplacement(t_adventure_map& map);
 

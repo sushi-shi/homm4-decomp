@@ -28,7 +28,6 @@ namespace
 	bool operator<(t_key const& left, t_key const& right);
 }
 
-// Evidence: 85.79%. The original keeps the size of the square and the row in other registers.
 VA(0x0088aeb0, 0x26c)
 t_threat_footprint::t_threat_footprint(int size, t_direction direction, int arc)
 {
@@ -44,8 +43,8 @@ t_threat_footprint::t_threat_footprint(int size, t_direction direction, int arc)
 	t_direction                          current_direction;
 	bool                                 is_threatened;
 
-	m_size = size;
 	maximum = size * size;
+	m_size = size;
 	m_arc = arc;
 	m_direction = direction;
 	middle_angle = get_angle(direction);
@@ -69,10 +68,9 @@ t_threat_footprint::t_threat_footprint(int size, t_direction direction, int arc)
 			}
 			*cell++ = is_threatened;
 			if (is_threatened)
-				*cell_direction = current_direction;
+				*cell_direction++ = current_direction;
 			else
-				*cell_direction = k_direction_count;
-			cell_direction++;
+				*cell_direction++ = k_direction_count;
 			x += 2;
 		}
 		y += 2;

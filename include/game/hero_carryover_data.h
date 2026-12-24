@@ -49,10 +49,10 @@ public:
 	{
 		return m_biography_id;
 	}
-	int get_bonus(t_stat_type stat) const
+	int get_bonus(t_stat_type stat_type) const
 	{
-		assert(stat >= 0 && stat < k_stat_count);
-		return m_bonuses[stat];
+		assert(stat_type >= 0 && stat_type < k_stat_count);
+		return m_bonuses[stat_type];
 	}
 	t_hero_class get_class() const
 	{
@@ -91,10 +91,10 @@ public:
 	{
 		return m_is_named_by_map;
 	}
-	void set_alignment(t_town_type alignment)
+	void set_alignment(t_town_type new_alignment)
 	{
-		assert(alignment >= 0 && alignment < k_town_type_count);
-		m_alignment = alignment;
+		assert(new_alignment >= 0 && new_alignment < k_town_type_count);
+		m_alignment = new_alignment;
 	}
 	void set_artifact(t_artifact_slot slot, t_artifact const& artifact)
 	{
@@ -134,11 +134,11 @@ public:
 	{
 		m_is_named_by_map = is_named_by_map;
 	}
-	void set_mastery(t_skill_type skill, t_skill_mastery mastery)
+	void set_mastery(t_skill_type skill, t_skill_mastery new_mastery)
 	{
 		assert(skill >= 0 && skill < k_skill_type_count);
-		assert(mastery >= k_mastery_none && mastery < k_skill_mastery_count);
-		m_skills[skill] = mastery;
+		assert(new_mastery >= k_mastery_none && new_mastery < k_skill_mastery_count);
+		m_skills[skill] = new_mastery;
 	}
 	void set_name(std::string const& name)
 	{

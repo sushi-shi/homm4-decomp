@@ -150,7 +150,7 @@ void t_army_mover::initialize(t_adventure_map_window* window, t_army* army, bool
 				t_adventure_tile const& tile = map[point];
 				t_hero*                 caster = 0;
 
-				if (!map.has_empty_boat(*m_army->get_owner()))
+				if (map.has_empty_boat(*m_army->get_owner()))
 				{
 					int best_points = 0;
 

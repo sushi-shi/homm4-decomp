@@ -39,7 +39,7 @@ inline t_dib_section<unsigned short>::t_dib_section(int width, int height, int r
 	int   pitch;
 
 	construct_dib_section16(width, height, red_mask, green_mask, blue_mask, m_handle, data_ptr, pitch);
-	// The debug build of October 2002 gives a reason here: "construct_dib_section16() failed".
+	// Evidence: the debug build of October 2002 gives a reason here, "construct_dib_section16() failed".
 	if (m_handle == 0)
 		throw t_constructor_failure<t_dib_section<unsigned short> >("");
 	init(width, height, pitch, reinterpret_cast<unsigned short*>(data_ptr));

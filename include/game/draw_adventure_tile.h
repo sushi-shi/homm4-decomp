@@ -38,9 +38,10 @@ private:
 
 	static int get_column_offset(int column)
 	{
+		assert(column >= 0 && column < k_adventure_tile_width);
+
 		DATA(0x00ad3fe4) static t_column_offset_array& column_offset_array = get_column_offset_array();
 
-		assert(column >= 0 && column < k_adventure_tile_width);
 		return column_offset_array[column];
 	}
 	static t_column_offset_array& get_column_offset_array();

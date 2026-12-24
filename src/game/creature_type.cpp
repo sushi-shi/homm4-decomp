@@ -88,7 +88,7 @@ namespace
 
 	DATA(0x00ab5ff8)
 	t_enum_map<t_creature_type> const k_creature_keyword_map(
-		k_creature_keywords, k_creature_keywords + k_creature_keyword_count, k_creature_count, t_creature_type(-1));
+		k_creature_keywords, k_creature_keywords + k_creature_keyword_count, k_creature_count, k_creature_none);
 }
 
 VA(0x00658270, 0x13a)

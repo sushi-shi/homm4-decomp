@@ -1,4 +1,6 @@
-// The ways in which a hero attacks. The names are ours.
+// The ways in which a hero attacks.
+//
+// Evidence: the names of the values are ours.
 #ifndef OFFENSE_TYPE_H
 #define OFFENSE_TYPE_H
 

@@ -21,7 +21,9 @@ class t_creature_array;
 class t_town;
 class t_town_window;
 
-// What the window shows of one creature. The names of the members are ours.
+// What the window shows of one creature.
+//
+// Evidence: the names of the members are ours.
 struct t_transformer_window_item
 {
 	t_counted_ptr<t_toggle_button>       button; // that selects the creature

@@ -22,7 +22,9 @@
 #include "window_rect.h"
 
 class t_adventure_map;
+class t_bitmap_group_cache;
 class t_campaign_file_header;
+class t_external_string;
 class t_map_header;
 class t_new_map_dialog;
 
@@ -201,5 +203,10 @@ inline std::string t_new_map_dialog::get_file_name()
 {
 	return m_folder + m_files[m_selected]->get_file_name();
 }
+
+extern t_bitmap_group_cache const k_new_map_bitmaps;
+extern t_external_string const    k_text_cancel_button;
+extern t_external_string const    k_text_next;
+extern t_external_string const    k_text_parent_folder;
 
 #endif

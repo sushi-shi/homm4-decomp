@@ -2,6 +2,8 @@
 
 #include "direction.h"
 
+#include <assert.h>
+
 #include "map_point_2d.h"
 #include "va.h"
 
@@ -21,6 +23,8 @@ namespace
 	VA(0x007057b0, 0x386)
 	inline t_direction_properties const& get_direction_properties(t_direction direction)
 	{
+		assert(direction >= 0 && direction < k_direction_count);
+
 		DATA(0x00aba418)
 		static t_direction_properties const k_direction_properties_array[k_direction_count] =
 		{

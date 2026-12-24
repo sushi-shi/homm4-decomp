@@ -137,7 +137,7 @@ namespace
 		{
 			t_string_vector const& cells = *row;
 
-			if (cells[k_column_keyword].size() == 0)
+			if (cells[k_column_keyword].empty())
 				continue;
 
 			t_creature_bank_type type = get_creature_bank_type(cells[k_column_keyword]);
@@ -155,8 +155,12 @@ namespace
 				if (creature == k_creature_none)
 					continue;
 				traits.creatures.push_back(creature);
-				traits.counts.push_back(atoi(cells[k_column_creatures + i * k_columns_of_creature].c_str()));
-				traits.growth.push_back(atof(cells[k_column_creatures + i * k_columns_of_creature + 1].c_str()) * k_growth_scale);
+
+				int number = atoi(cells[k_column_creatures + i * k_columns_of_creature].c_str());
+
+				traits.counts.push_back(number);
+				number = atof(cells[k_column_creatures + i * k_columns_of_creature + 1].c_str()) * k_growth_scale;
+				traits.growth.push_back(number);
 			}
 			for (i = 0; i < k_material_count; i++)
 			{
@@ -581,12 +585,10 @@ void t_creature_bank::create_artifacts(int* counts)
 		{
 			current[type]++;
 			i++;
+			continue;
 		}
-		else
-		{
-			get_map()->reuse(m_artifacts[i].get_icon());
-			m_artifacts.erase(m_artifacts.begin() + i);
-		}
+		get_map()->reuse(m_artifacts[i].get_icon());
+		m_artifacts.erase(m_artifacts.begin() + i);
 	}
 	for (i = 0; i < k_reward_artifact_type_count; i++)
 	{
@@ -829,10 +831,10 @@ float t_creature_bank::ai_value(t_adventure_ai const& ai, t_creature_array const
 	if (loss >= k_maximum_loss)
 		return 0;
 
-	float value = army.ai_value() * -loss;
+	float                value = army.ai_value() * -loss;
+	t_bank_traits const& traits = get_traits(m_type);
 
-	value += get_traits(m_type).value;
-	return value;
+	return value + traits.value;
 }
 
 VA(0x0064b9b0, 0x10a)

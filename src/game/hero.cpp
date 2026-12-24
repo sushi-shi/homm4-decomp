@@ -1839,21 +1839,25 @@ inline bool t_hero::read_spellbook_from_map(std::streambuf& stream, int version)
 
 inline bool t_hero::read_built_in_events_from_map(std::streambuf& stream, int version)
 {
+	assert(version >= 4);
 	return read_hero_built_in_events_from_map(stream, m_built_in_events);
 }
 
 inline bool t_hero::read_timed_events_from_map(std::streambuf& stream, int version)
 {
+	assert(version >= 4);
 	return read_hero_timed_events_from_map(stream, m_timed_events);
 }
 
 inline bool t_hero::read_triggerable_events_from_map(std::streambuf& stream, int version)
 {
+	assert(version >= 4);
 	return read_hero_triggerable_events_from_map(stream, m_triggerable_events);
 }
 
 inline bool t_hero::read_continuous_events_from_map(std::streambuf& stream, int version)
 {
+	assert(version >= 4);
 	return read_hero_continuous_events_from_map(stream, m_continuous_events);
 }
 

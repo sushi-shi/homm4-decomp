@@ -21,7 +21,7 @@ enum t_area_effect_shape
 	k_area_effect_shape_inferno,
 	k_area_effect_shape_large_ranged_attack,
 
-	k_area_effect_shape_count
+	k_num_area_effect_shapes
 };
 
 // In 2002 it was also a t_uncopyable; two functions of Complete (0x0050d100, 0x005dff50) have no room for that constructor.

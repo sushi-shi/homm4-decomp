@@ -35,29 +35,30 @@ void t_adv_border_gate::activate_trigger(t_army* army, t_adv_map_point const& po
 	t_player* player = army->get_owner();
 	int       color = get_major_subtype();
 
-	if (player->has_key(color))
-		return;
-	if (player != 0 && !player->is_computer())
+	if (!player->has_key(color))
 	{
-		std::string text;
-		std::string tent_name;
-		t_counted_ptr<t_basic_dialog> dialog;
+		if (player != 0 && !player->is_computer())
+		{
+			std::string text;
+			std::string tent_name;
+			t_counted_ptr<t_basic_dialog> dialog;
 
-		t_qualified_adv_object_type tent_type(k_adv_object_keymaster_tent, color, 0);
+			t_qualified_adv_object_type tent_type(k_adv_object_keymaster_tent, color, 0);
 
-		tent_name = ::get_name(tent_type);
-		text = replace_keywords(get_text("Denied"), "%keymaster_tent_name", tent_name);
-		dialog = new t_basic_dialog(0);
-		dialog->set_text(text, k_justify_left);
-		dialog->add_ok_button();
-		dialog->open(get_dialog_bottom(point), true, k_align_bottom, false);
+			tent_name = ::get_name(tent_type);
+			text = replace_keywords(get_text("Denied"), "%keymaster_tent_name", tent_name);
+			dialog = new t_basic_dialog(0);
+			dialog->set_text(text, k_justify_left);
+			dialog->add_ok_button();
+			dialog->open(get_dialog_bottom(point), true, k_align_bottom, false);
 
-		t_sound_cache music = get_music_playing();
+			t_sound_cache music = get_music_playing();
 
-		stop_music();
-		get_dialog_sound(k_dialog_sound_quest)->play(get_sound_volume(), false, false);
-		dialog->run_modal(false);
-		play_music(music);
+			stop_music();
+			get_dialog_sound(k_dialog_sound_quest)->play(get_sound_volume(), false, false);
+			dialog->run_modal(false);
+			play_music(music);
+		}
 	}
 }
 
@@ -89,6 +90,7 @@ bool t_adv_border_gate::write(std::streambuf& stream) const
 
 bool t_adv_border_gate::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
 {
-	get<int>(stream);
+	int gate_version = get<int>(stream); // not used
+
 	return true;
 }

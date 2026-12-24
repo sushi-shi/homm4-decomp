@@ -23,6 +23,7 @@ class t_campaign_file_header;
 class t_campaign_file_ref;
 class t_carryover_data;
 class t_dialog_password;
+class t_external_string;
 class t_memory_buffer;
 class t_network_address;
 class t_network_message;
@@ -173,5 +174,7 @@ t_counted_ptr<t_adventure_map> read_saved_game(t_window* parent);
 void                           set_local_player(unsigned long player_id, t_counted_ptr<t_adventure_map> map);
 bool                           start_new_campaign(t_counted_ptr<t_adventure_map>& map, t_expansion_version version);
 void                           verify_external_strings();
+
+extern t_external_string const k_text_human;
 
 #endif

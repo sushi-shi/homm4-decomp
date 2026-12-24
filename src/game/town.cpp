@@ -1504,7 +1504,7 @@ void t_town::captured(t_army* army, t_adventure_frame* frame)
 				if (write_string16(*message, get_name()))
 					get_network_manager()->send(old_owner->get_network_id(), message, false, true);
 			}
-			catch (...)
+			catch (std::exception& error)
 			{
 			}
 		}
@@ -1549,7 +1549,7 @@ void receive_town_lost(t_network_message* message)
 			ok_dialog(text);
 		}
 	}
-	catch (...)
+	catch (std::exception& error)
 	{
 	}
 }
@@ -3314,7 +3314,7 @@ void t_town::kill_arrived_caravans(t_army* army)
 				if (!failed)
 					get_network_manager()->send((*loser)->get_network_id(), message, false, true);
 			}
-			catch (...)
+			catch (std::exception& error)
 			{
 			}
 		}
@@ -3371,7 +3371,7 @@ void receive_killed_caravans(t_network_message* message)
 			text = replacer(k_killed_creatures_loser);
 		ok_dialog(text);
 	}
-	catch (...)
+	catch (std::exception& error)
 	{
 	}
 }

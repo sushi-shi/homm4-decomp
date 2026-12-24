@@ -308,22 +308,14 @@ void t_seminary_window::create_buttons()
 void t_seminary_window::enable_learn(bool enabled)
 {
 	if (enabled)
-	{
 		m_price = k_price;
-	}
 	else
-	{
 		m_price = 0;
-	}
 	m_price_window->set_text(format_string("%i", m_price));
 	if (m_price <= m_funds && m_price != 0)
-	{
 		m_buy_button->enable(true);
-	}
 	else
-	{
 		m_buy_button->enable(false);
-	}
 }
 
 VA(0x0083fa40, 0xaf4)

@@ -69,6 +69,14 @@ public:
 		m_cache = 0;
 		m_data = 0;
 	}
+	// VC6 takes the two constructors for one if this one stands after the copy constructor.
+	template <class t_other>
+	t_cached_ptr(t_cached_ptr<t_other> const& other)
+	{
+		m_data = other.get();
+		m_cache = other.get_cache();
+		add_reference(get_cache());
+	}
 	t_cached_ptr(t_cached_ptr const& other)
 	{
 		m_data = other.get();
@@ -94,9 +102,17 @@ public:
 	{
 		return *m_data;
 	}
+	operator t_type*() const
+	{
+		return m_data;
+	}
 	t_type* operator->() const
 	{
 		return m_data;
+	}
+	bool operator==(t_type const* data) const
+	{
+		return m_data == data;
 	}
 	bool operator!=(t_type const* data) const
 	{

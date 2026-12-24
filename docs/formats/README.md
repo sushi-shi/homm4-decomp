@@ -64,21 +64,21 @@ those of `heroes4.exe`. Members that are only another name for a member are not 
 | `adv_object` | 2,511 | `t_adv_object_model_24::read` 0x0044d860 | `homm4-image` | |
 | `sound` | 1,061 | `t_sound_header::read` 0x0085b6c0 | `homm4-resource` | yes |
 | `combat_object` | 1,037 | `t_combat_object_model_24::read` 0x00606eb0 | `homm4-image` | |
-| `layers` | 855 | `t_bitmap_group_24::read` 0x0058e2e0 | `homm4-image` | |
-| `animation` | 250 | `t_animation_24::read` 0x0051f4e0 | `homm4-image` | |
+| `layers` | 855 | `t_bitmap_group_24::read` 0x0058e2e0 | `homm4-image` | yes |
+| `animation` | 250 | `t_animation_24::read` 0x0051f4e0 | `homm4-image` | yes |
 | `combat_actor` | 167 | `read(streambuf &, t_combat_actor_model_definition &)` 0x005defd0 | `homm4-resource` | yes |
 | `adv_actor` | 146 | `read(streambuf &, t_adv_actor_model_definition &)` 0x0042cfc0 | `homm4-resource` | yes |
 | `terrain` | 61 | `t_metatile_texture_24::read` 0x00797260 | `homm4-image` | |
 | `game_maps` | 25 | `t_multi_scenario_campaign_file_header::read` 0x005a9c30, `t_adventure_map::read_from_map` 0x004d12d0 | `homm4-map` | |
-| `battlefield_preset_map` | 23 | `t_battlefield_preset_map::read` 0x00584930 | `homm4-resource` | |
+| `battlefield_preset_map` | 23 | `t_battlefield_preset_map::read` 0x00584930 | `homm4-resource` | yes |
 | `bink` | 22 | `binkw32.dll` | outside the game | |
 | `font` | 21 | `t_font::read` 0x0071bee0 | `homm4-image` | |
 | `castle` | 19 | `t_combat_castle::read` 0x005e8b30 | `homm4-resource` | yes |
 | `table` | 17 | `t_table::read` 0x0087d820 | `homm4-resource` | yes |
-| `bitmap_raw` | 9 | `t_bitmap_raw_24::read` 0x00599710 | `homm4-image` | |
+| `bitmap_raw` | 9 | `t_bitmap_raw_24::read` 0x00599710 | `homm4-image` | yes |
 | `strings` | 7 | `t_string_table::read` 0x008796e0 | `homm4-resource` | yes |
 | `transition` | 1 | `t_transition_mask::read` 0x008c4e70, `read(streambuf &, t_transition_set_array &)` 0x008c4f20 | `homm4-image` | |
-| `combat_header_table_cache` | 1 | `t_combat_header_table::read` 0x005ff650 | `homm4-resource` | |
+| `combat_header_table_cache` | 1 | `t_combat_header_table::read` 0x005ff650 | `homm4-resource` | yes |
 
 Outside the archives:
 

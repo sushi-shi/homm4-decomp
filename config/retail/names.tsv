@@ -143,6 +143,7 @@ rva	kind	unit	name
 0x2a9950	function	-	??1?$t_add_1st_handler_1@PAVt_basic_dialog@@PAVt_button@@@@UAE@XZ
 0x2a99e0	function	-	??_E?$t_add_1st_handler_1@PAVt_basic_dialog@@PAVt_button@@@@W7AEPAXI@Z
 0x2a9a00	function	-	??_E?$t_bound_handler_2@Vt_dialog_combat_options@@PAVt_basic_dialog@@PAVt_button@@@@W7AEPAXI@Z
+0x2aeec0	function	-	??_E?$t_bound_handler_1@Vt_dialog_enemy_runs@@PAVt_button@@@@W7AEPAXI@Z
 0x2b5dc0	function	-	?run_full_army_dialog@@YAXPAVt_player@@PAVt_adventure_frame@@AAVt_creature_array@@2@Z
 0x2b6a60	function	-	??0t_dialog_garrison@@QAE@PAVt_adventure_frame@@@Z
 0x2b6c60	function	-	?init_dialog@t_dialog_garrison@@QAEXPAVt_army@@PAVt_ownable_garrisonable_adv_object@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@2@Z

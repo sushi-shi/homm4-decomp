@@ -18,6 +18,7 @@ Facts, each stored once. `build/` is made from them and from the source.
 | `retail/relocs.tsv` | every absolute address in `.text` | `homm4 census --write` |
 | `retail/runtime-map.tsv` | functions of the C and C++ runtime, found by their bytes | `homm4 census --write` |
 | `retail/link-order.tsv` | which unit owns which addresses | `homm4 link-order --write` |
+| `retail/unit-names.tsv` | units that no symbol names | hand |
 | `retail/names.tsv` | names that no source line can claim | hand |
 | `retail/folds.tsv` | further names of functions that the linker folded, with the reason | hand |
 | `retail/source-times.tsv` | compile times of the units with an unnamed namespace | hand, from RTTI names |

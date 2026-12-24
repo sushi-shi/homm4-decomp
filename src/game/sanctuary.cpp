@@ -72,18 +72,13 @@ t_sanctuary::t_sanctuary(std::string const& model_name)
 	memset(m_paid, 0, sizeof(m_paid));
 }
 
-int t_sanctuary::get_version() const
-{
-	return k_version;
-}
-
 static t_external_string const k_text_resurrects_heroes("sanctuary_resurrects_heroes.misc");
 
 VA(0x0080b120, 0x4eb)
 void t_sanctuary::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction, t_adventure_frame* frame)
 {
 	t_player*   player = army->get_owner();
-	std::string text;
+	std::string text; // Dead in retail (never used)
 
 	resurrect_heroes(*army, k_text_resurrects_heroes, frame);
 
@@ -131,6 +126,11 @@ void t_sanctuary::activate_trigger(t_army* army, t_adv_map_point const& point, t
 bool t_sanctuary::is_triggered_by(t_creature_array const& army) const
 {
 	return !army.is_boat();
+}
+
+int t_sanctuary::get_version() const
+{
+	return k_version;
 }
 
 VA(0x0080b630, 0x187)

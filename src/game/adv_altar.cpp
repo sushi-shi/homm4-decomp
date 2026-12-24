@@ -2,6 +2,8 @@
 
 #include "adv_altar.h"
 
+#include <assert.h>
+
 #include "adventure_ai.h"
 #include "adventure_map.h"
 #include "adventure_sounds.h"
@@ -82,6 +84,8 @@ VA(0x0042d830, 0x6f7)
 void t_adv_altar::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                    t_adventure_frame* frame)
 {
+	assert(army != 0);
+
 	t_player* player = army->get_owner();
 
 	if (player == 0)

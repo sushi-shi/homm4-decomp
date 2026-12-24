@@ -202,11 +202,12 @@ bool t_network_setup::t_player_panel::write(std::streambuf& stream) const
 	return true;
 }
 
-// Not exact: the original calls resize; 6 to 11 is spent too little in front of it.
 VA(0x006e8ea0, 0x3a2)
 bool t_network_setup::t_player_panel::read(std::streambuf& stream)
 {
-	set_network_id(get<unsigned long>(stream));
+	unsigned long network_id = get<unsigned long>(stream);
+
+	set_network_id(network_id);
 	stream >> m_can_be_human;
 	set_can_be_human(m_can_be_human);
 	stream >> m_is_taken;
@@ -285,31 +286,44 @@ void t_network_setup::t_player_panel::create_windows(t_network_setup* setup, t_s
 	set_help(m_color_window, help, "player_color");
 	m_alignment_window = new t_bitmap_group_window(k_flags.get(), color_position, 0, m_window);
 	set_help(m_alignment_window, help, "player_color");
+
 	t_screen_point team_position = layout.team.top_left() - layout.panel.top_left();
+
 	m_team_color_window = new t_bitmap_group_window(k_flags.get(), team_position, 0, m_window);
 	set_help(m_team_color_window, help, "team");
 	m_team_window = new t_bitmap_group_window(k_flags.get(), team_position, 0, m_window);
 	set_help(m_team_window, help, "team");
+
 	t_screen_point background_position = layout.name_background.top_left() - layout.panel.top_left();
+
 	m_name_background
 	    = new t_bitmap_layer_window(setup->get_bitmaps()->find("Player_Background"), background_position, m_window, false);
 	set_help(m_name_background, help, "player_name");
 
 	t_screen_point name_position = layout.name.top_left() - layout.panel.top_left();
+
 	rect = t_screen_rect(name_position, layout.name.size());
 	m_name_window = new t_text_edit_window(get_font(layout.name.height() / 2), rect, m_window, "", k_normal_color);
 	set_help(m_name_window, help, "player_name");
 	m_name_window->enable(false);
+
 	t_screen_point human_position = layout.human_button.top_left() - layout.panel.top_left();
+
 	m_human_button = new t_toggle_button(g_checkbox.get(), human_position, m_window, false, "");
 	set_help(m_human_button, help, "human");
+
 	t_screen_point ready_position = layout.ready_button.top_left() - layout.panel.top_left();
+
 	m_ready_button = new t_toggle_button(g_checkbox.get(), ready_position, m_window, false, "");
 	set_help(m_ready_button, help, "ready");
+
 	t_screen_point up_position = layout.arrows.top_left() - layout.panel.top_left();
+
 	m_alignment_up_button = create_button(k_arrows.get(), "alignment_up", m_window, -up_position);
 	set_help(m_alignment_up_button, help, "alignment");
+
 	t_screen_point down_position = layout.arrows.top_left() - layout.panel.top_left();
+
 	m_alignment_down_button = create_button(k_arrows.get(), "alignment_down", m_window, -down_position);
 	set_help(m_alignment_down_button, help, "alignment");
 	m_alignment_up_button->set_visible(false);
@@ -341,9 +355,7 @@ void t_network_setup::t_player_panel::reset()
 	m_ready_button->set_locked(true);
 	m_ready_button->set_pressed(false);
 	enable_alignment_buttons(false);
-	m_alignment_up_button->set_visible(false);
-	m_alignment_down_button->set_visible(false);
-	enable_alignment_buttons(false);
+	show_alignment_buttons(false);
 }
 
 VA(0x006ea5f0, 0x2f)
@@ -469,7 +481,6 @@ void t_network_setup::t_player_panel::set_network_id(unsigned long id)
 DATA(0x00ab9aa8)
 static t_external_string const k_text_computer("multiplayer_host_computer");
 
-// Not exact: the last enable of the buttons is a call; the budget of ours has 33 or more too much.
 VA(0x006ead40, 0x26a)
 void t_network_setup::t_player_panel::set_taken(bool taken)
 {
@@ -494,9 +505,7 @@ void t_network_setup::t_player_panel::set_taken(bool taken)
 	m_human_button->set_locked(!m_is_local && taken);
 	m_ready_button->set_locked(!m_is_local);
 	m_ready_button->set_visible(taken);
-	m_alignment_up_button->set_visible(can_change);
-	m_alignment_down_button->set_visible(can_change);
-	enable_alignment_buttons(can_change);
+	show_alignment_buttons(can_change);
 	m_name_window->enable(m_is_local && taken);
 }
 
@@ -519,7 +528,7 @@ void t_network_setup::t_player_panel::set_ready(bool ready)
 
 	m_name_window->enable(can_change);
 	enable_alignment_buttons(can_change);
-	set_name_dimmed(ready);
+	m_name_window->set_color(ready ? k_dimmed_color : k_normal_color);
 }
 
 VA(0x006eb0d0, 0x10)
@@ -542,4 +551,11 @@ void t_network_setup::t_player_panel::enable_alignment_buttons(bool enabled)
 		m_alignment_up_button->enable(enabled);
 		m_alignment_down_button->enable(enabled);
 	}
+}
+
+void t_network_setup::t_player_panel::show_alignment_buttons(bool visible)
+{
+	m_alignment_up_button->set_visible(visible);
+	m_alignment_down_button->set_visible(visible);
+	enable_alignment_buttons(visible);
 }

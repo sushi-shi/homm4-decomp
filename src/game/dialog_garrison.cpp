@@ -1,5 +1,7 @@
 #include "precompiled.h"
 #include "dialog_garrison.h"
+
+#include <assert.h>
 #include "adventure_frame.h"
 #include "adventure_map.h"
 #include "adventure_map_window.h"
@@ -251,6 +253,7 @@ void t_dialog_garrison::check_drag_drop(t_creature_array_window::t_drag_drop_val
 		is_valid = false;
 		return;
 	}
+	assert(drag->get_data() != 0);
 	if (drag->get_data()->get_hero() != 0)
 	{
 		is_valid = false;

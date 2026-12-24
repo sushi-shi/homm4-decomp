@@ -82,15 +82,15 @@ void t_adv_mages_chest::initialize(t_adventure_map& map)
 	m_artifact = map.get_random_artifact(k_artifact_minor);
 }
 
-bool t_adv_mages_chest::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
-{
-	m_artifact = get<t_artifact_type>(stream);
-	return true;
-}
-
 bool t_adv_mages_chest::write(std::streambuf& stream) const
 {
 	put<t_artifact_type>(stream, m_artifact);
+	return true;
+}
+
+bool t_adv_mages_chest::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
+{
+	m_artifact = get<t_artifact_type>(stream);
 	return true;
 }
 

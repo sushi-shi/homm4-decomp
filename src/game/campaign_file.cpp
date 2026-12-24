@@ -56,12 +56,6 @@ t_counted_ptr<t_memory_buffer_counted> t_campaign_file::get_data_buffer()
 }
 
 // Dead in retail (never called):
-void t_campaign_file::save_campaign_file(std::streambuf& stream) const
-{
-	m_data_buffer->dump_memory(stream);
-}
-
-// Dead in retail (never called):
 void t_campaign_file::load_campaign_file(std::string& name)
 {
 	if (name.empty())
@@ -94,4 +88,10 @@ void t_campaign_file::load_campaign_file(std::streambuf& stream)
 	}
 	m_data_buffer->pubsync();
 	m_data_buffer->reset_for_read();
+}
+
+// Dead in retail (never called):
+void t_campaign_file::save_campaign_file(std::streambuf& stream) const
+{
+	m_data_buffer->dump_memory(stream);
 }

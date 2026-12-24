@@ -2036,9 +2036,7 @@ VA(0x008b7dd0, 0x179)
 void t_town_window::mage_guild(t_button* button)
 {
 	if (m_town->has(k_building_mage_guild_1))
-	{
 		(new t_mage_guild_window(m_town, m_army.get(), this, m_frame))->run_modal(false);
-	}
 	else
 		ok_dialog(k_no_mage_guild, true, "", true);
 }

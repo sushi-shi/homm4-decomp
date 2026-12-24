@@ -313,7 +313,10 @@ void t_army_dialog::check_for_allied_and_graveyard()
 VA(0x00529b30, 0xb4)
 void t_army_dialog::get_artifact_pile_position(t_adv_map_point& point, t_counted_ptr<t_adv_artifact_pile>& pile)
 {
-	point = m_selected_army == m_temp_army.get() ? m_temp_army_position : m_selected_army->get_position();
+	if (m_selected_army == m_temp_army.get())
+		point = m_temp_army_position;
+	else
+		point = m_selected_army->get_position();
 	t_adv_artifact_pile::is_good_creation_point(point, pile, m_main_army->get_map());
 }
 

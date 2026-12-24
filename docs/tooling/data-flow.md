@@ -54,7 +54,8 @@ The order of the functions is compared without a link, by `homm4 order`:
 ```
 
 What the cleanup reads, `homm4 debt`: one line for each kind of thing that a reconstruction leaves in the source and its authors
-would not have written. No step reads its result.
+would not have written. `homm4 build --fast` asks it for the few kinds that move the inliner and prints a line for a unit that has a
+place without a review.
 
 ```
  src/  include/ ---------- scan, with libclang --> debt/UNIT.json
@@ -126,6 +127,7 @@ These commands make tracked tables. They are run by hand, with `--write`, when t
  link_view.exe -- census ------------------> functions.tsv  relocs.tsv  runtime-map.tsv
  homm4-symbols -- import-symbols ----------> symbols/*.tsv
  functions.tsv, symbols/*.tsv, relocs -----> link-order --> link-order.tsv
+ unit-names.tsv ---------------------------/
 ```
 
 `homm4 delink` checks the census: every byte of `.text` must lie in exactly one function, piece of padding,

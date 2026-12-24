@@ -849,7 +849,7 @@ void t_army::touch_armies(t_army* army, t_adv_map_point const& point, t_directio
 			float value = t_creature_array::ai_value();
 			float army_value = army->t_creature_array::ai_value();
 
-			if (army_value >= value * 2.5)
+			if (army_value >= value * 5.0)
 			{
 				t_counted_ptr<t_dialog_enemy_runs> dialog = new t_dialog_enemy_runs(frame);
 
@@ -859,8 +859,8 @@ void t_army::touch_armies(t_army* army, t_adv_map_point const& point, t_directio
 			}
 		}
 
-		t_counted_ptr<t_adventure_object>    self = this;
-		t_counted_ptr<t_combat_context_army> context;
+		t_counted_ptr<t_adventure_object> self = this;
+		t_counted_ptr<t_combat_context>   context;
 
 		context = new t_combat_context_army(army, this, origin);
 		run_combat(*context, gives_up, is_quick_combat);
@@ -1624,6 +1624,7 @@ bool t_army::is_triggered_by(t_creature_array const& army) const
 VA(0x00525710, 0x10)
 void t_army::read_postplacement(t_adventure_map& map)
 {
+	t_actor::read_postplacement(map);
 	t_creature_array::read_postplacement(map);
 }
 

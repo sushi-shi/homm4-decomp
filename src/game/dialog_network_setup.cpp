@@ -1261,7 +1261,6 @@ t_difficulty t_network_setup::get_difficulty() const
 	return m_difficulty;
 }
 
-// Not exact: the original keeps this on the stack too.
 VA(0x006e5550, 0x39e)
 bool t_network_setup::send_setup(unsigned long id)
 {

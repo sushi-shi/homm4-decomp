@@ -672,7 +672,9 @@ void t_spellbook_window::create_spell_icons(t_screen_point origin)
 	cost_rect -= position;
 	name_background_rect = name_background->get_rect() - position;
 	cost_background_rect = cost_background->get_rect() - position;
+
 	t_screen_point information_position = position;
+
 	columns[1] = m_bitmaps->find("spell_2_row_1")->get_rect().top_left() - position;
 	for (i = 1; i < k_spells_per_page / 2; i++)
 	{
@@ -923,10 +925,10 @@ static std::string get_cost_string(t_spellbook_window_data const& data, int cost
 VA(0x0086e5f0, 0xfdb)
 void t_spellbook_window::scroll_spells(int index)
 {
-	std::string name_format;
-	std::string help_format;
+	std::string   name_format;
+	std::string   help_format;
 	t_screen_rect rect;
-	int         i;
+	int           i;
 
 	m_type_icon->set_visible(true);
 	name_format = get_element_name("spellbook", "cast_spell");

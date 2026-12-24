@@ -272,7 +272,7 @@ void t_scenario_dialog::create_buttons()
 	set_help(pause_button, help, "pause_button");
 }
 
-// Still open: the inliner has 1 to 32 units more for the strings here than in the original.
+// Evidence: not exact, the inliner has 1 to 32 units more for the strings here than in the original.
 VA(0x00679e60, 0xcbd)
 void t_scenario_dialog::create_icons()
 {

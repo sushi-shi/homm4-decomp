@@ -324,10 +324,7 @@ namespace
 
 		return k_terrain_properties_array;
 	}
-}
 
-namespace
-{
 	inline t_terrain_type_properties const& get_terrain_type_properties(t_terrain_type terrain)
 	{
 		assert(terrain >= 0 && terrain < k_terrain_count);

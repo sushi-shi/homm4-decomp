@@ -140,7 +140,6 @@ void t_adv_obelisk::place_artifact(t_adventure_map* map, t_army* army)
 	t_level_map_point_2d                        center;
 	t_level_map_point_2d                        point;
 	t_map_point_2d                              size;
-	t_map_point_2d                              offset;
 	t_obelisk_color                             color = static_cast<t_obelisk_color>(get_major_subtype());
 	std::vector<t_level_map_point_2d>           centers;
 	std::vector<t_level_map_point_2d>           candidates;
@@ -173,16 +172,18 @@ void t_adv_obelisk::place_artifact(t_adventure_map* map, t_army* army)
 	for (i = 0; i < centers.size(); i++)
 	{
 		int extent = (radii[i] + 0.5) * 0.5;
+		int row;
+		int column;
 
-		for (offset.row = -extent; offset.row < size.row + extent; offset.row++)
+		for (row = -extent; row < size.row + extent; row++)
 		{
-			for (offset.column = -extent; offset.column < size.column + extent; offset.column++)
+			for (column = -extent; column < size.column + extent; column++)
 			{
 				int j;
 
 				for (j = 0; j < 8; j++)
 				{
-					point = centers[i] + offset;
+					point = centers[i] + t_map_point_2d(row, column);
 					if (!map->is_valid(point))
 						continue;
 					if (!map->is_land(point))
@@ -190,7 +191,7 @@ void t_adv_obelisk::place_artifact(t_adventure_map* map, t_army* army)
 					if (distance(point - centers[i]) > radii[i])
 						continue;
 
-					t_adventure_tile& tile = map->get_adv_tile(t_level_map_point_2d(point.row, point.column, centers[i].level));
+					t_adventure_tile& tile = map->get_adv_tile(t_level_map_point_2d(point, centers[i].level));
 					t_terrain_type    terrain = tile.get_terrain();
 
 					if (terrain == k_terrain_volcanic || terrain == k_terrain_lava)

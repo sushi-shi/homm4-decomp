@@ -1624,6 +1624,7 @@ bool t_army::is_triggered_by(t_creature_array const& army) const
 VA(0x00525710, 0x10)
 void t_army::read_postplacement(t_adventure_map& map)
 {
+	t_actor::read_postplacement(map);
 	t_creature_array::read_postplacement(map);
 }
 

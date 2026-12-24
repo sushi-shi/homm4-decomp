@@ -527,12 +527,10 @@ void t_blacksmith_window::buy_click(t_button* button)
 t_creature_stack* t_blacksmith_window::get_selected_creature()
 {
 	t_creature_stack* stack = 0;
+	t_creature_array* army = m_selected_window->get_army();
 
 	if (m_selected_window->get_selected_slot() < 0)
 		return 0;
-
-	t_creature_array* army = m_selected_window->get_army();
-
 	if (m_selected_window == m_town_window)
 		stack = &(*army)[m_town_window->get_selected_slot()];
 	else if (m_selected_window == m_army_window)

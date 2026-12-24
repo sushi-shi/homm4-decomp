@@ -587,7 +587,12 @@ public:
 	bool                                off_map(int size, t_map_point_2d const& position) const;
 	bool                                off_map(t_combat_object_base const& object, t_map_point_2d const& position) const;
 	void                                place_object(t_counted_ptr<t_abstract_combat_object> object, t_map_point_3d const& position);
-	void                                place_object(t_counted_ptr<t_abstract_combat_object> object, t_map_point_2d const& position);
+	void                                place_object(t_counted_ptr<t_abstract_combat_object> object, t_map_point_2d const& position)
+	{
+		int height = compute_terrain_height_under_object(*object, position);
+
+		place_object(object, t_map_point_3d(position, height));
+	}
 	void                                place_obstacle(t_combat_object_model_cache const& model, t_map_point_2d const& position);
 	void                                preload(t_combat_actor& actor, t_combat_actor_action_id action, t_direction direction);
 	void                                remove(t_combat_creature* creature);

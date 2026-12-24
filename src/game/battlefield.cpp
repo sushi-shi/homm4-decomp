@@ -8,6 +8,7 @@
 #include <string.h>
 
 #include <algorithm>
+#include <iostream>
 
 #include "abstract_combat_ai_action.h"
 #include "abstract_grail_data_source.h"
@@ -3694,6 +3695,42 @@ t_mouse_window* t_battlefield::get_ranged_cursor(t_combat_creature const* target
 	return m_shoot_cursor.window;
 }
 
+VA(0x00570ef0, 0x33)
+t_combat_creature* t_battlefield::get_creature(t_map_point_2d const& position) const
+{
+	return m_map.get(position).get_creature();
+}
+
+VA(0x00570f30, 0x32)
+t_combat_creature* t_battlefield::get_creature(int id) const
+{
+	t_combat_creature_list::const_iterator place;
+
+	for (place = m_creatures.begin(); place != m_creatures.end(); ++place)
+	{
+		if ((*place)->get_creature_id() == id)
+			break;
+	}
+	if (place == m_creatures.end())
+		return 0;
+	return *place;
+}
+
+VA(0x00570f70, 0x77)
+t_counted_ptr<t_stationary_combat_object> t_battlefield::get_stationary_object(int id) const
+{
+	t_combat_object_list::const_iterator place;
+
+	for (place = m_objects.begin(); place != m_objects.end(); ++place)
+	{
+		t_stationary_combat_object* object = dynamic_cast<t_stationary_combat_object*>(place->get());
+
+		if (object != 0 && object->get_id() == id)
+			return object;
+	}
+	return 0;
+}
+
 VA(0x00570ff0, 0x206)
 bool t_battlefield::get_area_range_target(t_combat_creature* creature, t_map_point_2d& target, int size) const
 {
@@ -5134,23 +5171,29 @@ t_combat_creature_list t_battlefield::get_resurrection_targets(t_screen_point co
 VA(0x00577170, 0x269)
 t_map_point_2d_list t_battlefield::get_placement_points(t_map_point_2d const& position, t_combat_creature& creature, int range)
 {
-	t_map_point_2d_list           result;
-	t_map_point_2d_list::iterator point;
-	t_map_point_2d                cell;
-	int                           best_distance;
+	t_map_point_2d_list result;
+	t_map_point_2d      cell;
+	t_map_point_2d      offset;
+	t_map_point_2d      half_size;
+	int                 cell_distance;
+	int                 best_distance;
 
-	for (cell.row = m_map.get_size(); cell.row-- != 0;)
+	half_size.row = half_size.column = creature.get_footprint_size() << 3;
+	for (cell.row = get_size(); cell.row-- != 0;)
 	{
-		int end = m_map.get_row_end(cell.row);
+		cell.column = get_row_start(cell.row);
 
-		for (cell.column = m_map.get_row_start(cell.row); cell.column < end; cell.column++)
+		int stop = get_row_end(cell.row);
+
+		for (; cell.column < stop; cell.column++)
 		{
 			if (!can_place(creature, cell))
 				continue;
-
-			int cell_distance = distance(creature.get_footprint_center(cell) - position);
-
-			if (result.size() == 0)
+			offset = cell << 4;
+			offset += half_size;
+			offset -= position;
+			cell_distance = sqrt(offset.row * offset.row + offset.column * offset.column);
+			if (result.empty())
 				best_distance = cell_distance;
 			else
 			{
@@ -5162,13 +5205,22 @@ t_map_point_2d_list t_battlefield::get_placement_points(t_map_point_2d const& po
 			result.push_back(cell);
 		}
 	}
-	point = result.begin();
-	while (point != result.end())
-	{
-		t_map_point_2d_list::iterator current = point++;
 
-		if (int(distance(creature.get_footprint_center(*current) - position)) > best_distance + range)
-			result.erase(current);
+	t_map_point_2d_list::iterator place;
+	t_map_point_2d_list::iterator current;
+
+	place = result.begin();
+	while (place != result.end())
+	{
+		current = place;
+		++place;
+		cell = *current;
+		offset = cell << 4;
+		offset += half_size;
+		offset -= position;
+		cell_distance = sqrt(offset.row * offset.row + offset.column * offset.column);
+		if (cell_distance > best_distance + range)
+			current = result.erase(current);
 	}
 	return result;
 }
@@ -5223,10 +5275,10 @@ VA(0x00577740, 0x21a)
 t_combat_creature_list t_battlefield::get_creatures_with_casualties(t_screen_point const& point, bool attackers, bool defenders) const
 {
 	t_combat_creature_list                         result;
+	t_map_point_2d                                 cell;
 	t_combat_creature_list::const_reverse_iterator position = m_creatures.rbegin();
 	t_combat_creature_list::const_reverse_iterator stop = m_creatures.rend();
 	unsigned long                                  time = get_time();
-	t_map_point_2d                                 cell;
 	bool                                           is_on_map = cell_hit_test(point, cell);
 
 	for (; position != stop; ++position)
@@ -5241,14 +5293,8 @@ t_combat_creature_list t_battlefield::get_creatures_with_casualties(t_screen_poi
 			continue;
 		if (creature->get_alpha() == 0)
 			continue;
-		if (!is_on_map || !creature->in_footprint(cell))
-		{
-			t_screen_point offset = point - subcell_to_screen_point(creature->get_position());
-
-			if (!creature->hit_test(time, offset))
-				continue;
-		}
-		result.push_back(creature);
+		if (is_on_map && creature->in_footprint(cell) || object_hit_test(*creature, time, point))
+			result.push_back(creature);
 	}
 	return result;
 }

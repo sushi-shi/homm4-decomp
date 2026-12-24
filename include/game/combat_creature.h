@@ -560,7 +560,10 @@ public:
 	}
 	void                     set_magic_leech_client(t_counted_ptr<t_combat_creature> client);
 	void                     set_martyr_protector(t_counted_ptr<t_combat_creature> protector);
-	void                     set_melee_action(t_counted_ptr<t_combat_ai_melee_action> action);
+	void                     set_melee_action(t_counted_ptr<t_combat_ai_melee_action> action)
+	{
+		m_ai_melee_action = action;
+	}
 	void                     set_normal_alpha(int alpha)
 	{
 		m_normal_alpha = alpha;

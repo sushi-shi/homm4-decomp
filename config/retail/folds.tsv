@@ -670,6 +670,7 @@ rva	name	reason
 0x39b290	??4?$t_cached_ptr@Vt_dialog_box_bitmaps@@@@QAEAAV0@ABV0@@Z	equal bodies and references; the copy that was kept stands in combat_window
 0x39b290	??4?$t_cached_ptr@Vt_metatile_texture@@@@QAEAAV0@ABV0@@Z	equal bodies and references; the copy that was kept stands in metatile_texture_cache
 0x39b660	??1t_metatile_texture_24@@QAE@XZ	equal bodies and references; the copy that was kept stands in metatile_texture_cache
+0x39f700	??1t_local_pixel_mask_viewer@?%C:\Work\game\draw_adventure_tile.cpp2052412997@@UAE@XZ	equal bodies and references; the copy that was kept stands in mini_map_renderer
 0x3a1330	??0?$t_vector_set@PAVt_pixel_mask_viewer@@U?$less@PAVt_pixel_mask_viewer@@@std@@V?$allocator@PAVt_pixel_mask_viewer@@@3@@@QAE@ABU?$less@PAVt_pixel_mask_viewer@@@std@@ABV?$allocator@PAVt_pixel_mask_viewer@@@2@@Z	equal bodies and references; the copy that was kept stands in mini_map_renderer
 0x3a2fb0	?get_icons@@YA?AV?$t_cached_ptr@Vt_bitmap_group@@@@H@Z	static functions of luck_icon_window and morale_icon_window with equal bodies and references
 0x3b75f0	?insert@?$vector@V?$t_counted_ptr@Vt_adventure_object@@@@V?$allocator@V?$t_counted_ptr@Vt_adventure_object@@@@@std@@@std@@QAEPAV?$t_counted_ptr@Vt_adventure_object@@@@PAV3@ABV3@@Z	equal bodies and references; the copy that was kept stands in new_map_dialog

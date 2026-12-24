@@ -25,7 +25,7 @@ enum t_terrain_type
 	k_terrain_special_chaos,
 	k_terrain_special_nature,
 	k_terrain_special_combat,
-	k_terrain_type_count
+	k_terrain_count
 };
 
 #endif

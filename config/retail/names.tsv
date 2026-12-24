@@ -359,6 +359,8 @@ rva	kind	unit	name
 0x6af150	data	creature	_k_tile_size
 0x6af158	data	creature	_s_initializer
 0x6afc78	data	creature_array	_k_tile_size
+0x6ba618	data	draw_adventure_tile	_k_metatile_size
+0x6ba620	data	draw_adventure_tile	_k_tile_size
 0x6ba630	data	draw_terrain	_k_metatile_size
 0x6ba638	data	draw_terrain	_k_tile_size
 0x6ba648	data	dump_entire_map_image	_k_tile_size

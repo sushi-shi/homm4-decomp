@@ -24,7 +24,6 @@
 #include "player.h"
 #include "standard_fonts.h"
 #include "text_window.h"
-#include "tile_size.h"
 #include "town_type.h"
 
 #include "va.h"

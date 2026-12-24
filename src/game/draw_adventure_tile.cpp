@@ -4,6 +4,7 @@
 
 #include "abstract_tile.h"
 #include "convert_16_bit.h"
+#include "metatile_texture.h"
 #include "va.h"
 
 namespace

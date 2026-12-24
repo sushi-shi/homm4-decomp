@@ -34,6 +34,8 @@ public:
 
 	void init_dialog(std::vector<t_hero*> const& heroes, t_magic_gem_type type, t_stationary_adventure_object& object);
 
+	virtual void close_dialog();
+
 protected:
 	void cancel_click(t_button* button);
 	void close_click(t_button* button);

@@ -324,6 +324,16 @@ void t_spellbook_window::blessings_click(t_button* button)
 
 void t_spellbook_window::close_click(t_button* button)
 {
+	m_modal_result = 0;
+	close(true);
+}
+
+// Folded with t_dialog_choose_lord::close_dialog.
+void t_spellbook_window::close_dialog()
+{
+	if (!is_open())
+		return;
+	m_modal_result = 0;
 	close(true);
 }
 

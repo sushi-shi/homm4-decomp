@@ -78,6 +78,21 @@ public:
 	bool                              write_without_scores(std::streambuf& stream) const;
 
 private:
+	void add(t_carryover_artifact const& artifact)
+	{
+		m_artifacts[artifact.get_icon()].push_back(artifact);
+	}
+	void clear()
+	{
+		int i;
+
+		for (i = 0; i < k_artifact_type_count; i++)
+			m_artifacts[i].clear();
+		m_scenario_scores.clear();
+		for (i = 0; i < k_player_color_count; i++)
+			m_heroes[i].clear();
+		m_human_heroes.clear();
+	}
 	bool write(std::streambuf& stream, bool with_scores) const;
 
 	std::vector<t_carryover_artifact>                   m_artifacts[k_artifact_type_count];

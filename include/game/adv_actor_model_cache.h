@@ -8,7 +8,6 @@
 
 #include "cached_ptr.h"
 #include "creature_type.h"
-#include "tile_size.h"
 #include "town_type.h"
 
 class t_adv_actor_model;

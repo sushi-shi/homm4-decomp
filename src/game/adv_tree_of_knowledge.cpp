@@ -3,7 +3,6 @@
 #include "adv_tree_of_knowledge.h"
 
 #include "adventure_frame.h"
-#include "adventure_map.h"
 #include "adventure_sounds.h"
 #include "army.h"
 #include "basic_dialog.h"

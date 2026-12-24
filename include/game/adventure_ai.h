@@ -135,6 +135,7 @@ public:
 		return m_cache;
 	}
 	t_adventure_path const& get_current_path() const; // of the army that it moves
+	void                    set_current_path(t_adventure_path const& path);
 	int                     get_hero_count() const
 	{
 		return m_hero_count;

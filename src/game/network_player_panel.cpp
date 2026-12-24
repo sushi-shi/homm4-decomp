@@ -202,11 +202,12 @@ bool t_network_setup::t_player_panel::write(std::streambuf& stream) const
 	return true;
 }
 
-// Not exact: the original calls resize; 6 to 11 is spent too little in front of it.
 VA(0x006e8ea0, 0x3a2)
 bool t_network_setup::t_player_panel::read(std::streambuf& stream)
 {
-	set_network_id(get<unsigned long>(stream));
+	unsigned long network_id = get<unsigned long>(stream);
+
+	set_network_id(network_id);
 	stream >> m_can_be_human;
 	set_can_be_human(m_can_be_human);
 	stream >> m_is_taken;
@@ -341,9 +342,7 @@ void t_network_setup::t_player_panel::reset()
 	m_ready_button->set_locked(true);
 	m_ready_button->set_pressed(false);
 	enable_alignment_buttons(false);
-	m_alignment_up_button->set_visible(false);
-	m_alignment_down_button->set_visible(false);
-	enable_alignment_buttons(false);
+	show_alignment_buttons(false);
 }
 
 VA(0x006ea5f0, 0x2f)
@@ -469,7 +468,6 @@ void t_network_setup::t_player_panel::set_network_id(unsigned long id)
 DATA(0x00ab9aa8)
 static t_external_string const k_text_computer("multiplayer_host_computer");
 
-// Not exact: the last enable of the buttons is a call; the budget of ours has 33 or more too much.
 VA(0x006ead40, 0x26a)
 void t_network_setup::t_player_panel::set_taken(bool taken)
 {
@@ -494,9 +492,7 @@ void t_network_setup::t_player_panel::set_taken(bool taken)
 	m_human_button->set_locked(!m_is_local && taken);
 	m_ready_button->set_locked(!m_is_local);
 	m_ready_button->set_visible(taken);
-	m_alignment_up_button->set_visible(can_change);
-	m_alignment_down_button->set_visible(can_change);
-	enable_alignment_buttons(can_change);
+	show_alignment_buttons(can_change);
 	m_name_window->enable(m_is_local && taken);
 }
 
@@ -519,7 +515,7 @@ void t_network_setup::t_player_panel::set_ready(bool ready)
 
 	m_name_window->enable(can_change);
 	enable_alignment_buttons(can_change);
-	set_name_dimmed(ready);
+	m_name_window->set_color(ready ? k_dimmed_color : k_normal_color);
 }
 
 VA(0x006eb0d0, 0x10)
@@ -542,4 +538,11 @@ void t_network_setup::t_player_panel::enable_alignment_buttons(bool enabled)
 		m_alignment_up_button->enable(enabled);
 		m_alignment_down_button->enable(enabled);
 	}
+}
+
+void t_network_setup::t_player_panel::show_alignment_buttons(bool visible)
+{
+	m_alignment_up_button->set_visible(visible);
+	m_alignment_down_button->set_visible(visible);
+	enable_alignment_buttons(visible);
 }

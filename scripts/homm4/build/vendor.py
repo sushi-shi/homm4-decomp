@@ -1,0 +1,185 @@
+"""homm4.build.vendor - the libraries of other makers that the game was linked with and that we do not have.
+
+    config/retail/vendor-imports.tsv   Bink and Miles: only the DLLs hold code
+        --> build/link/binkw32.lib, mss32.lib       import libraries, written here
+    config/retail/stand-ins.tsv        SmartHeap, one object of Miles, the DirectX 8 GUIDs
+        --> build/link/haw32m.lib, mss32.lib, dxguid.lib
+            cut out of the executable: STAND-INS, NOT RECONSTRUCTED
+
+A stand-in is one object with the ranges of the table: code with its relocations, data with its pointers, and the
+names that other objects use.
+
+    executable   | ... | 4d98a0  SmartHeap  4df7b0 | runtime ...        .text
+                 | ... | 599600            599694 | ...                 .rdata
+                                 |
+                                 v
+    haw32m.obj   .text  .rdata  .data  .bss          _malloc, ??2@YAPAXI@Z, ...
+
+The import libraries have one object for each import, the old form (`lib /link50compat`): the Rich header of the
+executable counts 22 objects of LIB 6.00.8447 behind those of DirectX, and two libraries of the new form have four.
+"""
+from __future__ import annotations
+
+import struct
+from bisect import bisect_left
+from collections import defaultdict
+from functools import cache
+from pathlib import Path
+
+from homm4 import model
+from homm4.core import coff, tables, tsv
+from homm4.core.pe import Pe
+from homm4.core.post_link import VIEW
+from homm4.core.project import SPEC, find_ci, toolchain
+
+IMPORTS = tables.RETAIL / "vendor-imports.tsv"
+STAND_INS = tables.RETAIL / "stand-ins.tsv"
+#: LIB 6.00.8447 as `@comp.id` writes it.
+LIB = (4, 8447)
+FLAGS = {".text": 0x60500020, ".rdata": 0x40400040, ".data": 0xC0400040, ".bss": 0xC0400080}
+WORD, SHORT = 0xC0300040, 0xC0200040
+
+
+def identity(compiler: tuple[int, int] | None) -> list[coff.Symbol]:
+    return [coff.Symbol("@comp.id", compiler[0] << 16 | compiler[1], -1, 0, coff.STATIC)] if compiler else []
+
+
+def comdat(section: coff.Section, number: int, selection: int, owner: int = 0) -> coff.Symbol:
+    """The symbol of a COMDAT section, which says when LINK takes a second copy and which section it follows."""
+    aux = struct.pack("<IHHIHB3x", section.size, len(section.relocations), 0, 0, owner, selection)
+    return coff.Symbol(section.name, 0, number, 0, coff.STATIC, aux)
+
+
+def import_library(dll: str, rows: list[dict[str, str]]) -> list[tuple[str, bytes]]:
+    """The objects of a DLL's import library: descriptor, end of the descriptors, end of the thunks, one for each name."""
+    base = dll.rsplit(".", 1)[0]
+    head = coff.Symbol(f"__IMPORT_DESCRIPTOR_{base}", 0, 1, 0, coff.EXTERNAL)
+    names = [coff.Symbol(".idata$6", 0, 2, 0, coff.STATIC),
+             *(coff.Symbol(f".idata${n}", 0xC0000040, 0, 0, coff.SECTION_CLASS) for n in (4, 5))]
+    ends = [coff.Symbol(name, 0, 0, 0, coff.EXTERNAL) for name in ("__NULL_IMPORT_DESCRIPTOR", f"\x7f{base}_NULL_THUNK_DATA")]
+    text = dll.encode() + b"\0" * (2 - len(dll) % 2)
+    descriptor = coff.Section(".idata$2", WORD, bytes(20), 20, [
+        coff.Relocation(offset, symbol, coff.DIR32NB) for offset, symbol in zip((12, 0, 16), names)])
+    objects = [
+        coff.Coff([descriptor, coff.Section(".idata$6", SHORT, text, len(text))],
+                  [*identity(LIB), head, coff.Symbol(".idata$2", 0xC0000040, 1, 0, coff.SECTION_CLASS), *names, *ends]),
+        coff.Coff([coff.Section(".idata$3", WORD, bytes(20), 20)],
+                  [*identity(LIB), coff.Symbol("__NULL_IMPORT_DESCRIPTOR", 0, 1, 0, coff.EXTERNAL)]),
+        coff.Coff([coff.Section(f".idata${n}", WORD, bytes(4), 4) for n in (5, 4)],
+                  [*identity(LIB), coff.Symbol(ends[1].name, 0, 1, 0, coff.EXTERNAL)])]
+    for row in sorted(rows, key=lambda row: row["name"]):
+        entry = struct.pack("<H", int(row["hint"])) + row["name"].encode() + b"\0"
+        entry += b"\0" * (len(entry) % 2)
+        word = coff.Section(".idata$6", SHORT | coff.COMDAT, entry, len(entry))
+        name, slot = comdat(word, 4, 5, 2), coff.Symbol(f"__imp_{row['symbol']}", 0, 2, 0, coff.EXTERNAL)
+        thunk = coff.Section(".text", 0x60200020 | coff.COMDAT, b"\xff\x25\0\0\0\0", 6, [coff.Relocation(2, slot, coff.DIR32)])
+        slots = [coff.Section(f".idata${n}", WORD | coff.COMDAT, bytes(4), 4, [coff.Relocation(0, name, coff.DIR32NB)])
+                 for n in (5, 4)]
+        objects.append(coff.Coff([thunk, *slots, word], [
+            *identity(LIB), comdat(thunk, 1, 1), coff.Symbol(row["symbol"], 0, 1, coff.FUNCTION_TYPE, coff.EXTERNAL),
+            comdat(slots[0], 2, 1), slot, comdat(slots[1], 3, 5, 2), name,
+            coff.Symbol(head.name, 0, 0, 0, coff.EXTERNAL)]))
+    return [(dll, object_.write()) for object_ in objects]
+
+
+@cache
+def public_names() -> dict[int, list[str]]:
+    """Address -> the names that other objects use for it, as the compiler writes them."""
+    found = defaultdict(list)
+    for row in tsv.read(model.OUTPUT):
+        if row["name"][:1] in "_?@" and "$" not in row["name"][-9:] and (row["scope"] == "-" or row["name"].startswith("__imp_")):
+            found[int(row["rva"], 16)].append(row["name"])
+    return found
+
+
+@cache
+def system_imports() -> dict[str, str]:
+    """EnterCriticalSection -> __imp__EnterCriticalSection@4, from the import libraries of Windows."""
+    folder, found = toolchain(SPEC["toolchain"]["default"]) / "lib", {}
+    for library in ("KERNEL32.LIB", "USER32.LIB"):
+        for name in coff.public_names(find_ci(folder, library)):
+            if name.startswith("__imp__"):
+                found[name[7:].partition("@")[0]] = name
+    return found
+
+
+def stand_in(rows: list[dict[str, str]], imports: dict[str, str]) -> bytes:
+    """One object from ranges of the executable."""
+    image, fields = Pe(VIEW), tables.relocs()
+    ranges = [(row["section"], int(row["start"], 16), int(row["end"], 16)) for row in rows if row["section"] != "common"]
+    commons = {int(row["start"], 16): coff.Symbol(f"_{row['library']}_{row['start'][2:]}",
+                                                  int(row["end"], 16) - int(row["start"], 16),
+                                                  0, 0, coff.EXTERNAL) for row in rows if row["section"] == "common"}
+    functions = {function.rva: function for function in tables.functions()}
+    slots, outside, symbols = image.imports(), {}, []
+    sections = [coff.Section(name, FLAGS[name], b"" if name == ".bss" else image.read(start, end - start), end - start)
+                for name, start, end in ranges]
+    anchors = [coff.Symbol(name, 0, number, 0, coff.STATIC, bytes(18)) for number, (name, _, _) in enumerate(ranges, 1)]
+
+    def target(rva: int) -> tuple[coff.Symbol, int] | None:
+        """The symbol of an address and what to add to it."""
+        for anchor, (_, start, end) in zip(anchors, ranges):
+            if start <= rva < end:
+                return anchor, rva - start
+        for start, common in commons.items():
+            if start <= rva < start + common.value:
+                return common, rva - start
+        if rva in slots:
+            _, name = slots[rva]
+            name = imports.get(name) or system_imports()[name]
+        elif rva in functions and public_names()[rva]:
+            name = public_names()[rva][0]
+        else:
+            return None
+        return outside.setdefault(name, coff.Symbol(name, 0, 0, 0, coff.EXTERNAL)), 0
+
+    for section, (name, start, end) in zip(sections, ranges):
+        data, found = bytearray(section.data), []
+        if name == ".text":
+            found = [(site, coff.DIR32) for site in fields[bisect_left(fields, start):bisect_left(fields, end)]]
+            for rva in functions.keys() & range(start, end):
+                code = image.read(rva, functions[rva].code)
+                for at in range(len(code) - 4):
+                    jump = 1 if code[at] in (0xE8, 0xE9) else 2 if code[at] == 0x0F and code[at + 1] & 0xF0 == 0x80 else 0
+                    if jump and at + jump + 4 <= len(code):
+                        to = rva + at + jump + 4 + struct.unpack_from("<i", code, at + jump)[0]
+                        if to in functions and not start <= to < end:
+                            found.append((rva + at + jump, coff.REL32))
+        elif name != ".bss":
+            found = [(at, coff.DIR32) for at in range(-(-start // 4) * 4, end - 3, 4)
+                     if (to := image.dword(at) - image.base) in functions
+                     or any(low <= to < high for _, low, high in ranges)]
+        for site, kind in sorted(found):
+            to = image.dword(site) - image.base if kind == coff.DIR32 else \
+                site + 4 + struct.unpack("<i", image.read(site, 4))[0]
+            if (place := target(to)) is None:
+                raise SystemExit(f"[link] {STAND_INS}: {site:#x} refers to {to:#x}, which has no name")
+            struct.pack_into("<I", data, site - start, place[1])
+            section.relocations.append(coff.Relocation(site - start, place[0], kind))
+        section.data = bytes(data)
+    for number, (name, start, end) in enumerate(ranges, 1):
+        for rva in sorted(public_names().keys() & range(start, end)):
+            kind = coff.FUNCTION_TYPE if name == ".text" else 0
+            symbols += [coff.Symbol(text, rva - start, number, kind, coff.EXTERNAL) for text in public_names()[rva]]
+    compiler = rows[0]["compiler"]
+    head = identity(None if compiler == "-" else tuple(map(int, compiler.split("/"))))
+    return coff.Coff(sections, [*head, *anchors, *symbols, *commons.values(), *outside.values()]).write()
+
+
+def libraries(folder: Path) -> dict[str, int]:
+    """Write every library of the two tables into `folder`; name -> how many of its bytes are the original's own."""
+    files, own = defaultdict(list), defaultdict(int)
+    imports, stand_ins = defaultdict(list), defaultdict(list)
+    for row in tsv.read(IMPORTS):
+        imports[row["dll"]].append(row)
+    for row in tsv.read(STAND_INS):
+        stand_ins[row["library"]].append(row)
+        own[row["library"]] += (int(row["end"], 16) - int(row["start"], 16)) * (row["section"] not in (".bss", "common"))
+    symbols = {row["name"]: f"__imp_{row['symbol']}" for rows in imports.values() for row in rows}
+    for dll, rows in imports.items():
+        files[dll.rsplit(".", 1)[0]] += import_library(dll, rows)
+    for library, rows in stand_ins.items():
+        files[library].append((f"{library}.obj", stand_in(rows, symbols)))
+    for library, objects in files.items():
+        coff.archive(folder / f"{library}.lib", objects)
+    return {library: own[library] for library in files}

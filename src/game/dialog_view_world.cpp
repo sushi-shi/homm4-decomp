@@ -112,11 +112,15 @@ namespace
 	class t_simple_icon_window : public t_bitmap_layer_cache_window
 	{
 	public:
-		t_simple_icon_window(t_screen_point const& point, t_window* parent, t_icon_layer_id layer_id, t_player_color color)
-			: t_bitmap_layer_cache_window(get_cache(layer_id).get(), point, parent, true)
-		{
-		}
+		t_simple_icon_window(t_screen_point const& point, t_window* parent, t_icon_layer_id layer_id, t_player_color color);
 	};
+
+	// Evidence: an ordinary function in the debug build. It is expanded everywhere.
+	t_simple_icon_window::t_simple_icon_window(t_screen_point const& point, t_window* parent, t_icon_layer_id layer_id,
+	                                           t_player_color color)
+		: t_bitmap_layer_cache_window(get_cache(layer_id).get(), point, parent, true)
+	{
+	}
 
 	// An icon before a flag in the color of the player who owns the object.
 	class t_flagged_icon_window : public t_window
@@ -125,16 +129,7 @@ namespace
 		t_flagged_icon_window(t_screen_point const& point, t_window* parent, t_icon_layer_id layer_id, t_player_color color);
 
 	private:
-		static t_icon_layer_id get_flag_layer_id(t_player_color color)
-		{
-			DATA(0x00987af0)
-			static t_icon_layer_id const flag_layer_ids[k_player_color_count + 1] = {
-				k_icon_layer_red,    k_icon_layer_blue, k_icon_layer_green, k_icon_layer_orange,
-				k_icon_layer_purple, k_icon_layer_teal, k_icon_layer_grey,
-			};
-
-			return flag_layer_ids[color];
-		}
+		static t_icon_layer_id get_flag_layer_id(t_player_color color);
 	};
 
 	VA(0x006fdc30, 0x25a)
@@ -150,6 +145,17 @@ namespace
 		init(rect + point);
 		new t_simple_icon_window(t_screen_point(0, 0), this, flag_layer_id, k_player_none);
 		new t_simple_icon_window(t_screen_point(0, 0), this, layer_id, k_player_none);
+	}
+
+	t_icon_layer_id t_flagged_icon_window::get_flag_layer_id(t_player_color color)
+	{
+		DATA(0x00987af0)
+		static t_icon_layer_id const flag_layer_ids[k_player_color_count + 1] = {
+			k_icon_layer_red,    k_icon_layer_blue, k_icon_layer_green, k_icon_layer_orange,
+			k_icon_layer_purple, k_icon_layer_teal, k_icon_layer_grey,
+		};
+
+		return flag_layer_ids[color];
 	}
 
 	class t_abstract_icon_window_factory

@@ -28,6 +28,12 @@ public:
 
 	bool            has_effect(t_artifact_effect_type type) const;
 	bool            is_potion() const;
+	std::string     get_name(bool with_article) const
+	{
+		if (with_article)
+			return m_name_with_article;
+		return m_name;
+	}
 	t_artifact_slot get_slot() const; // -1 for no artifact
 
 	// False if the version or the artifact is unknown. Files from before the versions begin with the artifact.

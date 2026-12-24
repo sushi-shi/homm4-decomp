@@ -372,6 +372,7 @@ rva	name	reason
 0x334c80	?insert@?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@QAEPAW4t_artifact_type@@PAW43@ABW43@@Z	equal bodies and references; the copy that was kept stands in town_prison_window
 0x347f60	??_E?$t_bound_handler_2@Vt_text_window@@PAVt_scrollbar@@H@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in hire_hero_dialog
 0x3767e0	?assign@?$t_cached_ptr@Vt_bitmap_group@@@@AAEXPAVt_bitmap_group@@ABVt_cached_ptr_base@@@Z	equal bodies and references; the copy that was kept stands in battlefield
+0x3767e0	?assign@?$t_cached_ptr@Vt_bitmap_layer@@@@AAEXPAVt_bitmap_layer@@ABVt_cached_ptr_base@@@Z	equal bodies and references; the copy that was kept stands in battlefield
 0x3767e0	?assign@?$t_cached_ptr@Vt_font@@@@AAEXPAVt_font@@ABVt_cached_ptr_base@@@Z	equal bodies and references; the copy that was kept stands in battlefield
 0x3767e0	?assign@?$t_cached_ptr@Vt_metatile_texture@@@@AAEXPAVt_metatile_texture@@ABVt_cached_ptr_base@@@Z	equal bodies and references; the copy that was kept stands in main_menu
 0x3767e0	?assign@?$t_cached_ptr@Vt_scrollbar_bitmaps@@@@AAEXPAVt_scrollbar_bitmaps@@ABVt_cached_ptr_base@@@Z	equal bodies and references; the copy that was kept stands in battlefield

@@ -2,13 +2,20 @@
 
 #include "basic_dialog.h"
 
+#include "artifact.h"
+#include "artifact_icon.h"
 #include "bitmap_group_cache.h"
 #include "bitmap_group_window.h"
 #include "bitmap_layer_cache_window.h"
 #include "button_cache.h"
+#include "creature.h"
+#include "creature_array.h"
+#include "creature_rings.h"
+#include "creature_traits.h"
 #include "dialog_box_cache.h"
 #include "external_string.h"
 #include "format_string.h"
+#include "hero.h"
 #include "interface_help.h"
 #include "key_event.h"
 #include "luck_icon_window.h"
@@ -17,6 +24,10 @@
 #include "material_keywords.h"
 #include "material_names.h"
 #include "morale_icon_window.h"
+#include "skill_icon.h"
+#include "skill_properties.h"
+#include "spell_icon_window.h"
+#include "spell_properties.h"
 #include "standard_fonts.h"
 
 #include "va.h"
@@ -557,6 +568,51 @@ void t_basic_dialog::add_experience(int amount)
 DATA(0x00aa0cd8)
 t_bitmap_group_cache k_stat_icons_44("icons.stats.44");
 
+VA(0x0055a850, 0x667)
+void t_basic_dialog::add_experience(int experience, t_hero* hero)
+{
+	std::string                  text;
+	t_cached_ptr<t_bitmap_layer> portrait;
+	t_counted_ptr<t_window>      portrait_window;
+	t_cached_ptr<t_bitmap_group> rings;
+	t_screen_point               portrait_origin;
+	t_pixel_24                   color(0, 0, 0);
+	t_cached_ptr<t_font>         font = get_font(18);
+	t_screen_rect                rect(0, 0, 0, 0);
+	t_screen_point               icon_origin;
+	t_window*                    window = new t_window(rect, k_invisible, this);
+
+	portrait = hero->get_portrait(52, false);
+	portrait_window = new t_bitmap_layer_cache_window(portrait, t_screen_point(0, 0), window, false);
+	rings = g_creature_rings.get();
+
+	t_bitmap_layer const* border = rings->find("drag_border");
+
+	portrait_origin = rings->find("portrait")->get_rect().top_left();
+
+	t_bitmap_group_window* border_window
+		= new t_bitmap_group_window(rings, -portrait_origin, "drag_border", window);
+
+	border_window->set_size_from_frame();
+
+	t_cached_ptr<t_bitmap_group> icons;
+	t_screen_rect                unknown;
+
+	icons = k_stat_icons_44.get();
+	rect = icons->find("experience")->get_rect();
+	icon_origin = -rect.top_left();
+	icon_origin.x += border_window->get_screen_rect().left;
+	icon_origin.x += (border->get_width() - rect.width()) / 2;
+	icon_origin.y += border->get_height() + 5;
+
+	border_window = new t_bitmap_group_window(icons, icon_origin, "experience", window);
+
+	border_window->set_size_from_frame();
+	window->set_size_from_children();
+	text = format_string("%+d", experience);
+	add_display_window(window, text);
+}
+
 VA(0x0055aec0, 0x241)
 void t_basic_dialog::add_experience_icon()
 {
@@ -669,6 +725,166 @@ VA(0x0055c200, 0xfb)
 void t_basic_dialog::add_hit_points(int amount, bool is_percentage)
 {
 	add_statistic("hit_points", amount, k_text_hit_points, is_percentage);
+}
+
+VA(0x0055c300, 0x448)
+void t_basic_dialog::add_artifact(t_artifact const& artifact, int count, bool show_frame)
+{
+	t_counted_ptr<t_window> icon;
+	std::string             name;
+
+	if (count == 1)
+		name = artifact.get_name(false);
+	else
+		name = format_string("%s (%i)", artifact.get_name(false).c_str(), count);
+	if (!show_frame)
+	{
+		icon = new t_artifact_icon(artifact, t_screen_point(0, 0), this);
+		add_display_window(icon, name);
+		return;
+	}
+
+	t_cached_ptr<t_bitmap_group> frames = k_frame_52.get();
+	t_screen_rect                rect(0, 0, 52, 52);
+	t_window*                    window = new t_window(rect, k_invisible, this);
+	t_screen_rect                icon_rect = frames->find("icon")->get_rect();
+
+	icon = new t_artifact_icon(artifact, icon_rect.top_left(), window);
+
+	int                   width = icon->get_width();
+	int                   height = icon->get_height();
+	t_bitmap_layer const* released = frames->find("released");
+	t_window*             frame = new t_bitmap_layer_window(released, t_screen_point(0, 0), window, true);
+
+	window->set_size_from_children();
+
+	t_screen_point origin((icon_rect.width() - width) / 2, (icon_rect.height() - height) / 2);
+
+	origin += icon_rect.top_left();
+	icon->move(origin);
+	add_display_window(window, name);
+}
+
+VA(0x0055c750, 0x340)
+void t_basic_dialog::add_skill(t_skill const& skill, bool show_frame)
+{
+	t_screen_rect rect(0, 0, 52, 52);
+
+	if (!show_frame)
+	{
+		t_window* window = new t_skill_icon(skill, rect, this);
+
+		add_display_window(window, get_name(skill));
+		return;
+	}
+
+	t_cached_ptr<t_bitmap_group> frames = k_frame_52.get();
+	t_window*                    window = new t_window(rect, k_invisible, this);
+	t_screen_point               origin = frames->find("icon")->get_rect().top_left();
+	t_window*             icon = new t_skill_icon(skill, rect + origin, window);
+	t_bitmap_layer const* released = frames->find("released");
+	t_window*             frame = new t_bitmap_layer_window(released, t_screen_point(0, 0), window, true);
+
+	window->set_size_from_children();
+	add_display_window(window, get_name(skill));
+}
+
+VA(0x0055ca90, 0xe5)
+void t_basic_dialog::add_creature_icon(t_creature_type type, std::string const& text, std::string const& help_text)
+{
+	t_creature creature(type, 1);
+
+	add_creature_icon(creature, text, help_text);
+}
+
+VA(0x0055cb80, 0x306)
+void t_basic_dialog::add_creature_icon(t_creature_stack const& stack, std::string const& text,
+                                       std::string const& help_text)
+{
+	t_cached_ptr<t_bitmap_group> rings = g_creature_rings.get();
+	t_screen_point               origin;
+	t_window*                    window = new t_window(t_screen_rect(0, 0, 0, 0), k_invisible, this);
+
+	origin = rings->find("portrait")->get_rect().top_left();
+
+	t_window* portrait_window = new t_bitmap_layer_cache_window(stack.get_portrait(52, false), origin, window, false);
+
+	if (!help_text.empty())
+		portrait_window->set_help_balloon_text(help_text);
+
+	t_bitmap_group_window* border_window
+		= new t_bitmap_group_window(rings, t_screen_point(0, 0), "drag_border", window);
+
+	border_window->set_size_from_frame();
+	window->set_size_from_children();
+	add_display_window(window, text);
+}
+
+VA(0x0055ce90, 0x38d)
+void t_basic_dialog::add_creature(t_creature_stack const& stack, bool show_approximate_number)
+{
+	std::string help_text;
+	std::string text;
+
+	help_text = stack.get_name(false, -1);
+	text = help_text;
+	if (stack.get_creature() != 0)
+	{
+		if (show_approximate_number)
+		{
+			help_text = get_army_size_name(stack.get_number(), k_article_indefinite) + " " + stack.get_name(false, 2);
+			text = get_army_size_name(stack.get_number(), k_article_none);
+			help_text[0] = toupper(help_text[0]);
+			text[0] = toupper(text[0]);
+		}
+		else
+		{
+			text = format_string("%i", stack.get_number());
+			help_text = text + " " + help_text;
+		}
+	}
+	add_creature_icon(stack, text, help_text);
+}
+
+VA(0x0055d220, 0xe3)
+void t_basic_dialog::add_creature(t_creature_type type, int count, bool show_approximate_number)
+{
+	t_creature creature(type, count);
+
+	add_creature(creature, show_approximate_number);
+}
+
+VA(0x0055d310, 0x3d)
+void t_basic_dialog::add_creatures(t_creature_array const& creatures, bool show_approximate_number)
+{
+	for (int i = 0; i < t_creature_array::k_size; i++)
+	{
+		if (creatures[i].get_number() > 0)
+			add_creature(creatures[i], show_approximate_number);
+	}
+}
+
+VA(0x0055d350, 0x329)
+void t_basic_dialog::add_spell(t_spell spell, bool show_frame)
+{
+	if (!show_frame)
+	{
+		t_window* window = new t_spell_icon_window(spell, t_screen_rect(0, 0, 52, 52), this);
+
+		add_display_window(window, get_spell_name(spell));
+		return;
+	}
+
+	t_cached_ptr<t_bitmap_group> frames = k_frame_52.get();
+	t_screen_rect                rect(0, 0, 52, 52);
+	t_window*                    window = new t_window(rect, k_invisible, this);
+	t_screen_point               origin = frames->find("icon")->get_rect().top_left();
+	t_window*             icon = new t_spell_icon_window(spell, rect + origin, window);
+	t_bitmap_layer const* released = frames->find("released");
+	t_window*             frame = new t_bitmap_layer_window(released, t_screen_point(0, 0), window, true);
+
+	window->set_size_from_children();
+	add_display_window(window, get_spell_name(spell));
 }
 
 VA(0x0055d680, 0xe3)

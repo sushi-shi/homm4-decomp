@@ -182,6 +182,10 @@ public:
 
 	// The pointer is 0 if the data cannot be made.
 	t_cached_ptr<t_type> get(t_progress_handler* handler = 0) const;
+	int                  get_load_cost() const // what get() adds to the progress of the handler
+	{
+		return m_cache->get_load_cost();
+	}
 
 	bool operator==(t_abstract_cache const& other) const
 	{

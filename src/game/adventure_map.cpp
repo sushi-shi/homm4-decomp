@@ -596,22 +596,21 @@ void t_adventure_map::initialize()
 VA(0x004cdf40, 0xe6)
 float t_adventure_map::get_percent_explored(int team) const
 {
-	int tile_count = 0;
-	int explored_count = 0;
-	int level = get_num_levels();
+	t_level_map_point_2d point;
+	int                  tile_count = 0;
+	int                  explored_count = 0;
 
-	while (level--)
+	point.level = get_num_levels();
+	while (point.level--)
 	{
-		int row = get_size();
-
-		while (row--)
+		point.row = get_size();
+		while (point.row--)
 		{
-			int column = m_tiles.get_row_end(row);
-
-			while (column-- > m_tiles.get_row_start(row))
+			point.column = m_tiles.get_row_end(point.row);
+			while (point.column-- > m_tiles.get_row_start(point.row))
 			{
 				tile_count++;
-				if (m_tiles.get(t_level_map_point_2d(row, column, level)).get_visibility(team) != 0)
+				if (m_tiles.get(point).get_visibility(team) != 0)
 					explored_count++;
 			}
 		}
@@ -665,7 +664,7 @@ void t_adventure_map::initialize(int size, int level_count, int terrain_random_s
 	m_teleporter_exits.resize(k_gateway_type_count);
 	m_obelisk_completed.reset();
 	m_obelisk_treasures_placed.reset();
-	m_whirlpools.clear();
+	m_used_names.clear();
 	m_artifact_importance.clear();
 	m_spell_importance.clear();
 	m_unknown_6b4.clear();
@@ -1097,11 +1096,7 @@ bool t_adventure_map::read_player_data_body_from_map(std::streambuf& stream, t_m
 			if (number >= m_players.size())
 				return false;
 			if (get<bool>(stream))
-			{
-				unsigned short max_level = get<unsigned short>(stream);
-
-				m_players[number]->set_max_level(max_level);
-			}
+				m_players[number]->set_max_level(get<unsigned short>(stream));
 			else
 				m_players[number]->clear_max_level();
 			if (header.version < 23)
@@ -3297,11 +3292,10 @@ t_artifact_type t_adventure_map::get_random_artifact(t_artifact_type const* arti
 		}
 	}
 
-	int index = random(count);
-
+	count = random(count);
 	for (i = 0; i < artifact_count; i++)
 	{
-		if (!m_used_artifacts[artifacts[i]] && --index < 0)
+		if (!m_used_artifacts[artifacts[i]] && --count < 0)
 			break;
 	}
 	m_used_artifacts.set(artifacts[i]);

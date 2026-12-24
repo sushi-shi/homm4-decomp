@@ -17,7 +17,7 @@ namespace
 	typedef t_artifact_effect* (*t_creator)();
 
 	DATA(0x00a559c0)
-	t_creator const k_creators[] = {
+	t_creator k_create_funcs[] = {
 		t_effect<t_movement, k_artifact_effect_movement>::create,
 		t_effect<t_aligned_bonus_base, k_artifact_effect_aligned_bonus>::create,
 		t_effect<t_combat, k_artifact_effect_unknown_2>::create,
@@ -79,29 +79,30 @@ namespace
 		t_effect<t_cast_once_in_combat_base, k_artifact_effect_cast_once_in_combat>::create,
 		t_effect<t_combined_effect, k_artifact_effect_combined>::create,
 	};
-	int const k_creator_count = sizeof(k_creators) / sizeof(k_creators[0]);
+	int const k_creator_count = sizeof(k_create_funcs) / sizeof(k_create_funcs[0]);
+
+	DATA(0x00a9a080)
+	t_creator k_create_table[k_artifact_effect_type_count];
 }
 
 VA(0x005487e0, 0xbd)
 t_counted_ptr<t_artifact_effect> create_effect(t_artifact_effect_type type)
 {
-	DATA(0x00a9a080)
-	static t_creator creators[k_artifact_effect_type_count];
 	DATA(0x00a9a170)
 	static bool is_ready = false;
 
 	if (!is_ready)
 	{
 		is_ready = true;
-		memset(creators, 0, sizeof(creators));
+		memset(k_create_table, 0, sizeof(k_create_table));
 		for (unsigned int i = 0; i < k_creator_count; i++)
 		{
-			t_counted_ptr<t_artifact_effect> effect = k_creators[i]();
+			t_counted_ptr<t_artifact_effect> effect = k_create_funcs[i]();
 
-			creators[effect->get_effect()] = k_creators[i];
+			k_create_table[effect->get_effect()] = k_create_funcs[i];
 		}
 	}
-	return creators[type]();
+	return k_create_table[type]();
 }
 
 t_artifact_effect::~t_artifact_effect()

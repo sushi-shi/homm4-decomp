@@ -1882,7 +1882,6 @@ rva	kind	unit	name
 0x58bcb8	data	-	??_7t_mana_source@@6B@
 0x58bdf4	data	-	??_8t_mana_source@@7Bt_adventure_object@@@
 0x58be00	data	-	??_8t_mana_source@@7Bt_abstract_stationary_adv_object@@@
-0x58c3a0	data	-	?k_material_value@@3QBHB
 0x58c3dc	data	-	??_7t_material_pile@@6Bt_adv_object_map_info@@@
 0x58c41c	data	-	??_7t_material_pile@@6B@
 0x58c558	data	-	??_8t_material_pile@@7Bt_adventure_object@@@

@@ -21,17 +21,17 @@
 namespace
 {
 	long const k_compression = 3;
-
-	DATA(0x00a50c68)
-	int g_block_size = 200;
 }
 
 namespace t_adventure_event_functions
 {
+	DATA(0x00a50c68)
+	int k_memory_event_buffer_size = 200;
+
 	VA(0x00499020, 0x22d)
 	t_counted_ptr<t_memory_buffer_counted> create_event_buffer(t_adventure_object* object)
 	{
-		t_counted_ptr<t_memory_buffer_counted> buffer = new t_memory_buffer_counted(g_block_size);
+		t_counted_ptr<t_memory_buffer_counted> buffer = new t_memory_buffer_counted(k_memory_event_buffer_size);
 
 		{
 			t_deflate_filter    filter(*buffer, k_compression);
@@ -49,7 +49,7 @@ namespace t_adventure_event_functions
 	VA(0x00499360, 0x205)
 	t_counted_ptr<t_memory_buffer_counted> create_state_cahce_buffer(t_adventure_object* object)
 	{
-		t_counted_ptr<t_memory_buffer_counted> buffer = new t_memory_buffer_counted(g_block_size);
+		t_counted_ptr<t_memory_buffer_counted> buffer = new t_memory_buffer_counted(k_memory_event_buffer_size);
 
 		{
 			t_deflate_filter    filter(*buffer, k_compression);

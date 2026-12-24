@@ -6,6 +6,7 @@
                         -->  config/symbols/data.tsv        vftables, RTTI records, data
                         -->  config/symbols/units.tsv       the debug map's objects in link order
                         -->  config/symbols/shapes.tsv      sizes and calls of the debug build's functions
+                        -->  config/symbols/variables.tsv   variables of the debug build, and the texts of its asserts
 
 DIR is read with `git show`, so uncommitted work there cannot slip in, and no
 other module knows it exists. A wrong name is corrected there and imported
@@ -67,6 +68,30 @@ def shapes(symbols: list[dict[str, str]], fixups: list[int]) -> list[tuple[str, 
     return found
 
 
+def text(name: str) -> str:
+    """The characters of a literal, from its name `??_C@_0L@DDCE@width?5?$DO?50?$AA@`. The compiler cuts it after 32."""
+    body = re.sub(r"\?\$([A-P])([A-P])", lambda match: chr((ord(match[1]) - 65) * 16 + ord(match[2]) - 65),
+                  re.match(r"\?\?_C@_[01]\w*?@(?:\w+@)?(.*)@$", name)[1])
+    body = re.sub(r"\?(\d)", lambda match: ",/\\:. \n\t'-"[int(match[1])], body)
+    return body.removesuffix("\0") if body.endswith("\0") else body + "..."
+
+
+def variables(symbols: list[dict[str, str]]) -> list[tuple[str, str, str, str]]:
+    """The rows of variables.tsv, in the order of the debug build. The one literal of an assert has no other reader, so a
+    comparison among the texts is its condition."""
+    found = []
+    for row in sorted(symbols, key=lambda row: int(row["rva"], 16)):
+        name = row["mangled"]
+        if row["kind"] == "func" or row["lib"] not in OWN:
+            continue
+        if name.startswith("??_C@"):
+            if re.search(r"[=<>!]=|[<>]|^!|\)", words := text(name)) and re.search(r"[a-z]{3}", words) and "%" not in words:
+                found.append((unit(row["obj"]), "assert", f"{int(row['size'], 16):#x}", words))
+        elif re.match(r"\?[a-zA-Z].*@@[0-4]", name) and "@std@@2" not in name:
+            found.append((unit(row["obj"]), "variable", f"{int(row['size'], 16):#x}", name))
+    return found
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="homm4 import-symbols", description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -120,11 +145,16 @@ def main(argv: list[str] | None = None) -> int:
               banner + "\n\nThe game's functions of the debug build, by address. An inline function stands once, under the first"
               "\nobject that holds it. size: up to the next function, padding included. calls: the offsets of the"
               "\nrelative fields, hexadecimal.")
+    data_names = variables(rows["symbols/symbols.tsv"])
+    tsv.write(tables.SYMBOLS / "variables.tsv", ["unit", "kind", "size", "name"], data_names,
+              banner + "\n\nThe game's variables of the debug build, by address, and the conditions of the asserts in its headers."
+              "\nA condition is cut after 32 characters and ends with `...` then. size: up to the next symbol.")
     for what, table in (("tiers", 0), ("kinds", 1)):
         count = Counter(row[table] for row in found.values())
         print(f"[import-symbols] {len(found):,} functions, {what}: "
               + ", ".join(f"{number:,} {key}" for key, number in sorted(count.items())))
-    print(f"[import-symbols] {len(named):,} data names, {len(objects)} objects, {len(debug):,} shapes of the debug build, "
+    print(f"[import-symbols] {len(named):,} data names, {len(objects)} objects, {len(debug):,} shapes and "
+          f"{len(data_names):,} variables and asserts of the debug build, "
           f"from {commit[:12]}")
     return 0
 

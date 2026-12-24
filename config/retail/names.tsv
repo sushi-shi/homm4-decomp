@@ -243,7 +243,16 @@ rva	kind	unit	name
 0x57036c	data	-	?_C@?1??_Nullstr@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAPBDXZ@4DB
 0x570648	data	-	__real@8@00000000000000000000
 0x5709d8	data	-	?k_subtype_count_array@?1??get_terrain_subtype_count@@YAHW4t_terrain_type@@@Z@4QBHB
+0x570c88	data	-	??_7t_owned_adv_object@@6Bt_adv_object_map_info@@@
+0x570cc8	data	-	??_7t_owned_adv_object@@6B@
+0x570e4c	data	-	??_8t_abstract_town@@7B@
+0x570e54	data	-	??_8t_abstract_town@@7Bt_adventure_object@@@
+0x570e60	data	-	??_8t_abstract_town@@7Bt_abstract_stationary_adv_object@@@
 0x570e6c	data	-	__real@4@00000000000000000000
+0x570e74	data	-	??_7t_stationary_adventure_object@@6Bt_adv_object_map_info@@@
+0x570eb4	data	-	??_7t_stationary_adventure_object@@6B@
+0x570ff0	data	-	??_8t_stationary_adventure_object@@7Bt_adventure_object@@@
+0x570ffc	data	-	??_8t_stationary_adventure_object@@7Bt_abstract_stationary_adv_object@@@
 0x5736c4	data	hero	??_7t_read_failure_no_message@t_adventure_map@@6B@
 0x578df4	data	-	??_8?$basic_ofstream@DU?$char_traits@D@std@@@std@@7B@
 0x578e14	data	-	__real@4@3fff8000000000000000
@@ -318,6 +327,7 @@ rva	kind	unit	name
 0x5cf238	data	-	__TI2?AVt_streambuf_read_failure@@
 0x5cf2b0	data	-	__TI2?AVt_streambuf_write_failure@@
 0x5d0218	data	-	__TI3?AVout_of_range@std@@
+0x5d0290	data	-	__TI2?AVlogic_error@std@@
 0x5d2f68	data	-	__TI2?AVt_read_failure_no_message@t_adventure_map@@
 0x5e46b8	data	-	__TI3?AV?$t_constructor_failure@V?$t_dib_section@G@@Vruntime_error@std@@@@
 0x6016e0	data	-	__TI3?AV?$t_constructor_failure@Vt_deflate_filter@@Vruntime_error@std@@@@
@@ -349,6 +359,9 @@ rva	kind	unit	name
 0x688d10	data	inftrees	_fixed_td
 0x688f00	data	-	_inflate_mask
 0x68d738	data	-	??_C@_00A@?$AA@
+0x68da28	data	abstract_town	_k_tile_size
+0x68da30	data	-	?_Nilrefs@?$_Tree@PAVt_hero@@PAV1@U_Kfn@?$set@PAVt_hero@@U?$less@PAVt_hero@@@std@@V?$allocator@PAVt_hero@@@3@@std@@U?$less@PAVt_hero@@@4@V?$allocator@PAVt_hero@@@4@@std@@1IA
+0x68da34	data	-	?_Nil@?$_Tree@PAVt_hero@@PAV1@U_Kfn@?$set@PAVt_hero@@U?$less@PAVt_hero@@@std@@V?$allocator@PAVt_hero@@@3@@std@@U?$less@PAVt_hero@@@4@V?$allocator@PAVt_hero@@@4@@std@@1PAU_Node@12@A
 0x68da50	data	-	?_Nilrefs@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HUt_string_insensitive_less@@V?$allocator@H@2@@2@Ut_string_insensitive_less@@V?$allocator@H@2@@std@@1IA
 0x68da54	data	-	?_Nil@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HUt_string_insensitive_less@@V?$allocator@H@2@@2@Ut_string_insensitive_less@@V?$allocator@H@2@@std@@1PAU_Node@12@A
 0x68da58	data	-	??_B?1???g_default_body_ref@?$t_copy_on_write_ptr@Vt_impl@t_actor_sequence_24@@@@$E@@9@51
@@ -674,6 +687,7 @@ rva	kind	unit	name
 0x6d417a	data	-	??_B?1???id@?$codecvt@DDH@std@@$D@@9@51
 0x6d41e0	data	-	??_B?1???g_default_body_ref@?$t_copy_on_write_ptr@Vt_impl@t_actor_sequence_24@@@@$D@@9@51
 0x6d41e4	data	-	?g_default_body_ref@?$t_copy_on_write_ptr@Vt_impl@t_actor_sequence_24@@@@0V?$t_default_body_ref@Vt_impl@t_actor_sequence_24@@@copy_on_write_ptr_details@@A
+0x6d41e8	data	-	?g_default_body_ref@?$t_copy_on_write_ptr@V?$vector@Vt_shroud_transition@@V?$allocator@Vt_shroud_transition@@@std@@@std@@@@0V?$t_default_body_ref@V?$vector@Vt_shroud_transition@@V?$allocator@Vt_shroud_transition@@@std@@@std@@@copy_on_write_ptr_details@@A
 0x6d41ec	data	-	??_B?1???g_default_body_ref@?$t_copy_on_write_ptr@V?$vector@Vt_shroud_transition@@$D@@9@51
 0x6d4200	data	-	?g_factory_ptr_table@?$t_expression_type_details@Vt_abstract_script_boolean_expression@@@?%C:\Work\game\abstract_script_expression.cpp183311773@@0PAPBV?$t_abstract_script_expression_factory@Vt_abstract_script_boolean_expression@@@@A
 0x6d4260	data	-	?g_factory_ptr_table@?$t_expression_type_details@Vt_abstract_script_numeric_expression@@@?%C:\Work\game\abstract_script_expression.cpp183311773@@0PAPBV?$t_abstract_script_expression_factory@Vt_abstract_script_numeric_expression@@@@A

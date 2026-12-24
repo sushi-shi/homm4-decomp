@@ -84,6 +84,7 @@ public:
 		m_default_heroes.use(biography_id, portrait_id);
 	}
 	int             get_or_add_player_number(t_player_color color);
+	std::string     get_random_name(t_qualified_adv_object_type const& type); // for an object of the type
 	int             get_player_number(t_player_color color) const; // less than 0 if nobody plays the color
 	bool            get_boolean_script_variable(std::string const& name, bool& value) const;
 	t_adventure_map_window* get_map_window() const;

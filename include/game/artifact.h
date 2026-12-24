@@ -55,7 +55,7 @@ public:
 	bool read(std::streambuf& stream);
 	bool write(std::streambuf& stream) const;
 
-	void set_effects(t_artifact_effect_list const& effects); // inline in the debug build
+	void set_effects(t_artifact_effect_list const& effects); // Evidence: inline in the debug build
 	void set_help_text(std::string text)
 	{
 		m_help_text = text;

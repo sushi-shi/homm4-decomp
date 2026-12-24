@@ -156,7 +156,7 @@ static t_artifact_properties const& get_properties(t_artifact_type artifact)
 			properties.file = k_file_none;
 			properties.level = k_artifact_level_count;
 			properties.cost = 0;
-			properties.slot = t_artifact_slot(-1);
+			properties.slot = k_artifact_slot_none;
 			properties.is_cut = false;
 			properties.expansion = 0;
 		}

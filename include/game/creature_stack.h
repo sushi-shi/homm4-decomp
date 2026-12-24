@@ -52,7 +52,7 @@ public:
 	t_creature_stack();
 	virtual ~t_creature_stack();
 
-	virtual bool                                       add(t_artifact const& artifact, bool unknown);
+	virtual bool                                       add(t_artifact const& artifact, bool equip_it);
 	virtual bool                                       add_to_backpack(t_artifact const& artifact, int index);
 	virtual float                                      ai_value() const;
 	virtual float                                      ai_value(t_creature_array const* army) const;
@@ -108,7 +108,7 @@ public:
 	virtual int                                        get_speed(t_creature_array const& army) const;
 	virtual t_skill_mastery                            get_stealth_level() const;
 	virtual t_missile_type                             get_missile_type() const;
-	virtual std::string                                get_name(bool capitalize, int count) const;
+	virtual std::string                                get_name(bool with_article, int count) const;
 	virtual int                                        get_number() const;
 	virtual t_cached_ptr<t_bitmap_layer>               get_portrait(int size, bool living) const;
 	virtual int                                        get_shots() const;
@@ -133,7 +133,7 @@ public:
 	virtual void                                       learn_spells(t_town const* town);
 	virtual void                                       on_begin_turn(t_player* player, t_creature_array* army);
 	virtual void                                       on_end_turn(t_player* player, t_creature_array* army);
-	virtual bool                                       preplacement(t_adventure_map& map, int player_number, t_player* player);
+	virtual bool                                       preplacement(t_adventure_map& map, int pass, t_player* player);
 	virtual void                                       process_new_day(t_player* player, bool in_town, t_creature_array* army, int day);
 	virtual bool                                       read(std::streambuf& stream);
 	virtual bool                                       read_from_map(std::streambuf& stream);
@@ -201,7 +201,7 @@ protected:
 class t_stack_with_backpack : public t_creature_stack
 {
 public:
-	virtual bool            add(t_artifact const& artifact, bool unknown);
+	virtual bool            add(t_artifact const& artifact, bool equip_it);
 	virtual bool            add_to_backpack(t_artifact const& artifact, int index);
 	virtual int             get_army_move_cost(t_terrain_type terrain) const;
 	virtual int             get_backpack_count() const

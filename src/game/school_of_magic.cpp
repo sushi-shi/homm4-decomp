@@ -27,7 +27,6 @@
 namespace
 {
 	int const k_price = 2000;
-	int const k_primary_skill_limit = 5;
 	int const k_school_of_magic_subtype = 2;
 	int const k_school_of_war_subtype = 3;
 	int const k_map_version = 1;

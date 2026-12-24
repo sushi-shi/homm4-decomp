@@ -45,7 +45,7 @@ public:
 	virtual ~t_micro_map_window();
 
 	virtual void paint(t_paint_surface& surface);
-	void         set_renderer(t_micro_map_renderer* renderer);
+	void         set_renderer(t_micro_map_renderer* new_renderer);
 
 private:
 	friend class t_micro_map_renderer;

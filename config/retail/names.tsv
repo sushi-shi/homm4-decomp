@@ -3455,8 +3455,8 @@ rva	kind	unit	name
 0x6d354c	data	-	?id@?$codecvt@DDH@std@@2V0locale@2@A
 0x6d3558	data	-	?id@?$numpunct@D@std@@2V0locale@2@A
 0x6d355c	data	-	?id@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@2V0locale@2@A
-0x6d3a78	data	transition_calculator	?types@?1??get_evaluation_type_count@t_terrain_transition_traits@?%C:\Work\game\transition_calculator.cpp62883336@@SAHXZ@4ABV?$vector@Vt_full_terrain_type@@V?$allocator@Vt_full_terrain_type@@@std@@@std@@B
-0x6d3a80	data	transition_calculator	?types@?1??get_evaluation_type@t_terrain_transition_traits@?%C:\Work\game\transition_calculator.cpp62883336@@SA?AVt_full_terrain_type@@H@Z@4ABV?$vector@Vt_full_terrain_type@@V?$allocator@Vt_full_terrain_type@@@std@@@std@@B
+0x6d3a78	data	transition_calculator	?k_type_vector@?1??get_evaluation_type_count@t_terrain_transition_traits@?%C:\Work\game\transition_calculator.cpp62883336@@SAHXZ@4ABV?$vector@Vt_full_terrain_type@@V?$allocator@Vt_full_terrain_type@@@std@@@std@@B
+0x6d3a80	data	transition_calculator	?k_type_vector@?1??get_evaluation_type@t_terrain_transition_traits@?%C:\Work\game\transition_calculator.cpp62883336@@SA?AVt_full_terrain_type@@H@Z@4ABV?$vector@Vt_full_terrain_type@@V?$allocator@Vt_full_terrain_type@@@std@@@std@@B
 0x6d3a84	data	terrain	??_B?1??get_rock_terrain_type_properties@?%C:\Work\game\terrain.cpp1032423120@@YAABUt_terrain_type_properties_base@1@W4t_rock_terrain_type@@@Z@51
 0x6d3a85	data	terrain	??_B?1??get_road_type_properties@?%C:\Work\game\terrain.cpp1032423120@@YAABUt_terrain_type_properties_base@1@W4t_road_type@@@Z@51
 0x6d3a86	data	terrain	??_B?1??get_terrain_type_properties@?%C:\Work\game\terrain.cpp1032423120@@YAABUt_terrain_type_properties@1@W4t_terrain_type@@@Z@51

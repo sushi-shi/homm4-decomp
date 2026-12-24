@@ -300,7 +300,8 @@ float t_adv_shrine::ai_value(t_adventure_ai const& ai, t_creature_array const& a
 
 	if (m_visited[player])
 	{
-		// Retail bug: this sum is lost, so the computer sees no value in a shrine whose spell it knows.
+		// Retail bug: this sum is lost, so a computer player sees no value in a shrine that it has visited, even if a hero
+		// could still learn the spell there.
 		float value = 0;
 
 		for (i = 0; i < t_creature_array::k_size; i++)

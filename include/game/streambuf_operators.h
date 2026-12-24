@@ -23,12 +23,12 @@ public:
 // Both return the number of bytes that were read or written.
 inline int read(std::streambuf& stream, void* data, int size)
 {
-	return stream.sgetn((char*)data, size);
+	return stream.sgetn(static_cast<char*>(data), size);
 }
 
 inline int write(std::streambuf& stream, void const* data, int size)
 {
-	return stream.sputn((char const*)data, size);
+	return stream.sputn(static_cast<char const*>(data), size);
 }
 
 template <class t_type>

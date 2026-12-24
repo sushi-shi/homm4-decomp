@@ -21,8 +21,8 @@ public:
 	virtual bool write(std::streambuf& stream) const;
 
 private:
-	bool m_is_empty;  // until a week is over
-	int  m_day_count; // since then
+	bool m_is_empty;  // a player has hired the hero, and the next one has not come yet
+	int  m_day_count; // since the last hero came
 };
 
 #endif

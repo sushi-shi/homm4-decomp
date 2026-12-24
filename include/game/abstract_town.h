@@ -20,8 +20,10 @@
 #include "town_image_level.h"
 #include "town_type.h"
 
-// The scripts of a town that something other than time starts. The names are ours, from the functions of the town that
-// start them: army_attacks_town, captured, on_combat_end and army_visits_town.
+// The scripts of a town that something other than time starts.
+//
+// Evidence: the names are ours, from the functions of the town that start them: army_attacks_town, captured, on_combat_end
+// and army_visits_town.
 enum t_town_scriptable_event
 {
 	k_town_event_attacked,
@@ -91,7 +93,7 @@ public:
 	virtual void                                initialize(t_adventure_map& map);
 	virtual bool                                is_deleted_by_deletion_marker() const;
 	virtual void                                on_adventure_map_destruction();
-	virtual bool                                preplacement(t_adventure_map& map, int player_number);
+	virtual bool                                preplacement(t_adventure_map& map, int pass);
 	virtual bool read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version);
 	virtual void read_postplacement(t_adventure_map& map);
 	virtual void set_owner(int player_number);

@@ -5,14 +5,10 @@
 #include "abstract_resource_cache.h"
 #include "abstract_resource_file.h"
 #include "mp3_stream.h"
-#include "resource_traits.h"
 #include "shared_ptr.h"
 #include "streambuf_operators.h"
 #include "va.h"
 #include "wave_stream.h"
-
-DATA(0x00994708)
-char const t_resource_traits<t_sound>::prefix[] = "sound";
 
 namespace
 {

@@ -256,11 +256,11 @@ int t_abstract_combat_creature::get_magic_resistance(t_spell spell) const
 }
 
 VA(0x0040cba0, 0x32)
-std::string t_abstract_combat_creature::get_name(bool capitalize, int count) const
+std::string t_abstract_combat_creature::get_name(bool with_article, int count) const
 {
 	if (count < 0)
 		count = m_number;
-	return m_creature_stack->get_name(capitalize, count);
+	return m_creature_stack->get_name(with_article, count);
 }
 
 VA(0x0040cbe0, 0x4)

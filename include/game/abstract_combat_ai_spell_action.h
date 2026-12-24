@@ -78,6 +78,11 @@ inline int get_approximate_lifespan(t_battlefield& battlefield, t_combat_creatur
 	return battlefield.get_data_cache().get_approximate_lifespan(creature);
 }
 
+inline int get_approximate_losses(t_battlefield& battlefield, t_combat_creature const& creature)
+{
+	return battlefield.get_data_cache().get_approximate_losses(creature);
+}
+
 inline int get_approximate_battle_length(t_battlefield& battlefield)
 {
 	return battlefield.get_data_cache().get_approximate_battle_length();

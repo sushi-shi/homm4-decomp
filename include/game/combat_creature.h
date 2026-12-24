@@ -224,7 +224,10 @@ public:
 	                                              t_wall_bonus wall_bonus) const;
 	void                     animate_death(bool show, t_combat_action_message const& message);
 	void                     append_handler(t_handler_1<t_combat_creature&> handler);
-	void                     apply_damage(bool show);
+	void                     apply_damage(bool show)
+	{
+		apply_damage(m_battlefield, show);
+	}
 	bool                     can_use_rebirth() const;
 	void                     change_active_spell_effect();
 	void                     change_morale(int amount);

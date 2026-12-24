@@ -10,7 +10,8 @@ public:
 	t_chain_lightning(t_battlefield& battlefield, t_spell spell);
 
 	virtual double ai_weight(t_combat_creature const& target) const;
-	virtual bool   cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power, bool mirrored);
+	virtual bool   cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power,
+	                       bool mirrored);
 	virtual double get_cancel_weight(t_combat_creature const& target) const;
 };
 

@@ -2069,3 +2069,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "chain_lightning"
 source = "src/game/chain_lightning.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "mass_spell"
+source = "src/game/mass_spell.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

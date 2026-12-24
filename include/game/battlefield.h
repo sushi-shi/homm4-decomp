@@ -291,6 +291,7 @@ public:
 	void                                invalidate(t_abstract_combat_object& object) const;
 	bool                                is_computer_controlled(bool defender) const;
 	bool                                is_computer_controlled(t_combat_creature const& creature) const;
+	bool                                is_sanctuary_blocked(bool defender) const; // it was cast too short ago
 	bool                                is_sea_battle() const
 	{
 		return m_is_sea_battle;
@@ -349,6 +350,7 @@ public:
 	}
 	void                                resolve_attacks();
 	void                                right_click(t_screen_point const& point);
+	void                                sanctuary_cast(bool defender);
 	void                                sanctuary_ended(bool defender);
 	void                                set_creature_drawing_order(t_combat_creature& creature);
 	void                                set_current_action(t_combat_actor& actor, t_combat_actor_action_id action, int frame);

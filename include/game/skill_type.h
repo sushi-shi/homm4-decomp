@@ -18,7 +18,9 @@ enum t_skill_type
 	k_skill_death,
 	k_skill_chaos,
 	k_skill_nature,
-	k_skill_offense,
+	k_primary_skill_count,
+
+	k_skill_offense = k_primary_skill_count,
 	k_skill_defense,
 	k_skill_leadership,
 	k_skill_combat,

@@ -2270,3 +2270,53 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "battlefield"
 source = "src/game/battlefield.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_caravan_view"
+source = "src/game/dialog_caravan_view.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "caravan"
+source = "src/game/caravan.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "caravan_set"
+source = "src/game/caravan_set.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_caravan_creation"
+source = "src/game/dialog_caravan_creation.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_blacksmith"
+source = "src/game/dialog_blacksmith.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_creature_portal"
+source = "src/game/dialog_creature_portal.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_garrison"
+source = "src/game/dialog_garrison.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "army_dialog_base"
+source = "src/game/army_dialog_base.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "army_dialog_garrison"
+source = "src/game/army_dialog_garrison.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "army_dialog"
+source = "src/game/army_dialog.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

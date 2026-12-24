@@ -115,6 +115,10 @@ public:
 	{
 		return m_allowed_spells;
 	}
+	t_caravan_set& get_caravans()
+	{
+		return m_caravans;
+	}
 	t_caravan_set const& get_caravans() const
 	{
 		return m_caravans;
@@ -173,6 +177,7 @@ public:
 	void            set_boolean_script_variable(std::string const& name, bool value);
 	bool            record_set_owner_event(t_owned_adv_object* object, int player_number);
 	bool            record_update_event(t_adventure_object* object, bool unknown);
+	bool            record_update_event(t_caravan* caravan);
 	bool            record_teleport_event(t_adventure_object* object, t_adv_map_point from, t_level_map_point_2d to);
 	// map_number: which of the maps of the campaign it is.
 	void start_event_record();
@@ -229,6 +234,7 @@ public:
 	void            remove(t_army* army);
 	void            remove(t_ownable_garrisonable_adv_object* garrison);
 	void            remove(t_town* town);
+	void            add_caravan(t_counted_ptr<t_caravan> caravan);
 	void            remove_caravan(t_counted_ptr<t_caravan> caravan);
 	// The ones that the fewest mage guilds have.
 	void add_subterranean_gate(t_counted_ptr<t_adv_subterranean_gate> gate);
@@ -269,6 +275,10 @@ public:
 			return 0;
 		return result->second.get();
 	}
+	int get_new_caravan_id()
+	{
+		return m_next_caravan_id++;
+	}
 	t_adventure_tile& get_adv_tile(t_level_map_point_2d const& point)
 	{
 		return m_tiles.get(point);
@@ -297,6 +307,7 @@ public:
 	{
 		return m_is_cheater;
 	}
+	bool is_network() const;
 	void set_cheater(bool is_cheater)
 	{
 		m_is_cheater = is_cheater;
@@ -497,7 +508,8 @@ private:
 	int                                   m_unknown_394; // -1 or 0 to 53, by a use in creature_bank
 	bool                                  m_can_choose_position;
 	bool                                  m_is_multi_scenario;
-	char                                  m_unknown_39a[6];
+	char                                  m_unknown_39a[2];
+	int                                   m_next_caravan_id;
 	t_creature_type                       m_next_month_creature; // the wandering armies of the next month
 	char                                  m_unknown_3a4[0xa0];
 	int                                   m_obelisk_counts[k_obelisk_color_count]; // on the map

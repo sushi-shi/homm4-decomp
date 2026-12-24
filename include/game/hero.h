@@ -179,7 +179,7 @@ public:
 	bool equip(t_artifact const& artifact, t_artifact_slot slot);
 	void execute_script(t_hero_scriptable_event event, t_script_context_hero const& context);
 	std::string get_accusative_pronoun() const;
-	std::string const& get_biography() const
+	std::string get_biography() const
 	{
 		return m_biography;
 	}

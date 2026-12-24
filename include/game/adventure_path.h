@@ -19,13 +19,16 @@ struct t_adventure_path_data
 		memset(this, 0, sizeof(*this));
 	}
 
-	unsigned             unknown_0 : 8;
+	unsigned             visited : 1; // the search has found a way to it
+	unsigned             unknown_1 : 5;
+	unsigned             blocked_by_enemy : 1;
+	unsigned             unknown_7 : 1;
 	unsigned             enemy_near : 1; // an army that comes here can be attacked
 	unsigned             unknown_9 : 23;
 	char                 m_unknown_4[0x14];
 	t_level_map_point_2d m_unknown_18;
 	char                 m_unknown_24[4];
-	int                  move_cost; // from the start to this cell
+	unsigned int         move_cost; // from the start to this cell
 	int                  unknown_2c;
 	int                  unknown_30; // a ship can only be boarded where it is 0
 	char                 m_unknown_34[8];

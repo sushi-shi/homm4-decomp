@@ -1,6 +1,6 @@
 // A dwelling of creatures on the adventure map. Creatures guard it until a player takes it.
 //
-// Evidence: the debug map has the class.
+// Evidence: only what the players and the dialog for the caravans use is described.
 #ifndef ADV_DWELLING_H
 #define ADV_DWELLING_H
 

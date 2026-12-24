@@ -92,6 +92,7 @@ class t_adventure_object : virtual public t_abstract_adv_object, virtual public 
                        public t_counted_object, public t_adventure_object_memory_cache_refrence
 {
 public:
+	t_adventure_object();
 	virtual ~t_adventure_object();
 
 	virtual std::auto_ptr<t_abstract_adv_object> clone() const;

@@ -1413,3 +1413,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "obelisk_reward"
 source = "src/game/obelisk_reward.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "object_registration"
+source = "src/game/object_registration.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

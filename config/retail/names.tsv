@@ -247,6 +247,10 @@ rva	kind	unit	name
 0x570648	data	-	__real@8@00000000000000000000
 0x5709d8	data	-	?k_subtype_count_array@?1??get_terrain_subtype_count@@YAHW4t_terrain_type@@@Z@4QBHB
 0x570e6c	data	-	__real@4@00000000000000000000
+0x570e74	data	-	??_7t_stationary_adventure_object@@6Bt_adv_object_map_info@@@
+0x570eb4	data	-	??_7t_stationary_adventure_object@@6B@
+0x570ff0	data	-	??_8t_stationary_adventure_object@@7Bt_adventure_object@@@
+0x570ffc	data	-	??_8t_stationary_adventure_object@@7Bt_abstract_stationary_adv_object@@@
 0x578df4	data	-	??_8?$basic_ofstream@DU?$char_traits@D@std@@@std@@7B@
 0x578e14	data	-	__real@4@3fff8000000000000000
 0x578e40	data	-	__real@4@3ff8a3d70a3d70a3d800

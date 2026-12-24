@@ -7,6 +7,7 @@
 #include "adventure_object.h"
 #include "player_color.h"
 
+class t_adv_object_model;
 class t_qualified_adv_object_type;
 
 class t_abstract_stationary_adv_object : virtual public t_abstract_adv_object
@@ -14,6 +15,8 @@ class t_abstract_stationary_adv_object : virtual public t_abstract_adv_object
 public:
 	t_abstract_stationary_adv_object(std::string const& model_name);
 	virtual ~t_abstract_stationary_adv_object();
+
+	t_adv_object_model const& get_model() const;
 
 	virtual void               accept(t_abstract_adv_object_visitor& visitor);
 	virtual void               accept(t_abstract_adv_object_visitor& visitor) const;
@@ -38,10 +41,16 @@ public:
 	int                                get_major_subtype() const;
 	t_qualified_adv_object_type const& get_type() const;
 
-	virtual bool write_object(std::streambuf& stream) const;
+	virtual t_adv_object_icon_type get_icon_type() const;
+	virtual std::string            get_name() const;
+	virtual int                    get_subimage_depth_offset(int subimage) const;
+	virtual bool                   is_bridge() const;
+	virtual bool                   is_deleted_by_deletion_marker() const;
+	virtual bool                   is_ramp() const;
 	virtual bool read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version);
-	virtual bool is_deleted_by_deletion_marker() const;
+	virtual void right_click(t_mouse_event const& event, t_adventure_frame* frame);
 	virtual bool write(std::streambuf& stream) const;
+	virtual bool write_object(std::streambuf& stream) const;
 };
 
 class t_owned_adv_object : public t_stationary_adventure_object

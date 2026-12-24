@@ -168,7 +168,7 @@ static double ai_weight_recurse(t_battlefield& battlefield, t_combat_creature co
 VA(0x005c82f0, 0x94)
 double t_chain_lightning::ai_weight(t_combat_creature const& target) const
 {
-	int power = m_caster->get_spell_power(m_cast_spell, -1);
+	int power = m_caster->get_spell_power(m_spell, -1);
 
 	return ai_weight_recurse(m_battlefield, *m_caster, const_cast<t_combat_creature*>(&target), power, t_combat_creature_list());
 }

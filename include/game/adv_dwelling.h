@@ -22,13 +22,26 @@ public:
 	t_adv_dwelling(t_creature_type type, t_player_color color);
 	t_adv_dwelling(std::string const& model_name, t_qualified_adv_object_type const& type);
 
-	int get_creature_count() const
+	enum
 	{
-		return m_population / k_population_unit;
-	}
+		k_population_unit = 14 // the growth of half a day is a whole number
+	};
+
 	t_creature_type get_creature_type() const
 	{
 		return static_cast<t_creature_type>(get_major_subtype());
+	}
+	int get_fractional_population() const
+	{
+		return m_population;
+	}
+	int get_population() const // of whole creatures
+	{
+		return m_population / k_population_unit;
+	}
+	void set_fractional_population(int population)
+	{
+		m_population = population;
 	}
 	void run_recruit_dialog(t_window* parent, t_adventure_frame* frame, t_creature_array& army);
 
@@ -60,11 +73,6 @@ protected:
 	void visit(t_army* army, t_adventure_frame* frame);
 
 private:
-	enum
-	{
-		k_population_unit = 14 // the growth of half a day is a whole number
-	};
-
 	int          m_population;
 	t_bool_array m_visited; // by the players, who then know the creatures
 };

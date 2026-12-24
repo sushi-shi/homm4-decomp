@@ -52,7 +52,7 @@ t_teleport_spell::t_teleport_spell(t_battlefield& battlefield, t_spell spell) : 
 VA(0x0087e840, 0x1b2)
 void t_teleport_spell::cast_and_mirror(t_counted_ptr<t_combat_creature> target, int power)
 {
-	if (m_battlefield.check_resistance(*m_battlefield.get_acting_creature(), *target, m_cast_spell))
+	if (m_battlefield.check_resistance(*m_battlefield.get_acting_creature(), *target, m_spell))
 	{
 		t_handler               handler;
 		t_combat_action_message message(*m_caster, get_action_text(false), k_combat_action_message_priority_2);
@@ -100,10 +100,10 @@ t_mouse_window* t_teleport_spell::mouse_move(t_screen_point const& point, std::s
 		return m_battlefield.get_blocked_cursor();
 	if (!m_path_finder->get_data(cell).can_land)
 	{
-		help_text = replace_spell_keywords(k_text_cannot_fit, *m_caster, m_cast_spell, m_target);
+		help_text = replace_spell_keywords(k_text_cannot_fit, *m_caster, m_spell, m_target);
 		return m_battlefield.get_blocked_cursor();
 	}
-	help_text = replace_spell_keywords(k_text_teleport, *m_caster, m_cast_spell, m_target);
+	help_text = replace_spell_keywords(k_text_teleport, *m_caster, m_spell, m_target);
 	return m_cursor.window;
 }
 

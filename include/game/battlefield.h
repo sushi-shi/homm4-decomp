@@ -28,6 +28,7 @@
 #include "handler.h"
 #include "idle_processor.h"
 #include "isometric_map.h"
+#include "map_rect_2d.h"
 #include "missile_type.h"
 #include "owned_ptr.h"
 #include "player_color.h"
@@ -262,6 +263,17 @@ public:
 		return m_window;
 	}
 	void                                invalidate(t_abstract_combat_object& object) const;
+	bool                                gate_is_blocked() const; // by a creature that stands in it
+	bool                                gate_is_open() const;
+	t_map_rect_2d                       get_gate_rect() const;
+	// In which directions a creature cannot go from a cell without a fight.
+	void                                get_impeded_angles(t_combat_creature const& creature, t_map_point_2d const& position,
+	                                                       bool* result) const;
+	int                                 get_wall_row() const // the name is a guess
+	{
+		return m_wall_row;
+	}
+	bool                                has_gate() const;
 	bool                                is_computer_controlled(bool defender) const;
 	bool                                is_computer_controlled(t_combat_creature const& creature) const;
 	bool                                is_sea_battle() const
@@ -272,6 +284,7 @@ public:
 	{
 		return m_map.is_valid(position);
 	}
+	void                                mark_gate(bool is_open);
 	void                                missile_strike(t_counted_ptr<t_combat_creature> attacker, t_map_point_2d position,
 	                                                   t_missile_strike_data data);
 	void                                left_button_down(t_screen_point const& point);
@@ -354,7 +367,8 @@ public:
 private:
 	unsigned char                                 m_unknown_024[0x50 - 0x24];
 	int                                           m_base_height;
-	unsigned char                                 m_unknown_054[0x68 - 0x54];
+	unsigned char                                 m_unknown_054[0x64 - 0x54];
+	int                                           m_wall_row;
 	t_isometric_map<t_battlefield_cell>           m_map;
 	unsigned char                                 m_unknown_08c[0xd0 - 0x68 - sizeof(t_isometric_map<t_battlefield_cell>)];
 	t_combat_creature_list                        m_creatures;

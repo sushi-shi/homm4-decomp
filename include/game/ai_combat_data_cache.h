@@ -7,6 +7,8 @@
 class t_attack_angle_list;
 class t_attackable_object;
 class t_combat_creature;
+class t_combat_path_map;
+class t_combat_terrain_map;
 
 class t_ai_combat_data_cache
 {
@@ -26,6 +28,9 @@ public:
 	                                             bool unknown);
 	// False if the creature cannot reach the target. The time is in turns.
 	bool                       get_attack_time(t_combat_creature const& creature, t_combat_creature const& target, int& time);
+	// What stands on the battlefield for the whole combat, and its terrain, for creatures of a size.
+	t_combat_path_map const&    get_obstacle_map(int footprint_size);
+	t_combat_terrain_map const& get_terrain_map(int footprint_size);
 	// What all living creatures of a side are worth.
 	double                     get_total_combat_value(bool defender)
 	{

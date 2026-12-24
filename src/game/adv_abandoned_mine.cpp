@@ -39,6 +39,9 @@ namespace
 	int const k_map_version = 1;
 	int const k_version = 4;
 
+	DATA(0x00971968)
+	float const k_maximum_loss = 0.95f;
+
 	t_object_registration<t_adv_abandoned_mine> registration(k_adv_object_abandoned_mine);
 }
 
@@ -578,7 +581,7 @@ float t_adv_abandoned_mine::ai_value(t_adventure_ai const& ai, t_creature_array 
 	float lost = value_lost_in_combat(&army, this, false);
 	float value = army.ai_value() * lost;
 
-	if (lost >= 0.95f)
+	if (lost >= k_maximum_loss)
 		return 0.0f;
 	return player->get_material_value(get_material()) * get_mine_production(get_material()) * k_ai_mine_value_multiplier - value;
 }

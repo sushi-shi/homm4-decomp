@@ -148,7 +148,7 @@ void t_adventure_object::place(t_adventure_map& map, t_adv_map_point const& poin
 
 bool t_adventure_object::preplacement(t_adventure_map& map, int player_number)
 {
-	return true;
+	return false;
 }
 
 VA(0x004f9700, 0x17)

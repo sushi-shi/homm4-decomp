@@ -71,6 +71,7 @@ def main(argv: list[str] | None = None) -> int:
 
     one = commands.add_parser("check", description=check.__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     one.add_argument("unit", nargs="*")
+    one.add_argument("--fresh", action="store_true", help="also check the units whose result is stored")
     one.set_defaults(run=check.run)
 
     args = parser.parse_args(argv)

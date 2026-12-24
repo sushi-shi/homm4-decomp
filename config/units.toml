@@ -1293,3 +1293,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "profile"
 source = "src/game/profile.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "configuration"
+source = "src/game/configuration.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

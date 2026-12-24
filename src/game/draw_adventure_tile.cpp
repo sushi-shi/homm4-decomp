@@ -304,28 +304,28 @@ namespace
 				return background - alpha_8th(background) + alpha_8th(alpha);
 			case 4:
 				return background - alpha_4th(background) + alpha_4th(alpha);
-			case 8:
-				return background - alpha_half(background) + alpha_half(alpha);
-			case 11:
-				return alpha - alpha_4th(alpha) + alpha_4th(background);
-			case 13:
-				return alpha - alpha_8th(alpha) + alpha_8th(background);
-			case 15:
-				return alpha;
-			case 9:
-			case 10:
-			case 12:
-			case 14:
-				opacity++;
 			case 1:
 			case 3:
 			case 5:
 			case 6:
 			case 7:
 				return (background * (16 - opacity) + alpha * opacity) >> 4;
-			default:
+			case 8:
+				return background - alpha_half(background) + alpha_half(alpha);
+			case 11:
+				return alpha - alpha_4th(alpha) + alpha_4th(background);
+			case 13:
+				return alpha - alpha_8th(alpha) + alpha_8th(background);
+			case 9:
+			case 10:
+			case 12:
+			case 14:
+				opacity++;
+				return (background * (16 - opacity) + alpha * opacity) >> 4;
+			case 15:
 				return alpha;
 		}
+		return alpha;
 	}
 }
 
@@ -771,9 +771,10 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 				}
 				else
 				{
-					int skipped = draw_rect.top - start_y;
-
 					y = draw_rect.top;
+
+					int skipped = y - start_y;
+
 					pixel_light += skipped * light_step;
 
 					int source_skipped = skipped * texture_height / height;
@@ -782,16 +783,18 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 					while (true)
 					{
 						if (count > source_skipped)
+						{
+							if (!is_transparent)
+								source_ptr += source_skipped;
+							count -= source_skipped;
 							break;
+						}
 						if (!is_transparent)
 							source_ptr += count;
 						source_skipped -= count;
 						count = *source_ptr++;
 						is_transparent = !is_transparent;
 					}
-					if (!is_transparent)
-						source_ptr += source_skipped;
-					count -= source_skipped;
 				}
 
 				bool            is_odd_row = ((y - draw_rect.top) & 1) != 0;
@@ -893,9 +896,10 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 				}
 				else
 				{
-					int skipped = draw_rect.top - start_y;
-
 					y = draw_rect.top;
+
+					int skipped = y - start_y;
+
 					pixel_light += skipped * light_step;
 
 					int source_skipped = skipped * texture_height / height;
@@ -904,16 +908,18 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 					while (true)
 					{
 						if (count > source_skipped)
+						{
+							if (!is_transparent)
+								source_ptr += source_skipped;
+							count -= source_skipped;
 							break;
+						}
 						if (!is_transparent)
 							source_ptr += count;
 						source_skipped -= count;
 						count = *source_ptr++;
 						is_transparent = !is_transparent;
 					}
-					if (!is_transparent)
-						source_ptr += source_skipped;
-					count -= source_skipped;
 				}
 
 				bool            is_odd_row = ((y - pos.y) & 1) != 0;
@@ -1025,7 +1031,8 @@ void fill_adventure_tile_alpha_mask(unsigned char alpha, unsigned char backgroun
 				{
 					y = draw_rect.top;
 
-					int offset = (draw_rect.top - start_y) * mask_height;
+					int rows = draw_rect.top - start_y;
+					int offset = rows * mask_height;
 					int skipped = offset / height;
 
 					error = offset % height;
@@ -1098,7 +1105,8 @@ void fill_adventure_tile_alpha_mask(unsigned char alpha, unsigned char backgroun
 				{
 					y = draw_rect.top;
 
-					int offset = (draw_rect.top - start_y) * mask_height;
+					int rows = draw_rect.top - start_y;
+					int offset = rows * mask_height;
 					int skipped = offset / height;
 
 					error = offset % height;
@@ -1187,7 +1195,8 @@ void compose_adventure_tile_alpha_mask(unsigned char alpha, t_abstract_bitmap<un
 				{
 					y = draw_rect.top;
 
-					int offset = (draw_rect.top - start_y) * mask_height;
+					int rows = draw_rect.top - start_y;
+					int offset = rows * mask_height;
 					int skipped = offset / height;
 
 					error = offset % height;
@@ -1260,7 +1269,8 @@ void compose_adventure_tile_alpha_mask(unsigned char alpha, t_abstract_bitmap<un
 				{
 					y = draw_rect.top;
 
-					int offset = (draw_rect.top - start_y) * mask_height;
+					int rows = draw_rect.top - start_y;
+					int offset = rows * mask_height;
 					int skipped = offset / height;
 
 					error = offset % height;

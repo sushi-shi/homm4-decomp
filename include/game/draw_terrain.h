@@ -450,10 +450,10 @@ void enumerate_tile_points_within_screen_rect(t_map map, int level, t_screen_rec
 		{
 			t_level_map_point_2d                  level_point(point, level);
 			t_quad<t_abstract_tile_vertex const&> vertices = map.get_tile_vertex_quad(level_point);
-			int                                   left_y = pos.y - vertices.left.get_height() + k_adventure_tile_height / 2;
+			int                                   left_y = pos.y + k_adventure_tile_height / 2 - vertices.left.get_height();
 			int                                   top_y = pos.y - vertices.top.get_height();
-			int                                   right_y = pos.y - vertices.right.get_height() + k_adventure_tile_height / 2;
-			int                                   bottom_y = pos.y - vertices.bottom.get_height() + k_adventure_tile_height;
+			int                                   right_y = pos.y + k_adventure_tile_height / 2 - vertices.right.get_height();
+			int                                   bottom_y = pos.y + k_adventure_tile_height - vertices.bottom.get_height();
 
 			if (left_y < top_y)
 				top_y = left_y;
@@ -467,21 +467,21 @@ void enumerate_tile_points_within_screen_rect(t_map map, int level, t_screen_rec
 				row_top = top_y;
 			if (top_y < clip_rect.bottom && bottom_y > clip_rect.top)
 				func(map, level_point, pos, clip_rect);
-			pos.x += k_adventure_tile_width;
 			point.row--;
 			point.column++;
+			pos.x += k_adventure_tile_width;
 		}
 		if (row_top >= clip_rect.bottom)
 			break;
 		if (row_pos.x + k_adventure_tile_width / 2 > clip_rect.left)
 		{
-			row_pos.x -= k_adventure_tile_width / 2;
 			row_point.row++;
+			row_pos.x -= k_adventure_tile_width / 2;
 		}
 		else
 		{
-			row_pos.x += k_adventure_tile_width / 2;
 			row_point.column++;
+			row_pos.x += k_adventure_tile_width / 2;
 		}
 		row_pos.y += k_adventure_tile_height / 2;
 	}

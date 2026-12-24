@@ -33,6 +33,10 @@ public:
 	{
 		return m_count;
 	}
+	t_creature_type get_creature_type() const
+	{
+		return m_creature_type;
+	}
 	t_material_array get_total_cost() const
 	{
 		return m_cost * m_count;

@@ -3248,11 +3248,11 @@ t_town_gate::t_town_gate(t_battlefield& battlefield, t_spell spell) : t_combat_s
 }
 
 DATA(0x00aae768)
-static t_external_string const k_text_spells_no_town("no_town.spells");
+t_external_string const k_text_spells_no_town("no_town.spells");
 DATA(0x00aae750)
 static t_external_string const k_text_spells_town_blocked_by_enemy("town_blocked_by_enemy.spells");
 DATA(0x00aae738)
-static t_external_string const k_text_spells_town_blocked("town_blocked.spells");
+t_external_string const k_text_spells_town_blocked("town_blocked.spells");
 DATA(0x00aae720)
 static t_external_string const k_text_spells_towns_too_close("towns_too_close.spells");
 

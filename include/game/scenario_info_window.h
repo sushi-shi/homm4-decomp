@@ -6,11 +6,16 @@
 
 #include "adventure_frame_listener.h"
 #include "bitmap_group.h"
+#include "bitmap_group_cache.h"
 #include "cached_ptr.h"
 #include "window.h"
 
 class t_adventure_map;
 class t_button;
+class t_external_string;
+
+extern t_bitmap_group_cache    g_difficulty_60_icons;
+extern t_external_string const k_text_map_description_title;
 
 class t_scenario_info_window : public t_window, public t_adventure_frame_listener
 {

@@ -23,6 +23,10 @@ public:
 	{
 		return m_needed_count;
 	}
+	std::vector<t_counted_ptr<t_obelisk_reward> > const& get_rewards() const
+	{
+		return m_rewards;
+	}
 	bool read(t_obelisk_color color, std::streambuf& stream, int saved_game_version);
 	bool read_from_map(t_obelisk_color color, std::streambuf& stream, int map_format_version);
 	bool write(std::streambuf& stream) const;

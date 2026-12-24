@@ -1162,7 +1162,7 @@ void t_battlefield::set_drawing_order(t_abstract_combat_object& object)
 	t_combat_object_list::iterator place = next_iterator(position);
 	std::list<t_counted_ptr<t_abstract_combat_object> > list;
 
-	list.splice(list.begin(), m_objects, position);
+	list.splice(list.end(), m_objects, position);
 	while (place != m_objects.begin())
 	{
 		if (depth < (*prior_iterator(place))->get_depth())

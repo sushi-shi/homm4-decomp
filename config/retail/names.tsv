@@ -578,6 +578,7 @@ rva	kind	unit	name
 0x697e80	data	adv_prison	_k_tile_size
 0x697ed0	data	-	_k_default_text
 0x697ee8	data	adv_sign	_k_tile_size
+0x69829c	data	-	?_Nil@?$_Tree@PAVt_creature_array@@U?$pair@QAVt_creature_array@@Ut_threat_element@t_ai_town_data_cache@@@std@@U_Kfn@?$map@PAVt_creature_array@@Ut_threat_element@t_ai_town_data_cache@@U?$less@PAVt_creature_array@@@std@@V?$allocator@Ut_threat_element@t_ai_town_data_cache@@@5@@3@U?$less@PAVt_creature_array@@@3@V?$allocator@Ut_threat_element@t_ai_town_data_cache@@@3@@std@@1PAU_Node@12@A
 0x6982a4	data	-	?_Nil@?$_Tree@V?$t_counted_ptr@Vt_caravan@@@@V1@U_Kfn@?$multiset@V?$t_counted_ptr@Vt_caravan@@@@Vt_caravan_sorting_predicate@@V?$allocator@V?$t_counted_ptr@Vt_caravan@@@@@std@@@std@@Vt_caravan_sorting_predicate@@V?$allocator@V?$t_counted_ptr@Vt_caravan@@@@@4@@std@@1PAU_Node@12@A
 0x698b98	data	-	?k_text_quit_title@@3Vt_external_string@@B
 0x6990e0	data	-	?k_text_quit@@3Vt_external_string@@B

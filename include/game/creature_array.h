@@ -117,6 +117,10 @@ public:
 	}
 	int         get_most_powerful_skill_power(t_skill_type skill) const;
 	int         get_move_cost(t_terrain_type terrain) const;
+	int get_movement() const
+	{
+		return get_movement(is_boat());
+	}
 	float       get_movement_modifier(t_creature_stack const& stack, bool at_sea) const;
 	signed char get_patrol_radius() const
 	{

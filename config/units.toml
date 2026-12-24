@@ -1574,3 +1574,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "dialog_cinematic"
 source = "src/game/dialog_cinematic.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "ai_town_data_cache"
+source = "src/game/ai_town_data_cache.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

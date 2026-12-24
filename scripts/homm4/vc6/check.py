@@ -90,9 +90,12 @@ def run(args: argparse.Namespace) -> int:
         for text in wrong[:5]:
             print(f"[vc6] {unit}: {text}")
     ends = {what: count[f"end {what}"] + count[f"front {what}"] for what in ("joined", "too small", "different")}
-    if not count["functions"] or not count["budgets"] or not ends["joined"] or not count["exit copied"] \
-            or not all(count[what] for what in ("groups", "in turn", "wanted", "split", "bins")):
-        raise SystemExit("[vc6] nothing was checked")
+    proofs = {"function": count["functions"], "budget": count["budgets"], "joined end": ends["joined"],
+              "copied exit": count["exit copied"], "group": count["groups"], "temporary in turn": count["in turn"],
+              "temporary where wanted": count["wanted"], "value taken out": count["split"], "place in the frame": count["bins"]}
+    if missing := [what for what, found in proofs.items() if not found]:
+        raise SystemExit(f"[vc6] {count['units']} units, {failed or 'none'} with a difference, but they prove nothing about: "
+                         f"{', '.join(missing)}. Name more units, or none for all")
     print(f"""[vc6] {count['units']} units, {failed or 'none'} with a difference
 [vc6]   objects    {count['units']} the same with the traced compiler, and again from the saved streams
 [vc6]   costs      {count['functions']:,} functions, {count['compiled functions']:,} of them compiled; {count['unused functions']:,} more are unused and have no record

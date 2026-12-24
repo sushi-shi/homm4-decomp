@@ -15,8 +15,8 @@ namespace t_artifact_prop
 		}
 		t_give_ability(t_creature_ability ability, t_artifact_target target)
 		{
-			init(target, 0);
 			m_ability = ability;
+			init(target, 0);
 		}
 
 		static t_artifact_effect* create();

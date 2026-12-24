@@ -41,6 +41,10 @@ rva	kind	unit	name
 0x23eac0	function	creature	?get_defense_bonus@t_creature_stack@@$4PPPPPPPM@A@BEM_N@Z
 0x23eb10	function	creature	?get_defense_basic@t_creature_stack@@$4PPPPPPPM@CI@BEM_N@Z
 0x257eb0	function	-	?_Tidy@?$bitset@$0FG@@std@@AAEXK@Z
+0x266590	function	-	??0?$t_effect@Vt_cast_once_in_combat_base@t_artifact_prop@@$0DK@@t_artifact_prop@@QAE@XZ
+0x266dd0	function	-	??0t_combined_effect@t_artifact_prop@@QAE@XZ
+0x266e30	function	-	??_Gt_combined_effect@t_artifact_prop@@UAEPAXI@Z
+0x266e50	function	-	??1t_combined_effect@t_artifact_prop@@UAE@XZ
 0x2a97a0	function	-	?bound_handler@@YA?AV?$t_handler_2@PAVt_basic_dialog@@PAVt_button@@@@AAVt_dialog_combat_options@@P82@AEXPAVt_basic_dialog@@PAVt_button@@@Z@Z
 0x2a9800	function	-	?add_1st_argument@@YA?AV?$t_handler_1@PAVt_button@@@@V?$t_handler_2@PAVt_basic_dialog@@PAVt_button@@@@PAVt_basic_dialog@@@Z
 0x2a98c0	function	-	??_G?$t_bound_handler_2@Vt_dialog_combat_options@@PAVt_basic_dialog@@PAVt_button@@@@UAEPAXI@Z
@@ -238,6 +242,7 @@ rva	kind	unit	name
 0x5849a4	data	-	??_7t_creature_stack@@6B@
 0x584a98	data	-	??_8t_creature_stack@@7B@
 0x584b40	data	creature_array	??_8t_creature_array@@7B@
+0x5858c8	data	-	??_7t_combined_effect@t_artifact_prop@@6B@
 0x58682c	data	-	??_7?$t_bound_handler_2@Vt_dialog_combat_options@@PAVt_basic_dialog@@PAVt_button@@@@6B?$t_abstract_function_2@XPAVt_basic_dialog@@PAVt_button@@@@@
 0x586838	data	-	??_7?$t_bound_handler_2@Vt_dialog_combat_options@@PAVt_basic_dialog@@PAVt_button@@@@6Bt_counted_object@@@
 0x586840	data	-	??_7?$t_abstract_function_2@XPAVt_basic_dialog@@PAVt_button@@@@6B@

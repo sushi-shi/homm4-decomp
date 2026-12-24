@@ -322,5 +322,7 @@ private:
 
 // Asks for the artifact that a menu command of the cheats gives.
 bool create_artifact_cheat(int command, t_artifact& artifact);
+// Leaves out the menu commands for the creatures of an addition that is not installed.
+void disable_newer_creature_cheats();
 
 #endif

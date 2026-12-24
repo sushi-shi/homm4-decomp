@@ -2907,3 +2907,18 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "dialog_view_world"
 source = "src/game/dialog_view_world.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "heroes4"
+source = "src/game/heroes4.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "new_map_dialog"
+source = "src/game/new_map_dialog.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "new_map_options_dialog"
+source = "src/game/new_map_options_dialog.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

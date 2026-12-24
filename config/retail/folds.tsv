@@ -88,6 +88,7 @@ rva	name	reason
 0xb620	??0?$vector@Vt_combat_object_list@@V?$allocator@Vt_combat_object_list@@@std@@@std@@QAE@ABV?$allocator@Vt_combat_object_list@@@1@@Z	equal bodies and references; the copy that was kept stands in abstract_adventure_map
 0xb620	??0?$vector@Vt_handler@@V?$allocator@Vt_handler@@@std@@@std@@QAE@ABV?$allocator@Vt_handler@@@1@@Z	equal bodies and references; the copy that was kept stands in abstract_adventure_map
 0xb620	??0?$vector@Vt_sound_cache@@V?$allocator@Vt_sound_cache@@@std@@@std@@QAE@ABV?$allocator@Vt_sound_cache@@@1@@Z	equal bodies and references; the copy that was kept stands in abstract_adventure_map
+0xb620	??0?$vector@Vt_table_row@@V?$allocator@Vt_table_row@@@std@@@std@@QAE@ABV?$allocator@Vt_table_row@@@1@@Z	equal bodies and references; the copy that was kept stands in abstract_adventure_map
 0xb620	??0?$vector@W4t_artifact_slot@@V?$allocator@W4t_artifact_slot@@@std@@@std@@QAE@ABV?$allocator@W4t_artifact_slot@@@1@@Z	equal bodies and references; the copy that was kept stands in abstract_adventure_map
 0xb620	??0?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@QAE@ABV?$allocator@W4t_artifact_type@@@1@@Z	equal bodies and references; the copy that was kept stands in abstract_adventure_map
 0xb620	??0?$vector@W4t_creature_ability@@V?$allocator@W4t_creature_ability@@@std@@@std@@QAE@ABV?$allocator@W4t_creature_ability@@@1@@Z	equal bodies; the constructors of all empty vectors
@@ -195,6 +196,7 @@ rva	name	reason
 0x00f600	?on_end_turn@t_adventure_object@@UAEXXZ	an empty function; the copy that was kept stands in abstract_combat_object
 0xf600	?on_text_change@t_text_window@@MAEXXZ	an empty function; the copy that was kept stands in abstract_combat_object
 0xf600	?post_change@t_creature_array@@MAEXXZ	an empty function; the copy that was kept stands in abstract_combat_object
+0xf600	?set_fast_memory_debug@@YAXXZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
 0x00f600	?process_new_day@t_adventure_object@@UAEXXZ	an empty function; the copy that was kept stands in abstract_combat_object
 0xf600	?update_state@t_adventure_object@@UAEXXZ	an empty function; the copy that was kept stands in abstract_combat_object
 0xf610	?accept@t_adventure_spell_effect@@UBEXAAVt_abstract_adv_object_visitor@@@Z	equal bodies and references; the copy that was kept stands in abstract_combat_object

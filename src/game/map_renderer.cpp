@@ -3327,7 +3327,10 @@ void t_map_renderer::set_team_view(int team)
 			impl->m_shroud_mask.reset(0);
 		impl->record_animating_object_ids_in_rect(view_rect);
 		impl->m_sorted_dirty_list.clear(view_rect);
-		on_rects_dirtied(std::vector<t_screen_rect>(1, view_rect));
+
+		std::vector<t_screen_rect> rects(1, view_rect);
+
+		on_rects_dirtied(rects);
 	}
 	else
 		impl->m_team_view = team;
@@ -3436,72 +3439,84 @@ void t_map_renderer::move_view(t_screen_point const& pos)
 	if (distance.x >= impl->m_view_size.x || distance.x <= -impl->m_view_size.x || distance.y >= impl->m_view_size.y
 	    || distance.y <= -impl->m_view_size.y)
 	{
-		refresh();
-		return;
-	}
+		impl->m_origin = t_screen_point(0, 0);
 
-	t_screen_rect view_rect(0, 0, impl->m_view_size.x, impl->m_view_size.y);
+		t_screen_rect view_rect(0, 0, impl->m_view_size.x, impl->m_view_size.y);
 
-	scroll(*impl->m_back_buffer, view_rect, -distance);
-	impl->m_sorted_dirty_list.offset(-distance);
-	impl->m_sorted_dirty_list.intersect(view_rect);
-	impl->reevaluate_animating_object_ids();
-	impl->m_origin += distance;
-	if (impl->m_origin.x < 0)
-		impl->m_origin.x += impl->m_view_size.x;
-	else if (impl->m_origin.x >= impl->m_view_size.x)
-		impl->m_origin.x -= impl->m_view_size.x;
-	if (impl->m_origin.y < 0)
-		impl->m_origin.y += impl->m_view_size.y;
-	else if (impl->m_origin.y >= impl->m_view_size.y)
-		impl->m_origin.y -= impl->m_view_size.y;
-
-	t_screen_rect new_columns;
-
-	new_columns.top = 0;
-	new_columns.bottom = impl->m_view_size.y;
-
-	t_screen_rect new_rows;
-
-	new_rows.left = 0;
-	new_rows.right = impl->m_view_size.x;
-	if (distance.x >= 0)
-	{
-		new_columns.left = impl->m_view_size.x - distance.x;
-		new_columns.right = impl->m_view_size.x;
-		new_rows.right = new_columns.left;
+		impl->update_terrain_buffer(view_rect);
+		impl->update_shroud_mask(view_rect);
+		impl->m_sorted_dirty_list.clear(view_rect);
+		impl->clear_animating_object_ids();
+		impl->record_animating_object_ids_in_rect(view_rect);
 	}
 	else
 	{
-		new_columns.left = 0;
-		new_columns.right = -distance.x;
-		new_rows.left = new_columns.right;
+		t_screen_rect view_rect(0, 0, impl->m_view_size.x, impl->m_view_size.y);
+
+		scroll(*impl->m_back_buffer, view_rect, -distance);
+		impl->m_sorted_dirty_list.offset(-distance);
+		impl->m_sorted_dirty_list.intersect(view_rect);
+		impl->reevaluate_animating_object_ids();
+		impl->m_origin += distance;
+		if (impl->m_origin.x < 0)
+			impl->m_origin.x += impl->m_view_size.x;
+		else if (impl->m_origin.x >= impl->m_view_size.x)
+			impl->m_origin.x -= impl->m_view_size.x;
+		if (impl->m_origin.y < 0)
+			impl->m_origin.y += impl->m_view_size.y;
+		else if (impl->m_origin.y >= impl->m_view_size.y)
+			impl->m_origin.y -= impl->m_view_size.y;
+
+		t_screen_rect new_columns;
+
+		new_columns.top = 0;
+		new_columns.bottom = impl->m_view_size.y;
+
+		t_screen_rect new_rows;
+
+		new_rows.left = 0;
+		new_rows.right = impl->m_view_size.x;
+		if (distance.x >= 0)
+		{
+			new_columns.left = impl->m_view_size.x - distance.x;
+			new_columns.right = impl->m_view_size.x;
+			new_rows.right = new_columns.left;
+		}
+		else
+		{
+			new_columns.left = 0;
+			new_columns.right = -distance.x;
+			new_rows.left = new_columns.right;
+		}
+		if (distance.y >= 0)
+		{
+			new_rows.top = impl->m_view_size.y - distance.y;
+			new_rows.bottom = impl->m_view_size.y;
+		}
+		else
+		{
+			new_rows.top = 0;
+			new_rows.bottom = -distance.y;
+		}
+		if (new_columns.width() > 0)
+		{
+			impl->update_terrain_buffer(new_columns);
+			impl->update_shroud_mask(new_columns);
+			impl->m_sorted_dirty_list.insert(new_columns, false);
+			impl->record_animating_object_ids_in_rect(new_columns);
+		}
+		if (new_rows.height() > 0)
+		{
+			impl->update_terrain_buffer(new_rows);
+			impl->update_shroud_mask(new_rows);
+			impl->m_sorted_dirty_list.insert(new_rows, false);
+			impl->record_animating_object_ids_in_rect(new_rows);
+		}
 	}
-	if (distance.y >= 0)
-	{
-		new_rows.top = impl->m_view_size.y - distance.y;
-		new_rows.bottom = impl->m_view_size.y;
-	}
-	else
-	{
-		new_rows.top = 0;
-		new_rows.bottom = -distance.y;
-	}
-	if (new_columns.width() > 0)
-	{
-		impl->update_terrain_buffer(new_columns);
-		impl->update_shroud_mask(new_columns);
-		impl->m_sorted_dirty_list.insert(new_columns, false);
-		impl->record_animating_object_ids_in_rect(new_columns);
-	}
-	if (new_rows.height() > 0)
-	{
-		impl->update_terrain_buffer(new_rows);
-		impl->update_shroud_mask(new_rows);
-		impl->m_sorted_dirty_list.insert(new_rows, false);
-		impl->record_animating_object_ids_in_rect(new_rows);
-	}
-	on_rects_dirtied(std::vector<t_screen_rect>(1, t_screen_rect(0, 0, impl->m_view_size.x, impl->m_view_size.y)));
+
+	std::vector<t_screen_rect> rects(1, t_screen_rect(0, 0, impl->m_view_size.x, impl->m_view_size.y));
+
+	on_rects_dirtied(rects);
 }
 
 VA(0x00786150, 0x138)
@@ -3519,7 +3534,10 @@ void t_map_renderer::refresh()
 	impl->m_sorted_dirty_list.insert(view_rect, false);
 	impl->clear_animating_object_ids();
 	impl->record_animating_object_ids_in_rect(t_screen_rect(0, 0, impl->m_view_size.x, impl->m_view_size.y));
-	on_rects_dirtied(std::vector<t_screen_rect>(1, view_rect));
+
+	std::vector<t_screen_rect> rects(1, view_rect);
+
+	on_rects_dirtied(rects);
 }
 
 VA(0x00786290, 0xa9)

@@ -2,6 +2,7 @@
 
 #include "army.h"
 
+#include <assert.h>
 #include <algorithm>
 
 #include "abstract_script_action.h"
@@ -136,9 +137,13 @@ t_army::~t_army()
 VA(0x005209c0, 0x48)
 void t_army::add_to_owner_army_list()
 {
+	assert(!m_is_graveyard);
+
 	t_player* owner = get_owner();
 
-	if (owner != 0 && !m_in_owner_army_list && !empty())
+	if (owner == 0)
+		return;
+	if (!m_in_owner_army_list && !empty())
 	{
 		m_in_owner_army_list = true;
 		owner->add_army(this);
@@ -148,9 +153,13 @@ void t_army::add_to_owner_army_list()
 VA(0x00520a10, 0x48)
 void t_army::add_to_owner_graveyard_list()
 {
+	assert(m_is_graveyard);
+
 	t_player* owner = get_owner();
 
-	if (owner != 0 && !m_in_owner_graveyard_list && !empty())
+	if (owner == 0)
+		return;
+	if (!m_in_owner_graveyard_list && !empty())
 	{
 		m_in_owner_graveyard_list = true;
 		owner->add_graveyard(this);
@@ -161,7 +170,9 @@ void t_army::add_to_owner_object_list()
 {
 	t_player* owner = get_owner();
 
-	if (owner != 0 && !m_in_owner_object_list)
+	if (owner == 0)
+		return;
+	if (!m_in_owner_object_list)
 	{
 		m_in_owner_object_list = true;
 		owner->add_object(this);
@@ -171,40 +182,43 @@ void t_army::add_to_owner_object_list()
 VA(0x00520a60, 0x32)
 void t_army::remove_from_owner_army_list()
 {
-	if (!m_in_owner_army_list)
-		return;
-	m_in_owner_army_list = false;
+	if (m_in_owner_army_list)
+	{
+		m_in_owner_army_list = false;
 
-	t_player* owner = get_owner();
+		t_player* owner = get_owner();
 
-	if (owner != 0)
-		owner->remove_army(this);
+		if (owner != 0)
+			owner->remove_army(this);
+	}
 }
 
 VA(0x00520aa0, 0x32)
 void t_army::remove_from_owner_graveyard_list()
 {
-	if (!m_in_owner_graveyard_list)
-		return;
-	m_in_owner_graveyard_list = false;
+	if (m_in_owner_graveyard_list)
+	{
+		m_in_owner_graveyard_list = false;
 
-	t_player* owner = get_owner();
+		t_player* owner = get_owner();
 
-	if (owner != 0)
-		owner->remove_graveyard(this);
+		if (owner != 0)
+			owner->remove_graveyard(this);
+	}
 }
 
 VA(0x00520ae0, 0x45)
 void t_army::remove_from_owner_object_list()
 {
-	if (!m_in_owner_object_list)
-		return;
-	m_in_owner_object_list = false;
+	if (m_in_owner_object_list)
+	{
+		m_in_owner_object_list = false;
 
-	t_player* owner = get_owner();
+		t_player* owner = get_owner();
 
-	if (owner != 0)
-		owner->remove_object(this);
+		if (owner != 0)
+			owner->remove_object(this);
+	}
 }
 
 void t_army::add_to_owner_lists()
@@ -223,8 +237,11 @@ void t_army::remove_from_owner_lists()
 	remove_from_owner_object_list();
 }
 
-// Evidence: 98.25%. In the ship of an army with creatures the compiler of the game leaves the destructor of the first
-// temporary model a call; ours expands it. Everything before and after agrees.
+// Evidence: 97.63%. In the ship of an army with creatures the original calls the destructor of the first temporary model and
+// expands the assignment of the second; ours does the reverse. There the original has 25 to 39 tuples less to expand with
+// (`homm4 vc6 predict-inline`). The debug build has the same shape up to add_to_owner_army_list(). Behind it, it returns where
+// Complete reports `changed`, and makes the model from the creature or the hero itself. update_model of t_town at 0x0089ae70
+// has the same end, and shows that `changed` goes to record_update_event without a helper.
 VA(0x00520b30, 0x5c0)
 void t_army::update_state()
 {
@@ -236,13 +253,14 @@ void t_army::update_state()
 
 	for (i = 0; i < k_size; i++)
 	{
-		if ((*this)[i].get_number() <= 0)
-			continue;
-		is_empty = false;
-		if (!(*this)[i].is_dead())
+		if ((*this)[i].get_number() > 0)
 		{
-			m_is_graveyard = false;
-			break;
+			is_empty = false;
+			if (!(*this)[i].is_dead())
+			{
+				m_is_graveyard = false;
+				break;
+			}
 		}
 	}
 
@@ -276,7 +294,7 @@ void t_army::update_state()
 		{
 			remove_from_owner_army_list();
 			add_to_owner_graveyard_list();
-			set_boat_type(k_town_none);
+			m_boat_type = k_town_none;
 
 			std::string name = "tombstones.";
 
@@ -839,7 +857,8 @@ bool t_army::preplacement(t_adventure_map& map, int player_number)
 	return t_creature_array::preplacement(map, player_number, player);
 }
 
-// Evidence: 99.94%. In the number of the tile two additions stand in the other order.
+// Evidence: the reference to the point decides the order of two additions in the number of its tile. The debug build copies
+// the point twice too, but stores no reference.
 VA(0x005243a0, 0x268)
 void t_army::initialize(t_adventure_map& map)
 {
@@ -862,7 +881,10 @@ void t_army::initialize(t_adventure_map& map)
 		set_direction(k_direction_southeast);
 	else
 		set_direction(k_direction_southwest);
-	if (map.get_adv_tile(t_level_map_point_2d(get_position())).has_ramp())
+
+	t_level_map_point_2d const& point = t_level_map_point_2d(get_position());
+
+	if (map.get_adv_tile(point).has_ramp())
 	{
 		t_adv_map_point position = get_position();
 
@@ -870,7 +892,7 @@ void t_army::initialize(t_adventure_map& map)
 		t_actor::move(position);
 	}
 	m_initial_location = get_position();
-	if (m_initial_alignment == k_town_none)
+	if (m_initial_creature_experience == -1)
 		compute_initial_alignment_and_xp();
 	enable_highlight(!empty() && m_owner_number < 0);
 	if (m_map != 0)
@@ -1439,48 +1461,62 @@ void t_army::ai_set_wander_direction(int direction)
 	m_ai_wander_direction = direction;
 }
 
-// Evidence: 93.51%. The registers of the team and of the stealth level are exchanged, and one return of 0 stands twice in ours.
+// Evidence: the debug build has these statements, but returns 0 where the first two zeros go into the value here. In the
+// release build the code of these two is shared, and not with that of the returns behind them.
 VA(0x00526280, 0x2b1)
 float t_army::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
 {
 	if (army.get_owner() == get_owner())
 	{
+		float value;
+
 		if (is_graveyard())
 		{
 			if (!army.can_add_hero() && army.get_hero_count() != 0)
-				return 0.0f;
-
-			float value = ai_value_including_dead() * 3.0f;
-
-			return value + get_owner()->get_material_value(k_gold) * 2500.0f;
+				value = 0.0f;
+			else
+			{
+				value = ai_value_including_dead() * 3.0f;
+				value += get_owner()->get_material_value(k_gold) * 2500.0f;
+			}
 		}
+		else
+		{
+			float own_value = get_creatures().ai_value();
+			float army_value = army.ai_value();
 
-		float own_value = ai_value();
-		float army_value = army.ai_value();
+			if (own_value == 0.0f || army_value == 0.0f)
+				value = 0.0f;
+			else
+			{
+				value = ai.get_cache().value_of_creature_swap(ai, *this, army);
+				if (value == 0.0f)
+					return 0.0f;
 
-		if (own_value == 0.0f || army_value == 0.0f)
-			return 0.0f;
+				float larger_value = std::_cpp_max(own_value, army_value);
+				float ratio = value / larger_value;
 
-		float value = ai.get_cache().value_of_creature_swap(ai, *this, army);
-
-		if (value == 0.0f)
-			return 0.0f;
-
-		float larger_value = std::_cpp_max(own_value, army_value);
-
-		if (distance <= 500 && value / larger_value >= 0.2f)
-			return value;
-		if (!ai.moving_last_army())
-			return 0.0f;
-		return value * 0.05f;
+				if (distance > 500 || ratio < 0.2f)
+				{
+					if (ai.moving_last_army())
+						value *= 0.05f;
+					else
+						return 0.0f;
+				}
+			}
+		}
+		return value;
 	}
 
 	t_adventure_map const*  map = get_map();
 	t_adventure_tile const& tile = map->get_adv_tile(t_level_map_point_2d(get_position()));
-	int                     team = army.get_owner() == 0 ? -1 : army.get_owner()->get_team();
-	t_skill_mastery         stealth = get_stealth_level();
+	int                     team;
 
-	if (stealth > tile.get_anti_stealth(team))
+	if (army.get_owner() == 0)
+		team = -1;
+	else
+		team = army.get_owner()->get_team();
+	if (get_stealth_level() > tile.get_anti_stealth(team))
 		return 0.0f;
 
 	float scale = ai.scale_for_combat_aggression(army.get_owner(), get_owner());

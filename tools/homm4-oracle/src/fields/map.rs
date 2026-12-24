@@ -72,6 +72,102 @@ impl Fields {
         self.campaign(&mut Reader::new(&file))
     }
 
+    /// What the game keeps of a campaign in a member before it opens a map.
+    pub fn member_headers(&mut self, reader: &mut Reader<'_>) -> Result<(), Failure> {
+        let file = text(Memory::read(reader))?.parts.iter().collect::<Vec<_>>().concat();
+        self.headers(&mut Reader::new(&file))
+    }
+
+    /// What the game keeps of a campaign before it opens a map.
+    pub fn headers(&mut self, reader: &mut Reader<'_>) -> Result<(), Failure> {
+        let campaign = text(Campaign::read(reader))?;
+        let maps = unpack(&campaign)?;
+        let header = |bytes: &[u8], fields: &mut Self| {
+            text(MapHeader::read(&mut Reader::new(bytes))).map(|header| fields.kept_header(&header))
+        };
+        match &campaign.scenarios {
+            Scenarios::One(_) => {
+                self.flag("campaign", false);
+                maps.iter().try_for_each(|bytes| header(bytes, self))
+            }
+            Scenarios::Story { name, description, requires, saves_heroes, choice, maps: packed } => {
+                self.flag("campaign", true);
+                self.text("name", name);
+                self.text("description", description);
+                self.flag("takes from campaigns", requires.is_some());
+                self.number("campaigns", requires.map_or(0, |names| names.len()));
+                requires.iter().flat_map(|names| names.iter()).for_each(|name| self.text("campaign name", name));
+                self.flag("gives to campaigns", *saves_heroes);
+                self.kept_choice(choice.as_ref());
+                self.number("maps", maps.len());
+                for (packed, bytes) in packed.iter().zip(&maps) {
+                    self.number("length", packed.len());
+                    header(bytes, self)?;
+                }
+                Ok(())
+            }
+        }
+    }
+
+    fn kept_choice(&mut self, choice: Option<&PositionChoice<'_>>) {
+        self.flag("choice of a position", choice.is_some());
+        let Some(choice) = choice else { return };
+        self.text("question", choice.text);
+        self.number("positions to choose", choice.most);
+        for position in &choice.positions {
+            self.flag("can be chosen", position.is_some());
+            let Some(Position { portrait, portrait_text }) = position else { continue };
+            self.number("portrait", portrait);
+            let own =
+                if let Portrait::Own { name, biography } = portrait_text { Some((biography, name)) } else { None };
+            self.flag("own text", own.is_some());
+            let (biography, name) = own.map_or((&b""[..], &b""[..]), |(biography, name)| (*biography, *name));
+            self.text("biography", biography);
+            self.text("hero name", name);
+        }
+    }
+
+    /// The header of a map as the game keeps it: by colour, with the defaults for what the file lacks.
+    fn kept_header(&mut self, header: &MapHeader<'_>) {
+        let is_human = |colour: Colour| header.players.iter().any(|player| player.colour == colour && player.human);
+        let human_teams = header.teams.iter().filter(|team| team.colours().any(is_human)).count();
+        self.text("map name", header.name);
+        self.text("map description", header.description);
+        self.number("map version", header.version);
+        self.number("expansion", header.expansion);
+        self.number("size", header.size);
+        self.number("levels", header.levels);
+        self.number("unknown 30", header.number);
+        self.number("players", header.players.len());
+        self.number("human players", header.players.iter().filter(|player| player.human).count());
+        self.number("human teams", human_teams);
+        self.number("difficulty", header.difficulty);
+        self.text("victory condition", header.victory_condition.unwrap_or(b"default_victory_condition"));
+        self.text("loss condition", header.loss_condition.unwrap_or(b"default_loss_condition"));
+        self.flag("unknown 64", header.towns_win);
+        for colour in (0..6).filter_map(Colour::new) {
+            // The last one counts if a colour is there twice.
+            let player = header.players.iter().filter(|player| player.colour == colour).last();
+            let team = header.teams.iter().position(|team| team.colours().any(|other| other == colour));
+            self.number("color", colour.number());
+            self.flag("present", player.is_some());
+            self.flag("can be human", player.is_some_and(|player| player.human));
+            self.number(
+                "alignments",
+                player.map_or(0, |player| player.towns.0.iter().map(|town| 1 << town).sum::<u32>()),
+            );
+            self.number("team", team.unwrap_or(255));
+        }
+        for scene in [&header.before, &header.after] {
+            let scene = scene.unwrap_or(CutScene { text: b"", picture: b"", voice: b"" });
+            self.text("text", scene.text);
+            self.text("picture", scene.picture);
+            self.text("voice", scene.voice);
+        }
+        self.text("carryover description", header.text);
+        self.flag("unknown d4", header.multiplayer);
+    }
+
     /// A campaign, and each map in it with the bytes that are left behind it.
     pub fn campaign(&mut self, reader: &mut Reader<'_>) -> Result<(), Failure> {
         let campaign = text(Campaign::read(reader))?;

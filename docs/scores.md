@@ -1,28 +1,31 @@
 <!-- Written by `homm4 status update`; do not edit. -->
 # Scores
 
-**Heroes of Might and Magic IV Complete 3.0: 22.11% matched (MAX)**
+**Heroes of Might and Magic IV Complete 3.0: 27.97% matched (MAX)**
 
-- Functions exact: 5,566 / 23,570
-- Weighted by size over 4,898,594 bytes of code. CUR 5,566 exact (22.11%), HIST 5,566 exact (22.11%).
-- Units with source: 258 / 657
+- Functions exact: 6,915 / 23,570
+- Weighted by size over 4,898,594 bytes of code. CUR 6,914 exact (27.97%), HIST 6,915 exact (27.97%).
+- Units with source: 277 / 657
 
 | Unit | Functions exact MAX | Fuzzy MAX | Fuzzy CUR |
 |:---|---:|---:|---:|
 | `abbreviate_number` | 16 / 16 | 100.00% | 100.00% |
 | `abstract_bitmap` | 5 / 5 | 100.00% | 100.00% |
+| `abstract_combat_creature` | 102 / 102 | 100.00% | 100.00% |
 | `abstract_grail_data_source` | 2 / 2 | 100.00% | 100.00% |
 | `abstract_script_action` | 26 / 26 | 100.00% | 100.00% |
 | `abstract_script_expression` | 13 / 13 | 100.00% | 100.00% |
+| `abstract_town` | 187 / 187 | 100.00% | 100.00% |
 | `actor_sequence` | 61 / 61 | 100.00% | 100.00% |
 | `adv_actor_action` | 2 / 2 | 100.00% | 100.00% |
 | `adv_actor_model_definition` | 4 / 4 | 100.00% | 100.00% |
 | `adv_object_model` | 33 / 33 | 100.00% | 100.00% |
 | `adv_object_type` | 155 / 155 | 100.00% | 100.00% |
+| `adventure_map` | 52 / 550 | 10.22% | 10.22% |
 | `alignment_relationship` | 2 / 2 | 100.00% | 100.00% |
 | `animated_window` | 7 / 7 | 100.00% | 100.00% |
 | `animation` | 4 / 4 | 100.00% | 100.00% |
-| `army` | 141 / 147 | 82.90% | 82.90% |
+| `army` | 143 / 147 | 83.01% | 83.01% |
 | `artifact` | 9 / 9 | 100.00% | 100.00% |
 | `artifact_ai_importance_map` | 5 / 5 | 100.00% | 100.00% |
 | `artifact_effect` | 247 / 247 | 100.00% | 100.00% |
@@ -47,6 +50,7 @@
 | `bitmap_raw_window` | 5 / 5 | 100.00% | 100.00% |
 | `blend_window` | 3 / 3 | 100.00% | 100.00% |
 | `blended_bitmap_window` | 5 / 5 | 100.00% | 100.00% |
+| `bool_array` | 3 / 3 | 100.00% | 100.00% |
 | `buffer_window` | 12 / 12 | 100.00% | 100.00% |
 | `building_traits` | 17 / 17 | 100.00% | 100.00% |
 | `button` | 24 / 24 | 100.00% | 100.00% |
@@ -55,7 +59,10 @@
 | `cache_base` | 11 / 11 | 100.00% | 100.00% |
 | `cached_grail_data_source` | 2 / 2 | 100.00% | 100.00% |
 | `campaign_file` | 9 / 10 | 85.07% | 85.07% |
+| `campaign_file_header` | 92 / 105 | 78.38% | 78.38% |
 | `campaign_file_ref` | 10 / 10 | 100.00% | 100.00% |
+| `unit_1ad520` | 2 / 5 | 97.68% | 97.68% |
+| `can_cast` | 216 / 216 | 100.00% | 100.00% |
 | `check_artifact_influence` | 25 / 25 | 100.00% | 100.00% |
 | `clip_list` | 36 / 36 | 100.00% | 100.00% |
 | `combat_actor_action` | 7 / 7 | 100.00% | 100.00% |
@@ -73,11 +80,11 @@
 | `create_creature_button` | 2 / 2 | 100.00% | 100.00% |
 | `creature` | 71 / 71 | 100.00% | 100.00% |
 | `creature_ability_properties` | 15 / 15 | 100.00% | 100.00% |
-| `creature_array` | 97 / 99 | 99.54% | 99.54% |
+| `creature_array` | 98 / 99 | 99.56% | 99.56% |
 | `creature_bank_type` | 6 / 6 | 100.00% | 100.00% |
 | `creature_icon_window` | 5 / 5 | 100.00% | 100.00% |
 | `creature_select_window` | 29 / 29 | 100.00% | 100.00% |
-| `creature_stack` | 78 / 79 | 98.80% | 98.80% |
+| `creature_stack` | 79 / 79 | 100.00% | 100.00% |
 | `creature_traits` | 43 / 44 | 99.99% | 99.99% |
 | `creature_type` | 7 / 7 | 100.00% | 100.00% |
 | `data_lock` | 5 / 5 | 100.00% | 100.00% |
@@ -85,12 +92,16 @@
 | `default_artifacts` | 145 / 145 | 100.00% | 100.00% |
 | `dialog_box` | 9 / 9 | 100.00% | 100.00% |
 | `dialog_box_bitmaps` | 2 / 2 | 100.00% | 100.00% |
+| `dialog_campaign_selection` | 42 / 42 | 100.00% | 100.00% |
 | `dialog_combat_options` | 56 / 56 | 100.00% | 100.00% |
+| `dialog_file` | 49 / 49 | 100.00% | 100.00% |
+| `dialog_load_game` | 19 / 19 | 100.00% | 100.00% |
 | `dialog_options_base` | 30 / 30 | 100.00% | 100.00% |
+| `dialog_save_game` | 27 / 27 | 100.00% | 100.00% |
 | `direct_paint_surface` | 8 / 8 | 100.00% | 100.00% |
 | `direct_surface_16` | 6 / 6 | 100.00% | 100.00% |
 | `drag_object` | 3 / 3 | 100.00% | 100.00% |
-| `draw_adventure_tile` | 25 / 28 | 99.19% | 99.19% |
+| `draw_adventure_tile` | 27 / 28 | 99.75% | 99.75% |
 | `draw_terrain` | 5 / 5 | 100.00% | 100.00% |
 | `dump_entire_map_image` | 11 / 11 | 100.00% | 100.00% |
 | `enum_map` | 3 / 3 | 100.00% | 100.00% |
@@ -103,7 +114,7 @@
 | `get_artifact_damage_modifier` | 60 / 60 | 100.00% | 100.00% |
 | `global_event` | 13 / 13 | 100.00% | 100.00% |
 | `help_balloon` | 6 / 6 | 100.00% | 100.00% |
-| `hero` | 206 / 243 | 74.39% | 74.39% |
+| `hero` | 242 / 243 | 99.82% | 99.82% |
 | `hero_class_properties` | 27 / 29 | 99.99% | 99.99% |
 | `high_scores` | 151 / 151 | 100.00% | 100.00% |
 | `hue_pixel` | 7 / 7 | 100.00% | 100.00% |
@@ -115,6 +126,7 @@
 | `linkage_data` | 8 / 8 | 100.00% | 100.00% |
 | `luck_icon_window` | 16 / 16 | 100.00% | 100.00% |
 | `map_header` | 8 / 8 | 100.00% | 100.00% |
+| `map_renderer` | 160 / 184 | 83.07% | 83.04% |
 | `material_icons` | 10 / 10 | 100.00% | 100.00% |
 | `material_names` | 5 / 5 | 100.00% | 100.00% |
 | `material_values` | 5 / 5 | 100.00% | 100.00% |
@@ -128,8 +140,12 @@
 | `mouse_window` | 5 / 5 | 100.00% | 100.00% |
 | `mp3_stream` | 9 / 9 | 100.00% | 100.00% |
 | `music` | 17 / 17 | 100.00% | 100.00% |
+| `new_game_details` | 45 / 45 | 100.00% | 100.00% |
 | `null_grail_data_source` | 5 / 5 | 100.00% | 100.00% |
+| `obelisk_data` | 6 / 6 | 100.00% | 100.00% |
+| `obelisk_reward` | 17 / 17 | 100.00% | 100.00% |
 | `obelisk_reward_type` | 4 / 4 | 100.00% | 100.00% |
+| `object_registration` | 19 / 19 | 100.00% | 100.00% |
 | `obstacle_type` | 7 / 7 | 100.00% | 100.00% |
 | `options` | 38 / 38 | 100.00% | 100.00% |
 | `options_dialog` | 64 / 64 | 100.00% | 100.00% |
@@ -141,7 +157,7 @@
 | `owned_scriptable_adv_object` | 9 / 9 | 100.00% | 100.00% |
 | `paint_surface` | 11 / 11 | 100.00% | 100.00% |
 | `pixel_format` | 2 / 2 | 100.00% | 100.00% |
-| `player` | 119 / 125 | 99.26% | 99.26% |
+| `player` | 120 / 125 | 99.27% | 99.27% |
 | `player_color` | 3 / 3 | 100.00% | 100.00% |
 | `popup_window` | 19 / 19 | 100.00% | 100.00% |
 | `unit_3e7820` | 1 / 1 | 100.00% | 100.00% |
@@ -152,10 +168,11 @@
 | `random_monster_experience` | 4 / 4 | 100.00% | 100.00% |
 | `resource_file` | 7 / 7 | 100.00% | 100.00% |
 | `resource_file_dir` | 22 / 22 | 100.00% | 100.00% |
-| `scale_bitmap` | 7 / 8 | 98.19% | 98.19% |
+| `scale_bitmap` | 8 / 8 | 100.00% | 100.00% |
 | `scaled_adventure_map_drawer` | 16 / 16 | 100.00% | 100.00% |
 | `scenario_cut_scene_id` | 13 / 13 | 100.00% | 100.00% |
 | `scenario_cut_scene_info` | 5 / 5 | 100.00% | 100.00% |
+| `scenario_info_window` | 45 / 45 | 100.00% | 100.00% |
 | `script_action_type` | 19 / 19 | 100.00% | 100.00% |
 | `script_adjust_cur_spell_points` | 19 / 19 | 100.00% | 100.00% |
 | `script_adjust_hero_attribute` | 50 / 50 | 100.00% | 100.00% |
@@ -223,6 +240,7 @@
 | `spell_icon_window` | 6 / 6 | 100.00% | 100.00% |
 | `spell_properties` | 33 / 33 | 100.00% | 100.00% |
 | `spell_set` | 11 / 11 | 100.00% | 100.00% |
+| `spellbook_window` | 132 / 132 | 100.00% | 100.00% |
 | `split_creatures_dialog` | 16 / 16 | 100.00% | 100.00% |
 | `standard_c_file` | 10 / 10 | 100.00% | 100.00% |
 | `standard_campaign_id` | 4 / 4 | 100.00% | 100.00% |
@@ -254,6 +272,7 @@
 | `window_background` | 9 / 9 | 100.00% | 100.00% |
 | `window_clip_list` | 23 / 23 | 100.00% | 100.00% |
 | `window_paint_surface` | 9 / 9 | 100.00% | 100.00% |
+| `windows_game` | 90 / 90 | 100.00% | 100.00% |
 | `deflate` | 14 / 14 | 100.00% | 100.00% |
 | `crc32` | 1 / 1 | 100.00% | 100.00% |
 | `inflate` | 5 / 5 | 100.00% | 100.00% |

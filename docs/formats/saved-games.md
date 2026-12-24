@@ -291,3 +291,33 @@ The version, now 23, stands in the part that the stacks share.
 | artifacts | backpack |
 | events | built-in, timed, triggerable and continuous |
 | `uint8` | from 9: importance for the computer player |
+
+## What the obelisks of a color give
+
+`t_obelisk_data::read` 0x007C60A0; the version is that of the saved game. Before 10 the game takes the usual artifact of the
+color and wants all obelisks.
+
+| Type | Meaning |
+|---|---|
+| `uint16` | from 10: version, 0 |
+| `uint16` | from 10: how many obelisks must be seen, 65535 for all |
+| `uint16` n | from 10: rewards |
+| n × reward | |
+
+A reward, `t_obelisk_reward::read` 0x007C7040, `write` 0x007C7450 and 0x007C7600:
+
+| Type | Meaning |
+|---|---|
+| `uint16` | version, 0 |
+| text | `artifact` or `material` |
+| artifact, `uint32` | an artifact and how many of it |
+| `uint8`, `uint32` | or a material and how much of it |
+
+## Smaller parts of the state of a game
+
+| Part | Type | Meaning |
+|---|---|---|
+| `t_bool_array` | `uint16` n, n × `bool` | the heroes that are allowed, by portrait |
+| `t_scenario_cut_scene_info` | `uint16`, text, text, text | version 0, the text, the keywords of the picture and of the voice; an empty keyword and an unknown one both mean none |
+| `t_campaign_file_ref` | `bool`, text | 1 and the keyword of a campaign of the game, or 0 and the name of a file |
+| old timed event, 0x004CAB30 | `uint16`, `uint16`, script | first day and interval; from version 1 two `bool` before the script, which are skipped. For saved games in which the events had no version of their own |

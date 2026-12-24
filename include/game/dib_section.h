@@ -30,8 +30,9 @@ private:
 	HBITMAP m_handle;
 };
 
-template <class t_pixel>
-inline t_dib_section<t_pixel>::t_dib_section(int width, int height, int red_mask, int green_mask, int blue_mask)
+// Pixels of 16 bits have a constructor of their own.
+template <>
+inline t_dib_section<unsigned short>::t_dib_section(int width, int height, int red_mask, int green_mask, int blue_mask)
 {
 	void* data_ptr;
 	int   pitch;
@@ -39,8 +40,8 @@ inline t_dib_section<t_pixel>::t_dib_section(int width, int height, int red_mask
 	construct_dib_section16(width, height, red_mask, green_mask, blue_mask, m_handle, data_ptr, pitch);
 	// The debug build of October 2002 gives a reason here: "construct_dib_section16() failed".
 	if (m_handle == 0)
-		throw t_constructor_failure<t_dib_section<t_pixel> >("");
-	init(width, height, pitch, reinterpret_cast<t_pixel*>(data_ptr));
+		throw t_constructor_failure<t_dib_section<unsigned short> >("");
+	init(width, height, pitch, reinterpret_cast<unsigned short*>(data_ptr));
 }
 
 #endif

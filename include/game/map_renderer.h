@@ -1,7 +1,7 @@
 // Draws the adventure map into a buffer that its client owns.
 //
-// Evidence: the debug map has the names. The order of the virtual functions is that of the tables in the executable. What
-// t_map_renderer keeps besides its implementation is not known yet.
+// Evidence: the debug map has the names. The order of the virtual functions is that of the tables in the executable. The two
+// points of on_view_moved are the new position and the size, as move_view and set_view_level pass them.
 #ifndef MAP_RENDERER_H
 #define MAP_RENDERER_H
 
@@ -12,8 +12,18 @@
 #include "screen_point.h"
 #include "screen_rect.h"
 #include "shared_ptr.h"
+#include "vector_set.h"
 
+class t_abstract_adv_object;
 class t_abstract_adventure_map;
+struct t_level_map_point_2d;
+struct t_map_point_2d;
+class t_visibility_point;
+
+namespace map_renderer_details
+{
+	class t_internal_map_data;
+}
 
 class t_map_renderer_client
 {
@@ -22,7 +32,7 @@ public:
 	virtual void                                             on_rects_dirtied(std::vector<t_screen_rect> const& rects)
 	{
 	}
-	virtual void on_view_moved(int level, t_screen_point const& old_pos, t_screen_point const& new_pos)
+	virtual void on_view_moved(int level, t_screen_point const& pos, t_screen_point const& size)
 	{
 	}
 
@@ -35,10 +45,32 @@ protected:
 class t_map_renderer
 {
 public:
+	// Tells which objects the mouse shall not find.
+	class t_abstract_exclude_func
+	{
+	public:
+		virtual ~t_abstract_exclude_func()
+		{
+		}
+
+		virtual bool operator()(int object_id) const = 0;
+	};
+
 	t_map_renderer(t_map_renderer_client& client, t_abstract_adventure_map const& adventure_map);
 	virtual ~t_map_renderer();
 
+	static void on_adv_object_moved(t_abstract_adventure_map const& adventure_map, int object_id);
+	static void on_adv_object_placed(t_abstract_adventure_map const& adventure_map, int object_id);
+	static void on_adv_object_removed(t_abstract_adventure_map const& adventure_map, t_abstract_adv_object const& object,
+	                                  t_level_map_point_2d const& point);
+	static void on_moving_adv_object(t_abstract_adventure_map const& adventure_map, int object_id);
+	static void on_removing_adv_object(t_abstract_adventure_map const& adventure_map, int object_id);
+	static void on_visibility_changed(t_abstract_adventure_map const& adventure_map, int level, int team,
+	                                  t_vector_set<t_visibility_point> const& visibility_points,
+	                                  t_vector_set<t_map_point_2d> const&     shroud_points);
+
 	void           enable_animation(bool enable);
+	t_map_point_2d get_map_point(t_screen_point const& point) const;
 	int            get_team_view() const;
 	int            get_view_level() const;
 	t_screen_point get_view_pos() const;
@@ -48,6 +80,7 @@ public:
 	void           refresh();
 	void           set_team_view(int team);
 	void           set_view_level(int level);
+	bool           tile_hit_test(t_screen_point const& point, t_map_point_2d& map_point) const;
 	void           update(t_screen_rect const& rect);
 
 protected:
@@ -55,10 +88,14 @@ protected:
 
 	virtual t_shared_ptr<t_abstract_bitmap<unsigned short> > create_back_buffer(t_screen_point const& size);
 	virtual void                                             on_rects_dirtied(std::vector<t_screen_rect> const& rects);
-	virtual void on_view_moved(int level, t_screen_point const& old_pos, t_screen_point const& new_pos);
+	virtual void on_view_moved(int level, t_screen_point const& pos, t_screen_point const& size);
 
 private:
 	class t_impl;
+	friend class t_impl;
+	friend class map_renderer_details::t_internal_map_data;
+
+	int adv_object_hit_test_helper(t_screen_point const& point, t_abstract_exclude_func const& is_excluded) const;
 
 	t_owned_ptr<t_impl> m_impl;
 };

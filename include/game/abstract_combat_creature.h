@@ -22,7 +22,6 @@
 
 class t_combat_action_message;
 class t_creature_array;
-class t_player;
 
 enum t_spell_source
 {
@@ -50,8 +49,11 @@ public:
 	};
 
 	// `place` is the place in the original army, -1 for summoned creatures.
-	t_abstract_combat_creature(t_creature_stack* stack, int place, bool defender, t_player const* player);
-	virtual ~t_abstract_combat_creature();
+	// `magic_dampener` is what the building of that name adds to the resistance, in percent.
+	//
+	// Evidence: the debug build has the player as the last argument. The game gives get_magic_resistance a number here and in
+	// t_hero, and 0x005EB4A0 takes it from the battlefield.
+	t_abstract_combat_creature(t_creature_stack* stack, int place, bool defender, int magic_dampener);
 
 	virtual bool              belongs_to(bool defender) const;
 	virtual bool              controlled_by(bool defender) const;

@@ -1,5 +1,5 @@
-// Makes the objects of the adventure map from the names of their models. A class enters itself with a static
-// t_object_registration.
+// Makes the objects of the adventure map from the names of their models. A class registers itself for a type of
+// object with a static t_object_registration; it may do so for one subtype only.
 //
 // Evidence: the debug map has the classes and functions; the initializer of g_garrison_registration (0x00442380) gives the
 // layout of a registration.
@@ -8,8 +8,8 @@
 
 #include <string>
 
-enum t_adv_object_type;
-class t_qualified_adv_object_type;
+#include "adv_object_type.h"
+
 class t_stationary_adventure_object;
 
 class t_object_factory_base
@@ -34,13 +34,21 @@ class t_object_registration_base
 {
 public:
 	t_object_registration_base(t_adv_object_type type, t_object_factory_base const* factory);
+	t_object_registration_base(t_adv_object_type type, int major_subtype, t_object_factory_base const* factory);
+	t_object_registration_base(t_adv_object_type type, int major_subtype, int minor_subtype,
+	                           t_object_factory_base const* factory);
 };
 
 template <class t_object>
-class t_object_registration : private t_object_registration_base
+class t_object_registration : public t_object_registration_base
 {
 public:
-	t_object_registration(t_adv_object_type type) : t_object_registration_base(type, &m_factory)
+	t_object_registration(t_adv_object_type type)
+		: t_object_registration_base(type, &m_factory)
+	{
+	}
+	t_object_registration(t_adv_object_type type, int major_subtype)
+		: t_object_registration_base(type, major_subtype, &m_factory)
 	{
 	}
 

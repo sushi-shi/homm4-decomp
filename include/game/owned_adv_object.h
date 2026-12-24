@@ -7,6 +7,7 @@
 #include "adventure_object.h"
 #include "player_color.h"
 
+class t_adv_object_model;
 class t_qualified_adv_object_type;
 
 class t_abstract_stationary_adv_object : virtual public t_abstract_adv_object
@@ -15,6 +16,8 @@ public:
 	t_abstract_stationary_adv_object(std::string const& model_name);
 	t_abstract_stationary_adv_object(t_abstract_stationary_adv_object const& other);
 	virtual ~t_abstract_stationary_adv_object();
+
+	t_adv_object_model const& get_model() const;
 
 	virtual void               accept(t_abstract_adv_object_visitor& visitor);
 	virtual void               accept(t_abstract_adv_object_visitor& visitor) const;

@@ -363,6 +363,7 @@ rva	name	reason
 0xfbd0	??D?$t_counted_ptr@Vt_adv_teleporter_exit@@@@QBEAAVt_adv_teleporter_exit@@XZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
 0xfbd0	??D?$t_counted_ptr@Vt_adv_whirlpool@@@@QBEAAVt_adv_whirlpool@@XZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
 0xfbd0	??D?$t_counted_ptr@Vt_battlefield@@@@QBEAAVt_battlefield@@XZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
+0xfbd0	??D?$t_counted_ptr@Vt_battlefield_terrain_map@@@@QBEAAVt_battlefield_terrain_map@@XZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
 0xfbd0	??D?$t_counted_ptr@Vt_campaign_file_header@@@@QBEAAVt_campaign_file_header@@XZ	equal bodies and references; the copy that was kept stands in -
 0xfbd0	??D?$t_counted_ptr@Vt_combat_context@@@@QBEAAVt_combat_context@@XZ	equal bodies and references; the copy that was kept stands here
 0xfbd0	??D?$t_counted_ptr@Vt_combat_creature@@@@QBEAAVt_combat_creature@@XZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
@@ -686,6 +687,7 @@ rva	name	reason
 0x2e870	??1?$vector@Ut_combat_path_point@@V?$allocator@Ut_combat_path_point@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in adv_altar
 0x2e870	??1?$vector@Ut_creature_amount_pair@?%C:\Work\game\adv_whirlpool.cpp839519380@@V?$allocator@Ut_creature_amount_pair@?%C:\Work\game\adv_whirlpool.cpp839519380@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in adv_altar
 0x2e870	??1?$vector@Ut_creature_pair@@V?$allocator@Ut_creature_pair@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in adv_altar
+0x2e870	??1?$vector@Ut_elevation_rect@?%C:\Work\game\combat_window.cpp956028317@@V?$allocator@Ut_elevation_rect@?%C:\Work\game\combat_window.cpp956028317@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in adv_altar
 0x2e870	??1?$vector@Ut_file_button@t_dialog_file@@V?$allocator@Ut_file_button@t_dialog_file@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in adv_altar
 0x2e870	??1?$vector@Ut_guild_spell@@V?$allocator@Ut_guild_spell@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in adv_altar
 0x2e870	??1?$vector@Ut_int_pixel@?%C:\Work\game\scale_bitmap.cpp61410395@@V?$allocator@Ut_int_pixel@?%C:\Work\game\scale_bitmap.cpp61410395@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in adv_altar
@@ -783,6 +785,7 @@ rva	name	reason
 0x457e0	?read@t_single_use_object@@UAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABVt_qualified_adv_object_type@@H@Z	equal bodies and references; the copy that was kept stands in adv_magic_gem
 0x4a5a0	?get@?$t_basic_isometric_map@Vt_isometric_tile_map_base@@Vt_adventure_tile@@@@QBEABVt_adventure_tile@@ABUt_level_map_point_2d@@@Z	equal bodies and references; the copy that was kept stands in adv_obelisk
 0x4b780	?table@?1??get_adv_object_type_info_table@?%C:\Work\game\adv_object_icon_type.cpp224409126@@YAPBUt_adv_object_type_info@1@XZ@$APAU21@A	equal bodies and references; the copy that was kept stands in adv_object_icon_type
+0x4d630	??5@YAAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@AAV01@AAUt_map_point_2d@@@Z	equal bodies and references; the copy that was kept stands in adv_object_model
 0x4de00	??1?$auto_ptr@V?$basic_streambuf@DU?$char_traits@D@std@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in adv_object_model
 0x4de00	??1?$auto_ptr@V?$t_abstract_bitmap@G@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in adv_object_model
 0x4de00	??1?$auto_ptr@Vt_adv_object_flag@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in adv_object_model
@@ -829,6 +832,7 @@ rva	name	reason
 0x7a010	??1?$t_counted_const_ptr@Vt_adv_ferry@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x7a010	??1?$t_counted_const_ptr@Vt_combat_creature@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x7a010	??1?$t_counted_const_ptr@Vt_combat_saveable_object@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
+0x7a010	??1?$t_counted_ptr@$$CBVt_combat_creature@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x7a010	??1?$t_counted_ptr@Ut_artifact_definition@?%C:\Work\game\default_artifacts.cpp293284950@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x7a010	??1?$t_counted_ptr@Ut_creature_influence@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x7a010	??1?$t_counted_ptr@Ut_item_help@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
@@ -1599,6 +1603,8 @@ rva	name	reason
 0x1369a0	??1t_carryover_artifact@@QAE@XZ	equal bodies and references; the copy that was kept stands in army_dialog_base
 0x137630	?get_click_handler@t_button@@QBE?AV?$t_handler_1@PAVt_button@@@@XZ	equal bodies and references; the copy that was kept stands in army_dialog_base
 0x139170	?_Buynode@?$list@PAVt_adventure_frame_listener@@V?$allocator@PAVt_adventure_frame_listener@@@std@@@std@@IAEPAU_Node@12@PAU312@0@Z	equal bodies and references; the copy that was kept stands in army_dialog_base
+0x139170	?_Buynode@?$list@PAVt_combat_action_message_displayer@@V?$allocator@PAVt_combat_action_message_displayer@@@std@@@std@@IAEPAU_Node@12@PAU312@0@Z	equal bodies and references; the copy that was kept stands in army_dialog_base
+0x139170	?_Buynode@?$list@PAVt_combat_termination_listener@@V?$allocator@PAVt_combat_termination_listener@@@std@@@std@@IAEPAU_Node@12@PAU312@0@Z	equal bodies and references; the copy that was kept stands in army_dialog_base
 0x139170	?_Buynode@?$list@PAVt_creature_array_window@@V?$allocator@PAVt_creature_array_window@@@std@@@std@@IAEPAU_Node@12@PAU312@0@Z	equal bodies and references; the copy that was kept stands in army_dialog_base
 0x139170	?_Buynode@?$list@PAVt_network_message_processor@@V?$allocator@PAVt_network_message_processor@@@std@@@std@@IAEPAU_Node@12@PAU312@0@Z	equal bodies and references; the copy that was kept stands in -
 0x139170	?_Buynode@?$list@PAVt_town@@V?$allocator@PAVt_town@@@std@@@std@@IAEPAU_Node@12@PAU312@0@Z	equal bodies and references; the copy that was kept stands in army_dialog_base
@@ -1910,6 +1916,7 @@ rva	name	reason
 0x220140	??0?$list@Viterator@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@V?$allocator@Viterator@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@@3@@std@@QAE@ABV?$allocator@Viterator@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@@1@@Z	equal bodies and references; the copy that was kept stands in adventure_ai
 0x220140	??0?$list@W4t_player_color@@V?$allocator@W4t_player_color@@@std@@@std@@QAE@ABV?$allocator@W4t_player_color@@@1@@Z	equal bodies and references; the copy that was kept stands in combat_spell_single_target
 0x220140	??0?$list@W4t_spell@@V?$allocator@W4t_spell@@@std@@@std@@QAE@ABV?$allocator@W4t_spell@@@1@@Z	equal bodies and references; the copy that was kept stands in combat_spell_single_target
+0x229690	??1t_remote_battlefield_creator@?%C:\Work\game\combat_window.cpp956028317@@UAE@XZ	equal bodies and references; the copy that was kept stands in combat_window
 0x22df00	??At_creature_array@@QBEABVt_creature_stack@@H@Z	equal bodies and references; the copy that was kept stands in combat_window
 0x2345f0	??0t_visible_caravan@t_dialog_caravan_view@@QAE@XZ	equal bodies and references; the copy that was kept stands in combat_window
 0x236da0	?insert@?$vector@Ut_timed_bonus@@V?$allocator@Ut_timed_bonus@@@std@@@std@@QAEPAUt_timed_bonus@@PAU3@ABU3@@Z	equal bodies and references; the copy that was kept stands in combat_window
@@ -2330,6 +2337,7 @@ rva	name	reason
 0x3f31a0	??0?$t_counted_ptr@Vt_area_effect_point@@@@QAE@ABV0@@Z	equal bodies and references; the copy that was kept stands in quicksand
 0x3f31a0	??0?$t_counted_ptr@Vt_army_mover@@@@QAE@ABV0@@Z	equal bodies and references; the copy that was kept stands in quicksand
 0x3f31a0	??0?$t_counted_ptr@Vt_artifact_effect@@@@QAE@ABV0@@Z	equal bodies and references; the copy that was kept stands in quicksand
+0x3f31a0	??0?$t_counted_ptr@Vt_battlefield@@@@QAE@ABV0@@Z	equal bodies and references; the copy that was kept stands in quicksand
 0x3f31a0	??0?$t_counted_ptr@Vt_bitmap_layer_window@@@@QAE@ABV0@@Z	equal bodies and references; the copy that was kept stands in quicksand
 0x3f31a0	??0?$t_counted_ptr@Vt_campaign_file_header@@@@QAE@ABV?$t_counted_ptr@Vt_multi_scenario_campaign_file_header@@@@@Z	equal bodies and references; the copy that was kept stands in quicksand
 0x3f31a0	??0?$t_counted_ptr@Vt_carryover_data@@@@QAE@ABV0@@Z	equal bodies and references; the copy that was kept stands in -
@@ -2373,6 +2381,7 @@ rva	name	reason
 0x400250	?capacity@?$vector@Ut_resource_entry@@V?$allocator@Ut_resource_entry@@@std@@@std@@QBEIXZ	equal bodies and references; the copy that was kept stands in resource_dir
 0x4004f0	?erase@?$list@PAVt_adventure_frame_listener@@V?$allocator@PAVt_adventure_frame_listener@@@std@@@std@@QAE?AViterator@12@V312@0@Z	equal bodies and references; the copy that was kept stands in resource_dir
 0x4004f0	?erase@?$list@PAVt_adventure_tile@@V?$allocator@PAVt_adventure_tile@@@std@@@std@@QAE?AViterator@12@V312@0@Z	equal bodies and references; the copy that was kept stands in resource_dir
+0x4004f0	?erase@?$list@PAVt_combat_termination_listener@@V?$allocator@PAVt_combat_termination_listener@@@std@@@std@@QAE?AViterator@12@V312@0@Z	equal bodies and references; the copy that was kept stands in resource_dir
 0x4004f0	?erase@?$list@PAVt_creature_array@@V?$allocator@PAVt_creature_array@@@std@@@std@@QAE?AViterator@12@V312@0@Z	equal bodies and references; the copy that was kept stands in resource_dir
 0x4004f0	?erase@?$list@PAVt_network_message_processor@@V?$allocator@PAVt_network_message_processor@@@std@@@std@@QAE?AViterator@12@V312@0@Z	equal bodies and references; the copy that was kept stands in -
 0x4004f0	?erase@?$list@Ut_adv_map_point@@V?$allocator@Ut_adv_map_point@@@std@@@std@@QAE?AViterator@12@V312@0@Z	equal bodies and references; the copy that was kept stands in resource_dir

@@ -349,12 +349,13 @@ rva	kind	unit	name
 0x229750	function	combat_window	??_Gt_normal_battlefield_creator@?%C:\Work\game\combat_window.cpp956028317@@UAEPAXI@Z
 0x22e610	function	combat_window	??_Gt_cast_once_visitor@?%C:\Work\game\combat_window.cpp956028317@@UAEPAXI@Z
 0x22e630	function	combat_window	??1t_cast_once_visitor@?%C:\Work\game\combat_window.cpp956028317@@UAE@XZ
-0x2345f0	data	-	??0t_visible_caravan@t_dialog_caravan_view@@QAE@XZ
+0x2345f0	function	-	??0t_combat_target@@QAE@XZ
 0x236ff0	function	-	?insert@?$list@Vt_combat_target@@V?$allocator@Vt_combat_target@@@std@@@std@@QAE?AViterator@12@V312@ABVt_combat_target@@@Z
 0x237050	function	-	?erase@?$list@Vt_combat_target@@V?$allocator@Vt_combat_target@@@std@@@std@@QAE?AViterator@12@V312@0@Z
 0x237450	function	combat_window	?_Ufill@?$vector@Ut_elevation_rect@?%C:\Work\game\combat_window.cpp956028317@@V?$allocator@Ut_elevation_rect@?%C:\Work\game\combat_window.cpp956028317@@@std@@@std@@IAEXPAUt_elevation_rect@?%C:\Work\game\combat_window.cpp956028317@@IABU34@@Z
 0x2376a0	function	-	??Rt_combat_random_number_generator@@QAEHHHHH@Z
 0x2376c0	function	-	??Rt_combat_random_number_generator@@QAEHHHHHH@Z
+0x2377b0	function	-	?get@@YA?AUt_map_point_2d@@AAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z
 0x2379c0	function	-	??_E?$t_bound_handler_1@Vt_combat_window@@PAVt_button@@@@W7AEPAXI@Z
 0x2379d0	function	-	??_E?$t_bound_handler_1@Vt_battlefield@@PAVt_button@@@@W7AEPAXI@Z
 0x23e940	function	-	?_Xran@?$bitset@$0FG@@std@@ABEXXZ

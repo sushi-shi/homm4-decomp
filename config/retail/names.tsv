@@ -78,7 +78,6 @@ rva	kind	unit	name
 0x14de00	function	-	?get_effect@?$t_effect@Vt_combined_effect@t_artifact_prop@@$0DL@@t_artifact_prop@@UBE?AW4t_artifact_effect_type@@XZ
 0x14deb0	function	-	??_G?$t_effect@Vt_combined_effect@t_artifact_prop@@$0DL@@t_artifact_prop@@UAEPAXI@Z
 0x14e4f0	function	-	??1?$t_effect@Vt_combined_effect@t_artifact_prop@@$0DL@@t_artifact_prop@@UAE@XZ
-0x151de0	function	artifact_spell_icon	?get_artifact_spell_icon@@YA?AV?$t_cached_ptr@Vt_bitmap_layer@@@@ABVt_artifact@@H@Z
 0x170f30	function	-	?get_creature@t_battlefield@@QBEPAVt_combat_creature@@H@Z
 0x170f70	function	-	?get_stationary_object@t_battlefield@@QBE?AV?$t_counted_ptr@Vt_stationary_combat_object@@@@H@Z
 0x17bdf0	function	-	??1t_combat_area_shader_map@@QAE@XZ
@@ -418,7 +417,6 @@ rva	kind	unit	name
 0x336760	function	hero	?find@std@@YAPAW4t_artifact_type@@PAW42@0ABW42@@Z
 0x336780	function	hero	?_Construct@std@@YAXPAU?$pair@$$CBHV?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@@1@ABU21@@Z
 0x336820	function	hero	??_G?$pair@$$CBHV?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@@std@@QAEPAXI@Z
-0x33bc40	function	-	?is_hero_portrait_available@@YA_NH@Z
 0x348230	function	hire_hero_dialog	??_E?$t_bound_handler_1@Vt_hire_hero_dialog@@PAVt_text_edit_window@@@@W7AEPAXI@Z
 0x348280	function	hire_hero_dialog	??_E?$t_bound_handler_2@Vt_hire_hero_dialog@@PAVt_scrollbar@@H@@W7AEPAXI@Z
 0x348800	function	idle_processor	_$E15
@@ -668,6 +666,8 @@ rva	kind	unit	name
 0x48b390	function	threat_footprint	_$E17
 0x48c510	function	unit_48c4f0	??_Gt_timed_callback@@UAEPAXI@Z
 0x4a46a0	function	adventure_frame	??1t_timed_callback@@UAE@XZ
+0x4a6440	function	town_list_window	??_E?$t_bound_handler_2@Vt_town_list_window@@PAVt_scrollbar@@H@@W7AEPAXI@Z
+0x4a6450	function	town_list_window	??_E?$t_bound_handler_2@Vt_town_list_window@@PAVt_button@@H@@W7AEPAXI@Z
 0x4a8e30	function	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
 0x4a8e40	function	town_prison_window	??_E?$t_bound_handler_2@Vt_town_prison_window@@PAVt_button@@H@@W7AEPAXI@Z
 0x4a8e60	function	town_prison_window	??_E?$t_bound_handler_2@Vt_town_prison_window@@PAVt_scrollbar@@H@@W7AEPAXI@Z
@@ -2518,8 +2518,7 @@ rva	kind	unit	name
 0x6d0038	data	-	?_Nil@?$_Tree@PAVt_player@@PAV1@U_Kfn@?$set@PAVt_player@@U?$less@PAVt_player@@@std@@V?$allocator@PAVt_player@@@3@@std@@U?$less@PAVt_player@@@4@V?$allocator@PAVt_player@@@4@@std@@1PAU_Node@12@A
 0x6d003c	data	-	?_Nilrefs@?$_Tree@PAVt_player@@PAV1@U_Kfn@?$set@PAVt_player@@U?$less@PAVt_player@@@std@@V?$allocator@PAVt_player@@@3@@std@@U?$less@PAVt_player@@@4@V?$allocator@PAVt_player@@@4@@std@@1IA
 0x6d0040	data	town_drawing	_?replacements@?1??get_replaced_buildings@@YAABV?$bitset@$0CL@@std@@W4t_town_building@@@Z@4Vt_replacement_array@?%C:\Work\game\town_drawing.cpp2768712833@@B
-0x6d01c0	data	-	?g_town_list_marker@@3Vt_bitmap_layer_cache@@A
-0x6d01f0	data	town_drawing	_k_tile_size
+0x6d01f0	data	town_list_window	_k_tile_size
 0x6d0250	data	town_prison_window	_k_tile_size
 0x6d0a28	data	transition_calculator	_?types@?1??get_terrain_evaluation_type_vector@?%C:\Work\game\transition_calculator.cpp62883336@@YAABV?$vector@Vt_full_terrain_type@@V?$allocator@Vt_full_terrain_type@@@std@@@std@@XZ@4V34@A
 0x6d0a3c	data	transition_calculator	_?k_water_terrains@?1??choose_set@?%C:\Work\game\transition_calculator.cpp62883336@@YAHVt_full_terrain_type@@0@Z@4V?$bitset@$0BD@@std@@B

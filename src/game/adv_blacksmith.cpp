@@ -151,7 +151,8 @@ void t_adv_blacksmith_base::right_click(t_mouse_event const& event, t_adventure_
 		replacer.add_artifact(m_potions[i]);
 	for (i = 0; i < k_item_count; i++)
 		replacer.add_artifact(m_items[i]);
-	replacer.add_artifact(m_weapons[0]);
+	for (i = 0; i < k_weapon_count; i++)
+		replacer.add_artifact(m_weapons[i]);
 	text = replacer(get_text("Help"));
 	show_popup_text(text, event.screen_point);
 }
@@ -196,24 +197,25 @@ void t_adv_blacksmith::create_items_list()
 	if (m_potions[0].get_icon() != k_artifact_none)
 		return;
 
-	t_artifact_set const& allowed = m_map->get_allowed_artifacts();
 	std::vector<bool>     used;
-	int                   count = 0;
+	t_artifact_set const& allowed = m_map->get_allowed_artifacts();
+	int                   count;
 	int                   i;
 	int                   choice;
 
 	used.resize(potion_vector.size(), false);
+	count = 0;
 	for (i = 0; i < potion_vector.size(); i++)
 	{
-		if (allowed.test(potion_vector[i]))
+		if (allowed[potion_vector[i]])
 			count++;
 	}
 	for (i = 0; i < k_potion_count; i++)
 	{
 		do
 		{
-			choice = random(potion_vector.size());
-		} while (used[choice] || !allowed.test(potion_vector[choice]) && count > 0);
+			choice = random(0, potion_vector.size() - 1);
+		} while (used[choice] || !allowed[potion_vector[choice]] && count > 0);
 		m_potions[i] = get_default_artifact(potion_vector[choice]);
 		used[choice] = true;
 		count--;
@@ -222,15 +224,15 @@ void t_adv_blacksmith::create_items_list()
 	count = 0;
 	for (i = 0; i < item_vector.size(); i++)
 	{
-		if (allowed.test(item_vector[i]))
+		if (allowed[item_vector[i]])
 			count++;
 	}
 	for (i = 0; i < k_item_count; i++)
 	{
 		do
 		{
-			choice = random(item_vector.size());
-		} while (used[choice] || !allowed.test(item_vector[choice]) && count > 0);
+			choice = random(0, item_vector.size() - 1);
+		} while (used[choice] || !allowed[item_vector[choice]] && count > 0);
 		m_items[i] = get_default_artifact(item_vector[choice]);
 		used[choice] = true;
 		count--;
@@ -238,14 +240,14 @@ void t_adv_blacksmith::create_items_list()
 	count = 0;
 	for (i = 0; i < weapon_vector.size(); i++)
 	{
-		if (allowed.test(weapon_vector[i]))
+		if (allowed[weapon_vector[i]])
 			count++;
 	}
 	do
 	{
-		choice = random(weapon_vector.size());
+		choice = random(0, weapon_vector.size() - 1);
 		// Retail bug: this looks up the item of that number, not the weapon.
-	} while (!allowed.test(item_vector[choice]) && count > 0);
+	} while (!allowed[item_vector[choice]] && count > 0);
 	m_weapons[0] = get_default_artifact(weapon_vector[choice]);
 }
 
@@ -334,8 +336,8 @@ void t_adv_conservatory::create_items_list()
 	item = m_potions;
 	for (i = 0; i < k_level_count; i++)
 	{
-		std::bitset<k_spell_count> choices = spells[i] & allowed_spells;
 		int                        count = 0;
+		std::bitset<k_spell_count> choices = spells[i] & allowed_spells;
 
 		if (choices.count() < k_spell_counts[i])
 			choices = spells[i];

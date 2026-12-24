@@ -162,7 +162,7 @@ void t_steal_all::execute(t_combat_creature&)
 	t_combat_action_message            message(*m_caster, get_action_text(false), k_combat_action_message_priority_2);
 
 	spell = new t_steal_enchantment(m_battlefield, k_spell_steal_enchantment);
-	spell->set_cast_spell(m_cast_spell);
+	spell->set_cast_spell(m_spell);
 	pay_cost();
 	for (;;)
 	{

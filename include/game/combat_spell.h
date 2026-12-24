@@ -49,7 +49,7 @@ public:
 	std::string                      get_action_text(bool mirrored) const;
 	t_spell                          get_spell() const
 	{
-		return m_cast_spell;
+		return m_spell;
 	}
 	t_artifact_type                  get_artifact_type() const
 	{
@@ -70,7 +70,7 @@ public:
 	void                             set_artifact(t_artifact_slot slot, int backpack_index);
 	void                             set_cast_spell(t_spell spell)
 	{
-		m_spell = spell;
+		m_cast_spell = spell;
 	}
 	void                             set_caster(t_counted_ptr<t_combat_creature> caster)
 	{
@@ -85,10 +85,10 @@ protected:
 	t_artifact_type                  m_artifact_type;
 	int                              m_backpack_index;
 	t_battlefield&                   m_battlefield;
-	t_spell                          m_spell;
+	t_spell                          m_cast_spell;
 	t_counted_ptr<t_combat_creature> m_caster;
 	bool                             m_is_from_artifact;
-	t_spell                          m_cast_spell;
+	t_spell                          m_spell;
 };
 
 #endif

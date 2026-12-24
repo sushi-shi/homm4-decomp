@@ -354,14 +354,14 @@ t_mouse_window* t_quicksand_spell::mouse_move(t_screen_point const& point, std::
 		return m_battlefield.get_blocked_cursor();
 	if (!m_is_drawing)
 	{
-		help_text = replace_spell_keywords(k_text_cast_here, *m_caster, m_cast_spell, 0);
+		help_text = replace_spell_keywords(k_text_cast_here, *m_caster, m_spell, 0);
 		return m_battlefield.get_spell_cursor();
 	}
 
 	t_map_point_2d last = m_points.back();
 	t_map_point_2d cell;
 
-	help_text = replace_spell_keywords(k_text_cast_here, *m_caster, m_cast_spell, 0);
+	help_text = replace_spell_keywords(k_text_cast_here, *m_caster, m_spell, 0);
 
 	t_screen_point distance = point - m_last_point;
 	int            width = m_battlefield.get_model_scale() * 32.0;
@@ -381,7 +381,7 @@ t_mouse_window* t_quicksand_spell::mouse_move(t_screen_point const& point, std::
 	if (steps < abs(offset.column))
 		steps = abs(offset.column);
 
-	int power = m_caster->get_spell_power(m_cast_spell, -1);
+	int power = m_caster->get_spell_power(m_spell, -1);
 	int i;
 
 	for (i = 0; i < steps; i++)

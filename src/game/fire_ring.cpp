@@ -79,7 +79,7 @@ bool t_fire_ring::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr
                           bool mirrored)
 {
 	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_2);
-	int                     damage = target->modify_spell_damage(caster, power, m_cast_spell);
+	int                     damage = target->modify_spell_damage(caster, power, m_spell);
 
 	target->add_damage(damage, caster, false, false, message);
 	target->check_flinch(message);
@@ -99,7 +99,7 @@ void t_fire_ring::execute(t_combat_creature& target)
 
 	pay_cost();
 
-	int power = m_caster->get_spell_power(m_cast_spell, -1);
+	int power = m_caster->get_spell_power(m_spell, -1);
 
 	play_sound();
 	for (; iterator != end; iterator++)
@@ -213,17 +213,17 @@ bool t_fire_ring::can_cast(t_screen_point const& point, t_counted_ptr<t_combat_c
 	{
 		if (!m_battlefield.cell_hit_test(point, cell))
 			return false;
-		if (!check_line_of_sight(*m_caster, m_cast_spell, cell, help_text))
+		if (!check_line_of_sight(*m_caster, m_spell, cell, help_text))
 			return false;
 		targets = get_targets(cell);
 	}
 	else
 	{
-		if (!check_line_of_sight(*m_caster, m_cast_spell, *creature, help_text))
+		if (!check_line_of_sight(*m_caster, m_spell, *creature, help_text))
 			return false;
 		targets = get_targets(creature);
 	}
-	return contains_enemies(*m_caster, m_cast_spell, targets, help_text);
+	return contains_enemies(*m_caster, m_spell, targets, help_text);
 }
 
 VA(0x00715a90, 0x1b6)
@@ -261,7 +261,7 @@ t_combat_creature_list t_fire_ring::get_targets(t_map_point_2d const& position, 
 			continue;
 		if (creature == center)
 			continue;
-		if (!can_affect(*m_caster, m_cast_spell, *creature))
+		if (!can_affect(*m_caster, m_spell, *creature))
 			continue;
 		targets.push_back(creature);
 	}

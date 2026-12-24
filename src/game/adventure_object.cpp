@@ -387,8 +387,10 @@ bool t_adventure_object::find_adjacent_space(t_adv_map_point& result, t_creature
 	    = function_3_handler(find_adjacent_space_helper);
 	t_handler_2<t_adv_map_point const&, bool&> handler = add_3rd_argument<t_adv_map_point const&, bool&, t_find_adjacent_space_helper_data&>(helper, data);
 
-	return scan_adjacent_spaces(new t_discard_2nd_handler_3<t_adv_map_point const&, t_adv_map_point const&, bool&>(handler),
-	                            result);
+	t_handler_3<t_adv_map_point const&, t_adv_map_point const&, bool&> scan_handler
+	    = new t_discard_2nd_handler_3<t_adv_map_point const&, t_adv_map_point const&, bool&>(handler);
+
+	return scan_adjacent_spaces(scan_handler, result);
 }
 
 bool t_find_nearby_space_scanner::find_nearby_space(t_adv_map_point& result, t_adventure_path_finder& finder,

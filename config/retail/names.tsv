@@ -2952,9 +2952,12 @@ rva	kind	unit	name
 0x6c1c58	data	scaled_adventure_map_drawer	_k_tile_size
 0x6c31f0	data	scenario_info_window	_k_tile_size
 0x6c3208	data	school_of_magic	_k_tile_size
+0x6c3218	data	score_computer	_?creatures@?1??get_rank_creature@@YA?AW4t_creature_type@@HH@Z@4V?$vector@W4t_creature_type@@V?$allocator@W4t_creature_type@@@std@@@std@@A
+0x6c3228	data	score_computer	_?$S55@?1??get_rank_creature@@YA?AW4t_creature_type@@HH@Z@4EA
 0x6c3229	data	score_computer	__Wios_init
 0x6c322a	data	score_computer	__Ios_init
 0x6c3230	data	score_computer	_k_tile_size
+0x6c3238	data	score_computer	_?is_sorted@?1??get_rank_creature@@YA?AW4t_creature_type@@HH@Z@4_NA
 0x6c35ec	data	-	?_Nilrefs@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_action_type@@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_action_type@@Ut_string_insensitive_less@@V?$allocator@W4t_script_action_type@@@2@@2@Ut_string_insensitive_less@@V?$allocator@W4t_script_action_type@@@2@@std@@1IA
 0x6c35f0	data	-	?_Nil@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_action_type@@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_action_type@@Ut_string_insensitive_less@@V?$allocator@W4t_script_action_type@@@2@@2@Ut_string_insensitive_less@@V?$allocator@W4t_script_action_type@@@2@@std@@1PAU_Node@12@A
 0x6c3620	data	script_branch_action	_k_tile_size

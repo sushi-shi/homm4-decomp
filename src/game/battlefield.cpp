@@ -3012,7 +3012,7 @@ t_handler_1<t_combat_creature&> t_battlefield::multi_attack(t_combat_creature& c
 	t_combat_flinch*                          flinch = new t_combat_flinch(creature, target, message, !is_retaliation);
 
 	angle.position = creature.get_cell_position();
-	angle.angle = get_angle(creature.get_footprint_center(), target.get_const_object()->get_footprint_center());
+	angle.angle = get_angle(creature.get_footprint_center(), target.get_object()->get_footprint_center());
 	if (is_large)
 		targets = get_multi_attack_targets(creature, target, angle, creature.get_attack_range() + 9, true, false);
 	else
@@ -3050,7 +3050,7 @@ t_combat_creature_list t_battlefield::get_breath_targets(t_combat_creature const
 
 	start = attacker.get_footprint_center(position);
 	point = start;
-	distance = target.get_const_object()->get_footprint_center(target_position) - start;
+	distance = target.get_object()->get_footprint_center(target_position) - start;
 	range = attacker.get_attack_range();
 	limit = (attacker.get_footprint_size() + range * 2 + 18) * 8;
 	sign = sign_of(distance);
@@ -3104,7 +3104,7 @@ t_combat_flinch* t_battlefield::check_breath(t_combat_creature& creature, t_atta
 	t_combat_creature_list           targets;
 	t_combat_creature_list::iterator position;
 
-	targets = get_breath_targets(creature, target, creature.get_cell_position(), target.get_const_object()->get_cell_position(), false);
+	targets = get_breath_targets(creature, target, creature.get_cell_position(), target.get_object()->get_cell_position(), false);
 	for (position = targets.begin(); position != targets.end(); ++position)
 	{
 		t_combat_creature* other = *position;
@@ -3139,7 +3139,7 @@ void t_battlefield::show_breath_targets(t_combat_creature& creature, t_attackabl
 		select_target(0);
 		return;
 	}
-	targets = get_breath_targets(creature, target, angle.position, target.get_const_object()->get_cell_position(), true);
+	targets = get_breath_targets(creature, target, angle.position, target.get_object()->get_cell_position(), true);
 
 	t_combat_creature* target_creature = dynamic_cast<t_combat_creature*>(&target);
 

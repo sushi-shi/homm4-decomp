@@ -102,7 +102,7 @@ VA(0x00842200, 0x53)
 bool t_shroud_remover::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
 {
 	if (version > 0)
-		m_visited = get<std::bitset<k_player_color_count> >(stream);
+		m_visited = get<std::bitset<k_max_players> >(stream);
 	return true;
 }
 

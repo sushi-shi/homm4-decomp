@@ -3622,7 +3622,7 @@ void t_combat_creature::change_active_spell_effect()
 VA(0x005f7420, 0xce)
 t_pixel_24 const& t_combat_creature::get_message_color() const
 {
-	static t_pixel_24 const colors[k_player_color_count + 1] =
+	static t_pixel_24 const colors[k_player_color_count] =
 	{
 		t_pixel_24(255, 0, 0),
 		t_pixel_24(32, 62, 255),

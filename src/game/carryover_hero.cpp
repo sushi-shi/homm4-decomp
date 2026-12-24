@@ -138,7 +138,7 @@ bool t_carryover_hero::read_from_map(std::streambuf& stream, t_progress_handler*
 	if (version >= 1)
 	{
 		m_owner_color = static_cast<t_player_color>(get<unsigned char>(stream));
-		if (m_owner_color < 0 || m_owner_color >= k_player_color_count + 1)
+		if (m_owner_color < 0 || m_owner_color >= k_player_color_count)
 			return false;
 		if (!read_string16(stream, m_name))
 			return false;

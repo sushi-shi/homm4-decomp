@@ -394,7 +394,7 @@ t_carryover_data::t_carryover_data(t_carryover_data const& other)
 	t_player_color color;
 
 	std::copy(other.m_artifacts, other.m_artifacts + k_artifact_type_count, m_artifacts);
-	for (color = static_cast<t_player_color>(0); color < k_player_color_count; enum_incr(color))
+	for (color = static_cast<t_player_color>(0); color < k_max_players; enum_incr(color))
 		copy(other.m_heroes[color]).swap(m_heroes[color]);
 	copy(other.m_human_heroes).swap(m_human_heroes);
 }
@@ -402,7 +402,7 @@ t_carryover_data::t_carryover_data(t_carryover_data const& other)
 VA(0x005bbc20, 0x79)
 void t_carryover_data::add(t_counted_ptr<t_hero_carryover_data> hero, t_player_color color)
 {
-	assert(color >= 0 && color < k_player_color_count);
+	assert(color >= 0 && color < k_max_players);
 	add_hero_to_pool(m_heroes[color], hero);
 }
 
@@ -459,7 +459,7 @@ bool t_carryover_data::append(std::streambuf& stream)
 	hero_version = -1;
 	if (version == 1)
 		hero_version = 1;
-	for (i = 0; i < k_player_color_count; i++)
+	for (i = 0; i < k_max_players; i++)
 	{
 		if (!read_hero_pool(stream, m_heroes[i], hero_version))
 			return false;
@@ -564,7 +564,7 @@ std::vector<t_carryover_artifact> t_carryover_data::retrieve_artifacts(t_artifac
 VA(0x005bcd70, 0x2d)
 t_counted_ptr<t_hero_carryover_data> t_carryover_data::retrieve_most_powerful_hero(t_player_color color)
 {
-	assert(color >= 0 && color < k_player_color_count);
+	assert(color >= 0 && color < k_max_players);
 	return retrieve_most_powerful_hero_from_pool(m_heroes[color]);
 }
 
@@ -582,7 +582,7 @@ t_counted_ptr<t_hero_carryover_data> t_carryover_data::retrieve_named_hero(std::
 
 	if (hero.get() != 0)
 		return hero;
-	for (color = static_cast<t_player_color>(0); color < k_player_color_count; enum_incr(color))
+	for (color = static_cast<t_player_color>(0); color < k_max_players; enum_incr(color))
 	{
 		hero = retrieve_named_hero_from_pool(name, m_heroes[color]);
 		if (hero.get() != 0)
@@ -613,7 +613,7 @@ bool t_carryover_data::write(std::streambuf& stream, bool with_scores) const
 				return false;
 		}
 	}
-	for (i = 0; i < k_player_color_count; i++)
+	for (i = 0; i < k_max_players; i++)
 	{
 		if (!write_hero_pool(stream, m_heroes[i]))
 			return false;
@@ -659,7 +659,7 @@ void t_carryover_data::distribute_human_heroes()
 	{
 		t_player_color color = m_human_heroes[i]->get_player_color();
 
-		if (color >= 0 && color < k_player_color_count)
+		if (color >= 0 && color < k_max_players)
 		{
 			m_heroes[color].push_back(m_human_heroes[i]);
 			m_human_heroes.erase(m_human_heroes.begin() + i);

@@ -5,6 +5,7 @@
 #include <math.h>
 
 #include "old_terrain_type.h"
+#include "player_color.h"
 #include "skill_type.h"
 #include "streambuf_operators.h"
 #include "tile_size.h"
@@ -12,7 +13,6 @@
 
 namespace
 {
-	int const k_player_count = 6;
 	// How many bits the state of a tile for one player has: a t_tile_visibility, or for a visible tile also the
 	// mastery of the best scout who sees it.
 	int const           k_visibility_bits = 3;
@@ -37,13 +37,13 @@ namespace
 
 	inline unsigned long get_default_visibility_data()
 	{
-		return k_tile_visible << (k_player_count * k_visibility_bits);
+		return k_tile_visible << (k_max_players * k_visibility_bits);
 	}
 
-	inline int get_visibility_state(unsigned long data, int player_number)
+	inline int get_visibility_state(unsigned long data, int team_num)
 	{
-		assert(player_number >= 0 && player_number <= k_player_count);
-		return (data >> (player_number * k_visibility_bits)) & k_visibility_mask;
+		assert(team_num >= 0 && team_num < k_player_color_count);
+		return (data >> (team_num * k_visibility_bits)) & k_visibility_mask;
 	}
 
 	inline t_terrain_type read_terrain_type(std::streambuf& stream, int version)
@@ -64,7 +64,7 @@ namespace
 		unsigned short data = get<unsigned short>(stream);
 		int            shift = 0;
 
-		for (int i = 0; i < k_player_count; i++)
+		for (int i = 0; i < k_max_players; i++)
 		{
 			int state = data & 3;
 
@@ -81,7 +81,7 @@ VA(0x00413640, 0x2b)
 t_skill_mastery t_abstract_tile::get_anti_stealth(int player_number) const
 {
 	if (player_number < 0)
-		player_number = k_player_count;
+		player_number = k_max_players;
 
 	int state = get_visibility_state(m_visibility_data, player_number);
 
@@ -94,7 +94,7 @@ VA(0x00413670, 0x27)
 t_tile_visibility t_abstract_tile::get_visibility(int player_number) const
 {
 	if (player_number < 0)
-		player_number = k_player_count;
+		player_number = k_max_players;
 
 	int state = get_visibility_state(m_visibility_data, player_number);
 
@@ -106,9 +106,9 @@ t_tile_visibility t_abstract_tile::get_visibility(int player_number) const
 VA(0x004136a0, 0x4c)
 void t_abstract_tile::set_anti_stealth(int player_number, t_skill_mastery level)
 {
-	assert(player_number < k_player_count);
+	assert(player_number < k_max_players);
 	if (player_number < 0)
-		player_number = k_player_count;
+		player_number = k_max_players;
 
 	char state = get_visibility_state(m_visibility_data, player_number);
 
@@ -122,9 +122,9 @@ void t_abstract_tile::set_anti_stealth(int player_number, t_skill_mastery level)
 VA(0x004136f0, 0x4d)
 void t_abstract_tile::set_visibility(int player_number, t_tile_visibility visibility, t_skill_mastery anti_stealth)
 {
-	assert(player_number < k_player_count);
+	assert(player_number < k_max_players);
 	if (player_number < 0)
-		player_number = k_player_count;
+		player_number = k_max_players;
 
 	unsigned long data = m_visibility_data;
 	int           state = visibility;

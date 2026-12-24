@@ -822,7 +822,7 @@ private:
 	bool                                  m_is_replay_map;
 	int                                   m_last_object_id;
 	int                                   m_local_player; // the player at this computer
-	std::string                           m_loss_condition_strings[k_player_color_count];
+	std::string                           m_loss_condition_strings[k_max_players];
 	std::vector<t_adv_magi_eye>           m_magi_eyes;
 	t_isometric_map<t_adventure_tile>     m_tiles;
 	t_boolean_variable_map                m_boolean_script_variables;
@@ -863,7 +863,7 @@ private:
 	t_counted_ptr<t_saved_combat>         m_saved_combat;
 	t_counted_ptr<t_selection_marker>     m_selection_marker;
 	std::list<t_counted_ptr<t_adv_shipyard> > m_shipyards;
-	t_owned_ptr<t_shroud_transition_map>  m_shroud_transition_maps[k_player_color_count]; // by team; 0 for the computer's
+	t_owned_ptr<t_shroud_transition_map>  m_shroud_transition_maps[k_max_players]; // by team; 0 for the computer's
 	int                                   m_next_single_use_id; // at 0x6b0
 	t_spell_ai_importance_map             m_unknown_6b4;
 	int                                   m_spell_counts[k_spell_count]; // how many mage guilds have the spell
@@ -881,7 +881,7 @@ private:
 	std::bitset<k_spell_count>            m_used_parchments; // the same for the spells of parchments and scrolls
 	std::vector<t_bool_array>             m_used_names; // of the lists in random_names
 	t_isometric_vertex_map<t_adventure_tile_vertex> m_vertices;
-	std::string                           m_victory_condition_strings[k_player_color_count];
+	std::string                           m_victory_condition_strings[k_max_players];
 	int                                   m_victory_timer; // days until the team wins that holds the place of the victory condition
 	std::vector<t_counted_ptr<t_adv_whirlpool> > m_whirlpools;
 	int                                   m_victory_team; // -1 for none

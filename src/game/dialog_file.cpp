@@ -419,11 +419,11 @@ bool read(std::streambuf& stream, t_saved_game_header& header, t_progress_handle
 	if (header.version < 48)
 	{
 		header.is_network_game = false;
-		for (color = k_player_red; color < k_player_color_count; enum_incr(color))
+		for (color = k_player_red; color < k_max_players; enum_incr(color))
 			header.is_present[color] = false;
-		for (color = k_player_red; color < k_player_color_count; enum_incr(color))
+		for (color = k_player_red; color < k_max_players; enum_incr(color))
 			header.can_be_human[color] = false;
-		for (color = k_player_red; color < k_player_color_count; enum_incr(color))
+		for (color = k_player_red; color < k_max_players; enum_incr(color))
 			header.is_eliminated[color] = false;
 	}
 	else
@@ -439,9 +439,9 @@ bool read(std::streambuf& stream, t_saved_game_header& header, t_progress_handle
 	}
 	if (header.version < 49)
 	{
-		for (color = k_player_red; color < k_player_color_count; enum_incr(color))
+		for (color = k_player_red; color < k_max_players; enum_incr(color))
 			header.alignments[color] = k_town_none;
-		for (color = k_player_red; color < k_player_color_count; enum_incr(color))
+		for (color = k_player_red; color < k_max_players; enum_incr(color))
 			header.teams[color] = 1;
 	}
 	else
@@ -491,16 +491,16 @@ bool write(std::streambuf& stream, t_saved_game_header const& header)
 	put<int>(stream, header.turn_duration_index);
 	put<char>(stream, header.guards_can_move);
 	put(stream, header.is_network_game);
-	put<int>(stream, k_player_color_count);
-	for (color = k_player_red; color < k_player_color_count; enum_incr(color))
+	put<int>(stream, k_max_players);
+	for (color = k_player_red; color < k_max_players; enum_incr(color))
 		put(stream, header.is_present[color]);
-	for (color = k_player_red; color < k_player_color_count; enum_incr(color))
+	for (color = k_player_red; color < k_max_players; enum_incr(color))
 		put(stream, header.can_be_human[color]);
-	for (color = k_player_red; color < k_player_color_count; enum_incr(color))
+	for (color = k_player_red; color < k_max_players; enum_incr(color))
 		put(stream, header.is_eliminated[color]);
-	for (color = k_player_red; color < k_player_color_count; enum_incr(color))
+	for (color = k_player_red; color < k_max_players; enum_incr(color))
 		put(stream, header.alignments[color]);
-	for (color = k_player_red; color < k_player_color_count; enum_incr(color))
+	for (color = k_player_red; color < k_max_players; enum_incr(color))
 		put(stream, header.teams[color]);
 	write_string16(stream, header.loss_condition);
 	write_string16(stream, header.victory_condition);

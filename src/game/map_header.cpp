@@ -50,13 +50,13 @@ bool read(std::streambuf& stream, t_map_header& header, t_progress_handler* hand
 	std::fill_n(header.can_be_human, sizeof(header.can_be_human), false);
 	header.player_count = get<unsigned char>(stream);
 	header.human_player_count = 0;
-	if (header.player_count <= 0 || header.player_count > k_player_color_count)
+	if (header.player_count <= 0 || header.player_count > k_max_players)
 		return false;
 	for (i = 0; i < header.player_count; i++)
 	{
 		int color = get<unsigned char>(stream);
 
-		if (color < 0 || color >= k_player_color_count)
+		if (color < 0 || color >= k_max_players)
 			return false;
 		header.is_present[color] = true;
 		header.can_be_human[color] = get<unsigned char>(stream) != 0;
@@ -88,10 +88,10 @@ bool read(std::streambuf& stream, t_map_header& header, t_progress_handler* hand
 
 	for (team = 0; team < team_count; team++)
 	{
-		bool                              has_human = false;
-		std::bitset<k_player_color_count> members = get_bitset<k_player_color_count>(stream);
+		bool                       has_human = false;
+		std::bitset<k_max_players> members = get_bitset<k_max_players>(stream);
 
-		for (i = 0; i < k_player_color_count; i++)
+		for (i = 0; i < k_max_players; i++)
 		{
 			if (members[i])
 			{
@@ -105,7 +105,7 @@ bool read(std::streambuf& stream, t_map_header& header, t_progress_handler* hand
 		if (has_human)
 			header.human_team_count++;
 	}
-	for (i = 0; i < k_player_color_count; i++)
+	for (i = 0; i < k_max_players; i++)
 	{
 		if (header.is_present[i])
 		{

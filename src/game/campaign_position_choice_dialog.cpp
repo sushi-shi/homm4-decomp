@@ -30,7 +30,7 @@ namespace
 struct t_position_selection_data
 {
 	std::list<t_player_color>      selected; // the last click stands first
-	t_counted_ptr<t_toggle_button> buttons[k_player_color_count];
+	t_counted_ptr<t_toggle_button> buttons[k_max_players];
 	unsigned char                  maximum_count;
 };
 
@@ -90,7 +90,7 @@ bool do_campaign_position_choice_dialog(t_campaign_position_choice const& choice
 
 	int count = 0;
 
-	for (t_player_color color = k_player_red; color < k_player_color_count; enum_incr(color))
+	for (t_player_color color = k_player_red; color < k_max_players; enum_incr(color))
 	{
 		if (choice.is_enabled(color) && header.is_present[color])
 		{

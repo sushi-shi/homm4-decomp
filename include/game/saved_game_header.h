@@ -17,12 +17,12 @@ class t_progress_handler;
 
 struct t_saved_game_header
 {
-	t_town_type         alignments[k_player_color_count];    // from 49, else k_town_none
-	bool                can_be_human[k_player_color_count];  // from 48
+	t_town_type         alignments[k_max_players];    // from 49, else k_town_none
+	bool                can_be_human[k_max_players];  // from 48
 	std::string         loss_condition;                      // from 49
 	std::string         victory_condition;                   // from 49
 	bool                guards_can_move;                     // from 33, else true
-	bool                is_eliminated[k_player_color_count]; // from 48
+	bool                is_eliminated[k_max_players]; // from 48
 	bool                is_network_game;                     // from 48
 	int                 level_count;
 	std::string         description;
@@ -33,11 +33,11 @@ struct t_saved_game_header
 	int                 terrain_random_seed;
 	bool                is_multi_scenario;                // from 31
 	bool                is_password_protected;            // from 56
-	bool                is_present[k_player_color_count]; // from 48
+	bool                is_present[k_max_players]; // from 48
 	t_difficulty        difficulty;                       // from 29
 	int                 id;                               // a random number
 	int                 size;                             // rows, and columns
-	int                 teams[k_player_color_count];      // from 49, else 1
+	int                 teams[k_max_players];      // from 49, else 1
 	unsigned int        turn_duration_index;              // from 51
 	int                 version;                          // from 12 to 58
 	unsigned int        expansion;                        // from 57

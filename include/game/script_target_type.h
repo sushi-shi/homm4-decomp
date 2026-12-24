@@ -41,7 +41,7 @@ enum t_script_player_target
 	k_script_player_target_current,
 	k_script_player_target_other,
 	k_script_player_target_first_color, // one value for each color follows
-	k_script_player_target_count = k_script_player_target_first_color + k_player_color_count
+	k_script_player_target_count = k_script_player_target_first_color + k_max_players
 };
 
 // The hero itself, or all creatures of an army.
@@ -60,7 +60,7 @@ enum t_old_script_player_target
 	k_old_script_player_target_owner,
 	k_old_script_player_target_other,
 	k_old_script_player_target_first_color,
-	k_old_script_player_target_count = k_old_script_player_target_first_color + k_player_color_count
+	k_old_script_player_target_count = k_old_script_player_target_first_color + k_max_players
 };
 
 inline t_player_color get_player_color(t_script_player_target target)

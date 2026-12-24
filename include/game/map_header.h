@@ -33,10 +33,10 @@ public:
 	std::string               victory_condition;
 	std::string               loss_condition;
 	bool                      standard_victory_condition;         // from 25, else true
-	bool                      is_present[k_player_color_count];
-	bool                      can_be_human[k_player_color_count];
-	t_town_type_set           alignments[k_player_color_count]; // to choose from
-	unsigned char             team[k_player_color_count];       // 255 for a color that is not present
+	bool                      is_present[k_max_players];
+	bool                      can_be_human[k_max_players];
+	t_town_type_set           alignments[k_max_players]; // to choose from
+	unsigned char             team[k_max_players];       // 255 for a color that is not present
 	t_scenario_cut_scene_info prologue;           // from 24
 	t_scenario_cut_scene_info epilogue;           // from 24
 	std::string               carryover_description; // from 27

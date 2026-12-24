@@ -591,7 +591,7 @@ bool t_abstract_town::read_player_color_from_map(std::streambuf& stream, int ver
 	if (version >= 1)
 	{
 		color = get<unsigned char>(stream);
-		if (color < 0 || color >= k_player_color_count + 1)
+		if (color < 0 || color >= k_player_color_count)
 			return false;
 	}
 	else

@@ -120,9 +120,9 @@ static inline bool is_local_player(unsigned long id)
 // Retail bug: the last color that is looked at does not exist.
 static inline int find_next_color(bool const* is_present, int color)
 {
-	if (color >= k_player_color_count + 1)
+	if (color >= k_player_color_count)
 		return -1;
-	for (int i = color + 1; i < k_player_color_count + 1; i++)
+	for (int i = color + 1; i < k_player_color_count; i++)
 	{
 		if (is_present[i] == true)
 			return i;
@@ -408,7 +408,7 @@ void t_network_setup::set_saved_game_header(t_saved_game_header const& header)
 	int count = 0;
 	int i;
 
-	for (i = 0; i < k_player_color_count; i++)
+	for (i = 0; i < k_max_players; i++)
 	{
 		if (header.is_present[i])
 			count++;
@@ -1217,7 +1217,7 @@ void t_network_setup::store_player_setup()
 {
 	unsigned long local_id = get_network_manager()->get_local_player_id();
 
-	for (int i = 0; i < k_player_color_count; i++)
+	for (int i = 0; i < k_max_players; i++)
 	{
 		if (m_panels[i + 1].get_network_id() == local_id)
 		{

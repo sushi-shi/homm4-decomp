@@ -486,11 +486,13 @@ void t_ai_combat_data_cache::generate_base_area_effect_point_set(t_area_effect_s
 			return;
 	}
 
-	int                              size = battlefield.get_size();
-	std::vector<bool>                is_done;
-	t_combat_creature_list::iterator creature;
+	int               size = battlefield.get_size();
+	std::vector<bool> is_done;
 
 	is_done.resize(size * size, false);
+
+	t_combat_creature_list::iterator creature;
+
 	for (creature = battlefield.creatures_begin(); creature != battlefield.creatures_end(); creature++)
 	{
 		t_combat_creature* target = *creature;
@@ -575,6 +577,8 @@ void t_ai_combat_data_cache::generate_base_area_effect_point_set(t_area_effect_s
 
 		while (generator.get_next_point(point))
 		{
+			assert(point.row < size && point.column < size);
+
 			int index = point.row * size + point.column;
 
 			if (is_done[index])

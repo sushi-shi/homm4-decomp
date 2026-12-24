@@ -2393,22 +2393,24 @@ void t_adventure_ai::process_guarding_army(t_army& army)
 		path_finder.clear();
 		if (m_map.is_game_over() || army.is_graveyard() || army.empty())
 			return;
-
-		// Then it goes back to its place.
-		t_adventure_path       path;
-		t_adv_map_point const& start = army.get_initial_location();
-
-		if (path_finder.get_path(start, path))
+		else
 		{
-			army.set_path(path);
+			// Then it goes back to its place.
+			t_adventure_path       path;
+			t_adv_map_point const& start = army.get_initial_location();
 
-			t_counted_ptr<t_army_mover> back_mover = new t_army_mover(army.get_map_window(), &army, true, 0);
+			if (path_finder.get_path(start, path))
+			{
+				army.set_path(path);
 
-			while (!back_mover->is_done())
-				process_message();
+				t_counted_ptr<t_army_mover> back_mover = new t_army_mover(army.get_map_window(), &army, true, 0);
+
+				while (!back_mover->is_done())
+					process_message();
+			}
+			if (army.get_position() != start)
+				army.t_adventure_object::move(start);
 		}
-		if (army.get_position() != start)
-			army.t_adventure_object::move(start);
 	}
 }
 
@@ -3987,6 +3989,10 @@ float t_creature_purchaser::do_best_purchase()
 				bool              is_empty = place.get_creature_type() == k_creature_none && place.get_const_hero() == 0;
 				bool              can_add = place.can_add(option->type);
 
+				// What stands there goes to the other army.
+				if (!is_empty && !can_add
+				    && (m_other.get() == 0 || !m_other->can_add(place.get_creature_type())))
+					continue;
 				if (is_empty || !can_add)
 				{
 					if (is_empty)
@@ -3995,9 +4001,6 @@ float t_creature_purchaser::do_best_purchase()
 							continue;
 						tried_empty_place = true;
 					}
-					// What stands there goes to the other army.
-					else if (m_other.get() == 0 || !m_other->can_add(place.get_creature_type()))
-						continue;
 					m_army->swap(stack, i);
 
 					float value = m_army->ai_value() - old_value;

@@ -2285,7 +2285,6 @@ unit = "creature_bank"
 source = "src/game/creature_bank.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
-
 [[unit]]
 unit = "adv_dwelling"
 source = "src/game/adv_dwelling.cpp"
@@ -2921,4 +2920,34 @@ flags = "game_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "library"
 source = "src/game/library.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "beastmaster_hut"
+source = "src/game/beastmaster_hut.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "seminary_window"
+source = "src/game/seminary_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "school_of_magic"
+source = "src/game/school_of_magic.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "magic_university"
+source = "src/game/magic_university.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "skeleton_transformer_window"
+source = "src/game/skeleton_transformer_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "thieves_guild_window"
+source = "src/game/thieves_guild_window.cpp"
 flags = "game_o2_ob2_mt_gx_gr"

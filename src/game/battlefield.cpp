@@ -1826,6 +1826,7 @@ t_map_point_3d t_battlefield::compute_label_position(t_abstract_combat_object co
 	t_screen_rect                        other_rect;
 	t_combat_object_list::const_iterator other = m_creature_labels.begin();
 	t_combat_object_list::const_iterator stop = m_creature_labels.end();
+	t_screen_point                       offset(0, 0);
 
 	rect += subcell_to_screen_point(position);
 
@@ -1837,27 +1838,30 @@ t_map_point_3d t_battlefield::compute_label_position(t_abstract_combat_object co
 	{
 		t_abstract_combat_object const* object = other->get();
 
-		if (object != label)
+		if (object == label)
 		{
-			other_rect = object->get_rect() + object->get_screen_position();
-			if (intersect(rect, other_rect))
-			{
-				rect += t_screen_point(0, other_rect.bottom - rect.top + 1);
-				other = m_creature_labels.begin();
-				continue;
-			}
+			++other;
+			continue;
 		}
-		++other;
+		other_rect = object->get_rect() + object->get_screen_position();
+		if (intersect(rect, other_rect))
+		{
+			offset.y = other_rect.bottom - rect.top + 1;
+			rect += offset;
+			other = m_creature_labels.begin();
+		}
+		else
+			++other;
 	}
 
-	int             offset = top - rect.top;
-	t_rational<int> height(offset);
+	int             moved = top - rect.top;
+	t_rational<int> height(moved);
 
-	offset = round_toward_zero(height / get_view_ratio().y);
+	moved = round_toward_zero(height / get_view_ratio().y);
 
 	t_map_point_3d result = position;
 
-	result.height += offset;
+	result.height += moved;
 	return result;
 }
 

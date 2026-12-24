@@ -3149,7 +3149,7 @@ void t_combat_creature::set_martyr_protector(t_counted_ptr<t_combat_creature> pr
 	if (m_martyr_protector != 0)
 		m_martyr_protector->remove_martyr_client(this);
 	m_martyr_protector = protector;
-	if (protector != 0)
+	if (m_martyr_protector != 0)
 		m_martyr_protector->add_martyr_client(this);
 }
 
@@ -4179,10 +4179,9 @@ void t_combat_creature::add_creatures(int hits)
 {
 	t_counted_ptr<t_creature> creature;
 	int                       old_number = get_number();
-	int                       number = get_total_hits(false, k_spell_none) + hits;
+	int                       total = get_total_hits(false, k_spell_none) + hits;
 	int                       hit_points = get_hit_points();
-
-	number = (number + hit_points - 1) / hit_points - old_number;
+	int                       number = (total + hit_points - 1) / hit_points - old_number;
 
 	if (number > 0)
 	{

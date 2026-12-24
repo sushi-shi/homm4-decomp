@@ -1,6 +1,8 @@
 // The window of a town.
 #include "precompiled.h"
 
+#include <assert.h>
+
 #include "town_window.h"
 
 #include "abbreviate_number.h"
@@ -153,6 +155,7 @@ namespace
 		};
 
 		g_old_music = get_music_playing();
+		assert(type >= 0 && type < k_town_type_count);
 		play_music(k_music[type]);
 	}
 

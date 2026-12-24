@@ -83,6 +83,7 @@ When the statements look right and the code still differs, ask the compiler ([do
 
 ```
 homm4 vc6 predict-inline 0x00401450    # a call too many or too few: every call, copied or not, and why
+homm4 vc6 predict-inline 0x00401450 0x00401600 --out DIR    # several at once: one start for all, one file for each
 homm4 vc6 flow 0x00401450              # an epilogue or the end of a block too many or too few
 homm4 vc6 registers 0x00401450         # then: the first value with another register or place in the frame, and why
 ```

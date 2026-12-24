@@ -178,7 +178,9 @@ void t_town_prison_window::create_frames(t_screen_point const& point, int count,
 	for (i = 0; i < m_prisoners.size(); i++)
 	{
 		t_window*       window = new t_window(flag_rect, k_invisible, this);
-		t_player_color  color = map->get_player(m_prisoners[i].player_number).get_color();
+		int             player_number = m_prisoners[i].player_number;
+		t_player&       player = map->get_player(player_number);
+		t_player_color  color = player.get_color();
 		t_bitmap_layer* layer = m_banners->find(k_player_color_keyword[color]);
 
 		new t_bitmap_layer_window(layer, t_screen_point(0, 0), window, true);
@@ -234,7 +236,9 @@ void t_town_prison_window::set_highlight(int frame)
 	m_level->set_text(replace_keywords(k_text_class_level, "%level", format_string("%i", hero->get_level())));
 
 	t_adventure_map* map = m_frame->get_map();
-	t_player_color   color = map->get_player(m_prisoners[m_selected_prisoner].player_number).get_color();
+	int              player_number = m_prisoners[m_selected_prisoner].player_number;
+	t_player&        player = map->get_player(player_number);
+	t_player_color   color = player.get_color();
 
 	m_flag->set_bitmap(m_banners->find(k_player_color_keyword[color]), false);
 }

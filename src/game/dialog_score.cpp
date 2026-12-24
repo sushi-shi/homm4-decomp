@@ -223,9 +223,10 @@ void t_score_dialog::create_icons()
 	layer = m_bitmaps->find("exploration");
 	layer_window = new t_bitmap_layer_window(layer, origin, this, true);
 
+	t_town_type alignment = m_scores.human_player->get_alignment();
 	std::string town_name;
 
-	town_name = k_town_keyword[m_scores.human_player->get_alignment()];
+	town_name = k_town_keyword[alignment];
 	town_name += "_town";
 	layer = m_bitmaps->find(town_name);
 	layer_window = new t_bitmap_layer_window(layer, origin, this, true);

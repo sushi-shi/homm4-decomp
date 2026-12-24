@@ -65,7 +65,10 @@ void t_war_institute::activate_trigger(t_army* army, t_adv_map_point const& poin
 
 	if (army->get_owner_number() < 0)
 		return;
-	if (army->get_owner()->is_computer())
+
+	t_player* owner = army->get_owner();
+
+	if (owner->is_computer())
 	{
 		for (i = 0; i < t_creature_array::k_size; i++)
 		{
@@ -79,7 +82,9 @@ void t_war_institute::activate_trigger(t_army* army, t_adv_map_point const& poin
 
 			std::vector<t_skill> skills = get_upgradable_skills(hero);
 
-			hero->learn_skill(skills[random(skills.size())]);
+			int                  index = random(skills.size());
+
+			hero->learn_skill(skills[index]);
 			hero->update_class();
 			hero->set_visited(*this, true);
 		}
@@ -88,7 +93,7 @@ void t_war_institute::activate_trigger(t_army* army, t_adv_map_point const& poin
 
 	std::vector<t_hero*> heroes;
 	std::vector<t_hero*> accepted_heroes;
-	t_creature_array*    creatures = army;
+	t_creature_array*    creatures = &army->get_creatures();
 	std::vector<t_skill> skills;
 	std::string          name;
 	bool                 are_dead = true;
@@ -232,9 +237,11 @@ std::vector<t_skill> t_war_institute::get_upgradable_skills(t_hero* hero) const
 
 	for (i = 0; i < sizeof(sets) / sizeof(sets[0]); i++)
 	{
+		t_skill_set const* set = sets[i];
+
 		for (skill = hero_skills.begin(); skill != hero_skills.end(); skill++)
 		{
-			if (sets[i]->test(skill->type))
+			if (set->test(skill->type))
 				result.push_back(*skill);
 		}
 		if (!result.empty())

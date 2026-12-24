@@ -33,6 +33,7 @@ KEPT, FORCED = 0x40, 0x2000
 NEVER = (("flags", 0x200, "has a try block"), ("more", 0x1000, "has a __try block"), ("more", 0x400, "is naked"))
 DEEPEST = 8                 # copies inside of copies, unless a pragma says less
 IN_PLACE = "an argument is an object that is built in place"
+NO_DIGITS = str.maketrans("", "", "0123456789")
 
 
 @dataclass(frozen=True)
@@ -248,6 +249,11 @@ class Replay:
                         self.size += spent
             left -= 1
         return whole - budget
+
+    @property
+    def path(self) -> list[str | None]:
+        """Which rule decided each call, without the numbers."""
+        return [one.reason and one.reason.translate(NO_DIGITS) for one in self.decisions]
 
     def copy(self, call: Call) -> tuple[int, bool, list[Call]]:
         if call.site and call.site.copy:

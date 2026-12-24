@@ -26,26 +26,27 @@
 VA(0x00866160, 0x2e8)
 t_combat_creature_list get_sparks_targets(t_combat_creature* creature, t_direction direction)
 {
+	int                       range = 3; // cells on each side
+	int                       arc = 180;
 	t_map_point_2d            position = creature->get_cell_position();
 	t_map_point_2d            center = creature->get_footprint_center();
-	int                       size = creature->get_footprint_size() + 6; // three cells on each side
+	int                       size = creature->get_footprint_size() + range * 2;
 	t_combat_footprint const& footprint = get_combat_footprint(size);
 	t_map_point_2d            cell;
 	t_battlefield&            battlefield = creature->get_battlefield();
+	t_map_point_2d            offset;
 	t_combat_creature_list    result;
 	int                       angle = get_angle(direction);
-	int                       row;
-	int                       column;
 
-	position.row -= 3;
-	position.column -= 3;
-	for (row = 0; row < size; row++)
+	position.row -= range;
+	position.column -= range;
+	for (offset.row = 0; offset.row < size; offset.row++)
 	{
-		for (column = 0; column < size; column++)
+		for (offset.column = 0; offset.column < size; offset.column++)
 		{
-			if (!footprint[row][column])
+			if (!footprint[offset.row][offset.column])
 				continue;
-			cell = position + t_map_point_2d(row, column);
+			cell = position + offset;
 			if (!battlefield.is_valid(cell))
 				continue;
 
@@ -58,7 +59,7 @@ t_combat_creature_list get_sparks_targets(t_combat_creature* creature, t_directi
 
 			t_combat_creature_list::iterator iterator;
 
-			for (iterator = result.begin(); iterator != result.end(); iterator++)
+			for (iterator = result.begin(); iterator != result.end(); ++iterator)
 			{
 				if ((*iterator).get() == target)
 					break;
@@ -70,7 +71,7 @@ t_combat_creature_list get_sparks_targets(t_combat_creature* creature, t_directi
 
 			int target_angle = get_angle(center, cell);
 
-			if (get_difference(target_angle, angle) * 2 > 180)
+			if (get_difference(target_angle, angle) * 2 > arc)
 				continue;
 			result.push_back(target);
 		}

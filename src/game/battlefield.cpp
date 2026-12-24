@@ -541,6 +541,7 @@ void t_battlefield::initialize_map(t_combat_context& context, t_battlefield_terr
 {
 	t_map_point_2d corner;
 
+	corner.row = 0;
 	corner.column = map.get_tile_vertex_row_start(0);
 	m_base_height = map.get_tile_vertex(corner).get_height();
 	m_castle_row = 0;
@@ -558,11 +559,7 @@ void t_battlefield::initialize_map(t_combat_context& context, t_battlefield_terr
 		m_castle_row = find_castle_row(*castle, models);
 		m_castle_inside_row = find_castle_inside_row(*castle, models);
 		if (m_castle_level >= k_town_image_citadel)
-		{
-			int row = (m_castle_row + 1) >> 1;
-
-			draw_moat(map, row, row + 2);
-		}
+			draw_moat(map, (m_castle_row + 1) >> 1, ((m_castle_row + 1) >> 1) + 2);
 	}
 	map.recalculate_vertex_lighting();
 	initialize_cell_map(map);

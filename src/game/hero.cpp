@@ -37,6 +37,7 @@
 #include "player.h"
 #include "random.h"
 #include "script_targeting.h"
+#include "simple_dialog.h"
 #include "single_use_object.h"
 #include "skill_properties.h"
 #include "sound_cache.h"
@@ -47,8 +48,10 @@
 #include "town.h"
 #include "va.h"
 
+static int const k_map_version = 10;
 static int const k_map_version_artifacts = 2;
 static int const k_max_level = 70;
+static int const k_oldest_map_version = 8;
 static int const k_archery_shots = 12;
 static int const k_last_backpack_place = 32000;
 static int const k_maximum_primary_skills = 5;
@@ -155,7 +158,7 @@ void t_hero::initialize()
 	m_is_dead = false;
 	m_portrait_id = -1;
 	m_gender = k_gender_random;
-	m_sphinx_count = 0;
+	m_last_toughness_offer = 0;
 	m_level = 1;
 	m_experience = 0;
 	m_is_imprisoned = false;
@@ -166,7 +169,7 @@ void t_hero::initialize()
 	m_nobility_priority = 0;
 	m_well_recharge_level = 0;
 	m_wounds = 0;
-	m_unknown_7a0 = 0;
+	m_sphinx_count = 0;
 	m_summoning_points = 0;
 	m_was_named_by_map = false;
 	m_uses_spellcaster_model = false;
@@ -1101,7 +1104,7 @@ bool t_hero::write(std::streambuf& stream) const
 	for (std::set<int>::const_iterator army = m_eluded_armies.begin(); army != m_eluded_armies.end(); ++army)
 		put<long>(stream, *army);
 	put<char>(stream, m_well_recharge_level);
-	put<char>(stream, m_unknown_7a0);
+	put<char>(stream, m_sphinx_count);
 	put<char>(stream, m_is_imprisoned);
 	put(stream, m_was_named_by_map);
 	if (m_nobility_town == 0)
@@ -1109,7 +1112,7 @@ bool t_hero::write(std::streambuf& stream) const
 	else
 		write_adventure_global_id(stream, m_nobility_town->get_global_id());
 	put(stream, m_nobility_priority);
-	put<short>(stream, m_sphinx_count);
+	put<short>(stream, m_last_toughness_offer);
 	write_events(stream);
 	put<char>(stream, m_ai_importance);
 	put<char>(stream, m_max_experience_flag);
@@ -1199,7 +1202,7 @@ bool t_hero::read(std::streambuf& stream)
 			m_eluded_armies.insert(get<int>(stream));
 	}
 	m_well_recharge_level = get<unsigned char>(stream);
-	m_unknown_7a0 = get<unsigned char>(stream);
+	m_sphinx_count = get<unsigned char>(stream);
 	if (version < 20)
 		m_is_imprisoned = false;
 	else
@@ -1230,9 +1233,9 @@ bool t_hero::read(std::streambuf& stream)
 	else
 		m_nobility_priority = get<int>(stream);
 	if (version < 12)
-		m_sphinx_count = 0;
+		m_last_toughness_offer = 0;
 	else
-		m_sphinx_count = get<unsigned short>(stream);
+		m_last_toughness_offer = get<unsigned short>(stream);
 	if (!read_events(stream, version))
 		return false;
 	if (version < 14)
@@ -1263,6 +1266,134 @@ bool t_hero::read(std::streambuf& stream)
 		if (!read_string16(stream, m_ranged_model_name) || !read_string16(stream, m_model_name))
 			return false;
 	}
+	update_artifact_spells();
+	return true;
+}
+
+inline bool t_hero::read_portrait_id_from_map(std::streambuf& stream)
+{
+	m_portrait_id = get<short>(stream);
+	if (m_portrait_id < -1 || m_portrait_id >= get_hero_portrait_count())
+		return false;
+	if (m_portrait_id != -1 && !is_hero_portrait_available(m_portrait_id))
+	{
+		ok_dialog(k_map_needs_addition, true);
+		throw t_adventure_map::t_read_failure_no_message();
+	}
+	return true;
+}
+
+inline bool t_hero::read_hero_class_from_map(std::streambuf& stream)
+{
+	set_class(t_hero_class(get<char>(stream)));
+	return m_class == k_hero_class_none || (m_class >= 0 && m_class < k_hero_class_count);
+}
+
+inline bool t_hero::read_gender_from_map(std::streambuf& stream)
+{
+	m_gender = t_gender(get<char>(stream));
+	return m_gender == k_gender_random || m_gender == k_gender_female || m_gender == k_gender_male;
+}
+
+inline bool t_hero::read_level_from_map(std::streambuf& stream, int version)
+{
+	if (version >= 5)
+		m_level = get<char>(stream);
+	else
+		m_level = 1;
+	return true;
+}
+
+inline bool t_hero::read_bonuses_from_map(std::streambuf& stream, int version)
+{
+	if (version < 5)
+		return true;
+
+	int attack;
+	int defense;
+
+	if (version >= 10)
+	{
+		attack = get<unsigned char>(stream);
+		defense = get<unsigned char>(stream);
+	}
+	else
+	{
+		attack = get<unsigned short>(stream);
+		defense = get<unsigned short>(stream);
+	}
+
+	int speed = get<unsigned char>(stream);
+	int spell_points = get<unsigned char>(stream);
+
+	add_bonus(k_stat_attack, attack);
+	add_bonus(k_stat_defense, defense);
+	add_bonus(k_stat_speed, speed);
+	add_bonus(k_stat_maximum_spell_points, spell_points);
+	return true;
+}
+
+inline bool t_hero::read_name_from_map(std::streambuf& stream, int version)
+{
+	if (!read_string16(stream, m_name))
+		return false;
+	m_was_named_by_map = m_name.size() != 0;
+	return true;
+}
+
+VA(0x0072f4e0, 0x460)
+bool t_hero::read_from_map(std::streambuf& stream)
+{
+	int version = get<unsigned short>(stream);
+
+	if (version < k_oldest_map_version || version > k_map_version)
+		return false;
+	if (version < 1)
+		get<unsigned short>(stream);
+
+	std::vector<t_skill> skills;
+	int                  i;
+
+	m_is_dead = false;
+	m_wounds = 0;
+	m_experience = 0;
+	if (!read_portrait_id_from_map(stream) || !read_hero_class_from_map(stream) || !read_gender_from_map(stream)
+	    || !read_level_from_map(stream, version) || !read_bonuses_from_map(stream, version)
+	    || !read_string16(stream, m_biography) || !read_name_from_map(stream, version))
+		return false;
+	if (version >= 3 && get<bool>(stream))
+	{
+		for (i = 0; i < k_skill_type_count; i++)
+		{
+			t_skill_mastery mastery = t_skill_mastery(get<char>(stream));
+
+			if (mastery == k_mastery_none)
+				continue;
+			if (mastery < 0 || mastery >= k_skill_mastery_count)
+				return false;
+			skills.push_back(t_skill(t_skill_type(i), mastery));
+		}
+	}
+	if (version < 4)
+		m_known_spells.reset();
+	else if (!::read(stream, m_known_spells))
+		return false;
+	if (!read_artifacts_from_map(stream, version))
+		return false;
+	if (version >= 1 && !t_stack_with_backpack::read_from_map(stream))
+		return false;
+	if (!read_hero_built_in_events_from_map(stream, m_built_in_events)
+	    || !read_hero_timed_events_from_map(stream, m_timed_events)
+	    || !read_hero_triggerable_events_from_map(stream, m_triggerable_events)
+	    || !read_hero_continuous_events_from_map(stream, m_continuous_events))
+		return false;
+	if (version < 9)
+		m_ai_importance = 0;
+	else
+		m_ai_importance = get<unsigned char>(stream);
+	std::fill(m_skills, m_skills + k_skill_type_count, k_mastery_none);
+	for (i = 0; i < skills.size(); i++)
+		learn_skill(skills[i]);
 	update_artifact_spells();
 	return true;
 }
@@ -1530,7 +1661,7 @@ void t_hero::initialize(t_adventure_map& map, t_default_hero const& hero)
 {
 	set_class(hero.hero_class);
 	m_uses_spellcaster_model = is_spellcaster(hero.hero_class);
-	m_sphinx_count = 0;
+	m_last_toughness_offer = 0;
 	if (hero.is_male)
 		m_gender = k_gender_male;
 	else

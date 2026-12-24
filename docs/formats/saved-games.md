@@ -203,12 +203,12 @@ The version, now 23, stands in the part that the stacks share.
 | `int32`, bytes | places that the hero has used, one byte for each number |
 | `int32`, each `int32` | from 19: numbers of the armies that the hero has eluded |
 | `uint8` | level of the last well |
-| `uint8` | meaning not known (member 0x7A0) |
+| `uint8` | how many sphinxes the hero has visited; each gives 500 experience more than the one before |
 | `uint8` | from 20: 1 for a prisoner |
 | `uint8` | from 8: 1 if the map gave the name |
 | `uint32` | from 14: number of the town with the hero's title, 0 for none; 9 to 13: its place, three `int32` |
 | `int32` | from 11: priority of the title |
-| `uint16` | from 12: riddles of the sphinx answered |
+| `uint16` | from 12: level at which the hero was last offered toughness |
 | events | from 4: from 5 `uint16` version of the scripts, then 3 built-in events and, each with a `uint16` count, the timed, triggerable and continuous events; older forms before 10 |
 | `uint8` | from 14: importance for the computer player |
 | `uint8` | from 22: 1 if the player has heard that the hero is at the highest level |
@@ -216,7 +216,7 @@ The version, now 23, stands in the part that the stacks share.
 
 ## Hero in a map
 
-`t_hero::read_from_map` 0x0072F4E0, read from the disassembly, not matched yet. It takes the versions 8 to 10.
+`t_hero::read_from_map` 0x0072F4E0. The source is not exact yet, but reads the same. It takes the versions 8 to 10.
 
 | Type | Meaning |
 |---|---|

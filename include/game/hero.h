@@ -350,7 +350,7 @@ private:
 	t_hero_class                                            m_class;
 	t_artifact                                              m_class_ability;
 	bool                                                    m_is_imprisoned;
-	int                                                     m_sphinx_count; // the level at the last choice of skills
+	int                                                     m_last_toughness_offer; // the level at which the hero could last choose that skill; our name
 	int                                                     m_level;
 	bool                                                    m_max_experience_flag; // the player knows about it
 	std::string                                             m_name;
@@ -365,7 +365,7 @@ private:
 	std::bitset<k_spell_count>                              m_known_spells;
 	int                                                     m_spell_points;
 	int                                                     m_summoning_points;
-	int                                                     m_unknown_7a0;
+	int                                                     m_sphinx_count;
 	std::vector<t_counted_ptr<t_ownable_timed_event> >      m_timed_events;
 	std::vector<t_counted_ptr<t_ownable_triggerable_event> > m_triggerable_events;
 	t_university_diploma_array                              m_diplomas;

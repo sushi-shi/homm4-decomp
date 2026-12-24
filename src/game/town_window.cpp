@@ -191,13 +191,16 @@ namespace
 	private:
 		struct t_layer_origin
 		{
-			bool operator<(std::string const& other_name) const
-			{
-				return _strcmpi(name.c_str(), other_name.c_str()) < 0;
-			}
-
 			std::string    name;
 			t_screen_point origin;
+		};
+
+		struct t_find_origin
+		{
+			bool operator()(t_layer_origin const& layer, std::string const& name)
+			{
+				return _strcmpi(layer.name.c_str(), name.c_str()) < 0;
+			}
 		};
 
 		virtual t_bitmap_group* do_read(std::streambuf& stream, t_progress_handler* handler);
@@ -384,7 +387,8 @@ t_town_animation_array::t_town_animation_array(double scale)
 VA(0x008abb90, 0xad)
 t_screen_point t_layout_cache_data::get_unscaled_origin(std::string const& name) const
 {
-	std::vector<t_layer_origin>::const_iterator origin = std::lower_bound(m_origins.begin(), m_origins.end(), name);
+	std::vector<t_layer_origin>::const_iterator origin = std::lower_bound(m_origins.begin(), m_origins.end(), name,
+	                                                                      t_find_origin());
 
 	if (origin == m_origins.end())
 		return t_screen_point(0, 0);
@@ -407,11 +411,12 @@ t_bitmap_group* t_layout_cache_data::do_read(std::streambuf& stream, t_progress_
 			t_bitmap_group_24::iterator layer = group.begin();
 			t_layer_origin              origin;
 
-			for (; layer != group.end(); layer++)
+			while (layer != group.end())
 			{
 				origin.name = layer->get_name();
 				origin.origin = layer->get_rect().top_left();
 				m_origins.push_back(origin);
+				layer++;
 			}
 		}
 		if (m_scale == 1.0)
@@ -486,9 +491,9 @@ inline void t_town_window::set_detail_mode(bool shows_text)
 
 inline void t_town_window::update_creature_windows()
 {
-	if (m_garrison_window != 0)
+	if (m_garrison_window)
 		m_garrison_window->update(false);
-	if (m_army_window != 0)
+	if (m_army_window)
 		m_army_window->update(false);
 }
 
@@ -952,12 +957,12 @@ void t_town_window::close_garrison_window()
 		m_army_window->close(true);
 		m_army_window = 0;
 	}
-	if (m_divide_button != 0)
+	if (m_divide_button)
 	{
 		m_divide_button->close(true);
 		m_divide_button = 0;
 	}
-	if (m_border != 0)
+	if (m_border)
 	{
 		m_border->close(true);
 		m_border = 0;
@@ -1160,7 +1165,7 @@ void t_town_window::creature_portal_click(t_button* button)
 VA(0x008b1790, 0x265)
 void t_town_window::build_all()
 {
-	int i;
+	t_town_building i;
 
 	if (!m_frame->can_act())
 	{
@@ -1176,24 +1181,24 @@ void t_town_window::build_all()
 	fade_in(k_building_grail, true);
 	while (true)
 	{
-		for (i = 0; i < k_town_building_count; i++)
+		for (i = k_building_village_hall; i < k_town_building_count; enum_incr(i))
 		{
-			if (m_town->can_build(static_cast<t_town_building>(i)))
+			if (m_town->can_build(i))
 				break;
 		}
 		if (i == k_town_building_count)
 			break;
-		m_town->create_building(static_cast<t_town_building>(i));
-		fade_in(static_cast<t_town_building>(i), true);
+		m_town->create_building(i);
+		fade_in(i, true);
 	}
 	m_town_list->update();
 	set_dwelling_icons();
 	if (m_army != 0)
 		m_army->get_creatures().learn_spells(m_town);
 	m_town->check_bonus_buildings(m_army, this, true);
-	if (m_garrison_window != 0)
+	if (m_garrison_window)
 		m_garrison_window->update(false);
-	if (m_army_window != 0)
+	if (m_army_window)
 		m_army_window->update(false);
 	update_nobility_display();
 }
@@ -1554,7 +1559,9 @@ void t_town_window::fade_in(t_town_building building, bool at_once)
 			else
 				m_vanishing_buildings.insert(i);
 			m_visible_buildings.reset(i);
-			if (m_appearing_buildings.count(i) != 0)
+			int count = m_appearing_buildings.count(i);
+
+			if (count != 0)
 			{
 				m_appearing_buildings.erase(i);
 				m_building_buttons[i]->set_visible(false);

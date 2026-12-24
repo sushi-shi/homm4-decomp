@@ -1,6 +1,7 @@
 #include "precompiled.h"
 #include "combat_spell.h"
 
+#include <assert.h>
 #include <iostream>
 
 #include "artifact.h"
@@ -165,11 +166,13 @@ void t_combat_spell::pay_cost()
 	}
 	if (m_artifact_slot == k_artifact_slot_none)
 	{
+		assert(m_backpack_index >= 0);
 		m_caster->remove_backpack(m_backpack_index);
 		return;
 	}
 
-	t_artifact_effect_list const& effects = m_caster->get_artifact(m_artifact_slot).get_effects();
+	t_artifact const&             artifact = m_caster->get_artifact(m_artifact_slot);
+	t_artifact_effect_list const& effects = artifact.get_effects();
 
 	for (int i = effects.size() - 1; i >= 0; i--)
 	{
@@ -180,12 +183,17 @@ void t_combat_spell::pay_cost()
 
 		t_spell_charges* charges = dynamic_cast<t_spell_charges*>(effect);
 
-		if (charges != 0 && charges->get_spell() == m_spell)
-		{
-			charges->use_spell_points(get_spell_cost(m_spell));
-			return;
-		}
+		if (charges == 0)
+			continue;
+
+		t_spell spell = charges->get_spell();
+
+		if (spell != m_spell)
+			continue;
+		charges->use_spell_points(get_spell_cost(m_spell));
+		return;
 	}
+	assert(false);
 }
 
 VA(0x00612600, 0x189)
@@ -220,10 +228,17 @@ void t_combat_spell::set_artifact(t_artifact_slot slot, int backpack_index)
 	m_artifact_slot = slot;
 	m_backpack_index = backpack_index;
 
-	t_artifact const& artifact = slot != k_artifact_slot_none ? m_caster->get_artifact(slot) : m_caster->get_backpack_slot(backpack_index);
+	t_artifact const* artifact;
 
-	m_artifact_name = artifact.get_name(false);
-	m_artifact_type = artifact.get_icon();
+	if (m_artifact_slot != k_artifact_slot_none)
+		artifact = &m_caster->get_artifact(m_artifact_slot);
+	else
+	{
+		assert(m_backpack_index >= 0);
+		artifact = &m_caster->get_backpack_slot(m_backpack_index);
+	}
+	m_artifact_name = artifact->get_name(false);
+	m_artifact_type = artifact->get_icon();
 }
 
 VA(0x00612960, 0x275)

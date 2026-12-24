@@ -11,6 +11,7 @@
 #include "combat_footprint.h"
 #include "combat_terrain_map.h"
 #include "direction.h"
+#include "enum_operators.h"
 #include "map_rect_2d.h"
 #include "stationary_combat_object.h"
 #include "va.h"
@@ -334,9 +335,9 @@ void t_combat_path_finder::generate_paths()
 
 		t_combat_path_data const& old_data = m_map.get(point);
 
-		for (int i = 0; i < k_direction_count; i++)
+		for (t_direction direction = static_cast<t_direction>(0); direction < k_direction_count; enum_incr(direction))
 		{
-			t_map_point_2d position = point + offsets[i];
+			t_map_point_2d position = point + offsets[direction];
 
 			if (!m_map.is_valid(position))
 				continue;
@@ -350,7 +351,7 @@ void t_combat_path_finder::generate_paths()
 				if (data.is_reached)
 					continue;
 
-				int distance = old_data.attack_distance + (i & 1) + 2;
+				int distance = old_data.attack_distance + (direction & 1) + 2;
 
 				if (distance > maximum_attack_distance)
 					continue;
@@ -358,7 +359,7 @@ void t_combat_path_finder::generate_paths()
 					continue;
 				data.cost = old_data.cost + k_attack_only_cost;
 				data.last_point = point;
-				data.direction = i;
+				data.direction = direction;
 				data.attack_distance = distance;
 				data.is_attack_only = true;
 				m_queue.push(t_combat_path_point(position, data));
@@ -370,13 +371,13 @@ void t_combat_path_finder::generate_paths()
 			{
 				if (old_data.cost > movement)
 					continue;
-				if (data.is_attack_only && data.attack_distance <= (i & 1) + 2)
+				if (data.is_attack_only && data.attack_distance <= (direction & 1) + 2)
 					continue;
 				data.cost = old_data.cost + k_attack_only_cost;
 				data.last_point = point;
 				data.is_attack_only = true;
-				data.direction = i;
-				data.attack_distance = (i & 1) + 2;
+				data.direction = direction;
+				data.attack_distance = (direction & 1) + 2;
 				m_queue.push(t_combat_path_point(position, data));
 				continue;
 			}
@@ -395,13 +396,13 @@ void t_combat_path_finder::generate_paths()
 			}
 			else if (!can_fly && !m_ignores_obstacles)
 				cost = data.move_cost;
-			else if (data.is_wall && (i <= 1 || i == k_direction_count - 1))
+			else if (data.is_wall && (direction <= 1 || direction == k_direction_count - 1))
 				cost = wall_cost;
 			else
 				cost = k_step_cost;
-			if (is_impeded[i])
+			if (is_impeded[direction])
 				cost += impeded_cost;
-			if (i & 1)
+			if (direction & 1)
 				cost += cost >> 1;
 			if (old_data.is_obstacle || data.is_obstacle)
 			{
@@ -414,7 +415,7 @@ void t_combat_path_finder::generate_paths()
 			cost += old_data.cost;
 			if (data.is_reached && cost >= data.cost)
 				continue;
-			data.attack_distance = (i & 1) + 2;
+			data.attack_distance = (direction & 1) + 2;
 			data.is_attack_only = old_data.cost <= movement;
 			data.landing_point = position;
 			data.blocked_cost = blocked_cost;
@@ -422,7 +423,7 @@ void t_combat_path_finder::generate_paths()
 			data.cost = cost;
 			data.can_land = !data.is_obstacle;
 			data.last_point = point;
-			data.direction = i;
+			data.direction = direction;
 			m_queue.push(t_combat_path_point(position, data));
 		}
 	}

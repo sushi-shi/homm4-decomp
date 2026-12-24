@@ -4,6 +4,8 @@
 
 #include <string>
 
+struct t_map_point_2d;
+
 enum t_direction
 {
 	k_direction_northeast,

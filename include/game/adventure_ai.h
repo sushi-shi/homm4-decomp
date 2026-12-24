@@ -10,6 +10,7 @@ class t_adventure_path;
 class t_adventure_ai;
 class t_creature_array;
 class t_player;
+class t_town;
 
 // What the computer player has worked out about armies and stacks.
 class t_adv_ai_data_cache
@@ -27,12 +28,15 @@ public:
 	{
 		return m_cache;
 	}
+	float get_ship_construction_barrier() const;
 	void  halt_movement();
+	bool  impending_defeat() const;
 	bool  moving_last_army() const
 	{
 		return m_moving_last_army;
 	}
 	void  reset_danger();
+	void  visit_town(t_town& town, t_creature_array& army);
 	float scale_for_aggression(t_player const* player, t_player const* victim) const; // 0 for an ally
 	float scale_for_combat_aggression(t_player const* attacker, t_player const* defender) const;
 
@@ -47,6 +51,8 @@ private:
 std::auto_ptr<t_creature_array> ai_copy_of_creature_array(t_creature_array const& army);
 // Gives the best creatures to one of the two armies; true if it can be done. The flag tells if anything has changed.
 bool  shuffle_armies(t_adventure_ai const& ai, t_creature_array& left, t_creature_array& right, bool& changed, bool unknown);
+// What the second army is worth for the town if the first one is there too.
+float value_of_reinforcement(t_town const* town, t_creature_array const& army, t_creature_array const& other);
 float value_of_combat(t_creature_array const* attacker, t_creature_array const* defender);
 float value_lost_in_combat(t_creature_array const* attacker, t_creature_array const* defender, bool unknown);
 

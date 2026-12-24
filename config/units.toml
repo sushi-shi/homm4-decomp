@@ -1814,3 +1814,78 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "resurrection_spell"
 source = "src/game/resurrection_spell.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "town"
+source = "src/game/town.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "random_town"
+source = "src/game/random_town.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "mine"
+source = "src/game/mine.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "creature_array_window"
+source = "src/game/creature_array_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "drag_artifact"
+source = "src/game/drag_artifact.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "drag_creature"
+source = "src/game/drag_creature.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "foreign_creature_array_window_controls"
+source = "src/game/foreign_creature_array_window_controls.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "town_prison_window"
+source = "src/game/town_prison_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_kingdom_trade"
+source = "src/game/dialog_kingdom_trade.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_marketplace"
+source = "src/game/dialog_marketplace.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "hire_hero_dialog"
+source = "src/game/hire_hero_dialog.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_247db0"
+source = "src/game/creature_array_wrapper.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_full_army"
+source = "src/game/dialog_full_army.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "town_drawing"
+source = "src/game/town_drawing.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "army_list"
+source = "src/game/army_list.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

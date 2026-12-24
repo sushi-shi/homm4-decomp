@@ -13,6 +13,7 @@ class t_adventure_map;
 class t_adventure_map_window;
 class t_adventure_object;
 class t_army;
+class t_town;
 class t_button;
 class t_turn_duration_timer;
 
@@ -25,11 +26,16 @@ enum t_game_over_result
 class t_adventure_frame : public t_window, public t_idle_processor
 {
 public:
+	void                    do_town_dialog(t_town* town, t_army* army);
 	t_army*                 create_army(t_adventure_object* source, t_army* army, t_army* old_army); // puts it next to the source
 	void                    do_quit(t_button* button);
 	void                    game_over(t_game_over_result result, int team, bool unknown);
 	void                    destroy_army(t_counted_ptr<t_army> army);
 	void                    evaluate_victory_condition();
+	t_adventure_map*        get_replay_map() const // 0 unless the frame shows the turn of another player again
+	{
+		return m_replay_map;
+	}
 	t_adventure_map*        get_map() const;
 	t_adventure_map_window* get_map_window() const;
 	t_army*                 get_selected_army() const;
@@ -37,6 +43,7 @@ public:
 	void                    refresh_path();
 	void                    reset_pathfinder();
 	void                    select_army(t_army* army);
+	void                    select_town(t_town* town, bool unknown);
 	void                    set_in_combat(bool in_combat); // the name is that of homm4-symbols
 	void                    update();
 	void                    set_view_level(int level);
@@ -44,6 +51,10 @@ public:
 	void                    update_army();
 	bool                    update_army(t_army* army);
 	void                    update_materials();
+
+private:
+	char             m_unknown_90[0xa8];
+	t_adventure_map* m_replay_map;
 };
 
 #endif

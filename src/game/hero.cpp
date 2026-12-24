@@ -72,7 +72,7 @@ static t_level_map_point_2d const k_not_read(-2, -3, -4); // the town of the her
 
 // For the choice of a skill, while a player at another computer chooses.
 DATA(0x00abae88)
-static t_external_string const k_waiting_for_remote_player("waiting_for_remote_player");
+t_external_string const k_waiting_for_remote_player("waiting_for_remote_player");
 
 // By the mastery of the skill, from none.
 DATA(0x00988f70)

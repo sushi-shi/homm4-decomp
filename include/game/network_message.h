@@ -40,6 +40,8 @@ enum t_network_message_type
 	k_message_town_lost = 39,       // followed by the name of the town
 	k_message_caravans_killed = 40, // followed by the name of the town, a flag and the heroes
 	k_message_player_funds = 41,
+	k_message_quick_combat_question = 43,
+	k_message_quick_combat_response = 44, // followed by a flag
 	k_message_combat_start = 45,
 	k_message_combat_results = 46,
 	k_message_necromancy_results = 48,

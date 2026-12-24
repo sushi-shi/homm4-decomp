@@ -747,3 +747,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "script_increase_experience"
 source = "src/game/script_increase_experience.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_give_skill"
+source = "src/game/script_give_skill.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

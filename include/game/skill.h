@@ -1,0 +1,22 @@
+// A skill at the level to which a hero masters it.
+#ifndef SKILL_H
+#define SKILL_H
+
+#include "skill_type.h"
+
+struct t_skill
+{
+	t_skill()
+		: type(k_skill_none), mastery(k_mastery_none)
+	{
+	}
+	t_skill(t_skill_type new_type, t_skill_mastery new_mastery)
+		: type(new_type), mastery(new_mastery)
+	{
+	}
+
+	t_skill_type    type;
+	t_skill_mastery mastery;
+};
+
+#endif

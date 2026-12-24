@@ -19,7 +19,7 @@ enum t_hero_scriptable_event
 };
 
 class t_adventure_frame;
-class t_skill;
+struct t_skill;
 
 class t_hero : public t_stack_with_backpack
 {
@@ -41,6 +41,7 @@ public:
 		m_experience += experience;
 	}
 	int  add_experience_level(); // returns the experience that the hero got for it
+	bool can_learn(t_skill const& skill) const;
 	void check_level(t_adventure_map const& map, t_adventure_frame* frame, t_player* player);
 	void execute_script(t_hero_scriptable_event event, t_script_context_hero const& context);
 
@@ -48,10 +49,12 @@ public:
 	{
 		return m_known_spells;
 	}
+	int get_primary_skill_count() const;
 	int get_level() const
 	{
 		return m_level;
 	}
+	void       learn_skill(t_skill const& skill);
 	t_artifact remove(t_artifact_slot slot)
 	{
 		t_artifact result = m_artifacts[slot];

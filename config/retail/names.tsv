@@ -16,6 +16,7 @@ rva	kind	unit	name
 0x2b5dc0	function	-	?run_full_army_dialog@@YAXPAVt_player@@PAVt_adventure_frame@@AAVt_creature_array@@2@Z
 0x32bc80	function	-	?check_level@t_hero@@QAEXABVt_adventure_map@@PAVt_adventure_frame@@PAVt_player@@@Z
 0x32c420	function	-	?add_experience_level@t_hero@@QAEHXZ
+0x330d80	function	-	?learn_skill@t_hero@@QAEXABUt_skill@@@Z
 0x348800	function	idle_processor	_$E15
 0x348960	function	idle_processor	_$E17
 0x348f80	function	-	??_Gt_idle_processor_no_delay@@UAEPAXI@Z
@@ -71,7 +72,7 @@ rva	kind	unit	name
 0x423dd0	function	-	?k_factory@?$t_script_action_base@$00Vt_script_change_owner@@@@$E
 0x4245c0	function	-	?k_factory@?$t_script_action_base@$05Vt_script_combat@@@@$E
 0x424c30	function	-	?k_factory@?$t_script_action_base@$06Vt_script_conditional_action@@@@$E
-0x425420	function	script_creature_action	??0t_script_action_execution_context@@QAE@XZ
+0x425420	function	-	??0t_script_action_execution_context@@QAE@XZ
 0x425430	function	script_creature_action	??_Gt_add_creature_action_context@?%C:\Work\game\script_creature_action.cpp169381405@@UAEPAXI@Z
 0x425450	function	script_creature_action	??1t_add_creature_action_context@?%C:\Work\game\script_creature_action.cpp169381405@@UAE@XZ
 0x4254b0	function	script_creature_action	?set_army@t_add_creature_action_context@?%C:\Work\game\script_creature_action.cpp169381405@@QAEXV?$t_counted_ptr@Vt_counted_object@@@@@Z
@@ -83,9 +84,14 @@ rva	kind	unit	name
 0x4267e0	function	-	?k_factory@?$t_script_action_base@$0BA@Vt_script_delete_adv_objects@@@@$E
 0x427a40	function	-	?k_factory@?$t_script_action_base@$0BC@Vt_script_display_text@@@@$E
 0x42a640	function	-	?make_pair@std@@YA?AU?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_numeric_expression_type@@@1@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@ABW4t_script_numeric_expression_type@@@Z
+0x42ae00	function	script_give_skill	??_Gt_skill_execution_context@?%C:\Work\game\script_give_skill.cpp927730471@@UAEPAXI@Z
+0x42ae20	function	script_give_skill	??1t_skill_execution_context@?%C:\Work\game\script_give_skill.cpp927730471@@UAE@XZ
 0x42b860	function	-	?k_factory@?$t_script_action_base@$0CD@Vt_script_increase_skill@@@@$E
 0x42b880	function	-	?k_factory@?$t_script_boolean_expression_base@$02Vt_script_can_give_skill@@@@$E
 0x42b8a0	function	-	?k_factory@?$t_script_action_base@$0BH@Vt_script_give_skill@@@@$E
+0x42b930	function	script_give_skill	?execute@t_script_hero_action@@MBEXABUt_script_context_hero@@AAV?$t_counted_ptr@Vt_script_action_execution_context@@@@@Z
+0x42b970	function	script_give_skill	?execute@t_script_hero_action@@MBEXABUt_script_context_town@@AAV?$t_counted_ptr@Vt_script_action_execution_context@@@@@Z
+0x42b9a0	function	script_give_skill	?execute@t_script_hero_action@@MBEXABUt_script_context_army@@AAV?$t_counted_ptr@Vt_script_action_execution_context@@@@@Z
 0x42c170	function	-	?k_factory@?$t_script_action_base@$0BI@Vt_script_give_spell@@@@$E
 0x42c900	function	-	?k_factory@?$t_script_boolean_expression_base@$07Vt_script_has_artifact@@@@$E
 0x42ce70	function	-	?k_factory@?$t_script_numeric_expression_base@$04Vt_script_hero_skill_mastery@@@@$E
@@ -167,6 +173,7 @@ rva	kind	unit	name
 0x591cdc	data	-	??_7t_branch_execution_context@?%C:\Work\game\script_branch_action.cpp200219281@@6B@
 0x591efc	data	-	??_7t_add_creature_action_context@?%C:\Work\game\script_creature_action.cpp169381405@@6B@
 0x591f04	data	-	??_7t_remove_creature_action_context@?%C:\Work\game\script_creature_action.cpp169381405@@6B@
+0x5921cc	data	-	??_7t_skill_execution_context@?%C:\Work\game\script_give_skill.cpp927730471@@6B@
 0x592374	data	-	??_7t_give_spell_execution_context@?%C:\Work\game\script_give_spell.cpp201331302@@6B@
 0x5924c4	data	-	??_7t_increase_movement_execution_context@?%C:\Work\game\script_increase_cur_movement.cpp146017142@@6B@
 0x592554	data	-	??_7t_increase_experience_execution_context@?%C:\Work\game\script_increase_experience.cpp3127915469@@6B@
@@ -202,6 +209,7 @@ rva	kind	unit	name
 0x67c240	data	-	??_R0?AVt_branch_execution_context@?%C:\Work\game\script_branch_action.cpp200219281@@@8
 0x67c608	data	-	??_R0?AVt_add_creature_action_context@?%C:\Work\game\script_creature_action.cpp169381405@@@8
 0x67c668	data	-	??_R0?AVt_remove_creature_action_context@?%C:\Work\game\script_creature_action.cpp169381405@@@8
+0x67cfa0	data	-	??_R0?AVt_skill_execution_context@?%C:\Work\game\script_give_skill.cpp927730471@@@8
 0x67d3d8	data	-	??_R0?AVt_give_spell_execution_context@?%C:\Work\game\script_give_spell.cpp201331302@@@8
 0x67d8b0	data	-	??_R0?AVt_increase_movement_execution_context@?%C:\Work\game\script_increase_cur_movement.cpp146017142@@@8
 0x67da80	data	-	??_R0?AVt_increase_experience_execution_context@?%C:\Work\game\script_increase_experience.cpp3127915469@@@8

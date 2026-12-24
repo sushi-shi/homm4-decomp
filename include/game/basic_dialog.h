@@ -13,6 +13,7 @@
 class t_artifact;
 class t_hero;
 class t_material_array;
+struct t_skill;
 
 // The original has two more classes between the window and this one, t_window_background and t_dialog_box.
 class t_basic_dialog : public t_window
@@ -31,6 +32,7 @@ public:
 	void add_morale(int amount);
 	void add_movement(int amount);
 	void add_ok_button();
+	void add_skill(t_skill const& skill, bool unknown);
 	void add_speed(int amount);
 	void add_spell(t_spell spell, bool show_text);
 	void add_spell_points(int amount);

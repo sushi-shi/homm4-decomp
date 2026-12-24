@@ -37,7 +37,7 @@ public:
 	{
 		return t_terrain_type(m_terrain_type);
 	}
-	t_combat_creature_list const& get_threats() const
+	t_combat_creature_list const& get_threat_list() const
 	{
 		return m_threats;
 	}
@@ -84,7 +84,7 @@ public:
 	{
 		m_is_forbidden = is_forbidden;
 	}
-	void set_has_gate(bool has_gate)
+	void set_gate(bool has_gate)
 	{
 		m_has_gate = has_gate;
 	}
@@ -104,13 +104,13 @@ private:
 
 	unsigned char          m_terrain_type        : 5;
 	unsigned char          m_terrain_subtype     : 3;
-	bool                   m_has_brush           : 1;
-	bool                   m_is_quicksand        : 1;
-	bool                   m_is_forbidden        : 1;
-	bool                   m_has_gate            : 1;
-	bool                   m_is_obstacle_allowed : 1;
-	bool                   m_is_obscured         : 1;
-	bool                   m_is_bridge           : 1;
+	unsigned char          m_has_brush           : 1;
+	unsigned char          m_is_quicksand        : 1;
+	unsigned char          m_is_forbidden        : 1;
+	unsigned char          m_has_gate            : 1;
+	unsigned char          m_is_obstacle_allowed : 1;
+	unsigned char          m_is_obscured         : 1;
+	unsigned char          m_is_bridge           : 1;
 	t_combat_object_list   m_objects;
 	t_combat_creature_list m_threats; // the creatures that can strike who stands here
 };

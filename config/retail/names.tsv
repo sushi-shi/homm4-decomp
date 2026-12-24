@@ -255,6 +255,7 @@ rva	kind	unit	name
 0x348960	function	idle_processor	_$E17
 0x348f80	function	-	??_Gt_idle_processor_no_delay@@UAEPAXI@Z
 0x34e320	function	-	?g_default_body_ref@?$t_copy_on_write_ptr@V?$vector@Ut_isometric_map_row_data@@$E
+0x3653b0	function	-	??_E?$t_bound_handler_1@Vt_mage_guild_window@@PAVt_button@@@@W7AEPAXI@Z
 0x36c110	function	-	?check_carryin_data@@YA_NAAVt_campaign_file_header@@@Z
 0x388640	function	map_renderer	?enumerate_tile_points_within_screen_rect@@YAXVt_draw_terrain_map_adapter@t_impl@t_map_renderer@@HABUt_screen_rect@@ABUt_screen_point@@Vt_draw_tile_color_func@23@@Z
 0x3a4f10	function	-	?get_network_manager@@YA?AV?$t_counted_ptr@Vt_network_manager@@@@XZ
@@ -711,6 +712,8 @@ rva	kind	unit	name
 0x589438	data	-	??_8t_stack_with_backpack@@7B@
 0x58a5dc	data	-	??_7t_hire_hero_dialog@@6Bt_adventure_frame_listener@@@
 0x58a5f8	data	-	??_7t_hire_hero_dialog@@6Bt_dialog_box@@@
+0x58b538	data	-	??_7t_mage_guild_window@@6Bt_window@@@
+0x58b5a4	data	-	??_7t_mage_guild_window@@6Bt_adventure_frame_listener@@@
 0x58bc58	data	-	_k_charge_rates
 0x58bc78	data	-	??_7t_mana_source@@6Bt_adv_object_map_info@@@
 0x58bcb8	data	-	??_7t_mana_source@@6B@
@@ -1196,7 +1199,6 @@ rva	kind	unit	name
 0x6bdc88	data	hire_hero_dialog	_k_tile_size
 0x6bdcf8	data	-	??_B?1???g_default_body_ref@?$t_copy_on_write_ptr@V?$vector@Ut_isometric_map_row_data@@$E@@9@51
 0x6bde50	data	-	_k_tile_size
-0x6be000	data	-	?k_spell_frames@@3Vt_bitmap_group_cache@@A
 0x6be070	data	-	?k_text_human@@3Vt_external_string@@B
 0x6be5e0	data	map_renderer	_?rects@?3??dirty@t_impl@t_map_renderer@@QAEXABVt_clip_list@@@Z@4V?$vector@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@A
 0x6be5f8	data	map_renderer	_?rects@?1??dirty@t_impl@t_map_renderer@@QAEXABUt_screen_rect@@@Z@4V?$vector@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@A

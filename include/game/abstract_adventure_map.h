@@ -63,6 +63,14 @@ public:
 	{
 		return get_object(object_id);
 	}
+	t_shroud_transition_map const* get_const_shroud_transition_map_ptr(int team) const
+	{
+		return get_shroud_transition_map_ptr(team);
+	}
+	t_abstract_adventure_tile const& get_const_tile(t_level_map_point_2d point) const
+	{
+		return get_tile(point);
+	}
 	t_abstract_adventure_tile_vertex const& get_const_tile_vertex(t_level_map_point_2d point) const
 	{
 		return get_tile_vertex(point);

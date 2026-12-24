@@ -39,6 +39,10 @@ public:
 	{
 		return m_text;
 	}
+	int get_row_count() const
+	{
+		return m_wrapped_text.size();
+	}
 	int          get_scroll_range() const
 	{
 		return m_scroll_range;

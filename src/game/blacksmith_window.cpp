@@ -451,7 +451,7 @@ void t_blacksmith_window::item_clicked_up(t_button* button, t_blacksmith_item_st
 {
 	if (!m_frame->can_act())
 	{
-		ok_dialog(m_frame->get_cannot_act_text(), true, "");
+		ok_dialog(m_frame->get_cannot_act_text(), true, "", true);
 		return;
 	}
 	if (m_selected_window->get_selected_slot() < 0)

@@ -12,6 +12,11 @@ public:
 	explicit t_adventure_frame_listener(t_adventure_frame* frame);
 	virtual ~t_adventure_frame_listener();
 
+	t_adventure_frame* get_frame() const
+	{
+		return m_frame;
+	}
+
 	virtual void close_dialog()
 	{
 	}

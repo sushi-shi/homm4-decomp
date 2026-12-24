@@ -58,10 +58,10 @@ public:
 		assert(terrain >= 0 && terrain < k_terrain_count);
 		m_terrain = terrain;
 	}
-	void set_terrain_subtype(int subtype)
+	void set_terrain_subtype(int terrain_subtype)
 	{
-		assert(subtype >= 0 && subtype < 2);
-		m_terrain_subtype = subtype;
+		assert(terrain_subtype >= 0 && terrain_subtype < 2);
+		m_terrain_subtype = terrain_subtype;
 	}
 
 private:
@@ -95,10 +95,10 @@ public:
 	{
 		m_mask_set = mask_set;
 	}
-	void set_road_type(t_road_type type)
+	void set_road_type(t_road_type road_type)
 	{
-		assert(type >= 0 && type < k_road_type_count);
-		m_road_type = type;
+		assert(road_type >= 0 && road_type < k_road_type_count);
+		m_road_type = road_type;
 	}
 
 private:
@@ -126,6 +126,10 @@ public:
 	{
 		return m_transition_info->road_transitions.size();
 	}
+	std::vector<t_road_transition> const& get_road_transition_vector() const
+	{
+		return m_transition_info->road_transitions;
+	}
 	t_road_type get_road_type() const
 	{
 		return static_cast<t_road_type>(m_road_type);
@@ -150,6 +154,10 @@ public:
 	int get_terrain_transition_count() const
 	{
 		return m_transition_info->terrain_transitions.size();
+	}
+	std::vector<t_terrain_transition> const& get_terrain_transition_vector() const
+	{
+		return m_transition_info->terrain_transitions;
 	}
 	t_tile_visibility get_visibility(int player_number) const;
 	bool              read(std::streambuf& stream, int version);
@@ -179,7 +187,7 @@ public:
 		m_terrain_subtype = terrain_subtype;
 	}
 	void set_visibility(int player_number, t_tile_visibility visibility, t_skill_mastery anti_stealth);
-	// Empties both lists.
+	// The vectors get the old transitions, or stay empty.
 	void swap_transition_vectors(std::vector<t_terrain_transition>& terrain_transitions,
 	                             std::vector<t_road_transition>&    road_transitions);
 	bool write(std::streambuf& stream) const;
@@ -216,13 +224,13 @@ VA(0x00414110, 0x1a2)
 inline void t_abstract_tile::swap_transition_vectors(std::vector<t_terrain_transition>& terrain_transitions,
                                                      std::vector<t_road_transition>&    road_transitions)
 {
-	t_copy_on_write_ptr<t_transition_info> transition_info;
+	t_copy_on_write_ptr<t_transition_info> info;
 
-	if (terrain_transitions.size() > 0)
-		transition_info->terrain_transitions.swap(terrain_transitions);
-	if (road_transitions.size() > 0)
-		transition_info->road_transitions.swap(road_transitions);
-	m_transition_info = transition_info;
+	if (!terrain_transitions.empty())
+		info->terrain_transitions.swap(terrain_transitions);
+	if (!road_transitions.empty())
+		info->road_transitions.swap(road_transitions);
+	m_transition_info = info;
 }
 
 int compute_edge_light(int left_height, int right_height);

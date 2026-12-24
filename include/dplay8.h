@@ -5,6 +5,7 @@
 #ifndef DPLAY8_H
 #define DPLAY8_H
 
+#define NOMINMAX // std::min and std::max are used
 #include <windows.h>
 #include <ole2.h>
 
@@ -47,6 +48,7 @@ extern "C"
 #define DPNSUCCESS_PENDING             MAKE_HRESULT(0, 0x15, 0x800E)
 #define DPNERR_BUFFERTOOSMALL          MAKE_DPNHRESULT(0x100)
 #define DPNERR_HOSTREJECTEDCONNECTION  MAKE_DPNHRESULT(0x260)
+#define DPNERR_INVALIDPASSWORD         MAKE_DPNHRESULT(0x410)
 
 #define DPN_OK S_OK
 

@@ -21,6 +21,11 @@ class t_dialog_options_base : public t_window
 public:
 	t_dialog_options_base(t_window* parent, t_cached_ptr<t_bitmap_group> bitmaps);
 
+	bool sound_volume_changed() const
+	{
+		return m_old_sound_volume != m_sound_volume;
+	}
+
 protected:
 	virtual void cancel(t_button* button);
 	virtual void ok_clicked(t_button* button);

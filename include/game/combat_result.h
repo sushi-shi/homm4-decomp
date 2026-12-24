@@ -35,7 +35,7 @@ inline bool defender_lost(t_combat_result result)
 
 inline bool defender_won(t_combat_result result)
 {
-	return result <= k_combat_result_3;
+	return result >= k_combat_result_0 && result <= k_combat_result_3;
 }
 
 #endif

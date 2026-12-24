@@ -201,7 +201,7 @@ void t_army_mover::initialize(t_adventure_map_window* window, t_army* army, bool
 
 						ship->set_owner(army->get_owner_number());
 						ship->place(map, ship_point);
-						owner->spend(army->get_ai()->get_boat_cost());
+						owner->spend(army->get_ai()->get_ship_cost());
 					}
 				}
 			}

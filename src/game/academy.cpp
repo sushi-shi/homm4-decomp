@@ -41,8 +41,9 @@ bool t_academy::are_all_heroes_ineligible(t_army* army) const
 		if (hero == 0)
 			continue;
 		has_heroes = true;
-		if (hero->can_add_experience(player))
-			has_learner = true;
+		if (!hero->can_add_experience(player))
+			continue;
+		has_learner = true;
 	}
 	if (!has_heroes)
 		return false;

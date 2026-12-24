@@ -532,8 +532,12 @@ namespace
 		if (size.x <= 0 || size.y <= 0)
 			return;
 
+		t_pixel* dest_line;
+		t_pixel const* source_line;
 		int source_x;
+		int source_y;
 		int dest_x;
+		int dest_y;
 
 		if (distance.x >= 0)
 		{
@@ -550,10 +554,10 @@ namespace
 
 		if (distance.y > 0)
 		{
-			int            source_y = visible_rect.top;
-			int            dest_y = visible_rect.bottom - size.y;
-			t_pixel*       dest_line = bitmap.advance_line(bitmap.get_data_ptr(), dest_y + size.y) + dest_x;
-			t_pixel const* source_line = bitmap.advance_line(bitmap.get_data_ptr(), source_y + size.y) + source_x;
+			source_y = visible_rect.top;
+			dest_y = visible_rect.bottom - size.y;
+			dest_line = bitmap.advance_line(bitmap.get_data_ptr(), dest_y + size.y) + dest_x;
+			source_line = bitmap.advance_line(bitmap.get_data_ptr(), source_y + size.y) + source_x;
 
 			for (int row = 0; row < size.y; row++)
 			{
@@ -564,10 +568,10 @@ namespace
 		}
 		else if (distance.y < 0)
 		{
-			int            source_y = visible_rect.bottom - size.y;
-			int            dest_y = visible_rect.top;
-			t_pixel*       dest_line = bitmap.advance_line(bitmap.get_data_ptr(), dest_y) + dest_x;
-			t_pixel const* source_line = bitmap.advance_line(bitmap.get_data_ptr(), source_y) + source_x;
+			source_y = visible_rect.bottom - size.y;
+			dest_y = visible_rect.top;
+			dest_line = bitmap.advance_line(bitmap.get_data_ptr(), dest_y) + dest_x;
+			source_line = bitmap.advance_line(bitmap.get_data_ptr(), source_y) + source_x;
 
 			for (int row = 0; row < size.y; row++)
 			{
@@ -578,10 +582,10 @@ namespace
 		}
 		else
 		{
-			int            source_y = visible_rect.top;
-			int            dest_y = visible_rect.top;
-			t_pixel*       dest_line = bitmap.advance_line(bitmap.get_data_ptr(), dest_y) + dest_x;
-			t_pixel const* source_line = bitmap.advance_line(bitmap.get_data_ptr(), source_y) + source_x;
+			source_y = visible_rect.top;
+			dest_y = visible_rect.top;
+			dest_line = bitmap.advance_line(bitmap.get_data_ptr(), dest_y) + dest_x;
+			source_line = bitmap.advance_line(bitmap.get_data_ptr(), source_y) + source_x;
 
 			if (size.x * 2 > visible_rect.width())
 			{

@@ -597,8 +597,8 @@ VA(0x004cdf40, 0xe6)
 float t_adventure_map::get_percent_explored(int team) const
 {
 	t_level_map_point_2d point;
-	int                  tile_count = 0;
 	int                  explored_count = 0;
+	int                  tile_count = 0;
 
 	point.level = get_num_levels();
 	while (point.level--)
@@ -1079,6 +1079,7 @@ bool t_adventure_map::read_obelisk_data_from_map(std::streambuf& stream, t_map_h
 	return true;
 }
 
+// Not exact: the frame has 12 bytes more, as without the block for max_level. The 2002 build had no such variable.
 VA(0x004d0530, 0x215)
 bool t_adventure_map::read_player_data_body_from_map(std::streambuf& stream, t_map_header const& header)
 {
@@ -1096,7 +1097,11 @@ bool t_adventure_map::read_player_data_body_from_map(std::streambuf& stream, t_m
 			if (number >= m_players.size())
 				return false;
 			if (get<bool>(stream))
-				m_players[number]->set_max_level(get<unsigned short>(stream));
+			{
+				unsigned short max_level = get<unsigned short>(stream);
+
+				m_players[number]->set_max_level(max_level);
+			}
 			else
 				m_players[number]->clear_max_level();
 			if (header.version < 23)

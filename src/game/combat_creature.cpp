@@ -2118,17 +2118,21 @@ static bool check_water(t_combat_creature const& creature)
 	t_combat_footprint const& footprint = creature.get_footprint();
 	t_map_point_2d            position = creature.get_cell_position();
 	int                       size = footprint.get_size();
-	bool const*               cell = footprint[0];
+	bool const*               cell = footprint.get();
+	t_map_point_2d            offset;
+	t_map_point_2d            point;
 
-	for (int row = 0; row < size; row++)
+	for (offset.row = 0; offset.row < size; offset.row++)
 	{
-		for (int column = 0; column < size; column++)
+		for (offset.column = 0; offset.column < size; offset.column++)
 		{
 			if (*cell++)
 			{
-				t_battlefield_cell const& battlefield_cell = battlefield.get_cell(position + t_map_point_2d(row, column));
+				point = position + offset;
 
-				if (battlefield_cell.is_quicksand() || battlefield_cell.get_terrain_type() == k_terrain_water)
+				t_battlefield_cell const& battlefield_cell = battlefield.get_cell(point);
+
+				if (battlefield_cell.is_quicksand() || battlefield_cell.get_terrain_type() == k_terrain_river)
 					return true;
 			}
 		}
@@ -2142,15 +2146,19 @@ static bool check_brush_bonus(t_combat_creature const& creature)
 	t_combat_footprint const& footprint = creature.get_footprint();
 	t_map_point_2d            position = creature.get_cell_position();
 	int                       size = footprint.get_size();
-	bool const*               cell = footprint[0];
+	bool const*               cell = footprint.get();
+	t_map_point_2d            offset;
+	t_map_point_2d            point;
 
-	for (int row = 0; row < size; row++)
+	for (offset.row = 0; offset.row < size; offset.row++)
 	{
-		for (int column = 0; column < size; column++)
+		for (offset.column = 0; offset.column < size; offset.column++)
 		{
 			if (*cell++)
 			{
-				t_battlefield_cell const& battlefield_cell = battlefield.get_cell(position + t_map_point_2d(row, column));
+				point = position + offset;
+
+				t_battlefield_cell const& battlefield_cell = battlefield.get_cell(point);
 
 				if (battlefield_cell.has_brush() && creature.is_native_terrain(battlefield_cell.get_terrain_type()))
 					return true;

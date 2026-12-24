@@ -34,6 +34,7 @@ protected:
 	void close_click(t_button* button);
 	void display_artifact_location();
 	void obelisk_clicked(t_button* button, t_obelisk_color color); // the button is 0 for the first color
+	void reveal_picture(int count, int* order);                    // the order is not used
 
 	t_cached_ptr<t_bitmap_group>          m_bitmaps;
 	int                                   m_alpha; // of the pieces on the map; 0 if they do not fade

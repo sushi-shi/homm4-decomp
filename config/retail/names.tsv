@@ -31,6 +31,7 @@ rva	kind	unit	name
 0x14e4f0	function	-	??1?$t_effect@Vt_combined_effect@t_artifact_prop@@$0DL@@t_artifact_prop@@UAE@XZ
 0x182f60	function	-	??4?$list@V?$t_counted_ptr@Vt_stationary_combat_object@@@@V?$allocator@V?$t_counted_ptr@Vt_stationary_combat_object@@@@@std@@@std@@QAEAAV01@ABV01@@Z
 0x183580	function	-	??_9@$BCE@AE
+0x1ad4f0	function	campaign_file_ref	??1t_write_helper@?%C:\Work\game\campaign_file_ref.cpp290208003@@QAE@XZ
 0x1d12a0	function	clip_list	_$E15
 0x1d3900	function	-	?_Splice@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@IAEXViterator@12@AAV12@00@Z
 0x1d3940	function	-	?_Distance@std@@YAXViterator@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@1@0AAH@Z

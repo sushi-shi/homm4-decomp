@@ -199,7 +199,7 @@ bool t_dialog_caravan_arrivals::init_dialog(t_creature_array* visiting_army)
 
 		t_screen_point offset = point - origin;
 
-		window = new t_bitmap_layer_window(caravan_background, offset, background, true);
+		new t_bitmap_layer_window(caravan_background, offset, background, true);
 		button = new t_button(k_move_to_garrison_button.get(0), point + garrison_offset, background, "");
 		button->set_click_handler(discard_argument<t_button*>(
 			add_argument(bound_handler(*this, &t_dialog_caravan_arrivals::move_to_garrison_clicked), i)));

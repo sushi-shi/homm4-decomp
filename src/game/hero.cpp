@@ -1122,8 +1122,10 @@ void t_hero::check_level(t_adventure_map const& map, t_window* window, t_adventu
 						choose = true;
 					else
 					{
-						if (listener.get_dialog()->is_open())
-							listener.get_dialog()->run_modal(false);
+						t_basic_dialog* dialog = listener.get_dialog();
+
+						if (dialog->is_open())
+							dialog->run_modal(false);
 						if (listener.has_failed())
 							choose = true;
 						else

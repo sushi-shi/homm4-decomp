@@ -210,8 +210,9 @@ void t_adventure_enemy_marker::mark_enemy(t_army const* enemy, t_adventure_path_
                                           t_skill_mastery stealth)
 {
 	t_adventure_path_point point = enemy->get_position();
-	t_adv_map_point        position = point;
+	t_adv_map_point        position;
 
+	position = point;
 	point.move_cost = 0;
 	point.visible_enemy_can_attack = true;
 	point.is_reached = true;
@@ -226,6 +227,7 @@ void t_adventure_enemy_marker::mark_enemy(t_army const* enemy, t_adventure_path_
 	};
 
 	t_adv_map_point                     points[k_direction_count];
+	t_adv_map_point                     new_position; // not used
 	bool                                blocked[k_direction_count];
 	bool                                valid[k_direction_count];
 	t_adventure_path_data               data[k_size][k_size];
@@ -243,43 +245,45 @@ void t_adventure_enemy_marker::mark_enemy(t_army const* enemy, t_adventure_path_
 
 		int distance = abs(point.column - position.column) + abs(point.row - position.row);
 
-		for (int i = 0; i < k_direction_count; i++)
+		for (t_direction direction = k_direction_northeast; direction < k_direction_count; enum_incr(direction))
 		{
-			if (!valid[i])
+			if (!valid[direction])
 				continue;
 
-			t_adventure_path_point new_point = points[i];
+			t_adventure_path_point new_point = points[direction];
 			bool                   can_attack = true;
 
-			if (blocked[i])
+			if (blocked[direction])
 			{
-				if (m_map->corners_block(point, new_point, t_direction(i)))
+				if (m_map->corners_block(point, new_point, direction))
 					can_attack = false;
-				if (m_map->get_trigger_object(point, t_direction(i), enemy) == 0 && !(i & 1))
+				if (m_map->get_trigger_object(point, direction, enemy) == 0 && !(direction & 1))
 					continue;
 			}
 
-			int column = new_point.column - position.column;
-			int row = new_point.row - position.row;
-			int data_column = column + k_distance;
-			int data_row = row + k_distance;
+			int data_column = new_point.column - position.column + k_distance;
+			int data_row = new_point.row - position.row + k_distance;
 
 			if (data_column < 0 || data_column >= k_size || data_row < 0 || data_row >= k_size)
 				continue;
-			column = abs(column);
-			row = abs(row);
-			if (row + column < distance)
+
+			int column = abs(new_point.column - position.column);
+			int row = abs(new_point.row - position.row);
+
+			int new_distance = column + row;
+
+			if (new_distance < distance)
 				continue;
 
-			t_direction new_direction = opposite(t_direction(i));
-			int         is_diagonal = i & 1;
+			t_direction new_direction = opposite(direction);
 			int         move_cost = 2;
+			int         is_diagonal = direction & 1;
 
 			if (is_diagonal)
 				move_cost = 3;
+			new_point.move_cost = point.move_cost + move_cost;
 			new_point.is_reached = true;
 			new_point.visible_enemy_can_attack = can_attack;
-			new_point.move_cost = point.move_cost + move_cost;
 			new_point.previous = point;
 			new_point.direction = new_direction;
 
@@ -320,8 +324,13 @@ void t_adventure_enemy_marker::mark_enemy(t_army const* enemy, t_adventure_path_
 				continue;
 			old_data = new_point;
 			view.set_point(map_data, new_point);
-			if (!blocked[i])
-				stack.insert(std::lower_bound(stack.begin(), stack.end(), new_point, t_compare_move_cost()), new_point);
+			if (!blocked[direction])
+			{
+				std::vector<t_adventure_path_point>::iterator place
+				    = std::lower_bound(stack.begin(), stack.end(), new_point, t_compare_move_cost());
+
+				stack.insert(place, new_point);
+			}
 		}
 	}
 }

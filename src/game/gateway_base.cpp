@@ -295,7 +295,7 @@ void t_gateway_base::teleport_army(t_gateway_base const& exit, t_army* army, t_a
 		get_adventure_sound(k_adventure_sound_teleport_out)->play(get_sound_volume(), false, false);
 	}
 	army->get_map()->record_teleport_event(army, army->get_position(), point);
-	army->t_adventure_object::move(point);
+	army->teleport(point);
 	handler(army);
 	army->update_state();
 	frame->update_armies();

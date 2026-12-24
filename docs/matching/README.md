@@ -118,6 +118,7 @@ homm4 sema shape abbreviate_number              # every function of a unit, thos
 homm4 sema shape get_grail_spell_bonus          # one function: where it differs, with our source lines
 homm4 sema shape t_owned_ptr::reset             # a member of a template: all its instances
 homm4 sema shape                                # every unit with source
+homm4 sema shape --helpers adv_shrine           # inline functions that its first user no longer calls, and shorter functions
 ```
 
 Use it when a unit is written, also when all its functions are exact, and for each new class or template in a header. It
@@ -165,6 +166,11 @@ The number of bytes narrows a missing statement down, for locals of four bytes:
 | an early `return;`, `return false;` or `return 5;`, 3 more if the end is more than 127 bytes away | 2, 4 or 7 |
 | `x = c ? a : b` instead of `if` and `else` | 6 more, for a temporary |
 | `assert(x != 0);`, with a call | 26, or 29 from line 128 on |
+| the same with `x >= 0 && x < 7` | 6 more, and 3 more again if the number is above 127 |
+| the same with a member `m_x` | 3 more for each comparison, or 6 if it lies above offset 0x7f |
+| `assert(!text.empty());`, or another member that returns `bool`, with two calls | 40 from line 128 on |
+| the first call of a function that had none, for `__chkesp` | 10, with another call |
+| `private t_uncopyable` as base, in each constructor, with a call | 8, or 11 behind another base |
 | `x = std::numeric_limits<int>::max()` | a call, where a number has none |
 
 A single byte is a register. `add`, `sub`, `and` and `cmp` with a constant above 127, and loads and stores of a global, take

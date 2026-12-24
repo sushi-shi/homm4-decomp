@@ -33,14 +33,17 @@ inline one.
   more. The second pass removes them as dead code, but each was a site and was paid for. So `else` after a `return`
   leaves no trace in the code and gives other calls before it. When `predict-inline` wants as many sites more at the end as the
   outer blocks have objects with a destructor, it is this. Example: `select_wandering_destination` 0x004814b0 has four.
-- **`else` after a `return` costs 6 tuples and makes no code**: the first pass writes the jump and the end that nothing reaches. The
-  debug build does not show it either. So a function that agrees with the debug build in every call and wants a few tuples
-  more has such an `else`. Example: `get_random_name` 0x004d9ef0.
-- A call that cannot be a copy (another unit, a pointer, a large function) is no site and changes nothing.
-- More statements in the function itself raise its budget once its cost is above 500.
-- The spelling of an inline function counts. `if (p != 0)` costs 2 more than `if (p)`, and an `assert` costs 2 where it makes no
-  code. A function of a header with the size and calls of the debug build has the right cost, and one that is not equal there is
-  the first to suspect when a budget is wrong.
+- **An `else` after a `return` or `continue` costs 4 tuples and makes no code**, and 2 more when nothing reaches the end of
+  the function then. The debug build does not show it either. So a function that agrees with the debug build in every
+  call and wants a few tuples more may have such an `else`. Example: `get_random_name` 0x004d9ef0.
+
+  | Source | Cost |
+  |---|---|
+  | `if (x) return 1; g(1); return 2;` | 32 |
+  | `if (x) return 1; else g(1); return 2;` | 36 |
+  | `if (x) return 1; else { g(1); return 2; }` | 38 |
+  | `while (h(x)) { if (h(1)) { g(2); continue; } g(1); }` | 53 |
+  | `while (h(x)) { if (h(1)) g(2); else g(1); }` | 58 |
 
 ## Calls that are never replaced
 

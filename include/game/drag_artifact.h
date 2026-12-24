@@ -38,7 +38,7 @@ public:
 	{
 		m_holder->artifact_accepted(this, window);
 	}
-	void              drag_ended()
+	void              update()
 	{
 		m_holder->update_artifacts();
 	}

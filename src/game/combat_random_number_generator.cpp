@@ -42,7 +42,10 @@ int t_combat_random_number_generator::operator()(int creature_id_1, int creature
 	creature_id_2 = unsigned(creature_id_2) % id_count;
 	creature_id_1 = unsigned(creature_id_1) % id_count;
 
-	int count = ++m_counts[t_key(creature_id_1, creature_id_2, purpose)];
+	t_counts::iterator entry = m_counts.insert(t_counts::value_type(t_key(creature_id_1, creature_id_2, purpose), 0)).first;
+	int                count = entry->second + 1;
+
+	entry->second = count;
 
 	// The place in one sequence of numbers, and the last seed that is kept before it.
 	unsigned int number = ((count * k_purpose_count + purpose) * id_count + creature_id_2) * id_count + creature_id_1;

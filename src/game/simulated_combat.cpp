@@ -1129,7 +1129,7 @@ void t_simulated_combat::record_results(t_adventure_frame* frame)
 		{
 			t_simulated_combat_creature* other = *creature;
 
-			if (other->get_const_hero() != 0)
+			if (other->get_hero() != 0)
 				other->resurrect(1);
 		}
 	}
@@ -1250,7 +1250,7 @@ float t_simulated_combat::query_combat_value() const
 		{
 			if (defender_count > t_creature_array::k_size - 1)
 				continue;
-			if (other->get_const_hero() != 0)
+			if (other->get_hero() != 0)
 				defender.add(other->get_creature_stack(), defender_count++);
 			else
 				defender.add(other->get_creature_type(), other->get_number(), defender_count++);
@@ -1259,7 +1259,7 @@ float t_simulated_combat::query_combat_value() const
 		{
 			if (attacker_count > t_creature_array::k_size - 1)
 				continue;
-			if (other->get_const_hero() != 0)
+			if (other->get_hero() != 0)
 				attacker.add(other->get_creature_stack(), attacker_count++);
 			else
 				attacker.add(other->get_creature_type(), other->get_number(), attacker_count++);
@@ -1306,7 +1306,7 @@ float t_simulated_combat::query_value_drop() const
 			continue;
 		if (count > t_creature_array::k_size - 1)
 			break;
-		if (other->get_const_hero() != 0)
+		if (other->get_hero() != 0)
 			survivors.add(other->get_creature_stack(), count++);
 		else
 			survivors.add(other->get_creature_type(), other->get_number(), count++);

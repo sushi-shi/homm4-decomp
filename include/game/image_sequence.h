@@ -185,63 +185,87 @@ template <class t_group>
 class t_image_sequence_base : public t_image_sequence_base_base
 {
 public:
-	t_image_sequence_base()
-	{
-		m_sequence_type = 1;
-		m_base_frame = -1;
-		m_base_shadow = -1;
-		m_draw_base_frame = true;
-	}
-	t_image_sequence_base(t_image_sequence_base_base const& sequence, t_group const& frames)
-		: t_image_sequence_base_base(sequence), m_frames(frames)
-	{
-		m_sequence_type = sequence.get_sequence_type();
-		m_base_frame = sequence.get_base_frame();
-		m_base_shadow = sequence.get_base_shadow();
-		m_draw_base_frame = true;
-	}
+	t_image_sequence_base();
+	t_image_sequence_base(t_image_sequence_base_base const& sequence, t_group const& frames);
 
 	// 0 for a frame without a layer.
-	t_bitmap_layer const* get_frame_ptr(int frame_num) const
-	{
-		unsigned long index = get_frame_index(frame_num);
-
-		if (index == empty_frame_index())
-			return 0;
-		return &m_frames[index];
-	}
+	t_bitmap_layer const* get_frame_ptr(int frame_num) const;
 
 protected:
-	virtual void delete_layer(unsigned long layer_index)
-	{
-		assert(layer_index >= 0 && layer_index < m_frames.size());
-		m_frames.erase(m_frames.begin() + layer_index);
-	}
-	t_bitmap_layer const* get_frame_shadow_ptr(int frame_num) const
-	{
-		unsigned long index = get_shadow_index(frame_num);
-
-		if (index == empty_frame_index())
-			return 0;
-		return &m_frames[index];
-	}
-	virtual t_bitmap_layer& get_layer_base(unsigned long layer_index)
-	{
-		assert(layer_index >= 0 && layer_index < m_frames.size());
-		return m_frames[layer_index];
-	}
-	virtual t_bitmap_layer const& get_layer_base(unsigned long layer_index) const
-	{
-		assert(layer_index >= 0 && layer_index < m_frames.size());
-		return m_frames[layer_index];
-	}
-	virtual unsigned long get_layer_count() const
-	{
-		return m_frames.size();
-	}
+	virtual void delete_layer(unsigned long layer_index);
+	t_bitmap_layer const* get_frame_shadow_ptr(int frame_num) const;
+	virtual t_bitmap_layer& get_layer_base(unsigned long layer_index);
+	virtual t_bitmap_layer const& get_layer_base(unsigned long layer_index) const;
+	virtual unsigned long get_layer_count() const;
 
 	t_group m_frames;
 };
+
+template <class t_group>
+t_image_sequence_base<t_group>::t_image_sequence_base()
+{
+	m_sequence_type = 1;
+	m_base_frame = -1;
+	m_base_shadow = -1;
+	m_draw_base_frame = true;
+}
+
+template <class t_group>
+t_image_sequence_base<t_group>::t_image_sequence_base(t_image_sequence_base_base const& sequence, t_group const& frames)
+	: t_image_sequence_base_base(sequence), m_frames(frames)
+{
+	m_sequence_type = sequence.get_sequence_type();
+	m_base_frame = sequence.get_base_frame();
+	m_base_shadow = sequence.get_base_shadow();
+	m_draw_base_frame = true;
+}
+
+template <class t_group>
+t_bitmap_layer const* t_image_sequence_base<t_group>::get_frame_ptr(int frame_num) const
+{
+	unsigned long index = get_frame_index(frame_num);
+
+	if (index == empty_frame_index())
+		return 0;
+	return &m_frames[index];
+}
+
+template <class t_group>
+void t_image_sequence_base<t_group>::delete_layer(unsigned long layer_index)
+{
+	assert(layer_index >= 0 && layer_index < m_frames.size());
+	m_frames.erase(m_frames.begin() + layer_index);
+}
+
+template <class t_group>
+t_bitmap_layer const* t_image_sequence_base<t_group>::get_frame_shadow_ptr(int frame_num) const
+{
+	unsigned long index = get_shadow_index(frame_num);
+
+	if (index == empty_frame_index())
+		return 0;
+	return &m_frames[index];
+}
+
+template <class t_group>
+t_bitmap_layer& t_image_sequence_base<t_group>::get_layer_base(unsigned long layer_index)
+{
+	assert(layer_index >= 0 && layer_index < m_frames.size());
+	return m_frames[layer_index];
+}
+
+template <class t_group>
+t_bitmap_layer const& t_image_sequence_base<t_group>::get_layer_base(unsigned long layer_index) const
+{
+	assert(layer_index >= 0 && layer_index < m_frames.size());
+	return m_frames[layer_index];
+}
+
+template <class t_group>
+unsigned long t_image_sequence_base<t_group>::get_layer_count() const
+{
+	return m_frames.size();
+}
 
 // As it stands in the resource files, with colors of 24 bits.
 class t_image_sequence_24 : public t_image_sequence_base<t_bitmap_group_24>

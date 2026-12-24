@@ -202,14 +202,11 @@ bool t_network_setup::t_player_panel::write(std::streambuf& stream) const
 	return true;
 }
 
-// Not exact: the original calls resize, whose budget is a little too large in ours.
+// Not exact: the original calls resize; 6 to 11 is spent too little in front of it.
 VA(0x006e8ea0, 0x3a2)
 bool t_network_setup::t_player_panel::read(std::streambuf& stream)
 {
-	unsigned long id;
-
-	stream >> id;
-	set_network_id(id);
+	set_network_id(get<unsigned long>(stream));
 	stream >> m_can_be_human;
 	set_can_be_human(m_can_be_human);
 	stream >> m_is_taken;
@@ -243,7 +240,7 @@ bool t_network_setup::t_player_panel::read(std::streambuf& stream)
 	return true;
 }
 
-// Not exact: the budget for the last button is 41 or more too small, and the subtraction of the name differs.
+// Not exact: the budget for the last button is 31 or more too small, and the rectangle of the name has a stack slot of its own.
 VA(0x006e9270, 0x11a4)
 void t_network_setup::t_player_panel::create_windows(t_network_setup* setup, t_screen_point const& position,
                                                      t_help_block const& help)
@@ -282,38 +279,38 @@ void t_network_setup::t_player_panel::create_windows(t_network_setup* setup, t_s
 
 	m_window = new t_window(rect, k_invisible, setup);
 
-	t_screen_point point = layout.color.top_left() - layout.panel.top_left();
+	t_screen_point color_position = layout.color.top_left() - layout.panel.top_left();
 
-	m_color_window = new t_bitmap_group_window(k_flags.get(), point, 0, m_window);
+	m_color_window = new t_bitmap_group_window(k_flags.get(), color_position, 0, m_window);
 	set_help(m_color_window, help, "player_color");
-	m_alignment_window = new t_bitmap_group_window(k_flags.get(), point, 0, m_window);
+	m_alignment_window = new t_bitmap_group_window(k_flags.get(), color_position, 0, m_window);
 	set_help(m_alignment_window, help, "player_color");
-	point = layout.team.top_left() - layout.panel.top_left();
-	m_team_color_window = new t_bitmap_group_window(k_flags.get(), point, 0, m_window);
+	t_screen_point team_position = layout.team.top_left() - layout.panel.top_left();
+	m_team_color_window = new t_bitmap_group_window(k_flags.get(), team_position, 0, m_window);
 	set_help(m_team_color_window, help, "team");
-	m_team_window = new t_bitmap_group_window(k_flags.get(), point, 0, m_window);
+	m_team_window = new t_bitmap_group_window(k_flags.get(), team_position, 0, m_window);
 	set_help(m_team_window, help, "team");
-	point = layout.name_background.top_left() - layout.panel.top_left();
+	t_screen_point background_position = layout.name_background.top_left() - layout.panel.top_left();
 	m_name_background
-	    = new t_bitmap_layer_window(setup->get_bitmaps()->find("Player_Background"), point, m_window, false);
+	    = new t_bitmap_layer_window(setup->get_bitmaps()->find("Player_Background"), background_position, m_window, false);
 	set_help(m_name_background, help, "player_name");
 
-	point = layout.name.top_left() - layout.panel.top_left();
-	rect = t_screen_rect(point, layout.name.size());
+	t_screen_point name_position = layout.name.top_left() - layout.panel.top_left();
+	rect = t_screen_rect(name_position, layout.name.size());
 	m_name_window = new t_text_edit_window(get_font(layout.name.height() / 2), rect, m_window, "", k_normal_color);
 	set_help(m_name_window, help, "player_name");
 	m_name_window->enable(false);
-	point = layout.human_button.top_left() - layout.panel.top_left();
-	m_human_button = new t_toggle_button(g_checkbox.get(), point, m_window, false, "");
+	t_screen_point human_position = layout.human_button.top_left() - layout.panel.top_left();
+	m_human_button = new t_toggle_button(g_checkbox.get(), human_position, m_window, false, "");
 	set_help(m_human_button, help, "human");
-	point = layout.ready_button.top_left() - layout.panel.top_left();
-	m_ready_button = new t_toggle_button(g_checkbox.get(), point, m_window, false, "");
+	t_screen_point ready_position = layout.ready_button.top_left() - layout.panel.top_left();
+	m_ready_button = new t_toggle_button(g_checkbox.get(), ready_position, m_window, false, "");
 	set_help(m_ready_button, help, "ready");
-	point = layout.arrows.top_left() - layout.panel.top_left();
-	m_alignment_up_button = create_button(k_arrows.get(), "alignment_up", m_window, -point);
+	t_screen_point up_position = layout.arrows.top_left() - layout.panel.top_left();
+	m_alignment_up_button = create_button(k_arrows.get(), "alignment_up", m_window, -up_position);
 	set_help(m_alignment_up_button, help, "alignment");
-	point = layout.arrows.top_left() - layout.panel.top_left();
-	m_alignment_down_button = create_button(k_arrows.get(), "alignment_down", m_window, -point);
+	t_screen_point down_position = layout.arrows.top_left() - layout.panel.top_left();
+	m_alignment_down_button = create_button(k_arrows.get(), "alignment_down", m_window, -down_position);
 	set_help(m_alignment_down_button, help, "alignment");
 	m_alignment_up_button->set_visible(false);
 	m_alignment_down_button->set_visible(false);

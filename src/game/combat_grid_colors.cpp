@@ -34,7 +34,6 @@ static t_combat_grid_colors g_bridge_colors;
 DATA(0x00aa6f5e)
 static bool                 g_colors_read = false;
 
-// Evidence: 93 %, the last reference to the table is a call in ours: the original has 10 to 73 tuples more somewhere.
 VA(0x005fee40, 0x2dd)
 static void read_combat_grid_colors()
 {
@@ -48,12 +47,15 @@ static void read_combat_grid_colors()
 	// Two rows of headings.
 	row++;
 	row++;
-	for (; row != table->end(); row++)
+	while (row != table->end())
 	{
 		std::string keyword = (*row)[0];
 
 		if (keyword.empty())
+		{
+			row++;
 			continue;
+		}
 
 		t_combat_grid_colors* colors = 0;
 
@@ -67,7 +69,10 @@ static void read_combat_grid_colors()
 				colors = &g_terrain_colors[terrain];
 		}
 		if (colors == 0)
+		{
+			row++;
 			continue;
+		}
 		colors->alpha = atoi((*row)[1].c_str());
 		for (unsigned int i = 0; i < 2; i++)
 		{
@@ -82,6 +87,7 @@ static void read_combat_grid_colors()
 
 			color.color = convert_to_16_bit(red, green, blue);
 		}
+		row++;
 	}
 }
 

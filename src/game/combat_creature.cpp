@@ -2275,14 +2275,16 @@ int t_combat_creature::get_spell_chance(t_combat_creature const& target, t_spell
 {
 	if (!can_affect(*this, spell, target))
 		return 0;
-	if (can_resist(spell) || (can_resist_if_enemy(spell) && target.controlled_by(false) != controlled_by(false)))
+	if ((can_resist(spell) || (can_resist_if_enemy(spell) && controlled_by(false) != target.controlled_by(false)))
+	    && !has_ability(k_ability_ignore_magic_resistance))
 	{
-		if (!has_ability(k_ability_ignore_magic_resistance))
-		{
-			if (has_ability(k_ability_ignore_wards))
-				return 100 - target.get_magic_resistance(k_spell_none);
-			return 100 - target.get_magic_resistance(spell);
-		}
+		int chance;
+
+		if (has_ability(k_ability_ignore_wards))
+			chance = 100 - target.get_magic_resistance(k_spell_none);
+		else
+			chance = 100 - target.get_magic_resistance(spell);
+		return chance;
 	}
 	return 100;
 }
@@ -2365,7 +2367,7 @@ void t_combat_creature::clear_spell(t_spell spell, t_combat_action_message const
 
 int t_combat_creature::get_spell_damage(t_combat_creature const& target, t_spell spell, int power) const
 {
-	if (!can_affect(target, spell, *this))
+	if (!can_affect(*this, spell, target))
 		return 0;
 	return target.modify_spell_damage(this, power, spell);
 }

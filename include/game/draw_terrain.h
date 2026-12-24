@@ -433,33 +433,36 @@ void enumerate_tile_points_within_screen_rect(t_map map, int level, t_screen_rec
 {
 	t_screen_point view_size = map.get_view_size();
 
-	if (rect.left >= view_size.x || rect.right <= 0 || rect.top >= view_size.y || rect.bottom <= -k_max_tile_height)
+	t_screen_rect  map_rect(0, -k_max_tile_height, view_size.x, view_size.y);
+
+	if (!intersect(rect, map_rect))
 		return;
 
 	t_screen_rect  source_rect = rect;
 	t_screen_point dest_point = dest_pos;
 
-	if (source_rect.left < 0)
+	if (source_rect.left < map_rect.left)
 	{
-		dest_point.x -= source_rect.left;
-		source_rect.left = 0;
+		dest_point.x += map_rect.left - source_rect.left;
+		source_rect.left = map_rect.left;
 	}
-	if (source_rect.top < -k_max_tile_height)
+	if (source_rect.top < map_rect.top)
 	{
-		dest_point.y += -k_max_tile_height - source_rect.top;
-		source_rect.top = -k_max_tile_height;
+		dest_point.y += map_rect.top - source_rect.top;
+		source_rect.top = map_rect.top;
 	}
-	if (source_rect.right > view_size.x)
-		source_rect.right = view_size.x;
-	if (source_rect.bottom > view_size.y)
-		source_rect.bottom = view_size.y;
+	if (source_rect.right > map_rect.right)
+		source_rect.right = map_rect.right;
+	if (source_rect.bottom > map_rect.bottom)
+		source_rect.bottom = map_rect.bottom;
 
 	t_screen_rect clip_rect(dest_point, source_rect.size());
 	int           size = map.get_size();
-	int           top = source_rect.top > 0 ? source_rect.top : 0;
-	int           row_sum = ((size * k_adventure_tile_height - view_size.y) / 2 + top) / (k_adventure_tile_height / 2) - 1;
-	int           column = ((size * k_adventure_tile_width - view_size.x) / 2 + (row_sum - size + 1) * (k_adventure_tile_width / 2) + source_rect.left)
-	           / k_adventure_tile_width;
+	int           x = source_rect.left + (size * k_adventure_tile_width - view_size.x) / 2;
+	int           y = (source_rect.top > 0 ? source_rect.top : 0) + (size * k_adventure_tile_height - view_size.y) / 2;
+	int           row_sum = y / (k_adventure_tile_height / 2) - 1;
+	int           column = (x + (row_sum - size + 1) * (k_adventure_tile_width / 2)) / k_adventure_tile_width;
+
 	t_map_point_2d row_point(row_sum - column, column);
 	t_screen_point row_pos = map.get_screen_point(row_point);
 
@@ -516,9 +519,7 @@ template <class t_map>
 void draw_terrain(t_map map, int level, t_screen_rect const& rect, t_abstract_bitmap<unsigned short>& dest,
                   t_screen_point const& dest_pos, bool grid)
 {
-	draw_terrain_details::t_draw_tile_func<t_map> func(dest, grid);
-
-	enumerate_tile_points_within_screen_rect(map, level, rect, dest_pos, func);
+	enumerate_tile_points_within_screen_rect(map, level, rect, dest_pos, draw_terrain_details::t_draw_tile_func<t_map>(dest, grid));
 }
 
 #endif

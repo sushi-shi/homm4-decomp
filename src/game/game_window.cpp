@@ -190,6 +190,7 @@ void t_window::move_screen_rect(t_screen_rect const& rect, bool move_children)
 
 	if (m_is_open && m_is_visible)
 		set_visible(false);
+	// Windows puts a minimized window there; such a place is not kept.
 	minimized_rect = t_screen_rect(-32000, -32000, -32000, -32000);
 	if (new_rect != minimized_rect)
 		m_screen_rect = new_rect;

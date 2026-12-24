@@ -303,7 +303,7 @@ void t_scrollbar::init(t_screen_point point, int length, int min_value, int max_
 		m_max_value = min_value;
 	m_position = m_min_value;
 	m_is_vertical = is_vertical;
-	m_page_size = (m_max_value - m_min_value) / 10;
+	m_page_size = (m_max_value - m_min_value) / 5;
 
 	t_screen_rect background_rect = background->get_rect();
 
@@ -320,17 +320,26 @@ void t_scrollbar::init(t_screen_point point, int length, int min_value, int max_
 			width = other_width;
 		m_transparency = k_invisible;
 		rect = t_screen_rect(point.x, point.y, point.x + width, point.y + length);
-		m_rect = t_screen_rect(background_rect.left, up_button->get_height(), background->get_rect().right,
-		                       rect.height() - down_button->get_height());
+		m_rect.left = background_rect.left;
+		m_rect.top = up_button->get_height();
+		m_rect.right = background->get_rect().right;
+		m_rect.bottom = rect.height() - down_button->get_height();
 
-		int       height = m_rect.height();
-		t_window* window = new t_window(m_rect, k_invisible, this);
+		t_screen_point origin = background_rect.top_left();
+		t_screen_point position;
+		int            height = m_rect.height();
+		t_window*      window = new t_window(m_rect, k_invisible, this);
 
-		for (int y = 0; y < height; y += background->get_rect().height())
-			new t_bitmap_layer_window(background, t_screen_point(0, y) - background_rect.top_left(), window, true);
-		if (thumb != 0 && m_rect.height() >= thumb->get_rect().height())
-			m_thumb = new t_bitmap_layer_window(thumb, m_rect.top_left() - background_rect.top_left(), this, true);
-		down_button->move(t_screen_point(down_origin.x, m_rect.bottom));
+		while (position.y < height)
+		{
+			new t_bitmap_layer_window(background, position - origin, window, true);
+			position.y += background->get_height();
+		}
+		if (thumb != 0 && m_rect.height() >= thumb->get_height())
+			m_thumb = new t_bitmap_layer_window(thumb, m_rect.top_left() - origin, this, true);
+		position.x = down_origin.x;
+		position.y = m_rect.bottom;
+		down_button->move(position);
 	}
 	else
 	{
@@ -339,22 +348,31 @@ void t_scrollbar::init(t_screen_point point, int length, int min_value, int max_
 
 		if (other_height > height)
 			height = other_height;
-		other_height = background->get_rect().height();
+		other_height = background->get_height();
+		m_transparency = k_invisible;
 		if (other_height > height)
 			height = other_height;
-		m_transparency = k_invisible;
 		rect = t_screen_rect(point.x, point.y, point.x + length, point.y + height);
-		m_rect = t_screen_rect(up_button->get_width(), background_rect.top, rect.width() - down_button->get_width(),
-		                       background->get_rect().bottom);
+		m_rect.left = up_button->get_width();
+		m_rect.top = background_rect.top;
+		m_rect.right = rect.width() - down_button->get_width();
+		m_rect.bottom = background->get_rect().bottom;
 
-		int       width = m_rect.width();
-		t_window* window = new t_window(m_rect, k_invisible, this);
+		t_screen_point origin = background_rect.top_left();
+		t_screen_point position;
+		int            width = m_rect.width();
+		t_window*      window = new t_window(m_rect, k_invisible, this);
 
-		for (int x = 0; x < width; x += background->get_rect().width())
-			new t_bitmap_layer_window(background, t_screen_point(x, 0) - background_rect.top_left(), window, true);
-		if (thumb != 0 && m_rect.width() >= thumb->get_rect().width())
-			m_thumb = new t_bitmap_layer_window(thumb, m_rect.top_left() - background_rect.top_left(), this, true);
-		down_button->move(t_screen_point(m_rect.right, down_origin.y));
+		while (position.x < width)
+		{
+			new t_bitmap_layer_window(background, position - origin, window, true);
+			position.x += background->get_width();
+		}
+		if (thumb != 0 && m_rect.width() >= thumb->get_width())
+			m_thumb = new t_bitmap_layer_window(thumb, m_rect.top_left() - origin, this, true);
+		position.x = m_rect.right;
+		position.y = down_origin.y;
+		down_button->move(position);
 	}
 	up_button->move_to_front();
 	down_button->move_to_front();

@@ -174,6 +174,7 @@ def derive(image: Pe) -> list[tuple[str, int, str, str]]:
                 owner[gap] = unit
                 break
     inline = {name.rva for name in tables.names().values() if name.kind in ("inline", "thunk")}
+    destructors = {rva for rva, name in tables.names().items() if name.name.endswith("$dtor")}
     extra = []
     for at in empty:
         if at and at - 1 in empty:
@@ -186,12 +187,14 @@ def derive(image: Pe) -> list[tuple[str, int, str, str]]:
         for index, gap in enumerate(run):
             start = opening(gap, posts[gap])
             if start == posts[gap]:
-                # No initializer of its own. Inline functions behind a fence post still belong
-                # to the object in front of it, and so does everything up to its later rounds.
+                # No initializer of its own. Inline functions behind a fence post still belong to the object
+                # in front of it, and so does everything up to its later rounds. So do the destructors of
+                # static objects: they stand behind the initializer that registers them.
                 before = classes.get(owner.get(gap - 1), set())
                 between = behind(gap)
                 last = max((index + 1 for index, rva in enumerate(between) if rva in later and rva < posts[gap]), default=0)
-                start = next(rva for rva in between[last:] if rva not in inline and rva not in before)
+                start = next(rva for rva in between[last:] if rva not in inline and rva not in destructors
+                             and rva not in before)
             if len(lost) == len(run):
                 result[lost[index]] = (start, "order")
             elif gap in owner:

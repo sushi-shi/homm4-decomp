@@ -6,6 +6,7 @@
 
 #include <bitset>
 
+#include "artifact.h"
 #include "creature_stack.h"
 #include "script_context.h"
 
@@ -40,13 +41,32 @@ public:
 	{
 		return m_known_spells;
 	}
+	int get_level() const
+	{
+		return m_level;
+	}
+	t_artifact remove(t_artifact_slot slot)
+	{
+		t_artifact result = m_artifacts[slot];
+
+		m_artifacts[slot] = t_artifact();
+		update_artifact_spells();
+		return result;
+	}
 	void set_spell_points(int spell_points)
 	{
 		m_spell_points = spell_points;
 	}
 
+protected:
+	void update_artifact_spells();
+
 private:
-	char                       m_unknown_74[0x70c];
+	char                       m_unknown_74[0x38];
+	t_artifact                 m_artifacts[k_artifact_slot_count]; // what the hero wears
+	char                       m_unknown_5b4[0xec];
+	int                        m_level;
+	char                       m_unknown_6a4[0xdc];
 	std::bitset<k_spell_count> m_known_spells;
 	int                        m_spell_points;
 	char                       m_unknown_79c[0x50];

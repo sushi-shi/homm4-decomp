@@ -1,0 +1,93 @@
+#include "precompiled.h"
+
+#include "combat_object_model_base.h"
+
+#include <string.h>
+
+#include "streambuf_operators.h"
+#include "va.h"
+
+DATA(0x00aa7098)
+bool t_combat_object_model_root::m_combat_has_changed;
+
+VA(0x00606a90, 0x7)
+t_combat_object_model_root::~t_combat_object_model_root()
+{
+}
+
+VA(0x00606aa0, 0x40a)
+bool t_combat_object_model_base::read(std::streambuf& stream)
+{
+	int  rows;
+	int  columns;
+	int  height;
+	int  frames_per_second;
+	bool is_underlay;
+
+	try
+	{
+		int version = get<unsigned short>(stream);
+
+		if (version < 0 || version > 2)
+			return false;
+
+		if (version < 2)
+		{
+			rows = get<unsigned char>(stream);
+			columns = rows;
+		}
+		else
+		{
+			rows = get<unsigned char>(stream);
+			columns = get<unsigned char>(stream);
+		}
+
+		height = get<unsigned char>(stream);
+		frames_per_second = get<unsigned char>(stream);
+		is_underlay = get<unsigned char>(stream) != 0;
+
+		if (version < 1)
+		{
+			m_blocks_movement = false;
+			m_can_be_destroyed = false;
+			m_can_be_summoned = false;
+			m_hinders_movement = false;
+			m_obscures_vision = false;
+			m_type = k_obstacle_special;
+		}
+		else
+		{
+			std::string keyword;
+
+			m_blocks_movement = get<bool>(stream);
+			m_can_be_destroyed = get<bool>(stream);
+			m_can_be_summoned = get<bool>(stream);
+			m_hinders_movement = get<bool>(stream);
+			m_obscures_vision = get<bool>(stream);
+			m_type = t_obstacle_type(get<short>(stream));
+			if (m_type < 0 || m_type >= k_obstacle_type_count)
+				m_type = k_obstacle_special;
+
+			// The number alone would be wrong after a change of the enumeration.
+			read_string16(stream, keyword);
+			if (_strcmpi(get_obstacle_keyword(m_type).c_str(), keyword.c_str()) != 0)
+			{
+				t_obstacle_type type = get_obstacle_type(keyword);
+
+				if (type != -1)
+					m_type = type;
+			}
+		}
+	}
+	catch (t_streambuf_read_failure const&)
+	{
+		return false;
+	}
+
+	set_footprint_rows(rows);
+	set_footprint_columns(columns);
+	set_height(height);
+	set_frames_per_second(frames_per_second);
+	set_is_underlay(is_underlay);
+	return true;
+}

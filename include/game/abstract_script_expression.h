@@ -73,6 +73,12 @@ inline t_result t_abstract_script_expression_base<t_expression, t_type, t_result
 }
 
 template <class t_expression, class t_type, class t_result>
+inline bool t_abstract_script_expression_base<t_expression, t_type, t_result>::read(std::streambuf& stream, int version)
+{
+	return true;
+}
+
+template <class t_expression, class t_type, class t_result>
 inline bool t_abstract_script_expression_base<t_expression, t_type, t_result>::write(std::streambuf& stream) const
 {
 	return write_string16(stream, get_keyword(get_type()));

@@ -22,6 +22,7 @@ A body first lists its sites and then decides them in order. The rules:
 """
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 
 from homm4.core.project import sources
@@ -30,6 +31,7 @@ from homm4.vc6 import places, shim
 STATES = 0x18000            # a body that has exception states
 KEPT, FORCED = 0x40, 0x2000
 NEVER = (("flags", 0x200, "has a try block"), ("more", 0x1000, "has a __try block"), ("more", 0x400, "is naked"))
+DEEPEST = 8                 # copies inside of copies, unless a pragma says less
 IN_PLACE = "an argument is an object that is built in place"
 
 
@@ -173,71 +175,106 @@ def not_a_site(root: Root, call: Call, known: Rules) -> str | None:
     return IN_PLACE if call.argument else None
 
 
+Bodies = dict[str, tuple[int, bool, list[Call]]]
+
+
+def bodies(roots: list[Root]) -> Bodies:
+    """What a copy of each function has: flags, whether it returns an object, and its calls. A function that was never
+    copied was compiled itself; then its name tells whether it returns an object."""
+    found: Bodies = {}
+
+    def look(calls: list[Call]) -> None:
+        for call in calls:
+            if call.site and call.site.copy:
+                found.setdefault(call.callee.name, (*call.site.copy, call.site.calls))
+                look(call.site.calls)
+
+    for root in roots:
+        look(root.calls)
+    for root in roots:
+        found.setdefault(root.function.name,
+                         (root.state, bool(re.search(r"[AEGI]\?A[VUT]", root.function.name)), root.calls))
+    return found
+
+
 @dataclass
 class Decision:
     call: Call
     depth: int
     budget: int                 # before the site; 0 when it is none
     reason: str | None          # None: the call is replaced by a copy
+    left: int = 0               # sites that share the budget, this one included
+    size: int = 0               # of the function so far
+    copied: bool = False        # also when the copy is thrown away
 
 
 class Replay:
-    """The decisions about a function, worked out from its calls, their costs and flags. `wrong` lists where the trace
-    has another decision or another number. Only that an argument is in the way is taken from the trace."""
+    """The decisions about a function, worked out from its calls, their costs and flags. Only that an argument is in the
+    way is taken from the trace. With `bodies` it also works out what the compiler would do if the function itself had
+    some `tuples` more or fewer, or some `sites` behind its last one."""
 
-    def __init__(self, root: Root, known: Rules):
-        self.root, self.known, self.size = root, known, root.function.cost
-        self.wrong: list[str] = []
+    def __init__(self, root: Root, known: Rules, bodies: Bodies | None = None, tuples: int = 0, sites: int = 0):
+        self.root, self.known, self.bodies, self.size = root, known, bodies or {}, root.function.cost + tuples
         self.decisions: list[Decision] = []
-        self.body(root.calls, min(max(2 * self.size, known.floor), known.cap), 1)
+        self.complete = True                            # false: a copy is needed whose calls nobody has seen
+        self.body(root.calls, min(max(2 * self.size, known.floor), known.cap), 1, sites)
 
-    def body(self, calls: list[Call], budget: int, depth: int) -> int:
+    def body(self, calls: list[Call], budget: int, depth: int, more: int = 0) -> int:
         """Decide the sites of a body; returns what they spent."""
         whole, reasons = budget, [not_a_site(self.root, call, self.known) for call in calls]
-        left = reasons.count(None)
+        left = reasons.count(None) + more
         for call, reason in zip(calls, reasons):
-            site = call.site
-            if (reason is None) != (site is not None):
-                self.wrong.append(f"{call}: {reason or 'should be a site'}")
-                left -= reason is None
-            if reason or site is None:
+            if reason:
                 self.decisions.append(Decision(call, depth, 0, reason))
                 continue
             cost, forced = call.callee.cost, bool(call.callee.flags & FORCED)
-            if (site.depth, site.left, site.budget, site.size) != (depth, left, budget, self.size):
-                self.wrong.append(f"{call}: should be {depth, left, budget, self.size}")
-            reason = self.refusal(site, cost, budget, forced)
-            decision = Decision(call, depth, budget, reason)
+            decision = Decision(call, depth, budget, self.refusal(call.site, depth, cost, budget, forced), left, self.size)
             self.decisions.append(decision)
-            if (reason is None) != (site.copy is not None):
-                self.wrong.append(f"{call}: {reason or 'should get a copy'}")
-            if site.copy:
+            if not decision.reason:
+                decision.copied = True
+                flags, object_, inside = self.copy(call)
                 if not forced:
                     budget -= cost if cost > self.known.free else 0
                     self.size += cost
-                decision.reason = self.given_up(*site.copy)
-                if (decision.reason is None) != site.expanded:
-                    self.wrong.append(f"{call}: {decision.reason or 'should keep its copy'}")
-                if site.expanded:
-                    spent = self.body(site.calls, int(budget / left), depth + 1)
+                if flags & STATES and object_:          # its cost is spent all the same
+                    decision.reason = "returns an object and has exception states"
+                else:
+                    spent = self.body(inside, int(budget / max(left, 1)), depth + 1)
                     if not forced:
                         budget -= spent
                         self.size += spent
             left -= 1
         return whole - budget
 
-    def refusal(self, site: Site, cost: int, budget: int, forced: bool) -> str | None:
-        if site.depth > site.allowed:
-            return f"deeper than {site.allowed}"
+    def copy(self, call: Call) -> tuple[int, bool, list[Call]]:
+        if call.site and call.site.copy:
+            return *call.site.copy, call.site.calls
+        self.complete &= call.callee.name in self.bodies
+        return self.bodies.get(call.callee.name, (0, False, []))
+
+    def refusal(self, site: Site | None, depth: int, cost: int, budget: int, forced: bool) -> str | None:
+        allowed = site.allowed if site else DEEPEST
+        if depth > allowed:
+            return f"deeper than {allowed}"
         if not forced and cost > self.known.free and cost > budget:
             return f"cost {cost}, budget {budget}"
         if not forced and self.size > self.known.largest:
             return f"the function has grown to {self.size}"
-        if not site.fits:
+        if site and not site.fits:
             return "the arguments do not fit the parameters"
-        return IN_PLACE if site.statement else None
+        return IN_PLACE if site and site.statement else None
 
-    @staticmethod
-    def given_up(state: int, object_: bool) -> str | None:
-        """Why a copy is thrown away. Its cost is spent all the same."""
-        return "returns an object and has exception states" if state & STATES and object_ else None
+    @property
+    def wrong(self) -> list[str]:
+        """Where the trace has another decision or another number."""
+        found = []
+        for one in self.decisions:
+            site, is_site = one.call.site, one.left > 0
+            if is_site != (site is not None):
+                found.append(f"{one.call}: {'should be a site' if is_site else one.reason}")
+            elif site:
+                if (site.depth, site.left, site.budget, site.size) != (one.depth, one.left, one.budget, one.size):
+                    found.append(f"{one.call}: should be {one.depth, one.left, one.budget, one.size}")
+                if (site.copy is not None, site.expanded) != (one.copied, one.reason is None):
+                    found.append(f"{one.call}: {one.reason or 'should get a copy and keep it'}")
+        return found

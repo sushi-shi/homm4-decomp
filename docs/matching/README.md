@@ -79,6 +79,16 @@ homm4 sema diff insert_commas --why-bytes    # the first byte that differs, and 
 With the condition written as `result.empty() || number > 0`, the summary shows two different branches and
 names the source line. The original tests `number` first.
 
+When the statements look right and the code still differs, ask the compiler ([docs/vc6](../vc6/README.md)):
+
+```
+homm4 vc6 predict-inline 0x00401450    # a call too many or too few: every call, copied or not, and why
+homm4 vc6 flow 0x00401450              # an epilogue or the end of a block too many or too few
+```
+
+The second also tells when our function is the original's as soon as another function stands before it. Then
+nothing is wrong with its source: the unit lacks a function in front of it, often the initializer of a constant in a header.
+
 ## 4. Commit
 
 Commit the source. The coordinator banks the scores with `homm4 status update`.
@@ -157,7 +167,7 @@ a parameter, three arguments and a call. That is `assert(town_type >= 0 && town_
 | `/GF` | no: string literals stand in `.data`; `/GF` puts them in `.rdata` |
 | `/DNDEBUG` | needed. The game's source has asserts: the debug map lists the text of about 120 that stand in inline functions, such as `m_cache != 0` in `C:\work\game\cached_ptr.h`. The executable holds none of these texts |
 | `/YX` | no. The initializer of a constant that a header defines (`static const t_point k_origin(3, 4);`) stands in front of all functions of its unit in all 363 units that have one, for example at `0x0042d410` in `adv_altar`. With `/YX`, whether the header file is new or read again, this compiler writes it behind the last function, together with the deleting destructors of the header's classes |
-| `/Yu` | probably used, and of no effect: the objects are the same as with a plain include. See `include/game/precompiled.h` |
+| `/Yu`, `/Yc` | needed: with a plain include of `precompiled.h` the copy constructor at `0x0063afa0` differs. The functions of a precompiled header are compiled in another order, and what a function becomes can depend on the one compiled before it ([flow.md](../vc6/flow.md)). In the 73 units with source that was the only function that changed |
 
 The debug build used `/nologo /c /Od /GZ /GX /GR /MTd`. The numbers are functions that agree with its linker map, of 184
 in seven units unless the table says otherwise (an inline function counts in each unit):

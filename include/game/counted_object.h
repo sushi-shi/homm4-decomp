@@ -13,8 +13,8 @@ public:
 	}
 	// The pointers to the original do not point at the copy.
 	t_counted_object(t_counted_object const&)
-		: m_reference_count(0)
 	{
+		m_reference_count = 0;
 	}
 	virtual ~t_counted_object()
 	{

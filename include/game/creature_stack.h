@@ -96,6 +96,11 @@ public:
 	}
 	void add_temp_bonus(t_stat_type stat, int amount);
 
+	t_creature const* get_creature() const // 0 for heroes
+	{
+		return get_const_creature();
+	}
+
 protected:
 	virtual int get_luck_bonus(t_hero const& hero) const;
 	virtual int get_morale_bonus(t_hero const& hero) const;

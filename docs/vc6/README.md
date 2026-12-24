@@ -18,11 +18,13 @@ from the running second pass.
         |
         |  the source of a unit
         v
- build/vc6/units/<unit>/    ilin ilgl ilsy ilex: what the first pass hands over;   trace.txt: what the second decides
+ build/vc6/units/<unit>/    ilin ilgl ilsy ilex: what the first pass hands over
+        |                   trace.txt, flow.txt: what the second decides about calls and about jumps
         |
         v
  homm4 vc6 cb, il           text
  homm4 vc6 predict-inline   text; reads our object and the original's code too
+ homm4 vc6 flow             the same for equal ends of blocks and for exits
  homm4 vc6 check            the proof of all this, over every unit with source
 ```
 
@@ -57,6 +59,10 @@ temporary folder, the second reads and deletes them:
 | `sy` | locals and parameters |
 | `in` | initial values of data |
 
+A precompiled header (`/Yc`, `/Yu`) keeps the four streams of its own functions and data in the `.pch`. The files of a unit
+then hold only what is behind the header, and records with the flag 1 for the functions of the header that it uses. The
+second pass reads both.
+
 `homm4 vc6 il UNIT FUNCTION` shows the tuples of a function under its source lines.
 
 - **The operands of each opcode stand in a table of the first pass**, a string of codes for each opcode. The reader uses
@@ -86,10 +92,10 @@ changes the loaded DLL in memory: at a hook it writes a jump to a piece of code 
 handler, and runs the replaced instructions. It holds names only. The addresses and the bytes that must stand
 there come from `places.tsv`, and other bytes stop the compile.
 
-The trace has the events of the inline pass. `homm4.vc6.trace` describes them and works out the same decisions from the
-rules in [inlining.md](inlining.md).
+There are two traces. That of the inline pass is described in `homm4.vc6.trace`, which works out the same decisions from the
+rules in [inlining.md](inlining.md). That of the passes over jumps belongs to `homm4.vc6.flow` and to [flow.md](flow.md).
 
 `homm4 vc6 check` proves for each unit that the traced compiler makes the same object as the untouched one, that a
 second pass fed with the saved files makes it too, that every counted cost is the recorded one, and that every
-decision and budget of the inline pass is the one that the rules give. As a control it leaves out
+decision and budget of the inline pass, and every decision about equal ends and exits, is the one that the rules give. As a control it leaves out
 an option (`-Gy`) once, and then the objects must differ.

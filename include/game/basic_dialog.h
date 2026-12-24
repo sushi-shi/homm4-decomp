@@ -5,9 +5,12 @@
 
 #include "spell.h"
 
+class t_artifact;
+
 class t_basic_dialog
 {
 public:
+	void add_artifact(t_artifact const& artifact, int count, bool flag);
 	void add_attack(int amount);
 	void add_defense(int amount);
 	void add_luck(int amount);

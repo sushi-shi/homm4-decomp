@@ -253,6 +253,15 @@ nothing else. So:
 | `<vector>`, `<list>`, `<map>`, `<set>`, `<deque>`, `<bitset>`, `<algorithm>`, `<memory>`, `<functional>`, `<limits>`, `<fstream>`, `<sstream>`, `<streambuf>`, `<windows.h>`, `<ddraw.h>`, `<assert.h>`, `<math.h>`, `<stdio.h>` | cannot be told | in front of `<string>` or behind it, each leaves the `/Yc` object, all functions of the units with source and their order as they are (tried on the 37 units where a function of the header or the frame before a function matters). Over all 175 units with source at that time, `<windows.h>` in front of `<string>` or behind it, and up to 15,000 more declarations, changed no exact function |
 | other headers of the game | cannot be told | a header without an initializer whose functions are templates or always expanded leaves no trace |
 
+**An open lead: it may have held the Windows headers.** Which of two calls of equal cost comes first depends on the number of
+symbols in front ([registers.md](../vc6/registers.md#the-order-of-operands)). For `set_abilities` at `0x00655f90`, whose
+statements the debug build confirms, the original must have had 52,422 to 54,933 symbols more than ours. In our units a
+called function has at most the number 22,733, but up to 55,878 in `sound`, which includes the Windows headers. In front of
+`<string>`, `<windows.h>` adds 40,955 symbols, with `<ddraw.h>` 42,979, and with `<dsound.h>` and twelve library headers 48,015. The former order of the headers in `image_sequence.h`, which needed at least
+1,454, would be explained too. The ten such pairs in eight exact functions do not speak against it: from 53,632 to 54,272
+symbols more, all of them stay as they are. It is no proof: ten pairs are few, one function alone asks for the number, and no
+set of headers that was tried reaches it.
+
 Our `precompiled.h` holds only what is proven. If a function resists and `homm4 vc6 flow` or `homm4 vc6 registers` names the
 state before it as the reason, a further header is one possible cause: it moves the places of the header's functions.
 

@@ -3,6 +3,7 @@
 #include "creature_traits.h"
 
 #include <algorithm>
+#include <assert.h>
 #include <ctype.h>
 #include <stdlib.h>
 
@@ -300,14 +301,9 @@ t_abilities::t_abilities(t_creature_type type, t_creature_ability ability_1, t_c
 VA(0x006555a0, 0x1b)
 t_creature_traits const& get_traits(t_creature_type type)
 {
+	assert(type != k_creature_none);
 	read_traits();
 	return s_creature_traits[type];
-}
-
-static void set_expansion(t_creature_traits& traits, int expansion, bool enabled)
-{
-	traits.enabled = enabled;
-	traits.expansion = expansion;
 }
 
 VA(0x006555c0, 0x9cf)
@@ -377,26 +373,39 @@ static void read_traits()
 
 	enabled = get_installed_expansion() >= 1;
 	for (i = 0; i < k_gathering_storm_count; i++)
-		set_expansion(s_creature_traits[k_gathering_storm_creatures[i]], 1, enabled);
+	{
+		t_creature_traits& traits = s_creature_traits[k_gathering_storm_creatures[i]];
+
+		traits.enabled = enabled;
+		traits.expansion = 1;
+	}
 	enabled = get_installed_expansion() >= 2;
 	for (i = 0; i < k_winds_of_war_count; i++)
-		set_expansion(s_creature_traits[k_winds_of_war_creatures[i]], 2, enabled);
+	{
+		t_creature_traits& traits = s_creature_traits[k_winds_of_war_creatures[i]];
+
+		traits.enabled = enabled;
+		traits.expansion = 2;
+	}
 	set_creature_dwellings();
 	set_portraits();
 	set_abilities();
 }
 
-// Evidence: the vector assignment asks for the capacity first and then for the size in the original, ours the other
-// way. The debug build has one call and about 0x26 bytes more in the inner loop, between operator[] and set().
+// Evidence: 99.80%, and the debug build has the same size and the same seven calls. In the vector's assignment the original
+// asks for capacity() before size(); a hash decides that (docs/matching/README.md, The precompiled header).
 VA(0x00655f90, 0x18f)
 static void set_abilities()
 {
 	for (unsigned int i = 0; i < k_abilities_count; i++)
 	{
-		t_abilities const& abilities = k_abilities[i];
-		t_creature_traits& traits = s_creature_traits[abilities.get_type()];
+		t_creature_type type = k_abilities[i].get_type();
 
-		traits.ability_list = abilities;
+		assert(type != k_creature_none);
+
+		t_creature_traits& traits = s_creature_traits[type];
+
+		traits.ability_list = k_abilities[i];
 		for (int j = 0; j < traits.ability_list.size(); j++)
 			traits.abilities.set(traits.ability_list[j]);
 	}

@@ -46,7 +46,8 @@ how many symbols more or fewer in front of them turn them round. Two cases:
   same cost, so the original mentions `i` before `next`, although it sets `next` first: `i` is an older variable of the function.
 - `copy_backward` of `t_bitmap_layer_24` calls `size()` before `capacity()` where ours did the opposite. The
   command asks for 1,454 symbols more; by trial with empty declarations it took 1,452. The standard headers of
-  `image_sequence.h` stood behind those of the game; in front of them they add 1,754.
+  `image_sequence.h` stood behind those of the game; in front of them they add 1,754. Anything else that adds as many in front
+  does the same, such as a larger precompiled header.
 
 ## Groups
 

@@ -584,8 +584,8 @@ static void flatten_area(t_compound_object_model const& model, t_map_point_2d co
 	rect.top_left = position;
 	rect.bottom_right = position + size;
 	rect.top_left >>= 5;
-	rect.bottom_right.row += 31;
 	rect.bottom_right.column += 31;
+	rect.bottom_right.row += 31;
 	rect.bottom_right >>= 5;
 
 	for (point.row = rect.top(); point.row <= rect.bottom(); point.row++)

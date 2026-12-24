@@ -1,0 +1,20 @@
+// What a player hears about a hero that has learned something. A player at another computer gets it as a message.
+// The names are ours.
+#ifndef HERO_MESSAGES_H
+#define HERO_MESSAGES_H
+
+#include <vector>
+
+#include "skill.h"
+#include "spell.h"
+
+class t_hero;
+class t_player;
+class t_window;
+
+void send_learned_spells(t_player* player, t_hero* hero, t_skill const& skill, std::vector<t_spell> const& spells);
+void send_new_class(t_player* player, t_hero* hero);
+void show_learned_spells(t_window* window, t_hero* hero, t_skill const& skill, std::vector<t_spell> const& spells);
+void show_new_class(t_hero* hero);
+
+#endif

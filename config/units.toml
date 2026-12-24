@@ -1143,3 +1143,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "hero_class_properties"
 source = "src/game/hero_class_properties.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "hero"
+source = "src/game/hero.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

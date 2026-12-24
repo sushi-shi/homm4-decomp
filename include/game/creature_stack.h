@@ -96,7 +96,7 @@ public:
 	virtual int                                        get_leadership_luck_bonus() const;
 	virtual int                                        get_leadership_morale_bonus() const;
 	virtual int                                        get_luck() const;
-	virtual int                                        get_magic_resistance(t_player const* player, t_spell spell) const;
+	virtual int                                        get_magic_resistance(int percentage, t_spell spell) const;
 	virtual int                                        get_maximum_spell_points() const;
 	virtual int                                        get_morale() const;
 	virtual int                                        get_morale(t_creature_array const& army) const;

@@ -7,8 +7,6 @@ rva	kind	unit	name
 0x33c80	function	-	?drop_graveyard_artifacts@t_adv_artifact_pile@@SAXAAVt_creature_array@@PAVt_player@@@Z
 0xc5df0	function	-	?game_over@t_adventure_frame@@QAEXW4t_game_over_result@@H_N@Z
 0xc7290	function	-	?test@?$bitset@$05@std@@QBE_NI@Z
-0x15d890	function	-	?set_default_result@t_basic_dialog@@QAEXH@Z
-0x15d8b0	function	-	?clear_default_result@t_basic_dialog@@QAEXXZ
 0x182f60	function	-	??4?$list@V?$t_counted_ptr@Vt_stationary_combat_object@@@@V?$allocator@V?$t_counted_ptr@Vt_stationary_combat_object@@@@@std@@@std@@QAEAAV01@ABV01@@Z
 0x183580	function	-	??_9@$BCE@AE
 0x1d12a0	function	clip_list	_$E15

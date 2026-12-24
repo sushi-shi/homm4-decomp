@@ -872,3 +872,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "progress_bar_dialog"
 source = "src/game/progress_bar_dialog.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "basic_dialog"
+source = "src/game/basic_dialog.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

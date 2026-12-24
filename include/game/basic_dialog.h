@@ -11,6 +11,7 @@
 #include "creature_type.h"
 #include "dialog_box.h"
 #include "font.h"
+#include "material.h"
 #include "pixel_24.h"
 #include "spell.h"
 #include "text_window.h"
@@ -38,12 +39,15 @@ public:
 
 	void add_artifact(t_artifact const& artifact, int count, bool flag);
 	void add_attack(int amount);
+	void add_button(t_button* button);
 	void add_cancel_button();
+	void add_close_button(t_button* button, int result);
 	void add_creature(t_creature_type type, int count, bool flag);
 	void add_defense(int amount);
 	void add_display_window(t_window* window, std::string const& caption);
 	void add_experience(int experience, t_hero* hero);
 	void add_luck(int amount);
+	void add_material(t_material material, int count, bool flag, bool per_day);
 	void add_materials(t_material_array const& materials, bool flag);
 	void add_morale(int amount);
 	void add_movement(int amount);
@@ -53,6 +57,8 @@ public:
 	void add_spell(t_spell spell, bool show_text);
 	void add_spell_points(int amount);
 	void clear_default_result();
+	void close_click_result(t_button* button, int result);
+	void close_with_default_result();
 	void open(bool unknown);
 	void open(t_screen_point point, t_screen_rect const& limits, bool center_horizontal,
 	          t_vertical_alignment vertical_alignment, bool unknown);
@@ -60,7 +66,10 @@ public:
 	void set_text(std::string const& text, t_justification justification);
 	void set_title(std::string const& title);
 
-private:
+protected:
+	void arrange_all(t_screen_rect const& size, bool with_sizes, t_screen_rect const& limits);
+	void create_title();
+
 	bool                                      m_has_default_result;
 	int                                       m_default_result;
 	t_window_list                             m_buttons;

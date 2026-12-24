@@ -80,7 +80,7 @@ t_screen_point get_base_point(t_animation const& animation)
 
 VA(0x00509310, 0xea)
 t_adventure_spell_effect::t_adventure_spell_effect(t_adventure_object const& object, bool is_underlay)
-	: m_is_finished(true), m_object(object), m_is_underlay(is_underlay)
+	: m_done(true), m_object(object), m_is_underlay(is_underlay)
 {
 	set_event_recordable(false);
 }
@@ -190,11 +190,11 @@ void t_adventure_spell_effect::run_modal()
 	t_object_placer  placer(*map, *this, point);
 	t_override_input input;
 
-	m_is_finished = false;
+	m_done = false;
 	do
 	{
 		process_message();
-	} while (!m_is_finished);
+	} while (!m_done);
 }
 
 VA(0x00509630, 0x14)

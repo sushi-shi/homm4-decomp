@@ -139,6 +139,11 @@ def proven(sites: dict[str, list]) -> None:
         if row["kind"] == "assert":
             if "assert(" + re.sub(r"\s+|\.\.\.$", "", row["name"]) not in flat:
                 add("assert", row["unit"], row["name"])
+        elif re.match(r"\?(\w+)@(?!\?\$)", row["name"]) and row["unit"] in scan.units():
+            # A variable is defined in its unit: the word elsewhere is another thing.
+            name = row["name"][1:].partition("@")[0]
+            if not re.search(rf"\b{name}\b", code[scan.units()[row["unit"]]]):
+                add("variable", row["unit"], row["name"])
         elif (name := row["name"][1:].partition("@")[0]) not in words:
             add("variable", row["unit"], row["name"])
     for row in tsv.read(tables.SYMBOLS / "shapes.tsv") + tsv.read(tables.SYMBOLS / "variables.tsv"):
@@ -146,7 +151,8 @@ def proven(sites: dict[str, list]) -> None:
             for name in re.findall(r"(?:[UV]|W4)(t_\w+)@", row["name"]):
                 types.setdefault(name, row["unit"])
     for name, unit in types.items():
-        if name not in words:
+        # A unit without a function or a table lost all of them to the linker, and its types with them.
+        if name not in words and "{" in code.get(scan.units().get(unit), ""):
             add("type", unit, name)
 
 

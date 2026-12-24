@@ -807,3 +807,13 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "spell_set"
 source = "src/game/spell_set.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "creature_type"
+source = "src/game/creature_type.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "creature_bank_type"
+source = "src/game/creature_bank_type.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

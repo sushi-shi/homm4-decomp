@@ -784,12 +784,6 @@ static bool can_affect_target(t_abstract_combat_creature const* caster, t_spell 
 	return result;
 }
 
-VA(0x005b5f00, 0x33f)
-bool can_affect_target(t_abstract_combat_creature const& caster, t_spell spell, t_abstract_combat_creature const& target)
-{
-	return can_affect_target(&caster, spell, target, 0);
-}
-
 static bool check_specific_spell(t_battlefield& battlefield, t_combat_creature const* caster, t_spell spell,
                                  t_combat_creature const& target, std::string* help)
 {
@@ -831,6 +825,12 @@ static bool can_affect(t_combat_creature const* caster, t_spell spell, t_combat_
 
 	result = result && check_specific_spell(battlefield, caster, spell, target, help);
 	return result;
+}
+
+VA(0x005b5f00, 0x33f)
+bool can_affect_target(t_abstract_combat_creature const& caster, t_spell spell, t_abstract_combat_creature const& target)
+{
+	return can_affect_target(&caster, spell, target, 0);
 }
 
 VA(0x005b63b0, 0x17)

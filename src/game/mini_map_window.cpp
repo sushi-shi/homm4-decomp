@@ -4,6 +4,7 @@
 #include "mini_map_window.h"
 
 #include "abstract_adventure_map.h"
+#include "adventure_frame.h"
 #include "adventure_map_window.h"
 #include "adventure_tile.h"
 #include "convert_16_bit.h"
@@ -12,6 +13,18 @@
 #include "shroud_transition_map.h"
 #include "va.h"
 #include "windows_game.h"
+
+// Dead in retail (never called).
+t_mini_map_window::t_mini_map_window(t_abstract_adventure_map const& adventure_map, t_screen_rect const& rect,
+                                     t_adventure_map_window* adventure_map_window, t_window* parent)
+	: t_window(k_opaque, parent), t_mini_map_renderer(adventure_map, adventure_map_window->get_frame()->get_team_view()),
+	  m_adventure_map_window(adventure_map_window)
+{
+	init(rect);
+	set_viewport_rect(t_screen_rect(adventure_map_window->get_view_pos(), adventure_map_window->get_view_size()));
+	resize(rect.size());
+	m_is_dragging = false;
+}
 
 VA(0x007a2140, 0x113)
 t_mini_map_window::t_mini_map_window(t_abstract_adventure_map const& adventure_map, t_screen_rect const& rect,

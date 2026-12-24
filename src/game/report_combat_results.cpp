@@ -379,8 +379,13 @@ static void kill_heroes(t_creature_array& army)
 
 		if (hero != 0)
 			hero->set_dead(true);
-		else if (army[i].get_creature() != 0)
-			army.clear(i);
+		else
+		{
+			t_creature* creature = army[i].get_creature();
+
+			if (creature != 0)
+				army.clear(i);
+		}
 	}
 }
 
@@ -406,9 +411,11 @@ void post_process_combat_results(t_creature_array** armies, t_player** players, 
 	}
 
 	std::string texts[2];
-	bool        resurrects[2] = {false, false};
+	bool        resurrects[2];
 	int         i;
 	int         j;
+
+	memset(resurrects, 0, sizeof(resurrects));
 
 	if (town != 0)
 	{

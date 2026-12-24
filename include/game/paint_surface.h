@@ -48,7 +48,7 @@ protected:
 	IDirectDrawSurface7* m_surface;
 	t_screen_point       m_window_origin;
 	t_screen_point       m_surface_origin;
-	bool                 m_unknown_18; // the constructor clears it
+	bool                 m_is_changed; // someone has asked for the bitmap since it was shown
 	t_screen_rect        m_screen_rect;
 };
 

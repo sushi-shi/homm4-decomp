@@ -8,6 +8,12 @@
 
 class t_creature : public t_creature_stack
 {
+public:
+	t_creature(t_creature_type type, int number);
+	virtual ~t_creature();
+
+private:
+	char m_unknown_74[0x34];
 };
 
 #endif

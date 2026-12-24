@@ -5,6 +5,8 @@
 #include "cached_ptr.h"
 #include "counted_ptr.h"
 #include "font.h"
+#include "handler.h"
+#include "idle_processor.h"
 #include "pixel_24.h"
 #include "string_vector.h"
 #include "window.h"
@@ -87,9 +89,9 @@ protected:
 	void           slider_change(t_scrollbar* scrollbar, int position);
 
 	t_justification            m_justification;
-	bool                       m_unknown_c8;
-	int                        m_unknown_cc;
-	int                        m_unknown_d0;
+	bool                       m_buttons_are_visible; // they take the place of the scroll bar in a low window
+	t_button*                  m_down_button;
+	t_button*                  m_up_button;
 	bool                       m_center_vertical;
 	bool                       m_scrolls_by_itself;
 	bool                       m_has_drop_shadow;
@@ -105,6 +107,31 @@ protected:
 	int                        m_scroll_range;
 	int                        m_scroll_position; // the first row that shows, or a number of pixels
 	int                        m_scroll_step;
+};
+
+// One that moves its text up until all of it has been shown.
+class t_scrolling_text_window : public t_text_window, public t_idle_processor
+{
+public:
+	// The time is that of the whole text, in milliseconds.
+	t_scrolling_text_window(t_cached_ptr<t_font>& font, t_screen_rect const& rect, t_window* parent, std::string const& text,
+	                        t_pixel_24 const& color, int time);
+
+	// The handler is called at the end of the text.
+	void set_end_handler(t_handler_1<t_window*> handler)
+	{
+		m_end_handler = handler;
+	}
+
+protected:
+	virtual void on_idle();
+
+	int                    m_delay;
+	int                    m_time;
+	t_handler_1<t_window*> m_end_handler;
+	int                    m_unknown_148;
+	int                    m_row_time;
+	int                    m_elapsed_time; // since the text has moved
 };
 
 #endif

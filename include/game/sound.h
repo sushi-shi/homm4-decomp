@@ -7,8 +7,6 @@
 
 #include <streambuf>
 
-class t_playing_sound;
-
 class t_sound_header
 {
 public:
@@ -42,13 +40,77 @@ protected:
 	int m_size;
 };
 
+// The samples of a sound, one piece after the other.
+class t_sound_stream : public t_counted_object
+{
+public:
+	// Returns the number of bytes, which is less than size at the end.
+	virtual int read(void* data, unsigned long size) = 0;
+};
+
+// A sound in one of the formats that the game knows.
+class t_abstract_sound : public t_counted_object, public t_sound_header
+{
+public:
+	virtual char const*                   get_extension() const = 0;
+	virtual t_counted_ptr<t_sound_stream> get_stream() const = 0;
+	virtual bool                          is_mp3() const = 0;
+};
+
+class t_playing_sound;
+
 // A sound that the game can play.
 class t_sound
 {
 public:
-	t_counted_ptr<t_playing_sound> play(int volume, bool unknown_2, bool unknown_3) const;
+	t_sound(t_abstract_sound* sound)
+		: m_sound(sound)
+	{
+	}
 
-	// More members follow.
+	// Returns 0 if the game has no sound.
+	t_counted_ptr<t_playing_sound> play(int volume, bool loop, bool fade_in) const;
+
+	t_counted_ptr<t_abstract_sound> m_sound;
 };
+
+// A sound that plays, or that did or will.
+class t_playing_sound : public t_counted_object
+{
+public:
+	t_playing_sound(t_sound const& sound);
+
+	virtual int  get_balance() const = 0;
+	virtual int  get_volume() const = 0;
+	virtual int  get_type() const = 0;
+	virtual void fade_out(bool release) = 0;
+	virtual bool is_fading_out() const = 0;
+	virtual void play(int volume, bool loop, bool fade_in) = 0;
+	virtual void set_balance(int balance) = 0;
+	virtual void set_volume(int volume, bool fade) = 0;
+	virtual void stop(bool release) = 0;
+
+	bool is_playing() const
+	{
+		return m_is_playing;
+	}
+
+protected:
+	bool                          m_release;
+	bool                          m_loop;
+	bool                          m_unknown_a;
+	bool                          m_is_playing;
+	int                           m_state;
+	int                           m_priority;
+	t_sound                       m_sound;
+	t_counted_ptr<t_sound_stream> m_stream;
+	int                           m_type;
+};
+
+// Turns a volume of 0 to 100 into hundredths of a decibel, as DirectSound takes them, and back.
+int get_millibel_volume(int volume);
+int get_linear_volume(int volume);
+
+void stop_all_sounds();
 
 #endif

@@ -62,7 +62,7 @@ pub fn fields(kind: &str, bytes: &[u8]) -> Result<String, Failure> {
     let mut fields = Fields(String::new());
     let read = match kind {
         "adv_actor" => fields.adv_actor(&mut reader).is_ok(),
-        "battlefield_preset_map" => fields.battlefield(&mut reader).is_ok(),
+        "battlefield_preset_map" => fields.battlefield(&mut reader).is_some(),
         "brushes" => fields.editor_brushes(&mut reader).is_ok(),
         "castle" => fields.castle(&mut reader).is_ok(),
         "combat_actor" => fields.combat_actor(&mut reader).is_ok(),

@@ -2,8 +2,14 @@
 
 #include "table.h"
 
+#include "resource_traits.h"
 #include "streambuf_operators.h"
 #include "va.h"
+
+DATA(0x0099582c)
+char const t_resource_traits<t_table>::prefix[] = "table";
+DATA(0x00995834)
+char const t_resource_traits<t_table>::extension[] = "txt";
 
 // Dead in retail (never called):
 int t_table::get_column_count() const

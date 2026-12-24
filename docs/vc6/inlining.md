@@ -27,6 +27,12 @@ inline one.
   budget of the earlier calls gets smaller. A call too many or too few shows up in nested copies first: `begin()` or
   `_Buynode` is a call at one place and a copy at another.
 - A free call counts as a site. Three small accessors at the end of a function are three more parts to divide by.
+- **The end of a block destroys its objects even where nothing arrives.** The first pass leaves the destructors at `}` out only
+  if the last statement of that very block is a `return`, `break` or `continue`. After `if (...) { return a; } else { return b; }`,
+  a `switch` or an endless loop that is left by `return` only, or an inner block with the `return`, it writes them once
+  more. The second pass removes them as dead code, but each was a site and was paid for. So `else` after a `return`
+  leaves no trace in the code and gives other calls before it. When `predict-inline` wants as many sites more at the end as the
+  outer blocks have objects with a destructor, it is this. Example: `select_wandering_destination` 0x004814b0 has four.
 - A call that cannot be a copy (another unit, a pointer, a large function) is no site and changes nothing.
 - More statements in the function itself raise its budget once its cost is above 500.
 - The spelling of an inline function counts. `if (p != 0)` costs 2 more than `if (p)`, and an `assert` costs 2 where it makes no

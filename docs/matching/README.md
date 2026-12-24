@@ -142,6 +142,27 @@ An example. The release code of `get_grail_spell_bonus` was exact, but this came
 From call 1 on, everything agrees. In front of it the debug build has 0x20 bytes and one call more: two comparisons of
 a parameter, three arguments and a call. That is `assert(town_type >= 0 && town_type < k_town_type_count);`.
 
+With as many calls on both sides, the command compares each stretch between two calls:
+
+```
+  +40e to +5e8, the call of ?push_back@...: 15 bytes more there, 0x1e9 for 0x1da
+```
+
+The number of bytes narrows a missing statement down, for locals of four bytes:
+
+| statement | bytes |
+|:---|---:|
+| `x = 0` | 7 |
+| `x = y` | 6 |
+| `x++`, `x += 5` | 9 |
+| `if (x)` | 6 |
+| the jump of an `else` | 2 |
+
+Each mention of a local that lies more than 0x80 bytes from EBP takes 3 bytes more. Its place comes from a hash of its name and
+from all other locals, not from the order of the declarations. So 3, 6 or 9 bytes can be only the name of a variable; a
+difference that 3 does not divide is a statement, a type or the length of a jump. In `t_bitmap_layer_16::copy`, 10 bytes in front
+of a `memset` were `dest_shift = 0;`. A loop further down had 14 bytes more there; with its two branches exchanged it was 15.
+
 - The debug build is older than Complete. A difference can be a real change, and then the release code decides.
 - Offsets do not name what is called, nor show constants, offsets of members or the direction of a comparison.
 - The size of an inline function and of the last function of a unit is known to 16 bytes only.

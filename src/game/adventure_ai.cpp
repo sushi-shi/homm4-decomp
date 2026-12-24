@@ -2001,41 +2001,42 @@ void t_adventure_ai::process_wandering_army(t_army& army)
 	int             movement = army.get_movement() / 2;
 	int             tries = 0;
 	bool            is_changed;
+	int             new_direction;
 	t_wander_target target;
 
 	do
 	{
-		int new_direction;
-
 		is_changed = false;
 
 		bool any_direction = random(0, 3) == 0;
 
 		target = select_wandering_destination(army, direction, movement, false, any_direction, new_direction);
-		if (target == k_wander_nowhere && direction != -1)
+		if (target == k_wander_nowhere)
 		{
-			direction = new_direction;
-			army.ai_set_wander_direction(direction);
-			is_changed = true;
-		}
-		else if (target != k_wander_nowhere)
-		{
-			if (any_direction)
+			if (direction != -1)
 			{
-				t_adventure_path const& path = army.get_path();
-
-				if (path.size() > 0)
-				{
-					int    column_offset = path[0].column - position.column;
-					int    row_offset = path[0].row - position.row;
-					double angle;
-
-					direction = offset_to_direction(row_offset, column_offset, angle);
-				}
-			}
-			else if (direction == -1)
 				direction = new_direction;
+				army.ai_set_wander_direction(direction);
+				is_changed = true;
+				continue;
+			}
+			break;
 		}
+		if (any_direction)
+		{
+			t_adventure_path const& path = army.get_path();
+
+			if (path.size() > 0)
+			{
+				int    column_offset = path[0].column - position.column;
+				int    row_offset = path[0].row - position.row;
+				double angle;
+
+				direction = offset_to_direction(row_offset, column_offset, angle);
+			}
+		}
+		else if (direction == -1)
+			direction = new_direction;
 	} while (is_changed && tries++ < 2);
 
 	int chance = army.get_patrol_radius() == -1 ? 3 : 2;
@@ -2058,10 +2059,9 @@ void t_adventure_ai::process_wandering_army(t_army& army)
 	}
 	if (target == k_wander_free_cell)
 	{
-		int new_direction;
+		t_wander_target new_target = select_wandering_destination(army, direction, movement, true, false, new_direction);
 
-		target = select_wandering_destination(army, direction, movement, true, false, new_direction);
-		if (target == k_wander_enemy)
+		if (new_target == k_wander_enemy)
 		{
 			t_counted_ptr<t_army_mover> mover = new t_army_mover(army.get_map_window(), &army, true, 0);
 
@@ -3084,25 +3084,28 @@ void t_ai_army_builder::build_initial_armies(t_creature_array const& army, t_cre
 	add_army(army);
 	add_army(other);
 
-	unsigned int              count = m_creatures.size();
+	int                       count = m_creatures.size();
 	t_creature_list::iterator iter = m_creatures.begin();
 	t_creature_list::iterator end = m_creatures.end();
-	int                       rest = count - t_creature_array::k_size;
+	int                       strong_count = 0;
+	int                       weak_count = count - t_creature_array::k_size;
 
-	if (rest > 0)
+	if (weak_count > 0)
 	{
-		count -= rest;
-		while (rest--)
+		strong_count = count - weak_count;
+		while (weak_count--)
 		{
 			assert(iter != end);
-			m_weak_army.swap(*iter, rest);
+			m_weak_army.swap(*iter, weak_count);
 			iter++;
 		}
 	}
-	while (count--)
+	else
+		strong_count = count;
+	while (strong_count--)
 	{
 		assert(iter != end);
-		m_strong_army.swap(*iter, count);
+		m_strong_army.swap(*iter, strong_count);
 		iter++;
 	}
 }

@@ -93,6 +93,8 @@ public:
 
 private:
 	static t_counted_ptr<t_abstract_script_action> construct(std::streambuf& stream);
+
+	static bool m_removal_flag;
 };
 
 class t_abstract_script_action::t_factory : private t_uncopyable

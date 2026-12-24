@@ -13,9 +13,13 @@ public:
 	// The positions of the first one, from the last row and column of the second one on, at which the two overlap.
 	t_combat_footprint(t_combat_footprint const& left, t_combat_footprint const& right);
 
-	unsigned char const* operator[](int row) const
+	bool const* operator[](int row) const
 	{
-		return m_cells.begin() + row * m_size;
+		return get() + row * m_size;
+	}
+	bool const* get() const
+	{
+		return reinterpret_cast<bool const*>(m_cells.begin());
 	}
 	int get_size() const
 	{

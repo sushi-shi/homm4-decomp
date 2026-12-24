@@ -23,6 +23,7 @@
 #include "difficulty.h"
 #include "direction.h"
 #include "handler.h"
+#include "idle_processor.h"
 #include "isometric_map.h"
 #include "missile_type.h"
 #include "owned_ptr.h"
@@ -72,7 +73,7 @@ enum t_wall_bonus
 	k_wall_bonus_defender  // the wall stands between them
 };
 
-class t_battlefield : public t_counted_object
+class t_battlefield : public t_counted_object, public t_idle_processor
 {
 public:
 	virtual ~t_battlefield();
@@ -239,7 +240,7 @@ public:
 	void                                update_state();
 
 private:
-	unsigned char                                 m_unknown_008[0x50 - 0x08];
+	unsigned char                                 m_unknown_024[0x50 - 0x24];
 	int                                           m_base_height;
 	unsigned char                                 m_unknown_054[0x68 - 0x54];
 	t_isometric_map<t_battlefield_cell>           m_map;

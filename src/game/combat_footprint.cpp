@@ -80,13 +80,13 @@ t_combat_footprint const& get_combat_footprint(int size)
 VA(0x005fcc40, 0xc7)
 bool t_combat_footprint::overlaps(t_map_point_2d const& position, t_combat_footprint const& other) const
 {
-	t_map_point_2d       start;
-	t_map_point_2d       end;
-	int                  size = get_size();
-	int                  other_size = other.get_size();
-	t_map_point_2d       point;
-	unsigned char const* cells;
-	unsigned char const* other_cells;
+	t_map_point_2d start;
+	t_map_point_2d end;
+	int            size = get_size();
+	int            other_size = other.get_size();
+	t_map_point_2d point;
+	bool const*    cells;
+	bool const*    other_cells;
 
 	start.column = -position.column;
 	if (start.column < 0)

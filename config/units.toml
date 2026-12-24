@@ -1597,3 +1597,13 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "combat_footprint"
 source = "src/game/combat_footprint.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "abstract_combat_object"
+source = "src/game/abstract_combat_object.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "combat_object_fader"
+source = "src/game/combat_object_fader.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

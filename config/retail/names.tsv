@@ -407,6 +407,9 @@ rva	kind	unit	name
 0x5825cc	data	-	??_8t_combat_creature@@7Bt_attackable_object@@@
 0x5825d8	data	-	??_8t_combat_creature@@7Bt_abstract_combat_creature@@@
 0x5825f0	data	combat_creature	__real@4@4002a000000000000000
+0x582974	data	combat_object_fader	??_7t_combat_object_fader@@6B@
+0x582984	data	combat_object_fader	??_7t_combat_object_fader@@6Bt_counted_object@@@
+0x58298c	data	combat_object_fader	??_7t_combat_object_fader@@6Bt_idle_processor@@@
 0x584614	data	-	??_7t_creature@@6Bt_has_defense@@@
 0x584624	data	-	??_7t_creature@@6Bt_abstract_creature@@@
 0x58469c	data	-	??_7t_creature@@6B@
@@ -555,6 +558,12 @@ rva	kind	unit	name
 0x68d888	data	abstract_combat_creature	_k_tile_size
 0x68d890	data	-	?_Nilrefs@?$_Tree@W4t_spell@@U?$pair@$$CBW4t_spell@@Ut_artifact_spell_immunity@@@std@@U_Kfn@?$map@W4t_spell@@Ut_artifact_spell_immunity@@U?$less@W4t_spell@@@std@@V?$allocator@Ut_artifact_spell_immunity@@@4@@3@U?$less@W4t_spell@@@3@V?$allocator@Ut_artifact_spell_immunity@@@3@@std@@1IA
 0x68d894	data	-	?_Nil@?$_Tree@W4t_spell@@U?$pair@$$CBW4t_spell@@Ut_artifact_spell_immunity@@@std@@U_Kfn@?$map@W4t_spell@@Ut_artifact_spell_immunity@@U?$less@W4t_spell@@@std@@V?$allocator@Ut_artifact_spell_immunity@@@4@@3@U?$less@W4t_spell@@@3@V?$allocator@Ut_artifact_spell_immunity@@@3@@std@@1PAU_Node@12@A
+0x68d898	data	abstract_combat_object	_k_unknown_battlefield_size_4
+0x68d8a0	data	abstract_combat_object	_k_half_battlefield_cell
+0x68d8a8	data	abstract_combat_object	_k_unknown_battlefield_size_2
+0x68d8b0	data	abstract_combat_object	_k_unknown_battlefield_size_1
+0x68d8b8	data	abstract_combat_object	_k_battlefield_size
+0x68d8c0	data	abstract_combat_object	_k_tile_size
 0x68da28	data	abstract_town	_k_tile_size
 0x68da30	data	-	?_Nilrefs@?$_Tree@PAVt_hero@@PAV1@U_Kfn@?$set@PAVt_hero@@U?$less@PAVt_hero@@@std@@V?$allocator@PAVt_hero@@@3@@std@@U?$less@PAVt_hero@@@4@V?$allocator@PAVt_hero@@@4@@std@@1IA
 0x68da34	data	-	?_Nil@?$_Tree@PAVt_hero@@PAV1@U_Kfn@?$set@PAVt_hero@@U?$less@PAVt_hero@@@std@@V?$allocator@PAVt_hero@@@3@@std@@U?$less@PAVt_hero@@@4@V?$allocator@PAVt_hero@@@4@@std@@1PAU_Node@12@A
@@ -646,6 +655,12 @@ rva	kind	unit	name
 0x6a6e98	data	combat_footprint	?_Nil@?$_Tree@HU?$pair@$$CBHVt_combat_footprint@@@std@@U_Kfn@?$map@HVt_combat_footprint@@U?$less@H@std@@V?$allocator@Vt_combat_footprint@@@3@@2@U?$less@H@2@V?$allocator@Vt_combat_footprint@@@2@@std@@1PAU_Node@12@A
 0x6a6e9c	data	combat_footprint	?_Nilrefs@?$_Tree@Ut_footprint_key@?%C:\Work\game\combat_footprint.cpp959732017@@U?$pair@$$CBUt_footprint_key@?%C:\Work\game\combat_footprint.cpp959732017@@Vt_combat_footprint@@@std@@U_Kfn@?$map@Ut_footprint_key@?%C:\Work\game\combat_footprint.cpp959732017@@Vt_combat_footprint@@U?$less@Ut_footprint_key@?%C:\Work\game\combat_footprint.cpp959732017@@@std@@V?$allocator@Vt_combat_footprint@@@5@@4@U?$less@Ut_footprint_key@?%C:\Work\game\combat_footprint.cpp959732017@@@4@V?$allocator@Vt_combat_footprint@@@4@@std@@1IA
 0x6a6ea0	data	combat_footprint	?_Nil@?$_Tree@Ut_footprint_key@?%C:\Work\game\combat_footprint.cpp959732017@@U?$pair@$$CBUt_footprint_key@?%C:\Work\game\combat_footprint.cpp959732017@@Vt_combat_footprint@@@std@@U_Kfn@?$map@Ut_footprint_key@?%C:\Work\game\combat_footprint.cpp959732017@@Vt_combat_footprint@@U?$less@Ut_footprint_key@?%C:\Work\game\combat_footprint.cpp959732017@@@std@@V?$allocator@Vt_combat_footprint@@@5@@4@U?$less@Ut_footprint_key@?%C:\Work\game\combat_footprint.cpp959732017@@@4@V?$allocator@Vt_combat_footprint@@@4@@std@@1PAU_Node@12@A
+0x6a7068	data	combat_object_fader	_k_unknown_battlefield_size_4
+0x6a7070	data	combat_object_fader	_k_half_battlefield_cell
+0x6a7078	data	combat_object_fader	_k_unknown_battlefield_size_2
+0x6a7080	data	combat_object_fader	_k_unknown_battlefield_size_1
+0x6a7088	data	combat_object_fader	_k_battlefield_size
+0x6a7090	data	combat_object_fader	_k_tile_size
 0x6af150	data	creature	_k_tile_size
 0x6af158	data	creature	_s_initializer
 0x6afc78	data	creature_array	_k_tile_size

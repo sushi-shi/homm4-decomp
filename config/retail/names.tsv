@@ -70,10 +70,6 @@ rva	kind	unit	name
 0x3aa370	function	-	??0t_network_message@@QAE@H@Z
 0x3ad090	function	-	?show_new_class@@YAXPAVt_hero@@@Z
 0x3ad5a0	function	-	?send_new_class@@YAXPAVt_player@@PAVt_hero@@@Z
-0x3c8f10	function	-	?get_show_combat_grid@@YA_NXZ
-0x3c8f20	function	-	?get_show_combat_movement_shading@@YA_NXZ
-0x3c9080	function	-	?set_show_combat_grid@@YAX_N@Z
-0x3c90a0	function	-	?set_show_combat_movement_shading@@YAX_N@Z
 0x3d3ab0	function	-	?test@?$bitset@$06@std@@QBE_NI@Z
 0x3d79b0	function	owned_scriptable_adv_object	_$E31
 0x3d79d0	function	owned_scriptable_adv_object	_$E45
@@ -226,6 +222,7 @@ rva	kind	unit	name
 0x570648	data	-	__real@8@00000000000000000000
 0x5709d8	data	-	?k_subtype_count_array@?1??get_terrain_subtype_count@@YAHW4t_terrain_type@@@Z@4QBHB
 0x570e6c	data	-	__real@4@00000000000000000000
+0x578df4	data	-	??_8?$basic_ofstream@DU?$char_traits@D@std@@@std@@7B@
 0x578e14	data	-	__real@4@3fff8000000000000000
 0x578e40	data	-	__real@4@3ff8a3d70a3d70a3d800
 0x57a7a0	data	-	?k_ai_value_of_experience@@3MB
@@ -359,6 +356,8 @@ rva	kind	unit	name
 0x6af150	data	creature	_k_tile_size
 0x6af158	data	creature	_s_initializer
 0x6afc78	data	creature_array	_k_tile_size
+0x6b60c4	data	debug_message	__Wios_init
+0x6b60c5	data	debug_message	__Ios_init
 0x6ba618	data	draw_adventure_tile	_k_metatile_size
 0x6ba620	data	draw_adventure_tile	_k_tile_size
 0x6ba630	data	draw_terrain	_k_metatile_size

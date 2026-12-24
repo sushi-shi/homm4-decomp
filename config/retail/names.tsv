@@ -335,6 +335,8 @@ rva	kind	unit	name
 0x570ff0	data	-	??_8t_stationary_adventure_object@@7Bt_adventure_object@@@
 0x570ffc	data	-	??_8t_stationary_adventure_object@@7Bt_abstract_stationary_adv_object@@@
 0x5736c4	data	hero	??_7t_read_failure_no_message@t_adventure_map@@6B@
+0x5743d0	data	-	??_7t_owned_scriptable_adv_object@@6Bt_adv_object_map_info@@@
+0x574410	data	-	??_7t_owned_scriptable_adv_object@@6B@
 0x574c30	data	-	??_7t_adv_garrison@@6Bt_adv_object_map_info@@@
 0x574c70	data	-	??_7t_adv_garrison@@6B@
 0x574df0	data	-	??_8t_adv_garrison@@7B@
@@ -352,6 +354,10 @@ rva	kind	unit	name
 0x5774b4	data	-	??_7t_adv_sign@@6B@
 0x5775f0	data	-	??_8t_adv_sign@@7Bt_adventure_object@@@
 0x5775fc	data	-	??_8t_adv_sign@@7Bt_abstract_stationary_adv_object@@@
+0x578a4c	data	-	??_7t_adv_windmill@@6Bt_adv_object_map_info@@@
+0x578a8c	data	-	??_7t_adv_windmill@@6B@
+0x578bd0	data	-	??_8t_adv_windmill@@7Bt_adventure_object@@@
+0x578bdc	data	-	??_8t_adv_windmill@@7Bt_abstract_stationary_adv_object@@@
 0x578df4	data	-	??_8?$basic_ofstream@DU?$char_traits@D@std@@@std@@7B@
 0x578e14	data	-	__real@4@3fff8000000000000000
 0x578e40	data	-	__real@4@3ff8a3d70a3d70a3d800
@@ -470,6 +476,14 @@ rva	kind	unit	name
 0x5952c0	data	-	??_7t_spellbook_window@@6Bt_window@@@
 0x595444	data	-	??_7t_split_creatures_dialog@@6Bt_dialog_box@@@
 0x5954b0	data	-	??_7t_split_creatures_dialog@@6Bt_adventure_frame_listener@@@
+0x598020	data	-	??_7t_weekly_generator@@6Bt_adv_object_map_info@@@
+0x598060	data	-	??_7t_weekly_generator@@6B@
+0x5981a4	data	-	??_8t_weekly_generator@@7Bt_adventure_object@@@
+0x5981b0	data	-	??_8t_weekly_generator@@7Bt_abstract_stationary_adv_object@@@
+0x5981c0	data	-	??_7t_random_weekly_generator@@6Bt_adv_object_map_info@@@
+0x598200	data	-	??_7t_random_weekly_generator@@6B@
+0x598344	data	-	??_8t_random_weekly_generator@@7Bt_adventure_object@@@
+0x598350	data	-	??_8t_random_weekly_generator@@7Bt_abstract_stationary_adv_object@@@
 0x598480	data	deflate	_configuration_table
 0x5984f8	data	crc32	_crc_table
 0x5988fc	data	trees	_extra_lbits
@@ -692,6 +706,7 @@ rva	kind	unit	name
 0x6c705d	data	sorted_clip_list	__Ios_init
 0x6d1d60	data	transition_mask	_k_tile_size
 0x6d2000	data	transitions	_k_tile_size
+0x6d20a0	data	weekly_generator	_k_tile_size
 0x6d2524	data	windows_game	__Wios_init
 0x6d2525	data	windows_game	__Ios_init
 0x6d3540	data	-	?_Global@_Locimp@locale@std@@0PAV123@A

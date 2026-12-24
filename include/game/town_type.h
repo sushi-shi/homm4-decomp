@@ -6,6 +6,7 @@
 
 enum t_town_type
 {
+	k_town_none = -1,
 	k_town_life,
 	k_town_order,
 	k_town_death,

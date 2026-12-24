@@ -12,10 +12,14 @@
 //     label "a\0ab"          a string; bytes outside 0x20-0x7e, " and \ as two hexadecimal digits
 //     label #12 crc          a block of bytes: size and CRC-32
 //     rest 0                 bytes the reader left, or "refused"
+// std::numeric_limits has functions of the names min and max.
+#define NOMINMAX
 #include <algorithm>
 #include <exception>
 #include <fstream>
+#include <limits>
 #include <list>
+#include <map>
 #include <stdexcept>
 #include <stdio.h>
 #include <streambuf>
@@ -35,6 +39,7 @@
 // The fields of the readers' results are printed without help from the classes.
 #define private public
 #define protected public
+#include "actor_sequence.h"
 #include "adv_actor_model_definition.h"
 #include "animation.h"
 #include "battlefield_preset_map.h"
@@ -47,6 +52,7 @@
 #include "external_resource.h"
 #include "font.h"
 #include "high_scores.h"
+#include "metatile_texture.h"
 #include "resource_file.h"
 #include "resource_file_dir.h"
 #include "shared_file.h"
@@ -337,6 +343,39 @@ namespace
 		return true;
 	}
 
+	// The numbers in front of the layers are lost: the game finds them out again from the names of the layers. A frame
+	// has the place of its layer among the layers that are left, or -1. The owners come in the order of the game.
+	bool read_actor_sequence(std::streambuf& stream)
+	{
+		t_actor_sequence_24 sequence;
+
+		if (!sequence.read(stream))
+			return false;
+		number("sequence type", sequence.m_sequence_type);
+		number("base frame", sequence.m_base_frame);
+		number("base shadow", sequence.m_base_shadow);
+		show(sequence.m_frames);
+		numbers("offset", 2, &sequence.m_offset.x);
+		number("frames", sequence.m_frame_info.size());
+		for (int i = 0; i < sequence.m_frame_info.size(); i++)
+		{
+			number("frame", sequence.m_frame_info[i].frame);
+			number("shadow", sequence.m_frame_info[i].shadow);
+		}
+		numbers("frame extent", 4, &sequence.m_frame_extent.left);
+		numbers("shadow extent", 4, &sequence.m_shadow_extent.left);
+
+		t_actor_sequence_24::t_owner_map const& owners = sequence.m_impl.get_const()->m_owners;
+
+		number("owners", owners.size());
+		for (t_actor_sequence_24::t_owner_map::const_iterator owner = owners.begin(); owner != owners.end(); ++owner)
+		{
+			text("owner", (*owner).first);
+			number("uses", (*owner).second);
+		}
+		return true;
+	}
+
 	bool read_castle(std::streambuf& stream)
 	{
 		t_combat_castle castle;
@@ -540,6 +579,28 @@ namespace
 		return true;
 	}
 
+	// The tiles row by row. The runs of a tile are bytes: a length, and behind every second length that many pixels.
+	bool read_terrain(std::streambuf& stream)
+	{
+		t_metatile_texture_24 texture;
+		int const             tile_count = sizeof(texture.m_tiles) / sizeof(texture.m_tiles[0]);
+
+		if (!texture.read(stream))
+			return false;
+		number("tiles", tile_count);
+		for (int i = 0; i < tile_count; i++)
+		{
+			t_adventure_tile_texture const& tile = texture.m_tiles[i];
+
+			number("size", tile.m_data.size());
+			block("runs", tile.m_data.begin(), tile.m_data.size());
+			numbers("columns", k_adventure_tile_width, tile.m_offsets);
+		}
+		number("colors", texture.m_palette.size());
+		block("palette", texture.m_palette.begin(), texture.m_palette.size() * sizeof(t_pixel_24));
+		return true;
+	}
+
 	struct t_reader
 	{
 		char const* kind;
@@ -547,6 +608,7 @@ namespace
 	};
 
 	t_reader const k_readers[] = {
+		{ "actor_sequence", read_actor_sequence },
 		{ "adv_actor", read_adv_actor },
 		{ "animation", read_animation },
 		{ "battlefield_preset_map", read_battlefield_preset_map },
@@ -560,6 +622,7 @@ namespace
 		{ "sound", read_sound },
 		{ "strings", read_strings },
 		{ "table", read_table },
+		{ "terrain", read_terrain },
 		{ "transition", read_transitions },
 	};
 	int const k_reader_count = sizeof(k_readers) / sizeof(k_readers[0]);

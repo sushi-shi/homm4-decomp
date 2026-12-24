@@ -1,19 +1,24 @@
 // One of the up to seven stacks of an army: creatures of one kind, or a hero.
 //
-// Evidence: as for abstract_creature.h. Members that nothing matched so far uses are not described.
+// Evidence: as for abstract_creature.h. The constructor (0x00650f40), write_header (0x00653410) and the copy constructors
+// have all the members. The debug map gives the names raw adventure movement and temporary and timed bonus.
 #ifndef CREATURE_STACK_H
 #define CREATURE_STACK_H
 
+#include <bitset>
 #include <streambuf>
 #include <string>
+#include <vector>
 
 #include "abstract_creature.h"
+#include "adv_object_type.h"
+#include "artifact.h"
 #include "counted_object.h"
 #include "counted_ptr.h"
 #include "stat_type.h"
 
+class t_adv_actor_model;
 class t_adventure_map;
-class t_artifact_list;
 class t_combat_actor_model;
 class t_creature;
 class t_creature_array;
@@ -24,6 +29,20 @@ class t_town;
 
 enum t_adv_actor_action_id;
 enum t_missile_type;
+
+// A bonus that lasts until the next combat is over, and the place that gave it.
+struct t_temporary_bonus
+{
+	t_stat_type                 stat;
+	int                         amount;
+	t_qualified_adv_object_type source;
+};
+
+// A bonus that lasts for some days.
+struct t_timed_bonus : public t_temporary_bonus
+{
+	int time;
+};
 
 class t_creature_stack : public t_counted_object, public t_abstract_creature
 {
@@ -40,14 +59,16 @@ public:
 	virtual int                                        ai_get_total_defense(bool ranged) const;
 	virtual int                                        ai_get_total_offense(bool ranged) const;
 	virtual int                                        ai_get_total_offense() const;
-	virtual void                                       ai_start_turn();
+	virtual void                                       ai_start_turn()
+	{
+	}
 	virtual bool                                       can_add(t_creature_type type) const;
 	virtual bool                                       can_add(t_creature_stack const& stack) const;
 	virtual bool                                       can_cast(t_spell spell) const;
 	virtual t_counted_ptr<t_creature_stack>            clone() const;
 	virtual int                                        compute_scouting_range() const;
 	virtual t_town_type                                get_alignment() const;
-	virtual void                                       unknown_3c() const;
+	virtual t_cached_ptr<t_adv_actor_model>            get_adv_model() const;
 	virtual t_skill_mastery                            get_anti_stealth_level() const;
 	virtual int                                        get_army_move_bonus(bool at_sea) const;
 	virtual int                                        get_army_move_cost(t_terrain_type terrain) const;
@@ -96,10 +117,10 @@ public:
 	virtual int                                        get_spell_points() const;
 	virtual int                                        get_spell_power(t_spell spell, t_abstract_grail_data_source const& grail_data,
 	                                                           int base) const;
-	virtual int                                        get_tactics_defense_bonus(bool ranged) const;
-	virtual int                                        get_tactics_move_bonus(bool ranged) const;
-	virtual int                                        get_tactics_offense_bonus(bool ranged) const;
-	virtual int                                        get_tactics_speed_bonus(bool ranged) const;
+	virtual int                                        get_tactics_defense_bonus(bool at_sea) const;
+	virtual int                                        get_tactics_move_bonus(bool at_sea) const;
+	virtual int                                        get_tactics_offense_bonus(bool at_sea) const;
+	virtual int                                        get_tactics_speed_bonus(bool at_sea) const;
 	virtual int                                        get_wounds() const;
 	virtual bool                                       has_ability(t_creature_ability ability) const;
 	virtual bool                                       is_active() const;
@@ -125,7 +146,33 @@ public:
 	{
 		m_bonuses[stat] += amount;
 	}
+	void add_bonus(t_stat_type stat, int amount, t_qualified_adv_object_type const& source);
 	void add_temp_bonus(t_stat_type stat, int amount);
+	// Returns false if the place already gave this bonus for as long a time or longer.
+	bool add_timed_bonus(t_stat_type stat, int amount, t_qualified_adv_object_type const& source, int time);
+	void clear_temporary_bonuses();
+	void copy_bonuses(t_creature_stack const& other);
+	int  get_bonus(t_stat_type stat) const;
+	int  get_bonus_time(t_qualified_adv_object_type const& source) const; // 0 without a bonus from there
+	bool has_temporary_bonus(t_qualified_adv_object_type const& source) const;
+	bool has_timed_bonus(t_qualified_adv_object_type const& source) const;
+
+	int get_luck(t_creature_array const& army) const;
+
+	void change_raw_adventure_movement(float amount)
+	{
+		m_raw_adventure_movement_left += amount;
+	}
+	float get_adventure_movement_modifier(float bonus, float multiplier, float hero_movement) const;
+	int   get_raw_adventure_movement() const; // for a whole day
+	float get_raw_adventure_movement_left() const
+	{
+		return m_raw_adventure_movement_left;
+	}
+	void set_raw_adventure_movement(float movement)
+	{
+		m_raw_adventure_movement_left = movement;
+	}
 
 	t_creature* get_creature() // 0 for heroes
 	{
@@ -140,14 +187,42 @@ protected:
 	virtual int                                        get_luck_bonus(t_hero const& hero) const;
 	virtual int                                        get_morale_bonus(t_hero const& hero) const;
 
-private:
-	int  m_bonuses[k_stat_count];
-	char m_unknown_50[0x24];
+	int                            m_bonuses[k_stat_count]; // the sums of all bonuses
+	std::vector<t_temporary_bonus> m_temporary_bonuses;
+	std::vector<t_timed_bonus>     m_timed_bonuses;
+	float                          m_raw_adventure_movement_left;
 };
 
 // A stack that carries more artifacts than it wears.
 class t_stack_with_backpack : public t_creature_stack
 {
+public:
+	virtual bool            add(t_artifact const& artifact, bool unknown);
+	virtual bool            add_to_backpack(t_artifact const& artifact, int index);
+	virtual int             get_army_move_cost(t_terrain_type terrain) const;
+	virtual int             get_backpack_count() const
+	{
+		return m_backpack.size();
+	}
+	virtual t_artifact const& get_backpack_slot(int index) const
+	{
+		return m_backpack[index];
+	}
+	virtual bool            is_spell_active(t_spell spell) const;
+	virtual void            on_begin_turn(t_player* player, t_creature_array* army);
+	virtual void            on_end_turn(t_player* player, t_creature_array* army);
+	virtual bool            read_from_map(std::streambuf& stream);
+	virtual void            redistribute_artifacts(t_creature_array& army, t_artifact_list& artifacts);
+	virtual t_artifact      remove_backpack(int index);
+	virtual bool            set_spell(t_spell spell, bool active);
+
+protected:
+	bool has_terrain_mastery(t_terrain_type terrain) const;
+	bool read_header(std::streambuf& stream, int& version);
+	bool write_header(std::streambuf& stream) const;
+
+	t_artifact_list            m_backpack;
+	std::bitset<k_spell_count> m_active_spells;
 };
 
 #endif

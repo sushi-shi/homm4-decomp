@@ -64,7 +64,7 @@ void t_campaign_file::save_campaign_file(std::streambuf& stream) const
 // Dead in retail (never called):
 void t_campaign_file::load_campaign_file(std::string& name)
 {
-	if (name.empty() == true)
+	if (name.empty())
 		return;
 
 	std::filebuf file;

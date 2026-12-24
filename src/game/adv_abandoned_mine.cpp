@@ -39,7 +39,7 @@ namespace
 	int const k_map_version = 1;
 	int const k_version = 4;
 
-	t_object_registration<t_adv_abandoned_mine> k_registration(k_adv_object_abandoned_mine);
+	t_object_registration<t_adv_abandoned_mine> registration(k_adv_object_abandoned_mine);
 }
 
 VA(0x00423670, 0x295)

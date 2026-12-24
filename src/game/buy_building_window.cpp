@@ -274,6 +274,7 @@ void set_button_state(t_button_info* buttons, t_town const* town, t_button_map c
 	}
 }
 
+// Not exact: the loop over the rows keeps its index in a register, ours steps a pointer.
 VA(0x005a67a0, 0x11a0)
 void t_buy_building_window::create_buttons(t_window* parent)
 {
@@ -342,8 +343,10 @@ void t_buy_building_window::create_buttons(t_window* parent)
 		t_window*                window;
 		t_text_window*           text_window;
 
-		position = rows[i / k_button_columns]->get_rect().top_left();
-		position.x += row_steps[i / k_button_columns] * (i % k_button_columns) + row_starts[i / k_button_columns];
+		int row = i / k_button_columns;
+
+		position = rows[row]->get_rect().top_left();
+		position.x += row_steps[row] * (i % k_button_columns) + row_starts[row];
 		button = new t_button(position, parent);
 		rect = frame->get_rect() - frame->get_rect().top_left();
 		image = new t_window(rect, k_invisible, button);

@@ -171,7 +171,12 @@ def main(argv: list[str] | None = None) -> int:
     rows += [(rva, "data", scope, "source", name) for rva, (scope, name, _) in data.items()]
     taken = claimed.keys() | data.keys()
     units = {"-"} | {unit.unit for unit in tables.link_order()}
+    numbered = {(scope, name) for scope, name, _ in claimed.values() if re.match(r"_\$E\d+$", name)}
     for rva, kind, unit, name in tables.by_hand():
+        if (unit, name) in numbered:        # VC6 counts these on: another number since a header of the unit changed
+            print(f"[model] {tables.BY_HAND.name}: {unit}: {name} is another function now, "
+                  f"the row of {rva + image.base:#x} needs its new number")
+            continue
         if rva in taken:
             raise SystemExit(f"[model] {rva + image.base:#x} is claimed in the source and named in {tables.BY_HAND.name}")
         if unit not in units:

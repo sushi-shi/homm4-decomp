@@ -547,13 +547,16 @@ static void get_preset_maps(std::vector<t_cached_ptr<t_battlefield_preset_map_in
 	t_cached_ptr<t_battlefield_preset_map_in_game> attacker_map;
 	t_cached_ptr<t_battlefield_preset_map_in_game> defender_map;
 
-	if (attacker_boat_type != k_town_none && defender_boat_type != k_town_none)
+	if (attacker_boat_type != k_town_none)
 	{
-		attacker_map = get_battlefield_preset_map_resource_attacker(attacker_boat_type);
-		defender_map = get_battlefield_preset_map_resource_defender(defender_boat_type);
+		if (defender_boat_type != k_town_none)
+		{
+			attacker_map = get_battlefield_preset_map_resource_attacker(attacker_boat_type);
+			defender_map = get_battlefield_preset_map_resource_defender(defender_boat_type);
+		}
+		if (defender_boat_type == k_town_none)
+			attacker_map = get_battlefield_preset_map_resource_single(attacker_boat_type);
 	}
-	if (attacker_boat_type != k_town_none && defender_boat_type == k_town_none)
-		attacker_map = get_battlefield_preset_map_resource_single(attacker_boat_type);
 	if (attacker_boat_type == k_town_none && defender_boat_type != k_town_none)
 		defender_map = get_battlefield_preset_map_resource_single(defender_boat_type);
 	if (defender_map != 0)
@@ -964,33 +967,32 @@ static void get_terrain_weights(t_adventure_map const& map, int* weights, t_leve
 	memset(weights, 0, k_basic_terrain_count * sizeof(int));
 
 	t_level_map_point_2d point;
-	t_map_point_2d       top_left;
-	t_map_point_2d       bottom_right;
+	t_map_point_2d       top_left = offset;
 
 	point.level = location.level;
-	top_left = offset;
-	top_left += t_map_point_2d(location.row * k_cell_parts, location.column * k_cell_parts);
-	bottom_right = top_left + t_map_point_2d(k_cell_parts, k_cell_parts);
+	top_left.row += location.row * k_cell_parts;
+	top_left.column += location.column * k_cell_parts;
 
-	int first_height = k_cell_parts - (top_left.row & (k_cell_parts - 1));
-	int first_width = k_cell_parts - (top_left.column & (k_cell_parts - 1));
-	int height = first_height;
+	t_map_rect_2d rect(top_left.row, top_left.column, top_left.row + k_cell_parts, top_left.column + k_cell_parts);
+	int           first_height = k_cell_parts - (rect.top() & (k_cell_parts - 1));
+	int           first_width = k_cell_parts - (rect.left() & (k_cell_parts - 1));
+	int           height = first_height;
 
-	top_left = top_left >> 4;
-	bottom_right = (bottom_right + t_map_point_2d(k_cell_parts - 1, k_cell_parts - 1)) >> 4;
-	for (point.row = top_left.row; point.row < bottom_right.row; point.row++)
+	rect.top_left = rect.top_left >> 4;
+	rect.bottom_right = (rect.bottom_right + t_map_point_2d(k_cell_parts - 1, k_cell_parts - 1)) >> 4;
+	for (point.row = rect.top(); point.row < rect.bottom(); point.row++)
 	{
 		int width = first_width;
 
-		for (point.column = top_left.column; point.column < bottom_right.column; point.column++)
+		for (point.column = rect.left(); point.column < rect.right(); point.column++)
 		{
 			weights[get_terrain(map, point)] += width * height;
-			if (point.column + 2 == bottom_right.column)
+			if (point.column + 2 == rect.right())
 				width = k_cell_parts - (first_width & (k_cell_parts - 1));
 			else
 				width = k_cell_parts;
 		}
-		if (point.row + 2 == bottom_right.row)
+		if (point.row + 2 == rect.bottom())
 			height = k_cell_parts - (first_height & (k_cell_parts - 1));
 		else
 			height = k_cell_parts;
@@ -1050,11 +1052,14 @@ static t_map_point_2d choose_center_point(t_adventure_map const& map, t_level_ma
 	return *it;
 }
 
+// Each part of a rectangle gets this much of its range.
+DATA(0x00984340)
+static double const k_elevation_factor = 0.5;
+
 namespace
 {
 	struct t_elevation_rect : public t_map_rect_2d
 	{
-
 		double range; // how far the middle may lie above or below the corners
 	};
 }
@@ -1167,7 +1172,7 @@ static void randomize_elevation(t_battlefield_terrain_map& map, t_combat_random_
 		rect = rects.back();
 		rects.pop_back();
 		part = rect;
-		part.range = rect.range / 2;
+		part.range = k_elevation_factor * rect.range;
 		range = rect.range;
 		point = (rect.top_left + rect.bottom_right) / 2;
 		set_height(map, rect.top_left, rect.top_right());
@@ -1318,15 +1323,15 @@ static void choose_terrain(t_adventure_map const& adventure_map, t_battlefield_t
 				offset.column = 0;
 			else if (offset.column > 15)
 			{
-				adventure_point.column++;
 				offset.column = 0;
+				adventure_point.column++;
 			}
 			if (offset.row < 0)
 				offset.row = 0;
 			else if (offset.row > 15)
 			{
-				adventure_point.row++;
 				offset.row = 0;
+				adventure_point.row++;
 			}
 			get_terrain_weights(adventure_map, weights, adventure_point, offset);
 			place_terrain(map, point, size, weights, random);
@@ -2635,7 +2640,11 @@ void t_combat_window::net_action_started(t_network_message* message)
 	if (action_id == 1)
 		net_send_first_action_received();
 	else if (is_remote(m_battlefield->get_acting_creature()->get_controller()))
-		m_battlefield->get_random().set_seed(get<long>(*message));
+	{
+		long seed = get<long>(*message);
+
+		m_battlefield->get_random().set_seed(seed);
+	}
 	m_battlefield->remote_action_started(action_id);
 }
 
@@ -2674,9 +2683,21 @@ void t_combat_window::net_move_to_attack(t_network_message* message)
 }
 
 
+void t_combat_window::net_auto_combat_off(t_network_message* message)
+{
+	m_battlefield->set_auto_combat(false, false);
+}
+
+void t_combat_window::net_first_action_received(t_network_message* message)
+{
+	m_battlefield->remote_action_started(1);
+}
+
 void t_combat_window::net_retreat()
 {
-	if (!is_defender())
+	bool opponent_is_defender = !m_is_defender;
+
+	if (opponent_is_defender)
 		force_combat_termination(k_combat_result_5);
 	else
 		force_combat_termination(k_combat_result_1);
@@ -2689,15 +2710,8 @@ void t_combat_window::process_start_messages()
 	{
 		t_counted_ptr<t_combat_window> self = this;
 
-		while (true)
+		while (is_open() && m_battlefield->get_state() == k_combat_state_automatic_turn && m_messages.size() != 0)
 		{
-			if (!is_open())
-				return;
-			if (m_battlefield->get_state() != k_combat_state_automatic_turn)
-				return;
-			if (m_messages.size() == 0)
-				return;
-
 			t_counted_ptr<t_network_message> message = m_messages.front();
 
 			message->reset_for_read();
@@ -2709,11 +2723,11 @@ void t_combat_window::process_start_messages()
 					break;
 				case k_message_first_action_received:
 					m_messages.pop_front();
-					m_battlefield->remote_action_started(1);
+					net_first_action_received(message);
 					break;
 				case k_message_auto_combat_off:
 					m_messages.pop_front();
-					m_battlefield->set_auto_combat(false, false);
+					net_auto_combat_off(message);
 					break;
 				default:
 					return;
@@ -2820,9 +2834,7 @@ void t_combat_window::process_retreat_messages()
 	{
 		t_counted_ptr<t_combat_window> self = this;
 
-		if (!is_open())
-			return;
-		if (m_battlefield->get_state() != k_combat_state_computer_turn)
+		if (!is_open() || m_battlefield->get_state() != k_combat_state_computer_turn)
 			return;
 		if (m_messages.size() == 0)
 			return;
@@ -3104,9 +3116,9 @@ bool t_combat_window::net_request_surrender()
 VA(0x00636610, 0x205)
 void t_combat_window::net_surrender_requested(t_network_message* message)
 {
-	bool is_defending = !is_defender();
+	bool is_defender = !m_is_defender;
 	bool was_forced;
-	bool is_accepted = request_surrender(*m_battlefield, is_defending, was_forced);
+	bool is_accepted = request_surrender(*m_battlefield, is_defender, was_forced);
 
 	if (!was_forced)
 	{

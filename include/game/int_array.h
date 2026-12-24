@@ -27,8 +27,8 @@ public:
 	}
 	int get_sum() const
 	{
-		int        result = 0;
 		int const* ptr = m_data;
+		int        result = 0;
 		int        count = t_size;
 
 		while (count--)

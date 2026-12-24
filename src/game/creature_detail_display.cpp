@@ -114,13 +114,13 @@ void t_creature_detail_display::select_creature(t_creature_array_window* window,
 	m_name_text->set_visible(army != 0);
 	m_class_text->set_visible(army != 0);
 	m_health_text->set_visible(army != 0);
-	m_health_text->set_justification(k_justify_center);
+	m_health_text->set_center_horizontal(true);
 	m_damage_text->set_visible(army != 0);
-	m_damage_text->set_justification(k_justify_center);
+	m_damage_text->set_center_horizontal(true);
 	m_movement_text->set_visible(army != 0);
-	m_movement_text->set_justification(k_justify_center);
+	m_movement_text->set_center_horizontal(true);
 	m_spell_points_text->set_visible(army != 0);
-	m_spell_points_text->set_justification(k_justify_center);
+	m_spell_points_text->set_center_horizontal(true);
 	m_luck_icon->set_visible(army != 0);
 	m_morale_icon->set_visible(army != 0);
 	if (army == 0)
@@ -159,7 +159,11 @@ void t_creature_detail_display::select_creature(t_creature_array_window* window,
 
 	m_health_text->set_text(format_string("%i", stack.get_hit_points()));
 	m_damage_text->set_text(format_string("%i-%i", damage_low, damage_high));
-	m_movement_text->set_text(format_string("%i / %i", army->get_movement(stack), army->get_max_movement(stack)));
+
+	int maximum = army->get_max_movement(stack) / 100;
+	int movement = army->get_movement(stack) / 100;
+
+	m_movement_text->set_text(format_string("%i / %i", movement, maximum));
 	m_spell_points_text->set_text(format_string("%i / %i", stack.get_spell_points(), stack.get_maximum_spell_points()));
 	m_morale_icon->set_creature(&stack, army);
 	m_morale_icon->update();

@@ -2,6 +2,8 @@
 
 #include "gateway_base.h"
 
+#include <iostream>
+
 #include "abstract_town.h"
 #include "adv_actor_model.h"
 #include "adv_object_strings.h"

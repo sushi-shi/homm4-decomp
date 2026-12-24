@@ -45,6 +45,7 @@ t_mana_source::t_mana_source(std::string const& model_name)
 static void show_bonus(t_hero* hero, int bonus, t_basic_dialog* dialog)
 {
 	t_screen_point               point;
+	t_screen_rect                rect;
 	t_window*                    window = new t_window(t_screen_rect(0, 0, 0, 0), t_window::k_invisible, dialog);
 	t_cached_ptr<t_bitmap_group> bitmaps;
 	std::string                  text;
@@ -57,16 +58,16 @@ static void show_bonus(t_hero* hero, int bonus, t_basic_dialog* dialog)
 	point.x = icon->get_width() / 2;
 	point.y = icon->get_height() + 5;
 
-	t_screen_rect rect(0, icon->get_height() + 5, icon->get_width(), icon->get_height() + 23);
+	t_screen_rect text_rect(0, icon->get_height() + 5, icon->get_width(), icon->get_height() + 23);
 
 	text = format_string("+%i", bonus);
 
-	t_text_window* label = new t_text_window(get_font(rect.height()), rect, window, text,
+	t_text_window* label = new t_text_window(get_font(text_rect.height()), text_rect, window, text,
 	                                         t_pixel_24(0, 0, 0), false, false);
 
 	label->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	label->set_center_horizontal(true);
-	point.y = rect.bottom + 5;
+	point.y = text_rect.bottom + 5;
 	rect = t_screen_rect(0, 0, 52, 52);
 
 	t_creature_icon_window* portrait = new t_creature_icon_window(rect, window, hero, false);

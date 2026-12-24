@@ -108,7 +108,7 @@ int t_new_map_options_dialog::get_turn_duration() const
 	return get_turn_time_limit(m_turn_duration);
 }
 
-DATA(0x00ac0640) static t_external_string const k_text_computer("Computer.new_game");
+DATA(0x00ac0640) extern t_external_string const k_text_computer("Computer.new_game");
 
 VA(0x007bf6d0, 0x341)
 void t_new_map_options_dialog::set_human(int player, bool human)

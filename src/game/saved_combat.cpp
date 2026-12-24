@@ -50,6 +50,12 @@ t_saved_combat::t_saved_combat(t_counted_ptr<t_combat_context> context, t_combat
 {
 }
 
+// Folded with t_potential_creature::get_footprint_size.
+t_combat_context* t_saved_combat::get_context() const
+{
+	return m_context.get();
+}
+
 DATA(0x00ac1c00)
 static t_external_string const k_attacking_player_not_local("attacking_player_not_local.error");
 DATA(0x00ac1be8)
@@ -222,6 +228,12 @@ bool t_saved_combat::launch(t_adventure_map* map, t_adventure_frame* frame)
 			map->resume_turn(frame);
 	}
 	return true;
+}
+
+// Folded with t_town::get_ai_town_data_cache.
+t_battlefield_terrain_map* t_saved_combat::get_terrain_map()
+{
+	return m_terrain_map.get();
 }
 
 VA(0x0080e6c0, 0xa0)

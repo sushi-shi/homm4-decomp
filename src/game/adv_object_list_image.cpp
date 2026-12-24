@@ -60,7 +60,7 @@ void t_adv_object_list_image::create_renderer(t_adventure_map const& map, int te
 	t_adv_map_point position = m_object->get_position();
 	t_map_point_2d  extent = m_object->get_footprint().get_size();
 
-	m_renderer = new t_micro_map_renderer(map, position.level, team, size, frame, t_map_rect_2d(position, extent + position));
+	m_renderer = new t_micro_map_renderer(map, position.level, team, size, frame, t_map_rect_2d(position, extent));
 }
 
 VA(0x0044bc40, 0xef)

@@ -16,7 +16,8 @@ struct t_adv_actor_model_definition_traits
 	{
 		k_action_count = k_adv_actor_action_count,
 		k_min_footprint_size = 1,
-		k_max_footprint_size = 10
+		k_max_footprint_size = 10,
+		k_cell_height = 32 // in pixels
 	};
 };
 

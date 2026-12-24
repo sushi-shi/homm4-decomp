@@ -16,12 +16,26 @@ extern double const k_never_use_weight; // the name is a guess
 class t_abstract_combat_ai_spell_action : public t_abstract_combat_ai_action
 {
 public:
+	t_abstract_combat_ai_spell_action(t_battlefield& battlefield, t_counted_ptr<t_combat_spell> spell, bool never_use, double weight);
 	t_abstract_combat_ai_spell_action(t_battlefield& battlefield, t_counted_ptr<t_combat_spell> spell, bool never_use, double weight,
 	                                  double unknown);
 
 protected:
 	t_counted_ptr<t_combat_spell> m_spell;
 	double                        m_unknown_28;
+};
+
+// Casts a spell that knows its target already.
+class t_combat_ai_spell_action : public t_abstract_combat_ai_spell_action
+{
+public:
+	t_combat_ai_spell_action(t_battlefield& battlefield, t_counted_ptr<t_combat_spell> spell, double weight)
+		: t_abstract_combat_ai_spell_action(battlefield, spell, false, weight)
+	{
+	}
+
+	virtual void perform_action();
+	virtual void weigh_action(t_combat_ai const& ai);
 };
 
 // What the end of all these spells is worth to the caster.
@@ -60,6 +74,11 @@ inline bool spellcasting_is_worthwhile(t_battlefield& battlefield, bool defender
 inline int get_approximate_lifespan(t_battlefield& battlefield, t_combat_creature const& creature)
 {
 	return battlefield.get_data_cache().get_approximate_lifespan(creature);
+}
+
+inline int get_approximate_losses(t_battlefield& battlefield, t_combat_creature const& creature)
+{
+	return battlefield.get_data_cache().get_approximate_losses(creature);
 }
 
 inline int get_approximate_battle_length(t_battlefield& battlefield)

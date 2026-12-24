@@ -20,8 +20,9 @@ class t_luck_icon_window : public t_luck_icon_display
 {
 public:
 	t_luck_icon_window(t_screen_rect const& rect, t_window* parent)
-		: t_luck_icon_display(rect, parent, 0), m_creature(0)
+		: t_luck_icon_display(rect, parent, 0)
 	{
+		m_creature = 0;
 	}
 
 	void set_creature(t_creature_stack const* creature);

@@ -1,6 +1,6 @@
 // Quicksand, which a spell puts on the battlefield.
 //
-// Evidence: partial. The constructor 0x007F1620 gives the layout, the function table at 0x0098FA24 the virtual functions.
+// Evidence: the constructor 0x007F1620 gives the layout, the function table at 0x0098FA24 the virtual functions.
 #ifndef QUICKSAND_H
 #define QUICKSAND_H
 
@@ -12,7 +12,10 @@ public:
 	t_quicksand(t_battlefield& battlefield);
 
 	virtual t_combat_object_type get_object_type() const;
+	virtual bool                 is_quicksand() const;
+	virtual bool                 is_underlay() const;
 	virtual void                 on_placed();
+	virtual void                 on_removed();
 	virtual bool                 read(t_combat_reader& reader);
 
 protected:

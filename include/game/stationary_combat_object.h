@@ -67,6 +67,10 @@ public:
 	{
 		return m_id;
 	}
+	int  get_frame() const
+	{
+		return m_frame;
+	}
 	void increment_frame();
 	void set_frame(int frame);
 	void set_segment(t_counted_ptr<t_object_segment> segment)

@@ -158,4 +158,27 @@ inline double distance(t_map_point_2d const& offset)
 	return sqrt(double(distance_squared(offset)));
 }
 
+inline int sign_of(int value)
+{
+	if (value < 0)
+		return -1;
+	if (value > 0)
+		return 1;
+	return 0;
+}
+
+inline t_map_point_2d abs(t_map_point_2d point)
+{
+	point.column = abs(point.column);
+	point.row = abs(point.row);
+	return point;
+}
+
+inline t_map_point_2d sign_of(t_map_point_2d point)
+{
+	point.column = sign_of(point.column);
+	point.row = sign_of(point.row);
+	return point;
+}
+
 #endif

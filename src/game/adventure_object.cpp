@@ -394,7 +394,7 @@ bool t_adventure_object::find_adjacent_space(t_adv_map_point& result, t_creature
 bool t_find_nearby_space_scanner::find_nearby_space(t_adv_map_point& result, t_adventure_path_finder& finder,
                                                     t_creature_array const& army)
 {
-	m_map = &finder.get_map();
+	m_map = finder.get_map();
 	m_army = &army;
 	m_result = &result;
 	m_found = false;

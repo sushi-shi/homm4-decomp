@@ -165,7 +165,7 @@ bool t_dialog_caravan_arrivals::init_dialog(t_creature_array* visiting_army)
 		scrollbar->set_handler(bound_handler(*this, &t_dialog_caravan_arrivals::scroll));
 	}
 
-	int             count = minimum(m_caravans.size(), k_visible_count);
+	int             count = minimum(k_visible_count, m_caravans.size());
 	t_screen_point  origin = m_bitmaps->find("caravan_1")->get_rect().top_left();
 	t_bitmap_layer* caravan_background = m_bitmaps->find("caravan_background");
 	t_screen_point  garrison_offset =

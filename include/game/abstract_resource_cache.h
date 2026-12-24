@@ -148,6 +148,13 @@ public:
 	{
 		set(new t_conversion_cache_data<t_file_type, t_type>(name));
 	}
+
+protected:
+	// The cache has nothing to give as long as it has no data.
+	t_conversion_cache(t_conversion_cache_data<t_file_type, t_type>* data = 0)
+	{
+		set(data);
+	}
 };
 
 #endif

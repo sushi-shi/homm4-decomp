@@ -2004,3 +2004,13 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "score_computer"
 source = "src/game/score_computer.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "buy_building_detail"
+source = "src/game/buy_building_detail.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "buy_building_window"
+source = "src/game/buy_building_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

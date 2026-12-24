@@ -1,36 +1,57 @@
 // The window in which a combat takes place.
 //
-// Evidence: partial. The type information of the executable has more bases, and only what t_dialog_combat_options and t_saved_combat use
-// is declared.
+// Evidence: the destructor 0x0062BBB0 and the constructor 0x0062B250 give the layout. Most names of the functions are in the debug map.
 #ifndef COMBAT_WINDOW_H
 #define COMBAT_WINDOW_H
 
+#include <list>
+
 #include "battlefield.h"
+#include "bitmap_group.h"
+#include "cached_ptr.h"
+#include "combat_action_message.h"
 #include "combat_context.h"
+#include "combat_cursor_mode.h"
 #include "combat_result.h"
 #include "counted_ptr.h"
+#include "network_message_processor.h"
 #include "town_image_level.h"
 #include "town_type.h"
 #include "window.h"
 
 class t_army;
+class t_battlefield_creator;
 class t_battlefield_terrain_map;
 class t_battlefield_window;
-class t_combat_action_message;
+class t_bitmap_layer_window;
+class t_button;
+class t_chat_window;
 class t_combat_action_message_displayer;
+class t_combat_creature_icon;
 class t_combat_target;
 class t_combat_termination_listener;
+class t_network_message;
 class t_saved_combat;
+class t_spell_icon_window;
+class t_text_window;
+class t_toggle_button;
 struct t_combat_escape_data;
 
-class t_combat_window : public t_window
+class t_combat_window : public t_window, public t_network_message_processor
 {
 public:
-	t_combat_window(t_saved_combat& saved_combat, t_window* parent);
 	t_combat_window(t_combat_context* context, t_window* parent, t_combat_escape_data const* escape_data, int seed);
+	t_combat_window(t_saved_combat& saved_combat, t_window* parent);
 	t_combat_window(t_combat_context* context, t_window* parent, int const* dampener_bonuses, t_combat_escape_data const* escape_data,
-	                t_town_image_level castle_level, t_town_type town_type, bool is_town, bool is_garrison,
+	                t_town_image_level castle_level, t_town_type town_type, bool in_town, bool is_garrison,
 	                t_town_type attacker_boat_type, t_town_type defender_boat_type, int seed);
+	virtual ~t_combat_window();
+
+	virtual bool key_down(t_key_event event);
+	virtual bool menu_click(int item);
+	virtual void message_processed();
+	virtual void on_close();
+	virtual bool process_message(t_counted_ptr<t_network_message> message);
 
 	void add_termination_listener(t_combat_termination_listener* listener);
 	bool declined_retreat() const // the name is a guess, like the next one
@@ -99,6 +120,7 @@ public:
 	void start();
 
 	void net_send_action_started(unsigned int action_id);
+	void net_send_auto_combat();
 	void net_send_begin_move(t_map_point_2d const& position);
 	void net_send_begin_ranged_attack(t_combat_target const& target);
 	void net_send_move_to_attack(t_combat_target const& target, t_map_point_2d const& position, bool returns);
@@ -112,28 +134,71 @@ public:
 	void enable_wait(bool enabled);
 	void process_action_messages();
 	void process_start_messages();
-	void set_new_army_ptr(t_counted_ptr<t_army>& army);
 	void set_cursor_mode(t_combat_cursor_mode mode);
+	void set_new_army_ptr(t_counted_ptr<t_army>& army);
 	void show_cancel_spell_button(bool is_shown);
 
 private:
-	unsigned char                   m_unknown_c4[0x104 - 0xc4];
-	t_counted_ptr<t_battlefield>    m_battlefield;
-	t_battlefield_window*           m_battlefield_window;
-	unsigned char                   m_unknown_10c[0x140 - 0x10c];
-	t_counted_ptr<t_combat_context> m_context;
-	unsigned char                   m_unknown_144[0x14c - 0x144];
-	bool                            m_declined_retreat;
-	unsigned char                   m_unknown_14d[0x158 - 0x14d];
-	bool                            m_is_network_game;
-	bool                            m_is_defender; // the player of this computer, in a network game
-	t_counted_ptr<t_army>           m_new_army;
-	unsigned char                   m_unknown_160[0x174 - 0x160];
-	unsigned long                   m_remote_opponent_player_id;
-	t_combat_result                 m_result;
-	unsigned char                   m_unknown_17c[0x194 - 0x17c];
+	typedef std::list<t_combat_action_message_displayer*>  t_displayer_list;
+	typedef std::list<t_counted_ptr<t_network_message> >   t_message_list;
+	typedef std::list<t_combat_termination_listener*>      t_termination_listener_list;
+
+	void auto_combat_click(t_button* button);
+	void cancel_spell_click(t_button* button);
+	void cast_spell_click(t_button* button);
+	void create_battlefield(t_battlefield_creator& creator, bool in_town, t_town_type attacker_boat_type,
+	                        t_town_type defender_boat_type, int seed);
+	void create_buttons(t_window* background);
+	void create_displays(t_window* background);
+	void defend_click(t_button* button);
+	void initialize();
+	void net_cast_spell(t_network_message* message);
+	void net_drop_player(t_network_message* message);
+	void net_send_first_action_received();
+	void net_surrender_requested(t_network_message* message);
+	void options_click(t_button* button);
+	void place_combatants(t_town_image_level castle_level);
+	void retreat_click(t_button* button);
+	void surrender_click(t_button* button);
+	void update_status_icons();
+	void wait_click(t_button* button);
+
+	t_displayer_list                         m_displayers; // that want m_message to be shown
+	t_combat_action_message                  m_message;
+	t_text_window*                           m_action_text;
+	t_spell_icon_window*                     m_spell_icons[4];
+	t_toggle_button*                         m_auto_combat_button;
+	t_counted_ptr<t_battlefield>             m_battlefield;
+	t_battlefield_window*                    m_battlefield_window;
+	t_cached_ptr<t_bitmap_group>             m_layout;
+	t_button*                                m_cancel_spell_button;
+	t_button*                                m_cast_spell_button;
+	t_counted_ptr<t_chat_window>             m_chat_window;
+	t_button*                                m_cursor_mode_buttons[k_combat_cursor_mode_count];
+	t_termination_listener_list              m_termination_listeners;
+	t_counted_ptr<t_combat_context>          m_context;
+	t_combat_creature_icon*                  m_creature_icon;
+	t_button*                                m_defend_button;
+	bool                                     m_declined_retreat;
+	t_bitmap_layer_window*                   m_health_icon;
+	t_text_window*                           m_health_text;
+	bool                                     m_is_network_game;
+	bool                                     m_is_defender; // the player of this computer, in a network game
+	bool                                     m_is_message_processor;
+	t_counted_ptr<t_army>                    m_new_army;
+	t_button*                                m_options_button;
+	t_message_list                           m_messages; // that wait until the battlefield is ready
+	t_counted_ptr<t_combat_creature const>   m_ready_creature;
+	unsigned long                            m_remote_opponent_player_id;
+	t_combat_result                          m_result;
+	t_button*                                m_retreat_button;
+	t_bitmap_layer_window*                   m_shots_icon;
+	t_text_window*                           m_shots_text;
+	t_bitmap_layer_window*                   m_spell_points_icon;
+	t_text_window*                           m_spell_points_text;
+	t_button*                                m_surrender_button;
 	t_counted_ptr<t_battlefield_terrain_map> m_terrain_map;
-	unsigned char                   m_unknown_198[0x19c - 0x198];
+	t_button*                                m_wait_button;
 };
 
 #endif

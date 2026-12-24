@@ -160,7 +160,7 @@ static t_combat_actor_model_cache_set k_models("spells.displacement");
 VA(0x008604e0, 0x430)
 void t_spell_displacement::cast_and_mirror(t_counted_ptr<t_combat_creature> target, int power)
 {
-	if (m_battlefield.check_resistance(*m_caster, *target, m_cast_spell))
+	if (m_battlefield.check_resistance(*m_caster, *target, m_spell))
 	{
 		double                                 scale = m_battlefield.get_model_scale();
 		t_map_point_2d                         position;
@@ -212,7 +212,7 @@ t_mouse_window* t_spell_displacement::mouse_move(t_screen_point const& point, st
 	if (target == 0)
 		return cursor;
 	cursor = m_battlefield.get_spell_cannot_cast_cursor();
-	if (::can_cast(*m_caster, m_cast_spell, *target, &help_text))
+	if (::can_cast(*m_caster, m_spell, *target, &help_text))
 	{
 		t_screen_point center = m_battlefield.subcell_to_screen_point(target->get_footprint_center());
 		cursor = get_cursor((get_map_angle(point, center) * 16 + 180) / 360 % 16);
@@ -227,7 +227,7 @@ bool t_spell_displacement::left_click(t_screen_point const& point)
 
 	if (target == 0)
 		return false;
-	if (!::can_cast(*m_caster, m_cast_spell, *target, 0))
+	if (!::can_cast(*m_caster, m_spell, *target, 0))
 		return false;
 
 	t_map_point_3d position = target->get_footprint_center();
@@ -238,7 +238,7 @@ bool t_spell_displacement::left_click(t_screen_point const& point)
 	m_direction.column = sin(angle * k_pi / 180.0) * 10.0;
 	m_target = target;
 	if (!m_is_from_artifact)
-		get_caster()->set_default_spell(m_cast_spell);
+		get_caster()->set_default_spell(m_spell);
 	m_battlefield.begin_spell(target);
 	return true;
 }

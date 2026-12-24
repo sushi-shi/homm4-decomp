@@ -16,6 +16,7 @@ public:
 	{
 		return m_frame;
 	}
+	void stop_listening(); // takes itself off the list of the frame
 
 	virtual void close_dialog()
 	{

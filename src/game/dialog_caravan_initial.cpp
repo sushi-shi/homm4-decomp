@@ -50,27 +50,27 @@ t_dialog_caravan_initial::t_dialog_caravan_initial(t_town_window* town_window, t
 	text_window = new t_text_window(get_font(20), layer->get_rect(), background, k_text_title, t_pixel_24(0, 0, 0), false,
 	                                false);
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
-	text_window->set_center_horizontal(true);
+	text_window->set_justification(k_justify_center);
 	layer = m_bitmaps->find("text");
 	text_window = new t_text_window(get_font(18), layer->get_rect(), background, k_text_question, t_pixel_24(0, 0, 0),
 	                                false, false);
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
-	text_window->set_center_horizontal(true);
+	text_window->set_justification(k_justify_center);
 	layer = m_bitmaps->find("create_text");
 	text_window = new t_text_window(get_font(18), layer->get_rect(), background, k_text_create, t_pixel_24(0, 0, 0),
 	                                false, false);
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
-	text_window->set_center_horizontal(true);
+	text_window->set_justification(k_justify_center);
 	layer = m_bitmaps->find("view_text");
 	text_window = new t_text_window(get_font(18), layer->get_rect(), background, k_text_view, t_pixel_24(0, 0, 0), false,
 	                                false);
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
-	text_window->set_center_horizontal(true);
+	text_window->set_justification(k_justify_center);
 	layer = m_bitmaps->find("arrived_text");
 	text_window = new t_text_window(get_font(18), layer->get_rect(), background, k_text_arrived, t_pixel_24(0, 0, 0),
 	                                false, false);
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
-	text_window->set_center_horizontal(true);
+	text_window->set_justification(k_justify_center);
 
 	t_button* button;
 
@@ -96,7 +96,7 @@ t_dialog_caravan_initial::t_dialog_caravan_initial(t_town_window* town_window, t
 
 	t_screen_rect rect = m_bitmaps->get_rect();
 
-	rect += (t_screen_point(town_window->get_width(), town_window->get_height()) - rect.size()) / 2;
+	rect += (town_window->get_client_rect().size() - rect.size()) / 2;
 	init(rect);
 }
 

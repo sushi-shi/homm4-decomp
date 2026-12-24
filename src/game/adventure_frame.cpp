@@ -2285,7 +2285,10 @@ void t_adventure_frame::start_human_turn()
 			ok_dialog(text, true, k_text_new_month_title);
 		}
 	}
-	if (m_map->get_victory_team() == m_map->get_current_player().get_team())
+
+	int victory_team = m_map->get_victory_team();
+
+	if (victory_team == m_map->get_current_player().get_team())
 	{
 		int days = m_map->get_victory_timer();
 
@@ -2308,7 +2311,7 @@ void t_adventure_frame::start_human_turn()
 			return;
 		}
 	}
-	else if (m_map->get_victory_team() != -1)
+	else if (victory_team != -1)
 	{
 		int days = m_map->get_victory_timer();
 
@@ -4224,15 +4227,22 @@ bool t_adventure_frame::key_down(t_key_event event)
 	{
 		// Dead in retail (never reached): the key has been looked for above.
 		if (event.check_key_event(k_key_home, 0))
-			return true;
-		if (!event.check_key_event(k_key_tab, 0))
-			return false;
-		if (s_cheat_dialog != 0 && s_cheat_dialog->is_open())
-			s_cheat_dialog->close(true);
-		if (!m_map->is_network())
 		{
-			s_cheat_dialog = 0;
-			s_cheat_dialog = new t_dialog_cheat(this, m_map.get());
+			return true;
+		}
+		else if (event.check_key_event(k_key_tab, 0))
+		{
+			if (s_cheat_dialog != 0 && s_cheat_dialog->is_open())
+				s_cheat_dialog->close(true);
+			if (!m_map->is_network())
+			{
+				s_cheat_dialog = 0;
+				s_cheat_dialog = new t_dialog_cheat(this, m_map.get());
+			}
+		}
+		else
+		{
+			return false;
 		}
 	}
 	else
@@ -5027,29 +5037,29 @@ void t_adventure_frame::net_player_retired(t_network_message* message)
 	int       player_number = get<unsigned char>(*message);
 	t_player& player = m_map->get_player(player_number);
 
-	if (player.is_local())
-		return;
-
-	int           next_player_number = m_map->get_next_human_player();
-	t_player&     next_player = m_map->get_player(next_player_number);
-	unsigned long player_id = player.get_network_id();
-
-	for (int i = 0; i < m_map->get_player_count(); i++)
+	if (!player.is_local())
 	{
-		t_player& other = m_map->get_player(i);
+		int           next_player_number = m_map->get_next_human_player();
+		t_player&     next_player = m_map->get_player(next_player_number);
+		unsigned long player_id = player.get_network_id();
 
-		if (other.get_network_id() == player_id)
+		for (int i = 0; i < m_map->get_player_count(); i++)
 		{
-			other.set_to_player(true, true, 0);
-			other.set_network_player_id(next_player.get_network_id());
+			t_player& other = m_map->get_player(i);
+
+			if (other.get_network_id() == player_id)
+			{
+				other.set_to_player(true, true, 0);
+				other.set_network_player_id(next_player.get_network_id());
+			}
 		}
+		m_unknown_1cc[player_number] = true;
+
+		std::string text = replace_keywords(k_text_player_retired_message, "%name", player.get_name(), "%color",
+		                                    get_player_color_name(player.get_color()));
+
+		ok_dialog(text);
 	}
-	m_unknown_1cc[player_number] = true;
-
-	std::string text = replace_keywords(k_text_player_retired_message, "%name", player.get_name(), "%color",
-	                                    get_player_color_name(player.get_color()));
-
-	ok_dialog(text);
 }
 
 VA(0x004c3a50, 0x331)

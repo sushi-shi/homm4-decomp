@@ -74,12 +74,6 @@ namespace
 
 	struct t_button_info
 	{
-		t_button_info()
-		{
-			building = k_building_none;
-			state = k_state_none;
-		}
-
 		t_button_state  state;
 		t_town_building building;
 	};
@@ -224,7 +218,7 @@ t_buy_building_window::t_buy_building_window(t_town* town, t_window* parent, t_a
 	rect = m_bitmaps->find("title")->get_rect();
 	text_window = new t_text_window(get_font(rect.height()), rect, this, "", t_pixel_24(0, 0, 0), false, false);
 	text_window->set_text(k_text_title);
-	text_window->set_justification(k_justify_center);
+	text_window->set_center_horizontal(true);
 
 	layer = m_bitmaps->find("ok_button");
 	button = new t_button(g_ok_button.get(), layer->get_rect().top_left(), background, "");
@@ -235,12 +229,11 @@ t_buy_building_window::t_buy_building_window(t_town* town, t_window* parent, t_a
 	create_buttons(background);
 	m_materials.init(m_bitmaps, &town->get_map()->get_local_player(), t_screen_point(0, 0), background);
 
-	int width = background->get_width();
-	int height = background->get_height();
-	int x = (parent->get_width() - width) / 2;
-	int y = (parent->get_height() - height) / 2;
+	t_screen_rect window_rect = background->get_client_rect();
 
-	init(t_screen_rect(x, y, x + width, y + height));
+	window_rect += t_screen_point((parent->get_width() - window_rect.width()) / 2,
+	                              (parent->get_height() - window_rect.height()) / 2);
+	init(window_rect);
 	set_drop_shadow(true);
 }
 
@@ -254,7 +247,7 @@ void set_button_state(t_button_info* buttons, t_town const* town, t_button_map c
 	{
 		t_town_building building = map[i].building;
 
-		if (!is_legal(town->get_type(), building))
+		if (!town->is_legal(building))
 			continue;
 
 		t_button_info& info = buttons[map[i].button];
@@ -289,14 +282,18 @@ void t_buy_building_window::create_buttons(t_window* parent)
 	t_button_info       buttons[k_button_count];
 	int                 i;
 
+	for (i = 0; i < k_button_count; i++)
+	{
+		buttons[i].building = k_building_none;
+		buttons[i].state = k_state_none;
+	}
 	set_button_state(buttons, m_town, k_common_buttons, sizeof(k_common_buttons) / sizeof(t_button_map));
 	set_button_state(buttons, m_town, k_town_buttons[town_type].data, k_town_buttons[town_type].size);
 
 	t_bitmap_layer const* frame = m_bitmaps->find("frame");
-	t_screen_rect         frame_rect = frame->get_rect();
+	t_screen_point        frame_point = frame->get_rect().top_left();
 	t_bitmap_layer const* layer = m_bitmaps->find("thumbnail");
-	t_screen_rect         icon_rect = layer->get_rect();
-	t_screen_point        icon_point = icon_rect.top_left() - frame_rect.top_left();
+	t_screen_point        icon_point = layer->get_rect().top_left() - frame_point;
 	t_bitmap_layer const* cannot_build = m_bitmaps->find("cannot build");
 	t_bitmap_layer const* bars[k_button_state_count];
 
@@ -308,12 +305,11 @@ void t_buy_building_window::create_buttons(t_window* parent)
 	bars[k_state_not_owner] = bars[k_state_not_possible];
 	bars[k_state_available] = m_bitmaps->find("green bar");
 
-	int                   row_counts[k_button_rows];
+	int                   row_counts[k_button_rows] = { 0 };
 	int                   row_steps[k_button_rows];
 	int                   row_starts[k_button_rows];
 	t_bitmap_layer const* rows[k_button_rows];
 
-	memset(row_counts, 0, sizeof(row_counts));
 	for (i = 0; i < k_button_rows; i++)
 		rows[i] = m_bitmaps->find(format_string("row %i", i + 1));
 	for (i = 0; i < k_button_count; i++)
@@ -326,13 +322,14 @@ void t_buy_building_window::create_buttons(t_window* parent)
 		int spacing =
 			(rows[i]->get_width() - k_button_columns * frame->get_width()) / (k_button_columns - 1);
 
-		row_steps[i] = frame->get_width() + spacing;
+		row_steps[i] = spacing + frame->get_width();
 		row_starts[i] =
-			(rows[i]->get_width() - (row_counts[i] - 1) * row_steps[i] - frame->get_width()) / 2;
+			(rows[i]->get_width() - frame->get_width() - (row_counts[i] - 1) * row_steps[i]) / 2;
 	}
 
-	t_screen_rect rect;
-	t_screen_rect text_rect = m_bitmaps->find("building_text")->get_rect();
+	t_screen_rect  rect;
+	t_screen_point position;
+	t_screen_rect  text_rect = m_bitmaps->find("building_text")->get_rect();
 
 	for (i = 0; i < k_button_count; i++)
 	{
@@ -340,16 +337,13 @@ void t_buy_building_window::create_buttons(t_window* parent)
 			continue;
 
 		t_building_traits const& traits = get_traits(town_type, buttons[i].building);
-		t_screen_rect            row_rect = rows[i / k_button_columns]->get_rect();
-		t_screen_point           position;
 		t_button*                button;
 		t_window*                image;
 		t_window*                window;
 		t_text_window*           text_window;
 
-		position = t_screen_point(
-			row_steps[i / k_button_columns] * (i % k_button_columns) + row_starts[i / k_button_columns] + row_rect.left,
-			row_rect.top);
+		position = rows[i / k_button_columns]->get_rect().top_left();
+		position.x += row_steps[i / k_button_columns] * (i % k_button_columns) + row_starts[i / k_button_columns];
 		button = new t_button(position, parent);
 		rect = frame->get_rect() - frame->get_rect().top_left();
 		image = new t_window(rect, k_invisible, button);
@@ -357,12 +351,12 @@ void t_buy_building_window::create_buttons(t_window* parent)
 		layer = m_building_icons->find(traits.layer_name);
 		window = new t_bitmap_layer_window(layer, icon_point, image, true);
 		if (buttons[i].state >= k_state_disabled && buttons[i].state <= k_state_too_expensive)
-			window = new t_bitmap_layer_window(cannot_build, -frame_rect.top_left(), image, true);
+			window = new t_bitmap_layer_window(cannot_build, -frame_point, image, true);
 		layer = bars[buttons[i].state];
-		window = new t_bitmap_layer_window(layer, -frame_rect.top_left(), image, true);
+		window = new t_bitmap_layer_window(layer, -frame_point, image, true);
 		text_window = new t_text_window(get_font(text_rect.height() / 2), text_rect - layer->get_rect().top_left(), window,
 		                                traits.name, t_pixel_24(0, 0, 0), false, false);
-		text_window->set_justification(k_justify_center);
+		text_window->set_center_horizontal(true);
 		text_window->set_center_vertical(true);
 		switch (buttons[i].state)
 		{

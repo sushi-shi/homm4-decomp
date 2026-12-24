@@ -78,11 +78,11 @@ bool t_dialog_caravan_view::init_dialog(t_town* town)
 	else
 	{
 		int                           player_number = m_map->get_local_player_number();
-		t_player&                     player = m_map->get_player(player_number);
+		t_player&                     player = m_map->get_local_player();
 		t_caravan_set const&          caravans = player.get_caravans();
 		t_caravan_set::const_iterator caravan;
 
-		for (caravan = caravans.begin(); caravan != caravans.end(); ++caravan)
+		for (caravan = caravans.begin(); caravan != caravans.end(); caravan++)
 			m_caravans.push_back((*caravan).get());
 
 		t_counted_ptr<t_town_list> towns = player.get_towns();
@@ -138,7 +138,8 @@ bool t_dialog_caravan_view::init_dialog(t_town* town)
 
 	button->set_click_handler(bound_handler(*this, &t_dialog_caravan_view::close_clicked));
 	button->add_hotkey(t_key_event(k_key_enter, 0));
-	set_help(button, help, "close");
+	// Retail bug: the title gets the help of the button.
+	set_help(title_window, help, "close");
 	m_position = 0;
 
 	int count = minimum<unsigned int>(k_visible_count, m_caravans.size());
@@ -153,23 +154,19 @@ bool t_dialog_caravan_view::init_dialog(t_town* town)
 
 	layer = m_bitmaps->find("days_text");
 
-	t_screen_rect days_rect = layer->get_rect();
+	t_screen_rect days_rect = layer->get_rect() - origin;
 
-	days_rect -= origin;
 	layer = m_bitmaps->find("days_subtext");
 
-	t_screen_rect days_subtext_rect = layer->get_rect();
+	t_screen_rect days_subtext_rect = layer->get_rect() - origin;
 
-	days_subtext_rect -= origin;
 	layer = m_bitmaps->find("caravan_rings");
 
 	t_screen_point rings_offset = layer->get_rect().top_left() - origin;
 
 	layer = m_bitmaps->find("location");
 
-	t_screen_rect location_rect = layer->get_rect();
-
-	location_rect -= origin;
+	t_screen_rect location_rect = layer->get_rect() - origin;
 
 	t_bitmap_layer* days_background = m_bitmaps->find("days_background");
 	t_bitmap_layer* number_background = m_bitmaps->find("number_background");
@@ -197,32 +194,35 @@ bool t_dialog_caravan_view::init_dialog(t_town* town)
 
 		m_visible_caravans[i].flag = new t_bitmap_layer_window(0, point + flag_offset, background, true);
 		set_help(m_visible_caravans[i].flag, help, "flag");
-		m_visible_caravans[i].days = new t_text_window(get_font(16), days_rect + point, background, "", t_pixel_24(0, 0, 0), false,
+		m_visible_caravans[i].days = new t_text_window(get_font(16), point + days_rect, background, "", t_pixel_24(0, 0, 0), false,
 		                                 false);
 		m_visible_caravans[i].days->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 		m_visible_caravans[i].days->set_center_horizontal(true);
 		m_visible_caravans[i].days->set_help_balloon_text(k_text_days_help_balloon);
-		m_visible_caravans[i].days_subtext = new t_text_window(get_font(12), days_subtext_rect + point, background, "",
+		m_visible_caravans[i].days_subtext = new t_text_window(get_font(12), point + days_subtext_rect, background, "",
 		                                         t_pixel_24(0, 0, 0), false, false);
 		m_visible_caravans[i].days_subtext->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 		m_visible_caravans[i].days_subtext->set_center_horizontal(true);
 		m_visible_caravans[i].days_subtext->set_right_click_text(k_text_days_right_click);
 		m_visible_caravans[i].days_subtext->set_help_balloon_text(k_text_days_help_balloon);
-		m_visible_caravans[i].location = new t_text_window(get_font(16), location_rect + point, background, "", t_pixel_24(0, 0, 0),
+		m_visible_caravans[i].location = new t_text_window(get_font(16), point + location_rect, background, "", t_pixel_24(0, 0, 0),
 		                                     false, false);
 		m_visible_caravans[i].location->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 		m_visible_caravans[i].location->set_center_horizontal(true);
 		set_help(m_visible_caravans[i].location, help, "location");
 		m_visible_caravans[i].creatures = new t_creature_info_window(point + rings_offset, 0, k_skill_mastery_count,
 		                                               t_creature_info_window::k_layout_single, background);
-		m_visible_caravans[i].creatures->set_select_handler(
-			add_3rd_argument(bound_handler(*this, &t_dialog_caravan_view::selection_changed), i));
+
+		t_handler_2<t_creature_info_window*, int> handler =
+			add_3rd_argument(bound_handler(*this, &t_dialog_caravan_view::selection_changed), i);
+
+		m_visible_caravans[i].creatures->set_select_handler(handler);
 		update_visible(i);
 	}
 
 	t_screen_rect rect = m_bitmaps->get_rect();
 
-	rect += (t_screen_point(get_parent()->get_width(), get_parent()->get_height()) - rect.size()) / 2;
+	rect += (get_parent()->get_client_rect().size() - rect.size()) / 2;
 	init(rect);
 	return true;
 }
@@ -290,7 +290,7 @@ void t_dialog_caravan_view::update_visible(int index)
 
 	m_visible_caravans[index].flag->set_bitmap(layer, true);
 	m_visible_caravans[index].creatures->set_army(caravan);
-	if (same_team(owner, &m_map->get_player(m_map->get_local_player_number())))
+	if (same_team(owner, &m_map->get_local_player()))
 	{
 		m_visible_caravans[index].creatures->set_scouting_level(k_skill_mastery_count);
 		m_visible_caravans[index].location->set_text(replace_keywords(k_text_location_self, "%origin", caravan->get_origin_name(),

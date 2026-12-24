@@ -134,14 +134,17 @@ bool t_caravan_cache_manager::read(std::streambuf& stream)
 
 	unsigned int count = get<unsigned int>(stream);
 
-	while (count > 0)
+	while (count != 0)
 	{
 		unsigned int                          id = get<unsigned int>(stream);
 		t_counted_ptr<t_caravan_memory_cache> cache = new t_caravan_memory_cache;
 
 		if (!cache->read(stream))
 			return false;
-		if (!m_caches.insert(t_cache_map::value_type(id, cache)).second)
+
+		t_cache_map::value_type value(id, cache);
+
+		if (!m_caches.insert(value).second)
 			return false;
 		count--;
 	}

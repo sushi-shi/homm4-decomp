@@ -63,8 +63,6 @@ void t_password_challenge_listener::add_player(t_player_color color, unsigned lo
 VA(0x007d8e80, 0x15d)
 bool t_password_challenge_listener::wait_for_passwords()
 {
-	if (m_is_canceled)
-		return false;
 	if (!is_finished())
 	{
 		m_dialog = new t_basic_dialog(0);
@@ -73,7 +71,7 @@ bool t_password_challenge_listener::wait_for_passwords()
 		m_dialog->open(false);
 		m_dialog->run_modal(false);
 	}
-	if (m_is_canceled)
+	if (is_canceled())
 		return false;
 	return is_finished();
 }
@@ -117,7 +115,7 @@ bool t_password_challenge_listener::process_message(t_counted_ptr<t_network_mess
 		}
 		case k_message_player_left:
 		{
-			unsigned long player_id = get<unsigned long>(*message);
+			unsigned long         player_id = get<unsigned long>(*message);
 			t_entry_map::iterator entry;
 
 			for (entry = m_entries.begin(); entry != m_entries.end(); entry++)

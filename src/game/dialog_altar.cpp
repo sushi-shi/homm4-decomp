@@ -42,9 +42,9 @@ VA(0x0066cf80, 0x12f7)
 void t_dialog_altar::init_dialog(std::vector<t_hero*> const& heroes, t_player* player, t_skill_type skill,
                                  t_stationary_adventure_object* altar)
 {
-	t_screen_rect         rect;
 	t_screen_point        origin(0, 0);
-	t_screen_point        position;
+	t_screen_point        position(0, 0);
+	t_screen_rect         rect;
 	t_bitmap_layer const* layer;
 	t_window*             window;
 	t_text_window*        text_window;
@@ -97,17 +97,17 @@ void t_dialog_altar::init_dialog(std::vector<t_hero*> const& heroes, t_player* p
 
 	rect = m_bitmaps->find("title")->get_rect() + origin;
 	text_window = new t_text_window(get_font(20), rect, this, title, t_pixel_24(0, 0, 0), false, false);
-	text_window->set_justification(k_justify_center);
+	text_window->set_center_horizontal(true);
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	rect = m_bitmaps->find("icon_text")->get_rect() + origin;
 	text_window = new t_text_window(get_font(rect.height() / 2), rect, this, get_name(primary_skill.type), t_pixel_24(0, 0, 0), false,
 	                                false);
-	text_window->set_justification(k_justify_center);
+	text_window->set_center_horizontal(true);
 	text_window->set_center_vertical(true);
 	m_skill_text = text;
 	rect = m_bitmaps->find("text")->get_rect() + origin;
 	text_window = new t_text_window(get_font(20), rect, this, m_skill_text, t_pixel_24(0, 0, 0), false, false);
-	text_window->set_justification(k_justify_center);
+	text_window->set_center_horizontal(true);
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 
 	rect = m_bitmaps->find("ok_button")->get_rect();

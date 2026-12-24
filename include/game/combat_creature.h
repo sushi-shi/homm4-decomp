@@ -357,7 +357,10 @@ public:
 	bool                     get_plague_checked() const;
 	bool                     get_poison_checked() const;
 	t_map_point_3d           get_position_in_tower(t_stationary_combat_object* tower) const;
-	t_combat_cursor_mode     get_preferred_action() const;
+	t_combat_cursor_mode     get_preferred_action() const
+	{
+		return m_preferred_action;
+	}
 	int                      get_range_factor(t_map_point_2d const& target) const
 	{
 		int distance = get_edge_distance(target) >> 4;

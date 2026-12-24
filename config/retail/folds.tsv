@@ -152,6 +152,8 @@ rva	name	reason
 0xb6d0	??1t_combat_footprint@@QAE@XZ	equal bodies and references; the copy that was kept stands in abstract_adventure_map
 0xb6d0	??1t_layer_info@?%C:\Work\game\image_sequence.cpp302297367@@QAE@XZ	equal bodies and references; the copy that was kept stands in abstract_adventure_map
 0xb6d0	??1t_subtype_table@?%C:\Work\game\object_registration.cpp2495024022@@QAE@XZ	equal bodies and references; the copy that was kept stands in abstract_adventure_map
+0xc030	?can_add@t_hero@@UBE_NABVt_creature_stack@@@Z	equal bodies; the slot of the function table 0x00989310 points here
+0xc030	?can_add@t_hero@@UBE_NW4t_creature_type@@@Z	equal bodies; the slot of the function table 0x00989310 points here
 0xc030	?subimage_is_underlay@t_abstract_adv_actor@@UBE_NH@Z	equal bodies and references; the copy that was kept stands in abstract_combat_creature
 0xc030	?visit@t_artifact_effect_visitor@@UAE_NAAVt_artifact_effect@@@Z	equal bodies; the slot of the function table 0x0097BC74 points here
 0xc030	?visit_ability@t_artifact_effect_visitor@@UAE_NAAVt_give_ability@t_artifact_prop@@@Z	equal bodies; the slot of the function table 0x0097BC74 points here
@@ -939,6 +941,7 @@ rva	name	reason
 0x675a0	??_G?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N@std@@QAEPAXI@Z	equal bodies and references; the copy that was kept stands in adv_object_type
 0x675a0	??_Gt_player_setup@@QAEPAXI@Z	equal bodies and references; the copy that was kept stands in battlefield
 0x675a0	??_Gt_unknown_item@t_network_setup@@QAEPAXI@Z	equal bodies and references; the copy that was kept stands in battlefield
+0x67ed0	?get_number@t_hero@@UBEHXZ	returns 1; the slot of the function table 0x00989298 points here
 0x67ed0	?get_subimage_count@t_adventure_spell_effect@@UBEHXZ	equal bodies and references; the copy that was kept stands in adv_prison
 0x67ed0	?get_version@t_beastmaster_hut@@UBEHXZ	returns 1; the copy that was kept stands in adv_prison
 0x6f3c0	?size@?$vector@Ut_gate_pair@?%C:\Work\game\adv_subterranean_gate.cpp168559516@@V?$allocator@Ut_gate_pair@?%C:\Work\game\adv_subterranean_gate.cpp168559516@@@std@@@std@@QBEIXZ	equal bodies and references; the copy that was kept stands in adv_subterranean_gate
@@ -2284,7 +2287,9 @@ rva	name	reason
 0x23c3a0	?_Lower_bound@std@@YAPBQAVt_creature_stack@@PBQAV2@0ABQAV2@U?$less@PAVt_creature_stack@@@1@PAH@Z	equal bodies and references; the copy that was kept stands in convert_16_bit
 0x23d8f0	?get_defense_basic@t_attackable_obstacle@@UBEM_N@Z	equal bodies and references; the copy that was kept stands in another unit
 0x23d8f0	?get_defense_basic@t_creature_stack@@UBEM_N@Z	equal bodies and references; the copy that was kept stands in creature
+0x23d8f0	?get_defense_basic@t_hero@@UBEM_N@Z	equal bodies; the slot of the function table 0x00989288 leads here
 0x23d8f0	?get_defense_bonus@t_creature_stack@@UBEM_N@Z	equal bodies and references; the copy that was kept stands in creature
+0x23eac0	?get_defense_basic@t_hero@@$4PPPPPPPM@A@BEM_N@Z	equal bodies; the slot of the function table 0x00989288 points here
 0x23eb10	?get_defense_bonus@t_creature_stack@@$4PPPPPPPM@CI@BEM_N@Z	equal bodies and references; both places of the vftable (0x00984794) hold this copy
 0x242d50	?get_creature_array@t_creature_array@@$4PPPPPPPM@A@AEPAV1@XZ	equal bodies and references; the copy that was kept has the name of t_adventure_object
 0x247b90	?push_back@?$list@Viterator@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@V?$allocator@Viterator@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@@3@@std@@QAEXABViterator@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@2@@Z	equal bodies and references; the copy that was kept stands in creature_array_window

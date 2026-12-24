@@ -112,7 +112,9 @@ static bool ai_is_hero_ranged(t_hero const* hero)
 VA(0x00519000, 0x2c)
 bool player_can_afford(t_creature_array const* army, int gold)
 {
-	t_player const*         player = army->get_owner();
+	t_player const* player = army->get_owner();
+	assert(player != 0);
+
 	t_material_array const& funds = player->get_funds();
 
 	return funds[k_gold] >= gold;
@@ -137,35 +139,28 @@ static float ai_extract_damage(float value)
 VA(0x00519070, 0x178)
 float ai_get_spell_power_bonus(t_spell spell, t_hero const* hero)
 {
-	int power;
-
 	switch (get_spell_alignment(spell))
 	{
 	case k_town_life:
-		power = get_artifact_spell_power_modifier(*hero, spell);
-		power += hero->get_skill(k_skill_spirit);
-		power += hero->get_skill(k_skill_healing);
-		return (power + 2) / 10.0f;
+		return (get_artifact_spell_power_modifier(*hero, spell) + hero->get_skill(k_skill_spirit)
+		        + hero->get_skill(k_skill_healing) + 2)
+		     / 10.0f;
 	case k_town_order:
-		power = get_artifact_spell_power_modifier(*hero, spell);
-		power += hero->get_skill(k_skill_mind);
-		power += hero->get_skill(k_skill_enchantment);
-		return (power + 2) / 10.0f;
+		return (get_artifact_spell_power_modifier(*hero, spell) + hero->get_skill(k_skill_mind)
+		        + hero->get_skill(k_skill_enchantment) + 2)
+		     / 10.0f;
 	case k_town_death:
-		power = get_artifact_spell_power_modifier(*hero, spell);
-		power += hero->get_skill(k_skill_demonology);
-		power += hero->get_skill(k_skill_black);
-		return (power + 2) / 10.0f;
+		return (get_artifact_spell_power_modifier(*hero, spell) + hero->get_skill(k_skill_demonology)
+		        + hero->get_skill(k_skill_black) + 2)
+		     / 10.0f;
 	case k_town_chaos:
-		power = hero->get_skill(k_skill_sorcery) * 2 + get_artifact_spell_power_modifier(*hero, spell) + 4;
-		power += hero->get_skill(k_skill_pyromancy);
-		power += hero->get_skill(k_skill_conjuration);
-		return power / 10.0f;
+		return (hero->get_skill(k_skill_sorcery) * 2 + get_artifact_spell_power_modifier(*hero, spell) + 4
+		        + hero->get_skill(k_skill_pyromancy) + hero->get_skill(k_skill_conjuration))
+		     / 10.0f;
 	case k_town_nature:
-		power = get_artifact_spell_power_modifier(*hero, spell);
-		power += hero->get_skill(k_skill_meditation);
-		power += hero->get_skill(k_skill_herbalism);
-		return (power + 2) / 10.0f;
+		return (get_artifact_spell_power_modifier(*hero, spell) + hero->get_skill(k_skill_meditation)
+		        + hero->get_skill(k_skill_herbalism) + 2)
+		     / 10.0f;
 	default:
 		return 0;
 	}
@@ -1379,6 +1374,7 @@ t_artifact_value_visitor::t_artifact_value_visitor(t_creature_stack const* stack
 	: m_army(army), m_stack(stack), m_player(0), m_value(0)
 {
 	m_player = army->get_owner();
+	assert(m_player != 0);
 }
 
 VA(0x0051bf80, 0x2e3)
@@ -1506,7 +1502,10 @@ bool t_artifact_value_visitor::visit_growth(t_artifact_prop::t_creature_growth& 
 VA(0x0051c500, 0x48)
 bool t_artifact_value_visitor::visit_income(t_artifact_prop::t_income& effect)
 {
-	m_value += m_player->get_valued_funds(m_player->get_funds()).get_sum();
+	// Retail bug: this is the worth of all that the player has, not of the income.
+	t_material_array funds = m_player->get_valued_funds(m_player->get_funds());
+
+	m_value += funds.get_sum();
 	return false;
 }
 

@@ -33,7 +33,7 @@ public:
 	bool             read_from_map(std::streambuf& stream);
 	void             reset();
 
-	static t_town_type      link_alignment_to_town_type(t_link_alignment alignment); // -1 for the last two
+	static t_town_type      link_alignment_to_town_type(t_link_alignment alignment); // k_town_none for the last two
 	static t_link_alignment town_type_to_link_alignment(t_town_type type);
 
 private:

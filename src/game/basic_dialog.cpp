@@ -73,6 +73,8 @@ void t_basic_dialog::add_display_window(t_window* window, std::string const& cap
 		t_string_vector rows;
 		t_screen_rect   rect;
 
+		rect.left = 0;
+		rect.top = 0;
 		rect.right = m_font->wrap_text(rows, caption.c_str(), 40, 160);
 		rect.bottom = rows.size() * m_font->get_height();
 

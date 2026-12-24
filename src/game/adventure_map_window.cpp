@@ -582,7 +582,7 @@ bool t_adventure_map_window::is_visible(t_screen_point const& point) const
 	rect.left += k_view_margin;
 	if (rect.height() < k_minimum_view_size)
 	{
-		int middle = (rect.top + rect.bottom) / 2;
+		int middle = (rect.bottom + rect.top) / 2;
 
 		rect.top = middle - k_minimum_view_size / 2;
 		rect.bottom = middle + k_minimum_view_size / 2;

@@ -4,7 +4,6 @@
 
 #include <algorithm>
 #include <fstream>
-#include <iostream>
 #include <stdio.h>
 
 #include "adventure_ai.h"
@@ -118,6 +117,8 @@
 #include "town_window.h"
 #include "turn_duration_timer.h"
 #include "windows_game.h"
+
+#include <iostream>
 
 #include "va.h"
 
@@ -3113,7 +3114,7 @@ void execute_learn_skill_cheat(std::pair<t_army*, t_hero*> army_and_hero, t_skil
 				skills.push_back(*i);
 		}
 		if (!first)
-			text = "," + text;
+			text = ", " + text;
 		text = get_name(skill) + text;
 		first = false;
 	}

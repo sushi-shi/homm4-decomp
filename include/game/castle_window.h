@@ -25,6 +25,8 @@ class t_castle_window : public t_window, public t_adventure_frame_listener
 public:
 	t_castle_window(t_town* town, t_town_window* town_window, int discount);
 
+	virtual void close_dialog();
+
 protected:
 	enum
 	{

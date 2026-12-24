@@ -11,8 +11,11 @@
 #include "external_string.h"
 #include "footprint.h"
 #include "isometric_map.h"
-#include "metatile_texture.h"
 #include "static_vector.h"
+#include "tile_size.h"
+#include "transition_coordinates.h"
+#include "transition_mask.h"
+#include "transitions.h"
 #include "va.h"
 
 // The objects are found by the part of the view that they are drawn in: the view is divided into cells, and each cell has a
@@ -316,6 +319,33 @@ int const* t_adventure_map_view_cell::shadow_insert(int object_id)
 	std::vector<int>& new_shadows = *m_shadows;
 
 	return new_shadows.insert(new_shadows.begin() + index, object_id);
+}
+
+// A tile of water is land too if the land next to it reaches far enough into it.
+VA(0x00405350, 0x96)
+bool t_abstract_adventure_tile::is_land() const
+{
+	if (get_terrain() != k_terrain_water && get_terrain() != k_terrain_river)
+		return true;
+
+	std::vector<t_terrain_transition> const& transitions = get_terrain_transition_vector();
+	int                                      sides = 0;
+	int                                      i = transitions.size();
+
+	while (i--)
+	{
+		t_terrain_type terrain = transitions[i].get_terrain();
+
+		if (terrain != k_terrain_water && terrain != k_terrain_river)
+		{
+			t_terrain_transition transition = transitions[i];
+			int                  code = translate_transition_code(g_transition_masks[transition.get_mask_set()][transition.get_id()].get_code());
+
+			if (code <= 255) // no corner
+				sides |= code;
+		}
+	}
+	return is_land_transition_code(sides);
 }
 
 VA(0x004053f0, 0x9b)

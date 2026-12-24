@@ -37,7 +37,7 @@ public:
 		assert(slot >= 0 && slot < k_artifact_slot_count);
 		return m_artifacts[slot];
 	}
-	t_artifact_list const& get_backpack() const
+	std::vector<t_artifact> const& get_backpack() const
 	{
 		return m_backpack;
 	}
@@ -103,7 +103,7 @@ public:
 	}
 	void set_backpack(std::vector<t_artifact> const& backpack)
 	{
-		static_cast<std::vector<t_artifact>&>(m_backpack) = backpack;
+		m_backpack = backpack;
 	}
 	void set_biography(std::string const& biography)
 	{
@@ -168,7 +168,7 @@ public:
 private:
 	t_town_type                m_alignment;
 	t_artifact                 m_artifacts[k_artifact_slot_count];
-	t_artifact_list            m_backpack;
+	std::vector<t_artifact>    m_backpack;
 	std::string                m_biography;
 	int                        m_biography_id;
 	int                        m_bonuses[k_stat_count];

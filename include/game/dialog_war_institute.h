@@ -29,6 +29,8 @@ public:
 	void init_dialog(std::vector<t_hero*> const& heroes, std::vector<t_hero*> const& accepted_heroes,
 	                 t_single_use_object const& object, t_army* army);
 
+	virtual void close_dialog();
+
 protected:
 	void buy_clicked(t_button* button);
 	void close_clicked(t_button* button);

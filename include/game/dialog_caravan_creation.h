@@ -64,6 +64,12 @@ public:
 
 	bool init_dialog(); // false, after a message, if there is nothing to send or no place to send it to
 
+	virtual void close_dialog();
+	virtual void unknown_14(); // the towns have changed
+
+protected:
+	virtual bool key_down(t_key_event event);
+
 private:
 	enum
 	{
@@ -111,6 +117,7 @@ private:
 	void split_clicked(t_button* button);
 	void to_town_clicked(t_button* button);
 
+	void              cancel(); // gives the creatures back and closes the window
 	void              cancel_split_mode();
 	t_pathfind_result get_travel_time_from_origin(int index, int& days);
 	t_pathfind_result get_travel_time_to_destination(int index, int& days);

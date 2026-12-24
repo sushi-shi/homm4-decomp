@@ -347,6 +347,10 @@ public:
 	                                                   bool attacker_first, bool target_first) const;
 	t_pixel_24 const&        get_message_color() const;
 	t_missile_type           get_missile_type() const;
+	int                      get_guardian_robe() const // how many blows it still takes
+	{
+		return m_guardian_robe;
+	}
 	int                      get_morale() const;
 	int                      get_morale_without_spells() const;
 	int                      get_new_poison() const;

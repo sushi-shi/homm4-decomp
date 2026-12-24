@@ -2907,3 +2907,13 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "adventure_spell_effect"
 source = "src/game/adventure_spell_effect.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_combat_creature"
+source = "src/game/dialog_combat_creature.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_combat_results"
+source = "src/game/dialog_combat_results.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

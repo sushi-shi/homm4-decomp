@@ -1,0 +1,381 @@
+// The dialog after a battle: who has won, what both sides have lost, and a film of it.
+#include "precompiled.h"
+
+#include "dialog_combat_results.h"
+
+#include <string>
+
+#include "bink_window.h"
+#include "bitmap_group_cache.h"
+#include "bitmap_layer.h"
+#include "bitmap_layer_cache_window.h"
+#include "button.h"
+#include "button_cache.h"
+#include "combat_escape_data.h"
+#include "creature_array.h"
+#include "creature_select_window.h"
+#include "external_string.h"
+#include "handler.h"
+#include "hero_keyword_replacer.h"
+#include "interface_help.h"
+#include "key_code.h"
+#include "keyword_replacer.h"
+#include "sound_cache.h"
+#include "standard_fonts.h"
+#include "text_window.h"
+#include "va.h"
+
+namespace
+{
+enum t_combat_cinematic_result
+{
+	k_cinematic_unused,
+	k_cinematic_lose_battle,
+	k_cinematic_capture_town,
+	k_cinematic_surrender,
+	k_cinematic_town_portal,
+	k_cinematic_retreat,
+	k_cinematic_defend_town,
+	k_cinematic_win_battle,
+	k_cinematic_both_lost,
+	k_cinematic_count
+};
+
+struct t_combat_cinematic
+{
+	char const* intro; // shown once
+	char const* loop;  // and then this again and again
+	bool        has_sound;
+};
+}
+
+static std::string format_hero_list(t_creature_array const& army, std::string const& single, std::string const& several);
+
+DATA(0x00ab9100)
+static t_bitmap_group_cache const k_bitmaps("dialog.combat_results");
+
+DATA(0x00a68868)
+static t_combat_cinematic const k_cinematics[k_cinematic_count] = {
+	{ "capture_town_intro", "capture_town_loop", true },
+	{ "lose_battle_intro", "lose_battle_loop", true },
+	{ "capture_town_intro", "capture_town_loop", true },
+	{ "", "surrender_loop", true },
+	{ "townportal_intro", "townportal_loop", true },
+	{ "retreat_intro", "retreat_loop", true },
+	{ "defend_town_intro", "defend_town_loop", true },
+	{ "win_battle_intro", "win_battle_loop", true },
+	{ "lose_battle_intro", "lose_battle_loop", true },
+};
+
+namespace
+{
+VA(0x006a9b40, 0x1d7)
+void play_combat_results_bink_file(t_combat_cinematic_result result, t_window* window, t_screen_point origin, bool has_intro)
+{
+	std::string intro_name;
+	std::string loop_name;
+
+	if (has_intro)
+		intro_name = k_cinematics[result].intro;
+	loop_name = k_cinematics[result].loop;
+	new t_bink_window(origin, intro_name, loop_name, window, 100, k_cinematics[result].has_sound, false, 0);
+}
+}
+
+DATA(0x00ab90e8)
+static t_external_string const k_text_the_army("the_army.combat");
+
+VA(0x006a9e30, 0x13e)
+t_combat_results_dialog::t_combat_results_dialog(t_window* window, t_creature_array** armies, bool defender,
+                                                 t_creature_array* losses, t_combat_result result, bool in_town,
+                                                 t_counted_ptr<t_creature_stack> (&leaders)[2],
+                                                 t_combat_escape_data const& escape_data)
+	: t_bitmap_layer_window(0, t_screen_point(0, 0), 0, true)
+{
+	m_is_defender = defender;
+	m_window = window;
+	m_result = result;
+	m_losses = losses;
+	m_in_town = in_town;
+	for (int i = 0; i < 2; i++)
+	{
+		m_armies[i] = armies[i];
+		m_leaders[i] = leaders[i];
+	}
+	initialize(escape_data);
+}
+
+VA(0x006aa0d0, 0x245)
+t_text_window* t_combat_results_dialog::add_text(std::string const& text, std::string const& name, int size, bool is_font_height,
+                                                 bool center_vertical)
+{
+	t_screen_rect        rect;
+	t_cached_ptr<t_font> font;
+	t_text_window*       window;
+
+	rect = m_bitmaps->find(name)->get_rect();
+	if (is_font_height)
+		font = get_font(size);
+	else
+		font = get_font(rect.height() / size);
+	window = new t_text_window(font, rect, this, text, t_pixel_24(0, 0, 0), false, false);
+	window->set_justification(k_justify_center);
+	if (center_vertical)
+		window->set_center_vertical(true);
+	window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
+	return window;
+}
+
+VA(0x006aa320, 0x2f5)
+void t_combat_results_dialog::create_buttons()
+{
+	t_help_block const& help = get_help_block("shared");
+	t_screen_rect       rect = m_bitmaps->find("ok_button")->get_rect();
+	t_button*           button = new t_button(g_ok_button.get(), rect.top_left(), this, "");
+
+	button->set_click_handler(bound_handler(*this, &t_combat_results_dialog::ok_clicked));
+	set_help(button, help, "ok");
+	button->add_hotkey(t_key_event(k_key_enter, 0));
+}
+
+static void set_creature(t_bitmap_layer_cache_window* window, t_abstract_creature const* creature, int size, bool living)
+{
+	t_cached_ptr<t_bitmap_layer> portrait;
+
+	portrait = creature->get_portrait(size, living);
+	window->set_bitmap(portrait, false);
+	window->set_right_click_text(creature->get_name(false, -1));
+}
+
+VA(0x006aa620, 0x841)
+void t_combat_results_dialog::create_icons()
+{
+	bool                         winner = m_result >= k_combat_result_0 && defender_won(m_result);
+	t_bitmap_layer*              layer;
+	t_bitmap_layer_cache_window* portrait;
+	t_creature_select_window*    creatures;
+	t_screen_rect                rect;
+	int                          i;
+
+	layer = m_bitmaps->find("winner_portrait");
+	portrait = new t_bitmap_layer_cache_window(t_cached_ptr<t_bitmap_layer>(), layer->get_rect().top_left(), this, false);
+	if (m_leaders[winner] != 0)
+		set_creature(portrait, m_leaders[winner], 82, true);
+	layer = m_bitmaps->find("loser_portrait");
+	portrait = new t_bitmap_layer_cache_window(t_cached_ptr<t_bitmap_layer>(), layer->get_rect().top_left(), this, false);
+	if (m_leaders[!winner] != 0)
+		set_creature(portrait, m_leaders[!winner], 82, true);
+	layer = m_bitmaps->find("winner_frame");
+	new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	layer = m_bitmaps->find("loser_frame");
+	new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	rect = m_bitmaps->find("winner_rings")->get_rect();
+	creatures = new t_creature_select_window(rect.top_left(), false, this);
+	for (i = 0; i < t_creature_array::k_size; i++)
+	{
+		if (m_losses[winner][i].get_number() != 0)
+			creatures->add(&m_losses[winner][i], true, true);
+	}
+	rect = m_bitmaps->find("loser_rings")->get_rect();
+	creatures = new t_creature_select_window(rect.top_left(), false, this);
+	for (i = 0; i < t_creature_array::k_size; i++)
+	{
+		if (m_losses[!winner][i].get_number() != 0)
+			creatures->add(&m_losses[!winner][i], true, true);
+	}
+	layer = m_bitmaps->find("cut_scene_frame");
+	new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+}
+
+// Dead in retail (never used): the sounds.
+DATA(0x00ab90e0)
+static t_sound_cache k_win_sound("combat.win");
+DATA(0x00ab90d8)
+static t_sound_cache k_lose_sound("combat.lose");
+DATA(0x00ab90c0)
+static t_external_string const k_text_enemy_surrenders("enemy_surrenders.combat");
+DATA(0x00ab90a8)
+static t_external_string const k_text_enemy_retreats("enemy_retreats.combat");
+DATA(0x00ab9090)
+static t_external_string const k_text_enemy_captures_town("enemy_captures_town.combat");
+DATA(0x00ab9078)
+static t_external_string const k_text_enemy_heroes_gate("enemy_heroes_gate.combat");
+DATA(0x00ab9060)
+static t_external_string const k_text_player_won_battle("player_won_battle.combat");
+DATA(0x00ab9048)
+static t_external_string const k_text_player_surrenders("player_surrenders.combat");
+DATA(0x00ab9030)
+static t_external_string const k_text_player_retreats("player_retreats.combat");
+DATA(0x00ab9018)
+static t_external_string const k_text_one_hero_retreats("one_hero_retreats.combat");
+DATA(0x00ab9000)
+static t_external_string const k_text_player_loses_battle("player_loses_battle.combat");
+DATA(0x00ab8fe8)
+static t_external_string const k_text_player_heroes_gate("player_heroes_gate.combat");
+DATA(0x00ab8fd0)
+static t_external_string const k_text_both_died("both_died.combat");
+DATA(0x00ab8fb8)
+static t_external_string const k_text_victorious("victorious.combat");
+DATA(0x00ab8fa0)
+static t_external_string const k_text_defeated("defeated.combat");
+DATA(0x00ab8f88)
+static t_external_string const k_text_creatures_lost_victor("creatures_lost_victor.combat");
+DATA(0x00ab8f70)
+static t_external_string const k_text_creatures_lost_loser("creatures_lost_loser.combat");
+
+// Retail bug: the text for an enemy who surrenders is that for one who retreats, k_text_enemy_surrenders is never used.
+VA(0x006ac080, 0xa18)
+void t_combat_results_dialog::create_text(t_combat_escape_data const& escape_data)
+{
+	std::string               text;
+	std::string               victor_text;
+	t_screen_rect             rect = m_bitmaps->find("cut_scene")->get_rect();
+	bool                      won = m_is_defender ? m_result >= k_combat_result_0 && defender_won(m_result) : attacker_won(m_result);
+	std::string               town_name;
+	t_combat_cinematic_result cinematic;
+
+	victor_text = k_text_victorious;
+	switch (m_result)
+	{
+		case k_combat_result_1:
+		case k_combat_result_5:
+			if (won)
+			{
+				text = k_text_enemy_retreats;
+				cinematic = k_cinematic_win_battle;
+			}
+			else
+			{
+				text = format_hero_list(*m_armies[m_is_defender], k_text_one_hero_retreats, k_text_player_retreats);
+				town_name = escape_data.town_names[m_is_defender];
+				text = replace_keywords(text, "%town_name", town_name);
+				cinematic = k_cinematic_retreat;
+			}
+			break;
+
+		case k_combat_result_3:
+		case k_combat_result_7:
+			if (won)
+			{
+				text = k_text_enemy_heroes_gate;
+				cinematic = k_cinematic_win_battle;
+			}
+			else
+			{
+				text = format_hero_list(*m_armies[m_is_defender], k_text_player_heroes_gate, k_text_player_heroes_gate);
+				town_name = escape_data.town_names[4 + m_is_defender];
+				text = replace_keywords(text, "%town_name", town_name);
+				cinematic = k_cinematic_town_portal;
+			}
+			break;
+
+		case k_combat_result_2:
+		case k_combat_result_6:
+			if (won)
+			{
+				text = k_text_enemy_retreats;
+				cinematic = k_cinematic_win_battle;
+			}
+			else
+			{
+				town_name = escape_data.town_names[2 + m_is_defender];
+				text = replace_keywords(k_text_player_surrenders, "%town_name", town_name);
+				cinematic = k_cinematic_surrender;
+			}
+			break;
+
+		case k_combat_result_0:
+		case k_combat_result_4:
+			if (won)
+			{
+				text = k_text_player_won_battle;
+				cinematic = k_cinematic_win_battle;
+			}
+			else
+			{
+				text = k_text_player_loses_battle;
+				cinematic = k_cinematic_lose_battle;
+			}
+			break;
+
+		case k_combat_result_both_lost:
+			text = k_text_both_died;
+			victor_text = k_text_defeated;
+			cinematic = k_cinematic_both_lost;
+			break;
+
+		default:
+			return;
+	}
+	if (m_in_town)
+	{
+		if (attacker_won(m_result))
+			cinematic = k_cinematic_capture_town;
+		else
+			cinematic = k_cinematic_defend_town;
+	}
+	add_text(text, "combat_results_text", 20, true, true);
+	add_text(victor_text, "victor", 1, false, false);
+	add_text(k_text_defeated, "defeated", 1, false, false);
+	add_text(k_text_creatures_lost_victor, "victor_losses", 1, false, false);
+	add_text(k_text_creatures_lost_loser, "defeated_losses", 1, false, false);
+	play_combat_results_bink_file(cinematic, this, rect.top_left(), true);
+}
+
+VA(0x006acaa0, 0x1ae)
+static std::string format_hero_list(t_creature_array const& army, std::string const& single, std::string const& several)
+{
+	t_hero_keyword_replacer replacer;
+	int                     count = 0;
+
+	for (int i = 0; i < t_creature_array::k_size; i++)
+	{
+		t_hero const* hero = army[i].get_hero();
+
+		if (hero != 0)
+		{
+			replacer.add_hero(hero);
+			count++;
+		}
+	}
+	if (count == 0)
+		return replace_keywords(single, "%hero_name", k_text_the_army);
+	if (count == 1)
+		return replacer(single);
+	return replacer(several);
+}
+
+DATA(0x00ab8f58)
+static t_external_string const k_text_title("combat_results_title.combat");
+
+VA(0x006acd60, 0x369)
+void t_combat_results_dialog::initialize(t_combat_escape_data const& escape_data)
+{
+	t_bitmap_layer* layer;
+	t_screen_rect   rect;
+
+	m_bitmaps = k_bitmaps.get();
+	m_creature_bitmaps = k_creature_select_bitmaps.get();
+	layer = m_bitmaps->find("background");
+	rect = layer->get_rect();
+	set_bitmap(layer, false);
+	rect += t_screen_point((get_parent()->get_width() - rect.width()) / 2, (get_parent()->get_height() - rect.height()) / 2);
+	move(rect, true);
+	set_drop_shadow(true);
+
+	std::string text;
+
+	rect = m_bitmaps->find("title")->get_rect();
+	m_title = new t_text_window(get_font(rect.height()), rect, this, k_text_title, t_pixel_24(0, 0, 0), false, false);
+	m_title->set_justification(k_justify_center);
+	m_title->set_center_vertical(true);
+	m_title->set_drop_shadow(true, t_pixel_24(200, 200, 200));
+	create_text(escape_data);
+	create_icons();
+	create_buttons();
+}
+
+void t_combat_results_dialog::ok_clicked(t_button* button)
+{
+	close(true);
+}

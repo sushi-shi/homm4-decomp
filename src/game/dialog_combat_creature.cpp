@@ -1,0 +1,451 @@
+// The popup with everything about a creature in a battle: its portrait, its numbers and the spells on it.
+#include "precompiled.h"
+
+#include "dialog_combat_creature.h"
+
+#include <string>
+#include <vector>
+
+#include "battlefield.h"
+#include "bitmap_group_cache.h"
+#include "bitmap_layer.h"
+#include "bitmap_layer_cache_window.h"
+#include "bitmap_layer_window.h"
+#include "button.h"
+#include "button_cache.h"
+#include "combat_creature.h"
+#include "creature.h"
+#include "creature_stack.h"
+#include "creature_traits.h"
+#include "enum_operators.h"
+#include "external_string.h"
+#include "format_string.h"
+#include "handler.h"
+#include "hero.h"
+#include "interface_help.h"
+#include "key_code.h"
+#include "keyword_replacer.h"
+#include "luck_icon_window.h"
+#include "morale_icon_window.h"
+#include "scrollbar.h"
+#include "spell_icon_window.h"
+#include "spell_properties.h"
+#include "standard_fonts.h"
+#include "town_properties.h"
+#include "va.h"
+
+extern t_external_string const k_text_class_level;
+extern t_external_string const k_text_infinity_abbreviation;
+extern t_external_string const k_text_not_applicable;
+extern t_external_string const k_text_shots;
+
+DATA(0x00ab8e20)
+static t_bitmap_group_cache const k_bitmaps("dialog.combat.creature");
+// Dead in retail (never used): the words that once stood beside the numbers.
+DATA(0x00ab8e08)
+static t_external_string const k_text_melee("melee.dialog");
+DATA(0x00ab8df0)
+static t_external_string const k_text_ranged("Ranged.dialog");
+DATA(0x00ab8dd8)
+static t_external_string const k_text_wounds("Wounds.dialog");
+DATA(0x00ab8dc0)
+static t_external_string const k_text_melee_defense("melee_defense.dialog");
+DATA(0x00ab8da8)
+static t_external_string const k_text_ranged_defense("Ranged_defense.dialog");
+
+t_window* t_dialog_combat_creature::create_bitmap(char const* name)
+{
+	t_bitmap_layer* layer = m_bitmaps->find(name);
+
+	return new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+}
+
+VA(0x006a2940, 0x982)
+t_dialog_combat_creature::t_dialog_combat_creature(t_combat_creature const* creature, t_counted_ptr<t_battlefield> battlefield,
+                                                   t_screen_point const& point, t_window* parent, t_screen_rect const& area)
+	: t_popup_window(k_invisible, parent), m_battlefield(battlefield)
+{
+	t_screen_rect rect;
+
+	m_bitmaps = k_bitmaps.get();
+	rect = m_bitmaps->get_rect();
+	rect += t_screen_point((area.right - rect.right) / 3, (area.bottom - rect.bottom) / 2);
+	init(rect);
+	m_background = create_bitmap("background");
+	m_origin = m_bitmaps->find("background")->get_rect().top_left();
+	create_bitmap("top");
+	create_bitmap("left");
+	create_bitmap("right");
+	create_bitmap("bottom");
+
+	t_cached_ptr<t_bitmap_layer> portrait;
+	t_bitmap_layer*              layer;
+
+	rect = m_bitmaps->find("portrait")->get_rect() - m_origin;
+	portrait = creature->get_portrait(82, false);
+	new t_bitmap_layer_cache_window(portrait, rect.top_left(), m_background, true);
+	layer = m_bitmaps->find("portrait_ring");
+	new t_bitmap_layer_window(layer, -m_origin, m_background, true);
+	create_stats_icons();
+	create_stats_text(creature);
+	create_spells(creature);
+
+	t_help_block const& help = get_help_block("shared");
+
+	rect = m_bitmaps->find("ok_button")->get_rect() - m_origin;
+
+	t_button*              button = new t_button(g_ok_button.get(), rect.top_left(), this, "");
+	t_handler_1<t_button*> handler;
+
+	handler = bound_handler(*this, &t_dialog_combat_creature::close_click);
+	button->set_click_handler(handler);
+	set_help(button, help, "ok");
+	button->add_hotkey(t_key_event(k_key_enter, 0));
+}
+
+VA(0x006a3490, 0x1bcd)
+void t_dialog_combat_creature::create_stats_icons()
+{
+	t_screen_rect       rect;
+	t_help_block const& shared_help = get_help_block("shared");
+	t_help_block const& army_help = get_help_block("army_screen");
+	t_help_block const& creature_help = get_help_block("combat_creature");
+	t_bitmap_layer*     value_background = m_bitmaps->find("value_background");
+	t_bitmap_layer*     layer = m_bitmaps->find("shots");
+	t_screen_point      origin = -layer->get_rect().top_left();
+	t_screen_point      position;
+	t_window*           window;
+
+	layer = m_bitmaps->find("damage");
+	position = layer->get_rect().top_left();
+	window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	set_help(window, shared_help, "damage");
+	new t_bitmap_layer_window(value_background, position + origin, this, true);
+	layer = m_bitmaps->find("melee_attack");
+	position = layer->get_rect().top_left();
+	window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	set_help(window, army_help, "melee_attack");
+	new t_bitmap_layer_window(value_background, position + origin, this, true);
+	layer = m_bitmaps->find("melee_defense");
+	position = layer->get_rect().top_left();
+	window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	set_help(window, army_help, "melee_defense");
+	new t_bitmap_layer_window(value_background, position + origin, this, true);
+	layer = m_bitmaps->find("hit_points");
+	position = layer->get_rect().top_left();
+	window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	set_help(window, shared_help, "hit_points");
+	new t_bitmap_layer_window(value_background, position + origin, this, true);
+	layer = m_bitmaps->find("hits_left");
+	position = layer->get_rect().top_left();
+	window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	set_help(window, shared_help, "hits_left");
+	new t_bitmap_layer_window(value_background, position + origin, this, true);
+	rect = m_bitmaps->find("morale")->get_rect();
+	m_morale_icon = new t_morale_icon_window(rect, this);
+	new t_bitmap_layer_window(value_background, rect.top_left() + origin, this, true);
+	rect = m_bitmaps->find("luck")->get_rect();
+	m_luck_icon = new t_luck_icon_window(rect, this);
+	new t_bitmap_layer_window(value_background, rect.top_left() + origin, this, true);
+	layer = m_bitmaps->find("ranged_attack");
+	position = layer->get_rect().top_left();
+	window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	set_help(window, army_help, "ranged_attack");
+	new t_bitmap_layer_window(value_background, position + origin, this, true);
+	layer = m_bitmaps->find("ranged_defense");
+	position = layer->get_rect().top_left();
+	window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	set_help(window, army_help, "ranged_defense");
+	new t_bitmap_layer_window(value_background, position + origin, this, true);
+	layer = m_bitmaps->find("shots");
+	position = layer->get_rect().top_left();
+	window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	set_help(window, shared_help, "shots");
+	new t_bitmap_layer_window(value_background, position + origin, this, true);
+	layer = m_bitmaps->find("spell_points");
+	position = layer->get_rect().top_left();
+	window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	set_help(window, shared_help, "spell_points");
+	new t_bitmap_layer_window(value_background, position + origin, this, true);
+	layer = m_bitmaps->find("movement");
+	position = layer->get_rect().top_left();
+	window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	set_help(window, shared_help, "movement");
+	new t_bitmap_layer_window(value_background, position + origin, this, true);
+	layer = m_bitmaps->find("speed");
+	position = layer->get_rect().top_left();
+	window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	set_help(window, shared_help, "speed");
+	new t_bitmap_layer_window(value_background, position + origin, this, true);
+	window = create_bitmap("curse_icon");
+	set_help(window, creature_help, "cursed_spells");
+	window = create_bitmap("bless_icon");
+	set_help(window, creature_help, "blessed_spells");
+	for (int i = 0; i < k_skill_count; i++)
+	{
+		rect = t_screen_rect(0, 0, 52, 52);
+		rect += m_bitmaps->find(format_string("skill_%i", i + 1))->get_rect().top_left();
+		m_skill_icons[i] = new t_skill_icon(rect, this);
+	}
+	create_bitmap("abilities_frame");
+}
+
+VA(0x006a5060, 0x16e1)
+void t_dialog_combat_creature::create_stats_text(t_combat_creature const* creature)
+{
+	std::string       text;
+	t_creature_stack* stack = creature->get_creature_stack();
+
+	text = capitalize_words(creature->get_name(false, -1));
+
+	t_hero const* hero = creature->get_const_hero();
+
+	if (hero != 0)
+	{
+		create_text_window("name", text, 0, k_justify_center, "");
+		text = replace_keywords(k_text_class_level, "%level", format_string("%i", hero->get_level()));
+		create_text_window("level", text, 0, k_justify_center, "");
+		text = hero->get_class_name();
+		create_text_window("class", text, 0, k_justify_center, hero->get_class_description());
+	}
+	else
+	{
+		text = format_string("%i ", creature->get_number()) + text;
+		create_text_window("name", text, 0, k_justify_center, "");
+		text = get_alignment_name(creature->get_alignment());
+		create_text_window("alignment", text, 0, k_justify_center, "");
+	}
+
+	int base_hit_points = stack->get_hit_points();
+	int hit_points = creature->get_hit_points();
+
+	if (creature->is_active(k_spell_celestial_armor))
+		hit_points += creature->get_effect_power(k_spell_celestial_armor);
+	if (creature->is_active(k_spell_life_drain))
+		hit_points += creature->get_effect_power(k_spell_life_drain);
+
+	int percentage = (hit_points - base_hit_points) * 100 / base_hit_points;
+
+	text = format_string("%i", hit_points);
+	if (percentage != 0)
+		text += format_string(" (%+i%%)", percentage);
+	create_text_window("hit_points_value", text, 0, k_justify_center, "");
+	text = format_string("%i", creature->get_remaining_hitpoints());
+	create_text_window("wounds_value", text, 0, k_justify_center, "");
+
+	float melee_attack = creature->get_offense(false);
+	float ranged_attack = creature->get_offense(true);
+	int   low_damage = creature->get_damage_low();
+	int   high_damage = creature->get_damage_high();
+	int   bonus = 0;
+
+	if (creature->is_active(k_spell_firebreathing))
+		bonus = creature->get_effect_power(k_spell_firebreathing);
+	text = format_string("%i", static_cast<int>(melee_attack * 10.0f + 0.5f));
+	if (bonus != 0)
+		text += format_string(" (%+i)", bonus);
+	create_text_window("melee_attack_value", text, 0, k_justify_center, "");
+	if (low_damage < 1)
+		low_damage = 1;
+	if (high_damage < 1)
+		high_damage = 1;
+	text = format_string("%i-%i", low_damage, high_damage);
+	create_text_window("damage_value", text, 16, k_justify_center, "");
+	if (creature->has_ability(k_ability_ranged))
+	{
+		std::string shots;
+
+		if (creature->has_ability(k_ability_unlimited_shots))
+			shots = k_text_infinity_abbreviation;
+		else
+		{
+			shots = format_string(" %i ", creature->get_shots());
+			shots += k_text_shots;
+		}
+		text = format_string("%i", static_cast<int>(ranged_attack * 10.0f + 0.5f));
+		create_text_window("ranged_attack_value", text, 0, k_justify_center, "");
+		create_text_window("shots_value", shots, 0, k_justify_center, "");
+	}
+	else
+	{
+		create_text_window("ranged_attack_value", k_text_not_applicable, 16, k_justify_center, "");
+		create_text_window("shots_value", k_text_not_applicable, 16, k_justify_center, "");
+	}
+
+	float melee_defense = creature->get_defense(false);
+	float ranged_defense = creature->get_defense(true);
+
+	text = format_string("%i", static_cast<int>(melee_defense * 10.0f + 0.5f));
+	create_text_window("melee_defense_value", text, 0, k_justify_center, "");
+	text = format_string("%i", static_cast<int>(ranged_defense * 10.0f + 0.5f));
+	create_text_window("ranged_defense_value", text, 0, k_justify_center, "");
+
+	int movement = creature->get_combat_movement() / 300;
+
+	bonus = movement - stack->get_combat_movement() / 300;
+	text = format_string("%i", movement);
+	if (bonus != 0)
+		text += format_string(" (%+i)", bonus);
+	create_text_window("movement_value", text, 0, k_justify_center, "");
+
+	int speed = creature->get_speed();
+
+	bonus = speed - creature->get_creature_stack()->get_speed();
+	if (bonus != 0)
+		text = format_string("%i (%+i)", speed, bonus);
+	else
+		text = format_string("%i", speed);
+	create_text_window("speed_value", text, 0, k_justify_center, "");
+	text = format_string("%i", creature->get_spell_points());
+	create_text_window("spell_points_value", text, 0, k_justify_center, "");
+
+	int morale = creature->get_morale();
+
+	if (morale == 0)
+		text = "0";
+	else
+		text = format_string("%+i", morale);
+	create_text_window("morale_text", text, 0, k_justify_center, "");
+
+	int luck = creature->get_luck();
+
+	if (luck == 0)
+		text = "0";
+	else
+		text = format_string("%+i", luck);
+	create_text_window("luck_text", text, 0, k_justify_center, "");
+	if (hero != 0)
+	{
+		std::vector<t_skill> skills = hero->get_skills();
+		int                  count = skills.size();
+
+		if (count > k_skill_count)
+			count = k_skill_count;
+		for (int i = 0; i < count; i++)
+			m_skill_icons[i]->set_skill(skills[i]);
+	}
+	else
+	{
+		std::vector<t_creature_ability> abilities = stack->get_const_creature()->get_traits().ability_list;
+
+		for (int i = 0; i < abilities.size(); i++)
+			m_skill_icons[i]->set_ability(abilities[i]);
+	}
+}
+
+VA(0x006a6750, 0x17)
+void t_dialog_combat_creature::on_close()
+{
+	m_battlefield->creature_dialog_closed();
+	t_popup_window::on_close();
+}
+
+void t_dialog_combat_creature::close_click(t_button* button)
+{
+	close(true);
+}
+
+VA(0x006a6770, 0x98)
+void t_dialog_combat_creature::show_cursed_spells(t_scrollbar* scrollbar, int row)
+{
+	int first = row * k_spell_icon_count;
+	int i;
+
+	for (i = 0; i < k_spell_icon_count && i + first < m_cursed_spells.size(); i++)
+		m_cursed_icons[i]->set_spell(m_cursed_spells[i + first]);
+	for (; i < k_spell_icon_count; i++)
+		m_cursed_icons[i]->set_spell(k_spell_none);
+}
+
+VA(0x006a6810, 0x98)
+void t_dialog_combat_creature::show_blessed_spells(t_scrollbar* scrollbar, int row)
+{
+	int first = row * k_spell_icon_count;
+	int i;
+
+	for (i = 0; i < k_spell_icon_count && i + first < m_blessed_spells.size(); i++)
+		m_blessed_icons[i]->set_spell(m_blessed_spells[i + first]);
+	for (; i < k_spell_icon_count; i++)
+		m_blessed_icons[i]->set_spell(k_spell_none);
+}
+
+VA(0x006a68b0, 0x762)
+void t_dialog_combat_creature::create_spells(t_combat_creature const* creature)
+{
+	t_screen_rect rect;
+	std::string   name;
+	t_spell       spell;
+	int           i;
+
+	m_cursed_spells.clear();
+	for (spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
+	{
+		if (creature->is_active(spell) && is_curse(spell))
+			m_cursed_spells.push_back(spell);
+	}
+	for (i = 0; i < m_cursed_spells.size() && i < k_spell_icon_count; i++)
+	{
+		name = format_string("curse_spell_%i", i + 1);
+		rect = m_bitmaps->find(name)->get_rect() - m_origin;
+		m_cursed_icons[i] = new t_spell_icon_window(m_cursed_spells[i], rect, m_background);
+	}
+	for (; i < k_spell_icon_count; i++)
+		m_cursed_icons[i] = 0;
+	if (m_cursed_spells.size() > k_spell_icon_count)
+	{
+		t_handler_2<t_scrollbar*, int> handler;
+		t_scrollbar*                   scrollbar;
+
+		rect = m_bitmaps->find("curse_scrollbar")->get_rect() - m_origin;
+		scrollbar = new t_scrollbar(rect.top_left(), rect.height(), m_background, 0,
+		                            (m_cursed_spells.size() - 1) / k_spell_icon_count, true);
+		handler = bound_handler(*this, &t_dialog_combat_creature::show_cursed_spells);
+		scrollbar->set_handler(handler);
+	}
+
+	m_blessed_spells.clear();
+	if (creature->get_guardian_robe() > 0)
+		m_blessed_spells.push_back(k_spell_robe_of_the_guardian);
+	for (spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
+	{
+		if (creature->is_active(spell) && is_blessing(spell))
+			m_blessed_spells.push_back(spell);
+	}
+	for (i = 0; i < m_blessed_spells.size() && i < k_spell_icon_count; i++)
+	{
+		name = format_string("blessing_spell_%i", i + 1);
+		rect = m_bitmaps->find(name)->get_rect() - m_origin;
+		m_blessed_icons[i] = new t_spell_icon_window(m_blessed_spells[i], rect, m_background);
+	}
+	for (; i < k_spell_icon_count; i++)
+		m_blessed_icons[i] = 0;
+	if (m_blessed_spells.size() > k_spell_icon_count)
+	{
+		t_handler_2<t_scrollbar*, int> handler;
+		t_scrollbar*                   scrollbar;
+
+		rect = m_bitmaps->find("blessing_scrollbar")->get_rect() - m_origin;
+		scrollbar = new t_scrollbar(rect.top_left(), rect.height(), m_background, 0,
+		                            (m_blessed_spells.size() - 1) / k_spell_icon_count, true);
+		handler = bound_handler(*this, &t_dialog_combat_creature::show_blessed_spells);
+		scrollbar->set_handler(handler);
+	}
+}
+
+VA(0x006a7020, 0x2e8)
+void t_dialog_combat_creature::create_text_window(char const* name, std::string const& text, int height,
+                                                  t_justification justification, std::string const& help)
+{
+	t_screen_rect rect;
+
+	rect = m_bitmaps->find(name)->get_rect();
+	if (height == 0)
+		height = rect.height();
+
+	t_text_window* window = new t_text_window(get_font(height), rect, this, text, t_pixel_24(0, 0, 0), false, false);
+
+	window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
+	window->set_justification(justification);
+	window->set_center_vertical(true);
+	window->set_right_click_text(help);
+}

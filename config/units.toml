@@ -1673,3 +1673,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "adventure_object"
 source = "src/game/adventure_object.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adventure_object_memory_cache"
+source = "src/game/adventure_object_memory_cache.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

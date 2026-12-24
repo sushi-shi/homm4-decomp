@@ -46,4 +46,9 @@ enum t_dialog_sound_type
 t_cached_ptr<t_sound> get_dialog_sound(t_dialog_sound_type type);
 void                  handle_adventure_sound_minimization(bool minimized);
 
+class t_adventure_object;
+
+// Ends the sound that the object plays as long as it is near.
+void stop_owner_sound(t_adventure_object const* object);
+
 #endif

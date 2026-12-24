@@ -10,6 +10,7 @@
 #include "adventure_map.h"
 #include "adventure_map_window.h"
 #include "adventure_path_finder.h"
+#include "adventure_sounds.h"
 #include "army.h"
 #include "army_array.h"
 #include "creature_array.h"
@@ -71,6 +72,7 @@ t_adventure_object::t_adventure_object()
 VA(0x004f9490, 0x9f)
 t_adventure_object::~t_adventure_object()
 {
+	stop_owner_sound(this);
 }
 
 VA(0x004f9530, 0x14)

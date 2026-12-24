@@ -41,6 +41,7 @@
 #include "uncopyable.h"
 #include "vector_set.h"
 
+class t_adventure_object_cache_manager;
 class t_visibility_point;
 class t_adventure_ai;
 class t_adventure_frame;
@@ -144,6 +145,8 @@ public:
 	                   bool is_multi_scenario, bool can_choose_position, t_progress_handler* handler, t_player_setup const* setups,
 	                   t_difficulty difficulty, int unknown_9f8, t_counted_ptr<t_carryover_data> carryover_data,
 	                   bool guards_can_move, bool unknown_618);
+	t_adventure_object*               get_adventure_object_with_gid(unsigned int const& global_id);
+	t_adventure_object_cache_manager* get_cache_manager();
 	unsigned int    get_new_global_id()
 	{
 		return m_global_id_factory.get_new_id();

@@ -727,7 +727,7 @@ static bool increase_existing_skills(t_hero const& hero, std::vector<t_skill>& c
 		if (!available[primary_skill])
 			skills.erase(skills.begin() + i);
 	}
-	assert(skills.size() > 0);
+	assert(!skills.empty());
 	skill = skills[random(skills.size())];
 	chosen[skill.type] = true;
 	choices.push_back(skill);
@@ -2631,6 +2631,24 @@ int t_hero::get_magic_resistance(int percentage, t_spell spell) const
 	return result + (100 - result) * percentage / 100;
 }
 
+namespace
+{
+template <class t_bonus>
+void subtract_temporary_bonuses(int (&bonuses)[k_stat_count], std::vector<t_bonus> const& temporary_bonuses)
+{
+	std::vector<t_bonus>::const_iterator end = temporary_bonuses.end();
+	std::vector<t_bonus>::const_iterator bonus = temporary_bonuses.begin();
+
+	for (; bonus != end; ++bonus)
+	{
+		t_stat_type stat = bonus->stat;
+
+		assert(stat >= 0 && stat < k_stat_count);
+		bonuses[stat] -= bonus->amount;
+	}
+}
+} // namespace
+
 // The bonuses that end do not come along.
 VA(0x007338c0, 0x2b3)
 void t_hero::store(t_hero_carryover_data& data) const
@@ -2651,27 +2669,21 @@ void t_hero::store(t_hero_carryover_data& data) const
 	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_count; enum_incr(slot))
 		data.set_artifact(slot, m_artifacts[slot]);
 
-	std::vector<t_artifact> backpack;
 	int                     count = get_backpack_count();
+	std::vector<t_artifact> backpack;
 
 	backpack.reserve(count);
 	for (i = 0; i < count; i++)
 		backpack.push_back(get_backpack_slot(i));
 	data.set_backpack(backpack);
-	for (i = 0; i < k_skill_type_count; i++)
-		data.set_mastery(t_skill_type(i), m_skills[i]);
+	for (t_skill_type skill = t_skill_type(0); skill < k_skill_type_count; enum_incr(skill))
+		data.set_mastery(skill, m_skills[skill]);
 
 	int bonuses[k_stat_count];
 
 	std::copy(m_bonuses, m_bonuses + k_stat_count, bonuses);
-
-	std::vector<t_temporary_bonus>::const_iterator temporary;
-	std::vector<t_timed_bonus>::const_iterator     timed;
-
-	for (temporary = m_temporary_bonuses.begin(); temporary != m_temporary_bonuses.end(); ++temporary)
-		bonuses[temporary->stat] -= temporary->amount;
-	for (timed = m_timed_bonuses.begin(); timed != m_timed_bonuses.end(); ++timed)
-		bonuses[timed->stat] -= timed->amount;
+	subtract_temporary_bonuses(bonuses, m_temporary_bonuses);
+	subtract_temporary_bonuses(bonuses, m_timed_bonuses);
 	data.set_bonuses(bonuses);
 }
 

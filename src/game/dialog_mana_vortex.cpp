@@ -23,7 +23,6 @@
 
 static int const k_ring_row_height = 72;
 
-extern t_bitmap_group_cache k_stat_icons_82;
 
 t_bitmap_group_cache k_mana_vortex_bitmaps("dialog.mana_vortex");
 

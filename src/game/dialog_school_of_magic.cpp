@@ -26,9 +26,6 @@
 
 #include "va.h"
 
-extern t_button_cache const    k_learn_button;
-
-static int const k_maximum_primary_skills = 5;
 static int const k_price = 2000;
 
 DATA(0x00ab9cb8)
@@ -195,7 +192,7 @@ void t_dialog_school_of_magic::choose_skill(t_button* button, int index)
 			m_hero_window->set_help_text(i, m_object->get_text("help.already_knows"));
 			continue;
 		}
-		if (hero->get_primary_skill_count() < k_maximum_primary_skills)
+		if (hero->get_primary_skill_count() < k_primary_skill_limit)
 		{
 			m_hero_window->enable(i, true);
 			m_hero_window->set_help_text(i, hero->get_name(false, -1));

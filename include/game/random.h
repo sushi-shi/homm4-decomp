@@ -57,28 +57,28 @@ public:
 
 	t_material operator()(t_material count)
 	{
-		return (t_material)((*this)() % count);
+		return t_material((*this)() % count);
 	}
 	t_material operator()(int minimum, t_material maximum)
 	{
-		return (t_material)((*this)() % (maximum - minimum + 1) + minimum);
+		return t_material((*this)() % (maximum - minimum + 1) + minimum);
 	}
 	t_town_type operator()(t_town_type count)
 	{
-		return (t_town_type)((*this)() % count);
+		return t_town_type((*this)() % count);
 	}
 	t_hero_class operator()(t_hero_class count)
 	{
-		return (t_hero_class)((*this)() % count);
+		return t_hero_class((*this)() % count);
 	}
 	t_player_color operator()(t_player_color count)
 	{
-		return (t_player_color)((*this)() % count);
+		return t_player_color((*this)() % count);
 	}
 	// Both limits are possible results.
 	t_town_building operator()(int minimum, t_town_building maximum)
 	{
-		return (t_town_building)((*this)() % (maximum - minimum + 1) + minimum);
+		return t_town_building((*this)() % (maximum - minimum + 1) + minimum);
 	}
 
 private:

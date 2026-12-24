@@ -41,7 +41,7 @@ struct t_level_map_point_2d : public t_map_point_2d
 
 inline bool operator==(t_level_map_point_2d const& left, t_level_map_point_2d const& right)
 {
-	return (t_map_point_2d const&)left == right && left.level == right.level;
+	return static_cast<t_map_point_2d const&>(left) == right && left.level == right.level;
 }
 
 namespace std

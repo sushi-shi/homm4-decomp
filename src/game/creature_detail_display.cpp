@@ -2,6 +2,7 @@
 
 #include "creature_detail_display.h"
 
+#include "basic_dialog.h"
 #include "bitmap_layer.h"
 #include "bitmap_layer_window.h"
 #include "creature.h"
@@ -23,10 +24,6 @@
 
 #include <algorithm>
 #include <vector>
-
-extern t_external_string const k_text_damage;
-extern t_external_string const k_text_hit_points;
-extern t_external_string const k_text_spell_points;
 
 DATA(0x00ab0bf0)
 extern t_external_string const k_text_hero_level("hero_level.dialog");

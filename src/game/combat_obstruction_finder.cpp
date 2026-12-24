@@ -9,7 +9,6 @@
 #include "direction.h"
 #include "va.h"
 
-int const k_tile_height = 16;
 int const k_large_footprint_size = 7;
 int const k_wall_row = 54;
 
@@ -68,7 +67,7 @@ void t_combat_obstruction_finder::initialize()
 	blockage.is_tower = false;
 	blockage.is_wall = false;
 
-	t_combat_path_blockage_map blockage_map(battlefield.get_size(), k_tile_height, k_battlefield_size, blockage);
+	t_combat_path_blockage_map blockage_map(battlefield.get_size(), k_combat_tile_height, k_battlefield_size, blockage);
 
 	blockage_map.mark_obstacles(battlefield);
 	clear_map(battlefield, blockage_map, footprint);

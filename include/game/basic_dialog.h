@@ -20,8 +20,10 @@
 #include <string>
 
 class t_artifact;
+class t_bitmap_group_cache;
 class t_creature_array;
 class t_creature_stack;
+class t_external_string;
 class t_hero;
 class t_material_array;
 struct t_skill;
@@ -100,5 +102,10 @@ protected:
 	t_counted_ptr<t_window_background>        m_text_background;
 	t_counted_ptr<t_text_window>              m_text;
 };
+
+extern t_bitmap_group_cache    k_stat_icons_82;
+extern t_external_string const k_text_damage;
+extern t_external_string const k_text_hit_points;
+extern t_external_string const k_text_spell_points;
 
 #endif

@@ -30,7 +30,6 @@
 
 namespace
 {
-	int const k_primary_skill_limit = 5;
 	int const k_witch_hut_subtype = 6;
 	int const k_beastmaster_hut_subtype = 7;
 	int const k_version = 1;

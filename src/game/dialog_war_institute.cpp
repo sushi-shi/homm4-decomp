@@ -23,8 +23,6 @@
 
 #include "va.h"
 
-extern t_button_cache const    k_learn_button;
-
 static int const k_price = 2000;
 
 DATA(0x00aba3c8)

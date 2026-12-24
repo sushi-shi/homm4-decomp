@@ -1758,7 +1758,7 @@ void t_battlefield::add_text(t_abstract_combat_object& object, std::string const
 	int             duration = 300000 / get_combat_animation_speed();
 	t_timed_window* window = new t_timed_window(point, m_window, duration, drift, 100);
 	t_text_window*  text_window
-		= new t_text_window(get_font(int(get_battlefield_view_size(m_view_size).size.x * (40.0 / k_battlefield_width))),
+		= new t_text_window(get_font(int(get_model_scale() * 40.0)),
 	                        t_screen_point(0, 0), window, text, color);
 
 	text_window->set_drop_shadow(true, t_pixel_24(0, 0, 0));

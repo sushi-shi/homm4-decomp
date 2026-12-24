@@ -5369,8 +5369,8 @@ bool t_adventure_map::record_remove_event(t_adventure_object* object)
 		event = new t_adventure_event_remove(object, position);
 	else
 	{
-		t_counted_ptr<t_memory_buffer_counted> const& state
-			= m_object_caches->get_memory_cache(object)->get_data_buffer();
+		t_adventure_object_memory_cache*              cache = m_object_caches->get_memory_cache(object);
+		t_counted_ptr<t_memory_buffer_counted> const& state = cache->get_data_buffer();
 
 		if (!state)
 			return false;
@@ -5558,19 +5558,23 @@ void t_adventure_map::update_event_buffer()
 			first_tick = (*i)->get_last_event_tick();
 	}
 
+	std::list<t_counted_ptr<t_adventure_event_base> >::iterator event;
 	std::list<t_counted_ptr<t_adventure_event_base> >::iterator first = m_events.begin();
+
+	event = first;
+
 	std::list<t_counted_ptr<t_adventure_event_base> >::iterator last = m_events.end();
-	std::list<t_counted_ptr<t_adventure_event_base> >::iterator event = first;
 
 	if (event != m_events.end() && (*event)->get_event_tick() >= first_tick)
 		return;
-	for (; event != m_events.end(); event++)
+	while (event != m_events.end())
 	{
 		if ((*event)->get_event_tick() >= first_tick)
 		{
 			last = event;
 			break;
 		}
+		event++;
 	}
 	m_events.erase(first, last);
 }
@@ -5926,10 +5930,14 @@ int t_adventure_map::get_next_player() const
 {
 	int number = m_current_player;
 
-	do
+	while (true)
 	{
 		number = (number + 1) % m_players.size();
-	} while (m_players[number]->is_eliminated() && number != m_current_player);
+		if (!m_players[number]->is_eliminated())
+			break;
+		if (number == m_current_player)
+			break;
+	}
 	return number;
 }
 

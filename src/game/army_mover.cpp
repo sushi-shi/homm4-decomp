@@ -197,7 +197,7 @@ void t_army_mover::initialize(t_adventure_map_window* window, t_army* army, bool
 					}
 					if (builds_ship)
 					{
-						t_army* ship = new t_army(m_army->get_leader().get_alignment());
+						t_army* ship = new t_army(army->get_creatures().get_leader().get_alignment());
 
 						ship->set_owner(army->get_owner_number());
 						ship->place(map, ship_point);
@@ -280,12 +280,18 @@ void t_army_mover::prepare_move(int frame)
 	if (action == k_adv_actor_action_prewalk && frame < frame_count)
 		prewalk_length = definition.get_prewalk_length() * (frame_count - frame) / frame_count;
 
-	int walk_count = 0;
-	int walk_distance = 0;
-	int total = 0;
+	int walk_count;
+	int walk_distance;
+	int total;
 	int length;
 
-	if (action != k_adv_actor_action_postwalk)
+	if (action == k_adv_actor_action_postwalk)
+	{
+		walk_count = 0;
+		walk_distance = 0;
+		total = postwalk_length;
+	}
+	else
 	{
 		walk_distance = distance - postwalk_length - prewalk_length;
 		if (action == k_adv_actor_action_walk)
@@ -361,12 +367,12 @@ void t_army_mover::prepare_move(int frame)
 	m_half_distance *= m_steps_left;
 	m_offset = m_army->get_frame_offset() * m_steps_left;
 
-	int frame_delay = m_army->get_frame_delay();
+	unsigned long frame_delay = m_army->get_frame_delay();
 
-	if (m_army->get_owner_number() == map.get_local_player_number())
-		set_delay(frame_delay * 100 / get_army_animation_speed());
-	else
+	if (m_army->get_owner_number() != map.get_local_player_number())
 		set_delay(frame_delay * 100 / get_enemy_animation_speed());
+	else
+		set_delay(frame_delay * 100 / get_army_animation_speed());
 }
 
 VA(0x00544b90, 0x3a)

@@ -1198,7 +1198,7 @@ void t_battlefield::move_object(t_abstract_combat_object& object, t_map_point_3d
 	if (position == object.get_position())
 		return;
 
-	t_map_point_2d old_cell = object.get_position() >> 4;
+	t_map_point_3d old_cell = object.get_position() >> 4;
 	t_map_point_2d new_cell(position.row >> 4, position.column >> 4);
 
 	invalidate(object);
@@ -1288,19 +1288,19 @@ bool t_battlefield::raw_cell_hit_test(t_point_2d<t_rational<int> > const& point,
 	static t_rational<int> const s_cell_height(16);
 	static t_rational<int> const s_half_cell_height = s_cell_height / 2;
 
-	t_screen_point  offset(-k_battlefield_width / 2, (m_map.get_size() * 16 - k_battlefield_height) / 2 - m_base_height);
+	int             offset_y = (m_map.get_size() * 16 - k_battlefield_height) / 2 - m_base_height;
+	int             offset_x = -k_battlefield_width / 2;
+	t_screen_point  offset(offset_x, offset_y);
 	t_rational<int> x = (point.x + offset.x) / s_cell_width;
 	t_rational<int> y = (point.y + offset.y) / s_cell_height;
-	t_map_point_2d  cell;
+	t_map_point_2d  cell(round_down(y - x), round_down(y + x));
 
-	cell.column = round_down(y + x);
-	cell.row = round_down(y - x);
 	if (!m_map.is_valid(t_level_map_point_2d(cell, 0)))
 		return false;
 
 	t_screen_point  corner = convert_map_point_to_screen(cell, 16, k_battlefield_size, m_map.get_size());
-	t_map_point_2d  vertex = cell;
 	t_rational<int> distance(0);
+	t_map_point_2d  vertex = cell;
 	bool            is_left;
 
 	if (point.x >= corner.x)
@@ -1316,11 +1316,13 @@ bool t_battlefield::raw_cell_hit_test(t_point_2d<t_rational<int> > const& point,
 		vertex.row++;
 	}
 
-	int height = m_base_height - get_cell_vertex(vertex).get_height() + corner.y + 8;
+	t_battlefield_cell_vertex const& top = get_cell_vertex(vertex);
+	int                              height = m_base_height - top.get_height() + corner.y + 8;
 
 	while (m_map.is_valid(t_level_map_point_2d(cell, 0)))
 	{
-		int bottom = m_base_height - get_cell_vertex(t_map_point_2d(cell.row + 1, cell.column + 1)).get_height() + corner.y + 16;
+		t_battlefield_cell_vertex const& next = get_cell_vertex(cell + t_map_point_2d(1, 1));
+		int                              bottom = m_base_height - next.get_height() + corner.y + 16;
 
 		if (point.y < height + (bottom - height) * distance / s_half_cell_width)
 		{
@@ -1441,7 +1443,8 @@ bool t_battlefield::off_map(int size, t_map_point_2d const& position) const
 
 	for (offset.row = 0; offset.row < size; offset.row++)
 	{
-		cell = t_map_point_2d(position.row + offset.row, position.column);
+		offset.column = 0;
+		cell = position + offset;
 
 		bool const* stamp = footprint[offset.row];
 
@@ -1452,7 +1455,8 @@ bool t_battlefield::off_map(int size, t_map_point_2d const& position) const
 		}
 		if (!m_map.is_valid(cell))
 			return true;
-		cell = t_map_point_2d(position.row + offset.row, position.column + size - 1);
+		offset.column = size - 1;
+		cell = position + offset;
 		stamp = footprint[offset.row] + size - 1;
 		while (!*stamp)
 		{
@@ -1507,10 +1511,12 @@ bool t_battlefield::can_place(t_map_point_2d const& position, int size) const
 
 	for (offset.row = 0; offset.row < size; offset.row++)
 	{
-		cell = t_map_point_2d(position.row + offset.row, position.column);
+		offset.column = 0;
+		cell = position + offset;
 		if (!m_map.is_valid(cell))
 			return false;
-		cell = t_map_point_2d(position.row + offset.row, position.column + size);
+		offset.column = size;
+		cell = position + offset;
 		if (!m_map.is_valid(cell))
 			return false;
 		for (offset.column = 0; offset.column < size; offset.column++)

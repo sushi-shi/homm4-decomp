@@ -31,4 +31,14 @@ inline t_direction opposite(t_direction direction)
 	return t_direction((direction - 4) & 7);
 }
 
+inline t_direction clockwise(t_direction direction, int steps)
+{
+	return t_direction((direction + steps) & 7);
+}
+
+inline t_direction counter_clockwise(t_direction direction, int steps)
+{
+	return t_direction((direction - steps) & 7);
+}
+
 #endif

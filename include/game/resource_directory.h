@@ -6,6 +6,7 @@
 #include <string>
 #include <vector>
 
+#include "abstract_file.h"
 #include "abstract_resource_file.h"
 #include "counted_ptr.h"
 #include "string_insensitive_compare.h"
@@ -27,6 +28,13 @@ struct t_resource_directory
 	std::vector<t_resource_entry>                                 m_entries;
 };
 
-bool add_resource_file(char const* file_name, t_resource_directory& directory);
+// Without a directory these mean the one of the whole program.
+bool                           add_resource_file(char const* file_name);
+bool                           add_resource_file(char const* file_name, t_resource_directory& directory);
+void                           add_resource_folder(char const* folder);
+t_resource_entry const*        find_resource(std::string name);
+t_resource_entry const*        find_resource(std::string name, t_resource_directory const& directory);
+t_counted_ptr<t_abstract_file> find_resource_file_handle(std::string name);
+int                            find_resource_offset(std::string name);
 
 #endif

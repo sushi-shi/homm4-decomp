@@ -1,6 +1,6 @@
-// Moves a creature slowly to another place of the battlefield.
+// Moves a creature to another place in a straight line without the pictures of a walk.
 //
-// Evidence: the constructor (0x008C6CB0) and on_idle (0x008C6E80).
+// Evidence: 0x008C6CB0 and 0x008C6E80.
 #ifndef TRANSLATION_ANIMATION_H
 #define TRANSLATION_ANIMATION_H
 
@@ -13,17 +13,17 @@ class t_combat_creature;
 class t_translation_animation : public t_counted_idle_processor, public t_counted_animation
 {
 public:
-	t_translation_animation(t_combat_creature& creature, t_map_point_3d const& destination);
+	t_translation_animation(t_combat_creature& creature, t_map_point_3d const& end);
 
-protected:
 	virtual void on_idle();
 
+protected:
 	t_combat_creature& m_creature;
-	t_map_point_3d     m_destination;
-	t_map_point_3d     m_distance; // to the destination
-	int                m_frames_left;
+	t_map_point_3d     m_end;
+	t_map_point_3d     m_distance; // of the whole way
+	int                m_steps_left;
 	t_map_point_3d     m_start;
-	t_map_point_3d     m_total; // of the distances of all frames so far, in parts of a frame
+	t_map_point_3d     m_moved; // so far, times the number of steps
 };
 
 #endif

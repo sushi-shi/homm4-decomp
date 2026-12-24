@@ -1,0 +1,224 @@
+#include "precompiled.h"
+#include "caravan.h"
+#include "adventure_frame.h"
+#include "adventure_map.h"
+#include "adventure_map_window.h"
+#include "adventure_object_global_id.h"
+#include "owned_adv_object.h"
+#include "stationary_adventure_object.h"
+#include "streambuf_operators.h"
+#include "town.h"
+
+#include "va.h"
+
+static unsigned short const k_caravan_version = 3;
+
+VA(0x005b7990, 0x1dd)
+t_caravan::t_caravan(t_adventure_map* map, int arrival_day, t_adventure_object* origin, t_counted_ptr<t_town> destination,
+                     int owner_number)
+	: m_arrival_day(arrival_day), m_destination(destination), m_id(0), m_map(map),
+	  m_origin_name(origin != 0 ? origin->get_name() : ""), m_owner_number(owner_number)
+{
+}
+
+VA(0x005b7c70, 0x1f)
+void t_caravan::assign_id()
+{
+	if (m_id == 0)
+		m_id = m_map->get_new_caravan_id();
+}
+
+VA(0x005b7c90, 0x1ee)
+bool t_caravan::add_caravan_to_army(t_creature_array& army)
+{
+	t_creature_array* source = this;
+
+	for (int pass = 0; pass < 2; pass++)
+	{
+		if (source->empty())
+			break;
+		for (int i = 0; i < k_size; i++)
+		{
+			if ((*source)[i].get_number() == 0)
+				continue;
+
+			int slot = i;
+
+			if (!army[slot].can_add((*source)[i]))
+			{
+				for (slot = 0; slot < k_size; slot++)
+				{
+					if (army[slot].can_add((*source)[i]))
+						break;
+				}
+				if (slot == k_size)
+					continue;
+			}
+
+			t_counted_ptr<t_creature_stack> stack = new t_creature_stack;
+
+			source->swap(stack, i);
+			army.add(stack, slot);
+		}
+		if (source->empty())
+		{
+			m_map->record_update_event(this);
+			return true;
+		}
+		if (pass == 0)
+			army.consolidate();
+	}
+	m_map->record_update_event(this);
+	return false;
+}
+
+VA(0x005b7e80, 0x5)
+unsigned short __stdcall t_caravan::get_caravan_version()
+{
+	return k_caravan_version;
+}
+
+VA(0x005b7e90, 0x4)
+t_adventure_map* t_caravan::get_map() const
+{
+	return m_map;
+}
+
+VA(0x005b7ea0, 0x60)
+bool t_caravan::has_arrived() const
+{
+	int                day;
+	int                player_number;
+	t_adventure_frame* frame = 0;
+
+	if (m_map->get_map_window() != 0)
+		frame = m_map->get_map_window()->get_frame();
+	if (frame != 0)
+	{
+		day = frame->get_displayed_day();
+		player_number = frame->get_displayed_player_number();
+	}
+	else
+	{
+		day = m_map->get_day();
+		player_number = m_map->get_current_player_number();
+	}
+	return m_arrival_day < day || (m_arrival_day == day && m_owner_number <= player_number);
+}
+
+VA(0x005b7f00, 0x18)
+void t_caravan::process_new_day()
+{
+	t_creature_array::process_new_day(false);
+	m_map->record_update_event(this);
+}
+
+VA(0x005b7f20, 0x501)
+bool t_caravan::read(std::streambuf& stream, unsigned short version)
+{
+	if (version > k_caravan_version)
+		return false;
+	if (version < 2)
+	{
+		if (!t_creature_array::read_version(stream, 1))
+			return false;
+	}
+	else if (!t_creature_array::read(stream))
+		return false;
+	m_arrival_day = get<int>(stream);
+	m_owner_number = get<unsigned char>(stream);
+	if (version == 0)
+	{
+		t_level_map_point_2d point;
+		t_level_map_point_2d town_point;
+
+		town_point.row = get<int>(stream);
+		town_point.column = get<int>(stream);
+		town_point.level = get<unsigned char>(stream);
+		point = town_point;
+
+		t_adventure_tile const* tile = &m_map->get_adv_tile(point);
+		int const*              trigger;
+
+		for (trigger = tile->triggers_begin(false); m_destination == 0 && trigger != tile->triggers_end(false); ++trigger)
+		{
+			t_abstract_adv_object* object = &m_map->get_object(*trigger);
+			t_town*                town = dynamic_cast<t_town*>(object);
+
+			if (town != 0)
+				m_destination = town;
+		}
+		if (m_destination == 0)
+			return false;
+
+		t_adventure_object* origin = 0;
+
+		t_level_map_point_2d origin_point;
+
+		origin_point.row = get<int>(stream);
+		origin_point.column = get<int>(stream);
+		origin_point.level = get<unsigned char>(stream);
+		tile = &m_map->get_adv_tile(origin_point);
+
+		bool is_town = false;
+		bool is_owned = false;
+
+		for (trigger = tile->triggers_begin(false); !is_town && trigger != tile->triggers_end(false); ++trigger)
+		{
+			t_abstract_adv_object* object = &m_map->get_object(*trigger);
+
+			if (t_town* town = dynamic_cast<t_town*>(object))
+			{
+				origin = town;
+				is_town = true;
+			}
+			else if (!is_owned)
+			{
+				if (t_owned_adv_object* owned = dynamic_cast<t_owned_adv_object*>(object))
+				{
+					origin = owned;
+					is_owned = true;
+				}
+				else if (origin == 0)
+				{
+					t_stationary_adventure_object* stationary = dynamic_cast<t_stationary_adventure_object*>(object);
+
+					if (stationary != 0)
+						origin = stationary;
+				}
+			}
+		}
+		if (origin == 0)
+			return false;
+		m_origin_name = origin->get_name();
+	}
+	else
+	{
+		unsigned int id = read_adventure_global_id(stream);
+
+		m_destination = dynamic_cast<t_town*>(m_map->get_object_by_global_id(id));
+		if (m_destination == 0)
+			return false;
+		if (!read_string16(stream, m_origin_name))
+			return false;
+	}
+	if (version < 3)
+		m_id = m_map->get_new_caravan_id();
+	else
+		m_id = get<int>(stream);
+	return true;
+}
+
+VA(0x005b8430, 0x110)
+bool t_caravan::write(std::streambuf& stream) const
+{
+	if (!t_creature_array::write(stream))
+		return false;
+	put<int>(stream, m_arrival_day);
+	put<char>(stream, m_owner_number);
+	write_adventure_global_id(stream, m_destination->get_global_id());
+	if (!write_string16(stream, m_origin_name))
+		return false;
+	put<int>(stream, m_id);
+	return true;
+}

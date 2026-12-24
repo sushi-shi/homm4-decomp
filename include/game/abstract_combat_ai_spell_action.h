@@ -35,9 +35,7 @@ public:
 	}
 
 	virtual void perform_action();
-	virtual void weigh_action(t_combat_ai const& ai)
-	{
-	}
+	virtual void weigh_action(t_combat_ai const& ai);
 };
 
 // What the end of all these spells is worth to the caster.
@@ -76,6 +74,11 @@ inline bool spellcasting_is_worthwhile(t_battlefield& battlefield, bool defender
 inline int get_approximate_lifespan(t_battlefield& battlefield, t_combat_creature const& creature)
 {
 	return battlefield.get_data_cache().get_approximate_lifespan(creature);
+}
+
+inline int get_approximate_losses(t_battlefield& battlefield, t_combat_creature const& creature)
+{
+	return battlefield.get_data_cache().get_approximate_losses(creature);
 }
 
 inline int get_approximate_battle_length(t_battlefield& battlefield)

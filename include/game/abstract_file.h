@@ -31,6 +31,13 @@ public:
 	virtual unsigned long write(void const* data, unsigned long size, unsigned long count) = 0;
 	virtual char*         get_file_handle() = 0;
 
+	bool is_open()
+	{
+		if (m_state == k_file_open)
+			return true;
+		return false;
+	}
+
 protected:
 	t_file_state m_state;
 	std::string  m_name;

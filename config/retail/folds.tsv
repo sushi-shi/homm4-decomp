@@ -14,6 +14,7 @@ rva	name	reason
 0x24d0	?_Destroy@std@@YAXPAUt_attack_angle@@@Z	equal bodies and references; the copy that was kept stands in abbreviate_number
 0x24d0	?_Destroy@std@@YAXPAUt_distance_point@t_adv_ai_data_cache@@@Z	equal bodies and references; the copy that was kept stands in abbreviate_number
 0x24d0	?_Destroy@std@@YAXPAUt_isometric_map_row_data@@@Z	equal bodies and references; the copy that was kept stands in abbreviate_number
+0x24d0	?_Destroy@std@@YAXPAUt_row_info@t_properties@t_impl@t_abstract_adventure_map@@@Z	equal bodies and references; the copy that was kept stands in abbreviate_number
 0x24d0	?_Destroy@std@@YAXPAVt_road_transition@@@Z	equal bodies and references; the copy that was kept stands in abbreviate_number
 0x24d0	?_Destroy@std@@YAXPAVt_terrain_transition@@@Z	equal bodies and references; the copy that was kept stands in abbreviate_number
 0x24d0	?_Destroy@std@@YAXPAW4t_direction@@@Z	equal bodies and references; the copy that was kept stands in abbreviate_number
@@ -104,6 +105,7 @@ rva	name	reason
 0xb600	??0?$t_body@V?$vector@Ut_object_info@?%C:\Work\game\abstract_adventure_map.cpp1751428636@@V?$allocator@Ut_object_info@?%C:\Work\game\abstract_adventure_map.cpp1751428636@@@std@@@std@@@copy_on_write_ptr_details@@QAE@XZ	equal bodies and references; the copy that was kept stands in abstract_adventure_map
 0xb600	??0?$t_body@V?$vector@Ut_object_subimage_info@t_adventure_map_view_cell@@V?$allocator@Ut_object_subimage_info@t_adventure_map_view_cell@@@std@@@std@@@copy_on_write_ptr_details@@QAE@XZ	equal bodies and references; the copy that was kept stands in abstract_adventure_map
 0xb600	??0?$t_body@V?$vector@V?$t_copy_on_write_ptr@V?$t_static_vector@V?$t_static_vector@Vt_adventure_map_view_cell@@$03@@$03@@@@V?$allocator@V?$t_copy_on_write_ptr@V?$t_static_vector@V?$t_static_vector@Vt_adventure_map_view_cell@@$03@@$03@@@@@std@@@std@@@copy_on_write_ptr_details@@QAE@XZ	equal bodies and references; the copy that was kept stands in abstract_adventure_map
+0xb600	??0?$t_body@V?$vector@Vt_obj_info_vector_ptr_vector_ptr@t_object_info_array@?%C:\Work\game\abstract_adventure_map.cpp1751428636@@V?$allocator@Vt_obj_info_vector_ptr_vector_ptr@t_object_info_array@?%C:\Work\game\abstract_adventure_map.cpp1751428636@@@std@@@std@@@copy_on_write_ptr_details@@QAE@XZ	equal bodies and references; the copy that was kept stands in abstract_adventure_map
 0xb620	??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@ABV?$allocator@D@1@@Z	equal bodies and references; the copy that was kept stands in abstract_adventure_map
 0xb620	??0?$vector@HV?$allocator@H@std@@@std@@QAE@ABV?$allocator@H@1@@Z	equal bodies and references; the copy that was kept stands in abstract_adventure_map
 0xb620	??0?$vector@KV?$allocator@K@std@@@std@@QAE@ABV?$allocator@K@1@@Z	equal bodies and references; the copy that was kept stands in abstract_adventure_map
@@ -2763,6 +2765,7 @@ rva	name	reason
 0x388ed0	?erase@?$t_vector_set@PAVt_map_renderer@@U?$less@PAVt_map_renderer@@@std@@V?$allocator@PAVt_map_renderer@@@3@@@QAEPBQAVt_map_renderer@@PBQAV2@0@Z	equal bodies and references; the copy that was kept stands in map_renderer
 0x388ed0	?erase@?$t_vector_set@PAVt_mini_map_renderer@@U?$less@PAVt_mini_map_renderer@@@std@@V?$allocator@PAVt_mini_map_renderer@@@3@@@QAEPBQAVt_mini_map_renderer@@PBQAV2@0@Z	equal bodies and references; the copy that was kept stands in map_renderer
 0x38a3b0	?_Lower_bound@std@@YAPAHPAH0ABH0@Z	equal bodies and references; the copy that was kept stands in map_renderer
+0x38a3b0	?_Lower_bound@std@@YAPBHPBH0ABHPAH@Z	equal bodies and references; the copy that was kept stands in map_renderer
 0x38fd50	??_G?$t_function_handler_3@P6AXV?$t_counted_ptr@Vt_combat_creature@@@@Ut_map_point_2d@@Vt_combat_action_message@@@ZV1@U2@V3@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in mass_spell
 0x390ab0	?copy_backward@std@@YAPAVt_combat_object_model_cache@@PAV2@00@Z	equal bodies and references; the copy that was kept stands in bitmap_pool
 0x394650	??0?$pair@PBDPBD@std@@QAE@ABQBD0@Z	equal bodies and references; the copy that was kept stands in memory_buffer

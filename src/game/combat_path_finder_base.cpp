@@ -123,21 +123,21 @@ void t_combat_path_finder_base::push_first_point(t_map_point_2d const& point)
 {
 	t_combat_path_point first(point);
 
+	first.move_cost = 100;
+	first.cost = 0;
 	first.is_reached = true;
 	first.can_land = true;
 	first.is_blocked = false;
 	first.is_off_map = false;
-	first.move_cost = 100;
-	first.cost = 0;
 	first.blocked_cost = 0;
 	first.landing_point = first;
+	first.is_obstacle = false;
+	first.last_point.row = -1;
+	first.last_point.column = -1;
 	first.is_tower = false;
 	first.is_wall = false;
 	first.is_attack_only = false;
 	first.attack_distance = 0;
-	first.last_point.row = -1;
-	first.last_point.column = -1;
-	first.is_obstacle = false;
 	m_queue.push(first);
 	m_map.get(first) = first;
 }
@@ -164,9 +164,11 @@ void t_combat_path_finder_base::mark_reachable_points(t_combat_footprint const& 
 	point.row = m_map.get_size();
 	while (point.row--)
 	{
-		int end = m_map.get_row_end(point.row);
+		int end;
 
-		for (point.column = m_map.get_row_start(point.row); point.column < end; point.column++)
+		point.column = m_map.get_row_start(point.row);
+		end = m_map.get_row_end(point.row);
+		for (; point.column < end; point.column++)
 		{
 			t_combat_path_data const& data = m_map.get(point);
 
@@ -194,8 +196,8 @@ void t_combat_path_finder_base::mark_reachable_points(t_combat_footprint const& 
 						if (cost >= old_cost)
 							continue;
 					}
-					covered.can_land = true;
 					covered.landing_point = point;
+					covered.can_land = true;
 				}
 			}
 		}

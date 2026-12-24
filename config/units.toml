@@ -832,3 +832,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "transitions"
 source = "src/game/transitions.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "image_sequence"
+source = "src/game/image_sequence.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

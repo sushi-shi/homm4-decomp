@@ -48,6 +48,15 @@ public:
 	{
 		t_bitmap_group_base::push_back(layer);
 	}
+
+	t_bitmap_layer& operator[](int index)
+	{
+		return *begin()[index];
+	}
+	t_bitmap_layer const& operator[](int index) const
+	{
+		return *begin()[index];
+	}
 };
 
 #endif

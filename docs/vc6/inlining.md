@@ -45,6 +45,12 @@ inline one.
   | `while (h(x)) { if (h(1)) { g(2); continue; } g(1); }` | 53 |
   | `while (h(x)) { if (h(1)) g(2); else g(1); }` | 58 |
 
+- **`T result(left);` costs more than `T result = left;`** for a class with constructors, and the code and the debug build are the
+  same: 8 tuples for a class that is copied bit by bit or has a destructor, 4 for one with a copy constructor of its own. For a
+  number, an enum or a structure without constructors both cost the same. The original has `result(left)` in the operators of
+  `t_screen_point`, `t_map_point_2d` and `t_map_point_3d` (its 312 exact users of `+` and `-` on `t_screen_point` allow no other
+  cost than 53), and `result = left` in those of `t_rational` (49 to 51 only, by `raw_cell_hit_test` 0x00564540).
+
 ## Calls that are never replaced
 
 | `homm4 vc6 predict-inline` says | Meaning |

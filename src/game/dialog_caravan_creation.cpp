@@ -187,9 +187,7 @@ bool t_dialog_caravan_creation::init_dialog()
 		{
 			m_locations[k_from_town].push_back(*town);
 			if (!is_allied)
-			{
 				m_locations[k_to_town].push_back(*town);
-			}
 		}
 	}
 	if (!is_allied)
@@ -198,20 +196,14 @@ bool t_dialog_caravan_creation::init_dialog()
 		std::list<t_counted_ptr<t_adv_dwelling> >::const_iterator dwelling;
 
 		for (dwelling = dwellings.begin(); dwelling != dwellings.end(); dwelling++)
-		{
 			m_locations[k_to_town].push_back(*dwelling);
-		}
 	}
 	if (m_locations[k_to_town].size() == 0 && m_locations[k_from_town].size() == 0)
 	{
 		if (m_town->get_owner_number() != player_number)
-		{
 			ok_dialog(k_text_no_other_locations_allied, true, "", true);
-		}
 		else
-		{
 			ok_dialog(k_text_no_other_locations, true, "", true);
-		}
 		return false;
 	}
 	std::stable_sort(m_locations[k_to_town].begin(), m_locations[k_to_town].end(), is_location_before);
@@ -346,9 +338,7 @@ bool t_dialog_caravan_creation::init_dialog()
 	set_button_layers(m_from_town_button, m_bitmaps, "from_town");
 	m_from_town_button->set_click_handler(bound_handler(*this, &t_dialog_caravan_creation::from_town_clicked));
 	if (m_locations[k_from_town].empty())
-	{
 		m_from_town_button->enable(false);
-	}
 
 	t_item_help const* item = &help["from_town"];
 
@@ -364,9 +354,7 @@ bool t_dialog_caravan_creation::init_dialog()
 	set_button_layers(m_to_town_button, m_bitmaps, "to_town");
 	m_to_town_button->set_click_handler(bound_handler(*this, &t_dialog_caravan_creation::to_town_clicked));
 	if (m_locations[k_to_town].empty())
-	{
 		m_to_town_button->enable(false);
-	}
 	item = &help["to_town"];
 	m_to_town_button->set_help_balloon_text(replacer(item->name));
 	m_to_town_button->set_right_click_text(replacer(item->help));
@@ -439,9 +427,7 @@ bool t_dialog_caravan_creation::init_dialog()
 		t_screen_point position;
 
 		if (i == 0)
-		{
 			position = location_rect.top_left();
-		}
 		else
 		{
 			std::string name = format_string("location_%d", i + 1);
@@ -474,13 +460,9 @@ bool t_dialog_caravan_creation::init_dialog()
 	dialog_rect += (m_town_window->get_client_rect().size() - dialog_rect.size()) / 2;
 	init(dialog_rect);
 	if (!m_locations[k_to_town].empty())
-	{
 		set_location_type(k_to_town);
-	}
 	else
-	{
 		set_location_type(k_from_town);
-	}
 	return true;
 }
 
@@ -1160,9 +1142,7 @@ void t_dialog_caravan_creation::update_text_and_creators()
 				m_visiting_army->place(*m_map, point);
 			}
 			else
-			{
 				m_new_army = 0;
-			}
 		}
 
 		bool has_two_armies = m_visiting_army.get() != 0 && origin->get_owner_number() == player_number;
@@ -1239,13 +1219,9 @@ void t_dialog_caravan_creation::update_text_and_creators()
 				if (count <= 0)
 				{
 					if (days == 1)
-					{
 						m_buy_text->set_text(replacer(k_text_buy_none_1_day));
-					}
 					else
-					{
 						m_buy_text->set_text(replacer(k_text_buy_none_multiple_days));
-					}
 					can_buy = false;
 				}
 				else
@@ -1253,56 +1229,36 @@ void t_dialog_caravan_creation::update_text_and_creators()
 					if (count == 1)
 					{
 						if (days == 1)
-						{
 							m_buy_text->set_text(replacer(k_text_buy_one_1_day));
-						}
 						else
-						{
 							m_buy_text->set_text(replacer(k_text_buy_one_multiple_days));
-						}
 					}
 					else
 					{
 						if (days == 1)
-						{
 							m_buy_text->set_text(replacer(k_text_buy_multiple_1_day));
-						}
 						else
-						{
 							m_buy_text->set_text(replacer(k_text_buy_multiple_multiple_days));
-						}
 					}
 					can_buy = true;
 				}
 				break;
 			case k_blocked_by_enemy:
 				if (count <= 0)
-				{
 					m_buy_text->set_text(replacer(k_text_buy_none_blocked_by_enemy));
-				}
 				else if (count == 1)
-				{
 					m_buy_text->set_text(replacer(k_text_buy_one_blocked_by_enemy));
-				}
 				else
-				{
 					m_buy_text->set_text(replacer(k_text_buy_multiple_blocked_by_enemy));
-				}
 				can_buy = false;
 				break;
 			case k_unreachable:
 				if (count <= 0)
-				{
 					m_buy_text->set_text(replacer(k_text_buy_none_permanently_blocked));
-				}
 				else if (count == 1)
-				{
 					m_buy_text->set_text(replacer(k_text_buy_one_permanently_blocked));
-				}
 				else
-				{
 					m_buy_text->set_text(replacer(k_text_buy_multiple_permanently_blocked));
-				}
 				can_buy = false;
 				break;
 			default:

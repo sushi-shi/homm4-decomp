@@ -1085,6 +1085,11 @@ source = "src/game/town_properties.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "draw_terrain"
+source = "src/game/draw_terrain.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "draw_adventure_tile"
 source = "src/game/draw_adventure_tile.cpp"
 flags = "game_o2_ob2_mt_gx_gr"

@@ -277,6 +277,8 @@ rva	kind	unit	name
 0x6a6a48	data	combat_actor_model_definition	_k_tile_size
 0x6af150	data	creature	_k_tile_size
 0x6af158	data	creature	_s_initializer
+0x6ba630	data	draw_terrain	_k_metatile_size
+0x6ba638	data	draw_terrain	_k_tile_size
 0x6bdc20	data	high_scores	_k_tile_size
 0x6bdc28	data	high_scores	__Wios_init
 0x6bdc29	data	high_scores	__Ios_init

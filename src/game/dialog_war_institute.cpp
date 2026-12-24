@@ -8,7 +8,6 @@
 #include "army.h"
 #include "bitmap_group_cache.h"
 #include "bitmap_layer_window.h"
-#include "blacksmith_window.h"
 #include "button_cache.h"
 #include "creature_select_window.h"
 #include "external_string.h"
@@ -23,6 +22,7 @@
 
 #include "va.h"
 
+extern t_external_string const k_hotkey_buy;
 extern t_button_cache const    k_learn_button;
 
 static int const k_price = 2000;
@@ -50,7 +50,7 @@ void t_dialog_war_institute::init_dialog(std::vector<t_hero*> const& heroes, std
 	t_window*                    window;
 	t_text_window*               text_window;
 	t_button*                    button;
-	std::vector<t_hero*>         rejected_heroes;
+	std::vector<t_hero*>         rejected_heroes; // Dead in retail (never used)
 	t_cached_ptr<t_bitmap_group> materials = k_material_icons.get();
 	t_help_block const&          help = get_help_block("shared");
 

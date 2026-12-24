@@ -100,10 +100,18 @@ struct t_adv_map_point : public t_level_map_point_2d
 	{
 	}
 	t_adv_map_point(int new_row, int new_column, int new_level, bool new_on_bridge)
-		: t_level_map_point_2d(new_row, new_column, new_level), on_bridge(new_on_bridge)
 	{
+		row = new_row;
+		column = new_column;
+		level = new_level;
+		on_bridge = new_on_bridge;
 	}
 
+	t_adv_map_point& operator+=(t_map_point_2d const& other)
+	{
+		t_level_map_point_2d::operator+=(other);
+		return *this;
+	}
 	t_adv_map_point& operator-=(t_level_map_point_2d const& other)
 	{
 		t_level_map_point_2d::operator-=(other);
@@ -129,6 +137,11 @@ inline t_adv_map_point operator+(t_adv_map_point const& left, t_map_point_2d con
 
 	result += right;
 	return result;
+}
+
+inline t_adv_map_point operator+(t_map_point_2d const& left, t_adv_map_point const& right)
+{
+	return right + left;
 }
 
 inline t_adv_map_point operator-(t_adv_map_point const& left, t_level_map_point_2d const& right)

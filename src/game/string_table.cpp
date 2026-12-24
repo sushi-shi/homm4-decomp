@@ -101,9 +101,7 @@ void t_string_table::insert(std::string const& key, std::string const& value)
 		m_table.back().push_back(value);
 	}
 	else
-	{
 		m_table[*position].front() = value;
-	}
 }
 
 // The table, then the number of its index entries and the entries, each in 32 bits.

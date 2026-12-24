@@ -27,6 +27,7 @@
 #include "dialog_enemy_runs.h"
 #include "dialog_full_army.h"
 #include "enemy_charm_result.h"
+#include "enum_operators.h"
 #include "external_string.h"
 #include "float_object.h"
 #include "footprint.h"
@@ -848,7 +849,7 @@ void t_army::touch_armies(t_army* army, t_adv_map_point const& point, t_directio
 			float value = t_creature_array::ai_value();
 			float army_value = army->t_creature_array::ai_value();
 
-			if (army_value >= value * 2.5)
+			if (army_value >= value * 5.0)
 			{
 				t_counted_ptr<t_dialog_enemy_runs> dialog = new t_dialog_enemy_runs(frame);
 
@@ -858,8 +859,8 @@ void t_army::touch_armies(t_army* army, t_adv_map_point const& point, t_directio
 			}
 		}
 
-		t_counted_ptr<t_adventure_object>    self = this;
-		t_counted_ptr<t_combat_context_army> context;
+		t_counted_ptr<t_adventure_object> self = this;
+		t_counted_ptr<t_combat_context>   context;
 
 		context = new t_combat_context_army(army, this, origin);
 		run_combat(*context, gives_up, is_quick_combat);
@@ -879,14 +880,15 @@ void t_army::touch_armies(t_army* army, t_adv_map_point const& point, t_directio
 		}
 		return;
 	}
-	if (get_map()->is_open(get_position(), *this) && get_map()->is_open(army->get_position(), *army))
-		frame->run_army_dialog(this, army, -1, true, 0);
-	else
+	if (!get_map()->is_open(get_position(), *this) || !get_map()->is_open(army->get_position(), *army))
 	{
+		DATA(0x00a99b48)
 		static t_external_string const k_text_gate_present("gate_present.army");
 
 		ok_dialog(k_text_gate_present);
 	}
+	else
+		frame->run_army_dialog(this, army, -1, true, t_handler());
 }
 
 VA(0x00522e20, 0x3c1)
@@ -1622,32 +1624,33 @@ bool t_army::is_triggered_by(t_creature_array const& army) const
 VA(0x00525710, 0x10)
 void t_army::read_postplacement(t_adventure_map& map)
 {
+	t_actor::read_postplacement(map);
 	t_creature_array::read_postplacement(map);
 }
 
 VA(0x00525720, 0x13d)
 bool t_army::read_built_in_events(std::streambuf& stream, int version, int script_version)
 {
-	int i;
+	t_army_scriptable_event type;
 
-	for (i = 0; i < k_army_scriptable_event_count; i++)
+	for (type = k_army_event_0; type < k_army_scriptable_event_count; enum_incr(type))
 	{
 		t_counted_ptr<t_ownable_built_in_event> event = new t_ownable_built_in_event;
 
 		if (!event->read(stream, script_version))
 			return false;
-		m_built_in_events[i] = event;
+		m_built_in_events[type] = event;
 	}
 	return true;
 }
 
 bool t_army::write_built_in_events(std::streambuf& stream) const
 {
-	int i;
+	t_army_scriptable_event type;
 
-	for (i = 0; i < k_army_scriptable_event_count; i++)
+	for (type = k_army_event_0; type < k_army_scriptable_event_count; enum_incr(type))
 	{
-		if (!m_built_in_events[i]->write(stream))
+		if (!m_built_in_events[type]->write(stream))
 			return false;
 	}
 	return true;
@@ -1785,15 +1788,15 @@ bool t_army::t_events::read_from_map(std::streambuf& stream, int version)
 VA(0x00525fe0, 0x121)
 bool t_army::t_events::read_built_in_events_from_map(std::streambuf& stream, int version)
 {
-	int i;
+	t_army_scriptable_event type;
 
-	for (i = 0; i < k_army_scriptable_event_count; i++)
+	for (type = k_army_event_0; type < k_army_scriptable_event_count; enum_incr(type))
 	{
 		t_counted_ptr<t_ownable_built_in_event> event = new t_ownable_built_in_event;
 
 		if (!event->read_from_map(stream))
 			return false;
-		m_built_in_events[i] = event;
+		m_built_in_events[type] = event;
 	}
 	return true;
 }

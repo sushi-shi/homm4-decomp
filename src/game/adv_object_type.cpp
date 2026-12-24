@@ -1042,7 +1042,6 @@ namespace
 		t_adv_object_type_properties m_properties[k_adv_object_type_count];
 	};
 
-
 	VA(0x004635d0, 0x33)
 	t_properties_array const& get_properties_array()
 	{

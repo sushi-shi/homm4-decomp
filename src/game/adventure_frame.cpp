@@ -1090,9 +1090,7 @@ void t_adventure_frame::net_map_replace(t_counted_ptr<t_network_message> message
 		autosave_game();
 	}
 	else
-	{
 		show_player_scroll_window();
-	}
 }
 
 VA(0x004a9230, 0x54d)
@@ -1144,9 +1142,7 @@ void t_adventure_frame::net_map_delta(t_counted_ptr<t_network_message> message)
 			do_end_turn(false);
 		}
 		else
-		{
 			start_human_turn();
-		}
 		if (!m_map->is_game_over())
 			autosave_game();
 	}
@@ -1204,9 +1200,7 @@ void t_adventure_frame::move_selected_army(t_button* button)
 		start_army_moving(m_selected_army.get());
 	}
 	else
-	{
 		m_map_window->halt_movement();
-	}
 }
 
 // Dead in retail (never read):
@@ -1588,9 +1582,7 @@ void t_adventure_frame::set_resolution(int resolution)
 		m_gold.init(m_bitmaps, &m_map->get_local_player(), gold_layer->get_rect().top_left(), m_gold_bar.get());
 	}
 	else
-	{
 		m_materials.init(m_bitmaps, &m_map->get_local_player(), right_layer->get_rect().top_left(), m_right_window);
-	}
 
 	t_screen_rect rect;
 	t_screen_rect frame_rect;
@@ -1826,9 +1818,7 @@ void t_adventure_frame::process_arriving_caravans_generate_external_armies(t_tow
 				}
 			}
 			else if (is_blocked)
-			{
 				continue;
-			}
 
 			bool can_create_army;
 			bool no_space;
@@ -2085,9 +2075,7 @@ void t_adventure_frame::force_end_turn()
 	if (m_playback != 0)
 	{
 		if (m_playback->unknown_10())
-		{
 			replay_turn_finish();
-		}
 		else
 		{
 			m_end_turn_callback.start(0, bound_handler(*this, &t_adventure_frame::force_end_turn));
@@ -2235,9 +2223,7 @@ void t_adventure_frame::show_player_scroll_window()
 		m_player_window->init(m_scroll_position, m_right_window, &m_map->get_current_player());
 	}
 	else
-	{
 		m_player_window->set_player(&m_map->get_current_player());
-	}
 }
 
 DATA(0x00a988c0)
@@ -2293,9 +2279,7 @@ void t_adventure_frame::start_human_turn()
 		if (days > 0)
 		{
 			if (days == 1)
-			{
 				ok_dialog(k_text_victory_pending_singular, false);
-			}
 			else
 			{
 				std::string text = replace_keywords(k_text_victory_pending_plural, "%days", format_string("%d", days));
@@ -2314,9 +2298,7 @@ void t_adventure_frame::start_human_turn()
 		int days = m_map->get_victory_timer();
 
 		if (days == 1)
-		{
 			ok_dialog(k_text_defeat_pending_singular, false);
-		}
 		else
 		{
 			std::string text = replace_keywords(k_text_defeat_pending_plural, "%days", format_string("%d", days));
@@ -2530,9 +2512,7 @@ void t_adventure_frame::options()
 		t_creature_array* army = get_selected_creatures();
 
 		if (army != 0)
-		{
 			update_active_sounds(army->get_position(), *m_map);
-		}
 		else if (m_map_window != 0)
 		{
 			t_screen_point       center = m_map_window->get_view_pos() + m_map_window->get_view_size() / 2;
@@ -2740,9 +2720,7 @@ void t_adventure_frame::select_town(t_town* town, bool with_music)
 		update_active_sounds(town_position, *m_map);
 	}
 	else if (m_army_window != 0)
-	{
 		m_army_window->set_army(0);
-	}
 	m_map->clear_selection();
 }
 
@@ -3345,9 +3323,7 @@ t_army* t_adventure_frame::create_army(t_adventure_object* source, t_army* army,
 			select_army(army);
 	}
 	else if (!update_army(army))
-	{
 		return 0;
-	}
 	return army;
 }
 
@@ -3528,6 +3504,25 @@ void t_adventure_frame::replay_turn_finish()
 	m_playback = 0;
 	m_army_window->set_allow_drags(true);
 	update();
+}
+
+// Evidence: key_down tests m_playback once more before both calls.
+void t_adventure_frame::pause_playback()
+{
+	if (m_playback != 0)
+	{
+		m_playback->pause();
+		m_unknown_2c8 = true;
+	}
+}
+
+void t_adventure_frame::resume_playback()
+{
+	if (m_playback != 0)
+	{
+		m_playback->resume();
+		m_unknown_2c8 = false;
+	}
 }
 
 VA(0x004bbb20, 0xe2)
@@ -3821,9 +3816,7 @@ void t_adventure_frame::set_army_mode(bool army_mode)
 		if (m_army_window != 0)
 		{
 			if (m_selected_army == 0)
-			{
 				m_army_window->set_army(0);
-			}
 			else
 			{
 				m_army_window->set_army(m_selected_army.get());
@@ -3838,9 +3831,7 @@ void t_adventure_frame::set_army_mode(bool army_mode)
 		if (m_army_window != 0)
 		{
 			if (m_selected_town == 0)
-			{
 				m_army_window->set_army(0);
-			}
 			else
 			{
 				m_army_window->set_army(&m_selected_town->get_garrison());
@@ -3970,9 +3961,7 @@ void t_adventure_frame::on_idle()
 		m_key_scroll_direction = get_key_direction();
 	}
 	else
-	{
 		m_keys_scroll = false;
-	}
 }
 
 // Evidence: the debug map has the name; every caller has it inline, so the linker dropped its own copy.
@@ -3990,13 +3979,9 @@ void t_adventure_frame::select_first_item()
 	t_player& player = m_map->get_local_player();
 
 	if (player.get_armies()->size() > 0)
-	{
 		select_army(player.get_armies()->front());
-	}
 	else if (player.get_towns()->size() > 0)
-	{
 		select_town(player.get_towns()->front(), true);
-	}
 	else
 	{
 		select_army(0);
@@ -4030,9 +4015,7 @@ void t_adventure_frame::keyboard_move_army(t_direction direction)
 		}
 	}
 	else
-	{
 		m_map_window->halt_movement();
-	}
 }
 
 DATA(0x00a992c8)
@@ -4059,9 +4042,7 @@ bool t_adventure_frame::key_down(t_key_event event)
 		if (m_chat_processor != 0)
 		{
 			if (m_chat_window == 0)
-			{
 				m_chat_window = new t_chat_window(this, m_chat_processor);
-			}
 			else
 			{
 				m_chat_window->close(true);
@@ -4077,21 +4058,9 @@ bool t_adventure_frame::key_down(t_key_event event)
 		if (m_playback->unknown_18() && event.check_key_event(' ', 0))
 		{
 			if (m_unknown_2c8)
-			{
-				if (m_playback != 0)
-				{
-					m_playback->resume();
-					m_unknown_2c8 = false;
-				}
-			}
+				resume_playback();
 			else
-			{
-				if (m_playback != 0)
-				{
-					m_playback->pause();
-					m_unknown_2c8 = true;
-				}
-			}
+				pause_playback();
 			return true;
 		}
 		if (m_playback->unknown_10())
@@ -4464,9 +4433,8 @@ bool t_adventure_frame::process_message(t_counted_ptr<t_network_message> message
 	}
 	case k_message_map_changed:
 	{
-		int       count = m_map->get_player_count();
-		int       i;
-		t_player* player;
+		int count = m_map->get_player_count();
+		int i;
 
 		for (i = 0; i < count; i++)
 		{
@@ -4478,9 +4446,7 @@ bool t_adventure_frame::process_message(t_counted_ptr<t_network_message> message
 		unsigned long player_id = message->get_sender_id();
 
 		if (i == count)
-			player = &m_map->get_current_player();
-		else
-			player = &m_map->get_player(i);
+			player_id = m_map->get_current_player().get_network_id();
 
 		std::pair<t_message_map::iterator, bool> result =
 		    m_messages.insert(t_message_map::value_type(message->get_sender_id(), t_message_list()));
@@ -4911,7 +4877,7 @@ void t_adventure_frame::net_drop_player(unsigned long player_id)
 			}
 			return;
 		}
-		if (player_id != current_player.get_network_id())
+		else if (player_id != current_player.get_network_id())
 		{
 			int next = get_next_human_player(m_map, i);
 
@@ -4928,49 +4894,54 @@ void t_adventure_frame::net_drop_player(unsigned long player_id)
 			ok_dialog(k_text_multiplayer_dropped_player_non_host);
 			return;
 		}
-
-		int local = get_local_player_number(m_map);
-
-		if (local == -1)
-			return;
-
-		int next = get_next_human_player(m_map, local);
-
-		if (next == -1)
-			return;
-
-		unsigned long local_id = get_network_manager()->get_local_player_id();
-
-		if (m_map->get_player(next).get_network_id() == player_id)
+		else
 		{
-			// This computer goes on with the turn that the other one did not finish.
-			ok_dialog(k_text_multiplayer_dropped_player_host);
-			restore_map_image();
+			int local = get_local_player_number(m_map);
 
-			std::vector<t_counted_ptr<t_player> > const& new_players = m_map->get_players();
-			int                                          new_count = new_players.size();
+			if (local == -1)
+				return;
 
-			m_map->get_current_player();
-			for (j = 0; j < new_count; j++)
+			int next = get_next_human_player(m_map, local);
+
+			if (next == -1)
+				return;
+
+			unsigned long local_id = get_network_manager()->get_local_player_id();
+
+			if (m_map->get_player(next).get_network_id() == player_id)
 			{
-				t_player& player = *new_players[j];
+				// This computer goes on with the turn that the other one did not finish.
+				ok_dialog(k_text_multiplayer_dropped_player_host);
+				restore_map_image();
 
-				if (player.get_network_id() == player_id)
+				std::vector<t_counted_ptr<t_player> > const& new_players = m_map->get_players();
+				int                                          new_count = new_players.size();
+
+				m_map->get_current_player();
+				for (j = 0; j < new_count; j++)
 				{
-					player.set_to_local_computer();
-					player.set_network_player_id(local_id);
+					t_player& player = *new_players[j];
+
+					if (player.get_network_id() == player_id)
+					{
+						player.set_to_local_computer();
+						player.set_network_player_id(local_id);
+					}
 				}
+				m_full_update_needed = true;
+				m_playback = 0;
+				m_is_replaying = false;
+				m_army_window->set_allow_drags(true);
+				initialize();
+				do_end_turn(true);
+				return;
 			}
-			m_full_update_needed = true;
-			m_playback = 0;
-			m_is_replaying = false;
-			m_army_window->set_allow_drags(true);
-			initialize();
-			do_end_turn(true);
-			return;
+			else
+			{
+				ok_dialog(k_text_multiplayer_dropped_player_non_host);
+				return;
+			}
 		}
-		ok_dialog(k_text_multiplayer_dropped_player_non_host);
-		return;
 	}
 }
 
@@ -5039,8 +5010,11 @@ void t_adventure_frame::net_send_delta_update(unsigned long player_id, bool star
 
 	if (!is_sent)
 		return;
-	dialog->close(true);
-	t_game_application::set_cursor_visible(true);
+	else
+	{
+		dialog->close(true);
+		t_game_application::set_cursor_visible(true);
+	}
 }
 
 // Evidence: the debug map has the name, there with the number alone; both callers have it inline, so the linker dropped its own copy.
@@ -5053,9 +5027,7 @@ void t_adventure_frame::net_handoff_turn(unsigned long player_id, bool starts_ga
 		net_send_full_update(0, starts_game);
 	}
 	else
-	{
 		net_send_delta_update(player_id, starts_game);
-	}
 }
 
 VA(0x004c32d0, 0x18b)
@@ -5239,181 +5211,185 @@ void t_adventure_frame::evaluate_victory_condition()
 		}
 		return;
 	}
-
-	int  count = m_map->get_player_count();
-	int  team = -1; // of the last player that still plays
-	bool turn_ends = false;
-	int  text_count = 0;
-
-	for (int i = 0; i < count; i++)
+	else
 	{
-		t_player& player = m_map->get_player(i);
+		int  count = m_map->get_player_count();
+		int  text_count = 0;
+		int  team = -1; // of the last player that still plays
+		bool turn_ends = false;
 
-		if (!player.is_eliminated() && !player.has_lost())
+		for (int i = 0; i < count; i++)
 		{
-			live_count++;
-			team = player.get_team();
-			if (!player.is_computer())
-				only_computers = false;
-		}
-		else if (!player.is_eliminated())
-		{
-			player.eliminate();
+			t_player& player = m_map->get_player(i);
 
-			std::string message = k_text_eliminated;
-			std::string name = k_text_default_name;
-			std::string color;
-
-			switch (player.get_color())
+			if (!player.is_eliminated() && !player.has_lost())
 			{
-			case k_player_red:
-				color = k_text_red;
-				break;
-			case k_player_green:
-				color = k_text_green;
-				break;
-			case k_player_blue:
-				color = k_text_blue;
-				break;
-			case k_player_orange:
-				color = k_text_orange;
-				break;
-			case k_player_purple:
-				color = k_text_purple;
-				break;
-			case k_player_teal:
-				color = k_text_teal;
-				break;
-			case k_player_gray:
-				color = k_text_gray;
-				break;
-			}
-			message = replace_keywords(message, "%name", name, "%color", color);
-			if (text_count++ > 0)
-			{
-				text += k_text_and;
-				text += '\n';
-			}
-			text += message;
-			has_text = true;
-			if (m_map->is_multiplayer())
-			{
-				t_counted_ptr<t_network_message> network_message = new t_network_message(k_message_player_eliminated);
-				int                              player_number = m_map->get_player_number(player.get_color());
-
-				put<unsigned char>(*network_message, player_number);
-				get_network_manager()->send(0, network_message, false, true);
-				m_unknown_1cc[player_number] = true;
+				live_count++;
+				team = player.get_team();
 				if (!player.is_computer())
+					only_computers = false;
+			}
+			else if (!player.is_eliminated())
+			{
+				player.eliminate();
+
+				std::string message = k_text_eliminated;
+				std::string name = k_text_default_name;
+				std::string color;
+
+				switch (player.get_color())
 				{
-					// Another player at the computer takes the place of this one in the network.
-					if (player.is_local())
+				case k_player_red:
+					color = k_text_red;
+					break;
+				case k_player_green:
+					color = k_text_green;
+					break;
+				case k_player_blue:
+					color = k_text_blue;
+					break;
+				case k_player_orange:
+					color = k_text_orange;
+					break;
+				case k_player_purple:
+					color = k_text_purple;
+					break;
+				case k_player_teal:
+					color = k_text_teal;
+					break;
+				case k_player_gray:
+					color = k_text_gray;
+					break;
+				}
+				message = replace_keywords(message, "%name", name, "%color", color);
+				if (text_count++ > 0)
+				{
+					text += k_text_and;
+					text += '\n';
+				}
+				text += message;
+				has_text = true;
+				if (m_map->is_multiplayer())
+				{
+					t_counted_ptr<t_network_message> network_message = new t_network_message(k_message_player_eliminated);
+					int                              player_number = m_map->get_player_number(player.get_color());
+
+					put<unsigned char>(*network_message, player_number);
+					get_network_manager()->send(0, network_message, false, true);
+					m_unknown_1cc[player_number] = true;
+					if (!player.is_computer())
 					{
-						unsigned long player_id = player.get_network_id();
-						int           next_player_number = m_map->get_next_human_player();
-						t_player&     next_player = m_map->get_player(next_player_number);
-
-						if (!next_player.is_local())
+						// Another player at the computer takes the place of this one in the network.
+						if (player.is_local())
 						{
-							for (int j = 0; j < m_map->get_player_count(); j++)
-							{
-								t_player& other = m_map->get_player(j);
+							unsigned long player_id = player.get_network_id();
+							int           next_player_number = m_map->get_next_human_player();
+							t_player&     next_player = m_map->get_player(next_player_number);
 
-								if (other.get_network_id() == player_id)
-									other.set_network_player_id(next_player.get_network_id());
-							}
-							turn_ends = true;
-						}
-					}
-					else
-					{
-						int           previous = player_number;
-						unsigned long player_id = player.get_network_id();
-
-						do
-						{
-							previous--;
-							if (previous < 0)
-								previous = m_map->get_player_count() - 1;
-
-							t_player& previous_player = m_map->get_player(previous);
-
-							if (!previous_player.is_eliminated() && !previous_player.is_computer())
+							if (!next_player.is_local())
 							{
 								for (int j = 0; j < m_map->get_player_count(); j++)
 								{
 									t_player& other = m_map->get_player(j);
 
 									if (other.get_network_id() == player_id)
-										other.set_network_player_id(previous_player.get_network_id());
+										other.set_network_player_id(next_player.get_network_id());
 								}
+								turn_ends = true;
 							}
-						} while (previous != player_number);
+						}
+						else
+						{
+							int           previous = player_number;
+							unsigned long player_id = player.get_network_id();
+
+							do
+							{
+								previous--;
+								if (previous < 0)
+									previous = m_map->get_player_count() - 1;
+
+								t_player& previous_player = m_map->get_player(previous);
+
+								if (!previous_player.is_eliminated() && !previous_player.is_computer())
+								{
+									for (int j = 0; j < m_map->get_player_count(); j++)
+									{
+										t_player& other = m_map->get_player(j);
+
+										if (other.get_network_id() == player_id)
+											other.set_network_player_id(previous_player.get_network_id());
+									}
+								}
+							} while (previous != player_number);
+						}
 					}
 				}
 			}
 		}
-	}
-	if (has_text && !get_enable_auto_play())
-	{
-		t_counted_ptr<t_basic_dialog> dialog;
-
-		dialog = new t_basic_dialog(0);
-		dialog->set_text(text, k_justify_center);
-		dialog->add_ok_button();
-		dialog->open(false);
-		dialog->run_modal(false);
-	}
-	if (only_computers)
-	{
-		game_over(k_game_over_lost, -1, true);
-		return;
-	}
-	if (!m_map->has_standard_victory_condition())
-	{
-		if (turn_ends && !m_map->is_game_over())
-			do_end_turn(false);
-		return;
-	}
-	if (!m_map->get_current_player().is_computer())
-	{
-		if (live_count == 1)
+		if (has_text && !get_enable_auto_play())
 		{
-			if (!m_map->is_network())
-				game_over(k_game_over_won, m_map->get_current_player().get_team(), true);
-			else
-				game_over(m_map->get_current_player().get_team() == team ? k_game_over_won : k_game_over_lost, team, true);
+			t_counted_ptr<t_basic_dialog> dialog;
+
+			dialog = new t_basic_dialog(0);
+			dialog->set_text(text, k_justify_center);
+			dialog->add_ok_button();
+			dialog->open(false);
+			dialog->run_modal(false);
+		}
+		if (only_computers)
+			game_over(k_game_over_lost, -1, true);
+		else if (!m_map->has_standard_victory_condition())
+		{
+			if (turn_ends && !m_map->is_game_over())
+				do_end_turn(false);
 			return;
 		}
-
-		// Who has all towns wins some days later.
-		int owner = m_map->which_team_owns_all_towns();
-
-		if (owner != -1)
+		else
 		{
-			if (m_map->get_victory_team() == -1)
+			if (!m_map->get_current_player().is_computer())
 			{
-				ok_dialog(k_text_victory_initiated, false);
-				m_map->set_winning_team(owner);
+				if (live_count == 1)
+				{
+					if (!m_map->is_network())
+						game_over(k_game_over_won, m_map->get_current_player().get_team(), true);
+					else
+						game_over(m_map->get_current_player().get_team() == team ? k_game_over_won : k_game_over_lost, team, true);
+					return;
+				}
+				else
+				{
+					// Who has all towns wins some days later.
+					int owner = m_map->which_team_owns_all_towns();
+
+					if (owner != -1)
+					{
+						if (m_map->get_victory_team() == -1)
+						{
+							ok_dialog(k_text_victory_initiated, false);
+							m_map->set_winning_team(owner);
+						}
+					}
+					else if (m_map->get_victory_team() != -1)
+					{
+						ok_dialog(k_text_victory_terminated, false);
+						m_map->set_winning_team(-1);
+					}
+				}
 			}
-		}
-		else if (m_map->get_victory_team() != -1)
-		{
-			ok_dialog(k_text_victory_terminated, false);
-			m_map->set_winning_team(-1);
-		}
-	}
-	else if (m_map->get_victory_team() != -1)
-	{
-		if (m_map->which_team_owns_all_towns() == -1)
-		{
-			if (m_map->get_local_player().get_team() == m_map->get_victory_team())
-				ok_dialog(k_text_victory_terminated, false);
-			m_map->set_winning_team(-1);
+			else if (m_map->get_victory_team() != -1)
+			{
+				if (m_map->which_team_owns_all_towns() == -1)
+				{
+					if (m_map->get_local_player().get_team() == m_map->get_victory_team())
+						ok_dialog(k_text_victory_terminated, false);
+					m_map->set_winning_team(-1);
+				}
+			}
+			if (turn_ends && !m_map->is_game_over())
+				do_end_turn(false);
 		}
 	}
-	if (turn_ends && !m_map->is_game_over())
-		do_end_turn(false);
 }
 
 VA(0x004c5850, 0x436)

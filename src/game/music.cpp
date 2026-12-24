@@ -68,7 +68,6 @@ void set_music_volume(int volume)
 	set_bink_volume(g_music_volume);
 }
 
-
 VA(0x007a4260, 0x12e)
 void clear_music_cache()
 {

@@ -47,6 +47,7 @@ public:
 		void            clear_alignments();
 		void            create_windows(t_network_setup* setup, t_screen_point const& position, t_help_block const& help);
 		void            enable_alignment_buttons(bool enabled);
+		void            show_alignment_buttons(bool visible); // and enables them with it
 		int             get_alignment() const; // the index of the chosen one
 		t_button*       get_alignment_down_button() const;
 		t_button*       get_alignment_up_button() const;
@@ -183,6 +184,7 @@ private:
 	void           receive_position_request(t_counted_ptr<t_network_message> message);
 	void           receive_ready(t_counted_ptr<t_network_message> message);
 	bool           receive_setup(t_counted_ptr<t_network_message> message);
+	void           drop_player(unsigned long id);
 	void           remove_player(unsigned long id);
 	bool           send_setup(unsigned long id);
 	void           set_difficulty(t_difficulty difficulty);

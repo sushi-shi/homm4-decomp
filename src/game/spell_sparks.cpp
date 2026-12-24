@@ -33,8 +33,8 @@ t_combat_creature_list get_sparks_targets(t_combat_creature* creature, t_directi
 	int                       size = creature->get_footprint_size() + range * 2;
 	t_combat_footprint const& footprint = get_combat_footprint(size);
 	t_map_point_2d            cell;
-	t_battlefield&            battlefield = creature->get_battlefield();
 	t_map_point_2d            offset;
+	t_battlefield&            battlefield = creature->get_battlefield();
 	t_combat_creature_list    result;
 	int                       angle = get_angle(direction);
 
@@ -52,26 +52,29 @@ t_combat_creature_list get_sparks_targets(t_combat_creature* creature, t_directi
 
 			t_combat_creature* target = battlefield.get_creature(cell);
 
-			if (target == 0 || target == creature)
+			if (target == 0)
+				continue;
+			if (target == creature)
 				continue;
 			if (!can_affect(*creature, k_spell_burning_hands, *target))
 				continue;
 
-			t_combat_creature_list::iterator iterator;
+			t_combat_creature_list::iterator iterator = result.begin();
+			t_combat_creature_list::iterator end = result.end();
 
-			for (iterator = result.begin(); iterator != result.end(); ++iterator)
+			for (; iterator != end; iterator++)
 			{
 				if ((*iterator).get() == target)
 					break;
 			}
-			if (iterator != result.end())
+			if (iterator != end)
 				continue;
-			cell = cell << 4;
-			cell += k_half_battlefield_cell;
+			cell = (cell << 4) + k_half_battlefield_cell;
 
 			int target_angle = get_angle(center, cell);
+			int difference = get_difference(target_angle, angle);
 
-			if (get_difference(target_angle, angle) * 2 > arc)
+			if (difference * 2 > arc)
 				continue;
 			result.push_back(target);
 		}

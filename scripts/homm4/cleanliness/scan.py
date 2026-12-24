@@ -31,6 +31,13 @@ PLACEHOLDER = re.compile(r"(?:^|_)(?:unknown|unk|field|sub|fn)(?:_?\d*|_[0-9a-f]
 THROUGH = (K.UNEXPOSED_EXPR, K.PAREN_EXPR)
 NUMBERS = {T.INT, T.UINT, T.SHORT, T.USHORT, T.LONG, T.ULONG, T.CHAR_S, T.SCHAR, T.UCHAR, T.FLOAT, T.DOUBLE, T.LONGLONG}
 COMPARE = {"EQ", "NE", "LT", "GT", "LE", "GE"}
+#: The kind for a form that costs units of the inliner's budget and that nobody writes for its own sake.
+DEVICE = "device for the inliner"
+#: The statements that have others inside, and expressions whose result is what they do.
+NESTED = {K.IF_STMT, K.FOR_STMT, K.WHILE_STMT, K.DO_STMT, K.SWITCH_STMT, K.COMPOUND_STMT, K.CXX_TRY_STMT, K.CASE_STMT, K.DEFAULT_STMT,
+          K.LABEL_STMT}
+NO_EFFECT = {K.DECL_REF_EXPR, K.MEMBER_REF_EXPR, K.INTEGER_LITERAL, K.CXX_BOOL_LITERAL_EXPR, K.FLOATING_LITERAL, K.STRING_LITERAL,
+             K.CHARACTER_LITERAL, K.ARRAY_SUBSCRIPT_EXPR, K.CXX_STATIC_CAST_EXPR, K.CSTYLE_CAST_EXPR, K.CXX_FUNCTIONAL_CAST_EXPR}
 
 
 @cache
@@ -89,6 +96,31 @@ def pointee(type_):
     return type_.get_pointee() if type_.kind in (T.POINTER, T.LVALUEREFERENCE) else None
 
 
+def destroys(type_) -> bool:
+    """The type, or a base of it, has a destructor that somebody wrote."""
+    class_ = type_.get_canonical().get_declaration()
+    parts = list((class_.specialized_template or class_).get_children()) if type_.get_canonical().kind != T.INVALID else []
+    return any(part.kind == K.DESTRUCTOR or part.kind == K.CXX_BASE_SPECIFIER and destroys(part.type) for part in parts)
+
+
+def leaves_code(cursor, inside: tuple = ()) -> bool:
+    """A `new` or a call is in it, also in the body of a function that could be inlined, whose body is out of sight."""
+    if cursor.kind == K.CXX_NEW_EXPR:
+        return True
+    called = cursor.referenced if cursor.kind == K.CALL_EXPR else None
+    if cursor.kind == K.CALL_EXPR and called is None and inside:                # what it calls depends on a template
+        return True
+    if called is not None and called.kind == K.CONSTRUCTOR:             # one the compiler made stands where its class does
+        written = called.location != called.semantic_parent.location
+        if written and called.get_definition() is None and called.semantic_parent.semantic_parent.spelling != "std":
+            return True
+    elif called is not None:
+        body = (called.specialized_template or called).get_definition()
+        if called.is_virtual_method() or body is None or body.hash not in inside and leaves_code(body, (*inside, body.hash)):
+            return True
+    return any(leaves_code(child, inside) for child in cursor.get_children())
+
+
 def needless(cursor) -> str | None:
     """Why this cast could go: the value has the type already, or enum_operators.h has a function for the step."""
     inner = [strip(child) for child in cursor.get_children() if child.kind.is_expression()]
@@ -107,12 +139,15 @@ def needless(cursor) -> str | None:
 class Scan:
     def __init__(self, unit: str):
         self.files = {str(path): path for path in owners()[unit]}
-        self.sites, self.records = {}, []
+        self.sites, self.records, self.locals = {}, [], {}
         self.lines = {name: texts()[path].split("\n") for name, path in self.files.items()}
         self.unit = cindex.Index.create().parse(str(units()[unit]), clang.arguments())
         for cursor in self.unit.cursor.get_children():
             if cursor.location.file and cursor.location.file.name in self.files:
                 self.walk(cursor, [])
+        for variable, function, reads, values in self.locals.values():
+            if not reads:
+                self.only_set(variable, function, values)
 
     def text(self, cursor) -> str:
         """The source between the ends of a cursor."""
@@ -200,6 +235,8 @@ class Scan:
 
     def binary_operator(self, cursor, above):
         name, sides = cursor.binary_operator.name, [strip(child) for child in cursor.get_children()]
+        if name == "Assign" and sides[0].kind == K.MEMBER_REF_EXPR and self.text(sides[0]) == self.text(sides[1]):
+            self.site(DEVICE, "self-assignment", cursor)
         if name in COMPARE and len(sides) == 2:
             for one, other in (sides, sides[::-1]):
                 literal = strip(next(iter(one.get_children()), one)) if one.kind == K.UNARY_OPERATOR else one
@@ -258,8 +295,83 @@ class Scan:
         self.site("goto", "", cursor)
 
     def compound_stmt(self, cursor, above):
+        inside = list(cursor.get_children())
         if above and above[-1].kind == K.COMPOUND_STMT:
             self.site("bare block", "", cursor)
+        elif above and above[-1].kind in (K.IF_STMT, K.FOR_STMT, K.WHILE_STMT) and len(inside) == 1:
+            self.braces(cursor, inside[0], above[-1])
+        for child in inside:
+            self.statement(child)
+
+    # what only costs something --------------------------------------------------------------------------------------
+
+    def braces(self, block, only, owner) -> None:
+        """One simple statement in braces, where neither it nor the head of its `if` or loop needs a second line."""
+        text = self.text(block)
+        if only.kind in NESTED or only.kind == K.DECL_STMT or not text or "//" in text or text.count("\n") > 2:
+            return
+        first = next(iter(owner.get_children()))
+        head = owner.extent.start.line if first.extent.end.line >= block.extent.start.line else first.extent.end.line
+        if owner.extent.start.line == head or first.extent.start.line == head:
+            self.site(DEVICE, "braces around one statement", block, self.text(only).split("\n")[0] + ";")
+
+    def statement(self, cursor) -> None:
+        inner, text = strip(cursor), self.text(cursor)
+        if not cursor.kind.is_expression() or not text or re.match(r"assert\b", text):
+            return
+        if inner.kind in (K.DECL_REF_EXPR, K.MEMBER_REF_EXPR) and "(" in text:       # a call that clang could not resolve
+            return
+        idle = inner.kind in NO_EFFECT or (inner.kind == K.UNARY_OPERATOR and "++" not in text and "--" not in text)
+        if idle or (inner.kind == K.BINARY_OPERATOR and inner.binary_operator.name not in ("Assign", "Comma")):
+            self.site(DEVICE, "no effect", cursor)
+
+    def paren_expr(self, cursor, above):
+        """Parentheses around all of a result, a value or a condition; `while ((x = f()))` says that the = is meant."""
+        parent = next((outer for outer in reversed(above) if outer.kind != K.UNEXPOSED_EXPR), None)
+        if parent is None or not self.text(cursor).startswith("("):
+            return
+        inner = strip(cursor)
+        if inner.kind == K.BINARY_OPERATOR and inner.binary_operator.name == "Assign":
+            return
+        whole = parent.kind in (K.RETURN_STMT, K.IF_STMT, K.WHILE_STMT, K.VAR_DECL, K.PAREN_EXPR, K.COMPOUND_STMT)
+        if parent.kind == K.BINARY_OPERATOR and parent.binary_operator.name == "Assign":
+            whole = list(parent.get_children())[1].extent == cursor.extent
+        if whole:
+            self.site(DEVICE, "parentheses", cursor)
+
+    def decl_ref_expr(self, cursor, above):
+        variable = cursor.referenced
+        if variable is None or variable.kind != K.VAR_DECL or (found := self.locals.get(variable.hash)) is None:
+            return
+        parent = next((outer for outer in reversed(above) if outer.kind not in THROUGH), None)
+        if parent is not None and parent.kind == K.BINARY_OPERATOR and parent.binary_operator.name == "Assign":
+            target, value = parent.get_children()
+            if strip(target) == cursor and above[-2 if above[-1] == parent else -3].kind in NESTED:
+                if self.text(target) == self.text(value):
+                    self.site(DEVICE, "self-assignment", parent)
+                found[3].append(value)
+                return
+        found[2].append(cursor)
+
+    def only_set(self, variable, function, values: list) -> None:
+        """A local that nothing reads and that leaves nothing in the code. A `new` and the call of a function whose body is out of
+        sight stay there and prove the statement; an object with a value and a destructor can be there for what that does at the end."""
+        lines, at = self.lines[variable.location.file.name], variable.location.line - 1
+        said = lines[at]
+        while at and lines[at - 1].strip().startswith("//"):
+            at -= 1
+            said += lines[at]
+        code = re.sub(r'"(\\.|[^"\\\n])*"|//[^\n]*', "", self.text(function))
+        # An assert is empty here, and clang drops what it cannot resolve: the name in the text without a place in the tree.
+        seen = sum(1 + len(reads) + len(sets) for other, body, reads, sets in self.locals.values()
+                   if other.spelling == variable.spelling and body == function)
+        guard = (variable.type.get_canonical().kind == T.RECORD and not bare(variable.type).startswith("std::")
+                 and re.search(r"[(=]", self.text(variable)) is not None and destroys(variable.type))
+        if guard or any(map(leaves_code, [variable, *values])) or "Dead in retail" in said:
+            return
+        if len(re.findall(rf"(?<![.\w])(?<!->){variable.spelling}\b", code)) > seen:
+            return
+        self.site(DEVICE, "only set", variable)
 
     def conditional_operator(self, cursor, above):
         if above and above[-1].kind == K.COMPOUND_STMT:
@@ -346,8 +458,20 @@ class Scan:
 
     function_decl = destructor = function_template = function
 
+    def storage(self, cursor, above):
+        if cursor.type.is_volatile_qualified():
+            self.site(DEVICE, "volatile", cursor)
+        if cursor.storage_class == cindex.StorageClass.REGISTER:
+            self.site(DEVICE, "register", cursor)
+
+    field_decl = parm_decl = storage
+
     def var_decl(self, cursor, above):
+        self.storage(cursor, above)
         inside = any(parent.kind == K.COMPOUND_STMT for parent in above)
+        if inside and cursor.spelling and above[-1].kind != K.CXX_CATCH_STMT and cursor.storage_class not in (cindex.StorageClass.STATIC, cindex.StorageClass.EXTERN):
+            owner = next(parent for parent in above if parent.kind == K.COMPOUND_STMT)
+            self.locals[cursor.hash] = (cursor, owner, [], [])
         start = next((child for child in cursor.get_children() if child.kind.is_expression()), None)
         in_source = cursor.location.file.name.endswith(".cpp")
         if cursor.storage_class == cindex.StorageClass.EXTERN and in_source and start is None:

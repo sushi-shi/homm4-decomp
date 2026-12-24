@@ -79,16 +79,17 @@ VA(0x00803060, 0x358)
 bool t_respawn_point::respawn(t_adventure_map& map)
 {
 	std::vector<t_counted_ptr<t_player> > const&          players = map.get_players();
-	std::vector<t_counted_ptr<t_player> >::const_iterator player;
+	std::vector<t_counted_ptr<t_player> >::const_iterator i;
 
-	for (player = players.begin(); player != players.end(); ++player)
+	for (i = players.begin(); i != players.end(); ++i)
 	{
-		t_army_array*          armies = (*player)->get_armies();
+		t_player*              player = *i;
+		t_army_array*          armies = player->get_armies();
 		t_army_array::iterator other;
 
 		for (other = armies->begin(); other != armies->end(); ++other)
 		{
-			t_adv_map_point distance = m_location - (*other)->get_position();
+			t_level_map_point_2d distance = m_location - (*other)->get_position();
 
 			if (distance.level == 0 && abs(distance.row) <= k_free_distance && abs(distance.column) <= k_free_distance)
 				return false;
@@ -97,7 +98,7 @@ bool t_respawn_point::respawn(t_adventure_map& map)
 
 	t_creature_type creature = map.get_next_month_creature();
 	bool            in_water = map.is_ocean(m_location);
-	int             experience = get_current_xp(0);
+	int             experience = get_current_xp(map.get_day());
 	int             creature_experience;
 
 	if (in_water)
@@ -113,11 +114,11 @@ bool t_respawn_point::respawn(t_adventure_map& map)
 
 	t_counted_ptr<t_army> army = new t_army(creature, count, m_creature_experience, m_growth, m_hero_experience,
 	                                        m_patrol_type, m_patrol_radius, m_location);
-	int i = 0;
+	int player_number = 0;
 
-	while (army->preplacement(map, i))
-		i++;
-	if (map.get_adv_tile(m_location).blocks_army(army->get_creatures(), map, m_location.on_bridge, k_path_search_0))
+	while (army->preplacement(map, player_number))
+		player_number++;
+	if (map.get_adv_tile(m_location).blocks_army(*army, map, m_location.on_bridge, k_path_search_0))
 		return false;
 	army->place(map, m_location);
 	if (experience > 0)

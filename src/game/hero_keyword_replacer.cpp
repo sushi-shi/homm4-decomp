@@ -121,7 +121,7 @@ void t_hero_keyword_replacer::add_skill(t_skill const& skill)
 VA(0x0073a6b0, 0x374)
 void t_hero_keyword_replacer::add_artifact(t_artifact const& artifact)
 {
-	t_replacements::iterator position;
+	t_replacements::iterator position; // Dead in retail (never used)
 
 	m_replacements["%artifact"] = artifact.get_name(false);
 	m_replacements["%an_artifact"] = artifact.get_name(true);

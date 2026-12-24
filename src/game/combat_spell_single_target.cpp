@@ -2121,7 +2121,7 @@ public:
 };
 
 t_combat_spell_registration<t_spell_hypnotize> const k_hypnotize_registration(k_spell_hypnotize);
-t_combat_spell_registration<t_spell_hypnotize> const k_short_hypnotism_registration(k_spell_short_hypnotism);
+t_combat_spell_registration<t_spell_hypnotize> const k_short_hypnotize_registration(k_spell_short_hypnotism);
 }
 
 VA(0x0061a500, 0x176)

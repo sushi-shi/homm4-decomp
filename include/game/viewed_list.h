@@ -13,23 +13,11 @@ class t_viewed_list : public std::vector<t_type>
 	typedef std::vector<t_type> t_base;
 
 public:
-	t_viewed_list()
-	{
-	}
+	t_viewed_list();
 	virtual ~t_viewed_list();
 
-	void attach(t_list_viewer* viewer)
-	{
-		if (std::find(m_viewers.begin(), m_viewers.end(), viewer) == m_viewers.end())
-			m_viewers.push_back(viewer);
-	}
-	void detach(t_list_viewer* viewer)
-	{
-		std::vector<t_list_viewer*>::iterator i = std::find(m_viewers.begin(), m_viewers.end(), viewer);
-
-		if (i != m_viewers.end())
-			m_viewers.erase(i);
-	}
+	void attach(t_list_viewer* viewer);
+	void detach(t_list_viewer* viewer);
 	void erase(iterator position);
 	void insert(iterator position, t_type const& value);
 	void push_back(t_type const& value);
@@ -37,6 +25,27 @@ public:
 private:
 	std::vector<t_list_viewer*> m_viewers;
 };
+
+template <class t_type>
+t_viewed_list<t_type>::t_viewed_list()
+{
+}
+
+template <class t_type>
+void t_viewed_list<t_type>::attach(t_list_viewer* viewer)
+{
+	if (std::find(m_viewers.begin(), m_viewers.end(), viewer) == m_viewers.end())
+		m_viewers.push_back(viewer);
+}
+
+template <class t_type>
+void t_viewed_list<t_type>::detach(t_list_viewer* viewer)
+{
+	std::vector<t_list_viewer*>::iterator i = std::find(m_viewers.begin(), m_viewers.end(), viewer);
+
+	if (i != m_viewers.end())
+		m_viewers.erase(i);
+}
 
 template <class t_type>
 t_viewed_list<t_type>::~t_viewed_list()

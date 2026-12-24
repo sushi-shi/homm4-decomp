@@ -128,15 +128,14 @@ t_toggle_button* t_scenario_dialog::add_tab(char const* name, std::string const&
 {
 	t_screen_rect         rect;
 	std::string           base_name = name;
+	t_screen_point        origin;
 	t_help_block const&   help = get_help_block("campaign");
 	t_bitmap_layer const* layer = m_bitmaps->find((base_name + "_pressed").c_str());
 
 	if (layer == 0)
 		return 0;
 	rect = layer->get_rect();
-
-	t_screen_point origin = rect.top_left();
-
+	origin = rect.top_left();
 	rect -= origin;
 	rect.top = 14;
 
@@ -273,7 +272,7 @@ void t_scenario_dialog::create_buttons()
 	set_help(pause_button, help, "pause_button");
 }
 
-// Still open: the inliner has 1 to 32 units more for the strings here than in the original.
+// Evidence: not exact, the inliner has 1 to 32 units more for the strings here than in the original.
 VA(0x00679e60, 0xcbd)
 void t_scenario_dialog::create_icons()
 {

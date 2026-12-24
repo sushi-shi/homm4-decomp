@@ -47,9 +47,7 @@ void t_combat_path_map::init_map(t_battlefield const& battlefield, t_combat_path
 		{
 			data->is_off_map = battlefield.off_map(size, point);
 			if (data->is_off_map)
-			{
 				data->is_obstacle = true;
-			}
 			else
 			{
 				blockage = blockage_map.can_place(point, footprint);
@@ -297,8 +295,9 @@ t_combat_path_blockage t_combat_path_blockage_map::can_place(t_map_point_2d cons
 {
 	t_combat_path_blockage result;
 	int                    size = footprint.get_size();
-	bool const*            cells = footprint.get();
 	t_map_point_2d         offset;
+	t_map_point_2d         position;
+	bool const*            cells = footprint.get();
 
 	result.is_obstacle = false;
 	result.is_blocked = false;
@@ -311,8 +310,7 @@ t_combat_path_blockage t_combat_path_blockage_map::can_place(t_map_point_2d cons
 			if (!*cells++)
 				continue;
 
-			t_map_point_2d position = point + offset;
-
+			position = point + offset;
 			if (!is_valid(position))
 			{
 				result.is_obstacle = true;

@@ -12,7 +12,7 @@
 
 // The set of masks for each number. Some numbers share a set.
 DATA(0x00a86e88)
-static char const* const k_names[] = {
+static char const* k_names[] = {
 	"water_to_land 1", "water_to_land 1", "water_to_land 2", "water_to_land 2", "water_to_land 3",
 	"land_to_water 1", "land_to_water 1", "land_to_water 2", "land_to_water 2", "land_to_water 3",
 	"road 1",          "road 1",          "road 2",          "road 2",          "road 2",

@@ -39,7 +39,9 @@
 #include "spell.h"
 #include "spell_ai_importance_map.h"
 #include "uncopyable.h"
+#include "vector_set.h"
 
+class t_visibility_point;
 class t_adventure_ai;
 class t_adventure_frame;
 class t_adventure_map_window;
@@ -76,7 +78,8 @@ public:
 	void            update_event_buffer();
 	t_player const& get_current_player() const;
 	t_player&       get_current_player();
-	t_adventure_ai& get_ai();
+	t_adventure_ai&       get_ai();
+	t_adventure_ai const& get_ai() const;
 	t_player& get_local_player() const
 	{
 		return *m_players[m_local_player];
@@ -141,6 +144,21 @@ public:
 	                   bool is_multi_scenario, bool can_choose_position, t_progress_handler* handler, t_player_setup const* setups,
 	                   t_difficulty difficulty, int unknown_9f8, t_counted_ptr<t_carryover_data> carryover_data,
 	                   bool guards_can_move, bool unknown_618);
+	unsigned int    get_new_global_id()
+	{
+		return m_global_id_factory.get_new_id();
+	}
+	// The object that an army sets off when it comes to the point from the direction.
+	t_adventure_object* get_trigger_object(t_adv_map_point const& point, t_direction direction, t_creature_array const* army) const;
+	// The points whose visibility changes come into the set.
+	void increase_visibility(int team, t_level_map_point_2d const& point, t_map_point_2d const& size, int scouting_range,
+	                         int attack_range, t_skill_mastery anti_stealth, t_vector_set<t_visibility_point>& changes);
+	bool is_ramp_open(t_adv_map_point const& point, t_direction direction) const;
+	void on_visibility_changed(int team, int level, t_vector_set<t_visibility_point>& changes);
+	void remove_visibility(int team, t_level_map_point_2d const& point, t_map_point_2d const& size, int scouting_range,
+	                       t_vector_set<t_visibility_point>& changes);
+	void remove_object(t_adventure_object* object);
+	void remove_object(unsigned int const& global_id);
 	void            remove(t_army* army);
 	void            remove(t_ownable_garrisonable_adv_object* garrison);
 	void            set_loss_condition_string(t_player_color color, std::string const& text)
@@ -297,6 +315,10 @@ protected:
 	void store_carry_out_data();
 
 private:
+	friend class t_adventure_object;
+
+	int place_object(t_adventure_object* object, t_adv_map_point point); // returns its number
+
 	typedef std::map<unsigned int, t_counted_ptr<t_adventure_object> > t_global_id_map;
 	typedef std::vector<t_counted_ptr<t_global_continuous_event> >  t_continuous_event_vector;
 	typedef std::vector<t_counted_ptr<t_global_placed_event> >      t_placed_event_vector;

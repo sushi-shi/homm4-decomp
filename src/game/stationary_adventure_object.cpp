@@ -100,7 +100,7 @@ int t_stationary_adventure_object::get_subimage_depth_offset(int subimage) const
 {
 	int result = t_abstract_stationary_adv_object::get_subimage_depth_offset(subimage);
 
-	if (is_floating())
+	if (m_position.on_bridge)
 		return result - 1;
 	return result;
 }

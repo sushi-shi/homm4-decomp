@@ -18,10 +18,27 @@ struct t_map_rect_2d
 	{
 	}
 
+	t_map_point_2d top_left() const
+	{
+		return t_map_point_2d(top, left);
+	}
+
 	int top;
 	int left;
 	int bottom;
 	int right;
 };
+
+inline bool intersect(t_map_rect_2d const& left, t_map_rect_2d const& right)
+{
+	return left.left < right.right && right.left < left.right && left.top < right.bottom && right.top < left.bottom;
+}
+
+inline t_map_rect_2d intersection(t_map_rect_2d const& left, t_map_rect_2d const& right)
+{
+	return t_map_rect_2d(left.top > right.top ? left.top : right.top, left.left > right.left ? left.left : right.left,
+	                     left.bottom < right.bottom ? left.bottom : right.bottom,
+	                     left.right < right.right ? left.right : right.right);
+}
 
 #endif

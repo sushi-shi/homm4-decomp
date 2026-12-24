@@ -1668,3 +1668,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "stationary_adventure_object"
 source = "src/game/stationary_adventure_object.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adventure_object"
+source = "src/game/adventure_object.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

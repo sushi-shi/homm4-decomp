@@ -1,0 +1,810 @@
+#include "precompiled.h"
+
+#include "adventure_object.h"
+
+#include <math.h>
+
+#include "abstract_adventure_map.h"
+#include "adv_object_icon_type.h"
+#include "adventure_ai.h"
+#include "adventure_map.h"
+#include "adventure_map_window.h"
+#include "adventure_path_finder.h"
+#include "army.h"
+#include "army_array.h"
+#include "creature_array.h"
+#include "creature_stack.h"
+#include "direction.h"
+#include "footprint.h"
+#include "handler.h"
+#include "hero.h"
+#include "map_renderer.h"
+#include "map_segment_overlay.h"
+#include "mini_map_renderer.h"
+#include "options.h"
+#include "pathfinding_subject.h"
+#include "player.h"
+#include "streambuf_operators.h"
+#include "tile_visibility_data.h"
+#include "va.h"
+#include "vector_set.h"
+#include "visibility_point.h"
+
+namespace
+{
+
+struct t_find_adjacent_space_helper_data
+{
+	t_adventure_map const*                     map;
+	t_creature_array const*                    army;
+	bool                                       at_sea;
+	t_handler_2<t_adv_map_point const&, bool&> filter;
+};
+
+class t_find_nearby_space_scanner
+{
+public:
+	bool find_nearby_space(t_adv_map_point& result, t_adventure_path_finder& finder, t_creature_array const& army);
+
+private:
+	void pathfinder_callback(t_adventure_path_point const& point, bool& done);
+
+	t_creature_array const* m_army;
+	t_adv_map_point*        m_result;
+	bool                    m_found;
+	t_adventure_map const*  m_map;
+};
+
+}
+
+VA(0x004f93b0, 0xdf)
+t_adventure_object::t_adventure_object()
+{
+	m_global_id = 0;
+	m_map = 0;
+	m_map_id = -1;
+	m_is_floating = false;
+	m_move_count = 0;
+	m_event_recordable = true;
+}
+
+VA(0x004f9490, 0x9f)
+t_adventure_object::~t_adventure_object()
+{
+}
+
+VA(0x004f9530, 0x14)
+std::auto_ptr<t_abstract_adv_object> t_adventure_object::clone() const
+{
+	return std::auto_ptr<t_abstract_adv_object>(0);
+}
+
+void t_adventure_object::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
+                                          t_adventure_frame* frame)
+{
+}
+
+VA(0x004f9550, 0x4)
+bool t_adventure_object::is_event_recordable() const
+{
+	return m_event_recordable;
+}
+
+VA(0x004f9560, 0xa)
+void t_adventure_object::set_event_recordable(bool recordable)
+{
+	m_event_recordable = recordable;
+}
+
+VA(0x004f9570, 0x1b)
+std::string t_adventure_object::get_balloon_help() const
+{
+	return get_name();
+}
+
+void t_adventure_object::initialize(t_adventure_map& map)
+{
+}
+
+bool t_adventure_object::is_bridge() const
+{
+	return false;
+}
+
+bool t_adventure_object::is_ramp() const
+{
+	return false;
+}
+
+VA(0x004f9590, 0x16a)
+void t_adventure_object::place(t_adventure_map& map, t_adv_map_point const& point)
+{
+	update_state();
+	m_is_floating = false;
+	m_map = &map;
+	m_position = point;
+	if (m_global_id == 0)
+		m_global_id = map.get_new_global_id();
+	m_map_id = map.place_object(this, point);
+	set_adventure_manager_for_memory_cache(m_map);
+
+	t_player* owner = get_owner();
+
+	if (owner == 0)
+		return;
+
+	int                              team = owner->get_team();
+	t_vector_set<t_visibility_point> changes;
+	t_footprint const&               footprint = get_footprint();
+
+	map.increase_visibility(team, m_position, footprint.get_size(), get_scouting_range(), get_attack_range(),
+	                        get_anti_stealth_level(), changes);
+	if (!changes.empty())
+		map.on_visibility_changed(team, m_position.level, changes);
+}
+
+bool t_adventure_object::preplacement(t_adventure_map& map, int player_number)
+{
+	return true;
+}
+
+VA(0x004f9700, 0x17)
+void t_adventure_object::destroy()
+{
+	if (m_map != 0 && m_map_id >= 0)
+		m_map->remove_object(this);
+}
+
+VA(0x004f9720, 0x8)
+void t_adventure_object::on_adventure_map_destruction()
+{
+	m_map = 0;
+}
+
+VA(0x004f9730, 0xe8)
+void t_adventure_object::on_removed()
+{
+	m_map_id = -1;
+
+	t_player* owner = get_owner();
+
+	if (owner == 0)
+		return;
+
+	int                              team = owner->get_team();
+	t_vector_set<t_visibility_point> changes;
+	t_footprint const&               footprint = get_footprint();
+
+	m_map->remove_visibility(team, m_position, footprint.get_size(), get_scouting_range(), changes);
+	if (!changes.empty())
+		m_map->on_visibility_changed(team, m_position.level, changes);
+}
+
+int t_adventure_object::get_scouting_range() const
+{
+	return 0;
+}
+
+int t_adventure_object::get_version() const
+{
+	return 0;
+}
+
+VA(0x004f9820, 0x4a)
+void t_adventure_object::on_move_begin()
+{
+	if (m_map_id < 0)
+		return;
+	if (m_move_count++ > 0)
+		return;
+	t_map_renderer::on_moving_adv_object(*m_map, m_map_id);
+	t_mini_map_renderer::on_adv_object_moved(*m_map, m_map_id);
+	float_object();
+}
+
+VA(0x004f9870, 0x4c)
+void t_adventure_object::on_move_end()
+{
+	if (m_map_id < 0)
+		return;
+	if (m_move_count == 0)
+		return;
+	if (--m_move_count > 0)
+		return;
+	sink_object();
+	t_map_renderer::on_adv_object_moved(*m_map, m_map_id);
+	t_mini_map_renderer::on_adv_object_moved(*m_map, m_map_id);
+}
+
+VA(0x004f98c0, 0x257)
+void t_adventure_object::move(t_adv_map_point const& point)
+{
+	t_adv_map_point old_position = m_position;
+
+	if (point == old_position)
+		return;
+	on_move_begin();
+	m_position = point;
+
+	t_player* owner = get_owner();
+
+	if (owner != 0)
+	{
+		int                              team = owner->get_team();
+		t_map_point_2d                   size = get_footprint().get_size();
+		t_vector_set<t_visibility_point> changes;
+
+		m_map->remove_visibility(team, old_position, size, get_scouting_range(), changes);
+		if (old_position.level != m_position.level && !changes.empty())
+		{
+			m_map->on_visibility_changed(team, old_position.level, changes);
+			changes.clear();
+		}
+		m_map->increase_visibility(team, m_position, size, get_scouting_range(), get_attack_range(),
+		                           get_anti_stealth_level(), changes);
+		if (!changes.empty())
+			m_map->on_visibility_changed(team, m_position.level, changes);
+	}
+	on_move_end();
+}
+
+bool t_adventure_object::is_triggered_by(t_creature_array const& army) const
+{
+	return true;
+}
+
+bool t_adventure_object::blocks_army(t_creature_array const& army, t_path_search_type search_type) const
+{
+	return false;
+}
+
+void t_adventure_object::left_double_click(t_mouse_event const& event, t_adventure_frame* frame)
+{
+}
+
+void t_adventure_object::right_click(t_mouse_event const& event, t_adventure_frame* frame)
+{
+}
+
+void t_adventure_object::update_state()
+{
+}
+
+void t_adventure_object::preprocess_new_day()
+{
+}
+
+void t_adventure_object::process_new_day()
+{
+}
+
+VA(0x004f9b20, 0xba)
+bool t_adventure_object::get_trigger_cell(t_adv_map_point& result) const
+{
+	t_footprint const& footprint = get_footprint();
+	t_map_point_2d     point;
+	t_map_point_2d     size = footprint.get_size();
+
+	for (point.row = 0; point.row < size.row; point.row++)
+	{
+		for (point.column = 0; point.column < size.column; point.column++)
+		{
+			if (footprint.is_trigger_cell(point))
+			{
+				result = m_position + point;
+				return true;
+			}
+		}
+	}
+	return false;
+}
+
+VA(0x004f9be0, 0x2b6)
+bool t_adventure_object::scan_adjacent_spaces(t_handler_3<t_adv_map_point const&, t_adv_map_point const&, bool&> handler,
+                                              t_adv_map_point& result) const
+{
+	if (m_map == 0)
+		return false;
+
+	static t_map_point_2d const* offsets = get_direction_offsets();
+
+	t_footprint const& footprint = get_footprint();
+	t_adv_map_point    position;
+	t_adv_map_point    adjacent_position;
+	t_map_point_2d     point;
+	t_map_point_2d     size = footprint.get_size();
+	int                direction;
+
+	for (point.row = 0; point.row < size.row; point.row++)
+	{
+		for (point.column = 0; point.column < size.column; point.column++)
+		{
+			if (!footprint.is_trigger_cell(point))
+				continue;
+			position = m_position + point;
+			for (direction = 0; direction < k_direction_count; direction++)
+			{
+				adjacent_position = position + offsets[direction];
+				if (!m_map->is_valid(adjacent_position))
+					continue;
+				if (m_map->is_ramp_open(m_position + point, static_cast<t_direction>(direction)))
+					adjacent_position.on_bridge = !adjacent_position.on_bridge;
+				if (m_map->get_trigger_object(adjacent_position, static_cast<t_direction>((direction - 4) & 7), 0) != 0)
+					continue;
+
+				bool found = false;
+
+				handler(adjacent_position, position, found);
+				if (found)
+				{
+					result = adjacent_position;
+					return true;
+				}
+			}
+		}
+	}
+	return false;
+}
+
+VA(0x004f9ea0, 0x94)
+bool t_adventure_object::find_adjacent_space(t_adv_map_point& result, t_creature_array const& army,
+                                             t_handler_2<t_adv_map_point const&, bool&> filter) const
+{
+	return find_adjacent_space(result, army, army.is_boat(), filter);
+}
+
+VA(0x004fa120, 0x117)
+static void find_adjacent_space_helper(t_adv_map_point const& point, bool& found, t_find_adjacent_space_helper_data& data)
+{
+	if (!data.map->is_open(point, *data.army))
+		return;
+	if ((!point.on_bridge && data.map->is_ocean(point)) != data.at_sea)
+		return;
+	if (data.map->get_adv_tile(point).has_ramp() && !point.on_bridge)
+		return;
+
+	bool is_excluded = false;
+
+	data.filter(point, is_excluded);
+	if (!is_excluded)
+		found = true;
+}
+
+VA(0x004f9f40, 0x1db)
+bool t_adventure_object::find_adjacent_space(t_adv_map_point& result, t_creature_array const& army, bool at_sea,
+                                             t_handler_2<t_adv_map_point const&, bool&> filter) const
+{
+	t_find_adjacent_space_helper_data data;
+
+	data.map = m_map;
+	data.army = &army;
+	data.at_sea = at_sea;
+	data.filter = filter;
+
+	t_handler_3<t_adv_map_point const&, bool&, t_find_adjacent_space_helper_data&> helper
+	    = function_3_handler(find_adjacent_space_helper);
+	t_handler_2<t_adv_map_point const&, bool&> handler = add_3rd_argument<t_adv_map_point const&, bool&, t_find_adjacent_space_helper_data&>(helper, data);
+
+	return scan_adjacent_spaces(new t_discard_2nd_handler_3<t_adv_map_point const&, t_adv_map_point const&, bool&>(handler),
+	                            result);
+}
+
+bool t_find_nearby_space_scanner::find_nearby_space(t_adv_map_point& result, t_adventure_path_finder& finder,
+                                                    t_creature_array const& army)
+{
+	m_map = &finder.get_map();
+	m_army = &army;
+	m_result = &result;
+	m_found = false;
+	finder.handler_based_search(bound_handler(*this, &t_find_nearby_space_scanner::pathfinder_callback));
+	return m_found;
+}
+
+VA(0x004fa260, 0x17b)
+void t_find_nearby_space_scanner::pathfinder_callback(t_adventure_path_point const& point, bool& done)
+{
+	done = false;
+	if (!m_map->is_open(point, *m_army))
+		return;
+	if ((!point.on_bridge && m_map->is_ocean(point)) != m_army->is_boat())
+		return;
+	if (m_map->get_adv_tile(point).has_ramp() && !point.on_bridge)
+		return;
+	// A cell where the army can be attacked is taken only if there is no other.
+	if (point.enemy_near && m_found)
+		return;
+	m_found = true;
+	*m_result = point;
+	if (!point.enemy_near)
+		done = true;
+}
+
+VA(0x004fa3e0, 0x2cd)
+bool t_adventure_object::find_nearby_space(t_adv_map_point& result, t_creature_array const& army) const
+{
+	if (m_map == 0)
+		return false;
+
+	t_adventure_path_finder              finder(*m_map);
+	t_counted_ptr<t_pathfinding_subject> subject = new t_pathfinding_subject(m_map, army.get_owner_number(), 1000);
+	int                                  i;
+
+	for (i = 0; i < t_creature_array::k_size; i++)
+		subject->add(army[i].clone(), -1);
+	if (!start_object_adjacent_pathfind(finder, *this, *subject, k_path_search_3,
+	                                    bound_handler(*subject, &t_pathfinding_subject::set_position)))
+		return false;
+
+	t_find_nearby_space_scanner scanner;
+
+	return scanner.find_nearby_space(result, finder, army);
+}
+
+VA(0x004fa6b0, 0x20)
+t_bitmap_cursor const& t_adventure_object::get_cursor(t_adventure_map_window const& window, t_army const* army) const
+{
+	return window.get_activate_cursor();
+}
+
+VA(0x004fa6d0, 0xf)
+t_adventure_map_window* t_adventure_object::get_map_window() const
+{
+	if (m_map == 0)
+		return 0;
+	return m_map->get_map_window();
+}
+
+VA(0x004fa6e0, 0x1a)
+t_adventure_frame* t_adventure_object::get_adventure_frame() const
+{
+	t_adventure_map_window* window = get_map_window();
+
+	if (window == 0)
+		return 0;
+	return window->get_frame();
+}
+
+VA(0x004fa700, 0x8)
+t_adventure_ai const* t_adventure_object::get_ai() const
+{
+	return &m_map->get_ai();
+}
+
+VA(0x004fa710, 0x4)
+t_adventure_map* t_adventure_object::get_map() const
+{
+	return m_map;
+}
+
+VA(0x004fa720, 0x18)
+void t_adventure_object::float_object()
+{
+	if (m_is_floating)
+		return;
+	m_is_floating = true;
+	m_map->on_floating_object(m_map_id);
+}
+
+VA(0x004fa740, 0x18)
+void t_adventure_object::sink_object()
+{
+	if (!m_is_floating)
+		return;
+	m_is_floating = false;
+	m_map->on_object_placed(m_map_id);
+}
+
+VA(0x004fa760, 0x40)
+bool t_adventure_object::read_from_map(std::streambuf& stream, t_progress_handler* handler)
+{
+	return get<short>(stream) == 0;
+}
+
+bool t_adventure_object::is_removable() const
+{
+	return false;
+}
+
+VA(0x004fa7a0, 0x4)
+bool t_adventure_object::uses_bridge_heights() const
+{
+	return m_position.on_bridge;
+}
+
+VA(0x004fa7b0, 0x3b4)
+void t_adventure_object::mark_visibility(int level, t_map_segment_overlay<t_tile_visibility_data>& overlay) const
+{
+	if (m_map_id < 0)
+		return;
+	if (m_position.level != level)
+		return;
+
+	int scouting_range = get_scouting_range();
+
+	if (scouting_range == 0)
+		return;
+
+	t_skill_mastery anti_stealth = get_anti_stealth_level();
+	int             range_squared = scouting_range * scouting_range * 4;
+	t_map_point_2d  size = get_footprint().get_size();
+	t_map_point_2d  center = m_position * 2 + size;
+	t_map_rect_2d   rect = get_visibility_rect(center, scouting_range, m_map->get_size());
+	t_map_point_2d  point;
+	int             end;
+
+	if (intersect(rect, overlay.get_extent()))
+	{
+		rect = intersection(rect, overlay.get_extent());
+		for (point.row = rect.top; point.row < rect.bottom; point.row++)
+		{
+			point.column = m_map->get_row_start(point.row);
+			if (point.column < rect.left)
+				point.column = rect.left;
+			end = m_map->get_row_end(point.row);
+			if (end > rect.right)
+				end = rect.right;
+			for (; point.column < end; point.column++)
+			{
+				t_map_point_2d distance = point * 2 - center + t_map_point_2d(1, 1);
+
+				if (distance.row * distance.row + distance.column * distance.column > range_squared)
+					continue;
+
+				t_tile_visibility_data& data = overlay[point];
+
+				if (!data.is_visible() || data.get_anti_stealth() < anti_stealth)
+					data = t_tile_visibility_data(anti_stealth);
+			}
+		}
+	}
+
+	int attack_range = get_attack_range();
+
+	if (attack_range == 0)
+		return;
+	if (anti_stealth < k_mastery_grandmaster)
+		anti_stealth = static_cast<t_skill_mastery>(anti_stealth + 1);
+	rect.top = m_position.row;
+	rect.left = m_position.column;
+	rect.bottom = rect.top + size.row;
+	rect.right = rect.left + size.column;
+	rect.top -= attack_range;
+	rect.left -= attack_range;
+	if (rect.top < 0)
+		rect.top = 0;
+	if (rect.left < 0)
+		rect.left = 0;
+	rect.bottom += attack_range;
+	rect.right += attack_range;
+	if (rect.bottom > m_map->get_size())
+		rect.bottom = m_map->get_size();
+	if (rect.right > m_map->get_size())
+		rect.right = m_map->get_size();
+	if (!intersect(rect, overlay.get_extent()))
+		return;
+	rect = intersection(rect, overlay.get_extent());
+	for (point.row = rect.top; point.row < rect.bottom; point.row++)
+	{
+		point.column = m_map->get_row_start(point.row);
+		if (point.column < rect.left)
+			point.column = rect.left;
+		end = m_map->get_row_end(point.row);
+		if (end > rect.right)
+			end = rect.right;
+		for (; point.column < end; point.column++)
+		{
+			t_tile_visibility_data& data = overlay[point];
+
+			if (!data.is_visible() || data.get_anti_stealth() < anti_stealth)
+				data = t_tile_visibility_data(anti_stealth);
+		}
+	}
+}
+
+VA(0x004fab70, 0x1ee)
+void t_adventure_object::on_owner_changed(int new_player_number, int old_player_number)
+{
+	if (m_map_id < 0)
+		return;
+
+	t_adventure_map* map = get_map();
+	int              old_team;
+	int              new_team;
+
+	if (old_player_number < 0)
+		old_team = -1;
+	else
+		old_team = map->get_player(old_player_number).get_team();
+	if (new_player_number < 0)
+		new_team = -1;
+	else
+		new_team = map->get_player(new_player_number).get_team();
+	if (new_team == old_team)
+		return;
+
+	t_map_point_2d  size = get_footprint().get_size();
+	int             scouting_range = get_scouting_range();
+	int             attack_range = get_attack_range();
+	t_skill_mastery anti_stealth = get_anti_stealth_level();
+
+	if (old_team >= 0)
+	{
+		t_vector_set<t_visibility_point> changes;
+
+		map->remove_visibility(old_team, m_position, size, scouting_range, changes);
+		if (!changes.empty())
+			map->on_visibility_changed(old_team, m_position.level, changes);
+	}
+	if (new_team >= 0)
+	{
+		t_vector_set<t_visibility_point> changes;
+
+		map->increase_visibility(new_team, m_position, size, scouting_range, attack_range, anti_stealth, changes);
+		if (!changes.empty())
+			map->on_visibility_changed(new_team, m_position.level, changes);
+	}
+}
+
+VA(0x004fad60, 0x12e)
+void t_adventure_object::on_scouting_range_changed(int new_range, int old_range)
+{
+	if (m_map_id < 0)
+		return;
+
+	t_player* owner = get_owner();
+
+	if (owner == 0)
+		return;
+
+	t_adventure_map*                 map = get_map();
+	int                              team = owner->get_team();
+	t_map_point_2d                   size = get_footprint().get_size();
+	t_vector_set<t_visibility_point> changes;
+
+	if (new_range < old_range)
+		map->remove_visibility(team, m_position, size, old_range, changes);
+	else
+		map->increase_visibility(team, m_position, size, new_range, get_attack_range(), get_anti_stealth_level(), changes);
+	if (!changes.empty())
+		map->on_visibility_changed(team, m_position.level, changes);
+}
+
+bool t_adventure_object::process_timed_events(t_adventure_map& map, bool unknown)
+{
+	return true;
+}
+
+bool t_adventure_object::process_continuous_events(t_adventure_map& map)
+{
+	return true;
+}
+
+bool t_adventure_object::process_triggerable_events(t_adventure_map& map, std::string const& name)
+{
+	return true;
+}
+
+bool t_adventure_object::is_under_fog_of_war(int team) const
+{
+	if (team < 0)
+		return false;
+	if (m_map_id < 0)
+		return false;
+	return ::is_under_fog_of_war(*m_map, team, m_position, get_footprint().get_size());
+}
+
+bool t_adventure_object::is_under_shroud(int team) const
+{
+	if (team < 0)
+		return false;
+	if (m_map_id < 0)
+		return false;
+	return ::is_under_shroud(*m_map, team, m_position, get_footprint().get_size());
+}
+
+VA(0x004fae90, 0x29)
+bool t_adventure_object::hidden_by_fog_of_war(int player_number) const
+{
+	return player_number >= 0 && !is_visible_to(player_number);
+}
+
+VA(0x004faec0, 0x69)
+bool t_adventure_object::hidden_by_shroud(int team) const
+{
+	return get_enable_shroud() && is_under_shroud(team);
+}
+
+void t_adventure_object::pathing_destination_query(t_adventure_path_point const& point, t_adventure_path_finder& finder) const
+{
+}
+
+VA(0x004faf30, 0x4)
+t_adventure_object* t_adventure_object::get_adventure_object()
+{
+	return this;
+}
+
+void t_adventure_object::on_begin_turn()
+{
+}
+
+void t_adventure_object::on_end_turn()
+{
+}
+
+t_adv_object_icon_type t_adventure_object::get_icon_type() const
+{
+	return k_adv_object_icon_none;
+}
+
+void t_adventure_object::on_combat_end(t_army* army, t_combat_result result, t_creature_array* enemy,
+                                       t_adventure_frame* frame)
+{
+}
+
+bool t_adventure_object::trigger_event(t_army& army)
+{
+	return false;
+}
+
+int t_adventure_object::get_attack_range() const
+{
+	return 0;
+}
+
+t_skill_mastery t_adventure_object::get_anti_stealth_level() const
+{
+	return k_mastery_none;
+}
+
+VA(0x004faf40, 0x2b9)
+t_skill_mastery t_adventure_object::get_information_level() const
+{
+	t_adventure_map* map = get_map();
+	t_player&        player = map->get_player(map->get_local_player_number());
+	t_adv_map_point  position;
+
+	if (!get_trigger_cell(position))
+		return k_mastery_none;
+	if (map->get_adv_tile(position).get_visibility(player.get_team()) < k_tile_visible)
+		return k_mastery_none;
+	if (same_team(&player, get_owner()))
+		return k_mastery_grandmaster;
+
+	t_army_array const& armies = *player.get_armies();
+	t_skill_mastery     result = k_mastery_none;
+	int                 i;
+	int                 j;
+
+	for (i = 0; i < armies.size(); i++)
+	{
+		t_army const&        army = *armies[i];
+		t_level_map_point_2d army_position = army.get_position();
+
+		if (army_position.level != position.level)
+			continue;
+
+		t_map_point_2d offset = army_position - position;
+		double         distance = sqrt(offset.row * offset.row + offset.column * offset.column);
+
+		for (j = 0; j < t_creature_array::k_size; j++)
+		{
+			t_hero const* hero = army.get_creatures()[j].get_hero();
+
+			if (hero == 0)
+				continue;
+			if (hero->is_dead())
+				continue;
+			if (hero->compute_scouting_range() < distance)
+				continue;
+
+			t_skill_mastery level = hero->get_skill(k_skill_scouting);
+
+			if (level < k_mastery_master && hero->is_spell_active(k_spell_visions))
+				level = k_mastery_master;
+			if (level > result)
+				result = level;
+		}
+	}
+	return result;
+}

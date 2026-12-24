@@ -1113,3 +1113,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "spell_properties"
 source = "src/game/spell_properties.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "bitmap_layer_cache"
+source = "src/game/bitmap_layer_cache.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

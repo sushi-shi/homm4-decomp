@@ -41,7 +41,7 @@ namespace
 		k_column_growth,
 		k_column_cost, // one for each material
 		k_column_experience = k_column_cost + k_material_count,
-		k_column_short_text,
+		k_column_short_help_text,
 		k_column_help_text
 	};
 
@@ -366,7 +366,7 @@ static void read_traits()
 		traits.cost[k_mercury] = atoi((*row)[k_column_cost + k_mercury].c_str());
 		traits.cost[k_gems] = atoi((*row)[k_column_cost + k_gems].c_str());
 		traits.experience = atoi((*row)[k_column_experience].c_str());
-		traits.short_text = (*row)[k_column_short_text];
+		traits.short_help_text = (*row)[k_column_short_help_text];
 		traits.help_text = (*row)[k_column_help_text];
 		traits.dwelling = k_building_none;
 		traits.enabled = true;

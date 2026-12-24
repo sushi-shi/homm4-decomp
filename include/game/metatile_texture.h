@@ -54,7 +54,7 @@ public:
 	{
 		assert(pos.row >= 0 && pos.row < k_metatile_texture_tile_size);
 		assert(pos.column >= 0 && pos.column < k_metatile_texture_tile_size);
-		return m_tiles[pos.row * k_metatile_texture_tile_size + pos.column];
+		return m_tiles[pos.column * k_metatile_texture_tile_size + pos.row];
 	}
 
 protected:

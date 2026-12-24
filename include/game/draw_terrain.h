@@ -52,36 +52,40 @@ namespace draw_terrain_details
 	                                                    t_map_point_2d const&       metatile_point,
 	                                                    unsigned short const*&      palette)
 	{
-		t_metatile_map::t_metatile_info const& metatile_info =
-			map.get_metatile_map().get_metatile_info(t_level_map_point_2d(metatile_point, point.level));
+		t_level_map_point_2d                   level_metatile_point(metatile_point, point.level);
+		t_metatile_map const&                  metatile_map = map.get_metatile_map();
+		t_metatile_map::t_metatile_info const& metatile_info = metatile_map.get_metatile_info(level_metatile_point);
 		t_map_point_2d offset = is_terrain_type_overlapped(terrain) ? metatile_info.get_offset() : t_map_point_2d(1, 1);
-		t_cached_ptr<t_metatile_texture> texture =
-			get_metatile_texture(terrain, terrain_subtype, metatile_info.get_texture_num(terrain, terrain_subtype));
-		t_map_point_2d texture_pos;
+		int            texture_num = metatile_info.get_texture_num(terrain, terrain_subtype);
+		t_cached_ptr<t_metatile_texture> texture_ptr = get_metatile_texture(terrain, terrain_subtype, texture_num);
+		t_metatile_texture const&        texture = *texture_ptr;
 
-		texture_pos.row = point.row + k_tiles_per_metatile - metatile_point.row * k_tiles_per_metatile - offset.row;
-		texture_pos.column =
-			point.column + k_tiles_per_metatile - metatile_point.column * k_tiles_per_metatile - offset.column;
-		palette = texture->get_palette();
-		return texture->get_adventure_tile_texture(texture_pos);
+		t_map_point_2d texture_pos = point;
+
+		texture_pos.row -= level_metatile_point.row * k_tiles_per_metatile + offset.row - k_tiles_per_metatile;
+		texture_pos.column -= level_metatile_point.column * k_tiles_per_metatile + offset.column - k_tiles_per_metatile;
+		palette = texture.get_palette();
+		return texture.get_adventure_tile_texture(texture_pos);
 	}
 
 	template <class t_map>
 	t_adventure_tile_texture const& get_road_texture(t_map map, t_road_type road_type, t_level_map_point_2d const& point,
 	                                                 t_map_point_2d const& metatile_point, unsigned short const*& palette)
 	{
-		t_metatile_map::t_metatile_info const& metatile_info =
-			map.get_metatile_map().get_metatile_info(t_level_map_point_2d(metatile_point, point.level));
-		t_map_point_2d                   offset = metatile_info.get_offset();
-		t_cached_ptr<t_metatile_texture> texture =
-			get_metatile_texture(road_type, metatile_info.get_texture_num(road_type));
-		t_map_point_2d texture_pos;
+		t_level_map_point_2d                   level_metatile_point(metatile_point, point.level);
+		t_metatile_map const&                  metatile_map = map.get_metatile_map();
+		t_metatile_map::t_metatile_info const& metatile_info = metatile_map.get_metatile_info(level_metatile_point);
+		t_map_point_2d                         offset = metatile_info.get_offset();
+		int                                    texture_num = metatile_info.get_texture_num(road_type);
+		t_cached_ptr<t_metatile_texture>       texture_ptr = get_metatile_texture(road_type, texture_num);
+		t_metatile_texture const&              texture = *texture_ptr;
 
-		texture_pos.row = point.row + k_tiles_per_metatile - metatile_point.row * k_tiles_per_metatile - offset.row;
-		texture_pos.column =
-			point.column + k_tiles_per_metatile - metatile_point.column * k_tiles_per_metatile - offset.column;
-		palette = texture->get_palette();
-		return texture->get_adventure_tile_texture(texture_pos);
+		t_map_point_2d texture_pos = point;
+
+		texture_pos.row -= level_metatile_point.row * k_tiles_per_metatile + offset.row - k_tiles_per_metatile;
+		texture_pos.column -= level_metatile_point.column * k_tiles_per_metatile + offset.column - k_tiles_per_metatile;
+		palette = texture.get_palette();
+		return texture.get_adventure_tile_texture(texture_pos);
 	}
 
 	// One terrain, on the screen or into a tile that several are mixed in.
@@ -94,21 +98,23 @@ namespace draw_terrain_details
 
 		if (is_terrain_type_overlapped(terrain))
 		{
-			t_metatile_map::t_tile_info const& tile_info = map.get_metatile_map().get_tile_info(point);
+		t_metatile_map const&              metatile_map = map.get_metatile_map();
+		t_metatile_map::t_tile_info const& tile_info = metatile_map.get_tile_info(point);
 			int                                metatile_count = tile_info.get_intersecting_metatile_count();
 
 			for (int i = 0; i < metatile_count; i++)
 			{
-				t_adventure_tile_texture const& texture = get_terrain_texture(
-					map, terrain, terrain_subtype, point, tile_info.get_intersecting_metatile_point(i), palette);
+				t_map_point_2d                  metatile_point = tile_info.get_intersecting_metatile_point(i);
+				t_adventure_tile_texture const& texture = get_terrain_texture(map, terrain, terrain_subtype, point, metatile_point, palette);
 
 				draw_adventure_tile(texture, palette, dest, pos, clip_rect, heights, light);
 			}
 		}
 		else
 		{
+			t_map_point_2d                  metatile_point = point / k_tiles_per_metatile;
 			t_adventure_tile_texture const& texture =
-				get_terrain_texture(map, terrain, terrain_subtype, point, point / k_tiles_per_metatile, palette);
+				get_terrain_texture(map, terrain, terrain_subtype, point, metatile_point, palette);
 
 			draw_adventure_tile(texture, palette, dest, pos, clip_rect, heights, light);
 		}
@@ -130,21 +136,23 @@ namespace draw_terrain_details
 
 		if (is_terrain_type_overlapped(terrain))
 		{
-			t_metatile_map::t_tile_info const& tile_info = map.get_metatile_map().get_tile_info(point);
+		t_metatile_map const&              metatile_map = map.get_metatile_map();
+		t_metatile_map::t_tile_info const& tile_info = metatile_map.get_tile_info(point);
 			int                                metatile_count = tile_info.get_intersecting_metatile_count();
 
 			for (int i = 0; i < metatile_count; i++)
 			{
-				t_adventure_tile_texture const& texture = get_terrain_texture(
-					map, terrain, terrain_subtype, point, tile_info.get_intersecting_metatile_point(i), palette);
+				t_map_point_2d                  metatile_point = tile_info.get_intersecting_metatile_point(i);
+				t_adventure_tile_texture const& texture = get_terrain_texture(map, terrain, terrain_subtype, point, metatile_point, palette);
 
 				draw_adventure_tile(texture, palette, dest, start_column, stop_column);
 			}
 		}
 		else
 		{
+			t_map_point_2d                  metatile_point = point / k_tiles_per_metatile;
 			t_adventure_tile_texture const& texture =
-				get_terrain_texture(map, terrain, terrain_subtype, point, point / k_tiles_per_metatile, palette);
+				get_terrain_texture(map, terrain, terrain_subtype, point, metatile_point, palette);
 
 			draw_adventure_tile(texture, palette, dest, start_column, stop_column);
 		}
@@ -163,13 +171,15 @@ namespace draw_terrain_details
 			stop_column = k_adventure_tile_width;
 
 		unsigned short const*              palette;
-		t_metatile_map::t_tile_info const& tile_info = map.get_metatile_map().get_tile_info(point);
+		t_metatile_map const&              metatile_map = map.get_metatile_map();
+		t_metatile_map::t_tile_info const& tile_info = metatile_map.get_tile_info(point);
 		int                                metatile_count = tile_info.get_intersecting_metatile_count();
 
 		for (int i = 0; i < metatile_count; i++)
 		{
+			t_map_point_2d                  metatile_point = tile_info.get_intersecting_metatile_point(i);
 			t_adventure_tile_texture const& texture =
-				get_road_texture(map, road_type, point, tile_info.get_intersecting_metatile_point(i), palette);
+				get_road_texture(map, road_type, point, metatile_point, palette);
 
 			draw_adventure_tile(texture, palette, dest, start_column, stop_column);
 		}
@@ -188,7 +198,8 @@ namespace draw_terrain_details
 		if (transition_count <= 0)
 			return;
 
-		t_metatile_map::t_tile_info const& tile_info = map.get_metatile_map().get_tile_info(point);
+		t_metatile_map const&              metatile_map = map.get_metatile_map();
+		t_metatile_map::t_tile_info const& tile_info = metatile_map.get_tile_info(point);
 		int                                metatile_count = tile_info.get_intersecting_metatile_count();
 
 		for (int i = 0; i < transition_count; i++)
@@ -211,9 +222,10 @@ namespace draw_terrain_details
 					for (int j = 0; j < metatile_count; j++)
 					{
 						unsigned short const*           palette;
+						t_map_point_2d                  metatile_point = tile_info.get_intersecting_metatile_point(j);
 						t_adventure_tile_texture const& texture =
 							get_terrain_texture(map, terrain, transition.get_terrain_subtype(), point,
-						                        tile_info.get_intersecting_metatile_point(j), palette);
+						                        metatile_point, palette);
 
 						draw_adventure_tile(texture, palette, dest, pos, clip_rect, heights, light, mask);
 					}
@@ -222,8 +234,9 @@ namespace draw_terrain_details
 			else
 			{
 				unsigned short const*           palette;
+				t_map_point_2d                  metatile_point = point / k_tiles_per_metatile;
 				t_adventure_tile_texture const& texture = get_terrain_texture(
-					map, terrain, transition.get_terrain_subtype(), point, point / k_tiles_per_metatile, palette);
+					map, terrain, transition.get_terrain_subtype(), point, metatile_point, palette);
 
 				draw_adventure_tile(texture, palette, dest, pos, clip_rect, heights, light, mask);
 			}
@@ -243,35 +256,51 @@ namespace draw_terrain_details
 		{
 			int transition_count = tile.get_road_transition_count();
 
-			if (transition_count <= 0)
-				return;
-
-			t_metatile_map::t_tile_info const& tile_info = map.get_metatile_map().get_tile_info(point);
-			int                                metatile_count = tile_info.get_intersecting_metatile_count();
-
-			for (int i = 0; i < transition_count; i++)
+			if (transition_count > 0)
 			{
-				t_road_transition const& transition = tile.get_road_transition(i);
-				t_transition_mask const& mask = g_transition_masks[transition.get_mask_set()][transition.get_id()];
-				t_road_type              transition_road_type = transition.get_road_type();
+				t_metatile_map const&              metatile_map = map.get_metatile_map();
+				t_metatile_map::t_tile_info const& tile_info = metatile_map.get_tile_info(point);
+				int                                metatile_count = tile_info.get_intersecting_metatile_count();
 
-				for (int j = 0; j < metatile_count; j++)
+				for (int i = 0; i < transition_count; i++)
 				{
-					unsigned short const*           palette;
-					t_adventure_tile_texture const& texture =
-						get_road_texture(map, transition_road_type, point, tile_info.get_intersecting_metatile_point(j), palette);
+					t_road_transition const& transition = tile.get_road_transition(i);
+					t_transition_mask const& mask = g_transition_masks[transition.get_mask_set()][transition.get_id()];
+					t_road_type              transition_road_type = transition.get_road_type();
 
-					draw_adventure_tile(texture, palette, dest, pos, clip_rect, heights, light, mask);
+					assert(transition_road_type != k_road_none);
+					assert(mask.get_bits() == 1);
+					for (int j = 0; j < metatile_count; j++)
+					{
+						unsigned short const*           palette;
+						t_map_point_2d                  metatile_point = tile_info.get_intersecting_metatile_point(j);
+						t_adventure_tile_texture const& texture =
+							get_road_texture(map, transition_road_type, point, metatile_point, palette);
+
+						draw_adventure_tile(texture, palette, dest, pos, clip_rect, heights, light, mask);
+					}
 				}
 			}
 		}
 		else
 		{
-			t_metatile_map::t_tile_info const& tile_info = map.get_metatile_map().get_tile_info(point);
+			t_metatile_map const&              metatile_map = map.get_metatile_map();
+			t_metatile_map::t_tile_info const& tile_info = metatile_map.get_tile_info(point);
 			int                                metatile_count = tile_info.get_intersecting_metatile_count();
 			int                                transition_count = tile.get_road_transition_count();
 
-			if (transition_count > 0)
+			if (transition_count <= 0)
+			{
+				for (int i = 0; i < metatile_count; i++)
+				{
+					unsigned short const*           palette;
+					t_map_point_2d                  metatile_point = tile_info.get_intersecting_metatile_point(i);
+					t_adventure_tile_texture const& texture = get_road_texture(map, road_type, point, metatile_point, palette);
+
+					draw_adventure_tile(texture, palette, dest, pos, clip_rect, heights, light);
+				}
+			}
+			else
 			{
 				static t_composite_tile_texture    composite_buffer;
 				static t_composite_transition_mask composite_mask;
@@ -292,8 +321,8 @@ namespace draw_terrain_details
 				for (int i = 0; i < metatile_count; i++)
 				{
 					unsigned short const*           palette;
-					t_adventure_tile_texture const& texture =
-						get_road_texture(map, road_type, point, tile_info.get_intersecting_metatile_point(i), palette);
+					t_map_point_2d                  metatile_point = tile_info.get_intersecting_metatile_point(i);
+					t_adventure_tile_texture const& texture = get_road_texture(map, road_type, point, metatile_point, palette);
 
 					draw_adventure_tile(texture, palette, composite_buffer, start_column, stop_column);
 				}
@@ -318,9 +347,9 @@ namespace draw_terrain_details
 							for (int k = 0; k < metatile_count; k++)
 							{
 								unsigned short const*           palette;
+								t_map_point_2d                  metatile_point = tile_info.get_intersecting_metatile_point(k);
 								t_adventure_tile_texture const& texture =
-									get_road_texture(map, transition_road_type, point,
-								                     tile_info.get_intersecting_metatile_point(k), palette);
+									get_road_texture(map, transition_road_type, point, metatile_point, palette);
 
 								draw_adventure_tile(texture, palette, composite_buffer, start_column, stop_column, mask);
 							}
@@ -328,22 +357,12 @@ namespace draw_terrain_details
 					}
 					else
 					{
+						assert(mask.get_bits() == 1);
 						for (column = start_column; column < stop_column; column++)
 							composite_mask.get_column_mask(column) &= ~mask.get_column_mask(column);
 					}
 				}
 				draw_adventure_tile(composite_buffer, dest, pos, clip_rect, heights, light, composite_mask);
-			}
-			else
-			{
-				for (int i = 0; i < metatile_count; i++)
-				{
-					unsigned short const*           palette;
-					t_adventure_tile_texture const& texture =
-						get_road_texture(map, road_type, point, tile_info.get_intersecting_metatile_point(i), palette);
-
-					draw_adventure_tile(texture, palette, dest, pos, clip_rect, heights, light);
-				}
 			}
 		}
 	}

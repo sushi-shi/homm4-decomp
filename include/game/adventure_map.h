@@ -33,6 +33,10 @@ public:
 	}
 	t_player const& get_current_player() const;
 	t_adventure_ai& get_ai();
+	t_player& get_local_player() const
+	{
+		return *m_players[m_local_player];
+	}
 	int             get_player_number(t_player_color color) const; // less than 0 if nobody plays the color
 	bool            get_boolean_script_variable(std::string const& name, bool& value) const;
 	t_adventure_map_window* get_map_window() const;
@@ -47,6 +51,10 @@ public:
 	void            remove_by_deletion_marker(std::string const& name); // removes the objects with this marker
 	void            set_boolean_script_variable(std::string const& name, bool value);
 	void            set_numeric_script_variable(std::string const& name, int value);
+	void            set_standard_victory_condition(bool value)
+	{
+		m_standard_victory_condition = value;
+	}
 
 	t_player* get_player(t_player_color color) const
 	{
@@ -60,8 +68,12 @@ public:
 private:
 	char                                  m_unknown_10[0xdc];
 	int                                   m_day;
-	char                                  m_unknown_f0[0x54c];
+	char                                  m_unknown_f0[0x188];
+	int                                   m_local_player; // the player at this computer
+	char                                  m_unknown_27c[0x3c0];
 	std::vector<t_counted_ptr<t_player> > m_players;
+	char                                  m_unknown_64c[0x368];
+	bool                                  m_standard_victory_condition;
 };
 
 #endif

@@ -727,3 +727,13 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "script_combat"
 source = "src/game/script_combat.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_victory"
+source = "src/game/script_victory.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_display_text"
+source = "src/game/script_display_text.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

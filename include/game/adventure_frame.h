@@ -8,9 +8,16 @@
 class t_adventure_map_window;
 class t_army;
 
+enum t_game_over_result
+{
+	k_game_over_lost,
+	k_game_over_won
+};
+
 class t_adventure_frame
 {
 public:
+	void                    game_over(t_game_over_result result, int team, bool unknown);
 	void                    evaluate_victory_condition();
 	t_adventure_map_window* get_map_window() const;
 	void                    update();

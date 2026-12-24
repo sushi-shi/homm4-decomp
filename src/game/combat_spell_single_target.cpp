@@ -1,0 +1,3886 @@
+#include "precompiled.h"
+#include "combat_spell_single_target.h"
+#include "adv_object_strings.h"
+#include "attack_angle.h"
+#include "battlefield.h"
+#include "can_cast.h"
+#include "combat_ai.h"
+#include "combat_ai_spell_single_action.h"
+#include "combat_escape_data.h"
+#include "combat_spell_registration.h"
+#include "combat_target.h"
+#include "external_string.h"
+#include "format_string.h"
+#include "keyword_replacer.h"
+#include "magic_mirror.h"
+#include "simple_dialog.h"
+#include "spell_properties.h"
+#include "va.h"
+
+VA(0x006143d0, 0x1fc)
+bool t_combat_spell_single_target::begin_casting()
+{
+	if (m_battlefield.is_computer_controlled(*m_caster))
+	{
+		m_battlefield.begin_spell(m_target);
+		return true;
+	}
+	if (m_is_from_artifact && m_backpack_index >= 0 && is_blessing(m_cast_spell) && !is_curse(m_cast_spell))
+	{
+		std::string reason;
+
+		m_target = m_caster;
+		if (!::can_cast(*m_caster, m_cast_spell, *m_caster, &reason))
+		{
+			ok_dialog(reason);
+			return false;
+		}
+		m_battlefield.begin_spell(0);
+	}
+	return true;
+}
+
+VA(0x006145d0, 0x9f)
+void t_combat_spell_single_target::begin_remote_casting(t_combat_target_list const& targets)
+{
+	m_target = targets.front().get_creature();
+	m_battlefield.begin_spell(m_target);
+}
+
+VA(0x00614670, 0x2d)
+bool t_combat_spell_single_target::can_cast(t_screen_point const& point) const
+{
+	t_combat_creature* creature = m_battlefield.creature_hit_test(point);
+
+	if (creature == 0)
+		return false;
+	if (!can_cast_on(creature, 0))
+		return false;
+	return true;
+}
+
+VA(0x006146a0, 0x8)
+t_mouse_window* t_combat_spell_single_target::get_spell_cursor() const
+{
+	return m_battlefield.get_spell_cursor();
+}
+
+VA(0x006146b0, 0x52)
+t_mouse_window* t_combat_spell_single_target::mouse_move(t_screen_point const& point, std::string& help_text)
+{
+	t_combat_creature* creature = m_battlefield.creature_hit_test(point);
+	t_mouse_window*    cursor;
+
+	m_battlefield.select_target(creature);
+	cursor = m_battlefield.get_blocked_cursor();
+	if (creature != 0)
+	{
+		if (can_cast_on(creature, &help_text))
+			return get_spell_cursor();
+		cursor = m_battlefield.get_spell_cannot_cast_cursor();
+	}
+	return cursor;
+}
+
+VA(0x00614710, 0xa6)
+bool t_combat_spell_single_target::left_click(t_screen_point const& point)
+{
+	t_combat_creature* creature = m_battlefield.creature_hit_test(point);
+
+	if (creature == 0)
+		return false;
+	if (!can_cast_on(creature, 0))
+		return false;
+	m_target = creature;
+	if (!m_is_from_artifact)
+		get_caster()->set_default_spell(m_cast_spell);
+	m_battlefield.begin_spell(creature);
+	return true;
+}
+
+VA(0x006147c0, 0x11a)
+void t_combat_spell_single_target::initiate_remote_casting()
+{
+	t_combat_target_list targets;
+
+	targets.push_back(m_target);
+	net_send_spell(targets);
+}
+
+VA(0x00614930, 0xa5)
+void t_combat_spell_single_target::execute(t_combat_creature& target)
+{
+	t_counted_ptr<t_combat_spell> hold = this; // the battlefield forgets the spell now
+
+	pay_cost();
+	m_battlefield.set_spell(0);
+	cast_and_mirror(m_target, m_caster->get_spell_power(m_cast_spell, -1));
+}
+
+VA(0x006149e0, 0x129)
+bool t_combat_spell_single_target::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power,
+                                           bool mirrored)
+{
+	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_2);
+
+	return m_battlefield.cast_spell(*caster, *target, m_cast_spell, message, power);
+}
+
+VA(0x00614b10, 0x1e1)
+void t_combat_spell_single_target::cast_and_mirror(t_counted_ptr<t_combat_creature> target, int power)
+{
+	if (cast_on(m_caster, target, power, false) && (is_curse(m_cast_spell) || is_damage(m_cast_spell))
+	    && target->has_magic_mirror()
+	    && target->get_controller() != m_caster->get_controller() && !m_caster->is_active(m_cast_spell) && m_caster->get_number() > 0
+	    && can_affect(m_cast_spell, *m_caster))
+	{
+		m_battlefield.add_action(new t_mirror_spell_action(target, this, power), false);
+	}
+}
+
+VA(0x00614d00, 0x93)
+void t_combat_spell_single_target::execute_mirror_spell(t_counted_ptr<t_combat_creature> target, int power)
+{
+	cast_on(target, m_caster, power, true);
+}
+
+VA(0x00614da0, 0x2ea)
+t_combat_spell::t_action_list t_combat_spell_single_target::generate_combat_ai_action_list(t_combat_ai& ai)
+{
+	t_action_list                    list;
+	t_combat_creature_list::iterator creature;
+	t_combat_creature_list::iterator end;
+	t_battlefield&                   battlefield = m_battlefield;
+
+	m_caster = &ai.get_actor();
+	end = battlefield.creatures_end();
+	for (creature = battlefield.creatures_begin(); creature != end; creature++)
+	{
+		t_counted_ptr<t_combat_creature> target = *creature;
+
+		if (target->belongs_to_defender() == m_caster->get_controller())
+		{
+			if (!affects_friends(m_cast_spell))
+				continue;
+		}
+		else
+		{
+			if (!affects_enemies(m_cast_spell))
+				continue;
+		}
+		if (m_caster->get_spell_chance(*target, m_cast_spell) <= 0)
+			continue;
+		if (!can_cast_on(target, 0))
+			continue;
+		list.push_back(new t_combat_ai_spell_single_action(m_battlefield, this, target, false));
+	}
+	return list;
+}
+
+namespace
+{
+class t_simple_single_target_spell : public t_combat_spell_single_target
+{
+public:
+	t_simple_single_target_spell(t_battlefield& battlefield, t_spell spell);
+
+	virtual double ai_weight(t_combat_creature const& target) const
+	{
+		return 0.0;
+	}
+	virtual double get_cancel_weight(t_combat_creature const& target) const
+	{
+		return 0.0;
+	}
+};
+
+// The computer does not cast these.
+t_spell const k_simple_spells[] = {k_spell_fire_resistance, k_spell_luck, k_spell_magic_mirror, k_spell_magic_resistance,
+                                   k_spell_morale, k_spell_pain_mirror, k_spell_poison_attack, k_spell_quickness,
+                                   k_spell_speed, k_spell_strength, k_spell_terrain_walk};
+
+t_combat_spell_registration<t_simple_single_target_spell> const k_simple_registration(k_simple_spells,
+                                                                                     sizeof(k_simple_spells) / sizeof(t_spell));
+}
+
+t_simple_single_target_spell::t_simple_single_target_spell(t_battlefield& battlefield, t_spell spell) : t_combat_spell_single_target(battlefield, spell)
+{
+}
+
+namespace
+{
+class t_spell_aging : public t_combat_spell_single_target
+{
+public:
+	t_spell_aging(t_battlefield& battlefield, t_spell spell) : t_combat_spell_single_target(battlefield, spell)
+	{
+	}
+
+	virtual double ai_weight(t_combat_creature const& target) const
+	{
+		return 0.0;
+	}
+	virtual double get_cancel_weight(t_combat_creature const& target) const;
+};
+
+t_combat_spell_registration<t_spell_aging> k_aging_register(k_spell_aging);
+}
+
+VA(0x006152e0, 0x9f)
+double t_spell_aging::get_cancel_weight(t_combat_creature const& target) const
+{
+	double value = target.get_defense_increase_ai_value(0.25, true) + target.get_defense_increase_ai_value(0.25, false);
+
+	value += target.get_ai_move_value(target.get_combat_movement());
+	value += target.get_ai_speed_value(target.get_speed(), 0);
+	if (target.belongs_to_defender() == m_caster->get_controller())
+		return value;
+	return -value;
+}
+
+namespace
+{
+class t_spell_anti_magic : public t_combat_spell_single_target
+{
+public:
+	t_spell_anti_magic(t_battlefield& battlefield, t_spell spell) : t_combat_spell_single_target(battlefield, spell)
+	{
+	}
+
+	virtual double ai_weight(t_combat_creature const& target) const;
+	virtual double get_cancel_weight(t_combat_creature const& target) const
+	{
+		return 0.0;
+	}
+
+protected:
+	double get_spell_protection(t_combat_creature const& caster, t_combat_creature const& target) const;
+	double get_spell_protection(t_combat_creature const& target) const;
+};
+
+t_combat_spell_registration<t_spell_anti_magic> k_anti_magic_register(k_spell_anti_magic);
+}
+
+VA(0x006153a0, 0x1c6)
+double get_spell_protection_value(t_combat_creature const& caster, t_combat_creature const& target, t_spell spell, double target_value,
+                                  double chance)
+{
+	t_ai_spell_type type = get_ai_spell_type(spell);
+
+	if (type != k_ai_spell_curse && type != k_ai_spell_damage && type != k_ai_spell_hand_of_death)
+		return 0.0;
+	if (!can_affect(caster, spell, target))
+		return 0.0;
+
+	double value;
+
+	switch (type)
+	{
+		case k_ai_spell_curse:
+			value = 0.0;
+			if (affects_offense(spell))
+				value = get_ai_spell_value(spell) * target_value * 0.005;
+			if (affects_defense(spell))
+				value += get_ai_spell_value(spell) * target_value * 0.005;
+			break;
+		case k_ai_spell_damage:
+			value = caster.get_spell_power(spell, -1) * target.get_defense_basic(false) * target.get_defense_bonus(false);
+			break;
+		case k_ai_spell_hand_of_death:
+			value = caster.get_spell_power(spell, -1) * target.get_hit_points() * target.get_defense_basic(false)
+			        * target.get_defense_bonus(false);
+			break;
+	}
+	value *= chance;
+	if (value > target_value)
+		value = target_value;
+	return value;
+}
+
+double t_spell_anti_magic::get_spell_protection(t_combat_creature const& caster, t_combat_creature const& target) const
+{
+	double result = 0.0;
+	double target_value = target.get_total_hits(false, k_spell_none) * target.get_ai_value_per_hit();
+	double chance = (100 - target.get_magic_resistance(caster, k_spell_none)) * 0.01;
+
+	for (int spell = 0; spell < k_spell_count; spell++)
+	{
+		if (!caster.can_cast(t_spell(spell)))
+			continue;
+
+		double value = get_spell_protection_value(caster, target, t_spell(spell), target_value, chance);
+
+		if (result < value)
+			result = value;
+	}
+	return result;
+}
+
+VA(0x00615570, 0x170)
+double t_spell_anti_magic::get_spell_protection(t_combat_creature const& target) const
+{
+	t_battlefield&                   battlefield = m_battlefield;
+	double                           result = 0.0;
+	t_combat_creature_list::iterator iterator = battlefield.creatures_begin();
+	t_combat_creature_list::iterator end = battlefield.creatures_end();
+
+	for (; iterator != end; iterator++)
+	{
+		t_combat_creature* creature = *iterator;
+
+		if (creature->get_number() == 0)
+			continue;
+		if (creature->belongs_to_defender() == target.belongs_to_defender())
+			continue;
+		if (creature->get_spell_points() <= 0)
+			continue;
+
+		double value = get_spell_protection(*creature, target);
+
+		if (result < value)
+			result = value;
+	}
+	return result;
+}
+
+inline double get_friendly_weighing_factor(double friendly_value, double enemy_value)
+{
+	if (friendly_value == 0.0)
+		return 0.0;
+
+	double ratio = enemy_value / friendly_value;
+
+	if (ratio < 0.2)
+		return 0.2;
+	if (ratio > 3.0)
+		return 0.0;
+	return ratio;
+}
+
+// What a spell for a creature of this side is worth, compared with one against the enemy.
+inline double get_friendly_weighing_factor(t_battlefield& battlefield, bool defender)
+{
+	t_ai_combat_data_cache& cache = battlefield.get_data_cache();
+	double                  friendly_value = cache.get_total_combat_value(defender);
+	double                  enemy_value = cache.get_total_combat_value(!defender);
+
+	return get_friendly_weighing_factor(friendly_value, enemy_value);
+}
+
+inline bool spellcasting_is_worthwhile(t_battlefield& battlefield, bool defender)
+{
+	return battlefield.get_data_cache().spellcasting_is_worthwhile(defender);
+}
+
+inline int get_approximate_lifespan(t_battlefield& battlefield, t_combat_creature const& creature)
+{
+	return battlefield.get_data_cache().get_approximate_lifespan(creature);
+}
+
+inline int get_approximate_battle_length(t_battlefield& battlefield)
+{
+	return battlefield.get_data_cache().get_approximate_battle_length();
+}
+
+VA(0x006156e0, 0x34a)
+double t_spell_anti_magic::ai_weight(t_combat_creature const& target) const
+{
+	t_spell_list            spells;
+	t_ai_combat_data_cache& cache = m_battlefield.get_data_cache();
+
+	if (target.is_active(m_cast_spell))
+		return 0.0;
+	if (target.belongs_to_defender() != m_caster->get_controller())
+		return 0.0;
+	if (cache.get_approximate_battle_length() < 2)
+		return 0.0;
+	if (cache.get_approximate_losses(target) < 1)
+		return 0.0;
+
+	t_spell_list::const_iterator spell;
+
+	for (spell = target.get_active_spells().begin(); spell != target.get_active_spells().end(); spell++)
+	{
+		if (!is_physical(*spell) && target.can_remove(*spell))
+			spells.push_back(*spell);
+	}
+
+	t_battlefield& battlefield = m_battlefield;
+	double         factor = get_friendly_weighing_factor(battlefield, m_caster->get_controller());
+
+	// Retail bug: the spells that end are in the list `spells`, but the value of all active ones is taken.
+	return get_cancel_value(m_battlefield, target, target.get_active_spells()) + get_spell_protection(target) * factor;
+}
+
+namespace
+{
+class t_spell_berserk : public t_combat_spell_single_target
+{
+public:
+	t_spell_berserk(t_battlefield& battlefield, t_spell spell) : t_combat_spell_single_target(battlefield, spell)
+	{
+	}
+
+	virtual double ai_weight(t_combat_creature const& target) const;
+	virtual double get_cancel_weight(t_combat_creature const& target) const;
+
+protected:
+	double get_weight(t_combat_creature const& target, bool defender) const;
+};
+
+t_combat_spell_registration<t_spell_berserk> k_berserk_registration(k_spell_berserk);
+}
+
+VA(0x00615a50, 0x3fa)
+double t_spell_berserk::get_weight(t_combat_creature const& target, bool defender) const
+{
+	if (target.get_controller() == defender)
+		return 0.0;
+	if (!target.is_awake())
+		return 0.0;
+
+	t_battlefield& battlefield = m_battlefield;
+
+	if (!spellcasting_is_worthwhile(battlefield, defender))
+		return 0.0;
+
+	t_ai_combat_data_cache& cache = battlefield.get_data_cache();
+	t_combat_creature_list  targets;
+	double                  total = 0.0;
+	int                     count = 0;
+
+	battlefield.get_berserk_targets(target, targets);
+	if (targets.size() == 0)
+		return 0.0;
+
+	t_combat_creature_list::iterator iterator;
+
+	for (iterator = targets.begin(); iterator != targets.end(); iterator++)
+	{
+		t_combat_creature::t_effect_map effects;
+		t_combat_creature*              victim = *iterator;
+		t_attack_angle const&           angle = *cache.get_attack_angles(target, *victim, false).get_closest();
+		int                             battle_length = cache.get_approximate_battle_length();
+		int                             turns = angle.path_cost / target.get_combat_movement() + 1;
+
+		if (battle_length <= turns)
+			return 0.0;
+
+		bool retaliates = victim->can_retaliate(target, false, 1);
+
+		target.get_melee_exchange_effect(*victim, angle.path_cost, effects, angle, victim->get_cell_position(), retaliates);
+		if (victim->belongs_to_defender() == defender)
+			total -= victim->get_ai_value(effects[victim]);
+		else
+			total += get_total_weight(effects, defender);
+		count++;
+	}
+	return get_friendly_weighing_factor(battlefield, defender) * (total / count);
+}
+
+VA(0x00615ea0, 0x52)
+double t_spell_berserk::ai_weight(t_combat_creature const& target) const
+{
+	return get_weight(target, m_caster->get_controller()) * m_caster->get_spell_chance(target, m_cast_spell) * 0.01;
+}
+
+VA(0x00615f00, 0x2b)
+double t_spell_berserk::get_cancel_weight(t_combat_creature const& target) const
+{
+	return get_weight(target, !m_caster->get_controller());
+}
+
+namespace
+{
+class t_spell_bless : public t_combat_spell_single_target
+{
+public:
+	t_spell_bless(t_battlefield& battlefield, t_spell spell) : t_combat_spell_single_target(battlefield, spell)
+	{
+	}
+
+	virtual double ai_weight(t_combat_creature const& target) const;
+	virtual double get_cancel_weight(t_combat_creature const& target) const;
+};
+
+t_combat_spell_registration<t_spell_bless> k_bless_registration(k_spell_bless);
+}
+
+VA(0x00615f50, 0xd5)
+double t_spell_bless::ai_weight(t_combat_creature const& target) const
+{
+	t_creature_stack const* stack = target.get_creature_stack();
+
+	if (!spellcasting_is_worthwhile(m_battlefield, m_caster->get_controller()))
+		return 0.0;
+	if (get_approximate_lifespan(m_battlefield, target) < 2)
+		return 0.0;
+
+	double average = (target.get_damage_low() + target.get_damage_high()) * 0.5;
+	double increase = stack->get_damage_high() - average;
+
+	return target.get_damage_increase_ai_value(increase);
+}
+
+VA(0x00616030, 0x101)
+double t_spell_bless::get_cancel_weight(t_combat_creature const& target) const
+{
+	t_creature_stack const* stack = target.get_creature_stack();
+
+	if (!spellcasting_is_worthwhile(m_battlefield, m_caster->get_controller()))
+		return 0.0;
+	if (get_approximate_lifespan(m_battlefield, target) < 2)
+		return 0.0;
+
+	double average = (target.get_damage_low() + target.get_damage_high()) * 0.5;
+	double decrease = stack->get_damage_high() - average;
+	double value = target.get_damage_decrease_ai_value(decrease);
+
+	if (target.get_controller() == m_caster->get_controller())
+		return -value;
+	return value;
+}
+
+namespace
+{
+class t_spell_blind : public t_combat_spell_single_target
+{
+public:
+	t_spell_blind(t_battlefield& battlefield, t_spell spell) : t_combat_spell_single_target(battlefield, spell)
+	{
+	}
+
+	virtual double ai_weight(t_combat_creature const& target) const;
+	virtual double get_cancel_weight(t_combat_creature const& target) const;
+
+protected:
+	double get_basic_weight(t_combat_creature const& target) const;
+};
+
+t_combat_spell_registration<t_spell_blind> k_blind_registration(k_spell_blind);
+}
+
+VA(0x00616160, 0x80)
+double t_spell_blind::ai_weight(t_combat_creature const& target) const
+{
+	if (!target.is_incapacitated() && target.get_controller() != m_caster->get_controller())
+		return m_caster->get_spell_chance(target, m_cast_spell) * get_basic_weight(target) * 0.01;
+	return 0.0;
+}
+
+VA(0x006161e0, 0x131)
+double t_spell_blind::get_cancel_weight(t_combat_creature const& target) const
+{
+	double value = target.get_ai_value_per_action() * target.get_effect_duration(m_cast_spell);
+
+	if (target.get_controller() != m_caster->get_controller())
+		return -value;
+	return value * get_friendly_weighing_factor(m_battlefield, m_caster->get_controller());
+}
+
+VA(0x00616320, 0xcb)
+double t_spell_blind::get_basic_weight(t_combat_creature const& target) const
+{
+	int            hits = target.get_total_hits(false, k_spell_none);
+	t_battlefield& battlefield = m_battlefield;
+
+	if (spellcasting_is_worthwhile(m_battlefield, false)
+	    && spellcasting_is_worthwhile(m_battlefield, true) && get_approximate_lifespan(m_battlefield, target) >= 2)
+	{
+		if (!battlefield.can_shoot(target))
+		{
+			int count = battlefield.get_active_creature_count(target.get_controller());
+
+			if (!target.is_incapacitated())
+				count--;
+			if (count == 0)
+				return target.get_ai_value_per_hit() * hits * 0.2;
+		}
+		return target.get_ai_value_per_action() * 3.0;
+	}
+	return 0.0;
+}
+
+namespace
+{
+class t_spell_bloodlust : public t_combat_spell_single_target
+{
+public:
+	t_spell_bloodlust(t_battlefield& battlefield, t_spell spell) : t_combat_spell_single_target(battlefield, spell)
+	{
+	}
+
+	virtual double ai_weight(t_combat_creature const& target) const;
+	virtual double get_cancel_weight(t_combat_creature const& target) const;
+};
+
+t_combat_spell_registration<t_spell_bloodlust> k_bloodlust_registration(k_spell_bloodlust);
+}
+
+VA(0x00616410, 0xb7)
+double t_spell_bloodlust::ai_weight(t_combat_creature const& target) const
+{
+	if (!spellcasting_is_worthwhile(m_battlefield, m_caster->get_controller()))
+		return 0.0;
+	if (get_approximate_lifespan(m_battlefield, target) < 2)
+		return 0.0;
+
+	double average = (target.get_damage_low() + target.get_damage_high()) * 0.5;
+	double increase = average * 0.25;
+
+	return target.get_damage_increase_ai_value(increase);
+}
+
+VA(0x006164d0, 0xe0)
+double t_spell_bloodlust::get_cancel_weight(t_combat_creature const& target) const
+{
+	if (!spellcasting_is_worthwhile(m_battlefield, m_caster->get_controller()))
+		return 0.0;
+	if (get_approximate_lifespan(m_battlefield, target) < 2)
+		return 0.0;
+
+	double average = (target.get_damage_low() + target.get_damage_high()) * 0.5;
+	double decrease = average * 0.25;
+	double value = target.get_damage_decrease_ai_value(decrease);
+
+	if (target.get_controller() == m_caster->get_controller())
+		return -value;
+	return value;
+}
+
+namespace
+{
+class t_spell_blur : public t_combat_spell_single_target
+{
+public:
+	t_spell_blur(t_battlefield& battlefield, t_spell spell) : t_combat_spell_single_target(battlefield, spell)
+	{
+	}
+
+	virtual double ai_weight(t_combat_creature const& target) const;
+	virtual double get_cancel_weight(t_combat_creature const& target) const;
+};
+
+t_combat_spell_registration<t_spell_blur> k_blur_registration(k_spell_blur);
+}
+
+VA(0x006165d0, 0x163)
+double t_spell_blur::ai_weight(t_combat_creature const& target) const
+{
+	if (!spellcasting_is_worthwhile(m_battlefield, m_caster->get_controller()))
+		return 0.0;
+	if (get_approximate_lifespan(m_battlefield, target) < 2)
+		return 0.0;
+
+	return target.get_defense_increase_ai_value(0.5, true)
+	       * get_friendly_weighing_factor(m_battlefield, m_caster->get_controller());
+}
+
+VA(0x00616740, 0x189)
+double t_spell_blur::get_cancel_weight(t_combat_creature const& target) const
+{
+	double value = target.get_defense_decrease_ai_value(0.5, true);
+
+	if (!spellcasting_is_worthwhile(m_battlefield, m_caster->get_controller()))
+		return 0.0;
+	if (get_approximate_lifespan(m_battlefield, target) < 2)
+		return 0.0;
+	if (target.get_controller() == m_caster->get_controller())
+		return -value * get_friendly_weighing_factor(m_battlefield, m_caster->get_controller());
+	return value;
+}
+
+namespace
+{
+class t_spell_cancellation : public t_combat_spell_single_target
+{
+public:
+	t_spell_cancellation(t_battlefield& battlefield, t_spell spell) : t_combat_spell_single_target(battlefield, spell)
+	{
+	}
+
+	virtual double ai_weight(t_combat_creature const& target) const;
+	virtual double get_cancel_weight(t_combat_creature const& target) const
+	{
+		return 0.0;
+	}
+};
+
+t_combat_spell_registration<t_spell_cancellation> k_cancellation_registration(k_spell_cancellation);
+}
+
+VA(0x006168f0, 0x196)
+double t_spell_cancellation::ai_weight(t_combat_creature const& target) const
+{
+	t_spell_list                 spells;
+	t_spell_list const&          active_spells = target.get_active_spells();
+	t_spell_list::const_iterator spell = active_spells.begin();
+
+	if (active_spells.size() == 0)
+		return 0.0;
+	for (; spell != active_spells.end(); spell++)
+	{
+		if (!is_physical(*spell) && spell_is(*spell, k_spell_property_blessing | k_spell_property_summoning, false)
+		    && target.can_remove(*spell))
+		{
+			spells.push_back(*spell);
+		}
+	}
+	return get_cancel_value(m_battlefield, target, spells);
+}
+
+namespace
+{
+// The target can do nothing for some turns.
+class t_incapacitation_spell : public t_combat_spell_single_target
+{
+public:
+	t_incapacitation_spell(t_battlefield& battlefield, t_spell spell, int duration)
+		: t_combat_spell_single_target(battlefield, spell), m_duration(duration)
+	{
+	}
+
+	virtual double ai_weight(t_combat_creature const& target) const;
+	virtual double get_cancel_weight(t_combat_creature const& target) const;
+
+protected:
+	int m_duration; // in turns
+};
+
+class t_incapacitation_factory : public t_spell_factory_base
+{
+public:
+	t_incapacitation_factory(int duration)
+	{
+		m_duration = duration;
+	}
+
+	virtual t_combat_spell* create(t_battlefield& battlefield, t_spell spell) const;
+
+protected:
+	int m_duration;
+};
+
+class t_incapacitation_registration : private t_combat_spell_registration_base
+{
+public:
+	t_incapacitation_registration(t_spell spell, int duration) : m_factory(duration)
+	{
+		register_spell(spell, &m_factory);
+	}
+
+private:
+	t_incapacitation_factory m_factory;
+};
+
+t_incapacitation_registration const k_confusion_registration(k_spell_confusion, 1);
+t_incapacitation_registration const k_summon_stinkbug_registration(k_spell_summon_stinkbug, 1);
+t_incapacitation_registration const k_terror_registration(k_spell_terror, 2);
+t_incapacitation_registration const k_frozen_registration(k_spell_frozen, 2);
+}
+
+VA(0x00616b50, 0x84)
+t_combat_spell* t_incapacitation_factory::create(t_battlefield& battlefield, t_spell spell) const
+{
+	return new t_incapacitation_spell(battlefield, spell, m_duration);
+}
+
+VA(0x00616ca0, 0xff)
+double t_incapacitation_spell::ai_weight(t_combat_creature const& target) const
+{
+	if (!target.is_incapacitated() && target.get_controller() != m_caster->get_controller()
+	    && m_battlefield.get_active_creature_count(m_caster->get_controller()) >= 2
+	    && spellcasting_is_worthwhile(m_battlefield, false)
+	    && spellcasting_is_worthwhile(m_battlefield, true))
+	{
+		int duration = get_approximate_battle_length(m_battlefield) - 1;
+
+		if (duration > m_duration)
+			duration = m_duration;
+
+		return target.get_ai_value_per_action() * m_caster->get_spell_chance(target, m_cast_spell) * duration * 0.01;
+	}
+	return 0.0;
+}
+
+VA(0x00616da0, 0x97)
+double t_incapacitation_spell::get_cancel_weight(t_combat_creature const& target) const
+{
+	int    duration = target.get_effect_duration(m_cast_spell);
+	double value = target.get_ai_value_per_action() * duration;
+
+	if (spellcasting_is_worthwhile(m_battlefield, false)
+	    && spellcasting_is_worthwhile(m_battlefield, true))
+	{
+		if (target.get_controller() == m_caster->get_controller())
+			return value;
+		return -value;
+	}
+	return 0.0;
+}
+
+namespace
+{
+class t_negative_spell : public t_combat_spell_single_target
+{
+public:
+	t_negative_spell(t_battlefield& battlefield, t_spell spell) : t_combat_spell_single_target(battlefield, spell)
+	{
+	}
+
+	virtual double ai_weight(t_combat_creature const& target) const;
+	virtual double get_cancel_weight(t_combat_creature const& target) const;
+
+protected:
+	virtual double get_value(t_combat_creature const& target) const = 0;
+};
+}
+
+VA(0x00616e40, 0xc0)
+double t_negative_spell::ai_weight(t_combat_creature const& target) const
+{
+	if (spellcasting_is_worthwhile(m_battlefield, false)
+	    && spellcasting_is_worthwhile(m_battlefield, true) && get_approximate_lifespan(m_battlefield, target) >= 2
+	    && target.get_controller() != m_caster->get_controller() && !target.is_incapacitated())
+	{
+		return m_caster->get_spell_chance(target, m_cast_spell) * get_value(target) * 0.01;
+	}
+	return 0.0;
+}
+
+VA(0x00616f00, 0x8b)
+double t_negative_spell::get_cancel_weight(t_combat_creature const& target) const
+{
+	double value = get_value(target);
+
+	if (spellcasting_is_worthwhile(m_battlefield, false)
+	    && spellcasting_is_worthwhile(m_battlefield, true) && get_approximate_lifespan(m_battlefield, target) >= 2)
+	{
+		if (target.belongs_to_defender() == m_caster->get_controller())
+			return value;
+		return -value;
+	}
+	return 0.0;
+}
+
+namespace
+{
+class t_spell_song_of_peace : public t_negative_spell
+{
+public:
+	t_spell_song_of_peace(t_battlefield& battlefield, t_spell spell) : t_negative_spell(battlefield, spell)
+	{
+	}
+
+protected:
+	virtual double get_value(t_combat_creature const& target) const;
+};
+
+t_combat_spell_registration<t_spell_song_of_peace> k_song_of_peace_registration(k_spell_song_of_peace);
+}
+
+VA(0x00616fb0, 0xf2)
+double t_spell_song_of_peace::get_value(t_combat_creature const& target) const
+{
+	bool has_spell = false;
+
+	if (target.get_spell_points() > 0)
+	{
+		for (int spell = 0; spell < k_spell_count; spell++)
+		{
+			if (!target.can_cast(t_spell(spell)))
+				continue;
+			if (is_blessing(t_spell(spell)))
+				return 0.0;
+			if (is_summoning(t_spell(spell)))
+				return 0.0;
+			has_spell = true;
+		}
+	}
+
+	double         value = target.get_ai_value_per_action();
+	t_battlefield& battlefield = m_battlefield;
+
+	if (!has_spell && !battlefield.can_shoot(target))
+	{
+		t_combat_creature* victim = target.get_closest_melee_target();
+		int                time;
+
+		if (victim == 0)
+			return 0.0;
+		if (!battlefield.get_data_cache().get_attack_time(target, *victim, time))
+			return 0.0;
+		if (time > 1)
+			return 0.0;
+	}
+	return value;
+}
+
+namespace
+{
+class t_spell_cowardice : public t_combat_spell_single_target
+{
+public:
+	t_spell_cowardice(t_battlefield& battlefield, t_spell spell) : t_combat_spell_single_target(battlefield, spell)
+	{
+	}
+
+	virtual double ai_weight(t_combat_creature const& target) const;
+	virtual double get_cancel_weight(t_combat_creature const& target) const;
+
+protected:
+	double get_value(t_combat_creature const& target) const;
+};
+
+t_combat_spell_registration<t_spell_cowardice> k_cowardice_registration(k_spell_cowardice);
+}
+
+VA(0x006170d0, 0xa3)
+double t_spell_cowardice::ai_weight(t_combat_creature const& target) const
+{
+	if (target.get_controller() == m_caster->get_controller())
+		return 0.0;
+	if (m_battlefield.get_active_creature_count(target.get_controller()) < 2)
+		return 0.0;
+	return m_caster->get_spell_chance(target, m_cast_spell) * get_value(target) * 0.01;
+}
+
+VA(0x00617180, 0x4a)
+double t_spell_cowardice::get_cancel_weight(t_combat_creature const& target) const
+{
+	double value = get_value(target);
+
+	if (target.get_controller() != m_caster->get_controller())
+		value = -value;
+	return value;
+}
+
+VA(0x006171d0, 0x113)
+double t_spell_cowardice::get_value(t_combat_creature const& target) const
+{
+	if (!target.is_incapacitated() && spellcasting_is_worthwhile(m_battlefield, false)
+	    && spellcasting_is_worthwhile(m_battlefield, true) && get_approximate_lifespan(m_battlefield, target) >= 2)
+	{
+		t_battlefield&                   battlefield = m_battlefield;
+		t_combat_creature_list::iterator iterator = battlefield.creatures_begin();
+		t_combat_creature_list::iterator end = battlefield.creatures_end();
+		int                              hits = target.get_total_hits(false, k_spell_none);
+
+		for (; iterator != end; iterator++)
+		{
+			t_combat_creature* creature = *iterator;
+
+			if (creature->get_number() == 0)
+				continue;
+			if (creature->get_controller() == target.get_controller())
+				continue;
+			if (creature->get_total_hits(false, k_spell_none) <= hits)
+				return 0.0;
+		}
+		return target.get_ai_value_per_action() * 2.5;
+	}
+	return 0.0;
+}
+
+namespace
+{
+class t_spell_curse : public t_combat_spell_single_target
+{
+public:
+	t_spell_curse(t_battlefield& battlefield, t_spell spell) : t_combat_spell_single_target(battlefield, spell)
+	{
+	}
+
+	virtual double ai_weight(t_combat_creature const& target) const;
+	virtual double get_cancel_weight(t_combat_creature const& target) const;
+};
+
+t_combat_spell_registration<t_spell_curse> k_curse_registration(k_spell_curse);
+}
+
+VA(0x00617310, 0x1ea)
+double t_spell_curse::ai_weight(t_combat_creature const& target) const
+{
+	t_creature_stack const* stack = target.get_creature_stack();
+
+	if (!spellcasting_is_worthwhile(m_battlefield, false) || !spellcasting_is_worthwhile(m_battlefield, true)
+	    || get_approximate_lifespan(m_battlefield, target) < 2 || target.get_controller() == m_caster->get_controller())
+	{
+		return 0.0;
+	}
+	if (get_friendly_weighing_factor(m_battlefield, m_caster->get_controller()) == 0.0)
+		return 0.0;
+
+	double average = (target.get_damage_low() + target.get_damage_high()) * 0.5;
+	double decrease = average - stack->get_damage_low();
+	double chance = m_caster->get_spell_chance(target, m_cast_spell);
+
+	return target.get_damage_decrease_ai_value(decrease) * chance * 0.01;
+}
+
+VA(0x00617500, 0xfa)
+double t_spell_curse::get_cancel_weight(t_combat_creature const& target) const
+{
+	t_creature_stack const* stack = target.get_creature_stack();
+
+	if (spellcasting_is_worthwhile(m_battlefield, false)
+	    && spellcasting_is_worthwhile(m_battlefield, true) && get_approximate_lifespan(m_battlefield, target) >= 2)
+	{
+		double average = (target.get_damage_low() + target.get_damage_high()) * 0.5;
+		double loss = average - stack->get_damage_low();
+		double value = target.get_damage_increase_ai_value(loss);
+
+		if (target.get_controller() == m_caster->get_controller())
+			return -value;
+		return value;
+	}
+	return 0.0;
+}
+
+namespace
+{
+class t_spell_dispel : public t_combat_spell_single_target
+{
+public:
+	t_spell_dispel(t_battlefield& battlefield, t_spell spell) : t_combat_spell_single_target(battlefield, spell)
+	{
+	}
+
+	virtual double ai_weight(t_combat_creature const& target) const;
+	virtual double get_cancel_weight(t_combat_creature const& target) const
+	{
+		return 0.0;
+	}
+};
+
+t_combat_spell_registration<t_spell_dispel> k_dispel_registration(k_spell_dispel);
+}
+
+VA(0x00617620, 0x150)
+double t_spell_dispel::ai_weight(t_combat_creature const& target) const
+{
+	t_spell_list::const_iterator spell = target.get_active_spells().begin();
+	t_spell_list                 spells;
+
+	for (; spell != target.get_active_spells().end(); spell++)
+	{
+		if (!is_physical(*spell) && target.can_remove(*spell))
+			spells.push_back(*spell);
+	}
+	return get_cancel_value(m_battlefield, target, spells);
+}
+
+namespace
+{
+class t_strength_spell : public t_combat_spell_single_target
+{
+public:
+	t_strength_spell(t_battlefield& battlefield, t_spell spell, double damage_bonus, double defense_bonus)
+		: t_combat_spell_single_target(battlefield, spell), m_damage_bonus(damage_bonus), m_defense_bonus(defense_bonus)
+	{
+	}
+
+	virtual double ai_weight(t_combat_creature const& target) const;
+	virtual double get_cancel_weight(t_combat_creature const& target) const;
+
+protected:
+	double m_damage_bonus; // 1 is twice the damage
+	double m_defense_bonus;
+};
+
+class t_spell_dragon_strength : public t_strength_spell
+{
+public:
+	t_spell_dragon_strength(t_battlefield& battlefield, t_spell spell) : t_strength_spell(battlefield, spell, 1.0, 1.0)
+	{
+	}
+};
+
+t_combat_spell_registration<t_spell_dragon_strength> k_dragon_strength_registration(k_spell_dragon_strength);
+
+class t_spell_giant_strength : public t_strength_spell
+{
+public:
+	t_spell_giant_strength(t_battlefield& battlefield, t_spell spell) : t_strength_spell(battlefield, spell, 0.25, 0.25)
+	{
+	}
+};
+
+t_combat_spell_registration<t_spell_giant_strength> k_giant_strength_registration(k_spell_giant_strength);
+
+class t_spell_toughness : public t_strength_spell
+{
+public:
+	t_spell_toughness(t_battlefield& battlefield, t_spell spell) : t_strength_spell(battlefield, spell, 0.0, 0.25)
+	{
+	}
+};
+
+t_combat_spell_registration<t_spell_toughness> const k_health_boost_registration(k_spell_health_boost);
+t_combat_spell_registration<t_spell_toughness> const k_holy_armor_registration(k_spell_holy_armor);
+t_combat_spell_registration<t_spell_toughness> const k_stoneskin_registration(k_spell_stoneskin);
+}
+
+VA(0x00617810, 0x1c4)
+double t_strength_spell::ai_weight(t_combat_creature const& target) const
+{
+	if (!spellcasting_is_worthwhile(m_battlefield, m_caster->get_controller()))
+		return 0.0;
+	if (get_approximate_lifespan(m_battlefield, target) < 2)
+		return 0.0;
+
+	double increase = (target.get_damage_low() + target.get_damage_high()) * m_damage_bonus * 0.5;
+	double value = target.get_damage_increase_ai_value(increase);
+
+	value += target.get_defense_increase_ai_value(m_defense_bonus, true) + target.get_defense_increase_ai_value(m_defense_bonus, false);
+	return get_friendly_weighing_factor(m_battlefield, m_caster->get_controller()) * value;
+}
+
+VA(0x006179e0, 0x1fd)
+double t_strength_spell::get_cancel_weight(t_combat_creature const& target) const
+{
+	if (!spellcasting_is_worthwhile(m_battlefield, m_caster->get_controller()))
+		return 0.0;
+	if (get_approximate_lifespan(m_battlefield, target) < 2)
+		return 0.0;
+
+	double average = (target.get_damage_low() + target.get_damage_high()) * 0.5;
+	double value = target.get_damage_decrease_ai_value(average - average / (m_damage_bonus + 1.0));
+
+	value += target.get_defense_decrease_ai_value(m_defense_bonus, true) + target.get_defense_decrease_ai_value(m_defense_bonus, false);
+	if (target.get_controller() == m_caster->get_controller())
+		return -value * get_friendly_weighing_factor(m_battlefield, m_caster->get_controller());
+	return value;
+}
+
+namespace
+{
+class t_spell_weakness : public t_combat_spell_single_target
+{
+public:
+	t_spell_weakness(t_battlefield& battlefield, t_spell spell) : t_combat_spell_single_target(battlefield, spell)
+	{
+	}
+
+	virtual double ai_weight(t_combat_creature const& target) const;
+	virtual double get_cancel_weight(t_combat_creature const& target) const;
+};
+
+t_combat_spell_registration<t_spell_weakness> k_weakness_registration(k_spell_weakness);
+}
+
+VA(0x00617c00, 0x1a3)
+double t_spell_weakness::ai_weight(t_combat_creature const& target) const
+{
+	if (!spellcasting_is_worthwhile(m_battlefield, false) || !spellcasting_is_worthwhile(m_battlefield, true)
+	    || get_approximate_lifespan(m_battlefield, target) < 2)
+	{
+		return 0.0;
+	}
+	if (get_friendly_weighing_factor(m_battlefield, m_caster->get_controller()) == 0.0)
+		return 0.0;
+
+	double average = (target.get_damage_low() + target.get_damage_high()) * 0.5;
+
+	return m_caster->get_spell_chance(target, m_cast_spell) * target.get_damage_decrease_ai_value(average - average * 0.8) * 0.01;
+}
+
+VA(0x00617db0, 0xcf)
+double t_spell_weakness::get_cancel_weight(t_combat_creature const& target) const
+{
+	if (spellcasting_is_worthwhile(m_battlefield, false)
+	    && spellcasting_is_worthwhile(m_battlefield, true) && get_approximate_lifespan(m_battlefield, target) >= 2)
+	{
+		double increase = (target.get_damage_low() + target.get_damage_high()) * 0.125;
+		double value = target.get_damage_increase_ai_value(increase);
+
+		if (target.get_controller() == m_caster->get_controller())
+			return value;
+		return -value;
+	}
+	return 0.0;
+}
+
+namespace
+{
+class t_spell_blessing : public t_combat_spell_single_target
+{
+public:
+	t_spell_blessing(t_battlefield& battlefield, t_spell spell) : t_combat_spell_single_target(battlefield, spell)
+	{
+	}
+
+	virtual double get_cancel_weight(t_combat_creature const& target) const;
+};
+}
+
+VA(0x00617e80, 0x4a)
+double t_spell_blessing::get_cancel_weight(t_combat_creature const& target) const
+{
+	double value = ai_weight(target);
+
+	if (target.get_controller() == m_caster->get_controller())
+		value = -value;
+	return value;
+}
+
+namespace
+{
+class t_spell_fear : public t_spell_blessing
+{
+public:
+	t_spell_fear(t_battlefield& battlefield, t_spell spell) : t_spell_blessing(battlefield, spell)
+	{
+	}
+
+	virtual double ai_weight(t_combat_creature const& target) const;
+};
+
+t_combat_spell_registration<t_spell_fear> k_fear_registration(k_spell_fear);
+}
+
+VA(0x00617ef0, 0x31e)
+double t_spell_fear::ai_weight(t_combat_creature const& target) const
+{
+	t_battlefield& battlefield = m_battlefield;
+
+	if (battlefield.can_shoot(target))
+		return 0.0;
+	if (target.has_ability(k_ability_no_retaliation))
+		return 0.0;
+	if (target.has_ability(k_ability_panic))
+		return 0.0;
+	if (!spellcasting_is_worthwhile(m_battlefield, m_caster->get_controller()))
+		return 0.0;
+	if (get_approximate_lifespan(m_battlefield, target) < 2)
+		return 0.0;
+
+	t_combat_creature_list::iterator iterator = battlefield.creatures_begin();
+	t_combat_creature_list::iterator end = battlefield.creatures_end();
+	t_ai_combat_data_cache&          cache = battlefield.get_data_cache();
+	double                           best_value = 0.0;
+	int                              enemies = 0;
+	int                              frightened = 0;
+
+	for (; iterator != end; iterator++)
+	{
+		t_combat_creature* creature = *iterator;
+
+		if (creature->get_number() == 0)
+			continue;
+		if (creature->belongs_to_defender() == target.get_controller())
+			continue;
+		enemies++;
+		if (creature->is_active(k_spell_stun))
+			continue;
+		if (creature->is_active(k_spell_frozen))
+			continue;
+		if (!can_affect(k_spell_fear_effect, *creature))
+			continue;
+		if (target.get_attack_range() > creature->get_attack_range())
+			continue;
+		frightened++;
+
+		int time;
+
+		if (!cache.get_attack_time(target, *creature, time))
+			continue;
+
+		double value = (creature->get_damage_low() + creature->get_damage_high()) * creature->get_offense(false)
+		               * creature->get_number() * 0.25 / time;
+
+		if (best_value < value)
+			best_value = value;
+	}
+	if (enemies == 0)
+		return 0.0;
+
+	double damage = (target.get_damage_low() + target.get_damage_high()) * target.get_offense(false) * target.get_number() * 0.25;
+
+	damage *= target.get_ai_melee_reduction();
+	if (best_value > damage)
+		best_value = damage;
+	if (target.is_summoned())
+		best_value *= 0.5;
+	return best_value * frightened / enemies;
+}
+
+namespace
+{
+class t_spell_freezing_attack : public t_spell_blessing
+{
+public:
+	t_spell_freezing_attack(t_battlefield& battlefield, t_spell spell) : t_spell_blessing(battlefield, spell)
+	{
+	}
+
+	virtual double ai_weight(t_combat_creature const& target) const;
+};
+
+t_combat_spell_registration<t_spell_freezing_attack> k_freezing_attack_registration(k_spell_freeze);
+}
+
+VA(0x00618230, 0x19f)
+double t_spell_freezing_attack::ai_weight(t_combat_creature const& target) const
+{
+	t_battlefield& battlefield = m_battlefield;
+	double         best_value = 0.0;
+
+	if (battlefield.can_shoot(target))
+		return 0.0;
+	if (!spellcasting_is_worthwhile(m_battlefield, m_caster->get_controller()))
+		return 0.0;
+	if (get_approximate_lifespan(m_battlefield, target) < 2)
+		return 0.0;
+
+	t_ai_combat_data_cache&          cache = battlefield.get_data_cache();
+	t_combat_creature_list::iterator iterator = battlefield.creatures_begin();
+	t_combat_creature_list::iterator end = battlefield.creatures_end();
+	int                              lifespan = cache.get_approximate_lifespan(target);
+
+	for (; iterator != end; iterator++)
+	{
+		t_combat_creature* creature = *iterator;
+
+		int time;
+
+		if (creature->get_number() == 0)
+			continue;
+		if (creature->belongs_to_defender() == target.get_controller())
+			continue;
+		if (creature->is_incapacitated())
+			continue;
+		if (!can_affect(k_spell_frozen, *creature))
+			continue;
+		if (!cache.get_attack_time(target, *creature, time))
+			continue;
+		if (time > lifespan)
+			continue;
+
+		double value = creature->get_ai_value_per_action() * 0.6;
+
+		if (best_value < value)
+			best_value = value;
+	}
+
+	double own_value = target.get_ai_value_per_action();
+
+	if (best_value > own_value)
+		best_value = own_value;
+	return best_value;
+}
+
+namespace
+{
+class t_powered_blessing : public t_combat_spell_single_target
+{
+public:
+	t_powered_blessing(t_battlefield& battlefield, t_spell spell) : t_combat_spell_single_target(battlefield, spell)
+	{
+	}
+
+	virtual double ai_weight(t_combat_creature const& target) const;
+	virtual double get_cancel_weight(t_combat_creature const& target) const;
+
+protected:
+	virtual double get_value(t_combat_creature const& target, int power) const = 0;
+};
+}
+
+VA(0x006183d0, 0xcf)
+double t_powered_blessing::ai_weight(t_combat_creature const& target) const
+{
+	if (!spellcasting_is_worthwhile(m_battlefield, m_caster->get_controller()))
+		return 0.0;
+	if (get_approximate_lifespan(m_battlefield, target) < 2)
+		return 0.0;
+
+	int power = m_caster->get_spell_power(m_cast_spell, -1);
+
+	if (target.is_active(m_cast_spell))
+		power -= target.get_effect_power(m_cast_spell) * 2;
+	if (power <= 0)
+		return 0.0;
+	return get_value(target, power);
+}
+
+VA(0x006184a0, 0xab)
+double t_powered_blessing::get_cancel_weight(t_combat_creature const& target) const
+{
+	double value = get_value(target, target.get_effect_power(m_cast_spell));
+
+	if (!spellcasting_is_worthwhile(m_battlefield, m_caster->get_controller()))
+		return 0.0;
+	if (get_approximate_lifespan(m_battlefield, target) < 2)
+		return 0.0;
+	if (target.belongs_to_defender() == m_caster->get_controller())
+		value = -value;
+	return value;
+}
+
+namespace
+{
+class t_spell_fire_aura : public t_powered_blessing
+{
+public:
+	t_spell_fire_aura(t_battlefield& battlefield, t_spell spell) : t_powered_blessing(battlefield, spell)
+	{
+	}
+
+protected:
+	virtual double get_value(t_combat_creature const& target, int power) const;
+};
+
+t_combat_spell_registration<t_spell_fire_aura> k_fire_aura_registration(k_spell_firebreathing);
+}
+
+VA(0x00618570, 0x307)
+double t_spell_fire_aura::get_value(t_combat_creature const& target, int power) const
+{
+	t_battlefield& battlefield = m_battlefield;
+
+	if (battlefield.can_shoot(target))
+		return 0.0;
+	if (target.is_incapacitated())
+		return 0.0;
+
+	double                           best_value = 0.0;
+	t_ai_combat_data_cache&          cache = battlefield.get_data_cache();
+	t_combat_creature_list::iterator iterator = battlefield.creatures_begin();
+	t_combat_creature_list::iterator end = battlefield.creatures_end();
+	int damage = (target.get_damage_low() + target.get_damage_high()) * (target.get_attacks(false) + 1) * target.get_number() / 4;
+
+	for (; iterator != end; iterator++)
+	{
+		t_combat_creature* creature = *iterator;
+
+		if (creature->belongs_to_defender() == target.get_controller())
+			continue;
+		if (creature->get_number() == 0)
+			continue;
+		if (creature->is_active(k_spell_sanctuary))
+			continue;
+		if (!can_affect(m_cast_spell, *creature))
+			continue;
+
+		int    spell_damage = creature->modify_spell_damage(0, power, k_spell_fire_aura_effect);
+		int    attack_damage = target.adjust_attack_damage(damage, *creature, false, target.get_combat_movement(), k_wall_bonus_none);
+		double remaining = creature->get_total_hits(false, k_spell_none) - attack_damage;
+
+		if (remaining <= 0.0)
+			continue;
+		if (spell_damage > remaining)
+			spell_damage = remaining;
+
+		double value = spell_damage * creature->get_defense_bonus(false) * creature->get_defense_basic(false);
+
+		if (best_value < value)
+			best_value = value;
+	}
+
+	double reduction = target.get_ai_melee_reduction();
+
+	best_value *= reduction;
+
+	double own_value = target.get_number();
+
+	own_value *= target.get_hit_points();
+	own_value *= target.get_ai_value_per_hit();
+
+	double melee_value = target.get_offense(false) * damage * reduction;
+
+	if (melee_value < own_value)
+	{
+		best_value -= own_value - melee_value;
+		if (best_value < 0.0)
+			return 0.0;
+	}
+
+	int lifespan = cache.get_approximate_lifespan(target);
+	int battle_length = cache.get_approximate_battle_length();
+
+	if (lifespan > battle_length)
+		lifespan = battle_length;
+	return lifespan * best_value / battle_length;
+}
+
+namespace
+{
+class t_spell_first_strike : public t_combat_spell_single_target
+{
+public:
+	t_spell_first_strike(t_battlefield& battlefield, t_spell spell) : t_combat_spell_single_target(battlefield, spell)
+	{
+	}
+
+	virtual double ai_weight(t_combat_creature const& target) const;
+	virtual double get_cancel_weight(t_combat_creature const& target) const;
+
+protected:
+	double get_value(t_combat_creature const& target) const;
+};
+
+t_combat_spell_registration<t_spell_first_strike> const k_first_strike_registration(k_spell_first_strike);
+t_combat_spell_registration<t_spell_first_strike> const k_snake_strike_registration(k_spell_snake_strike);
+}
+
+VA(0x006188c0, 0x35)
+double t_spell_first_strike::ai_weight(t_combat_creature const& target) const
+{
+	if (target.has_ability(k_ability_first_strike))
+		return 0.0;
+	return get_value(target);
+}
+
+VA(0x00618900, 0x41)
+double t_spell_first_strike::get_cancel_weight(t_combat_creature const& target) const
+{
+	double value = get_value(target);
+
+	if (target.belongs_to_defender() == m_caster->get_controller())
+		value = -value;
+	return value;
+}
+
+VA(0x00618950, 0x449)
+double t_spell_first_strike::get_value(t_combat_creature const& target) const
+{
+	t_battlefield& battlefield = m_battlefield;
+
+	if (battlefield.can_shoot(target))
+		return 0.0;
+	if (!spellcasting_is_worthwhile(m_battlefield, m_caster->get_controller()))
+		return 0.0;
+	if (get_approximate_lifespan(m_battlefield, target) < 2)
+		return 0.0;
+
+	t_combat_creature_list::iterator iterator = battlefield.creatures_begin();
+	t_combat_creature_list::iterator end = battlefield.creatures_end();
+	t_ai_combat_data_cache&          cache = battlefield.get_data_cache();
+	double                           best_value = 0.0;
+
+	for (; iterator != end; iterator++)
+	{
+		t_combat_creature* creature = *iterator;
+
+		if (creature->get_number() == 0)
+			continue;
+		if (creature->belongs_to_defender() == target.get_controller())
+			continue;
+		if (!creature->is_awake())
+			continue;
+		if (target.get_attack_range() > creature->get_attack_range())
+			continue;
+		if (target.has_ability(k_ability_first_strike_immunity))
+			continue;
+
+		t_attack_angle_list const& angles = cache.get_attack_angles(target, *creature, false);
+
+		if (angles.size() == 0)
+			continue;
+
+		bool strikes_first = creature->has_ability(k_ability_first_strike) && !target.has_ability(k_ability_first_strike);
+		t_combat_creature::t_effect_map effects;
+		t_attack_angle const&           angle = *angles.get_closest();
+
+		target.get_melee_exchange_effect(*creature, target.get_combat_movement(), effects, angle, creature->get_cell_position(), true,
+		                                 false, strikes_first);
+
+		int const& damage = effects[creature];
+		int const& losses = effects[&target];
+		double     normal_value = creature->get_ai_value(damage) - target.get_ai_value(losses);
+
+		effects.clear();
+		target.get_melee_exchange_effect(*creature, target.get_combat_movement(), effects, angle, creature->get_cell_position(), true,
+		                                 true, strikes_first);
+
+		int const& new_damage = effects[creature];
+		int const& new_losses = effects[&target];
+		double     value = creature->get_ai_value(new_damage) - target.get_ai_value(new_losses) - normal_value;
+
+		if (best_value < value)
+			best_value = value;
+	}
+
+	int lifespan = cache.get_approximate_lifespan(target);
+	int battle_length = cache.get_approximate_battle_length();
+
+	if (lifespan > battle_length)
+		lifespan = battle_length;
+	return lifespan * best_value / battle_length;
+}
+
+namespace
+{
+class t_spell_flight : public t_combat_spell_single_target
+{
+public:
+	t_spell_flight(t_battlefield& battlefield, t_spell spell) : t_combat_spell_single_target(battlefield, spell)
+	{
+	}
+
+	virtual double ai_weight(t_combat_creature const& target) const;
+	virtual double get_cancel_weight(t_combat_creature const& target) const;
+
+protected:
+	double get_value(t_combat_creature const& target) const;
+};
+
+t_combat_spell_registration<t_spell_flight> k_flight_registration(k_spell_flight);
+}
+
+VA(0x00618dc0, 0x35)
+double t_spell_flight::ai_weight(t_combat_creature const& target) const
+{
+	if (target.has_ability(k_ability_flying))
+		return 0.0;
+	return get_value(target);
+}
+
+VA(0x00618e00, 0x26)
+double t_spell_flight::get_cancel_weight(t_combat_creature const& target) const
+{
+	double value = get_value(target);
+
+	if (target.belongs_to_defender() == m_caster->belongs_to_defender())
+		value = -value;
+	return value;
+}
+
+VA(0x00618e30, 0x143)
+double t_spell_flight::get_value(t_combat_creature const& target) const
+{
+	t_battlefield& battlefield = m_battlefield;
+
+	if (battlefield.can_shoot(target))
+		return 0.0;
+	if (!spellcasting_is_worthwhile(m_battlefield, m_caster->get_controller()))
+		return 0.0;
+	if (get_approximate_lifespan(m_battlefield, target) < 2)
+		return 0.0;
+
+	int melee_value = target.get_ai_melee_value_per_hit();
+	int spellcasting_value = target.get_ai_spellcasting_value_per_hit();
+
+	if (spellcasting_value >= melee_value)
+		return 0.0;
+
+	t_combat_creature* victim = target.get_closest_melee_target();
+
+	if (victim == 0)
+		return target.get_total_hits(false, k_spell_none) * target.get_ai_value_per_hit() * 0.5;
+
+	int time = 1;
+
+	if (battlefield.get_data_cache().get_attack_time(target, *victim, time) && time < 2)
+		return 0.0;
+	return target.get_ai_value_per_action() * 0.5;
+}
+
+namespace
+{
+class t_spell_forgetfulness : public t_combat_spell_single_target
+{
+public:
+	t_spell_forgetfulness(t_battlefield& battlefield, t_spell spell) : t_combat_spell_single_target(battlefield, spell)
+	{
+	}
+
+	virtual double ai_weight(t_combat_creature const& target) const;
+	virtual double get_cancel_weight(t_combat_creature const& target) const;
+};
+
+t_combat_spell_registration<t_spell_forgetfulness> k_forgetfulness_registration(k_spell_forgetfulness);
+}
+
+VA(0x00618fa0, 0x94)
+double t_spell_forgetfulness::ai_weight(t_combat_creature const& target) const
+{
+	if (m_battlefield.can_shoot(target) && spellcasting_is_worthwhile(m_battlefield, false)
+	    && spellcasting_is_worthwhile(m_battlefield, true) && get_approximate_lifespan(m_battlefield, target) >= 2)
+	{
+		return m_caster->get_spell_chance(target, m_cast_spell) * target.get_interference_bonus() * 0.01;
+	}
+	return 0.0;
+}
+
+VA(0x00619040, 0x8c)
+double t_spell_forgetfulness::get_cancel_weight(t_combat_creature const& target) const
+{
+	double value = target.get_interference_bonus();
+
+	if (spellcasting_is_worthwhile(m_battlefield, false)
+	    && spellcasting_is_worthwhile(m_battlefield, true) && get_approximate_lifespan(m_battlefield, target) >= 2)
+	{
+		if (target.belongs_to_defender() == m_caster->get_controller())
+			return value;
+		return -value;
+	}
+	return 0.0;
+}
+
+namespace
+{
+class t_spell_fortune : public t_combat_spell_single_target
+{
+public:
+	t_spell_fortune(t_battlefield& battlefield, t_spell spell) : t_combat_spell_single_target(battlefield, spell)
+	{
+	}
+
+	virtual double ai_weight(t_combat_creature const& target) const;
+	virtual double get_cancel_weight(t_combat_creature const& target) const;
+};
+
+t_combat_spell_registration<t_spell_fortune> k_fortune_registration(k_spell_fortune);
+}
+
+VA(0x00619110, 0x1a0)
+double t_spell_fortune::ai_weight(t_combat_creature const& target) const
+{
+	int luck = target.get_luck();
+
+	if (!spellcasting_is_worthwhile(m_battlefield, m_caster->get_controller()))
+		return 0.0;
+	if (get_approximate_lifespan(m_battlefield, target) < 2)
+		return 0.0;
+
+	double value = target.get_defense_increase_ai_value(0.5, true) + target.get_defense_increase_ai_value(0.5, false);
+
+	if (luck < -10)
+		luck = -10;
+	else if (luck > 10)
+		luck = 10;
+	return (10 - luck) * get_friendly_weighing_factor(m_battlefield, m_caster->get_controller()) * value * 0.1;
+}
+
+VA(0x006192b0, 0x1d0)
+double t_spell_fortune::get_cancel_weight(t_combat_creature const& target) const
+{
+	int luck = target.get_luck_without_spells();
+
+	if (!spellcasting_is_worthwhile(m_battlefield, m_caster->get_controller()))
+		return 0.0;
+	if (get_approximate_lifespan(m_battlefield, target) < 2)
+		return 0.0;
+
+	double value = target.get_defense_increase_ai_value(0.5, true) + target.get_defense_increase_ai_value(0.5, false);
+
+	if (luck < -10)
+		luck = -10;
+	else if (luck > 10)
+		luck = 10;
+	value = (10 - luck) * value * 0.1;
+	if (target.belongs_to_defender() == m_caster->get_controller())
+		return -value * get_friendly_weighing_factor(m_battlefield, m_caster->get_controller());
+	return value;
+}
+
+namespace
+{
+class t_spell_misfortune : public t_combat_spell_single_target
+{
+public:
+	t_spell_misfortune(t_battlefield& battlefield, t_spell spell) : t_combat_spell_single_target(battlefield, spell)
+	{
+	}
+
+	virtual double ai_weight(t_combat_creature const& target) const;
+	virtual double get_cancel_weight(t_combat_creature const& target) const;
+};
+
+t_combat_spell_registration<t_spell_misfortune> k_misfortune_registration(k_spell_misfortune);
+}
+
+VA(0x00619480, 0xf3)
+double t_spell_misfortune::ai_weight(t_combat_creature const& target) const
+{
+	int luck = target.get_luck();
+
+	if (!spellcasting_is_worthwhile(m_battlefield, m_caster->get_controller()))
+		return 0.0;
+	if (get_approximate_lifespan(m_battlefield, target) < 2)
+		return 0.0;
+
+	double value = target.get_defense_decrease_ai_value(0.5, true) + target.get_defense_decrease_ai_value(0.5, false);
+
+	if (luck < -10)
+		luck = -10;
+	else if (luck > 10)
+		luck = 10;
+
+	double chance = m_caster->get_spell_chance(target, m_cast_spell);
+
+	return (luck + 10) * chance * value * 0.001;
+}
+
+VA(0x00619580, 0xf8)
+double t_spell_misfortune::get_cancel_weight(t_combat_creature const& target) const
+{
+	int luck = target.get_luck_without_spells();
+
+	if (!spellcasting_is_worthwhile(m_battlefield, m_caster->get_controller()))
+		return 0.0;
+	if (get_approximate_lifespan(m_battlefield, target) < 2)
+		return 0.0;
+
+	double value = target.get_defense_decrease_ai_value(0.5, true) + target.get_defense_decrease_ai_value(0.5, false);
+
+	if (luck < -10)
+		luck = -10;
+	else if (luck > 10)
+		luck = 10;
+	value = (luck + 10) * value * 0.1;
+	if (target.belongs_to_defender() != m_caster->get_controller())
+		value = -value;
+	return value;
+}
+
+namespace
+{
+class t_spell_mirth : public t_combat_spell_single_target
+{
+public:
+	t_spell_mirth(t_battlefield& battlefield, t_spell spell) : t_combat_spell_single_target(battlefield, spell)
+	{
+	}
+
+	virtual double ai_weight(t_combat_creature const& target) const;
+	virtual double get_cancel_weight(t_combat_creature const& target) const;
+};
+
+t_combat_spell_registration<t_spell_mirth> const k_mirth_registration(k_spell_spiritual_fervor);
+}
+
+VA(0x006196c0, 0x103)
+double t_spell_mirth::ai_weight(t_combat_creature const& target) const
+{
+	int    morale = target.get_morale();
+	double decrease = (target.get_damage_low() + target.get_damage_high()) * 0.125;
+
+	if (!spellcasting_is_worthwhile(m_battlefield, m_caster->get_controller()))
+		return 0.0;
+	if (get_approximate_lifespan(m_battlefield, target) < 2)
+		return 0.0;
+
+	double value = target.get_damage_decrease_ai_value(decrease);
+
+	if (morale < -10)
+		morale = -10;
+	else if (morale > 10)
+		morale = 10;
+	return (10 - morale) * value * 0.1 + target.get_ai_speed_value(0, 10 - morale);
+}
+
+VA(0x006197d0, 0x130)
+double t_spell_mirth::get_cancel_weight(t_combat_creature const& target) const
+{
+	int morale = target.get_morale_without_spells();
+
+	if (!spellcasting_is_worthwhile(m_battlefield, m_caster->get_controller()))
+		return 0.0;
+	if (get_approximate_lifespan(m_battlefield, target) < 2)
+		return 0.0;
+
+	double decrease = (target.get_damage_low() + target.get_damage_high()) * 0.1;
+	double value = target.get_damage_decrease_ai_value(decrease);
+
+	if (morale < -10)
+		morale = -10;
+	else if (morale > 10)
+		morale = 10;
+	value = (10 - morale) * value * 0.1 - target.get_ai_speed_value(0, morale - 10);
+	if (target.belongs_to_defender() == m_caster->get_controller())
+		value = -value;
+	return value;
+}
+
+namespace
+{
+class t_spell_sorrow : public t_combat_spell_single_target
+{
+public:
+	t_spell_sorrow(t_battlefield& battlefield, t_spell spell) : t_combat_spell_single_target(battlefield, spell)
+	{
+	}
+
+	virtual double ai_weight(t_combat_creature const& target) const;
+	virtual double get_cancel_weight(t_combat_creature const& target) const;
+};
+
+t_combat_spell_registration<t_spell_sorrow> const k_sorrow_registration(k_spell_sorrow);
+}
+
+VA(0x00619900, 0x1f4)
+double t_spell_sorrow::ai_weight(t_combat_creature const& target) const
+{
+	int morale = target.get_morale();
+
+	if (!spellcasting_is_worthwhile(m_battlefield, false) || !spellcasting_is_worthwhile(m_battlefield, true)
+	    || get_approximate_lifespan(m_battlefield, target) < 2)
+	{
+		return 0.0;
+	}
+	if (get_friendly_weighing_factor(m_battlefield, m_caster->get_controller()) == 0.0)
+		return 0.0;
+
+	double decrease = (target.get_damage_low() + target.get_damage_high()) * 0.1;
+	double value = target.get_damage_decrease_ai_value(decrease);
+
+	if (morale < -10)
+		morale = -10;
+	else if (morale > 10)
+		morale = 10;
+	value = (morale + 10) * value * 0.1 - target.get_ai_speed_value(0, -10 - morale);
+	return m_caster->get_spell_chance(target, m_cast_spell) * value * 0.01;
+}
+
+VA(0x00619b00, 0x11f)
+double t_spell_sorrow::get_cancel_weight(t_combat_creature const& target) const
+{
+	int morale = target.get_morale_without_spells();
+
+	if (spellcasting_is_worthwhile(m_battlefield, false)
+	    && spellcasting_is_worthwhile(m_battlefield, true) && get_approximate_lifespan(m_battlefield, target) >= 2)
+	{
+		double increase = (target.get_damage_low() + target.get_damage_high()) * 0.125;
+		double value = target.get_damage_increase_ai_value(increase);
+
+		if (morale < -10)
+			morale = -10;
+		else if (morale > 10)
+			morale = 10;
+		value = (morale + 10) * value * 0.1 + target.get_ai_speed_value(0, morale + 10);
+		if (target.belongs_to_defender() == m_caster->get_controller())
+			return value;
+		return -value;
+	}
+	return 0.0;
+}
+
+namespace
+{
+class t_spell_disrupting_ray : public t_negative_spell
+{
+public:
+	t_spell_disrupting_ray(t_battlefield& battlefield, t_spell spell) : t_negative_spell(battlefield, spell)
+	{
+	}
+
+	virtual double get_value(t_combat_creature const& target) const;
+};
+
+t_combat_spell_registration<t_spell_disrupting_ray> k_disrupting_ray_registration(k_spell_ray_of_suffering);
+}
+
+VA(0x00619c40, 0x37)
+double t_spell_disrupting_ray::get_value(t_combat_creature const& target) const
+{
+	return target.get_defense_decrease_ai_value(0.25, true) + target.get_defense_decrease_ai_value(0.25, false);
+}
+
+namespace
+{
+class t_spell_guardian_angel : public t_powered_blessing
+{
+public:
+	t_spell_guardian_angel(t_battlefield& battlefield, t_spell spell) : t_powered_blessing(battlefield, spell)
+	{
+	}
+
+	virtual double ai_weight(t_combat_creature const& target) const;
+	virtual bool   cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power, bool mirrored);
+
+protected:
+	virtual double get_value(t_combat_creature const& target, int power) const;
+};
+
+t_combat_spell_registration<t_spell_guardian_angel> const k_guardian_angel_registration(k_spell_guardian_angel);
+t_combat_spell_registration<t_spell_guardian_angel> const k_immortality_registration(k_spell_immortality);
+}
+
+VA(0x00619cc0, 0x42)
+double t_spell_guardian_angel::ai_weight(t_combat_creature const& target) const
+{
+	if (target.is_active(m_cast_spell))
+		return 0.0;
+	return t_powered_blessing::ai_weight(target);
+}
+
+VA(0x00619d10, 0x141)
+bool t_spell_guardian_angel::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power,
+                                     bool mirrored)
+{
+	if (!t_powered_blessing::cast_on(caster, target, power, mirrored))
+		return false;
+	if (m_cast_spell == k_spell_immortality)
+		target->get_creature_stack()->set_spell(k_spell_guardian_angel, true);
+	return true;
+}
+
+VA(0x00619e60, 0x166)
+double t_spell_guardian_angel::get_value(t_combat_creature const& target, int power) const
+{
+	t_ai_combat_data_cache& cache = m_battlefield.get_data_cache();
+	int                     hit_points = target.get_hit_points();
+	int                     losses = cache.get_approximate_losses(target);
+
+	if (power > losses)
+		power = losses;
+	if (power == 0)
+		return 0.0;
+
+	double value = target.get_ai_value_per_hit() * hit_points * power;
+
+	if (target.belongs_to_defender() == m_caster->get_controller())
+		return get_friendly_weighing_factor(m_battlefield, m_caster->get_controller()) * value;
+	return value;
+}
+
+namespace
+{
+class t_spell_haste : public t_combat_spell_single_target
+{
+public:
+	t_spell_haste(t_battlefield& battlefield, t_spell spell) : t_combat_spell_single_target(battlefield, spell)
+	{
+	}
+
+	virtual double ai_weight(t_combat_creature const& target) const;
+	virtual double get_cancel_weight(t_combat_creature const& target) const;
+};
+
+t_combat_spell_registration<t_spell_haste> const k_haste_registration(k_spell_haste);
+t_combat_spell_registration<t_spell_haste> const k_nature_haste_registration(k_spell_nature_haste);
+}
+
+VA(0x0061a050, 0x140)
+double t_spell_haste::ai_weight(t_combat_creature const& target) const
+{
+	if (target.is_active(k_spell_haste) || target.is_active(k_spell_nature_haste)
+	    || !spellcasting_is_worthwhile(m_battlefield, m_caster->get_controller())
+	    || get_approximate_lifespan(m_battlefield, target) < 2)
+	{
+		return 0.0;
+	}
+
+	int speed = 3;
+	int movement = 900;
+
+	if (target.is_active(k_spell_slow) || target.is_active(k_spell_order_slow))
+	{
+		speed += target.get_speed();
+		movement += target.get_combat_movement();
+	}
+	return target.get_ai_speed_value(speed, 0) + target.get_ai_move_value(movement);
+}
+
+VA(0x0061a190, 0xa4)
+double t_spell_haste::get_cancel_weight(t_combat_creature const& target) const
+{
+	if (spellcasting_is_worthwhile(m_battlefield, false)
+	    && spellcasting_is_worthwhile(m_battlefield, true) && get_approximate_lifespan(m_battlefield, target) >= 2)
+	{
+		double value = target.get_ai_speed_value(-3, 0) + target.get_ai_move_value(-900);
+
+		if (target.belongs_to_defender() == m_caster->get_controller())
+			return value;
+		return -value;
+	}
+	return 0.0;
+}
+
+namespace
+{
+class t_spell_slow : public t_combat_spell_single_target
+{
+public:
+	t_spell_slow(t_battlefield& battlefield, t_spell spell) : t_combat_spell_single_target(battlefield, spell)
+	{
+	}
+
+	virtual double ai_weight(t_combat_creature const& target) const;
+	virtual double get_cancel_weight(t_combat_creature const& target) const;
+};
+
+t_combat_spell_registration<t_spell_slow> const k_slow_registration(k_spell_slow);
+t_combat_spell_registration<t_spell_slow> const k_order_slow_registration(k_spell_order_slow);
+}
+
+VA(0x0061a240, 0x1b2)
+double t_spell_slow::ai_weight(t_combat_creature const& target) const
+{
+	if (!target.is_active(k_spell_slow) && !target.is_active(k_spell_order_slow)
+	    && target.get_controller() != m_caster->get_controller() && spellcasting_is_worthwhile(m_battlefield, false)
+	    && spellcasting_is_worthwhile(m_battlefield, true) && get_approximate_lifespan(m_battlefield, target) >= 2)
+	{
+		int speed;
+		int movement;
+
+		if (target.is_active(k_spell_haste) || target.is_active(k_spell_nature_haste))
+		{
+			speed = (target.get_speed() - 3) / 2 + 3;
+			// Retail bug: this is the speed, not the movement.
+			movement = (target.get_speed() - 900) / 2 + 900;
+		}
+		else
+		{
+			speed = target.get_speed() / 2;
+			movement = target.get_combat_movement() / 2;
+		}
+
+		double value = target.get_ai_speed_value(-speed, 0) + target.get_ai_move_value(-movement);
+
+		return m_caster->get_spell_chance(target, m_cast_spell) * value * -0.01;
+	}
+	return 0.0;
+}
+
+VA(0x0061a400, 0xbd)
+double t_spell_slow::get_cancel_weight(t_combat_creature const& target) const
+{
+	if (spellcasting_is_worthwhile(m_battlefield, false)
+	    && spellcasting_is_worthwhile(m_battlefield, true) && get_approximate_lifespan(m_battlefield, target) >= 2)
+	{
+		double value = target.get_ai_speed_value(target.get_speed(), 0) + target.get_ai_move_value(target.get_combat_movement());
+
+		if (target.belongs_to_defender() == m_caster->get_controller())
+			return value;
+		return -value;
+	}
+	return 0.0;
+}
+
+namespace
+{
+class t_spell_hypnotize : public t_combat_spell_single_target
+{
+public:
+	t_spell_hypnotize(t_battlefield& battlefield, t_spell spell) : t_combat_spell_single_target(battlefield, spell)
+	{
+	}
+
+	virtual double ai_weight(t_combat_creature const& target) const;
+	virtual double get_cancel_weight(t_combat_creature const& target) const;
+};
+
+t_combat_spell_registration<t_spell_hypnotize> const k_hypnotize_registration(k_spell_hypnotize);
+t_combat_spell_registration<t_spell_hypnotize> const k_short_hypnotism_registration(k_spell_short_hypnotism);
+}
+
+VA(0x0061a500, 0x176)
+double t_spell_hypnotize::ai_weight(t_combat_creature const& target) const
+{
+	if (target.is_incapacitated())
+		return 0.0;
+	if (!spellcasting_is_worthwhile(m_battlefield, m_caster->get_controller()))
+		return 0.0;
+
+	return target.get_ai_value_per_action() * 6.0 * m_caster->get_spell_chance(target, m_cast_spell) * 0.01
+	       * get_friendly_weighing_factor(m_battlefield, m_caster->get_controller());
+}
+
+VA(0x0061a680, 0x7c)
+double t_spell_hypnotize::get_cancel_weight(t_combat_creature const& target) const
+{
+	if (target.is_incapacitated())
+		return 0.0;
+
+	int    duration = target.get_effect_duration(m_cast_spell);
+	double value = target.get_ai_value_per_action() * duration * 2.0;
+
+	if (target.get_controller() == m_caster->get_controller())
+		value = -value;
+	return value;
+}
+
+namespace
+{
+class t_missile_spell : public t_combat_spell_single_target
+{
+public:
+	t_missile_spell(t_battlefield& battlefield, t_spell spell) : t_combat_spell_single_target(battlefield, spell)
+	{
+	}
+
+	virtual double ai_weight(t_combat_creature const& target) const;
+	virtual void   cast_and_mirror(t_counted_ptr<t_combat_creature> target, int power);
+	virtual void   execute_mirror_spell(t_counted_ptr<t_combat_creature> target, int power);
+	virtual double get_cancel_weight(t_combat_creature const& target) const
+	{
+		return 0.0;
+	}
+
+	void cast(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power, bool mirrored);
+};
+
+t_spell const k_missile_spells[] = {k_spell_fire_bolt, k_spell_ice_bolt, k_spell_magic_arrow, k_spell_magic_fist};
+
+t_combat_spell_registration<t_missile_spell> const k_missile_registration(k_missile_spells,
+                                                                          sizeof(k_missile_spells) / sizeof(t_spell));
+}
+
+VA(0x0061a730, 0x18)
+double t_missile_spell::ai_weight(t_combat_creature const& target) const
+{
+	return get_damage_spell_weight(*m_caster, target, m_cast_spell);
+}
+
+VA(0x0061a750, 0x3a2)
+void t_missile_spell::cast(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power, bool mirrored)
+{
+	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_2);
+
+	target->set_blocking(false);
+
+	int damage = target->modify_spell_damage(caster, power, m_cast_spell);
+
+	target->add_damage(damage, caster, false, false, message);
+
+	t_missile_type type;
+
+	switch (m_cast_spell)
+	{
+		case k_spell_fire_bolt:
+			type = k_missile_fire_bolt;
+			break;
+		case k_spell_ice_bolt:
+			type = k_missile_ice_bolt;
+			break;
+		case k_spell_magic_arrow:
+			type = k_missile_magic_arrow;
+			break;
+		case k_spell_magic_fist:
+			type = k_missile_magic_fist;
+			break;
+	}
+
+	t_map_point_3d                                                end = target->get_body_center();
+	t_handler_2<t_counted_ptr<t_combat_creature>, t_map_point_2d> handler;
+	t_map_point_3d                                                start;
+
+	if (m_is_from_artifact && m_backpack_index >= 0)
+		type = k_missile_potion;
+	start = caster->get_missile_offset();
+	play_sound();
+
+	t_battlefield::t_missile_strike_data data(false, message);
+
+	handler = add_3rd_argument(bound_handler(m_battlefield, &t_battlefield::missile_strike), data);
+	m_battlefield.launch_missile(type, *caster, start, end, handler, message);
+}
+
+VA(0x0061ab00, 0x14e)
+void t_missile_spell::cast_and_mirror(t_counted_ptr<t_combat_creature> target, int power)
+{
+	if (target->has_magic_mirror() && can_affect(m_cast_spell, *m_caster))
+		m_battlefield.add_action(new t_mirror_spell_action(target, this, power), false);
+	cast(m_caster, target, power, false);
+	m_battlefield.set_spell(0);
+}
+
+VA(0x0061ac50, 0x93)
+void t_missile_spell::execute_mirror_spell(t_counted_ptr<t_combat_creature> target, int power)
+{
+	cast(target, m_caster, power, true);
+}
+
+namespace
+{
+class t_potion_missile_spell : public t_combat_spell_single_target
+{
+public:
+	t_potion_missile_spell(t_battlefield& battlefield, t_spell spell) : t_combat_spell_single_target(battlefield, spell)
+	{
+	}
+
+	virtual double ai_weight(t_combat_creature const& target) const
+	{
+		return 0.0;
+	}
+	virtual void   cast_and_mirror(t_counted_ptr<t_combat_creature> target, int power);
+	virtual double get_cancel_weight(t_combat_creature const& target) const
+	{
+		return 0.0;
+	}
+};
+
+t_combat_spell_registration<t_potion_missile_spell> const k_potion_missile_registration(k_spell_bind_flyer);
+
+struct t_potion_spell_data
+{
+	t_spell                 spell;
+	t_combat_action_message message;
+};
+}
+
+inline t_map_point_2d get_cell(t_map_point_2d const& position)
+{
+	return position >> 4;
+}
+
+namespace
+{
+VA(0x0061acf0, 0x1a3)
+void set_potion_spell(t_counted_ptr<t_combat_creature> caster, t_map_point_2d position, t_potion_spell_data data)
+{
+	t_battlefield& battlefield = caster->get_battlefield();
+
+	position = get_cell(position);
+
+	t_combat_creature* creature = battlefield.get_creature(position);
+
+	if (creature == 0 || !battlefield.check_resistance(*caster, *creature, data.spell))
+	{
+		battlefield.update_state();
+		return;
+	}
+	battlefield.start_animation(*creature, data.spell, data.message);
+	creature->set_spell(data.spell, data.message, 0, k_spell_source_cast);
+}
+}
+
+VA(0x0061af00, 0x2c9)
+void t_potion_missile_spell::cast_and_mirror(t_counted_ptr<t_combat_creature> target, int power)
+{
+	t_map_point_3d                                                end = target->get_body_center();
+	t_handler_2<t_counted_ptr<t_combat_creature>, t_map_point_2d> handler;
+	t_map_point_3d                                                start;
+	t_potion_spell_data                                           data;
+	t_combat_action_message message(*m_caster, get_action_text(false), k_combat_action_message_priority_2);
+
+	data.spell = m_cast_spell;
+	data.message = message;
+	start = m_caster->get_spell_origin();
+	handler = add_3rd_argument(function_3_handler(set_potion_spell), data);
+	m_battlefield.launch_missile(k_missile_potion, *m_caster, start, end, handler, message);
+	m_battlefield.check_ranged_retaliation(target, m_caster);
+	m_battlefield.set_spell(0);
+}
+
+namespace
+{
+class t_damage_spell : public t_combat_spell_single_target
+{
+public:
+	t_damage_spell(t_battlefield& battlefield, t_spell spell);
+
+	virtual double ai_weight(t_combat_creature const& target) const;
+	virtual bool   cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power, bool mirrored);
+	virtual double get_cancel_weight(t_combat_creature const& target) const
+	{
+		return 0.0;
+	}
+};
+
+t_spell const k_damage_spells[] = {k_spell_holy_word, k_spell_implosion, k_spell_lightning, k_spell_disintegrate};
+
+t_combat_spell_registration<t_damage_spell> const k_damage_registration(k_damage_spells, sizeof(k_damage_spells) / sizeof(t_spell));
+}
+
+t_damage_spell::t_damage_spell(t_battlefield& battlefield, t_spell spell) : t_combat_spell_single_target(battlefield, spell)
+{
+}
+
+double t_damage_spell::ai_weight(t_combat_creature const& target) const
+{
+	return get_damage_spell_weight(*m_caster, target, m_cast_spell);
+}
+
+VA(0x0061b2e0, 0x168)
+bool t_damage_spell::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power, bool mirrored)
+{
+	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_2);
+
+	int damage = target->modify_spell_damage(caster, power, m_cast_spell);
+
+	m_battlefield.start_damage_spell(caster, *target, damage, m_cast_spell, message);
+	return true;
+}
+
+namespace
+{
+class t_banish : public t_combat_spell_single_target
+{
+public:
+	t_banish(t_battlefield& battlefield, t_spell spell);
+
+	virtual double ai_weight(t_combat_creature const& target) const;
+	virtual bool   cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power, bool mirrored);
+	virtual double get_cancel_weight(t_combat_creature const& target) const
+	{
+		return 0.0;
+	}
+};
+
+t_combat_spell_registration<t_banish> const k_banish_registration(k_spell_banish);
+}
+
+t_banish::t_banish(t_battlefield& battlefield, t_spell spell) : t_combat_spell_single_target(battlefield, spell)
+{
+}
+
+VA(0x0061b530, 0xc2)
+double t_banish::ai_weight(t_combat_creature const& target) const
+{
+	int hit_points = target.get_hit_points();
+
+	if (spellcasting_is_worthwhile(m_battlefield, false)
+	    && spellcasting_is_worthwhile(m_battlefield, true))
+	{
+		int damage = target.modify_spell_damage(m_caster, m_caster->get_spell_power(m_cast_spell, -1), m_cast_spell);
+
+		damage = damage / hit_points * hit_points; // only whole creatures go
+
+		double value = target.get_ai_value(damage);
+
+		value += t_combat_ai::get_zoc_change_weight(damage, target, false, 0);
+		return value;
+	}
+	return 0.0;
+}
+
+VA(0x0061b600, 0x185)
+bool t_banish::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power, bool mirrored)
+{
+	int                     hit_points = target->get_hit_points();
+	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_2);
+	int                     damage = target->modify_spell_damage(caster, power, m_cast_spell);
+
+	damage = damage / hit_points * hit_points;
+	m_battlefield.start_damage_spell(caster, *target, damage, m_cast_spell, message);
+	return true;
+}
+
+namespace
+{
+class t_poison_spell : public t_combat_spell_single_target
+{
+public:
+	t_poison_spell(t_battlefield& battlefield, t_spell spell) : t_combat_spell_single_target(battlefield, spell)
+	{
+	}
+
+	virtual double ai_weight(t_combat_creature const& target) const;
+	virtual bool   cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power, bool mirrored);
+	virtual double get_cancel_weight(t_combat_creature const& target) const;
+};
+
+t_combat_spell_registration<t_poison_spell> const k_poison_registration(k_spell_poison);
+}
+
+VA(0x0061b7b0, 0x15f)
+double get_poison_value(t_combat_creature const& target, int poison)
+{
+	t_battlefield&          battlefield = target.get_battlefield();
+	t_ai_combat_data_cache& cache = battlefield.get_data_cache();
+	int                     turns = cache.get_approximate_lifespan(target);
+	int                     battle_length = cache.get_approximate_battle_length();
+	bool                    defender = battlefield.get_acting_creature()->get_controller();
+
+	if (!cache.spellcasting_is_worthwhile(defender))
+		return 0.0;
+	if (turns > battle_length)
+		turns = battle_length;
+
+	int          damage = turns * poison;
+	int          hits = target.get_total_hits(false, k_spell_none);
+	double const factors[] = {1.0, 1.0, 0.9, 0.81, 0.74, 0.67, 0.61, 0.56, 0.52, 0.48};
+
+	if (damage > hits)
+	{
+		turns = hits / poison;
+		damage = hits;
+	}
+	if (turns >= sizeof(factors) / sizeof(double))
+		turns = sizeof(factors) / sizeof(double) - 1;
+	return target.get_ai_value(damage) * factors[turns];
+}
+
+VA(0x0061b910, 0x68)
+double t_poison_spell::ai_weight(t_combat_creature const& target) const
+{
+	int power = m_caster->get_spell_power(m_cast_spell, -1);
+
+	power = target.modify_spell_damage(m_caster, power, m_cast_spell);
+	power -= target.get_effect_power(m_cast_spell);
+	if (power <= 0)
+		return 0.0;
+	return get_poison_value(target, power);
+}
+
+VA(0x0061b980, 0x154)
+bool t_poison_spell::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power, bool mirrored)
+{
+	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_2);
+
+	power = target->modify_spell_damage(caster, power, m_cast_spell);
+	target->set_spell(m_cast_spell, message, power, k_spell_source_cast);
+	m_battlefield.start_animation(*target, m_cast_spell, message);
+	return true;
+}
+
+VA(0x0061bae0, 0x51)
+double t_poison_spell::get_cancel_weight(t_combat_creature const& target) const
+{
+	double value = get_poison_value(target, target.get_effect_power(m_cast_spell));
+
+	if (target.belongs_to_defender() != m_caster->get_controller())
+		value = -value;
+	return value;
+}
+
+namespace
+{
+class t_spell_precision : public t_combat_spell_single_target
+{
+public:
+	t_spell_precision(t_battlefield& battlefield, t_spell spell) : t_combat_spell_single_target(battlefield, spell)
+	{
+	}
+
+	virtual double ai_weight(t_combat_creature const& target) const;
+	virtual double get_cancel_weight(t_combat_creature const& target) const;
+
+protected:
+	double get_value(t_combat_creature const& target, t_abstract_creature const& creature) const;
+};
+
+t_combat_spell_registration<t_spell_precision> const k_precision_registration(k_spell_precision);
+}
+
+VA(0x0061bb60, 0x24)
+double t_spell_precision::ai_weight(t_combat_creature const& target) const
+{
+	return get_value(target, target);
+}
+
+VA(0x0061bb90, 0x5a)
+double t_spell_precision::get_cancel_weight(t_combat_creature const& target) const
+{
+	double value = get_value(target, *target.get_creature_stack());
+
+	if (target.belongs_to_defender() == m_caster->get_controller())
+		value = -value;
+	return value;
+}
+
+VA(0x0061bbf0, 0x2fc)
+double t_spell_precision::get_value(t_combat_creature const& target, t_abstract_creature const& creature) const
+{
+	t_battlefield& battlefield = m_battlefield;
+
+	if (!battlefield.can_shoot(target))
+		return 0.0;
+	if (target.is_incapacitated())
+		return 0.0;
+	if (!spellcasting_is_worthwhile(m_battlefield, m_caster->get_controller()))
+		return 0.0;
+	if (get_approximate_lifespan(m_battlefield, target) < 2)
+		return 0.0;
+
+	double average = (target.get_damage_low() + target.get_damage_high()) * 0.5;
+	double value = target.get_damage_increase_ai_value(average * 0.25, true);
+
+	if (creature.has_ability(k_ability_long_range) && creature.has_ability(k_ability_siege_machine))
+		return value;
+
+	bool                             is_first = true;
+	int                              best_effect;
+	t_combat_creature_list::iterator iterator = battlefield.creatures_begin();
+	t_combat_creature_list::iterator end = battlefield.creatures_end();
+
+	for (; iterator != end; iterator++)
+	{
+		t_combat_creature* enemy = *iterator;
+		t_ranged_result    result;
+
+		if (enemy->get_number() == 0)
+			continue;
+		if (enemy->belongs_to_defender() == target.get_controller())
+			continue;
+		if (enemy->is_active(k_spell_sanctuary))
+			continue;
+		if (battlefield.get_ranged_target(target, enemy->get_footprint_center(), result, false, 0) != enemy
+		    || result == k_ranged_result_blocked)
+			continue;
+
+		int effect = creature.get_range_effect(target.get_edge_distance(*enemy), result == k_ranged_result_behind_wall);
+
+		if (is_first || effect < best_effect)
+		{
+			is_first = false;
+			best_effect = effect;
+			if (best_effect == 1)
+				break;
+		}
+	}
+	if (is_first)
+		return 0.0;
+	if (best_effect > 1)
+	{
+		double bonus = (best_effect - 1) * 1.25 / battlefield.get_data_cache().get_approximate_battle_length();
+
+		if (creature.has_ability(k_ability_short_range))
+			bonus *= 1.5;
+		value += target.get_damage_increase_ai_value(bonus * average, true);
+	}
+	return value;
+}
+
+namespace
+{
+class t_bind_wounds : public t_combat_spell_single_target
+{
+public:
+	t_bind_wounds(t_battlefield& battlefield, t_spell spell);
+
+	virtual double ai_weight(t_combat_creature const& target) const;
+	virtual void   cast_and_mirror(t_counted_ptr<t_combat_creature> target, int power);
+	virtual double get_cancel_weight(t_combat_creature const& target) const
+	{
+		return 0.0;
+	}
+};
+
+t_combat_spell_registration<t_bind_wounds> const k_bind_wounds_registration(k_spell_bind_wound);
+}
+
+t_bind_wounds::t_bind_wounds(t_battlefield& battlefield, t_spell spell) : t_combat_spell_single_target(battlefield, spell)
+{
+}
+
+VA(0x0061bfd0, 0x1b1)
+double t_bind_wounds::ai_weight(t_combat_creature const& target) const
+{
+	if (m_battlefield.get_data_cache().get_approximate_losses(target) < 1)
+		return 0.0;
+
+	int power = m_caster->get_spell_power(m_cast_spell, -1);
+	int wounds = target.get_wounds();
+
+	if (target.has_ability(k_ability_regeneration))
+		return 0.0;
+	if (target.is_active(k_spell_regeneration))
+		wounds -= target.get_effect_power(k_spell_regeneration);
+	if (wounds <= 0)
+		return 0.0;
+	if (power > wounds)
+		power = wounds;
+	return target.get_ai_value_per_hit() * power * get_friendly_weighing_factor(m_battlefield, m_caster->get_controller());
+}
+
+VA(0x0061c190, 0x178)
+void t_bind_wounds::cast_and_mirror(t_counted_ptr<t_combat_creature> target, int power)
+{
+	t_combat_action_message message(*m_caster, get_action_text(false), k_combat_action_message_priority_2);
+
+	m_battlefield.start_animation(*target, m_cast_spell, message);
+
+	int healed = target->heal(power);
+
+	if (healed > 0)
+		m_battlefield.add_text(*target, format_string("+%i", healed), target->get_message_color(), k_message_icon_resurrected);
+}
+
+namespace
+{
+class t_heal : public t_bind_wounds
+{
+public:
+	t_heal(t_battlefield& battlefield, t_spell spell);
+
+	virtual double ai_weight(t_combat_creature const& target) const;
+	virtual void   cast_and_mirror(t_counted_ptr<t_combat_creature> target, int power);
+};
+
+t_combat_spell_registration<t_heal> const k_heal_registration(k_spell_heal);
+t_combat_spell_registration<t_heal> const k_simple_healing_registration(k_spell_simple_healing);
+}
+
+t_heal::t_heal(t_battlefield& battlefield, t_spell spell) : t_bind_wounds(battlefield, spell)
+{
+}
+
+VA(0x0061c410, 0x232)
+double t_heal::ai_weight(t_combat_creature const& target) const
+{
+	t_battlefield& battlefield = m_battlefield;
+
+	if (battlefield.get_data_cache().get_approximate_losses(target) < 1)
+		return 0.0;
+
+	t_spell_list spells;
+	double       value = t_bind_wounds::ai_weight(target);
+
+	if (target.is_active(k_spell_poison))
+		spells.push_back(k_spell_poison);
+	if (target.is_active(k_spell_plague))
+		spells.push_back(k_spell_plague);
+	if (target.is_active(k_spell_stun))
+		spells.push_back(k_spell_stun);
+	return value + get_cancel_value(m_battlefield, target, spells);
+}
+
+VA(0x0061c650, 0x158)
+void t_heal::cast_and_mirror(t_counted_ptr<t_combat_creature> target, int power)
+{
+	t_bind_wounds::cast_and_mirror(target, power);
+
+	t_combat_action_message message(*m_caster, get_action_text(false), k_combat_action_message_priority_2);
+
+	target->clear_spell(k_spell_poison, message);
+	target->clear_spell(k_spell_stun, message);
+	target->clear_spell(k_spell_plague, message);
+}
+
+namespace
+{
+class t_exorcism : public t_combat_spell_single_target
+{
+public:
+	t_exorcism(t_battlefield& battlefield, t_spell spell);
+
+	virtual double ai_weight(t_combat_creature const& target) const;
+	virtual void   cast_and_mirror(t_counted_ptr<t_combat_creature> target, int power);
+	virtual double get_cancel_weight(t_combat_creature const& target) const
+	{
+		return 0.0;
+	}
+};
+
+t_combat_spell_registration<t_exorcism> const k_exorcism_registration(k_spell_exorcism);
+}
+
+t_exorcism::t_exorcism(t_battlefield& battlefield, t_spell spell) : t_combat_spell_single_target(battlefield, spell)
+{
+}
+
+VA(0x0061c890, 0x195)
+double t_exorcism::ai_weight(t_combat_creature const& target) const
+{
+	if (m_caster->get_controller() != target.belongs_to_defender())
+		return 0.0;
+
+	t_spell_list                 spells;
+	t_spell_list::const_iterator spell = target.get_active_spells().begin();
+
+	for (; spell != target.get_active_spells().end(); spell++)
+	{
+		if (!is_physical(*spell) && target.can_remove(*spell) && is_curse(*spell))
+			spells.push_back(*spell);
+	}
+	return get_cancel_value(m_battlefield, target, spells);
+}
+
+VA(0x0061ca30, 0x165)
+void t_exorcism::cast_and_mirror(t_counted_ptr<t_combat_creature> target, int power)
+{
+	t_combat_action_message message(*m_caster, get_action_text(false), k_combat_action_message_priority_2);
+
+	m_battlefield.start_animation(*target, m_cast_spell, message);
+	for (int spell = 0; spell < k_spell_count; spell++)
+	{
+		if (target->is_active(t_spell(spell)) && !is_physical(t_spell(spell)) && is_curse(t_spell(spell))
+		    && target->can_remove(t_spell(spell)))
+		{
+			target->clear_spell(t_spell(spell), message);
+		}
+	}
+}
+
+namespace
+{
+class t_spell_retribution : public t_powered_blessing
+{
+public:
+	t_spell_retribution(t_battlefield& battlefield, t_spell spell) : t_powered_blessing(battlefield, spell)
+	{
+	}
+
+protected:
+	virtual double get_value(t_combat_creature const& target, int power) const;
+};
+
+t_combat_spell_registration<t_spell_retribution> k_retribution_registration(k_spell_holy_retribution);
+}
+
+VA(0x0061cbc0, 0x280)
+double t_spell_retribution::get_value(t_combat_creature const& target, int power) const
+{
+	t_battlefield&                   battlefield = m_battlefield;
+	double                           best_value = 0.0;
+	t_ai_combat_data_cache&          cache = battlefield.get_data_cache();
+	t_combat_creature_list::iterator iterator = battlefield.creatures_begin();
+	t_combat_creature_list::iterator end = battlefield.creatures_end();
+
+	if (cache.get_approximate_losses(target) < 1)
+		return 0.0;
+
+	int damage = (target.get_damage_low() + target.get_damage_high()) * target.get_number() / 2;
+
+	for (; iterator != end; iterator++)
+	{
+		t_combat_creature* creature = *iterator;
+
+		if (creature->belongs_to_defender() == target.get_controller())
+			continue;
+		if (creature->get_number() == 0)
+			continue;
+		if (creature->is_active(k_spell_sanctuary))
+			continue;
+		if (creature->is_incapacitated())
+			continue;
+		if (battlefield.can_shoot(*creature))
+			continue;
+		if (!can_affect(m_cast_spell, *creature))
+			continue;
+
+		int    spell_damage = creature->modify_spell_damage(0, power, m_cast_spell);
+		int    attack_damage = target.adjust_attack_damage(damage, *creature, false, target.get_combat_movement(), k_wall_bonus_none);
+		double remaining = creature->get_total_hits(false, k_spell_none) - attack_damage;
+
+		if (remaining <= 0.0)
+			continue;
+		if (spell_damage > remaining)
+			spell_damage = remaining;
+
+		double value = spell_damage * creature->get_defense_bonus(false) * creature->get_defense_basic(false);
+
+		if (best_value < value)
+			best_value = value;
+	}
+	best_value *= target.get_ai_melee_reduction();
+
+	int lifespan = cache.get_approximate_lifespan(target);
+	int battle_length = cache.get_approximate_battle_length();
+
+	if (lifespan > battle_length)
+		lifespan = battle_length;
+	return lifespan * best_value / battle_length * target.get_threat_type_weight(false);
+}
+
+namespace
+{
+class t_self_target_spell : public t_powered_blessing
+{
+public:
+	t_self_target_spell(t_battlefield& battlefield, t_spell spell) : t_powered_blessing(battlefield, spell)
+	{
+	}
+
+	virtual bool          begin_casting();
+	virtual void          begin_remote_casting(std::list<t_combat_target> const& targets);
+	virtual void          execute(t_combat_creature& target);
+	virtual t_action_list generate_combat_ai_action_list(t_combat_ai& ai);
+	virtual double        get_value(t_combat_creature const& target, int power) const;
+	virtual void          initiate_remote_casting();
+};
+
+t_combat_spell_registration<t_self_target_spell> const k_self_target_registration(k_spell_celestial_armor);
+}
+
+VA(0x0061ce60, 0x16f)
+double t_self_target_spell::get_value(t_combat_creature const& target, int power) const
+{
+	if (m_battlefield.get_data_cache().get_approximate_losses(target) < 1)
+		return 0.0;
+	if (target.is_active(k_spell_regeneration))
+		return 0.0;
+
+	double value = target.get_ai_value_per_hit() * power;
+
+	if (target.belongs_to_defender() == m_caster->get_controller())
+		value *= get_friendly_weighing_factor(m_battlefield, m_caster->get_controller());
+	return value;
+}
+
+VA(0x0061cfd0, 0x186)
+bool t_self_target_spell::begin_casting()
+{
+	std::string reason;
+
+	if (!::can_cast(*m_caster, m_cast_spell, *m_caster, &reason))
+	{
+		ok_dialog(reason);
+		return false;
+	}
+	m_battlefield.begin_spell(0);
+	return true;
+}
+
+VA(0x0061d160, 0xd)
+void t_self_target_spell::begin_remote_casting(t_combat_target_list const& targets)
+{
+	m_battlefield.begin_spell(0);
+}
+
+VA(0x0061d170, 0xb2)
+void t_self_target_spell::initiate_remote_casting()
+{
+	t_combat_target_list targets;
+
+	net_send_spell(targets);
+}
+
+VA(0x0061d230, 0x125)
+void t_self_target_spell::execute(t_combat_creature& target)
+{
+	t_counted_ptr<t_combat_spell> hold = this; // the battlefield forgets the spell now
+	t_combat_action_message       message(*m_caster, get_action_text(false), k_combat_action_message_priority_2);
+
+	pay_cost();
+	m_battlefield.set_spell(0);
+
+	m_battlefield.cast_spell(*m_caster, *m_caster, m_cast_spell, message, m_caster->get_spell_power(m_cast_spell, -1));
+}
+
+VA(0x0061d360, 0x1ca)
+t_combat_spell::t_action_list t_self_target_spell::generate_combat_ai_action_list(t_combat_ai& ai)
+{
+	t_action_list      list;
+	t_combat_creature& caster = ai.get_actor();
+
+	if (::can_cast(caster, m_cast_spell, caster, 0))
+		list.push_back(new t_combat_ai_spell_single_action(m_battlefield, this, &caster, false));
+	return list;
+}
+
+namespace
+{
+class t_hand_of_death : public t_combat_spell_single_target
+{
+public:
+	t_hand_of_death(t_battlefield& battlefield, t_spell spell) : t_combat_spell_single_target(battlefield, spell)
+	{
+	}
+
+	virtual double ai_weight(t_combat_creature const& target) const;
+	virtual bool   cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power, bool mirrored);
+	virtual double get_cancel_weight(t_combat_creature const& target) const
+	{
+		return 0.0;
+	}
+};
+
+t_combat_spell_registration<t_hand_of_death> const k_hand_of_death_registration(k_spell_hand_of_death);
+}
+
+VA(0x0061d550, 0xe7)
+double t_hand_of_death::ai_weight(t_combat_creature const& target) const
+{
+	int power = m_caster->get_spell_power(k_spell_hand_of_death, -1);
+	int damage;
+
+	if (power >= target.get_number())
+	{
+		if (!target.is_active(k_spell_guardian_angel))
+			damage = target.get_total_hits(false, k_spell_none);
+		else
+			damage = target.get_number() * target.get_hit_points();
+	}
+	else
+		damage = target.get_hit_points() * power;
+
+	double value = target.get_ai_value(damage);
+
+	value += t_combat_ai::get_zoc_change_weight(damage, target, false, 0);
+
+	return (100.0 - target.get_magic_resistance(*m_caster, m_cast_spell)) * value * 0.01;
+}
+
+VA(0x0061d640, 0x1f0)
+bool t_hand_of_death::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power, bool mirrored)
+{
+	if (!m_battlefield.check_resistance(*caster, *target, m_cast_spell))
+		return false;
+
+	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_2);
+
+	if (power > target->get_number())
+		power = target->get_number();
+	m_battlefield.start_animation(*target, m_cast_spell, message);
+	target->kill(power);
+	m_battlefield.add_text(*target, format_string("-%i", power), target->get_message_color(), k_message_icon_killed);
+	if (target->get_number() > 0)
+		target->set_animation(k_combat_actor_action_flinch, target->get_current_direction(), message);
+	else
+		target->animate_death(true, message);
+	return true;
+}
+
+namespace
+{
+class t_holy_water : public t_missile_spell
+{
+public:
+	t_holy_water(t_battlefield& battlefield, t_spell spell) : t_missile_spell(battlefield, spell)
+	{
+	}
+
+	virtual double ai_weight(t_combat_creature const& target) const
+	{
+		return 0.0;
+	}
+	virtual void   cast_and_mirror(t_counted_ptr<t_combat_creature> target, int power);
+};
+
+t_combat_spell_registration<t_holy_water> const k_holy_water_registration(k_spell_holy_water);
+}
+
+VA(0x0061d850, 0x1d8)
+void t_holy_water::cast_and_mirror(t_counted_ptr<t_combat_creature> target, int power)
+{
+	if (m_caster->is_hostile(*target))
+	{
+		cast(m_caster, target, power, false);
+		return;
+	}
+
+	t_combat_action_message message(*m_caster, get_action_text(false), k_combat_action_message_priority_2);
+
+	m_battlefield.start_animation(*target, k_spell_bless, message);
+	m_battlefield.start_animation(*target, k_spell_protection_from_death, message);
+	target->set_spell(k_spell_bless, message, 0, k_spell_source_cast);
+	target->set_spell(k_spell_protection_from_death, message, 0, k_spell_source_cast);
+}
+
+namespace
+{
+class t_spell_power_drain : public t_combat_spell_single_target
+{
+public:
+	t_spell_power_drain(t_battlefield& battlefield, t_spell spell) : t_combat_spell_single_target(battlefield, spell)
+	{
+	}
+
+	virtual double ai_weight(t_combat_creature const& target) const;
+	virtual double get_cancel_weight(t_combat_creature const& target) const;
+};
+
+t_combat_spell_registration<t_spell_power_drain> const k_power_drain_registration(k_spell_power_drain);
+}
+
+VA(0x0061da50, 0x3c)
+int get_spell_cost_per_turn(t_combat_creature const& creature)
+{
+	int cost = 1;
+
+	for (int spell = 0; spell < k_spell_count; spell++)
+	{
+		if (creature.can_cast(t_spell(spell)))
+		{
+			int spell_cost = creature.get_spell_cost(t_spell(spell));
+
+			if (cost < spell_cost)
+				cost = spell_cost;
+		}
+	}
+	return cost;
+}
+
+VA(0x0061da90, 0x197)
+double t_spell_power_drain::ai_weight(t_combat_creature const& target) const
+{
+	double spellcasting_value = target.get_ai_spellcasting_value_per_hit();
+	double other_value = target.get_ai_melee_value_per_hit();
+	double ranged_value = target.get_ai_ranged_value_per_hit();
+
+	if (spellcasting_is_worthwhile(m_battlefield, false)
+	    && spellcasting_is_worthwhile(m_battlefield, true) && get_approximate_lifespan(m_battlefield, target) >= 2)
+	{
+		if (other_value < ranged_value)
+			other_value = ranged_value;
+		if (spellcasting_value >= other_value)
+		{
+			t_ai_combat_data_cache& cache = m_battlefield.get_data_cache();
+			int                     lifespan = cache.get_approximate_lifespan(target);
+			int                     battle_length = cache.get_approximate_battle_length();
+
+			if (lifespan > battle_length)
+				lifespan = battle_length;
+
+			int cost = get_spell_cost_per_turn(target);
+
+			if (cost >= 1)
+			{
+				int turns = target.get_spell_points() / cost;
+
+				if (turns < 1)
+					turns = 1;
+
+				int new_turns = turns / 2;
+
+				if (turns > lifespan)
+					turns = lifespan;
+				if (new_turns < turns)
+				{
+					double value = target.get_total_hits(false, k_spell_none) * (spellcasting_value - other_value);
+
+					return value * (turns - new_turns) / turns;
+				}
+			}
+		}
+	}
+	return 0.0;
+}
+
+VA(0x0061dc30, 0x1d2)
+double t_spell_power_drain::get_cancel_weight(t_combat_creature const& target) const
+{
+	double spellcasting_value = target.get_ai_spellcasting_value_per_hit();
+	double other_value = target.get_ai_melee_value_per_hit();
+	double ranged_value = target.get_ai_ranged_value_per_hit();
+
+	if (spellcasting_is_worthwhile(m_battlefield, false)
+	    && spellcasting_is_worthwhile(m_battlefield, true) && get_approximate_lifespan(m_battlefield, target) >= 2)
+	{
+		if (other_value < ranged_value)
+			other_value = ranged_value;
+		if (spellcasting_value >= other_value)
+		{
+			t_ai_combat_data_cache& cache = m_battlefield.get_data_cache();
+			int                     lifespan = cache.get_approximate_lifespan(target);
+			int                     battle_length = cache.get_approximate_battle_length();
+
+			if (lifespan > battle_length)
+				lifespan = battle_length;
+
+			int cost = get_spell_cost_per_turn(target);
+
+			if (cost >= 1)
+			{
+				int turns = target.get_spell_points() / cost;
+
+				if (turns < 1)
+					turns = 1;
+
+				int new_turns = turns * 2;
+
+				if (turns > lifespan)
+					turns = lifespan;
+				if (new_turns > lifespan)
+					new_turns = lifespan;
+				if (new_turns > turns)
+				{
+					double value = target.get_total_hits(false, k_spell_none) * (spellcasting_value - other_value);
+
+					value = value * (new_turns - turns) / turns;
+
+					if (target.belongs_to_defender() == m_caster->get_controller())
+						return value;
+					return -value;
+				}
+			}
+		}
+	}
+	return 0.0;
+}
+
+namespace
+{
+class t_magic_leech : public t_spell_power_drain
+{
+public:
+	t_magic_leech(t_battlefield& battlefield, t_spell spell) : t_spell_power_drain(battlefield, spell)
+	{
+	}
+
+	virtual double ai_weight(t_combat_creature const& target) const;
+	virtual bool   cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power, bool mirrored);
+	virtual double get_cancel_weight(t_combat_creature const& target) const;
+};
+
+t_combat_spell_registration<t_magic_leech> const k_magic_leech_registration(k_spell_magic_leech);
+}
+
+VA(0x0061de30, 0x13)
+double t_magic_leech::ai_weight(t_combat_creature const& target) const
+{
+	return t_spell_power_drain::ai_weight(target) * 1.5;
+}
+
+VA(0x0061de50, 0x13)
+double t_magic_leech::get_cancel_weight(t_combat_creature const& target) const
+{
+	return t_spell_power_drain::get_cancel_weight(target) * 1.5;
+}
+
+VA(0x0061de70, 0x1b8)
+bool t_magic_leech::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power, bool mirrored)
+{
+	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_2);
+
+	if (!m_battlefield.cast_spell(*caster, *target, m_cast_spell, message, power))
+		return false;
+	target->set_magic_leech_client(caster);
+	return true;
+}
+
+namespace
+{
+class t_spell_spell_shackle : public t_negative_spell
+{
+public:
+	t_spell_spell_shackle(t_battlefield& battlefield, t_spell spell) : t_negative_spell(battlefield, spell)
+	{
+	}
+
+	virtual double get_value(t_combat_creature const& target) const;
+};
+
+t_combat_spell_registration<t_spell_spell_shackle> const k_spell_shackle_registration(k_spell_spell_shackle);
+}
+
+VA(0x0061e050, 0x12e)
+double t_spell_spell_shackle::get_value(t_combat_creature const& target) const
+{
+	double spellcasting_value = target.get_ai_spellcasting_value_per_hit();
+	double melee_value = target.get_ai_melee_value_per_hit();
+	double ranged_value = target.get_ai_ranged_value_per_hit();
+
+	if (spellcasting_is_worthwhile(m_battlefield, false)
+	    && spellcasting_is_worthwhile(m_battlefield, true) && get_approximate_lifespan(m_battlefield, target) >= 2
+	    && spellcasting_value >= melee_value && spellcasting_value >= ranged_value)
+	{
+		int damage = get_spell_cost_per_turn(target) * 10;
+
+		return target.get_defense_basic(true) * target.get_defense_bonus(true) * damage;
+	}
+	return 0.0;
+}
+
+namespace
+{
+class t_town_gate : public t_combat_spell_single_target
+{
+public:
+	t_town_gate(t_battlefield& battlefield, t_spell spell);
+
+	virtual double ai_weight(t_combat_creature const& target) const
+	{
+		return 0.0;
+	}
+	virtual bool   begin_casting();
+	virtual void   begin_remote_casting(std::list<t_combat_target> const& targets)
+	{
+		m_battlefield.begin_spell(0);
+	}
+	virtual void   execute(t_combat_creature& target);
+	virtual double get_cancel_weight(t_combat_creature const& target) const
+	{
+		return 0.0;
+	}
+	virtual void   initiate_remote_casting()
+	{
+		t_combat_target_list targets;
+
+		net_send_spell(targets);
+	}
+};
+
+t_combat_spell_registration<t_town_gate> const k_town_gate_registration(k_spell_town_gate);
+}
+
+t_town_gate::t_town_gate(t_battlefield& battlefield, t_spell spell) : t_combat_spell_single_target(battlefield, spell)
+{
+}
+
+DATA(0x00aae768)
+static t_external_string const k_text_spells_no_town("no_town.spells");
+DATA(0x00aae750)
+static t_external_string const k_text_spells_town_blocked_by_enemy("town_blocked_by_enemy.spells");
+DATA(0x00aae738)
+static t_external_string const k_text_spells_town_blocked("town_blocked.spells");
+DATA(0x00aae720)
+static t_external_string const k_text_spells_towns_too_close("towns_too_close.spells");
+
+VA(0x0061e6a0, 0x450)
+bool t_town_gate::begin_casting()
+{
+	std::string text;
+
+	if (!::can_cast(*m_caster, m_cast_spell, *m_caster, &text))
+	{
+		ok_dialog(text);
+		return false;
+	}
+
+	t_combat_escape_data const& data = m_battlefield.get_escape_data();
+	bool                        defender = m_caster->get_controller();
+
+	switch (data.town_gate_status[defender])
+	{
+		case k_town_gate_possible:
+			m_battlefield.begin_spell(0);
+			return true;
+		case k_town_gate_not_available:
+		default:
+			return false;
+		case k_town_gate_object_prevents:
+		{
+			t_qualified_adv_object_type type = data.object_type;
+
+			text = replace_keywords(get_string(type, "town_gate_override"), "%object_name", get_string(type, "name"));
+			break;
+		}
+		case k_town_gate_town_blocked:
+			text = k_text_spells_town_blocked;
+			break;
+		case k_town_gate_town_blocked_by_enemy:
+			text = k_text_spells_town_blocked_by_enemy;
+			break;
+		case k_town_gate_towns_too_close:
+			text = k_text_spells_towns_too_close;
+			break;
+		case k_town_gate_no_town:
+			text = k_text_spells_no_town;
+			break;
+	}
+	text = replace_spell_keywords(text, *m_caster, m_cast_spell, m_caster);
+	ok_dialog(text);
+	return false;
+}
+
+VA(0x0061ebb0, 0x208)
+void t_town_gate::execute(t_combat_creature& target)
+{
+	t_handler               handler;
+	t_battlefield&          battlefield = m_battlefield;
+	t_combat_action_message message(*m_caster, get_action_text(false), k_combat_action_message_priority_2);
+
+	pay_cost();
+	play_sound();
+	handler = bound_handler(battlefield, &t_battlefield::use_town_gate);
+	m_caster->fade_out(handler, message);
+	battlefield.start_animation(*m_caster, m_cast_spell, message);
+
+	t_combat_creature_list::iterator iterator = battlefield.creatures_begin();
+	t_combat_creature_list::iterator end = battlefield.creatures_end();
+
+	for (; iterator != end; iterator++)
+	{
+		t_combat_creature* creature = *iterator;
+
+		if (creature->belongs_to_defender() != target.get_controller())
+			continue;
+		if (creature->get_number() <= 0)
+			continue;
+		if (creature->is_summoned())
+			continue;
+		if (creature == m_caster)
+			continue;
+		battlefield.start_animation(*creature, m_cast_spell, message);
+		creature->fade_out(message);
+	}
+}
+
+namespace
+{
+class t_mana : public t_combat_spell_single_target
+{
+public:
+	t_mana(t_battlefield& battlefield, t_spell spell);
+
+	virtual double ai_weight(t_combat_creature const& target) const
+	{
+		return 0.0;
+	}
+	virtual void   cast_and_mirror(t_counted_ptr<t_combat_creature> target, int power);
+	virtual double get_cancel_weight(t_combat_creature const& target) const
+	{
+		return 0.0;
+	}
+};
+
+t_combat_spell_registration<t_mana> const k_mana_registration(k_spell_mana);
+}
+
+t_mana::t_mana(t_battlefield& battlefield, t_spell spell) : t_combat_spell_single_target(battlefield, spell)
+{
+}
+
+VA(0x0061eea0, 0x142)
+void t_mana::cast_and_mirror(t_counted_ptr<t_combat_creature> target, int power)
+{
+	t_combat_action_message message(*m_caster, get_action_text(false), k_combat_action_message_priority_2);
+
+	target->set_spell(k_spell_mana, message, get_basic_spell_power(k_spell_mana, 0, 100), k_spell_source_cast);
+	m_battlefield.start_animation(*target, k_spell_mana, message);
+}
+
+namespace
+{
+class t_spell_reflexes : public t_combat_spell_single_target
+{
+public:
+	t_spell_reflexes(t_battlefield& battlefield, t_spell spell) : t_combat_spell_single_target(battlefield, spell)
+	{
+	}
+
+	virtual double ai_weight(t_combat_creature const& target) const;
+	virtual double get_cancel_weight(t_combat_creature const& target) const;
+};
+
+t_combat_spell_registration<t_spell_reflexes> const k_reflexes_registration(k_spell_reflexes);
+}
+
+VA(0x0061f010, 0x186)
+double t_spell_reflexes::ai_weight(t_combat_creature const& target) const
+{
+	if (!spellcasting_is_worthwhile(m_battlefield, m_caster->get_controller()))
+		return 0.0;
+	if (get_approximate_lifespan(m_battlefield, target) < 2)
+		return 0.0;
+
+	double average = (target.get_damage_low() + target.get_damage_high()) * 0.5;
+	double damage = target.get_offense(false);
+
+	damage *= target.get_number();
+	damage *= target.get_ai_melee_reduction() * average * 0.5;
+
+	double value = target.get_attacks(false) + 1;
+	double new_value = value + 1.0;
+
+	value *= damage;
+	new_value *= damage;
+
+	double own_value = target.get_number();
+
+	own_value *= target.get_hit_points();
+	own_value *= target.get_ai_value_per_hit();
+
+	if (value < own_value)
+		value = own_value;
+	if (value > new_value)
+		return 0.0;
+	return new_value - value;
+}
+
+VA(0x0061f1a0, 0xfa)
+double t_spell_reflexes::get_cancel_weight(t_combat_creature const& target) const
+{
+	if (spellcasting_is_worthwhile(m_battlefield, false)
+	    && spellcasting_is_worthwhile(m_battlefield, true) && get_approximate_lifespan(m_battlefield, target) >= 2)
+	{
+		double average = (target.get_damage_low() + target.get_damage_high()) * 0.5;
+		double value = target.get_offense(false) * target.get_number() * target.get_ai_melee_reduction() * average * 0.5;
+
+		if (target.belongs_to_defender() == m_caster->get_controller())
+			return -value;
+		return value;
+	}
+	return 0.0;
+}
+
+namespace
+{
+class t_spell_regeneration : public t_powered_blessing
+{
+public:
+	t_spell_regeneration(t_battlefield& battlefield, t_spell spell) : t_powered_blessing(battlefield, spell)
+	{
+	}
+
+protected:
+	virtual double get_value(t_combat_creature const& target, int power) const;
+};
+
+t_combat_spell_registration<t_spell_regeneration> const k_regeneration_registration(k_spell_regeneration);
+}
+
+VA(0x0061f2c0, 0xb3)
+double t_spell_regeneration::get_value(t_combat_creature const& target, int power) const
+{
+	t_ai_combat_data_cache& cache = m_battlefield.get_data_cache();
+	int                     hit_points = target.get_hit_points();
+	int                     losses = cache.get_approximate_losses(target);
+	int                     lifespan = cache.get_approximate_lifespan(target);
+
+	if (losses < 1)
+		return 0.0;
+	if (lifespan < 2)
+		return 0.0;
+	if (power > hit_points / 2)
+		power = hit_points / 2;
+	return power * target.get_defense_bonus(false) * target.get_defense_basic(false);
+}
+
+namespace
+{
+class t_spell_slayer : public t_combat_spell_single_target
+{
+public:
+	t_spell_slayer(t_battlefield& battlefield, t_spell spell) : t_combat_spell_single_target(battlefield, spell)
+	{
+	}
+
+	virtual double ai_weight(t_combat_creature const& target) const;
+	virtual double get_cancel_weight(t_combat_creature const& target) const;
+
+protected:
+	double get_value(t_combat_creature const& target) const;
+	double get_value(t_combat_creature const& target, bool ranged) const;
+};
+
+t_combat_spell_registration<t_spell_slayer> const k_slayer_registration(k_spell_slayer);
+}
+
+VA(0x0061f3a0, 0x232)
+double t_spell_slayer::get_value(t_combat_creature const& target, bool ranged) const
+{
+	t_battlefield&                   battlefield = m_battlefield;
+	t_combat_creature_list::iterator iterator = battlefield.creatures_begin();
+	t_combat_creature_list::iterator end = battlefield.creatures_end();
+	double                           total_bonus = 0.0;
+	double                           total_value = 0.0;
+	int                              damage = (target.get_damage_low() + target.get_damage_high()) * (target.get_attacks(ranged) + 1)
+	                                          * target.get_number() / 4;
+	int                              new_damage = damage * 3 / 2;
+
+	for (; iterator != end; iterator++)
+	{
+		t_combat_creature* creature = *iterator;
+
+		if (creature->belongs_to_defender() == target.get_controller())
+			continue;
+		if (creature->get_number() == 0)
+			continue;
+		if (creature->is_active(k_spell_sanctuary))
+			continue;
+
+		double value = creature->get_total_hits(false, k_spell_none) * creature->get_ai_value_per_hit();
+
+		total_value += value;
+		if (!creature->is_giant())
+			continue;
+
+		int hits = creature->get_total_hits(false, k_spell_none);
+		int percentage = target.adjust_attack_damage(100, *creature, ranged, target.get_combat_movement(), k_wall_bonus_none);
+
+		if (ranged)
+		{
+			int factor = battlefield.get_range_factor(target, *creature);
+
+			if (factor == 0)
+				continue;
+			percentage /= factor;
+		}
+
+		int needed_damage = hits * 100 / percentage;
+
+		if (needed_damage < damage)
+			continue;
+
+		double bonus;
+
+		if (needed_damage < new_damage)
+			bonus = needed_damage - damage;
+		else
+			bonus = new_damage - damage;
+		total_bonus += bonus * value;
+	}
+
+	double result = target.get_offense(ranged) / total_value * total_bonus;
+
+	if (!ranged)
+		result *= target.get_ai_melee_reduction();
+	return result;
+}
+
+VA(0x0061f5e0, 0x106)
+double t_spell_slayer::get_value(t_combat_creature const& target) const
+{
+	if (target.is_incapacitated())
+		return 0.0;
+	if (target.is_active(k_spell_song_of_peace))
+		return 0.0;
+	if (!spellcasting_is_worthwhile(m_battlefield, m_caster->get_controller()))
+		return 0.0;
+	if (get_approximate_lifespan(m_battlefield, target) < 2)
+		return 0.0;
+
+	t_battlefield& battlefield = m_battlefield;
+	double         value = get_value(target, false);
+
+	if (battlefield.can_shoot(target))
+	{
+		double ranged_value = get_value(target, true);
+
+		if (value < ranged_value)
+			value = ranged_value;
+	}
+	return value;
+}
+
+VA(0x0061f6f0, 0x3f)
+double t_spell_slayer::ai_weight(t_combat_creature const& target) const
+{
+	if (target.belongs_to_defender() != m_caster->get_controller())
+		return 0.0;
+	return get_value(target);
+}
+
+VA(0x0061f730, 0x41)
+double t_spell_slayer::get_cancel_weight(t_combat_creature const& target) const
+{
+	double value = get_value(target);
+
+	if (target.belongs_to_defender() == m_caster->get_controller())
+		value = -value;
+	return value;
+}
+
+namespace
+{
+// Protection from the spells and creatures of one town.
+class t_spell_ward : public t_combat_spell_single_target
+{
+public:
+	t_spell_ward(t_battlefield& battlefield, t_spell spell, t_town_type alignment)
+		: t_combat_spell_single_target(battlefield, spell), m_alignment(alignment)
+	{
+	}
+
+	virtual double ai_weight(t_combat_creature const& target) const;
+	virtual double get_cancel_weight(t_combat_creature const& target) const;
+
+protected:
+	double get_spell_protection(t_combat_creature const& caster, t_combat_creature const& target) const;
+	double get_spell_protection(t_combat_creature const& target) const;
+
+	t_town_type m_alignment;
+};
+
+class t_ward_factory : public t_spell_factory_base
+{
+public:
+	t_ward_factory(t_town_type alignment)
+	{
+		m_alignment = alignment;
+	}
+
+	virtual t_combat_spell* create(t_battlefield& battlefield, t_spell spell) const;
+
+protected:
+	t_town_type m_alignment;
+};
+
+class t_ward_registration : private t_combat_spell_registration_base
+{
+public:
+	t_ward_registration(t_spell spell, t_town_type alignment) : m_factory(alignment)
+	{
+		register_spell(spell, &m_factory);
+	}
+
+private:
+	t_ward_factory m_factory;
+};
+
+t_ward_registration const k_chaos_ward_registration(k_spell_protection_from_chaos, k_town_chaos);
+t_ward_registration const k_death_ward_registration(k_spell_protection_from_death, k_town_death);
+t_ward_registration const k_nature_ward_registration(k_spell_protection_from_nature, k_town_nature);
+t_ward_registration const k_order_ward_registration(k_spell_protection_from_order, k_town_order);
+}
+
+VA(0x0061f840, 0x84)
+t_combat_spell* t_ward_factory::create(t_battlefield& battlefield, t_spell spell) const
+{
+	return new t_spell_ward(battlefield, spell, m_alignment);
+}
+
+VA(0x0061f990, 0xfe)
+double t_spell_ward::ai_weight(t_combat_creature const& target) const
+{
+	if (target.belongs_to_defender() != m_caster->get_controller())
+		return 0.0;
+	if (!spellcasting_is_worthwhile(m_battlefield, m_caster->get_controller()))
+		return 0.0;
+	if (get_approximate_lifespan(m_battlefield, target) < 2)
+		return 0.0;
+
+	double value = target.get_defense_increase_ai_value(0.5, true) + target.get_defense_increase_ai_value(0.5, false);
+
+	value *= get_enemy_alignment_ratio(m_battlefield, target.belongs_to_defender(), m_alignment);
+	return value + get_spell_protection(target);
+}
+
+VA(0x0061fa90, 0xed)
+double get_enemy_alignment_ratio(t_battlefield& battlefield, bool defender, t_town_type alignment)
+{
+	t_combat_creature_list::iterator iterator = battlefield.creatures_begin();
+	double                           total = 0.0;
+	double                           matching = 0.0;
+	t_combat_creature_list::iterator end = battlefield.creatures_end();
+
+	for (; iterator != end; iterator++)
+	{
+		t_combat_creature* creature = *iterator;
+
+		if (creature->get_number() == 0)
+			continue;
+		if (creature->belongs_to_defender() == defender)
+			continue;
+
+		double value = creature->get_total_hits(false, k_spell_none) * creature->get_ai_value_per_hit();
+
+		total += value;
+		if (creature->get_alignment() == alignment)
+			matching += value;
+	}
+	if (total > 0.0)
+		return matching / total;
+	return 0.0;
+}
+
+VA(0x0061fb80, 0xd7)
+double t_spell_ward::get_cancel_weight(t_combat_creature const& target) const
+{
+	if (spellcasting_is_worthwhile(m_battlefield, false)
+	    && spellcasting_is_worthwhile(m_battlefield, true) && get_approximate_lifespan(m_battlefield, target) >= 2)
+	{
+		double value = target.get_defense_decrease_ai_value(0.5, true) + target.get_defense_decrease_ai_value(0.5, false);
+
+		value *= get_enemy_alignment_ratio(m_battlefield, target.belongs_to_defender(), m_alignment);
+		value += get_spell_protection(target);
+		if (target.belongs_to_defender() == m_caster->belongs_to_defender())
+			return -value;
+		return value;
+	}
+	return 0.0;
+}
+
+VA(0x0061fc60, 0x16e)
+double t_spell_ward::get_spell_protection(t_combat_creature const& caster, t_combat_creature const& target) const
+{
+	double best_other_value = 0.0;
+	double best_ward_value = 0.0;
+	double target_value = target.get_total_hits(false, k_spell_none) * target.get_ai_value_per_hit();
+	double chance = (100 - target.get_magic_resistance(caster, k_spell_none)) * 0.01;
+
+	for (int spell = 0; spell < k_spell_count; spell++)
+	{
+		if (!caster.can_cast(t_spell(spell)))
+			continue;
+
+		double value = get_spell_protection_value(caster, target, t_spell(spell), target_value, chance);
+
+		if (get_spell_alignment(t_spell(spell)) == m_alignment)
+		{
+			if (best_ward_value < value)
+				best_ward_value = value;
+		}
+		else
+		{
+			if (best_other_value < value)
+				best_other_value = value;
+		}
+	}
+	if (best_other_value > best_ward_value)
+		return 0.0;
+	if (best_other_value * 0.5 < best_ward_value)
+		return best_ward_value * 0.5;
+	return best_ward_value - best_other_value;
+}
+
+VA(0x0061fdd0, 0xaa)
+double t_spell_ward::get_spell_protection(t_combat_creature const& target) const
+{
+	t_battlefield&                   battlefield = m_battlefield;
+	double                           result = 0.0;
+	t_combat_creature_list::iterator iterator = battlefield.creatures_begin();
+	t_combat_creature_list::iterator end = battlefield.creatures_end();
+
+	for (; iterator != end; iterator++)
+	{
+		t_combat_creature* creature = *iterator;
+
+		if (creature->get_number() == 0)
+			continue;
+		if (creature->belongs_to_defender() == target.belongs_to_defender())
+			continue;
+		if (creature->get_spell_points() <= 0)
+			continue;
+		if (creature->has_ability(k_ability_ignore_wards))
+			continue;
+
+		double value = get_spell_protection(*creature, target);
+
+		if (result < value)
+			result = value;
+	}
+	return result;
+}
+
+namespace
+{
+class t_spell_vampiric_touch : public t_spell_blessing
+{
+public:
+	t_spell_vampiric_touch(t_battlefield& battlefield, t_spell spell) : t_spell_blessing(battlefield, spell)
+	{
+	}
+
+	virtual double ai_weight(t_combat_creature const& target) const;
+};
+
+t_combat_spell_registration<t_spell_vampiric_touch> const k_vampiric_touch_registration(k_spell_vampiric_touch);
+}
+
+VA(0x0061fea0, 0x292)
+double t_spell_vampiric_touch::ai_weight(t_combat_creature const& target) const
+{
+	t_battlefield& battlefield = m_battlefield;
+
+	if (battlefield.get_data_cache().get_approximate_losses(target) < 1)
+		return 0.0;
+	if (get_approximate_lifespan(m_battlefield, target) < 2)
+		return 0.0;
+
+	double average = (target.get_damage_low() + target.get_damage_high()) * 0.5;
+	double value = target.get_attacks(false) + 1;
+
+	value *= target.get_offense(false);
+	value *= target.get_number();
+	value *= target.get_ai_melee_reduction();
+	value *= average * 0.5;
+
+	double new_value = value * 1.5;
+	double own_value = target.get_number();
+
+	own_value *= target.get_hit_points();
+	own_value *= target.get_ai_value_per_hit();
+	if (value < own_value)
+		value = own_value;
+	if (new_value < value)
+		return 0.0;
+	value = new_value - value;
+
+	t_combat_creature_list::iterator iterator = battlefield.creatures_begin();
+	t_combat_creature_list::iterator end = battlefield.creatures_end();
+	double                           total = 0.0;
+	double                           living = 0.0;
+
+	for (; iterator != end; iterator++)
+	{
+		t_combat_creature* creature = *iterator;
+
+		if (creature->get_number() == 0)
+			continue;
+		if (creature->belongs_to_defender() == target.belongs_to_defender())
+			continue;
+
+		double creature_value = creature->get_total_hits(false, k_spell_none) * creature->get_ai_value_per_hit();
+
+		total += creature_value;
+		if (!creature->has_ability(k_ability_death_protection) && !creature->has_ability(k_ability_undead)
+		    && !creature->has_ability(k_ability_mechanical) && !creature->has_ability(k_ability_elemental))
+		{
+			living += creature_value;
+		}
+	}
+	if (total > 0.0)
+		value = living / total * value;
+	return value;
+}

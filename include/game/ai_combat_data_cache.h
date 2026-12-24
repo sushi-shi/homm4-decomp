@@ -12,12 +12,36 @@ class t_ai_combat_data_cache
 {
 public:
 	void                       clear_paths();
+	int                        get_approximate_battle_length() // in turns
+	{
+		if (m_approximate_battle_length == -1)
+			calculate_approximate_battle_length();
+		return m_approximate_battle_length;
+	}
+	// After how many turns the creature will be dead.
+	int                        get_approximate_lifespan(t_combat_creature const& creature);
 	// How many creatures the enemy can kill in a turn.
 	int                        get_approximate_losses(t_combat_creature const& creature);
 	t_attack_angle_list const& get_attack_angles(t_combat_creature const& creature, t_attackable_object const& target,
 	                                             bool unknown);
 	// False if the creature cannot reach the target. The time is in turns.
 	bool                       get_attack_time(t_combat_creature const& creature, t_combat_creature const& target, int& time);
+	// What all living creatures of a side are worth.
+	double                     get_total_combat_value(bool defender)
+	{
+		if (m_total_combat_values[0] < 0.0)
+			generate_total_combat_values();
+		return m_total_combat_values[defender];
+	}
+	bool                       spellcasting_is_worthwhile(bool defender);
+
+private:
+	void calculate_approximate_battle_length();
+	void generate_total_combat_values();
+
+	int           m_approximate_battle_length; // -1 if it is not known
+	unsigned char m_unknown_004[0x1e0 - 0x004];
+	double        m_total_combat_values[2]; // less than zero if they are not known
 };
 
 #endif

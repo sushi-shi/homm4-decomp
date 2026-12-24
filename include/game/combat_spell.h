@@ -16,6 +16,7 @@
 
 class t_abstract_combat_ai_action;
 class t_battlefield;
+class t_combat_ai;
 class t_combat_target;
 class t_mouse_window;
 
@@ -38,7 +39,7 @@ public:
 	virtual void            cast_and_mirror(t_counted_ptr<t_combat_creature> target, int power);
 	virtual void            execute(t_combat_creature& target) = 0;
 	virtual void            execute_mirror_spell(t_counted_ptr<t_combat_creature> target, int power);
-	virtual t_action_list   generate_combat_ai_action_list() = 0;
+	virtual t_action_list   generate_combat_ai_action_list(t_combat_ai& ai) = 0;
 	virtual double          get_cancel_weight(t_combat_creature const& target) const = 0;
 	virtual void            initiate_remote_casting() = 0;
 	virtual t_mouse_window* mouse_move(t_screen_point const& point, std::string& help_text);

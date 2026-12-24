@@ -238,10 +238,6 @@ namespace
 				return color - light_16th(color);
 			case 16:
 				return color;
-#ifdef NDEBUG
-			default:
-				__assume(0);
-#endif
 			}
 			return 0;
 		}
@@ -1640,9 +1636,11 @@ void draw_adventure_tile(t_composite_tile_texture const& source,
 
 					pixel_light += skipped * light_step;
 
-					int source_skipped = skipped * texture_height / height;
+					error = skipped * texture_height;
 
-					error = skipped * texture_height % height;
+					int source_skipped = error / height;
+
+					error %= height;
 					source_ptr += source_skipped;
 					mask_ptr += source_skipped >> 1;
 					if (source_skipped & 1)
@@ -1733,9 +1731,11 @@ void draw_adventure_tile(t_composite_tile_texture const& source,
 
 					pixel_light += skipped * light_step;
 
-					int source_skipped = skipped * texture_height / height;
+					error = skipped * texture_height;
 
-					error = skipped * texture_height % height;
+					int source_skipped = error / height;
+
+					error %= height;
 					source_ptr += source_skipped;
 					mask_ptr += source_skipped >> 1;
 					if (source_skipped & 1)
@@ -1844,9 +1844,11 @@ void draw_adventure_tile(t_composite_tile_texture const& source,
 
 						pixel_light += skipped * light_step;
 
-						int source_skipped = skipped * texture_height / height;
+						error = skipped * texture_height;
 
-						error = skipped * texture_height % height;
+						int source_skipped = error / height;
+
+						error %= height;
 						source_ptr += source_skipped;
 						column_mask >>= source_skipped;
 					}
@@ -1936,9 +1938,11 @@ void draw_adventure_tile(t_composite_tile_texture const& source,
 
 						pixel_light += skipped * light_step;
 
-						int source_skipped = skipped * texture_height / height;
+						error = skipped * texture_height;
 
-						error = skipped * texture_height % height;
+						int source_skipped = error / height;
+
+						error %= height;
 						source_ptr += source_skipped;
 						column_mask >>= source_skipped;
 					}

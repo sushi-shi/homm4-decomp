@@ -289,6 +289,11 @@ bool t_combat_area_shader::needs_redrawing(unsigned long old_time, unsigned long
 	return false;
 }
 
+// Folded with other empty functions.
+void t_combat_area_shader::place_during_read(t_battlefield& battlefield)
+{
+}
+
 bool t_combat_area_shader::read(t_combat_reader& reader)
 {
 	return true;

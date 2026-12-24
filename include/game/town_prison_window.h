@@ -22,6 +22,8 @@ class t_town_prison_window : public t_window, public t_adventure_frame_listener
 public:
 	t_town_prison_window(t_town* town, t_adventure_frame* frame, t_window* parent);
 
+	virtual void close_dialog();
+
 private:
 	void close_click(t_button* button);
 	void create_frames(t_screen_point const& point, int count, t_window* parent);

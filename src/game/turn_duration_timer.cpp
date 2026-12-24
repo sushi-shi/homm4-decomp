@@ -2,8 +2,6 @@
 
 #include "turn_duration_timer.h"
 
-#include <iostream>
-
 #include "adventure_frame.h"
 #include "adventure_map.h"
 #include "adventure_map_window.h"
@@ -13,6 +11,8 @@
 #include "standard_fonts.h"
 #include "text_window.h"
 #include "va.h"
+
+#include <iostream>
 
 VA(0x008c8f00, 0x30c)
 t_turn_duration_timer::t_turn_duration_timer(t_adventure_frame* frame)

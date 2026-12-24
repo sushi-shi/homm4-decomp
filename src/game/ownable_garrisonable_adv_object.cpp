@@ -595,6 +595,22 @@ void t_ownable_garrisonable_adv_object::on_end_turn()
 	t_owned_adv_object::on_end_turn();
 }
 
+// Folded with t_adv_dwelling::update_state.
+void t_ownable_garrisonable_adv_object::update_state()
+{
+	t_owned_adv_object::update_state();
+	if (m_map != 0)
+		m_map->record_update_event(this, false);
+}
+
+// Folded with t_creature_bank::on_event_record_start.
+void t_ownable_garrisonable_adv_object::on_event_record_start()
+{
+	t_owned_adv_object::on_event_record_start();
+	if (m_map != 0 && m_map->get_saved_game_version() >= 0 && m_map->get_saved_game_version() < 54)
+		m_map->cache_adventure_object_state(this);
+}
+
 VA(0x007d61c0, 0x8)
 t_skill_mastery t_ownable_garrisonable_adv_object::get_anti_stealth_level() const
 {

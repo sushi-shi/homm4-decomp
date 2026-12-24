@@ -23,6 +23,7 @@ class t_thieves_guild_window : public t_window, public t_adventure_frame_listene
 public:
 	t_thieves_guild_window(t_adventure_frame* frame, t_adventure_map& map);
 
+	virtual void close_dialog();
 	virtual void unknown_c();  // the armies have changed
 	virtual void unknown_14(); // the towns have changed
 

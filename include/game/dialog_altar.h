@@ -27,6 +27,8 @@ public:
 	void init_dialog(std::vector<t_hero*> const& heroes, t_player* player, t_skill_type skill,
 	                 t_stationary_adventure_object* altar);
 
+	virtual void close_dialog();
+
 protected:
 	void cancel_click(t_button* button);
 	void close_click(t_button* button);

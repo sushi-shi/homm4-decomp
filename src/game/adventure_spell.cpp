@@ -16,7 +16,6 @@
 #include "army_array.h"
 #include "artifact_effect.h"
 #include "combat_sounds.h"
-#include "combat_spell_single_target.h"
 #include "dialog_adv_spell_target.h"
 #include "external_string.h"
 #include "hero.h"
@@ -30,6 +29,10 @@
 #include "spellbook_window.h"
 #include "town.h"
 #include "va.h"
+
+// Why the town gate does not work, on the adventure map and in combat.
+extern t_external_string const k_text_spells_no_town;
+extern t_external_string const k_text_spells_town_blocked;
 
 namespace
 {

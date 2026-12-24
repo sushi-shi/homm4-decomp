@@ -49,7 +49,7 @@ public:
 	virtual t_script_action_type                    get_type() const = 0;
 	virtual bool                                    read(std::streambuf& stream, int version);
 	virtual bool                                    read_from_map(std::streambuf& stream, int version) = 0;
-	virtual bool                                    write(std::streambuf& stream) const;
+	virtual bool                                    write(std::streambuf& stream) const = 0;
 
 protected:
 	virtual void add_icons(t_basic_dialog* dialog, t_counted_ptr<t_script_action_execution_context> execution) const;

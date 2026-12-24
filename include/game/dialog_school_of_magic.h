@@ -30,6 +30,8 @@ public:
 	void init_dialog(std::vector<t_hero*> const& heroes, t_single_use_object const& object, t_army* army,
 	                 t_skill_type first_skill, t_skill_type second_skill);
 
+	virtual void close_dialog();
+
 protected:
 	void buy_clicked(t_button* button);
 	void choose_skill(t_button* button, int index);

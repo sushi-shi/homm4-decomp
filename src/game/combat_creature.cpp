@@ -373,7 +373,7 @@ double t_combat_creature::get_ai_melee_value_per_hit() const
 		double damage = (get_damage_low() + get_damage_high()) * 0.5;
 
 		m_ai_data->melee_value_per_hit
-			= (get_attacks(false) + 1) * get_offense(false) * get_ai_melee_reduction() * damage * 0.5 / get_hit_points();
+			= (get_attacks(false) + 1) * 0.5 * get_offense(false) * get_ai_melee_reduction() * damage / get_hit_points();
 		if (is_summoned())
 			m_ai_data->melee_value_per_hit *= 0.5;
 		if (get_hero() != 0 && m_battlefield.get_difficulty() == k_difficulty_novice
@@ -1600,10 +1600,10 @@ double t_combat_creature::get_combat_value() const
 	if (hits == 0)
 		return 0.0;
 
-	double melee_damage = (get_damage_low() + get_damage_high()) * (get_attacks(false) + 1) * 0.25;
-	double melee_value = melee_damage * get_offense(false) * get_number();
-	double ranged_damage = (get_damage_low() + get_damage_high()) * (get_attacks(true) + 1) * 0.25;
-	double ranged_value = ranged_damage * get_offense(true) * get_number();
+	double melee_value
+		= (get_damage_low() + get_damage_high()) * (get_attacks(false) + 1) * 0.25 * get_offense(false) * get_number();
+	double ranged_value
+		= (get_damage_low() + get_damage_high()) * (get_attacks(true) + 1) * 0.25 * get_offense(true) * get_number();
 	double melee_defense = hits * get_defense_basic(false) * get_defense_bonus(false);
 	double ranged_defense = hits * get_defense_basic(true) * get_defense_bonus(true);
 	double defense = (melee_defense + ranged_defense) * 0.5;

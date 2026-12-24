@@ -2980,4 +2980,5 @@ rva	kind	unit	name
 0x6d42e8	data	-	?g_default_body_ref@?$t_copy_on_write_ptr@V?$vector@Ut_object_info@?%C:\Work\game\abstract_adventure_map.cpp1751428636@@V?$allocator@Ut_object_info@?%C:\Work\game\abstract_adventure_map.cpp1751428636@@@std@@@std@@@@0V?$t_default_body_ref@V?$vector@Ut_object_info@?%C:\Work\game\abstract_adventure_map.cpp1751428636@@V?$allocator@Ut_object_info@?%C:\Work\game\abstract_adventure_map.cpp1751428636@@@std@@@std@@@copy_on_write_ptr_details@@A
 0x6d42ec	data	-	??_B?1???g_default_body_ref@?$t_copy_on_write_ptr@Vt_impl@abstract_adv_actor_details@@@@$D@@9@51
 0x6d42f0	data	-	?g_default_body_ref@?$t_copy_on_write_ptr@Vt_impl@abstract_adv_actor_details@@@@0V?$t_default_body_ref@Vt_impl@abstract_adv_actor_details@@@copy_on_write_ptr_details@@A
+0x6d42f8	data	-	?k_offset@?1??get_offset@t_highlight_subimage@?%C:\Work\game\abstract_adv_actor.cpp27919566@@CAABUt_screen_point@@XZ@4U4@B
 0x6d4300	data	-	??_B?1???id@?$ctype@G@std@@$D@@9@51

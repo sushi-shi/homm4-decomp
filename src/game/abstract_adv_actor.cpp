@@ -256,7 +256,9 @@ template <class t_subimage>
 inline void draw_subimage_helper(t_abstract_adv_actor const& actor, t_subimage const& subimage, unsigned long time,
                                  t_abstract_bitmap<unsigned short>& destination, t_screen_point const& point)
 {
-	subimage.draw_to(subimage.compute_frame(time), destination, point + actor.get_frame_offset());
+	t_screen_point offset = actor.get_frame_offset();
+
+	subimage.draw_to(subimage.compute_frame(time), destination, point + offset);
 }
 
 } // namespace
@@ -579,9 +581,9 @@ void t_abstract_adv_actor::on_model_changed()
 		return;
 
 	t_adv_actor_model const& model = get_model();
+	int                      depth = -model.get_footprint_size();
 
-	m_impl->m_flag.reset(
-	    new t_adv_object_flag(impl.m_flag_color, model.get_definition().get_flag_offset(), -model.get_footprint_size()));
+	m_impl->m_flag.reset(new t_adv_object_flag(impl.m_flag_color, model.get_definition().get_flag_offset(), depth));
 }
 
 VA(0x00403fc0, 0x112)
@@ -595,8 +597,9 @@ void t_abstract_adv_actor::set_flag_color(t_player_color color)
 	if (color != k_player_gray)
 	{
 		t_adv_actor_model const& model = get_model();
+		int                      depth = -model.get_footprint_size();
 
-		flag.reset(new t_adv_object_flag(color, model.get_definition().get_flag_offset(), -model.get_footprint_size()));
+		flag.reset(new t_adv_object_flag(color, model.get_definition().get_flag_offset(), depth));
 	}
 
 	t_impl& impl = *m_impl;

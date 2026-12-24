@@ -1800,10 +1800,10 @@ void t_battlefield::add_drift_window(t_timed_window* window)
 
 	t_screen_point total = window->get_total_drift();
 
-	if (local.left + total.x < 0)
-		drift.x = 0;
 	if (local.top + total.y < 0)
 		drift.y = 0;
+	if (local.left + total.x < 0)
+		drift.x = 0;
 	window->set_drift(drift);
 
 	t_handler_1<t_window*> handler;

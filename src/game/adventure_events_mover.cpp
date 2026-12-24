@@ -1,0 +1,158 @@
+#include "precompiled.h"
+
+#include "adventure_events_mover.h"
+
+#include "adventure_map.h"
+#include "adventure_map_window.h"
+#include "army.h"
+#include "game_time.h"
+#include "replay_mover.h"
+#include "streambuf_adv_map_point.h"
+#include "streambuf_operators.h"
+#include "tile_size.h"
+#include "va.h"
+
+VA(0x0049aa30, 0x4b)
+t_adventure_event_mover::t_adventure_event_mover()
+	: t_adventure_event_base(k_adventure_event_mover)
+{
+}
+
+VA(0x0049ab40, 0x263)
+t_adventure_event_mover::t_adventure_event_mover(t_army* army, t_adventure_path const& path, bool unknown,
+                                                 t_adv_map_point start)
+	: t_adventure_event_base(k_adventure_event_mover)
+{
+	m_object_id = army->get_global_id();
+	preprocess_path(path, army->get_position());
+	if (m_path.size() == 0)
+		m_is_valid = false;
+	else if (m_path.size() >= 1)
+	{
+		m_start = start;
+		m_destination = m_path.front();
+		m_direction = army->get_direction();
+		m_last_direction = m_path[m_path.size() - 1].direction;
+	}
+	m_unknown_34 = unknown;
+}
+
+VA(0x0049ade0, 0x28)
+void t_adventure_event_mover::cancel_event()
+{
+	if (m_mover != 0)
+		m_mover = 0;
+}
+
+VA(0x0049ae10, 0xcd)
+void t_adventure_event_mover::execute_event(t_adventure_map* map, t_saved_game_header const& header)
+{
+	t_adventure_object* object = map->get_adventure_object_with_gid(m_object_id);
+	t_army*             army = dynamic_cast<t_army*>(object);
+
+	if (army != 0)
+	{
+		army->set_path(m_path);
+		m_mover = new t_replay_mover(map->get_map_window(), army, m_path, m_unknown_34);
+	}
+}
+
+VA(0x0049aee0, 0x3b)
+void t_adventure_event_mover::undo_event(t_adventure_map* map, t_saved_game_header const& header)
+{
+	t_adventure_object* object = map->get_adventure_object_with_gid(m_object_id);
+	t_army*             army = dynamic_cast<t_army*>(object);
+
+	if (army != 0)
+		army->t_adventure_object::move(m_start);
+}
+
+void t_adventure_event_mover::preprocess_path(t_adventure_path const& path, t_level_map_point_2d position)
+{
+	int size = path.size();
+	int index = -1;
+	int i;
+
+	for (i = 0; i < size; i++)
+	{
+		t_adv_map_point const* point = &path[i];
+
+		if (*point == position)
+			index = i;
+	}
+
+	t_adventure_path::const_iterator step = path.end();
+
+	for (i = size; i > 0;)
+	{
+		i--;
+		step--;
+		if (i <= index)
+			m_path.push_back(*step);
+	}
+}
+
+VA(0x0049af20, 0x64)
+void t_adventure_event_mover::update()
+{
+	if (!m_is_finished)
+	{
+		if (m_mover != 0 && m_mover->is_done() == true)
+		{
+			m_mover = 0;
+			m_end_time = get_time();
+		}
+		if (m_end_time < get_time() && m_mover == 0)
+			finished();
+	}
+}
+
+VA(0x0049af90, 0x224)
+bool t_adventure_event_mover::read(std::streambuf& stream, int version)
+{
+	if (version >= 30)
+	{
+		stream >> m_start;
+		stream >> m_destination;
+	}
+	else
+	{
+		t_level_map_point_2d start;
+		t_level_map_point_2d destination;
+
+		stream >> start;
+		stream >> destination;
+	}
+	m_last_direction = get<int>(stream);
+	m_direction = static_cast<t_direction>(get<int>(stream));
+	if (version >= 42)
+		m_path.read(stream);
+	else
+		m_path.read(stream, -1);
+	return t_adventure_event_base::read(stream, version);
+}
+
+VA(0x0049b1c0, 0x1f9)
+bool t_adventure_event_mover::write(std::streambuf& stream)
+{
+	stream << m_start;
+	stream << m_destination;
+	put(stream, m_last_direction);
+	put(stream, m_direction);
+	m_path.write(stream);
+	return t_adventure_event_base::write(stream);
+}
+
+VA(0x0049b3c0, 0x22)
+void t_adventure_event_mover::pause()
+{
+	if (m_mover.get() != 0)
+		m_mover->pause();
+}
+
+VA(0x0049b3f0, 0x22)
+void t_adventure_event_mover::resume()
+{
+	if (m_mover.get() != 0)
+		m_mover->unpause();
+}

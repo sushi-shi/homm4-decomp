@@ -19,6 +19,14 @@ public:
 	{
 	}
 
+	t_level_map_point_2d get_location() const
+	{
+		return m_position;
+	}
+	unsigned short get_radius() const
+	{
+		return m_radius;
+	}
 	bool read(std::streambuf& stream);
 	bool write(std::streambuf& stream) const;
 

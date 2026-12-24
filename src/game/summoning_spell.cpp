@@ -1,0 +1,427 @@
+#include "precompiled.h"
+#include "summoning_spell.h"
+
+#include <iostream>
+#include <stdlib.h>
+
+#include "abstract_combat_ai_spell_action.h"
+#include "angle.h"
+#include "battlefield.h"
+#include "combat_ai.h"
+#include "combat_spell_registration.h"
+#include "combat_spell_single_target.h"
+#include "combat_target.h"
+#include "combat_window.h"
+#include "creature.h"
+#include "creature_traits.h"
+#include "external_string.h"
+#include "keyword_replacer.h"
+#include "map_point_2d_list.h"
+#include "simple_dialog.h"
+#include "spell_properties.h"
+#include "translation_animation.h"
+#include "va.h"
+
+DATA(0x00995730)
+static t_spell const k_summoning_spells[] = {
+	k_spell_summon_elf,
+	k_spell_summon_tiger,
+	k_spell_summon_air_elemental,
+	k_spell_summon_cerberus,
+	k_spell_summon_demon,
+	k_spell_summon_venom_spawn,
+	k_spell_summon_devils,
+	k_spell_summon_earth_elemental,
+	k_spell_summon_faerie_dragon,
+	k_spell_summon_fire_elemental,
+	k_spell_summon_griffin,
+	k_spell_summon_ice_demon,
+	k_spell_summon_imps,
+	k_spell_summon_leprechaun,
+	k_spell_summon_mantis,
+	k_spell_summon_phoenix,
+	k_spell_summon_satyr,
+	k_spell_summon_sprite,
+	k_spell_summon_unicorn,
+	k_spell_summon_waspwort,
+	k_spell_summon_water_elemental,
+	k_spell_summon_wolf
+};
+
+int const k_summoning_spell_count = sizeof(k_summoning_spells) / sizeof(k_summoning_spells[0]);
+
+DATA(0x00acef1c)
+static t_combat_spell_registration<t_summoning_spell> const k_summoning_registration(k_summoning_spells, k_summoning_spell_count);
+
+DATA(0x00acef08)
+static t_external_string const k_text_no_room("summoning_no_room.spell");
+
+VA(0x0087bac0, 0x307)
+bool place_summoned_creature(t_combat_creature const& caster, t_combat_creature* creature)
+{
+	t_direction                   direction = caster.get_current_direction();
+	t_battlefield&                battlefield = caster.get_battlefield();
+	t_map_point_2d                center = caster.get_footprint_center();
+	t_map_point_2d                position;
+	t_map_point_2d_list           points;
+	t_map_point_2d_list::iterator iterator;
+	t_map_point_2d_list::iterator current;
+	int                           half_size = creature->get_half_footprint_size();
+
+	points = battlefield.get_placement_points(center, *creature, 64);
+	if (points.size() == 0)
+		return false;
+
+	int best = 7;
+
+	for (iterator = points.begin(); iterator != points.end(); ++iterator)
+	{
+		position = *iterator << 4;
+		position += t_map_point_2d(half_size, half_size);
+
+		int difference = abs(get_direction(center, position) - direction);
+
+		if (difference < best)
+			best = difference;
+	}
+
+	int count = 0;
+
+	iterator = points.begin();
+	while (iterator != points.end())
+	{
+		current = iterator++;
+		position = *current << 4;
+		position += t_map_point_2d(half_size, half_size);
+		if (abs(get_direction(center, position) - direction) > best)
+			points.erase(current);
+		else
+			count++;
+	}
+
+	int index = battlefield.get_random(creature->get_creature_id(), caster.get_creature_id(), 16) % count;
+
+	for (iterator = points.begin(); iterator != points.end(); ++iterator)
+	{
+		if (index-- == 0)
+			break;
+	}
+
+	t_map_point_2d cell = *iterator;
+	t_map_point_3d destination(cell << 4, 0);
+
+	destination.height = battlefield.compute_terrain_height_under_object(*creature, destination);
+	creature->move(battlefield, destination);
+	// Retail bug: the center is in parts of a cell, the other point in cells.
+	direction = get_direction(center, cell);
+	creature->set_current_direction(creature->get_wait_direction(direction, cell));
+	creature->set_alpha(battlefield, 0);
+	return true;
+}
+
+VA(0x0087bdd0, 0x3e7)
+bool t_summoning_spell::begin_casting()
+{
+	t_combat_creature* caster = get_caster();
+	t_creature_type    type = get_summoned_creature(m_cast_spell);
+	int                number = caster->get_spell_power(m_cast_spell, -1);
+	t_battlefield&     battlefield = m_battlefield;
+	t_combat_creature* summoned = battlefield.find_summoned_creature(m_cast_spell, type, caster->get_controller());
+
+	if (summoned != 0)
+	{
+		summoned->add_creatures(summoned->get_hit_points() * number);
+		summoned->set_spell_points(summoned->get_maximum_spell_points());
+		m_creature = summoned;
+	}
+	else
+	{
+		double                          scale = m_battlefield.get_model_scale();
+		bool                            defender = caster->get_controller();
+		// Evidence: the game asks for the army and gives none to the creature.
+		t_creature_array&               army = battlefield.get_army(m_caster->get_controller());
+		t_counted_ptr<t_creature_stack> stack;
+
+		stack = new t_creature(type, number);
+		m_creature = new t_combat_creature(m_battlefield, stack, -1, 0, scale, defender);
+		if (!place_summoned_creature(*caster, m_creature))
+		{
+			m_battlefield.get_combat_window()->net_cancel_spell();
+			if (!m_battlefield.is_computer_controlled(defender) && !m_battlefield.get_combat_window()->is_remote(defender))
+			{
+				std::string text = replace_keywords(k_text_no_room, "%creatures", stack->get_name(false, -1));
+
+				ok_dialog(text, false, "", false);
+			}
+			return false;
+		}
+	}
+	battlefield.begin_spell(m_creature);
+	return true;
+}
+
+VA(0x0087c1c0, 0x1c8)
+void t_summoning_spell::execute(t_combat_creature& caster)
+{
+	t_counted_ptr<t_combat_spell> self = this;
+	t_battlefield&                battlefield = m_battlefield;
+	t_combat_action_message       message(caster, get_action_text(false), k_combat_action_message_priority_2);
+
+	pay_cost();
+	if (m_creature->get_alpha() == 0)
+	{
+		battlefield.set_spell(0);
+		m_creature->set_alpha(m_battlefield, 0);
+		battlefield.place_object(m_creature, t_map_point_2d(m_creature->get_position()));
+		m_creature->set_wait_animation();
+		m_creature->set_influence();
+		m_creature->set_spell(m_cast_spell, message, 0, k_spell_source_cast);
+		m_creature->fade_in(message);
+	}
+	else
+		m_creature->resurrect(caster.get_spell_power(m_cast_spell, -1) * m_creature->get_hit_points(), true);
+	play_sound();
+}
+
+static int get_closest_enemy(t_combat_creature const& creature, t_map_point_2d const& position);
+
+VA(0x0087c390, 0x3b7)
+double get_summoning_value(t_combat_creature const& caster, t_combat_creature const& target, t_creature_type type, int number)
+{
+	t_battlefield&                   battlefield = caster.get_battlefield();
+	t_creature_traits const&         traits = get_traits(type);
+	double                           scale = battlefield.get_model_scale();
+	bool                             defender = caster.get_controller();
+	// Evidence: the game asks for the army and gives none to the creature.
+	t_creature_array&                army = battlefield.get_army(defender);
+	t_counted_ptr<t_combat_creature> creature;
+	t_creature_stack*                stack = new t_creature(type, number);
+
+	creature = new t_combat_creature(battlefield, stack, -1, 0, scale, defender);
+
+	double                           damage = (creature->get_damage_low() + creature->get_damage_high()) * 0.5;
+	double                           offense = creature->get_offense(false);
+	int                              attacks = creature->get_attacks(false) + 1;
+	double                           value = attacks * offense * damage * 0.5;
+	t_map_point_2d                   cell = target.get_cell_position();
+	int                              nearest = get_closest_enemy(*creature, cell);
+	int                              movement = creature->get_combat_movement();
+	int                              turns = (nearest * 100 + movement - 1) / movement;
+
+	if (turns > 1)
+		value /= turns;
+	if (creature->has_ability(k_ability_ranged) && nearest > 2)
+	{
+		offense = creature->get_offense(true);
+		attacks = creature->get_attacks(true) + 1;
+
+		double ranged_value = attacks * offense * damage * 0.5;
+
+		ranged_value /= creature->get_range_effect(nearest, false);
+		if (value < ranged_value)
+			value = ranged_value;
+	}
+	return get_friendly_weighing_factor(battlefield, caster.get_controller()) * number * value;
+}
+
+// The distance of the next enemy, 1 if there is none.
+static int get_closest_enemy(t_combat_creature const& creature, t_map_point_2d const& position)
+{
+	t_battlefield&                   battlefield = creature.get_battlefield();
+	t_combat_creature_list::iterator iterator = battlefield.creatures_begin();
+	t_combat_creature_list::iterator end = battlefield.creatures_end();
+	int                              result = 1;
+	bool                             is_first = true;
+
+	for (; iterator != end; ++iterator)
+	{
+		t_combat_creature* other = *iterator;
+
+		if (other->get_number() == 0)
+			continue;
+		if (other->belongs_to_defender() == creature.get_controller())
+			continue;
+
+		int distance = other->get_edge_distance(position);
+
+		if (is_first || distance < result)
+		{
+			is_first = false;
+			result = distance;
+		}
+	}
+	return result;
+}
+
+VA(0x0087c750, 0x31a)
+t_combat_spell::t_action_list t_summoning_spell::generate_combat_ai_action_list(t_combat_ai& ai)
+{
+	t_action_list      list;
+	t_combat_creature* caster = get_caster();
+	t_creature_type    type = get_summoned_creature(m_cast_spell);
+	int                number = caster->get_spell_power(m_cast_spell, -1);
+	t_battlefield&     battlefield = m_battlefield;
+
+	if (!spellcasting_is_worthwhile(m_battlefield, m_caster->get_controller()))
+		return list;
+	if (get_approximate_battle_length(m_battlefield) < 2)
+		return list;
+
+	double             weight;
+	t_combat_creature* summoned = battlefield.find_summoned_creature(m_cast_spell, type, caster->get_controller());
+
+	if (summoned != 0)
+		weight = summoned->get_hit_points() * summoned->get_ai_value_per_hit() * number;
+	else
+		weight = get_summoning_value(*m_caster, *m_caster, type, number);
+	list.push_back(new t_combat_ai_spell_action(m_battlefield, this, weight));
+	return list;
+}
+
+VA(0x0087ca70, 0x66)
+bool t_summoning_spell::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power,
+                                bool mirrored)
+{
+	return true;
+}
+
+VA(0x0087cae0, 0x8)
+void t_summoning_spell::begin_remote_casting(t_combat_target_list const& targets)
+{
+	begin_casting();
+}
+
+double t_summoning_spell::get_cancel_weight(t_combat_creature const& target) const
+{
+	return 0.0;
+}
+
+VA(0x0087caf0, 0xb2)
+void t_summoning_spell::initiate_remote_casting()
+{
+	t_combat_target_list targets;
+
+	net_send_spell(targets);
+}
+
+namespace
+{
+// Makes a copy of a creature that fights for the caster.
+class t_summon_phantom : public t_combat_spell_single_target
+{
+public:
+	t_summon_phantom(t_battlefield& battlefield, t_spell spell);
+
+	virtual double ai_weight(t_combat_creature const& target) const;
+	virtual void   cast_and_mirror(t_counted_ptr<t_combat_creature> target, int power);
+	virtual double get_cancel_weight(t_combat_creature const& target) const;
+};
+
+DATA(0x00acef04)
+t_combat_spell_registration<t_summon_phantom> const k_phantom_registration(k_spell_illusionary_ally);
+
+DATA(0x00acef00)
+t_combat_spell_registration<t_summon_phantom> const k_clone_registration(k_spell_clone);
+}
+
+t_summon_phantom::t_summon_phantom(t_battlefield& battlefield, t_spell spell) : t_combat_spell_single_target(battlefield, spell)
+{
+}
+
+VA(0x0087ccb0, 0x2f4)
+double t_summon_phantom::ai_weight(t_combat_creature const& target) const
+{
+	t_combat_creature* caster = get_caster();
+	int                power = caster->get_spell_power(m_cast_spell, -1);
+	t_battlefield&     battlefield = m_battlefield;
+
+	if (target.get_const_hero() != 0)
+		return 0.0;
+	if (!spellcasting_is_worthwhile(m_battlefield, m_caster->get_controller()))
+		return 0.0;
+	if (get_approximate_battle_length(m_battlefield) < 2)
+		return 0.0;
+
+	double damage = (target.get_damage_low() + target.get_damage_high()) * 0.5;
+	double offense = target.get_offense(false);
+	int    attacks = target.get_attacks(false) + 1;
+	double value = attacks * offense * damage * 0.5;
+
+	if (target.get_controller() == m_caster->get_controller())
+		value *= target.get_ai_melee_reduction();
+	if (battlefield.can_shoot(target) && m_caster->get_controller() == target.get_controller())
+	{
+		offense = target.get_offense(true);
+		offense *= target.get_attacks(true) + 1;
+
+		double ranged_value = offense * target.get_ai_ranged_reduction() * damage * 0.5;
+
+		if (value < ranged_value)
+			value = ranged_value;
+	}
+
+	double factor = get_friendly_weighing_factor(m_battlefield, m_caster->get_controller());
+
+	return power * value / target.get_hit_points() * factor * 0.5;
+}
+
+VA(0x0087cfb0, 0x91)
+double t_summon_phantom::get_cancel_weight(t_combat_creature const& target) const
+{
+	double value = target.get_ai_value(target.get_total_hits(false, k_spell_none));
+
+	if (!spellcasting_is_worthwhile(m_battlefield, m_caster->get_controller()))
+		return 0.0;
+	if (target.belongs_to_defender() == m_caster->get_controller())
+		return -value;
+	return value;
+}
+
+VA(0x0087d050, 0x469)
+void t_summon_phantom::cast_and_mirror(t_counted_ptr<t_combat_creature> target, int power)
+{
+	t_combat_creature*               caster = get_caster();
+	double                           scale = m_battlefield.get_model_scale();
+	bool                             defender = caster->get_controller();
+	t_counted_ptr<t_combat_creature> creature;
+	t_battlefield&                   battlefield = m_battlefield;
+	// Evidence: the game asks for the army and gives none to the creature.
+	t_creature_array&                army = battlefield.get_army(m_caster->get_controller());
+	t_combat_action_message          message(*m_caster, get_action_text(false), k_combat_action_message_priority_2);
+	t_counted_ptr<t_translation_animation> animation;
+	t_combat_creature*               summoned = battlefield.find_summoned_creature(m_cast_spell, target->get_creature_type(),
+	                                                                               caster->get_controller());
+
+	if (summoned != 0)
+	{
+		summoned->add_creatures(power);
+		play_sound();
+		summoned->resurrect(power, true);
+		return;
+	}
+
+	t_creature_stack* stack = target->get_creature_stack();
+
+	if (stack->get_const_hero() == 0)
+		stack = new t_creature(stack->get_creature_type(), (power + stack->get_hit_points() - 1) / stack->get_hit_points());
+	creature = new t_combat_creature(m_battlefield, stack, -1, 0, scale, defender);
+	creature->set_current_direction(target->get_current_direction());
+	creature->set_spell_points(0);
+	creature->set_number(0);
+	if (!place_summoned_creature(*caster, creature))
+		return;
+
+	t_map_point_3d position = creature->get_position();
+
+	creature->set_alpha(m_battlefield, 10);
+	creature->set_normal_alpha(10);
+	creature->set_maximum_alpha(10);
+	m_battlefield.place_object(creature, target->get_position());
+	creature->resurrect(power, false);
+	animation = new t_translation_animation(*creature, position);
+	animation->display_action_message(message);
+	creature->set_animation(animation);
+	creature->set_influence();
+	play_sound();
+	creature->set_spell(m_cast_spell, message, 0, k_spell_source_cast);
+}

@@ -1,0 +1,458 @@
+#include "precompiled.h"
+
+#include "adv_blacksmith.h"
+
+#include <vector>
+
+#include "adventure_frame.h"
+#include "adventure_map.h"
+#include "adventure_sounds.h"
+#include "army.h"
+#include "artifact_properties.h"
+#include "default_artifacts.h"
+#include "dialog_blacksmith.h"
+#include "enum_operators.h"
+#include "external_string.h"
+#include "hero_keyword_replacer.h"
+#include "hero_portrait.h"
+#include "installed_expansion.h"
+#include "mouse_event.h"
+#include "music.h"
+#include "object_registration.h"
+#include "player.h"
+#include "random.h"
+#include "simple_dialog.h"
+#include "sound.h"
+#include "sound_configurations.h"
+#include "spell_properties.h"
+#include "spell_set.h"
+#include "streambuf_operators.h"
+#include "va.h"
+
+namespace
+{
+	int const k_version = 2;
+
+	DATA(0x00a8ef24)
+	t_object_registration<t_adv_blacksmith> k_registration(k_adv_object_blacksmith);
+	DATA(0x00a8ef20)
+	t_object_registration<t_adv_conservatory> k_conservatory_registration(k_adv_object_conservatory);
+	DATA(0x00a8ef1c)
+	t_object_registration<t_adv_random_conservatory> k_random_conservatory_registration(k_adv_object_random_conservatory);
+}
+
+VA(0x00435760, 0x1da)
+t_adv_blacksmith_base::t_adv_blacksmith_base(std::string const& model_name)
+	: t_single_use_object(model_name)
+{
+}
+
+VA(0x00435a50, 0x22a)
+void t_adv_blacksmith_base::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
+                                             t_adventure_frame* frame)
+{
+	t_counted_ptr<t_dialog_blacksmith> dialog;
+
+	m_visited[army->get_owner_number()] = true;
+	dialog = new t_dialog_blacksmith(frame);
+	dialog->init_dialog(frame, army, m_potions, m_items, m_weapons, get_name());
+
+	t_sound_cache music = get_music_playing();
+
+	stop_music();
+	get_dialog_sound(k_dialog_sound_marketplace)->play(get_sound_volume(), false, false);
+	dialog->run_modal(false);
+	play_music(music);
+	frame->update_materials();
+}
+
+VA(0x00435c80, 0x6)
+int t_adv_blacksmith_base::get_version() const
+{
+	return k_version;
+}
+
+VA(0x00435c90, 0x434)
+bool t_adv_blacksmith_base::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
+{
+	int i;
+
+	if (version < 1)
+		return true;
+	t_single_use_object::read(stream, type, version);
+	for (i = 0; i < k_potion_count; i++)
+	{
+		if (version < 2)
+			m_potions[i] = get_default_artifact(get<t_artifact_type>(stream));
+		else if (!m_potions[i].read(stream))
+			return false;
+	}
+	for (i = 0; i < k_item_count; i++)
+	{
+		if (version < 2)
+			m_items[i] = get_default_artifact(get<t_artifact_type>(stream));
+		else if (!m_items[i].read(stream))
+			return false;
+	}
+	if (version < 2)
+		m_weapons[0] = get_default_artifact(get<t_artifact_type>(stream));
+	else if (!m_weapons[0].read(stream))
+		return false;
+	return m_visited.read(stream);
+}
+
+VA(0x004360d0, 0x28)
+void t_adv_blacksmith_base::place(t_adventure_map& map, t_adv_map_point const& point)
+{
+	t_single_use_object::place(map, point);
+	if (m_potions[0].get_icon() == k_artifact_none)
+		create_items_list();
+}
+
+VA(0x00436100, 0x73)
+bool t_adv_blacksmith_base::write(std::streambuf& stream) const
+{
+	int i;
+
+	t_single_use_object::write(stream);
+	for (i = 0; i < k_potion_count; i++)
+	{
+		if (!m_potions[i].write(stream))
+			return false;
+	}
+	for (i = 0; i < k_item_count; i++)
+	{
+		if (!m_items[i].write(stream))
+			return false;
+	}
+	if (!m_weapons[0].write(stream))
+		return false;
+	return m_visited.write(stream);
+}
+
+VA(0x00436180, 0x4a6)
+void t_adv_blacksmith_base::right_click(t_mouse_event const& event, t_adventure_frame* frame)
+{
+	std::string             text;
+	t_hero_keyword_replacer replacer;
+	t_artifact              artifact; // unused; Evidence: 0x004361ca constructs it
+	int                     player_number = get_map()->get_local_player_number();
+	int                     i;
+
+	if (get_information_level() >= 0)
+		m_visited[player_number] = true;
+	if (!m_visited[player_number])
+	{
+		text = get_text("name");
+		show_popup_text(text, event.screen_point);
+		return;
+	}
+	for (i = 0; i < k_potion_count; i++)
+		replacer.add_artifact(m_potions[i]);
+	for (i = 0; i < k_item_count; i++)
+		replacer.add_artifact(m_items[i]);
+	replacer.add_artifact(m_weapons[0]);
+	text = replacer(get_text("Help"));
+	show_popup_text(text, event.screen_point);
+}
+
+void t_adv_blacksmith_base::visit(t_hero* hero)
+{
+}
+
+VA(0x00436750, 0x9)
+float t_adv_blacksmith::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+{
+	return 0;
+}
+
+VA(0x00436760, 0xcc)
+t_adv_blacksmith::t_adv_blacksmith(std::string const& model_name)
+	: t_adv_blacksmith_base(model_name)
+{
+}
+
+static std::vector<t_artifact_type> get_potion_vector();
+
+VA(0x00436940, 0x6f4)
+void t_adv_blacksmith::create_items_list()
+{
+	DATA(0x00a4c7cc)
+	static t_artifact_type items[] = {
+		k_artifact_axe,        k_artifact_chainmail, k_artifact_crossbow,  k_artifact_leather_armor,
+		k_artifact_plate_mail, k_artifact_shield,    k_artifact_telescope,
+	};
+	DATA(0x00a4c7e8)
+	static t_artifact_type weapons[] = {
+		k_artifact_greatsword,
+		k_artifact_longbow,
+		k_artifact_longsword,
+		k_artifact_mages_staff,
+	};
+	static std::vector<t_artifact_type> potion_vector = get_potion_vector();
+	static std::vector<t_artifact_type> item_vector(items, items + sizeof(items) / sizeof(items[0]));
+	static std::vector<t_artifact_type> weapon_vector(weapons, weapons + sizeof(weapons) / sizeof(weapons[0]));
+
+	if (m_potions[0].get_icon() != k_artifact_none)
+		return;
+
+	t_artifact_set const& allowed = m_map->get_allowed_artifacts();
+	std::vector<bool>     used;
+	int                   count = 0;
+	int                   i;
+	int                   choice;
+
+	used.resize(potion_vector.size(), false);
+	for (i = 0; i < potion_vector.size(); i++)
+	{
+		if (allowed.test(potion_vector[i]))
+			count++;
+	}
+	for (i = 0; i < k_potion_count; i++)
+	{
+		do
+		{
+			choice = random(potion_vector.size());
+		} while (used[choice] || !allowed.test(potion_vector[choice]) && count > 0);
+		m_potions[i] = get_default_artifact(potion_vector[choice]);
+		used[choice] = true;
+		count--;
+	}
+	used.assign(item_vector.size(), false);
+	count = 0;
+	for (i = 0; i < item_vector.size(); i++)
+	{
+		if (allowed.test(item_vector[i]))
+			count++;
+	}
+	for (i = 0; i < k_item_count; i++)
+	{
+		do
+		{
+			choice = random(item_vector.size());
+		} while (used[choice] || !allowed.test(item_vector[choice]) && count > 0);
+		m_items[i] = get_default_artifact(item_vector[choice]);
+		used[choice] = true;
+		count--;
+	}
+	count = 0;
+	for (i = 0; i < weapon_vector.size(); i++)
+	{
+		if (allowed.test(weapon_vector[i]))
+			count++;
+	}
+	do
+	{
+		choice = random(weapon_vector.size());
+		// Retail bug: this looks up the item of that number, not the weapon.
+	} while (!allowed.test(item_vector[choice]) && count > 0);
+	m_weapons[0] = get_default_artifact(weapon_vector[choice]);
+}
+
+VA(0x00437070, 0x15a)
+static std::vector<t_artifact_type> get_potion_vector()
+{
+	std::vector<t_artifact_type> result;
+	t_artifact_type              artifact;
+
+	result.reserve(22);
+	for (artifact = static_cast<t_artifact_type>(0); artifact < k_artifact_type_count; enum_incr(artifact))
+	{
+		if (!is_cut(artifact) && get_slot(artifact) == k_artifact_slot_potion)
+			result.push_back(artifact);
+	}
+	return result;
+}
+
+VA(0x00437230, 0x1d4)
+t_adv_conservatory::t_adv_conservatory(std::string const& model_name)
+	: t_adv_blacksmith_base(model_name)
+{
+	if (get_installed_expansion() < 1)
+	{
+		ok_dialog(k_map_needs_addition, true);
+		throw t_adventure_map::t_read_failure_no_message();
+	}
+	m_allowed_spells.set();
+}
+
+VA(0x00437560, 0x85)
+bool t_adv_conservatory::read_from_map(std::streambuf& stream, t_progress_handler* handler)
+{
+	int version = get<unsigned short>(stream);
+
+	if (version < 0 || version > 1)
+		return false;
+	switch (version)
+	{
+		case 1:
+			if (!::read(stream, m_allowed_spells))
+				return false;
+			if (!::read(stream, m_required_spells))
+				return false;
+	}
+	return true;
+}
+
+// The first item and the weapon come in front of the other items, so that each row has one of a low level.
+VA(0x004375f0, 0x23d)
+void t_adv_conservatory::add_item(t_artifact*& item, t_spell spell)
+{
+	*item = get_parchment(spell);
+	item++;
+	if (item == m_potions + k_potion_count)
+		item = m_items;
+	else if (item == m_items + 1)
+		item = m_weapons;
+	else if (item == m_weapons + k_weapon_count)
+		item = m_items + 1;
+}
+
+VA(0x00437830, 0x34f)
+void t_adv_conservatory::create_items_list()
+{
+	int const k_level_count = 5;
+
+	DATA(0x009845a0)
+	static int const k_spell_counts[k_level_count] = {2, 2, 2, 2, 1};
+
+	std::bitset<k_spell_count> const& allowed_spells = get_map()->get_allowed_spells();
+	std::bitset<k_spell_count>        spells[k_level_count];
+	t_town_type                       alignment = static_cast<t_town_type>(get_major_subtype());
+	t_artifact*                       item;
+	t_spell                           spell;
+	int                               i;
+
+	for (i = 0; i < k_level_count; i++)
+		spells[i].reset();
+	for (spell = static_cast<t_spell>(0); spell < k_spell_count; enum_incr(spell))
+	{
+		if (get_spell_alignment(spell) == alignment && spell_is(spell, k_spell_property_teachable, false)
+		    && m_allowed_spells.test(spell))
+			spells[get_spell_level(spell) - 1].set(spell);
+	}
+	item = m_potions;
+	for (i = 0; i < k_level_count; i++)
+	{
+		std::bitset<k_spell_count> choices = spells[i] & allowed_spells;
+		int                        count = 0;
+
+		if (choices.count() < k_spell_counts[i])
+			choices = spells[i];
+
+		std::bitset<k_spell_count> required = spells[i] & m_required_spells;
+
+		if (required.count() > 0)
+		{
+			for (spell = static_cast<t_spell>(0); spell < k_spell_count; enum_incr(spell))
+			{
+				if (required.test(spell))
+				{
+					count++;
+					add_item(item, spell);
+					choices[spell] = false;
+				}
+			}
+		}
+
+		int remaining = choices.count();
+
+		while (count < k_spell_counts[i])
+		{
+			int number = random(remaining);
+
+			for (spell = static_cast<t_spell>(0); spell < k_spell_count; enum_incr(spell))
+			{
+				if (choices.test(spell) && number-- == 0)
+					break;
+			}
+			count++;
+			add_item(item, spell);
+			choices.reset(spell);
+			remaining--;
+		}
+	}
+}
+
+VA(0x00437b80, 0x244)
+t_adv_random_conservatory::t_adv_random_conservatory(std::string const& model_name)
+	: t_stationary_adventure_object(model_name), m_alignment(k_town_life), m_linkage_data(true)
+{
+	if (get_installed_expansion() < 2)
+	{
+		ok_dialog(k_map_needs_second_addition, true);
+		throw t_adventure_map::t_read_failure_no_message();
+	}
+	m_allowed_spells.set();
+}
+
+VA(0x00437ea0, 0xa4)
+bool t_adv_random_conservatory::read_from_map(std::streambuf& stream, t_progress_handler* handler)
+{
+	int version = get<unsigned short>(stream);
+
+	if (version < 0 || version > 2)
+		return false;
+	switch (version)
+	{
+		default:
+			m_linkage_data.reset();
+			break;
+		case 2:
+			if (!::read(stream, m_allowed_spells))
+				return false;
+			if (!::read(stream, m_required_spells))
+				return false;
+			// fall through
+		case 1:
+			if (!m_linkage_data.read_from_map(stream))
+				return false;
+	}
+	return true;
+}
+
+VA(0x00437f50, 0xe0)
+bool t_adv_random_conservatory::preplacement(t_adventure_map& map, int pass)
+{
+	if (t_stationary_adventure_object::preplacement(map, pass))
+		return true;
+	switch (m_linkage_data.get_link_alignment(map, pass))
+	{
+		case t_linkage_data::k_link_life:
+			m_alignment = k_town_life;
+			break;
+		case t_linkage_data::k_link_order:
+			m_alignment = k_town_order;
+			break;
+		case t_linkage_data::k_link_death:
+			m_alignment = k_town_death;
+			break;
+		case t_linkage_data::k_link_chaos:
+			m_alignment = k_town_chaos;
+			break;
+		case t_linkage_data::k_link_nature:
+			m_alignment = k_town_nature;
+			break;
+		case t_linkage_data::k_link_unknown:
+			return true;
+		default:
+			m_alignment = random(k_town_might);
+			break;
+	}
+	return false;
+}
+
+VA(0x00438030, 0x173)
+void t_adv_random_conservatory::place(t_adventure_map& map, t_adv_map_point const& point)
+{
+	DATA(0x00a4c7b8)
+	static char const* model_names[] = {
+		"mage_guilds.life", "mage_guilds.order", "mage_guilds.death", "mage_guilds.chaos", "mage_guilds.nature",
+	};
+
+	t_adv_conservatory* conservatory = new t_adv_conservatory(model_names[m_alignment]);
+
+	conservatory->set_allowed_spells(m_allowed_spells);
+	conservatory->set_required_spells(m_required_spells);
+	conservatory->place(map, point);
+}

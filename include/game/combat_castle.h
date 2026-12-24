@@ -29,4 +29,9 @@ private:
 	std::vector<t_combat_castle_item> m_items;
 };
 
+inline bool read(std::streambuf& stream, t_combat_castle& castle)
+{
+	return castle.read(stream);
+}
+
 #endif

@@ -39,6 +39,10 @@ public:
 	{
 		return m_text;
 	}
+	int          get_scroll_range() const
+	{
+		return m_scroll_range;
+	}
 	int          get_text_height() const;
 	virtual void on_size_change(t_screen_rect const& rect);
 	virtual void paint(t_paint_surface& surface);

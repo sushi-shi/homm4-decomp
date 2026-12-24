@@ -10,6 +10,7 @@
 #include "material.h"
 #include "player_color.h"
 #include "town_building.h"
+#include "town_type.h"
 
 class t_random_number_generator
 {
@@ -52,6 +53,10 @@ public:
 	t_material operator()(int minimum, t_material maximum)
 	{
 		return (t_material)((*this)() % (maximum - minimum + 1) + minimum);
+	}
+	t_town_type operator()(t_town_type count)
+	{
+		return (t_town_type)((*this)() % count);
 	}
 	t_hero_class operator()(t_hero_class count)
 	{

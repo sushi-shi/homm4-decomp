@@ -57,6 +57,15 @@ public:
 		virtual bool operator()(int object_id) const = 0;
 	};
 
+	class t_exclude_nothing_func : public t_abstract_exclude_func
+	{
+	public:
+		virtual bool operator()(int object_id) const
+		{
+			return false;
+		}
+	};
+
 	t_map_renderer(t_map_renderer_client& client, t_abstract_adventure_map const& adventure_map);
 	virtual ~t_map_renderer();
 
@@ -70,6 +79,11 @@ public:
 	                                  t_vector_set<t_visibility_point> const& visibility_points,
 	                                  t_vector_set<t_map_point_2d> const&     shroud_points);
 
+	// The object that is drawn at the point of the window, or -1.
+	int            adv_object_hit_test(t_screen_point const& point) const
+	{
+		return adv_object_hit_test_helper(point, t_exclude_nothing_func());
+	}
 	void           enable_animation(bool enable);
 	t_map_point_2d get_map_point(t_screen_point const& point) const;
 	int            get_team_view() const;

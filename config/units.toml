@@ -2029,3 +2029,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "quicksand"
 source = "src/game/quicksand.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "spell_displacement"
+source = "src/game/spell_displacement.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

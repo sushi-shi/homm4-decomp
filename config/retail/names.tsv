@@ -1309,6 +1309,12 @@ rva	kind	unit	name
 0x6c3ca0	data	single_use_object	_k_tile_size
 0x6c705c	data	sorted_clip_list	__Wios_init
 0x6c705d	data	sorted_clip_list	__Ios_init
+0x6c71b8	data	spell_displacement	_k_unknown_battlefield_size_4
+0x6c71c0	data	spell_displacement	_k_half_battlefield_cell
+0x6c71c8	data	spell_displacement	_k_unknown_battlefield_size_2
+0x6c71d0	data	spell_displacement	_k_unknown_battlefield_size_1
+0x6c71d8	data	spell_displacement	_k_battlefield_size
+0x6c71e0	data	spell_displacement	_k_tile_size
 0x6cedc0	data	stationary_adventure_object	_k_tile_size
 0x6cedc8	data	stationary_combat_object	__Wios_init
 0x6cedc9	data	stationary_combat_object	__Ios_init

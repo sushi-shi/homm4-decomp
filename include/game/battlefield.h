@@ -13,8 +13,10 @@
 #include <string>
 
 #include "ai_combat_data_cache.h"
+#include "animation.h"
 #include "battlefield_cell.h"
 #include "battlefield_size.h"
+#include "cached_ptr.h"
 #include "combat_action_message.h"
 #include "combat_actor_action.h"
 #include "combat_creature_list.h"
@@ -160,6 +162,10 @@ public:
 	                                                    t_screen_point const& point) const;
 	t_mouse_window*                     get_spell_cannot_cast_cursor() const;
 	t_mouse_window*                     get_spell_cursor() const;
+	t_cached_ptr<t_animation>           get_spell_cursor_animation() const
+	{
+		return m_spell_cursor_animation;
+	}
 	void                                select_target(t_combat_creature* target);
 	void                                select_targets(t_combat_creature_list const& targets);
 	void                                add_action(t_handler action, bool unknown);
@@ -424,7 +430,9 @@ private:
 	t_combat_escape_data const*                   m_escape_data;
 	unsigned char                                 m_unknown_474[0x4e0 - 0x474];
 	t_counted_ptr<t_combat_spell>                 m_spell; // that the player casts now
-	unsigned char                                 m_unknown_4e4[0x500 - 0x4e4];
+	unsigned char                                 m_unknown_4e4[0x4f0 - 0x4e4];
+	t_cached_ptr<t_animation>                     m_spell_cursor_animation;
+	unsigned char                                 m_unknown_4f8[0x500 - 0x4f8];
 	t_combat_state                                m_state;
 	unsigned char                                 m_unknown_504[0x524 - 0x504];
 	t_battlefield_window*                         m_window; // 0 if the player does not watch

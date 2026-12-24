@@ -3843,7 +3843,13 @@ bool t_adventure_map::read_events(std::streambuf& stream, int version)
 	{
 		t_counted_ptr<t_global_timed_event> event = new t_global_timed_event;
 
-		if (!(version < 8 ? read_old_timed_event(stream, version, *event) : event->read(stream, script_version)))
+		bool success;
+
+		if (version < 8)
+			success = read_old_timed_event(stream, version, *event);
+		else
+			success = event->read(stream, script_version);
+		if (!success)
 			return false;
 		timed_events.push_back(event);
 		count--;
@@ -3869,7 +3875,7 @@ bool t_adventure_map::read_events(std::streambuf& stream, int version)
 
 			t_counted_ptr<t_abstract_script_action> script = t_abstract_script_action::reconstruct(stream, version);
 
-			if (!script)
+			if (script.get() == 0)
 				return false;
 			if (is_continuous)
 			{
@@ -4170,64 +4176,56 @@ bool t_adventure_map::is_permanently_blocked(t_adv_map_point const& point) const
 VA(0x004de5e0, 0x314)
 bool t_adventure_map::can_place_new_boat(t_adv_map_point const& point, bool ignore_objects) const
 {
-	static t_map_point_2d const* offsets = get_direction_offsets();
 	bool                         has_land = false;
+	static t_map_point_2d const* offsets = get_direction_offsets();
 
-	if (!is_valid(point))
-		return false;
-	if (get_adv_tile(point).is_land())
+	if (!is_valid(point) || is_land(point))
 		return false;
 	if (point.on_bridge)
 		return false;
-	if (ignore_objects)
+	if (ignore_objects ? is_permanently_blocked(point) : is_blocked(point))
+		return false;
+	if (!ignore_objects)
 	{
-		if (is_permanently_blocked(point))
-			return false;
-	}
-	else
-	{
-		if (get_adv_tile(point).is_blocked(false))
-			return false;
-
 		t_adventure_tile const& tile = get_adv_tile(point);
+		int const*              i = tile.triggers_begin(false);
 
-		for (int const* i = tile.triggers_begin(false); i != tile.triggers_end(false); i++)
+		while (i != tile.triggers_end(false))
 		{
 			if (get_adv_object(*i).is_actor())
 				return false;
+			i++;
 		}
 	}
 
-	bool blocked[k_direction_count];
-	int  direction;
+	bool        blocked[k_direction_count];
+	t_direction direction;
 
-	for (direction = 0; direction < k_direction_count; direction++)
+	for (direction = k_direction_northeast; direction < k_direction_count; enum_incr(direction))
 	{
 		t_adv_map_point neighbor = point + offsets[direction];
 
 		if (!is_valid(neighbor))
 			blocked[direction] = true;
-		if (get_adv_tile(neighbor).is_land())
+		if (is_land(neighbor))
 		{
 			blocked[direction] = true;
 			has_land = true;
 		}
-		else if (ignore_objects)
-			blocked[direction] = is_permanently_blocked(neighbor);
 		else
-			blocked[direction] = is_blocked(neighbor);
+			blocked[direction] = ignore_objects ? is_permanently_blocked(neighbor) : is_blocked(neighbor);
 	}
 	if (!has_land)
 		return false;
-	for (direction = 0; direction < k_direction_count; direction += 2)
+	for (direction = k_direction_northeast; direction < k_direction_count; enum_incr(direction, 2))
 	{
 		if (blocked[direction])
 		{
-			blocked[(direction + 1) & 7] = true;
-			blocked[(direction - 1) & 7] = true;
+			blocked[clockwise(direction, 1)] = true;
+			blocked[counter_clockwise(direction, 1)] = true;
 		}
 	}
-	for (direction = 0; direction < k_direction_count; direction++)
+	for (direction = k_direction_northeast; direction < k_direction_count; enum_incr(direction))
 	{
 		if (!blocked[direction])
 			return true;
@@ -4458,6 +4456,8 @@ bool t_adventure_map::read_obelisk_data(std::streambuf& stream, int version)
 {
 	for (int color = 0; color < k_obelisk_color_count; color++)
 	{
+		std::list<t_obelisk_marker>& markers = m_obelisk_markers[color];
+
 		if (version >= 9)
 		{
 			int count = get<int>(stream);
@@ -4465,7 +4465,10 @@ bool t_adventure_map::read_obelisk_data(std::streambuf& stream, int version)
 			while (count != 0)
 			{
 				count--;
-				if (!m_obelisk_markers[color].insert(m_obelisk_markers[color].end(), t_obelisk_marker())->read(stream))
+
+				std::list<t_obelisk_marker>::iterator i = markers.insert(markers.end(), t_obelisk_marker());
+
+				if (!i->read(stream))
 					return false;
 			}
 		}
@@ -4719,8 +4722,8 @@ void t_adventure_map::remove_visibility(int team, t_level_map_point_2d const& po
 	t_map_point_2d center = point * 2 + size;
 	t_map_rect_2d  rect = get_visibility_rect(center, scouting_range, get_size());
 
-	t_map_segment_overlay<t_tile_visibility_data> overlay(rect, false);
-	int                                           player_count = m_players.size();
+	t_map_segment_overlay<t_tile_visibility_data> overlay(rect, t_tile_visibility_data(false));
+	int                                           player_count = get_player_count();
 
 	for (int i = 0; i < player_count; i++)
 	{
@@ -4730,20 +4733,19 @@ void t_adventure_map::remove_visibility(int team, t_level_map_point_2d const& po
 			player.mark_visibility(point.level, overlay);
 	}
 
-	t_level_map_point_2d position;
+	t_level_map_point_2d position(0, 0, point.level);
 
-	position.level = point.level;
-	for (position.row = rect.top(); position.row < rect.bottom(); position.row++)
+	for (position.row = rect.top_left.row; position.row < rect.bottom_right.row; position.row++)
 	{
 		int start = get_row_start(position.row);
 
-		if (start < rect.left())
-			start = rect.left();
+		if (start < rect.top_left.column)
+			start = rect.top_left.column;
 
 		int end = get_row_end(position.row);
 
-		if (end > rect.right())
-			end = rect.right();
+		if (end > rect.bottom_right.column)
+			end = rect.bottom_right.column;
 
 		for (position.column = start; position.column < end; position.column++)
 		{
@@ -4824,27 +4826,29 @@ void t_adventure_map::increase_visibility(int team, t_level_map_point_2d const& 
 		return;
 
 	// In halves of a cell.
-	t_map_point_2d       center = point * 2 + size;
 	int                  square_radius = square(scouting_range) * 4;
+	t_map_point_2d       center = point * 2 + size;
 	t_map_rect_2d        rect = get_visibility_rect(center, scouting_range, get_size());
-	t_level_map_point_2d position;
+	t_level_map_point_2d position(0, 0, point.level);
 
-	position.level = point.level;
-	for (position.row = rect.top(); position.row < rect.bottom(); position.row++)
+	for (position.row = rect.top_left.row; position.row < rect.bottom_right.row; position.row++)
 	{
 		int start = get_row_start(position.row);
 
-		if (start < rect.left())
-			start = rect.left();
+		if (start < rect.top_left.column)
+			start = rect.top_left.column;
 
 		int end = get_row_end(position.row);
 
-		if (end > rect.right())
-			end = rect.right();
+		if (end > rect.bottom_right.column)
+			end = rect.bottom_right.column;
 
 		for (position.column = start; position.column < end; position.column++)
 		{
-			if (square(position.row * 2 - center.row + 1) + square(position.column * 2 - center.column + 1) <= square_radius)
+			int row = position.row * 2 - center.row + 1;
+			int column = position.column * 2 - center.column + 1;
+
+			if (row * row + column * column <= square_radius)
 				do_increase_visibility(get_tile(position), position, team, visibility, anti_stealth, type, changes);
 		}
 	}
@@ -4866,17 +4870,17 @@ void t_adventure_map::increase_visibility(int team, t_level_map_point_2d const& 
 		rect.bottom_right.row = map_size;
 	if (rect.bottom_right.column > map_size)
 		rect.bottom_right.column = map_size;
-	for (position.row = rect.top(); position.row < rect.bottom(); position.row++)
+	for (position.row = rect.top_left.row; position.row < rect.bottom_right.row; position.row++)
 	{
 		int start = get_row_start(position.row);
 
-		if (start < rect.left())
-			start = rect.left();
+		if (start < rect.top_left.column)
+			start = rect.top_left.column;
 
 		int end = get_row_end(position.row);
 
-		if (end > rect.right())
-			end = rect.right();
+		if (end > rect.bottom_right.column)
+			end = rect.bottom_right.column;
 
 		for (position.column = start; position.column < end; position.column++)
 			do_increase_visibility(get_tile(position), position, team, visibility, anti_stealth, type, changes);
@@ -5234,7 +5238,10 @@ t_counted_ptr<t_adventure_map> t_adventure_map::create_replay_map(t_progress_han
 	map->rollback_replay_events(m_current_player);
 	map->use_replay_shroud();
 	map->set_is_replay_map(true);
-	for (std::list<t_counted_ptr<t_army> >::iterator army = m_armies.begin(); army != m_armies.end(); army++)
+
+	std::list<t_counted_ptr<t_army> >::iterator army;
+
+	for (army = m_armies.begin(); army != m_armies.end(); army++)
 		(*army)->update_state();
 	return map;
 }
@@ -5362,8 +5369,8 @@ bool t_adventure_map::record_remove_event(t_adventure_object* object)
 		event = new t_adventure_event_remove(object, position);
 	else
 	{
-		t_counted_ptr<t_memory_buffer_counted> const& state
-			= m_object_caches->get_memory_cache(object)->get_data_buffer();
+		t_adventure_object_memory_cache*              cache = m_object_caches->get_memory_cache(object);
+		t_counted_ptr<t_memory_buffer_counted> const& state = cache->get_data_buffer();
 
 		if (!state)
 			return false;
@@ -5551,19 +5558,23 @@ void t_adventure_map::update_event_buffer()
 			first_tick = (*i)->get_last_event_tick();
 	}
 
-	std::list<t_counted_ptr<t_adventure_event_base> >::iterator event = m_events.begin();
-	std::list<t_counted_ptr<t_adventure_event_base> >::iterator first = event;
+	std::list<t_counted_ptr<t_adventure_event_base> >::iterator event;
+	std::list<t_counted_ptr<t_adventure_event_base> >::iterator first = m_events.begin();
+
+	event = first;
+
 	std::list<t_counted_ptr<t_adventure_event_base> >::iterator last = m_events.end();
 
 	if (event != m_events.end() && (*event)->get_event_tick() >= first_tick)
 		return;
-	for (; event != m_events.end(); event++)
+	while (event != m_events.end())
 	{
 		if ((*event)->get_event_tick() >= first_tick)
 		{
 			last = event;
 			break;
 		}
+		event++;
 	}
 	m_events.erase(first, last);
 }
@@ -5919,10 +5930,14 @@ int t_adventure_map::get_next_player() const
 {
 	int number = m_current_player;
 
-	do
+	while (true)
 	{
 		number = (number + 1) % m_players.size();
-	} while (m_players[number]->is_eliminated() && number != m_current_player);
+		if (!m_players[number]->is_eliminated())
+			break;
+		if (number == m_current_player)
+			break;
+	}
 	return number;
 }
 
@@ -5960,7 +5975,7 @@ void t_adventure_map::process_day_end(t_adventure_frame* frame)
 	frame->net_send_hold_updates(true);
 	process_new_day();
 	frame->net_send_hold_updates(false);
-	frame->set_day(m_day);
+	frame->set_day(get_day());
 	decrement_victory_timer();
 }
 

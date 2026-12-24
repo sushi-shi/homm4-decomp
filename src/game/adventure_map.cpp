@@ -106,6 +106,9 @@ inline int square(int const& value)
 	return value * value;
 }
 
+DATA(0x00a99350)
+extern t_external_string const k_text_password_incorrect("password_incorrect_message");
+
 namespace
 {
 	unsigned int const k_first_global_id = 1;
@@ -115,9 +118,6 @@ namespace
 	int const k_map_progress = 500000; // each of the big parts of the map counts as much as this many bytes
 	int const k_object_progress = 50000; // the same for all objects of a saved game
 	int const k_progress_per_object = 10;
-
-	DATA(0x00a99350)
-	t_external_string const k_text_password_incorrect("password_incorrect_message");
 
 	// To the cell on the other side of each of the two edges that a tile counts for itself.
 	DATA(0x00a99340)
@@ -2995,6 +2995,8 @@ void t_adventure_map::process_new_day()
 		if (!m_players[i]->is_computer())
 			team_is_human[m_players[i]->get_team()] = true;
 	}
+	// Retail bug: the "!" stands inside the brackets. Team 0 looks at team 1, and every other team looks at team 0, so the
+	// computer players get the income of a difficulty if that team has a human player, not if their own team has none.
 	for (i = 0; i < m_players.size(); i++)
 	{
 		if (team_is_human[!m_players[i]->get_team()])

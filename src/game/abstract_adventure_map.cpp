@@ -94,9 +94,7 @@ namespace
 
 	t_object_info& t_object_info_array::get(int index)
 	{
-		assert(index >= 0 && index < m_count);
-
-		t_obj_info_vector_ptr_vector_ptr& level_1 = (*m_infos)[index >> k_level_1_shift];
+			t_obj_info_vector_ptr_vector_ptr& level_1 = (*m_infos)[index >> k_level_1_shift];
 
 		index &= k_level_1_mask;
 
@@ -109,9 +107,7 @@ namespace
 	VA(0x00404dc0, 0x30)
 	t_object_info const& t_object_info_array::get(int index) const
 	{
-		assert(index >= 0 && index < m_count);
-
-		t_obj_info_vector_ptr_vector_ptr const& level_1 = (*m_infos)[index >> k_level_1_shift];
+			t_obj_info_vector_ptr_vector_ptr const& level_1 = (*m_infos)[index >> k_level_1_shift];
 
 		index &= k_level_1_mask;
 
@@ -216,16 +212,21 @@ namespace
 		assert(cell.x >= 0);
 		assert(cell.y >= 0);
 
-		return (*(*m_blocks)[offset.y + offset.x])[cell.y][cell.x];
+		t_block& block = *(*m_blocks)[offset.y + offset.x];
+
+		return block[cell.y][cell.x];
 	}
 
 	t_adventure_map_view_cell const& t_adventure_map_view_cell_grid::get(t_screen_point const& point) const
 	{
 		t_screen_point offset = point - m_top_left;
 
-		assert(offset.x >= 0 && offset.y >= 0);
-		return (*(*m_blocks)[offset.y / k_block_size * m_width + offset.x / k_block_size])[offset.y % k_block_size]
-		                                                                                  [offset.x % k_block_size];
+		assert(offset.x < m_width * k_block_size);
+		assert(offset.y < m_blocks->size() / m_width * k_block_size);
+
+		t_block const& block = *(*m_blocks)[offset.y / k_block_size * m_width + offset.x / k_block_size];
+
+		return block[offset.y % k_block_size][offset.x % k_block_size];
 	}
 
 	int compute_vertex_light_helper(int left_height, int height, int right_height)
@@ -256,9 +257,11 @@ namespace
 	};
 
 	template <class t_test>
-	inline bool is_under_fog_of_war_helper(t_abstract_adventure_map const& adventure_map, int team,
+	inline bool is_under_fog_of_war_helper(t_abstract_adventure_map const& adventure_map, int team_num,
 	                                       t_level_map_point_2d const& point, t_map_point_2d const& size, t_test test)
 	{
+		assert(team_num >= 0);
+
 		int first_row = 0;
 
 		if (point.row > first_row)
@@ -286,7 +289,7 @@ namespace
 			{
 				t_abstract_adventure_tile const& tile = adventure_map.get_tile(t_level_map_point_2d(cell, point.level));
 
-				if (test(tile.get_visibility(team)))
+				if (test(tile.get_visibility(team_num)))
 					return false;
 			}
 		}
@@ -317,13 +320,14 @@ int const* t_adventure_map_view_cell::shadow_insert(int object_id)
 	std::vector<int> const&          shadows = *m_shadows.get_const();
 	std::vector<int>::const_iterator position = std::lower_bound(shadows.begin(), shadows.end(), object_id);
 
-	if (position != shadows.end() && *position == object_id)
-		return position;
+	if (position == shadows.end() || *position != object_id)
+	{
+		int               index = position - shadows.begin();
+		std::vector<int>& new_shadows = *m_shadows;
 
-	int               index = position - shadows.begin();
-	std::vector<int>& new_shadows = *m_shadows;
-
-	return new_shadows.insert(new_shadows.begin() + index, object_id);
+		position = new_shadows.insert(new_shadows.begin() + index, object_id);
+	}
+	return position;
 }
 
 // Which sides and corners of the tile the other terrain reaches into.
@@ -372,13 +376,13 @@ void t_adventure_map_view_cell::shadow_erase(int object_id)
 	std::vector<int> const&          shadows = *m_shadows.get_const();
 	std::vector<int>::const_iterator position = std::lower_bound(shadows.begin(), shadows.end(), object_id);
 
-	if (position == shadows.end() || *position != object_id)
-		return;
+	if (position != shadows.end() && *position == object_id)
+	{
+		int               index = position - shadows.begin();
+		std::vector<int>& new_shadows = *m_shadows;
 
-	int               index = position - shadows.begin();
-	std::vector<int>& new_shadows = *m_shadows;
-
-	new_shadows.erase(new_shadows.begin() + index);
+		new_shadows.erase(new_shadows.begin() + index);
+	}
 }
 
 class t_abstract_adventure_map::t_impl
@@ -588,12 +592,13 @@ t_abstract_adventure_map::apply_height_map(int level, std::map<t_map_point_2d, i
 VA(0x00405bb0, 0x2a9)
 void t_abstract_adventure_map::apply_height_map(t_isometric_vertex_map<int> const& heights)
 {
-	int                  num_levels = get_num_levels();
-	int                  size = get_size();
-	t_level_map_point_2d point;
+	int num_levels = get_num_levels();
+	int size = get_size();
 
 	assert(heights.get_levels() == num_levels);
 	assert(heights.get_size() == size + 1);
+
+	t_level_map_point_2d point;
 
 	for (point.level = 0; point.level < num_levels; point.level++)
 	{
@@ -602,7 +607,10 @@ void t_abstract_adventure_map::apply_height_map(t_isometric_vertex_map<int> cons
 			int row_end = get_vertex_row_end(point.row);
 
 			for (point.column = get_vertex_row_start(point.row); point.column < row_end; point.column++)
+			{
+				assert(heights.is_valid(point));
 				get_tile_vertex(point).set_height(heights.get(point));
+			}
 		}
 	}
 	for (point.level = 0; point.level < num_levels; point.level++)
@@ -629,11 +637,12 @@ void t_abstract_adventure_map::apply_height_map(t_isometric_vertex_map<int> cons
 		int                          old_height = get_object_height(object_id);
 		int                          height = compute_height(object, object_pos);
 
-		if (height == old_height)
-			continue;
-		unstamp_object_image(object_id);
-		impl.m_object_infos[object_id].height = height;
-		stamp_object_image(object_id);
+		if (height != old_height)
+		{
+			unstamp_object_image(object_id);
+			impl.m_object_infos[object_id].height = height;
+			stamp_object_image(object_id);
+		}
 	}
 }
 
@@ -789,8 +798,12 @@ void t_abstract_adventure_map::stamp_object(int object_id)
 	{
 		for (point.row = object_pos.row; point.row < object_pos.row + size.row; point.row++)
 		{
-			if (is_valid(point))
-				get_tile(t_level_map_point_2d(point, object_pos.level)).add_intersecting_object_id(object_id);
+			if (!is_valid(point))
+				continue;
+
+			t_abstract_adventure_tile& tile = get_tile(t_level_map_point_2d(point, object_pos.level));
+
+			tile.add_intersecting_object_id(object_id);
 		}
 	}
 	stamp_object_image(object_id);
@@ -810,8 +823,12 @@ void t_abstract_adventure_map::unstamp_object(int object_id)
 	{
 		for (point.row = object_pos.row; point.row < object_pos.row + size.row; point.row++)
 		{
-			if (is_valid(point))
-				get_tile(t_level_map_point_2d(point, object_pos.level)).remove_intersecting_object_id(object_id);
+			if (!is_valid(point))
+				continue;
+
+			t_abstract_adventure_tile& tile = get_tile(t_level_map_point_2d(point, object_pos.level));
+
+			tile.remove_intersecting_object_id(object_id);
 		}
 	}
 }
@@ -873,10 +890,9 @@ t_screen_rect t_abstract_adventure_map::compute_object_extent(int object_id) con
 
 	point.y -= get_object_height(object_id);
 
-	t_screen_point               view_size = get_view_size();
-	t_abstract_adv_object const& object = get_const_object(object_id);
+	t_screen_point view_size = get_view_size();
 
-	return intersection(object.get_rect() + point, t_screen_rect(0, -k_max_tile_height, view_size.x, view_size.y));
+	return intersection(get_object(object_id).get_rect() + point, t_screen_rect(0, -k_max_tile_height, view_size.x, view_size.y));
 }
 
 t_screen_rect t_abstract_adventure_map::compute_object_shadow_extent(int object_id) const
@@ -885,10 +901,9 @@ t_screen_rect t_abstract_adventure_map::compute_object_shadow_extent(int object_
 
 	point.y -= get_object_height(object_id);
 
-	t_screen_point               view_size = get_view_size();
-	t_abstract_adv_object const& object = get_const_object(object_id);
+	t_screen_point view_size = get_view_size();
 
-	return intersection(object.get_shadow_rect() + point, t_screen_rect(0, -k_max_tile_height, view_size.x, view_size.y));
+	return intersection(get_object(object_id).get_shadow_rect() + point, t_screen_rect(0, -k_max_tile_height, view_size.x, view_size.y));
 }
 
 VA(0x00406890, 0x11e)
@@ -1047,11 +1062,10 @@ void t_abstract_adventure_map::stamp_object_image(int object_id)
 
 						t_map_point_2d other_pos = get_object_pos(other_id);
 						int            other_depth
-						    = other.get_subimage_depth_offset(other_subimage) - other_pos.column - other_pos.row;
+						    = -(other_pos.row + other_pos.column) + other.get_subimage_depth_offset(other_subimage);
 
-						if (subimage_depth < other_depth)
-							break;
-						if (subimage_depth == other_depth && placement_num > get_object_placement_num(other_id))
+						if (subimage_depth < other_depth
+						    || (subimage_depth == other_depth && placement_num > get_object_placement_num(other_id)))
 							break;
 						position--;
 					}
@@ -1128,7 +1142,7 @@ int t_abstract_adventure_map::compute_height(t_abstract_adv_object const& object
 		static std::vector<unsigned char> vertex_is_used;
 
 		vertex_is_used.resize((size.row + 1) * (size.column + 1));
-		std::fill(vertex_is_used.begin(), vertex_is_used.end(), 0);
+		std::fill(vertex_is_used.begin(), vertex_is_used.end(), static_cast<unsigned char>(0));
 
 		std::vector<unsigned char>::iterator row_vertex = vertex_is_used.begin();
 		t_map_point_2d                       cell;
@@ -1201,7 +1215,7 @@ bool is_under_fog_of_war(t_abstract_adventure_map const& adventure_map, int team
 		return false;
 
 	t_level_map_point_2d point = adventure_map.get_object_pos(object_id);
-	t_map_point_2d       size = adventure_map.get_const_object(object_id).get_footprint().get_size();
+	t_map_point_2d       size = adventure_map.get_object(object_id).get_footprint().get_size();
 
 	return is_under_fog_of_war_helper(adventure_map, team, point, size, t_test_visible());
 }
@@ -1220,7 +1234,7 @@ bool is_under_shroud(t_abstract_adventure_map const& adventure_map, int team, in
 		return false;
 
 	t_level_map_point_2d point = adventure_map.get_object_pos(object_id);
-	t_map_point_2d       size = adventure_map.get_const_object(object_id).get_footprint().get_size();
+	t_map_point_2d       size = adventure_map.get_object(object_id).get_footprint().get_size();
 
 	return is_under_fog_of_war_helper(adventure_map, team, point, size, t_test_explored());
 }

@@ -456,7 +456,7 @@ public:
 
 		if (result == m_global_ids.end())
 			return 0;
-		return result->second.get();
+		return result->second;
 	}
 	int get_new_caravan_id()
 	{

@@ -363,6 +363,8 @@ VA(0x0042f6c0, 0x26e)
 t_adv_artifact::t_adv_artifact(t_artifact_type type)
 	: t_stationary_adventure_object(get_artifact_model_name(type))
 {
+	t_adv_object_model const& model = get_model(); // not used; Evidence: 0x0042f88f calls it, as in t_material_pile
+
 	m_artifact = get_default_artifact(type);
 }
 
@@ -379,7 +381,8 @@ void t_adv_artifact::activate_trigger(t_army* army, t_adv_map_point const& point
 		std::string                   name = m_artifact.get_name(false); // not used
 		t_adventure_map&              map = *get_map();
 		t_adventure_map_window*       window = frame->get_map_window();
-		t_screen_point                map_point = get_screen_point(map, *this, t_level_map_point_2d(get_position()));
+		t_level_map_point_2d          position = get_position();
+		t_screen_point                map_point = get_screen_point(map, *this, position);
 		t_screen_point                screen_point = map_point - window->get_view_pos();
 		t_cached_ptr<t_bitmap_layer>  icon = get_icon(m_artifact.get_icon()); // not used
 		t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(frame);
@@ -420,6 +423,8 @@ void t_adv_artifact::right_click(t_mouse_event const& event, t_adventure_frame* 
 	std::string text;
 
 	text = format_string("%s: %s", m_artifact.get_name(false).c_str(), m_artifact.get_help_text().c_str());
+	if (text.empty())
+		return;
 	show_popup_text(text, event.screen_point);
 }
 

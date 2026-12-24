@@ -2076,6 +2076,8 @@ rva	kind	unit	name
 0x5966bc	data	-	??_7t_town_window@@6Bt_adventure_frame_listener@@@
 0x5966d8	data	-	??_7t_town_window@@6Bt_network_message_processor@@@
 0x5966e4	data	-	??_7t_town_window@@6Bt_window@@@
+0x596874	data	transition_calculator	??_8t_impl@t_transition_calculator@@7B?$t_calculator_base@Ut_road_transition_traits@?%C:\Work\game\transition_calculator.cpp62883336@@@?%C:\Work\game\transition_calculator.cpp62883336@@@
+0x59687c	data	transition_calculator	??_8t_impl@t_transition_calculator@@7B?$t_calculator_base@Ut_terrain_transition_traits@?%C:\Work\game\transition_calculator.cpp62883336@@@?%C:\Work\game\transition_calculator.cpp62883336@@@
 0x59691c	data	transition_calculator	??_8t_impl@t_shroud_transition_calculator@@7B@
 0x597d2c	data	-	??_7t_turn_duration_timer@@6Bt_counted_object@@@
 0x597d34	data	-	??_7t_turn_duration_timer@@6Bt_idle_processor@@@
@@ -3429,6 +3431,8 @@ rva	kind	unit	name
 0x6d354c	data	-	?id@?$codecvt@DDH@std@@2V0locale@2@A
 0x6d3558	data	-	?id@?$numpunct@D@std@@2V0locale@2@A
 0x6d355c	data	-	?id@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@2V0locale@2@A
+0x6d3a78	data	transition_calculator	?types@?1??get_evaluation_type_count@t_terrain_transition_traits@?%C:\Work\game\transition_calculator.cpp62883336@@SAHXZ@4ABV?$vector@Vt_full_terrain_type@@V?$allocator@Vt_full_terrain_type@@@std@@@std@@B
+0x6d3a80	data	transition_calculator	?types@?1??get_evaluation_type@t_terrain_transition_traits@?%C:\Work\game\transition_calculator.cpp62883336@@SA?AVt_full_terrain_type@@H@Z@4ABV?$vector@Vt_full_terrain_type@@V?$allocator@Vt_full_terrain_type@@@std@@@std@@B
 0x6d3a84	data	terrain	??_B?1??get_rock_terrain_type_properties@?%C:\Work\game\terrain.cpp1032423120@@YAABUt_terrain_type_properties_base@1@W4t_rock_terrain_type@@@Z@51
 0x6d3a85	data	terrain	??_B?1??get_road_type_properties@?%C:\Work\game\terrain.cpp1032423120@@YAABUt_terrain_type_properties_base@1@W4t_road_type@@@Z@51
 0x6d3a86	data	terrain	??_B?1??get_terrain_type_properties@?%C:\Work\game\terrain.cpp1032423120@@YAABUt_terrain_type_properties@1@W4t_terrain_type@@@Z@51

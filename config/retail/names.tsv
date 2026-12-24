@@ -257,6 +257,8 @@ rva	kind	unit	name
 0x6bdc29	data	high_scores	__Ios_init
 0x6bdcf8	data	-	??_B?1???g_default_body_ref@?$t_copy_on_write_ptr@V?$vector@Ut_isometric_map_row_data@@$E@@9@51
 0x6bde50	data	-	_k_tile_size
+0x6bf898	data	metatile_texture	_k_metatile_size
+0x6bf8a0	data	metatile_texture	_k_tile_size
 0x6c16f8	data	-	?random@@3Vt_random_number_generator@@A
 0x6c35ec	data	-	?_Nilrefs@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_action_type@@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_action_type@@Ut_string_insensitive_less@@V?$allocator@W4t_script_action_type@@@2@@2@Ut_string_insensitive_less@@V?$allocator@W4t_script_action_type@@@2@@std@@1IA
 0x6c35f0	data	-	?_Nil@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_action_type@@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_action_type@@Ut_string_insensitive_less@@V?$allocator@W4t_script_action_type@@@2@@2@Ut_string_insensitive_less@@V?$allocator@W4t_script_action_type@@@2@@std@@1PAU_Node@12@A

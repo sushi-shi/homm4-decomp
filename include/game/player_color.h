@@ -14,8 +14,7 @@ enum t_player_color
 	k_player_purple,
 	k_player_teal,
 	k_player_color_count,
-	k_player_gray = k_player_color_count, // of what no player owns
-	k_player_neutral = k_player_gray
+	k_player_gray = k_player_color_count // of what no player owns
 };
 
 // The word for a picture, also for the gray of no player.

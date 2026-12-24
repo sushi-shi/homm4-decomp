@@ -65,6 +65,7 @@ public:
 	{
 	}
 
+	t_screen_point                     get_dialog_bottom(t_level_map_point_2d const& point) const; // for a visitor at the point
 	int                                get_major_subtype() const;
 	int                                get_minor_subtype() const;
 	std::string                        get_text(std::string const& key) const; // from the table of the kind of object
@@ -89,7 +90,7 @@ public:
 		: t_stationary_adventure_object(model_name)
 	{
 		m_owner_number = -1;
-		m_initial_color = k_player_neutral;
+		m_initial_color = k_player_gray;
 		m_scouting_range = 0;
 	}
 

@@ -113,7 +113,7 @@ void t_army::init()
 	m_partial_movement = 0;
 	m_owner_number = -1;
 	m_boat_type = k_town_none;
-	m_initial_color = k_player_neutral;
+	m_initial_color = k_player_gray;
 	m_is_graveyard = false;
 	m_in_owner_army_list = false;
 	m_in_owner_graveyard_list = false;
@@ -646,7 +646,7 @@ bool t_army::read(std::streambuf& stream, int version)
 {
 	if (!t_actor::read(stream, version))
 		return false;
-	m_initial_color = k_player_neutral;
+	m_initial_color = k_player_gray;
 	m_owner_number = get<char>(stream);
 	if (version < 2)
 		m_boat_type = k_town_none;
@@ -728,7 +728,7 @@ bool t_army::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 			return false;
 	}
 	else
-		m_initial_color = k_player_neutral;
+		m_initial_color = k_player_gray;
 	m_owner_number = -1;
 	if (version >= 3)
 	{
@@ -746,7 +746,7 @@ bool t_army::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 	{
 		if (version >= 5 && get<char>(stream) == 0)
 		{
-			if (m_initial_color == k_player_neutral)
+			if (m_initial_color == k_player_gray)
 			{
 				set_patrol_type(k_patrol_radius);
 				set_patrol_radius(3);
@@ -866,10 +866,10 @@ void t_army::initialize(t_adventure_map& map)
 
 	t_float_object float_object(this);
 
-	if (m_owner_number < 0 && m_initial_color != k_player_neutral)
+	if (m_owner_number < 0 && m_initial_color != k_player_gray)
 	{
 		m_owner_number = map.get_or_add_player_number(m_initial_color);
-		m_initial_color = k_player_neutral;
+		m_initial_color = k_player_gray;
 
 		t_player* owner = get_owner();
 
@@ -914,7 +914,7 @@ void t_army::set_owner(int player_number)
 		m_owner_number = player_number;
 
 		t_player*      owner = get_owner();
-		t_player_color color = owner != 0 ? owner->get_color() : k_player_neutral;
+		t_player_color color = owner != 0 ? owner->get_color() : k_player_gray;
 
 		add_to_owner_lists();
 		{
@@ -1635,6 +1635,8 @@ namespace
 template <class t_event>
 bool read_events(std::streambuf& stream, int version, int script_version, std::vector<t_counted_ptr<t_event> >& events)
 {
+	assert(version >= 4);
+
 	int                                  count = get<unsigned short>(stream);
 	std::vector<t_counted_ptr<t_event> > new_events;
 

@@ -11,6 +11,7 @@
 
 class t_adventure_map;
 class t_adventure_map_window;
+class t_adventure_object;
 class t_army;
 class t_town;
 class t_button;
@@ -26,6 +27,7 @@ class t_adventure_frame : public t_window, public t_idle_processor
 {
 public:
 	void                    do_town_dialog(t_town* town, t_army* army);
+	t_army*                 create_army(t_adventure_object* source, t_army* army, t_army* old_army); // puts it next to the source
 	void                    do_quit(t_button* button);
 	void                    game_over(t_game_over_result result, int team, bool unknown);
 	void                    destroy_army(t_counted_ptr<t_army> army);

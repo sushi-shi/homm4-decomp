@@ -6,7 +6,7 @@
 
 #include <string>
 
-#include "abstract_cache.h"
+#include "cached_ptr.h"
 #include "bitmap_group.h"
 #include "bitmap_layer.h"
 

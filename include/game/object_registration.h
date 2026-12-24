@@ -30,16 +30,7 @@ public:
 	}
 };
 
-class t_object_registration_base
-{
-public:
-	t_object_registration_base(t_adv_object_type type, t_object_factory_base const* factory);
-	t_object_registration_base(t_adv_object_type type, int major_subtype, t_object_factory_base const* factory);
-	t_object_registration_base(t_adv_object_type type, int major_subtype, int minor_subtype,
-	                           t_object_factory_base const* factory);
-};
-
-// For an object whose constructor also takes the type.
+// For the classes whose constructor wants the type too, because the subtype decides about more than the picture.
 template <class t_object>
 class t_object_factory_with_type : public t_object_factory_base
 {
@@ -49,6 +40,15 @@ public:
 	{
 		return new t_object(model_name, type);
 	}
+};
+
+class t_object_registration_base
+{
+public:
+	t_object_registration_base(t_adv_object_type type, t_object_factory_base const* factory);
+	t_object_registration_base(t_adv_object_type type, int major_subtype, t_object_factory_base const* factory);
+	t_object_registration_base(t_adv_object_type type, int major_subtype, int minor_subtype,
+	                           t_object_factory_base const* factory);
 };
 
 template <class t_object>

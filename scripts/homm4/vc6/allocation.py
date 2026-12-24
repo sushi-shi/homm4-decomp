@@ -155,6 +155,7 @@ class Function:
     values: list[Value] = field(default_factory=list)
     bins: list[Bin] = field(default_factory=list)
     by_esp: bool = False
+    largest_step: int = 4       # of the places in the frame
     blocks: dict[int, list[tuple[int, int, int]]] = field(default_factory=dict)     # group -> factor, references, line
     kept: dict[int, int] = field(default_factory=dict)              # group without byte registers -> line that needs one
     code: list[tuple[int, int, int, list[str]]] = field(default_factory=list)       # offset, line, opcode, operands
@@ -379,6 +380,7 @@ class Replay:
 
     def bins(self, one: Function, flags: int, fixed: int, size: int) -> None:
         one.by_esp = bool(flags & (ESP_FRAME | REALIGNED))
+        one.largest_step = 8 if flags & REALIGNED else 4
         while row := self.take("bin"):
             one.bins.append(Bin(int(row[0]), int(row[1]), set(_numbers(row[2]))))
         found = frame(one.values, flags)
@@ -399,7 +401,7 @@ class Replay:
             starts = {shown[symbol] - (0 if one.by_esp else bin.bytes - value.bytes)
                       for value in map(values.get, bin.values) if (symbol := value.variable.symbol) in shown}
             if not fixed and place is not None:
-                place = -upward(bin.bytes - place, bin.bytes)
+                place = -upward(bin.bytes - place, bin.bytes, one.largest_step)
                 starts and self.expect(starts == {place}, f"bin {bin.values} at {starts}, not {place}")
             elif starts:
                 self.expect(len(starts) == 1, f"bin {bin.values} at {starts}")
@@ -407,9 +409,9 @@ class Replay:
             self.count["places"] += len(starts) > 0
 
 
-def upward(offset: int, bytes: int) -> int:
-    """The next offset that is good for a value of so many bytes."""
-    step = min(bytes, 4) if bytes != 3 else 4
+def upward(offset: int, bytes: int, largest_step: int) -> int:
+    """The next offset that is good for a value of so many bytes: a multiple of the next power of two."""
+    step = min(1 << (bytes - 1).bit_length(), largest_step)
     return (offset + step - 1) // step * step
 
 

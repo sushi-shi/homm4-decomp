@@ -8,6 +8,8 @@
 #include <streambuf>
 #include <vector>
 
+#include "va.h"
+
 class t_bool_array : public std::vector<bool>
 {
 public:
@@ -17,6 +19,15 @@ public:
 	t_bool_array(int size, bool value)
 		: std::vector<bool>(size, value)
 	{
+	}
+
+	// The array grows until it has the element.
+	VA(0x00432d10, 0x1eb)
+	bool& operator[](int index)
+	{
+		if (index >= size())
+			insert(end(), index + 1 - size(), false);
+		return begin()[index];
 	}
 
 	bool read(std::streambuf& stream);

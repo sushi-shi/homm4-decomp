@@ -2,6 +2,8 @@
 #ifndef ADVENTURE_AI_H
 #define ADVENTURE_AI_H
 
+#include <memory>
+
 #include "town_type.h"
 
 class t_adventure_ai;
@@ -33,6 +35,7 @@ public:
 	}
 	void  reset_danger();
 	void  visit_town(t_town& town, t_creature_array& army);
+	float scale_for_aggression(t_player const* player, t_player const* victim) const; // 0 for an ally
 	float scale_for_combat_aggression(t_player const* attacker, t_player const* defender) const;
 
 private:
@@ -42,6 +45,8 @@ private:
 	bool                        m_moving_last_army;
 };
 
+// The computer player tries changes on a copy.
+std::auto_ptr<t_creature_array> ai_copy_of_creature_array(t_creature_array const& army);
 // Gives the best creatures to one of the two armies; true if it can be done. The flag tells if anything has changed.
 bool  shuffle_armies(t_adventure_ai const& ai, t_creature_array& left, t_creature_array& right, bool& changed, bool unknown);
 // What the second army is worth for the town if the first one is there too.

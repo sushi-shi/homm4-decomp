@@ -10,14 +10,29 @@
                 works out; the operands of + * & | stand in the order of their ranks, and the hash of a variable is that
                 of its number
     cost     the counted tuples of each function are the cost in its record, and what the second pass read
+
+What was found about a unit stays in build/vc6/units/<unit>/check.json, under a key: that of its object, the shim,
+places.tsv, and the sources of homm4.vc6 that this module uses. While the key is the same the unit is not checked
+again, but its numbers and its differences are part of every run. `--fresh` checks every unit again.
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
+import json
+import sys
 from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
+from functools import cache
+from pathlib import Path
+from types import ModuleType
 
+from homm4.compile import cc
+from homm4.core import hold
 from homm4.core.project import sources
-from homm4.vc6 import allocation, flow, il, shim, trace
+from homm4.vc6 import allocation, flow, il, places, shim, trace
+
+TOGETHER = 6            # units at a time
 
 
 def undecorated(name: str) -> str:
@@ -71,29 +86,82 @@ def jumps(unit: str, count: Counter) -> list[str]:
     return replayed.wrong
 
 
-def places(unit: str, count: Counter) -> list[str]:
+def registers(unit: str, count: Counter) -> list[str]:
     replayed = allocation.of(unit)
     count.update(replayed.count)
     return replayed.wrong
 
 
+@cache
+def rules(compiler: str) -> str:
+    """The hash of the places in a compiler and of the modules of homm4.vc6 that this one uses, and those use."""
+    found, open_ = set(), [sys.modules[__name__]]
+    while open_:
+        module = open_.pop()
+        if module not in found:
+            found.add(module)
+            open_ += [one for one in vars(module).values()
+                      if isinstance(one, ModuleType) and one.__name__.startswith(f"{__package__}.")]
+    paths = [places.OUT / compiler / "places.tsv", *sorted(Path(module.__file__) for module in found)]
+    return hashlib.sha256(b"".join(path.read_bytes() for path in paths)).hexdigest()
+
+
+def key(unit: str) -> str:
+    return f"{shim.wanted(unit)}rules {rules(sources()[unit].compiler)}\n"
+
+
+def stored(unit: str, wanted: str) -> dict | None:
+    """What an earlier run found, when it is still true."""
+    record = shim.UNITS / unit / "check.json"
+    found = json.loads(record.read_text()) if record.is_file() else {}
+    return found if found.get("key") == wanted else None
+
+
+def check(unit: str, wanted: str) -> dict:
+    """The numbers and the differences of a unit, or why it cannot be read. Only the first is stored."""
+    count = Counter(units=1)
+    try:
+        found, roots = il.of(unit), trace.of(unit)
+        wrong = replay(unit) + costs(found, roots, count) + decisions(unit, roots, count) \
+            + jumps(unit, count) + registers(unit, count)
+    except (Exception, SystemExit) as error:            # the other units are checked all the same
+        return {"unread": str(error) if isinstance(error, SystemExit) else repr(error)}
+    result = {"key": wanted, "count": count, "wrong": wrong}
+    if key(unit) == wanted:                             # no source was changed meanwhile
+        (shim.UNITS / unit / "check.json").write_text(json.dumps(result))
+    return result
+
+
+def results(units: list[str], fresh: bool) -> tuple[dict[str, dict], int]:
+    """What there is to say about each unit, and how many of them were checked for it now."""
+    keys = {unit: key(unit) for unit in units}
+    found = {unit: None if fresh else stored(unit, keys[unit]) for unit in units}
+    open_ = [unit for unit in units if found[unit] is None]
+    if not open_:
+        return found, 0
+    for compiler in sorted({sources()[unit].compiler for unit in open_}):
+        control(compiler, next(unit for unit in open_ if sources()[unit].compiler == compiler))
+    # What several units share is made before they are checked side by side.
+    for header in sorted({cc.header_of(cc.flags_of(unit), "/Yu") for unit in open_} - {None}):
+        shim.direct(cc.maker(header))
+    with ProcessPoolExecutor(TOGETHER) as pool:
+        found.update(zip(open_, pool.map(check, open_, [keys[unit] for unit in open_])))
+    return found, len(open_)
+
+
 def run(args: argparse.Namespace) -> int:
+    hold.refuse("`homm4 vc6 check`", "ask about one function: `homm4 vc6 predict-inline`, `flow` or `registers`.")
     units = args.unit or list(sources())
+    found, now = results(units, args.fresh)
     count, failed, unread = Counter(), 0, []
-    for compiler in sorted({sources()[unit].compiler for unit in units}):
-        control(compiler, next(unit for unit in units if sources()[unit].compiler == compiler))
     for unit in units:
-        try:
-            found, roots = il.of(unit), trace.of(unit)
-            wrong = replay(unit) + costs(found, roots, count) + decisions(unit, roots, count) \
-                + jumps(unit, count) + places(unit, count)
-            count["units"] += 1
-        except (Exception, SystemExit) as error:        # the other units are checked all the same
+        if "unread" in found[unit]:
             unread.append(unit)
-            print(f"[vc6] {unit} cannot be read: {error if isinstance(error, SystemExit) else repr(error)}")
+            print(f"[vc6] {unit} cannot be read: {found[unit]['unread']}")
             continue
-        failed += bool(wrong)
-        for text in wrong[:5]:
+        count.update(found[unit]["count"])
+        failed += bool(found[unit]["wrong"])
+        for text in found[unit]["wrong"][:5]:
             print(f"[vc6] {unit}: {text}")
     ends = {what: count[f"end {what}"] + count[f"front {what}"] for what in ("joined", "too small", "different")}
     proofs = {"function": count["functions"], "budget": count["budgets"], "joined end": ends["joined"],
@@ -103,14 +171,14 @@ def run(args: argparse.Namespace) -> int:
     if missing := [what for what, found in proofs.items() if not found]:
         raise SystemExit(f"[vc6] {count['units']} units, {failed or 'none'} with a difference, but they prove nothing about: "
                          f"{', '.join(missing)}. Name more units, or none for all")
-    print(f"""[vc6] {count['units']} units, {failed or 'none'} with a difference
+    print(f"""[vc6] {count['units']} units, {failed or 'none'} with a difference; {now:,} checked now, {len(units) - now:,} as stored
 [vc6]   objects    {count['units']} the same with the traced compiler, and again from the saved streams
 [vc6]   costs      {count['functions']:,} functions, {count['compiled functions']:,} of them compiled; {count['unused functions']:,} more are unused and have no record
 [vc6]   decisions  {count['calls']:,} calls, {count['copies']:,} replaced by a copy; {count['budgets']:,} budgets
 [vc6]   ends       {sum(ends.values()):,} pairs of jumps, {ends['joined']} joined, {ends['too small']} left for their size; {count['fall joined'] + count['fall different']:,} jumps with the code in front of their label, {count['fall joined']:,} joined
 [vc6]   exits      {count['exit copied'] + count['exit left'] + count['exit moved']:,} blocks, {count['exit copied']:,} copied, {count['exit moved']} moved; {count['depends']} of all these depend on the frame of the function before
 [vc6]   operands   {count['pairs']:,} pairs in order, {count['pairs by hash']:,} by their hashes; {count['variables ranked']:,} hashes of variables, {count['values ranked']:,} of values
-[vc6]   registers  {count['groups']:,} groups by the cost of {8 * count['groups']:,} registers, their priorities from {count['blocks']:,} blocks, {count['sets']:,} sets of registers left; {count['temporaries']:,} temporaries, {count['in turn']:,} in turn, {count['wanted']:,} where wanted; {count['split']:,} values taken out of an instruction
+[vc6]   registers  {count['groups']:,} groups by the cost of {8 * count['groups']:,} registers, their priorities from {count['blocks']:,} blocks, {count['sets']:,} sets of registers left; {count['temporaries']:,} temporaries, {count['in turn']:,} in turn, {count['wanted']:,} where wanted, {count['taken from another value']} taken from another value, which has no rule; {count['split']:,} values taken out of an instruction
 [vc6]   frames     {count['values']:,} values in {count['bins']:,} places""")
     if unread:
         raise SystemExit(f"[vc6] {len(unread)} of {len(units)} units cannot be read: {', '.join(unread)}")

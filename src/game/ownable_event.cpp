@@ -60,7 +60,7 @@ VA(0x007d2d70, 0x6d)
 bool t_ownable_event::ownership_test(t_player const* owner) const
 {
 	if (owner == 0)
-		return m_players[k_player_neutral];
+		return m_players[k_player_gray];
 	if (owner->is_computer())
 	{
 		if (!m_computer_players)

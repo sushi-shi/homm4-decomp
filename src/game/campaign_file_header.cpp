@@ -571,7 +571,7 @@ t_counted_ptr<t_carryover_data> t_multi_scenario_campaign_file_header::create_ca
 VA(0x005ab3d0, 0x4)
 bool t_multi_scenario_campaign_file_header::can_choose_position() const
 {
-	return m_position_choice.is_enabled;
+	return m_position_choice.is_enabled();
 }
 
 VA(0x005ab3e0, 0x1af)

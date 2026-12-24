@@ -1,0 +1,30 @@
+// A place from which a creature can attack, and the angle in which it looks then.
+//
+// Evidence: generate_attack_angles (0x0050C4E0) fills the members: get_angle, the cell, the distance of the two edges and a number
+// of the path finder. get_melee_exchange_effect (0x005F75D0) turns the angle by 180 of 360. operator< (0x0050CC90) compares the
+// first three numbers, get_closest (0x0055E1B0) the last. The names of the members are guesses.
+#ifndef ATTACK_ANGLE_H
+#define ATTACK_ANGLE_H
+
+#include <vector>
+
+#include "map_point_2d.h"
+
+struct t_attack_angle
+{
+	int            angle; // in degrees
+	t_map_point_2d position;
+	int            distance;  // between the edges of the two footprints
+	int            path_cost; // of the way to the position, 0 if the creature stands there
+};
+
+bool operator<(t_attack_angle const& left, t_attack_angle const& right);
+
+class t_attack_angle_list : public std::vector<t_attack_angle>
+{
+public:
+	t_attack_angle const* get_closest() const; // 0 if the list is empty
+	t_attack_angle const* get_farthest() const;
+};
+
+#endif

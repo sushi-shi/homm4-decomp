@@ -2,6 +2,7 @@
 #ifndef PLAYER_H
 #define PLAYER_H
 
+#include <assert.h>
 #include <bitset>
 #include <list>
 #include <string>
@@ -131,7 +132,7 @@ public:
 	}
 	t_garrison_list const&  get_garrisons() const;
 	t_material_array        get_income(int day) const;
-	void                    get_income_text(int material, int day, std::string& text);
+	void                    get_income_text(int day, int material, std::string& text);
 	unsigned int            get_last_event_tick() const;
 	int                     get_lighthouse_count() const
 	{
@@ -182,10 +183,11 @@ public:
 		return m_has_max_level;
 	}
 	bool has_password() const;
-	void inc_battle_score(int points)
+	void inc_battle_score(int score)
 	{
+		assert(score >= 0);
 		m_battles_won++;
-		m_battle_score += points;
+		m_battle_score += score;
 	}
 	void inc_obelisk_count(t_obelisk_color color);
 	void inc_quests_completed()
@@ -328,6 +330,18 @@ inline bool same_team(t_player const* left, t_player const* right)
 	if (left == right)
 		return true;
 	return left != 0 && right != 0 && left->get_team() == right->get_team();
+}
+
+// Another player of the same team; both still play.
+inline bool is_ally(t_player const* left, t_player const* right)
+{
+	if (left == right)
+		return false;
+	if (left == 0 || right == 0)
+		return false;
+	if (left->get_team() != right->get_team())
+		return false;
+	return !left->is_eliminated() && !right->is_eliminated();
 }
 
 // The town of the player or of an ally that is nearest to the start, but not nearer than the minimum distance, and a cell

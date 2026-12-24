@@ -42,7 +42,6 @@ protected:
 	void cancel_clicked(t_button* button);
 	void create_buttons();
 	void create_icons();
-	void create_text();
 	void do_campaign_dialog(t_standard_campaign_id id);
 	void initialize();
 

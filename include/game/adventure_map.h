@@ -9,6 +9,7 @@
 
 #include <bitset>
 #include <exception>
+#include <list>
 #include <map>
 #include <streambuf>
 #include <string>
@@ -29,6 +30,7 @@
 #include "global_event.h"
 #include "isometric_map.h"
 #include "obelisk_data.h"
+#include "obelisk_marker.h"
 #include "path_search_type.h"
 #include "player.h"
 #include "scenario_cut_scene_info.h"
@@ -50,6 +52,7 @@ class t_owned_adv_object;
 class t_progress_handler;
 class t_respawn_point;
 class t_town;
+struct t_map_rect_2d;
 struct t_player_setup;
 
 class t_adventure_map : public t_abstract_adventure_map, public t_counted_object, private t_uncopyable
@@ -83,6 +86,10 @@ public:
 	void            add(t_ownable_garrisonable_adv_object* garrison);
 	void            add(t_town* town);
 	void            add_to_total_income(int amount); // of gold in a day, from all towns
+	void            add_obelisk_marker(t_obelisk_color color, t_obelisk_marker const& marker)
+	{
+		m_obelisk_markers[color].push_back(marker);
+	}
 	void            add_respawn_point(t_respawn_point const& point);
 	void            cache_adventure_object_state(t_adventure_object* object);
 	void            add_mapped_name(std::string const& name, t_hero* hero);
@@ -116,7 +123,8 @@ public:
 		m_default_heroes.use(biography_id, portrait_id);
 	}
 	// What is left of the data of the map before while the map is read, later the data for the next map.
-	t_counted_ptr<t_carryover_data> build_carry_out_data();
+	void                            add_deletion_marker(std::string const& name, t_adv_map_point const& point);
+	t_counted_ptr<t_carryover_data> build_carry_out_data(); // stores it first if that has not happened
 	t_counted_ptr<t_carryover_data> get_carry_in_data();
 	int             get_new_single_use_id()
 	{
@@ -124,6 +132,7 @@ public:
 	}
 	int             get_or_add_player_number(t_player_color color);
 	std::string     get_random_name(t_qualified_adv_object_type const& type); // for an object of the type
+	int             get_expansion_version() const; // that the map needs: 0 for none, else 1 or 2
 	int             get_player_number(t_player_color color) const; // less than 0 if nobody plays the color
 	bool            get_boolean_script_variable(std::string const& name, bool& value) const;
 	t_adventure_map_window* get_map_window() const;
@@ -246,9 +255,10 @@ public:
 			return 0;
 		return m_players[number].get();
 	}
-	t_player& get_player(int number) const
+	t_player& get_player(int id) const
 	{
-		return *m_players[number];
+		assert(id < m_players.size());
+		return *m_players[id];
 	}
 	std::vector<t_counted_ptr<t_player> > const& get_players() const
 	{
@@ -264,6 +274,22 @@ public:
 	t_difficulty get_player_difficulty() const
 	{
 		return m_difficulty;
+	}
+	std::list<t_counted_ptr<t_town> >::iterator get_towns_begin()
+	{
+		return m_towns.begin();
+	}
+	std::list<t_counted_ptr<t_town> >::const_iterator get_towns_begin() const
+	{
+		return m_towns.begin();
+	}
+	std::list<t_counted_ptr<t_town> >::iterator get_towns_end()
+	{
+		return m_towns.end();
+	}
+	std::list<t_counted_ptr<t_town> >::const_iterator get_towns_end() const
+	{
+		return m_towns.end();
 	}
 
 protected:
@@ -286,6 +312,7 @@ protected:
 	void read_tile(std::streambuf& stream, t_adventure_tile& tile, t_level_map_point_2d const& point,
 	               t_map_header const& header);
 	bool set_players(t_map_header const& header, t_player_setup const* setups);
+	void store_carry_out_data();
 
 private:
 	typedef std::map<unsigned int, t_counted_ptr<t_adventure_object> > t_global_id_map;
@@ -316,13 +343,14 @@ private:
 	t_artifact_set                        m_carry_out_artifacts;
 	t_counted_ptr<t_carryover_data>       m_carry_in_data;  // as it came from the map before
 	t_counted_ptr<t_carryover_data>       m_carry_out_data; // what is left of it, and at the end what goes on
-	bool                                  m_is_reading_map;
+	bool                                  m_is_carry_out_data_stored;
 	char                                  m_unknown_d9[0x13];
 	int                                   m_day;
 	t_default_hero_list                   m_default_heroes;
 	char                                  m_unknown_120[0x10];
 	t_scenario_cut_scene_info             m_epilogue;
-	char                                  m_unknown_148[0xc8];
+	char                                  m_unknown_148[0xc4];
+	int                                   m_expansion; // that the map needs: 0 for none, else 1 or 2
 	t_campaign_file_ref                   m_campaign;
 	char                                  m_unknown_214[4];
 	int                                   m_first_object_id;
@@ -347,7 +375,8 @@ private:
 	bool                                  m_is_multi_scenario;
 	char                                  m_unknown_39a[0xda];
 	t_obelisk_data                        m_obelisk_data[k_obelisk_color_count];
-	char                                  m_unknown_564[0x94];
+	std::list<t_obelisk_marker>           m_obelisk_markers[k_obelisk_color_count];
+	char                                  m_unknown_5f4[4];
 	std::vector<t_object_node>            m_objects;
 	t_spell_ai_importance_map             m_spell_importance;
 	bool                                  m_unknown_618;
@@ -365,12 +394,17 @@ private:
 	bool                                  m_standard_victory_condition;
 	char                                  m_unknown_9b5[0x23];
 	t_timed_event_vector                  m_timed_events;
-	char                                  m_unknown_9e8[0x18];
+	char                                  m_unknown_9e8[4];
+	std::list<t_counted_ptr<t_town> >     m_towns;
+	char                                  m_unknown_9f8[8];
 	t_triggerable_event_vector            m_triggerable_events;
 	t_continuous_event_vector             m_continuous_events;
 	char                                  m_unknown_a20[0x48];
 	t_isometric_vertex_map<t_adventure_tile_vertex> m_vertices;
 	std::string                           m_victory_condition_strings[k_player_color_count];
 };
+
+// The cells that something of the size covers at the point, and one more on each side, inside a map of map_size.
+t_map_rect_2d get_visibility_rect(t_map_point_2d const& point, int size, int map_size);
 
 #endif

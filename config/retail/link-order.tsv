@@ -563,7 +563,7 @@ shared_file	0x4413d0	-	name
 shroud_removers	0x441a30	-	name
 signal	0x4441c0	-	name
 simple_adv_object_image	0x444260	-	name
-simple_dialog	0x444ec0	-	name
+simple_dialog	0x444b80	-	name
 simulated_combat	0x445360	-	name
 single_use_object	0x449290	-	name
 skeleton_transformer_window	0x44a5c0	-	name

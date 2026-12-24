@@ -96,6 +96,14 @@ public:
 	int                   get_population(t_creature_type creature);
 	int                   get_population(int dwelling) const;
 	int                   get_portal_population() const;
+	std::vector<t_town_prisoner>& get_prisoner_list()
+	{
+		return m_prisoners;
+	}
+	std::vector<t_town_prisoner> const& get_prisoner_list() const
+	{
+		return m_prisoners;
+	}
 	std::string           get_requirements_text(t_town_building building) const;
 	std::vector<t_guild_spell> const& get_spells() const // of the mage guild
 	{

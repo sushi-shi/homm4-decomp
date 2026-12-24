@@ -35,6 +35,7 @@
 
 #include <algorithm>
 #include <iostream>
+#include <limits>
 #include <string.h>
 
 DATA(0x00ac1400)
@@ -105,10 +106,10 @@ void t_player::common_construct()
 	m_graveyards = new t_army_array;
 	m_towns = new t_town_list;
 	m_alignment = k_town_none;
-	set_color(random(k_player_color_count));
+	m_color = (t_player_color)random(k_player_color_count);
 	m_has_max_level = false;
 	m_has_password = false;
-	m_max_level = -1;
+	m_max_level = std::numeric_limits<unsigned short>::max();
 	for (i = 0; i < k_key_count; i++)
 		m_keys[i] = false;
 	for (i = 0; i < k_obelisk_color_count; i++)
@@ -319,7 +320,7 @@ VA(0x007e0ff0, 0x11)
 void t_player::clear_max_level()
 {
 	m_has_max_level = false;
-	m_max_level = -1;
+	m_max_level = std::numeric_limits<unsigned short>::max();
 }
 
 VA(0x007e1010, 0x4)
@@ -417,19 +418,24 @@ t_material_array t_player::get_income(int day) const
 
 // The text that the kingdom window shows for a material: what mines, towns, creatures and garrisons bring in a day.
 //
-// Evidence: 95.32%. Retail makes the last string of the old text through a call of assign(), where ours copies in place.
+// Evidence: size and calls of the debug build, but for 3 bytes: there the creatures of a garrison lie behind the first 128 bytes.
 VA(0x007e1260, 0x7cc)
-void t_player::get_income_text(int material, int day, std::string& text)
+void t_player::get_income_text(int day, int material, std::string& text)
 {
-	int              mine_income = 0;
 	t_material_array town_income;
 	t_material_array creature_income;
 	t_material_array garrison_income;
 	int              i;
 
-	garrison_income.set(0);
-	creature_income.set(0);
+	for (i = 0; i < k_material_count; i++)
+	{
+		creature_income[i] = 0;
+		garrison_income[i] = 0;
+	}
 	text = replace_keywords(k_player_income_text, "%material", k_material_name[material]);
+
+	int mine_income = 0;
+
 	for (i = 0; i < m_mines.size(); i++)
 	{
 		if (m_mines[i]->get_major_subtype() == material)
@@ -443,13 +449,23 @@ void t_player::get_income_text(int material, int day, std::string& text)
 		town_income[k_gold] += (*town)->get_gold_production();
 	text = replace_keywords(text.c_str(), "%town_income", format_string("%d\n", town_income[material]));
 	for (i = 0; i < m_armies->size(); i++)
-		add_creature_array_income((*m_armies)[i]->get_creatures(), creature_income, day);
+	{
+		t_army*                 army = (*m_armies)[i].get();
+		t_creature_array const& creatures = army->get_creatures();
+
+		add_creature_array_income(creatures, creature_income, day);
+	}
 	text = replace_keywords(text.c_str(), "%creature_income", format_string("%d\n", creature_income[material]));
 
 	t_garrison_list::const_iterator garrison;
 
 	for (garrison = m_garrisons.begin(); garrison != m_garrisons.end(); garrison++)
-		add_creature_array_income((*garrison)->get_garrison(), garrison_income, day);
+	{
+		t_ownable_garrisonable_adv_object*  object = (*garrison).get();
+		t_creature_array const& creatures = *object;
+
+		add_creature_array_income(creatures, garrison_income, day);
+	}
 	text = replace_keywords(text.c_str(), "%garrison_income", format_string("%d", garrison_income[material]));
 }
 
@@ -612,8 +628,8 @@ bool t_player::write(std::streambuf& stream) const
 	return true;
 }
 
-// Evidence: 96.61%. Retail sets the bit of a town booster in place, where ours calls bitset::set(); a zero that ours keeps in a
-// register from the start is the rest. The debug map's version is older, so its shape does not help.
+// Evidence: up to version 9 the debug build has the same calls and sizes, except that it asks for the name behind the first
+// if and not inside it.
 VA(0x007e2600, 0x63d)
 bool t_player::read(std::streambuf& stream, int map_version)
 {
@@ -638,7 +654,7 @@ bool t_player::read(std::streambuf& stream, int map_version)
 	else
 		m_alignment = get<t_town_type>(stream);
 	m_is_computer = get<bool>(stream);
-	::read(stream, &m_funds, sizeof(m_funds));
+	m_funds.read(stream);
 	m_team = get<unsigned char>(stream);
 	if (version < 3)
 	{
@@ -661,14 +677,17 @@ bool t_player::read(std::streambuf& stream, int map_version)
 			m_obelisk_counts[i] = get<unsigned char>(stream);
 	}
 	if (version < 5)
-		clear_max_level();
+	{
+		m_has_max_level = false;
+		m_max_level = std::numeric_limits<unsigned short>::max();
+	}
 	else
 	{
 		m_has_max_level = get<bool>(stream);
 		if (m_has_max_level)
 			m_max_level = get<unsigned short>(stream);
 		else
-			m_max_level = -1;
+			m_max_level = std::numeric_limits<unsigned short>::max();
 	}
 	if (version >= 6)
 		m_network_id = get<unsigned long>(stream);
@@ -713,8 +732,11 @@ bool t_player::read(std::streambuf& stream, int map_version)
 	else
 	{
 		m_has_password = get<bool>(stream);
-		if (m_has_password && !read_string16(stream, m_password))
-			return false;
+		if (m_has_password)
+		{
+			if (!read_string16(stream, m_password))
+				return false;
+		}
 	}
 	return true;
 }
@@ -871,8 +893,7 @@ void t_player::ai_start_turn(t_adventure_map& map)
 	ai_calculate_reserved_funds(-1);
 }
 
-// Evidence: 98.54%. The calls up to push_back() agree with the debug map. Behind it the debug build has 24 bytes more in the
-// branch that adds to an option and 24 more in front of the loop over the materials; the registers of that loop differ.
+// Evidence: calls and size of the debug build, but for 3 bytes (its new_option lies 4 bytes further down in the frame).
 VA(0x007e3080, 0x3b9)
 void t_player::ai_calculate_resource_demand(int day)
 {
@@ -914,22 +935,24 @@ void t_player::ai_calculate_resource_demand(int day)
 					}
 					else
 					{
-						option->count += count;
-						option->total_value += option->value * count;
+						t_production_option& old_option = *option;
+
+						old_option.count += count;
+						old_option.total_value += old_option.value * count;
 					}
 				}
 			}
 			else if (town->can_build(building))
 			{
-				t_material_array const& cost = get_traits(town->get_type(), building).cost;
+				t_building_traits const& traits = get_traits(town->get_type(), building);
+				t_material_array const&  cost = traits.cost;
 
-				for (material = 0; material < k_material_count; material++)
+				for (int index = 0; index < k_material_count; index++)
 				{
-					int amount = demand[material];
+					int old_demand = demand[index];
+					int new_demand = cost[index];
 
-					if (cost[material] > amount)
-						amount = cost[material];
-					demand[material] = amount;
+					demand[index] = new_demand > old_demand ? new_demand : old_demand;
 				}
 			}
 		}
@@ -939,16 +962,12 @@ void t_player::ai_calculate_resource_demand(int day)
 		std::sort(options.begin(), options.end(), t_production_value_order());
 
 		int                                        count = 0;
-		std::vector<t_production_option>::iterator last;
+		std::vector<t_production_option>::iterator best_option = options.begin();
+		std::vector<t_production_option>::iterator last = options.end();
 
-		option = options.begin();
-		last = options.end();
-		while (option != last)
+		while (best_option != last && ++count <= 3)
 		{
-			if (++count > 3)
-				break;
-
-			t_production_option& best = *option++;
+			t_production_option& best = *best_option++;
 
 			demand += best.cost * best.count;
 		}
@@ -1368,24 +1387,23 @@ void enemy_point_filterer(t_adv_map_point const& point, bool& is_blocked, t_enem
 
 }
 
-// Evidence: 98.92%. The original calls remove_reference for the empty `filter` that is assigned to; ours has a copy. The
-// function itself has 10 to 120 tuples too many for the inliner. The debug build has both asserts and computes the
-// distance with one call instead of two. With "this != 0" in t_counted_object::remove_reference it would be 99.88%, but
-// ~t_player, the constructor of t_bitmap_pool and t_scrollbar::init are exact only with "this"; without the operator= of
-// t_handler_2 as well, but then run_modal and two more are not exact. Three loads stand in another order in any case.
+// Evidence: the debug build has two asserts of this size in front of the marker; what they say is ours. It is older and does
+// not have the last argument.
 VA(0x007e4410, 0x45a)
 t_town* find_nearest_town(t_adventure_map* map, t_player* player, t_adv_map_point const& start, t_adv_map_point& destination,
                           t_creature_array* army, t_town const* excluded_town, bool* enemy_near, bool* no_space,
                           bool avoid_enemies, int minimum_distance, bool* too_near)
 {
-	t_creature_array         empty_army;
-	t_adventure_enemy_marker marker(*map);
-	t_town*                  best_town;
-	int                      best_distance;
-	int                      i;
+	t_creature_array empty_army;
+	t_town*          best_town;
+	int              best_distance;
+	int              i;
 
 	assert(map != 0);
 	assert(player != 0);
+
+	t_adventure_enemy_marker marker(*map);
+
 	minimum_distance *= minimum_distance;
 	if (army != 0)
 	{
@@ -1405,11 +1423,8 @@ t_town* find_nearest_town(t_adventure_map* map, t_player* player, t_adv_map_poin
 	{
 		t_player* owner = &map->get_player(i);
 
-		if (owner != player)
-		{
-			if (owner == 0 || player == 0 || owner->get_team() != player->get_team())
-				continue;
-		}
+		if (!same_team(owner, player))
+			continue;
 
 		t_town_list&    towns = *owner->get_towns();
 		t_adv_map_point town_point;

@@ -1,9 +1,11 @@
 // Marks the cells of the adventure map that the enemies of an army guard.
 //
-// Evidence: the constructors, clear() and get_sector() fix the members; the debug map has the names of the functions.
+// Evidence: the constructors, clear() and get_sector() fix the members. The debug map has the names of the functions and the
+// text of two asserts of calculate_data_index(); get() and calculate_data_index() have the size and the calls that stand there.
 #ifndef ADVENTURE_ENEMY_MARKER_H
 #define ADVENTURE_ENEMY_MARKER_H
 
+#include <assert.h>
 #include <vector>
 
 #include "adv_map_point.h"
@@ -23,7 +25,8 @@ class t_adv_path_sector : public t_counted_object
 public:
 	enum
 	{
-		k_size = 16
+		k_size_shift = 4,
+		k_size = 1 << k_size_shift
 	};
 
 	t_adv_path_sector();
@@ -47,19 +50,35 @@ public:
 	void                   clear();
 	t_adventure_path_data& get(t_adv_map_point const& point, bool mark_enemies)
 	{
-		int column = point.column & (t_adv_path_sector::k_size - 1);
-		int row = point.row & (t_adv_path_sector::k_size - 1);
+		int index = calculate_data_index(point);
 
-		return get_sector(point, mark_enemies)->get(row, column);
+		return get_sector(point, mark_enemies)->get(point.row & (t_adv_path_sector::k_size - 1),
+		                                            point.column & (t_adv_path_sector::k_size - 1));
 	}
 
 protected:
+	int calculate_data_index(t_adv_map_point const& point) const
+	{
+		int row = point.row >> t_adv_path_sector::k_size_shift;
+		int column = point.column >> t_adv_path_sector::k_size_shift;
+
+		assert(point.level >= 0 && point.level < m_level_count);
+		assert(row >= 0 && row < m_size);
+		assert(column >= 0 && column < m_size);
+
+		int index = point.on_bridge * m_level_count + point.level;
+
+		index = (index * m_size + row) * m_size + column;
+		assert(index < m_data.size());
+		return index;
+	}
+
 	t_adv_path_sector* get_sector(t_adv_map_point const& point, bool mark_enemies) const;
 
 	int                                             m_size; // in sectors
 	int                                             m_level_count;
 	t_adventure_enemy_marker*                       m_parent;
-	std::vector<t_counted_ptr<t_adv_path_sector> > m_sectors;
+	std::vector<t_counted_ptr<t_adv_path_sector> > m_data;
 };
 
 class t_adventure_enemy_marker

@@ -3,7 +3,7 @@
 Rules, each paid for in homm3-decomp:
 - output goes to a file: wineserver inherits a pipe and keeps it open for good;
 - the program has its own process group and a time limit;
-- wineserver leaves after 60 idle seconds (a bare -p never leaves);
+- wineserver leaves after 600 idle seconds (a bare -p never leaves); a new one costs seconds;
 - a new wineserver starts the services of the prefix for its first program. That
   one must not have a frozen clock, or the services wait forever;
 - every program runs in UTC: LINK's time() converts through the server's zone;
@@ -73,7 +73,7 @@ def environment(clock: int | None = None, **extra: str) -> dict[str, str]:
 
 
 def server(option: str) -> int:
-    """`-p60` before a compile, `-k` to stop. 2: one is running already."""
+    """`-p600` before a compile, `-k` to stop. 2: one is running already."""
     return subprocess.run(["wineserver", option], env=environment(), check=False, stdin=subprocess.DEVNULL,
                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode
 
@@ -82,7 +82,7 @@ def boot() -> None:
     """Have a wineserver with its services; parallel compiles wait for the first of them."""
     with (PREFIX / "boot.lock").open("w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        if server("-p60") != 2:
+        if server("-p600") != 2:
             _once(["wine", "cmd", "/c", "exit"], ROOT, environment(), 120)
 
 

@@ -88,6 +88,9 @@ references comes first; a long one through large blocks that do not use it comes
 
 **Order** (`nextGroup`). The largest priority first. Equal: the group whose last definition stands in a later block. Still equal:
 the one with the higher number, the one that the compiler met later.
+The compiler meets constants and the addresses of variables through a table with 64 lists, by the value or by the number of the
+variable. So a few declarations more in front can turn the order of two equal groups, and 64 more turn it back.
+`set_requirements` of `skill_properties` is exact with 57 of 64 numbers.
 A group that would not save anything (its weight is 0 or less) goes to the end, and stays in memory when it comes again. A
 constant has one chance more: a register that it is copied to, if that is still free.
 
@@ -114,7 +117,9 @@ The value of `a + b` on its way into a call is a temporary. They come in the ord
 1. The value goes on into a certain register, and that one is free: this one.
 2. Else EAX, ECX and EDX in turn: from `scratchCursor` on, the first that is free. The turn goes on behind it. Only this
    step moves the turn, and it goes on over the whole function.
-3. Else the first free register in the order above.
+3. Else the first free register in the order above. EBP is not in it while the frame is addressed by it.
+4. Else a register that holds something longer-lived: the compiler moves or stores that value. `homm4 vc6 check` counts
+   these and does not work them out.
 
 So a temporary that is one step off means that one more or one fewer took part in the turn before it. The usual cause is a
 getter: its result, copied in place, comes in EAX without a turn, and the same field read directly takes one.
@@ -137,6 +142,7 @@ Every value without a register gets a place, and values that do not live at the 
 3. If the places take more than 0x80 bytes, they are sorted by references for each byte (`sortBins`, thousandths, rounded down).
    This sort does not keep the order of equal ones.
 4. The first place is the nearest to the register that the frame is addressed by: the lowest one by ESP, the highest one by EBP.
+   A place begins at a multiple of its size, and of 4 at most; in a frame that is aligned for doubles (`and esp, -8`), of 8.
 
 Declarations have no order here. An exchange of two objects of the same class comes from the number of references, from
 the life of one of them, or from the order in which the constructors run.

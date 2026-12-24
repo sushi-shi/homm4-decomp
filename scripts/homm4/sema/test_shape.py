@@ -6,8 +6,10 @@ from __future__ import annotations
 
 import unittest
 
-from homm4.core import linker_map, tables
+from homm4.core import hold, linker_map, tables
 from homm4.sema import shape
+
+hold.refuse("a run of the unit tests", "build the unit you work on, `homm4 build --fast UNIT`, and commit it.")
 
 
 class Verdicts(unittest.TestCase):

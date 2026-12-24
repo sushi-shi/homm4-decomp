@@ -400,6 +400,14 @@ static void __cdecl onChosen(Registers *r)
     fprintf(registers, "\n");
 }
 
+/* EBP is not in the order while the frame is addressed by it. */
+static int isInOrder(int one)
+{
+    const Byte *at = real + PLACE_registerPreferenceOrder;
+    while (DWORD_AT(at, 0) && DWORD_AT(at, 0) != (Dword)one) at += 4;
+    return DWORD_AT(at, 0) != 0;
+}
+
 static void __cdecl onRequest(Registers *r)
 {
     const Byte *wanted = *(Byte **)(r->edi + 0x2c);
@@ -411,7 +419,7 @@ static void __cdecl onRequest(Registers *r)
         if (DWORD_AT(real, PLACE_registerBindings + 4 * i)) fprintf(registers, "%d ", i);
     fprintf(registers, "\t");
     for (i = 1; i < 9; ++i)
-        if (((int (__fastcall *)(const Byte *, Dword))(real + PLACE_setHas))(
+        if (!isInOrder(i) || ((int (__fastcall *)(const Byte *, Dword))(real + PLACE_setHas))(
                 *(Byte **)(real + PLACE_registerConflictSets + 4 * i), RECORD_HANDLE(r->edi)))
             fprintf(registers, "%d ", i);
     fprintf(registers, "\n");

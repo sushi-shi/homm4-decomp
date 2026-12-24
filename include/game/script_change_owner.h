@@ -10,7 +10,7 @@ class t_script_change_owner : public t_abstract_script_action
 {
 public:
 	t_script_change_owner()
-		: m_owner_color(k_player_neutral)
+		: m_owner_color(k_player_gray)
 	{
 	}
 

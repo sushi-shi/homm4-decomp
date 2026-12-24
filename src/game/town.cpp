@@ -2210,12 +2210,12 @@ void t_town::set_start_buildings()
 	{
 		create_building(k_building_dwelling_1);
 		create_building(k_building_dwelling_2);
-		if (get_player_color() != k_player_neutral && m_type != k_town_might)
+		if (get_player_color() != k_player_gray && m_type != k_town_might)
 			create_building(k_building_mage_guild_1);
 	}
 	else
 		create_building(random(k_building_dwelling_1, k_building_dwelling_2));
-	if (get_player_color() != k_player_neutral)
+	if (get_player_color() != k_player_gray)
 		create_building(k_building_tavern);
 }
 
@@ -2224,12 +2224,12 @@ void t_town::set_start_creatures()
 {
 	if (has(k_building_fort))
 	{
-		if (get_player_color() == k_player_neutral)
+		if (get_player_color() == k_player_gray)
 			add_start_creature(*this, m_type, random(k_building_dwelling_3, k_building_dwelling_4));
 		add_start_creature(*this, m_type, k_building_dwelling_1);
 		add_start_creature(*this, m_type, k_building_dwelling_2);
 	}
-	else if (get_player_color() == k_player_neutral)
+	else if (get_player_color() == k_player_gray)
 	{
 		add_start_creature(*this, m_type, k_building_dwelling_1);
 		add_start_creature(*this, m_type, k_building_dwelling_2);
@@ -3600,7 +3600,7 @@ bool t_outpost::read_from_map(std::streambuf& stream, t_progress_handler* handle
 			return false;
 	}
 	else
-		color = k_player_neutral;
+		color = k_player_gray;
 	set_initial_color(static_cast<t_player_color>(color));
 	return true;
 }

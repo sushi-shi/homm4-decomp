@@ -19,10 +19,20 @@ struct t_map_point_3d : public t_map_point_2d
 	{
 	}
 
+	t_map_point_3d& operator+=(t_map_point_2d const& other)
+	{
+		t_map_point_2d::operator+=(other);
+		return *this;
+	}
 	t_map_point_3d& operator+=(t_map_point_3d const& other)
 	{
 		t_map_point_2d::operator+=(other);
 		height += other.height;
+		return *this;
+	}
+	t_map_point_3d& operator-=(t_map_point_2d const& other)
+	{
+		t_map_point_2d::operator-=(other);
 		return *this;
 	}
 	t_map_point_3d& operator-=(t_map_point_3d const& other)
@@ -63,7 +73,7 @@ struct t_map_point_3d : public t_map_point_2d
 	int height;
 };
 
-inline t_map_point_3d operator+(t_map_point_3d const& left, t_map_point_3d const& right)
+inline t_map_point_3d operator+(t_map_point_3d const& left, t_map_point_2d const& right)
 {
 	t_map_point_3d result = left;
 
@@ -71,9 +81,17 @@ inline t_map_point_3d operator+(t_map_point_3d const& left, t_map_point_3d const
 	return result;
 }
 
+inline t_map_point_3d operator+(t_map_point_3d const& left, t_map_point_3d const& right)
+{
+	t_map_point_3d result(left);
+
+	result += right;
+	return result;
+}
+
 inline t_map_point_3d operator-(t_map_point_3d const& left, t_map_point_3d const& right)
 {
-	t_map_point_3d result = left;
+	t_map_point_3d result(left);
 
 	result -= right;
 	return result;
@@ -81,7 +99,7 @@ inline t_map_point_3d operator-(t_map_point_3d const& left, t_map_point_3d const
 
 inline t_map_point_3d operator*(t_map_point_3d const& point, int factor)
 {
-	t_map_point_3d result = point;
+	t_map_point_3d result(point);
 
 	result *= factor;
 	return result;
@@ -89,7 +107,7 @@ inline t_map_point_3d operator*(t_map_point_3d const& point, int factor)
 
 inline t_map_point_3d operator/(t_map_point_3d const& point, int divisor)
 {
-	t_map_point_3d result = point;
+	t_map_point_3d result(point);
 
 	result /= divisor;
 	return result;
@@ -97,7 +115,7 @@ inline t_map_point_3d operator/(t_map_point_3d const& point, int divisor)
 
 inline t_map_point_3d operator<<(t_map_point_3d const& point, int shift)
 {
-	t_map_point_3d result = point;
+	t_map_point_3d result(point);
 
 	result <<= shift;
 	return result;
@@ -105,7 +123,7 @@ inline t_map_point_3d operator<<(t_map_point_3d const& point, int shift)
 
 inline t_map_point_3d operator>>(t_map_point_3d const& point, int shift)
 {
-	t_map_point_3d result = point;
+	t_map_point_3d result(point);
 
 	result >>= shift;
 	return result;

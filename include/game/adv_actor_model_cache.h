@@ -6,7 +6,6 @@
 
 #include <string>
 
-#include "abstract_cache.h"
 #include "cached_ptr.h"
 #include "creature_type.h"
 #include "tile_size.h"

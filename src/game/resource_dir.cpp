@@ -93,7 +93,7 @@ void add_resource_folder(char const* folder)
 		{
 			if (file_dir.get_size() < 1)
 				continue;
-			if (!file_dir[0].m_alias.empty())
+			else if (!file_dir[0].m_alias.empty())
 			{
 				add_alias(file_dir[0].m_alias, find_data.name, g_directory);
 				continue;

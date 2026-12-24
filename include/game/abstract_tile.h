@@ -117,10 +117,10 @@ public:
 	}
 
 	t_skill_mastery          get_anti_stealth(int player_number) const;
-	t_road_transition const& get_road_transition(int index) const
+	t_road_transition const& get_road_transition(int transition_num) const
 	{
-		assert(index >= 0 && index < get_road_transition_count());
-		return m_transition_info->road_transitions[index];
+		assert(transition_num >= 0 && transition_num < get_road_transition_count());
+		return m_transition_info->road_transitions[transition_num];
 	}
 	int get_road_transition_count() const
 	{
@@ -146,10 +146,10 @@ public:
 	{
 		return m_terrain_subtype;
 	}
-	t_terrain_transition const& get_terrain_transition(int index) const
+	t_terrain_transition const& get_terrain_transition(int transition_num) const
 	{
-		assert(index >= 0 && index < get_terrain_transition_count());
-		return m_transition_info->terrain_transitions[index];
+		assert(transition_num >= 0 && transition_num < get_terrain_transition_count());
+		return m_transition_info->terrain_transitions[transition_num];
 	}
 	int get_terrain_transition_count() const
 	{

@@ -56,6 +56,10 @@ public:
 	{
 		return m_is_bridge;
 	}
+	bool is_forbidden() const
+	{
+		return m_is_forbidden;
+	}
 	bool is_quicksand() const
 	{
 		return m_is_quicksand;

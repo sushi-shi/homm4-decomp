@@ -303,7 +303,7 @@ void t_ai_combat_data_cache::generate_attack_angles(t_combat_creature const& cre
 
 				t_combat_path_data const& data = path_finder.get_data(point);
 
-				if (!data.is_visited || data.is_blocked)
+				if (!data.is_reached || data.is_obstacle)
 					continue;
 				vector = center - ((point << 4) + t_map_point_2d(half_size, half_size));
 
@@ -626,9 +626,9 @@ t_combat_path_map const& t_ai_combat_data_cache::get_obstacle_map(int footprint_
 			int                    size = battlefield.get_size();
 			t_combat_path_blockage blockage;
 
-			blockage.is_blocked = false;
-			blockage.is_gate = false;
-			blockage.is_moat = false;
+			blockage.is_obstacle = false;
+			blockage.is_tower = false;
+			blockage.is_wall = false;
 			m_blockage_map.reset(new t_combat_path_blockage_map(size, 16, k_battlefield_size, blockage));
 			m_blockage_map->mark_obstacles(battlefield);
 		}
@@ -975,7 +975,7 @@ static void mark_melee_ranges(t_battlefield& battlefield, t_isometric_map<double
 
 			while (count--)
 			{
-				if (data->unknown_7)
+				if (data->is_attack_only)
 					*cell += value;
 				data++;
 				cell++;

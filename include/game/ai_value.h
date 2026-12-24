@@ -45,17 +45,6 @@ bool player_can_afford(t_creature_array const* army, int gold);
 float ai_get_spell_power_bonus(t_spell spell, t_hero const* hero);
 float ai_get_spell_damage(t_spell spell, t_hero const* hero);
 
-float ai_value_of_skill_increase(t_hero const* hero, t_skill skill, t_creature_array const* army, bool unknown);
-bool  ai_wants_primary_skill(t_hero const* hero, t_skill_type skill, t_creature_array const* army);
-
-float ai_value_of_additional_damage(t_creature_stack const* stack, bool ranged, int low, int high);
-float ai_value_of_additional_damage(t_creature_stack const* stack, int low, int high);
-float ai_value_of_additional_hit_points(t_creature_stack const* stack, int amount);
-float ai_value_of_additional_speed(t_creature_stack const* stack, int amount);
-float ai_value_of_additional_spell_points(t_hero const* hero, int amount);
-float ai_give_artifact_to_army(t_creature_array& army, t_artifact const& artifact);
-float ai_value_of_xp(t_creature_array const* army, int experience);
-
 float ai_bonus_for_luck(int luck);
 float ai_bonus_for_morale(int morale);
 
@@ -76,6 +65,7 @@ float ai_value_of_additional_hit_points(t_creature_stack const* stack, int hit_p
 float ai_value_of_additional_speed(t_creature_stack const* stack, int speed);
 float ai_value_of_additional_spell_points(t_hero const* hero, int spell_points);
 
+bool  ai_wants_primary_skill(t_hero const* hero, t_skill_type skill, t_creature_array const* army);
 float ai_value_of_skill_increase(t_hero const* hero, t_skill skill, t_creature_array const* army, bool including_related);
 float ai_value_of_skill_increase_minus_cost(t_hero const* hero, t_skill skill, int cost, t_creature_array const* army,
                                             bool including_related);

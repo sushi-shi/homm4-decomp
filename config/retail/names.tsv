@@ -42,6 +42,7 @@ rva	kind	unit	name
 0x15f840	function	-	??0t_battlefield@@QAE@PAVt_creature_array@@0ABUt_combat_escape_data@@H@Z
 0x170f30	function	-	?get_creature@t_battlefield@@QBEPAVt_combat_creature@@H@Z
 0x170f70	function	-	?get_stationary_object@t_battlefield@@QBE?AV?$t_counted_ptr@Vt_stationary_combat_object@@@@H@Z
+0x1769b0	function	-	?get_area_targets@t_battlefield@@QBE?AVt_combat_creature_list@@ABUt_map_point_2d@@H_N@Z
 0x177f50	function	-	?get_new_stationary_object_id@t_battlefield@@QAEJXZ
 0x1780a0	function	-	?read@t_battlefield@@QAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@PAVt_combat_context@@@Z
 0x17bdf0	function	-	??1t_combat_area_shader_map@@QAE@XZ
@@ -543,7 +544,6 @@ rva	kind	unit	name
 0x57978c	data	-	??_7t_network_message_processor@@6B@
 0x579b90	data	-	??_8t_adventure_object@@7B@
 0x57a768	data	ai_combat_data_cache	_k_area_effect_spells
-0x57a7a4	data	-	?k_mine_value_days@@3HB
 0x57a8ec	data	-	__real@4@3ffdcccccd0000000000
 0x57a8f4	data	-	__real@4@3ffbccccccccccccd000
 0x57a8f8	data	-	__real@4@3ff8a3d70a0000000000
@@ -897,6 +897,7 @@ rva	kind	unit	name
 0x699b10	data	-	?_Nil@?$_Tree@V?$t_counted_ptr@Vt_combat_creature@@@@V1@U_Kfn@?$set@V?$t_counted_ptr@Vt_combat_creature@@@@U?$less@V?$t_counted_ptr@Vt_combat_creature@@@@@std@@V?$allocator@V?$t_counted_ptr@Vt_combat_creature@@@@@3@@std@@U?$less@V?$t_counted_ptr@Vt_combat_creature@@@@@4@V?$allocator@V?$t_counted_ptr@Vt_combat_creature@@@@@4@@std@@1PAU_Node@12@A
 0x699b14	data	-	?_Nilrefs@?$_Tree@V?$t_counted_ptr@Vt_combat_creature@@@@V1@U_Kfn@?$set@V?$t_counted_ptr@Vt_combat_creature@@@@U?$less@V?$t_counted_ptr@Vt_combat_creature@@@@@std@@V?$allocator@V?$t_counted_ptr@Vt_combat_creature@@@@@3@@std@@U?$less@V?$t_counted_ptr@Vt_combat_creature@@@@@4@V?$allocator@V?$t_counted_ptr@Vt_combat_creature@@@@@4@@std@@1IA
 0x699b18	data	-	?_Nil@?$_Tree@Ut_turns_to_combat_key@t_ai_combat_data_cache@@U?$pair@$$CBUt_turns_to_combat_key@t_ai_combat_data_cache@@H@std@@U_Kfn@?$map@Ut_turns_to_combat_key@t_ai_combat_data_cache@@HVt_turns_to_combat_predicate@2@V?$allocator@H@std@@@4@Vt_turns_to_combat_predicate@2@V?$allocator@H@4@@std@@1PAU_Node@12@A
+0x699b1c	data	-	?_Nilrefs@?$_Tree@Ut_turns_to_combat_key@t_ai_combat_data_cache@@U?$pair@$$CBUt_turns_to_combat_key@t_ai_combat_data_cache@@H@std@@U_Kfn@?$map@Ut_turns_to_combat_key@t_ai_combat_data_cache@@HVt_turns_to_combat_predicate@2@V?$allocator@H@std@@@4@Vt_turns_to_combat_predicate@2@V?$allocator@H@4@@std@@1IA
 0x699b28	data	ai_value	_k_tile_size
 0x699b30	data	-	?_Nilrefs@?$_Tree@W4t_spell@@W41@U_Kfn@?$set@W4t_spell@@U?$less@W4t_spell@@@std@@V?$allocator@W4t_spell@@@3@@std@@U?$less@W4t_spell@@@4@V?$allocator@W4t_spell@@@4@@std@@1IA
 0x699b34	data	-	?_Nil@?$_Tree@W4t_spell@@W41@U_Kfn@?$set@W4t_spell@@U?$less@W4t_spell@@@std@@V?$allocator@W4t_spell@@@3@@std@@U?$less@W4t_spell@@@4@V?$allocator@W4t_spell@@@4@@std@@1PAU_Node@12@A
@@ -994,6 +995,12 @@ rva	kind	unit	name
 0x6a70a0	data	combat_object_model_cache	_?caches@?1??get_combat_object_model_cache@@YA?AVt_combat_object_model_cache@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@N@Z@4V?$map@Ut_key@?%C:\Work\game\combat_object_model_cache.cpp1946416014@@Vt_combat_object_model_cache@@U?$less@Ut_key@?%C:\Work\game\combat_object_model_cache.cpp1946416014@@@std@@V?$allocator@Vt_combat_object_model_cache@@@5@@4@A
 0x6a70b4	data	combat_object_model_cache	?_Nilrefs@?$_Tree@Ut_key@?%C:\Work\game\combat_object_model_cache.cpp1946416014@@U?$pair@$$CBUt_key@?%C:\Work\game\combat_object_model_cache.cpp1946416014@@Vt_combat_object_model_cache@@@std@@U_Kfn@?$map@Ut_key@?%C:\Work\game\combat_object_model_cache.cpp1946416014@@Vt_combat_object_model_cache@@U?$less@Ut_key@?%C:\Work\game\combat_object_model_cache.cpp1946416014@@@std@@V?$allocator@Vt_combat_object_model_cache@@@5@@4@U?$less@Ut_key@?%C:\Work\game\combat_object_model_cache.cpp1946416014@@@4@V?$allocator@Vt_combat_object_model_cache@@@4@@std@@1IA
 0x6a70b8	data	combat_object_model_cache	?_Nil@?$_Tree@Ut_key@?%C:\Work\game\combat_object_model_cache.cpp1946416014@@U?$pair@$$CBUt_key@?%C:\Work\game\combat_object_model_cache.cpp1946416014@@Vt_combat_object_model_cache@@@std@@U_Kfn@?$map@Ut_key@?%C:\Work\game\combat_object_model_cache.cpp1946416014@@Vt_combat_object_model_cache@@U?$less@Ut_key@?%C:\Work\game\combat_object_model_cache.cpp1946416014@@@std@@V?$allocator@Vt_combat_object_model_cache@@@5@@4@U?$less@Ut_key@?%C:\Work\game\combat_object_model_cache.cpp1946416014@@@4@V?$allocator@Vt_combat_object_model_cache@@@4@@std@@1PAU_Node@12@A
+0x6aa490	data	combat_path_finder_base	_k_unknown_battlefield_size_4
+0x6aa498	data	combat_path_finder_base	_k_half_battlefield_cell
+0x6aa4a0	data	combat_path_finder_base	_k_unknown_battlefield_size_2
+0x6aa4a8	data	combat_path_finder_base	_k_unknown_battlefield_size_1
+0x6aa4b0	data	combat_path_finder_base	_k_battlefield_size
+0x6aa4b8	data	combat_path_finder_base	_k_tile_size
 0x6aa4c0	data	combat_reader	_g_stationary_registration
 0x6aa4c4	data	combat_reader	_g_quicksand_registration
 0x6aa4c8	data	combat_reader	_g_compound_object_registration

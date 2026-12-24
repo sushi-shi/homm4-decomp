@@ -1558,7 +1558,6 @@ unit = "ai_value"
 source = "src/game/ai_value.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
-
 [[unit]]
 unit = "weekly_generator"
 source = "src/game/weekly_generator.cpp"
@@ -1971,7 +1970,6 @@ unit = "dialog_high_score"
 source = "src/game/dialog_high_score.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
-
 [[unit]]
 unit = "ai_town_data_cache"
 source = "src/game/ai_town_data_cache.cpp"
@@ -1985,4 +1983,9 @@ flags = "game_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "ai_combat_data_cache"
 source = "src/game/ai_combat_data_cache.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "combat_path_finder_base"
+source = "src/game/combat_path_finder_base.cpp"
 flags = "game_o2_ob2_mt_gx_gr"

@@ -57,10 +57,6 @@ public:
 	{
 		return m_location;
 	}
-	t_town*            get_town() const
-	{
-		return m_town;
-	}
 
 	virtual bool                  allows_auto_arrange(bool unknown) const;
 	virtual bool const*           get_are_real_armies() const; // for the attacker and for the defender

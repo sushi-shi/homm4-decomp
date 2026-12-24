@@ -1,12 +1,12 @@
-// What the path finders of the battlefield have in common: a map with the ways that they found, and a map of what stands in the
-// way.
+// The search for the ways over the battlefield: a cell after the other, the cheapest first.
 //
-// Evidence: init_map (0x0060E380), mark_obstacle (0x0060E4A0), push_first_point (0x0060E7A0), mark_reachable_points (0x0060E9F0)
-// and mark_obstacles (0x0060ECB0) use the members. The names of the classes and functions are those of the debug map, the
-// members are ours.
+// Evidence: the classes and functions have the names of the debug build. The constructors 0x0060E230 and 0x0060E600 and
+// push_first_point (0x0060E7A0) give the layouts; the names of the members and bits are ours.
 #ifndef COMBAT_PATH_FINDER_BASE_H
 #define COMBAT_PATH_FINDER_BASE_H
 
+#include <functional>
+#include <queue>
 #include <vector>
 
 #include "isometric_map.h"
@@ -15,58 +15,61 @@
 class t_battlefield;
 class t_combat_footprint;
 class t_combat_object_base;
-class t_combat_path;
 
-struct t_combat_path_blockage
-{
-	unsigned is_blocked   : 1;
-	unsigned is_forbidden : 1; // a cell that nobody can enter
-	unsigned is_gate      : 1;
-	unsigned is_moat      : 1;
-};
-
+// What a creature would find if it stood on a cell.
 struct t_combat_path_data
 {
-	t_combat_path_data()
-	{
-	}
+	unsigned short move_cost;    // of a step onto the cell
+	unsigned short blocked_cost; // since the last cell on which the creature could stop
+	unsigned int   cost;         // since the start
 
-	short          unknown_00;
-	short          unknown_02;
-	int            cost;
-	unsigned       is_visited   : 1;
-	unsigned       is_covered   : 1; // by the footprint at a visited place
-	unsigned       is_blocked   : 1;
-	unsigned       is_forbidden : 1;
-	unsigned       is_off_map   : 1;
-	unsigned       is_gate      : 1;
-	unsigned       is_moat      : 1;
-	unsigned       unknown_7    : 1;
-	unsigned       unknown_8    : 5;
-	t_map_point_2d previous;
-	t_map_point_2d covered_from; // the visited place
+	unsigned int is_reached      : 1;
+	unsigned int can_land        : 1; // the creature covers the cell if it stops at landing_point
+	unsigned int is_obstacle     : 1; // others stand there, so that the creature cannot stop
+	unsigned int is_blocked      : 1;
+	unsigned int is_off_map      : 1;
+	unsigned int is_tower        : 1;
+	unsigned int is_wall         : 1;
+	unsigned int is_attack_only  : 1; // near enough for an attack
+	unsigned int attack_distance : 5;
+	unsigned int direction       : 5; // of the last step
+
+	t_map_point_2d last_point; // from which the way leads here, -1 at the start
+	t_map_point_2d landing_point;
 };
 
-struct t_combat_path_point : public t_combat_path_data
+inline bool operator>(t_combat_path_data const& left, t_combat_path_data const& right)
+{
+	return left.cost > right.cost;
+}
+
+struct t_combat_path_point : public t_combat_path_data, public t_map_point_2d
 {
 	t_combat_path_point()
 	{
 	}
-	t_combat_path_point(t_map_point_2d const& new_point);
-	t_combat_path_point(t_map_point_2d const& new_point, t_combat_path_data const& data);
-
-	t_map_point_2d point;
+	t_combat_path_point(t_map_point_2d const& point)
+		: t_map_point_2d(point)
+	{
+	}
+	t_combat_path_point(t_map_point_2d const& point, t_combat_path_data const& data)
+		: t_combat_path_data(data), t_map_point_2d(point)
+	{
+	}
 };
 
-class t_combat_path_queue
+// The last step comes first.
+class t_combat_path : public std::vector<t_combat_path_point>
 {
-public:
-	t_combat_path_queue();
+};
 
-	void clear();
-
-protected:
-	std::vector<t_combat_path_point> m_points;
+// What stands on a cell.
+struct t_combat_path_blockage
+{
+	unsigned int is_obstacle : 1;
+	unsigned int is_blocked  : 1;
+	unsigned int is_tower    : 1;
+	unsigned int is_wall     : 1;
 };
 
 class t_combat_path_blockage_map : public t_isometric_map<t_combat_path_blockage>
@@ -77,9 +80,9 @@ public:
 	{
 	}
 
-	t_combat_path_blockage can_place(t_map_point_2d const& position, t_combat_footprint const& footprint) const;
-	void                   mark(t_map_point_2d const& position, t_combat_footprint const& footprint, t_combat_path_blockage blockage);
-	void                   mark_obstacles(t_battlefield& battlefield);
+	void                   mark_obstacles(t_battlefield& battlefield); // that stay for the whole combat
+	t_combat_path_blockage can_place(t_map_point_2d const& point, t_combat_footprint const& footprint) const;
+	void                   mark(t_map_point_2d const& point, t_combat_footprint const& footprint, t_combat_path_blockage blockage);
 };
 
 class t_combat_path_map : public t_isometric_map<t_combat_path_data>
@@ -95,6 +98,16 @@ protected:
 	int m_footprint_size;
 };
 
+class t_combat_path_queue
+	: public std::priority_queue<t_combat_path_point, std::vector<t_combat_path_point>, std::greater<t_combat_path_point> >
+{
+public:
+	void clear()
+	{
+		c.clear();
+	}
+};
+
 class t_combat_path_finder_base
 {
 public:
@@ -105,30 +118,22 @@ public:
 		generate_paths();
 		return m_map.get(point);
 	}
-	bool                      get_path(t_map_point_2d point, t_combat_path& path);
-	int                       get_row_end(int row) const
-	{
-		return m_map.get_row_end(row);
-	}
-	int                       get_row_start(int row) const
-	{
-		return m_map.get_row_start(row);
-	}
-	int                       get_size() const
-	{
-		return m_map.get_size();
-	}
+	bool get_path(t_map_point_2d point, t_combat_path& path); // false if there is no way
 
 protected:
 	virtual void generate_paths() = 0;
 
+	void clear_map(t_battlefield const& battlefield, t_combat_path_blockage_map const& blockage_map,
+	               t_combat_footprint const& footprint)
+	{
+		m_map.init_map(battlefield, blockage_map, footprint);
+	}
 	void mark_reachable_points(t_combat_footprint const& footprint);
 	void push(t_combat_path_point const& point);
 	void push_first_point(t_map_point_2d const& point);
 
 	bool                m_is_initialized;
 	t_combat_path_queue m_queue;
-	bool                m_unknown_18;
 	t_combat_path_map   m_map;
 };
 

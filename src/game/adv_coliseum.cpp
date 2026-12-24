@@ -12,6 +12,7 @@
 #include "external_string.h"
 #include "hero.h"
 #include "hero_keyword_replacer.h"
+#include "hero_portrait.h"
 #include "installed_expansion.h"
 #include "music.h"
 #include "object_registration.h"

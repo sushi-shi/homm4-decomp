@@ -2069,3 +2069,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "spell_effect_window"
 source = "src/game/spell_effect_window.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "threat_footprint"
+source = "src/game/threat_footprint.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

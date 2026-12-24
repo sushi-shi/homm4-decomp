@@ -425,6 +425,7 @@ rva	kind	unit	name
 0x47b8c0	function	summon_obstacle	??_E?$t_bound_handler_2@Vt_summon_smoke@?%C:\Work\game\summon_obstacle.cpp224705972@@V?$t_counted_ptr@Vt_combat_creature@@@@Ut_map_point_2d@@@@W7AEPAXI@Z
 0x47de30	function	-	??4t_string_vector@@QAEAAV0@ABV0@@Z
 0x47f610	function	teleport_spell	??_E?$t_bound_handler@Vt_teleport_spell@@@@W7AEPAXI@Z
+0x48b390	function	threat_footprint	_$E17
 0x48c510	function	unit_48c4f0	??_Gt_timed_callback@@UAEPAXI@Z
 0x4a46a0	function	adventure_frame	??1t_timed_callback@@UAE@XZ
 0x4a8e30	function	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
@@ -1414,6 +1415,10 @@ rva	kind	unit	name
 0x6ceff0	data	teleport_spell	_k_unknown_battlefield_size_1
 0x6ceff8	data	teleport_spell	_k_battlefield_size
 0x6cf000	data	teleport_spell	_k_tile_size
+0x6cf8f8	data	threat_footprint	_?footprints@?1??get_threat_footprint@@YAABVt_threat_footprint@@HW4t_direction@@H@Z@4V?$map@Ut_key@?%C:\Work\game\threat_footprint.cpp1439012995@@Vt_threat_footprint@@U?$less@Ut_key@?%C:\Work\game\threat_footprint.cpp1439012995@@@std@@V?$allocator@Vt_threat_footprint@@@5@@std@@A
+0x6cf908	data	threat_footprint	_?$S16@?1??get_threat_footprint@@YAABVt_threat_footprint@@HW4t_direction@@H@Z@4EA
+0x6cf90c	data	threat_footprint	?_Nilrefs@?$_Tree@Ut_key@?%C:\Work\game\threat_footprint.cpp1439012995@@U?$pair@$$CBUt_key@?%C:\Work\game\threat_footprint.cpp1439012995@@Vt_threat_footprint@@@std@@U_Kfn@?$map@Ut_key@?%C:\Work\game\threat_footprint.cpp1439012995@@Vt_threat_footprint@@U?$less@Ut_key@?%C:\Work\game\threat_footprint.cpp1439012995@@@std@@V?$allocator@Vt_threat_footprint@@@5@@4@U?$less@Ut_key@?%C:\Work\game\threat_footprint.cpp1439012995@@@4@V?$allocator@Vt_threat_footprint@@@4@@std@@1IA
+0x6cf910	data	threat_footprint	?_Nil@?$_Tree@Ut_key@?%C:\Work\game\threat_footprint.cpp1439012995@@U?$pair@$$CBUt_key@?%C:\Work\game\threat_footprint.cpp1439012995@@Vt_threat_footprint@@@std@@U_Kfn@?$map@Ut_key@?%C:\Work\game\threat_footprint.cpp1439012995@@Vt_threat_footprint@@U?$less@Ut_key@?%C:\Work\game\threat_footprint.cpp1439012995@@@std@@V?$allocator@Vt_threat_footprint@@@5@@4@U?$less@Ut_key@?%C:\Work\game\threat_footprint.cpp1439012995@@@4@V?$allocator@Vt_threat_footprint@@@4@@std@@1PAU_Node@12@A
 0x6d0020	data	town	__Wios_init
 0x6d0021	data	town	__Ios_init
 0x6d0028	data	town	_k_tile_size

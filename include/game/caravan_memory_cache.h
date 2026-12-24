@@ -22,14 +22,11 @@ public:
 	t_caravan_memory_cache();
 	virtual ~t_caravan_memory_cache();
 
-	t_counted_ptr<t_memory_buffer_counted> const& get_data_buffer() const
-	{
-		return m_data;
-	}
-	unsigned short get_version() const; // in which the state is written
-	bool           read(std::streambuf& stream);
-	bool           update_state(t_caravan* caravan);
-	bool           write(std::streambuf& stream);
+	t_counted_ptr<t_memory_buffer_counted> const& get_data_buffer();
+	unsigned short                                get_version() const; // in which the state is written
+	bool                                          read(std::streambuf& stream);
+	bool                                          update_state(t_caravan* caravan);
+	bool                                          write(std::streambuf& stream);
 
 private:
 	t_counted_ptr<t_memory_buffer_counted> m_data;

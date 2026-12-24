@@ -201,6 +201,12 @@ void t_adventure_event_base::update()
 		finished();
 }
 
+// Folded with t_adv_object_flag::get_depth_offset.
+int t_adventure_event_base::get_event_type()
+{
+	return m_type;
+}
+
 VA(0x00499c00, 0xa)
 void t_adventure_event_base::set_playback(t_adventure_event_playback_base* playback)
 {

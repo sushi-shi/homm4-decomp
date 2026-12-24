@@ -247,6 +247,7 @@ public:
 	void            process_placed_events(std::string const& name, t_army& army, t_counted_ptr<t_adventure_object> object);
 	void            remove_by_deletion_marker(std::string const& name); // removes the objects with this marker
 	void            set_boolean_script_variable(std::string const& name, bool value);
+	void            attach_event_to_adventure_map(t_adventure_event_base* event);
 	void            attach_event_to_adventure_map(t_adventure_object* object, t_adventure_event_base* event);
 	bool            record_remove_event(t_adventure_object* object);
 	bool            record_set_owner_event(t_owned_adv_object* object, int player_number);
@@ -671,6 +672,9 @@ protected:
 	void initialize();
 	void initialize(int size, int level_count, int unknown_36c, t_difficulty difficulty, int unknown_9f8, int expansion);
 	void process_new_day();
+	void begin_neutral_turn(); // of the objects that have no owner
+	int  get_next_player() const;
+	void rollback_replay_events(int player_number);
 	bool is_permanently_blocked(t_adv_map_point const& point) const;
 	bool read_deletion_marker_map(std::streambuf& stream, int version);
 	bool read_events(std::streambuf& stream, int version);

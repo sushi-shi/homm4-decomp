@@ -1593,3 +1593,6 @@ rva	kind	unit	name
 0x274770	function	dialog_blacksmith	??_E?$t_bound_handler@Vt_dialog_blacksmith@@@@W7AEPAXI@Z
 0x274780	function	dialog_blacksmith	??_E?$t_bound_handler_2@Vt_dialog_blacksmith@@PAVt_button@@PAUt_blacksmith_item_struct@@@@W7AEPAXI@Z
 0x2747b0	function	dialog_blacksmith	??_E?$t_bound_handler_2@Vt_dialog_blacksmith@@PAVt_creature_array_window@@H@@W7AEPAXI@Z
+0x586918	data	-	??_7t_dialog_creature_portal@@6Bt_bitmap_layer_window@@@
+0x5868fc	data	-	??_7t_dialog_creature_portal@@6Bt_adventure_frame_listener@@@
+0x3f5cf0	function	-	??0t_recruit_dialog@@IAE@PAVt_window@@PAVt_adventure_frame@@W4t_creature_type@@HABVt_material_array@@V?$t_cached_ptr@Vt_bitmap_group@@@@H@Z

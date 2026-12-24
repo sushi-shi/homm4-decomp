@@ -2029,3 +2029,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "dialog_blacksmith"
 source = "src/game/dialog_blacksmith.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_creature_portal"
+source = "src/game/dialog_creature_portal.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

@@ -1,0 +1,21 @@
+// The images of buttons, read from the resource files.
+#ifndef BUTTON_CACHE_H
+#define BUTTON_CACHE_H
+
+#include "abstract_resource_cache.h"
+#include "bitmap_group_24.h"
+#include "button_bitmaps.h"
+
+class t_button_cache : public t_conversion_cache<t_bitmap_group_24, t_button_bitmaps>
+{
+public:
+	t_button_cache(char const* name)
+		: t_conversion_cache<t_bitmap_group_24, t_button_bitmaps>(name)
+	{
+	}
+};
+
+extern t_button_cache g_cancel_button;
+extern t_button_cache g_ok_button;
+
+#endif

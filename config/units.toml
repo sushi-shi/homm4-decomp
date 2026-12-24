@@ -1128,3 +1128,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "spell_icon"
 source = "src/game/spell_icon.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "get_artifact_damage_modifier"
+source = "src/game/get_artifact_damage_modifier.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

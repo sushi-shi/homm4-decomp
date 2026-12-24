@@ -12,6 +12,7 @@
 #include <vector>
 
 #include "artifact_effect.h"
+#include "artifact_effect_visitor.h"
 #include "artifact_type.h"
 #include "counted_ptr.h"
 
@@ -26,6 +27,8 @@ public:
 	{
 	}
 
+	// The visitor gets each effect. True if it ended the visit.
+	bool            accept(t_artifact_effect_visitor& visitor) const;
 	bool            has_effect(t_artifact_effect_type type) const;
 	bool            is_potion() const;
 	t_artifact_slot get_slot() const; // -1 for no artifact
@@ -63,6 +66,24 @@ private:
 	std::string            m_name_with_article;
 	std::string            m_pickup_text;
 };
+
+inline bool t_artifact::accept(t_artifact_effect_visitor& visitor) const
+{
+	if (m_effects.empty())
+		return false;
+
+	int i = 0;
+	int count = m_effects.size();
+
+	visitor.set_artifact(this);
+	while (i < count)
+	{
+		if (m_effects[i]->accept(visitor))
+			return true;
+		i++;
+	}
+	return false;
+}
 
 class t_artifact_list : public std::vector<t_artifact>
 {

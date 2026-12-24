@@ -19,6 +19,7 @@ enum t_hero_scriptable_event
 };
 
 class t_adventure_frame;
+class t_artifact_effect_visitor;
 struct t_skill;
 
 // The names are ours.
@@ -43,15 +44,30 @@ public:
 	virtual bool  process_triggerable_events(t_adventure_map& map, std::string const& name, t_creature_array* army,
 	                                         t_player* player, t_adv_map_point const* location);
 
+	// The visitor gets the effects of all artifacts that the hero wears. True if it ended the visit.
+	bool accept(t_artifact_effect_visitor& visitor) const;
+
+	void add_book_spell(t_spell spell)
+	{
+		m_book_spells.set(spell);
+	}
 	void add_experience(int experience)
 	{
 		m_experience += experience;
 	}
 	int  add_experience_level(); // returns the experience that the hero got for it
+	void add_scroll_spell(t_spell spell)
+	{
+		m_scroll_spells.set(spell);
+	}
 	bool can_learn(t_skill const& skill) const;
 	void check_level(t_adventure_map const& map, t_adventure_frame* frame, t_player* player);
 	void execute_script(t_hero_scriptable_event event, t_script_context_hero const& context);
 
+	bool in_spellbook(t_spell spell) const
+	{
+		return m_known_spells.test(spell);
+	}
 	std::bitset<k_spell_count> const& get_known_spells() const
 	{
 		return m_known_spells;
@@ -89,12 +105,16 @@ protected:
 private:
 	char                       m_unknown_9c[0x10];
 	t_artifact                 m_artifacts[k_artifact_slot_count]; // what the hero wears
-	char                       m_unknown_5b4[0x7c];
+	char                       m_unknown_5b4[0x14];
+	std::bitset<k_spell_count> m_book_spells; // from the spell books among the artifacts
+	char                       m_unknown_5e0[0x50];
 	int                        m_experience;
 	t_gender                   m_gender;
 	char                       m_unknown_638[0x68];
 	int                        m_level;
-	char                       m_unknown_6a4[0xdc];
+	char                       m_unknown_6a4[0x34];
+	std::bitset<k_spell_count> m_scroll_spells; // from the scrolls among the artifacts
+	char                       m_unknown_6f0[0x90];
 	std::bitset<k_spell_count> m_known_spells;
 	int                        m_spell_points;
 	char                       m_unknown_79c[0x38];

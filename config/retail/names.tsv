@@ -348,6 +348,8 @@ rva	kind	unit	name
 0x5736c4	data	hero	??_7t_read_failure_no_message@t_adventure_map@@6B@
 0x5743d0	data	-	??_7t_owned_scriptable_adv_object@@6Bt_adv_object_map_info@@@
 0x574410	data	-	??_7t_owned_scriptable_adv_object@@6B@
+0x574590	data	-	__real@4@3ffd8000000000000000
+0x574a70	data	-	__real@4@3ffccccccd0000000000
 0x574c30	data	-	??_7t_adv_garrison@@6Bt_adv_object_map_info@@@
 0x574c70	data	-	??_7t_adv_garrison@@6B@
 0x574df0	data	-	??_8t_adv_garrison@@7B@
@@ -361,6 +363,7 @@ rva	kind	unit	name
 0x576aa4	data	-	??_7t_adv_prison@@6B@
 0x576be0	data	-	??_8t_adv_prison@@7Bt_adventure_object@@@
 0x576bec	data	-	??_8t_adv_prison@@7Bt_abstract_stationary_adv_object@@@
+0x576f60	data	-	__real@4@3ffbcccccd0000000000
 0x577474	data	-	??_7t_adv_sign@@6Bt_adv_object_map_info@@@
 0x5774b4	data	-	??_7t_adv_sign@@6B@
 0x5775f0	data	-	??_8t_adv_sign@@7Bt_adventure_object@@@
@@ -373,8 +376,10 @@ rva	kind	unit	name
 0x578e14	data	-	__real@4@3fff8000000000000000
 0x578e40	data	-	__real@4@3ff8a3d70a3d70a3d800
 0x57978c	data	-	??_7t_network_message_processor@@6B@
-0x57a7a0	data	-	?k_ai_value_of_experience@@3MB
+0x57a8ec	data	-	__real@4@3ffdcccccd0000000000
+0x57a8f4	data	-	__real@4@3ffbccccccccccccd000
 0x57a8f8	data	-	__real@4@3ff8a3d70a0000000000
+0x57a93c	data	-	__real@4@3ffcccccccccccccd000
 0x57ac7c	data	-	??_8t_army@@7B@
 0x57ac84	data	-	??_8t_army@@7Bt_adventure_object@@@
 0x57ac90	data	-	??_8t_army@@7Bt_abstract_adv_actor@@@
@@ -584,6 +589,7 @@ rva	kind	unit	name
 0x699378	data	-	?_Nil@?$_Tree@W4t_artifact_type@@U?$pair@$$CBW4t_artifact_type@@W4t_ai_importance@@@std@@U_Kfn@?$map@W4t_artifact_type@@W4t_ai_importance@@U?$less@W4t_artifact_type@@@std@@V?$allocator@W4t_ai_importance@@@4@@3@U?$less@W4t_artifact_type@@@3@V?$allocator@W4t_ai_importance@@@3@@std@@1PAU_Node@12@A
 0x6993ac	data	-	?_Nil@?$_Tree@W4t_spell@@U?$pair@$$CBW4t_spell@@W4t_ai_importance@@@std@@U_Kfn@?$map@W4t_spell@@W4t_ai_importance@@U?$less@W4t_spell@@@std@@V?$allocator@W4t_ai_importance@@@4@@3@U?$less@W4t_spell@@@3@V?$allocator@W4t_ai_importance@@@3@@std@@1PAU_Node@12@A
 0x699afc	data	-	?_Nil@?$_Tree@QBVt_combat_creature@@U?$pair@QBVt_combat_creature@@H@std@@U_Kfn@?$map@QBVt_combat_creature@@HU?$less@QBVt_combat_creature@@@std@@V?$allocator@H@3@@3@U?$less@QBVt_combat_creature@@@3@V?$allocator@H@3@@std@@1PAU_Node@12@A
+0x699b28	data	ai_value	_k_tile_size
 0x699b30	data	-	?_Nilrefs@?$_Tree@W4t_spell@@W41@U_Kfn@?$set@W4t_spell@@U?$less@W4t_spell@@@std@@V?$allocator@W4t_spell@@@3@@std@@U?$less@W4t_spell@@@4@V?$allocator@W4t_spell@@@4@@std@@1IA
 0x699b34	data	-	?_Nil@?$_Tree@W4t_spell@@W41@U_Kfn@?$set@W4t_spell@@U?$less@W4t_spell@@@std@@V?$allocator@W4t_spell@@@3@@std@@U?$less@W4t_spell@@@4@V?$allocator@W4t_spell@@@4@@std@@1PAU_Node@12@A
 0x699b74	data	army	_s_initializer

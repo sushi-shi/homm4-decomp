@@ -35,7 +35,8 @@ struct t_artifact_value_query
 	float                        value; // of the artifact alone
 };
 
-extern float const k_ai_value_of_experience; // of one point
+extern float const k_ai_creature_value_modifier;
+extern int const   k_ai_mine_value_multiplier;
 
 int  get_player_number(t_creature_array const& army);
 bool player_can_afford(t_creature_array const* army, int gold);
@@ -77,6 +78,7 @@ float ai_average_of_upgradable_skill_value(t_hero const* hero, float cost, t_ski
 float ai_summed_primary_skill_value(float cost, bool might, t_creature_array const* army, t_single_use_object const* object);
 float ai_summed_skill_value(float cost, t_skill_type first, t_skill_type last, t_creature_array const* army);
 
+float ai_value_of_generic_damage_spell_amount(t_hero const* hero, int amount);
 float ai_value_of_generic_spell(t_hero const* hero, t_creature_array const* army, t_town_type alignment, int level);
 float ai_value_of_spell(t_hero const* hero, t_spell spell, t_creature_array const* army, bool ignore_requirements);
 

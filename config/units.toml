@@ -624,6 +624,11 @@ source = "src/game/battlefield_preset_map.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "sound_cache"
+source = "src/game/sound_cache.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "script_player_number"
 source = "src/game/script_player_number.cpp"
 flags = "game_o2_ob2_mt_gx_gr"

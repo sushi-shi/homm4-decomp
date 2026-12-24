@@ -35,6 +35,7 @@ protected:
 private:
 	bool find_resource(t_resource_directory const* directory);
 
+protected:
 	t_counted_ptr<t_abstract_resource_file> m_file; // 0 until the resource is looked for
 	int                                     m_offset;
 	std::string                             m_name;

@@ -36,13 +36,20 @@ Each fact is stored once, and each step reads only the steps before it: `docs/to
 
 ## The order of the work
 
-Decided by the user on 2026-12-24.
+Decided by the user on 2026-12-24. Four lines of work run side by side:
 
-1. **Now: match as many functions as possible.** Write a unit as a whole, give a function that is not exact two or three informed
-   attempts, commit the unit and take the next one. No checks: they would take minutes of a shared machine after each
-   change. `scripts/homm4/core/hold.py` lists the commands that refuse to start, and says how the user ends that.
-2. **When most of the game has source and we get stuck:** all checks, CUR 100% for every function, the link order, then `.rdata`,
-   `.data` and `.bss`.
+1. **Matching.** Give a function that is not exact two or three informed attempts, commit the unit and take the next one. No checks:
+   they would take minutes of a shared machine after each change.
+2. **The link.** Our objects in the original order, compared with the executable by section: first the order of the functions, then
+   the libraries, then `.rdata`, `.data` and `.bss`. It uses the best objects there are and does not wait for the last function.
+3. **Lost helpers.** The release build expanded most inline functions. The debug map names them and the object that needed each one
+   first, so every place that wrote one out by hand can be found and gets the call back.
+4. **Cleanup.** As in the Heroes III project, starting with the units that nobody matches any more: names, enums, `bool`, casts,
+   comments, helpers in their proper header.
+
+Still switched off, until the user says so: the tests, `homm4 parity`, `homm4 vc6 check`, `homm4 status update` and `check`, builds
+of all units with their report, and work that only serves to bring CUR back to MAX. `scripts/homm4/core/hold.py` lists the commands
+that refuse to start.
 
 ## Matching loop
 
@@ -59,7 +66,7 @@ Decided by the user on 2026-12-24.
 - The goal is CUR 100% for every function. CUR is what the tree compiles to now, MAX the best score of
   this source text. CUR <= MAX.
 - MAX counts for now. If an edit elsewhere moved the state of the compiler and a function fell, exact or not, leave it alone:
-  its MAX stays. CUR 100% is work for the second phase.
+  its MAX stays. CUR 100% is later work.
 - A lower score does not refute a proven helper, type or declaration.
 - `unnamed`, `handler` and `constant` lines of a build say why a reference does not match. Settle
   them by a claim or a row with a reason. Never settle them by guessing.

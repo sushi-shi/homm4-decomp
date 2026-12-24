@@ -105,30 +105,34 @@ void t_army_dialog::setup_temp_army()
 VA(0x00528e80, 0x1c8)
 void t_army_dialog::get_transfer_costs(int& creature_cost, int& army_cost) const
 {
-	if (m_army != 0 && !m_main_army->is_graveyard() && !m_army->is_graveyard())
+	if (m_army == 0 || m_main_army->is_graveyard() || m_army->is_graveyard())
 	{
-		t_adventure_map*     map = m_main_army->get_map();
-		t_level_map_point_2d position = m_main_army->get_position();
-		t_level_map_point_2d army_position;
-		t_terrain_type       terrain = map->get_adv_tile(position).get_terrain();
-		t_terrain_type       army_terrain;
-
-		if (m_army == m_temp_army.get())
-			army_position = m_temp_army_position;
-		else
-			army_position = m_army->get_position();
-		army_terrain = map->get_adv_tile(army_position).get_terrain();
-		creature_cost = get_terrain_cost(terrain);
-		army_cost = get_terrain_cost(army_terrain);
-		if (position.row != army_position.row && position.column != army_position.column)
-		{
-			creature_cost += creature_cost >> 1;
-			army_cost += army_cost >> 1;
-		}
+		creature_cost = 0;
+		army_cost = 0;
 		return;
 	}
-	creature_cost = 0;
-	army_cost = 0;
+
+	t_adventure_map*        map = m_main_army->get_map();
+	t_level_map_point_2d    position = m_main_army->get_position();
+	t_adventure_tile const& tile = (*map)[position];
+	t_terrain_type          terrain = tile.get_terrain();
+	t_level_map_point_2d    army_position;
+
+	if (m_army == m_temp_army.get())
+		army_position = m_temp_army_position;
+	else
+		army_position = m_army->get_position();
+
+	t_adventure_tile const& army_tile = (*map)[army_position];
+	t_terrain_type          army_terrain = army_tile.get_terrain();
+
+	creature_cost = get_terrain_cost(terrain);
+	army_cost = get_terrain_cost(army_terrain);
+	if (position.row != army_position.row && position.column != army_position.column)
+	{
+		creature_cost += creature_cost >> 1;
+		army_cost += army_cost >> 1;
+	}
 }
 
 VA(0x00529050, 0x3f6)

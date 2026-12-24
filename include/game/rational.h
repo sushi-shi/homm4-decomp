@@ -2,6 +2,8 @@
 #ifndef RATIONAL_H
 #define RATIONAL_H
 
+#include <cassert>
+
 #include "greatest_common_divisor.h"
 
 template <class t_type>
@@ -63,6 +65,8 @@ public:
 	}
 	t_rational& operator/=(t_rational const& other)
 	{
+		assert(other.m_numerator != 0);
+
 		t_type divisor_1 = greatest_common_divisor(m_numerator, other.m_numerator);
 		t_type divisor_2 = greatest_common_divisor(m_denominator, other.m_denominator);
 
@@ -74,6 +78,8 @@ public:
 private:
 	void normalize()
 	{
+		assert(m_denominator != 0);
+
 		t_type divisor = greatest_common_divisor(m_numerator, m_denominator);
 
 		m_numerator /= divisor;
@@ -154,15 +160,17 @@ inline int round_to_nearest(t_rational<int> const& value)
 	int result = value.numerator() / value.denominator();
 	int remainder = value.numerator() % value.denominator();
 
-	if (value.numerator() < 0)
+	if (value.numerator() >= 0)
 	{
-		if (-remainder * 2 > value.denominator())
-			result--;
+		assert(remainder >= 0);
+		if (remainder * 2 >= value.denominator())
+			result++;
 	}
 	else
 	{
-		if (remainder * 2 >= value.denominator())
-			result++;
+		assert(remainder <= 0);
+		if (-remainder * 2 > value.denominator())
+			result--;
 	}
 	return result;
 }

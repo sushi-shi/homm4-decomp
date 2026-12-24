@@ -147,7 +147,7 @@ void t_adv_obelisk::place_artifact(t_adventure_map* map, t_army* army)
 	std::vector<t_stationary_adventure_object*> decorations;
 	std::vector<t_level_map_point_2d>           decoration_positions;
 	std::vector<int>                            radii;
-	std::list<t_obelisk_marker>                 markers = map->get_obelisk_markers(color);
+	std::list<t_obelisk_marker>                 markers = map->get_obelisk_marker_list(color);
 	int                                         i;
 
 	if (markers.size() != 0)

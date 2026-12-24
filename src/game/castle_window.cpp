@@ -87,11 +87,10 @@ t_castle_window::t_castle_window(t_town* town, t_town_window* town_window, int d
 	rect = m_bitmaps->get_rect();
 	rect += (parent_rect.size() - rect.size()) / 2;
 
-	t_screen_point origin(0, 0);
-
 	init(rect);
 
-	std::string name;
+	t_screen_point origin(0, 0);
+	std::string    name;
 
 	layer = m_bitmaps->find("background");
 	new t_bitmap_layer_window(layer, origin, this, true);

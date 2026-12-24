@@ -61,7 +61,8 @@ VA(0x008c9fd0, 0xeb8)
 void t_war_institute::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                        t_adventure_frame* frame)
 {
-	int i;
+	t_hero* hero;
+	int     i;
 
 	if (army->get_owner_number() < 0)
 		return;
@@ -70,7 +71,7 @@ void t_war_institute::activate_trigger(t_army* army, t_adv_map_point const& poin
 
 	if (owner->is_computer())
 	{
-		for (i = 0; i < t_creature_array::k_size; i++)
+		for (int i = 0; i < t_creature_array::k_size; i++)
 		{
 			if (!player_can_afford(army, k_price))
 				return;
@@ -97,10 +98,11 @@ void t_war_institute::activate_trigger(t_army* army, t_adv_map_point const& poin
 	std::string          name;
 	bool                 are_dead = true;
 	bool                 has_heroes = false;
+	int                  index = 0;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
-		t_hero* hero = (*creatures)[i].get_hero();
+		hero = (*creatures)[i].get_hero();
 
 		if (hero == 0)
 			continue;
@@ -109,7 +111,9 @@ void t_war_institute::activate_trigger(t_army* army, t_adv_map_point const& poin
 			continue;
 		are_dead = false;
 		heroes.push_back(hero);
-		if (!hero->has_visited(*this) && has_upgradable_skills(hero))
+		if (hero->has_visited(*this))
+			continue;
+		if (has_upgradable_skills(hero))
 			accepted_heroes.push_back(hero);
 	}
 
@@ -145,7 +149,7 @@ void t_war_institute::activate_trigger(t_army* army, t_adv_map_point const& poin
 	std::vector<t_hero*> buyers;
 
 	buyers = select_heroes_dialog(heroes, accepted_heroes, frame, army);
-	if (buyers.empty())
+	if (buyers.size() == 0)
 	{
 		play_music(music);
 		return;
@@ -158,9 +162,7 @@ void t_war_institute::activate_trigger(t_army* army, t_adv_map_point const& poin
 	for (i = 0; i < buyers.size(); i++)
 	{
 		skills = get_upgradable_skills(buyers[i]);
-
-		int index = random(0, skills.size() - 1);
-
+		index = random(0, skills.size() - 1);
 		buyers[i]->learn_skill(skills[index], army->get_owner());
 		show_upgraded_hero_skill(buyers[i], skills[index], dialog);
 		buyers[i]->set_visited(*this, true);

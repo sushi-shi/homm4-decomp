@@ -826,7 +826,9 @@ void t_battlefield::add(t_combat_creature* creature)
 
 	for (; position != stop; ++position)
 	{
-		if (depth > (*position)->get_depth())
+		int other_depth = (*position)->get_depth();
+
+		if (depth > other_depth)
 			break;
 	}
 	m_creatures.insert(position, creature);
@@ -924,10 +926,9 @@ int t_battlefield::compute_terrain_height(t_map_point_2d const& position, t_map_
 VA(0x00563470, 0x3e)
 int t_battlefield::compute_terrain_height_under_object(t_abstract_combat_object const& object, t_map_point_2d const& position) const
 {
-	int            offset = object.get_half_footprint_size();
-	t_map_point_2d center = position;
+	int            offset = object.get_footprint_size() << 3;
+	t_map_point_2d center(position.row + offset, position.column + offset);
 
-	center += t_map_point_2d(offset, offset);
 	return compute_terrain_height(center);
 }
 
@@ -1198,6 +1199,7 @@ void t_battlefield::change_model(t_combat_creature& creature, t_cached_ptr<t_com
 VA(0x005640a0, 0x1c0)
 void t_battlefield::move_object(t_abstract_combat_object& object, t_map_point_3d const& position)
 {
+	assert(object.get_list_position() != t_combat_object_list::iterator());
 	if (position == object.get_position())
 		return;
 
@@ -1210,7 +1212,11 @@ void t_battlefield::move_object(t_abstract_combat_object& object, t_map_point_3d
 		object.on_moving();
 		unstamp(&object, object.get_footprint(), object.get_cell_position());
 		if (position.height != object.get_position().height)
-			object.set_shadow_displacement(position.height - compute_terrain_height_under_object(object, position), *this);
+		{
+			int height = compute_terrain_height_under_object(object, position);
+
+			object.set_shadow_displacement(position.height - height, *this);
+		}
 	}
 	object.move(*this, position);
 	set_drawing_order(object);
@@ -1337,8 +1343,8 @@ bool t_battlefield::raw_cell_hit_test(t_point_2d<t_rational<int> > const& point,
 		else
 			cell.column++;
 		height = bottom;
-		is_left = !is_left;
 		distance = s_half_cell_width - distance;
+		is_left = !is_left;
 		corner.y += 8;
 	}
 	return false;
@@ -1369,7 +1375,7 @@ double t_battlefield::get_model_scale() const
 VA(0x00564d20, 0x150)
 t_screen_point t_battlefield::subcell_to_screen_point(t_map_point_3d const& position) const
 {
-	t_screen_point                      result = convert_map_point_to_screen(position, 1, k_battlefield_size, m_map.get_size() << 4);
+	t_screen_point                      result = convert_map_point_to_screen(position, 1, k_battlefield_size, m_map.get_size() * 16);
 	t_point_2d<t_rational<int> > const& ratio = get_view_ratio();
 
 	t_rational<int> x(result.x);

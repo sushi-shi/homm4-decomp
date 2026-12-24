@@ -9,6 +9,7 @@ rva	kind	unit	name
 0x33c80	function	-	?drop_graveyard_artifacts@t_adv_artifact_pile@@SAXAAVt_creature_array@@PAVt_player@@@Z
 0x0b6aa0	function	-	?update_materials@t_adventure_frame@@QAEXXZ
 0xc5df0	function	-	?game_over@t_adventure_frame@@QAEXW4t_game_over_result@@H_N@Z
+0xc6700	function	-	?get_turn_duration_timer@t_adventure_frame@@QBE?AV?$t_counted_ptr@Vt_turn_duration_timer@@@@XZ
 0xc7290	function	-	?test@?$bitset@$05@std@@QBE_NI@Z
 0x0c8d20	function	-	??C?$t_counted_ptr@Vt_network_manager@@@@QBEPAVt_network_manager@@XZ
 0xca8f0	function	-	??0t_adventure_frame_listener@@QAE@PAVt_adventure_frame@@@Z
@@ -47,6 +48,8 @@ rva	kind	unit	name
 0x266dd0	function	-	??0t_combined_effect@t_artifact_prop@@QAE@XZ
 0x266e30	function	-	??_Gt_combined_effect@t_artifact_prop@@UAEPAXI@Z
 0x266e50	function	-	??1t_combined_effect@t_artifact_prop@@UAE@XZ
+0x274b50	function	-	??0t_turn_duration_timer_suspender@@QAE@V?$t_counted_ptr@Vt_turn_duration_timer@@@@@Z
+0x274bd0	function	-	??1t_turn_duration_timer_suspender@@QAE@XZ
 0x2a97a0	function	-	?bound_handler@@YA?AV?$t_handler_2@PAVt_basic_dialog@@PAVt_button@@@@AAVt_dialog_combat_options@@P82@AEXPAVt_basic_dialog@@PAVt_button@@@Z@Z
 0x2a9800	function	-	?add_1st_argument@@YA?AV?$t_handler_1@PAVt_button@@@@V?$t_handler_2@PAVt_basic_dialog@@PAVt_button@@@@PAVt_basic_dialog@@@Z
 0x2a98c0	function	-	??_G?$t_bound_handler_2@Vt_dialog_combat_options@@PAVt_basic_dialog@@PAVt_button@@@@UAEPAXI@Z
@@ -59,7 +62,6 @@ rva	kind	unit	name
 0x2b5dc0	function	-	?run_full_army_dialog@@YAXPAVt_player@@PAVt_adventure_frame@@AAVt_creature_array@@2@Z
 0x2bef30	function	-	?show_learned_spells@@YAXPAVt_window@@PAVt_hero@@ABUt_skill@@ABV?$vector@W4t_spell@@V?$allocator@W4t_spell@@@std@@@std@@@Z
 0x2bf1b0	function	-	?send_learned_spells@@YAXPAVt_player@@PAVt_hero@@ABUt_skill@@ABV?$vector@W4t_spell@@V?$allocator@W4t_spell@@@std@@@std@@@Z
-0x32bca0	function	-	?check_level@t_hero@@QAEXABVt_adventure_map@@PAVt_window@@PAVt_adventure_frame@@PAVt_player@@@Z
 0x32fb30	function	hero	??0t_read_failure_no_message@t_adventure_map@@QAE@XZ
 0x331ef0	function	hero	??1?$map@HV?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@U?$less@H@2@V?$allocator@V?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@@2@@std@@QAE@XZ
 0x334260	function	hero	?insert@?$map@HV?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@U?$less@H@2@V?$allocator@V?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@@2@@std@@QAE?AU?$pair@Viterator@?$_Tree@HU?$pair@$$CBHV?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@@std@@U_Kfn@?$map@HV?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@U?$less@H@2@V?$allocator@V?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@@2@@2@U?$less@H@2@V?$allocator@V?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBHV?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@@2@@Z
@@ -82,7 +84,10 @@ rva	kind	unit	name
 0x3a4f10	function	-	?get_network_manager@@YA?AV?$t_counted_ptr@Vt_network_manager@@@@XZ
 0x3a4f40	function	-	?destroy_network_manager@@YAXXZ
 0x3a7cf0	function	-	?send@t_network_manager@@QAE_NKV?$t_counted_ptr@Vt_network_message@@@@_N1@Z
+0x3a8db0	function	-	?add_message_processor@t_network_manager@@QAEXPAVt_network_message_processor@@@Z
+0x3a8e10	function	-	?remove_message_processor@t_network_manager@@QAEXPAVt_network_message_processor@@@Z
 0x3aa370	function	-	??0t_network_message@@QAE@H@Z
+0x3aa410	function	-	?get_type@t_network_message@@QAEHXZ
 0x3ad090	function	-	?show_new_class@@YAXPAVt_hero@@@Z
 0x3ad5a0	function	-	?send_new_class@@YAXPAVt_player@@PAVt_hero@@@Z
 0x3d3ab0	function	-	?test@?$bitset@$06@std@@QBE_NI@Z
@@ -224,8 +229,10 @@ rva	kind	unit	name
 0x437c50	function	-	?k_factory@?$t_script_action_base@$0DF@Vt_script_win_game@@@@$E
 0x43c000	function	scrollbar	??_Gt_scrollbar_button@?%C:\Work\game\scrollbar.cpp1417215272@@UAEPAXI@Z
 0x43c020	function	scrollbar	??1t_scrollbar_button@?%C:\Work\game\scrollbar.cpp1417215272@@UAE@XZ
+0x44d570	function	-	?read@@YA_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@AAUt_skill@@@Z
 0x4566e0	function	skill_properties	?size@?$vector@Ut_skill_properties@?%C:\Work\game\skill_properties.cpp284942587@@V?$allocator@Ut_skill_properties@?%C:\Work\game\skill_properties.cpp284942587@@@std@@@std@@QBEIXZ
 0x47de30	function	-	??4t_string_vector@@QAEAAV0@ABV0@@Z
+0x4c9330	function	-	?suspend@t_turn_duration_timer@@QAEX_N@Z
 0x4cebc0	function	-	??0t_window_list@@QAE@ABV0@@Z
 0x4d3e70	function	-	@deflateInit_@16
 0x4d5410	function	-	@inflateInit_@12
@@ -241,6 +248,7 @@ rva	kind	unit	name
 0x578df4	data	-	??_8?$basic_ofstream@DU?$char_traits@D@std@@@std@@7B@
 0x578e14	data	-	__real@4@3fff8000000000000000
 0x578e40	data	-	__real@4@3ff8a3d70a3d70a3d800
+0x57978c	data	-	??_7t_network_message_processor@@6B@
 0x57a7a0	data	-	?k_ai_value_of_experience@@3MB
 0x57a8f8	data	-	__real@4@3ff8a3d70a0000000000
 0x57ac7c	data	-	??_8t_army@@7B@
@@ -267,6 +275,7 @@ rva	kind	unit	name
 0x586840	data	-	??_7?$t_abstract_function_2@XPAVt_basic_dialog@@PAVt_button@@@@6B@
 0x58684c	data	-	??_7?$t_add_1st_handler_1@PAVt_basic_dialog@@PAVt_button@@@@6B?$t_abstract_function_1@XPAVt_button@@@@@
 0x586858	data	-	??_7?$t_add_1st_handler_1@PAVt_basic_dialog@@PAVt_button@@@@6Bt_counted_object@@@
+0x58927c	data	-	??_7t_level_up_listener@?%C:\Work\game\hero.cpp220431084@@6B@
 0x589288	data	-	??_7t_hero@@6Bt_has_defense@@@
 0x589298	data	-	??_7t_hero@@6Bt_abstract_creature@@@
 0x589310	data	-	??_7t_hero@@6B@

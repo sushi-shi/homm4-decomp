@@ -22,6 +22,7 @@
 #include "army.h"
 #include "artifact_properties.h"
 #include "automatic_spells.h"
+#include "basic_dialog.h"
 #include "combat_actor_model_cache.h"
 #include "creature_array.h"
 #include "creature_traits.h"
@@ -37,11 +38,15 @@
 #include "hero_messages.h"
 #include "hero_portrait.h"
 #include "missile_type.h"
+#include "network_manager.h"
+#include "network_message.h"
+#include "network_message_processor.h"
 #include "player.h"
 #include "random.h"
 #include "script_targeting.h"
 #include "simple_dialog.h"
 #include "single_use_object.h"
+#include "skill_choice_dialog.h"
 #include "skill_properties.h"
 #include "sound_cache.h"
 #include "spell_properties.h"
@@ -49,6 +54,7 @@
 #include "streambuf_operators.h"
 #include "string_insensitive_compare.h"
 #include "town.h"
+#include "turn_duration_timer.h"
 #include "va.h"
 
 static int const k_map_version = 10;
@@ -195,6 +201,78 @@ bool read_old_timed_event(std::streambuf& stream, int script_version, t_ownable_
 }
 
 } // namespace
+
+namespace
+{
+// Waits until a player at another computer has chosen a skill.
+class t_level_up_listener : public t_network_message_processor
+{
+public:
+	t_level_up_listener(t_window* parent, t_adventure_frame* frame, unsigned long player_id);
+	~t_level_up_listener();
+
+	t_basic_dialog* get_dialog() const
+	{
+		return m_dialog.get();
+	}
+	t_skill const& get_skill() const
+	{
+		return m_skill;
+	}
+	bool has_failed() const
+	{
+		return m_has_failed;
+	}
+
+	virtual bool process_message(t_counted_ptr<t_network_message> message);
+
+private:
+	t_skill                        m_skill;
+	bool                           m_has_failed;
+	unsigned long                  m_player_id;
+	t_turn_duration_timer_suspender m_timer_suspender;
+	t_counted_ptr<t_basic_dialog>  m_dialog;
+};
+} // namespace
+
+VA(0x00727f20, 0x148)
+t_level_up_listener::t_level_up_listener(t_window* parent, t_adventure_frame* frame, unsigned long player_id)
+	: m_has_failed(false), m_player_id(player_id), m_timer_suspender(frame->get_turn_duration_timer())
+{
+	m_dialog = new t_basic_dialog(parent);
+	m_dialog->set_text(k_waiting_for_remote_player, k_justify_center);
+	m_dialog->open(false);
+	get_network_manager()->add_message_processor(this);
+}
+
+VA(0x00728070, 0xf0)
+t_level_up_listener::~t_level_up_listener()
+{
+	get_network_manager()->remove_message_processor(this);
+	if (m_dialog->is_open())
+		m_dialog->close(true);
+}
+
+VA(0x00728160, 0x14a)
+bool t_level_up_listener::process_message(t_counted_ptr<t_network_message> message)
+{
+	switch (message->get_type())
+	{
+	case k_message_player_left:
+		if (get<unsigned long>(*message) == m_player_id)
+		{
+			m_has_failed = true;
+			m_dialog->close(true);
+		}
+		return false;
+	case k_message_skill_chosen:
+		if (!::read(*message, m_skill))
+			m_has_failed = true;
+		m_dialog->close(true);
+		return true;
+	}
+	return false;
+}
 
 VA(0x007282b0, 0x1ba)
 void t_hero::initialize()
@@ -933,10 +1011,156 @@ static t_external_string const k_max_level_reached("hero_max_level_reached.misc"
 DATA(0x00abae38)
 static t_external_string const k_max_level_reached_title("hero_max_level_reached_title.misc");
 
+VA(0x0072ba80, 0x131)
+void show_max_level_reached(t_hero const& hero, t_window* window)
+{
+	t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(window);
+
+	dialog->add_experience_icon();
+
+	std::string text = replace_keywords(k_max_level_reached, &hero);
+
+	dialog->set_text(text, k_justify_center);
+	dialog->add_ok_button();
+	dialog->set_title(k_max_level_reached_title);
+	dialog->open(false);
+	dialog->run_modal(false);
+}
+
+VA(0x0072bbc0, 0xb4)
+void receive_max_level_reached(t_network_message* message, t_window* window)
+{
+	try
+	{
+		t_counted_ptr<t_hero> hero = new t_hero;
+
+		if (hero->read(*message))
+			show_max_level_reached(*hero, window);
+	}
+	catch (std::exception& error)
+	{
+	}
+}
+
 VA(0x0072bc80, 0x18)
 void t_hero::check_level(t_adventure_map const& map, t_adventure_frame* frame, t_player* player)
 {
 	check_level(map, frame, frame, player);
+}
+
+// The computer wants toughness and magic resistance as the hero grows; anything else is left to chance.
+static inline t_skill ai_choose_skill(t_hero const& hero, std::vector<t_skill> const& choices)
+{
+	int i;
+	int mastery = hero.get_level() / 3 - 1;
+
+	for (i = 0; i < choices.size(); i++)
+	{
+		if (choices[i].type == k_skill_toughness && choices[i].mastery <= mastery)
+			return choices[i];
+	}
+	mastery = hero.get_level() / 6 - 1;
+	for (i = 0; i < choices.size(); i++)
+	{
+		if (choices[i].type == k_skill_resistance && choices[i].mastery <= mastery)
+			return choices[i];
+	}
+	return choices[random(choices.size())];
+}
+
+VA(0x0072bca0, 0x700)
+void t_hero::check_level(t_adventure_map const& map, t_window* window, t_adventure_frame* frame, t_player* player)
+{
+	int level = get_level_of_experience(m_experience);
+
+	if (player != 0 && player->has_max_level() && level > player->get_max_level())
+		level = player->get_max_level();
+
+	bool ask = player != 0 && !player->is_computer() && window != 0 && frame != 0 && !m_max_experience_flag;
+
+	if (ask && level > m_level && frame->get_map_window() != 0)
+		frame->get_map_window()->halt_movement();
+	while (level > m_level)
+	{
+		t_skill skill;
+		bool    choose = false;
+
+		if (ask)
+		{
+			if (player->is_local())
+			{
+				t_counted_ptr<t_skill_choice_dialog> dialog;
+
+				dialog = new t_skill_choice_dialog(*this, window, map);
+				dialog->run_modal(false);
+				skill = dialog->get_choice();
+			}
+			else
+			{
+				try
+				{
+					t_level_up_listener              listener(window, frame, player->get_network_id());
+					t_counted_ptr<t_network_message> message = new t_network_message(k_message_choose_skill);
+
+					if (!write(*message)
+					    || !get_network_manager()->send(player->get_network_id(), message, false, true))
+						choose = true;
+					else
+					{
+						if (listener.get_dialog()->is_open())
+							listener.get_dialog()->run_modal(false);
+						if (listener.has_failed())
+							choose = true;
+						else
+							skill = listener.get_skill();
+					}
+				}
+				catch (...)
+				{
+					choose = true;
+				}
+			}
+		}
+		if (!ask || choose)
+		{
+			std::vector<t_skill> choices = get_skill_choices(map);
+
+			if (choices.empty())
+				skill.type = k_skill_none;
+			else
+				skill = ai_choose_skill(*this, choices);
+		}
+
+		int health = (get_hit_points() - get_wounds()) * 100 / get_hit_points();
+
+		m_level++;
+		if (skill.type != k_skill_none)
+			learn_skill(skill, player, ask);
+		m_wounds = get_hit_points() - get_hit_points() * health / 100;
+	}
+	if (player != 0 && player->has_max_level() && m_experience > get_experience(player->get_max_level()))
+	{
+		m_experience = get_experience(player->get_max_level());
+		if (ask)
+		{
+			m_max_experience_flag = true;
+			if (player->is_local())
+				show_max_level_reached(*this, window);
+			else
+			{
+				try
+				{
+					t_counted_ptr<t_network_message> message = new t_network_message(k_message_max_level_reached);
+
+					if (write(*message))
+						get_network_manager()->send(player->get_network_id(), message, false, true);
+				}
+				catch (...)
+				{
+				}
+			}
+		}
+	}
 }
 
 VA(0x0072c3a0, 0x53)

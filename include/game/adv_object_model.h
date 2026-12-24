@@ -140,4 +140,9 @@ public:
 	t_adv_object_model(t_adv_object_model_24 const& other);
 };
 
+inline bool read(std::streambuf& stream, t_adv_object_model_24& model)
+{
+	return model.read(stream);
+}
+
 #endif

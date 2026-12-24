@@ -213,6 +213,7 @@ public:
 	bool            record_update_event(t_adventure_object* object, bool unknown);
 	bool            record_update_event(t_caravan* caravan);
 	bool            record_look_trigger_event(t_actor* actor, t_direction direction);
+	bool            record_set_action_event(t_actor* actor, t_adv_actor_action_id action);
 	bool            record_mover_event(t_army* army, t_adventure_path const& path, bool only_today, t_adv_map_point start);
 	bool            record_teleport_event(t_adventure_object* object, t_adv_map_point from, t_level_map_point_2d to);
 	// map_number: which of the maps of the campaign it is.
@@ -237,6 +238,14 @@ public:
 	void set_game_over(bool is_game_over)
 	{
 		m_is_game_over = is_game_over;
+	}
+	void add_turn_time(unsigned long time)
+	{
+		m_turn_time += time;
+	}
+	unsigned long get_turn_time() const
+	{
+		return m_turn_time;
 	}
 	int get_turn_duration_index() const // 0 without a limit
 	{
@@ -662,7 +671,7 @@ private:
 	char                                  m_unknown_9e8[4];
 	std::list<t_counted_ptr<t_town> >     m_towns;
 	int                                   m_turn_duration_index;
-	char                                  m_unknown_9fc[4];
+	unsigned long                         m_turn_time; // how much of the turn is over, in milliseconds
 	t_triggerable_event_vector            m_triggerable_events;
 	t_continuous_event_vector             m_continuous_events;
 	t_artifact_set                        m_used_artifacts; // they are not found again before all others were

@@ -14,6 +14,7 @@
 #include "map_point_2d.h"
 #include "quad.h"
 #include "screen_point.h"
+#include "screen_rect.h"
 
 class t_abstract_adv_object;
 class t_abstract_adventure_tile;
@@ -27,6 +28,16 @@ class t_isometric_vertex_map;
 class t_abstract_adventure_map
 {
 public:
+	struct t_params
+	{
+		int  size;
+		int  num_levels;
+		long terrain_random_seed;
+	};
+
+	t_abstract_adventure_map(t_params const& params);
+	t_abstract_adventure_map(int size, int num_levels, long terrain_random_seed);
+	t_abstract_adventure_map(t_abstract_adventure_map const& other);
 	virtual ~t_abstract_adventure_map();
 
 	virtual int compute_height(t_abstract_adv_object const& object, t_level_map_point_2d const& point) const;
@@ -75,15 +86,23 @@ public:
 	bool                             is_valid(t_map_point_2d const& point) const;
 	bool                             is_valid(t_level_map_point_2d const& point) const;
 	bool                             is_valid_view_cell(int level, t_screen_point const& point) const;
+	bool                             is_vertex_valid(t_map_point_2d const& point) const;
+	bool                             is_vertex_valid(t_level_map_point_2d const& point) const;
+
+	t_abstract_adventure_map& operator=(t_abstract_adventure_map const& other);
 
 protected:
 	t_abstract_adventure_map();
-	t_abstract_adventure_map(t_abstract_adventure_map const& other);
 
 	friend class t_adventure_object;
 
+	void init(t_params const& params);
 	void on_floating_object(int object_id); // it is drawn above the ground from now on
+	void on_moving_object(int object_id);
+	void on_object_moved(int object_id);
 	void on_object_placed(int object_id);
+	void on_object_sunk(int object_id); // it is drawn on the ground again
+	void on_removing_object(int object_id);
 	void set_map_description(std::string const& description);
 	void set_map_difficulty(t_difficulty difficulty);
 	void set_map_name(std::string const& name);
@@ -93,6 +112,15 @@ protected:
 
 private:
 	class t_impl;
+
+	t_screen_rect compute_object_extent(int object_id) const;
+	t_screen_rect compute_object_shadow_extent(int object_id) const;
+	int           compute_vertex_light(t_level_map_point_2d const& point) const;
+	// The later an object was placed the higher is its number. It decides which of two objects at the same depth is drawn first.
+	unsigned                   get_object_placement_num(int object_id) const;
+	t_adventure_map_view_cell& get_view_cell(int level, t_screen_point point);
+	void                       stamp_object_image(int object_id);
+	void                       unstamp_object_image(int object_id);
 
 	t_copy_on_write_ptr<t_impl> m_impl;
 };

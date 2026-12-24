@@ -757,3 +757,48 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "animated_window"
 source = "src/game/animated_window.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "material_values"
+source = "src/game/material_values.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "material_names"
+source = "src/game/material_names.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "alignment_relationship"
+source = "src/game/alignment_relationship.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "player_color"
+source = "src/game/player_color.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "town_type_set"
+source = "src/game/town_type_set.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "town_school_skills"
+source = "src/game/town_school_skills.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "random_monster_experience"
+source = "src/game/random_monster_experience.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "select_skill_from_set"
+source = "src/game/select_skill_from_set.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "skill_set"
+source = "src/game/skill_set.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

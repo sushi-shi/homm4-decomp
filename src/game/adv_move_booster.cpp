@@ -181,8 +181,10 @@ void t_adv_pathfinder::activate_trigger(t_army* army, t_adv_map_point const& poi
 	}
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
-		if (creatures[i].get_number() != 0)
-			creatures[i].add_timed_bonus(stat, 1, get_type(), 7);
+		t_creature_stack& stack = creatures[i];
+
+		if (stack.get_number() != 0)
+			stack.add_timed_bonus(stat, 1, get_type(), 7);
 	}
 
 	t_player* player = army->get_owner();

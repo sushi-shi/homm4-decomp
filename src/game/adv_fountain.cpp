@@ -176,6 +176,8 @@ float t_adv_fountain::ai_value(t_adventure_ai const& ai, t_creature_array const&
 				if (!hero->is_spell_active(k_spell_health_boost))
 					result += ai_additional_hit_point_value(hero);
 				break;
+			default:
+				assert(false);
 		}
 	}
 	return result;

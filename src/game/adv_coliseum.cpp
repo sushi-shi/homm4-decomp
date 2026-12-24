@@ -178,7 +178,7 @@ t_counted_ptr<t_creature> t_adv_coliseum::get_opponent(t_creature_stack const& h
 	if (is_human)
 		count *= get_monster_difficulty(get_map()->get_player_difficulty());
 
-	int number = static_cast<int>(count - 0.5);
+	int number = static_cast<int>(count + 0.5);
 
 	if (number < 1)
 		number = 1;

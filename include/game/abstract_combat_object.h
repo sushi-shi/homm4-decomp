@@ -144,7 +144,7 @@ public:
 	}
 	bool is_fading() const
 	{
-		return m_fader.get() != 0;
+		return m_fader != 0;
 	}
 	bool is_on_draw_list() const
 	{

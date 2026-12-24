@@ -11,47 +11,10 @@
 #include <string>
 #include <vector>
 
+#include "artifact_type.h"
 #include "counted_ptr.h"
 
 class t_artifact_effect;
-
-enum t_artifact_level
-{
-	k_artifact_level_unknown_0
-};
-
-// Where a hero wears an artifact.
-// The slots of a hero, then the kinds of slots that only the tables of artifacts name.
-enum t_artifact_slot
-{
-	k_artifact_slot_bow,
-	k_artifact_slot_feet,
-	k_artifact_slot_head,
-	k_artifact_slot_left_ring,
-	k_artifact_slot_misc_1,
-	k_artifact_slot_misc_2,
-	k_artifact_slot_misc_3,
-	k_artifact_slot_misc_4,
-	k_artifact_slot_neck,
-	k_artifact_slot_right_ring,
-	k_artifact_slot_left_hand,
-	k_artifact_slot_shoulders,
-	k_artifact_slot_torso,
-	k_artifact_slot_right_hand,
-	k_artifact_slot_count,
-	k_artifact_slot_invalid = k_artifact_slot_count,
-	k_artifact_slot_both_hands,
-	k_artifact_slot_backpack,
-	k_artifact_slot_potion,
-	k_artifact_slot_miscellaneous,
-	k_artifact_slot_ring
-};
-
-enum t_artifact_type
-{
-	k_artifact_none = -1,
-	k_artifact_type_count = 248
-};
 
 class t_artifact_effect_list : public std::vector<t_counted_ptr<t_artifact_effect> >
 {

@@ -197,12 +197,9 @@ public:
 		bool left_is_folder = left->is_folder();
 		bool right_is_folder = right->is_folder();
 
-		if (left_is_folder)
-		{
-			if (!right_is_folder)
-				return true;
-		}
-		else if (right_is_folder)
+		if (left_is_folder && !right_is_folder)
+			return true;
+		if (!left_is_folder && right_is_folder)
 			return false;
 
 		int result = string_insensitive_compare(left->get_name(), right->get_name());
@@ -217,14 +214,13 @@ class t_sort_allies
 public:
 	bool operator()(t_counted_ptr<t_new_map_file_info> const& left, t_counted_ptr<t_new_map_file_info> const& right)
 	{
-		if (!left->is_folder() && !right->is_folder())
-		{
-			int left_value = get_map_header(*left).human_team_count;
-			int right_value = get_map_header(*right).human_team_count;
+		if (left->is_folder() || right->is_folder())
+			return t_sort_name()(left, right);
 
-			return left_value < right_value || left_value == right_value && t_sort_name()(left, right);
-		}
-		return t_sort_name()(left, right);
+		int left_value = get_map_header(*left).human_team_count;
+		int right_value = get_map_header(*right).human_team_count;
+
+		return left_value < right_value || left_value == right_value && t_sort_name()(left, right);
 	}
 };
 
@@ -233,14 +229,13 @@ class t_sort_difficulty
 public:
 	bool operator()(t_counted_ptr<t_new_map_file_info> const& left, t_counted_ptr<t_new_map_file_info> const& right)
 	{
-		if (!left->is_folder() && !right->is_folder())
-		{
-			int left_value = get_map_header(*left).difficulty;
-			int right_value = get_map_header(*right).difficulty;
+		if (left->is_folder() || right->is_folder())
+			return t_sort_name()(left, right);
 
-			return left_value < right_value || left_value == right_value && t_sort_name()(left, right);
-		}
-		return t_sort_name()(left, right);
+		int left_value = get_map_header(*left).difficulty;
+		int right_value = get_map_header(*right).difficulty;
+
+		return left_value < right_value || left_value == right_value && t_sort_name()(left, right);
 	}
 };
 
@@ -249,14 +244,13 @@ class t_sort_humans
 public:
 	bool operator()(t_counted_ptr<t_new_map_file_info> const& left, t_counted_ptr<t_new_map_file_info> const& right)
 	{
-		if (!left->is_folder() && !right->is_folder())
-		{
-			int left_value = get_map_header(*left).human_player_count;
-			int right_value = get_map_header(*right).human_player_count;
+		if (left->is_folder() || right->is_folder())
+			return t_sort_name()(left, right);
 
-			return left_value < right_value || left_value == right_value && t_sort_name()(left, right);
-		}
-		return t_sort_name()(left, right);
+		int left_value = get_map_header(*left).human_player_count;
+		int right_value = get_map_header(*right).human_player_count;
+
+		return left_value < right_value || left_value == right_value && t_sort_name()(left, right);
 	}
 };
 
@@ -265,14 +259,13 @@ class t_sort_players
 public:
 	bool operator()(t_counted_ptr<t_new_map_file_info> const& left, t_counted_ptr<t_new_map_file_info> const& right)
 	{
-		if (!left->is_folder() && !right->is_folder())
-		{
-			int left_value = get_map_header(*left).player_count;
-			int right_value = get_map_header(*right).player_count;
+		if (left->is_folder() || right->is_folder())
+			return t_sort_name()(left, right);
 
-			return left_value < right_value || left_value == right_value && t_sort_name()(left, right);
-		}
-		return t_sort_name()(left, right);
+		int left_value = get_map_header(*left).player_count;
+		int right_value = get_map_header(*right).player_count;
+
+		return left_value < right_value || left_value == right_value && t_sort_name()(left, right);
 	}
 };
 
@@ -281,14 +274,13 @@ class t_sort_size
 public:
 	bool operator()(t_counted_ptr<t_new_map_file_info> const& left, t_counted_ptr<t_new_map_file_info> const& right)
 	{
-		if (!left->is_folder() && !right->is_folder())
-		{
-			int left_value = get_map_header(*left).size;
-			int right_value = get_map_header(*right).size;
+		if (left->is_folder() || right->is_folder())
+			return t_sort_name()(left, right);
 
-			return left_value < right_value || left_value == right_value && t_sort_name()(left, right);
-		}
-		return t_sort_name()(left, right);
+		int left_value = get_map_header(*left).size;
+		int right_value = get_map_header(*right).size;
+
+		return left_value < right_value || left_value == right_value && t_sort_name()(left, right);
 	}
 };
 
@@ -298,19 +290,18 @@ class t_sort_map_type
 public:
 	bool operator()(t_counted_ptr<t_new_map_file_info> const& left, t_counted_ptr<t_new_map_file_info> const& right)
 	{
-		if (!left->is_folder() && !right->is_folder())
-		{
-			t_map_header const& left_header = get_map_header(*left);
-			t_map_header const& right_header = get_map_header(*right);
+		if (left->is_folder() || right->is_folder())
+			return t_sort_name()(left, right);
 
-			if (left_header.expansion < right_header.expansion)
-				return false;
-			if (left_header.expansion > right_header.expansion)
-				return true;
-			return left_header.unknown_d4 < right_header.unknown_d4
-			       || left_header.unknown_d4 == right_header.unknown_d4 && t_sort_name()(left, right);
-		}
-		return t_sort_name()(left, right);
+		t_map_header const& left_header = get_map_header(*left);
+		t_map_header const& right_header = get_map_header(*right);
+
+		if (left_header.expansion < right_header.expansion)
+			return false;
+		if (left_header.expansion > right_header.expansion)
+			return true;
+		return left_header.unknown_d4 < right_header.unknown_d4
+		       || left_header.unknown_d4 == right_header.unknown_d4 && t_sort_name()(left, right);
 	}
 };
 

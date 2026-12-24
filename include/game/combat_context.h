@@ -2,7 +2,7 @@
 //
 // Evidence: the constructor 0x0080E6C0 stores the armies, the garrison, the place and the town, and builds the two armies of
 // the losses. The table of virtual functions of t_combat_context_army is in the order of the
-// alphabet, so the function without a name begins with a letter between g and o; allows_auto_arrange is a name of homm4-symbols.
+// alphabet. allows_auto_arrange and keeps_artifacts are names of homm4-symbols.
 #ifndef COMBAT_CONTEXT_H
 #define COMBAT_CONTEXT_H
 
@@ -53,6 +53,10 @@ public:
 	}
 	t_adventure_frame* get_adventure_frame() const; // 0 if the combat did not begin on an adventure map
 	t_adventure_map*   get_adventure_map() const;
+	t_creature_array* get_losses()
+	{
+		return m_losses;
+	}
 	t_adv_map_point const& get_location() const
 	{
 		return m_location;
@@ -61,7 +65,7 @@ public:
 	virtual bool                  allows_auto_arrange(bool unknown) const;
 	virtual bool const*           get_are_real_armies() const; // for the attacker and for the defender
 	virtual t_combat_context_type get_type() const = 0;
-	virtual bool                  unknown_10() const;
+	virtual bool                  keeps_artifacts() const;
 	virtual void                  on_combat_end(t_combat_result result) = 0;
 	virtual bool                  read(std::streambuf& stream, t_adventure_map& map, t_saved_combat& saved_combat) = 0;
 	virtual bool                  save_allowed() const;

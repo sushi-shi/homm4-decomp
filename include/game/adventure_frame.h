@@ -163,6 +163,7 @@ public:
 	void                    update();
 	void                    update_after_event(); // later if the updates are held
 	void                    update_armies();
+	void                    update_after_event(); // of the record of the events
 	void                    update_army();
 	bool                    update_army(t_army* army);
 	void                    update_buttons();

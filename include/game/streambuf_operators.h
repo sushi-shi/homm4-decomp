@@ -79,6 +79,13 @@ inline std::streambuf& operator>>(std::streambuf& stream, int& value)
 	return stream;
 }
 
+inline std::streambuf& operator>>(std::streambuf& stream, bool& value)
+{
+	if (read(stream, &value, sizeof(value)) != sizeof(value))
+		throw t_streambuf_read_failure();
+	return stream;
+}
+
 inline std::streambuf& operator>>(std::streambuf& stream, std::string& value)
 {
 	if (!read_string16(stream, value))

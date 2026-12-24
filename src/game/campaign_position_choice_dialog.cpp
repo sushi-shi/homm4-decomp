@@ -71,9 +71,6 @@ void position_click(t_button* button, t_position_selection_data& data, t_player_
 }
 }
 
-// Evidence: 95.75%. One inline decision differs: the original calls string::_Tidy for the text of format_string. Its budget
-// is at least 2 of 154 tuples smaller there: the function itself has 11 to 57 tuples less than ours. The first test of
-// is_enabled loads the byte, ours compares it in memory, and the scratch registers of the first half follow from that.
 VA(0x005adc90, 0x960)
 bool do_campaign_position_choice_dialog(t_campaign_position_choice const& choice, t_map_header const& header,
                                         std::vector<t_player_setup>& setups)
@@ -165,7 +162,7 @@ bool do_campaign_position_choice_dialog(t_campaign_position_choice const& choice
 	{
 		setup->is_human = false;
 		for (std::list<t_player_color>::const_iterator selected = data.selected.begin(); selected != data.selected.end();
-		     ++selected)
+		     selected++)
 		{
 			if (setup->color == *selected)
 			{

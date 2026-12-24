@@ -111,6 +111,9 @@ rva	kind	unit	name
 0x200e00	function	combat_label	_$E45
 0x200e10	function	combat_label	_$E42
 0x203690	function	-	??Rt_combat_random_number_generator@@QAEHHHH@Z
+0x208d00	function	combat_obstacle_placer	_$E67
+0x208d10	function	combat_obstacle_placer	_$E66
+0x20aaf0	function	combat_obstacle_placer	_$E69
 0x210450	function	-	??0t_combat_results_listener@@QAE@AAVt_combat_context@@KABUt_combat_escape_data@@@Z
 0x2105a0	function	-	??1t_combat_results_listener@@QAE@XZ
 0x210720	function	-	?wait_for_results@t_combat_results_listener@@QAEXXZ
@@ -1024,6 +1027,14 @@ rva	kind	unit	name
 0x6a70a0	data	combat_object_model_cache	_?caches@?1??get_combat_object_model_cache@@YA?AVt_combat_object_model_cache@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@N@Z@4V?$map@Ut_key@?%C:\Work\game\combat_object_model_cache.cpp1946416014@@Vt_combat_object_model_cache@@U?$less@Ut_key@?%C:\Work\game\combat_object_model_cache.cpp1946416014@@@std@@V?$allocator@Vt_combat_object_model_cache@@@5@@4@A
 0x6a70b4	data	combat_object_model_cache	?_Nilrefs@?$_Tree@Ut_key@?%C:\Work\game\combat_object_model_cache.cpp1946416014@@U?$pair@$$CBUt_key@?%C:\Work\game\combat_object_model_cache.cpp1946416014@@Vt_combat_object_model_cache@@@std@@U_Kfn@?$map@Ut_key@?%C:\Work\game\combat_object_model_cache.cpp1946416014@@Vt_combat_object_model_cache@@U?$less@Ut_key@?%C:\Work\game\combat_object_model_cache.cpp1946416014@@@std@@V?$allocator@Vt_combat_object_model_cache@@@5@@4@U?$less@Ut_key@?%C:\Work\game\combat_object_model_cache.cpp1946416014@@@4@V?$allocator@Vt_combat_object_model_cache@@@4@@std@@1IA
 0x6a70b8	data	combat_object_model_cache	?_Nil@?$_Tree@Ut_key@?%C:\Work\game\combat_object_model_cache.cpp1946416014@@U?$pair@$$CBUt_key@?%C:\Work\game\combat_object_model_cache.cpp1946416014@@Vt_combat_object_model_cache@@@std@@U_Kfn@?$map@Ut_key@?%C:\Work\game\combat_object_model_cache.cpp1946416014@@Vt_combat_object_model_cache@@U?$less@Ut_key@?%C:\Work\game\combat_object_model_cache.cpp1946416014@@@std@@V?$allocator@Vt_combat_object_model_cache@@@5@@4@U?$less@Ut_key@?%C:\Work\game\combat_object_model_cache.cpp1946416014@@@4@V?$allocator@Vt_combat_object_model_cache@@@4@@std@@1PAU_Node@12@A
+0x6a7108	data	combat_obstacle_placer	_?$S68@?1??execute@t_combat_obstacle_placer@@QAEXXZ@4EA
+0x6aa3c0	data	combat_obstacle_placer	_?$S65@?1??get_obstacle_data@@YAABV?$vector@Ut_combat_header_obstacle_data@@V?$allocator@Ut_combat_header_obstacle_data@@@std@@@std@@XZ@4EA
+0x6aa3f0	data	combat_obstacle_placer	_k_unknown_battlefield_size_4
+0x6aa3f8	data	combat_obstacle_placer	_k_half_battlefield_cell
+0x6aa400	data	combat_obstacle_placer	_k_unknown_battlefield_size_2
+0x6aa408	data	combat_obstacle_placer	_k_unknown_battlefield_size_1
+0x6aa410	data	combat_obstacle_placer	_k_battlefield_size
+0x6aa418	data	combat_obstacle_placer	_k_tile_size
 0x6aa428	data	combat_obstruction_finder	_k_unknown_battlefield_size_4
 0x6aa430	data	combat_obstruction_finder	_k_half_battlefield_cell
 0x6aa438	data	combat_obstruction_finder	_k_unknown_battlefield_size_2

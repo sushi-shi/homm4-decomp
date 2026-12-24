@@ -46,6 +46,7 @@ class t_combat_actor;
 class t_combat_context;
 class t_combat_creature;
 class t_combat_footprint;
+class t_combat_object_model_cache;
 class t_combat_object_base;
 class t_combat_spell;
 class t_combat_window;
@@ -255,7 +256,7 @@ public:
 	}
 	int                                 get_random(int minimum, int maximum, int creature_id_1, int creature_id_2, int purpose) const
 	{
-		return (*m_random)(minimum, maximum, creature_id_1, creature_id_2, purpose);
+		return (*m_random)(creature_id_1, creature_id_2, purpose) % (maximum - minimum + 1) + minimum;
 	}
 	int                                 get_range_factor(t_combat_creature const& creature, t_combat_creature const& target) const;
 	// Who is hit if the creature shoots at the target.
@@ -281,6 +282,7 @@ public:
 	void                                invalidate(t_abstract_combat_object& object) const;
 	bool                                gate_is_blocked() const; // by a creature that stands in it
 	bool                                gate_is_open() const;
+	t_map_point_2d                      get_gate_position() const;
 	t_map_rect_2d                       get_gate_rect() const;
 	// In which directions a creature cannot go from a cell without a fight.
 	void                                get_impeded_angles(t_combat_creature const& creature, t_map_point_2d const& position,
@@ -341,6 +343,7 @@ public:
 	                                                   t_handler_2<t_counted_ptr<t_combat_creature>, t_map_point_2d> handler,
 	                                                   t_combat_action_message const& message);
 	long                                get_new_stationary_object_id();
+	void                                place_obstacle(t_combat_object_model_cache const& model, t_map_point_2d const& position);
 	void                                remove_object(t_counted_ptr<t_abstract_combat_object> object);
 	bool                                read(std::streambuf& stream, t_combat_context* context);
 	void                                remove_creature_label(t_abstract_combat_object* label);

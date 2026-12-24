@@ -60,6 +60,10 @@ public:
 	{
 		return m_is_forbidden;
 	}
+	bool is_obstacle_allowed() const
+	{
+		return m_is_obstacle_allowed;
+	}
 	bool is_quicksand() const
 	{
 		return m_is_quicksand;

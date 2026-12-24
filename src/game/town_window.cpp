@@ -254,9 +254,8 @@ namespace
 	{
 	public:
 		t_animator(t_town_window* window)
-			: t_idle_processor(0, 50)
+			: t_idle_processor(0, 50), m_window(window)
 		{
-			m_window = window;
 		}
 
 		virtual void on_idle();
@@ -298,8 +297,7 @@ t_backdrop_caches::t_backdrop_caches(double scale)
 			name += k_terrain_keyword[terrain];
 			m_caches[town][terrain] = t_bitmap_group_cache(name, scale);
 		}
-		for (terrain = k_terrain_river; terrain < k_terrain_count; terrain++)
-			m_caches[town][terrain] = m_caches[town][k_terrain_grass];
+		std::fill_n(&m_caches[town][k_terrain_river], k_terrain_count - k_terrain_river, m_caches[town][k_terrain_grass]);
 		m_caches[town][k_terrain_water] = m_caches[town][k_terrain_sand];
 		m_caches[town][k_terrain_river] = m_caches[town][k_terrain_sand];
 		m_caches[town][k_terrain_lava] = m_caches[town][k_terrain_volcanic];
@@ -376,10 +374,10 @@ t_bitmap_group* t_layout_cache_data::do_read(std::streambuf& stream, t_progress_
 
 		if (m_origins.size() == 0)
 		{
+			t_bitmap_group_24::iterator layer = group.begin();
 			t_layer_origin              origin;
-			t_bitmap_group_24::iterator layer;
 
-			for (layer = group.begin(); layer != group.end(); layer++)
+			for (; layer != group.end(); layer++)
 			{
 				origin.name = layer->get_name();
 				origin.origin = layer->get_rect().top_left();
@@ -439,7 +437,7 @@ void t_visiting_army_selector::choose_visiting_army_helper(t_adv_map_point const
 		if (!same_team(&m_map->get_local_player(), army->get_owner()))
 			continue;
 		m_army = army;
-		if (army == m_town->get_last_visiting_army())
+		if (m_town->get_last_visiting_army().get() == army)
 		{
 			stop = true;
 			return;
@@ -492,7 +490,6 @@ VA(0x008ac0c0, 0xf64)
 t_town_window::t_town_window(t_town* town, t_army* army, t_adventure_frame* frame)
 	: t_window(k_opaque, frame), t_adventure_frame_listener(frame), m_town(0)
 {
-	t_visiting_army_selector    selector;
 	t_progress_bar_dialog*      dialog;
 	t_progress_handler*         handler;
 	t_bitmap_group_cache const* interface_cache;
@@ -501,7 +498,11 @@ t_town_window::t_town_window(t_town* town, t_army* army, t_adventure_frame* fram
 	close_active_sounds();
 	m_temporary_army = new t_army;
 	if (army == 0)
+	{
+		t_visiting_army_selector selector;
+
 		army = selector.choose_visiting_army(town);
+	}
 	set_town_music(town->get_type());
 	m_army = army;
 	dialog = new t_progress_bar_dialog(frame, "");
@@ -570,7 +571,7 @@ t_town_window::t_town_window(t_town* town, t_army* army, t_adventure_frame* fram
 	dialog->close(true);
 	get_network_manager()->add_message_processor(this);
 	m_town->visit_town(m_town);
-	if (m_army != 0)
+	if (m_army)
 		m_army->visit_town(m_town);
 	update_nobility_display();
 	check_for_grail();
@@ -1044,8 +1045,7 @@ void t_town_window::creature_double_click(t_creature_array_window* window, int s
 	if (army == 0 && m_garrison_window->get_army() == 0)
 		return;
 
-	t_army_dialog_town* dialog = new t_army_dialog_town(&m_town->get_garrison(), m_army, m_frame, window->get_army(),
-	                                                    m_town, slot);
+	t_army_dialog_town* dialog = new t_army_dialog_town(m_town, m_army, m_frame, window->get_army(), m_town, slot);
 
 	dialog->run_modal(false);
 	update_creature_windows();
@@ -1402,15 +1402,17 @@ static t_window* create_animation_window(t_abstract_cache<t_animation>* cache, t
 	}
 	else
 	{
-		t_screen_rect old_rect = button->to_client(old_window->get_screen_rect());
+		t_screen_rect old_rect = old_window->get_screen_rect();
 
+		old_rect = button->to_client(old_rect);
 		if (!old_rect.contains(rect))
 		{
 			// Retail bug: the window gets the size of the animation alone, not that of both.
 			t_screen_rect extent = get_extent(old_rect, rect);
 
 			window = new t_window(rect, t_window::k_invisible, button);
-			origin = -animation_rect.top_left() - extent.top_left() + rect.top_left();
+			origin = -animation_rect.top_left();
+			origin = origin - extent.top_left() + rect.top_left();
 			old_window->set_visible(false);
 			new t_bitmap_layer_window(old_window->get_bitmap(), origin, window, true);
 		}
@@ -1532,9 +1534,9 @@ VA(0x008b4f30, 0x194)
 void t_town_window::do_fade()
 {
 	bool                                animation_added = false; // one in each step, because it takes time
-	std::set<t_town_building>::iterator iterator = m_appearing_buildings.begin();
+	std::set<t_town_building>::iterator iterator;
 
-	while (iterator != m_appearing_buildings.end())
+	for (iterator = m_appearing_buildings.begin(); iterator != m_appearing_buildings.end();)
 	{
 		t_town_building          building = *iterator++;
 		t_blended_bitmap_window* image = m_building_images[building];
@@ -1562,7 +1564,8 @@ void t_town_window::do_fade()
 		shadow = m_shadows[building];
 		if (shadow != 0)
 			shadow->set_alpha(shadow->get_alpha() - 1);
-		if (image->get_alpha() <= 0)
+		// Retail bug: the building is gone after the first step, because the test is the wrong way round.
+		if (image->get_alpha() > 0)
 		{
 			m_vanishing_buildings.erase(building);
 			m_building_buttons[building]->set_visible(false);

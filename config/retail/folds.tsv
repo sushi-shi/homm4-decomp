@@ -1158,6 +1158,7 @@ rva	name	reason
 0x101430	?put@@YAXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABI@Z	equal bodies and references; the copy that was kept stands in adventure_path_finder
 0x101430	?put@@YAXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABJ@Z	equal bodies and references; the copy that was kept stands in -
 0x101430	?put@@YAXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABK@Z	equal bodies and references; the copy that was kept stands in adventure_path_finder
+0x101520	??_G?$t_bound_handler_3@Vt_visiting_army_selector@?%C:\Work\game\town_window.cpp2264030838@@ABUt_adv_map_point@@ABU3@AA_N@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in adventure_path_finder
 0x104520	??4t_adjusted_bitmap_cache@@QAEAAV0@ABV0@@Z	equal bodies and references; the copy that was kept stands in adventure_sounds
 0x104520	??4t_combat_actor_model_cache@@QAEAAV0@ABV0@@Z	equal bodies and references; the copy that was kept stands in adventure_sounds
 0x104520	??4t_sound_cache@@QAEAAV0@ABV0@@Z	equal bodies and references; the copy that was kept stands in adventure_sounds

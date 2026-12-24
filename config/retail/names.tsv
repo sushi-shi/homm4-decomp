@@ -38,7 +38,7 @@ rva	kind	unit	name
 0x14e4f0	function	-	??1?$t_effect@Vt_combined_effect@t_artifact_prop@@$0DL@@t_artifact_prop@@UAE@XZ
 0x182f60	function	-	??4?$list@V?$t_counted_ptr@Vt_stationary_combat_object@@@@V?$allocator@V?$t_counted_ptr@Vt_stationary_combat_object@@@@@std@@@std@@QAEAAV01@ABV01@@Z
 0x183580	function	-	??_9@$BCE@AE
-0x1a9740	function	campaign_file_header	??1t_position@t_campaign_position_choice@@QAE@XZ
+0x1a9740	function	-	??1t_position@t_campaign_position_choice@@QAE@XZ
 0x1a9a40	function	campaign_file_header	??1t_resource_directory@@QAE@XZ
 0x1a9c10	function	campaign_file_header	??1?$t_abstract_cache@Vt_cross_campaign_carryover@@@@UAE@XZ
 0x1ac0c0	function	campaign_file_header	?get@?$t_abstract_cache@Vt_cross_campaign_carryover@@@@QBE?AV?$t_cached_ptr@Vt_cross_campaign_carryover@@@@PAVt_progress_handler@@@Z

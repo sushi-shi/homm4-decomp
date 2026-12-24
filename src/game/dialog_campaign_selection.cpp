@@ -282,7 +282,7 @@ void t_campaign_selection_dialog::do_campaign_dialog(t_standard_campaign_id id)
 	{
 		m_difficulty = dialog->get_difficulty();
 		m_guards_can_move = dialog->guards_can_move();
-		if (m_file_header->get_position_choice().is_enabled)
+		if (m_file_header->get_position_choice().is_enabled())
 		{
 			if (!do_campaign_position_choice_dialog(m_file_header->get_position_choice(), m_file_header->get_map_header(0),
 			                                        m_player_setups))

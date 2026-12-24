@@ -44,6 +44,24 @@ public:
 	{
 		return m_terrain_subtype;
 	}
+	void set_id(unsigned id)
+	{
+		m_id = id;
+	}
+	void set_mask_set(unsigned mask_set)
+	{
+		m_mask_set = mask_set;
+	}
+	void set_terrain(t_terrain_type terrain)
+	{
+		assert(terrain >= 0 && terrain < k_terrain_count);
+		m_terrain = terrain;
+	}
+	void set_terrain_subtype(int terrain_subtype)
+	{
+		assert(terrain_subtype >= 0 && terrain_subtype < 2);
+		m_terrain_subtype = terrain_subtype;
+	}
 
 private:
 	unsigned m_terrain : 5;
@@ -67,6 +85,19 @@ public:
 	t_road_type get_road_type() const
 	{
 		return static_cast<t_road_type>(m_road_type);
+	}
+	void set_id(unsigned id)
+	{
+		m_id = id;
+	}
+	void set_mask_set(unsigned mask_set)
+	{
+		m_mask_set = mask_set;
+	}
+	void set_road_type(t_road_type road_type)
+	{
+		assert(road_type >= 0 && road_type < k_road_type_count);
+		m_road_type = road_type;
 	}
 
 private:
@@ -94,6 +125,10 @@ public:
 	{
 		return m_transition_info->road_transitions.size();
 	}
+	std::vector<t_road_transition> const& get_road_transition_vector() const
+	{
+		return m_transition_info->road_transitions;
+	}
 	t_road_type get_road_type() const
 	{
 		return static_cast<t_road_type>(m_road_type);
@@ -119,6 +154,10 @@ public:
 	{
 		return m_transition_info->terrain_transitions.size();
 	}
+	std::vector<t_terrain_transition> const& get_terrain_transition_vector() const
+	{
+		return m_transition_info->terrain_transitions;
+	}
 	t_tile_visibility get_visibility(int player_number) const;
 	bool              read(std::streambuf& stream, int version);
 	void set_terrain(t_terrain_type terrain)
@@ -131,6 +170,9 @@ public:
 		assert(terrain_subtype >= 0 && terrain_subtype < 2);
 		m_terrain_subtype = terrain_subtype;
 	}
+	// The vectors get the old transitions, or stay empty.
+	void swap_transition_vectors(std::vector<t_terrain_transition>& terrain_transitions,
+	                             std::vector<t_road_transition>&    road_transitions);
 	bool write(std::streambuf& stream) const;
 	// The rock covers only a part of the tile.
 	bool has_rock_terrain_transition() const
@@ -160,6 +202,19 @@ private:
 	unsigned                               m_visibility_data : 21;
 	t_copy_on_write_ptr<t_transition_info> m_transition_info;
 };
+
+VA(0x00414110, 0x1a2)
+inline void t_abstract_tile::swap_transition_vectors(std::vector<t_terrain_transition>& terrain_transitions,
+                                                     std::vector<t_road_transition>&    road_transitions)
+{
+	t_copy_on_write_ptr<t_transition_info> info;
+
+	if (!terrain_transitions.empty())
+		info->terrain_transitions.swap(terrain_transitions);
+	if (!road_transitions.empty())
+		info->road_transitions.swap(road_transitions);
+	m_transition_info = info;
+}
 
 int compute_edge_light(int left_height, int right_height);
 

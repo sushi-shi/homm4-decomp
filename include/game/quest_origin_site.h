@@ -1,13 +1,64 @@
-// A place on the adventure map that gives a quest.
+// A place on the adventure map that gives a quest: a script that runs when an army comes, and a condition for the end.
 //
-// Evidence: only what the players use is described.
+// Evidence: the debug map has the class.
 #ifndef QUEST_ORIGIN_SITE_H
 #define QUEST_ORIGIN_SITE_H
 
+#include <bitset>
+#include <streambuf>
+#include <string>
+
+#include "abstract_script_action.h"
+#include "abstract_script_expression.h"
+#include "counted_ptr.h"
+#include "abstract_adventure_map.h"
 #include "owned_adv_object.h"
+#include "player_color.h"
 
 class t_quest_origin_site : public t_stationary_adventure_object
 {
+public:
+	t_quest_origin_site(t_stationary_adventure_object const& other);
+
+	std::string const& get_quest_log_entry() const;
+
+	virtual std::string get_name() const;
+	virtual void        initialize(t_adventure_map& map);
+	virtual void        right_click(t_mouse_event const& event, t_adventure_frame* frame);
+	virtual void        update_state();
+
+protected:
+	virtual void activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
+	                              t_adventure_frame* frame);
+	virtual void on_complete(t_army* army, t_level_map_point_2d point, t_direction direction, t_adventure_frame* frame);
+	virtual void on_completed(t_army* army, t_level_map_point_2d point, t_direction direction,
+	                          t_adventure_frame* frame); // on a visit after that
+	virtual void on_initial_visit(t_army* army, t_level_map_point_2d point, t_direction direction,
+	                              t_adventure_frame* frame);
+	virtual void on_revisited(t_army* army, t_level_map_point_2d point, t_direction direction,
+	                          t_adventure_frame* frame); // before the quest is completed
+	virtual void place(t_adventure_map& map, t_adv_map_point const& point);
+
+	bool                                        get_completed(t_player_color color) const;
+	t_abstract_script_boolean_expression const& get_completion_condition() const;
+	t_abstract_script_action const&             get_triggered_script() const;
+	bool                                        get_visited(t_player_color color) const;
+	bool                                        is_completed(t_creature_array const& army) const;
+	bool read_data(std::streambuf& stream, int* script_version);
+	bool read_from_map_impl(std::streambuf& stream, t_progress_handler* handler, int version);
+	bool read_version(std::streambuf& stream, int version, int* script_version);
+	void set_completed(t_player_color color, bool completed);
+	void set_visited(t_player_color color, bool visited);
+	bool write_impl(std::streambuf& stream) const;
+
+	t_counted_ptr<t_abstract_script_action>             m_triggered_script; // on every visit
+	t_counted_ptr<t_abstract_script_boolean_expression> m_completion_condition;
+	std::string                                         m_revisited_text;
+	std::string                                         m_initial_text;
+	std::string                                         m_quest_log_entry;
+	std::bitset<k_player_color_count>                   m_completed; // by the players
+	std::string                                         m_name;
+	std::bitset<k_player_color_count>                   m_visited; // by the players
 };
 
 #endif

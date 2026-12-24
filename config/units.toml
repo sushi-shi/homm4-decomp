@@ -2285,7 +2285,6 @@ unit = "creature_bank"
 source = "src/game/creature_bank.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
-
 [[unit]]
 unit = "adv_dwelling"
 source = "src/game/adv_dwelling.cpp"
@@ -2304,6 +2303,11 @@ flags = "game_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "adv_abandoned_mine"
 source = "src/game/adv_abandoned_mine.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "combat_model_window"
+source = "src/game/combat_model_window.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
@@ -2919,6 +2923,16 @@ source = "src/game/adventure_spell_effect.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "dialog_combat_creature"
+source = "src/game/dialog_combat_creature.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_combat_results"
+source = "src/game/dialog_combat_results.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "spell_sparks"
 source = "src/game/spell_sparks.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
@@ -2946,4 +2960,89 @@ flags = "game_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "unit_2bedc0"
 source = "src/game/dialog_learned_spells.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adventure_path_finder"
+source = "src/game/adventure_path_finder.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "transition_calculator"
+source = "src/game/transition_calculator.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "castle_window"
+source = "src/game/castle_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "mage_guild_window"
+source = "src/game/mage_guild_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "war_institute"
+source = "src/game/war_institute.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "library"
+source = "src/game/library.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "town_list_window"
+source = "src/game/town_list_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "army_info_window"
+source = "src/game/army_info_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "quest_log_window"
+source = "src/game/quest_log_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "puzzle_window"
+source = "src/game/puzzle_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "treasure_chest_window"
+source = "src/game/treasure_chest_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "skill_choice_dialog"
+source = "src/game/skill_choice_dialog.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "hero_portrait"
+source = "src/game/hero_portrait.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_view_world"
+source = "src/game/dialog_view_world.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "quest_site"
+source = "src/game/quest_site.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "carryover_data"
+source = "src/game/carryover_data.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_object_strings"
+source = "src/game/adv_object_strings.cpp"
 flags = "game_o2_ob2_mt_gx_gr"

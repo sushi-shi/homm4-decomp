@@ -176,6 +176,10 @@ public:
 	{
 		return m_towns->size();
 	}
+	std::vector<t_counted_ptr<t_quest_origin_site> > const& get_quest_origin_sites() const
+	{
+		return m_quest_origin_sites;
+	}
 	t_town_list*     get_towns();
 	t_material_array get_valued_funds(t_material_array const& funds) const;
 	float            get_weekly_creature_growth(int level) const;

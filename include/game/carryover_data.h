@@ -17,7 +17,18 @@ class t_hero_carryover_data;
 class t_carryover_artifact : public t_artifact
 {
 public:
+	t_carryover_artifact()
+		: m_player_color(k_player_gray)
+	{
+	}
+	t_carryover_artifact(t_artifact const& artifact, t_player_color player_color = k_player_gray)
+		: t_artifact(artifact), m_player_color(player_color)
+	{
+	}
+
 	t_player_color get_player_color() const;
+	bool           read(std::streambuf& stream);
+	bool           write(std::streambuf& stream) const;
 
 private:
 	t_player_color m_player_color;
@@ -53,9 +64,14 @@ public:
 	t_counted_ptr<t_hero_carryover_data> retrieve_most_powerful_hero(t_player_color color);
 	t_counted_ptr<t_hero_carryover_data> retrieve_most_powerful_hero_for_human();
 	t_counted_ptr<t_hero_carryover_data> retrieve_named_hero(std::string const& name);
+	bool                              read(std::streambuf& stream);
 	void                              take_artifacts_from_heroes(t_artifact_set const& artifacts);
+	bool                              write(std::streambuf& stream) const;
+	bool                              write_without_scores(std::streambuf& stream) const;
 
 private:
+	bool write(std::streambuf& stream, bool with_scores) const;
+
 	std::vector<t_carryover_artifact>                   m_artifacts[k_artifact_type_count];
 	std::vector< t_counted_ptr<t_hero_carryover_data> > m_heroes[k_player_color_count];
 	std::vector< t_counted_ptr<t_hero_carryover_data> > m_human_heroes;

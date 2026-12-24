@@ -201,7 +201,7 @@ void t_area_spell::evaluate_targets(t_ai_area_target_list& targets) const
 	t_combat_creature_list::iterator end = battlefield.creatures_end();
 	t_combat_creature_list::iterator iterator = battlefield.creatures_begin();
 
-	for (; iterator != end; iterator++)
+	for (; iterator != end; ++iterator)
 	{
 		t_combat_creature* creature = *iterator;
 
@@ -217,14 +217,13 @@ void t_area_spell::evaluate_targets(t_ai_area_target_list& targets) const
 
 			t_map_point_2d start = m_caster->get_footprint_center();
 
-			start >>= 4;
-			position = creature->get_impact_point(start, position);
+			position = creature->get_impact_point(start >> 4, position);
 			evaluate_target(position, targets);
 		}
 
 		t_combat_creature_list::iterator other = iterator;
 
-		for (other++; other != end; other++)
+		for (++other; other != end; ++other)
 		{
 			t_combat_creature* other_creature = *other;
 
@@ -716,7 +715,8 @@ t_combat_spell::t_action_list t_armageddon::generate_combat_ai_action_list(t_com
 VA(0x00719130, 0x1b4)
 void t_armageddon::impact(t_counted_ptr<t_combat_creature> attacker, t_map_point_2d position, bool mirrored)
 {
-	t_combat_creature* creature = m_battlefield.get_creature(position >> 4);
+	t_map_point_2d     cell = position >> 4;
+	t_combat_creature* creature = m_battlefield.get_creature(cell);
 	int                power = attacker->get_spell_power(m_spell, -1);
 
 	if (creature != 0)
@@ -898,7 +898,7 @@ bool t_choking_gas::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_p
 	t_combat_action_message message(*caster, get_action_text(mirrored), k_combat_action_message_priority_2);
 
 	m_battlefield.start_animation(*target, m_spell, message);
-	target->set_animation(k_combat_actor_action_flinch, target->get_current_direction(), message);
+	target->set_animation(k_combat_actor_action_flinch, message);
 	target->set_spell(m_spell, message, power, k_spell_source_cast);
 	return true;
 }

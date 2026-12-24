@@ -1884,8 +1884,10 @@ void t_town_window::set_new_town(t_town* town, t_progress_handler* handler)
 		m_backdrop_layers.clear();
 		while (layer_ptr != m_backdrop->end())
 		{
-			m_backdrop_layers.push_back(
-				new t_bitmap_layer_window((*layer_ptr).get(), t_screen_point(0, 0), m_backdrop_window, true));
+			t_window* layer_window =
+				new t_bitmap_layer_window((*layer_ptr).get(), t_screen_point(0, 0), m_backdrop_window, true);
+
+			m_backdrop_layers.push_back(layer_window);
 			layer_ptr++;
 		}
 	}

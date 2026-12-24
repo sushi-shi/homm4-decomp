@@ -1,8 +1,9 @@
 """homm4 vc6 - look into Visual C++ 6: what its two passes hand over, what it decides, and where in its code.
 
   places             find the places named in config/vc6/names.tsv in every build of the DLLs, and check them
-  predict-inline TARGET   every call of a function in order: replaced by a copy or not, why, and whether the original
-                     has a call there. TARGET as for `homm4 sema`; --all shows the copies inside of copies
+  predict-inline TARGET...  every call of a function in order: replaced by a copy or not, why, and whether the original
+                     has a call there. TARGET as for `homm4 sema`; --all shows the copies inside of copies. Ask for
+                     several functions at once: each unit is built and read once; --out DIR writes DIR/ADDRESS.txt
   flow TARGET        the equal ends of blocks that were joined or left, the exits that were copied to the jumps, and
                      whether the function compiled before decided it
   registers TARGET   the first value of a function that has another register or another place in the frame than in the
@@ -18,6 +19,7 @@ docs/vc6/README.md describes the parts and the order in which they depend on eac
 from __future__ import annotations
 
 import argparse
+from pathlib import Path
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -40,8 +42,9 @@ def main(argv: list[str] | None = None) -> int:
 
     one = commands.add_parser("predict-inline", description=predict.__doc__,
                               formatter_class=argparse.RawDescriptionHelpFormatter)
-    one.add_argument("target")
+    one.add_argument("target", nargs="+", help="several at once cost little more than one: each unit is built and read once")
     one.add_argument("--all", action="store_true")
+    one.add_argument("--out", type=Path, metavar="DIR", help="write DIR/ADDRESS.txt for each function instead")
     one.set_defaults(run=predict.run)
 
     one = commands.add_parser("flow", description=flow.__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)

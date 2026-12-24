@@ -1062,3 +1062,12 @@ rva	kind	unit	name
 0x586ba0	data	-	??_7?$t_bound_handler_1@Vt_dialog_full_army@?%C:\Work\game\dialog_full_army.cpp663117815@@PAVt_button@@@@6Bt_counted_object@@@
 0x6d01f0	data	town_drawing	_k_tile_size
 0x6d0040	data	town_drawing	_?replacements@?1??get_replaced_buildings@@YAABV?$bitset@$0CL@@std@@W4t_town_building@@@Z@4Vt_replacement_array@?%C:\Work\game\town_drawing.cpp2768712833@@B
+0x6b8660	data	dialog_caravan_arrivals	_k_tile_size
+0x586094	data	-	??_7t_dialog_caravan_arrivals@@6Bt_adventure_frame_listener@@@
+0x285380	function	dialog_caravan_arrivals	??_E?$t_bound_handler_2@Vt_dialog_caravan_arrivals@@PAVt_scrollbar@@H@@W7AEPAXI@Z
+0x285390	function	dialog_caravan_arrivals	??_E?$t_bound_handler_1@Vt_dialog_caravan_arrivals@@PAVt_button@@@@W7AEPAXI@Z
+0x2853b0	function	dialog_caravan_arrivals	??_E?$t_bound_handler_1@Vt_dialog_caravan_arrivals@@H@@W7AEPAXI@Z
+0x2853c0	function	dialog_caravan_arrivals	??_E?$t_bound_handler@Vt_dialog_caravan_arrivals@@@@W7AEPAXI@Z
+0x5860b0	data	-	??_7t_dialog_caravan_arrivals@@6Bt_window@@@
+0x586270	data	-	??_7t_dialog_caravan_initial@@6Bt_window@@@
+0x586254	data	-	??_7t_dialog_caravan_initial@@6Bt_adventure_frame_listener@@@

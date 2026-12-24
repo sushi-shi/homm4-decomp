@@ -1643,3 +1643,13 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "army_list"
 source = "src/game/army_list.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_caravan_arrivals"
+source = "src/game/dialog_caravan_arrivals.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_caravan_initial"
+source = "src/game/dialog_caravan_initial.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

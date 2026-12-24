@@ -2798,6 +2798,8 @@ rva	kind	unit	name
 0x6aa440	data	combat_obstruction_finder	_k_unknown_battlefield_size_1
 0x6aa448	data	combat_obstruction_finder	_k_battlefield_size
 0x6aa450	data	combat_obstruction_finder	_k_tile_size
+0x6aa458	data	combat_path_finder	_?offsets@?3??generate_paths@t_combat_path_finder@@MAEXXZ@4PBUt_map_point_2d@@B
+0x6aa45c	data	combat_path_finder	_?$S60@?3??generate_paths@t_combat_path_finder@@MAEXXZ@4EA
 0x6aa460	data	combat_path_finder	_k_unknown_battlefield_size_4
 0x6aa468	data	combat_path_finder	_k_half_battlefield_cell
 0x6aa470	data	combat_path_finder	_k_unknown_battlefield_size_2

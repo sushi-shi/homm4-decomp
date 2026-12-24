@@ -3097,7 +3097,7 @@ t_combat_creature_list t_battlefield::get_breath_targets(t_combat_creature const
 		if (!is_valid(cell))
 			break;
 
-		t_combat_creature* creature = get_cell(cell).get_creature();
+		t_combat_creature* creature = get_creature(cell);
 
 		if (creature == 0)
 			continue;

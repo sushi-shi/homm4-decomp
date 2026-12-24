@@ -1,11 +1,11 @@
 <!-- Written by `homm4 status update`; do not edit. -->
 # Scores
 
-**Heroes of Might and Magic IV Complete 3.0: 10.93% matched (MAX)**
+**Heroes of Might and Magic IV Complete 3.0: 11.21% matched (MAX)**
 
-- Functions exact: 3,334 / 23,570
-- Weighted by size over 4,898,594 bytes of code. CUR 3,334 exact (10.93%), HIST 3,334 exact (10.93%).
-- Units with source: 203 / 657
+- Functions exact: 3,393 / 23,570
+- Weighted by size over 4,898,594 bytes of code. CUR 3,393 exact (11.21%), HIST 3,393 exact (11.21%).
+- Units with source: 205 / 657
 
 | Unit | Functions exact MAX | Fuzzy MAX | Fuzzy CUR |
 |:---|---:|---:|---:|
@@ -26,6 +26,7 @@
 | `artifact_effect_visitor` | 3 / 3 | 100.00% | 100.00% |
 | `artifact_keyword` | 20 / 20 | 100.00% | 100.00% |
 | `artifact_prop_ability` | 7 / 7 | 100.00% | 100.00% |
+| `artifact_properties` | 32 / 32 | 100.00% | 100.00% |
 | `artifact_set` | 5 / 5 | 100.00% | 100.00% |
 | `basic_dialog` | 40 / 108 | 39.72% | 39.72% |
 | `battlefield_passablity_map` | 6 / 6 | 100.00% | 100.00% |
@@ -78,6 +79,7 @@
 | `game_window` | 95 / 95 | 100.00% | 100.00% |
 | `global_event` | 13 / 13 | 100.00% | 100.00% |
 | `help_balloon` | 6 / 6 | 100.00% | 100.00% |
+| `hero_class_properties` | 27 / 29 | 99.99% | 99.99% |
 | `high_scores` | 151 / 151 | 100.00% | 100.00% |
 | `hue_pixel` | 7 / 7 | 100.00% | 100.00% |
 | `idle_processor` | 18 / 18 | 100.00% | 100.00% |

@@ -118,6 +118,7 @@ rva	kind	unit	name
 0x3a8e10	function	-	?remove_message_processor@t_network_manager@@QAEXPAVt_network_message_processor@@@Z
 0x3aa370	function	-	??0t_network_message@@QAE@H@Z
 0x3aa410	function	-	?get_type@t_network_message@@QAEHXZ
+0x3abd90	function	-	??1t_linkage_data@@QAE@XZ
 0x3ad090	function	-	?show_new_class@@YAXPAVt_hero@@@Z
 0x3ad5a0	function	-	?send_new_class@@YAXPAVt_player@@PAVt_hero@@@Z
 0x3c8510	function	-	?build_tile_color_table@@YAXHAAV?$vector@GV?$allocator@G@std@@@std@@@Z
@@ -350,6 +351,18 @@ rva	kind	unit	name
 0x58c3a0	data	-	?k_material_value@@3QBHB
 0x58eb54	data	player	??_7t_player@@6Bt_counted_object@@@
 0x58eb5c	data	player	??_7t_player@@6Bt_abstract_grail_data_source@@@
+0x58fb4c	data	-	??_7t_random_monster_base@@6Bt_adv_object_map_info@@@
+0x58fb8c	data	-	??_7t_random_monster_base@@6B@
+0x58fcd0	data	-	??_8t_random_monster_base@@7Bt_adventure_object@@@
+0x58fcdc	data	-	??_8t_random_monster_base@@7Bt_abstract_stationary_adv_object@@@
+0x58fcec	data	-	??_7t_random_random_monster@@6Bt_adv_object_map_info@@@
+0x58fd2c	data	-	??_7t_random_random_monster@@6B@
+0x58fe70	data	-	??_8t_random_random_monster@@7Bt_adventure_object@@@
+0x58fe7c	data	-	??_8t_random_random_monster@@7Bt_abstract_stationary_adv_object@@@
+0x58fe8c	data	-	??_7t_random_monster@@6Bt_adv_object_map_info@@@
+0x58fecc	data	-	??_7t_random_monster@@6B@
+0x590010	data	-	??_8t_random_monster@@7Bt_adventure_object@@@
+0x59001c	data	-	??_8t_random_monster@@7Bt_abstract_stationary_adv_object@@@
 0x59130c	data	-	??_7t_adjust_spell_points_execution_context@?%C:\Work\game\script_adjust_cur_spell_points.cpp14077997@@6B@
 0x591414	data	-	??_7t_adjust_attribute_execution_context@?%C:\Work\game\script_adjust_hero_attribute.cpp165677264@@6B@
 0x591684	data	-	??_7t_adjust_attribute_execution_context@?%C:\Work\game\script_adjust_luck_or_morale.cpp207934936@@6B@
@@ -523,6 +536,9 @@ rva	kind	unit	name
 0x6c1415	data	player	__Ios_init
 0x6c1418	data	player	_k_tile_size
 0x6c16f8	data	-	?random@@3Vt_random_number_generator@@A
+0x6c1704	data	-	_?peasant_experience@?4??place@t_random_monster_base@@UAEXAAVt_adventure_map@@ABUt_adv_map_point@@@Z@4HB
+0x6c1708	data	-	_?$S43@?4??place@t_random_monster_base@@UAEXAAVt_adventure_map@@ABUt_adv_map_point@@@Z@4EA
+0x6c1718	data	random_monster	_k_tile_size
 0x6c1c50	data	scaled_adventure_map_drawer	_k_buffer_size
 0x6c1c58	data	scaled_adventure_map_drawer	_k_tile_size
 0x6c31f0	data	scenario_info_window	_k_tile_size

@@ -109,6 +109,7 @@ public:
 	t_counted_ptr<t_carryover_data> get_carry_in_data();
 	int             get_or_add_player_number(t_player_color color);
 	std::string     get_random_name(t_qualified_adv_object_type const& type); // for an object of the type
+	int             get_expansion_version() const; // that the map needs: 0 for none, else 1 or 2
 	int             get_player_number(t_player_color color) const; // less than 0 if nobody plays the color
 	bool            get_boolean_script_variable(std::string const& name, bool& value) const;
 	t_adventure_map_window* get_map_window() const;
@@ -314,7 +315,8 @@ private:
 	t_default_hero_list                   m_default_heroes;
 	char                                  m_unknown_120[0x10];
 	t_scenario_cut_scene_info             m_epilogue;
-	char                                  m_unknown_148[0xc8];
+	char                                  m_unknown_148[0xc4];
+	int                                   m_expansion; // that the map needs: 0 for none, else 1 or 2
 	t_campaign_file_ref                   m_campaign;
 	char                                  m_unknown_214[4];
 	int                                   m_first_object_id;

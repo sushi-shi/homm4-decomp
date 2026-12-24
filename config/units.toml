@@ -1483,3 +1483,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "adv_object_deletion_marker"
 source = "src/game/adv_object_deletion_marker.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "random_monster"
+source = "src/game/random_monster.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

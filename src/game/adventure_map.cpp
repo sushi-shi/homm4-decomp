@@ -1038,3 +1038,9 @@ t_counted_ptr<t_carryover_data> t_adventure_map::get_carry_in_data()
 {
 	return m_carry_in_data;
 }
+
+VA(0x004e62e0, 0x7)
+int t_adventure_map::get_expansion_version() const
+{
+	return m_expansion;
+}

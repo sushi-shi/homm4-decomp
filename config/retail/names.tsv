@@ -152,6 +152,8 @@ rva	kind	unit	name
 0x2c1800	function	-	??_E?$t_bound_handler_1@Vt_dialog_magic_gem@@PAVt_button@@@@W7AEPAXI@Z
 0x2c37e0	function	-	??_E?$t_bound_handler_1@Vt_dialog_mana_vortex@@PAVt_button@@@@W7AEPAXI@Z
 0x2c3800	function	-	??_E?$t_bound_handler_2@Vt_dialog_mana_vortex@@PAVt_creature_array_window@@H@@W7AEPAXI@Z
+0x2f2890	function	-	??_E?$t_bound_handler_2@Vt_dialog_school_of_magic@@PAVt_button@@H@@W7AEPAXI@Z
+0x2f28b0	function	-	??_E?$t_bound_handler_1@Vt_dialog_school_of_magic@@PAVt_button@@@@W7AEPAXI@Z
 0x2fce00	function	-	??_E?$t_bound_handler_2@Vt_dialog_tree_of_knowledge@@PAVt_creature_select_window@@PAVt_creature_stack@@@@W7AEPAXI@Z
 0x2fce10	function	-	??_E?$t_bound_handler_1@Vt_dialog_tree_of_knowledge@@PAVt_button@@@@W7AEPAXI@Z
 0x304bc0	function	-	??_E?$t_bound_handler_1@Vt_dialog_war_institute@@PAVt_button@@@@W7AEPAXI@Z
@@ -993,3 +995,5 @@ rva	kind	unit	name
 0x2f28a0	function	-	??_E?$t_bound_handler_2@Vt_dialog_school_of_magic@@PAVt_creature_select_window@@PAVt_creature_stack@@@@W7AEPAXI@Z
 0x585a58	data	-	??_7t_dialog_beastmaster@@6Bt_window@@@
 0x585a3c	data	-	??_7t_dialog_beastmaster@@6Bt_adventure_frame_listener@@@
+0x587770	data	-	??_7t_dialog_school_of_magic@@6Bt_window@@@
+0x587754	data	-	??_7t_dialog_school_of_magic@@6Bt_adventure_frame_listener@@@

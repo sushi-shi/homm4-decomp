@@ -1598,3 +1598,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "dialog_beastmaster"
 source = "src/game/dialog_beastmaster.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_school_of_magic"
+source = "src/game/dialog_school_of_magic.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

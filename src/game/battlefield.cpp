@@ -526,7 +526,11 @@ void t_battlefield::initialize(int seed)
 	new t_animated_window(m_spell_cursor_animation, t_screen_point(0, 0), 100, m_spell_cursor);
 	m_animation_count = 0;
 	for (i = 0; i < 2; i++)
-		m_grail_data[i].reset(new t_cached_grail_data_source(m_armies[i]->get_grail_data()));
+	{
+		t_abstract_grail_data_source const& source = m_armies[i]->get_grail_data();
+
+		m_grail_data[i].reset(new t_cached_grail_data_source(source));
+	}
 	m_sequence_loader.start();
 }
 

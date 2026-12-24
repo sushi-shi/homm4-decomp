@@ -1108,3 +1108,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "overlay_adv_object_image"
 source = "src/game/overlay_adv_object_image.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_object_model"
+source = "src/game/adv_object_model.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

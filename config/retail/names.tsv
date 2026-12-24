@@ -1705,3 +1705,6 @@ rva	kind	unit	name
 0x2ee360	function	-	??_E?$t_bound_handler@Vt_dialog_password@@@@W7AEPAXI@Z
 0x587688	data	-	??_7?$t_bound_handler@Vt_dialog_password@@@@6B?$t_abstract_function_0@X@@@
 0x587694	data	-	??_7?$t_bound_handler@Vt_dialog_password@@@@6Bt_counted_object@@@
+0x2ddc10	function	-	?find_rect@t_network_setup@@QBE?AUt_screen_rect@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+0x2e6490	function	-	?get_bitmaps@t_network_setup@@QBE?AV?$t_cached_ptr@Vt_bitmap_group@@@@XZ
+0x6b9b40	data	-	_?$S53@?1??create_windows@t_player_panel@t_network_setup@@QAEXPAV3@ABUt_screen_point@@ABVt_help_block@@@Z@4EA

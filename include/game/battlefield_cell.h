@@ -6,6 +6,7 @@
 #ifndef BATTLEFIELD_CELL_H
 #define BATTLEFIELD_CELL_H
 
+#include "obstacle_type.h"
 #include "terrain_type.h"
 
 class t_stationary_combat_object;
@@ -14,6 +15,7 @@ class t_battlefield_cell
 {
 public:
 	t_stationary_combat_object* get_obstacle() const;
+	t_stationary_combat_object* get_obstacle(t_obstacle_type type) const;
 	t_terrain_type get_terrain_type() const
 	{
 		return t_terrain_type(m_terrain_type);

@@ -34,8 +34,11 @@ class t_combat_actor;
 class t_combat_creature;
 class t_combat_footprint;
 class t_combat_object_base;
+class t_combat_town_info;
 class t_combat_window;
+class t_creature_array;
 class t_mouse_window;
+class t_player;
 class t_stationary_combat_object;
 class t_window;
 
@@ -100,6 +103,11 @@ public:
 	}
 	void                                end_animation(t_combat_creature& creature);
 	t_combat_creature*                  get_acting_creature() const;
+	t_combat_creature_list              get_area_targets(t_map_point_2d const& point, int radius, bool is_fire) const;
+	t_creature_array**                  get_armies()
+	{
+		return m_armies;
+	}
 	t_creature_array&                   get_army(bool defender) const;
 	t_combat_creature_list              get_breath_targets(t_combat_creature const& attacker, t_attackable_object const& target,
 	                                                       t_map_point_2d const& start, t_map_point_2d const& end, bool unknown) const;
@@ -141,6 +149,10 @@ public:
 	long                                get_new_battlefield_id();
 	t_mouse_window*                     get_new_cursor(t_screen_point point);
 	t_player_color                      get_player_color(bool defender) const;
+	t_player**                          get_players()
+	{
+		return m_players;
+	}
 	// New functions of the game, the name is a guess. Both players of a network game get the same numbers.
 	int                                 get_random(int creature_id_1, int creature_id_2, int purpose) const
 	{
@@ -157,6 +169,10 @@ public:
 	int                                 get_size() const
 	{
 		return m_map.get_size();
+	}
+	t_combat_town_info const&           get_town_info() const
+	{
+		return *m_town_info;
 	}
 	t_stationary_combat_object*         get_tower(t_map_point_2d const& position, t_combat_footprint const& footprint) const;
 	t_screen_point const&               get_view_size() const;
@@ -222,7 +238,9 @@ public:
 	void                                update_state();
 
 private:
-	unsigned char                                 m_unknown_008[0x50 - 0x08];
+	unsigned char                                 m_unknown_008[0x2c - 0x08];
+	t_creature_array*                             m_armies[2];
+	unsigned char                                 m_unknown_034[0x50 - 0x34];
 	int                                           m_base_height;
 	unsigned char                                 m_unknown_054[0x68 - 0x54];
 	t_isometric_map<t_battlefield_cell>           m_map;
@@ -239,7 +257,10 @@ private:
 	int                                           m_magic_dampener_bonus[2]; // in percent, for the attacker and the defender
 	unsigned char                                 m_unknown_38c[0x448 - 0x38c];
 	t_combat_object_list                          m_objects; // those with a smaller depth stand behind
-	unsigned char                                 m_unknown_454[0x524 - 0x454];
+	unsigned char                                 m_unknown_454[0x468 - 0x454];
+	t_player*                                     m_players[2];
+	t_combat_town_info const*                     m_town_info;
+	unsigned char                                 m_unknown_474[0x524 - 0x474];
 	t_battlefield_window*                         m_window; // 0 if the player does not watch
 };
 

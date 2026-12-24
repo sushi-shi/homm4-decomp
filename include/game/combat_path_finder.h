@@ -5,50 +5,9 @@
 #ifndef COMBAT_PATH_FINDER_H
 #define COMBAT_PATH_FINDER_H
 
-#include <vector>
-
-#include "isometric_map.h"
+#include "combat_path_finder_base.h"
 
 class t_combat_creature;
-
-struct t_combat_path_data
-{
-	unsigned char m_unknown_00[0x1c];
-};
-
-struct t_combat_path_point
-{
-	unsigned char m_unknown_00[0x24];
-};
-
-class t_combat_path_map : public t_isometric_map<t_combat_path_data>
-{
-public:
-	t_combat_path_map(int footprint_size);
-
-protected:
-	int m_footprint_size;
-};
-
-class t_combat_path_queue
-{
-protected:
-	std::vector<t_combat_path_point> m_points;
-};
-
-class t_combat_path_finder_base
-{
-public:
-	t_combat_path_finder_base(int footprint_size);
-
-protected:
-	virtual void generate_paths() = 0;
-
-	bool                m_is_initialized;
-	t_combat_path_queue m_queue;
-	int                 m_unknown_18;
-	t_combat_path_map   m_map;
-};
 
 class t_combat_path_finder : public t_combat_path_finder_base
 {

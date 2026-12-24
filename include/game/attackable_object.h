@@ -53,6 +53,10 @@ public:
 		return m_new_damage;
 	}
 	bool is_awake() const;
+	bool is_in_tower() const
+	{
+		return m_is_elevated;
+	}
 	void on_battlefield_destruction_attackable_object();
 
 protected:

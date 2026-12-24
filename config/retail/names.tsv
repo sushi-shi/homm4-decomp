@@ -3381,3 +3381,4 @@ rva	kind	unit	name
 0x699350	data	-	?k_text_wrong_password@@3Vt_external_string@@B
 0x2e65c0	function	unit_2daef0	??1?$vector@Ut_unknown_item@t_network_setup@@V?$allocator@Ut_unknown_item@t_network_setup@@@std@@@std@@QAE@XZ
 0x64c988	data	-	??_R0?AVt_read_failure_no_message@t_adventure_map@@@8
+0x64fb7c	data	-	??_C@_01BJG@?6?$AA@

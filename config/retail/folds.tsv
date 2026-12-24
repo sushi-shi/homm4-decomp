@@ -2774,3 +2774,5 @@ rva	name	reason
 0x130e0	?begin@?$vector@Ut_player_setup@@V?$allocator@Ut_player_setup@@@std@@@std@@QAEPAUt_player_setup@@XZ	equal bodies and references; the copy that was kept stands in abstract_stationary_adv_object
 0xde90	?begin@?$_Tree@W4t_player_color@@U?$pair@$$CBW4t_player_color@@K@std@@U_Kfn@?$map@W4t_player_color@@KU?$less@W4t_player_color@@@std@@V?$allocator@K@3@@3@U?$less@W4t_player_color@@@3@V?$allocator@K@3@@std@@QAE?AViterator@12@XZ	equal bodies and references; the copy that was kept stands in adventure_map
 0x207690	??1t_unknown_item@t_network_setup@@QAE@XZ	equal bodies and references; the copy that was kept stands in combat_object_model_cache
+0x675a0	??_Gt_unknown_item@t_network_setup@@QAEPAXI@Z	equal bodies and references; the copy that was kept stands in battlefield
+0x675a0	??_Gt_player_setup@@QAEPAXI@Z	equal bodies and references; the copy that was kept stands in battlefield

@@ -1118,3 +1118,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "bitmap_layer_cache"
 source = "src/game/bitmap_layer_cache.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "bitmap_pool"
+source = "src/game/bitmap_pool.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

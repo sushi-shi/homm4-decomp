@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import subprocess
+from concurrent.futures import ThreadPoolExecutor
 from itertools import zip_longest
 from pathlib import Path
 
@@ -22,6 +23,7 @@ SOURCE = ROOT / "tools/parity/parity.cpp"
 ORACLE = ROOT / "tools/target/release/homm4-oracle"
 PROGRAM = OUT / "parity.exe"
 SHOWN = 5
+TOGETHER = 4         # kinds at a time, each with one reader after the other
 
 
 def link() -> None:
@@ -69,6 +71,21 @@ def compare(kind: str) -> tuple[int, int, list[str]]:
     return members, lines, list(found.values())
 
 
+def check(kind: str, data: list[Path]) -> tuple[str, bool]:
+    """What to print about a kind, and whether both readers agree."""
+    cxx, rust, files = (OUT / f"{kind}.{end}" for end in ("cxx", "rust", "files"))
+    used = oracle("fields", kind, str(rust), *map(str, data)).splitlines()
+    files.write_text("".join(f"{wine.windows(path)}\n" for path in used))
+    cxx.unlink(missing_ok=True)
+    program([kind, files.name, cxx.name], [cxx])
+    members, lines, found = compare(kind)
+    if not found:
+        for file in (cxx, rust, files):     # up to 1 GB
+            file.unlink()
+    head = f"[parity] {kind}: {members:,} members, {lines:,} fields, {len(found) or 'none'} different"
+    return "\n".join([head, *(f"  {text}" for text in found[:SHOWN])]), not found
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="homm4 parity", description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -78,20 +95,14 @@ def main(argv: list[str] | None = None) -> int:
     if not ORACLE.is_file():
         raise SystemExit("[parity] `cargo build --release` in tools/ makes homm4-oracle")
     link()
-    known, failed = program([], []).split(), False
-    for kind in args.kind or known:
+    known = program([], []).split()
+    kinds = args.kind or known
+    for kind in kinds:
         if kind not in known:
             raise SystemExit(f"[parity] tools/parity/parity.cpp has no reader for {kind}")
-        cxx, rust, files = (OUT / f"{kind}.{end}" for end in ("cxx", "rust", "files"))
-        used = oracle("fields", kind, str(rust), *map(str, args.data)).splitlines()
-        files.write_text("".join(f"{wine.windows(path)}\n" for path in used))
-        cxx.unlink(missing_ok=True)
-        program([kind, files.name, cxx.name], [cxx])
-        members, lines, found = compare(kind)
-        print(f"[parity] {kind}: {members:,} members, {lines:,} fields, {len(found) or 'none'} different")
-        print("".join(f"  {text}\n" for text in found[:SHOWN]), end="")
-        failed |= bool(found)
-        if not found:
-            for file in (cxx, rust, files):     # up to 1 GB
-                file.unlink()
-    return int(failed)
+    agree = []
+    with ThreadPoolExecutor(TOGETHER) as pool:
+        for text, same in pool.map(lambda kind: check(kind, args.data), kinds):
+            print(text, flush=True)
+            agree.append(same)
+    return int(not all(agree))

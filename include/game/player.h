@@ -26,6 +26,10 @@ public:
 	{
 		return m_color;
 	}
+	int get_team() const
+	{
+		return m_team;
+	}
 	bool is_computer() const
 	{
 		return m_is_computer;
@@ -34,7 +38,13 @@ public:
 	{
 		return m_materials;
 	}
+	void force_elimination();
+	void gain(t_material_array const& materials);
 	bool is_eliminated() const;
+	bool is_local() const
+	{
+		return m_is_local;
+	}
 
 private:
 	char                        m_unknown_c[0x58];
@@ -45,6 +55,17 @@ private:
 	bool                        m_is_computer;
 	char                        m_unknown_8c[0x3c];
 	t_material_array            m_materials;
+	char                        m_unknown_e4[0x24];
+	bool                        m_is_local;
+	char                        m_unknown_109[0x1af];
+	int                         m_team;
 };
+
+inline bool same_team(t_player const* left, t_player const* right)
+{
+	if (left == right)
+		return true;
+	return left != 0 && right != 0 && left->get_team() == right->get_team();
+}
 
 #endif

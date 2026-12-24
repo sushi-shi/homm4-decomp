@@ -78,7 +78,13 @@ pub enum Block {
     Mixed,
 }
 
-impl Levels<'_> {
+impl<'a> Levels<'a> {
+    /// The levels as they are stored: two pixels in a byte, the first one in its lower half.
+    #[must_use]
+    pub const fn bytes(&self) -> &'a [u8] {
+        self.levels
+    }
+
     /// Whether the file holds the blocks.
     #[must_use]
     pub const fn has_blocks(&self) -> bool {
@@ -243,6 +249,12 @@ impl<'a> Layer<'a> {
     #[must_use]
     pub const fn records(&self) -> &'a [u8] {
         self.rows
+    }
+
+    /// The palette index of each pixel, one row behind the other, as they are stored.
+    #[must_use]
+    pub const fn indices(&self) -> &'a [u8] {
+        self.indices
     }
 
     /// The summary that the game draws by: that of the file, or else what the alpha says. Nothing without levels.

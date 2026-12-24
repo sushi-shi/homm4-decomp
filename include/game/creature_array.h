@@ -56,6 +56,11 @@ public:
 	bool          read_version(std::streambuf& stream, int version);
 	bool          write(std::streambuf& stream) const;
 
+	void swap(t_counted_ptr<t_creature_stack>& stack, int index)
+	{
+		std::swap(stack, m_stacks[index]);
+	}
+
 	t_creature_stack& operator[](int index)
 	{
 		return *m_stacks[index];

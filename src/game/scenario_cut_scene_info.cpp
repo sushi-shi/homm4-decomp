@@ -54,7 +54,7 @@ namespace
 
 		t_id id;
 
-		for (id = t_id(0);; enum_incr(id))
+		for (id = t_id(0); true; enum_incr(id))
 		{
 			if (id >= t_id_count<t_id>::k_count)
 			{

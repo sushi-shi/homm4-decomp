@@ -19,11 +19,12 @@ import re
 import subprocess
 from collections import Counter
 from collections.abc import Callable, Iterator
+from contextlib import redirect_stdout
 from dataclasses import dataclass
 from typing import NamedTuple
 
 from homm4.compare import normalize
-from homm4.core import coff
+from homm4.core import coff, tables
 from homm4.sema.function import Function, Index
 from homm4.vc6 import il, trace
 
@@ -255,6 +256,7 @@ class Unit:
         def ours() -> list[int | str]:
             return [self.address(fixup.symbol.name) for fixup in self.sides.pairs[rva].fixups if fixup.kind == coff.REL32]
 
+        self.same = {}
         original = [place for _, kind, place, _ in self.sides.theirs[rva].fixups if kind == coff.REL32]
         only = [place for place in dict.fromkeys(original) if place not in ours() and place in self.index.functions]
         for name in {one for one in ours() if isinstance(one, str)} & self.functions.keys():
@@ -379,14 +381,10 @@ class Page:
                         f"has the same code: {self.unit.index.title(self.unit.same[name])}" for name in sorted(used)]
 
 
-def run(args: argparse.Namespace) -> int:
-    function = Function(Index(), args.target, True)
-    if not function.compiled:
-        raise SystemExit(f"[vc6] {function.name} [{function.unit}] has no source")
-    unit = Unit(function.unit, function.index)
+def show(function: Function, unit: Unit, everything: bool) -> int:
     if function.rva not in unit.roots or function.rva not in unit.sides.pairs:
         raise SystemExit(f"[vc6] the object of {function.unit} has no {function.name}")
-    page = Page(unit, function.rva, args.all)
+    page = Page(unit, function.rva, everything)
     known, cost, differ = unit.known, page.function.cost, sum(bool(row.original) for row in page.rows)
     print(f"[{page.short[page.function.name]} [{function.unit}] {function.score}%: cost {cost}, budget "
           f"{min(max(2 * cost, known.floor), known.cap)}; {len(unit.sides.theirs[function.rva].data)} bytes in the original, "
@@ -399,3 +397,28 @@ def run(args: argparse.Namespace) -> int:
           f"The calls differ at {differ} place{'s' * (differ != 1)}, {budget} of them decided by the budget."
           + " Begin with the first: later budgets depend on it." * (budget > 1))
     return int(bool(differ or page.open))
+
+
+def run(args: argparse.Namespace) -> int:
+    """Each unit is built and read once, however many of its functions are asked for."""
+    index, units, result = Index(), {}, 0
+    for target in args.target:
+        try:
+            owner = index.owner(index.rva(target))
+            function = Function(index, target, owner is None or tables.unit_of(owner) not in units)
+            if not function.compiled:
+                raise SystemExit(f"[vc6] {function.name} [{function.unit}] has no source")
+            if function.unit not in units:
+                units[function.unit] = Unit(function.unit, index)
+            if args.out:
+                args.out.mkdir(parents=True, exist_ok=True)
+                with (args.out / f"{function.rva + index.image.base:#x}.txt").open("w") as file, redirect_stdout(file):
+                    result |= show(function, units[function.unit], args.all)
+            else:
+                result |= show(function, units[function.unit], args.all)
+        except SystemExit as error:
+            if len(args.target) == 1:
+                raise
+            print(error)
+            result = 1
+    return result

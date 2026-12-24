@@ -381,8 +381,8 @@ void t_adv_artifact::activate_trigger(t_army* army, t_adv_map_point const& point
 		std::string                   name = m_artifact.get_name(false); // not used
 		t_adventure_map&              map = *get_map();
 		t_adventure_map_window*       window = frame->get_map_window();
-		t_screen_point                map_point = get_screen_point(map, *this, t_level_map_point_2d(get_position()));
-		t_screen_point                screen_point = map_point - window->get_view_pos();
+		t_level_map_point_2d          position = get_position();
+		t_screen_point                screen_point = get_screen_point(map, *this, position) - window->get_view_pos();
 		t_cached_ptr<t_bitmap_layer>  icon = get_icon(m_artifact.get_icon()); // not used
 		t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(frame);
 

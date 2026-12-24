@@ -2039,3 +2039,13 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "diff"
 source = "src/game/diff.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "external_string"
+source = "src/game/external_string.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "random_names"
+source = "src/game/random_names.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

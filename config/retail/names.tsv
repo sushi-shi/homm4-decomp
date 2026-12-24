@@ -124,6 +124,7 @@ rva	kind	unit	name
 0x23eac0	function	creature	?get_defense_bonus@t_creature_stack@@$4PPPPPPPM@A@BEM_N@Z
 0x23eb10	function	creature	?get_defense_basic@t_creature_stack@@$4PPPPPPPM@CI@BEM_N@Z
 0x244960	function	creature_array_window	??0t_creature_windows@t_creature_array_window@@QAE@XZ
+0x3135e0	function	-	?s_strings@?1??get_string_vector@?%C:\Work\game\external_string.cpp1046215982@@YAAAV?$vector@U?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@V?$allocator@U?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@@2@@std@@XZ@$AV23@A
 0x45f2f0	function	-	?get_spell_artifact_cost@@YAHW4t_artifact_type@@H@Z
 0x4d98c0	function	-	_MemInitDefaultPool@0
 0x247c20	data	-	?discard_argument@@YA?AV?$t_handler_1@H@@PAVt_handler_base@@@Z
@@ -1146,6 +1147,7 @@ rva	kind	unit	name
 0x6ba630	data	draw_terrain	_k_metatile_size
 0x6ba638	data	draw_terrain	_k_tile_size
 0x6ba648	data	dump_entire_map_image	_k_tile_size
+0x6ba738	data	-	??_B?1??get_string_vector@?%C:\Work\game\external_string.cpp1046215982@@YAAAV?$vector@U?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@V?$allocator@U?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@@2@@std@@XZ@51
 0x6ba8a8	data	foreign_creature_array_window_controls	_k_tile_size
 0x6bad10	data	gateway	_k_tile_size
 0x6bad20	data	gateway_base	_k_tile_size

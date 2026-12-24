@@ -28,7 +28,7 @@ protected:
 
 	t_counted_ptr<t_window>      m_background;
 	t_cached_ptr<t_bitmap_group> m_bitmaps;
-	t_handler_1<t_button*>       m_unknown_d0; // not used, but the constructor and the destructor show it
+	t_handler_1<t_button*>       m_unknown_d0; // Dead in retail (never used): the constructor and the destructor show it
 	std::string                  m_ip_address;
 	t_text_edit_window*          m_ip_address_window;
 };

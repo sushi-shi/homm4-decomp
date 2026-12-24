@@ -15,7 +15,7 @@ class t_adventure_event_mover : public t_adventure_event_base
 {
 public:
 	t_adventure_event_mover();
-	t_adventure_event_mover(t_army* army, t_adventure_path const& path, bool unknown, t_adv_map_point start);
+	t_adventure_event_mover(t_army* army, t_adventure_path const& path, bool only_today, t_adv_map_point start);
 
 	virtual void cancel_event();
 	virtual void execute_event(t_adventure_map* map, t_saved_game_header const& header);

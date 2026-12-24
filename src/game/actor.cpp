@@ -100,12 +100,12 @@ void t_actor::draw_shadow_to(unsigned long time, t_abstract_bitmap<unsigned shor
 
 VA(0x0041af30, 0xa0)
 void t_actor::do_draw_to(unsigned long time, t_screen_rect const& clip, t_abstract_bitmap<unsigned short>& destination,
-                         t_screen_point const& point, int unknown) const
+                         t_screen_point const& point, int opacity) const
 {
 	t_adv_actor_model const& model = get_model();
 
 	model.draw_to(m_action, m_direction, get_frame(time), clip - m_frame_offset, destination, point + m_frame_offset,
-	                    unknown);
+	                    opacity);
 }
 
 VA(0x0041afd0, 0x67)

@@ -116,7 +116,7 @@ void t_adventure_spell_effect::draw_shadow_to(unsigned long time, t_screen_rect 
 VA(0x00509490, 0x28)
 void t_adventure_spell_effect::draw_subimage_to(int subimage, unsigned long time, t_screen_rect const& clip,
                                                 t_abstract_bitmap<unsigned short>& destination, t_screen_point const& point,
-                                                int unknown) const
+                                                int opacity) const
 {
 	assert(subimage == 0);
 	draw_to(time, clip, destination, point);

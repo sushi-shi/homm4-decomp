@@ -19,6 +19,7 @@ enum t_artifact_level
 // The slots of a hero, then the kinds of slots that only the tables of artifacts name.
 enum t_artifact_slot
 {
+	k_artifact_slot_none = -1,
 	k_artifact_slot_bow,
 	k_artifact_slot_feet,
 	k_artifact_slot_head,

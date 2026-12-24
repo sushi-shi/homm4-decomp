@@ -101,32 +101,28 @@ inline t_map_point_3d operator*(t_map_point_3d const& point, int factor)
 {
 	t_map_point_3d result(point);
 
-	result *= factor;
-	return result;
+	return result *= factor;
 }
 
 inline t_map_point_3d operator/(t_map_point_3d const& point, int divisor)
 {
 	t_map_point_3d result(point);
 
-	result /= divisor;
-	return result;
+	return result /= divisor;
 }
 
 inline t_map_point_3d operator<<(t_map_point_3d const& point, int shift)
 {
 	t_map_point_3d result(point);
 
-	result <<= shift;
-	return result;
+	return result <<= shift;
 }
 
 inline t_map_point_3d operator>>(t_map_point_3d const& point, int shift)
 {
 	t_map_point_3d result(point);
 
-	result >>= shift;
-	return result;
+	return result >>= shift;
 }
 
 #endif

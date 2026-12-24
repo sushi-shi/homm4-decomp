@@ -1,16 +1,13 @@
 #include "precompiled.h"
-
 #include "creature_array_wrapper.h"
-
-#include "adventure_frame.h"
 #include "adventure_map.h"
 #include "adventure_map_window.h"
 
 #include "va.h"
 
 VA(0x00647dd0, 0xb4)
-t_creature_array_wrapper::t_creature_array_wrapper(t_adventure_map* map, int owner_number, int movement)
-	: m_movement(movement), m_map(map), m_owner_number(owner_number)
+t_creature_array_wrapper::t_creature_array_wrapper(t_adventure_map* map, int player_number, int movement)
+	: m_movement(movement), m_map(map), m_player_number(player_number)
 {
 }
 
@@ -41,10 +38,15 @@ int t_creature_array_wrapper::get_movement(bool at_sea) const
 	return m_movement;
 }
 
+int t_creature_array_wrapper::get_max_movement(bool at_sea) const
+{
+	return m_movement;
+}
+
 VA(0x00647f30, 0x4)
 int t_creature_array_wrapper::get_owner_number() const
 {
-	return m_owner_number;
+	return m_player_number;
 }
 
 VA(0x00647f40, 0x24)
@@ -58,4 +60,10 @@ bool t_creature_array_wrapper::get_virtual_position(t_adv_map_point& result) con
 {
 	result = m_position;
 	return true;
+}
+
+VA(0x00647fa0, 0x20)
+void t_creature_array_wrapper::set_position(t_adv_map_point const& position)
+{
+	m_position = position;
 }

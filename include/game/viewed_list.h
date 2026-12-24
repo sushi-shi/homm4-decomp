@@ -19,6 +19,7 @@ public:
 
 	void erase(iterator position);
 	void insert(iterator position, t_type const& value);
+	void push_back(t_type const& value);
 
 private:
 	std::vector<t_list_viewer*> m_viewers;
@@ -53,6 +54,16 @@ void t_viewed_list<t_type>::insert(iterator position, t_type const& value)
 	t_base::insert(position, value);
 	for (i = m_viewers.begin(); i != m_viewers.end(); i++)
 		(*i)->inserted(index);
+}
+
+template <class t_type>
+void t_viewed_list<t_type>::push_back(t_type const& value)
+{
+	std::vector<t_list_viewer*>::iterator i;
+
+	t_base::push_back(value);
+	for (i = m_viewers.begin(); i != m_viewers.end(); i++)
+		(*i)->inserted(size() - 1);
 }
 
 #endif

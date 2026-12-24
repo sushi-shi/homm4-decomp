@@ -13,15 +13,37 @@
 class t_abstract_creature;
 class t_abstract_grail_data_source;
 class t_artifact;
+class t_creature_array;
 class t_hero;
 
-// Evidence: partial, without most of what it adds.
+// Knows the heroes, creatures, skills and artifacts that a text can name, too.
+//
+// Evidence: only what the towns use is described; the inline constructor (0x0089e810 at +0x3a8) clears four more members.
 class t_hero_keyword_replacer : public t_keyword_replacer
 {
 public:
+	t_hero_keyword_replacer()
+	{
+		m_unknown_1c = 0;
+		m_unknown_20 = 0;
+		m_unknown_28 = 0;
+		m_unknown_24 = 0;
+	}
+
+	void add_artifact(t_artifact const& artifact);
+	void add_creatures(t_creature_array const& army, bool approximate);
 	void add_hero(t_hero const* hero);
+
+	virtual void add_material(int amount, t_material material);
+
+private:
+	int m_unknown_1c;
+	int m_unknown_20;
+	int m_unknown_24;
+	int m_unknown_28;
 };
 
+std::string replace_keywords(std::string const& text, t_artifact const& artifact);
 std::string replace_keywords(std::string const& text, t_hero const* hero);
 std::string replace_keywords(std::string const& text, std::vector<t_hero*> const& heroes);
 std::string replace_keywords(std::string const& text, t_abstract_creature const* caster, t_spell spell,

@@ -1,25 +1,41 @@
-// The cells that an object of a certain size covers in combat.
-//
-// Evidence: partial. set_influence (0x005F1CC0) runs over the cells of the square, row after row.
+// The cells that an object of a certain size covers in combat: a square with rounded corners.
 #ifndef COMBAT_FOOTPRINT_H
 #define COMBAT_FOOTPRINT_H
+
+#include <vector>
+
+struct t_map_point_2d;
 
 class t_combat_footprint
 {
 public:
+	t_combat_footprint(int size);
+	// The positions of the first one, from the last row and column of the second one on, at which the two overlap.
+	t_combat_footprint(t_combat_footprint const& left, t_combat_footprint const& right);
+
 	bool const* operator[](int row) const
 	{
-		return m_cells + row * m_size;
+		return get() + row * m_size;
+	}
+	bool const* get() const
+	{
+		return reinterpret_cast<bool const*>(m_cells.begin());
 	}
 	int get_size() const
 	{
 		return m_size;
 	}
+	// The position is that of the other one from here.
+	bool overlaps(t_map_point_2d const& position, t_combat_footprint const& other) const;
 
-private:
-	int   m_size;
-	int   m_unknown_4;
-	bool* m_cells;
+protected:
+	t_combat_footprint();
+
+	int                        m_size;
+	std::vector<unsigned char> m_cells; // row after row, not 0 for a cell that is covered
 };
+
+t_combat_footprint const& get_combat_footprint(int size);
+t_combat_footprint const& get_footprint_overlap(int left_size, int right_size);
 
 #endif

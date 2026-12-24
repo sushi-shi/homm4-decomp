@@ -879,7 +879,9 @@ void t_spellbook_window::school_click(t_button* button, t_town_type school)
 {
 	if (!button->is_pressed())
 		return;
-	add_spells(t_school_tester(school));
+	t_school_tester tester(school);
+
+	add_spells(tester);
 	set_spell_type(k_town_keyword[school]);
 }
 

@@ -188,11 +188,9 @@ VA(0x0075e240, 0x62)
 bool t_luck_object::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
 {
 	if (version < 1)
-	{
 		m_bonus = 1;
-		return true;
-	}
-	m_bonus = get<unsigned char>(stream);
+	else
+		m_bonus = get<unsigned char>(stream);
 	return true;
 }
 

@@ -49,8 +49,9 @@ void t_drag_artifact_source::restore(t_artifact const& artifact)
 VA(0x00706770, 0x1a)
 void t_drag_artifact_source::drag_event(t_mouse_event const& event)
 {
-	if (m_artifact.get_icon() != k_artifact_none)
-		m_holder->begin_artifact_drag(this);
+	if (m_artifact.get_icon() == k_artifact_none)
+		return;
+	m_holder->begin_artifact_drag(this);
 }
 
 VA(0x00706790, 0x19d)

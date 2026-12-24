@@ -479,7 +479,7 @@ void t_recruit_dialog::slider_change(t_scrollbar* scrollbar, int position)
 	t_material_array total_cost = m_cost;
 
 	m_count = position;
-	total_cost *= position;
+	total_cost *= m_count;
 	set_cost_windows(m_total_cost_texts, total_cost);
 	m_purchase_button->enable(m_available > 0 && m_count > 0);
 }

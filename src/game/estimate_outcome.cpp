@@ -68,7 +68,9 @@ static t_estimated_outcome estimate_outcome(t_creature_array& attacker, t_creatu
 		return k_outcome_loss;
 	if (!run_estimate(attacker, defender, 1.0f / 1.2f))
 		return k_outcome_even;
-	return run_estimate(attacker, defender, 0.5f) ? k_outcome_easy_win : k_outcome_win;
+	if (!run_estimate(attacker, defender, 0.5f))
+		return k_outcome_win;
+	return k_outcome_easy_win;
 }
 
 // Whether the attacker would win the combat if its creatures had `effectiveness` times their strength.

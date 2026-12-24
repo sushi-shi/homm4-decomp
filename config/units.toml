@@ -2166,3 +2166,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "panic"
 source = "src/game/panic.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "army_list_window"
+source = "src/game/army_list_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

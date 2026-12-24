@@ -41,6 +41,8 @@ rva	kind	unit	name
 0x127af0	function	army	?can_be_hidden@t_army@@$4PPPPPPPM@A@BE_NXZ
 0x127ca0	function	army	?get_army@t_army@@$4PPPPPPPM@A@AEPAV1@XZ
 0x127cb0	function	army	?get_army@t_army@@$4PPPPPPPM@A@BEPBV1@XZ
+0x143790	function	army_list_window	??_E?$t_bound_handler_2@Vt_army_list_window@@PAVt_scrollbar@@H@@W7AEPAXI@Z
+0x1437a0	function	army_list_window	??_E?$t_bound_handler_2@Vt_army_list_window@@PAVt_button@@H@@W7AEPAXI@Z
 0x146fd0	function	-	?pause@t_army_mover@@QAEXXZ
 0x147080	function	-	?unpause@t_army_mover@@QAEXXZ
 0x1486c0	function	-	??_Gt_cost_visitor@?%C:\Work\game\artifact_cost.cpp898915957@@UAEPAXI@Z

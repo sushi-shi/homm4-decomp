@@ -25,7 +25,7 @@ from bisect import bisect_right
 from collections import defaultdict
 from functools import cache
 from pathlib import Path
-from typing import NamedTuple
+from typing import Callable, NamedTuple
 
 from homm4.census.link_order import initializers
 from homm4.compile.cc import BASE
@@ -125,16 +125,49 @@ def functions(object_: coff.Coff) -> list[tuple[coff.Symbol, Path | None, int]]:
     return found
 
 
+def common(ours: list, retail: list, same: Callable[[object, object], bool]) -> int:
+    """How many can be paired in order."""
+    row = [0] * (len(retail) + 1)
+    for left in ours:
+        above, row = row, [0]
+        for at, right in enumerate(retail):
+            row.append(above[at] + 1 if same(left, right) else max(above[at + 1], row[at]))
+    return row[-1]
+
+
+def certain(ours: list, retail: list, same: Callable[[object, object], bool]) -> list[tuple[object, object]]:
+    """The pairs that stand in every longest pairing in order."""
+    most = common(ours, retail, same)
+    return [(left, right) for left in ours for right in retail if same(left, right)
+            and common(ours, retail, lambda a, b, pair=(left, right): (a, b) != pair and same(a, b)) < most]
+
+
 def initializer_rows(unit: str, object_: coff.Coff) -> list[list[object]]:
-    ours = [fixup.symbol.name for section in object_.sections if section.name == ".CRT$XCU"
+    """The static initializers in their order. If ours are not as many as the executable's, a header or a variable is
+    missing or too many: then those are paired whose bytes leave no choice."""
+    ours = [fixup.symbol for section in object_.sections if section.name == ".CRT$XCU"
             for fixup in sorted(section.relocations, key=lambda fixup: fixup.offset)]
-    retail = [rva for rva in initializers(Pe(VIEW)) if tables.unit_of(rva) == unit]
-    if len(ours) != len(retail):
-        print(f"[claims] {unit}: {len(ours)} static initializers, the executable has {len(retail)}: "
-              "they stay unpaired")
-        return []
+    image = Pe(VIEW)
+    retail = [rva for rva in initializers(image) if tables.unit_of(rva) == unit]
     sizes = {function.rva: function.size for function in tables.functions()}
-    return [[f"{rva:#x}", f"{sizes[rva]:#x}", name, "init", "-", "-", "-"] for rva, name in zip(retail, ours)]
+    if len(ours) == len(retail):
+        pairs = list(zip(ours, retail))
+    else:
+        def equal(symbol: coff.Symbol, rva: int) -> bool:
+            section = object_.sections[symbol.section - 1]
+            code, theirs = bytearray(section.data[symbol.value:]), bytearray(image.read(rva, sizes[rva]))
+            if len(code) < len(theirs) or any(code[len(theirs):].strip(b"\x90\xcc")):
+                return False
+            for fixup in section.relocations:
+                at = fixup.offset - symbol.value
+                if 0 <= at < len(theirs):
+                    code[at:at + 4] = theirs[at:at + 4]
+            return code[:len(theirs)] == theirs
+
+        pairs = certain(ours, retail, equal)
+        print(f"[claims] {unit}: {len(ours)} static initializers, the executable has {len(retail)}: "
+              f"{len(pairs)} paired by their bytes")
+    return [[f"{rva:#x}", f"{sizes[rva]:#x}", symbol.name, "init", "-", "-", "-"] for symbol, rva in pairs]
 
 
 def data_rows(object_: coff.Coff, files: set[Path]) -> list[list[object]]:

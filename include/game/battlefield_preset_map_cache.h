@@ -4,7 +4,7 @@
 
 #include <string>
 
-#include "abstract_cache.h"
+#include "cached_ptr.h"
 #include "battlefield_preset_map_in_game.h"
 
 class t_battlefield_preset_map_cache : public t_abstract_cache<t_battlefield_preset_map_in_game>

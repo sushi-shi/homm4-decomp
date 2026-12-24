@@ -434,27 +434,27 @@ void post_process_combat_results(t_creature_array** armies, t_player** players, 
 	{
 	case k_combat_result_1:
 		resurrects[0] = true;
-		texts[0] = replace_keywords(k_text_retreat, "%town", escape_data.town_names[0]);
+		texts[0] = replace_keywords(k_text_retreat, "%town", escape_data.get_town_name(0));
 		break;
 	case k_combat_result_2:
 		resurrects[0] = true;
-		texts[0] = replace_keywords(k_text_retreat, "%town", escape_data.town_names[2]);
+		texts[0] = replace_keywords(k_text_retreat, "%town", escape_data.get_town_name(2));
 		break;
 	case k_combat_result_3:
 		resurrects[0] = true;
-		texts[0] = replace_keywords(k_text_retreat, "%town", escape_data.town_names[4]);
+		texts[0] = replace_keywords(k_text_retreat, "%town", escape_data.get_town_name(4));
 		break;
 	case k_combat_result_5:
 		resurrects[1] = true;
-		texts[1] = replace_keywords(k_text_retreat, "%town", escape_data.town_names[1]);
+		texts[1] = replace_keywords(k_text_retreat, "%town", escape_data.get_town_name(1));
 		break;
 	case k_combat_result_6:
 		resurrects[1] = true;
-		texts[1] = replace_keywords(k_text_retreat, "%town", escape_data.town_names[3]);
+		texts[1] = replace_keywords(k_text_retreat, "%town", escape_data.get_town_name(3));
 		break;
 	case k_combat_result_7:
 		resurrects[1] = true;
-		texts[1] = replace_keywords(k_text_retreat, "%town", escape_data.town_names[5]);
+		texts[1] = replace_keywords(k_text_retreat, "%town", escape_data.get_town_name(5));
 		break;
 	}
 	for (i = 0; i < 2; i++)
@@ -475,7 +475,7 @@ static void distribute_booty(t_window* window, t_creature_array* winner, t_playe
                              bool is_real_army, t_adv_map_point location, t_adv_map_point army_location,
                              t_artifact_list& artifacts, t_adventure_map* map)
 {
-	if (artifacts.size() == 0)
+	if (artifacts.empty())
 		return;
 	if (winner != 0 && is_real_army)
 	{
@@ -518,7 +518,7 @@ static void distribute_booty(t_window* window, t_creature_array* winner, t_playe
 			point = location;
 		if (pile == 0)
 		{
-			pile = new t_adv_artifact_pile(!map->get_adv_tile(point).is_land());
+			pile = new t_adv_artifact_pile(!map->is_land(point));
 			pile->place(*map, point);
 		}
 		pile->add_artifacts(artifacts, winner_player, loser_player);
@@ -540,6 +540,14 @@ static void transfer_army_to_nearest_town(t_adventure_map* map, t_creature_array
 // Brings the army that got away to its town, takes the prisoners, and shares out the artifacts.
 //
 // Not exact: the ends of the cases are joined in another way.
+// Evidence: retail has no such function. The four calls of transfer_army_to_nearest_town here take their arguments as those of an
+// inline function are taken, other than the two calls of retreat_army.
+static void surrender_army(t_adventure_map* map, t_creature_array& army, t_player* player, t_adv_map_point const& point,
+                           unsigned int const& town_id, t_counted_ptr<t_army>& new_army)
+{
+	transfer_army_to_nearest_town(map, &army, player, point, town_id, new_army);
+}
+
 VA(0x007fd530, 0x918)
 void post_process_apply_combat_surrender(t_creature_array** armies, t_player** players, t_creature_array* losses,
                                          t_combat_result result, t_adv_map_point const& location, t_window* window, t_town* town,
@@ -572,34 +580,34 @@ void post_process_apply_combat_surrender(t_creature_array** armies, t_player** p
 	switch (result)
 	{
 	case k_combat_result_1:
-		point = escape_data.positions[0];
+		point = escape_data.get_position(0);
 		town_id = escape_data.town_ids[0];
 		retreat_army(map, *armies[0], players[0], point, town_id, new_army);
 		break;
 	case k_combat_result_5:
-		point = escape_data.positions[1];
+		point = escape_data.get_position(1);
 		town_id = escape_data.town_ids[1];
 		retreat_army(map, *armies[1], players[1], point, town_id, new_army);
 		break;
 	case k_combat_result_2:
-		point = escape_data.positions[2];
+		point = escape_data.get_position(2);
 		town_id = escape_data.town_ids[2];
 		surrender_army(map, *armies[0], players[0], point, town_id, are_real_armies[0], new_army);
 		break;
 	case k_combat_result_6:
-		point = escape_data.positions[3];
+		point = escape_data.get_position(3);
 		town_id = escape_data.town_ids[3];
 		surrender_army(map, *armies[1], players[1], point, town_id, are_real_armies[1], new_army);
 		break;
 	case k_combat_result_3:
-		point = escape_data.positions[4];
+		point = escape_data.get_position(4);
 		town_id = escape_data.town_ids[4];
-		transfer_army_to_nearest_town(map, armies[0], players[0], point, town_id, new_army);
+		surrender_army(map, *armies[0], players[0], point, town_id, new_army);
 		break;
 	case k_combat_result_7:
-		point = escape_data.positions[5];
+		point = escape_data.get_position(5);
 		town_id = escape_data.town_ids[5];
-		transfer_army_to_nearest_town(map, armies[1], players[1], point, town_id, new_army);
+		surrender_army(map, *armies[1], players[1], point, town_id, new_army);
 		break;
 	case k_combat_result_0:
 		check_for_prisoners(*armies[1], players[1], *armies[0], players[0], location, town, artifacts, keeps_artifacts);
@@ -631,8 +639,8 @@ void post_process_apply_combat_surrender(t_creature_array** armies, t_player** p
 	{
 		winner_army = armies[winner];
 		winner_player = players[winner];
-		is_real_army = are_real_armies[winner];
 		loser_player = players[other_side(winner)];
+		is_real_army = are_real_armies[winner];
 	}
 	if (!keeps_artifacts)
 		distribute_booty(window, winner_army, winner_player, loser_player, is_real_army, location, army_location, artifacts, map);

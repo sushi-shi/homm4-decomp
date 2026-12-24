@@ -108,9 +108,7 @@ void t_bitmap_layer::set_block_alpha()
 					state = 2;
 			}
 			else
-			{
 				state = 3;
-			}
 			count--;
 		}
 		alpha += (count + 1) >> 1;
@@ -379,9 +377,7 @@ t_bitmap_layer* t_bitmap_layer_16::copy(t_screen_point const& origin, std::vecto
 			}
 		}
 		else
-		{
 			rect.top++;
-		}
 	}
 	if (rect.right < rect.left)
 		rect.right = rect.left;
@@ -968,9 +964,7 @@ t_bitmap_layer* t_paletted_16_layer::copy(t_screen_point const& origin, std::vec
 			}
 		}
 		else
-		{
 			rect.top++;
-		}
 	}
 	if (rect.right < rect.left)
 		rect.right = rect.left;
@@ -1617,9 +1611,7 @@ bool t_bitmap_layer_24::read(std::streambuf& stream, t_progress_handler* handler
 	m_data = new unsigned char[size];
 	::read(stream, m_data.get(), size, handler);
 	if (m_alpha_depth < 4)
-	{
 		m_alpha_mask = 0;
-	}
 	else
 	{
 		int alpha_size = (size + 1) >> 1;
@@ -1627,9 +1619,7 @@ bool t_bitmap_layer_24::read(std::streambuf& stream, t_progress_handler* handler
 		m_alpha_mask = new unsigned char[alpha_size];
 		::read(stream, m_alpha_mask.get(), alpha_size, handler);
 		if (version == 0)
-		{
 			set_block_alpha();
-		}
 		else
 		{
 			int block_size = (size + 0x83) >> 7;

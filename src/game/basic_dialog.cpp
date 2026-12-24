@@ -627,7 +627,7 @@ void t_basic_dialog::add_experience(int experience, t_hero* hero)
 	border_window->set_size_from_frame();
 
 	t_cached_ptr<t_bitmap_group> icons;
-	t_screen_rect                unknown;
+	t_screen_rect                border_rect; // Dead in retail (never used)
 
 	icons = k_stat_icons_44.get();
 	rect = icons->find("experience")->get_rect();

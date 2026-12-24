@@ -33,6 +33,7 @@
 #include "windows_game.h"
 
 #include <algorithm>
+#include <assert.h>
 #include <direct.h>
 #include <io.h>
 #include <string.h>
@@ -134,6 +135,7 @@ t_campaign_file_info::t_campaign_file_info(std::string const& file_name, t_count
 	: m_file_name(file_name)
 	, m_header(header)
 {
+	assert(m_header.get() != 0);
 }
 
 t_campaign_file_header* t_campaign_file_info::get_file_header_ptr()
@@ -185,6 +187,8 @@ t_map_header const& get_map_header(t_new_map_file_info const& info)
 {
 	t_campaign_file_header const* header = info.get_file_header_ptr();
 
+	assert(header != 0);
+	assert(header->get_map_count() >= 1);
 	return header->get_map_header(0);
 }
 

@@ -16,7 +16,9 @@
 
 namespace
 {
-	// The subtypes of the object. The names are ours, after the spells.
+	// The subtypes of the object.
+	//
+	// Evidence: the names are ours, after the spells.
 	enum t_fountain_type
 	{
 		k_fountain_strength,

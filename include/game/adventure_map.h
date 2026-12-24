@@ -753,6 +753,10 @@ private:
 
 	int place_object(t_adventure_object* object, t_adv_map_point point); // returns its number
 
+	class t_town_list : public std::list<t_counted_ptr<t_town> >
+	{
+	};
+
 	typedef std::map<t_counted_const_ptr<t_adv_ferry>, int>         t_ferry_group_map;
 	typedef std::vector<t_counted_const_ptr<t_adv_ferry> >          t_ferry_group;
 	typedef std::map<unsigned int, t_counted_ptr<t_adventure_object> > t_global_id_map;
@@ -868,7 +872,7 @@ private:
 	std::vector<std::vector<t_counted_ptr<t_adv_teleporter_exit> > > m_teleporter_exits; // by color
 	t_timed_event_vector                  m_timed_events;
 	int                                   m_total_income; // of the best player
-	std::list<t_counted_ptr<t_town> >     m_towns;
+	t_town_list                           m_towns;
 	int                                   m_turn_duration_index;
 	int                                   m_turn_time; // what the player has used of it
 	t_triggerable_event_vector            m_triggerable_events;

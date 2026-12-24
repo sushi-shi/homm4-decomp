@@ -376,9 +376,7 @@ void t_chat_processor::add_message(unsigned long player_id, bool is_whisper, std
 		t_chat_window_list::iterator end = m_windows.end();
 
 		if (window == end)
-		{
 			get_dialog_sound(k_dialog_sound_cyclops_melee)->play(get_sound_volume(), false, false);
-		}
 		else
 		{
 			while (window != end)

@@ -122,7 +122,6 @@ namespace
 		void fill_second_half();
 		void on_stop();
 
-
 		int                                  m_bytes_left;
 		t_sync_list                          m_sync_list;
 		IDirectSoundBuffer*                  m_buffer;
@@ -346,7 +345,7 @@ namespace
 		m_handlers.clear();
 	}
 
-	// The debug build has the result of WaitForSingleObject in a variable. In the game it is not: t_sound_player::update()
+	// Evidence: the debug build has the result of WaitForSingleObject in a variable, the game does not: t_sound_player::update()
 	// takes a copy of remove_reference() behind this function, and the variable would leave too little for that.
 	void t_sync_list::on_idle()
 	{

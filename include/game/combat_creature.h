@@ -225,7 +225,7 @@ public:
 	void                     change_active_spell_effect();
 	void                     change_morale(int amount)
 	{
-		m_morale_bonus += amount;
+		m_morale += amount;
 	}
 	void                     change_spell_points(int amount);
 	bool                     check_cowardice(t_combat_creature const& target) const;

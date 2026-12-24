@@ -13,6 +13,8 @@
 #include "streambuf_operators.h"
 #include "va.h"
 
+#include <assert.h>
+
 static t_combat_object_registration<t_castle_gate>              g_castle_gate_registration(k_combat_object_castle_gate);
 static t_combat_object_registration<t_combat_creature>          g_creature_registration(k_combat_object_creature);
 static t_combat_object_registration<t_combat_label>             g_label_registration(k_combat_object_label);
@@ -32,6 +34,7 @@ t_combat_saveable_object* t_combat_reader::read_object()
 	index--;
 	if (index < m_objects.size())
 		return m_objects[index];
+	assert(index == m_objects.size());
 	if (index != m_objects.size())
 		return 0;
 	type = get<short>(m_stream);

@@ -47,11 +47,10 @@ bool t_table::read(std::streambuf& stream)
 bool t_table::write(std::streambuf& stream) const
 {
 	int            count = size();
-	const_iterator row;
+	const_iterator row = begin();
 
 	put<int>(stream, count);
-	row = begin();
-	while (count--)
+	while (row != end())
 	{
 		if (!::write(stream, *row))
 			return false;

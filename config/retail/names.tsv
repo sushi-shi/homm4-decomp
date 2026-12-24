@@ -2327,6 +2327,9 @@ rva	kind	unit	name
 0x6c1b50	data	resurrection_spell	_k_unknown_battlefield_size_1
 0x6c1b58	data	resurrection_spell	_k_battlefield_size
 0x6c1b60	data	resurrection_spell	_k_tile_size
+0x6c1b6b	data	run_combat	__Wios_init
+0x6c1b6c	data	run_combat	__Ios_init
+0x6c1b70	data	run_combat	_k_tile_size
 0x6c1b80	data	sanctuary	_k_text_entry
 0x6c1b98	data	sanctuary	_k_text_resurrect
 0x6c1bb0	data	sanctuary	_k_bitmaps
@@ -2732,3 +2735,4 @@ rva	kind	unit	name
 0x6d42c0	data	battlefield_terrain_map	?g_default_body_ref@?$t_copy_on_write_ptr@Ut_transition_info@t_abstract_tile@@@@0V?$t_default_body_ref@Ut_transition_info@t_abstract_tile@@@copy_on_write_ptr_details@@A
 0x6d42c4	data	-	??_B?1???g_default_body_ref@?$t_copy_on_write_ptr@Ut_transition_info@t_abstract_tile@@@@$D@@9@51
 0x6d4300	data	-	??_B?1???id@?$ctype@G@std@@$D@@9@51
+0x79710	function	-	?request_player@@YAXAAVt_adventure_map@@PBVt_player@@_N@Z

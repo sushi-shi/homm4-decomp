@@ -10,7 +10,7 @@
 #include "va.h"
 
 // The colors of the players, and the gray of what no player owns.
-int const k_owner_color_count = k_player_neutral + 1;
+int const k_owner_color_count = k_player_gray + 1;
 
 VA(0x00823BD0, 0x5b)
 bool t_script_change_owner::read_from_map(std::streambuf& stream, int version)

@@ -22,29 +22,27 @@ bool t_campaign_position_choice::read(std::streambuf& stream)
 
 	if (version > 1)
 		return false;
-	is_enabled = get<char>(stream) != 0;
-	if (!is_enabled)
+	m_is_enabled = get<char>(stream) != 0;
+	if (!m_is_enabled)
 		return true;
-	if (!read_string16(stream, text))
+	if (!read_string16(stream, m_text))
 		return false;
-	maximum_count = get<unsigned char>(stream);
+	m_maximum_count = get<unsigned char>(stream);
 	for (t_player_color color = k_player_red; color < k_player_color_count; enum_incr(color))
 	{
-		t_position& position = positions[color];
-
-		position.clear_custom_text();
-		position.is_enabled = get<char>(stream) != 0;
-		if (position.is_enabled)
+		clear_custom_text(color);
+		m_positions[color].is_enabled = get<char>(stream) != 0;
+		if (m_positions[color].is_enabled)
 		{
-			position.portrait = get<int>(stream);
+			m_positions[color].portrait = get<int>(stream);
 			if (version >= 1)
 			{
-				position.has_custom_text = get<char>(stream) != 0;
-				if (position.has_custom_text)
+				m_positions[color].has_custom_text = get<char>(stream) != 0;
+				if (m_positions[color].has_custom_text)
 				{
-					if (!read_string16(stream, position.name))
+					if (!read_string16(stream, m_positions[color].name))
 						return false;
-					if (!read_string16(stream, position.biography))
+					if (!read_string16(stream, m_positions[color].biography))
 						return false;
 				}
 			}
@@ -53,26 +51,23 @@ bool t_campaign_position_choice::read(std::streambuf& stream)
 	return true;
 }
 
-// Evidence: 92.96%. The inline budget says that the original spends 20 tuples or more besides clear_custom_text (54) here.
-// With them only the operands of one address stand the other way round, as they do in the constructor (99.76%). In read
-// (98.86%) every call agrees, but the first loop counts with the address of the portrait, ours with that of the name.
 VA(0x005ad9e0, 0x195)
 void t_campaign_position_choice::clear()
 {
-	is_enabled = false;
-	text.erase();
-	maximum_count = 1;
+	m_is_enabled = false;
+	m_text.erase();
+	m_maximum_count = 1;
 	for (t_player_color color = k_player_red; color < k_player_color_count; enum_incr(color))
 	{
-		positions[color].is_enabled = false;
-		positions[color].portrait = -1;
-		positions[color].clear_custom_text();
+		m_positions[color].is_enabled = false;
+		m_positions[color].portrait = -1;
+		clear_custom_text(color);
 	}
 }
 
-void t_campaign_position_choice::t_position::clear_custom_text()
+void t_campaign_position_choice::clear_custom_text(t_player_color color)
 {
-	has_custom_text = false;
-	name = "";
-	biography = "";
+	m_positions[color].has_custom_text = false;
+	m_positions[color].name = "";
+	m_positions[color].biography = "";
 }

@@ -1535,6 +1535,11 @@ source = "src/game/battlefield_preset_map_in_game.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "battlefield_window"
+source = "src/game/battlefield_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "adv_prison"
 source = "src/game/adv_prison.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
@@ -1542,6 +1547,11 @@ flags = "game_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "obelisk_marker"
 source = "src/game/obelisk_marker.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "combat_creature"
+source = "src/game/combat_creature.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
@@ -1612,4 +1622,9 @@ flags = "game_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "adv_fountain"
 source = "src/game/adv_fountain.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_cinematic"
+source = "src/game/dialog_cinematic.cpp"
 flags = "game_o2_ob2_mt_gx_gr"

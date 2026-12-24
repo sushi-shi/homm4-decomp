@@ -104,7 +104,7 @@ namespace draw_terrain_details
 			{
 				unsigned short const*           palette;
 				t_map_point_2d                  metatile_point = tile_info.get_intersecting_metatile_point(i);
-				t_adventure_tile_texture const& texture = get_terrain_texture(map, terrain, terrain_subtype, point, metatile_point, palette);
+				t_adventure_tile_texture const& texture = get_terrain_texture<t_map>(map, terrain, terrain_subtype, point, metatile_point, palette);
 
 				draw_adventure_tile(texture, palette, dest, pos, clip_rect, heights, light);
 			}
@@ -114,7 +114,7 @@ namespace draw_terrain_details
 			unsigned short const*           palette;
 			t_map_point_2d                  metatile_point = point / k_tiles_per_metatile;
 			t_adventure_tile_texture const& texture =
-				get_terrain_texture(map, terrain, terrain_subtype, point, metatile_point, palette);
+				get_terrain_texture<t_map>(map, terrain, terrain_subtype, point, metatile_point, palette);
 
 			draw_adventure_tile(texture, palette, dest, pos, clip_rect, heights, light);
 		}
@@ -144,7 +144,7 @@ namespace draw_terrain_details
 			{
 				unsigned short const*           palette;
 				t_map_point_2d                  metatile_point = tile_info.get_intersecting_metatile_point(i);
-				t_adventure_tile_texture const& texture = get_terrain_texture(map, terrain, terrain_subtype, point, metatile_point, palette);
+				t_adventure_tile_texture const& texture = get_terrain_texture<t_map>(map, terrain, terrain_subtype, point, metatile_point, palette);
 
 				draw_adventure_tile(texture, palette, dest, start_column, stop_column);
 			}
@@ -154,7 +154,7 @@ namespace draw_terrain_details
 			unsigned short const*           palette;
 			t_map_point_2d                  metatile_point = point / k_tiles_per_metatile;
 			t_adventure_tile_texture const& texture =
-				get_terrain_texture(map, terrain, terrain_subtype, point, metatile_point, palette);
+				get_terrain_texture<t_map>(map, terrain, terrain_subtype, point, metatile_point, palette);
 
 			draw_adventure_tile(texture, palette, dest, start_column, stop_column);
 		}
@@ -183,7 +183,7 @@ namespace draw_terrain_details
 			unsigned short const*           palette;
 			t_map_point_2d                  metatile_point = tile_info.get_intersecting_metatile_point(i);
 			t_adventure_tile_texture const& texture =
-				get_road_texture(map, road_type, point, metatile_point, palette);
+				get_road_texture<t_map>(map, road_type, point, metatile_point, palette);
 
 			draw_adventure_tile(texture, palette, dest, start_column, stop_column);
 		}
@@ -218,7 +218,7 @@ namespace draw_terrain_details
 				{
 					static t_composite_tile_texture composite_buffer;
 
-					draw_tile_layer(map, point, terrain, transition.get_terrain_subtype(), composite_buffer, pos, clip_rect);
+					draw_tile_layer<t_map>(map, point, terrain, transition.get_terrain_subtype(), composite_buffer, pos, clip_rect);
 					draw_adventure_tile(composite_buffer, dest, pos, clip_rect, heights, light, mask);
 				}
 				else
@@ -228,7 +228,7 @@ namespace draw_terrain_details
 						unsigned short const*           palette;
 						t_map_point_2d                  metatile_point = tile_info.get_intersecting_metatile_point(j);
 						t_adventure_tile_texture const& texture =
-							get_terrain_texture(map, terrain, transition.get_terrain_subtype(), point,
+							get_terrain_texture<t_map>(map, terrain, transition.get_terrain_subtype(), point,
 						                        metatile_point, palette);
 
 						draw_adventure_tile(texture, palette, dest, pos, clip_rect, heights, light, mask);
@@ -239,7 +239,7 @@ namespace draw_terrain_details
 			{
 				unsigned short const*           palette;
 				t_map_point_2d                  metatile_point = point / k_tiles_per_metatile;
-				t_adventure_tile_texture const& texture = get_terrain_texture(
+				t_adventure_tile_texture const& texture = get_terrain_texture<t_map>(
 					map, terrain, transition.get_terrain_subtype(), point, metatile_point, palette);
 
 				draw_adventure_tile(texture, palette, dest, pos, clip_rect, heights, light, mask);
@@ -279,7 +279,7 @@ namespace draw_terrain_details
 						unsigned short const*           palette;
 						t_map_point_2d                  metatile_point = tile_info.get_intersecting_metatile_point(j);
 						t_adventure_tile_texture const& texture =
-							get_road_texture(map, transition_road_type, point, metatile_point, palette);
+							get_road_texture<t_map>(map, transition_road_type, point, metatile_point, palette);
 
 						draw_adventure_tile(texture, palette, dest, pos, clip_rect, heights, light, mask);
 					}
@@ -299,7 +299,7 @@ namespace draw_terrain_details
 				{
 					unsigned short const*           palette;
 					t_map_point_2d                  metatile_point = tile_info.get_intersecting_metatile_point(i);
-					t_adventure_tile_texture const& texture = get_road_texture(map, road_type, point, metatile_point, palette);
+					t_adventure_tile_texture const& texture = get_road_texture<t_map>(map, road_type, point, metatile_point, palette);
 
 					draw_adventure_tile(texture, palette, dest, pos, clip_rect, heights, light);
 				}
@@ -328,7 +328,7 @@ namespace draw_terrain_details
 				{
 					unsigned short const*           palette;
 					t_map_point_2d                  metatile_point = tile_info.get_intersecting_metatile_point(i);
-					t_adventure_tile_texture const& texture = get_road_texture(map, road_type, point, metatile_point, palette);
+					t_adventure_tile_texture const& texture = get_road_texture<t_map>(map, road_type, point, metatile_point, palette);
 
 					draw_adventure_tile(texture, palette, composite_buffer, start_column, stop_column);
 				}
@@ -345,7 +345,7 @@ namespace draw_terrain_details
 						{
 							static t_composite_tile_texture inner_composite_buffer;
 
-							draw_road_layer(map, point, transition_road_type, inner_composite_buffer, pos, clip_rect);
+							draw_road_layer<t_map>(map, point, transition_road_type, inner_composite_buffer, pos, clip_rect);
 							draw_adventure_tile(inner_composite_buffer, composite_buffer, start_column, stop_column, mask);
 						}
 						else
@@ -355,7 +355,7 @@ namespace draw_terrain_details
 								unsigned short const*           palette;
 								t_map_point_2d                  metatile_point = tile_info.get_intersecting_metatile_point(k);
 								t_adventure_tile_texture const& texture =
-									get_road_texture(map, transition_road_type, point, metatile_point, palette);
+									get_road_texture<t_map>(map, transition_road_type, point, metatile_point, palette);
 
 								draw_adventure_tile(texture, palette, composite_buffer, start_column, stop_column, mask);
 							}
@@ -388,10 +388,10 @@ namespace draw_terrain_details
 		{
 			if (tile.get_road_type() == k_road_none || tile.get_road_transition_count() > 0)
 			{
-				draw_tile_layer(map, point, tile.get_terrain(), tile.get_terrain_subtype(), heights, light, dest, pos, clip_rect);
-				draw_terrain_transitions(map, point, tile, heights, light, dest, pos, clip_rect);
+				draw_tile_layer<t_map>(map, point, tile.get_terrain(), tile.get_terrain_subtype(), heights, light, dest, pos, clip_rect);
+				draw_terrain_transitions<t_map>(map, point, tile, heights, light, dest, pos, clip_rect);
 			}
-			draw_road(map, point, tile, heights, light, dest, pos, clip_rect);
+			draw_road<t_map>(map, point, tile, heights, light, dest, pos, clip_rect);
 			if (grid)
 				draw_grid(heights, dest, pos, clip_rect);
 		}
@@ -411,7 +411,7 @@ namespace draw_terrain_details
 		void operator()(t_map map, t_level_map_point_2d const& point, t_screen_point const& pos,
 		                t_screen_rect const& clip_rect) const
 		{
-			draw_tile(map, point, m_dest, pos, clip_rect, m_grid);
+			draw_tile<t_map>(map, point, m_dest, pos, clip_rect, m_grid);
 		}
 
 	private:
@@ -519,7 +519,7 @@ template <class t_map>
 void draw_terrain(t_map map, int level, t_screen_rect const& rect, t_abstract_bitmap<unsigned short>& dest,
                   t_screen_point const& dest_pos, bool grid)
 {
-	enumerate_tile_points_within_screen_rect(map, level, rect, dest_pos, draw_terrain_details::t_draw_tile_func<t_map>(dest, grid));
+	enumerate_tile_points_within_screen_rect<t_map>(map, level, rect, dest_pos, draw_terrain_details::t_draw_tile_func<t_map>(dest, grid));
 }
 
 #endif

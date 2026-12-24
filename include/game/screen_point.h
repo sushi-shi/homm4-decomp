@@ -87,7 +87,7 @@ inline t_screen_point operator-(t_screen_point const& point)
 
 inline t_screen_point operator*(t_screen_point const& point, int factor)
 {
-	t_screen_point result = point;
+	t_screen_point result(point);
 
 	result *= factor;
 	return result;
@@ -95,7 +95,7 @@ inline t_screen_point operator*(t_screen_point const& point, int factor)
 
 inline t_screen_point operator/(t_screen_point const& point, int divisor)
 {
-	t_screen_point result = point;
+	t_screen_point result(point);
 
 	result /= divisor;
 	return result;
@@ -103,7 +103,7 @@ inline t_screen_point operator/(t_screen_point const& point, int divisor)
 
 inline t_screen_point operator<<(t_screen_point const& point, int shift)
 {
-	t_screen_point result = point;
+	t_screen_point result(point);
 
 	result <<= shift;
 	return result;
@@ -111,7 +111,7 @@ inline t_screen_point operator<<(t_screen_point const& point, int shift)
 
 inline t_screen_point operator>>(t_screen_point const& point, int shift)
 {
-	t_screen_point result = point;
+	t_screen_point result(point);
 
 	result >>= shift;
 	return result;

@@ -542,7 +542,7 @@ void t_blacksmith_window::show_current_creature()
 {
 	t_creature_stack* stack = get_selected_creature();
 
-	if (stack == 0 || stack->get_const_hero() == 0)
+	if (stack == 0 || stack->get_number() == 0)
 		return;
 	m_portrait->set_bitmap(stack->get_portrait(82, false), false);
 	m_portrait->set_help_balloon_text(stack->get_name(false, -1));

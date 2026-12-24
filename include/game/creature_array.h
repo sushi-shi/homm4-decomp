@@ -121,6 +121,23 @@ public:
 	{
 		return get_movement(is_boat());
 	}
+	// Of one stack.
+	int get_max_movement(t_creature_stack const& stack, bool at_sea) const
+	{
+		return int(stack.get_raw_adventure_movement() * get_movement_modifier(stack, at_sea)) / 100;
+	}
+	int get_max_movement(t_creature_stack const& stack) const
+	{
+		return get_max_movement(stack, is_boat());
+	}
+	int get_movement(t_creature_stack const& stack, bool at_sea) const
+	{
+		return int(stack.get_raw_adventure_movement_left() * get_movement_modifier(stack, at_sea)) / 100;
+	}
+	int get_movement(t_creature_stack const& stack) const
+	{
+		return get_movement(stack, is_boat());
+	}
 	float       get_movement_modifier(t_creature_stack const& stack, bool at_sea) const;
 	signed char get_patrol_radius() const
 	{

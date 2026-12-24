@@ -1138,7 +1138,6 @@ rva	kind	unit	name
 0x6af158	data	creature	_s_initializer
 0x6afc78	data	creature_array	_k_tile_size
 0x6afcc8	data	unit_247db0	_k_tile_size
-0x6b0bf0	data	-	?k_text_hero_level@@3Vt_external_string@@B
 0x6b60c4	data	debug_message	__Wios_init
 0x6b60c5	data	debug_message	__Ios_init
 0x6b8370	data	dialog_campaign_selection	_?caches@?1??get_grayed_splashscreen_cache@@YAAAVt_bitmap_group_cache@@HW4t_expansion_version@@@Z@4PAY05V2@A

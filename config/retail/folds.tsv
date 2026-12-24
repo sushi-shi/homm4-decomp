@@ -1683,6 +1683,7 @@ rva	name	reason
 0x1fb630	?_Destroy@?$vector@Ut_string_pair@@V?$allocator@Ut_string_pair@@@std@@@std@@IAEXPAUt_string_pair@@0@Z	equal bodies and references; the copy that was kept stands in check_artifact_influence
 0x1fbd80	??_G?$pair@$$CBKV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@QAEPAXI@Z	equal bodies and references; the copy that was kept stands in -
 0x1fbd80	??_Gt_string_pair@@QAEPAXI@Z	equal bodies and references; the copy that was kept stands in check_artifact_influence
+0x1fbfe0	??_E?$t_bound_handler@Vt_combat_creature@@@@W7AEPAXI@Z	equal bodies and references; the copy that was kept stands here
 0x1fc420	?get_battlefield@t_combat_window@@QAE?AV?$t_counted_ptr@Vt_battlefield@@@@XZ	equal bodies and references; the copy that was kept stands here
 0x1fcc10	??1?$pair@HVt_combat_footprint@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in combat_footprint
 0x1ffa50	?size@?$vector@Ut_production_option@@V?$allocator@Ut_production_option@@@std@@@std@@QBEIXZ	equal bodies and references; the copy that was kept stands in combat_header_table
@@ -2296,6 +2297,8 @@ rva	name	reason
 0x444050	??_E?$t_bound_handler@Vt_town_window@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in shroud_removers
 0x444050	??_Et_delayed_effect@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in shroud_removers
 0x444050	??_Et_devour@?%C:\Work\game\attack.cpp230963665@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in shroud_removers
+0x444050	??_G?$t_bound_handler@Vt_battlefield@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands here
+0x444050	??_G?$t_bound_handler@Vt_combat_creature@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands here
 0x444070	??1t_delayed_effect@@UAE@XZ	equal bodies and references; the copy that was kept stands in shroud_removers
 0x444070	??1t_handler_base@@UAE@XZ	equal bodies and references; the copy that was kept stands in shroud_removers
 0x4459d0	??0?$map@W4t_spell@@Ut_artifact_spell_immunity@@U?$less@W4t_spell@@@std@@V?$allocator@Ut_artifact_spell_immunity@@@4@@std@@QAE@ABV01@@Z	equal bodies and references; the copy that was kept stands in simulated_combat

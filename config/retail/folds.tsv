@@ -1234,6 +1234,7 @@ rva	name	reason
 0x347f60	??_E?$t_bound_handler_2@Vt_dialog_marketplace@@PAVt_scrollbar@@H@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in hire_hero_dialog
 0x347f60	??_E?$t_bound_handler_2@Vt_dialog_options_base@@PAVt_scrollbar@@H@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in hire_hero_dialog
 0x347f60	??_E?$t_bound_handler_2@Vt_dialog_teleporter_entrance@@PAVt_scrollbar@@H@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in hire_hero_dialog
+0x347f60	??_E?$t_bound_handler_2@Vt_host_game@@PAVt_scrollbar@@H@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in hire_hero_dialog
 0x347f60	??_E?$t_bound_handler_2@Vt_impl@t_high_score_dialog@@PAVt_scrollbar@@H@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in hire_hero_dialog
 0x347f60	??_E?$t_bound_handler_2@Vt_options_dialog@@PAVt_scrollbar@@H@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in hire_hero_dialog
 0x347f60	??_E?$t_bound_handler_2@Vt_split_creatures_dialog@@PAVt_scrollbar@@H@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in hire_hero_dialog
@@ -1290,6 +1291,8 @@ rva	name	reason
 0x3b7030	?cancel_click@t_dialog_magic_gem@@IAEXPAVt_button@@@Z	equal bodies and references; the copy that was kept stands in new_map_dialog
 0x3b7030	?cancel_click@t_dialog_mana_vortex@@IAEXPAVt_button@@@Z	equal bodies and references; the copy that was kept stands in new_map_dialog
 0x3b7030	?cancel_clicked@t_dialog_choose_lord@@AAEXPAVt_button@@@Z	equal bodies and references; the copy that was kept stands in new_map_dialog
+0x3b7030	?cancel_clicked@t_host_game@@IAEXPAVt_button@@@Z	equal bodies and references; the copy that was kept stands in new_map_dialog
+0x3b7030	?cancel_clicked@t_network_direct_connect@@IAEXPAVt_button@@@Z	equal bodies and references; the copy that was kept stands in new_map_dialog
 0x3b7030	?close_click@t_dialog_kingdom_trade@@IAEXPAVt_button@@@Z	equal bodies and references; the copy that was kept stands in new_map_dialog
 0x3b7030	?close_click@t_dialog_marketplace@@IAEXPAVt_button@@@Z	equal bodies and references; the copy that was kept stands in new_map_dialog
 0x3b7030	?close_click@t_spellbook_window@@IAEXPAVt_button@@@Z	equal bodies and references; the copy that was kept stands in new_map_dialog
@@ -1396,6 +1399,7 @@ rva	name	reason
 0x3f31a0	??0?$t_counted_ptr@Ut_artifact_definition@?%C:\Work\game\default_artifacts.cpp293284950@@@@QAE@ABV0@@Z	equal bodies and references; the copy that was kept stands in quicksand
 0x3f31a0	??0?$t_counted_ptr@V?$t_handler_base_2@PADPA_N@@@@QAE@ABV0@@Z	equal bodies and references; the copy that was kept stands in quicksand
 0x3f31a0	??0?$t_counted_ptr@V?$t_handler_base_2@PAUt_mouse_event@@PA_N@@@@QAE@ABV0@@Z	equal bodies and references; the copy that was kept stands in quicksand
+0x3f31a0	??0?$t_counted_ptr@V?$t_handler_base_2@PAVt_scrollbar@@H@@@@QAE@ABV0@@Z	equal bodies and references; the copy that was kept stands in quicksand
 0x3f31a0	??0?$t_counted_ptr@V?$t_handler_base_2@PAW4t_key_code@@PA_N@@@@QAE@ABV0@@Z	equal bodies and references; the copy that was kept stands in quicksand
 0x3f31a0	??0?$t_counted_ptr@Vt_abstract_combat_object@@@@QAE@ABV0@@Z	equal bodies and references; the copy that was kept stands in quicksand
 0x3f31a0	??0?$t_counted_ptr@Vt_abstract_combat_object@@@@QAE@ABV?$t_counted_ptr@Vt_combat_creature@@@@@Z	equal bodies and references; the copy that was kept stands in quicksand
@@ -1623,8 +1627,10 @@ rva	name	reason
 0x4a8d40	??_E?$t_bound_handler_1@Vt_dialog_teleporter_entrance@@PAVt_button@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window
 0x4a8d40	??_E?$t_bound_handler_1@Vt_dialog_tree_of_knowledge@@PAVt_button@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window
 0x4a8d40	??_E?$t_bound_handler_1@Vt_dialog_war_institute@@PAVt_button@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window
+0x4a8d40	??_E?$t_bound_handler_1@Vt_host_game@@PAVt_button@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window
 0x4a8d40	??_E?$t_bound_handler_1@Vt_impl@t_high_score_dialog@@PAVt_button@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window
 0x4a8d40	??_E?$t_bound_handler_1@Vt_multi_scenario_dialog@@PAVt_button@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window
+0x4a8d40	??_E?$t_bound_handler_1@Vt_network_direct_connect@@PAVt_button@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window
 0x4a8d40	??_E?$t_bound_handler_1@Vt_options_dialog@@PAVt_button@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window
 0x4a8d40	??_E?$t_bound_handler_1@Vt_scenario_dialog@@PAVt_button@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window
 0x4a8d40	??_E?$t_bound_handler_1@Vt_scenario_info_window@@PAVt_button@@@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in town_prison_window

@@ -2024,3 +2024,13 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "dialog_campaign"
 source = "src/game/dialog_campaign.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_2c8a00"
+source = "src/game/network_direct_connect.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_2ca310"
+source = "src/game/host_game.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

@@ -160,7 +160,7 @@ protected:
 		k_wander_enemy
 	};
 
-	void  apply_trim(int step, int step_count, t_adv_map_point const& destination);
+	void  apply_trim(int step, int last_step, t_adv_map_point const& destination);
 	void  attempt_move(t_adv_map_point const& destination, bool can_change);
 	void  build_danger_map();
 	void  calculate_land_coverage();
@@ -186,6 +186,7 @@ protected:
 	float get_product_value(t_town* town, t_town_building building);
 	void  log_path(int trimmed_step);
 	void  mark_army_on_danger_map(t_creature_array* army, bool count_bounty);
+	void  mark_object_on_value_map(t_adventure_object const& object, float value);
 	void  mark_shipyards();
 	void  move_current_army();
 	void  process_garrisoned_army();
@@ -196,6 +197,7 @@ protected:
 	t_wander_target select_wandering_destination(t_army& army, int direction, int movement, bool only_enemies,
 	                                             bool any_direction, int& new_direction);
 	void  set_current_army(t_creature_array* army, bool build_map);
+	bool  skip_danger_validation(t_creature_array* army) const;
 	void  start_turn();
 	void  trim_path(t_adv_map_point const& destination);
 

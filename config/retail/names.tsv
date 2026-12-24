@@ -1772,10 +1772,14 @@ rva	kind	unit	name
 0x698288	data	-	?_Nil@?$_Tree@PBVt_adventure_object@@U?$pair@QBVt_adventure_object@@V?$list@Ut_adv_map_point@@V?$allocator@Ut_adv_map_point@@@std@@@std@@@std@@U_Kfn@?$map@PBVt_adventure_object@@V?$list@Ut_adv_map_point@@V?$allocator@Ut_adv_map_point@@@std@@@std@@U?$less@PBVt_adventure_object@@@3@V?$allocator@V?$list@Ut_adv_map_point@@V?$allocator@Ut_adv_map_point@@@std@@@std@@@3@@3@U?$less@PBVt_adventure_object@@@3@V?$allocator@V?$list@Ut_adv_map_point@@V?$allocator@Ut_adv_map_point@@@std@@@std@@@3@@std@@1PAU_Node@12@A
 0x69828c	data	-	?_Nilrefs@?$_Tree@W4t_creature_type@@U?$pair@$$CBW4t_creature_type@@H@std@@U_Kfn@?$map@W4t_creature_type@@HU?$less@W4t_creature_type@@@std@@V?$allocator@H@3@@3@U?$less@W4t_creature_type@@@3@V?$allocator@H@3@@std@@1IA
 0x698290	data	-	?_Nil@?$_Tree@W4t_creature_type@@U?$pair@$$CBW4t_creature_type@@H@std@@U_Kfn@?$map@W4t_creature_type@@HU?$less@W4t_creature_type@@@std@@V?$allocator@H@3@@3@U?$less@W4t_creature_type@@@3@V?$allocator@H@3@@std@@1PAU_Node@12@A
+0x698294	data	-	?_Psave@?1??use_facet@std@@YAABV?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@2@ABVlocale@2@PBV32@_N@Z@4PBVfacet@42@B
 0x698298	data	-	?_Nilrefs@?$_Tree@PBVt_adventure_object@@U?$pair@QBVt_adventure_object@@V?$list@Ut_adv_map_point@@V?$allocator@Ut_adv_map_point@@@std@@@std@@@std@@U_Kfn@?$map@PBVt_adventure_object@@V?$list@Ut_adv_map_point@@V?$allocator@Ut_adv_map_point@@@std@@@std@@U?$less@PBVt_adventure_object@@@3@V?$allocator@V?$list@Ut_adv_map_point@@V?$allocator@Ut_adv_map_point@@@std@@@std@@@3@@3@U?$less@PBVt_adventure_object@@@3@V?$allocator@V?$list@Ut_adv_map_point@@V?$allocator@Ut_adv_map_point@@@std@@@std@@@3@@std@@1IA
 0x69829c	data	-	?_Nil@?$_Tree@PAVt_creature_array@@U?$pair@QAVt_creature_array@@Ut_threat_element@t_ai_town_data_cache@@@std@@U_Kfn@?$map@PAVt_creature_array@@Ut_threat_element@t_ai_town_data_cache@@U?$less@PAVt_creature_array@@@std@@V?$allocator@Ut_threat_element@t_ai_town_data_cache@@@5@@3@U?$less@PAVt_creature_array@@@3@V?$allocator@Ut_threat_element@t_ai_town_data_cache@@@3@@std@@1PAU_Node@12@A
 0x6982a0	data	-	?_Psave@?1??use_facet@std@@YAABV?$codecvt@DDH@2@ABVlocale@2@PBV32@_N@Z@4PBVfacet@42@B
 0x6982a4	data	-	?_Nil@?$_Tree@V?$t_counted_ptr@Vt_caravan@@@@V1@U_Kfn@?$multiset@V?$t_counted_ptr@Vt_caravan@@@@Vt_caravan_sorting_predicate@@V?$allocator@V?$t_counted_ptr@Vt_caravan@@@@@std@@@std@@Vt_caravan_sorting_predicate@@V?$allocator@V?$t_counted_ptr@Vt_caravan@@@@@4@@std@@1PAU_Node@12@A
+0x6982a8	data	-	?_Psave@?1??use_facet@std@@YAABV?$numpunct@D@2@ABVlocale@2@PBV32@_N@Z@4PBVfacet@42@B
+0x6982ac	data	-	?_Facsav@?$_Tidyfac@V?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@@std@@0PAV?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@2@A
+0x6982b0	data	-	?_Facsav@?$_Tidyfac@V?$numpunct@D@std@@@std@@0PAV?$numpunct@D@2@A
 0x6982b4	data	-	?_Facsav@?$_Tidyfac@V?$codecvt@DDH@std@@@std@@0PAV?$codecvt@DDH@2@A
 0x6982c0	data	adventure_enemy_marker	_?profile_marker@?9??mark_enemies@t_adventure_enemy_marker@@IAEXABUt_adv_map_point@@HH@Z@4Vt_profile_marker@@A
 0x6982ec	data	adventure_enemy_marker	_?offsets@?1??find_blocked_directions@t_adventure_enemy_marker@@IAEXABUt_adventure_path_point@@ABVt_creature_array@@_NPAUt_adv_map_point@@PA_N4@Z@4PBUt_map_point_2d@@B
@@ -2786,6 +2790,8 @@ rva	kind	unit	name
 0x6d3540	data	-	?_Global@_Locimp@locale@std@@0PAV123@A
 0x6d3544	data	-	?_Id_cnt@id@locale@std@@0HA
 0x6d354c	data	-	?id@?$codecvt@DDH@std@@2V0locale@2@A
+0x6d3558	data	-	?id@?$numpunct@D@std@@2V0locale@2@A
+0x6d355c	data	-	?id@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@2V0locale@2@A
 0x6d3a84	data	terrain	??_B?1??get_rock_terrain_type_properties@?%C:\Work\game\terrain.cpp1032423120@@YAABUt_terrain_type_properties_base@1@W4t_rock_terrain_type@@@Z@51
 0x6d3a85	data	terrain	??_B?1??get_road_type_properties@?%C:\Work\game\terrain.cpp1032423120@@YAABUt_terrain_type_properties_base@1@W4t_road_type@@@Z@51
 0x6d3a86	data	terrain	??_B?1??get_terrain_type_properties@?%C:\Work\game\terrain.cpp1032423120@@YAABUt_terrain_type_properties@1@W4t_terrain_type@@@Z@51
@@ -3020,6 +3026,8 @@ rva	kind	unit	name
 0x6d4150	data	battlefield_window	??_B?M@??draw_terrain_transitions@draw_terrain_details@@YAXABVt_battlefield_terrain_map@@ABUt_level_map_point_2d@@ABVt_abstract_tile@@ABV?$t_quad@H@@3AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@ABUt_screen_rect@@@Z@5M@
 0x6d4160	data	battlefield_window	?composite_buffer@?M@??draw_terrain_transitions@draw_terrain_details@@YAXABVt_battlefield_terrain_map@@ABUt_level_map_point_2d@@ABVt_abstract_tile@@ABV?$t_quad@H@@3AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@ABUt_screen_rect@@@Z@4Vt_composite_tile_texture@@A
 0x6d4174	data	battlefield_terrain_map	?light@?1??get_default_light@t_abstract_tile_vertex@@KAHXZ@4HA
+0x6d4178	data	-	??_B?1???id@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@$D@@9@51
+0x6d4179	data	-	??_B?1???id@?$numpunct@D@std@@$D@@9@51
 0x6d417a	data	-	??_B?1???id@?$codecvt@DDH@std@@$D@@9@51
 0x6d417c	data	-	?_Stz@?$fpos@H@std@@0HA
 0x6d4180	data	-	?_Stinit@?1??_Init@?$basic_filebuf@DU?$char_traits@D@std@@@std@@IAEXPAU_iobuf@@W4_Initfl@23@@Z@4HA

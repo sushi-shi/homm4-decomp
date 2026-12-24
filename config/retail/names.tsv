@@ -400,6 +400,7 @@ rva	kind	unit	name
 0x304bc0	function	-	??_E?$t_bound_handler_1@Vt_dialog_war_institute@@PAVt_button@@@@W7AEPAXI@Z
 0x304be0	function	-	??_E?$t_bound_handler_2@Vt_dialog_war_institute@@PAVt_creature_select_window@@PAVt_creature_stack@@@@W7AEPAXI@Z
 0x3135e0	function	-	?s_strings@?1??get_string_vector@?%C:\Work\game\external_string.cpp1046215982@@YAAAV?$vector@U?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@V?$allocator@U?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@@2@@std@@XZ@$AV23@A
+0x31af70	function	fireball	??_E?$t_bound_handler_3@Vt_armageddon@?%C:\work\game\fireball.cpp1980031579@@V?$t_counted_ptr@Vt_combat_creature@@@@Ut_map_point_2d@@_N@@W7AEPAXI@Z
 0x31d2f0	function	foreign_creature_array_window_controls	??_E?$t_add_3rd_handler_2@ABUt_drag_drop_validate_data@t_creature_array_window@@AA_NH@@W7AEPAXI@Z
 0x31d300	function	foreign_creature_array_window_controls	??_E?$t_add_2nd_handler_1@AAUt_split_min_max_data@t_creature_array_window@@H@@W7AEPAXI@Z
 0x31d310	function	foreign_creature_array_window_controls	??_E?$t_function_handler_2@P6AXAAUt_split_min_max_data@t_creature_array_window@@H@ZAAU12@H@@W7AEPAXI@Z
@@ -430,7 +431,10 @@ rva	kind	unit	name
 0x3653b0	function	-	??_E?$t_bound_handler_1@Vt_mage_guild_window@@PAVt_button@@@@W7AEPAXI@Z
 0x36c110	function	-	?check_carryin_data@@YA_NAAVt_campaign_file_header@@@Z
 0x372820	function	-	??1t_network_application_description@@QAE@XZ
+0x378b60	function	mana_leech	??_E?$t_function_handler_3@P6AXV?$t_counted_ptr@Vt_combat_creature@@@@Ut_map_point_2d@@Vt_combat_action_message@@@ZV1@U2@V3@@@W7AEPAXI@Z
 0x388640	function	map_renderer	?enumerate_tile_points_within_screen_rect@@YAXVt_draw_terrain_map_adapter@t_impl@t_map_renderer@@HABUt_screen_rect@@ABUt_screen_point@@Vt_draw_tile_color_func@23@@Z
+0x38fd50	function	mass_spell	??_G?$t_bound_handler_3@Vt_life_drain@?%C:\work\game\mass_spell.cpp2055018784@@V?$t_counted_ptr@Vt_combat_creature@@@@Ut_map_point_2d@@Vt_combat_action_message@@@@UAEPAXI@Z
+0x38fd90	function	mass_spell	??_E?$t_bound_handler_3@Vt_life_drain@?%C:\work\game\mass_spell.cpp2055018784@@V?$t_counted_ptr@Vt_combat_creature@@@@Ut_map_point_2d@@Vt_combat_action_message@@@@W7AEPAXI@Z
 0x3a5050	function	-	??0?$t_constructor_failure@Vt_network_address@@Vruntime_error@std@@@@QAE@ABV0@@Z
 0x3a5310	function	-	??0?$t_constructor_failure@Vt_network_address@@Vruntime_error@std@@@@QAE@XZ
 0x3a57a0	function	-	??_Gt_creature_array_wrapper_with_grail_data@?%C:\Work\game\network_combat.cpp731931284@@UAEPAXI@Z
@@ -522,6 +526,7 @@ rva	kind	unit	name
 0x3fd530	function	-	?post_process_apply_combat_surrender@@YAXPAPAVt_creature_array@@PAPAVt_player@@PAV1@W4t_combat_result@@ABUt_adv_map_point@@PAVt_window@@PAVt_town@@Vt_artifact_list@@_NPB_NAAV?$t_counted_ptr@Vt_army@@@@ABUt_combat_escape_data@@@Z
 0x3fe790	function	-	?post_process_apply_combat_results@@YAXPAPAVt_creature_array@@PAPAVt_player@@PBV1@W4t_combat_result@@ABUt_adv_map_point@@PAVt_adventure_frame@@PAVt_town@@@Z
 0x3fec30	function	-	??0t_resource_directory@@QAE@XZ
+0x4099a0	function	resurrection_spell	??_E?$t_bound_handler_1@Vt_resurrection_spell@@V?$t_counted_ptr@Vt_combat_creature@@@@@@W7AEPAXI@Z
 0x40ab70	function	-	?get_new_army_ptr@t_combat_results_listener@@QBE?AV?$t_counted_ptr@Vt_army@@@@XZ
 0x40d250	function	-	??_E?$t_bound_handler_2@Vt_dialog_sanctuary@?%C:\Work\game\sanctuary.cpp67757216@@PAVt_button@@H@@W7AEPAXI@Z
 0x40d2a0	function	-	?get_creature_array@t_creature_array@@WBA@AEPAV1@XZ
@@ -659,6 +664,7 @@ rva	kind	unit	name
 0x43c020	function	scrollbar	??1t_scrollbar_button@?%C:\Work\game\scrollbar.cpp1417215272@@UAE@XZ
 0x4566e0	function	skill_properties	?size@?$vector@Ut_skill_properties@?%C:\Work\game\skill_properties.cpp284942587@@V?$allocator@Ut_skill_properties@?%C:\Work\game\skill_properties.cpp284942587@@@std@@@std@@QBEIXZ
 0x4622e0	function	spell_effect_window	_$E58
+0x467d30	function	spell_sparks	??_E?$t_bound_handler_1@Vt_spell_sparks@@AAVt_combat_creature@@@@W7AEPAXI@Z
 0x47b620	function	summon_obstacle	_$E70
 0x47b8b0	function	summon_obstacle	??_E?$t_bound_handler@Vt_summon_smoke@?%C:\Work\game\summon_obstacle.cpp224705972@@@@W7AEPAXI@Z
 0x47b8c0	function	summon_obstacle	??_E?$t_bound_handler_2@Vt_summon_smoke@?%C:\Work\game\summon_obstacle.cpp224705972@@V?$t_counted_ptr@Vt_combat_creature@@@@Ut_map_point_2d@@@@W7AEPAXI@Z

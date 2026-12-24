@@ -15,6 +15,7 @@
 #include "owned_ptr.h"
 #include "shared_ptr.h"
 #include "string_vector.h"
+#include "uncopyable.h"
 
 class t_campaign_file_ref;
 class t_multi_scenario_campaign_file_header;
@@ -32,7 +33,7 @@ public:
 
 // Evidence: the functions stand in the table of virtual functions in the order of the alphabet. The four about other
 // campaigns and the choice of a position are not in the debug build of 2002.
-class t_campaign_file_header : public t_counted_object
+class t_campaign_file_header : public t_counted_object, private t_uncopyable
 {
 public:
 	virtual void                            accept(t_campaign_file_header_visitor& visitor) = 0;
@@ -45,7 +46,7 @@ public:
 	virtual t_map_header const&             get_map_header(int map_num) const = 0;
 	virtual std::string const&              get_name() const = 0;
 	virtual bool                            has_been_completed() const = 0;
-	virtual bool                            has_required_campaigns(std::vector<std::string>& missing) const = 0;
+	virtual bool                            has_required_campaigns(t_string_vector& missing) const = 0;
 	virtual bool                            is_multi_scenario() const = 0;
 };
 
@@ -65,7 +66,7 @@ public:
 	virtual t_map_header const&             get_map_header(int map_num) const;
 	virtual std::string const&              get_name() const;
 	virtual bool                            has_been_completed() const;
-	virtual bool                            has_required_campaigns(std::vector<std::string>& missing) const;
+	virtual bool                            has_required_campaigns(t_string_vector& missing) const;
 	virtual bool                            is_multi_scenario() const;
 
 	bool read(std::streambuf& stream, t_progress_handler* handler);
@@ -93,7 +94,7 @@ public:
 	virtual t_map_header const&             get_map_header(int map_num) const;
 	virtual std::string const&              get_name() const;
 	virtual bool                            has_been_completed() const;
-	virtual bool                            has_required_campaigns(std::vector<std::string>& missing) const;
+	virtual bool                            has_required_campaigns(t_string_vector& missing) const;
 	virtual bool                            is_multi_scenario() const;
 
 	std::string const& get_description() const;

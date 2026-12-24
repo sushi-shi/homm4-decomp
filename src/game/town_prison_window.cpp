@@ -152,8 +152,7 @@ void t_town_prison_window::create_frames(t_screen_point const& point, int count,
 		else
 			ring = 1;
 
-		t_screen_rect          rect = rings[ring]->get_rect();
-		t_screen_point         offset = -rect.top_left();
+		t_screen_point         offset = -rings[ring]->get_rect().top_left();
 		t_screen_point         button_position = position + portrait_rect.top_left() + offset;
 		t_button*              button = new t_button(button_position, this);
 		t_bitmap_layer_window* portrait =

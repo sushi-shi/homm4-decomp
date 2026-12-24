@@ -40,6 +40,7 @@
 #include "tile_color_map.h"
 #include "tile_size.h"
 #include "transitions.h"
+#include "uncopyable.h"
 #include "va.h"
 #include "vector_set.h"
 #include "visibility_point.h"
@@ -687,14 +688,12 @@ namespace
 		source_point.x = positive_modulo(source_point.x, source_width);
 		source_point.y = positive_modulo(source_point.y, source_height);
 
-		int source_y = source_point.y;
-
 		while (true)
 		{
 			int height = size.y;
 
-			if (height > source_height - source_y)
-				height = source_height - source_y;
+			if (height > source_height - source_point.y)
+				height = source_height - source_point.y;
 
 			int dest_x = dest_point.x;
 			int width_left = size.x;
@@ -706,7 +705,7 @@ namespace
 
 				if (width > source_width - source_x)
 					width = source_width - source_x;
-				func(source, t_screen_rect(source_x, source_y, source_x + width, source_y + height), dest,
+				func(source, t_screen_rect(t_screen_point(source_x, source_point.y), t_screen_point(width, height)), dest,
 				     t_screen_point(dest_x, dest_point.y));
 				width_left -= width;
 				if (width_left <= 0)
@@ -718,7 +717,7 @@ namespace
 			if (size.y <= 0)
 				break;
 			dest_point.y += height;
-			source_y = 0;
+			source_point.y = 0;
 		}
 	}
 
@@ -1167,7 +1166,7 @@ namespace
 
 	// One line of pixels.
 	template <class t_pixel>
-	class t_bitmap_1d
+	class t_bitmap_1d : private t_uncopyable
 	{
 	public:
 		t_bitmap_1d(int size)
@@ -3956,7 +3955,7 @@ void t_map_renderer::move_view(t_screen_point const& pos, t_screen_point const& 
 		}
 		if (pos.x + size.x > old_pos.x + old_size.x)
 		{
-			new_columns.left = old_pos.x - pos.x + old_size.x;
+			new_columns.left = size.x - ((pos.x + size.x) - (old_pos.x + old_size.x));
 			if (new_columns.left < 0)
 				new_columns.left = 0;
 			new_columns.right = size.x;
@@ -3979,7 +3978,7 @@ void t_map_renderer::move_view(t_screen_point const& pos, t_screen_point const& 
 		}
 		if (pos.y + size.y > old_pos.y + old_size.y)
 		{
-			new_rows.top = old_pos.y - pos.y + old_size.y;
+			new_rows.top = size.y - ((pos.y + size.y) - (old_pos.y + old_size.y));
 			if (new_rows.top < 0)
 				new_rows.top = 0;
 			new_rows.bottom = size.y;
@@ -4103,14 +4102,14 @@ bool t_map_renderer::tile_hit_test(t_screen_point const& point, t_map_point_2d& 
 		if (point.x >= tile_pos.x)
 		{
 			tile_pos.x += half_width;
-			tile_point.column++;
 			tile_pos.y += k_adventure_tile_height / 2;
+			tile_point.column++;
 		}
 		else
 		{
 			tile_pos.x -= half_width;
-			tile_point.row++;
 			tile_pos.y += k_adventure_tile_height / 2;
+			tile_point.row++;
 		}
 	}
 }

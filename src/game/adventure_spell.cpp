@@ -65,7 +65,7 @@ t_army* find_nearest_owned_boat(t_adventure_map& map, int player_number, t_level
 			continue;
 
 		t_adv_map_point offset = army->get_position() - point;
-		int             distance = distance_squared(offset);
+		int             distance = offset.row * offset.row + offset.column * offset.column;
 		int             level_distance = offset.level >= 0 ? offset.level : -offset.level;
 
 		if (result == 0 || level_distance < best_level_distance
@@ -443,7 +443,7 @@ bool t_adventure_frame::cast_summon_boat(t_creature_array& army, int caster, t_s
 		return fail_to_cast_spell(k_text_not_adjacent_to_water, data);
 	pay_cost(army[caster], data);
 	play_sound(k_spell_summon_boat);
-	boat->t_adventure_object::move(point);
+	boat->teleport(point);
 	if (caster_army == m_selected_army)
 		reset_pathfinder();
 	update();
@@ -462,7 +462,7 @@ bool t_adventure_frame::ai_cast_summon_boat(t_creature_array& army, t_hero& hero
 	int cost = hero.get_spell_cost(k_spell_summon_boat);
 
 	hero.set_spell_points(hero.get_spell_points() - cost);
-	boat->t_adventure_object::move(point);
+	boat->teleport(point);
 	return true;
 }
 
@@ -554,7 +554,7 @@ bool t_adventure_frame::cast_town_gate(t_creature_array& army, int caster, t_spe
 
 	if (moved_army != 0)
 	{
-		moved_army->t_adventure_object::move(point);
+		moved_army->teleport(point);
 		moved_army->set_boat_type(k_town_none);
 		if (moved_army == m_selected_army)
 		{

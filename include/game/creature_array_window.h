@@ -11,6 +11,7 @@
 #include "mouse_window.h"
 #include "screen_point.h"
 #include "text_window.h"
+#include "uncopyable.h"
 #include "window.h"
 
 #include <list>
@@ -179,7 +180,7 @@ protected:
 	};
 
 	// The windows of which only one can have a selection.
-	class t_linked_windows : public t_counted_object
+	class t_linked_windows : public t_counted_object, private t_uncopyable
 	{
 	public:
 		t_linked_windows(t_creature_array_window* window);

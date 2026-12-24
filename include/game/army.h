@@ -147,6 +147,10 @@ public:
 	}
 	void leave_boat(t_level_map_point_2d const& point);
 	void move(t_level_map_point_2d const& point);
+	void teleport(t_adv_map_point const& point)
+	{
+		t_adventure_object::move(point);
+	}
 	void set_boat_type(t_town_type type)
 	{
 		m_boat_type = type;

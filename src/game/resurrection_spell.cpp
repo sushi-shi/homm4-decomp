@@ -397,15 +397,15 @@ void t_animate_dead::cast_and_mirror(t_counted_ptr<t_combat_creature> target, in
 			return;
 		if (target->get_number() == 0 && target->get_salvageable_bodies() <= bodies)
 		{
-			if (creature->get_cell_position() == target->get_cell_position()
-			    && target->get_creature_type() == creature->get_creature_type())
+			if (creature->get_cell_position() != target->get_cell_position()
+			    || target->get_creature_type() != creature->get_creature_type())
+				target->fade_out(message);
+			else
 			{
 				target->set_alpha(m_battlefield, 0);
 				creature->set_current_direction(target->get_current_direction());
 				creature->set_alpha(m_battlefield, 15);
 			}
-			else
-				target->fade_out(message);
 			target->set_normal_alpha(0);
 		}
 		creature->set_current_action(k_combat_actor_action_die, 0);

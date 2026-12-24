@@ -327,14 +327,16 @@ int const* t_adventure_map_view_cell::shadow_insert(int object_id)
 	return new_shadows.insert(new_shadows.begin() + index, object_id);
 }
 
-// A tile of water is land too if the land next to it reaches far enough into it.
-VA(0x00405350, 0x96)
-bool t_abstract_adventure_tile::is_land() const
+// Which sides and corners of the tile the other terrain reaches into.
+inline int get_transition_code(t_terrain_transition const& transition)
 {
-	if (get_terrain() != k_terrain_water && get_terrain() != k_terrain_river)
-		return true;
+	return g_transition_masks[transition.get_mask_set()][transition.get_id()].get_code();
+}
 
-	std::vector<t_terrain_transition> const& transitions = get_terrain_transition_vector();
+// The sides of a tile of water that the land next to it reaches into, together.
+static int sum_land_transitions(t_abstract_adventure_tile const& tile)
+{
+	std::vector<t_terrain_transition> const& transitions = tile.get_terrain_transition_vector();
 	int                                      sides = 0;
 	int                                      i = transitions.size();
 
@@ -344,14 +346,25 @@ bool t_abstract_adventure_tile::is_land() const
 
 		if (terrain != k_terrain_water && terrain != k_terrain_river)
 		{
-			t_terrain_transition transition = transitions[i];
-			int                  code = translate_transition_code(g_transition_masks[transition.get_mask_set()][transition.get_id()].get_code());
+			int code = get_transition_code(transitions[i]);
 
+			code = translate_transition_code(code);
 			if (code <= 255) // no corner
 				sides |= code;
 		}
 	}
-	return is_land_transition_code(sides);
+	return sides;
+}
+
+// A tile of water is land too if the land next to it reaches far enough into it.
+VA(0x00405350, 0x96)
+bool t_abstract_adventure_tile::is_land() const
+{
+	t_terrain_type terrain = get_terrain();
+
+	if (terrain != k_terrain_water && terrain != k_terrain_river)
+		return true;
+	return is_land_transition_code(sum_land_transitions(*this));
 }
 
 VA(0x004053f0, 0x9b)

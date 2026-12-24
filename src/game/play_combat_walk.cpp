@@ -1,0 +1,255 @@
+// Lets a creature walk along a path on the battlefield.
+#include "precompiled.h"
+
+#include "play_combat_walk.h"
+
+#include "battlefield.h"
+#include "combat_creature.h"
+#include "direction.h"
+#include "options.h"
+#include "va.h"
+
+VA(0x007de960, 0x1f4)
+t_play_combat_walk::t_play_combat_walk(t_combat_creature& creature, t_combat_path const& path,
+                                       t_handler_1<t_combat_creature&> handler)
+	: t_counted_idle_processor(0, 20), t_counted_animation(creature.get_battlefield()), m_creature(creature), m_path(path)
+{
+	m_handler = handler;
+	m_path_index = m_path.size() - 1;
+	if (creature.is_in_tower())
+	{
+		t_combat_path_point point = m_path[m_path_index];
+
+		creature.remove_from_tower();
+
+		t_map_point_2d position = point.last_point;
+
+		position <<= 4;
+		m_battlefield.move_object(creature, position);
+	}
+	m_sound = creature.play_sound(k_combat_actor_action_walk, true);
+	creature.clear_influence();
+	begin_move();
+}
+
+VA(0x007deb80, 0xfa)
+t_play_combat_walk::~t_play_combat_walk()
+{
+	if (m_sound != 0)
+	{
+		m_sound->stop(true);
+		m_sound = 0;
+	}
+}
+
+VA(0x007dec80, 0x14f)
+void t_play_combat_walk::begin_move()
+{
+	int prewalk_distance = m_creature.get_prewalk_distance();
+	int postwalk_distance = m_creature.get_postwalk_distance();
+	int walk_distance = m_creature.get_walk_distance();
+
+	m_path_distance = 0;
+	for (int i = 0; i <= m_path_index; i++)
+	{
+		if (m_path[i].direction & 1)
+			m_path_distance += 24;
+		else
+			m_path_distance += 16;
+	}
+	m_walk_count = (m_path_distance - prewalk_distance - postwalk_distance + walk_distance / 2) / walk_distance;
+	if (m_walk_count < 0)
+		m_walk_count = 0;
+
+	t_combat_path_point point = m_path[m_path_index];
+	t_direction         direction = static_cast<t_direction>(point.direction);
+	t_battlefield&      battlefield = m_battlefield;
+
+	m_animation_distance = m_walk_count * walk_distance + postwalk_distance + prewalk_distance;
+	battlefield.set_current_direction_and_action(m_creature, direction, k_combat_actor_action_prewalk, 0);
+	calculate_threshold(k_combat_actor_action_prewalk);
+
+	int distance = m_step / m_threshold;
+
+	m_remainder = m_step % m_threshold;
+	m_cell_distance = 16 - distance;
+	battlefield.move_object(m_creature, m_creature.get_position() + get_direction_offset(direction) * distance);
+}
+
+VA(0x007dedd0, 0xdc)
+void t_play_combat_walk::calculate_threshold(t_combat_actor_action_id action)
+{
+	int         frame_count = m_creature.get_frame_count(action);
+	t_direction direction = m_creature.get_current_direction();
+
+	switch (action)
+	{
+		case k_combat_actor_action_prewalk:
+			m_step = m_creature.get_prewalk_distance() * m_path_distance;
+			m_threshold = m_animation_distance * (frame_count + 1);
+			break;
+
+		case k_combat_actor_action_walk:
+			m_step = m_creature.get_walk_distance() * m_path_distance;
+			m_threshold = m_animation_distance * frame_count;
+			break;
+
+		case k_combat_actor_action_postwalk:
+			m_step = m_creature.get_postwalk_distance() * m_path_distance;
+			m_threshold = m_animation_distance * (frame_count + 1);
+			break;
+	}
+	if (m_threshold == 0)
+		m_threshold = 1;
+	if (direction & 1)
+		m_threshold += m_threshold >> 1;
+	set_delay(100000 / (m_creature.get_frames_per_second() * get_combat_animation_speed()));
+}
+
+void t_play_combat_walk::end_move()
+{
+	t_battlefield& battlefield = m_battlefield;
+
+	if (m_creature.has_action(k_combat_actor_action_base_frame))
+		battlefield.set_current_action(m_creature, k_combat_actor_action_base_frame, 0);
+	else
+		battlefield.set_current_action(m_creature, k_combat_actor_action_wait, 0);
+	if (m_sound != 0)
+	{
+		m_sound->stop(true);
+		m_sound = 0;
+	}
+	m_path_index = -1;
+}
+
+VA(0x007deeb0, 0x114)
+void t_play_combat_walk::enter_tower()
+{
+	t_battlefield& battlefield = m_battlefield;
+
+	while (m_path_index > 0 && m_path[m_path_index].is_tower)
+		m_path_index--;
+
+	t_map_point_2d position = m_path[m_path_index];
+
+	position <<= 4;
+	battlefield.move_object(m_creature, position);
+	if (m_path[m_path_index].is_tower)
+	{
+		m_creature.place_in_tower();
+		end_move();
+	}
+	else
+		begin_move();
+}
+
+VA(0x007defd0, 0x3de)
+void t_play_combat_walk::on_idle()
+{
+	unsigned long  now = get_time();
+	unsigned long  time = get_next_time() - get_delay();
+	t_battlefield& battlefield = m_battlefield;
+
+	while (elapsed_time(now, time) >= 0)
+	{
+		t_combat_actor_action_id action = m_creature.get_current_action();
+
+		time += get_delay();
+		set_next_time(time);
+		if (m_path_index < 0)
+		{
+			if (action == k_combat_actor_action_wait || action == k_combat_actor_action_base_frame)
+			{
+				m_creature.set_influence();
+				suspend_idle_processing();
+				animation_ended();
+				battlefield.check_gate_close();
+				m_handler(m_creature);
+				return;
+			}
+		}
+		else
+		{
+			t_direction         direction = m_creature.get_current_direction();
+			t_combat_path_point point = m_path[m_path_index];
+
+			if (point.direction != direction)
+			{
+				m_battlefield.set_current_direction(m_creature, static_cast<t_direction>(point.direction));
+				m_cell_distance = 16;
+				calculate_threshold(m_creature.get_current_action());
+				return;
+			}
+			if (point.is_tower)
+			{
+				enter_tower();
+				return;
+			}
+			m_remainder += m_step;
+
+			int distance = m_remainder / m_threshold;
+
+			m_remainder %= m_threshold;
+
+			t_map_point_2d position = m_creature.get_position() + get_direction_offset(direction) * distance;
+
+			m_cell_distance -= distance;
+			while (m_cell_distance <= 0)
+			{
+				m_path_index--;
+				m_cell_distance += 16;
+				if (m_path_index < 0)
+				{
+					position = point << 4;
+					break;
+				}
+				point = m_path[m_path_index];
+				if (point.direction != direction)
+				{
+					m_cell_distance = 16;
+					position = point << 4;
+				}
+			}
+			m_battlefield.move_object(m_creature, position);
+		}
+
+		int frame = m_creature.get_current_frame_num();
+		int frame_count = m_creature.get_frame_count();
+
+		frame++;
+		if (frame == frame_count && action == k_combat_actor_action_prewalk)
+		{
+			m_battlefield.set_current_action(m_creature, k_combat_actor_action_walk, 0);
+			if (m_walk_count == 0)
+				calculate_threshold(k_combat_actor_action_postwalk);
+			else
+				calculate_threshold(k_combat_actor_action_walk);
+			return;
+		}
+		if (frame == 1 && action == k_combat_actor_action_walk)
+		{
+			if (m_walk_count == 0)
+			{
+				m_battlefield.set_current_action(m_creature, k_combat_actor_action_postwalk, 0);
+				calculate_threshold(k_combat_actor_action_postwalk);
+				return;
+			}
+			m_walk_count--;
+		}
+		if (frame == frame_count)
+		{
+			if (action == k_combat_actor_action_postwalk)
+			{
+				t_map_point_2d position;
+
+				end_move();
+				position = m_path[0];
+				position <<= 4;
+				battlefield.move_object(m_creature, position);
+				return;
+			}
+			frame = 0;
+		}
+		battlefield.set_current_frame_num(m_creature, frame);
+	}
+}

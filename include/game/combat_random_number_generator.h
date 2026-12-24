@@ -13,18 +13,21 @@ class t_battlefield;
 // What a number is for. The names are guesses, from the calls.
 enum t_combat_random_purpose
 {
-	k_combat_random_damage       = 0,
-	k_combat_random_ai_melee        = 2, // 2 to 9: see t_abstract_combat_ai_action::set_weight
-	k_combat_random_ai_move         = 3,
-	k_combat_random_ai_ranged_area  = 4,
-	k_combat_random_ai_ranged       = 5,
-	k_combat_random_ai_spell        = 8,
-	k_combat_random_ai_spell_target = 9,
-	k_combat_random_ai_retreat      = 10,
-	k_combat_random_ai_point        = 11,
-	k_combat_random_block        = 17,
-	k_combat_random_luck         = 27,
-	k_combat_random_morale       = 28
+	k_combat_random_damage              = 0,
+	k_combat_random_ai_melee            = 2, // 2 to 9: see t_abstract_combat_ai_action::set_weight
+	k_combat_random_ai_move             = 3,
+	k_combat_random_ai_ranged_area      = 4,
+	k_combat_random_ai_ranged           = 5,
+	k_combat_random_ai_spell            = 8,
+	k_combat_random_ai_spell_target     = 9,
+	k_combat_random_ai_retreat          = 10,
+	k_combat_random_ai_point            = 11,
+	k_combat_random_steal_enchantment   = 13, // which of the spells
+	k_combat_random_receive_enchantment = 14, // and who gets it
+	k_combat_random_block               = 17,
+	k_combat_random_chain_lightning     = 24,
+	k_combat_random_luck                = 27,
+	k_combat_random_morale              = 28
 };
 
 class t_combat_random_number_generator

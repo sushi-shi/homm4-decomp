@@ -224,22 +224,11 @@ public:
 	                                              t_wall_bonus wall_bonus) const;
 	void                     animate_death(bool show, t_combat_action_message const& message);
 	void                     append_handler(t_handler_1<t_combat_creature&> handler);
-	void                     apply_damage(bool show);
-	bool                     is_flying() const
+	void                     apply_damage(bool show)
 	{
-		if (is_active(k_spell_bind_flyer))
-			return false;
-		return has_ability(k_ability_flying) || is_active(k_spell_flight);
+		apply_damage(m_battlefield, show);
 	}
-	bool                     can_use_rebirth() const
-	{
-		if (is_active(k_spell_clone) || get_salvageable_bodies() == 0)
-			return false;
-		if (is_active(k_spell_guardian_angel))
-			return true;
-		return has_ability(k_ability_rebirth) && get_spell_points() >= get_spell_cost(k_spell_rebirth)
-		       && can_affect(k_spell_rebirth, *this);
-	}
+	bool                     can_use_rebirth() const;
 	void                     change_active_spell_effect();
 	void                     change_morale(int amount);
 	void                     change_spell_points(int amount);
@@ -481,9 +470,18 @@ public:
 		m_own_abilities[ability] = value;
 	}
 	void                     set_active_shadow(bool visible);
-	void                     set_animation(t_counted_idle_processor* animation);
-	void                     set_animation(t_combat_actor_action_id action);
-	void                     set_animation(t_combat_actor_action_id action, t_combat_action_message const& message);
+	void                     set_animation(t_counted_idle_processor* animation)
+	{
+		t_combat_actor::set_animation(animation);
+	}
+	void                     set_animation(t_combat_actor_action_id action)
+	{
+		set_animation(action, m_current_direction);
+	}
+	void                     set_animation(t_combat_actor_action_id action, t_combat_action_message const& message)
+	{
+		set_animation(action, m_current_direction, message);
+	}
 	void                     set_animation(t_combat_actor_action_id action, t_direction direction);
 	void                     set_animation(t_combat_actor_action_id action, t_handler_1<t_combat_creature&> handler,
 	                                       t_combat_action_message const& message)

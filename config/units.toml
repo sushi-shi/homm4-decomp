@@ -2350,3 +2350,78 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "unit_2ca310"
 source = "src/game/host_game.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "fireball"
+source = "src/game/fireball.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "cloud_animation"
+source = "src/game/cloud_animation.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "move_missile"
+source = "src/game/move_missile.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "open_gate_animation"
+source = "src/game/open_gate_animation.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "play_combat_animation"
+source = "src/game/play_combat_animation.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "play_combat_flight"
+source = "src/game/play_combat_flight.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "play_combat_walk"
+source = "src/game/play_combat_walk.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "stoning_animation"
+source = "src/game/stoning_animation.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "translation_animation"
+source = "src/game/translation_animation.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "spell_actor_animation"
+source = "src/game/spell_actor_animation.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "fire_ring"
+source = "src/game/fire_ring.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "magic_mirror"
+source = "src/game/magic_mirror.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "chain_lightning"
+source = "src/game/chain_lightning.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "mass_spell"
+source = "src/game/mass_spell.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "steal_enchantment"
+source = "src/game/steal_enchantment.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

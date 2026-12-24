@@ -27,7 +27,7 @@ rva	kind	unit	name
 0x430b0	function	adv_garrison	?get_creature_array@t_creature_array@@WEM@AEPAV1@XZ
 0x94830	function	-	?bound_handler@@YA?AV?$t_handler_3@ABUt_adv_map_point@@ABU1@AA_N@@AAVt_recruitment_discount_scanner@@P82@AEXABUt_adv_map_point@@1AA_N@Z@Z
 0x94890	function	-	?bound_handler@@YA?AV?$t_handler_1@ABUt_adv_map_point@@@@AAVt_creature_array_wrapper@@P82@AEXABUt_adv_map_point@@@Z@Z
-0x969f0	function	-	??_E?$t_bound_handler_1@Vt_pathfinding_subject@@ABUt_adv_map_point@@@@UAEPAXI@Z
+0x969f0	function	-	??_E?$t_bound_handler_1@Vt_creature_array_wrapper@@ABUt_adv_map_point@@@@UAEPAXI@Z
 0x96a30	function	adventure_path_finder	??1?$t_bound_handler_3@Vt_adjacent_point_pusher@?%C:\Work\game\adventure_path_finder.cpp1694922963@@ABUt_adv_map_point@@ABU3@AA_N@@UAE@XZ
 0x98e80	function	-	??_Gt_adventure_event_playback_base@@UAEPAXI@Z
 0x98ea0	function	-	??1t_adventure_event_playback_base@@UAE@XZ
@@ -136,6 +136,7 @@ rva	kind	unit	name
 0x164b60	function	battlefield	_$E172
 0x164b70	function	battlefield	_$E171
 0x16b250	function	battlefield	_$E224
+0x179780	function	-	?can_force_surrender@t_battlefield@@QBE_N_NAAPAVt_hero@@AAUt_skill@@@Z
 0x17bdf0	function	-	??1t_combat_area_shader_map@@QAE@XZ
 0x17e9f0	function	-	??1?$t_owned_ptr@Vt_combat_random_number_generator@@@@QAE@XZ
 0x17f610	function	-	?bound_handler@@YA?AV?$t_handler_2@AAVt_combat_creature@@_N@@AAVt_battlefield@@P82@AEXAAVt_combat_creature@@_N@Z@Z
@@ -322,6 +323,7 @@ rva	kind	unit	name
 0x1e8530	function	-	??8@YA_NABUt_map_rect_2d@@0@Z
 0x1e8860	function	-	??_Et_combat_area_shader@@W7AEPAXI@Z
 0x1e9ad0	function	-	??_Gt_combat_context_coliseum@@UAEPAXI@Z
+0x1fae80	function	-	?has_area_effect_attack@t_combat_creature@@QBE_NXZ
 0x200e00	function	combat_label	_$E45
 0x200e10	function	combat_label	_$E42
 0x203960	function	-	?insert@?$_Tree@Ut_key@t_combat_random_number_generator@@U?$pair@$$CBUt_key@t_combat_random_number_generator@@H@std@@U_Kfn@?$map@Ut_key@t_combat_random_number_generator@@HU?$less@Ut_key@t_combat_random_number_generator@@@std@@V?$allocator@H@4@@4@U?$less@Ut_key@t_combat_random_number_generator@@@4@V?$allocator@H@4@@std@@QAE?AU?$pair@Viterator@?$_Tree@Ut_key@t_combat_random_number_generator@@U?$pair@$$CBUt_key@t_combat_random_number_generator@@H@std@@U_Kfn@?$map@Ut_key@t_combat_random_number_generator@@HU?$less@Ut_key@t_combat_random_number_generator@@@std@@V?$allocator@H@4@@4@U?$less@Ut_key@t_combat_random_number_generator@@@4@V?$allocator@H@4@@std@@_N@2@ABU?$pair@$$CBUt_key@t_combat_random_number_generator@@H@2@@Z
@@ -967,6 +969,7 @@ rva	kind	unit	name
 0x5707ac	data	-	??_8t_abstract_combat_creature@@7B@
 0x5709b8	data	-	??_8t_abstract_stationary_adv_object@@7B@
 0x5709d0	data	-	_k_pi
+0x5709d8	data	-	?k_subtype_count_array@?1??get_terrain_subtype_count@@YAHW4t_terrain_type@@@Z@4QBHB
 0x570a90	data	-	__real@8@3ffe8000000000000000
 0x570c88	data	-	??_7t_owned_adv_object@@6Bt_adv_object_map_info@@@
 0x570cc8	data	-	??_7t_owned_adv_object@@6B@
@@ -1251,10 +1254,12 @@ rva	kind	unit	name
 0x578bdc	data	-	??_8t_adv_windmill@@7Bt_abstract_stationary_adv_object@@@
 0x578bf0	data	adventure_ai	_k_pi
 0x578bf8	data	adventure_ai	_k_forbidden_value
+0x578bfc	data	adventure_ai	_k_value_scale
+0x578c0c	data	adventure_ai	_k_old_target_bonus
 0x578c10	data	adventure_ai	_k_hero_bonus
 0x578c14	data	adventure_ai	_k_attacker_effectiveness
 0x578c18	data	adventure_ai	_k_defender_effectiveness
-0x578c1c	data	adventure_ai	__real@4@3ffe8000000000000000
+0x578c1c	data	-	__real@4@3ffe8000000000000000
 0x578dd4	data	-	??_8t_ai_army@@7B@
 0x578df4	data	-	??_8?$basic_ofstream@DU?$char_traits@D@std@@@std@@7B@
 0x578e14	data	-	__real@4@3fff8000000000000000
@@ -1262,8 +1267,8 @@ rva	kind	unit	name
 0x578e88	data	-	??_8?$basic_ostream@DU?$char_traits@D@std@@@std@@7B@
 0x578f14	data	-	??_7?$t_bound_handler_3@Vt_recruitment_discount_scanner@@ABUt_adv_map_point@@ABU2@AA_N@@6B?$t_abstract_function_3@XABUt_adv_map_point@@ABU1@AA_N@@@
 0x578f20	data	-	??_7?$t_bound_handler_3@Vt_recruitment_discount_scanner@@ABUt_adv_map_point@@ABU2@AA_N@@6Bt_counted_object@@@
-0x578f28	data	-	??_7?$t_bound_handler_1@Vt_pathfinding_subject@@ABUt_adv_map_point@@@@6B?$t_abstract_function_1@XABUt_adv_map_point@@@@@
-0x578f34	data	-	??_7?$t_bound_handler_1@Vt_pathfinding_subject@@ABUt_adv_map_point@@@@6Bt_counted_object@@@
+0x578f28	data	-	??_7?$t_bound_handler_1@Vt_creature_array_wrapper@@ABUt_adv_map_point@@@@6B?$t_abstract_function_1@XABUt_adv_map_point@@@@@
+0x578f34	data	-	??_7?$t_bound_handler_1@Vt_creature_array_wrapper@@ABUt_adv_map_point@@@@6Bt_counted_object@@@
 0x578fec	data	-	??_7t_adventure_event_playback_base@@6Bt_idle_processor@@@
 0x578ff8	data	-	??_7t_adventure_event_playback_base@@6Bt_counted_object@@@
 0x579074	data	-	??_7t_adventure_events_create_caravan@@6Bt_adventure_object_memory_cache_refrence@@@

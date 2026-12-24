@@ -212,6 +212,7 @@ rva	name	reason
 0x198f0	??0?$t_handler_2@PAW4t_key_code@@PA_N@@QAE@XZ	equal bodies and references; the copy that was kept stands in abstract_town
 0x198f0	??0t_cached_ptr_base@@QAE@XZ	equal bodies and references; the copy that was kept stands in abstract_town
 0x198f0	??0t_campaign_file_ref@@QAE@XZ	equal bodies and references; the copy that was kept stands in abstract_town
+0x198f0	??0?$t_counted_ptr@Vt_tile_color_map@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in abstract_town
 0x19900	?copy_backward@std@@YAPAV?$t_counted_ptr@Vt_adventure_object@@@@PAV2@00@Z	equal bodies and references; the copy that was kept stands in abstract_town
 0x19900	?copy_backward@std@@YAPAV?$t_counted_ptr@Vt_ownable_timed_event@@@@PAV2@00@Z	equal bodies and references; the copy that was kept stands in abstract_town
 0x19900	?copy_backward@std@@YAPAV?$t_counted_ptr@Vt_ownable_triggerable_event@@@@PAV2@00@Z	equal bodies and references; the copy that was kept stands in abstract_town
@@ -908,6 +909,7 @@ rva	name	reason
 0x3767e0	?assign@?$t_cached_ptr@Vt_scrollbar_bitmaps@@@@AAEXPAVt_scrollbar_bitmaps@@ABVt_cached_ptr_base@@@Z	equal bodies and references; the copy that was kept stands in battlefield
 0x3767e0	?assign@?$t_cached_ptr@Vt_sound@@@@AAEXPAVt_sound@@ABVt_cached_ptr_base@@@Z	equal bodies and references; the copy that was kept stands in battlefield
 0x387740	?insert@?$t_vector_set@PAVt_creature_stack@@U?$less@PAVt_creature_stack@@@std@@V?$allocator@PAVt_creature_stack@@@3@@@QAE?AU?$pair@PBQAVt_creature_stack@@_N@std@@ABQAVt_creature_stack@@@Z	equal bodies and references; the copy that was kept stands in map_renderer
+0x387740	?insert@?$t_vector_set@PAVt_mini_map_renderer@@U?$less@PAVt_mini_map_renderer@@@std@@V?$allocator@PAVt_mini_map_renderer@@@3@@@QAE?AU?$pair@PBQAVt_mini_map_renderer@@_N@std@@ABQAVt_mini_map_renderer@@@Z	equal bodies and references; the copy that was kept stands in map_renderer
 0x3877f0	??1?$t_abstract_bitmap@E@@UAE@XZ	equal bodies and references; the copy that was kept stands in map_renderer
 0x387e90	??4?$t_shared_ptr@V?$t_abstract_bitmap@G@@@@QAEAAV0@PAV?$t_abstract_bitmap@G@@@Z	equal bodies and references; the copy that was kept stands in adventure_map_window
 0x388ed0	?erase@?$t_vector_set@PAVt_map_renderer@@U?$less@PAVt_map_renderer@@@std@@V?$allocator@PAVt_map_renderer@@@3@@@QAEPBQAVt_map_renderer@@PBQAV2@0@Z	equal bodies and references; the copy that was kept stands in map_renderer
@@ -924,6 +926,7 @@ rva	name	reason
 0x39b660	??1t_metatile_texture_24@@QAE@XZ	equal bodies and references; the copy that was kept stands in metatile_texture_cache
 0x39f700	??1t_local_pixel_mask_viewer@?%C:\Work\game\draw_adventure_tile.cpp2052412997@@UAE@XZ	equal bodies and references; the copy that was kept stands in mini_map_renderer
 0x39f700	??1t_passability_color_maintainer@?%C:\Work\game\map_renderer.cpp1786729068@@UAE@XZ	equal bodies and references; the copy that was kept stands in mini_map_renderer
+0x39f700	??1t_terrain_color_table_maintainer@?%C:\Work\game\mini_map_renderer.cpp1461324839@@UAE@XZ	equal bodies and references; the copy that was kept stands in mini_map_renderer
 0x3a1330	??0?$t_vector_set@PAVt_pixel_mask_viewer@@U?$less@PAVt_pixel_mask_viewer@@@std@@V?$allocator@PAVt_pixel_mask_viewer@@@3@@@QAE@ABU?$less@PAVt_pixel_mask_viewer@@@std@@ABV?$allocator@PAVt_pixel_mask_viewer@@@2@@Z	equal bodies and references; the copy that was kept stands in mini_map_renderer
 0x3a1ee0	?make_pair@std@@YA?AU?$pair@PBVt_abstract_adventure_map@@V?$t_counted_ptr@Vt_internal_map_data@map_renderer_details@@@@@1@ABQBVt_abstract_adventure_map@@ABV?$t_counted_ptr@Vt_internal_map_data@map_renderer_details@@@@@Z	equal bodies and references; the copy that was kept stands in mini_map_renderer
 0x3a1f10	?equal_range@?$t_vector_set@PAVt_map_renderer@@U?$less@PAVt_map_renderer@@@std@@V?$allocator@PAVt_map_renderer@@@3@@@QBE?AU?$pair@PBQAVt_map_renderer@@PBQAV1@@std@@ABQAVt_map_renderer@@@Z	equal bodies and references; the copy that was kept stands in mini_map_renderer
@@ -1046,6 +1049,7 @@ rva	name	reason
 0x3f31a0	??0t_campaign_file_ref@@QAE@ABV0@@Z	equal bodies and references; the copy that was kept stands in quicksand
 0x3f31a0	??0t_counted_ptr_base@@QAE@ABV0@@Z	equal bodies and references; the copy that was kept stands in quicksand
 0x3f31a0	??0t_handler@@QAE@ABV0@@Z	equal bodies and references; the copy that was kept stands in quicksand
+0x3f31a0	??0?$t_counted_ptr@Vt_internal_map_data@mini_map_renderer_details@@@@QAE@ABV0@@Z	equal bodies and references; the copy that was kept stands in quicksand
 0x3f5000	??0t_artifact_list@@QAE@XZ	equal bodies and references; the copy that was kept stands in random_names
 0x3f5000	??0t_bitmap_group_base@@QAE@XZ	equal bodies and references; the copy that was kept stands in random_names
 0x4004f0	?erase@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@QAE?AViterator@12@V312@0@Z	equal bodies and references; the copy that was kept stands in resource_dir
@@ -1235,4 +1239,3 @@ rva	name	reason
 0x4ce750	??_E?$t_bound_handler_2@Vt_window_background@@PAVt_button@@H@@W7AEPAXI@Z	equal bodies and references; the copy that was kept stands here under the name of town_prison_window
 0x4dbd90	_free	zcfree calls free and every destructor calls operator delete; both calls go here
 0x4e1740	__chkstk	one function with two names: chkstk.obj of the runtime defines both at its start
-0x98cf68	_?color_table@?1??get_terrain_color_source_table@?%C:\Work\game\mini_map_renderer.cpp1461324839@@YAAAY0BD@QBUt_pixel_24@@XZ@4QBQBU3@B	equal bodies and references; the copy that was kept stands in -

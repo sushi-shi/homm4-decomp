@@ -24,6 +24,7 @@
 #include "counted_object.h"
 #include "counted_ptr.h"
 #include "draw_adventure_tile.h"
+#include "enum_operators.h"
 #include "footprint.h"
 #include "player_color.h"
 #include "shroud_transition_map.h"
@@ -37,7 +38,9 @@ namespace mini_map_renderer_details
 	class t_internal_map_data : public t_counted_object
 	{
 	public:
-		t_internal_map_data(t_abstract_adventure_map const& adventure_map);
+		t_internal_map_data(t_abstract_adventure_map const& adventure_map) : m_map(adventure_map)
+		{
+		}
 
 		void add_renderer(t_mini_map_renderer* renderer, t_counted_ptr<t_tile_color_map>& tile_color_map);
 		int  remove_renderer(t_mini_map_renderer* renderer);
@@ -54,10 +57,6 @@ namespace mini_map_renderer_details
 		t_vector_set<t_mini_map_renderer*> m_renderers;
 		t_counted_ptr<t_tile_color_map>    m_tile_color_map;
 	};
-
-	t_internal_map_data::t_internal_map_data(t_abstract_adventure_map const& adventure_map) : m_map(adventure_map)
-	{
-	}
 
 	void t_internal_map_data::add_renderer(t_mini_map_renderer* renderer, t_counted_ptr<t_tile_color_map>& tile_color_map)
 	{
@@ -177,12 +176,12 @@ namespace
 	void t_terrain_color_table_maintainer::build_color_table()
 	{
 		static t_pixel_24 const* const (&source_table)[k_terrain_count] = get_terrain_color_source_table();
-		int terrain;
-		int subtype;
+		t_terrain_type terrain;
 
-		for (terrain = 0; terrain < k_terrain_count; terrain++)
+		for (terrain = k_terrain_water; terrain < k_terrain_count; enum_incr(terrain))
 		{
-			int subtype_count = get_terrain_subtype_count(static_cast<t_terrain_type>(terrain));
+			int subtype;
+			int subtype_count = get_terrain_subtype_count(terrain);
 
 			for (subtype = 0; subtype < subtype_count; subtype++)
 				m_color_table[terrain][subtype] = convert_to_16_bit(source_table[terrain][subtype]);
@@ -199,10 +198,10 @@ namespace
 	{
 		static t_pixel_24 const color_table[k_player_color_count + 1] =
 		{
-			t_pixel_24(0x3c, 0x3c, 0xe6),
-			t_pixel_24(0xe0, 0x33, 0x16),
+			t_pixel_24(0xe6, 0x3c, 0x3c),
+			t_pixel_24(0x16, 0x33, 0xe0),
 			t_pixel_24(0x14, 0xa0, 0x14),
-			t_pixel_24(0x0d, 0x9d, 0xf8),
+			t_pixel_24(0xf8, 0x9d, 0x0d),
 			t_pixel_24(0xd2, 0x46, 0xd2),
 			t_pixel_24(0x46, 0xdc, 0xdc),
 			t_pixel_24(0xa0, 0xa0, 0xa0)
@@ -234,9 +233,9 @@ namespace
 	void t_player_color_table_maintainer::build_color_table()
 	{
 		static t_pixel_24 const (&source_table)[k_player_color_count + 1] = get_player_color_source_table();
-		int color;
+		t_player_color color;
 
-		for (color = 0; color < k_player_color_count + 1; color++)
+		for (color = k_player_red; color < k_player_color_count + 1; enum_incr(color))
 			m_color_table[color] = convert_to_16_bit(source_table[color]);
 	}
 
@@ -328,7 +327,8 @@ namespace
 				return get_player_color(color);
 			if (!is_blocked && object.is_decorative())
 			{
-				t_map_point_2d object_point = point - adventure_map.get_object_pos(object_id);
+				t_level_map_point_2d object_pos = adventure_map.get_object_pos(object_id);
+				t_map_point_2d       object_point = point - object_pos;
 
 				if (object.get_footprint().is_cell_impassable(object_point))
 					is_blocked = true;
@@ -364,10 +364,10 @@ namespace
 			side.bottom = rect.bottom;
 			if (intersect(side, clip))
 				fill(bitmap, intersection(side, clip), color);
-			side.left = rect.left;
 			side.top = rect.top + 1;
-			side.right = rect.left + 1;
 			side.bottom = rect.bottom - 1;
+			side.left = rect.left;
+			side.right = rect.left + 1;
 			if (intersect(side, clip))
 				fill(bitmap, intersection(side, clip), color);
 			side.left = rect.right - 1;
@@ -381,12 +381,13 @@ namespace
 	                                            t_abstract_adventure_tile const& tile, int team, bool is_odd_column,
 	                                            bool is_odd_row)
 	{
-		if (tile.get_rock_terrain_type() != k_rock_none)
-			return 0;
+		if (tile.get_rock_terrain_type() == k_rock_none)
+		{
+			unsigned short color = get_terrain_color(adventure_map, point, tile, team);
 
-		unsigned short color = get_terrain_color(adventure_map, point, tile, team);
-
-		return apply_lighting(color, adventure_map.get_tile_vertex(point).get_light(), is_odd_column, is_odd_row);
+			return apply_lighting(color, adventure_map.get_tile_vertex(point).get_light(), is_odd_column, is_odd_row);
+		}
+		return 0;
 	}
 
 	bool transitions_to_unexplored(t_shroud_transition_map const& shroud_transition_map, t_level_map_point_2d const& point)
@@ -401,12 +402,12 @@ namespace
 	}
 
 	// Mixes two colors; the opacity is that of the first one, in 16 parts.
-	inline unsigned short blend(unsigned short left, unsigned short right, int opacity)
+	inline int blend(int left, int right, int opacity)
 	{
-		return ((((left & g_red_blue_16_bit_mask) * opacity + (right & g_red_blue_16_bit_mask) * (16 - opacity))
-		         & g_red_blue_16_bit_mask_shifted)
-		        + (((left & g_green_16_bit_mask) * opacity + (right & g_green_16_bit_mask) * (16 - opacity))
-		           & g_green_16_bit_mask_shifted)) >> 4;
+		int red_blue = (left & g_red_blue_16_bit_mask) * opacity + (right & g_red_blue_16_bit_mask) * (16 - opacity);
+		int green = (left & g_green_16_bit_mask) * opacity + (right & g_green_16_bit_mask) * (16 - opacity);
+
+		return ((red_blue & g_red_blue_16_bit_mask_shifted) + (green & g_green_16_bit_mask_shifted)) >> 4;
 	}
 
 	// The border of the unexplored area is darker, and so is what shines through on its other side.
@@ -429,7 +430,7 @@ namespace
 		if (team >= 0 && tile.get_visibility(team) == k_tile_unexplored)
 		{
 			color = 0;
-			if (shroud_transition_map != 0 && shroud_transition_map->get_transitions(point).size() > 0)
+			if (shroud_transition_map != 0 && !shroud_transition_map->get_transitions(point).empty())
 			{
 				color = get_lit_terrain_color(adventure_map, point, tile, team, is_odd_column, is_odd_row);
 				color = blend(color, 0, 5);
@@ -468,8 +469,8 @@ namespace
 			if (intersect(side, clip))
 				clip_list += intersection(side, clip);
 			side.left = rect.left;
-			side.top = rect.top + 2;
 			side.right = rect.left + 2;
+			side.top = rect.top + 2;
 			side.bottom = rect.bottom - 2;
 			if (intersect(side, clip))
 				clip_list += intersection(side, clip);
@@ -531,7 +532,7 @@ VA(0x007a0120, 0x22a)
 t_mini_map_renderer::t_impl::t_impl(t_mini_map_renderer& renderer, t_mini_map_renderer_client* client,
                                     t_abstract_adventure_map const& adventure_map, int team)
 	: m_renderer(renderer), m_client(client), m_map(adventure_map), m_map_data_map(get_map_data_map_ptr()),
-	  m_viewport_rect(0, 0, 0, 0), m_view_size(0, 0), m_view_level(0), m_team_view(team)
+	  m_viewport_rect(0, 0, 0, 0), m_view_level(0), m_team_view(team)
 {
 	m_map_data = m_map_data_map->find(&m_map);
 	if (m_map_data == m_map_data_map->end())
@@ -598,66 +599,70 @@ void t_mini_map_renderer::t_impl::draw(t_screen_rect const& rect)
 {
 	if (m_back_buffer.get() == 0)
 		return;
-	if (m_team_view == k_team_view_nothing)
+	if (m_team_view != k_team_view_nothing)
 	{
-		fill(*m_back_buffer, rect, 0);
-		return;
-	}
+		t_shroud_transition_map const* shroud_transition_map;
 
-	t_shroud_transition_map const* shroud_transition_map;
-	std::vector<unsigned short>    tile_colors;
+		if (m_team_view >= 0)
+			shroud_transition_map = m_map.get_shroud_transition_map_ptr(m_team_view);
+		else
+			shroud_transition_map = 0;
 
-	if (m_team_view >= 0)
-		shroud_transition_map = m_map.get_shroud_transition_map_ptr(m_team_view);
-	else
-		shroud_transition_map = 0;
-	if (m_tile_color_map.get() != 0)
-		build_tile_color_table(m_tile_color_map->get_max_color() + 1, tile_colors);
+		std::vector<unsigned short> tile_colors;
 
-	int             map_size = m_map.get_size();
-	int             view_area = m_view_size.x * m_view_size.y;
-	int             down_step = m_view_size.x * map_size;
-	int             right_step = m_view_size.y * map_size;
-	unsigned short* line = m_back_buffer->advance_line(m_back_buffer->get_data_ptr(), rect.top) + rect.left;
-	int             line_row = (rect.top * m_view_size.x - rect.left * m_view_size.y + view_area) * map_size;
-	int             line_column = (rect.top * m_view_size.x + rect.left * m_view_size.y) * map_size;
-	t_screen_point  point;
+		if (m_tile_color_map.get() != 0)
+			build_tile_color_table(m_tile_color_map->get_max_color() + 1, tile_colors);
 
-	for (point.y = rect.top; point.y < rect.bottom; point.y++)
-	{
-		unsigned short* dest = line;
-		int             row = line_row;
-		int             column = line_column;
+		int                  map_size = m_map.get_size();
+		int                  down_step = m_view_size.x * map_size;
+		int                  right_step = m_view_size.y * map_size;
+		int                  view_area = m_view_size.x * m_view_size.y;
+		unsigned short*      line = m_back_buffer->advance_line(m_back_buffer->get_data_ptr(), rect.top) + rect.left;
+		t_screen_point       point;
+		int                  line_row = (rect.top * m_view_size.x - rect.left * m_view_size.y + view_area) * map_size;
+		int                  line_column = (rect.top * m_view_size.x + rect.left * m_view_size.y) * map_size;
 
-		for (point.x = rect.left; point.x < rect.right; point.x++)
+		for (point.y = rect.top; point.y < rect.bottom; point.y++)
 		{
-			t_level_map_point_2d map_point(row / (view_area * 2), column / (view_area * 2), m_view_level);
+			unsigned short* dest = line;
+			int             row = line_row;
+			int             column = line_column;
 
-			*dest++ = get_color(m_map, shroud_transition_map, m_tile_color_map.get(), tile_colors, m_team_view, map_point,
-			                    (point.x & 1) != 0, (point.y & 1) != 0);
-			row -= right_step;
-			column += right_step;
+			for (point.x = rect.left; point.x < rect.right; point.x++)
+			{
+				t_level_map_point_2d map_point(row / (view_area * 2), column / (view_area * 2), m_view_level);
+
+				*dest++ = get_color(m_map, shroud_transition_map, m_tile_color_map.get(), tile_colors, m_team_view, map_point,
+				                    (point.x & 1) != 0, (point.y & 1) != 0);
+				row -= right_step;
+				column += right_step;
+			}
+			line_row += down_step;
+			line_column += down_step;
+			line = m_back_buffer->advance_line(line);
 		}
-		line_row += down_step;
-		line_column += down_step;
-		line = m_back_buffer->advance_line(line);
-	}
 
-	t_screen_rect frame = m_renderer.view_to_mini(m_viewport_rect);
+		t_screen_rect frame = m_renderer.view_to_mini(m_viewport_rect);
 
-	frame.left--;
-	frame.right++;
-	frame.top--;
-	frame.bottom++;
-	if (intersect(frame, rect))
-	{
-		draw_rect(frame, *m_back_buffer, convert_to_16_bit(255, 255, 255), rect);
-		frame.left++;
-		frame.right--;
-		frame.top++;
-		frame.bottom--;
-		draw_rect(frame, *m_back_buffer, convert_to_16_bit(0, 0, 0), rect);
+		frame.left--;
+		frame.right++;
+		frame.top--;
+		frame.bottom++;
+		if (intersect(frame, rect))
+		{
+			unsigned short white = convert_to_16_bit(255, 255, 255);
+			unsigned short black = convert_to_16_bit(0, 0, 0);
+
+			draw_rect(frame, *m_back_buffer, black, rect);
+			frame.left++;
+			frame.right--;
+			frame.top++;
+			frame.bottom--;
+			draw_rect(frame, *m_back_buffer, white, rect);
+		}
 	}
+	else
+		fill(*m_back_buffer, rect, 0);
 }
 
 // The area of all tiles below the object, rounded up to whole points.

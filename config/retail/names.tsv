@@ -445,6 +445,7 @@ rva	kind	unit	name
 0x58941c	data	-	??_8t_hero@@7B@
 0x589438	data	-	??_8t_stack_with_backpack@@7B@
 0x58c3a0	data	-	?k_material_value@@3QBHB
+0x58cf68	data	mini_map_renderer	_?color_table@?1??get_terrain_color_source_table@?%C:\Work\game\mini_map_renderer.cpp1461324839@@YAAAY0BD@QBUt_pixel_24@@XZ@4QBQBU3@B
 0x58d73c	data	-	??_7t_adv_obelisk_marker@@6Bt_adv_object_map_info@@@
 0x58d77c	data	-	??_7t_adv_obelisk_marker@@6B@
 0x58d8b8	data	-	??_8t_adv_obelisk_marker@@7Bt_abstract_stationary_adv_object@@@
@@ -676,6 +677,8 @@ rva	kind	unit	name
 0x6bfab8	data	-	??_B?1??get_road_texture_info@?%C:\Work\game\metatile_texture_cache.cpp1667115996@@YAABUt_texture_info@1@W4t_road_type@@@Z@51
 0x6bfe70	data	metatile_texture_cache	_k_metatile_size
 0x6bfe78	data	metatile_texture_cache	_k_tile_size
+0x6bfeac	data	mini_map_renderer	_?source_table@?1??build_color_table@t_player_color_table_maintainer@?%C:\Work\game\mini_map_renderer.cpp1461324839@@AAEXXZ@4AAY06$$CBUt_pixel_24@@A
+0x6bfeb4	data	mini_map_renderer	_?color_table@?1??get_player_color_source_table@?%C:\Work\game\mini_map_renderer.cpp1461324839@@YAAAY06$$CBUt_pixel_24@@XZ@4QBU3@B
 0x6bfecc	data	mini_map_renderer	_?source_table@?1??build_color_table@t_terrain_color_table_maintainer@?%C:\Work\game\mini_map_renderer.cpp1461324839@@AAEXXZ@4AAY0BD@QBUt_pixel_24@@A
 0x6bfed4	data	mini_map_renderer	_?special_combat_colors@?1??get_terrain_color_source_table@?%C:\Work\game\mini_map_renderer.cpp1461324839@@YAAAY0BD@QBUt_pixel_24@@XZ@4QBU3@B
 0x6bfed8	data	mini_map_renderer	_?special_nature_colors@?1??get_terrain_color_source_table@?%C:\Work\game\mini_map_renderer.cpp1461324839@@YAAAY0BD@QBUt_pixel_24@@XZ@4QBU3@B
@@ -696,6 +699,7 @@ rva	kind	unit	name
 0x6bff2c	data	mini_map_renderer	_?rough_colors@?1??get_terrain_color_source_table@?%C:\Work\game\mini_map_renderer.cpp1461324839@@YAAAY0BD@QBUt_pixel_24@@XZ@4QBU3@B
 0x6bff34	data	mini_map_renderer	_?grass_colors@?1??get_terrain_color_source_table@?%C:\Work\game\mini_map_renderer.cpp1461324839@@YAAAY0BD@QBUt_pixel_24@@XZ@4QBU3@B
 0x6bff3c	data	mini_map_renderer	_?water_colors@?1??get_terrain_color_source_table@?%C:\Work\game\mini_map_renderer.cpp1461324839@@YAAAY0BD@QBUt_pixel_24@@XZ@4QBU3@B
+0x6bff48	data	mini_map_renderer	_k_tile_size
 0x6bff50	data	mini_map_renderer	?_Nilrefs@?$_Tree@PBVt_abstract_adventure_map@@U?$pair@QBVt_abstract_adventure_map@@V?$t_counted_ptr@Vt_internal_map_data@mini_map_renderer_details@@@@@std@@U_Kfn@?$map@PBVt_abstract_adventure_map@@V?$t_counted_ptr@Vt_internal_map_data@mini_map_renderer_details@@@@U?$less@PBVt_abstract_adventure_map@@@std@@V?$allocator@V?$t_counted_ptr@Vt_internal_map_data@mini_map_renderer_details@@@@@4@@3@U?$less@PBVt_abstract_adventure_map@@@3@V?$allocator@V?$t_counted_ptr@Vt_internal_map_data@mini_map_renderer_details@@@@@3@@std@@1IA
 0x6bff54	data	mini_map_renderer	?_Nil@?$_Tree@PBVt_abstract_adventure_map@@U?$pair@QBVt_abstract_adventure_map@@V?$t_counted_ptr@Vt_internal_map_data@mini_map_renderer_details@@@@@std@@U_Kfn@?$map@PBVt_abstract_adventure_map@@V?$t_counted_ptr@Vt_internal_map_data@mini_map_renderer_details@@@@U?$less@PBVt_abstract_adventure_map@@@std@@V?$allocator@V?$t_counted_ptr@Vt_internal_map_data@mini_map_renderer_details@@@@@4@@3@U?$less@PBVt_abstract_adventure_map@@@3@V?$allocator@V?$t_counted_ptr@Vt_internal_map_data@mini_map_renderer_details@@@@@3@@std@@1PAU_Node@12@A
 0x6c03d8	data	-	?k_text_cancel_button@@3Vt_external_string@@B
@@ -951,7 +955,9 @@ rva	kind	unit	name
 0x6d3d98	data	-	?k_factory@?$t_script_boolean_expression_base@$0BG@Vt_script_expression_true@@@@0V?$t_script_boolean_expression_factory@$0BG@@@B
 0x6d3d9c	data	-	??_B?1???k_factory@?$t_script_boolean_expression_base@$04Vt_script_expression_false@@@@$D@@9@51
 0x6d3da0	data	-	?k_factory@?$t_script_boolean_expression_base@$04Vt_script_expression_false@@@@0V?$t_script_boolean_expression_factory@$04@@B
+0x6d3da4	data	mini_map_renderer	??_B?1??get_terrain_color@?%C:\Work\game\mini_map_renderer.cpp1461324839@@YAGW4t_terrain_type@@H@Z@51
 0x6d3da8	data	mini_map_renderer	?k_maintainer@?1??get_terrain_color@?%C:\Work\game\mini_map_renderer.cpp1461324839@@YAGW4t_terrain_type@@H@Z@4Vt_terrain_color_table_maintainer@2@B
+0x6d3db0	data	mini_map_renderer	??_B?1??get_player_color@?%C:\Work\game\mini_map_renderer.cpp1461324839@@YAGW4t_player_color@@@Z@51
 0x6d3dd0	data	mini_map_renderer	?k_maintainer@?1??get_player_color@?%C:\Work\game\mini_map_renderer.cpp1461324839@@YAGW4t_player_color@@@Z@4Vt_player_color_table_maintainer@2@B
 0x6d3e10	data	mini_map_renderer	??_B?1??get_map_data_map_ptr@?%C:\Work\game\mini_map_renderer.cpp1461324839@@YA?AV?$t_counted_ptr@Vt_map_data_map@?%C:\Work\game\mini_map_renderer.cpp1461324839@@@@XZ@51
 0x6d3e18	data	-	??_B?1??get_terrain_texture_ptr@?%C:\Work\game\metatile_texture_cache.cpp1667115996@@YAAAV?$t_cached_ptr@Vt_metatile_texture@@@@W4t_terrain_type@@HH@Z@51

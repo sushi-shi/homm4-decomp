@@ -5,6 +5,7 @@
 #include "abbreviate_number.h"
 #include "bitmap_group_cache.h"
 #include "bitmap_layer.h"
+#include "blacksmith_window.h"
 #include "button.h"
 #include "button_cache.h"
 #include "combat_model_window.h"
@@ -23,8 +24,6 @@
 
 #include <algorithm>
 #include <ctype.h>
-
-extern t_external_string const k_hotkey_buy;
 
 DATA(0x00ac1960)
 static t_bitmap_group_cache const k_bitmaps("dialog.recruit");

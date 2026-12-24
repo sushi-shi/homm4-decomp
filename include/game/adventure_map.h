@@ -472,7 +472,7 @@ public:
 	}
 	t_adventure_tile const& operator[](t_level_map_point_2d point) const
 	{
-		return get_adv_tile(point);
+		return m_tiles.get(point);
 	}
 	bool is_blocked(t_adv_map_point const& point) const
 	{

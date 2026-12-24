@@ -2917,7 +2917,7 @@ static void adjust_ai_income(t_player& player, t_difficulty difficulty, int day)
 		double amount = income[material] * (multiplier - 1.0);
 		int    change = amount;
 		int    days = amount * 7.0 - change * 7.0 + 0.5; // of the week that bring one more
-		int    day_of_week = (day - material + 6) % 7;
+		int    day_of_week = (day - 1 - material + 7) % 7;
 
 		if (day_of_week < days)
 			change++;
@@ -3583,13 +3583,14 @@ void t_adventure_map::calculate_ferry_groups_add_ferry(t_adv_ferry const* ferry,
 VA(0x004daff0, 0x806)
 void t_adventure_map::calculate_ferry_groups() const
 {
+	typedef std::map<t_adv_ferry const*, t_level_map_point_2d_list> t_ferry_point_map;
 	typedef std::multimap<t_level_map_point_2d, t_adv_ferry const*> t_point_map;
 
 	m_ferry_groups.clear();
 
-	std::map<t_adv_ferry const*, t_level_map_point_2d_list> ferry_points;
-	t_point_map                                             point_ferries;
-	t_ferry_group_map::iterator                             ferry;
+	t_ferry_point_map           ferry_points;
+	t_point_map                 point_ferries;
+	t_ferry_group_map::iterator ferry;
 
 	for (ferry = m_ferry_group_numbers.begin(); ferry != m_ferry_group_numbers.end(); ferry++)
 	{
@@ -3597,7 +3598,7 @@ void t_adventure_map::calculate_ferry_groups() const
 
 		t_level_map_point_2d      position = ferry->first->get_position();
 		t_footprint const&        footprint = ferry->first->get_footprint();
-		t_map_point_2d            point(0, 0);
+		t_map_point_2d            point;
 		t_map_point_2d            size = footprint.get_size();
 		t_level_map_point_2d_list points;
 
@@ -3605,24 +3606,31 @@ void t_adventure_map::calculate_ferry_groups() const
 		{
 			for (point.column = 0; point.column < size.column; point.column++)
 			{
-				if (!footprint.is_cell_impassable(point))
-					continue;
-
-				t_level_map_point_2d center = position + point;
-
-				if (is_valid(center) && is_ocean(center))
-					points.push_back(center);
-				for (t_direction direction = t_direction(0); direction < k_direction_count; enum_incr(direction))
+				if (footprint.is_cell_impassable(point))
 				{
-					t_level_map_point_2d neighbor = center + get_direction_offset(direction);
+					t_level_map_point_2d center = position + point;
 
-					if (is_valid(neighbor) && is_ocean(neighbor))
-						points.push_back(neighbor);
+					if (is_valid(center) && is_ocean(center))
+						points.push_back(center);
+					for (t_direction direction = t_direction(0); direction < k_direction_count; enum_incr(direction))
+					{
+						t_level_map_point_2d neighbor = center + get_direction_offset(direction);
+
+						if (is_valid(neighbor) && is_ocean(neighbor))
+							points.push_back(neighbor);
+					}
 				}
 			}
 		}
-		ferry_points.insert(std::map<t_adv_ferry const*, t_level_map_point_2d_list>::value_type(ferry->first.get(), points));
-		for (t_level_map_point_2d_list::iterator i = points.begin(); i != points.end(); i++)
+
+		std::pair<t_ferry_point_map::iterator, bool> result
+			= ferry_points.insert(t_ferry_point_map::value_type(ferry->first.get(), points));
+
+		assert(result.second);
+
+		t_level_map_point_2d_list::iterator i;
+
+		for (i = points.begin(); i != points.end(); i++)
 			point_ferries.insert(t_point_map::value_type(*i, ferry->first.get()));
 	}
 
@@ -3634,8 +3642,10 @@ void t_adventure_map::calculate_ferry_groups() const
 			continue;
 
 		t_ferry_group             group;
-		t_bool_array              tested(get_size() * get_size(), false);
+		int                       size = get_size();
+		t_bool_array              tested(size * size, false);
 		t_level_map_point_2d_list points;
+		t_point_map::iterator     i;
 
 		calculate_ferry_groups_add_ferry(ferry->first.get(), points, tested, group_number, group, ferry_points);
 		while (!points.empty())
@@ -3643,10 +3653,15 @@ void t_adventure_map::calculate_ferry_groups() const
 			t_level_map_point_2d point = points.front();
 
 			points.pop_front();
-			if (!is_valid(point) || m_tiles.get(point).is_land())
+			assert(is_valid(point) && is_ocean(point));
+			if (!is_valid(point) || !is_ocean(point))
 				continue;
-			for (t_point_map::iterator i = point_ferries.find(point); i != point_ferries.end() && i->first == point; i++)
+			i = point_ferries.find(point);
+			while (i != point_ferries.end() && i->first == point)
+			{
 				calculate_ferry_groups_add_ferry(i->second, points, tested, group_number, group, ferry_points);
+				i++;
+			}
 			for (t_direction direction = t_direction(0); direction < k_direction_count; enum_incr(direction))
 			{
 				t_level_map_point_2d neighbor = point + get_direction_offset(direction);
@@ -3654,8 +3669,10 @@ void t_adventure_map::calculate_ferry_groups() const
 				calculate_ferry_groups_push(neighbor, points, tested);
 			}
 		}
+		assert(!group.empty());
 		m_ferry_groups.push_back(group);
 		group_number++;
+		assert(group_number == m_ferry_groups.size());
 	}
 	m_ferry_groups_valid = true;
 }
@@ -3769,7 +3786,7 @@ void t_adventure_map::remove_gateway(t_counted_ptr<t_gateway> const& gateway)
 
 	for (i = gateways.begin(); i != gateways.end(); i++)
 	{
-		if (*i == gateway)
+		if (gateway == *i)
 		{
 			gateways.erase(i);
 			return;
@@ -3784,7 +3801,7 @@ void t_adventure_map::remove_subterranean_gate(t_counted_ptr<t_adv_subterranean_
 
 	for (i = m_subterranean_gates.begin(); i != m_subterranean_gates.end(); i++)
 	{
-		if (*i == gate)
+		if (gate == *i)
 		{
 			m_subterranean_gates.erase(i);
 			return;
@@ -3805,7 +3822,7 @@ void t_adventure_map::remove_teleporter_exit(t_counted_ptr<t_adv_teleporter_exit
 
 	for (i = exits.begin(); i != exits.end(); i++)
 	{
-		if (*i == exit)
+		if (exit == *i)
 		{
 			exits.erase(i);
 			return;
@@ -3820,7 +3837,7 @@ void t_adventure_map::remove_whirlpool(t_counted_ptr<t_adv_whirlpool> const& whi
 
 	for (i = m_whirlpools.begin(); i != m_whirlpools.end(); i++)
 	{
-		if (*i == whirlpool)
+		if (whirlpool == *i)
 		{
 			m_whirlpools.erase(i);
 			return;

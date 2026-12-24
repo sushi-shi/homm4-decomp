@@ -640,6 +640,12 @@ rva	kind	unit	name
 0x6a6df0	data	combat_creature	_k_unknown_battlefield_size_1
 0x6a6df8	data	combat_creature	_k_battlefield_size
 0x6a6e00	data	combat_creature	_k_tile_size
+0x6a6e68	data	combat_footprint	_?footprints@?1??get_footprint_overlap@@YAABVt_combat_footprint@@HH@Z@4V?$map@Ut_footprint_key@?%C:\Work\game\combat_footprint.cpp959732017@@Vt_combat_footprint@@U?$less@Ut_footprint_key@?%C:\Work\game\combat_footprint.cpp959732017@@@std@@V?$allocator@Vt_combat_footprint@@@5@@std@@A
+0x6a6e80	data	combat_footprint	_?footprints@?1??get_combat_footprint@@YAABVt_combat_footprint@@H@Z@4V?$map@HVt_combat_footprint@@U?$less@H@std@@V?$allocator@Vt_combat_footprint@@@3@@std@@A
+0x6a6e94	data	combat_footprint	?_Nilrefs@?$_Tree@HU?$pair@$$CBHVt_combat_footprint@@@std@@U_Kfn@?$map@HVt_combat_footprint@@U?$less@H@std@@V?$allocator@Vt_combat_footprint@@@3@@2@U?$less@H@2@V?$allocator@Vt_combat_footprint@@@2@@std@@1IA
+0x6a6e98	data	combat_footprint	?_Nil@?$_Tree@HU?$pair@$$CBHVt_combat_footprint@@@std@@U_Kfn@?$map@HVt_combat_footprint@@U?$less@H@std@@V?$allocator@Vt_combat_footprint@@@3@@2@U?$less@H@2@V?$allocator@Vt_combat_footprint@@@2@@std@@1PAU_Node@12@A
+0x6a6e9c	data	combat_footprint	?_Nilrefs@?$_Tree@Ut_footprint_key@?%C:\Work\game\combat_footprint.cpp959732017@@U?$pair@$$CBUt_footprint_key@?%C:\Work\game\combat_footprint.cpp959732017@@Vt_combat_footprint@@@std@@U_Kfn@?$map@Ut_footprint_key@?%C:\Work\game\combat_footprint.cpp959732017@@Vt_combat_footprint@@U?$less@Ut_footprint_key@?%C:\Work\game\combat_footprint.cpp959732017@@@std@@V?$allocator@Vt_combat_footprint@@@5@@4@U?$less@Ut_footprint_key@?%C:\Work\game\combat_footprint.cpp959732017@@@4@V?$allocator@Vt_combat_footprint@@@4@@std@@1IA
+0x6a6ea0	data	combat_footprint	?_Nil@?$_Tree@Ut_footprint_key@?%C:\Work\game\combat_footprint.cpp959732017@@U?$pair@$$CBUt_footprint_key@?%C:\Work\game\combat_footprint.cpp959732017@@Vt_combat_footprint@@@std@@U_Kfn@?$map@Ut_footprint_key@?%C:\Work\game\combat_footprint.cpp959732017@@Vt_combat_footprint@@U?$less@Ut_footprint_key@?%C:\Work\game\combat_footprint.cpp959732017@@@std@@V?$allocator@Vt_combat_footprint@@@5@@4@U?$less@Ut_footprint_key@?%C:\Work\game\combat_footprint.cpp959732017@@@4@V?$allocator@Vt_combat_footprint@@@4@@std@@1PAU_Node@12@A
 0x6af150	data	creature	_k_tile_size
 0x6af158	data	creature	_s_initializer
 0x6afc78	data	creature_array	_k_tile_size

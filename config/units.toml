@@ -1592,3 +1592,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "battlefield_cell"
 source = "src/game/battlefield_cell.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "combat_footprint"
+source = "src/game/combat_footprint.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

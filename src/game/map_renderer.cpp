@@ -40,6 +40,7 @@
 #include "tile_color_map.h"
 #include "tile_size.h"
 #include "transitions.h"
+#include "uncopyable.h"
 #include "va.h"
 #include "vector_set.h"
 #include "visibility_point.h"
@@ -1165,7 +1166,7 @@ namespace
 
 	// One line of pixels.
 	template <class t_pixel>
-	class t_bitmap_1d
+	class t_bitmap_1d : private t_uncopyable
 	{
 	public:
 		t_bitmap_1d(int size)

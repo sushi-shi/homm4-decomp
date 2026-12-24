@@ -610,29 +610,37 @@ bool t_simulated_combat::choose_action(t_simulated_combat_creature& creature)
 			return true;
 		}
 	}
-	if (distance != 0 && creature.can_shoot())
-	{
-		if (!target->can_shoot() || target->get_range_effect(distance, false) >= creature.get_range_effect(distance, false))
-		{
-			creature.do_ranged_attack(*target, m_turns);
-			creature.set_moved(true);
-			return true;
-		}
-	}
-	if (distance > 0)
-	{
-		int movement = creature.get_combat_movement() / 100;
 
-		if (movement > distance)
-			movement = distance;
-		if (target->get_position() > position)
-			creature.set_position(position + movement);
-		else
-			creature.set_position(position - movement);
-		distance = abs(target->get_position() - creature.get_position());
+	bool can_shoot = false;
+
+	if (distance != 0 && creature.can_shoot())
+		can_shoot = true;
+	if (can_shoot && target->can_shoot())
+	{
+		int range_effect = creature.get_range_effect(distance, false);
+
+		if (target->get_range_effect(distance, false) < range_effect)
+			can_shoot = false;
 	}
-	if (distance == 0)
-		creature.do_melee(*target, m_turns);
+	if (can_shoot)
+		creature.do_ranged_attack(*target, m_turns);
+	else
+	{
+		if (distance > 0)
+		{
+			int movement = creature.get_combat_movement() / 100;
+
+			if (movement > distance)
+				movement = distance;
+			if (target->get_position() > position)
+				creature.set_position(position + movement);
+			else
+				creature.set_position(position - movement);
+			distance = abs(target->get_position() - creature.get_position());
+		}
+		if (distance == 0)
+			creature.do_melee(*target, m_turns);
+	}
 	creature.set_moved(true);
 	return true;
 }

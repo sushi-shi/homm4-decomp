@@ -3835,7 +3835,7 @@ void t_map_renderer::move_view(t_screen_point const& pos, t_screen_point const& 
 	on_view_moved(impl->m_view_level, impl->m_view_pos, impl->m_view_size);
 	if (size.x > 0 && size.y > 0)
 	{
-		t_shared_ptr<t_abstract_bitmap<unsigned short> > back_buffer = impl->m_back_buffer;
+		t_shared_ptr<t_abstract_bitmap<unsigned short> > back_buffer(impl->m_back_buffer);
 		t_owned_ptr<t_memory_bitmap<unsigned short> >    terrain_buffer(new t_memory_bitmap<unsigned short>(size.x, size.y));
 		t_owned_ptr<t_memory_bitmap<unsigned char> >     shroud_mask;
 
@@ -4102,14 +4102,14 @@ bool t_map_renderer::tile_hit_test(t_screen_point const& point, t_map_point_2d& 
 		if (point.x >= tile_pos.x)
 		{
 			tile_pos.x += half_width;
-			tile_pos.y += k_adventure_tile_height / 2;
 			tile_point.column++;
+			tile_pos.y += k_adventure_tile_height / 2;
 		}
 		else
 		{
 			tile_pos.x -= half_width;
-			tile_pos.y += k_adventure_tile_height / 2;
 			tile_point.row++;
+			tile_pos.y += k_adventure_tile_height / 2;
 		}
 	}
 }

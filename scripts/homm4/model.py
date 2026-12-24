@@ -25,6 +25,7 @@ from __future__ import annotations
 import argparse
 import re
 from collections import Counter, defaultdict
+from functools import cache
 
 from homm4.compile.claims import CLAIMS
 from homm4.core import tables, tsv
@@ -119,6 +120,13 @@ class Names:
         return self.names.get(rva)
 
 
+@cache
+def claims_of(source: Path) -> set[int]:
+    """The addresses that the VA and DATA lines of a file claim."""
+    text = source.read_text(encoding="utf-8", errors="replace") if source.is_file() else ""
+    return {int(address, 16) - 0x400000 for address in re.findall(r"\b(?:VA|DATA)\((0x[0-9a-fA-F]+)", text)}
+
+
 def main(argv: list[str] | None = None) -> int:
     argparse.ArgumentParser(prog="homm4 model", description=__doc__,
                             formatter_class=argparse.RawDescriptionHelpFormatter).parse_args(argv)
@@ -131,6 +139,8 @@ def main(argv: list[str] | None = None) -> int:
             if row["rva"] == "-":
                 continue
             rva, where = int(row["rva"], 16), f"{row['file']}:{row['line']}"
+            if row["file"] != "-" and rva not in claims_of(ROOT / row["file"]):
+                continue                    # a fast build leaves the tables of the other units as they are
             private = row["kind"] in ("init", "static") or row["name"].startswith("_$") or rva in own
             entry = (unit if private else "-", row["name"], where)
             table = data if row["kind"] in ("data", "static") else claimed

@@ -131,11 +131,11 @@ rva	kind	unit	name
 0x155df0	function	attack	??_Et_devour@?%C:\Work\game\attack.cpp230963665@@W7AEPAXI@Z
 0x155e00	function	attack	??_E?$t_handler_base_1@PAVt_window@@@@W7AEPAXI@Z
 0x157150	function	automatic_spells	_$E15
-0x164b40	function	battlefield	_$E174
-0x164b50	function	battlefield	_$E173
-0x164b60	function	battlefield	_$E172
-0x164b70	function	battlefield	_$E171
-0x16b250	function	battlefield	_$E224
+0x164b40	function	battlefield	_$E186
+0x164b50	function	battlefield	_$E185
+0x164b60	function	battlefield	_$E184
+0x164b70	function	battlefield	_$E183
+0x16b250	function	battlefield	_$E236
 0x17bdf0	function	-	??1t_combat_area_shader_map@@QAE@XZ
 0x17e9f0	function	-	??1?$t_owned_ptr@Vt_combat_random_number_generator@@@@QAE@XZ
 0x17f610	function	-	?bound_handler@@YA?AV?$t_handler_2@AAVt_combat_creature@@_N@@AAVt_battlefield@@P82@AEXAAVt_combat_creature@@_N@Z@Z
@@ -1443,8 +1443,10 @@ rva	kind	unit	name
 0x582e2c	data	combat_spell_single_target	_k_damage_spells
 0x58434c	data	combat_window	??_7t_normal_battlefield_creator@?%C:\Work\game\combat_window.cpp956028317@@6B@
 0x584358	data	-	??_7t_battlefield_creator@@6B@
+0x584364	data	combat_window	??_7t_remote_battlefield_creator@?%C:\Work\game\combat_window.cpp956028317@@6B@
 0x584370	data	combat_window	??_7t_surrender_request_listener@?%C:\Work\game\combat_window.cpp956028317@@6B@
 0x58437c	data	-	??_7t_combat_window@@6Bt_network_message_processor@@@
+0x584388	data	-	??_7t_combat_window@@6Bt_window@@@
 0x5843f4	data	combat_window	??_7t_cast_once_visitor@?%C:\Work\game\combat_window.cpp956028317@@6B@
 0x584614	data	-	??_7t_creature@@6Bt_has_defense@@@
 0x584624	data	-	??_7t_creature@@6Bt_abstract_creature@@@

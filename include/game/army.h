@@ -20,7 +20,7 @@ class t_respawn_point;
 // What the scripts of an army can react to.
 enum t_army_scriptable_event
 {
-	k_army_event_0, // is not known yet
+	k_army_event_0, // both armies, before they fight
 	k_army_event_defeated,
 	k_army_event_victorious,
 
@@ -158,8 +158,9 @@ public:
 		m_sleeping = sleeping;
 	}
 	void take_events(t_events& events);
+	// The origin is where the army came from.
 	void touch_armies(t_army* army, t_adv_map_point const& point, t_direction direction, t_adventure_frame* frame,
-	                  t_adv_map_point const& unknown);
+	                  t_adv_map_point const& origin);
 	void trigger_events(); // of the objects on the cell of the army
 
 protected:

@@ -546,11 +546,7 @@ inline bool t_quest_site::read_from_map_impl(std::streambuf& stream, t_progress_
 		return false;
 	if (version < 1)
 		return true;
-	if (!read_string16(stream, m_completion_question))
-		return false;
-	if (version >= 2 && !read_completion_script_from_map(stream))
-		return false;
-	return true;
+	return read_string16(stream, m_completion_question) && (version < 2 || read_completion_script_from_map(stream));
 }
 
 inline bool t_quest_site::write_impl(std::streambuf& stream) const

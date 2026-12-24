@@ -1944,6 +1944,8 @@ rva	kind	unit	name
 0x58ee94	data	-	??_7t_quest_log_window@@6Bt_adventure_frame_listener@@@
 0x58ef7c	data	-	??_7t_quest_origin_site@@6Bt_adv_object_map_info@@@
 0x58efbc	data	-	??_7t_quest_origin_site@@6B@
+0x58f170	data	-	??_8t_quest_origin_site@@7Bt_adventure_object@@@
+0x58f17c	data	-	??_8t_quest_origin_site@@7Bt_abstract_stationary_adv_object@@@
 0x58f1f4	data	-	??_7t_quest_site@@6Bt_adv_object_map_info@@@
 0x58f234	data	-	??_7t_quest_site@@6B@
 0x58f380	data	-	??_8t_quest_site@@7Bt_adventure_object@@@

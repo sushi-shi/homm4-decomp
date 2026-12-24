@@ -9,6 +9,7 @@
 #include "abstract_script_action.h"
 #include "abstract_town.h"
 #include "adv_actor_model_cache.h"
+#include <iostream>
 #include "adventure_ai.h"
 #include "adventure_frame.h"
 #include "adventure_map.h"
@@ -56,6 +57,10 @@ DATA(0x00abaeb0)
 static t_level_map_point_2d const k_nowhere(-1, -1, -1);
 DATA(0x00abaea0)
 static t_level_map_point_2d const k_not_read(-2, -3, -4); // the town of the hero is known already
+
+// For the choice of a skill, while a player at another computer chooses.
+DATA(0x00abae88)
+static t_external_string const k_waiting_for_remote_player("waiting_for_remote_player");
 
 // By the mastery of the skill, from none.
 DATA(0x00988f70)
@@ -291,6 +296,15 @@ std::vector<t_skill> t_hero::get_skills() const
 			result.push_back(t_skill(t_skill_type(i), m_skills[i]));
 	}
 	return result;
+}
+
+VA(0x00729c00, 0x113)
+t_cached_ptr<t_sound> t_hero::get_sound(t_adv_actor_action_id)
+{
+	DATA(0x00abae78)
+	static t_sound_cache sound("hero horse.walk");
+
+	return sound.get();
 }
 
 VA(0x00729d30, 0xf2)
@@ -685,6 +699,11 @@ bool t_hero::update_class(t_player* player)
 	}
 	return true;
 }
+
+DATA(0x00abae50)
+static t_external_string const k_max_level_reached("hero_max_level_reached.misc");
+DATA(0x00abae38)
+static t_external_string const k_max_level_reached_title("hero_max_level_reached_title.misc");
 
 VA(0x0072bc80, 0x18)
 void t_hero::check_level(t_adventure_map const& map, t_adventure_frame* frame, t_player* player)

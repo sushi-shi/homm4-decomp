@@ -314,7 +314,10 @@ rva	kind	unit	name
 0x6af150	data	creature	_k_tile_size
 0x6af158	data	creature	_s_initializer
 0x6afc78	data	creature_array	_k_tile_size
-0x6bae50	data	-	?k_max_level_reached@@3Vt_external_string@@B
+0x6baebc	data	hero	__Wios_init
+0x6baebd	data	hero	__Ios_init
+0x6baebe	data	hero	_s_initializer
+0x6baec0	data	hero	_k_tile_size
 0x6baec8	data	-	?_Nilrefs@?$_Tree@HHU_Kfn@?$set@HU?$less@H@std@@V?$allocator@H@2@@std@@U?$less@H@3@V?$allocator@H@3@@std@@1IA
 0x6baecc	data	-	?_Nil@?$_Tree@HHU_Kfn@?$set@HU?$less@H@std@@V?$allocator@H@2@@std@@U?$less@H@3@V?$allocator@H@3@@std@@1PAU_Node@12@A
 0x6baed0	data	-	?_Nilrefs@?$_Tree@HU?$pair@$$CBHUt_university_diploma@@@std@@U_Kfn@?$map@HUt_university_diploma@@U?$less@H@std@@V?$allocator@Ut_university_diploma@@@3@@2@U?$less@H@2@V?$allocator@Ut_university_diploma@@@2@@std@@1IA

@@ -817,3 +817,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "font"
 source = "src/game/font.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "standard_fonts"
+source = "src/game/standard_fonts.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

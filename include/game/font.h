@@ -90,4 +90,9 @@ protected:
 	t_font_bitmap* m_characters;
 };
 
+inline bool read(std::streambuf& stream, t_font& font)
+{
+	return font.read(stream);
+}
+
 #endif

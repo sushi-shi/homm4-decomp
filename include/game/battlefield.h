@@ -149,6 +149,7 @@ public:
 	t_mouse_window*                     get_spell_cannot_cast_cursor() const;
 	t_mouse_window*                     get_spell_cursor() const;
 	void                                select_target(t_combat_creature* target);
+	void                                select_targets(t_combat_creature_list const& targets);
 	void                                add_action(t_handler action, bool unknown);
 	void                                add_damage_text(t_combat_creature const& creature, int damage, int losses);
 	void                                add_text(t_abstract_combat_object& object, std::string const& text, t_pixel_24 const& color,
@@ -206,6 +207,15 @@ public:
 	t_combat_escape_data const&         get_escape_data() const
 	{
 		return *m_escape_data;
+	}
+	// Whether a spell for the cells around one can begin there. The position may change to that of the creature under the mouse.
+	bool                                get_area_range_target(t_combat_creature* creature, t_map_point_2d& position, int radius) const;
+	t_map_point_3d                      get_cell_center(t_map_point_2d const& position) const
+	{
+		t_map_point_3d result(::get_cell_center(position), 0);
+
+		result.height = compute_terrain_height(result);
+		return result;
 	}
 	t_abstract_grail_data_source const& get_grail_data(bool defender) const;
 	std::string                         get_help_text() const
@@ -266,6 +276,7 @@ public:
 	{
 		return m_is_sea_battle;
 	}
+	bool                                is_in_castle(t_map_point_2d const& position) const;
 	bool                                is_valid(t_map_point_2d const& position) const
 	{
 		return m_map.is_valid(position);
@@ -295,9 +306,13 @@ public:
 	{
 		return m_objects.end();
 	}
+	bool                                off_map(int size, t_map_point_2d const& position) const;
+	bool                                off_map(t_combat_object_base const& object, t_map_point_2d const& position) const;
 	void                                place_object(t_counted_ptr<t_abstract_combat_object> object, t_map_point_3d const& position);
 	void                                place_object(t_counted_ptr<t_abstract_combat_object> object, t_map_point_2d const& position);
 	void                                preload(t_combat_actor& actor, t_combat_actor_action_id action, t_direction direction);
+	void                                preload_flinch(t_combat_creature& creature);
+	void                                preload_flinch(t_combat_creature& creature, t_direction direction);
 	void                                remove(t_combat_creature* creature);
 	void                                launch_missile(t_missile_type type, t_combat_creature& creature, t_map_point_3d const& start,
 	                                                   t_map_point_3d const& end,

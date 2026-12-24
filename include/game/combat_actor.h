@@ -93,4 +93,17 @@ protected:
 	bool                                    m_is_shadow_enabled;
 };
 
+// One that lives only for a short time: it does not go into a saved game.
+class t_unsaved_combat_actor : public t_combat_actor
+{
+public:
+	t_unsaved_combat_actor(t_battlefield* battlefield, t_cached_ptr<t_combat_actor_model> model, t_combat_actor_action_id action,
+	                       t_direction direction)
+		: t_combat_actor(battlefield, model, action, direction)
+	{
+	}
+
+	virtual t_combat_object_type get_object_type() const;
+};
+
 #endif

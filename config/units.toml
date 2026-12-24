@@ -1964,3 +1964,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "dialog_high_score"
 source = "src/game/dialog_high_score.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "fireball"
+source = "src/game/fireball.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

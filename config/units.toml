@@ -2160,3 +2160,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "carryover_data"
 source = "src/game/carryover_data.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_object_strings"
+source = "src/game/adv_object_strings.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

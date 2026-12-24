@@ -64,11 +64,6 @@ impl Fields {
         self.number(&format!("{label}.y"), point.y);
     }
 
-    fn rect(&mut self, label: &str, rect: Rect) {
-        self.point(label, Point { x: rect.left, y: rect.top });
-        self.point(&format!("{label}.end"), Point { x: rect.right, y: rect.bottom });
-    }
-
     fn palette(&mut self, palette: Palette<'_>) {
         let colors: Vec<u8> = (0..=u8::MAX).take(palette.len()).flat_map(|index| bytes(palette.color(index))).collect();
         self.number("colors", palette.len());

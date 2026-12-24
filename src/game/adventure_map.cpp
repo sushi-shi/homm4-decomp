@@ -1830,7 +1830,7 @@ bool t_adventure_map::check_player_passwords(t_network_player_map const* players
 			t_counted_ptr<t_network_message> message = new t_network_message(k_message_enter_password);
 
 			put<char>(*message, color);
-			if (!get_network_manager()->send(players->get_network_id(color), message, false, false))
+			if (!get_network_manager()->send(players->get_network_id(color), message, false, true))
 			{
 				ok_dialog(k_text_communications_failure, true, "", false);
 				throw t_read_failure_no_message();
@@ -2760,7 +2760,7 @@ void t_adventure_map::display_path(t_adventure_path const& path, int movement)
 			next_direction = direction = k_direction_count;
 		else
 			next_direction = path[count - 1].direction;
-		if (point.unknown_2c > movement)
+		if (point.move_cost > movement)
 			color = k_path_arrow_red;
 		else
 			color = get_adv_tile(point).is_dangerous(point.on_bridge) ? k_path_arrow_yellow : k_path_arrow_green;

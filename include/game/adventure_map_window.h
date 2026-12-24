@@ -7,6 +7,7 @@
 #define ADVENTURE_MAP_WINDOW_H
 
 #include "abstract_tile.h"
+#include "adv_map_point.h"
 #include "bitmap_cursor.h"
 #include "cached_ptr.h"
 #include "counted_ptr.h"

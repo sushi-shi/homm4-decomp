@@ -18,6 +18,10 @@ class t_abstract_adventure_tile_vertex : public t_abstract_tile_vertex
 class t_abstract_adventure_tile : public t_abstract_tile
 {
 public:
+	t_abstract_adventure_tile()
+	{
+	}
+
 	bool is_land() const;
 	int  get_intersecting_object_count() const
 	{

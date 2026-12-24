@@ -14,6 +14,7 @@
 #include "text_window.h"
 #include "va.h"
 
+// Not exact: the original builds the rectangle in place in both cases, and calls remove_reference for the window.
 VA(0x008c8f00, 0x30c)
 t_turn_duration_timer::t_turn_duration_timer(t_adventure_frame* frame)
 	: t_idle_processor(0, 250), m_frame(frame), m_seconds(0), m_suspend_count(0)
@@ -65,7 +66,11 @@ void t_turn_duration_timer::suspend(bool is_suspended)
 	if (is_suspended)
 	{
 		if (m_suspend_count++ == 0 && m_map != 0)
-			m_map->add_turn_time(m_last_time - get_time());
+		{
+			unsigned long time = get_time();
+
+			m_map->add_turn_time(m_last_time - time);
+		}
 	}
 	else if (m_suspend_count > 0)
 	{

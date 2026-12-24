@@ -89,6 +89,20 @@ t_combat_creature::t_combat_creature(t_battlefield& battlefield)
 	initialize();
 }
 
+// Takes over the spells that work on the stack; only the guardian angel stays there.
+void t_combat_creature::transfer_spells(t_creature_stack* stack)
+{
+	for (t_spell spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
+	{
+		if (spell_is(spell, k_spell_property_combat, true) && stack->is_spell_active(spell))
+		{
+			set_spell(spell, t_combat_action_message(), get_spell_power(spell, -1), k_spell_source_cast);
+			if (spell != k_spell_guardian_angel)
+				stack->set_spell(spell, false);
+		}
+	}
+}
+
 VA(0x005eb4a0, 0x73d)
 t_combat_creature::t_combat_creature(t_battlefield& battlefield, t_creature_stack* stack, int place, t_creature_array const* army,
                                      double scale, bool defender)
@@ -99,16 +113,7 @@ t_combat_creature::t_combat_creature(t_battlefield& battlefield, t_creature_stac
 	m_wounds = stack->get_wounds();
 	m_defense_skill_bonus[0] = stack->get_defense_bonus(false);
 	m_defense_skill_bonus[1] = stack->get_defense_bonus(true);
-
-	for (t_spell spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
-	{
-		if (spell_is(spell, k_spell_property_combat, true) && stack->is_spell_active(spell))
-		{
-			set_spell(spell, t_combat_action_message(), get_spell_power(spell, -1), k_spell_source_cast);
-			if (spell != k_spell_guardian_angel)
-				stack->set_spell(spell, false);
-		}
-	}
+	transfer_spells(stack);
 	m_creature_id = m_battlefield.get_new_battlefield_id();
 	m_morale = stack->get_morale();
 	if (army != 0)
@@ -144,7 +149,7 @@ t_combat_creature::t_combat_creature(t_battlefield& battlefield, t_creature_stac
 	}
 	else
 	{
-		for (spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
+		for (t_spell spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 		{
 			if (!is_single_target(spell))
 				continue;
@@ -173,7 +178,10 @@ t_combat_creature::t_combat_creature(t_battlefield& battlefield, t_creature_stac
 		set_current_action(k_combat_actor_action_base_frame, 0);
 	else
 		set_current_action(k_combat_actor_action_wait, 0);
-	set_current_direction(defender ? k_direction_southwest : k_direction_northeast);
+	if (defender)
+		set_current_direction(k_direction_southwest);
+	else
+		set_current_direction(k_direction_northeast);
 	label = new t_combat_label(*this, color, scale);
 	m_morale_roll = m_battlefield.get_random(0, m_creature_id, k_combat_random_morale) % 10;
 	m_got_good_morale = false;

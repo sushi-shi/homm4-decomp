@@ -9,9 +9,14 @@
 #include "adventure_object.h"
 #include "army.h"
 #include "artifact_properties.h"
+#include "creature.h"
+#include "direction.h"
 #include "enum_operators.h"
+#include "hero.h"
+#include "hero_carryover_data.h"
 #include "hero_portrait.h"
 #include "map_header.h"
+#include "map_rect_2d.h"
 #include "object_registration.h"
 #include "owned_adv_object.h"
 #include "owned_array.h"
@@ -21,6 +26,7 @@
 #include "spell_properties.h"
 #include "streambuf_operators.h"
 #include "town_list.h"
+#include "visibility_point.h"
 #include "va.h"
 
 namespace
@@ -97,7 +103,264 @@ namespace
 		value = !is_cut(artifact) && allowed_by_default(artifact);
 	}
 
-	void distribute_artifacts(t_carryover_data& carryover_data, t_adventure_map& map, bool to_all_players);
+	typedef t_vector_set<t_map_point_2d>     t_map_point_set;
+	typedef t_vector_set<t_visibility_point> t_visibility_point_set;
+
+	// The points whose visibility differs from that on the map.
+	VA(0x004cad20, 0x167)
+	t_map_point_set build_visibility_difference_set(t_adventure_map const& map, int player_number, int level,
+	                                                t_visibility_point_set const& points)
+	{
+		t_map_point_set                        result;
+		t_visibility_point_set::const_iterator end = points.end();
+		t_visibility_point_set::const_iterator i = points.begin();
+
+		for (; i != end; i++)
+		{
+			assert(map.is_valid(*i));
+
+			t_adventure_tile const& tile = map.get_adv_tile(t_level_map_point_2d(*i, level));
+			t_tile_visibility       old_visibility = tile.get_visibility(player_number);
+
+			if (i->get_visibility() != old_visibility)
+				result.insert(*i);
+		}
+		return result;
+	}
+
+	// The points and all cells next to them.
+	VA(0x004cae90, 0x194)
+	t_map_point_set build_transition_test_set(t_adventure_map const& map, t_map_point_set const& points)
+	{
+		t_map_point_set                 result = points;
+		t_map_point_set::const_iterator end = points.end();
+		t_map_point_set::const_iterator i = points.begin();
+
+		for (; i != end; i++)
+		{
+			assert(map.is_valid(*i));
+			for (t_direction direction = t_direction(0); direction < k_direction_count; enum_incr(direction))
+			{
+				t_map_point_2d neighbor = *i + get_direction_offset(direction);
+
+				if (map.is_valid(neighbor))
+					result.insert(neighbor);
+			}
+		}
+		return result;
+	}
+
+	// Those that a creature dwelling on the water, and an army there, may be replaced by.
+	VA(0x004cb030, 0x78)
+	std::bitset<k_creature_count> const& get_respawn_as_water_creature()
+	{
+		static std::bitset<k_creature_count> result;
+		static bool                          is_initialized = false;
+
+		if (!is_initialized)
+		{
+			is_initialized = true;
+			result.reset();
+			result.set(k_creature_sea_monster);
+			result.set(k_creature_pirate);
+			result.set(k_creature_water_elemental);
+			result.set(k_creature_mermaid);
+		}
+		return result;
+	}
+
+	std::bitset<k_creature_count> const& get_respawn_as_land_creature()
+	{
+		static std::bitset<k_creature_count> result;
+		static bool                          is_initialized = false;
+
+		if (!is_initialized)
+		{
+			is_initialized = true;
+			result = ~get_respawn_as_water_creature();
+			result.set(k_creature_water_elemental);
+		}
+		return result;
+	}
+
+	void add_artifacts_to_carryover_data(t_creature const& creature, t_artifact_set const& allowed,
+	                                     t_player_color color, t_carryover_data& carryover_data)
+	{
+		int count = creature.get_backpack_count();
+
+		for (int i = 0; i < count; i++)
+		{
+			t_artifact const& artifact = creature.get_backpack_slot(i);
+
+			if (allowed[artifact.get_icon()])
+				carryover_data.add(artifact, color);
+		}
+	}
+
+	// Leaves the hero only with the artifacts that go on to the next map.
+	VA(0x004cb0d0, 0x297)
+	void strip_extra_artifacts(t_hero_carryover_data& hero, t_artifact_set const& allowed)
+	{
+		for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_count; enum_incr(slot))
+		{
+			t_artifact_type artifact = hero.get_artifact(slot).get_icon();
+
+			if (artifact >= 0 && !allowed[artifact])
+				hero.set_artifact(slot, t_artifact());
+		}
+
+		std::vector<t_artifact> new_backpack;
+
+		if (allowed.any())
+		{
+			std::vector<t_artifact> const&          backpack = hero.get_backpack();
+			std::vector<t_artifact>::const_iterator end = backpack.end();
+			std::vector<t_artifact>::const_iterator i = backpack.begin();
+
+			for (; i != end; i++)
+			{
+				t_artifact const& artifact = *i;
+
+				if (allowed[artifact.get_icon()])
+					new_backpack.push_back(artifact);
+			}
+		}
+		hero.set_backpack(new_backpack);
+	}
+
+	void give_artifacts(t_creature_stack& stack, std::vector<t_carryover_artifact> const& artifacts, bool by_color,
+	                    t_player_color color)
+	{
+		std::vector<t_carryover_artifact>::const_iterator end = artifacts.end();
+		std::vector<t_carryover_artifact>::const_iterator i = artifacts.begin();
+
+		for (; i != end; i++)
+		{
+			if (!by_color || i->get_player_color() == color)
+				stack.add(*i, true);
+		}
+	}
+
+	int compute_power(t_hero const& hero)
+	{
+		int power = 0;
+
+		for (t_skill_type skill = t_skill_type(0); skill < k_skill_type_count; enum_incr(skill))
+			power += hero.get_skill(skill) + 1;
+		return power;
+	}
+
+	typedef t_vector_set<t_creature_stack*> t_creature_stack_set;
+
+	// The stacks of the player, and its heroes in the prisons of the towns.
+	VA(0x004cb4e0, 0x19c)
+	t_creature_stack_set build_creature_stack_set(t_adventure_map const& map, int player_number)
+	{
+		assert(player_number >= 0 && player_number < map.get_player_count());
+
+		t_creature_stack_set result;
+
+		map.get_player(player_number).build_creature_stack_set().swap(result);
+
+		std::list<t_counted_ptr<t_town> >::const_iterator town = map.get_towns_begin();
+		std::list<t_counted_ptr<t_town> >::const_iterator towns_end = map.get_towns_end();
+
+		for (; town != towns_end; ++town)
+		{
+			std::vector<t_town_prisoner> const&          prisoners = (*town)->get_prisoner_list();
+			std::vector<t_town_prisoner>::const_iterator end = prisoners.end();
+			std::vector<t_town_prisoner>::const_iterator prisoner = prisoners.begin();
+
+			for (; prisoner != end; prisoner++)
+			{
+				if (prisoner->player_number == player_number)
+					result.insert(prisoner->hero);
+			}
+		}
+		return result;
+	}
+
+	// Gives the artifacts of the map before to the best hero of each player, or to its best creatures.
+	//
+	// by_color: each player gets those that its color had. Else the first human player gets all.
+	VA(0x004cb680, 0x2f6)
+	void distribute_artifacts(t_carryover_data& carryover_data, t_adventure_map& map, bool by_color)
+	{
+		t_artifact_set const& allowed = map.get_carry_in_artifacts();
+
+		carryover_data.take_artifacts_from_heroes(allowed);
+
+		std::vector<t_carryover_artifact> artifacts = carryover_data.retrieve_artifacts(allowed);
+
+		if (artifacts.empty())
+			return;
+
+		bool is_done = false;
+
+		for (int player_number = 0; player_number < map.get_player_count(); player_number++)
+		{
+			if (!by_color && is_done)
+				break;
+
+			t_player& player = map.get_player(player_number);
+
+			if (!by_color && player.is_computer())
+				continue;
+			is_done = true;
+
+			t_creature_stack_set stacks = build_creature_stack_set(map, player_number);
+
+			if (stacks.empty())
+				continue;
+
+			t_hero*                              best_hero = 0;
+			int                                  best_power = 0;
+			t_creature_stack_set::const_iterator end = stacks.end();
+			t_creature_stack_set::const_iterator stack = stacks.begin();
+
+			for (; stack != end; stack++)
+			{
+				t_hero* hero = (*stack)->get_hero();
+
+				if (hero == 0)
+					continue;
+
+				int power = compute_power(*hero);
+
+				if (best_hero == 0 || power > best_power)
+				{
+					best_hero = hero;
+					best_power = power;
+				}
+			}
+			if (best_hero != 0)
+			{
+				give_artifacts(*best_hero, artifacts, by_color, player.get_color());
+				continue;
+			}
+
+			t_creature_stack* best_creature = 0;
+			int               best_value = 0;
+
+			for (stack = stacks.begin(); stack != end; stack++)
+			{
+				t_creature* creature = (*stack)->get_creature();
+
+				if (creature == 0)
+					continue;
+
+				int value = creature->get_experience_value(-1);
+
+				if (best_creature == 0 || value > best_value)
+				{
+					best_creature = creature;
+					best_value = value;
+				}
+			}
+			if (best_creature != 0)
+				give_artifacts(*best_creature, artifacts, by_color, player.get_color());
+		}
+	}
 
 	void mark_cell_as_impassable(t_adventure_map& map, t_adv_map_point point, t_adventure_tile& tile)
 	{
@@ -141,6 +404,23 @@ namespace
 			}
 		}
 	}
+}
+
+VA(0x004cbb90, 0x7a)
+t_map_rect_2d get_visibility_rect(t_map_point_2d const& point, int size, int map_size)
+{
+	int top = (point.row - 2 * size) / 2;
+	int left = (point.column - 2 * size) / 2;
+	int bottom = (point.row + 2 * size + 1) / 2 + 1;
+	int right = (point.column + 2 * size + 1) / 2 + 1;
+
+	t_map_rect_2d result;
+
+	result.right = right < map_size ? right : map_size;
+	result.bottom = bottom < map_size ? bottom : map_size;
+	result.left = left > 0 ? left : 0;
+	result.top = top > 0 ? top : 0;
+	return result;
 }
 
 namespace
@@ -470,13 +750,13 @@ bool t_adventure_map::read_carryover_artifacts_from_map(std::streambuf& stream, 
 {
 	if (header.version >= 22)
 	{
-		if (!m_carryover_artifacts.read(stream, false) || !m_unknown_b0.read(stream, false))
+		if (!m_carry_in_artifacts.read(stream, false) || !m_carry_out_artifacts.read(stream, false))
 			return false;
 	}
 	else
 	{
-		m_carryover_artifacts.reset();
-		m_unknown_b0.reset();
+		m_carry_in_artifacts.reset();
+		m_carry_out_artifacts.reset();
 	}
 	return true;
 }
@@ -522,15 +802,13 @@ void t_adventure_map::read_tile(std::streambuf& stream, t_adventure_tile& tile, 
 	tile.read(stream, get_tile_version_from_map_version(header.version));
 }
 
-// Evidence: 98.22%. Every statement agrees; only the budget for copying the destructors at the last return is about 40 too
-// high, so ours copies list::erase and one string::_Tidy more. The debug build has nine more bytes before the first ++object
-// of the loop that places the objects, which nothing in the release build explains. With a constructor of t_adv_map_point that
-// costs more than 40 all calls agree, but its copy of the point is then in the wrong order.
-//
-// The block around the list "waiting" stands in the debug build too: the list is destroyed there before the objects are placed.
+// Evidence: in both builds the list "waiting" is destroyed before the objects are placed. A block that ends there, or a
+// function of its own, would explain it. The debug map has no such function, so the list stands here in the plain form
+// and is destroyed at the end. The debug build also has nine more bytes, the length of one x++, before the first ++object of
+// the loop that places the objects. With a block all statements agree (98.24%).
 VA(0x004d12d0, 0xca8)
 bool t_adventure_map::read_from_map(std::streambuf& stream, t_campaign_file_ref const& campaign, int map_number,
-                                    bool unknown_399, bool unknown_398, t_progress_handler* handler,
+                                    bool is_multi_scenario, bool can_choose_position, t_progress_handler* handler,
                                     t_player_setup const* setups, t_difficulty difficulty, int unknown_9f8,
                                     t_counted_ptr<t_carryover_data> carryover_data, bool guards_can_move,
                                     bool unknown_618)
@@ -547,16 +825,16 @@ bool t_adventure_map::read_from_map(std::streambuf& stream, t_campaign_file_ref 
 	initialize(header.size, header.level_count, header.unknown_30, difficulty, unknown_9f8, header.expansion);
 	m_victory_condition = header.victory_condition;
 	m_loss_condition = header.loss_condition;
-	m_old_carryover_data = carryover_data;
-	if (m_old_carryover_data != 0)
+	m_carry_in_data = carryover_data;
+	if (m_carry_in_data != 0)
 	{
-		m_carryover_data = new t_carryover_data(*m_old_carryover_data);
-		if (unknown_399 && unknown_398)
-			m_carryover_data->distribute_human_heroes();
+		m_carry_out_data = new t_carryover_data(*m_carry_in_data);
+		if (is_multi_scenario && can_choose_position)
+			m_carry_out_data->distribute_human_heroes();
 	}
 	else
-		m_carryover_data = 0;
-	m_is_reading_map = true;
+		m_carry_out_data = 0;
+	m_is_carry_out_data_stored = true;
 	if (!set_players(header, setups) || !read_timed_events_from_map(stream, header)
 	    || !read_triggerable_events_from_map(stream, header) || !read_continuous_events_from_map(stream, header)
 	    || !read_placed_events_from_map(stream, header) || !read_obelisk_data_from_map(stream, header)
@@ -575,8 +853,8 @@ bool t_adventure_map::read_from_map(std::streambuf& stream, t_campaign_file_ref 
 
 	m_campaign = campaign;
 	m_map_number = map_number;
-	m_unknown_399 = unknown_399;
-	m_unknown_398 = unknown_398;
+	m_is_multi_scenario = is_multi_scenario;
+	m_can_choose_position = can_choose_position;
 	m_unknown_36c = header.unknown_30;
 	m_day = 0;
 	set_map_name(header.name);
@@ -605,35 +883,33 @@ bool t_adventure_map::read_from_map(std::streambuf& stream, t_campaign_file_ref 
 
 	t_object_position_list::iterator end = objects.end();
 	t_object_position_list::iterator object;
+	std::list<t_adventure_object*>   waiting;
 
+	for (object = objects.begin(); object != end; ++object)
 	{
-		std::list<t_adventure_object*> waiting;
-
-		for (object = objects.begin(); object != end; ++object)
-		{
-			if (object->object->preplacement(*this, 0))
-				waiting.push_back(object->object.get());
-		}
-
-		int pass = 1;
-
-		while (!waiting.empty())
-		{
-			std::list<t_adventure_object*>::iterator current = waiting.begin();
-			std::list<t_adventure_object*>::iterator waiting_end = waiting.end();
-
-			while (current != waiting_end)
-			{
-				t_adventure_object* waiting_object = *current;
-
-				if (!waiting_object->preplacement(*this, pass))
-					current = waiting.erase(current);
-				else
-					++current;
-			}
-			pass++;
-		}
+		if (object->object->preplacement(*this, 0))
+			waiting.push_back(object->object.get());
 	}
+
+	int pass = 1;
+
+	while (!waiting.empty())
+	{
+		std::list<t_adventure_object*>::iterator current = waiting.begin();
+		std::list<t_adventure_object*>::iterator waiting_end = waiting.end();
+
+		while (current != waiting_end)
+		{
+			t_adventure_object* waiting_object = *current;
+
+			if (!waiting_object->preplacement(*this, pass))
+				current = waiting.erase(current);
+			else
+				++current;
+		}
+		pass++;
+	}
+
 	for (object = objects.begin(); object != end; ++object)
 		object->object->place(*this, t_adv_map_point(object->position, false));
 
@@ -675,9 +951,9 @@ bool t_adventure_map::read_from_map(std::streambuf& stream, t_campaign_file_ref 
 	choose_next_month_creature();
 	start_event_record();
 	t_adv_subterranean_gate::calculate_pairs(this);
-	if (m_carryover_data != 0)
-		distribute_artifacts(*m_carryover_data, *this, unknown_399 && unknown_398);
-	m_is_reading_map = false;
+	if (m_carry_out_data != 0)
+		distribute_artifacts(*m_carry_out_data, *this, is_multi_scenario && can_choose_position);
+	m_is_carry_out_data_stored = false;
 	return true;
 }
 
@@ -693,4 +969,78 @@ VA(0x004e4c90, 0x8)
 void t_adventure_map::stop_event_record()
 {
 	m_is_recording_events = false;
+}
+
+VA(0x004e5430, 0x33)
+t_counted_ptr<t_carryover_data> t_adventure_map::build_carry_out_data()
+{
+	if (!m_is_carry_out_data_stored)
+		store_carry_out_data();
+	return m_carry_out_data;
+}
+
+// Takes from all players the heroes and artifacts that go on to the next map of the campaign.
+VA(0x004e5470, 0x405)
+void t_adventure_map::store_carry_out_data()
+{
+	if (m_carry_out_data == 0)
+		m_carry_out_data = new t_carryover_data;
+	m_is_carry_out_data_stored = true;
+
+	bool is_human_found = false;
+
+	for (int player_number = 0; player_number < get_player_count(); player_number++)
+	{
+		t_player& player = get_player(player_number);
+		bool      is_first_human = false;
+
+		if (!player.is_computer())
+		{
+			if (!is_human_found)
+				is_first_human = true;
+			is_human_found = true;
+		}
+
+		t_creature_stack_set                 stacks = build_creature_stack_set(*this, player_number);
+		t_creature_stack_set::const_iterator end = stacks.end();
+		t_creature_stack_set::const_iterator i = stacks.begin();
+
+		for (; i != end; i++)
+		{
+			t_creature_stack& stack = **i;
+
+			if (stack.get_hero() != 0)
+			{
+				t_hero const&                        hero = *stack.get_hero();
+				t_counted_ptr<t_hero_carryover_data> hero_data = new t_hero_carryover_data;
+
+				hero_data->set_player_color(player.get_color());
+				hero.store(*hero_data);
+				strip_extra_artifacts(*hero_data, m_carry_out_artifacts);
+				if (!is_first_human && !m_can_choose_position)
+					m_carry_out_data->add(hero_data, player.get_color());
+				else
+					m_carry_out_data->add_for_human(hero_data);
+			}
+			else if (is_first_human || m_can_choose_position)
+			{
+				t_creature const& creature = *stack.get_creature();
+
+				add_artifacts_to_carryover_data(creature, m_carry_out_artifacts, player.get_color(),
+				                                *m_carry_out_data);
+			}
+		}
+	}
+}
+
+VA(0x004e5990, 0x20)
+t_counted_ptr<t_carryover_data> t_adventure_map::get_carry_in_data()
+{
+	return m_carry_in_data;
+}
+
+VA(0x004e62e0, 0x7)
+int t_adventure_map::get_expansion_version() const
+{
+	return m_expansion;
 }

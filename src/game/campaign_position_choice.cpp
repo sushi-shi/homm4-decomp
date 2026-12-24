@@ -4,12 +4,8 @@
 
 #include "enum_operators.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
-namespace
-{
-	int const k_current_version = 1;
-}
+#include "va.h"
 
 VA(0x005ad520, 0x19b)
 t_campaign_position_choice::t_campaign_position_choice()
@@ -24,31 +20,31 @@ bool t_campaign_position_choice::read(std::streambuf& stream)
 
 	unsigned short version = get<unsigned short>(stream);
 
-	if (version > k_current_version)
+	if (version > 1)
 		return false;
-	is_enabled = get<unsigned char>(stream) != 0;
-	if (!is_enabled)
+	m_is_enabled = get<char>(stream) != 0;
+	if (!m_is_enabled)
 		return true;
-	if (!read_string16(stream, text))
+	if (!read_string16(stream, m_text))
 		return false;
-	count = get<unsigned char>(stream);
-
-	for (t_player_color i = t_player_color(0); i < k_player_color_count; enum_incr(i))
+	m_maximum_count = get<unsigned char>(stream);
+	for (t_player_color color = k_player_red; color < k_player_color_count; enum_incr(color))
 	{
-		positions[i].clear_text();
-		positions[i].can_be_chosen = get<unsigned char>(stream) != 0;
-		if (!positions[i].can_be_chosen)
-			continue;
-		positions[i].portrait = get<int>(stream);
-		if (version >= 1)
+		clear_custom_text(color);
+		m_positions[color].is_enabled = get<char>(stream) != 0;
+		if (m_positions[color].is_enabled)
 		{
-			positions[i].has_own_text = get<unsigned char>(stream) != 0;
-			if (positions[i].has_own_text)
+			m_positions[color].portrait = get<int>(stream);
+			if (version >= 1)
 			{
-				if (!read_string16(stream, positions[i].biography))
-					return false;
-				if (!read_string16(stream, positions[i].name))
-					return false;
+				m_positions[color].has_custom_text = get<char>(stream) != 0;
+				if (m_positions[color].has_custom_text)
+				{
+					if (!read_string16(stream, m_positions[color].name))
+						return false;
+					if (!read_string16(stream, m_positions[color].biography))
+						return false;
+				}
 			}
 		}
 	}
@@ -58,13 +54,20 @@ bool t_campaign_position_choice::read(std::streambuf& stream)
 VA(0x005ad9e0, 0x195)
 void t_campaign_position_choice::clear()
 {
-	is_enabled = false;
-	text.erase();
-	count = 1;
-	for (t_player_color i = t_player_color(0); i < k_player_color_count; enum_incr(i))
+	m_is_enabled = false;
+	m_text.erase();
+	m_maximum_count = 1;
+	for (t_player_color color = k_player_red; color < k_player_color_count; enum_incr(color))
 	{
-		positions[i].can_be_chosen = false;
-		positions[i].portrait = -1;
-		positions[i].clear_text();
+		m_positions[color].is_enabled = false;
+		m_positions[color].portrait = -1;
+		clear_custom_text(color);
 	}
+}
+
+void t_campaign_position_choice::clear_custom_text(t_player_color color)
+{
+	m_positions[color].has_custom_text = false;
+	m_positions[color].name = "";
+	m_positions[color].biography = "";
 }

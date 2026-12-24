@@ -191,7 +191,10 @@ public:
 	// Finds a cell next to the object where the army can stand; the handler may rule out cells.
 	bool find_adjacent_space(t_adv_map_point& result, t_creature_array const& army,
 	                         t_handler_2<t_adv_map_point const&, bool&> filter) const;
-	bool get_trigger_cell(t_adv_map_point& result) const;
+	// Finds the nearest cell that the army can reach from the object.
+	bool find_nearby_space(t_adv_map_point& result, t_creature_array const& army) const;
+	t_skill_mastery get_information_level() const; // what the local player may know of it; less than 0 for nothing
+	bool            get_trigger_cell(t_adv_map_point& result) const;
 	void mark_visibility(int player_number, t_map_segment_overlay<t_tile_visibility_data>& overlay) const;
 
 protected:

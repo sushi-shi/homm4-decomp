@@ -1,6 +1,15 @@
-// A pointer to data that a cache holds. The cache keeps the data as long as such a pointer exists.
+// A cache: a pointer to data that is made when it is needed, and may leave the memory again when nothing uses it. And a
+// pointer to the data that a cache holds; the cache keeps the data as long as such a pointer exists.
+//
+// t_abstract_cache is what the game passes around; it counts the references to a t_abstract_cache_data. The classes derived
+// from t_abstract_cache_data know how to make the data: they read a file or change the data of another cache.
+//
+// Evidence: the assert of get with the path of this header is in the debug map, and get has the size and the calls of the
+// debug build with it.
 #ifndef CACHED_PTR_H
 #define CACHED_PTR_H
+
+#include <assert.h>
 
 #include "counted_object.h"
 #include "counted_ptr.h"
@@ -8,6 +17,7 @@
 #include "uncopyable.h"
 
 class t_cached_ptr_base;
+class t_progress_handler;
 
 class t_abstract_cache_base : public t_counted_object, private t_uncopyable
 {
@@ -141,5 +151,75 @@ private:
 
 	t_type* m_data;
 };
+
+template <class t_type>
+class t_abstract_cache_data : public t_abstract_cache_base
+{
+public:
+	t_abstract_cache_data()
+	{
+	}
+	virtual ~t_abstract_cache_data()
+	{
+	}
+
+protected:
+	friend class t_abstract_cache<t_type>;
+
+	virtual t_type* do_get(t_progress_handler* handler) = 0;
+};
+
+template <class t_type>
+class t_abstract_cache
+{
+public:
+	t_abstract_cache()
+	{
+	}
+	virtual ~t_abstract_cache()
+	{
+	}
+
+	// The pointer is 0 if the data cannot be made.
+	t_cached_ptr<t_type> get(t_progress_handler* handler = 0) const;
+
+	bool operator==(t_abstract_cache const& other) const
+	{
+		return m_cache == other.m_cache;
+	}
+	bool is_valid() const
+	{
+		return m_cache != 0;
+	}
+
+protected:
+	t_abstract_cache(t_abstract_cache_data<t_type>* cache)
+		: m_cache(cache)
+	{
+	}
+
+	void set(t_abstract_cache_data<t_type>* cache)
+	{
+		m_cache = cache;
+	}
+
+	t_counted_ptr<t_abstract_cache_data<t_type> > m_cache;
+};
+
+template <class t_type>
+t_cached_ptr<t_type> t_abstract_cache<t_type>::get(t_progress_handler* handler) const
+{
+	assert(m_cache != 0);
+	m_cache->m_lock.lock();
+	m_cache->add_reference();
+
+	t_type*                        data = m_cache->do_get(handler);
+	t_abstract_cache_data<t_type>* cache = data != 0 ? m_cache : 0;
+	t_cached_ptr<t_type>           result(data, cache);
+
+	m_cache->remove_reference();
+	m_cache->m_lock.unlock();
+	return result;
+}
 
 #endif

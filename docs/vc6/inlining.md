@@ -29,6 +29,9 @@ inline one.
 - A free call counts as a site. Three small accessors at the end of a function are three more parts to divide by.
 - A call that cannot be a copy (another unit, a pointer, a large function) is no site and changes nothing.
 - More statements in the function itself raise its budget once its cost is above 500.
+- The spelling of an inline function counts. `if (p != 0)` costs 2 more than `if (p)`, and an `assert` costs 2 where it makes no
+  code. A function of a header with the size and calls of the debug build has the right cost, and one that is not equal there is
+  the first to suspect when a budget is wrong.
 
 ## Calls that are never replaced
 

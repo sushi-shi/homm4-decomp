@@ -28,7 +28,7 @@ from the running second pass.
  homm4 vc6 flow             the same for equal ends of blocks and for exits
  homm4 vc6 registers        the same for registers and places in the frame
  homm4 vc6 symbols          text: how many symbols stood in front of the original's units
- homm4 vc6 check            the proof of all this, over every unit with source
+ homm4 vc6 check            the proof of all this, over every unit with source; check.json beside the traces
 ```
 
 - **No tool holds an address.** It asks for a name, and a name without an address stops it. Documents cite names too;
@@ -108,3 +108,5 @@ that of registers and the frame to `homm4.vc6.allocation` and to [registers.md](
 second pass fed with the saved files makes it too, that every counted cost is the recorded one, and that every
 decision and budget of the inline pass, every decision about equal ends and exits, and every register and place in the frame
 is the one that the rules give. As a control it leaves out an option (`-Gy`) once, and then the objects must differ.
+What it finds about a unit is stored beside the traces. A changed source checks its own unit again, a changed rule or
+place every unit; a difference is reported on every run until it is gone. `--fresh` ignores what is stored.

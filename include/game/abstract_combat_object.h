@@ -43,7 +43,17 @@ public:
 	}
 	t_map_rect_2d             get_cell_rect() const;
 	t_combat_footprint const& get_footprint() const;
+	t_map_point_3d            get_footprint_center() const
+	{
+		int half_size = get_half_footprint_size();
+
+		return m_position + t_map_point_2d(half_size, half_size);
+	}
 	t_map_point_2d            get_footprint_center(t_map_point_2d const& position) const;
+	int                       get_half_footprint_size() const // in parts of a cell
+	{
+		return get_footprint_size() << 3;
+	}
 	t_map_point_3d const&     get_position() const // in parts of a cell, 16 for each
 	{
 		return m_position;

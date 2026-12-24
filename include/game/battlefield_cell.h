@@ -8,16 +8,19 @@
 
 #include "terrain_type.h"
 
+class t_stationary_combat_object;
+
 class t_battlefield_cell
 {
 public:
+	t_stationary_combat_object* get_obstacle() const;
 	t_terrain_type get_terrain_type() const
 	{
 		return t_terrain_type(m_terrain_type);
 	}
 	bool has_brush() const
 	{
-		return m_has_brush != 0;
+		return m_has_brush;
 	}
 	bool has_gate() const
 	{
@@ -25,7 +28,7 @@ public:
 	}
 	bool is_quicksand() const
 	{
-		return m_is_quicksand != 0;
+		return m_is_quicksand;
 	}
 
 private:

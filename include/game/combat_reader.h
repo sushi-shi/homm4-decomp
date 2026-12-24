@@ -1,0 +1,67 @@
+// Read and write the objects of a saved combat. An object that several others point to is stored once.
+//
+// Evidence: partial. t_combat_creature::read (0x005F97A0) and write (0x005FA430) show the battlefield and the stream, the debug
+// map names get_battlefield and get_stream.
+#ifndef COMBAT_READER_H
+#define COMBAT_READER_H
+
+#include <streambuf>
+
+class t_abstract_combat_object;
+class t_attackable_obstacle;
+class t_battlefield;
+class t_castle_gate;
+class t_combat_creature;
+class t_combat_label;
+class t_combat_saveable_object;
+class t_compound_object;
+class t_stationary_combat_object;
+
+class t_combat_reader
+{
+public:
+	t_battlefield& get_battlefield()
+	{
+		return m_battlefield;
+	}
+	std::streambuf& get_stream()
+	{
+		return m_stream;
+	}
+	t_abstract_combat_object*   read_abstract_object();
+	t_attackable_obstacle*      read_attackable_obstacle();
+	t_compound_object*          read_compound_object();
+	t_combat_creature*          read_creature();
+	t_castle_gate*              read_gate();
+	t_combat_label*             read_label();
+	t_stationary_combat_object* read_stationary_object();
+
+private:
+	t_combat_saveable_object* read_object();
+
+	int             m_unknown_00;
+	t_battlefield&  m_battlefield;
+	unsigned char   m_unknown_08[0x18 - 8];
+	std::streambuf& m_stream;
+};
+
+class t_combat_writer
+{
+public:
+	t_battlefield const& get_battlefield()
+	{
+		return m_battlefield;
+	}
+	std::streambuf& get_stream()
+	{
+		return m_stream;
+	}
+	bool write(t_combat_saveable_object const* object);
+
+private:
+	t_battlefield const& m_battlefield;
+	unsigned char        m_unknown_04[0x14 - 4]; // the numbers of the objects that are stored already
+	std::streambuf&      m_stream;
+};
+
+#endif

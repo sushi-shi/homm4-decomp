@@ -927,22 +927,22 @@ namespace
 
 	void show(t_campaign_position_choice const& choice)
 	{
-		flag("choice of a position", choice.is_enabled);
-		if (!choice.is_enabled)
+		flag("choice of a position", choice.is_enabled());
+		if (!choice.is_enabled())
 			return;
-		text("question", choice.text);
-		number("positions to choose", choice.count);
+		text("question", choice.get_text());
+		number("positions to choose", choice.get_maximum_count());
 		for (int i = 0; i < k_player_color_count; i++)
 		{
-			t_campaign_position_choice::t_position const& position = choice.positions[i];
+			t_player_color color = t_player_color(i);
 
-			flag("can be chosen", position.can_be_chosen);
-			if (!position.can_be_chosen)
+			flag("can be chosen", choice.is_enabled(color));
+			if (!choice.is_enabled(color))
 				continue;
-			number("portrait", position.portrait);
-			flag("own text", position.has_own_text);
-			text("biography", position.biography);
-			text("hero name", position.name);
+			number("portrait", choice.get_portrait(color));
+			flag("own text", choice.has_custom_text(color));
+			text("biography", choice.get_biography(color));
+			text("hero name", choice.get_name(color));
 		}
 	}
 

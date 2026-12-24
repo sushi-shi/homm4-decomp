@@ -1,7 +1,5 @@
 #include "precompiled.h"
 
-#include <assert.h>
-
 #include "dialog_campaign_selection.h"
 
 #include "adventure_map.h"
@@ -233,28 +231,19 @@ void t_campaign_selection_dialog::create_icons()
 	t_window*             window = new t_bitmap_layer_window(layer, position, this, true);
 }
 
-void t_campaign_selection_dialog::create_text()
-{
-}
-
 DATA(0x00ab8358)
 static t_external_string const k_text_title("title.campaign_selection");
 
-// Evidence: the asserts are inferred. The inline budget of the original shows that the function has 7 to 27 tuples more than
-// the statements that leave code, and an assert of the release build costs 2. The build of October 2002 has none here.
+// Evidence: the build of October 2002 calls create_text at the end, which was empty (0x12 bytes). Complete has no such call:
+// with it the inline budget would leave ~t_cached_ptr<t_font> 57 for remove_reference (cost 59), which the original copies.
 VA(0x00681b20, 0x37c)
 void t_campaign_selection_dialog::initialize()
 {
-	assert(m_version >= 0 && m_version < k_expansion_version_count);
-
 	m_bitmaps = k_bitmaps[m_version].get();
-	assert(m_bitmaps != 0);
 	m_campaign_id = k_standard_campaign_none;
 
 	t_screen_point        position(0, 0);
 	t_bitmap_layer const* layer = m_bitmaps->find("background");
-
-	assert(layer != 0);
 
 	t_screen_rect rect = layer->get_rect();
 
@@ -265,7 +254,6 @@ void t_campaign_selection_dialog::initialize()
 	set_drop_shadow(true);
 
 	layer = m_bitmaps->find("title");
-	assert(layer != 0);
 	rect = layer->get_rect();
 
 	t_text_window* text_window
@@ -276,7 +264,6 @@ void t_campaign_selection_dialog::initialize()
 	text_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	create_buttons();
 	create_icons();
-	create_text();
 }
 
 VA(0x00681ea0, 0x26e)
@@ -295,7 +282,7 @@ void t_campaign_selection_dialog::do_campaign_dialog(t_standard_campaign_id id)
 	{
 		m_difficulty = dialog->get_difficulty();
 		m_guards_can_move = dialog->guards_can_move();
-		if (m_file_header->get_position_choice().is_enabled)
+		if (m_file_header->get_position_choice().is_enabled())
 		{
 			if (!do_campaign_position_choice_dialog(m_file_header->get_position_choice(), m_file_header->get_map_header(0),
 			                                        m_player_setups))

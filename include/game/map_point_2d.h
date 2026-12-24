@@ -2,6 +2,8 @@
 #ifndef MAP_POINT_2D_H
 #define MAP_POINT_2D_H
 
+#include <math.h>
+
 struct t_map_point_2d
 {
 	t_map_point_2d()
@@ -149,6 +151,11 @@ inline t_map_point_2d operator>>(t_map_point_2d const& point, int shift)
 inline int distance_squared(t_map_point_2d const& distance)
 {
 	return distance.row * distance.row + distance.column * distance.column;
+}
+
+inline double distance(t_map_point_2d const& offset)
+{
+	return sqrt(double(distance_squared(offset)));
 }
 
 #endif

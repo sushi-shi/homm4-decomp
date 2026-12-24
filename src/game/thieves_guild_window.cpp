@@ -55,8 +55,9 @@ t_thieves_guild_window::t_thieves_guild_window(t_adventure_frame* frame, t_adven
 	layer = m_bitmaps->find("background");
 	new t_bitmap_layer_window(layer, origin, this, true);
 
-	t_screen_rect parent_rect = get_parent()->get_client_rect();
+	t_screen_rect parent_rect;
 
+	parent_rect = get_parent()->get_client_rect();
 	rect = m_bitmaps->get_rect();
 	rect += (parent_rect.size() - rect.size()) / 2;
 	init(rect);
@@ -70,27 +71,27 @@ t_thieves_guild_window::t_thieves_guild_window(t_adventure_frame* frame, t_adven
 	rect = m_bitmaps->find("title")->get_rect();
 	text_window = new t_text_window(get_font(rect.height()), rect, this, "", t_pixel_24(0, 0, 0), false, false);
 	text_window->set_text(k_text_title);
-	text_window->set_justification(k_justify_center);
+	text_window->set_center_horizontal(true);
 
 	rect = m_bitmaps->find("text")->get_rect();
 	text_window = new t_text_window(get_font(18), rect, this, "", t_pixel_24(0, 0, 0), false, false);
 	text_window->set_text(k_text_introduction);
-	text_window->set_justification(k_justify_center);
+	text_window->set_center_horizontal(true);
 
 	rect = m_bitmaps->find("town_text")->get_rect();
 	text_window = new t_text_window(get_font(rect.height()), rect, this, "", t_pixel_24(0, 0, 0), false, false);
 	text_window->set_text(k_text_towns);
-	text_window->set_justification(k_justify_center);
+	text_window->set_center_horizontal(true);
 
 	rect = m_bitmaps->find("army_text")->get_rect();
 	text_window = new t_text_window(get_font(rect.height()), rect, this, "", t_pixel_24(0, 0, 0), false, false);
 	text_window->set_text(k_text_armies);
-	text_window->set_justification(k_justify_center);
+	text_window->set_center_horizontal(true);
 
 	rect = m_bitmaps->find("income_text")->get_rect();
 	text_window = new t_text_window(get_font(rect.height()), rect, this, "", t_pixel_24(0, 0, 0), false, false);
 	text_window->set_text(k_text_income);
-	text_window->set_justification(k_justify_center);
+	text_window->set_center_horizontal(true);
 
 	show_town_bars(map);
 	show_army_bars(map);
@@ -116,6 +117,7 @@ VA(0x00888b30, 0x1072)
 void t_thieves_guild_window::draw_bar(t_window* parent, t_screen_point point, int value, int maximum, t_player_color color,
                                       t_window_list& bars)
 {
+	t_screen_rect         rect;
 	t_bitmap_layer const* black_outline = m_bitmaps->find("black_outline");
 	t_screen_point        black_offset;
 	t_bitmap_layer const* gold_border = m_bitmaps->find("gold_border");
@@ -126,7 +128,6 @@ void t_thieves_guild_window::draw_bar(t_window* parent, t_screen_point point, in
 	t_bitmap_layer const* bar;
 	t_window*             window;
 	t_window*             clip_window;
-	t_screen_rect         rect;
 	int                   bar_height;
 	int                   height;
 
@@ -174,28 +175,33 @@ void t_thieves_guild_window::draw_bar(t_window* parent, t_screen_point point, in
 VA(0x00889bb0, 0x51c)
 void t_thieves_guild_window::show_town_bars(t_adventure_map& map)
 {
-	int player_count = map.get_players().size();
-	int maximum = map.get_town_count();
+	std::vector<t_counted_ptr<t_player> > const& players = map.get_players();
+	int                                          maximum = map.get_town_count();
+	int                                          player_count = players.size();
 
 	if (maximum == 0)
 		return;
 
+	t_screen_point spacing(0, 0);
+	t_screen_point offset(0, 0);
+	t_screen_point point(0, 0);
 	std::string    name;
 	int            bar_width = m_bitmaps->find("red_bar")->get_rect().width();
-	t_screen_point offset =
-		m_bitmaps->find("town_graph")->get_rect().top_left() - m_bitmaps->find("red_bar")->get_rect().top_left();
-	t_screen_point spacing =
-		m_bitmaps->find("green_bar")->get_rect().top_left() - m_bitmaps->find("red_bar")->get_rect().top_left();
-	t_screen_rect  rect = m_bitmaps->find("town_graph")->get_rect();
-	t_screen_point point = rect.top_left();
+	t_screen_rect  rect;
 
-	point.x += rect.width() / 2 - ((player_count - 1) * spacing.x + bar_width) / 2;
+	offset = m_bitmaps->find("town_graph")->get_rect().top_left() - m_bitmaps->find("red_bar")->get_rect().top_left();
+	spacing = m_bitmaps->find("green_bar")->get_rect().top_left() - m_bitmaps->find("red_bar")->get_rect().top_left();
+	rect = m_bitmaps->find("town_graph")->get_rect();
+	point = rect.top_left();
+
+	point.x += rect.width() / 2;
+	point.x -= (spacing.x * (player_count - 1) + bar_width) / 2;
 	point.y -= offset.y;
 	for (int i = 0; i < player_count; i++)
 	{
-		t_town_list*   towns = map.get_player(i).get_towns(); // never used
-		int            town_count = map.get_player(i).get_town_count();
-		t_player_color color = map.get_player(i).get_color();
+		t_town_list*   towns = players[i]->get_towns(); // never used
+		int            town_count = players[i]->get_town_count();
+		t_player_color color = players[i]->get_color();
 
 		name = format_string("%s_bar", k_player_color_keyword[color]);
 		m_bitmaps->find(name);
@@ -206,8 +212,8 @@ void t_thieves_guild_window::show_town_bars(t_adventure_map& map)
 
 static int get_player_total_gold_income(t_player* player, t_adventure_map& map)
 {
-	t_material_array income = player->get_income(map.get_day());
 	int              result = 0;
+	t_material_array income = player->get_income(map.get_day());
 
 	for (int i = 0; i < k_material_count; i++)
 		result += income[i] / k_material_value[i];
@@ -217,30 +223,38 @@ static int get_player_total_gold_income(t_player* player, t_adventure_map& map)
 VA(0x0088a0d0, 0x4eb)
 void t_thieves_guild_window::show_income_bars(t_adventure_map& map)
 {
-	int player_count = map.get_players().size();
-	int maximum = map.get_total_income();
+	std::vector<t_counted_ptr<t_player> > const& players = map.get_players();
+	int                                          player_count = players.size();
+	int                                          maximum = map.get_total_income();
 
 	if (maximum == 0)
 		return;
 
+	t_screen_point spacing;
+	t_screen_point offset(0, 0);
+	t_screen_point point(0, 0);
 	std::string    name;
 	int            bar_width = m_bitmaps->find("red_bar")->get_rect().width();
-	t_screen_point offset =
-		m_bitmaps->find("town_graph")->get_rect().top_left() - m_bitmaps->find("red_bar")->get_rect().top_left();
-	t_screen_point spacing =
-		m_bitmaps->find("green_bar")->get_rect().top_left() - m_bitmaps->find("red_bar")->get_rect().top_left();
-	t_screen_rect  rect = m_bitmaps->find("income_graph")->get_rect();
-	t_screen_point point = rect.top_left();
+	t_screen_rect  rect;
 
-	point.x += rect.width() / 2 - ((player_count - 1) * spacing.x + bar_width) / 2;
+	offset = m_bitmaps->find("town_graph")->get_rect().top_left() - m_bitmaps->find("red_bar")->get_rect().top_left();
+	spacing = m_bitmaps->find("green_bar")->get_rect().top_left() - m_bitmaps->find("red_bar")->get_rect().top_left();
+	rect = m_bitmaps->find("income_graph")->get_rect();
+	point = rect.top_left();
+
+	point.x += rect.width() / 2;
+	point.x -= (spacing.x * (player_count - 1) + bar_width) / 2;
 	point.y -= offset.y;
 	for (int i = 0; i < player_count; i++)
 	{
-		t_player_color color = map.get_player(i).get_color();
+		t_player_color color = players[i]->get_color();
 
 		name = format_string("%s_bar", k_player_color_keyword[color]);
 		m_bitmaps->find(name);
-		draw_bar(this, point, get_player_total_gold_income(&map.get_player(i), map), maximum, color, m_income_bars);
+
+		int income = get_player_total_gold_income(players[i], map);
+
+		draw_bar(this, point, income, maximum, color, m_income_bars);
 		point.x += spacing.x;
 	}
 }
@@ -248,34 +262,45 @@ void t_thieves_guild_window::show_income_bars(t_adventure_map& map)
 VA(0x0088a5c0, 0x4b6)
 void t_thieves_guild_window::show_army_bars(t_adventure_map& map)
 {
-	int            player_count = map.get_players().size();
+	std::vector<t_counted_ptr<t_player> > const& players = map.get_players();
+	int                                          player_count = players.size();
+	t_screen_point spacing;
+	t_screen_point offset(0, 0);
+	t_screen_point point(0, 0);
 	std::string    name;
 	int            bar_width = m_bitmaps->find("red_bar")->get_rect().width();
-	t_screen_point offset =
-		m_bitmaps->find("town_graph")->get_rect().top_left() - m_bitmaps->find("red_bar")->get_rect().top_left();
-	int            spacing = m_bitmaps->find("green_bar")->get_rect().left - m_bitmaps->find("red_bar")->get_rect().left;
-	t_screen_rect  rect = m_bitmaps->find("army_graph")->get_rect();
-	t_screen_point point = rect.top_left();
-	int            maximum = 6000;
-	int            i;
+	t_screen_rect  rect;
 
-	point.x += rect.width() / 2 - ((player_count - 1) * spacing + bar_width) / 2;
+	offset = m_bitmaps->find("town_graph")->get_rect().top_left() - m_bitmaps->find("red_bar")->get_rect().top_left();
+	spacing = m_bitmaps->find("green_bar")->get_rect().top_left() - m_bitmaps->find("red_bar")->get_rect().top_left();
+	rect = m_bitmaps->find("army_graph")->get_rect();
+	point = rect.top_left();
+
+	point.x += rect.width() / 2;
+	point.x -= (spacing.x * (player_count - 1) + bar_width) / 2;
 	point.y -= offset.y;
+
+	int maximum = 6000;
+	int i;
+
 	for (i = 0; i < player_count; i++)
 	{
-		int experience = map.get_player(i).get_total_army_experience();
+		int experience = players[i]->get_total_army_experience();
 
 		if (experience > maximum)
 			maximum = experience;
 	}
 	for (i = 0; i < player_count; i++)
 	{
-		t_player_color color = map.get_player(i).get_color();
+		t_player_color color = players[i]->get_color();
 
 		name = format_string("%s_bar", k_player_color_keyword[color]);
 		m_bitmaps->find(name);
-		draw_bar(this, point, map.get_player(i).get_total_army_experience(), maximum, color, m_army_bars);
-		point.x += spacing;
+
+		int experience = players[i]->get_total_army_experience();
+
+		draw_bar(this, point, experience, maximum, color, m_army_bars);
+		point.x += spacing.x;
 	}
 }
 
@@ -313,4 +338,11 @@ void t_thieves_guild_window::unknown_14()
 void t_thieves_guild_window::ok_clicked(t_button* button)
 {
 	close(true);
+}
+
+// Folded with t_scenario_info_window::close_dialog.
+void t_thieves_guild_window::close_dialog()
+{
+	if (is_open())
+		ok_clicked(0);
 }

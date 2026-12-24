@@ -137,23 +137,35 @@ static float ai_extract_damage(float value)
 VA(0x00519070, 0x178)
 float ai_get_spell_power_bonus(t_spell spell, t_hero const* hero)
 {
+	int power;
+
 	switch (get_spell_alignment(spell))
 	{
 	case k_town_life:
-		return (hero->get_skill(k_skill_healing) + 1 + hero->get_skill(k_skill_spirit) + 1
-		      + get_artifact_spell_power_modifier(*hero, spell)) / 10.0f;
+		power = get_artifact_spell_power_modifier(*hero, spell);
+		power += hero->get_skill(k_skill_spirit);
+		power += hero->get_skill(k_skill_healing);
+		return (power + 2) / 10.0f;
 	case k_town_order:
-		return (hero->get_skill(k_skill_enchantment) + 1 + hero->get_skill(k_skill_mind) + 1
-		      + get_artifact_spell_power_modifier(*hero, spell)) / 10.0f;
+		power = get_artifact_spell_power_modifier(*hero, spell);
+		power += hero->get_skill(k_skill_mind);
+		power += hero->get_skill(k_skill_enchantment);
+		return (power + 2) / 10.0f;
 	case k_town_death:
-		return (hero->get_skill(k_skill_black) + 1 + hero->get_skill(k_skill_demonology) + 1
-		      + get_artifact_spell_power_modifier(*hero, spell)) / 10.0f;
+		power = get_artifact_spell_power_modifier(*hero, spell);
+		power += hero->get_skill(k_skill_demonology);
+		power += hero->get_skill(k_skill_black);
+		return (power + 2) / 10.0f;
 	case k_town_chaos:
-		return (hero->get_skill(k_skill_conjuration) + 1 + hero->get_skill(k_skill_pyromancy) + 1
-		      + (hero->get_skill(k_skill_sorcery) + 1) * 2 + get_artifact_spell_power_modifier(*hero, spell)) / 10.0f;
+		power = hero->get_skill(k_skill_sorcery) * 2 + get_artifact_spell_power_modifier(*hero, spell) + 4;
+		power += hero->get_skill(k_skill_pyromancy);
+		power += hero->get_skill(k_skill_conjuration);
+		return power / 10.0f;
 	case k_town_nature:
-		return (hero->get_skill(k_skill_herbalism) + 1 + hero->get_skill(k_skill_meditation) + 1
-		      + get_artifact_spell_power_modifier(*hero, spell)) / 10.0f;
+		power = get_artifact_spell_power_modifier(*hero, spell);
+		power += hero->get_skill(k_skill_meditation);
+		power += hero->get_skill(k_skill_herbalism);
+		return (power + 2) / 10.0f;
 	default:
 		return 0;
 	}
@@ -327,9 +339,10 @@ float ai_value_of_additional_damage(t_creature_stack const* stack, int damage)
 {
 	float offense = maximum(stack->ai_get_total_offense(true), stack->ai_get_total_offense(false));
 	float defense = stack->ai_get_total_defense();
-	float additional_offense = damage * 2;
+	float value = sqrt(defense * offense);
 
-	return sqrt(defense * offense) * sqrt(additional_offense / offense);
+	value *= sqrt(damage * 2 / offense);
+	return value;
 }
 
 VA(0x00519700, 0xb3)
@@ -473,12 +486,12 @@ float ai_value_of_nobility_increase(t_hero const* hero, t_skill_mastery mastery,
 
 	float experience = 0;
 
-	for (int i = k_building_dwelling_1; i <= k_building_dwelling_8; i++)
+	for (t_town_building building = k_building_dwelling_1; building <= k_building_dwelling_8; enum_incr(building))
 	{
-		if (!town->has((t_town_building)i))
+		if (!town->has(building))
 			continue;
 
-		t_creature_type          creature = get_traits(town->get_type(), (t_town_building)i).creature;
+		t_creature_type          creature = get_traits(town->get_type(), building).creature;
 		t_creature_traits const& traits = get_traits(creature);
 
 		experience += get_traits(creature).experience;
@@ -1489,15 +1502,11 @@ bool t_artifact_value_visitor::visit_growth(t_artifact_prop::t_creature_growth& 
 	return false;
 }
 
-// Retail bug: it counts what the player has, not what the artifact brings.
+// Retail bug: this counts what the player has, not what the artifact brings in.
 VA(0x0051c500, 0x48)
 bool t_artifact_value_visitor::visit_income(t_artifact_prop::t_income& effect)
 {
-	t_material_array const& bonus = effect.get_bonus();
-	t_material_array        funds = m_player->get_valued_funds(m_player->get_funds());
-
-
-	m_value += funds.get_sum();
+	m_value += m_player->get_valued_funds(m_player->get_funds()).get_sum();
 	return false;
 }
 
@@ -1806,7 +1815,7 @@ float ai_value_of_artifact(t_artifact_value_query& query)
 		query.slots.clear();
 	}
 	query.value = value;
-	return value - query.replaced_value;
+	return query.get_value();
 }
 
 VA(0x0051d8e0, 0x303)
@@ -1905,7 +1914,7 @@ float ai_give_artifact_to_army(t_creature_array& army, t_artifact const& artifac
 				}
 			}
 			if (strongest == 0)
-				break;
+				return result;
 		}
 		strongest->add_to_backpack(artifacts.back(), 32000);
 		artifacts.pop_back();

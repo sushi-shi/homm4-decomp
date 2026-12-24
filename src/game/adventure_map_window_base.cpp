@@ -73,3 +73,12 @@ t_shared_ptr<t_abstract_bitmap<unsigned short> > t_adventure_map_window_base::cr
 	m_back_buffer = new t_dib_section<unsigned short>(size.x, size.y, g_red_16_bit_mask, g_green_16_bit_mask, g_blue_16_bit_mask);
 	return m_back_buffer;
 }
+
+// The next two are folded with other empty functions.
+void t_adventure_map_window_base::on_rects_dirtied(std::vector<t_screen_rect> const& rects)
+{
+}
+
+void t_adventure_map_window_base::on_view_moved(int level, t_screen_point const& pos, t_screen_point const& size)
+{
+}

@@ -298,9 +298,7 @@ void t_rebirth_spell::begin_remote_casting(t_combat_target_list const& targets)
 VA(0x00805310, 0xb2)
 void t_rebirth_spell::initiate_remote_casting()
 {
-	t_combat_target_list targets;
-
-	net_send_spell(targets);
+	net_send_spell(t_combat_target_list());
 }
 
 VA(0x008053d0, 0x1ca)

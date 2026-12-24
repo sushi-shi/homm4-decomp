@@ -1,14 +1,13 @@
 #include "precompiled.h"
 #include "saved_combat.h"
 
-#include <iostream>
-
 #include "adventure_frame.h"
 #include "adventure_map.h"
 #include "adventure_map_window.h"
 #include "adventure_object.h"
 #include "adventure_object_global_id.h"
 #include "army.h"
+#include "battlefield.h"
 #include "combat_context_adv_object.h"
 #include "combat_context_army.h"
 #include "combat_context_coliseum.h"
@@ -25,6 +24,8 @@
 #include "town.h"
 #include "turn_duration_timer.h"
 #include "va.h"
+
+#include <iostream>
 
 VA(0x0080d400, 0x65)
 t_saved_combat::t_saved_combat()

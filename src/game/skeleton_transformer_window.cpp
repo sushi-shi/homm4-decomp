@@ -92,6 +92,7 @@ t_creature_select_array_window::t_creature_select_array_window(t_screen_rect con
                                                                int player_number)
 	: t_window(k_invisible, parent)
 {
+	t_screen_rect  portrait_rect;
 	t_screen_point point;
 	int            i;
 
@@ -99,11 +100,13 @@ t_creature_select_array_window::t_creature_select_array_window(t_screen_rect con
 	init(rect);
 
 	std::string           name;
+	t_screen_point        ring_point(0, 0);
 	t_bitmap_layer const* inset = m_rings->find("inset");
 	t_screen_point        inset_point = inset->get_rect().top_left();
 	t_bitmap_layer const* inset_text = m_rings->find("inset_text");
 
-	point = t_screen_point(0, 0);
+	point.x = 0;
+	point.y = 0;
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
 		t_creature_stack*            creature = &(*army)[i];
@@ -111,14 +114,19 @@ t_creature_select_array_window::t_creature_select_array_window(t_screen_rect con
 		t_cached_ptr<t_bitmap_layer> portrait = creature->get_portrait(52, false);
 		t_toggle_button*             button = new t_toggle_button(point, this, false);
 
-		name = k_ring_names[k_ring_places[layout][i].row][k_ring_places[layout][i].column];
+		int row = k_ring_places[layout][i].row;
+		int column = k_ring_places[layout][i].column;
 
-		t_window*              window = new t_window(t_screen_rect(), k_invisible, button);
-		t_bitmap_layer const*  ring = m_rings->find(name);
-		t_screen_rect          ring_rect = ring->get_rect();
-		t_screen_rect          portrait_rect = m_rings->find("portrait")->get_rect();
+		name = k_ring_names[row][column];
+
+		t_window*             window = new t_window(t_screen_rect(0, 0, 0, 0), k_invisible, button);
+		t_bitmap_layer const* ring = m_rings->find(name);
+
+		ring_point = ring->get_rect().top_left();
+		portrait_rect = m_rings->find("portrait")->get_rect();
+
 		t_bitmap_layer_window* portrait_window = new t_bitmap_layer_window(
-			t_cached_ptr<t_bitmap_layer>(), portrait_rect.top_left() - ring_rect.top_left(), window, true);
+			t_cached_ptr<t_bitmap_layer>(), portrait_rect.top_left() - ring_point, window, true);
 
 		portrait_window->set_bitmap(portrait, false);
 		portrait_window->set_help_balloon_text(creature->get_name(false, -1));
@@ -128,13 +136,13 @@ t_creature_select_array_window::t_creature_select_array_window(t_screen_rect con
 		item->button = button;
 		if (portrait != 0)
 		{
-			t_screen_rect text_rect;
+			item->inset = new t_bitmap_layer_window(inset, point - ring_point, this, true);
 
-			item->inset = new t_bitmap_layer_window(inset, point - ring_rect.top_left(), this, true);
-			text_rect = inset_text->get_rect() - inset_point;
+			t_screen_rect text_rect = inset_text->get_rect() - inset_point;
+
 			item->number =
 				new t_text_window(get_font(text_rect.height()), text_rect, item->inset, "", t_pixel_24(0, 0, 0), false, false);
-			item->number->set_justification(k_justify_center);
+			item->number->set_center_horizontal(true);
 			item->number->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 			item->number->set_text(format_string("%d", creature->get_number()));
 		}
@@ -200,11 +208,14 @@ t_skeleton_transformer_window::t_skeleton_transformer_window(t_town_window* pare
 	m_army = army;
 	m_garrison = &town->get_garrison();
 
+	t_screen_point origin(0, 0);
+
 	layer = m_bitmaps->find("background");
-	background = new t_bitmap_layer_window(layer, t_screen_point(), this, true);
+	background = new t_bitmap_layer_window(layer, origin, this, true);
 
-	t_screen_rect parent_rect = get_parent()->get_client_rect();
+	t_screen_rect parent_rect;
 
+	parent_rect = get_parent()->get_client_rect();
 	rect = m_bitmaps->get_rect();
 	rect += (parent_rect.size() - rect.size()) / 2;
 	init(rect);
@@ -224,7 +235,7 @@ t_skeleton_transformer_window::t_skeleton_transformer_window(t_town_window* pare
 	else
 	{
 		layer = m_bitmaps->find("Background.Killer");
-		new t_bitmap_layer_window(layer, t_screen_point(), background, true);
+		new t_bitmap_layer_window(layer, origin, background, true);
 		layout = t_creature_select_array_window::k_layout_single;
 	}
 	rect = m_bitmaps->find("garrison_rings")->get_rect();
@@ -247,12 +258,12 @@ t_skeleton_transformer_window::t_skeleton_transformer_window(t_town_window* pare
 	rect = m_bitmaps->find("title")->get_rect();
 	text_window = new t_text_window(get_font(18), rect, this, "", t_pixel_24(0, 0, 0), false, false);
 	text_window->set_text(k_text_title);
-	text_window->set_justification(k_justify_center);
+	text_window->set_center_horizontal(true);
 
 	rect = m_bitmaps->find("text")->get_rect();
 	text_window = new t_text_window(get_font(18), rect, this, "", t_pixel_24(0, 0, 0), false, false);
 	text_window->set_text(k_text_introduction);
-	text_window->set_justification(k_justify_center);
+	text_window->set_center_horizontal(true);
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
@@ -265,7 +276,8 @@ VA(0x0084ca70, 0x408)
 void t_skeleton_transformer_window::do_transform(t_creature_array* army, int index,
                                                  std::vector<t_transformer_window_item>& items)
 {
-	t_counted_ptr<t_creature_stack> creature = &(*army)[index];
+	t_creature_stack*               creature = &(*army)[index];
+	t_counted_ptr<t_creature_stack> reference = creature;
 	int                             number = creature->get_number();
 	int                             experience = creature->get_experience_value(-1);
 	t_creature_type                 type = creature->get_creature_type();
@@ -348,4 +360,11 @@ void t_skeleton_transformer_window::max_click(t_button* button)
 void t_skeleton_transformer_window::close_click(t_button* button)
 {
 	close(true);
+}
+
+// Folded with t_scenario_info_window::close_dialog.
+void t_skeleton_transformer_window::close_dialog()
+{
+	if (is_open())
+		close_click(0);
 }

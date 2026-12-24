@@ -35,6 +35,8 @@ public:
 	                  std::string const& name, std::vector<t_skill_type> const& skill_types, t_window* parent,
 	                  t_adventure_frame* frame);
 
+	virtual void close_dialog();
+
 protected:
 	enum
 	{

@@ -199,6 +199,18 @@ bool t_weekly_generator::write(std::streambuf& stream) const
 }
 
 VA(0x008ccd70, 0x6b)
+bool t_weekly_generator::read_from_map(std::streambuf& stream, t_progress_handler* handler)
+{
+	int version = get<unsigned short>(stream);
+
+	if (version < 0 || version > k_map_version)
+		return false;
+	if (!t_owned_scriptable_adv_object::read_from_map(stream, handler, to_base_class_map_format_version(version)))
+		return false;
+	return true;
+}
+
+// Folded with t_weekly_generator::read_from_map.
 bool t_random_weekly_generator::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 {
 	int version = get<unsigned short>(stream);

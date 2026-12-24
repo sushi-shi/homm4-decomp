@@ -30,6 +30,7 @@ public:
 	virtual void accept_artifact_drag(t_drag_artifact* drag, t_drag_artifact_source* source);
 	virtual void artifact_accepted(t_drag_artifact_source* source, t_window* window);
 	virtual void begin_artifact_drag(t_drag_artifact_source* source);
+	virtual void on_close();
 	virtual void restore(t_drag_artifact_source* source);
 	virtual void update_artifacts();
 

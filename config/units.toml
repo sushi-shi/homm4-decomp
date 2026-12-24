@@ -2009,3 +2009,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "dialog_score"
 source = "src/game/dialog_score.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_booty"
+source = "src/game/dialog_booty.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

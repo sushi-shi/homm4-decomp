@@ -149,6 +149,7 @@ rva	kind	unit	name
 0x270b60	function	-	??_E?$t_bound_handler_1@Vt_dialog_beastmaster@@PAVt_button@@@@W7AEPAXI@Z
 0x274b50	function	-	??0t_turn_duration_timer_suspender@@QAE@V?$t_counted_ptr@Vt_turn_duration_timer@@@@@Z
 0x274bd0	function	-	??1t_turn_duration_timer_suspender@@QAE@XZ
+0x276f60	function	-	??_E?$t_bound_handler@Vt_dialog_booty@@@@W7AEPAXI@Z
 0x280550	function	-	??_E?$t_bound_handler_1@Vt_dialog_campaign_score@@PAVt_button@@@@W7AEPAXI@Z
 0x282240	function	-	?bound_handler@@YA?AV?$t_handler_1@W4t_standard_campaign_id@@@@AAVt_campaign_selection_dialog@@P82@AEXW4t_standard_campaign_id@@@Z@Z
 0x2822a0	function	-	?discard_1st_argument@@YA?AV?$t_handler_2@PAVt_button@@W4t_standard_campaign_id@@@@PAV?$t_handler_base_1@W4t_standard_campaign_id@@@@@Z
@@ -626,6 +627,7 @@ rva	kind	unit	name
 0x5859e0	data	-	??_7t_dialog_altar@@6Bt_adventure_frame_listener@@@
 0x585a3c	data	-	??_7t_dialog_beastmaster@@6Bt_adventure_frame_listener@@@
 0x585a58	data	-	??_7t_dialog_beastmaster@@6Bt_window@@@
+0x585c64	data	-	??_7t_booty_answer_listener@?%C:\Work\game\dialog_booty.cpp1340216913@@6B@
 0x586020	data	-	??_7?$t_bound_handler_1@Vt_campaign_selection_dialog@@W4t_standard_campaign_id@@@@6B?$t_abstract_function_1@XW4t_standard_campaign_id@@@@@
 0x58602c	data	-	??_7?$t_bound_handler_1@Vt_campaign_selection_dialog@@W4t_standard_campaign_id@@@@6Bt_counted_object@@@
 0x586034	data	-	??_7?$t_abstract_function_1@XW4t_standard_campaign_id@@@@6B@
@@ -1127,6 +1129,9 @@ rva	kind	unit	name
 0x6b60c4	data	debug_message	__Wios_init
 0x6b60c5	data	debug_message	__Ios_init
 0x6b7ff0	data	dialog_altar	_k_tile_size
+0x6b8058	data	dialog_booty	_k_tile_size
+0x6b806c	data	dialog_booty	__Wios_init
+0x6b806d	data	dialog_booty	__Ios_init
 0x6b8348	data	dialog_campaign_score	_k_tile_size
 0x6b8370	data	dialog_campaign_selection	_?caches@?1??get_grayed_splashscreen_cache@@YAAAVt_bitmap_group_cache@@HW4t_expansion_version@@@Z@4PAY05V2@A
 0x6b8408	data	dialog_campaign_selection	_?caches@?1??get_splashscreen_cache@@YAAAVt_bitmap_group_cache@@HW4t_expansion_version@@@Z@4PAY05V2@A
@@ -1576,3 +1581,6 @@ rva	kind	unit	name
 0x6d42b5	data	-	??_B?1???g_default_body_ref@?$t_copy_on_write_ptr@V?$vector@HV?$allocator@H@std@@@$D@@9@51
 0x6d42c4	data	-	??_B?1???g_default_body_ref@?$t_copy_on_write_ptr@Ut_transition_info@t_abstract_tile@@@@$D@@9@51
 0x6d4300	data	-	??_B?1???id@?$ctype@G@std@@$D@@9@51
+0x6c19b0	data	report_combat_results	?k_text_booty_plural@@3Vt_external_string@@B
+0x6c19c8	data	report_combat_results	?k_text_booty_singular@@3Vt_external_string@@B
+0x6c19e0	data	report_combat_results	?k_text_booty_title@@3Vt_external_string@@B

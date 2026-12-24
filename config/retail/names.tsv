@@ -53,9 +53,9 @@ rva	kind	unit	name
 0x430a0	function	adv_garrison	?get_castle_level@t_adv_garrison@@$4PPPPPPPM@A@BE?AW4t_town_image_level@@XZ
 0x430b0	function	adv_garrison	?get_creature_array@t_creature_array@@WEM@AEPAV1@XZ
 0x4a550	function	-	?_Ucopy@?$vector@Ut_level_map_point_2d@@V?$allocator@Ut_level_map_point_2d@@@std@@@std@@IAEPAUt_level_map_point_2d@@PBU3@0PAU3@@Z
-0x7bd00	function	adventure_ai	_$E114
-0x7f110	function	adventure_ai	_$E123
-0x7f120	function	adventure_ai	_$E122
+0x7bd00	function	adventure_ai	_$E116
+0x7f110	function	adventure_ai	_$E125
+0x7f120	function	adventure_ai	_$E124
 0x93990	function	adventure_ai	?_Ucopy@?$vector@Ut_adv_map_point@@V?$allocator@Ut_adv_map_point@@@std@@@std@@IAEPAUt_adv_map_point@@PBU3@0PAU3@@Z
 0x939e0	function	adventure_ai	?_Ufill@?$vector@Ut_adv_map_point@@V?$allocator@Ut_adv_map_point@@@std@@@std@@IAEXPAUt_adv_map_point@@IABU3@@Z
 0x94830	function	adventure_ai	?bound_handler@@YA?AV?$t_handler_3@ABUt_adv_map_point@@ABU1@AA_N@@AAVt_recruitment_discount_scanner@?%C:\Work\game\adventure_ai.cpp441431180@@P823@AEXABUt_adv_map_point@@1AA_N@Z@Z
@@ -410,7 +410,6 @@ rva	kind	unit	name
 0x1e8530	function	-	??8@YA_NABUt_map_rect_2d@@0@Z
 0x1e8860	function	-	??_Et_combat_area_shader@@W7AEPAXI@Z
 0x1e9ad0	function	-	??_Gt_combat_context_coliseum@@UAEPAXI@Z
-0x1fae80	function	-	?has_area_effect_attack@t_combat_creature@@QBE_NXZ
 0x1fb7a0	function	-	?lower_bound@?$_Tree@W4t_spell@@U?$pair@$$CBW4t_spell@@Ut_artifact_spell_immunity@@@std@@U_Kfn@?$map@W4t_spell@@Ut_artifact_spell_immunity@@U?$less@W4t_spell@@@std@@V?$allocator@Ut_artifact_spell_immunity@@@4@@3@U?$less@W4t_spell@@@3@V?$allocator@Ut_artifact_spell_immunity@@@3@@std@@QAE?AViterator@12@ABW4t_spell@@@Z
 0x1fbfe0	function	-	??_E?$t_bound_handler@Vt_combat_creature@@@@W7AEPAXI@Z
 0x200e00	function	combat_label	_$E45
@@ -1883,7 +1882,6 @@ rva	kind	unit	name
 0x58bcb8	data	-	??_7t_mana_source@@6B@
 0x58bdf4	data	-	??_8t_mana_source@@7Bt_adventure_object@@@
 0x58be00	data	-	??_8t_mana_source@@7Bt_abstract_stationary_adv_object@@@
-0x58c3a0	data	-	?k_material_value@@3QBHB
 0x58c3dc	data	-	??_7t_material_pile@@6Bt_adv_object_map_info@@@
 0x58c41c	data	-	??_7t_material_pile@@6B@
 0x58c558	data	-	??_8t_material_pile@@7Bt_adventure_object@@@
@@ -2263,9 +2261,9 @@ rva	kind	unit	name
 0x68df08	data	adv_altar	_k_tile_size
 0x68eec0	data	adv_artifact	_k_tile_size
 0x68eed8	data	adv_artifact_pile	_k_tile_size
-0x68eee8	data	adv_blacksmith	_?weapon_vector@?1??create_items_list@t_adv_blacksmith@@MAEXXZ@4V?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@A
-0x68eef8	data	adv_blacksmith	_?item_vector@?1??create_items_list@t_adv_blacksmith@@MAEXXZ@4V?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@A
-0x68ef08	data	adv_blacksmith	_?potion_vector@?1??create_items_list@t_adv_blacksmith@@MAEXXZ@4V?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@A
+0x68eee8	data	adv_blacksmith	_?weapon_vector@?1??create_items_list@t_adv_blacksmith@@MAEXXZ@4V?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@B
+0x68eef8	data	adv_blacksmith	_?item_vector@?1??create_items_list@t_adv_blacksmith@@MAEXXZ@4V?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@B
+0x68ef08	data	adv_blacksmith	_?potion_vector@?1??create_items_list@t_adv_blacksmith@@MAEXXZ@4V?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@B
 0x68ef28	data	adv_blacksmith	_k_tile_size
 0x68ef40	data	adv_border_guard	_k_tile_size
 0x68ef70	data	unit_3a510	_k_tile_size
@@ -3681,7 +3679,6 @@ rva	kind	unit	name
 0x6d3fd4	data	-	?k_invalid_index@?1??compute_extents@?%C:\Work\game\image_sequence.cpp302297367@@YAXABVt_bitmap_group@@ABV?$vector@Vt_image_sequence_frame_info@@V?$allocator@Vt_image_sequence_frame_info@@@std@@@std@@AAUt_screen_rect@@2@Z@4KB
 0x6d3fd8	data	-	??_B?1??compute_extents@?%C:\Work\game\image_sequence.cpp302297367@@YAXABVt_bitmap_group_24@@ABV?$vector@Vt_image_sequence_frame_info@@V?$allocator@Vt_image_sequence_frame_info@@@std@@@std@@AAUt_screen_rect@@2@Z@51
 0x6d3fdc	data	-	?k_invalid_index@?1??compute_extents@?%C:\Work\game\image_sequence.cpp302297367@@YAXABVt_bitmap_group_24@@ABV?$vector@Vt_image_sequence_frame_info@@V?$allocator@Vt_image_sequence_frame_info@@@std@@@std@@AAUt_screen_rect@@2@Z@4KB
-0x6d3fe4	data	-	?column_offset_array@?1??get_column_offset@t_composite_tile_texture@@CAHH@Z@4AAY0EA@$$CBHA
 0x6d3fe8	data	-	??_B?1??get_direction_properties@?%C:\Work\game\direction.cpp68769177@@YAABUt_direction_properties@1@W4t_direction@@@Z@51
 0x6d3fe9	data	convert_16_bit	??_B?1??get_pixel_mask_viewer_ptrs@?%C:\Work\game\convert_16_bit.cpp2494427433@@YAAAV?$t_vector_set@PAVt_pixel_mask_viewer@@U?$less@PAVt_pixel_mask_viewer@@@std@@V?$allocator@PAVt_pixel_mask_viewer@@@3@@@XZ@51
 0x6d4000	data	cache_base	??_B?1??get_free_list@?%C:\Work\game\cache_base.cpp2323912537@@YAAAVt_cache_base_list@@XZ@51
@@ -3691,7 +3688,8 @@ rva	kind	unit	name
 0x6d4140	data	battlefield_window	?inner_composite_buffer@?CE@??draw_road@draw_terrain_details@@YAXABVt_battlefield_terrain_map@@ABUt_level_map_point_2d@@ABVt_abstract_tile@@ABV?$t_quad@H@@3AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@ABUt_screen_rect@@@Z@4Vt_composite_tile_texture@@A
 0x6d4150	data	battlefield_window	??_B?M@??draw_terrain_transitions@draw_terrain_details@@YAXABVt_battlefield_terrain_map@@ABUt_level_map_point_2d@@ABVt_abstract_tile@@ABV?$t_quad@H@@3AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@ABUt_screen_rect@@@Z@5M@
 0x6d4160	data	battlefield_window	?composite_buffer@?M@??draw_terrain_transitions@draw_terrain_details@@YAXABVt_battlefield_terrain_map@@ABUt_level_map_point_2d@@ABVt_abstract_tile@@ABV?$t_quad@H@@3AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@ABUt_screen_rect@@@Z@4Vt_composite_tile_texture@@A
-0x6d4174	data	battlefield_terrain_map	?light@?1??get_default_light@t_abstract_tile_vertex@@KAHXZ@4HA
+0x6d4170	data	-	??_B?1???0t_abstract_tile_vertex@@QAE@XZ@51
+0x6d4174	data	-	?light@?1???0t_abstract_tile_vertex@@QAE@XZ@4HA
 0x6d4178	data	-	??_B?1???id@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@$D@@9@51
 0x6d4179	data	-	??_B?1???id@?$numpunct@D@std@@$D@@9@51
 0x6d417a	data	-	??_B?1???id@?$codecvt@DDH@std@@$D@@9@51

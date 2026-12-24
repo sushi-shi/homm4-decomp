@@ -441,7 +441,7 @@ namespace t_artifact_prop
 			if (m_spell_points < 0)
 				m_spell_points = 0;
 		}
-		void reset() // the name is a guess
+		void reset_spell_points()
 		{
 			m_spell_points = get_max_spell_points();
 		}

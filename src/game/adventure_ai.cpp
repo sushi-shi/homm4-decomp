@@ -1572,13 +1572,8 @@ void t_adventure_ai::mark_army_on_danger_map(t_creature_array* army, bool count_
 
 		t_adventure_object* object = m_map.get_trigger_object(point, army);
 
-		if (object == 0)
-			continue;
-		if (object->get_owner() != m_player)
-			continue;
-		if (army->get_owner() == 0)
-			continue;
-		army->get_ai_data_cache()->increment_bounty(object->ai_value(*this, *army, 1));
+		if (object != 0 && object->get_owner() == m_player && army->get_owner() != 0)
+			army->get_ai_data_cache()->increment_bounty(object->ai_value(*this, *army, 1));
 	}
 }
 
@@ -1727,7 +1722,7 @@ void t_adventure_ai::apply_trim(int step, int last_step, t_adv_map_point const& 
 
 			t_town* town = object->get_town();
 
-			if ((town != 0 && town->get_ai_town_data_cache()->is_threatened()) || m_army_data->get_unknown_40())
+			if ((town != 0 && town->get_ai_town_data_cache()->is_threatened()) || m_army_data->get_urgent_target())
 				return;
 			// Retail bug: the step is -1 here, so the path grows by whatever stands before it.
 		}
@@ -2005,56 +2000,55 @@ void t_adventure_ai::process_wandering_army(t_army& army)
 	t_adv_map_point position = army.get_position();
 	int             movement = army.get_movement() / 2;
 	int             tries = 0;
-	int             new_direction;
+	bool            is_changed;
 	t_wander_target target;
 
-	while (true)
+	do
 	{
-		bool any_direction = random(4) == 0;
+		int new_direction;
+
+		is_changed = false;
+
+		bool any_direction = random(0, 3) == 0;
 
 		target = select_wandering_destination(army, direction, movement, false, any_direction, new_direction);
-		if (target == k_wander_nowhere)
+		if (target == k_wander_nowhere && direction != -1)
 		{
-			if (direction == -1)
-				break;
 			direction = new_direction;
 			army.ai_set_wander_direction(direction);
-			if (tries++ >= 2)
-				break;
+			is_changed = true;
 		}
-		else
+		else if (target != k_wander_nowhere)
 		{
 			if (any_direction)
 			{
 				t_adventure_path const& path = army.get_path();
 
-				if (!path.empty())
+				if (path.size() > 0)
 				{
-					t_adventure_path_point const& step = path.front();
-					double                        angle;
+					int    column_offset = path[0].column - position.column;
+					int    row_offset = path[0].row - position.row;
+					double angle;
 
-					direction = offset_to_direction(step.row - position.row, step.column - position.column, angle);
+					direction = offset_to_direction(row_offset, column_offset, angle);
 				}
 			}
 			else if (direction == -1)
 				direction = new_direction;
-			break;
 		}
-	}
+	} while (is_changed && tries++ < 2);
 
 	int chance = army.get_patrol_radius() == -1 ? 3 : 2;
 
 	// Now and then it stays where it is.
-	if (target == k_wander_free_cell && random(chance + 1) == 0)
+	if (target == k_wander_free_cell && random(0, chance) == 0)
 		return;
 
 	t_adventure_path const& path = army.get_path();
 
-	if (!path.empty())
+	if (path.size() > 0)
 	{
-		t_adv_map_point const& next = path.front();
-
-		if (next != army.get_position())
+		if (path[0] != army.get_position())
 		{
 			t_counted_ptr<t_army_mover> mover = new t_army_mover(army.get_map_window(), &army, true, 0);
 
@@ -2064,6 +2058,8 @@ void t_adventure_ai::process_wandering_army(t_army& army)
 	}
 	if (target == k_wander_free_cell)
 	{
+		int new_direction;
+
 		target = select_wandering_destination(army, direction, movement, true, false, new_direction);
 		if (target == k_wander_enemy)
 		{
@@ -2117,7 +2113,7 @@ t_adventure_ai::t_wander_target t_adventure_ai::select_wandering_destination(t_a
 		int column_offset = point.column - start.column;
 		int row_offset = point.row - start.row;
 
-		if (column_offset * column_offset + row_offset * row_offset > 36)
+		if (row_offset * row_offset + column_offset * column_offset > 36)
 			continue;
 
 		int patrol_radius = army.get_patrol_radius();
@@ -2251,7 +2247,7 @@ t_adventure_ai::t_wander_target t_adventure_ai::select_wandering_destination(t_a
 	int direction_count = directions.size();
 
 	if (direction_count != 0)
-		new_direction = directions[direction_count > 1 ? random(direction_count) : 0];
+		new_direction = directions[direction_count > 1 ? random(0, direction_count - 1) : 0];
 	else
 		new_direction = 0;
 	if (enemy_cost != -1)
@@ -2265,27 +2261,29 @@ t_adventure_ai::t_wander_target t_adventure_ai::select_wandering_destination(t_a
 		army.set_path(path);
 		return k_wander_enemy;
 	}
-
-	std::vector<t_adv_map_point>* candidates;
-
-	if (direction == -1 && !any_direction)
-		candidates = &direction_destinations[new_direction];
 	else
-		candidates = &destinations;
+	{
+		std::vector<t_adv_map_point>* candidates;
 
-	int count = candidates->size();
+		if (direction == -1 && !any_direction)
+			candidates = &direction_destinations[new_direction];
+		else
+			candidates = &destinations;
 
-	if (count == 0)
-		return k_wander_nowhere;
+		int count = candidates->size();
 
-	t_adventure_path path;
+		if (count == 0)
+			return k_wander_nowhere;
 
-	if (count == 1)
-		path_finder.get_path((*candidates)[0], path);
-	else
-		path_finder.get_path((*candidates)[random(count)], path);
-	army.set_path(path);
-	return k_wander_free_cell;
+		t_adventure_path path;
+
+		if (count == 1)
+			path_finder.get_path((*candidates)[0], path);
+		else
+			path_finder.get_path((*candidates)[random(0, count - 1)], path);
+		army.set_path(path);
+		return k_wander_free_cell;
+	}
 }
 
 namespace
@@ -2478,7 +2476,7 @@ void t_adventure_ai::consider_building_options()
 
 		std::fill(costs, costs + k_town_building_count, 0.0f);
 		std::fill(values, values + k_town_building_count, 0.0f);
-		for (building = (t_town_building)0; building < k_town_building_count; enum_incr(building))
+		for (building = t_town_building(0); building < k_town_building_count; enum_incr(building))
 		{
 			// Retail bug: this leaves out only what the town cannot have and yet allows, that is, nothing.
 			if (!town->is_legal(building) && town->is_enabled(building))
@@ -2494,7 +2492,7 @@ void t_adventure_ai::consider_building_options()
 				town_values[town_index] += values[building];
 		}
 		apply_value_of_building_prerequisites(town, values);
-		for (building = (t_town_building)0; building < k_town_building_count; enum_incr(building))
+		for (building = t_town_building(0); building < k_town_building_count; enum_incr(building))
 		{
 			if (!town->is_legal(building) || town->has(building))
 				continue;
@@ -2503,7 +2501,7 @@ void t_adventure_ai::consider_building_options()
 
 			option.town = town;
 			option.town_index = town_index;
-			option.building = (t_town_building)building;
+			option.building = building;
 			option.value = values[building] / costs[building];
 			options.push_back(option);
 		}
@@ -2627,7 +2625,7 @@ void t_adventure_ai::apply_value_of_building_prerequisites(t_town* town, float* 
 	for (i = 0; i < k_town_building_count; i++)
 		new_values[i] = values[i];
 
-	for (building = (t_town_building)0; building < k_town_building_count; enum_incr(building))
+	for (building = t_town_building(0); building < k_town_building_count; enum_incr(building))
 		ai_distribute_value_to_requirements(town, building, values, new_values);
 }
 
@@ -2744,9 +2742,9 @@ void t_adventure_ai::consider_caravans()
 		if (caravan_towns.size() == 0)
 			return;
 
-		std::list<t_counted_ptr<t_adv_dwelling> >&          dwellings = m_player->get_dwellings();
-		std::list<t_counted_ptr<t_adv_dwelling> >::iterator dwelling_iter = dwellings.begin();
-		std::list<t_counted_ptr<t_adv_dwelling> >::iterator dwelling_end = dwellings.end();
+		std::list<t_counted_ptr<t_adv_dwelling> > const&          dwellings = m_player->get_dwellings();
+		std::list<t_counted_ptr<t_adv_dwelling> >::const_iterator dwelling_iter = dwellings.begin();
+		std::list<t_counted_ptr<t_adv_dwelling> >::const_iterator dwelling_end = dwellings.end();
 
 		while (dwelling_iter != dwelling_end)
 		{
@@ -3015,6 +3013,13 @@ t_ai_army_builder::t_ai_army_builder(t_adventure_ai const& ai, t_creature_array 
 	: m_ai(ai), m_cannot_change(false), m_prefers_first(prefers_first), m_strong_army(other.get_map(), other.get_owner()),
 	  m_weak_army(army.get_map(), army.get_owner())
 {
+	init(army, other);
+	build_initial_armies(army, other);
+}
+
+// Finds out which of the two armies gets the best creatures.
+void t_ai_army_builder::init(t_creature_array const& army, t_creature_array const& other)
+{
 	if (m_prefers_first)
 	{
 		m_old_value = army.ai_value();
@@ -3036,7 +3041,6 @@ t_ai_army_builder::t_ai_army_builder(t_adventure_ai const& ai, t_creature_array 
 			m_is_target_stronger = false;
 		}
 	}
-	build_initial_armies(army, other);
 }
 
 VA(0x00484da0, 0x239)

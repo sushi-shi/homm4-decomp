@@ -83,7 +83,7 @@ void t_compound_object::place_segment(t_battlefield& battlefield, t_stationary_c
 	t_map_point_3d                                       offset;
 	t_screen_point                                       screen_position;
 	t_screen_point                                       base;
-	t_screen_point                                       displacement;
+	t_screen_point                                       displacement; // not used
 	double                                               scale = battlefield.get_model_scale();
 	int                                                  index;
 
@@ -98,8 +98,7 @@ void t_compound_object::place_segment(t_battlefield& battlefield, t_stationary_c
 	object->set_segment(segment);
 	position = m_position + segment->get_segment_offset();
 	offset = t_map_point_3d(segment->get_segment_offset() >> 4, 0);
-	displacement = get_base_point(offset, scale);
-	screen_position = displacement + base;
+	screen_position = get_base_point(offset, scale) + base;
 	battlefield.place_object(object, position);
 	object->set_screen_position(screen_position);
 	battlefield.invalidate(*object);

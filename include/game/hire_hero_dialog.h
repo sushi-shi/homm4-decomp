@@ -36,7 +36,7 @@ public:
 	{
 		return m_hero_data[m_hero.hero_class].cost;
 	}
-	t_default_hero const& get_hero() const
+	t_default_hero const& get_data() const
 	{
 		return m_hero;
 	}

@@ -8,14 +8,14 @@
 #include <algorithm>
 #include <assert.h>
 
+DATA(0x00a8d9a0)
+bool t_abstract_script_action::m_removal_flag;
+
 namespace
 {
 
 DATA(0x00a8d8c8)
 t_abstract_script_action::t_factory const* g_factory_ptr_table[k_script_action_type_count];
-
-DATA(0x00a8d9a0)
-bool g_removal_flag;
 
 } // namespace
 
@@ -83,19 +83,19 @@ bool t_abstract_script_action::write(std::streambuf& stream) const
 VA(0x00410cd0, 0x8)
 void t_abstract_script_action::flag_for_removal()
 {
-	g_removal_flag = true;
+	m_removal_flag = true;
 }
 
 VA(0x00410ce0, 0x8)
 void t_abstract_script_action::clear_removal()
 {
-	g_removal_flag = false;
+	m_removal_flag = false;
 }
 
 VA(0x00410cf0, 0x6)
 bool t_abstract_script_action::pending_removal()
 {
-	return g_removal_flag;
+	return m_removal_flag;
 }
 
 VA(0x00410d00, 0x6)

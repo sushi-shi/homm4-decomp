@@ -9,6 +9,8 @@
 #include "streambuf_operators.h"
 #include "va.h"
 
+#include <assert.h>
+
 t_adventure_object_memory_cache::t_adventure_object_memory_cache()
 {
 	m_data = 0;
@@ -30,6 +32,7 @@ t_counted_ptr<t_memory_buffer_counted> const& t_adventure_object_memory_cache::g
 VA(0x004fb7b0, 0xae)
 bool t_adventure_object_memory_cache::update_state(t_adventure_object* object)
 {
+	assert(object != 0);
 	m_data = 0;
 	m_data = t_adventure_event_functions::create_state_cahce_buffer(object);
 	return true;
@@ -96,6 +99,7 @@ t_adventure_object_memory_cache_refrence::~t_adventure_object_memory_cache_refre
 VA(0x004fbc50, 0x34)
 void t_adventure_object_memory_cache_refrence::set_adventure_manager_for_memory_cache(t_adventure_map* map)
 {
+	assert(map != 0);
 	m_cache_manager = map->get_cache_manager();
 }
 
@@ -127,6 +131,8 @@ t_adventure_object_cache_manager::~t_adventure_object_cache_manager()
 VA(0x004fbef0, 0xad)
 bool t_adventure_object_cache_manager::attach_adv_objects_to_their_cache(t_adventure_map* map)
 {
+	assert(map != 0);
+
 	t_cache_map::iterator cache;
 
 	for (cache = m_caches.begin(); cache != m_caches.end(); cache++)

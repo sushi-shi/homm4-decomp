@@ -146,6 +146,8 @@ void t_random_monster_base::place(t_adventure_map& map, t_adv_map_point const& p
 
 	if (m_minimum_strength > 0)
 	{
+		assert(m_minimum_strength <= m_maximum_strength);
+
 		static int const peasant_experience = get_traits(k_creature_peasant).experience;
 
 		minimum_experience = m_minimum_strength * peasant_experience;

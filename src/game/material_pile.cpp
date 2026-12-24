@@ -112,7 +112,7 @@ void t_material_pile::activate_trigger(t_army* army, t_adv_map_point const& poin
 			= new t_text_window(get_font(25), t_screen_point(0, 0), timed_window, text, t_pixel_24(255, 255, 255));
 
 		text_window->set_drop_shadow(true, t_pixel_24(0, 0, 0));
-		frame->update_materials();
+		frame->update_funds();
 
 		t_adventure_sound_type sound
 			= t_adventure_sound_type(random(k_adventure_sound_pick_up, k_adventure_sound_pick_up + 5));

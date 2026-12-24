@@ -146,9 +146,8 @@ bool t_bink_window::open(std::string resource_name, t_screen_point const& origin
 VA(0x0058d380, 0x92)
 void t_bink_window::paint(t_paint_surface& surface)
 {
-	if (!m_bink_wrapper.is_bink_open())
-		return;
-	surface.draw(surface.get_rect().top_left(), *m_bink_wrapper.get_bink_bitmap(), surface.get_rect());
+	if (m_bink_wrapper.is_bink_open() == true)
+		surface.draw(surface.get_rect().top_left(), *m_bink_wrapper.get_bink_bitmap().get(), surface.get_rect());
 }
 
 VA(0x0058d420, 0x9a)

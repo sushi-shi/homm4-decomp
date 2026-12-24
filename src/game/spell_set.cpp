@@ -20,7 +20,7 @@ namespace
 
 	// Two effects came between the spells.
 	DATA(0x00a83268)
-	t_spell_conversion const k_version_0_conversion[] = {
+	t_spell_conversion k_version_0_conversion[] = {
 		{ 0, k_spell_acid },
 		{ 1, k_spell_aging },
 		{ 2, k_spell_animate_dead },
@@ -210,7 +210,7 @@ namespace
 
 	// Two spells came at the end. The two effects are left out.
 	DATA(0x00a83828)
-	t_spell_conversion const k_version_1_conversion[] = {
+	t_spell_conversion k_version_1_conversion[] = {
 		{ 0, k_spell_acid },
 		{ 1, k_spell_aging },
 		{ 2, k_spell_animate_dead },

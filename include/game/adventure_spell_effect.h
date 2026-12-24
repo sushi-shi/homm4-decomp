@@ -4,6 +4,8 @@
 #ifndef ADVENTURE_SPELL_EFFECT_H
 #define ADVENTURE_SPELL_EFFECT_H
 
+#include <assert.h>
+
 #include "adventure_object.h"
 #include "cached_ptr.h"
 #include "footprint.h"
@@ -49,7 +51,8 @@ public:
 
 	void finish()
 	{
-		m_is_finished = true;
+		assert(!m_done);
+		m_done = true;
 	}
 
 private:
@@ -60,7 +63,7 @@ private:
 	virtual bool           is_right_edge_trigger(t_map_point_2d const& cell) const;
 	virtual bool           is_trigger_cell(t_map_point_2d const& cell) const;
 
-	bool                      m_is_finished;
+	bool                      m_done;
 	t_adventure_object const& m_object;
 	bool                      m_is_underlay; // drawn below the objects
 };

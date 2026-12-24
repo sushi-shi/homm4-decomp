@@ -3,7 +3,7 @@
 
 #include "obelisk_data.h"
 
-#include "artifact_type.h"
+#include "default_obelisk_rewards.h"
 #include "obelisk_reward.h"
 #include "streambuf_operators.h"
 #include "va.h"
@@ -12,13 +12,6 @@ namespace
 {
 	DATA(0x0098d724)
 	unsigned short const k_version = 0;
-
-	DATA(0x009858e4)
-	t_artifact_type const k_default_artifacts[k_obelisk_color_count] = {
-		(t_artifact_type)231, (t_artifact_type)70, (t_artifact_type)6, (t_artifact_type)189,
-		(t_artifact_type)120, (t_artifact_type)83, (t_artifact_type)193, (t_artifact_type)78,
-		(t_artifact_type)180, (t_artifact_type)115, (t_artifact_type)0, (t_artifact_type)1
-	};
 }
 
 VA(0x007c5fa0, 0xff)
@@ -109,7 +102,7 @@ VA(0x007c6610, 0xeb)
 void t_obelisk_data::set_reward_list_to_defaults(t_obelisk_color color)
 {
 	m_rewards.clear();
-	m_rewards.push_back(new t_obelisk_reward_artifact(k_default_artifacts[color], 1));
+	m_rewards.push_back(new t_obelisk_reward_artifact(k_default_obelisk_artifact[color], 1));
 }
 
 VA(0x007c6700, 0xd8)

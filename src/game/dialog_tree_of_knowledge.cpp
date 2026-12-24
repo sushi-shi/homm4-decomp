@@ -7,6 +7,7 @@
 #include "bitmap_group_cache.h"
 #include "bitmap_group_window.h"
 #include "bitmap_layer_window.h"
+#include "blacksmith_window.h"
 #include "button_cache.h"
 #include "creature_select_window.h"
 #include "external_string.h"
@@ -22,8 +23,6 @@
 
 #include "va.h"
 
-extern t_button_cache const    k_buy_button;
-extern t_external_string const k_hotkey_buy;
 extern t_bitmap_group_cache    k_stat_icons_82;
 
 static int const k_price_in_gold = 2500;

@@ -489,6 +489,7 @@ void t_win_lose_window::init_bink(t_game_over_result result, t_window* parent, t
 
 	t_cached_ptr<t_bitmap_group> bitmaps;
 	t_bitmap_layer const*        layer;
+	t_window*                    window;
 	t_screen_point               position;
 	t_handler_1<t_window*>       handler = bound_handler(*this, &t_win_lose_window::end);
 
@@ -506,13 +507,13 @@ void t_win_lose_window::init_bink(t_game_over_result result, t_window* parent, t
 	}
 
 	layer = bitmaps->find("top");
-	new t_bitmap_layer_window(layer, position, this, true);
+	window = new t_bitmap_layer_window(layer, position, this, true);
 	layer = bitmaps->find("left");
-	new t_bitmap_layer_window(layer, position, this, true);
+	window = new t_bitmap_layer_window(layer, position, this, true);
 	layer = bitmaps->find("bottom");
-	new t_bitmap_layer_window(layer, position, this, true);
+	window = new t_bitmap_layer_window(layer, position, this, true);
 	layer = bitmaps->find("right");
-	new t_bitmap_layer_window(layer, position, this, true);
+	window = new t_bitmap_layer_window(layer, position, this, true);
 }
 
 VA(0x004a3dd0, 0x758)
@@ -1281,10 +1282,10 @@ void t_adventure_frame::create_buttons()
 		set_help(m_spell_button, help, "cast_spell");
 		m_spell_button->add_hotkey(t_key_event(k_hotkeys_cast_spell.c_str()[0]));
 	}
-	if (layer = m_bitmaps->find("marketplace_button"))
+	if (m_bitmaps->find("marketplace_button"))
 	{
 		m_marketplace_button = create_button("marketplace", k_marketplace_button, origin);
-		if (m_marketplace_button != 0)
+		if (m_marketplace_button)
 			m_marketplace_button->set_click_handler(
 				discard_argument<t_button*>(bound_handler(*this, &t_adventure_frame::marketplace)));
 	}
@@ -1461,8 +1462,6 @@ void t_adventure_frame::spellbook_click(t_button* button)
 	cast_adventure_spell(*army, slot, window->get_selected_spell(), 0);
 }
 
-// Evidence: the debug build adds the windows through add_to_non_permanent_windows_list. Retail has push_back inline at all ten
-// places, for which a function in between leaves too little.
 VA(0x004acbb0, 0x2160)
 void t_adventure_frame::set_resolution(int resolution)
 {
@@ -1505,42 +1504,52 @@ void t_adventure_frame::set_resolution(int resolution)
 		break;
 	}
 
-	t_bitmap_layer const* resources_layer = 0;
+	t_screen_point        origin(0, 0);
+	t_bitmap_layer const* resources_layer;
 	t_bitmap_layer const* gold_layer;
 	t_bitmap_layer const* right_layer;
 	t_bitmap_layer const* layer;
+	t_window*             window;
 
 	if (resolution == 800)
 	{
-		m_resources_bar = new t_button(t_screen_point(0, 0), this);
+		m_resources_bar = new t_button(origin, this);
 		m_resources_bar->set_click_handler(bound_handler(*this, &t_adventure_frame::resources_bar_clicked));
 		resources_layer = m_bitmaps->find("resources_background");
 		m_resources_bar->set_released_image(
-			new t_bitmap_layer_window(resources_layer, t_screen_point(0, 0), m_resources_bar.get(), true));
+			new t_bitmap_layer_window(resources_layer, origin, m_resources_bar.get(), true));
 		m_resources_bar->set_visible(false);
-		m_non_permanent_windows.push_back(m_resources_bar.get());
-		m_gold_bar = new t_button(t_screen_point(0, 0), this);
+		m_non_permanent_windows.push_back(m_resources_bar);
+		m_gold_bar = new t_button(origin, this);
 		m_gold_bar->set_click_handler(bound_handler(*this, &t_adventure_frame::gold_bar_clicked));
 		gold_layer = m_bitmaps->find("gold_background");
-		m_gold_bar->set_released_image(new t_bitmap_layer_window(gold_layer, t_screen_point(0, 0), m_gold_bar.get(), true));
-		m_non_permanent_windows.push_back(m_gold_bar.get());
+		m_gold_bar->set_released_image(new t_bitmap_layer_window(gold_layer, origin, m_gold_bar.get(), true));
+		m_non_permanent_windows.push_back(m_gold_bar);
 	}
-	m_non_permanent_windows.push_back(new t_bitmap_layer_window(m_bitmaps->find("top"), t_screen_point(0, 0), this, true));
-	m_non_permanent_windows.push_back(new t_bitmap_layer_window(m_bitmaps->find("top_border"), t_screen_point(0, 0), this, true));
-	m_non_permanent_windows.push_back(new t_bitmap_layer_window(m_bitmaps->find("left"), t_screen_point(0, 0), this, true));
-	m_non_permanent_windows.push_back(new t_bitmap_layer_window(m_bitmaps->find("left_border"), t_screen_point(0, 0), this, true));
+	window = new t_bitmap_layer_window(m_bitmaps->find("top"), origin, this, true);
+	m_non_permanent_windows.push_back(window);
+	window = new t_bitmap_layer_window(m_bitmaps->find("top_border"), origin, this, true);
+	m_non_permanent_windows.push_back(window);
+	window = new t_bitmap_layer_window(m_bitmaps->find("left"), origin, this, true);
+	m_non_permanent_windows.push_back(window);
+	window = new t_bitmap_layer_window(m_bitmaps->find("left_border"), origin, this, true);
+	m_non_permanent_windows.push_back(window);
 	right_layer = m_bitmaps->find("right");
-	m_right_window = new t_bitmap_layer_window(right_layer, t_screen_point(0, 0), this, true);
+	m_right_window = new t_bitmap_layer_window(right_layer, origin, this, true);
 	m_non_permanent_windows.push_back(m_right_window);
-	m_non_permanent_windows.push_back(new t_bitmap_layer_window(m_bitmaps->find("right_border"), t_screen_point(0, 0), this, true));
-	m_non_permanent_windows.push_back(new t_bitmap_layer_window(m_bitmaps->find("bottom"), t_screen_point(0, 0), this, true));
-	m_non_permanent_windows.push_back(new t_bitmap_layer_window(m_bitmaps->find("bottom_border"), t_screen_point(0, 0), this, true));
+	window = new t_bitmap_layer_window(m_bitmaps->find("right_border"), origin, this, true);
+	m_non_permanent_windows.push_back(window);
+	window = new t_bitmap_layer_window(m_bitmaps->find("bottom"), origin, this, true);
+	m_non_permanent_windows.push_back(window);
+	window = new t_bitmap_layer_window(m_bitmaps->find("bottom_border"), origin, this, true);
+	m_non_permanent_windows.push_back(window);
 	create_adventure_map_window();
 
-	t_screen_point origin = m_right_window->get_screen_rect().top_left() - get_screen_rect().top_left();
+	t_screen_point right_origin;
 
+	right_origin = to_client(m_right_window->get_screen_rect().top_left());
 	create_buttons();
-	m_creature_details.create(m_bitmaps, m_right_window, origin, m_right_window, origin);
+	m_creature_details.create(m_bitmaps, m_right_window, right_origin, m_right_window, right_origin);
 
 	t_help_block const& help = get_help_block("shared");
 
@@ -1574,19 +1583,19 @@ void t_adventure_frame::set_resolution(int resolution)
 	}
 
 	t_screen_rect rect;
+	t_screen_rect frame_rect;
 
 	rect = m_bitmaps->find("town_scrollbar")->get_rect();
-	m_town_scrollbar = new t_scrollbar(rect.top_left() - origin, rect.height(), m_right_window.get(), 0, 0, true);
+	m_town_scrollbar = new t_scrollbar(rect.top_left() - right_origin, rect.height(), m_right_window.get(), 0, 0, true);
 	rect = m_bitmaps->find("army_scrollbar")->get_rect();
-	m_army_scrollbar = new t_scrollbar(rect.top_left() - origin, rect.height(), m_right_window.get(), 0, 0, true);
+	m_army_scrollbar = new t_scrollbar(rect.top_left() - right_origin, rect.height(), m_right_window.get(), 0, 0, true);
 
-	t_player&     player = m_map->get_local_player();
-	t_screen_rect frame_rect;
+	t_player& player = m_map->get_local_player();
 
 	rect = m_bitmaps->find("town_list")->get_rect();
 	frame_rect = g_small_town_list_bitmaps.get()->find("frame")->get_rect();
 	rect.right = rect.left + frame_rect.width();
-	m_town_list = new t_town_list_window(rect - origin, m_right_window.get(), true);
+	m_town_list = new t_town_list_window(rect - right_origin, m_right_window.get(), true);
 	m_town_list->set_select_handler(add_2nd_argument(bound_handler(*this, &t_adventure_frame::select_town), true));
 	m_town_list->set_double_click_handler(bound_handler(*this, &t_adventure_frame::show_town_dialog));
 	m_town_list->set_map(*m_map);
@@ -1594,22 +1603,22 @@ void t_adventure_frame::set_resolution(int resolution)
 	m_town_list->attach(m_town_scrollbar.get());
 	m_town_scrollbar->set_page_size(rect.height() / frame_rect.height());
 
+	t_screen_point    point;
 	t_creature_array* army = 0;
 
 	if (m_selected_army != 0)
-		army = m_selected_army.get();
+		army = &m_selected_army->get_creatures();
 	layer = m_bitmaps->find("army");
 	if (layer != 0)
 	{
-		t_screen_point point = layer->get_rect().top_left() - right_layer->get_rect().top_left();
-
+		point = layer->get_rect().top_left() - right_layer->get_rect().top_left();
 		m_army_window = new t_creature_array_window(point, army, t_creature_array_window::k_layout_columns, 0,
 		                                            m_right_window.get(), this, true, true);
 		m_army_window->set_select_handler(bound_handler(*this, &t_adventure_frame::select_creature));
 		m_army_window->set_double_click_handler(bound_handler(*this, &t_adventure_frame::creature_double_click));
 		m_army_window->set_change_handler(bound_handler(*this, &t_adventure_frame::creature_array_changed));
 	}
-	m_scroll_position = m_bitmaps->find("day_scroll")->get_rect().top_left() - origin;
+	m_scroll_position = m_bitmaps->find("day_scroll")->get_rect().top_left() - right_origin;
 	m_day_window = new t_day_scroll_window;
 	m_day_window->init(m_scroll_position, m_right_window.get(), m_map->get_day());
 	if (m_player_window != 0)
@@ -1627,7 +1636,7 @@ void t_adventure_frame::set_resolution(int resolution)
 	rect = m_bitmaps->find("hero_list")->get_rect();
 	frame_rect = g_army_rings.get()->find("army_frame")->get_rect();
 	rect.right = rect.left + frame_rect.width();
-	m_army_list = new t_army_list_window(rect - origin, m_right_window.get(), false);
+	m_army_list = new t_army_list_window(rect - right_origin, m_right_window.get(), false);
 	m_army_list->set_select_handler(bound_handler(*this, &t_adventure_frame::select_army));
 	m_army_list->set_double_click_handler(bound_handler(*this, &t_adventure_frame::show_army_dialog));
 	m_army_list->set_army_array(player.get_armies());
@@ -3769,7 +3778,9 @@ bool t_adventure_frame::menu_click(int item)
 
 			if (m_selected_army != 0 && create_artifact_cheat(item, artifact))
 			{
-				m_selected_army->add(artifact);
+				t_creature_array* creatures = m_selected_army.get();
+
+				creatures->add(artifact);
 				return true;
 			}
 			if (m_selected_army != 0 && create_creature_cheat(item, *m_selected_army))
@@ -4411,11 +4422,9 @@ bool t_adventure_frame::process_message(t_counted_ptr<t_network_message> message
 		return true;
 	case k_message_map_replaced:
 		net_map_replace(message);
-		return false;
-	default:
-		return false;
+		break;
 	case k_message_player_left:
-		m_messages[k_any_computer].push_back(message);
+		m_messages.insert(t_message_map::value_type(k_any_computer, t_message_list())).first->second.push_back(message);
 		return true;
 	case k_message_map_changed:
 	{
@@ -4436,7 +4445,7 @@ bool t_adventure_frame::process_message(t_counted_ptr<t_network_message> message
 			player = &m_map->get_current_player();
 		else
 			player = &m_map->get_player(i);
-		m_messages[message->get_sender_id()].push_back(message);
+		m_messages.insert(t_message_map::value_type(message->get_sender_id(), t_message_list())).first->second.push_back(message);
 		return true;
 	}
 	case k_message_game_over:
@@ -4467,9 +4476,10 @@ bool t_adventure_frame::process_message(t_counted_ptr<t_network_message> message
 	case k_message_booty:
 	case k_message_prisoners:
 	case k_message_gateway_battle:
-		m_messages[message->get_sender_id()].push_back(message);
+		m_messages.insert(t_message_map::value_type(message->get_sender_id(), t_message_list())).first->second.push_back(message);
 		return true;
 	}
+	return false;
 }
 
 // Evidence: the names of these two are not known. process_queued_messages calls net_drop, get and hold_updates although it has
@@ -5171,7 +5181,10 @@ void t_adventure_frame::evaluate_victory_condition()
 		if (live_count == 0)
 			game_over(k_game_over_lost, -1, true);
 		else
-			game_over(k_game_over_won, m_map->get_player(winner).get_team(), true);
+		{
+			team = m_map->get_player(winner).get_team();
+			game_over(k_game_over_won, team, true);
+		}
 		return;
 	}
 

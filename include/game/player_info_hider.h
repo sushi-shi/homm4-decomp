@@ -8,8 +8,9 @@ class t_player_info_hider
 {
 public:
 	t_player_info_hider(t_adventure_frame& frame)
-		: m_is_hidden(true), m_frame(frame)
+		: m_frame(frame)
 	{
+		m_is_hidden = true;
 		m_frame.hide_player_info();
 	}
 	~t_player_info_hider()

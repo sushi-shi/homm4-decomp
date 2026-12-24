@@ -14,7 +14,10 @@ from homm4 import model
 from homm4.census import eh
 from homm4.compare import normalize, report
 from homm4.core import coff
+from homm4.core import hold
 from homm4.core.pe import Section
+
+hold.refuse("a run of the unit tests", "build the unit you work on, `homm4 build --fast UNIT`, and commit it.")
 
 BASE = 0x400000
 CALLEE, OTHER, DATA, FUNCTION = 0x2000, 0x3000, 0x9000, 0x1000

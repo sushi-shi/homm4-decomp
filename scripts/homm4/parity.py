@@ -15,7 +15,7 @@ from itertools import zip_longest
 from pathlib import Path
 
 from homm4.compile import cc
-from homm4.core import wine
+from homm4.core import hold, wine
 from homm4.core.project import ROOT, sources
 
 OUT = ROOT / "build/parity"
@@ -96,6 +96,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("data", nargs="+", type=Path, help="files of the game, or folders with them")
     parser.add_argument("--kind", action="append", help="only this kind; can be repeated")
     args = parser.parse_args(argv)
+    hold.refuse("`homm4 parity`", "build the unit you work on, `homm4 build --fast UNIT`, and commit it.")
     if not ORACLE.is_file():
         raise SystemExit("[parity] `cargo build --release` in tools/ makes homm4-oracle")
     link()

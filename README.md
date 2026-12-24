@@ -23,10 +23,16 @@ homm4 build
 compiles every unit that has source, compares it with the game and prints the scores. Everything it writes is in
 `build/`, which Git ignores.
 
+For now `homm4 build` without `--fast` refuses to start, like the tests and the other checks: first we match as many
+functions as possible ([AGENTS.md](AGENTS.md#the-order-of-the-work)). A fresh checkout needs that first build once:
+`HOMM4_ALLOW_CHECKS=1 homm4 build`.
+
 ## Working on a function
 
 ```sh
-homm4 sema disasm 0x00401450                # the original machine code
+homm4 sema find abbreviate                  # its address
+homm4 sema read 0x00401450                  # the original machine code in short form; `disasm` for all of it
+homm4 sema c 0x00401450                     # Ghidra's C of it
 homm4 build --fast abbreviate_number        # compile src/game/abbreviate_number.cpp and score it
 homm4 sema diff 0x00401450 --summary        # what still differs
 homm4 status functions --non-exact          # what is not finished

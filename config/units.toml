@@ -1535,6 +1535,11 @@ source = "src/game/battlefield_preset_map_in_game.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "battlefield_window"
+source = "src/game/battlefield_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "adv_prison"
 source = "src/game/adv_prison.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
@@ -1552,4 +1557,21 @@ flags = "game_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "ai_value"
 source = "src/game/ai_value.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+||||||| bf8c2e5
+
+
+[[unit]]
+unit = "weekly_generator"
+source = "src/game/weekly_generator.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "adv_windmill"
+source = "src/game/adv_windmill.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dialog_cinematic"
+source = "src/game/dialog_cinematic.cpp"
 flags = "game_o2_ob2_mt_gx_gr"

@@ -38,4 +38,10 @@ inline t_enum enum_add(t_enum value, int amount)
 	return enum_incr(value, amount);
 }
 
+template <class t_enum>
+inline t_enum enum_subtract(t_enum value, int amount)
+{
+	return enum_decr(value, amount);
+}
+
 #endif

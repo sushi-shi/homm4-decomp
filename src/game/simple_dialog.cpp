@@ -25,7 +25,7 @@ void ok_dialog(std::string const& text, t_screen_point point, std::string const&
 		dialog->set_default_result(1);
 	else
 		dialog->clear_default_result();
-	dialog->open(point, dialog->get_parent()->get_client_rect(), true, k_align_bottom, false);
+	dialog->open(point, true, k_align_bottom, false);
 	dialog->run_modal(false);
 }
 
@@ -60,7 +60,7 @@ bool yes_no_dialog(std::string const& text, t_screen_point point, bool has_defau
 		dialog->set_default_result(default_result);
 	else
 		dialog->clear_default_result();
-	dialog->open(point, dialog->get_parent()->get_client_rect(), true, k_align_bottom, false);
+	dialog->open(point, true, k_align_bottom, false);
 	return dialog->run_modal(false) != 0;
 }
 

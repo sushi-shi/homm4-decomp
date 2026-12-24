@@ -1,11 +1,11 @@
 <!-- Written by `homm4 status update`; do not edit. -->
 # Scores
 
-**Heroes of Might and Magic IV Complete 3.0: 28.50% matched (MAX)**
+**Heroes of Might and Magic IV Complete 3.0: 28.80% matched (MAX)**
 
-- Functions exact: 6,980 / 23,570
-- Weighted by size over 4,898,594 bytes of code. CUR 6,980 exact (28.50%), HIST 6,980 exact (28.50%).
-- Units with source: 279 / 657
+- Functions exact: 7,078 / 23,570
+- Weighted by size over 4,898,594 bytes of code. CUR 7,077 exact (28.80%), HIST 7,079 exact (28.81%).
+- Units with source: 285 / 657
 
 | Unit | Functions exact MAX | Fuzzy MAX | Fuzzy CUR |
 |:---|---:|---:|---:|
@@ -19,9 +19,10 @@
 | `actor_sequence` | 61 / 61 | 100.00% | 100.00% |
 | `adv_actor_action` | 2 / 2 | 100.00% | 100.00% |
 | `adv_actor_model_definition` | 4 / 4 | 100.00% | 100.00% |
+| `adv_garrison` | 26 / 27 | 99.14% | 99.14% |
 | `adv_object_model` | 33 / 33 | 100.00% | 100.00% |
 | `adv_object_type` | 155 / 155 | 100.00% | 100.00% |
-| `adventure_map` | 53 / 550 | 10.24% | 10.24% |
+| `adventure_map` | 71 / 550 | 13.57% | 13.57% |
 | `alignment_relationship` | 2 / 2 | 100.00% | 100.00% |
 | `animated_window` | 7 / 7 | 100.00% | 100.00% |
 | `animation` | 4 / 4 | 100.00% | 100.00% |
@@ -38,6 +39,8 @@
 | `basic_dialog` | 108 / 108 | 100.00% | 100.00% |
 | `battlefield_passablity_map` | 6 / 6 | 100.00% | 100.00% |
 | `battlefield_preset_map` | 9 / 9 | 100.00% | 100.00% |
+| `battlefield_preset_map_cache` | 14 / 15 | 97.19% | 97.19% |
+| `battlefield_preset_map_in_game` | 5 / 5 | 100.00% | 100.00% |
 | `bitmap_cursor` | 4 / 4 | 100.00% | 100.00% |
 | `bitmap_group` | 22 / 22 | 100.00% | 100.00% |
 | `bitmap_group_window` | 10 / 10 | 100.00% | 100.00% |
@@ -59,9 +62,10 @@
 | `cache_base` | 11 / 11 | 100.00% | 100.00% |
 | `cached_grail_data_source` | 2 / 2 | 100.00% | 100.00% |
 | `campaign_file` | 9 / 10 | 85.07% | 85.07% |
-| `campaign_file_header` | 92 / 105 | 78.38% | 78.38% |
+| `campaign_file_header` | 92 / 105 | 78.39% | 78.39% |
 | `campaign_file_ref` | 10 / 10 | 100.00% | 100.00% |
 | `unit_1ad520` | 2 / 5 | 97.68% | 97.68% |
+| `campaign_position_choice_dialog` | 22 / 23 | 97.34% | 97.34% |
 | `can_cast` | 216 / 216 | 100.00% | 100.00% |
 | `carryover_hero` | 14 / 14 | 100.00% | 100.00% |
 | `check_artifact_influence` | 25 / 25 | 100.00% | 100.00% |
@@ -93,11 +97,13 @@
 | `default_artifacts` | 145 / 145 | 100.00% | 100.00% |
 | `dialog_box` | 9 / 9 | 100.00% | 100.00% |
 | `dialog_box_bitmaps` | 2 / 2 | 100.00% | 100.00% |
-| `dialog_campaign_selection` | 42 / 42 | 100.00% | 100.00% |
+| `dialog_campaign_selection` | 41 / 42 | 98.51% | 98.51% |
 | `dialog_combat_options` | 56 / 56 | 100.00% | 100.00% |
 | `dialog_file` | 49 / 49 | 100.00% | 100.00% |
 | `dialog_load_game` | 19 / 19 | 100.00% | 100.00% |
+| `dialog_magic_university` | 2 / 2 | 100.00% | 100.00% |
 | `dialog_options_base` | 30 / 30 | 100.00% | 100.00% |
+| `dialog_resurrect` | 7 / 7 | 100.00% | 100.00% |
 | `dialog_save_game` | 27 / 27 | 100.00% | 100.00% |
 | `direct_paint_surface` | 8 / 8 | 100.00% | 100.00% |
 | `direct_surface_16` | 6 / 6 | 100.00% | 100.00% |
@@ -159,7 +165,7 @@
 | `owned_scriptable_adv_object` | 9 / 9 | 100.00% | 100.00% |
 | `paint_surface` | 11 / 11 | 100.00% | 100.00% |
 | `pixel_format` | 2 / 2 | 100.00% | 100.00% |
-| `player` | 120 / 125 | 99.27% | 99.27% |
+| `player` | 125 / 125 | 100.00% | 100.00% |
 | `player_color` | 3 / 3 | 100.00% | 100.00% |
 | `popup_window` | 19 / 19 | 100.00% | 100.00% |
 | `unit_3e7820` | 1 / 1 | 100.00% | 100.00% |

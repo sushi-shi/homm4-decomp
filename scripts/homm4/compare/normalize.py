@@ -326,6 +326,15 @@ class Comparison:
             return name, 0
         return self.constants.get(rva, raw)
 
+    def is_false_fold(self, ours: Ours, rva: int) -> bool:
+        """Whether the function at `rva` has another name and other instructions, whatever they refer to."""
+        if model.plain(self.names.main(rva) or "") == model.plain(ours.symbol.name):
+            return False
+        mine, retail = bytearray(ours.data), bytearray(self.image.read(rva, len(ours.data)))
+        for offset, *_ in ours.fixups:
+            mine[offset:offset + 4] = retail[offset:offset + 4] = bytes(4)
+        return mine != retail
+
     def objects(self) -> tuple[coff.Coff, coff.Coff]:
         """(base, target): what objdiff compares."""
         base, target = Writer(), Writer()
@@ -363,6 +372,9 @@ class Comparison:
         for ours in self.ours.functions:
             if id(ours) not in paired:
                 rva = self.address(ours.symbol)
+                if rva is not None and self.is_false_fold(ours, rva):
+                    self.findings.append(("fold", ours.symbol.name, "config/retail/folds.tsv sends it to "
+                                          f"{self.display(rva)}, but our body has other instructions"))
                 self.findings.append(("extra", ours.symbol.name, "no address is known for it" if rva is None else
                                       f"{rva + self.image.base:#x} belongs to {tables.unit_of(rva)}"))
 

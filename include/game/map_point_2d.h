@@ -2,6 +2,8 @@
 #ifndef MAP_POINT_2D_H
 #define MAP_POINT_2D_H
 
+#include <math.h>
+
 struct t_map_point_2d
 {
 	t_map_point_2d()
@@ -83,7 +85,7 @@ inline bool operator<(t_map_point_2d const& left, t_map_point_2d const& right)
 
 inline t_map_point_2d operator+(t_map_point_2d const& left, t_map_point_2d const& right)
 {
-	t_map_point_2d result = left;
+	t_map_point_2d result(left);
 
 	result += right;
 	return result;
@@ -91,7 +93,7 @@ inline t_map_point_2d operator+(t_map_point_2d const& left, t_map_point_2d const
 
 inline t_map_point_2d operator-(t_map_point_2d const& left, t_map_point_2d const& right)
 {
-	t_map_point_2d result = left;
+	t_map_point_2d result(left);
 
 	result -= right;
 	return result;
@@ -99,7 +101,7 @@ inline t_map_point_2d operator-(t_map_point_2d const& left, t_map_point_2d const
 
 inline t_map_point_2d operator|(t_map_point_2d const& left, t_map_point_2d const& right)
 {
-	t_map_point_2d result = left;
+	t_map_point_2d result(left);
 
 	result |= right;
 	return result;
@@ -107,7 +109,7 @@ inline t_map_point_2d operator|(t_map_point_2d const& left, t_map_point_2d const
 
 inline t_map_point_2d operator&(t_map_point_2d const& point, int const& mask)
 {
-	t_map_point_2d result = point;
+	t_map_point_2d result(point);
 
 	result &= mask;
 	return result;
@@ -115,7 +117,7 @@ inline t_map_point_2d operator&(t_map_point_2d const& point, int const& mask)
 
 inline t_map_point_2d operator*(t_map_point_2d const& point, int factor)
 {
-	t_map_point_2d result = point;
+	t_map_point_2d result(point);
 
 	result *= factor;
 	return result;
@@ -123,7 +125,7 @@ inline t_map_point_2d operator*(t_map_point_2d const& point, int factor)
 
 inline t_map_point_2d operator/(t_map_point_2d const& point, int divisor)
 {
-	t_map_point_2d result = point;
+	t_map_point_2d result(point);
 
 	result /= divisor;
 	return result;
@@ -131,7 +133,7 @@ inline t_map_point_2d operator/(t_map_point_2d const& point, int divisor)
 
 inline t_map_point_2d operator<<(t_map_point_2d const& point, int shift)
 {
-	t_map_point_2d result = point;
+	t_map_point_2d result(point);
 
 	result <<= shift;
 	return result;
@@ -139,7 +141,7 @@ inline t_map_point_2d operator<<(t_map_point_2d const& point, int shift)
 
 inline t_map_point_2d operator>>(t_map_point_2d const& point, int shift)
 {
-	t_map_point_2d result = point;
+	t_map_point_2d result(point);
 
 	result >>= shift;
 	return result;
@@ -149,6 +151,11 @@ inline t_map_point_2d operator>>(t_map_point_2d const& point, int shift)
 inline int distance_squared(t_map_point_2d const& distance)
 {
 	return distance.row * distance.row + distance.column * distance.column;
+}
+
+inline double distance(t_map_point_2d const& offset)
+{
+	return sqrt(double(distance_squared(offset)));
 }
 
 #endif

@@ -80,11 +80,16 @@ def direct(unit: str) -> bytes:
     return (cc.BASE / f"{unit}.obj").read_bytes()
 
 
+def wanted(unit: str) -> str:
+    """The key of the unit's streams and traces as the sources stand: that of its object, and the shim."""
+    return cc.wanted(unit, cc.flags_of(unit)) + _key(sources()[unit].compiler)
+
+
 def capture(unit: str) -> Path:
     """The folder with the streams and the trace of a unit, brought up to date."""
     folder = UNITS / unit
     record = folder / "key"
-    key = cc.wanted(unit, cc.flags_of(unit)) + _key(sources()[unit].compiler)
+    key = wanted(unit)
     if record.is_file() and record.read_text() == key:
         return folder
     record.unlink(missing_ok=True)

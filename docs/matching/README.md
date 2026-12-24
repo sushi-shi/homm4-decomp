@@ -92,7 +92,7 @@ nothing is wrong with its source: the unit lacks a function in front of it, ofte
 
 ## 4. Commit
 
-Commit the source. The coordinator banks the scores with `homm4 status update`.
+Commit the source. The coordinator banks the scores when the checks run.
 
 ## References that need a reason
 
@@ -341,7 +341,7 @@ The build pairs the initializers of a unit in their order. If ours are not as ma
 those whose bytes leave no choice. So no row of `names.tsv` is needed for an `_$E`, and its number does not matter.
 
 An inline constructor in a class that has a `t_copy_on_write_ptr` changes the initializers of every unit that includes
-the class. Build those units before you add or remove one.
+the class. So add or remove one only with evidence.
 
 ## Where the bodies of a template stand
 

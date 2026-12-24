@@ -30,6 +30,7 @@
 #include "global_event.h"
 #include "isometric_map.h"
 #include "obelisk_data.h"
+#include "obelisk_marker.h"
 #include "path_search_type.h"
 #include "player.h"
 #include "scenario_cut_scene_info.h"
@@ -82,6 +83,11 @@ public:
 	}
 	void            add(t_army* army);
 	void            add(t_ownable_garrisonable_adv_object* garrison);
+	void            add_obelisk_marker(t_obelisk_color color, t_obelisk_marker const& marker)
+	{
+		m_obelisk_markers[color].push_back(marker);
+	}
+	void            add_to_total_income(int amount);
 	void            add_respawn_point(t_respawn_point const& point);
 	void            cache_adventure_object_state(t_adventure_object* object);
 	void            add_mapped_name(std::string const& name, t_hero* hero);
@@ -106,10 +112,12 @@ public:
 		m_default_heroes.use(biography_id, portrait_id);
 	}
 	// What is left of the data of the map before while the map is read, later the data for the next map.
+	void                            add_deletion_marker(std::string const& name, t_adv_map_point const& point);
 	t_counted_ptr<t_carryover_data> build_carry_out_data(); // stores it first if that has not happened
 	t_counted_ptr<t_carryover_data> get_carry_in_data();
 	int             get_or_add_player_number(t_player_color color);
 	std::string     get_random_name(t_qualified_adv_object_type const& type); // for an object of the type
+	int             get_expansion_version() const; // that the map needs: 0 for none, else 1 or 2
 	int             get_player_number(t_player_color color) const; // less than 0 if nobody plays the color
 	bool            get_boolean_script_variable(std::string const& name, bool& value) const;
 	t_adventure_map_window* get_map_window() const;
@@ -317,7 +325,8 @@ private:
 	t_default_hero_list                   m_default_heroes;
 	char                                  m_unknown_120[0x10];
 	t_scenario_cut_scene_info             m_epilogue;
-	char                                  m_unknown_148[0xc8];
+	char                                  m_unknown_148[0xc4];
+	int                                   m_expansion; // that the map needs: 0 for none, else 1 or 2
 	t_campaign_file_ref                   m_campaign;
 	char                                  m_unknown_214[4];
 	int                                   m_first_object_id;
@@ -342,7 +351,8 @@ private:
 	bool                                  m_is_multi_scenario;
 	char                                  m_unknown_39a[0xda];
 	t_obelisk_data                        m_obelisk_data[k_obelisk_color_count];
-	char                                  m_unknown_564[0x94];
+	std::list<t_obelisk_marker>           m_obelisk_markers[k_obelisk_color_count];
+	char                                  m_unknown_5f4[4];
 	std::vector<t_object_node>            m_objects;
 	t_spell_ai_importance_map             m_spell_importance;
 	bool                                  m_unknown_618;

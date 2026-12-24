@@ -12,8 +12,10 @@ class t_combat_ai_spell_single_action : public t_abstract_combat_ai_spell_action
 public:
 	t_combat_ai_spell_single_action(t_battlefield& battlefield, t_combat_spell_single_target* spell,
 	                                t_counted_ptr<t_combat_creature> target, bool never_use,
-	                                double weight = std::numeric_limits<double>::quiet_NaN(), double unknown = k_never_use_weight)
-		: t_abstract_combat_ai_spell_action(battlefield, spell, never_use, weight, unknown), m_single_target_spell(spell), m_target(target)
+	                                double weight = std::numeric_limits<double>::quiet_NaN(),
+	                                double unknown = std::numeric_limits<double>::quiet_NaN())
+		: t_abstract_combat_ai_spell_action(battlefield, spell, never_use, weight, unknown), m_single_target_spell(spell),
+		  m_target(target)
 	{
 	}
 

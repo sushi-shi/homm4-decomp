@@ -61,7 +61,7 @@ void t_creature_detail_display::create(t_cached_ptr<t_bitmap_group> bitmaps, t_w
 	m_bitmaps = bitmaps;
 	m_parent = parent;
 	m_origin = origin;
-	m_unknown_48 = false;
+	m_is_boat = false;
 	m_name_text = create_text("creature_name", "", 0);
 	m_class_text = create_text("hero_class", "", 0);
 	m_health_text = create_text("creature_health", "health_text", k_text_hit_points, 0);

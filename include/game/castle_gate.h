@@ -42,6 +42,10 @@ public:
 	virtual void                 remove(t_battlefield& battlefield);
 	virtual bool                 write(t_combat_writer& writer) const;
 
+	t_map_point_2d get_position() const
+	{
+		return m_place_position;
+	}
 	t_map_rect_2d get_open_rect() const;
 	bool          is_open() const;
 	void          start_animation(t_battlefield& battlefield, t_gate_animation animation, t_handler handler);

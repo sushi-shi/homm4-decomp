@@ -26,5 +26,7 @@ extern t_button_cache const k_move_garrison_down_button;
 extern t_button_cache const k_move_up_button;
 extern t_button_cache g_max_button;
 extern t_button_cache g_ok_button;
+extern t_button_cache g_surface_button;
+extern t_button_cache g_underground_button;
 
 #endif

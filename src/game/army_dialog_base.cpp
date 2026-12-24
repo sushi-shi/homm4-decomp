@@ -56,7 +56,7 @@
 extern t_external_string const k_text_hero_level;
 
 DATA(0x00a99e00)
-static t_bitmap_group_cache g_army_layout("dialog.army.layout");
+t_bitmap_group_cache g_army_layout("dialog.army.layout");
 DATA(0x00a99df0)
 static t_button_cache g_dismiss_button("button.dismiss");
 DATA(0x00a99de0)
@@ -66,7 +66,7 @@ static t_button_cache g_move_tombstone_down_button("button.move_tombstone_down")
 DATA(0x00a99dc0)
 static t_button_cache g_move_tombstone_up_button("button.move_tombstone_up");
 DATA(0x00a99da8)
-static t_external_string const k_text_not_applicable("not_applicable.dialog");
+extern t_external_string const k_text_not_applicable("not_applicable.dialog");
 DATA(0x00a99da0)
 static t_bitmap_group_cache g_hide_potion_button("button.hide_potion");
 DATA(0x00a99d88)
@@ -695,7 +695,7 @@ void t_army_dialog_base::close_click(t_button* button)
 }
 
 DATA(0x00a99c18)
-static t_external_string const k_text_infinity_abbreviation("infinity_abbreviation.misc");
+extern t_external_string const k_text_infinity_abbreviation("infinity_abbreviation.misc");
 
 VA(0x00533c50, 0x9e5)
 void t_army_dialog_base::update_statistics()

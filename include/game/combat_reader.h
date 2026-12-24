@@ -24,6 +24,11 @@ class t_stationary_combat_object;
 class t_combat_reader
 {
 public:
+	t_combat_reader(t_battlefield& battlefield, std::streambuf& stream, unsigned short version)
+		: m_version(version), m_battlefield(battlefield), m_stream(stream)
+	{
+	}
+
 	t_battlefield& get_battlefield()
 	{
 		return m_battlefield;
@@ -56,6 +61,11 @@ private:
 class t_combat_writer
 {
 public:
+	t_combat_writer(t_battlefield const& battlefield, std::streambuf& stream)
+		: m_battlefield(battlefield), m_stream(stream)
+	{
+	}
+
 	t_battlefield const& get_battlefield()
 	{
 		return m_battlefield;

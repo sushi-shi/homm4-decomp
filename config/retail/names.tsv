@@ -1082,6 +1082,8 @@ rva	kind	unit	name
 0x57b0ec	data	-	??_7t_army_dialog_garrison@@6Bt_adventure_frame_listener@@@
 0x57b108	data	-	??_7t_army_dialog_garrison@@6Bt_drag_artifact_source_holder@@@
 0x57b124	data	-	??_7t_army_dialog_garrison@@6Bt_bitmap_layer_window@@@
+0x57b1b4	data	-	??_7t_army_info_window@@6Bt_adventure_frame_listener@@@
+0x57b1d0	data	-	??_7t_army_info_window@@6Bt_window@@@
 0x57b410	data	-	??_7t_cost_visitor@?%C:\Work\game\artifact_cost.cpp898915957@@6B@
 0x57bc34	data	-	??_7?$t_effect@Vt_cast_once_in_combat_base@t_artifact_prop@@$0DK@@t_artifact_prop@@6B@
 0x57bc54	data	-	??_7?$t_effect@Vt_combined_effect@t_artifact_prop@@$0DL@@t_artifact_prop@@6B@

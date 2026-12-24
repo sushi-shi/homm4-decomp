@@ -5,6 +5,8 @@
 #ifndef ADVENTURE_MAP_H
 #define ADVENTURE_MAP_H
 
+#include <assert.h>
+
 #include <bitset>
 #include <exception>
 #include <map>
@@ -100,6 +102,7 @@ public:
 		m_default_heroes.use(biography_id, portrait_id);
 	}
 	int             get_or_add_player_number(t_player_color color);
+	std::string     get_random_name(t_qualified_adv_object_type const& type); // for an object of the type
 	int             get_player_number(t_player_color color) const; // less than 0 if nobody plays the color
 	bool            get_boolean_script_variable(std::string const& name, bool& value) const;
 	t_adventure_map_window* get_map_window() const;
@@ -126,6 +129,7 @@ public:
 	void            remove(t_army* army);
 	void            set_loss_condition_string(t_player_color color, std::string const& text)
 	{
+		assert((color > k_player_none) && (color < k_player_gray));
 		m_loss_condition_strings[color] = text;
 	}
 	void            set_numeric_script_variable(std::string const& name, int value);
@@ -181,6 +185,16 @@ public:
 	{
 		return m_guards_can_move;
 	}
+	std::string const& get_loss_condition_string(t_player_color color) const
+	{
+		assert((color > k_player_none) && (color < k_player_gray));
+		return m_loss_condition_strings[color];
+	}
+	std::string const& get_victory_condition_string(t_player_color color) const
+	{
+		assert((color > k_player_none) && (color < k_player_gray));
+		return m_victory_condition_strings[color];
+	}
 	t_player* get_player(t_player_color color) const
 	{
 		int number = get_player_number(color);
@@ -193,6 +207,10 @@ public:
 	{
 		return *m_players[number];
 	}
+	std::vector<t_counted_ptr<t_player> > const& get_players() const
+	{
+		return m_players;
+	}
 	int get_player_count() const
 	{
 		return m_players.size();
@@ -200,7 +218,7 @@ public:
 	int          get_team_lighthouse_count(int player_number) const;
 	bool         has_human_players(int team) const;
 	int          which_team_owns_all_towns() const; // -1 if there is none
-	t_difficulty get_difficulty() const
+	t_difficulty get_player_difficulty() const
 	{
 		return m_difficulty;
 	}

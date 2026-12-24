@@ -841,7 +841,8 @@ std::vector<t_skill> t_hero::get_skill_choices(t_adventure_map const& map)
 			skill.mastery = t_skill_mastery(get_skill(k_skill_toughness) + 1);
 			chosen[skill.type] = true;
 			choices.push_back(skill);
-			if (skill.mastery == k_mastery_basic)
+			// Retail bug: the type stands where the mastery is meant, so toughness never counts as a new skill here.
+			if (skill.type == k_mastery_basic)
 				has_new_skill = true;
 		}
 	}

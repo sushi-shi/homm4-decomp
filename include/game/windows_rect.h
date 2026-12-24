@@ -6,6 +6,11 @@
 
 #include <windows.h>
 
+inline t_screen_rect from_windows_rect(RECT const& rect)
+{
+	return t_screen_rect(rect.left, rect.top, rect.right, rect.bottom);
+}
+
 inline RECT to_windows_rect(t_screen_rect const& rect)
 {
 	RECT result;

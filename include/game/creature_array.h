@@ -49,7 +49,10 @@ public:
 	virtual void                                expend_all_movement();
 	virtual void                                expend_most_movement(int remaining);
 	virtual bool                                is_graveyard() const;
-	virtual t_town_type                         get_boat_type() const;
+	virtual t_town_type                         get_boat_type() const
+	{
+		return k_town_none;
+	}
 	virtual t_abstract_grail_data_source const& get_grail_data() const;
 	virtual int                                 get_magic_dampener_bonus() const;
 	virtual int                                 get_movement(bool at_sea) const;

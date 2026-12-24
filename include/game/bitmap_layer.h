@@ -51,6 +51,10 @@ public:
 	{
 		draw(rect, bitmap, point);
 	}
+	void draw_to(t_screen_rect rect, t_abstract_bitmap<unsigned short>& bitmap) const
+	{
+		draw(rect, bitmap, rect.top_left());
+	}
 	// An opacity of 15 covers what is there.
 	void draw_to(t_screen_rect rect, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point, int opacity) const
 	{
@@ -62,6 +66,10 @@ public:
 			draw(rect, bitmap, point, opacity);
 	}
 	// All of it, from its own place.
+	void draw_to(t_abstract_bitmap<unsigned short>& bitmap) const
+	{
+		draw(m_rect, bitmap, m_rect.top_left());
+	}
 	void draw_to(t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point) const
 	{
 		draw(m_rect, bitmap, point + m_rect.top_left());

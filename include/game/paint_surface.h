@@ -37,6 +37,7 @@ public:
 	}
 	void set_screen_rect(t_screen_rect const& rect)
 	{
+		m_is_changed = false;
 		m_screen_rect = rect;
 	}
 	void set_window_origin(t_screen_point const& origin)

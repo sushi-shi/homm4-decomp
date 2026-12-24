@@ -1,18 +1,25 @@
 // The part of the adventure map that only knows tiles and the places and images of objects.
 //
 // Evidence: only what the units matched so far need is described. The debug map has the names. The order of the virtual
-// functions is that of the tables 0x009705dc and 0x00979aec, which go on behind the last one here.
+// functions is that of the tables 0x009705dc and 0x00979aec.
 #ifndef ABSTRACT_ADVENTURE_MAP_H
 #define ABSTRACT_ADVENTURE_MAP_H
 
-#include "abstract_tile.h"
-#include "copy_on_write_ptr.h"
-#include "difficulty.h"
-#include "screen_point.h"
-
 #include <string>
 
+#include "abstract_tile.h"
+#include "adv_map_point.h"
+#include "copy_on_write_ptr.h"
+#include "difficulty.h"
+#include "map_point_2d.h"
+#include "quad.h"
+#include "screen_point.h"
+
 class t_abstract_adv_object;
+class t_abstract_adventure_tile;
+class t_abstract_adventure_tile_vertex;
+class t_adventure_map_view_cell;
+class t_shroud_transition_map;
 struct t_level_map_point_2d;
 template <class t_type>
 class t_isometric_vertex_map;
@@ -24,19 +31,50 @@ public:
 
 	virtual int compute_height(t_abstract_adv_object const& object, t_level_map_point_2d const& point) const;
 	// The objects have numbers. -1 stands for none.
-	virtual int                          get_first_object_id() const = 0;
-	virtual int                          get_last_object_id() const = 0;
-	virtual int                          get_next_object_id(int object_id) const = 0;
-	virtual t_abstract_adv_object&       get_object(int object_id) = 0;
-	virtual t_abstract_adv_object const& get_object(int object_id) const = 0;
+	virtual int                            get_first_object_id() const = 0;
+	virtual int                            get_last_object_id() const = 0;
+	virtual int                            get_next_object_id(int object_id) const = 0;
+	virtual t_abstract_adv_object&         get_object(int object_id) = 0;
+	virtual t_abstract_adv_object const&   get_object(int object_id) const = 0;
+	virtual t_level_map_point_2d           get_object_pos(int object_id) const = 0;
+	virtual int                            get_prev_object_id(int object_id) const = 0;
+	virtual t_shroud_transition_map*       get_shroud_transition_map_ptr(int team) = 0;
+	virtual t_shroud_transition_map const* get_shroud_transition_map_ptr(int team) const = 0;
+	virtual t_abstract_adventure_tile const&        get_tile(t_level_map_point_2d point) const = 0;
+	virtual t_abstract_adventure_tile&              get_tile(t_level_map_point_2d point) = 0;
+	virtual t_abstract_adventure_tile_vertex const& get_tile_vertex(t_level_map_point_2d point) const = 0;
+	virtual t_abstract_adventure_tile_vertex&       get_tile_vertex(t_level_map_point_2d point) = 0;
+	virtual t_quad<t_abstract_adventure_tile_vertex const&> get_tile_vertex_quad(t_level_map_point_2d point) const;
+	virtual t_quad<t_abstract_adventure_tile_vertex&>       get_tile_vertex_quad(t_level_map_point_2d point);
+	virtual bool                                            is_floating(int object_id) const = 0;
 
-	void           apply_height_map(t_isometric_vertex_map<int> const& heights);
-	int            get_num_levels() const;
-	int            get_size() const;
-	int            get_vertex_row_end(int row) const;
-	int            get_vertex_row_start(int row) const;
-	bool           is_valid(t_level_map_point_2d const& point) const;
-	t_screen_point get_view_size() const;
+	t_abstract_adv_object const& get_const_object(int object_id) const
+	{
+		return get_object(object_id);
+	}
+	t_abstract_adventure_tile_vertex const& get_const_tile_vertex(t_level_map_point_2d point) const
+	{
+		return get_tile_vertex(point);
+	}
+	void                             apply_height_map(t_isometric_vertex_map<int> const& heights);
+	t_map_point_2d                   get_map_point(t_screen_point point) const;
+	std::string const&               get_map_description() const;
+	t_difficulty                     get_map_difficulty() const;
+	std::string const&               get_map_name() const;
+	int                              get_num_levels() const;
+	int                              get_object_height(int object_id) const;
+	int                              get_row_end(int row) const;
+	int                              get_row_start(int row) const;
+	t_screen_point                   get_screen_point(t_map_point_2d point) const;
+	int                              get_size() const;
+	long                             get_terrain_random_seed() const;
+	int                              get_vertex_row_end(int row) const;
+	int                              get_vertex_row_start(int row) const;
+	t_adventure_map_view_cell const& get_view_cell(int level, t_screen_point point) const;
+	t_screen_point                   get_view_size() const;
+	bool                             is_valid(t_map_point_2d const& point) const;
+	bool                             is_valid(t_level_map_point_2d const& point) const;
+	bool                             is_valid_view_cell(int level, t_screen_point const& point) const;
 
 protected:
 	t_abstract_adventure_map();
@@ -45,11 +83,18 @@ protected:
 	void set_map_description(std::string const& description);
 	void set_map_difficulty(t_difficulty difficulty);
 	void set_map_name(std::string const& name);
+	virtual void set_num_levels(int level_count);
+	virtual void stamp_object(int object_id);
+	virtual void unstamp_object(int object_id);
 
 private:
 	class t_impl;
 
 	t_copy_on_write_ptr<t_impl> m_impl;
 };
+
+// Whether a team sees nothing of an object, or saw it once but does not see it now.
+bool is_under_fog_of_war(t_abstract_adventure_map const& adventure_map, int team, int object_id);
+bool is_under_shroud(t_abstract_adventure_map const& adventure_map, int team, int object_id);
 
 #endif

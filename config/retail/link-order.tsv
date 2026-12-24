@@ -195,7 +195,7 @@ chain_lightning	0x1c7890	-	name
 chat_window	0x1c8e40	-	class
 cheats	0x1cc120	-	name
 check_artifact_influence	0x1cfe80	-	name
-unit_1d1190	0x1d1190	-	-
+circle_calculator	0x1d1190	-	hand
 clip_list	0x1d11b0	-	name
 cloud_animation	0x1d3980	-	class
 color_count	0x1d4570	-	order
@@ -451,8 +451,7 @@ override_input_handler	0x3d24e0	-	name
 ownable_event	0x3d2d70	-	name
 ownable_garrisonable_adv_object	0x3d3b10	-	name
 owned_adv_object	0x3d6b90	-	name
-owned_creature_array	0x3d6f30	-	name
-owned_scriptable_adv_object	0x3d6f50	-	name
+owned_scriptable_adv_object	0x3d6f30	-	name
 paint_surface	0x3d7a30	-	name
 palette_creator	0x3d7ea0	-	order
 panic	0x3d7ec0	-	name

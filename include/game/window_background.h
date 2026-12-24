@@ -39,7 +39,7 @@ public:
 
 protected:
 	void construct();
-	void init(t_screen_rect const& rect);
+	void init(t_screen_rect const& screen_rect);
 
 	t_cached_ptr<t_dialog_box_bitmaps> m_bitmaps;
 	t_screen_rect                      m_extent; // of all parts of the frame, in the coordinates of the image

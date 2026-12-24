@@ -13,6 +13,7 @@
 #include "interface_help.h"
 #include "key_code.h"
 #include "keyword_replacer.h"
+#include "new_map_dialog.h"
 #include "scrollbar.h"
 #include "simple_dialog.h"
 #include "standard_fonts.h"
@@ -29,9 +30,6 @@
 #include <fstream>
 #include <io.h>
 #include <string.h>
-
-extern t_external_string const k_text_cancel_button;
-extern t_external_string const k_text_parent_folder;
 
 DATA(0x00ab9188)
 extern t_external_string const k_text_read_failed("file.file_bad");
@@ -276,7 +274,7 @@ inline bool operator<(t_file_dialog_data const& left, t_file_dialog_data const& 
 	return left.time > right.time;
 }
 
-// Retail bug: the search is never closed.
+// The search is never closed.
 VA(0x006b1280, 0x7b9)
 void t_dialog_file::read_directory(std::string const& path)
 {

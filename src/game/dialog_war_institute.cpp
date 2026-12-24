@@ -23,7 +23,6 @@
 #include "va.h"
 
 extern t_external_string const k_hotkey_buy;
-extern t_button_cache const    k_learn_button;
 
 static int const k_price = 2000;
 

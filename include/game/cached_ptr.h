@@ -76,7 +76,7 @@ class t_cached_ptr : public t_cached_ptr_base
 {
 public:
 	t_cached_ptr();
-	// VC6 takes the two constructors for one if this one stands after the copy constructor.
+	// It must stand before the copy constructor, or VC6 takes the two for one.
 	template <class t_other>
 	t_cached_ptr(t_cached_ptr<t_other> const& other)
 	{

@@ -20,9 +20,10 @@ void t_material_display::init(t_cached_ptr<t_bitmap_group> bitmaps, t_player* pl
 	std::string           name;
 	t_help_block const&   help = get_help_block("material_display");
 	t_bitmap_layer const* layer;
+	int                   i;
 
 	m_player = player;
-	for (int i = 0; i < k_material_count; i++)
+	for (i = 0; i < k_material_count; i++)
 	{
 		if (m_visible_materials.test(i))
 		{

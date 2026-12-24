@@ -1065,7 +1065,7 @@ rva	kind	unit	name
 0x4a8e30	function	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
 0x4a8e40	function	town_prison_window	??_E?$t_bound_handler_2@Vt_town_prison_window@@PAVt_button@@H@@W7AEPAXI@Z
 0x4a8e60	function	town_prison_window	??_E?$t_bound_handler_2@Vt_town_prison_window@@PAVt_scrollbar@@H@@W7AEPAXI@Z
-0x4ab0b0	function	town_window	_$E157
+0x4ab0b0	function	town_window	_$E170
 0x4b4210	function	town_window	?layout_arrays@?1??get_layout_array@@YAAAVt_layout_array@?%C:\Work\game\town_window.cpp2264030838@@XZ@$AV?$vector@Vt_layout_array@?%C:\Work\game\town_window.cpp2264030838@@V?$allocator@Vt_layout_array@?%C:\Work\game\town_window.cpp2264030838@@@std@@@std@@A
 0x4c1680	function	town_window	??_E?$t_bound_handler_2@Vt_creature_detail_display@@PAVt_creature_array_window@@H@@W7AEPAXI@Z
 0x4c16a0	function	town_window	??_E?$t_bound_handler_1@Vt_town_window@@PAVt_button@@@@W7AEPAXI@Z
@@ -1083,6 +1083,7 @@ rva	kind	unit	name
 0x4d988c	function	-	_GetFileVersionInfoA@16
 0x4d9892	function	-	_GetFileVersionInfoSizeA@8
 0x4d98c0	function	-	_MemInitDefaultPool@0
+0x4e3bd5	function	-	?_query_new_mode@@YAHXZ
 0x4f1a44	function	-	??1_Winit@std@@QAE@XZ
 0x5702c4	data	network_manager	__imp__closesocket@4
 0x5702c8	data	network_manager	__imp__connect@12
@@ -1125,13 +1126,11 @@ rva	kind	unit	name
 0x571514	data	-	??_8t_academy@@7Bt_abstract_stationary_adv_object@@@
 0x5716d0	data	-	??_8t_actor@@7Bt_adventure_object@@@
 0x5716dc	data	-	??_8t_actor@@7Bt_abstract_adv_actor@@@
-0x5716f8	data	-	?prefix@?$t_resource_traits@Vt_actor_sequence_24@@@@2QBDB
 0x571978	data	-	??_7t_adv_abandoned_mine@@6Bt_adv_object_map_info@@@
 0x5719b8	data	-	??_7t_adv_abandoned_mine@@6B@
 0x571b30	data	-	??_8t_adv_abandoned_mine@@7B@
 0x571b38	data	-	??_8t_adv_abandoned_mine@@7Bt_adventure_object@@@
 0x571b44	data	-	??_8t_adv_abandoned_mine@@7Bt_abstract_stationary_adv_object@@@
-0x571d30	data	-	?prefix@?$t_resource_traits@Vt_adv_actor_model_definition@@@@2QBDB
 0x571d6c	data	adv_altar	_k_base_value
 0x571d84	data	-	??_7t_adv_altar@@6Bt_adv_object_map_info@@@
 0x571dc4	data	-	??_7t_adv_altar@@6B@
@@ -1510,7 +1509,6 @@ rva	kind	unit	name
 0x57a9a8	data	-	__real@4@3ffce617c20000000000
 0x57a9ac	data	-	__real@4@3ff7a3d70a0000000000
 0x57a9b8	data	-	__real@8@c006b400000000000000
-0x57aa50	data	-	?prefix@?$t_resource_traits@Vt_animation_24@@@@2QBDB
 0x57ac7c	data	-	??_8t_army@@7B@
 0x57ac84	data	-	??_8t_army@@7Bt_adventure_object@@@
 0x57ac90	data	-	??_8t_army@@7Bt_abstract_adv_actor@@@
@@ -1562,8 +1560,6 @@ rva	kind	unit	name
 0x57d430	data	-	??_7t_witch_hut@@6B@
 0x57d570	data	-	??_8t_witch_hut@@7Bt_adventure_object@@@
 0x57d57c	data	-	??_8t_witch_hut@@7Bt_abstract_stationary_adv_object@@@
-0x57d640	data	-	?prefix@?$t_resource_traits@Vt_bitmap_group_24@@@@2QBDB
-0x57d8f8	data	-	?prefix@?$t_resource_traits@Vt_bitmap_raw_24@@@@2QBDB
 0x57da44	data	-	??_7t_blacksmith_window@@6Bt_adventure_frame_listener@@@
 0x57da60	data	-	??_7t_blacksmith_window@@6Bt_window@@@
 0x57e16c	data	-	??_7t_buy_building_detail@@6Bt_adventure_frame_listener@@@
@@ -1620,16 +1616,12 @@ rva	kind	unit	name
 0x57f06c	data	-	??_7?$t_abstract_function_1@XK@@6B@
 0x57f078	data	-	??_7?$t_add_handler@K@@6B?$t_abstract_function_0@X@@@
 0x57f084	data	-	??_7?$t_add_handler@K@@6Bt_counted_object@@@
-0x57f1f0	data	-	?k_offsets@t_circle_calculator@@1QBUt_offset@1@B
-0x581bc8	data	-	?k_start_points@t_ring_calculator@@0QBFB
-0x581d64	data	-	?k_stop_points@t_ring_calculator@@0QBFB
 0x581f1c	data	-	??_7t_cloud_animation@@6B@
 0x581f2c	data	-	??_7t_cloud_animation@@6Bt_idle_processor@@@
 0x581f38	data	-	??_7t_cloud_animation@@6Bt_counted_object@@@
 0x581f54	data	-	??_7t_boulder_animation@?%C:\Work\game\cloud_animation.cpp115846254@@6B@
 0x581f64	data	-	??_7t_boulder_animation@?%C:\Work\game\cloud_animation.cpp115846254@@6Bt_idle_processor@@@
 0x581f70	data	-	??_7t_boulder_animation@?%C:\Work\game\cloud_animation.cpp115846254@@6Bt_counted_object@@@
-0x582170	data	-	?prefix@?$t_resource_traits@Vt_combat_actor_model_definition@@@@2QBDB
 0x582194	data	combat_ai	??_7t_suggest_retreat_done_listener@?%C:\Work\game\combat_ai.cpp3221110111@@6Bt_combat_termination_listener@@@
 0x5821a0	data	combat_ai	??_7t_suggest_retreat_done_listener@?%C:\Work\game\combat_ai.cpp3221110111@@6Bt_network_message_processor@@@
 0x5821ac	data	-	??_7t_combat_termination_listener@@6B@
@@ -1638,7 +1630,6 @@ rva	kind	unit	name
 0x582268	data	-	__real@8@c0008000000000000000
 0x582294	data	-	??_7t_combat_area_shader@@6Bt_combat_object_base@@@
 0x5822ac	data	-	??_7t_combat_area_shader@@6Bt_combat_saveable_object@@@
-0x582348	data	-	?prefix@?$t_resource_traits@Vt_combat_castle@@@@2QBDB
 0x582390	data	combat_context_coliseum	_?k_version@?1??write@t_combat_context_coliseum@@UBE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z@4GB
 0x582398	data	-	??_7t_combat_context_coliseum@@6B@
 0x582430	data	-	??_7t_combat_creature@@6Bt_has_defense@@@
@@ -2078,7 +2069,6 @@ rva	kind	unit	name
 0x5952c0	data	-	??_7t_spellbook_window@@6Bt_window@@@
 0x595444	data	-	??_7t_split_creatures_dialog@@6Bt_dialog_box@@@
 0x5954b0	data	-	??_7t_split_creatures_dialog@@6Bt_adventure_frame_listener@@@
-0x595630	data	heroes4	?prefix@?$t_resource_traits@Vt_string_table@@@@2QBDB
 0x595b54	data	-	??_7t_thieves_guild_window@@6Bt_adventure_frame_listener@@@
 0x595b70	data	-	??_7t_thieves_guild_window@@6Bt_window@@@
 0x595c04	data	timed_callback	??_7t_timed_callback@@6B@
@@ -2175,7 +2165,6 @@ rva	kind	unit	name
 0x66a1f8	data	dialog_network_host_game	_k_password_value
 0x66a1fc	data	dialog_network_host_game	_k_player_count_value
 0x6728ec	data	-	??_C@_0BB@IPLM@no_effect?4spells?$AA@
-0x673074	data	-	?g_material_keywords@@3PAPBDA
 0x674390	data	-	??_R0?AV?$t_constructor_failure@Vt_network_peer@@Vruntime_error@std@@@@@8
 0x6743fc	data	-	??_C@_0CB@HEJN@Received?5bytes?5?$CK?$CFd?$CK?3?5?$CI?$CFd?$CJ?9?$CFd?5?$CFd?6@
 0x674448	data	-	??_C@_0CL@NCEO@Receiving?5unfragmented?5msg?5?$CK?$CFd?$CK?5@
@@ -2443,8 +2432,8 @@ rva	kind	unit	name
 0x699adc	data	-	?_Nil@?$_Tree@Ut_attacker_defender_key@t_ai_combat_data_cache@@U?$pair@$$CBUt_attacker_defender_key@t_ai_combat_data_cache@@Vt_attack_angle_list@@@std@@U_Kfn@?$map@Ut_attacker_defender_key@t_ai_combat_data_cache@@Vt_attack_angle_list@@U?$less@Ut_attacker_defender_key@t_ai_combat_data_cache@@@std@@V?$allocator@Vt_attack_angle_list@@@5@@4@U?$less@Ut_attacker_defender_key@t_ai_combat_data_cache@@@4@V?$allocator@Vt_attack_angle_list@@@4@@std@@1PAU_Node@12@A
 0x699ae0	data	-	?_Nilrefs@?$_Tree@PBVt_combat_creature@@U?$pair@QBVt_combat_creature@@Ut_best_damage_data@t_ai_combat_data_cache@@@std@@U_Kfn@?$map@PBVt_combat_creature@@Ut_best_damage_data@t_ai_combat_data_cache@@U?$less@PBVt_combat_creature@@@std@@V?$allocator@Ut_best_damage_data@t_ai_combat_data_cache@@@5@@3@U?$less@PBVt_combat_creature@@@3@V?$allocator@Ut_best_damage_data@t_ai_combat_data_cache@@@3@@std@@1IA
 0x699ae4	data	-	?_Nil@?$_Tree@PBVt_combat_creature@@U?$pair@QBVt_combat_creature@@Ut_best_damage_data@t_ai_combat_data_cache@@@std@@U_Kfn@?$map@PBVt_combat_creature@@Ut_best_damage_data@t_ai_combat_data_cache@@U?$less@PBVt_combat_creature@@@std@@V?$allocator@Ut_best_damage_data@t_ai_combat_data_cache@@@5@@3@U?$less@PBVt_combat_creature@@@3@V?$allocator@Ut_best_damage_data@t_ai_combat_data_cache@@@3@@std@@1PAU_Node@12@A
-0x699ae8	data	-	?_Nilrefs@?$_Tree@Ut_creature_effect_key@t_ai_combat_data_cache@@U?$pair@$$CBUt_creature_effect_key@t_ai_combat_data_cache@@Ut_best_damage_data@2@@std@@U_Kfn@?$map@Ut_creature_effect_key@t_ai_combat_data_cache@@Ut_best_damage_data@2@Vt_creature_effect_predicate@2@V?$allocator@Ut_best_damage_data@t_ai_combat_data_cache@@@std@@@4@Vt_creature_effect_predicate@2@V?$allocator@Ut_best_damage_data@t_ai_combat_data_cache@@@4@@std@@1IA
-0x699aec	data	-	?_Nil@?$_Tree@Ut_creature_effect_key@t_ai_combat_data_cache@@U?$pair@$$CBUt_creature_effect_key@t_ai_combat_data_cache@@Ut_best_damage_data@2@@std@@U_Kfn@?$map@Ut_creature_effect_key@t_ai_combat_data_cache@@Ut_best_damage_data@2@Vt_creature_effect_predicate@2@V?$allocator@Ut_best_damage_data@t_ai_combat_data_cache@@@std@@@4@Vt_creature_effect_predicate@2@V?$allocator@Ut_best_damage_data@t_ai_combat_data_cache@@@4@@std@@1PAU_Node@12@A
+0x699ae8	data	-	?_Nilrefs@?$_Tree@Ut_creature_effect_key@t_ai_combat_data_cache@@U?$pair@$$CBUt_creature_effect_key@t_ai_combat_data_cache@@Ut_best_damage_data@2@@std@@U_Kfn@?$map@Ut_creature_effect_key@t_ai_combat_data_cache@@Ut_best_damage_data@2@Ut_creature_effect_predicate@2@V?$allocator@Ut_best_damage_data@t_ai_combat_data_cache@@@std@@@4@Ut_creature_effect_predicate@2@V?$allocator@Ut_best_damage_data@t_ai_combat_data_cache@@@4@@std@@1IA
+0x699aec	data	-	?_Nil@?$_Tree@Ut_creature_effect_key@t_ai_combat_data_cache@@U?$pair@$$CBUt_creature_effect_key@t_ai_combat_data_cache@@Ut_best_damage_data@2@@std@@U_Kfn@?$map@Ut_creature_effect_key@t_ai_combat_data_cache@@Ut_best_damage_data@2@Ut_creature_effect_predicate@2@V?$allocator@Ut_best_damage_data@t_ai_combat_data_cache@@@std@@@4@Ut_creature_effect_predicate@2@V?$allocator@Ut_best_damage_data@t_ai_combat_data_cache@@@4@@std@@1PAU_Node@12@A
 0x699af0	data	-	?_Nilrefs@?$_Tree@PBVt_combat_creature@@U?$pair@QBVt_combat_creature@@Vt_combat_creature_list@@@std@@U_Kfn@?$map@PBVt_combat_creature@@Vt_combat_creature_list@@U?$less@PBVt_combat_creature@@@std@@V?$allocator@Vt_combat_creature_list@@@4@@3@U?$less@PBVt_combat_creature@@@3@V?$allocator@Vt_combat_creature_list@@@3@@std@@1IA
 0x699af4	data	-	?_Nil@?$_Tree@PBVt_combat_creature@@U?$pair@QBVt_combat_creature@@Vt_combat_creature_list@@@std@@U_Kfn@?$map@PBVt_combat_creature@@Vt_combat_creature_list@@U?$less@PBVt_combat_creature@@@std@@V?$allocator@Vt_combat_creature_list@@@4@@3@U?$less@PBVt_combat_creature@@@3@V?$allocator@Vt_combat_creature_list@@@3@@std@@1PAU_Node@12@A
 0x699af8	data	-	?_Nilrefs@?$_Tree@QBVt_combat_creature@@U?$pair@QBVt_combat_creature@@H@std@@U_Kfn@?$map@QBVt_combat_creature@@HU?$less@QBVt_combat_creature@@@std@@V?$allocator@H@3@@3@U?$less@QBVt_combat_creature@@@3@V?$allocator@H@3@@std@@1IA
@@ -2455,8 +2444,8 @@ rva	kind	unit	name
 0x699b0c	data	-	?_Nil@?$_Tree@HU?$pair@$$CBHVt_combat_terrain_map@@@std@@U_Kfn@?$map@HVt_combat_terrain_map@@U?$less@H@std@@V?$allocator@Vt_combat_terrain_map@@@3@@2@U?$less@H@2@V?$allocator@Vt_combat_terrain_map@@@2@@std@@1PAU_Node@12@A
 0x699b10	data	-	?_Nil@?$_Tree@V?$t_counted_ptr@Vt_combat_creature@@@@V1@U_Kfn@?$set@V?$t_counted_ptr@Vt_combat_creature@@@@U?$less@V?$t_counted_ptr@Vt_combat_creature@@@@@std@@V?$allocator@V?$t_counted_ptr@Vt_combat_creature@@@@@3@@std@@U?$less@V?$t_counted_ptr@Vt_combat_creature@@@@@4@V?$allocator@V?$t_counted_ptr@Vt_combat_creature@@@@@4@@std@@1PAU_Node@12@A
 0x699b14	data	-	?_Nilrefs@?$_Tree@V?$t_counted_ptr@Vt_combat_creature@@@@V1@U_Kfn@?$set@V?$t_counted_ptr@Vt_combat_creature@@@@U?$less@V?$t_counted_ptr@Vt_combat_creature@@@@@std@@V?$allocator@V?$t_counted_ptr@Vt_combat_creature@@@@@3@@std@@U?$less@V?$t_counted_ptr@Vt_combat_creature@@@@@4@V?$allocator@V?$t_counted_ptr@Vt_combat_creature@@@@@4@@std@@1IA
-0x699b18	data	-	?_Nil@?$_Tree@Ut_turns_to_combat_key@t_ai_combat_data_cache@@U?$pair@$$CBUt_turns_to_combat_key@t_ai_combat_data_cache@@H@std@@U_Kfn@?$map@Ut_turns_to_combat_key@t_ai_combat_data_cache@@HVt_turns_to_combat_predicate@2@V?$allocator@H@std@@@4@Vt_turns_to_combat_predicate@2@V?$allocator@H@4@@std@@1PAU_Node@12@A
-0x699b1c	data	-	?_Nilrefs@?$_Tree@Ut_turns_to_combat_key@t_ai_combat_data_cache@@U?$pair@$$CBUt_turns_to_combat_key@t_ai_combat_data_cache@@H@std@@U_Kfn@?$map@Ut_turns_to_combat_key@t_ai_combat_data_cache@@HVt_turns_to_combat_predicate@2@V?$allocator@H@std@@@4@Vt_turns_to_combat_predicate@2@V?$allocator@H@4@@std@@1IA
+0x699b18	data	-	?_Nil@?$_Tree@Ut_turns_to_combat_key@t_ai_combat_data_cache@@U?$pair@$$CBUt_turns_to_combat_key@t_ai_combat_data_cache@@H@std@@U_Kfn@?$map@Ut_turns_to_combat_key@t_ai_combat_data_cache@@HUt_turns_to_combat_predicate@2@V?$allocator@H@std@@@4@Ut_turns_to_combat_predicate@2@V?$allocator@H@4@@std@@1PAU_Node@12@A
+0x699b1c	data	-	?_Nilrefs@?$_Tree@Ut_turns_to_combat_key@t_ai_combat_data_cache@@U?$pair@$$CBUt_turns_to_combat_key@t_ai_combat_data_cache@@H@std@@U_Kfn@?$map@Ut_turns_to_combat_key@t_ai_combat_data_cache@@HUt_turns_to_combat_predicate@2@V?$allocator@H@std@@@4@Ut_turns_to_combat_predicate@2@V?$allocator@H@4@@std@@1IA
 0x699b28	data	ai_value	_k_tile_size
 0x699b30	data	-	?_Nilrefs@?$_Tree@W4t_spell@@W41@U_Kfn@?$set@W4t_spell@@U?$less@W4t_spell@@@std@@V?$allocator@W4t_spell@@@3@@std@@U?$less@W4t_spell@@@4@V?$allocator@W4t_spell@@@4@@std@@1IA
 0x699b34	data	-	?_Nil@?$_Tree@W4t_spell@@W41@U_Kfn@?$set@W4t_spell@@U?$less@W4t_spell@@@std@@V?$allocator@W4t_spell@@@3@@std@@U?$less@W4t_spell@@@4@V?$allocator@W4t_spell@@@4@@std@@1PAU_Node@12@A
@@ -3188,7 +3177,7 @@ rva	kind	unit	name
 0x6c12c0	data	overlay_adv_object_image	_k_tile_size
 0x6c12d0	data	ownable_garrisonable_adv_object	_k_tile_size
 0x6c12e0	data	owned_adv_object	_k_tile_size
-0x6c12f0	data	owned_creature_array	_k_tile_size
+0x6c12f0	data	owned_scriptable_adv_object	_k_tile_size
 0x6c12f8	data	panic	_k_unknown_battlefield_size_4
 0x6c1300	data	panic	_k_half_battlefield_cell
 0x6c1308	data	panic	_k_unknown_battlefield_size_2
@@ -3466,8 +3455,8 @@ rva	kind	unit	name
 0x6d354c	data	-	?id@?$codecvt@DDH@std@@2V0locale@2@A
 0x6d3558	data	-	?id@?$numpunct@D@std@@2V0locale@2@A
 0x6d355c	data	-	?id@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@2V0locale@2@A
-0x6d3a78	data	transition_calculator	?types@?1??get_evaluation_type_count@t_terrain_transition_traits@?%C:\Work\game\transition_calculator.cpp62883336@@SAHXZ@4ABV?$vector@Vt_full_terrain_type@@V?$allocator@Vt_full_terrain_type@@@std@@@std@@B
-0x6d3a80	data	transition_calculator	?types@?1??get_evaluation_type@t_terrain_transition_traits@?%C:\Work\game\transition_calculator.cpp62883336@@SA?AVt_full_terrain_type@@H@Z@4ABV?$vector@Vt_full_terrain_type@@V?$allocator@Vt_full_terrain_type@@@std@@@std@@B
+0x6d3a78	data	transition_calculator	?k_type_vector@?1??get_evaluation_type_count@t_terrain_transition_traits@?%C:\Work\game\transition_calculator.cpp62883336@@SAHXZ@4ABV?$vector@Vt_full_terrain_type@@V?$allocator@Vt_full_terrain_type@@@std@@@std@@B
+0x6d3a80	data	transition_calculator	?k_type_vector@?1??get_evaluation_type@t_terrain_transition_traits@?%C:\Work\game\transition_calculator.cpp62883336@@SA?AVt_full_terrain_type@@H@Z@4ABV?$vector@Vt_full_terrain_type@@V?$allocator@Vt_full_terrain_type@@@std@@@std@@B
 0x6d3a84	data	terrain	??_B?1??get_rock_terrain_type_properties@?%C:\Work\game\terrain.cpp1032423120@@YAABUt_terrain_type_properties_base@1@W4t_rock_terrain_type@@@Z@51
 0x6d3a85	data	terrain	??_B?1??get_road_type_properties@?%C:\Work\game\terrain.cpp1032423120@@YAABUt_terrain_type_properties_base@1@W4t_road_type@@@Z@51
 0x6d3a86	data	terrain	??_B?1??get_terrain_type_properties@?%C:\Work\game\terrain.cpp1032423120@@YAABUt_terrain_type_properties@1@W4t_terrain_type@@@Z@51

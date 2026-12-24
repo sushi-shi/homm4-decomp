@@ -36,6 +36,11 @@ void discard_free_memory()
 	MemPoolShrink(get_default_memory_pool());
 }
 
+// Folded with t_abstract_combat_object::on_moving. In the debug build of 2002 it was empty as well.
+void set_fast_memory_debug()
+{
+}
+
 VA(0x007946e0, 0x1a)
 unsigned long get_allocated_memory()
 {

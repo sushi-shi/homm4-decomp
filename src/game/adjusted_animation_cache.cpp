@@ -48,8 +48,11 @@ t_animation* t_adjusted_animation_cache_data::do_get(t_progress_handler* handler
 			m_data->set_frame_delay(source->get_frame_delay());
 			m_data->set_frame_order(source->get_frame_order());
 			m_data->reserve(source->size());
-			for (; layer != source->end(); layer++)
+			while (layer != source->end())
+			{
 				m_data->push_back((*layer)->adjust_brightness(m_brightness));
+				layer++;
+			}
 		}
 	}
 	return m_data;

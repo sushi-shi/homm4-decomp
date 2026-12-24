@@ -15,7 +15,9 @@
 
 class t_scrolling_text_window;
 
-// The frame around the film. The names are ours, from those of the images.
+// The frame around the film.
+//
+// Evidence: the names are ours, from those of the images.
 enum t_cinematic_frame
 {
 	k_cinematic_frame_prologue,
@@ -32,7 +34,7 @@ public:
 	void cancel();
 	void end(t_window* window);
 	void init_bink(t_window* parent, std::string name, std::string sound_name, std::string text, t_cinematic_frame frame,
-	               bool unknown_1, int unknown_2);
+	               bool has_sound_track, int sound_track);
 	// The time is that of the whole text, in milliseconds.
 	void init_text_only(std::string const& text, t_screen_rect const& rect, int time, t_pixel_24 const& color,
 	                    bool has_drop_shadow, t_pixel_24 const& drop_shadow_color);

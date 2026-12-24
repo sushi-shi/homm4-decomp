@@ -130,6 +130,8 @@ void t_weekly_generator::activate_trigger(t_army* army, t_adv_map_point const& p
 		m_days_left = k_days_in_week;
 }
 
+// Retail bug: in a week that brings gold instead, the text has the amount of gold with the name of the usual material,
+// such as 1000 wood.
 VA(0x008cc940, 0x236)
 void t_weekly_generator::right_click(t_mouse_event const& event, t_adventure_frame* frame)
 {

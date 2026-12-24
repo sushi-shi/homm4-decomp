@@ -7,7 +7,7 @@
 class t_replay_mover : public t_army_mover
 {
 public:
-	t_replay_mover(t_adventure_map_window* window, t_army* army, t_adventure_path const& path, bool unknown);
+	t_replay_mover(t_adventure_map_window* window, t_army* army, t_adventure_path const& path, bool only_today);
 	virtual ~t_replay_mover();
 
 protected:

@@ -134,13 +134,14 @@ DATA(0x00ad08d0)
 static t_external_string const k_hotkeys_view_caravan("view_caravan_town.hot_keys");
 DATA(0x00ad08b8)
 static t_external_string const k_hotkeys_marketplace("marketplace.hot_keys");
-DATA(0x00ad08b0)
-static t_counted_ptr<t_dialog_cheat> g_cheat_dialog;
-DATA(0x00ad08a8)
-static t_sound_cache g_old_music; // that played before the town was opened
 
 namespace
 {
+	DATA(0x00ad08b0)
+	t_counted_ptr<t_dialog_cheat> g_cheat_dialog;
+	DATA(0x00ad08a8)
+	t_sound_cache g_old_music; // that played before the town was opened
+
 	double const k_scale_per_pixel = 1.0 / 1280; // the pictures of the towns are made for the widest screen
 	int const    k_highlight_brightness = 384;   // in parts of 256
 

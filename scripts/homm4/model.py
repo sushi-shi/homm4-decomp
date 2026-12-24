@@ -26,6 +26,7 @@ import argparse
 import re
 from collections import Counter, defaultdict
 from functools import cache
+from pathlib import Path
 
 from homm4.compile.claims import CLAIMS
 from homm4.core import tables, tsv

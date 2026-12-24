@@ -45,6 +45,7 @@ public:
 	virtual bool          are_any_cells_impassable() const;
 	t_screen_point const& get_flag_offset() const
 	{
+		assert(m_has_flag);
 		return m_flag_offset;
 	}
 	int get_frames_per_second() const

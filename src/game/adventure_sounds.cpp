@@ -104,33 +104,33 @@ namespace
 				int column = point.column + column_offset;
 				int distance = column_offset * column_offset + row_offset * row_offset;
 
-				if (distance > k_sound_range * k_sound_range)
-					continue;
-
-				t_level_map_point_2d position(row, column, point.level);
-
-				if (!map.is_valid(t_map_point_2d(position)))
-					continue;
-
-				t_abstract_adventure_tile const& tile = map.get_tile(position);
-
-				for (int k = 0; k < tile.get_intersecting_object_count(); k++)
+				if (distance <= k_sound_range * k_sound_range)
 				{
-					int id = tile.get_intersecting_object_id(k);
+					t_level_map_point_2d position(row, column, point.level);
 
-					if (id != -1)
+					if (!map.is_valid(t_map_point_2d(position)))
+						continue;
+
+					t_abstract_adventure_tile const& tile = map.get_tile(position);
+
+					for (int k = 0; k < tile.get_intersecting_object_count(); k++)
 					{
-						t_adventure_object const&            object = map.get_adv_object(id);
-						t_stationary_adventure_object const* stationary
-						    = dynamic_cast<t_stationary_adventure_object const*>(&object);
+						int id = tile.get_intersecting_object_id(k);
 
-						if (stationary != 0)
+						if (id != -1)
 						{
-							t_qualified_adv_object_type type = stationary->get_type();
-							t_cached_ptr<t_sound>       sound = get_adventure_sound(type);
+							t_adventure_object const&            object = map.get_adv_object(id);
+							t_stationary_adventure_object const* stationary
+							    = dynamic_cast<t_stationary_adventure_object const*>(&object);
 
-							if (sound)
-								play_adventure_sound(object, sound, position, k_silent + 1, false);
+							if (stationary != 0)
+							{
+								t_qualified_adv_object_type type = stationary->get_type();
+								t_cached_ptr<t_sound>       sound = get_adventure_sound(type);
+
+								if (sound)
+									play_adventure_sound(object, sound, position, k_silent + 1, false);
+							}
 						}
 					}
 				}

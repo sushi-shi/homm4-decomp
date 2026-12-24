@@ -8,15 +8,13 @@
 #include "external_string.h"
 #include "font.h"
 #include "interface_help.h"
+#include "new_map_dialog.h"
 #include "options_dialog.h"
 #include "standard_fonts.h"
 #include "text_window.h"
 #include "toggle_button.h"
 
 #include "va.h"
-
-extern t_bitmap_group_cache const k_new_map_bitmaps;
-extern t_external_string const    k_text_cancel_button;
 
 DATA(0x00ac0330)
 static t_bitmap_group_cache const k_bitmaps("new_game_details");

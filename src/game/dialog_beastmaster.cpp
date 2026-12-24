@@ -23,10 +23,6 @@
 
 #include "va.h"
 
-extern t_button_cache const k_learn_button;
-
-static int const k_maximum_primary_skills = 5;
-
 DATA(0x00ab8038)
 static t_external_string const k_text_already_known("already_known.beastmaster");
 DATA(0x00ab8020)
@@ -110,7 +106,7 @@ t_dialog_beastmaster::t_dialog_beastmaster(std::vector<t_hero*> const& heroes, t
 			window_text = replace_keywords(window_text, t_skill(skill, k_mastery_basic));
 			m_hero_window->set_help_text(i, window_text);
 		}
-		else if (heroes[i]->get_primary_skill_count() >= k_maximum_primary_skills)
+		else if (heroes[i]->get_primary_skill_count() >= k_primary_skill_limit)
 		{
 			m_hero_window->enable(i, false);
 			window_text = replace_keywords(k_text_brain_full, heroes[i]);

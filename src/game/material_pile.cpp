@@ -104,7 +104,7 @@ void t_material_pile::activate_trigger(t_army* army, t_adv_map_point const& poin
 		t_timed_window*         timed_window;
 
 		screen_point = get_screen_point(*map, *this, get_position()) - window->get_view_pos();
-		timed_window = new t_timed_window(screen_point, window, k_text_duration, t_screen_point(0, -1), k_text_drift_delay);
+		timed_window = new t_timed_window(screen_point, window, k_text_duration, t_screen_point(-1, -1), k_text_drift_delay);
 		text = format_string("+%i ", m_contents.amount) + get_material_name(m_contents.material);
 
 		t_text_window* text_window

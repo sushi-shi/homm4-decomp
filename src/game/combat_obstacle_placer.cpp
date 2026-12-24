@@ -377,7 +377,7 @@ void t_combat_obstacle_placer::cut_path(t_map_point_2d const& start, t_map_point
 		int bend = length / 2;
 
 		if (bend > 0)
-			bend = m_battlefield.get_random(-bend, bend, 0, 0, 30);
+			bend = m_battlefield.get_random()(-bend, bend, 0, 0, 30);
 		if (bend != 0)
 		{
 			middle.row = -(offset.column * bend / length);
@@ -631,7 +631,7 @@ void t_combat_obstacle_placer::examine(t_map_point_2d const& point)
 
 	int number = m_battlefield.get_random(point.row, point.column, 34) % total;
 
-	for (place = weights.begin(); place != stop; ++place)
+	for (place = weights.begin(); place != stop; place++)
 	{
 		choice = *place;
 		number -= choice.weight;
@@ -641,6 +641,7 @@ void t_combat_obstacle_placer::examine(t_map_point_2d const& point)
 	place_obstacle(choice.data->name, point);
 }
 
+// Not exact: the 2002 build adds t_map_point_2d(7, 7) to the corner, and calls four more functions after find_obstruction.
 VA(0x0060A680, 0x469)
 void t_combat_obstacle_placer::execute()
 {
@@ -651,7 +652,8 @@ void t_combat_obstacle_placer::execute()
 
 	clear_start_positions();
 
-	t_combat_context* context = m_battlefield.get_combat_window()->get_context();
+	t_combat_window*  window = m_battlefield.get_combat_window();
+	t_combat_context* context = window->get_context();
 	t_adv_map_point   location = context->get_location();
 
 	if (!location.on_bridge)

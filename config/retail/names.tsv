@@ -206,6 +206,7 @@ rva	kind	unit	name
 0x437c50	function	-	?k_factory@?$t_script_action_base@$0DF@Vt_script_win_game@@@@$E
 0x43c000	function	scrollbar	??_Gt_scrollbar_button@?%C:\Work\game\scrollbar.cpp1417215272@@UAEPAXI@Z
 0x43c020	function	scrollbar	??1t_scrollbar_button@?%C:\Work\game\scrollbar.cpp1417215272@@UAE@XZ
+0x4566e0	function	skill_properties	?size@?$vector@Ut_skill_properties@?%C:\Work\game\skill_properties.cpp284942587@@V?$allocator@Ut_skill_properties@?%C:\Work\game\skill_properties.cpp284942587@@@std@@@std@@QBEIXZ
 0x47de30	function	-	??4t_string_vector@@QAEAAV0@ABV0@@Z
 0x4cebc0	function	-	??0t_window_list@@QAE@ABV0@@Z
 0x4d3e70	function	-	@deflateInit_@16

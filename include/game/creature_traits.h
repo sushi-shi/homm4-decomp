@@ -56,7 +56,7 @@ struct t_creature_traits
 	int                             growth; // in a week
 	int                             experience;
 	t_material_array                cost;
-	std::string                     short_text; // a guess
+	std::string                     short_help_text;
 	std::string                     help_text;
 	t_town_building                 dwelling; // k_building_none if it lives in no town
 	int                             portrait; // its number among the portraits

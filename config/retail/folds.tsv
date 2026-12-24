@@ -24,7 +24,7 @@ rva	name	reason
 0x24d0	?id@?$numpunct@D@std@@$E	equal bodies and references; the copy that was kept stands in abbreviate_number
 0x24d0	?k_offset@?1??get_offset@t_highlight_subimage@?%C:\Work\game\abstract_adv_actor.cpp27919566@@CAABUt_screen_point@@XZ@$AU3@B	equal bodies and references; the copy that was kept stands in abbreviate_number
 0x24d0	?k_properties_array@?1??get_road_type_properties@?%C:\Work\game\terrain.cpp1032423120@@YAABUt_terrain_type_properties_base@1@W4t_road_type@@@Z@$AQBU21@B	equal bodies and references; the copy that was kept stands in abbreviate_number
-0x24d0	?k_rock_properties_array@?1??get_rock_terrain_type_properties@?%C:\Work\game\terrain.cpp1032423120@@YAABUt_terrain_type_properties_base@1@W4t_rock_terrain_type@@@Z@$AQBU21@B	equal bodies and references; the copy that was kept stands in abbreviate_number
+0x24d0	?k_properties_array@?1??get_rock_terrain_type_properties@?%C:\Work\game\terrain.cpp1032423120@@YAABUt_terrain_type_properties_base@1@W4t_rock_terrain_type@@@Z@$AQBU21@B	equal bodies and references; the copy that was kept stands in abbreviate_number
 0x2660	??4?$t_counted_ptr@Vt_bitmap_layer_window@@@@QAEAAV0@PAVt_bitmap_layer_window@@@Z	equal bodies and references; the copy that was kept stands in abstract_adv_actor
 0x2660	??4?$t_counted_ptr@Vt_buffer_window@@@@QAEAAV0@PAVt_buffer_window@@@Z	equal bodies and references; the copy that was kept stands in abstract_adv_actor
 0x2660	??4?$t_counted_ptr@Vt_button@@@@QAEAAV0@PAVt_button@@@Z	equal bodies and references; the copy that was kept stands in abstract_adv_actor
@@ -2543,7 +2543,7 @@ rva	name	reason
 0x2b8d70	??1?$t_bound_handler_2@Vt_dialog_full_army@?%C:\Work\game\dialog_full_army.cpp663117815@@ABUt_drag_drop_validate_data@t_creature_array_window@@AA_N@@UAE@XZ	equal bodies and references; the copy that was kept stands in dialog_garrison
 0x2b8d70	??1?$t_handler_base_2@ABUt_drag_drop_validate_data@t_creature_array_window@@AA_N@@UAE@XZ	equal bodies and references; the copy that was kept stands in dialog_garrison
 0x2b8da0	??1?$t_bound_handler_1@Vt_dialog_garrison@@AAUt_split_min_max_data@t_creature_array_window@@@@UAE@XZ	equal bodies and references; the copy that was kept stands in dialog_garrison
-0x2bff00	?end_edit@t_dialog_save_game@@IAEXPAVt_text_edit_window@@@Z	equal bodies and references; the copy that was kept stands in dialog_load_game
+0x2bff00	?name_finished@t_dialog_save_game@@IAEXPAVt_text_edit_window@@@Z	equal bodies and references; the copy that was kept stands in dialog_load_game
 0x2bff00	?save_click@t_dialog_save_game@@IAEXPAVt_button@@@Z	equal bodies and references; the copy that was kept stands in dialog_load_game
 0x2bff90	??_E?$t_bound_handler_1@Vt_dialog_load_game@@PAVt_button@@@@W7AEPAXI@Z	equal bodies and references; the copy that was kept stands here under the name of dialog_load_game
 0x2e5540	?get_map_window@t_adventure_frame@@QBEPAVt_adventure_map_window@@XZ	equal bodies and references; the copy that was kept stands in unit_2daef0

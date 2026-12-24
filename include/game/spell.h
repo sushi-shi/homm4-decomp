@@ -10,6 +10,7 @@
 
 enum t_spell
 {
+	k_spell_none = -1,
 	k_spell_acid,
 	k_spell_aging,
 	k_spell_animate_dead,

@@ -5,6 +5,8 @@
                      has a call there. TARGET as for `homm4 sema`; --all shows the copies inside of copies
   flow TARGET        the equal ends of blocks that were joined or left, the exits that were copied to the jumps, and
                      whether the function compiled before decided it
+  registers TARGET   the first value of a function that has another register or another place in the frame than in the
+                     original, and what decided it: order, priority, costs, turn, or size and references
   cb UNIT [FUNCTION] the cost of functions, by which calls are inlined or not; --lines for each source line
   il UNIT FUNCTION   the tuples that the first pass made of a function, under its source lines
   check [UNIT...]    prove the tools on units with source, all without an argument
@@ -19,7 +21,7 @@ import argparse
 
 def main(argv: list[str] | None = None) -> int:
     from homm4.core.project import SPEC, sources
-    from homm4.vc6 import check, flow, il, places, predict, read
+    from homm4.vc6 import check, flow, il, places, predict, read, registers
     parser = argparse.ArgumentParser(prog="homm4 vc6", description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -44,6 +46,11 @@ def main(argv: list[str] | None = None) -> int:
     one = commands.add_parser("flow", description=flow.__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     one.add_argument("target")
     one.set_defaults(run=flow.run)
+
+    one = commands.add_parser("registers", description=registers.__doc__,
+                              formatter_class=argparse.RawDescriptionHelpFormatter)
+    one.add_argument("target")
+    one.set_defaults(run=registers.run)
 
     one = commands.add_parser("cb")
     one.add_argument("unit", choices=sources(), metavar="unit")

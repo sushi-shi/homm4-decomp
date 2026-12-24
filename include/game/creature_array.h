@@ -50,6 +50,7 @@ public:
 	t_hero const* get_strongest_hero() const;
 	t_hero*       get_weakest_hero();
 	t_hero const* get_weakest_hero() const;
+	int           get_morale(t_town_type alignment) const;
 	bool          is_alive() const;
 	bool          read(std::streambuf& stream);
 	bool          read_from_map(std::streambuf& stream);

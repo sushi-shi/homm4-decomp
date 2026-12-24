@@ -11,6 +11,7 @@
 #include "abstract_adventure_map.h"
 #include "counted_object.h"
 #include "counted_ptr.h"
+#include "difficulty.h"
 #include "player.h"
 #include "shroud_transition_map.h"
 #include "uncopyable.h"
@@ -72,6 +73,10 @@ public:
 			return 0;
 		return m_players[number].get();
 	}
+	t_difficulty get_difficulty() const
+	{
+		return m_difficulty;
+	}
 
 private:
 	char                                  m_unknown_10[0xdc];
@@ -81,7 +86,8 @@ private:
 	std::string                           m_loss_condition_strings[k_player_color_count];
 	char                                  m_unknown_2dc[0x360];
 	std::vector<t_counted_ptr<t_player> > m_players;
-	char                                  m_unknown_64c[0x368];
+	t_difficulty                          m_difficulty;
+	char                                  m_unknown_650[0x364];
 	bool                                  m_standard_victory_condition;
 	char                                  m_unknown_9b5[0xdf];
 	std::string                           m_victory_condition_strings[k_player_color_count];

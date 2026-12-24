@@ -7,12 +7,7 @@
 #include <vector>
 
 #include "string_insensitive_compare.h"
-
-struct t_char_ptr_pair
-{
-	int         value;
-	char const* name;
-};
+#include "string_pair.h"
 
 class t_enum_map_base
 {

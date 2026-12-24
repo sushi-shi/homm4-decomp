@@ -6,6 +6,8 @@
     inline   every decision of the inline pass, and every budget, is the one that homm4.vc6.trace works out
     flow     every equal end that is joined or left and every exit that is copied or left is the one that homm4.vc6.flow
              works out, and each function finds the state that the frame of the one before it left
+    registers   every choice of a register and every place in the frame is the one that homm4.vc6.allocation
+                works out
     cost     the counted tuples of each function are the cost in its record, and what the second pass read
 """
 from __future__ import annotations
@@ -14,7 +16,7 @@ import argparse
 from collections import Counter
 
 from homm4.core.project import sources
-from homm4.vc6 import flow, il, shim, trace
+from homm4.vc6 import allocation, flow, il, shim, trace
 
 
 def undecorated(name: str) -> str:
@@ -68,6 +70,12 @@ def jumps(unit: str, count: Counter) -> list[str]:
     return replayed.wrong
 
 
+def places(unit: str, count: Counter) -> list[str]:
+    replayed = allocation.of(unit)
+    count.update(replayed.count)
+    return replayed.wrong
+
+
 def run(args: argparse.Namespace) -> int:
     units = args.unit or list(sources())
     count, failed = Counter(), 0
@@ -75,18 +83,25 @@ def run(args: argparse.Namespace) -> int:
         control(compiler, next(unit for unit in units if sources()[unit].compiler == compiler))
     for unit in units:
         found, roots = il.of(unit), trace.of(unit)
-        wrong = replay(unit) + costs(found, roots, count) + decisions(unit, roots, count) + jumps(unit, count)
+        wrong = replay(unit) + costs(found, roots, count) + decisions(unit, roots, count) \
+            + jumps(unit, count) + places(unit, count)
         count["units"] += 1
         failed += bool(wrong)
         for text in wrong[:5]:
             print(f"[vc6] {unit}: {text}")
     ends = {what: count[f"end {what}"] + count[f"front {what}"] for what in ("joined", "too small", "different")}
-    if not count["functions"] or not count["budgets"] or not ends["joined"] or not count["exit copied"]:
-        raise SystemExit("[vc6] nothing was checked")
+    proofs = {"function": count["functions"], "budget": count["budgets"], "joined end": ends["joined"],
+              "copied exit": count["exit copied"], "group": count["groups"], "temporary in turn": count["in turn"],
+              "temporary where wanted": count["wanted"], "value taken out": count["split"], "place in the frame": count["bins"]}
+    if missing := [what for what, found in proofs.items() if not found]:
+        raise SystemExit(f"[vc6] {count['units']} units, {failed or 'none'} with a difference, but they prove nothing about: "
+                         f"{', '.join(missing)}. Name more units, or none for all")
     print(f"""[vc6] {count['units']} units, {failed or 'none'} with a difference
 [vc6]   objects    {count['units']} the same with the traced compiler, and again from the saved streams
 [vc6]   costs      {count['functions']:,} functions, {count['compiled functions']:,} of them compiled; {count['unused functions']:,} more are unused and have no record
 [vc6]   decisions  {count['calls']:,} calls, {count['copies']:,} replaced by a copy; {count['budgets']:,} budgets
 [vc6]   ends       {sum(ends.values()):,} pairs of jumps, {ends['joined']} joined, {ends['too small']} left for their size; {count['fall joined'] + count['fall different']:,} jumps with the code in front of their label, {count['fall joined']:,} joined
-[vc6]   exits      {count['exit copied'] + count['exit left'] + count['exit moved']:,} blocks, {count['exit copied']:,} copied, {count['exit moved']} moved; {count['depends']} of all these depend on the frame of the function before""")
+[vc6]   exits      {count['exit copied'] + count['exit left'] + count['exit moved']:,} blocks, {count['exit copied']:,} copied, {count['exit moved']} moved; {count['depends']} of all these depend on the frame of the function before
+[vc6]   registers  {count['groups']:,} groups by the cost of {8 * count['groups']:,} registers, their priorities from {count['blocks']:,} blocks, {count['sets']:,} sets of registers left; {count['temporaries']:,} temporaries, {count['in turn']:,} in turn, {count['wanted']:,} where wanted; {count['split']:,} values taken out of an instruction
+[vc6]   frames     {count['values']:,} values in {count['bins']:,} places""")
     return int(bool(failed))

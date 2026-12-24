@@ -2907,3 +2907,13 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "adventure_spell_effect"
 source = "src/game/adventure_spell_effect.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_2a0920"
+source = "src/game/dialog_coliseum.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_2bedc0"
+source = "src/game/dialog_learned_spells.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

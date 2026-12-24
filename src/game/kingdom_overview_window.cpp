@@ -733,8 +733,7 @@ void t_kingdom_overview_window::create_hero_frame(t_hero* hero, t_level_map_poin
 	{
 		rect = m_hero_layout->find(format_string("primary_%i", i + 1))->get_rect();
 
-		t_screen_rect icon_rect = t_screen_rect(0, 0, 52, 52) + rect.top_left();
-		t_skill_icon* icon = new t_skill_icon(icon_rect, frame);
+		t_skill_icon* icon = new t_skill_icon(t_screen_rect(0, 0, 52, 52) + rect.top_left(), frame);
 
 		icon->set_skill(skills[i]);
 	}
@@ -907,10 +906,8 @@ void t_kingdom_overview_window::display_hero_stats(t_hero const* hero, t_creatur
 	int         artifact_damage = get_artifact_damage(*hero, is_ranged);
 
 	// Retail bug: the damage is that of a hero of level 0 or 1, for a flag is taken for the level.
-	int low_damage = hero->get_damage_low(is_ranged) + artifact_damage;
-	int high_damage = hero->get_damage_high(is_ranged) + artifact_damage;
-
-	m_damage_text->set_text(format_string("%i-%i", low_damage, high_damage));
+	m_damage_text->set_text(format_string("%i-%i", hero->get_damage_low(is_ranged) + artifact_damage,
+	                                      hero->get_damage_high(is_ranged) + artifact_damage));
 	if (hero->get_wounds() > 0)
 		text = format_string("%i\n(%i)", hero->get_hit_points() - hero->get_wounds(), hero->get_hit_points());
 	else
@@ -986,7 +983,7 @@ void t_kingdom_overview_window::create_town_frame(t_town* town)
 	m_town_frames.push_back(frame);
 
 	t_cached_ptr<t_bitmap_group> bitmaps = g_town_list_bitmaps.get();
-	t_adv_object_list_image      image(t_adv_object_list_image::k_mode_0);
+	t_adv_object_list_image      image(t_adv_object_list_image::k_mode_small);
 	t_adventure_map*             map = m_frame->get_map();
 	t_bitmap_layer const*        layer;
 	t_button*                    button;

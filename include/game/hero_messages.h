@@ -14,6 +14,7 @@ class t_network_message;
 class t_player;
 class t_window;
 
+void receive_learned_spells(t_window* window, std::streambuf& stream);
 void receive_max_level_reached(t_network_message* message, t_window* window);
 void receive_new_class(std::streambuf& stream);
 void send_learned_spells(t_player* player, t_hero* hero, t_skill const& skill, std::vector<t_spell> const& spells);

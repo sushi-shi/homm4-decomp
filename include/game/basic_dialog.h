@@ -6,6 +6,7 @@
 #include "spell.h"
 
 class t_artifact;
+class t_material_array;
 
 class t_basic_dialog
 {
@@ -14,6 +15,7 @@ public:
 	void add_attack(int amount);
 	void add_defense(int amount);
 	void add_luck(int amount);
+	void add_materials(t_material_array const& materials, bool flag);
 	void add_morale(int amount);
 	void add_movement(int amount);
 	void add_speed(int amount);

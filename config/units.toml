@@ -630,3 +630,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "script_artifact_action"
 source = "src/game/script_artifact_action.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_material_action"
+source = "src/game/script_material_action.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

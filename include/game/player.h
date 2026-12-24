@@ -34,6 +34,7 @@ public:
 	{
 		return m_materials;
 	}
+	void gain(t_material_array const& materials);
 	bool is_eliminated() const;
 
 private:

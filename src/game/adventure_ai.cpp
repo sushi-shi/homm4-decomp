@@ -174,6 +174,33 @@ static void set_combat_effectiveness(t_simulated_combat& combat, t_creature_arra
 namespace
 {
 
+// Takes all artifacts from the stack. Nothing calls it any more.
+void build_artifact_list(t_creature_stack& stack, t_artifact_list& artifacts)
+{
+	int count = stack.get_backpack_count();
+
+	for (int i = 0; i < count; i++)
+	{
+		artifacts.push_back(stack.get_backpack_slot(i));
+		stack.remove_backpack(i);
+	}
+
+	t_hero* hero = stack.get_hero();
+
+	if (hero == 0)
+		return;
+	for (t_artifact_slot slot = (t_artifact_slot)0; slot < k_artifact_slot_count; enum_incr(slot))
+	{
+		t_artifact const& artifact = hero->get_artifact(slot);
+
+		if (artifact.get_icon() != k_artifact_none)
+		{
+			artifacts.push_back(artifact);
+			hero->remove(slot);
+		}
+	}
+}
+
 // An army that belongs to nobody attacks if it is more than half as strong.
 bool should_neutral_army_attack(t_creature_array const& army, t_creature_array const& enemy)
 {
@@ -338,6 +365,9 @@ t_adv_map_point t_value_pathfinding_subject::get_position() const
 	return m_object->get_position();
 }
 
+namespace
+{
+
 // Finds the best discount that an army of its owner beside the town, or its garrison, has for hiring.
 class t_recruitment_discount_scanner
 {
@@ -365,6 +395,7 @@ private:
 	t_town const&    m_town;
 };
 
+} // namespace
 // Moves an army of the computer player, who can change its mind on the way.
 class t_ai_army_mover : public t_army_mover
 {
@@ -1605,7 +1636,7 @@ void t_adventure_ai::mark_shipyards()
 
 			if (!has_shipyard)
 				cost += traits.cost;
-			if (!(player->get_funds() > cost))
+			if (player->get_funds() <= cost)
 				continue;
 
 			t_adv_map_point ship_position;
@@ -2389,6 +2420,11 @@ VA(0x00482ba0, 0x4)
 t_adventure_path const& t_adventure_ai::get_current_path() const
 {
 	return m_path;
+}
+
+void t_adventure_ai::set_current_path(t_adventure_path const& path)
+{
+	m_path = path;
 }
 
 VA(0x00482bb0, 0x7)
@@ -3924,13 +3960,13 @@ float t_creature_purchaser::query_shopping_value()
 VA(0x00488a90, 0x76d)
 float t_creature_purchaser::do_best_purchase()
 {
+	std::vector<t_production_option>::iterator option = m_options.begin();
+	std::vector<t_production_option>::iterator end = m_options.end();
+	std::vector<t_production_option>::iterator best_option;
 	float                                      best_rate = 0;
 	int                                        best_index = -1;
 	int                                        best_count = 0;
 	float                                      best_value = 0;
-	std::vector<t_production_option>::iterator best_option;
-	std::vector<t_production_option>::iterator option = m_options.begin();
-	std::vector<t_production_option>::iterator end = m_options.end();
 	int                                        day = m_map->get_day();
 
 	while (option != end)
@@ -3954,7 +3990,7 @@ float t_creature_purchaser::do_best_purchase()
 
 		if (option->building_cost != 0)
 		{
-			// Retail bug: it is enough if there is more than that of one material.
+			// Retail bug: nothing is bought if there is just as much as that of one material, even if both are zero.
 			if (m_funds > *option->building_cost)
 				count = (m_funds - *option->building_cost) / option->cost;
 			else
@@ -3991,21 +4027,17 @@ float t_creature_purchaser::do_best_purchase()
 				bool              is_empty = place.get_creature_type() == k_creature_none && place.get_const_hero() == 0;
 				bool              can_add = place.can_add(option->type);
 
-				if (is_empty)
-				{
-					if (tried_empty_place)
-						continue;
-					tried_empty_place = true;
-				}
-				else if (!can_add)
-				{
-					// What stands there goes to the other army.
-					if (m_other.get() == 0 || !m_other->can_add(place.get_creature_type()))
-						continue;
-				}
-
 				if (is_empty || !can_add)
 				{
+					if (is_empty)
+					{
+						if (tried_empty_place)
+							continue;
+						tried_empty_place = true;
+					}
+					// What stands there goes to the other army.
+					else if (m_other.get() == 0 || !m_other->can_add(place.get_creature_type()))
+						continue;
 					m_army->swap(stack, i);
 
 					float value = m_army->ai_value() - old_value;
@@ -4030,7 +4062,11 @@ float t_creature_purchaser::do_best_purchase()
 					else
 					{
 						joined = place.clone();
-						joined->get_creature()->add(*stack->get_creature());
+
+						t_creature* creature = joined->get_creature();
+
+						assert(creature != 0);
+						creature->add(*stack->get_creature());
 					}
 					m_army->swap(joined, i);
 

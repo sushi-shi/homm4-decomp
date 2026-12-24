@@ -11,9 +11,12 @@
 #include <string>
 
 class t_button;
+class t_external_string;
 class t_scrollbar;
 class t_text_edit_window;
 class t_text_window;
+
+extern t_external_string const k_text_valid_player_name;
 
 class t_host_game : public t_window
 {

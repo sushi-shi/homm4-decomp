@@ -17,6 +17,15 @@ struct t_skill
 	{
 	}
 
+	bool operator==(t_skill const& other) const
+	{
+		return type == other.type && mastery == other.mastery;
+	}
+	bool operator!=(t_skill const& other) const
+	{
+		return type != other.type || mastery != other.mastery;
+	}
+
 	t_skill_type    type;
 	t_skill_mastery mastery;
 };

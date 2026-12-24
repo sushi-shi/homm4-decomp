@@ -62,6 +62,10 @@ public:
 	// Tell the other player of a network game about it.
 	void                             net_send_spell(t_spell spell, std::list<t_combat_target> const& targets);
 	void                             net_send_spell(std::list<t_combat_target> const& targets);
+	bool                             is_potion() const
+	{
+		return m_is_from_artifact && m_backpack_index >= 0;
+	}
 	void                             play_sound() const;
 	void                             set_artifact(t_artifact_slot slot, int backpack_index);
 	void                             set_cast_spell(t_spell spell)

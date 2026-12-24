@@ -16,10 +16,14 @@ class t_adventure_map;
 class t_bitmap_group_window;
 class t_button;
 class t_campaign_file_header;
+class t_external_string;
 class t_multi_scenario_campaign_file_header;
 class t_scrolling_text_window;
 class t_text_window;
 class t_toggle_button;
+
+extern t_external_string const k_text_guards_move;
+extern t_external_string const k_text_guards_dont_move;
 
 class t_scenario_dialog : public t_window
 {

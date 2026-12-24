@@ -39,6 +39,8 @@ void    post_process_apply_combat_surrender(t_creature_array** armies, t_player*
 void    post_process_combat_results(t_creature_array** armies, t_player** players, t_creature_array* losses,
                                     t_combat_result result, t_window* window, t_town const* town,
                                     t_combat_escape_data const& escape_data);
+void    receive_combat_report(t_adventure_frame* frame, t_adventure_map* map, std::streambuf& stream);
+void    receive_prisoner_message(t_adventure_frame* frame, t_network_message* message);
 void    report_combat_results(t_creature_array** armies, t_player** players, t_creature_array* losses, t_combat_result result,
                               t_window* window, bool in_town, t_counted_ptr<t_creature_stack> (&leaders)[2],
                               t_combat_escape_data const& escape_data);

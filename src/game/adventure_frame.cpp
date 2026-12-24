@@ -492,8 +492,8 @@ void t_win_lose_window::init_bink(t_game_over_result result, t_window* parent, t
 	t_bitmap_layer const*        layer;
 	t_window*                    window;
 	t_screen_point               position;
-	// Dead in retail (never used): the debug build makes one more object here and stores a byte.
-	t_screen_rect                rect;
+	// Dead in retail (never used): the debug build makes one more object of this size here and stores a byte.
+	t_screen_point               offset;
 	bool                         has_bitmaps = false;
 	t_handler_1<t_window*>       handler = bound_handler(*this, &t_win_lose_window::end);
 
@@ -3542,7 +3542,9 @@ void disable_newer_creature_cheats()
 {
 	for (int i = 0; i < k_creature_cheat_count; i++)
 	{
-		if (get_traits(k_creature_cheats[i].type).expansion > get_installed_expansion())
+		t_creature_type type = k_creature_cheats[i].type;
+
+		if (get_traits(type).expansion > get_installed_expansion())
 			enable_menu_item(k_creature_cheats[i].menu_item, false);
 	}
 }

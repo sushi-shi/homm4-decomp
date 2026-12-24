@@ -1,6 +1,6 @@
 #include "precompiled.h"
 
-#include "combat_object_model_base.h"
+#include "combat_object_model.h"
 
 #include <string.h>
 
@@ -89,5 +89,15 @@ bool t_combat_object_model_base::read(std::streambuf& stream)
 	set_height(height);
 	set_frames_per_second(frames_per_second);
 	set_is_underlay(is_underlay);
+	return true;
+}
+
+VA(0x00606eb0, 0x2a)
+bool t_combat_object_model_24::read(std::streambuf& stream)
+{
+	if (!t_combat_object_model_base::read(stream))
+		return false;
+	if (!t_image_sequence_24::read(stream))
+		return false;
 	return true;
 }

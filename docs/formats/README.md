@@ -98,6 +98,11 @@ The kind `terrain_drawn` compares pixels: the game's own code draws every tile o
 and once through the next of the transition masks, on a ground of one color of 16 bits. Rust draws the same with colors cut
 to 5, 6 and 5 bits. All rows are equal.
 
+The kind `layers_drawn` does the same for each layer of the kind `layers`, alone in a bitmap of its own size on the same
+ground: once at full opacity (`row`), once with an opacity of 7 of 15 (`faint row`). `t_bitmap_group`'s constructor
+0x0058e510 turns every layer of a file into a `t_paletted_16_layer`, whatever its alpha depth; the game makes a
+`t_bitmap_layer_16` only when it scales a layer. A layer without width or height has no rows. Not compared yet.
+
 Every image but `bitmap_raw`, `font`, `terrain` and `transition` is made of layers, `t_bitmap_layer_24::read` 0x00595880.
 Layouts and the meaning of the fields stand with the types in `tools/homm4-image`. Versions in the files:
 

@@ -2044,3 +2044,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "combat_context_army"
 source = "src/game/combat_context_army.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_1e9a10"
+source = "src/game/combat_context_coliseum.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

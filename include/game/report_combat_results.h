@@ -34,5 +34,6 @@ void    report_combat_results(t_creature_array** armies, t_player** players, t_c
 void    send_combat_report(t_creature_array** armies, int const* player_numbers, t_creature_array const* losses,
                            t_combat_result result, t_town const* town, t_counted_ptr<t_creature_stack> (&leaders)[2],
                            t_combat_escape_data const& escape_data);
+void    strip_artifacts(t_creature_array& army, t_artifact_list& artifacts); // takes them away from all creatures
 
 #endif

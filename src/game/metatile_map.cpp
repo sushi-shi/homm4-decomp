@@ -128,6 +128,14 @@ t_metatile_map::t_impl::t_impl(t_abstract_tile_map const& tile_map, long seed)
 	randomize_metatile_data(seed);
 }
 
+// Gives every metatile its textures, its shift and its place in the stack, and finds for each tile the metatiles that show.
+//
+// A metatile can only reach into the squares around its own, so for each tile the eight neighbors of its square are asked.
+// Those that are higher than the own metatile and reach the tile are candidates; what lies below the highest one that covers
+// the tile completely is not needed.
+//
+// Evidence: the debug build has two more calls in the loop that looks for the covering metatile, and their sizes fit an
+// assert. Its text is ours.
 VA(0x00795040, 0xc56)
 void t_metatile_map::t_impl::randomize_metatile_data(long seed)
 {

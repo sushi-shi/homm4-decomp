@@ -34,6 +34,7 @@
 #include "owned_ptr.h"
 #include "player_color.h"
 #include "spell.h"
+#include "town_image_level.h"
 
 class t_abstract_combat_object;
 class t_abstract_grail_data_source;
@@ -48,6 +49,7 @@ class t_combat_footprint;
 class t_combat_object_base;
 class t_combat_spell;
 class t_combat_window;
+class t_counted_animation;
 class t_creature_array;
 class t_mouse_window;
 class t_player;
@@ -130,6 +132,8 @@ public:
 
 	void                                add(t_combat_creature* creature);
 	void                                add_prompt(t_combat_creature& creature, std::string const& text);
+	void                                animation_ended(t_counted_animation* animation);
+	void                                animation_started(t_counted_animation* animation);
 	void                                begin_action(bool);
 	void                                begin_spell(t_combat_creature const* target);
 	void                                begin_spell(t_combat_creature const* target, t_handler_1<t_combat_creature&> handler,
@@ -156,6 +160,7 @@ public:
 	void                                select_target(t_combat_creature* target);
 	void                                add_action(t_handler action, bool unknown);
 	void                                add_damage_text(t_combat_creature const& creature, int damage, int losses);
+	void                                add_gate(t_stationary_combat_object* object);
 	void                                add_text(t_abstract_combat_object& object, std::string const& text, t_pixel_24 const& color,
 	                                             t_message_icon icon);
 	void                                add_threat(t_combat_creature* creature);
@@ -280,9 +285,13 @@ public:
 	// In which directions a creature cannot go from a cell without a fight.
 	void                                get_impeded_angles(t_combat_creature const& creature, t_map_point_2d const& position,
 	                                                       bool* result) const;
-	int                                 get_wall_row() const // the name is a guess
+	t_town_image_level                  get_castle_level() const
 	{
-		return m_wall_row;
+		return m_castle_level;
+	}
+	int                                 get_castle_row() const
+	{
+		return m_castle_row;
 	}
 	bool                                has_gate() const;
 	bool                                is_computer_controlled(bool defender) const;
@@ -345,6 +354,7 @@ public:
 	void                                right_click(t_screen_point const& point);
 	void                                sanctuary_ended(bool defender);
 	void                                set_creature_drawing_order(t_combat_creature& creature);
+	void                                remove_gate(t_stationary_combat_object* object);
 	void                                removed(t_attackable_obstacle* obstacle);
 	void                                set_drawing_order(t_abstract_combat_object& object);
 	void                                set_spell(t_counted_ptr<t_combat_spell> spell)
@@ -380,8 +390,9 @@ private:
 	t_creature_array*                             m_armies[2];
 	unsigned char                                 m_unknown_034[0x50 - 0x34];
 	int                                           m_base_height;
-	unsigned char                                 m_unknown_054[0x64 - 0x54];
-	int                                           m_wall_row;
+	unsigned char                                 m_unknown_054[0x60 - 0x54];
+	t_town_image_level                            m_castle_level;
+	int                                           m_castle_row;
 	t_isometric_map<t_battlefield_cell>           m_map;
 	unsigned char                                 m_unknown_08c[0xd0 - 0x68 - sizeof(t_isometric_map<t_battlefield_cell>)];
 	t_combat_creature_list                        m_creatures;

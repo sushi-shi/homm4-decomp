@@ -240,7 +240,7 @@ void t_combat_path_finder::initialize()
 		costs.compute(*m_creature);
 		if (battlefield.has_gate() && !battlefield.gate_is_open() && m_creature->controlled_by(true))
 		{
-			if (m_creature->get_cell_position().row < battlefield.get_wall_row())
+			if (m_creature->get_cell_position().row < battlefield.get_castle_row())
 			{
 				gate_is_marked = true;
 				battlefield.mark_gate(true);

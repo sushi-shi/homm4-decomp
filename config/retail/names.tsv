@@ -585,6 +585,7 @@ rva	kind	unit	name
 0x57eac4	data	-	??_7t_carryover_hero@@6B@
 0x57ec00	data	-	??_8t_carryover_hero@@7Bt_adventure_object@@@
 0x57ec0c	data	-	??_8t_carryover_hero@@7Bt_abstract_stationary_adv_object@@@
+0x57ecd4	data	castle_gate	??_8t_castle_gate@@7B@
 0x57f1f0	data	-	?k_offsets@t_circle_calculator@@1QBUt_offset@1@B
 0x581bc8	data	-	?k_start_points@t_ring_calculator@@0QBFB
 0x581d64	data	-	?k_stop_points@t_ring_calculator@@0QBFB
@@ -957,6 +958,13 @@ rva	kind	unit	name
 0x6a6100	data	can_cast	_k_battlefield_size
 0x6a6108	data	can_cast	_k_tile_size
 0x6a6140	data	carryover_hero	_k_tile_size
+0x6a6148	data	castle_gate	_k_text_gate
+0x6a6218	data	castle_gate	_k_unknown_battlefield_size_4
+0x6a6220	data	castle_gate	_k_half_battlefield_cell
+0x6a6228	data	castle_gate	_k_unknown_battlefield_size_2
+0x6a6230	data	castle_gate	_k_unknown_battlefield_size_1
+0x6a6238	data	castle_gate	_k_battlefield_size
+0x6a6240	data	castle_gate	_k_tile_size
 0x6a6770	data	check_artifact_influence	_k_unknown_battlefield_size_4
 0x6a6778	data	check_artifact_influence	_k_half_battlefield_cell
 0x6a6780	data	check_artifact_influence	_k_unknown_battlefield_size_2
@@ -977,6 +985,12 @@ rva	kind	unit	name
 0x6a6df0	data	combat_creature	_k_unknown_battlefield_size_1
 0x6a6df8	data	combat_creature	_k_battlefield_size
 0x6a6e00	data	combat_creature	_k_tile_size
+0x6a6e38	data	combat_flinch	_k_unknown_battlefield_size_4
+0x6a6e40	data	combat_flinch	_k_half_battlefield_cell
+0x6a6e48	data	combat_flinch	_k_unknown_battlefield_size_2
+0x6a6e50	data	combat_flinch	_k_unknown_battlefield_size_1
+0x6a6e58	data	combat_flinch	_k_battlefield_size
+0x6a6e60	data	combat_flinch	_k_tile_size
 0x6a6e68	data	combat_footprint	_?footprints@?1??get_footprint_overlap@@YAABVt_combat_footprint@@HH@Z@4V?$map@Ut_footprint_key@?%C:\Work\game\combat_footprint.cpp959732017@@Vt_combat_footprint@@U?$less@Ut_footprint_key@?%C:\Work\game\combat_footprint.cpp959732017@@@std@@V?$allocator@Vt_combat_footprint@@@5@@std@@A
 0x6a6e80	data	combat_footprint	_?footprints@?1??get_combat_footprint@@YAABVt_combat_footprint@@H@Z@4V?$map@HVt_combat_footprint@@U?$less@H@std@@V?$allocator@Vt_combat_footprint@@@3@@std@@A
 0x6a6e94	data	combat_footprint	?_Nilrefs@?$_Tree@HU?$pair@$$CBHVt_combat_footprint@@@std@@U_Kfn@?$map@HVt_combat_footprint@@U?$less@H@std@@V?$allocator@Vt_combat_footprint@@@3@@2@U?$less@H@2@V?$allocator@Vt_combat_footprint@@@2@@std@@1IA
@@ -1129,6 +1143,12 @@ rva	kind	unit	name
 0x6af090	data	compound_object_model	_k_unknown_battlefield_size_1
 0x6af098	data	compound_object_model	_k_battlefield_size
 0x6af0a0	data	compound_object_model	_k_tile_size
+0x6af118	data	counted_animation	_k_unknown_battlefield_size_4
+0x6af120	data	counted_animation	_k_half_battlefield_cell
+0x6af128	data	counted_animation	_k_unknown_battlefield_size_2
+0x6af130	data	counted_animation	_k_unknown_battlefield_size_1
+0x6af138	data	counted_animation	_k_battlefield_size
+0x6af140	data	counted_animation	_k_tile_size
 0x6af150	data	creature	_k_tile_size
 0x6af158	data	creature	_s_initializer
 0x6afc78	data	creature_array	_k_tile_size

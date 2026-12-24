@@ -2039,3 +2039,8 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "unit_45eda0"
 source = "src/game/spell_artifact_cost.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_439cd0"
+source = "src/game/scroll_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

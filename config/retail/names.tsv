@@ -409,6 +409,10 @@ rva	kind	unit	name
 0x437c10	function	-	?k_factory@?$t_script_action_base@$0BB@Vt_script_action_disable_std_victory_condition@@@@$E
 0x437c30	function	-	?k_factory@?$t_script_action_base@$0CG@Vt_script_lose_game@@@@$E
 0x437c50	function	-	?k_factory@?$t_script_action_base@$0DF@Vt_script_win_game@@@@$E
+0x439de0	function	unit_439cd0	??_Gt_clickable_text@@UAEPAXI@Z
+0x439e00	function	unit_439cd0	??1t_clickable_text@@UAE@XZ
+0x43a120	function	unit_439cd0	??_Gt_scroll_window@@UAEPAXI@Z
+0x43aa10	function	unit_439cd0	??_Et_scroll_window@@WBM@AEPAXI@Z
 0x43c000	function	scrollbar	??_Gt_scrollbar_button@?%C:\Work\game\scrollbar.cpp1417215272@@UAEPAXI@Z
 0x43c020	function	scrollbar	??1t_scrollbar_button@?%C:\Work\game\scrollbar.cpp1417215272@@UAE@XZ
 0x44d570	function	-	?read@@YA_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@AAUt_skill@@@Z
@@ -750,6 +754,9 @@ rva	kind	unit	name
 0x592374	data	-	??_7t_give_spell_execution_context@?%C:\Work\game\script_give_spell.cpp201331302@@6B@
 0x5924c4	data	-	??_7t_increase_movement_execution_context@?%C:\Work\game\script_increase_cur_movement.cpp146017142@@6B@
 0x592554	data	-	??_7t_increase_experience_execution_context@?%C:\Work\game\script_increase_experience.cpp3127915469@@6B@
+0x59350c	data	-	??_7t_clickable_text@@6B@
+0x593584	data	unit_439cd0	??_7t_scroll_window@@6Bt_counted_object@@@
+0x59358c	data	unit_439cd0	??_7t_scroll_window@@6Bt_idle_processor@@@
 0x593670	data	scrollbar	??_7t_scrollbar_button@?%C:\Work\game\scrollbar.cpp1417215272@@6B@
 0x594134	data	-	??_7t_simulated_combat_creature@@6Bt_abstract_combat_creature@@@
 0x594144	data	-	??_7t_simulated_combat_creature@@6Bt_abstract_creature@@@

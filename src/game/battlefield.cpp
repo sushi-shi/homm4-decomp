@@ -298,8 +298,8 @@ static int find_castle_row(t_combat_castle const& castle, std::vector<t_cached_p
 {
 	std::vector<t_combat_castle_item> const& items = castle.get_objects();
 	t_map_point_2d                           position;
-	int                                      result = 0;
 	t_cached_ptr<t_compound_object_model>    model;
+	int                                      result = 0;
 
 	for (int i = 0; i < items.size(); i++)
 	{

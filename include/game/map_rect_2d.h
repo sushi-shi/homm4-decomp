@@ -12,7 +12,7 @@ struct t_map_rect_2d
 	{
 	}
 	t_map_rect_2d(t_map_point_2d const& new_top_left, t_map_point_2d const& size)
-		: top_left(new_top_left), bottom_right(new_top_left + size)
+		: top_left(new_top_left), bottom_right(new_top_left.row + size.row, new_top_left.column + size.column)
 	{
 	}
 	t_map_rect_2d(int new_top, int new_left, int new_bottom, int new_right)

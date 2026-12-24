@@ -198,20 +198,26 @@ namespace
 	VA(0x004052a0, 0xa1)
 	t_adventure_map_view_cell& t_adventure_map_view_cell_grid::get(t_screen_point const& point)
 	{
-		t_screen_point block(point);
+		t_screen_point offset = point - m_top_left;
 		t_screen_point cell;
 
-		block -= m_top_left;
-		cell.x = block.x % k_block_size;
-		cell.y = block.y % k_block_size;
-		block.x /= k_block_size;
-		block.y /= k_block_size;
-		assert(block.x >= 0 && block.y >= 0 && block.x < m_width);
+		cell.x = offset.x % k_block_size;
+		cell.y = offset.y % k_block_size;
+		offset.x /= k_block_size;
+		offset.y /= k_block_size;
 
-		int index = block.y * m_width + block.x;
+		int row_start = offset.y * m_width;
 
-		assert(index < m_blocks->size());
-		return (*(*m_blocks)[index])[cell.y][cell.x];
+		assert(offset.x >= 0);
+		assert(row_start >= 0);
+		assert(offset.x < m_width);
+		assert(row_start < m_blocks->size());
+		assert(cell.x >= 0);
+		assert(cell.y >= 0);
+
+		t_block& block = *(*m_blocks)[row_start + offset.x];
+
+		return block[cell.y][cell.x];
 	}
 
 	t_adventure_map_view_cell const& t_adventure_map_view_cell_grid::get(t_screen_point const& point) const

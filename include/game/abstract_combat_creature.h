@@ -123,7 +123,7 @@ public:
 	}
 	int  get_salvageable_bodies() const // that can still be brought back to life
 	{
-		int bodies = get_original_number() - m_permanent_deaths - get_number();
+		int bodies = get_original_number() - get_number() - m_permanent_deaths;
 
 		if (bodies < 0)
 			return 0;

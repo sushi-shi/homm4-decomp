@@ -229,19 +229,19 @@ void t_adv_abandoned_mine::default_garrison()
 	switch (get_material())
 	{
 	case k_gold:
-		switch (random(0, 3))
+		switch (random(1, 4))
 		{
-		case 0:
+		case 1:
 			add(k_creature_skeleton, random(100, 120), -1);
 			add(k_creature_ghost, random(26, 34), -1);
 			break;
-		case 1:
+		case 2:
 			add(k_creature_troglodyte, random(325, 395), -1);
 			break;
-		case 2:
+		case 3:
 			add(k_creature_troll, random(40, 48), -1);
 			break;
-		case 3:
+		case 4:
 			add(k_creature_gargoyle, random(58, 70), -1);
 			break;
 		}
@@ -262,19 +262,19 @@ void t_adv_abandoned_mine::default_garrison()
 		}
 		break;
 	case k_ore:
-		switch (random(0, 3))
+		switch (random(1, 4))
 		{
-		case 0:
+		case 1:
 			add(k_creature_skeleton, random(30, 40), -1);
 			add(k_creature_ghost, random(5, 7), -1);
 			break;
-		case 1:
+		case 2:
 			add(k_creature_troglodyte, random(80, 100), -1);
 			break;
-		case 2:
+		case 3:
 			add(k_creature_troll, random(9, 12), -1);
 			break;
-		case 3:
+		case 4:
 			add(k_creature_gargoyle, random(14, 18), -1);
 			break;
 		}
@@ -282,19 +282,19 @@ void t_adv_abandoned_mine::default_garrison()
 	case k_crystal:
 	case k_sulfur:
 	case k_gems:
-		switch (random(0, 3))
+		switch (random(1, 4))
 		{
-		case 0:
+		case 1:
 			add(k_creature_skeleton, random(54, 66), -1);
 			add(k_creature_ghost, random(12, 16), -1);
 			break;
-		case 1:
+		case 2:
 			add(k_creature_troglodyte, random(160, 200), -1);
 			break;
-		case 2:
+		case 3:
 			add(k_creature_troll, random(20, 24), -1);
 			break;
-		case 3:
+		case 4:
 			add(k_creature_gargoyle, random(28, 36), -1);
 			break;
 		}
@@ -315,6 +315,7 @@ void t_adv_abandoned_mine::default_garrison()
 		}
 		break;
 	}
+	assert(!empty());
 }
 
 VA(0x00425a00, 0x39)

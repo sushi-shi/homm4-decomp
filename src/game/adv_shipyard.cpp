@@ -170,26 +170,35 @@ static bool find_new_ship_position(t_adventure_map const* map, t_adv_map_point& 
 VA(0x0046a770, 0x1e8)
 bool t_adv_shipyard::find_new_ship_position(t_adv_map_point& result) const
 {
+	t_map_rect_2d   rect;
 	t_adv_map_point position = get_position();
 	t_map_point_2d  size = get_footprint().get_size();
 
 	result.level = get_position().level;
 	result.on_bridge = false;
-	if (::find_new_ship_position(m_map, result,
-	                             t_map_rect_2d(position.row + size.row, position.column - k_ship_distance,
-	                                           position.row + size.row + k_ship_distance, position.column + size.column + k_ship_distance)))
+	rect.top_left.row = position.row + size.row;
+	rect.top_left.column = position.column - k_ship_distance;
+	rect.bottom_right.row = rect.top_left.row + k_ship_distance;
+	rect.bottom_right.column = position.column + size.column + k_ship_distance;
+	if (::find_new_ship_position(m_map, result, rect))
 		return true;
-	if (::find_new_ship_position(m_map, result,
-	                             t_map_rect_2d(position.row - k_ship_distance, position.column + size.column, position.row + size.row,
-	                                           position.column + size.column + k_ship_distance)))
+	rect.top_left.row = position.row - k_ship_distance;
+	rect.top_left.column = position.column + size.column;
+	rect.bottom_right.row = position.row + size.row;
+	rect.bottom_right.column = rect.top_left.column + k_ship_distance;
+	if (::find_new_ship_position(m_map, result, rect))
 		return true;
-	if (::find_new_ship_position(m_map, result,
-	                             t_map_rect_2d(position.row, position.column - k_ship_distance, position.row + size.row,
-	                                           position.column)))
+	rect.top_left.row = position.row;
+	rect.top_left.column = position.column - k_ship_distance;
+	rect.bottom_right.row = position.row + size.row;
+	rect.bottom_right.column = position.column;
+	if (::find_new_ship_position(m_map, result, rect))
 		return true;
-	return ::find_new_ship_position(m_map, result,
-	                                t_map_rect_2d(position.row - k_ship_distance, position.column - k_ship_distance,
-	                                              position.row, position.column + size.column));
+	rect.top_left.row = position.row - k_ship_distance;
+	rect.top_left.column = position.column - k_ship_distance;
+	rect.bottom_right.row = position.row;
+	rect.bottom_right.column = position.column + size.column;
+	return ::find_new_ship_position(m_map, result, rect);
 }
 
 VA(0x0046a960, 0xd)
@@ -254,22 +263,34 @@ void t_adv_shipyard::pathing_destination_query(t_adventure_path_point const& poi
 		return;
 	if (point.unknown_30 != 0)
 		return;
-	if (!same_team(finder.get_army()->get_owner(), get_owner()))
+
+	t_creature_array* army = finder.get_army();
+
+	if (!same_team(army->get_owner(), get_owner()))
 		return;
 
+	t_map_rect_2d        rect;
 	t_level_map_point_2d position = get_position();
 	t_map_point_2d       size = get_footprint().get_size();
 
-	add_pathing_destinations(m_map, position.level, point, finder,
-	                         t_map_rect_2d(position.row + size.row, position.column - k_ship_distance,
-	                                       position.row + size.row + k_ship_distance, position.column + size.column + k_ship_distance));
-	add_pathing_destinations(m_map, position.level, point, finder,
-	                         t_map_rect_2d(position.row - k_ship_distance, position.column + size.column, position.row + size.row,
-	                                       position.column + size.column + k_ship_distance));
-	add_pathing_destinations(m_map, position.level, point, finder,
-	                         t_map_rect_2d(position.row, position.column - k_ship_distance, position.row + size.row,
-	                                       position.column));
-	add_pathing_destinations(m_map, position.level, point, finder,
-	                         t_map_rect_2d(position.row - k_ship_distance, position.column - k_ship_distance,
-	                                       position.row, position.column + size.column));
+	rect.top_left.row = position.row + size.row;
+	rect.top_left.column = position.column - k_ship_distance;
+	rect.bottom_right.row = rect.top_left.row + k_ship_distance;
+	rect.bottom_right.column = position.column + size.column + k_ship_distance;
+	add_pathing_destinations(m_map, position.level, point, finder, rect);
+	rect.top_left.row = position.row - k_ship_distance;
+	rect.top_left.column = position.column + size.column;
+	rect.bottom_right.row = position.row + size.row;
+	rect.bottom_right.column = rect.top_left.column + k_ship_distance;
+	add_pathing_destinations(m_map, position.level, point, finder, rect);
+	rect.top_left.row = position.row;
+	rect.top_left.column = position.column - k_ship_distance;
+	rect.bottom_right.row = position.row + size.row;
+	rect.bottom_right.column = position.column;
+	add_pathing_destinations(m_map, position.level, point, finder, rect);
+	rect.top_left.row = position.row - k_ship_distance;
+	rect.top_left.column = position.column - k_ship_distance;
+	rect.bottom_right.row = position.row;
+	rect.bottom_right.column = position.column + size.column;
+	add_pathing_destinations(m_map, position.level, point, finder, rect);
 }

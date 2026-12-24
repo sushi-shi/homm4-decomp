@@ -131,7 +131,6 @@ rva	kind	unit	name
 0x14de00	function	-	?get_effect@?$t_effect@Vt_combined_effect@t_artifact_prop@@$0DL@@t_artifact_prop@@UBE?AW4t_artifact_effect_type@@XZ
 0x14deb0	function	-	??_G?$t_effect@Vt_combined_effect@t_artifact_prop@@$0DL@@t_artifact_prop@@UAEPAXI@Z
 0x14e4f0	function	-	??1?$t_effect@Vt_combined_effect@t_artifact_prop@@$0DL@@t_artifact_prop@@UAE@XZ
-0x151de0	function	-	?get_artifact_spell_icon@@YA?AV?$t_cached_ptr@Vt_bitmap_layer@@@@ABVt_artifact@@H@Z
 0x151ec0	function	-	??1t_icon_visitor@?%C:\Work\game\artifact_spell_icon.cpp2949619787@@UAE@XZ
 0x151f50	function	-	??_Gt_icon_visitor@?%C:\Work\game\artifact_spell_icon.cpp2949619787@@UAEPAXI@Z
 0x155d30	function	attack	??_Et_vampirism@?%C:\Work\game\attack.cpp230963665@@W7AEPAXI@Z

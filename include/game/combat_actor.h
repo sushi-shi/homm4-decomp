@@ -75,6 +75,10 @@ public:
 	int            get_prewalk_distance() const;
 	t_map_point_3d get_spell_origin() const;
 	int            get_walk_distance() const;
+	bool           has_action(t_combat_actor_action_id action) const
+	{
+		return has_action(action, m_current_direction);
+	}
 	bool           has_action(t_combat_actor_action_id action, t_direction direction) const;
 	void           set_animation(t_counted_idle_processor* animation);
 	void           set_color(int hue, int hue_amount, int saturation, int brightness);

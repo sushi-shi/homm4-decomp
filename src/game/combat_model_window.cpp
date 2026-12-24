@@ -1,0 +1,330 @@
+// A window with creatures or a hero on the terrain of a town, as they look in combat.
+#include "precompiled.h"
+#include "combat_model_window.h"
+
+#include <string>
+
+#include "bitmap_group_cache.h"
+#include "bitmap_layer.h"
+#include "combat_actor_model.h"
+#include "combat_actor_model_cache.h"
+#include "creature_traits.h"
+#include "format_string.h"
+#include "hero.h"
+#include "paint_surface.h"
+#include "random.h"
+#include "va.h"
+
+namespace
+{
+	// The terrains of all towns in one size.
+	class t_backdrop_cache_set
+	{
+	public:
+		t_backdrop_cache_set(double scale);
+
+		t_cached_ptr<t_bitmap_group> get(t_town_type town_type) const;
+		double                       get_scale() const
+		{
+			return m_scale;
+		}
+
+	private:
+		double               m_scale;
+		t_bitmap_group_cache m_caches[k_town_type_count];
+	};
+}
+
+VA(0x00604000, 0x1e8)
+t_backdrop_cache_set::t_backdrop_cache_set(double scale)
+{
+	std::string name;
+
+	m_scale = scale;
+	for (int i = 0; i < k_town_type_count; i++)
+	{
+		name = "control.creature_model.";
+		name += k_town_keyword[i];
+		m_caches[i] = t_bitmap_group_cache(name, scale);
+	}
+}
+
+VA(0x006051c0, 0x25)
+inline t_cached_ptr<t_bitmap_group> t_backdrop_cache_set::get(t_town_type town_type) const
+{
+	return m_caches[town_type].get(0);
+}
+
+VA(0x00605070, 0x143)
+static t_cached_ptr<t_bitmap_group> get_backdrop(t_town_type town_type, double scale)
+{
+	static std::vector<t_backdrop_cache_set> cache_sets;
+	int                                      i;
+
+	for (i = 0; i < cache_sets.size(); i++)
+	{
+		if (scale == cache_sets[i].get_scale())
+			break;
+	}
+	if (i == cache_sets.size())
+		cache_sets.push_back(t_backdrop_cache_set(scale));
+	return cache_sets[i].get(town_type);
+}
+
+VA(0x006041f0, 0x220)
+t_combat_actor_display::t_combat_actor_display(t_cached_ptr<t_combat_actor_model> model, t_screen_point position,
+                                               t_window* window)
+	: t_unsaved_combat_actor(0, model, k_combat_actor_action_wait, k_direction_southwest), t_idle_processor(0, 20)
+{
+	m_position = position;
+	m_window = window;
+	set_current_direction(k_direction_southwest);
+	if (has_action(k_combat_actor_action_base_frame))
+	{
+		m_sequences[k_combat_actor_action_base_frame]
+			= get_cache(k_combat_actor_action_base_frame, get_current_direction()).get(0);
+	}
+	set_action(k_combat_actor_action_wait);
+}
+
+inline void t_combat_actor_display::invalidate()
+{
+	t_screen_rect rect;
+
+	rect = get_shadow_rect(0) + m_position;
+	m_window->invalidate(rect);
+	rect = get_rect(0) + m_position;
+	m_window->invalidate(rect);
+}
+
+VA(0x006044a0, 0x580)
+void t_combat_actor_display::on_idle()
+{
+	int                      frame = get_current_frame_num() + 1;
+	int                      frame_count = get_frame_count();
+	t_combat_actor_action_id action = get_current_action();
+
+	if (frame < frame_count)
+	{
+		invalidate();
+		set_current_frame_num(frame);
+		invalidate();
+		return;
+	}
+	// The creature stands still for a moment after most actions.
+	if (action != k_combat_actor_action_prewalk && action != k_combat_actor_action_walk
+	    && action != k_combat_actor_action_base_frame && has_action(k_combat_actor_action_base_frame))
+	{
+		invalidate();
+		set_current_action(k_combat_actor_action_base_frame, 0);
+		invalidate();
+		return;
+	}
+	if (--m_repeat_count > 0)
+	{
+		invalidate();
+		if (get_current_action() == k_combat_actor_action_base_frame && has_action(m_action))
+			set_current_action(m_action, 0);
+		set_current_frame_num(0);
+		invalidate();
+		return;
+	}
+	switch (action)
+	{
+	case k_combat_actor_action_prewalk:
+		set_action(k_combat_actor_action_walk);
+		return;
+	case k_combat_actor_action_walk:
+		set_action(k_combat_actor_action_postwalk);
+		return;
+	}
+	switch (random(10))
+	{
+	case 0:
+		action = k_combat_actor_action_block;
+		break;
+	case 1:
+		action = k_combat_actor_action_cast_spell;
+		break;
+	case 2:
+		action = k_combat_actor_action_fidget;
+		break;
+	case 3:
+		action = k_combat_actor_action_flinch;
+		break;
+	case 4:
+		action = k_combat_actor_action_melee;
+		break;
+	case 5:
+		action = k_combat_actor_action_ranged;
+		break;
+	case 6:
+		action = k_combat_actor_action_wait;
+		break;
+	default:
+		action = k_combat_actor_action_prewalk;
+		break;
+	}
+	if (m_action != k_combat_actor_action_wait)
+		action = k_combat_actor_action_wait;
+	if (!has_action(action))
+		action = k_combat_actor_action_wait;
+	set_action(action);
+}
+
+VA(0x00604a20, 0x2eb)
+void t_combat_actor_display::set_action(t_combat_actor_action_id action)
+{
+	m_action = action;
+	invalidate();
+	if (!has_action(action))
+		set_current_action(k_combat_actor_action_base_frame, 0);
+	else
+	{
+		set_current_action(action, 0);
+		m_sequences[action] = get_cache(action, get_current_direction()).get(0);
+	}
+	invalidate();
+	switch (action)
+	{
+	case k_combat_actor_action_walk: // for six seconds
+		m_repeat_count = (get_frames_per_second() * 6 + get_frame_count() - 1) / get_frame_count();
+		break;
+	case k_combat_actor_action_wait:
+		m_repeat_count = (get_frames_per_second() * 2 + get_frame_count() - 1) / get_frame_count();
+		break;
+	default:
+		m_repeat_count = 1;
+		break;
+	}
+	set_delay(1000 / get_frames_per_second());
+}
+
+VA(0x00604d10, 0x9d)
+t_combat_model_window::t_combat_model_window(t_screen_rect const& rect, t_window* parent)
+	: t_window(rect, k_opaque, parent)
+{
+	initialize();
+}
+
+VA(0x00604f10, 0x160)
+t_combat_model_window::t_combat_model_window(t_screen_rect const& rect, t_window* parent, t_creature_type type)
+	: t_window(rect, k_opaque, parent)
+{
+	initialize();
+	set(type);
+}
+
+VA(0x00605260, 0x159)
+t_combat_model_window::t_combat_model_window(t_screen_rect const& rect, t_window* parent, t_hero const& hero)
+	: t_window(rect, k_opaque, parent)
+{
+	initialize();
+	set(hero);
+}
+
+static t_bitmap_group_cache layout_cache("control.creature_model");
+
+VA(0x006054d0, 0x18f)
+void t_combat_model_window::initialize()
+{
+	m_layout = layout_cache.get(0);
+
+	t_screen_rect rect;
+
+	rect = m_layout->find("1_of_1")->get_rect();
+	double        scale_x = double(get_width()) / rect.width();
+	double        scale_y = double(get_height()) / rect.height();
+
+	m_scale = scale_y;
+	if (scale_x < scale_y)
+		m_scale = scale_x;
+	if (m_scale > 1.0)
+		m_scale = 1.0;
+}
+
+VA(0x00605660, 0x15d)
+void t_combat_model_window::set(t_creature_type type)
+{
+	m_backdrop = get_backdrop(get_traits(type).alignment, m_scale);
+	set(get_combat_actor_model(type, m_scale), 3);
+}
+
+void t_combat_model_window::set(t_hero const& hero)
+{
+	m_backdrop = get_backdrop(hero.get_alignment(), m_scale);
+	set(hero.get_combat_model(m_scale), 1);
+}
+
+VA(0x006057c0, 0x123)
+void t_combat_model_window::set(t_town_type town_type)
+{
+	m_backdrop = get_backdrop(town_type, m_scale);
+}
+
+VA(0x006058f0, 0x577)
+void t_combat_model_window::set(t_cached_ptr<t_combat_actor_model> model, int maximum)
+{
+	t_abstract_cache<t_actor_sequence> cache;
+	t_cached_ptr<t_actor_sequence>     sequence;
+	std::string                        name;
+	t_screen_point                     position(0, 0);
+	int                                footprint_size = model->get_footprint_size();
+
+	m_actors.clear();
+	cache = model->get_sequence_cache(model->has_action(k_combat_actor_action_walk, k_direction_southwest) ? k_combat_actor_action_walk
+	                                                                                            : k_combat_actor_action_wait,
+	                                  k_direction_southwest);
+	sequence = cache.get(0);
+
+	t_screen_rect rect = sequence->get_rect();
+	int           footprint_height = footprint_size * 16 * m_scale;
+
+	// As many creatures as fit into the window.
+	int count;
+
+	for (count = maximum; count > 1; count--)
+	{
+		name = format_string("1_of_%i", count);
+
+		t_screen_rect place = m_layout->find(name)->get_rect();
+
+		if (!(place.width() * m_scale < rect.width() || place.height() * m_scale < rect.height()))
+			break;
+	}
+	for (int i = 1; i <= count; i++)
+	{
+		name = format_string("%i_of_%i", i, count);
+
+		t_screen_rect place = m_layout->find(name)->get_rect();
+
+		position.x = (place.left + place.right) * m_scale / -2;
+		position.y = (place.top + place.bottom) * m_scale / -2 + rect.height() / 2 - footprint_height;
+		m_actors.push_back(new t_combat_actor_display(model, position, this));
+	}
+
+	t_screen_rect backdrop_rect = m_backdrop->get_rect();
+
+	m_backdrop_origin.x = (get_width() - backdrop_rect.width()) / 2;
+	m_backdrop_origin.y = (get_height() - backdrop_rect.height()) / 2;
+	invalidate();
+}
+
+VA(0x00605e70, 0x1cf)
+void t_combat_model_window::paint(t_paint_surface& surface)
+{
+	t_screen_rect                                    rect = surface.get_rect();
+	t_shared_ptr<t_abstract_bitmap<unsigned short> > bitmap = surface.get_bitmap();
+	int                                              i;
+
+	if (m_backdrop != 0)
+	{
+		t_bitmap_layer& layer = (*m_backdrop)[0];
+
+		layer.draw_to(rect - m_backdrop_origin, *bitmap, t_screen_point(0, 0));
+	}
+	for (i = 0; i < m_actors.size(); i++)
+		m_actors[i]->draw_shadow_to(0, *bitmap, m_actors[i]->get_screen_point() - rect.top_left());
+	for (i = 0; i < m_actors.size(); i++)
+		m_actors[i]->draw_to(0, *bitmap, m_actors[i]->get_screen_point() - rect.top_left());
+}

@@ -1398,6 +1398,14 @@ rva	kind	unit	name
 0x6a7000	data	unit_2034c0	_k_unknown_battlefield_size_1
 0x6a7008	data	unit_2034c0	_k_battlefield_size
 0x6a7010	data	unit_2034c0	_k_tile_size
+0x6a7018	data	combat_model_window	_layout_cache
+0x6a7020	data	combat_model_window	_?cache_sets@?1??get_backdrop@@YA?AV?$t_cached_ptr@Vt_bitmap_group@@@@W4t_town_type@@N@Z@4V?$vector@Vt_backdrop_cache_set@?%C:\Work\game\combat_model_window.cpp2276314803@@V?$allocator@Vt_backdrop_cache_set@?%C:\Work\game\combat_model_window.cpp2276314803@@@std@@@std@@A
+0x6a7038	data	combat_model_window	_k_unknown_battlefield_size_4
+0x6a7040	data	combat_model_window	_k_half_battlefield_cell
+0x6a7048	data	combat_model_window	_k_unknown_battlefield_size_2
+0x6a7050	data	combat_model_window	_k_unknown_battlefield_size_1
+0x6a7058	data	combat_model_window	_k_battlefield_size
+0x6a7060	data	combat_model_window	_k_tile_size
 0x6a7068	data	combat_object_fader	_k_unknown_battlefield_size_4
 0x6a7070	data	combat_object_fader	_k_half_battlefield_cell
 0x6a7078	data	combat_object_fader	_k_unknown_battlefield_size_2

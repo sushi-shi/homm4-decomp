@@ -104,7 +104,7 @@ inline bool operator!=(t_screen_rect const& left, t_screen_rect const& right)
 
 inline t_screen_rect operator+(t_screen_rect const& rect, t_screen_point const& offset)
 {
-	t_screen_rect result = rect;
+	t_screen_rect result(rect);
 
 	result += offset;
 	return result;

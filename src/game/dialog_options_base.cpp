@@ -25,7 +25,7 @@
 #include <math.h>
 
 DATA(0x00987568)
-static double const k_log_2 = 0.69314718055994530942;
+static double const k_logarithm_of_2 = 0.69314718055994530942;
 
 VA(0x006eb380, 0x6c7)
 t_dialog_options_base::t_dialog_options_base(t_window* parent, t_cached_ptr<t_bitmap_group> bitmaps)
@@ -87,7 +87,7 @@ void t_dialog_options_base::set_text_value(t_text_window* window, int value)
 VA(0x006ebe70, 0x41)
 int t_dialog_options_base::convert_speed_from_linear(int speed)
 {
-	double position = log(speed * 0.01) * 2.0 / k_log_2;
+	double position = log(speed * 0.01) * 2.0 / k_logarithm_of_2;
 
 	if (position > 0.0)
 		return position + 0.5;
@@ -97,7 +97,7 @@ int t_dialog_options_base::convert_speed_from_linear(int speed)
 VA(0x006ebec0, 0x3a)
 int t_dialog_options_base::convert_speed_to_linear(int position)
 {
-	return exp(position * k_log_2 * 0.5) * 100.0 + 0.5;
+	return exp(position * k_logarithm_of_2 * 0.5) * 100.0 + 0.5;
 }
 
 DATA(0x00ab9be8)

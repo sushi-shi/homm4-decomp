@@ -51,6 +51,14 @@ struct t_combat_escape_data
 	                t_ownable_garrisonable_adv_object const* garrison);
 	bool read(std::streambuf& stream);
 	bool write(std::streambuf& stream) const;
+	t_adv_map_point const& get_position(int index) const
+	{
+		return positions[index];
+	}
+	std::string const& get_town_name(int index) const
+	{
+		return town_names[index];
+	}
 
 	t_adv_map_point             positions[6]; // of the towns: for a retreat of each side, for a surrender and for the town gate
 	t_qualified_adv_object_type object_type;  // of the place of the combat

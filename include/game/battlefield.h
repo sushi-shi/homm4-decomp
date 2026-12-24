@@ -14,16 +14,19 @@
 #include "ai_combat_data_cache.h"
 #include "battlefield_cell.h"
 #include "battlefield_size.h"
+#include "combat_actor_action.h"
 #include "combat_creature_list.h"
 #include "combat_object_list.h"
 #include "counted_object.h"
 #include "counted_ptr.h"
 #include "combat_random_number_generator.h"
 #include "difficulty.h"
+#include "direction.h"
 #include "handler.h"
 #include "isometric_map.h"
 #include "owned_ptr.h"
 #include "player_color.h"
+#include "spell.h"
 
 class t_abstract_combat_object;
 class t_abstract_grail_data_source;
@@ -35,6 +38,7 @@ class t_combat_creature;
 class t_combat_footprint;
 class t_combat_object_base;
 class t_combat_window;
+class t_creature_array;
 class t_mouse_window;
 class t_stationary_combat_object;
 class t_window;

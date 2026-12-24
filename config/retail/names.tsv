@@ -725,6 +725,9 @@ rva	kind	unit	name
 0x4a8e30	function	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
 0x4a8e40	function	town_prison_window	??_E?$t_bound_handler_2@Vt_town_prison_window@@PAVt_button@@H@@W7AEPAXI@Z
 0x4a8e60	function	town_prison_window	??_E?$t_bound_handler_2@Vt_town_prison_window@@PAVt_scrollbar@@H@@W7AEPAXI@Z
+0x4c16a0	function	-	??_E?$t_bound_handler_1@Vt_town_window@@PAVt_button@@@@W7AEPAXI@Z
+0x4c16c0	function	-	??_E?$t_bound_handler@Vt_town_window@@@@W7AEPAXI@Z
+0x4c16f0	function	-	??_E?$t_handler_base_1@PAVt_button@@@@W7AEPAXI@Z
 0x4c9330	function	-	?suspend@t_turn_duration_timer@@QAEX_N@Z
 0x4cebc0	function	-	??0t_window_list@@QAE@ABV0@@Z
 0x4d3e70	function	-	@deflateInit_@16
@@ -2659,6 +2662,7 @@ rva	kind	unit	name
 0x6d0040	data	town_drawing	_?replacements@?1??get_replaced_buildings@@YAABV?$bitset@$0CL@@std@@W4t_town_building@@@Z@4Vt_replacement_array@?%C:\Work\game\town_drawing.cpp2768712833@@B
 0x6d01f0	data	town_list_window	_k_tile_size
 0x6d0250	data	town_prison_window	_k_tile_size
+0x6d0a00	data	town_window	_k_tile_size
 0x6d0a28	data	transition_calculator	_?types@?1??get_terrain_evaluation_type_vector@?%C:\Work\game\transition_calculator.cpp62883336@@YAABV?$vector@Vt_full_terrain_type@@V?$allocator@Vt_full_terrain_type@@@std@@@std@@XZ@4V34@A
 0x6d0a3c	data	transition_calculator	_?k_water_terrains@?1??choose_set@?%C:\Work\game\transition_calculator.cpp62883336@@YAHVt_full_terrain_type@@0@Z@4V?$bitset@$0BD@@std@@B
 0x6d0a44	data	transition_calculator	?g_corner_transitions@?%c:\work\game\transition_calculator.cpp@@3PAEA

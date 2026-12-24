@@ -12,6 +12,7 @@ rva	kind	unit	name
 0x1d3900	function	-	?_Splice@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@IAEXViterator@12@AAV12@00@Z
 0x1d3940	function	-	?_Distance@std@@YAXViterator@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@1@0AAH@Z
 0x1df530	function	-	?replace@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@IIABV12@II@Z
+0x2b5dc0	function	-	?run_full_army_dialog@@YAXPAVt_player@@PAVt_adventure_frame@@AAVt_creature_array@@2@Z
 0x348800	function	idle_processor	_$E15
 0x348960	function	idle_processor	_$E17
 0x348f80	function	-	??_Gt_idle_processor_no_delay@@UAEPAXI@Z
@@ -67,6 +68,10 @@ rva	kind	unit	name
 0x423dd0	function	-	?k_factory@?$t_script_action_base@$00Vt_script_change_owner@@@@$E
 0x4245c0	function	-	?k_factory@?$t_script_action_base@$05Vt_script_combat@@@@$E
 0x424c30	function	-	?k_factory@?$t_script_action_base@$06Vt_script_conditional_action@@@@$E
+0x425420	function	script_creature_action	??0t_script_action_execution_context@@QAE@XZ
+0x425430	function	script_creature_action	??_Gt_add_creature_action_context@?%C:\Work\game\script_creature_action.cpp169381405@@UAEPAXI@Z
+0x425450	function	script_creature_action	??1t_add_creature_action_context@?%C:\Work\game\script_creature_action.cpp169381405@@UAE@XZ
+0x4254b0	function	script_creature_action	?set_army@t_add_creature_action_context@?%C:\Work\game\script_creature_action.cpp169381405@@QAEXV?$t_counted_ptr@Vt_counted_object@@@@@Z
 0x425a00	function	-	?k_factory@?$t_script_action_base@$0DC@Vt_script_take_creatures@@@@$E
 0x425a20	function	-	?k_factory@?$t_script_action_base@$0BF@Vt_script_give_creatures@@@@$E
 0x426290	function	-	?k_factory@?$t_script_numeric_expression_base@$0BB@Vt_script_total_heroes_in_army@@@@$E
@@ -150,6 +155,8 @@ rva	kind	unit	name
 0x591bf4	data	-	??_7t_artifact_execution_context@?%C:\Work\game\script_artifact_action.cpp2923925415@@6B@
 0x591bfc	data	-	??_7t_script_action_execution_context@@6B@
 0x591cdc	data	-	??_7t_branch_execution_context@?%C:\Work\game\script_branch_action.cpp200219281@@6B@
+0x591efc	data	-	??_7t_add_creature_action_context@?%C:\Work\game\script_creature_action.cpp169381405@@6B@
+0x591f04	data	-	??_7t_remove_creature_action_context@?%C:\Work\game\script_creature_action.cpp169381405@@6B@
 0x592374	data	-	??_7t_give_spell_execution_context@?%C:\Work\game\script_give_spell.cpp201331302@@6B@
 0x5924c4	data	-	??_7t_increase_movement_execution_context@?%C:\Work\game\script_increase_cur_movement.cpp146017142@@6B@
 0x593670	data	scrollbar	??_7t_scrollbar_button@?%C:\Work\game\scrollbar.cpp1417215272@@6B@
@@ -182,6 +189,8 @@ rva	kind	unit	name
 0x67b000	data	-	??_R0?AVt_adjust_attribute_execution_context@?%C:\Work\game\script_adjust_luck_or_morale.cpp207934936@@@8
 0x67c000	data	-	??_R0?AVt_artifact_execution_context@?%C:\Work\game\script_artifact_action.cpp2923925415@@@8
 0x67c240	data	-	??_R0?AVt_branch_execution_context@?%C:\Work\game\script_branch_action.cpp200219281@@@8
+0x67c608	data	-	??_R0?AVt_add_creature_action_context@?%C:\Work\game\script_creature_action.cpp169381405@@@8
+0x67c668	data	-	??_R0?AVt_remove_creature_action_context@?%C:\Work\game\script_creature_action.cpp169381405@@@8
 0x67d3d8	data	-	??_R0?AVt_give_spell_execution_context@?%C:\Work\game\script_give_spell.cpp201331302@@@8
 0x67d8b0	data	-	??_R0?AVt_increase_movement_execution_context@?%C:\Work\game\script_increase_cur_movement.cpp146017142@@@8
 0x687b08	data	deflate	_?my_version@?1??deflateInit2_@@9@9
@@ -214,7 +223,9 @@ rva	kind	unit	name
 0x6c35f0	data	-	?_Nil@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_action_type@@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_action_type@@Ut_string_insensitive_less@@V?$allocator@W4t_script_action_type@@@2@@2@Ut_string_insensitive_less@@V?$allocator@W4t_script_action_type@@@2@@std@@1PAU_Node@12@A
 0x6c3620	data	script_branch_action	_k_tile_size
 0x6c3638	data	script_change_owner	_k_tile_size
+0x6c3648	data	script_combat	_k_tile_size
 0x6c3658	data	script_conditional_action	_k_tile_size
+0x6c3668	data	script_creature_action	_k_tile_size
 0x6c3680	data	script_delete_adv_objects	_k_tile_size
 0x6c39dc	data	-	?_Nilrefs@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_numeric_expression_type@@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_numeric_expression_type@@Ut_string_insensitive_less@@V?$allocator@W4t_script_numeric_expression_type@@@2@@2@Ut_string_insensitive_less@@V?$allocator@W4t_script_numeric_expression_type@@@2@@std@@1IA
 0x6c39e0	data	-	?_Nil@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_numeric_expression_type@@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_script_numeric_expression_type@@Ut_string_insensitive_less@@V?$allocator@W4t_script_numeric_expression_type@@@2@@2@Ut_string_insensitive_less@@V?$allocator@W4t_script_numeric_expression_type@@@2@@std@@1PAU_Node@12@A

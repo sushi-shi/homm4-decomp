@@ -15,6 +15,7 @@
 #include "shroud_transition_map.h"
 #include "uncopyable.h"
 
+class t_adventure_ai;
 class t_adventure_frame;
 class t_adventure_map_window;
 class t_hero;
@@ -31,6 +32,7 @@ public:
 		return m_day;
 	}
 	t_player const& get_current_player() const;
+	t_adventure_ai& get_ai();
 	int             get_player_number(t_player_color color) const; // less than 0 if nobody plays the color
 	bool            get_boolean_script_variable(std::string const& name, bool& value) const;
 	t_adventure_map_window* get_map_window() const;

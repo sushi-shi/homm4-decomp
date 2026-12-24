@@ -13,6 +13,7 @@ class t_basic_dialog
 public:
 	void add_artifact(t_artifact const& artifact, int count, bool flag);
 	void add_attack(int amount);
+	void add_creature(t_creature_type type, int count, bool flag);
 	void add_defense(int amount);
 	void add_luck(int amount);
 	void add_materials(t_material_array const& materials, bool flag);

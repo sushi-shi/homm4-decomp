@@ -717,3 +717,13 @@ flags = "game_o2_ob2_mt_gx_gr"
 unit = "memory_window"
 source = "src/game/memory_window.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_creature_action"
+source = "src/game/script_creature_action.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_combat"
+source = "src/game/script_combat.cpp"
+flags = "game_o2_ob2_mt_gx_gr"

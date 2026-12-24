@@ -436,9 +436,7 @@ bool t_multi_scenario_campaign_file_header::read(std::streambuf& stream, t_progr
 	std::string name;
 	std::string description;
 
-	if (!read_string16(stream, name))
-		return false;
-	if (version >= 1 && !read_string16(stream, description))
+	if (!read_string16(stream, name) || version >= 1 && !read_string16(stream, description))
 		return false;
 	if (version < 2)
 	{

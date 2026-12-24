@@ -2748,6 +2748,7 @@ rva	name	reason
 0x3dcb40	?get_shadow_rect@t_adventure_spell_effect@@$4PPPPPPPM@A@BE?AUt_screen_rect@@XZ	the same code
 0x3e1010	?get_armies@t_player@@QAEPAVt_army_array@@XZ	equal bodies and references; the copy that was kept stands in player
 0x3e1010	?get_armies@t_player@@QBEPBVt_army_array@@XZ	the overload for a constant object; equal bodies in one unit
+0x3e4fa0	?insert@?$vector@V?$t_counted_const_ptr@Vt_adv_ferry@@@@V?$allocator@V?$t_counted_const_ptr@Vt_adv_ferry@@@@@std@@@std@@QAEXPAV?$t_counted_const_ptr@Vt_adv_ferry@@@@IABV3@@Z	equal bodies and references; the copy that was kept stands in player
 0x3e4fa0	?insert@?$vector@V?$t_counted_ptr@Vt_abstract_script_action@@@@V?$allocator@V?$t_counted_ptr@Vt_abstract_script_action@@@@@std@@@std@@QAEXPAV?$t_counted_ptr@Vt_abstract_script_action@@@@IABV3@@Z	equal bodies and references; the copy that was kept stands in player
 0x3e4fa0	?insert@?$vector@V?$t_counted_ptr@Vt_adv_path_sector@@@@V?$allocator@V?$t_counted_ptr@Vt_adv_path_sector@@@@@std@@@std@@QAEXPAV?$t_counted_ptr@Vt_adv_path_sector@@@@IABV3@@Z	equal bodies and references; the copy that was kept stands in player
 0x3e4fa0	?insert@?$vector@V?$t_counted_ptr@Vt_adv_subterranean_gate@@@@V?$allocator@V?$t_counted_ptr@Vt_adv_subterranean_gate@@@@@std@@@std@@QAEXPAV?$t_counted_ptr@Vt_adv_subterranean_gate@@@@IABV3@@Z	equal bodies and references; the copy that was kept stands in player

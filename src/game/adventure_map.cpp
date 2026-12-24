@@ -2801,6 +2801,7 @@ int t_adventure_map::get_next_object_id(int object_id) const
 {
 	if (object_id == -1)
 		return -1;
+	assert(object_id < m_objects.size() && object_id >= 0);
 	return m_objects[object_id].next;
 }
 
@@ -3342,7 +3343,7 @@ std::string t_adventure_map::get_random_name(t_qualified_adv_object_type const& 
 
 	t_bool_array& used = m_used_names[index];
 
-	assert(used.size() <= names.size());
+	assert(used.size() == 0 || used.size() == names.size());
 	if (used.size() < names.size())
 		used.resize(names.size());
 
@@ -3546,20 +3547,23 @@ void t_adventure_map::add_ferry(t_counted_const_ptr<t_adv_ferry> const& ferry)
 	m_ferry_groups_valid = false;
 }
 
-// The game has only the copies in its callers.
+// Evidence: the game has only the copies in its callers. The form is that of the 2002 build. The test is is_land: is_ocean
+// leaves too little for the copies that the game has behind it in calculate_ferry_groups.
 void t_adventure_map::calculate_ferry_groups_push(t_level_map_point_2d const& point, t_level_map_point_2d_list& points,
                                                   t_bool_array& tested) const
 {
-	if (!is_valid(point))
-		return;
+	if (is_valid(point))
+	{
+		int index = point.row * get_size() + point.column;
 
-	int index = point.row * get_size() + point.column;
-
-	if (tested[index])
-		return;
-	tested[index] = true;
-	if (is_ocean(point))
-		points.push_back(point);
+		assert(index < tested.size());
+		if (!tested[index])
+		{
+			tested[index] = true;
+			if (!is_land(point))
+				points.push_back(point);
+		}
+	}
 }
 
 // Gives the ferry its group. The points of the water around it come into the list.
@@ -3586,6 +3590,7 @@ void t_adventure_map::calculate_ferry_groups_add_ferry(t_adv_ferry const* ferry,
 		assert(number->second == group_number);
 }
 
+// Not exact: about 20 tuples are missing before the last call of calculate_ferry_groups_push.
 VA(0x004daff0, 0x806)
 void t_adventure_map::calculate_ferry_groups() const
 {
@@ -3647,22 +3652,22 @@ void t_adventure_map::calculate_ferry_groups() const
 		if (ferry->second != -1)
 			continue;
 
-		t_ferry_group             group;
-		int                       size = get_size();
-		t_bool_array              tested;
+		t_ferry_group group;
+		int           size = get_size();
+		t_bool_array  tested;
 
-		tested.resize(size * size, false);
+		tested.resize(square(size), false);
 
-		t_level_map_point_2d      point;
 		t_level_map_point_2d_list points;
 
 		calculate_ferry_groups_add_ferry(ferry->first.get(), points, tested, group_number, group, ferry_points);
 		while (!points.empty())
 		{
-			point = points.front();
+			t_level_map_point_2d point = points.front();
+
 			points.pop_front();
 			assert(is_valid(point) && is_ocean(point));
-			if (!is_valid(point) || !is_ocean(point))
+			if (!is_valid(point) || is_land(point))
 				continue;
 
 			t_point_map::iterator i = point_ferries.find(point);
@@ -3692,6 +3697,7 @@ void t_adventure_map::add_gateway(t_counted_ptr<t_gateway> const& gateway)
 {
 	int type = gateway->get_gateway_type();
 
+	assert(type >= 0 && type < k_gateway_type_count);
 	if (type < 0 || type >= k_gateway_type_count)
 		return;
 	m_gateways[type].push_back(gateway);
@@ -3714,6 +3720,7 @@ void t_adventure_map::add_teleporter_exit(t_counted_ptr<t_adv_teleporter_exit> c
 {
 	int type = exit->get_teleporter_type();
 
+	assert(type >= 0 && type < k_gateway_type_count);
 	if (type < 0 || type >= k_gateway_type_count)
 		return;
 	m_teleporter_exits[type].push_back(exit);
@@ -3734,6 +3741,7 @@ std::vector<t_counted_const_ptr<t_adv_ferry> > t_adventure_map::get_ferries_in_g
 
 	t_ferry_group_map::const_iterator i = m_ferry_group_numbers.find(ferry);
 
+	assert(i != m_ferry_group_numbers.end());
 	if (i == m_ferry_group_numbers.end())
 	{
 		t_ferry_group result;
@@ -3742,15 +3750,16 @@ std::vector<t_counted_const_ptr<t_adv_ferry> > t_adventure_map::get_ferries_in_g
 		return result;
 	}
 
-	int group = i->second;
+	assert(i->second >= 0 && i->second < m_ferry_groups.size());
+	if (i->second >= 0 && i->second < m_ferry_groups.size())
+		return m_ferry_groups[i->second];
+	else
+	{
+		t_ferry_group result;
 
-	if (group >= 0 && group < m_ferry_groups.size())
-		return m_ferry_groups[group];
-
-	t_ferry_group result;
-
-	result.push_back(ferry);
-	return result;
+		result.push_back(ferry);
+		return result;
+	}
 }
 
 VA(0x004dc470, 0xa0)
@@ -3788,20 +3797,21 @@ void t_adventure_map::remove_gateway(t_counted_ptr<t_gateway> const& gateway)
 {
 	int type = gateway->get_gateway_type();
 
+	assert(type >= 0 && type < k_gateway_type_count);
 	if (type < 0 || type >= k_gateway_type_count)
 		return;
 
-	std::vector<t_counted_ptr<t_gateway> >&          gateways = m_gateways[type];
 	std::vector<t_counted_ptr<t_gateway> >::iterator i;
 
-	for (i = gateways.begin(); i != gateways.end(); i++)
+	for (i = m_gateways[type].begin(); i != m_gateways[type].end(); i++)
 	{
 		if (gateway == *i)
 		{
-			gateways.erase(i);
+			m_gateways[type].erase(i);
 			return;
 		}
 	}
+	assert(false);
 }
 
 VA(0x004dc7f0, 0x9c)
@@ -3824,20 +3834,21 @@ void t_adventure_map::remove_teleporter_exit(t_counted_ptr<t_adv_teleporter_exit
 {
 	int type = exit->get_teleporter_type();
 
+	assert(type >= 0 && type < k_gateway_type_count);
 	if (type < 0 || type >= k_gateway_type_count)
 		return;
 
-	std::vector<t_counted_ptr<t_adv_teleporter_exit> >&          exits = m_teleporter_exits[type];
 	std::vector<t_counted_ptr<t_adv_teleporter_exit> >::iterator i;
 
-	for (i = exits.begin(); i != exits.end(); i++)
+	for (i = m_teleporter_exits[type].begin(); i != m_teleporter_exits[type].end(); i++)
 	{
 		if (exit == *i)
 		{
-			exits.erase(i);
+			m_teleporter_exits[type].erase(i);
 			return;
 		}
 	}
+	assert(false);
 }
 
 VA(0x004dc940, 0x9c)
@@ -4331,7 +4342,7 @@ bool t_adventure_map::write_script_variable_maps(std::streambuf& stream) const
 {
 	put<unsigned short>(stream, m_numeric_script_variables.size());
 	for (t_numeric_variable_map::const_iterator number = m_numeric_script_variables.begin();
-	     number != m_numeric_script_variables.end(); number++)
+	     number != m_numeric_script_variables.end(); ++number)
 	{
 		if (!write_string16(stream, number->first))
 			return false;
@@ -4339,7 +4350,7 @@ bool t_adventure_map::write_script_variable_maps(std::streambuf& stream) const
 	}
 	put<unsigned short>(stream, m_boolean_script_variables.size());
 	for (t_boolean_variable_map::const_iterator flag = m_boolean_script_variables.begin();
-	     flag != m_boolean_script_variables.end(); flag++)
+	     flag != m_boolean_script_variables.end(); ++flag)
 	{
 		if (!write_string16(stream, flag->first))
 			return false;
@@ -4352,7 +4363,7 @@ VA(0x004deaf0, 0x1fc)
 bool t_adventure_map::write_deletion_marker_map(std::streambuf& stream) const
 {
 	put<unsigned short>(stream, m_deletion_markers.size());
-	for (t_deletion_marker_map::const_iterator i = m_deletion_markers.begin(); i != m_deletion_markers.end(); i++)
+	for (t_deletion_marker_map::const_iterator i = m_deletion_markers.begin(); i != m_deletion_markers.end(); ++i)
 	{
 		if (!write_string16(stream, i->first))
 			return false;
@@ -4523,31 +4534,35 @@ t_town const* t_adventure_map::get_mapped_town(std::string const& name) const
 VA(0x004df9e0, 0x5f)
 void t_adventure_map::set_obelisk_completed(t_obelisk_color color, bool completed)
 {
+	assert(color >= 0 && color < k_obelisk_color_count);
 	m_obelisk_completed.set(color, completed);
 }
 
 VA(0x004dfa40, 0x37)
 bool t_adventure_map::get_obelisk_completed(t_obelisk_color color) const
 {
+	assert(color >= 0 && color < k_obelisk_color_count);
 	return m_obelisk_completed.test(color);
 }
 
 VA(0x004dfa80, 0x5f)
 void t_adventure_map::set_obelisk_treasure_placed(t_obelisk_color color, bool placed)
 {
+	assert(color >= 0 && color < k_obelisk_color_count);
 	m_obelisk_treasures_placed.set(color, placed);
 }
 
 VA(0x004dfae0, 0x37)
 bool t_adventure_map::get_obelisk_treasure_placed(t_obelisk_color color) const
 {
+	assert(color >= 0 && color < k_obelisk_color_count);
 	return m_obelisk_treasures_placed.test(color);
 }
 
 VA(0x004dfb20, 0x111)
 bool t_adventure_map::read_obelisk_data(std::streambuf& stream, int version)
 {
-	for (int color = 0; color < k_obelisk_color_count; color++)
+	for (t_obelisk_color color = t_obelisk_color(0); color < k_obelisk_color_count; enum_incr(color))
 	{
 		std::list<t_obelisk_marker>& markers = m_obelisk_markers[color];
 
@@ -4565,7 +4580,7 @@ bool t_adventure_map::read_obelisk_data(std::streambuf& stream, int version)
 					return false;
 			}
 		}
-		m_obelisk_data[color].read(static_cast<t_obelisk_color>(color), stream, version);
+		m_obelisk_data[color].read(color, stream, version);
 	}
 	return true;
 }
@@ -4573,13 +4588,14 @@ bool t_adventure_map::read_obelisk_data(std::streambuf& stream, int version)
 VA(0x004dfc40, 0xa0)
 bool t_adventure_map::write_obelisk_data(std::streambuf& stream) const
 {
-	std::list<t_obelisk_marker>::const_iterator i;
-
-	for (int color = 0; color < k_obelisk_color_count; color++)
+	for (t_obelisk_color color = t_obelisk_color(0); color < k_obelisk_color_count; enum_incr(color))
 	{
 		std::list<t_obelisk_marker> const& markers = m_obelisk_markers[color];
 
 		put<int>(stream, markers.size());
+
+		std::list<t_obelisk_marker>::const_iterator i;
+
 		for (i = markers.begin(); i != markers.end(); i++)
 		{
 			if (!i->write(stream))
@@ -4687,7 +4703,7 @@ bool t_adventure_map::read_allowed_spells(std::streambuf& stream, int version)
 		for (i = 0; i < bit_count; i++)
 			m_allowed_spells.set(i, (buffer[i / 8] >> i % 8) & 1);
 		for (; i < m_allowed_spells.size(); i++)
-			m_allowed_spells.set(i, spell_is(static_cast<t_spell>(i), k_spell_property_teachable, false));
+			m_allowed_spells.set(i, is_teachable(static_cast<t_spell>(i)));
 	}
 	return true;
 }
@@ -4713,7 +4729,7 @@ bool t_adventure_map::write_allowed_skills(std::streambuf& stream) const
 VA(0x004e0490, 0x18b)
 bool t_adventure_map::write_allowed_spells(std::streambuf& stream) const
 {
-	unsigned short bit_count = k_spell_count;
+	unsigned short bit_count = m_allowed_spells.size();
 
 	put<unsigned short>(stream, bit_count);
 
@@ -4871,6 +4887,7 @@ namespace
 	                            t_tile_visibility visibility, t_skill_mastery anti_stealth, t_increase_visibility_type type,
 	                            t_vector_set<t_visibility_point>& changes)
 	{
+		assert(team >= 0 && team < k_player_color_count);
 		if (type == k_increase_visibility_1 && is_water_terrain(tile.get_terrain()))
 			return;
 		if (type == k_increase_visibility_2 && !is_water_terrain(tile.get_terrain()))
@@ -4983,6 +5000,8 @@ void t_adventure_map::increase_visibility(int team, t_level_map_point_2d const& 
 VA(0x004e1410, 0x1cc)
 void t_adventure_map::on_visibility_changed(int team, int level, t_vector_set<t_visibility_point>& changes)
 {
+	assert(team >= 0 && team < k_player_color_count);
+
 	t_map_point_set points;
 
 	build_visibility_difference_set(*this, team, level, changes).swap(points);
@@ -5005,6 +5024,7 @@ void t_adventure_map::on_visibility_changed(int team, int level, t_vector_set<t_
 VA(0x004e15e0, 0xe)
 t_shroud_transition_map const* t_adventure_map::get_shroud_transition_map_ptr(int team) const
 {
+	assert(team >= 0 && team < k_player_color_count);
 	return m_shroud_transition_maps[team].get();
 }
 
@@ -5379,6 +5399,7 @@ void t_adventure_map::send_event(t_adventure_event_base* event)
 VA(0x004e3440, 0x133)
 void t_adventure_map::attach_event_to_adventure_map(t_adventure_object* object, t_adventure_event_base* event)
 {
+	assert(event != 0);
 	if (!event->is_valid())
 		return;
 	event->set_players_turn_on(m_current_player);
@@ -5393,6 +5414,7 @@ void t_adventure_map::attach_event_to_adventure_map(t_adventure_object* object, 
 // Evidence: every caller has it inline, so the linker dropped its own copy; the name is that of the function above.
 void t_adventure_map::attach_event_to_adventure_map(t_adventure_event_base* event)
 {
+	assert(event != 0);
 	if (!event->is_valid())
 		return;
 	event->set_players_turn_on(m_current_player);

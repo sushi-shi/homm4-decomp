@@ -3009,7 +3009,7 @@ flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
 unit = "unit_3117a0"
-source = "src/game/show_enemy_charm_result.cpp"
+source = "src/game/enemy_charm_result.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
@@ -3213,6 +3213,86 @@ source = "src/game/thieves_guild_window.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "artifact_spell_icon"
+source = "src/game/artifact_spell_icon.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "abstract_file"
+source = "src/game/abstract_file.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "default_obelisk_rewards"
+source = "src/game/default_obelisk_rewards.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "dib_section"
+source = "src/game/dib_section.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "discrete_event"
+source = "src/game/discrete_event.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "interface_help"
+source = "src/game/interface_help.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "material_display"
+source = "src/game/material_display.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "bink_window"
+source = "src/game/bink_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "bink_wrapper"
+source = "src/game/bink_wrapper.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "material_pile"
+source = "src/game/material_pile.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_3e5af0"
+source = "src/game/player_scroll_window.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_3e66d0"
+source = "src/game/combat_escape_data.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_1b8610"
+source = "src/game/caravan_memory_cache.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_3d89a0"
+source = "src/game/password_challenge_listener.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_3da1a0"
+source = "src/game/password_entry_listener.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "unit_3db460"
+source = "src/game/network_player_map.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "report_combat_results"
 source = "src/game/report_combat_results.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
@@ -3240,4 +3320,9 @@ flags = "game_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "new_map_options_dialog"
 source = "src/game/new_map_options_dialog.cpp"
+flags = "game_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "combat_window"
+source = "src/game/combat_window.cpp"
 flags = "game_o2_ob2_mt_gx_gr"

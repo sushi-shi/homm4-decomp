@@ -12,6 +12,7 @@ class t_adv_coliseum : public t_single_use_object
 {
 public:
 	t_adv_coliseum(std::string const& model_name);
+	virtual ~t_adv_coliseum();
 
 	virtual void activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction, t_adventure_frame* frame);
 	// The creature becomes stronger with the difficulty of the game if a player at the computer fights.

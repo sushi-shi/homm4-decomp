@@ -5353,7 +5353,7 @@ void t_adventure_frame::evaluate_victory_condition()
 VA(0x004c5850, 0x436)
 void t_adventure_frame::do_end_game_dialogs()
 {
-	m_win_lose_window->get_bink_window().pause();
+	m_win_lose_window->get_bink_window().get_bink_wrapper()->pause();
 	if (m_game_over_result == k_game_over_won)
 	{
 		if (!m_map->is_multi_scenario())

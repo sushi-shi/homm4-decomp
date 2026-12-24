@@ -38,6 +38,7 @@
 class t_mini_map_window;
 class t_adventure_frame_listener;
 class t_adventure_map;
+class t_saved_combat;
 class t_turn_duration_timer;
 class t_button;
 class t_artifact;
@@ -343,5 +344,8 @@ private:
 bool create_artifact_cheat(int command, t_artifact& artifact);
 // Leaves out the menu commands for the creatures of an addition that is not installed.
 void disable_newer_creature_cheats();
+
+// Asks for a name and saves the game. The combat may be 0. False if the player cancels it.
+bool write_saved_game(t_window* parent, t_adventure_map* map, t_saved_combat* combat);
 
 #endif

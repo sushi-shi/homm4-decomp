@@ -25,7 +25,8 @@ enum t_town_gate_status
 	k_town_gate_town_blocked,
 	k_town_gate_town_blocked_by_enemy,
 	k_town_gate_towns_too_close,
-	k_town_gate_no_town
+	k_town_gate_no_town,
+	k_town_gate_status_count
 };
 
 // Whether a side can retreat or surrender. The names are ours.
@@ -38,7 +39,8 @@ enum t_escape_status
 	k_escape_town_blocked,
 	k_escape_town_blocked_by_enemy,
 	k_escape_town_too_close,
-	k_escape_no_town
+	k_escape_no_town,
+	k_escape_status_count
 };
 
 struct t_combat_escape_data
@@ -50,13 +52,13 @@ struct t_combat_escape_data
 	bool read(std::streambuf& stream);
 	bool write(std::streambuf& stream) const;
 
-	t_adv_map_point             positions[6]; // of the towns
+	t_adv_map_point             positions[6]; // of the towns: for a retreat of each side, for a surrender and for the town gate
 	t_qualified_adv_object_type object_type;  // of the place of the combat
 	int                         gold[2]; // of the attacker and the defender
 	t_escape_status             retreat_status[2];
 	t_escape_status             surrender_status[2];
 	t_town_gate_status          town_gate_status[2]; // for the attacker and the defender
-	int                         unknown_8c[6];
+	unsigned int                town_ids[6]; // the numbers that the map gives its objects
 	std::string                 town_names[6];
 };
 

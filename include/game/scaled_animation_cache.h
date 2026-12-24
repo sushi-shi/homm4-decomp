@@ -32,6 +32,7 @@ class t_scaled_animation_cache : public t_animation_cache
 {
 public:
 	t_scaled_animation_cache()
+		: t_animation_cache(0)
 	{
 		m_data = 0;
 	}

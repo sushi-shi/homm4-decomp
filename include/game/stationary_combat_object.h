@@ -1,21 +1,32 @@
 // Something on the battlefield that does not move: an obstacle, a part of a castle, a shadow.
 //
-// Evidence: partial. The vftables 0x00982C0C and 0x00982CB4 give the functions, the constructor 0x00876520 gets 0xa8
-// bytes in set_shadow (0x005F4220).
+// Evidence: the vftables 0x00982C24, 0x00982C0C and 0x00982CB4 give the functions, the constructor 0x008766F0 the layout of
+// 0xa8 bytes.
 #ifndef STATIONARY_COMBAT_OBJECT_H
 #define STATIONARY_COMBAT_OBJECT_H
 
-#include "abstract_combat_object.h"
-#include "idle_processor.h"
+#include <string>
 
+#include "abstract_combat_object.h"
+#include "cached_ptr.h"
+#include "combat_object_model_cache.h"
+#include "compound_object.h"
+#include "compound_object_model.h"
+#include "counted_ptr.h"
+#include "idle_processor.h"
+#include "obstacle_type.h"
+
+class t_attackable_object;
 class t_battlefield;
-class t_combat_object_model_cache;
-class t_compound_object;
 
 class t_stationary_combat_object : public t_abstract_combat_object, public t_idle_processor
 {
 public:
-	t_stationary_combat_object(t_battlefield& battlefield, t_combat_object_model_cache const& model, bool unknown);
+	t_stationary_combat_object(t_battlefield& battlefield) // for a saved game
+		: t_abstract_combat_object(&battlefield), t_idle_processor(1, 20), m_battlefield(battlefield), m_id(0)
+	{
+	}
+	t_stationary_combat_object(t_battlefield& battlefield, t_combat_object_model_cache const& cache, bool has_id);
 	t_stationary_combat_object(t_battlefield& battlefield, t_compound_object* object);
 	virtual ~t_stationary_combat_object();
 
@@ -50,10 +61,29 @@ public:
 	virtual bool                 read(t_combat_reader& reader);
 	virtual bool                 write(t_combat_writer& writer) const;
 
-protected:
+	bool            can_be_destroyed() const;
+	t_obstacle_type get_obstacle_type() const;
+	int get_id() const
+	{
+		return m_id;
+	}
+	void increment_frame();
+	void set_frame(int frame);
+	void set_segment(t_counted_ptr<t_object_segment> segment)
+	{
+		m_segment = segment;
+	}
+
 	virtual void on_idle();
 
-	unsigned char m_unknown_80[0x28];
+protected:
+	t_battlefield&                        m_battlefield;
+	int                                   m_frame;
+	t_cached_ptr<t_compound_object_model> m_model;
+	std::string                           m_model_name;
+	t_counted_ptr<t_compound_object>      m_compound_object; // 0 for one that stands alone, such as a shadow
+	t_counted_ptr<t_object_segment>       m_segment;
+	int                                   m_id; // names it for the other player of a network game
 };
 
 #endif

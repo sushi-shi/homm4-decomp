@@ -1,28 +1,67 @@
 // The window in which a combat takes place.
 //
-// Evidence: partial. The type information of the executable has more bases, and only the member and the functions that
-// t_dialog_combat_options uses are declared.
+// Evidence: partial. The type information of the executable has more bases, and only what t_dialog_combat_options and t_saved_combat use
+// is declared.
 #ifndef COMBAT_WINDOW_H
 #define COMBAT_WINDOW_H
 
+#include "army.h"
+#include "battlefield.h"
+#include "battlefield_terrain_map.h"
 #include "combat_context.h"
+#include "combat_result.h"
 #include "counted_ptr.h"
 #include "window.h"
+
+class t_saved_combat;
 
 class t_combat_window : public t_window
 {
 public:
+	t_combat_window(t_saved_combat& saved_combat, t_window* parent);
+
+	t_counted_ptr<t_battlefield> get_battlefield()
+	{
+		return m_battlefield;
+	}
 	t_counted_ptr<t_combat_context> get_context() const
 	{
 		return m_context;
 	}
+	unsigned long get_remote_opponent_player_id() const
+	{
+		return m_remote_opponent_player_id;
+	}
+	t_counted_ptr<t_army> get_new_army_ptr();
+	t_combat_result       get_result() const
+	{
+		return m_result;
+	}
+	t_battlefield_terrain_map* get_terrain_map();
+	bool is_network_game() const
+	{
+		return m_is_network_game;
+	}
 	void load_game();
 	void new_game();
 	bool save_game(); // false if the player has canceled it
+	void show_communications_failure();
+	void start();
 
 private:
-	unsigned char                   m_unknown_c4[0x7c];
+	unsigned char                   m_unknown_c4[0x104 - 0xc4];
+	t_counted_ptr<t_battlefield>    m_battlefield;
+	unsigned char                   m_unknown_108[0x140 - 0x108];
 	t_counted_ptr<t_combat_context> m_context;
+	unsigned char                   m_unknown_144[0x158 - 0x144];
+	bool                            m_is_network_game;
+	t_counted_ptr<t_army>           m_new_army;
+	unsigned char                   m_unknown_160[0x174 - 0x160];
+	unsigned long                   m_remote_opponent_player_id;
+	t_combat_result                 m_result;
+	unsigned char                   m_unknown_17c[0x194 - 0x17c];
+	t_counted_ptr<t_battlefield_terrain_map> m_terrain_map;
+	unsigned char                   m_unknown_198[0x19c - 0x198];
 };
 
 #endif

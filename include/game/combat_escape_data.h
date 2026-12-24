@@ -1,0 +1,50 @@
+// Which ways out of a combat the two sides have, and to which towns they lead.
+//
+// Evidence: partial, and no name is known; homm4-symbols calls the class t_combat_town_info. t_battlefield holds a pointer to
+// it at 0x470, can_retreat (0x0057A5B0), can_surrender (0x0057B1F0) and the town gate (0x0061E6A0) read it. The constructor
+// 0x007E66D0 and the assignment in t_saved_combat (0x0080D540) give the layout.
+#ifndef COMBAT_ESCAPE_DATA_H
+#define COMBAT_ESCAPE_DATA_H
+
+#include <streambuf>
+#include <string>
+
+#include "adv_map_point.h"
+#include "adv_object_type.h"
+
+class t_adventure_map;
+class t_creature_array;
+class t_ownable_garrisonable_adv_object;
+class t_town;
+
+enum t_town_gate_status
+{
+	k_town_gate_possible,
+	k_town_gate_not_available,
+	k_town_gate_object_prevents, // the object on the adventure map has a text of its own for it
+	k_town_gate_town_blocked,
+	k_town_gate_town_blocked_by_enemy,
+	k_town_gate_towns_too_close,
+	k_town_gate_no_town
+};
+
+struct t_combat_escape_data
+{
+	t_combat_escape_data();
+
+	void find_towns(t_adventure_map* map, t_creature_array* const* armies, t_adv_map_point const& location, t_town const* town,
+	                t_ownable_garrisonable_adv_object const* garrison);
+	bool read(std::streambuf& stream);
+	bool write(std::streambuf& stream) const;
+
+	t_adv_map_point             positions[6]; // of the towns
+	t_qualified_adv_object_type object_type;  // of the place of the combat
+	int                         unknown_6c[2];
+	int                         unknown_74[2];
+	int                         unknown_7c[2];
+	t_town_gate_status          town_gate_status[2]; // for the attacker and the defender
+	int                         unknown_8c[6];
+	std::string                 town_names[6];
+};
+
+#endif

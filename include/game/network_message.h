@@ -26,7 +26,8 @@ enum t_network_message_type
 	k_message_skill_chosen = 33,
 	k_message_max_level_reached = 34,
 	k_message_player_funds = 41,
-	k_message_gateway_battle = 52 // see gateway_base.h
+	k_message_gateway_battle = 52, // see gateway_base.h
+	k_message_cast_spell = 58
 };
 
 #endif

@@ -133,7 +133,10 @@ public:
 	t_town const*   get_mapped_town(std::string const& name) const;
 	bool            get_numeric_script_variable(std::string const& name, int& value) const;
 	bool            is_game_over();
+	void            clear_saved_combat();
+	void            post_trigger(t_army* army, t_adventure_object* object, t_adventure_frame* frame);
 	void            process_continuous_events(t_adventure_frame* frame);
+	void            resume_turn(t_adventure_frame* frame); // after a combat
 	void            process_triggerable_events(std::string const& name, t_adventure_frame* frame);
 	void            remove_by_deletion_marker(std::string const& name); // removes the objects with this marker
 	void            set_boolean_script_variable(std::string const& name, bool value);

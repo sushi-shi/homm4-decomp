@@ -13,7 +13,7 @@ class t_map_segment_overlay
 {
 public:
 	t_map_segment_overlay(t_map_rect_2d const& extent, t_type const& value)
-		: m_extent(extent), m_data((extent.bottom - extent.top) * (extent.right - extent.left), value)
+		: m_extent(extent), m_data((extent.bottom() - extent.top()) * (extent.right() - extent.left()), value)
 	{
 	}
 
@@ -30,8 +30,8 @@ public:
 private:
 	unsigned compute_index(t_map_point_2d point) const
 	{
-		point -= m_extent.top_left();
-		return point.row * (m_extent.right - m_extent.left) + point.column;
+		point -= m_extent.top_left;
+		return point.row * (m_extent.right() - m_extent.left()) + point.column;
 	}
 
 	t_map_rect_2d       m_extent;

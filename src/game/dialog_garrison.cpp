@@ -102,7 +102,7 @@ void t_dialog_garrison::create_garrison_window()
 	position = rect.top_left();
 	position.y += 72;
 	m_army_window = 0;
-	if (m_army.get() != 0)
+	if (m_army.get())
 		m_army_is_new = false;
 	else
 	{
@@ -119,7 +119,7 @@ void t_dialog_garrison::create_garrison_window()
 				m_army = 0;
 		}
 	}
-	if (m_army.get() != 0)
+	if (m_army.get())
 	{
 		m_army_window = new t_creature_array_window(position, m_army, t_creature_array_window::k_layout_lower, 0, this,
 		                                            m_frame, true, true);
@@ -156,7 +156,7 @@ void t_dialog_garrison::create_garrison_window()
 
 	int army_owner = player_number;
 
-	if (m_army.get() != 0)
+	if (m_army.get())
 	{
 		m_garrison_window->link_selection(m_army_window);
 		army_owner = m_army->get_owner_number();
@@ -165,26 +165,26 @@ void t_dialog_garrison::create_garrison_window()
 	if (m_garrison->get_owner_number() != player_number || army_owner != player_number || !m_frame->can_act())
 	{
 		setup_foreign_creature_array_window_controls(*map, m_garrison_window);
-		if (m_army.get() != 0)
+		if (m_army.get())
 			setup_foreign_creature_array_window_controls(*map, m_army_window);
-		if (move_down_button.get() != 0)
+		if (move_down_button.get())
 			move_down_button->enable(m_garrison->get_owner_number() == player_number && m_frame->can_act());
-		if (move_up_button.get() != 0)
+		if (move_up_button.get())
 			move_up_button->enable(army_owner == player_number && m_frame->can_act());
 	}
 	else if (!m_garrison->can_remove_garrison())
 	{
-		if (m_army.get() != 0)
+		if (m_army.get())
 		{
 			m_army_window->set_drag_validate_handler(bound_handler(*this, &t_dialog_garrison::check_drag_drop));
 			m_army_window->set_split_min_max_handler(bound_handler(*this, &t_dialog_garrison::check_split));
 		}
 		m_garrison_window->set_drag_validate_handler(bound_handler(*this, &t_dialog_garrison::check_drag_drop));
 		m_garrison_window->set_split_min_max_handler(bound_handler(*this, &t_dialog_garrison::check_split));
-		if (move_down_button.get() != 0)
+		if (move_down_button.get())
 			move_down_button->enable(false);
 	}
-	if (m_army_window.get() != 0 && !m_army_is_new)
+	if (m_army_window.get() && !m_army_is_new)
 		m_army_window->select_first();
 	else
 		m_garrison_window->select_first();
@@ -196,7 +196,7 @@ void t_dialog_garrison::close_click(t_button* button)
 	t_counted_ptr<t_dialog_garrison> reference(this);
 	bool                             is_closed = false;
 
-	if (m_army.get() != 0)
+	if (m_army.get())
 	{
 		if (m_army_is_new && !m_army->get_creatures().empty())
 		{
@@ -226,7 +226,7 @@ void t_dialog_garrison::close_click(t_button* button)
 	if (!is_closed)
 		close(true);
 	m_garrison->update_state();
-	if (m_army.get() != 0)
+	if (m_army.get())
 	{
 		t_adventure_map_window* window = m_frame->get_map_window();
 
@@ -297,7 +297,7 @@ void t_dialog_garrison::creature_double_click(t_creature_array_window* window, i
 
 	dialog->run_modal(false);
 	m_garrison_window->update(false);
-	if (m_army_window.get() != 0)
+	if (m_army_window.get())
 		m_army_window->update(false);
 }
 

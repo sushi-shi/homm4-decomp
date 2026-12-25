@@ -5,7 +5,7 @@ t_dialog_garrison::check_drag_drop(const t_creature_array_window::t_drag_drop_va
 t_dialog_garrison::check_split(t_creature_array_window::t_split_min_max_data &)	8c363af32f3b	names1	equal to 2002
 t_dialog_garrison::close_click(t_button *)	adc613b834ec	names1	2002 shows a message before the merge, which Complete dropped; else equal
 t_dialog_garrison::close_dialog()	0bad06f8e586	names1	Complete's own, not in 2002; read, nothing written out
-t_dialog_garrison::create_garrison_window()	c956c8d9700e	names1	statements of 2002; the arguments of the creature windows, can_act and the part for foreign armies are Complete's
+t_dialog_garrison::create_garrison_window()	c956c8d9700e	h4-townwin	`if (p.get())` without `!= 0` in the whole file: exact with SP5 and RTM; 2002 has the same length for both
 t_dialog_garrison::creature_double_click(t_creature_array_window *, int)	c144e07ad4e6	names1	equal to 2002
 t_dialog_garrison::init_dialog(t_army *, t_ownable_garrisonable_adv_object *, const std::string &, const std::string &)	91fc60cf7197	names1	other arguments in 2002
 t_dialog_garrison::move_down_clicked(t_button *)	e28e9220e331	names1	equal to 2002

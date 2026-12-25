@@ -929,6 +929,9 @@ float ai_summed_skill_value(float cost, t_skill_type first, t_skill_type last, t
 	return result;
 }
 
+// Retail bug: a hero who wants none of the skills, or none at its price, divides 0 by 0. Then the
+// value for the whole army is no number, which is not above 0, so the computer passes the place by
+// although another hero of the army could learn there.
 VA(0x0051a6c0, 0x159)
 float ai_summed_primary_skill_value(float cost, bool might, t_creature_array const* army, t_single_use_object const* object)
 {

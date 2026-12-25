@@ -28,7 +28,7 @@ t_army_dialog_base::formation_loose(t_button *)	36cca5648ee3	read whole; close_c
 t_army_dialog_base::formation_square(t_button *)	4c1b5925ba30	read whole; close_click(0) in close_dialog; spellbook_click has the two statements in 2002, get_transfer_costs is a coincidence
 t_army_dialog_base::formation_tight(t_button *)	245266147bc0	read whole; close_click(0) in close_dialog; spellbook_click has the two statements in 2002, get_transfer_costs is a coincidence
 t_army_dialog_base::get_transfer_costs(int &, int &) const	85a2b98701d2	read whole; close_click(0) in close_dialog; spellbook_click has the two statements in 2002, get_transfer_costs is a coincidence
-t_army_dialog_base::handle_selected_stack_removal()	1491c11f7ce3	read whole; close_click(0) in close_dialog; spellbook_click has the two statements in 2002, get_transfer_costs is a coincidence
+t_army_dialog_base::handle_selected_stack_removal()	e5a46ce2b77d	read whole; close_click(0) in close_dialog; spellbook_click has the two statements in 2002, get_transfer_costs is a coincidence
 t_army_dialog_base::hide_potions(t_button *)	f6b7be9d42d4	read whole; close_click(0) in close_dialog; spellbook_click has the two statements in 2002, get_transfer_costs is a coincidence
 t_army_dialog_base::highlight_artifact_slots()	b47b175effb3	read whole; close_click(0) in close_dialog; spellbook_click has the two statements in 2002, get_transfer_costs is a coincidence
 t_army_dialog_base::is_restricted(bool) const	0dfeedc9a408	map is a local as in 2002; compiled without the test of can_act, which is Complete's: equal

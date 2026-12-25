@@ -1544,7 +1544,7 @@ void t_army_dialog_base::handle_selected_stack_removal()
 			m_creature_window->update();
 		}
 	}
-	if (m_creatures->empty() && (m_army == 0 || m_army->t_creature_array::empty()))
+	if (m_creatures->empty() && (m_army == 0 || m_army->empty()))
 	{
 		close_creature_windows();
 		close();

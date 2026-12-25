@@ -13,21 +13,12 @@
 #include "counted_ptr.h"
 #include "creature_stack.h"
 #include "hero_class.h"
+#include "hero_scriptable_event.h"
 #include "ownable_event.h"
 #include "script_context.h"
 #include "skill.h"
 #include "town_type.h"
 #include "university_diploma.h"
-
-// The standard events of a hero in the campaign editor: Encountered, Defeated, Victorious. The names follow the keywords of its
-// texts (hero_event_begin_combat_str). Defeated also runs for a hero who died in a battle that the army won.
-enum t_hero_scriptable_event
-{
-	k_hero_event_begin_combat,
-	k_hero_event_lose_combat,
-	k_hero_event_win_combat,
-	k_hero_scriptable_event_count
-};
 
 class t_abstract_town;
 class t_adventure_frame;

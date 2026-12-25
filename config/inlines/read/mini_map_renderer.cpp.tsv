@@ -4,6 +4,7 @@ name	hash	note
 -::get_color(const t_abstract_adventure_map &, const t_shroud_transition_map *, const t_tile_color_map *, const std::vector<unsigned short> &, int, const t_level_map_point_2d &, bool, bool)	4631b461448e	the tile colors are Complete's, else the statements of 2002
 -::get_lit_terrain_color(const t_abstract_adventure_map &, const t_level_map_point_2d &, const t_abstract_adventure_tile &, int, bool, bool)	0bd556a11460	equal to 2002
 -::get_map_data_map_ptr()	d1222caade44	equal to 2002
+-::get_map_data_ptr(const t_abstract_adventure_map &)	5df1f5f9b5f1	equal to 2002
 -::get_player_color(t_player_color)	d3fe7b077b72	equal to 2002
 -::get_player_color_source_table()	91949c655860	equal to 2002 in size and calls (only its decorated name differs)
 -::get_terrain_color(const t_abstract_adventure_map &, const t_map_point_2d &, const t_abstract_adventure_tile &, int)	a191637f5d82	equal to 2002
@@ -49,7 +50,7 @@ t_mini_map_renderer::set_view_level(int)	ce6e2190cff5	equal to 2002
 t_mini_map_renderer::set_viewport_rect(const t_screen_rect &)	2c09ca79ace9	equal to 2002
 t_mini_map_renderer::t_impl::dirty(const t_clip_list &)	dcafdc6caf4f	equal to 2002
 t_mini_map_renderer::t_impl::dirty(const t_screen_rect &)	43ba49b87d1e	equal to 2002
-t_mini_map_renderer::t_impl::draw(const t_screen_rect &)	f8286f225baa	the colors and the view of nothing are Complete's, the rest of the differences is their larger frame
+t_mini_map_renderer::t_impl::draw(const t_screen_rect &)	2a2e3282e735	compiled without the colors of the tiles (tile_colors, m_tile_color_map and their two parameters of get_color): equal; the view of nothing is in 2002 too; before: the colors and the view of nothing are Complete's, the rest of the differences is their larger frame
 t_mini_map_renderer::t_impl::get_object_extent(int) const	c4a58d23d3fb	open: 2002 multiplies out one of the two axes (18 bytes), which one is not to be seen
 t_mini_map_renderer::t_impl::invalidate_object(int)	d1f667ebba59	equal to 2002
 t_mini_map_renderer::t_impl::on_adv_object_moved(int)	abbeea185cdb	equal to 2002
@@ -70,4 +71,3 @@ t_mini_map_renderer::~t_mini_map_renderer()	b4f911769096	equal to 2002
 t_mini_map_renderer_client::on_rect_dirtied(const t_screen_rect &)	b4f911769096	equal to 2002
 t_mini_map_renderer_client::on_view_level_changed(int)	b4f911769096	equal to 2002
 t_mini_map_renderer_client::on_view_resized(const t_screen_point &)	b4f911769096	equal to 2002
--::get_map_data_ptr(const t_abstract_adventure_map &)	5df1f5f9b5f1	equal to 2002

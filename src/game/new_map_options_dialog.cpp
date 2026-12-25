@@ -565,6 +565,11 @@ static t_button* create_color_button(t_screen_point origin, t_window* parent, st
 	return button;
 }
 
+// Exact, but at least one choice here is still wrong: in the first set_help(..., "alignment") the Chinese edition copies the
+// string's assign, and our code calls it when that edition's compiler builds it. 1 to 8 tuples more in this function would
+// give both. Two would do, as a const on the pointer background_layer or guard_button, but no local of the game has one.
+// Chosen, not proven: which four of the six texts have set_justification and which two set_center_horizontal, and t_window
+// as the type of player_box, m_background and background.
 VA(0x007c1e20, 0x3160)
 void t_new_map_options_dialog::create_controls()
 {

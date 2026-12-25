@@ -60,21 +60,23 @@ void t_adventure_event_set_owner::set_owner(t_adventure_object* object, int play
 
 	switch (m_kind)
 	{
-		case k_owned_object:
-		{
-			t_owned_adv_object* owned_object = dynamic_cast<t_owned_adv_object*>(object);
-
-			if (owned_object != 0)
-				owned_object->set_owner(player_number);
-			break;
-		}
-
 		case k_army:
 		{
 			t_army* army = dynamic_cast<t_army*>(object);
 
-			if (army != 0)
-				army->set_owner(player_number);
+			if (army == 0)
+				return;
+			army->set_owner(player_number);
+			break;
+		}
+
+		case k_owned_object:
+		{
+			t_owned_adv_object* owned_object = dynamic_cast<t_owned_adv_object*>(object);
+
+			if (owned_object == 0)
+				return;
+			owned_object->set_owner(player_number);
 			break;
 		}
 	}

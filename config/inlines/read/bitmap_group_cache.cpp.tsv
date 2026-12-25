@@ -1,0 +1,8 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+-::t_scaled_bitmap_group_cache_data::do_read(std::streambuf &, t_progress_handler *)	5dba0f9a6bd8	names5	2002 declares result = 0 at the start, put in
+-::t_scaled_bitmap_group_cache_data::t_scaled_bitmap_group_cache_data(const std::string &, double)	a6322a8c6347	names5	equal to 2002
+t_bitmap_group_cache::t_bitmap_group_cache(const std::string &, double)	e831b50df4e6	names5	2 bytes more in the prologue alone in 2002: a local that nothing uses
+t_bitmap_group_cache_data::do_read(std::streambuf &, t_progress_handler *)	34118d42fa7b	names5	equal to 2002
+t_bitmap_group_cache_data::get_prefix() const	509dcf3c111e	names5	equal to 2002
+t_bitmap_group_cache_data::t_bitmap_group_cache_data(const std::string &)	b4f911769096	names5	equal to 2002

@@ -84,7 +84,19 @@ public:
 
 		int index = character - m_first_character;
 		if (index < 0 || index >= m_character_count)
+		{
+#ifdef _DEBUG
+			// Dead in retail (debug build only): only the first unknown character stops the program.
+			static bool have_fired = false;
+
+			if (!have_fired)
+			{
+				assert(false);
+				have_fired = true;
+			}
+#endif
 			index = 0;
+		}
 		return m_characters + index;
 	}
 

@@ -165,13 +165,13 @@ void t_dialog_charm::add_creatures(t_window* parent, t_screen_point const& origi
 
 	for (int i = 0; i < t_creature_array::k_size; i++)
 	{
-		if (creatures[i].get_number() <= 0)
-			continue;
+		if (creatures[i].get_number() > 0)
+		{
+			int index = window->get_count();
 
-		int index = window->get_count();
-
-		window->add(&creatures[i], false, false);
-		window->set_help_text(index, creatures[i].get_name(false, -1));
+			window->add(&creatures[i], false, false);
+			window->set_help_text(index, creatures[i].get_name(false, -1));
+		}
 	}
 }
 

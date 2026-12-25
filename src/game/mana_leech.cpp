@@ -17,17 +17,45 @@
 DATA(0x00abe548)
 static t_external_string const k_text_mana_leech("combat_action.mana_leech_ability");
 
-VA(0x00777510, 0xfe)
-static void receive_mana(t_counted_ptr<t_combat_creature> creature, t_map_point_2d position, int amount)
+// The enemy with the least resistance, and of these the nearest one.
+static t_combat_creature* find_leech_target(t_battlefield& battlefield, t_combat_creature& creature)
 {
-	t_battlefield& battlefield = creature->get_battlefield();
+	t_combat_creature_list::iterator iterator = battlefield.creatures_begin();
+	t_combat_creature_list::iterator end = battlefield.creatures_end();
+	t_combat_creature*               result = 0;
+	int                              result_resistance;
+	int                              result_distance;
 
-	t_map_point_2d     map_point = position >> 4;
-	t_combat_creature* recipient = battlefield.get_creature(map_point);
+	for (; iterator != end; iterator++)
+	{
+		t_combat_creature* target = *iterator;
 
-	recipient->change_spell_points(amount);
-	battlefield.add_text(*recipient, format_string("+%i", amount), recipient->get_message_color(), k_message_icon_spell_points);
-	battlefield.update_state();
+		if (creature.get_controller() == target->get_controller())
+			continue;
+		if (target->get_number() == 0)
+			continue;
+		if (target->get_spell_points() < 1)
+			continue;
+		if (!can_affect(creature, k_spell_mana_leech, *target))
+			continue;
+		if (!battlefield.can_see(creature, *target))
+			continue;
+
+		int resistance = target->get_magic_resistance(k_spell_mana_leech);
+		int distance = creature.get_edge_distance(*target);
+
+		if (result != 0)
+		{
+			if (resistance > result_resistance)
+				continue;
+			if (resistance == result_resistance && distance > result_distance)
+				continue;
+		}
+		result_resistance = resistance;
+		result_distance = distance;
+		result = target;
+	}
+	return result;
 }
 
 VA(0x007774e0, 0x2b)
@@ -80,6 +108,19 @@ static t_combat_creature* find_leech_recipient(t_battlefield& battlefield, t_com
 	return result;
 }
 
+VA(0x00777510, 0xfe)
+static void receive_mana(t_counted_ptr<t_combat_creature> creature, t_map_point_2d position, int amount)
+{
+	t_battlefield& battlefield = creature->get_battlefield();
+
+	t_map_point_2d     map_point = position >> 4;
+	t_combat_creature* recipient = battlefield.get_creature(map_point);
+
+	recipient->change_spell_points(amount);
+	battlefield.add_text(*recipient, format_string("+%i", amount), recipient->get_message_color(), k_message_icon_spell_points);
+	battlefield.update_state();
+}
+
 VA(0x00777150, 0x38e)
 static void leech_impact(t_counted_ptr<t_combat_creature> target, t_map_point_2d, t_combat_action_message message)
 {
@@ -126,47 +167,6 @@ static void execute_leech(t_combat_creature& creature, t_combat_creature* target
 	handler = add_3rd_argument(function_3_handler(leech_impact), message);
 	battlefield.launch_missile(k_missile_mana, *target, target->get_body_center(), creature.get_body_center(), handler, message);
 	battlefield.add_text(*target, format_string("-%i", amount), target->get_message_color(), k_message_icon_spell_points);
-}
-
-// The enemy with the least resistance, and of these the nearest one.
-static t_combat_creature* find_leech_target(t_battlefield& battlefield, t_combat_creature& creature)
-{
-	t_combat_creature_list::iterator iterator = battlefield.creatures_begin();
-	t_combat_creature_list::iterator end = battlefield.creatures_end();
-	t_combat_creature*               result = 0;
-	int                              result_resistance;
-	int                              result_distance;
-
-	for (; iterator != end; iterator++)
-	{
-		t_combat_creature* target = *iterator;
-
-		if (creature.get_controller() == target->get_controller())
-			continue;
-		if (target->get_number() == 0)
-			continue;
-		if (target->get_spell_points() < 1)
-			continue;
-		if (!can_affect(creature, k_spell_mana_leech, *target))
-			continue;
-		if (!battlefield.can_see(creature, *target))
-			continue;
-
-		int resistance = target->get_magic_resistance(k_spell_mana_leech);
-		int distance = creature.get_edge_distance(*target);
-
-		if (result != 0)
-		{
-			if (resistance > result_resistance)
-				continue;
-			if (resistance == result_resistance && distance > result_distance)
-				continue;
-		}
-		result_resistance = resistance;
-		result_distance = distance;
-		result = target;
-	}
-	return result;
 }
 
 VA(0x00776b00, 0x349)

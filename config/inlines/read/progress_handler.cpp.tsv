@@ -1,0 +1,4 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_progress_handler::update_progress()	b4f911769096	tidy1	equal to 2002
+t_progress_handler::~t_progress_handler()	b4f911769096	tidy1	equal to 2002

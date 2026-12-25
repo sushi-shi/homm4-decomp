@@ -1653,7 +1653,8 @@ void t_battlefield::cursor_mode_menu(t_button* button)
 	menu->open(m_combat_window->to_client(button->get_screen_rect()).top_left());
 }
 
-static char const* const k_message_icon_names[k_message_icon_count]
+DATA(0x00a58c44)
+static char const* k_message_icon_names[k_message_icon_count]
 	= { "damage", "death", "heal", "stoned", "angel", "spell_points", "good_luck", "bad_luck", "shield" };
 
 static void add_message_icon(t_battlefield& battlefield, t_message_icon icon, t_window* text_window, t_window* window);
@@ -2040,7 +2041,7 @@ void t_battlefield::update_retaliation()
 }
 
 DATA(0x00a58c68)
-static t_spell const k_incapacitating_spells[]
+static t_spell k_incapacitating_spells[]
 	= { k_spell_blind, k_spell_stun, k_spell_terror, k_spell_confusion, k_spell_summon_stinkbug };
 
 VA(0x00567ef0, 0x706)
@@ -6031,10 +6032,10 @@ bool t_battlefield::get_acting_side() const
 	return m_acting_creature->get_controller();
 }
 
-static t_hero* get_charm(t_battlefield const& battlefield, bool defender, t_skill& skill);
+static t_hero const* get_charm(t_battlefield const& battlefield, bool defender, t_skill& skill);
 
 VA(0x00579780, 0x54)
-bool t_battlefield::can_force_surrender(bool defender, t_hero*& hero, t_skill& skill) const
+bool t_battlefield::can_force_surrender(bool defender, t_hero const*& hero, t_skill& skill) const
 {
 	t_skill enemy_skill;
 
@@ -6045,11 +6046,11 @@ bool t_battlefield::can_force_surrender(bool defender, t_hero*& hero, t_skill& s
 
 // The hero with the best charm or diplomacy.
 VA(0x005797e0, 0xdd)
-static t_hero* get_charm(t_battlefield const& battlefield, bool defender, t_skill& skill)
+static t_hero const* get_charm(t_battlefield const& battlefield, bool defender, t_skill& skill)
 {
 	t_combat_creature_list::const_iterator stop = battlefield.creatures_end();
 	t_combat_creature_list::const_iterator position = battlefield.creatures_begin();
-	t_hero*                                result = 0;
+	t_hero const*                          result = 0;
 
 	skill.mastery = k_mastery_none;
 	for (; position != stop; ++position)
@@ -6163,7 +6164,9 @@ bool t_battlefield::shackles_of_war_present(std::string* text) const
 		t_hero const*     hero = creature->get_hero();
 		t_artifact const* artifact;
 
-		if (hero != 0 && has_shackles_of_war(*hero, artifact))
+		if (hero == 0)
+			continue;
+		if (has_shackles_of_war(*hero, artifact))
 		{
 			if (text != 0)
 			{

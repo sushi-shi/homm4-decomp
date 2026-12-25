@@ -1,0 +1,6 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_bitmap_group::operator[](int)	50ed476cc790	tidy1	equal to 2002
+t_bitmap_group::operator[](int) const	50ed476cc790	tidy1	equal to 2002
+t_bitmap_group::push_back(t_bitmap_layer *)	5103a87b41c0	tidy1	equal to 2002
+t_bitmap_group::t_bitmap_group()	b4f911769096	tidy1	the empty constructor beside the one from a 24 bit group

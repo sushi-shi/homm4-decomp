@@ -1,0 +1,4 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+get_obstacle_keyword(t_obstacle_type)	0caf4acfd292	tidy1	equal to 2002
+get_obstacle_type(const std::string &)	0caf4acfd292	tidy1	equal to 2002

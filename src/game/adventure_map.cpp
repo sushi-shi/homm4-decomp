@@ -788,6 +788,7 @@ int t_adventure_map::place_object(t_adventure_object* object, t_adv_map_point po
 	t_map_renderer::on_adv_object_placed(*this, number);
 	t_mini_map_renderer::on_adv_object_placed(*this, number);
 	record_placement_event(object, point);
+
 	assign_global_id(object, object->get_global_id());
 	return number;
 }

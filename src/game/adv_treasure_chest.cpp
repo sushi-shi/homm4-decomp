@@ -163,7 +163,9 @@ void t_adv_treasure_chest::activate_trigger(t_army* army, t_adv_map_point const&
 VA(0x00475740, 0x9e)
 void t_adv_treasure_chest::initialize(t_adventure_map& map)
 {
-	switch (random(10))
+	int roll = random(10);
+
+	switch (roll)
 	{
 		case 0:
 		case 1:

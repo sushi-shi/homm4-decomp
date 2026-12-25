@@ -1,0 +1,11 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_standard_c_file::close()	88e99b7196d1	names5	equal to 2002
+t_standard_c_file::filesize()	372e4f7ad660	names5	equal to 2002
+t_standard_c_file::get_file_handle()	44f218f2509f	names5	equal to 2002
+t_standard_c_file::open(const char *, const char *)	df1e76b69ece	names5	equal to 2002
+t_standard_c_file::read(void *, unsigned long, unsigned long)	0aea875c7033	names5	equal to 2002
+t_standard_c_file::seek(long, int)	6a0b86bdbc89	names5	equal to 2002
+t_standard_c_file::t_standard_c_file()	6131e770a3c3	names5	equal to 2002
+t_standard_c_file::write(const void *, unsigned long, unsigned long)	19aa760e3e65	names5	equal to 2002
+t_standard_c_file::~t_standard_c_file()	792178acb5b8	names5	equal to 2002

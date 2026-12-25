@@ -119,16 +119,16 @@ public:
 	t_skill_mastery          get_anti_stealth(int team_num) const;
 	t_road_transition const& get_road_transition(int transition_num) const
 	{
-		assert(transition_num >= 0 && transition_num < m_transition_info->road_transitions.size());
-		return m_transition_info->road_transitions[transition_num];
+		assert(transition_num >= 0 && transition_num < m_transition_info_ptr->road_vector.size());
+		return m_transition_info_ptr->road_vector[transition_num];
 	}
 	int get_road_transition_count() const
 	{
-		return m_transition_info->road_transitions.size();
+		return m_transition_info_ptr->road_vector.size();
 	}
 	std::vector<t_road_transition> const& get_road_transition_vector() const
 	{
-		return m_transition_info->road_transitions;
+		return m_transition_info_ptr->road_vector;
 	}
 	t_road_type get_road_type() const
 	{
@@ -148,16 +148,16 @@ public:
 	}
 	t_terrain_transition const& get_terrain_transition(int transition_num) const
 	{
-		assert(transition_num >= 0 && transition_num < m_transition_info->terrain_transitions.size());
-		return m_transition_info->terrain_transitions[transition_num];
+		assert(transition_num >= 0 && transition_num < m_transition_info_ptr->terrain_vector.size());
+		return m_transition_info_ptr->terrain_vector[transition_num];
 	}
 	int get_terrain_transition_count() const
 	{
-		return m_transition_info->terrain_transitions.size();
+		return m_transition_info_ptr->terrain_vector.size();
 	}
 	std::vector<t_terrain_transition> const& get_terrain_transition_vector() const
 	{
-		return m_transition_info->terrain_transitions;
+		return m_transition_info_ptr->terrain_vector;
 	}
 	t_tile_visibility get_visibility(int team_num) const;
 	bool              read(std::streambuf& stream, int version);
@@ -205,8 +205,8 @@ protected:
 private:
 	struct t_transition_info
 	{
-		std::vector<t_terrain_transition> terrain_transitions;
-		std::vector<t_road_transition>    road_transitions;
+		std::vector<t_terrain_transition> terrain_vector;
+		std::vector<t_road_transition>    road_vector;
 	};
 
 	static unsigned long compute_default_visibility_data();
@@ -217,7 +217,7 @@ private:
 	unsigned                               m_rock_terrain_type : 2;
 	unsigned                               m_has_rock_terrain_transition : 1;
 	unsigned                               m_visibility_data : 21;
-	t_copy_on_write_ptr<t_transition_info> m_transition_info;
+	t_copy_on_write_ptr<t_transition_info> m_transition_info_ptr;
 };
 
 VA(0x00414110, 0x1a2)
@@ -227,10 +227,10 @@ inline void t_abstract_tile::swap_transition_vectors(std::vector<t_terrain_trans
 	t_copy_on_write_ptr<t_transition_info> info;
 
 	if (!terrain_transitions.empty())
-		info->terrain_transitions.swap(terrain_transitions);
+		info->terrain_vector.swap(terrain_transitions);
 	if (!road_transitions.empty())
-		info->road_transitions.swap(road_transitions);
-	m_transition_info = info;
+		info->road_vector.swap(road_transitions);
+	m_transition_info_ptr = info;
 }
 
 int compute_edge_light(int left_height, int right_height);

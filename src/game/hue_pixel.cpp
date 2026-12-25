@@ -24,10 +24,16 @@ void t_hue_pixel::adjust_hue(int hue, int amount)
 {
 	if (amount == 0)
 		return;
-	if (abs(hue - m_hue) > k_hue_range / 2)
-		m_hue -= (m_hue - hue) * amount >> 8;
+
+	int difference = hue - m_hue;
+
+	if (abs(difference) > k_hue_range / 2)
+	{
+		difference = m_hue - hue;
+		m_hue -= difference * amount >> 8;
+	}
 	else
-		m_hue += (hue - m_hue) * amount >> 8;
+		m_hue += difference * amount >> 8;
 	if (m_hue < 0)
 		m_hue += k_hue_range;
 	if (m_hue > k_hue_range)

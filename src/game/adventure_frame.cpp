@@ -194,7 +194,7 @@ static t_button_cache const k_thieves_guild_button("button.thieves_guild");
 DATA(0x00a99110)
 extern t_external_string const k_text_save("save.dialog");
 DATA(0x00a990f8)
-extern t_external_string const k_text_cancel("cancel");
+extern t_external_string const k_text_cancel_quit("cancel");
 DATA(0x00a990e0)
 extern t_external_string const k_text_quit("quit");
 DATA(0x00a990c8)
@@ -1819,7 +1819,7 @@ void t_adventure_frame::process_arriving_caravans_generate_external_armies(t_tow
 					count = &occupied_count;
 				}
 			}
-			else if (is_blocked)
+			if (is_blocked)
 				continue;
 
 			bool can_create_army;
@@ -1842,16 +1842,17 @@ void t_adventure_frame::process_arriving_caravans_generate_external_armies(t_tow
 					is_listed = true;
 				}
 				update_army(army.get());
-				finished = false;
 			}
 			else
 			{
 				has_waiting = true;
 				if (cannot_make_army)
+				{
 					is_blocked = true;
-				else
-					finished = false;
+					continue;
+				}
 			}
+			finished = false;
 		}
 	}
 }
@@ -2929,7 +2930,7 @@ void t_adventure_frame::quit()
 	set_help(save_button, help, "save_on_quit");
 	g_quit_dialog->add_button(save_button);
 
-	t_button* cancel_button = new t_button(g_large_button.get(), t_screen_point(0, 0), g_quit_dialog, k_text_cancel);
+	t_button* cancel_button = new t_button(g_large_button.get(), t_screen_point(0, 0), g_quit_dialog, k_text_cancel_quit);
 
 	g_quit_dialog->add_close_button(cancel_button, 0);
 	set_help(cancel_button, help, "cancel_quit");
@@ -4105,45 +4106,47 @@ bool t_adventure_frame::key_down(t_key_event event)
 		return true;
 	}
 	if (event.check_key_event(k_key_f1, 0))
-		return false;
-	if (event.check_key_event(k_key_f4, 0))
+	{
+		// Nothing: the frame does not use the key.
+	}
+	else if (event.check_key_event(k_key_f4, 0))
 	{
 		toggle_fullscreen();
 		return true;
 	}
-	if (event.check_key_event(k_hotkeys_new_scenario.c_str()[0], k_alt_modifier))
+	else if (event.check_key_event(k_hotkeys_new_scenario.c_str()[0], k_alt_modifier))
 	{
 		if (!get_network_manager()->is_active())
 			new_scenario();
 		return true;
 	}
-	if (event.check_key_event(k_hotkeys_new_campaign.c_str()[0], k_alt_modifier))
+	else if (event.check_key_event(k_hotkeys_new_campaign.c_str()[0], k_alt_modifier))
 	{
 		if (!get_network_manager()->is_active())
 			new_campaign();
 		return true;
 	}
-	if (event.check_key_event(k_hotkeys_load_game.c_str()[0], k_alt_modifier))
+	else if (event.check_key_event(k_hotkeys_load_game.c_str()[0], k_alt_modifier))
 	{
 		load_game();
 		return true;
 	}
-	if (event.check_key_event(k_hotkeys_save_game.c_str()[0], k_alt_modifier))
+	else if (event.check_key_event(k_hotkeys_save_game.c_str()[0], k_alt_modifier))
 	{
 		save_game();
 		return true;
 	}
-	if (event.check_key_event(k_hotkeys_options.c_str()[0], k_alt_modifier))
+	else if (event.check_key_event(k_hotkeys_options.c_str()[0], k_alt_modifier))
 	{
 		options();
 		return true;
 	}
-	if (event.check_key_event(k_hotkeys_quit.c_str()[0], k_alt_modifier))
+	else if (event.check_key_event(k_hotkeys_quit.c_str()[0], k_alt_modifier))
 	{
 		quit();
 		return true;
 	}
-	if (event.check_key_event(k_key_escape, 0))
+	else if (event.check_key_event(k_key_escape, 0))
 	{
 		select_army(0);
 		select_town(0, true);
@@ -4151,90 +4154,90 @@ bool t_adventure_frame::key_down(t_key_event event)
 		m_map->clear_selection();
 		return true;
 	}
-	if (event.check_key_event(k_hotkeys_marketplace.c_str()[0], 0))
+	else if (event.check_key_event(k_hotkeys_marketplace.c_str()[0], 0))
 	{
 		marketplace();
 		return true;
 	}
-	if (event.check_key_event(k_hotkeys_thieves_guild.c_str()[0], 0))
+	else if (event.check_key_event(k_hotkeys_thieves_guild.c_str()[0], 0))
 	{
 		thieves_guild();
 		return true;
 	}
-	if (event.check_key_event(k_hotkeys_kingdom_trade.c_str()[0], 0))
+	else if (event.check_key_event(k_hotkeys_kingdom_trade.c_str()[0], 0))
 	{
 		kingdom_trade();
 		return true;
 	}
-	if (event.check_key_event(k_hotkeys_dig.c_str()[0], 0))
+	else if (event.check_key_event(k_hotkeys_dig.c_str()[0], 0))
 	{
 		dig();
 		return true;
 	}
-	if (event.check_key_event(k_hotkeys_view_world.c_str()[0], 0))
+	else if (event.check_key_event(k_hotkeys_view_world.c_str()[0], 0))
 	{
 		view_world();
 		return true;
 	}
-	if (event.check_key_event(k_hotkeys_replay_turn.c_str()[0], 0))
+	else if (event.check_key_event(k_hotkeys_replay_turn.c_str()[0], 0))
 	{
 		replay_turn();
 		return true;
 	}
-	if (event.check_key_event(k_hotkeys_restart_game.c_str()[0], k_alt_modifier))
+	else if (event.check_key_event(k_hotkeys_restart_game.c_str()[0], k_alt_modifier))
 	{
 		if (!get_network_manager()->is_active())
 			restart_game();
 		return true;
 	}
-	if (event.check_key_event(k_hotkeys_scenario_info.c_str()[0], 0))
+	else if (event.check_key_event(k_hotkeys_scenario_info.c_str()[0], 0))
 	{
 		scenario_info();
 		return true;
 	}
-	if (event.check_key_event(k_hotkeys_view_caravan.c_str()[0], 0))
+	else if (event.check_key_event(k_hotkeys_view_caravan.c_str()[0], 0))
 	{
 		view_caravan();
 		return true;
 	}
-	if (event.check_key_event(k_hotkeys_wake_army.c_str()[0], 0))
+	else if (event.check_key_event(k_hotkeys_wake_army.c_str()[0], 0))
 	{
 		sleep_selected_army(false);
 		return true;
 	}
-	if (event.check_key_event(k_hotkeys_sleep_army.c_str()[0], 0))
+	else if (event.check_key_event(k_hotkeys_sleep_army.c_str()[0], 0))
 	{
 		sleep_selected_army(true);
 		return true;
 	}
-	if (event.check_key_event(k_hotkeys_puzzle.c_str()[0], 0))
+	else if (event.check_key_event(k_hotkeys_puzzle.c_str()[0], 0))
 	{
 		puzzle_window();
 		return true;
 	}
-	if (event.check_key_event(k_hotkeys_next_hero.c_str()[0], 0))
+	else if (event.check_key_event(k_hotkeys_next_hero.c_str()[0], 0))
 	{
 		if (m_army_list != 0)
 			m_army_list->move_selection_over_sleepers(1, true);
 		return true;
 	}
-	if (event.check_key_event(k_hotkeys_next_town.c_str()[0], 0))
+	else if (event.check_key_event(k_hotkeys_next_town.c_str()[0], 0))
 	{
 		if (m_town_list != 0)
 			m_town_list->move_selection_and_select(1, true);
 		return true;
 	}
-	if (event.check_key_event(k_hotkeys_quest_log.c_str()[0], 0))
+	else if (event.check_key_event(k_hotkeys_quest_log.c_str()[0], 0))
 	{
 		quest_log_window();
 		return true;
 	}
-	if (event.check_key_event(k_key_home, 0))
+	else if (event.check_key_event(k_key_home, 0))
 	{
 		center_view_on_selected_creature();
 		return true;
 	}
-	if (event.code == k_key_left || event.code == k_key_up || event.code == k_key_down || event.code == k_key_right
+	else if (event.code == k_key_left || event.code == k_key_up || event.code == k_key_down || event.code == k_key_right
 	    || event.code == k_keypad_1 || event.code == k_keypad_2 || event.code == k_keypad_3 || event.code == k_keypad_4
 	    || event.code == k_keypad_6 || event.code == k_keypad_7 || event.code == k_keypad_8 || event.code == k_keypad_9)
 	{
@@ -4247,9 +4250,9 @@ bool t_adventure_frame::key_down(t_key_event event)
 		return true;
 	}
 	// Dead in retail (never reached): the key has been looked for above.
-	if (event.check_key_event(k_key_home, 0))
+	else if (event.check_key_event(k_key_home, 0))
 		return true;
-	if (event.check_key_event(k_key_tab, 0))
+	else if (event.check_key_event(k_key_tab, 0))
 	{
 		if (g_cheats_window != 0 && g_cheats_window->is_open())
 			g_cheats_window->close(true);
@@ -4520,17 +4523,19 @@ bool t_adventure_frame::process_message(t_counted_ptr<t_network_message> message
 
 // Evidence: process_queued_messages calls net_drop, get and hold_updates although it has room for copies, so it reaches them
 // through functions that it has inline. The map of 2002 has the names and parameters of the first two.
-void t_adventure_frame::net_async_disconnected(long reason)
+bool t_adventure_frame::net_async_disconnected(long reason)
 {
 	net_drop(0);
+	return true;
 }
 
-void t_adventure_frame::net_async_drop_player(unsigned long player_id)
+bool t_adventure_frame::net_async_drop_player(unsigned long player_id)
 {
 	if (player_id == get_network_manager()->get_local_player_id())
 		net_connection_lost();
 	else
 		net_drop_player(player_id);
+	return true;
 }
 
 void t_adventure_frame::net_hold_updates(t_network_message* message)

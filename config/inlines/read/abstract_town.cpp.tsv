@@ -27,7 +27,7 @@ t_abstract_town::read_ai_importance_from_map(std::streambuf &, int)	68a488adf9f6
 t_abstract_town::read_buildings_from_map(std::streambuf &, int, bool &)	53d776d78bd6	read beside 2002, nothing lost
 t_abstract_town::read_built_in_events_from_map(std::streambuf &, int)	abe3046738bf	read beside 2002, nothing lost
 t_abstract_town::read_continuous_events_from_map(std::streambuf &, int)	aff048da9ab2	read beside 2002, nothing lost
-t_abstract_town::read_events(std::streambuf &, int)	bd153cfb98ea	equal to 2002 now, with succeeded and the while of t_hero::read_events; before: 2002 has no reading of the old events (version < 9); nothing else lost
+t_abstract_town::read_events(std::streambuf &, int)	bd153cfb98ea	the types of get and put are now those of the Mac's instances; nothing else changed; before: equal to 2002 now, with succeeded and the while of t_hero::read_events; before: 2002 has no reading of the old events (version < 9); nothing else lost
 t_abstract_town::read_garrison_from_map(std::streambuf &, int, bool &)	77d32da4454f	read beside 2002, nothing lost
 t_abstract_town::read_map_data(std::streambuf &, t_progress_handler *, bool &, bool &, bool &, t_skill_set &, t_skill_set &)	fae5401f48fa	read beside 2002, nothing lost
 t_abstract_town::read_map_data(std::streambuf &, t_progress_handler *, bool &, bool &, bool &, t_skill_set &, t_skill_set &, int)	c4660470d089	read beside 2002, nothing lost

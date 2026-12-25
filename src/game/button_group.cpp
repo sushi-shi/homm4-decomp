@@ -51,6 +51,12 @@ void t_button_group::select(int index)
 	m_buttons[index]->set_pressed(true);
 }
 
+// Dead in retail (never called).
+void t_button_group::set_visible(int index, bool visible)
+{
+	m_buttons[index]->set_visible(visible);
+}
+
 VA(0x005a2c30, 0x2b)
 void t_button_group::set_visible(bool visible)
 {
@@ -58,10 +64,4 @@ void t_button_group::set_visible(bool visible)
 
 	for (current = m_buttons.begin(); current != m_buttons.end(); current++)
 		(*current)->set_visible(visible);
-}
-
-// Dead in retail (never called).
-void t_button_group::set_visible(int index, bool visible)
-{
-	m_buttons[index]->set_visible(visible);
 }

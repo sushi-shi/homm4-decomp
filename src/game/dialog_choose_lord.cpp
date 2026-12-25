@@ -219,6 +219,9 @@ void t_dialog_choose_lord::hero_clicked(t_button* button, int index)
 	update_display(index);
 }
 
+// Retail bug: the hero gets the town before it is known who governs it. If another there has more
+// Nobility, the hero is refused, but the town that the hero governed before has lost its governor.
+// t_hero::visit_town() leaves such a hero in the old town.
 VA(0x0069dee0, 0x37f)
 void t_dialog_choose_lord::ok_clicked(t_button* button)
 {

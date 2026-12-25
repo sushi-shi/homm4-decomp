@@ -265,11 +265,6 @@ void t_town_prison_window::set_highlight(int frame)
 	m_flag->set_bitmap(m_banners->find(k_player_color_keyword[color]), false);
 }
 
-void t_town_prison_window::close_click(t_button* button)
-{
-	close();
-}
-
 // Evidence: folded with t_scenario_info_window::close_dialog.
 void t_town_prison_window::close_dialog()
 {
@@ -290,4 +285,9 @@ void t_town_prison_window::scrollbar_move(t_scrollbar* scrollbar, int position)
 	update_frames(position);
 	m_selected_prisoner = m_first_prisoner + m_highlighted_frame;
 	set_highlight(m_highlighted_frame);
+}
+
+void t_town_prison_window::close_click(t_button* button)
+{
+	close();
 }

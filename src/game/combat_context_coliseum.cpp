@@ -95,13 +95,13 @@ bool t_combat_context_coliseum::allows_auto_arrange(bool is_defender) const
 	return !is_defender;
 }
 
-// Folded with t_combat_object_base::is_permanent.
+// Evidence: folded with t_combat_object_base::is_permanent.
 bool t_combat_context_coliseum::keeps_artifacts() const
 {
 	return true;
 }
 
-// Folded with t_combat_object_base::is_permanent.
+// Evidence: folded with t_combat_object_base::is_permanent.
 bool t_combat_context_coliseum::save_allowed() const
 {
 	return true;

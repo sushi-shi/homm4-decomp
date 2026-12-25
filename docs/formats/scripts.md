@@ -77,8 +77,7 @@ The numbers are how often a word is used and in how many maps. They leave out th
 *player*: the owner, the one whose turn it is, the one of the other army, or a color. *hero*, *stack* and *army*: the hero
 with the event, this army, the garrison or the other army; a hero of an army can be any, the strongest or the weakest.
 
-In the events of dwellings, shipyards, lighthouses and the like *owner* is nobody: `give_material(owner, ...)` gives nothing there, and
-a condition about the owner is that about nobody (`t_script_material_action::execute`, `0x0082ff50`).
+Which of these somebody is depends on the event: see [What an event knows](#what-an-event-knows).
 
 ### Actions
 
@@ -96,7 +95,7 @@ a condition about the owner is that about nobody (`t_script_material_action::exe
 | `detonate` | text | 107 / 43 | removes the objects under the markers of this name |
 | `give_material`, `take_material` | player, amounts | 79 / 30, 57 / 34 | |
 | `give_artifact`, `rem_artifact` | stack, artifacts | 70 / 45, 35 / 28 | |
-| `change_owner` | color or nobody | 55 / 21 | of the army or place with the event; nothing in `begin_combat`, `lose_combat`, `win_combat` and `entered` of a mine or garrison |
+| `change_owner` | color or nobody | 55 / 21 | of the army or place with the event; [not everywhere](#what-an-event-knows) |
 | `no_op` | | 50 / 22 | nothing |
 | `rem_this` | | 33 / 14 | the place that an army visits goes away |
 | `set_vc_text`, `set_lc_text`, `set_v_msg`, `set_l_msg` | player, text | 29 / 14, 16 / 14, 6 / 6, 5 / 5 | words for how to win or lose, and those shown then |
@@ -142,6 +141,67 @@ a condition about the owner is that about nobody (`t_script_material_action::exe
 | `creatures`, `total_creatures`, `total_heroes` | army, creature; army; army | 57 / 25, 10 / 7, 7 / 7 |
 | `day`, `dow`, `week`, `wom`, `month` | | 47 / 12, 41 / 3, 17 / 1, 0, 6 / 3 |
 | `player` | player | 12 / 6 |
+
+## What an event knows
+
+A script can speak of the *owner*, the *opposing* player, *this army*, the *garrison* and the *opposing army*. The campaign
+editor offers for each event those that it takes to be known there. The game does not look at that list. It hands every
+script what it has, and somebody whom it has not is nobody: an action for nobody does nothing, a condition about nobody
+is false, and a number is 0. Only `is_color(..., gray)` is true. What a maker of maps would not expect stands in **bold**.
+
+| event | *owner* | *opposing* | *this army* | *garrison* | `change_owner` |
+|---|---|---|---|---|---|
+| map: timed, triggerable, continuous | not offered | not offered | not offered | not offered | not offered |
+| map: placed; quests: all scripts | not offered | not offered | the visitor | not offered | not offered |
+| army: Begin, Defeated, Victorious | of the army | of the other army | the army | not offered | the army |
+| army: timed, triggerable, continuous | of the army | not offered | the army | not offered | the army |
+| hero: Begin, Defeated, Victorious | of the army | of the other army | the hero's army | not offered | not offered |
+| hero: timed, triggerable, continuous | of the army | not offered | the hero's army | not offered | not offered |
+| town: Attacked, Victorious | of the town | of the attacker | not offered | yes | the town |
+| town: Captured | **the new owner** | the new owner, too | not offered | yes, beaten | the town |
+| town: Entered | of the town | not offered | the visitor | yes | the town |
+| town: timed, triggerable, continuous | of the town | not offered | not offered | yes | the town |
+| mine, garrison: Attacked, Victorious | of the place | of the attacker | not offered | yes | **does nothing** |
+| mine, garrison: Captured | **the old owner** | the new owner | not offered | yes, beaten | **does nothing** |
+| mine, garrison: Entered | **before the change** | not offered | the visitor | yes | **does nothing** |
+| mine, garrison: timed, triggerable, continuous | of the place | not offered | not offered | yes | the place |
+| abandoned mine: all | **nobody** | as for a mine | as for a mine | yes | **does nothing** |
+| dwelling, windmill, shipyard, lighthouse, the places with materials each week: triggerable | **nobody** | not offered | not offered | not offered | the place |
+
+The player whose turn it is (*current*) is offered in placed events, in quests, in the events of the map, and for dwellings
+and the like; the game knows that one everywhere, and the colors, too. A side that nobody plays, such as monsters, is nobody.
+The *opposing army* is offered and known where the *opposing* player is.
+
+What follows from that, and what else the editor does not say:
+
+- **Captured is not the same for a town and for a mine.** A town changes hands first and then runs the event; a mine or a
+  garrison runs it first (0x00896830, 0x0079CDF0, 0x00442710). So *owner* and the filter "Only run if owner is" mean the new
+  owner in a town and the old one elsewhere. `win(owner)` in Captured is right in a town; for a mine it has to be
+  `win(opposing)`. The one who has lost a town cannot be named in its script, except by a color.
+- **Entered** runs in a town only for an army of the owner or an ally, and not for the one that has just taken it. A mine
+  and a garrison run it for everybody who comes in, also for the one who is about to take the place, and then with the old
+  owner. A garrison that was beaten in a combat does not run it. A mine wants a living hero in the army.
+- **The owner of a dwelling** is nobody for the script: `give_material(owner, ...)` gives nothing, and `is_color(owner, gray)` is always
+  true (0x0082FF50, 0x00830ED0, 0x00831220). The filter of the event does know the owner, so an event of the same name for each
+  color does it.
+- **An abandoned mine has no owner** before it is taken. Then it is another object, a mine, which gets the events.
+- **Timed events** of a place, an army or a hero run at the beginning of the owner's turn. So they never run for nobody,
+  though the filter offers that (0x007D5750, 0x00426FB0, 0x0089CE10, 0x00524AC0). Triggerable and continuous events do.
+- **The message and the materials of an event** go to the player whose turn it is, not to the owner. So the message of
+  "Attacked" of a town is read by the attacker, and a computer player gets the materials but reads nothing. `text` is shown to
+  the player at the screen, if it is that one's turn. `ask` shows its question also in the turn of a computer player, and the
+  person at the screen answers it.
+- **The events of an army belong to the army, not to its heroes.** When a hero changes to another army, they stay behind. They
+  are gone when the army is empty, or goes into a town, a mine, a garrison or a sanctuary. What concerns a hero, "Defeated" above
+  all, has to be an event of the hero. Two maps of the Life campaign have this error, see
+  [Errors that one can meet](../research/bugs.md#maps-and-campaigns).
+- **The events of a hero sleep in a mine, a garrison and a sanctuary**: the timed, triggerable and continuous ones run only for a hero
+  in an army or a town. The ones about combats always run.
+
+The editor has 16 lists of what it offers, and the game still has them, too, though it never asks: `t_script_context` in
+`include/game/script_context_type.h`, with the tables in `script_target_type.cpp`, `script_action_type.cpp` and
+`script_expression_type.cpp`. They are the same in both programs. What the game hands over is written in `script_context.h` and in the
+functions that run the events.
 
 ## What the game does otherwise than the words say
 

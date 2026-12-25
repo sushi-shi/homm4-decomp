@@ -11,12 +11,8 @@
 
 #include <streambuf>
 #include <string>
-#include <vector>
 
 #include "player_color.h"
-
-class t_map_header;
-struct t_player_setup;
 
 class t_campaign_position_choice
 {
@@ -25,6 +21,13 @@ public:
 
 	void clear();
 	bool read(std::streambuf& stream);
+	void set_custom_text(t_player_color color, std::string const& name, std::string const& biography);
+	void set_enabled(bool is_enabled);
+	void set_enabled(t_player_color color, bool is_enabled);
+	void set_maximum_count(unsigned char count);
+	void set_portrait(t_player_color color, int portrait);
+	void set_text(std::string const& text);
+	bool write(std::streambuf& stream) const;
 
 	std::string const& get_biography(t_player_color color) const
 	{
@@ -72,16 +75,12 @@ private:
 
 	void clear_custom_text(t_player_color color);
 
-	static int const k_version;
-
 	bool          m_is_enabled;
 	std::string   m_text; // of the dialog
 	unsigned char m_maximum_count; // how many positions may be chosen
 	t_position    m_positions[k_max_players];
 };
 
-// Changes who plays in setups. Returns false if the player has cancelled the dialog.
-bool do_campaign_position_choice_dialog(t_campaign_position_choice const& choice, t_map_header const& header,
-                                        std::vector<t_player_setup>& setups);
+bool operator==(t_campaign_position_choice const& left, t_campaign_position_choice const& right);
 
 #endif

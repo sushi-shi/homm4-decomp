@@ -29,36 +29,39 @@
 
 #include <assert.h>
 
+namespace
+{
 DATA(0x00ab8ba8)
-static t_external_string const k_text_no_caravans_global("caravan_view.no_caravans_global");
+t_external_string const k_no_caravans_global("caravan_view.no_caravans_global");
 DATA(0x00ab8b90)
-static t_external_string const k_text_no_caravans_town("caravan_view.no_caravans_town");
+t_external_string const k_no_caravans_town("caravan_view.no_caravans_town");
 DATA(0x00ab8b78)
-static t_external_string const k_text_title_global("caravan_view.title_global");
+t_external_string const k_title_global("caravan_view.title_global");
 DATA(0x00ab8b60)
-static t_external_string const k_text_title_town("caravan_view.title_town");
+t_external_string const k_title_town("caravan_view.title_town");
 DATA(0x00ab8b48)
-static t_external_string const k_text_day_subtext("caravan_view.day_subtext");
+t_external_string const k_day_subtext("caravan_view.day_subtext");
 DATA(0x00ab8b30)
-static t_external_string const k_text_days_subtext("caravan_view.days_subtext");
+t_external_string const k_days_subtext("caravan_view.days_subtext");
 DATA(0x00ab8b18)
-static t_external_string const k_text_days_help_balloon("caravan_view.days_help_balloon");
+t_external_string const k_days_help_balloon("caravan_view.days_help_balloon");
 DATA(0x00ab8b00)
-static t_external_string const k_text_days_right_click("caravan_view.days_right_click");
+t_external_string const k_days_right_click("caravan_view.days_right_click");
 DATA(0x00ab8ae8)
-static t_external_string const k_text_today("caravan_view.today_text");
+t_external_string const k_today_text("caravan_view.today_text");
 DATA(0x00ab8ad0)
-static t_external_string const k_text_today_right_click("caravan_view.today_right_click");
+t_external_string const k_today_right_click("caravan_view.today_right_click");
 DATA(0x00ab8ab8)
-static t_external_string const k_text_arrived("caravan_view.arrived_text");
+t_external_string const k_arrived_text("caravan_view.arrived_text");
 DATA(0x00ab8aa0)
-static t_external_string const k_text_arrived_right_click("caravan_view.arrived_right_click");
+t_external_string const k_arrived_right_click("caravan_view.arrived_right_click");
 DATA(0x00ab8a88)
-static t_external_string const k_text_location_self("caravan_view.location_self");
+t_external_string const k_location_self("caravan_view.location_self");
 DATA(0x00ab8a70)
-static t_external_string const k_text_location_other("caravan_view.location_other");
+t_external_string const k_location_other("caravan_view.location_other");
 DATA(0x00ab8a68)
-static t_bitmap_group_cache k_view_bitmaps("dialog.caravan_view");
+t_bitmap_group_cache k_view_bitmaps("dialog.caravan_view");
+}
 
 VA(0x00695fa0, 0xc8)
 t_dialog_caravan_view::t_dialog_caravan_view(t_window* parent, t_adventure_frame* frame, t_adventure_map& map)
@@ -102,9 +105,9 @@ bool t_dialog_caravan_view::init_dialog(t_town* town)
 	if (m_caravans.empty())
 	{
 		if (town != 0)
-			ok_dialog(replacer(k_text_no_caravans_town), true, "", true);
+			ok_dialog(replacer(k_no_caravans_town), true, "", true);
 		else
-			ok_dialog(k_text_no_caravans_global, true, "", true);
+			ok_dialog(k_no_caravans_global, true, "", true);
 		return false;
 	}
 	m_bitmaps = k_view_bitmaps.get();
@@ -120,9 +123,9 @@ bool t_dialog_caravan_view::init_dialog(t_town* town)
 	std::string title;
 
 	if (town != 0)
-		title = replacer(k_text_title_town);
+		title = replacer(k_title_town);
 	else
-		title = k_text_title_global;
+		title = k_title_global;
 	layer = m_bitmaps->find("title");
 
 	t_text_window* title_window = new t_text_window(get_font(20), layer->get_rect(), background, title,
@@ -205,13 +208,13 @@ bool t_dialog_caravan_view::init_dialog(t_town* town)
 		m_visible_caravans[i].days = new t_text_window(get_font(16), point + days_rect, background, "", t_pixel_24(0, 0, 0));
 		m_visible_caravans[i].days->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 		m_visible_caravans[i].days->set_justification(k_justify_center);
-		m_visible_caravans[i].days->set_help_balloon_text(k_text_days_help_balloon);
+		m_visible_caravans[i].days->set_help_balloon_text(k_days_help_balloon);
 		m_visible_caravans[i].days_subtext = new t_text_window(get_font(12), point + days_subtext_rect, background, "",
 		                                         t_pixel_24(0, 0, 0));
 		m_visible_caravans[i].days_subtext->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 		m_visible_caravans[i].days_subtext->set_justification(k_justify_center);
-		m_visible_caravans[i].days_subtext->set_right_click_text(k_text_days_right_click);
-		m_visible_caravans[i].days_subtext->set_help_balloon_text(k_text_days_help_balloon);
+		m_visible_caravans[i].days_subtext->set_right_click_text(k_days_right_click);
+		m_visible_caravans[i].days_subtext->set_help_balloon_text(k_days_help_balloon);
 		m_visible_caravans[i].location = new t_text_window(get_font(16), point + location_rect, background, "", t_pixel_24(0, 0, 0));
 		m_visible_caravans[i].location->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 		m_visible_caravans[i].location->set_justification(k_justify_center);
@@ -302,20 +305,20 @@ void t_dialog_caravan_view::update_visible(int index)
 	if (same_team(owner, &m_map.get_local_player()))
 	{
 		m_visible_caravans[index].creatures->set_scouting_level(k_skill_mastery_count);
-		m_visible_caravans[index].location->set_text(replace_keywords(k_text_location_self, "%origin", caravan->get_origin_name(),
+		m_visible_caravans[index].location->set_text(replace_keywords(k_location_self, "%origin", caravan->get_origin_name(),
 		                                            "%destination", caravan->get_destination()->get_name()));
 	}
 	else
 	{
 		m_visible_caravans[index].creatures->set_scouting_level(k_mastery_none);
 		m_visible_caravans[index].location->set_text(
-			replace_keywords(k_text_location_other, "%destination", caravan->get_destination()->get_name()));
+			replace_keywords(k_location_other, "%destination", caravan->get_destination()->get_name()));
 	}
 	if (caravan->has_arrived())
 	{
 		m_visible_caravans[index].days->set_font(get_font(14));
-		m_visible_caravans[index].days->set_text(k_text_arrived);
-		m_visible_caravans[index].days->set_right_click_text(k_text_arrived_right_click);
+		m_visible_caravans[index].days->set_text(k_arrived_text);
+		m_visible_caravans[index].days->set_right_click_text(k_arrived_right_click);
 		m_visible_caravans[index].days_subtext->set_visible(false);
 		return;
 	}
@@ -328,19 +331,19 @@ void t_dialog_caravan_view::update_visible(int index)
 	if (days == 0)
 	{
 		m_visible_caravans[index].days->set_font(get_font(14));
-		m_visible_caravans[index].days->set_text(k_text_today);
-		m_visible_caravans[index].days->set_right_click_text(k_text_today_right_click);
+		m_visible_caravans[index].days->set_text(k_today_text);
+		m_visible_caravans[index].days->set_right_click_text(k_today_right_click);
 		m_visible_caravans[index].days_subtext->set_visible(false);
 	}
 	else
 	{
 		m_visible_caravans[index].days->set_font(get_font(36));
 		m_visible_caravans[index].days->set_text(format_string("%d", days));
-		m_visible_caravans[index].days->set_right_click_text(k_text_days_right_click);
+		m_visible_caravans[index].days->set_right_click_text(k_days_right_click);
 		m_visible_caravans[index].days_subtext->set_visible(true);
 		if (days == 1)
-			m_visible_caravans[index].days_subtext->set_text(k_text_day_subtext);
+			m_visible_caravans[index].days_subtext->set_text(k_day_subtext);
 		else
-			m_visible_caravans[index].days_subtext->set_text(k_text_days_subtext);
+			m_visible_caravans[index].days_subtext->set_text(k_days_subtext);
 	}
 }

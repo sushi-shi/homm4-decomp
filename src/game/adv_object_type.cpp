@@ -1,8 +1,13 @@
 // The keywords of all objects of the adventure map, and the reading and writing
 // of what an object is.
 //
-// Evidence: the names of the functions, and which of them has which keywords. The
-// arrays have no names left.
+// A keyword's place in its array is the number of the subtype, and the class of the object takes
+// that number for a t_material, a t_town_type, a t_creature_type and so on. Files and the tables of
+// the game have the keywords in just this spelling, also where it is wrong: pot_of_mecury,
+// saytr_dwelling, forest_glenn, ice_flow, lillypad.
+//
+// Evidence: the debug map has the names of the functions. The arrays have no names left,
+// ours follow their keywords.
 #include "precompiled.h"
 
 #include "adv_object_type_properties.h"
@@ -16,6 +21,7 @@
 #include "town_type.h"
 #include "va.h"
 
+// A random artifact on the map is at most a major one.
 int const k_random_artifact_level_count = k_artifact_major + 1;
 
 namespace
@@ -1209,6 +1215,7 @@ t_adv_object_type_properties::t_adv_object_type_properties(t_adv_object_type typ
 		m_subtype_map[subtypes[i].get_keyword()] = i;
 }
 
+// Evidence: folded with the same function of the type below.
 int t_adv_object_major_subtype_properties::get_subtype_value(std::string const& keyword) const
 {
 	t_adv_object_subtype_map::const_iterator entry = m_subtype_map.find(keyword);

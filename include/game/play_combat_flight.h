@@ -13,7 +13,6 @@
 #include "sound.h"
 
 class t_combat_creature;
-class t_stationary_combat_object;
 
 class t_play_combat_flight : public t_counted_idle_processor, public t_counted_animation
 {
@@ -38,7 +37,7 @@ protected:
 	t_counted_ptr<t_abstract_combat_object>             m_obstacle;    // at the waypoint
 	std::list<t_counted_ptr<t_abstract_combat_object> > m_passed_obstacles;
 	t_counted_ptr<t_playing_sound>                      m_sound;
-	t_counted_ptr<t_stationary_combat_object>           m_shadow;      // of a creature that flies only by a spell
+	t_counted_ptr<t_abstract_combat_object>             m_shadow;      // of a creature that flies only by a spell
 	t_map_point_3d                                      m_remainder;   // of the last step, times the number of steps
 	int                                                 m_steps;
 	t_map_point_3d                                      m_waypoint;

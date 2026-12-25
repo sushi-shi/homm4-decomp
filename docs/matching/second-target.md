@@ -88,6 +88,9 @@ The other flags are the same as far as we have tried them. So compile the unit w
 compare the function with the program, addresses left out. Many members of classes stand at other offsets, and flags of a cell
 have other bits (0x20 for 0x40 in `mark_gate`).
 
+It was also compiled without the precompiled header, so its uninitialized variables are sorted by
+[a hash of their names](README.md#names-and-scopes-from-the-programs-without-yu). That tests our names, in all units.
+
 **Finding a function.** There is no map and no command. Begin with a function that has a string or a known caller: the functions
 of a unit follow each other in the same order as a rule, so the neighbours of one pair are the next pairs. Otherwise compare
 constants and the order of the calls.

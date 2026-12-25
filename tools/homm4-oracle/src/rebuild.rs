@@ -8,7 +8,7 @@ use homm4_read::{Full, Reader, Writer};
 use homm4_resource::{
     AdvActor, Battlefield, Castle, CombatActor, HighScores, ObstacleTable, Sound, StringTable, Table,
 };
-use homm4_save::SavedGame;
+use homm4_save::{FinishedCampaign, Part, SavedGame, Versioned};
 
 use crate::archive::Failure;
 use crate::{campaign, repack, saved};
@@ -38,6 +38,11 @@ pub fn rebuild(kind: &str, bytes: &[u8]) -> Option<Result<usize, Failure>> {
         "combat_actor" => both(CombatActor::read(reader), |actor| actor.write(writer)),
         "combat_header_table_cache" => both(ObstacleTable::read(reader), |table| table.write(writer)),
         "combat_object" => both(CombatObject::read(reader), |object| object.write(writer)),
+        "cross_campaign_carryover" => {
+            let campaign = Versioned::<FinishedCampaign>::from_member(reader);
+            let packages = campaign.as_ref().map_or(Ok(()), |campaign| saved::packages(|view| campaign.show(view)));
+            both(campaign, |campaign| campaign.write(writer)).and(packages)
+        }
         "font" => both(Font::read(reader), |font| font.write(writer)),
         "game_maps" => {
             let file = campaign::member(&mut Reader::new(bytes)).and_then(|file| rebuild("h4c", &file).transpose());
@@ -53,7 +58,7 @@ pub fn rebuild(kind: &str, bytes: &[u8]) -> Option<Result<usize, Failure>> {
         "palette" => both(Palette::read(reader), |palette| palette.write(writer)),
         "saved_game" => {
             let game = SavedGame::read(reader);
-            let packages = game.as_ref().map_or(Ok(()), saved::packages);
+            let packages = game.as_ref().map_or(Ok(()), |game| saved::packages(|view| game.show(view)));
             both(game, |game| game.write(writer)).and(packages)
         }
         "sound" => both(Sound::read(reader), |sound| sound.write(writer)),

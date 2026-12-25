@@ -49,6 +49,9 @@ void t_script_no_op::execute(t_script_context_global const& context,
 {
 }
 
+// Retail bug: the flag is one for the whole game. If the script goes on with an action that runs
+// other events (a combat, a trigger, another owner), the loop over those finds it, removes the
+// event that has just run there and clears it. This event stays.
 VA(0x00835f70, 0x8)
 void t_script_remove::execute(t_script_context_hero const& context,
                               t_counted_ptr<t_script_action_execution_context>& execution) const

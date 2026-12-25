@@ -11,7 +11,7 @@ char const t_resource_traits<t_table>::prefix[] = "table";
 DATA(0x00995834)
 char const t_resource_traits<t_table>::extension[] = "txt";
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 int t_table::get_column_count() const
 {
 	int            result = 0;
@@ -43,7 +43,7 @@ bool t_table::read(std::streambuf& stream)
 	return true;
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 bool t_table::write(std::streambuf& stream) const
 {
 	int            count = size();

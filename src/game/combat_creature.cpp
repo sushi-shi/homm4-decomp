@@ -93,22 +93,6 @@ t_combat_creature::t_combat_creature(t_battlefield& battlefield)
 	initialize();
 }
 
-// Takes over the spells that work on the stack; only the guardian angel stays there.
-void t_combat_creature::transfer_spells(t_creature_stack* stack)
-{
-	for (t_spell spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
-	{
-		if (!spell_is(spell, k_spell_property_combat, true))
-			continue;
-		if (stack->is_spell_active(spell))
-		{
-			set_spell(spell, t_combat_action_message(), get_spell_power(spell), k_spell_source_cast);
-			if (spell != k_spell_guardian_angel)
-				stack->set_spell(spell, false);
-		}
-	}
-}
-
 VA(0x005eb4a0, 0x73d)
 t_combat_creature::t_combat_creature(t_battlefield& battlefield, t_creature_stack* stack, int place, t_creature_array const* army,
                                      double scale, bool defender)
@@ -749,7 +733,7 @@ typedef t_artifact_prop::t_effect<t_artifact_prop::t_spell_charges_base, k_artif
 
 static void recharge_wands(t_combat_creature& creature)
 {
-	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_count; enum_incr(slot))
+	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_hero_count; enum_incr(slot))
 	{
 		t_artifact const&                      artifact = creature.get_artifact(slot);
 		t_artifact_effect_list const&          effects = artifact.get_effects();
@@ -1263,9 +1247,6 @@ int t_combat_creature::get_adjusted_number(int damage) const
 	return number > 0 ? number : 0;
 }
 
-// What an attack takes from the target in the end, for the forecasts of the computer player: with
-// the creatures that the gaze turns into stone, but not more than the target has left. A target
-// that can block does so in 3 of 10 attacks.
 VA(0x005ee990, 0x15a)
 static int adjust_projected_damage(t_combat_creature const& attacker, int number, t_attackable_object const& target, int previous_damage,
                                    int damage)
@@ -1411,6 +1392,18 @@ int t_combat_creature::get_ranged_damage(t_combat_creature const& target, int da
 	damage /= range_factor;
 	damage = adjust_projected_damage(*this, number, target, previous_damage, damage);
 	return damage;
+}
+
+// Up to version 2.2 the bodies that the guardian angel can bring back did not count: with
+// the spell active the number went down again, by the power of the spell or by `count`,
+// whichever is less. This version counts them all, so the angel finds no bodies of creatures
+// that were killed for good.
+//
+// Evidence: the code of July 2002 and of US 2.2 in both callers; its length is that of the 79 bytes
+// the debug build has more.
+void t_combat_creature::increase_permanent_death_count(int count)
+{
+	m_permanent_deaths += count;
 }
 
 VA(0x005ef120, 0x79)
@@ -1684,12 +1677,6 @@ double t_combat_creature::get_combat_value() const
 	return sqrt(value * defense);
 }
 
-VA(0x005efea0, 0x8e)
-int t_combat_creature::get_hit_points() const
-{
-	return get_hit_points(k_spell_none);
-}
-
 int t_combat_creature::get_hit_points(t_spell ignored_spell) const
 {
 	int hit_points = m_creature_stack->get_hit_points();
@@ -1703,6 +1690,12 @@ int t_combat_creature::get_hit_points(t_spell ignored_spell) const
 	if (consider_active(k_spell_dragon_strength, k_spell_none, ignored_spell))
 		hit_points += hit_points;
 	return hit_points;
+}
+
+VA(0x005efea0, 0x8e)
+int t_combat_creature::get_hit_points() const
+{
+	return get_hit_points(k_spell_none);
 }
 
 int t_combat_creature::get_base_luck() const
@@ -2012,6 +2005,22 @@ void t_combat_creature::do_update_original_army(t_creature_array** armies)
 {
 	clear_all_spells(t_combat_action_message());
 	t_abstract_combat_creature::do_update_original_army(armies);
+}
+
+// Takes over the spells that work on the stack; only the guardian angel stays there.
+void t_combat_creature::transfer_spells(t_creature_stack* stack)
+{
+	for (t_spell spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
+	{
+		if (!spell_is(spell, k_spell_property_combat, true))
+			continue;
+		if (stack->is_spell_active(spell))
+		{
+			set_spell(spell, t_combat_action_message(), get_spell_power(spell), k_spell_source_cast);
+			if (spell != k_spell_guardian_angel)
+				stack->set_spell(spell, false);
+		}
+	}
 }
 
 VA(0x005f0950, 0x63)
@@ -2840,18 +2849,6 @@ bool t_combat_creature::check_flinch(t_combat_action_message const& message)
 		return false;
 	set_animation(k_combat_actor_action_flinch, message);
 	return true;
-}
-
-// Up to version 2.2 the bodies that the guardian angel can bring back did not count: with
-// the spell active the number went down again, by the power of the spell or by `count`,
-// whichever is less. This version counts them all, so the angel finds no bodies of creatures
-// that were killed for good.
-//
-// Evidence: the code of July 2002 and of US 2.2 in both callers; its length is that of the 79 bytes
-// the debug build has more.
-void t_combat_creature::increase_permanent_death_count(int count)
-{
-	m_permanent_deaths += count;
 }
 
 VA(0x005f3cb0, 0x6c)

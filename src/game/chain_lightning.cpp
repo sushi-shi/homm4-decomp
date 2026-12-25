@@ -203,6 +203,11 @@ double t_chain_lightning::ai_weight(t_combat_creature const& target) const
 	return ai_weight_recurse(m_battlefield, *m_caster, const_cast<t_combat_creature*>(&target), power, t_combat_creature_list());
 }
 
+double t_chain_lightning::get_cancel_weight(t_combat_creature const&) const
+{
+	return 0.0;
+}
+
 VA(0x005c8660, 0x260)
 bool t_chain_lightning::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power,
                                 bool mirrored)
@@ -222,9 +227,4 @@ bool t_chain_lightning::cast_on(t_counted_ptr<t_combat_creature> caster, t_count
 
 	target->set_animation(action, message);
 	return true;
-}
-
-double t_chain_lightning::get_cancel_weight(t_combat_creature const&) const
-{
-	return 0.0;
 }

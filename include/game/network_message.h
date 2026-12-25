@@ -31,7 +31,7 @@ enum t_network_message_type
 	k_message_player_joined = 2,          // followed by the number of the player
 	k_message_player_left = 3,            // followed by the number of the player and the reason
 	k_message_host_found = 4,
-	k_message_host_search_finished = 5,
+	k_message_host_search_finished = 5,   // nobody reads it
 	k_message_chat = 6,                   // followed by the text and, once the game has begun, a flag for a whisper
 	k_message_map_replaced = 7,           // followed by the size and the map
 	k_message_begin_turn = 8,             // followed by the number of the player and the day

@@ -138,6 +138,9 @@ float t_creature::get_offense(bool ranged) const
 	return result;
 }
 
+// Retail bug: a dead hero counts, too, here and in the defense, the speed, the luck and the morale
+// of an army. The windows show these numbers; in a combat the dead hero is missing, and the bonus
+// with it. t_creature_array::get_most_powerful_skill() leaves the dead out.
 VA(0x0063d6e0, 0xa6)
 float t_creature::get_offense(bool ranged, t_creature_array const& army) const
 {
@@ -485,6 +488,9 @@ bool t_creature::read_from_map(std::streambuf& stream)
 	return true;
 }
 
+// Retail bug: this does not ask for the pass. A hero without a portrait makes his army wait for the
+// second pass (t_hero::preplacement), and that calls the creatures beside him once more. So their
+// number is adjusted to the difficulty twice: nine times as many for a champion, 44% for a novice.
 VA(0x0063e240, 0x80)
 bool t_creature::preplacement(t_adventure_map& map, int pass, t_player* player)
 {

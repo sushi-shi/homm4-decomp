@@ -8,6 +8,7 @@
 #include "button.h"
 #include "button_cache.h"
 #include "campaign_file_ref.h"
+#include "campaign_position_choice_dialog.h"
 #include "dialog_campaign.h"
 #include "enum_operators.h"
 #include "external_string.h"

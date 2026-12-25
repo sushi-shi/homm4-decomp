@@ -65,6 +65,7 @@ set_right_button_double_clicked_handler(t_mouse_event_handler)	c339ae392d3b	read
 set_right_button_down_handler(t_mouse_event_handler)	265a0ddea472	read beside 2002, nothing lost
 set_right_button_handlers(const t_mouse_event_handler &, const t_mouse_event_handler &, const t_mouse_event_handler &)	8a1a98b51473	read beside 2002, nothing lost
 set_right_button_up_handler(t_mouse_event_handler)	05859c388003	read beside 2002, nothing lost
+shut_down()	512f1e4a420f	compiled without CoUninitialize, which is Complete's: equal, 6 calls. The first call is SetWindowLong(g_main_window, GWL_EXSTYLE, 0)
 t_operating_system_interface::get_game_windows_handle()	a394efbf6467	read beside 2002, nothing lost
 t_operating_system_interface::get_game_windows_instance()	73d13fe594b1	read beside 2002, nothing lost
 t_windows_game::create_window()	7990dbc3296a	read beside 2002, nothing lost

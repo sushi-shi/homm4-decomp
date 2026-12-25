@@ -17,6 +17,11 @@
 
 int const k_terrain_colors_count = 9;
 
+DATA(0x00aa6f50)
+static t_combat_grid_colors g_bridge_colors;
+DATA(0x00aa6ee0)
+static t_combat_grid_colors g_terrain_colors[k_terrain_colors_count];
+
 DATA(0x00aa6ed8)
 static t_pointer_cache<t_table> g_colors_table("combat_grid_colors");
 
@@ -28,12 +33,8 @@ static std::string const k_yes_keyword = "yes";
 DATA(0x00aa6ea8)
 static std::string const k_no_keyword = "no";
 
-DATA(0x00aa6ee0)
-static t_combat_grid_colors g_terrain_colors[k_terrain_colors_count];
-DATA(0x00aa6f50)
-static t_combat_grid_colors g_bridge_colors;
 DATA(0x00aa6f5e)
-static bool                 g_colors_read = false;
+static bool g_colors_read = false;
 
 VA(0x005fee40, 0x2dd)
 static void read_combat_grid_colors()

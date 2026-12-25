@@ -6,9 +6,9 @@
 #include "va.h"
 
 DATA(0x00ac7070)
-int g_sound_volume;
+int g_sound_volume = 0;
 DATA(0x00ac7074)
-int g_bink_volume;
+int g_bink_volume = 0;
 
 VA(0x0085e300, 0x6)
 int get_sound_volume()

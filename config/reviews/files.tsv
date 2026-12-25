@@ -13,6 +13,14 @@ file	functions	changed	left
 # 5: default_heroes to help_balloon
 
 # 6: hero to new_map_dialog
+include/game/lighthouse.h	1	0	
+src/game/lighthouse.cpp	6	0	
+include/game/magic_university.h	0	0	
+src/game/magic_university.cpp	17	1	activate_trigger and get_best_compatible_skill: the debug build has locals that nobody reads
+include/game/martyr.h	0	0	
+src/game/martyr.cpp	12	0	
+include/game/mini_map_renderer.h	1	0	
+src/game/mini_map_renderer.cpp	71	2	draw: a local pointer that is chosen; k_team_view_nothing is k_max_players
 
 # 7: new_map_options_dialog to scrollbar
 

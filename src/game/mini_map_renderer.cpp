@@ -280,7 +280,7 @@ namespace
 		static unsigned short special_combat_colors[1];
 
 		DATA(0x00a73c08)
-		static unsigned short* terrain_color_table[k_terrain_count] =
+		static unsigned short* color_table[k_terrain_count] =
 		{
 			water_colors,
 			grass_colors,
@@ -302,9 +302,9 @@ namespace
 			special_nature_colors,
 			special_combat_colors
 		};
-		static t_terrain_color_table_maintainer const k_maintainer(terrain_color_table);
+		static t_terrain_color_table_maintainer const k_maintainer(color_table);
 
-		return terrain_color_table[type][subtype];
+		return color_table[type][subtype];
 	}
 
 	inline unsigned short get_player_color(t_player_color color)

@@ -710,6 +710,8 @@ bool t_random_adv_dwelling::read_from_map(std::streambuf& stream, t_progress_han
 	return true;
 }
 
+// Retail bug: a dwelling that belongs to a player from the start has no guards, but a random one
+// keeps them. They let the owner in and fight the other players.
 VA(0x0043f4f0, 0xbc)
 void t_random_adv_dwelling::place(t_adventure_map& map, t_adv_map_point const& point)
 {

@@ -49,7 +49,6 @@ enum kept as int	*	m_modal_result = *	The result of a dialog is an int, and each
 compiler expansion	src/game/adjusted_*_cache.cpp	if (m_data != 0)	The count goes to 0 only where there was something to delete.
 device for the inliner	include/game/abstract_script_*.h	k_factory;	The compiler makes a static member of a template only where something names it.
 device for the inliner	src/game/bitmap_layer.cpp	int *pitch = dest.get_pitch();*	Nobody reads it, but ten functions of the debug build of 2002 have their size only with it, and two of the game their code.
-device for the inliner	include/game/adventure_enemy_marker.h	int*index*=*calculate_data_index(point);	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/adv_keymaster_tent.cpp	t_creature_array&*creatures*=*army->get_creatures();*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/adventure_frame.cpp	bool*has_bitmaps*=*false;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/adventure_map.cpp	std::string*name;	Nobody reads it, but the game builds and destroys it: without it our function has other code than the game.

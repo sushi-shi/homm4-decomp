@@ -1,4 +1,4 @@
-// Lets the player choose the exit of a teleporter on small maps. Three exits are seen at a time.
+// Lets the player choose the exit of a teleporter on mini maps. Three exits are seen at a time.
 //
 // Evidence: the debug map has the names of the functions. In the debug build init_dialog has the
 // frame of the adventure screen as another first argument.

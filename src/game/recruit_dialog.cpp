@@ -336,6 +336,9 @@ void t_recruit_dialog::create_text()
 }
 
 // The movement in cells of the battlefield. The window of a creature in combat shows a third of it.
+// Retail bug: attack and defense are cut off, and most tenths are a little too small as a float. So
+// 31 of the 74 creatures show one less here than in the window of the castle, which rounds: the
+// bandit has 8 and 8, not 9 and 9.
 VA(0x007f99c0, 0x269)
 void t_recruit_dialog::set_stats()
 {

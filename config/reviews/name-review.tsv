@@ -2002,6 +2002,8 @@ enumerator	t_combat_random_purpose::k_combat_random_ai_ranged_area	include/game/
 enumerator	t_combat_random_purpose::k_combat_random_ai_retreat	include/game/combat_random_number_generator.h	-
 enumerator	t_combat_random_purpose::k_combat_random_ai_spell	include/game/combat_random_number_generator.h	-
 enumerator	t_combat_random_purpose::k_combat_random_ai_spell_target	include/game/combat_random_number_generator.h	-
+enumerator	t_combat_random_purpose::k_combat_random_berserk_melee	include/game/combat_random_number_generator.h	-
+enumerator	t_combat_random_purpose::k_combat_random_berserk_ranged	include/game/combat_random_number_generator.h	-
 enumerator	t_combat_random_purpose::k_combat_random_blinding	include/game/combat_random_number_generator.h	text: blinding
 enumerator	t_combat_random_purpose::k_combat_random_block	include/game/combat_random_number_generator.h	text: block
 enumerator	t_combat_random_purpose::k_combat_random_chain_lightning	include/game/combat_random_number_generator.h	text: chain_lightning
@@ -2013,6 +2015,7 @@ enumerator	t_combat_random_purpose::k_combat_random_freeze	include/game/combat_r
 enumerator	t_combat_random_purpose::k_combat_random_gate_path_start	include/game/combat_random_number_generator.h	-
 enumerator	t_combat_random_purpose::k_combat_random_hypnotize	include/game/combat_random_number_generator.h	text: hypnotize
 enumerator	t_combat_random_purpose::k_combat_random_luck	include/game/combat_random_number_generator.h	text: luck
+enumerator	t_combat_random_purpose::k_combat_random_magic_resistance	include/game/combat_random_number_generator.h	text: magic_resistance
 enumerator	t_combat_random_purpose::k_combat_random_morale	include/game/combat_random_number_generator.h	text: morale
 enumerator	t_combat_random_purpose::k_combat_random_obstacle	include/game/combat_random_number_generator.h	-
 enumerator	t_combat_random_purpose::k_combat_random_obstacle_chance	include/game/combat_random_number_generator.h	-
@@ -2034,9 +2037,6 @@ enumerator	t_combat_random_purpose::k_combat_random_summon_place	include/game/co
 enumerator	t_combat_random_purpose::k_combat_random_terrain	include/game/combat_random_number_generator.h	text: terrain
 enumerator	t_combat_random_purpose::k_combat_random_terrain_center	include/game/combat_random_number_generator.h	-
 enumerator	t_combat_random_purpose::k_combat_random_texture	include/game/combat_random_number_generator.h	-
-enumerator	t_combat_random_purpose::k_combat_random_unknown_1	include/game/combat_random_number_generator.h	-
-enumerator	t_combat_random_purpose::k_combat_random_unknown_25	include/game/combat_random_number_generator.h	-
-enumerator	t_combat_random_purpose::k_combat_random_unknown_26	include/game/combat_random_number_generator.h	-
 enumerator	t_combat_random_purpose::k_combat_random_unknown_6	include/game/combat_random_number_generator.h	-
 enumerator	t_combat_random_purpose::k_combat_random_unknown_7	include/game/combat_random_number_generator.h	-
 enumerator	t_combat_result::k_combat_result_attacker_defeated	include/game/combat_result.h	-
@@ -4122,7 +4122,7 @@ constant	k_charm_values	src/game/ai_value.cpp	-
 constant	k_combat_values	src/game/ai_value.cpp	-
 constant	k_estates_values	src/game/ai_value.cpp	-
 constant	k_generic_spells	src/game/ai_value.cpp	-
-constant	k_maximum_magic_value	src/game/ai_value.cpp	-
+constant	k_minimum_magic_value	src/game/ai_value.cpp	-
 constant	k_necromancy_maximums	src/game/ai_value.cpp	-
 constant	k_necromancy_values	src/game/ai_value.cpp	-
 constant	k_pathfinding_values	src/game/ai_value.cpp	-
@@ -5042,7 +5042,7 @@ constant	k_herself	src/game/hero.cpp	-
 constant	k_him	src/game/hero.cpp	-
 constant	k_himself	src/game/hero.cpp	-
 constant	k_his	src/game/hero.cpp	-
-constant	k_last_backpack_place	src/game/hero.cpp	-
+constant	k_front_of_backpack	src/game/hero.cpp	-
 constant	k_magic_resistance	src/game/hero.cpp	-
 constant	k_map_version	src/game/hero.cpp	-
 constant	k_map_version_artifacts	src/game/hero.cpp	-
@@ -5480,7 +5480,7 @@ constant	k_points_per_quest	src/game/score_computer.cpp	-
 constant	k_points_per_town	src/game/score_computer.cpp	-
 constant	k_time_bonus	src/game/score_computer.cpp	-
 constant	k_weeks_per_period	src/game/score_computer.cpp	-
-constant	-::k_last_backpack_place	src/game/script_combat.cpp	-
+constant	-::k_front_of_backpack	src/game/script_combat.cpp	-
 constant	k_animation_step	src/game/scroll_menu.cpp	-
 constant	k_scroll_menu_bitmaps	src/game/scroll_menu.cpp	-
 constant	k_scroll_bitmaps	src/game/scroll_window.cpp	-
@@ -8452,6 +8452,7 @@ member	t_handler_1::m_handler	include/game/handler.h	-
 member	t_handler_2::m_handler	include/game/handler.h	-
 member	t_handler_3::m_handler	include/game/handler.h	-
 member	t_hero::m_ai_importance	include/game/hero.h	-
+member	t_hero::m_ai_player_number	include/game/hero.h	-
 member	t_hero::m_ai_spell_offense	include/game/hero.h	-
 member	t_hero::m_alignment	include/game/hero.h	get_alignment
 member	t_hero::m_artifacts	include/game/hero.h	-
@@ -8486,7 +8487,6 @@ member	t_hero::m_sphinx_count	include/game/hero.h	get_sphinx_count
 member	t_hero::m_summoning_points	include/game/hero.h	-
 member	t_hero::m_timed_events	include/game/hero.h	-
 member	t_hero::m_triggerable_events	include/game/hero.h	-
-member	t_hero::m_unknown_9c	include/game/hero.h	-
 member	t_hero::m_uses_spellcaster_model	include/game/hero.h	uses_spellcaster_model
 member	t_hero::m_visited	include/game/hero.h	has_visited
 member	t_hero::m_was_named_by_map	include/game/hero.h	was_named_by_map

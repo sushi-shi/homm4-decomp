@@ -1453,6 +1453,17 @@ void t_army_dialog_base::scrollbar_move(t_scrollbar* scrollbar, int position)
 	update_artifacts();
 }
 
+// Retail bug: only the arrow keys set m_army_is_active. After a click in the other row, or if the
+// dialog opened with a creature of the army, the first arrow key goes on in the wrong row, and
+// behind its first creature.
+//
+// Retail bug: a row without creatures is not passed over. A single army has an empty one below it,
+// so at its last creature the key selects nothing, and the page goes blank until the key is pressed
+// again.
+//
+// Retail bug: the keys work while a creature hangs on the mouse. If the space key, or the key of a
+// button that moves the creatures, fills the place that it came from, it is lost when it is dropped
+// where it cannot stay.
 VA(0x00537eb0, 0x1dc)
 bool t_army_dialog_base::key_down(t_key_event event)
 {
@@ -1563,6 +1574,8 @@ void t_army_dialog_base::hide_potions(t_button* button)
 DATA(0x00a99bb8)
 static t_external_string const k_text_dismiss_creature("dismiss_creature.misc");
 
+// Retail bug: the button is hidden while a hero is selected, but a hidden button still hears its
+// key. So the key dismisses the hero, after the question about "these creatures".
 VA(0x005382e0, 0x282)
 void t_army_dialog_base::dismiss_creature(t_button* button)
 {

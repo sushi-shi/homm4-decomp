@@ -336,7 +336,7 @@ private:
 	bool                                                m_has_password;
 	t_counted_ptr<t_army_array>                         m_graveyards;
 	bool                                                m_keys[k_key_count];
-	std::string                                         m_unknown_f4;
+	std::string                                         m_unknown_f4; // Dead in retail (never used): nothing names it, and no saved game has it
 	int                                                 m_lighthouse_count;
 	bool                                                m_is_local; // plays at this computer
 	t_material_values                                   m_material_values;

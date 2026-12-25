@@ -34,6 +34,7 @@ EQUAL, SIZE, CALLS, UNUSED, NEW, ABSENT = VERDICTS = (
     "equal", "size differs", "calls differ", "not used there", "not in the debug map", "not in our source")
 #: Said of the two initializers of <locale>'s statics in a unit whose debug object lacks them.
 HEADER = "precompiled.h came after the debug build"
+OTHER = "other parameters there"
 #: A function of a class or of its own, constructors too: not the templates, whose arguments are a part of the name.
 SCOPED = re.compile(r"\?(?:\?[01])?[a-z_]\w*@(?:[\w%:.\\?]+@)*@", re.I)
 
@@ -152,15 +153,48 @@ def scoped(name: str) -> str | None:
     return found[0] if found else None
 
 
+def parameters(names: list[str]) -> dict[str, list[str]]:
+    """Decorated name -> the types of its parameters, and its constness."""
+    found = {}
+    for name, text in undecorated(names).items():
+        inner, _, behind = text.partition("(")[2].rpartition(")")
+        depth, types = 0, [""]
+        for one in inner:
+            depth += (one in "<(") - (one in ">)")
+            if one == "," and not depth:
+                types.append("")
+            else:
+                types[-1] += one
+        found[name] = [*(kind.strip() for kind in types), behind.strip()]
+    return found
+
+
 def retyped(ours: list[str], theirs: dict[str, Shape], names: set[str]) -> dict[str, Shape]:
-    """The functions of ours whose parameters or result changed after 2002: one of the name is left over here, and one there."""
+    """The functions of ours whose parameters or result changed after 2002: one of the name is left over here, and one there. If there are
+    several, those with the most types in common belong together: check_level(map, window, frame, player) to check_level(map, window, player)."""
     here, there = defaultdict(list), defaultdict(list)
     for name in ours:
         here[scoped(name)].append(plain(name))
     for name, shape in theirs.items():
         if name not in names:
             there[scoped(name)].append(shape)
-    return {found[0]: there[name][0] for name, found in here.items() if name and len(found) == len(there.get(name, ())) == 1}
+    pairs, several = {}, []
+    for name, found in here.items():
+        if name and len(found) == len(there.get(name, ())) == 1:
+            pairs[found[0]] = there[name][0]
+        elif name and name in there and not name.endswith("@std@@") and not found[0].startswith(("$4", "W", "O", "G"), len(name)):
+            several.append((found, {shape.name: shape for shape in there[name]}))
+    types = parameters([name for found, shapes in several for name in (*found, *shapes)])
+
+    def likeness(mine: str, other: str) -> tuple[int, int]:
+        ours, theirs = types[mine], types[other]
+        return sum(block.size for block in difflib.SequenceMatcher(None, ours, theirs, autojunk=False).get_matching_blocks()), -abs(len(ours) - len(theirs))
+
+    for found, shapes in several:
+        for mine, other in sorted(((mine, other) for mine in found for other in shapes), key=lambda pair: likeness(*pair), reverse=True):
+            if mine not in pairs and other in shapes:
+                pairs[mine] = shapes.pop(other)
+    return pairs
 
 
 @cache
@@ -185,7 +219,7 @@ def rows(unit: str) -> list[Row]:
         notes, used = [HEADER] if one.name in later else [], True
         if shape is not None:
             if name in changed:
-                notes.append("other parameters there")
+                notes.append(OTHER)
             paired.add(shape)
             if shape.kind != one.kind:
                 notes.append(f"{one.kind} here, {shape.kind} there")

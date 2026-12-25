@@ -51,7 +51,7 @@ MEANING = {IDEAS: "looked at, with an idea that nobody compiled", NEVER: "never 
 BEFORE = "; before: "
 SOLVED = re.compile(r"(?:compiled|tried|written anew)\b.*?[:,] equal\b(?! but)|equal to the debug build in size and calls(?! but)|^equal to 2002 in size")
 LEFT = re.compile(r"\bleft\b|\bopen\b|not known|not explained|unexplained|equal but for|in size and calls but", re.I)
-UNTRIED = re.compile(r"\buntried: *(?!none\b|nothing\b|-)", re.I)
+UNTRIED = re.compile(r"\buntried:(?! *(?:none\b|nothing\b|-))", re.I)
 #: A constructor, a destructor or `=` of a class that is no template.
 MADE = re.compile(r"\?\?[014](?!\?\$)[^@]+@")
 #: Something of the C++ library, or one of its templates.
@@ -75,6 +75,7 @@ class Form(NamedTuple):
     rule: str                   # the rule of thumb; "line" or "listener" if that alone is the difference
     clues: tuple[str, ...]      # lengths with a known cause elsewhere (homm4.sema.clues)
     made: str                   # by the compiler: CLASS, TABLE or ""
+    other: bool                 # 2002 has it with other parameters or another result
 
 
 @dataclass(frozen=True, slots=True)
@@ -144,7 +145,7 @@ def compared(unit: str, changed: set[str]) -> list[Form]:
         else:
             rule = ", ".join(dict.fromkeys(why or "?" for why in shape.reasons(row).values())) or "?"
         found.append(Form(unit, row.name, *where.get(row.name, ("", "")), equal, (row.ours.size, row.debug.sizes[-1]),
-                          (len(row.ours.calls), len(row.debug.calls)), sum(abs(one.more) for one in places), rule, found_clues, made))
+                          (len(row.ours.calls), len(row.debug.calls)), sum(abs(one.more) for one in places), rule, found_clues, made, shape.OTHER in row.note))
     return found
 
 
@@ -254,8 +255,9 @@ def line(one: Function) -> str:
     form = one.form
     doubt = "; but the prologue has the length of a constant, not of a local (homm4.sema.thumb)" \
         if form.rule.startswith("constant") and LOCAL.search(one.newest) and "constant" not in one.newest else ""
+    other = "other parameters in 2002; " if form.other else ""
     calls = f"{form.calls[0]} calls" if form.calls[0] == form.calls[1] else f"{form.calls[0]} calls, there {form.calls[1]}"
-    return (f"{form.file or form.unit + ', file not known'}; {form.size[0]:#x} bytes, there {form.size[1]:#x}; {calls}; "
+    return (f"{form.file or form.unit + ', file not known'}; {form.size[0]:#x} bytes, there {form.size[1]:#x}; {calls}; {other}"
             f"{form.rule}{doubt}; {f'clue: {', '.join(form.clues)}; ' if form.clues else ''}unchanged in: {unchanged(form)}")
 
 
@@ -295,6 +297,7 @@ def write() -> int:
     count = Counter(one.state for own in known.values() for one in own)
     rest = {unit: [one for one in own if one.state in MEANING] for unit, own in known.items()}
     rest = dict(sorted(((unit, own) for unit, own in rest.items() if own), key=lambda item: (-len(item[1]), item[0])))
+    other = Counter(one.state for own in known.values() for one in own if one.form.other and not one.form.made)
     old = sum(debug_link.nearest(unit) is not None and bool(debug_link.nearest(unit)[1]) for unit in scan.units())
     hits = Counter(clue for own in rest.values() for one in own for clue in one.form.clues)
     lines = [
@@ -310,6 +313,8 @@ def write() -> int:
         f"| equal to 2002: the size and every call | {count[EQUAL]:,} |",
         f"| changed by Complete: compiled without the change, it was equal | {count[CHANGED]:,} |",
         *(f"| open: {meaning} | {count[what]:,} |" for what, meaning in MEANING.items()),
+        f"| of all these, with other parameters or another result in 2002: {other[EQUAL]} equal, {other[CHANGED]} changed by Complete, "
+        f"{sum(other[what] for what in MEANING)} open ({other[NEVER]} never looked at) | {other.total():,} |",
         f"| made by the compiler for a class that differs, [no reason written](#made-by-the-compiler) | {count[CLASS]:,} |",
         f"| initializers of variables that differ, most often tables with other entries; not looked at one by one | {count[TABLE]:,} |",
         f"| of 2002, not in our source, and not explained | {len(missing):,} |", "",

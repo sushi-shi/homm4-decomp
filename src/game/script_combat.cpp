@@ -1,0 +1,199 @@
+#include "precompiled.h"
+
+#include "script_combat.h"
+
+#include "adventure_ai.h"
+#include "adventure_map.h"
+#include "adventure_map_window.h"
+#include "combat_context.h"
+#include "creature.h"
+#include "creature_array.h"
+#include "run_combat.h"
+#include "script_context.h"
+#include "streambuf_operators.h"
+
+namespace
+{
+	int const k_last_backpack_place = 32000;
+}
+
+// The combat between the creatures of the script, which attack, and the army.
+class t_combat_context_script : public t_combat_context
+{
+public:
+	t_combat_context_script(t_creature_array* attacker, t_creature_array* defender, t_adv_map_point const& location,
+	                        t_town* town, t_ownable_garrisonable_adv_object const* garrison);
+
+	virtual bool const*           get_are_real_armies() const;
+	virtual t_combat_context_type get_type() const;
+	virtual void                  on_combat_end(t_combat_result result);
+	virtual bool                  read(std::streambuf& stream, t_adventure_map& map, t_saved_combat& saved_combat);
+	virtual bool                  write(std::streambuf& stream) const;
+
+	t_combat_result get_result() const;
+
+private:
+	t_combat_result m_result;
+};
+
+// Never called: t_script_combat::do_action should ask it.
+t_combat_result t_combat_context_script::get_result() const
+{
+	return m_result;
+}
+
+t_script_combat::t_script_combat()
+	: m_target(k_script_army_target_this), m_opponents(new t_creature_array)
+{
+}
+
+// Retail bug: the base is not copied, so the copy has neither of the two actions
+// that follow the combat.
+t_script_combat::t_script_combat(t_script_combat const& other)
+	: m_target(other.m_target), m_opponents(other.m_opponents)
+{
+}
+
+t_script_combat::~t_script_combat()
+{
+}
+
+bool t_script_combat::read(std::streambuf& stream, int version)
+{
+	if (!t_script_branch_action::read(stream, version))
+		return false;
+	m_target = get<t_script_army_target>(stream);
+	if (version < 4)
+		return m_opponents->read_version(stream, 0);
+	if (version < 5)
+		return m_opponents->read_version(stream, 1);
+	return m_opponents->read(stream);
+}
+
+bool t_script_combat::read_from_map(std::streambuf& stream, int version)
+{
+	return read_script_target_from_map(stream, version, m_target) && m_opponents->read_from_map(stream)
+	       && t_script_branch_action::read_from_map(stream, version);
+}
+
+bool t_script_combat::write(std::streambuf& stream) const
+{
+	if (!t_script_branch_action::write(stream))
+		return false;
+	put(stream, m_target);
+	return m_opponents->write(stream);
+}
+
+t_script_combat& t_script_combat::operator=(t_script_combat const& other)
+{
+	t_script_branch_action::operator=(other);
+	m_target = other.m_target;
+	m_opponents = other.m_opponents;
+	return *this;
+}
+
+bool t_script_combat::choose_branch(t_script_context_hero const& context) const
+{
+	if (context.army == 0)
+		return false;
+	return do_action(context.adventure_map, context.army, context.player, context.location);
+}
+
+bool t_script_combat::choose_branch(t_script_context_town const& context) const
+{
+	if (get_target() == k_script_army_target_garrison)
+		return do_action(context.adventure_map, context.army, context.army->get_owner(), context.location);
+	return do_action(context.adventure_map, context.other_army, context.other_player, context.location);
+}
+
+bool t_script_combat::choose_branch(t_script_context_object const& context) const
+{
+	assert(false);
+	return false;
+}
+
+bool t_script_combat::choose_branch(t_script_context_army const& context) const
+{
+	if (context.army == 0)
+		return false;
+	return do_action(context.adventure_map, context.army, context.player, context.location);
+}
+
+bool t_script_combat::choose_branch(t_script_context_global const& context) const
+{
+	assert(false);
+	return false;
+}
+
+t_combat_context_script::t_combat_context_script(t_creature_array* attacker, t_creature_array* defender,
+                                                 t_adv_map_point const& location, t_town* town,
+                                                 t_ownable_garrisonable_adv_object const* garrison)
+	: t_combat_context(attacker, defender, location, town, garrison)
+{
+}
+
+t_combat_context_type t_combat_context_script::get_type() const
+{
+	return k_combat_context_script;
+}
+
+bool t_combat_context_script::read(std::streambuf& stream, t_adventure_map& map, t_saved_combat& saved_combat)
+{
+	assert(false);
+	return false;
+}
+
+bool t_combat_context_script::write(std::streambuf& stream) const
+{
+	assert(false);
+	return false;
+}
+
+bool const* t_combat_context_script::get_are_real_armies() const
+{
+	static bool const k_are_real_armies[] = {false, true};
+
+	return k_are_real_armies;
+}
+
+void t_combat_context_script::on_combat_end(t_combat_result result)
+{
+	m_result = result;
+}
+
+// Retail bug: the result of the combat is not asked, and the answer is always false. So the second
+// action follows, which the campaign editor calls "If Defeated", whoever wins, and the first one,
+// "If Victorious", never does. Pandora's box in the third map of the Chaos campaign has 100,000
+// gold for the victory over its 24 efreet, and nobody gets them.
+bool t_script_combat::do_action(t_adventure_map* map, t_creature_array* army, t_player* player,
+                                t_adv_map_point const& point) const
+{
+	if (map->get_map_window() != 0)
+		map->get_map_window()->halt_movement();
+	map->get_ai().halt_movement();
+	if (map->is_game_over())
+		return false;
+
+	t_creature_array opponents;
+
+	for (int i = 0; i < t_creature_array::k_size; i++)
+	{
+		t_creature_stack const& stack = get_opponents()[i];
+
+		if (stack.get_creature_type() == k_creature_none)
+			continue;
+
+		t_counted_ptr<t_creature_stack> creature = new t_creature(stack.get_creature_type(), stack.get_number());
+		int                             backpack_count = stack.get_backpack_count();
+
+		for (int j = 0; j < backpack_count; j++)
+			creature->add_to_backpack(stack.get_backpack_slot(j), k_last_backpack_place);
+		opponents.swap(creature, i);
+	}
+
+	t_counted_ptr<t_combat_context_script> context;
+
+	context = new t_combat_context_script(&opponents, army, point, 0, 0);
+	run_combat(*context, false, false);
+	return false;
+}

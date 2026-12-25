@@ -1,0 +1,134 @@
+// A cell of the place where a combat happens.
+#ifndef BATTLEFIELD_CELL_H
+#define BATTLEFIELD_CELL_H
+
+#include <streambuf>
+
+#include "combat_creature_list.h"
+#include "combat_object_list.h"
+#include "obstacle_type.h"
+#include "terrain_type.h"
+
+class t_abstract_combat_object;
+class t_combat_creature;
+class t_combat_object_base;
+class t_stationary_combat_object;
+
+class t_battlefield_cell
+{
+public:
+	t_battlefield_cell();
+
+	void                        add(t_abstract_combat_object* object);
+	void                        add_threat(t_combat_creature* creature);
+	t_abstract_combat_object*   get_attackable_object() const;
+	t_combat_creature*          get_creature() const;
+	t_combat_object_list const& get_objects() const
+	{
+		return m_objects;
+	}
+	t_stationary_combat_object*   get_obstacle() const;
+	t_stationary_combat_object*   get_obstacle(t_obstacle_type type) const;
+	t_terrain_type                get_terrain_type() const
+	{
+		return t_terrain_type(m_terrain_type);
+	}
+	t_combat_creature_list const& get_threat_list() const
+	{
+		return m_threats;
+	}
+	// Something that hinders the movement lies here.
+	bool has_brush() const
+	{
+		return m_has_brush != 0;
+	}
+	// An obstacle hides what stands behind it: a shot across the cell does half the damage.
+	bool is_obscured() const
+	{
+		return m_is_obscured != 0;
+	}
+	// The open gate of a castle lies here, as a bridge over the moat: the cell counts as grass.
+	// get_terrain_flags asks.
+	bool has_gate() const
+	{
+		return m_has_gate != 0;
+	}
+	// The cell lies outside of a ship or a bridge, and the battlefield window leaves the grid out.
+	bool has_no_grid() const
+	{
+		return m_has_no_grid != 0;
+	}
+	bool is_blocked(t_combat_object_base const* object) const;
+	bool is_blocked(t_combat_object_base const* object, t_combat_object_base const* other_object) const;
+	bool is_forbidden() const
+	{
+		return m_is_forbidden != 0;
+	}
+	bool is_obstacle_allowed() const
+	{
+		return m_is_obstacle_allowed != 0;
+	}
+	bool is_quicksand() const
+	{
+		return m_is_quicksand != 0;
+	}
+	static unsigned short get_version(); // of the saved cells
+	bool                  read(std::streambuf& stream, unsigned short version);
+	void                  remove(t_abstract_combat_object* object);
+	void                  remove_threat(t_combat_creature* creature);
+	void                  set_forbidden(bool is_forbidden)
+	{
+		m_is_forbidden = is_forbidden;
+	}
+	void set_gate(bool has_gate)
+	{
+		m_has_gate = has_gate;
+	}
+	void set_no_grid(bool has_no_grid)
+	{
+		m_has_no_grid = has_no_grid;
+	}
+	void set_obstacle_allowed(bool is_allowed)
+	{
+		m_is_obstacle_allowed = is_allowed;
+	}
+	void set_quicksand(bool value)
+	{
+		m_is_quicksand = value;
+	}
+	void set_terrain_type(t_terrain_type type, int subtype);
+	bool write(std::streambuf& stream) const;
+
+private:
+	void update_obstacles();
+
+	unsigned char          m_terrain_type        : 5;
+	unsigned char          m_terrain_subtype     : 3;
+	unsigned char          m_has_brush           : 1;
+	unsigned char          m_is_quicksand        : 1;
+	unsigned char          m_is_forbidden        : 1;
+	unsigned char          m_has_no_grid         : 1;
+	unsigned char          m_is_obstacle_allowed : 1;
+	unsigned char          m_is_obscured         : 1;
+	unsigned char          m_has_gate            : 1;
+	t_combat_object_list   m_objects;
+	t_combat_creature_list m_threats; // the creatures that can strike who stands here
+};
+
+// A corner of the cells.
+class t_battlefield_cell_vertex
+{
+public:
+	t_battlefield_cell_vertex();
+
+	int get_height() const
+	{
+		return m_height;
+	}
+	void set_height(int height);
+
+private:
+	unsigned char m_height;
+};
+
+#endif

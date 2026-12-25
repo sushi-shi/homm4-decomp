@@ -1,0 +1,119 @@
+// A table whose rows are found by the string in their first column.
+#ifndef STRING_TABLE_H
+#define STRING_TABLE_H
+
+#include <streambuf>
+#include <string>
+#include <utility>
+#include <vector>
+
+#include "resource_traits.h"
+#include "table.h"
+
+class t_string_table_const_iterator;
+
+class t_string_table
+{
+public:
+	t_string_table()
+	{
+	}
+	t_string_table(t_string_table const& other);
+	t_string_table(t_string_table const& other, std::string const& suffix);
+
+	t_string_table& operator=(t_string_table const& other);
+
+	void import(t_table const& table);
+	void insert(std::string const& key, std::string const& value);
+	bool read(std::streambuf& stream);
+	bool write(std::streambuf& stream) const;
+
+	t_string_table_const_iterator begin() const;
+	t_string_table_const_iterator end() const;
+	unsigned int                  size() const
+	{
+		return m_index.size();
+	}
+
+private:
+	friend class t_string_table_const_iterator;
+
+	static std::vector<unsigned int> create_index_vector(t_table const& table);
+
+	unsigned int const* do_find(std::string const& key) const;
+
+	t_table                   m_table;
+	std::vector<unsigned int> m_index;      // the rows in the order of their first strings
+};
+
+template <>
+class t_resource_traits<t_string_table>
+{
+public:
+	static char const prefix[];
+	static char const extension[];
+};
+
+// Goes through the rows in the order of their first strings and gives the first
+// two strings of each.
+class t_string_table_const_iterator
+{
+public:
+	t_string_table_const_iterator(t_string_table const& table, unsigned int index)
+		: m_table(&table), m_index(index)
+	{
+	}
+
+	t_string_table_const_iterator& operator++()
+	{
+		m_index++;
+		return *this;
+	}
+	t_string_table_const_iterator operator++(int)
+	{
+		t_string_table_const_iterator result = *this;
+
+		m_index++;
+		return result;
+	}
+
+	std::pair<std::string, std::string> const operator*() const
+	{
+		t_string_vector const& row = m_table->m_table[m_table->m_index[m_index]];
+
+		return std::pair<std::string, std::string>(row[0], row[1]);
+	}
+
+	friend bool operator==(t_string_table_const_iterator const& left, t_string_table_const_iterator const& right);
+
+private:
+	t_string_table const* m_table;
+	unsigned int          m_index;
+};
+
+inline bool operator==(t_string_table_const_iterator const& left, t_string_table_const_iterator const& right)
+{
+	return left.m_table == right.m_table && left.m_index == right.m_index;
+}
+
+inline bool operator!=(t_string_table_const_iterator const& left, t_string_table_const_iterator const& right)
+{
+	return !(left == right);
+}
+
+inline t_string_table_const_iterator t_string_table::begin() const
+{
+	return t_string_table_const_iterator(*this, 0);
+}
+
+inline t_string_table_const_iterator t_string_table::end() const
+{
+	return t_string_table_const_iterator(*this, m_index.size());
+}
+
+inline bool read(std::streambuf& stream, t_string_table& table)
+{
+	return table.read(stream);
+}
+
+#endif

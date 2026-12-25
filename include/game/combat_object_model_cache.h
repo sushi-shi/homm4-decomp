@@ -1,0 +1,22 @@
+// The models of the obstacles and other objects of the battlefield, scaled, by name.
+#ifndef COMBAT_OBJECT_MODEL_CACHE_H
+#define COMBAT_OBJECT_MODEL_CACHE_H
+
+#include <string>
+
+#include "abstract_resource_cache.h"
+
+class t_compound_object_model;
+
+class t_combat_object_model_cache : public t_resource_cache<t_compound_object_model>
+{
+public:
+	t_combat_object_model_cache()
+	{
+	}
+	t_combat_object_model_cache(std::string const& name, double scale);
+};
+
+t_combat_object_model_cache get_combat_object_model_cache(std::string const& name, double scale);
+
+#endif

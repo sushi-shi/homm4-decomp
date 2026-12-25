@@ -1,0 +1,30 @@
+// A color as hue, saturation and brightness, for changing one of them.
+#ifndef HUE_PIXEL_H
+#define HUE_PIXEL_H
+
+#include "convert_16_bit.h"
+#include "pixel_24.h"
+
+#pragma pack(push, 1)
+class t_hue_pixel
+{
+public:
+	void           adjust_brightness(int amount);              // 256 changes nothing, less is darker and more is brighter
+	void           adjust_hue(int hue, int amount);            // moves toward a hue: by all of the way for 256
+	void           adjust_saturation(int amount);              // 256 changes nothing
+	unsigned short get_color() const;
+	t_pixel_24     get_pixel_24() const;
+	void           set_color(int red, int green, int blue);
+	void           set_color(unsigned short color)
+	{
+		set_color(red_channel(color), green_channel(color), blue_channel(color));
+	}
+
+protected:
+	unsigned char m_brightness;
+	short         m_hue;                 // 0 is red, 256 is green and 512 is blue, in a circle of 768
+	unsigned char m_saturation;
+};
+#pragma pack(pop)
+
+#endif

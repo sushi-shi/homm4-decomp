@@ -1,0 +1,314 @@
+#include "precompiled.h"
+#include "castle_gate.h"
+
+#include <list>
+
+#include "battlefield.h"
+#include "building_traits.h"
+#include "combat_object_model_cache.h"
+#include "combat_reader.h"
+#include "external_string.h"
+#include "format_string.h"
+#include "pixel_24.h"
+#include "sound_cache.h"
+#include "sound_configurations.h"
+#include "stationary_combat_object.h"
+#include "streambuf_operators.h"
+
+static int const k_file_version = 0;
+
+static int const k_hit_points[k_town_image_level_count] = {0, 50, 100, 150};
+// The most that a single blow takes off.
+static int const k_maximum_damage[k_town_image_level_count] = {0, 50, 50, 50};
+
+static char const* k_damage_keyword[] = {"destroyed", "heavy_damage", "light_damage", "intact"};
+
+t_castle_gate::t_castle_gate(t_battlefield& battlefield)
+	: m_battlefield(battlefield)
+{
+	m_town_type = k_town_none;
+	m_hit_points = 0;
+	m_animation = k_gate_animation_none;
+}
+
+t_castle_gate::~t_castle_gate()
+{
+}
+
+namespace
+{
+	// A sound of the gate for every town, and one for a garrison.
+	class t_gate_sound_set
+	{
+	public:
+		t_gate_sound_set(std::string const& name);
+
+		void play(t_town_type town_type) const;
+
+	private:
+		t_sound_cache m_sounds[k_town_type_count + 1]; // the first one for k_town_none
+	};
+
+	t_gate_sound_set::t_gate_sound_set(std::string const& name)
+	{
+		std::string sound_name;
+		int         i;
+
+		sound_name = "castle.garrison.";
+		sound_name += name;
+		m_sounds[0] = t_sound_cache(sound_name);
+		for (i = 0; i < k_town_type_count; i++)
+		{
+			sound_name = "castle.";
+			sound_name += k_town_keyword[i];
+			sound_name += ".";
+			sound_name += name;
+			m_sounds[i + 1] = t_sound_cache(sound_name);
+		}
+}
+
+void t_gate_sound_set::play(t_town_type town_type) const
+{
+	t_cached_ptr<t_sound> sound;
+
+	sound = m_sounds[town_type + 1].get();
+	if (sound != 0)
+		sound->play(get_sound_volume());
+}
+
+} // namespace
+
+t_castle_gate::t_castle_gate(t_battlefield& battlefield, t_combat_object_model_cache const& cache, t_town_type town_type)
+	: t_attackable_obstacle(cache, 100), m_battlefield(battlefield), m_town_type(town_type)
+{
+	m_level = battlefield.get_castle_level();
+	m_hit_points = k_hit_points[m_level];
+	m_animation = k_gate_animation_none;
+}
+
+static t_combat_object_model_cache get_gate_cache(t_town_type town_type, t_town_image_level level, int state, double scale)
+{
+	std::string name;
+
+	assert(state >= 0 && state < 3);
+	if (town_type == k_town_none)
+		name = "garrison.gate.";
+	else
+	{
+		name = "castle.";
+		name += k_town_keyword[town_type];
+		name += ".";
+		name += get_town_image_keyword(level);
+		name += ".gate.";
+	}
+	name += k_damage_keyword[state];
+	return get_combat_object_model_cache(name, scale);
+}
+
+void t_castle_gate::apply_damage(t_battlefield& battlefield, bool show)
+{
+	int maximum = k_maximum_damage[m_level];
+
+	if (maximum > m_hit_points - m_wounds)
+		maximum = m_hit_points - m_wounds;
+	if (m_new_damage > maximum)
+		m_new_damage = maximum;
+	if (m_new_damage == 0)
+		return;
+
+	std::string text = format_string("-%i", m_new_damage);
+	int         old_state = ((m_hit_points - m_wounds) * 3 + m_hit_points - 1) / m_hit_points;
+	int         state;
+
+	m_wounds += m_new_damage;
+	m_new_damage = 0;
+	state = ((m_hit_points - m_wounds) * 3 + m_hit_points - 1) / m_hit_points;
+	battlefield.add_text(*m_center_segment, text, t_pixel_24(255, 255, 255), k_message_icon_none);
+	if (state == old_state)
+		return;
+	change_model(get_gate_cache(m_town_type, m_level, state, battlefield.get_model_scale()));
+	if (state == 0)
+		start_animation(battlefield, k_gate_animation_destroy, t_handler());
+}
+
+void t_castle_gate::start_animation(t_battlefield& battlefield, t_gate_animation animation, t_handler handler)
+{
+	static t_gate_sound_set const sounds("open");
+
+	m_animation = animation;
+	m_handler = handler;
+	if (m_animation == k_gate_animation_close)
+		set_underlay(battlefield, false);
+	enable_animation(true);
+	if (m_animation != k_gate_animation_destroy)
+		sounds.play(m_town_type);
+}
+
+bool t_castle_gate::belongs_to(bool defender) const
+{
+	return defender;
+}
+
+bool t_castle_gate::controlled_by(bool defender) const
+{
+	return defender;
+}
+
+void t_castle_gate::on_idle()
+{
+	if (!m_is_animated)
+	{
+		suspend_idle_processing();
+		return;
+	}
+
+	int frame = m_segments[0]->get_frame();
+	int i;
+
+	if (m_animation == k_gate_animation_close)
+	{
+		frame--;
+		if (frame <= 0)
+		{
+			frame = 0;
+			enable_animation(false);
+			m_handler();
+		}
+	}
+	else
+	{
+		int frame_count = m_model->get_frame_count();
+
+		frame++;
+		if (frame >= frame_count)
+		{
+			frame = frame_count - 1;
+			enable_animation(false);
+			if (m_animation == k_gate_animation_open)
+				set_underlay(m_battlefield, true);
+			m_handler();
+		}
+	}
+	i = m_segments.size();
+	while (i--)
+		m_segments[i]->set_frame(frame);
+}
+
+void t_castle_gate::change_model(t_combat_object_model_cache const& cache)
+{
+	t_counted_ptr<t_compound_object> reference(this);
+	int                              i;
+
+	remove(m_battlefield);
+	m_segments.clear();
+	m_model = cache.get();
+	m_model_name = cache.get_name();
+	place(m_battlefield, m_place_position);
+	for (i = 0; i < m_segments.size(); i++)
+		m_battlefield.add_gate(m_segments[i]);
+	enable_animation(false);
+}
+
+void t_castle_gate::place(t_battlefield& battlefield, t_map_point_2d const& position)
+{
+	m_place_position = position;
+	t_attackable_obstacle::place(battlefield, position);
+}
+
+t_map_rect_2d t_castle_gate::get_open_rect() const
+{
+	t_map_rect_2d rect;
+
+	rect.top_left = m_place_position >> 4;
+	rect.bottom_right.column = rect.left() + m_model->get_footprint_size().column;
+	rect.bottom_right.row = rect.top() + 7;
+	return rect;
+}
+
+bool t_castle_gate::is_open() const
+{
+	if (m_wounds >= m_hit_points)
+		return true;
+
+	int frame = m_segments[0]->get_frame();
+
+	return frame == m_model->get_frame_count() - 1;
+}
+
+bool t_castle_gate::is_gate() const
+{
+	return true;
+}
+
+t_combat_object_type t_castle_gate::get_object_type() const
+{
+	return k_combat_object_castle_gate;
+}
+
+bool t_castle_gate::read(t_combat_reader& reader)
+{
+	std::streambuf& stream = reader.get_stream();
+	int             version = get<unsigned short>(stream);
+
+	if (version < 0 || version > k_file_version)
+		return false;
+	if (!t_attackable_obstacle::read(reader))
+		return false;
+	m_level = t_town_image_level(get<signed char>(stream));
+	m_town_type = t_town_type(get<signed char>(stream));
+	::read(stream, &m_place_position, sizeof(m_place_position));
+	m_hit_points = k_hit_points[m_level];
+	return true;
+}
+
+bool t_castle_gate::write(t_combat_writer& writer) const
+{
+	std::streambuf& stream = writer.get_stream();
+
+	put<unsigned short>(stream, k_file_version);
+	if (!t_attackable_obstacle::write(writer))
+		return false;
+	put<signed char>(stream, m_level);
+	put<signed char>(stream, m_town_type);
+	::write(stream, &m_place_position, sizeof(m_place_position));
+	return true;
+}
+
+void t_castle_gate::remove(t_battlefield& battlefield)
+{
+	if (m_is_removed)
+		return;
+
+	typedef std::list<t_counted_ptr<t_stationary_combat_object> > t_segment_list;
+
+	t_counted_ptr<t_compound_object> reference(this);
+	t_segment_list                   segments;
+	int                              i;
+
+	for (i = 0; i < m_segments.size(); i++)
+		segments.push_back(m_segments[i]);
+	t_attackable_obstacle::remove(battlefield);
+
+	t_segment_list::iterator it;
+
+	for (it = segments.begin(); it != segments.end(); ++it)
+		battlefield.remove_gate(*it);
+}
+
+void t_castle_gate::flinch(t_combat_creature const& attacker, t_combat_action_message const& message)
+{
+	static t_gate_sound_set const flinch_sounds("flinch");
+	static t_gate_sound_set const destruction_sounds("die");
+
+	if (get_new_damage() >= get_total_hits())
+		destruction_sounds.play(m_town_type);
+	else
+		flinch_sounds.play(m_town_type);
+}
+
+static t_external_string const k_text_gate("gate.misc");
+
+std::string t_castle_gate::get_object_name() const
+{
+	return k_text_gate;
+}

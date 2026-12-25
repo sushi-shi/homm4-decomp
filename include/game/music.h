@@ -1,0 +1,21 @@
+// The music: one piece plays at a time, and the others stay where they stopped.
+#ifndef MUSIC_H
+#define MUSIC_H
+
+#include "counted_ptr.h"
+#include "sound_cache.h"
+
+enum t_terrain_type;
+
+t_sound_cache                  get_music_playing();
+t_counted_ptr<t_playing_sound> get_music_playing_pointer();
+int                            get_music_volume();
+void                           set_music_volume(int volume);
+void                           clear_music_cache();
+void                           play_music(t_sound_cache const& music);
+void                           stop_music();
+
+// Plays the music of a terrain.
+void set_music(t_terrain_type terrain);
+
+#endif

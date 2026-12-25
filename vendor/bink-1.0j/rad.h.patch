@@ -1,0 +1,10 @@
+--- a/rad.h
++++ b/rad.h
+@@ -849,7 +849,6 @@
+ #ifdef __RADMAC__
+   #pragma export on
+ #endif
+-RADEXPFUNC void RADEXPLINK RADSetMemory(RADMEMALLOC a,RADMEMFREE f);
+ #ifdef __RADMAC__
+   #pragma export off
+ #endif

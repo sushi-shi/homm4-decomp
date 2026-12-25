@@ -1,0 +1,1352 @@
+// The keywords of all objects of the adventure map, and the reading and writing
+// of what an object is.
+#include "precompiled.h"
+
+#include "adv_object_type_properties.h"
+
+#include "artifact_keyword.h"
+#include "artifact_type.h"
+#include "elements_of.h"
+#include "enum_operators.h"
+#include "player_color.h"
+#include "streambuf_operators.h"
+#include "town_type.h"
+
+int const k_random_artifact_level_count = k_artifact_major + 1;
+
+namespace
+{
+	typedef t_adv_object_major_subtype_properties t_major;
+	typedef t_adv_object_minor_subtype_properties t_minor;
+
+	// The shrines of a level: one for each magic.
+	t_adv_object_major_subtype_properties get_shrine_subtype_properties(std::string const& keyword)
+	{
+		static t_minor const shrine_magics[] = {
+			t_minor(k_town_keyword[k_town_life]),
+			t_minor(k_town_keyword[k_town_order]),
+			t_minor(k_town_keyword[k_town_death]),
+			t_minor(k_town_keyword[k_town_chaos]),
+			t_minor(k_town_keyword[k_town_nature])
+		};
+
+		return t_major(keyword, ELEMENTS_OF(shrine_magics), shrine_magics);
+	}
+
+	t_adv_object_type_properties get_shrine_properties()
+	{
+		static t_major const shrine_subtypes[] = {
+			get_shrine_subtype_properties("level_1"),
+			get_shrine_subtype_properties("level_2"),
+			get_shrine_subtype_properties("level_3"),
+			get_shrine_subtype_properties("level_4"),
+			get_shrine_subtype_properties("level_5")
+		};
+
+		return t_adv_object_type_properties(k_adv_object_shrine, "shrine", ELEMENTS_OF(shrine_subtypes), shrine_subtypes);
+	}
+
+	t_adv_object_type_properties get_random_shrine_properties()
+	{
+		static t_major const random_shrine_subtypes[] = {
+			t_major("level_1"),
+			t_major("level_2"),
+			t_major("level_3"),
+			t_major("level_4"),
+			t_major("level_5")
+		};
+
+		return t_adv_object_type_properties(k_adv_object_random_shrine, "random_shrine",
+		                                    ELEMENTS_OF(random_shrine_subtypes), random_shrine_subtypes);
+	}
+
+	t_adv_object_type_properties get_bridge_properties()
+	{
+		static t_major const bridge_subtypes[] = {
+			t_major("span"),
+			t_major("ramp")
+		};
+
+		return t_adv_object_type_properties(k_adv_object_bridge, "bridge", ELEMENTS_OF(bridge_subtypes), bridge_subtypes);
+	}
+
+	t_adv_object_type_properties get_temple_properties()
+	{
+		static t_major const temple_subtypes[] = {
+			t_major(k_town_keyword[k_town_life]),
+			t_major(k_town_keyword[k_town_order]),
+			t_major(k_town_keyword[k_town_death]),
+			t_major(k_town_keyword[k_town_chaos]),
+			t_major(k_town_keyword[k_town_nature])
+		};
+
+		return t_adv_object_type_properties(k_adv_object_temple, "temple", ELEMENTS_OF(temple_subtypes), temple_subtypes);
+	}
+
+	t_adv_object_type_properties get_conservatory_properties()
+	{
+		static t_major const conservatory_subtypes[] = {
+			t_major(k_town_keyword[k_town_life]),
+			t_major(k_town_keyword[k_town_order]),
+			t_major(k_town_keyword[k_town_death]),
+			t_major(k_town_keyword[k_town_chaos]),
+			t_major(k_town_keyword[k_town_nature])
+		};
+
+		return t_adv_object_type_properties(k_adv_object_conservatory, "conservatory", ELEMENTS_OF(conservatory_subtypes),
+		                                    conservatory_subtypes);
+	}
+
+	t_adv_object_type_properties get_coliseum_properties()
+	{
+		static t_major const coliseum_subtypes[] = {
+			t_major("might"),
+			t_major("magic")
+		};
+
+		return t_adv_object_type_properties(k_adv_object_coliseum, "coliseum", ELEMENTS_OF(coliseum_subtypes),
+		                                    coliseum_subtypes);
+	}
+
+	t_adv_object_type_properties get_mine_properties()
+	{
+		static t_minor const mine_minor_subtypes[] = {
+			t_minor("left"),
+			t_minor("right")
+		};
+		static t_major const mine_subtypes[] = {
+			t_major("gold_mine", ELEMENTS_OF(mine_minor_subtypes), mine_minor_subtypes),
+			t_major("sawmill", ELEMENTS_OF(mine_minor_subtypes), mine_minor_subtypes),
+			t_major("ore_pit", ELEMENTS_OF(mine_minor_subtypes), mine_minor_subtypes),
+			t_major("crystal_mine", ELEMENTS_OF(mine_minor_subtypes), mine_minor_subtypes),
+			t_major("sulfur_mine", ELEMENTS_OF(mine_minor_subtypes), mine_minor_subtypes),
+			t_major("alchemists_lab", ELEMENTS_OF(mine_minor_subtypes), mine_minor_subtypes),
+			t_major("gem_mine", ELEMENTS_OF(mine_minor_subtypes), mine_minor_subtypes)
+		};
+
+		return t_adv_object_type_properties(k_adv_object_mine, "mine", ELEMENTS_OF(mine_subtypes), mine_subtypes);
+	}
+
+	t_adv_object_type_properties get_abandoned_mine_properties()
+	{
+		static t_minor const abandoned_mine_minor_subtypes[] = {
+			t_minor("left"),
+			t_minor("right")
+		};
+		static t_major const abandoned_mine_subtypes[] = {
+			t_major("abandoned_gold_mine", ELEMENTS_OF(abandoned_mine_minor_subtypes), abandoned_mine_minor_subtypes),
+			t_major("abandoned_sawmill", ELEMENTS_OF(abandoned_mine_minor_subtypes), abandoned_mine_minor_subtypes),
+			t_major("abandoned_ore_pit", ELEMENTS_OF(abandoned_mine_minor_subtypes), abandoned_mine_minor_subtypes),
+			t_major("abandoned_crystal_mine", ELEMENTS_OF(abandoned_mine_minor_subtypes), abandoned_mine_minor_subtypes),
+			t_major("abandoned_sulfur_mine", ELEMENTS_OF(abandoned_mine_minor_subtypes), abandoned_mine_minor_subtypes),
+			t_major("abandoned_alchemists_lab", ELEMENTS_OF(abandoned_mine_minor_subtypes), abandoned_mine_minor_subtypes),
+			t_major("abandoned_gem_mine", ELEMENTS_OF(abandoned_mine_minor_subtypes), abandoned_mine_minor_subtypes)
+		};
+
+		return t_adv_object_type_properties(k_adv_object_abandoned_mine, "abandoned_mine",
+		                                    ELEMENTS_OF(abandoned_mine_subtypes), abandoned_mine_subtypes);
+	}
+
+	t_adv_object_type_properties get_vein_properties()
+	{
+		static t_minor const vein_minor_subtypes[] = {
+			t_minor("left"),
+			t_minor("right")
+		};
+		static t_major const vein_subtypes[] = {
+			t_major("gold_vein", ELEMENTS_OF(vein_minor_subtypes), vein_minor_subtypes),
+			t_major("logging_camp", ELEMENTS_OF(vein_minor_subtypes), vein_minor_subtypes),
+			t_major("ore_deposit", ELEMENTS_OF(vein_minor_subtypes), vein_minor_subtypes),
+			t_major("crystal_vein", ELEMENTS_OF(vein_minor_subtypes), vein_minor_subtypes),
+			t_major("sulfur_vein", ELEMENTS_OF(vein_minor_subtypes), vein_minor_subtypes),
+			t_major("cinnabar_deposit", ELEMENTS_OF(vein_minor_subtypes), vein_minor_subtypes),
+			t_major("gem_vein", ELEMENTS_OF(vein_minor_subtypes), vein_minor_subtypes)
+		};
+
+		return t_adv_object_type_properties(k_adv_object_vein, "vein", ELEMENTS_OF(vein_subtypes), vein_subtypes);
+	}
+
+	t_adv_object_type_properties get_exhausted_mine_properties()
+	{
+		static t_minor const exhausted_mine_minor_subtypes[] = {
+			t_minor("left"),
+			t_minor("right")
+		};
+		static t_major const exhausted_mine_subtypes[] = {
+			t_major("exhausted_gold_mine", ELEMENTS_OF(exhausted_mine_minor_subtypes), exhausted_mine_minor_subtypes),
+			t_major("exhausted_sawmill", ELEMENTS_OF(exhausted_mine_minor_subtypes), exhausted_mine_minor_subtypes),
+			t_major("exhausted_ore_pit", ELEMENTS_OF(exhausted_mine_minor_subtypes), exhausted_mine_minor_subtypes),
+			t_major("exhausted_crystal_mine", ELEMENTS_OF(exhausted_mine_minor_subtypes), exhausted_mine_minor_subtypes),
+			t_major("exhausted_sulfur_mine", ELEMENTS_OF(exhausted_mine_minor_subtypes), exhausted_mine_minor_subtypes),
+			t_major("exhausted_alchemists_lab", ELEMENTS_OF(exhausted_mine_minor_subtypes), exhausted_mine_minor_subtypes),
+			t_major("exhausted_gem_mine", ELEMENTS_OF(exhausted_mine_minor_subtypes), exhausted_mine_minor_subtypes)
+		};
+
+		return t_adv_object_type_properties(k_adv_object_exhausted_mine, "exhausted_mine",
+		                                    ELEMENTS_OF(exhausted_mine_subtypes), exhausted_mine_subtypes);
+	}
+
+	t_adv_object_type_properties get_material_pile_properties()
+	{
+		static t_major const material_pile_subtypes[] = {
+			t_major("gold_pile"),
+			t_major("wood_pile"),
+			t_major("ore_pile"),
+			t_major("crystal_pile"),
+			t_major("sulfur_pile"),
+			t_major("pot_of_mecury"),
+			t_major("gem_pile")
+		};
+
+		return t_adv_object_type_properties(k_adv_object_material_pile, "material_pile",
+		                                    ELEMENTS_OF(material_pile_subtypes), material_pile_subtypes);
+	}
+
+	t_adv_object_type_properties get_weekly_material_generator_properties()
+	{
+		static t_major const weekly_material_generator_subtypes[] = {
+			t_major("water_wheel"),
+			t_major("woodcutters_cottage"),
+			t_major("miners_guild"),
+			t_major("crystal_garden"),
+			t_major("imp_pit"),
+			t_major("apprentices_lab"),
+			t_major("leprechaun")
+		};
+
+		return t_adv_object_type_properties(k_adv_object_weekly_material_generator, "weekly_material_generator",
+		                                    ELEMENTS_OF(weekly_material_generator_subtypes),
+		                                    weekly_material_generator_subtypes);
+	}
+
+	t_adv_object_type_properties get_decorative_properties()
+	{
+		static t_minor const cattail_subtypes[] = {
+			t_minor("grass"),
+			t_minor("snow")
+		};
+		static t_minor const cliff_subtypes[] = {
+			t_minor("dirt"),
+			t_minor("lava"),
+			t_minor("rough"),
+			t_minor("snow"),
+			t_minor("swamp")
+		};
+		static t_minor const crops_subtypes[] = {
+			t_minor("grass_1"),
+			t_minor("grass_2"),
+			t_minor("grass_3"),
+			t_minor("grass_4"),
+			t_minor("grass_5"),
+			t_minor("grass_6"),
+			t_minor("grass_7"),
+			t_minor("grass_8"),
+			t_minor("grass_9"),
+			t_minor("grass_10"),
+			t_minor("grass_11"),
+			t_minor("snow_1"),
+			t_minor("snow_2"),
+			t_minor("snow_3"),
+			t_minor("snow_4"),
+			t_minor("snow_5"),
+			t_minor("snow_6"),
+			t_minor("snow_7"),
+			t_minor("snow_8"),
+			t_minor("snow_9"),
+			t_minor("snow_10")
+		};
+		static t_minor const dune_subtypes[] = {
+			t_minor("sand"),
+			t_minor("snow")
+		};
+		static t_minor const flower_subtypes[] = {
+			t_minor("blue"),
+			t_minor("purple"),
+			t_minor("red"),
+			t_minor("white"),
+			t_minor("yellow")
+		};
+		static t_minor const log_subtypes[] = {
+			t_minor("dead"),
+			t_minor("green"),
+			t_minor("snow")
+		};
+		static t_minor const mountain_subtypes[] = {
+			t_minor("dark_grass"),
+			t_minor("desert"),
+			t_minor("dirt"),
+			t_minor("grass"),
+			t_minor("lava"),
+			t_minor("rough"),
+			t_minor("snow"),
+			t_minor("subterranean"),
+			t_minor("water")
+		};
+		static t_minor const reed_subtypes[] = {
+			t_minor("grass"),
+			t_minor("snow")
+		};
+		static t_minor const rock_subtypes[] = {
+			t_minor("dark_snow"),
+			t_minor("dirt"),
+			t_minor("grass"),
+			t_minor("lava"),
+			t_minor("rough"),
+			t_minor("sand"),
+			t_minor("snow"),
+			t_minor("stalagmite"),
+			t_minor("subterranean"),
+			t_minor("swamp"),
+			t_minor("water")
+		};
+		static t_minor const shrub_subtypes[] = {
+			t_minor("grass"),
+			t_minor("rough"),
+			t_minor("snow")
+		};
+		static t_minor const stump_subtypes[] = {
+			t_minor("grass"),
+			t_minor("snow")
+		};
+		static t_minor const tree_subtypes[] = {
+			t_minor("autumn"),
+			t_minor("deciduous"),
+			t_minor("dead"),
+			t_minor("desert"),
+			t_minor("evil"),
+			t_minor("palm"),
+			t_minor("pine"),
+			t_minor("rough"),
+			t_minor("snow"),
+			t_minor("swamp"),
+			t_minor("subterranean")
+		};
+		static t_minor const tuft_subtypes[] = {
+			t_minor("grass"),
+			t_minor("snow")
+		};
+		static t_minor const wall_subtypes[] = {
+			t_minor("cavern"),
+			t_minor("stone")
+		};
+		static t_minor const column_subtypes[] = {
+			t_minor("good"),
+			t_minor("evil")
+		};
+		static t_major const decorative_subtypes[] = {
+			t_major("bird"),
+			t_major("bones"),
+			t_major("cactus"),
+			t_major("cattail", ELEMENTS_OF(cattail_subtypes), cattail_subtypes),
+			t_major("chicken"),
+			t_major("cliff", ELEMENTS_OF(cliff_subtypes), cliff_subtypes),
+			t_major("crack"),
+			t_major("crocodile"),
+			t_major("crops", ELEMENTS_OF(crops_subtypes), crops_subtypes),
+			t_major("crow"),
+			t_major("deer"),
+			t_major("duck"),
+			t_major("dune", ELEMENTS_OF(dune_subtypes), dune_subtypes),
+			t_major("fish"),
+			t_major("frog"),
+			t_major("flower", ELEMENTS_OF(flower_subtypes), flower_subtypes),
+			t_major("garden"),
+			t_major("geyser"),
+			t_major("iceberg"),
+			t_major("ice_flow"),
+			t_major("kelp"),
+			t_major("lake"),
+			t_major("lava"),
+			t_major("lillypad"),
+			t_major("log", ELEMENTS_OF(log_subtypes), log_subtypes),
+			t_major("moss"),
+			t_major("mountain", ELEMENTS_OF(mountain_subtypes), mountain_subtypes),
+			t_major("mud"),
+			t_major("mushroom"),
+			t_major("pig"),
+			t_major("reed", ELEMENTS_OF(reed_subtypes), reed_subtypes),
+			t_major("rock", ELEMENTS_OF(rock_subtypes), rock_subtypes),
+			t_major("rooster"),
+			t_major("shark"),
+			t_major("shrub", ELEMENTS_OF(shrub_subtypes), shrub_subtypes),
+			t_major("songbird"),
+			t_major("stump", ELEMENTS_OF(stump_subtypes), stump_subtypes),
+			t_major("tree", ELEMENTS_OF(tree_subtypes), tree_subtypes),
+			t_major("tuft", ELEMENTS_OF(tuft_subtypes), tuft_subtypes),
+			t_major("wall", ELEMENTS_OF(wall_subtypes), wall_subtypes),
+			t_major("waterfall"),
+			t_major("burnt_building"),
+			t_major("column", ELEMENTS_OF(column_subtypes), column_subtypes),
+			t_major("vine"),
+			t_major("whale")
+		};
+
+		return t_adv_object_type_properties(k_adv_object_decorative, "decorative", ELEMENTS_OF(decorative_subtypes),
+		                                    decorative_subtypes);
+	}
+
+	t_adv_object_type_properties get_teacher_properties()
+	{
+		static t_major const teacher_subtypes[] = {
+			t_major("tactician"),
+			t_major("trainer"),
+			t_major("scout"),
+			t_major("noble"),
+			t_major("priest"),
+			t_major("scholar"),
+			t_major("lich"),
+			t_major("sorcerer"),
+			t_major("druid")
+		};
+
+		return t_adv_object_type_properties(k_adv_object_teacher, "teacher", ELEMENTS_OF(teacher_subtypes),
+		                                    teacher_subtypes);
+	}
+
+	t_adv_object_type_properties get_magic_gem_properties()
+	{
+		static t_major const magic_gem_subtypes[] = {
+			t_major("opal_of_magic"),
+			t_major("sapphire_of_health"),
+			t_major("ruby_of_offense"),
+			t_major("emerald_of_speed")
+		};
+
+		return t_adv_object_type_properties(k_adv_object_magic_gem, "magic_gem", ELEMENTS_OF(magic_gem_subtypes),
+		                                    magic_gem_subtypes);
+	}
+
+	t_adv_object_type_properties get_fountain_properties()
+	{
+		static t_major const fountain_subtypes[] = {
+			t_major("fountain_of_strength"),
+			t_major("spring_of_speed"),
+			t_major("fountain_of_vigor"),
+			t_major("pool_of_power"),
+			t_major("fountain_of_fortune"),
+			t_major("fountain_of_youth")
+		};
+
+		return t_adv_object_type_properties(k_adv_object_fountain, "fountain", ELEMENTS_OF(fountain_subtypes),
+		                                    fountain_subtypes);
+	}
+
+	t_adv_object_type_properties get_school_properties()
+	{
+		static t_major const school_subtypes[] = {
+			t_major("magic_university"),
+			t_major("war_college"),
+			t_major("school_of_magic"),
+			t_major("school_of_war"),
+			t_major("library"),
+			t_major("war_institute"),
+			t_major("witchs_hut"),
+			t_major("beastmasters_hut")
+		};
+
+		return t_adv_object_type_properties(k_adv_object_school, "school", ELEMENTS_OF(school_subtypes), school_subtypes);
+	}
+
+	t_adv_object_type_properties get_movement_booster_properties()
+	{
+		static t_major const movement_booster_subtypes[] = {
+			t_major("stables"),
+			t_major("oasis"),
+			t_major("watering_hole"),
+			t_major("rally_flag")
+		};
+
+		return t_adv_object_type_properties(k_adv_object_movement_booster, "movement_booster",
+		                                    ELEMENTS_OF(movement_booster_subtypes), movement_booster_subtypes);
+	}
+
+	t_adv_object_type_properties get_pathfinder_properties()
+	{
+		static t_major const pathfinder_subtypes[] = {
+			t_major("brimstone_lodge"),
+			t_major("winter_lodge"),
+			t_major("desert_hut"),
+			t_major("barbarians_camp"),
+			t_major("wet_log_inn")
+		};
+
+		return t_adv_object_type_properties(k_adv_object_pathfinder, "pathfinder", ELEMENTS_OF(pathfinder_subtypes),
+		                                    pathfinder_subtypes);
+	}
+
+	t_adv_object_type_properties get_mana_recharger_properties()
+	{
+		static t_major const mana_recharger_subtypes[] = {
+			t_major("magic_well"),
+			t_major("fountain_of_magic"),
+			t_major("magicians_pool"),
+			t_major("scarlet_swan_lake"),
+			t_major("magic_spring"),
+			t_major("mana_vortex")
+		};
+
+		return t_adv_object_type_properties(k_adv_object_mana_recharger, "mana_recharger",
+		                                    ELEMENTS_OF(mana_recharger_subtypes), mana_recharger_subtypes);
+	}
+
+	t_adv_object_type_properties get_creature_bank_properties()
+	{
+		static t_major const creature_bank_subtypes[] = {
+			t_major("pirate_islands"),
+			t_major("dragon_city"),
+			t_major("keep"),
+			t_major("griffin_nest"),
+			t_major("graveyard"),
+			t_major("pyramid"),
+			t_major("ivory_tower"),
+			t_major("dwarven_mines"),
+			t_major("minotaurs_maze"),
+			t_major("temple_of_light"),
+			t_major("faerie_ring"),
+			t_major("bandit_camp"),
+			t_major("imp_cache"),
+			t_major("magic_lamp"),
+			t_major("shipwreck"),
+			t_major("ruins"),
+			t_major("forest_glenn"),
+			t_major("lair"),
+			t_major("derelict_ship"),
+			t_major("crypt"),
+			t_major("harpy_nest")
+		};
+
+		return t_adv_object_type_properties(k_adv_object_creature_bank, "creature_bank",
+		                                    ELEMENTS_OF(creature_bank_subtypes), creature_bank_subtypes);
+	}
+
+	t_adv_object_type_properties get_tower_properties()
+	{
+		static t_major const tower_subtypes[] = {
+			t_major("redwood_tree"),
+			t_major("tower"),
+			t_major("ice_spire")
+		};
+
+		return t_adv_object_type_properties(k_adv_object_tower, "tower", ELEMENTS_OF(tower_subtypes), tower_subtypes);
+	}
+
+	t_adv_object_type_properties get_town_properties()
+	{
+		static t_minor const town_minor_subtypes[] = {
+			t_minor("left"),
+			t_minor("right")
+		};
+		static t_major const town_subtypes[] = {
+			t_major(k_town_keyword[k_town_life], ELEMENTS_OF(town_minor_subtypes), town_minor_subtypes),
+			t_major(k_town_keyword[k_town_order], ELEMENTS_OF(town_minor_subtypes), town_minor_subtypes),
+			t_major(k_town_keyword[k_town_death], ELEMENTS_OF(town_minor_subtypes), town_minor_subtypes),
+			t_major(k_town_keyword[k_town_chaos], ELEMENTS_OF(town_minor_subtypes), town_minor_subtypes),
+			t_major(k_town_keyword[k_town_nature], ELEMENTS_OF(town_minor_subtypes), town_minor_subtypes),
+			t_major(k_town_keyword[k_town_might], ELEMENTS_OF(town_minor_subtypes), town_minor_subtypes)
+		};
+
+		return t_adv_object_type_properties(k_adv_object_town, "town", ELEMENTS_OF(town_subtypes), town_subtypes);
+	}
+
+	t_adv_object_type_properties get_random_town_properties(t_adv_object_type type, std::string const& keyword)
+	{
+		static t_major const random_town_subtypes[] = {
+			t_major("left"),
+			t_major("right")
+		};
+
+		return t_adv_object_type_properties(type, keyword, ELEMENTS_OF(random_town_subtypes), random_town_subtypes);
+	}
+
+	t_adv_object_type_properties get_border_guard_properties(t_adv_object_type type, std::string const& keyword)
+	{
+		static t_minor const border_guard_minor_subtypes[] = {
+			t_minor("left"),
+			t_minor("right")
+		};
+		static t_major const border_guard_subtypes[] = {
+			t_major("teal", ELEMENTS_OF(border_guard_minor_subtypes), border_guard_minor_subtypes),
+			t_major("red", ELEMENTS_OF(border_guard_minor_subtypes), border_guard_minor_subtypes),
+			t_major("blue", ELEMENTS_OF(border_guard_minor_subtypes), border_guard_minor_subtypes),
+			t_major("green", ELEMENTS_OF(border_guard_minor_subtypes), border_guard_minor_subtypes),
+			t_major("yellow", ELEMENTS_OF(border_guard_minor_subtypes), border_guard_minor_subtypes),
+			t_major("purple", ELEMENTS_OF(border_guard_minor_subtypes), border_guard_minor_subtypes)
+		};
+
+		return t_adv_object_type_properties(type, keyword, ELEMENTS_OF(border_guard_subtypes), border_guard_subtypes);
+	}
+
+	t_adv_object_type_properties get_keymaster_tent_properties()
+	{
+		static t_major const keymaster_tent_subtypes[] = {
+			t_major("teal"),
+			t_major("red"),
+			t_major("blue"),
+			t_major("green"),
+			t_major("yellow"),
+			t_major("purple")
+		};
+
+		return t_adv_object_type_properties(k_adv_object_keymaster_tent, "keymaster_tent",
+		                                    ELEMENTS_OF(keymaster_tent_subtypes), keymaster_tent_subtypes);
+	}
+
+	t_adv_object_type_properties get_obelisk_properties(t_adv_object_type type, std::string const& keyword)
+	{
+		static t_major const obelisk_subtypes[] = {
+			t_major("gold"),
+			t_major("red"),
+			t_major("blue"),
+			t_major("white"),
+			t_major("black"),
+			t_major("green"),
+			t_major("purple"),
+			t_major("orange"),
+			t_major("yellow"),
+			t_major("brown"),
+			t_major("silver"),
+			t_major("bronze")
+		};
+
+		return t_adv_object_type_properties(type, keyword, ELEMENTS_OF(obelisk_subtypes), obelisk_subtypes);
+	}
+
+	t_adv_object_type_properties get_obelisk_properties()
+	{
+		return get_obelisk_properties(k_adv_object_obelisk, "obelisk");
+	}
+
+	t_adv_object_type_properties get_obelisk_marker_properties()
+	{
+		return get_obelisk_properties(k_adv_object_obelisk_marker, "obelisk_marker");
+	}
+
+	t_adv_object_type_properties get_gateway_properties(t_adv_object_type type, std::string const& keyword)
+	{
+		static t_major const gateway_subtypes[] = {
+			t_major("1"),
+			t_major("2"),
+			t_major("3"),
+			t_major("4"),
+			t_major("5"),
+			t_major("6")
+		};
+
+		return t_adv_object_type_properties(type, keyword, ELEMENTS_OF(gateway_subtypes), gateway_subtypes);
+	}
+
+	t_adv_object_type_properties get_artifact_properties()
+	{
+		static t_major artifact_subtypes[k_artifact_type_count];
+		static bool    has_artifact_subtypes = false;
+
+		if (!has_artifact_subtypes)
+		{
+			has_artifact_subtypes = true;
+			for (t_artifact_type type = t_artifact_type(0); type < k_artifact_type_count; enum_incr(type))
+				artifact_subtypes[type] = t_major(get_keyword(type));
+		}
+		return t_adv_object_type_properties(k_adv_object_artifact, "artifact", k_artifact_type_count,
+		                                    artifact_subtypes);
+	}
+
+	t_adv_object_type_properties get_artifact_pile_properties()
+	{
+		static t_major const artifact_pile_subtypes[] = {
+			t_major("land"),
+			t_major("ocean")
+		};
+
+		return t_adv_object_type_properties(k_adv_object_artifact_pile, "artifact_pile",
+		                                    ELEMENTS_OF(artifact_pile_subtypes), artifact_pile_subtypes);
+	}
+
+	t_adv_object_type_properties get_random_artifact_properties()
+	{
+		static t_major random_artifact_subtypes[k_random_artifact_level_count];
+		static bool    has_random_artifact_subtypes = false;
+
+		if (!has_random_artifact_subtypes)
+		{
+			has_random_artifact_subtypes = true;
+			for (t_artifact_level level = t_artifact_level(0); level <= k_artifact_major; enum_incr(level))
+				random_artifact_subtypes[level] = t_major(get_keyword(level));
+		}
+		return t_adv_object_type_properties(k_adv_object_random_artifact, "random_artifact",
+		                                    k_random_artifact_level_count, random_artifact_subtypes);
+	}
+
+	t_adv_object_type_properties get_creature_dwelling_properties()
+	{
+		static t_major const creature_dwelling_subtypes[] = {
+			t_major("air_elemental_dwelling"),
+			t_major("angel_dwelling"),
+			t_major("ballista_dwelling"),
+			t_major("bandit_dwelling"),
+			t_major("behemoth_dwelling"),
+			t_major("beholder_dwelling"),
+			t_major("black_dragon_dwelling"),
+			t_major("bone_dragon_dwelling"),
+			t_major("centaur_dwelling"),
+			t_major("cerberus_dwelling"),
+			t_major("champion_dwelling"),
+			t_major("crossbowman_dwelling"),
+			t_major("crusader_dwelling"),
+			t_major("cyclops_dwelling"),
+			t_major("venom_spawn_dwelling"),
+			t_major("devil_dwelling"),
+			t_major("dragon_golem_dwelling"),
+			t_major("dwarf_dwelling"),
+			t_major("earth_elemental_dwelling"),
+			t_major("efreet_dwelling"),
+			t_major("elf_dwelling"),
+			t_major("faerie_dragon_dwelling"),
+			t_major("fire_elemental_dwelling"),
+			t_major("gargoyle_dwelling"),
+			t_major("genie_dwelling"),
+			t_major("ghost_dwelling"),
+			t_major("berserker_dwelling"),
+			t_major("gold_golem_dwelling"),
+			t_major("griffin_dwelling"),
+			t_major("halfling_dwelling"),
+			t_major("harpy_dwelling"),
+			t_major("hydra_dwelling"),
+			t_major("ice_demon_dwelling"),
+			t_major("imp_dwelling"),
+			t_major("leprechaun_dwelling"),
+			t_major("mage_dwelling"),
+			t_major("mantis_dwelling"),
+			t_major("medusa_dwelling"),
+			t_major("mermaid_dwelling"),
+			t_major("minotaur_dwelling"),
+			t_major("monk_dwelling"),
+			t_major("mummy_dwelling"),
+			t_major("naga_dwelling"),
+			t_major("nightmare_dwelling"),
+			t_major("nomad_dwelling"),
+			t_major("ogre_mage_dwelling"),
+			t_major("orc_dwelling"),
+			t_major("peasant_dwelling"),
+			t_major("phoenix_dwelling"),
+			t_major("pikeman_dwelling"),
+			t_major("pirate_dwelling"),
+			t_major("saytr_dwelling"),
+			t_major("sea_monster_dwelling"),
+			t_major("skeleton_dwelling"),
+			t_major("squire_dwelling"),
+			t_major("sprite_dwelling"),
+			t_major("thunderbird_dwelling"),
+			t_major("titan_dwelling"),
+			t_major("troglodyte_dwelling"),
+			t_major("troll_dwelling"),
+			t_major("unicorn_dwelling"),
+			t_major("vampire_dwelling"),
+			t_major("water_elemental_dwelling"),
+			t_major("white_tiger_dwelling"),
+			t_major("wolf_dwelling"),
+			t_major("zombie_dwelling"),
+			t_major("waspwort_dwelling"),
+			t_major("goblin_knight_dwelling"),
+			t_major("evil_sorceress_dwelling"),
+			t_major("gargantuan_dwelling"),
+			t_major("dark_champion_dwelling"),
+			t_major("catapult_dwelling"),
+			t_major("frenzied_gnasher_dwelling"),
+			t_major("mega_dragon_dwelling")
+		};
+
+		return t_adv_object_type_properties(k_adv_object_creature_dwelling, "creature_dwelling",
+		                                    ELEMENTS_OF(creature_dwelling_subtypes), creature_dwelling_subtypes);
+	}
+
+	t_adv_object_type_properties get_random_creature_dwelling_properties()
+	{
+		static t_major const random_creature_dwelling_subtypes[] = {
+			t_major("level_1_dwelling"),
+			t_major("level_2_dwelling"),
+			t_major("level_3_dwelling"),
+			t_major("level_4_dwelling")
+		};
+
+		return t_adv_object_type_properties(k_adv_object_random_creature_dwelling, "random_creature_dwelling",
+		                                    ELEMENTS_OF(random_creature_dwelling_subtypes),
+		                                    random_creature_dwelling_subtypes);
+	}
+
+	t_adv_object_type_properties get_hut_of_the_magi_properties(t_adv_object_type type, std::string const& keyword)
+	{
+		static t_major const hut_of_the_magi_subtypes[] = {
+			t_major("blue"),
+			t_major("green"),
+			t_major("orange"),
+			t_major("purple"),
+			t_major("red"),
+			t_major("teal")
+		};
+
+		return t_adv_object_type_properties(type, keyword, ELEMENTS_OF(hut_of_the_magi_subtypes),
+		                                    hut_of_the_magi_subtypes);
+	}
+
+	t_adv_object_type_properties get_treasure_properties()
+	{
+		static t_major const treasure_subtypes[] = {
+			t_major("travelers_backpack"),
+			t_major("mages_chest"),
+			t_major("treasure_chest"),
+			t_major("sea_chest")
+		};
+
+		return t_adv_object_type_properties(k_adv_object_treasure, "treasure", ELEMENTS_OF(treasure_subtypes),
+		                                    treasure_subtypes);
+	}
+
+	t_adv_object_type_properties get_seers_hut_properties()
+	{
+		static t_major const seers_hut_subtypes[] = {
+			t_major("boat"),
+			t_major("desolation"),
+			t_major("earthly"),
+			t_major("farmhouse"),
+			t_major("house_boat"),
+			t_major("igloo"),
+			t_major("nomadic"),
+			t_major("normal_house"),
+			t_major("obsidian"),
+			t_major("sub_bone"),
+			t_major("sub_mushroom"),
+			t_major("cave"),
+			t_major("dilapidated_house"),
+			t_major("mansion"),
+			t_major("point_of_power"),
+			t_major("decrepit_tower"),
+			t_major("sun_temple"),
+			t_major("evil_temple"),
+			t_major("graveyard"),
+			t_major("shop")
+		};
+
+		return t_adv_object_type_properties(k_adv_object_seers_hut, "seers_hut", ELEMENTS_OF(seers_hut_subtypes),
+		                                    seers_hut_subtypes);
+	}
+
+	// The last one, for a flag that no player owns, has no keyword.
+	t_adv_object_type_properties get_victory_flag_properties()
+	{
+		static t_major const victory_flag_subtypes[k_player_color_count] = {
+			t_major("red"),
+			t_major("blue"),
+			t_major("green"),
+			t_major("orange"),
+			t_major("purple"),
+			t_major("teal")
+		};
+
+		return t_adv_object_type_properties(k_adv_object_victory_flag, "victory_flag", ELEMENTS_OF(victory_flag_subtypes),
+		                                    victory_flag_subtypes);
+	}
+
+	t_adv_object_type_properties get_chain_properties()
+	{
+		static t_minor const link_subtypes[] = {
+			t_minor("left"),
+			t_minor("right")
+		};
+		static t_minor const post_subtypes[] = {
+			t_minor("up_left"),
+			t_minor("up_right"),
+			t_minor("down_left"),
+			t_minor("down_right")
+		};
+		static t_major const chain_subtypes[] = {
+			t_major("link", ELEMENTS_OF(link_subtypes), link_subtypes),
+			t_major("post", ELEMENTS_OF(post_subtypes), post_subtypes)
+		};
+
+		return t_adv_object_type_properties(k_adv_object_chain, "chain", ELEMENTS_OF(chain_subtypes), chain_subtypes);
+	}
+
+	t_adv_object_type_properties get_garrison_properties()
+	{
+		static t_major const garrison_subtypes[] = {
+			t_major("left"),
+			t_major("right")
+		};
+
+		return t_adv_object_type_properties(k_adv_object_garrison, "garrison", ELEMENTS_OF(garrison_subtypes),
+		                                    garrison_subtypes);
+	}
+
+	t_adv_object_type_properties get_random_monster_properties()
+	{
+		static t_major const random_monster_subtypes[] = {
+			t_major("level_1"),
+			t_major("level_2"),
+			t_major("level_3"),
+			t_major("level_4")
+		};
+
+		return t_adv_object_type_properties(k_adv_object_random_monster, "random_monster",
+		                                    ELEMENTS_OF(random_monster_subtypes), random_monster_subtypes);
+	}
+
+	t_adv_object_type_properties get_subterranean_gate_properties()
+	{
+		static t_major const subterranean_gate_subtypes[] = {
+			t_major("down"),
+			t_major("up")
+		};
+
+		return t_adv_object_type_properties(k_adv_object_subterranean_gate, "subterranean_gate",
+		                                    ELEMENTS_OF(subterranean_gate_subtypes), subterranean_gate_subtypes);
+	}
+
+	t_adv_object_type_properties get_system_adv_object_properties()
+	{
+		static t_major const system_adv_object_subtypes[] = {
+			t_major("wall")
+		};
+
+		return t_adv_object_type_properties(k_adv_object_system_adv_object, "system_object",
+		                                    ELEMENTS_OF(system_adv_object_subtypes), system_adv_object_subtypes);
+	}
+
+	// By number.
+	class t_properties_array
+	{
+	public:
+		t_properties_array();
+
+		t_adv_object_type_properties const& operator[](int type) const
+		{
+			return m_properties[type];
+		}
+
+	private:
+		t_adv_object_type_properties m_properties[k_adv_object_type_count];
+	};
+
+	t_properties_array const& get_properties_array()
+	{
+		static t_properties_array const array;
+
+		return array;
+	}
+
+	// The table stands in the order of the names; one is out of place, so each row says its number.
+	t_properties_array::t_properties_array()
+	{
+		static t_adv_object_type_properties const all_properties[] = {
+			get_abandoned_mine_properties(),
+			t_adv_object_type_properties(k_adv_object_abbey, "abbey"),
+			t_adv_object_type_properties(k_adv_object_academy, "academy"),
+			t_adv_object_type_properties(k_adv_object_arena, "arena"),
+			get_artifact_properties(),
+			get_artifact_pile_properties(),
+			t_adv_object_type_properties(k_adv_object_blacksmith, "blacksmith"),
+			t_adv_object_type_properties(k_adv_object_blattner_stone, "blattner_stone"),
+			get_border_guard_properties(k_adv_object_border_gate, "border_gate"),
+			get_border_guard_properties(k_adv_object_border_guard, "border_guard"),
+			get_bridge_properties(),
+			t_adv_object_type_properties(k_adv_object_buoy, "buoy"),
+			t_adv_object_type_properties(k_adv_object_campfire, "campfire"),
+			t_adv_object_type_properties(k_adv_object_carryover_hero, "carryover_hero"),
+			t_adv_object_type_properties(k_adv_object_cartographer, "cartographer"),
+			get_chain_properties(),
+			t_adv_object_type_properties(k_adv_object_clover_field, "clover_field"),
+			get_coliseum_properties(),
+			get_conservatory_properties(),
+			t_adv_object_type_properties(k_adv_object_corpse, "corpse"),
+			get_creature_bank_properties(),
+			get_creature_dwelling_properties(),
+			get_decorative_properties(),
+			t_adv_object_type_properties(k_adv_object_deletion_marker, "deletion_marker"),
+			t_adv_object_type_properties(k_adv_object_dolphin_school, "dolphin_school"),
+			t_adv_object_type_properties(k_adv_object_event_trigger, "event_trigger"),
+			get_exhausted_mine_properties(),
+			get_hut_of_the_magi_properties(k_adv_object_eye_of_the_magi, "eye_of_the_magi"),
+			t_adv_object_type_properties(k_adv_object_faerie_ring, "faerie_ring"),
+			get_gateway_properties(k_adv_object_ferry, "ferry"),
+			t_adv_object_type_properties(k_adv_object_flotsam, "flotsam"),
+			get_fountain_properties(),
+			get_garrison_properties(),
+			get_gateway_properties(k_adv_object_gateway, "gateway"),
+			get_hut_of_the_magi_properties(k_adv_object_hut_of_the_magi, "hut_of_the_magi"),
+			t_adv_object_type_properties(k_adv_object_idol_of_fortune, "idol_of_fortune"),
+			t_adv_object_type_properties(k_adv_object_kelp_beds, "kelp_beds"),
+			get_keymaster_tent_properties(),
+			t_adv_object_type_properties(k_adv_object_lighthouse, "lighthouse"),
+			get_magic_gem_properties(),
+			get_mana_recharger_properties(),
+			get_material_pile_properties(),
+			t_adv_object_type_properties(k_adv_object_medicine_wagon, "medicine_wagon"),
+			t_adv_object_type_properties(k_adv_object_mercenary_camp, "mercenary_camp"),
+			get_mine_properties(),
+			get_movement_booster_properties(),
+			t_adv_object_type_properties(k_adv_object_nothing, "nothing"),
+			get_obelisk_properties(),
+			get_obelisk_marker_properties(),
+			t_adv_object_type_properties(k_adv_object_ocean_bottle, "ocean_bottle"),
+			get_random_town_properties(k_adv_object_outpost, "outpost"),
+			t_adv_object_type_properties(k_adv_object_oyster, "oyster"),
+			t_adv_object_type_properties(k_adv_object_pandoras_box, "pandoras_box"),
+			t_adv_object_type_properties(k_adv_object_path_arrow, "path_arrow"),
+			get_pathfinder_properties(),
+			t_adv_object_type_properties(k_adv_object_port, "port"),
+			t_adv_object_type_properties(k_adv_object_prison, "prison"),
+			t_adv_object_type_properties(k_adv_object_quest_gate, "quest_gate"),
+			t_adv_object_type_properties(k_adv_object_quest_guard, "quest_guard"),
+			get_random_artifact_properties(),
+			get_random_creature_dwelling_properties(),
+			t_adv_object_type_properties(k_adv_object_random_conservatory, "random_conservatory"),
+			t_adv_object_type_properties(k_adv_object_random_material_pile, "random_material_pile"),
+			get_random_monster_properties(),
+			t_adv_object_type_properties(k_adv_object_random_potion, "random_potion"),
+			t_adv_object_type_properties(k_adv_object_random_random_monster, "random_random_monster"),
+			get_random_shrine_properties(),
+			t_adv_object_type_properties(k_adv_object_random_staff, "random_staff"),
+			t_adv_object_type_properties(k_adv_object_random_teacher, "random_teacher"),
+			t_adv_object_type_properties(k_adv_object_random_temple, "random_temple"),
+			t_adv_object_type_properties(k_adv_object_random_tome, "random_tome"),
+			get_random_town_properties(k_adv_object_random_town, "random_town"),
+			t_adv_object_type_properties(k_adv_object_random_weekly_material_generator,
+			                             "random_weekly_material_generator"),
+			t_adv_object_type_properties(k_adv_object_rainbow, "rainbow"),
+			t_adv_object_type_properties(k_adv_object_sacred_grove, "sacred_grove"),
+			t_adv_object_type_properties(k_adv_object_sanctuary, "sanctuary"),
+			get_school_properties(),
+			get_seers_hut_properties(),
+			t_adv_object_type_properties(k_adv_object_selection_ring, "selection_ring"),
+			t_adv_object_type_properties(k_adv_object_ship, "ship"),
+			t_adv_object_type_properties(k_adv_object_shipwreck_survivor, "shipwreck_survivor"),
+			t_adv_object_type_properties(k_adv_object_shipyard, "shipyard"),
+			get_shrine_properties(),
+			t_adv_object_type_properties(k_adv_object_sign, "sign"),
+			t_adv_object_type_properties(k_adv_object_sphinx, "sphinx"),
+			get_gateway_properties(k_adv_object_stagecoach, "stagecoach"),
+			get_subterranean_gate_properties(),
+			get_system_adv_object_properties(),
+			t_adv_object_type_properties(k_adv_object_tavern, "tavern"),
+			get_teacher_properties(),
+			get_gateway_properties(k_adv_object_teleporter_entrance, "teleporter_entrance"),
+			get_gateway_properties(k_adv_object_teleporter_exit, "teleporter_exit"),
+			get_temple_properties(),
+			t_adv_object_type_properties(k_adv_object_toll_gate, "toll_gate"),
+			get_tower_properties(),
+			get_town_properties(),
+			t_adv_object_type_properties(k_adv_object_trading_post, "trading_post"),
+			t_adv_object_type_properties(k_adv_object_training_grounds, "training_grounds"),
+			get_treasure_properties(),
+			t_adv_object_type_properties(k_adv_object_tree_of_knowledge, "tree_of_knowledge"),
+			get_vein_properties(),
+			get_victory_flag_properties(),
+			get_weekly_material_generator_properties(),
+			t_adv_object_type_properties(k_adv_object_windmill, "windmill"),
+			t_adv_object_type_properties(k_adv_object_whirlpool, "whirlpool")
+		};
+
+		for (int i = 0; i < ELEMENTS_OF(all_properties); i++)
+			m_properties[all_properties[i].get_type()] = all_properties[i];
+#ifndef NDEBUG
+		for (i = 0; i < k_adv_object_type_count; i++)
+			assert(m_properties[i].get_type() == i);
+#endif
+	}
+}
+
+t_adv_object_major_subtype_properties::t_adv_object_major_subtype_properties(
+	std::string const& keyword, int subtype_count, t_adv_object_minor_subtype_properties const* subtypes)
+	: m_keyword(keyword), m_subtype_count(subtype_count), m_subtypes(subtypes)
+{
+	int i;
+
+	assert(m_subtype_count >= 0);
+	assert(m_subtype_count == 0 || m_subtypes != 0);
+	for (i = 0; i < m_subtype_count; i++)
+		m_subtype_map[m_subtypes[i].get_keyword()] = i;
+}
+
+t_adv_object_type_properties::t_adv_object_type_properties()
+	: m_type(k_adv_object_nothing)
+{
+	m_keyword = "nothing";
+}
+
+t_adv_object_type_properties::t_adv_object_type_properties(t_adv_object_type type, std::string const& keyword,
+                                                           int                                          subtype_count,
+                                                           t_adv_object_major_subtype_properties const* subtypes)
+	: m_keyword(keyword), m_subtype_count(subtype_count), m_subtypes(subtypes), m_type(type)
+{
+	int i;
+
+	assert(m_subtype_count >= 0);
+	assert(m_subtype_count == 0 || m_subtypes != 0);
+	for (i = 0; i < subtype_count; i++)
+		m_subtype_map[subtypes[i].get_keyword()] = i;
+}
+
+int t_adv_object_major_subtype_properties::get_subtype_value(std::string const& keyword) const
+{
+	t_adv_object_subtype_map::const_iterator entry = m_subtype_map.find(keyword);
+
+	if (entry == m_subtype_map.end())
+		return -1;
+	return entry->second;
+}
+
+int t_adv_object_type_properties::get_subtype_value(std::string const& keyword) const
+{
+	t_adv_object_subtype_map::const_iterator entry = m_subtype_map.find(keyword);
+
+	if (entry == m_subtype_map.end())
+		return -1;
+	return entry->second;
+}
+
+t_adv_object_type_properties const& get_adv_object_type_properties(t_adv_object_type type)
+{
+	assert(type >= 0 && type < k_adv_object_type_count);
+
+	static t_properties_array const& properties = get_properties_array();
+
+	return properties[type];
+}
+
+namespace
+{
+	// By keyword, whatever the case of the letters.
+	class t_properties_map : public std::map<std::string, t_adv_object_type, t_string_insensitive_less>
+	{
+	public:
+		t_properties_map();
+	};
+
+	t_properties_map::t_properties_map()
+	{
+		t_properties_array const& properties = get_properties_array();
+
+		for (t_adv_object_type type = t_adv_object_type(0); type < k_adv_object_type_count; enum_incr(type))
+			insert(value_type(properties[type].get_keyword(), type));
+	}
+}
+
+t_adv_object_type get_adv_object_type(std::string const& keyword)
+{
+	static t_properties_map const    map;
+	t_properties_map::const_iterator entry = map.find(keyword);
+
+	if (entry == map.end())
+		return k_adv_object_nothing;
+	return entry->second;
+}
+
+t_qualified_adv_object_type::t_qualified_adv_object_type()
+	: m_type(k_adv_object_nothing), m_major_subtype(0), m_minor_subtype(0)
+{
+}
+
+t_qualified_adv_object_type::t_qualified_adv_object_type(t_adv_object_type type, int major_subtype, int minor_subtype)
+	: m_type(type), m_major_subtype(major_subtype), m_minor_subtype(minor_subtype)
+{
+#ifndef NDEBUG
+	assert(m_type >= 0 && m_type < k_adv_object_type_count);
+
+	t_adv_object_type_properties const& properties = get_adv_object_type_properties(m_type);
+
+	if (properties.has_subtypes())
+	{
+		assert(m_major_subtype >= 0 && m_major_subtype < properties.get_subtype_count());
+
+		t_adv_object_major_subtype_properties const& major_properties
+			= properties.get_subtype_properties(m_major_subtype);
+
+		if (major_properties.has_subtypes())
+			assert(m_minor_subtype >= 0 && m_minor_subtype < major_properties.get_subtype_count());
+		else
+			assert(m_minor_subtype == 0);
+	}
+	else
+		assert(m_major_subtype == 0 && m_minor_subtype == 0);
+#endif
+}
+
+// Never called.
+bool operator>(t_qualified_adv_object_type const& left, t_qualified_adv_object_type const& right)
+{
+	if (left.get() > right.get())
+		return true;
+	if (left.get() < right.get())
+		return false;
+	if (left.major_subtype() > right.major_subtype())
+		return true;
+	if (left.major_subtype() < right.major_subtype())
+		return false;
+	return left.minor_subtype() > right.minor_subtype();
+}
+
+// Never called.
+bool operator<(t_qualified_adv_object_type const& left, t_qualified_adv_object_type const& right)
+{
+	if (left.get() < right.get())
+		return true;
+	if (left.get() > right.get())
+		return false;
+	if (left.major_subtype() < right.major_subtype())
+		return true;
+	if (left.major_subtype() > right.major_subtype())
+		return false;
+	return left.minor_subtype() < right.minor_subtype();
+}
+
+// Never called.
+bool operator>=(t_qualified_adv_object_type const& left, t_qualified_adv_object_type const& right)
+{
+	return left > right || left == right;
+}
+
+// Never called.
+bool operator<=(t_qualified_adv_object_type const& left, t_qualified_adv_object_type const& right)
+{
+	return left < right || left == right;
+}
+
+// Files name a type by its number and its keyword. If they do not fit, the keyword wins, unless
+// there is no such type in just this spelling. The same goes for the subtypes, but there the case
+// of the letters does not matter.
+bool read(std::streambuf& stream, t_qualified_adv_object_type& type)
+{
+	int type_num;
+	int major_subtype;
+	int minor_subtype;
+
+	try
+	{
+		int version = get<unsigned short>(stream);
+
+		if (version < 0 || version > 0)
+			return false;
+
+		std::string type_keyword;
+		std::string major_keyword;
+		std::string minor_keyword;
+
+		type_num = get<unsigned short>(stream);
+		stream >> type_keyword;
+		major_subtype = get<unsigned short>(stream);
+		stream >> major_keyword;
+		minor_subtype = get<unsigned short>(stream);
+		stream >> minor_keyword;
+		if (type_num < 0 || type_num >= k_adv_object_type_count)
+		{
+			type_num = k_adv_object_nothing;
+			major_subtype = 0;
+			minor_subtype = 0;
+		}
+
+		t_adv_object_type_properties const* properties
+			= &get_adv_object_type_properties(t_adv_object_type(type_num));
+
+		if (type_keyword != properties->get_keyword())
+		{
+			t_adv_object_type named_type = get_adv_object_type(type_keyword);
+
+			if (type_keyword == get_adv_object_type_properties(named_type).get_keyword())
+			{
+				type_num = named_type;
+				properties = &get_adv_object_type_properties(named_type);
+			}
+		}
+		if (properties->has_subtypes())
+		{
+			if (major_subtype < 0 || major_subtype >= properties->get_subtype_count())
+			{
+				major_subtype = 0;
+				minor_subtype = 0;
+			}
+
+			t_adv_object_major_subtype_properties const* major_properties
+				= &properties->get_subtype_properties(major_subtype);
+
+			if (major_keyword != major_properties->get_keyword())
+			{
+				int value = properties->get_subtype_value(major_keyword);
+
+				if (value >= 0)
+				{
+					major_subtype = value;
+					major_properties = &properties->get_subtype_properties(major_subtype);
+				}
+			}
+			if (major_properties->has_subtypes())
+			{
+				if (minor_subtype < 0 || minor_subtype >= major_properties->get_subtype_count())
+					minor_subtype = 0;
+
+				t_adv_object_minor_subtype_properties const& minor_properties
+					= major_properties->get_subtype_properties(minor_subtype);
+
+				if (minor_keyword != minor_properties.get_keyword())
+				{
+					int value = major_properties->get_subtype_value(minor_keyword);
+
+					if (value >= 0)
+						minor_subtype = value;
+				}
+			}
+			else
+				minor_subtype = 0;
+		}
+		else
+		{
+			major_subtype = 0;
+			minor_subtype = 0;
+		}
+	}
+	catch (t_streambuf_read_failure const&)
+	{
+		return false;
+	}
+	t_qualified_adv_object_type result(t_adv_object_type(type_num), major_subtype, minor_subtype);
+
+	type = result;
+	return true;
+}
+
+bool write(std::streambuf& stream, t_qualified_adv_object_type const& type)
+{
+	try
+	{
+		put<unsigned short>(stream, 0);
+
+		t_adv_object_type_properties const& properties = get_adv_object_type_properties(type.get());
+		std::string                         type_keyword = properties.get_keyword();
+		std::string                         major_keyword;
+		std::string                         minor_keyword;
+
+		if (properties.has_subtypes())
+		{
+			t_adv_object_major_subtype_properties const& major_properties
+				= properties.get_subtype_properties(type.major_subtype());
+
+			major_keyword = major_properties.get_keyword();
+			if (major_properties.has_subtypes())
+			{
+				t_adv_object_minor_subtype_properties const& minor_properties
+					= major_properties.get_subtype_properties(type.minor_subtype());
+
+				minor_keyword = minor_properties.get_keyword();
+			}
+		}
+		put<unsigned short>(stream, type.get());
+		stream << type_keyword;
+		put<unsigned short>(stream, type.major_subtype());
+		stream << major_keyword;
+		put<unsigned short>(stream, type.minor_subtype());
+		stream << minor_keyword;
+	}
+	catch (t_streambuf_write_failure const&)
+	{
+		return false;
+	}
+	return true;
+}

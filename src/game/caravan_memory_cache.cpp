@@ -1,0 +1,160 @@
+#include "precompiled.h"
+
+#include "caravan_memory_cache.h"
+
+#include "adventure_map.h"
+#include "caravan.h"
+#include "caravan_set.h"
+#include "streambuf_operators.h"
+
+static int const k_version = 0;
+
+t_caravan_memory_cache::t_caravan_memory_cache()
+{
+	m_data = 0;
+}
+
+t_caravan_memory_cache::~t_caravan_memory_cache()
+{
+}
+
+bool t_caravan_memory_cache::update_state(t_caravan* caravan)
+{
+	m_data = new t_memory_buffer_counted(200);
+	if (!caravan->write(*m_data))
+		return false;
+	m_data->compact();
+	m_version = t_caravan::get_caravan_version();
+	return true;
+}
+
+t_counted_ptr<t_memory_buffer_counted> const& t_caravan_memory_cache::get_data_buffer()
+{
+	return m_data;
+}
+
+unsigned short t_caravan_memory_cache::get_version() const
+{
+	return m_version;
+}
+
+inline bool t_caravan_memory_cache::read(std::streambuf& stream)
+{
+	bool has_data = get<bool>(stream);
+
+	if (has_data)
+	{
+		m_data = new t_memory_buffer_counted(200);
+		if (!m_data->read(stream))
+			return false;
+		m_version = get<unsigned short>(stream);
+	}
+	else
+		m_data = 0;
+	return true;
+}
+
+inline bool t_caravan_memory_cache::write(std::streambuf& stream)
+{
+	if (m_data == 0)
+		put<bool>(stream, false);
+	else
+	{
+		put<bool>(stream, true);
+		if (!m_data->write(stream))
+			return false;
+		put(stream, m_version);
+	}
+	return true;
+}
+
+t_caravan_cache_manager::t_caravan_cache_manager()
+{
+}
+
+t_caravan_cache_manager::~t_caravan_cache_manager()
+{
+}
+
+bool t_caravan_cache_manager::attach_caravans_to_their_cache(t_adventure_map* map)
+{
+	t_caravan_set&          caravans = map->get_caravans();
+	t_caravan_set::iterator caravan;
+
+	for (caravan = caravans.begin(); caravan != caravans.end(); caravan++)
+		insert(*caravan);
+	return true;
+}
+
+t_caravan_memory_cache* t_caravan_cache_manager::get_memory_cache(t_caravan* caravan)
+{
+	if (caravan == 0)
+		return 0;
+
+	t_cache_map::iterator cache = m_caches.find(caravan->get_id());
+
+	if (cache == m_caches.end())
+		return 0;
+	return cache->second;
+}
+
+void t_caravan_cache_manager::insert(t_caravan* caravan)
+{
+	unsigned long           id = caravan->get_id();
+	t_cache_map::value_type value(id, new t_caravan_memory_cache);
+	t_caravan_memory_cache* cache = m_caches.insert(value).first->second;
+
+	cache->update_state(caravan);
+}
+
+void t_caravan_cache_manager::remove(t_caravan* caravan)
+{
+	m_caches.erase(caravan->get_id());
+}
+
+void t_caravan_cache_manager::update(t_caravan* caravan)
+{
+	t_caravan_memory_cache* cache = get_memory_cache(caravan);
+
+	if (cache != 0)
+		cache->update_state(caravan);
+	else
+		insert(caravan);
+}
+
+bool t_caravan_cache_manager::read(std::streambuf& stream)
+{
+	if (get<unsigned short>(stream) > k_version)
+		return false;
+
+	unsigned long count = get<unsigned long>(stream);
+
+	while (count != 0)
+	{
+		unsigned long                         id = get<unsigned long>(stream);
+		t_counted_ptr<t_caravan_memory_cache> cache = new t_caravan_memory_cache;
+
+		if (!cache->read(stream))
+			return false;
+
+		t_cache_map::value_type value(id, cache);
+
+		if (!m_caches.insert(value).second)
+			return false;
+		count--;
+	}
+	return true;
+}
+
+bool t_caravan_cache_manager::write(std::streambuf& stream)
+{
+	put<unsigned short>(stream, k_version);
+	put<unsigned long>(stream, m_caches.size());
+	for (t_cache_map::const_iterator cache = m_caches.begin(); cache != m_caches.end(); cache++)
+	{
+		put(stream, cache->first);
+		if (!cache->second->write(stream))
+			return false;
+	}
+	return true;
+}

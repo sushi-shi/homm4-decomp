@@ -1,0 +1,303 @@
+// Rock Growth and Smoke, the two spells that put an obstacle on the battlefield.
+#include "precompiled.h"
+
+#include <list>
+#include <string.h>
+
+#include "attackable_obstacle.h"
+#include "battlefield.h"
+#include "can_cast.h"
+#include "combat_actor.h"
+#include "combat_actor_model_cache.h"
+#include "combat_object_model_cache.h"
+#include "combat_obstacle_placer.h"
+#include "combat_spell_cell_target.h"
+#include "combat_spell_registration.h"
+#include "enum_operators.h"
+#include "external_string.h"
+#include "spell_actor_animation.h"
+
+class t_summon_obstacle : public t_combat_spell_cell_target
+{
+public:
+	t_summon_obstacle(t_battlefield& battlefield, t_spell spell);
+
+	virtual void          execute(t_combat_creature& caster);
+	virtual t_action_list generate_combat_ai_action_list(t_combat_ai& ai);
+	virtual double        get_cancel_weight(t_combat_creature const& target) const;
+
+protected:
+	virtual bool can_cast_here(t_map_point_2d const& cell, std::string* reason) const;
+	virtual int  get_footprint_size() const;
+};
+
+static t_combat_spell_registration<t_summon_obstacle> const k_rock_growth_registration(k_spell_rock_growth);
+
+t_summon_obstacle::t_summon_obstacle(t_battlefield& battlefield, t_spell spell) : t_combat_spell_cell_target(battlefield, spell)
+{
+}
+
+static t_external_string const k_text_too_close("too_close.spells");
+
+bool t_summon_obstacle::can_cast_here(t_map_point_2d const& cell, std::string* reason) const
+{
+	if (!m_battlefield.can_place(cell, get_footprint_size()))
+		return false;
+
+	t_combat_creature_list::iterator iterator;
+	t_combat_creature_list::iterator end;
+
+	iterator = m_battlefield.creatures_begin();
+	end = m_battlefield.creatures_end();
+	for (; iterator != end; iterator++)
+	{
+		if ((*iterator)->get_number() == 0)
+			continue;
+		if (m_caster->is_friendly(**iterator))
+			continue;
+
+		int distance = (*iterator)->get_edge_distance(cell);
+
+		if (distance < 5)
+			break;
+	}
+	if (iterator == end)
+		return true;
+	if (reason != 0)
+		*reason = replace_spell_keywords(k_text_too_close, *m_caster, m_spell, *iterator);
+	return false;
+}
+
+double t_summon_obstacle::get_cancel_weight(t_combat_creature const& target) const
+{
+	return 0.0;
+}
+
+// The most frequent terrain of a square of cells. The square grows until there is
+// an ordinary terrain in it.
+static t_terrain_type get_nearby_terrain(t_battlefield& battlefield, t_map_point_2d position, int size)
+{
+	int            total = 0;
+	t_map_point_2d point;
+	t_map_point_2d end;
+	int            counts[k_basic_terrain_count];
+	t_terrain_type result;
+	t_terrain_type i;
+
+	memset(counts, 0, sizeof(counts));
+	while (total == 0)
+	{
+		int limit;
+
+		point.row = position.row;
+		end.row = position.row + size;
+		limit = battlefield.get_size();
+		if (end.row > limit)
+			end.row = limit;
+		for (; point.row < end.row; point.row++)
+		{
+			point.column = position.column;
+			end.column = position.column + size;
+			limit = battlefield.get_row_end(point.row);
+			if (end.column > limit)
+				end.column = limit;
+			for (; point.column < end.column; point.column++)
+			{
+				t_terrain_type terrain = battlefield.get_cell(point).get_terrain_type();
+
+				if (terrain >= k_basic_terrain_count)
+					continue;
+				counts[terrain]++;
+				total++;
+			}
+		}
+		position.row--;
+		position.column--;
+		size += 2;
+	}
+
+	result = k_terrain_grass;
+	for (i = k_terrain_grass; i < k_basic_terrain_count; enum_incr(i))
+	{
+		if (counts[i] > counts[result])
+			result = i;
+	}
+	return result;
+}
+
+// On dirt no rock has a weight: then nothing happens, and nothing is paid.
+//
+// `!total` is ours, not proven.
+void t_summon_obstacle::execute(t_combat_creature& caster)
+{
+	std::vector<t_combat_header_obstacle_data> const& obstacles = get_obstacle_data();
+	std::list<t_obstacle_weight>                      choices;
+	int                                               total = 0;
+	t_map_point_2d                                    position = m_target_cell - t_map_point_2d(1, 1);
+	t_combat_action_message message(*m_caster, get_action_text(false), k_combat_action_message_priority_2);
+	t_terrain_type          terrain = get_nearby_terrain(m_battlefield, position, get_footprint_size());
+	t_obstacle_weight       choice;
+	t_obstacle_type         type;
+	int                     i;
+
+	for (i = 0; i < obstacles.size(); i++)
+	{
+		choice.data = &obstacles[i];
+		if (!choice.data->model.can_be_summoned())
+			continue;
+
+		type = choice.data->model.get_type();
+		choice.weight = get_weighting(type).terrain[terrain];
+		if (choice.weight <= 0)
+			continue;
+		total += choice.weight;
+		choices.push_back(choice);
+	}
+	if (!total)
+		return;
+
+	// Retail bug: the roll begins at 0, and an obstacle is taken at 0 too. So the first one of the
+	// list comes one time in `total` too often and the last one too seldom: 6 and 4 times in 15 on
+	// grass, where each of the three should have 5. (A last one of weight 1 would never come, but
+	// no table has it: the weights are 5, 10, 20 and 30.)
+	int roll = m_battlefield.get_random()(total, 0, caster.get_creature_id(), k_combat_random_summon_obstacle);
+
+	for (std::list<t_obstacle_weight>::iterator iterator = choices.begin(); iterator != choices.end(); iterator++)
+	{
+		choice = *iterator;
+		roll -= choice.weight;
+		if (roll <= 0)
+			break;
+	}
+
+	std::string                 name = choice.data->name;
+	double                      scale = m_battlefield.get_model_scale();
+	t_combat_object_model_cache model = get_combat_object_model_cache(name, scale);
+	int                         power = m_caster->get_spell_power(m_spell);
+	t_attackable_obstacle*      obstacle = new t_attackable_obstacle(model, power);
+
+	obstacle->place(m_battlefield, position << 4);
+	obstacle->fade_in(m_battlefield, k_opaque_alpha, message);
+	pay_cost();
+	play_sound();
+}
+
+t_combat_spell::t_action_list t_summon_obstacle::generate_combat_ai_action_list(t_combat_ai& ai)
+{
+	return t_action_list();
+}
+
+int t_summon_obstacle::get_footprint_size() const
+{
+	return 3;
+}
+
+namespace
+{
+// A cloud of smoke, which nobody can see through.
+class t_summon_smoke : public t_combat_spell_cell_target
+{
+public:
+	t_summon_smoke(t_battlefield& battlefield, t_spell spell);
+
+	virtual void          execute(t_combat_creature& caster);
+	virtual t_action_list generate_combat_ai_action_list(t_combat_ai& ai);
+	virtual double        get_cancel_weight(t_combat_creature const& target) const;
+
+protected:
+	virtual bool can_cast_here(t_map_point_2d const& cell, std::string* reason) const;
+	virtual int  get_footprint_size() const;
+
+	void impact(t_counted_ptr<t_combat_creature> caster, t_map_point_2d position);
+	void place_smoke();
+
+	t_combat_object_model_cache           m_model_cache;
+	t_cached_ptr<t_compound_object_model> m_model;
+};
+
+t_combat_spell_registration<t_summon_smoke> const k_smoke_registration(k_spell_smoke);
+
+t_summon_smoke::t_summon_smoke(t_battlefield& battlefield, t_spell spell) : t_combat_spell_cell_target(battlefield, spell)
+{
+	m_model_cache = get_combat_object_model_cache("spells.smoke", m_battlefield.get_model_scale());
+	m_model = m_model_cache.get();
+}
+
+double t_summon_smoke::get_cancel_weight(t_combat_creature const& target) const
+{
+	return 0.0;
+}
+
+void t_summon_smoke::execute(t_combat_creature& caster)
+{
+	t_map_point_3d                                                end;
+	t_handler_2<t_counted_ptr<t_combat_creature>, t_map_point_2d> handler;
+	t_map_point_3d                                                start;
+	t_map_point_2d                                                cell;
+	t_combat_action_message message(caster, get_action_text(false), k_combat_action_message_priority_2);
+
+	start = caster.get_spell_origin();
+	cell = start >> 4; // Unused
+	end = m_battlefield.get_cell_center(m_target_cell);
+	handler = bound_handler(*this, &t_summon_smoke::impact);
+	m_battlefield.launch_missile(k_missile_potion, caster, start, end, handler, message);
+	pay_cost();
+}
+
+t_combat_spell::t_action_list t_summon_smoke::generate_combat_ai_action_list(t_combat_ai& ai)
+{
+	return t_action_list();
+}
+
+bool t_summon_smoke::can_cast_here(t_map_point_2d const& cell, std::string* reason) const
+{
+	return !m_battlefield.off_map(get_footprint_size(), cell);
+}
+
+int t_summon_smoke::get_footprint_size() const
+{
+	return m_model->get_footprint_size().row;
+}
+
+void t_summon_smoke::impact(t_counted_ptr<t_combat_creature> caster, t_map_point_2d position)
+{
+	t_counted_ptr<t_combat_actor>          actor;
+	t_cached_ptr<t_combat_actor_model>     model;
+	// Unused.
+	t_map_point_2d                         cell;
+	t_battlefield&                         battlefield = m_battlefield;
+	t_handler                              handler;
+	static t_combat_actor_model_cache_set  models("spells.smoke");
+	t_map_point_2d                         corner;
+	int                                    size = get_footprint_size();
+	int                                    half_size = (size - 1) / 2;
+	t_combat_action_message                message(*caster, get_action_text(false), k_combat_action_message_priority_2);
+	t_counted_ptr<t_spell_actor_animation> animation;
+
+	model = models.get(battlefield.get_model_scale());
+	corner = m_target_cell;
+	corner.row -= half_size;
+	corner.column -= half_size;
+	actor = new t_unsaved_combat_actor(&m_battlefield, model, k_combat_actor_action_cast_spell, k_direction_northeast);
+	if (battlefield.off_map(*actor, corner))
+		return;
+	handler = bound_handler(*this, &t_summon_smoke::place_smoke);
+	battlefield.place_object(actor, corner << 4);
+	animation = new t_spell_actor_animation(m_battlefield, *actor, this, handler);
+	animation->display_action_message(message);
+	actor->set_animation(animation);
+	play_sound();
+}
+
+void t_summon_smoke::place_smoke()
+{
+	t_map_point_2d corner;
+	int            size = get_footprint_size();
+	int            half_size = (size - 1) / 2;
+
+	corner = m_target_cell;
+	corner.row -= half_size;
+	corner.column -= half_size;
+	m_battlefield.place_obstacle(m_model_cache, corner << 4);
+}
+}

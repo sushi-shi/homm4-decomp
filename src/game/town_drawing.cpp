@@ -1,0 +1,116 @@
+#include "precompiled.h"
+#include "town_drawing.h"
+
+#include "elements_of.h"
+#include "screen_point.h"
+
+namespace
+{
+// Pairs: a building and the one that it replaces, with all that that one replaces.
+t_town_building k_replacement_list[] = {
+	k_building_citadel,      k_building_fort,         k_building_castle,       k_building_citadel,
+	k_building_town_hall,    k_building_village_hall, k_building_city_hall,    k_building_town_hall,
+	k_building_mage_guild_2, k_building_mage_guild_1, k_building_mage_guild_3, k_building_mage_guild_2,
+	k_building_mage_guild_4, k_building_mage_guild_3, k_building_mage_guild_5, k_building_mage_guild_4};
+
+unsigned int const k_replacement_count = ELEMENTS_OF(k_replacement_list);
+
+class t_replacement_array
+{
+public:
+	t_replacement_array();
+
+	std::bitset<k_town_building_count> const& operator[](t_town_building building) const
+	{
+		return m_replaced[building];
+	}
+
+private:
+	std::bitset<k_town_building_count> m_replaced[k_town_building_count];
+};
+}
+
+t_replacement_array::t_replacement_array()
+{
+	int i = 0;
+
+	for (i = 0; i < k_town_building_count; i++)
+		m_replaced[i].reset();
+	i = 0;
+	while (i < k_replacement_count)
+	{
+		t_town_building building = k_replacement_list[i++];
+
+		if (i >= k_replacement_count)
+			break;
+		m_replaced[building].set(k_replacement_list[i]);
+		m_replaced[building] |= m_replaced[k_replacement_list[i++]];
+	}
+}
+
+static t_town_building const k_haven_order[] = {
+	k_building_village_hall, k_building_town_hall, k_building_city_hall, k_building_grail, k_building_fort,
+	k_building_citadel, k_building_castle, k_building_caravan, k_building_prison, k_building_dwelling_3,
+	k_building_dwelling_4, k_building_dwelling_5, k_building_dwelling_6, k_building_dwelling_7, k_building_dwelling_8,
+	k_building_blacksmith, k_building_stables, k_building_abbey, k_building_seminary, k_building_mage_guild_1,
+	k_building_mage_guild_2, k_building_mage_guild_3, k_building_mage_guild_4, k_building_mage_guild_5,
+	k_building_library_1, k_building_library_2, k_building_dwelling_1, k_building_dwelling_2, k_building_shipyard,
+	k_building_tavern};
+static t_town_building const k_academy_order[] = {
+	k_building_fort, k_building_citadel, k_building_castle, k_building_village_hall, k_building_town_hall,
+	k_building_city_hall, k_building_grail, k_building_prison, k_building_caravan, k_building_dwelling_7,
+	k_building_dwelling_8, k_building_dwelling_5, k_building_dwelling_6, k_building_dwelling_3, k_building_dwelling_4,
+	k_building_treasury, k_building_blacksmith, k_building_mage_guild_1, k_building_mage_guild_2,
+	k_building_mage_guild_3, k_building_mage_guild_4, k_building_mage_guild_5, k_building_library_1,
+	k_building_library_2, k_building_tavern, k_building_university, k_building_dwelling_1, k_building_dwelling_2,
+	k_building_shipyard};
+static t_town_building const k_necropolis_order[] = {
+	k_building_village_hall, k_building_town_hall, k_building_city_hall, k_building_fort, k_building_citadel,
+	k_building_castle, k_building_caravan, k_building_prison, k_building_grail, k_building_dwelling_3,
+	k_building_dwelling_4, k_building_dwelling_5, k_building_dwelling_6, k_building_dwelling_7, k_building_dwelling_8,
+	k_building_blacksmith, k_building_mage_guild_1, k_building_mage_guild_2, k_building_mage_guild_3,
+	k_building_mage_guild_4, k_building_mage_guild_5, k_building_library_1, k_building_library_2,
+	k_building_dwelling_1, k_building_dwelling_2, k_building_skeleton_transformer, k_building_necromancy_amplifier,
+	k_building_tavern, k_building_shipyard};
+static t_town_building const k_asylum_order[] = {
+	k_building_grail, k_building_village_hall, k_building_town_hall, k_building_city_hall, k_building_fort,
+	k_building_citadel, k_building_castle, k_building_dwelling_3, k_building_dwelling_4, k_building_dwelling_5,
+	k_building_dwelling_6, k_building_dwelling_7, k_building_dwelling_8, k_building_caravan, k_building_prison,
+	k_building_dwelling_2, k_building_training_grounds, k_building_blacksmith, k_building_library_2,
+	k_building_mage_guild_1, k_building_mage_guild_2, k_building_mage_guild_3, k_building_mage_guild_4,
+	k_building_mage_guild_5, k_building_library_1, k_building_academy, k_building_dwelling_1, k_building_tavern,
+	k_building_shipyard, k_building_mana_vortex};
+static t_town_building const k_preserve_order[] = {
+	k_building_village_hall, k_building_town_hall, k_building_city_hall, k_building_fort, k_building_citadel,
+	k_building_castle, k_building_shipyard, k_building_caravan, k_building_prison, k_building_blacksmith,
+	k_building_grail, k_building_rainbow, k_building_dwelling_6, k_building_dwelling_5, k_building_dwelling_8,
+	k_building_dwelling_7, k_building_dwelling_4, k_building_dwelling_3, k_building_mage_guild_1,
+	k_building_mage_guild_2, k_building_mage_guild_3, k_building_mage_guild_4, k_building_mage_guild_5,
+	k_building_library_1, k_building_library_2, k_building_grove, k_building_dwelling_1, k_building_dwelling_2,
+	k_building_tavern, k_building_creature_portal};
+static t_town_building const k_stronghold_order[] = {
+	k_building_grail, k_building_village_hall, k_building_town_hall, k_building_city_hall, k_building_fort,
+	k_building_citadel, k_building_castle, k_building_shipyard, k_building_caravan, k_building_prison,
+	k_building_dwelling_7, k_building_dwelling_8, k_building_dwelling_5, k_building_dwelling_6, k_building_dwelling_3,
+	k_building_dwelling_4, k_building_breeding_pit, k_building_training_grounds, k_building_arena,
+	k_building_dwelling_1, k_building_dwelling_2, k_building_blacksmith, k_building_magic_dampener, k_building_tavern};
+
+static t_town_drawing_order const k_drawing_orders[k_town_type_count] = {
+	{k_haven_order, ELEMENTS_OF(k_haven_order)},
+	{k_academy_order, ELEMENTS_OF(k_academy_order)},
+	{k_necropolis_order, ELEMENTS_OF(k_necropolis_order)},
+	{k_asylum_order, ELEMENTS_OF(k_asylum_order)},
+	{k_preserve_order, ELEMENTS_OF(k_preserve_order)},
+	{k_stronghold_order, ELEMENTS_OF(k_stronghold_order)}};
+
+t_town_drawing_order const& get_drawing_order(t_town_type type)
+{
+	return k_drawing_orders[type];
+}
+
+std::bitset<k_town_building_count> const& get_replaced_buildings(t_town_building building)
+{
+	static t_replacement_array const replacements;
+
+	return replacements[building];
+}

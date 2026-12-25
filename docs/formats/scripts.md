@@ -1,0 +1,112 @@
+# Scripts
+
+[File formats](README.md) | [Maps and campaigns](maps.md) | [Saved games](saved-games.md)
+
+What an event or a quest of a map does. A script is a tree: each part is a word (a text, `uint16` length and letters, whose case does
+not matter), then its arguments, which can be further parts. In front of the tree stands a `uint16` version, 2 in all files of the
+game:
+
+    02 00  03 00 "seq"  02 00            two actions follow
+             0A 00 "take_creature"  ...  their arguments follow the word
+             09 00 "rem_event"
+
+The game makes an object for each part: `t_abstract_script_action::reconstruct_from_map` finds the class of an action by its word,
+and `read_from_map` of the class reads the arguments. The game crashes on a word that it does not know. Saved games hold the same
+trees in another form.
+
+## Words
+
+The numbers are how often a word is used and in how many maps. They leave out the six campaigns of `heroes4.h4r` that
+`updates.h4r` replaces: 176 maps with 70,853 scripts, of which 1,710 in 145 maps do something.
+
+*player*: the owner, the one whose turn it is, the one of the other army, or a color. *hero*, *stack* and *army*: the hero
+with the event, this army, the garrison or the other army; a hero of an army can be any, the strongest or the weakest.
+
+### Actions
+
+| word | arguments | used / maps | what happens |
+| --- | --- | ---: | --- |
+| `seq` | actions | 70,866 / 176 | one after the other |
+| `rem_event` |  | 631 / 94 | the event does not happen again |
+| `if` | condition, action, action | 609 / 97 | the first or the second action |
+| `text` | text, actions | 583 / 103 | shows a text, with the gifts of the actions |
+| `give_creature`, `take_creature` | army, creature, number | 468 / 74, 39 / 20 |  |
+| `inc_exp`, `inc_level` | hero, number | 184 / 6, 106 / 19 | experience, levels |
+| `win`, `lose` | player | 150 / 94, 138 / 60 |  |
+| `set_num`, `set_bool` | variable, number or condition | 144 / 27, 77 / 31 | a variable that was never set is 0 or false |
+| `gosub` | text | 120 / 36 | the triggerable events of this name happen |
+| `detonate` | text | 107 / 43 | removes the objects under the markers of this name |
+| `give_material`, `take_material` | player, amounts | 79 / 30, 57 / 34 |  |
+| `give_artifact`, `rem_artifact` | stack, artifacts | 70 / 45, 35 / 28 |  |
+| `change_owner` | color or nobody | 55 / 21 | of the army or place with the event |
+| `no_op` |  | 50 / 22 | nothing |
+| `rem_this` |  | 33 / 14 | the place that an army visits goes away |
+| `set_vc_text`, `set_lc_text`, `set_v_msg`, `set_l_msg` | player, text | 29 / 14, 16 / 14, 6 / 6, 5 / 5 | words for how to win or lose, and those shown then |
+| `clear_vc_text`, `clear_lc_text`, `clear_v_msg`, `clear_l_msg` | player | 3 / 3, 3 / 3, 0, 0 | take them back |
+| `combat` | army, creatures, action, action | 27 / 17 | the creatures attack the army |
+| `disable_vc`, `enable_vc` | player | 24 / 18, 18 / 8 | whether the last player left, or the owner of all towns, wins; for all players, whoever is named |
+| `build` | building | 16 / 8 | in the town with the event |
+| `inc_morale`, `dec_morale`, `inc_luck`, `dec_luck` | stack, number | 13 / 3, 11 / 3, 1 / 1, 0 |  |
+| `give_skill` | hero, skill, mastery | 8 / 5 |  |
+| `inc_skill` | hero, number, skill | 2 / 2 |  |
+| `inc_damage`, `inc_max_hp`, `inc_max_mana`, `inc_speed` | hero, number, lasting | 7 / 2, 5 / 2, 1 / 1, 0 | the editor calls the first two attack and defense |
+| `dec_damage`, `dec_max_hp`, `dec_max_mana`, `dec_speed` | hero, number, lasting | 0, 0, 0, 1 / 1 |  |
+| `ask` | text, action, action | 2 / 2 | the action for yes or the one for no |
+| `inc_mana`, `dec_mana`, `inc_move`, `inc_pop`, `dec_pop`, `give_spell` |  | 0 | spell points, movement, creatures to hire, a spell |
+
+### Conditions
+
+| word | arguments | used / maps |
+| --- | --- | ---: |
+| `and`, `or`, `not` | conditions | 369 / 78, 72 / 18, 27 / 17 |
+| `==`, `>=`, `>`, `<`, `<=` | numbers | 157 / 32, 152 / 50, 165 / 5, 18 / 4, 8 / 5 |
+| `var`, also a number | variable | 290 / 47 |
+| `true`, `false` |  | 66 / 31, 39 / 18 |
+| `has_hero` | army, name | 192 / 53 |
+| `is_dead`, `is_imprisoned` | name of a hero | 40 / 16, 48 / 15 |
+| `has_artifact` | player or stack, artifact | 120 / 49 |
+| `is_color` | player, color | 149 / 38 |
+| `is_eliminated`, `is_human`, `is_computer` | player | 119 / 33, 53 / 15, 11 / 9 |
+| `owns_town`, `owns_hero` | player, name | 76 / 27, 18 / 14 |
+| `is_alignment` | player, kind of town | 2 / 1 |
+| `has_alignment` | army, kind of town | 0 |
+| `give_skill?` | hero, skill, mastery | 0 |
+
+### Numbers
+
+| word | arguments | used / maps |
+| --- | --- | ---: |
+| `lit` | `int32` | 581 / 66 |
+| `materials` | player, material | 96 / 34 |
+| `exp_level`, `mastery` | hero; hero, skill | 79 / 6, 7 / 2 |
+| `+`, `-`, `%`, `*`, `/`, `neg` | numbers | 64 / 20, 18 / 4, 1 / 1, 0, 0, 0 |
+| `rand` | two numbers | 58 / 3 |
+| `creatures`, `total_creatures`, `total_heroes` | army, creature; army; army | 57 / 25, 10 / 7, 7 / 7 |
+| `day`, `dow`, `week`, `wom`, `month` |  | 47 / 12, 41 / 3, 17 / 1, 0, 6 / 3 |
+| `player` | player | 12 / 6 |
+
+## What the game does otherwise than the words say
+
+- `combat` goes on with its second action, "if defeated" in the editor, whoever wins: `t_script_combat::do_action` always returns false. 17 of
+  the 27 have something in the first one. For two Pandora's boxes, one in the Chaos campaign and one in "The Ultimate Mug of
+  Ale", that is the treasure, which nobody ever gets. Three maps have the victory in the second one, as if their
+  makers had known.
+- `player` is 0 for everybody. Quests that want the player who killed a monster take anyone after that: their
+  variable is -1 from the first day on, and 0 when the monster is dead.
+- `disable_vc` and `enable_vc` write one switch of the map, whichever player they name.
+- `/` and `%` give the number behind them, or 1 where the true result is 0; `neg` gives 1 for 0 and 0 for all others. The only use, `dow % 2 == 0`, is therefore never true.
+
+All of these are the same in the first release, in 2.2 and in Complete 3.0, by the instructions of the three programs. What
+players notice of them is in [Errors, cut features and hidden things](../bugs.md).
+
+## What can never run
+
+- 12 placed events whose name no place on the map has, and 7 names of places without an event. Nine of the events are
+  pages of the story: four in three maps of the Order campaign, one in the last map of Nature, and two each in
+  "Thunderflash Mountains" and "Final Showdown" of The Gathering Storm.
+- 46 triggerable events that no `gosub` calls: 24 in the two contest maps "Black Jack" and "Who First", and ten texts for
+  winning and losing in "Last Man Standing" of Winds of War.
+- 9 `gosub` to a name that no event has, 8 of them in "The Middle"; 2 `detonate` without a marker.
+- 7 variables that are set and never read; one, `Phoenix` in "Internal Conflict", that is read and never set, so its staff is
+  never given.
+- 27 quests whose condition is `false`: 18 do nothing, some of them empty houses; the other 9 use only the script of the visit.

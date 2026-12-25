@@ -1,0 +1,15 @@
+// A part of the chain on both sides of a border guard; it goes when the guard goes.
+#ifndef ADV_CHAIN_LINK_H
+#define ADV_CHAIN_LINK_H
+
+#include <string>
+
+#include "stationary_adventure_object.h"
+
+class t_adv_chain_link : public t_stationary_adventure_object
+{
+public:
+	t_adv_chain_link(std::string const& model_name);
+};
+
+#endif

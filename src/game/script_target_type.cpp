@@ -1,0 +1,118 @@
+// Which targets the editor of maps offers to a script.
+#include "precompiled.h"
+
+#include "script_target_type.h"
+
+// Never called.
+bool is_valid(t_script_context context, t_script_stack_target target)
+{
+	static bool const k_valid[k_script_context_count][k_script_stack_target_count] =
+	{
+		{ true, true, false, false }, // hero
+		{ true, true, false, true }, // hero and enemy
+		{ false, false, true, false }, // town
+		{ false, false, true, true }, // town and enemy
+		{ false, true, true, false }, // town and visitor
+		{ false, true, false, false }, // adv object
+		{ false, false, false, false }, // global
+		{ false, true, false, false }, // visitor 7
+		{ false, true, false, false }, // visitor 8
+		{ false, true, false, false }, // visitor 9
+		{ false, true, false, false }, // army
+		{ false, true, false, true }, // army and enemy
+		{ false, false, false, false }, // owned object
+		{ false, false, true, false }, // garrison
+		{ false, false, true, true }, // garrison and enemy
+		{ false, true, true, false }, // garrison and visitor
+	};
+
+	assert(context >= 0 && context < k_script_context_count);
+	assert(target >= 0 && target < k_script_stack_target_count);
+	return k_valid[context][target];
+}
+
+// Never called.
+bool is_valid(t_script_context context, t_script_hero_target target)
+{
+	static bool const k_valid[k_script_context_count][k_script_hero_target_count] =
+	{
+		{ true, true, false, false, true, false, false, true, false, false }, // hero
+		{ true, true, false, true, true, false, true, true, false, true }, // hero and enemy
+		{ false, false, true, false, false, true, false, false, true, false }, // town
+		{ false, false, true, true, false, true, true, false, true, true }, // town and enemy
+		{ false, true, true, false, true, true, false, true, true, false }, // town and visitor
+		{ false, true, false, false, true, false, false, true, false, false }, // adv object
+		{ false, false, false, false, false, false, false, false, false, false }, // global
+		{ false, true, false, false, true, false, false, true, false, false }, // visitor 7
+		{ false, true, false, false, true, false, false, true, false, false }, // visitor 8
+		{ false, true, false, false, true, false, false, true, false, false }, // visitor 9
+		{ false, true, false, false, true, false, false, true, false, false }, // army
+		{ false, true, false, true, true, false, true, true, false, true }, // army and enemy
+		{ false, false, false, false, false, false, false, false, false, false }, // owned object
+		{ false, false, true, false, false, true, false, false, true, false }, // garrison
+		{ false, false, true, true, false, true, true, false, true, true }, // garrison and enemy
+		{ false, true, true, false, true, true, false, true, true, false }, // garrison and visitor
+	};
+
+	assert(context >= 0 && context < k_script_context_count);
+	assert(target >= 0 && target < k_script_hero_target_count);
+	return k_valid[context][target];
+}
+
+// Never called.
+bool is_valid(t_script_context context, t_script_army_target target)
+{
+	static bool const k_valid[k_script_context_count][k_script_stack_target_count] =
+	{
+		{ true, false, false }, // hero
+		{ true, false, true }, // hero and enemy
+		{ false, true, false }, // town
+		{ false, true, true }, // town and enemy
+		{ true, true, false }, // town and visitor
+		{ true, false, false }, // adv object
+		{ false, false, false }, // global
+		{ true, false, false }, // visitor 7
+		{ true, false, false }, // visitor 8
+		{ true, false, false }, // visitor 9
+		{ true, false, false }, // army
+		{ true, false, true }, // army and enemy
+		{ false, false, false }, // owned object
+		{ false, true, false }, // garrison
+		{ false, true, true }, // garrison and enemy
+		{ true, true, false }, // garrison and visitor
+	};
+
+	assert(context >= 0 && context < k_script_context_count);
+	assert(target >= 0 && target < k_script_army_target_count);
+	return k_valid[context][target];
+}
+
+// Never called.
+bool is_valid(t_script_context context, t_script_player_target target)
+{
+	static bool const k_valid[k_script_context_count][k_script_player_target_first_color] =
+	{
+		{ true, false, false }, // hero
+		{ true, false, true }, // hero and enemy
+		{ true, false, false }, // town
+		{ true, false, true }, // town and enemy
+		{ true, false, false }, // town and visitor
+		{ false, true, false }, // adv object
+		{ false, true, false }, // global
+		{ false, true, false }, // visitor 7
+		{ false, true, false }, // visitor 8
+		{ false, true, false }, // visitor 9
+		{ true, false, false }, // army
+		{ true, false, true }, // army and enemy
+		{ true, true, false }, // owned object
+		{ true, false, false }, // garrison
+		{ true, false, true }, // garrison and enemy
+		{ true, false, false }, // garrison and visitor
+	};
+
+	assert(context >= 0 && context < k_script_context_count);
+	assert(target >= 0 && target < k_script_player_target_count);
+	if (target >= k_script_player_target_first_color)
+		return true;
+	return k_valid[context][target];
+}

@@ -1,0 +1,130 @@
+#include "precompiled.h"
+
+#include "split_creatures_dialog.h"
+
+#include "bitmap_group_cache.h"
+#include "bitmap_layer_window.h"
+#include "button.h"
+#include "button_cache.h"
+#include "combat_model_window.h"
+#include "creature_traits.h"
+#include "external_string.h"
+#include "format_string.h"
+#include "interface_help.h"
+#include "main_window.h"
+#include "replace_keywords.h"
+#include "scrollbar.h"
+#include "standard_fonts.h"
+#include "text_window.h"
+
+static t_bitmap_group_cache const k_bitmaps("dialog.split_creatures");
+static t_external_string const k_text_title("split_creatures.dialog");
+
+t_split_creatures_dialog::t_split_creatures_dialog(t_creature_type type, int source_count, int dest_count,
+                                                   t_adventure_frame* frame, int source_minimum, int dest_minimum)
+	: t_dialog_box(0), t_adventure_frame_listener(frame)
+{
+	m_type = type;
+	m_dest_count = dest_count;
+	m_total = source_count + dest_count;
+	m_dest_minimum = dest_minimum;
+	m_dest_maximum = m_total - source_minimum;
+	m_can_be_interrupted = false;
+	if (m_dest_maximum < m_dest_minimum)
+		m_dest_maximum = m_dest_minimum;
+	m_bitmaps = k_bitmaps.get();
+	if (m_dest_count < m_dest_minimum)
+		m_dest_count = m_dest_minimum;
+	else if (m_dest_count > m_dest_maximum)
+		m_dest_count = m_dest_maximum;
+
+	t_screen_rect          rect;
+	t_bitmap_layer const*  layer = m_bitmaps->find("background");
+	// the parent keeps it
+	t_bitmap_layer_window* background = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this);
+	std::string            text;
+
+	text = replace_keywords(k_text_title, "%creatures", get_traits(type).plural_name);
+	add_text(text, "title");
+
+	t_combat_model_window* model_window; // the parent keeps each of them
+
+	rect = m_bitmaps->find("left_box")->get_rect();
+	model_window = new t_combat_model_window(rect, this, type);
+	rect = m_bitmaps->find("right_box")->get_rect();
+	model_window = new t_combat_model_window(rect, this, type);
+	m_source_text = add_text(format_string("%i", m_total - m_dest_count), "source_number");
+	m_dest_text = add_text(format_string("%i", m_dest_count), "dest_number");
+
+	layer = m_bitmaps->find("scrollbar");
+	rect = layer->get_rect();
+	m_scrollbar = new t_scrollbar(rect.top_left(), rect.width(), this, m_dest_minimum, m_dest_maximum, false);
+	m_scrollbar->set_position(m_dest_count);
+	m_scrollbar->set_page_size((m_dest_maximum - m_dest_minimum + 4) / 5);
+	m_scrollbar->set_handler(bound_handler(*this, &t_split_creatures_dialog::slider_change));
+
+	t_help_block const& help = get_help_block("shared");
+	t_button*           button;
+
+	layer = m_bitmaps->find("ok_button");
+	button = new t_button(g_ok_button.get(), layer->get_rect().top_left(), this, "");
+	set_help(button, help, "ok");
+	add_close_button(button, 1);
+
+	layer = m_bitmaps->find("cancel_button");
+	button = new t_button(g_cancel_button.get(), layer->get_rect().top_left(), this, "");
+	set_help(button, help, "cancel");
+	add_close_button(button, 0);
+
+	// The dialog opens above the mouse, but inside of its parent.
+	t_window*      parent = get_parent();
+	t_screen_rect  frame_rect = m_bitmaps->find("frame")->get_rect();
+	t_screen_point position = get_mouse_position(parent);
+
+	position.y -= frame_rect.height();
+	position.x -= frame_rect.width() / 2;
+	if (position.x < 0)
+		position.x = 0;
+	if (position.x + frame_rect.width() > parent->get_width())
+		position.x = parent->get_width() - frame_rect.width();
+	if (position.y < 0)
+		position.y = 0;
+	if (position.y + frame_rect.height() > parent->get_height())
+		position.y = parent->get_height() - frame_rect.height();
+	frame_rect += position - frame_rect.top_left();
+	init(frame_rect);
+}
+
+t_text_window* t_split_creatures_dialog::add_text(std::string const& text, std::string const& layer_name)
+{
+	t_screen_rect         rect;
+	t_cached_ptr<t_font>  font;
+	t_bitmap_layer const* layer = m_bitmaps->find(layer_name);
+
+	rect = layer->get_rect();
+	font = get_font(rect.height());
+
+	t_text_window* window = new t_text_window(font, rect, this, text, t_pixel_24(0, 0, 0));
+
+	window->set_center_horizontal();
+	window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
+	return window;
+}
+
+void t_split_creatures_dialog::slider_change(t_scrollbar* scrollbar, int position)
+{
+	if (m_dest_count == position)
+		return;
+	m_dest_count = position;
+	m_source_text->set_text(format_string("%i", m_total - m_dest_count));
+	m_dest_text->set_text(format_string("%i", m_dest_count));
+}
+
+void t_split_creatures_dialog::close_dialog()
+{
+	if (is_open() && m_can_be_interrupted)
+	{
+		m_modal_result = 0;
+		close();
+	}
+}

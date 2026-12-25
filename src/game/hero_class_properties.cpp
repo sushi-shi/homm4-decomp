@@ -1,0 +1,475 @@
+#include "precompiled.h"
+
+#include "hero_class_properties.h"
+
+#include <algorithm>
+#include <stdlib.h>
+#include <string.h>
+
+#include "alignment_relationship.h"
+#include "elements_of.h"
+#include "enum_map.h"
+#include "enum_operators.h"
+#include "external_string.h"
+#include "pointer_cache.h"
+#include "skill_properties.h"
+#include "table.h"
+
+namespace
+{
+	int const k_max_class_skills = 5;
+	int const k_max_default_level = 40;
+
+	struct t_class_data
+	{
+		t_hero_class hero_class;
+		char const*  keyword;
+		t_town_type  alignment;
+		t_skill_type skills[k_max_class_skills]; // up to k_skill_none
+	};
+
+	struct t_class_properties
+	{
+		t_class_properties()
+		{
+		}
+		t_class_properties(t_class_data const& data);
+
+		t_town_type          alignment;
+		char const*          keyword;
+		std::vector<t_skill> skills;
+		std::string          name;
+		std::string          description;
+	};
+
+	class t_hero_class_keyword_list : public std::vector<t_char_ptr_pair>
+	{
+	public:
+		t_hero_class_keyword_list();
+	};
+
+	class t_skill_weight_table
+	{
+	public:
+		t_skill_weight_table();
+
+		int get_weight(t_hero_class hero_class, t_skill_type skill) const
+		{
+			return m_weights[hero_class][skill];
+		}
+
+	private:
+		int m_weights[k_hero_class_count][k_skill_type_count];
+	};
+
+	t_class_data const k_class_data[] =
+	{
+		{ k_hero_class_knight, "knight", k_town_life, { k_skill_tactics, k_skill_defense, k_skill_none } },
+		{ k_hero_class_priest, "priest", k_town_life, { k_skill_life, k_skill_healing, k_skill_none } },
+		{ k_hero_class_lord, "lord", k_town_order, { k_skill_nobility, k_skill_estates, k_skill_none } },
+		{ k_hero_class_mage, "mage", k_town_order, { k_skill_order, k_skill_enchantment, k_skill_none } },
+		{ k_hero_class_death_knight, "death_knight", k_town_death, { k_skill_tactics, k_skill_offense, k_skill_none } },
+		{ k_hero_class_necromancer, "necromancer", k_town_death, { k_skill_death, k_skill_black, k_skill_none } },
+		{ k_hero_class_thief, "thief", k_town_chaos, { k_skill_scouting, k_skill_stealth, k_skill_none } },
+		{ k_hero_class_sorcerer, "sorcerer", k_town_chaos, { k_skill_chaos, k_skill_conjuration, k_skill_none } },
+		{ k_hero_class_archer, "archer", k_town_nature, { k_skill_toughness, k_skill_archery, k_skill_none } },
+		{ k_hero_class_druid, "druid", k_town_nature, { k_skill_nature, k_skill_herbalism, k_skill_none } },
+		{ k_hero_class_barbarian, "barbarian", k_town_might, { k_skill_toughness, k_skill_combat, k_skill_resistance, k_skill_none } },
+		{ k_hero_class_general, "general", k_town_neutral, { k_skill_tactics, k_skill_toughness, k_skill_none } },
+		{ k_hero_class_field_marshal, "field_marshal", k_town_neutral, { k_skill_tactics, k_skill_scouting, k_skill_none } },
+		{ k_hero_class_lord_commander, "lord_commander", k_town_neutral, { k_skill_tactics, k_skill_nobility, k_skill_none } },
+		{ k_hero_class_crusader, "crusader", k_town_life, { k_skill_tactics, k_skill_life, k_skill_none } },
+		{ k_hero_class_illusionist, "illusionist", k_town_order, { k_skill_tactics, k_skill_order, k_skill_none } },
+		{ k_hero_class_reaver, "reaver", k_town_death, { k_skill_tactics, k_skill_death, k_skill_none } },
+		{ k_hero_class_pyromancer, "pyromancer", k_town_chaos, { k_skill_tactics, k_skill_chaos, k_skill_none } },
+		{ k_hero_class_warden, "warden", k_town_nature, { k_skill_tactics, k_skill_nature, k_skill_none } },
+		{ k_hero_class_ranger, "ranger", k_town_neutral, { k_skill_toughness, k_skill_scouting, k_skill_none } },
+		{ k_hero_class_warlord, "warlord", k_town_neutral, { k_skill_toughness, k_skill_nobility, k_skill_none } },
+		{ k_hero_class_paladin, "paladin", k_town_life, { k_skill_toughness, k_skill_life, k_skill_none } },
+		{ k_hero_class_battle_mage, "battle_mage", k_town_order, { k_skill_toughness, k_skill_order, k_skill_none } },
+		{ k_hero_class_assassin, "assassin", k_town_death, { k_skill_toughness, k_skill_death, k_skill_none } },
+		{ k_hero_class_fireguard, "fireguard", k_town_chaos, { k_skill_toughness, k_skill_chaos, k_skill_none } },
+		{ k_hero_class_green_knight, "green_knight", k_town_nature, { k_skill_toughness, k_skill_nature, k_skill_none } },
+		{ k_hero_class_guildmaster, "guildmaster", k_town_neutral, { k_skill_scouting, k_skill_nobility, k_skill_none } },
+		{ k_hero_class_prophet, "prophet", k_town_life, { k_skill_scouting, k_skill_life, k_skill_none } },
+		{ k_hero_class_seer, "seer", k_town_order, { k_skill_scouting, k_skill_order, k_skill_none } },
+		{ k_hero_class_ninja, "ninja", k_town_death, { k_skill_scouting, k_skill_death, k_skill_none } },
+		{ k_hero_class_fire_diviner, "fire_diviner", k_town_chaos, { k_skill_scouting, k_skill_chaos, k_skill_none } },
+		{ k_hero_class_bard, "bard", k_town_nature, { k_skill_scouting, k_skill_nature, k_skill_none } },
+		{ k_hero_class_cardinal, "cardinal", k_town_life, { k_skill_nobility, k_skill_life, k_skill_none } },
+		{ k_hero_class_wizard_king, "wizard_king", k_town_order, { k_skill_nobility, k_skill_order, k_skill_none } },
+		{ k_hero_class_dark_lord, "dark_lord", k_town_death, { k_skill_nobility, k_skill_death, k_skill_none } },
+		{ k_hero_class_witch_king, "witch_king", k_town_chaos, { k_skill_nobility, k_skill_chaos, k_skill_none } },
+		{ k_hero_class_beast_lord, "beast_lord", k_town_nature, { k_skill_nobility, k_skill_nature, k_skill_none } },
+		{ k_hero_class_monk, "monk", k_town_life, { k_skill_life, k_skill_order, k_skill_none } },
+		{ k_hero_class_dark_priest, "dark_priest", k_town_death, { k_skill_life, k_skill_death, k_skill_none } },
+		{ k_hero_class_heretic, "heretic", k_town_chaos, { k_skill_life, k_skill_chaos, k_skill_none } },
+		{ k_hero_class_summoner, "summoner", k_town_nature, { k_skill_life, k_skill_nature, k_skill_none } },
+		{ k_hero_class_shadow_mage, "shadow_mage", k_town_death, { k_skill_order, k_skill_death, k_skill_none } },
+		{ k_hero_class_wizard, "wizard", k_town_order, { k_skill_order, k_skill_chaos, k_skill_none } },
+		{ k_hero_class_enchanter, "enchanter", k_town_order, { k_skill_order, k_skill_nature, k_skill_none } },
+		{ k_hero_class_lich, "lich", k_town_chaos, { k_skill_death, k_skill_chaos, k_skill_none } },
+		{ k_hero_class_demonologist, "demonologist", k_town_death, { k_skill_death, k_skill_nature, k_skill_none } },
+		{ k_hero_class_warlock, "warlock", k_town_chaos, { k_skill_chaos, k_skill_nature, k_skill_none } },
+		{ k_hero_class_archmage, "archmage", k_town_neutral, { k_skill_life, k_skill_order, k_skill_death, k_skill_chaos, k_skill_nature } },
+	};
+
+	// What the levels of a class with that many primary skills are worth less.
+	int const k_skill_count_penalty[k_max_class_skills] = { 0, 1, 3, 3, 3 };
+
+	// The druid is in the list twice.
+	t_hero_class const k_spellcasters[] =
+	{
+		k_hero_class_priest,
+		k_hero_class_mage,
+		k_hero_class_necromancer,
+		k_hero_class_sorcerer,
+		k_hero_class_druid,
+		k_hero_class_prophet,
+		k_hero_class_cardinal,
+		k_hero_class_monk,
+		k_hero_class_illusionist,
+		k_hero_class_battle_mage,
+		k_hero_class_seer,
+		k_hero_class_wizard_king,
+		k_hero_class_wizard,
+		k_hero_class_enchanter,
+		k_hero_class_dark_priest,
+		k_hero_class_shadow_mage,
+		k_hero_class_demonologist,
+		k_hero_class_pyromancer,
+		k_hero_class_fire_diviner,
+		k_hero_class_witch_king,
+		k_hero_class_heretic,
+		k_hero_class_lich,
+		k_hero_class_warlock,
+		k_hero_class_summoner,
+		k_hero_class_druid,
+		k_hero_class_archmage
+	};
+
+	char const* const k_sex_keyword[2] = { "female", "male" };
+
+	char const* const k_magic_keyword[2] = { "might", "magic" };
+}
+
+static t_enum_map<t_hero_class> const& get_map();
+static void                            set_data();
+
+namespace
+{
+	// Unused.
+	char const* k_class_name[k_hero_class_count];
+
+	t_class_properties k_class_properties[k_hero_class_count];
+}
+
+t_class_properties::t_class_properties(t_class_data const& data)
+	: name(t_external_string(data.keyword)), description(t_external_string(std::string("description_") + data.keyword))
+{
+	t_skill skill;
+
+	alignment = data.alignment;
+	keyword = data.keyword;
+	for (unsigned int i = 0; i < ELEMENTS_OF(data.skills); i++)
+	{
+		if (data.skills[i] == k_skill_none)
+			break;
+		skill.type = data.skills[i];
+		skill.mastery = k_mastery_basic;
+		skills.push_back(skill);
+	}
+}
+
+t_hero_class_keyword_list::t_hero_class_keyword_list()
+{
+	t_char_ptr_pair pair;
+
+	reserve(k_hero_class_count);
+	for (unsigned int i = 0; i < ELEMENTS_OF(k_class_data); i++)
+	{
+		pair.value = k_class_data[i].hero_class;
+		pair.name = k_class_data[i].keyword;
+		push_back(pair);
+	}
+}
+
+t_hero_class get_hero_class(std::string const& keyword)
+{
+	return get_map()[keyword];
+}
+
+static t_hero_class_keyword_list const& get_keyword_list()
+{
+	static t_hero_class_keyword_list s_keywords;
+
+	return s_keywords;
+}
+
+static t_enum_map<t_hero_class> const& get_map()
+{
+	static t_enum_map<t_hero_class> s_map(
+		get_keyword_list().begin(), get_keyword_list().end(), k_hero_class_count, k_hero_class_none);
+
+	return s_map;
+}
+
+t_skill_weight_table::t_skill_weight_table()
+{
+	t_pointer_cache<t_table>  cache("skill_weights");
+	t_cached_ptr<t_table>     table = cache.get();
+	std::vector<t_skill_type> columns;
+	t_table::iterator         row = table->begin();
+	t_skill_type              skill;
+	unsigned int              i;
+
+	memset(m_weights, 0, sizeof(m_weights));
+	assert(row->size() > 1);
+	columns.reserve(row->size() - 1);
+	for (i = 1; i < row->size(); i++)
+	{
+		skill = get_skill_type((*row)[i]);
+		columns.push_back(skill);
+	}
+	for (row++; row != table->end(); row++)
+	{
+		t_hero_class hero_class = get_hero_class((*row)[0]);
+
+		if (hero_class == k_hero_class_none)
+			continue;
+		for (i = 1; i < row->size() && i < columns.size() + 1; i++)
+		{
+			skill = columns[i - 1];
+			if (skill == k_skill_none)
+				continue;
+			m_weights[hero_class][columns[i - 1]] = atoi((*row)[i].c_str());
+		}
+	}
+}
+
+void get_hero_hiring_cost(t_town_type alignment, int* const costs)
+{
+	t_hero_class i;
+
+	set_data();
+	if (alignment == k_town_none)
+	{
+		for (i = t_hero_class(0); i < k_hero_class_basic_count; enum_incr(i))
+			costs[i] = 2000;
+		return;
+	}
+	if (alignment == k_town_might)
+	{
+		for (i = t_hero_class(0); i < k_hero_class_basic_count; enum_incr(i))
+		{
+			if (is_spellcaster(i))
+				costs[i] = 0;
+			else
+				costs[i] = 2500;
+		}
+		costs[k_hero_class_barbarian] = 1500;
+		return;
+	}
+	for (i = t_hero_class(0); i < k_hero_class_basic_count; enum_incr(i))
+	{
+		t_town_type class_alignment = k_class_properties[i].alignment;
+
+		switch (get_alignment_relationship(alignment, class_alignment))
+		{
+		case k_alignment_same:
+			costs[i] = 1500;
+			break;
+		case k_alignment_adjacent:
+			costs[i] = 2000;
+			break;
+		case k_alignment_might:
+			costs[i] = 0;
+			break;
+		case k_alignment_opposed:
+			costs[i] = 0;
+			break;
+		}
+	}
+}
+
+static void set_data()
+{
+	static bool s_data_set = false;
+
+	if (s_data_set)
+		return;
+	s_data_set = true;
+	for (unsigned int i = 0; i < ELEMENTS_OF(k_class_data); i++)
+	{
+		t_class_data const& data = k_class_data[i];
+
+		k_class_properties[data.hero_class] = data;
+	}
+}
+
+t_town_type get_alignment(t_hero_class hero_class)
+{
+	assert(hero_class >= 0);
+	set_data();
+	return k_class_properties[hero_class].alignment;
+}
+
+std::vector<t_skill> const& get_starting_skills(t_hero_class hero_class)
+{
+	set_data();
+	return k_class_properties[hero_class].skills;
+}
+
+std::string get_class_name(t_hero_class hero_class)
+{
+	set_data();
+	return k_class_properties[hero_class].name;
+}
+
+std::string get_keyword(t_hero_class hero_class)
+{
+	set_data();
+	return k_class_properties[hero_class].keyword;
+}
+
+std::string get_class_description(t_hero_class hero_class)
+{
+	set_data();
+	return k_class_properties[hero_class].description;
+}
+
+int get_skill_weight(t_hero_class hero_class, t_skill_type skill)
+{
+	static t_skill_weight_table s_weights;
+
+	return s_weights.get_weight(hero_class, skill);
+}
+
+int get_class_weight(t_hero_class hero_class, std::vector<t_skill> const& skills)
+{
+	set_data();
+
+	t_class_properties const& properties = k_class_properties[hero_class];
+	int                       levels[k_primary_skill_count];
+	int                       weight = 0;
+	int                       count = 0;
+	unsigned int              i;
+
+	memset(levels, 0, sizeof(levels));
+	for (i = 0; i < skills.size(); i++)
+		levels[get_primary_skill(skills[i].type)] += skills[i].mastery + 1;
+	for (i = 0; i < properties.skills.size(); i++)
+	{
+		t_skill_type skill = properties.skills[i].type;
+
+		if (skill < k_primary_skill_count)
+		{
+			count++;
+			weight += levels[skill];
+		}
+	}
+	return weight - k_skill_count_penalty[count - 1];
+}
+
+t_hero_class get_best_class(std::vector<t_skill> const& skills)
+{
+	set_data();
+
+	int          levels[k_primary_skill_count];
+	int          best_weight = 0;
+	t_hero_class best_class = k_hero_class_none;
+	unsigned int i;
+
+	memset(levels, 0, sizeof(levels));
+	for (i = 0; i < skills.size(); i++)
+		levels[get_primary_skill(skills[i].type)] += skills[i].mastery + 1;
+	for (t_hero_class j = t_hero_class(0); j < k_hero_class_count; enum_incr(j))
+	{
+		t_class_properties const& properties = k_class_properties[j];
+		int                       weight = 0;
+		int                       count = 0;
+
+		for (i = 0; i < properties.skills.size(); i++)
+		{
+			t_skill_type skill = properties.skills[i].type;
+
+			if (skill < k_primary_skill_count)
+			{
+				count++;
+				weight += levels[skill];
+			}
+		}
+		weight -= k_skill_count_penalty[count - 1];
+		if (weight >= best_weight)
+		{
+			best_weight = weight;
+			best_class = j;
+		}
+	}
+	return best_class;
+}
+
+bool is_spellcaster(t_hero_class hero_class)
+{
+	static bool s_is_spellcaster[k_hero_class_count];
+	static bool s_is_spellcaster_set = false;
+
+	if (!s_is_spellcaster_set)
+	{
+		s_is_spellcaster_set = true;
+		memset(s_is_spellcaster, 0, sizeof(s_is_spellcaster));
+		for (unsigned int i = 0; i < ELEMENTS_OF(k_spellcasters); i++)
+			s_is_spellcaster[k_spellcasters[i]] = true;
+	}
+	return s_is_spellcaster[hero_class];
+}
+
+std::string get_type_keyword(t_town_type alignment, bool is_male, bool is_magic)
+{
+	std::string result;
+
+	result += k_town_keyword[alignment];
+	result += '_';
+	result += k_magic_keyword[is_magic];
+	result += '_';
+	result += k_sex_keyword[is_male];
+	return result;
+}
+
+std::string get_combat_type_keyword(t_town_type alignment, t_hero_combat_model_type type, bool is_male)
+{
+	static char const* k_model_keyword[k_hero_model_count] = { "fighter", "archer", "mage" };
+
+	std::string result;
+
+	result = "hero.";
+	result += k_town_keyword[alignment];
+	result += "_";
+	result += k_model_keyword[type];
+	result += "_";
+	result += k_sex_keyword[is_male];
+	return result;
+}
+
+int compute_default_experience_level(t_hero_class hero_class, std::vector<t_skill> const& skills)
+{
+	assert(hero_class >= 0 && hero_class < k_hero_class_count);
+
+	int                                  level = 1;
+	std::vector<t_skill>::const_iterator end = skills.end();
+	std::vector<t_skill>::const_iterator ptr = skills.begin();
+
+	for (; ptr != end; ptr++)
+		level += ptr->mastery + 1;
+
+	std::vector<t_skill> const& starting_skills = get_starting_skills(hero_class);
+
+	end = starting_skills.end();
+	ptr = starting_skills.begin();
+	for (; ptr != end; ptr++)
+		level -= ptr->mastery + 1;
+	assert(level > 0);
+	if (level > k_max_default_level)
+		return k_max_default_level;
+	return level;
+}

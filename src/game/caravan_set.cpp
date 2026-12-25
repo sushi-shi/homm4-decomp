@@ -1,0 +1,116 @@
+#include "precompiled.h"
+#include "caravan_set.h"
+
+#include "town.h"
+
+namespace
+{
+	enum t_compare
+	{
+		k_less = -1,
+		k_equal,
+		k_greater
+	};
+
+	inline t_compare compare_arrivals(t_counted_ptr<t_caravan> const& left, t_counted_ptr<t_caravan> const& right)
+	{
+		int left_day = left->get_arrival_day();
+		int right_day = right->get_arrival_day();
+
+		if (left_day < right_day)
+			return k_less;
+		if (left_day > right_day)
+			return k_greater;
+		return k_equal;
+	}
+
+	inline t_compare compare_players(t_counted_ptr<t_caravan> const& left, t_counted_ptr<t_caravan> const& right)
+	{
+		int left_player = left->get_owner_number();
+		int right_player = right->get_owner_number();
+
+		if (left_player < right_player)
+			return k_less;
+		if (left_player > right_player)
+			return k_greater;
+		return k_equal;
+	}
+
+	inline t_compare compare_objects(t_adventure_object const* left, t_adventure_object const* right)
+	{
+		if (left == 0)
+		{
+			if (right == 0)
+				return k_equal;
+			return k_less;
+		}
+		if (right == 0)
+			return k_greater;
+
+		std::string left_name = left->get_name();
+		std::string right_name = right->get_name();
+
+		if (left_name < right_name)
+			return k_less;
+		if (left_name > right_name)
+			return k_greater;
+		if (left > right)
+			return k_less;
+		if (left < right)
+			return k_greater;
+		return k_equal;
+	}
+
+	inline t_compare compare_destinations(t_counted_ptr<t_caravan> const& left, t_counted_ptr<t_caravan> const& right)
+	{
+		return compare_objects(left->get_destination(), right->get_destination());
+	}
+
+	inline t_compare compare_origins(t_counted_ptr<t_caravan> const& left, t_counted_ptr<t_caravan> const& right)
+	{
+		std::string left_name = left->get_origin_name();
+		std::string right_name = right->get_origin_name();
+
+		if (left_name < right_name)
+			return k_less;
+		else if (left_name > right_name)
+			return k_greater;
+		else
+			return k_equal;
+	}
+}
+
+bool t_caravan_sorting_predicate::operator()(t_counted_ptr<t_caravan> const& left,
+                                             t_counted_ptr<t_caravan> const& right) const
+{
+	t_compare result = compare_destinations(left, right);
+
+	if (result == k_less)
+		return true;
+	if (result == k_greater)
+		return false;
+	result = compare_players(left, right);
+	if (result == k_less)
+		return true;
+	if (result == k_greater)
+		return false;
+	result = compare_arrivals(left, right);
+	if (result == k_less)
+		return true;
+	if (result == k_greater)
+		return false;
+	if (compare_origins(left, right) == k_less)
+		return true;
+	return false;
+}
+
+// The caravan that stands before all others to the town.
+t_caravan_set::iterator t_caravan_set::get_lower_bound_of_destination(t_town* town)
+{
+	return lower_bound(new t_caravan(town->get_map(), -1, 0, town, -1));
+}
+
+t_caravan_set::const_iterator t_caravan_set::get_lower_bound_of_destination(t_town* town) const
+{
+	return lower_bound(new t_caravan(town->get_map(), -1, 0, town, -1));
+}

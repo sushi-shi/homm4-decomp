@@ -1,0 +1,82 @@
+#include "precompiled.h"
+
+#include "abstract_resource_cache.h"
+
+#include "resource_directory.h"
+
+int t_abstract_cache_base::get_load_cost()
+{
+	return 0;
+}
+
+t_abstract_resource_cache_base::t_abstract_resource_cache_base(std::string const& name)
+	: m_name(name), m_is_valid(true)
+{
+	m_data_size = 0;
+}
+
+std::string t_abstract_resource_cache_base::get_name()
+{
+	find_resource(0);
+	return m_name;
+}
+
+bool t_abstract_resource_cache_base::find_resource(t_resource_directory* directory)
+{
+	if (!m_is_valid)
+		return false;
+	if (m_file == 0)
+	{
+		std::string name = get_prefix();
+
+		name += '.';
+		name += m_name;
+		name += ".h4d";
+		m_name = name;
+
+		t_resource_entry const* entry;
+
+		if (directory != 0)
+			entry = ::find_resource(name, *directory);
+		else
+			entry = ::find_resource(name);
+		if (entry == 0)
+		{
+			m_is_valid = false;
+			return false;
+		}
+		m_offset = entry->m_offset;
+		m_file = entry->m_file;
+		m_data_size = entry->m_uncompressed_size;
+		m_name = entry->m_name;
+	}
+	return true;
+}
+
+int t_abstract_resource_cache_base::get_size()
+{
+	find_resource(0);
+	return m_data_size;
+}
+
+bool t_abstract_resource_cache_base::create(t_progress_handler* handler)
+{
+	if (!find_resource(0))
+		return false;
+
+	t_shared_ptr<std::streambuf> stream = m_file->get_stream(m_offset);
+
+	if (stream == 0)
+	{
+		m_is_valid = false;
+		return false;
+	}
+	if (!read(*stream, handler))
+	{
+		release_memory();
+		m_is_valid = false;
+		return false;
+	}
+	check_memory();
+	return true;
+}

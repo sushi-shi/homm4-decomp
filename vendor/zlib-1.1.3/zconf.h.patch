@@ -1,0 +1,11 @@
+--- a/zconf.h
++++ b/zconf.h
+@@ -197,7 +197,7 @@
+ #endif
+ 
+ #ifndef ZEXPORT
+-#  define ZEXPORT
++#  define ZEXPORT __fastcall
+ #endif
+ #ifndef ZEXPORTVA
+ #  define ZEXPORTVA

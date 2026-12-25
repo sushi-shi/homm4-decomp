@@ -1,0 +1,39 @@
+# Written by `homm4 clean` on the branch decomp-complete-3.0; changes made here are lost.
+# The parts of heroes4.exe that the exact build cuts out, since neither their source nor their library is free: SmartHeap
+# (haw32m) and one function of Miles (mss32). tools/retail_inputs.py makes the objects. start: relative to the image.
+library	object	name	flags	start	size
+mss32	mss32_1	.text	0x60500020	0x4d9860	32
+haw32m	haw32m_1	.data	0xc0300040	0x688f44	52
+haw32m	haw32m_2	.text	0x60500020	0x4d98a0	32
+haw32m	haw32m_3	.text	0x60500020	0x4d98c0	112
+haw32m	haw32m_3	.data	0xc0400040	0x688f78	72
+haw32m	haw32m_3	.bss	0xc0400080	0x6d3098	4
+haw32m	haw32m_4	.text	0x60500020	0x4d9930	6816
+haw32m	haw32m_4	.data	0xc0400040	0x688fc0	40
+haw32m	haw32m_4	.bss	0xc0300080	0x6d309c	12
+haw32m	haw32m_5	.text	0x60500020	0x4db3d0	2176
+haw32m	haw32m_6	.text	0x60500020	0x4dbc50	336
+haw32m	haw32m_7	.text	0x60500020	0x4dbda0	48
+haw32m	haw32m_8	.text	0x60500020	0x4dbdd0	256
+haw32m	haw32m_8	.bss	0xc0400080	0x6d30a8	36
+haw32m	haw32m_9	.text	0x60500020	0x4dbed0	32
+haw32m	haw32m_10	.text	0x60500020	0x4dbef0	16
+haw32m	haw32m_11	.text	0x60500020	0x4dbf00	112
+haw32m	haw32m_11	.bss	0xc0300080	0x6d30cc	4
+haw32m	haw32m_12	.text	0x60500020	0x4dbf70	4832
+haw32m	haw32m_12	.rdata	0x40400040	0x599600	48
+haw32m	haw32m_12	.data	0xc0400040	0x688fe8	44
+haw32m	haw32m_12	.bss	0xc0400080	0x6d30d0	60
+haw32m	haw32m_13	.text	0x60500020	0x4dd250	2336
+haw32m	haw32m_13	.data	0xc0300040	0x689014	240
+haw32m	haw32m_13	.bss	0xc0300080	0x6d310c	8
+haw32m	haw32m_14	.text	0x60500020	0x4ddb70	1136
+haw32m	haw32m_14	.rdata	0x40400040	0x599630	80
+haw32m	haw32m_14	.data	0xc0300040	0x689104	612
+haw32m	haw32m_15	.text	0x60500020	0x4ddfe0	4544
+haw32m	haw32m_15	.data	0xc0400040	0x689368	44
+haw32m	haw32m_15	.bss	0xc0300080	0x6d3114	12
+haw32m	haw32m_16	.text	0x60500020	0x4df1a0	64
+haw32m	haw32m_17	.text	0x60500020	0x4df1e0	1344
+haw32m	haw32m_18	.text	0x60500020	0x4df720	144
+haw32m	haw32m_18	.rdata	0x40400040	0x599680	20

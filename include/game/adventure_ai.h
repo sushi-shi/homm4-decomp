@@ -1,0 +1,298 @@
+// The computer player on the adventure map. Its one object belongs to the map and plays for all
+// computer players in turn.
+#ifndef ADVENTURE_AI_H
+#define ADVENTURE_AI_H
+
+#include <fstream>
+#include <list>
+#include <map>
+#include <memory>
+#include <vector>
+
+#include "adv_map_point.h"
+#include "adventure_path.h"
+#include "adventure_path_finder.h"
+#include "counted_ptr.h"
+#include "creature_array.h"
+#include "danger_map.h"
+#include "int_array.h"
+#include "material_array.h"
+#include "spell.h"
+#include "town_building.h"
+#include "town_type.h"
+
+class t_adv_dwelling;
+class t_adventure_ai;
+class t_adventure_frame;
+class t_adventure_map;
+class t_adventure_object;
+class t_adventure_tile;
+class t_ai_army_data_cache;
+class t_ai_army_mover;
+class t_army;
+class t_creature_stack;
+class t_player;
+class t_progress_handler;
+class t_town;
+class t_town_list;
+
+struct t_compare_creature_array_pair
+{
+	bool operator()(std::pair<t_creature_array const*, t_creature_array const*> const& left,
+	                std::pair<t_creature_array const*, t_creature_array const*> const& right) const
+	{
+		// Retail bug: this is the order of the two objects, not that of the armies, so a
+		// pair is never found again.
+		if (&left.first < &right.first)
+			return true;
+		if (&left.first > &right.first)
+			return false;
+		return &left.second < &right.second;
+	}
+};
+
+// What the computer player has worked out about armies and stacks.
+class t_adv_ai_data_cache
+{
+public:
+	t_adv_ai_data_cache();
+
+	float                                 get_ai_value(t_creature_array const* army);
+	float                                 get_ai_value(t_creature_stack const* stack);
+	float                                 get_ai_value(t_town const* town);
+	int                                   get_alignment_modifier(t_creature_array const* army, t_town_type alignment);
+	t_int_array<k_town_type_count> const& get_alignment_modifiers(t_creature_array const* army);
+	// The places that the army can attack in its next turn.
+	std::list<t_adv_map_point> const& get_danger_points(t_adventure_map* map, t_creature_array* army);
+	// The places near the object.
+	std::list<t_adv_map_point> const& get_value_points(t_adventure_map* map, t_adventure_object const* object, t_player* player);
+	void                              reset_ai_value(t_creature_array const* army);
+	void                              reset_ai_value(t_creature_stack const* stack);
+	void                              reset_ai_value(t_town const* town);
+	void                              reset_army();
+	void                              reset_danger();
+	void                              reset_player();
+	float                             value_lost_in_combat(t_creature_array const& attacker, t_creature_array const& defender,
+	                                                       bool at_attacker);
+	float                             value_of_combat(t_creature_array const& attacker, t_creature_array const& defender);
+	float value_of_creature_swap(t_adventure_ai const& ai, t_creature_array const& left, t_creature_array const& right);
+
+private:
+	struct t_distance_point
+	{
+		int unknown_0; // Unused
+		int unknown_4; // Unused
+	};
+
+	// Nothing puts one into the map any more.
+	struct t_distance_map_info
+	{
+		std::vector<t_distance_point> points;
+		t_adv_map_point               position;
+		int                           unknown_20; // Unused
+	};
+
+	typedef std::pair<t_creature_array const*, t_creature_array const*>                     t_creature_array_pair;
+	typedef std::map<t_creature_array_pair, float, t_compare_creature_array_pair>           t_pair_value_map;
+
+	std::map<t_creature_array const*, t_int_array<k_town_type_count> > m_alignment_modifiers;
+	std::map<t_creature_array const*, float>                           m_army_values;
+	t_pair_value_map                                                   m_combat_values;
+	t_pair_value_map                                                   m_combat_losses;
+	std::map<t_creature_array const*, std::list<t_adv_map_point> >     m_danger_points;
+	std::map<t_creature_array const*, t_distance_map_info>             m_distance_maps;
+	std::map<t_creature_stack const*, float>                           m_stack_values;
+	t_pair_value_map                                                   m_swap_values;
+	std::map<t_town const*, float>                                     m_town_values;
+	std::map<t_adventure_object const*, std::list<t_adv_map_point> >   m_value_points;
+};
+
+class t_adventure_ai
+{
+public:
+	t_adventure_ai(t_adventure_map& map);
+	~t_adventure_ai();
+
+	t_army*                     get_army(); // the current one; a garrison marches out of its town for it
+	t_adv_ai_data_cache&        get_cache() const
+	{
+		return m_cache;
+	}
+	int                         get_buildable_mage_guild_level() const;
+	t_adventure_path const&     get_current_path() const; // of the army that it moves
+	void                        set_current_path(t_adventure_path const& path);
+	std::vector<t_spell> const& get_damage_spells() const;
+	int                         get_hero_count() const;
+	float                       get_land_coverage() const;  // the part of the map that is land
+	float                       get_rough_coverage() const; // the part of the map where an army moves slowly
+	t_material_array const&     get_boat_cost() const
+	{
+		return m_ship_cost;
+	}
+	float                       get_ship_construction_barrier() const;
+	t_material_array const&     get_ship_cost() const;
+	int                         get_spell_immunity_levels() const;
+	bool                        consider_alternate_destinations(bool clear_paths); // while an army moves
+	void                        do_neutral_player();
+	void                        do_turn(t_adventure_frame* frame);
+	void                        halt_movement();
+	bool                        ignore_pathing_danger() const;
+	bool                        impending_defeat() const;
+	bool                        moving_last_army() const
+	{
+		return m_moving_last_army;
+	}
+	bool                        read(std::streambuf& stream, int version);
+	void                        reset_danger();
+	void                        start_game();
+	void                        visit_town(t_town& town, t_creature_array& army);
+	bool                        write(std::streambuf& stream) const;
+	float                       scale_for_aggression(t_player const* player, t_player const* victim) const; // 0 for an ally
+	float                       scale_for_combat_aggression(t_player const* attacker, t_player const* defender) const;
+
+protected:
+	enum t_wander_target
+	{
+		k_wander_nowhere,
+		k_wander_free_cell,
+		k_wander_enemy
+	};
+
+	void            apply_trim(int step, int last_step, t_adv_map_point const& destination);
+	void            attempt_move(t_adv_map_point const& destination, bool can_change);
+	void            build_danger_map();
+	void            build_damage_spell_list();
+	void            calculate_land_coverage();
+	void            calculate_spell_immunity_levels();
+	void            calculate_threat();
+	int             calculate_value_of_alt_location(t_adv_map_point const& point, float& value);
+	float           calculate_value_of_location(t_adv_map_point const& point);
+	bool            can_create_army() const;
+	bool            choose_alternate_destination(t_adv_map_point& destination, float& value);
+	bool            choose_destination(int movement, t_adv_map_point& destination, float& value);
+	void            clear_danger_map();
+	void            clear_shipyards();
+	void            clear_value_map();
+	void            consider_army_creation();
+	void            consider_building_options();
+	void            consider_caravans();
+	void            consider_dwelling_caravan(t_counted_ptr<t_adv_dwelling> dwelling, t_town_list& towns);
+	void            consider_town_caravans(t_town_list& towns);
+	void            convert_town_values_to_scaling_factors(int count, std::vector<float>& values);
+	void            count_assets();
+	void            end_turn();
+	void            find_potential_destinations(std::vector<t_adv_map_point>& destinations, int movement, bool keep_values);
+	bool            get_next_army(); // the weakest that can still move
+	void            get_point_indices(t_adv_map_point const& point, int& danger_index, int& value_index); // for the two maps
+	float           get_product_value(t_town* town, t_town_building building);
+	void            apply_value_of_building_prerequisites(t_town* town, float* values);
+	void            log_path(int trimmed_step);
+	void            mark_army_on_danger_map(t_creature_array* army, bool count_bounty);
+	void            mark_object_on_value_map(t_adventure_object const& object, float value);
+	void            mark_shipyards();
+	void            move_current_army();
+	void            process_garrisoned_army();
+	void            process_guarding_army(t_army& army);
+	void            process_wandering_army(t_army& army);
+	void            reinforce_threatened_town(t_counted_ptr<t_town> town);
+	void            reinforce_threatened_towns();
+	t_wander_target select_wandering_destination(t_army& army, int direction, int movement, bool only_enemies,
+	                                             bool any_direction, int& new_direction);
+	void            set_current_army(t_creature_array* army, bool build_map);
+	bool            skip_danger_validation(t_creature_array* army) const;
+	void            start_turn();
+	void            trim_path(t_adv_map_point const& destination);
+
+private:
+	t_adv_map_point                   m_alternate_destination;
+	int                               m_army_count; // armies and garrisons
+	int                               m_level_count;
+	int                               m_map_size;
+	t_material_array                  m_ship_cost;
+	int                               m_buildable_mage_guild_level; // Never read
+	bool                              m_bounties_are_counted; // on the map of the danger, in this turn
+	t_creature_array*                 m_army;            // that is moved now
+	t_counted_ptr<t_adventure_object> m_army_object;     // keeps it alive
+	t_ai_army_data_cache*             m_army_data;
+	float                             m_current_danger;  // where the army stands
+	bool                              m_is_in_danger;
+	int                               m_position_index;  // in the danger map
+	t_adv_map_point                   m_position;
+	float                             m_army_value;
+	int                               m_team;
+	t_adventure_path                  m_path;
+	t_player*                         m_player;
+	std::vector<t_spell>              m_damage_spells;
+	t_counted_ptr<t_danger_map>       m_danger_map;
+	mutable t_adv_ai_data_cache       m_cache;
+	std::vector<t_adv_map_point>      m_alternate_destinations;
+	std::vector<t_adv_map_point>      m_urgent_destinations; // whoever goes there does not mind the danger
+	bool                              m_has_explored;
+	bool                              m_has_alternate_destination;
+	int                               m_hero_count;
+	float                             m_land_coverage;
+	int                               m_unknown_168; // Never read: -1, and 0 after the first look at the caravans
+	t_creature_array*                 m_last_army;
+	std::ofstream                     m_log;
+	std::ofstream                     m_unknown_1fc; // Unused: a file for output that nobody opens
+	bool                              m_is_logging;
+	t_adventure_map&                  m_map;
+	int                               m_cell_count;
+	std::list<t_adventure_tile*>      m_shipyard_tiles; // where the player can put a new ship
+	t_counted_ptr<t_ai_army_mover>    m_mover;
+	int                               m_move_number;
+	bool                              m_moving_last_army;
+	t_creature_array*                 m_threat; // to the town of the current garrison
+	t_adventure_path_finder           m_path_finder;
+	t_progress_handler*               m_progress_handler;
+	float                             m_rough_coverage;
+	bool                              m_has_single_threat;
+	int                               m_spell_immunity_levels;
+	int                               m_ship_cost_value;
+	bool                              m_town_is_threatened;
+	std::vector<float>                m_value_map; // by get_map_index()
+};
+
+// An army that only the computer thinks of: it is of a player, but does not stand on the map.
+class t_ai_army : public t_creature_array
+{
+public:
+	t_ai_army(t_adventure_map* map, t_player* player);
+
+	virtual t_adventure_ai const* get_ai() const;
+	virtual t_adventure_map*      get_map() const;
+	virtual int                   get_owner_number() const;
+
+private:
+	t_adventure_map* m_map;
+	t_player*        m_player;
+};
+
+// The place of a cell in the maps of the computer player, such as t_danger_map.
+int get_map_index(t_adventure_map& map, t_adv_map_point const& point);
+// The computer player tries changes on a copy.
+std::auto_ptr<t_creature_array> ai_copy_of_creature_array(t_creature_array const& army); // with the same stacks
+std::auto_ptr<t_creature_array> ai_deep_copy_of_creature_array(t_creature_array const& army);
+std::auto_ptr<t_creature_array> ai_deep_copy_of_creature_array_minus_hero(t_creature_array const& army); // with the same heroes
+// Gives the best creatures to one of the two armies; true if anything has changed.
+// is_left_stronger tells that it was the left one. With destroy_empty an army that has no
+// creatures left is destroyed.
+bool  shuffle_armies(t_adventure_ai const& ai, t_creature_array& left, t_creature_array& right, bool& is_left_stronger,
+                     bool destroy_empty);
+// Moves creatures and artifacts into the first army.
+void  reinforce_army(t_adventure_ai const& ai, t_creature_array& army, t_creature_array& other);
+// Hires what the town has.
+void  supplement_army(t_town& town, t_creature_array& army, t_creature_array& other);
+// Whether the army wins against the others one after the other. The value is the
+// part of it that it loses.
+bool  survives_combat_series(t_creature_array* army, std::list<t_creature_array*>* enemies, float& value);
+// What the first army gains if it takes the best creatures of the second one and of those
+// that the town has for hire.
+float value_of_reinforcement(t_town const* town, t_creature_array const& army, t_creature_array const& other);
+float value_of_combat(t_creature_array const* attacker, t_creature_array const* defender);
+float value_lost_in_combat(t_creature_array const* attacker, t_creature_array const* defender, bool at_attacker);
+
+// Asks the other players to pass the computer to this one.
+void request_player(t_adventure_map& map, t_player const* player, bool always);
+
+#endif

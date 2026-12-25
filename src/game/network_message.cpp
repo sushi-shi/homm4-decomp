@@ -1,0 +1,30 @@
+#include "precompiled.h"
+
+#include "network_message.h"
+
+#include "streambuf_operators.h"
+
+t_network_message::t_network_message(void const* data, int size)
+{
+	sputn(static_cast<char const*>(data), size);
+}
+
+t_network_message::t_network_message(int type)
+{
+	put<int>(*this, type);
+}
+
+int t_network_message::get_type()
+{
+	return get<int>(*this);
+}
+
+unsigned long t_network_message::get_sender_id() const
+{
+	return m_sender_id;
+}
+
+void t_network_message::set_sender_id(unsigned long sender_id)
+{
+	m_sender_id = sender_id;
+}

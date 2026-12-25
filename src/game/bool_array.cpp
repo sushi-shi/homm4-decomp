@@ -1,0 +1,23 @@
+#include "precompiled.h"
+
+#include "bool_array.h"
+
+#include "streambuf_operators.h"
+
+bool t_bool_array::read(std::streambuf& stream)
+{
+	int count = get<unsigned short>(stream);
+
+	resize(count);
+	if (count > 0)
+		::read(stream, begin(), count);
+	return true;
+}
+
+bool t_bool_array::write(std::streambuf& stream) const
+{
+	put<unsigned short>(stream, size());
+	if (size() > 0)
+		::write(stream, begin(), size());
+	return true;
+}

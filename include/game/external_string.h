@@ -1,0 +1,70 @@
+// A text of the game. It starts as the name of the text, and the table of the texts replaces the
+// name when it is first used.
+#ifndef EXTERNAL_STRING_H
+#define EXTERNAL_STRING_H
+
+#include <string>
+
+#ifdef _DEBUG
+#include <list>
+
+#include "shared_ptr.h"
+#endif
+
+class t_string_table;
+
+class t_external_string
+{
+public:
+	t_external_string(std::string const& name);
+#ifdef _DEBUG
+	~t_external_string();
+
+	// Loads the texts of the whole program and returns how many of them no table has.
+	static int load_all();
+#endif
+
+	static void add_table(t_string_table const& table);
+
+	char const* c_str() const
+	{
+		return get().c_str();
+	}
+	std::string const& get() const
+	{
+		if (!m_is_loaded)
+			const_cast<t_external_string*>(this)->load_string();
+		return m_text;
+	}
+	// False if no table has the text.
+	bool is_found() const
+	{
+		if (!m_is_loaded)
+			const_cast<t_external_string*>(this)->load_string();
+		return m_is_found;
+	}
+	operator std::string const&() const
+	{
+		return get();
+	}
+
+private:
+#ifdef _DEBUG
+	typedef std::list<t_external_string*> t_list;
+
+	static t_shared_ptr<t_list> get_list();
+#endif
+	void load_string();
+
+	std::string m_text;
+	bool        m_is_loaded;
+	bool        m_is_found;
+#ifdef _DEBUG
+	t_shared_ptr<t_list> m_list; // shared: it lives as long as a text does
+#endif
+};
+
+extern t_external_string const k_text_open_failure;
+extern t_external_string const k_text_read_failed;
+
+#endif

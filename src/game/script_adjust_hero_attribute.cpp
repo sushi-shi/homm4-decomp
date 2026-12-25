@@ -1,0 +1,125 @@
+#include "precompiled.h"
+
+#include "script_adjust_hero_attribute.h"
+
+#include "basic_dialog.h"
+#include "hero.h"
+#include "script_action_execution_context.h"
+#include "streambuf_operators.h"
+
+namespace
+{
+	class t_adjust_attribute_execution_context : public t_script_action_execution_context
+	{
+	public:
+		t_adjust_attribute_execution_context(bool changed)
+			: m_changed(changed)
+		{
+		}
+
+		bool get_changed() const
+		{
+			return m_changed;
+		}
+
+	private:
+		bool m_changed;
+	};
+}
+
+bool t_script_adjust_hero_attribute::read_from_map(std::streambuf& stream, int version)
+{
+	if (!t_script_hero_adjustment_action<unsigned short>::read_from_map(stream, version))
+		return false;
+	m_adjustment *= m_sign;
+	m_permanent = get<unsigned char>(stream) != 0;
+	return true;
+}
+
+// Retail bug: a saved game has the adjustment a second time, as one byte, and that one counts. So
+// what is more than 127 or less than -128 comes back wrong.
+bool t_script_adjust_hero_attribute::read(std::streambuf& stream, int version)
+{
+	if (!t_script_hero_adjustment_action<unsigned short>::read(stream, version))
+		return false;
+	m_adjustment = get<signed char>(stream);
+	m_permanent = get<bool>(stream);
+	return true;
+}
+
+bool t_script_adjust_hero_attribute::write(std::streambuf& stream) const
+{
+	if (!t_script_hero_adjustment_action<unsigned short>::write(stream))
+		return false;
+	put<signed char>(stream, m_adjustment);
+	put(stream, m_permanent);
+	return true;
+}
+
+void t_script_adjust_hero_attribute::make_adjustment(t_adventure_map* map, t_hero* hero,
+                                                     t_counted_ptr<t_script_action_execution_context>& execution) const
+{
+	execution = new t_adjust_attribute_execution_context(hero != 0);
+	if (hero == 0)
+		return;
+	if (m_permanent)
+		hero->add_bonus(m_attribute, get_adjustment());
+	else
+		hero->add_temp_bonus(m_attribute, get_adjustment());
+}
+
+void t_script_hero_increase_defense::add_icons(t_basic_dialog* dialog, t_counted_ptr<t_script_action_execution_context> execution) const
+{
+	t_adjust_attribute_execution_context const* context = dynamic_cast<t_adjust_attribute_execution_context const*>(execution.get());
+
+	if (context != 0 && context->get_changed())
+		dialog->add_defense(get_adjustment());
+}
+
+void t_script_hero_decrease_defense::add_icons(t_basic_dialog* dialog, t_counted_ptr<t_script_action_execution_context> execution) const
+{
+	t_adjust_attribute_execution_context const* context = dynamic_cast<t_adjust_attribute_execution_context const*>(execution.get());
+
+	if (context != 0 && context->get_changed())
+		dialog->add_defense(get_adjustment());
+}
+
+void t_script_hero_increase_speed::add_icons(t_basic_dialog* dialog, t_counted_ptr<t_script_action_execution_context> execution) const
+{
+	t_adjust_attribute_execution_context const* context = dynamic_cast<t_adjust_attribute_execution_context const*>(execution.get());
+
+	if (context != 0 && context->get_changed())
+		dialog->add_speed(get_adjustment());
+}
+
+void t_script_hero_decrease_speed::add_icons(t_basic_dialog* dialog, t_counted_ptr<t_script_action_execution_context> execution) const
+{
+	t_adjust_attribute_execution_context const* context = dynamic_cast<t_adjust_attribute_execution_context const*>(execution.get());
+
+	if (context != 0 && context->get_changed())
+		dialog->add_speed(get_adjustment());
+}
+
+void t_script_hero_increase_max_spell_points::add_icons(t_basic_dialog* dialog, t_counted_ptr<t_script_action_execution_context> execution) const
+{
+	t_adjust_attribute_execution_context const* context = dynamic_cast<t_adjust_attribute_execution_context const*>(execution.get());
+
+	if (context != 0 && context->get_changed())
+		dialog->add_spell_points(get_adjustment());
+}
+
+void t_script_hero_decrease_max_spell_points::add_icons(t_basic_dialog* dialog, t_counted_ptr<t_script_action_execution_context> execution) const
+{
+	t_adjust_attribute_execution_context const* context = dynamic_cast<t_adjust_attribute_execution_context const*>(execution.get());
+
+	if (context != 0 && context->get_changed())
+		dialog->add_spell_points(get_adjustment());
+}
+
+void t_script_adjust_hero_attack::add_icons(t_basic_dialog* dialog, t_counted_ptr<t_script_action_execution_context> execution) const
+{
+	t_adjust_attribute_execution_context const* context = dynamic_cast<t_adjust_attribute_execution_context const*>(execution.get());
+
+	if (context != 0 && context->get_changed())
+		dialog->add_attack(get_adjustment());
+}

@@ -1,0 +1,14 @@
+#include "precompiled.h"
+
+#include "scrollbar_bitmaps.h"
+
+t_scrollbar_bitmaps::t_scrollbar_bitmaps(t_bitmap_group_24 const& group)
+	: t_bitmap_group(group)
+{
+	m_background = find("background");
+	m_thumb = find("thumb");
+	m_up_pressed = find("up_pressed");
+	m_up_released = find("up_released");
+	m_down_pressed = find("down_pressed");
+	m_down_released = find("down_released");
+}

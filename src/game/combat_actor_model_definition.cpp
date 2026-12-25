@@ -1,0 +1,185 @@
+#include "precompiled.h"
+
+#include "combat_actor_model_definition.h"
+
+#include "battlefield_size.h"
+#include "enum_operators.h"
+#include "resource_traits.h"
+#include "screen_point.h"
+#include "streambuf_operators.h"
+
+char const t_resource_traits<t_combat_actor_model_definition>::prefix[] = "combat_actor";
+char const t_resource_traits<t_combat_actor_model_definition>::extension[] = "cac";
+
+// Gives an action the pictures of another one whose name stands in the names of the sequences.
+void copy_action(t_combat_actor_model_definition& definition, t_combat_actor_action_id destination,
+                 t_combat_actor_action_id source)
+{
+	std::string source_name = get_combat_actor_action_name(source);
+	std::string destination_name = get_combat_actor_action_name(destination);
+
+	definition.set_frames_per_second(destination, definition.get_frames_per_second(source));
+	definition.set_key_frame(destination, 0);
+
+	std::string sequence_names[k_direction_count];
+	t_direction direction;
+
+	for (direction = t_direction(0); direction < k_direction_count; enum_incr(direction))
+	{
+		sequence_names[direction] = definition.get_sequence_name(source, direction);
+		if (!sequence_names[direction].empty())
+		{
+			int position = sequence_names[direction].find(source_name);
+
+			if (position != -1)
+				sequence_names[direction].replace(position, source_name.length(), destination_name);
+		}
+	}
+	for (direction = t_direction(0); direction < k_direction_count; enum_incr(direction))
+		definition.set_sequence_name(destination, direction, sequence_names[direction]);
+}
+
+bool read(std::streambuf& stream, t_combat_actor_model_definition& definition)
+{
+	try
+	{
+		int version = get<unsigned short>(stream);
+
+		if (version < 0 || version > 6)
+			return false;
+
+		int footprint_size = get<unsigned char>(stream);
+
+		if (version < 1)
+			footprint_size = 0;
+		definition.set_footprint_size(footprint_size);
+
+		int height;
+
+		if (version >= 2)
+			height = get<unsigned char>(stream);
+		else
+			height = 0;
+
+		int prewalk_length;
+		int walk_length;
+		int postwalk_length;
+
+		if (version >= 3)
+		{
+			prewalk_length = get<unsigned short>(stream);
+			walk_length = get<unsigned short>(stream);
+			postwalk_length = get<unsigned short>(stream);
+		}
+		else
+		{
+			prewalk_length = t_combat_actor_model_definition::k_default_prewalk_length;
+			walk_length = t_combat_actor_model_definition::k_default_walk_length;
+			postwalk_length = t_combat_actor_model_definition::k_default_postwalk_length;
+		}
+		definition.set_height(height);
+		definition.set_prewalk_length(prewalk_length);
+		definition.set_walk_length(walk_length);
+		definition.set_postwalk_length(postwalk_length);
+
+		t_map_point_3d missile_origin;
+		t_direction    direction;
+
+		if (version >= 6)
+		{
+			for (direction = t_direction(0); direction < k_direction_count; enum_incr(direction))
+			{
+				read(stream, &missile_origin, sizeof(missile_origin));
+				definition.set_missile_origin(direction, missile_origin);
+			}
+		}
+		else
+		{
+			missile_origin.row = footprint_size / 2;
+			missile_origin.column = footprint_size / 2;
+			missile_origin.height = height / 2;
+			for (direction = t_direction(0); direction < k_direction_count; enum_incr(direction))
+				definition.set_missile_origin(direction, missile_origin);
+		}
+
+		std::string action_name;
+		int         action_count = get<unsigned short>(stream);
+
+		while (action_count > 0)
+		{
+			action_count--;
+			stream >> action_name;
+
+			int frames_per_second = get<unsigned char>(stream);
+			int key_frame = 0;
+
+			if (version >= 5)
+				key_frame = get<unsigned char>(stream);
+
+			std::string sequence_names[k_direction_count];
+
+			for (direction = t_direction(0); direction < k_direction_count; enum_incr(direction))
+				stream >> sequence_names[direction];
+
+			t_combat_actor_action_id action = get_combat_action(action_name);
+
+			if (action >= k_combat_actor_action_count)
+				continue;
+			definition.set_frames_per_second(action, frames_per_second);
+			definition.set_key_frame(action, key_frame);
+			for (direction = t_direction(0); direction < k_direction_count; enum_incr(direction))
+				definition.set_sequence_name(action, direction, sequence_names[direction]);
+		}
+		copy_action(definition, k_combat_actor_action_wait_and_base, k_combat_actor_action_wait);
+		copy_action(definition, k_combat_actor_action_full_walk, k_combat_actor_action_walk);
+
+		t_screen_point offset(0, 0);
+
+		if (version >= 4)
+			stream >> offset;
+		definition.set_offset(offset);
+	}
+	catch (t_streambuf_read_failure const&)
+	{
+		return false;
+	}
+	return true;
+}
+
+// Never called: the editor that made the files.
+bool write(std::streambuf& stream, t_combat_actor_model_definition const& definition)
+{
+	try
+	{
+		put<unsigned short>(stream, 6);
+		put<unsigned char>(stream, definition.get_footprint_size());
+		put<unsigned char>(stream, definition.get_height());
+		put<unsigned short>(stream, definition.get_prewalk_length());
+		put<unsigned short>(stream, definition.get_walk_length());
+		put<unsigned short>(stream, definition.get_postwalk_length());
+
+		t_direction missile_direction;
+
+		for (missile_direction = t_direction(0); missile_direction < k_direction_count; enum_incr(missile_direction))
+			write(stream, &definition.get_missile_origin(missile_direction), sizeof(t_map_point_3d));
+		put<unsigned short>(stream, k_combat_actor_action_count);
+
+		t_combat_actor_action_id action;
+		t_direction              direction;
+
+		for (action = t_combat_actor_action_id(0); action < k_combat_actor_action_count; enum_incr(action))
+		{
+			stream << get_combat_actor_action_name(action);
+			put<unsigned char>(stream, definition.get_frames_per_second(action));
+			put<unsigned char>(stream, definition.get_key_frame(action));
+			for (direction = t_direction(0); direction < k_direction_count; enum_incr(direction))
+				stream << definition.get_sequence_name(action, direction);
+		}
+		stream << definition.get_offset();
+	}
+	catch (t_streambuf_write_failure const&)
+	{
+		return false;
+	}
+	return true;
+}

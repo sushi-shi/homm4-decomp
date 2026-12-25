@@ -1,0 +1,116 @@
+// The keywords of the objects on the adventure map: a type has major subtypes, and those have minor
+// ones. Files name an object by all three, and the editor lists them.
+#ifndef ADV_OBJECT_TYPE_PROPERTIES_H
+#define ADV_OBJECT_TYPE_PROPERTIES_H
+
+#include "adv_object_type.h"
+#include "string_insensitive_compare.h"
+
+#include <assert.h>
+#include <map>
+#include <string>
+
+typedef std::map<std::string, int, t_string_insensitive_less> t_adv_object_subtype_map;
+
+class t_adv_object_minor_subtype_properties
+{
+public:
+	t_adv_object_minor_subtype_properties(std::string const& keyword)
+		: m_keyword(keyword)
+	{
+	}
+
+	std::string const& get_keyword() const
+	{
+		return m_keyword;
+	}
+
+private:
+	std::string m_keyword;
+};
+
+class t_adv_object_major_subtype_properties
+{
+public:
+	t_adv_object_major_subtype_properties()
+	{
+	}
+	t_adv_object_major_subtype_properties(std::string const& keyword)
+		: m_keyword(keyword), m_subtype_count(0), m_subtypes(0)
+	{
+	}
+	t_adv_object_major_subtype_properties(std::string const& keyword, int subtype_count,
+	                                      t_adv_object_minor_subtype_properties const* subtypes);
+
+	std::string const& get_keyword() const
+	{
+		return m_keyword;
+	}
+	bool has_subtypes() const
+	{
+		return m_subtype_count > 0;
+	}
+	t_adv_object_minor_subtype_properties const& get_subtype_properties(int subtype) const
+	{
+		assert(subtype >= 0 && subtype < m_subtype_count);
+		return m_subtypes[subtype];
+	}
+	int get_subtype_value(std::string const& keyword) const; // -1 without one of this keyword
+	int get_subtype_count() const
+	{
+		return m_subtype_count;
+	}
+
+private:
+	std::string                                  m_keyword;
+	int                                          m_subtype_count;
+	t_adv_object_subtype_map                     m_subtype_map;
+	t_adv_object_minor_subtype_properties const* m_subtypes;
+};
+
+class t_adv_object_type_properties
+{
+public:
+	t_adv_object_type_properties(); // nothing
+	t_adv_object_type_properties(t_adv_object_type type, std::string const& keyword)
+		: m_keyword(keyword), m_subtype_count(0), m_subtypes(0), m_type(type)
+	{
+	}
+	t_adv_object_type_properties(t_adv_object_type type, std::string const& keyword, int subtype_count,
+	                             t_adv_object_major_subtype_properties const* subtypes);
+
+	std::string const& get_keyword() const
+	{
+		return m_keyword;
+	}
+	bool has_subtypes() const
+	{
+		return m_subtype_count > 0;
+	}
+	t_adv_object_major_subtype_properties const& get_subtype_properties(int subtype) const
+	{
+		assert(subtype >= 0 && subtype < m_subtype_count);
+		return m_subtypes[subtype];
+	}
+	int               get_subtype_value(std::string const& keyword) const; // -1 without one of this keyword
+	t_adv_object_type get_type() const
+	{
+		return m_type;
+	}
+	int get_subtype_count() const
+	{
+		return m_subtype_count;
+	}
+
+private:
+	std::string                                  m_keyword;
+	int                                          m_subtype_count;
+	t_adv_object_subtype_map                     m_subtype_map;
+	t_adv_object_major_subtype_properties const* m_subtypes;
+	t_adv_object_type                            m_type;
+};
+
+t_adv_object_type_properties const& get_adv_object_type_properties(t_adv_object_type type);
+t_adv_object_type                   get_adv_object_type(std::string const& keyword); // k_adv_object_nothing without one
+
+#endif

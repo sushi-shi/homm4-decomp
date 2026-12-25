@@ -1,0 +1,25 @@
+// The numbers that a map gives its objects, in a saved game. 0 for no object.
+#ifndef ADVENTURE_OBJECT_GLOBAL_ID_H
+#define ADVENTURE_OBJECT_GLOBAL_ID_H
+
+#include <streambuf>
+
+class t_adventure_global_id_factory
+{
+public:
+	t_adventure_global_id_factory();
+
+	unsigned int get_id_counter();
+	unsigned int get_new_id();
+	void         read(std::streambuf& stream);
+	void         set_id_counter(unsigned int const& counter);
+	void         write(std::streambuf& stream);
+
+private:
+	unsigned int m_counter;
+};
+
+unsigned int read_adventure_global_id(std::streambuf& stream);
+void         write_adventure_global_id(std::streambuf& stream, unsigned int id);
+
+#endif

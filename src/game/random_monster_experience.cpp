@@ -1,0 +1,39 @@
+#include "precompiled.h"
+
+#include "random_monster_experience.h"
+
+#include "random.h"
+
+#include <assert.h>
+
+int const k_monster_level_count = 4;
+
+static double const k_monster_difficulty[k_difficulty_count] = { 0.6667, 1.0, 1.5, 2.0, 3.0 };
+
+static int const k_experience[k_monster_level_count] = { 155, 310, 620, 1240 };
+
+static double const k_monster_count[k_monster_level_count] = { 2.0, 2.5, 3.0, 4.0 };
+
+double get_monster_difficulty(t_difficulty difficulty)
+{
+	return k_monster_difficulty[difficulty];
+}
+
+void get_random_monster_experience_range(int level, int& minimum, int& maximum)
+{
+	assert(level >= 1 && level <= k_monster_level_count);
+
+	double experience = k_experience[level - 1] * k_monster_count[level - 1];
+
+	minimum = experience * 0.8;
+	maximum = experience * 1.2;
+}
+
+int get_random_monster_experience(int level)
+{
+	int minimum;
+	int maximum;
+
+	get_random_monster_experience_range(level, minimum, maximum);
+	return random(minimum, maximum);
+}

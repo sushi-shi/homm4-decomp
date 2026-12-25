@@ -1,0 +1,232 @@
+#include "precompiled.h"
+
+#include "scenario_cut_scene_id.h"
+
+#include <assert.h>
+
+#include "installed_expansion.h"
+
+namespace
+{
+	struct t_properties
+	{
+		t_properties(std::string const& new_keyword, std::string const& new_resource_name, int new_expansion = 0);
+
+		std::string keyword;
+		std::string resource_name;
+		int         expansion; // the first one that has it
+	};
+
+	inline t_properties::t_properties(std::string const& new_keyword, std::string const& new_resource_name,
+	                                  int new_expansion)
+		: keyword(new_keyword), resource_name(new_resource_name), expansion(new_expansion)
+	{
+	}
+
+	std::string const& get_empty_string()
+	{
+		static std::string const s_empty_string;
+
+		return s_empty_string;
+	}
+
+	t_properties const& get_properties(t_scenario_cut_scene_image_id id)
+	{
+		assert(id >= 0 && id < k_scenario_cut_scene_image_count);
+
+		static t_properties const s_image_properties[k_scenario_cut_scene_image_count] = {
+			t_properties("ambush", "ambush"),
+			t_properties("attack_castle", "attack_castle"),
+			t_properties("chaos_intro", "chaos_intro"),
+			t_properties("chaos_outro", "chaos_outro"),
+			t_properties("dead_black_dragon", "dead_black_dragon"),
+			t_properties("dead_hero", "dead_hero"),
+			t_properties("death_intro", "death_intro"),
+			t_properties("death_outro", "death_outro"),
+			t_properties("defend_castle", "defend_castle"),
+			t_properties("dwarf_vs_spellcaster", "dwarf_vs_spellcaster"),
+			t_properties("hills", "hills"),
+			t_properties("last_stand", "last_stand"),
+			t_properties("life_intro", "life_intro"),
+			t_properties("life_outro", "life_outro"),
+			t_properties("magic_vs_magic", "magic_vs_magic"),
+			t_properties("might_intro", "might_intro"),
+			t_properties("might_outro", "might_outro"),
+			t_properties("nature_intro", "nature_intro"),
+			t_properties("nature_outro", "nature_outro"),
+			t_properties("order_intro", "order_intro"),
+			t_properties("order_outro", "order_outro"),
+			t_properties("pirate_battle", "pirate_battle"),
+			t_properties("swordfight", "swordfight"),
+			t_properties("tunnel", "tunnel"),
+			t_properties("Campaign1A", "Campaign1A", 1),
+			t_properties("Campaign1B", "Campaign1B", 1),
+			t_properties("Campaign1C", "Campaign1C", 1),
+			t_properties("Campaign1D", "Campaign1D", 1),
+			t_properties("Campaign1E", "Campaign1E", 1),
+			t_properties("Campaign2A", "Campaign2A", 1),
+			t_properties("Campaign2B", "Campaign2B", 1),
+			t_properties("Campaign2C", "Campaign2C", 1),
+			t_properties("Campaign2D", "Campaign2D", 1),
+			t_properties("Campaign2E", "Campaign2E", 1),
+			t_properties("Campaign3A", "Campaign3A", 1),
+			t_properties("Campaign3B", "Campaign3B", 1),
+			t_properties("Campaign3C", "Campaign3C", 1),
+			t_properties("Campaign3D", "Campaign3D", 1),
+			t_properties("Campaign3E", "Campaign3E", 1),
+			t_properties("Campaign3F", "Campaign3F", 1),
+			t_properties("Campaign4A", "Campaign4A", 1),
+			t_properties("Campaign4B", "Campaign4B", 1),
+			t_properties("Campaign4C", "Campaign4C", 1),
+			t_properties("Campaign4D", "Campaign4D", 1),
+			t_properties("Campaign5A", "Campaign5A", 1),
+			t_properties("Campaign5B", "Campaign5B", 1),
+			t_properties("Campaign5C", "Campaign5C", 1),
+			t_properties("Campaign5D", "Campaign5D", 1),
+			t_properties("Campaign6A", "Campaign6A", 1),
+			t_properties("Campaign6B", "Campaign6B", 1),
+			t_properties("Campaign6C", "Campaign6C", 1),
+			t_properties("Campaign6D", "Campaign6D", 1),
+			t_properties("SpazzA", "SpazzA", 2),
+			t_properties("SpazzB", "SpazzB", 2),
+			t_properties("SpazzC", "SpazzC", 2),
+			t_properties("SpazzEpi", "SpazzEpi", 2),
+			t_properties("TarkinA", "TarkinA", 2),
+			t_properties("TarkinB", "TarkinB", 2),
+			t_properties("TarkinC", "TarkinC", 2),
+			t_properties("TarkinEpi", "TarkinEpi", 2),
+			t_properties("MongoA", "MongoA", 2),
+			t_properties("MongoB", "MongoB", 2),
+			t_properties("MongoC", "MongoC", 2),
+			t_properties("MongoEpi", "MongoEpi", 2),
+			t_properties("MysterioA", "MysterioA", 2),
+			t_properties("MysterioB", "MysterioB", 2),
+			t_properties("MysterioC", "MysterioC", 2),
+			t_properties("MysterioEpi", "MysterioEpi", 2),
+			t_properties("ErutanA", "ErutanA", 2),
+			t_properties("ErutanB", "ErutanB", 2),
+			t_properties("ErutanC", "ErutanC", 2),
+			t_properties("ErutanEpi", "ErutanEpi", 2),
+			t_properties("WoWPro", "WoWPro", 2),
+			t_properties("WoWEpi", "WoWEpi", 2),
+		};
+
+		return s_image_properties[id];
+	}
+
+	t_properties const& get_properties(t_scenario_cut_scene_voice_over_id id)
+	{
+		assert(id >= 0 && id < k_scenario_cut_scene_voice_over_count);
+
+		static t_properties const s_voice_over_properties[k_scenario_cut_scene_voice_over_count] = {
+			t_properties("chaos_a_prologue", "Chaos A"),
+			t_properties("chaos_b_prologue", "Chaos B"),
+			t_properties("chaos_c_prologue", "Chaos C"),
+			t_properties("chaos_d_prologue", "Chaos D"),
+			t_properties("chaos_e_prologue", "Chaos E - Intro"),
+			t_properties("chaos_epilogue", "Chaos E - Epilogue"),
+			t_properties("death_a_prologue", "Death A"),
+			t_properties("death_b_prologue", "Death B"),
+			t_properties("death_c_prologue", "Death C"),
+			t_properties("death_d_prologue", "Death D"),
+			t_properties("death_e_prologue", "Death E - Intro"),
+			t_properties("death_epilogue", "Death E - Epilogue"),
+			t_properties("life_a_prologue", "Life A"),
+			t_properties("life_b_prologue", "Life B"),
+			t_properties("life_c_prologue", "Life C"),
+			t_properties("life_d_prologue", "Life D"),
+			t_properties("life_e_prologue", "Life E - Intro"),
+			t_properties("life_epilogue", "Life E - Epilogue"),
+			t_properties("might_a_prologue", "Might A"),
+			t_properties("might_b_prologue", "Might B"),
+			t_properties("might_c_prologue", "Might C"),
+			t_properties("might_d_prologue", "Might D - Intro"),
+			t_properties("might_epilogue", "Might D - Epilogue"),
+			t_properties("nature_a_prologue", "Nature A"),
+			t_properties("nature_b_prologue", "Nature B"),
+			t_properties("nature_c_prologue", "Nature C"),
+			t_properties("nature_d_prologue", "Nature D"),
+			t_properties("nature_e_prologue", "Nature E - Intro"),
+			t_properties("nature_epilogue", "Nature E - Epilogue"),
+			t_properties("order_a_prologue", "Order A"),
+			t_properties("order_b_prologue", "Order B"),
+			t_properties("order_c_prologue", "Order C"),
+			t_properties("order_d_prologue", "Order D"),
+			t_properties("order_e_prologue", "Order E"),
+			t_properties("order_epilogue", "Order H - Epilogue"),
+			t_properties("order_f_prologue", "Order F"),
+			t_properties("order_g_prologue", "Order G"),
+			t_properties("order_h_prologue", "Order H - Intro"),
+			t_properties("H4x1_campaign_1_prologue", "H4x1_campaign_1_prologue", 1),
+			t_properties("H4x1_campaign_1_epilogue", "H4x1_campaign_1_epilogue", 1),
+			t_properties("H4x1_campaign_2_prologue", "H4x1_campaign_2_prologue", 1),
+			t_properties("H4x1_campaign_2_epilogue", "H4x1_campaign_2_epilogue", 1),
+			t_properties("H4x1_campaign_3_prologue", "H4x1_campaign_3_prologue", 1),
+			t_properties("H4x1_campaign_3_epilogue", "H4x1_campaign_3_epilogue", 1),
+			t_properties("H4x1_campaign_4_prologue", "H4x1_campaign_4_prologue", 1),
+			t_properties("H4x1_campaign_4_epilogue", "H4x1_campaign_4_epilogue", 1),
+			t_properties("H4x1_campaign_5_prologue", "H4x1_campaign_5_prologue", 1),
+			t_properties("H4x1_campaign_5_epilogue", "H4x1_campaign_5_epilogue", 1),
+			t_properties("H4x1_campaign_6_prologue", "H4x1_campaign_6_prologue", 1),
+			t_properties("H4x1_campaign_6_epilogue", "H4x1_campaign_6_epilogue", 1),
+			t_properties("SpazzA", "SpazzA", 2),
+			t_properties("SpazzB", "SpazzB", 2),
+			t_properties("SpazzC", "SpazzC", 2),
+			t_properties("SpazzEpi", "SpazzEpi", 2),
+			t_properties("TarkinA", "TarkinA", 2),
+			t_properties("TarkinB", "TarkinB", 2),
+			t_properties("TarkinC", "TarkinC", 2),
+			t_properties("TarkinEpi", "TarkinEpi", 2),
+			t_properties("MongoA", "MongoA", 2),
+			t_properties("MongoB", "MongoB", 2),
+			t_properties("MongoC", "MongoC", 2),
+			t_properties("MongoEpi", "MongoEpi", 2),
+			t_properties("MysterioA", "MysterioA", 2),
+			t_properties("MysterioB", "MysterioB", 2),
+			t_properties("MysterioC", "MysterioC", 2),
+			t_properties("MysterioEpi", "MysterioEpi", 2),
+			t_properties("ErutanA", "ErutanA", 2),
+			t_properties("ErutanB", "ErutanB", 2),
+			t_properties("ErutanC", "ErutanC", 2),
+			t_properties("ErutanEpi", "ErutanEpi", 2),
+			t_properties("WoWPro", "WoWPro", 2),
+			t_properties("WoWEpi", "WoWEpi", 2),
+		};
+
+		return s_voice_over_properties[id];
+	}
+}
+
+std::string const& get_keyword(t_scenario_cut_scene_image_id id)
+{
+	if (id == k_scenario_cut_scene_image_none)
+		return get_empty_string();
+	return get_properties(id).keyword;
+}
+
+std::string const& get_resource_name(t_scenario_cut_scene_image_id id)
+{
+	return get_properties(id).resource_name;
+}
+
+bool is_available(t_scenario_cut_scene_image_id id)
+{
+	return get_properties(id).expansion <= get_installed_expansion();
+}
+
+std::string const& get_keyword(t_scenario_cut_scene_voice_over_id id)
+{
+	if (id == k_scenario_cut_scene_voice_over_none)
+		return get_empty_string();
+	return get_properties(id).keyword;
+}
+
+std::string const& get_resource_name(t_scenario_cut_scene_voice_over_id id)
+{
+	return get_properties(id).resource_name;
+}
+
+bool is_available(t_scenario_cut_scene_voice_over_id id)
+{
+	return get_properties(id).expansion <= get_installed_expansion();
+}

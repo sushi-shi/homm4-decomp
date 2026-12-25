@@ -1,0 +1,85 @@
+// The computer player's plan to cast a spell, and what the units with spells use
+// to weigh such a plan.
+#ifndef ABSTRACT_COMBAT_AI_SPELL_ACTION_H
+#define ABSTRACT_COMBAT_AI_SPELL_ACTION_H
+
+#include "abstract_combat_ai_action.h"
+#include "abstract_combat_creature.h"
+#include "ai_combat_data_cache.h"
+#include "battlefield.h"
+#include "counted_ptr.h"
+
+class t_combat_spell;
+
+class t_abstract_combat_ai_spell_action : public t_abstract_combat_ai_action
+{
+public:
+	t_abstract_combat_ai_spell_action(t_battlefield& battlefield, t_counted_ptr<t_combat_spell> spell, bool never_use, double weight);
+	t_abstract_combat_ai_spell_action(t_battlefield& battlefield, t_counted_ptr<t_combat_spell> spell, bool never_use, double weight,
+	                                  double unknown);
+
+protected:
+	t_counted_ptr<t_combat_spell> m_spell;
+	double                        m_unknown_28; // Never read: not a number for every plan of the game
+};
+
+// Casts a spell that knows its target already.
+class t_combat_ai_spell_action : public t_abstract_combat_ai_spell_action
+{
+public:
+	t_combat_ai_spell_action(t_battlefield& battlefield, t_counted_ptr<t_combat_spell> spell, double weight)
+		: t_abstract_combat_ai_spell_action(battlefield, spell, false, weight)
+	{
+	}
+
+	virtual void perform_action();
+	virtual void weigh_action(t_combat_ai const& ai);
+};
+
+// What the end of all these spells is worth to the caster.
+double get_cancel_value(t_battlefield& battlefield, t_combat_creature const& creature, t_spell_list const& spells);
+double get_damage_spell_weight(t_combat_creature const& caster, t_combat_creature const& target, t_spell spell);
+
+// How much the computer cares for its own creatures: at least 0.2, more the stronger the
+// enemy is. Above three times the friendly value it is 0, not 3, and the computer casts
+// nothing on its own side.
+inline double get_friendly_weighing_factor(double friendly_value, double enemy_value)
+{
+	if (friendly_value == 0.0)
+		return 0.0;
+
+	double ratio = enemy_value / friendly_value;
+
+	if (ratio < 0.2)
+		return 0.2;
+	if (ratio > 3.0)
+		return 0.0;
+	return ratio;
+}
+
+// What a spell for a creature of this side is worth, compared with one against the enemy.
+inline double get_friendly_weighing_factor(t_battlefield& battlefield, bool defender)
+{
+	t_ai_combat_data_cache& cache = battlefield.get_data_cache();
+	double                  friendly_value = cache.get_total_combat_value(defender);
+	double                  enemy_value = cache.get_total_combat_value(!defender);
+
+	return get_friendly_weighing_factor(friendly_value, enemy_value);
+}
+
+inline bool spellcasting_is_worthwhile(t_battlefield& battlefield, bool defender)
+{
+	return battlefield.get_data_cache().spellcasting_is_worthwhile(defender);
+}
+
+inline int get_approximate_lifespan(t_battlefield& battlefield, t_combat_creature const& creature)
+{
+	return battlefield.get_data_cache().get_approximate_lifespan(creature);
+}
+
+inline int get_approximate_battle_length(t_battlefield& battlefield)
+{
+	return battlefield.get_data_cache().get_approximate_battle_length();
+}
+
+#endif

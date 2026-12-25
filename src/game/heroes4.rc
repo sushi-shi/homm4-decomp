@@ -1,0 +1,265 @@
+#include <windows.h>
+
+107 ICON "heroes4.ico"
+
+133 MENU
+BEGIN
+    POPUP "&File"
+    BEGIN
+        MENUITEM "&New Game", 32897
+        MENUITEM "&Load Game", 32864
+        MENUITEM "&Save Game", 32865
+        MENUITEM "E&xit", 105
+    END
+END
+
+109 MENU
+BEGIN
+    POPUP "&File"
+    BEGIN
+        MENUITEM "&New Game", 32897
+        MENUITEM "&Load Game", 32864
+        MENUITEM "&Save Game", 32865
+        MENUITEM "E&xit", 105
+    END
+    POPUP "Cheat"
+    BEGIN
+        MENUITEM "Auto Play", 32896
+        MENUITEM SEPARATOR
+        MENUITEM "Free Materials", 32772
+        POPUP "Create Artifact"
+        BEGIN
+            POPUP "Armor"
+            BEGIN
+                MENUITEM "Leather Armor", 32775
+                MENUITEM "Chainmail", 32776
+                MENUITEM "Plate Mail", 32777
+            END
+            POPUP "Bow"
+            BEGIN
+                MENUITEM "Crossbow", 32779
+                MENUITEM "Longbow", 32780
+            END
+            POPUP "Item"
+            BEGIN
+                MENUITEM "Equestrian's Gloves", 32792
+                MENUITEM "Greater Ring of Vulnerability", 32791
+                MENUITEM "Leprechaun's Ring", 32788
+                MENUITEM "Lesser Ring of Vulnerability", 32790
+                MENUITEM "Poison Ring", 32789
+                MENUITEM "Telescope", 32785
+            END
+            POPUP "Potion"
+            BEGIN
+                MENUITEM "Acid", 32883
+                MENUITEM "Binding Liquid", 32867
+                MENUITEM "Cloud of Despair", 32868
+                MENUITEM "Choking Gas", 32884
+                MENUITEM "Cold", 32871
+                MENUITEM "Demon Fire", 32870
+                MENUITEM "Endurance", 32872
+                MENUITEM "Fire Resistance", 32873
+                MENUITEM "Holy Water", 32869
+                MENUITEM "Healing", 32874
+                MENUITEM "Health", 32875
+                MENUITEM "Luck", 32876
+                MENUITEM "Mana", 32877
+                MENUITEM "Mirth", 32878
+                MENUITEM "Poison", 32885
+                MENUITEM "Precognition", 32879
+                MENUITEM "Quickness", 32880
+                MENUITEM "Restoration", 32881
+                MENUITEM "Smoke", 32886
+                MENUITEM "Strength", 32882
+            END
+            POPUP "Shield"
+            BEGIN
+                MENUITEM "Shield", 32778
+                MENUITEM "Shield of Light", 32787
+            END
+            POPUP "Staff"
+            BEGIN
+                MENUITEM "Mage's Staff", 32781
+            END
+            POPUP "Weapon"
+            BEGIN
+                MENUITEM "Axe", 32782
+                MENUITEM "Longsword", 32783
+                MENUITEM "", 32784
+            END
+        END
+        POPUP "Create Creatures"
+        BEGIN
+            POPUP "Life"
+            BEGIN
+                MENUITEM "Peasants", 32795
+                MENUITEM "Crossbowmen", 32796
+                MENUITEM "Squires", 32797
+                MENUITEM "Ballistae", 32798
+                MENUITEM "Pikemen", 32799
+                MENUITEM "Crusaders", 32800
+                MENUITEM "Monks", 32801
+                MENUITEM "Champions", 32803
+                MENUITEM "Angels", 32802
+                MENUITEM "Catapults", 32909
+            END
+            POPUP "Order"
+            BEGIN
+                MENUITEM "Dwarves", 32804
+                MENUITEM "Halflings", 32805
+                MENUITEM "Golems", 32806
+                MENUITEM "Magi", 32807
+                MENUITEM "Nagas", 32809
+                MENUITEM "Genies", 32808
+                MENUITEM "Dragon Golems", 32810
+                MENUITEM "Titans", 32811
+                MENUITEM "Evil Sorceresses", 32910
+            END
+            POPUP "Death"
+            BEGIN
+                MENUITEM "Imps", 32812
+                MENUITEM "Skeletons", 32813
+                MENUITEM "Zombies", 32814
+                MENUITEM "Gargoyles", 32816
+                MENUITEM "Mummies", 32818
+                MENUITEM "Cerberi", 32815
+                MENUITEM "Ghosts", 32817
+                MENUITEM "Ice Demons", 32819
+                MENUITEM "Vampires", 32820
+                MENUITEM "Venom Spawn", 32821
+                MENUITEM "Devils", 32822
+                MENUITEM "Bone Dragons", 32823
+                MENUITEM "Dark Champions", 32911
+            END
+            POPUP "Chaos"
+            BEGIN
+                MENUITEM "Troglodytes", 32828
+                MENUITEM "Pirates", 32827
+                MENUITEM "Bandits", 32825
+                MENUITEM "Orcs", 32826
+                MENUITEM "Beholders", 32829
+                MENUITEM "Trolls", 32832
+                MENUITEM "Minotaurs", 32831
+                MENUITEM "Medusae", 32830
+                MENUITEM "Nightmares", 32834
+                MENUITEM "Efreeti", 32833
+                MENUITEM "Goblin Knights", 32912
+                MENUITEM "Hydras", 32836
+                MENUITEM "Black Dragons", 32835
+                MENUITEM "Mega Dragons", 32913
+            END
+            POPUP "Nature"
+            BEGIN
+                MENUITEM "Leprechauns", 32838, HELP
+                MENUITEM "Sprites", 32839
+                MENUITEM "Wolves", 32840
+                MENUITEM "Air Elementals", 32841
+                MENUITEM "Earth Elementals", 32842
+                MENUITEM "Fire Elementals", 32844
+                MENUITEM "Water Elementals", 32846
+                MENUITEM "Elves", 32843
+                MENUITEM "Satyrs", 32845
+                MENUITEM "White Tigers", 32847
+                MENUITEM "Griffins", 32848
+                MENUITEM "Unicorns", 32849
+                MENUITEM "Waspworts", 32908
+                MENUITEM "Faerie Dragons", 32850
+                MENUITEM "Mantises", 32851
+                MENUITEM "Phoenixes", 32852
+                MENUITEM "Gargantuans", 32914
+            END
+            POPUP "Might"
+            BEGIN
+                MENUITEM "Berserkers", 32853
+                MENUITEM "Centaurs", 32854
+                MENUITEM "Mermaids", 32856
+                MENUITEM "Nomads", 32857
+                MENUITEM "Harpies", 32855
+                MENUITEM "Ogre Magi", 32859
+                MENUITEM "Cyclopes", 32858
+                MENUITEM "Thunderbirds", 32862
+                MENUITEM "Behemoths", 32860
+                MENUITEM "Sea Monsters", 32861
+                MENUITEM "Frenzied Gnashers", 32915
+            END
+        END
+        MENUITEM SEPARATOR
+        MENUITEM "Gain Skill", 32866, GRAYED
+        MENUITEM "Increase Level", 32793, GRAYED
+        MENUITEM "Learn All Spells", 32794, GRAYED
+        MENUITEM "Unlimited Movement", 32773, GRAYED
+        MENUITEM SEPARATOR
+        POPUP "Combat"
+        BEGIN
+            MENUITEM "Win Combat", 32888
+            MENUITEM "Lose Combat", 32889
+        END
+        MENUITEM "Lose Scenario", 32895
+        MENUITEM "Win Scenario", 32894
+        MENUITEM SEPARATOR
+        MENUITEM "Dump Entire Map Image", 32899
+        MENUITEM "Verify External Strings", 32900
+        MENUITEM "Resume Animation", 32893
+        MENUITEM "Suspend Animation", 32892
+        MENUITEM "Display Shroud/FOW", 32887, CHECKED
+    END
+END
+
+109 ACCELERATORS
+BEGIN
+    "?", 104, ASCII, ALT
+    "/", 104, ASCII, ALT
+END
+
+103 DIALOG 22, 17, 230, 75
+STYLE DS_MODALFRAME | WS_CAPTION | WS_SYSMENU
+CAPTION "About"
+FONT 8, "System"
+BEGIN
+    ICON            107, 2, 14, 9, 16, 16
+    LTEXT           "heroes4 Version 1.0", -1, 49, 10, 119, 8, SS_NOPREFIX
+    LTEXT           "Copyright (C) 2000", -1, 49, 20, 119, 8
+    DEFPUSHBUTTON   "OK", 1, 195, 6, 30, 11, WS_GROUP
+END
+
+1 VERSIONINFO
+ FILEVERSION 3,0,0,2
+ PRODUCTVERSION 3,0,0,2
+ FILEFLAGSMASK 0x3fL
+ FILEFLAGS 0x0L
+ FILEOS 0x40004L
+ FILETYPE 0x1L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "Comments", "New World Computing\256"
+            VALUE "CompanyName", "The 3DO Company"
+            VALUE "FileDescription", "Heroes of Might and Magic\256 IV: Winds of War\231"
+            VALUE "FileVersion", "3.0WoW"
+            VALUE "InternalName", "heroes 4"
+            VALUE "LegalCopyright", "\2512003 The 3DO Company. All Rights Reserved."
+            VALUE "LegalTrademarks", "3DO, Heroes, Heroes of Might and Magic, The Gathering Storm, Winds of War, New World Computing, and their respective logos are trademarks and/or service marks of The 3DO Company in the U.S. and other countries.  All other trademarks belong to their respective owners."
+            VALUE "OriginalFilename", "heroes4.exe"
+            VALUE "PrivateBuild", ""
+            VALUE "ProductName", "Heroes of Might and Magic\256 IV: Winds of War\231"
+            VALUE "ProductVersion", "3.0WoW"
+            VALUE "SpecialBuild", ""
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END
+
+132 CURSOR "hand.cur"
+
+STRINGTABLE
+BEGIN
+    103 "heroes4"
+    106 "Hello World!"
+    109 "HEROES4"
+END

@@ -1,0 +1,160 @@
+#include "precompiled.h"
+
+#include "adv_object_flag.h"
+
+#include <assert.h>
+#include <stdlib.h>
+
+#include "animation_cache.h"
+#include "enum_operators.h"
+
+namespace
+{
+
+t_cached_ptr<t_animation> get_flag_animation(t_player_color color)
+{
+	assert(color >= 0 && color < k_player_color_count);
+	static t_animation_cache animations[] = { t_animation_cache("flags.red"),    t_animation_cache("flags.blue"),
+		                                      t_animation_cache("flags.green"),  t_animation_cache("flags.orange"),
+		                                      t_animation_cache("flags.purple"), t_animation_cache("flags.teal"),
+		                                      t_animation_cache("flags.gray") };
+
+	return animations[color].get();
+}
+
+t_screen_point get_base_point(t_animation const& animation)
+{
+	t_screen_rect  rect = animation.get_rect();
+	t_screen_point result = animation.get_base_point();
+
+	if (!animation.x_is_valid())
+		result.x = rect.left + (rect.right - rect.left) / 2;
+	if (!animation.y_is_valid())
+		result.y = rect.top + (rect.bottom - rect.top) / 2;
+	return result;
+}
+
+static bool g_flag_extent_is_known = false;
+
+} // namespace
+
+t_screen_rect const& t_adv_object_flag::get_flag_extent()
+{
+	static t_screen_rect extent;
+
+	if (!g_flag_extent_is_known)
+	{
+		t_player_color            color = k_player_red;
+		t_cached_ptr<t_animation> animation = get_flag_animation(color);
+
+		extent = animation->get_rect() - get_base_point(*animation);
+		for (enum_incr(color); color < k_player_color_count; enum_incr(color))
+		{
+			animation = get_flag_animation(color);
+
+			t_screen_rect rect = animation->get_rect() - get_base_point(*animation);
+
+			extent = ::get_extent(extent, rect);
+		}
+		g_flag_extent_is_known = true;
+	}
+	return extent;
+}
+
+t_adv_object_flag::t_adv_object_flag(t_player_color color, t_screen_point const& position, int depth_offset)
+	: m_animation(get_flag_animation(color)), m_color(color), m_base_point(get_base_point(*m_animation)),
+	  m_position(position), m_depth_offset(depth_offset), m_time_offset(pick_time_offset())
+{
+}
+
+t_adv_object_flag::~t_adv_object_flag()
+{
+}
+
+int t_adv_object_flag::compute_frame(unsigned long time) const
+{
+	t_animation const& animation = *m_animation;
+
+	return (time + m_time_offset) / animation.get_frame_delay() % animation.get_frame_count();
+}
+
+void t_adv_object_flag::draw_to(int frame_num, t_screen_rect const& rect, t_abstract_bitmap<unsigned short>& bitmap,
+                                t_screen_point const& point, int opacity) const
+{
+	assert(frame_num >= 0 && frame_num < m_animation->get_frame_count());
+	assert(m_animation->get_frame(frame_num) != 0);
+
+	t_screen_point        offset = m_position - m_base_point;
+	t_screen_rect         clip_rect = rect - offset;
+	t_bitmap_layer const& layer = *m_animation->get_frame(frame_num);
+	t_screen_rect         layer_rect = layer.get_rect();
+
+	if (!intersect(clip_rect, layer_rect))
+		return;
+	clip_rect = intersection(clip_rect, layer_rect);
+	layer.draw_to(clip_rect, bitmap, point + offset + clip_rect.top_left(), opacity);
+}
+
+void t_adv_object_flag::draw_to(int frame_num, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& point) const
+{
+	assert(frame_num >= 0 && frame_num < m_animation->get_frame_count());
+	assert(m_animation->get_frame(frame_num) != 0);
+
+	m_animation->get_frame(frame_num)->draw_to(bitmap, point + m_position - m_base_point);
+}
+
+int t_adv_object_flag::get_depth_offset() const
+{
+	return m_depth_offset;
+}
+
+int t_adv_object_flag::get_frame_count() const
+{
+	return m_animation->get_frame_count();
+}
+
+t_screen_rect t_adv_object_flag::get_rect() const
+{
+	static t_screen_rect const& extent = get_flag_extent();
+
+	return extent + m_position;
+}
+
+t_screen_rect t_adv_object_flag::get_rect(int frame_num) const
+{
+	assert(frame_num >= 0 && frame_num < m_animation->get_frame_count());
+	assert(m_animation->get_frame(frame_num) != 0);
+
+	return m_animation->get_frame(frame_num)->get_rect() + m_position - m_base_point;
+}
+
+bool t_adv_object_flag::hit_test(int frame_num, t_screen_point const& point) const
+{
+	assert(frame_num >= 0 && frame_num < m_animation->get_frame_count());
+	assert(m_animation->get_frame(frame_num) != 0);
+
+	return m_animation->get_frame(frame_num)->contains(point - m_position + m_base_point);
+}
+
+bool t_adv_object_flag::is_underlay() const
+{
+	return false;
+}
+
+void t_adv_object_flag::set_color(t_player_color color)
+{
+	assert(color >= 0 && color < k_player_color_count);
+	if (color != m_color)
+	{
+		m_animation = get_flag_animation(color);
+		m_color = color;
+		m_base_point = get_base_point(*m_animation);
+	}
+}
+
+unsigned long t_adv_object_flag::pick_time_offset() const
+{
+	t_animation const& animation = *m_animation;
+
+	return rand() % (animation.get_frame_count() * animation.get_frame_delay());
+}

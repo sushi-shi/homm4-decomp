@@ -1,0 +1,1039 @@
+// Draws the small picture of the adventure map: each point has the color of the terrain or of the
+// owner of the object there.
+//
+// The map stands on a corner, as in the big view. Its four corners have no tiles, and the picture
+// shows what lies between them:
+//
+//          /\
+//         /  \       rows go down to the left,
+//        +----+      columns down to the right
+//       /|    |\
+//      / |    | \
+//      \ |    | /
+//       \|    |/
+//        +----+
+//         \  /
+//          \/
+//
+#include "precompiled.h"
+
+#include "mini_map_renderer.h"
+
+#include <assert.h>
+
+#include <algorithm>
+#include <map>
+
+#include "abstract_adventure_map.h"
+#include "abstract_adventure_tile.h"
+#include "adventure_object.h"
+#include "clip_list.h"
+#include "convert_16_bit.h"
+#include "counted_object.h"
+#include "counted_ptr.h"
+#include "draw_adventure_tile.h"
+#include "enum_operators.h"
+#include "footprint.h"
+#include "player_color.h"
+#include "shroud_transition_map.h"
+#include "terrain.h"
+#include "tile_color_map.h"
+#include "tile_color_table.h"
+
+namespace mini_map_renderer_details
+{
+	// What all renderers of one map share.
+	class t_internal_map_data : public t_counted_object
+	{
+	public:
+		t_internal_map_data(t_abstract_adventure_map const& adventure_map);
+
+		void add_renderer(t_mini_map_renderer* renderer, t_counted_ptr<t_tile_color_map>& tile_color_map);
+		int  remove_renderer(t_mini_map_renderer* renderer);
+
+		void on_adv_object_moved(int object_id);
+		void on_adv_object_placed(int object_id);
+		void on_moving_adv_object(int object_id);
+		void on_removing_adv_object(int object_id);
+		void on_visibility_changed(int team, int level, t_vector_set<t_map_point_2d> const& points);
+		void refresh();
+
+	private:
+		t_abstract_adventure_map const&    m_map;
+		t_vector_set<t_mini_map_renderer*> m_renderers;
+		t_counted_ptr<t_tile_color_map>    m_tile_color_map; // Unused: nothing makes one, it stays 0
+	};
+
+	void t_internal_map_data::add_renderer(t_mini_map_renderer* renderer, t_counted_ptr<t_tile_color_map>& tile_color_map)
+	{
+		tile_color_map = m_tile_color_map;
+		assert(m_renderers.find(renderer) == m_renderers.end());
+		m_renderers.insert(renderer);
+	}
+
+	int t_internal_map_data::remove_renderer(t_mini_map_renderer* renderer)
+	{
+		assert(m_renderers.find(renderer) != m_renderers.end());
+		m_renderers.erase(renderer);
+		return m_renderers.size();
+	}
+}
+
+using namespace mini_map_renderer_details;
+
+namespace
+{
+	// No team has this number, and nothing is drawn for it. The frame of the game sets it while the
+	// screen belongs to no player.
+	int const k_team_view_nothing = 6;
+
+	class t_map_data_map : public t_counted_object,
+	                       public std::map<t_abstract_adventure_map const*, t_counted_ptr<t_internal_map_data> >
+	{
+	};
+
+	inline t_counted_ptr<t_map_data_map> get_map_data_map_ptr()
+	{
+		static t_counted_ptr<t_map_data_map> map_data_map_ptr(new t_map_data_map);
+
+		return map_data_map_ptr;
+	}
+
+	t_internal_map_data* get_map_data_ptr(t_abstract_adventure_map const& adventure_map)
+	{
+		t_map_data_map const&          map_data_map = *get_map_data_map_ptr();
+		t_map_data_map::const_iterator map_data = map_data_map.find(&adventure_map);
+
+		t_internal_map_data* result;
+
+		if (map_data != map_data_map.end())
+			result = map_data->second.get();
+		else
+			result = 0;
+		return result;
+	}
+
+	// The colors of each terrain: one, or two for the two kinds of ground.
+	t_pixel_24 const* const (&get_terrain_color_source_table())[k_terrain_count]
+	{
+		static t_pixel_24 const water_colors[] = {t_pixel_24(0x53, 0x85, 0xb7), t_pixel_24(0x41, 0x68, 0x8f)};
+		static t_pixel_24 const grass_colors[] = {t_pixel_24(0x44, 0x60, 0x13), t_pixel_24(0x2c, 0x67, 0x0f)};
+		static t_pixel_24 const rough_colors[] = {t_pixel_24(0x7a, 0x79, 0x63), t_pixel_24(0xb0, 0xaf, 0x90)};
+		static t_pixel_24 const swamp_colors[] = {t_pixel_24(0x3e, 0x41, 0x25), t_pixel_24(0x6b, 0x70, 0x40)};
+		static t_pixel_24 const volcanic_colors[] = {t_pixel_24(0x83, 0x1a, 0x0d), t_pixel_24(0x35, 0x21, 0x2f)};
+		static t_pixel_24 const snow_colors[] = {t_pixel_24(0xe9, 0xec, 0xf5), t_pixel_24(0xbe, 0xcb, 0xf1)};
+		static t_pixel_24 const sand_colors[] = {t_pixel_24(0xde, 0xd2, 0x91), t_pixel_24(0xfc, 0xce, 0x60)};
+		static t_pixel_24 const dirt_colors[] = {t_pixel_24(0x70, 0x58, 0x40), t_pixel_24(0x58, 0x4c, 0x30)};
+		static t_pixel_24 const subterranean_colors[] = {t_pixel_24(0xa5, 0x9c, 0x6b), t_pixel_24(0xd8, 0xd1, 0xb6)};
+		static t_pixel_24 const river_colors[] = {t_pixel_24(0x53, 0x85, 0xb7)};
+		static t_pixel_24 const lava_colors[] = {t_pixel_24(0xdf, 0x2f, 0x00)};
+		static t_pixel_24 const ice_colors[] = {t_pixel_24(0xbe, 0xcb, 0xf1)};
+		static t_pixel_24 const special_all_colors[] = {t_pixel_24(0x69, 0x6b, 0x79)};
+		static t_pixel_24 const special_life_colors[] = {t_pixel_24(0xba, 0x7f, 0xd3)};
+		static t_pixel_24 const special_order_colors[] = {t_pixel_24(0x68, 0x53, 0xd3)};
+		static t_pixel_24 const special_death_colors[] = {t_pixel_24(0x1f, 0x1e, 0x2d)};
+		static t_pixel_24 const special_chaos_colors[] = {t_pixel_24(0x9b, 0x26, 0x26)};
+		static t_pixel_24 const special_nature_colors[] = {t_pixel_24(0x3e, 0xc5, 0x50)};
+		static t_pixel_24 const special_combat_colors[] = {t_pixel_24(0x90, 0x40, 0x0f)};
+
+		static t_pixel_24 const* const color_table[k_terrain_count] =
+		{
+			water_colors,
+			grass_colors,
+			rough_colors,
+			swamp_colors,
+			volcanic_colors,
+			snow_colors,
+			sand_colors,
+			dirt_colors,
+			subterranean_colors,
+			river_colors,
+			lava_colors,
+			ice_colors,
+			special_all_colors,
+			special_life_colors,
+			special_order_colors,
+			special_death_colors,
+			special_chaos_colors,
+			special_nature_colors,
+			special_combat_colors
+		};
+
+		return color_table;
+	}
+
+	// Keeps the colors of the terrains in the layout of the screen.
+	class t_terrain_color_table_maintainer : private t_pixel_mask_viewer
+	{
+	public:
+		t_terrain_color_table_maintainer(unsigned short* (&color_table)[k_terrain_count]);
+
+	private:
+		void         build_color_table();
+		virtual void on_pixel_masks_changed();
+
+		unsigned short* (&m_color_table)[k_terrain_count];
+	};
+
+	t_terrain_color_table_maintainer::t_terrain_color_table_maintainer(unsigned short* (&color_table)[k_terrain_count])
+		: m_color_table(color_table)
+	{
+		build_color_table();
+	}
+
+	void t_terrain_color_table_maintainer::build_color_table()
+	{
+		static t_pixel_24 const* const (&source_table)[k_terrain_count] = get_terrain_color_source_table();
+		t_terrain_type terrain;
+
+		for (terrain = k_terrain_water; terrain < k_terrain_count; enum_incr(terrain))
+		{
+			int subtype;
+			int subtype_count = get_terrain_subtype_count(terrain);
+
+			for (subtype = 0; subtype < subtype_count; subtype++)
+				m_color_table[terrain][subtype] = convert_to_16_bit(source_table[terrain][subtype]);
+		}
+	}
+
+	void t_terrain_color_table_maintainer::on_pixel_masks_changed()
+	{
+		build_color_table();
+	}
+
+	t_pixel_24 const (&get_player_color_source_table())[k_player_color_count]
+	{
+		static t_pixel_24 const color_table[k_player_color_count] =
+		{
+			t_pixel_24(0xe6, 0x3c, 0x3c),
+			t_pixel_24(0x16, 0x33, 0xe0),
+			t_pixel_24(0x14, 0xa0, 0x14),
+			t_pixel_24(0xf8, 0x9d, 0x0d),
+			t_pixel_24(0xd2, 0x46, 0xd2),
+			t_pixel_24(0x46, 0xdc, 0xdc),
+			t_pixel_24(0xa0, 0xa0, 0xa0)
+		};
+
+		return color_table;
+	}
+
+	// Keeps the colors of the players in the layout of the screen.
+	class t_player_color_table_maintainer : private t_pixel_mask_viewer
+	{
+	public:
+		t_player_color_table_maintainer(unsigned short (&color_table)[k_player_color_count]);
+
+	private:
+		void         build_color_table();
+		virtual void on_pixel_masks_changed();
+
+		unsigned short (&m_color_table)[k_player_color_count];
+	};
+
+	t_player_color_table_maintainer::t_player_color_table_maintainer(unsigned short (&color_table)[k_player_color_count])
+		: m_color_table(color_table)
+	{
+		build_color_table();
+	}
+
+	void t_player_color_table_maintainer::build_color_table()
+	{
+		static t_pixel_24 const (&source_table)[k_player_color_count] = get_player_color_source_table();
+		t_player_color color;
+
+		for (color = k_player_red; color < k_player_color_count; enum_incr(color))
+			m_color_table[color] = convert_to_16_bit(source_table[color]);
+	}
+
+	void t_player_color_table_maintainer::on_pixel_masks_changed()
+	{
+		build_color_table();
+	}
+
+	inline unsigned short get_terrain_color(t_terrain_type type, int subtype)
+	{
+		assert(type >= 0 && type < k_terrain_count);
+		assert(subtype >= 0 && subtype < get_terrain_subtype_count(type));
+
+		static unsigned short water_colors[2];
+		static unsigned short grass_colors[2];
+		static unsigned short rough_colors[2];
+		static unsigned short swamp_colors[2];
+		static unsigned short volcanic_colors[2];
+		static unsigned short snow_colors[2];
+		static unsigned short sand_colors[2];
+		static unsigned short dirt_colors[2];
+		static unsigned short subterranean_colors[2];
+		static unsigned short river_colors[1];
+		static unsigned short lava_colors[1];
+		static unsigned short ice_colors[1];
+		static unsigned short special_all_colors[1];
+		static unsigned short special_life_colors[1];
+		static unsigned short special_order_colors[1];
+		static unsigned short special_death_colors[1];
+		static unsigned short special_chaos_colors[1];
+		static unsigned short special_nature_colors[1];
+		static unsigned short special_combat_colors[1];
+
+		static unsigned short* color_table[k_terrain_count] =
+		{
+			water_colors,
+			grass_colors,
+			rough_colors,
+			swamp_colors,
+			volcanic_colors,
+			snow_colors,
+			sand_colors,
+			dirt_colors,
+			subterranean_colors,
+			river_colors,
+			lava_colors,
+			ice_colors,
+			special_all_colors,
+			special_life_colors,
+			special_order_colors,
+			special_death_colors,
+			special_chaos_colors,
+			special_nature_colors,
+			special_combat_colors
+		};
+		static t_terrain_color_table_maintainer const k_maintainer(color_table);
+
+		return color_table[type][subtype];
+	}
+
+	inline unsigned short get_player_color(t_player_color color)
+	{
+		assert(color >= 0 && color < k_player_color_count);
+
+		static unsigned short                        player_color_table[k_player_color_count];
+		static t_player_color_table_maintainer const k_maintainer(player_color_table);
+
+		return player_color_table[color];
+	}
+
+	// An object of a player hides the ground. Under decorative objects, such as trees and
+	// mountains, the ground is a quarter darker.
+	unsigned short get_terrain_color(t_abstract_adventure_map const& adventure_map, t_map_point_2d const& point,
+	                                 t_abstract_adventure_tile const& tile, int team)
+	{
+		bool is_blocked = false;
+		int  count = tile.get_intersecting_object_count();
+		int  i;
+
+		for (i = 0; i < count; i++)
+		{
+			int                          object_id = tile.get_intersecting_object_id(i);
+			t_abstract_adv_object const& object = adventure_map.get_object(object_id);
+
+			if (team >= 0 && !object.is_visible_to(team))
+				continue;
+
+			t_player_color color = object.get_player_color();
+
+			if (color != k_player_none)
+				return get_player_color(color);
+			if (!is_blocked && object.is_decorative())
+			{
+				t_level_map_point_2d const& object_pos = adventure_map.get_object_pos(object_id);
+
+				if (object.get_footprint().is_cell_impassable(point - object_pos))
+					is_blocked = true;
+			}
+		}
+
+		unsigned short color = get_terrain_color(tile.get_terrain(), tile.get_terrain_subtype());
+
+		if (is_blocked)
+			color -= alpha_4(color);
+		return color;
+	}
+
+	// A frame, one point wide.
+	void draw_rect(t_screen_rect const& rect, t_abstract_bitmap<unsigned short>& bitmap, unsigned short color,
+	               t_screen_rect const& clip)
+	{
+		if (!is_normalized(rect))
+			return;
+		if (rect.width() <= 2 || rect.height() <= 2)
+		{
+			if (intersect(rect, clip))
+				fill(bitmap, intersection(rect, clip), color);
+		}
+		else
+		{
+			t_screen_rect side(rect.left, rect.top, rect.right, rect.top + 1);
+
+			if (intersect(side, clip))
+				fill(bitmap, intersection(side, clip), color);
+			side.top = rect.bottom - 1;
+			side.bottom = rect.bottom;
+			if (intersect(side, clip))
+				fill(bitmap, intersection(side, clip), color);
+			side.top = rect.top + 1;
+			side.bottom = rect.bottom - 1;
+			side.left = rect.left;
+			side.right = rect.left + 1;
+			if (intersect(side, clip))
+				fill(bitmap, intersection(side, clip), color);
+			side.left = rect.right - 1;
+			side.right = rect.right;
+			if (intersect(side, clip))
+				fill(bitmap, intersection(side, clip), color);
+		}
+	}
+
+	inline unsigned short get_lit_terrain_color(t_abstract_adventure_map const& adventure_map, t_level_map_point_2d const& point,
+	                                            t_abstract_adventure_tile const& tile, int team, bool is_odd_column,
+	                                            bool is_odd_row)
+	{
+		unsigned short color;
+
+		if (tile.get_rock_terrain_type() == k_rock_none)
+		{
+			color = get_terrain_color(adventure_map, point, tile, team);
+			color = apply_lighting(color, adventure_map.get_tile_vertex(point).get_light(), is_odd_column, is_odd_row);
+		}
+		else
+			color = 0;
+		return color;
+	}
+
+	bool transitions_to_unexplored(t_shroud_transition_map const& shroud_transition_map, t_level_map_point_2d const& point)
+	{
+		std::vector<t_shroud_transition> const&          transitions = shroud_transition_map.get_transitions(point);
+		std::vector<t_shroud_transition>::const_iterator stop = transitions.end();
+		std::vector<t_shroud_transition>::const_iterator iterator = transitions.begin();
+
+		for (; iterator != stop; ++iterator)
+			if (iterator->get_visibility() == k_tile_unexplored)
+				return true;
+		return false;
+	}
+
+	// The border of the unexplored area is darker, and so is what shines through on its other side.
+	unsigned short get_color(t_abstract_adventure_map const& adventure_map, t_shroud_transition_map const* shroud_transition_map,
+	                         t_tile_color_map const* tile_color_map, std::vector<unsigned short> const& tile_colors, int team,
+	                         t_level_map_point_2d const& point, bool is_odd_column, bool is_odd_row)
+	{
+		// Unreachable: no map has numbers for its tiles.
+		if (tile_color_map != 0)
+		{
+			int color = tile_color_map->get(point);
+
+			if (color >= 0)
+				return tile_colors[color];
+		}
+
+		t_abstract_adventure_tile const& tile = adventure_map.get_tile(point);
+		unsigned short                   color;
+
+		if (team < 0 || tile.get_visibility(team) != k_tile_unexplored)
+		{
+			color = get_lit_terrain_color(adventure_map, point, tile, team, is_odd_column, is_odd_row);
+			if (shroud_transition_map != 0 && transitions_to_unexplored(*shroud_transition_map, point))
+				color = alpha_blend16(color, 0, 5);
+		}
+		else
+		{
+			color = 0;
+			if (shroud_transition_map != 0 && !shroud_transition_map->get_transitions(point).empty())
+				color = alpha_blend16(
+				    color, get_lit_terrain_color(adventure_map, point, tile, team, is_odd_column, is_odd_row), 5);
+		}
+		return color;
+	}
+
+	// The frame around the visible part: one point outside of it, and two points wide.
+	void invalidate_viewport_rect(t_screen_rect rect, t_screen_rect const& clip, t_clip_list& clip_list)
+	{
+		rect.left--;
+		rect.right++;
+		rect.top--;
+		rect.bottom++;
+		if (rect.width() <= 10 || rect.height() <= 10)
+		{
+			if (intersect(rect, clip))
+				clip_list += intersection(rect, clip);
+		}
+		else
+		{
+			t_screen_rect side(rect.left, rect.top, rect.right, rect.top + 2);
+
+			if (intersect(side, clip))
+				clip_list += intersection(side, clip);
+			side.top = rect.bottom - 2;
+			side.bottom = rect.bottom;
+			if (intersect(side, clip))
+				clip_list += intersection(side, clip);
+			side.left = rect.left;
+			side.right = rect.left + 2;
+			side.top = rect.top + 2;
+			side.bottom = rect.bottom - 2;
+			if (intersect(side, clip))
+				clip_list += intersection(side, clip);
+			side.left = rect.right - 2;
+			side.right = rect.right;
+			if (intersect(side, clip))
+				clip_list += intersection(side, clip);
+		}
+	}
+}
+
+void t_mini_map_renderer_client::on_rect_dirtied(t_screen_rect const& rect)
+{
+}
+
+void t_mini_map_renderer_client::on_view_level_changed(int level)
+{
+}
+
+void t_mini_map_renderer_client::on_view_resized(t_screen_point const& size)
+{
+}
+
+class t_mini_map_renderer::t_impl
+{
+public:
+	t_impl(t_mini_map_renderer& renderer, t_mini_map_renderer_client* client, t_abstract_adventure_map const& adventure_map,
+	       int team);
+	~t_impl();
+
+	void          dirty(t_screen_rect const& rect);
+	void          dirty(t_clip_list const& clip_list);
+	void          draw(t_screen_rect const& rect);
+	t_screen_rect get_object_extent(int object_id) const;
+	void          invalidate_object(int object_id);
+	void          on_adv_object_moved(int object_id);
+	void          on_adv_object_placed(int object_id);
+	void          on_moving_adv_object(int object_id);
+	void          on_removing_adv_object(int object_id);
+	void          on_terrain_changed(t_vector_set<t_map_point_2d> const& points);
+	void          on_visibility_changed(int team, int level, t_vector_set<t_map_point_2d> const& points);
+	void          refresh();
+
+	t_mini_map_renderer&                             m_renderer;
+	t_mini_map_renderer_client*                      m_client;
+	t_abstract_adventure_map const&                  m_map;
+	t_counted_ptr<t_map_data_map>                    m_map_data_map;
+	t_map_data_map::iterator                         m_map_data;
+	t_screen_rect                                    m_viewport_rect; // in points of the big view
+	t_screen_point                                   m_view_size;
+	int                                              m_view_level;
+	int                                              m_team_view;
+	t_shared_ptr<t_abstract_bitmap<unsigned short> > m_back_buffer;
+	t_clip_list                                      m_dirty_list;
+	t_counted_ptr<t_tile_color_map>                  m_tile_color_map;
+};
+
+t_mini_map_renderer::t_impl::t_impl(t_mini_map_renderer& renderer, t_mini_map_renderer_client* client,
+                                    t_abstract_adventure_map const& adventure_map, int team)
+	: m_renderer(renderer), m_client(client), m_map(adventure_map), m_map_data_map(get_map_data_map_ptr()),
+	  m_viewport_rect(0, 0, 0, 0), m_view_level(0), m_team_view(team)
+{
+	m_map_data = m_map_data_map->find(&m_map);
+	if (m_map_data == m_map_data_map->end())
+	{
+		t_counted_ptr<t_internal_map_data> map_data(new t_internal_map_data(m_map));
+
+		map_data->add_renderer(&m_renderer, m_tile_color_map);
+		m_map_data = m_map_data_map->insert(std::make_pair(&m_map, map_data)).first;
+	}
+	else
+		m_map_data->second->add_renderer(&m_renderer, m_tile_color_map);
+}
+
+t_mini_map_renderer::t_impl::~t_impl()
+{
+	if (m_map_data->second->remove_renderer(&m_renderer) == 0)
+		m_map_data_map->erase(m_map_data);
+}
+
+void t_mini_map_renderer::t_impl::dirty(t_screen_rect const& rect)
+{
+	m_dirty_list += rect;
+	m_renderer.on_rect_dirtied(rect);
+}
+
+void t_mini_map_renderer::t_impl::dirty(t_clip_list const& clip_list)
+{
+	m_dirty_list += clip_list;
+
+	std::list<t_screen_rect>::const_iterator rect = clip_list.begin();
+	std::list<t_screen_rect>::const_iterator stop = clip_list.end();
+
+	for (; rect != stop; ++rect)
+		m_renderer.on_rect_dirtied(*rect);
+}
+
+void t_mini_map_renderer::t_impl::on_terrain_changed(t_vector_set<t_map_point_2d> const& points)
+{
+	t_vector_set<t_map_point_2d>::const_iterator point = points.begin();
+
+	if (point == points.end())
+		return;
+
+	t_screen_rect rect = m_renderer.get_tile_rect(*point);
+
+	for (++point; point != points.end(); ++point)
+		rect = get_extent(rect, m_renderer.get_tile_rect(*point));
+
+	t_screen_rect view_rect(t_screen_point(0, 0), m_view_size);
+
+	if (intersect(rect, view_rect))
+		dirty(intersection(rect, view_rect));
+}
+
+void t_mini_map_renderer::t_impl::on_visibility_changed(int team, int level, t_vector_set<t_map_point_2d> const& points)
+{
+	if (team == m_team_view && level == m_view_level)
+		on_terrain_changed(points);
+}
+
+// Draws the tiles inside of the rectangle, and over them the frame of the part that
+// the adventure window shows.
+//
+// The point (x, y) of a picture of width and height shows the tile
+//
+//     row    = map_size * (y / height - x / width + 1) / 2
+//     column = map_size * (y / height + x / width) / 2
+//
+// With 76 tiles on a side the upper left point shows row 38 and column 0, the middle one row 38 and
+// column 38. line_start and start are these two numbers multiplied by 2 * width * height: so the
+// next point takes one addition, and nothing is lost before the division.
+void t_mini_map_renderer::t_impl::draw(t_screen_rect const& rect)
+{
+	if (m_back_buffer.get() == 0)
+		return;
+	if (m_team_view != k_team_view_nothing)
+	{
+		t_shroud_transition_map const* shroud_transition_map;
+
+		if (m_team_view >= 0)
+			shroud_transition_map = m_map.get_shroud_transition_map_ptr(m_team_view);
+		else
+			shroud_transition_map = 0;
+
+		std::vector<unsigned short> tile_colors;
+		t_tile_color_map const*     tile_color_map = m_tile_color_map.get();
+
+		if (tile_color_map != 0)
+			build_tile_color_table(tile_color_map->get_max_color() + 1, tile_colors);
+
+		int                  map_size = m_map.get_size();
+		int                  view_area = m_view_size.x * m_view_size.y;
+		int                  down_step = m_view_size.x * map_size;
+		int                  right_step = m_view_size.y * map_size;
+		unsigned short*      line = m_back_buffer->advance_line(m_back_buffer->get_data_ptr(), rect.top) + rect.left;
+		t_screen_point       point;
+		t_map_point_2d       line_start(map_size * (rect.top * m_view_size.x - rect.left * m_view_size.y + view_area),
+		                                map_size * (rect.top * m_view_size.x + rect.left * m_view_size.y));
+
+		for (point.y = rect.top; point.y < rect.bottom; point.y++)
+		{
+			t_map_point_2d  start = line_start;
+			unsigned short* dest = line;
+
+			for (point.x = rect.left; point.x < rect.right; point.x++)
+			{
+				t_level_map_point_2d map_point(start / (view_area * 2), m_view_level);
+
+				*dest++ = get_color(m_map, shroud_transition_map, m_tile_color_map.get(), tile_colors, m_team_view, map_point,
+				                    (point.x & 1) != 0, (point.y & 1) != 0);
+				start.column += right_step;
+				start.row -= right_step;
+			}
+			line_start.column += down_step;
+			line_start.row += down_step;
+			line = m_back_buffer->advance_line(line);
+		}
+
+		t_screen_rect frame = m_renderer.view_to_mini(m_viewport_rect);
+
+		frame.left--;
+		frame.right++;
+		frame.top--;
+		frame.bottom++;
+		if (intersect(frame, rect))
+		{
+			unsigned short black = convert_to_16_bit(0, 0, 0);
+			unsigned short white = convert_to_16_bit(255, 255, 255);
+
+			draw_rect(frame, *m_back_buffer, black, rect);
+			frame.left++;
+			frame.right--;
+			frame.top++;
+			frame.bottom--;
+			draw_rect(frame, *m_back_buffer, white, rect);
+		}
+	}
+	else
+		fill(*m_back_buffer, rect, 0);
+}
+
+// The area of all tiles below the object, rounded up to whole points. A corner of a tile lies at
+//
+//     x = width * (column - row + map_size / 2) / map_size
+//     y = height * (row + column - map_size / 2) / map_size
+t_screen_rect t_mini_map_renderer::t_impl::get_object_extent(int object_id) const
+{
+	int                          map_size = m_map.get_size();
+	t_abstract_adv_object const& object = m_map.get_object(object_id);
+	t_map_point_2d const&        size = object.get_footprint().get_size();
+	t_map_point_2d const&        point = m_map.get_object_pos(object_id);
+	t_map_point_2d               left(point.row + size.row, point.column);
+	t_map_point_2d               right(point.row, point.column + size.column);
+	t_map_point_2d               bottom = point + size;
+
+	return t_screen_rect(((left.column - left.row) * 2 + map_size) * m_view_size.x / (map_size * 2),
+	                     ((point.row + point.column) * 2 * m_view_size.y - map_size * m_view_size.y) / (map_size * 2),
+	                     (((right.column - right.row) * 2 + map_size) * m_view_size.x + map_size * 2 - 1) / (map_size * 2),
+	                     ((bottom.row + bottom.column) * 2 * m_view_size.y - map_size * m_view_size.y + map_size * 2 - 1)
+	                         / (map_size * 2));
+}
+
+void t_mini_map_renderer::t_impl::invalidate_object(int object_id)
+{
+	t_level_map_point_2d const& point = m_map.get_object_pos(object_id);
+
+	if (point.level != m_view_level)
+		return;
+
+	t_screen_rect view_rect(t_screen_point(0, 0), m_view_size);
+	t_screen_rect rect = get_object_extent(object_id);
+
+	if (intersect(rect, view_rect))
+		dirty(intersection(rect, view_rect));
+}
+
+void t_mini_map_renderer::t_impl::on_adv_object_moved(int object_id)
+{
+	invalidate_object(object_id);
+}
+
+void t_mini_map_renderer::t_impl::on_adv_object_placed(int object_id)
+{
+	invalidate_object(object_id);
+}
+
+void t_mini_map_renderer::t_impl::on_moving_adv_object(int object_id)
+{
+	invalidate_object(object_id);
+}
+
+void t_mini_map_renderer::t_impl::on_removing_adv_object(int object_id)
+{
+	invalidate_object(object_id);
+}
+
+void t_mini_map_renderer::t_impl::refresh()
+{
+	dirty(t_screen_rect(0, 0, m_view_size.x, m_view_size.y));
+}
+
+t_internal_map_data::t_internal_map_data(t_abstract_adventure_map const& adventure_map)
+	: m_map(adventure_map)
+{
+}
+
+void t_internal_map_data::on_adv_object_moved(int object_id)
+{
+	t_vector_set<t_mini_map_renderer*>::const_iterator stop = m_renderers.end();
+	t_vector_set<t_mini_map_renderer*>::const_iterator renderer = m_renderers.begin();
+
+	for (; renderer != stop; ++renderer)
+		(*renderer)->m_impl->on_adv_object_moved(object_id);
+}
+
+void t_internal_map_data::on_adv_object_placed(int object_id)
+{
+	t_vector_set<t_mini_map_renderer*>::const_iterator stop = m_renderers.end();
+	t_vector_set<t_mini_map_renderer*>::const_iterator renderer = m_renderers.begin();
+
+	for (; renderer != stop; ++renderer)
+		(*renderer)->m_impl->on_adv_object_placed(object_id);
+}
+
+void t_internal_map_data::on_moving_adv_object(int object_id)
+{
+	t_vector_set<t_mini_map_renderer*>::const_iterator stop = m_renderers.end();
+	t_vector_set<t_mini_map_renderer*>::const_iterator renderer = m_renderers.begin();
+
+	for (; renderer != stop; ++renderer)
+		(*renderer)->m_impl->on_moving_adv_object(object_id);
+}
+
+void t_internal_map_data::on_removing_adv_object(int object_id)
+{
+	t_vector_set<t_mini_map_renderer*>::const_iterator stop = m_renderers.end();
+	t_vector_set<t_mini_map_renderer*>::const_iterator renderer = m_renderers.begin();
+
+	for (; renderer != stop; ++renderer)
+		(*renderer)->m_impl->on_removing_adv_object(object_id);
+}
+
+void t_internal_map_data::on_visibility_changed(int team, int level, t_vector_set<t_map_point_2d> const& points)
+{
+	t_vector_set<t_mini_map_renderer*>::const_iterator stop = m_renderers.end();
+	t_vector_set<t_mini_map_renderer*>::const_iterator renderer = m_renderers.begin();
+
+	for (; renderer != stop; ++renderer)
+		(*renderer)->m_impl->on_visibility_changed(team, level, points);
+}
+
+void t_internal_map_data::refresh()
+{
+	t_vector_set<t_mini_map_renderer*>::const_iterator stop = m_renderers.end();
+	t_vector_set<t_mini_map_renderer*>::const_iterator renderer = m_renderers.begin();
+
+	for (; renderer != stop; ++renderer)
+		(*renderer)->m_impl->refresh();
+}
+
+void t_mini_map_renderer::on_adv_object_moved(t_abstract_adventure_map const& adventure_map, int object_id)
+{
+	t_internal_map_data* map_data = get_map_data_ptr(adventure_map);
+
+	if (map_data != 0)
+		map_data->on_adv_object_moved(object_id);
+}
+
+void t_mini_map_renderer::on_adv_object_placed(t_abstract_adventure_map const& adventure_map, int object_id)
+{
+	t_internal_map_data* map_data = get_map_data_ptr(adventure_map);
+
+	if (map_data != 0)
+		map_data->on_adv_object_placed(object_id);
+}
+
+// Never called.
+void t_mini_map_renderer::on_moving_adv_object(t_abstract_adventure_map const& adventure_map, int object_id)
+{
+	t_internal_map_data* map_data = get_map_data_ptr(adventure_map);
+
+	if (map_data != 0)
+		map_data->on_moving_adv_object(object_id);
+}
+
+void t_mini_map_renderer::on_removing_adv_object(t_abstract_adventure_map const& adventure_map, int object_id)
+{
+	t_internal_map_data* map_data = get_map_data_ptr(adventure_map);
+
+	if (map_data != 0)
+		map_data->on_removing_adv_object(object_id);
+}
+
+void t_mini_map_renderer::on_visibility_changed(t_abstract_adventure_map const& adventure_map, int team, int level,
+                                                t_vector_set<t_map_point_2d> const& points)
+{
+	t_internal_map_data* map_data = get_map_data_ptr(adventure_map);
+
+	if (map_data != 0)
+		map_data->on_visibility_changed(team, level, points);
+}
+
+// Never called.
+void t_mini_map_renderer::refresh(t_abstract_adventure_map const& adventure_map)
+{
+	t_internal_map_data* map_data = get_map_data_ptr(adventure_map);
+
+	if (map_data != 0)
+		map_data->refresh();
+}
+
+t_mini_map_renderer::t_mini_map_renderer(t_abstract_adventure_map const& adventure_map, int team)
+	: m_impl(new t_impl(*this, 0, adventure_map, team))
+{
+}
+
+t_mini_map_renderer::t_mini_map_renderer(t_mini_map_renderer_client& client, t_abstract_adventure_map const& adventure_map,
+                                         int team)
+	: m_impl(new t_impl(*this, &client, adventure_map, team))
+{
+}
+
+t_mini_map_renderer::~t_mini_map_renderer()
+{
+}
+
+t_abstract_adventure_map const& t_mini_map_renderer::get_adventure_map() const
+{
+	return m_impl->m_map;
+}
+
+int t_mini_map_renderer::get_view_level() const
+{
+	return m_impl->m_view_level;
+}
+
+t_screen_point t_mini_map_renderer::get_view_size() const
+{
+	return m_impl->m_view_size;
+}
+
+t_screen_rect const& t_mini_map_renderer::get_viewport_rect() const
+{
+	return m_impl->m_viewport_rect;
+}
+
+void t_mini_map_renderer::resize(t_screen_point const& size)
+{
+	assert(size.x >= 0 && size.y >= 0);
+
+	t_impl& impl = *m_impl;
+
+	if (size == impl.m_view_size)
+		return;
+	impl.m_view_size = size;
+	on_view_resized(impl.m_view_size);
+	if (impl.m_view_size.x > 0 && impl.m_view_size.y > 0)
+	{
+		impl.m_back_buffer = create_back_buffer(impl.m_view_size);
+		assert(impl.m_back_buffer->get_width() == impl.m_view_size.x && impl.m_back_buffer->get_height() == impl.m_view_size.y);
+		impl.dirty(t_screen_rect(0, 0, impl.m_view_size.x, impl.m_view_size.y));
+	}
+	else
+		impl.m_back_buffer = 0;
+}
+
+void t_mini_map_renderer::set_team_view(int team)
+{
+	t_impl& impl = *m_impl;
+
+	if (team != impl.m_team_view)
+	{
+		impl.m_team_view = team;
+		impl.refresh();
+	}
+}
+
+void t_mini_map_renderer::set_view_level(int level)
+{
+	t_impl& impl = *m_impl;
+
+	assert(level >= 0 && level < impl.m_map.get_num_levels());
+	if (level == impl.m_view_level)
+		return;
+	impl.m_view_level = level;
+	on_view_level_changed(impl.m_view_level);
+	if (impl.m_view_size.x > 0 && impl.m_view_size.y > 0)
+		impl.dirty(t_screen_rect(0, 0, impl.m_view_size.x, impl.m_view_size.y));
+}
+
+// The rectangle is in points of the big view.
+void t_mini_map_renderer::set_viewport_rect(t_screen_rect const& rect)
+{
+	t_impl& impl = *m_impl;
+
+	if (rect == impl.m_viewport_rect)
+		return;
+
+	t_screen_rect old_rect = view_to_mini(impl.m_viewport_rect);
+	t_screen_rect new_rect = view_to_mini(rect);
+
+	impl.m_viewport_rect = rect;
+	if (new_rect != old_rect)
+	{
+		t_screen_rect view_rect(t_screen_point(0, 0), impl.m_view_size);
+		t_clip_list   clip_list;
+
+		invalidate_viewport_rect(old_rect, view_rect, clip_list);
+		invalidate_viewport_rect(new_rect, view_rect, clip_list);
+		impl.dirty(clip_list);
+	}
+}
+
+void t_mini_map_renderer::update(t_screen_rect const& rect)
+{
+	t_impl&                                  impl = *m_impl;
+	t_clip_list const&                       clip_list = intersection(impl.m_dirty_list, rect);
+	std::list<t_screen_rect>::const_iterator iterator = clip_list.begin();
+	std::list<t_screen_rect>::const_iterator stop = clip_list.end();
+
+	for (; iterator != stop; ++iterator)
+		impl.draw(*iterator);
+	impl.m_dirty_list -= rect;
+}
+
+t_shared_ptr<t_abstract_bitmap<unsigned short> > t_mini_map_renderer::create_back_buffer(t_screen_point const& size)
+{
+	t_mini_map_renderer_client* client = m_impl->m_client;
+
+	assert(client != 0);
+	return client->create_back_buffer(size);
+}
+
+void t_mini_map_renderer::on_rect_dirtied(t_screen_rect const& rect)
+{
+	t_mini_map_renderer_client* client = m_impl->m_client;
+
+	assert(client != 0);
+	client->on_rect_dirtied(rect);
+}
+
+void t_mini_map_renderer::on_view_level_changed(int level)
+{
+	t_mini_map_renderer_client* client = m_impl->m_client;
+
+	assert(client != 0);
+	client->on_view_level_changed(level);
+}
+
+void t_mini_map_renderer::on_view_resized(t_screen_point const& size)
+{
+	t_mini_map_renderer_client* client = m_impl->m_client;
+
+	assert(client != 0);
+	client->on_view_resized(size);
+}
+
+t_screen_rect t_mini_map_renderer::get_tile_rect(t_map_point_2d const& point) const
+{
+	t_impl& impl = *m_impl;
+	int     map_size = impl.m_map.get_size();
+
+	return t_screen_rect(((point.column - (point.row + 1)) * 2 + map_size) * impl.m_view_size.x / (map_size * 2),
+	                     ((point.row + point.column) * 2 * impl.m_view_size.y - map_size * impl.m_view_size.y) / (map_size * 2),
+	                     ((((point.column + 1) - point.row) * 2 + map_size) * impl.m_view_size.x + map_size * 2 - 1) / (map_size * 2),
+	                     (((point.row + 1) + (point.column + 1)) * 2 * impl.m_view_size.y - map_size * impl.m_view_size.y
+	                      + map_size * 2 - 1)
+	                         / (map_size * 2));
+}
+
+// Never called.
+t_screen_point t_mini_map_renderer::view_to_mini(t_screen_point const& point) const
+{
+	t_impl&        impl = *m_impl;
+	t_screen_point map_view_size = impl.m_map.get_view_size();
+
+	return t_screen_point(point.x * impl.m_view_size.x / map_view_size.x, point.y * impl.m_view_size.y / map_view_size.y);
+}
+
+t_screen_rect t_mini_map_renderer::view_to_mini(t_screen_rect const& rect) const
+{
+	t_impl&        impl = *m_impl;
+	t_screen_point map_view_size = impl.m_map.get_view_size();
+
+	return t_screen_rect(rect.left * impl.m_view_size.x / map_view_size.x, rect.top * impl.m_view_size.y / map_view_size.y,
+	                     rect.right * impl.m_view_size.x / map_view_size.x,
+	                     rect.bottom * impl.m_view_size.y / map_view_size.y);
+}
+
+t_screen_point t_mini_map_renderer::mini_to_view(t_screen_point const& point) const
+{
+	t_impl&        impl = *m_impl;
+	t_screen_point map_view_size = impl.m_map.get_view_size();
+
+	return t_screen_point(point.x * map_view_size.x / impl.m_view_size.x, point.y * map_view_size.y / impl.m_view_size.y);
+}
+
+// Never called.
+t_screen_rect t_mini_map_renderer::mini_to_view(t_screen_rect const& rect) const
+{
+	t_impl&        impl = *m_impl;
+	t_screen_point map_view_size = impl.m_map.get_view_size();
+
+	return t_screen_rect(rect.left * map_view_size.x / impl.m_view_size.x, rect.top * map_view_size.y / impl.m_view_size.y,
+	                     rect.right * map_view_size.x / impl.m_view_size.x,
+	                     rect.bottom * map_view_size.y / impl.m_view_size.y);
+}

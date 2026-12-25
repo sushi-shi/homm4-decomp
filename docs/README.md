@@ -1,0 +1,28 @@
+# Reading Heroes IV Complete
+
+These notes follow the English Complete 3.0 for Windows.
+
+| Question | Where to start |
+| --- | --- |
+| Which mistakes does the original game make? | [Errors in the original game](bugs.md) |
+| What was planned and never came, and what is never shown? | [Cheats, hidden things and cut features](cut-features.md) |
+| Which older texts, sounds and pictures are left in the files? | [What the archives still remember](old-members.md) |
+| What did the add-ons change in the rules and the program? | [What changed since the first release](versions.md) |
+| Which code is older than Heroes IV? | [What Heroes IV took from Heroes III](heroes3.md) |
+| How large can a map, an army or a number be? | [Limits of the engine](engine-limits.md) |
+| Where does a map or a saved game keep something? | [File formats](formats/README.md) |
+| How close does this source come to the original file? | [Building the closest version to the original](exact-build.md) |
+
+The [project README](../README.md) covers building and running the game.
+
+## Marks in the source
+
+| A comment that starts with | says |
+| --- | --- |
+| `Retail bug:` | The original does this, although it is wrong. |
+| `Never called`, `Never read`, `Unreachable`, `Unused`, `Redundant` | The original has this code or data, but the game does not use it. |
+| `Debug only` | Only a build with `_DEBUG` has it. |
+| `Ours, not proven:` | Without this form the compiler writes other code than the original has. How it really was written is not known. |
+
+A number in a `#line` belongs to the function behind it: the original keeps
+it in a text for its developers.

@@ -1,0 +1,369 @@
+#include "precompiled.h"
+
+#include "scale_bitmap.h"
+
+#include <assert.h>
+#include <string.h>
+#include <vector>
+
+#include "bitmap_group.h"
+#include "bitmap_layer.h"
+#include "convert_16_bit.h"
+#include "screen_rect.h"
+#include "shared_array.h"
+
+namespace
+{
+
+// The sum of what falls on one pixel of the result. A whole pixel weighs k_full_weight.
+struct t_int_pixel
+{
+	unsigned int blue;
+	unsigned int green;
+	unsigned int red;
+	unsigned int alpha;  // opacities from 0 to k_opaque_alpha, by the weight of their pixels
+	unsigned int weight; // the same divided by 15: what the colors are multiplied with
+};
+
+// Lengths and places are calculated in parts of a pixel.
+int const          k_scale_shift = 10;
+int const          k_scale_unit = 1 << k_scale_shift;
+unsigned int const k_full_weight = k_scale_unit * k_scale_unit;
+
+}
+
+// Adds a line to the pixels of the result, whose first one stands where the first pixel of the line
+// falls. The amount is the height that the line has there.
+static void draw_scan_line(t_bitmap_layer_24 const& layer, int row_num, t_int_pixel* dest, int scale, int amount)
+{
+	t_bitmap_row const* row = layer.get_row(row_num);
+	t_screen_rect       rect = layer.get_rect();
+	int                 x = row->left + rect.left;
+	int                 right = row->right + rect.left;
+
+	if (x >= right)
+		return;
+
+	unsigned char const* data = layer.get_data() + row->offset;
+	unsigned char const* alpha_ptr = 0;
+	int                  alpha_shift;
+	int                  pixel_weight = scale * amount;
+	int                  max_weight = amount << k_scale_shift;
+	int                  alpha_depth = layer.get_alpha_depth();
+	int                  alpha = k_opaque_alpha;
+	t_pixel_24 const*    palette = layer.get_palette().begin();
+	int                  dest_weight = (x * scale) & (k_scale_unit - 1);
+	int                  remaining = pixel_weight;
+	t_pixel_24           color;
+
+	dest_weight *= amount;
+	if (alpha_depth == 4)
+	{
+		alpha_ptr = layer.get_alpha_mask() + (row->offset >> 1);
+		alpha_shift = (row->offset & 1) << 2;
+	}
+	switch (alpha_depth)
+	{
+	case 1:
+		alpha = *data != 0 ? k_opaque_alpha : 0;
+		break;
+	case 4:
+		if (alpha_shift == 0)
+		{
+			alpha = *alpha_ptr & 15;
+			alpha_shift = 4;
+		}
+		else
+		{
+			alpha = *alpha_ptr >> 4;
+			alpha_shift = 0;
+			alpha_ptr++;
+		}
+		break;
+	}
+	color = palette[*data++];
+	for (;;)
+	{
+		int weight;
+
+		if (remaining + dest_weight <= max_weight)
+			weight = remaining;
+		else
+			weight = max_weight - dest_weight;
+
+		int alpha_weight = weight * alpha;
+		int color_weight = alpha_weight / k_opaque_alpha;
+
+		dest->red += color.red * color_weight;
+		dest->blue += color.blue * color_weight;
+		dest->green += color.green * color_weight;
+		dest->weight += color_weight;
+		dest->alpha += alpha_weight;
+		dest_weight += weight;
+		if (dest_weight == max_weight)
+		{
+			dest++;
+			dest_weight = 0;
+		}
+		remaining -= weight;
+		if (remaining == 0)
+		{
+			x++;
+			if (x >= right)
+				break;
+			switch (alpha_depth)
+			{
+			case 1:
+				alpha = *data != 0 ? k_opaque_alpha : 0;
+				break;
+			case 4:
+				if (alpha_shift == 0)
+				{
+					alpha = *alpha_ptr & 15;
+					alpha_shift = 4;
+				}
+				else
+				{
+					alpha = *alpha_ptr >> 4;
+					alpha_shift = 0;
+					alpha_ptr++;
+				}
+				break;
+			}
+			color = palette[*data++];
+			remaining = pixel_weight;
+		}
+	}
+}
+
+// The lines of the result: from the first to the last pixel on which something falls.
+static void compute_rows(t_bitmap_layer_24 const& layer, std::vector<t_bitmap_row>& rows, t_screen_rect& dest_rect,
+                         int scale)
+{
+	t_screen_rect rect = layer.get_rect();
+	int           height = layer.get_height();
+	int           max_width = (rect.right * scale + k_scale_unit - 1) >> k_scale_shift;
+	int           start_fraction = (rect.top * scale) & (k_scale_unit - 1);
+
+	dest_rect.left = (rect.left * scale) >> k_scale_shift;
+	dest_rect.top = (rect.top * scale) >> k_scale_shift;
+	dest_rect.right = dest_rect.left;
+	rows.clear();
+	rows.reserve(height);
+
+	int          y = 0;
+	int          fraction = start_fraction;
+	int          remaining = scale;
+	t_bitmap_row row;
+
+	row.left = max_width;
+	row.right = 0;
+	row.offset = 0;
+	while (y < height)
+	{
+		int amount;
+
+		if (remaining + fraction > k_scale_unit)
+			amount = k_scale_unit - fraction;
+		else
+			amount = remaining;
+
+		t_bitmap_row const* source = layer.get_row(y);
+		int                 x = source->left + rect.left;
+		int                 left = ((x * scale) >> k_scale_shift) - dest_rect.left;
+
+		if (x < source->right + rect.left)
+		{
+			if (left < row.left)
+				row.left = left;
+
+			int right = (((source->right + rect.left) * scale + k_scale_unit - 1) >> k_scale_shift) - dest_rect.left;
+
+			if (right > row.right)
+				row.right = right;
+		}
+		fraction += amount;
+		remaining -= amount;
+		if (remaining == 0)
+		{
+			y++;
+			remaining = scale;
+		}
+		if (fraction == k_scale_unit || (y == height && fraction > 0))
+		{
+			if (row.left > row.right)
+				row.left = row.right;
+
+			int width = row.right - row.left;
+
+			rows.push_back(row);
+			if (row.right > dest_rect.right - dest_rect.left)
+				dest_rect.right = row.right + dest_rect.left;
+			row.offset += width;
+			fraction = 0;
+			row.left = max_width;
+			row.right = 0;
+		}
+	}
+	dest_rect.bottom = dest_rect.top + rows.size();
+}
+
+inline unsigned short convert_pixel(t_int_pixel const* pixel)
+{
+	t_pixel_24 color;
+
+	if (pixel->weight == k_full_weight)
+	{
+		color.red = pixel->red >> 20;
+		color.green = pixel->green >> 20;
+		color.blue = pixel->blue >> 20;
+	}
+	else if (pixel->weight > 0)
+	{
+		color.red = pixel->red / pixel->weight;
+		color.green = pixel->green / pixel->weight;
+		color.blue = pixel->blue / pixel->weight;
+	}
+	return convert_to_16_bit(color);
+}
+
+// The offset is that of the first pixel in the data of the layer: two opacities share a byte.
+static void convert_line(t_int_pixel const* source, unsigned short* dest, unsigned char* alpha_mask, int width,
+                         int alpha_depth, int offset)
+{
+	t_pixel_24 color; // Unused
+
+	dest += offset;
+	switch (alpha_depth)
+	{
+	case 0:
+		while (width-- != 0)
+			*dest++ = convert_pixel(source++);
+		break;
+	case 4:
+		alpha_mask += offset >> 1;
+		if (offset & 1)
+		{
+			if (source->alpha > 0)
+				*dest = convert_pixel(source);
+			*alpha_mask |= (source->alpha >> 20) << 4;
+			alpha_mask++;
+			dest++;
+			source++;
+			width--;
+		}
+
+		int odd = width & 1;
+
+		width >>= 1;
+		while (width-- != 0)
+		{
+			if (source->alpha > 0)
+				*dest = convert_pixel(source);
+			*alpha_mask = source->alpha >> 20;
+			dest++;
+			source++;
+			if (source->alpha > 0)
+				*dest = convert_pixel(source);
+			*alpha_mask |= (source->alpha >> 20) << 4;
+			alpha_mask++;
+			dest++;
+			source++;
+		}
+		if (odd)
+		{
+			if (source->alpha > 0)
+				*dest = convert_pixel(source);
+			*alpha_mask = source->alpha >> 20;
+		}
+	}
+}
+
+// A layer with one bit of transparency gets four, because of its edges.
+t_bitmap_layer* scale_bitmap_layer(t_bitmap_layer_24 const& layer, double scale)
+{
+	int                       int_scale = scale * k_scale_unit;
+	std::vector<t_bitmap_row> rows;
+	t_pixel_24 const*         palette = layer.get_palette().begin(); // Never read
+	std::vector<t_int_pixel>  scan_line;
+	t_screen_rect             rect = layer.get_rect();
+	int                       height = layer.get_height();
+	t_screen_rect             dest_rect;
+
+	compute_rows(layer, rows, dest_rect, int_scale);
+
+	int                            alpha_depth = layer.get_alpha_depth();
+	t_shared_array<unsigned short> data;
+	t_shared_array<unsigned char>  alpha_mask;
+
+	if (rows.size() == 0)
+		return new t_bitmap_layer_16(layer.get_name(), dest_rect, 0, 0, data, alpha_mask);
+	if (alpha_depth == 1)
+		alpha_depth = 4;
+	scan_line.resize(dest_rect.width());
+
+	t_bitmap_row row = rows.back();
+	int          size = row.offset + row.right - row.left;
+
+	data = new unsigned short[size];
+	if (alpha_depth == 4)
+		alpha_mask = new unsigned char[(size + 1) >> 1];
+
+	int row_num = 0;
+	int y = 0;
+	int fraction = (rect.top * int_scale) & (k_scale_unit - 1);
+	int remaining = int_scale;
+
+	if (rows.size() > 0)
+		row = rows[0];
+	memset(scan_line.begin(), 0, scan_line.size() * sizeof(t_int_pixel));
+	while (y < height)
+	{
+		int amount;
+
+		if (remaining + fraction > k_scale_unit)
+			amount = k_scale_unit - fraction;
+		else
+			amount = remaining;
+
+		t_bitmap_row const* source = layer.get_row(y);
+		int                 x = source->left + rect.left;
+		int                 left = ((x * int_scale) >> k_scale_shift) - dest_rect.left;
+
+		if (x < source->right + rect.left)
+			draw_scan_line(layer, y, scan_line.begin() + left, int_scale, amount);
+		fraction += amount;
+		remaining -= amount;
+		if (remaining == 0)
+		{
+			y++;
+			remaining = int_scale;
+		}
+		if (fraction == k_scale_unit || (y == height && fraction > 0))
+		{
+			t_int_pixel* pixels = scan_line.begin() + row.left;
+			int          width = row.right - row.left;
+
+			assert(row.right <= scan_line.size());
+			if (width > 0)
+			{
+				convert_line(pixels, data.get(), alpha_mask.get(), width, alpha_depth, row.offset);
+				memset(pixels, 0, width * sizeof(t_int_pixel));
+			}
+			row_num++;
+			if (row_num < rows.size())
+				row = rows[row_num];
+			fraction = 0;
+		}
+	}
+	return new t_bitmap_layer_16(layer.get_name(), dest_rect, alpha_depth, rows.begin(), data, alpha_mask);
+}
+
+void scale_group(t_bitmap_group_24 const& group, t_bitmap_group& result, double scale)
+{
+	t_bitmap_group_24::const_iterator layer;
+
+	result.reserve(group.size());
+	for (layer = group.begin(); layer != group.end(); layer++)
+		result.push_back(scale_bitmap_layer(*layer, scale));
+}

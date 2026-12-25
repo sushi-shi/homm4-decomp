@@ -1,0 +1,23 @@
+// Which cells of a preset battlefield can be walked on.
+#ifndef BATTLEFIELD_PASSABLITY_MAP_H
+#define BATTLEFIELD_PASSABLITY_MAP_H
+
+#include <streambuf>
+
+#include "counted_object.h"
+#include "isometric_map.h"
+
+class t_progress_handler;
+
+class t_battlefield_passablity_map : public t_isometric_map<signed char>, public t_counted_object
+{
+public:
+	t_battlefield_passablity_map();
+	t_battlefield_passablity_map(int size, int tile_height, t_screen_point const& view_size, signed char const& value);
+	virtual ~t_battlefield_passablity_map();
+
+	void read(std::streambuf& stream, int version);
+	void write(std::streambuf& stream, t_progress_handler* handler);
+};
+
+#endif

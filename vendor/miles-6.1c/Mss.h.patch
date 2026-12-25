@@ -1,0 +1,11 @@
+--- a/Mss.h
++++ b/Mss.h
+@@ -26,7 +26,7 @@
+ 
+ #ifndef MSS_VERSION
+ 
+-#define MSS_VERSION      "6.1a"
++#define MSS_VERSION      "6.1c"
+ #define MSS_MAJOR_VERSION 6
+ #define MSS_MINOR_VERSION 1
+ #define MSS_SUB_VERSION   1

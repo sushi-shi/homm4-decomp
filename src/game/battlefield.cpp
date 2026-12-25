@@ -1,0 +1,6360 @@
+// The battlefield: its cells, its creatures and what happens to them.
+#include "precompiled.h"
+#include "battlefield.h"
+
+#include <limits.h>
+#include <math.h>
+#include <stdlib.h>
+#include <string.h>
+
+#include <algorithm>
+#include <iostream>
+
+#include "abstract_combat_ai_action.h"
+#include "abstract_grail_data_source.h"
+#include "adv_object_strings.h"
+#include "adventure_frame.h"
+#include "adventure_map.h"
+#include "angle.h"
+#include "animated_window.h"
+#include "animation.h"
+#include "animation_cache.h"
+#include "artifact.h"
+#include "artifact_properties.h"
+#include "artifact_props.h"
+#include "attack.h"
+#include "attack_angle.h"
+#include "attackable_obstacle.h"
+#include "battlefield_metrics.h"
+#include "battlefield_preset_map_in_game.h"
+#include "battlefield_size.h"
+#include "battlefield_terrain_map.h"
+#include "battlefield_window.h"
+#include "bitmap_group_cache.h"
+#include "bitmap_group_window.h"
+#include "building_traits.h"
+#include "button.h"
+#include "cached_grail_data_source.h"
+#include "can_cast.h"
+#include "castle_gate.h"
+#include "cloud_animation.h"
+#include "combat_actor_model.h"
+#include "combat_actor_model_cache.h"
+#include "combat_ai.h"
+#include "combat_ai_melee_action.h"
+#include "combat_area_shader.h"
+#include "combat_area_shader_map.h"
+#include "combat_castle.h"
+#include "combat_context.h"
+#include "combat_creature.h"
+#include "combat_escape_data.h"
+#include "combat_flinch.h"
+#include "combat_footprint.h"
+#include "combat_label.h"
+#include "combat_non_blocking_message_displayer.h"
+#include "combat_object_model_cache.h"
+#include "combat_obstacle_placer.h"
+#include "combat_path_finder.h"
+#include "combat_reader.h"
+#include "combat_result.h"
+#include "combat_sounds.h"
+#include "combat_spell.h"
+#include "combat_spell_registration.h"
+#include "combat_target.h"
+#include "combat_user_action.h"
+#include "combat_window.h"
+#include "compound_object.h"
+#include "convert_16_bit.h"
+#include "counted_animation.h"
+#include "creature.h"
+#include "creature_array.h"
+#include "creature_traits.h"
+#include "dialog_combat_creature.h"
+#include "elements_of.h"
+#include "enum_operators.h"
+#include "external_string.h"
+#include "format_string.h"
+#include "game_time.h"
+#include "get_artifact_damage_modifier.h"
+#include "hero.h"
+#include "hero_keyword_replacer.h"
+#include "main_window.h"
+#include "mana_leech.h"
+#include "missile_type.h"
+#include "move_missile.h"
+#include "music.h"
+#include "network_combat.h"
+#include "open_gate_animation.h"
+#include "options.h"
+#include "pixel_24.h"
+#include "play_combat_animation.h"
+#include "play_combat_flight.h"
+#include "play_combat_walk.h"
+#include "player.h"
+#include "pointer_cache.h"
+#include "random.h"
+#include "replace_keywords.h"
+#include "report_combat_results.h"
+#include "run_combat.h"
+#include "scroll_menu.h"
+#include "simple_dialog.h"
+#include "skill_properties.h"
+#include "sound_configurations.h"
+#include "spell_effect_window.h"
+#include "spell_properties.h"
+#include "spellbook_window.h"
+#include "standard_fonts.h"
+#include "stationary_combat_object.h"
+#include "streambuf_operators.h"
+#include "teleport_ability.h"
+#include "terrain.h"
+#include "text_window.h"
+#include "threat_footprint.h"
+#include "timed_window.h"
+#include "town.h"
+
+inline t_combat_path_finder& t_battlefield::get_current_path_finder() const
+{
+	return m_acting_creature->get_path_finder(false);
+}
+
+inline t_point_2d<t_rational<int> > t_battlefield::get_logical_point(t_screen_point const& point) const
+{
+	t_point_2d<t_rational<int> > const& ratio = get_view_ratio();
+
+	t_rational<int>                     y(point.y);
+	t_rational<int>                     x(point.x);
+
+	return t_point_2d<t_rational<int> >(x / ratio.x, y / ratio.y);
+}
+
+template <class t_iterator>
+inline t_iterator next_iterator(t_iterator iterator)
+{
+	return ++iterator;
+}
+
+template <class t_iterator>
+inline t_iterator prior_iterator(t_iterator iterator)
+{
+	return --iterator;
+}
+
+int get_area_attack_radius(t_combat_creature const& creature)
+{
+	switch (creature.get_creature_type())
+	{
+	case k_creature_catapult:
+		return 128;
+	case k_creature_cyclops:
+	case k_creature_gargantuan:
+	case k_creature_none:
+		return 80;
+	default:
+		return 0;
+	}
+}
+
+bool is_hero_or_catapult(t_combat_creature const& creature)
+{
+	t_creature_type type = creature.get_creature_type();
+
+	if (type == k_creature_none || type == k_creature_catapult)
+		return true;
+	return false;
+}
+
+t_attack_angle const* t_attack_angle_list::get_closest() const
+{
+	t_attack_angle const* result = 0;
+	const_iterator        angle;
+
+	for (angle = begin(); angle != end(); ++angle)
+	{
+		if (result == 0 || angle->path_cost < result->path_cost)
+			result = angle;
+	}
+	return result;
+}
+
+t_attack_angle const* t_attack_angle_list::get_farthest() const
+{
+	t_attack_angle const* result = 0;
+	const_iterator        angle;
+
+	for (angle = begin(); angle != end(); ++angle)
+	{
+		if (result == 0 || angle->path_cost > result->path_cost)
+			result = angle;
+	}
+	return result;
+}
+
+// The program has no copy of the four functions of this class.
+t_battlefield::t_end_damage_spell_data::t_end_damage_spell_data(t_combat_creature* creature, t_spell spell,
+                                                                t_combat_action_message const& message)
+	: m_creature(creature), m_spell(spell), m_message(message)
+{
+}
+t_combat_creature* t_battlefield::t_end_damage_spell_data::get_creature() const
+{
+	return m_creature;
+}
+t_spell t_battlefield::t_end_damage_spell_data::get_spell() const
+{
+	return m_spell;
+}
+t_combat_action_message const& t_battlefield::t_end_damage_spell_data::get_message() const
+{
+	return m_message;
+}
+
+t_battlefield::t_missile_strike_data::t_missile_strike_data(bool is_physical_attack, t_combat_action_message const& message)
+	: m_is_physical_attack(is_physical_attack), m_message(message)
+{
+}
+
+bool t_battlefield::t_missile_strike_data::get_is_physical_attack() const
+{
+	return m_is_physical_attack;
+}
+
+t_combat_action_message const& t_battlefield::t_missile_strike_data::get_message() const
+{
+	return m_message;
+}
+
+extern t_animation_cache const k_spell_cursor("cursor.combat.cast_spell");
+static t_bitmap_group_cache const k_spell_cannot_cast_cursor("cursor.combat.no_cast");
+static t_bitmap_group_cache const k_blocked_cursor("cursor.blocked");
+static t_bitmap_group_cache const k_info_cursor("cursor.combat.info");
+static t_bitmap_group_cache const k_normal_cursor("cursor.combat.normal");
+static t_bitmap_group_cache const k_walk_cursor("cursor.combat.walk");
+static t_bitmap_group_cache const k_fly_cursor("cursor.combat.fly");
+static t_bitmap_group_cache const k_shoot_cursor("cursor.combat.shoot");
+static t_bitmap_group_cache const k_tower_cursor("cursor.combat.tower");
+
+static t_bitmap_group_cache const k_melee_cursors[k_melee_cursor_count] =
+{
+	t_bitmap_group_cache("cursor.combat.melee.northeast"),
+	t_bitmap_group_cache("cursor.combat.melee.east_northeast"),
+	t_bitmap_group_cache("cursor.combat.melee.east"),
+	t_bitmap_group_cache("cursor.combat.melee.east_southeast"),
+	t_bitmap_group_cache("cursor.combat.melee.southeast"),
+	t_bitmap_group_cache("cursor.combat.melee.south_southeast"),
+	t_bitmap_group_cache("cursor.combat.melee.south"),
+	t_bitmap_group_cache("cursor.combat.melee.south_southwest"),
+	t_bitmap_group_cache("cursor.combat.melee.southwest"),
+	t_bitmap_group_cache("cursor.combat.melee.west_southwest"),
+	t_bitmap_group_cache("cursor.combat.melee.west"),
+	t_bitmap_group_cache("cursor.combat.melee.west_northwest"),
+	t_bitmap_group_cache("cursor.combat.melee.northwest"),
+	t_bitmap_group_cache("cursor.combat.melee.north_northwest"),
+	t_bitmap_group_cache("cursor.combat.melee.north"),
+	t_bitmap_group_cache("cursor.combat.melee.north_northeast")
+};
+
+static t_cached_ptr<t_combat_castle> get_castle(t_town_image_level level, t_town_type type)
+{
+	if (level == k_town_image_village)
+		return t_cached_ptr<t_combat_castle>();
+
+	static t_pointer_cache<t_combat_castle> s_castles[k_town_type_count][k_town_image_level_count - 1];
+	static bool                             s_is_initialized = false;
+
+	if (!s_is_initialized)
+	{
+		std::string name;
+
+		s_is_initialized = true;
+		for (t_town_type i = t_town_type(0); i < k_town_type_count; enum_incr(i))
+		{
+			for (t_town_image_level j = k_town_image_fort; j < k_town_image_level_count; enum_incr(j))
+			{
+				name = k_town_keyword[i];
+				name += ".";
+				name += get_town_image_keyword(j);
+				s_castles[i][j - 1] = t_pointer_cache<t_combat_castle>(name);
+			}
+		}
+	}
+
+	t_cached_ptr<t_combat_castle> result = s_castles[type][level - 1].get();
+
+	if (result.get() == 0)
+		result = s_castles[k_town_order][level - 1].get();
+	return result;
+}
+
+static t_pointer_cache<t_combat_castle> const k_garrison_castle("garrison.garrison"); // for a place that is no town
+
+static t_cached_ptr<t_combat_castle> get_castle(t_town const* town)
+{
+	return get_castle(town->get_castle_level(), town->get_type());
+}
+
+static void get_castle_objects(t_combat_castle& castle, std::vector<t_combat_object_model_cache>& result, double scale)
+{
+	std::vector<t_combat_castle_item> const& items = castle.get_objects();
+
+	result.clear();
+	result.reserve(items.size());
+	for (int i = 0; i < items.size(); i++)
+		result.push_back(get_combat_object_model_cache(items[i].model_name, scale));
+}
+
+static void flatten_area(t_compound_object_model const& model, t_map_point_2d const& position, t_battlefield_terrain_map& map, int height)
+{
+	t_map_point_2d size = model.get_footprint_size();
+	t_map_rect_2d  rect;
+	t_map_point_2d point;
+
+	size <<= 4;
+	rect.top_left = position;
+	rect.bottom_right = position + size;
+	rect.top_left >>= 5;
+	rect.bottom_right.column += 31;
+	rect.bottom_right.row += 31;
+	rect.bottom_right >>= 5;
+
+	for (point.row = rect.top(); point.row <= rect.bottom(); point.row++)
+	{
+		for (point.column = rect.left(); point.column <= rect.right(); point.column++)
+		{
+			if (!map.is_valid(point))
+				continue;
+			map.reset_height(point, height);
+		}
+	}
+}
+
+static void flatten_castle(t_combat_castle const& castle, std::vector<t_cached_ptr<t_compound_object_model> > const& models,
+                           t_battlefield_terrain_map& map, int height)
+{
+	std::vector<t_combat_castle_item> const& items = castle.get_objects();
+
+	for (int i = 0; i < items.size(); i++)
+		flatten_area(*models[i], items[i].position, map, height);
+}
+
+// The first row before the castle.
+static int find_castle_row(t_combat_castle const& castle, std::vector<t_cached_ptr<t_compound_object_model> > const& models)
+{
+	std::vector<t_combat_castle_item> const& items = castle.get_objects();
+	t_map_point_2d                           position;
+	int                                      row = 0;
+	t_cached_ptr<t_compound_object_model>    model;
+	int                                      result = 0;
+
+	for (int i = 0; i < items.size(); i++)
+	{
+		model = models[i];
+
+		position = items[i].position;
+		row = model->get_footprint_size().row + (position.row >> 4);
+		if (row > result)
+			result = row;
+	}
+	return result;
+}
+
+static int find_castle_inside_row(t_combat_castle const& castle, std::vector<t_cached_ptr<t_compound_object_model> > const& models)
+{
+	int                                      result = 0;
+	std::vector<t_combat_castle_item> const& items = castle.get_objects();
+	t_map_point_2d                           position;
+	int                                      row = 0;
+
+	for (int i = 0; i < items.size(); i++)
+	{
+		position = items[i].position;
+		row = position.row >> 4;
+		if (row > result)
+			result = row;
+	}
+	return result;
+}
+
+static void draw_moat(t_battlefield_terrain_map& map, int start, int end)
+{
+	t_map_point_2d point;
+
+	for (point.row = start; point.row < end; point.row++)
+	{
+		point.column = map.get_tile_row_start(point.row);
+
+		int stop = map.get_tile_row_end(point.row);
+
+		for (; point.column < stop; point.column++)
+		{
+			t_battlefield_terrain_tile& tile = map.get_tile(point);
+
+			tile.set_terrain(k_terrain_river);
+			tile.set_terrain_subtype(0);
+		}
+	}
+	map.set_river_height();
+}
+
+static t_external_string const k_text_damage_range_1("text_damage_range_1");
+static t_external_string const k_text_damage_range_2("text_damage_range_2");
+
+t_battlefield::t_battlefield(t_creature_array* attacker, t_creature_array* defender, t_combat_escape_data const& escape_data, int seed)
+	: t_idle_processor(0, 20), m_escape_data(&escape_data)
+{
+	m_view_size = compute_view_size_id(t_window::get_main_window()->get_client_rect().bottom_right());
+	m_armies[0] = attacker;
+	m_armies[1] = defender;
+	initialize(seed);
+}
+
+t_battlefield::t_battlefield(t_combat_context& context, t_screen_point const& view_size, t_battlefield_terrain_map& map,
+                             t_combat_window* window,
+                             std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > const& preset_maps, bool is_sea_battle,
+                             t_combat_escape_data const* escape_data, int seed)
+	: t_idle_processor(0, 20), m_map(map.get_size() * 2, k_combat_tile_height, k_battlefield_size, t_battlefield_cell()),
+	  m_vertices(map.get_size() * 2, k_combat_tile_height, k_battlefield_size, t_battlefield_cell_vertex()),
+	  m_escape_data(escape_data),
+	  m_view_size(compute_view_size_id(view_size))
+{
+	m_armies[0] = context.get_attacker();
+	m_armies[1] = context.get_defender();
+	initialize(seed);
+	m_combat_window = window;
+	m_is_sea_battle = is_sea_battle;
+	m_castle_level = context.get_defender()->get_castle_level();
+
+	t_town* town = context.get_town();
+
+	m_is_town_battle = town != 0;
+
+	t_cached_ptr<t_combat_castle> castle;
+	t_town_type                   town_type;
+
+	if (town != 0)
+	{
+		castle = get_castle(town);
+		town_type = town->get_type();
+	}
+	else if (m_castle_level != k_town_image_village)
+	{
+		castle = k_garrison_castle.get();
+		town_type = k_town_none;
+	}
+	initialize_map(context, map, castle, preset_maps, town_type);
+	for (int i = 0; i < 2; i++)
+	{
+		m_magic_dampener_bonus[i] = m_armies[i]->get_magic_dampener_bonus();
+		if (m_magic_dampener_bonus[i] < 0)
+			m_magic_dampener_bonus[i] = 0;
+		else if (m_magic_dampener_bonus[i] > 100)
+			m_magic_dampener_bonus[i] = 100;
+	}
+}
+
+t_battlefield::t_battlefield(t_combat_context& context, t_screen_point const& view_size, t_battlefield_terrain_map& map,
+                             t_combat_window* window,
+                             std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > const& preset_maps, bool is_sea_battle,
+                             int const* magic_dampener_bonus, t_combat_escape_data const* escape_data,
+                             t_town_image_level castle_level, t_town_type town_type, bool is_garrison, int seed)
+	: t_idle_processor(0, 20), m_map(map.get_size() * 2, k_combat_tile_height, k_battlefield_size, t_battlefield_cell()),
+	  m_vertices(map.get_size() * 2, k_combat_tile_height, k_battlefield_size, t_battlefield_cell_vertex()),
+	  m_escape_data(escape_data),
+	  m_view_size(compute_view_size_id(view_size))
+{
+	m_armies[0] = context.get_attacker();
+	m_armies[1] = context.get_defender();
+	initialize(seed);
+	m_combat_window = window;
+	m_is_sea_battle = is_sea_battle;
+	m_castle_level = castle_level;
+	m_is_town_battle = town_type != k_town_none;
+
+	t_cached_ptr<t_combat_castle> castle;
+
+	if (castle_level != k_town_image_village)
+	{
+		if (is_garrison)
+			castle = k_garrison_castle.get();
+		else
+			castle = get_castle(castle_level, town_type);
+	}
+	initialize_map(context, map, castle, preset_maps, town_type);
+	for (int i = 0; i < 2; i++)
+	{
+		m_magic_dampener_bonus[i] = magic_dampener_bonus[i];
+		if (m_magic_dampener_bonus[i] < 0)
+			m_magic_dampener_bonus[i] = 0;
+		else if (m_magic_dampener_bonus[i] > 100)
+			m_magic_dampener_bonus[i] = 100;
+	}
+}
+
+// Ours, not proven: that this object is a t_screen_point, and that the generator has a variable.
+void t_battlefield::initialize(int seed)
+{
+	t_screen_point point; // Unused: the game constructs it
+	int            i;
+
+	m_data_cache.initialize(*this);
+
+	t_combat_random_number_generator* generator = new t_combat_random_number_generator(seed, this);
+
+	m_random.reset(generator);
+	m_action_is_announced = false;
+	m_waits_for_remote_action = false;
+	m_is_dialog_delay = false;
+	for (i = 0; i < 2; i++)
+	{
+		m_players[i] = m_armies[i]->get_owner();
+		m_auto_combat[i] = false;
+		m_used_town_gate[i] = false;
+		m_morale_changes[i] = 0;
+		m_retreat_checked[i] = false;
+		m_sanctuary_turns[i] = -1;
+		m_sanctuary_speeds[i] = 0;
+		m_lost_remote_player[i] = false;
+	}
+	m_castle_row = 0;
+	m_castle_level = k_town_image_village;
+	m_cursor_mode = k_combat_cursor_mode_ranged;
+	m_last_side_is_defender = true;
+	m_window = 0;
+	m_turn = 0;
+	m_combat_window = 0;
+	m_is_sea_battle = false;
+	m_next_battlefield_id = 1;
+	m_next_stationary_object_id = 1;
+	m_acting_creature = 0;
+	m_remote_action_id = 0;
+	m_action_id = 0;
+	m_state = k_combat_state_none;
+	m_end_animation_handler = bound_handler(*this, &t_battlefield::end_animation);
+	m_resolve_attacks_handler = bound_handler(*this, &t_battlefield::resolve_attacks);
+	m_blocked_cursor.create(k_blocked_cursor.get());
+	m_normal_cursor.create(k_normal_cursor.get());
+	m_walk_cursor.create(k_walk_cursor.get());
+	m_fly_cursor.create(k_fly_cursor.get());
+	m_shoot_cursor.create(k_shoot_cursor.get());
+	m_message_displayer.reset(new t_combat_non_blocking_message_displayer(*this));
+	for (i = 0; i < k_melee_cursor_count; i++)
+		m_melee_cursors[i].create(k_melee_cursors[i].get());
+	m_info_cursor.create(k_info_cursor.get());
+	m_spell_cannot_cast_cursor.create(k_spell_cannot_cast_cursor.get());
+	m_tower_cursor.create(k_tower_cursor.get());
+
+	t_screen_rect rect;
+
+	m_spell_cursor_animation = k_spell_cursor.get();
+	rect = m_spell_cursor_animation->get_rect();
+	m_spell_cursor = new t_mouse_window(t_screen_point(0, 0));
+	m_spell_cursor->set_visible(false);
+	m_spell_cursor->set_hot_spot(rect.size() / 2);
+
+	// the parent keeps it
+	t_animated_window* window = new t_animated_window(m_spell_cursor_animation, t_screen_point(0, 0), 100, m_spell_cursor);
+
+	m_animation_count = 0;
+	for (i = 0; i < 2; i++)
+	{
+		t_abstract_grail_data_source const& source = m_armies[i]->get_grail_data();
+
+		m_grail_data[i].reset(new t_cached_grail_data_source(source));
+	}
+	m_sequence_loader.start();
+}
+
+void t_battlefield::initialize_map(t_combat_context& context, t_battlefield_terrain_map& map, t_cached_ptr<t_combat_castle> castle,
+                                   std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > const& preset_maps,
+                                   t_town_type town_type)
+{
+	t_map_point_2d corner;
+
+	corner.row = 0;
+	corner.column = map.get_tile_vertex_row_start(0);
+	m_base_height = map.get_tile_vertex(corner).get_height();
+	m_castle_row = 0;
+	m_castle_inside_row = 0;
+
+	std::vector<t_combat_object_model_cache>            caches;
+	std::vector<t_cached_ptr<t_compound_object_model> > models;
+
+	if (castle.get() != 0)
+	{
+		get_castle_objects(*castle, caches, get_model_scale());
+		for (int i = 0; i < caches.size(); i++)
+			models.push_back(caches[i].get());
+		flatten_castle(*castle, models, map, m_base_height);
+		m_castle_row = find_castle_row(*castle, models);
+		m_castle_inside_row = find_castle_inside_row(*castle, models);
+		if (m_castle_level >= k_town_image_citadel)
+			draw_moat(map, (m_castle_row + 1) >> 1, ((m_castle_row + 1) >> 1) + 2);
+	}
+	map.recalculate_vertex_lighting();
+	initialize_cell_map(map);
+	initialize_cell_vertex_map(map);
+	if (castle.get() != 0)
+		place_castle(*castle, caches, town_type);
+	set_preset_passability_maps(preset_maps);
+	set_forbidden_cells();
+
+	t_combat_obstacle_placer placer(*this, castle.get() != 0, m_castle_row);
+
+	placer.execute();
+}
+
+t_battlefield::~t_battlefield()
+{
+	m_combat_window = 0;
+	clear();
+}
+
+void t_battlefield::clear()
+{
+	t_combat_object_list::iterator object = objects_begin();
+	t_combat_object_list::iterator stop = objects_end();
+
+	for (; object != stop; object++)
+		(*object)->on_battlefield_destruction();
+	m_attackable_obstacles.clear();
+	m_attacks.clear();
+	m_creatures.clear();
+	m_default_spell = 0;
+	m_drift_windows.clear();
+	m_removed_creatures.clear();
+	m_gate = 0;
+	m_last_moused_creature = 0;
+	m_objects.clear();
+	m_delayed_actions.clear();
+	m_selected_creatures.clear();
+	m_spell = 0;
+	m_target = 0;
+	m_castle_objects.clear();
+	m_message_displayer->erase_action_message();
+	m_shading_creature = 0;
+	while (!m_animations.empty())
+		m_animations.front()->animation_ended();
+}
+
+t_combat_window* t_battlefield::get_combat_window() const
+{
+	return m_combat_window;
+}
+
+static void mark_as_grass(t_compound_object_model const& model, t_map_point_2d const& position, t_battlefield& battlefield)
+{
+	t_map_point_2d size = model.get_footprint_size();
+	t_map_rect_2d  rect;
+	t_map_point_2d point;
+
+	size <<= 4;
+	rect.top_left = position;
+	rect.bottom_right = position + size;
+	rect.top_left >>= 4;
+	rect.bottom_right.column += 15;
+	rect.bottom_right.row += 15;
+	rect.bottom_right >>= 4;
+
+	for (point.row = rect.top(); point.row < rect.bottom(); point.row++)
+	{
+		for (point.column = rect.left(); point.column < rect.right(); point.column++)
+		{
+			if (!battlefield.is_valid(point))
+				continue;
+			battlefield.get_cell(point).set_terrain_type(k_terrain_grass, 0);
+		}
+	}
+}
+
+void t_battlefield::place_castle(t_combat_castle const& castle, std::vector<t_combat_object_model_cache> const& models,
+                                 t_town_type town_type)
+{
+	std::vector<t_combat_castle_item> const& items = castle.get_objects();
+	t_combat_object_model_cache              cache;
+	t_cached_ptr<t_compound_object_model>    model;
+	t_map_point_2d                           position;
+
+	m_castle_row = 0;
+	for (unsigned int i = 0; i < items.size(); i++)
+	{
+		cache = models[i];
+		model = cache.get();
+		position = items[i].position;
+
+		int row = model->get_footprint_size().row + (position.row >> 4);
+
+		if (row > m_castle_row)
+			m_castle_row = row;
+		if (model->get_segments().size() == 1)
+		{
+			t_stationary_combat_object* object = new t_stationary_combat_object(*this, cache, true);
+
+			if (!object->is_underlay())
+				m_castle_objects.push_back(object);
+			place_object(object, position);
+		}
+		else
+		{
+			t_counted_ptr<t_compound_object> object;
+			t_castle_gate*                   gate = 0; // Never read
+
+			if (model->get_type() == k_obstacle_castle_gate)
+			{
+				m_gate = new t_castle_gate(*this, cache, town_type);
+				object = m_gate.get();
+				m_gate->enable_animation(false);
+			}
+			else
+				object = new t_compound_object(cache);
+			object->place(*this, position);
+
+			std::vector<t_stationary_combat_object*> const& segments = object->get_objects();
+
+			for (int j = 0; j < segments.size(); j++)
+				m_castle_objects.push_back(segments[j]);
+		}
+		mark_as_grass(*models[i].get(), items[i].position, *this);
+	}
+}
+
+void t_battlefield::set_preset_passability_maps(std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > const& preset_maps)
+{
+	t_combat_window*  window = get_combat_window();
+	t_combat_context* context = window->get_context();
+	t_adv_map_point   location = context->get_location();
+	bool              on_bridge = location.on_bridge;
+
+	for (int i = 0; i < preset_maps.size(); i++)
+	{
+		t_counted_ptr<t_battlefield_passablity_map> map = preset_maps[i]->get_passability_map();
+		t_map_point_2d                              point;
+
+		if (m_map.get_size() != map->get_size())
+			continue;
+		for (point.row = m_map.get_size(); point.row-- != 0;)
+		{
+			point.column = m_map.get_row_start(point.row);
+
+			int end = m_map.get_row_end(point.row);
+
+			if (point.column != map->get_row_start(point.row) || end != map->get_row_end(point.row))
+				continue;
+
+			t_battlefield_cell* cell = &m_map.get(point);
+			signed char const*  value = &map->get(point);
+
+			while (point.column < end)
+			{
+				switch (*value)
+				{
+				case 0:
+					if (on_bridge)
+					{
+						cell->set_forbidden(true);
+						cell->set_no_grid(true);
+						cell->set_obstacle_allowed(true);
+					}
+					break;
+				case -1:
+					cell->set_forbidden(true);
+					cell->set_no_grid(true);
+					cell->set_obstacle_allowed(false);
+					break;
+				case 1:
+					cell->set_terrain_type(k_terrain_grass, 0);
+					cell->set_forbidden(false);
+					cell->set_no_grid(false);
+					cell->set_obstacle_allowed(!on_bridge);
+					break;
+				case 2:
+					cell->set_terrain_type(k_terrain_grass, 0);
+					cell->set_forbidden(false);
+					cell->set_no_grid(false);
+					cell->set_obstacle_allowed(false);
+					break;
+				}
+				cell++;
+				value++;
+				point.column++;
+			}
+		}
+	}
+}
+
+// The outermost cells cannot be entered, and the corner at the top is cut off.
+void t_battlefield::set_forbidden_cells()
+{
+	t_map_point_2d point;
+
+	point.row = m_map.get_size();
+	while (point.row-- != 0)
+	{
+		point.column = m_map.get_row_start(point.row);
+
+		int                 end = m_map.get_row_end(point.row);
+		t_battlefield_cell* cell = &m_map.get(point);
+
+		cell->set_forbidden(true);
+		while (point.column < end)
+		{
+			if (point.column + point.row <= 54)
+				cell->set_forbidden(true);
+			cell++;
+			point.column++;
+		}
+		cell[-1].set_forbidden(true);
+	}
+}
+
+// The list has the greater depths first.
+void t_battlefield::add(t_combat_creature* creature)
+{
+	t_combat_creature_list::iterator position = m_creatures.begin();
+	t_combat_creature_list::iterator stop = m_creatures.end();
+	int                              depth = creature->get_depth();
+
+	for (; position != stop; ++position)
+	{
+		int other_depth = (*position)->get_depth();
+
+		if (depth > other_depth)
+			break;
+	}
+	m_creatures.insert(position, creature);
+}
+
+void t_battlefield::set_creature_drawing_order(t_combat_creature& creature)
+{
+	int                              depth = creature.get_depth();
+	t_combat_creature_list::iterator position = m_creatures.begin();
+	t_combat_creature_list::iterator stop = m_creatures.end();
+	t_combat_creature_list::iterator place;
+
+	for (; position != stop; ++position)
+	{
+		if (position->get() == &creature)
+			break;
+	}
+	if (position == stop)
+		return;
+	place = position;
+	++place;
+	m_creatures.erase(position);
+
+	t_combat_creature_list::iterator start = m_creatures.begin();
+
+	while (place != start)
+	{
+		--place;
+		if (depth <= (*place)->get_depth())
+		{
+			++place;
+			break;
+		}
+	}
+	stop = m_creatures.end();
+	for (; place != stop; ++place)
+	{
+		if (depth >= (*place)->get_depth())
+			break;
+	}
+	m_creatures.insert(place, &creature);
+}
+
+void t_battlefield::remove(t_combat_creature* creature)
+{
+	t_combat_creature_list::iterator position = m_creatures.begin();
+
+	while (position != m_creatures.end())
+	{
+		if (position->get() == creature)
+		{
+			m_creatures.erase(position);
+			return;
+		}
+		position++;
+	}
+}
+
+bool t_battlefield::object_hit_test(t_abstract_combat_object const& object, unsigned long time, t_screen_point const& point) const
+{
+	t_screen_point position = subcell_to_screen_point(object.get_position());
+
+	return object.hit_test(time, point - position);
+}
+
+// Never called.
+int t_battlefield::compute_terrain_height_under_object(t_abstract_combat_object const& object) const
+{
+	return compute_terrain_height_under_object(object, object.get_position());
+}
+
+int t_battlefield::compute_terrain_height(t_map_point_2d const& position) const
+{
+	t_map_point_2d cell = position >> 4;
+	t_map_point_2d offset = position & 15;
+
+	if (!is_valid(cell))
+		return m_base_height;
+
+	t_quad<t_battlefield_cell_vertex const&> vertices = get_cell_vertex_quad(cell);
+	int                                      top = vertices.top.get_height();
+	int                                      right = vertices.right.get_height();
+	int                                      left = vertices.left.get_height();
+	int                                      bottom = vertices.bottom.get_height();
+
+	left = (left - top) * offset.row / 16 + top;
+	right = (bottom - right) * offset.row / 16 + right;
+
+	int height = (right - left) * offset.column / 16 + left;
+	return height;
+}
+
+int t_battlefield::compute_terrain_height(t_map_point_2d const& position, t_map_point_2d const& size) const
+{
+	t_map_point_2d center = position;
+
+	center += size >> 1;
+	return compute_terrain_height(center);
+}
+
+int t_battlefield::compute_terrain_height_under_object(t_abstract_combat_object const& object, t_map_point_2d const& position) const
+{
+	int            offset = object.get_footprint_size() << 3;
+	t_map_point_2d center(position.row + offset, position.column + offset);
+
+	return compute_terrain_height(center);
+}
+
+// Never called.
+t_quad<t_battlefield_cell_vertex&> t_battlefield::get_cell_vertex_quad(t_map_point_2d const& position)
+{
+	t_level_map_point_2d point(position, 0);
+
+	t_battlefield_cell_vertex& top = m_vertices.get(point);
+	point.row++;
+	t_battlefield_cell_vertex& left = m_vertices.get(point);
+	point.column++;
+	t_battlefield_cell_vertex& bottom = m_vertices.get(point);
+	point.row--;
+	t_battlefield_cell_vertex& right = m_vertices.get(point);
+
+	return t_quad<t_battlefield_cell_vertex&>(left, top, right, bottom);
+}
+
+t_quad<t_battlefield_cell_vertex const&> t_battlefield::get_cell_vertex_quad(t_map_point_2d const& position) const
+{
+	t_level_map_point_2d point(position, 0);
+
+	t_battlefield_cell_vertex const& top = m_vertices.get(point);
+	point.row++;
+	t_battlefield_cell_vertex const& left = m_vertices.get(point);
+	point.column++;
+	t_battlefield_cell_vertex const& bottom = m_vertices.get(point);
+	point.row--;
+	t_battlefield_cell_vertex const& right = m_vertices.get(point);
+
+	return t_quad<t_battlefield_cell_vertex const&>(left, top, right, bottom);
+}
+
+t_point_2d<t_rational<int> > const& t_battlefield::get_view_ratio() const
+{
+	return get_battlefield_view_size(m_view_size).ratio;
+}
+
+t_screen_point const& t_battlefield::get_view_size() const
+{
+	return get_battlefield_view_size(m_view_size).size;
+}
+
+void t_battlefield::initialize_cell_map(t_battlefield_terrain_map const& map)
+{
+	int            size = m_map.get_size();
+	t_map_point_2d point;
+
+	for (point.row = 0; point.row < size; point.row++)
+	{
+		int stop = m_map.get_row_end(point.row);
+		int start = m_map.get_row_start(point.row);
+
+		for (point.column = start; point.column < stop; point.column++)
+		{
+			t_map_point_2d                    position = point >> 1;
+			t_battlefield_terrain_tile const& tile = map.get_tile(position);
+
+			m_map.get(t_level_map_point_2d(point, 0)).set_terrain_type(tile.get_terrain(), tile.get_terrain_subtype());
+		}
+	}
+}
+
+// The map of the terrain has a vertex for every other one of the battlefield. Those
+// between get the mean height.
+void t_battlefield::initialize_cell_vertex_map(t_battlefield_terrain_map const& map)
+{
+	int            size = m_vertices.get_size();
+	t_map_point_2d point;
+	t_map_point_2d position;
+
+	for (position.row = 0, point.row = 0; position.row < size; position.row += 2, point.row++)
+	{
+		int start = m_vertices.get_row_start(position.row);
+		int stop = m_vertices.get_row_end(position.row);
+
+		position.column = start;
+		if (position.column & 1)
+			position.column++;
+		for (point.column = position.column >> 1; position.column < stop; position.column += 2, point.column++)
+		{
+			int height = map.get_tile_vertex(point).get_height();
+			m_vertices.get(t_level_map_point_2d(position, 0)).set_height(height);
+		}
+		position.column = start;
+		if (!(position.column & 1))
+			position.column++;
+		for (point.column = position.column >> 1; position.column < stop; position.column += 2, point.column++)
+		{
+			int height = map.get_tile_vertex(point).get_height();
+
+			t_map_point_2d next(point.row, point.column + 1);
+
+			height += map.get_tile_vertex(next).get_height();
+			m_vertices.get(t_level_map_point_2d(position, 0)).set_height((height + 1) / 2);
+		}
+	}
+	for (position.row = 1, point.row = 0; position.row < size; position.row += 2, point.row++)
+	{
+		int start = m_vertices.get_row_start(position.row);
+		int stop = m_vertices.get_row_end(position.row);
+
+		position.column = start;
+		if (position.column & 1)
+			position.column++;
+		for (point.column = position.column >> 1; position.column < stop; position.column += 2, point.column++)
+		{
+			int height = map.get_tile_vertex(point).get_height();
+
+			t_map_point_2d next(point.row + 1, point.column);
+
+			height += map.get_tile_vertex(next).get_height();
+			m_vertices.get(t_level_map_point_2d(position, 0)).set_height((height + 1) / 2);
+		}
+		position.column = start;
+		if (!(position.column & 1))
+			position.column++;
+		for (point.column = position.column >> 1; position.column < stop; position.column += 2, point.column++)
+		{
+			t_quad<t_battlefield_terrain_tile_vertex const&> vertices = map.get_tile_vertex_quad(point);
+
+			int height = vertices.top.get_height() + vertices.left.get_height() + vertices.bottom.get_height()
+			             + vertices.right.get_height();
+			m_vertices.get(t_level_map_point_2d(position, 0)).set_height((height + 2) / 4);
+		}
+	}
+}
+
+// Now and then one of the creatures that have nothing to do moves.
+void t_battlefield::on_idle()
+{
+	if (m_state != k_combat_state_player_turn && m_state != k_combat_state_remote_turn)
+		return;
+
+	int                              count = 0;
+	t_combat_creature_list::iterator creature;
+
+	for (creature = m_creatures.begin(); creature != m_creatures.end(); creature++)
+	{
+		if ((*creature)->get_number() > 0 && (*creature)->get_current_action() == k_combat_actor_action_wait
+		    && !(*creature)->is_active(k_spell_frozen))
+			count++;
+	}
+	if (count == 0)
+	{
+		set_delay(500);
+		return;
+	}
+
+	int index = random(count);
+
+	for (creature = m_creatures.begin(); creature != m_creatures.end(); creature++)
+	{
+		if ((*creature)->get_number() > 0 && (*creature)->get_current_action() == k_combat_actor_action_wait
+		    && !(*creature)->is_active(k_spell_frozen))
+		{
+			if (--index < 0)
+				break;
+		}
+	}
+
+	t_combat_creature* chosen = *creature;
+
+	chosen->set_animation(k_combat_actor_action_fidget);
+
+	int delay = chosen->get_frame_count(k_combat_actor_action_fidget) * 1000 / chosen->get_frames_per_second();
+
+	delay += random(1000, 3000);
+	set_delay(delay);
+}
+
+void t_battlefield::invalidate(t_abstract_combat_object& object) const
+{
+	if (m_window != 0)
+		m_window->invalidate_object(object);
+}
+
+void t_battlefield::stamp(t_abstract_combat_object* object, t_combat_footprint const& footprint, t_map_point_2d const& position)
+{
+	int            size = footprint.get_size();
+	t_map_point_2d cell;
+	t_map_point_2d offset;
+	bool const*    stamp = footprint.get();
+
+	for (offset.row = 0; offset.row < size; offset.row++)
+	{
+		for (offset.column = 0; offset.column < size; offset.column++)
+		{
+			if (!*stamp++)
+				continue;
+			cell = position + offset;
+			if (is_valid(cell))
+				m_map.get(cell).add(object);
+		}
+	}
+}
+
+void t_battlefield::unstamp(t_abstract_combat_object* object, t_combat_footprint const& footprint, t_map_point_2d const& position)
+{
+	int            size = footprint.get_size();
+	t_map_point_2d cell;
+	t_map_point_2d offset;
+	bool const*    stamp = footprint.get();
+
+	for (offset.row = 0; offset.row < size; offset.row++)
+	{
+		for (offset.column = 0; offset.column < size; offset.column++)
+		{
+			if (!*stamp++)
+				continue;
+			cell = position + offset;
+			if (m_map.is_valid(cell))
+				m_map.get(cell).remove(object);
+		}
+	}
+}
+
+void t_battlefield::place_object(t_counted_ptr<t_abstract_combat_object> object, t_map_point_3d const& position)
+{
+	object->move(*this, position);
+	assert(object->get_position() == position);
+	assert(object->get_list_position() == 0);
+
+	int                            depth = object->get_depth();
+	t_combat_object_list::iterator place = m_objects.begin();
+
+	for (; place != m_objects.end(); ++place)
+	{
+		int place_depth = (*place)->get_depth();
+
+		if (depth >= place_depth)
+			break;
+	}
+	place = m_objects.insert(place, object);
+	object->set_list_position(place);
+	stamp(object, object->get_footprint(), object->get_cell_position());
+	object->on_placed();
+	invalidate(*object);
+	if (object->blocks_movement())
+		m_data_cache.clear_paths();
+}
+
+void t_battlefield::set_drawing_order(t_abstract_combat_object& object)
+{
+	assert(object.get_list_position() != 0);
+
+	int                                                 depth = object.get_depth();
+	t_combat_object_list::iterator                      position = object.get_list_position();
+	t_combat_object_list::iterator                      place = next_iterator(position);
+	std::list<t_counted_ptr<t_abstract_combat_object> > list;
+
+	list.splice(list.end(), m_objects, position);
+	while (place != m_objects.begin())
+	{
+		if (depth < (*prior_iterator(place))->get_depth())
+			break;
+		--place;
+	}
+	while (place != m_objects.end())
+	{
+		if (depth > (*place)->get_depth())
+			break;
+		++place;
+	}
+	m_objects.splice(place, list, position);
+	invalidate(object);
+}
+
+void t_battlefield::change_model(t_combat_creature& creature, t_cached_ptr<t_combat_actor_model> model)
+{
+	assert(creature.get_list_position() != 0);
+	invalidate(creature);
+
+	int old_size = creature.get_footprint_size();
+	int new_size = model->get_footprint_size();
+
+	if (old_size != new_size)
+	{
+		t_map_point_3d position = creature.get_footprint_center();
+		int            offset = new_size << 3;
+
+		position.row -= offset;
+		position.column -= offset;
+		position.row &= ~15;
+		position.column &= ~15;
+		position.height = compute_terrain_height_under_object(creature, position);
+		creature.on_moving();
+		unstamp(&creature, creature.get_footprint(), creature.get_cell_position());
+		creature.move(*this, position);
+		set_drawing_order(creature);
+	}
+	creature.set_model(model);
+	if (old_size != new_size)
+	{
+		stamp(&creature, creature.get_footprint(), creature.get_cell_position());
+		creature.on_moved(true);
+	}
+	invalidate(creature);
+	m_data_cache.clear_paths();
+}
+
+void t_battlefield::move_object(t_abstract_combat_object& object, t_map_point_3d const& position)
+{
+	assert(object.get_list_position() != 0);
+	if (position == object.get_position())
+		return;
+
+	t_map_point_2d old_cell = object.get_cell_position();
+	t_map_point_2d new_cell = position;
+
+	new_cell >>= 4;
+
+	invalidate(object);
+	if (new_cell != old_cell)
+	{
+		object.on_moving();
+		unstamp(&object, object.get_footprint(), object.get_cell_position());
+		if (position.height != object.get_position().height)
+		{
+			int height = compute_terrain_height_under_object(object, position);
+
+			object.set_shadow_displacement(position.height - height, *this);
+		}
+	}
+	object.move(*this, position);
+	set_drawing_order(object);
+	if (new_cell != old_cell)
+		stamp(&object, object.get_footprint(), object.get_cell_position());
+	object.on_moved(new_cell != old_cell);
+	invalidate(object);
+	m_data_cache.clear_paths();
+}
+
+void t_battlefield::remove_object(t_counted_ptr<t_abstract_combat_object> object)
+{
+	if (object->get_list_position() == 0)
+		return;
+	m_objects.erase(object->get_list_position());
+	object->set_list_position(0);
+	unstamp(object, object->get_footprint(), object->get_cell_position());
+	object->on_removed();
+	invalidate(*object);
+	if (object->blocks_movement())
+		m_data_cache.clear_paths();
+}
+
+void t_battlefield::set_current_action(t_combat_actor& actor, t_combat_actor_action_id action, int frame)
+{
+	assert(action >= 0 && action < k_combat_actor_action_count);
+	if (action == actor.get_current_action() && frame == actor.get_current_frame_num())
+		return;
+	invalidate(actor);
+	actor.set_current_action(action, frame);
+	invalidate(actor);
+}
+
+void t_battlefield::set_current_direction(t_combat_actor& actor, t_direction direction)
+{
+	assert(direction >= 0 && direction < k_direction_count);
+	if (direction == actor.get_current_direction())
+		return;
+	invalidate(actor);
+	actor.on_turning();
+	actor.set_current_direction(direction);
+	actor.on_turned();
+	invalidate(actor);
+}
+
+void t_battlefield::set_current_direction_and_action(t_combat_actor& actor, t_direction direction, t_combat_actor_action_id action,
+                                                     int frame)
+{
+	assert(direction >= 0 && direction < k_direction_count);
+	assert(action >= 0 && action < k_combat_actor_action_count);
+	if (direction == actor.get_current_direction() && action == actor.get_current_action()
+	    && frame == actor.get_current_frame_num())
+		return;
+	invalidate(actor);
+	actor.on_turning();
+	actor.set_current_direction(direction);
+	actor.set_current_action(action, frame);
+	actor.on_turned();
+	invalidate(actor);
+}
+
+void t_battlefield::set_current_frame_num(t_combat_actor& actor, int frame)
+{
+	if (frame == actor.get_current_frame_num())
+		return;
+	invalidate(actor);
+	actor.set_current_frame_num(frame);
+	invalidate(actor);
+}
+
+// Goes from the cell below the point downward, to the right and to the left in turn, until the
+// point lies above the lower edge.
+bool t_battlefield::raw_cell_hit_test(t_point_2d<t_rational<int> > const& point, t_map_point_2d& result) const
+{
+	static t_rational<int> const s_cell_width(32);
+	static t_rational<int> const s_half_cell_width = s_cell_width / 2;
+	static t_rational<int> const s_cell_height(16);
+	static t_rational<int> const s_half_cell_height = s_cell_height / 2; // Never read
+
+	int             offset_y = (m_map.get_size() * 16 - k_battlefield_height) / 2 - m_base_height;
+	int             offset_x = -k_battlefield_width / 2;
+	t_screen_point  offset(offset_x, offset_y);
+	t_rational<int> x = (point.x + offset.x) / s_cell_width;
+	t_rational<int> y = (point.y + offset.y) / s_cell_height;
+	t_map_point_2d  cell(round_down(y - x), round_down(y + x));
+
+	if (!m_map.is_valid(t_level_map_point_2d(cell, 0)))
+		return false;
+
+	t_screen_point  corner = convert_map_point_to_screen(cell, k_combat_tile_height, k_battlefield_size, m_map.get_size());
+	t_rational<int> distance(0);
+	t_map_point_2d  vertex = cell;
+	bool            is_left;
+
+	if (point.x >= corner.x)
+	{
+		distance = corner.x + s_half_cell_width - point.x;
+		vertex.column++;
+		is_left = false;
+	}
+	else
+	{
+		distance = point.x - (corner.x - s_half_cell_width);
+		vertex.row++;
+		is_left = true;
+	}
+
+	t_battlefield_cell_vertex const& top = get_cell_vertex(vertex);
+	int                              height = corner.y + 8 - top.get_height() + m_base_height;
+
+	for (;;)
+	{
+		if (!m_map.is_valid(t_level_map_point_2d(cell, 0)))
+			return false;
+
+		t_battlefield_cell_vertex const& next = get_cell_vertex(cell + t_map_point_2d(1, 1));
+		int                              bottom = corner.y + 16 - next.get_height() + m_base_height;
+		t_rational<int>                  edge = height + (bottom - height) * distance / s_half_cell_width;
+
+		if (point.y < edge)
+		{
+			result = cell;
+			return true;
+		}
+		if (is_left)
+			cell.row++;
+		else
+			cell.column++;
+		height = bottom;
+		is_left = !is_left;
+		distance = s_half_cell_width - distance;
+		corner.y += 8;
+	}
+}
+
+t_screen_point t_battlefield::cell_to_screen_point(t_map_point_3d const& position) const
+{
+	t_screen_point                      result =
+		convert_map_point_to_screen(position, k_combat_tile_height, k_battlefield_size, m_map.get_size());
+	t_point_2d<t_rational<int> > const& ratio = get_view_ratio();
+
+	result.x = round_to_nearest(result.x * ratio.x);
+
+	result.y = round_to_nearest((m_base_height - position.height + result.y) * ratio.y);
+	return result;
+}
+
+double t_battlefield::get_model_scale() const
+{
+	return get_view_size().x / double(k_battlefield_width);
+}
+
+t_screen_point t_battlefield::subcell_to_screen_point(t_map_point_3d const& position) const
+{
+	t_screen_point                      result = convert_map_point_to_screen(position, 1, k_battlefield_size, m_map.get_size() * 16);
+	t_point_2d<t_rational<int> > const& ratio = get_view_ratio();
+
+	result.x = round_toward_zero(result.x * ratio.x);
+
+	result.y = round_toward_zero((m_base_height - position.height + result.y) * ratio.y);
+	return result;
+}
+
+// Never called.
+std::list<t_counted_ptr<t_abstract_combat_object> >::iterator
+t_battlefield::object_hit_test(unsigned long time, t_screen_point const& point)
+{
+	std::list<t_counted_ptr<t_abstract_combat_object> >::iterator position = m_objects.begin();
+	std::list<t_counted_ptr<t_abstract_combat_object> >::iterator stop = m_objects.end();
+
+	for (; position != stop; ++position)
+	{
+		if (object_hit_test(**position, time, point))
+			break;
+	}
+	return position;
+}
+
+bool t_battlefield::cell_hit_test(t_screen_point const& point, t_map_point_2d& cell) const
+{
+	unsigned long                                time = get_time();
+	t_combat_object_list const&                  objects = m_window->get_objects(point);
+	t_combat_object_list::const_reverse_iterator position;
+	t_combat_object_list::const_reverse_iterator stop;
+
+	position = objects.rbegin();
+	stop = objects.rend();
+	for (; position != stop; ++position)
+	{
+		t_stationary_combat_object* object = dynamic_cast<t_stationary_combat_object*>(position->get());
+
+		if (object == 0)
+			continue;
+		if (object->get_obstacle_type() != k_obstacle_castle_tower)
+			continue;
+		if (!object_hit_test(**position, time, point))
+			continue;
+		cell = object->get_footprint_center() >> 4;
+		return true;
+	}
+	return raw_cell_hit_test(point, cell);
+}
+
+t_abstract_combat_object* t_battlefield::attackable_hit_test(t_screen_point const& point) const
+{
+	t_combat_object_list::const_reverse_iterator position;
+	t_combat_object_list::const_reverse_iterator stop;
+	t_map_point_2d                               cell;
+
+	if (cell_hit_test(point, cell))
+	{
+		t_abstract_combat_object* object = m_map.get(cell).get_attackable_object();
+
+		if (object != 0 && object->can_be_attacked())
+			return object;
+	}
+
+	unsigned long time = get_time();
+
+	position = m_objects.rbegin();
+	stop = m_objects.rend();
+	for (; position != stop; ++position)
+	{
+		if (!(*position)->can_be_attacked())
+			continue;
+		if (object_hit_test(**position, time, point))
+			return *position;
+	}
+	return 0;
+}
+
+// Never called.
+std::list<t_counted_ptr<t_abstract_combat_object> >::const_iterator
+t_battlefield::object_hit_test(unsigned long time, t_screen_point const& point) const
+{
+	std::list<t_counted_ptr<t_abstract_combat_object> >::const_iterator position = m_objects.begin();
+	std::list<t_counted_ptr<t_abstract_combat_object> >::const_iterator stop = m_objects.end();
+
+	for (; position != stop; ++position)
+	{
+		if (object_hit_test(**position, time, point))
+			break;
+	}
+	return position;
+}
+
+bool t_battlefield::off_map(int size, t_map_point_2d const& position) const
+{
+	t_map_point_2d            cell;
+	t_map_point_2d            offset;
+	t_combat_footprint const& footprint = get_combat_footprint(size);
+
+	for (offset.row = 0; offset.row < size; offset.row++)
+	{
+		offset.column = 0;
+		cell = position + offset;
+
+		bool const* stamp = footprint[offset.row];
+
+		while (!*stamp)
+		{
+			stamp++;
+			cell.column++;
+		}
+		if (!m_map.is_valid(cell))
+			return true;
+		offset.column = size - 1;
+		cell = position + offset;
+		stamp = footprint[offset.row] + size - 1;
+		while (!*stamp)
+		{
+			stamp--;
+			cell.column--;
+		}
+		if (!m_map.is_valid(cell))
+			return true;
+	}
+	return false;
+}
+
+bool t_battlefield::off_map(t_combat_object_base const& object, t_map_point_2d const& position) const
+{
+	t_combat_footprint const& footprint = object.get_footprint();
+	int                       size = footprint.get_size();
+
+	return off_map(size, position);
+}
+
+// Never called.
+bool t_battlefield::can_place(t_combat_object_base const& object, t_map_point_2d const& position,
+                              t_abstract_combat_object const* ignored) const
+{
+	t_combat_footprint const& footprint = object.get_footprint();
+	int                       size = footprint.get_size();
+	t_map_point_2d            cell;
+	t_map_point_2d            offset;
+	bool const*               stamp = footprint.get();
+	bool                      is_creature = object.is_creature(); // Unused
+
+	for (offset.row = 0; offset.row < size; offset.row++)
+	{
+		for (offset.column = 0; offset.column < size; offset.column++)
+		{
+			if (!*stamp++)
+				continue;
+			cell = position + offset;
+			if (!is_valid(cell))
+				return false;
+			if (m_map.get(cell).is_blocked(&object, ignored))
+				return false;
+		}
+	}
+	return true;
+}
+
+bool t_battlefield::can_place(t_combat_object_base const& object, t_map_point_2d const& position) const
+{
+	t_combat_footprint const& footprint = object.get_footprint();
+	int                       size = footprint.get_size();
+	t_map_point_2d            cell;
+	t_map_point_2d            offset;
+	bool const*               stamp = footprint.get();
+	bool                      is_creature = object.is_creature(); // Unused
+
+	for (offset.row = 0; offset.row < size; offset.row++)
+	{
+		for (offset.column = 0; offset.column < size; offset.column++)
+		{
+			if (!*stamp++)
+				continue;
+			cell = position + offset;
+			if (!is_valid(cell))
+				return false;
+			if (m_map.get(cell).is_blocked(&object))
+				return false;
+		}
+	}
+	return true;
+}
+
+bool t_battlefield::can_place(t_map_point_2d const& position, int size) const
+{
+	t_combat_footprint const& footprint = get_combat_footprint(size);
+	t_map_point_2d            cell;
+	t_map_point_2d            offset;
+	bool const*               stamp = footprint.get();
+
+	for (offset.row = 0; offset.row < size; offset.row++)
+	{
+		offset.column = 0;
+		cell = position + offset;
+		if (!m_map.is_valid(cell))
+			return false;
+		offset.column = size;
+		cell = position + offset;
+		if (!m_map.is_valid(cell))
+			return false;
+		for (offset.column = 0; offset.column < size; offset.column++)
+		{
+			if (!*stamp++)
+				continue;
+			cell = position + offset;
+			if (m_map.get(cell).is_blocked(0))
+				return false;
+		}
+	}
+	cell = position + offset;
+	if (!m_map.is_valid(cell))
+		return false;
+	return true;
+}
+
+void t_battlefield::set_buttons()
+{
+	if (m_combat_window == 0 || !m_combat_window->is_open())
+		return;
+	if (m_state != k_combat_state_player_turn || m_is_dialog_delay)
+	{
+		m_combat_window->enable_all_buttons(false);
+		m_combat_window->show_cancel_spell_button(false);
+		if (m_state != k_combat_state_ended
+		    && ((m_combat_window->is_local(false) && m_auto_combat[0]) || (m_combat_window->is_local(true) && m_auto_combat[1])))
+			m_combat_window->enable_auto_combat(true);
+		return;
+	}
+	m_cursor_mode = m_acting_creature->get_preferred_action();
+	if (m_cursor_mode == k_combat_cursor_mode_spell && m_acting_creature->get_spell_points() == 0)
+		m_cursor_mode = k_combat_cursor_mode_ranged;
+	if (m_cursor_mode == k_combat_cursor_mode_ranged && !can_shoot(*m_acting_creature))
+		m_cursor_mode = k_combat_cursor_mode_melee;
+	m_combat_window->set_cursor_mode(m_cursor_mode);
+	if (m_spell == 0)
+	{
+		m_combat_window->enable_all_buttons(true);
+		m_combat_window->enable_cast_spell(m_acting_creature->can_cast_spells());
+		m_combat_window->enable_wait(!m_acting_creature->is_waiting());
+		m_combat_window->show_cancel_spell_button(false);
+	}
+	else
+	{
+		m_combat_window->enable_all_buttons(false);
+		m_combat_window->enable_cancel_spell(true);
+		m_combat_window->show_cancel_spell_button(true);
+	}
+	m_combat_window->enable_options(true);
+}
+
+void t_battlefield::set_cursor_mode(t_combat_cursor_mode mode)
+{
+	m_acting_creature->set_preferred_action(mode);
+	m_cursor_mode = mode;
+	m_combat_window->set_cursor_mode(mode);
+}
+
+static t_external_string const k_text_mode_melee("melee.combat");
+static t_external_string const k_text_mode_ranged("ranged.combat");
+static t_external_string const k_text_mode_move("move.combat");
+static t_external_string const k_text_mode_cast_spell("cast_spell.combat");
+static t_external_string const k_text_mode_strike_and_return("strike_and_return.misc");
+
+void t_battlefield::cursor_mode_menu(t_button* button)
+{
+	t_scroll_menu*                    menu = new t_scroll_menu(m_combat_window);
+	t_handler_1<t_combat_cursor_mode> handler;
+
+	handler = bound_handler(*this, &t_battlefield::set_cursor_mode);
+	if (m_acting_creature->get_spell_points() > 0)
+		menu->add_item(k_text_mode_cast_spell, add_argument(handler, k_combat_cursor_mode_spell));
+	menu->add_item(k_text_mode_melee, add_argument(handler, k_combat_cursor_mode_melee));
+	menu->add_item(k_text_mode_move, add_argument(handler, k_combat_cursor_mode_move));
+	if (can_shoot(*m_acting_creature))
+		menu->add_item(k_text_mode_ranged, add_argument(handler, k_combat_cursor_mode_ranged));
+	if (m_acting_creature->has_ability(k_ability_strike_and_return))
+		menu->add_item(k_text_mode_strike_and_return, add_argument(handler, k_combat_cursor_mode_strike_and_return));
+	menu->open(m_combat_window->to_client(button->get_screen_rect()).top_left());
+}
+
+static char const* k_message_icon_names[k_message_icon_count]
+	= { "damage", "death", "heal", "stoned", "angel", "spell_points", "good_luck", "bad_luck", "shield" };
+
+static void add_message_icon(t_battlefield& battlefield, t_message_icon icon, t_window* text_window, t_window* window);
+
+void t_battlefield::add_damage_text(t_combat_creature const& creature, int damage, int losses)
+{
+	if (!get_show_combat_damage() && (!get_show_combat_deaths() || losses == 0))
+		return;
+
+	t_screen_point       point;
+	t_map_point_3d       position = creature.get_position();
+	t_pixel_24           color = creature.get_message_color();
+	std::string          text;
+	t_cached_ptr<t_font> font = get_font(int(get_model_scale() * 40.0));
+	t_message_icon       icon = k_message_icon_damage;
+
+	if (creature.got_good_luck())
+		icon = k_message_icon_good_luck;
+	if (creature.got_bad_luck())
+		icon = k_message_icon_bad_luck;
+	position.height += creature.get_height();
+	point = subcell_to_screen_point(position);
+
+	t_screen_point  drift(-1, -1);
+	t_screen_point  size(0, 0);
+	int             duration = 300000 / get_combat_animation_speed();
+	t_timed_window* window = new t_timed_window(point, m_window, duration, drift, 100);
+	t_text_window*  text_window;
+
+	if (get_show_combat_damage())
+	{
+		text = format_string("-%i", damage);
+		text_window = new t_text_window(font, t_screen_point(0, 0), window, text, color);
+		size = text_window->get_screen_rect().size();
+		text_window->set_drop_shadow(true, t_pixel_24(0, 0, 0));
+		add_message_icon(*this, icon, text_window, window);
+	}
+	if (losses > 0 && get_show_combat_deaths())
+	{
+		text = format_string("-%i", losses);
+		text_window = new t_text_window(font, size, window, text, color);
+		text_window->set_drop_shadow(true, t_pixel_24(0, 0, 0));
+		size.x -= text_window->get_width();
+		if (size.x < 0)
+			size.x = 0;
+		text_window->move(size);
+		add_message_icon(*this, k_message_icon_killed, text_window, window);
+	}
+	add_drift_window(window);
+}
+
+static t_cached_ptr<t_bitmap_group> get_message_icon(double scale);
+
+static void add_message_icon(t_battlefield& battlefield, t_message_icon icon, t_window* text_window, t_window* window)
+{
+	t_screen_point               point;
+	t_cached_ptr<t_bitmap_group> bitmaps;
+
+	bitmaps = get_message_icon(battlefield.get_model_scale());
+	point = text_window->get_screen_rect().top_right();
+	point = window->to_client(point);
+	// the parent keeps it
+	t_window* icon_window = new t_bitmap_group_window(bitmaps, point, k_message_icon_names[icon], window);
+}
+
+static t_cached_ptr<t_bitmap_group> get_message_icon(double scale)
+{
+	static std::vector<t_bitmap_group_cache> s_caches;
+	static std::vector<double>               s_scales;
+
+	int i;
+
+	for (i = 0; i < s_scales.size(); i++)
+	{
+		if (s_scales[i] == scale)
+			break;
+	}
+	if (i == s_scales.size())
+	{
+		s_caches.push_back(t_bitmap_group_cache("icons.combat_messages", scale));
+		s_scales.push_back(scale);
+	}
+	return s_caches[i].get();
+}
+
+void t_battlefield::add_text(t_abstract_combat_object& object, std::string const& text, t_pixel_24 const& color, t_message_icon icon)
+{
+	t_screen_point               point;
+	t_map_point_3d               position = object.get_position();
+	t_cached_ptr<t_bitmap_group> bitmaps;
+
+	switch (icon)
+	{
+	case k_message_icon_damage:
+	case k_message_icon_absorbed:
+		if (!get_show_combat_damage())
+			return;
+		break;
+	case k_message_icon_killed:
+		if (!get_show_combat_deaths())
+			return;
+		break;
+	default:
+		if (!get_show_other_combat_text())
+			return;
+		break;
+	}
+	position.height += object.get_height();
+	point = subcell_to_screen_point(position);
+	t_screen_point  drift(-1, -1);
+	int             duration = 300000 / get_combat_animation_speed();
+	t_timed_window* window = new t_timed_window(point, m_window, duration, drift, 100);
+	t_text_window*  text_window
+		= new t_text_window(get_font(int(get_model_scale() * 40.0)),
+	                        t_screen_point(0, 0), window, text, color);
+
+	text_window->set_drop_shadow(true, t_pixel_24(0, 0, 0));
+	if (icon != k_message_icon_none)
+		add_message_icon(*this, icon, text_window, window);
+	add_drift_window(window);
+}
+
+void t_battlefield::add_drift_window(t_timed_window* window)
+{
+	t_screen_rect                                       rect = window->get_screen_rect();
+	t_screen_rect                                       other_rect;
+	std::list<t_counted_ptr<t_timed_window> >::iterator stop = m_drift_windows.end();
+	std::list<t_counted_ptr<t_timed_window> >::iterator other = m_drift_windows.begin();
+	t_screen_point                                      offset(0, 0);
+	t_screen_point                                      drift = window->get_drift();
+	t_screen_rect                                       local;
+
+	local = m_window->to_client(rect);
+	if (local.top < 0)
+		rect += t_screen_point(0, -local.top);
+	if (local.left < 0)
+		rect += t_screen_point(-local.left, 0);
+	while (other != stop)
+	{
+		other_rect = other->get()->get_screen_rect();
+		if (other->get()->get_drift() == drift && intersect(rect, other_rect))
+		{
+			offset.y = other_rect.bottom - rect.top;
+			rect += offset;
+			other = m_drift_windows.begin();
+		}
+		else
+			++other;
+	}
+	window->move_screen_rect(rect, true);
+	local = m_window->to_client(rect);
+
+	t_screen_point total = window->get_total_drift();
+
+	if (local.top + total.y < 0)
+		drift.y = 0;
+	if (local.left + total.x < 0)
+		drift.x = 0;
+	window->set_drift(drift);
+
+	t_handler_1<t_window*> handler;
+
+	handler = bound_handler(*this, &t_battlefield::remove_drift_window);
+	window->set_end_handler(handler);
+	m_drift_windows.push_back(window);
+}
+
+void t_battlefield::add_creature_label(t_abstract_combat_object* label)
+{
+	m_creature_labels.push_back(label);
+}
+
+void t_battlefield::remove_creature_label(t_abstract_combat_object* label)
+{
+	m_creature_labels.remove(label);
+}
+
+t_map_point_3d t_battlefield::compute_label_position(t_abstract_combat_object const* label, t_map_point_3d const& position) const
+{
+	t_screen_rect                                                       rect = label->get_rect();
+	t_screen_rect                                                       other_rect;
+	std::list<t_counted_ptr<t_abstract_combat_object> >::const_iterator other = m_creature_labels.begin();
+	std::list<t_counted_ptr<t_abstract_combat_object> >::const_iterator stop = m_creature_labels.end();
+	t_screen_point                                                      offset(0, 0);
+
+	rect += subcell_to_screen_point(position);
+
+	int top = rect.top;
+
+	if (rect.top < 0)
+		rect -= t_screen_point(0, rect.top);
+	while (other != stop)
+	{
+		t_abstract_combat_object const* object = other->get();
+
+		if (object == label)
+		{
+			++other;
+			continue;
+		}
+		other_rect = object->get_rect() + object->get_screen_position();
+		if (intersect(rect, other_rect))
+		{
+			offset.y = other_rect.bottom - rect.top + 1;
+			rect += offset;
+			other = m_creature_labels.begin();
+		}
+		else
+			++other;
+	}
+
+	int moved = top - rect.top;
+
+	moved = as(moved / get_view_ratio().y);
+
+	t_map_point_3d result = position;
+
+	result.height += moved;
+	return result;
+}
+
+void t_battlefield::remove_drift_window(t_window* window)
+{
+	std::list<t_counted_ptr<t_timed_window> >::iterator position = m_drift_windows.begin();
+	std::list<t_counted_ptr<t_timed_window> >::iterator stop = m_drift_windows.end();
+
+	while (position != stop)
+	{
+		if (position->get() == window)
+		{
+			m_drift_windows.erase(position);
+			break;
+		}
+		++position;
+	}
+}
+
+void t_battlefield::add_prompt(t_combat_creature& creature, std::string const& text)
+{
+	t_screen_point point;
+	t_map_point_3d position = creature.get_position();
+
+	position.height += creature.get_height();
+	point = subcell_to_screen_point(position);
+
+	t_timed_window* window = new t_timed_window(point, m_window, 3000, t_screen_point(0, 0), 100);
+	t_text_window*  text_window
+		= new t_text_window(get_font(int(get_model_scale() * 30.0)),
+	                        t_screen_point(0, 0), window, text, t_pixel_24(0, 255, 0));
+
+	text_window->set_drop_shadow(true, t_pixel_24(0, 0, 0));
+	window->fit_to_parent_rect();
+}
+
+static t_external_string const k_text_regenerate("combat_action.regenerate_ability");
+
+bool t_battlefield::check_regeneration(t_combat_creature& creature)
+{
+	if (creature.has_regenerated())
+		return false;
+	if (!creature.has_ability(k_ability_regeneration) && !creature.is_active(k_spell_regeneration))
+		return false;
+	if (creature.get_wounds() == 0)
+		return false;
+
+	int                     amount;
+	t_combat_action_message message;
+
+	message.set_creature(creature);
+	if (creature.has_ability(k_ability_regeneration))
+	{
+		t_hero const* hero = creature.get_hero();
+
+		if (hero == 0)
+			amount = 50;
+		else
+			amount = hero->get_level() * 2 + 20;
+		message.set_text(k_text_regenerate);
+	}
+	else
+	{
+		amount = creature.get_effect_power(k_spell_regeneration);
+		message.set_text(get_short_spell_name(k_spell_regeneration));
+	}
+	start_pre_action_animation(creature, k_spell_regeneration, message);
+	if (amount > creature.get_wounds())
+		amount = creature.get_wounds();
+	creature.set_regenerated(true);
+	creature.heal(amount);
+	add_text(creature, format_string("+%i", amount), creature.get_message_color(), k_message_icon_heal);
+	return true;
+}
+
+void t_battlefield::animation_started(t_counted_animation* animation)
+{
+	m_animation_count++;
+	m_animations.push_back(animation);
+}
+
+void t_battlefield::animation_ended(t_counted_animation* animation)
+{
+	m_animation_count--;
+	m_animations.remove(animation);
+}
+
+void t_battlefield::remote_action_started(unsigned int action_id)
+{
+	t_counted_ptr<t_battlefield> reference = this;
+
+	if (action_id > m_remote_action_id)
+		m_remote_action_id = action_id;
+	if (m_state == k_combat_state_turn_start && m_remote_action_id >= m_action_id && m_waits_for_remote_action)
+	{
+		m_waits_for_remote_action = false;
+		if (m_creature_dialog != 0 && m_acting_creature != 0 && is_computer_controlled(*m_acting_creature))
+			close_creature_dialog();
+		choose_action();
+		set_buttons();
+	}
+}
+
+// Starts the animation of every creature whose good morale lets it act again.
+bool t_battlefield::show_good_morale()
+{
+	bool                             shown = false;
+	t_combat_creature_list::iterator position;
+
+	for (position = m_creatures.begin(); position != m_creatures.end(); ++position)
+	{
+		t_combat_creature* other = *position;
+
+		if (other->get_number() == 0 || other->is_incapacitated() || other->has_moved())
+			continue;
+		if (other->got_good_morale() && other->show_morale_animation())
+			shown = true;
+	}
+	return shown;
+}
+
+bool t_battlefield::show_bad_morale()
+{
+	bool                             shown = false;
+	t_combat_creature_list::iterator position;
+
+	for (position = m_creatures.begin(); position != m_creatures.end(); ++position)
+	{
+		t_combat_creature* other = *position;
+
+		if (other->get_number() == 0 || other->is_incapacitated() || other->has_moved())
+			continue;
+		if (other->show_morale_animation())
+			shown = true;
+	}
+	return shown;
+}
+
+void t_battlefield::update_retaliation()
+{
+	t_combat_creature_list::iterator position;
+	t_combat_creature_list::iterator stop;
+	int                              time = get_retaliation_time_stamp();
+
+	stop = m_creatures.end();
+	for (position = m_creatures.begin(); position != stop; ++position)
+		(*position)->update_retaliation(time);
+}
+
+static t_spell k_incapacitating_spells[]
+	= { k_spell_blind, k_spell_stun, k_spell_terror, k_spell_confusion, k_spell_summon_stinkbug };
+
+bool t_battlefield::set_acting(t_combat_creature* creature)
+{
+	assert(creature != 0);
+	m_data_cache.new_action();
+	assert(m_animation_count == 0);
+	if (m_acting_creature != 0)
+	{
+		t_combat_label* label = m_acting_creature->get_label();
+
+		select(*m_acting_creature, false);
+		m_acting_creature->set_active_shadow(false);
+		invalidate(*label);
+		label->set_selected(false);
+		invalidate(*label);
+	}
+	m_acting_creature = creature;
+	m_spell = 0;
+	m_distance = 0;
+	hide_movement_shading();
+
+	t_spell spell = creature->get_default_spell();
+
+	if (spell == k_spell_none)
+		m_default_spell = 0;
+	else
+		m_default_spell = create_combat_spell(*this, spell);
+	m_sequence_loader.clear();
+	m_acting_creature->set_defending(false);
+	if (m_animation_count > 0)
+		return true;
+
+	if (show_good_morale())
+		return m_acting_creature->got_good_morale();
+	if (show_bad_morale())
+		return !m_acting_creature->got_bad_morale();
+	if (check_regeneration(*creature))
+		return true;
+	if (creature->is_active(k_spell_poison) && !creature->get_poison_checked())
+	{
+		t_combat_action_message message(*creature, get_short_spell_name(k_spell_poison), k_combat_action_message_priority_2);
+
+		creature->set_poison_checked(true);
+		start_pre_action_animation(*creature, k_spell_poison, message);
+		creature->add_damage(creature->get_effect_power(k_spell_poison), 0, false, false, message);
+		if (creature->get_new_damage() < creature->get_total_hits())
+			creature->pre_action_flinch(message);
+		creature->apply_damage(*this, true);
+		if (creature->get_number() == 0)
+			m_state = k_combat_state_action;
+		return true;
+	}
+	if (creature->is_active(k_spell_plague) && !creature->get_plague_checked())
+	{
+		t_combat_action_message message(*creature, get_short_spell_name(k_spell_plague), k_combat_action_message_priority_2);
+
+		creature->set_plague_checked(true);
+		start_pre_action_animation(*creature, k_spell_plague, message);
+		creature->add_damage(creature->get_effect_power(k_spell_plague), 0, false, false, message);
+		if (creature->get_new_damage() < creature->get_total_hits())
+			creature->pre_action_flinch(message);
+		creature->apply_damage(*this, true);
+		if (creature->get_number() == 0)
+			m_state = k_combat_state_action;
+		return true;
+	}
+	for (int i = 0; i < ELEMENTS_OF(k_incapacitating_spells); i++)
+	{
+		if (creature->is_active(k_incapacitating_spells[i]))
+		{
+			begin_action(false);
+
+			t_combat_action_message message(*creature, get_short_spell_name(k_incapacitating_spells[i]),
+			                                k_combat_action_message_priority_2);
+
+			start_animation(*creature, k_incapacitating_spells[i], message);
+			return true;
+		}
+	}
+	if (creature->is_incapacitated())
+	{
+		creature->set_moved(true);
+		creature->decrement_durations();
+		return false;
+	}
+	if (creature->has_ability(k_ability_mana_leech) && begin_mana_leech(*this))
+		return true;
+	m_state = k_combat_state_turn_start;
+	m_cursor_mode = creature->get_preferred_action();
+	creature->set_melee_action(t_counted_ptr<t_combat_ai_melee_action>());
+	m_last_side_is_defender = creature->get_controller();
+
+	t_combat_label* label = creature->get_label();
+
+	invalidate(*label);
+	label->set_selected(true);
+	invalidate(*label);
+	select(*creature, true);
+	creature->set_active_shadow(true);
+	m_combat_window->display_creature_ready(creature);
+	m_user_action = 0;
+
+	update_retaliation();
+
+	t_counted_ptr<t_battlefield> reference = this;
+
+	choose_action();
+
+	t_combat_creature_list::reverse_iterator label_position;
+
+	for (label_position = m_creatures.rbegin(); label_position != m_creatures.rend(); ++label_position)
+		(*label_position)->refresh_label_position(false);
+	for (label_position = m_creatures.rbegin(); label_position != m_creatures.rend(); ++label_position)
+		(*label_position)->refresh_label_position(true);
+	return true;
+}
+
+t_direction get_direction(t_combat_object_base const& object, t_map_point_2d position, t_combat_object_base const& target,
+                          t_map_point_2d target_position)
+{
+	int size = object.get_footprint_size();
+	int offset = size << 15;
+
+	position <<= 16;
+	position.row += offset;
+	position.column += offset;
+
+	size = target.get_footprint_size();
+	offset = size << 15;
+	target_position <<= 16;
+	target_position.row += offset;
+	target_position.column += offset;
+	return get_direction(position, target_position);
+}
+
+int t_battlefield::get_ranged_damage(t_combat_creature const& creature, t_combat_creature const& target) const
+{
+	int damage = creature.get_damage(target, true, 0, k_wall_bonus_none);
+	int factor = get_range_factor(creature, target);
+
+	if (factor > 1)
+		damage /= factor;
+	if (damage < 1)
+		damage = 1;
+	return damage;
+}
+
+static t_external_string const k_text_ranged_attack("combat_action.ranged_attack");
+static t_external_string const k_text_ranged_retaliation("combat_action.ranged_retaliation");
+
+void t_battlefield::begin_ranged_attack(t_combat_creature& creature, t_map_point_3d const& target, bool is_retaliation)
+{
+	t_counted_ptr<t_play_combat_animation> animation;
+	t_combat_action_message                message(creature, is_retaliation ? k_text_ranged_retaliation : k_text_ranged_attack,
+	                                               k_combat_action_message_priority_1);
+	t_direction                            direction = get_direction(creature.get_footprint_center(), target);
+
+	m_sequence_loader.add(creature.get_cache(k_combat_actor_action_ranged, direction));
+	animation = new t_play_combat_animation(creature, direction, k_combat_actor_action_ranged, true);
+	animation->display_action_message(message);
+
+	t_handler_1<t_combat_creature&> handler;
+
+	handler = add_2nd_argument(add_3rd_argument(bound_handler(*this, &t_battlefield::create_missile), is_retaliation), target);
+	animation->set_key_frame_handler(handler);
+	animation->set_end_handler(m_end_animation_handler);
+	creature.set_animation(animation);
+	creature.expend_shot();
+	m_data_cache.clear_paths();
+}
+
+void t_battlefield::begin_ranged_attack(t_combat_creature& creature, t_combat_creature& target, bool is_retaliation)
+{
+	t_map_point_3d          position = target.get_footprint_center();
+	t_combat_action_message message(creature, is_retaliation ? k_text_ranged_retaliation : k_text_ranged_attack,
+	                                k_combat_action_message_priority_1);
+
+	position.height += target.get_height() / 2;
+	begin_ranged_attack(creature, position, is_retaliation);
+	target.check_blocking();
+	add_attack(&creature, &target, true, message);
+}
+
+void t_battlefield::preload_flinch(t_combat_creature& creature, t_direction direction)
+{
+	t_combat_actor_action_id action;
+
+	// Retail bug: the direction that the creature turns to is lost here.
+	direction = creature.get_current_direction();
+	if (creature.get_new_damage() >= creature.get_total_hits())
+		action = k_combat_actor_action_die;
+	else
+		action = k_combat_actor_action_flinch;
+	m_sequence_loader.add(creature.get_cache(action, direction));
+}
+
+void t_battlefield::preload_flinch(t_combat_creature& creature)
+{
+	preload_flinch(creature, creature.get_current_direction());
+}
+
+void t_battlefield::check_ranged_retaliation(t_combat_creature* creature, t_combat_creature* target)
+{
+	t_combat_creature* victim = 0;
+
+	if (creature->has_retaliated() || !can_shoot(*creature) || !creature->is_awake())
+		return;
+	victim = get_ranged_target(*creature, *target);
+	assert(victim != 0);
+	if (victim == 0)
+		return;
+	creature->set_retaliated(!creature->has_ability(k_ability_unlimited_retaliation));
+	if (creature->has_area_effect_attack())
+		begin_area_effect_attack(*creature, victim->get_body_center(), true);
+	else
+		begin_ranged_attack(*creature, *victim, true);
+	if (target != victim)
+		preload_flinch(*victim);
+	else
+	{
+		t_direction direction = get_direction(*target, *creature);
+
+		preload_flinch(*target, direction);
+	}
+
+	t_direction direction = get_direction(*creature, *victim);
+
+	preload_flinch(*creature, direction);
+}
+
+void t_battlefield::begin_action(bool ends_sanctuary)
+{
+	t_combat_creature_list::iterator position = m_selected_creatures.begin();
+
+	m_state = k_combat_state_action;
+	m_action_is_announced = false;
+	if (ends_sanctuary)
+		m_acting_creature->clear_spell(k_spell_sanctuary, t_combat_action_message());
+	set_buttons();
+	for (; position != m_selected_creatures.end(); position++)
+	{
+		(*position)->set_selection_shadow(false);
+		(*position)->set_active_shadow(false);
+		(*position)->set_selected(false);
+	}
+	m_selected_creatures.clear();
+	set_transparency();
+}
+
+void t_battlefield::begin_area_effect_attack(t_combat_creature& creature, t_map_point_3d const& target, bool is_retaliation)
+{
+	t_combat_creature_list           targets;
+	t_combat_creature_list::iterator position;
+	t_combat_action_message          message(creature, is_retaliation ? k_text_ranged_retaliation : k_text_ranged_attack,
+	                                         k_combat_action_message_priority_1);
+
+	targets = get_area_targets(target, creature);
+	for (position = targets.begin(); position != targets.end(); position++)
+	{
+		preload_flinch(**position);
+		(*position)->check_blocking();
+		add_attack(&creature, *position, true, message);
+	}
+	begin_ranged_attack(creature, target, is_retaliation);
+}
+
+void t_battlefield::begin_ranged_attack(t_map_point_2d const& target)
+{
+	t_combat_creature* creature = m_acting_creature;
+	int                attacks = creature->get_attacks(true);
+	t_map_point_3d     position(target, 0);
+
+	m_target = 0;
+	begin_action(true);
+	add_action(add_argument(bound_handler(*this, &t_battlefield::end_ranged_attack), attacks - 1), false);
+	position <<= 4;
+	position += k_half_battlefield_cell;
+	position.height = compute_terrain_height(position);
+	m_target_position = position;
+	begin_area_effect_attack(*creature, position, false);
+}
+
+void t_battlefield::begin_ranged_attack(t_combat_creature* target)
+{
+	t_combat_creature* creature = m_acting_creature;
+	int                attacks = creature->get_attacks(true);
+
+	begin_action(true);
+	m_target = target;
+	if (target->has_retaliated() || !can_shoot(*target))
+	{
+		add_action(add_argument(bound_handler(*this, &t_battlefield::end_ranged_attack), attacks - 1), false);
+		begin_ranged_attack(*creature, *target, false);
+		preload_flinch(*target);
+		return;
+	}
+
+	bool is_first = creature->has_ability(k_ability_ranged_first_strike);
+	bool target_is_first = target->has_ability(k_ability_ranged_first_strike);
+
+	if (!target->is_awake())
+	{
+		is_first = true;
+		target_is_first = false;
+	}
+	t_combat_creature* victim = get_ranged_target(*target, *creature);
+
+	assert(victim != 0);
+	if (!is_first || target_is_first)
+	{
+		add_action(add_argument(bound_handler(*this, &t_battlefield::end_ranged_attack), attacks - 1), false);
+		begin_ranged_attack(*creature, *target, false);
+		check_ranged_retaliation(target, m_acting_creature);
+		return;
+	}
+	add_action(bound_handler(*this, &t_battlefield::begin_ranged_retaliation), false);
+	begin_ranged_attack(*creature, *target, false);
+	preload_flinch(*target);
+}
+
+bool t_battlefield::begin_ranged_attack(t_combat_target const& target)
+{
+	if (target.get_type() == k_combat_target_position)
+	{
+		begin_ranged_attack(*target.get_position());
+		return true;
+	}
+	if (target.get_type() == k_combat_target_creature)
+	{
+		begin_ranged_attack(target.get_creature().get());
+		return true;
+	}
+	return false;
+}
+
+void t_battlefield::end_ranged_attack(int attacks)
+{
+	if (attacks <= 0 || m_acting_creature->get_number() <= 0)
+	{
+		m_acting_creature->clear_spell(k_spell_berserk, t_combat_action_message());
+		return;
+	}
+
+	t_handler handler;
+
+	handler = add_argument(bound_handler(*this, &t_battlefield::end_ranged_attack), attacks - 1);
+	if (m_target == 0)
+	{
+		t_combat_creature_list targets = get_area_targets(m_target_position, *m_acting_creature);
+
+		if (targets.empty())
+		{
+			m_acting_creature->clear_spell(k_spell_berserk, t_combat_action_message());
+			return;
+		}
+		assert(m_acting_creature->has_area_effect_attack());
+		add_action(handler, false);
+		begin_area_effect_attack(*m_acting_creature, m_target_position, false);
+		return;
+	}
+
+	t_combat_creature* target = dynamic_cast<t_combat_creature*>(m_target.get());
+
+	if (target->get_number() <= 0)
+	{
+		m_acting_creature->clear_spell(k_spell_berserk, t_combat_action_message());
+		return;
+	}
+	add_action(handler, false);
+	begin_ranged_attack(*m_acting_creature, *target, false);
+}
+
+void t_battlefield::begin_ranged_retaliation()
+{
+	t_combat_creature* creature = m_acting_creature;
+	t_combat_creature& target = dynamic_cast<t_combat_creature&>(*m_target);
+	int                attacks = creature->get_attacks(true) - 1;
+
+	if (creature->get_number() > 0 && target.get_number() > 0)
+	{
+		if (!target.is_awake())
+		{
+			end_ranged_attack(attacks);
+			return;
+		}
+		check_ranged_retaliation(&target, creature);
+		add_action(add_argument(bound_handler(*this, &t_battlefield::end_ranged_attack), attacks), false);
+	}
+}
+
+void t_battlefield::create_missile(t_combat_creature& creature, t_map_point_3d target, bool is_retaliation)
+{
+	t_handler_2<t_counted_ptr<t_combat_creature>, t_map_point_2d> handler;
+	t_map_point_3d                                                offset;
+	t_combat_action_message message(creature, is_retaliation ? k_text_ranged_retaliation : k_text_ranged_attack,
+	                                k_combat_action_message_priority_1);
+	t_missile_strike_data   data(true, message);
+
+	handler = add_3rd_argument(bound_handler(*this, &t_battlefield::missile_strike), data);
+	offset = creature.get_missile_offset();
+	launch_missile(creature.get_missile_type(), creature, offset, target, handler, message);
+}
+
+void t_battlefield::launch_missile(t_missile_type type, t_combat_creature& creature, t_map_point_3d const& start,
+                                   t_map_point_3d const& end, t_handler_2<t_counted_ptr<t_combat_creature>, t_map_point_2d> handler,
+                                   t_combat_action_message const& message)
+{
+	t_cached_ptr<t_combat_actor_model> model;
+	t_combat_actor*                    missile = 0;
+
+	if (type != k_missile_none)
+		model = get_combat_actor_model(type, get_model_scale());
+	if (model != 0)
+		missile = new t_unsaved_combat_actor(this, model, k_combat_actor_action_walk, t_direction(0));
+	if (missile == 0)
+	{
+		handler(&creature, end);
+		return;
+	}
+
+	t_counted_ptr<t_move_missile> animation;
+	t_map_point_3d                position = start;
+	int                           half_size = missile->get_half_footprint_size();
+
+	position.row -= half_size;
+	position.column -= half_size;
+	place_object(missile, position);
+	animation = new t_move_missile(*missile, creature, end, is_parabolic(type), handler);
+	animation->display_action_message(message);
+	missile->set_animation(animation);
+}
+
+namespace
+{
+
+// Waits until the creature has ended what it does.
+class t_delayed_missile_impact : public t_handler_base_1<t_combat_creature&>
+{
+public:
+	t_delayed_missile_impact(t_battlefield& battlefield, t_direction direction, t_counted_ptr<t_combat_creature> attacker,
+	                         bool is_physical_attack, t_combat_action_message const& message)
+		: m_battlefield(battlefield), m_direction(direction), m_attacker(attacker), m_is_physical_attack(is_physical_attack),
+		  m_message(message)
+	{
+	}
+
+	virtual void operator()(t_combat_creature& creature);
+
+private:
+	t_battlefield&                   m_battlefield;
+	t_direction                      m_direction;
+	t_counted_ptr<t_combat_creature> m_attacker;
+	bool                             m_is_physical_attack;
+	t_combat_action_message          m_message;
+};
+
+void t_delayed_missile_impact::operator()(t_combat_creature& creature)
+{
+	m_battlefield.missile_impact(creature, m_direction, m_attacker, m_is_physical_attack, m_message);
+}
+
+}
+
+static t_external_string const k_text_block("combat_action.block");
+
+void t_battlefield::missile_impact(t_combat_creature& creature, t_direction direction, t_counted_ptr<t_combat_creature> attacker,
+                                   bool is_physical_attack, t_combat_action_message message)
+{
+	if (creature.is_busy())
+	{
+		t_handler_1<t_combat_creature&> handler;
+
+		handler = new t_delayed_missile_impact(*this, direction, attacker, is_physical_attack, message);
+		creature.append_handler(handler);
+		return;
+	}
+	if (creature.get_new_damage() >= creature.get_total_hits())
+	{
+		if (direction != creature.get_current_direction())
+			set_current_direction(creature, direction);
+	}
+	else
+	{
+		t_direction              new_direction = creature.get_current_direction();
+		t_combat_actor_action_id action = k_combat_actor_action_flinch;
+		bool                     is_animated = true;
+
+		if (creature.check_guardian_robe())
+			is_animated = false;
+		if (creature.is_blocking_attack())
+		{
+			message.clear();
+			message.set_creature(creature);
+			message.set_text(k_text_block);
+			message.set_priority(k_combat_action_message_priority_2);
+			new_direction = direction;
+			if (creature.has_action(k_combat_actor_action_block, new_direction))
+			{
+				start_animation(creature, k_spell_block, message);
+				is_animated = true;
+				action = k_combat_actor_action_block;
+			}
+		}
+		if (is_animated)
+			creature.set_animation(action, new_direction, m_end_animation_handler, message);
+	}
+	if (is_physical_attack)
+	{
+		t_attack attack(*this, attacker, &creature, true, creature.get_new_damage());
+
+		attack.resolve();
+	}
+	else
+		creature.apply_damage(*this, true);
+	update_state();
+}
+
+void t_battlefield::missile_strike(t_counted_ptr<t_combat_creature> attacker, t_map_point_2d position, t_missile_strike_data data)
+{
+	switch (attacker->get_creature_type())
+	{
+	case k_creature_none:
+	case k_creature_catapult:
+	{
+		static t_combat_actor_model_cache_set s_fireball_models("spells.fireball");
+
+		if (attacker->get_creature_type() != k_creature_none || attacker->has_ability(k_ability_area_effect))
+			start_cloud_animation(attacker, *this, s_fireball_models.get(get_model_scale()), position);
+		break;
+	}
+	case k_creature_cyclops:
+	case k_creature_gargantuan:
+		start_boulder_animation(attacker, *this, position);
+		break;
+	}
+
+	t_map_point_2d cell = position >> 4;
+
+	if (data.get_is_physical_attack() && attacker->has_area_effect_attack())
+	{
+		t_combat_creature_list           targets = get_area_targets(position, *attacker);
+		t_combat_creature_list::iterator target;
+
+		for (target = targets.begin(); target != targets.end(); ++target)
+		{
+			t_direction direction = get_direction((*target)->get_footprint_center(), position);
+
+			missile_impact(**target, direction, attacker, data.get_is_physical_attack(), data.get_message());
+		}
+	}
+	else
+	{
+		t_combat_creature* target = get_creature(cell);
+
+		if (target != 0)
+			missile_impact(*target, get_direction(*target, *attacker), attacker, data.get_is_physical_attack(), data.get_message());
+	}
+	update_state();
+}
+
+void t_battlefield::update_state()
+{
+	t_counted_ptr<t_battlefield> reference = this;
+
+	switch (m_state)
+	{
+	case k_combat_state_player_turn:
+	case k_combat_state_remote_turn:
+	case k_combat_state_computer_turn:
+		return;
+	case k_combat_state_ended:
+		return;
+	case k_combat_state_none:
+		while (m_animation_count == 0 && !m_delayed_actions.empty())
+		{
+			t_handler handler = m_delayed_actions.front();
+
+			m_delayed_actions.pop_front();
+			handler();
+		}
+		if (m_animation_count <= 0)
+		{
+			if (m_acting_creature == 0 || m_acting_creature->get_number() <= 0 || !set_acting(m_acting_creature))
+				select_next_creature();
+		}
+		break;
+	case k_combat_state_action:
+		while (m_animation_count == 0 && !m_delayed_actions.empty())
+		{
+			t_handler handler = m_delayed_actions.front();
+
+			m_delayed_actions.pop_front();
+			handler();
+		}
+		if (m_animation_count <= 0)
+		{
+			m_acting_creature->set_moved(true);
+			m_acting_creature->decrement_durations();
+			m_spell = 0;
+			m_state = k_combat_state_none;
+			select_next_creature();
+		}
+		break;
+	}
+}
+
+void t_battlefield::end_pre_action_animation(t_window* window, t_combat_creature& creature)
+{
+	update_state();
+}
+
+void t_battlefield::end_spell(t_window* window, t_combat_creature& creature)
+{
+	update_state();
+}
+
+void t_battlefield::end_damage_spell(t_window* window, t_end_damage_spell_data data)
+{
+	if (data.get_spell() != k_spell_lightning)
+	{
+		data.get_creature()->check_flinch(data.get_message());
+		data.get_creature()->apply_damage(*this, true);
+	}
+	update_state();
+}
+
+void t_battlefield::start_damage_spell(t_counted_ptr<t_combat_creature> caster, t_combat_creature& target, int damage, t_spell spell,
+                                       t_combat_action_message const& message)
+{
+	t_handler_1<t_window*>  handler;
+	t_end_damage_spell_data data(&target, spell, message);
+
+	target.add_damage(damage, caster, true, spell == k_spell_disintegrate, message);
+	handler = add_2nd_argument(bound_handler(*this, &t_battlefield::end_damage_spell), data);
+	get_combat_sound(spell)->play(get_sound_volume());
+	start_animation(target, spell, handler, message);
+	if (spell == k_spell_lightning)
+	{
+		target.apply_damage(*this, true);
+		if (target.get_number() > 0)
+			target.set_animation(k_combat_actor_action_flinch, m_end_animation_handler, message);
+	}
+	m_spell = 0;
+}
+
+void t_battlefield::end_animation(t_combat_creature& creature)
+{
+	update_state();
+}
+
+void t_battlefield::move_to_attack(t_abstract_combat_object* target, t_map_point_2d const& position, bool returns)
+{
+	t_handler_1<t_combat_creature&> handler;
+
+	begin_action(true);
+	m_target = target;
+	m_start_position = m_acting_creature->get_cell_position();
+
+	int cost = get_current_path_finder().get_data(position).cost;
+
+	if (cost > 0)
+	{
+		if (cost > m_acting_creature->get_combat_movement())
+		{
+			begin_move(position);
+			return;
+		}
+		handler = add_2nd_argument(bound_handler(*this, &t_battlefield::begin_attack), returns);
+		begin_move(position, handler);
+
+		t_direction direction = get_direction(*m_acting_creature, position, *m_target);
+
+		m_sequence_loader.add(m_acting_creature->get_cache(k_combat_actor_action_melee, direction));
+		return;
+	}
+	begin_attack(*m_acting_creature, returns);
+}
+
+static bool touches_gate(t_battlefield& battlefield, t_map_point_2d const& position, t_combat_footprint const& footprint);
+
+static bool crosses_gate(t_battlefield& battlefield, t_combat_path& path, t_combat_footprint const& footprint)
+{
+	for (int i = 0; i < path.size(); i++)
+	{
+		if (touches_gate(battlefield, path[i], footprint))
+			return true;
+	}
+	return false;
+}
+
+bool t_battlefield::begin_move(t_combat_creature& creature, t_combat_path& path, t_map_point_2d destination,
+                               t_handler_1<t_combat_creature&> handler, t_combat_action_message const& message)
+{
+	if (creature.has_ability(k_ability_binding))
+		creature.clear_bindings();
+	if (!gate_is_open() && touches_gate(*this, destination, creature.get_footprint_size()))
+	{
+		t_counted_ptr<t_open_gate_animation> animation;
+
+		animation = new t_open_gate_animation(creature, path, destination, handler);
+		animation->display_action_message(message);
+		open_gate(animation.get());
+		return true;
+	}
+	m_data_cache.clear_paths();
+	if (creature.has_ability(k_ability_teleport) || creature.is_flying())
+	{
+		t_map_point_3d end(destination, 0);
+
+		end <<= 4;
+		end.height = compute_terrain_height_under_object(creature, end);
+
+		// Retail bug: `end` counts sixteenths of a cell here, but get_tower takes a cell. So it
+		// finds no tower: a creature that flies or teleports onto a tower goes to the ground under
+		// it and stands on top only after it has arrived.
+		t_stationary_combat_object* tower = get_tower(end, creature.get_footprint());
+
+		if (tower != 0)
+			end = creature.get_position_in_tower(tower);
+		if (creature.is_in_tower())
+			creature.remove_from_tower();
+		if (creature.has_ability(k_ability_teleport))
+		{
+			t_counted_ptr<t_teleport_ability> animation;
+
+			animation = new t_teleport_ability(creature, end, handler);
+			animation->display_action_message(message);
+			creature.set_animation(animation);
+			return true;
+		}
+
+		t_counted_ptr<t_play_combat_flight> animation;
+
+		animation = new t_play_combat_flight(creature, end, handler);
+		animation->display_action_message(message);
+		creature.set_animation(animation);
+		return true;
+	}
+	m_sequence_loader.add(creature.get_cache(k_combat_actor_action_prewalk, t_direction(path.back().direction)));
+	for (unsigned int i = path.size() - 1; i-- != 0;)
+		m_sequence_loader.add(creature.get_cache(k_combat_actor_action_walk, t_direction(path[i].direction)));
+	m_sequence_loader.add(creature.get_cache(k_combat_actor_action_postwalk, t_direction(path.front().direction)));
+	if (!gate_is_open() && crosses_gate(*this, path, creature.get_footprint_size()))
+	{
+		t_counted_ptr<t_open_gate_animation> animation;
+
+		animation = new t_open_gate_animation(creature, path, destination, handler);
+		animation->display_action_message(message);
+		open_gate(animation.get());
+		return true;
+	}
+
+	t_counted_ptr<t_play_combat_walk> animation;
+
+	animation = new t_play_combat_walk(creature, path, handler);
+	animation->display_action_message(message);
+	creature.set_animation(animation);
+	return true;
+}
+
+static bool touches_gate(t_battlefield& battlefield, t_map_point_2d const& position, t_combat_footprint const& footprint)
+{
+	int            size = footprint.get_size();
+	t_map_point_2d offset;
+	t_map_point_2d point;
+	bool const*    covered = footprint.get();
+
+	for (offset.row = 0; offset.row < size; offset.row++)
+	{
+		for (offset.column = 0; offset.column < size; offset.column++)
+		{
+			if (!*covered++)
+				continue;
+			point = position + offset;
+
+			t_battlefield_cell&         cell = battlefield.get_cell(point);
+			t_stationary_combat_object* obstacle = cell.get_obstacle();
+
+			if (obstacle != 0 && obstacle->get_obstacle_type() == k_obstacle_castle_gate)
+				return true;
+		}
+	}
+	return false;
+}
+
+bool t_battlefield::begin_move(t_map_point_2d const& position, t_handler_1<t_combat_creature&> handler)
+{
+	t_combat_path path;
+
+	if (!get_current_path_finder().get_path(position, path))
+		return false;
+	m_distance = path.front().cost;
+	begin_move(*m_acting_creature, path, position, handler, t_combat_action_message());
+	return true;
+}
+
+// The first point of the path that the creature reaches with the movement. The
+// path begins at its end.
+static int get_next_waypoint_index(t_combat_path const& path, int movement)
+{
+	for (int i = 0; i < path.size(); i++)
+	{
+		t_combat_path_point const& point = path[i];
+
+		if (point.cost <= movement && !point.is_obstacle)
+			return i;
+	}
+	assert(false);
+	return 0;
+}
+
+t_map_point_2d t_battlefield::get_waypoint(t_map_point_2d const& position) const
+{
+	t_combat_path path;
+	int           movement = m_acting_creature->get_combat_movement();
+
+	get_current_path_finder().get_path(position, path);
+
+	int index = get_next_waypoint_index(path, movement);
+
+	return path[index];
+}
+
+bool t_battlefield::begin_move(t_map_point_2d const& position)
+{
+	t_handler_1<t_combat_creature&> handler;
+	t_map_point_2d                  waypoint = get_waypoint(position);
+
+	handler = bound_handler(*this, &t_battlefield::end_walk);
+	if (!begin_move(waypoint, handler))
+		return false;
+	begin_action(false);
+	return true;
+}
+
+t_combat_creature* t_battlefield::creature_hit_test(t_screen_point const& point) const
+{
+	t_map_point_2d cell;
+
+	if (cell_hit_test(point, cell))
+	{
+		t_combat_creature* creature = 0;
+
+		creature = m_map.get(cell).get_creature();
+		if (creature != 0)
+			return creature;
+	}
+
+	t_combat_creature_list::const_reverse_iterator stop = m_creatures.rend();
+	t_combat_creature_list::const_reverse_iterator position = m_creatures.rbegin();
+	unsigned long                                  time = get_time();
+
+	for (; position != stop; ++position)
+	{
+		if ((*position)->get_number() == 0)
+			continue;
+		if (object_hit_test(**position, time, point))
+			return *position;
+	}
+	return 0;
+}
+
+void t_battlefield::right_click(t_screen_point const& point)
+{
+	if (m_state != k_combat_state_player_turn && m_state != k_combat_state_remote_turn
+	    && (!m_combat_window->is_network_game() || m_state != k_combat_state_turn_start || !m_waits_for_remote_action))
+		return;
+	if (m_is_dialog_delay)
+		return;
+
+	t_combat_creature* creature = creature_hit_test(point);
+
+	if (creature == 0)
+		return;
+	if (get_show_combat_movement_shading())
+		show_movement_shading(creature);
+
+	t_screen_point position;
+
+	position = m_combat_window->to_client(m_window->to_screen(point));
+	m_creature_dialog = new t_dialog_combat_creature(creature, this, position, m_combat_window, m_combat_window->get_client_rect());
+}
+
+void t_battlefield::creature_dialog_closed()
+{
+	if (get_show_combat_movement_shading())
+		m_shading_callback.start(3000, bound_handler(*this, &t_battlefield::update_movement_shading));
+	m_creature_dialog = 0;
+	if (m_state == k_combat_state_remote_turn)
+		m_combat_window->process_action_messages();
+	else if (m_state == k_combat_state_turn_start)
+		choose_action();
+}
+
+void t_battlefield::close_creature_dialog()
+{
+	if (m_creature_dialog != 0)
+	{
+		m_is_dialog_delay = true;
+		m_dialog_delay_callback.start(1000, bound_handler(*this, &t_battlefield::end_dialog_delay));
+		m_creature_dialog->close();
+		update_movement_shading();
+	}
+}
+
+void t_battlefield::end_dialog_delay()
+{
+	m_is_dialog_delay = false;
+	m_combat_window->process_action_messages();
+	set_buttons();
+}
+
+void t_battlefield::preload(t_combat_actor& actor, t_combat_actor_action_id action, t_direction direction)
+{
+	m_sequence_loader.add(actor.get_cache(action, direction));
+}
+
+std::list<t_attackable_object*> t_battlefield::get_multi_attack_targets(t_combat_creature const& attacker,
+                                                                        t_attackable_object const& target, t_attack_angle const& angle,
+                                                                        int range, bool hits_friends, bool ignores_fire_resistance) const
+{
+	int                             size = attacker.get_footprint_size() + range * 2;
+	t_map_point_2d                  offset;
+	t_map_point_2d                  cell;
+	t_attackable_object*            other;
+	t_map_point_2d                  position = angle.position;
+	int                             arc = attacker.get_arc_attack();
+	std::list<t_attackable_object*> result;
+
+	result.push_back(const_cast<t_attackable_object*>(&target));
+
+	t_direction               direction = get_direction(angle.angle);
+	t_threat_footprint const& footprint = get_threat_footprint(size, direction, arc);
+
+	position -= t_map_point_2d(range, range);
+	for (offset.row = 0; offset.row < size; offset.row++)
+	{
+		for (offset.column = 0; offset.column < size; offset.column++)
+		{
+			if (!footprint[offset.row][offset.column])
+				continue;
+			cell = position + offset;
+			if (!is_valid(cell))
+				continue;
+
+			t_abstract_combat_object* object = get_cell(cell).get_attackable_object();
+
+			if (object == 0)
+				continue;
+
+			other = object->get_attackable_object();
+
+			if (!other->is_alive())
+				continue;
+			if (other == static_cast<t_attackable_object const*>(&attacker))
+				continue;
+			if (!hits_friends)
+				if (attacker.is_friendly(*other))
+					continue;
+			if (!ignores_fire_resistance)
+				if (other->has_ability(k_ability_fire_resistance))
+					continue;
+			if (other->is_active(k_spell_sanctuary))
+				continue;
+			if (std::find(result.begin(), result.end(), other) != result.end())
+				continue;
+			result.push_back(other);
+		}
+	}
+	return result;
+
+}
+
+std::list<t_attackable_object*> t_battlefield::get_multi_attack_targets(t_combat_creature const& attacker,
+                                                                        t_attackable_object const& target, t_attack_angle const& angle,
+                                                                        bool hits_friends, bool ignores_fire_resistance) const
+{
+	return get_multi_attack_targets(attacker, target, angle, attacker.get_attack_range() + 2, hits_friends, ignores_fire_resistance);
+}
+
+t_handler_1<t_combat_creature&> t_battlefield::multi_attack(t_combat_creature& creature, t_attackable_object& target, bool can_flinch,
+                                                            t_combat_action_message const& message, bool is_breath)
+{
+	std::list<t_attackable_object*>           targets;
+	std::list<t_attackable_object*>::iterator position;
+	t_attack_angle                            angle;
+	t_combat_flinch*                          flinch = new t_combat_flinch(creature, target, message, !can_flinch);
+
+	angle.position = creature.get_cell_position();
+	angle.angle = get_angle(creature.get_footprint_center(), target.get_object()->get_footprint_center());
+	if (is_breath)
+		targets = get_multi_attack_targets(creature, target, angle, creature.get_attack_range() + k_breath_range, true, false);
+	else
+		targets = get_multi_attack_targets(creature, target, angle, false, true);
+	for (position = targets.begin(); position != targets.end(); ++position)
+	{
+		t_attackable_object* object = *position;
+
+		if (object != &target)
+			object->check_blocking();
+		add_attack(&creature, object, false, message);
+		if (object != &target)
+			flinch->add(*object, false);
+	}
+	return flinch;
+}
+
+t_combat_creature_list t_battlefield::get_breath_targets(t_combat_creature const& attacker, t_attackable_object const& target,
+                                                         t_map_point_2d const& position, t_map_point_2d const& target_position,
+                                                         bool skips_fire_resistant) const
+{
+	t_combat_creature_list          result;
+	t_map_point_2d                  start;
+	t_map_point_2d                  point;
+	t_map_point_2d                  distance;
+	t_map_point_2d                  sign;
+	t_map_point_2d                  remainder(0, 0);
+	t_map_point_2d                  offset;
+	t_map_point_2d                  cell;
+	t_map_point_2d                  target_center; // Unused
+	std::list<t_attackable_object*> checked;
+	int                             limit;
+	int                             length;
+
+	point = attacker.get_footprint_center(position);
+	start = point;
+	distance = target.get_object()->get_footprint_center(target_position) - point;
+	limit = (attacker.get_attack_range() * 2 + attacker.get_footprint_size() + k_breath_range * 2) * 8;
+	sign = sign_of(distance);
+	distance = abs(distance);
+	length = distance.column;
+	if (length < distance.row)
+		length = distance.row;
+	distance <<= 4;
+	checked.push_back(const_cast<t_combat_creature*>(&attacker));
+	checked.push_back(const_cast<t_attackable_object*>(&target));
+	assert(length != 0);
+	if (length == 0)
+		return result;
+	while (true)
+	{
+		remainder += distance;
+		point.column += sign.column * remainder.column / length;
+		point.row += sign.row * remainder.row / length;
+		remainder.column %= length;
+		remainder.row %= length;
+
+		offset = point - start;
+
+		int travelled = int(sqrt(double(offset.row * offset.row + offset.column * offset.column)));
+
+		if (travelled > limit)
+			break;
+		cell = point >> 4;
+		if (!is_valid(cell))
+			break;
+
+		t_combat_creature* creature = get_creature(cell);
+
+		if (creature == 0)
+			continue;
+		if (std::find(checked.begin(), checked.end(), creature) != checked.end())
+			continue;
+		checked.push_back(creature);
+		if (skips_fire_resistant)
+			if (creature->has_ability(k_ability_fire_resistance))
+				continue;
+		if (creature->is_active(k_spell_sanctuary))
+			continue;
+		result.push_back(creature);
+	}
+	return result;
+}
+
+static t_external_string const k_text_fire_resistance("combat_action.fire_resistance");
+
+t_combat_flinch* t_battlefield::check_breath(t_combat_creature& creature, t_attackable_object& target, t_combat_flinch* flinch,
+                                             t_combat_action_message const& message)
+{
+	t_combat_creature_list           targets;
+	t_combat_creature_list::iterator position;
+
+	targets = get_breath_targets(creature, target, creature.get_cell_position(), target.get_object()->get_cell_position(), false);
+	for (position = targets.begin(); position != targets.end(); ++position)
+	{
+		t_combat_creature* other = *position;
+
+		if (other->has_ability(k_ability_fire_resistance))
+		{
+			t_combat_action_message resistance(*other, k_text_fire_resistance, k_combat_action_message_priority_2);
+
+			start_animation(*other, k_spell_fire_resistance, resistance);
+		}
+		else
+		{
+			other->check_blocking();
+			add_attack(&creature, other, false, message);
+			if (flinch == 0)
+				flinch = new t_combat_flinch(creature, *other, message, false);
+			else
+				flinch->add(*other, false);
+		}
+	}
+	return flinch;
+}
+
+void t_battlefield::show_breath_targets(t_combat_creature& creature, t_attackable_object& target, t_screen_point const& point)
+{
+	t_combat_creature_list targets;
+	t_attack_angle         angle;
+
+	if (!get_attack_angle(point, &target, angle))
+	{
+		select_target(0);
+		return;
+	}
+	targets = get_breath_targets(creature, target, angle.position, target.get_object()->get_cell_position(), true);
+
+	t_combat_creature* target_creature = dynamic_cast<t_combat_creature*>(&target);
+
+	if (target_creature != 0)
+		targets.push_back(target_creature);
+	select_targets(targets);
+}
+
+void t_battlefield::show_multi_attack_targets(t_combat_creature& creature, t_attackable_object& target, t_screen_point const& point,
+                                              bool is_breath)
+{
+	std::list<t_attackable_object*>           objects;
+	std::list<t_attackable_object*>::iterator position;
+	t_combat_creature_list                    targets;
+	t_attack_angle                            angle;
+
+	if (!get_attack_angle(point, &target, angle))
+	{
+		select_target(0);
+		return;
+	}
+	if (is_breath)
+		objects = get_multi_attack_targets(creature, target, angle, creature.get_attack_range() + k_breath_range, true, false);
+	else
+		objects = get_multi_attack_targets(creature, target, angle, false, true);
+	for (position = objects.begin(); position != objects.end(); ++position)
+	{
+		t_combat_creature* target_creature = dynamic_cast<t_combat_creature*>(*position);
+
+		if (target_creature != 0)
+			targets.push_back(target_creature);
+	}
+	select_targets(targets);
+}
+
+static t_external_string const k_text_melee_attack("combat_action.melee_attack");
+static t_external_string const k_text_melee_retaliation("combat_action.melee_retaliation");
+
+void t_battlefield::begin_melee_attack(t_combat_creature& creature, t_attackable_object& target, bool can_flinch, bool is_retaliation)
+{
+	t_counted_ptr<t_play_combat_animation> animation;
+	t_handler_1<t_combat_creature&>        handler;
+	t_combat_action_message                message(creature, is_retaliation ? k_text_melee_retaliation : k_text_melee_attack,
+	                                               k_combat_action_message_priority_1);
+
+	assert(creature.is_alive());
+
+	t_direction              direction = get_direction(creature, *target.get_object());
+	t_combat_actor_action_id action;
+
+	if (crosses_wall(creature, target) != k_wall_bonus_none
+	    || target.is_in_tower())
+		action = k_combat_actor_action_melee_up;
+	else
+		action = k_combat_actor_action_melee;
+	m_sequence_loader.add(creature.get_cache(action, direction));
+	m_data_cache.clear_paths();
+	animation = new t_play_combat_animation(creature, direction, action, true);
+	animation->display_action_message(message);
+	creature.set_animation(animation);
+	animation->set_end_handler(m_end_animation_handler);
+	if (creature.has_ability(k_ability_arc_breath_attack))
+		handler = multi_attack(creature, target, can_flinch, message, true);
+	else if (creature.has_ability(k_ability_hydra_strike) || creature.has_ability(k_ability_3_headed_attack))
+		handler = multi_attack(creature, target, can_flinch, message, false);
+	else
+	{
+		t_combat_flinch* flinch = new t_combat_flinch(creature, target, message, !can_flinch);
+
+		add_attack(&creature, &target, false, message);
+		if (creature.has_ability(k_ability_breath_attack))
+			flinch = check_breath(creature, target, flinch, message);
+		handler = flinch;
+	}
+	animation->set_key_frame_handler(handler);
+	target.preload_flinch(creature);
+}
+
+void t_battlefield::end_strike_and_return(t_combat_creature& creature, t_direction direction)
+{
+	set_current_direction(creature, direction);
+	creature.set_wait_animation();
+	update_state();
+}
+
+void t_battlefield::set_combat_window(t_combat_window* window)
+{
+	m_combat_window = window;
+}
+
+void t_battlefield::end_melee_attack(int attacks, bool returns)
+{
+	t_combat_creature*   creature = m_acting_creature;
+	t_attackable_object* target = m_target->get_attackable_object();
+
+	if (target->has_ability(k_ability_panic) && m_target_has_struck)
+	{
+		t_combat_creature* target_creature = dynamic_cast<t_combat_creature*>(target);
+
+		if (target_creature != 0 && creature->begin_panic(*target_creature))
+		{
+			creature->clear_spell(k_spell_berserk, t_combat_action_message());
+			return;
+		}
+	}
+	if (attacks > 0 && creature->is_awake() && target->is_alive())
+	{
+		t_handler_1<t_combat_creature&> handler; // never used
+
+		add_action(m_resolve_attacks_handler, false);
+		add_action(add_argument(add_2nd_argument(bound_handler(*this, &t_battlefield::end_melee_attack), returns), attacks - 1), false);
+		target->check_blocking();
+		begin_melee_attack(*creature, *target, true, false);
+		return;
+	}
+	creature->clear_spell(k_spell_berserk, t_combat_action_message());
+	if (creature->has_ability(k_ability_panic))
+		target->begin_panic(*creature);
+	if (creature->is_awake() && returns && !creature->is_active(k_spell_binding)
+	    && m_start_position != creature->get_cell_position())
+	{
+		t_handler_1<t_combat_creature&> handler;
+		t_direction                     direction = get_direction(*creature, m_start_position, *m_target);
+
+		handler = add_2nd_argument(bound_handler(*this, &t_battlefield::end_strike_and_return), direction);
+		m_data_cache.new_action();
+		begin_move(m_start_position, handler);
+	}
+}
+
+void t_battlefield::begin_attack(t_combat_creature& creature, bool returns)
+{
+	assert(m_target->get_attackable_object() != 0);
+	assert(&creature == m_acting_creature);
+
+	t_attackable_object*            target = m_target->get_attackable_object();
+	t_handler_1<t_combat_creature&> handler; // never used
+	int                             attacks = creature.get_attacks(false);
+
+	m_target_has_struck = false;
+	add_action(m_resolve_attacks_handler, false);
+	target->check_blocking();
+	if (!target->can_retaliate(creature, false, 1))
+	{
+		add_action(add_argument(add_2nd_argument(bound_handler(*this, &t_battlefield::end_melee_attack), returns), attacks - 1), false);
+		begin_melee_attack(creature, *target, true, false);
+		return;
+	}
+	creature.check_blocking();
+
+	bool strikes_first = creature.has_ability(k_ability_first_strike) && !target->has_ability(k_ability_first_strike_immunity);
+	bool target_strikes_first = target->has_ability(k_ability_first_strike) && !creature.has_ability(k_ability_first_strike_immunity);
+
+	if (!target->is_awake() || creature.is_blocking_attack() || target->is_blocking_attack())
+	{
+		strikes_first = true;
+		target_strikes_first = false;
+	}
+	if (!strikes_first && m_distance < 4)
+		target_strikes_first = false;
+
+	t_combat_creature& target_creature = dynamic_cast<t_combat_creature&>(*m_target);
+
+	if (strikes_first == target_strikes_first)
+	{
+		target_creature.set_retaliated(!target_creature.has_ability(k_ability_unlimited_retaliation));
+		add_action(add_argument(add_2nd_argument(bound_handler(*this, &t_battlefield::end_melee_attack), returns), attacks - 1), false);
+		m_target_has_struck = true;
+		begin_melee_attack(creature, target_creature, false, false);
+		begin_melee_attack(target_creature, creature, false, true);
+		return;
+	}
+	if (strikes_first)
+	{
+		add_action(add_argument(bound_handler(*this, &t_battlefield::begin_melee_retaliation), returns), false);
+		begin_melee_attack(creature, target_creature, true, false);
+		return;
+	}
+	m_target_has_struck = true;
+	target_creature.set_retaliated(!target_creature.has_ability(k_ability_unlimited_retaliation));
+	add_action(add_argument(add_2nd_argument(bound_handler(*this, &t_battlefield::end_melee_attack), returns), attacks), false);
+	begin_melee_attack(target_creature, creature, true, true);
+}
+
+void t_battlefield::begin_melee_retaliation(bool returns)
+{
+	t_combat_creature* creature = m_acting_creature;
+	t_combat_creature& target = dynamic_cast<t_combat_creature&>(*m_target);
+	int                attacks = creature->get_attacks(false) - 1;
+
+	if (!target.is_awake())
+		return;
+	m_target_has_struck = true;
+	target.set_retaliated(!target.has_ability(k_ability_unlimited_retaliation));
+	add_action(m_resolve_attacks_handler, false);
+	add_action(add_argument(add_2nd_argument(bound_handler(*this, &t_battlefield::end_melee_attack), returns), attacks), false);
+	begin_melee_attack(target, *creature, true, true);
+}
+
+void t_battlefield::end_walk(t_combat_creature& creature)
+{
+	creature.set_wait_animation();
+	update_state();
+}
+
+t_combat_creature* t_battlefield::select_next_creature(bool defender)
+{
+	t_combat_creature*               result = 0;
+	t_combat_creature_list::iterator position;
+
+	for (position = m_creatures.begin(); position != m_creatures.end(); position++)
+	{
+		t_combat_creature* creature = *position;
+
+		if (creature->get_number() == 0)
+			continue;
+		if (creature->has_moved())
+			continue;
+		if (result == 0 || creature->moves_before(*result, defender))
+			result = creature;
+	}
+	return result;
+}
+
+// Lets the game go on for some time, in milliseconds.
+static void pause(unsigned long time)
+{
+	unsigned long start = get_time();
+
+	while (elapsed_time(start) < time)
+		process_message();
+}
+
+void t_battlefield::select_next_creature()
+{
+	t_combat_creature*               creature = 0;
+	t_combat_creature_list::iterator position;
+
+	assert(m_delayed_actions.empty());
+	assert(m_attacks.empty());
+	if (m_acting_creature == 0)
+		initialize_morale();
+	else
+		update_morale();
+	do
+	{
+		bool attacker_lives = false;
+		bool defender_lives = false;
+		bool attacker_has_summoned = false;
+		bool defender_has_summoned = false;
+
+		for (position = m_creatures.begin(); position != m_creatures.end(); position++)
+		{
+			if ((*position)->get_number() <= 0)
+				continue;
+			if ((*position)->is_summoned())
+			{
+				if ((*position)->belongs_to_defender())
+					defender_has_summoned = true;
+				else
+					attacker_has_summoned = true;
+			}
+			else
+			{
+				if ((*position)->belongs_to_defender())
+					defender_lives = true;
+				else
+					attacker_lives = true;
+			}
+		}
+		if (!((attacker_lives && (defender_lives || defender_has_summoned))
+		      || (defender_lives && (attacker_lives || attacker_has_summoned))))
+		{
+			if (m_used_town_gate[0])
+				m_combat_window->set_result(k_combat_result_attacker_used_town_gate);
+			else if (m_used_town_gate[1])
+				m_combat_window->set_result(k_combat_result_defender_used_town_gate);
+			else if (!attacker_lives && !defender_lives)
+				m_combat_window->set_result(k_combat_result_both_lost);
+			else if (!attacker_lives)
+				m_combat_window->set_result(k_combat_result_attacker_defeated);
+			else
+				m_combat_window->set_result(k_combat_result_defender_defeated);
+			m_state = k_combat_state_ended;
+			m_combat_window->display_creature_ready(0);
+			set_buttons();
+
+			pause(3000);
+			end_combat();
+			return;
+		}
+		creature = select_next_creature(m_last_side_is_defender);
+		if (creature == 0)
+		{
+			m_turn++;
+			for (position = m_creatures.begin(); position != m_creatures.end(); position++)
+				(*position)->process_new_turn();
+			creature = select_next_creature(m_last_side_is_defender);
+		}
+	} while (!set_acting(creature));
+}
+
+bool t_battlefield::get_attack_angle(t_screen_point point, t_attackable_object* target, t_attack_angle& angle) const
+{
+	t_attack_angle_list const& angles = target->get_attack_angles(*this);
+
+	if (angles.empty())
+		return false;
+
+	t_abstract_combat_object const* object = target->get_object();
+	t_map_point_3d                  position = object->get_footprint_center();
+	t_screen_point                  screen_position = object->get_screen_position(); // Unused
+	t_screen_point                  center = subcell_to_screen_point(position);
+	int                             y = (center.y - point.y) / 2;
+	int                             x = center.x - point.x;
+	int                             mouse_angle = int(atan2(double(y), double(x)) * 180.0 / k_pi);
+
+	mouse_angle += 45;
+
+	t_attack_angle candidate;
+	int            best = 500;
+
+	for (int i = 0; i < angles.size(); i++)
+	{
+		candidate = angles[i];
+
+		int difference = get_difference(mouse_angle, candidate.angle);
+
+		if (difference < best)
+		{
+			best = difference;
+			angle = candidate;
+		}
+	}
+	return true;
+}
+
+static std::string damage_range_text(int low, int high);
+
+static t_external_string const k_text_attack("attack.combat");
+
+t_mouse_window* t_battlefield::get_melee_cursor(t_screen_point point, t_attackable_object* target, std::string& text)
+{
+	t_attack_angle angle;
+
+	if (!get_attack_angle(point, target, angle))
+		return m_normal_cursor.window;
+
+	assert(angle.angle >= 0);
+
+	int            index = (angle.angle * 4 + 45) / 90 & k_melee_cursor_count - 1;
+	t_map_point_2d target_position = target->get_object()->get_cell_position(); // Never read
+	t_wall_bonus   wall_bonus = crosses_wall(*m_acting_creature, *target);
+	int            distance = angle.path_cost > m_acting_creature->get_combat_movement() ? 0 : angle.path_cost;
+	int            low = m_acting_creature->get_total_damage_low(*target, false, distance, wall_bonus);
+	int            high = m_acting_creature->get_total_damage_high(*target, false, distance, wall_bonus);
+
+	text = replace_keywords(k_text_attack, "%creature_name", target->get_object_name(), "%damage", damage_range_text(low, high));
+
+	int turns = get_turns_to_reach(m_acting_creature, angle.position);
+
+	if (turns != -1)
+		m_melee_cursors[index].set_frame(format_string("%i", turns));
+	return m_melee_cursors[index].window;
+}
+
+static std::string damage_range_text(int low, int high)
+{
+	std::string result;
+
+	if (low != high)
+		result = replace_keywords(k_text_damage_range_2, "%damage_low", format_string("%i", low), "%damage_high", format_string("%i", high));
+	else
+		result = replace_keywords(k_text_damage_range_1, "%damage", format_string("%i", low));
+	return result;
+}
+
+t_combat_creature* t_battlefield::get_ranged_target(t_combat_creature const& creature, t_map_point_2d const& position,
+                                                    t_ranged_result& result, bool only_at_position,
+                                                    t_combat_creature const* wanted) const
+{
+	t_map_point_2d start = creature.get_footprint_center();
+	t_map_point_2d cell;
+	t_map_point_2d distance = position - start;
+
+	t_combat_creature* previous = 0;
+	int                own_step = 0;
+	int                previous_step = 0;
+	int                first_wall_step = 0;
+	bool               has_wall = false;
+	int                last_wall_step = 0;
+	t_combat_creature* target = 0;
+	t_combat_creature* found = 0;
+
+	int length = abs(distance.row);
+	if (length < abs(distance.column))
+		length = abs(distance.column);
+	length >>= 4;
+	result = k_ranged_result_clear;
+	for (int i = length; i-- != 0;)
+	{
+		cell = position - distance * i / length;
+		cell = cell >> 4;
+		if (!is_valid(cell))
+			continue;
+
+		t_battlefield_cell const& data = m_map.get(cell);
+
+		if (data.is_obscured())
+		{
+			t_stationary_combat_object* obstacle = data.get_obstacle();
+
+			if (obstacle != 0
+			    && (obstacle->get_obstacle_type() == k_obstacle_castle_wall
+			        || (obstacle->get_obstacle_type() == k_obstacle_castle_gate && !gate_is_open())))
+			{
+				if (!has_wall)
+					first_wall_step = i;
+				has_wall = true;
+				last_wall_step = i;
+			}
+			else if (result == k_ranged_result_clear)
+				result = k_ranged_result_obscured;
+		}
+
+		target = data.get_creature();
+		if (target == &creature)
+		{
+			own_step = i;
+			continue;
+		}
+		if (only_at_position && target != 0 && target->get_footprint_center() != position)
+			target = 0;
+		if (target == 0 || target != previous)
+		{
+			previous = target;
+			previous_step = i;
+		}
+		if (target != 0)
+		{
+			if (target->get_controller() == creature.get_controller() && !creature.is_active(k_spell_berserk)
+			    && !target->is_active(k_spell_berserk) && target != wanted)
+				continue;
+			if (target->is_active(k_spell_sanctuary))
+				continue;
+		}
+		if (has_wall && !creature.is_in_tower())
+		{
+			if (distance.row < 0)
+			{
+				if (first_wall_step - previous_step > 4)
+					result = k_ranged_result_blocked;
+				else if (result == k_ranged_result_clear)
+					result = k_ranged_result_obscured;
+			}
+			else if (own_step - last_wall_step > 4)
+			{
+				result = k_ranged_result_blocked;
+				continue;
+			}
+		}
+		if (target != 0 && (found == 0 || target->is_in_tower()))
+		{
+			found = target;
+			if (target->is_in_tower())
+				result = k_ranged_result_obscured;
+		}
+	}
+	if (has_wall && found == 0 && distance.row < 0)
+		result = k_ranged_result_blocked;
+	return found;
+}
+
+t_wall_bonus t_battlefield::crosses_wall(t_map_point_2d const& start, t_map_point_2d const& end) const
+{
+	t_map_point_2d position = start >> 4;
+	t_map_point_2d distance = end - start;
+	t_map_point_2d sign;
+	t_map_point_2d remainder;
+	int            length;
+	int            steps;
+
+	if (distance.row < 0)
+		sign.row = -1;
+	else
+		sign.row = 1;
+	if (distance.column < 0)
+		sign.column = -1;
+	else
+		sign.column = 1;
+	distance.row = abs(distance.row);
+	distance.column = abs(distance.column);
+	length = distance.row;
+	if (length < distance.column)
+		length = distance.column;
+	steps = length >> 4;
+	remainder = start - (position << 4);
+	remainder = remainder * length >> 4;
+	while (steps-- != 0)
+	{
+		remainder += distance;
+		if (remainder.row >= length)
+		{
+			position.row += sign.row;
+			remainder.row -= length;
+		}
+		if (remainder.column >= length)
+		{
+			position.column += sign.column;
+			remainder.column -= length;
+		}
+		if (!is_valid(position))
+			continue;
+
+		t_battlefield_cell const&   cell = m_map.get(position);
+		t_stationary_combat_object* obstacle = cell.get_obstacle();
+
+		if (obstacle == 0)
+			continue;
+		if (obstacle->get_obstacle_type() == k_obstacle_castle_wall)
+			break;
+		if (obstacle->get_obstacle_type() == k_obstacle_castle_gate && !gate_is_open())
+			break;
+	}
+	if (steps < 0)
+		return k_wall_bonus_none;
+	if (sign.row < 0)
+		return k_wall_bonus_defender;
+	return k_wall_bonus_attacker;
+}
+t_wall_bonus t_battlefield::crosses_wall(t_combat_creature const& attacker, t_attackable_object const& target) const
+{
+	return crosses_wall(attacker.get_footprint_center(), target.get_object()->get_footprint_center());
+}
+
+// Never called.
+bool t_battlefield::can_see_subcell(t_combat_creature const& creature, t_map_point_2d const& position) const
+{
+	t_ranged_result result;
+
+	return can_see_subcell(creature, position, result);
+}
+
+bool t_battlefield::can_see_subcell(t_combat_creature const& creature, t_map_point_2d const& position, t_ranged_result& result) const
+{
+	assert(is_valid(position >> 4));
+
+	t_combat_creature* target = get_ranged_target(creature, position, result, false, 0);
+
+	if (result == k_ranged_result_blocked)
+		return false;
+	else if (target == 0)
+		return true;
+
+	t_map_point_2d start = creature.get_footprint_center();
+	t_map_point_2d end = target->get_footprint_center();
+	t_map_point_2d distance = end - start;
+	t_map_point_2d offset = position - end;
+	int            product = distance.column * offset.column + distance.row * offset.row;
+
+	return product <= 0;
+}
+
+bool t_battlefield::can_see_cell(t_combat_creature const& creature, t_map_point_2d const& position) const
+{
+	t_ranged_result result;
+
+	return can_see_subcell(creature, (position << 4) + k_half_battlefield_cell, result);
+}
+
+bool t_battlefield::can_see_cell(t_combat_creature const& creature, t_map_point_2d const& position, t_ranged_result& result) const
+{
+	return can_see_subcell(creature, (position << 4) + k_half_battlefield_cell, result);
+}
+
+bool t_battlefield::can_see(t_combat_creature const& creature, t_combat_creature const& target) const
+{
+	if (&creature == &target)
+		return true;
+
+	t_ranged_result    result;
+	t_combat_creature* found = get_ranged_target(creature, target.get_footprint_center(), result, false, &target);
+
+	return result != k_ranged_result_blocked && found == &target;
+}
+
+t_combat_creature* t_battlefield::get_ranged_target(t_combat_creature const& creature, t_combat_creature const& target) const
+{
+	t_ranged_result    result;
+	t_combat_creature* found = get_ranged_target(creature, target.get_footprint_center(), result, false, 0);
+
+	if (found == 0)
+		found = const_cast<t_combat_creature*>(&target);
+	return found;
+}
+
+bool t_battlefield::can_shoot(t_combat_creature const& creature) const
+{
+	if (!creature.has_ability(k_ability_ranged))
+		return false;
+	if (creature.is_active(k_spell_forgetfulness))
+		return false;
+	if (creature.get_shots() <= 0)
+		return false;
+	if (enemy_adjacent(creature))
+		return false;
+	return true;
+}
+
+int t_battlefield::get_range_factor(t_combat_creature const& creature, t_combat_creature const& target) const
+{
+	if (!can_shoot(creature))
+		return 0;
+	if (target.is_active(k_spell_sanctuary))
+		return 0;
+
+	t_map_point_2d     target_position = target.get_footprint_center(); // Unused
+	t_ranged_result    result;
+	t_combat_creature* found = get_ranged_target(creature, target.get_footprint_center(), result, false, 0);
+
+	if (result == k_ranged_result_blocked || found != &target)
+		return 0;
+
+	int factor = creature.get_range_effect(creature.get_edge_distance(target), result == k_ranged_result_obscured);
+
+	return factor;
+}
+
+static t_external_string const k_text_throw_boulder("throw_boulder.combat");
+
+t_mouse_window* t_battlefield::get_ranged_cursor(t_combat_creature const* target, int range_factor, std::string& text)
+{
+	if (target == 0)
+		text = k_text_throw_boulder;
+	else
+	{
+		int low = m_acting_creature->get_total_damage_low(*target, true, 0, k_wall_bonus_none);
+		int high = m_acting_creature->get_total_damage_high(*target, true, 0, k_wall_bonus_none);
+		int factor = get_range_factor(*m_acting_creature, *target);
+
+		if (factor > 1)
+		{
+			low /= factor;
+			high /= factor;
+		}
+		if (low < 1)
+			low = 1;
+		if (high < 1)
+			high = 1;
+		text = replace_keywords(k_text_attack, "%creature_name", target->get_name(false), "%damage", damage_range_text(low, high));
+	}
+	m_shoot_cursor.bitmap_window->set_frame(format_string("%i", range_factor));
+	return m_shoot_cursor.window;
+}
+
+t_combat_creature* t_battlefield::get_creature(t_map_point_2d const& position) const
+{
+	return m_map.get(position).get_creature();
+}
+
+t_combat_creature* t_battlefield::get_creature(int id) const
+{
+	t_combat_creature_list::const_iterator place;
+
+	for (place = m_creatures.begin(); place != m_creatures.end(); ++place)
+	{
+		if ((*place)->get_creature_id() == id)
+			break;
+	}
+	if (place != m_creatures.end())
+		return *place;
+	return 0;
+}
+
+t_counted_ptr<t_stationary_combat_object> t_battlefield::get_stationary_object(int id) const
+{
+	t_combat_object_list::const_iterator place;
+
+	for (place = m_objects.begin(); place != m_objects.end(); ++place)
+	{
+		t_stationary_combat_object* object = dynamic_cast<t_stationary_combat_object*>(place->get());
+
+		if (object != 0 && object->get_id() == id)
+			return object;
+	}
+	return 0;
+}
+
+bool t_battlefield::get_area_range_target(t_combat_creature* creature, t_map_point_2d& target, int size) const
+{
+	t_combat_creature const* attacker = get_acting_creature();
+
+	if (!can_see_cell(*attacker, target))
+	{
+		if (creature == 0)
+			return false;
+
+		t_map_point_2d center = attacker->get_footprint_center();
+		t_map_point_2d start = center >> 4;
+
+		target = creature->get_footprint_center();
+		target >>= 4;
+		target = creature->get_impact_point(start, target);
+		if (!can_see_cell(*attacker, target))
+			return false;
+	}
+	return true;
+}
+
+int t_battlefield::get_area_range_factor(t_combat_creature* creature, t_map_point_2d& target, int size) const
+{
+	if (!get_area_range_target(creature, target, size))
+		return 0;
+
+	t_combat_creature_list           targets;
+	t_combat_creature_list::iterator position;
+	t_combat_creature const*         attacker = get_acting_creature();
+
+	targets = get_area_targets(get_cell_center(target), *attacker);
+	for (position = targets.begin(); position != targets.end(); position++)
+	{
+		if (!attacker->is_friendly(**position))
+			break;
+	}
+	if (position == targets.end())
+		return 0;
+	return attacker->get_range_factor(target);
+}
+
+int t_battlefield::get_turns_to_reach(t_combat_creature const* creature, t_map_point_2d const& position) const
+{
+	int           movement = creature->get_combat_movement();
+	int           cost = 0;
+	t_combat_path path;
+	int           turns = 0;
+	int           step;
+
+	if (creature->get_cell_position() == position)
+		return 1;
+	if (!creature->get_path_finder(false).get_path(position, path))
+		return -1;
+	do
+	{
+		turns++;
+		cost += movement;
+		step = get_next_waypoint_index(path, cost);
+		cost = path[step].cost;
+	} while (step > 0 && turns < 4);
+	return turns;
+}
+
+void t_battlefield::set_cursor_frame(t_map_point_2d const& position, t_bitmap_cursor& cursor) const
+{
+	int turns = get_turns_to_reach(m_acting_creature, position);
+
+	if (turns != -1)
+		cursor.set_frame(format_string("%i", turns));
+}
+
+static t_external_string const k_text_move_here("move_here.misc");
+static t_external_string const k_text_fly_here("fly_here.misc");
+
+t_mouse_window* t_battlefield::get_move_cursor(t_map_point_2d const& position, std::string& text)
+{
+	t_bitmap_cursor* cursor;
+
+	select_target(0);
+	if (m_acting_creature->is_flying())
+	{
+		text = k_text_fly_here;
+		cursor = &m_fly_cursor;
+	}
+	else
+	{
+		text = k_text_move_here;
+		cursor = &m_walk_cursor;
+	}
+	set_cursor_frame(position, *cursor);
+	return cursor->window;
+}
+
+t_combat_spell* t_battlefield::get_default_spell() const
+{
+	return m_default_spell;
+}
+
+t_mouse_window* t_battlefield::get_new_cursor(t_screen_point point)
+{
+	t_mouse_window* result = m_normal_cursor.window;
+
+	m_help_text = "";
+	if (m_acting_creature == 0)
+		return result;
+	if (m_state != k_combat_state_player_turn && m_state != k_combat_state_remote_turn
+	    && !(m_combat_window->is_network_game() && m_state == k_combat_state_turn_start && m_waits_for_remote_action))
+		return result;
+	if (m_is_dialog_delay)
+		return result;
+
+	t_combat_creature* creature = creature_hit_test(point);
+
+	if (creature != 0)
+	{
+		if (creature != m_last_moused_creature && creature->get_current_action() == k_combat_actor_action_wait
+		    && !creature->is_active(k_spell_frozen))
+			creature->set_animation(k_combat_actor_action_fidget);
+		m_help_text = creature->get_name(false);
+	}
+	m_last_moused_creature = creature;
+	if (m_state != k_combat_state_player_turn)
+	{
+		select_target(creature);
+		if (creature != 0)
+			return m_info_cursor.window;
+		return m_normal_cursor.window;
+	}
+	if (m_spell != 0)
+		return m_spell->mouse_move(point, m_help_text);
+
+	t_counted_ptr<t_combat_user_action> action;
+
+	action = get_combat_user_action(*this, point, creature);
+	m_user_action = compare_user_actions(m_user_action, action);
+	return m_user_action->get_cursor(*this, m_help_text);
+}
+
+void t_battlefield::left_button_down(t_screen_point const& point)
+{
+	if (m_state != k_combat_state_player_turn || m_is_dialog_delay)
+		return;
+	if (m_spell == 0)
+		return;
+	m_spell->left_button_down(point);
+}
+
+void t_battlefield::left_click(t_screen_point const& point)
+{
+	if (m_state != k_combat_state_player_turn || m_is_dialog_delay)
+		return;
+	if (m_acting_creature == 0)
+		return;
+	if (m_spell != 0)
+		m_spell->left_click(point);
+	else if (m_user_action != 0)
+		m_user_action->execute(*this);
+	if (m_state != k_combat_state_player_turn)
+		hide_movement_shading();
+}
+
+void t_battlefield::cast_default_spell(t_screen_point const& point)
+{
+	t_spell spell = m_acting_creature->get_default_spell();
+
+	if (spell == k_spell_none)
+		return;
+	m_spell = create_combat_spell(*this, spell);
+	if (m_spell == 0)
+		return;
+	set_buttons();
+	if (!m_spell->begin_casting() || !m_spell->left_click(point))
+		m_spell = 0;
+	set_buttons();
+}
+
+// Never called.
+void t_battlefield::get_attack_angles(t_attackable_object const& target, t_attack_angle_list& result) const
+{
+	get_attack_angles(*m_acting_creature, target, result);
+}
+
+void t_battlefield::get_attack_angles(t_combat_creature const& creature, t_attackable_object const& target,
+                                      t_attack_angle_list& result) const
+{
+	result = m_data_cache.get_attack_angles(creature, target, false);
+}
+
+void t_battlefield::add_threat(t_combat_creature* creature)
+{
+	t_threat_footprint const& footprint = creature->get_threat_footprint();
+	int                       size = footprint.get_size();
+	t_map_point_2d            offset;
+	t_map_point_2d            position = creature->get_cell_position();
+	t_map_point_2d            point;
+	bool const*               cell = footprint.get();
+	t_direction const*        angle = footprint.get_angles(); // Never read
+	int                       border = (size - creature->get_footprint_size()) / 2;
+
+	position.row -= border;
+	position.column -= border;
+	for (offset.row = 0; offset.row < size; offset.row++)
+	{
+		for (offset.column = 0; offset.column < size; offset.column++)
+		{
+			if (*cell++)
+			{
+				point = position + offset;
+				if (m_map.is_valid(point))
+					m_map.get(point).add_threat(creature);
+			}
+			angle++;
+		}
+	}
+}
+
+void t_battlefield::remove_threat(t_combat_creature* creature)
+{
+	t_threat_footprint const& footprint = creature->get_threat_footprint();
+	int                       size = footprint.get_size();
+	t_map_point_2d            offset;
+	t_map_point_2d            position = creature->get_cell_position();
+	t_map_point_2d            point;
+	bool const*               cell = footprint.get();
+	int                       border = (size - creature->get_footprint_size()) / 2;
+
+	position.row -= border;
+	position.column -= border;
+	for (offset.row = 0; offset.row < size; offset.row++)
+	{
+		for (offset.column = 0; offset.column < size; offset.column++)
+		{
+			if (!*cell++)
+				continue;
+			point = position + offset;
+			if (m_map.is_valid(point))
+				m_map.get(point).remove_threat(creature);
+		}
+	}
+}
+
+void t_battlefield::get_impeded_angles(t_combat_creature const& creature, t_map_point_2d const& position, bool* result) const
+{
+	t_map_point_2d                         offset;
+	bool                                   is_impeded = false;
+	t_combat_footprint const&              footprint = creature.get_footprint();
+	int                                    size = footprint.get_size();
+	int                                    footprint_size = creature.get_footprint_size();
+	t_map_point_2d                         point;
+	t_combat_creature_list::const_iterator threat;
+	bool const*                            cell = footprint.get();
+	t_map_point_2d                         center;
+	t_map_point_2d                         other_center; // never used
+	bool                                   is_flying = creature.is_flying();
+
+	center = position << 4;
+	footprint_size <<= 3;
+	center.row += footprint_size;
+	center.column += footprint_size;
+	if (!creature.has_ability(k_ability_ignore_zones_of_control))
+	{
+		for (offset.row = 0; offset.row < size; offset.row++)
+		{
+			for (offset.column = 0; offset.column < size; offset.column++)
+			{
+				if (!*cell++)
+					continue;
+
+				point = position + offset;
+
+				t_battlefield_cell const&     data = m_map.get(point);
+				t_combat_creature_list const& threats = data.get_threat_list();
+
+				for (threat = threats.begin(); threat != threats.end(); threat++)
+				{
+					t_combat_creature const* other = *threat;
+
+					if (other->get_controller() == creature.get_controller())
+						continue;
+					if (other->get_number() == 0)
+						continue;
+					if (is_flying && !other->is_flying())
+						continue;
+					if (!is_impeded)
+					{
+						is_impeded = true;
+						memset(result, true, k_direction_count);
+					}
+
+					int direction = get_direction(other->get_footprint_center(), center);
+
+					direction &= 3;
+					result[direction] = false;
+					result[direction + 4] = false;
+				}
+			}
+		}
+	}
+	if (!is_impeded)
+		memset(result, false, k_direction_count);
+}
+
+void t_battlefield::set_auto_combat(bool is_local, bool enabled)
+{
+	assert(m_combat_window);
+
+	bool attacker;
+	bool defender;
+
+	if (!m_combat_window->is_remote(false))
+		attacker = is_local;
+	else
+		attacker = !is_local;
+	if (!m_combat_window->is_remote(true))
+		defender = is_local;
+	else
+		defender = !is_local;
+	if (attacker)
+		m_auto_combat[0] = enabled;
+	if (defender)
+		m_auto_combat[1] = enabled;
+	set_buttons();
+	if (enabled)
+	{
+		assert(attacker || defender);
+		m_state = k_combat_state_turn_start;
+		choose_action();
+	}
+}
+
+void t_battlefield::cancel_spell()
+{
+	if (m_spell == 0 || m_state != k_combat_state_player_turn || m_is_dialog_delay)
+		return;
+	m_spell = 0;
+	set_buttons();
+}
+
+static t_external_string const k_text_adventure_only("adventure_only.spells");
+
+void t_battlefield::open_spellbook(t_window* window)
+{
+	t_counted_ptr<t_spellbook_window> spellbook;
+	t_spellbook_window_data           data;
+	t_adventure_frame*                frame = m_combat_window->get_context()->get_adventure_frame();
+
+	spellbook = new t_spellbook_window(m_acting_creature, window, frame, *m_grail_data[m_acting_creature->belongs_to_defender()],
+	                                   t_spellbook_window::k_open_combat_spells);
+	if (!spellbook->run_modal())
+		return;
+	data = spellbook->get_selected_spell();
+	m_spell = create_combat_spell(*this, data.spell);
+	if (m_spell == 0)
+	{
+		std::string text = replace_keywords(k_text_adventure_only, "%spell_name", get_spell_name(data.spell));
+
+		ok_dialog(text);
+		return;
+	}
+	if (data.is_artifact)
+		m_spell->set_artifact(data.slot, data.backpack_index);
+	set_buttons();
+	if (!m_spell->begin_casting())
+	{
+		m_spell = 0;
+		set_buttons();
+	}
+	if (m_state != k_combat_state_player_turn)
+		hide_movement_shading();
+}
+
+static t_external_string const k_text_defend("combat_action.defend");
+
+void t_battlefield::defend()
+{
+	t_combat_action_message message(*m_acting_creature, k_text_defend, k_combat_action_message_priority_0);
+
+	m_message_displayer->display_action_message(message, 1500);
+	m_action_is_announced = false;
+	m_acting_creature->set_defending(true);
+	m_state = k_combat_state_action;
+	update_state();
+}
+
+static t_external_string const k_text_wait("combat_action.wait");
+
+void t_battlefield::wait_action()
+{
+	t_combat_action_message message(*m_acting_creature, k_text_wait, k_combat_action_message_priority_0);
+
+	m_message_displayer->display_action_message(message, 1500);
+	m_action_is_announced = false;
+	m_acting_creature->set_waiting(true);
+	m_state = k_combat_state_none;
+	select_next_creature();
+}
+
+typedef t_artifact_prop::t_effect<t_artifact_prop::t_spell_charges_base, k_artifact_effect_spell_charges> t_spell_charges;
+
+// Fills the wands of the creature, so that they begin the next combat full.
+static void reset_wands(t_combat_creature& creature)
+{
+	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_count; enum_incr(slot))
+	{
+		t_artifact const&                      artifact = creature.get_artifact(slot);
+		t_artifact_effect_list const&          effects = artifact.get_effects();
+		t_artifact_effect_list::const_iterator stop = effects.end();
+		t_artifact_effect_list::const_iterator effect;
+
+		for (effect = effects.begin(); effect != stop; ++effect)
+		{
+			t_spell_charges* charges = dynamic_cast<t_spell_charges*>(effect->get());
+
+			if (charges != 0)
+				charges->reset_spell_points();
+		}
+	}
+}
+
+static void reset_wands(t_combat_creature_list& creatures)
+{
+	t_combat_creature_list::iterator stop = creatures.end();
+	t_combat_creature_list::iterator position = creatures.begin();
+
+	for (; position != stop; position++)
+	{
+		if (!(*position)->is_summoned())
+			reset_wands(**position);
+	}
+}
+
+void t_battlefield::end_combat()
+{
+	t_combat_creature_list::iterator position;
+	t_combat_creature*               creature;
+	t_combat_context*                context = m_combat_window->get_context();
+	t_creature_array*                losses = context->get_losses();
+	t_player**                       players = get_players();
+	t_counted_ptr<t_creature_stack>  leaders[2];
+	bool                             keeps_artifacts = context->keeps_artifacts();
+	t_creature_array**               armies = get_armies();
+
+	leaders[0] = &m_armies[0]->get_leader();
+	leaders[1] = &m_armies[1]->get_leader();
+	stop_music();
+	reset_wands(m_creatures);
+
+	t_artifact_list artifacts;
+
+	for (position = m_creatures.begin(); position != m_creatures.end(); position++)
+	{
+		creature = *position;
+		if (!keeps_artifacts)
+			creature->redistribute_artifacts(armies, artifacts);
+		creature->record_losses(losses);
+		creature->update_original_army(armies);
+	}
+	for (position = m_removed_creatures.begin(); position != m_removed_creatures.end(); position++)
+	{
+		creature = *position;
+		if (!keeps_artifacts)
+			creature->redistribute_artifacts(armies, artifacts);
+		creature->record_losses(losses);
+		creature->update_original_army(armies);
+	}
+	for (int i = 0; i < 2; i++)
+	{
+		if (players[i] == 0 || players[i]->is_computer())
+			m_armies[i]->consolidate();
+	}
+
+	t_combat_result result = m_combat_window->get_result();
+
+	post_process_combat_results(armies, players, losses, result, m_combat_window, context->get_town(), *m_escape_data);
+	report_combat_results(armies, players, losses, m_combat_window->get_result(), m_combat_window, m_is_town_battle, leaders,
+	                      *m_escape_data);
+
+	t_counted_ptr<t_battlefield> self(this);
+
+	clear();
+	m_combat_window->close();
+	if (m_combat_window->is_remote(false))
+	{
+		if (!m_combat_window->is_network_game())
+		{
+			try
+			{
+				send_combat_results(m_combat_window->get_remote_opponent_player_id(), armies, losses, result, artifacts);
+			}
+			catch (std::exception& error)
+			{
+				std::string text("send_remote_combat_completed threw exception ");
+
+				text += error.what();
+			}
+		}
+	}
+	else
+	{
+		t_adventure_map* map = context->get_adventure_map();
+		t_adv_map_point  location(context->get_location());
+
+		post_process_apply_combat_results(armies, players, losses, result, context->get_location(), context->get_adventure_frame(),
+		                                  context->get_town());
+		run_result_scripts(*context, losses, result);
+		if (!map->is_game_over())
+		{
+			for (int i = 0; i < 2; i++)
+			{
+				for (int place = 0; place < t_creature_array::k_size; place++)
+					(*armies[i])[place].clear_temporary_bonuses();
+			}
+
+			t_counted_ptr<t_army> new_army;
+
+			post_process_apply_combat_surrender(armies, players, losses, result, location, context->get_adventure_frame(),
+			                                    context->get_town(), artifacts, keeps_artifacts, context->get_are_real_armies(),
+			                                    new_army, *m_escape_data);
+			m_combat_window->set_new_army_ptr(new_army);
+		}
+	}
+}
+
+bool t_battlefield::is_computer_controlled(bool defender) const
+{
+	return m_lost_remote_player[defender] || m_players[defender] == 0 || m_players[defender]->is_computer()
+	       || m_players[defender]->is_eliminated();
+}
+
+inline bool t_battlefield::is_remote_controlled(t_combat_creature const& creature) const
+{
+	if (is_computer_controlled(creature))
+		return false;
+
+	bool defender = creature.get_controller();
+
+	if (m_lost_remote_player[defender])
+		return false;
+	return !get_player(defender)->is_local();
+}
+
+bool t_battlefield::is_computer_controlled(t_combat_creature const& creature) const
+{
+	if (creature.has_ability(k_ability_berserk))
+		return true;
+	if (creature.is_active(k_spell_berserk))
+		return true;
+
+	bool defender = creature.get_controller();
+
+	if (m_auto_combat[defender])
+		return true;
+	return is_computer_controlled(defender);
+}
+
+void t_battlefield::get_berserk_targets(t_combat_creature const& creature, t_combat_creature_list& result) const
+{
+	t_attack_angle                         angle;
+	t_combat_creature_list::const_iterator position;
+	int                                    best_cost;
+
+	for (position = m_creatures.begin(); position != m_creatures.end(); position++)
+	{
+		t_combat_creature* target = *position;
+
+		if (target->get_number() == 0)
+			continue;
+		if (target == &creature)
+			continue;
+		if (creature.check_cowardice(*target))
+			continue;
+
+		t_attack_angle_list const& angles = m_data_cache.get_attack_angles(creature, *target, false);
+
+		if (!angles.empty())
+		{
+			angle = *angles.get_closest();
+
+			int cost = angle.path_cost;
+
+			if (!result.empty())
+			{
+				if (best_cost < cost)
+					continue;
+				if (best_cost > cost)
+					result.clear();
+			}
+			result.push_back(target);
+			best_cost = cost;
+		}
+	}
+}
+
+void t_battlefield::choose_berserk_melee_action()
+{
+	t_combat_creature_list targets;
+	t_attack_angle         angle;
+	int                    count;
+
+	get_berserk_targets(*m_acting_creature, targets);
+	count = targets.size();
+	if (count == 0)
+	{
+		if (!m_acting_creature->is_waiting())
+			wait_action();
+		else
+			defend();
+		return;
+	}
+
+	count = targets.size();
+
+	t_combat_creature_list::iterator position;
+	int                              index = (*m_random)(count, 0, m_acting_creature->get_creature_id(), 0x19);
+
+	for (position = targets.begin(); position != targets.end(); position++)
+	{
+		if (index-- == 0)
+			break;
+	}
+
+	t_combat_creature* target = *position;
+
+	t_attack_angle_list const& angles = target->get_attack_angles(*this);
+
+	angle = *angles.get_closest();
+
+	bool returns = m_acting_creature->has_ability(k_ability_strike_and_return);
+
+	move_to_attack(target, angle.position, returns);
+}
+
+void t_battlefield::choose_berserk_ranged_action()
+{
+	t_combat_creature_list::iterator position;
+	t_combat_creature_list           targets;
+	int                              best_distance;
+
+	for (position = m_creatures.begin(); position != m_creatures.end(); position++)
+	{
+		t_combat_creature* target = *position;
+
+		if (target->get_number() == 0)
+			continue;
+		if (target == m_acting_creature)
+			continue;
+		if (m_acting_creature->check_cowardice(*target))
+			continue;
+		if (target->is_active(k_spell_sanctuary))
+			continue;
+		if (!can_see(*m_acting_creature, *target))
+			continue;
+
+		int distance = m_acting_creature->get_edge_distance(*target);
+
+		if (!targets.empty())
+		{
+			if (best_distance < distance)
+				continue;
+			if (best_distance > distance)
+				targets.clear();
+		}
+		targets.push_back(target);
+		best_distance = distance;
+	}
+	if (targets.size() == 0)
+	{
+		choose_berserk_melee_action();
+		return;
+	}
+
+	int index = (*m_random)(targets.size(), 0, m_acting_creature->get_creature_id(), 0x1a);
+
+	for (position = targets.begin(); position != targets.end(); position++)
+	{
+		if (index-- == 0)
+			break;
+	}
+
+	t_combat_creature* target = (*position).get();
+
+	begin_ranged_attack(target);
+}
+
+void t_battlefield::choose_action()
+{
+	if (m_state != k_combat_state_turn_start || m_animation_count > 0)
+		return;
+	hide_movement_shading();
+
+	t_combat_window* combat_window = m_combat_window;
+
+	if (!combat_window->is_network_game()
+	    || (!combat_window->is_remote(m_acting_creature->get_controller()) && !m_action_is_announced && m_action_id != 0))
+		set_random_seed(random());
+	if (combat_window->is_network_game())
+	{
+		if (!m_action_is_announced)
+		{
+			m_action_id++;
+			combat_window->net_send_action_started(m_action_id);
+			m_action_is_announced = true;
+		}
+		if (m_remote_action_id < m_action_id)
+			combat_window->process_start_messages();
+		if (m_remote_action_id < m_action_id)
+		{
+			m_waits_for_remote_action = true;
+			set_buttons();
+			if (m_window != 0)
+				m_window->update_cursor();
+			return;
+		}
+	}
+	if (is_remote_controlled(*m_acting_creature))
+		m_state = k_combat_state_remote_turn;
+	else if (is_computer_controlled(*m_acting_creature))
+		m_state = k_combat_state_computer_turn;
+	else
+	{
+		m_state = k_combat_state_player_turn;
+		if (get_show_combat_movement_shading())
+			show_movement_shading(m_acting_creature);
+	}
+	set_buttons();
+	if (m_window != 0)
+		m_window->update_cursor();
+	if (m_state == k_combat_state_computer_turn)
+	{
+		paint_windows();
+		if (m_acting_creature->is_active(k_spell_berserk))
+		{
+			if (can_shoot(*m_acting_creature))
+				choose_berserk_ranged_action();
+			else
+				choose_berserk_melee_action();
+		}
+		else
+		{
+			t_combat_ai ai(*m_acting_creature);
+
+			if (ai_check_retreat(*this))
+				return;
+
+			t_counted_ptr<t_abstract_combat_ai_action> action = ai.get_best_action();
+
+			action->perform_action();
+		}
+	}
+	else if (m_state == k_combat_state_remote_turn)
+		m_combat_window->process_action_messages();
+}
+
+void t_battlefield::lost_remote_player(bool defender)
+{
+	m_lost_remote_player[defender] = true;
+	if (m_state == k_combat_state_remote_turn || m_state == k_combat_state_turn_start)
+	{
+		m_state = k_combat_state_turn_start;
+		choose_action();
+	}
+}
+
+t_combat_creature* t_battlefield::get_acting_creature() const
+{
+	return m_acting_creature;
+}
+
+t_mouse_window* t_battlefield::get_blocked_cursor() const
+{
+	return m_blocked_cursor.window;
+}
+
+t_mouse_window* t_battlefield::get_info_cursor() const
+{
+	return m_info_cursor.window;
+}
+
+t_mouse_window* t_battlefield::get_normal_cursor() const
+{
+	return m_normal_cursor.window;
+}
+
+t_mouse_window* t_battlefield::get_spell_cursor() const
+{
+	return m_spell_cursor;
+}
+
+t_mouse_window* t_battlefield::get_spell_cannot_cast_cursor() const
+{
+	return m_spell_cannot_cast_cursor.window;
+}
+
+// Never called.
+t_mouse_window* t_battlefield::get_tower_move_cursor() const
+{
+	return m_tower_cursor.window;
+}
+
+void t_battlefield::begin_throw_potion(t_direction direction)
+{
+	t_handler_1<t_combat_creature&>        handler;
+	t_counted_ptr<t_play_combat_animation> animation;
+	t_combat_action_message message(*m_acting_creature, m_spell->get_action_text(false), k_combat_action_message_priority_2);
+	t_spell                 spell = get_potion_effect(m_spell->get_artifact_type());
+
+	start_animation(*m_acting_creature, spell, message);
+	m_sequence_loader.add(m_acting_creature->get_cache(k_combat_actor_action_melee, direction));
+	handler = bound_handler(*m_spell, &t_combat_spell::execute);
+	animation = new t_play_combat_animation(*m_acting_creature, direction, k_combat_actor_action_melee, true);
+	animation->set_key_frame_handler(handler);
+	animation->set_end_handler(m_end_animation_handler);
+	animation->display_action_message(message);
+	m_acting_creature->set_animation(animation);
+	begin_action(true);
+}
+
+void t_battlefield::begin_spell(t_direction direction, t_handler_1<t_combat_creature&> handler,
+                                t_handler_1<t_combat_creature&> end_handler, t_combat_action_message const& message)
+{
+	m_sequence_loader.add(m_acting_creature->get_cache(k_combat_actor_action_cast_spell, direction));
+
+	t_counted_ptr<t_play_combat_animation> animation;
+
+	animation = new t_play_combat_animation(*m_acting_creature, direction, k_combat_actor_action_cast_spell, true);
+	animation->set_key_frame_handler(handler);
+	animation->set_end_handler(end_handler);
+	animation->display_action_message(message);
+	m_acting_creature->set_animation(animation);
+}
+
+static t_direction get_spell_direction(t_combat_creature const* caster, t_combat_creature const* target);
+static t_direction get_spell_direction(t_combat_creature const& caster, t_map_point_2d const& target);
+
+void t_battlefield::begin_spell(t_combat_creature const* target, t_handler_1<t_combat_creature&> handler,
+                                t_handler_1<t_combat_creature&> end_handler, t_combat_action_message const& message)
+{
+	assert(m_animation_count == 0);
+	begin_spell(get_spell_direction(m_acting_creature, target), handler, end_handler, message);
+}
+
+static t_direction get_spell_direction(t_combat_creature const* caster, t_combat_creature const* target)
+{
+	if (target == 0 || target == caster)
+		return caster->get_current_direction();
+	return get_spell_direction(*caster, target->get_footprint_center());
+}
+
+void t_battlefield::begin_spell(t_map_point_2d const& target)
+{
+	assert(m_spell);
+	if (m_state == k_combat_state_player_turn && m_combat_window->is_network_game())
+		m_spell->initiate_remote_casting();
+
+	t_handler_1<t_combat_creature&> handler;
+	t_map_point_2d                  position;
+
+	position = get_cell_center(target);
+	if (m_spell->is_potion())
+	{
+		begin_throw_potion(get_spell_direction(*m_acting_creature, position));
+		return;
+	}
+
+	t_combat_action_message message(*m_acting_creature, m_spell->get_action_text(false), k_combat_action_message_priority_2);
+
+	handler = bound_handler(*m_spell, &t_combat_spell::execute);
+	begin_spell(get_spell_direction(*m_acting_creature, position), handler, m_end_animation_handler, message);
+	begin_action(true);
+}
+
+static t_direction get_spell_direction(t_combat_creature const& caster, t_map_point_2d const& target)
+{
+	int angle = get_angle(caster.get_footprint_center(), target);
+
+	angle = (angle + 45) / 90 << 1;
+	return t_direction(angle & 7);
+}
+
+void t_battlefield::begin_spell(t_combat_creature const* target)
+{
+	assert(m_spell);
+	if (m_state == k_combat_state_player_turn && m_combat_window->is_network_game())
+		m_spell->initiate_remote_casting();
+
+	t_handler_1<t_combat_creature&> handler;
+
+	if (m_spell->is_potion())
+	{
+		if (target != 0 && target != m_acting_creature)
+		{
+			begin_throw_potion(get_spell_direction(m_acting_creature, target));
+			return;
+		}
+
+		t_handler_1<t_window*>  end_handler;
+		t_combat_action_message message(*m_acting_creature, m_spell->get_action_text(false), k_combat_action_message_priority_2);
+
+		m_acting_creature->set_animation(k_combat_actor_action_fidget);
+
+		t_spell spell = get_potion_effect(m_spell->get_artifact_type());
+
+		end_handler
+			= discard_argument<t_window*>(add_argument<t_combat_creature&>(bound_handler(*m_spell, &t_combat_spell::execute), *m_acting_creature));
+		start_animation(*m_acting_creature, spell, end_handler, message);
+	}
+	else
+	{
+		t_combat_action_message message(*m_acting_creature, m_spell->get_action_text(false), k_combat_action_message_priority_2);
+
+		handler = bound_handler(*m_spell, &t_combat_spell::execute);
+		begin_spell(get_spell_direction(m_acting_creature, target), handler, m_end_animation_handler, message);
+	}
+	begin_action(true);
+}
+
+namespace
+{
+
+// Waits at the end of a creature's spell animation to show the next one.
+class t_delayed_spell_animation : public t_handler_base_1<t_window*>, public t_counted_animation
+{
+public:
+	t_delayed_spell_animation(t_battlefield& battlefield, t_combat_creature& creature, t_spell spell,
+	                          t_handler_1<t_window*> previous_handler, t_handler_1<t_window*> handler);
+
+	virtual void operator()(t_window* window);
+	virtual void display_action_message(t_combat_action_message const& message);
+	virtual void erase_action_message();
+
+private:
+	t_combat_creature&      m_creature;
+	t_combat_action_message m_message;
+	t_spell                 m_spell;
+	t_handler_1<t_window*>  m_previous_handler; // of the animation that is shown now
+	t_handler_1<t_window*>  m_handler;
+};
+
+t_delayed_spell_animation::t_delayed_spell_animation(t_battlefield& battlefield, t_combat_creature& creature, t_spell spell,
+                                                     t_handler_1<t_window*> previous_handler, t_handler_1<t_window*> handler)
+	: t_counted_animation(battlefield), m_creature(creature), m_spell(spell), m_previous_handler(previous_handler),
+	  m_handler(handler)
+{
+}
+
+void t_delayed_spell_animation::operator()(t_window* window)
+{
+	t_counted_ptr<t_delayed_spell_animation> self = this;
+
+	m_previous_handler(window);
+	animation_ended();
+	m_battlefield.start_animation(m_creature, m_spell, m_handler, m_message);
+	m_previous_handler = 0;
+	m_handler = 0;
+	m_message.clear();
+}
+
+void t_delayed_spell_animation::display_action_message(t_combat_action_message const& message)
+{
+	m_message = message;
+}
+
+void t_delayed_spell_animation::erase_action_message()
+{
+	m_message.clear();
+}
+
+} // namespace
+
+void t_battlefield::start_animation(t_combat_creature& creature, t_spell spell, t_handler_1<t_window*> handler,
+                                    t_combat_action_message const& message)
+{
+	t_cached_ptr<t_animation> animation = get_spell_animation(spell, get_model_scale());
+
+	if (animation == 0)
+	{
+		m_spell = 0;
+		if (handler != 0)
+			handler(0);
+		return;
+	}
+
+	t_counted_ptr<t_spell_effect_window> window;
+
+	window = creature.get_spell_animation();
+	if (window != 0)
+	{
+		t_handler_1<t_window*>     previous_handler = window->get_end_handler();
+		t_delayed_spell_animation* delayed
+			= new t_delayed_spell_animation(*this, creature, spell, previous_handler, handler);
+
+		window->display_action_message(message);
+		window->set_end_handler(delayed);
+		return;
+	}
+
+	t_screen_point point;
+
+	point = creature.get_animation_position(animation);
+
+	window = new t_spell_effect_window(&creature, animation, point, get_combat_animation_speed(), m_window);
+	window->set_end_handler(handler);
+	window->display_action_message(message);
+	window->set_range(0, animation->get_frame_count(), false);
+	get_combat_sound(spell)->play(get_sound_volume());
+	creature.set_spell_animation(window);
+}
+
+t_counted_ptr<t_spell_effect_window> t_combat_creature::get_spell_animation() const
+{
+	return m_spell_animation;
+}
+
+void t_combat_creature::set_spell_animation(t_counted_ptr<t_spell_effect_window> window)
+{
+	m_spell_animation = window;
+	change_active_spell_effect();
+}
+
+void t_battlefield::start_animation(t_combat_creature& creature, t_spell spell, t_combat_action_message const& message)
+{
+	t_handler_1<t_window*> handler;
+
+	handler = add_2nd_argument<t_window*, t_combat_creature&>(bound_handler(*this, &t_battlefield::end_pre_action_animation), creature);
+	start_animation(creature, spell, handler, message);
+}
+
+void t_battlefield::start_pre_action_animation(t_combat_creature& creature, t_spell spell, t_combat_action_message const& message)
+{
+	t_handler_1<t_window*> handler;
+
+	assert(m_animation_count == 0);
+	handler = add_2nd_argument<t_window*, t_combat_creature&>(bound_handler(*this, &t_battlefield::end_pre_action_animation), creature);
+	m_combat_window->enable_all_buttons(false);
+	set_buttons();
+	start_animation(creature, spell, handler, message);
+}
+
+void t_battlefield::set_influences()
+{
+	t_combat_creature_list::iterator stop = creatures_end();
+	t_combat_creature_list::iterator position = creatures_begin();
+
+	for (; position != stop; position++)
+		(*position)->set_influence();
+}
+
+// Never called.
+void t_battlefield::set_passability(t_battlefield_preset_map_in_game const* map)
+{
+}
+
+void t_battlefield::add_action(t_handler action, bool is_first)
+{
+	if (is_first)
+		m_delayed_actions.push_front(action);
+	else
+		m_delayed_actions.push_back(action);
+}
+
+static t_external_string const k_text_magic_resistance("combat_action.magic_resistance");
+
+bool t_battlefield::check_resistance(t_combat_creature const& caster, t_combat_creature& target, t_spell spell)
+{
+	if (!can_affect(caster, spell, target))
+		return false;
+
+	bool may_resist;
+
+	if (can_resist(spell))
+		may_resist = true;
+	else if (can_resist_if_enemy(spell) && caster.controlled_by(false) != target.controlled_by(false))
+		may_resist = true;
+	else
+		may_resist = false;
+
+	int roll = (*m_random)(100, target.get_creature_id(), caster.get_creature_id(), 1);
+
+	if (may_resist && roll >= caster.get_spell_chance(target, spell))
+	{
+		t_combat_action_message message(target, k_text_magic_resistance, k_combat_action_message_priority_3);
+
+		start_animation(target, k_spell_magic_resistance, message);
+		return false;
+	}
+	return true;
+}
+
+bool t_battlefield::cast_spell(t_combat_creature const& caster, t_combat_creature& target, t_spell spell,
+                               t_combat_action_message const& message, int power)
+{
+	if (!check_resistance(caster, target, spell))
+		return false;
+	spell = translate_spell(spell);
+	target.set_spell(spell, message, power, k_spell_source_cast);
+	start_animation(target, spell, message);
+	return true;
+}
+
+void t_battlefield::add_attack(t_combat_creature* attacker, t_attackable_object* target, bool is_ranged,
+                               t_combat_action_message const& message)
+{
+	int damage;
+
+	if (is_ranged)
+		damage = get_ranged_damage(*attacker, dynamic_cast<t_combat_creature&>(*target));
+	else
+	{
+		int distance = 0;
+
+		if (attacker == m_acting_creature)
+			distance = m_distance;
+
+		t_wall_bonus wall_bonus = crosses_wall(*attacker, *target);
+
+		damage = attacker->get_damage(*target, is_ranged, distance, wall_bonus);
+	}
+	if (target->is_blocking_attack())
+		damage = 0;
+	else
+		damage = target->add_damage(damage, attacker, true, false, message);
+	if (!is_ranged)
+		m_attacks.push_back(t_attack(*this, attacker, target->get_object(), false, damage));
+	if (attacker->has_ability(k_ability_poison))
+	{
+		t_combat_creature* creature = dynamic_cast<t_combat_creature*>(target);
+
+		if (creature != 0 && can_affect(*attacker, k_spell_poison, *creature))
+		{
+			if (target->has_ability(k_ability_death_protection))
+				damage >>= 1;
+			target->add_poison(damage >> 2, *attacker);
+		}
+	}
+}
+
+void t_battlefield::resolve_attacks()
+{
+	std::list<t_attack>::iterator attack;
+
+	for (attack = m_attacks.begin(); attack != m_attacks.end(); attack++)
+		attack->resolve();
+	for (attack = m_attacks.begin(); attack != m_attacks.end(); attack++)
+		attack->check_vampirism();
+	m_attacks.clear();
+}
+
+void t_battlefield::initialize_morale()
+{
+	t_combat_creature_list::iterator position = m_creatures.begin();
+	t_combat_creature_list::iterator stop = m_creatures.end();
+
+	for (int i = 0; i < 2; i++)
+	{
+		m_initial_hits[i] = 0;
+		m_morale_changes[i] = 0;
+	}
+	for (; position != stop; position++)
+	{
+		(*position)->check_morale();
+		m_initial_hits[(*position)->belongs_to_defender()] += (*position)->get_total_hits();
+	}
+}
+
+// Who has lost a greater part of its army than the other side loses morale.
+void t_battlefield::update_morale()
+{
+	t_combat_creature_list::iterator position = m_creatures.begin();
+	t_combat_creature_list::iterator stop = m_creatures.end();
+	int                              hits[2];
+	int                              losses[2];
+	int                              i;
+
+	for (i = 0; i < 2; i++)
+		hits[i] = 0;
+	for (; position != stop; position++)
+		hits[(*position)->belongs_to_defender()] += (*position)->get_total_hits();
+	for (i = 0; i < 2; i++)
+	{
+		losses[i] = 0;
+		if (hits[i] >= m_initial_hits[i])
+			continue;
+		losses[i] = (hits[i] - m_initial_hits[i]) * 10 / m_initial_hits[i];
+	}
+	for (i = 0; i < 2; i++)
+	{
+		int change = losses[i] - losses[1 - i];
+
+		if (change > 0)
+			change = 0;
+
+		int difference = change - m_morale_changes[i];
+
+		m_morale_changes[i] = change;
+		if (difference == 0)
+			continue;
+		for (position = m_creatures.begin(); position != stop; position++)
+		{
+			if ((*position)->belongs_to_defender() == (i == 1))
+				(*position)->change_morale(difference);
+		}
+	}
+}
+
+static void check_transparency(t_abstract_combat_object& object, t_battlefield& battlefield, std::vector<t_screen_rect> const& rects,
+                               std::vector<int> const& depths);
+
+void t_battlefield::set_transparency()
+{
+	t_combat_creature_list::const_iterator    selected;
+	t_combat_creature_list::const_iterator    selected_stop = m_selected_creatures.end();
+	t_combat_creature_list::iterator          position = m_creatures.begin();
+	t_combat_creature_list::iterator          stop = m_creatures.end();
+	t_screen_rect                             rect;
+	std::vector<t_screen_rect>                rects;
+	std::vector<int>                          depths;
+
+	for (selected = m_selected_creatures.begin(); selected != selected_stop; selected++)
+	{
+		rect = (*selected)->get_rect() + (*selected)->get_screen_position();
+		rects.push_back(rect);
+		depths.push_back((*selected)->get_depth());
+	}
+	for (; position != stop; position++)
+		check_transparency(**position, *this, rects, depths);
+
+	t_stationary_combat_object_list::iterator object = m_castle_objects.begin();
+	t_stationary_combat_object_list::iterator object_stop = m_castle_objects.end();
+
+	for (; object != object_stop; object++)
+		check_transparency(**object, *this, rects, depths);
+}
+
+// What stands in front of a selected creature is nearly transparent.
+static void check_transparency(t_abstract_combat_object& object, t_battlefield& battlefield, std::vector<t_screen_rect> const& rects,
+                               std::vector<int> const& depths)
+{
+	int alpha = object.get_normal_alpha();
+
+	if (!object.is_underlay())
+	{
+		t_screen_rect rect;
+		int           depth;
+		int           i;
+
+		rect = object.get_rect() + object.get_screen_position();
+		rect.left -= 15;
+		rect.top -= 15;
+		rect.bottom += 15;
+		rect.right += 15;
+		depth = object.get_depth();
+		for (i = rects.size() - 1; i >= 0; i--)
+		{
+			if (rect.contains(rects[i]) && depth < depths[i])
+				break;
+		}
+		if (i >= 0)
+			alpha = 8;
+		else
+			alpha = object.get_normal_alpha();
+	}
+	if (object.is_fading())
+		object.set_maximum_alpha(alpha);
+	else
+		object.set_alpha(battlefield, alpha);
+}
+
+void t_battlefield::select(t_combat_creature& creature, bool selected)
+{
+	if (selected == creature.is_selected())
+		return;
+	creature.set_selected(selected);
+	if (selected)
+	{
+		m_selected_creatures.push_back(&creature);
+		set_transparency();
+	}
+	else
+	{
+		t_combat_creature_list::iterator position;
+		t_combat_creature_list::iterator stop = m_selected_creatures.end();
+
+		creature.set_selection_shadow(false);
+		for (position = m_selected_creatures.begin(); position != stop; position++)
+		{
+			if ((*position).get() == &creature)
+			{
+				m_selected_creatures.erase(position);
+				set_transparency();
+				return;
+			}
+		}
+	}
+}
+
+t_player* t_battlefield::get_player(bool defender) const
+{
+	return m_players[defender];
+}
+
+t_player_color t_battlefield::get_player_color(bool defender) const
+{
+	t_player* player = m_players[defender];
+
+	if (player == 0)
+		return k_player_gray;
+	return player->get_color();
+}
+
+t_combat_creature_list t_battlefield::get_area_targets(t_map_point_2d const& point, t_combat_creature const& attacker) const
+{
+	int  radius = get_area_attack_radius(attacker);
+	bool is_fire = is_hero_or_catapult(attacker);
+
+	return get_area_targets(point, radius, is_fire);
+}
+
+t_combat_creature_list t_battlefield::get_area_targets(t_map_point_2d const& point, int radius, bool is_fire) const
+{
+	t_combat_creature_list                 result;
+	t_combat_creature_list::const_iterator position = m_creatures.begin();
+	t_combat_creature_list::const_iterator stop = m_creatures.end();
+
+	for (; position != stop; position++)
+	{
+		t_combat_creature* creature = *position;
+		int                distance = creature->get_edge_subcell_distance(point);
+
+		if (creature->get_number() <= 0)
+			continue;
+		if (creature->is_active(k_spell_sanctuary))
+			continue;
+		if (is_fire && creature->has_ability(k_ability_fire_resistance) && distance > 0)
+			continue;
+		if (is_in_castle(creature->get_cell_position()) && !is_in_castle(point >> 4))
+			continue;
+		if (distance < radius)
+			result.push_back(*position);
+	}
+	return result;
+}
+
+void t_battlefield::select_targets(t_combat_creature_list const& targets)
+{
+	t_combat_creature_list::iterator       position = m_selected_creatures.begin();
+	t_combat_creature_list::iterator       current;
+	t_combat_creature_list::iterator       stop = m_selected_creatures.end();
+	t_combat_creature_list::const_iterator target;
+
+	while (position != stop)
+	{
+		current = position;
+		position++;
+		if (std::find(targets.begin(), targets.end(), *current) == targets.end())
+		{
+			(*current)->set_selection_shadow(false);
+			if (*current != m_acting_creature)
+			{
+				(*current)->set_selected(false);
+				m_selected_creatures.erase(current);
+			}
+		}
+	}
+	for (target = targets.begin(); target != targets.end(); target++)
+	{
+		select(**target, true);
+		(*target)->set_selection_shadow(true);
+	}
+	set_transparency();
+}
+
+void t_battlefield::select_targets(t_map_point_2d const& position, t_combat_creature const& attacker)
+{
+	t_combat_creature_list targets;
+
+	targets = get_area_targets(get_cell_center(position), attacker);
+	select_targets(targets);
+}
+
+void t_battlefield::select_target(t_combat_creature* target)
+{
+	t_combat_creature_list targets;
+
+	if (target != 0)
+		targets.push_back(target);
+	select_targets(targets);
+}
+
+t_combat_creature_list t_battlefield::get_resurrection_targets(t_screen_point const& point, bool defender, t_spell spell) const
+{
+	t_combat_creature_list           result;
+	t_combat_creature_list::iterator position;
+	t_combat_creature_list::iterator current;
+
+	result = get_creatures_with_casualties(point, !defender, defender);
+	position = result.begin();
+	while (position != result.end())
+	{
+		current = position;
+		position++;
+		if (!can_place(**current, (*current)->get_cell_position()) || !can_affect(*m_acting_creature, spell, **current))
+			result.erase(current);
+	}
+	return result;
+}
+
+t_map_point_2d_list t_battlefield::get_placement_points(t_map_point_2d const& position, t_combat_creature& creature, int tolerance)
+{
+	t_map_point_2d      cell;
+	t_map_point_2d      offset;
+	t_map_point_2d      half_size;
+	t_map_point_2d_list result;
+	int                 cell_distance;
+	int                 best_distance;
+
+	half_size.row = half_size.column = creature.get_footprint_size() << 3;
+	for (cell.row = get_size(); cell.row-- != 0;)
+	{
+		cell.column = get_row_start(cell.row);
+
+		int stop = get_row_end(cell.row);
+
+		for (; cell.column < stop; cell.column++)
+		{
+			if (!can_place(creature, cell))
+				continue;
+			offset = cell << 4;
+			offset += half_size;
+			offset -= position;
+			cell_distance = sqrt(offset.row * offset.row + offset.column * offset.column);
+			if (result.empty())
+				best_distance = cell_distance;
+			else
+			{
+				if (cell_distance > best_distance + tolerance)
+					continue;
+				if (cell_distance < best_distance)
+					best_distance = cell_distance;
+			}
+			result.push_back(cell);
+		}
+	}
+
+	t_map_point_2d_list::iterator place;
+	t_map_point_2d_list::iterator current;
+
+	place = result.begin();
+	while (place != result.end())
+	{
+		current = place;
+		place++;
+		cell = *current;
+		offset = cell << 4;
+		offset += half_size;
+		offset -= position;
+		cell_distance = sqrt(offset.row * offset.row + offset.column * offset.column);
+		if (cell_distance > best_distance + tolerance)
+			current = result.erase(current);
+	}
+	return result;
+}
+
+t_combat_path_data const& t_battlefield::get_path_point(t_map_point_2d const& position) const
+{
+	return get_current_path_finder().get_data(position);
+}
+
+void t_battlefield::place_obstacle(t_combat_object_model_cache const& model, t_map_point_2d const& position)
+{
+	bool is_single = model.get()->get_segments().size() == 1;
+
+	if (is_single)
+	{
+		t_stationary_combat_object* object = new t_stationary_combat_object(*this, model, true);
+
+		place_object(object, position);
+	}
+	else
+	{
+		t_counted_ptr<t_compound_object> object = new t_compound_object(model);
+
+		object->place(*this, position);
+	}
+}
+
+void t_battlefield::use_town_gate()
+{
+	t_combat_action_message message(*m_acting_creature, get_short_spell_name(k_spell_town_gate), k_combat_action_message_priority_2);
+	bool                    defender = m_acting_creature->get_controller();
+
+	assert(!m_used_town_gate[defender]);
+
+	t_combat_creature_list::iterator current = m_creatures.begin();
+
+	while (current != m_creatures.end())
+	{
+		t_combat_creature_list::iterator next = current;
+
+		++next;
+
+		t_combat_creature const* creature = *current;
+
+		if (creature->belongs_to_defender() == defender && !creature->is_summoned())
+		{
+			m_removed_creatures.push_back(*current);
+
+			t_combat_creature* target = *current;
+
+			target->set_spell(k_spell_town_gate, message, 0, k_spell_source_cast);
+			target->remove_from_map();
+		}
+		current = next;
+	}
+	m_used_town_gate[defender] = true;
+	update_state();
+}
+
+t_combat_creature_list t_battlefield::get_creatures_with_casualties(t_screen_point const& point, bool attackers, bool defenders) const
+{
+	t_map_point_2d                                 cell;
+	t_combat_creature_list                         result;
+	t_combat_creature_list::const_reverse_iterator stop = m_creatures.rend();
+	t_combat_creature_list::const_reverse_iterator position = m_creatures.rbegin();
+	unsigned long                                  time = get_time();
+	bool                                           is_on_map = cell_hit_test(point, cell);
+
+	for (; position != stop; ++position)
+	{
+		t_combat_creature* creature = *position;
+
+		if (creature->belongs_to_defender() && !defenders)
+			continue;
+		if (!creature->belongs_to_defender() && !attackers)
+			continue;
+		if (creature->get_salvageable_bodies() <= 0)
+			continue;
+		if (creature->get_alpha() == 0)
+			continue;
+		if ((is_on_map && creature->in_footprint(cell)) || object_hit_test(*creature, time, point))
+			result.push_back(creature);
+	}
+	return result;
+}
+
+t_stationary_combat_object* t_battlefield::get_tower(t_map_point_2d const& position, t_combat_footprint const& footprint) const
+{
+	int            size = footprint.get_size();
+	t_map_point_2d offset;
+	t_map_point_2d point;
+	bool const*    cell = footprint.get();
+
+	for (offset.row = 0; offset.row < size; offset.row++)
+	{
+		for (offset.column = 0; offset.column < size; offset.column++)
+		{
+			if (!*cell++)
+				continue;
+			point = position + offset;
+			if (m_map.is_valid(point))
+			{
+				t_stationary_combat_object* tower = m_map.get(point).get_obstacle(k_obstacle_castle_tower);
+
+				if (tower != 0)
+					return tower;
+			}
+		}
+	}
+	return 0;
+}
+
+bool t_battlefield::gate_is_blocked() const
+{
+	if (m_gate == 0)
+		return false;
+	if (!gate_is_open())
+		return false;
+
+	t_map_rect_2d  rect;
+	t_map_point_2d cell;
+
+	rect = m_gate->get_open_rect();
+	for (cell.row = rect.top(); cell.row < rect.bottom(); cell.row++)
+	{
+		for (cell.column = rect.left(); cell.column < rect.right(); cell.column++)
+		{
+			if (m_map.get(cell).get_creature() != 0)
+				return true;
+		}
+	}
+	return false;
+}
+
+bool t_battlefield::gate_is_open() const
+{
+	if (m_gate == 0)
+		return true;
+	return m_gate->is_open();
+}
+
+// Ours, not proven: the closing `return;`.
+void t_battlefield::mark_gate(bool is_open)
+{
+	t_map_rect_2d  rect;
+	t_map_point_2d cell;
+
+	rect = m_gate->get_open_rect();
+	for (cell.row = rect.top(); cell.row < rect.bottom(); cell.row++)
+	{
+		for (cell.column = rect.left(); cell.column < rect.right(); cell.column++)
+			m_map.get(cell).set_gate(is_open);
+	}
+	return;
+}
+
+void t_battlefield::open_gate(t_handler handler)
+{
+	assert(m_gate != 0);
+	m_gate->start_animation(*this, k_gate_animation_open, handler);
+	mark_gate(true);
+}
+
+void t_battlefield::check_gate_close()
+{
+	if (m_gate == 0)
+		return;
+	if (!m_gate->is_open() || !m_gate->is_alive())
+		return;
+	if (!gate_is_blocked())
+	{
+		m_gate->start_animation(*this, k_gate_animation_close, 0);
+		mark_gate(false);
+	}
+}
+
+bool t_battlefield::has_gate() const
+{
+	if (m_gate == 0)
+		return false;
+	return m_gate->is_alive();
+}
+
+t_map_point_2d t_battlefield::get_gate_position() const
+{
+	return m_gate->get_position() >> 4;
+}
+
+t_map_rect_2d t_battlefield::get_gate_rect() const
+{
+	return m_gate->get_open_rect();
+}
+
+void t_battlefield::added(t_attackable_obstacle* obstacle)
+{
+	m_attackable_obstacles.push_back(obstacle);
+}
+
+void t_battlefield::removed(t_attackable_obstacle* obstacle)
+{
+	t_counted_ptr<t_attackable_obstacle> pointer = obstacle;
+
+	m_attackable_obstacles.remove(pointer);
+}
+
+int t_battlefield::get_retaliation_time_stamp() const
+{
+	return m_acting_creature->get_adjusted_speed();
+}
+
+t_creature_array& t_battlefield::get_army(bool defender) const
+{
+	return *m_armies[defender];
+}
+
+t_abstract_grail_data_source const& t_battlefield::get_grail_data(bool defender) const
+{
+	return *m_grail_data[defender];
+}
+
+long t_battlefield::get_new_battlefield_id()
+{
+	return m_next_battlefield_id++;
+}
+
+long t_battlefield::get_last_battlefield_id() const
+{
+	return m_next_battlefield_id - 1;
+}
+
+long t_battlefield::get_new_stationary_object_id()
+{
+	return m_next_stationary_object_id++;
+}
+
+int t_battlefield::get_active_creature_count(bool defender) const
+{
+	t_combat_creature_list::const_iterator stop = m_creatures.end();
+	t_combat_creature_list::const_iterator position = m_creatures.begin();
+	int                                    result = 0;
+
+	for (; position != stop; ++position)
+	{
+		t_combat_creature const* creature = *position;
+
+		if (creature->get_controller() != defender)
+			continue;
+		if (creature->get_number() == 0)
+			continue;
+		if (creature->is_incapacitated())
+			continue;
+		result++;
+	}
+	return result;
+}
+
+t_combat_creature* t_battlefield::find_summoned_creature(t_spell spell, t_creature_type type, bool defender)
+{
+	t_combat_creature_list::iterator stop = m_creatures.end();
+	t_combat_creature_list::iterator position = m_creatures.begin();
+	t_spell                          other_spell = spell;
+
+	if (spell == k_spell_illusionary_ally)
+		other_spell = k_spell_clone;
+	else if (spell == k_spell_clone)
+		other_spell = k_spell_illusionary_ally;
+	for (; position != stop; ++position)
+	{
+		t_combat_creature* creature = *position;
+
+		if (creature->belongs_to_defender() != defender)
+			continue;
+		if (!creature->is_summoned())
+			continue;
+		if (!creature->is_active(spell) && !creature->is_active(other_spell))
+			continue;
+		if (creature->get_hero() != 0)
+			continue;
+		if (creature->get_creature_type() == type)
+			return creature;
+	}
+	return 0;
+}
+
+static int const k_battlefield_version = 6; // of the saved combat
+static int const k_turns_without_sanctuary = 3; // for the side whose last sanctuary has ended
+
+static bool read_cell_map(std::streambuf& stream, t_isometric_map<t_battlefield_cell>& map, int file_version)
+{
+	t_map_point_2d position;
+	unsigned short version;
+	int            size;
+
+	if (file_version >= 3)
+		version = get<unsigned short>(stream);
+	else
+		version = 0;
+	size = get<short>(stream);
+	map = t_isometric_map<t_battlefield_cell>(size, k_combat_tile_height, k_battlefield_size, t_battlefield_cell());
+	for (position.row = 0; position.row < map.get_size(); position.row++)
+	{
+		position.column = map.get_row_start(position.row);
+
+		t_battlefield_cell* cell = &map.get(position);
+		int                 count = map.get_row_size(position.row);
+
+		while (count-- != 0)
+		{
+			if (!cell->read(stream, version))
+				return false;
+			cell++;
+		}
+	}
+	return true;
+}
+
+static bool read_vertex_map(std::streambuf& stream, t_isometric_vertex_map<t_battlefield_cell_vertex>& map)
+{
+	t_map_point_2d position;
+	int            size = get<unsigned short>(stream);
+
+	map = t_isometric_vertex_map<t_battlefield_cell_vertex>(size, k_combat_tile_height, k_battlefield_size,
+	                                                        t_battlefield_cell_vertex());
+	for (position.row = 0; position.row < map.get_size(); position.row++)
+	{
+		position.column = map.get_row_start(position.row);
+
+		t_battlefield_cell_vertex* vertex = &map.get(position);
+		int                        count = map.get_row_size(position.row);
+
+		while (count-- != 0)
+		{
+			vertex->set_height(get<short>(stream));
+			vertex++;
+		}
+	}
+	return true;
+}
+
+bool t_battlefield::read(std::streambuf& stream, t_combat_context* context)
+{
+	int            version = get<unsigned short>(stream);
+	unsigned short object_version;
+	unsigned int   count = 0;
+	int            i;
+
+	if (version < 0 || version > k_battlefield_version)
+		return false;
+	m_base_height = get<short>(stream);
+	m_castle_level = t_town_image_level(get<signed char>(stream));
+	m_castle_row = get<short>(stream);
+	if (version < 2)
+		m_castle_inside_row = m_castle_row - 3;
+	else
+		m_castle_inside_row = get<unsigned short>(stream);
+	if (!read_cell_map(stream, m_map, version))
+		return false;
+	if (!read_vertex_map(stream, m_vertices))
+		return false;
+	m_cursor_mode = t_combat_cursor_mode(get<signed char>(stream));
+	m_data_cache.new_action();
+	m_data_cache.clear_paths();
+	m_is_sea_battle = get<signed char>(stream) != 0;
+	m_is_town_battle = context->get_town() != 0;
+	m_last_side_is_defender = get<signed char>(stream) != 0;
+	::read(stream, m_morale_changes, sizeof(m_morale_changes));
+	if (version >= 1)
+		::read(stream, m_retreat_checked, sizeof(m_retreat_checked));
+	else
+		memset(m_retreat_checked, 0, sizeof(m_retreat_checked));
+	if (version < 5)
+	{
+		get<int>(stream);
+		m_next_battlefield_id = 1;
+		m_next_stationary_object_id = 1;
+		object_version = 0;
+	}
+	else
+	{
+		m_next_battlefield_id = get<unsigned long>(stream);
+		m_next_stationary_object_id = get<unsigned long>(stream);
+		object_version = get<unsigned short>(stream);
+	}
+
+	t_combat_reader reader(*this, stream, object_version);
+
+	m_objects.clear();
+	count = get<unsigned int>(stream);
+	while (count-- != 0)
+	{
+		t_abstract_combat_object* object = reader.read_abstract_object();
+
+		if (object == 0)
+			return false;
+		object->place_during_read(*this);
+	}
+	m_acting_creature = reader.read_creature();
+	count = get<unsigned long>(stream);
+	while (count-- != 0)
+	{
+		t_attackable_obstacle* obstacle = reader.read_attackable_obstacle();
+
+		m_attackable_obstacles.push_back(obstacle);
+	}
+	m_gate = reader.read_gate();
+	::read(stream, m_initial_hits, sizeof(m_initial_hits));
+	assert(m_animation_count == 0);
+	count = get<unsigned int>(stream);
+	while (count-- != 0)
+	{
+		t_combat_creature* creature = reader.read_creature();
+
+		m_selected_creatures.push_back(creature);
+	}
+	m_state = k_combat_state_none;
+	m_turn = get<unsigned long>(stream);
+	count = get<unsigned int>(stream);
+	m_castle_objects.clear();
+	while (count-- != 0)
+	{
+		t_stationary_combat_object* object = reader.read_stationary_object();
+
+		m_castle_objects.push_back(object);
+	}
+	if (version < 4)
+	{
+		for (i = 0; i < 2; i++)
+			m_magic_dampener_bonus[i] = m_armies[i]->get_magic_dampener_bonus();
+	}
+	else
+	{
+		for (i = 0; i < 2; i++)
+			m_magic_dampener_bonus[i] = get<unsigned char>(stream);
+	}
+	if (version < 6)
+	{
+		bool                             has_sanctuary[2];
+		t_combat_creature_list::iterator position;
+
+		memset(has_sanctuary, 0, sizeof(has_sanctuary));
+		for (position = m_creatures.begin(); position != m_creatures.end(); ++position)
+		{
+			if ((*position)->is_active(k_spell_sanctuary))
+				has_sanctuary[(*position)->belongs_to_defender()] = true;
+		}
+		for (i = 0; i < 2; i++)
+		{
+			if (has_sanctuary[i])
+			{
+				m_sanctuary_turns[i] = m_turn + k_turns_without_sanctuary;
+				m_sanctuary_speeds[i] = INT_MAX;
+			}
+			else
+			{
+				m_sanctuary_turns[i] = -1;
+				m_sanctuary_speeds[i] = 0;
+			}
+		}
+	}
+	else
+	{
+		for (i = 0; i < 2; i++)
+		{
+			m_sanctuary_speeds[i] = get<int>(stream);
+			m_sanctuary_turns[i] = get<int>(stream);
+		}
+	}
+	return true;
+}
+
+static bool write_cell_map(std::streambuf& stream, t_isometric_map<t_battlefield_cell> const& map)
+{
+	t_map_point_2d position;
+
+	put<short>(stream, t_battlefield_cell::get_version());
+	put<short>(stream, map.get_size());
+	for (position.row = 0; position.row < map.get_size(); position.row++)
+	{
+		position.column = map.get_row_start(position.row);
+
+		t_battlefield_cell const* cell = &map.get(position);
+		int                       count = map.get_row_size(position.row);
+
+		while (count-- != 0)
+		{
+			if (!cell->write(stream))
+				return false;
+			cell++;
+		}
+	}
+	return true;
+}
+
+static bool write_vertex_map(std::streambuf& stream, t_isometric_vertex_map<t_battlefield_cell_vertex> const& map)
+{
+	t_map_point_2d position;
+
+	put<short>(stream, map.get_size() - 1);
+	for (position.row = 0; position.row < map.get_size(); position.row++)
+	{
+		position.column = map.get_row_start(position.row);
+
+		t_battlefield_cell_vertex const* vertex = &map.get(position);
+		int                              count = map.get_row_size(position.row);
+
+		while (count-- != 0)
+		{
+			put<short>(stream, vertex->get_height());
+			vertex++;
+		}
+	}
+	return true;
+}
+
+bool t_battlefield::write(std::streambuf& stream) const
+{
+	t_combat_writer writer(*this, stream);
+	int             i;
+
+	put<unsigned short>(stream, k_battlefield_version);
+	put<short>(stream, m_base_height);
+	put<signed char>(stream, m_castle_level);
+	put<short>(stream, m_castle_row);
+	put<unsigned short>(stream, m_castle_inside_row);
+	if (!write_cell_map(stream, m_map))
+		return false;
+	else if (!write_vertex_map(stream, m_vertices))
+		return false;
+	put<signed char>(stream, m_cursor_mode);
+	put<signed char>(stream, m_is_sea_battle);
+	put<signed char>(stream, m_last_side_is_defender);
+	::write(stream, m_morale_changes, sizeof(m_morale_changes));
+	::write(stream, m_retreat_checked, sizeof(m_retreat_checked));
+	put(stream, m_next_battlefield_id);
+	put(stream, m_next_stationary_object_id);
+	put<unsigned short>(stream, t_abstract_combat_object::get_version());
+
+	t_combat_object_list::const_iterator object;
+	t_combat_object_list::const_iterator stop;
+
+	stop = m_objects.end();
+
+	int count = m_objects.size();
+
+	for (object = m_objects.begin(); object != stop; ++object)
+	{
+		if ((*object)->get_object_type() == k_combat_object_unsaved)
+			count--;
+	}
+	put<int>(stream, count);
+	for (object = m_objects.begin(); object != stop; ++object)
+	{
+		if ((*object)->get_object_type() != k_combat_object_unsaved)
+			writer.write(*object);
+	}
+	writer.write(m_acting_creature);
+
+	std::list<t_counted_ptr<t_attackable_obstacle> >::const_iterator obstacle = m_attackable_obstacles.begin();
+
+	put<unsigned long>(stream, m_attackable_obstacles.size());
+	for (; obstacle != m_attackable_obstacles.end(); ++obstacle)
+		writer.write(*obstacle);
+	writer.write(m_gate);
+	::write(stream, m_initial_hits, sizeof(m_initial_hits));
+	assert(m_animation_count == 0);
+
+	t_combat_creature_list::const_iterator creature = m_selected_creatures.begin();
+
+	put<unsigned long>(stream, m_selected_creatures.size());
+	for (; creature != m_selected_creatures.end(); ++creature)
+		writer.write(*creature);
+	assert(m_state == k_combat_state_none);
+	put<unsigned long>(stream, m_turn);
+	put<unsigned long>(stream, m_castle_objects.size());
+
+	t_stationary_combat_object_list::const_iterator stationary_object;
+
+	for (stationary_object = m_castle_objects.begin(); stationary_object != m_castle_objects.end(); ++stationary_object)
+		writer.write(*stationary_object);
+	for (i = 0; i < 2; i++)
+		put<unsigned char>(stream, m_magic_dampener_bonus[i]);
+	for (i = 0; i < 2; i++)
+	{
+		put<int>(stream, m_sanctuary_speeds[i]);
+		put<int>(stream, m_sanctuary_turns[i]);
+	}
+	return true;
+}
+
+bool t_battlefield::get_acting_side() const
+{
+	return m_acting_creature->get_controller();
+}
+
+static t_hero const* get_charm(t_battlefield& battlefield, bool defender, t_skill& skill);
+
+bool t_battlefield::can_force_surrender(bool defender, t_hero const*& hero, t_skill& skill)
+{
+	t_skill enemy_skill;
+
+	hero = get_charm(*this, defender, skill);
+	get_charm(*this, !defender, enemy_skill);
+	return enemy_skill.mastery < skill.mastery;
+}
+
+// The hero with the best charm or diplomacy.
+static t_hero const* get_charm(t_battlefield& battlefield, bool defender, t_skill& skill)
+{
+	t_combat_creature_list::const_iterator stop = battlefield.creatures_end();
+	t_combat_creature_list::const_iterator position = battlefield.creatures_begin();
+	t_hero const*                          result = 0;
+
+	skill.mastery = k_mastery_none;
+	for (; position != stop; ++position)
+	{
+		t_combat_creature* creature = *position;
+
+		if (creature->get_number() == 0 || creature->is_summoned())
+			continue;
+		if (creature->belongs_to_defender() != defender)
+			continue;
+
+		t_hero* hero = creature->get_hero();
+
+		if (hero == 0)
+			continue;
+		if (hero->get_skill(k_skill_charm) > skill.mastery)
+		{
+			skill.mastery = hero->get_skill(k_skill_charm);
+			skill.type = k_skill_charm;
+			result = hero;
+		}
+		if (hero->get_skill(k_skill_diplomacy) > skill.mastery)
+		{
+			skill.mastery = hero->get_skill(k_skill_diplomacy);
+			skill.type = k_skill_diplomacy;
+			result = hero;
+		}
+	}
+	return result;
+}
+
+int t_battlefield::calculate_surrender_cost(bool defender) const
+{
+	int                                    cost = 0;
+	t_skill_mastery                        charm = k_mastery_none;
+	t_skill_mastery                        diplomacy = k_mastery_none;
+	t_combat_creature_list::const_iterator stop = m_creatures.end();
+	t_combat_creature_list::const_iterator position = m_creatures.begin();
+
+	for (; position != stop; ++position)
+	{
+		t_combat_creature* creature = *position;
+
+		if (creature->is_summoned())
+			continue;
+		if (creature->get_number() == 0 && creature->get_hero() == 0)
+			continue;
+		if (creature->belongs_to_defender() != defender)
+			continue;
+
+		t_hero const* hero = creature->get_hero();
+
+		if (hero == 0)
+		{
+			t_creature_stack*        stack = creature->get_creature_stack();
+			t_creature_traits const& traits = stack->get_creature()->get_traits();
+
+			cost += creature->get_number() * traits.cost[k_gold];
+		}
+		else
+		{
+			cost += hero->get_resurrection_cost();
+			if (hero->get_skill(k_skill_charm) > charm)
+				charm = hero->get_skill(k_skill_charm);
+			if (hero->get_skill(k_skill_diplomacy) > diplomacy)
+				diplomacy = hero->get_skill(k_skill_diplomacy);
+		}
+	}
+
+	float percentage = get_charm_surrender_percentage(charm);
+
+	if (percentage > get_diplomacy_surrender_percentage(diplomacy))
+		percentage = get_diplomacy_surrender_percentage(diplomacy);
+	cost = cost * percentage * 0.01;
+	return cost;
+}
+
+void t_battlefield::surrender()
+{
+	bool defender = get_acting_side();
+	int  cost = calculate_surrender_cost(defender);
+
+	get_player(defender)->spend(k_gold, cost);
+	get_player(!defender)->gain(k_gold, cost);
+	if (defender)
+		m_combat_window->force_combat_termination(k_combat_result_defender_surrendered);
+	else
+		m_combat_window->force_combat_termination(k_combat_result_attacker_surrendered);
+}
+
+static t_external_string const k_text_shackles_prevent_retreat("shackles_prevent_retreat.misc");
+
+bool t_battlefield::shackles_of_war_present(std::string* text) const
+{
+	t_combat_creature_list::const_iterator position = m_creatures.begin();
+	t_combat_creature_list::const_iterator stop = m_creatures.end();
+
+	for (; position != stop; ++position)
+	{
+		t_combat_creature* creature = *position;
+
+		if (creature->get_number() == 0)
+			continue;
+
+		t_hero const*     hero = creature->get_hero();
+		t_artifact const* artifact;
+
+		if (hero == 0)
+			continue;
+		if (has_shackles_of_war(*hero, artifact))
+		{
+			if (text != 0)
+			{
+				t_hero_keyword_replacer replacer;
+
+				replacer.add_hero(hero);
+				replacer.add_artifact(*artifact);
+				*text = replacer(k_text_shackles_prevent_retreat);
+			}
+			return true;
+		}
+	}
+	return false;
+}
+
+static t_external_string const k_text_no_town_after_retreat("no_town_after_retreat.combat");
+static t_external_string const k_text_no_retreat_from_town("no_retreat_from_town.combat");
+static t_external_string const k_text_town_blocked_by_enemy_retreat("town_blocked_by_enemy_retreat.combat");
+static t_external_string const k_text_town_blocked_retreat("town_blocked_retreat.combat");
+static t_external_string const k_text_wish_to_retreat("wish_to_retreat.combat");
+static t_external_string const k_text_concede("concede.combat");
+static t_external_string const k_text_no_heroes("no_heroes.misc");
+static t_external_string const k_text_town_too_close("town_too_close.combat");
+
+bool t_battlefield::can_retreat(bool defender, std::string* text) const
+{
+	t_escape_status status = m_escape_data->retreat_status[defender];
+
+	if (status == k_escape_possible)
+	{
+		if (shackles_of_war_present(text))
+			return false;
+
+		t_combat_creature_list::const_iterator position;
+		t_combat_creature_list::const_iterator stop = m_creatures.end();
+
+		for (position = m_creatures.begin(); position != stop; ++position)
+		{
+			t_combat_creature* creature = *position;
+
+			if (creature->get_number() == 0)
+				continue;
+			if (creature->belongs_to_defender() != defender)
+				continue;
+			if (creature->get_hero() != 0)
+				break;
+		}
+		if (position == stop)
+		{
+			if (text != 0)
+				*text = k_text_no_heroes;
+			return false;
+		}
+		if (text != 0)
+			*text = replace_keywords(k_text_wish_to_retreat, "%town_name", m_escape_data->town_names[defender + k_town_for_retreat]);
+		return true;
+	}
+	if (text != 0)
+	{
+		switch (status)
+		{
+		case k_escape_not_available:
+			*text = "";
+			break;
+		case k_escape_object_prevents:
+		{
+			t_qualified_adv_object_type object_type = m_escape_data->object_type;
+
+			*text = replace_keywords(get_string(object_type, "retreat_override"), "%object_name", get_string(object_type, "name"));
+			break;
+		}
+		case k_escape_from_town_or_to_neutral:
+			*text = k_text_no_retreat_from_town;
+			break;
+		case k_escape_town_blocked:
+			*text = k_text_town_blocked_retreat;
+			break;
+		case k_escape_town_blocked_by_enemy:
+			*text = k_text_town_blocked_by_enemy_retreat;
+			break;
+		case k_escape_town_too_close:
+			*text = k_text_town_too_close;
+			break;
+		case k_escape_no_town:
+			*text = k_text_no_town_after_retreat;
+			break;
+		default:
+			*text = "";
+			break;
+		}
+	}
+	return false;
+}
+
+static t_external_string const k_text_no_surrender_to_neutral("no_surrender_to_neutral.misc");
+static t_external_string const k_text_no_town_after_surrender("no_town_after_surrender.combat");
+static t_external_string const k_text_town_blocked_by_enemy_surrender("town_blocked_by_enemy_surrender.combat");
+static t_external_string const k_text_town_blocked_surrender("town_blocked_surrender.combat");
+static t_external_string const k_text_wish_to_surrender("wish_to_surrender.combat");
+static t_external_string const k_text_insufficient_gold("insufficient_gold.combat");
+
+bool t_battlefield::can_surrender(bool defender, std::string* text) const
+{
+	t_escape_status status = m_escape_data->surrender_status[defender];
+
+	if (status == k_escape_possible)
+	{
+		if (shackles_of_war_present(text))
+			return false;
+
+		int cost = calculate_surrender_cost(defender);
+
+		if (cost > m_escape_data->gold[defender])
+		{
+			if (text != 0)
+				*text = k_text_insufficient_gold;
+			return false;
+		}
+		if (text != 0)
+		{
+			std::string cost_text = format_string("%i", cost);
+
+			*text = replace_keywords(k_text_wish_to_surrender, "%surrender_cost", cost_text, "%town_name",
+			                         m_escape_data->town_names[defender + k_town_for_surrender]);
+		}
+		return true;
+	}
+	if (text != 0)
+	{
+		switch (status)
+		{
+		case k_escape_not_available:
+			*text = "";
+			break;
+		case k_escape_object_prevents:
+		{
+			t_qualified_adv_object_type object_type = m_escape_data->object_type;
+
+			*text = replace_keywords(get_string(object_type, "surrender_override"), "%object_name", get_string(object_type, "name"));
+			break;
+		}
+		case k_escape_from_town_or_to_neutral:
+			*text = k_text_no_surrender_to_neutral;
+			break;
+		case k_escape_town_blocked:
+			*text = k_text_town_blocked_surrender;
+			break;
+		case k_escape_town_blocked_by_enemy:
+			*text = k_text_town_blocked_by_enemy_surrender;
+			break;
+		case k_escape_town_too_close:
+			*text = k_text_town_too_close;
+			break;
+		case k_escape_no_town:
+			*text = k_text_no_town_after_surrender;
+			break;
+		default:
+			*text = "";
+			break;
+		}
+	}
+	return false;
+}
+
+bool t_battlefield::is_in_castle(t_map_point_2d const& position) const
+{
+	if (m_castle_level == k_town_image_village)
+		return false;
+	return position.row < m_castle_inside_row;
+}
+
+int t_battlefield::get_wall_thickness() const
+{
+	t_stationary_combat_object_list::const_iterator position = m_castle_objects.begin();
+	t_stationary_combat_object_list::const_iterator stop = m_castle_objects.end();
+	bool                                            is_found = false;
+	int                                             result;
+
+	for (; position != stop; ++position)
+	{
+		t_stationary_combat_object* object = *position;
+
+		if (object->get_obstacle_type() != k_obstacle_castle_wall)
+			continue;
+
+		t_compound_object* compound_object = object->get_compound_object();
+		int                thickness
+			= compound_object != 0 ? compound_object->get_cell_rect().height() : object->get_cell_rect().height();
+
+		if (!is_found || thickness <= result)
+		{
+			is_found = true;
+			result = thickness;
+		}
+	}
+	return result;
+}
+
+void t_battlefield::remove_gate(t_stationary_combat_object* gate)
+{
+	t_counted_ptr<t_stationary_combat_object> pointer = gate;
+
+	m_castle_objects.remove(pointer);
+}
+
+void t_battlefield::add_gate(t_stationary_combat_object* gate)
+{
+	m_castle_objects.push_back(gate);
+}
+
+static double const k_castle_wall_bonuses[] = { 1.0, 1.25, 1.5, 2.0 };
+
+double t_battlefield::get_castle_wall_bonus() const
+{
+	int level = get_castle_level();
+
+	return k_castle_wall_bonuses[level];
+}
+
+t_difficulty t_battlefield::get_difficulty() const
+{
+	t_combat_context* context = m_combat_window->get_context();
+	t_adventure_map*  map = context->get_adventure_map();
+
+	return map->get_player_difficulty();
+}
+
+void t_battlefield::hide_movement_shading()
+{
+	if (m_area_shader != 0)
+		m_area_shader->clear(*this);
+	m_shading_creature = 0;
+	m_shading_callback.stop();
+}
+
+// Shows the places that the creature reaches in one turn.
+void t_battlefield::show_movement_shading(t_combat_creature* creature)
+{
+	if (m_area_shader == 0)
+	{
+		m_area_shader = new t_combat_area_shader(this);
+		place_object(m_area_shader.get(), t_map_point_3d(0, 0, 0));
+	}
+	m_shading_creature = creature;
+
+	t_combat_path_finder&    path_finder = creature->get_path_finder(false);
+	int                      size = m_map.get_size();
+	t_combat_area_shader_map map(size);
+	unsigned char            color = map.add_color(convert_to_16_bit(50, 50, 200));
+	t_map_point_2d           position;
+
+	for (position.row = 0; position.row < size; position.row++)
+	{
+		for (position.column = 0; position.column < size; position.column++)
+		{
+			if (!is_valid(position))
+				continue;
+
+			t_combat_path_data const& data = path_finder.get_data(position);
+
+			if (data.can_land)
+			{
+				t_map_point_2d            landing_point = data.landing_point;
+				t_combat_path_data const& landing_data = path_finder.get_data(landing_point);
+
+				if (landing_data.cost > 0 && get_turns_to_reach(creature, landing_point) == 1)
+					map.set(position, color);
+			}
+		}
+	}
+	m_area_shader->set_area(map, *this);
+	m_shading_callback.stop();
+}
+
+t_combat_creature* t_battlefield::get_movement_shading_creature() const
+{
+	if (m_shading_creature != 0)
+		return m_shading_creature;
+	return m_acting_creature;
+}
+
+void t_battlefield::update_movement_shading()
+{
+	if (get_show_combat_movement_shading() && m_state == k_combat_state_player_turn)
+		show_movement_shading(m_acting_creature);
+	else
+		hide_movement_shading();
+}
+
+void t_battlefield::sanctuary_cast(bool defender)
+{
+	m_sanctuary_turns[defender] = m_turn + (k_sanctuary_turns + k_turns_without_sanctuary);
+	m_sanctuary_speeds[defender] = m_acting_creature->get_adjusted_speed();
+}
+
+void t_battlefield::sanctuary_ended(bool defender)
+{
+	t_combat_creature_list::iterator position;
+
+	for (position = m_creatures.begin(); position != m_creatures.end(); ++position)
+	{
+		if ((*position)->get_controller() == defender && (*position)->is_active(k_spell_sanctuary))
+			return;
+	}
+
+	int turn = m_turn + k_turns_without_sanctuary;
+	int speed = m_acting_creature->get_adjusted_speed();
+
+	if (turn < m_sanctuary_turns[defender] || (turn == m_sanctuary_turns[defender] && speed > m_sanctuary_speeds[defender]))
+	{
+		m_sanctuary_turns[defender] = turn;
+		m_sanctuary_speeds[defender] = speed;
+	}
+}
+
+bool t_battlefield::is_sanctuary_blocked(bool defender) const
+{
+	return m_turn < m_sanctuary_turns[defender]
+	       || (m_turn == m_sanctuary_turns[defender] && m_sanctuary_speeds[defender] < m_acting_creature->get_adjusted_speed());
+}

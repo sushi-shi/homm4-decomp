@@ -1,0 +1,237 @@
+#include "precompiled.h"
+
+#include "battlefield_cell.h"
+
+#include "abstract_tile.h"
+#include "battlefield_size.h"
+#include "combat_creature.h"
+#include "stationary_combat_object.h"
+#include "streambuf_operators.h"
+
+#include <assert.h>
+
+t_battlefield_cell::t_battlefield_cell()
+	: m_terrain_type(k_terrain_grass), m_terrain_subtype(0)
+{
+	m_has_brush = false;
+	m_is_quicksand = false;
+	m_is_forbidden = false;
+	m_has_no_grid = false;
+	m_is_obstacle_allowed = true;
+	m_is_obscured = false;
+	m_has_gate = false;
+}
+
+void t_battlefield_cell::add_threat(t_combat_creature* creature)
+{
+	t_combat_creature_list::iterator position;
+
+	for (position = m_threats.begin(); position != m_threats.end(); position++)
+	{
+		if (position->get() == creature)
+			return;
+	}
+	m_threats.push_back(creature);
+}
+
+void t_battlefield_cell::remove_threat(t_combat_creature* creature)
+{
+	t_combat_creature_list::iterator position;
+
+	for (position = m_threats.begin(); position != m_threats.end(); position++)
+	{
+		if (position->get() == creature)
+		{
+			m_threats.erase(position);
+			return;
+		}
+	}
+}
+
+// Retail bug: is_obscured is never taken back. The cells of a gate that has been destroyed, and
+// those of a tree that was cleared away before the combat, go on halving the damage of shots across
+// them, although nothing is left there to hide behind.
+void t_battlefield_cell::update_obstacles()
+{
+	t_combat_object_list::iterator position;
+
+	m_is_quicksand = false;
+	m_has_brush = false;
+	for (position = m_objects.begin(); position != m_objects.end(); position++)
+	{
+		if ((*position)->is_quicksand())
+			m_is_quicksand = true;
+		if ((*position)->hinders_movement())
+			m_has_brush = true;
+		if ((*position)->obscures_vision())
+			m_is_obscured = true;
+	}
+}
+
+void t_battlefield_cell::set_terrain_type(t_terrain_type type, int subtype)
+{
+	assert(type >= 0 && type < k_terrain_count);
+	assert(subtype >= 0 && subtype < get_terrain_subtype_count(type));
+	m_terrain_type = type;
+	m_terrain_subtype = subtype;
+}
+
+void t_battlefield_cell::add(t_abstract_combat_object* object)
+{
+	m_objects.push_back(object);
+	update_obstacles();
+}
+
+t_combat_creature* t_battlefield_cell::get_creature() const
+{
+	t_combat_object_list::const_iterator position;
+
+	for (position = m_objects.begin(); position != m_objects.end(); position++)
+	{
+		t_combat_creature* creature = dynamic_cast<t_combat_creature*>(position->get());
+
+		if (creature == 0)
+			continue;
+		if (creature->get_number() != 0)
+			return creature;
+	}
+	return 0;
+}
+
+t_stationary_combat_object* t_battlefield_cell::get_obstacle() const
+{
+	t_combat_object_list::const_iterator position;
+
+	for (position = m_objects.begin(); position != m_objects.end(); position++)
+	{
+		t_stationary_combat_object* object = dynamic_cast<t_stationary_combat_object*>(position->get());
+
+		if (object != 0)
+			return object;
+	}
+	return 0;
+}
+
+t_stationary_combat_object* t_battlefield_cell::get_obstacle(t_obstacle_type type) const
+{
+	t_combat_object_list::const_iterator position;
+
+	for (position = m_objects.begin(); position != m_objects.end(); position++)
+	{
+		t_stationary_combat_object* object = dynamic_cast<t_stationary_combat_object*>(position->get());
+
+		if (object != 0 && object->get_obstacle_type() == type)
+			return object;
+	}
+	return 0;
+}
+
+t_abstract_combat_object* t_battlefield_cell::get_attackable_object() const
+{
+	t_combat_object_list::const_iterator position;
+
+	for (position = m_objects.begin(); position != m_objects.end(); position++)
+	{
+		t_abstract_combat_object* object = position->get();
+
+		if (object->get_attackable_object() != 0 && object->can_be_attacked())
+			return object;
+	}
+	return 0;
+}
+
+void t_battlefield_cell::remove(t_abstract_combat_object* object)
+{
+	t_combat_object_list::iterator position;
+
+	for (position = m_objects.begin(); position != m_objects.end(); position++)
+	{
+		if (position->get() == object)
+		{
+			m_objects.erase(position);
+			update_obstacles();
+			return;
+		}
+	}
+}
+
+// Never called.
+bool t_battlefield_cell::is_blocked(t_combat_object_base const* object, t_combat_object_base const* other_object) const
+{
+	t_combat_object_list::const_iterator position;
+
+	if (m_is_forbidden)
+		return true;
+	for (position = m_objects.begin(); position != m_objects.end(); position++)
+	{
+		if ((*position)->is_underlay())
+			continue;
+		if (!(*position)->blocks_movement())
+			continue;
+		if (position->get() != object && position->get() != other_object)
+			return true;
+	}
+	return false;
+}
+
+bool t_battlefield_cell::is_blocked(t_combat_object_base const* object) const
+{
+	t_combat_object_list::const_iterator position;
+
+	if (m_is_forbidden)
+		return true;
+	for (position = m_objects.begin(); position != m_objects.end(); position++)
+	{
+		if ((*position)->is_underlay())
+			continue;
+		if (!(*position)->blocks_movement())
+			continue;
+		if (position->get() != object)
+			return true;
+	}
+	return false;
+}
+
+unsigned short t_battlefield_cell::get_version()
+{
+	return 1;
+}
+
+bool t_battlefield_cell::read(std::streambuf& stream, unsigned short version)
+{
+	if (version > 1)
+		return false;
+	m_terrain_type = get<signed char>(stream);
+	m_terrain_subtype = get<signed char>(stream);
+	m_is_forbidden = get<signed char>(stream) != 0;
+	if (version >= 1)
+		m_has_no_grid = get<signed char>(stream) != 0;
+	else
+		m_has_no_grid = false;
+	assert(!m_has_brush);
+	assert(!m_is_quicksand);
+	assert(!m_is_obscured);
+	assert(!m_has_gate);
+	assert(m_objects.empty());
+	return true;
+}
+
+bool t_battlefield_cell::write(std::streambuf& stream) const
+{
+	put<signed char>(stream, m_terrain_type);
+	put<signed char>(stream, m_terrain_subtype);
+	put<signed char>(stream, m_is_forbidden);
+	put<signed char>(stream, m_has_no_grid);
+	return true;
+}
+
+t_battlefield_cell_vertex::t_battlefield_cell_vertex()
+{
+	m_height = 0;
+}
+
+void t_battlefield_cell_vertex::set_height(int height)
+{
+	assert(height >= 0 && height < 256);
+	m_height = height;
+}

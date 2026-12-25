@@ -4220,7 +4220,8 @@ void t_combat_creature::add_creatures(int hits)
 	int                       old_number = get_number();
 	int                       total = get_total_hits(false, k_spell_none) + hits;
 	int                       hit_points = get_hit_points();
-	int                       number = (total + hit_points - 1) / hit_points - old_number;
+	int                       new_number = (total + hit_points - 1) / hit_points;
+	int                       number = new_number - old_number;
 
 	if (number > 0)
 	{

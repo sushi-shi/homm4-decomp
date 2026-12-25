@@ -48,6 +48,7 @@ SIGNS = (
     (6, "", "a named local: stored and loaded again"),
     (-6, "", "no named local: used at once"),
     (7, "", "`x = constant` in front of it"),
+    (12, r"(?!__)", "a virtual call there: 12 bytes more and __chkesp behind it"),
     (9, "", "the result of `new`, or a pointer copied, kept in a local"),
 )
 
@@ -67,11 +68,14 @@ class Place:
 
     def sign(self) -> str:
         if self.lacks():
-            # an assert: its test, 15 bytes of pushes and the call, then 3 for the stack; the test is all that the release build drops
+            # An assert: its test, the pushes of the line and of two texts, the call, then 3 bytes for the stack. The test is all that the
+            # release build drops. Of a call that returns bool it is always as long, of one that returns a pointer or a number, too.
             if self.more >= 0x1b and len(self.there) == 2 and self.there[0] >= 0x16:
                 return "an assert"
-            if self.more >= 0x1b and len(self.there) == 3 and 0x16 <= self.there[1] <= 0x21:
-                return "an assert with a call in its condition"
+            if self.more >= 0x1b and len(self.there) > 2 and (near := {0x1a, 0x1d} & set(self.there)):
+                return f"assert(f()): the call {near.pop():#x} behind another one is __assert, that one returns bool"
+            if self.more >= 0x1b and len(self.there) > 2 and (near := {0x15, 0x18} & set(self.there)):
+                return f"perhaps assert(f() != 0): the call {near.pop():#x} behind another one is __assert"
             return ""
         if len(self.here) == len(self.there) == 1:
             return next((text for more, callee, text in SIGNS if self.more == more and re.match(callee, self.here[0][1])), "")
@@ -189,6 +193,22 @@ def by_distance() -> dict[int, list[tuple[str, int, int]]]:
     return dict(found)
 
 
+def family(name: str) -> str:
+    """The name without its types: every enum_incr is called alike, whatever it counts."""
+    return match[0] if (match := re.match(r"\?*[\w$]+(?:@[\w?$]+)?", name)) else name
+
+
+@cache
+def families() -> dict[tuple[str, int], int]:
+    """How many calls of a family stand so far behind the call in front; distance -1 counts all."""
+    found = Counter()
+    for distance, rows in by_distance().items():
+        for name, times, _ in rows:
+            found[family(name), distance] += times
+            found[family(name), -1] += times
+    return found
+
+
 @dataclass(frozen=True)
 class Names:
     """The functions that a unit can call."""
@@ -211,21 +231,19 @@ def names(unit: str) -> Names:
 
 def fitting(unit: str, distance: int, calls: frozenset[str]) -> list[tuple[float, str, str]]:
     """(weight, function, why) for a call that 2002 has so far behind the one in front, in a function that has these calls."""
-    here, found = names(unit), []
-    for name, times, all_ in by_distance().get(distance, []):
-        if name in SPECIAL or name not in here.earlier or not (name in here.ours or name in here.lost):
+    here, found, seen = names(unit), [], {name: times for name, times, _ in by_distance().get(distance, [])}
+    for name in (here.ours | here.lost) & here.earlier - SPECIAL.keys():
+        alike, all_ = families()[family(name), distance], families()[family(name), -1]
+        if name in here.lost and not all_:                          # nobody calls it: only its arguments speak
+            if "std@@" not in name and not name.startswith("??") and distance >= 5 + 2 * arguments(name):
+                found.append((3.0, name, "nobody calls it now"))
             continue
-        weight = 4 * (name in here.lost) + (name in calls) + 2 * times / (all_ + 2) + min(times, 50) / 50
+        if not alike:
+            continue
+        weight = 4 * (name in here.lost) + (name in calls) + 2 * alike / (all_ + 2) + min(alike, 50) / 50 + 0.5 * (name in seen)
         weight -= ("std@@" in name) + name.startswith(("??1", "??_"))       # an end of a life has no text, and the library is everywhere
-        found.append((weight, name, f"{times} of {all_} at {distance:#x}"))
-    found += [(3.0, name, "nobody calls it now") for name in here.lost - called() if "std@@" not in name and not name.startswith("??")
-              and distance >= 5 + 2 * arguments(name)]
+        found.append((weight, name, f"{alike} of {all_} at {distance:#x}"))
     return sorted(found, reverse=True)
-
-
-@cache
-def called() -> frozenset[str]:
-    return frozenset(name for found in by_distance().values() for name, _, _ in found)
 
 
 @cache

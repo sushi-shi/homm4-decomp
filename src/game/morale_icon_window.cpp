@@ -46,7 +46,7 @@ void t_morale_icon_display::set_value(int morale)
 
 	if (morale < -10)
 		morale = -10;
-	else if (morale > 10)
+	if (morale > 10)
 		morale = 10;
 	set_frame(format_string("%i morale", morale));
 	if (morale != 0)

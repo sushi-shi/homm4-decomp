@@ -3,8 +3,8 @@ name	hash	by	note
 t_dialog_caravan_view::add_caravans_for_town(t_town *, int)	c24b0287ffe6	h4-spells	read whole; minimum and maximum are called where 2002 does
 t_dialog_caravan_view::close_clicked(t_button *)	48e0dd101c95	h4-spells	read whole; minimum and maximum are called where 2002 does
 t_dialog_caravan_view::close_dialog()	2075ced95115	h4-spells	read whole; minimum and maximum are called where 2002 does
-t_dialog_caravan_view::init_dialog(t_town *)	308352b8086a	h4-spells	read whole; minimum and maximum are called where 2002 does
+t_dialog_caravan_view::init_dialog(t_town *)	11c7e6c00c6d	h4-menus	accounted for: m_town (1 call, 21 bytes) and the last argument of ok_dialog (2 bytes, twice) are Complete's; every other distance is equal; before: read whole; minimum and maximum are called where 2002 does
 t_dialog_caravan_view::scroll(t_scrollbar *, int)	c178e694e3b6	h4-spells	read whole; minimum and maximum are called where 2002 does
 t_dialog_caravan_view::selection_changed(t_creature_info_window *, int, int)	a337c8e7a379	h4-spells	read whole; minimum and maximum are called where 2002 does
-t_dialog_caravan_view::t_dialog_caravan_view(t_window *, t_adventure_frame *, t_adventure_map *)	a248f20a54ac	h4-spells	read whole; minimum and maximum are called where 2002 does
-t_dialog_caravan_view::update_visible(int)	e9ab32f565d9	h4-spells	read whole; minimum and maximum are called where 2002 does
+t_dialog_caravan_view::t_dialog_caravan_view(t_window *, t_adventure_frame *, t_adventure_map *)	a248f20a54ac	h4-menus	accounted for: the listener and m_town are Complete's (2 calls)
+t_dialog_caravan_view::update_visible(int)	3f27ce22605f	h4-menus	accounted for: 2002 takes get_arrival_day() - get_displayed_day() in one expression (-2 bytes), tried: Complete asks for today first; -3 three times are places in the frame; before: read whole; minimum and maximum are called where 2002 does

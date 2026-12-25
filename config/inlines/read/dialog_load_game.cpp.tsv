@@ -6,4 +6,4 @@ t_dialog_load_game::get_full_name() const	93b78268c29d	names1	beside 2002; hotke
 t_dialog_load_game::get_header() const	78d4bd86d7b8	names1	beside 2002; hotkey, help and the network flag came with Complete
 t_dialog_load_game::load_click(t_button *)	97bf975a9ea0	names1	beside 2002; hotkey, help and the network flag came with Complete
 t_dialog_load_game::select_file(t_file_dialog_data &)	d04577b11c8e	names1	beside 2002; hotkey, help and the network flag came with Complete
-t_dialog_load_game::t_dialog_load_game(t_window *, bool)	b0931028ba83	names1	beside 2002; hotkey, help and the network flag came with Complete
+t_dialog_load_game::t_dialog_load_game(t_window *, bool)	b0931028ba83	h4-menus	accounted for: the network flag, the help and the hotkey (9 calls) are Complete's; -15 is the frame: without the string of the help the temporaries of bound_handler lie near

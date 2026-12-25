@@ -9,7 +9,7 @@ t_new_map_options_dialog::begin(t_button *)	1b3bbda3bf34	names5	equal to 2002
 t_new_map_options_dialog::cancel(t_button *)	313bb20a90ea	names5	equal to 2002
 t_new_map_options_dialog::change_alignment(t_button *, int, int)	6ffa73de5d34	names5	equal to 2002
 t_new_map_options_dialog::change_color(t_button *, int, int)	cd9982824965	names5	equal to 2002
-t_new_map_options_dialog::create_controls()	ea409a8025b7	names5	only places in the frame and the order of the 14 rectangles differ from 2002
+t_new_map_options_dialog::create_controls()	33c97f66471b	h4-menus	read: 450 calls in the same order; every distance that differs is 3, 6, 9 or 12 for locals on the other side of 0x80 (help_block, player_point, the order of the 14 rectangles): only names of locals; nothing lost; before: only places in the frame and the order of the 14 rectangles differ from 2002
 t_new_map_options_dialog::find_location(const std::string &) const	7969ebbdac3c	names5	equal to 2002
 t_new_map_options_dialog::get_turn_duration() const	19289450eb8b	names5	2002 read the table here; Complete asks get_turn_time_limit
 t_new_map_options_dialog::guard_clicked(t_button *)	3c5d53b67728	names5	equal to 2002

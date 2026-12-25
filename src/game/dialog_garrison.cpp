@@ -121,8 +121,8 @@ void t_dialog_garrison::create_garrison_window()
 	}
 	if (m_army.get())
 	{
-		m_army_window = new t_creature_array_window(position, m_army, t_creature_array_window::k_layout_lower, 0, this,
-		                                            m_frame, true, true);
+		m_army_window = new t_creature_array_window(position, &m_army->get_creatures(), t_creature_array_window::k_layout_lower, 0,
+		                                            this, m_frame, true, true);
 		m_army_window->set_double_click_handler(bound_handler(*this, &t_dialog_garrison::creature_double_click));
 		layout = t_creature_array_window::k_layout_upper;
 

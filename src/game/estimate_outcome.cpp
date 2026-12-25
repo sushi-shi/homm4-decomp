@@ -31,7 +31,7 @@ static t_external_string const k_text_outcome[k_outcome_count] =
 	t_external_string("severe_loss.outcome"),
 	t_external_string("loss.outcome"),
 	t_external_string("even.outcome"),
-	t_external_string("win.outcom"),
+	t_external_string("win.outcom"), // the last letter is missing in the table of the texts, too
 	t_external_string("easy_win.outcome")
 };
 

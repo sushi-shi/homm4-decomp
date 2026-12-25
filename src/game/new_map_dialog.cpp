@@ -8,7 +8,7 @@
 #include "button_cache.h"
 #include "campaign_file_header.h"
 #include "campaign_file_ref.h"
-#include "campaign_position_choice.h"
+#include "campaign_position_choice_dialog.h"
 #include "carryover_data.h"
 #include "dialog_campaign.h"
 #include "difficulty.h"
@@ -552,7 +552,7 @@ void t_new_map_item::set_columns(int name_width, int size_x, int players_x, int 
 DATA(0x00ac03f0)
 extern t_external_string const k_text_parent_folder("parent_folder");
 
-inline t_bitmap_layer const* t_new_map_item::get_map_type_icon(t_map_header const& header) const
+t_bitmap_layer const* t_new_map_item::get_map_type_icon(t_map_header const& header) const
 {
 	std::string name = k_map_type_names[header.expansion];
 
@@ -655,9 +655,9 @@ void t_new_map_item::set_visible(bool visible)
 
 DATA(0x00ac03d8) extern t_external_string const k_text_cancel("cancel");
 DATA(0x00ac03c0) extern t_external_string const k_text_next("new_map_next.misc");
-DATA(0x00ac03a8) extern t_external_string const k_text_play_this_map("play_map");
-DATA(0x00ac0390) static t_external_string const k_text_choose_map("choose_map"); // Dead in retail (never read)
-DATA(0x00ac0378) extern t_external_string const k_text_cancel_help("cancel");    // Dead in retail (never read)
+DATA(0x00ac03a8) extern t_external_string const k_text_play_this_map("play_map"); // Dead in retail (never read)
+DATA(0x00ac0390) static t_external_string const k_text_choose_map("choose_map");  // Dead in retail (never read)
+DATA(0x00ac0378) extern t_external_string const k_text_cancel_help("cancel");     // Dead in retail (never read)
 
 VA(0x007b2b30, 0x91c)
 t_new_map_dialog::t_new_map_dialog(t_window* parent, bool only_select)
@@ -856,7 +856,7 @@ void t_new_map_dialog::read_directory(std::string const& path)
 		std::vector<t_counted_ptr<t_new_map_file_info> > files;
 		_finddata_t                                      data;
 
-		// Retail bug: the search is never closed.
+		// The search is never closed.
 		handle = _findfirst("*.*", &data);
 		if (handle != -1)
 		{

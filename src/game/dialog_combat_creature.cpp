@@ -51,13 +51,6 @@ static t_external_string const k_text_melee_defense("melee_defense.dialog");
 DATA(0x00ab8da8)
 static t_external_string const k_text_ranged_defense("Ranged_defense.dialog");
 
-t_window* t_dialog_combat_creature::create_bitmap(char const* name)
-{
-	t_bitmap_layer* layer = m_bitmaps->find(name);
-
-	return new t_bitmap_layer_window(layer, t_screen_point(0, 0), this);
-}
-
 VA(0x006a2940, 0x982)
 t_dialog_combat_creature::t_dialog_combat_creature(t_combat_creature const* creature, t_counted_ptr<t_battlefield> battlefield,
                                                    t_screen_point const& point, t_window* parent, t_screen_rect const& area)
@@ -506,4 +499,11 @@ void t_dialog_combat_creature::create_text_window(char const* name, std::string 
 	window->set_justification(justification);
 	window->set_center_vertical();
 	window->set_right_click_text(help);
+}
+
+t_window* t_dialog_combat_creature::create_bitmap(char const* name)
+{
+	t_bitmap_layer* layer = m_bitmaps->find(name);
+
+	return new t_bitmap_layer_window(layer, t_screen_point(0, 0), this);
 }

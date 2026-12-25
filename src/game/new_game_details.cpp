@@ -29,10 +29,10 @@ DATA(0x00ac02b8)
 static t_external_string const k_text_human_players("human_players");
 DATA(0x00ac02a0)
 static t_external_string const k_text_allies("allies");
-// Dead in retail (never used):
+// Dead in retail (never used).
 DATA(0x00ac0288)
 static t_external_string const k_text_victory_conditions("victory_conditions");
-// Dead in retail (never used):
+// Dead in retail (never used).
 DATA(0x00ac0270)
 static t_external_string const k_text_loss_conditions("loss_conditions");
 DATA(0x00ac0258)

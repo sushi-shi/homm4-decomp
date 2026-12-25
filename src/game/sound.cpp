@@ -370,7 +370,9 @@ namespace
 			return;
 		for (int i = 0; i < m_events.size(); i++)
 		{
-			if (WaitForSingleObject(m_events[i], 0) == WAIT_OBJECT_0)
+			unsigned long result = WaitForSingleObject(m_events[i], 0);
+
+			if (result == WAIT_OBJECT_0)
 				m_handlers[i]();
 		}
 	}
@@ -707,7 +709,9 @@ namespace
 		return m_target_volume < m_volume || m_target_volume == DSBVOLUME_MIN;
 	}
 
-	int const k_fade_delay = 100; // between two steps of the volume
+	// Between two steps of the volume. It is never reached: update() does one step at a time, and
+	// the thread calls it every quarter of a second. So the steps are 250 apart.
+	int const k_fade_delay = 100;
 
 	VA(0x0085cbc0, 0x417)
 	void t_sound_player::update()

@@ -50,12 +50,6 @@ t_shroud_remover::t_shroud_remover(t_stationary_adventure_object const& other)
 {
 }
 
-bool t_shroud_remover::write(std::streambuf& stream) const
-{
-	put(stream, m_visited);
-	return true;
-}
-
 VA(0x00842120, 0x56)
 float t_shroud_remover::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
@@ -91,6 +85,12 @@ bool t_shroud_remover::read(std::streambuf& stream, t_qualified_adv_object_type 
 {
 	if (version > 0)
 		m_visited = get<std::bitset<k_max_players> >(stream);
+	return true;
+}
+
+bool t_shroud_remover::write(std::streambuf& stream) const
+{
+	put(stream, m_visited);
 	return true;
 }
 

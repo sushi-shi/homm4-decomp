@@ -20,7 +20,7 @@ name	hash	note
 -::t_sound_player::~t_sound_player()	dd9d89d7e99f	equal to 2002, or differs in one register
 -::t_sound_thread::run()	db97583b428b	equal to 2002, or differs in one register
 -::t_sync_list::clear()	ce1ed405e115	equal to 2002, or differs in one register
--::t_sync_list::on_idle()	b64c659db32d	compiled with the answer of WaitForSingleObject in an int local: equal, 7 calls; update() proves that the game has not
+-::t_sync_list::on_idle()	98c4a05cf335	the answer of WaitForSingleObject stands in an unsigned long local, as in 2002: equal, 7 calls, and update() stays exact (with an int local it does not); before: compiled with the answer of WaitForSingleObject in an int local: equal, 7 calls; update() proves that the game has not
 -::t_sync_list::~t_sync_list()	c7dd13f26c1c	equal to 2002, or differs in one register
 get_direct_sound()	c446b2a08548	equal to 2002, or differs in one register
 get_directsound_wrapper()	2ecbf9aa0a19	equal to 2002, or differs in one register

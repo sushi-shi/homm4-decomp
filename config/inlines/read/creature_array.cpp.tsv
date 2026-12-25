@@ -44,7 +44,7 @@ t_creature_array::get_leader_index() const	77ddff3c18c9	equal to 2002
 t_creature_array::get_living_hero_count() const	5011f2f35732	equal to 2002
 t_creature_array::get_magic_dampener_bonus() const	0bbea1d86ffa	Complete's own, not in 2002; read, nothing written out
 t_creature_array::get_max_movement(bool) const	d6021dd38e0e	compiled with one float operation more in the rounding: equal. A multiplication and an addition are equally long, so which local it was is not visible
-t_creature_array::get_morale(t_town_type) const	0d626f7f0aac	equal to 2002
+t_creature_array::get_morale(t_town_type) const	0d626f7f0aac	dead heroes count for the mixture, also in combat
 t_creature_array::get_most_powerful_skill_const(t_skill_type) const	205ceeb57e88	equal to 2002
 t_creature_array::get_most_powerful_skill_power(t_skill_type) const	4b5ed524f8a3	equal to 2002
 t_creature_array::get_move_bonus(bool) const	ae57b03d433a	equal to 2002
@@ -78,7 +78,7 @@ t_creature_array::read(std::streambuf &)	cf7814ddad30	equal to 2002
 t_creature_array::read_from_map(std::streambuf &)	91a65a6d9519	equal to 2002
 t_creature_array::read_postplacement(t_adventure_map &)	aeed9462d22b	equal to 2002
 t_creature_array::read_summary_from_map(std::streambuf &)	8e60684597c8	equal to 2002
-t_creature_array::read_version(std::streambuf &, int)	fba77ade9360	compiled without the old stack that is put back: equal
+t_creature_array::read_version(std::streambuf &, int)	fba77ade9360	the types of get and put are now those of the Mac's instances; nothing else changed; before: compiled without the old stack that is put back: equal
 t_creature_array::remove(int, int)	b8dd07d631da	equal to 2002
 t_creature_array::select_on_map()	471923a36e09	Complete's own, not in 2002; read, nothing written out
 t_creature_array::set_ai_data_cache(t_counted_ptr<t_ai_army_data_cache>)	84d14c34c102	equal to 2002

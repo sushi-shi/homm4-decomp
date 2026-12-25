@@ -67,23 +67,15 @@ void t_portrait_window::left_button_down(t_mouse_event const& event)
 	select();
 }
 
-// Folded with left_button_down.
+// Evidence: folded with left_button_down.
 void t_portrait_window::left_button_up(t_mouse_event const& event)
 {
 	select();
 }
 
-// Nothing of the mouse goes on to the window behind. The next three are folded
-// with other empty functions.
+// Nothing of the mouse goes on to the window behind. This one, mouse_move and
+// mouse_leaving are folded with other empty functions.
 void t_portrait_window::left_double_click(t_mouse_event const& event)
-{
-}
-
-void t_portrait_window::mouse_leaving(t_window* old_window, t_window* new_window, t_mouse_event const& event)
-{
-}
-
-void t_portrait_window::mouse_move(t_mouse_event const& event)
 {
 }
 
@@ -97,6 +89,14 @@ void t_portrait_window::select()
 			return;
 		m_window->select_creature(m_slot);
 	}
+}
+
+void t_portrait_window::mouse_move(t_mouse_event const& event)
+{
+}
+
+void t_portrait_window::mouse_leaving(t_window* old_window, t_window* new_window, t_mouse_event const& event)
+{
 }
 
 VA(0x0064e450, 0xcc8)

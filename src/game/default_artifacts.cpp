@@ -270,6 +270,9 @@ static t_artifact_trait<t_artifact_type> get_statue_piece(int level, int amount)
 	return result;
 }
 
+// Retail bug: the text says that all friendly targets are immune to Fear. The heroes are not, not
+// even the one who wears it: this target means creatures only. The Mind Shield, the Helm of Vision
+// and the Crystal of Memory name the heroes, too.
 VA(0x0065f850, 0x165)
 static t_artifact_trait<t_artifact_type> get_badge_of_courage()
 {
@@ -633,6 +636,7 @@ static t_artifact_effect* get_staff_of_summoning()
 	return effect;
 }
 
+// Retail bug: the text says all Chaos spells that do direct damage. Fireball is missing.
 VA(0x00661920, 0x1ca)
 static t_artifact_effect* get_staff_of_the_witch_king()
 {
@@ -917,7 +921,9 @@ static t_artifact_trait<t_artifact_type> const* get_definitions(int& count)
 		t_artifact_trait<t_artifact_type>(k_artifact_amulet_of_fear,
 			get_spell_effect(k_spell_fear, k_artifact_target_owner)),
 		t_artifact_trait<t_artifact_type>(k_artifact_amulet_of_the_undertaker, get_skill(k_skill_necromancy, 10)),
-		// Retail bug: the text says 5 percent.
+		// Retail bug: the text says 5 percent, and 20 for a hero without the skill. Here and with
+		// the Necklace of Charm (15) and the Statesman's Medal (30) such a hero should have what
+		// the Basic skill gives, but gets only the bonus: 10, 5 and 10.
 		t_artifact_trait<t_artifact_type>(k_artifact_ankh_of_life, get_skill(k_skill_resurrection, 10)),
 		t_artifact_trait<t_artifact_type>(k_artifact_apprentices_handbook, get_spell_book(1)),
 		t_artifact_trait<t_artifact_type>(k_artifact_archmages_spellbook, get_spell_book(5)),
@@ -980,7 +986,7 @@ static t_artifact_trait<t_artifact_type> const* get_definitions(int& count)
 		// Retail bug: the 50 percent more damage against the creatures of Death never come. No
 		// combat asks for this effect, only the computer player when it values the artifact.
 		t_artifact_trait<t_artifact_type>(k_artifact_demon_slayer,
-			new t_effect<t_combat, k_artifact_effect_creature_defense>(
+			new t_effect<t_combat, k_artifact_effect_demon_slayer>(
 			true, true, k_artifact_target_friendly_creatures, 50))
 			<< get_sword(30, 30),
 		t_artifact_trait<t_artifact_type>(k_artifact_demonary, get_demonary(100)),
@@ -1061,6 +1067,7 @@ static t_artifact_trait<t_artifact_type> const* get_definitions(int& count)
 		t_artifact_trait<t_artifact_type>(k_artifact_monks_mace, get_damage(30)),
 		t_artifact_trait<t_artifact_type>(k_artifact_mullichs_helm_of_leadership, get_morale(2))
 			<< get_speed(k_artifact_target_friendly_creatures, 1),
+		// Retail bug: a hero without Charm gets 5 percent instead of 15, see the Ankh of Life.
 		t_artifact_trait<t_artifact_type>(k_artifact_necklace_of_charm, get_skill(k_skill_charm, 5)),
 		t_artifact_trait<t_artifact_type>(k_artifact_neeners_invulnerable_cloak,
 			get_resistance(k_artifact_target_owner, 100)),
@@ -1147,6 +1154,7 @@ static t_artifact_trait<t_artifact_type> const* get_definitions(int& count)
 			get_spell_cost_effect(k_artifact_target_owner, 0, -33)),
 		t_artifact_trait<t_artifact_type>(k_artifact_staff_of_summoning, get_staff_of_summoning()),
 		t_artifact_trait<t_artifact_type>(k_artifact_staff_of_the_witch_king, get_staff_of_the_witch_king()),
+		// Retail bug: a hero without Diplomacy gets 10 percent instead of 30, see the Ankh of Life.
 		t_artifact_trait<t_artifact_type>(k_artifact_statesmans_medal, get_skill(k_skill_diplomacy, 10)),
 		t_artifact_trait<t_artifact_type>(k_artifact_statue_of_legion, get_statue(100)),
 		t_artifact_trait<t_artifact_type>(k_artifact_steadfast_shield, get_shield(30)),
@@ -1195,8 +1203,11 @@ static t_artifact_trait<t_artifact_type> const* get_definitions(int& count)
 		t_artifact_trait<t_artifact_type>(k_artifact_wand_of_bless, get_spell_charges(k_spell_bless, 1, 2)),
 		t_artifact_trait<t_artifact_type>(k_artifact_wand_of_curse, get_spell_charges(k_spell_curse, 1, 2)),
 		t_artifact_trait<t_artifact_type>(k_artifact_wand_of_fire, get_spell_charges(k_spell_fire_bolt, 1, 2)),
+		// Retail bug: the text says 8 spell points at the beginning of a combat. They are 6:
+		// Fireball costs 5, rounded up to what whole rounds give back.
 		t_artifact_trait<t_artifact_type>(k_artifact_wand_of_fireball, get_spell_charges(k_spell_fireball, 1, 2)),
 		t_artifact_trait<t_artifact_type>(k_artifact_wand_of_haste, get_spell_charges(k_spell_haste, 1, 2)),
+		// Retail bug: the text says 2 spell points at the beginning of a combat. They are 4.
 		t_artifact_trait<t_artifact_type>(k_artifact_wand_of_healing, get_spell_charges(k_spell_heal, 1, 2)),
 		t_artifact_trait<t_artifact_type>(k_artifact_wand_of_ice, get_spell_charges(k_spell_ice_bolt, 1, 2)),
 		t_artifact_trait<t_artifact_type>(k_artifact_wand_of_illusion,
@@ -1514,6 +1525,7 @@ static t_artifact_trait<t_hero_class> const* get_class_definitions(int& count)
 		t_artifact_trait<t_hero_class>(k_hero_class_monk, get_ability(k_ability_chaos_protection)),
 		t_artifact_trait<t_hero_class>(k_hero_class_dark_priest, get_ability(k_ability_vampire)),
 		t_artifact_trait<t_hero_class>(k_hero_class_heretic, get_ability(k_ability_ignore_wards)),
+		// Retail bug: the text says 20 experience points more each day. One level gives 10.
 		t_artifact_trait<t_hero_class>(k_hero_class_summoner, get_skill(k_skill_summoning, 1)),
 		t_artifact_trait<t_hero_class>(k_hero_class_shadow_mage,
 			get_spell_effect(k_spell_blur, k_artifact_target_owner)),

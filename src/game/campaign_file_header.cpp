@@ -195,7 +195,7 @@ namespace
 		if (::read(stream, signature, sizeof(signature)) != sizeof(signature)
 		    || memcmp(signature, k_signature, sizeof(signature)) != 0)
 			return false;
-		version = get<int>(stream);
+		version = get<long>(stream);
 		return version >= k_minimum_version && version <= k_current_version;
 	}
 
@@ -415,6 +415,9 @@ bool t_multi_scenario_campaign_file_header::is_multi_scenario() const
 	return true;
 }
 
+// Evidence: open. By the type information of five editions, t_abstract_cache of this data was named
+// shortly before its t_pointer_cache. A t_cached_ptr in front of `cache` does that, and so does a
+// function that returns one, but both change the code.
 VA(0x005a9850, 0x1eb)
 bool t_multi_scenario_campaign_file_header::has_been_completed() const
 {
@@ -576,7 +579,8 @@ t_counted_ptr<t_carryover_data> t_multi_scenario_campaign_file_header::create_ca
 }
 
 // Writes what this campaign leaves for others into the archive data/carryover.dat, in the place of
-// an older entry. The entry of a campaign that leaves nothing says only that it has been won.
+// an older entry, without asking. The entry of a campaign that leaves nothing says only that it has
+// been won.
 //
 // Evidence: the frame has two bytes for `bytes`. Of the forms that leave the same code the
 // function needs some that cost the inliner 15 to 25 tuples more than the results of the calls

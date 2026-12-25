@@ -76,6 +76,7 @@ public:
 protected:
 	bool                check_danger(t_path_step& step) const;
 	t_adventure_object* check_trigger(t_path_step& step) const;
+	bool                validate_water_step(t_path_step const& step) const;
 	bool                check_water(t_path_step& step);
 	bool                enter_blocked_tile(t_path_step& step);
 	bool                push(t_path_step& step);

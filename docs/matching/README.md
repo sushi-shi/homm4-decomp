@@ -115,6 +115,29 @@ Commit the source, and not the tables of scores: `homm4 status update` writes th
 code of the executable, the compiler's inline decisions, the debug build with the reading note, the Chinese edition and the Mac's
 calls. `--only` and `--skip` choose sections, `--out DIR` writes a file for each. It has no logic of its own.
 
+## Two helpers with the same code
+
+Some pairs of helpers give the same code on Windows, and the debug build has only the places of the calls, not whom they
+call. There the [Mac program](mac-program.md) can speak: CodeWarrior keeps a function of its own for each type and calls a
+virtual function through the table of the class that the source names. Compared on 25 December 2026, all 6,909 paired
+functions with 65,880 calls:
+
+| The pair | What the Mac shows | Other than ours |
+| --- | --- | --- |
+| `get<T>` and `put` for types of one size: `int`, `long`, `unsigned long`, an enum | the type: 65 functions, 1,995 calls in 551 of ours. `0x56c7c0` is `int`, `0x56c9a0` is `long` | 44 functions, all changed |
+| `stream << value` and `put(stream, value)`, also for reading | the operator. For `bool` and `unsigned char` it is copied and no call stands there | `t_resource_file_dir::write` and `t_adventure_frame::game_over`, both changed |
+| a virtual function through a second base class or through the derived class: `get_hero()` and `get_const_hero()` | the place of the table: `4:0x20` and `0:0xfc`. 14,784 calls in 3,549 functions | three, all changed. `t_adventure_frame::dig` also turns with the number of symbols in front of it |
+| the same, if the second base class only hands on to one table: `get_creature()`, `get_attack_range()` | nothing | |
+| `get()`, the conversion, `->` and `*` of a counted or cached pointer | nothing: both compilers copy them, one load is left | |
+| a const and a plain getter, or a twin in the base class, each with its own address | which one is called | none |
+
+The rules of the Mac's page hold here, too. The type counts only where the function lives on unchanged: of 86 functions
+whose types differed 26 are the Mac's own code, which writes an array or a point value by value. The type must also be
+exact: a value of another type than the member makes a copy, so `put<int>` on an `unsigned long` member cannot stand, and
+then the member is the `int`. That gave 7 members their types. Build the users of the header, too: `get<int>` goes into a
+`long` member at `t_saved_game_header::version`, and with an `int` there `t_adventure_map::read` copies other helpers.
+`config/reviews/mac.tsv` has a row for each function.
+
 ## Statements that the release code cannot show
 
 Two spellings can give the same release code, and an inlined function has none of its own. For such questions there is
@@ -453,6 +476,40 @@ that of the locals in the debug build: `h = (h >> 4) + 4 * h + c` over the chara
 `((h >> 16) ^ (h & 0xffff))` modulo 1,024 or 256. The name of an unnamed namespace is `?%C:\Work\game\main_menu.cpp231449081`, and
 its number stands in the executable. So the place of each variable can be calculated, and all those of our two objects are right.
 
+### Names and scopes from the programs without `/Yu`
+
+Complete has only two units without `/Yu`. But the 1.0 of March 2002, the 1.1 of July and all campaign editors were compiled
+without it, so there the place of every variable tests its name, in all units. The debug build lists no `static` constant, and this
+is the only witness for the names of most texts. They are regular within a unit, so the test is made for a unit as a whole: put each
+text's key into one pattern and count how many of the names are in the order of the program.
+
+| Unit | Pattern | In order | Next best pattern | Scope |
+|:---|:---|---:|---:|:---|
+| `high_scores` | `k_<key>` | 40 of 41 | 20 | unnamed namespace |
+| `cheats` | `k_text_<key>` | 40 of 42 | 17 | unnamed namespace |
+| `dialog_caravan_creation` | `k_caravan_<key>` | 29 of 33 | 14 | unnamed namespace |
+| `dialog_score` | `k_<key>` | 27 of 29 | 13 | unnamed namespace, four others global |
+| `dialog_caravan_view` | `k_<key>` | 14 of 14 | 9 | unnamed namespace |
+| `terrain` | `k_<key>_name_str`, `k_<key>_description_str` | 45 of 48 | 12 of 24 | global |
+| `dialog_combat_results` | `k_<key>` | 17 of 17 | 11 | global |
+| `adventure_frame`, the caravans | `k_caravan_<key>` | 16 of 16 | 10 | global |
+| `dialog_charm` | `k_text_<key>` | 11 of 11 | 8 | global |
+| `battlefield`, the actions | `k_combat_action_<key>` | 10 of 10 | 8 | global |
+
+`k_combat_action_cause_effect` of the debug build has the pattern of the last row. In `terrain` the names in order leave narrow
+gaps for the others, and there `k_magic_<school>`, `k_lava_1` and `k_rock_terrain_<kind>` fit, together 66 of 70. `k_might` and
+`k_road_none` fit their two gaps each, and are likely, not proven.
+
+- **Compare with the next best pattern, not with chance alone.** Names that differ only in their ends (`_easy`, `_hard`) stay in
+  order under any prefix. So a wrong pattern had 13 of 18 in `new_map_options_dialog`, where random orders have far less.
+- **A single name proves nothing.** One name fits a gap of ten places by chance once in a hundred times, and a list of words
+  always has some that fit. With one free word beside the parts of the key, 3,582 names fit where chance gives 3,666.
+- **The scope shows itself.** The number in the name of an unnamed namespace differs from build to build, so its block moves
+  among the global variables. In `dialog_score`, `k_bitmaps`, `k_text_save_problem`, the icons and `k_text_title` stand in front of
+  the block in 1.0 and behind it in 1.1: they are global. In 1.x the texts of `main_menu` are global, in Complete they are not.
+- Two programs with another scope give two tests of one name: `k_text_credits` is the text `main_menu_credits.misc`, not
+  `credits.main_menu`.
+
 ## What the section of a constant says
 
 `homm4 data UNIT` names the variables that stand elsewhere in the executable. In `.rdata` and `.data` the cause was one of these:
@@ -636,9 +693,33 @@ added and nobody calls are in no list. The calculation tells within milliseconds
 the number in each unit is right, although sizes are still wrong; with a few functions missing it looks as wrong as with a hundred.
 Until it is decided whether such functions may be filled in at all, no function is written for this.
 
+**What is proven of them.** Our objects have 1,367 functions that LINK drops (25 December 2026). Each counted once, by the strongest
+thing that shows its code:
+
+| | functions |
+|---|---:|
+| a function of the game has it expanded, and what it refers to stands there (196 of them refer to nothing) | 738 |
+| the same, but with other functions expanded inside, so that the references do not decide it | 61 |
+| the campaign editor of Complete has its code | 129 |
+| only an older game or editor has its code | 43 |
+| the debug map has its size and the places of its calls, and both are ours | 381 |
+| the debug map has its name, with another size | 10 |
+| nothing | 5 |
+
+Of the last five, two are in the debug map with other parameters (`add_map_renderer` and `add_renderer`, which Complete has expanded)
+and two in another class (`is_river` and `calculate_purchase_options`). Only `t_cross_campaign_carryover::load_carryover_file` is
+ours alone. The ten with another size are never called: `t_town::t_town()`, `t_bink_wrapper::write`, `shut_down`,
+`write_footprint`, `set_bitmaps`, the constructor of `t_adventure_event_set_owner` for an army, and `create`, `write`, `open` and
+`add` of `t_transition_mask`, `t_image_sequence_24`, `t_resource_shared_file` and `t_subtype_table`.
+
+A call in our unoptimized object is no proof that a function was expanded: `draw_map` calls `draw_passability` behind a condition
+that is always false, and the game has nothing of it. What the function refers to has to stand in the optimized caller, too. The
+campaign editor shows 57 functions that no version of the game has ([how](second-target.md#the-campaign-editor-of-complete)).
+
 ## The precompiled header
 
-**That there was one** in the release build. The debug build had none ([its numbers](#what-the-numbers-of-_e-say)).
+**That there was one** in the release build. The debug build had none ([its numbers](#what-the-numbers-of-_e-say)), and neither had the
+[campaign editor](second-target.md#the-campaign-editor-of-complete), whose objects come from the same source.
 
 - Uninitialized variables: with `/Yu` they have [an order](#what-bss-says) that no object without it has. 285 units of the
   original have two or more variables that an initializer fills, and 280 of them have this order. In
@@ -651,7 +732,8 @@ and with the same source, `main_menu` has 275 exact functions of 280 instead of 
 56.02), and `dialog_booty` all 38. In `main_menu`, 46 of 59 variables stand apart from the reverse order, and the 51 constants
 of its unnamed namespace stand together. In these units a variable's address tests its name ([how](#what-bss-says)): 41 of the 51 are
 in order, and random names give 8 to 17. So at least ten others have wrong names, and so have `k_text_human` and
-`k_text_carryin_data_not_available`, and `k_frame` of `dialog_booty`.
+`k_text_carryin_data_not_available`, and `k_frame` of `dialog_booty`. The parts of the keys contain 30 of 33 names that
+fit, but for the wrong ones they give no more hits than chance, except for `k_text_credits`.
 
 **What it held.** The object `0x007e7820` is its `/Yc` compile. It holds one initializer, that of `ctype<wchar_t>::id`, and
 nothing else. So:
@@ -806,10 +888,29 @@ copy, and the function moved to its next user. In the original it is a call, so 
   this unit. In the original `castle_gate` the block of `t_attackable_obstacle` stood in front of that of `t_castle_gate`, and in
   `adv_artifact_pile` and `placed_event_trigger` that of `t_stationary_adventure_object` in front of those of the unit's own classes.
   A class gets its address where it is first named, also by a forward declaration; a base in a template's list of bases comes after the
-  derived class. Everything stored before moves it: each name and its length, each path of a header, also those that INCLUDE makes the
-  compiler try in vain. The table has 16 KB, so two classes that are made more than some KB apart stand in either order. They say
-  nothing about the source: of the pairs further apart half are right. Of those closer than 1 KB 101 of 116 are, and a wrong one says
-  that the original named the two classes the other way round, unless a multiple of 16 KB lies between them.
+  derived class. The classes that a deferred body of a template needs come at the end, in the order of the first uses.
+  All records come from one heap that only grows. What is read in front moves them, but not evenly: ten pools of small pieces take
+  blocks from the same heap, each up to the page boundary behind one full page. So a few bytes more are lost in the next block, and
+  what lasts is the number of pieces in front. Every new name, declaration and inline body counts, once; so does each path that
+  INCLUDE makes the compiler try in vain. The length of a name hardly counts, and comments, empty lines, a header read again and a
+  macro that expands to nothing do not. With `/Yu` a unit begins with a heap of its own, so `precompiled.h` moves its classes only
+  by the names that it makes known.
+  The table has 16 KB, so two classes that are made more than some KB apart stand in either order, and that says nothing about the
+  source. All units together are where chance puts them: in 47 of 146 every class with thunks stands right, and chance gives 46,
+  4 more or less. So a name that puts a unit right when it is changed is a choice, no finding. Only small units do better.
+  Pairs closer than 1 KB do speak: a wrong one says that the original named the two classes the other way round, or one of them
+  much earlier. The other editions of the game decide which: seven of them are seven draws, since of the pairs far apart any two
+  editions agree in half. A pair that always stands the same way is close there, and one that turns is far apart. In `abstract_town.h`
+  `t_ownable_continuous_event` was named behind the timed and the triggerable event, in `campaign_file_header.h`
+  `t_campaign_file_header` in front of `t_single_scenario_campaign_file_header`. In `overlay_adv_object_image.h` the 24-bit image comes
+  first, and both images of `underlay_adv_object_image.h` were named long before their subimages.
+  The pairs of deferred handlers turn in the seven editions as often as the calculated memory says, at every distance: 22 of 426
+  signs below 1 KB, where 21 are expected, and 83 of 359 at 2 to 3 KB, where 91 are. So their templates and the order of their first
+  uses are right, and what is wrong in those units is only where the memory starts.
+  Three places are open. One class of each pair was named much earlier, and it is not known in which header:
+  `t_abstract_cache<T>` or `t_pointer_cache<T>`, where the cache is a local variable (`adv_object_strings`, `campaign_file_header`,
+  `combat_obstacle_placer`, `heroes4`); `t_dialog_box_cache` or its base in `basic_dialog`; `t_abstract_bitmap<t_pixel_24>` or
+  `t_memory_bitmap<t_pixel_24>` in `bitmap_raw`.
   The attribute of `??_R3` turns with it: where a class has `t_uncopyable` twice among its bases, one class of the unit gets 5
   ("ambiguous") and the others get 1.
 - **A piece that `homm4 data` finds no place for** is no finding if LINK drops it from our image, too; its map tells. Of 80 such pieces
@@ -819,11 +920,18 @@ copy, and the function moved to its next user. In the original it is a call, so 
 - **Tables of virtual functions, strings and variables** do not turn. A wrong place there is a wrong place in the source.
 - **A constructor or destructor written outside of its class** is an ordinary function. It is compiled where it stands and
   brings the table and the type information of its class there, also when it is expanded everywhere and LINK drops it.
-  `homm4 order` then says `no user there`. The two creators of battlefields in `combat_window` are an example.
+  `homm4 order` then says `no user there`. The two creators of battlefields in `combat_window` are an example. So for a class with
+  virtual functions the place of the constructor is proven where `homm4 order` and `homm4 data` agree. Tried on three constructors
+  that the debug build does not have (`t_scrollbar_button`, `t_artifact_execution_context`, `t_add_creature_action_context`):
+  written behind the class, each sends two destructors to a wrong place, so all three stand in the class.
 - **A static function** is compiled once compiled code refers to it. So its code stands behind its first user, wherever it is
-  defined, and its address does not tell where that is. Its strings and real numbers do: they are written while the source is
-  read. Of the 52 static functions that have one of their own, and a caller that has one too, 49 are defined above the caller
-  and 3 below it (`army_dialog_base`, `artifact_properties`, `adv_temple`). So do not turn helpers round to stand below their users.
+  defined, and its address does not tell where that is. **It is defined in front of its first user, without a declaration.** All 434
+  static functions in the map of the debug build (106 units) stand where such a definition puts them, several of one user in the order
+  of the text. Strings and real numbers tell more, since they are written while the source is read: of the 52 static
+  functions that have one of their own, and a caller that has one too, 49 have it in front of the caller's, and the program agrees
+  with the definition in front for the other 3 as well (`army_dialog_base`, `artifact_properties`, `adv_temple`). So write no
+  declaration for a static function, unless two call each other. The one known exception is Complete's own: `can_create_army`
+  in `dialog_full_army` is compiled behind functions that were put between its declaration and its definition.
 - **A destructor that the class does not declare** counts as written in the function that first needs it. A static function
   whose code stands in front of it, behind the same user, is defined above that user: `~t_combat_obstacle_placer` behind
   `draw_moat`.
@@ -911,7 +1019,7 @@ All `script_*` units are exact. What decided about their code again and again:
   call lets it be copied in.
 - A callee that stands earlier in the unit and is known not to throw takes exception states away from its callers.
 - Overloads of a virtual function that stand side by side are laid out in reverse order.
-- A static function defined behind its user is compiled behind it.
+- A static function is compiled behind its first user, but [defined in front of it](#what-the-order-of-code-and-data-says).
 - Statics inside of functions lie in `.bss` as [all variables](#what-bss-says) do.
 - The operands of a comparison and the declarations of locals keep the order of the source.
 

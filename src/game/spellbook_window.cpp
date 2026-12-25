@@ -485,7 +485,7 @@ static bool has_spell_items(t_abstract_creature const* creature)
 	if (creature->get_hero() == 0)
 		return false;
 
-	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_count; enum_incr(slot))
+	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_hero_count; enum_incr(slot))
 	{
 		if (creature->get_artifact(slot).has_effect(k_artifact_effect_spell_charges))
 			return true;
@@ -810,7 +810,7 @@ void t_spellbook_window::add_artifacts(t_spell_tester const& tester)
 	if (m_creature->get_hero() == 0)
 		return;
 
-	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_count; enum_incr(slot))
+	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_hero_count; enum_incr(slot))
 		add_artifact(m_creature->get_artifact(slot), slot, -1, tester);
 
 	int i = m_creature->get_backpack_count();

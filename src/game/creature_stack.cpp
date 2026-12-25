@@ -46,7 +46,8 @@ static t_terrain_mastery k_terrain_masteries[] = {
 
 size_t const k_terrain_mastery_count = ELEMENTS_OF(k_terrain_masteries);
 
-// Dead in retail (never called):
+// Dead in retail (never called).
+//
 // Retail bug: the table has a place for each terrain, not for each statistic.
 t_terrain_type get_terrain_type(t_stat_type stat)
 {
@@ -71,7 +72,7 @@ t_terrain_type get_terrain_type(t_stat_type stat)
 t_stat_type get_stat_type(t_terrain_type terrain)
 {
 	DATA(0x00ab0cb8)
-	static t_stat_type s_stats[k_stat_count];
+	static t_stat_type s_stats[k_stat_type_count];
 	DATA(0x00ab0d45)
 	static bool        s_stats_initialized = false;
 
@@ -79,8 +80,8 @@ t_stat_type get_stat_type(t_terrain_type terrain)
 	{
 		int i;
 
-		for (i = 0; i < k_stat_count; i++)
-			s_stats[i] = k_stat_count;
+		for (i = 0; i < k_stat_type_count; i++)
+			s_stats[i] = k_stat_type_count;
 		for (i = 0; i < k_terrain_mastery_count; i++)
 			s_stats[k_terrain_masteries[i].terrain] = k_terrain_masteries[i].stat;
 		s_stats_initialized = true;
@@ -123,7 +124,8 @@ int t_abstract_creature::get_range_effect(int range, bool is_obscured) const
 	return result;
 }
 
-// A reduction divides the defense, but not to less than 1.
+// A reduction divides the defense, but not to less than 1. The factor lies between a twentieth and
+// twenty.
 VA(0x00650e30, 0x94)
 float t_abstract_creature::get_damage_modifier(t_has_defense const& defender, bool ranged, float attack_factor) const
 {
@@ -156,7 +158,7 @@ bool t_abstract_creature::can_cast_spells() const
 		return true;
 	if (get_hero() == 0)
 		return false;
-	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_count; enum_incr(slot))
+	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_hero_count; enum_incr(slot))
 	{
 		if (get_artifact(slot).has_effect(k_artifact_effect_spell_charges))
 			return true;
@@ -233,6 +235,7 @@ void t_creature_stack::read_postplacement(t_adventure_map& map)
 {
 }
 
+// 1200, and 44 more for each cell that it walks in a combat, up to 3000.
 VA(0x00651180, 0x3c)
 int t_creature_stack::get_raw_adventure_movement() const
 {
@@ -848,6 +851,9 @@ float t_creature_stack::ai_value() const
 	return get_experience_value(get_number()) * k_ai_creature_value_modifier * modifier;
 }
 
+// Retail bug: the mixture of alignments in the army counts only if the creature has a bonus to its
+// morale already. So the computer players do not see that a mixed army loses morale. For heroes it
+// always counts (t_hero::ai_value).
 VA(0x00652450, 0x98)
 float t_creature_stack::ai_value(t_creature_array const* army) const
 {
@@ -900,10 +906,11 @@ void t_creature_stack::redistribute_artifacts(t_creature_array& army, t_artifact
 {
 }
 
+// The active spells are not copied. A part of a stack that is under Endurance can get it again.
 VA(0x00652660, 0x1e1)
 void t_creature_stack::copy_bonuses(t_creature_stack const& other)
 {
-	for (int i = 0; i < k_stat_count; i++)
+	for (int i = 0; i < k_stat_type_count; i++)
 		m_bonuses[i] = other.m_bonuses[i];
 	m_temporary_bonuses = other.m_temporary_bonuses;
 	m_timed_bonuses = other.m_timed_bonuses;
@@ -1079,7 +1086,7 @@ bool t_stack_with_backpack::has_terrain_mastery(t_terrain_type terrain) const
 {
 	t_stat_type stat = get_stat_type(terrain);
 
-	if (stat == k_stat_count)
+	if (stat == k_stat_type_count)
 		return false;
 	return m_bonuses[stat] > 0;
 }

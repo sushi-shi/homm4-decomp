@@ -149,18 +149,18 @@ void t_adv_sea_chest::initialize(t_adventure_map& map)
 	}
 }
 
+bool t_adv_sea_chest::write(std::streambuf& stream) const
+{
+	put<t_artifact_type>(stream, m_artifact);
+	put<int>(stream, m_gold);
+	return true;
+}
+
 VA(0x00469850, 0x79)
 bool t_adv_sea_chest::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
 {
 	m_artifact = get<t_artifact_type>(stream);
 	m_gold = get<int>(stream);
-	return true;
-}
-
-bool t_adv_sea_chest::write(std::streambuf& stream) const
-{
-	put<t_artifact_type>(stream, m_artifact);
-	put<int>(stream, m_gold);
 	return true;
 }
 

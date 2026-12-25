@@ -24,9 +24,9 @@
 #include <algorithm>
 #include <map>
 
+#include "abstract_adv_object.h"
 #include "abstract_adventure_map.h"
 #include "abstract_adventure_tile.h"
-#include "adventure_object.h"
 #include "clip_list.h"
 #include "convert_16_bit.h"
 #include "counted_object.h"
@@ -93,7 +93,7 @@ namespace
 {
 	// No team has this number, and nothing is drawn for it. The frame of the game sets it while the
 	// screen belongs to no player.
-	int const k_team_view_nothing = 6;
+	int const k_team_view_nothing = k_max_players;
 
 	class t_map_data_map : public t_counted_object,
 	                       public std::map<t_abstract_adventure_map const*, t_counted_ptr<t_internal_map_data> >
@@ -330,8 +330,9 @@ namespace
 		return player_color_table[color];
 	}
 
-	// An object of a player hides the ground. Under decorative objects, such as trees and
-	// mountains, the ground is a quarter darker.
+	// An object that can have an owner hides the ground, with the color of the owner or
+	// with gray if it has none. Under decorative objects, such as trees and mountains, the
+	// ground is a quarter darker.
 	VA(0x0079f870, 0x1a1)
 	unsigned short get_terrain_color(t_abstract_adventure_map const& adventure_map, t_map_point_2d const& point,
 	                                 t_abstract_adventure_tile const& tile, int team)
@@ -917,7 +918,6 @@ void t_mini_map_renderer::on_adv_object_placed(t_abstract_adventure_map const& a
 		map_data->on_adv_object_placed(object_id);
 }
 
-// Dead in retail (never called).
 void t_mini_map_renderer::on_moving_adv_object(t_abstract_adventure_map const& adventure_map, int object_id)
 {
 	t_internal_map_data* map_data = get_map_data_ptr(adventure_map);

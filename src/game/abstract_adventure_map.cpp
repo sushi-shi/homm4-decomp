@@ -17,13 +17,6 @@
 #include "transitions.h"
 #include "va.h"
 
-// What a new ground changes.
-struct t_abstract_adventure_map::t_apply_height_map_result
-{
-	t_vector_set<t_map_point_2d> points;         // the corners that have another height or another light now
-	std::map<int, int>           height_changes; // of the objects, by their number
-};
-
 DATA(0x00a8d7b0)
 static t_external_string const k_default_map_name("default_map_name.misc");
 
@@ -914,7 +907,6 @@ void t_abstract_adventure_map::on_object_placed(int object_id)
 	stamp_object(object_id);
 }
 
-// Dead in retail (never called).
 void t_abstract_adventure_map::on_object_sunk(int object_id)
 {
 	on_object_placed(object_id);
@@ -1202,12 +1194,12 @@ int t_abstract_adventure_map::compute_height(t_abstract_adv_object const& object
 	if (footprint.are_any_cells_flat())
 	{
 		DATA(0x00a8d770)
-		static std::vector<unsigned char> vertex_is_used;
+		static std::vector<bool> vertex_is_used;
 
 		vertex_is_used.resize((size.row + 1) * (size.column + 1));
-		std::fill(vertex_is_used.begin(), vertex_is_used.end(), static_cast<unsigned char>(0));
+		std::fill(vertex_is_used.begin(), vertex_is_used.end(), false);
 
-		std::vector<unsigned char>::iterator column_vertex = vertex_is_used.begin();
+		std::vector<bool>::iterator column_vertex = vertex_is_used.begin();
 		t_map_point_2d                       cell;
 
 		// The corners stand column by column, size.row + 1 in each. A cell has four of them:
@@ -1217,7 +1209,7 @@ int t_abstract_adventure_map::compute_height(t_abstract_adv_object const& object
 		//     1 ---- size.row + 2
 		for (cell.column = 0; cell.column < size.column; cell.column++)
 		{
-			std::vector<unsigned char>::iterator vertex = column_vertex;
+			std::vector<bool>::iterator vertex = column_vertex;
 
 			for (cell.row = 0; cell.row < size.row; cell.row++)
 			{
@@ -1233,7 +1225,7 @@ int t_abstract_adventure_map::compute_height(t_abstract_adv_object const& object
 			column_vertex += size.row + 1;
 		}
 
-		std::vector<unsigned char>::iterator vertex = vertex_is_used.begin();
+		std::vector<bool>::iterator vertex = vertex_is_used.begin();
 		t_map_point_2d                       vertex_point;
 
 		for (vertex_point.column = point.column; vertex_point.column <= point.column + size.column; vertex_point.column++)

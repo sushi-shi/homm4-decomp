@@ -1238,7 +1238,7 @@ src/game/scenario_info_window.cpp	5	0	-
 src/game/school_of_magic.cpp	16	0	read twice
 src/game/score_computer.cpp	6	0	read twice
 include/game/map_renderer.h	4	0	-
-src/game/map_renderer.cpp	230	0	draw_tile_passability: an assertion of 2002 that costs another function; two lines chosen against the debug build
+src/game/map_renderer.cpp	230	0	draw_tile_passability: two lines chosen against the debug build
 
 # 8: scrollbar_bitmaps to windows_rect
 include/game/scrollbar_bitmaps.h	6	0	-

@@ -43,31 +43,29 @@ void t_adv_whirlpool::activate_trigger(t_army* army, t_adv_map_point const& poin
 {
 	std::vector<t_counted_ptr<t_adv_whirlpool> > whirlpools = m_map->get_whirlpools();
 	std::vector<t_counted_ptr<t_adv_whirlpool> > exits;
+	int                                          index = 0;
 	t_counted_ptr<t_adventure_map>               map = get_map();
 	bool                                         has_space = false;
 	int                                          i;
 
 	for (i = 0; i < whirlpools.size(); i++)
 	{
-		if (this == whirlpools[i].get())
-			continue;
-
-		t_counted_ptr<t_adv_whirlpool> whirlpool = whirlpools[i];
-		t_adv_map_point                space;
-		t_creature_array const&        creatures = army->get_creatures();
-
-		// Those without a free place next to them are used only if all are blocked.
-		if (!whirlpool->find_adjacent_space(space, creatures))
+		if (this != whirlpools[i].get())
 		{
-			if (has_space)
+			t_counted_ptr<t_adv_whirlpool> whirlpool = whirlpools[i];
+			t_adv_map_point                space;
+			bool                           is_open = whirlpool->find_adjacent_space(space, *army);
+
+			// Those without a free place next to them are used only if all are blocked.
+			if (!is_open && has_space)
 				continue;
+			if (is_open && !has_space)
+			{
+				exits.clear();
+				has_space = true;
+			}
+			exits.push_back(whirlpool);
 		}
-		else if (!has_space)
-		{
-			exits.clear();
-			has_space = true;
-		}
-		exits.push_back(whirlpool);
 	}
 	if (exits.empty())
 	{
@@ -75,7 +73,7 @@ void t_adv_whirlpool::activate_trigger(t_army* army, t_adv_map_point const& poin
 		return;
 	}
 
-	int index = random(exits.size());
+	index = random(0, exits.size() - 1);
 
 	teleport_army(*exits[index], army, frame, false, get_text("initial"),
 	              bound_handler(*this, &t_adv_whirlpool::cause_damage_to_army));

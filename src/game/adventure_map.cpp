@@ -285,9 +285,10 @@ namespace
 	}
 
 	void add_artifacts_to_carryover_data(t_creature const& creature, t_artifact_set const& allowed,
-	                                     t_player_color color, t_carryover_data& carryover_data)
+	                                     t_player const& player, t_carryover_data& carryover_data)
 	{
-		int count = creature.get_backpack_count();
+		t_player_color color = player.get_color();
+		int            count = creature.get_backpack_count();
 
 		for (int i = 0; i < count; i++)
 		{
@@ -1925,7 +1926,6 @@ bool t_adventure_map::check_player_passwords(t_network_player_map const* players
 	return true;
 }
 
-// Evidence: the game has a copy of ~t_saved_game_header where the saved combat cannot be read, we call it: 18 tuples are missing.
 VA(0x004d44a0, 0x1732)
 bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, t_network_player_map const* players)
 {
@@ -1949,7 +1949,7 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 	initialize(header.size, header.level_count, header.terrain_random_seed, header.difficulty, header.turn_duration, header.expansion);
 	m_saved_game_version = header.version;
 	set_map_name(header.map_name);
-	set_map_difficulty(static_cast<t_difficulty>(header.map_difficulty));
+	set_map_difficulty(header.map_difficulty);
 	m_difficulty = header.difficulty;
 	set_map_description(header.description);
 	m_is_password_protected = header.is_password_protected;
@@ -6320,8 +6320,6 @@ t_counted_ptr<t_carryover_data> t_adventure_map::build_carry_out_data()
 }
 
 // Takes from all players the heroes and artifacts that go on to the next map of the campaign.
-//
-// Evidence: the game has size() in get_player_count copied, where we call it.
 VA(0x004e5470, 0x405)
 void t_adventure_map::store_carry_out_data()
 {
@@ -6368,7 +6366,7 @@ void t_adventure_map::store_carry_out_data()
 			{
 				t_creature const& creature = *stack.get_creature();
 
-				add_artifacts_to_carryover_data(creature, m_carry_out_artifacts, player.get_color(),
+				add_artifacts_to_carryover_data(creature, m_carry_out_artifacts, player,
 				                                *m_carry_out_data);
 			}
 		}
@@ -6473,8 +6471,8 @@ int t_adventure_map::get_next_human_player() const
 	return number;
 }
 
-// Evidence: 2002 has neither the two flags nor net_send_hold_updates. The game calls size() in get_next_player, which
-// we copy.
+// Evidence: 2002 has neither the guard nor net_send_hold_updates, but one more call behind decrement_victory_timer that
+// left no code. The game calls size() in get_next_player, which we copy.
 VA(0x004e5b00, 0x188)
 void t_adventure_map::process_day_end(t_adventure_frame* frame)
 {

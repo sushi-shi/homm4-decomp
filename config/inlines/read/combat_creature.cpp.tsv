@@ -57,12 +57,12 @@ t_combat_creature::fade_in(const t_combat_action_message &)	fa132d7708a5	equal t
 t_combat_creature::fade_out(const t_combat_action_message &)	70058588446c	equal to 2002
 t_combat_creature::fade_out(t_handler, const t_combat_action_message &)	02ba1bac9034	equal to 2002
 t_combat_creature::flinch(const t_combat_creature &, const t_combat_action_message &)	139dd021677f	equal to 2002
-t_combat_creature::get_adjusted_number(int) const	4810a2ff7a2b	2002 has if (damage > 0) around the two spells alone, with the second test behind it: equal; there Complete returns at once with a copy of the return of its own (96.92). Also equal: the rest inside if (damage > 0), 94.89
+t_combat_creature::get_adjusted_number(int) const	4810a2ff7a2b	tried 25 December 2025: if (damage > 0) around the two spells alone, with the second test behind it, equal to 2002, 96.92 in Complete, which has a copy of the return there; the rest inside if (damage > 0) equal too, 94.89; untried: one result variable with a single return
 t_combat_creature::get_adjusted_speed() const	c3119dc45303	equal to 2002
 t_combat_creature::get_ai_estimated_value(t_spell) const	d61f4bef2ffe	equal to 2002
 t_combat_creature::get_ai_melee_reduction() const	7fed10b7ea9a	equal to 2002
 t_combat_creature::get_ai_melee_value_per_hit() const	a1275f6281e7	equal to 2002
-t_combat_creature::get_ai_move_value(int) const	b5cd7ee0c701	2002 has another formula: by the distances get_damage_increase_ai_value((low + high) * 0.5) times a constant in place of the product with the attacks; 1.0, 2.2 and Complete have ours
+t_combat_creature::get_ai_move_value(int) const	b5cd7ee0c701	untried: the whole formula of 2002 has not been compiled, get_damage_increase_ai_value((low + high) * 0.5) * 0.5 is the first guess by the distances
 t_combat_creature::get_ai_ranged_reduction() const	18639f0b2c92	equal to 2002
 t_combat_creature::get_ai_ranged_value_per_hit() const	0e6d90563d4e	equal to 2002
 t_combat_creature::get_ai_speed_value(int, int) const	8a3b9010e8ff	equal to 2002

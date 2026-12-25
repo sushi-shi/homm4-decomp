@@ -1521,13 +1521,6 @@ t_skill_mastery t_creature_array::get_stealth_level() const
 	return result;
 }
 
-// Evidence: newer than the debug map, so its place is not known. Folded with
-// t_combat_object_base::can_be_attacked.
-bool t_creature_array::select_on_map()
-{
-	return false;
-}
-
 void t_creature_array::set_in_combat(bool in_combat)
 {
 }
@@ -1573,6 +1566,13 @@ void t_creature_array::check_hero_levels(bool show_dialogs)
 				hero->update_class();
 		}
 	}
+}
+
+// Evidence: newer than the debug map. The Mac program has it at this place (0x26be60). Folded
+// with t_combat_object_base::can_be_attacked.
+bool t_creature_array::select_on_map()
+{
+	return false;
 }
 
 // The best places first: who shoots stands behind in the loose formation, the others in front, both

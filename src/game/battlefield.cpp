@@ -5135,8 +5135,7 @@ void t_battlefield::start_animation(t_combat_creature& creature, t_spell spell, 
 	if (animation == 0)
 	{
 		m_spell = 0;
-		if (handler != 0)
-			handler(0);
+		handler(0);
 		return;
 	}
 

@@ -43,9 +43,7 @@ t_ownable_garrisonable_adv_object::t_ownable_garrisonable_adv_object(std::string
 
 	for (i = 0; i < k_garrison_scriptable_event_count; i++)
 	{
-		t_counted_ptr<t_ownable_built_in_event> event = new t_ownable_built_in_event;
-
-		m_built_in_events[i] = event;
+		m_built_in_events[i] = t_counted_ptr<t_ownable_built_in_event>(new t_ownable_built_in_event);
 	}
 }
 
@@ -57,7 +55,9 @@ bool t_ownable_garrisonable_adv_object::is_deleted_by_deletion_marker() const
 VA(0x007d3f60, 0x4b)
 bool t_ownable_garrisonable_adv_object::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 {
-	return read_data_from_map(stream, get<unsigned short>(stream));
+	unsigned short version = get<unsigned short>(stream);
+
+	return read_data_from_map(stream, version);
 }
 
 VA(0x0080b610, 0x1d)
@@ -406,7 +406,9 @@ int t_ownable_garrisonable_adv_object::compute_scouting_range() const
 	int result = t_owned_adv_object::compute_scouting_range();
 	int garrison_range = t_creature_array::compute_scouting_range();
 
-	return garrison_range > result ? garrison_range : result;
+	if (garrison_range > result)
+		return garrison_range;
+	return result;
 }
 
 // Evidence: 97.22%. The registers of `this`, `event` and `map` are exchanged; everything else is equal.
@@ -461,24 +463,25 @@ bool t_ownable_garrisonable_adv_object::process_timed_events(t_adventure_map& ma
 		if (event->is_active_on_day(map.get_day()) && &map.get_current_player() == get_owner()
 		    && event->ownership_test(get_owner()))
 		{
-			if (!new_day && event->has_executed())
-				continue;
-			result = true;
-			event->set_execution_flag();
-			event->execute_effects(map.get_current_player(), get_adventure_frame());
-			get_adventure_frame()->update();
-
-			t_abstract_script_action const& script = event->get_script();
-
-			script.execute(t_script_context_town(&map, this, this, 0, 0, &get_position(), 0));
-			if (map.is_game_over())
-				return false;
-			get_adventure_frame()->update();
-			post_execute_validate(this);
-			if (t_abstract_script_action::pending_removal())
+			if (new_day || !event->has_executed())
 			{
-				t_abstract_script_action::clear_removal();
-				event = new t_ownable_timed_event;
+				result = true;
+				event->set_execution_flag();
+				event->execute_effects(map.get_current_player(), get_adventure_frame());
+				get_adventure_frame()->update();
+
+				t_abstract_script_action const& script = event->get_script();
+
+				script.execute(t_script_context_town(&map, this, this, 0, 0, &get_position(), 0));
+				if (map.is_game_over())
+					return false;
+				get_adventure_frame()->update();
+				post_execute_validate(this);
+				if (t_abstract_script_action::pending_removal())
+				{
+					t_abstract_script_action::clear_removal();
+					event = new t_ownable_timed_event;
+				}
 			}
 		}
 		else if (new_day)
@@ -498,23 +501,23 @@ bool t_ownable_garrisonable_adv_object::process_continuous_events(t_adventure_ma
 	{
 		t_counted_ptr<t_ownable_continuous_event>& event = m_continuous_events[i];
 
-		if (event->get_run_only_during_owners_turn() && &map.get_current_player() != get_owner())
-			continue;
-		if (!event->ownership_test(get_owner()))
-			continue;
-		result = true;
-
-		t_abstract_script_action const& script = event->get_script();
-
-		script.execute(t_script_context_town(&map, this, this, 0, 0, &get_position(), 0));
-		if (map.is_game_over())
-			return false;
-		get_adventure_frame()->update();
-		post_execute_validate(this);
-		if (t_abstract_script_action::pending_removal())
+		if ((!event->get_run_only_during_owners_turn() || &map.get_current_player() == get_owner())
+		    && event->ownership_test(get_owner()))
 		{
-			t_abstract_script_action::clear_removal();
-			event = new t_ownable_continuous_event;
+			result = true;
+
+			t_abstract_script_action const& script = event->get_script();
+
+			script.execute(t_script_context_town(&map, this, this, 0, 0, &get_position(), 0));
+			if (map.is_game_over())
+				return false;
+			get_adventure_frame()->update();
+			post_execute_validate(this);
+			if (t_abstract_script_action::pending_removal())
+			{
+				t_abstract_script_action::clear_removal();
+				event = new t_ownable_continuous_event;
+			}
 		}
 	}
 	return result;
@@ -531,25 +534,24 @@ bool t_ownable_garrisonable_adv_object::process_triggerable_events(t_adventure_m
 	{
 		t_counted_ptr<t_ownable_triggerable_event>& event = m_triggerable_events[i];
 
-		if (string_insensitive_compare(event->get_name(), name) != 0)
-			continue;
-		if (!event->ownership_test(get_owner()))
-			continue;
-		result = true;
-		event->execute_effects(map.get_current_player(), get_adventure_frame());
-		get_adventure_frame()->update();
-
-		t_abstract_script_action const& script = event->get_script();
-
-		script.execute(t_script_context_town(&map, this, this, 0, 0, &get_position(), 0));
-		if (map.is_game_over())
-			return false;
-		get_adventure_frame()->update();
-		post_execute_validate(this);
-		if (t_abstract_script_action::pending_removal())
+		if (string_insensitive_compare(event->get_name(), name) == 0 && event->ownership_test(get_owner()))
 		{
-			t_abstract_script_action::clear_removal();
-			event = new t_ownable_triggerable_event;
+			result = true;
+			event->execute_effects(map.get_current_player(), get_adventure_frame());
+			get_adventure_frame()->update();
+
+			t_abstract_script_action const& script = event->get_script();
+
+			script.execute(t_script_context_town(&map, this, this, 0, 0, &get_position(), 0));
+			if (map.is_game_over())
+				return false;
+			get_adventure_frame()->update();
+			post_execute_validate(this);
+			if (t_abstract_script_action::pending_removal())
+			{
+				t_abstract_script_action::clear_removal();
+				event = new t_ownable_triggerable_event;
+			}
 		}
 	}
 	return result;
@@ -580,7 +582,7 @@ t_ownable_garrisonable_adv_object* t_ownable_garrisonable_adv_object::get_ownabl
 VA(0x007d6140, 0x79)
 bool t_ownable_garrisonable_adv_object::get_virtual_position(t_adv_map_point& result) const
 {
-	if (find_adjacent_space(result, get_garrison(), 0))
+	if (find_adjacent_space(result, get_garrison()))
 	{
 		result.on_bridge = false;
 		return true;
@@ -629,21 +631,22 @@ void t_ownable_garrisonable_adv_object::run_garrison_dialog(t_army* army)
 
 	if (army == 0)
 	{
-		if (m_can_remove_garrison)
+		assert(get_map()->get_current_player_number() == get_owner_number());
+		if (can_remove_garrison())
 			message = get_text("view_garrison");
 		else
 			message = get_text("view_garrison_no_remove");
 	}
 	else if (army->get_owner_number() == get_owner_number())
 	{
-		if (m_can_remove_garrison)
+		if (can_remove_garrison())
 			message = get_text("visit_garrison");
 		else
 			message = get_text("visit_garrison_no_remove");
 	}
 	else
 	{
-		if (m_can_remove_garrison)
+		if (can_remove_garrison())
 			message = get_text("visit_garrison_ally");
 		else
 			message = get_text("visit_garrison_no_remove_ally");
@@ -665,21 +668,34 @@ void t_ownable_garrisonable_adv_object::run_garrison_dialog(t_army* army)
 VA(0x007d67d0, 0x25b)
 void t_ownable_garrisonable_adv_object::place_gravestone()
 {
+	assert(!empty());
+
 	t_adventure_map*      map = get_map();
 	t_counted_ptr<t_army> army = new t_army(this);
 
 	army->set_owner(get_owner_number());
 
+	bool            found = false;
 	t_adv_map_point position;
 	t_adv_map_point point;
 
 	if (get_trigger_cell(point) && map->is_open(point, *army))
+	{
 		position = point;
-	else if (find_adjacent_space(point, *army, 0))
+		found = true;
+	}
+	if (!found && find_adjacent_space(point, *army))
+	{
 		position = point;
-	else if (find_nearby_space(point, *army))
+		found = true;
+	}
+	if (!found && find_nearby_space(point, *army))
+	{
 		position = point;
-	else
+		found = true;
+	}
+	assert(found);
+	if (!found)
 		position = get_position();
 	army->place(*map, position);
 }

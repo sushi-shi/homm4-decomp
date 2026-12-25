@@ -2,7 +2,6 @@
 name	hash	by	note
 compute_overall_distance(const t_adventure_path &, int)	449e65142111	names3	read beside 2002, nothing lost
 t_army_mover::activate_trigger()	37cc110cd6cd	names3	2002 begins with an assert of a bool or a member below 0x80: m_has_trigger
-t_army_mover::cancel_move()	21dabd9b3f3e	names3	read beside 2002, nothing lost
 t_army_mover::do_hidden_move()	626fdbd62c3a	names3	the same calls as 2002, but one local more is near here
 t_army_mover::do_movement()	372fc1085fce	names3	2002: get_frame came later; the test of the distances is 5 bytes shorter there
 t_army_mover::end_move()	406e5cb641c5	names3	reset_pathfinder and clear_enemy_attack came after 2002
@@ -15,7 +14,6 @@ t_army_mover::is_done() const	b67f45241bf8	names3	read beside 2002, nothing lost
 t_army_mover::is_multiple_turn_move() const	6a0a5ef12c1b	names3	read beside 2002, nothing lost
 t_army_mover::mark_eluded_armies()	73b538c8abee	names3	the same calls but one: 2002 has a call on the result of get_stealth_level or the point; not found
 t_army_mover::mark_eluded_army(const t_army &)	84ac33eb2536	names3	the owner and the difficulty of the game came after 2002
-t_army_mover::on_end()	c5a7948ed8a1	names3	read beside 2002, nothing lost
 t_army_mover::on_idle()	23ff548b9e6f	names3	read beside 2002, nothing lost
 t_army_mover::on_starting_new_square()	b4f911769096	names3	read beside 2002, nothing lost
 t_army_mover::pause()	5703bc78f271	names3	read beside 2002, nothing lost
@@ -27,7 +25,6 @@ t_army_mover::t_army_mover()	b4f911769096	names3	as 2002 but for m_window, which
 t_army_mover::t_army_mover(t_adventure_map_window *, t_army *, bool, const t_adventure_path_finder *)	5b7875878a37	names3	as 2002 but for m_window, which is a counted pointer since
 t_army_mover::trigger_event()	5fe7ec3d9aa8	names3	read beside 2002, nothing lost
 t_army_mover::unpause()	d9b586d40caa	names3	read beside 2002, nothing lost
-t_army_mover::~t_army_mover()	b4f911769096	names3	read beside 2002, nothing lost
 t_enemy_army_attack::activate_trigger()	ab86ad0bee27	names3	the angle is a local in 2002; get_frame came later
 t_enemy_army_attack::on_end()	4c6550963fcc	names3	is_graveyard and clear_enemy_attack came after 2002
 t_enemy_army_attack::t_enemy_army_attack(t_adventure_map_window *, t_army *, t_army *)	66a80c182b89	names3	read beside 2002, nothing lost

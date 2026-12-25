@@ -22,8 +22,10 @@ t_stationary_combat_object::t_stationary_combat_object(t_battlefield& battlefiel
 {
 	m_model = cache.get();
 	m_model_name = cache.get_name();
+	assert(m_model->get_segments().size() == 1);
 	m_segment = m_model->get_segments().front();
 	m_frame = 0;
+	assert(m_segment != 0);
 	if (m_segment->get_frame_count() > 1)
 	{
 		set_delay(m_segment->get_ticks_per_frame());

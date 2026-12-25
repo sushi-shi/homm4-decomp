@@ -2,7 +2,6 @@
 name	hash	by	note
 t_linkage_data::get_link_alignment(t_adventure_map &, int) const	fde450593cc1	h4-inline	read beside 2002, nothing lost
 t_linkage_data::link_alignment_to_town_type(t_link_alignment)	66b768de99a3	h4-inline	read beside 2002, nothing lost
-t_linkage_data::read_from_map(std::streambuf &)	5ae51ab69cad	h4-inline	read beside 2002, nothing lost
 t_linkage_data::reset()	dc1a93b7c6a6	h4-inline	read beside 2002, nothing lost
 t_linkage_data::t_linkage_data(bool)	b4df48e8089c	h4-inline	read beside 2002, nothing lost
 t_linkage_data::town_type_to_link_alignment(t_town_type)	19023047eb3f	h4-inline	read beside 2002, nothing lost

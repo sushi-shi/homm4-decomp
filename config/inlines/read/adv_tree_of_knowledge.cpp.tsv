@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	by	note
-t_adv_tree_of_knowledge::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	b3bb1cddb225	names2	-2 four times: Complete's later argument of ok_dialog; exact since random(0, 1)
+t_adv_tree_of_knowledge::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	b3bb1cddb225	names2	-2 four times: Complete's later argument of ok_dialog
 t_adv_tree_of_knowledge::get_version() const	e8bbd2f875d0	names2	read beside 2002, nothing lost
 t_adv_tree_of_knowledge::initialize(t_adventure_map &)	a728657aee20	names2	read beside 2002, nothing lost
 t_adv_tree_of_knowledge::read(std::streambuf &, const t_qualified_adv_object_type &, int)	c919ed0574b2	names2	read beside 2002, nothing lost

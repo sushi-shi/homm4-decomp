@@ -13,8 +13,8 @@
 #include "adventure_event_playback_base.h"
 // Nothing here names a sound.
 //
-// Evidence: in adv_abandoned_mine the destructor of t_sound_cache stands in front of the functions of
-// t_window, so sound_cache.h was read in front of window.h.
+// Evidence: in adv_abandoned_mine the destructor of t_sound_cache stands in front of the functions
+// of t_window, so sound_cache.h was read in front of window.h.
 #include "adventure_sounds.h"
 #include "bitmap_cursor.h"
 #include "bitmap_group.h"
@@ -86,8 +86,8 @@ enum t_game_over_result
 
 // What the game shows when it is won or lost.
 //
-// Evidence: adventure_ai has the destructor of its first member in front of the pointers to armies of
-// t_adventure_frame, so the class stands in front of the frame.
+// Evidence: adventure_ai has the destructor of its first member in front of the pointers to armies
+// of t_adventure_frame, so the class stands in front of the frame.
 class t_win_lose_window : public t_window
 {
 public:

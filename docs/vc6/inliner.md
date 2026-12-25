@@ -70,68 +70,21 @@ An example on each side in adventure_map: a cost of 173 was copied, 178 was a ca
 
 ### The same code at another cost
 
-These pairs have the same release code and the same debug code, and still move the budget. They explain a few tuples too many
-or too few when every call agrees with the debug build. Choose the form that the rest of the file uses; none of them is a
+Two texts can have the same release code and the same debug code and still move the budget: `if (x)` and `if (x != 0)`, `a && b` and
+two nested `if`s, a pair of braces, a `const`. They explain a few tuples too many or too few when every call agrees with the debug
+build. [Source that leaves no code and still costs](invisible-cost.md) lists the forms with their cost, what the debug build would
+show, and in how many functions each one is ruled out or needed. Choose the form that the rest of the file uses; none of them is a
 reason to write what nobody would write.
 
-| Form | Cost | Other form | Cost |
-|---|---:|---|---:|
-| `if (x)`, for a number or a pointer; `!x` | 27 | `if (x != 0)`; `x == 0` | 29 |
-| `if (b)`, for a `bool` | 27 | `if (b != false)`, `if (b == false)` | 30 |
-| `if (a && b)` | 35 | `if (a) if (b)` | 40 |
-| `x += 2` | 24 | `x = x + 2` | 27 |
-| `if (x != 0) return 1; return 0;` | 28 | the same with `else { return 0; }` and braces | 36 |
-| `else if` | 0 | `else { if ... }` | +2 |
-| a last `case` without `break` | 0 | with `break` | +1 |
-| no `default` | 0 | `default: break;` | +3 |
-| `int i; for (i = 0; ...)` | 0 | `for (int i = 0; ...)` | +3 |
-| `a.set(d = n)` | 0 | `d = n; a.set(d)` | +3 |
-| `bool b = f() == 0` | 0 | `bool b = !f()` | +1 |
-| `P& q = *p` | 0 | `P const& q = *p` | +2 |
-| `int a` | 0 | `int const a` | +2 |
-| a parameter `int a` | 0 | `int const a` | +1 for each use |
-| `x * 700` | 0 | `x * 7 * 100` | +2 |
-| nothing | 0 | `a;` as a statement | +3 |
-| nothing | 0 | `(void)a;` | +5 |
-| end of a `void` function | 0 | with `return;` | +1 |
-| a pointer or an object as it is | 0 | handed on as its base class: `map.get(point_3d)` for a `t_map_point_2d const&` | +3 |
-| a member of the object's own class | 0 | a member that a base class has, at any depth | +2 |
-| a function that returns nothing | 0 | one whose result nobody takes | +1 |
-| `int f()` | 0 | `int const f()` | +1 for each call |
-| `f(b)`; `r = f()` | 0 | `f((bool)b)`; `r = t_rect(f())`, a cast to the type that it has | +1 |
-| `x.n++` | 0 | `x.n = x.n + 1` | +5 |
-| `t_rect r;` | 0 | `t_rect r = t_rect();` | -4 |
+"One pair of braces would fit" can always be read as "one `assert` would fit", for both cost 2, and the assert is the likelier one:
+the game has hundreds, and `create_buttons` 0x0083eeb0 was solved by one. In the debug build an assert is a call of `__assert`, so
+a function that agrees with it there lacks none that the 1.x versions had; what an add-on brought it cannot show. Then look at the
+types: `mark_gate` 0x00577b00 has to cost 175 or more so that its two callers call it. It costs 174 with a `t_map_point_2d` for the cell
+and 177 with a `t_map_point_3d`, and both have the same release code and the same distances between the calls of the debug build.
+An assert is ruled out there: the release of July 2002 (Simplified Chinese 1.1) calls it too, and the debug build of October has none.
 
-What a macro leaves costs too, although it makes no code (compiled with SP5's first pass). So "one pair of braces would fit" can
-always be read as "one `assert` would fit", and the assert is the likelier one: the game has hundreds, and `create_buttons`
-0x0083eeb0 was solved by one. In the debug build an assert is a call of `__assert`, so a function that agrees with it there
-lacks none that the 1.x versions had; what an add-on brought it cannot show. Then look at the types first: `mark_gate` 0x00577b00 has to cost 175 or more so
-that its two callers call it. It costs 174 with a `t_map_point_2d` for the cell and 177 with a `t_map_point_3d`, and both have
-the same release code and the same distances between the calls of the debug build. An assert is ruled out: the release of July
-2002 (Simplified Chinese 1.1) calls it too, and the debug build of October has none there.
-
-| Form | Cost |
-|---|---:|
-| a pair of braces round a statement or as the body of an `if` or a loop | +2 |
-| an `assert`, which is `((void)0);` in the game; `{}` as a statement | +2 |
-| a second semicolon, a local without a value | 0 |
-| `(void)x;` | +5 |
-| `do { ... } while (0)`, `if (true) { ... }` | +9 |
-| `if (0) f(x);` | +14 |
-
-Braces round single statements were no habit of the team that our text has lost. With them round every single statement 34 of 1,590
-exact functions would lose a call or a copy, with them only round the arms of an `if` with `else` 7 of 221, among them the reading
-functions `t_hero::read`, `t_hero::write`, `t_creature_array::read_version` and that of the map header.
-
-For a loop whose body is one statement the traces of 563 units say more. When that statement is an `if` or another loop, nine
-exact functions need the braces and two cannot have them. When it is a simple one, none needs them and nine cannot have them,
-among them `t_battlefield::initialize` 0x00561150 (95.90 with them, compiled with both compilers). A closing `return;` was no
-habit either: of 210 exact functions that return nothing and take an object with a destructor by value, 50 would have other calls.
-
-`++i`, `i++` and `i += 1` cost the same, and so do two variables in one declaration or in two, and a value in the
-declaration or in a statement behind it. The declaration of a class does not count either: `struct` or `class`, who may use a
-member, a copy constructor of its own, members that stand in a base class, in a structure or in a union, `mutable`, a `const` member function, `throw()`; nor
-does a `const` parameter, a local type, or `p->f()`, `(*p).f()` and `p.get()->f()`.
+The declaration of a class does not count: `struct` or `class`, who may use a member, a copy constructor of its own, members in a
+structure or in a union, `mutable`, `throw()`; nor does a local type.
 
 Code that a constant switches off (`if (false)`, or a condition that is false only when its function is copied) costs as much as
 other code and leaves no instruction. It can still be seen: an object with a destructor in it leaves a state without an action
@@ -148,7 +101,8 @@ Three signs name such a block when nothing calls for it in the code. `t_adventur
 - **The debug build has calls there that the release lacks**, four behind the first `m_log.flush()` and one behind the second.
 
 The exception table then says what is in the block: here no state without an action, so no object with a destructor. A trial with
-four and one calls of a member function under `if (false)` is exact with both compilers. What the calls are is not known.
+four and one calls of a member function under `if (false)` is exact with both compilers. Functions that are empty in the release are out: five
+copies take shares of the budget, and no cost from 0 to 48 beside them gives the calls of the original. What the calls are is not known.
 
 ## Calls that are never replaced
 

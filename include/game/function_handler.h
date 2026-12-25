@@ -1,7 +1,7 @@
 // Handlers that call an ordinary function.
 //
-// Evidence: in adventure_frame, the only unit that uses them, function_handler stands behind the
-// conversion of t_external_string: they were read behind external_string.h and not with handler.h.
+// Evidence: in adventure_frame function_handler stands behind the conversion of t_external_string: it
+// was read behind external_string.h and not with handler.h.
 #ifndef FUNCTION_HANDLER_H
 #define FUNCTION_HANDLER_H
 

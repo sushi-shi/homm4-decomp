@@ -32,10 +32,11 @@
 
 #include <iostream>
 
+DATA(0x00ab8060)
+static t_button_cache k_frame("button.frame_44");
+
 namespace
 {
-DATA(0x00ab8060)
-t_button_cache k_frame("button.frame_44");
 DATA(0x00ab8070)
 t_bitmap_group_cache k_bitmaps("dialog.booty");
 

@@ -6,8 +6,8 @@
 #include <assert.h>
 #include <fstream>
 #include <stdio.h>
-// The network messages of the debug build are written through a strstreambuf. The game does not use it
-// any more, but the place of the constructor of streambuf shows that it still reads the header.
+// The network messages of the debug build are written through a strstreambuf. The game does not use
+// it any more, but the place of the constructor of streambuf shows that it still reads the header.
 #include <strstream>
 
 #include "adventure_ai.h"
@@ -111,8 +111,8 @@
 #include "scrollbar.h"
 // Nothing here names a shroud remover.
 //
-// Evidence: bitset::set and test of the players stand where a function that is no template calls them
-// directly, as this header does; here every use goes through operator[].
+// Evidence: bitset::set and test of the players stand where a function that is no template calls
+// them directly, as this header does; here every use goes through operator[].
 #include "shroud_removers.h"
 #include "simple_dialog.h"
 #include "skill_choice_dialog.h"
@@ -439,7 +439,8 @@ void t_win_lose_window::end(t_window* window)
 	cancel();
 }
 
-// Dead in retail (never used): nothing names it, and what it was for is not known. The name is ours.
+// Dead in retail (never used): nothing names it, and what it was for is not
+// known. The name is ours.
 //
 // Evidence: it stands in .data directly in front of bink_info_array. It came with the first add-on;
 // the debug build and version 1 do not have it, and no version reads it.

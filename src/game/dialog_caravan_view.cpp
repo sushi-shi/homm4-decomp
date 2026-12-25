@@ -237,7 +237,7 @@ void t_dialog_caravan_view::add_caravans_for_town(t_town* town, int excluded_pla
 	{
 		if ((*caravan)->get_owner_number() != excluded_player)
 			m_caravans.push_back((*caravan).get());
-		++caravan;
+		caravan++;
 	}
 }
 
@@ -284,7 +284,7 @@ void t_dialog_caravan_view::update_visible(int index)
 		return;
 
 	t_caravan const* caravan = m_caravans[number];
-	int              owner_number = caravan->get_owner_number(); // not used
+	int              owner_number = caravan->get_owner_number(); // Dead in retail (never read)
 	t_player*        owner = caravan->get_owner();
 	t_bitmap_layer*  layer = m_banners->find(k_player_color_keyword[owner->get_color()]);
 

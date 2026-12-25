@@ -10,8 +10,6 @@ public:
 	t_library(std::string const& model_name);
 
 	virtual float ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const;
-
-protected:
 	virtual float ai_value_to_hero(t_hero const* hero, t_creature_array const* army) const;
 };
 

@@ -137,6 +137,7 @@ public:
 	{
 		m_drag_validate_handler = handler;
 	}
+	bool is_slot_highlighted(int slot);
 	void set_highlight(int slot, bool highlighted);
 	void set_select_handler(t_handler_2<t_creature_array_window*, int> handler)
 	{
@@ -150,9 +151,9 @@ public:
 	void toggle_highlight(int slot);
 	void update(bool dragging);
 
+protected:
 	virtual void on_close();
 
-protected:
 	// A bar with a border.
 	struct t_bar_graph
 	{

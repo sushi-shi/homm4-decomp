@@ -365,7 +365,7 @@ double t_summon_phantom::get_cancel_weight(t_combat_creature const& target) cons
 	if (!spellcasting_is_worthwhile(m_battlefield, m_caster->get_controller()))
 		return 0.0;
 	if (target.belongs_to_defender() == m_caster->get_controller())
-		return -value;
+		value = -value;
 	return value;
 }
 

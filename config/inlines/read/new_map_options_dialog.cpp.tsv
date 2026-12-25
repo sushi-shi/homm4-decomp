@@ -1,0 +1,24 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+-::t_compare_setups::operator()(const t_player_setup &, const t_player_setup &) const	d8eb32abf6c7	leaf5	read with the distances of 2002; what differs and could be read from them is in the source
+-::t_compare_setups::t_compare_setups(const t_map_header &)	f25ac12ea57e	leaf5	read with the distances of 2002; what differs and could be read from them is in the source
+create_color_button(t_screen_point, t_window *, std::string, t_cached_ptr<t_bitmap_group>, t_color_button_images *)	0557ace9f3ad	leaf5	read with the distances of 2002; what differs and could be read from them is in the source
+get_first_color(const t_map_header &, int)	76f9e3333ce9	leaf5	read with the distances of 2002; what differs and could be read from them is in the source
+has_human_members(const t_map_header &, int)	9275e246d195	leaf5	read with the distances of 2002; what differs and could be read from them is in the source
+t_new_map_options_dialog::begin(t_button *)	c7daa717d9bc	leaf5	read with the distances of 2002; what differs and could be read from them is in the source
+t_new_map_options_dialog::cancel(t_button *)	313bb20a90ea	leaf5	read with the distances of 2002; what differs and could be read from them is in the source
+t_new_map_options_dialog::change_alignment(t_button *, int, int)	6ffa73de5d34	leaf5	read with the distances of 2002; what differs and could be read from them is in the source
+t_new_map_options_dialog::change_color(t_button *, int, int)	42b2ff550a29	leaf5	read with the distances of 2002; what differs and could be read from them is in the source
+t_new_map_options_dialog::create_controls()	e83da465f89c	leaf5	read with the distances of 2002; what differs and could be read from them is in the source
+t_new_map_options_dialog::find_location(const std::string &) const	7969ebbdac3c	leaf5	read with the distances of 2002; what differs and could be read from them is in the source
+t_new_map_options_dialog::get_turn_duration() const	48868f382da9	leaf5	read with the distances of 2002; what differs and could be read from them is in the source
+t_new_map_options_dialog::guard_clicked(t_button *)	3c5d53b67728	leaf5	read with the distances of 2002; what differs and could be read from them is in the source
+t_new_map_options_dialog::human_checkbox_click(t_button *, int)	81168026c717	leaf5	read with the distances of 2002; what differs and could be read from them is in the source
+t_new_map_options_dialog::options_decrease_difficulty(t_button *)	f55d0f9c820f	leaf5	read with the distances of 2002; what differs and could be read from them is in the source
+t_new_map_options_dialog::options_increase_difficulty(t_button *)	9bac6c0cafe6	leaf5	read with the distances of 2002; what differs and could be read from them is in the source
+t_new_map_options_dialog::set_alignment(int, t_town_type)	4b9cd75f6095	leaf5	read with the distances of 2002; what differs and could be read from them is in the source
+t_new_map_options_dialog::set_color(int, t_player_color)	a0c799d09b55	leaf5	read with the distances of 2002; what differs and could be read from them is in the source
+t_new_map_options_dialog::set_controls()	e1a2a528607a	leaf5	read with the distances of 2002; what differs and could be read from them is in the source
+t_new_map_options_dialog::set_difficulty(t_difficulty)	cede90dfcc33	leaf5	read with the distances of 2002; what differs and could be read from them is in the source
+t_new_map_options_dialog::set_human(int, bool)	eeaf3214eb20	leaf5	read with the distances of 2002; what differs and could be read from them is in the source
+t_new_map_options_dialog::t_new_map_options_dialog(t_window *, const t_map_header &)	e3053950c157	leaf5	read with the distances of 2002; what differs and could be read from them is in the source

@@ -17,6 +17,8 @@
 #include "spell_properties.h"
 #include "va.h"
 
+#include <assert.h>
+
 VA(0x00738fd0, 0x79d)
 void t_hero_keyword_replacer::add_hero(t_hero const* hero)
 {
@@ -54,7 +56,12 @@ void t_hero_keyword_replacer::add_creatures(t_creature_array const& army, bool a
 		if (creature != 0)
 			add_creature(creature->get_number(), creature->get_creature_type(), approximate);
 		else
-			add_hero_to_creature_list(army[i].get_hero()->get_name(false, -1));
+		{
+			t_hero const* hero = army[i].get_hero();
+
+			assert(hero != 0);
+			add_hero_to_creature_list(hero->get_name(false, -1));
+		}
 	}
 }
 

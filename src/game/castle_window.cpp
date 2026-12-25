@@ -183,9 +183,10 @@ void t_castle_window::material_update()
 
 	for (i = 0; i < k_material_count; i++)
 	{
-		if (m_material_texts[i] != 0)
-			m_material_texts[i]->set_text(
-				abbreviate_number(funds[i], *m_material_texts[i]->get_font(), m_material_texts[i]->get_width()));
+		if (m_material_texts[i] == 0)
+			continue;
+		m_material_texts[i]->set_text(
+			abbreviate_number(funds[i], *m_material_texts[i]->get_font(), m_material_texts[i]->get_width()));
 	}
 	m_town_window->update_materials();
 }

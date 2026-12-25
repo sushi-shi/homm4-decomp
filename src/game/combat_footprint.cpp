@@ -92,7 +92,7 @@ bool t_combat_footprint::overlaps(t_map_point_2d const& position, t_combat_footp
 	rect.bottom_right.column = other_size - position.column;
 	if (rect.bottom_right.column > size)
 		rect.bottom_right.column = size;
-	if (rect.right() <= rect.left())
+	if (rect.bottom_right.column <= rect.top_left.column)
 		return false;
 	rect.top_left.row = -position.row;
 	if (rect.top_left.row < 0)

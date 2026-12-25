@@ -32,7 +32,6 @@
 extern t_external_string const k_hotkey_buy;
 extern t_button_cache const    k_learn_button;
 
-static int const k_maximum_primary_skills = 5;
 static int const k_price = 2000;
 
 DATA(0x00ac3ba8)
@@ -126,7 +125,7 @@ t_skill t_seminary_window::get_learnable_skill(t_hero& hero, t_skill skill)
 	t_skill_type primary_skill = get_primary_skill(skill.type);
 
 	if (hero.get_skill(primary_skill) == k_mastery_none
-	    && hero.get_primary_skill_count() == k_maximum_primary_skills)
+	    && hero.get_primary_skill_count() == k_primary_skill_limit)
 		return skill;
 	while (!hero.can_learn(skill) && hero.get_skill(skill.type) < skill.mastery)
 	{
@@ -360,7 +359,7 @@ void t_seminary_window::set_text()
 			enable_learn(false);
 		}
 		else if (m_hero->get_skill(get_primary_skill(skill.type)) == k_mastery_none
-		         && m_hero->get_primary_skill_count() == k_maximum_primary_skills)
+		         && m_hero->get_primary_skill_count() == k_primary_skill_limit)
 		{
 			text = m_object->get_text("university_brain_full");
 			enable_learn(false);

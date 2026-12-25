@@ -191,31 +191,30 @@ void t_shared_ptr<t_type>::add_link(t_shared_ptr_base const& other) const
 template <class t_type>
 void t_shared_ptr<t_type>::assign(t_type* ptr, t_shared_ptr_base const& other)
 {
-	if (this != &other)
+	if (this == &other)
+		return;
+	if (get() == 0)
 	{
-		if (get() == 0)
+		set(ptr);
+		add_link(other);
+	}
+	else
+	{
+		bool    is_last = false;
+		t_type* old_ptr;
+
+		if (m_next != this)
 		{
-			set(ptr);
-			add_link(other);
+			m_previous->m_next = m_next;
+			m_next->m_previous = m_previous;
 		}
 		else
-		{
-			bool    is_last = false;
-			t_type* old_ptr;
-
-			if (m_next != this)
-			{
-				m_previous->m_next = m_next;
-				m_next->m_previous = m_previous;
-			}
-			else
-				is_last = true;
-			old_ptr = get();
-			set(ptr);
-			add_link(other);
-			if (is_last)
-				delete old_ptr;
-		}
+			is_last = true;
+		old_ptr = get();
+		set(ptr);
+		add_link(other);
+		if (is_last)
+			delete old_ptr;
 	}
 }
 

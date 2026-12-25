@@ -15,7 +15,7 @@ unsigned long const k_minimum_free_list_size = 2000 * 1024;
 
 // How many bytes the unused objects may keep.
 DATA(0x00aa5ac0)
-unsigned long g_maximum_size = get_total_physical_memory() / 8 < k_minimum_free_list_size
+static unsigned long g_maximum_size = get_total_physical_memory() / 8 < k_minimum_free_list_size
 	? k_minimum_free_list_size
 	: get_total_physical_memory() / 8;
 

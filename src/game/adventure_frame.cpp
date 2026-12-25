@@ -73,6 +73,7 @@
 #include "main_menu.h"
 #include "memory_manager.h"
 #include "memory_window.h"
+#include "menu_commands.h"
 #include "mini_map_window.h"
 #include "mouse_event.h"
 #include "music.h"
@@ -122,19 +123,6 @@
 #include <iostream>
 
 #include "va.h"
-
-// The menu items that are no cheats.
-enum t_menu_item
-{
-	k_menu_quit = 0x69,
-	k_menu_load_game = 0x8060,
-	k_menu_save_game,
-	k_menu_hide_animations = 0x807c,
-	k_menu_show_animations,
-	k_menu_new_scenario = 0x8081,
-	k_menu_dump_map = 0x8083,
-	k_menu_verify_strings
-};
 
 struct t_creature_cheat
 {
@@ -398,7 +386,7 @@ public:
 
 	void cancel(); // by a key or by the mouse
 	void end(t_window* window);
-	t_screen_point const& get_bink_pos() const
+	t_screen_point const& get_bink_pos()
 	{
 		return m_origin;
 	}
@@ -1334,7 +1322,7 @@ void t_adventure_frame::create_buttons()
 		m_hourglass_window = new t_animated_window(m_hourglass, position, 100, m_right_window);
 		m_hourglass_window->set_visible(false);
 		m_hourglass_window->enable_animation(false);
-		m_hourglass_window->set_range(0, m_hourglass->get_frame_count(), false);
+		m_hourglass_window->set_range(0, m_hourglass->size(), false);
 		m_hourglass_window->set_end_handler(bound_handler(*this, &t_adventure_frame::end_turn_animation_finished));
 	}
 }
@@ -2274,7 +2262,8 @@ void t_adventure_frame::start_human_turn()
 		refresh_path();
 		if (m_map->get_day() != 0 && m_map->get_day() % 28 == 0)
 		{
-			std::string text = replace_keywords(k_text_new_month, "%creature", get_traits(m_map->get_month_creature()).name);
+			std::string text
+				= replace_keywords(k_text_new_month, "%creature", get_traits(m_map->get_previous_month_creature()).name);
 
 			ok_dialog(text, true, k_text_new_month_title);
 		}
@@ -3141,7 +3130,7 @@ static void execute_learn_skill_cheat(std::pair<t_army*, t_hero*> army_and_hero,
 // Evidence: the debug map has the name; every caller has it inline, so the linker dropped its own copy.
 static bool possible_skill_cheat(t_hero* hero, t_skill_type primary_skill)
 {
-	if (hero->get_skill(primary_skill) == k_mastery_none && hero->get_primary_skill_count() >= 5)
+	if (hero->get_skill(primary_skill) == k_mastery_none && hero->get_primary_skill_count() >= k_primary_skill_limit)
 		return false;
 	for (t_skill_type skill = t_skill_type(0); skill < k_skill_type_count; enum_incr(skill))
 	{
@@ -3720,7 +3709,7 @@ bool t_adventure_frame::menu_click(int item)
 	case k_menu_save_game:
 		save_game();
 		return true;
-	case k_menu_new_scenario:
+	case k_menu_new_game:
 		new_scenario();
 		return true;
 	}
@@ -3746,11 +3735,11 @@ bool t_adventure_frame::menu_click(int item)
 			m_map->add_free_materials();
 			update_funds();
 			return true;
-		case k_menu_hide_animations:
+		case k_menu_suspend_animation:
 			set_show_adventure_animations(false);
 			m_map_window->enable_animation(false);
 			return true;
-		case k_menu_show_animations:
+		case k_menu_resume_animation:
 			set_show_adventure_animations(true);
 			m_map_window->enable_animation(true);
 			return true;
@@ -3773,8 +3762,8 @@ bool t_adventure_frame::menu_click(int item)
 					set_team_view();
 				else
 					set_team_view(-1);
+				reset_pathfinder();
 			}
-			reset_pathfinder();
 			check_menu_item(k_cheat_shroud_fow, get_enable_shroud());
 			return true;
 		case k_cheat_win_scenario:
@@ -3786,10 +3775,10 @@ bool t_adventure_frame::menu_click(int item)
 			          true);
 			return true;
 		}
-		case k_menu_dump_map:
+		case k_menu_dump_entire_map_image:
 			dump_entire_map_image(*m_map, m_map_window->get_view_level());
 			return true;
-		case k_menu_verify_strings:
+		case k_menu_verify_external_strings:
 			verify_external_strings();
 			return true;
 		// Dead in retail (never used): the menu of the released game has other texts for these.

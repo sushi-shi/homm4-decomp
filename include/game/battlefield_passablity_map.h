@@ -9,6 +9,8 @@
 #include "counted_object.h"
 #include "isometric_map.h"
 
+class t_progress_handler;
+
 class t_battlefield_passablity_map : public t_isometric_map<signed char>, public t_counted_object
 {
 public:
@@ -17,6 +19,7 @@ public:
 	virtual ~t_battlefield_passablity_map();
 
 	void read(std::streambuf& stream, int version);
+	void write(std::streambuf& stream, t_progress_handler* handler);
 };
 
 #endif

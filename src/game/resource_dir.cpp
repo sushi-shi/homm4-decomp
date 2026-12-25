@@ -55,6 +55,12 @@ int find_resource_offset(std::string name)
 	return entry->m_offset;
 }
 
+// Dead in retail (never called): the archives stay open until the program ends.
+void close_resource_directory()
+{
+	g_directory.m_entries.clear();
+}
+
 static void add_alias(std::string name, std::string alias, t_resource_directory& directory);
 
 // Adds the files of a folder that hold one resource each. They do not take the place of resources that are there already.
@@ -203,4 +209,16 @@ t_resource_entry const* find_resource(std::string name, t_resource_directory con
 	if (index == directory.m_indices.end())
 		return 0;
 	return &directory.m_entries[index->second];
+}
+
+// Dead in retail (never called): only the editor calls it.
+t_resource_entry const* get_resource(int index)
+{
+	return &g_directory.m_entries[index];
+}
+
+// Dead in retail (never called): only the editor calls it.
+int get_resource_count()
+{
+	return g_directory.m_entries.size();
 }

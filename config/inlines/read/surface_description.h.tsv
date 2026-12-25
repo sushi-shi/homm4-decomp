@@ -1,0 +1,5 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+clear(DDSURFACEDESC2 &)	0ee6c68dbab3	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_pixel_format::t_pixel_format()	1567bdabf304	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_surface_description::t_surface_description()	9b084b247db5	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits

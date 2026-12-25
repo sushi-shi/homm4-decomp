@@ -19,9 +19,7 @@ inline int greatest_common_divisor(int left, int right)
 
 inline int least_common_multiple(int left, int right)
 {
-	int divisor = greatest_common_divisor(left, right);
-
-	return right / divisor * left;
+	return left * (right / greatest_common_divisor(left, right));
 }
 
 #endif

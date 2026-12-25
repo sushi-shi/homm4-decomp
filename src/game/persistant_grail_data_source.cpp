@@ -2,6 +2,7 @@
 
 #include "persistant_grail_data_source.h"
 
+#include "enum_operators.h"
 #include "streambuf_operators.h"
 #include "va.h"
 
@@ -11,8 +12,8 @@ static unsigned short const k_version = 0;
 VA(0x007dc070, 0x15c)
 t_persistant_grail_data_source::t_persistant_grail_data_source(t_abstract_grail_data_source const& source)
 {
-	for (int i = 0; i < k_town_type_count; i++)
-		m_values[i] = source.gets_global_grail_effects(t_town_type(i));
+	for (t_town_type type = t_town_type(0); type < k_town_type_count; enum_incr(type))
+		m_values[type] = source.gets_global_grail_effects(type);
 }
 
 VA(0x007dc1d0, 0x34)

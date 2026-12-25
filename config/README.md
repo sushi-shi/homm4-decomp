@@ -26,6 +26,7 @@ Facts, each stored once. `build/` is made from them and from the source.
 | `retail/post-link-edits.tsv` | bytes that changed after linking: GOG's patches in the code and the header, SafeDisc's decoys | hand |
 | `retail/functions.tsv` | start and size of every function | `homm4 census --write` |
 | `retail/relocs.tsv` | every absolute address in `.text` | `homm4 census --write` |
+| `retail/class-sizes.tsv` | the sizes of classes that the executable proves, each with its strongest proof: `class source size proof named_by address places` | `homm4 sizes --write` |
 | `retail/runtime-map.tsv` | functions of the C and C++ runtime, found by their bytes | `homm4 census --write` |
 | `retail/link-order.tsv` | which unit owns which addresses | `homm4 link-order --write` |
 | `retail/unit-names.tsv` | units that no symbol names | hand |

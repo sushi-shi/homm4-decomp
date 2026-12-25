@@ -2133,8 +2133,8 @@ void t_combat_creature::check_influences()
 	}
 	for (spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 	{
-		// Evidence: the debug build writes m_spell_effects[spell] each time (then all distances
-		// agree, and RTM is exact). SP5 copies the calls of the game only with the two references.
+		// Evidence: the debug build writes m_spell_effects[spell] each time: then its distances
+		// agree, and RTM gives the code of the game. SP5 copies its calls only with the references.
 		t_spell_effect& effect = m_spell_effects[spell];
 		bool&           is_influenced = effect.sources[k_spell_source_influence];
 

@@ -57,7 +57,7 @@ t_mini_map_renderer::t_impl::on_adv_object_moved(int)	abbeea185cdb	equal to 2002
 t_mini_map_renderer::t_impl::on_adv_object_placed(int)	abbeea185cdb	equal to 2002
 t_mini_map_renderer::t_impl::on_moving_adv_object(int)	abbeea185cdb	equal to 2002
 t_mini_map_renderer::t_impl::on_removing_adv_object(int)	abbeea185cdb	equal to 2002
-t_mini_map_renderer::t_impl::on_terrain_changed(const t_vector_set<t_map_point_2d> &)	b474ce4c70c1	2002's has the level as an argument; else equal
+t_mini_map_renderer::t_impl::on_terrain_changed(const t_vector_set<t_map_point_2d> &)	00a50e48c2c5	view_rect made from a point and m_view_size, as in 2002, put in. Compiled with an assertion in front that asks a function of the points: all 14 calls agree; left: 9 bytes in front of the first call and 4 fewer at the assertion, not known (the level is an argument in 2002)
 t_mini_map_renderer::t_impl::on_visibility_changed(int, int, const t_vector_set<t_map_point_2d> &)	130f138369f2	2002 compares the level in on_terrain_changed, which got it as an argument
 t_mini_map_renderer::t_impl::refresh()	e88a4339680d	equal to 2002
 t_mini_map_renderer::t_impl::t_impl(t_mini_map_renderer &, t_mini_map_renderer_client *, const t_abstract_adventure_map &, int)	c7faa19a3398	the color map is Complete's, else equal to 2002

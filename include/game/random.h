@@ -1,16 +1,12 @@
 // The random numbers of the game: those of the runtime library's rand, with a seed that the game
 // can save and set.
 //
-// Evidence: the debug map has the class and the object `random`. It has more overloads than these:
-// for real numbers, and for t_town_type, t_material and t_town_building.
+// Evidence: the debug map has the class and the object `random`. Its operators with a count or
+// with two limits are templates: all ten copies, for int, unsigned int and five enumerations, stand
+// among the instances of templates there. It also has an operator for real numbers; nothing calls
+// one here.
 #ifndef RANDOM_H
 #define RANDOM_H
-
-#include "hero_class.h"
-#include "material.h"
-#include "player_color.h"
-#include "town_building.h"
-#include "town_type.h"
 
 class t_random_number_generator
 {
@@ -36,48 +32,16 @@ public:
 		return (m_seed >> 16) & 0x7fff;
 	}
 	// 0 to count - 1
-	int operator()(int count)
+	template <class t_number>
+	t_number operator()(t_number count)
 	{
-		return (*this)() % count;
-	}
-	unsigned int operator()(unsigned int count)
-	{
-		return (*this)() % count;
+		return t_number((*this)() % count);
 	}
 	// Both limits are possible results.
-	int operator()(int minimum, int maximum)
+	template <class t_number>
+	t_number operator()(int minimum, t_number maximum)
 	{
-		return (*this)() % (maximum - minimum + 1) + minimum;
-	}
-	unsigned int operator()(int minimum, unsigned int maximum)
-	{
-		return (*this)() % (maximum - minimum + 1) + minimum;
-	}
-
-	t_material operator()(t_material count)
-	{
-		return t_material((*this)() % count);
-	}
-	t_material operator()(int minimum, t_material maximum)
-	{
-		return t_material((*this)() % (maximum - minimum + 1) + minimum);
-	}
-	t_town_type operator()(t_town_type count)
-	{
-		return t_town_type((*this)() % count);
-	}
-	t_hero_class operator()(t_hero_class count)
-	{
-		return t_hero_class((*this)() % count);
-	}
-	t_player_color operator()(t_player_color count)
-	{
-		return t_player_color((*this)() % count);
-	}
-	// Both limits are possible results.
-	t_town_building operator()(int minimum, t_town_building maximum)
-	{
-		return t_town_building((*this)() % (maximum - minimum + 1) + minimum);
+		return t_number((*this)() % (maximum - minimum + 1) + minimum);
 	}
 
 private:

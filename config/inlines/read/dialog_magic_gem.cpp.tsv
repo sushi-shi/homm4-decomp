@@ -7,4 +7,4 @@ t_dialog_magic_gem::close_click(t_button *)	9de03f7ee96e	equal to 2002
 t_dialog_magic_gem::close_dialog()	73ac271fcbe5	not in 2002 with this signature; read, no helper is written out
 t_dialog_magic_gem::hero_selection_change(t_creature_select_window *, t_creature_stack *)	273dfadb1164	equal to 2002
 t_dialog_magic_gem::init_dialog(const std::vector<t_hero *> &, t_magic_gem_type, t_stationary_adventure_object &)	8bc0d3ff2baa	compiled with two other names of locals, layer nearer in the frame and icon_name farther: equal, 180 calls. set_justification in place of set_center_horizontal has the same code, but the inliner decides otherwise in five places; the offset of the hero window is one variable and the width of the ring none, else the code of one of the builds differs
-t_dialog_magic_gem::t_dialog_magic_gem(t_adventure_frame *)	b4f911769096	compiled with a window for the frame and without the listener: the four calls of 2002 at their distances
+t_dialog_magic_gem::t_dialog_magic_gem(t_adventure_frame *)	b4f911769096	changed: compiled with a window for the frame and without the listener: the four calls of 2002 at their distances

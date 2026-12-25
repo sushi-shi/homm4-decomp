@@ -336,9 +336,14 @@ untried: the point as a temporary in the call' 't_x::f(int)'
 | The newest part of the note | State |
 |---|---|
 | `tried DATE: without the question for the expansion: equal` | changed by Complete. A copy without the change was compiled and has the size and the calls of 2002 |
-| `tried DATE: ...; untried: ...`, or words without a trial | open, with an idea that nobody compiled |
+| `changed: the version field is Complete's` | the same, said by hand: the difference is accounted for, though one part of it may not have been compiled |
+| `tried DATE: ...; untried: ...`, or `read DATE: ...` without a trial | open, with an idea that nobody compiled |
 | `tried DATE: ...` | open, and no idea is left |
 | `not looked at`, `-`, or no note | open, and nobody looked |
+
+Four differences need no note, since the command recognizes them: the line number of an assertion, the base
+`t_adventure_frame_listener` alone, a parameter that only Complete has and that is handed on, and a destructor or a copy that the
+compiler makes for a class whose members Complete's code proves.
 
 An idea without a trial is the most valuable line. "Only read" is no answer: of 25 notes that were only read, 4 were wrong and 4
 incomplete when somebody else compiled them; of 25 by trial, 1 and 4. A trial shows that the note is enough to explain the

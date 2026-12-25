@@ -19,6 +19,6 @@ t_castle_gate::read(t_combat_reader &)	d9a77203e5b7	equal to 2002
 t_castle_gate::remove(t_battlefield &)	6649cc5bee74	equal to 2002
 t_castle_gate::start_animation(t_battlefield &, t_gate_animation, t_handler)	2291f7599a04	equal to 2002
 t_castle_gate::t_castle_gate(t_battlefield &)	da39986795ae	equal to 2002; 2002 took the town, Complete the cache of models and the town type, and asks get_castle_level; read, nothing written out
-t_castle_gate::t_castle_gate(t_battlefield &, const t_combat_object_model_cache &, t_town_type)	5da1ac9202de	2002 took the town and asks it for its type, k_town_none without one; compiled so: all 8 calls, left 2 bytes in front of get_type()
+t_castle_gate::t_castle_gate(t_battlefield &, const t_combat_object_model_cache &, t_town_type)	5da1ac9202de	tried 2026-12-25: 2002 took the town and asks it for its type, k_town_none without one; compiled so: all 8 calls, left 2 bytes in front of get_type(); untried: none
 t_castle_gate::write(t_combat_writer &) const	b10033be61e6	equal to 2002
 t_castle_gate::~t_castle_gate()	b4f911769096	equal to 2002

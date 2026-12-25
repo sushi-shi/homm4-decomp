@@ -38,7 +38,7 @@ t_adventure_object::is_under_shroud(int) const	48b73baf0476	equal to 2002
 t_adventure_object::left_double_click(const t_mouse_event &, t_adventure_frame *)	b4f911769096	equal to 2002
 t_adventure_object::mark_visibility(int, t_map_segment_overlay<t_tile_visibility_data> &) const	7169c77f2fc0	equal as it stands: the 54 bytes in front of is_on_map() are assert(get_owner() != 0), the words ours; compiled: equal, 40 calls
 t_adventure_object::move(const t_adv_map_point &)	102856499641	equal to 2002
-t_adventure_object::on_adventure_map_destruction()	26031084e739	2002 has an empty body; the reset of m_map is Complete's
+t_adventure_object::on_adventure_map_destruction()	26031084e739	changed: 2002 has an empty body; the reset of m_map is Complete's
 t_adventure_object::on_begin_turn()	b4f911769096	equal to 2002
 t_adventure_object::on_combat_end(t_army *, t_combat_result, t_creature_array *, t_adventure_frame *)	b4f911769096	equal to 2002
 t_adventure_object::on_end_turn()	b4f911769096	equal to 2002
@@ -58,7 +58,7 @@ t_adventure_object::process_timed_events(t_adventure_map &, bool)	471923a36e09	e
 t_adventure_object::process_triggerable_events(t_adventure_map &, const std::string &)	471923a36e09	equal to 2002
 t_adventure_object::read_from_map(std::streambuf &, t_progress_handler *)	4cf4d073279d	equal to 2002
 t_adventure_object::right_click(const t_mouse_event &, t_adventure_frame *)	b4f911769096	equal to 2002
-t_adventure_object::scan_adjacent_spaces(t_handler_3<const t_adv_map_point &, const t_adv_map_point &, bool &>, t_adv_map_point &) const	a94e9fd2c686	compiled with get_direction_offset(direction) for the table of offsets and with two more points of two numbers that nobody uses, one in front of size and one behind it: equal. Their names are not known, and Complete has the table
+t_adventure_object::scan_adjacent_spaces(t_handler_3<const t_adv_map_point &, const t_adv_map_point &, bool &>, t_adv_map_point &) const	a94e9fd2c686	changed: compiled with get_direction_offset(direction) for the table of offsets and with two more points of two numbers that nobody uses, one in front of size and one behind it: equal. Their names are not known, and Complete has the table
 t_adventure_object::set_event_recordable(bool)	357d58371fc4	equal to 2002
 t_adventure_object::sink_object()	f0d043f95d6d	equal to 2002; the Mac program's sink_object calls on_object_sunk (0x590fa0) and only place_object calls on_object_placed (0x591150)
 t_adventure_object::t_adventure_object()	6b955e0f3423	equal to 2002

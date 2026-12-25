@@ -47,7 +47,7 @@ t_abstract_combat_creature::knows_spell(t_spell) const	56181dfb238d	equal to 200
 t_abstract_combat_creature::modify_spell_damage(const t_abstract_combat_creature *, int, t_spell) const	f4542a30b51a	compiled without the first test (creatures that ignore magic resistance), which is of Complete: equal
 t_abstract_combat_creature::read(std::streambuf &)	72685317a0b7	equal to 2002
 t_abstract_combat_creature::record_losses(t_creature_array *) const	44489ce99bad	equal to 2002
-t_abstract_combat_creature::redistribute_artifacts(t_creature_array **, t_artifact_list &)	e515a3e2dda7	another version in 2002: compiled with three virtual questions without arguments that return a number or a pointer behind is_summoned(), in place of m_number and get_hero(): equal in all 7 calls. get_number() and get_const_hero() are two of them by the present code, the third is not known
+t_abstract_combat_creature::redistribute_artifacts(t_creature_array **, t_artifact_list &)	e515a3e2dda7	changed: another version in 2002: compiled with three virtual questions without arguments that return a number or a pointer behind is_summoned(), in place of m_number and get_hero(): equal in all 7 calls. get_number() and get_const_hero() are two of them by the present code, the third is not known
 t_abstract_combat_creature::remove_backpack(int)	78d3c27b89dc	equal to 2002
 t_abstract_combat_creature::t_abstract_combat_creature()	b214ce75ebe1	equal to 2002
 t_abstract_combat_creature::t_abstract_combat_creature(t_creature_stack *, int, bool, int)	683f47922491	equal to 2002

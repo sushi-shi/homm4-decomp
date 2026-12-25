@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-object_pile_scanner(const t_adv_map_point &, bool &, t_object_pile_scanner_data &)	134731349fc3	2002 had a second return behind the open space (then equal); with it the game's code differs, so Complete's form is the one here; compiled so: equal
+object_pile_scanner(const t_adv_map_point &, bool &, t_object_pile_scanner_data &)	134731349fc3	changed: 2002 had a second return behind the open space (then equal); with it the game's code differs, so Complete's form is the one here; compiled so: equal
 t_adv_artifact_pile::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	c617d6826e04	same calls as 2002; ok_dialog has one parameter more in Complete, t_dialog_booty too; compiled so: equal
 t_adv_artifact_pile::add_artifacts(const t_artifact_list &, t_player *, t_player *)	ea2b504ce15e	equal to 2002
 t_adv_artifact_pile::add_player(t_player *)	576368672516	equal to 2002

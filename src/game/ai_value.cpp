@@ -784,6 +784,42 @@ float ai_value_of_skill_increase_minus_cost(t_hero const* hero, t_skill skill, i
 	return value;
 }
 
+// Dead in retail (never called): the mean of what the skills that a hero does not know are worth.
+//
+// Evidence: equal to the debug build in size and in all 10 calls.
+float ai_average_skill_value(float cost, t_skill_type first, t_skill_type last, t_creature_array const* army,
+                             t_single_use_object const* object)
+{
+	float result = 0;
+
+	for (int i = 0; i < t_creature_array::k_size; i++)
+	{
+		t_hero const* hero = (*army)[i].get_const_hero();
+
+		if (hero == 0 || (object != 0 && hero->has_visited(*object)))
+			continue;
+
+		float sum = 0;
+		int   count = 0;
+
+		for (t_skill_type type = first; type <= last; enum_incr(type, 1))
+		{
+			if (hero->get_skill(type) == k_mastery_none && hero->can_learn(t_skill(type, k_mastery_basic)))
+			{
+				float value = ai_value_of_skill_increase(hero, t_skill(type, k_mastery_basic), army, true) - cost;
+
+				if (value > 0)
+				{
+					sum += value;
+					count++;
+				}
+			}
+		}
+		result += sum / count;
+	}
+	return result;
+}
+
 // Retail bug: here and below the value is that of the basic mastery, which a hero who knows the
 // skill already has, and without any skill 0 is divided by 0.
 VA(0x0051a420, 0x10d)
@@ -1394,6 +1430,19 @@ t_artifact_value_query::t_artifact_value_query() : army(0), stack(0), replaced_v
 }
 
 float get_generic_hero_artifact_effect_value(t_artifact const& artifact)
+{
+	float result = 0.1f;
+
+	if (get_level(artifact.get_icon()) == k_artifact_major)
+		result *= 2;
+	return result;
+}
+
+// Dead in retail (never called).
+//
+// Evidence: equal to the debug build in size and in all 3 calls, which are those of the function
+// above. The two numbers are taken from there.
+float get_generic_creature_artifact_effect_value(t_artifact const& artifact)
 {
 	float result = 0.1f;
 
@@ -2043,4 +2092,16 @@ float ai_give_artifact_to_army(t_creature_array& army, t_artifact const& artifac
 		artifacts.pop_back();
 	}
 	return result;
+}
+
+// Dead in retail (never called): what the army gains if its heroes exchange their artifacts, too.
+//
+// Evidence: equal to the debug build in size and in all 5 calls. Of all its files only this one has
+// the operator* of std::auto_ptr<t_creature_array>, and nothing else here needs it. Which of the
+// three copies it makes is ours: only this one leaves the heroes of the army alone.
+float ai_value_of_artifact_complex(t_creature_array const& army, t_artifact const& artifact)
+{
+	std::auto_ptr<t_creature_array> copy = ai_deep_copy_of_creature_array(army);
+
+	return ai_give_artifact_to_army(*copy, artifact);
 }

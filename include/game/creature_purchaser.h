@@ -14,7 +14,6 @@
 #include "creature_array.h"
 #include "creature_type.h"
 #include "default_heroes.h"
-#include "hero.h"
 #include "material_array.h"
 #include "owned_ptr.h"
 #include "production_option.h"
@@ -22,6 +21,7 @@
 
 class t_adv_dwelling;
 class t_adventure_map;
+class t_hero;
 class t_player;
 class t_town;
 

@@ -73,6 +73,7 @@
 #include "main_menu.h"
 #include "memory_manager.h"
 #include "memory_window.h"
+#include "menu_commands.h"
 #include "mini_map_window.h"
 #include "mouse_event.h"
 #include "music.h"
@@ -122,19 +123,6 @@
 #include <iostream>
 
 #include "va.h"
-
-// The menu items that are no cheats.
-enum t_menu_item
-{
-	k_menu_quit = 0x69,
-	k_menu_load_game = 0x8060,
-	k_menu_save_game,
-	k_menu_hide_animations = 0x807c,
-	k_menu_show_animations,
-	k_menu_new_scenario = 0x8081,
-	k_menu_dump_map = 0x8083,
-	k_menu_verify_strings
-};
 
 struct t_creature_cheat
 {
@@ -3721,7 +3709,7 @@ bool t_adventure_frame::menu_click(int item)
 	case k_menu_save_game:
 		save_game();
 		return true;
-	case k_menu_new_scenario:
+	case k_menu_new_game:
 		new_scenario();
 		return true;
 	}
@@ -3747,11 +3735,11 @@ bool t_adventure_frame::menu_click(int item)
 			m_map->add_free_materials();
 			update_funds();
 			return true;
-		case k_menu_hide_animations:
+		case k_menu_suspend_animation:
 			set_show_adventure_animations(false);
 			m_map_window->enable_animation(false);
 			return true;
-		case k_menu_show_animations:
+		case k_menu_resume_animation:
 			set_show_adventure_animations(true);
 			m_map_window->enable_animation(true);
 			return true;
@@ -3787,10 +3775,10 @@ bool t_adventure_frame::menu_click(int item)
 			          true);
 			return true;
 		}
-		case k_menu_dump_map:
+		case k_menu_dump_entire_map_image:
 			dump_entire_map_image(*m_map, m_map_window->get_view_level());
 			return true;
-		case k_menu_verify_strings:
+		case k_menu_verify_external_strings:
 			verify_external_strings();
 			return true;
 		// Dead in retail (never used): the menu of the released game has other texts for these.

@@ -20,29 +20,29 @@ struct t_map_rect_2d
 	{
 	}
 
-	int top() const
+	int bottom() const
 	{
-		return top_left.row;
+		return bottom_right.row;
 	}
 	int left() const
 	{
 		return top_left.column;
 	}
-	int bottom() const
-	{
-		return bottom_right.row;
-	}
 	int right() const
 	{
 		return bottom_right.column;
 	}
-	int width() const
+	int top() const
 	{
-		return bottom_right.column - top_left.column;
+		return top_left.row;
 	}
 	int height() const
 	{
 		return bottom_right.row - top_left.row;
+	}
+	int width() const
+	{
+		return bottom_right.column - top_left.column;
 	}
 	t_map_point_2d top_right() const
 	{

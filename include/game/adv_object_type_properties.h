@@ -48,9 +48,9 @@ public:
 	{
 		return m_keyword;
 	}
-	int get_subtype_count() const
+	bool has_subtypes() const
 	{
-		return m_subtype_count;
+		return m_subtype_count > 0;
 	}
 	t_adv_object_minor_subtype_properties const& get_subtype_properties(int subtype) const
 	{
@@ -58,9 +58,9 @@ public:
 		return m_subtypes[subtype];
 	}
 	int  get_subtype_value(std::string const& keyword) const; // -1 without one of this keyword
-	bool has_subtypes() const
+	int get_subtype_count() const
 	{
-		return m_subtype_count > 0;
+		return m_subtype_count;
 	}
 
 private:
@@ -85,9 +85,9 @@ public:
 	{
 		return m_keyword;
 	}
-	int get_subtype_count() const
+	bool has_subtypes() const
 	{
-		return m_subtype_count;
+		return m_subtype_count > 0;
 	}
 	t_adv_object_major_subtype_properties const& get_subtype_properties(int subtype) const
 	{
@@ -99,9 +99,9 @@ public:
 	{
 		return m_type;
 	}
-	bool has_subtypes() const
+	int get_subtype_count() const
 	{
-		return m_subtype_count > 0;
+		return m_subtype_count;
 	}
 
 private:

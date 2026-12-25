@@ -6,7 +6,7 @@ name	hash	note
 t_random_weekly_generator::place(t_adventure_map &, const t_adv_map_point &)	0f06d672cf17	read beside 2002, no difference
 t_random_weekly_generator::read_from_map(std::streambuf &, t_progress_handler *)	7f2542f26ec2	read beside 2002, no difference
 t_random_weekly_generator::t_random_weekly_generator(const std::string &)	b4f911769096	read beside 2002, no difference
-t_weekly_generator::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	66fc38ffb305	2002: -2 = ok_dialog has one parameter less there
+t_weekly_generator::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	7e08d68b6ddc	2002: -2 = ok_dialog has one parameter less there
 t_weekly_generator::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	d33e5761f66b	read beside 2002, no difference
 t_weekly_generator::get_production(t_material)	7df28e133861	read beside 2002, no difference
 t_weekly_generator::get_version() const	e8bbd2f875d0	read beside 2002, no difference

@@ -14,29 +14,29 @@ public:
 	t_new_game_details_dialog(bool show_size, bool show_difficulty, bool show_players, bool show_human_players,
 	                          bool show_allies, bool show_map_type, t_window* parent);
 
-	bool allies_checked() const
+	bool size_checked() const
 	{
-		return m_show_allies;
+		return m_show_size;
 	}
 	bool difficulty_checked() const
 	{
 		return m_show_difficulty;
 	}
-	bool humans_checked() const
-	{
-		return m_show_human_players;
-	}
-	bool number_of_maps_checked() const // in spite of the name: the box for the type of the maps
-	{
-		return m_show_map_type;
-	}
 	bool players_checked() const
 	{
 		return m_show_players;
 	}
-	bool size_checked() const
+	bool humans_checked() const
 	{
-		return m_show_size;
+		return m_show_human_players;
+	}
+	bool allies_checked() const
+	{
+		return m_show_allies;
+	}
+	bool number_of_maps_checked() const // in spite of the name: the box for the type of the maps
+	{
+		return m_show_map_type;
 	}
 
 protected:

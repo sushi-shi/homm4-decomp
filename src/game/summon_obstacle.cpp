@@ -123,8 +123,8 @@ void t_summon_obstacle::execute(t_combat_creature& caster)
 	std::string                 name = choice.data->name;
 	double                      scale = m_battlefield.get_model_scale();
 	t_combat_object_model_cache model = get_combat_object_model_cache(name, scale);
-	int                         hit_points = m_caster->get_spell_power(m_spell);
-	t_attackable_obstacle*      obstacle = new t_attackable_obstacle(model, hit_points);
+	int                         power = m_caster->get_spell_power(m_spell);
+	t_attackable_obstacle*      obstacle = new t_attackable_obstacle(model, power);
 
 	obstacle->place(m_battlefield, position << 4);
 	obstacle->fade_in(m_battlefield, k_opaque_alpha, message);

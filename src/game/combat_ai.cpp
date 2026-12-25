@@ -127,6 +127,13 @@ void t_suggest_retreat_done_listener::on_combat_terminated()
 
 } // namespace
 
+// Retail bug: the random part is always 0. The test should find a weight that is not a number, but
+// for such a comparison Visual C++ 6 looks only at the flag "equal", which the processor also sets
+// when one of the two is not a number. So every weight counts as none, and the computer always does
+// what it rates best, where up to 15 percent more should have made it less predictable.
+//
+// Evidence: fcomp with the quiet NaN at 0x0099a830, then test ah, 0x40, which is C3 alone. The same
+// stands where the function is expanded, at 0x005dfca1 and 0x005dfe71.
 VA(0x005dfbc0, 0x62)
 void t_abstract_combat_ai_action::set_weight(double weight, int id_1, int id_2, int purpose)
 {

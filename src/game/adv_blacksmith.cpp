@@ -2,11 +2,13 @@
 
 #include "adv_blacksmith.h"
 
+#include <map>
 #include <vector>
 
 #include "adventure_frame.h"
 #include "adventure_map.h"
 #include "adventure_sounds.h"
+#include "ai_value.h"
 #include "army.h"
 #include "artifact_properties.h"
 #include "default_artifacts.h"
@@ -160,6 +162,42 @@ void t_adv_blacksmith_base::right_click(t_mouse_event const& event, t_adventure_
 
 void t_adv_blacksmith_base::visit(t_hero* hero)
 {
+}
+
+// Dead in retail (never called): the numbers of the artifacts, ordered by what they are worth to a hero of the army.
+//
+// Evidence: 2002 has the function with these 15 calls, and in the game the destructor of t_artifact_value_query stands
+// behind right_click, though nothing else in this file needs it. The conditions are guessed.
+void t_adv_blacksmith_base::calculate_purchase_options(std::map<float, int>& options, t_creature_array const& army) const
+{
+	int i;
+	int j;
+
+	for (i = 0; i < t_creature_array::k_size; i++)
+	{
+		t_hero const* hero = army[i].get_const_hero();
+
+		if (hero == 0)
+			continue;
+		for (j = 0; j < k_potion_count; j++)
+		{
+			t_artifact const&      artifact = m_potions[j];
+			t_artifact_value_query query(&army, hero, artifact.get_icon());
+			float                  value = ai_value_of_artifact(query);
+
+			if (value > 0.0f)
+				options.insert(std::map<float, int>::value_type(value, j));
+		}
+		for (j = 0; j < k_item_count; j++)
+		{
+			t_artifact const&      artifact = m_items[j];
+			t_artifact_value_query query(&army, hero, artifact.get_icon());
+			float                  value = ai_value_of_artifact(query);
+
+			if (value > 0.0f)
+				options.insert(std::map<float, int>::value_type(value, j + k_potion_count));
+		}
+	}
 }
 
 VA(0x00436750, 0x9)
@@ -367,12 +405,11 @@ void t_adv_conservatory::create_items_list()
 
 			for (spell = static_cast<t_spell>(0); spell < k_spell_count; enum_incr(spell))
 			{
-				if (choices.test(spell))
-				{
-					if (number == 0)
-						break;
-					number--;
-				}
+				if (!choices.test(spell))
+					continue;
+				if (number == 0)
+					break;
+				number--;
 			}
 			count++;
 			add_item(item, spell);

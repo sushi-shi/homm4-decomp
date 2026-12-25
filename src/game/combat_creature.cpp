@@ -62,6 +62,13 @@ t_abstract_combat_creature::t_spell_effect::t_spell_effect()
 	duration = 0;
 }
 
+t_combat_creature_ai_data::t_combat_creature_ai_data()
+{
+	is_nudged = false;
+	approximate_lifespan = -1;
+	clear();
+}
+
 VA(0x005eaea0, 0x99)
 void t_combat_creature_ai_data::clear()
 {
@@ -780,6 +787,11 @@ t_counted_ptr<t_playing_sound> t_combat_creature::play_sound(t_combat_actor_acti
 	if (sound != 0)
 		return sound->play(get_sound_volume(), loop, false);
 	return 0;
+}
+
+bool t_combat_creature::is_ranged() const
+{
+	return has_ability(k_ability_ranged) && get_shots() > 0;
 }
 
 VA(0x005ed570, 0xe1)

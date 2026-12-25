@@ -126,10 +126,11 @@ name; what that object needs goes to the end of the list. That gives the same or
 
 - `defpool` names a lock, `MemPoolSetBlockSizeFS` and the defaults of the block size, the page size and the flags, in this order.
   It is the order of these objects in .data and .bss here.
-- **An object lists what it needs function by function, and in each function the name first whose last use is last**, so from
-  behind. All 15 objects of an older version that need more than one name do so. The imports show it, too: `OpenMutexA`,
-  `MapViewOfFileEx`, `UnmapViewOfFile`, `MapViewOfFile`, `OpenFileMappingA` stand in KERNEL32's table, and the function at
-  0x8dc400 calls them the other way round.
+- **An object lists what it needs function by function, and in each function the name first whose first use is last**, so from
+  behind, as our compiler does. The imports show it: `OpenMutexA`, `MapViewOfFileEx`, `UnmapViewOfFile`, `MapViewOfFile`,
+  `OpenFileMappingA` stand in KERNEL32's table, and the function at 0x8dc400 calls them the other way round. The one at 0x8dbfb0
+  uses `VirtualAlloc`, `VirtualLock`, `VirtualQuery` and then the first two again. The table has `VirtualQuery` first, so it is
+  the first use that counts. In an older version of the library, from another compiler, it is the last.
 - **The other editions agree.** The Russian 1.0 and the campaign editors of 1.0 and of Complete have three other orders. A small
   program that names the entries in the order of each gets all three. The dropped functions belong to it: `task` stands in front of
   `pool` in the Russian 1.0 only because `info` has `MemPoolNext`, which LINK dropped and which names the data of `task`.

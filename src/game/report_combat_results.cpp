@@ -399,7 +399,7 @@ void post_process_combat_results(t_creature_array** armies, t_player** players, 
 {
 	switch (result)
 	{
-	case k_combat_result_4:
+	case k_combat_result_defender_defeated:
 		kill_heroes(*armies[1]);
 		break;
 	case k_combat_result_attacker_defeated:

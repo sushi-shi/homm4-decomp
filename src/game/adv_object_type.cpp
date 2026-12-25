@@ -1168,6 +1168,10 @@ namespace
 
 		for (int i = 0; i < ELEMENTS_OF(all_properties); i++)
 			m_properties[all_properties[i].get_type()] = all_properties[i];
+#ifndef NDEBUG
+		for (i = 0; i < k_adv_object_type_count; i++)
+			assert(m_properties[i].get_type() == i);
+#endif
 	}
 }
 

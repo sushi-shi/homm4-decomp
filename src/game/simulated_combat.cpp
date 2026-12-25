@@ -210,13 +210,17 @@ void t_simulated_combat_creature::do_ranged_attack(t_simulated_combat_creature& 
 	m_shots -= attacks;
 }
 
+// Retail bug: the defense factor of walls, Tactics and spells is taken from the creature that
+// strikes, and that of the target is not read. So Tactics and spells for the defense protect nobody
+// here and lower the damage of their own side. A castle raises both factors of its side alike and
+// changes nothing. What does count is the defense of the target itself, in get_damage_modifier().
 VA(0x00845d90, 0x11a)
 int t_simulated_combat_creature::get_damage(t_simulated_combat_creature const& target) const
 {
 	int    distance = abs(get_position() - target.get_position());
 	bool   ranged = distance > 0;
 	double damage = get_damage_low() + get_damage_high();
-	double defense = m_defense; // Retail bug: it is the one of the attacker.
+	double defense = m_defense;
 
 	damage = damage * m_offense * m_effectiveness * get_number();
 	if (ranged)

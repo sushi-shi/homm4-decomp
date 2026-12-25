@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-t_skill_icon::initialize()	02298d8d4550	read beside 2002, nothing lost
+t_skill_icon::initialize()	65003fb0e24a	read beside 2002, nothing lost
 t_skill_icon::right_button_up(const t_mouse_event &)	abc621754264	read beside 2002, nothing lost
 t_skill_icon::set_ability(t_creature_ability)	083730764c2e	read beside 2002, nothing lost
 t_skill_icon::set_skill(const t_skill &)	d1e6afc06d10	read beside 2002, nothing lost

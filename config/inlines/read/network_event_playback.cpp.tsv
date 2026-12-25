@@ -5,7 +5,7 @@ t_network_event_playback::adventure_event_finished(t_adventure_event_base *)	639
 t_network_event_playback::can_be_paused() const	471923a36e09	is_playing for m_events.empty() refused in all four places (23 to 95)
 t_network_event_playback::can_be_stopped() const	471923a36e09	is_playing for m_events.empty() refused in all four places (23 to 95)
 t_network_event_playback::get_cannot_act_text() const	b676687ac39c	is_playing for m_events.empty() refused in all four places (23 to 95)
-t_network_event_playback::get_player_number() const	f27b41e94e81	is_playing for m_events.empty() refused in all four places (23 to 95)
+t_network_event_playback::get_player_number() const	079d3b90508a	2002 lacks the class and the function was not found on the Mac; exact, two returns; every load and call of the executable has its place in the source; is_playing for m_events.empty() is refused
 t_network_event_playback::is_playing() const	1ef3e94e07cf	is_playing for m_events.empty() refused in all four places (23 to 95)
 t_network_event_playback::on_idle()	1817b63f00b4	is_playing for m_events.empty() refused in all four places (23 to 95)
 t_network_event_playback::t_network_event_playback(t_adventure_map *, t_handler)	4da3e8714a81	is_playing for m_events.empty() refused in all four places (23 to 95)

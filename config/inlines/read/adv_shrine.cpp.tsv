@@ -2,7 +2,7 @@
 name	hash	note
 -::get_shrine_model_name(t_town_type, int)	2af2eb7d0cc4	as in 2002; preplacement of the random shrine has one store more there (10 bytes, before the assert)
 -::pick_spell(t_town_type, int, const std::bitset<k_spell_count> &, t_adventure_map &)	83ec62298267	as in 2002; preplacement of the random shrine has one store more there (10 bytes, before the assert)
-t_adv_shrine::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	075746c87360	as in 2002; preplacement of the random shrine has one store more there (10 bytes, before the assert)
+t_adv_shrine::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	c6108a15c75a	as in 2002; preplacement of the random shrine has one store more there (10 bytes, before the assert)
 t_adv_shrine::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	bf7e885c8022	as in 2002; preplacement of the random shrine has one store more there (10 bytes, before the assert)
 t_adv_shrine::get_balloon_help() const	eccad35c282f	as in 2002; preplacement of the random shrine has one store more there (10 bytes, before the assert)
 t_adv_shrine::get_skill_type() const	0e917d64f640	as in 2002; preplacement of the random shrine has one store more there (10 bytes, before the assert)
@@ -11,7 +11,7 @@ t_adv_shrine::initialize(t_adventure_map &)	8f6bc05ab470	as in 2002; preplacemen
 t_adv_shrine::read(std::streambuf &, const t_qualified_adv_object_type &, int)	baaeed57ac88	as in 2002; preplacement of the random shrine has one store more there (10 bytes, before the assert)
 t_adv_shrine::read_from_map(std::streambuf &, t_progress_handler *)	7bdcd25b6c6f	as in 2002; preplacement of the random shrine has one store more there (10 bytes, before the assert)
 t_adv_shrine::replace_text(std::string) const	4a3da2376dc1	as in 2002; preplacement of the random shrine has one store more there (10 bytes, before the assert)
-t_adv_shrine::right_click(const t_mouse_event &, t_adventure_frame *)	7b6d49657a31	as in 2002; preplacement of the random shrine has one store more there (10 bytes, before the assert)
+t_adv_shrine::right_click(const t_mouse_event &, t_adventure_frame *)	bd436c389f77	as in 2002; preplacement of the random shrine has one store more there (10 bytes, before the assert)
 t_adv_shrine::t_adv_shrine(const std::string &, const t_qualified_adv_object_type &)	14ed07022527	as in 2002; preplacement of the random shrine has one store more there (10 bytes, before the assert)
 t_adv_shrine::t_adv_shrine(t_town_type, int, t_spell)	ed513aa3d851	as in 2002; preplacement of the random shrine has one store more there (10 bytes, before the assert)
 t_adv_shrine::write(std::streambuf &) const	db23e828cf3e	as in 2002; preplacement of the random shrine has one store more there (10 bytes, before the assert)

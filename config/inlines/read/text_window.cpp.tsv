@@ -6,7 +6,7 @@ t_text_window::button_scroll_down_arrow(t_button *)	5b57f0deb243	get_row_count i
 t_text_window::button_scroll_up_arrow(t_button *)	b3adde3b00cd	get_row_count in get_row_start: wrong, a call is 6 bytes too many in 2002
 t_text_window::get_row_start(int) const	734f35ce6c9c	-1: 2002 asks m_wrapped_text.size() > 0, Complete size() > row
 t_text_window::get_text_height() const	bd5968832bc7	get_row_count in get_row_start: wrong, a call is 6 bytes too many in 2002
-t_text_window::init_scrollbar()	682b7c065aae	get_row_count in get_row_start: wrong, a call is 6 bytes too many in 2002
+t_text_window::init_scrollbar()	3042757c55b8	get_row_count in get_row_start: wrong, a call is 6 bytes too many in 2002
 t_text_window::on_size_change(const t_screen_rect &)	c1f35502e074	get_row_count in get_row_start: wrong, a call is 6 bytes too many in 2002
 t_text_window::on_text_change()	b4f911769096	get_row_count in get_row_start: wrong, a call is 6 bytes too many in 2002
 t_text_window::paint(t_paint_surface &)	38f4ab0ffefe	get_row_count in get_row_start: wrong, a call is 6 bytes too many in 2002

@@ -160,18 +160,8 @@ def public_names(path: Path) -> list[str]:
     return [name.decode("latin-1") for name in body[4 + 4 * struct.unpack_from(">I", body)[0]:].split(b"\0") if name]
 
 
-def short_import(dll: str, symbol: str, name: str, hint: int) -> bytes:
-    """The new form of an import: no object, only the names. LINK makes the thunk and the table entries. `#1` is an ordinal."""
-    kind = 0 if name.startswith("#") else 1 if name == symbol else 3        # an ordinal, the symbol, the symbol undecorated
-    texts = symbol.encode() + b"\0" + dll.encode() + b"\0"
-    return struct.pack("<4H2I2H", 0, 0xFFFF, 0, 0x14C, 0, len(texts), hint, kind << 2) + texts
-
-
 def published(name: str, body: bytes) -> list[str]:
     """The public names of a member."""
-    if body[:4] == b"\0\0\xff\xff":
-        symbol = body[20:body.index(b"\0", 20)].decode("latin-1")
-        return [f"__imp_{symbol}", symbol]
     return [symbol.name for symbol in Coff.parse(body, name).symbols if symbol.storage == EXTERNAL and symbol.section != 0]
 
 

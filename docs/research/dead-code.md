@@ -43,7 +43,10 @@ developers.
 - **Wrong sounds.** A sign plays the sound of a shipyard, a shipyard or ferry that of a shrine, and a shrine that of a
   sign. `0x0046DB80`
 - **Fountains and springs.** Whether the text says that nobody got anything depends on the last hero of the army alone.
-  `0x00441950`
+  The Fountain of Strength, the Fountain of Vigor and the Pool of Power promise 20% more damage or hit points; their
+  spells give 25%. `0x00441950`
+- **Logbook of the Master Sailor.** The text promises 25% more movement at sea, the hero gets 50%, as with the Sextant.
+  `0x00661B50`
 - **Creature banks.** If a bank would give more artifacts than fit, the surplus is taken away and should come back as
   others. It never does. `0x00649F20`
 - **The announcement of a week** that brings gold can name the wrong thing, such as "1000 wood" for 1000 gold.
@@ -60,8 +63,9 @@ developers.
 - **Quick combat.** Walls make the defenders of a town 1.25 to 2 times as strong, in attack and in defense. The game
   divides the damage by the defense of the creature that strikes, where it should take that of its target. So the two
   factors cancel out, and it makes no difference whether the town has a fort, a citadel or a castle. For the same reason
-  a hero with the skill Defense lowers the damage of the own army, not that of the enemy. The combats between computer
-  players go the same way, and so does what the computer expects of a combat. `0x00845D90`, `0x008484B0`
+  a hero with the skill Defense lowers the damage of the own army, not that of the enemy. The defense value of the
+  creature that is hit does count. The combats between computer players go the same way, and so does what the computer
+  expects of a combat. `0x00845D90`, `0x008484B0`
 - **Divine Intervention.** For a creature without a wound the two answers are exchanged: one that is healthy and cursed
   keeps its curse, and if there are no others, the spell cannot be cast. `0x005B42F0`
 - **Towers.** A creature that flies or teleports onto one is drawn at the ground until it arrives. `0x0056BC30`
@@ -116,7 +120,20 @@ The computer player rates everything in gold, and some of the sums are wrong.
 - It does not count what Nobility adds to the growth of its creatures. `0x007E2EE0`
 - A shrine that it has seen has no value for it, though a hero may still learn the spell there. `0x0046CC50` The first
   sphinx of a hero is worth nothing either. `0x0046E4A0`
+- It walks to every artifact, but it does not put on most shields and light armor. It rates them with a division of whole
+  numbers, and all with less than 200 percent come out as nothing: Shield, Dwarven, Steadfast, Lion's and Adamantine Shield,
+  Leather, Chain Mail, Plate Mail, Elven Chain Mail, Ring of Protection. They go into a backpack. `0x0051C270` The same
+  happens to what only protects from spells: Mind Shield, Badge of Courage, Crystal of Memory, Helm of Seeing, Ring of
+  Permanency. `0x0051CE80` What it takes from a defeated enemy goes another way, and the first hero wears it if there is
+  room. `0x007FB560`
+- It never exchanges an artifact for a better one that it finds. The hero keeps the old one, and the better one lies in the
+  backpack, twice. If a second hero of the army has room for the old one, both wear it afterwards. `0x0051DBF0`
+- The Sextant and the Logbook of the Master Sailor help only at sea, but it rates them by how much land the map has.
+  `0x0051C550`
+- It sees next to no gain in freeing its creatures from an enemy that interferes with them. `0x005E13F0`
 - It believes that a frozen or stunned creature strikes back. `0x005F2810`
+- When it chooses whom to strike, it sees next to no gain in killing an enemy that stands beside its creatures and hinders
+  them. The sum starts with a number in the millions that does not belong there. `0x005E13F0`
 - For Slow on a creature under Haste it takes the speed, which says who acts first, also for the movement. `0x0061A240`
 - For Divine Intervention it does not count the hit points of a dead hero if the spell is stronger than needed.
   `0x0078D7A0`

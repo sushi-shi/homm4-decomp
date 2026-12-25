@@ -71,8 +71,7 @@ namespace
 
 	DATA(0x00984de8)
 	int const k_reward_artifact_value[k_reward_artifact_type_count] = {250, 450, 500, 500, 500, 800, 900, 1500, 1600, 2000, 2500, 3000, 4000, 5000, 8000};
-	DATA(0x00984e30)
-	double const k_growth_scale = 256.0;
+	int const k_growth_scale = 256; // the table gives the growth in creatures
 
 	enum
 	{

@@ -9,13 +9,13 @@
 #include <string>
 
 #include "artifact_type.h"
+#include "battlefield.h"
 #include "combat_creature.h"
 #include "counted_object.h"
 #include "counted_ptr.h"
 #include "spell.h"
 
 class t_abstract_combat_ai_action;
-class t_battlefield;
 class t_combat_ai;
 class t_combat_target;
 class t_mouse_window;

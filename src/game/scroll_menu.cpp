@@ -9,6 +9,7 @@
 #include "bitmap_layer_window.h"
 #include "blend_window.h"
 #include "button.h"
+#include "font.h"
 #include "idle_processor.h"
 #include "mouse_event.h"
 #include "standard_fonts.h"

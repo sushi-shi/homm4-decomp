@@ -15,6 +15,7 @@
 #include "creature_traits.h"
 #include "dialog_box_cache.h"
 #include "external_string.h"
+#include "font.h"
 #include "format_string.h"
 #include "hero.h"
 #include "interface_help.h"

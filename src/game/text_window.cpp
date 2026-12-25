@@ -7,6 +7,7 @@
 #include "blacksmith_window.h"
 #include "button.h"
 #include "convert_16_bit.h"
+#include "font.h"
 #include "paint_surface.h"
 #include "scrollbar.h"
 #include "shared_ptr.h"

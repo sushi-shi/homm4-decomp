@@ -17,3 +17,13 @@ file	functions	changed	left
 # 7: new_map_options_dialog to scrollbar
 
 # 8: scrollbar_bitmaps to windows_rect
+include/game/scrollbar_bitmaps.h	6	0	-
+src/game/scrollbar_bitmaps.cpp	1	0	-
+include/game/select_skill_from_set.h	0	0	-
+src/game/select_skill_from_set.cpp	1	0	-
+include/game/selection_marker.h	0	0	-
+src/game/selection_marker.cpp	5	0	-
+include/game/sequence_loader.h	0	0	-
+src/game/sequence_loader.cpp	4	0	-
+include/game/simulated_combat.h	17	0	-
+src/game/simulated_combat.cpp	49	3	record_results: the debug build has two calls more that are not explained

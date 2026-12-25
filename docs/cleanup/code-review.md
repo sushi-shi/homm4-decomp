@@ -29,6 +29,7 @@ what is left to judge is names, constants and comments. The others get the full 
 
 | Function | Finding | Why it stays |
 | --- | --- | --- |
+| `t_simulated_combat::record_results` | the debug build has two calls more: one in front of the loop that revives the heroes, one behind the loop with `consolidate()` | Complete has no trace of them, and nothing says which functions they were |
 
 ## Errors of the original
 

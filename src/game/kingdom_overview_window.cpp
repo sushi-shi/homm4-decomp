@@ -189,6 +189,8 @@ protected:
 	virtual void                                             on_view_level_changed(int level);
 	virtual void                                             on_view_resized(t_screen_point const& size);
 
+	void center_view(t_screen_point point);
+
 	t_counted_ptr<t_adventure_map_window>        m_adventure_map_window;
 	t_shared_ptr<t_dib_section<unsigned short> > m_back_buffer;
 	bool                                         m_is_dragging;
@@ -234,6 +236,20 @@ void t_center_map_window::on_view_level_changed(int level)
 
 void t_center_map_window::on_view_resized(t_screen_point const& size)
 {
+}
+
+// Dead in retail (never called).
+void t_center_map_window::center_view(t_screen_point point)
+{
+	if (!m_is_dragging)
+		return;
+
+	t_screen_point map_view_size = get_adventure_map().get_view_size();
+	t_screen_point mini_view_size = get_view_size();
+
+	point.x = point.x * map_view_size.x / mini_view_size.x;
+	point.y = point.y * map_view_size.y / mini_view_size.y;
+	m_adventure_map_window->center_view(point);
 }
 
 VA(0x00752180, 0x1739)

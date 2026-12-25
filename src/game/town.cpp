@@ -1678,7 +1678,9 @@ void t_town::free_prisoners()
 		int       player_number = m_prisoners[i].player_number;
 		t_player& player = get_map()->get_player(player_number);
 
-		if (team != player.get_team())
+		int player_team = player.get_team();
+
+		if (team != player_team)
 			continue;
 
 		bool is_placed;
@@ -1693,10 +1695,12 @@ void t_town::free_prisoners()
 		}
 		else
 		{
-			is_placed = false;
+			bool is_added; // Evidence: the debug build of 2002 has the stores of all three flags.
+
 			if (armies->size() != 0)
 			{
-				int j;
+				bool found = false;
+				int  j;
 
 				for (j = 0; j < armies->size(); j++)
 				{
@@ -1707,13 +1711,18 @@ void t_town::free_prisoners()
 					if (army->can_add_hero())
 					{
 						army->add(hero, -1);
-						is_placed = true;
+						found = true;
 						break;
 					}
 				}
+				is_added = found;
 			}
-			if (!is_placed)
+			else
+				is_added = false;
+			if (!is_added)
 				is_placed = create_nearby_army_with_hero(armies.get(), map, this, player_number, hero);
+			else
+				is_placed = true;
 		}
 		if (is_placed)
 		{

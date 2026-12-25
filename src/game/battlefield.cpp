@@ -1041,9 +1041,6 @@ void t_battlefield::initialize_cell_map(t_battlefield_terrain_map const& map)
 
 // The map of the terrain has a vertex for every other one of the battlefield. Those
 // between get the mean height.
-//
-// Evidence: the variables are those of the debug build. With two ints for `position` every register
-// fits, here one does not.
 VA(0x00563580, 0x2f0)
 void t_battlefield::initialize_cell_vertex_map(t_battlefield_terrain_map const& map)
 {
@@ -1057,7 +1054,7 @@ void t_battlefield::initialize_cell_vertex_map(t_battlefield_terrain_map const& 
 		int stop = m_vertices.get_row_end(position.row);
 
 		position.column = start;
-		if (start & 1)
+		if (position.column & 1)
 			position.column++;
 		for (point.column = position.column >> 1; position.column < stop; position.column += 2, point.column++)
 		{
@@ -1065,7 +1062,7 @@ void t_battlefield::initialize_cell_vertex_map(t_battlefield_terrain_map const& 
 			m_vertices.get(t_level_map_point_2d(position, 0)).set_height(height);
 		}
 		position.column = start;
-		if (!(start & 1))
+		if (!(position.column & 1))
 			position.column++;
 		for (point.column = position.column >> 1; position.column < stop; position.column += 2, point.column++)
 		{
@@ -1083,7 +1080,7 @@ void t_battlefield::initialize_cell_vertex_map(t_battlefield_terrain_map const& 
 		int stop = m_vertices.get_row_end(position.row);
 
 		position.column = start;
-		if (start & 1)
+		if (position.column & 1)
 			position.column++;
 		for (point.column = position.column >> 1; position.column < stop; position.column += 2, point.column++)
 		{
@@ -1095,7 +1092,7 @@ void t_battlefield::initialize_cell_vertex_map(t_battlefield_terrain_map const& 
 			m_vertices.get(t_level_map_point_2d(position, 0)).set_height((height + 1) / 2);
 		}
 		position.column = start;
-		if (!(start & 1))
+		if (!(position.column & 1))
 			position.column++;
 		for (point.column = position.column >> 1; position.column < stop; position.column += 2, point.column++)
 		{

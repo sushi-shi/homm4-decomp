@@ -145,7 +145,7 @@ t_battlefield::get_difficulty() const	47d8f9730a72	end_combat: creature outside 
 t_battlefield::get_gate_position() const	c5a3c9bf3795	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::get_gate_rect() const	59004088e50b	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::get_grail_data(bool) const	0a48e18fa036	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::get_impeded_angles(const t_combat_creature &, const t_map_point_2d &, bool *) const	5d9cbed72175	end_combat: creature outside of the loops, armies and players as locals; footprint_size is shifted in place, as in March 2002: no variable for the half; before: end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::get_impeded_angles(const t_combat_creature &, const t_map_point_2d &, bool *) const	5d9cbed72175	every byte; footprint_size is shifted in place, no variable for the half
 t_battlefield::get_info_cursor() const	1311fa2c7174	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::get_last_battlefield_id() const	f07fbae54610	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::get_logical_point(const t_screen_point &) const	fef38a058f6a	end_combat: creature outside of the loops, armies and players as locals
@@ -183,7 +183,7 @@ t_battlefield::get_waypoint(const t_map_point_2d &) const	2def37e2439b	end_comba
 t_battlefield::has_gate() const	60427c0c4ac9	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::hide_movement_shading()	949c10c1acdb	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::initialize_cell_map(const t_battlefield_terrain_map &)	654c58679d28	two iterators, start and position, and the level_map point as in 2002
-t_battlefield::initialize_cell_vertex_map(const t_battlefield_terrain_map &)	7cb47ea40878	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::initialize_cell_vertex_map(const t_battlefield_terrain_map &)	f4400d4d478d	every byte; the parity is that of position.column, not of start: that decides an order of operands; before: end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::initialize_map(t_combat_context &, t_battlefield_terrain_map &, t_cached_ptr<t_combat_castle>, const std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > &, t_town_type)	a7f743f80b80	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::initialize_morale()	ea0a7b43d5ff	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::invalidate(t_abstract_combat_object &) const	6b23245bb9ca	end_combat: creature outside of the loops, armies and players as locals

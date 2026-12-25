@@ -1,6 +1,4 @@
 // The buildings that give some material to their owner each week.
-//
-// Evidence: the constructors, activate_trigger and process_new_day have all members.
 #ifndef WEEKLY_GENERATOR_H
 #define WEEKLY_GENERATOR_H
 

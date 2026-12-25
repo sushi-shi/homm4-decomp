@@ -121,8 +121,8 @@ DATA(0x0099039c)
 static int const k_necromancy_limits[] = {40, 80, 120, 160, 200}; // experience that a hero of the first level raises, by mastery
 
 DATA(0x00a78bf8)
-static t_creature_type const k_necromancy_creatures[] = {k_creature_skeleton, k_creature_skeleton, k_creature_skeleton,
-                                                         k_creature_ghost,    k_creature_ghost,    k_creature_vampire};
+static t_creature_type k_necromancy_creatures[] = {k_creature_skeleton, k_creature_skeleton, k_creature_skeleton,
+                                                   k_creature_ghost,    k_creature_ghost,    k_creature_vampire};
 
 // Raises undead from the creatures that the enemy has lost. The hero who did it is stored even if nobody rises.
 VA(0x007fbb50, 0x1dc)

@@ -1,0 +1,5 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_creature_icon_window::clear_creature()	c1e25e1f4ae0	h4-combatwin	read beside 2002, no difference
+t_creature_icon_window::set_creature(const t_abstract_creature *, bool)	67f979fb1f8f	h4-combatwin	read beside 2002, no difference
+t_creature_icon_window::t_creature_icon_window(const t_screen_rect &, t_window *, const t_abstract_creature *, bool)	691f73e70027	h4-combatwin	read beside 2002, no difference

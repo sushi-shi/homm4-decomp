@@ -130,11 +130,7 @@ struct t_creature_cheat
 	t_creature_type type;
 };
 
-extern t_bitmap_group_cache g_army_rings;
-extern t_animation_cache    g_sample_cursor;
-extern t_key_code           g_chat_key;
-
-void        disable_newer_creature_cheats();
+extern t_animation_cache g_sample_cursor;
 static void        choose_skill_level_cheat(std::pair<t_army*, t_hero*> army_and_hero, t_skill_type skill, t_window* window);
 static void        choose_skill_type_cheat(std::pair<t_army*, t_hero*> army_and_hero, t_skill_type primary_skill, t_window* window);
 static void        execute_learn_skill_cheat(std::pair<t_army*, t_hero*> army_and_hero, t_skill skill);
@@ -3941,7 +3937,7 @@ void t_adventure_frame::on_idle()
 	}
 
 	int         border_distance = m_border_distance;
-	t_direction direction = t_direction(m_key_scroll_direction);
+	t_direction direction = m_key_scroll_direction;
 
 	if (m_mouse_scrolls && !m_keys_scroll)
 	{

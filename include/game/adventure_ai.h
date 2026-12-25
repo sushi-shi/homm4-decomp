@@ -80,8 +80,8 @@ public:
 private:
 	struct t_distance_point
 	{
-		int unknown_0;
-		int unknown_4;
+		int unknown_0; // Dead in retail (never used)
+		int unknown_4; // Dead in retail (never used)
 	};
 
 	// Nothing puts one into the map any more.
@@ -92,7 +92,7 @@ private:
 	{
 		std::vector<t_distance_point> points;
 		t_adv_map_point               position;
-		int                           unknown_20;
+		int                           unknown_20; // Dead in retail (never used)
 	};
 
 	typedef std::pair<t_creature_array const*, t_creature_array const*>                     t_creature_array_pair;

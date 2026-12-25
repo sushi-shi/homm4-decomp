@@ -1,0 +1,24 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+-::t_spell_properties::t_spell_properties()	e21797e45ad4	codecs2	equal to 2002
+get_ai_spell_type(t_spell)	fce8a5b82298	codecs2	equal to 2002
+get_ai_spell_value(t_spell)	851a1a0a8d92	codecs2	equal to 2002
+get_ai_type(const std::string &)	2d2844886bb3	codecs2	equal to 2002
+get_basic_spell_power(t_spell, int, int)	425867e1827c	codecs2	equal to 2002
+get_mage_guild_spell_count(int, bool)	0454a42707b4	codecs2	equal to 2002
+get_mage_guild_text(t_spell)	1c3bb435369b	codecs2	equal to 2002
+get_properties(t_spell)	a3b15cc6ba97	codecs2	2002 has one row less in the local table; open: the game expands the constructor of t_enum_map in get_ai_type, we call it (inline budget)
+get_short_spell_name(t_spell)	5b0c50a69dd9	codecs2	equal to 2002
+get_spell(std::string)	f0f6562af15a	codecs2	equal to 2002
+get_spell_alignment(t_spell)	c366f323d58a	codecs2	equal to 2002
+get_spell_cost(t_spell)	bd780313e0a4	codecs2	equal to 2002
+get_spell_flavor_text(t_spell)	709772900a95	codecs2	equal to 2002
+get_spell_help(t_spell)	e1bbf65b9a36	codecs2	equal to 2002
+get_spell_keyword(t_spell)	f0f6562af15a	codecs2	equal to 2002
+get_spell_level(t_spell)	ee0271574909	codecs2	equal to 2002
+get_spell_map()	890622126c29	codecs2	equal to 2002
+get_spell_name(t_spell)	cdf81300e3ca	codecs2	equal to 2002
+get_spellbook_text(t_spell)	88ee57a372fb	codecs2	equal to 2002
+get_summoned_creature(t_spell)	c12fa92dda0c	codecs2	equal to 2002
+spell_is(t_spell, int, bool)	ad958596da02	codecs2	equal to 2002
+translate_spell(t_spell)	4fcd83c62426	codecs2	equal to 2002

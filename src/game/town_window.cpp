@@ -65,6 +65,7 @@
 #include "network_message.h"
 #include "options.h"
 #include "player.h"
+#include "portrait_size.h"
 #include "progress_bar_dialog.h"
 #include "progress_handler.h"
 #include "recruit_dialog.h"
@@ -2011,7 +2012,7 @@ static void add_creature_icon(t_town_window::t_dwelling_icon& icon, t_creature_t
 	if (icon.portrait == 0)
 		return;
 	icon.creature = type;
-	icon.portrait->set_bitmap(get_creature_portrait(type, 52), false);
+	icon.portrait->set_bitmap(get_creature_portrait(type, k_small_portrait_size), false);
 
 	std::string text;
 
@@ -2521,7 +2522,7 @@ void t_town_window::update_nobility_display()
 	}
 	m_lord_border->set_visible(true);
 
-	t_cached_ptr<t_bitmap_layer> portrait = hero->get_portrait(52, false);
+	t_cached_ptr<t_bitmap_layer> portrait = hero->get_portrait(k_small_portrait_size, false);
 
 	m_lord_portrait->set_bitmap(portrait, false);
 

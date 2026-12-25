@@ -128,7 +128,6 @@ static bool const k_place_used[t_dialog_booty::k_max_display][t_dialog_booty::k_
 	{ false, true, true, true, true },    { true, true, true, true, true }
 };
 
-// Still open: the original gives the inliner about 40 of its units more, by statements that leave no code.
 VA(0x00674e90, 0x1054)
 t_dialog_booty::t_dialog_booty(t_window* parent, t_adventure_frame* frame, t_creature_array& creatures,
                                t_artifact_list& artifacts, std::string const& title, std::string const& text)

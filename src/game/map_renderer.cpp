@@ -1233,10 +1233,10 @@ namespace
 	inline unsigned char get_visibility_alpha(t_tile_visibility visibility)
 	{
 		DATA(0x0098be48)
-		static unsigned char const k_alpha[k_tile_visibility_count] = {15, 8, 0};
+		static unsigned char const k_visibility_alphas[k_tile_visibility_count] = {15, 8, 0};
 
 		assert(visibility >= 0 && visibility < k_tile_visibility_count);
-		return k_alpha[visibility];
+		return k_visibility_alphas[visibility];
 	}
 
 	VA(0x0077d2d0, 0x469)
@@ -1259,11 +1259,11 @@ namespace
 			}
 
 			std::vector<t_shroud_transition>::const_iterator iterator = transitions.begin();
-			t_shroud_transition const& transition = *iterator;
-			unsigned char              transition_alpha = get_visibility_alpha(transition.get_visibility());
-			t_transition_mask const&   mask = g_transition_masks[transition.get_mask_set()][transition.get_id()];
+			t_shroud_transition const& first_transition = *iterator;
+			unsigned char              first_alpha = get_visibility_alpha(first_transition.get_visibility());
+			t_transition_mask const&   first_mask = g_transition_masks[first_transition.get_mask_set()][first_transition.get_id()];
 
-			fill_adventure_tile_alpha_mask(transition_alpha, alpha, dest, pos, clip_rect, heights, mask);
+			fill_adventure_tile_alpha_mask(first_alpha, alpha, dest, pos, clip_rect, heights, first_mask);
 
 			std::vector<t_shroud_transition>::const_iterator end = transitions.end();
 

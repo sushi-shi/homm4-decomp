@@ -1113,10 +1113,10 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 				int texture_height = 32 - start_row * 2 - 1;
 
 				unsigned char const* source_ptr = source.get_column_ptr(column);
-				bool                 is_transparent = true;
 				int                  light_step = (bottom_light - top_light) / height;
 				int                  pixel_light = top_light;
 				int                  count = *source_ptr++;
+				bool                 is_transparent = true;
 				int                  y;
 				int                  remainder;
 
@@ -1241,10 +1241,10 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 				int texture_height = 32 - start_row * 2 - 1;
 
 				unsigned char const* source_ptr = source.get_column_ptr(column + 32);
-				bool                 is_transparent = true;
 				int                  light_step = (bottom_light - top_light) / height;
 				int                  pixel_light = top_light;
 				int                  count = *source_ptr++;
+				bool                 is_transparent = true;
 				int                  y;
 				int                  remainder;
 

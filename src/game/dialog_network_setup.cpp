@@ -113,11 +113,6 @@ int get_turn_time_limit(int index)
 	return k_turn_times[index];
 }
 
-static inline bool is_local_player(unsigned long id)
-{
-	return id == get_network_manager()->get_local_player_id();
-}
-
 // Returns the next color that takes part, or -1. Retail bug: it goes up to k_player_gray, for which
 // is_present has no place, and reads the byte behind the array. The callers stop after as many
 // colors as take part, so they never get that far.
@@ -924,6 +919,13 @@ void t_network_setup::set_guards_move(bool guards_move)
 	}
 }
 
+void t_network_setup::add_player(unsigned long id)
+{
+	if (id == get_network_manager()->get_local_player_id())
+		return;
+	update_player_list();
+}
+
 void t_network_setup::drop_player(unsigned long id)
 {
 	if (id == get_network_manager()->get_local_player_id())
@@ -1038,35 +1040,26 @@ void t_network_setup::create_text()
 	set_help(m_turn_limit_window, help, "turn_time");
 }
 
-// Evidence: not exact, one call is left. With the difficulty our compiler copies the constructor of
-// t_streambuf_read_failure, the original calls it. The ends of the cases are joined otherwise after
-// that, and the score is low. 1101 of the budget are left there, about 130 to 175 too many. With so
-// much taken away for a test, by dead statements in two inline functions, all bytes are equal. So
-// the statements are right, and only something that costs and leaves no code is missing.
+// Evidence: the frame of the Mac version tells which calls are inline functions. It has the objects
+// of this function first, then those of the functions called here, then those of the functions that
+// they call. The text for the picture of the difficulty comes behind the read failures of the two
+// cases after it, but in receive_setup, which calls set_difficulty itself, it comes before them. So
+// a function of its own receives the difficulty here, as for the other messages. CodeWarrior Pro 6
+// gives the same two orders, and without receive_difficulty the text comes first in both. The
+// guards, the password and the turn limit have no such function. Nothing in that case counts a
+// reference of the message, so receive_difficulty takes it by reference. A t_network_message& fits
+// too.
 //
-// The frame proves three of them: the message type and the difficulty are read into locals, and the
-// test for the host is written out here. In the same test each other form gives the same calls and
-// other places. The Mac version has the manager of the test for the host among the unnamed objects
-// of this function too, not among those of its inline functions.
+// The manager of the first test for the local player is among the objects of the inline functions,
+// that of the second is among those written here. So the first test stands in a function, and
+// add_player beside drop_player explains why only the first does. The compiler counts the cost of
+// both functions: without either one it copies the constructor of the read failure with the
+// difficulty, where the original calls it. In place of add_player a function that finds the panel
+// and sets its alignment would do for that, or one round close() with one round set_pressed.
 //
-// No other version says more: the English 2.2, the Polish and the Chinese 3.0 have the same 552
-// instructions, and the compiler of the Chinese edition counts the same cost. The readers in front
-// of the difficulty are as many as the values that the senders write.
-//
-// Several forms leave the statements alone and only cost more, 132 to 176 are needed: add_player
-// like drop_player for a player who joins (37), set_alignment with the panel (72),
-// set_password_protected (14), the id (8) and the difficulty (4) declared at the top. All five
-// together are exact, and so are the three functions with the turn limit read by get. The Mac
-// reads the turn limit into a local, so that one is wrong. Nothing speaks for the three functions:
-// the class of the new map has a set_alignment, but it is another class and no inline function.
-// The Mac version does not tell. CodeWarrior Pro 6 makes the same code of add_player as of
-// is_local_player, and a reference like the panel leaves no place in the frame, as
-// receive_position shows. So none of them is used here.
-//
-// These change the code: the last return behind the switch, a second is_local_player for the test
-// of the host, the type read in the switch itself. These cost nothing more: a constructor or a
-// destructor written out for the failure (it stays 54), a flag for the test of the host, an early
-// return in add_chat_message.
+// These change the code: the message type or the difficulty used without a local, the panel without
+// a reference of its own or from a function that returns it, a message handed on with get(), and
+// the last return behind the switch.
 VA(0x006e48e0, 0x76c)
 bool t_network_setup::process_message(t_counted_ptr<t_network_message> message)
 {
@@ -1110,8 +1103,7 @@ bool t_network_setup::process_message(t_counted_ptr<t_network_message> message)
 	{
 		unsigned long id = get<unsigned long>(*message);
 
-		if (!is_local_player(id))
-			update_player_list();
+		add_player(id);
 		if (m_is_host && id != get_network_manager()->get_local_player_id())
 			send_setup(id);
 		return true;
@@ -1147,12 +1139,8 @@ bool t_network_setup::process_message(t_counted_ptr<t_network_message> message)
 		return true;
 
 	case k_message_difficulty:
-	{
-		t_difficulty difficulty = get<t_difficulty>(*message);
-
-		set_difficulty(difficulty);
+		receive_difficulty(message);
 		return true;
-	}
 
 	case k_message_guards_move:
 		set_guards_move(get<bool>(*message));
@@ -1455,6 +1443,13 @@ void t_network_setup::receive_ready(t_counted_ptr<t_network_message> message)
 	panel.set_ready(is_ready);
 	panel.set_ready_button_locked(true);
 	update_begin_button();
+}
+
+void t_network_setup::receive_difficulty(t_counted_ptr<t_network_message> const& message)
+{
+	t_difficulty difficulty = get<t_difficulty>(*message);
+
+	set_difficulty(difficulty);
 }
 
 VA(0x006e6480, 0xd)

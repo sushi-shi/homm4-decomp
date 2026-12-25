@@ -10,11 +10,15 @@
 #include <map>
 #include <string>
 
-#include "adventure_events_playback.h"
+#include "adventure_event_playback_base.h"
+// Nothing here names a sound.
+//
+// Evidence: in adv_abandoned_mine the destructor of t_sound_cache stands in front of the functions
+// of t_window, so sound_cache.h was read in front of window.h.
+#include "adventure_sounds.h"
 #include "bitmap_cursor.h"
 #include "bitmap_group.h"
 #include "bitmap_layer_cache_window.h"
-#include "button.h"
 #include "cached_ptr.h"
 #include "chat_window.h"
 #include "counted_ptr.h"
@@ -26,10 +30,10 @@
 #include "memory_buffer.h"
 #include "mouse_window.h"
 #include "network_message_processor.h"
+#include "override_input_handler.h"
 #include "owned_ptr.h"
 #include "player_color.h"
 #include "player_scroll_window.h"
-#include "scrollbar.h"
 #include "shared_ptr.h"
 #include "timed_callback.h"
 #include "turn_duration_timer.h"
@@ -47,6 +51,8 @@ class t_animation;
 class t_animated_window;
 class t_army;
 class t_army_list_window;
+class t_bink_window;
+class t_button;
 class t_button_cache;
 class t_creature_array;
 class t_creature_array_window;
@@ -54,11 +60,11 @@ class t_creature_stack;
 class t_external_string;
 class t_hero;
 class t_network_message;
+class t_scrollbar;
 class t_text_window;
 class t_town;
 class t_town_list;
 class t_town_list_window;
-class t_win_lose_window;
 struct t_adv_map_point;
 struct t_spellbook_window_data;
 
@@ -77,6 +83,32 @@ enum t_game_over_result
 	k_game_over_lost,
 	k_game_over_won
 };
+
+// What the game shows when it is won or lost.
+//
+// Evidence: adventure_ai has the destructor of its first member in front of the pointers to armies
+// of t_adventure_frame, so the class stands in front of the frame.
+class t_win_lose_window : public t_window
+{
+public:
+	t_win_lose_window(t_window* parent, t_handler handler);
+
+	void cancel(); // by a key or by the mouse
+	void end(t_window* window);
+	t_screen_point const& get_bink_pos()
+	{
+		return m_origin;
+	}
+	t_bink_window& get_bink_window() const;
+	void init_bink(t_game_over_result result, t_window* parent, t_screen_point point, bool with_first_movie);
+
+private:
+	t_owned_ptr<t_override_input> m_input_handler;
+	t_counted_ptr<t_bink_window>  m_bink_window;
+	t_screen_point                m_origin; // of the movie
+	t_handler                     m_handler;
+	bool                          m_ended;
+}; // SIZE(t_win_lose_window, 0xdc)
 
 class t_adventure_frame : public t_window, public t_idle_processor, public t_network_message_processor
 {
@@ -349,7 +381,7 @@ private:
 	t_game_over_result                        m_game_over_result;
 	int                                       m_winning_team;
 	t_win_lose_window*                        m_win_lose_window;
-};
+}; // SIZE(t_adventure_frame, 0x338)
 
 // Asks for the artifact that a menu command of the cheats gives.
 bool create_artifact_cheat(int command, t_artifact& artifact);

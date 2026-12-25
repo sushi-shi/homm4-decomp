@@ -39,14 +39,14 @@ public:
 	void         move_selection_and_select(int distance, bool wrap);
 	virtual void removed(int index);
 	void         select_town(t_town* town);
-	void         set_double_click_handler(t_handler_1<t_town*> handler)
-	{
-		m_double_click_handler = handler;
-	}
 	void set_map(t_adventure_map const& map);
 	void set_select_handler(t_handler_1<t_town*> handler)
 	{
 		m_select_handler = handler;
+	}
+	void set_double_click_handler(t_handler_1<t_town*> handler)
+	{
+		m_double_click_handler = handler;
 	}
 	void set_town_list(t_town_list* towns, int team);
 	void update();

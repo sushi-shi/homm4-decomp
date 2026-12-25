@@ -117,6 +117,8 @@ t_battlefield::end_ranged_attack(int)	19619817d899	compiled without the attacker
 t_battlefield::end_spell(t_window *, t_combat_creature &)	09cf27f68303	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::end_strike_and_return(t_combat_creature &, t_direction)	25b781c2719c	equal to 2002; set_current_direction as there, not its lines; before: 2002 has 4 calls (get_current_direction, one setter, update_state); Complete's body turns the creature itself
 t_battlefield::end_walk(t_combat_creature &)	7616b949c450	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::enemy_adjacent(const t_combat_creature &) const	e99708519da9	equal to 2002 in size and calls, an ordinary function there
+t_battlefield::enemy_adjacent(const t_combat_creature &, const t_map_point_2d &) const	dc94b85c8015	equal to 2002 in size and calls; not in Complete
 t_battlefield::find_summoned_creature(t_spell, t_creature_type, bool)	87d470c6aa1d	compiled without the second spell: equal
 t_battlefield::gate_is_blocked() const	a7d65b7caa73	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::gate_is_open() const	722df4bae7a2	end_combat: creature outside of the loops, armies and players as locals
@@ -215,7 +217,7 @@ t_battlefield::preload(t_combat_actor &, t_combat_actor_action_id, t_direction)	
 t_battlefield::preload_flinch(t_combat_creature &)	55f7487af907	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::preload_flinch(t_combat_creature &, t_direction)	b83eb374229f	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::raw_cell_hit_test(const t_point_2d<t_rational<int> > &, t_map_point_2d &) const	86b0baf49aea	2002 turns is_left behind the new distance: compiled so, one byte changes sides (5a 3c, 2002 5b 3b); Complete turns it in front (behind it 97.53); before: 2002 flips is_left behind the distance; not exact here, stays
-t_battlefield::read(std::streambuf &, t_combat_context *)	7fc4f6927f7c	compiled without the later versions, the test of the object, with the reader made behind the version and one number kept that Complete skips: equal; `count` has no initial value in 2002, with that a call changes here
+t_battlefield::read(std::streambuf &, t_combat_context *)	dc04b99194f4	compiled without the later versions, the test of the object, with the reader made behind the version and one number kept that Complete skips: equal; `count` has no initial value in 2002, with that a call changes here; the types of the numbers are those of the Mac program; before: compiled without the later versions, the test of the object, with the reader made behind the version and one number kept that Complete skips: equal; `count` has no initial value in 2002, with that a call changes here
 t_battlefield::remote_action_started(unsigned int)	4e7b82d986a2	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::remove(t_combat_creature *)	6b4391736fa3	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::remove_creature_label(t_abstract_combat_object *)	add95d3c3164	end_combat: creature outside of the loops, armies and players as locals
@@ -281,7 +283,7 @@ t_battlefield::update_retaliation()	fef1fba9db79	end_combat: creature outside of
 t_battlefield::update_state()	99cd9f569821	compiled with one value more of the state (eight entries in the table): equal; it is the value 2, which waits for the other computer's acting creature (set_acting_remote)
 t_battlefield::use_town_gate()	2965b93c82c2	compiled without the virtual get_controller (there a function of the base class): equal; the loop over the creatures is 2002's; before: open: 2002 has one iterator constructor fewer; the rest equal
 t_battlefield::wait_action()	8084cece30f5	Complete's own: m_action_is_announced = false; compiled so: equal
-t_battlefield::write(std::streambuf &) const	6caf4964945b	compiled without the test for objects that are not stored, the second number and what follows the castle's objects: equal
+t_battlefield::write(std::streambuf &) const	dbb7aa664ebf	compiled without the test for objects that are not stored, the second number and what follows the castle's objects: equal; the types of the numbers are those of the Mac program; the 6 bytes less in front of the two sizes are places of the frame, with and without the type at put; before: compiled without the test for objects that are not stored, the second number and what follows the castle's objects: equal
 t_battlefield::~t_battlefield()	99586e28834c	Complete has six members with destructors more (6 times 12h bytes), all other calls at their distances; compiled, clear() is equal without m_shading_creature
 t_combat_creature::get_spell_animation() const	827fe85f1838	end_combat: creature outside of the loops, armies and players as locals
 t_combat_creature::set_spell_animation(t_counted_ptr<t_spell_effect_window>)	cc9b0ae6e3df	end_combat: creature outside of the loops, armies and players as locals

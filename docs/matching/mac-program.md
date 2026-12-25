@@ -40,6 +40,11 @@ The order holds for objects of one size. Larger ones lie above smaller ones, who
 then of 8, then of 4, and in `open_gate` the rectangles of the copied `mark_gate` lie above the handler of `open_gate` itself. So compare a
 text with texts, not with a rectangle.
 
+**An argument counts one level deeper.** In `list.push_back(!f(x))` the objects of `f` stand where those of a function called by
+`push_back` would, if both are copied, and so behind the objects of later calls. A model with CodeWarrior does the same. In
+`t_dialog_caravan_creation::init_dialog` (`0x2d2a70`) the objects of `setup_pathfinder` in the loop look like a lost helper for this
+reason, and nothing is lost. `T x(f())` and `T x = f()` give the same Mac code, so the frame cannot tell them apart.
+
 CodeWarrior Pro 6 keeps the same order in a model of these two functions. A helper without an object of its own, and one that only gets or
 returns a reference, leaves nothing there. The frame does not tell the helper's name, and not how it takes its parameters.
 

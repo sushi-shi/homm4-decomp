@@ -8,7 +8,8 @@
 use crate::buffer::{CaravanState, ObjectState, WholeObject};
 use crate::part::{choice, record};
 use crate::{
-    ActorAction, As, Buffer, Direction, Id, LevelPoint, Listed, Maybe, Point, RawPoint, Stored, Unset, Versioned,
+    ActorAction, As, Buffer, Direction, Id, LevelPoint, Listed, Maybe, Point, RawPoint, Sometimes, Stored, Unset,
+    Versioned,
 };
 
 crate::names::keys! {
@@ -85,10 +86,10 @@ record! {
         visible_enemy_direction: i32,
         previous: RawPoint,
         going: As<i32, Going>,
-        /// The search for a human player does not set these three.
-        barrier: Unset<4>,
-        danger: Unset<4>,
-        value: Unset<4>,
+        /// Only the search for a computer player sets these three.
+        barrier: Sometimes<f32>,
+        danger: Sometimes<f32>,
+        value: Sometimes<f32>,
         is_reached: u32,
         blocked_by_enemy: u32,
         was_visited: u32,
@@ -111,15 +112,15 @@ record! {
         /// What [`Search`] has as numbers of 0 or 1 and as directions.
         bits: u32,
         adjusted_move_cost: u32,
-        barrier: Unset<4>,
+        barrier: Sometimes<f32>,
         /// The address of the creatures that have to be fought.
         enemy: Unset<4>,
-        danger: Unset<4>,
+        danger: Sometimes<f32>,
         previous: RawPoint,
         move_cost: u32,
         movement_left: u32,
         going: As<i32, Going>,
-        value: Unset<4>,
+        value: Sometimes<f32>,
         place: RawPoint,
     }
 }

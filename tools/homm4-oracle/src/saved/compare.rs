@@ -206,6 +206,7 @@ impl Differences {
         let what = match sort {
             Sort::Set => return self.lines.push(line),
             Sort::Unset => "not set by the game",
+            Sort::Sometimes => "not always set by the game",
             Sort::Clock => "a time of the clock",
         };
         self.others.push(line);

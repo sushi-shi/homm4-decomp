@@ -7,8 +7,8 @@ t_artifact_effect::read(std::streambuf &)	0d2975fb468b	equal to 2002
 t_artifact_effect::write(std::streambuf &) const	f361df7da966	equal to 2002
 t_artifact_effect::~t_artifact_effect()	b4f911769096	equal to 2002
 t_artifact_prop::t_aligned_bonus_base::accept(t_artifact_effect_visitor &)	9c5df459a829	equal to 2002
-t_artifact_prop::t_aligned_bonus_base::read(std::streambuf &)	487f4ec26397	equal to 2002
-t_artifact_prop::t_aligned_bonus_base::write(std::streambuf &) const	1350f8b3d0dc	equal to 2002
+t_artifact_prop::t_aligned_bonus_base::read(std::streambuf &)	8cd90fd88b2f	equal to 2002
+t_artifact_prop::t_aligned_bonus_base::write(std::streambuf &) const	28fc2b517c55	equal to 2002
 t_artifact_prop::t_attack::read(std::streambuf &)	1b85bdaf1c9a	equal to 2002
 t_artifact_prop::t_attack::write(std::streambuf &) const	e82ed52bdba7	equal to 2002
 t_artifact_prop::t_cast_once_in_combat_base::accept(t_artifact_effect_visitor &)	c7426c4ef393	Complete's own, not in 2002; read, nothing written out

@@ -33,6 +33,11 @@ battlefield_preset_map	t_bitmap_layer::get_alpha_mask() const	replaced	the text 
 battlefield_preset_map	t_bitmap_layer::get_row(int) const	replaced	the text of 2002 that called it is gone in Complete
 battlefield_preset_map	t_paletted_layer::get_data() const	replaced	the text of 2002 that called it is gone in Complete
 battlefield_preset_map	t_owned_array<unsigned char>::reset(unsigned char *)	replaced	the text of 2002 that called it is gone in Complete
+combat_ai	t_abstract_combat_ai_action::t_abstract_combat_ai_action(t_battlefield &, bool, double)	replaced	Complete's constructor takes neither never_use nor a weight: the weight draws with ids now and is set behind it
+combat_ai	t_combat_ai_defend_action::t_combat_ai_defend_action(t_battlefield &, bool, double)	replaced	Complete's constructor takes neither never_use nor a weight: the weight draws with ids now and is set behind it
+combat_ai	t_combat_ai_ranged_area_action::t_combat_ai_ranged_area_action(t_battlefield &, t_counted_ptr<t_area_effect_point> const &, bool, double)	replaced	Complete's constructor takes neither never_use nor a weight: the weight draws with ids now and is set behind it
+combat_ai	t_combat_ai_ranged_single_action::t_combat_ai_ranged_single_action(t_battlefield &, t_counted_ptr<t_combat_creature>, int, bool, double)	replaced	Complete's constructor takes neither never_use nor a weight: the weight draws with ids now and is set behind it
+combat_ai	t_combat_ai_wait_action::t_combat_ai_wait_action(t_battlefield &, bool, double)	replaced	Complete's constructor takes neither never_use nor a weight: the weight draws with ids now and is set behind it
 creature_bank	t_player::gain(t_material_array const &)	replaced	gain is an ordinary function of player.cpp in Complete; on_combat_end calls it
 abstract_adv_actor	t_owned_ptr<?abstract_adv_actor::t_highlight_subimage>::swap(t_owned_ptr<?abstract_adv_actor::t_highlight_subimage> &)	put back	operator= of the counted pointer goes through swap
 abstract_adventure_map	t_vector_set<t_map_point_2d>::erase(t_map_point_2d const *)	open	four calls between the lights and the objects of apply_height_map(int, map) are not explained; nothing calls that function

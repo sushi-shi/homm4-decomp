@@ -191,7 +191,7 @@ rva	kind	unit	name
 0x1ac8d0	function	-	??0?$t_abstract_cache@Vt_cross_campaign_carryover@@@@IAE@PAV?$t_abstract_cache_data@Vt_cross_campaign_carryover@@@@@Z
 0x1ac8f0	function	-	??1?$t_abstract_resource_cache_data@Vt_cross_campaign_carryover@@@@UAE@XZ
 0x1ac9d0	function	-	??1?$t_abstract_cache_data@Vt_cross_campaign_carryover@@@@UAE@XZ
-0x1aca20	function	-	??0?$t_ptr_cache_data@Vt_cross_campaign_carryover@@@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABUt_resource_directory@@@Z
+0x1aca20	function	-	??0?$t_ptr_cache_data@Vt_cross_campaign_carryover@@@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAUt_resource_directory@@@Z
 0x1acac0	function	-	?get_prefix@?$t_ptr_cache_data@Vt_cross_campaign_carryover@@@@EBEPBDXZ
 0x1acad0	function	-	?do_read@?$t_ptr_cache_data@Vt_cross_campaign_carryover@@@@EAEPAVt_cross_campaign_carryover@@AAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@PAVt_progress_handler@@@Z
 0x1acbf0	function	-	??_G?$t_abstract_cache_data@Vt_cross_campaign_carryover@@@@UAEPAXI@Z

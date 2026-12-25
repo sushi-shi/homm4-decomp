@@ -21,6 +21,7 @@
 #include "network_peer.h"
 #include "network_player_info.h"
 #include "new_map_options_dialog.h"
+#include "player_name_value.h"
 #include "replace_keywords.h"
 #include "saved_game_header.h"
 #include "scrollbar.h"

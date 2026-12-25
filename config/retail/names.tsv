@@ -856,7 +856,7 @@ rva	kind	unit	name
 0x570648	data	-	__real@8@00000000000000000000
 0x5707ac	data	-	??_8t_abstract_combat_creature@@7B@
 0x5709b8	data	-	??_8t_abstract_stationary_adv_object@@7B@
-0x5709d0	data	abstract_tile	_k_pi
+0x5709c8	data	abstract_tile	_k_pi
 0x570a70	data	-	__real@8@c00ed556000000000000
 0x570a78	data	-	__real@8@3ffec000000000000000
 0x570a80	data	-	__real@8@40058000000000000000
@@ -952,7 +952,6 @@ rva	kind	unit	name
 0x574df0	data	-	??_8t_adv_garrison@@7B@
 0x574df8	data	-	??_8t_adv_garrison@@7Bt_adventure_object@@@
 0x574e04	data	-	??_8t_adv_garrison@@7Bt_abstract_stationary_adv_object@@@
-0x574e18	data	-	__real@4@400abb80000000000000
 0x574fb0	data	-	??_8t_adv_keymaster_tent@@7Bt_adventure_object@@@
 0x574fbc	data	-	??_8t_adv_keymaster_tent@@7Bt_abstract_stationary_adv_object@@@
 0x575158	data	-	??_8t_adv_mages_chest@@7Bt_adventure_object@@@

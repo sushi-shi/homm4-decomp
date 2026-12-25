@@ -10,6 +10,7 @@
 #include "external_string.h"
 #include "interface_help.h"
 #include "network_manager.h"
+#include "player_name_value.h"
 #include "player_setup.h"
 #include "standard_fonts.h"
 #include "streambuf_operators.h"

@@ -350,7 +350,7 @@ double t_summon_phantom::ai_weight(t_combat_creature const& target) const
 
 	if (target.get_controller() == m_caster->get_controller())
 		value *= target.get_ai_melee_reduction();
-	if (battlefield.can_shoot(target) && m_caster->get_controller() == target.get_controller())
+	if (battlefield.can_shoot(target) && target.get_controller() == m_caster->get_controller())
 	{
 		double ranged_value = (target.get_attacks(true) + 1) * damage * target.get_offense(true) * 0.5 * target.get_ai_ranged_reduction();
 

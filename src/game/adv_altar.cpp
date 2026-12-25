@@ -26,8 +26,7 @@
 
 namespace
 {
-	int const   k_random_map_version = 1;
-	float const k_base_value = 100.0f;
+	int const k_random_map_version = 1;
 
 	DATA(0x00971d48)
 	char const* const k_model_names[k_primary_skill_count] = {
@@ -41,6 +40,7 @@ namespace
 		"Scholars.Sorcerer",
 		"Scholars.Druid",
 	};
+	float const k_base_value = 100.0f;
 
 	t_register_with_type<t_adv_altar>     k_registration(k_adv_object_teacher);
 	t_object_registration<t_random_altar> k_random_registration(k_adv_object_random_teacher);

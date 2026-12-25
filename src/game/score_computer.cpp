@@ -60,17 +60,9 @@ static int const k_points_per_quest[k_map_size_count] = { 48, 24, 12, 8 };
 DATA(0x00991138)
 static int const k_maximum_artifact_score = 76;
 
-struct t_artifact_points
-{
-	int treasure;
-	int minor;
-	int major;
-	int relic;
-	int divine;
-};
-
+// For a treasure, a minor and a major artifact, a relic and an artifact of the gods.
 DATA(0x0099113c)
-static t_artifact_points const k_artifact_points[k_map_size_count] =
+static int const k_artifact_points[k_map_size_count][5] =
 {
 	{ 10, 20, 40, 76, 76 },
 	{  5, 10, 20, 45, 45 },
@@ -115,19 +107,19 @@ static int get_artifact_value(t_artifact const& artifact, t_map_size map_size)
 	switch (artifact.get_level())
 	{
 		case k_artifact_treasure:
-			value = k_artifact_points[map_size].treasure;
+			value = k_artifact_points[map_size][0];
 			break;
 		case k_artifact_minor:
-			value = k_artifact_points[map_size].minor;
+			value = k_artifact_points[map_size][1];
 			break;
 		case k_artifact_major:
-			value = k_artifact_points[map_size].major;
+			value = k_artifact_points[map_size][2];
 			break;
 		case k_artifact_relic:
-			value = k_artifact_points[map_size].relic;
+			value = k_artifact_points[map_size][3];
 			break;
 		case k_artifact_divine:
-			value = k_artifact_points[map_size].divine;
+			value = k_artifact_points[map_size][4];
 			break;
 		default:
 			value = 0;

@@ -122,7 +122,6 @@ void t_adv_treasure_chest::activate_trigger(t_army* army, t_adv_map_point const&
 	else
 	{
 		t_player* player = army->get_owner();
-
 		if (!player->is_computer())
 		{
 			t_counted_ptr<t_treasure_chest_window> window = new t_treasure_chest_window(frame, this);

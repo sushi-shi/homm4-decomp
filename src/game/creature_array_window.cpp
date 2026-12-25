@@ -1046,8 +1046,8 @@ int t_creature_array_window::get_transfer_cost(t_creature_stack const& stack, t_
 VA(0x00647660, 0x442)
 void t_creature_array_window::swap(t_creature_array_window* other)
 {
-	t_creature_array& army = *m_army;
 	t_creature_array& other_army = *other->m_army;
+	t_creature_array& army = *m_army;
 	int               i;
 
 	for (i = 0; i < t_creature_array::k_size; i++)

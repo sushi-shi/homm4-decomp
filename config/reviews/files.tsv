@@ -9,6 +9,14 @@ file	functions	changed	left
 # 3: automatic_spells to combat_context_army
 
 # 4: combat_context_coliseum to default_artifacts
+include/game/combat_escape_data.h	3	1	public members, and getters that only report_combat_results uses
+src/game/combat_escape_data.cpp	4	1	-
+include/game/combat_random_number_generator.h	4	3	the names of the purposes are ours, from the calls
+src/game/combat_random_number_generator.cpp	5	3	-
+include/game/combat_results_listener.h	2	0	-
+src/game/combat_results_listener.cpp	7	1	apply_results has a local that only the bytes ask for
+include/game/creature_array_window.h	15	0	the names of the layouts and of the kinds of change are ours
+src/game/creature_array_window.cpp	47	0	-
 
 # 5: default_heroes to help_balloon
 

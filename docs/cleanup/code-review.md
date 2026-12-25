@@ -29,6 +29,8 @@ what is left to judge is names, constants and comments. The others get the full 
 
 | Function | Finding | Why it stays |
 | --- | --- | --- |
+| `t_combat_results_listener::apply_results` | `bool is_over` is a local for one test. `battlefield.cpp` and `run_combat.cpp` ask `if (!map->is_game_over())` | The plain test exchanges two operands in the last loop, also with the rest inside of the `if` as there |
+| `t_combat_escape_data` | Everybody reads its members but `report_combat_results`, which has three getters | Two of them are needed there: with the members `positions` and `town_names` in their place its two functions are not exact. Nothing shows a getter elsewhere, and no other build has the class |
 
 ## Errors of the original
 

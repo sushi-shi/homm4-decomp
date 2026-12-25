@@ -4161,7 +4161,7 @@ void t_map_renderer::set_team_view(int team)
 		impl->m_team_view = team;
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 t_screen_rect t_map_renderer::get_adv_object_extent(int object_id) const
 {
 	t_impl const*                impl = m_impl.get();
@@ -4177,7 +4177,7 @@ t_abstract_adventure_map const& t_map_renderer::get_adventure_map() const
 	return m_impl->m_map;
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 bool t_map_renderer::get_view_grid() const
 {
 	return m_impl->m_view_grid;
@@ -4189,7 +4189,7 @@ int t_map_renderer::get_view_level() const
 	return m_impl->m_view_level;
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 bool t_map_renderer::get_view_passability() const
 {
 	return m_impl->m_view_passability;
@@ -4670,7 +4670,7 @@ void t_map_renderer::refresh()
 	on_rects_dirtied(rects);
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 void t_map_renderer::set_view_grid(bool view_grid)
 {
 	t_impl* impl = m_impl.get();
@@ -4696,7 +4696,7 @@ void t_map_renderer::set_view_level(int level)
 	refresh();
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 void t_map_renderer::set_view_passability(bool view_passability)
 {
 	t_impl* impl = m_impl.get();
@@ -4707,8 +4707,9 @@ void t_map_renderer::set_view_passability(bool view_passability)
 	refresh();
 }
 
-// Only the editor calls this. Each tile has 16 by 16 subtiles, and the low bits of the result tell the subtile. The point is
-// looked up on a level tile:
+// Dead in retail (never called): only the editor calls it.
+//
+// Each tile has 16 by 16 subtiles, and the low bits of the result tell the subtile. The point is looked up on a level tile:
 //
 //        /\            top edge of the tile at the column of the point, where the heights of its corners put it
 //       /| \

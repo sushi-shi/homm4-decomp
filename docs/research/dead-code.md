@@ -43,7 +43,8 @@ developers.
 - **Wrong sounds.** A sign plays the sound of a shipyard, a shipyard or ferry that of a shrine, and a shrine that of a
   sign. `0x0046DB80`
 - **Fountains and springs.** Whether the text says that nobody got anything depends on the last hero of the army alone.
-  `0x00441950`
+  The Fountain of Strength, the Fountain of Vigor and the Pool of Power promise 20% more damage or hit points; their
+  spells give 25%. `0x00441950`
 - **Creature banks.** If a bank would give more artifacts than fit, the surplus is taken away and should come back as
   others. It never does. `0x00649F20`
 - **The announcement of a week** that brings gold can name the wrong thing, such as "1000 wood" for 1000 gold.

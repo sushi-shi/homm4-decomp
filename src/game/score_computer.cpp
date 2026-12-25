@@ -320,6 +320,7 @@ void calculate_scores(t_adventure_map const& map, int team, t_final_scores& scor
 		scores.time_score += k_time_bonus[period];
 	else if (period + 1 > 8)
 	{
+		// Each period after the eighth takes 5 percent away, until 30 are left.
 		int percent = 100 - (period + 1 - 8) * 5;
 
 		if (percent < 30)

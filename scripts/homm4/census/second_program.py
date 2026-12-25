@@ -10,6 +10,8 @@ Both were linked from the same objects in the same order, so a pair never crosse
 fields of a function lead to the same things in both programs, and most votes decide. A virtual table that is found this way tells its
 functions, which are often too short for anything else.
 
+What neither can tell stands in config/retail/second-pairs.tsv: mostly the trees of RTM's own library, whose code is another one.
+
               Complete    a  b  c  d  e
                           |  |     |  |        c is new there or gone, or too different to tell
               Chinese     a  b     d  e
@@ -35,6 +37,7 @@ FOLDER = ROOT / "build/second-target"
 FUNCTIONS = FOLDER / "functions.tsv"
 FIELDS = FOLDER / "fields.tsv"
 PROGRAM = ROOT / SPEC["inputs"]["cht-3_0"]["path"]
+FIXED = ROOT / "config/retail/second-pairs.tsv"
 #: An anchor has at least this many bytes that no field covers; shorter functions are alike by chance.
 ANCHOR = 48
 #: Two functions less alike than this are no pair.
@@ -162,12 +165,20 @@ def entries(program: Program, starts: dict[int, Function], table: int) -> list[i
     return found
 
 
-def refine(ours: Program, theirs: Program, pairs: dict[int, int]) -> dict[int, int]:
+def refine(ours: Program, theirs: Program, pairs: dict[int, int], fixed: dict[int, int | None]) -> dict[int, int]:
     """Correct and complete the pairs by what equal functions refer to; everything of Complete -> its place there.
 
     Short functions are alike by chance, and one in a wrong pair speaks for a wrong place. So a function has as many votes as bytes
-    that no field covers, and it takes more than two such short ones to part a pair with the same code."""
+    that no field covers, and it takes more than two such short ones to part a pair with the same code. No vote changes a pair of
+    `fixed`; one that most votes contradict is reported."""
     here, there = ({function.rva: function for function in side.functions} for side in (ours, theirs))
+    if wrong := [rva for rva, place in fixed.items() if rva not in here or place is not None and place not in there]:
+        raise SystemExit(f"[second-target] {FIXED.name}: no function starts at " + ", ".join(map(hex, wrong)))
+
+    def settled(found: dict[int, int]) -> dict[int, int]:
+        return {rva: place for rva, place in (found | fixed).items() if place is not None}
+
+    pairs = settled(pairs)
     data: dict[int, int] = {}
     while True:
         votes: dict[int, Counter[int]] = defaultdict(Counter)
@@ -187,15 +198,24 @@ def refine(ours: Program, theirs: Program, pairs: dict[int, int]) -> dict[int, i
         places = {place: count.most_common(1)[0] for place, count in votes.items()}
         places = {place: winner for place, (winner, number) in places.items() if 2 * number > votes[place].total()
                   and (number >= 2 * ANCHOR or not parts(here.get(place), there.get(pairs.get(place)), there.get(winner)))}
-        better = pairs | {a: b for a, b in places.items() if a in here and b in there}
+        better = settled(pairs | {a: b for a, b in places.items() if a in here and b in there})
         tables = {a: b for a, b in places.items() if not ours.image.in_text(a)}
         if (better, tables) == (pairs, data):
-            return places | pairs
+            for rva, place in fixed.items():
+                if rva in places and places[rva] != place:
+                    print(f"[second-target] {FIXED.name}: {rva:#x} has {hex(place) if place is not None else 'no pair'}, but equal functions "
+                          f"of both programs lead to {places[rva]:#x}", flush=True)
+            return {rva: place for rva, place in (places | pairs).items() if fixed.get(rva, place) is not None}
         pairs, data = better, tables
 
 
+def fixed_pairs() -> dict[int, int | None]:
+    """The pairs of the table; None where there is no such function."""
+    return {int(row["rva"], 16): None if row["there"] == "-" else int(row["there"], 16) for row in tsv.read(FIXED)}
+
+
 def key() -> str:
-    parts = (Path(__file__), PROGRAM, VIEW)
+    parts = (Path(__file__), PROGRAM, VIEW, FIXED)
     return " ".join(hashlib.sha256(path.read_bytes()).hexdigest() for path in parts)
 
 
@@ -210,7 +230,7 @@ def refresh() -> None:
     print("[second-target] pairing the functions of both programs: once, about two minutes", flush=True)
     with ProcessPoolExecutor(2) as pool:
         ours, theirs = pool.map(read, (VIEW, PROGRAM))
-    places = refine(ours, theirs, in_order(ours.functions, theirs.functions))
+    places = refine(ours, theirs, in_order(ours.functions, theirs.functions), fixed_pairs())
     there = {function.rva: function for function in theirs.functions}
     pairs = [(function, there[places[function.rva]]) for function in ours.functions if places.get(function.rva) in there]
     home = defaultdict(list)

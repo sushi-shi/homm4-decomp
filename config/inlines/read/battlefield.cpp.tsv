@@ -105,7 +105,6 @@ t_battlefield::get_difficulty() const	47d8f9730a72	end_combat: creature outside 
 t_battlefield::get_gate_position() const	c5a3c9bf3795	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::get_gate_rect() const	59004088e50b	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::get_grail_data(bool) const	0a48e18fa036	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::get_impeded_angles(const t_combat_creature &, const t_map_point_2d &, bool *) const	a7cb608a6c9a	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::get_info_cursor() const	1311fa2c7174	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::get_last_battlefield_id() const	f07fbae54610	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::get_logical_point(const t_screen_point &) const	fef38a058f6a	end_combat: creature outside of the loops, armies and players as locals
@@ -287,3 +286,4 @@ t_battlefield::choose_action()	a9444ca8849c	compiled without the network, the sh
 t_battlefield::end_melee_attack(int, bool)	62391921c0f4	locals of 2002; 2002 asks has_ability(strike and return) where Complete has `returns`; the bound arguments follow from it
 mark_as_grass(const t_compound_object_model &, const t_map_point_2d &, t_battlefield &)	61e96f4417d4	equal to 2002; the column is moved by 15 before the row, which place_castle proves; before: end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::place_castle(const t_combat_castle &, const std::vector<t_combat_object_model_cache> &, t_town_type)	8cce5777656e	as in 2002 but for what Complete added (the town type as a parameter, has_id); the local that 2002 sets to 0 is in now; before: open: 2002 has an int local = 0 before the test for the gate; gate made from the town in 2002; extra ctor argument is Complete's
+t_battlefield::get_impeded_angles(const t_combat_creature &, const t_map_point_2d &, bool *) const	5d9cbed72175	end_combat: creature outside of the loops, armies and players as locals; footprint_size is shifted in place, as in March 2002: no variable for the half; before: end_combat: creature outside of the loops, armies and players as locals

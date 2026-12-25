@@ -125,6 +125,9 @@ int t_sanctuary::get_version() const
 	return k_version;
 }
 
+// Retail bug: on a new day this also selects the army of another human player who cannot pay. In a
+// network game the computer that ended the day shows that army and its creatures during the turn of
+// the opponent.
 VA(0x0080b630, 0x187)
 void t_sanctuary::dump_visitors()
 {

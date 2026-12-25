@@ -336,9 +336,10 @@ namespace
 	t_external_string const k_text_no_room("no_room.dwelling");
 }
 
-// Retail bug: the music that is stopped here comes back only after an ally is refused or the guards
-// are attacked. If the player recruits, or does not want to fight, it is silent until an army or a
-// town is selected. In front of a guarded dwelling the sound of recruiting is played twice.
+// Retail bug: in front of a guarded dwelling the sound of recruiting is played twice.
+//
+// Where this function returns without play_music, the music still comes back:
+// t_adventure_map::post_trigger plays that of the ground after every visit.
 VA(0x0043cf10, 0x987)
 void t_adv_dwelling::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                       t_adventure_frame* frame)

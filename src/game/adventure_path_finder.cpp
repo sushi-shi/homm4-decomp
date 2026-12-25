@@ -662,6 +662,8 @@ void t_adventure_path_finder::search_to(t_adv_map_point const* destination, unsi
 	}
 }
 
+// Despite its name: whether the point lies in the area that the army of a computer player patrols, or in the one of a danger
+// search.
 VA(0x004fff30, 0xfe)
 bool t_adventure_path_finder::validate_danger(t_adventure_path_point const& point)
 {

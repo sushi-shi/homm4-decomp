@@ -14,12 +14,12 @@
 
 class t_creature_array;
 
-// How an army comes to a cell. The names of the constants are missing.
+// How an army comes to a cell. The names of the constants are guesses.
 enum t_army_path_state
 {
-	k_army_path_on_land, // over land
+	k_army_path_on_land,    // over land
 	k_army_path_state_1,
-	k_army_path_at_sea, // on a ship; it goes on board there
+	k_army_path_at_sea,     // on a ship; it goes on board there
 	k_army_path_state_3,
 	k_army_path_keep_state, // for push(): as before; it comes out of a gateway there
 	k_army_path_by_terrain  // for push(): over land or on a ship, by the terrain
@@ -43,13 +43,13 @@ struct t_adventure_path_data
 	unsigned        visible_enemy_distance : 5;
 	unsigned        visible_enemy_can_attack : 1;
 	unsigned int      adjusted_move_cost; // with what barriers and dangers add for the computer player
-	float             barrier;            // what the ships cost that the way needs
+	float             barrier;            // for each ship to summon (1000) or to build, for the computer player
 	t_creature_array* enemy;              // that has to be fought here, for the computer player
-	float             danger;             // the value of the creatures that the way costs
+	float             danger;             // the part of the army's value that the way costs; from 1 on it is not taken
 	t_adv_map_point   previous;
 	unsigned int      move_cost;     // from the start to this cell
 	unsigned int      movement_left; // the movement that is left when the army comes here
-	t_army_path_state state;         // a ship can only be boarded where it is 0
+	t_army_path_state state;         // a ship can only be boarded where it is k_army_path_on_land
 	unsigned short    step_count;
 	float             value;              // what the cell is worth for the computer player
 };

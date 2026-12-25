@@ -72,7 +72,8 @@ public:
 	void                            reset_army();
 	void                            reset_danger();
 	void                            reset_player();
-	float                           value_lost_in_combat(t_creature_array const& attacker, t_creature_array const& defender, bool at_attacker);
+	float                           value_lost_in_combat(t_creature_array const& attacker, t_creature_array const& defender,
+	                                                     bool at_attacker);
 	float                           value_of_combat(t_creature_array const& attacker, t_creature_array const& defender);
 	float                           value_of_creature_swap(t_adventure_ai const& ai, t_creature_array const& left, t_creature_array const& right);
 

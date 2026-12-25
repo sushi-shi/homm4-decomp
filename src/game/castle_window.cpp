@@ -44,6 +44,7 @@
 
 DATA(0x00aa62d0)
 t_bitmap_group_cache              k_castle_background_bitmaps("dialog.castle_screen");
+// Dead in retail (never read).
 DATA(0x00aa62c8)
 t_bitmap_group_cache              k_icon_stats_27("icons.stats.27");
 DATA(0x00aa62b0)
@@ -377,6 +378,7 @@ void t_castle_window::update_creature_stats(t_castle_creature_window& window, t_
 	else
 		window.m_shots_text->set_text(k_text_not_applicable);
 	window.m_speed_text->set_text(format_string("%i", creature->get_speed()));
+	// In cells of the battlefield; the window of a creature in combat shows a third of it.
 	window.m_movement_text->set_text(format_string("%i", traits.combat_movement));
 	window.m_model_window->set(type);
 
@@ -630,7 +632,7 @@ void t_castle_window::close_click(t_button* button)
 	close();
 }
 
-// Folded with t_scenario_info_window::close_dialog.
+// Evidence: folded with t_scenario_info_window::close_dialog.
 void t_castle_window::close_dialog()
 {
 	if (is_open())

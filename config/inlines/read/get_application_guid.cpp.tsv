@@ -1,4 +1,3 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 get_application_guid()	76d9c1abb8d8	read whole; the calls lie where 2002 has them, nothing of the database fits
-get_installed_expansion()	a2b55715b357	Complete's own, read

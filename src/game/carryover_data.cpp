@@ -237,8 +237,8 @@ namespace
 
 VA(0x005bae00, 0x12d)
 t_hero_carryover_data::t_hero_carryover_data()
-	: m_alignment(static_cast<t_town_type>(-1)), m_biography_id(0), m_experience(0), m_class(static_cast<t_hero_class>(-1)),
-	  m_is_male(true), m_is_named_by_map(false), m_player_color(k_player_gray), m_portrait_id(0)
+	: m_alignment(k_town_none), m_biography_id(0), m_experience(0), m_class(k_hero_class_none), m_is_male(true),
+	  m_is_named_by_map(false), m_player_color(k_player_gray), m_portrait_id(0)
 {
 	std::fill(m_bonuses, m_bonuses + k_stat_count, 0);
 	std::fill(m_skills, m_skills + k_skill_type_count, k_mastery_none);
@@ -443,6 +443,9 @@ bool t_carryover_data::read(std::streambuf& stream)
 	return append(stream);
 }
 
+// Retail bug: the heroes of a second campaign are put behind those of the first, and the two heaps
+// together are no heap. retrieve_most_powerful_hero then may give a weaker hero than it could. The
+// two campaigns of the game that take heroes from others ask for each of them by name.
 VA(0x005bc000, 0x548)
 bool t_carryover_data::append(std::streambuf& stream)
 {
@@ -670,6 +673,11 @@ bool t_carryover_data::write_without_scores(std::streambuf& stream) const
 	return write(stream, false);
 }
 
+// Gives the heroes of the people to the colors that had them, for a campaign where the player
+// chooses the color.
+//
+// Retail bug: they go to the end of the heap of their color and are not sorted into it, as in
+// append.
 VA(0x005bd290, 0xef)
 void t_carryover_data::distribute_human_heroes()
 {

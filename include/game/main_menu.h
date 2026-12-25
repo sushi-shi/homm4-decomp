@@ -46,6 +46,10 @@ class t_main_menu : public t_window, public t_network_message_processor
 {
 public:
 	// One of the five lines of the menu.
+	//
+	// Evidence: the debug build still has the classes t_menu_animation and
+	// t_menu_still, and the members of most classes stand in the order of the alphabet.
+	// The two names are taken from there.
 	class t_item
 	{
 	public:
@@ -58,10 +62,10 @@ public:
 		void set(t_button* button, t_text_window* text);
 
 	private:
-		t_window*      m_unknown_0; // Dead in retail (never used): always 0, but set_visible would show and hide it with the button
+		t_window*      m_animation; // Dead in retail (never used): always 0
 		t_button*      m_button;
 		bool           m_is_locked; // the button stays as it is when the line is selected
-		t_window*      m_unknown_c; // Dead in retail (never used): the same
+		t_window*      m_still; // Dead in retail (never used): always 0
 		t_text_window* m_text;
 	}; // SIZE(t_item, 0x14)
 
@@ -129,7 +133,7 @@ protected:
 	t_counted_ptr<t_basic_dialog>      m_message_dialog; // that is open while the other computers do something
 	t_button*                          m_new_game_button;
 	t_screen_point                     m_menu_position; // of the menu for several players
-	t_button*                          m_multiplayer_button;
+	t_button*                          m_multiplayer_button; // Dead in retail (never read)
 	t_counted_ptr<t_dialog_password>   m_password_dialog;
 	t_counted_ptr<t_network_message>   m_setup_message; // that came before the dialog for it was open
 }; // SIZE(t_main_menu, 0x15c)

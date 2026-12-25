@@ -1,4 +1,5 @@
 #include "precompiled.h"
+
 #include "saved_combat.h"
 
 #include "adventure_frame.h"
@@ -52,7 +53,7 @@ t_saved_combat::t_saved_combat(t_counted_ptr<t_combat_context> context, t_combat
 {
 }
 
-// Folded with t_potential_creature::get_footprint_size.
+// Evidence: folded with t_potential_creature::get_footprint_size.
 t_combat_context* t_saved_combat::get_context() const
 {
 	return m_context;
@@ -75,21 +76,21 @@ bool t_saved_combat::read(std::streambuf& stream, t_adventure_map* map)
 
 	switch (get<signed char>(stream))
 	{
-		case k_combat_context_adv_object:
-			context = new t_combat_context_adv_object;
-			break;
-		case k_combat_context_army:
-			context = new t_combat_context_army;
-			break;
-		case k_combat_context_coliseum:
-			context = new t_combat_context_coliseum;
-			break;
-		case k_combat_context_2:
-		case k_combat_context_remote:
-		case k_combat_context_script:
-			return false;
-		default:
-			return false;
+	case k_combat_context_adv_object:
+		context = new t_combat_context_adv_object;
+		break;
+	case k_combat_context_army:
+		context = new t_combat_context_army;
+		break;
+	case k_combat_context_coliseum:
+		context = new t_combat_context_coliseum;
+		break;
+	case k_combat_context_2:
+	case k_combat_context_remote:
+	case k_combat_context_script:
+		return false;
+	default:
+		return false;
 	}
 	if (!context->read(stream, *map, *this))
 		return false;
@@ -232,7 +233,7 @@ bool t_saved_combat::launch(t_adventure_map* map, t_adventure_frame* frame)
 	return true;
 }
 
-// Folded with t_town::get_ai_town_data_cache.
+// Evidence: folded with t_town::get_ai_town_data_cache.
 t_battlefield_terrain_map* t_saved_combat::get_terrain_map()
 {
 	return m_terrain_map;
@@ -319,19 +320,19 @@ bool t_combat_context::base_read(std::streambuf& stream, t_adventure_map& map, t
 	return base_read(stream, map, version, saved_combat);
 }
 
-// Folded with t_combat_object_base::can_be_attacked.
+// Evidence: folded with t_combat_object_base::can_be_attacked.
 bool t_combat_context::save_allowed() const
 {
 	return false;
 }
 
-// Folded with t_combat_object_base::can_be_attacked.
+// Evidence: folded with t_combat_object_base::can_be_attacked.
 bool t_combat_context::keeps_artifacts() const
 {
 	return false;
 }
 
-// Folded with t_adv_actor_model::is_trigger_cell.
+// Evidence: folded with t_adv_actor_model::is_trigger_cell.
 bool t_combat_context::allows_auto_arrange(bool is_defender) const
 {
 	return true;
@@ -372,7 +373,7 @@ t_combat_context_adv_object::t_combat_context_adv_object(t_army* attacker, t_cre
 	m_army = attacker;
 }
 
-// Folded with t_abstract_combat_object::get_compound_object.
+// Evidence: folded with t_abstract_combat_object::get_compound_object.
 t_combat_context_type t_combat_context_adv_object::get_type() const
 {
 	return k_combat_context_adv_object;
@@ -426,6 +427,7 @@ bool t_combat_context_adv_object::write(std::streambuf& stream) const
 	put<unsigned short>(stream, 1);
 	if (!t_combat_context::write(stream))
 		return false;
+
 	unsigned int id = m_army->get_adventure_object()->get_global_id();
 
 	write_adventure_global_id(stream, id);
@@ -434,7 +436,7 @@ bool t_combat_context_adv_object::write(std::streambuf& stream) const
 	return true;
 }
 
-// Folded with t_combat_object_base::is_permanent.
+// Evidence: folded with t_combat_object_base::is_permanent.
 bool t_combat_context_adv_object::save_allowed() const
 {
 	return true;

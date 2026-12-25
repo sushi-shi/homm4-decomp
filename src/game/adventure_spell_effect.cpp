@@ -61,6 +61,7 @@ t_idle_processing_resumer::~t_idle_processing_resumer()
 	m_processor.suspend_idle_processing();
 }
 
+// The middle of the picture where the animation says nothing of its own.
 t_screen_point get_base_point(t_animation const& animation)
 {
 	t_screen_point result = animation.get_base_point();

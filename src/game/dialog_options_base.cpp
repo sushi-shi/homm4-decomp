@@ -116,7 +116,7 @@ DATA(0x00ab9be8)
 static t_external_string const k_text_sound("Sound.dialog");
 DATA(0x00ab9bd0)
 static t_external_string const k_text_music("Music.dialog");
-// Dead in retail (never used):
+// Dead in retail (never used).
 DATA(0x00ab9bb8)
 static t_external_string const k_text_animation_speed("Animation_Speed.dialog");
 DATA(0x00ab9ba0)

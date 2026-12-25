@@ -40,6 +40,8 @@ OPTION_WITH_PATH = re.compile(r"([-/][A-Za-z]+:?)(/.+)")
 #: What Wine prints around a program's own output.
 NOISE = re.compile(r"libEGL warning:|pci id for fd|MESA-LOADER:|wine:|(?:[0-9a-f]{4}:)?(?:err|fixme|warn):|\s*$")
 INCLUDE = re.compile(rb'^[ \t]*#[ \t]*include[ \t]*[<"]([^>"]+)[>"]', re.M)
+#: Windows takes 32,767 characters. What is longer goes into a response file.
+LONGEST = 16000
 #: The clock of a source without a time of its own: midnight of 24 December 2002, UTC.
 CLOCK = 1040688000
 #: Folder of the source tree -> its place on drive C:. The original had the headers beside the sources.
@@ -83,9 +85,12 @@ def translate(argument: str) -> str:
 def response_file(argument: str, scratch: Path) -> str:
     """`@file` -> a copy of the file with translated paths."""
     words = re.findall(r'(?:[^\s"]+|"[^"]*")+', Path(argument[1:]).read_text("latin-1"))
-    copy = scratch / Path(argument[1:]).name
-    copy.write_text("\n".join(map(translate, words)) + "\n", "latin-1")
-    return "@" + windows(copy)
+    return listed(list(map(translate, words)), scratch / Path(argument[1:]).name)
+
+
+def listed(arguments: list[str], file: Path) -> str:
+    file.write_text("\n".join(arguments) + "\n", "latin-1")
+    return "@" + windows(file)
 
 
 def outputs(arguments: list[str]) -> list[Path]:
@@ -203,7 +208,7 @@ def second(name: str) -> int:
 
 def stop_clock(environment: dict[str, str], name: str) -> None:
     now = datetime.fromtimestamp(second(name), timezone.utc)
-    environment |= {"LD_PRELOAD": os.environ["VC6WINE_FAKETIME"], "FAKETIME": now.strftime("%Y-%m-%d %H:%M:%S"), "TZ": "UTC",
+    environment |= {"LD_PRELOAD": os.environ["VC6WINE_FAKETIME"], "FAKETIME": now.strftime("%Y-%m-%d %H:%M:%S"),
                     "FAKETIME_DONT_FAKE_MONOTONIC": "1", "NO_FAKE_STAT": "1"}
 
 
@@ -245,12 +250,15 @@ def main() -> int:
                    "INCLUDE": f"{windows(directx)}\\include;{windows(msvc)}\\include",
                    "LIB": f"{windows(directx)}\\lib;{windows(msvc)}\\lib"}
     if exact := "VC6WINE_FAKETIME" in os.environ:
+        environment["TZ"] = "UTC"       # already when the prefix is made: the linker asks Windows for the local time and the zone
         prepare(Path(os.environ["WINEPREFIX"]), msvc, directx, environment)
     with tempfile.TemporaryDirectory(prefix="vc6wine-") as scratch:
         if exact and tool == "cl" and on_drive_c(Path(arguments[-1])):
             arguments, folder = exact_compile(arguments, environment, msvc)
         else:
             arguments = [response_file(argument, Path(scratch)) if argument.startswith("@") else translate(argument) for argument in arguments]
+        if sum(map(len, arguments)) > LONGEST:
+            arguments = [listed(arguments, Path(scratch) / "arguments.rsp")]
         if exact and tool == "link":
             stop_clock(environment, expected[0].name)
             environment["WINEDLLOVERRIDES"] += ";msvcrt=n,b"

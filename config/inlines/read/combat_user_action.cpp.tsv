@@ -24,7 +24,7 @@ name	hash	note
 -::t_combat_user_action_spell::get_action() const	3611020e0285	read beside 2002, nothing lost
 -::t_combat_user_action_spell::get_cursor(t_battlefield &, std::string &)	b0e57edb0e98	every distance of 2002: m_screen_point is read directly, not by get_screen_point
 -::t_combat_user_action_spell::t_combat_user_action_spell(const t_screen_point &)	b4f911769096	read beside 2002, nothing lost
-compare_user_actions(t_combat_user_action *, t_combat_user_action *)	67b6335ac53d	read beside 2002, nothing lost
+compare_user_actions(t_combat_user_action *, t_combat_user_action *)	8ee0808c66b2	read beside 2002, nothing lost
 create_melee_action(t_battlefield &, const t_screen_point &, t_combat_creature *)	557149b8e022	every distance of 2002: if and else, and one return 0 at the end
 create_move_action(t_battlefield &, const t_screen_point &)	82c0110245dc	as in 2002 but for the cost, which had 16 bits there (combat_path_finder_base.h); compiled so: equal, 13 calls
 create_ranged_action(t_battlefield &, const t_screen_point &, t_combat_creature *)	7029c8dc14a4	compiled with has_ability(k_ability_area_effect) for has_area_effect_attack and the radius 1 for get_area_attack_radius: equal

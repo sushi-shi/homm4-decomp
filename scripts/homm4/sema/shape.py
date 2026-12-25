@@ -276,8 +276,15 @@ def helpers(unit: str) -> bool:
     own = rows(unit)
     full = undecorated(sorted({row.name for row in own}))
     text = {name: short(spelling) for name, spelling in full.items()}
-    inline = [row for row in own if (row.ours or row.debug).kind == "inline"            # and written by the game's authors
-              and not re.match(r"std::|\[thunk\]|.*`(?:vector|scalar) deleting", full[row.name])]
+    held = {re.sub(r" ?const$", "", full[row.name]) for row in own if row.ours}
+
+    def told(row: Row) -> bool:
+        """The game's authors wrote it, or ours has its twin of the library with or without const: an object is const, or is not."""
+        name = full[row.name]
+        return not re.match(r"std::|\[thunk\]|.*`(?:vector|scalar) deleting", name) \
+            or row.ours is None and name.startswith("std::") and re.sub(r" ?const$", "", name) in held
+
+    inline = [row for row in own if (row.ours or row.debug).kind == "inline" and told(row)]
     called = {plain(call) for row in own if row.ours for _, call in row.ours.calls}
     lost = [row for row in inline if row.verdict == ABSENT and plain(row.name) not in called]
     moved = [row for row in inline if row.verdict == ABSENT and plain(row.name) in called]

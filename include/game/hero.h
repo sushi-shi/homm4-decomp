@@ -32,7 +32,7 @@ struct t_default_hero;
 
 enum t_offense_type;
 
-// When a hero has all the experience that a map allows.
+// The message for a hero who has all the experience that a map allows.
 extern t_external_string const k_max_level_reached;
 extern t_external_string const k_max_level_reached_title;
 
@@ -203,7 +203,7 @@ public:
 	int  get_hit_points(int level) const;
 	bool in_spellbook(t_spell spell) const
 	{
-		return m_known_spells.test(spell);
+		return m_known_spells[spell];
 	}
 	int get_level() const
 	{
@@ -350,7 +350,9 @@ private:
 	bool read_triggerable_events_from_map(std::streambuf& stream, int version);
 	bool write_events(std::streambuf& stream) const;
 
-	int                                                     m_unknown_9c;       // Dead in retail (never read): always -1, nothing names it
+	// Dead in retail (never read): always -1. The members stand in the order of the alphabet, so
+	// its name begins with "ai" as well.
+	int                                                     m_unknown_9c;
 	int                                                     m_ai_spell_offense; // less than 0 until it is computed
 	int                                                     m_ai_importance;
 	t_town_type                                             m_alignment;
@@ -390,8 +392,9 @@ private:
 	t_university_diploma_array                               m_diplomas;
 	bool                                                     m_uses_spellcaster_model;
 	std::vector<bool>                                        m_visited; // by the numbers of the single use objects
-	int m_well_recharge_level; // the spell points that wells have given today, in percent of the maximum
-	int m_wounds;
+	// The spell points that wells have given today, in percent of the maximum.
+	int                                                      m_well_recharge_level;
+	int                                                      m_wounds;
 }; // SIZE(t_hero, 0x7f8)
 
 #endif

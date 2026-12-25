@@ -34,10 +34,10 @@ int const k_spell_property_high_priority = 0x40000; // a mage guild gets one of 
 int const k_spell_property_line_of_sight = 0x80000;
 int const k_spell_property_mass_effect = 0x100000;
 int const k_spell_property_mind = 0x200000;
-int const k_spell_property_physical = 0x400000;
+int const k_spell_property_physical = 0x400000; // cannot be dispelled
 int const k_spell_property_resisted = 0x800000;
 int const k_spell_property_resisted_if_enemy = 0x1000000;
-int const k_spell_property_single_target = 0x2000000;
+int const k_spell_property_single_target = 0x2000000; // a hero or creature can keep it as the default spell
 int const k_spell_property_summoning = 0x4000000;
 int const k_spell_property_targets_bodies = 0x8000000;
 int const k_spell_property_teachable = 0x10000000; // a hero can learn it
@@ -61,8 +61,8 @@ t_ai_spell_type get_ai_spell_type(t_spell spell);
 int             get_ai_spell_value(t_spell spell);
 // The power for a hero of that level (0 for creatures), or how many creatures the spell summons.
 int             get_basic_spell_power(t_spell spell, int level, int percentage);
-// How many spells of a level a mage guild gets, from its own alignment or from a neighbouring one.
-int             get_mage_guild_spell_count(int level, bool is_neighbour);
+// How many spells of a level a mage guild gets, from its own alignment or from a neighboring one.
+int             get_mage_guild_spell_count(int level, bool is_neighbor);
 std::string     get_mage_guild_text(t_spell spell); // for a hero in a mage guild
 std::string     get_short_spell_name(t_spell spell);
 t_spell         get_spell(std::string keyword); // k_spell_none if there is no such keyword

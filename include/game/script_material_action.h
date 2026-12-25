@@ -34,7 +34,7 @@ public:
 }; // SIZE(t_script_give_material, 0x28)
 
 template <>
-class t_script_action<k_script_give_material> : public t_script_action_base<k_script_give_material, t_script_give_material>
+class t_script_action<k_script_give_materials> : public t_script_action_base<k_script_give_materials, t_script_give_material>
 {
 };
 
@@ -45,7 +45,7 @@ public:
 }; // SIZE(t_script_take_material, 0x28)
 
 template <>
-class t_script_action<k_script_take_material> : public t_script_action_base<k_script_take_material, t_script_take_material>
+class t_script_action<k_script_take_materials> : public t_script_action_base<k_script_take_materials, t_script_take_material>
 {
 };
 

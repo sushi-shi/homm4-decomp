@@ -23,7 +23,7 @@ bool t_script_has_artifact::evaluate(t_expression_context_hero const& context) c
 
 		return do_evaluate(player);
 	}
-	if (m_target.stack == k_script_stack_target_hero)
+	if (m_target.stack == k_script_stack_target_this)
 		return do_evaluate(context.hero);
 
 	t_creature_array const* army = select_creature_array_by_target(m_target.stack, 0, context.army, context.other_army);

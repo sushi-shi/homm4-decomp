@@ -61,7 +61,7 @@ void t_adv_garrison::activate_trigger(t_army* army, t_adv_map_point const& point
 	{
 		t_counted_ptr<t_adventure_map> map = get_map();
 
-		execute_script(k_garrison_event_attacked, army);
+		execute_script(k_garrison_event_begin_combat, army);
 		if (map->is_game_over())
 			return;
 		if (is_alive())
@@ -72,7 +72,7 @@ void t_adv_garrison::activate_trigger(t_army* army, t_adv_map_point const& point
 			run_combat(*context, false, false);
 			return;
 		}
-		execute_script(k_garrison_event_captured, army);
+		execute_script(k_garrison_event_lose_combat, army);
 		if (map->is_game_over())
 			return;
 
@@ -108,10 +108,10 @@ void t_adv_garrison::on_combat_end(t_army* army, t_combat_result result, t_creat
 		set_can_remove_garrison(true);
 	if (attacker_lost(result))
 	{
-		execute_script(k_garrison_event_defended, army);
+		execute_script(k_garrison_event_win_combat, army);
 		return;
 	}
-	execute_script(k_garrison_event_captured, army);
+	execute_script(k_garrison_event_lose_combat, army);
 	if (map->is_game_over())
 		return;
 	if (!empty())
@@ -124,7 +124,7 @@ void t_adv_garrison::visit(t_army* army, t_adventure_frame* frame)
 {
 	t_counted_ptr<t_adventure_map> map = get_map();
 
-	execute_script(k_garrison_event_visited, army);
+	execute_script(k_garrison_event_entered, army);
 	if (map->is_game_over())
 		return;
 	if (!same_team(army->get_owner(), get_owner()))

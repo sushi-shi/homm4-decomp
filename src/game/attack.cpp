@@ -96,8 +96,8 @@ namespace
 		m_battlefield.start_animation(m_target, k_spell_devour, handler, message);
 	}
 
-	// The damage that a creature takes from a fire shield, from holy retribution
-	// or from a magic weapon.
+	// The damage that a creature takes from Fire Shield, Retribution, Fire Aura or the fire of a
+	// hero's weapon.
 	class t_fire_shield : public t_delayed_effect
 	{
 	public:
@@ -166,6 +166,7 @@ static void start_freeze(t_counted_ptr<t_combat_creature> attacker, t_counted_pt
 	}
 }
 
+// Three of ten attacks freeze the target.
 VA(0x00554470, 0x2af)
 static void check_freeze(t_battlefield& battlefield, t_counted_ptr<t_combat_creature> attacker,
                          t_counted_ptr<t_combat_creature> target)
@@ -278,7 +279,7 @@ void t_attack::check_stone_gaze()
 	int chance = m_attacker->get_stoning_chance(*target); // of 1000
 	int i;
 
-	if (m_attacker_count * chance < 500)
+	if (m_attacker_count * chance < 500) // less than half a creature can be expected
 		return;
 	if (m_attacker_count > k_max_attacker_rolls)
 	{
@@ -338,13 +339,15 @@ static void check_magic_damage(t_battlefield& battlefield, t_combat_creature* at
 	}
 }
 
-// Applies the damage and then all that an attack does besides.
+// Applies the damage and then all that an attack does besides. A stunning attack works with the
+// share of the hit points that it takes away, in percent, less 5. Three of ten attacks blind or
+// hypnotize. One of ten attackers devours a creature, but no more than a tenth of them together.
 //
-// Evidence: the ids of the two creatures are named in front of the rolls for stunning, blinding and
-// devouring. The code is the same without the names, but the game's inliner needs 42 to 170 tuples
-// more in this function than the calls written into the arguments give, with SP5 and with RTM. The
-// names themselves are guesses: the debug build rolls without ids. (int const& for the ids gives
-// the bytes as well, but the game's copy 0x006376a0 takes them by value.)
+// Chosen for the match, not proven: the ids of the two creatures have names in front of the rolls
+// for stunning, blinding and devouring, and stand in the call for hypnotizing.
+//
+// Evidence: written into all calls they give the same code in place, but then VC6 expands calls of
+// this function that the game keeps. The debug build rolls without ids.
 VA(0x00553440, 0xed7)
 void t_attack::resolve()
 {
@@ -478,7 +481,7 @@ void t_attack::resolve()
 		}
 		if (m_attacker->has_ability(k_ability_lightning) && can_affect(k_spell_lightning, *target))
 		{
-			int                           damage = m_attacker_count * 30;
+			int                           damage = m_attacker_count * 30; // the thunderbird's
 			t_counted_ptr<t_combat_spell> spell;
 
 			spell = create_combat_spell(*m_battlefield, k_spell_lightning);
@@ -523,7 +526,8 @@ namespace
 DATA(0x00aa0b10)
 static t_external_string const k_text_vampirism("combat_action.vampirism");
 
-// A part of the damage heals the attacker and brings his dead back to life.
+// Half of the damage heals the attacker and brings its dead back to life, a quarter if the target
+// is protected from death.
 VA(0x005549d0, 0x2ce)
 void t_attack::check_vampirism()
 {

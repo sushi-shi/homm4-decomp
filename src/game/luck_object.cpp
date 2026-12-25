@@ -25,6 +25,10 @@
 
 static int const k_version = 1;
 
+// The numbers of two of the six fountains.
+static int const k_fountain_of_fortune_subtype = 4;
+static int const k_fountain_of_youth_subtype = 5;
+
 namespace
 {
 	// Makes the objects of a class that wants to know how much it gives.
@@ -79,13 +83,15 @@ namespace
 	DATA(0x00abdec8)
 	t_register_object<t_luck_object> const k_faerie_ring_registration(1, k_adv_object_faerie_ring);
 	DATA(0x00abdec0)
-	t_register_object<t_luck_object> const k_fountain_of_fortune_registration(1, k_adv_object_fountain, 4);
+	t_register_object<t_luck_object> const k_fountain_of_fortune_registration(1, k_adv_object_fountain,
+	                                                                          k_fountain_of_fortune_subtype);
 	DATA(0x00abdeb8)
 	t_register_object<t_luck_object> const k_rainbow_registration(2, k_adv_object_rainbow);
 	DATA(0x00abdeb0)
 	t_register_object<t_morale_object> const k_buoy_registration(1, k_adv_object_buoy);
 	DATA(0x00abdea8)
-	t_register_object<t_morale_object> const k_fountain_of_youth_registration(1, k_adv_object_fountain, 5);
+	t_register_object<t_morale_object> const k_fountain_of_youth_registration(1, k_adv_object_fountain,
+	                                                                          k_fountain_of_youth_subtype);
 	DATA(0x00abdea4)
 	t_object_registration<t_adv_blattner_stone> const k_blattner_stone_registration(k_adv_object_blattner_stone);
 	DATA(0x00abdea0)

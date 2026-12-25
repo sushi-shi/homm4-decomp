@@ -74,7 +74,7 @@ static t_button_cache g_move_tombstone_down_button("button.move_tombstone_down")
 DATA(0x00a99dc0)
 static t_button_cache g_move_tombstone_up_button("button.move_tombstone_up");
 DATA(0x00a99da8)
-extern t_external_string const k_text_not_applicable("not_applicable.dialog");
+t_external_string const k_text_not_applicable("not_applicable.dialog");
 DATA(0x00a99da0)
 t_bitmap_group_cache g_hide_potion_button("button.hide_potion");
 DATA(0x00a99d88)
@@ -574,7 +574,7 @@ void t_army_dialog_base::cancel_divide_mode()
 		m_army_window->cancel_divide_mode();
 }
 
-// The places for the artifacts depend on the bitmap of the hero.
+// The places of the backpack.
 void t_army_dialog_base::create_artifact_icons()
 {
 	t_screen_rect rect;
@@ -588,6 +588,7 @@ void t_army_dialog_base::create_artifact_icons()
 	}
 }
 
+// The places for the artifacts depend on the bitmap of the hero.
 VA(0x005310c0, 0x3a5)
 void t_army_dialog_base::create_hero_artifact_icons()
 {
@@ -786,7 +787,7 @@ static t_cached_ptr<t_bitmap_group> get_inventory_bitmap(t_hero const* hero)
 }
 
 DATA(0x00a99c18)
-extern t_external_string const k_text_infinity_abbreviation("infinity_abbreviation.misc");
+t_external_string const k_text_infinity_abbreviation("infinity_abbreviation.misc");
 
 VA(0x00533c50, 0x9e5)
 void t_army_dialog_base::update_statistics()
@@ -823,6 +824,8 @@ void t_army_dialog_base::update_statistics()
 		{
 			m_spell_points_text->set_text(format_string("%i", stack.get_maximum_spell_points()));
 			m_spell_points_text->set_visible(true);
+			// Dead in retail (redundant): nothing hides the icon. Creatures without spells
+			// have it too, with no number.
 			m_spell_points_icon->set_visible(true);
 		}
 	}
@@ -895,6 +898,9 @@ void t_army_dialog_base::update_statistics()
 	m_ranged_defense_text->set_text(text);
 }
 
+// Retail bug: the backpack of another hero is shown from its beginning, but the scrollbar stays
+// where it was. If that was the lower end, its button leads no further down, and the rest of the
+// backpack is out of reach until it has moved up once.
 VA(0x00534640, 0xef7)
 void t_army_dialog_base::select(t_creature_array_window* window, int slot)
 {
@@ -1455,8 +1461,8 @@ bool t_army_dialog_base::key_down(t_key_event event)
 		t_adventure_map* map = m_frame->get_map();
 		int              player_number = map->get_local_player_number(); // Dead in retail (never read)
 
-		if (m_creature_window.get() != 0 && m_creature_window->get_army() != 0 && m_army_window.get() != 0
-		    && m_army_window->get_army() != 0 && !is_restricted(false) && !is_restricted(true))
+		if (m_creature_window && m_creature_window->get_army() && m_army_window && m_army_window->get_army()
+		    && !is_restricted(false) && !is_restricted(true))
 			m_creature_window->swap(m_army_window);
 		return true;
 	}
@@ -1538,7 +1544,7 @@ void t_army_dialog_base::handle_selected_stack_removal()
 			m_creature_window->update();
 		}
 	}
-	if (m_creatures->empty() && (m_army == 0 || m_army->t_creature_array::empty()))
+	if (m_creatures->empty() && (m_army == 0 || m_army->empty()))
 	{
 		close_creature_windows();
 		close();
@@ -1623,6 +1629,7 @@ void t_army_dialog_base::spellbook_click(t_button* button)
 	{
 		t_spell spell = window->get_selected_spell().spell;
 
+		// Town Gate takes the army away, and Mire asks for an army on the map.
 		if (spell != k_spell_town_gate && spell != k_spell_mire)
 		{
 			if ((*m_selected_army)[m_selected_slot].get_number() == 0)
@@ -1767,7 +1774,7 @@ void t_army_dialog_base::on_armies_changed()
 	}
 }
 
-// Folded with t_army_dialog_base::on_armies_changed.
+// Evidence: folded with t_army_dialog_base::on_armies_changed.
 void t_army_dialog_town::on_towns_changed()
 {
 	if (is_open())

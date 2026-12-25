@@ -81,11 +81,19 @@ Features that were planned and never came, and things that work but are never sh
 comment that starts with `Never called`, `Never read`, `Unreachable` or `Unused`.
 """, only=("The short version", "Cheats and hidden menus", "Features that were cut", "Artifacts", "Spells and creatures", "Towns and heroes",
            "New games and options", "In the code only"), tags=("cut", "hidden", "debug")),
+    "docs/old-members.md": Page("docs/research/old-members.md", f"""# What the archives still remember
+
+{BACK} | [Archives](formats/archives.md) | [Cheats, hidden things and cut features](cut-features.md)
+
+The game changes an archive `.h4r` without clearing the old bytes: a new version of a file in it goes where there is room, and the
+old one stays until something is written over it. So four archives of Complete 3.0 still hold older texts, sounds and pictures that
+no version of the game shows any more.
+""", only=("The short version", "Texts", "The credits", "Sounds", "Pictures")),
     "docs/formats/README.md": Page("docs/formats/README.md", """# File formats
 
-[Source guide](../README.md) | [Maps and campaigns](maps.md) | [Saved games](saved-games.md)
+[Source guide](../README.md) | [Archives](archives.md) | [Maps and campaigns](maps.md) | [Scripts](scripts.md) | [Saved games](saved-games.md)
 
-Which files the game reads, and the function that reads each. The archives (`*.h4r`) lie in the folder `Data`:
+Which files the game reads, and the function that reads each. The [archives](archives.md) (`*.h4r`) lie in the folder `Data`:
 
 | Archive | Members | What it holds |
 | --- | ---: | --- |
@@ -95,7 +103,24 @@ Which files the game reads, and the function that reads each. The archives (`*.h
 | `updates.h4r` | 128 | patches |
 | `storm.h4r`, `storm_override.h4r` | 124, 1,142 | The Gathering Storm |
 | `x2.h4r`, `x2_override.h4r` | 220, 2,121 | Winds of War |
-""", only=("Formats",), columns=("Rust", "compared"), drop=("addresses are", "campaign_editor.exe", "the campaign editor", "heroes4.exe does not name")),
+""", only=("Formats",), columns=("Rust", "read", "there and back"),
+        drop=("Two columns say", "**read**:", "**there and back**:", "Nothing was", "`rebuild` does", "The gzip around", "addresses are",
+              "campaign_editor.exe", "the campaign editor", "heroes4.exe does not name")),
+    "docs/formats/archives.md": Page("docs/formats/archives.md", """# Archives
+
+[File formats](README.md) | [Maps and campaigns](maps.md) | [Saved games](saved-games.md)
+
+A file `*.h4r` holds many small ones. The game reads and writes it with `t_resource_file_dir` in
+[resource_file_dir.cpp](../../src/game/resource_file_dir.cpp):
+
+    header       "H4R", version 5, offset of the directory
+    directory    number of members; for each: offset, packed size, unpacked size, time, name, folder, alias, method
+    members      gzip (method 3) or as they are (method 1)
+    gaps         bytes that nothing names
+
+A packed member is what zlib 1.1.3 makes at its default level, behind a gzip header without name and time. Saved games, maps and
+campaigns are packed in the same way.
+""", only=("The order of the file", "What stands in the gaps", "A member with a wrong time")),
     "docs/formats/maps.md": Page("docs/formats/maps.md", """# Maps and campaigns
 
 [File formats](README.md) | [Saved games](saved-games.md)
@@ -103,6 +128,23 @@ Which files the game reads, and the function that reads each. The archives (`*.h
 All numbers are little-endian. A text is an `int16` length and its bytes. "From 13" means: only if the version is at least 13,
 that of the map where nothing else is said. "Bits" are packed, the first one in the lowest bit.
 """),
+    "docs/formats/scripts.md": Page("docs/formats/scripts.md", """# Scripts
+
+[File formats](README.md) | [Maps and campaigns](maps.md) | [Saved games](saved-games.md)
+
+What an event or a quest of a map does. A script is a tree: each part is a word (a text, `uint16` length and letters, whose case does
+not matter), then its arguments, which can be further parts. In front of the tree stands a `uint16` version, 2 in all files of the
+game:
+
+    02 00  03 00 "seq"  02 00            two actions follow
+             0A 00 "take_creature"  ...  their arguments follow the word
+             09 00 "rem_event"
+
+The game makes an object for each part: `t_abstract_script_action::reconstruct_from_map` finds the class of an action by its word,
+and `read_from_map` of the class reads the arguments. The game crashes on a word that it does not know. Saved games hold the same
+trees in another form.
+""", only=("Words", "Actions", "Conditions", "Numbers", "What the game does otherwise than the words say", "What can never run"),
+        drop=("Found by comparing names",)),
     "docs/formats/saved-games.md": Page("docs/formats/saved-games.md", """# Saved games
 
 [File formats](README.md) | [Maps and campaigns](maps.md)

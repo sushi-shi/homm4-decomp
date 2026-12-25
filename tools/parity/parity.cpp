@@ -715,7 +715,7 @@ namespace
 		number("first character", font.m_first_character);
 		number("height", font.m_height);
 		number("unknown 10", font.m_unknown_10);
-		number("unknown 4", font.m_base_line);
+		number("base line", font.m_base_line);
 		number("characters", font.m_character_count);
 		for (int i = 0; i < font.m_character_count; i++)
 		{
@@ -902,14 +902,14 @@ namespace
 		number("expansion", header.expansion);
 		number("size", header.size);
 		number("levels", header.level_count);
-		number("unknown 30", header.unknown_30);
+		number("terrain seed", header.terrain_random_seed);
 		number("players", header.player_count);
 		number("human players", header.human_player_count);
 		number("human teams", header.human_team_count);
 		number("difficulty", header.difficulty);
 		text("victory condition", header.victory_condition);
 		text("loss condition", header.loss_condition);
-		flag("unknown 64", header.unknown_64);
+		flag("standard victory", header.standard_victory_condition);
 		for (int color = 0; color < k_player_color_count; color++)
 		{
 			number("color", color);
@@ -921,7 +921,7 @@ namespace
 		show(header.prologue);
 		show(header.epilogue);
 		text("carryover description", header.carryover_description);
-		flag("unknown d4", header.unknown_d4);
+		flag("multiplayer", header.is_multiplayer);
 	}
 
 	void show(t_campaign_position_choice const& choice)

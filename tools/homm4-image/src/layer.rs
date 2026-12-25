@@ -2,7 +2,7 @@
 
 use core::cmp::Ordering;
 
-use homm4_read::{Ends, Reader};
+use homm4_read::{Ends, Full, Reader, Writer};
 
 use crate::{refuse, Error, Opacity, Point, Rect, Refusal, Rgb, Surface};
 
@@ -20,6 +20,10 @@ impl<'a> Palette<'a> {
     /// Takes `count` colours.
     pub(crate) fn read(reader: &mut Reader<'a>, count: usize) -> Result<Self, Ends> {
         reader.take(count.saturating_mul(3)).map(Self)
+    }
+
+    pub(crate) fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.put(self.0)
     }
 
     /// Number of colours.
@@ -53,8 +57,8 @@ pub enum Alpha<'a> {
     Keyed,
     /// Depth 4: a level of 0 to 15 for each pixel.
     Levels(Levels<'a>),
-    /// Any other depth. The game reads such a layer and never draws it.
-    Undrawn(u8),
+    /// Any other depth. The game reads such a layer and never draws it. From 5 on it has levels, too.
+    Undrawn(u8, Levels<'a>),
 }
 
 /// The opacity of each pixel, and a summary of it.
@@ -65,6 +69,9 @@ pub enum Alpha<'a> {
 /// ```
 ///
 /// Both count pixels from the first of the layer, not of the row.
+///
+/// The bytes of the blocks are `(pixels + 131) / 128`. That is one more than needed where the blocks fill their last byte.
+/// It is not 0 in some files, and it means nothing.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Levels<'a> {
     levels: &'a [u8],
@@ -82,6 +89,18 @@ pub enum Block {
     Keyed,
     /// Mixed by the level of each pixel.
     Mixed,
+}
+
+impl Block {
+    /// The two bits that stand for it.
+    const fn bits(self) -> u8 {
+        match self {
+            Self::Clear => 0,
+            Self::Solid => 1,
+            Self::Keyed => 2,
+            Self::Mixed => 3,
+        }
+    }
 }
 
 impl<'a> Levels<'a> {
@@ -115,13 +134,19 @@ impl<'a> Levels<'a> {
             _ => Block::Mixed,
         })
     }
+
+    /// The byte behind the blocks, where their number is a multiple of 4: the file then has one byte too many.
+    fn spare(&self, pixels: usize) -> Option<u8> {
+        let used = pixels.div_ceil(128);
+        self.blocks?.get(used).copied()
+    }
 }
 
 /// A picture with a palette, placed somewhere in a larger one.
 ///
 /// ```text
 /// 2          number of colours
-/// 2          whether the blocks of the alpha are stored
+/// 2          version; except in 0 the blocks of the alpha are stored
 /// 3 * n      colours
 /// 2 + n      name
 /// 1          alpha depth
@@ -144,6 +169,8 @@ impl<'a> Levels<'a> {
 /// Follows `t_bitmap_layer_24::read` at `0x00595880`.
 #[derive(Clone, Copy, Debug)]
 pub struct Layer<'a> {
+    /// The number of its version.
+    pub version: u16,
     /// What the image that holds the layer finds it by.
     pub name: &'a [u8],
     /// Where the layer lies in its image.
@@ -181,7 +208,7 @@ impl<'a> Layer<'a> {
     /// Finds the parts of a layer without a look at its pixels.
     fn split(reader: &mut Reader<'a>) -> Result<Self, Ends> {
         let colors = reader.u16()?;
-        let has_blocks = reader.u16()? != 0;
+        let version = reader.u16()?;
         let palette = Palette::read(reader, usize::from(colors))?;
         let name = reader.string16()?;
         let depth = reader.u8()?;
@@ -199,7 +226,7 @@ impl<'a> Layer<'a> {
         let mut levels = Levels { levels: &[], blocks: None };
         if depth >= 4 && !rows.is_empty() {
             levels.levels = reader.take(indices.len().div_ceil(2))?;
-            if has_blocks {
+            if version != 0 {
                 levels.blocks = Some(reader.take((indices.len() + 131) / 128)?);
             }
         }
@@ -207,9 +234,50 @@ impl<'a> Layer<'a> {
             0 => Alpha::Solid,
             1 => Alpha::Keyed,
             4 => Alpha::Levels(levels),
-            other => Alpha::Undrawn(other),
+            other => Alpha::Undrawn(other, levels),
         };
-        Ok(Self { name, rect, palette, alpha, rows, indices })
+        Ok(Self { version, name, rect, palette, alpha, rows, indices })
+    }
+
+    /// Writes the layer as it was read. The rows lie one behind the other, so where they start is counted anew, and so
+    /// are the blocks.
+    ///
+    /// # Errors
+    /// When there is no room for the bytes.
+    pub fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.count16(self.palette.len())?;
+        writer.u16(self.version)?;
+        self.palette.write(writer)?;
+        writer.string16(self.name)?;
+        let (depth, levels) = match self.alpha {
+            Alpha::Solid => (0, None),
+            Alpha::Keyed => (1, None),
+            Alpha::Levels(levels) => (4, Some(levels)),
+            Alpha::Undrawn(depth, levels) => (depth, (depth >= 4).then_some(levels)),
+        };
+        writer.u8(depth)?;
+        self.rect.write(writer)?;
+        let mut start = 0;
+        for row in self.rows() {
+            writer.count16(row.left as usize)?;
+            writer.count16(row.left as usize + row.indices.len())?;
+            writer.count32(start)?;
+            start += row.indices.len();
+        }
+        self.rows().try_for_each(|row| writer.put(row.indices))?;
+        let Some(levels) = levels.filter(|_| !self.rows.is_empty()) else { return Ok(()) };
+        for byte in 0..start.div_ceil(2) {
+            let second = if byte * 2 + 1 < start { levels.level(byte * 2 + 1) } else { Opacity::NONE };
+            writer.u8(levels.level(byte * 2).level() | second.level() << 4)?;
+        }
+        if self.version == 0 {
+            return Ok(());
+        }
+        for first in (0..self.block_count()).step_by(4) {
+            let four = first..self.block_count().min(first + 4);
+            writer.u8(four.fold(0, |byte, block| byte | self.sum_up(levels, block).bits() << (block % 4 * 2)))?;
+        }
+        levels.spare(start).map_or(Ok(()), |spare| writer.u8(spare))
     }
 
     fn runs(&self) -> impl Iterator<Item = Run> + 'a {
@@ -363,7 +431,7 @@ impl<'a> Row<'a> {
             let opacity = match alpha {
                 Alpha::Solid => Opacity::FULL,
                 Alpha::Keyed if *index != 0 => Opacity::FULL,
-                Alpha::Keyed | Alpha::Undrawn(_) => Opacity::NONE,
+                Alpha::Keyed | Alpha::Undrawn(..) => Opacity::NONE,
                 Alpha::Levels(levels) => levels.level(first + number),
             };
             Pixel { color: palette.color(*index), opacity }
@@ -404,6 +472,15 @@ impl<'a> Layers<'a> {
     #[must_use]
     pub const fn is_empty(&self) -> bool {
         self.left == 0
+    }
+
+    /// Writes the layers as they were read.
+    ///
+    /// # Errors
+    /// When there is no room for the bytes.
+    pub fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.u16(self.left)?;
+        self.iter().try_for_each(|layer| layer.write(writer))
     }
 
     /// The layers in the order of the file.

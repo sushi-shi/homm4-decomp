@@ -37,11 +37,10 @@ std::string strip_type_and_extension(std::string name)
 	return name;
 }
 
-// Dead in retail (never called), like the three below.
+// Dead in retail (never called), like the four below.
 //
-// Evidence: the sizes and calls of the four are those of the debug build; that the folder ends with
-// a backslash is ours. That build has a fifth, get_folder_name(std::string), whose 0x12c bytes and
-// eleven calls do not tell what it cuts off.
+// Evidence: the sizes and calls of the five are those of the debug build; that the folder ends with
+// a backslash is ours.
 std::string strip_folder(std::string name)
 {
 	int position = name.rfind('\\');
@@ -61,6 +60,30 @@ std::string strip_folder_and_extension(std::string name)
 	position = name.rfind('\\');
 	if (position != std::string::npos)
 		name.erase(0, position + 1);
+	return name;
+}
+
+// Dead in retail (never called): "folder\" of "type.folder\name.extension",
+// nothing without a folder.
+//
+// Evidence: the characters are ours. `name = '.'` for an empty name instead of the backslash
+// for one that is not has the same size and calls.
+std::string get_folder_name(std::string name)
+{
+	int position = name.rfind('.');
+
+	if (position != std::string::npos)
+		name.erase(position);
+	position = name.find('.');
+	if (position != std::string::npos)
+		name.erase(0, position + 1);
+	position = name.rfind('\\');
+	if (position == std::string::npos)
+		name.erase();
+	else
+		name.erase(position);
+	if (!name.empty())
+		name += '\\';
 	return name;
 }
 

@@ -25,12 +25,14 @@ private:
 }; // SIZE(t_script_increase_cur_spell_points, 0x10)
 
 template <>
-class t_script_action<k_script_decrease_cur_spell_points> : public t_script_action_base<k_script_decrease_cur_spell_points, t_script_decrease_cur_spell_points>
+class t_script_action<k_script_decrease_cur_spell_points>
+	: public t_script_action_base<k_script_decrease_cur_spell_points, t_script_decrease_cur_spell_points>
 {
 };
 
 template <>
-class t_script_action<k_script_increase_cur_spell_points> : public t_script_action_base<k_script_increase_cur_spell_points, t_script_increase_cur_spell_points>
+class t_script_action<k_script_increase_cur_spell_points>
+	: public t_script_action_base<k_script_increase_cur_spell_points, t_script_increase_cur_spell_points>
 {
 };
 

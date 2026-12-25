@@ -11,7 +11,7 @@ is too long, missing or in another place moves everything behind it:
     length      the same function, and its code or its switch tables have another length
     filler      the same function and length, but not the same distance to the next one, and nothing came or went between them
     order       a function stands at another place of its unit (`homm4 order`)
-    thunk       the same for an adjustor of a virtual function
+    thunk       the same for an adjustor of a virtual function, or for a function that stands behind the first of its adjustors
     fold        LINK kept another of several equal functions, or did not merge their adjustors for that reason
     object      an inline function stands in another object, because an earlier one needed it there or here
     missing     we have no function of its names
@@ -34,6 +34,7 @@ from typing import NamedTuple
 from homm4.census.link_order import END, in_order
 from homm4.compare.order import THUNK
 from homm4.core import tables, tsv
+from homm4.core.pe import Pe
 from homm4.delink.targets import FUNCLETS
 
 CAUSES = ("length", "filler", "order", "thunk", "fold", "object", "missing", "ours only", "library")
@@ -66,6 +67,13 @@ def spans(starts: dict[int, tuple[int, int]], end: int) -> list[Item]:
     """`starts` is RVA -> (size, function)."""
     places = sorted(starts)
     return [Item(rva, after - rva, *starts[rva]) for rva, after in zip(places, [*places[1:], end])]
+
+
+def jump_target(program: Pe, item: Item) -> int | None:
+    """Where the last instruction of an adjustor jumps to."""
+    code = program.read(item.rva, item.size)
+    jump = code.rfind(b"\xe9", 0, len(code) - 4)
+    return None if jump < 0 else item.rva + jump + 5 + struct.unpack_from("<i", code, jump + 1)[0]
 
 
 class Walk:
@@ -152,7 +160,7 @@ class Walk:
     @cached_property
     def steps(self) -> list[Step]:
         """Every place where the distance changes, or where something stands that is not steady."""
-        found = []
+        found, uneven = [], None                # the last cause that left the functions of a library off their place in 16 bytes
         back = {at: rva for rva, at in self.pairs.items()}
         lists = [[item.rva for item in items] for items in (self.there, self.here)]
         for (theirs, ours), (after, our_after) in zip(self.steady, self.steady[1:]):
@@ -163,6 +171,9 @@ class Walk:
                 parts.append(Part(self.our_cause(item, back.get(item.rva)), item.span, None, item))
             if parts and parts[0].cause == "filler" and len(parts) > 1:
                 parts[0] = parts[0]._replace(cause=parts[1].cause)      # it changed because something else came or went behind it
+            elif parts and parts[0].cause == "filler" and uneven:
+                parts[0] = parts[0]._replace(cause=uneven)              # or further in front, where nothing aligns the functions
+            uneven = next((part.cause for part in reversed(parts) if part.change % 16), uneven)
             if parts:
                 found.append(Step(theirs, after, sum(part.change for part in parts), parts))
         return found
@@ -183,7 +194,7 @@ class Walk:
             return "fold"
         if function >= END:
             return "library"
-        if any(THUNK.search(name) for name in names):
+        if any(THUNK.search(name) for name in names) or self.follows_adjustor(function):
             return "thunk"
         return "order" if images.home.get(ours) == tables.unit_of(function) else "object"
 
@@ -193,17 +204,18 @@ class Walk:
             return "library" if item.function >= self.library else "fold" if self.jumps_to_merged(item) else "ours only"
         return self.cause(item._replace(function=min(back)))
 
+    def follows_adjustor(self, function: int) -> bool:
+        """Whether it stands there behind an adjustor of its own, because nothing in front of that needed it: it goes where that goes."""
+        rvas = [item.rva for item in self.there]
+        at = bisect_left(rvas, function) - 1
+        return at >= 0 and jump_target(self.beside.theirs, self.there[at]) == function \
+            and any(THUNK.search(name) for _, name in self.images.names[rvas[at]])
 
     def jumps_to_merged(self, item: Item) -> bool:
-        """Whether it is an adjustor of a function that LINK merged there. Two adjustors are equal for LINK only if their functions are
-        one already, so it merges them only when it has kept the right copy of the function."""
-        if not THUNK.search(self.images.titles.get(item.function, "")):
-            return False
-        ours = self.beside.ours
-        code = ours.read(item.rva, item.size)
-        jump = code.rfind(b"\xe9", 0, len(code) - 4)
-        target = item.rva + jump + 5 + struct.unpack_from("<i", code, jump + 1)[0] if jump >= 0 else 0
-        return any(len(self.images.names[rva]) > 1 for rva in self.images.back.get(target, ()))
+        """Whether it is an adjustor of a function that LINK merged there. LINK does not merge the adjustors of all merged functions,
+        and which of them it leaves changes with the array that it sorts, not with the functions."""
+        return bool(THUNK.search(self.images.titles.get(item.function, ""))) and any(
+            len(self.images.names[rva]) > 1 for rva in self.images.back.get(jump_target(self.beside.ours, item), ()))
 
     def in_place(self, gone: Container[str]) -> int:
         """How many bytes of the original would stand at their address if the steps of these causes were gone."""

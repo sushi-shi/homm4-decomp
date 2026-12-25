@@ -13,9 +13,11 @@
 //!
 //! Every packed map is one stream of gzip; [`Map`](crate::Map) reads what is inside.
 
-use homm4_read::Reader;
+use homm4_read::{Full, Reader, Writer};
 
-use crate::{counted, optional, string16, version16, Error, Items, Why};
+use crate::{
+    counted, optional, string16, version16, write_all, write_counted, write_optional, write_string16, Error, Items, Why,
+};
 
 /// The content of a member `game_maps`: a buffer of the game, written out whole.
 ///
@@ -48,6 +50,20 @@ impl<'a> Memory<'a> {
         })?;
         Ok(Self { unused, part_size, parts })
     }
+
+    /// Writes the buffer.
+    ///
+    /// # Errors
+    /// When there is not enough room.
+    pub fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.u32(self.unused)?;
+        writer.count32(self.parts.len())?;
+        writer.u32(self.part_size)?;
+        write_all(writer, &self.parts, |part, writer| {
+            writer.count32(part.len())?;
+            writer.put(part)
+        })
+    }
 }
 
 fn size(at: usize, what: &'static str, found: u32) -> Result<usize, Error> {
@@ -70,6 +86,8 @@ pub enum Scenarios<'a> {
     One(&'a [u8]),
     /// A campaign.
     Story {
+        /// 0 to 3; the campaigns of the first game have 1, those of the expansions 2 and 3.
+        version: u16,
         /// Its name; the file `carryover.dat` keeps under this name that it was won.
         name: &'a [u8],
         /// The text on the screen where a campaign is chosen; from version 1.
@@ -139,6 +157,40 @@ impl<'a> Campaign<'a> {
         Ok(Self { version, scenarios })
     }
 
+    /// Writes the file with these packed maps in the place of its own.
+    ///
+    /// # Errors
+    /// When there is not enough room.
+    pub fn write(&self, maps: &[&[u8]], writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.put(b"H4CAMPAIGN")?;
+        writer.u32(self.version)?;
+        match &self.scenarios {
+            Scenarios::One(_) => writer.u8(0)?,
+            Scenarios::Story { version, name, description, requires, saves_heroes, choice, .. } => {
+                writer.u8(1)?;
+                writer.u16(*version)?;
+                writer.string16(name)?;
+                if *version >= 1 {
+                    writer.string16(description)?;
+                }
+                if *version >= 2 {
+                    write_optional(writer, requires.as_ref(), |names, writer| {
+                        write_counted(writer, names, write_string16)
+                    })?;
+                    writer.u8((*saves_heroes).into())?;
+                }
+                if *version >= 3 {
+                    // Version 1 of the choice, the only one in the files of the game.
+                    writer.u16(1)?;
+                    write_optional(writer, choice.as_ref(), PositionChoice::write)?;
+                }
+                writer.count16(maps.len())?;
+                maps.iter().try_for_each(|map| writer.count32(map.len()))?;
+            }
+        }
+        maps.iter().try_for_each(|map| writer.put(map))
+    }
+
     /// Follows `t_multi_scenario_campaign_file_header::read` at `0x005a9c30`.
     fn story(reader: &mut Reader<'a>) -> Result<Scenarios<'a>, Error> {
         let version = version16(reader, "a story", 3)?;
@@ -151,7 +203,7 @@ impl<'a> Campaign<'a> {
         };
         let choice = if version >= 3 { PositionChoice::read(reader)? } else { None };
         let maps = Packed::read(reader)?;
-        Ok(Scenarios::Story { name, description, requires, saves_heroes, choice, maps })
+        Ok(Scenarios::Story { version, name, description, requires, saves_heroes, choice, maps })
     }
 }
 
@@ -210,6 +262,24 @@ impl<'a> PositionChoice<'a> {
                 })?;
             }
             Ok(Self { text, most, positions })
+        })
+    }
+
+    fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.string16(self.text)?;
+        writer.u8(self.most)?;
+        self.positions.iter().try_for_each(|position| {
+            write_optional(writer, position.as_ref(), |Position { portrait, portrait_text }, writer| {
+                writer.i32(*portrait)?;
+                match portrait_text {
+                    Portrait::Usual => writer.u8(0),
+                    Portrait::Own { name, biography } => {
+                        writer.u8(1)?;
+                        writer.string16(name)?;
+                        writer.string16(biography)
+                    }
+                }
+            })
         })
     }
 }

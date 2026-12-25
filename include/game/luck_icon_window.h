@@ -1,4 +1,4 @@
-// The image for the luck of an army.
+// The image for luck.
 #ifndef LUCK_ICON_WINDOW_H
 #define LUCK_ICON_WINDOW_H
 

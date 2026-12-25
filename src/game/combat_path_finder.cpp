@@ -1,4 +1,3 @@
-// The search for the ways of a creature over the battlefield.
 #include "precompiled.h"
 #include "combat_path_finder.h"
 
@@ -17,10 +16,9 @@
 #include "stationary_combat_object.h"
 #include "va.h"
 
-int const k_step_cost = 100;
-int const k_tower_cost = 400;        // to climb onto a tower or down from it
-int const k_attack_only_cost = 500;  // of a step that only an attack can make
-int const k_battlefield_edge = 200;
+int const k_tower_cost = 400;       // to climb onto a tower or down from it
+int const k_attack_only_cost = 500; // of a step that only an attack can make
+int const k_cost_beside_wall = 200; // what a flier has left in a turn for the cells beside a wall
 
 VA(0x0060c700, 0x7d)
 t_combat_path_finder::t_combat_path_finder(t_combat_creature const& creature, bool ignores_targets)
@@ -375,6 +373,14 @@ void t_combat_path_finder::initialize()
 		battlefield.mark_gate(false);
 }
 
+// Goes on from the cheapest cell that is left, until none is. On foot the way leads only over
+// cells on which the creature can stand. One that flies or teleports passes over the others too,
+// and `blocked_cost` sees to it that it comes down again within a turn. A wall costs a flier the
+// best part of a turn, but only on the way into the castle. A creature that stands on a tower has
+// to come down, and one that goes over a tower loses a turn there.
+//
+// Where an obstacle ends the way on foot, the attack reaches farther: these cells are not
+// `is_reached` but `is_in_attack_reach`, up to the range of the attack.
 VA(0x0060d610, 0x871)
 void t_combat_path_finder::generate_paths()
 {
@@ -403,7 +409,7 @@ void t_combat_path_finder::generate_paths()
 		wall_cost = k_step_cost;
 	else
 	{
-		wall_cost = (movement - k_battlefield_edge) / (m_creature->get_footprint_size() + 1);
+		wall_cost = (movement - k_cost_beside_wall) / (m_creature->get_footprint_size() + 1);
 		if (wall_cost < k_step_cost)
 			wall_cost = k_step_cost;
 	}
@@ -416,7 +422,7 @@ void t_combat_path_finder::generate_paths()
 
 		t_combat_path_data const& old_data = m_map.get(point);
 
-		for (t_direction direction = static_cast<t_direction>(0); direction < k_direction_count; enum_incr(direction))
+		for (t_direction direction = k_direction_northeast; direction < k_direction_count; enum_incr(direction))
 		{
 			t_map_point_2d position = point;
 

@@ -1,4 +1,5 @@
-// An object of the battlefield that moves: a creature with the pictures of its model.
+// An object of the battlefield with the moving pictures of a model: a creature, a missile or a
+// cloud.
 //
 // Evidence: partial. The virtual functions stand in the order of the table 0x00982540 of
 // t_combat_creature, the members come from the constructor 0x005d5060, the setters behind it

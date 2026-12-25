@@ -1,9 +1,9 @@
 //! Towns.
 
-use homm4_read::Reader;
+use homm4_read::{Full, Reader, Writer};
 
 use crate::event::Order;
-use crate::{army, flag, optional, Bits, Colour, Error, Events, Items, Stack, Why};
+use crate::{army, flag, optional, write_optional, Bits, Colour, Error, Events, Items, Stack, Why};
 
 /// A town.
 ///
@@ -13,7 +13,7 @@ use crate::{army, flag, optional, Bits, Colour, Error, Events, Items, Stack, Why
 /// flag(1)  set: built(6) allowed(6)   not set: has a fort(1)
 /// events
 /// from 7: flag(1) { two skill sets }
-/// from 8: unknown(1)
+/// from 8: importance(1)
 /// ```
 ///
 /// Follows `t_abstract_town::read_map_data` at `0x00417990`.
@@ -33,8 +33,9 @@ pub struct Town<'a> {
     pub events: Events<'a>,
     /// Two sets of skills for the town's own school, from version 7: see [`Data::Skills`](crate::Data::Skills).
     pub skills: Option<[Bits<'a>; 2]>,
-    /// From version 8; meaning unknown. 0, 1 or 2 in the maps of the game.
-    pub unknown: u8,
+    /// How much the town matters to the computer players, "AI Priority" in the campaign editor: 0 normal, 1 high, 2 vital. From
+    /// version 8.
+    pub importance: u8,
 }
 
 /// What stands in a town.
@@ -80,7 +81,37 @@ impl<'a> Town<'a> {
         } else {
             None
         };
-        let unknown = if version >= 8 { reader.u8()? } else { 0 };
-        Ok(Self { version, owner, name, garrison, buildings, events, skills, unknown })
+        let importance = if version >= 8 { reader.u8()? } else { 0 };
+        Ok(Self { version, owner, name, garrison, buildings, events, skills, importance })
+    }
+
+    pub(crate) fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.u16(self.version)?;
+        self.write_body(writer)
+    }
+
+    /// What follows the version.
+    pub(crate) fn write_body(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        Colour::write_owner(self.owner, writer)?;
+        writer.string16(self.name)?;
+        write_optional(writer, self.garrison.as_ref(), army::write_stacks)?;
+        match self.buildings {
+            Buildings::Own { built, allowed } => {
+                writer.u8(1)?;
+                built.write(writer)?;
+                allowed.write(writer)?;
+            }
+            Buildings::Usual { fort } => writer.put(&[0, fort.into()])?,
+        }
+        self.events.write(writer, Order::Town)?;
+        if self.version >= 7 {
+            write_optional(writer, self.skills.as_ref(), |skills, writer| {
+                skills.iter().try_for_each(|skills| skills.write_skills(writer))
+            })?;
+        }
+        if self.version >= 8 {
+            writer.u8(self.importance)?;
+        }
+        Ok(())
     }
 }

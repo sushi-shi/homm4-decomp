@@ -341,12 +341,12 @@ void t_adv_conservatory::create_items_list()
 		int                        count = 0;
 		std::bitset<k_spell_count> choices = spells[i] & allowed_spells;
 
-		if (choices.count() < k_spell_counts[i])
+		if (k_spell_counts[i] > choices.count())
 			choices = spells[i];
 
 		std::bitset<k_spell_count> required = spells[i] & m_required_spells;
 
-		if (required.count() > 0)
+		if (required.count() != 0)
 		{
 			for (spell = static_cast<t_spell>(0); spell < k_spell_count; enum_incr(spell))
 			{
@@ -367,8 +367,12 @@ void t_adv_conservatory::create_items_list()
 
 			for (spell = static_cast<t_spell>(0); spell < k_spell_count; enum_incr(spell))
 			{
-				if (choices.test(spell) && number-- == 0)
-					break;
+				if (choices.test(spell))
+				{
+					if (number == 0)
+						break;
+					number--;
+				}
 			}
 			count++;
 			add_item(item, spell);

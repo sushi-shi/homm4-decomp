@@ -70,6 +70,9 @@ t_adv_fountain::t_adv_fountain(std::string const& model_name)
 }
 
 // Retail bug: only the last hero decides whether the text says that nobody got anything.
+//
+// Retail bug: the dialog shows 20 percent more damage or hit points and 2 points of speed. The
+// spells give 25 percent and 3 points.
 VA(0x00441950, 0x6ac)
 void t_adv_fountain::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                       t_adventure_frame* frame)

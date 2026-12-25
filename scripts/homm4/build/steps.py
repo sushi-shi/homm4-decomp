@@ -11,8 +11,9 @@ is too long, missing or in another place moves everything behind it:
     length      the same function, and its code or its switch tables have another length
     filler      the same function and length, but not the same distance to the next one, and nothing came or went between them
     order       a function stands at another place of its unit (`homm4 order`)
-    thunk       the same for an adjustor of a virtual function, or for a function that stands behind the first of its adjustors
-    fold        LINK kept another of several equal functions, or did not merge their adjustors for that reason
+    thunk       the same for an adjustor of a virtual function, or for a function that stands behind the first of its adjustors;
+                also an adjustor that LINK did not merge, for the order of the adjustors is in its checksum
+    fold        LINK kept another of several equal functions
     object      an inline function stands in another object, because an earlier one needed it there or here
     missing     we have no function of its names
     ours only   the executable has none of its names
@@ -200,8 +201,10 @@ class Walk:
 
     def our_cause(self, item: Item, there: int | None) -> str:
         back = self.images.back.get(item.function) or [rva for rva in [there] if rva is not None]
+        if there is None and self.jumps_to_merged(item):
+            return "thunk"
         if not back:
-            return "library" if item.function >= self.library else "fold" if self.jumps_to_merged(item) else "ours only"
+            return "library" if item.function >= self.library else "ours only"
         return self.cause(item._replace(function=min(back)))
 
     def follows_adjustor(self, function: int) -> bool:
@@ -212,8 +215,8 @@ class Walk:
             and any(THUNK.search(name) for _, name in self.images.names[rvas[at]])
 
     def jumps_to_merged(self, item: Item) -> bool:
-        """Whether it is an adjustor of a function that LINK merged there. LINK does not merge the adjustors of all merged functions,
-        and which of them it leaves changes with the array that it sorts, not with the functions."""
+        """Whether it is an adjustor of a function that LINK merged there. Then its own equals are merged there, too, and here only the
+        checksum keeps them apart: that of the first adjustor to name a function in its object also counts a name behind it."""
         return bool(THUNK.search(self.images.titles.get(item.function, ""))) and any(
             len(self.images.names[rva]) > 1 for rva in self.images.back.get(jump_target(self.beside.ours, item), ()))
 

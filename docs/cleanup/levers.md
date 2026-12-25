@@ -58,8 +58,8 @@ chosen.
 
 | Where | What | Proven | Not proven |
 | --- | --- | --- | --- |
-| `gamespy_query.c`, `gamespy_platform.c` | what they call: `ntohs`, `bind`, `htonl`, `recvfrom`, `select`, `sendto`; `WSAStartup`, `WSACleanup`, `ioctlsocket`, `setsockopt`, `GetTickCount`, `QueryPerformanceCounter`, `clock` | 13 names of WSOCK32 and two of KERNEL32 were dropped, behind the last C++ object. `clock`: its object is in the program | the names of Windows. GameSpy's published kit of about that time, compiled with our compiler, names these, and its initialized data has the size of the game's |
-| the same | `.bss`: 792 and 260 bytes | 2,876 bytes for all files of the library | the parts: they are those of the same kit |
+| `gamespy.tsv` | the 47 functions of `gqueryreporting.c`, `md5c.c` and `nonport.c`, which LINK dropped: sections with a length and relocations, without code, in the objects of `gamespy_query.c`, `gamespy_md5.c` and `gamespy_platform.c` | the three files, by their data; the number of the names that LINK met and dropped (13 of WSOCK32, two of KERNEL32), of which these functions give ten and two; `clock`: its object is in the program | the version of the files: later ones have up to 51 functions. LINK's choices fit 47, 81 and 108 functions equally well |
+| `gamespy_query.c`, `gamespy_platform.c` | `.bss`: 792 and 260 bytes | 2,876 bytes for all files of the library | the parts: they are those of the same kit |
 | `gamespy_rest_1.c` | `strncpy`, `_strdup`, `tolower`, `strchr` | their objects stand in this order in front of `clock`'s in the program | that this file names them |
 | the same | `send`, `recv`, `WSAGetLastError` | three more names of WSOCK32 | chosen |
 | the same | `strdup`, `qsort` | one alias of `OLDNAMES.LIB` and one object of LIBCMT that left nothing in the program, both only since GameSpy came in | chosen; the published `darray.c` calls `qsort`, but no published set of files fits all of this |

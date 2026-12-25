@@ -76,6 +76,7 @@ prints how many bytes that is:
  retail/imports/*.c --> CL --> LINK /IMPLIB ---+--> *.lib +--> LINK --> link/heroes4.exe  link/heroes4.map
                                                          |                  |
  src/game/gamespy_*.c, smart_heap*.c --> link/*.obj -----+                  |
+                          gamespy.tsv -----^             |                  |
  src/game/heroes4.rc ----------> link/heroes4.res -------+                  +--> link/unresolved.tsv
  the libraries of Visual C++ and of DirectX 8.0 ---------+
 ```

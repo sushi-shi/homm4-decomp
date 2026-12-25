@@ -806,6 +806,13 @@ groups with every copy in LINK's order:
   A name of more than 8 characters goes into the table of long names, and f is still open then. This gives 2,511 of the 2,513
   functions of ours whose sum is not that of their bytes; nearly all of them are adjustors. With all these conditions the calculation
   gives every group of our thirteenth image, 852 of 852. In the eleventh it gives 853 of 853, and 779 without kind and checksum.
+- **LINK looks for the entry point last**, behind all names that the objects need. With this the order of the library members, and
+  so the whole list, can be calculated without LINK's log. In our eighteenth image 648 choices can be checked by their place, and
+  the calculation gives all 648.
+- **A control that cannot fail proves nothing.** We counted the choices of our fourteenth to seventeenth image with the list of
+  an older one. The control compared the addresses of functions that LINK had merged, which are equal whatever it chose, so it
+  always said that all were right. Check such a calculation against the image itself: the copy that stayed stands between two
+  functions of its own object. And let a control fail once, with one entry too many, before you believe it.
 - **Functions that LINK drops are in the list, too.** Without the 1,182 that it drops from our image the same calculation gives 377
   of 881 groups, and pure chance 320. So a function that nobody calls does leave a trace in the executable: its size and its
   number of relocations have part in every choice, though not in a way that names it.

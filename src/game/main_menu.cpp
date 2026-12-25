@@ -932,7 +932,7 @@ bool start_new_campaign(t_counted_ptr<t_adventure_map>& map, t_expansion_version
 		t_difficulty                                         difficulty = dialog->get_difficulty();
 		t_counted_ptr<t_multi_scenario_campaign_file_header> header = dialog->get_file_header_ptr();
 		t_map_header const&                                  map_header = header->get_map_header(0); // Dead in retail (never read)
-		std::vector<t_player_setup> const&                   setups = dialog->get_player_setups();
+		std::vector<t_player_setup>&                         setups = dialog->get_player_setups();
 		bool                                                 guards_can_move = dialog->guards_can_move();
 
 		if (!check_carryin_data(*header))
@@ -982,7 +982,7 @@ void t_main_menu::start_new_game(bool)
 VA(0x0076f950, 0x57b)
 t_counted_ptr<t_adventure_map> read_game_file(t_window* parent, t_campaign_file_header& header,
                                               t_campaign_file_ref const& file, int scenario, t_difficulty difficulty,
-                                              t_player_setup const* setups, int turn_duration,
+                                              t_player_setup* setups, int turn_duration,
                                               t_counted_const_ptr<t_carryover_data> carryover, bool guards_can_move,
                                               bool is_password_protected)
 {

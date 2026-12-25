@@ -2,7 +2,7 @@
 name	hash	note
 t_combat_context_army::get_type() const	8b3316bdc822	equal to 2002
 t_combat_context_army::on_combat_end(t_combat_result)	48b12ad1a89f	equal to 2002
-t_combat_context_army::read(std::streambuf &, t_adventure_map &, t_saved_combat &)	dc65074c63b6	Complete's own: the saved combat as a third argument and its test (combat over the network); without them the lengths are those of 2002
+t_combat_context_army::read(std::streambuf &, t_adventure_map &, t_saved_combat &)	dc65074c63b6	compiled without the saved combat, its argument and its test (combat over the network), all of Complete: equal
 t_combat_context_army::t_combat_context_army()	de4040331b64	equal to 2002
 t_combat_context_army::t_combat_context_army(t_army *, t_army *, const t_adv_map_point &)	f058d8fa0612	equal to 2002
 t_combat_context_army::write(std::streambuf &) const	5b8c7e20b871	equal to 2002

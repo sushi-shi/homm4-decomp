@@ -1044,9 +1044,6 @@ void t_battlefield::initialize_cell_map(t_battlefield_terrain_map const& map)
 
 // The map of the terrain has a vertex for every other one of the battlefield. Those
 // between get the mean height.
-//
-// Evidence: the variables are those of the debug build. With two ints for `position` every register
-// fits, here one does not.
 VA(0x00563580, 0x2f0)
 void t_battlefield::initialize_cell_vertex_map(t_battlefield_terrain_map const& map)
 {
@@ -1060,7 +1057,7 @@ void t_battlefield::initialize_cell_vertex_map(t_battlefield_terrain_map const& 
 		int stop = m_vertices.get_row_end(position.row);
 
 		position.column = start;
-		if (start & 1)
+		if (position.column & 1)
 			position.column++;
 		for (point.column = position.column >> 1; position.column < stop; position.column += 2, point.column++)
 		{
@@ -1068,7 +1065,7 @@ void t_battlefield::initialize_cell_vertex_map(t_battlefield_terrain_map const& 
 			m_vertices.get(t_level_map_point_2d(position, 0)).set_height(height);
 		}
 		position.column = start;
-		if (!(start & 1))
+		if (!(position.column & 1))
 			position.column++;
 		for (point.column = position.column >> 1; position.column < stop; position.column += 2, point.column++)
 		{
@@ -1086,7 +1083,7 @@ void t_battlefield::initialize_cell_vertex_map(t_battlefield_terrain_map const& 
 		int stop = m_vertices.get_row_end(position.row);
 
 		position.column = start;
-		if (start & 1)
+		if (position.column & 1)
 			position.column++;
 		for (point.column = position.column >> 1; position.column < stop; position.column += 2, point.column++)
 		{
@@ -1098,7 +1095,7 @@ void t_battlefield::initialize_cell_vertex_map(t_battlefield_terrain_map const& 
 			m_vertices.get(t_level_map_point_2d(position, 0)).set_height((height + 1) / 2);
 		}
 		position.column = start;
-		if (!(start & 1))
+		if (!(position.column & 1))
 			position.column++;
 		for (point.column = position.column >> 1; position.column < stop; position.column += 2, point.column++)
 		{
@@ -5737,6 +5734,14 @@ bool t_battlefield::gate_is_open() const
 	return m_gate->is_open();
 }
 
+// Evidence: exact, but it costs 174 where open_gate and check_gate_close need 175 or more to call
+// it instead of copying it, as the game does; the program of March the debug build calls it, too.
+// What is missing leaves no trace: twelve forms were measured that cost enough and keep the debug
+// build's size and calls. A closing `return;`, a closing `continue;` in the outer loop, a cast of
+// is_open or of the rectangle to the type it has: 175. Braces round the inner statement, an empty
+// block, a macro that expands to `((void)0)`: 176. `continue;` in the inner loop, a
+// t_map_point_3d: 177. `x = x + 1` for either counter: 179. A dead `if (0)`: 185. Nothing tells
+// them apart, so none stands here.
 VA(0x00577b00, 0x9b)
 void t_battlefield::mark_gate(bool is_open)
 {

@@ -286,7 +286,7 @@ void t_combat_path_finder::initialize()
 						i = costs.size();
 						while (i--)
 						{
-							if (costs[i].bits & bits)
+							if (bits & costs[i].bits)
 							{
 								data->move_cost = costs[i].cost;
 								break;

@@ -434,6 +434,13 @@ bool is_hero_portrait_available(int portrait_id)
 	return g_available_portraits.at(portrait_id);
 }
 
+// Evidence: in initialize_available_portraits the registers behind the comparison show that it is an expanded function and not a direct
+// call. Its name and place are ours: it may be an overload of string_insensitive_compare for two char pointers.
+inline int compare_names(char const* left, char const* right)
+{
+	return _strcmpi(left, right);
+}
+
 VA(0x0073bc90, 0x12a)
 void initialize_available_portraits()
 {
@@ -450,7 +457,7 @@ void initialize_available_portraits()
 		{
 			for (j = 0; j < k_hero_portrait_count; j++)
 			{
-				if (_strcmpi(k_gathering_storm_portraits[i], k_portraits[j].name) == 0)
+				if (compare_names(k_gathering_storm_portraits[i], k_portraits[j].name) == 0)
 				{
 					g_available_portraits[j] = false;
 					break;
@@ -464,7 +471,7 @@ void initialize_available_portraits()
 		{
 			for (j = 0; j < k_hero_portrait_count; j++)
 			{
-				if (_strcmpi(k_winds_of_war_portraits[i], k_portraits[j].name) == 0)
+				if (compare_names(k_winds_of_war_portraits[i], k_portraits[j].name) == 0)
 				{
 					g_available_portraits[j] = false;
 					break;

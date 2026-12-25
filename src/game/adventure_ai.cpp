@@ -1,19 +1,21 @@
 #include "precompiled.h"
 
 #include "adventure_ai.h"
+#include "ai_army_builder.h"
+#include "creature_purchaser.h"
 
 #include <algorithm>
 #include <bitset>
 #include <functional>
 #include <limits>
 #include <math.h>
+#include <strstream> // Evidence: its inline constructors ask for members of basic_ostream and basic_streambuf that stand early here
 
 #include "adv_dwelling.h"
 #include "adv_shipyard.h"
 #include "adventure_frame.h"
 #include "adventure_map.h"
 #include "adventure_map_window.h"
-#include "ai_army_builder.h"
 #include "ai_army_data_cache.h"
 #include "ai_town_data_cache.h"
 #include "ai_value.h"
@@ -27,7 +29,6 @@
 #include "combat_escape_data.h"
 #include "creature_array_wrapper.h"
 #include "creature.h"
-#include "creature_purchaser.h"
 #include "creature_traits.h"
 #include "enum_operators.h"
 #include "external_string.h"
@@ -119,8 +120,8 @@ void apply_locks(t_creature_array const& army, std::bitset<t_creature_array::k_s
 // A computer player does more damage to neutral armies the higher the difficulty is. In all other combats, also in
 // those of two computer players, the defender has the advantage.
 VA(0x00479000, 0x180)
-static void set_combat_effectiveness(t_simulated_combat& combat, t_creature_array const& attacker,
-                                     t_creature_array const& defender)
+void set_combat_effectiveness(t_simulated_combat& combat, t_creature_array const& attacker,
+                              t_creature_array const& defender)
 {
 	t_player* attacking_player = attacker.get_owner();
 	t_player* defending_player = defender.get_owner();
@@ -173,6 +174,7 @@ static void set_combat_effectiveness(t_simulated_combat& combat, t_creature_arra
 
 namespace
 {
+
 
 // Dead in retail (never reached): only swap_artifacts calls it. Takes all artifacts from the stack.
 void build_artifact_list(t_creature_stack& stack, t_artifact_list& artifacts)
@@ -347,37 +349,6 @@ t_adv_map_point t_value_pathfinding_subject::get_position() const
 	return m_object->get_position();
 }
 
-namespace
-{
-
-// Finds the best discount that an army of its owner beside the town, or its garrison, has for hiring.
-class t_recruitment_discount_scanner
-{
-public:
-	t_recruitment_discount_scanner(t_town const& town)
-		: m_map(town.get_map()), m_town(town)
-	{
-		m_discount = town.get_recruitment_discount();
-
-		t_adv_map_point point;
-
-		town.scan_adjacent_spaces(bound_handler(*this, &t_recruitment_discount_scanner::scan), point);
-	}
-
-	int get_discount() const // in percent
-	{
-		return m_discount;
-	}
-
-private:
-	void scan(t_adv_map_point const& point, t_adv_map_point const& town_point, bool& stop);
-
-	int              m_discount;
-	t_adventure_map* m_map;
-	t_town const&    m_town;
-};
-
-} // namespace
 // Moves an army of the computer player, who can change its mind on the way.
 class t_ai_army_mover : public t_army_mover
 {
@@ -819,6 +790,38 @@ void t_adventure_ai::reinforce_threatened_towns()
 	}
 }
 
+namespace
+{
+
+// Finds the best discount that an army of its owner beside the town, or its garrison, has for hiring.
+class t_recruitment_discount_scanner
+{
+public:
+	t_recruitment_discount_scanner(t_town const& town)
+		: m_map(town.get_map()), m_town(town)
+	{
+		m_discount = town.get_recruitment_discount();
+
+		t_adv_map_point point;
+
+		town.scan_adjacent_spaces(bound_handler(*this, &t_recruitment_discount_scanner::scan), point);
+	}
+
+	int get_discount() const // in percent
+	{
+		return m_discount;
+	}
+
+private:
+	void scan(t_adv_map_point const& point, t_adv_map_point const& town_point, bool& stop);
+
+	int              m_discount;
+	t_adventure_map* m_map;
+	t_town const&    m_town;
+};
+
+} // namespace
+
 VA(0x0047c770, 0xf2)
 void t_recruitment_discount_scanner::scan(t_adv_map_point const& point, t_adv_map_point const& town_point, bool& stop)
 {
@@ -932,8 +935,8 @@ void t_adventure_ai::calculate_threat()
 	}
 
 	t_caravan_set const&          caravans = m_map.get_caravans();
-	t_caravan_set::const_iterator caravan_iter = caravans.begin();
-	t_caravan_set::const_iterator caravan_end = caravans.end();
+	t_caravan_set::const_iterator caravan_iter(caravans.begin());
+	t_caravan_set::const_iterator caravan_end(caravans.end());
 
 	while (caravan_iter != caravan_end)
 	{
@@ -2082,6 +2085,7 @@ void t_adventure_ai::process_wandering_army(t_army& army)
 }
 
 // Sets the path of the army to an enemy near it, or to a free cell. The new direction is one where it has much space.
+// Evidence: exact in the Chinese edition too with get_direction_offset(i) in place of the table, which came later.
 VA(0x004814b0, 0xe1c)
 t_adventure_ai::t_wander_target t_adventure_ai::select_wandering_destination(t_army& army, int direction, int movement,
                                                                              bool only_enemies, bool any_direction,
@@ -2357,14 +2361,17 @@ void t_adventure_ai::process_guarding_army(t_army& army)
 					continue;
 
 				t_adventure_path path;
+				bool             is_reached = path_finder.get_path(point, path);
 
-				if (path_finder.get_path(point, path))
+				if (!is_reached)
 				{
-					enemy_player = enemy->get_owner();
-					is_attacking = true;
-					army.set_path(path);
-					break;
+					assert(false);
+					continue;
 				}
+				enemy_player = enemy->get_owner();
+				is_attacking = true;
+				army.set_path(path);
+				break;
 			}
 			else
 			{
@@ -2377,13 +2384,16 @@ void t_adventure_ai::process_guarding_army(t_army& army)
 				        && !should_neutral_army_attack(army, *garrison)
 				    || path_finder.get_existing_data(point).enemy_near)
 					continue;
-				if (dynamic_cast<t_owned_adv_object*>(object) == 0)
-					continue;
-
-				t_adventure_path path;
-
-				if (path_finder.get_path(point, path))
+				if (dynamic_cast<t_owned_adv_object*>(object) != 0)
 				{
+					t_adventure_path path;
+					bool             is_reached = path_finder.get_path(point, path);
+
+					if (!is_reached)
+					{
+						assert(false);
+						continue;
+					}
 					enemy_player = object->get_owner();
 					is_attacking = true;
 					army.set_path(path);
@@ -3432,6 +3442,7 @@ std::list<t_adv_map_point> const& t_adv_ai_data_cache::get_danger_points(t_adven
 	return result.first->second;
 }
 
+// Evidence: exact in the Chinese edition too with get_direction_offset(direction) in place of the table, which came later.
 VA(0x00485fb0, 0x555)
 std::list<t_adv_map_point> const& t_adv_ai_data_cache::get_value_points(t_adventure_map* map, t_adventure_object const* object,
                                                                         t_player* player)
@@ -4056,7 +4067,7 @@ float t_creature_purchaser::query_shopping_value()
 VA(0x00488a90, 0x76d)
 float t_creature_purchaser::do_best_purchase()
 {
-	std::vector<t_production_option>::iterator option = m_options.begin();
+	std::vector<t_production_option>::iterator iter = m_options.begin();
 	std::vector<t_production_option>::iterator end = m_options.end();
 	std::vector<t_production_option>::iterator best_option;
 	float                                      best_rate = 0;
@@ -4065,52 +4076,53 @@ float t_creature_purchaser::do_best_purchase()
 	float                                      best_value = 0;
 	int                                        day = m_map->get_day();
 
-	while (option != end)
+	while (iter != end)
 	{
-		if (m_hero != 0 && option->hero != 0) // only one hero
+		t_production_option& option = *iter;
+
+		if (m_hero != 0 && option.hero != 0) // only one hero
 		{
-			option++;
+			iter++;
 			continue;
 		}
 
-		int              max_count = option->count;
-		t_material_array total_cost = option->cost * max_count;
+		t_material_array total_cost = option.cost * option.count;
 
-		if (option->building_cost != 0 && m_has_built)
+		if (option.building_cost != 0 && m_has_built)
 		{
-			option++;
+			iter++;
 			continue;
 		}
 
 		int count;
 
-		if (option->building_cost != 0)
+		if (option.building_cost != 0)
 		{
 			// Retail bug: nothing is bought if there is just as much as that of one material, even if both are zero.
-			if (m_funds > *option->building_cost)
-				count = (m_funds - *option->building_cost) / option->cost;
+			if (m_funds > *option.building_cost)
+				count = (m_funds - *option.building_cost) / option.cost;
 			else
 				count = 0;
 		}
 		else
-			count = m_funds / option->cost;
-		if (count > option->count)
-			count = option->count;
+			count = m_funds / option.cost;
+		if (count > option.count)
+			count = option.count;
 		if (count > 0)
 		{
-			t_material_array cost = option->cost * count;
+			t_material_array cost = option.cost * count;
 
-			if (option->building_cost != 0)
-				cost += *option->building_cost;
+			if (option.building_cost != 0)
+				cost += *option.building_cost;
 
 			float price = m_player->get_material_values().adjust_material_values(cost).get_sum();
 			t_counted_ptr<t_creature_stack> stack;
 
-			if (option->type == k_creature_none)
-				stack = option->hero;
+			if (option.type == k_creature_none)
+				stack = option.hero;
 			else
 			{
-				stack = new t_creature(option->type, count);
+				stack = new t_creature(option.type, count);
 				stack->process_new_day(0, false, 0, day);
 			}
 
@@ -4121,7 +4133,7 @@ float t_creature_purchaser::do_best_purchase()
 			{
 				t_creature_stack& place = (*m_army)[i];
 				bool              is_empty = place.get_creature_type() == k_creature_none && place.get_const_hero() == 0;
-				bool              can_add = place.can_add(option->type);
+				bool              can_add = place.can_add(option.type);
 
 				// What stands there goes to the other army.
 				if (is_empty || !can_add && m_other.get() != 0 && m_other->can_add(place.get_creature_type()))
@@ -4142,7 +4154,7 @@ float t_creature_purchaser::do_best_purchase()
 						best_rate = rate;
 						best_index = i;
 						best_value = value;
-						best_option = option;
+						best_option = iter;
 						best_count = count;
 					}
 					m_army->swap(stack, i);
@@ -4172,14 +4184,14 @@ float t_creature_purchaser::do_best_purchase()
 						best_rate = rate;
 						best_index = i;
 						best_value = value;
-						best_option = option;
+						best_option = iter;
 						best_count = count;
 					}
 					m_army->swap(joined, i);
 				}
 			}
 		}
-		option++;
+		iter++;
 	}
 	if (best_index != -1 && best_value > 0)
 		execute_best_purchase(best_option, best_index, best_count, day);
@@ -4189,7 +4201,7 @@ float t_creature_purchaser::do_best_purchase()
 }
 
 VA(0x00489230, 0x330)
-void t_creature_purchaser::execute_best_purchase(t_production_option* option, int index, int count, int day)
+void t_creature_purchaser::execute_best_purchase(std::vector<t_production_option>::iterator option, int index, int count, int day)
 {
 	if (index == -1)
 		return;

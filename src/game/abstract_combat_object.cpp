@@ -14,8 +14,8 @@
 VA(0x0040f200, 0x62)
 t_abstract_combat_object::t_abstract_combat_object(t_battlefield* battlefield)
 {
-	m_alpha = 15;
-	m_maximum_alpha = 15;
+	m_alpha = k_opaque_alpha;
+	m_maximum_alpha = k_opaque_alpha;
 	m_shadow_displacement = 0;
 	m_list_position = t_list::iterator(0);
 	m_is_on_draw_list = false;
@@ -231,7 +231,7 @@ void t_abstract_combat_object::clear_fader()
 VA(0x0040f9e0, 0x22)
 void t_abstract_combat_object::set_alpha(t_battlefield& battlefield, int alpha)
 {
-	assert(alpha >= 0 && alpha <= 15);
+	assert(alpha >= 0 && alpha <= k_opaque_alpha);
 	if (alpha == get_alpha())
 		return;
 	m_alpha = alpha;
@@ -242,7 +242,7 @@ void t_abstract_combat_object::set_alpha(t_battlefield& battlefield, int alpha)
 VA(0x0040fa10, 0x6)
 int t_abstract_combat_object::get_normal_alpha() const
 {
-	return 15;
+	return k_opaque_alpha;
 }
 
 bool t_abstract_combat_object::is_elevated() const

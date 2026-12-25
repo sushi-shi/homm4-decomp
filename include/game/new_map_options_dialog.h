@@ -52,7 +52,7 @@ struct t_player_setup_controls
 	t_bitmap_group_window* team_number;
 	int                    unknown_54[2]; // Dead in retail (never used)
 	t_text_edit_window*    name_window;
-	t_bitmap_layer_window* background;
+	t_window*              background; // t_window is chosen, not proven
 	int                    unknown_64[2]; // Dead in retail (never used)
 	t_window*              window;        // has all the others
 };
@@ -95,7 +95,7 @@ private:
 
 	t_cached_ptr<t_bitmap_group>         m_arrow_bitmaps;
 	t_cached_ptr<t_bitmap_group>         m_bitmaps;
-	t_counted_ptr<t_bitmap_layer_window> m_background;
+	t_counted_ptr<t_window>              m_background; // create_controls needs a t_window, with both compilers
 	t_counted_ptr<t_button>              m_begin_button;
 	t_counted_ptr<t_button>              m_difficulty_left_button;
 	t_counted_ptr<t_button>              m_difficulty_right_button;

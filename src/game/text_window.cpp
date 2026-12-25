@@ -374,19 +374,22 @@ int t_text_window::get_text_height() const
 	return m_wrapped_text.size() * m_font->get_height();
 }
 
+static int const k_minimum_delay = 50; // between two calls of on_idle
+
 VA(0x00887000, 0x113)
 t_scrolling_text_window::t_scrolling_text_window(t_cached_ptr<t_font>& font, t_screen_rect const& rect, t_window* parent,
                                                  std::string const& text, t_pixel_24 const& color, int time)
-	: t_text_window(font, rect, parent, text, color, true, true), t_idle_processor(0, 20), m_delay(50), m_time(time)
+	: t_text_window(font, rect, parent, text, color, true, true), t_idle_processor(0, 20), m_delay(k_minimum_delay),
+	  m_time(time)
 {
 	m_end_handler = 0;
 	m_elapsed_time = 0;
 	m_pixel_time = m_time / m_scroll_range;
 	m_pixel_elapsed_time = 0;
-	if (m_pixel_time > 50)
+	if (m_pixel_time > k_minimum_delay)
 		m_delay = m_pixel_time;
 	else
-		m_delay = 50;
+		m_delay = k_minimum_delay;
 	set_delay(m_delay);
 }
 

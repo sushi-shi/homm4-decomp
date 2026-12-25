@@ -280,7 +280,7 @@ t_combat_spell::t_action_list t_summoning_spell::generate_combat_ai_action_list(
 	t_combat_creature* summoned = battlefield.find_summoned_creature(m_spell, type, caster->get_controller());
 
 	if (summoned != 0)
-		weight = summoned->get_ai_value_per_hit() * summoned->get_hit_points() * number;
+		weight = summoned->get_ai_value_per_hit() * number * summoned->get_hit_points();
 	else
 		weight = get_summoning_value(*m_caster, *m_caster, type, number);
 	list.push_back(new t_combat_ai_spell_action(m_battlefield, this, weight));

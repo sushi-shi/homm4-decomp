@@ -192,10 +192,10 @@ float ai_bonus_for_luck(int luck)
 {
 	if (luck == 0)
 		return 0;
-	if (luck > 10)
-		luck = 10;
-	else if (luck < -10)
-		luck = -10;
+	if (luck > k_max_luck)
+		luck = k_max_luck;
+	else if (luck < -k_max_luck)
+		luck = -k_max_luck;
 	return k_value_of_luck * (luck / 10.0f);
 }
 
@@ -204,10 +204,10 @@ float ai_bonus_for_morale(int morale)
 {
 	if (morale == 0)
 		return 0;
-	if (morale > 10)
-		morale = 10;
-	else if (morale < -10)
-		morale = -10;
+	if (morale > k_max_morale)
+		morale = k_max_morale;
+	else if (morale < -k_max_morale)
+		morale = -k_max_morale;
 	return k_value_of_morale * (morale / 10.0f);
 }
 

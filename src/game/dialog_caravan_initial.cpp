@@ -34,6 +34,8 @@ static t_external_string const k_text_arrived("caravan_initial.arrived_text");
 DATA(0x00ab8998)
 static t_bitmap_group_cache k_initial_bitmaps("dialog.caravan_initial");
 
+static int const k_text_font_size = 18; // of all texts but the title
+
 VA(0x00693a90, 0x119a)
 t_dialog_caravan_initial::t_dialog_caravan_initial(t_town_window* town_window, t_town* town)
 	: t_window(k_invisible, town_window), t_adventure_frame_listener(town_window->get_adventure_frame()), m_town(town)
@@ -52,22 +54,22 @@ t_dialog_caravan_initial::t_dialog_caravan_initial(t_town_window* town_window, t
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	text_window->set_justification(k_justify_center);
 	layer = m_bitmaps->find("text");
-	text_window = new t_text_window(get_font(18), layer->get_rect(), background, k_text_question, t_pixel_24(0, 0, 0),
+	text_window = new t_text_window(get_font(k_text_font_size), layer->get_rect(), background, k_text_question, t_pixel_24(0, 0, 0),
 	                                false, false);
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	text_window->set_justification(k_justify_center);
 	layer = m_bitmaps->find("create_text");
-	text_window = new t_text_window(get_font(18), layer->get_rect(), background, k_text_create, t_pixel_24(0, 0, 0),
+	text_window = new t_text_window(get_font(k_text_font_size), layer->get_rect(), background, k_text_create, t_pixel_24(0, 0, 0),
 	                                false, false);
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	text_window->set_justification(k_justify_center);
 	layer = m_bitmaps->find("view_text");
-	text_window = new t_text_window(get_font(18), layer->get_rect(), background, k_text_view, t_pixel_24(0, 0, 0), false,
+	text_window = new t_text_window(get_font(k_text_font_size), layer->get_rect(), background, k_text_view, t_pixel_24(0, 0, 0), false,
 	                                false);
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	text_window->set_justification(k_justify_center);
 	layer = m_bitmaps->find("arrived_text");
-	text_window = new t_text_window(get_font(18), layer->get_rect(), background, k_text_arrived, t_pixel_24(0, 0, 0),
+	text_window = new t_text_window(get_font(k_text_font_size), layer->get_rect(), background, k_text_arrived, t_pixel_24(0, 0, 0),
 	                                false, false);
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	text_window->set_justification(k_justify_center);

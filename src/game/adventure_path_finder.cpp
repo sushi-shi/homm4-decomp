@@ -676,12 +676,9 @@ bool t_adventure_path_finder::validate_danger(t_adventure_path_point const& poin
 
 	t_patrol_type patrol_type = m_army->get_patrol_type();
 
-	if (patrol_type == k_patrol_none)
-	{
-		if (m_path_type != k_path_search_shown_danger)
-			return true;
-	}
-	else if (patrol_type == k_patrol_guard)
+	if (patrol_type == k_patrol_none && m_path_type != k_path_search_shown_danger)
+		return true;
+	if (patrol_type == k_patrol_guard)
 	{
 		if (point.level != m_start.level || point.step_count > m_area_radius)
 			return false;
@@ -711,7 +708,7 @@ bool t_adventure_path_finder::validate_point(t_adventure_path_point const& point
 	case k_path_search_guarding:
 		if (point.level != m_start.level || point.step_count > m_area_radius)
 			return false;
-		break;
+		return true;
 	case k_path_search_shown_danger:
 	case k_path_search_guard_danger:
 	case k_path_search_danger:
@@ -720,7 +717,7 @@ bool t_adventure_path_finder::validate_point(t_adventure_path_point const& point
 	case k_path_search_value:
 		if (point.level != m_start.level || point.step_count > 2)
 			return false;
-		break;
+		return true;
 	case k_path_search_destinations:
 	case k_path_search_10:
 	case k_path_search_wandering:
@@ -732,7 +729,7 @@ bool t_adventure_path_finder::validate_point(t_adventure_path_point const& point
 			if (column < 0 || column >= m_area_size || row < 0 || row >= m_area_size)
 				return false;
 		}
-		break;
+		return true;
 	}
 	return true;
 }
@@ -744,8 +741,9 @@ t_adventure_path_data const& t_adventure_path_finder::get_data(t_adv_map_point c
 	return m_path_map.get(point, true);
 }
 
-// Not exact, only registers: the game keeps data.previous.column in EBP through the whole loop, ours has the address of m_path_map
-// there. The debug build of 2002 has one call fewer at the end, 0x22 bytes behind the second get() and 0x20 before size().
+// Evidence: not exact, only registers: the game keeps data.previous.column in EBP through the whole loop, ours has the address
+// of m_path_map there. The debug build of 2002 has one call fewer at the end, 0x22 bytes behind the second get() and 0x20
+// before size().
 VA(0x00500160, 0x238)
 bool t_adventure_path_finder::get_path(t_adv_map_point point, t_adventure_path& path, unsigned int limit)
 {
@@ -840,10 +838,11 @@ bool t_adventure_path_finder::push(t_adv_map_point const& place, t_adventure_pat
 VA(0x005007f0, 0xcf)
 bool t_adventure_path_point::read(std::streambuf& stream)
 {
-	unsigned short version = get<unsigned short>(stream);
+	unsigned short   version = get<unsigned short>(stream); // Dead in retail (never used)
+	t_adv_map_point* point = this;
 
-	assert(version == k_path_point_version);
-	static_cast<t_adv_map_point&>(*this) = get<t_adv_map_point>(stream);
+	assert(point != 0);
+	*point = get<t_adv_map_point>(stream);
 	return read_path_data(stream, *this);
 }
 
@@ -918,9 +917,10 @@ bool t_adventure_path::read(std::streambuf& stream, int version)
 			t_adventure_path_point_old old_point = get<t_adventure_path_point_old>(stream);
 			t_adventure_path_point     point;
 
-			t_adv_map_point& place = point;
+			t_adv_map_point* place = &point;
 
-			place = old_point;
+			assert(place != 0);
+			*place = old_point;
 			point.is_reached = old_point.is_reached;
 			point.direction = old_point.direction;
 			point.blocked_by_enemy = old_point.blocked_by_enemy;
@@ -945,13 +945,15 @@ bool t_adventure_path::read(std::streambuf& stream, int version)
 			point.step_count = 0;
 			push_back(point);
 		}
-		return true;
 	}
-	resize(count);
-	for (int i = 0; i < count; i++)
+	else
 	{
-		if (!(*this)[i].read(stream))
-			return false;
+		resize(count);
+		for (int i = 0; i < count; i++)
+		{
+			if (!(*this)[i].read(stream))
+				return false;
+		}
 	}
 	return true;
 }

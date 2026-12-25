@@ -27,6 +27,8 @@
 
 #include "va.h"
 
+static int const k_lord_font_size = 16; // of the name, the skill and the town of a hero
+
 DATA(0x00ab8d30)
 t_external_string const k_choose_lord_title("choose_lord.title");
 DATA(0x00ab8d18)
@@ -165,17 +167,17 @@ t_dialog_choose_lord::t_dialog_choose_lord(std::vector<t_hero*> const& heroes, t
 		set_help(m_displays[i].button.get(), help, "portrait");
 		create_creature_button(m_displays[i].button.get(), k_creature_select_bitmaps.get().get(),
 		                       m_heroes[i]->get_portrait(k_small_portrait_size, false), "", false, &m_displays[i].portraits);
-		m_displays[i].name = new t_text_window(get_font(16), origin + name_rect, this, "", t_pixel_24(0, 0, 0),
+		m_displays[i].name = new t_text_window(get_font(k_lord_font_size), origin + name_rect, this, "", t_pixel_24(0, 0, 0),
 		                                 false, false);
 		m_displays[i].name->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 		m_displays[i].name->set_justification(k_justify_center);
 		set_help(m_displays[i].name.get(), help, "name");
-		m_displays[i].skill = new t_text_window(get_font(16), origin + skill_rect, this, "",
+		m_displays[i].skill = new t_text_window(get_font(k_lord_font_size), origin + skill_rect, this, "",
 		                                  t_pixel_24(0, 0, 0), false, false);
 		m_displays[i].skill->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 		m_displays[i].skill->set_justification(k_justify_center);
 		set_help(m_displays[i].skill.get(), help, "skill_level");
-		m_displays[i].town = new t_text_window(get_font(16), origin + town_rect, this, "", t_pixel_24(0, 0, 0),
+		m_displays[i].town = new t_text_window(get_font(k_lord_font_size), origin + town_rect, this, "", t_pixel_24(0, 0, 0),
 		                                 false, false);
 		m_displays[i].town->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 		m_displays[i].town->set_justification(k_justify_center);

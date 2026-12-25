@@ -23,7 +23,7 @@ struct t_int_pixel
 	unsigned int blue;
 	unsigned int green;
 	unsigned int red;
-	unsigned int alpha;  // opacities from 0 to 15, by the weight of their pixels
+	unsigned int alpha;  // opacities from 0 to k_opaque_alpha, by the weight of their pixels
 	unsigned int weight; // the same divided by 15: what the colors are multiplied with
 };
 
@@ -53,7 +53,7 @@ static void draw_scan_line(t_bitmap_layer_24 const& layer, int row_num, t_int_pi
 	int                  pixel_weight = scale * amount;
 	int                  max_weight = amount << k_scale_shift;
 	int                  alpha_depth = layer.get_alpha_depth();
-	int                  alpha = 15;
+	int                  alpha = k_opaque_alpha;
 	t_pixel_24 const*    palette = layer.get_palette().begin();
 	int                  dest_weight = (x * scale) & (k_scale_unit - 1);
 	int                  remaining = pixel_weight;
@@ -68,7 +68,7 @@ static void draw_scan_line(t_bitmap_layer_24 const& layer, int row_num, t_int_pi
 	switch (alpha_depth)
 	{
 	case 1:
-		alpha = *data != 0 ? 15 : 0;
+		alpha = *data != 0 ? k_opaque_alpha : 0;
 		break;
 	case 4:
 		if (alpha_shift == 0)
@@ -95,7 +95,7 @@ static void draw_scan_line(t_bitmap_layer_24 const& layer, int row_num, t_int_pi
 			weight = remaining;
 
 		int alpha_weight = weight * alpha;
-		int color_weight = alpha_weight / 15;
+		int color_weight = alpha_weight / k_opaque_alpha;
 
 		dest->red += color.red * color_weight;
 		dest->blue += color.blue * color_weight;
@@ -117,7 +117,7 @@ static void draw_scan_line(t_bitmap_layer_24 const& layer, int row_num, t_int_pi
 			switch (alpha_depth)
 			{
 			case 1:
-				alpha = *data != 0 ? 15 : 0;
+				alpha = *data != 0 ? k_opaque_alpha : 0;
 				break;
 			case 4:
 				if (alpha_shift == 0)

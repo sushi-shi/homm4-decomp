@@ -1371,47 +1371,6 @@ private:
 
 } // namespace
 
-bool t_graveyard_footprint::are_any_cells_flat() const
-{
-	return false;
-}
-
-bool t_graveyard_footprint::are_any_cells_impassable() const
-{
-	return false;
-}
-
-VA(0x00526a70, 0x14)
-t_map_point_2d t_graveyard_footprint::get_size() const
-{
-	return t_map_point_2d(1, 1);
-}
-
-bool t_graveyard_footprint::is_cell_flat(t_map_point_2d const& point) const
-{
-	return false;
-}
-
-bool t_graveyard_footprint::is_cell_impassable(t_map_point_2d const& point) const
-{
-	return false;
-}
-
-bool t_graveyard_footprint::is_left_edge_trigger(t_map_point_2d const& point) const
-{
-	return true;
-}
-
-bool t_graveyard_footprint::is_right_edge_trigger(t_map_point_2d const& point) const
-{
-	return true;
-}
-
-bool t_graveyard_footprint::is_trigger_cell(t_map_point_2d const& point) const
-{
-	return true;
-}
-
 VA(0x00524a10, 0x56)
 t_footprint const& t_army::get_footprint() const
 {
@@ -2020,6 +1979,47 @@ bool t_army::select_on_map()
 	if (frame == 0)
 		return false;
 	frame->select_army(this);
+	return true;
+}
+
+bool t_graveyard_footprint::are_any_cells_flat() const
+{
+	return false;
+}
+
+bool t_graveyard_footprint::are_any_cells_impassable() const
+{
+	return false;
+}
+
+VA(0x00526a70, 0x14)
+t_map_point_2d t_graveyard_footprint::get_size() const
+{
+	return t_map_point_2d(1, 1);
+}
+
+bool t_graveyard_footprint::is_cell_flat(t_map_point_2d const& point) const
+{
+	return false;
+}
+
+bool t_graveyard_footprint::is_cell_impassable(t_map_point_2d const& point) const
+{
+	return false;
+}
+
+bool t_graveyard_footprint::is_left_edge_trigger(t_map_point_2d const& point) const
+{
+	return true;
+}
+
+bool t_graveyard_footprint::is_right_edge_trigger(t_map_point_2d const& point) const
+{
+	return true;
+}
+
+bool t_graveyard_footprint::is_trigger_cell(t_map_point_2d const& point) const
+{
 	return true;
 }
 

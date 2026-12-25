@@ -331,10 +331,10 @@ t_creature_array_window::t_creature_array_window(t_screen_point const& point, t_
 	t_screen_point        inset_origin = inset->get_rect().top_left();
 	t_screen_rect         text_rect = inset_text->get_rect() - inset_origin;
 	t_cached_ptr<t_font>  font = get_font(text_rect.height());
-	t_screen_point        offset;
 	int                   i;
 
-	position = t_screen_point(0, 0);
+	position.x = 0;
+	position.y = 0;
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
 		t_creature_windows&   window = m_windows[i];
@@ -343,7 +343,8 @@ t_creature_array_window::t_creature_array_window(t_screen_point const& point, t_
 		t_bitmap_layer const* ring = rings[ring_row][ring_column];
 		t_window*             target;
 
-		offset = -ring->get_rect().top_left();
+		t_screen_point offset = -ring->get_rect().top_left();
+
 		target = new t_drop_target(portrait_rect + position + offset, this, i);
 
 		window.m_portrait =
@@ -370,7 +371,7 @@ t_creature_array_window::t_creature_array_window(t_screen_point const& point, t_
 			position.y += ring->get_rect().height();
 		else
 		{
-			position.x += m_windows[i - 1].m_ring->get_width();
+			position.x += m_windows[i - 1].m_ring->get_screen_rect().width();
 			position.y -= rings[0][0]->get_rect().height();
 		}
 	}
@@ -919,8 +920,8 @@ void t_creature_array_window::accept_creature_drag(t_drag_creature* drag, int sl
 			cost = -drag->get_transfer_charge();
 		else
 			cost = get_transfer_cost(*stack, *source_army);
-		if (m_windows[slot].m_transfer_charge > 0)
-			other_cost = -m_windows[slot].m_transfer_charge;
+		if (get_transfer_charge(slot) > 0)
+			other_cost = -get_transfer_charge(slot);
 		else
 			other_cost = source->get_transfer_cost(dest, *m_army);
 	}
@@ -1036,7 +1037,7 @@ int t_creature_array_window::get_transfer_cost(t_creature_stack const& stack, t_
 {
 	int cost = m_transfer_cost;
 
-	if (m_army->is_boat() == other_army.is_boat())
+	if (get_army()->is_boat() == other_army.is_boat())
 		return cost;
 
 	int movement = stack.get_raw_adventure_movement_left();

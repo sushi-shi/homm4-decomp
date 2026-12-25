@@ -1,14 +1,36 @@
-"""homm4.mac.pairs - which function of the Mac program is which of ours."""
+"""homm4.mac.pairs - which function of the Mac program is which of ours.
+
+    orig/mac-2.2/Heroes 4.pef --> program --\
+    build/debug/UNIT.obj -------> ours -------+--> rounds --> config/retail/mac-pairs.tsv
+    the rows `read` of that table -----------/
+
+Neither program names the pairs, so each round takes what the pairs so far make certain, and `how` keeps which way it was:
+
+    read    somebody read both; no round changes it
+    table   the virtual tables of a type hold the function at slots that correspond
+    unit    the files are compiled one by one: a stretch of the program is one of our units, its functions stand there in the opposite
+            order of the source, and texts, numbers and calls say which is which
+    calls   between two calls of a pair whose functions are known, the unknown one there is the unknown one here, in many places alike
+
+A pair that its own calls or its callers contradict is given up again. What stays in doubt has no row.
+"""
 from __future__ import annotations
 
 import math
 import re
 import subprocess
 from collections import Counter, defaultdict
+from functools import cache
 
+from homm4.core import tsv
+from homm4.core.project import ROOT
 from homm4.mac import ours, tree
 from homm4.mac.pef import DATA, Place
 from homm4.mac.program import program
+
+PURE = "__purecall"
+TABLE = ROOT / "config/retail/mac-pairs.tsv"
+NAMES = ROOT / "build/gen/symbol_names.tsv"
 
 
 def undecorated(names: list[str]) -> dict[str, str]:
@@ -22,6 +44,11 @@ def common(text: str) -> str:
     text = re.sub(r"\b(class|struct|enum|union) ", "", text)
     text = re.sub(r"@unnamed@\w+?@|`anonymous namespace'|\?%C:[^:]*?\.cpp\d+", "anon", text, flags=re.I)
     return re.sub(r"\s", "", text.replace(" const", "const").replace("const ", "const"))
+
+
+def method(name: str) -> str:
+    """The name of a member function without its class."""
+    return "~" if name.startswith("??_") else "=0" if name == PURE else name.split("@", 1)[0]
 
 
 class Pairing:
@@ -117,30 +144,96 @@ class Pairing:
         self.taken.pop(self.known.pop(start), None)
         self.how.pop(start, None)
 
-    def seeds(self) -> dict[int, Counter[str]]:
-        """What the virtual tables say: tables with the same type and offset name their functions in the same order."""
+    def shapes(self) -> dict[tuple, list[tuple[list[str], list[int | None]]]]:
+        """The virtual tables of the same type and subobject, ours beside the Mac's, sorted by the names of the methods and the length
+        there: in each group the slots correspond in the same way.
+
+        They are not simply the same slots. MSVC turns the order of overloads around, and some classes had one virtual function more or
+        less, or another order, in the version of the Mac."""
         texts = undecorated(sorted(self.here.tables))
-        mine, votes = defaultdict(list), defaultdict(Counter)
+        mine, their, found = defaultdict(list), defaultdict(list), defaultdict(list)
         for name, (offset, entries) in self.here.tables.items():
-            if found := re.match(r"const (.*)::`vftable'", texts.get(name, "")):
-                mine[common(found[1])].append((offset, name, entries))
-        their = defaultdict(list)
+            if match := re.match(r"const (.*)::`vftable'", texts.get(name, "")):
+                mine[common(match[1])].append((offset, name, entries))
         for at, table in self.there.tables().items():
-            their[common(table.type)].append((-table.offset, at))
-        pointers = self.there.pef.pointers
+            their[common(table.type)].append((-table.offset, at, table.entries))
         for type_ in mine.keys() & their.keys():
-            if len(mine[type_]) != len(their[type_]):
-                continue
-            for (offset, name, entries), (shift, at) in zip(sorted(mine[type_]), sorted(their[type_])):
-                self.data[at] = name
-                for index, entry in enumerate(entries):
-                    place = pointers.get(at + 8 + 4 * index)
-                    if not isinstance(place, Place) or place.section != DATA:
-                        continue
-                    start = self.there.vector(place.offset)
-                    if start is not None and entry in self.here.functions:
-                        votes[start][entry] += 1
-        return votes
+            if len(mine[type_]) == len(their[type_]):
+                for (_, name, here), (_, at, there) in zip(sorted(mine[type_]), sorted(their[type_])):
+                    self.data[at] = name
+                    found[tuple(method(entry) for entry in here), len(there)].append((here, there))
+        return found
+
+    def evidence(self, shapes: dict) -> dict[tuple, list[Counter[int]]]:
+        """For each beginning of a row of methods, how well its last one fits each slot of the Mac: a derived class goes on behind the
+        slots of its base class, so tables that begin alike speak for one another."""
+        found, seen = defaultdict(Counter), set()
+        for (names, _), group in shapes.items():
+            for here, there in group:
+                for i, name in enumerate(here):
+                    beginning = names[:i + 1]
+                    for j, start in enumerate(there):
+                        if (start is None) != (name == PURE):
+                            if (beginning, j, start, name) not in seen:
+                                seen.add((beginning, j, start, name))
+                                found[beginning][j] -= 0.7
+                        elif start and name in self.here.functions and (beginning, j, start, name) not in seen:
+                            seen.add((beginning, j, start, name))
+                            found[beginning][j] += (8.0 if self.known.get(start) == name else
+                                                    -4.0 if start in self.known or name in self.taken else
+                                                    max(-4.0, min(6.0, self.alike(start, name))))
+        return found
+
+    @staticmethod
+    def slots(score: list[list[float]], equal: bool) -> dict[int, tuple[int, float]]:
+        """For each slot of the Mac (the rows) the one of ours, and how sure that is: in the same order, or in any order if that is
+        much better."""
+        long, wide, gap = len(score), len(score[0]), -2.0
+        for j, row in enumerate(score):
+            for i in range(wide):
+                row[i] += 1.0 + (2.0 if equal and i == j else 0.0)
+        front = [[gap * (i + j) for i in range(wide + 1)] for j in range(long + 1)]
+        for j in range(long):
+            for i in range(wide):
+                front[j + 1][i + 1] = max(front[j][i] + score[j][i], front[j][i + 1] + gap, front[j + 1][i] + gap)
+        back = [[gap * (wide - i + long - j) for i in range(wide + 1)] for j in range(long + 1)]
+        for j in range(long - 1, -1, -1):
+            for i in range(wide - 1, -1, -1):
+                back[j][i] = max(back[j + 1][i + 1] + score[j][i], back[j + 1][i] + gap, back[j][i + 1] + gap)
+        ordered, j, i = {}, 0, 0
+        while j < long and i < wide:
+            if abs(back[j][i] - back[j + 1][i + 1] - score[j][i]) < 1e-6:
+                through = [front[j][k] + score[j][k] + back[j + 1][k + 1] for k in range(wide) if k != i]
+                through += [front[j][k] + gap + back[j + 1][k] for k in range(wide + 1)]
+                ordered[j] = i, back[0][0] - max(through)
+                j, i = j + 1, i + 1
+            elif abs(back[j][i] - back[j + 1][i] - gap) < 1e-6:
+                j += 1
+            else:
+                i += 1
+        free, used = {}, set()
+        for value, j, i in sorted(((score[j][i], j, i) for j in range(long) for i in range(wide)), reverse=True):
+            if value > 1.5 and j not in free and i not in used:
+                rival = max([score[j][k] for k in range(wide) if k != i] + [score[k][i] for k in range(long) if k != j] + [0.0])
+                free[j] = i, value - rival
+                used.add(i)
+        total = [sum(score[j][i] for j, (i, _) in found.items()) for found in (ordered, free)]
+        return free if total[1] > 1.3 * total[0] + 20 else ordered
+
+    def tables(self) -> int:
+        """Pair the functions of the virtual tables."""
+        self.tokens, votes = {}, defaultdict(Counter)
+        shapes = self.shapes()
+        evidence = self.evidence(shapes)
+        for (names, long), group in shapes.items():
+            columns = [evidence[names[:i + 1]] for i in range(len(names))]
+            slots = self.slots([[columns[i][j] for i in range(len(names))] for j in range(long)], len(names) == long)
+            for j, (i, margin) in slots.items():
+                if margin >= 2.5:
+                    for here, there in group:
+                        if there[j] and here[i] in self.here.functions:
+                            votes[there[j]][here[i]] += 1
+        return self.settle(votes, "table", 1, 3)
 
     # ------------------------------------------------------------------ calls
     def keys(self, start: int) -> tuple[list[str | None], list[int | None]]:
@@ -219,7 +312,7 @@ class Pairing:
             votes[x][c] = number
         return votes
 
-    def settle(self, votes: dict[int, Counter[str]], how: str, least: float, clear: float) -> int:
+    def settle(self, votes: dict[int, Counter[str]], how: str, least: float, clear_: float) -> int:
         """Take the pairs where each is the best of the other."""
         back = defaultdict(Counter)
         for start, count in votes.items():
@@ -228,6 +321,7 @@ class Pairing:
         new = 0
         for start, count in votes.items():
             (name, number), *rest = count.most_common(2)
+            clear = min(clear_, 1.8) if number > 15 else clear_
             if start in self.known or name in self.taken or (start, name) in self.refused or number < least or rest and rest[0][1] * clear > number:
                 continue
             (first, most), *others = back[name].most_common(2)
@@ -276,6 +370,7 @@ class Pairing:
                     if name in self.taken and many - hits >= 2 and hits < 0.5 * many}
             bad |= {start for start, name in self.known.items()
                     if self.how[start] != "table" and not tree.LIBRARY.search(name) and self.alike(start, name) < -6}
+            bad = {start for start in bad if self.how[start] != "read"}
             if not bad:
                 break
             # a wrong pair makes its neighbours look wrong: the worst half first
@@ -377,3 +472,47 @@ class Pairing:
                     self.pair(start, name, "unit")
                     new += 1
         return new
+
+
+@cache
+def addresses() -> dict[str, int]:
+    """Our function -> its place in Complete."""
+    return {row["name"]: int(row["rva"], 16) for row in tsv.read(NAMES) if row["kind"] == "function"}
+
+
+def table() -> dict[int, tuple[str, str]]:
+    """Mac function -> ours and how that is known. A function that changed its name since then is found by its address."""
+    functions, names, found = ours.source().functions, {rva: name for name, rva in addresses().items()}, {}
+    for row in tsv.read(TABLE):
+        name = row["name"]
+        if name not in functions and row["rva"] != "-":
+            name = names.get(int(row["rva"], 16), name)
+        if name in functions:
+            found[int(row["mac"], 16)] = name, row["how"]
+    return found
+
+
+def find() -> Pairing:
+    """Every round, from the rows that somebody read and the virtual tables on."""
+    pairing = Pairing()
+    for start, (name, how) in table().items() if TABLE.is_file() else ():
+        if how == "read":
+            pairing.pair(start, name, how)
+    for turn in range(10):
+        new = sum(pairing.tables() for _ in range(3 if turn == 0 else 1))
+        new += pairing.place(*((5, 3) if turn < 2 else (4, 2)))
+        new += sum(pairing.round(1.5 if turn < 3 else 0.8, 2.5) for _ in range(2))
+        gone = pairing.doubt()
+        print(f"[mac] round {turn + 1}: {new:,} new, {gone} given up, {len(pairing.known):,} pairs", flush=True)
+        if new < 40:
+            break
+    return pairing
+
+
+def write(pairing: Pairing) -> None:
+    here = addresses()
+    tsv.write(TABLE, ["mac", "rva", "name", "how"],
+              ((f"{start:#x}", hex(here[name]) if name in here else "-", name, pairing.how[start])
+               for start, name in sorted(pairing.known.items())),
+              "Functions of the Mac program of 2.2.2 and ours: `homm4 mac pairs --write`, which keeps the rows `read`.\n"
+              "mac: the offset in its code section; rva: in Complete, or - where Complete has only copies; how: see scripts/homm4/mac/pairs.py.")

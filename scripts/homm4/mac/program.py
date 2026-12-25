@@ -27,7 +27,6 @@ from homm4.mac.pef import CODE, DATA, Import, Pef, Place
 ROW = SPEC["inputs"]["mac-2_2"]
 PATH = ROOT / ROW["path"]
 RETURN, NO_CODE, SAVES_LINK = 0x4E800020, 0, 0x7C0802A6
-#: The helper that every virtual call goes through: it jumps to the function in r12.
 TEXT = re.compile(rb"[\x20-\x7e\t\r\n\x80-\xff]{2,}\0")
 TYPE = re.compile(rb"[A-Za-z_@*][ -~]*\0")
 
@@ -51,7 +50,7 @@ class Table(NamedTuple):
     """A virtual table."""
     type: str
     offset: int                 # of the subobject
-    entries: list[int]          # 0 for an import
+    entries: list[int | None]   # 0 for an import, None for a pure virtual function
 
 
 def signed(value: int, bits: int) -> int:
@@ -151,20 +150,27 @@ class Program:
         for at, place in pointers.items():
             if isinstance(place, Place) and place.section == DATA and (name := TYPE.match(data, place.offset, place.offset + 600)):
                 types[at] = name.group()[:-1].decode("latin-1")
+        starts = {at for at, place in pointers.items() if isinstance(place, Place) and place.section == DATA and place.offset in types}
+        # an object that something points at begins there, so a table ends there
+        ends = starts | {place.offset for place in pointers.values() if isinstance(place, Place) and place.section == DATA}
         found = {}
-        for at, place in pointers.items():
-            if not (isinstance(place, Place) and place.section == DATA and place.offset in types):
-                continue
+        for at in sorted(starts):
             entries, here = [], at + 8
-            while here in pointers and (here == at + 8 or here not in found):
-                entry = pointers[here]
-                start = 0 if isinstance(entry, Import) else self.vector(entry.offset) if entry.section == DATA else None
-                if start is None:
-                    break
+            while here + 4 <= len(data) and (here == at + 8 or here not in ends):
+                if (entry := pointers.get(here)) is None:
+                    if data[here:here + 4] != bytes(4):
+                        break
+                    start = None                    # a pure virtual function
+                else:
+                    start = 0 if isinstance(entry, Import) else self.vector(entry.offset) if entry.section == DATA else None
+                    if start is None:
+                        break
                 entries.append(start)
                 here += 4
+            while entries and entries[-1] is None:
+                entries.pop()
             if entries:
-                found[at] = Table(types[place.offset], struct.unpack_from(">i", data, at + 4)[0], entries)
+                found[at] = Table(types[pointers[at].offset], struct.unpack_from(">i", data, at + 4)[0], entries)
         return found
 
     # ------------------------------------------------------------------ events

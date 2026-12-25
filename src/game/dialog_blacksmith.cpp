@@ -102,7 +102,15 @@ t_dialog_blacksmith::init_dialog(t_window* parent, t_army* army, t_artifact cons
 	text_window->set_center_horizontal(true);
 
 	for (i = 0; i < k_item_count; i++)
-		create_item_display(i == 1 ? *special_item : *items++, "item", window, &m_items[i], i);
+	{
+		t_artifact const* artifact;
+
+		if (i == 1)
+			artifact = special_item;
+		else
+			artifact = items++;
+		create_item_display(*artifact, "item", window, &m_items[i], i);
+	}
 	for (i = 0; i < k_potion_count; i++)
 	{
 		create_item_display(*potions, "potion", window, &m_potions[i], i);
@@ -338,16 +346,15 @@ t_creature_stack* t_dialog_blacksmith::get_selected_creature()
 VA(0x00673dc0, 0x2fc)
 void t_dialog_blacksmith::buy_click(t_button* button)
 {
+	t_creature_stack* stack = 0;
+	int               i;
+	int               j;
+
 	if (m_total_cost > m_gold)
 		return;
-
-	t_creature_stack* stack = get_selected_creature();
-
+	stack = get_selected_creature();
 	if (stack == 0)
 		return;
-
-	int i;
-	int j;
 
 	for (i = 0; i < k_item_count; i++)
 	{

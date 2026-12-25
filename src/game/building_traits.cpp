@@ -261,16 +261,36 @@ std::vector<t_creature_type> const& get_portal_creature_types()
 	return s_portal_types;
 }
 
-static void init_layer_names();
-static void init_layer_names(t_town_type town, t_layout_layer_name const* names, int count);
-static void read_traits();
-static void set_creature_dwellings();
-
-VA(0x0059fbb0, 0x2d)
-t_building_traits const& get_traits(t_town_type town, t_town_building building)
+VA(0x0059fed0, 0x43)
+static void init_layer_names(t_town_type town, t_layout_layer_name const* names, int count)
 {
-	read_traits();
-	return k_building_traits[town][building];
+	while (count--)
+	{
+		k_building_traits[town][names->building].layer_name = names->name;
+		names++;
+	}
+}
+
+static void init_layer_names()
+{
+	int town;
+	int building;
+
+	// Retail bug: the second loop counts towns instead of buildings. Nothing has a name yet, so it
+	// does no harm.
+	for (town = 0; town < k_town_type_count; town++)
+	{
+		for (building = 0; building < k_town_type_count; building++)
+			k_building_traits[town][building].layer_name = 0;
+	}
+	for (town = 0; town < k_town_type_count; town++)
+		init_layer_names(t_town_type(town), k_common_layer_names, k_common_layer_count);
+	init_layer_names(k_town_life, k_life_layer_names, k_life_layer_count);
+	init_layer_names(k_town_order, k_order_layer_names, k_order_layer_count);
+	init_layer_names(k_town_death, k_death_layer_names, k_death_layer_count);
+	init_layer_names(k_town_chaos, k_chaos_layer_names, k_chaos_layer_count);
+	init_layer_names(k_town_nature, k_nature_layer_names, k_nature_layer_count);
+	init_layer_names(k_town_might, k_might_layer_names, k_might_layer_count);
 }
 
 // 0 if the town has no building of this name.
@@ -282,6 +302,21 @@ static t_building_traits* find_traits(t_town_type town, std::string const& name)
 			return &k_building_traits[town][i];
 	}
 	return 0;
+}
+
+VA(0x0059ff20, 0x46)
+static void set_creature_dwellings()
+{
+	for (int i = 0; i < k_creature_count; i++)
+	{
+		t_creature_traits const& traits = get_traits(t_creature_type(i));
+		t_town_type              town = traits.alignment;
+		t_town_building          dwelling = traits.dwelling;
+
+		if (town == k_town_neutral || dwelling == k_building_none)
+			continue;
+		k_building_traits[town][dwelling].creature = t_creature_type(i);
+	}
 }
 
 // The table has a block of rows for each kind of town, with empty rows between the blocks.
@@ -333,51 +368,11 @@ static void read_traits()
 	set_creature_dwellings();
 }
 
-static void init_layer_names()
+VA(0x0059fbb0, 0x2d)
+t_building_traits const& get_traits(t_town_type town, t_town_building building)
 {
-	int town;
-	int building;
-
-	// Retail bug: the second loop counts towns instead of buildings. Nothing has a name yet, so it
-	// does no harm.
-	for (town = 0; town < k_town_type_count; town++)
-	{
-		for (building = 0; building < k_town_type_count; building++)
-			k_building_traits[town][building].layer_name = 0;
-	}
-	for (town = 0; town < k_town_type_count; town++)
-		init_layer_names(t_town_type(town), k_common_layer_names, k_common_layer_count);
-	init_layer_names(k_town_life, k_life_layer_names, k_life_layer_count);
-	init_layer_names(k_town_order, k_order_layer_names, k_order_layer_count);
-	init_layer_names(k_town_death, k_death_layer_names, k_death_layer_count);
-	init_layer_names(k_town_chaos, k_chaos_layer_names, k_chaos_layer_count);
-	init_layer_names(k_town_nature, k_nature_layer_names, k_nature_layer_count);
-	init_layer_names(k_town_might, k_might_layer_names, k_might_layer_count);
-}
-
-VA(0x0059fed0, 0x43)
-static void init_layer_names(t_town_type town, t_layout_layer_name const* names, int count)
-{
-	while (count--)
-	{
-		k_building_traits[town][names->building].layer_name = names->name;
-		names++;
-	}
-}
-
-VA(0x0059ff20, 0x46)
-static void set_creature_dwellings()
-{
-	for (int i = 0; i < k_creature_count; i++)
-	{
-		t_creature_traits const& traits = get_traits(t_creature_type(i));
-		t_town_type              town = traits.alignment;
-		t_town_building          dwelling = traits.dwelling;
-
-		if (town == k_town_neutral || dwelling == k_building_none)
-			continue;
-		k_building_traits[town][dwelling].creature = t_creature_type(i);
-	}
+	read_traits();
+	return k_building_traits[town][building];
 }
 
 VA(0x0059ff70, 0xc)

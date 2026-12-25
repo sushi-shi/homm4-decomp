@@ -11,7 +11,8 @@
   states TARGET...   take the decisions of the compiler differently, one at a time, until the function is the original's: says
                      what kind of thing the source lacks
   symbols [UNIT...]  how many more symbols could stand in front of the units, by the order of operands in exact functions
-  cb UNIT [FUNCTION] the cost of functions, by which calls are inlined or not; --lines for each source line
+  cb UNIT [FUNCTION] the cost of functions, by which calls are inlined or not; --lines for each source line, --calls for
+                     what was decided about each call, also in functions that LINK dropped
   costs UNIT...      the costs of the inline functions that up to 12 units see, into config/inlines/game.tsv
   il UNIT FUNCTION   the tuples that the first pass made of a function, under its source lines
   check [UNIT...]    prove the tools on units with source, all without an argument
@@ -75,7 +76,8 @@ def main(argv: list[str] | None = None) -> int:
     one.add_argument("unit", choices=sources(), metavar="unit")
     one.add_argument("function", nargs="?")
     one.add_argument("--lines", action="store_true")
-    one.set_defaults(run=il.show_costs)
+    one.add_argument("--calls", action="store_true")
+    one.set_defaults(run=lambda args: predict.show_calls(args) if args.calls else il.show_costs(args))
 
     one = commands.add_parser("costs")
     one.add_argument("unit", nargs="+", choices=sources(), metavar="unit")

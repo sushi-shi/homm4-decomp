@@ -1,11 +1,12 @@
 #include "precompiled.h"
 
-#include "campaign_file_header.h"
-
+// Evidence: in the debug build <iostream> is read in front of the header of the class.
 #include <fstream>
 #include <iostream>
 #include <string.h>
 #include <time.h>
+
+#include "campaign_file_header.h"
 
 #include "campaign_file.h"
 #include "campaign_file_ref.h"

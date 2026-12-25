@@ -71,7 +71,8 @@ protected:
 }; // SIZE(t_script_remove_this_adv_object, 0x8)
 
 template <>
-class t_script_action<k_script_remove_this_adv_object> : public t_script_action_base<k_script_remove_this_adv_object, t_script_remove_this_adv_object>
+class t_script_action<k_script_remove_this_adv_object>
+	: public t_script_action_base<k_script_remove_this_adv_object, t_script_remove_this_adv_object>
 {
 };
 

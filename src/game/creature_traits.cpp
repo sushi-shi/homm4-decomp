@@ -163,10 +163,7 @@ namespace
 		t_spell                    m_default_spells[k_creature_count]; // what it casts if the player does not choose
 		std::bitset<k_spell_count> m_spells[k_creature_count];
 	};
-}
 
-namespace
-{
 	DATA(0x00ab1f30)
 	t_creature_traits k_creature_traits[k_creature_count];
 

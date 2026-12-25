@@ -42,6 +42,12 @@ releases 1.0 to 3.0 and the Mac version have been asked.
 | `0x00577b00` `mark_gate`, the closing `return;` | a proven form elsewhere that costs one tuple more and leaves no code in the debug build, in a line that `mark_gate` has too: the call of `get_open_rect` or of `set_gate`, or the loops. Twelve forms are enough today |
 | `0x00709820` `do_apply_lighting`, `break`, `default` and `!= 0` | the same for the shifts and masks: 28 or 29 tuples are missing for the Chinese edition, and seven of fourteen forms fill them |
 
+No include decides one of the six in `adventure_ai`, `town`, `dialog_caravan_creation`, `combat_creature`, `battlefield` and
+`draw_adventure_tile`. In each of these units every header of the game that it does not read was added at its alphabetical place, every
+include was taken out as far as the source compiles without it, and each two neighbours were exchanged, on the sources without the
+levers. Only `network_manager.h` and `network_peer.h` change one of the functions: they take `do_turn` further away, and three exact
+functions of its unit fall.
+
 ## Placeholders of the link
 
 LINK met objects and names in the original that left no code in it, and still they decide bytes: it counts them in the Rich header,

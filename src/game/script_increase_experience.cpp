@@ -62,6 +62,9 @@ static bool is_in_army(t_hero const* hero, t_creature_array const* army)
 	return false;
 }
 
+// The player who has the hero: the owner of the army in which the hero stands, or 0.
+//
+// Evidence: not `static`, or its code would stand behind that of the first function that calls it.
 VA(0x0082d570, 0x51)
 t_player* get_hero_owner(t_hero const* hero, t_creature_array const* army, t_player* player,
                          t_creature_array const* other_army, t_player* other_player)

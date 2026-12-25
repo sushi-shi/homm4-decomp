@@ -47,7 +47,7 @@ unsigned long t_thread::get_exit_code() const
 	return GetExitCodeThread(m_data->m_handle, &exit_code);
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 bool t_thread::is_running() const
 {
 	if (m_data->m_handle == 0)

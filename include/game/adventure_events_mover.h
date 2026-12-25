@@ -30,12 +30,13 @@ protected:
 	void mover_finish();
 	void preprocess_path(t_adventure_path const& path, t_level_map_point_2d position);
 
-	bool                          m_only_today;
+	bool                          m_only_today; // not in the files of the events; a t_replay_mover makes nothing of it
 	t_adventure_path              m_path; // from the destination back to the first step
 	t_adv_map_point               m_start;
+	// Dead in retail (never read): these three stand in the files of the events only.
 	t_adv_map_point               m_destination;
 	t_direction                   m_first_direction; // of the path
-	t_direction                   m_direction;      // of the army
+	t_direction                   m_direction;       // of the army
 	t_counted_ptr<t_replay_mover> m_mover;
 }; // SIZE(t_adventure_event_mover, 0x78)
 

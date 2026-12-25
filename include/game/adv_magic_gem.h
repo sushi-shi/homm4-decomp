@@ -1,7 +1,4 @@
 // A magic gem raises one ability of one hero and then goes away.
-//
-// Evidence: the constructor and read have the type. The factory (0x004458f0) allocates 0x60
-// bytes, so an int follows it.
 #ifndef ADV_MAGIC_GEM_H
 #define ADV_MAGIC_GEM_H
 
@@ -23,7 +20,8 @@ public:
 
 private:
 	t_magic_gem_type m_type;
-	int              m_unknown_4c; // Dead in retail (never used): neither the debug build nor Complete names it, and no saved game has it
+	// Evidence: the factory (0x004458f0) allocates 0x60 bytes. No program names the last member.
+	int              m_unknown_4c; // Dead in retail (never used): no saved game has it
 }; // SIZE(t_adv_magic_gem, 0x60)
 
 extern t_bitmap_group_cache k_pick_hero_bitmaps;

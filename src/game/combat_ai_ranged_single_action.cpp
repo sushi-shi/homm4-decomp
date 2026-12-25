@@ -53,19 +53,6 @@ double t_combat_ai_ranged_single_action::get_attack_weight(t_combat_creature con
 	return weight;
 }
 
-static bool should_wait(t_combat_creature const& creature, t_combat_creature const& target);
-
-VA(0x005e7450, 0x85)
-void t_combat_ai_ranged_single_action::perform_action()
-{
-	t_battlefield& battlefield = m_battlefield;
-
-	if (should_wait(*battlefield.get_acting_creature(), *m_target))
-		battlefield.wait_action();
-	else
-		battlefield.begin_ranged_attack(m_target);
-}
-
 // A target that is no danger yet may come nearer first.
 static bool should_wait(t_combat_creature const& creature, t_combat_creature const& target)
 {
@@ -81,3 +68,15 @@ static bool should_wait(t_combat_creature const& creature, t_combat_creature con
 		return false;
 	return !threatens_enemies(target);
 }
+
+VA(0x005e7450, 0x85)
+void t_combat_ai_ranged_single_action::perform_action()
+{
+	t_battlefield& battlefield = m_battlefield;
+
+	if (should_wait(*battlefield.get_acting_creature(), *m_target))
+		battlefield.wait_action();
+	else
+		battlefield.begin_ranged_attack(m_target);
+}
+

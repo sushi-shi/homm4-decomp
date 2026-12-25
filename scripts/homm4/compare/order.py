@@ -23,7 +23,8 @@ expanded, an address, a virtual table, an exception funclet):
     thunk            an adjustor of a virtual function. They end an object, in an order that depends on the addresses of
                      the classes in the compiler's memory. One more `extern int x;` in front, or a name of another
                      length, gives another order: it says that something in front differs, and not what. So a unit that
-                     differs in nothing else has nothing left to correct
+                     differs in nothing else has nothing left to correct. A virtual function that only adjustors name
+                     stands behind the first of its own, so it moves with them
     missing          the unit's interval has a function that our object lacks
     too early        our object needs an inline function out of line that the executable first has in a later unit
     folded           the same, but folds.tsv has the address: several functions share it, and which of the equal copies stays is
@@ -220,7 +221,8 @@ def moved(unit: str, comparison: normalize.Comparison, ours: list[Body]) -> list
             if user is None and known and ours_user.rva not in several and body.rva not in there.in_data():
                 cause, text = "no user there", f"here {title(ours_user.rva)} is in front of it and needs it"
             elif body.rva not in kept and body.kind != "ordinary":
-                cause, text = "first user", f"there {title(user)}, here " + (
+                chance = ours_user and user is not None and THUNK.search(ours_user.name) and THUNK.search(comparison.title(user))
+                cause, text = "thunk" if chance else "first user", f"needed first there by {title(user)}, here by " + (
                     title(ours_user.rva) if known else f"{ours_user.name}, which the executable lacks" if ours_user else "nothing")
         if body.rva in several and copy_in_place(body.rva, ours, kept):
             before = body.rva

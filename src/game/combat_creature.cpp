@@ -1192,6 +1192,8 @@ int t_combat_creature::adjust_attack_damage(int damage, t_attackable_object cons
 	return result;
 }
 
+int const k_max_damage_rolls = 10; // of more creatures only so many are rolled, and the result is multiplied
+
 VA(0x005ee690, 0x131)
 int t_combat_creature::get_damage(t_attackable_object const& target, bool ranged, int distance, t_wall_bonus wall_bonus) const
 {
@@ -1203,16 +1205,16 @@ int t_combat_creature::get_damage(t_attackable_object const& target, bool ranged
 
 	if (creature != 0)
 		target_id = creature->m_creature_id;
-	if (m_number < 10)
+	if (m_number < k_max_damage_rolls)
 	{
 		for (int i = 0; i < m_number; i++)
 			damage += get_battlefield().get_random()(low, high, target_id, get_creature_id(), k_combat_random_damage);
 	}
 	else
 	{
-		for (int i = 0; i < 10; i++)
+		for (int i = 0; i < k_max_damage_rolls; i++)
 			damage += get_battlefield().get_random()(low, high, target_id, get_creature_id(), k_combat_random_damage);
-		damage = damage * m_number / 10;
+		damage = damage * m_number / k_max_damage_rolls;
 	}
 	return adjust_attack_damage(damage, target, ranged, distance, wall_bonus);
 }
@@ -1405,6 +1407,12 @@ VA(0x005ef120, 0x79)
 int t_combat_creature::get_spell_damage(t_combat_creature const& target, t_spell spell) const
 {
 	return get_spell_damage(target, spell, m_battlefield.get_grail_data(belongs_to_defender()));
+}
+
+// Folded with change_spell_points.
+void t_combat_creature::increase_spell_points(int amount)
+{
+	m_spell_points += amount;
 }
 
 VA(0x005ef1a0, 0xe2)
@@ -3505,6 +3513,16 @@ void t_combat_creature::place_in_tower(t_stationary_combat_object* tower)
 	battlefield.stamp(this, tower->get_footprint(), tower->get_cell_position());
 }
 
+// Dead in retail (never called).
+void t_combat_creature::place_in_tower(t_map_point_2d const& position)
+{
+	t_battlefield&              battlefield = m_battlefield;
+	t_battlefield_cell const&   cell = battlefield.get_cell(position);
+	t_stationary_combat_object* tower = cell.get_obstacle();
+
+	place_in_tower(tower);
+}
+
 VA(0x005f6c00, 0x4b)
 void t_combat_creature::place_in_tower()
 {
@@ -4494,12 +4512,12 @@ bool t_combat_creature::write(t_combat_writer& writer) const
 
 			t_creature_array const& army = battlefield.get_army(defender);
 
-			for (j = 0; j < 7; j++)
+			for (j = 0; j < t_creature_array::k_size; j++)
 			{
 				if (&army[j] == m_creature_stack.get())
 					break;
 			}
-			if (j < 7)
+			if (j < t_creature_array::k_size)
 			{
 				place = j;
 				break;

@@ -25,7 +25,6 @@ same constant twice	src/game/weekly_generator.cpp	*k_days_in_week *	Two objects 
 same constant twice	src/game/heroes4.cpp	*k_text_access_cheat_menu *	The game has the object twice: 0x00aa6390 in cheats, 0x00abd7b8 in heroes4.
 same constant twice	src/game/new_map_options_dialog.cpp	*k_text_win_condition *	The game has the object twice: 0x00ab9a00 in dialog_network_setup, 0x00ac0540 here.
 same constant twice	src/game/new_map_options_dialog.cpp	*k_text_name *	The game has the object twice: 0x00ab9958 in dialog_network_setup, 0x00ac0510 here.
-same constant twice	src/game/kingdom_overview_window.cpp	*k_ring_*	The size of a table that each of the two windows has for itself.
 same table twice	src/game/combat_spell_single_target.cpp	-::k_missile_spells *	One table for the test of a creature, in its function, and one that registers the spells.
 same table twice	src/game/script_*_type.cpp	available::*	The game has the table of contexts five times, one for each place.
 bare block	src/game/adventure_events_base.cpp	{	The filter writes its rest when it is destroyed, and that has to come before pubsync and compact of the buffer.
@@ -101,6 +100,9 @@ declared in a source	src/game/basic_dialog.cpp	k_text_movement	The header of its
 declared in a source	src/game/dialog_combat_options.cpp	k_text_*	The header of its owner has over a hundred users, and one more name there moves the thunks of objects that agree with the executable.
 declared in a source	src/game/spellbook_window.cpp	k_arrow_button_bitmaps	The header of its owner has over a hundred users, and one more name there moves the thunks of objects that agree with the executable.
 declared in a source	src/game/adv_medicine_wagon.cpp	k_text_and	keyword_replacer has it, but adventure_frame has another text of that name and includes keyword_replacer.h.
+declared in a source	src/game/adventure_spell.cpp	k_text_spells_*	With combat_spell_single_target.h find_nearest_owned_boat (0x005057a0) gets other code than the game's, so the original did not include it there.
+declared in a source	src/game/*	k_text_resurrect_heroes	With a line in town.h, the header of its owner, the thunks of castle_window leave the order of the executable.
+declared in a source	src/game/*	g_sample_cursor	Its owner heroes4, the start of the program, has no header, and two units use it.
 true or false as number	include/game/image_sequence.h	*(g_disable_* == true*	The game compares with 1 there, and with the plain condition the code of simple_adv_object_image and stationary_combat_object would be another.
 device for the inliner	src/game/creature_array_window.cpp	*source_slot*	The calls of 2002 show it in is_valid_drag_drop: one more call of 11 bytes before that of get_data, and one more local in the frame.
 bare number:file version	*	*	What a version of a file brought stands in the code behind the comparison; a name could only repeat the number.
@@ -182,7 +184,6 @@ bare number:array size	src/game/combat_start_position.cpp	*k_combat_start_positi
 bare number:array size	src/game/mage_guild_window.cpp	static int const k_spell_positions*?3? =	At most three spells of a level and an alignment, listed right there.
 bare number:array size	src/game/player.cpp	static int const k_victory_points*?5? =	The five steps that the function behind the table tells apart.
 bare number:array size	src/game/recruit_dialog.cpp	t_screen_rect *_rects?3?;	The bitmaps have three places for materials, _1 to _3, asked for right there.
-bare number:array size	src/game/skeleton_transformer_window.cpp	static char const* k_ring_names?3??3? = {	The nine pieces of a ring by row and column, listed right there.
 bare number:array size	src/game/spell_properties.cpp	static int const k_counts?2??5? = *	For the own alignment and a neighbour, the five levels that the assert behind it names.
 bare number:array size	src/game/transition_coordinates.cpp	int const k_transition_coordinates???3? = {	Column, row and code of each picture.
 bare number:loop bound	src/game/transition_coordinates.cpp	for (int i = 0; i < 4; i++)	A code is a number of four digits.

@@ -42,6 +42,8 @@ namespace
 DATA(0x00a85e3c)
 static char const* k_ring_names[] = { "vertical_top", "vertical_middle", "vertical_bottom" };
 
+int const k_ring_count = sizeof(k_ring_names) / sizeof(k_ring_names[0]);
+
 VA(0x008a68c0, 0x1337)
 t_town_prison_window::t_town_prison_window(t_town* town, t_adventure_frame* frame, t_window* parent)
 	: t_window(k_invisible, parent), t_adventure_frame_listener(frame), m_town(town)
@@ -127,11 +129,11 @@ void t_town_prison_window::create_frames(t_screen_point const& point, int count,
 {
 	t_cached_ptr<t_bitmap_group> ring_bitmaps = g_creature_rings.get(0);
 	std::string                  name;
-	t_bitmap_layer*              rings[3];
-	t_bitmap_layer*              highlights[3];
+	t_bitmap_layer*              rings[k_ring_count];
+	t_bitmap_layer*              highlights[k_ring_count];
 	int                          i;
 
-	for (i = 0; i < 3; i++)
+	for (i = 0; i < k_ring_count; i++)
 	{
 		name = k_ring_names[i];
 		rings[i] = ring_bitmaps->find(name);

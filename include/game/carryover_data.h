@@ -19,14 +19,8 @@ class t_hero_carryover_data;
 class t_carryover_artifact : public t_artifact
 {
 public:
-	t_carryover_artifact()
-		: m_player_color(k_player_gray)
-	{
-	}
-	t_carryover_artifact(t_artifact const& artifact, t_player_color player_color = k_player_gray)
-		: t_artifact(artifact), m_player_color(player_color)
-	{
-	}
+	t_carryover_artifact();
+	t_carryover_artifact(t_artifact const& artifact, t_player_color player_color = k_player_gray);
 
 	t_player_color get_player_color() const;
 	bool           read(std::streambuf& stream);
@@ -70,6 +64,7 @@ public:
 		assert(scenario_num >= 0 && scenario_num < m_scenario_scores.size());
 		return m_scenario_scores[scenario_num];
 	}
+	// Dead in retail (never called): only asserts ask.
 	int get_scenario_score_count() const
 	{
 		return m_scenario_scores.size();

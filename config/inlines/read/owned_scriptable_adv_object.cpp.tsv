@@ -2,7 +2,7 @@
 name	hash	note
 t_owned_scriptable_adv_object::copy_events(t_owned_scriptable_adv_object &, const t_owned_scriptable_adv_object &)	2ca45f3d8cde	equal to 2002
 t_owned_scriptable_adv_object::get_version() const	21669551f51c	equal to 2002
-t_owned_scriptable_adv_object::process_triggerable_events(t_adventure_map &, const std::string &)	ca6e55396102	all accounted for: execute was virtual, 12 bytes and __chkesp in the place of the call; 1.0 still calls it through the table (+0x18)
+t_owned_scriptable_adv_object::process_triggerable_events(t_adventure_map &, const std::string &)	ca6e55396102	compiled with a virtual execute: equal
 t_owned_scriptable_adv_object::read(std::streambuf &, const t_qualified_adv_object_type &, int)	5b4ad31ea4cd	equal to 2002
 t_owned_scriptable_adv_object::read_events(std::streambuf &, int)	3eb4a76ff4db	equal to 2002
 t_owned_scriptable_adv_object::read_events_from_map(std::streambuf &, int)	f54639855e26	equal to 2002

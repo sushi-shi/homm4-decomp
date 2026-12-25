@@ -69,15 +69,21 @@ t_mp3_data::~t_mp3_data()
 {
 }
 
-// Dead in retail (never called): intitialize_asi_interface does it itself.
+// Dead in retail (never called): intitialize_asi_interface does it itself. The folder is ours.
+//
+// Evidence: the debug build loads the import of AIL_set_redist_directory between those of
+// AIL_startup and AIL_shutdown, the length and the calls of the function leave room for it here
+// and nowhere else in the file, and the strings of the file are 8 bytes longer there, so the
+// folder has 1 to 7 characters. The order of the import table shows that Complete names one
+// more function of Miles, too.
 void t_mp3_stream::initialize_miles()
 {
-	if (g_Miles_is_initialized == true)
-		return;
-	if (g_ASI_is_intitalized)
-		shutdown_asi_interface();
-	AIL_startup();
-	g_Miles_is_initialized = true;
+	if (!g_Miles_is_initialized)
+	{
+		AIL_set_redist_directory(".");
+		AIL_startup();
+		g_Miles_is_initialized = true;
+	}
 }
 
 bool t_mp3_stream::is_asi_active()

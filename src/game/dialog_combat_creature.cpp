@@ -474,6 +474,20 @@ void t_dialog_combat_creature::create_spells(t_combat_creature const* creature)
 	}
 }
 
+// Dead in retail (never called): create_text_window() has a height and a help text besides.
+//
+// Evidence: equal to the debug build in size and in all 16 calls.
+void t_dialog_combat_creature::create_text(char const* name, std::string const& text, t_justification justification)
+{
+	t_screen_rect  rect;
+	t_text_window* window;
+
+	rect = m_bitmaps->find(name)->get_rect();
+	window = new t_text_window(get_font(rect.height()), rect, this, text, t_pixel_24(0, 0, 0));
+	window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
+	window->set_justification(justification);
+}
+
 VA(0x006a7020, 0x2e8)
 void t_dialog_combat_creature::create_text_window(char const* name, std::string const& text, int height,
                                                   t_justification justification, std::string const& help)

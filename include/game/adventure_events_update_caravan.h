@@ -24,7 +24,7 @@ public:
 	bool is_unchanged() const; // both states are the same
 
 private:
-	int                                    m_caravan_id;
+	unsigned long                          m_caravan_id;
 	t_counted_ptr<t_memory_buffer_counted> m_new_state;
 	t_counted_ptr<t_memory_buffer_counted> m_old_state;
 	unsigned short                         m_new_version;

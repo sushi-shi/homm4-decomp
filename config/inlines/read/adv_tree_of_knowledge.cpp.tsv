@@ -1,11 +1,11 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-t_adv_tree_of_knowledge::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	23824fce0456	-2 four times: Complete's later argument of ok_dialog
+t_adv_tree_of_knowledge::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	23824fce0456	compiled without the last argument of ok_dialog: equal
 t_adv_tree_of_knowledge::get_version() const	e8bbd2f875d0	read beside 2002, nothing lost
 t_adv_tree_of_knowledge::initialize(t_adventure_map &)	a728657aee20	read beside 2002, nothing lost
 t_adv_tree_of_knowledge::read(std::streambuf &, const t_qualified_adv_object_type &, int)	c919ed0574b2	read beside 2002, nothing lost
+t_adv_tree_of_knowledge::select_heroes_dialog(const std::vector<t_hero *> &, t_level_map_point_2d, t_adventure_frame *, t_army *)	bd11b5dc5b35	+4 is the t_window* that init_dialog had in 2002 (by its name there) and no longer has; every other distance is equal; before: +4: 2002 gives init_dialog one argument more
 t_adv_tree_of_knowledge::set_cost_type()	57426cf30650	equal to 2002 now: random(0, 1)
 t_adv_tree_of_knowledge::t_adv_tree_of_knowledge(const std::string &)	b4f911769096	read beside 2002, nothing lost
 t_adv_tree_of_knowledge::visit(t_hero *)	b4f911769096	read beside 2002, nothing lost
 t_adv_tree_of_knowledge::write(std::streambuf &) const	300055d9b25d	read beside 2002, nothing lost
-t_adv_tree_of_knowledge::select_heroes_dialog(const std::vector<t_hero *> &, t_level_map_point_2d, t_adventure_frame *, t_army *)	bd11b5dc5b35	+4 is the t_window* that init_dialog had in 2002 (by its name there) and no longer has; every other distance is equal; before: +4: 2002 gives init_dialog one argument more

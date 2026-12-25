@@ -161,7 +161,7 @@ namespace
 
 	bool write_hero_pool(std::streambuf& stream, std::vector< t_counted_ptr<t_hero_carryover_data> > const& pool)
 	{
-		put<short>(stream, pool.size());
+		put<unsigned short>(stream, pool.size());
 
 		std::vector< t_counted_ptr<t_hero_carryover_data> >::const_iterator i = pool.begin();
 		std::vector< t_counted_ptr<t_hero_carryover_data> >::const_iterator end = pool.end();
@@ -253,7 +253,7 @@ bool t_hero_carryover_data::read(std::streambuf& stream, int forced_version)
 		return false;
 	if (forced_version >= 0)
 		version = forced_version;
-	m_alignment = static_cast<t_town_type>(get<char>(stream));
+	m_alignment = static_cast<t_town_type>(get<signed char>(stream));
 	if (m_alignment < 0 || m_alignment >= k_town_type_count)
 		return false;
 
@@ -282,14 +282,14 @@ bool t_hero_carryover_data::read(std::streambuf& stream, int forced_version)
 	if (!read_string16(stream, m_biography))
 		return false;
 	m_biography_id = get<short>(stream);
-	m_experience = get<long>(stream);
+	m_experience = get<unsigned long>(stream);
 	m_class = static_cast<t_hero_class>(get<unsigned char>(stream));
 	if (m_class < 0 || m_class >= k_hero_class_count)
 		return false;
-	m_is_male = get<char>(stream) != 0;
+	m_is_male = get<signed char>(stream) != 0;
 	if (!read_string16(stream, m_name))
 		return false;
-	m_is_named_by_map = get<char>(stream) != 0;
+	m_is_named_by_map = get<signed char>(stream) != 0;
 	m_portrait_id = get<unsigned short>(stream);
 	if (version >= 1)
 		m_use_spellcaster_model = get<bool>(stream);
@@ -300,7 +300,7 @@ bool t_hero_carryover_data::read(std::streambuf& stream, int forced_version)
 
 	for (skill = static_cast<t_skill_type>(0); skill < k_skill_type_count; enum_incr(skill))
 	{
-		int mastery = get<char>(stream);
+		int mastery = get<signed char>(stream);
 
 		if (mastery < k_mastery_none || mastery >= k_skill_mastery_count)
 			return false;
@@ -334,14 +334,14 @@ bool t_hero_carryover_data::write(std::streambuf& stream) const
 	std::vector<t_artifact>::const_iterator artifact;
 	std::vector<t_artifact>::const_iterator end;
 
-	put<short>(stream, k_hero_version);
-	put<char>(stream, m_alignment);
+	put<unsigned short>(stream, k_hero_version);
+	put<signed char>(stream, m_alignment);
 	for (slot = static_cast<t_artifact_slot>(0); slot < k_artifact_slot_count; enum_incr(slot))
 	{
 		if (!m_artifacts[slot].write(stream))
 			return false;
 	}
-	put<short>(stream, m_backpack.size());
+	put<unsigned short>(stream, m_backpack.size());
 	end = m_backpack.end();
 	for (artifact = m_backpack.begin(); artifact != end; artifact++)
 	{
@@ -351,22 +351,32 @@ bool t_hero_carryover_data::write(std::streambuf& stream) const
 	if (!write_string16(stream, m_biography))
 		return false;
 	put<short>(stream, m_biography_id);
-	put<long>(stream, m_experience);
-	put<char>(stream, m_class);
-	put<char>(stream, m_is_male);
+	put<unsigned long>(stream, m_experience);
+	put<unsigned char>(stream, m_class);
+	put<signed char>(stream, m_is_male);
 	if (!write_string16(stream, m_name))
 		return false;
-	put<char>(stream, m_is_named_by_map);
-	put<short>(stream, m_portrait_id);
+	put<signed char>(stream, m_is_named_by_map);
+	put<unsigned short>(stream, m_portrait_id);
 	put(stream, m_use_spellcaster_model);
 	for (skill = static_cast<t_skill_type>(0); skill < k_skill_type_count; enum_incr(skill))
-		put<char>(stream, m_skills[skill]);
+		put<signed char>(stream, m_skills[skill]);
 	if (!::write(stream, m_spellbook))
 		return false;
 	for (stat = static_cast<t_stat_type>(0); stat < k_stat_count; enum_incr(stat))
 		put<long>(stream, m_bonuses[stat]);
-	put<char>(stream, m_player_color);
+	put<unsigned char>(stream, m_player_color);
 	return true;
+}
+
+t_carryover_artifact::t_carryover_artifact()
+	: m_player_color(k_player_gray)
+{
+}
+
+t_carryover_artifact::t_carryover_artifact(t_artifact const& artifact, t_player_color player_color)
+	: t_artifact(artifact), m_player_color(player_color)
+{
 }
 
 VA(0x005bb990, 0x4)
@@ -386,7 +396,7 @@ bool t_carryover_artifact::read(std::streambuf& stream)
 bool t_carryover_artifact::write(std::streambuf& stream) const
 {
 	put(stream, k_artifact_version);
-	put<char>(stream, m_player_color);
+	put<unsigned char>(stream, m_player_color);
 	return t_artifact::write(stream);
 }
 
@@ -602,7 +612,7 @@ t_counted_ptr<t_hero_carryover_data> t_carryover_data::retrieve_named_hero(std::
 VA(0x005bcf60, 0x303)
 bool t_carryover_data::write(std::streambuf& stream, bool with_scores) const
 {
-	put<short>(stream, k_version);
+	put<unsigned short>(stream, k_version);
 
 	int             count = 0;
 	t_artifact_type type;
@@ -610,7 +620,7 @@ bool t_carryover_data::write(std::streambuf& stream, bool with_scores) const
 
 	for (type = static_cast<t_artifact_type>(0); type < k_artifact_type_count; enum_incr(type))
 		count += m_artifacts[type].size();
-	put<short>(stream, count);
+	put<unsigned short>(stream, count);
 	for (type = static_cast<t_artifact_type>(0); type < k_artifact_type_count; enum_incr(type))
 	{
 		std::vector<t_carryover_artifact> const&          list = m_artifacts[type];
@@ -635,7 +645,7 @@ bool t_carryover_data::write(std::streambuf& stream, bool with_scores) const
 		std::vector<t_scenario_score>::const_iterator score;
 		std::vector<t_scenario_score>::const_iterator end;
 
-		put<short>(stream, m_scenario_scores.size());
+		put<unsigned short>(stream, m_scenario_scores.size());
 		end = m_scenario_scores.end();
 		for (score = m_scenario_scores.begin(); score != end; score++)
 		{
@@ -644,7 +654,7 @@ bool t_carryover_data::write(std::streambuf& stream, bool with_scores) const
 		}
 	}
 	else
-		put<short>(stream, 0);
+		put<unsigned short>(stream, 0);
 	return true;
 }
 

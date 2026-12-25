@@ -51,7 +51,7 @@ int t_adventure_object_memory_cache::decrement()
 VA(0x004fb860, 0x124)
 bool t_adventure_object_memory_cache::read(std::streambuf& stream)
 {
-	int size = get<int>(stream);
+	int size = get<unsigned long>(stream);
 
 	if (size != 0)
 	{
@@ -68,11 +68,11 @@ bool t_adventure_object_memory_cache::write(std::streambuf& stream)
 {
 	if (m_data)
 	{
-		put<int>(stream, 1);
+		put<unsigned long>(stream, 1);
 		m_data->write(stream);
 	}
 	else
-		put<int>(stream, 0);
+		put<unsigned long>(stream, 0);
 	put<bool>(stream, m_unused_flag);
 	return true;
 }
@@ -223,7 +223,7 @@ bool t_adventure_object_cache_manager::read(std::streambuf& stream)
 {
 	m_caches.clear();
 
-	int count = get<int>(stream);
+	int count = get<unsigned long>(stream);
 	int i;
 
 	for (i = 0; i < count; i++)
@@ -245,7 +245,7 @@ bool t_adventure_object_cache_manager::write(std::streambuf& stream)
 {
 	unsigned int count = m_caches.size();
 
-	put<int>(stream, count);
+	put<unsigned long>(stream, count);
 
 	t_cache_map::const_iterator cache;
 	for (cache = m_caches.begin(); cache != m_caches.end(); cache++)

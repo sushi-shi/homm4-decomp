@@ -15,15 +15,6 @@ class t_sanctuary : public t_owned_adv_object, public t_creature_array
 public:
 	t_sanctuary(std::string const& model_name);
 
-	t_creature_array& get_creatures()
-	{
-		return *this;
-	}
-	t_creature_array const& get_creatures() const
-	{
-		return *this;
-	}
-
 	virtual void            activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction, t_adventure_frame* frame);
 	virtual t_skill_mastery get_anti_stealth_level() const;
 	virtual int             get_version() const;

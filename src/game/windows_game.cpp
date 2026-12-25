@@ -1126,7 +1126,11 @@ static void set_pixel_masks(IDirectDraw7* direct_draw, IDirectDrawSurface7* surf
 static void create_surfaces();
 
 // Returns false if the game runs already.
-static bool create_mutex()
+//
+// Evidence: not static, since Complete loads the three imports of the mutex in
+// front of GetModuleFileName, which WinMain needs. So the function was compiled by
+// itself in front of WinMain.
+bool create_mutex()
 {
 	g_mutex = CreateMutex(0, TRUE, "heroes4_execution");
 	if (g_mutex == 0)

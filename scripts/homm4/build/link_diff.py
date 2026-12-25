@@ -48,8 +48,9 @@ from difflib import SequenceMatcher
 from typing import NamedTuple
 
 from homm4 import model
+from homm4.build import vendor
 from homm4.build.beside import EQUAL, UNKNOWN, Beside
-from homm4.build.link import IMAGE
+from homm4.build.link import CALLED, IMAGE
 from homm4.census.link_order import in_order
 from homm4.core import linker_map, tables, tsv
 from homm4.core.pe import Pe
@@ -193,11 +194,21 @@ def whole(images: Images) -> None:
           f"{sum(names == tables_[1].get(dll) for dll, names in tables_[0].items())} of {len(tables_[0])}"
           + "".join(f"; only {side}: {' '.join(sorted({name for _, name in set(a) - set(b)}))}"
                     for side, a, b in (("there", *lists), ("here", *reversed(lists))) if set(a) - set(b)))
+    loaded = [[name for _, name in image.loaded_imports()] for image in (theirs, ours)]
+    common = set(loaded[0]) & set(loaded[1])
+    shared = [[name for name in names if name in common] for names in loaded]
+    if first := next((at for at, pair in enumerate(zip(*shared)) if pair[0] != pair[1]), None):
+        print(f"[link-diff] imports in the order of loading: behind {shared[0][first - 1]} follows {shared[0][first]} there, "
+              f"{shared[1][first]} here")
     rich = [{(product, build): count for product, build, count in image.rich()} for image in (theirs, ours)]
     print("[link-diff] objects by compiler: " + (", ".join(
         f"{product}/{build} {rich[0].get((product, build), 0)} there {rich[1].get((product, build), 0)} here"
         for product, build in sorted(rich[0].keys() | rich[1].keys())
         if rich[0].get((product, build)) != rich[1].get((product, build))) or "the same"))
+    cut = sum(end - start for rows in vendor.cut_out().values() for start, end in rows)
+    print(f"[link-diff] stand-ins, not recovered: {cut:,} bytes "
+          f"cut out of the original ({vendor.STAND_INS.name}); 1 object without code or data that names {', '.join(CALLED)}, for C files "
+          "of GameSpy that we do not have")
     for gap in tables.gaps():
         print(f"[link-diff] known gap: {gap.section} {gap.start + theirs.base:#x}, {gap.end - gap.start:,} bytes between "
               f"{gap.before} and {gap.after}: {gap.conclusion}")
@@ -253,11 +264,12 @@ def main(argv: list[str] | None = None) -> int:
         raise SystemExit(f"[link-diff] {IMAGE.relative_to(ROOT)} does not exist: run `homm4 link`")
     if options.write:
         sections = {name: (row[EQUAL], row[UNKNOWN]) for name, row in Beside(Images()).measure().items() if name != ".rsrc"}
-        state = link_state.measure(Pe(VIEW), Pe(IMAGE), sections)
+        state = link_state.measure(Pe(VIEW), Pe(IMAGE), sections, vendor.cut_out())
         link_state.write(state)
         for part in state.parts:
             print(f"[link-diff] {part.name:<10} {part.same:>9,} of {part.bytes:>9,} bytes are the original's"
-                  + (f"; beside each other by name {part.beside:,}, unknown {part.unknown:,}" if part.beside else ""))
+                  + (f"; beside each other by name {part.beside:,}, unknown {part.unknown:,}" if part.beside else "")
+                  + (f"; {part.cut:,} cut out of it" if part.cut else ""))
         return 0
     images = Images()
     if options.beside:

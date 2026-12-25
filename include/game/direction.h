@@ -22,7 +22,11 @@ enum t_direction
 
 std::string const&    get_direction_name(t_direction direction);
 t_map_point_2d const& get_direction_offset(t_direction direction); // to the next cell
-t_map_point_2d const* get_direction_offsets();                      // of all directions
+
+// Evidence: new in Complete. The functions that keep this table in a static variable call
+// get_direction_offset(direction) in the debug build and, as far as they were compared, in the
+// Chinese edition.
+t_map_point_2d const* get_direction_offsets(); // of all directions
 
 inline t_direction opposite(t_direction direction)
 {

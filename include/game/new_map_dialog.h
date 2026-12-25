@@ -201,7 +201,7 @@ inline std::string t_new_map_dialog::get_file_name()
 }
 
 extern t_bitmap_group_cache const k_new_map_bitmaps;
-extern t_external_string const    k_text_cancel_button;
+extern t_external_string const    k_text_cancel;
 extern t_external_string const    k_text_next;
 extern t_external_string const    k_text_parent_folder;
 

@@ -3567,7 +3567,7 @@ void t_town::kill_arrived_caravans(t_army* army)
 				if (!write_string16(*message, get_name()))
 					failed = true;
 				put(*message, killed_creatures);
-				put<short>(*message, heroes.size());
+				put<unsigned short>(*message, heroes.size());
 				for (hero = heroes.begin(); hero != heroes.end(); hero++)
 				{
 					if (!hero->hero->write(*message))

@@ -386,6 +386,25 @@ void t_button::add_text(std::string const& text, t_cached_ptr<t_font>& font, t_p
 	}
 }
 
+// Dead in retail (never called).
+//
+// Evidence: equal to the debug build in size and in all 23 calls. Two assertions test a plain
+// pointer each, then a text is set for four images. Which of the pointers and which four of the
+// five images they are, and their order, is ours.
+void t_button::set_text(std::string const& text)
+{
+	assert(m_released_text != 0);
+	assert(m_pressed_text != 0);
+	if (m_disabled_image != 0)
+		m_disabled_text->set_text(text.c_str());
+	if (m_released_image != 0)
+		m_released_text->set_text(text.c_str());
+	if (m_highlighted_image != 0)
+		m_highlighted_text->set_text(text.c_str());
+	if (m_pressed_image != 0)
+		m_pressed_text->set_text(text.c_str());
+}
+
 VA(0x005a1e10, 0x432)
 void set_button_layers(t_button* button, t_cached_ptr<t_bitmap_group> group, std::string name)
 {

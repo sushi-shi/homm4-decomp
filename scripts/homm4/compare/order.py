@@ -56,7 +56,8 @@ from homm4.delink.targets import FUNCLETS
 ANY = 2
 CAUSES = ("definition", "first user", "read order", "no user there", "thunk", "missing", "too early", "folded", "initializers")
 #: The access of a member in the name of an adjustor: ?f@c@@WBA@AEXXZ, ?f@c@@$4PPPPPPPM@A@AEXXZ.
-THUNK = re.compile(r"@@(?:[GOW](?:[0-9]|[A-P]+@)[AB]E|\$[0-5])")
+N = r"(?:[0-9]|[A-P]+@)"
+THUNK = re.compile(rf"@@(?:[GOW]{N}|\$[0-5]{N}{N})[AB][AEG]")
 
 
 class Body(NamedTuple):
@@ -216,7 +217,7 @@ def moved(unit: str, comparison: normalize.Comparison, ours: list[Body]) -> list
         text = f"there behind {title(theirs[theirs.index(body.rva) - 1])}, here behind {title(before)}"
         if not thunk and body.kind != "ordinary" and (user is None) != (ours_user is None) or not thunk and ours_user and ours_user.rva != user:
             known = ours_user is not None and ours_user.rva in rank
-            if user is None and known and body.rva not in there.in_data():
+            if user is None and known and ours_user.rva not in several and body.rva not in there.in_data():
                 cause, text = "no user there", f"here {title(ours_user.rva)} is in front of it and needs it"
             elif body.rva not in kept and body.kind != "ordinary":
                 cause, text = "first user", f"there {title(user)}, here " + (

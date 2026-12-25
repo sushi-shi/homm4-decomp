@@ -216,11 +216,11 @@ bool t_battlefield_cell::read(std::streambuf& stream, unsigned short version)
 {
 	if (version > 1)
 		return false;
-	m_terrain_type = get<unsigned char>(stream);
-	m_terrain_subtype = get<unsigned char>(stream);
-	m_is_forbidden = get<char>(stream) != 0;
+	m_terrain_type = get<signed char>(stream);
+	m_terrain_subtype = get<signed char>(stream);
+	m_is_forbidden = get<signed char>(stream) != 0;
 	if (version >= 1)
-		m_has_no_grid = get<char>(stream) != 0;
+		m_has_no_grid = get<signed char>(stream) != 0;
 	else
 		m_has_no_grid = false;
 	assert(!m_has_brush);
@@ -234,10 +234,10 @@ bool t_battlefield_cell::read(std::streambuf& stream, unsigned short version)
 VA(0x00583ee0, 0xeb)
 bool t_battlefield_cell::write(std::streambuf& stream) const
 {
-	put<unsigned char>(stream, m_terrain_type);
-	put<unsigned char>(stream, m_terrain_subtype);
-	put<bool>(stream, m_is_forbidden);
-	put<bool>(stream, m_has_no_grid);
+	put<signed char>(stream, m_terrain_type);
+	put<signed char>(stream, m_terrain_subtype);
+	put<signed char>(stream, m_is_forbidden);
+	put<signed char>(stream, m_has_no_grid);
 	return true;
 }
 

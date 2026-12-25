@@ -19,7 +19,7 @@ t_translation_animation::t_translation_animation(t_combat_creature& creature, t_
 	if (creature.is_in_tower())
 		creature.remove_from_tower();
 	m_end = end;
-	m_distance = end - m_start;
+	m_distance = m_end - m_start;
 	m_moved = t_map_point_3d(0, 0, 0);
 	m_steps_left = k_steps;
 }

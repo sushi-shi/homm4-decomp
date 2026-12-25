@@ -1160,10 +1160,10 @@ enumerator	t_tile_visibility::k_tile_explored	include/game/abstract_tile.h	-
 enumerator	t_tile_visibility::k_tile_unexplored	include/game/abstract_tile.h	-
 enumerator	t_tile_visibility::k_tile_visibility_count	include/game/abstract_tile.h	-
 enumerator	t_tile_visibility::k_tile_visible	include/game/abstract_tile.h	-
-enumerator	t_town_scriptable_event::k_town_event_attacked	include/game/abstract_town.h	-
-enumerator	t_town_scriptable_event::k_town_event_captured	include/game/abstract_town.h	-
-enumerator	t_town_scriptable_event::k_town_event_defended	include/game/abstract_town.h	-
-enumerator	t_town_scriptable_event::k_town_event_visited	include/game/abstract_town.h	-
+enumerator	t_town_scriptable_event::k_town_event_begin_combat	include/game/abstract_town.h	-
+enumerator	t_town_scriptable_event::k_town_event_lose_combat	include/game/abstract_town.h	-
+enumerator	t_town_scriptable_event::k_town_event_win_combat	include/game/abstract_town.h	-
+enumerator	t_town_scriptable_event::k_town_event_entered	include/game/abstract_town.h	-
 enumerator	t_town_scriptable_event::k_town_scriptable_event_count	include/game/abstract_town.h	-
 enumerator	-::k_action_count	include/game/actor_model.h	-
 enumerator	-::k_action_count	include/game/actor_model_definition.h	-

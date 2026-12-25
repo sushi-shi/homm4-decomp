@@ -5,13 +5,11 @@ t_town::get_last_visiting_army() const	b27b371a76f5	read beside 2002, nothing lo
 t_town::get_mana_vortex_delay() const	a5aba9c35014	read beside 2002, nothing lost
 t_town::get_portal_creature() const	58ca865bdbf3	read beside 2002, nothing lost
 t_town::get_prisoner_list()	1063004c2997	read beside 2002, nothing lost
-t_town::get_prisoner_list() const	1063004c2997	read beside 2002, nothing lost
 t_town::get_school_skills() const	261a4c6dcc07	read beside 2002, nothing lost
 t_town::get_spells() const	24c8f4c7c110	read beside 2002, nothing lost
 t_town::get_tavern_delay() const	fd100d7882cf	read beside 2002, nothing lost
 t_town::get_terrain() const	038f2f3541ff	read beside 2002, nothing lost
 t_town::get_town()	53dedd0ef0a7	read beside 2002, nothing lost
-t_town::get_town_type() const	38a00a163490	read beside 2002, nothing lost
 t_town::set_portal_creature(t_creature_type)	9d64b27ea50c	read beside 2002, nothing lost
 t_town::set_tavern_delay(int)	62345c0e891b	read beside 2002, nothing lost
 t_town::set_visiting_army(t_counted_ptr<t_army>)	43e9603c6423	read beside 2002, nothing lost

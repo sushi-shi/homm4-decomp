@@ -1529,7 +1529,7 @@ void t_town::army_attacks_town(t_army* army, t_adv_map_point const& point, t_adv
                                t_adventure_frame* frame, t_combat_result& result)
 {
 	resurrect_heroes(*this, "", 0);
-	execute_script(k_town_event_attacked, army);
+	execute_script(k_town_event_begin_combat, army);
 	if (!empty())
 	{
 		t_counted_ptr<t_combat_context> context;
@@ -1545,7 +1545,7 @@ VA(0x008965e0, 0x2f)
 void t_town::on_combat_end(t_army* army, t_combat_result result, t_creature_array* losses, t_adventure_frame* frame)
 {
 	if (attacker_lost(result))
-		execute_script(k_town_event_defended, army);
+		execute_script(k_town_event_win_combat, army);
 	else
 		captured(army, frame);
 }
@@ -1598,7 +1598,7 @@ void t_town::captured(t_army* army, t_adventure_frame* frame)
 		ok_dialog(text);
 	}
 	set_owner(army->get_owner_number());
-	execute_script(k_town_event_captured, army);
+	execute_script(k_town_event_lose_combat, army);
 	if (!map->is_game_over())
 		free_prisoners();
 	if (!map->is_game_over())
@@ -1635,7 +1635,7 @@ VA(0x00897170, 0xbf)
 void t_town::army_visits_town(t_army* army, t_adventure_frame* frame, bool script_only)
 {
 	army->visit_town(this);
-	execute_script(k_town_event_visited, army);
+	execute_script(k_town_event_entered, army);
 	if (get_map()->is_game_over() || script_only)
 		return;
 	if (army->get_owner() == 0)

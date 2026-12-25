@@ -31,12 +31,8 @@ class t_map_renderer_client
 {
 public:
 	virtual t_shared_ptr<t_abstract_bitmap<unsigned short> > create_back_buffer(t_screen_point const& size) = 0;
-	virtual void                                             on_rects_dirtied(std::vector<t_screen_rect> const& rects)
-	{
-	}
-	virtual void on_view_moved(int level, t_screen_point const& pos, t_screen_point const& size)
-	{
-	}
+	virtual void                                             on_rects_dirtied(std::vector<t_screen_rect> const& rects);
+	virtual void on_view_moved(int level, t_screen_point const& pos, t_screen_point const& size);
 
 protected:
 	~t_map_renderer_client()

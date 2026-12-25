@@ -505,6 +505,11 @@ void t_kingdom_overview_window::show_army_list_screen(int position)
 		m_scrollbar->set_visible(false);
 }
 
+void t_kingdom_overview_window::hide_army_list_screen()
+{
+	m_army_list_window->set_visible(false);
+}
+
 VA(0x00754ed0, 0xd)
 void t_kingdom_overview_window::army_list_scrollbar_move(t_scrollbar* scrollbar, int position)
 {
@@ -963,6 +968,11 @@ void t_kingdom_overview_window::display_hero_stats(t_hero const* hero, t_creatur
 	m_morale_window->set_value(morale);
 }
 
+void t_kingdom_overview_window::hide_hero_list_screen()
+{
+	m_hero_list_window->set_visible(false);
+}
+
 VA(0x00758bd0, 0xd)
 void t_kingdom_overview_window::hero_list_scrollbar_move(t_scrollbar* scrollbar, int position)
 {
@@ -1137,6 +1147,11 @@ VA(0x0075a3f0, 0xd)
 void t_kingdom_overview_window::town_list_scrollbar_move(t_scrollbar* scrollbar, int position)
 {
 	show_town_list_screen(position);
+}
+
+void t_kingdom_overview_window::hide_town_list_screen()
+{
+	m_town_list_window->set_visible(false);
 }
 
 VA(0x0075a400, 0x37)

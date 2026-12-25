@@ -44,6 +44,8 @@ public:
 	t_adventure_map const& get_map() const;
 	void               move_view(t_screen_point point);
 
+	virtual void paint(t_paint_surface& surface);
+
 protected:
 	virtual t_shared_ptr<t_abstract_bitmap<unsigned short> > create_back_buffer(t_screen_point const& size);
 	virtual void                                             on_rects_dirtied(std::vector<t_screen_rect> const& rects);

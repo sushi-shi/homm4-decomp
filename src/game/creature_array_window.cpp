@@ -884,7 +884,7 @@ VA(0x00646c50, 0xe5)
 bool t_creature_array_window::is_valid_drag_drop(t_drag_creature* drag, int slot)
 {
 	t_creature_array_window*        source = drag->get_source_window();
-	int                             source_slot = drag->get_slot();
+	int                             source_slot = drag->get_slot(); // Dead in retail (never read)
 	t_counted_ptr<t_creature_stack> stack = drag->get_data();
 
 	if (source != this && !m_accepts_others)

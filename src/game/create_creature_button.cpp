@@ -23,7 +23,7 @@ void create_creature_button(t_button* button, t_bitmap_group* ring, t_cached_ptr
 	t_bitmap_layer const*        layer;
 	t_window*                    window;
 	t_bitmap_layer_cache_window* portrait_window;
-	t_bitmap_layer_window*       ring_window;
+	t_bitmap_layer_window*       ring_window; // the parent keeps each of them
 
 	layer = ring->find("ring_released");
 	origin = layer->get_rect().top_left();

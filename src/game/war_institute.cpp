@@ -11,6 +11,7 @@
 #include "bitmap_group_cache.h"
 #include "creature_icon_window.h"
 #include "dialog_war_institute.h"
+#include "elements_of.h"
 #include "external_string.h"
 #include "font.h"
 #include "hero.h"
@@ -241,7 +242,7 @@ std::vector<t_skill> t_war_institute::get_upgradable_skills(t_hero* hero) const
 
 	t_skill_set const* sets[] = {&m_preferred_skills, &m_allowed_skills};
 
-	for (i = 0; i < sizeof(sets) / sizeof(sets[0]); i++)
+	for (i = 0; i < ELEMENTS_OF(sets); i++)
 	{
 		t_skill_set const* set = sets[i];
 

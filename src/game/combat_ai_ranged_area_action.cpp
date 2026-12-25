@@ -16,7 +16,7 @@ void t_combat_ai_ranged_area_action::weigh_action(t_combat_ai const& ai)
 	if (has_been_weighed())
 		return;
 
-	t_battlefield&                        battlefield = m_battlefield;
+	t_battlefield&                        battlefield = m_battlefield; // Dead in retail (never read)
 	t_combat_creature const&              actor = ai.get_actor();
 	t_combat_creature_set const&          creatures = m_target->get_affected_list();
 	double                                weight = 0.0;

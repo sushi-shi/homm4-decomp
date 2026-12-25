@@ -20,8 +20,8 @@ void create_skill_button(t_button* button, t_skill const& skill, t_cached_ptr<t_
 	t_screen_rect                icon_rect;
 	t_bitmap_layer const*        frame;
 	t_window*                    window;
-	t_skill_icon*                icon;
-	t_bitmap_layer_window*       image;
+	t_skill_icon*                icon; // the parent keeps each of them
+	t_bitmap_layer_window*       image; // the parent keeps each of them
 
 	icon_rect = frames->find("icon")->get_rect();
 	rect = t_screen_rect(0, 0, 0, 0);
@@ -53,7 +53,7 @@ void create_frame_button(t_button* button, t_cached_ptr<t_bitmap_group> const& f
 	t_screen_point         origin;
 	t_bitmap_layer const*  layer;
 	t_window*              window;
-	t_bitmap_layer_window* image;
+	t_bitmap_layer_window* image; // the parent keeps each of them
 
 	icon_rect = frames->find("icon")->get_rect();
 	rect = t_screen_rect(0, 0, 0, 0);
@@ -92,8 +92,8 @@ void create_framed_skill(t_skill const& skill, t_screen_point const& point, t_ca
 {
 	t_screen_rect          icon_rect;
 	t_bitmap_layer const*  frame;
-	t_skill_icon*          icon;
-	t_bitmap_layer_window* image;
+	t_skill_icon*          icon; // the parent keeps it
+	t_bitmap_layer_window* image; // the parent keeps it
 
 	icon_rect = frames->find("icon")->get_rect();
 	frame = frames->find("released");

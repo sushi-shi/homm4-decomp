@@ -9,7 +9,6 @@
 #include "artifact_cost.h"
 #include "artifact_keyword.h"
 #include "artifact_spell_icon.h"
-#include "bitmap_group_cache.h"
 #include "bitmap_layer_window.h"
 #include "blacksmith_window.h"
 #include "button.h"
@@ -141,7 +140,7 @@ VA(0x006721c0, 0x352)
 void t_dialog_blacksmith::create_creature_windows()
 {
 	t_creature_array_window::t_layout layout = t_creature_array_window::k_layout_single;
-	t_window*                         window;
+	t_window*                         window; // the parent keeps it
 	t_screen_rect                     rect = m_bitmaps->find("army_display")->get_rect();
 	t_screen_point                    point;
 
@@ -176,7 +175,7 @@ void t_dialog_blacksmith::create_item_display(t_artifact const& artifact, char* 
 	char                  file_name[128];
 	char                  icon_name[128];
 	t_bitmap_layer const* layer;
-	t_window*             window;
+	t_window*             window; // the parent keeps it
 
 	sprintf(item_name, "%s_%d", kind, index + 1);
 	rect = m_item_bitmaps->find(item_name)->get_rect();

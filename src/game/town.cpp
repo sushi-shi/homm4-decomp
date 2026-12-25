@@ -824,9 +824,10 @@ bool is_legal(t_town_type town, t_town_building building)
 
 // Dead in retail (never called), and incomplete: in 2002 (0x21f bytes) two more calls follow init(), at 0x1df and at 0x1f6.
 // By their distances the first asks a member function without arguments, stores its result in a member of the town, and the
-// second calls a function of another member. Which ones is not known; the empty name of the model is a guess too.
+// second calls a function of another member. Which ones is not known. The name of the model is from the Mac program, which
+// kept the text without the function.
 t_town::t_town()
-	: t_abstract_town("")
+	: t_abstract_town("castle-towns.order fort")
 {
 	init();
 }
@@ -3059,17 +3060,19 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 VA(0x0089cb80, 0x287)
 void t_town::execute_script(t_town_scriptable_event event, t_army* army)
 {
-	t_counted_ptr<t_ownable_built_in_event>& built_in_event = m_built_in_events[event];
+	assert(event >= 0 && event < k_town_scriptable_event_count && m_built_in_events[event] != 0);
 
-	if (!built_in_event->ownership_test(get_owner()))
+	t_counted_ptr<t_ownable_built_in_event>& trigger = m_built_in_events[event];
+
+	if (!trigger->ownership_test(get_owner()))
 		return;
 
 	t_adventure_frame* frame = get_adventure_frame();
 
-	built_in_event->execute_effects(get_map()->get_current_player(), frame);
+	trigger->execute_effects(get_map()->get_current_player(), frame);
 	frame->update();
 
-	t_abstract_script_action const& script = built_in_event->get_script();
+	t_abstract_script_action const& script = trigger->get_script();
 
 	script.execute(t_script_context_town(get_map(), this, this, army, army->get_owner(), &army->get_position(), this));
 	if (get_map()->is_game_over())
@@ -3080,7 +3083,7 @@ void t_town::execute_script(t_town_scriptable_event event, t_army* army)
 	if (t_abstract_script_action::pending_removal())
 	{
 		t_abstract_script_action::clear_removal();
-		built_in_event = new t_ownable_built_in_event;
+		trigger = new t_ownable_built_in_event;
 	}
 	get_map()->process_continuous_events(frame);
 	if (get_map()->is_game_over())

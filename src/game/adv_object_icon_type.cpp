@@ -61,7 +61,11 @@ namespace
 			int i;
 
 			for (i = 0; i < sizeof(k_type_icons) / sizeof(k_type_icons[0]); i++)
-				table[k_type_icons[i].type].icon_type = k_type_icons[i].icon_type;
+			{
+				t_type_icon const& type_icon = k_type_icons[i];
+
+				table[type_icon.type].icon_type = type_icon.icon_type;
+			}
 			table[k_adv_object_material_pile].subtype_icon_types = k_material_icons;
 			table[k_adv_object_mine].subtype_icon_types = k_mine_icons;
 			table[k_adv_object_abandoned_mine].subtype_icon_types = k_mine_icons;

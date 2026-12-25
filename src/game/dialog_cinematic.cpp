@@ -71,7 +71,7 @@ void t_cinematic_window::init_bink(t_window* parent, std::string name, std::stri
 	t_screen_rect                rect;
 	t_screen_point               position(0, 0);
 	t_bitmap_layer const*        layer;
-	t_window*                    window;
+	t_window*                    window; // the parent keeps each of them
 
 	switch (parent->get_width())
 	{

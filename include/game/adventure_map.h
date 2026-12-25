@@ -823,10 +823,8 @@ private:
 	bool                                  m_is_carry_out_data_stored;
 	std::bitset<k_obelisk_color_count>    m_obelisk_completed; // the puzzles
 	bool                                  m_is_cheater;
-	char                                  m_unknown_e1[3];
 	int                                   m_current_player;
 	bool                                  m_danger_is_valid;
-	char                                  m_unknown_e9[3];
 	int                                   m_day;
 	mutable t_default_hero_list           m_default_heroes;
 	std::vector<t_counted_ptr<t_hero> >   m_defeated_heroes;
@@ -842,7 +840,6 @@ private:
 	mutable std::vector<t_ferry_group>    m_ferry_groups; // the ferries between which an army can travel
 	mutable bool                          m_ferry_groups_valid;
 	bool                                  m_is_game_over;
-	char                                  m_unknown_23e[2];
 	std::list<t_counted_ptr<t_ownable_garrisonable_adv_object> > m_garrisons;
 	std::vector<std::vector<t_counted_ptr<t_gateway> > > m_gateways; // by type
 	t_adventure_global_id_factory         m_global_id_factory;
@@ -869,7 +866,6 @@ private:
 	int                                   m_saved_game_version; // of the file that the map comes from; -1 for none
 	bool                                  m_can_choose_position;
 	bool                                  m_is_multi_scenario;
-	char                                  m_unknown_39a[2];
 	int                                   m_next_caravan_id;
 	t_creature_type                       m_next_month_creature; // the wandering armies of the next month
 	std::vector<t_adv_obelisk>            m_obelisks;

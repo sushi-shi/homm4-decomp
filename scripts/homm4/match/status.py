@@ -1,8 +1,8 @@
 """homm4.match.status - the scores.
 
   homm4 status [summary]       per-unit table and the total; the ledger stays as it is
-  homm4 status functions [FILTER...] [--unit U] [--va ADDR] [--below PCT] [--non-exact] [--json]
-                               CUR and MAX of each function; --below and --non-exact go by CUR
+  homm4 status functions [FILTER...] [--unit U] [--va ADDR] [--below PCT] [--non-exact] [--cur] [--json]
+                               CUR and MAX of each function; --below and --non-exact go by MAX, with --cur by CUR
   homm4 status diff [--against REF] [--unit U] [--all] [--json]
                                functions whose CUR or MAX differs from the ledger, or from that of a commit
   homm4 status check [--baseline-ref REF]
@@ -135,7 +135,8 @@ def functions(args: argparse.Namespace) -> int:
             continue
         if args.filter and not any(text in f"{row.unit} {row.name}" for text in args.filter):
             continue
-        if (args.non_exact and exact(row.cur)) or (args.below is not None and (row.cur or 0.0) >= args.below):
+        score = row.cur if args.cur else row.max
+        if (args.non_exact and exact(score)) or (args.below is not None and (score or 0.0) >= args.below):
             continue
         picked.append((rva, row))
     if args.json:
@@ -218,7 +219,7 @@ def main(argv: list[str] | None = None) -> int:
     one.add_argument("--va", action="append", type=lambda text: int(text, 16))
     one.add_argument("--below", type=float, metavar="PCT")
     one.add_argument("--non-exact", action="store_true")
-    one.add_argument("--cur", action="store_true", help="--below and --non-exact go by CUR, as they do without it")
+    one.add_argument("--cur", action="store_true", help="--below and --non-exact go by CUR instead of MAX")
     one.add_argument("--json", action="store_true")
     commands.add_parser("summary")
     one = commands.add_parser("diff")

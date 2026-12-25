@@ -736,7 +736,7 @@ void check_for_duplicates(std::list<t_screen_rect>& rects)
 	t_screen_rect overlap;
 	int           duplicates = 0;
 	bool          found = false;
-	bool          is_equal = false;
+	bool          is_equal = false; // Dead in retail (never read)
 
 	while (i != rects.end())
 	{
@@ -744,7 +744,7 @@ void check_for_duplicates(std::list<t_screen_rect>& rects)
 		j++;
 		count++;
 
-		int next = count + 1;
+		int next = count + 1; // Dead in retail (never read)
 
 		is_equal = false;
 		while (j != rects.end())
@@ -810,7 +810,7 @@ void t_sorted_clip_list::verify_tree()
 	t_screen_rect overlap;
 	int           duplicates = 0;
 	bool          found = false;
-	bool          is_equal = false;
+	bool          is_equal = false; // Dead in retail (never read)
 
 	while (i != m_rects.end())
 	{
@@ -818,7 +818,7 @@ void t_sorted_clip_list::verify_tree()
 		j++;
 		count++;
 
-		int next = count + 1;
+		int next = count + 1; // Dead in retail (never read)
 
 		is_equal = false;
 		while (j != m_rects.end())

@@ -3333,20 +3333,10 @@ t_artifact_type t_adventure_map::get_random_artifact(t_artifact_level level)
 	m_used_artifacts |= ~m_allowed_artifacts;
 	for (type = t_artifact_type(0); type < k_artifact_type_count; enum_incr(type))
 	{
-		if (!is_cut(type) && get_level(type) == level && !m_used_artifacts[type]
-		    && ::get_expansion_version(type) <= get_expansion_version())
-			count++;
-	}
-	if (count == 0)
-	{
-		for (type = t_artifact_type(0); type < k_artifact_type_count; enum_incr(type))
+		if (!is_cut(type) && get_level(type) == level && !m_used_artifacts[type])
 		{
-			if (!is_cut(type) && get_level(type) == level && type != k_artifact_parchment && type != k_artifact_scroll
-			    && m_allowed_artifacts[type] && ::get_expansion_version(type) <= get_expansion_version())
-			{
-				m_used_artifacts.reset(type);
+			if (::get_expansion_version(type) <= get_expansion_version())
 				count++;
-			}
 		}
 	}
 	if (count == 0)
@@ -3354,10 +3344,27 @@ t_artifact_type t_adventure_map::get_random_artifact(t_artifact_level level)
 		for (type = t_artifact_type(0); type < k_artifact_type_count; enum_incr(type))
 		{
 			if (!is_cut(type) && get_level(type) == level && type != k_artifact_parchment && type != k_artifact_scroll
-			    && ::get_expansion_version(type) <= get_expansion_version())
+			    && m_allowed_artifacts[type])
 			{
-				m_used_artifacts.reset(type);
-				count++;
+				if (::get_expansion_version(type) <= get_expansion_version())
+				{
+					m_used_artifacts.reset(type);
+					count++;
+				}
+			}
+		}
+	}
+	if (count == 0)
+	{
+		for (type = t_artifact_type(0); type < k_artifact_type_count; enum_incr(type))
+		{
+			if (!is_cut(type) && get_level(type) == level && type != k_artifact_parchment && type != k_artifact_scroll)
+			{
+				if (::get_expansion_version(type) <= get_expansion_version())
+				{
+					m_used_artifacts.reset(type);
+					count++;
+				}
 			}
 		}
 	}
@@ -3395,10 +3402,13 @@ t_artifact_type t_adventure_map::get_random_artifact(t_artifact_type const* arti
 		for (i = 0; i < artifact_count; i++)
 		{
 			if (artifacts[i] != k_artifact_parchment && artifacts[i] != k_artifact_scroll
-			    && m_allowed_artifacts[artifacts[i]] && ::get_expansion_version(artifacts[i]) <= get_expansion_version())
+			    && m_allowed_artifacts[artifacts[i]])
 			{
-				m_used_artifacts.reset(artifacts[i]);
-				count++;
+				if (::get_expansion_version(artifacts[i]) <= get_expansion_version())
+				{
+					m_used_artifacts.reset(artifacts[i]);
+					count++;
+				}
 			}
 		}
 	}
@@ -3406,11 +3416,13 @@ t_artifact_type t_adventure_map::get_random_artifact(t_artifact_type const* arti
 	{
 		for (i = 0; i < artifact_count; i++)
 		{
-			if (artifacts[i] != k_artifact_parchment && artifacts[i] != k_artifact_scroll
-			    && ::get_expansion_version(artifacts[i]) <= get_expansion_version())
+			if (artifacts[i] != k_artifact_parchment && artifacts[i] != k_artifact_scroll)
 			{
-				m_used_artifacts.reset(artifacts[i]);
-				count++;
+				if (::get_expansion_version(artifacts[i]) <= get_expansion_version())
+				{
+					m_used_artifacts.reset(artifacts[i]);
+					count++;
+				}
 			}
 		}
 	}
@@ -3436,19 +3448,23 @@ t_artifact_type t_adventure_map::get_random_potion()
 	m_used_artifacts |= ~m_allowed_artifacts;
 	for (type = t_artifact_type(0); type < k_artifact_type_count; enum_incr(type))
 	{
-		if (!is_cut(type) && !m_used_artifacts[type] && get_slot(type) == k_artifact_slot_potion
-		    && ::get_expansion_version(type) <= get_expansion_version())
-			count++;
+		if (!is_cut(type) && !m_used_artifacts[type] && get_slot(type) == k_artifact_slot_potion)
+		{
+			if (::get_expansion_version(type) <= get_expansion_version())
+				count++;
+		}
 	}
 	if (count == 0)
 	{
 		for (type = t_artifact_type(0); type < k_artifact_type_count; enum_incr(type))
 		{
-			if (!is_cut(type) && get_slot(type) == k_artifact_slot_potion && m_allowed_artifacts[type]
-			    && ::get_expansion_version(type) <= get_expansion_version())
+			if (!is_cut(type) && get_slot(type) == k_artifact_slot_potion && m_allowed_artifacts[type])
 			{
-				m_used_artifacts.reset(type);
-				count++;
+				if (::get_expansion_version(type) <= get_expansion_version())
+				{
+					m_used_artifacts.reset(type);
+					count++;
+				}
 			}
 		}
 	}
@@ -3456,10 +3472,13 @@ t_artifact_type t_adventure_map::get_random_potion()
 	{
 		for (type = t_artifact_type(0); type < k_artifact_type_count; enum_incr(type))
 		{
-			if (!is_cut(type) && get_slot(type) == k_artifact_slot_potion && ::get_expansion_version(type) <= get_expansion_version())
+			if (!is_cut(type) && get_slot(type) == k_artifact_slot_potion)
 			{
-				m_used_artifacts.reset(type);
-				count++;
+				if (::get_expansion_version(type) <= get_expansion_version())
+				{
+					m_used_artifacts.reset(type);
+					count++;
+				}
 			}
 		}
 	}

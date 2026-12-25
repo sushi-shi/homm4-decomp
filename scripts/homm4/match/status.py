@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import json
 import subprocess
+import sys
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 
@@ -49,7 +50,7 @@ def of_unit(unit: str) -> dict[int, tuple[str, str, float, str]]:
     titles = {function.rva: names.main(function.rva) or f"fn_{function.rva + image.base:x}"
               for function in tables.functions() if tables.unit_of(function.rva) == unit}
     if stale := [title for title in titles.values() if title not in missing and title not in scores]:
-        print(f"[status] {unit} is left out: its last build does not know {stale[0]}. Build it.")
+        print(f"[status] {unit} is left out: its last build does not know {stale[0]}. Build it.", file=sys.stderr)
         return {}
     return {rva: (unit, title, scores[title], texts.get(rva, "-")) for rva, title in titles.items() if title not in missing}
 

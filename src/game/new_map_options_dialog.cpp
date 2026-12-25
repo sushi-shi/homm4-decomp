@@ -313,9 +313,10 @@ void t_new_map_options_dialog::change_alignment(t_button* button, int player, in
 
 // The two players exchange their colors, and with them the alignments.
 //
-// Retail bug: the arrows for the alignment do not go along. set_controls() makes them gray in the
-// line of a color that has only one alignment, and there they stay gray, also when the player now
-// has a color with a choice. The line that gets the color with one alignment keeps arrows that work.
+// Retail bug: the arrows for the alignment do not go along. set_controls() makes them gray
+// in the line of a color that has only one alignment, and there they stay gray, also when
+// the player now has a color with a choice. The line that gets the color with one
+// alignment keeps arrows that work.
 VA(0x007c0a60, 0xa1)
 void t_new_map_options_dialog::change_color(t_button* button, int player, int change)
 {

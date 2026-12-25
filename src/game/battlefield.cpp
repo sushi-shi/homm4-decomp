@@ -4323,8 +4323,8 @@ void t_battlefield::remove_threat(t_combat_creature* creature)
 // the cell `position`. The test is that of t_combat_ai::would_interfere, for every enemy on the
 // field. The game asks only about the cell where the creature stands, with the form below.
 //
-// Evidence: the debug build of 2002 has the function here, in front of the form with one parameter;
-// the size (0x1e9) and all 22 calls agree with it. The angle is a product there, not get_angle.
+// Evidence: the debug build has the function here, in front of the form with one parameter; the
+// size (0x1e9) and all 22 calls agree with it. The angle is a product there, not get_angle.
 bool t_battlefield::enemy_adjacent(t_combat_creature const& creature, t_map_point_2d const& position) const
 {
 	t_map_point_2d                         center;

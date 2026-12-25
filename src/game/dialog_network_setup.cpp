@@ -1217,7 +1217,7 @@ void t_network_setup::update_player_list()
 			m_player_ids[i] = it->first;
 			i++;
 		}
-		++it;
+		it++;
 	}
 	for (i = players.size() - 1; i < k_other_player_count; i++)
 	{

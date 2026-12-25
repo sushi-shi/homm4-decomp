@@ -270,7 +270,7 @@ void t_sanctuary::set_owner(int player_number)
 		get_owner()->add(this);
 }
 
-// Folded with t_adv_dwelling::update_state.
+// Evidence: folded with t_adv_dwelling::update_state.
 void t_sanctuary::update_state()
 {
 	t_owned_adv_object::update_state();
@@ -278,7 +278,7 @@ void t_sanctuary::update_state()
 		m_map->record_update_event(this, false);
 }
 
-// Folded with t_creature_bank::on_event_record_start.
+// Evidence: folded with t_creature_bank::on_event_record_start.
 void t_sanctuary::on_event_record_start()
 {
 	t_owned_adv_object::on_event_record_start();
@@ -394,6 +394,8 @@ bool t_sea_sanctuary::is_triggered_by(t_creature_array const& army) const
 	return true;
 }
 
+// Retail bug: the creatures are in the new army before a place for it is sought. If no cell beside
+// the sanctuary is free, they are lost with it.
 VA(0x0080cea0, 0x1de)
 void t_sea_sanctuary::dump_visitors()
 {

@@ -48,6 +48,8 @@ public:
 	static void on_adv_object_placed(t_abstract_adventure_map const& adventure_map, int object_id);
 	static void on_moving_adv_object(t_abstract_adventure_map const& adventure_map, int object_id);
 	static void on_removing_adv_object(t_abstract_adventure_map const& adventure_map, int object_id);
+	static void on_terrain_changed(t_abstract_adventure_map const& adventure_map, int level,
+	                               t_vector_set<t_map_point_2d> const& points);
 	static void on_visibility_changed(t_abstract_adventure_map const& adventure_map, int team, int level,
 	                                  t_vector_set<t_map_point_2d> const& points);
 	static void refresh(t_abstract_adventure_map const& adventure_map);

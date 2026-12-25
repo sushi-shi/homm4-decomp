@@ -9,7 +9,7 @@ t_dialog_caravan_creation::close_dialog()	8f83b31cd7c4	0x68d570: operator-> retu
 t_dialog_caravan_creation::from_town_clicked(t_button *)	aed67f60a92e	0x68d570: operator-> returns t_owned_adv_object (virtual base table at +0x40)
 t_dialog_caravan_creation::get_travel_time_from_origin(int, int &)	9ef352d57dfc	0x68d570: operator-> returns t_owned_adv_object (virtual base table at +0x40)
 t_dialog_caravan_creation::get_travel_time_to_destination(int, int &)	1b5b1eb2f7e4	0x68d570: operator-> returns t_owned_adv_object (virtual base table at +0x40)
-t_dialog_caravan_creation::init_dialog()	ba2a9970645a	compiled without the two sorts, can_act() and m_frame for the four windows: all 739 calls, and only places of the frame are left (3 bytes a use): 2002 has text, picture, rect, picture_rect and name_rect farther than 0x80, map, point, location_rect, map_rect, offset and dialog_rect nearer; so some of our names of locals are not the original ones
+t_dialog_caravan_creation::init_dialog()	0719f37450cc	compiled without the two sorts, can_act() and m_frame for the four windows: all 739 calls, and only places of the frame are left (3 bytes a use): 2002 has text, picture, rect, picture_rect and name_rect farther than 0x80, map, point, location_rect, map_rect, offset and dialog_rect nearer; so some of our names of locals are not the original ones
 t_dialog_caravan_creation::key_down(t_key_event)	b42c1199a3c8	0x68d570: operator-> returns t_owned_adv_object (virtual base table at +0x40)
 t_dialog_caravan_creation::location_clicked(t_button *, int)	4831b128c4b3	0x68d570: operator-> returns t_owned_adv_object (virtual base table at +0x40)
 t_dialog_caravan_creation::move_caravan_clicked(t_button *)	393f6fe769d9	compiled without can_act() and its message: equal

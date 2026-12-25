@@ -100,6 +100,9 @@ namespace
 	};
 
 	// Whether the tile is one of those at the upper or the lower border.
+	//
+	// Evidence: in on_terrain_changed_helper, which only the editor has kept, a copy of this has to
+	// cost 4 to 14 more than without the else. Chosen for that, not proven.
 	t_map_margin_type compute_tile_point_margin_type(t_abstract_adventure_map const& adventure_map, t_map_point_2d const& point)
 	{
 		int size = adventure_map.get_size();
@@ -108,7 +111,7 @@ namespace
 
 		if (row_sum == half_size - 1)
 			return k_map_margin_top;
-		if (row_sum == half_size + size - 1)
+		else if (row_sum == half_size + size - 1)
 			return k_map_margin_bottom;
 		return k_map_margin_none;
 	}
@@ -474,9 +477,8 @@ namespace map_renderer_details
 	// Dead in retail (never called): only the editor calls it. Stores the new heights of the
 	// border, and returns for each column of a margin how far its outermost point moved.
 	//
-	// Evidence: agrees with the editor's 0x5d2400 in every branch and call, and with the debug
-	// build in its size and in each distance between its 80 calls. The names are those that fit
-	// the places in its frame.
+	// Evidence: byte for byte the editor's 0x5d2400, and like the debug build in its size and
+	// in each distance between its 80 calls. The names are those that fit the places in its frame.
 	void t_internal_map_data::on_terrain_changed_helper(int level, t_vector_set<t_map_point_2d> const& points,
 	                                                    std::map<int, int>& top_margin_changes,
 	                                                    std::map<int, int>& bottom_margin_changes)
@@ -506,7 +508,7 @@ namespace map_renderer_details
 			int                                             left_margin_point_height = vertices.left.get_height();
 			int middle_margin_point_height = (vertices.top.get_height() + vertices.bottom.get_height()) / 2;
 			int right_margin_point_height = vertices.right.get_height();
-			int middle_margin_point_num = tile_point.column - tile_point.row + half_size;
+			int middle_margin_point_num = half_size - tile_point.row + tile_point.column;
 
 			assert(middle_margin_point_num > 0 && middle_margin_point_num < size);
 			assert((middle_margin_point_num & 1) != 0);

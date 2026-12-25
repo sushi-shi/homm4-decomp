@@ -28,7 +28,8 @@ protected:
 
 	void set_owner(t_adventure_object* object, int player_number);
 
-	int m_unknown_34; // Dead in retail (never used): not even the files of the events have it; neither the debug build nor Complete names it
+	// Not even the files of the events have it. Neither the debug build nor Complete names it.
+	int m_unknown_34; // Dead in retail (never used)
 	int m_new_owner;
 	int m_old_owner;
 	int m_kind; // a t_object_kind

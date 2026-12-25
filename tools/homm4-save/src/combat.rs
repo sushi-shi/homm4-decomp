@@ -14,10 +14,10 @@
 //!               number(4) kind(2) what it is    the next number: a new one, which can have new ones in it
 //! ```
 
-use core::fmt::{self, Debug};
+use core::fmt::{self, Debug, Display};
 use core::marker::PhantomData;
 
-use homm4_map::{CreatureKind, Spell};
+use homm4_map::{CreatureKind, Quoted, Spell};
 use homm4_read::{Full, Isometric, List, Reader, Row, Writer};
 
 use crate::names::keys;
@@ -25,8 +25,8 @@ use crate::part::{choice, record, version};
 use crate::view::inside;
 use crate::{
     Ability, As, CreatureArray, CreatureStack, Direction, Each, Error, Fixed, Id, Known, Listed, Maybe, Name, Number,
-    ObjectKind, Of, Part, Place, RawPoint, Road, RoadTransition, Rock, ShortPoint, Sort, Terrain, TerrainTransition,
-    Text, TownKind, Unset, Versioned, View, Visibility, Why,
+    ObjectKind, Of, Part, Place, RawPoint, Road, RoadTransition, Rock, ShortPoint, Sometimes, Sort, Terrain,
+    TerrainTransition, Text, TownKind, Unset, Versioned, View, Visibility, Why,
 };
 
 /// A saved combat; `t_saved_combat::read` at `0x0080daf0`, `write` at `0x0080dea0`.
@@ -470,24 +470,50 @@ record! {
     }
 }
 
-/// What the reading of an object needs to know of the objects before it.
-#[derive(Clone, Copy, Debug)]
-struct Table {
-    /// How many there are; the next one has the number behind that.
-    count: u32,
+/// Where the objects of a combat begin.
+#[derive(Clone, Copy)]
+struct Start<'a> {
+    reader: Reader<'a>,
+    place: Place,
     /// The version of [`ObjectData`] in all of them.
     version: u16,
 }
 
+impl<'a> Start<'a> {
+    /// Reads all objects again and gives the one with this number.
+    fn find(self, number: u32) -> Option<Object<'a>> {
+        let mut table = Table { count: 0, start: self, wanted: number, found: None };
+        ObjectLists::read_linked(&mut { self.reader }, self.place, &mut table).ok()?;
+        table.found?.object()
+    }
+}
+
+/// What the reading of an object needs to know of the objects before it.
+struct Table<'a> {
+    /// How many there are; the next one has the number behind that.
+    count: u32,
+    start: Start<'a>,
+    /// The number of an object that somebody looks for, or 0.
+    wanted: u32,
+    found: Option<First<'a>>,
+}
+
+impl<'a> Table<'a> {
+    /// With so many objects before, and nobody looks for one.
+    fn new(count: u32, start: Start<'a>) -> Self {
+        Self { count, start, wanted: 0, found: None }
+    }
+}
+
 /// A part of the objects of a combat. [`Part`]s are among them; the others hold objects, by number or whole.
 trait Linked<'a>: Copy + Debug + 'a {
-    fn read_linked(reader: &mut Reader<'a>, place: Place, table: &mut Table) -> Result<Self, Error>;
+    fn read_linked(reader: &mut Reader<'a>, place: Place, table: &mut Table<'a>) -> Result<Self, Error>;
     fn write_linked(&self, writer: &mut Writer<'_>) -> Result<(), Full>;
     fn show_linked(&self, view: &mut dyn View);
 }
 
 impl<'a, T: Part<'a>> Linked<'a> for T {
-    fn read_linked(reader: &mut Reader<'a>, place: Place, _: &mut Table) -> Result<Self, Error> {
+    fn read_linked(reader: &mut Reader<'a>, place: Place, _: &mut Table<'a>) -> Result<Self, Error> {
         Part::read(reader, place)
     }
 
@@ -512,7 +538,7 @@ macro_rules! linked {
         }
 
         impl<'a> Linked<'a> for $name $(<$life>)? {
-            fn read_linked(reader: &mut Reader<'a>, place: Place, table: &mut Table) -> Result<Self, Error> {
+            fn read_linked(reader: &mut Reader<'a>, place: Place, table: &mut Table<'a>) -> Result<Self, Error> {
                 $(let $field = linked!(@read reader place table $type $([$($range)*])?);)*
                 Ok(Self { $($field,)* })
             }
@@ -554,7 +580,7 @@ macro_rules! linked {
     };
 }
 
-/// A [`Linked`] part with its version in two bytes in front, as [`Versioned`] is for the others.
+/// A `Linked` part with its version in two bytes in front, as [`Versioned`] is for the others.
 #[derive(Clone, Copy, Debug)]
 pub struct Dated<T> {
     /// The version.
@@ -564,7 +590,7 @@ pub struct Dated<T> {
 }
 
 impl<'a, T: Linked<'a> + Known> Linked<'a> for Dated<T> {
-    fn read_linked(reader: &mut Reader<'a>, place: Place, table: &mut Table) -> Result<Self, Error> {
+    fn read_linked(reader: &mut Reader<'a>, place: Place, table: &mut Table<'a>) -> Result<Self, Error> {
         let version = version::<T>(reader)?;
         Ok(Self { version, part: T::read_linked(reader, place.at_version(version), table)? })
     }
@@ -582,30 +608,58 @@ impl<'a, T: Linked<'a> + Known> Linked<'a> for Dated<T> {
     }
 }
 
-/// An object of the combat by its number, and what it is where the number comes for the first time.
+/// An object of the combat: what it is where it comes for the first time, and only its number everywhere else.
 ///
 /// Objects can hold objects without an end, so what it is is read again when asked.
 #[derive(Clone, Copy)]
 pub struct Link<'a> {
     /// The objects count from 1 in the order in which they come; 0 stands for none.
     pub number: u32,
-    first: Option<First<'a>>,
+    target: Target<'a>,
 }
 
-/// Where an object is described.
+/// Where the object of a [`Link`] is described.
+#[derive(Clone, Copy)]
+enum Target<'a> {
+    None,
+    Here(First<'a>),
+    Before(Start<'a>),
+}
+
+/// A place in the objects of a combat.
 #[derive(Clone, Copy)]
 struct First<'a> {
     reader: Reader<'a>,
     place: Place,
-    table: Table,
+    /// How many objects come before.
+    count: u32,
+    start: Start<'a>,
+}
+
+impl<'a> First<'a> {
+    fn object(self) -> Option<Object<'a>> {
+        Linked::read_linked(&mut { self.reader }, self.place, &mut Table::new(self.count, self.start)).ok()
+    }
 }
 
 impl<'a> Link<'a> {
     /// The object, if this is the place that describes it.
     #[must_use]
     pub fn object(&self) -> Option<Object<'a>> {
-        let First { mut reader, place, mut table } = self.first?;
-        Linked::read_linked(&mut reader, place, &mut table).ok()
+        match self.target {
+            Target::Here(first) => first.object(),
+            Target::None | Target::Before(_) => None,
+        }
+    }
+
+    /// The object, wherever it is described.
+    #[must_use]
+    pub fn target(&self) -> Option<Object<'a>> {
+        match self.target {
+            Target::None => None,
+            Target::Here(first) => first.object(),
+            Target::Before(start) => start.find(self.number),
+        }
     }
 }
 
@@ -615,21 +669,48 @@ impl Debug for Link<'_> {
     }
 }
 
+/// What the object is called in every saved game of the same combat. The numbers of the links change when a creature moves.
+impl Display for Link<'_> {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self.target() {
+            None => f.write_str("none"),
+            Some(Object::Compound(object)) => {
+                let CompoundObject { model, position, .. } = object.part;
+                write!(f, "{} {}:{}", Quoted(model.0), position.row, position.column)
+            }
+            Some(Object::Creature(Dated { part: CombatCreature { id: Some(id), .. }, .. })) => {
+                write!(f, "creature #{id}")
+            }
+            Some(Object::Label(label)) => write!(f, "label of {}", label.part.creature),
+            Some(Object::Stationary(Dated { part: StationaryObject { id: Some(id), .. }, .. })) => {
+                write!(f, "stationary #{id}")
+            }
+            Some(object) => f.write_str(object.word()),
+        }
+    }
+}
+
 impl<'a> Linked<'a> for Link<'a> {
-    fn read_linked(reader: &mut Reader<'a>, place: Place, table: &mut Table) -> Result<Self, Error> {
+    fn read_linked(reader: &mut Reader<'a>, place: Place, table: &mut Table<'a>) -> Result<Self, Error> {
         let at = reader.at();
         let number = reader.u32()?;
+        if number == 0 {
+            return Ok(Self { number, target: Target::None });
+        }
         if number <= table.count {
-            return Ok(Self { number, first: None });
+            return Ok(Self { number, target: Target::Before(table.start) });
         }
         table.count += 1;
         if number != table.count {
             let what = "the number of an object in a combat";
             return Err(Why::Value { at, what, found: number.into() }.into());
         }
-        let first = First { reader: *reader, place: place.deeper(reader)?, table: *table };
+        let first = First { reader: *reader, place: place.deeper(reader)?, count: number, start: table.start };
+        if number == table.wanted {
+            table.found = Some(first);
+        }
         <Object<'_> as Linked>::read_linked(reader, first.place, table)?;
-        Ok(Self { number, first: Some(first) })
+        Ok(Self { number, target: Target::Here(first) })
     }
 
     fn write_linked(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
@@ -639,11 +720,8 @@ impl<'a> Linked<'a> for Link<'a> {
 
     fn show_linked(&self, view: &mut dyn View) {
         match self.object() {
-            None => view.value(Sort::Set, &self.number),
-            Some(object) => {
-                inside(view, Name::Field("number"), |view| view.value(Sort::Set, &self.number));
-                object.show_linked(view);
-            }
+            None => view.value(Sort::Set, self),
+            Some(object) => object.show_linked(view),
         }
     }
 }
@@ -659,7 +737,8 @@ pub struct Links<'a, N> {
 impl<'a, N> Links<'a, N> {
     /// The objects in the order of the file.
     pub fn iter(&self) -> impl Iterator<Item = Link<'a>> + 'a {
-        let First { mut reader, place, mut table } = self.first;
+        let First { mut reader, place, count, start } = self.first;
+        let mut table = Table::new(count, start);
         (0..self.count).map_while(move |_| Linked::read_linked(&mut reader, place, &mut table).ok())
     }
 }
@@ -671,11 +750,11 @@ impl<N> Debug for Links<'_, N> {
 }
 
 impl<'a, N: Number> Linked<'a> for Links<'a, N> {
-    fn read_linked(reader: &mut Reader<'a>, place: Place, table: &mut Table) -> Result<Self, Error> {
+    fn read_linked(reader: &mut Reader<'a>, place: Place, table: &mut Table<'a>) -> Result<Self, Error> {
         let at = reader.at();
         let found = <N as Part>::read(reader, place)?.wide();
         let count = found.try_into().map_err(|_| Why::Value { at, what: "a number of objects", found })?;
-        let first = First { reader: *reader, place, table: *table };
+        let first = First { reader: *reader, place, count: table.count, start: table.start };
         for _ in 0..count {
             <Link<'_> as Linked>::read_linked(reader, place, table)?;
         }
@@ -689,8 +768,8 @@ impl<'a, N: Number> Linked<'a> for Links<'a, N> {
     }
 
     fn show_linked(&self, view: &mut dyn View) {
-        for (number, link) in self.iter().enumerate() {
-            inside(view, Name::Number(number), |view| link.show_linked(view));
+        for link in self.iter() {
+            inside(view, Name::Label(&link), |view| link.show_linked(view));
         }
     }
 }
@@ -721,7 +800,8 @@ impl Known for Objects<'_> {
 
 impl<'a> Part<'a> for Objects<'a> {
     fn read(reader: &mut Reader<'a>, place: Place) -> Result<Self, Error> {
-        Linked::read_linked(reader, place, &mut Table { count: 0, version: place.version }).map(Self)
+        let start = Start { reader: *reader, place, version: place.version };
+        Linked::read_linked(reader, place, &mut Table::new(0, start)).map(Self)
     }
 
     fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
@@ -742,8 +822,18 @@ macro_rules! objects {
             $($(#[$doc])* $variant($type),)*
         }
 
+        impl Object<'_> {
+            /// The word for what it is.
+            #[must_use]
+            pub fn word(&self) -> &'static str {
+                match self {
+                    $(Self::$variant(_) => $word,)*
+                }
+            }
+        }
+
         impl<'a> Linked<'a> for Object<'a> {
-            fn read_linked(reader: &mut Reader<'a>, place: Place, table: &mut Table) -> Result<Self, Error> {
+            fn read_linked(reader: &mut Reader<'a>, place: Place, table: &mut Table<'a>) -> Result<Self, Error> {
                 let at = reader.at();
                 match reader.i16()? {
                     $($number => <$type as Linked>::read_linked(reader, place, table).map(Self::$variant),)*
@@ -761,11 +851,9 @@ macro_rules! objects {
             }
 
             fn show_linked(&self, view: &mut dyn View) {
+                inside(view, Name::Field("kind"), |view| view.value(Sort::Set, &self.word()));
                 match self {
-                    $(Self::$variant(object) => {
-                        inside(view, Name::Field("kind"), |view| view.value(Sort::Set, &$word));
-                        Linked::show_linked(object, view);
-                    })*
+                    $(Self::$variant(object) => Linked::show_linked(object, view),)*
                 }
             }
         }
@@ -813,8 +901,8 @@ record! {
 }
 
 impl<'a> Linked<'a> for ObjectData {
-    fn read_linked(reader: &mut Reader<'a>, place: Place, table: &mut Table) -> Result<Self, Error> {
-        Part::read(reader, place.at_version(table.version)).map(Self)
+    fn read_linked(reader: &mut Reader<'a>, place: Place, table: &mut Table<'a>) -> Result<Self, Error> {
+        Part::read(reader, place.at_version(table.start.version)).map(Self)
     }
 
     fn write_linked(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
@@ -890,8 +978,9 @@ linked! {
         stack: Stock,
         /// The picture below the creature that acts.
         active_shadow: Link<'a>,
-        /// How much the computer player lowers the weight of what comes back, for melee and for ranged attacks.
-        retaliation_weight_reductions: Fixed<'a, Double, 2>,
+        /// How much the computer player lowers the weight of what comes back, for melee and for ranged attacks. It works
+        /// both out before it asks for them.
+        retaliation_weight_reductions: Fixed<'a, Sometimes<Double>, 2>,
         added_movement: i16,
         artifact_spell_cost: i16,
         /// Two numbers that nothing sets or asks for.
@@ -930,7 +1019,8 @@ linked! {
         plague_checked: bool,
         poison_checked: bool,
         preferred_mode: Maybe<i8, CombatMode>,
-        retaliation_time: i32,
+        /// When the creature can strike back again; set when it strikes back for the first time.
+        retaliation_time: Sometimes<i32>,
         selected: bool,
         /// The picture below a creature that is a target.
         selection_shadow: Link<'a>,
@@ -1079,8 +1169,14 @@ impl<'a> Part<'a> for Stock {
 }
 
 /// A number with a fraction in eight bytes.
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Clone, Copy, PartialEq)]
 pub struct Double(pub f64);
+
+impl Debug for Double {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        Debug::fmt(&self.0, f)
+    }
+}
 
 impl<'a> Part<'a> for Double {
     fn read(reader: &mut Reader<'a>, _: Place) -> Result<Self, Error> {

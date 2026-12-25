@@ -92,6 +92,13 @@ have other bits (0x20 for 0x40 in `mark_gate`).
 of a unit follow each other in the same order as a rule, so the neighbours of one pair are the next pairs. Otherwise compare
 constants and the order of the calls.
 
+**First give our source the inline functions of 1.0.** One that changed after March 2002 is copied into every caller, moves the
+registers there and hides what matters. In `update_text_and_creators` it was `t_adventure_map::get_local_player`: in 1.0 the players
+stand in a vector (at 0x5d8, its first pointer at 0x5dc) of elements of 12 bytes with a plain pointer at +8, and the number of the
+local one at 0x240. With that body, for the comparison only, the function went from 0.67 to 0.9994 of equal instructions. Do the same
+with signatures: a parameter that Complete added is one push more at each call. Look at the first instructions that differ, read in
+1.0 what the copied function does there, and change nothing else in the caller until that is equal.
+
 **Reading it.** Look only at the place that is open in Complete.
 
 | At the open place, 1.0 has | It means |
@@ -113,7 +120,8 @@ A form is better proven if it gives the code of both programs. What it has decid
 | `t_combat_creature::append_handler` 0x5f4660 | the code of Complete, instruction for instruction | exact with a chosen form, which is not proven; what it stands for is older than the add-ons |
 | `t_battlefield::open_gate`, `check_gate_close` | the calls of Complete | both are exact with a chosen form of `mark_gate`, which is not proven; `mark_gate` was too large to be copied then, too |
 | `t_town::read` 0x89bf40 | the same gap in the budget, and a narrower one: 29 to 34 tuples where Complete allows 27 to 46 | exact with a chosen form, which is not proven; what it stands for is older than the add-ons. `window.h` in `town.h` gives both programs the order of the two `size()` |
-| `t_dialog_caravan_creation::update_text_and_creators` 0x68f1f0 | without `can_act()` the same size and the same row of 241 calls, with 0 to 47 tuples more; the registers and the frame differ | exact with a chosen form, which is not proven; `get()` at the twelve texts costs 48, fits Complete and is too much for 1.0: one call goes elsewhere |
+| `t_dialog_caravan_creation::update_text_and_creators` 0x68f1f0 | without `can_act()` and with 1.0's `get_local_player` every instruction, the offset of `m_locations` left out; it allows up to 47 tuples more, Complete needs 17 to 57 | exact with chosen braces, which are not proven; `get()` at the twelve texts costs 48, fits Complete and is too much for 1.0: one call goes elsewhere |
+| `t_dialog_caravan_creation::init_dialog` 0x688220 | with 1.0's inline functions 0.9987: it calls one `get` that ours copies. It refuses the ten variables written `x(f())` that had been chosen | `x = f()` everywhere and `t_bitmap_layer const*`, exact with both compilers. Which two texts use `set_center_horizontal` is chosen: 1.0 needs at least four of them with this text |
 | `t_adventure_map::use_replay_shroud` 0x4e2690 | the two buffers as members of the map | the members that the debug build constructs and Complete does not |
 
 **What it does not prove.** Where both programs agree, any text that gives this code will do for both, as with Complete alone. A

@@ -18,7 +18,7 @@
 
 #include <math.h>
 
-static int const k_max_movement = 1500;
+static int const k_max_movement = 1500; // the bar is full with 15 cells
 
 DATA(0x00a99ec0)
 t_bitmap_group_cache g_army_rings("adventure.army_rings");
@@ -105,7 +105,7 @@ void t_army_list_window::attach(t_scrollbar* scrollbar)
 VA(0x00541240, 0x176)
 void t_army_list_window::set_scrollbar()
 {
-	int limits;
+	int limits; // 1: the first army is in sight, 2: the last
 
 	if (m_first_visible == 0)
 		limits = 1;
@@ -247,6 +247,8 @@ void t_army_list_window::update()
 		set_bar_height(value, k_max_movement, item.move_bar, item.move_image, item.move_window, text);
 		item.move_image->set_right_click_text(help.get_help("army_ring_distance"));
 
+		// The strength grows with the logarithm of the experience: the bar is empty
+		// at 100 and full at 18,000.
 		value = army->get_creatures().get_experience_value();
 		value = (log(value) - log(100.0)) * 1000.0;
 
@@ -360,6 +362,8 @@ void t_army_list_window::set_first_visible(int index)
 	update();
 }
 
+// Works only forwards: size() is unsigned, so a distance below 0 ends the loop after one step,
+// whether that army sleeps or not. The only caller moves by 1.
 VA(0x00542c00, 0x15d)
 void t_army_list_window::move_selection_over_sleepers(int distance, bool wrap)
 {

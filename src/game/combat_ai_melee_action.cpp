@@ -407,12 +407,13 @@ static bool unblock_paths(t_combat_creature& creature);
 VA(0x005e46b0, 0x673)
 void t_combat_ai_melee_action::perform_action()
 {
-	t_battlefield&          battlefield = m_battlefield;
-	t_combat_creature&      actor = *battlefield.get_acting_creature();
-	t_ai_combat_data_cache& cache = battlefield.get_data_cache(); // Dead in retail (never read)
-	// Evidence: the debug build makes one more call behind it, with the creature and one member of
-	// the action, such as can_see_cell(actor, m_attack_angle.position), and keeps its result;
-	// Complete does not.
+	t_battlefield&     battlefield = m_battlefield;
+	t_combat_creature& actor = *battlefield.get_acting_creature();
+	// Evidence: the debug build asks for the data cache here and makes one more call, with the
+	// creature and one member of the action, such as can_see_cell(actor,
+	// m_attack_angle.position), and keeps its result. Complete does neither: with a local for the
+	// cache alone our code is still exact, but the Chinese edition, which another compiler made,
+	// has two sums the other way.
 
 	if (!actor.is_waiting() && !actor.get_ai_data().is_nudged && !actor.has_ability(k_ability_berserk)
 	    && battlefield.get_difficulty() >= k_difficulty_advanced
@@ -587,7 +588,8 @@ static double gate_destruction_value(t_battlefield& battlefield, bool defender)
 static bool contains_path(t_isometric_map<bool>& map, t_combat_creature const& creature, t_map_point_2d const& position);
 static bool mark_all_paths(t_isometric_map<bool>& map, t_combat_creature const& creature);
 
-// Makes room for the friends who wait for it. Returns false if the creature stands in nobody's way.
+// Makes room for the friends who wait for it. Returns false if the creature stands in nobody's way,
+// or if every place that it can reach is in the way too.
 static bool unblock_paths(t_combat_creature& creature)
 {
 	t_battlefield&        battlefield = creature.get_battlefield();
@@ -908,7 +910,7 @@ static int get_move_time(int distance, t_combat_creature const& creature)
 	if (turns < 1)
 		turns = 1;
 	if (turns < 2 && creature.is_active(k_spell_song_of_peace))
-		turns = 2;
+		turns = 2; // Dead in retail (never reached): such a creature has no attack angles
 	return turns;
 }
 

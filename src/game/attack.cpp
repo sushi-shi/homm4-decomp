@@ -343,6 +343,9 @@ static void check_magic_damage(t_battlefield& battlefield, t_combat_creature* at
 // share of the hit points that it takes away, in percent, less 5. Three of ten attacks blind or
 // hypnotize. One of ten attackers devours a creature, but no more than a tenth of them together.
 //
+// Retail bug: the damage of a fire shield is halved when the owner of the shield is protected from
+// Chaos, not when the attacker is, who gets it. So a Titan that strikes an Efreet takes all of it.
+//
 // Chosen for the match, not proven: the ids of the two creatures have names in front of the rolls
 // for stunning, blinding and devouring, and stand in the call for hypnotizing.
 //

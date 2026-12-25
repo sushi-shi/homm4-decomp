@@ -84,36 +84,6 @@ static int get_brush_terrain_bit(t_terrain_type terrain)
 	return bits[terrain];
 }
 
-static unsigned long get_terrain_flags(t_battlefield& battlefield, t_map_point_2d const& position,
-                                       t_combat_footprint const& footprint, t_combat_creature const* creature);
-
-VA(0x006252d0, 0x109)
-t_combat_terrain_map::t_combat_terrain_map(int footprint_size, t_battlefield& battlefield)
-	: t_isometric_map<unsigned long>(battlefield.get_size(), k_combat_tile_height, k_battlefield_size, 0),
-	  m_battlefield(battlefield)
-{
-	t_combat_footprint const& footprint = get_combat_footprint(footprint_size);
-	t_map_point_2d            point;
-
-	m_footprint_size = footprint_size;
-	point.row = get_size();
-	while (point.row--)
-	{
-		int            end;
-		unsigned long* flags;
-
-		point.column = get_row_start(point.row);
-		end = get_row_end(point.row);
-		flags = &get(point);
-		while (point.column < end)
-		{
-			*flags = get_terrain_flags(battlefield, point, footprint, 0);
-			flags++;
-			point.column++;
-		}
-	}
-}
-
 VA(0x006253e0, 0x20a)
 static unsigned long get_terrain_flags(t_battlefield& battlefield, t_map_point_2d const& position,
                                        t_combat_footprint const& footprint, t_combat_creature const* creature)
@@ -153,6 +123,33 @@ static unsigned long get_terrain_flags(t_battlefield& battlefield, t_map_point_2
 		}
 	}
 	return result;
+}
+
+VA(0x006252d0, 0x109)
+t_combat_terrain_map::t_combat_terrain_map(int footprint_size, t_battlefield& battlefield)
+	: t_isometric_map<unsigned long>(battlefield.get_size(), k_combat_tile_height, k_battlefield_size, 0),
+	  m_battlefield(battlefield)
+{
+	t_combat_footprint const& footprint = get_combat_footprint(footprint_size);
+	t_map_point_2d            point;
+
+	m_footprint_size = footprint_size;
+	point.row = get_size();
+	while (point.row--)
+	{
+		int            end;
+		unsigned long* flags;
+
+		point.column = get_row_start(point.row);
+		end = get_row_end(point.row);
+		flags = &get(point);
+		while (point.column < end)
+		{
+			*flags = get_terrain_flags(battlefield, point, footprint, 0);
+			flags++;
+			point.column++;
+		}
+	}
 }
 
 VA(0x006255f0, 0xe4)

@@ -198,11 +198,11 @@ static t_button_cache const k_view_world_button("button.view_world"); // Dead in
 DATA(0x00a99128)
 static t_button_cache const k_thieves_guild_button("button.thieves_guild");
 DATA(0x00a99110)
-t_external_string const k_text_save("save.dialog");
+extern t_external_string const k_text_save("save.dialog");
 DATA(0x00a990f8)
-t_external_string const k_text_cancel_quit("cancel");
+extern t_external_string const k_text_cancel_quit("cancel");
 DATA(0x00a990e0)
-t_external_string const k_text_quit("quit");
+extern t_external_string const k_text_quit("quit");
 DATA(0x00a990c8)
 static t_external_string const k_text_game_menu("game_menu"); // Dead in retail (never read)
 DATA(0x00a990b0)
@@ -607,7 +607,7 @@ static t_external_string const k_text_main_menu("main_menu");
 DATA(0x00a98bb0)
 static t_external_string const k_text_options("options");
 DATA(0x00a98b98)
-t_external_string const k_text_quit_title("quit");
+extern t_external_string const k_text_quit_title("quit");
 
 // Dead in retail (never called).
 void t_adventure_frame::add_to_non_permanent_windows_list(t_counted_ptr<t_window> window)

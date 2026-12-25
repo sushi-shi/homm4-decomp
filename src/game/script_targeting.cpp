@@ -173,7 +173,7 @@ void execute_hero_script(t_hero_scriptable_event event, t_script_context_hero co
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
-		t_hero* hero = const_cast<t_hero*>((*context.army)[i].get_const_hero());
+		t_hero* hero = (*context.army)[i].get_hero();
 
 		if (hero == 0)
 			continue;

@@ -215,8 +215,8 @@ void t_adventure_enemy_marker::find_blocked_directions(t_adventure_path_point co
 
 // Marks the cells that an enemy reaches with one or two steps.
 //
-// Evidence: !is_ocean() in the first of the two tests at the end gives the inliner the one call more that both compilers
-// need. A call of is_ocean() in the second would keep the tile in a local.
+// Evidence: !is_ocean() in the first of the two tests at the end copies one function more, which both compilers need.
+// is_ocean() in the second test, or in both, gives another code.
 VA(0x004979f0, 0xa61)
 void t_adventure_enemy_marker::mark_enemy(t_army const* enemy, t_adventure_path_finder_enemy_data_view const& view,
                                           t_skill_mastery stealth)
@@ -349,8 +349,8 @@ void t_adventure_enemy_marker::mark_enemy(t_army const* enemy, t_adventure_path_
 
 // Marks what the enemies in a part of the map reach. Which enemies count depends on the type of the search.
 //
-// Evidence: 2002 has 22 bytes more behind the stealth level, with one more local, and the inliner of the Chinese edition
-// needs 20 to 30 tuples more in front of the timer. Nothing in the code shows what stood there.
+// Evidence: 2002 has the first army in a local. With it the function is the one of the Chinese edition, but for the line
+// of the timer, which is 503 there. Chosen, not proven: the parentheses of the two iterators, which that compiler needs.
 VA(0x00498460, 0x3a0)
 void t_adventure_enemy_marker::mark_enemies(t_adv_map_point const& point, int row_count, int column_count)
 {
@@ -359,14 +359,15 @@ void t_adventure_enemy_marker::mark_enemies(t_adv_map_point const& point, int ro
 		return;
 	if (m_path_type == k_path_search_guard_danger || m_path_type == k_path_search_danger)
 	{
-		if (m_army->get_army() == 0)
-			return;
-		mark_enemy(m_army->get_army(), t_actual_enemy_data_view(), m_army->get_anti_stealth_level());
+		t_army* army = m_army->get_army();
+
+		if (army != 0)
+			mark_enemy(m_army->get_army(), t_actual_enemy_data_view(), m_army->get_anti_stealth_level());
 		return;
 	}
 
-	std::list<t_counted_ptr<t_army> >::iterator i = m_map->get_armies_begin();
-	std::list<t_counted_ptr<t_army> >::iterator end = m_map->get_armies_end();
+	std::list<t_counted_ptr<t_army> >::iterator i(m_map->get_armies_begin());
+	std::list<t_counted_ptr<t_army> >::iterator end(m_map->get_armies_end());
 	t_player*                                   owner = m_army->get_owner();
 	int                                         team = owner != 0 ? owner->get_team() : -1;
 	t_skill_mastery                             stealth = m_army->get_stealth_level();
@@ -378,14 +379,13 @@ void t_adventure_enemy_marker::mark_enemies(t_adv_map_point const& point, int ro
 
 	for (; i != end; i++)
 	{
-		t_army*         army = *i;
+		t_army*                army = *i;
 		t_adv_map_point const& position = army->get_position();
 
 		if (position.level != level)
 			continue;
 		if (position.row < point.row || position.row >= end_row || position.column < point.column || position.column >= end_column)
 			continue;
-
 		if (same_team(army->get_owner(), owner) || army->is_graveyard() || army->empty())
 			continue;
 		mark_enemy(army, t_actual_enemy_data_view(), stealth);

@@ -9,6 +9,8 @@ t_recruit_dialog::cancel_clicked(t_button *)	313bb20a90ea	read beside 2002, noth
 t_recruit_dialog::close_dialog()	41e30498de26	Complete's own
 t_recruit_dialog::create_buttons()	ae41ede2188a	equal to 2002 now: rect declared before help
 t_recruit_dialog::create_icons()	5132f74774de	equal to 2002 now: origin declared before help
+t_recruit_dialog::create_text()	8b78c5444fd6	compiled without set_center_vertical and with format_string("%i") at the seven amounts: equal to 2002 in size and calls; both are changes of Complete
+t_recruit_dialog::initialize(t_creature_type, int, const t_material_array &, t_cached_ptr<t_bitmap_group>, int)	f41b2f98ff46	accounted for: -3 twice: 2002 centres by a global pointer or by itself, Complete by m_parent; all else equal
 t_recruit_dialog::maximum_clicked(t_button *)	33f00ed15004	read beside 2002, nothing lost
 t_recruit_dialog::purchase_clicked(t_button *)	4c5cc58a9ff6	read beside 2002, nothing lost
 t_recruit_dialog::set_ability_icons()	94d06d4f3e6d	read beside 2002, nothing lost
@@ -18,5 +20,3 @@ t_recruit_dialog::set_stats()	0de405527887	read beside 2002, nothing lost
 t_recruit_dialog::slider_change(t_scrollbar *, int)	665b0a27cdfc	read beside 2002, nothing lost
 t_recruit_dialog::t_recruit_dialog(t_window *, t_adventure_frame *, t_creature_type, int, const t_material_array &, int)	4e744f695850	Complete's own two forms, both call initialize
 t_recruit_dialog::t_recruit_dialog(t_window *, t_adventure_frame *, t_creature_type, int, const t_material_array &, t_cached_ptr<t_bitmap_group>, int)	6161d8b955ad	Complete's own two forms, both call initialize
-t_recruit_dialog::create_text()	8b78c5444fd6	accounted for, tried: without set_center_vertical and with format_string(%i) at the seven amounts it is equal to 2002 in every distance; both are Complete's changes (add_text with a number is not in the debug map); before: set_center_vertical and add_text with a number are Complete's additions
-t_recruit_dialog::initialize(t_creature_type, int, const t_material_array &, t_cached_ptr<t_bitmap_group>, int)	f41b2f98ff46	accounted for: -3 twice: 2002 centres by a global pointer or by itself, Complete by m_parent; all else equal

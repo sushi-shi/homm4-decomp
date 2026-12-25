@@ -1694,7 +1694,7 @@ bool t_hero::read(std::streambuf& stream)
 	if (version < 20)
 		m_is_imprisoned = false;
 	else
-		m_is_imprisoned = get<char>(stream) != 0;
+		m_is_imprisoned = get<unsigned char>(stream) != 0;
 	if (version < 8)
 		m_was_named_by_map = false;
 	else
@@ -1733,7 +1733,7 @@ bool t_hero::read(std::streambuf& stream)
 	if (version < 22)
 		m_max_experience_flag = false;
 	else
-		m_max_experience_flag = get<char>(stream) != 0;
+		m_max_experience_flag = get<unsigned char>(stream) != 0;
 	if (version < 23)
 	{
 		if (m_biography_id > -1)

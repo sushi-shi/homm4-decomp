@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-t_dialog_tree_of_knowledge::buy_clicked(t_button *)	e3942b1c76ef	2002 has five calls more in the loop: another version
+t_dialog_tree_of_knowledge::buy_clicked(t_button *)	3c6a6ec33e69	compiled with the body of t_hero::add_experience_level (which 2002 lacks) written out in the loop, level, experience, base and result as locals, two branches and then add_experience(result, 0, 0, 0): equal to the debug build in size and calls. The function is of Complete; before: 2002 has five calls more in the loop: another version
 t_dialog_tree_of_knowledge::close_clicked(t_button *)	313bb20a90ea	read beside 2002, no difference
 t_dialog_tree_of_knowledge::close_dialog()	09c7346116ab	read beside 2002, no difference
 t_dialog_tree_of_knowledge::get_gained_experience()	b16769baebdf	read beside 2002, no difference

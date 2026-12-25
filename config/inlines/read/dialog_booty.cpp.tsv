@@ -15,6 +15,6 @@ t_dialog_booty::on_close()	7ddd4f392633	read beside 2002, nothing lost
 t_dialog_booty::restore(t_drag_artifact_source *)	3dcb27349304	read beside 2002, nothing lost
 t_dialog_booty::scroll_left()	2d705208d46e	read beside 2002, nothing lost
 t_dialog_booty::scroll_right()	6148c9db093d	read beside 2002, nothing lost
-t_dialog_booty::t_dialog_booty(t_window *, t_adventure_frame *, t_creature_array &, t_artifact_list &, const std::string &, const std::string &)	994144826c70	2002 had other parameters
+t_dialog_booty::t_dialog_booty(t_window *, t_adventure_frame *, t_creature_array &, t_artifact_list &, const std::string &, const std::string &)	cc7d6502a7de	compiled without the frame, which is of Complete, and with two assertions behind m_dragged (size of the artifacts, creatures not empty): equal to the debug build in size and calls; the assertions put in; before: 2002 had other parameters
 t_dialog_booty::update_artifacts()	460b14f53ca3	read beside 2002, nothing lost
 t_dialog_booty::update_booty_display()	88500844ba69	the frame of 2002 is one dword smaller, as t_artifact is; nothing else differs

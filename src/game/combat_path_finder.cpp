@@ -326,14 +326,14 @@ void t_combat_path_finder::generate_paths()
 	int  wall_cost;
 
 	memset(is_impeded, 0, sizeof(is_impeded));
-	if (!m_ignores_obstacles)
+	if (m_ignores_obstacles)
+		wall_cost = k_step_cost;
+	else
 	{
 		wall_cost = (movement - k_battlefield_edge) / (m_creature->get_footprint_size() + 1);
 		if (wall_cost < k_step_cost)
 			wall_cost = k_step_cost;
 	}
-	else
-		wall_cost = k_step_cost;
 	while (!m_queue.empty())
 	{
 		point = m_queue.top();

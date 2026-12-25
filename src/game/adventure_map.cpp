@@ -3833,7 +3833,10 @@ void t_adventure_map::calculate_ferry_groups() const
 
 					if (is_valid(center) && is_ocean(center))
 						points.push_back(center);
-					for (t_direction direction = t_direction(0); direction < k_direction_count; enum_incr(direction))
+
+					t_direction direction;
+
+					for (direction = t_direction(0); direction < k_direction_count; enum_incr(direction))
 					{
 						t_level_map_point_2d neighbor = center + get_direction_offset(direction);
 
@@ -3885,7 +3888,10 @@ void t_adventure_map::calculate_ferry_groups() const
 				calculate_ferry_groups_add_ferry(i->second, points, tested, group_number, group, ferry_points);
 				i++;
 			}
-			for (t_direction direction = t_direction(0); direction < k_direction_count; enum_incr(direction))
+
+			t_direction direction;
+
+			for (direction = t_direction(0); direction < k_direction_count; enum_incr(direction))
 			{
 				t_level_map_point_2d neighbor = point + get_direction_offset(direction);
 

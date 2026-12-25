@@ -489,15 +489,7 @@ public:
 	{
 		return m_random->get_seed();
 	}
-	t_point_2d<t_rational<int> > get_logical_point(t_screen_point const& point) const
-	{
-		t_point_2d<t_rational<int> > const& ratio = get_view_ratio();
-
-		t_rational<int>                     y(point.y);
-		t_rational<int>                     x(point.x);
-
-		return t_point_2d<t_rational<int> >(x / ratio.x, y / ratio.y);
-	}
+	t_point_2d<t_rational<int> >        get_logical_point(t_screen_point const& point) const;
 	int                                 get_random(int creature_id_1, int creature_id_2, int purpose) const
 	{
 		return (*m_random)(creature_id_1, creature_id_2, purpose);

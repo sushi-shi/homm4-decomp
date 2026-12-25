@@ -8,7 +8,7 @@
 
 #include "va.h"
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 void set_paletted(DDPIXELFORMAT& format)
 {
 	format.dwFlags = DDPF_RGB | DDPF_PALETTEINDEXED8;
@@ -28,7 +28,7 @@ void set_16_bit(DDPIXELFORMAT& format, int red_mask, int green_mask, int blue_ma
 	format.dwRGBBitCount = 16;
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 void set_24_bit(DDPIXELFORMAT& format)
 {
 	format.dwFlags = DDPF_RGB;
@@ -38,7 +38,7 @@ void set_24_bit(DDPIXELFORMAT& format)
 	format.dwBBitMask = 0x0000ff;
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 void set_32_bit(DDPIXELFORMAT& format)
 {
 	format.dwFlags = DDPF_RGB;

@@ -57,7 +57,7 @@ t_main_menu::new_game_clicked(t_button *)	9a66b8dd93e7	compiled without Complete
 t_main_menu::on_size_change(const t_screen_rect &)	0acf5e291286	read whole beside the database, nothing lost
 t_main_menu::options_clicked(t_button *)	58debe5fd160	compiled without Complete's part (network manager, expansions, passwords) and with the session of the debug build: equal; before: the menu opens at the converted rectangle as in 2002; the lines for the expansions are Complete's
 t_main_menu::process_command_line(const t_game_application::t_argument_map &)	51008e26513c	another function in the debug build: the argument "host" calls net_host, else the text of "join" goes to net_join. Written so, it is equal; before: 2002 has two short tests of the arguments, 15 calls; the game for GameSpy is Complete's
-t_main_menu::process_message(t_counted_ptr<t_network_message>)	b2e9dc33abec	read whole beside the database, nothing lost
+t_main_menu::process_message(t_counted_ptr<t_network_message>)	a79d9b8e436a	the types of get and put are now those of the Mac's instances; nothing else changed; before: read whole beside the database, nothing lost
 t_main_menu::quit_clicked(t_button *)	5255b52dbcd2	equal when compiled with set_visible(false) in place of terminate(): a call of the window with one small constant stands there; before: -42 terminate() is Complete's; -6 its two locals in the prologue
 t_main_menu::replay_intro_clicked(t_expansion_version)	86b2d674df7a	compiled with constants for name, text and frame: equal
 t_main_menu::select(int)	5cb11844b450	read whole beside the database, nothing lost

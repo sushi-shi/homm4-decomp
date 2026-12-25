@@ -160,6 +160,10 @@ t_chat_window::~t_chat_window()
 
 // The picture has a place for a button that closes the window too, but the game makes none: only
 // the key closes it.
+//
+// Retail bug: the place from the configuration is not compared with the screen. After a change to a
+// smaller resolution the window can open below the edge, and drag() does not move a window that is
+// not wholly inside.
 VA(0x005c9c50, 0xa5f)
 void t_chat_window::initialize()
 {
@@ -303,7 +307,7 @@ void t_chat_window::left_button_down(t_mouse_event const& event)
 	}
 }
 
-inline void t_chat_window::drag(t_screen_point point)
+void t_chat_window::drag(t_screen_point point)
 {
 	t_screen_point offset = point - m_drag_point;
 	t_screen_rect  rect = get_parent()->to_client(get_screen_rect());
@@ -358,7 +362,7 @@ t_screen_rect t_chat_window::get_layer_rect(std::string const& name) const
 	return layer->get_rect();
 }
 
-inline void t_chat_window::update_text()
+void t_chat_window::update_text()
 {
 	m_output->set_start_at_bottom(true);
 	m_output->set_text(m_processor->get_text());
@@ -409,10 +413,12 @@ void t_chat_processor::add_message(unsigned long player_id, bool is_whisper, std
 	}
 }
 
+// Retail bug: a line from the setup has no flag. If one arrives when the game of the host has just
+// begun, the read throws, and nothing catches it.
 VA(0x005cbc10, 0x18e)
 bool t_chat_processor::process_message(t_counted_ptr<t_network_message> message)
 {
-	int type = get<int>(*message);
+	t_network_message_type type = get<t_network_message_type>(*message);
 
 	if (type == k_message_chat)
 	{

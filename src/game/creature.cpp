@@ -138,6 +138,9 @@ float t_creature::get_offense(bool ranged) const
 	return result;
 }
 
+// Retail bug: a dead hero counts, too, here and in the defense, the speed, the luck and the morale
+// of an army. The windows show these numbers; in a combat the dead hero is missing, and the bonus
+// with it. t_creature_array::get_most_powerful_skill() leaves the dead out.
 VA(0x0063d6e0, 0xa6)
 float t_creature::get_offense(bool ranged, t_creature_array const& army) const
 {

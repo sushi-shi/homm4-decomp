@@ -3,8 +3,8 @@ name	hash	note
 create_effect(t_artifact_effect_type)	f682d5ef72e5	equal to 2002: a loop of the debug build asserts that the table has a function for each effect (62 bytes); without the guard another function of the unit falls
 t_artifact_effect::accept(t_artifact_effect_visitor &)	c75e1cddcd73	equal to 2002
 t_artifact_effect::get_level() const	44f218f2509f	equal to 2002
-t_artifact_effect::read(std::streambuf &)	0d2975fb468b	equal to 2002
-t_artifact_effect::write(std::streambuf &) const	f361df7da966	equal to 2002
+t_artifact_effect::read(std::streambuf &)	2581f8a57fb7	the types of get and put are now those of the Mac's instances; nothing else changed; before: equal to 2002
+t_artifact_effect::write(std::streambuf &) const	15747081ef80	the types of get and put are now those of the Mac's instances; nothing else changed; before: equal to 2002
 t_artifact_effect::~t_artifact_effect()	b4f911769096	equal to 2002
 t_artifact_prop::t_aligned_bonus_base::accept(t_artifact_effect_visitor &)	9c5df459a829	equal to 2002
 t_artifact_prop::t_aligned_bonus_base::read(std::streambuf &)	8cd90fd88b2f	equal to 2002

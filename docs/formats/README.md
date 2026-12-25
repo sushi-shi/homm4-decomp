@@ -105,6 +105,7 @@ Outside the archives:
 | `*.aop` | the campaign editor, `campaign_editor.exe` 0x0042d5e0 | `homm4-map` | | yes |
 | `default.pbg` | the campaign editor, 0x0060d8d0 | `homm4-map` | | yes |
 | `*.h4s`, [saved games](saved-games.md) | `t_adventure_map::read` 0x004d44a0 | `homm4-save` | | yes, for version 58; no file of an older one was there to try |
+| `data/carryover.dat`, [heroes for later campaigns](campaigns.md#datacarryoverdat) | `create_carryover_data` 0x005aa580 | | | |
 
 heroes4.exe does not name the files of the editor.
 

@@ -70,7 +70,7 @@ bool find_match(t_diff_state const& start, int& old_count, int& new_count)
 }
 
 // Retail bug: it reads the byte behind the end before it looks at the size.
-inline int count_equal(t_diff_state const& state)
+int count_equal(t_diff_state const& state)
 {
 	int count = 0;
 

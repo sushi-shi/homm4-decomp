@@ -8,4 +8,4 @@ t_owned_scriptable_adv_object::read_events(std::streambuf &, int)	3eb4a76ff4db	e
 t_owned_scriptable_adv_object::read_events_from_map(std::streambuf &, int)	f54639855e26	equal to 2002
 t_owned_scriptable_adv_object::read_from_map(std::streambuf &, t_progress_handler *, int)	52dca99f303b	put in: set_player_color(t_player_color(color)); equal to 2002
 t_owned_scriptable_adv_object::write(std::streambuf &) const	503804ad77d3	equal to 2002
-t_owned_scriptable_adv_object::write_events(std::streambuf &) const	71b260ad6073	equal to 2002
+t_owned_scriptable_adv_object::write_events(std::streambuf &) const	fa6ef6aa8717	the types of get and put are now those of the Mac's instances; nothing else changed; before: equal to 2002

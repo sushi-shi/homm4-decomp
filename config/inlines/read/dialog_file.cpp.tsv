@@ -2,7 +2,7 @@
 name	hash	note
 get_saved_game_version()	1d63deeac654	Complete's own, not in 2002; read, nothing written out
 operator<(const t_file_dialog_data &, const t_file_dialog_data &)	d039db1f683a	equal to 2002
-read(std::streambuf &, t_saved_game_header &, t_progress_handler *)	e20c8de91219	compiled without the fields from version 48 on and the expansion, the turn duration read as a byte, the version as first member of the header: equal
+read(std::streambuf &, t_saved_game_header &, t_progress_handler *)	73e67ab55d3f	the types of get and put are now those of the Mac's instances; nothing else changed; before: compiled without the fields from version 48 on and the expansion, the turn duration read as a byte, the version as first member of the header: equal
 t_dialog_file::cancel_click(t_button *)	146806225c3a	equal to 2002
 t_dialog_file::create_buttons(t_window *, t_screen_point)	ed8a4aa93322	compiled without the help of the main menu: the same calls but for one: 2002 has a second t_screen_point at the top that nothing uses (Complete: 82 with it), and position and layer farther than 0x80 in the frame (3 bytes a use)
 t_dialog_file::create_title(const std::string &)	8401cee9b439	equal to 2002
@@ -13,4 +13,4 @@ t_dialog_file::read_directory(const std::string &)	34b3582ce8f2	compiled without
 t_dialog_file::t_dialog_file(t_cached_ptr<t_bitmap_group>, t_window *)	e1e70944ede8	equal to 2002
 t_directory_changer::t_directory_changer(const char *, bool *)	91e7d78e96fb	same calls and distances as 2002
 t_directory_changer::~t_directory_changer()	5e6416d20f18	equal to 2002
-write(std::streambuf &, const t_saved_game_header &)	bc45f7537ee4	compiled without the fields from version 48 on and the expansion, the turn duration written as a byte, the version as first member of the header: equal
+write(std::streambuf &, const t_saved_game_header &)	fae01573401d	the types of get and put are now those of the Mac's instances; nothing else changed; before: compiled without the fields from version 48 on and the expansion, the turn duration written as a byte, the version as first member of the header: equal

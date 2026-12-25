@@ -51,6 +51,9 @@ static void copy_bitmaps(t_bitmap_group const& source, t_bitmap_group& result, t
 //          \     /        picture. Where none follows in front, it has the wall of the obstacle below
 //           bottom        that side, down to the last line.
 //
+// What lies flat on the ground is divided, too, although nothing can stand between its parts. See
+// remove_underlays in battlefield_window.cpp for what comes of it.
+//
 // Retail bug: a side goes two pixels to the left or right with each line, whatever the scale is,
 // but here it is less than two on screens smaller than 1280x1024. There the segments part beside
 // the true edge, up to four pixels for each cell of their length, and what lies between may cover

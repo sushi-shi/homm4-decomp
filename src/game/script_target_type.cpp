@@ -18,9 +18,9 @@ bool is_valid(t_script_context context, t_script_stack_target target)
 		{ false, true, true, false }, // town and visitor
 		{ false, true, false, false }, // adv object
 		{ false, false, false, false }, // global
-		{ false, true, false, false }, // visitor 7
-		{ false, true, false, false }, // visitor 8
-		{ false, true, false, false }, // visitor 9
+		{ false, true, false, false }, // seer's hut
+		{ false, true, false, false }, // quest guard
+		{ false, true, false, false }, // quest gate
 		{ false, true, false, false }, // army
 		{ false, true, false, true }, // army and enemy
 		{ false, false, false, false }, // owned object
@@ -46,9 +46,9 @@ bool is_valid(t_script_context context, t_script_hero_target target)
 		{ false, true, true, false, true, true, false, true, true, false }, // town and visitor
 		{ false, true, false, false, true, false, false, true, false, false }, // adv object
 		{ false, false, false, false, false, false, false, false, false, false }, // global
-		{ false, true, false, false, true, false, false, true, false, false }, // visitor 7
-		{ false, true, false, false, true, false, false, true, false, false }, // visitor 8
-		{ false, true, false, false, true, false, false, true, false, false }, // visitor 9
+		{ false, true, false, false, true, false, false, true, false, false }, // seer's hut
+		{ false, true, false, false, true, false, false, true, false, false }, // quest guard
+		{ false, true, false, false, true, false, false, true, false, false }, // quest gate
 		{ false, true, false, false, true, false, false, true, false, false }, // army
 		{ false, true, false, true, true, false, true, true, false, true }, // army and enemy
 		{ false, false, false, false, false, false, false, false, false, false }, // owned object
@@ -74,9 +74,9 @@ bool is_valid(t_script_context context, t_script_army_target target)
 		{ true, true, false }, // town and visitor
 		{ true, false, false }, // adv object
 		{ false, false, false }, // global
-		{ true, false, false }, // visitor 7
-		{ true, false, false }, // visitor 8
-		{ true, false, false }, // visitor 9
+		{ true, false, false }, // seer's hut
+		{ true, false, false }, // quest guard
+		{ true, false, false }, // quest gate
 		{ true, false, false }, // army
 		{ true, false, true }, // army and enemy
 		{ false, false, false }, // owned object
@@ -102,9 +102,9 @@ bool is_valid(t_script_context context, t_script_player_target target)
 		{ true, false, false }, // town and visitor
 		{ false, true, false }, // adv object
 		{ false, true, false }, // global
-		{ false, true, false }, // visitor 7
-		{ false, true, false }, // visitor 8
-		{ false, true, false }, // visitor 9
+		{ false, true, false }, // seer's hut
+		{ false, true, false }, // quest guard
+		{ false, true, false }, // quest gate
 		{ true, false, false }, // army
 		{ true, false, true }, // army and enemy
 		{ true, true, false }, // owned object

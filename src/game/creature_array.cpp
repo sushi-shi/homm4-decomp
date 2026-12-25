@@ -57,7 +57,7 @@ t_creature_array::t_creature_array(t_creature_array* other)
 	other->m_ai_data_cache = new t_ai_army_data_cache;
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 void t_creature_array::move_creatures_from(t_creature_array& other)
 {
 	for (int i = 0; i < k_size; i++)
@@ -236,7 +236,7 @@ bool t_creature_array::empty() const
 	return true;
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 int t_creature_array::get_empty_slot_count() const
 {
 	int result = 0;
@@ -508,6 +508,7 @@ void t_creature_array::learn_spells(t_town const* town)
 		m_stacks[i]->learn_spells(town);
 }
 
+// Retail bug: a dead hero counts for the mixture, too, also in combat.
 VA(0x00640310, 0x9f)
 int t_creature_array::get_morale(t_town_type alignment) const
 {
@@ -607,8 +608,8 @@ bool t_creature_array::read_version(std::streambuf& stream, int version)
 	}
 	if (version >= 1)
 	{
-		m_initial_location.row = get<int>(stream);
-		m_initial_location.column = get<int>(stream);
+		m_initial_location.row = get<long>(stream);
+		m_initial_location.column = get<long>(stream);
 		m_initial_location.level = get<signed char>(stream);
 		m_initial_location.on_bridge = get<unsigned char>(stream) != 0;
 		m_patrol_type = t_patrol_type(get<unsigned char>(stream));
@@ -753,6 +754,9 @@ int t_creature_array::get_experience_value() const
 DATA(0x00aafc60)
 static t_external_string const k_max_level_reached_multiple("max_level_reached_multiple.misc");
 
+// A hero above the limit loses what is too much, and the others get it. That happens only if a map
+// sets such a hero.
+//
 // Evidence: the debug build passes the map, the player and the window to
 // t_hero::add_experience, and calls the same functions in the same order as this source.
 VA(0x00641310, 0x511)
@@ -971,7 +975,7 @@ void t_creature_array::swap_creatures(t_creature_array& other)
 	other.post_change();
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 t_skill_mastery t_creature_array::get_skill(t_skill_type skill, t_hero** hero) const
 {
 	t_skill_mastery result = k_mastery_none;
@@ -1337,7 +1341,7 @@ int t_creature_array::compute_scouting_range() const
 	return result;
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 bool t_creature_array::is_full_army() const
 {
 	for (int i = 0; i < k_size; i++)
@@ -1473,6 +1477,8 @@ bool t_creature_array::is_alive() const
 	return false;
 }
 
+// Retail bug: a dead hero still sees hidden armies. get_stealth_level() and the scouting range
+// leave the dead out.
 VA(0x00642860, 0x36)
 t_skill_mastery t_creature_array::get_anti_stealth_level() const
 {
@@ -1515,7 +1521,7 @@ t_skill_mastery t_creature_array::get_stealth_level() const
 	return result;
 }
 
-// Newer than the debug map, so its place is not known. Folded with
+// Evidence: newer than the debug map, so its place is not known. Folded with
 // t_combat_object_base::can_be_attacked.
 bool t_creature_array::select_on_map()
 {

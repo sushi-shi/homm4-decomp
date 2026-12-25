@@ -36,17 +36,17 @@ static t_external_string const k_text_diplomacy("diplomacy.charmdialog");
 DATA(0x00ab8c70)
 static t_external_string const k_text_charm("charm.charmdialog");
 DATA(0x00ab8c58)
-static t_external_string const k_text_both("charm_and_diplomacy.charmdialog");
+static t_external_string const k_text_charm_and_diplomacy("charm_and_diplomacy.charmdialog");
 DATA(0x00ab8c40)
-static t_external_string const k_help_diplomacy("diplomacy_help.misc");
+static t_external_string const k_text_diplomacy_help("diplomacy_help.misc");
 DATA(0x00ab8c28)
-static t_external_string const k_help_buy("diplomacy_button_help.misc");
+static t_external_string const k_text_diplomacy_button_help("diplomacy_button_help.misc");
 DATA(0x00ab8c10)
-static t_external_string const k_help_buy_both("diplomacy_and_charm_help.misc");
+static t_external_string const k_text_diplomacy_and_charm_help("diplomacy_and_charm_help.misc");
 DATA(0x00ab8bf8)
-static t_external_string const k_help_ok_charm_only("charm_but_not_diplomacy.misc");
+static t_external_string const k_text_charm_but_not_diplomacy("charm_but_not_diplomacy.misc");
 DATA(0x00ab8be0)
-static t_external_string const k_help_close("close_help.misc");
+static t_external_string const k_text_close_help("close_help.misc");
 
 VA(0x00699960, 0xb0a)
 t_dialog_charm::t_dialog_charm(t_creature_array const& diplomacy_creatures, t_creature_array const& charmed_creatures,
@@ -118,7 +118,7 @@ t_dialog_charm::t_dialog_charm(t_creature_array const& diplomacy_creatures, t_cr
 	button = new t_button(k_close_button.get(), rect.top_left(), background, "");
 	handler = bound_handler(*this, &t_dialog_charm::close_clicked);
 	button->set_click_handler(handler);
-	button->set_help_balloon_text(k_help_close);
+	button->set_help_balloon_text(k_text_close_help);
 	button->add_hotkey(t_key_event(k_key_escape));
 }
 
@@ -145,7 +145,7 @@ void t_dialog_charm::set_primary_text(t_window* parent, t_screen_point const& or
 	else if (diplomacy_creatures.empty())
 		text = k_text_charm;
 	else
-		text = k_text_both;
+		text = k_text_charm_and_diplomacy;
 	text = replace_keywords(text, m_diplomacy_cost, k_gold);
 
 	rect = m_bitmaps->find("text")->get_rect() - origin;
@@ -190,7 +190,7 @@ void t_dialog_charm::set_diplomacy(t_window* parent, t_screen_point const& origi
 	t_text_window*         text_window;
 	t_button*              button;
 
-	help = k_help_diplomacy;
+	help = k_text_diplomacy_help;
 	help = replace_keywords(help, m_diplomacy_cost, k_gold);
 	layer = m_bitmaps->find("gold_background");
 	window = new t_bitmap_layer_window(layer, -origin, parent);
@@ -214,15 +214,15 @@ void t_dialog_charm::set_diplomacy(t_window* parent, t_screen_point const& origi
 	button->set_click_handler(handler);
 	button->add_hotkey(t_key_event(k_hotkey_buy.c_str()[0]));
 	if (has_charm)
-		button->set_help_balloon_text(k_help_buy_both);
+		button->set_help_balloon_text(k_text_diplomacy_and_charm_help);
 	else
-		button->set_help_balloon_text(k_help_buy);
+		button->set_help_balloon_text(k_text_diplomacy_button_help);
 	if (funds < m_diplomacy_cost)
 		button->enable(false);
 }
 
 DATA(0x00ab8bc8)
-static t_external_string const k_help_ok("charm_help.misc");
+static t_external_string const k_text_charm_help("charm_help.misc");
 
 VA(0x0069b400, 0x420)
 void t_dialog_charm::set_charm(t_window* parent, t_screen_point const& origin, t_creature_array const& creatures,
@@ -244,9 +244,9 @@ void t_dialog_charm::set_charm(t_window* parent, t_screen_point const& origin, t
 	handler = bound_handler(*this, &t_dialog_charm::ok_clicked);
 	button->set_click_handler(handler);
 	if (has_diplomacy)
-		button->set_help_balloon_text(k_help_ok_charm_only);
+		button->set_help_balloon_text(k_text_charm_but_not_diplomacy);
 	else
-		button->set_help_balloon_text(k_help_ok);
+		button->set_help_balloon_text(k_text_charm_help);
 	button->add_hotkey(t_key_event(k_key_enter));
 }
 

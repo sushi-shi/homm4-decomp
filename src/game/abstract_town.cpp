@@ -30,7 +30,7 @@ namespace
 {
 bool read_old_built_in_event(std::streambuf& stream, int script_version, t_ownable_built_in_event& event)
 {
-	if (!get<bool>(stream))
+	if (!get<unsigned char>(stream))
 		return true;
 
 	t_counted_ptr<t_abstract_script_action> script = t_abstract_script_action::reconstruct(stream, script_version);

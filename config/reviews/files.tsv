@@ -59,6 +59,8 @@ src/game/adv_actor_model.cpp	15	0
 include/game/adv_actor_model.h	2	0	
 src/game/adv_actor_model_cache.cpp	15	0	
 include/game/adv_actor_model_cache.h	0	0	
+include/game/adventure_ai.h	4	0	
+src/game/adventure_ai.cpp	162	13	do_turn has a flagged block. Small differences from the debug build stay in get_product_value, consider_town_caravans, process_guarding_army, execute_best_purchase and calculate_threat
 
 # 2: adventure_frame to attackable_obstacle
 include/game/adventure_frame_listener.h	1	0	-

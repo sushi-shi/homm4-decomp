@@ -834,6 +834,7 @@ void t_combat_creature::set_animation(t_combat_actor_action_id action, t_directi
 
 	if (action == k_combat_actor_action_wait)
 	{
+		assert(!message.is_displayable());
 		set_wait_animation();
 		return;
 	}
@@ -1193,6 +1194,7 @@ int t_combat_creature::get_damage(t_attackable_object const& target, bool ranged
 	int                      low = get_damage_low();
 	int                      high = get_damage_high();
 	int                      damage = 0;
+	int                      i;
 	int                      target_id = 0;
 	t_combat_creature const* creature = dynamic_cast<t_combat_creature const*>(&target);
 
@@ -1200,12 +1202,12 @@ int t_combat_creature::get_damage(t_attackable_object const& target, bool ranged
 		target_id = creature->m_creature_id;
 	if (m_number < k_max_damage_rolls)
 	{
-		for (int i = 0; i < m_number; i++)
+		for (i = 0; i < m_number; i++)
 			damage += get_battlefield().get_random()(low, high, target_id, get_creature_id(), k_combat_random_damage);
 	}
 	else
 	{
-		for (int i = 0; i < k_max_damage_rolls; i++)
+		for (i = 0; i < k_max_damage_rolls; i++)
 			damage += get_battlefield().get_random()(low, high, target_id, get_creature_id(), k_combat_random_damage);
 		damage = damage * m_number / k_max_damage_rolls;
 	}
@@ -2864,8 +2866,9 @@ void t_combat_creature::check_blocking()
 		return;
 	if (m_block_chance <= 0)
 		return;
-	if (get_battlefield().get_random()(100, get_creature_id(), 0, k_combat_random_block) < m_block_chance)
-		m_is_blocking = true;
+	if (get_battlefield().get_random()(100, get_creature_id(), 0, k_combat_random_block) >= m_block_chance)
+		return;
+	m_is_blocking = true;
 }
 
 VA(0x005f3fa0, 0x20)
@@ -3080,6 +3083,7 @@ void t_combat_creature::show_resurrection(t_combat_action_message const& message
 	t_counted_ptr<t_play_combat_animation> animation;
 	t_handler_1<t_combat_creature&>        handler;
 
+	assert(get_current_action() == k_combat_actor_action_die);
 	handler = bound_handler(m_battlefield, &t_battlefield::end_animation);
 	animation = new t_play_combat_animation(*this, get_current_direction(), k_combat_actor_action_die, true);
 	animation->set_end_handler(handler);
@@ -3378,22 +3382,29 @@ void t_combat_creature::preload_flinch(t_combat_creature const& attacker)
 VA(0x005f62e0, 0x19b)
 static t_combat_actor_action_id get_action(t_combat_creature const& attacker, t_combat_creature const& target, t_direction& direction)
 {
+	t_combat_actor_action_id action;
+
 	if (target.get_new_damage() >= target.get_total_hits(false, k_spell_none))
 	{
 		direction = get_direction(target, attacker);
-		return k_combat_actor_action_die;
+		action = k_combat_actor_action_die;
 	}
-	if (target.is_blocking_attack())
+	else if (target.is_blocking_attack())
 	{
 		direction = get_direction(target, attacker);
 		if (target.has_action(k_combat_actor_action_block, direction))
-			return k_combat_actor_action_block;
-		return k_combat_actor_action_flinch;
+			action = k_combat_actor_action_block;
+		else
+			action = k_combat_actor_action_flinch;
 	}
-	if (target.get_new_damage() == 0 && target.robe_blocked_damage())
-		return k_combat_actor_action_wait;
-	direction = target.get_current_direction();
-	return k_combat_actor_action_flinch;
+	else if (target.get_new_damage() == 0 && target.robe_blocked_damage())
+		action = k_combat_actor_action_wait;
+	else
+	{
+		direction = target.get_current_direction();
+		action = k_combat_actor_action_flinch;
+	}
+	return action;
 }
 
 VA(0x005f6480, 0x59)
@@ -3932,7 +3943,9 @@ int t_combat_creature::get_damage_done_limit(bool ranged) const
 
 			int hits = creature->get_total_hits(false, k_spell_none);
 
-			hits = hits * 100 / adjust_attack_damage(100, *creature, ranged, get_combat_movement(), k_wall_bonus_none);
+			int damage = adjust_attack_damage(100, *creature, ranged, get_combat_movement(), k_wall_bonus_none);
+
+			hits = hits * 100 / damage;
 			if (is_first || m_ai_data->damage_done_limits[ranged] < hits)
 				m_ai_data->damage_done_limits[ranged] = hits;
 			is_first = false;

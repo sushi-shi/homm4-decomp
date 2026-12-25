@@ -69,7 +69,7 @@ void t_adv_sphinx::visit(t_hero* hero)
 // Retail bug: the count does not have this sphinx in it yet, so a hero's first sphinx is worth nothing to the computer,
 // and each later one 500 too little.
 VA(0x0046e4a0, 0x85)
-float t_adv_sphinx::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_adv_sphinx::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	float value = 0;
 	int   i;

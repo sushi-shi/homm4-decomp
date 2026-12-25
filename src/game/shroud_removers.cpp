@@ -54,7 +54,7 @@ bool t_shroud_remover::write(std::streambuf& stream) const
 }
 
 VA(0x00842120, 0x56)
-float t_shroud_remover::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_shroud_remover::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	if (m_visited.test(army.get_owner()->get_team()))
 		return 0;

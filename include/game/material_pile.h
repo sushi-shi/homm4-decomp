@@ -18,7 +18,7 @@ public:
 
 	virtual void  activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
 	                               t_adventure_frame* frame);
-	virtual float ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const;
+	virtual float ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const;
 	virtual bool  read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version);
 	virtual void  right_click(t_mouse_event const& event, t_adventure_frame* frame);
 	virtual bool  write(std::streambuf& stream) const;

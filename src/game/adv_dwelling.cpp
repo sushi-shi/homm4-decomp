@@ -589,7 +589,7 @@ void t_adv_dwelling::place(t_adventure_map& map, t_adv_map_point const& point)
 }
 
 VA(0x0043ed90, 0x288)
-float t_adv_dwelling::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_adv_dwelling::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	t_player* player = army.get_owner();
 

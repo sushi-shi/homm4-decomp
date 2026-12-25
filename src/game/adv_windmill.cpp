@@ -209,7 +209,7 @@ bool t_adv_windmill::write(std::streambuf& stream) const
 }
 
 VA(0x00478b40, 0x69)
-float t_adv_windmill::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_adv_windmill::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	t_player* player = army.get_owner();
 

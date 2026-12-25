@@ -207,7 +207,7 @@ bool t_adv_treasure_chest::write(std::streambuf& stream) const
 }
 
 VA(0x00475850, 0x40)
-float t_adv_treasure_chest::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_adv_treasure_chest::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	t_player* player = army.get_owner();
 	float     gold_value = player->get_material_value(k_gold) * 1350.0f;

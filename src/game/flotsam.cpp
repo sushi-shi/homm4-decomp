@@ -83,7 +83,7 @@ bool t_flotsam::write(std::streambuf& stream) const
 }
 
 VA(0x0071b650, 0x2e)
-float t_flotsam::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_flotsam::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	t_player*                player = army.get_owner();
 	t_material_values const& values = player->get_material_values();

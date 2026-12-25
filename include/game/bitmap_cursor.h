@@ -2,13 +2,14 @@
 #ifndef BITMAP_CURSOR_H
 #define BITMAP_CURSOR_H
 
-#include "bitmap_group.h"
-#include "bitmap_group_window.h"
 #include "cached_ptr.h"
 #include "counted_ptr.h"
 #include "mouse_window.h"
 
 #include <string>
+
+class t_bitmap_group;
+class t_bitmap_group_window;
 
 struct t_bitmap_cursor
 {

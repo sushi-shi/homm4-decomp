@@ -39,6 +39,7 @@
 #include "adventure_path.h"
 #include "adventure_path_finder.h"
 #include "army.h"
+#include "artifact_prop.h"
 #include "artifact_properties.h"
 #include "caravan.h"
 #include "caravan_memory_cache.h"

@@ -20,6 +20,7 @@
 #include "ai_value.h"
 #include "adventure_tile.h"
 #include "army.h"
+#include "artifact_prop.h"
 #include "artifact_properties.h"
 #include "automatic_spells.h"
 #include "basic_dialog.h"

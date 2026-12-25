@@ -20,7 +20,7 @@
 #include "animation.h"
 #include "animation_cache.h"
 #include "artifact.h"
-#include "artifact_effect.h"
+#include "artifact_prop.h"
 #include "artifact_properties.h"
 #include "attack.h"
 #include "attack_angle.h"

@@ -78,12 +78,12 @@ t_mouse_window* t_combat_spell_single_target::mouse_move(t_screen_point const& p
 
 	m_battlefield.select_target(creature);
 	cursor = m_battlefield.get_blocked_cursor();
-	if (creature != 0)
-	{
-		if (can_cast_on(creature, &help_text))
-			return get_spell_cursor();
+	if (creature == 0)
+		return cursor;
+	if (can_cast_on(creature, &help_text))
+		cursor = get_spell_cursor();
+	else
 		cursor = m_battlefield.get_spell_cannot_cast_cursor();
-	}
 	return cursor;
 }
 
@@ -151,9 +151,9 @@ VA(0x00614da0, 0x2ea)
 t_combat_spell::t_action_list t_combat_spell_single_target::generate_combat_ai_action_list(t_combat_ai& ai)
 {
 	t_action_list                    list;
+	t_battlefield&                   battlefield = m_battlefield;
 	t_combat_creature_list::iterator creature;
 	t_combat_creature_list::iterator end;
-	t_battlefield&                   battlefield = m_battlefield;
 
 	m_caster = &ai.get_actor();
 	end = battlefield.creatures_end();
@@ -356,6 +356,7 @@ VA(0x006156e0, 0x34a)
 double t_spell_anti_magic::ai_weight(t_combat_creature const& target) const
 {
 	t_spell_list::const_iterator spell;
+	t_spell_list::const_iterator unused_end; // Dead in retail (never used)
 	t_spell_list const&          active_spells = target.get_active_spells();
 	t_spell_list                 spells;
 	t_battlefield&               battlefield = m_battlefield;
@@ -377,10 +378,9 @@ double t_spell_anti_magic::ai_weight(t_combat_creature const& target) const
 	}
 	// Retail bug: the spells that end are in the list `spells`, but the value of all active ones is taken.
 	t_battlefield& spell_battlefield = m_battlefield;
-	double         factor = get_friendly_weighing_factor(spell_battlefield, m_caster->get_controller());
-	double value = get_cancel_value(m_battlefield, target, target.get_active_spells());
 
-	return value + get_spell_protection(target) * factor;
+	return get_cancel_value(m_battlefield, target, active_spells)
+	       + get_spell_protection(target) * get_friendly_weighing_factor(spell_battlefield, m_caster->get_controller());
 }
 
 double t_spell_anti_magic::get_cancel_weight(t_combat_creature const& target) const
@@ -2469,9 +2469,8 @@ double get_poison_value(t_combat_creature const& target, int poison)
 	t_ai_combat_data_cache& cache = battlefield.get_data_cache();
 	int                     turns = cache.get_approximate_lifespan(target);
 	int                     battle_length = cache.get_approximate_battle_length();
-	bool                    defender = battlefield.get_acting_creature()->get_controller();
 
-	if (!cache.spellcasting_is_worthwhile(defender))
+	if (!spellcasting_is_worthwhile(battlefield, battlefield.get_acting_creature()->get_controller()))
 		return 0.0;
 	if (turns > battle_length)
 		turns = battle_length;
@@ -2603,10 +2602,13 @@ double t_spell_precision::get_value(t_combat_creature const& target, t_abstract_
 
 		int effect = creature.get_range_effect(target.get_edge_distance(*enemy), result == k_ranged_result_obscured);
 
-		if (!is_first && effect >= best_effect)
+		if (is_first || effect < best_effect)
+		{
+			is_first = false;
+			best_effect = effect;
+		}
+		else
 			continue;
-		is_first = false;
-		best_effect = effect;
 		if (best_effect == 1)
 			break;
 	}
@@ -3083,13 +3085,13 @@ int get_spell_cost_per_turn(t_combat_creature const& creature)
 
 	for (t_spell spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 	{
-		if (creature.can_cast(spell))
-		{
-			int spell_cost = creature.get_spell_cost(spell);
+		if (!creature.can_cast(spell))
+			continue;
 
-			if (cost < spell_cost)
-				cost = spell_cost;
-		}
+		int spell_cost = creature.get_spell_cost(spell);
+
+		if (cost < spell_cost)
+			cost = spell_cost;
 	}
 	return cost;
 }
@@ -3736,11 +3738,11 @@ VA(0x0061fa90, 0xed)
 static double get_enemy_alignment_ratio(t_battlefield& battlefield, bool defender, t_town_type alignment)
 {
 	t_combat_creature_list::iterator iterator = battlefield.creatures_begin();
+	t_combat_creature_list::iterator end = battlefield.creatures_end();
 	double                           total = 0.0;
 	double                           matching = 0.0;
-	t_combat_creature_list::iterator end = battlefield.creatures_end();
 
-	for (; iterator != end; iterator++)
+	for (; iterator != end; ++iterator)
 	{
 		t_combat_creature* creature = *iterator;
 
@@ -3749,11 +3751,12 @@ static double get_enemy_alignment_ratio(t_battlefield& battlefield, bool defende
 		if (creature->belongs_to_defender() == defender)
 			continue;
 
-		double value = creature->get_total_hits(false, k_spell_none) * creature->get_ai_value_per_hit();
+		double value = creature->get_ai_value_per_hit() * creature->get_total_hits(false, k_spell_none);
 
 		total += value;
-		if (creature->get_alignment() == alignment)
-			matching += value;
+		if (creature->get_alignment() != alignment)
+			continue;
+		matching += value;
 	}
 	if (total > 0.0)
 		return matching / total;

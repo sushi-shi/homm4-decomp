@@ -1,41 +1,41 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-t_abstract_tile::get_road_transition(int) const	ddf565ff31aa	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
-t_abstract_tile::get_road_transition_count() const	da1532ad51b0	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
-t_abstract_tile::get_road_transition_vector() const	f47892a2efb3	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
-t_abstract_tile::get_road_type() const	f83481afacbf	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
-t_abstract_tile::get_rock_terrain_type() const	d2551a1a329b	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
-t_abstract_tile::get_terrain() const	51e2a4e4023b	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
-t_abstract_tile::get_terrain_subtype() const	7949e1eef561	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
-t_abstract_tile::get_terrain_transition(int) const	9f028f37d8d0	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
-t_abstract_tile::get_terrain_transition_count() const	2f5a3d03520a	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
-t_abstract_tile::get_terrain_transition_vector() const	dbea46b4d2ab	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
-t_abstract_tile::has_rock_terrain_transition() const	215e6205db9c	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
-t_abstract_tile::set_road_type(t_road_type)	9a58aa03dbe8	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
-t_abstract_tile::set_rock_terrain_transition(bool)	8b2abdfb41a3	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
-t_abstract_tile::set_rock_terrain_type(t_rock_terrain_type)	36910de7e3a1	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
-t_abstract_tile::set_terrain(t_terrain_type)	a309dc667a29	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
-t_abstract_tile::set_terrain_subtype(int)	f5af170c3f47	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
-t_abstract_tile::swap_transition_vectors(std::vector<t_terrain_transition> &, std::vector<t_road_transition> &)	d05b44b6b240	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
-t_abstract_tile::t_abstract_tile()	1c3cf6ca30ed	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
-t_abstract_tile::~t_abstract_tile()	b4f911769096	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
-t_abstract_tile_vertex::get_height() const	39728f1b943b	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
-t_abstract_tile_vertex::get_light() const	6bce311539db	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
-t_abstract_tile_vertex::set_height(int)	ec27d097669e	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
-t_abstract_tile_vertex::set_light(int)	ce1e68b82002	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
-t_abstract_tile_vertex::t_abstract_tile_vertex()	764f0e6a8171	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
-t_abstract_tile_vertex::~t_abstract_tile_vertex()	b4f911769096	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
-t_road_transition::get_id() const	beaffe81267c	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
-t_road_transition::get_mask_set() const	f844e70590a5	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
-t_road_transition::get_road_type() const	af98db441279	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
-t_road_transition::set_id(unsigned int)	e56ee304a314	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
-t_road_transition::set_mask_set(unsigned int)	5bfb2ed7e463	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
-t_road_transition::set_road_type(t_road_type)	674865874e58	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
-t_terrain_transition::get_id() const	8b04df5cd8be	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
-t_terrain_transition::get_mask_set() const	44840cc9ce3e	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
-t_terrain_transition::get_terrain() const	f16b792d1eb1	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
-t_terrain_transition::get_terrain_subtype() const	47a50353a8fb	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
-t_terrain_transition::set_id(unsigned int)	25e31d8cf3e2	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
-t_terrain_transition::set_mask_set(unsigned int)	f27c681e22e9	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
-t_terrain_transition::set_terrain(t_terrain_type)	5a471a8473e1	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
-t_terrain_transition::set_terrain_subtype(int)	8f58b09a4382	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
+t_abstract_tile::get_road_transition(int) const	ddf565ff31aa	read, read_terrain_type and the asserts as in 2002
+t_abstract_tile::get_road_transition_count() const	da1532ad51b0	read, read_terrain_type and the asserts as in 2002
+t_abstract_tile::get_road_transition_vector() const	f47892a2efb3	read, read_terrain_type and the asserts as in 2002
+t_abstract_tile::get_road_type() const	f83481afacbf	read, read_terrain_type and the asserts as in 2002
+t_abstract_tile::get_rock_terrain_type() const	d2551a1a329b	read, read_terrain_type and the asserts as in 2002
+t_abstract_tile::get_terrain() const	51e2a4e4023b	read, read_terrain_type and the asserts as in 2002
+t_abstract_tile::get_terrain_subtype() const	7949e1eef561	read, read_terrain_type and the asserts as in 2002
+t_abstract_tile::get_terrain_transition(int) const	9f028f37d8d0	read, read_terrain_type and the asserts as in 2002
+t_abstract_tile::get_terrain_transition_count() const	2f5a3d03520a	read, read_terrain_type and the asserts as in 2002
+t_abstract_tile::get_terrain_transition_vector() const	dbea46b4d2ab	read, read_terrain_type and the asserts as in 2002
+t_abstract_tile::has_rock_terrain_transition() const	215e6205db9c	read, read_terrain_type and the asserts as in 2002
+t_abstract_tile::set_road_type(t_road_type)	9a58aa03dbe8	read, read_terrain_type and the asserts as in 2002
+t_abstract_tile::set_rock_terrain_transition(bool)	8b2abdfb41a3	read, read_terrain_type and the asserts as in 2002
+t_abstract_tile::set_rock_terrain_type(t_rock_terrain_type)	36910de7e3a1	read, read_terrain_type and the asserts as in 2002
+t_abstract_tile::set_terrain(t_terrain_type)	a309dc667a29	read, read_terrain_type and the asserts as in 2002
+t_abstract_tile::set_terrain_subtype(int)	f5af170c3f47	read, read_terrain_type and the asserts as in 2002
+t_abstract_tile::swap_transition_vectors(std::vector<t_terrain_transition> &, std::vector<t_road_transition> &)	d05b44b6b240	read, read_terrain_type and the asserts as in 2002
+t_abstract_tile::t_abstract_tile()	1c3cf6ca30ed	read, read_terrain_type and the asserts as in 2002
+t_abstract_tile::~t_abstract_tile()	b4f911769096	read, read_terrain_type and the asserts as in 2002
+t_abstract_tile_vertex::get_height() const	39728f1b943b	read, read_terrain_type and the asserts as in 2002
+t_abstract_tile_vertex::get_light() const	6bce311539db	read, read_terrain_type and the asserts as in 2002
+t_abstract_tile_vertex::set_height(int)	ec27d097669e	read, read_terrain_type and the asserts as in 2002
+t_abstract_tile_vertex::set_light(int)	ce1e68b82002	read, read_terrain_type and the asserts as in 2002
+t_abstract_tile_vertex::t_abstract_tile_vertex()	764f0e6a8171	read, read_terrain_type and the asserts as in 2002
+t_abstract_tile_vertex::~t_abstract_tile_vertex()	b4f911769096	read, read_terrain_type and the asserts as in 2002
+t_road_transition::get_id() const	beaffe81267c	read, read_terrain_type and the asserts as in 2002
+t_road_transition::get_mask_set() const	f844e70590a5	read, read_terrain_type and the asserts as in 2002
+t_road_transition::get_road_type() const	af98db441279	read, read_terrain_type and the asserts as in 2002
+t_road_transition::set_id(unsigned int)	e56ee304a314	read, read_terrain_type and the asserts as in 2002
+t_road_transition::set_mask_set(unsigned int)	5bfb2ed7e463	read, read_terrain_type and the asserts as in 2002
+t_road_transition::set_road_type(t_road_type)	674865874e58	read, read_terrain_type and the asserts as in 2002
+t_terrain_transition::get_id() const	8b04df5cd8be	read, read_terrain_type and the asserts as in 2002
+t_terrain_transition::get_mask_set() const	44840cc9ce3e	read, read_terrain_type and the asserts as in 2002
+t_terrain_transition::get_terrain() const	f16b792d1eb1	read, read_terrain_type and the asserts as in 2002
+t_terrain_transition::get_terrain_subtype() const	47a50353a8fb	read, read_terrain_type and the asserts as in 2002
+t_terrain_transition::set_id(unsigned int)	25e31d8cf3e2	read, read_terrain_type and the asserts as in 2002
+t_terrain_transition::set_mask_set(unsigned int)	f27c681e22e9	read, read_terrain_type and the asserts as in 2002
+t_terrain_transition::set_terrain(t_terrain_type)	5a471a8473e1	read, read_terrain_type and the asserts as in 2002
+t_terrain_transition::set_terrain_subtype(int)	8f58b09a4382	read, read_terrain_type and the asserts as in 2002

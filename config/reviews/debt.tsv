@@ -474,18 +474,13 @@ bare number:in code	src/game/combat_creature.cpp	*turn_movement* 100*	At least o
 bare number:in code	src/game/combat_header_table.cpp	*m_*	The clock has two times twelve hours, and the minutes have two digits.
 bare number:in code	src/game/combat_model_window.cpp	m_repeat_count = *	The comment in the line above names the seconds.
 bare number:in code	src/game/combat_model_window.cpp	set(get_combat_actor_model(type, m_scale), 3);	How many creatures the window shows.
-bare number:in code	src/game/combat_obstacle_placer.cpp	chance = 20;	Of the 1000 of the roll in examine.
-bare number:in code	src/game/combat_obstacle_placer.cpp	data.chance = 200;	Of the 1000 of the roll in examine.
-bare number:in code	src/game/combat_obstacle_placer.cpp	cut_path(*[47]);	The width of the path, in cells.
 bare number:in code	src/game/combat_obstacle_placer.cpp	int *result = 5;	The weight of a place that has nothing beside it.
 bare number:in code	src/game/combat_obstacle_placer.cpp	int *terrain_weight = 100;	A percentage.
 bare number:in code	src/game/combat_obstacle_placer.cpp	int distance = (size.row + size.column - 2) / 3;	Two thirds of the mean side.
-bare number:in code	src/game/combat_path_finder_base.cpp	first.move_cost = 100;	The cost of a step on ordinary ground.
 bare number:in code	src/game/combat_spell*	*cost * 10*	Ten points of damage for each spell point.
 bare number:in code	src/game/combat_spell_single_target.cpp	int *new_damage = damage * 3 / 2;	Half as much again.
 bare number:in code	src/game/combat_terrain_map.cpp	if (movement > [24]00)	Only where the half or the quarter in the next line is dearer than a step of 100.
 bare number:in code	src/game/combat_terrain_map.cpp	*.cost*	The cost of a step, where 100 is that on ordinary ground.
-bare number:in code	src/game/combat_user_action.cpp	if (square >= 25)	The square of five pixels.
 bare number:in code	src/game/combat_window.cpp	*high* 255*	The greatest height that a vertex can store.
 bare number:in code	src/game/fire_ring.cpp	radius = 24;	In sixteenths of a cell.
 bare number:in code	src/game/fire_ring.cpp	*distance *	In sixteenths of a cell.

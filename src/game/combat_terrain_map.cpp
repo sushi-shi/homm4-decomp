@@ -1,4 +1,3 @@
-// The terrain of the battlefield as the search for a path sees it.
 #include "precompiled.h"
 #include "combat_terrain_map.h"
 
@@ -233,6 +232,7 @@ void t_terrain_bit_cost_array::compute(t_combat_creature const& creature)
 	if (hero != 0)
 		pathfinding = hero->get_skill(k_skill_pathfinding);
 	movement = creature.get_combat_movement();
+	// Half of a turn, but never less than a step on good ground.
 	if (movement > 200)
 		push_back(t_terrain_bit_cost(k_terrain_bit_quicksand, movement >> 1));
 	if (movement > 400)

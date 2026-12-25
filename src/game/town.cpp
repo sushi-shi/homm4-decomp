@@ -1023,6 +1023,7 @@ bool t_town::adjust_population(int dwelling, int amount)
 
 // Returns how many creatures have been bought. A gold_cost of less than 0 stands
 // for the usual cost.
+//
 // Evidence: the debug build has traits.dwelling in a local of its own and the assertion behind
 // the test of the alignment. Its place and length are proven, its words and the name of the
 // local are ours.

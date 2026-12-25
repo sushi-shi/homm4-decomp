@@ -14,9 +14,9 @@
 //   offset 1                  .   .   # | #   #   #   # | #   .   .
 //   offset 2                      .   . | #   #   #   # | #   #   .   .
 //
-// Evidence: the debug build completes t_owned_ptr<t_impl> before the array of points in t_tile_info.
-// So that class is not defined in front of m_impl. That both nested classes stand behind
-// t_metatile_map is chosen, not proven.
+// Evidence: the debug build completes t_owned_ptr<t_impl> before the array of points in
+// t_tile_info. So that class is not defined in front of m_impl. That both nested classes stand
+// behind t_metatile_map is chosen, not proven.
 #ifndef METATILE_MAP_H
 #define METATILE_MAP_H
 

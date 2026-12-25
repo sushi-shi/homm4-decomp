@@ -565,8 +565,8 @@ t_adventure_map::t_adventure_map(int size, int level_count, int terrain_random_s
 	initialize(size, level_count, terrain_random_seed, difficulty, turn_duration, expansion);
 }
 
-// Evidence: the debug build has no loop over the players, and other members; it takes the next number
-// at the end of the body.
+// Evidence: the debug build has no loop over the players, and other members; it takes the next
+// number at the end of the body.
 VA(0x004cd610, 0x7f6)
 t_adventure_map::~t_adventure_map()
 {
@@ -582,8 +582,8 @@ t_adventure_map::~t_adventure_map()
 		(*i)->clear_map();
 }
 
-// Evidence: the debug build does not have the caches of the caravans and the members behind the counts
-// of the spells; it sets one more in front of them.
+// Evidence: the debug build does not have the caches of the caravans and the members behind the
+// counts of the spells; it sets one more in front of them.
 VA(0x004cde10, 0x12f)
 void t_adventure_map::initialize()
 {

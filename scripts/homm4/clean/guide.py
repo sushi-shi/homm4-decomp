@@ -77,6 +77,9 @@ notice:
 ```sh
 grep -rn "Retail bug:" src include
 ```
+
+The branch of the decompilation has a program that writes [small maps](https://github.com/sushi-shi/homm4-decomp/blob/decomp-complete-3.0/docs/tooling/error-maps.md)
+on which some of these errors show themselves on the first or second day.
 """, leave=("Where it comes from",)),
     "docs/computer-players.md": Page("docs/research/computer-players.md", "", drop=("The number at the end is the",)),
     "docs/quick-combat.md": Page("docs/research/quick-combat.md", "", columns=("Function",),

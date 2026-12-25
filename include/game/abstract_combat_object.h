@@ -118,7 +118,7 @@ public:
 	{
 		return m_alpha;
 	}
-	t_list::iterator get_list_position() const
+	t_list::iterator get_list_position()
 	{
 		return m_list_position;
 	}

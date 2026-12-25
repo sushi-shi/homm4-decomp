@@ -99,7 +99,7 @@
 
 extern t_external_string const k_text_computer_player;
 
-void set_alignment(t_player_setup const& setup, t_player& player, t_map_header const& header);
+static void set_alignment(t_player_setup const& setup, t_player& player, t_map_header const& header);
 
 inline int square(int const& value)
 {
@@ -993,7 +993,7 @@ bool t_adventure_map::set_players(t_map_header const& header, t_player_setup con
 }
 
 VA(0x004cf9a0, 0xe4)
-void set_alignment(t_player_setup const& setup, t_player& player, t_map_header const& header)
+static void set_alignment(t_player_setup const& setup, t_player& player, t_map_header const& header)
 {
 	if (setup.alignment != k_town_none)
 	{

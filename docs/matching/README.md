@@ -537,6 +537,23 @@ of a template, first ask where its members are defined.
   `draw_moat`.
 - **An inline function among the instances at the end of a unit**, far behind its first user, is a template: VC6 does not show the
   arguments of a function template in the name. `greatest_common_divisor` is one.
+- **A member of a class template that stands a round or two too late with us** was asked for by ordinary code in the original, and
+  with us only by other templates. Look for a class that is no template and uses it inline. In `adventure_ai` the constructor of
+  `basic_ostream`, `_Init` and `setg` of `basic_streambuf` stand early because the unit includes `<strstream>`.
+- **A list, map or vector of a header that comes too early with us**: a header of ours includes the other, where the original only
+  declares its class and the sources include it. `creature_array.h` and `town.h` do not include the two caches of the computer
+  player; the sources that use them do.
+- **The first includes of a source** are the headers of all classes that it implements: `adventure_ai.cpp` begins with
+  `adventure_ai.h`, `ai_army_builder.h` and `creature_purchaser.h`.
+- **Members of a class template that stand a round too early** are defined outside of the class in the original. This compiler takes no
+  `typename t_base::t_name` in the result of such a function; a typedef in the class itself works (`t_overlay_adv_object_image_base`).
+- **Two instances with equal bodies**: LINK keeps some functions of the one and some of the other. If each of the two groups is in
+  order by itself, the source is right (`t_simple_adv_object_image_base` for 24 and 16 bits).
+- **An inline function behind the implicit destructor of its class** is defined behind the class, not in it (`t_combat::init`).
+- **`template class ...;`** writes the members in the order in which the class declares them, and the overloads of one name in the
+  reverse order. Where they are defined does not matter (measured with a small source). `t_actor_model` is the example.
+- **`std::vector<...>::iterator` in a declaration** completes the vector, a pointer to the element does not, and both have the same
+  decorated name.
 - **Two inline functions of a header in the reverse order** name the one that is defined behind its class.
 - **`bitset::test`** in the round of its first user is a call in the source, and in the next round it comes from `operator[]`.
 - **An instance of a function template** stands in the order in which the source asks for it, also when a static function asks. In

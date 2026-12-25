@@ -8,6 +8,7 @@
 
 #include "adventure_frame.h"
 #include "adventure_map.h"
+#include "ai_army_data_cache.h"
 #include "ai_value.h"
 #include "alignment_relationship.h"
 #include "basic_dialog.h"
@@ -97,7 +98,7 @@ int t_creature_array::find(t_hero const* hero) const
 {
 	for (int i = 0; i < k_size; i++)
 	{
-		if (&(*this)[i] == hero)
+		if (m_stacks[i] == hero)
 			return i;
 	}
 	return -1;
@@ -786,7 +787,7 @@ void t_creature_array::add_experience(int experience, t_adventure_frame* frame, 
 	{
 		gains[i] = 0;
 		at_limit[i] = false;
-		heroes[i] = (*this)[i].get_hero();
+		heroes[i] = m_stacks[i]->get_hero();
 	}
 
 	bool again = true;
@@ -797,34 +798,43 @@ void t_creature_array::add_experience(int experience, t_adventure_frame* frame, 
 
 		for (i = 0; i < k_size; i++)
 		{
-			if (heroes[i] != 0 && !heroes[i]->is_dead() && !at_limit[i])
-			{
-				int gain = float(weights[i]) * experience / weight_left + 0.5;
+			if (heroes[i] == 0)
+				continue;
+			if (heroes[i]->is_dead())
+				continue;
+			if (at_limit[i])
+				continue;
 
-				gains[i] += gain;
-				experience -= gain;
-				weight_left -= weights[i];
-			}
+			int weight = weights[i];
+			int gain = float(weight) * experience / weight_left + 0.5;
+
+			gains[i] += gain;
+			experience -= gain;
+			weight_left -= weight;
 		}
 		if (owner != 0 && owner->has_max_level())
 		{
 			again = false;
 			for (i = 0; i < k_size; i++)
 			{
-				if (heroes[i] != 0 && !heroes[i]->is_dead() && !at_limit[i])
-				{
-					int limit = t_hero::get_experience(owner->get_max_level());
-					int new_experience = gains[i] + heroes[i]->get_experience();
+				if (heroes[i] == 0)
+					continue;
+				if (heroes[i]->is_dead())
+					continue;
+				if (at_limit[i])
+					continue;
 
-					if (new_experience > limit)
-					{
-						at_limit[i] = true;
-						any_at_limit = true;
-						experience += new_experience - limit;
-						gains[i] = limit - heroes[i]->get_experience();
-						total_weight -= weights[i];
-						again = true;
-					}
+				int limit = t_hero::get_experience(owner->get_max_level());
+				int new_experience = gains[i] + heroes[i]->get_experience();
+
+				if (new_experience > limit)
+				{
+					at_limit[i] = true;
+					any_at_limit = true;
+					experience += new_experience - limit;
+					gains[i] = limit - heroes[i]->get_experience();
+					total_weight -= weights[i];
+					again = true;
 				}
 			}
 		}
@@ -1026,8 +1036,10 @@ void t_creature_array::add_bonus(t_stat_type stat, int amount)
 {
 	for (int i = 0; i < k_size; i++)
 	{
-		if (m_stacks[i] != 0)
-			m_stacks[i]->add_temp_bonus(stat, amount);
+		t_creature_stack* stack = m_stacks[i].get();
+
+		if (stack != 0)
+			stack->add_temp_bonus(stat, amount);
 	}
 }
 
@@ -1380,7 +1392,7 @@ void t_creature_array::on_begin_turn()
 	t_player* owner = get_owner();
 
 	for (int i = 0; i < k_size; i++)
-		m_stacks[i]->on_begin_turn(owner, this);
+		(*this)[i].on_begin_turn(owner, this);
 }
 
 VA(0x00642680, 0x36)
@@ -1389,7 +1401,7 @@ void t_creature_array::on_end_turn()
 	t_player* owner = get_owner();
 
 	for (int i = 0; i < k_size; i++)
-		m_stacks[i]->on_end_turn(owner, this);
+		(*this)[i].on_end_turn(owner, this);
 }
 
 t_creature_array* t_creature_array::get_creature_array()
@@ -1545,9 +1557,7 @@ void t_creature_array::check_hero_levels(bool show_dialogs)
 
 		if (hero != 0)
 		{
-			t_adventure_frame* frame = show_dialogs ? get_adventure_frame() : 0;
-
-			hero->check_level(*get_map(), frame, get_owner());
+			hero->check_level(*get_map(), show_dialogs ? get_adventure_frame() : 0, get_owner());
 			if (show_dialogs && get_owner() != 0 && !get_owner()->is_computer())
 				hero->update_class(get_owner());
 			else

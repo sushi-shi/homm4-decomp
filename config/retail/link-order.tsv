@@ -256,7 +256,7 @@ compound_object	0x2379e0	-	name
 compound_object_model	0x238930	-	name
 compressed_filter	0x239cc0	-	name
 configuration	0x23b630	-	name
-unit_23bd80	0x23bd80	-	-
+conservatory_spell_counts	0x23bd80	-	hand
 continuous_event	0x23bda0	-	name
 convert_16_bit	0x23be00	-	name
 counted_animation	0x23c440	-	name

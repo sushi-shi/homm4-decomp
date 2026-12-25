@@ -87,7 +87,7 @@ void t_actor::draw_shadow_to(unsigned long time, t_screen_rect const& clip, t_ab
 	t_adv_actor_model const& model = get_model();
 
 	model.draw_shadow_to(m_action, m_direction, get_frame(time), clip - m_frame_offset, destination,
-	                           point + m_frame_offset, 0xf);
+	                           point + m_frame_offset, k_opaque_alpha);
 }
 
 VA(0x0041aeb0, 0x72)
@@ -95,7 +95,7 @@ void t_actor::draw_shadow_to(unsigned long time, t_abstract_bitmap<unsigned shor
 {
 	t_adv_actor_model const& model = get_model();
 
-	model.draw_shadow_to(m_action, m_direction, get_frame(time), destination, point + m_frame_offset, 0xf);
+	model.draw_shadow_to(m_action, m_direction, get_frame(time), destination, point + m_frame_offset, k_opaque_alpha);
 }
 
 VA(0x0041af30, 0xa0)
@@ -113,7 +113,7 @@ void t_actor::do_draw_to(unsigned long time, t_abstract_bitmap<unsigned short>& 
 {
 	t_adv_actor_model const& model = get_model();
 
-	model.draw_to(m_action, m_direction, get_frame(time), destination, point + m_frame_offset, 0xf);
+	model.draw_to(m_action, m_direction, get_frame(time), destination, point + m_frame_offset, k_opaque_alpha);
 }
 
 VA(0x0041b040, 0x5d)

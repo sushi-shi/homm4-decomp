@@ -254,8 +254,8 @@ DATA(0x00abe0b0)
 static t_external_string const k_text_carryin_data_not_available("campaign.carryin_data_not_available");
 
 VA(0x0076b570, 0xb6)
-static t_player_setup const* find_player_setup(t_counted_ptr<t_adventure_map> map, t_player_setup const* setups,
-                                               t_player_color color)
+t_player_setup const* find_player_setup(t_counted_ptr<t_adventure_map> map, t_player_setup const* setups,
+                                        t_player_color color)
 {
 	int count = map->get_player_count();
 

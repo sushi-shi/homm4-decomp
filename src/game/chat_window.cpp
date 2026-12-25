@@ -158,8 +158,8 @@ t_chat_window::~t_chat_window()
 	m_processor->remove_window(this);
 }
 
-// Evidence: one of the four rectangles of get_layer_rect is written with brackets and not with `=`. The code of two compilers (Complete's
-// and the Chinese edition's) shows that, but not which one it is.
+// Evidence: `limits` as a pointer to the temporary and t_screen_point() are stand-ins. The Chinese version is exact with a rectangle
+// of its own (`limits = get_parent()->get_client_rect();`) and t_screen_point(0, 0), where Complete lacks 3 to 6 tuples.
 VA(0x005c9c50, 0xa5f)
 void t_chat_window::initialize()
 {

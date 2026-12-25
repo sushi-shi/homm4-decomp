@@ -28,6 +28,13 @@ public:
 	}
 
 protected:
+	// The ends of the scrollbars for the speeds: 50 and 800 percent.
+	enum
+	{
+		k_min_speed_position = -2,
+		k_max_speed_position = 6
+	};
+
 	virtual void cancel(t_button* button);
 	virtual void ok_clicked(t_button* button);
 

@@ -27,7 +27,7 @@ translating the other: a mistake would then be in both and never show.
     target/release/homm4-oracle show DATA/text.h4r table.skills.h4d      one member as text
     target/release/homm4-oracle dump DATA/heroes4.h4r terrain.grass.1.1.h4d grass.png        an image, drawn
     target/release/homm4-oracle scripts --check DATA MAPS    every script of every map as text and back
-    target/release/homm4-oracle rebuild DATA                 every member taken apart and put together again
+    target/release/homm4-oracle rebuild DATA MAPS            every member and file taken apart and put together again
     target/release/homm4-oracle rebuild --kind font DATA     one kind
     target/release/homm4-oracle repack DATA MAPS             every packed stream and directory, there and back
 
@@ -81,7 +81,7 @@ those of `heroes4.exe`. Members that are only another name for a member are not 
 | `combat_actor` | 167 | `read(streambuf &, t_combat_actor_model_definition &)` 0x005defd0 | `homm4-resource` | yes | yes |
 | `adv_actor` | 146 | `read(streambuf &, t_adv_actor_model_definition &)` 0x0042cfc0 | `homm4-resource` | yes | yes |
 | `terrain` | 61 | `t_metatile_texture_24::read` 0x00797260 | `homm4-image` | yes | yes |
-| `game_maps` | 25 | `t_multi_scenario_campaign_file_header::read` 0x005a9c30, `t_adventure_map::read_from_map` 0x004d12d0; [layout](maps.md), [scripts](scripts.md) | `homm4-map` | 11 values of each header | scripts only |
+| `game_maps` | 25 | `t_multi_scenario_campaign_file_header::read` 0x005a9c30, `t_adventure_map::read_from_map` 0x004d12d0; [layout](maps.md), [scripts](scripts.md) | `homm4-map` | 11 values of each header | yes |
 | `battlefield_preset_map` | 23 | `t_battlefield_preset_map::read` 0x00584930 | `homm4-resource` | yes | yes |
 | `bink` | 22 | `binkw32.dll` | outside the game | | |
 | `font` | 21 | `t_font::read` 0x0071bee0 | `homm4-image` | yes | yes |
@@ -96,10 +96,10 @@ Outside the archives:
 
 | file | read by | Rust | read | there and back |
 | --- | --- | --- | --- | --- |
-| `maps/*.h4c`, `maps/Contest Maps/*.h4c` | as `game_maps`, without the [blocks](maps.md) around the file | `homm4-map` | 11 values of each header | scripts only |
+| `maps/*.h4c`, `maps/Contest Maps/*.h4c` | as `game_maps`, without the [blocks](maps.md) around the file | `homm4-map` | 11 values of each header | yes |
 | `high_scores.dat` | `read_high_scores_file` 0x007433a0 | `homm4-resource` | yes | yes |
-| `*.aop` | the campaign editor, `campaign_editor.exe` 0x0042d5e0 | `homm4-map` | | no |
-| `default.pbg` | the campaign editor, 0x0060d8d0 | `homm4-map` | | no |
+| `*.aop` | the campaign editor, `campaign_editor.exe` 0x0042d5e0 | `homm4-map` | | yes |
+| `default.pbg` | the campaign editor, 0x0060d8d0 | `homm4-map` | | yes |
 | saved games | the `read` functions of the objects; [the first classes](saved-games.md) | | | no |
 
 heroes4.exe does not name the files of the editor.
@@ -114,19 +114,24 @@ numbers of the base layers are worked out anew. What the files have besides them
   `combat_header_table_cache` has the same bytes.
 - Eight members of `animation` have a number for a base point that they say is not given.
 - An `adv_object` without edges that trigger it has bits for its cells instead, which the game skips.
+- In the 208 maps, 162 armies have a patrol with a radius of -1, for which the game drops the way of patrol. It is 1 in all of
+  them.
+
+A map goes the whole way: each of its events, objects and cells is written from its values, the map is packed again, and the
+campaign is put together around it. Apart from those armies the maps have nothing that the game would read as something
+else: every yes is 1, every word of a script or link has the game's spelling, and no number has bits that the game cuts off.
 
 ## Images
 
 The kind `terrain_drawn` compares pixels: the game's own code draws every tile of the 61 terrains into memory, once whole
 and once through the next of the transition masks, on a ground of one color of 16 bits. Rust draws the same with colors cut
 to 5, 6 and 5 bits. All rows are equal.
-`layers_drawn` does it for the layers of the kind `layers`: each one by itself, with full opacity and with 7 of 15. In the
-game all of them become `t_paletted_16_layer`.
 
 The kind `layers_drawn` does the same for each layer of the kind `layers`, alone in a bitmap of its own size on the same
 ground: once at full opacity (`row`), once with an opacity of 7 of 15 (`faint row`). `t_bitmap_group`'s constructor
 0x0058e510 turns every layer of a file into a `t_paletted_16_layer`, whatever its alpha depth; the game makes a
-`t_bitmap_layer_16` only when it scales a layer. A layer without width or height has no rows. Not compared yet.
+`t_bitmap_layer_16` only when it scales a layer. A layer without width or height has no rows. All rows are
+equal here, too.
 
 Every image but `bitmap_raw`, `font`, `terrain` and `transition` is made of layers, `t_bitmap_layer_24::read` 0x00595880.
 Layouts and the meaning of the fields stand with the types in `tools/homm4-image`. Versions in the files:

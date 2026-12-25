@@ -15,8 +15,8 @@
 use std::collections::BTreeMap;
 use std::ops::Range;
 
-use homm4_map::{Body, Campaign, Holder, Map, Object, Quoted, Scenarios, Source};
-use homm4_read::{Reader, Stored};
+use homm4_map::{Body, Campaign, Holder, Map, Object, Quoted, Source};
+use homm4_read::{Reader, Stored, Writer};
 
 use crate::archive::Failure;
 use crate::campaign::{packed, unpack};
@@ -131,26 +131,18 @@ fn change(map: &[u8], changes: &Changes) -> Vec<u8> {
 }
 
 /// Puts maps into the file of a campaign, packed as the game packs them. Those that have not changed stay as they were.
-///
-/// ```text
-/// one map    head | map
-/// several    head | length(4) of each map | map map map
-/// ```
 fn pack(file: &[u8], campaign: &Campaign<'_>, maps: Vec<Option<Vec<u8>>>) -> Result<Vec<u8>, Failure> {
     let old = packed(campaign);
-    let lengths = if matches!(campaign.scenarios, Scenarios::One(_)) { 0 } else { 4 * old.len() };
-    let head = file.len() - lengths - old.iter().map(|map| map.len()).sum::<usize>();
     let mut packer = repack::packer();
     let new =
         old.iter().zip(maps).map(|(old, new)| new.map_or_else(|| old.to_vec(), |map| repack::pack(&mut packer, &map)));
     let maps: Vec<Vec<u8>> = new.collect();
-    let mut new = file[..head].to_vec();
-    if lengths != 0 {
-        for map in &maps {
-            new.extend_from_slice(&u32::try_from(map.len()).map_err(|error| error.to_string())?.to_le_bytes());
-        }
-    }
-    new.extend(maps.into_iter().flatten());
+    let maps: Vec<&[u8]> = maps.iter().map(Vec::as_slice).collect();
+    let mut new = vec![0; file.len() + maps.iter().map(|map| map.len()).sum::<usize>()];
+    let mut writer = Writer::new(&mut new);
+    campaign.write(&maps, &mut writer).map_err(|error| error.to_string())?;
+    let size = writer.at();
+    new.truncate(size);
     Ok(new)
 }
 

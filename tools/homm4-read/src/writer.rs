@@ -85,6 +85,14 @@ impl<'b> Writer<'b> {
         self.put(&number.to_le_bytes())
     }
 
+    /// How many things follow, in one byte.
+    ///
+    /// # Errors
+    /// When there is no room, or there are too many things for one byte.
+    pub fn count8(&mut self, count: usize) -> Result<(), Full> {
+        self.u8(count.try_into().map_err(|_| Full)?)
+    }
+
     /// How many things follow, in two bytes.
     ///
     /// # Errors

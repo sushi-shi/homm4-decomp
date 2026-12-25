@@ -39,8 +39,8 @@ use crate::source::{BuiltIn, Owned, Source};
 use crate::words::{self, Word};
 use crate::{
     Action, Artifact, ArtifactKind, ArtifactTarget, Boolean, Colour, Condition, Continuous, Creature, CreatureKind,
-    Discrete, GlobalPlaced, HeroAttribute, HeroTarget, Items, Mastery, Numeric, PlayerTarget, Players, Quest, Script,
-    Side, Skill, Spell, Stack, Timed, Triggerable,
+    Discrete, GlobalPlaced, HeroTarget, Items, Mastery, Numeric, PlayerTarget, Players, Quest, Script, Side, Skill,
+    Spell, Stack, Timed, Triggerable,
 };
 
 /// The version of all scripts in the game's files.
@@ -390,13 +390,8 @@ impl Display for Block<'_, '_> {
                 self.branches(f, branches)
             }
             Action::HeroAttribute { up, attribute, hero, by, lasting } => {
-                let attribute = match attribute {
-                    HeroAttribute::Damage => "damage",
-                    HeroAttribute::HitPoints => "max_hp",
-                    HeroAttribute::SpellPoints => "max_mana",
-                    HeroAttribute::Speed => "speed",
-                };
-                write!(f, "{}_{attribute}({hero}, {by}, {})", direction(up), words::DURATIONS.word(*lasting))
+                let lasting = words::DURATIONS.word(*lasting);
+                write!(f, "{}_{}({hero}, {by}, {lasting})", direction(up), attribute.word())
             }
             Action::SpellPoints { up, hero, by } => write!(f, "{}_mana({hero}, {by})", direction(up)),
             Action::Luck { up, stack: side, by } => write!(f, "{}_luck({}, {by})", direction(up), stack(*side)),

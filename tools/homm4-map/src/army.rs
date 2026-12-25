@@ -6,12 +6,12 @@
 //! stack      kind(1): -1 nothing, 0 creature, 1 hero
 //! ```
 
-use homm4_read::Reader;
+use homm4_read::{Full, Reader, Writer};
 
 use crate::event::Order;
 use crate::{
-    counted, flag, optional, version16, ArtifactKind, Colour, CreatureKind, Error, Events, HeroKind, Items, Mastery,
-    Spell, SpellSet, Why,
+    counted, flag, optional, version16, write_all, write_counted, write_optional, ArtifactKind, Colour, CreatureKind,
+    Error, Events, HeroKind, Items, Mastery, Spell, SpellSet, Why,
 };
 
 /// An artifact.
@@ -28,6 +28,9 @@ pub enum Artifact {
 }
 
 impl Artifact {
+    const PARCHMENT: u16 = 124;
+    const SCROLL: u16 = 166;
+
     /// Follows `read_from_map` at `0x00664640`.
     pub(crate) fn read(reader: &mut Reader<'_>, (): ()) -> Result<Self, Error> {
         let spell = |reader: &mut Reader<'_>| match (reader.at(), reader.u16()?) {
@@ -36,11 +39,22 @@ impl Artifact {
         };
         let at = reader.at();
         Ok(match reader.u16()? {
-            0x7c => Self::Parchment(spell(reader)?),
-            0xa6 => Self::Scroll(spell(reader)?),
+            Self::PARCHMENT => Self::Parchment(spell(reader)?),
+            Self::SCROLL => Self::Scroll(spell(reader)?),
             ArtifactKind::COUNT => Self::BehindTheLast,
             number => Self::Plain(ArtifactKind::check(at, number)?),
         })
+    }
+
+    pub(crate) fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        let (kind, spell) = match *self {
+            Self::Plain(kind) => return kind.write16(writer),
+            Self::BehindTheLast => return writer.u16(ArtifactKind::COUNT),
+            Self::Parchment(spell) => (Self::PARCHMENT, spell),
+            Self::Scroll(spell) => (Self::SCROLL, spell),
+        };
+        writer.u16(kind)?;
+        writer.u16(spell.map_or(Spell::COUNT, Spell::number))
     }
 }
 
@@ -66,12 +80,31 @@ impl<'a> Stack<'a> {
             found => return Err(Why::Value { at, what: "the kind of a stack", found: found.into() }.into()),
         })
     }
+
+    fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        match self {
+            Self::Empty => writer.u8(0xff),
+            Self::Creature(creature) => {
+                writer.u8(0)?;
+                creature.write(writer)
+            }
+            Self::Hero(hero) => {
+                writer.u8(1)?;
+                hero.write(writer)
+            }
+        }
+    }
 }
 
 /// The seven stacks of an army; `t_creature_array::read_from_map` at `0x00640d00`.
 pub(crate) fn stacks<'a>(reader: &mut Reader<'a>) -> Result<Items<'a, Stack<'a>>, Error> {
     version16(reader, "an army's creatures", 0)?;
     Items::read(reader, 7, (), Stack::read)
+}
+
+pub(crate) fn write_stacks<'a>(stacks: &Items<'a, Stack<'a>>, writer: &mut Writer<'_>) -> Result<(), Full> {
+    writer.u16(0)?;
+    write_all(writer, stacks, Stack::write)
 }
 
 /// Creatures of one kind.
@@ -98,6 +131,14 @@ impl<'a> Creature<'a> {
         let count = reader.i16()?;
         let backpack = (version >= 1).then(|| counted(reader, (), Artifact::read)).transpose()?;
         Ok(Self { kind, count, backpack })
+    }
+
+    fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        let Self { kind, count, backpack } = self;
+        writer.u16(backpack.is_some().into())?;
+        writer.u16(kind.map_or(0xffff, CreatureKind::number))?;
+        writer.i16(*count)?;
+        backpack.iter().try_for_each(|backpack| write_counted(writer, backpack, Artifact::write))
     }
 }
 
@@ -214,6 +255,38 @@ impl<'a> Hero<'a> {
             importance,
         })
     }
+
+    pub(crate) fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        let Bonus { damage, hit_points, speed, spell_points } = self.bonus;
+        writer.u16(self.version)?;
+        writer.u16(self.kind.map_or(0xffff, HeroKind::number))?;
+        writer.u8(self.class.unwrap_or(0xff))?;
+        writer.u8(self.gender.unwrap_or(0xff))?;
+        writer.u8(self.level.cast_unsigned())?;
+        for number in [damage, hit_points] {
+            match self.version {
+                10.. => writer.count8(number.into())?,
+                _ => writer.u16(number)?,
+            }
+        }
+        writer.put(&[speed, spell_points])?;
+        writer.string16(self.biography)?;
+        writer.string16(self.name)?;
+        write_optional(writer, self.skills.as_ref(), |skills, writer| {
+            write_all(writer, skills, |mastery, writer| match mastery {
+                None => writer.u8(0xff),
+                Some(mastery) => mastery.write8(writer),
+            })
+        })?;
+        self.spells.write(writer)?;
+        write_all(writer, &self.worn, |artifact, writer| write_optional(writer, artifact.as_ref(), Artifact::write))?;
+        write_counted(writer, &self.backpack, Artifact::write)?;
+        self.events.write(writer, Order::Army)?;
+        if self.version >= 9 {
+            writer.u8(self.importance)?;
+        }
+        Ok(())
+    }
 }
 
 /// A byte below `end`, or -1 for nothing.
@@ -230,8 +303,13 @@ fn choice(reader: &mut Reader<'_>, what: &'static str, end: u8) -> Result<Option
 pub enum Patrol {
     /// The file says nothing: an army of nobody stays near its place, the others are free.
     Usual,
-    /// It is free.
-    Free,
+    /// It is free, because the radius is below 0.
+    Free {
+        /// Kept only for the file: 1 in all maps of the game.
+        stance: i8,
+        /// The same: -1 in all of them.
+        radius: i8,
+    },
     /// As the file has it.
     Within {
         /// How it behaves. 0: it stays near its place, within 3 cells whatever the radius says, attacks what comes near and
@@ -244,9 +322,24 @@ pub enum Patrol {
 
 impl Patrol {
     fn read(reader: &mut Reader<'_>) -> Result<Self, Error> {
-        let (stance, radius) = (reader.u8()?.cast_signed(), reader.u8()?);
-        // A radius below 0 makes the army free.
-        Ok(if radius < 0x80 { Self::Within { stance, radius } } else { Self::Free })
+        let (stance, radius) = (reader.u8()?.cast_signed(), reader.u8()?.cast_signed());
+        Ok(match u8::try_from(radius) {
+            Ok(radius) => Self::Within { stance, radius },
+            Err(_) => Self::Free { stance, radius },
+        })
+    }
+
+    /// Before version 5 there is no flag for the usual one.
+    fn write(self, writer: &mut Writer<'_>, version: u16) -> Result<(), Full> {
+        let numbers = match self {
+            Self::Usual => None,
+            Self::Free { stance, radius } => Some([stance, radius].map(i8::cast_unsigned)),
+            Self::Within { stance, radius } => Some([stance.cast_unsigned(), radius]),
+        };
+        if version >= 5 {
+            writer.u8(numbers.is_some().into())?;
+        }
+        writer.put(numbers.as_ref().map_or(&[], |numbers| &numbers[..]))
     }
 }
 
@@ -266,6 +359,8 @@ impl Patrol {
 /// Follows `t_army::read_from_map` at `0x00523a30`.
 #[derive(Clone, Copy, Debug)]
 pub struct Army<'a> {
+    /// 0 to 9.
+    pub version: u16,
     /// Who leads it; from version 2.
     pub owner: Option<Colour>,
     /// Its creatures and heroes; from version 1. Before version 3 there can be one stack only.
@@ -287,7 +382,9 @@ pub struct Army<'a> {
 
 impl<'a> Army<'a> {
     pub(crate) fn read(reader: &mut Reader<'a>) -> Result<Self, Error> {
+        let version = version16(reader, "an army", 9)?;
         let mut army = Self {
+            version,
             owner: None,
             stacks: None,
             patrol: Patrol::Usual,
@@ -296,7 +393,6 @@ impl<'a> Army<'a> {
             importance: 0,
             start_creatures: false,
         };
-        let version = version16(reader, "an army", 9)?;
         if version == 0 {
             return Ok(army);
         }
@@ -323,5 +419,35 @@ impl<'a> Army<'a> {
         }
         army.start_creatures = version >= 9 && flag(reader)?;
         Ok(army)
+    }
+
+    pub(crate) fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        let Self { version, owner, stacks, patrol, events, boat, importance, start_creatures } = self;
+        writer.u16(*version)?;
+        if *version >= 2 {
+            Colour::write_owner(*owner, writer)?;
+        }
+        if let Some(stacks) = stacks {
+            if *version < 3 {
+                writer.u8((stacks.len() == 1).into())?;
+            }
+            write_stacks(stacks, writer)?;
+        }
+        if *version >= 4 {
+            patrol.write(writer, *version)?;
+        }
+        if let Some(events) = events {
+            events.write(writer, Order::Army)?;
+        }
+        if *version >= 7 {
+            writer.u8(boat.unwrap_or(0xff))?;
+        }
+        if *version >= 8 {
+            writer.u8(*importance)?;
+        }
+        if *version >= 9 {
+            writer.u8((*start_creatures).into())?;
+        }
+        Ok(())
     }
 }

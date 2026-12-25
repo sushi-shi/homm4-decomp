@@ -1,8 +1,10 @@
 //! What a map says about itself: the text and numbers shown before a game begins.
 
-use homm4_read::Reader;
+use homm4_read::{Full, Reader, Writer};
 
-use crate::{below, flag, optional, version16, Bits, Colour, Error, Items, Why};
+use crate::{
+    below, flag, optional, version16, write_all, write_optional, write_string16, Bits, Colour, Error, Items, Why,
+};
 
 /// The first part of a map.
 ///
@@ -110,6 +112,40 @@ impl<'a> MapHeader<'a> {
         })
     }
 
+    pub(crate) fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.u16(self.version)?;
+        if self.version >= 28 {
+            writer.u16(self.expansion)?;
+        }
+        writer.u16(self.size)?;
+        writer.u8(self.levels)?;
+        writer.u32(self.terrain_seed)?;
+        writer.count8(self.players.len())?;
+        write_all(writer, &self.players, Player::write)?;
+        writer.string16(self.name)?;
+        writer.u8(self.difficulty)?;
+        writer.string16(self.description)?;
+        writer.u16(0)?;
+        writer.count8(self.teams.len())?;
+        write_all(writer, &self.teams, |Team(colours), writer| writer.u8(*colours))?;
+        write_optional(writer, self.loss_condition.as_ref(), write_string16)?;
+        write_optional(writer, self.victory_condition.as_ref(), write_string16)?;
+        if self.version >= 25 {
+            writer.u8(self.standard_victory.into())?;
+        }
+        if self.version >= 24 {
+            write_optional(writer, self.before.as_ref(), CutScene::write)?;
+            write_optional(writer, self.after.as_ref(), CutScene::write)?;
+        }
+        if self.version >= 27 {
+            writer.string16(self.carryover)?;
+        }
+        if self.version >= 29 {
+            writer.u8(self.multiplayer.into())?;
+        }
+        Ok(())
+    }
+
     /// A colour can be there twice: then the last one counts.
     fn players(reader: &mut Reader<'a>) -> Result<Items<'a, Player<'a>>, Error> {
         let at = reader.at();
@@ -166,6 +202,16 @@ pub struct Player<'a> {
     pub towns: TownKinds<'a>,
 }
 
+impl Player<'_> {
+    fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        self.colour.write8(writer)?;
+        writer.put(&[self.human.into(), self.unused])?;
+        let TownKinds(towns) = &self.towns;
+        writer.u8(0)?;
+        towns.write(writer)
+    }
+}
+
 /// A set of the six kinds of town.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct TownKinds<'a>(pub Bits<'a>);
@@ -208,5 +254,10 @@ impl<'a> CutScene<'a> {
     pub(crate) fn read(reader: &mut Reader<'a>) -> Result<Self, Error> {
         version16(reader, "a cut scene", 0)?;
         Ok(Self { text: reader.string16()?, picture: reader.string16()?, voice: reader.string16()? })
+    }
+
+    pub(crate) fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.u16(0)?;
+        [self.text, self.picture, self.voice].iter().try_for_each(|text| writer.string16(text))
     }
 }

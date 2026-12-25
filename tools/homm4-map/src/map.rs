@@ -1,12 +1,12 @@
 //! A whole map.
 
-use homm4_read::Reader;
+use homm4_read::{Full, Reader, Writer};
 
 use crate::terrain::Shape;
 use crate::{
-    counted, flag, optional, records, string16, version16, Artifact, ArtifactKind, Bits, Colour, Continuous, CutScene,
-    Error, ForPlayers, GlobalPlaced, Heights, HeroKind, Items, MapHeader, Object, Spell, Tiles, Triggerable, Why,
-    Within,
+    counted, flag, optional, records, string16, version16, write_all, write_counted, write_optional, Artifact,
+    ArtifactKind, Bits, Colour, Continuous, CutScene, Error, ForPlayers, GlobalPlaced, Heights, HeroKind, Items,
+    MapHeader, Object, Spell, Tiles, Triggerable, Why, Within,
 };
 
 /// A map, unpacked.
@@ -82,6 +82,28 @@ impl<'a> Map<'a> {
         let heights = Heights::read(reader, shape)?;
         Ok(Self { header, timed, triggerable, continuous, placed, obelisks, limits, rules, objects, tiles, heights })
     }
+
+    /// Writes the map.
+    ///
+    /// # Errors
+    /// When there is not enough room.
+    pub fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        let Self { header, timed, triggerable, continuous, placed, obelisks, limits, rules, objects, tiles, heights } =
+            self;
+        let version = header.version;
+        header.write(writer)?;
+        write_counted(writer, timed, ForPlayers::write)?;
+        write_counted(writer, triggerable, Triggerable::write_global)?;
+        write_counted(writer, continuous, Continuous::write_global)?;
+        write_counted(writer, placed, GlobalPlaced::write)?;
+        write_all(writer, obelisks, Obelisk::write)?;
+        write_all(writer, limits, |limit, writer| limit.write(writer, version))?;
+        rules.write(writer, version)?;
+        writer.count32(objects.len())?;
+        write_all(writer, objects, Object::write)?;
+        tiles.write(writer, version)?;
+        writer.put(heights.corners())
+    }
 }
 
 fn events<'a, T>(
@@ -117,6 +139,13 @@ impl<'a> Obelisk<'a> {
         let rewards = has_rewards.then(|| counted(reader, (), Reward::read)).transpose()?;
         Ok(Self { needed, rewards })
     }
+
+    fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.u16(0)?;
+        writer.u8(self.rewards.is_some().into())?;
+        writer.u16(self.needed)?;
+        self.rewards.map_or(Ok(()), |rewards| write_counted(writer, &rewards, Reward::write))
+    }
 }
 
 /// What an obelisk leads to.
@@ -142,6 +171,23 @@ impl Reward {
             Err(Why::Word { at, what: "reward" }.into())
         }
     }
+
+    fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.u16(0)?;
+        let count = match *self {
+            Self::Artifact(artifact, count) => {
+                writer.string16(b"artifact")?;
+                artifact.write(writer)?;
+                count
+            }
+            Self::Material(material, count) => {
+                writer.string16(b"material")?;
+                writer.u8(material)?;
+                count
+            }
+        };
+        writer.u32(count)
+    }
 }
 
 /// What a player may do.
@@ -164,6 +210,15 @@ impl PlayerLimit {
         let level = optional(reader, |reader| Ok(reader.u16()?))?;
         let importance = if version >= 23 { reader.u8()? } else { 0 };
         Ok(Self { colour, level, importance })
+    }
+
+    fn write(&self, writer: &mut Writer<'_>, version: u16) -> Result<(), Full> {
+        self.colour.write8(writer)?;
+        write_optional(writer, self.level.as_ref(), |level, writer| writer.u16(*level))?;
+        if version >= 23 {
+            writer.u8(self.importance)?;
+        }
+        Ok(())
     }
 }
 
@@ -193,6 +248,18 @@ fn importance<'a, T: PartialEq + 'a>(
         }
     }
     Ok(list)
+}
+
+fn write_importance<'a, T: Copy + 'a>(
+    writer: &mut Writer<'_>,
+    list: &Items<'a, Importance<T>>,
+    number: fn(T) -> u16,
+) -> Result<(), Full> {
+    writer.u16(0)?;
+    write_counted(writer, list, |item, writer| {
+        writer.u16(number(item.what))?;
+        writer.u8(item.importance)
+    })
 }
 
 fn degree(reader: &mut Reader<'_>) -> Result<u8, Error> {
@@ -268,6 +335,26 @@ impl<'a> Rules<'a> {
             None
         };
         Ok(Self { artifacts, heroes, skills, spells, scenes, carried_artifacts, importances })
+    }
+
+    fn write(&self, writer: &mut Writer<'_>, version: u16) -> Result<(), Full> {
+        write_optional(writer, self.artifacts.as_ref(), Bits::write_artifacts)?;
+        write_optional(writer, self.heroes.as_ref(), |heroes, writer| {
+            write_counted(writer, heroes, |hero, writer| writer.u8((*hero).into()))
+        })?;
+        write_optional(writer, self.skills.as_ref(), Bits::write_skills)?;
+        write_optional(writer, self.spells.as_ref(), Bits::write_sized)?;
+        if (21..=23).contains(&version) {
+            self.scenes.iter().try_for_each(|scene| write_optional(writer, scene.as_ref(), CutScene::write))?;
+        }
+        let carried = self.carried_artifacts.iter().flatten();
+        carried.into_iter().try_for_each(|artifacts| artifacts.write_artifacts(writer))?;
+        if let Some(Importances { artifacts, parchments, scrolls }) = &self.importances {
+            write_importance(writer, artifacts, ArtifactKind::number)?;
+            write_importance(writer, parchments, Spell::number)?;
+            write_importance(writer, scrolls, Spell::number)?;
+        }
+        Ok(())
     }
 }
 

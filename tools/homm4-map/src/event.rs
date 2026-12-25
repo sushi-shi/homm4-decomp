@@ -11,10 +11,10 @@
 //! An event of the whole map or of one object has a version(2) in front that must be 0, and behind it two bytes with
 //! the players it is for: one bit for each colour, and one each for humans and computers.
 
-use homm4_read::Reader;
+use homm4_read::{Full, Reader, Writer};
 
-use crate::script::{materials, Place};
-use crate::{counted, flag, version16, Action, Colour, Error, Items};
+use crate::script::{materials, write_materials, Place};
+use crate::{counted, flag, version16, write_all, write_counted, Action, Colour, Error, Items};
 
 /// An action with the version that its whole tree was written with.
 ///
@@ -31,6 +31,11 @@ impl<'a> Script<'a> {
     pub(crate) fn read(reader: &mut Reader<'a>) -> Result<Self, Error> {
         let version = reader.u16()?;
         Ok(Self { version, action: Action::read(reader, Place::top(version))? })
+    }
+
+    pub(crate) fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.u16(self.version)?;
+        self.action.write(writer, self.version)
     }
 }
 
@@ -50,6 +55,12 @@ pub struct Discrete<'a> {
 impl<'a> Discrete<'a> {
     fn read(reader: &mut Reader<'a>) -> Result<Self, Error> {
         Ok(Self { script: Script::read(reader)?, text: reader.string16()?, materials: materials(reader)? })
+    }
+
+    fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        self.script.write(writer)?;
+        writer.string16(self.text)?;
+        write_materials(&self.materials, writer)
     }
 
     /// Whether nothing happens.
@@ -81,6 +92,13 @@ impl<'a> Timed<'a> {
         let event = Discrete::read(reader)?;
         Ok(Self { event, name: reader.string16()?, day: reader.u16()?, every: reader.u16()? })
     }
+
+    fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        self.event.write(writer)?;
+        writer.string16(self.name)?;
+        writer.u16(self.day)?;
+        writer.u16(self.every)
+    }
 }
 
 /// An event that a script calls by its name.
@@ -97,6 +115,11 @@ pub struct Triggerable<'a> {
 impl<'a> Triggerable<'a> {
     fn read(reader: &mut Reader<'a>) -> Result<Self, Error> {
         Ok(Self { event: Discrete::read(reader)?, name: reader.string16()? })
+    }
+
+    fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        self.event.write(writer)?;
+        writer.string16(self.name)
     }
 }
 
@@ -115,6 +138,11 @@ impl<'a> Continuous<'a> {
     fn read(reader: &mut Reader<'a>) -> Result<Self, Error> {
         Ok(Self { script: Script::read(reader)?, name: reader.string16()? })
     }
+
+    fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        self.script.write(writer)?;
+        writer.string16(self.name)
+    }
 }
 
 /// Which players an event is for; `t_ownable_event::ownership_test` at `0x007d2d70`.
@@ -130,6 +158,10 @@ impl Players {
 
     fn read(reader: &mut Reader<'_>) -> Result<Self, Error> {
         Ok(Self { colours: reader.u8()?, minds: reader.u8()? })
+    }
+
+    fn write(self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.put(&self.bytes())
     }
 
     pub(crate) const fn new(colours: u8, minds: u8) -> Self {
@@ -179,6 +211,12 @@ impl<'a> ForPlayers<'a> {
         version16(reader, "a timed event", 0)?;
         Ok(Self { event: Timed::read(reader)?, players: Players::read(reader)? })
     }
+
+    pub(crate) fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.u16(0)?;
+        self.event.write(writer)?;
+        self.players.write(writer)
+    }
 }
 
 impl<'a> Triggerable<'a> {
@@ -187,6 +225,11 @@ impl<'a> Triggerable<'a> {
         version16(reader, "a triggerable event", 0)?;
         Self::read(reader)
     }
+
+    pub(crate) fn write_global(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.u16(0)?;
+        self.write(writer)
+    }
 }
 
 impl<'a> Continuous<'a> {
@@ -194,6 +237,11 @@ impl<'a> Continuous<'a> {
     pub(crate) fn global(reader: &mut Reader<'a>, (): ()) -> Result<Self, Error> {
         version16(reader, "a continuous event", 0)?;
         Self::read(reader)
+    }
+
+    pub(crate) fn write_global(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.u16(0)?;
+        self.write(writer)
     }
 }
 
@@ -217,6 +265,13 @@ impl<'a> GlobalPlaced<'a> {
         let players = (version >= 1).then(|| Players::read(reader)).transpose()?;
         Ok(Self { event, players, name: reader.string16()? })
     }
+
+    pub(crate) fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.u16(self.players.is_some().into())?;
+        self.event.write(writer)?;
+        self.players.map_or(Ok(()), |players| players.write(writer))?;
+        writer.string16(self.name)
+    }
 }
 
 /// An event of an object, for some of its owners.
@@ -237,6 +292,24 @@ fn for_owners<'a, T>(
     Ok(ForOwners { event: read(reader)?, owners: Players::read(reader)? })
 }
 
+impl<T> ForOwners<T> {
+    fn write(
+        &self,
+        writer: &mut Writer<'_>,
+        write: impl FnOnce(&T, &mut Writer<'_>) -> Result<(), Full>,
+    ) -> Result<(), Full> {
+        writer.u16(0)?;
+        write(&self.event, writer)?;
+        self.owners.write(writer)
+    }
+}
+
+impl ForOwners<Triggerable<'_>> {
+    pub(crate) fn write_triggerable(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        self.write(writer, Triggerable::write)
+    }
+}
+
 /// A continuous event of an object; `t_ownable_continuous_event::read_from_map` at `0x007d37f0`.
 #[derive(Clone, Copy, Debug)]
 pub struct OwnedContinuous<'a> {
@@ -252,6 +325,13 @@ impl<'a> OwnedContinuous<'a> {
     fn read(reader: &mut Reader<'a>, (): ()) -> Result<Self, Error> {
         version16(reader, "an event of an object", 0)?;
         Ok(Self { event: Continuous::read(reader)?, own_turn: flag(reader)?, owners: Players::read(reader)? })
+    }
+
+    fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.u16(0)?;
+        self.event.write(writer)?;
+        writer.u8(self.own_turn.into())?;
+        self.owners.write(writer)
     }
 }
 
@@ -304,5 +384,19 @@ impl<'a> Events<'a> {
             None => counted(reader, (), OwnedContinuous::read)?,
         };
         Ok(Self { built_in, timed, triggerable, continuous })
+    }
+
+    pub(crate) fn write(&self, writer: &mut Writer<'_>, order: Order) -> Result<(), Full> {
+        let continuous = |writer: &mut Writer<'_>| write_counted(writer, &self.continuous, OwnedContinuous::write);
+        write_all(writer, &self.built_in, |event, writer| event.write(writer, Discrete::write))?;
+        if order == Order::Garrison {
+            continuous(writer)?;
+        }
+        write_counted(writer, &self.timed, |event, writer| event.write(writer, Timed::write))?;
+        write_counted(writer, &self.triggerable, ForOwners::write_triggerable)?;
+        if order != Order::Garrison {
+            continuous(writer)?;
+        }
+        Ok(())
     }
 }

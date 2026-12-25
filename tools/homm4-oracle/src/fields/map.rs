@@ -58,7 +58,7 @@ impl Fields {
                 self.flag("campaign", false);
                 maps.iter().try_for_each(|bytes| header(bytes, self))
             }
-            Scenarios::Story { name, description, requires, saves_heroes, choice, maps: packed } => {
+            Scenarios::Story { name, description, requires, saves_heroes, choice, maps: packed, .. } => {
                 self.flag("campaign", true);
                 self.text("name", name);
                 self.text("description", description);
@@ -142,7 +142,7 @@ impl Fields {
         self.number("campaign version", campaign.version);
         let story = matches!(campaign.scenarios, Scenarios::Story { .. });
         self.flag("several", story);
-        if let Scenarios::Story { name, description, requires, saves_heroes, choice, maps } = &campaign.scenarios {
+        if let Scenarios::Story { name, description, requires, saves_heroes, choice, maps, .. } = &campaign.scenarios {
             self.text("name", name);
             self.text("description", description);
             self.flag("has required", requires.is_some());
@@ -449,7 +449,7 @@ impl Fields {
         self.stacks(army.stacks.as_ref());
         match army.patrol {
             Patrol::Usual => self.text("patrol", b"usual"),
-            Patrol::Free => self.text("patrol", b"free"),
+            Patrol::Free { .. } => self.text("patrol", b"free"),
             Patrol::Within { stance, radius } => self.numbers("patrol", [i16::from(stance), radius.into()]),
         }
         army.events.iter().for_each(|events| self.events(events, false));

@@ -10,7 +10,6 @@
 #include <vector>
 
 #include "cached_ptr.h"
-#include "combat_object_model_cache.h"
 #include "combat_saveable_object.h"
 #include "compound_object_model.h"
 #include "idle_processor.h"
@@ -18,6 +17,7 @@
 #include "map_rect_2d.h"
 
 class t_battlefield;
+class t_combat_object_model_cache;
 class t_stationary_combat_object;
 
 class t_compound_object : public t_combat_saveable_object, public t_idle_processor

@@ -19,7 +19,6 @@ get_area_attack_radius(const t_combat_creature &)	6dd37e55d426	end_combat: creat
 get_castle(const t_town *)	46e492d9a98c	compiled as one function with the lines of get_castle(level, type), as in 2002: equal; the loop over the alignments steps an enum, which was lost here
 get_castle(t_town_image_level, t_town_type)	4db20642b9fb	not in 2002, where the lines stand in get_castle(town); read: get_town_image_keyword and the caches are used, k_town_keyword is the table itself, as other loops over the towns have it
 get_castle_objects(t_combat_castle &, std::vector<t_combat_object_model_cache> &, double)	72bbfb4cd473	end_combat: creature outside of the loops, armies and players as locals
-get_charm(const t_battlefield &, bool, t_skill &)	ef24a732a1e9	end_combat: creature outside of the loops, armies and players as locals
 get_direction(const t_combat_object_base &, t_map_point_2d, const t_combat_object_base &, t_map_point_2d)	11fe83290ae1	size and offset reused as in 2002
 get_message_icon(double)	ab1deb6d85d1	end_combat: creature outside of the loops, armies and players as locals
 get_next_waypoint_index(const t_combat_path &, int)	e2d395fa1a29	reference to the point and assert(false) at the end as in 2002
@@ -70,7 +69,6 @@ t_battlefield::begin_spell(const t_map_point_2d &)	ecf0f6a7341e	compiled without
 t_battlefield::begin_spell(t_direction, t_handler_1<t_combat_creature &>, t_handler_1<t_combat_creature &>, const t_combat_action_message &)	0777e902c463	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::begin_throw_potion(t_direction)	0f252a5d3531	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::calculate_surrender_cost(bool) const	70039ca5b767	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::can_force_surrender(bool, const t_hero *&, t_skill &) const	f7fc73fa77f5	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::can_place(const t_combat_object_base &, const t_map_point_2d &) const	40eba69b2d6e	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::can_place(const t_map_point_2d &, int) const	300fa8114dc0	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::can_retreat(bool, std::string *) const	5d1cb2440a66	2002 decides here what Complete reads from t_combat_escape_data: the context's garrison object forbids it, then the town, a hero among the creatures and find_nearest_town; left: not compiled so, the texts and their order are the same
@@ -215,7 +213,7 @@ t_battlefield::preload(t_combat_actor &, t_combat_actor_action_id, t_direction)	
 t_battlefield::preload_flinch(t_combat_creature &)	55f7487af907	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::preload_flinch(t_combat_creature &, t_direction)	b83eb374229f	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::raw_cell_hit_test(const t_point_2d<t_rational<int> > &, t_map_point_2d &) const	86b0baf49aea	2002 turns is_left behind the new distance: compiled so, one byte changes sides (5a 3c, 2002 5b 3b); Complete turns it in front (behind it 97.53); before: 2002 flips is_left behind the distance; not exact here, stays
-t_battlefield::read(std::streambuf &, t_combat_context *)	7fc4f6927f7c	compiled without the later versions, the test of the object, with the reader made behind the version and one number kept that Complete skips: equal; `count` has no initial value in 2002, with that a call changes here
+t_battlefield::read(std::streambuf &, t_combat_context *)	e78ab6b5fab9	compiled without the later versions, the test of the object, with the reader made behind the version and one number kept that Complete skips: equal; `count` has no initial value in 2002, with that a call changes here
 t_battlefield::remote_action_started(unsigned int)	4e7b82d986a2	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::remove(t_combat_creature *)	6b4391736fa3	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::remove_creature_label(t_abstract_combat_object *)	add95d3c3164	end_combat: creature outside of the loops, armies and players as locals
@@ -281,7 +279,7 @@ t_battlefield::update_retaliation()	fef1fba9db79	end_combat: creature outside of
 t_battlefield::update_state()	99cd9f569821	compiled with one value more of the state (eight entries in the table): equal; it is the value 2, which waits for the other computer's acting creature (set_acting_remote)
 t_battlefield::use_town_gate()	2965b93c82c2	compiled without the virtual get_controller (there a function of the base class): equal; the loop over the creatures is 2002's; before: open: 2002 has one iterator constructor fewer; the rest equal
 t_battlefield::wait_action()	8084cece30f5	Complete's own: m_action_is_announced = false; compiled so: equal
-t_battlefield::write(std::streambuf &) const	6caf4964945b	compiled without the test for objects that are not stored, the second number and what follows the castle's objects: equal
+t_battlefield::write(std::streambuf &) const	dbb7aa664ebf	compiled without the test for objects that are not stored, the second number and what follows the castle's objects: equal
 t_battlefield::~t_battlefield()	99586e28834c	Complete has six members with destructors more (6 times 12h bytes), all other calls at their distances; compiled, clear() is equal without m_shading_creature
 t_combat_creature::get_spell_animation() const	827fe85f1838	end_combat: creature outside of the loops, armies and players as locals
 t_combat_creature::set_spell_animation(t_counted_ptr<t_spell_effect_window>)	cc9b0ae6e3df	end_combat: creature outside of the loops, armies and players as locals

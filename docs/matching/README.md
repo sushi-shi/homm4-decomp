@@ -251,26 +251,33 @@ It only says that we cannot write the body without guessing, and a guessed body 
 
 ## How far the reading beside the debug build has come
 
-1,342 functions of the source do not have the size and the call distances that the debug build has. All of them have been read, and
-the ledger `config/inlines/read` has a note for each: a change of Complete, a variable at another place of the frame, or a
-difference that nobody could explain. On 25 December 2026:
+1,355 functions of the source do not have the size and the call distances that the debug build has. All that the debug build has too
+have been read, and the ledger `config/inlines/read` has a note for each: a change of Complete, a variable at another place of the
+frame, or a difference that nobody could explain. At the end of 25 December 2026:
 
 | How the note came about | Functions |
 |:---|---:|
-| by trial | 737 |
-| only read | 405 |
+| by trial | 1,097 |
+| only read | 15 |
 | the body is another one in Complete | 6 |
+| one local more that nothing reads, not compiled | 14 |
+| Complete wrote the part anew, only the cause is known | 18 |
 | the difference is not explained | 173 |
-| still in work | 17 |
-| the debug build does not have the function | 4 |
+| the debug build does not have the function | 32 |
 
 "By trial" means: a copy of the source without what the note names was compiled without optimization. Then either the size and all
 distances agreed with the debug build, or the note says how many bytes were left and where. The debug build gives sizes and distances,
 not the names of the called functions. So a trial shows that the note is enough to explain the difference. It does not show that the
 source of 2002 read like this.
 
-"Only read" means that nobody has compiled it. Do not add the two numbers up as "explained". 50 of the notes were drawn by chance
-and compiled again by somebody who had written none of them:
+The local that nothing reads shows as 3 bytes in the prologue or 7 where it is set; its name and its use are lost. In the 18 the
+whole part is another one: Complete wrote the network game, the retreat and two functions of the sound anew. The order of the
+calls shows that, but single bytes and calls of the old part have no name, and nothing of it belongs into the source.
+
+Of the 173 unexplained ones 64 have been compiled in part, and their notes say what is left and what has been ruled out.
+
+"Only read" means that nobody has compiled it. Do not add these numbers up as "explained". Earlier that day 50 of
+the notes were drawn by chance and compiled again by somebody who had written none of them:
 
 | | complete | incomplete | wrong |
 |:---|---:|---:|---:|
@@ -280,6 +287,9 @@ and compiled again by somebody who had written none of them:
 The 13 bad ones have been corrected. A wrong note had the right kind of difference as a rule and a wrong detail, such as a wrong
 number of members that are destroyed. As the sample is small, it only says roughly that one note of three or four that were only
 read is not quite right, and one of five by trial.
+
+That is why nearly all of the 604 notes that had no trial then have been compiled since. In a share of 168 of them 103 notes were complete, 54 had to be
+corrected and 11 stay open.
 
 ## The flags
 

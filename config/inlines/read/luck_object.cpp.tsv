@@ -10,7 +10,7 @@ t_adv_blattner_stone::ai_value(const t_adventure_ai &, const t_creature_array &,
 t_adv_idol_of_fortune::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	6b808f992e33	read beside 2002, nothing lost
 t_adv_idol_of_fortune::add_bonus(t_creature_stack &)	ebc851fcf338	read beside 2002, nothing lost
 t_adv_idol_of_fortune::add_icons(t_basic_dialog *)	ac19c37d5f27	read beside 2002, nothing lost
-t_adv_idol_of_fortune::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	9efeacf8305b	2002 has a test in front (0xc bytes) and gives one of both values; Complete gives the mean, as the idol changes with the week
+t_adv_idol_of_fortune::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	9efeacf8305b	compiled with float value; if (m_gives_luck) value = the luck; else value = the morale; return value: equal, 5 calls. Complete gives the mean, as the idol changes with the week
 t_luck_object::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	9af2a98dc380	read beside 2002, nothing lost
 t_luck_object::add_bonus(t_creature_stack &)	aafa4ceefc0b	read beside 2002, nothing lost
 t_luck_object::add_icons(t_basic_dialog *)	413a7d8d9b3b	read beside 2002, nothing lost

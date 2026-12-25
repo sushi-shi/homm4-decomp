@@ -3,7 +3,7 @@ name	hash	note
 t_quest_log_window::close_clicked(t_button *)	b59a9b1054ba	read beside 2002, nothing lost
 t_quest_log_window::close_dialog()	959e5ef06716	is_open() and close(); not in 2002
 t_quest_log_window::create_quests_windows()	ac6e0226082b	exact with both; compiled with both points declared first and then assigned: 173 of 173 calls, left are only the places of these two points. Complete initialises them: the assigned form has 99.73 with both compilers
-t_quest_log_window::gather_data()	5f0b3d44ebed	2002 has two calls more on the object before the cast; its declarations cost exactness
+t_quest_log_window::gather_data()	5f0b3d44ebed	equal to 2002, 26 calls: the two calls more of the older note are the local object and its assertion, both in the source now
 t_quest_log_window::mini_map_clicked(t_button *, int)	ff87f73d4a17	read beside 2002, nothing lost
 t_quest_log_window::scrollbar_move(t_scrollbar *, int)	30d717e94053	read beside 2002, nothing lost
 t_quest_log_window::show_quests(int)	9fdd932c4b47	read beside 2002, nothing lost

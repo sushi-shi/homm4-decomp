@@ -14,7 +14,7 @@ t_spell_sparks::generate_combat_ai_action_list(t_combat_ai &)	06d1b5a7384c	equal
 t_spell_sparks::get_cancel_weight(const t_combat_creature &) const	e0d974215032	equal to 2002
 t_spell_sparks::get_value(t_combat_creature *) const	ad092ddcb806	equal to 2002
 t_spell_sparks::initiate_remote_casting()	ce0159d020b8	not in 2002 with this signature; read, no helper is written out
-t_spell_sparks::left_click(const t_screen_point &)	f4e7c5319cc8	2002 has no network call and no m_destination here (Complete's); the 3 bytes are its shorter last jump
+t_spell_sparks::left_click(const t_screen_point &)	f4e7c5319cc8	compiled without the network call and m_destination, which are Complete's: equal, 16 calls
 t_spell_sparks::mouse_move(const t_screen_point &, std::string &)	83ac4a3fb3dc	equal to 2002
-t_spell_sparks::move_to_attack(const t_map_point_2d &)	de7484a34786	named direction and begin_attack(*m_target) as in 2002, put in; the 11 bytes left: the cost of a path was a bit field in 2002 (test with a mask, kept in a register over the call)
+t_spell_sparks::move_to_attack(const t_map_point_2d &)	de7484a34786	the cost of a path was a number of 16 bits in 2002, not a bit field: compiled with unsigned short for it: equal, 24 calls (find_panic_destination says the same)
 t_spell_sparks::t_spell_sparks(t_battlefield &, t_spell)	b4f911769096	equal to 2002

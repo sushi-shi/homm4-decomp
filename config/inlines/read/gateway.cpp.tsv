@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-t_gateway::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	561199b2c722	ok_dialog has one parameter more in Complete, init_dialog one less than in 2002; nothing else differs
+t_gateway::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	561199b2c722	compiled with the frame as first argument of init_dialog, as its name in 2002 says: equal, 94 calls
 t_gateway::destroy()	b09f92f5596d	equal to 2002
 t_gateway::pathing_destination_query(const t_adventure_path_point &, t_adventure_path_finder &) const	117415a1a787	equal to 2002
 t_gateway::place(t_adventure_map &, const t_adv_map_point &)	7bac2303e170	equal to 2002

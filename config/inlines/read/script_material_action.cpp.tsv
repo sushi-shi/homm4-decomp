@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-t_script_material_action::add_icons(t_basic_dialog *, t_counted_ptr<t_script_action_execution_context>) const	c0460852dcef	equal but for the execution context, which came with Complete
+t_script_material_action::add_icons(t_basic_dialog *, t_counted_ptr<t_script_action_execution_context>) const	c0460852dcef	compiled as a function without the execution context, as its name in 2002 says: equal, 2 calls
 t_script_material_action::execute(const t_script_context_army &, t_counted_ptr<t_script_action_execution_context> &) const	fb4c8bafcbef	all five have the size and the calls of 2002; the execution context is a parameter that came with Complete
 t_script_material_action::execute(const t_script_context_global &, t_counted_ptr<t_script_action_execution_context> &) const	a1280e67bebf	all five have the size and the calls of 2002; the execution context is a parameter that came with Complete
 t_script_material_action::execute(const t_script_context_hero &, t_counted_ptr<t_script_action_execution_context> &) const	279e0eeb0b04	all five have the size and the calls of 2002; the execution context is a parameter that came with Complete

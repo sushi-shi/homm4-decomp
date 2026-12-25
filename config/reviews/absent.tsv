@@ -96,7 +96,6 @@ battlefield_preset_map	?get_pixel_alpha@t_alpha_iterator@@QAEEHH@Z	not determina
 battlefield_preset_map	?initialize_passability_map@t_battlefield_preset_map@@QAEXHHABUt_screen_point@@@Z	not determinable		It makes the map of a battlefield from three pictures: work of an editor.
 battlefield_preset_map	?is_iso_cell_alpha@t_alpha_iterator@@QAE_NHHH@Z	not determinable		It makes the map of a battlefield from three pictures: work of an editor.
 battlefield_preset_map	?is_iso_cell_invisible@t_alpha_iterator@@QAE_NHHH@Z	not determinable		It makes the map of a battlefield from three pictures: work of an editor.
-bink_wrapper	?draw_to@t_bink_wrapper@@QAEXAAV?$t_abstract_bitmap@G@@ABUt_screen_rect@@1@Z	not determinable		Four calls and no test of m_bink, so its body is not that of its neighbours.
 bitmap_raw_cache	?do_read@t_scaled_bitmap_raw_cache_data@?%c:\work\game\bitmap_raw_cache.cpp@@MAEPAVt_bitmap_raw_16@@AAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@PAVt_progress_handler@@@Z	dropped		Virtual, and the executable has no type information of t_scaled_bitmap_raw_cache_data.
 blacksmith_window	?creature_double_click@t_blacksmith_window@@IAEXPAVt_creature_array_window@@H@Z	not determinable		One call with two arguments; which function is open.
 color_cube	?cut@t_color_cube@@QAE?AW4t_axis@@AAV1@@Z	not determinable		Its five calls are probably the constructor, the assignment and the destructor of a t_color_cube, which the file needs somewhere, find_best_cut and the other cut. Their order and what stands between them are open.

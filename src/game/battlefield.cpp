@@ -514,15 +514,24 @@ t_battlefield::t_battlefield(t_combat_context& context, t_screen_point const& vi
 	}
 }
 
+// The October 2002 build constructs an object without arguments before anything else. That it is a t_screen_point is
+// chosen, not proven (a map point fits as well), and so is the variable for the generator (one for the player in the
+// first loop fits as well).
 VA(0x00561150, 0x64e)
 void t_battlefield::initialize(int seed)
 {
+	t_screen_point point; // Dead in retail (never used): the original constructs it
+	int            i;
+
 	m_data_cache.initialize(*this);
-	m_random.reset(new t_combat_random_number_generator(seed, this));
+
+	t_combat_random_number_generator* generator = new t_combat_random_number_generator(seed, this);
+
+	m_random.reset(generator);
 	m_action_is_announced = false;
 	m_waits_for_remote_action = false;
 	m_is_dialog_delay = false;
-	for (int i = 0; i < 2; i++)
+	for (i = 0; i < 2; i++)
 	{
 		m_players[i] = m_armies[i]->get_owner();
 		m_auto_combat[i] = false;

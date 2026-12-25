@@ -1,3 +1,3 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-abstract_stationary_adv_object_details::t_impl::get_subimage_count() const	cef10ce1379e	names1	equal to 2002
+name	hash	note
+abstract_stationary_adv_object_details::t_impl::get_subimage_count() const	cef10ce1379e	equal to 2002

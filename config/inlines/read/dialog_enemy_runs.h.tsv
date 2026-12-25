@@ -1,4 +1,4 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_dialog_enemy_runs::enemy_ran() const	55cbecce78a0	names1	equal to 2002
-t_dialog_enemy_runs::use_quick_combat() const	6fe33d5752ed	names1	equal to 2002
+name	hash	note
+t_dialog_enemy_runs::enemy_ran() const	55cbecce78a0	equal to 2002
+t_dialog_enemy_runs::use_quick_combat() const	6fe33d5752ed	equal to 2002

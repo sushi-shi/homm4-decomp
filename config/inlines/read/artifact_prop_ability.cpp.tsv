@@ -1,7 +1,7 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_artifact_prop::t_give_ability::accept(t_artifact_effect_visitor &)	38f20b801c36	names1	equal to 2002
-t_artifact_prop::t_give_ability::clone() const	a627ddc1a706	names1	equal to 2002
-t_artifact_prop::t_give_ability::create()	05c2874b7e39	names1	equal to 2002
-t_artifact_prop::t_give_ability::read(std::streambuf &)	4c242c022aa2	names1	equal to 2002
-t_artifact_prop::t_give_ability::write(std::streambuf &) const	61c56a23e782	names1	equal to 2002
+name	hash	note
+t_artifact_prop::t_give_ability::accept(t_artifact_effect_visitor &)	38f20b801c36	equal to 2002
+t_artifact_prop::t_give_ability::clone() const	a627ddc1a706	equal to 2002
+t_artifact_prop::t_give_ability::create()	05c2874b7e39	equal to 2002
+t_artifact_prop::t_give_ability::read(std::streambuf &)	4c242c022aa2	equal to 2002
+t_artifact_prop::t_give_ability::write(std::streambuf &) const	61c56a23e782	equal to 2002

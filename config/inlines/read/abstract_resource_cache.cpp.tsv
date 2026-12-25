@@ -1,8 +1,8 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_abstract_cache_base::get_load_cost()	44f218f2509f	tidy1	equal to 2002
-t_abstract_resource_cache_base::create(t_progress_handler *)	10a725c3c924	tidy1	put in: stream == 0; what is left (-2) is find_resource's parameter in Complete
-t_abstract_resource_cache_base::find_resource(const t_resource_directory *)	c157ecba9a03	tidy1	2002 had no directory; the rest has its calls and distances
-t_abstract_resource_cache_base::get_name()	d063d29e3109	tidy1	-2: find_resource has a parameter in Complete; the rest equal
-t_abstract_resource_cache_base::get_size()	547fa2e67251	tidy1	-2: find_resource has a parameter in Complete; the rest equal
-t_abstract_resource_cache_base::t_abstract_resource_cache_base(const std::string &)	8020318cbc35	tidy1	equal to 2002
+name	hash	note
+t_abstract_cache_base::get_load_cost()	44f218f2509f	equal to 2002
+t_abstract_resource_cache_base::create(t_progress_handler *)	10a725c3c924	put in: stream == 0; what is left (-2) is find_resource's parameter in Complete
+t_abstract_resource_cache_base::find_resource(const t_resource_directory *)	c157ecba9a03	2002 had no directory; the rest has its calls and distances
+t_abstract_resource_cache_base::get_name()	d063d29e3109	-2: find_resource has a parameter in Complete; the rest equal
+t_abstract_resource_cache_base::get_size()	547fa2e67251	-2: find_resource has a parameter in Complete; the rest equal
+t_abstract_resource_cache_base::t_abstract_resource_cache_base(const std::string &)	8020318cbc35	equal to 2002

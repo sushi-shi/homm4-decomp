@@ -1,3 +1,3 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-build_tile_color_table(int, std::vector<unsigned short> &)	838c5680d009	names1	Complete's own, not in 2002; read, nothing written out
+name	hash	note
+build_tile_color_table(int, std::vector<unsigned short> &)	838c5680d009	Complete's own, not in 2002; read, nothing written out

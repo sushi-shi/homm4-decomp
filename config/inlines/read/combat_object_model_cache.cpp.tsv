@@ -1,8 +1,8 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::t_combat_object_model_cache_data::do_read(std::streambuf &, t_progress_handler *)	c79e1999e2c1	codecs2	equal to 2002
--::t_combat_object_model_cache_data::get_prefix() const	509dcf3c111e	codecs2	equal to 2002
--::t_combat_object_model_cache_data::t_combat_object_model_cache_data(const std::string &, double)	ca3afca1d8df	codecs2	equal to 2002
--::t_key::operator<(const t_key &) const	01bcc7048e69	codecs2	equal to 2002
-get_combat_object_model_cache(const std::string &, double)	ad013369704f	codecs2	equal to 2002
-t_combat_object_model_cache::t_combat_object_model_cache(const std::string &, double)	34f4e3fc941f	codecs2	equal to 2002
+name	hash	note
+-::t_combat_object_model_cache_data::do_read(std::streambuf &, t_progress_handler *)	c79e1999e2c1	equal to 2002
+-::t_combat_object_model_cache_data::get_prefix() const	509dcf3c111e	equal to 2002
+-::t_combat_object_model_cache_data::t_combat_object_model_cache_data(const std::string &, double)	ca3afca1d8df	equal to 2002
+-::t_key::operator<(const t_key &) const	01bcc7048e69	equal to 2002
+get_combat_object_model_cache(const std::string &, double)	ad013369704f	equal to 2002
+t_combat_object_model_cache::t_combat_object_model_cache(const std::string &, double)	34f4e3fc941f	equal to 2002

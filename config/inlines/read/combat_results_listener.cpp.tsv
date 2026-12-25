@@ -1,9 +1,9 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_combat_results_listener::apply_results()	0ff2dbc955cd	names2	Complete's own; one load still adds its registers in the other order (99.91)
-t_combat_results_listener::message_processed()	fb27d790e7ed	names2	Complete's own, read: no helper is written out
-t_combat_results_listener::process_message(t_counted_ptr<t_network_message>)	ebba01a35516	names2	Complete's own, read: no helper is written out
-t_combat_results_listener::set_default_results()	9195de1a8819	names2	Complete's own, read: no helper is written out
-t_combat_results_listener::t_combat_results_listener(t_combat_context &, unsigned long, const t_combat_escape_data &)	1ae6aaea066f	names2	Complete's own, read: no helper is written out
-t_combat_results_listener::wait_for_results()	822e5bc764bb	names2	Complete's own, read: no helper is written out
-t_combat_results_listener::~t_combat_results_listener()	86f37fd63d67	names2	Complete's own, read: no helper is written out
+name	hash	note
+t_combat_results_listener::apply_results()	0ff2dbc955cd	Complete's own; one load still adds its registers in the other order (99.91)
+t_combat_results_listener::message_processed()	fb27d790e7ed	Complete's own, read: no helper is written out
+t_combat_results_listener::process_message(t_counted_ptr<t_network_message>)	ebba01a35516	Complete's own, read: no helper is written out
+t_combat_results_listener::set_default_results()	9195de1a8819	Complete's own, read: no helper is written out
+t_combat_results_listener::t_combat_results_listener(t_combat_context &, unsigned long, const t_combat_escape_data &)	1ae6aaea066f	Complete's own, read: no helper is written out
+t_combat_results_listener::wait_for_results()	822e5bc764bb	Complete's own, read: no helper is written out
+t_combat_results_listener::~t_combat_results_listener()	86f37fd63d67	Complete's own, read: no helper is written out

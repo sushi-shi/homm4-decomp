@@ -1,4 +1,4 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_sanctuary::get_creatures()	080f7fa6370c	names3	read beside 2002, nothing lost
-t_sanctuary::get_creatures() const	080f7fa6370c	names3	read beside 2002, nothing lost
+name	hash	note
+t_sanctuary::get_creatures()	080f7fa6370c	read beside 2002, nothing lost
+t_sanctuary::get_creatures() const	080f7fa6370c	read beside 2002, nothing lost

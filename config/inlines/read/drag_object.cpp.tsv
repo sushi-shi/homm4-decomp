@@ -1,4 +1,4 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_drag_object::accepted(t_window *)	b4f911769096	names5	equal to 2002
-t_drag_object::t_drag_object(t_screen_point)	b4f911769096	names5	equal to 2002
+name	hash	note
+t_drag_object::accepted(t_window *)	b4f911769096	equal to 2002
+t_drag_object::t_drag_object(t_screen_point)	b4f911769096	equal to 2002

@@ -1,3 +1,3 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_has_defense::get_defense(bool) const	ec289d20ab8a	names2	OURS: nobody calls it and 2002 has no such name; the callers write the product out. To be removed with the next build of all units
+name	hash	note
+t_has_defense::get_defense(bool) const	ec289d20ab8a	OURS: nobody calls it and 2002 has no such name; the callers write the product out. To be removed with the next build of all units

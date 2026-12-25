@@ -1,3 +1,3 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_script_trigger_event::get_event_name() const	3716617717ba	names1	size and calls equal 2002, or came with Complete
+name	hash	note
+t_script_trigger_event::get_event_name() const	3716617717ba	size and calls equal 2002, or came with Complete

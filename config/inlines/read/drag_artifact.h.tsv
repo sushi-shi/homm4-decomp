@@ -1,9 +1,9 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_drag_artifact::get_artifact()	b8e45277efb7	h4-townwin	local window put back; the rest is as in 2002
-t_drag_artifact::get_source()	5224d23193f3	h4-townwin	local window put back; the rest is as in 2002
-t_drag_artifact_source::get_artifact() const	1b431c56562e	h4-townwin	local window put back; the rest is as in 2002
-t_drag_artifact_source::get_backpack_slot() const	7bbe73194e62	h4-townwin	local window put back; the rest is as in 2002
-t_drag_artifact_source::get_slot() const	c5633c9682de	h4-townwin	local window put back; the rest is as in 2002
-t_drag_artifact_source::get_stack() const	ce4820f51a61	h4-townwin	local window put back; the rest is as in 2002
-t_drag_artifact_source_holder::~t_drag_artifact_source_holder()	b4f911769096	h4-townwin	local window put back; the rest is as in 2002
+name	hash	note
+t_drag_artifact::get_artifact()	b8e45277efb7	local window put back; the rest is as in 2002
+t_drag_artifact::get_source()	5224d23193f3	local window put back; the rest is as in 2002
+t_drag_artifact_source::get_artifact() const	1b431c56562e	local window put back; the rest is as in 2002
+t_drag_artifact_source::get_backpack_slot() const	7bbe73194e62	local window put back; the rest is as in 2002
+t_drag_artifact_source::get_slot() const	c5633c9682de	local window put back; the rest is as in 2002
+t_drag_artifact_source::get_stack() const	ce4820f51a61	local window put back; the rest is as in 2002
+t_drag_artifact_source_holder::~t_drag_artifact_source_holder()	b4f911769096	local window put back; the rest is as in 2002

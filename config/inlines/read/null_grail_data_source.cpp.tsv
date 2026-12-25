@@ -1,4 +1,4 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_null_grail_data_source::get()	fc206fd11701	names2	equal to 2002 in size and calls
-t_null_grail_data_source::gets_global_grail_effects(t_town_type) const	471923a36e09	names2	equal to 2002 in size and calls
+name	hash	note
+t_null_grail_data_source::get()	fc206fd11701	equal to 2002 in size and calls
+t_null_grail_data_source::gets_global_grail_effects(t_town_type) const	471923a36e09	equal to 2002 in size and calls

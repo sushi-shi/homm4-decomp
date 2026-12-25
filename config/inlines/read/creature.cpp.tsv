@@ -1,57 +1,57 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_creature::add(const t_creature &)	1aca64102e53	names1	equal to 2002
-t_creature::can_add(const t_creature_stack &) const	85c095aaaa7b	names1	equal to 2002
-t_creature::can_add(t_creature_type) const	b6e26461c276	names1	equal to 2002
-t_creature::clone() const	b4dc509a214a	names1	equal to 2002
-t_creature::compute_scouting_range() const	8252a369a07b	names1	equal to 2002
-t_creature::get_adv_model() const	8dcca7759249	names1	not in 2002 under this signature; read, only passes the type on
-t_creature::get_alignment() const	5804de33322f	names1	equal to 2002
-t_creature::get_anti_stealth_level() const	bb92b89119bf	names1	equal to 2002
-t_creature::get_army_name() const	ce790ef769e4	names1	equal to 2002
-t_creature::get_combat_model(double) const	a3ab0cbaed24	names1	equal to 2002
-t_creature::get_combat_movement() const	712ce65d59bd	names1	equal to 2002
-t_creature::get_const_creature() const	53dedd0ef0a7	names1	equal to 2002
-t_creature::get_damage_high() const	ba20cf7e3639	names1	equal to 2002
-t_creature::get_damage_low() const	77f0bf4bac8c	names1	equal to 2002
-t_creature::get_defense(bool, const t_creature_array &) const	e866d6defc88	names1	equal to 2002
-t_creature::get_defense_basic(bool) const	1c60010821fa	names1	equal to 2002
-t_creature::get_defense_bonus(bool) const	fd7f8f1cc8e7	names1	equal to 2002
-t_creature::get_defense_reduction(bool) const	d6d3ea2e4fc6	names1	equal to 2002
-t_creature::get_experience_value(int) const	44c49db89f3c	names1	equal to 2002
-t_creature::get_hit_points() const	a990cd44a01f	names1	equal to 2002
-t_creature::get_income(int, t_material_array &) const	ca909ff5ef1e	names1	equal to 2002
-t_creature::get_luck_bonus(const t_hero &) const	eae9e53c9149	names1	equal to 2002
-t_creature::get_magic_resistance(int, t_spell) const	1964ea6233d4	names1	2002 took a player too; same calls, Complete's list of creatures is longer
-t_creature::get_maximum_spell_points() const	f838f8d6568d	names1	equal to 2002
-t_creature::get_missile_type() const	325b1e9d8a39	names1	equal to 2002
-t_creature::get_morale(const t_creature_array &) const	8c44f181f126	names1	equal to 2002
-t_creature::get_morale_bonus(const t_hero &) const	4a8b01bac929	names1	equal to 2002
-t_creature::get_move_cost(t_terrain_type) const	9a0b107015e2	names1	equal to 2002
-t_creature::get_name(bool, int) const	5263f0fec83d	names1	equal to 2002
-t_creature::get_number() const	af50cce61249	names1	equal to 2002
-t_creature::get_offense(bool) const	9a235d96456b	names1	equal to 2002
-t_creature::get_offense(bool, const t_creature_array &) const	5aaa77f7afd3	names1	equal to 2002
-t_creature::get_portrait(int, bool) const	21fc915b1a5e	names1	equal to 2002
-t_creature::get_right_click_text() const	c81388f57e0b	names1	equal to 2002
-t_creature::get_shots() const	57b29f24cfca	names1	equal to 2002
-t_creature::get_speed() const	2471b2b395f2	names1	equal to 2002
-t_creature::get_speed(const t_creature_array &) const	074c1d0ee960	names1	equal to 2002
-t_creature::get_spell_points() const	f838f8d6568d	names1	equal to 2002
-t_creature::get_spell_power(t_spell, const t_abstract_grail_data_source &, int) const	0583ba0914b2	names1	equal to 2002
-t_creature::get_stealth_level() const	7c626093a9ac	names1	equal to 2002
-t_creature::get_stoning_chance() const	0198412be51e	names1	equal to 2002
-t_creature::get_traits() const	d265c4286b35	names1	equal to 2002
-t_creature::has_ability(t_creature_ability) const	b0dd11d33a0d	names1	equal to 2002
-t_creature::is_active() const	11664b9bcd20	names1	equal to 2002
-t_creature::is_native_terrain(t_terrain_type) const	be967b3b51c1	names1	equal to 2002
-t_creature::is_undead() const	ec0d9cfb540a	names1	equal to 2002
-t_creature::knows_spell(t_spell) const	3331186936e2	names1	equal to 2002
-t_creature::preplacement(t_adventure_map &, int, t_player *)	c620705fdbbe	names1	equal to 2002
-t_creature::process_new_day(t_player *, bool, t_creature_array *, int)	3c53ce2d5f29	names1	equal to 2002
-t_creature::read(std::streambuf &)	12965662d304	names1	equal to 2002
-t_creature::read_from_map(std::streambuf &)	dd10690a8de2	names1	equal to 2002
-t_creature::remove(int)	0f6c20e6a836	names1	equal to 2002
-t_creature::t_creature()	641d5a33f29a	names1	equal to 2002
-t_creature::t_creature(t_creature_type, int)	08dc7066bd34	names1	equal to 2002
-t_creature::write(std::streambuf &) const	9f38348b30e3	names1	equal to 2002
+name	hash	note
+t_creature::add(const t_creature &)	1aca64102e53	equal to 2002
+t_creature::can_add(const t_creature_stack &) const	85c095aaaa7b	equal to 2002
+t_creature::can_add(t_creature_type) const	b6e26461c276	equal to 2002
+t_creature::clone() const	b4dc509a214a	equal to 2002
+t_creature::compute_scouting_range() const	8252a369a07b	equal to 2002
+t_creature::get_adv_model() const	8dcca7759249	not in 2002 under this signature; read, only passes the type on
+t_creature::get_alignment() const	5804de33322f	equal to 2002
+t_creature::get_anti_stealth_level() const	bb92b89119bf	equal to 2002
+t_creature::get_army_name() const	ce790ef769e4	equal to 2002
+t_creature::get_combat_model(double) const	a3ab0cbaed24	equal to 2002
+t_creature::get_combat_movement() const	712ce65d59bd	equal to 2002
+t_creature::get_const_creature() const	53dedd0ef0a7	equal to 2002
+t_creature::get_damage_high() const	ba20cf7e3639	equal to 2002
+t_creature::get_damage_low() const	77f0bf4bac8c	equal to 2002
+t_creature::get_defense(bool, const t_creature_array &) const	e866d6defc88	equal to 2002
+t_creature::get_defense_basic(bool) const	1c60010821fa	equal to 2002
+t_creature::get_defense_bonus(bool) const	fd7f8f1cc8e7	equal to 2002
+t_creature::get_defense_reduction(bool) const	d6d3ea2e4fc6	equal to 2002
+t_creature::get_experience_value(int) const	44c49db89f3c	equal to 2002
+t_creature::get_hit_points() const	a990cd44a01f	equal to 2002
+t_creature::get_income(int, t_material_array &) const	ca909ff5ef1e	equal to 2002
+t_creature::get_luck_bonus(const t_hero &) const	eae9e53c9149	equal to 2002
+t_creature::get_magic_resistance(int, t_spell) const	1964ea6233d4	2002 took a player too; same calls, Complete's list of creatures is longer
+t_creature::get_maximum_spell_points() const	f838f8d6568d	equal to 2002
+t_creature::get_missile_type() const	325b1e9d8a39	equal to 2002
+t_creature::get_morale(const t_creature_array &) const	8c44f181f126	equal to 2002
+t_creature::get_morale_bonus(const t_hero &) const	4a8b01bac929	equal to 2002
+t_creature::get_move_cost(t_terrain_type) const	9a0b107015e2	equal to 2002
+t_creature::get_name(bool, int) const	5263f0fec83d	equal to 2002
+t_creature::get_number() const	af50cce61249	equal to 2002
+t_creature::get_offense(bool) const	9a235d96456b	equal to 2002
+t_creature::get_offense(bool, const t_creature_array &) const	5aaa77f7afd3	equal to 2002
+t_creature::get_portrait(int, bool) const	21fc915b1a5e	equal to 2002
+t_creature::get_right_click_text() const	c81388f57e0b	equal to 2002
+t_creature::get_shots() const	57b29f24cfca	equal to 2002
+t_creature::get_speed() const	2471b2b395f2	equal to 2002
+t_creature::get_speed(const t_creature_array &) const	074c1d0ee960	equal to 2002
+t_creature::get_spell_points() const	f838f8d6568d	equal to 2002
+t_creature::get_spell_power(t_spell, const t_abstract_grail_data_source &, int) const	0583ba0914b2	equal to 2002
+t_creature::get_stealth_level() const	7c626093a9ac	equal to 2002
+t_creature::get_stoning_chance() const	0198412be51e	equal to 2002
+t_creature::get_traits() const	d265c4286b35	equal to 2002
+t_creature::has_ability(t_creature_ability) const	b0dd11d33a0d	equal to 2002
+t_creature::is_active() const	11664b9bcd20	equal to 2002
+t_creature::is_native_terrain(t_terrain_type) const	be967b3b51c1	equal to 2002
+t_creature::is_undead() const	ec0d9cfb540a	equal to 2002
+t_creature::knows_spell(t_spell) const	3331186936e2	equal to 2002
+t_creature::preplacement(t_adventure_map &, int, t_player *)	c620705fdbbe	equal to 2002
+t_creature::process_new_day(t_player *, bool, t_creature_array *, int)	3c53ce2d5f29	equal to 2002
+t_creature::read(std::streambuf &)	12965662d304	equal to 2002
+t_creature::read_from_map(std::streambuf &)	dd10690a8de2	equal to 2002
+t_creature::remove(int)	0f6c20e6a836	equal to 2002
+t_creature::t_creature()	641d5a33f29a	equal to 2002
+t_creature::t_creature(t_creature_type, int)	08dc7066bd34	equal to 2002
+t_creature::write(std::streambuf &) const	9f38348b30e3	equal to 2002

@@ -1,5 +1,5 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-read_string16(std::streambuf &, std::string &)	898efbab9a35	tidy1	equal to 2002
-t_streambuf_read_failure::what() const	8e44dcde93d7	tidy1	equal to 2002
-t_streambuf_write_failure::what() const	8e44dcde93d7	tidy1	equal to 2002
+name	hash	note
+read_string16(std::streambuf &, std::string &)	898efbab9a35	equal to 2002
+t_streambuf_read_failure::what() const	8e44dcde93d7	equal to 2002
+t_streambuf_write_failure::what() const	8e44dcde93d7	equal to 2002

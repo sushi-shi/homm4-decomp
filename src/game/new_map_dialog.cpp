@@ -600,11 +600,11 @@ void t_new_map_item::set(t_new_map_file_info const& info)
 
 		t_map_header const& header = get_map_header(info);
 
-		if (header.size <= 76)
+		if (header.size <= k_small_map_size)
 			text = "S";
-		else if (header.size <= 152)
+		else if (header.size <= k_medium_map_size)
 			text = "M";
-		else if (header.size <= 228)
+		else if (header.size <= k_large_map_size)
 			text = "L";
 		else
 			text = "XL";

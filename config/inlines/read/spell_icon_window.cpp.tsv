@@ -1,5 +1,5 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_spell_icon_window::right_button_up(const t_mouse_event &)	b7ae94e18e8f	names1	size and calls equal 2002, or came with Complete
-t_spell_icon_window::set_spell(t_spell)	d315e46aa913	names1	size and calls equal 2002, or came with Complete
-t_spell_icon_window::t_spell_icon_window(t_spell, const t_screen_rect &, t_window *)	b3855bdc70d8	names1	size and calls equal 2002, or came with Complete
+name	hash	note
+t_spell_icon_window::right_button_up(const t_mouse_event &)	b7ae94e18e8f	size and calls equal 2002, or came with Complete
+t_spell_icon_window::set_spell(t_spell)	d315e46aa913	size and calls equal 2002, or came with Complete
+t_spell_icon_window::t_spell_icon_window(t_spell, const t_screen_rect &, t_window *)	b3855bdc70d8	size and calls equal 2002, or came with Complete

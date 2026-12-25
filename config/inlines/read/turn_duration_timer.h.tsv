@@ -1,4 +1,4 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_turn_duration_timer_suspender::t_turn_duration_timer_suspender(t_counted_ptr<t_turn_duration_timer>)	9b062e577cb7	names1	Complete's own, not in 2002; read, nothing written out
-t_turn_duration_timer_suspender::~t_turn_duration_timer_suspender()	0adbbeca99f4	names1	Complete's own, not in 2002; read, nothing written out
+name	hash	note
+t_turn_duration_timer_suspender::t_turn_duration_timer_suspender(t_counted_ptr<t_turn_duration_timer>)	9b062e577cb7	Complete's own, not in 2002; read, nothing written out
+t_turn_duration_timer_suspender::~t_turn_duration_timer_suspender()	0adbbeca99f4	Complete's own, not in 2002; read, nothing written out

@@ -1,3 +1,3 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_adv_magi_eye::place(t_adventure_map &, const t_adv_map_point &)	eb93b70bbfd5	names5	equal to 2002
+name	hash	note
+t_adv_magi_eye::place(t_adventure_map &, const t_adv_map_point &)	eb93b70bbfd5	equal to 2002

@@ -1,52 +1,52 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-arrange(t_window_list::iterator, t_window_list::iterator, t_screen_point, t_screen_point, t_screen_rect &, t_vertical_alignment)	e90bda7f7f0b	codecs2	equal to 2002
-arrange_display_window_line(t_window_list::iterator, t_window_list::iterator, t_window_list::iterator, t_window_list::iterator, t_screen_rect &, bool)	889fc406757a	codecs2	equal to 2002
-arrange_display_windows(t_window_list::iterator, t_window_list::iterator, t_window_list::iterator, t_window_list::iterator, t_screen_rect &, bool, int)	f84f1d65497e	codecs2	+4, all calls equal; not found
-arrange_with_size(t_window_list::iterator, t_window_list::iterator, t_screen_point, const std::vector<int> &, t_screen_point, t_screen_rect &, t_vertical_alignment)	ae7b33ae6b2a	codecs2	equal to 2002
-create_text_background(const t_screen_rect &, t_window *)	b6f44e1bac27	codecs2	equal to 2002
-find_extent(t_window_list::const_iterator, t_window_list::const_iterator)	f0ca66793ef8	codecs2	equal to 2002
-get_size(t_window_list::iterator, t_window_list::iterator)	a369112fcac8	codecs2	equal to 2002
-t_basic_dialog::add_artifact(const t_artifact &, int, bool)	3db79c1fea60	h4-townwin	t_screen_point origin = t_screen_point(...); exact with SP5 and RTM
-t_basic_dialog::add_attack(int)	0969695d2271	codecs2	equal to 2002
-t_basic_dialog::add_button(t_button *)	ae4d82569fd7	codecs2	equal to 2002
-t_basic_dialog::add_cancel_button()	ec6ca63b7a57	codecs2	equal to 2002
-t_basic_dialog::add_close_button(t_button *, int)	ecd78ac13e3b	codecs2	equal to 2002
-t_basic_dialog::add_creature(const t_creature_stack &, bool)	1dc0b46f478b	codecs2	equal to 2002
-t_basic_dialog::add_creature(t_creature_type, int, bool)	98bb159cba5f	codecs2	equal to 2002
-t_basic_dialog::add_creature_icon(const t_creature_stack &, const std::string &, const std::string &)	80ce35604feb	codecs2	equal to 2002
-t_basic_dialog::add_creature_icon(t_creature_type, const std::string &, const std::string &)	7999fc3c8201	codecs2	equal to 2002
-t_basic_dialog::add_creatures(const t_creature_array &, bool)	16bfc19712e2	codecs2	equal to 2002
-t_basic_dialog::add_damage(int, int, bool)	a14a765057a5	codecs2	equal to 2002
-t_basic_dialog::add_defense(int)	02cbae7a3292	codecs2	equal to 2002
-t_basic_dialog::add_display_window(t_window *, const std::string &)	4cad8694ebb4	codecs2	2002 has one call more behind the constructor of rect (0x16 and 0x28 bytes); not found
-t_basic_dialog::add_experience(int)	7ebfc2e34b4a	codecs2	equal to 2002
-t_basic_dialog::add_experience(int, t_hero *)	54ff521efc02	codecs2	equal to 2002
-t_basic_dialog::add_experience_icon()	0030f938ec8d	codecs2	equal to 2002
-t_basic_dialog::add_hit_points(int, bool)	6f38c776cb7b	codecs2	equal to 2002
-t_basic_dialog::add_luck(int)	8b583425cc72	codecs2	equal to 2002
-t_basic_dialog::add_material(t_material, int, bool, bool)	b36b249ff8a6	codecs2	equal to 2002
-t_basic_dialog::add_materials(const t_material_array &, bool)	596c226b4a70	codecs2	equal to 2002
-t_basic_dialog::add_morale(int)	841550503951	codecs2	equal to 2002
-t_basic_dialog::add_movement(int)	8aac241ef18c	codecs2	equal to 2002
-t_basic_dialog::add_ok_button()	eccc42e8bb67	codecs2	equal to 2002
-t_basic_dialog::add_skill(const t_skill &, bool)	1045cb492a2c	codecs2	equal to 2002
-t_basic_dialog::add_speed(int)	08c9bf4fd0e3	codecs2	equal to 2002
-t_basic_dialog::add_spell(t_spell, bool)	f720899f89cb	codecs2	all calls equal; -3, a place of the frame beyond 0x80
-t_basic_dialog::add_spell_points(int)	6d66bbc3a1a6	codecs2	equal to 2002
-t_basic_dialog::add_statistic(const std::string &, int, const std::string &, bool)	b76b639446da	codecs2	equal to 2002
-t_basic_dialog::arrange_all(const t_screen_rect &, bool, const t_screen_rect &)	91f9bf0a66e9	codecs2	equal to 2002
-t_basic_dialog::clear_default_result()	2083be35cb2e	codecs2	only in Complete, no helper fits
-t_basic_dialog::close_click(t_button *)	48e0dd101c95	codecs2	equal to 2002
-t_basic_dialog::close_click_result(t_button *, int)	8e872b30bae6	codecs2	equal to 2002
-t_basic_dialog::close_with_default_result()	3ab4d211531b	codecs2	only in Complete, no helper fits
-t_basic_dialog::create_title()	2b1e60d92190	codecs2	Complete: set_center_vertical and half of the width; the rest is equal to 2002
-t_basic_dialog::open(bool)	b36479655c0b	codecs2	equal to 2002
-t_basic_dialog::open(t_screen_point, const t_screen_rect &, bool, t_vertical_alignment, bool)	27e94f50c2cd	codecs2	equal to 2002
-t_basic_dialog::set_color(t_pixel_24)	ab990f29bf43	codecs2	equal to 2002
-t_basic_dialog::set_default_result(int)	56e5ae8fe881	codecs2	only in Complete, no helper fits
-t_basic_dialog::set_drop_shadow(bool, t_pixel_24)	72ab0f7caaa3	codecs2	equal to 2002
-t_basic_dialog::set_font(t_cached_ptr<t_font>)	fc7ab94b0b41	codecs2	equal to 2002
-t_basic_dialog::set_text(const std::string &, t_justification)	09bfe16ec6c2	codecs2	2002 constructs one object more behind rect (8 bytes, no destructor, never used: a point or a rectangle); its type is not proven, so it is not written
-t_basic_dialog::set_title(const std::string &)	7770b72a36e8	codecs2	equal to 2002
-t_basic_dialog::t_basic_dialog(t_window *)	be70d90386f8	codecs2	Complete: the member of the default result; the order of the rest is 2002's
+name	hash	note
+arrange(t_window_list::iterator, t_window_list::iterator, t_screen_point, t_screen_point, t_screen_rect &, t_vertical_alignment)	e90bda7f7f0b	equal to 2002
+arrange_display_window_line(t_window_list::iterator, t_window_list::iterator, t_window_list::iterator, t_window_list::iterator, t_screen_rect &, bool)	889fc406757a	equal to 2002
+arrange_display_windows(t_window_list::iterator, t_window_list::iterator, t_window_list::iterator, t_window_list::iterator, t_screen_rect &, bool, int)	f84f1d65497e	+4, all calls equal; not found
+arrange_with_size(t_window_list::iterator, t_window_list::iterator, t_screen_point, const std::vector<int> &, t_screen_point, t_screen_rect &, t_vertical_alignment)	ae7b33ae6b2a	equal to 2002
+create_text_background(const t_screen_rect &, t_window *)	b6f44e1bac27	equal to 2002
+find_extent(t_window_list::const_iterator, t_window_list::const_iterator)	f0ca66793ef8	equal to 2002
+get_size(t_window_list::iterator, t_window_list::iterator)	a369112fcac8	equal to 2002
+t_basic_dialog::add_artifact(const t_artifact &, int, bool)	3db79c1fea60	t_screen_point origin = t_screen_point(...); exact with SP5 and RTM
+t_basic_dialog::add_attack(int)	0969695d2271	equal to 2002
+t_basic_dialog::add_button(t_button *)	ae4d82569fd7	equal to 2002
+t_basic_dialog::add_cancel_button()	ec6ca63b7a57	equal to 2002
+t_basic_dialog::add_close_button(t_button *, int)	ecd78ac13e3b	equal to 2002
+t_basic_dialog::add_creature(const t_creature_stack &, bool)	1dc0b46f478b	equal to 2002
+t_basic_dialog::add_creature(t_creature_type, int, bool)	98bb159cba5f	equal to 2002
+t_basic_dialog::add_creature_icon(const t_creature_stack &, const std::string &, const std::string &)	80ce35604feb	equal to 2002
+t_basic_dialog::add_creature_icon(t_creature_type, const std::string &, const std::string &)	7999fc3c8201	equal to 2002
+t_basic_dialog::add_creatures(const t_creature_array &, bool)	16bfc19712e2	equal to 2002
+t_basic_dialog::add_damage(int, int, bool)	a14a765057a5	equal to 2002
+t_basic_dialog::add_defense(int)	02cbae7a3292	equal to 2002
+t_basic_dialog::add_display_window(t_window *, const std::string &)	4cad8694ebb4	2002 has one call more behind the constructor of rect (0x16 and 0x28 bytes); not found
+t_basic_dialog::add_experience(int)	7ebfc2e34b4a	equal to 2002
+t_basic_dialog::add_experience(int, t_hero *)	54ff521efc02	equal to 2002
+t_basic_dialog::add_experience_icon()	0030f938ec8d	equal to 2002
+t_basic_dialog::add_hit_points(int, bool)	6f38c776cb7b	equal to 2002
+t_basic_dialog::add_luck(int)	8b583425cc72	equal to 2002
+t_basic_dialog::add_material(t_material, int, bool, bool)	b36b249ff8a6	equal to 2002
+t_basic_dialog::add_materials(const t_material_array &, bool)	596c226b4a70	equal to 2002
+t_basic_dialog::add_morale(int)	841550503951	equal to 2002
+t_basic_dialog::add_movement(int)	8aac241ef18c	equal to 2002
+t_basic_dialog::add_ok_button()	eccc42e8bb67	equal to 2002
+t_basic_dialog::add_skill(const t_skill &, bool)	1045cb492a2c	equal to 2002
+t_basic_dialog::add_speed(int)	08c9bf4fd0e3	equal to 2002
+t_basic_dialog::add_spell(t_spell, bool)	f720899f89cb	all calls equal; -3, a place of the frame beyond 0x80
+t_basic_dialog::add_spell_points(int)	6d66bbc3a1a6	equal to 2002
+t_basic_dialog::add_statistic(const std::string &, int, const std::string &, bool)	b76b639446da	equal to 2002
+t_basic_dialog::arrange_all(const t_screen_rect &, bool, const t_screen_rect &)	91f9bf0a66e9	equal to 2002
+t_basic_dialog::clear_default_result()	2083be35cb2e	only in Complete, no helper fits
+t_basic_dialog::close_click(t_button *)	48e0dd101c95	equal to 2002
+t_basic_dialog::close_click_result(t_button *, int)	8e872b30bae6	equal to 2002
+t_basic_dialog::close_with_default_result()	3ab4d211531b	only in Complete, no helper fits
+t_basic_dialog::create_title()	2b1e60d92190	Complete: set_center_vertical and half of the width; the rest is equal to 2002
+t_basic_dialog::open(bool)	b36479655c0b	equal to 2002
+t_basic_dialog::open(t_screen_point, const t_screen_rect &, bool, t_vertical_alignment, bool)	27e94f50c2cd	equal to 2002
+t_basic_dialog::set_color(t_pixel_24)	ab990f29bf43	equal to 2002
+t_basic_dialog::set_default_result(int)	56e5ae8fe881	only in Complete, no helper fits
+t_basic_dialog::set_drop_shadow(bool, t_pixel_24)	72ab0f7caaa3	equal to 2002
+t_basic_dialog::set_font(t_cached_ptr<t_font>)	fc7ab94b0b41	equal to 2002
+t_basic_dialog::set_text(const std::string &, t_justification)	09bfe16ec6c2	2002 constructs one object more behind rect (8 bytes, no destructor, never used: a point or a rectangle); its type is not proven, so it is not written
+t_basic_dialog::set_title(const std::string &)	7770b72a36e8	equal to 2002
+t_basic_dialog::t_basic_dialog(t_window *)	be70d90386f8	Complete: the member of the default result; the order of the rest is 2002's

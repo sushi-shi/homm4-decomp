@@ -39,5 +39,8 @@ everything above the ground; where an army goes away, the land stays known, but 
 With `--eight-armies` red has five more armies, of one peasant each, to the left of the sand. Eight is the most that a player
 can have, so a town cannot make another one for creatures that leave its garrison.
 
+With `--artifact WORD` a random minor artifact lies before the strong army, at 0, -48, and the map allows only the artifact with
+this word of the game, such as `nomad_blackbow`. So the game must choose it, if it is a minor one.
+
 In the first map of the campaign a script lets red win on the first day. In the second one the best hero of the map before
 comes instead of Summoner, at 64, -80.

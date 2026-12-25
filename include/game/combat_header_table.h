@@ -10,7 +10,7 @@
 #include <string>
 #include <vector>
 
-#include "combat_object_model_base.h"
+#include "combat_object_model.h"
 
 struct t_combat_header_obstacle_data
 {

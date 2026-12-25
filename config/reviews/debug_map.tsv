@@ -213,6 +213,7 @@ types	creature_stack	?get_magic_resistance@t_creature_stack@@*	Complete gives th
 types	simulated_combat	??0t_simulated_combat_creature@@*	Complete gives the percentage of the magic dampener where 2002 gave the player.
 types	academy	?add_experience@t_hero@@*	Takes the frame: the dialogs of Complete have the base t_adventure_frame_listener.
 types	adventure_ai	?bound_handler@@*Vt_pathfinding_subject@@*	The type information of Complete calls the class t_creature_array_wrapper.
+types	adventure_frame	?get_saved_combat@t_adventure_map@*	0x4a8ef0 returns a t_counted_ptr by value: it writes through a hidden argument and takes it off with its ret.
 types	*	*t_shared_ptr@Vt_player@@*	Complete counts the players themselves: its vector of them has 4 bytes for each, a t_shared_ptr takes 12.
 types	adventure_map	?get_respawn_as_*_creature@*	67 creatures in 2002, 74 in Complete.
 types	adventure_map	?get_bitset@@*	232 artifacts in 2002, 248 in Complete.
@@ -235,6 +236,7 @@ spelling	adventure_events_playback	?*@t_adventure_event_playback@@*	Virtual in C
 spelling	adventure_map	??[_1]*t_saved_combat@@*	Virtual in Complete, by its tables.
 spelling	quest_site	?execute@t_abstract_script_action@@*	The tables of Complete have no places for the five short ones.
 types	adventure_map	?sum_land_transitions@@*	Complete moved is_land with this helper to the abstract tile: 0x405350 stands among the functions of abstract_adventure_map.
+types	adventure_map	??0t_artifact_set@*	Complete has more artifacts: 248 instead of 232.
 name	script_adjust_hero_attribute	?k_factory@?$t_script_action_base@$0BP@*	2002 raised the attack here by mistake; the class name in Complete is t_script_hero_increase_defense (0xa7adeb).
 string	adventure_frame	m_comm_session.getlocalid()	Complete has no t_network_session: t_network_manager took its place.
 string	adventure_frame	c:\work\game\network_session.h	Complete has no t_network_session: t_network_manager took its place.
@@ -243,3 +245,4 @@ string	adventure_frame	bufferdesc.data	Complete has no t_network_session: t_netw
 string	network_session	*	Complete has no t_network_session, and t_counted_thread_safe_object, whose assert this is, went with it.
 string	combat_window	*	The objects of the battlefield have no numbers in Complete, so there is no get_battlefield_id with its assert.
 string	adventure_map_window	*failed*	The program has none of these texts: t_constructor_failure gives no reason in Complete.
+variable	run_combat	?g_waiting_*_ptr@@*	The .bss of Complete has no place for them between _$S112 and Wios_init.

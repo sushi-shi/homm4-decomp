@@ -105,14 +105,14 @@ impl Fields {
         self.number("expansion", header.expansion);
         self.number("size", header.size);
         self.number("levels", header.levels);
-        self.number("unknown 30", header.number);
+        self.number("terrain seed", header.terrain_seed);
         self.number("players", header.players.len());
         self.number("human players", header.players.iter().filter(|player| player.human).count());
         self.number("human teams", human_teams);
         self.number("difficulty", header.difficulty);
         self.text("victory condition", header.victory_condition.unwrap_or(b"default_victory_condition"));
         self.text("loss condition", header.loss_condition.unwrap_or(b"default_loss_condition"));
-        self.flag("unknown 64", header.towns_win);
+        self.flag("standard victory", header.standard_victory);
         for colour in (0..6).filter_map(Colour::new) {
             // The last one counts if a colour is there twice.
             let player = header.players.iter().filter(|player| player.colour == colour).last();
@@ -132,8 +132,8 @@ impl Fields {
             self.text("picture", scene.picture);
             self.text("voice", scene.voice);
         }
-        self.text("carryover description", header.text);
-        self.flag("unknown d4", header.multiplayer);
+        self.text("carryover description", header.carryover);
+        self.flag("multiplayer", header.multiplayer);
     }
 
     /// A campaign, and each map in it with the bytes that are left behind it.
@@ -219,11 +219,11 @@ impl Fields {
                 self.number("count", count);
             }
         }
-        for PlayerLimit { colour, level, unknown } in map.limits.iter() {
+        for PlayerLimit { colour, level, importance } in map.limits.iter() {
             self.number("colour", colour.number());
             self.flag("has level", level.is_some());
             level.iter().for_each(|level| self.number("level", level));
-            self.number("player unknown", unknown);
+            self.number("player importance", importance);
         }
         self.rules(&map.rules);
         self.number("objects", map.objects.len());
@@ -232,8 +232,8 @@ impl Fields {
             self.body(&body);
         }
         self.number("tiles", map.tiles.cells.len());
-        for Tile { terrain, variant, road, rock, unknown, seen, transitions, roads } in map.tiles.cells.iter() {
-            let ground = [terrain as u32, variant.into(), road.into(), rock.into(), unknown.into(), seen];
+        for Tile { terrain, variant, road, rock, rock_transition, seen, transitions, roads } in map.tiles.cells.iter() {
+            let ground = [terrain as u32, variant.into(), road.into(), rock.into(), rock_transition.into(), seen];
             let over = [transitions.len(), roads.len()].map(|count| u32::try_from(count).unwrap_or(u32::MAX));
             self.numbers("tile", ground.into_iter().chain(over));
             for Transition { terrain, variant, image, set } in transitions.iter() {
@@ -258,7 +258,7 @@ impl Fields {
         self.number("expansion", header.expansion);
         self.number("size", header.size);
         self.number("levels", header.levels);
-        self.number("number", header.number);
+        self.number("terrain seed", header.terrain_seed);
         self.number("players", header.players.len());
         for Player { colour, human, unused, towns } in header.players.iter() {
             self.number("colour", colour.number());
@@ -275,10 +275,10 @@ impl Fields {
             self.flag("has condition", words.is_some());
             words.iter().for_each(|words| self.text(label, words));
         }
-        self.flag("towns win", header.towns_win);
+        self.flag("standard victory", header.standard_victory);
         self.scene(header.before.as_ref());
         self.scene(header.after.as_ref());
-        self.text("text", header.text);
+        self.text("carryover", header.carryover);
         self.flag("multiplayer", header.multiplayer);
     }
 
@@ -300,13 +300,13 @@ impl Fields {
         self.flag("has spells", rules.spells.is_some());
         rules.spells.iter().for_each(|set| self.sized("spells", set));
         rules.scenes.iter().for_each(|scene| self.scene(scene.as_ref()));
-        rules.more_artifacts.iter().flatten().for_each(|set| self.sized("more artifacts", set));
+        rules.carried_artifacts.iter().flatten().for_each(|set| self.sized("carried artifacts", set));
         let Some(importances) = &rules.importances else { return };
         self.number("artifact importances", importances.artifacts.len());
         for Importance { what, importance } in importances.artifacts.iter() {
             self.numbers("importance", [what.number(), importance.into()]);
         }
-        for spells in [&importances.spells, &importances.more_spells] {
+        for spells in [&importances.parchments, &importances.scrolls] {
             self.number("spell importances", spells.len());
             for Importance { what, importance } in spells.iter() {
                 self.numbers("importance", [what.number(), importance.into()]);
@@ -425,7 +425,7 @@ impl Fields {
         self.events(&town.events, false);
         self.flag("has skills", town.skills.is_some());
         town.skills.iter().flatten().for_each(|set| self.bits("skills", set));
-        self.number("town unknown", town.unknown);
+        self.number("town importance", town.importance);
     }
 
     fn linkage(&mut self, linkage: &Linkage<'_>) {
@@ -454,7 +454,7 @@ impl Fields {
         }
         army.events.iter().for_each(|events| self.events(events, false));
         self.number("boat", army.boat.map_or(-1, i16::from));
-        self.number("army unknown", army.unknown);
+        self.number("army importance", army.importance);
         self.flag("start creatures", army.start_creatures);
     }
 
@@ -500,7 +500,7 @@ impl Fields {
         }
         self.artifacts(&hero.backpack);
         self.events(&hero.events, false);
-        self.number("hero unknown", hero.unknown);
+        self.number("hero importance", hero.importance);
     }
 
     fn artifacts(&mut self, artifacts: &Items<'_, Artifact>) {

@@ -1,7 +1,7 @@
 //! Armies, creatures, heroes and artifacts.
 //!
 //! ```text
-//! army       version(2)  owner(1)  creatures  patrol  events  boat(1) unknown(1) starts(1)
+//! army       version(2)  owner(1)  creatures  patrol  events  boat(1) importance(1) starts(1)
 //! creatures  version(2)  seven stacks, in the order of the places in the window
 //! stack      kind(1): -1 nothing, 0 creature, 1 hero
 //! ```
@@ -109,7 +109,7 @@ impl<'a> Creature<'a> {
 /// biography  name
 /// flag(1) { masteries(36) }  spells
 /// 14 x { flag(1) { artifact } }  backpack
-/// events  from 9: unknown(1)
+/// events  from 9: importance(1)
 /// ```
 ///
 /// Follows `t_hero::read_from_map` at `0x0072f4e0`.
@@ -142,8 +142,9 @@ pub struct Hero<'a> {
     pub backpack: Items<'a, Artifact>,
     /// The events of the hero.
     pub events: Events<'a>,
-    /// From version 9. The game keeps and saves it, but no use was found. 0, 1 or 2 in the maps of the game.
-    pub unknown: u8,
+    /// How much the hero matters to the computer players, "AI Priority" in the campaign editor: 0 normal, 1 high, 2 vital. From
+    /// version 9. The game keeps and saves it, but no use was found.
+    pub importance: u8,
 }
 
 /// What a hero has more than others.
@@ -195,7 +196,7 @@ impl<'a> Hero<'a> {
         let worn = Items::read(reader, 14, (), |reader, ()| optional(reader, |reader| Artifact::read(reader, ())))?;
         let backpack = counted(reader, (), Artifact::read)?;
         let events = Events::read(reader, Order::Army)?;
-        let unknown = if version >= 9 { reader.u8()? } else { 0 };
+        let importance = if version >= 9 { reader.u8()? } else { 0 };
         Ok(Self {
             version,
             kind,
@@ -210,7 +211,7 @@ impl<'a> Hero<'a> {
             worn,
             backpack,
             events,
-            unknown,
+            importance,
         })
     }
 }
@@ -233,8 +234,8 @@ pub enum Patrol {
     Free,
     /// As the file has it.
     Within {
-        /// How it behaves. The game adds 1 and knows 1 as staying near its place, within 3 cells whatever the radius
-        /// says; the meaning of the other values is unknown.
+        /// How it behaves. 0: it stays near its place, within 3 cells whatever the radius says, attacks what comes near and
+        /// goes back. 1: it wanders inside the radius.
         stance: i8,
         /// How many cells it goes away from its place.
         radius: u8,
@@ -258,7 +259,7 @@ impl Patrol {
 /// from 5: flag(1), 0: no patrol; from 4: { stance(1) radius(1) }
 /// from 6: events
 /// from 7: boat(1)
-/// from 8: unknown(1)
+/// from 8: importance(1)
 /// from 9: start creatures(1)
 /// ```
 ///
@@ -276,9 +277,9 @@ pub struct Army<'a> {
     /// The boat it is in, one of six that look like the kinds of town; from version 7. An army with nobody in it is an
     /// empty boat; `is_boat` at `0x00525b60`.
     pub boat: Option<u8>,
-    /// From version 8. The army keeps it, and hands it on to the army that comes back in its place. 0, 1 or 2 in the
-    /// maps of the game.
-    pub unknown: u8,
+    /// How much it matters to the computer players, "AI Priority" in the campaign editor: 0 normal, 1 high, 2 vital.
+    /// From version 8. The army keeps it, and hands it on to the army that comes back in its place.
+    pub importance: u8,
     /// Whether it gets the first two creatures of a kind of town at the start of the game: the kind of its owner's
     /// towns, for an army of nobody that of its leader, and for an empty boat that of the boat. From version 9.
     pub start_creatures: bool,
@@ -292,7 +293,7 @@ impl<'a> Army<'a> {
             patrol: Patrol::Usual,
             events: None,
             boat: None,
-            unknown: 0,
+            importance: 0,
             start_creatures: false,
         };
         let version = version16(reader, "an army", 9)?;
@@ -318,7 +319,7 @@ impl<'a> Army<'a> {
             army.boat = choice(reader, "a boat", 6)?;
         }
         if version >= 8 {
-            army.unknown = reader.u8()?;
+            army.importance = reader.u8()?;
         }
         army.start_creatures = version >= 9 && flag(reader)?;
         Ok(army)

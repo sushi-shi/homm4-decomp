@@ -294,11 +294,10 @@ impl Fields {
     }
 
     fn font(&mut self, font: &Font<'_>) {
-        let [unknown_10, unknown_4] = font.unknown;
         self.number("first character", font.first);
         self.number("height", font.height);
-        self.number("unknown 10", unknown_10);
-        self.number("unknown 4", unknown_4);
+        self.number("unknown 10", font.unknown);
+        self.number("base line", font.base_line);
         self.number("characters", font.glyphs().count());
         for glyph in font.glyphs() {
             self.number("width", glyph.width);

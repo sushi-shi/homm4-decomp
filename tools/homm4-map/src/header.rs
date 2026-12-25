@@ -8,14 +8,14 @@ use crate::{below, flag, optional, version16, Bits, Colour, Error, Items, Why};
 ///
 /// ```text
 /// version(2)  from 28: expansion(2)
-/// size(2)  levels(1)  number(4)
+/// size(2)  levels(1)  terrain seed(4)
 /// players(1)  { colour(1) human(1) unused(1) town kinds }...
 /// name  difficulty(1)  description
 /// team version(2)  teams(1)  { colours(1) }...
 /// flag(1) { text of the loss condition }  flag(1) { text of the victory condition }
-/// from 25: towns win(1)
+/// from 25: standard victory(1)
 /// from 24: flag(1) { cut scene before }  flag(1) { cut scene after }
-/// from 27: text  from 29: several people(1)
+/// from 27: carryover  from 29: several people(1)
 /// ```
 ///
 /// Follows `read` at `0x0077a420`.
@@ -30,8 +30,8 @@ pub struct MapHeader<'a> {
     pub size: u16,
     /// Levels of the map: 1, or 2 with an underworld.
     pub levels: u8,
-    /// The game keeps this number with the map and saves it; what for is unknown.
-    pub number: u32,
+    /// The start of the random numbers that choose the pictures of the ground.
+    pub terrain_seed: u32,
     /// One to six players, at least one of them open to a human.
     pub players: Items<'a, Player<'a>>,
     /// Name of the map.
@@ -46,15 +46,15 @@ pub struct MapHeader<'a> {
     pub loss_condition: Option<&'a [u8]>,
     /// How it is won; the usual words if the map has none.
     pub victory_condition: Option<&'a [u8]>,
-    /// Whether a team that owns all towns wins. Maps before version 25 always work like this.
-    pub towns_win: bool,
+    /// The standard victory condition: whether the last player left, or a team that owns all towns, wins. Maps before version
+    /// 25 always work like this.
+    pub standard_victory: bool,
     /// Shown before the map; from version 24.
     pub before: Option<CutScene<'a>>,
     /// Shown when it is won; from version 24.
     pub after: Option<CutScene<'a>>,
-    /// Text from version 27. In the campaigns of the game it says which heroes go on to the next map. Where the game
-    /// shows it is unknown.
-    pub text: &'a [u8],
+    /// What goes on to the next map, for the dialog of the campaign; from version 27.
+    pub carryover: &'a [u8],
     /// Whether the map is meant for several people; from version 29. It chooses the picture in the list of maps.
     pub multiplayer: bool,
 }
@@ -73,7 +73,7 @@ impl<'a> MapHeader<'a> {
         let expansion = if version >= 28 { reader.u16()? } else { 0 };
         let size = reader.u16()?;
         let levels = reader.u8()?;
-        let number = reader.u32()?;
+        let terrain_seed = reader.u32()?;
         let players = Self::players(reader)?;
         let name = reader.string16()?;
         let difficulty = below(reader, "a difficulty", 5)?;
@@ -81,20 +81,20 @@ impl<'a> MapHeader<'a> {
         let teams = Self::teams(reader, &players)?;
         let loss_condition = optional(reader, |reader| Ok(reader.string16()?))?;
         let victory_condition = optional(reader, |reader| Ok(reader.string16()?))?;
-        let towns_win = version < 25 || flag(reader)?;
+        let standard_victory = version < 25 || flag(reader)?;
         let (before, after) = if version >= 24 {
             (optional(reader, CutScene::read)?, optional(reader, CutScene::read)?)
         } else {
             (None, None)
         };
-        let text = if version >= 27 { reader.string16()? } else { b"" };
+        let carryover = if version >= 27 { reader.string16()? } else { b"" };
         let multiplayer = version >= 29 && flag(reader)?;
         Ok(Self {
             version,
             expansion,
             size,
             levels,
-            number,
+            terrain_seed,
             players,
             name,
             difficulty,
@@ -102,10 +102,10 @@ impl<'a> MapHeader<'a> {
             teams,
             loss_condition,
             victory_condition,
-            towns_win,
+            standard_victory,
             before,
             after,
-            text,
+            carryover,
             multiplayer,
         })
     }

@@ -51,7 +51,7 @@ A packed map is a deflate stream. `read(streambuf &, t_map_header &, t_progress_
 | `uint16` | from 28: the addition to the game that the map needs |
 | `uint16` | size: rows, and columns |
 | `uint8` | levels |
-| `uint32` | goes to `t_adventure_map::initialize`; most probably the seed of the terrain's pictures |
+| `uint32` | the start of the random numbers that choose the terrain's pictures |
 | `uint8` n | players, 1 to 6 |
 | n × | `uint8` color, `bool` a human can play it, a byte that the game skips (0 for nearly all colors, also for those that only the computer plays), then `uint8` version 0 and a byte of bits: the alignments to choose from |
 | text | name |
@@ -62,10 +62,10 @@ A packed map is a deflate stream. `read(streambuf &, t_map_header &, t_progress_
 | n × `uint8` | bits: the colors of the team; each player is in exactly one |
 | `bool`, text | whether the map has its own text for defeat; if so, the text |
 | `bool`, text | the same for victory |
-| `bool` | from 25, else true: whether the player who has all towns wins |
+| `bool` | from 25, else true: the standard victory condition: the last player left or a team with all towns wins |
 | 2 × | from 24: `bool`; if set, the scene before or after the map |
 | text | from 27: what can be taken over to the next map |
-| `bool` | from 29: unknown; no reader of the header uses it |
+| `bool` | from 29: whether it is a map for several people; the list of maps shows another picture for it |
 
 At least one player must be open to humans. A scene is an `uint16` version 0, a text, the keyword of a picture and the
 keyword of a voice.
@@ -85,8 +85,8 @@ no longer lets through; they are left out here.
 | `bool`, set | the same for skills: `uint8` version, bits |
 | `bool`, set | the same for spells: `uint16` number, at most 188, bits |
 | 2 × | versions 21 to 23, which had no scenes in the header: `bool`; if set, the scene |
-| 2 × set | from 22: sets of artifacts, as above; the first are those that heroes of the map before give away |
-| 3 × | from 23: importance for the computer of artifacts, of spells and of a third kind: `uint16` version, `uint16` number, for each `uint16` which one, `uint8` importance |
+| 2 × set | from 22: sets of artifacts, as above: those that carry over from the maps before, and those that carry over to the next ones |
+| 3 × | from 23: importance for the computer of artifacts, of parchments by their spell and of scrolls by their spell: `uint16` version, `uint16` number, for each `uint16` which one, `uint8` importance, 1 high or 2 vital |
 | `int32` n | objects |
 | n × | object; see below |
 | | the cells, level by level and row by row; before version 26 in their form 3, from then on in form 4 |

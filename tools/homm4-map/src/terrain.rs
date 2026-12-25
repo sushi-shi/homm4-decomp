@@ -1,7 +1,7 @@
 //! The ground: tiles and the heights of their corners.
 //!
 //! ```text
-//! tile        terrain(1) variant(1) road(1) rock(1) unknown(1) seen(4)
+//! tile        terrain(1) variant(1) road(1) rock(1) rock transition(1) seen(4)
 //!             count(1) { terrain(1) variant(1) image(2) mask(1) }...
 //!             count(1) { road(1) image(2) mask(1) }...
 //! heights     one byte for each corner
@@ -192,8 +192,8 @@ pub struct Tile<'a> {
     pub road: u8,
     /// The kind of rock on it, 1 or 2; 0 for none.
     pub rock: u8,
-    /// The game keeps and saves this, but no use was found.
-    pub unknown: bool,
+    /// Whether rock of the neighbours reaches into it. The game keeps and saves this, but no use was found.
+    pub rock_transition: bool,
     /// What each player sees at the start: three bits for each, the first player lowest, and three more for the rest.
     /// 0 is dark, 1 seen before, from 2 seen now. The bits above them are lost.
     pub seen: u32,
@@ -208,7 +208,7 @@ impl<'a> Tile<'a> {
         let (terrain, variant) = Terrain::read(reader)?;
         let road = below(reader, "a road", 4)?;
         let rock = below(reader, "a rock", 3)?;
-        let unknown = flag(reader)?;
+        let rock_transition = flag(reader)?;
         // From version 26 of maps there are three bits for each player, before that two.
         let seen = if version >= 26 {
             reader.u32()?
@@ -228,7 +228,7 @@ impl<'a> Tile<'a> {
             let (image, set) = image(reader)?;
             Ok(Road { kind, image, set })
         })?;
-        Ok(Self { terrain, variant, road, rock, unknown, seen, transitions, roads })
+        Ok(Self { terrain, variant, road, rock, rock_transition, seen, transitions, roads })
     }
 }
 

@@ -25,10 +25,10 @@ pub struct Font<'a> {
     pub first: u8,
     /// Height of a line.
     pub height: u8,
-    /// Two bytes that the game keeps and that no function read here uses. In all 21 fonts of the game the second is the
-    /// number of rows above the line on which the letters stand, to the row or one less. The meaning of the first, which
-    /// grows with the height, is unknown.
-    pub unknown: [u8; 2],
+    /// The game keeps it and never uses it. It grows with the height; its meaning is unknown.
+    pub unknown: u8,
+    /// Rows above the line on which the letters stand, or one less. The game keeps it and never uses it.
+    pub base_line: u8,
     count: u8,
     glyphs: Reader<'a>,
 }
@@ -108,13 +108,13 @@ impl<'a> Font<'a> {
             [_, 0] => (version, reader.u8()?, reader.u8()?),
             [first, height] => (0, first, height),
         };
-        let unknown = reader.array()?;
+        let [unknown, base_line] = reader.array()?;
         let count = reader.u8()?;
         let glyphs = *reader;
         for _ in 0..count {
             Glyph::read(reader, version)?;
         }
-        Ok(Self { version, first, height, unknown, count, glyphs })
+        Ok(Self { version, first, height, unknown, base_line, count, glyphs })
     }
 
     /// The letters in the order of their characters.

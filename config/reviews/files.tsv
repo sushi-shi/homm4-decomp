@@ -1316,6 +1316,8 @@ include/game/town_list.h	0	0	-
 include/game/town_list_bitmaps.h	0	0	-
 include/game/town_list_window.h	2	0	-
 src/game/town_list_window.cpp	19	0	update(): 2002 has 30 bytes more between its calls; not known
+include/game/town_prison_window.h	0	0	a member that nothing uses has no name
+src/game/town_prison_window.cpp	8	0	-
 include/game/town_properties.h	0	0	-
 src/game/town_properties.cpp	3	0	-
 include/game/town_school_skills.h	0	0	-
@@ -1324,6 +1326,8 @@ include/game/town_type.h	0	0	-
 src/game/town_type.cpp	1	0	-
 include/game/town_type_set.h	2	0	-
 src/game/town_type_set.cpp	2	0	-
+include/game/town_window.h	1	0	a member that nothing uses has no name
+src/game/town_window.cpp	106	1	creature_double_click, trigger_temporary_army_events, build_all: 4 to 10 bytes of the debug build are not explained
 include/game/transition_calculator.h	12	0	-
 src/game/transition_calculator.cpp	70	5	clamp_to_map(): 2002 has five int locals more; which ones is not to be seen
 include/game/transition_coordinates.h	0	0	-
@@ -1366,6 +1370,8 @@ src/game/window_clip_list.cpp	20	0	-
 include/game/window_paint_surface.h	0	0	-
 src/game/window_paint_surface.cpp	5	0	-
 include/game/window_rect.h	1	0	-
+include/game/windows_game.h	0	0	-
+src/game/windows_game.cpp	75	0	paint_windows, WinMain, set_resolution, window_handler: a few bytes and calls of the debug build are not known
 include/game/windows_rect.h	2	0	-
 include/game/town.h	13	0	-
 src/game/town.cpp	150	1	read(): braces chosen for the match; t_town(), initialize() and right_click(): 2002 has calls that are not known

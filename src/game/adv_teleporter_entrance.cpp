@@ -45,14 +45,14 @@ void t_adv_teleporter_entrance::activate_trigger(t_army* army, t_adv_map_point c
 		t_adv_map_point         position = point + get_direction_offset(direction);
 		t_gateway_base const*   exit = ai_select_gateway_exit(path, exits, this, army, position);
 
-		if (exit != 0)
+		if (exit)
 			teleport_army(*exit, army, frame, true);
 		return;
 	}
 
 	t_level_map_point_2d_list points;
 	std::vector<std::string>  names;
-	int                       i;
+	unsigned int              i;
 	int                       selected = 0;
 
 	if (exits.empty())

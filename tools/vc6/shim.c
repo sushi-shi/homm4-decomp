@@ -767,7 +767,7 @@ static void exchangeHashes(Byte *first, Byte *second)
                                                          || ((Dword)forcedHere[i]->a == other && (Dword)forcedHere[i]->b == one)))
             break;
     if (i == hereCount) return;
-    for (i = 0; i < count; ++i)
+    for (i = 0; i < 2 * HERE; ++i)
         if ((done[i].operand == first && done[i].rank == one) || (done[i].operand == second && done[i].rank == other)) return;
     count = (count + 2) % (2 * HERE - 2);
     done[count].operand = first, done[count].rank = DWORD_AT(first, 0x0c) = other;

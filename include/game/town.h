@@ -11,7 +11,6 @@
 #include <vector>
 
 #include "abstract_town.h"
-#include "ai_town_data_cache.h"
 #include "caravan.h"
 #include "counted_ptr.h"
 #include "creature_type.h"
@@ -24,6 +23,7 @@
 #include "terrain_type.h"
 #include "town_building.h"
 
+class t_ai_town_data_cache;
 class t_network_message;
 class t_army;
 class t_army_array;

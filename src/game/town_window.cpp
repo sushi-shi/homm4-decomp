@@ -183,11 +183,11 @@ namespace
 	};
 
 	// The image with the buildings of a town, which remembers where the layers stood before it was made smaller.
-	class t_layout_cache_data : public t_conversion_cache_data<t_bitmap_group_24, t_bitmap_group>
+	class t_layout_cache_data : public t_bitmap_group_cache_data
 	{
 	public:
 		t_layout_cache_data(std::string const& name, double scale)
-			: t_conversion_cache_data<t_bitmap_group_24, t_bitmap_group>(name)
+			: t_bitmap_group_cache_data(name)
 		{
 			m_scale = scale;
 		}

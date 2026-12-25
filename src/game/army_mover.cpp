@@ -29,8 +29,8 @@
 
 #include "va.h"
 
-int const k_step_distance = 0x20;          // from a square to the next one
-int const k_diagonal_step_distance = 0x30; // the same if the direction has an odd number
+int const k_step_distance = 32;          // from a square to the next one
+int const k_diagonal_step_distance = 48; // the same if the direction has an odd number
 
 VA(0x005437d0, 0x118)
 t_army_mover::t_army_mover(t_adventure_map_window* window, t_army* army, bool only_today,

@@ -22,8 +22,9 @@ homm4 init --cht-exe FILE                                       # the Chinese he
 nix build .#second-toolchain -o build/second-target/toolchain   # three files of the compiler, laid over the headers of SP3
 ```
 
-The first run pairs the functions of both programs, which takes about two minutes. 23,990 of 24,672 have a pair, 22,354 with the same
-code.
+The first run pairs the functions of both programs, which takes about two minutes. 24,440 of 24,672 have a pair, 22,398 with the same
+code. What the programs do not tell by themselves stands in `config/retail/second-pairs.tsv`; the first lines of that table say how a
+pair gets there. Equal bytes are not enough: 12,412 exact functions have code that the Chinese program holds more than once.
 
 ## Reading it
 

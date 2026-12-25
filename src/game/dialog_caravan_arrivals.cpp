@@ -54,7 +54,7 @@ bool t_dialog_caravan_arrivals::init_dialog(t_creature_array* visiting_army)
 	int       player_number = m_map->get_local_player_number();
 	bool      is_foreign = m_town->get_owner_number() != player_number
 	               || (visiting_army != 0 && visiting_army->get_owner_number() != player_number)
-	               || m_frame->get_replay_map() != 0;
+	               || !m_frame->can_act();
 
 	t_keyword_replacer replacer;
 
@@ -139,7 +139,7 @@ bool t_dialog_caravan_arrivals::init_dialog(t_creature_array* visiting_army)
 		m_visiting_window->move_before(m_garrison_window);
 		layer = m_bitmaps->find("move_garrison_button");
 		button = new t_button(k_move_garrison_down_button.get(0), layer->get_rect().top_left(), background, "");
-		if (m_town->get_owner_number() == player_number && m_frame->get_replay_map() == 0)
+		if (m_town->get_owner_number() == player_number && m_frame->can_act())
 			button->set_click_handler(
 				discard_argument<t_button*>(bound_handler(*this, &t_dialog_caravan_arrivals::move_garrison_clicked)));
 		else
@@ -147,7 +147,7 @@ bool t_dialog_caravan_arrivals::init_dialog(t_creature_array* visiting_army)
 		set_help(button, shared_help, "move_garrison_to_adjacent");
 		layer = m_bitmaps->find("move_visiting_button");
 		button = new t_button(k_move_up_button.get(0), layer->get_rect().top_left(), background, "");
-		if (visiting_army->get_owner_number() == player_number && m_frame->get_replay_map() == 0)
+		if (visiting_army->get_owner_number() == player_number && m_frame->can_act())
 			button->set_click_handler(
 				discard_argument<t_button*>(bound_handler(*this, &t_dialog_caravan_arrivals::move_visiting_clicked)));
 		else
@@ -172,6 +172,8 @@ bool t_dialog_caravan_arrivals::init_dialog(t_creature_array* visiting_army)
 	layer = m_bitmaps->find("caravan_1");
 
 	t_screen_point  origin = layer->get_rect().top_left();
+	t_screen_point  point;
+	t_screen_point  offset;
 	t_bitmap_layer* caravan_background = m_bitmaps->find("caravan_background");
 
 	layer = m_bitmaps->find("move_caravan_to_garrison_button");
@@ -188,8 +190,6 @@ bool t_dialog_caravan_arrivals::init_dialog(t_creature_array* visiting_army)
 
 	for (int i = 0; i < count; i++)
 	{
-		t_screen_point point;
-
 		if (i == 0)
 			point = origin;
 		else
@@ -198,20 +198,20 @@ bool t_dialog_caravan_arrivals::init_dialog(t_creature_array* visiting_army)
 			point = layer->get_rect().top_left();
 		}
 
-		t_screen_point offset = point - origin;
+		offset = point - origin;
 
 		new t_bitmap_layer_window(caravan_background, offset, background, true);
 		button = new t_button(k_move_to_garrison_button.get(0), point + garrison_offset, background, "");
 		button->set_click_handler(discard_argument<t_button*>(
 			add_argument(bound_handler(*this, &t_dialog_caravan_arrivals::move_to_garrison_clicked), i)));
-		button->enable(m_frame->get_replay_map() == 0);
+		button->enable(m_frame->can_act());
 		set_help(button, help, "move_caravan_to_garrison");
 		if (visiting_army != 0)
 		{
 			button = new t_button(k_move_to_visiting_button.get(0), point + visiting_offset, background, "");
 			button->set_click_handler(discard_argument<t_button*>(
 				add_argument(bound_handler(*this, &t_dialog_caravan_arrivals::move_to_visiting_clicked), i)));
-			button->enable(m_frame->get_replay_map() == 0);
+			button->enable(m_frame->can_act());
 			set_help(button, help, "move_caravan_to_visiting");
 		}
 		m_caravan_windows[i] =

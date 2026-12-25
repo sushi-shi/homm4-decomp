@@ -21,6 +21,11 @@
 #include "zlib.h"
 #include "windows_game.h"
 
+// Evidence: folded with the ordinary functions at 0x0040f600, so this one is no inline function.
+void t_network_message_processor::message_processed()
+{
+}
+
 VA(0x007a7580, 0xc9)
 t_network_message_processor_registration::t_network_message_processor_registration(t_network_message_processor* processor)
 	: m_processor(processor)

@@ -66,9 +66,15 @@ bool t_adventure_event_update::read(std::streambuf& stream, int version)
 {
 	m_old_state->clear_buffer();
 	m_new_state->clear_buffer();
-	if (get<int>(stream) != 0)
+
+	int has_old_state = get<int>(stream);
+
+	if (has_old_state != 0)
 		m_old_state->read(stream);
-	if (get<int>(stream) != 0)
+
+	int has_new_state = get<int>(stream);
+
+	if (has_new_state != 0)
 		m_new_state->read(stream);
 	if (version < 55)
 		m_has_new_model = true;

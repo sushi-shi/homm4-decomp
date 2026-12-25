@@ -1,0 +1,5 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+-::t_panic_move::operator()(t_window *)	c17584f8a6f2	names1	the message argument of begin_move is Complete's
+-::t_panic_move::t_panic_move(t_combat_creature *, const t_combat_path &, const t_combat_action_message &)	00ff3cfd81bb	names1	equal to 2002; Complete's own, not in 2002; read, nothing written out
+t_combat_creature::begin_panic(const t_combat_creature &)	d890a1088afb	names1	message, attacker and get_cell_position are Complete's

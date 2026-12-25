@@ -43,7 +43,7 @@ private:
 		t_counted_ptr<t_creature_info_window> creatures;
 	}; // SIZE(t_visible_caravan, 0x14)
 
-	void add_caravans_for_town(t_town* town, int excluded_player);
+	void add_caravans_for_town(t_town* town, int excluded_player); // -1000 excludes nobody
 	void close_clicked(t_button* button);
 	void scroll(t_scrollbar* scrollbar, int position);
 	void selection_changed(t_creature_info_window* window, int slot, int index);

@@ -39,6 +39,31 @@ include/game/dialog_campaign_score.h	0	0	-
 src/game/dialog_campaign_score.cpp	6	0	-
 include/game/dialog_campaign_selection.h	5	0	three members that nothing uses have no name
 src/game/dialog_campaign_selection.cpp	9	0	-
+include/game/dialog_caravan_arrivals.h	0	0	-
+src/game/dialog_caravan_arrivals.cpp	9	0	the place of `point` and `offset` in init_dialog: the Chinese edition speaks against that of the debug build
+include/game/dialog_caravan_initial.h	0	0	-
+src/game/dialog_caravan_initial.cpp	3	0	-
+include/game/dialog_caravan_view.h	0	0	-
+src/game/dialog_caravan_view.cpp	8	0	-
+include/game/dialog_charm.h	1	0	-
+src/game/dialog_charm.cpp	8	0	-
+include/game/dialog_cheat.h	0	0	-
+include/game/dialog_choose_lord.h	0	0	-
+src/game/dialog_choose_lord.cpp	10	0	-
+include/game/dialog_cinematic.h	0	0	-
+src/game/dialog_cinematic.cpp	6	0	-
+include/game/dialog_coliseum.h	2	0	a member that nothing uses has no name
+src/game/dialog_coliseum.cpp	5	0	-
+include/game/dialog_combat_creature.h	0	0	-
+src/game/dialog_combat_creature.cpp	12	0	create_stats_text: two calls of the debug build are not known, Complete has none
+include/game/dialog_combat_options.h	0	0	-
+src/game/dialog_combat_options.cpp	8	0	-
+include/game/dialog_combat_results.h	0	0	-
+src/game/dialog_combat_results.cpp	11	0	-
+include/game/dialog_creature_portal.h	0	0	-
+src/game/dialog_creature_portal.cpp	3	0	-
+include/game/dialog_enemy_runs.h	2	0	-
+src/game/dialog_enemy_runs.cpp	4	0	-
 include/game/dialog_password.h	1	0	-
 src/game/dialog_password.cpp	5	1	ok_clicked writes close_with_result out
 include/game/fireball.h	0	0	-

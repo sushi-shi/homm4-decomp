@@ -8,6 +8,7 @@
 #include "adventure_map_window.h"
 #include "bitmap_group_cache.h"
 #include "bitmap_layer_window.h"
+#include "button.h"
 #include "button_cache.h"
 #include "center_map_window.h"
 #include "external_string.h"

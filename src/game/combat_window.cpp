@@ -1554,6 +1554,9 @@ static void auto_arrange(t_creature_array& army, t_creature_array const& enemy)
 	t_creature_array stacks(&army);
 	int              counts[2];
 	int              i;
+	int              slot;
+	bool             back_row;
+	int              number;
 
 	for (i = 0; i < 2; i++)
 		counts[i] = 0;
@@ -1563,9 +1566,9 @@ static void auto_arrange(t_creature_array& army, t_creature_array const& enemy)
 		if (stacks[i].get_number() == 0)
 			continue;
 
-		bool back_row = back_row_creature(stacks[i]);
-		int  place;
-		int  slot;
+		int place;
+
+		back_row = back_row_creature(stacks[i]);
 
 		counts[back_row]++;
 		for (place = 0; place < t_creature_array::k_size; place++)
@@ -1614,12 +1617,16 @@ static void auto_arrange(t_creature_array& army, t_creature_array const& enemy)
 		if (army[i].get_number() == 0)
 			continue;
 
-		bool back_row = back_row_creature(army[i]);
+		back_row = back_row_creature(army[i]);
 
 		if (army[i].get_number() > 1)
 		{
-			int row_size = back_row ? 3 : 4;
+			int row_size;
 
+			if (back_row)
+				row_size = 3;
+			else
+				row_size = 4;
 			if (row_size > extra_count + 1)
 				row_size = extra_count + 1;
 
@@ -1628,7 +1635,7 @@ static void auto_arrange(t_creature_array& army, t_creature_array const& enemy)
 
 			for (place = 0; place < row_size; place++)
 			{
-				int slot = k_arrange_order[back_row][place];
+				slot = k_arrange_order[back_row][place];
 
 				if (slot != i && army[slot].can_add(army[i]))
 					part_count++;
@@ -1646,13 +1653,11 @@ static void auto_arrange(t_creature_array& army, t_creature_array const& enemy)
 
 			while (part_count-- > 1)
 			{
-				int slot;
-
 				do
 					slot = k_arrange_order[back_row][place++];
 				while (slot == i || !army[slot].can_add(army[i]));
 
-				int number = army[i].get_number() / (part_count + 1);
+				number = army[i].get_number() / (part_count + 1);
 
 				army.add(new t_creature(type, number), slot);
 				is_handled[slot] = true;

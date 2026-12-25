@@ -840,10 +840,11 @@ bool t_adventure_path_finder::push(t_adv_map_point const& place, t_adventure_pat
 VA(0x005007f0, 0xcf)
 bool t_adventure_path_point::read(std::streambuf& stream)
 {
-	unsigned short version = get<unsigned short>(stream);
+	unsigned short   version = get<unsigned short>(stream); // Dead in retail (never used)
+	t_adv_map_point* point = this;
 
-	assert(version == k_path_point_version);
-	static_cast<t_adv_map_point&>(*this) = get<t_adv_map_point>(stream);
+	assert(point != 0);
+	*point = get<t_adv_map_point>(stream);
 	return read_path_data(stream, *this);
 }
 
@@ -918,9 +919,10 @@ bool t_adventure_path::read(std::streambuf& stream, int version)
 			t_adventure_path_point_old old_point = get<t_adventure_path_point_old>(stream);
 			t_adventure_path_point     point;
 
-			t_adv_map_point& place = point;
+			t_adv_map_point* place = &point;
 
-			place = old_point;
+			assert(place != 0);
+			*place = old_point;
 			point.is_reached = old_point.is_reached;
 			point.direction = old_point.direction;
 			point.blocked_by_enemy = old_point.blocked_by_enemy;
@@ -945,13 +947,15 @@ bool t_adventure_path::read(std::streambuf& stream, int version)
 			point.step_count = 0;
 			push_back(point);
 		}
-		return true;
 	}
-	resize(count);
-	for (int i = 0; i < count; i++)
+	else
 	{
-		if (!(*this)[i].read(stream))
-			return false;
+		resize(count);
+		for (int i = 0; i < count; i++)
+		{
+			if (!(*this)[i].read(stream))
+				return false;
+		}
 	}
 	return true;
 }

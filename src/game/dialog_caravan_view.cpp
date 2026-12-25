@@ -18,6 +18,7 @@
 #include "minimum_maximum.h"
 #include "player.h"
 #include "player_color.h"
+#include "replace_keywords.h"
 #include "scrollbar.h"
 #include "simple_dialog.h"
 #include "standard_fonts.h"

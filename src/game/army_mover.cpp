@@ -17,6 +17,7 @@
 #include "game_time.h"
 #include "hero.h"
 #include "hero_keyword_replacer.h"
+#include "main_window.h"
 #include "map_rect_2d.h"
 #include "options.h"
 #include "player.h"
@@ -25,7 +26,6 @@
 #include "sound_cache.h"
 #include "sound_configurations.h"
 #include "town.h"
-#include "windows_game.h"
 
 #include "va.h"
 

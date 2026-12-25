@@ -115,10 +115,13 @@ void apply_locks(t_creature_array const& army, std::bitset<t_creature_array::k_s
 	}
 }
 
+} // namespace
+
 // A computer player does more damage to neutral armies the higher the difficulty is. In all other combats, also in
 // those of two computer players, the defender has the advantage.
 VA(0x00479000, 0x180)
-void set_combat_effectiveness(t_simulated_combat& combat, t_creature_array const& attacker, t_creature_array const& defender)
+void set_combat_effectiveness(t_simulated_combat& combat, t_creature_array const& attacker,
+                              t_creature_array const& defender)
 {
 	t_player* attacking_player = attacker.get_owner();
 	t_player* defending_player = defender.get_owner();
@@ -168,6 +171,9 @@ void set_combat_effectiveness(t_simulated_combat& combat, t_creature_array const
 		combat.set_effectiveness(true, k_defender_effectiveness);
 	}
 }
+
+namespace
+{
 
 
 // Dead in retail (never reached): only swap_artifacts calls it. Takes all artifacts from the stack.

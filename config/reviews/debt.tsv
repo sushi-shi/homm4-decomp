@@ -23,7 +23,7 @@ same class twice	src/game/script_adjust_luck_or_morale.cpp	*t_adjust_attribute_e
 same class twice	src/game/dialog_combat_results.cpp	-::t_bink_info *	The debug build has both, each in the unnamed namespace of its file: ?bink_info_array@...@@3PAUt_bink_info@1@A.
 same enum twice	include/game/*_actor_model_definition.h	*	The two sets of traits for the template t_actor_model_definition, which reads the same names from each.
 same enum twice	src/game/spell_properties.cpp	*t_spell_column *	The columns of two tables; some have the same title.
-same enum twice	include/game/combat_object_model_base.h	*	The limits of an obstacle. Those in the pictures of the creatures have the same names, but belong to another file format.
+same enum twice	include/game/combat_object_model.h	*	The limits of an obstacle. Those in the pictures of the creatures have the same names, but belong to another file format.
 same enum twice	include/game/dialog_blacksmith.h	*	What the dialog shows and what the object of the map has: four items there, three and a weapon here.
 same enum twice	include/game/kingdom_overview_window.h	*	The rows and columns of skills in two windows, which happen to agree.
 same enum twice	src/game/skeleton_transformer_window.cpp	*::t_layout *	The debug build has a t_layout in each of the two classes: W4t_layout@01@ and W4t_layout@0@.

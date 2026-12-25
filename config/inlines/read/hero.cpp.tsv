@@ -1,8 +1,8 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
--::read_old_built_in_event(std::streambuf &, int, t_ownable_built_in_event &)	7df13484f6fe	read beside 2002, nothing lost
+-::read_old_built_in_event(std::streambuf &, int, t_ownable_built_in_event &)	c97199dd07f8	before: read beside 2002, nothing lost
 -::read_old_timed_event(std::streambuf &, int, t_ownable_timed_event &)	9af66575cc16	read beside 2002, nothing lost
--::subtract_temporary_bonuses(int (&)[16], const std::vector<t_bonus> &)	33f0b5e7494d	read beside 2002, nothing lost
+-::subtract_temporary_bonuses(int (&)[16], const std::vector<t_bonus> &)	b8e4b8c3dfe4	before: read beside 2002, nothing lost
 -::t_level_up_listener::get_dialog() const	350184d0f510	read beside 2002, nothing lost
 -::t_level_up_listener::get_skill() const	af435a17ac86	read beside 2002, nothing lost
 -::t_level_up_listener::has_failed() const	6cd3b7c94d8e	read beside 2002, nothing lost
@@ -14,10 +14,10 @@ ai_choose_skill(const t_hero &, const std::vector<t_skill> &)	0c338bfe07c4	read 
 choose_summoned_creature(t_creature_array &, int)	765e618174ad	equal to 2002: the pointer to the creature goes along with the count, continue
 get_tactics_skill(const t_hero &, t_skill_type, bool)	ffad89dae46d	read beside 2002, nothing lost
 increase_existing_skills(const t_hero &, std::vector<t_skill> &, const t_adventure_map &, bool *)	36b34b20e441	read beside 2002, nothing lost
-read_skills_from_map(std::streambuf &, int, std::vector<t_skill> &)	040058e7057c	read beside 2002, nothing lost
+read_skills_from_map(std::streambuf &, int, std::vector<t_skill> &)	d350a9e62626	before: read beside 2002, nothing lost
 receive_max_level_reached(t_network_message *, t_window *)	1311ef01a2fc	read beside 2002, nothing lost
 show_max_level_reached(const t_hero &, t_window *)	abcfd382c646	read beside 2002, nothing lost
-t_hero::accept(t_artifact_effect_visitor &) const	b3024496bb8c	Complete has the sets of artifacts. 2002 has no loop: a free function first (22 bytes of arguments), then m_class_ability.accept(), then the result of a third call
+t_hero::accept(t_artifact_effect_visitor &) const	b3024496bb8c	Complete has the sets of artifacts. 2002 has no loop: a free function first (22 bytes of arguments), then m_class_ability.accept(), then the result of a third call; untried: that form compiled
 t_hero::add(const t_artifact &, bool)	a9052cd31354	read beside 2002, nothing lost
 t_hero::add_experience_level()	ecaabc138b5e	Complete's own; read whole, nothing is written out; before: read beside 2002, nothing lost
 t_hero::add_primary_skill(std::vector<t_skill> &, const t_adventure_map &, bool *) const	96cccec5df35	read beside 2002, nothing lost
@@ -35,12 +35,12 @@ t_hero::can_cast(t_spell) const	1d2d6c7803bc	read beside 2002, nothing lost
 t_hero::can_learn(const t_skill &) const	d6c6bce171ef	read beside 2002, nothing lost
 t_hero::can_learn(t_spell) const	9293acd10575	read beside 2002, nothing lost
 t_hero::check_level(const t_adventure_map &, t_adventure_frame *, t_player *)	50818ffd0fc6	not in 2002; nothing lost
-t_hero::check_level(const t_adventure_map &, t_window *, t_adventure_frame *, t_player *)	d22e4c359270	open; 2002 has no message for another computer, no frame, and the text of the highest level inside
+t_hero::check_level(const t_adventure_map &, t_window *, t_adventure_frame *, t_player *)	d22e4c359270	read beside 2002, which has check_level(map, window, player), 0x474: no message for another computer, no frame, and the text of the highest level inside; not compiled; untried: that function with the three parameters, the network part taken out, and its distances against those of 2002
 t_hero::choose_skill(const std::vector<t_skill> &) const	9f04f4c56ac6	read beside 2002, nothing lost
 t_hero::clear_nobility_town()	3fa6d302f9e0	read beside 2002, nothing lost
 t_hero::clone() const	74ff2b7f75f4	read beside 2002, nothing lost
 t_hero::compute_scouting_range() const	4a87b3f6a78e	read beside 2002, nothing lost
-t_hero::derandomize(t_adventure_map &, t_player *)	6633175ee546	compiled without the two names of models in t_default_hero, which are Complete's, and with if (m_portrait_id < 0) { ... } around the body instead of a return (1 byte): equal, 32 calls
+t_hero::derandomize(t_adventure_map &, t_player *)	04f146f83004	2002 without the two names of models in t_default_hero, which are Complete's: compiled: equal, 32 calls; the body stands in an if now, as there
 t_hero::do_summoning(t_creature_array &)	44f8d0f8033b	read beside 2002, nothing lost
 t_hero::equip(const t_artifact &)	5b008aaaeada	equal to 2002; the hands come before the four places for anything
 t_hero::equip(const t_artifact &, t_artifact_slot)	fccd11c491b5	read beside 2002, nothing lost
@@ -63,7 +63,7 @@ t_hero::get_damage_low(int) const	d48292f49dd9	read beside 2002, nothing lost
 t_hero::get_defense_basic(bool) const	d6d3ea2e4fc6	read beside 2002, nothing lost
 t_hero::get_defense_bonus(bool) const	2d2d400361fe	read beside 2002, nothing lost
 t_hero::get_defense_reduction(bool) const	bb2131bb776b	read beside 2002, nothing lost
-t_hero::get_experience(int)	c3f4d0d084cc	read beside 2002, nothing lost
+t_hero::get_experience(int)	005c2be5b53d	in the form of 2002 now: size and calls equal, exact with both compilers
 t_hero::get_experience_needed_for_next_level() const	1a7cdc35fd58	read beside 2002, nothing lost
 t_hero::get_experience_value(int) const	3cc64f399eae	read beside 2002, nothing lost
 t_hero::get_hit_points() const	81d488aba882	read beside 2002, nothing lost
@@ -94,7 +94,7 @@ t_hero::get_skill_choices(const t_adventure_map &)	dec9fd6e8ab4	in the form of 2
 t_hero::get_skill_power(const t_skill &) const	616fa6c0b156	equal to 2002, 4 calls: the assertion at default, whose place and length (a condition of 12 bytes) are proven and whose words are ours, and result += ...; return result; at the end. 2002 has the same skills in the switch
 t_hero::get_skill_power(t_skill_type) const	a5ad49021517	read beside 2002, nothing lost
 t_hero::get_skills() const	c80b06e9ac08	read beside 2002, nothing lost
-t_hero::get_sound(t_adv_actor_action_id)	24a43af497fb	2002 returns in two places: a test of 9 bytes (a member against 0, by its length) stands between sound.get() and a second call of the same length; July and Complete have the one
+t_hero::get_sound(t_adv_actor_action_id)	24a43af497fb	tried 2026-12-25: `if (a member of t_creature_stack that lies within one byte of the start == 0) return sound.get(); return t_creature_stack::get_sound(action);`: equal (with a member of the bonuses in its place). 1.0, 1.1 and Complete have the single return, so it is their change; untried: which member
 t_hero::get_speed() const	f10c413762d9	read beside 2002, nothing lost
 t_hero::get_spell_cost(t_spell) const	739ebcdaf91e	read beside 2002, nothing lost
 t_hero::get_spell_points() const	ab161d861671	read beside 2002, nothing lost
@@ -110,7 +110,7 @@ t_hero::get_wounds() const	651aaac6043d	read beside 2002, nothing lost
 t_hero::has_ability(t_creature_ability) const	69bb8ee9f5ac	read beside 2002, nothing lost
 t_hero::has_visited(const t_single_use_object &) const	318d24597523	read beside 2002, nothing lost
 t_hero::has_visited(int) const	dccf8e20af09	read beside 2002, nothing lost
-t_hero::initialize()	1567f8ae9314	read beside 2002, nothing lost
+t_hero::initialize()	410cc674a729	before: read beside 2002, nothing lost
 t_hero::initialize(t_adventure_map &, const t_default_hero &)	aa4610bb46a5	compiled without the names of the models, m_biography_id and the parameters of learn_skill, check_level and update_class: equal
 t_hero::is_active() const	cb70d2462db1	read beside 2002, nothing lost
 t_hero::is_dead() const	e7cd8737a616	read beside 2002, nothing lost
@@ -119,14 +119,14 @@ t_hero::knows_spell(t_spell) const	7a8173ae2410	read beside 2002, nothing lost
 t_hero::learn_all_spells_cheat()	4df6a4021a10	read beside 2002, nothing lost
 t_hero::learn_skill(const t_skill &)	9e3ad0957169	read beside 2002, nothing lost
 t_hero::learn_skill(const t_skill &, t_player *)	7591bc7495cb	read beside 2002, nothing lost
-t_hero::learn_skill(const t_skill &, t_player *, bool)	785a285c0e12	read beside 2002, nothing lost
+t_hero::learn_skill(const t_skill &, t_player *, bool)	785a285c0e12	not looked at 2026-12-25 beside 2002, whose function has other parameters, so `sema shape` calls it absent; 2002 has one learn_skill(skill, bool), 0x590; untried: this body with the bool in place of player and update
 t_hero::learn_spell(t_spell)	7b91dc684967	read beside 2002, nothing lost
 t_hero::learn_spells(const t_town *)	f833a3618270	read beside 2002, nothing lost
 t_hero::lower_nobility_priority()	6eb0ccbad69e	read beside 2002, nothing lost
 t_hero::mark_eluded(const t_army &)	0c680194e219	read beside 2002, nothing lost
-t_hero::preplacement(t_adventure_map &, int, t_player *)	2f1cab8ffe9a	19 calls agree. The assertion of 2002 stands in a comment: a function of the hero that gives a number, operator!= of two places on the map (the debug map has it in this unit alone) and a choice between 1 and 0; that it asks for the priority of nobility cannot be, a hero of a garrison has -1 by then. Left: -3 and -3, t_default_hero is smaller without the names of the two models, which are Complete's; +2 in front of derandomize, not known
+t_hero::preplacement(t_adventure_map &, int, t_player *)	a658ce362c5e	tried 2026-12-25: the assertion as `f() == (m_nobility_town_location != k_nobility_town_position_not_in_use ? 1 : 0)` with a function of the hero that gives an int and is not virtual: all bytes fit; with a bool on both sides +6 and -6, with 0 : -1 one byte too many, with 0 : 1 one too few; which function it is cannot be told, so it stands in a comment. The two last bytes were a return of its own in the branch of the portrait (put in). -3 and -3 are the models, Complete's; untried: functions of the hero that the map of 2002 has and ours lacks
 t_hero::process_continuous_events(t_adventure_map &, t_creature_array *, t_player *, const t_adv_map_point *)	48f0b3ad592b	compiled with a copy of the pointer in place of the reference and with a virtual execute: equal; with the copy the new event of the last lines does not reach the hero, which Complete mended with the reference
-t_hero::process_new_day(t_player *, bool, t_creature_array *, int)	1b247e7b77c7	as 2002 but for the distance of a local; the assertion of the governed town is back; compiled: the 14 calls agree, left one difference of 3 bytes, a place in the frame
+t_hero::process_new_day(t_player *, bool, t_creature_array *, int)	7ac77edfe04a	in the form of 2002 now: size and calls equal, exact with both compilers; the local that nobody reads is the number of hit points
 t_hero::process_timed_events(t_adventure_map &, t_creature_array *, t_player *, const t_adv_map_point *, bool)	c1e40339fd8b	compiled without the reference to the event and two of the three tests for the end of the game: equal but for execute, which was virtual (+12). 2002 puts the new event into a copy, which has no effect
 t_hero::process_triggerable_events(t_adventure_map &, const std::string &, t_creature_array *, t_player *, const t_adv_map_point *)	e0a1ecd9510a	compiled with a copy of the pointer in place of the reference and with a virtual execute: equal; with the copy the new event of the last lines does not reach the hero, which Complete mended with the reference
 t_hero::raise_nobility_priority()	f904a7bdf268	read beside 2002, nothing lost
@@ -138,9 +138,9 @@ t_hero::read_built_in_events_from_map(std::streambuf &, int)	10cded7db809	read b
 t_hero::read_continuous_events_from_map(std::streambuf &, int)	4aa619f60c8b	read beside 2002, nothing lost
 t_hero::read_events(std::streambuf &, int)	92ffff73b6cb	the types of get and put are now those of the Mac's instances; nothing else changed; before: read beside 2002, nothing lost
 t_hero::read_from_map(std::streambuf &)	adc43de560ba	compiled with a second argument 0 of learn_skill: equal, 27 calls
-t_hero::read_gender_from_map(std::streambuf &)	f6b48dfa4fa3	read beside 2002, nothing lost
-t_hero::read_hero_class_from_map(std::streambuf &)	91ecc9df3e59	read beside 2002, nothing lost
-t_hero::read_level_from_map(std::streambuf &, int)	673ef5c8ae57	read beside 2002, nothing lost
+t_hero::read_gender_from_map(std::streambuf &)	cc2aab5a9032	before: read beside 2002, nothing lost
+t_hero::read_hero_class_from_map(std::streambuf &)	5d7ba8bbf061	before: read beside 2002, nothing lost
+t_hero::read_level_from_map(std::streambuf &, int)	875acd243282	before: read beside 2002, nothing lost
 t_hero::read_name_from_map(std::streambuf &, int)	652bf14e06f2	read beside 2002, nothing lost
 t_hero::read_portrait_id_from_map(std::streambuf &)	20f5068cc951	compiled without the message about the missing addition (a local for the number, -1 when it is wrong): equal
 t_hero::read_postplacement(t_adventure_map &)	ca1066aa657e	equal to 2002: an assertion that the town is not known yet, and assert(m_nobility_town != 0) behind the search
@@ -163,9 +163,9 @@ t_hero::take_timed_events(std::vector<t_counted_ptr<t_ownable_timed_event> > &)	
 t_hero::take_triggerable_events(std::vector<t_counted_ptr<t_ownable_triggerable_event> > &)	bb194d2d095a	read beside 2002, nothing lost
 t_hero::update_artifact_spells()	a1a320ff4d69	read beside 2002, nothing lost
 t_hero::update_class()	b40c769eaa09	read beside 2002, nothing lost
-t_hero::update_class(t_player *)	4500533a5288	read beside 2002, nothing lost
+t_hero::update_class(t_player *)	4500533a5288	not looked at 2026-12-25 beside 2002, whose function has other parameters, so `sema shape` calls it absent; 2002 has one update_class(bool), 0x598, a bool that says whether the player is told; untried: the two bodies as one with `if (show)` around the dialog
 t_hero::visit_town(t_abstract_town *, const t_creature_array &)	a8e0deea1b99	equal to 2002: one chain of else if that sets a flag, and get() for both questions about the town
 t_hero::was_eluded(const t_army &) const	008701d9ea80	read beside 2002, nothing lost
 t_hero::write(std::streambuf &) const	22affcdc7c5a	compiled without the names of the models: equal
-t_hero::write_events(std::streambuf &) const	30d97984e880	read beside 2002, nothing lost
+t_hero::write_events(std::streambuf &) const	6e695d22defb	before: read beside 2002, nothing lost
 t_hero::~t_hero()	75200fa1cbad	compiled without the two names of models, which are Complete's: equal, 15 calls

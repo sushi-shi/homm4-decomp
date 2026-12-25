@@ -48,18 +48,29 @@ What follows from the lines that are missing:
   time, compiled with our compiler, names ten of the 13 and both of KERNEL32: `GetTickCount` and `QueryPerformanceCounter`, which
   the program does not import.
 - **Which seven files** is known for three, by their data: `gqueryreporting.c`, `md5c.c` and `nonport.c`, in this order. They have
-  24, 10 and 13 functions, all dropped. For the other four, 115 published files were compiled with our compiler and held against
-  what the program shows: nothing of the four is in .data, together they have 1,809 to 1,820 bytes of .bss, the runtime's
-  functions that they name stand no later than `clock`, one more object of the runtime was dropped, and three more names of WSOCK32.
-  LINK must find every name, also those in functions that it drops, so the seven files need no other of the library.
+  24, 10 and 13 functions in a version of 2000 whose data the program has, and 27, 10 and 14 in one of May 2002. For the other
+  four, published files were compiled with our compiler and held against what the program shows: nothing of the four is in .data,
+  together they have 1,809 to 1,820 bytes of .bss, the runtime's functions that they name stand no later than `clock`, one more
+  object of the runtime was dropped, and three more names of WSOCK32. LINK must find every name, also those in functions that it
+  drops, so the seven files need no other of the library.
   - **No set fits.** 866 sets of four are closed in this way, and none shows all of it. So one of the files is a version that
     is not published, or the two C++ units named and hold some of it themselves.
-  - `gstats.c` is out: it names `strncmp`, whose object stands much later (0x8ec070), and has pointers in .data. `gserverlist.c` is
-    out for the same reasons, and it needs five files where four are missing, although it has the three names of WSOCK32.
+  - **All their functions are dropped.** Between `windows_game` and zlib the code has room for the two initializers of
+    `unit_4d3e30` and `unit_4d3e50` and for nothing else, and none of 417 functions of the versions below stands anywhere in the
+    program (82 of them are too short to search for).
+  - **Three files are out in every version that we know**, since each leaves data that the program lacks. `gserverlist.c` (2000 to
+    2002) has a table of six texts, and since 2001 a second `master.gamespy.com`. `gcdkeys.c` (2001, 2003, 2007) has a socket of -1.
+    `gstats.c` has pointers; it also names `strncmp`, whose object stands much later (0x8ec070).
   - `darray.c` and `hashtable.c` fit: `qsort` is all that they add to the runtime, and the program has no `qsort`. Not proven.
-  - `gcdkeyc.c` and `gcdkeys.c` are possible: the first needs MD5, which must have a reader, and the second has .bss of about the
-    right size, 1,708 bytes. The published version is younger and has a socket of -1 in .data. Not proven.
-  - `tolower` is only named where keys are hashed (`gserver.c`, `gbucket.c`, the chat), never beside the CD keys.
+  - `gcdkeyc.c` is possible: it has one function and needs MD5, which must have a reader. Not proven.
+  - `tolower` is only named where keys are hashed (`gserver.c`, `gbucket.c`, the chat), never beside the CD keys. `gserver.c`
+    needs only the two tables and `nonport.c`. With it and `gcdkeyc.c` there are seven files and every name is found, but 1,800
+    bytes of .bss, `strncpy` and the three names of WSOCK32 stay open.
+  - The versions differ in number: `darray.c` has 17 functions in 2000, 21 in 2001, 22 in 2002 and 24 later, `hashtable.c` 8, 11,
+    12 and 12, `gserver.c` 25, 28 and 28. The query's record has 240 bytes, as in the program, up to the changes of June 2001, and
+    260 since those of April 2002. So the game's copy is older than its release.
+  - On which side of `unit_4d3e30` and `unit_4d3e50` the files stand does not show. The two units have one initializer each and
+    no other code, data or .bss of their own, and an initializer is no COMDAT, so LINK's list is the same both ways.
 - **Five aliases in every version, a sixth with GameSpy.** `stricmp`, `strnicmp`, `memicmp`, `chdir` and `getcwd`: the map of 2002
   lists the last two under both spellings, at one address. `t_directory_changer` in directory_changer.h is the only place that
   calls both, and has them without the underscore now. The copy of that class in `dialog_file` must keep it: LINK finds the
@@ -115,10 +126,11 @@ name; what that object needs goes to the end of the list. That gives the same or
 
 - `defpool` names a lock, `MemPoolSetBlockSizeFS` and the defaults of the block size, the page size and the flags, in this order.
   It is the order of these objects in .data and .bss here.
-- **An object lists what it needs function by function, and in each function the name first whose last use is last**, so from
-  behind. All 15 objects of an older version that need more than one name do so. The imports show it, too: `OpenMutexA`,
-  `MapViewOfFileEx`, `UnmapViewOfFile`, `MapViewOfFile`, `OpenFileMappingA` stand in KERNEL32's table, and the function at
-  0x8dc400 calls them the other way round.
+- **An object lists what it needs function by function, and in each function the name first whose first use is last**, so from
+  behind, as our compiler does. The imports show it: `OpenMutexA`, `MapViewOfFileEx`, `UnmapViewOfFile`, `MapViewOfFile`,
+  `OpenFileMappingA` stand in KERNEL32's table, and the function at 0x8dc400 calls them the other way round. The one at 0x8dbfb0
+  uses `VirtualAlloc`, `VirtualLock`, `VirtualQuery` and then the first two again. The table has `VirtualQuery` first, so it is
+  the first use that counts. In an older version of the library, from another compiler, it is the last.
 - **The other editions agree.** The Russian 1.0 and the campaign editors of 1.0 and of Complete have three other orders. A small
   program that names the entries in the order of each gets all three. The dropped functions belong to it: `task` stands in front of
   `pool` in the Russian 1.0 only because `info` has `MemPoolNext`, which LINK dropped and which names the data of `task`.
@@ -144,10 +156,20 @@ name; what that object needs goes to the end of the list. That gives the same or
   names that they are known to refer to, without code. LINK drops them again, but they stand in the list from which it chooses
   among equal functions. 38 have their lengths from two builds of version 6.0, operator delete from the Polish 3.0, and five are
   estimated; [config/retail/smartheap.tsv](../../config/retail/smartheap.tsv) says which.
-- **GameSpy and SmartHeap together lack about 222 functions**, 15 more or fewer. LINK looks for equal functions along a list, and its
-  [choices](../matching/README.md#what-the-choice-among-equal-functions-says) show how long the list was: behind the middle the original has one block that is longer than ours by that number, with
-  SmartHeap's 142 functions of the program already in place. The block holds GameSpy's functions and the ones that LINK dropped from
-  SmartHeap, and nothing in it separates the two. If GameSpy's seven files have 47 to 110 functions, SmartHeap lost 175 to 112.
+- **The front and the back of our list do not balance.** LINK looks for equal functions along a list, and its
+  [choices](../matching/README.md#what-the-choice-among-equal-functions-says) show where the original cut that list. The first cut
+  lies behind our middle. With the known dropped functions of SmartHeap (44) and GameSpy's three certain files (47) in the list,
+  a difference of 138 to 222 entries is left. It is a difference and does not say which side is wrong: these fit about equally well
+  - functions that we lack behind the middle, in one piece or spread over it, about 25 of them of 16 bytes,
+  - functions of ours in front of the middle that the original did not have there,
+  - both. A function that we have in front and the original had behind counts twice.
+
+  So the number is no count of lost functions, neither of GameSpy's nor of SmartHeap's. GameSpy's three certain files have 47 to 51
+  functions, five files with the two tables 72 to 85, and seven with `gserver.c` and `gcdkeyc.c` 98 to 114; the choices fit all
+  three.
+- **The libraries and the kinds of entry are complete.** LINK's own log of our eleventh image names every choice it made, and our
+  calculation gives 882 of 882. With one entry of a library left out it gives 362 to 378. So LINK's list holds sections of code only:
+  no strings, tables of virtual functions or type descriptions, and nothing for the 204 imports of Windows' libraries.
 
 ## The header
 

@@ -37,8 +37,11 @@ although the code there is the same.
 - **SmartHeap 6.01**, the original's memory manager, and one function of the
   Miles Sound System. Neither is free. The exact build cuts them out of your
   executable, and [cmake/stand-ins](../cmake/stand-ins) says where they are.
-  These bytes prove nothing, so they count as different. The usual build has
-  two small files in [src/libraries](../src/libraries) for them.
+  These bytes prove nothing, so they count as different. The linker dropped
+  those functions of SmartHeap that nothing calls. They stand in the objects
+  without code, because their sizes have a part in which functions the linker
+  merges.
+  The usual build has two small files in [src/libraries](../src/libraries).
 - **A few C files.** The original was linked with the network library of
   GameSpy, but never calls it, so only some data of it is left. The files
   `gamespy_*.c` in [src/game](../src/game) have that data. The rest of them

@@ -7,10 +7,10 @@ name	hash	note
 -::t_skill_weight_table::t_skill_weight_table()	732164f77dd9	assert(row->size() > 1) behind the memset; as long as 2002
 compute_default_experience_level(t_hero_class, const std::vector<t_skill> &)	c0a6b396d02c	two asserts of 2002; as long as 2002
 get_alignment(t_hero_class)	69942292cac7	assert(hero_class >= 0): one test in 2002, which one is not known; as long as 2002
-get_best_class(const std::vector<t_skill> &)	7cb63e2d3901	compiled as get_class_weight: all 11 calls; left: 1 byte behind the assert, not known
+get_best_class(const std::vector<t_skill> &)	d23f6e7c807a	in the form of 2002 now: size and calls equal, exact with both compilers
 get_class_description(t_hero_class)	c130ce867a45	read beside 2002, no difference
 get_class_name(t_hero_class)	a2ebd938d51b	read beside 2002, no difference
-get_class_weight(t_hero_class, const std::vector<t_skill> &)	31ff99fe9fa3	compiled with assert(skill < k_primary_skill_count) in place of the question and of count, and i - 1 for the penalty: equal; Complete has classes with other skills
+get_class_weight(t_hero_class, const std::vector<t_skill> &)	624f2ac99230	in the form of 2002 now: size and calls equal, exact with both compilers. What looked like an assertion by its distance is `if (skill >= 9) continue;` with the expression written twice; 1.0 and 1.1 have the same machine code, so nothing here is Complete's own
 get_combat_type_keyword(t_town_type, t_hero_combat_model_type, bool)	41c4650d2289	read beside 2002, no difference
 get_hero_class(const std::string &)	b4019d3912d6	read beside 2002, no difference
 get_hero_hiring_cost(t_town_type, int *const)	8c6b1f0dd88d	equal to 2002: the cost of the might heroes is an if with two assignments, not one with ? :; before: k_alignment_might has its own case; 12 bytes more in the loop of the might heroes in 2002, undecided

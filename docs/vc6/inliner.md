@@ -121,6 +121,18 @@ of it, and some exact function gets other calls. So these have the right cost to
 
 An open function whose copies are only such helpers lacks something of its own.
 
+If one of its copies is a helper that is not in this list, the helper may be what is too cheap or too dear. Both compilers together say
+it: work out for each helper how many tuples more or fewer give the right calls, with SP5 and with RTM, and keep the helpers with a number
+that suits both. Two examples:
+
+- `stamp_object_image` 0x00406f00 was wrong with the text of the debug build, and no change of the function itself was right for
+  both. `t_abstract_adventure_map::get_screen_point`, which its shadow copies, with 1 to 5 tuples more is.
+- `operator+(t_level_map_point_2d const&, t_map_point_2d const&)` must cost 45 to 49. So it has `result = left`, although the other operators
+  of its header have `result(left)`, which would make it 53: the transitions of the roads 0x008c3180 and three more functions are wrong then.
+
+A form that is dearer with RTM alone crosses the limit of 40 there alone, so a const container is the first thing to try when only the
+Chinese edition differs ([the table](#sp3-and-sp5)).
+
 The name of a function in the debug build fixes the price of its calls, because it tells the class, the result and each parameter.
 
 ## Calls that are never replaced

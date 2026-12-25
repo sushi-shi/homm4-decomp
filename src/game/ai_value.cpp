@@ -1849,6 +1849,14 @@ bool t_artifact_value_visitor::visit_spell_cost(t_artifact_prop::t_spell_cost_ba
 // Retail bug: the share of the spells that an artifact protects against is a division of whole
 // numbers. No artifact protects against all of them, so the share is always 0, and the computer
 // sees no worth in any protection from spells.
+//
+// Chosen for the match, not proven: the sets are const, and the iterators get their value behind
+// the declarations.
+//
+// Evidence: Complete, the Chinese edition, 1.0 and 1.1 have the code of this text. The debug build
+// has another one: sets that are not const and iterators that begin with their value, and it adds
+// something to m_value behind the last loop. With its loops the compiler of the Chinese edition
+// would write out the copy of the last set, and the program has a call there.
 VA(0x0051ce80, 0x48c)
 bool t_artifact_value_visitor::visit_spell_list(t_artifact_prop::t_spell_list_effect& effect)
 {
@@ -1860,10 +1868,11 @@ bool t_artifact_value_visitor::visit_spell_list(t_artifact_prop::t_spell_list_ef
 	{
 	case k_artifact_effect_immunity:
 	{
-		std::set<t_spell>                 spells = effect.get_spells();
-		std::set<t_spell>::const_iterator spell = spells.begin();
+		std::set<t_spell> const           spells = effect.get_spells();
+		std::set<t_spell>::const_iterator spell;
 		int                               levels = 0;
 
+		spell = spells.begin();
 		while (spell != spells.end())
 		{
 			t_spell         current = *spell++;
@@ -1886,10 +1895,11 @@ bool t_artifact_value_visitor::visit_spell_list(t_artifact_prop::t_spell_list_ef
 	}
 	case k_artifact_effect_spell_book:
 	{
-		std::set<t_spell>                 spells = effect.get_spells();
-		std::set<t_spell>::const_iterator spell = spells.begin();
+		std::set<t_spell> const           spells = effect.get_spells();
+		std::set<t_spell>::const_iterator spell;
 		float                             best = 0;
 
+		spell = spells.begin();
 		while (spell != spells.end())
 		{
 			t_spell current = *spell++;
@@ -1903,11 +1913,12 @@ bool t_artifact_value_visitor::visit_spell_list(t_artifact_prop::t_spell_list_ef
 	}
 	case k_artifact_effect_spell_power:
 	{
-		std::set<t_spell>                 spells = effect.get_spells();
-		std::set<t_spell>::const_iterator spell = spells.begin();
+		std::set<t_spell> const           spells = effect.get_spells();
+		std::set<t_spell>::const_iterator spell;
 		float                             best = 0;
 
 		// Retail bug: the best value is not added.
+		spell = spells.begin();
 		while (spell != spells.end())
 		{
 			t_spell current = *spell++;

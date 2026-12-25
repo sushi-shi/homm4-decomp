@@ -25,7 +25,7 @@ name	hash	note
 -::t_visiting_army_selector::choose_visiting_army_helper(const t_adv_map_point &, const t_adv_map_point &, bool &)	f9cfc86673e3	read beside 2002, nothing lost
 add_creature_icon(t_town_window::t_dwelling_icon &, t_creature_type, int, int)	7e686fa74504	equal: the portrait of icon.creature and not of the parameter, put in; before: three bytes
 check_garrison_space(t_town *, t_creature_type)	2219e1784d85	compiled without Complete's fourth argument of ok_dialog: equal
-create_animation_window(t_abstract_cache<t_animation> *, t_button *, t_bitmap_layer_window *, t_screen_point)	549de147e2b9	2002 stores the three new windows and has one call more before the background; Complete's code has neither
+create_animation_window(t_abstract_cache<t_animation> *, t_button *, t_bitmap_layer_window *, t_screen_point)	d9bf8dc46bf3	2002 stores the three new windows and has one call more before the background; Complete's code has neither
 get_animation(t_town_type, t_town_building)	871e93a8b654	read beside 2002, nothing lost
 get_animation_array()	c45bf90171ad	read beside 2002, nothing lost
 get_backdrop(t_town_type, t_terrain_type, double)	4d9f37a9d4b2	read beside 2002, nothing lost
@@ -50,13 +50,13 @@ t_town_window::close_dialog()	5984130f60df	Complete's listener, not in 2002
 t_town_window::close_garrison_window()	dab13008ad39	read beside 2002, nothing lost
 t_town_window::close_with_dialogs()	0b77ad429e41	Complete's listener, not in 2002
 t_town_window::create_army()	02477218ea76	read beside 2002, nothing lost
-t_town_window::create_building_image(t_town_building, int)	52120fd680ff	read beside 2002, nothing lost
-t_town_window::create_building_windows()	07d35f0f592e	the listener block is Complete's; 84.53, wants 7 to 18 tuples more
+t_town_window::create_building_image(t_town_building, int)	253c1e168499	read beside 2002, nothing lost
+t_town_window::create_building_windows()	ecf99c3e4d57	the listener block is Complete's; 84.53, wants 7 to 18 tuples more
 t_town_window::create_buildings()	0ffc67008345	read beside 2002, nothing lost
-t_town_window::create_buttons()	6b01c3699f02	shape of 2002; exact since m_background is a t_window*
+t_town_window::create_buttons()	c8ca08576839	shape of 2002; exact since m_background is a t_window*
 t_town_window::create_creature_detail()	c828d153bd3b	read beside 2002, nothing lost
 t_town_window::create_dwelling_icons()	c3edce4c36a4	read beside 2002, nothing lost
-t_town_window::create_garrison_window()	9812fcf1e304	compiled without Complete's can_act() and the frame argument of the two windows: equal; rect += t_screen_point(0, ...), put in; before: the checks for the network and the frame argument of the dialogs are Complete's
+t_town_window::create_garrison_window()	8ffa97b6862d	compiled without Complete's can_act() and the frame argument of the two windows: equal; rect += t_screen_point(0, ...), put in; before: the checks for the network and the frame argument of the dialogs are Complete's
 t_town_window::creature_double_click(t_creature_array_window *, int)	03e220318530	one block under m_army.get() != 0 || is proven and in the source; the two updates that 2002 writes out are update_creature_windows() in Complete. Open: +4 between the constructor and run_modal, no call. tried 2025-12-25: dialog as t_window*, as a reference, declared outside, assigned in the call or in an if (0 or +6), run_modal of the new object itself (-6), its result kept (+0, 3 behind it), a bool local set to a constant (+4, but 3 more in the prologue), a bool local as the argument (+6 and 3). untried: run_modal of the new object itself with two bool locals, which has the length by count
 t_town_window::creature_portal_click(t_button *)	173ecb44b7c0	compiled without Complete's two tests, frame argument, discount and cost: equal; the player has a name as in buy_creatures, put in; before: the checks for the network and the frame argument of the dialogs are Complete's
 t_town_window::describe_building(t_button *, t_town_building)	b1231e8b32f9	compiled without set_default_result(1), which is Complete's (17 bytes, its call and one ->): equal, 17 calls
@@ -64,15 +64,15 @@ t_town_window::describe_treasury(t_button *)	b0b2675d63ce	compiled without Compl
 t_town_window::display_caravan_window()	baef69e20a69	compiled without Complete's arguments (town of the dialog, fourth of ok_dialog): equal
 t_town_window::display_growth_breakdown_window(t_button *, t_town_building)	08501bf011eb	read beside 2002, nothing lost
 t_town_window::divide_clicked(t_button *)	5c05e57065c1	read beside 2002, nothing lost
-t_town_window::do_fade()	daea98293029	read beside 2002, nothing lost
+t_town_window::do_fade()	b97eeb463f3b	read beside 2002, nothing lost
 t_town_window::enter_town()	635628175228	read beside 2002, nothing lost
-t_town_window::fade_in(t_town_building, bool)	4d34cf7f7ce2	read beside 2002, nothing lost
+t_town_window::fade_in(t_town_building, bool)	afb17f627a47	read beside 2002, nothing lost
 t_town_window::get_interface_origin() const	18394f41acd9	read beside 2002, nothing lost
 t_town_window::get_load_time(t_town *)	879fff6fbbb7	read beside 2002, nothing lost
 t_town_window::get_recruitment_discount() const	d68114505ef5	read beside 2002, nothing lost
-t_town_window::get_trading_army(t_town *)	a6dec6e61761	read beside 2002, nothing lost
+t_town_window::get_trading_army(t_town *)	a54c9d596b4e	read beside 2002, nothing lost
 t_town_window::hire_hero(t_button *)	95741dcc5872	compiled without Complete's test of can_act(), arguments of the dialog and of ok_dialog and the two model names of t_default_hero (2002's is 0x20 bytes smaller): equal
-t_town_window::key_down(t_key_event)	197a6f949608	compiled without Complete's chat, network test and can_act(): equal. assert of a pointer member in front (that it is m_town is a guess), menu_buy_building(), a local for the map and pointers as conditions, put in; the two arrows stood in either order; before: 2002 has fewer keys and no check of the player
+t_town_window::key_down(t_key_event)	ef56dd9370bc	compiled without Complete's chat, network test and can_act(): equal. assert of a pointer member in front (that it is m_town is a guess), menu_buy_building(), a local for the map and pointers as conditions, put in; the two arrows stood in either order; before: 2002 has fewer keys and no check of the player
 t_town_window::local_player_owns_town() const	527dddbd64f6	the two locals of 2002 put back, now equal
 t_town_window::mage_guild(t_button *)	18b3f4d1cc6b	compiled without the frame as an argument of the window, which is Complete's: equal, 10 calls
 t_town_window::mana_vortex(t_button *)	bdba61b827f4	compiled without Complete's test of can_act(), the frame argument of the dialog and the fourth argument of ok_dialog, and with the owner's test in front of the delay: equal in all 107 distances. continue for a stack without a hero, put in. The frame of 2002 refutes the names garrison, army, has_garrison and dialog (one creature array near, the other and one bool far, the dialog near); the new names fit it, they are ours; before: the checks for the network and the frame argument of the dialogs are Complete's
@@ -91,13 +91,13 @@ t_town_window::set_detail_mode(bool)	5f361c044778	read beside 2002, nothing lost
 t_town_window::set_dwelling_icons()	96b7b2d57696	read beside 2002, nothing lost
 t_town_window::set_new_town(t_town *, t_progress_handler *)	f7c06a54145e	compiled without Complete's update_state(), the second argument of select_town() and the test with set_town_music(): equal; before: the checks for the network and the frame argument of the dialogs are Complete's
 t_town_window::set_town(t_town *)	dbdadcf46e64	read beside 2002, nothing lost
-t_town_window::set_trading_army(t_town *, t_counted_ptr<t_army>)	e212fcb20b1c	read beside 2002, nothing lost
+t_town_window::set_trading_army(t_town *, t_counted_ptr<t_army>)	d819ff7070d3	read beside 2002, nothing lost
 t_town_window::setup_temp_army()	33994c1a6d7a	equal: three early returns (no army needed, no right to one, no space), put in; before: four bytes; not found
 t_town_window::show_icon_detail(t_button *)	1bd1a0a7b8a6	read beside 2002, nothing lost
 t_town_window::show_text_detail(t_button *)	91234d86574f	read beside 2002, nothing lost
 t_town_window::skeleton_transformer(t_button *)	8b6be983509e	read beside 2002, nothing lost
 t_town_window::t_town_window(t_town *, t_army *, t_adventure_frame *)	4108ad285c3b	compiled without Complete's bases (message processor, frame listener), chat window and close callback, with m_frame = frame behind m_army and one unused int more: equal. So 2002 has one local of 4 bytes more; its use and name are not known. untried: a local that keeps an answer without a call behind it
-t_town_window::town_menu(t_button *)	12876de46a72	read beside 2002, nothing lost
+t_town_window::town_menu(t_button *)	38d077a04338	read beside 2002, nothing lost
 t_town_window::trigger_temporary_army_events()	148290704093	iterator behind the first if and a break for the end of the game are proven and in the source. Open: +10 between empty() and the last ->, no call and no further local (the prologue is ours); the four other programs have nothing there. tried 2025-12-25: continue for empty() in three forms (+5, a far jump), one more condition on a member (+12, on a counted pointer 25), the answer kept in a bool (+7 and 3 in the prologue), int = 0 (+7 and 3), ?: (+19 and 3). untried: a constant stored in a member or a global, which has the length (10), but no name; two far jumps (5 + 5)
 t_town_window::university(t_button *)	5903629cf35e	compiled without Complete's frame argument and learn_spells(): equal; m_town, m_army are handed over as pointers, put in; before: compiled without Complete's frame argument and learn_spells(), and with m_town, m_army handed over as pointers: equal
 t_town_window::update_creature_windows()	0ec5e67736ba	read beside 2002, nothing lost

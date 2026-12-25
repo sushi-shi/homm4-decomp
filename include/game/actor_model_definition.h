@@ -1,5 +1,6 @@
-// What the picture of a creature or hero can do: the speed of each action and its image sequences for the eight
-// directions. The adventure map and the battlefield have actions and further values of their own.
+// What the picture of a creature or hero can do: the speed of each action and its image
+// sequences for the eight directions. The adventure map and the battlefield have actions and
+// further values of their own.
 #ifndef ACTOR_MODEL_DEFINITION_H
 #define ACTOR_MODEL_DEFINITION_H
 

@@ -18,7 +18,7 @@ t_drag_creature::t_drag_creature(t_creature_stack* stack, t_creature_array_windo
 	m_slot = slot;
 	m_use_split_dialog = use_split_dialog;
 	m_transfer_charge = transfer_charge;
-	m_rings = g_creature_rings.get(0);
+	m_rings = g_creature_rings.get();
 
 	t_screen_point        offset = m_rings->find("portrait")->get_rect().top_left();
 	t_bitmap_layer const* border = m_rings->find("drag_border");
@@ -28,7 +28,7 @@ t_drag_creature::t_drag_creature(t_creature_stack* stack, t_creature_array_windo
 	set_hot_spot(t_screen_point(border_rect.right / 2, border_rect.bottom / 2));
 	m_portrait = m_stack->get_portrait(k_small_portrait_size, false);
 	window = new t_bitmap_layer_cache_window(m_portrait, t_screen_point(0, 0), this, true);
-	window = new t_bitmap_layer_window(border, -offset, this, true);
+	window = new t_bitmap_layer_window(border, -offset, this);
 }
 
 VA(0x00707000, 0x171)
@@ -37,7 +37,7 @@ t_drag_creature::~t_drag_creature()
 	if (m_source != 0 && !m_use_split_dialog)
 	{
 		m_source->add(m_stack, m_slot, 0, m_transfer_charge);
-		m_source->update(false);
+		m_source->update();
 	}
 }
 
@@ -51,7 +51,7 @@ void t_drag_creature::accepted(t_window* window)
 {
 	m_source = 0;
 	m_stack = new t_creature_stack;
-	close(true);
+	close();
 }
 
 VA(0x00707230, 0xdd)

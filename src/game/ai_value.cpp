@@ -189,15 +189,17 @@ float ai_get_spell_damage(t_spell spell, t_hero const* hero)
 	return get_basic_spell_power(spell, hero->get_level(), (bonus + 1.0f) * 100.0f);
 }
 
-// Evidence: the debug build of 2002 has no local in any of the functions on the way, and the game multiplies by 0.01 in
-// front of the table of tactics: without the parentheses the constant comes last in ai_bonus_for_generalship_skills.
+// Evidence: the debug build has no local in any of the functions on the way, and the game
+// multiplies by 0.01 in front of the table of tactics: without the parentheses the constant comes
+// last in ai_bonus_for_generalship_skills.
 float ai_bonus_for_speed(int speed)
 {
 	return (speed * 0.01f);
 }
 
-// Evidence: 2002 calls it with a constant for both haste spells, next to ai_bonus_for_speed. The game has only the sum, 0.04; the
-// equal shares follow the fountain and the emerald of speed, which the computer counts as 2.
+// Evidence: the debug build calls it with a constant for both haste spells, next to
+// ai_bonus_for_speed. The game has only the sum, 0.04; the equal shares follow the fountain and the
+// emerald of speed, which the computer counts as 2.
 float ai_bonus_for_move_speed(int speed)
 {
 	return speed * 0.01f;
@@ -295,7 +297,8 @@ float ai_value_of_xp_for_army(t_creature_array const* army, int experience)
 
 // Dead in retail (never called), as the two for an army below.
 //
-// Evidence: length and distances in the build of October 2002, which differ in nothing from those of the twins for the speed.
+// Evidence: length and distances in the debug build, which differ in nothing from those of
+// the twins for the speed.
 float ai_value_of_additional_move_speed(t_creature_stack const* stack, int speed)
 {
 	float bonus = ai_bonus_for_move_speed(speed);
@@ -366,7 +369,7 @@ float ai_value_of_additional_damage(t_creature_stack const* stack, bool ranged, 
 
 // Dead in retail (never called).
 //
-// Evidence: length and distances in the build of October 2002, one byte less than the function above.
+// Evidence: length and distances in the debug build, one byte less than the function above.
 float ai_value_of_additional_damage(t_creature_stack const* stack, bool ranged, int damage)
 {
 	float offense = stack->ai_get_total_offense(ranged);
@@ -406,9 +409,9 @@ inline float ai_bonus_for_tactics_skill(t_skill_mastery tactics)
 	return ai_bonus_for_speed(tactics + 1) * k_tactics_values[tactics + 1];
 }
 
-// Retail bug: a leader counts only with a mastery above the best defense, not above the best leadership so far, and the
-// divisions by 20 leave nothing of offense and defense.
-// Dead in retail (never read): offense_tactics and defense_tactics.
+// Retail bug: a leader counts only with a mastery above the best defense, not above the best
+// leadership so far, and the divisions by 20 leave nothing of offense and defense. Dead in retail
+// (never read): offense_tactics and defense_tactics.
 VA(0x005197c0, 0x18c)
 float ai_bonus_for_generalship_skills(t_creature_array const* army, bool including_dead)
 {
@@ -585,7 +588,8 @@ float ai_value_of_estates_increase(t_hero const* hero, t_skill_mastery mastery, 
 	return k_estates_values[mastery] * army->get_owner()->get_material_value(k_gold);
 }
 
-// Retail bug: the wood and the ore are multiplied from the second mastery on, and crystal counts twice.
+// Retail bug: the wood and the ore are multiplied from the second mastery on,
+// and crystal counts twice.
 VA(0x00519b10, 0xdc)
 float ai_value_of_mining(t_hero const* hero, t_skill_mastery mastery, t_creature_array const* army)
 {
@@ -781,8 +785,8 @@ float ai_value_of_skill_increase_minus_cost(t_hero const* hero, t_skill skill, i
 	return value;
 }
 
-// Retail bug: here and below the value is that of the basic mastery, which a hero who knows the skill already has, and
-// without any skill 0 is divided by 0.
+// Retail bug: here and below the value is that of the basic mastery, which a hero who knows the
+// skill already has, and without any skill 0 is divided by 0.
 VA(0x0051a420, 0x10d)
 float ai_average_of_upgradable_skill_value(float cost, t_skill_type first, t_skill_type last, t_creature_array const* army,
                                            t_single_use_object const* object)
@@ -1112,7 +1116,8 @@ float ai_value_of_generic_healing_spell(t_hero const* hero, t_spell spell, t_cre
 	return value - best->ai_value();
 }
 
-// Dead in retail (never read): hit_points. In 2002 the amount of healing was at most this.
+// Dead in retail (never read): hit_points. In the debug build the amount of
+// healing was at most this.
 VA(0x0051ab70, 0xb4)
 float ai_value_of_generic_mass_healing_spell(t_hero const* hero, t_spell spell, t_creature_array const* army)
 {
@@ -1465,7 +1470,8 @@ bool t_artifact_value_visitor::visit_ability(t_artifact_prop::t_give_ability& ef
 		m_value += ai_value_of_additional_damage(hero, hero->ai_get_total_offense(k_offense_ranged) * 0.3, k_offense_ranged);
 		break;
 	}
-	// Retail bug: here and below the whole product is the condition, so the value is always 0.5 or 1.
+	// Retail bug: here and below the whole product is the condition, so the value
+	// is always 0.5 or 1.
 	case k_ability_extra_melee_attack:
 		m_value += m_stack->ai_value() * k_value_of_ranged_attack * ai_is_hero_ranged(hero) ? 0.5f : 1.0f;
 		break;

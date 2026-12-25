@@ -70,7 +70,8 @@ static char const* k_town_model_names[k_town_type_count][k_town_image_level_coun
 
 namespace
 {
-	// The name of a building in the table of buildings, which is also that of its layer in the picture of the town.
+	// The name of a building in the table of buildings, which is also that of its layer in
+	// the picture of the town.
 	struct t_layout_layer_name
 	{
 		t_town_building building;
@@ -337,7 +338,8 @@ static void init_layer_names()
 	int town;
 	int building;
 
-	// The second loop counts towns instead of buildings. Nothing has a name yet, so it does no harm.
+	// The second loop counts towns instead of buildings. Nothing has a name yet,
+	// so it does no harm.
 	for (town = 0; town < k_town_type_count; town++)
 	{
 		for (building = 0; building < k_town_type_count; building++)

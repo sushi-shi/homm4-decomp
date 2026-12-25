@@ -224,7 +224,8 @@ int t_ai_combat_data_cache::get_approximate_first_casualty_time(t_combat_creatur
 
 static void trim(t_attack_angle_list& angles, int movement);
 
-// Evidence: the debug build of 2002 constructs a fifth point behind is_gate() and has 8 bytes more for locals than one point needs there.
+// Evidence: the debug build constructs a fifth point behind is_gate() and has 8 bytes more for
+// locals than one point needs there.
 VA(0x0050c4e0, 0x781)
 void t_ai_combat_data_cache::generate_attack_angles(t_combat_creature const& creature, t_attackable_object const& target,
                                                     t_combat_path_finder& path_finder, t_attack_angle_list& result)
@@ -881,7 +882,7 @@ double t_ai_combat_data_cache::get_influence_weight(t_map_point_2d const& point)
 
 	t_battlefield&     battlefield = *m_battlefield;
 	t_combat_creature* creature = battlefield.get_acting_creature();
-	int                hits = creature->get_total_hits(false, k_spell_none);
+	int                hits = creature->get_total_hits();
 	double             value = creature->get_ai_value(hits);
 	double             result = get_lowest_value(m_influence_map, creature->get_footprint(), point);
 

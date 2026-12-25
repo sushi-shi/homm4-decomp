@@ -16,7 +16,8 @@ enum t_path_arrow_color
 class t_path_arrow : public t_stationary_adventure_object
 {
 public:
-	// The directions are the one to the cell and the one to the next cell. k_direction_count stands for the end of the way.
+	// The directions are the one to the cell and the one to the next cell. k_direction_count
+	// stands for the end of the way.
 	t_path_arrow(t_direction direction, t_direction next_direction, t_path_arrow_color color);
 
 	virtual std::auto_ptr<t_abstract_adv_object> clone() const;

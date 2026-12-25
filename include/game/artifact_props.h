@@ -1,9 +1,12 @@
-// The kinds of effects of artifacts that know more than whom they serve and how strong they are: a class for each.
+// The kinds of effects of artifacts that know more than whom they serve and how strong
+// they are: a class for each.
 //
-// Evidence: the numbers of the initializers in the debug build. Units that have artifact.h have no std::set<t_spell>, which
-// t_spell_list_effect brings, while units that ask for these classes have it. So they stand in a header of their own, and t_base,
-// which artifact_prop_ability.h uses without them, does not. The name is ours, after the namespace. In alphabetical order it stands
-// behind artifact_prop_ability.h, as in the game: there default_artifacts has the constructor of t_give_ability in front of t_combat::init.
+// Evidence: the numbers of the initializers in the debug build. Units that have artifact.h have no
+// std::set<t_spell>, which t_spell_list_effect brings, while units that ask for these classes have
+// it. So they stand in a header of their own, and t_base, which artifact_prop_ability.h uses
+// without them, does not. The name is ours, after the namespace. In alphabetical order it stands
+// behind artifact_prop_ability.h, as in the game: there default_artifacts has the constructor of
+// t_give_ability in front of t_combat::init.
 #ifndef ARTIFACT_PROPS_H
 #define ARTIFACT_PROPS_H
 
@@ -97,8 +100,8 @@ namespace t_artifact_prop
 		return t_type;
 	}
 
-	// For creatures of one alignment. What the three amounts add is not known; the best artifact of each alignment
-	// has 50, 50 and 2.
+	// For creatures of one alignment. What the three amounts add is not known; the best artifact of
+	// each alignment has 50, 50 and 2.
 	class t_aligned_bonus_base : public t_artifact_effect
 	{
 	public:
@@ -200,8 +203,8 @@ namespace t_artifact_prop
 		m_ranged = ranged;
 	}
 
-	// The artifact is a part of a better one. Nothing in the game reads this, so all the parts together do not make the
-	// whole.
+	// The artifact is a part of a better one. Nothing in the game reads this, so all the parts
+	// together do not make the whole.
 	class t_fragment : public t_base<k_artifact_effect_fragment>
 	{
 	public:
@@ -370,7 +373,8 @@ namespace t_artifact_prop
 		t_skill_type m_skill;
 	};
 
-	// Spell points of its own for one spell. The amount is how often it can be cast when the artifact is full.
+	// Spell points of its own for one spell. The amount is how often it can be cast
+	// when the artifact is full.
 	class t_spell_charges_base : public t_single_spell
 	{
 	public:
@@ -479,7 +483,8 @@ namespace t_artifact_prop
 		}
 	};
 
-	// Effects that a hero has only while wearing all the artifacts of a set. Complete is the first with such sets.
+	// Effects that a hero has only while wearing all the artifacts of a set. Complete is
+	// the first with such sets.
 	class t_combined_effect : public t_artifact_effect
 	{
 	public:

@@ -33,7 +33,8 @@ t_external_string const k_text_movement("movement.dialog");
 
 namespace
 {
-	// The skills of the greatest primary skill first, each primary skill before its secondary skills.
+	// The skills of the greatest primary skill first, each primary skill before
+	// its secondary skills.
 	class t_sort_by_primary
 	{
 	public:
@@ -107,7 +108,7 @@ void t_creature_detail_display::create(t_cached_ptr<t_bitmap_group> bitmaps, t_w
 	}
 	layer = bitmaps->find("creature icon holders");
 	if (layer != 0)
-		window = new t_bitmap_layer_window(layer, -icon_origin, icon_parent, true);
+		window = new t_bitmap_layer_window(layer, -icon_origin, icon_parent);
 }
 
 VA(0x0064cc00, 0x87c)
@@ -127,13 +128,13 @@ void t_creature_detail_display::select_creature(t_creature_array_window* window,
 	m_name_text->set_visible(army != 0);
 	m_class_text->set_visible(army != 0);
 	m_health_text->set_visible(army != 0);
-	m_health_text->set_center_horizontal(true);
+	m_health_text->set_center_horizontal();
 	m_damage_text->set_visible(army != 0);
-	m_damage_text->set_center_horizontal(true);
+	m_damage_text->set_center_horizontal();
 	m_movement_text->set_visible(army != 0);
-	m_movement_text->set_center_horizontal(true);
+	m_movement_text->set_center_horizontal();
 	m_spell_points_text->set_visible(army != 0);
-	m_spell_points_text->set_center_horizontal(true);
+	m_spell_points_text->set_center_horizontal();
 	m_luck_icon->set_visible(army != 0);
 	m_morale_icon->set_visible(army != 0);
 	if (army == 0)
@@ -149,7 +150,7 @@ void t_creature_detail_display::select_creature(t_creature_array_window* window,
 	m_class_text->set_visible(hero != 0);
 	if (hero == 0)
 	{
-		m_name_text->set_text(format_string("%i %s", stack.get_number(), stack.get_name(false, -1).c_str()));
+		m_name_text->set_text(format_string("%i %s", stack.get_number(), stack.get_name(false).c_str()));
 		m_name_text->set_right_click_text(get_traits(stack.get_creature_type()).help_text);
 		set_skills(*stack.get_const_creature());
 	}
@@ -161,7 +162,7 @@ void t_creature_detail_display::select_creature(t_creature_array_window* window,
 		                        hero->get_class_name());
 		m_class_text->set_text(text);
 		m_class_text->set_right_click_text(hero->get_class_description());
-		m_name_text->set_text(stack.get_name(false, -1));
+		m_name_text->set_text(stack.get_name(false));
 		set_skills(*hero);
 	}
 
@@ -201,7 +202,7 @@ t_text_window* t_creature_detail_display::create_text(std::string name, std::str
 	else
 		font_height = rect.height();
 
-	t_text_window* window = new t_text_window(get_font(font_height), rect, m_parent, text, t_pixel_24(0, 0, 0), false, false);
+	t_text_window* window = new t_text_window(get_font(font_height), rect, m_parent, text, t_pixel_24(0, 0, 0));
 
 	window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	return window;

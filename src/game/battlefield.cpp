@@ -361,8 +361,9 @@ static void flatten_castle(t_combat_castle const& castle, std::vector<t_cached_p
 
 // The first row before the castle.
 //
-// Evidence: 2002 has `result` in front, as find_castle_inside_row; the copy in initialize_map (0x005619de) clears it behind the
-// constructor of `model`, so Complete declares it there.
+// Evidence: the debug build has `result` in front, as find_castle_inside_row; the copy
+// in initialize_map (0x005619de) clears it behind the constructor of `model`, so
+// Complete declares it there.
 static int find_castle_row(t_combat_castle const& castle, std::vector<t_cached_ptr<t_compound_object_model> > const& models)
 {
 	std::vector<t_combat_castle_item> const& items = castle.get_objects();
@@ -521,9 +522,10 @@ t_battlefield::t_battlefield(t_combat_context& context, t_screen_point const& vi
 	}
 }
 
-// Evidence: the October 2002 build constructs an object without arguments before anything else. That it is a t_screen_point is
-// chosen, not proven (a map point fits as well), and so is the variable for the generator (one for the player in the
-// first loop fits as well). `int i;` at the top is needed too: declared in the first `for`, the function is not exact.
+// Evidence: the debug build constructs an object without arguments before anything else. That it is
+// a t_screen_point is chosen, not proven (a map point fits as well), and so is the variable for the
+// generator (one for the player in the first loop fits as well). `int i;` at the top is needed too:
+// declared in the first `for`, the function is not exact.
 VA(0x00561150, 0x64e)
 void t_battlefield::initialize(int seed)
 {
@@ -704,8 +706,9 @@ static void mark_as_grass(t_compound_object_model const& model, t_map_point_2d c
 	}
 }
 
-// Evidence: the first version, 1.0, has the same code for a text with an unsigned i, with the local that 2002 sets to 0 in front
-// of the test for the gate, and with the column first in mark_as_grass. The name and the type of the local are not known.
+// Evidence: the first version, 1.0, has the same code for a text with an unsigned i, with the local
+// that the debug build sets to 0 in front of the test for the gate, and with the column first in
+// mark_as_grass. The name and the type of the local are not known.
 VA(0x00562620, 0x564)
 void t_battlefield::place_castle(t_combat_castle const& castle, std::vector<t_combat_object_model_cache> const& models,
                                  t_town_type town_type)
@@ -1037,9 +1040,11 @@ void t_battlefield::initialize_cell_map(t_battlefield_terrain_map const& map)
 	}
 }
 
-// The map of the terrain has a vertex for every other one of the battlefield. Those between get the mean height.
+// The map of the terrain has a vertex for every other one of the battlefield. Those
+// between get the mean height.
 //
-// Evidence: the variables are those of the 2002 build. With two ints for `position` every register fits, here one does not.
+// Evidence: the variables are those of the debug build. With two ints for `position` every register
+// fits, here one does not.
 VA(0x00563580, 0x2f0)
 void t_battlefield::initialize_cell_vertex_map(t_battlefield_terrain_map const& map)
 {
@@ -1331,9 +1336,10 @@ void t_battlefield::remove_object(t_counted_ptr<t_abstract_combat_object> object
 		m_data_cache.clear_paths();
 }
 
-// Evidence: the places of the asserts from here on and the lengths of their conditions are those of the debug build of 2002, the
-// words are ours where nothing else is noted. The members stand in the order of their old names, and read and write keep it: the
-// one between the first hits and the selected creatures is the count of the animations, the one before the turn is the state.
+// Evidence: the places of the asserts from here on and the lengths of their conditions are those of
+// the debug build, the words are ours where nothing else is noted. The members stand in the order
+// of their old names, and read and write keep it: the one between the first hits and the selected
+// creatures is the count of the animations, the one before the turn is the state.
 VA(0x005643e0, 0x4c)
 void t_battlefield::set_current_action(t_combat_actor& actor, t_combat_actor_action_id action, int frame)
 {
@@ -1385,7 +1391,8 @@ void t_battlefield::set_current_frame_num(t_combat_actor& actor, int frame)
 	invalidate(actor);
 }
 
-// Goes from the cell below the point downward, to the right and to the left in turn, until the point lies above the lower edge.
+// Goes from the cell below the point downward, to the right and to the left in turn, until the
+// point lies above the lower edge.
 VA(0x00564540, 0x5f4)
 bool t_battlefield::raw_cell_hit_test(t_point_2d<t_rational<int> > const& point, t_map_point_2d& result) const
 {
@@ -1759,13 +1766,13 @@ void t_battlefield::cursor_mode_menu(t_button* button)
 
 	handler = bound_handler(*this, &t_battlefield::set_cursor_mode);
 	if (m_acting_creature->get_spell_points() > 0)
-		menu->add_item(k_text_mode_cast_spell, add_argument(handler, k_combat_cursor_mode_spell), "");
-	menu->add_item(k_text_mode_melee, add_argument(handler, k_combat_cursor_mode_melee), "");
-	menu->add_item(k_text_mode_move, add_argument(handler, k_combat_cursor_mode_move), "");
+		menu->add_item(k_text_mode_cast_spell, add_argument(handler, k_combat_cursor_mode_spell));
+	menu->add_item(k_text_mode_melee, add_argument(handler, k_combat_cursor_mode_melee));
+	menu->add_item(k_text_mode_move, add_argument(handler, k_combat_cursor_mode_move));
 	if (can_shoot(*m_acting_creature))
-		menu->add_item(k_text_mode_ranged, add_argument(handler, k_combat_cursor_mode_ranged), "");
+		menu->add_item(k_text_mode_ranged, add_argument(handler, k_combat_cursor_mode_ranged));
 	if (m_acting_creature->has_ability(k_ability_strike_and_return))
-		menu->add_item(k_text_mode_strike_and_return, add_argument(handler, k_combat_cursor_mode_strike_and_return), "");
+		menu->add_item(k_text_mode_strike_and_return, add_argument(handler, k_combat_cursor_mode_strike_and_return));
 	menu->open(m_combat_window->to_client(button->get_screen_rect()).top_left());
 }
 
@@ -2205,7 +2212,7 @@ bool t_battlefield::set_acting(t_combat_creature* creature)
 		creature->set_poison_checked(true);
 		start_pre_action_animation(*creature, k_spell_poison, message);
 		creature->add_damage(creature->get_effect_power(k_spell_poison), 0, false, false, message);
-		if (creature->get_new_damage() < creature->get_total_hits(false, k_spell_none))
+		if (creature->get_new_damage() < creature->get_total_hits())
 			creature->pre_action_flinch(message);
 		creature->apply_damage(*this, true);
 		if (creature->get_number() == 0)
@@ -2219,7 +2226,7 @@ bool t_battlefield::set_acting(t_combat_creature* creature)
 		creature->set_plague_checked(true);
 		start_pre_action_animation(*creature, k_spell_plague, message);
 		creature->add_damage(creature->get_effect_power(k_spell_plague), 0, false, false, message);
-		if (creature->get_new_damage() < creature->get_total_hits(false, k_spell_none))
+		if (creature->get_new_damage() < creature->get_total_hits())
 			creature->pre_action_flinch(message);
 		creature->apply_damage(*this, true);
 		if (creature->get_number() == 0)
@@ -2356,7 +2363,7 @@ void t_battlefield::preload_flinch(t_combat_creature& creature, t_direction dire
 
 	// Retail bug: the direction that the creature turns to is lost here.
 	direction = creature.get_current_direction();
-	if (creature.get_new_damage() >= creature.get_total_hits(false, k_spell_none))
+	if (creature.get_new_damage() >= creature.get_total_hits())
 		action = k_combat_actor_action_die;
 	else
 		action = k_combat_actor_action_flinch;
@@ -2657,7 +2664,7 @@ void t_battlefield::missile_impact(t_combat_creature& creature, t_direction dire
 		creature.append_handler(handler);
 		return;
 	}
-	if (creature.get_new_damage() >= creature.get_total_hits(false, k_spell_none))
+	if (creature.get_new_damage() >= creature.get_total_hits())
 	{
 		if (direction != creature.get_current_direction())
 			set_current_direction(creature, direction);
@@ -2822,7 +2829,7 @@ void t_battlefield::start_damage_spell(t_counted_ptr<t_combat_creature> caster, 
 
 	target.add_damage(damage, caster, true, spell == k_spell_disintegrate, message);
 	handler = add_2nd_argument(bound_handler(*this, &t_battlefield::end_damage_spell), data);
-	get_combat_sound(spell)->play(get_sound_volume(), false, false);
+	get_combat_sound(spell)->play(get_sound_volume());
 	start_animation(target, spell, handler, message);
 	if (spell == k_spell_lightning)
 	{
@@ -2903,8 +2910,9 @@ bool t_battlefield::begin_move(t_combat_creature& creature, t_combat_path& path,
 		end <<= 4;
 		end.height = compute_terrain_height_under_object(creature, end);
 
-		// Retail bug: `end` counts sixteenths of a cell here, but get_tower takes a cell. So it finds no tower: a creature that
-		// flies or teleports onto a tower goes to the ground under it and stands on top only after it has arrived.
+		// Retail bug: `end` counts sixteenths of a cell here, but get_tower takes a cell. So it
+		// finds no tower: a creature that flies or teleports onto a tower goes to the ground under
+		// it and stands on top only after it has arrived.
 		t_stationary_combat_object* tower = get_tower(end, creature.get_footprint());
 
 		if (tower != 0)
@@ -3096,7 +3104,7 @@ void t_battlefield::close_creature_dialog()
 	{
 		m_is_dialog_delay = true;
 		m_dialog_delay_callback.start(1000, bound_handler(*this, &t_battlefield::end_dialog_delay));
-		m_creature_dialog->close(true);
+		m_creature_dialog->close();
 		update_movement_shading();
 	}
 }
@@ -3221,7 +3229,7 @@ t_combat_creature_list t_battlefield::get_breath_targets(t_combat_creature const
 	t_map_point_2d                  remainder(0, 0);
 	t_map_point_2d                  offset;
 	t_map_point_2d                  cell;
-	t_map_point_2d                  target_center; // never used; the 2002 build calls its constructor too, the seventh one without arguments
+	t_map_point_2d                  target_center; // never used; the debug build calls its constructor too, the seventh one without arguments
 	std::list<t_attackable_object*> checked;
 	int                             limit;
 	int                             length;
@@ -3363,8 +3371,9 @@ static t_external_string const k_text_melee_attack("combat_action.melee_attack")
 DATA(0x00aa0f80)
 static t_external_string const k_text_melee_retaliation("combat_action.melee_retaliation");
 
-// Evidence: the debug build of October 2002 has an assert between the message and the direction: the 24 bytes in front of the call
-// are those of a bool, a line, a file and a text. What it tests is not known: the condition is ours.
+// Evidence: the debug build has an assert between the message and the direction: the 24 bytes
+// in front of the call are those of a bool, a line, a file and a text. What it tests is not
+// known: the condition is ours.
 VA(0x0056e680, 0x498)
 void t_battlefield::begin_melee_attack(t_combat_creature& creature, t_attackable_object& target, bool can_flinch, bool is_retaliation)
 {
@@ -4004,7 +4013,7 @@ t_mouse_window* t_battlefield::get_ranged_cursor(t_combat_creature const* target
 			low = 1;
 		if (high < 1)
 			high = 1;
-		text = replace_keywords(k_text_attack, "%creature_name", target->get_name(false, -1), "%damage", damage_range_text(low, high));
+		text = replace_keywords(k_text_attack, "%creature_name", target->get_name(false), "%damage", damage_range_text(low, high));
 	}
 	m_shoot_cursor.bitmap_window->set_frame(format_string("%i", range_factor));
 	return m_shoot_cursor.window;
@@ -4089,7 +4098,8 @@ int t_battlefield::get_area_range_factor(t_combat_creature* creature, t_map_poin
 	return attacker->get_range_factor(target);
 }
 
-// The first step of the path that the creature reaches with the movement. The path begins at its end.
+// The first step of the path that the creature reaches with the movement. The
+// path begins at its end.
 static int get_reached_step(t_combat_path const& path, unsigned int cost)
 {
 	for (int step = 0; step < path.size(); step++)
@@ -4184,7 +4194,7 @@ t_mouse_window* t_battlefield::get_new_cursor(t_screen_point point)
 		if (creature != m_last_moused_creature && creature->get_current_action() == k_combat_actor_action_wait
 		    && !creature->is_active(k_spell_frozen))
 			creature->set_animation(k_combat_actor_action_fidget);
-		m_help_text = creature->get_name(false, -1);
+		m_help_text = creature->get_name(false);
 	}
 	m_last_moused_creature = creature;
 	if (m_state != k_combat_state_player_turn)
@@ -4415,7 +4425,7 @@ void t_battlefield::open_spellbook(t_window* window)
 
 	spellbook = new t_spellbook_window(m_acting_creature, window, frame, *m_grail_data[m_acting_creature->belongs_to_defender()],
 	                                   t_spellbook_window::k_open_combat_spells);
-	if (!spellbook->run_modal(false))
+	if (!spellbook->run_modal())
 		return;
 	data = spellbook->get_selected_spell();
 	m_spell = create_combat_spell(*this, data.spell);
@@ -4553,7 +4563,7 @@ void t_battlefield::end_combat()
 	t_counted_ptr<t_battlefield> self(this);
 
 	clear();
-	m_combat_window->close(true);
+	m_combat_window->close();
 	if (m_combat_window->is_remote(false))
 	{
 		if (!m_combat_window->is_network_game())
@@ -5100,7 +5110,7 @@ void t_battlefield::start_animation(t_combat_creature& creature, t_spell spell, 
 	window->set_end_handler(handler);
 	window->display_action_message(message);
 	window->set_range(0, animation->get_frame_count(), false);
-	get_combat_sound(spell)->play(get_sound_volume(), false, false);
+	get_combat_sound(spell)->play(get_sound_volume());
 	creature.set_spell_animation(window);
 }
 
@@ -5148,7 +5158,7 @@ void t_battlefield::set_influences()
 		(*position)->set_influence();
 }
 
-// Dead in retail (never called). It is empty in 2002 too.
+// Dead in retail (never called). It is empty in the debug build too.
 void t_battlefield::set_passability(t_battlefield_preset_map_in_game const* map)
 {
 }
@@ -5268,7 +5278,7 @@ void t_battlefield::initialize_morale()
 	for (; position != stop; position++)
 	{
 		(*position)->check_morale();
-		m_initial_hits[(*position)->belongs_to_defender()] += (*position)->get_total_hits(false, k_spell_none);
+		m_initial_hits[(*position)->belongs_to_defender()] += (*position)->get_total_hits();
 	}
 }
 
@@ -5285,7 +5295,7 @@ void t_battlefield::update_morale()
 	for (i = 0; i < 2; i++)
 		hits[i] = 0;
 	for (; position != stop; position++)
-		hits[(*position)->belongs_to_defender()] += (*position)->get_total_hits(false, k_spell_none);
+		hits[(*position)->belongs_to_defender()] += (*position)->get_total_hits();
 	for (i = 0; i < 2; i++)
 	{
 		losses[i] = 0;

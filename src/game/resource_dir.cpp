@@ -63,9 +63,11 @@ void close_resource_directory()
 
 static void add_alias(std::string name, std::string alias, t_resource_directory& directory);
 
-// Adds the files of a folder that hold one resource each. They do not take the place of resources that are there already.
+// Adds the files of a folder that hold one resource each. They do not take the place of
+// resources that are there already.
 //
-// Retail bug: the search is never closed. A file that is no archive gets the size of the one before it.
+// Retail bug: the search is never closed. A file that is no archive gets the
+// size of the one before it.
 VA(0x007ff070, 0x671)
 void add_resource_folder(char const* folder)
 {
@@ -192,8 +194,9 @@ t_resource_entry const* find_resource(std::string name)
 	return find_resource(name, g_directory);
 }
 
-// Evidence: the directory is not const. In the Chinese edition (VC6 without a service pack) the first search of the loop is
-// copied without a call of _Tree::end; the const one costs 41 there and would be called.
+// Evidence: the directory is not const. In the Chinese edition (VC6 without a service pack)
+// the first search of the loop is copied without a call of _Tree::end; the const one costs 41
+// there and would be called.
 VA(0x007ffff0, 0x18e)
 t_resource_entry const* find_resource(std::string name, t_resource_directory& directory)
 {

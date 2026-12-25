@@ -1,8 +1,9 @@
 // A creature or a hero on the battlefield.
 //
-// Evidence: partial. The virtual functions stand in the order of the tables 0x00982430 to 0x00982540; every other declaration is
-// from the debug map, and so are the names of the short functions that have no code of their own in the executable. The members
-// come from the constructors, from initialize (0x005ebbe0), check_influences (0x005f12f0) and read (0x005f97a0).
+// Evidence: partial. The virtual functions stand in the order of the tables 0x00982430 to
+// 0x00982540; every other declaration is from the debug map, and so are the names of the short
+// functions that have no code of their own in the executable. The members come from the
+// constructors, from initialize (0x005ebbe0), check_influences (0x005f12f0) and read (0x005f97a0).
 // They stand in the order of the alphabet, and that is how several names were chosen.
 #ifndef COMBAT_CREATURE_H
 #define COMBAT_CREATURE_H
@@ -47,10 +48,12 @@ struct t_pixel_24;
 
 enum t_wall_bonus;
 
-// The two models that a hero gets by a cheat. The first moves 15000 farther, the second at most 1200, and both have abilities.
+// The two models that a hero gets by a cheat. The first moves 15000 farther, the second at most
+// 1200, and both have abilities.
 //
-// Evidence: hero_model_cheat (0x00632900) sets the state with get_adam_model and get_jack_model. get_combat_movement (0x005efba0)
-// has the numbers, and get_missile_type (0x005efa50) knows only the second.
+// Evidence: hero_model_cheat (0x00632900) sets the state with get_adam_model and
+// get_jack_model. get_combat_movement (0x005efba0) has the numbers, and get_missile_type
+// (0x005efa50) knows only the second.
 enum t_cheating_state
 {
 	k_cheating_none,
@@ -104,9 +107,10 @@ struct t_creature_influence : public t_counted_object, public t_creature_influen
 
 // What the computer player knows about a creature until something changes.
 //
-// Evidence: clear (0x005eaea0) and the functions that fill the values. The names are guesses, in the order of the alphabet:
-// most of them follow the function that keeps its result here. t_ai_combat_data_cache reads the three approximate numbers
-// (0x0050c450 to 0x0050c4b0), nudge_creatures (0x005e54b0) sets the flag 0x18.
+// Evidence: clear (0x005eaea0) and the functions that fill the values. The names are guesses, in
+// the order of the alphabet: most of them follow the function that keeps its result here.
+// t_ai_combat_data_cache reads the three approximate numbers (0x0050c450 to 0x0050c4b0),
+// nudge_creatures (0x005e54b0) sets the flag 0x18.
 struct t_combat_creature_ai_data
 {
 	t_combat_creature_ai_data();
@@ -163,7 +167,7 @@ public:
 	virtual t_abstract_combat_object const* get_const_object() const;
 	virtual std::string                     get_object_name() const;
 	virtual t_combat_object_list            get_objects() const;
-	virtual int                             get_total_hits(bool permanent, t_spell ignored_spell) const;
+	virtual int                             get_total_hits(bool permanent = false, t_spell ignored_spell = k_spell_none) const;
 	virtual bool                            is_alive() const;
 	virtual bool                            is_blocking_attack() const
 	{

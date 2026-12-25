@@ -1,10 +1,11 @@
-// Shows the battlefield: the ground, which is drawn once, and what stands on it, from the back to the front.
+// Shows the battlefield: the ground, which is drawn once, and what stands on it,
+// from the back to the front.
 //
-// The window is divided into squares. Each square knows the objects that show in it, so that painting a part of the window
-// looks only at those.
+// The window is divided into squares. Each square knows the objects that show in it, so that
+// painting a part of the window looks only at those.
 //
-// Evidence: the debug map has the names of the classes and their functions, those of the members are ours. m_area_shader is
-// new in Complete, and so is show_combat_grid, whose name is ours too.
+// Evidence: the debug map has the names of the classes and their functions, those of the members
+// are ours. m_area_shader is new in Complete, and so is show_combat_grid, whose name is ours too.
 #ifndef BATTLEFIELD_WINDOW_H
 #define BATTLEFIELD_WINDOW_H
 
@@ -61,7 +62,8 @@ public:
 	virtual void          left_button_up(t_mouse_event const& event);
 	virtual void          mouse_move(t_mouse_event const& event);
 	virtual void          paint(t_paint_surface& surface);
-	// Draws what lies flat on the ground into the picture of the ground, and takes it away from the battlefield.
+	// Draws what lies flat on the ground into the picture of the ground, and takes it
+	// away from the battlefield.
 	void         remove_underlays();
 	virtual void right_button_up(t_mouse_event const& event);
 	void         show_combat_grid(bool show);

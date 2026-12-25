@@ -112,9 +112,9 @@ t_hero* do_resurrection(t_creature_array& army, t_creature_array const& losses, 
 
 		if (count < 1)
 			continue;
-		resurrected.add(losses[i].get_creature_type(), count, -1);
+		resurrected.add(losses[i].get_creature_type(), count);
 		if (add_to_army)
-			army.add(losses[i].get_creature_type(), count, -1);
+			army.add(losses[i].get_creature_type(), count);
 	}
 	return hero;
 }
@@ -126,7 +126,8 @@ DATA(0x00a78bf8)
 static t_creature_type k_necromancy_creatures[] = {k_creature_skeleton, k_creature_skeleton, k_creature_skeleton,
                                                    k_creature_ghost,    k_creature_ghost,    k_creature_vampire};
 
-// Raises undead from the creatures that the enemy has lost. The hero who did it is stored even if nobody rises.
+// Raises undead from the creatures that the enemy has lost. The hero who did it is
+// stored even if nobody rises.
 VA(0x007fbb50, 0x1dc)
 void do_necromancy(t_creature_array& army, t_player* player, t_creature_array const& losses, t_hero** hero,
                    t_creature_array& raised)
@@ -190,7 +191,7 @@ void do_necromancy(t_creature_array& army, t_player* player, t_creature_array co
 		count = number;
 	if (count <= 0)
 		return;
-	raised.add(type, count, -1);
+	raised.add(type, count);
 }
 
 DATA(0x00ac1998)
@@ -204,10 +205,10 @@ void show_prisoner_message(std::string const& heroes, std::string const& town)
 
 	message = replace_keywords(k_text_prisoner, "%heroes", heroes, "%town", town);
 	dialog = new t_basic_dialog(0);
-	dialog->set_text(message, k_justify_center);
+	dialog->set_text(message);
 	dialog->add_ok_button();
-	dialog->open(false);
-	dialog->run_modal(false);
+	dialog->open();
+	dialog->run_modal();
 }
 
 VA(0x007fc030, 0x171)
@@ -288,7 +289,7 @@ static void show_combat_results(t_creature_array** armies, bool is_defender, t_c
 
 	stop_music();
 	dialog = new t_combat_results_dialog(window, armies, is_defender, losses, result, in_town, leaders, escape_data);
-	dialog->run_modal(false);
+	dialog->run_modal();
 	play_music(music);
 }
 
@@ -325,7 +326,7 @@ void send_combat_report(t_creature_array** armies, int const* player_numbers, t_
 
 		t_player& receiver = map->get_player(player_numbers[1]);
 
-		if (!get_network_manager()->send(receiver.get_network_id(), message, false, true))
+		if (!get_network_manager()->send(receiver.get_network_id(), message))
 			return;
 	}
 	catch (std::exception& error)
@@ -395,10 +396,12 @@ static void kill_heroes(t_creature_array& army)
 	}
 }
 
-// Kills the heroes of an army that lost everything. The heroes of an army that flees to a town come back to life, and
-// if the combat was in a town those of the winner too, or of the defender if both lost.
+// Kills the heroes of an army that lost everything. The heroes of an army that flees to a
+// town come back to life, and if the combat was in a town those of the winner too, or of
+// the defender if both lost.
 //
-// Evidence: the 2002 map has enum_incr of the sides first in this unit; with it the budget of the inliner ends where the game's does.
+// Evidence: the debug map has enum_incr of the sides first in this unit; with it the budget of the
+// inliner ends where the game's does.
 VA(0x007fcdb0, 0x780)
 void post_process_combat_results(t_creature_array** armies, t_player** players, t_creature_array* losses, t_combat_result result,
                                  t_window* window, t_town const* town, t_combat_escape_data const& escape_data)
@@ -498,7 +501,7 @@ static void distribute_booty(t_window* window, t_creature_array* winner, t_playe
 				t_counted_ptr<t_dialog_booty> dialog = new t_dialog_booty(window, map->get_map_window()->get_frame(), *winner,
 				                                                          artifacts, k_text_booty_title, text);
 
-				dialog->run_modal(false);
+				dialog->run_modal();
 			}
 			else if (!send_booty(winner_player, *winner, artifacts, map->get_map_window()->get_frame()))
 				auto_distribute_booty(*winner, artifacts);
@@ -649,7 +652,8 @@ void post_process_apply_combat_surrender(t_creature_array** armies, t_player** p
 
 static void send_prisoner_message(t_player* player, std::string const& heroes, std::string const& town);
 
-// The heroes of the loser are taken to the town of the combat, or to the one of the winner that is next to it.
+// The heroes of the loser are taken to the town of the combat, or to the one of the
+// winner that is next to it.
 VA(0x007fde50, 0x553)
 static void check_for_prisoners(t_creature_array& winner, t_player* winner_player, t_creature_array& loser,
                                 t_player* loser_player, t_adv_map_point const& location, t_town* town,
@@ -727,7 +731,7 @@ static void check_for_prisoners(t_creature_array& winner, t_player* winner_playe
 		town->add_prisoner(&prisoner);
 		if (!is_first)
 			heroes = heroes + ", ";
-		heroes = heroes + hero->get_name(false, -1);
+		heroes = heroes + hero->get_name(false);
 		loser.clear(i);
 		is_first = false;
 	}
@@ -755,7 +759,7 @@ static void send_prisoner_message(t_player* player, std::string const& heroes, s
 	{
 		if (!write_string16(*message, heroes) || !write_string16(*message, town))
 			return;
-		if (!get_network_manager()->send(player->get_network_id(), message, false, true))
+		if (!get_network_manager()->send(player->get_network_id(), message))
 			return;
 	}
 	catch (std::exception& error)
@@ -820,9 +824,10 @@ static void retreat_army(t_adventure_map* map, t_creature_array& army, t_player*
 
 // An army that has paid keeps all that it has.
 //
-// Evidence: the executable has no such function; the 2002 build has it, with a bool that nothing in it reads. The four calls above
-// take their arguments as those of an inline function are taken, other than the two calls of retreat_army. With the bool it would cost
-// the inliner one more than what is free, and ~t_artifact would be called at the end of the function above, which it is not.
+// Evidence: the executable has no such function; the debug build has it, with a bool that nothing
+// in it reads. The four calls above take their arguments as those of an inline function are taken,
+// other than the two calls of retreat_army. With the bool it would cost the inliner one more than
+// what is free, and ~t_artifact would be called at the end of the function above, which it is not.
 static void surrender_army(t_adventure_map* map, t_creature_array& army, t_player* player, t_adv_map_point const& point,
                            unsigned int const& town_id, t_counted_ptr<t_army>& new_army)
 {
@@ -892,7 +897,7 @@ static void post_combat_victor(t_creature_array& army, t_player* player, t_creat
 				if (!undead.empty())
 					dialog->set_necromancy(necromancer, &undead[0]);
 				dialog->open();
-				dialog->run_modal(false);
+				dialog->run_modal();
 			}
 			else
 				send_necromancy_results(player, healer, resurrected, necromancer, undead);

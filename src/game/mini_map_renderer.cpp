@@ -1,4 +1,5 @@
-// Draws the small picture of the adventure map: each point has the color of the terrain or of the owner of the object there.
+// Draws the small picture of the adventure map: each point has the color of the terrain or of the
+// owner of the object there.
 //
 // The map stands on a corner, as in the big view, but the picture is filled up to its edges:
 //
@@ -39,7 +40,8 @@ namespace mini_map_renderer_details
 {
 	// What all renderers of one map share.
 	//
-	// Evidence: for all asserts of this file the debug build of 2002 proves the place and the length, the wording is ours.
+	// Evidence: for all asserts of this file the debug build proves the place and the
+	// length, the wording is ours.
 	class t_internal_map_data : public t_counted_object
 	{
 	public:
@@ -315,7 +317,8 @@ namespace
 		return player_color_table[color];
 	}
 
-	// An object of a player hides the ground. Under decorative objects, such as trees and mountains, the ground is darker.
+	// An object of a player hides the ground. Under decorative objects, such as trees and
+	// mountains, the ground is darker.
 	VA(0x0079f870, 0x1a1)
 	unsigned short get_terrain_color(t_abstract_adventure_map const& adventure_map, t_map_point_2d const& point,
 	                                 t_abstract_adventure_tile const& tile, int team)
@@ -597,10 +600,12 @@ void t_mini_map_renderer::t_impl::on_visibility_changed(int team, int level, t_v
 		on_terrain_changed(points);
 }
 
-// Draws the tiles inside of the rectangle, and over them the frame of the part that the adventure window shows.
+// Draws the tiles inside of the rectangle, and over them the frame of the part that
+// the adventure window shows.
 //
-// Evidence: the local pointer to the tile color map. The number of variables in front decides the order of a product in view_to_mini,
-// which is copied here; with the pointer it is the game's with both compilers. The game of 2002 had no tile colors yet.
+// Evidence: the local pointer to the tile color map. The number of variables in front decides the
+// order of a product in view_to_mini, which is copied here; with the pointer it is the game's with
+// both compilers. The debug build had no tile colors yet.
 VA(0x007a0470, 0x382)
 void t_mini_map_renderer::t_impl::draw(t_screen_rect const& rect)
 {
@@ -729,9 +734,10 @@ void t_mini_map_renderer::t_impl::refresh()
 	dirty(t_screen_rect(0, 0, m_view_size.x, m_view_size.y));
 }
 
-// Evidence: 2002 has it in front of add_renderer. Complete, which added the third member, has it here: the destructor that the
-// compiler makes for the class stands behind get_object_extent, and with a constructor above its caller the state of the
-// unwinding is stored before the members and not behind them.
+// Evidence: the debug build has it in front of add_renderer. Complete, which added the third
+// member, has it here: the destructor that the compiler makes for the class stands behind
+// get_object_extent, and with a constructor above its caller the state of the unwinding is stored
+// before the members and not behind them.
 t_internal_map_data::t_internal_map_data(t_abstract_adventure_map const& adventure_map)
 	: m_map(adventure_map)
 {

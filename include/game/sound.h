@@ -70,7 +70,7 @@ public:
 	}
 
 	// Returns 0 if the game has no sound.
-	t_counted_ptr<t_playing_sound> play(int volume, bool loop, bool fade_in) const;
+	t_counted_ptr<t_playing_sound> play(int volume, bool loop = false, bool fade_in = false) const;
 
 	t_counted_ptr<t_abstract_sound> m_sound;
 };
@@ -115,7 +115,7 @@ public:
 protected:
 	bool                          m_release;
 	bool                          m_loop;
-	bool                          m_unknown_a; // Dead in retail (never read): always false; neither 2002 nor Complete names it
+	bool                          m_unknown_a; // Dead in retail (never read): always false; neither the debug build nor Complete names it
 	bool                          m_is_playing;
 	t_play_state                  m_state;
 	int                           m_priority;

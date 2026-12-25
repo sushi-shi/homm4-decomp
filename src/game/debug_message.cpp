@@ -10,7 +10,8 @@
 
 // Dead in retail (never called):
 //
-// Evidence: size and calls are those of October 2002. The two texts between and behind the parts are a guess.
+// Evidence: size and calls are those of the debug build. The two texts between and
+// behind the parts are a guess.
 void do_debug_message(std::string const& place, char const* text)
 {
 	OutputDebugString((place + ": " + text + "\n").c_str());
@@ -21,8 +22,8 @@ std::ofstream debug_logfile;
 
 // Dead in retail (never called):
 //
-// Evidence: that the unit opens a file is known from the initializer of codecvt's id, the last one of the unit. The name of the
-// file is ours.
+// Evidence: that the unit opens a file is known from the initializer of codecvt's id, the last one
+// of the unit. The name of the file is ours.
 void release_debug_open_log()
 {
 	debug_logfile.clear();

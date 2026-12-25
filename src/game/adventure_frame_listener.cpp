@@ -34,7 +34,8 @@ void t_adventure_frame_listener::stop_listening()
 		m_frame->remove_listener(this);
 }
 
-// Evidence: this function and the next three are folded with the ordinary ones at 0x0040f600, so none is an inline function.
+// Evidence: this function and the next three are folded with the ordinary ones at 0x0040f600, so
+// none is an inline function.
 void t_adventure_frame_listener::close_dialog()
 {
 }

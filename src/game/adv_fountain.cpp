@@ -16,7 +16,8 @@
 
 namespace
 {
-	// The subtypes of the object. Two more, the fountains of fortune and of youth, are in luck_object.cpp.
+	// The subtypes of the object. Two more, the fountains of fortune and of
+	// youth, are in luck_object.cpp.
 	//
 	// Evidence: the names are those of the subtypes in adv_object_type.cpp.
 	enum t_fountain_type
@@ -39,8 +40,8 @@ namespace
 		return ai_value_of_additional_hit_points(hero, amount);
 	}
 
-	// Retail bug: 1 and 0 were meant as "shooter" and "not", but get_damage_low takes the level. So every hero counts with
-	// the damage of the first level, and always as a shooter.
+	// Retail bug: 1 and 0 were meant as "shooter" and "not", but get_damage_low takes the level. So
+	// every hero counts with the damage of the first level, and always as a shooter.
 	float ai_additional_damage_value(t_hero const* hero)
 	{
 		float ranged = hero->get_damage_low(1) * 0.2;
@@ -137,7 +138,7 @@ void t_adv_fountain::activate_trigger(t_army* army, t_adv_map_point const& point
 	t_sound_cache music = get_music_playing();
 
 	stop_music();
-	get_dialog_sound(k_dialog_sound_mana)->play(get_sound_volume(), false, false);
+	get_dialog_sound(k_dialog_sound_mana)->play(get_sound_volume());
 
 	std::string text;
 
@@ -146,10 +147,10 @@ void t_adv_fountain::activate_trigger(t_army* army, t_adv_map_point const& point
 		text = get_text("no_heroes");
 	else if (!is_new)
 		text = get_text("empty");
-	dialog->set_text(text, k_justify_center);
+	dialog->set_text(text);
 	dialog->add_ok_button();
-	dialog->open(get_dialog_bottom(point), true, k_align_bottom, false);
-	dialog->run_modal(false);
+	dialog->open(get_dialog_bottom(point));
+	dialog->run_modal();
 	play_music(music);
 }
 

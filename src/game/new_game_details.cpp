@@ -61,7 +61,7 @@ t_new_game_details_dialog::t_new_game_details_dialog(bool show_size, bool show_d
 	rect = bitmaps->find("title_text")->get_rect();
 
 	t_text_window* text_window = new t_text_window(get_font(rect.height()), rect, this, k_text_title,
-	                                               t_pixel_24(0, 0, 0), false, false);
+	                                               t_pixel_24(0, 0, 0));
 
 	text_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	add_item("size", &m_show_size, k_text_size, bitmaps.get());
@@ -98,7 +98,7 @@ void t_new_game_details_dialog::add_item(std::string const& name, bool* is_shown
 
 	t_bitmap_layer const* layer = m_icons->find((name + "_released").c_str());
 	t_window*             window = new t_bitmap_layer_window(
-        layer, rect.top_left() - layer->get_rect().top_left(), this, true);
+        layer, rect.top_left() - layer->get_rect().top_left(), this);
 
 	set_help(window, help, name);
 	rect = layout->find((name + "_checkbox").c_str())->get_rect();
@@ -112,7 +112,7 @@ void t_new_game_details_dialog::add_item(std::string const& name, bool* is_shown
 	rect = layout->find((name + "_text").c_str())->get_rect();
 
 	t_text_window* text_window
-		= new t_text_window(get_font(rect.height()), rect, this, text, t_pixel_24(0, 0, 0), false, false);
+		= new t_text_window(get_font(rect.height()), rect, this, text, t_pixel_24(0, 0, 0));
 
 	text_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	set_help(text_window, help, name);

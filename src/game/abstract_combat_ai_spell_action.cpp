@@ -47,14 +47,14 @@ double get_cancel_value(t_battlefield& battlefield, t_combat_creature const& cre
 VA(0x0040bdb0, 0x1aa)
 double get_damage_spell_weight(t_combat_creature const& caster, t_combat_creature const& target, t_spell spell)
 {
-	int            power = caster.get_spell_power(spell, -1);
+	int            power = caster.get_spell_power(spell);
 	int            damage = target.modify_spell_damage(&caster, power, spell);
 	t_battlefield& battlefield = caster.get_battlefield();
 
 	if (!spellcasting_is_worthwhile(battlefield, caster.get_controller()))
 		return 0.0;
-	if (damage > target.get_total_hits(false, k_spell_none))
-		damage = target.get_total_hits(false, k_spell_none);
+	if (damage > target.get_total_hits())
+		damage = target.get_total_hits();
 
 	double value = target.get_ai_value(damage);
 
@@ -64,8 +64,8 @@ double get_damage_spell_weight(t_combat_creature const& caster, t_combat_creatur
 	if (target.has_magic_mirror() && can_affect(target, spell, caster))
 	{
 		damage = caster.modify_spell_damage(&caster, power / 2, spell);
-		if (damage > caster.get_total_hits(false, k_spell_none))
-			damage = caster.get_total_hits(false, k_spell_none);
+		if (damage > caster.get_total_hits())
+			damage = caster.get_total_hits();
 		value -= caster.get_ai_value(damage);
 		value -= t_combat_ai::get_zoc_change_weight(damage, caster, false, 0);
 	}

@@ -1,8 +1,9 @@
-// Whom an action or an expression of a script is about. The meaning depends on what the script belongs to:
-// an army, a hero, a town with its garrison or an object.
+// Whom an action or an expression of a script is about. The meaning depends on what the script
+// belongs to: an army, a hero, a town with its garrison or an object.
 //
-// Evidence: script_targeting has a case for each value, and the functions that read a target check it against the
-// number of values. The names of the values are ours, except the first half of k_script_player_target_...
+// Evidence: script_targeting has a case for each value, and the functions that read a target check
+// it against the number of values. The names of the values are ours, except the first half of
+// k_script_player_target_...
 #ifndef SCRIPT_TARGET_TYPE_H
 #define SCRIPT_TARGET_TYPE_H
 

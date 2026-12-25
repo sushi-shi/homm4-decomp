@@ -1,6 +1,7 @@
 // A battlefield that was drawn as a whole: its picture, and where one can walk on it.
 //
-// Evidence: the debug map has the names of the class and its functions. The names of the members are ours.
+// Evidence: the debug map has the names of the class and its functions. The names
+// of the members are ours.
 #ifndef BATTLEFIELD_PRESET_MAP_H
 #define BATTLEFIELD_PRESET_MAP_H
 

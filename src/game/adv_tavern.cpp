@@ -50,15 +50,15 @@ void t_adv_tavern::activate_trigger(t_army* army, t_adv_map_point const& point, 
 		t_basic_dialog* message = new t_basic_dialog(0);
 
 		text = get_text("empty");
-		message->set_text(text, k_justify_center);
+		message->set_text(text);
 		message->add_ok_button();
-		message->open(get_dialog_bottom(point), true, k_align_bottom, false);
+		message->open(get_dialog_bottom(point));
 
 		t_sound_cache music = get_music_playing();
 
 		stop_music();
-		get_dialog_sound(k_dialog_sound_tavern)->play(get_sound_volume(), false, false);
-		message->run_modal(false);
+		get_dialog_sound(k_dialog_sound_tavern)->play(get_sound_volume());
+		message->run_modal();
 		play_music(music);
 		return;
 	}
@@ -68,20 +68,20 @@ void t_adv_tavern::activate_trigger(t_army* army, t_adv_map_point const& point, 
 		t_basic_dialog* message = new t_basic_dialog(0);
 
 		text = get_text("denied");
-		message->set_text(text, k_justify_center);
+		message->set_text(text);
 		message->add_ok_button();
-		message->open(get_dialog_bottom(point), true, k_align_bottom, false);
+		message->open(get_dialog_bottom(point));
 
 		t_sound_cache music = get_music_playing();
 
 		stop_music();
-		get_dialog_sound(k_dialog_sound_tavern)->play(get_sound_volume(), false, false);
-		message->run_modal(false);
+		get_dialog_sound(k_dialog_sound_tavern)->play(get_sound_volume());
+		message->run_modal();
 		play_music(music);
 		return;
 	}
 	dialog = new t_hire_hero_dialog(costs, gold, *get_map(), frame, frame);
-	if (!dialog->run_modal(false))
+	if (!dialog->run_modal())
 		return;
 
 	t_default_hero data = dialog->get_data();
@@ -93,7 +93,8 @@ void t_adv_tavern::activate_trigger(t_army* army, t_adv_map_point const& point, 
 	m_is_empty = true;
 }
 
-// The week counts from the day on which the last hero came, not from the day on which a player hired that hero.
+// The week counts from the day on which the last hero came, not from the day on which
+// a player hired that hero.
 VA(0x00470df0, 0x1a)
 void t_adv_tavern::process_new_day()
 {

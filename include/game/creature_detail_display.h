@@ -30,7 +30,8 @@ public:
 		k_skill_icon_count = 8
 	};
 
-	// The layers of the bitmap group tell the places. The icons can have another parent; an origin is that of the parent.
+	// The layers of the bitmap group tell the places. The icons can have another parent; an
+	// origin is that of the parent.
 	void create(t_cached_ptr<t_bitmap_group> bitmaps, t_window* parent, t_screen_point origin, t_window* icon_parent,
 	            t_screen_point icon_origin);
 	void select_creature(t_creature_array_window* window, int slot); // shows nothing if nobody is there

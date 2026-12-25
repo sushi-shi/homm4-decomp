@@ -126,7 +126,7 @@ static void leech_impact(t_counted_ptr<t_combat_creature> target, t_map_point_2d
 {
 	t_battlefield&     battlefield = target->get_battlefield();
 	t_combat_creature* creature = battlefield.get_acting_creature();
-	int                amount = creature->get_spell_power(k_spell_mana_leech, -1);
+	int                amount = creature->get_spell_power(k_spell_mana_leech);
 
 	if (amount > target->get_spell_points())
 		amount = target->get_spell_points();
@@ -155,7 +155,7 @@ static void execute_leech(t_combat_creature& creature, t_combat_creature* target
 {
 	t_battlefield&                                                battlefield = creature.get_battlefield();
 	t_handler_2<t_counted_ptr<t_combat_creature>, t_map_point_2d> handler;
-	int                                                           amount = creature.get_spell_power(k_spell_mana_leech, -1);
+	int                                                           amount = creature.get_spell_power(k_spell_mana_leech);
 
 	if (!battlefield.check_resistance(creature, *target, k_spell_mana_leech))
 	{

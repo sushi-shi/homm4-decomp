@@ -1,6 +1,7 @@
 // The kinds of creatures.
 //
-// Evidence: the values and the names of the constants follow the table of keywords in creature_type.cpp.
+// Evidence: the values and the names of the constants follow the table of
+// keywords in creature_type.cpp.
 #ifndef CREATURE_TYPE_H
 #define CREATURE_TYPE_H
 

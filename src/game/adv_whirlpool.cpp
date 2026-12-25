@@ -69,7 +69,7 @@ void t_adv_whirlpool::activate_trigger(t_army* army, t_adv_map_point const& poin
 	}
 	if (exits.empty())
 	{
-		ok_dialog(get_text("denied"), true, get_text("name"), false);
+		ok_dialog(get_text("denied"), true, get_text("name"));
 		return;
 	}
 
@@ -149,7 +149,8 @@ void t_adv_whirlpool::cause_damage_to_army(t_army* army)
 		j = 0;
 		while (j < t_creature_array::k_size && loss != 0)
 		{
-			// Evidence: the game takes the slot as j - 1 with j raised already, and all distances of the 2002 build agree with it.
+			// Evidence: the game takes the slot as j - 1 with j raised already, and all distances
+			// of the debug build agree with it.
 			j++;
 
 			int               slot = j - 1;

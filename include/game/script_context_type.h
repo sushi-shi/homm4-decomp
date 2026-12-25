@@ -1,9 +1,10 @@
-// What a script belongs to and when it runs. The editor of maps offers only the actions, expressions and targets that make
-// sense there.
+// What a script belongs to and when it runs. The editor of maps offers only the actions,
+// expressions and targets that make sense there.
 //
-// Evidence: the names of the type and of available() and is_valid() come from the debug build, the number of values from its
-// bitset<16>. The names of the values are ours. They follow from the tables in script_target_type.cpp: which contexts have a
-// hero, an army, a garrison, another army and an owner.
+// Evidence: the names of the type and of available() and is_valid() come from the debug build,
+// the number of values from its bitset<16>. The names of the values are ours. They follow from
+// the tables in script_target_type.cpp: which contexts have a hero, an army, a garrison,
+// another army and an owner.
 #ifndef SCRIPT_CONTEXT_TYPE_H
 #define SCRIPT_CONTEXT_TYPE_H
 

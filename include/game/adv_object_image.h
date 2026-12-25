@@ -1,5 +1,5 @@
-// The picture of an object on the adventure map. It is drawn in parts, so that what stands behind and in front of an
-// object of several cells comes out right.
+// The picture of an object on the adventure map. It is drawn in parts, so that what stands behind
+// and in front of an object of several cells comes out right.
 #ifndef ADV_OBJECT_IMAGE_H
 #define ADV_OBJECT_IMAGE_H
 

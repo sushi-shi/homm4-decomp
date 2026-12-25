@@ -1,4 +1,5 @@
-// Whether a creature may cast a spell on another one, and why not. The reason goes into the string `help`, unless that is 0.
+// Whether a creature may cast a spell on another one, and why not. The reason goes into the string
+// `help`, unless that is 0.
 #ifndef CAN_CAST_H
 #define CAN_CAST_H
 

@@ -59,7 +59,7 @@ void t_popup_window::pass_event(t_event_handler handler, t_mouse_event const& ev
 	}
 	if (closes && (!children_handle_mouse() || window.get() == this || !is_child(window)))
 	{
-		close(true);
+		close();
 		window = get_mouse_window(event.screen_point);
 	}
 	if (window != 0 && (children_handle_mouse() || always_passes))

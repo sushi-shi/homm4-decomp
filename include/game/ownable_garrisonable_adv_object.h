@@ -1,7 +1,9 @@
-// What stands on the adventure map, belongs to a player and can hold a garrison: a mine or a garrison.
+// What stands on the adventure map, belongs to a player and can hold a garrison:
+// a mine or a garrison.
 //
 // Evidence: all its functions; the constructor (0x007d3b30) sets every member, and write_events
-// (0x007d4fd0) names the lists of events. The names of the scriptable events follow from the callers of execute_script.
+// (0x007d4fd0) names the lists of events. The names of the scriptable events follow from the
+// callers of execute_script.
 #ifndef OWNABLE_GARRISONABLE_ADV_OBJECT_H
 #define OWNABLE_GARRISONABLE_ADV_OBJECT_H
 

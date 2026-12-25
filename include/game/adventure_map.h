@@ -201,7 +201,8 @@ public:
 	{
 		m_default_heroes.discard(biography_id, portrait_id);
 	}
-	// What is left of the data of the map before while the map is read, later the data for the next map.
+	// What is left of the data of the map before while the map is read, later the
+	// data for the next map.
 	void                            add_deletion_marker(std::string const& name, t_adv_map_point const& point);
 	t_counted_ptr<t_carryover_data> build_carry_out_data(); // stores it first if that has not happened
 	t_counted_const_ptr<t_carryover_data> get_carry_in_data();
@@ -221,8 +222,10 @@ public:
 	{
 		return m_next_month_creature;
 	}
-	// The same as get_expansion_version. Evidence: choose_next_month_creature calls the one and has a copy of the other; the name of
-	// this one is ours.
+	// The same as get_expansion_version.
+	//
+	// Evidence: choose_next_month_creature calls the one and has a copy of the other; the
+	// name of this one is ours.
 	int             get_expansion() const
 	{
 		return m_expansion;
@@ -520,8 +523,9 @@ public:
 	{
 		return get_adv_tile(point).is_river();
 	}
-	// Evidence: in 2002 it was !is_land(point). With this body the callers are exact but calculate_ferry_groups and, for a budget,
-	// t_army_mover::initialize. A named tile makes the first exact (not in the Chinese build) and loses four others.
+	// Evidence: in the debug build it was !is_land(point). With this body the callers are exact but
+	// calculate_ferry_groups and, for a budget, t_army_mover::initialize. A named tile makes the
+	// first exact (not in the Chinese edition) and loses four others.
 	bool is_ocean(t_level_map_point_2d const& point) const
 	{
 		return m_tiles.get(point).is_ocean();
@@ -814,9 +818,12 @@ private:
 	t_skill_set                           m_allowed_skills;
 	std::bitset<k_spell_count>            m_allowed_spells;
 	std::list<t_counted_ptr<t_army> >     m_armies;
-	// How much the computer players want an artifact, from the campaign editor. The game reads and saves the three tables and does
-	// not use them. Evidence: the editor of Complete fills them on one page, t_artifact_ai_importance_page; the second belongs to
-	// artifact 0x7c, the parchment (0x004eac96), the third to 0xa6, the scroll (0x004eaef2).
+	// How much the computer players want an artifact, from the campaign editor. The game reads and
+	// saves the three tables and does not use them.
+	//
+	// Evidence: the editor of Complete fills them on one page,
+	// t_artifact_ai_importance_page; the second belongs to artifact 0x7c, the parchment
+	// (0x004eac96), the third to 0xa6, the scroll (0x004eaef2).
 	t_artifact_ai_importance_map          m_artifact_importance;
 	t_caravan_set                         m_caravans;
 	t_artifact_set                        m_carry_in_artifacts; // that the heroes of the map before may keep
@@ -922,7 +929,8 @@ inline int t_adventure_map::get_required_obelisks(t_obelisk_color color) const
 	return minimum(m_obelisk_counts[color], static_cast<int>(m_obelisk_data[color].get_needed_count()));
 }
 
-// The cells that may be within the scouting range of the center, which is in halves of a cell, inside a map of map_size.
+// The cells that may be within the scouting range of the center, which is in halves of a cell,
+// inside a map of map_size.
 t_map_rect_2d get_visibility_rect(t_map_point_2d const& center, int scouting_range, int map_size);
 
 #endif

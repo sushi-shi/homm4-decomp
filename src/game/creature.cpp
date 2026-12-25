@@ -374,7 +374,7 @@ int t_creature::get_spell_power(t_spell spell, t_abstract_grail_data_source cons
 
 	if (spell == k_spell_rebirth)
 		return get_basic_spell_power(spell, 0, m_number * percentage);
-	if (spell_is(spell, k_spell_property_damage | k_spell_property_summoning, false) || spell == k_spell_resurrection)
+	if (spell_is(spell, k_spell_property_damage | k_spell_property_summoning) || spell == k_spell_resurrection)
 		return get_basic_spell_power(spell, 0, get_traits().spell_power * percentage * number / 100);
 	return get_basic_spell_power(spell, 0, percentage);
 }

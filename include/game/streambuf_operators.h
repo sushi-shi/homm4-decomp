@@ -1,4 +1,5 @@
-// Binary reading and writing of simple values, with exceptions for what a stream cannot give or take.
+// Binary reading and writing of simple values, with exceptions for what a stream
+// cannot give or take.
 //
 // get and put copy the bytes of a value. A string is stored with its length in front, in 16 bits.
 #ifndef STREAMBUF_OPERATORS_H

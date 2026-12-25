@@ -64,7 +64,7 @@ void set_music_volume(int volume)
 		else
 			g_playing_music.sound->play(g_music_volume, true, false);
 	}
-	set_config_value("music_volume", g_music_volume, true);
+	set_config_value("music_volume", g_music_volume);
 	set_bink_volume(g_music_volume);
 }
 

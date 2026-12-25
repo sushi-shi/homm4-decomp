@@ -12,7 +12,8 @@ class t_adv_actor_model;
 
 namespace adv_actor_model_cache_details
 {
-	// Each source that includes this header constructs one, so the cache exists before anything uses it.
+	// Each source that includes this header constructs one, so the cache exists
+	// before anything uses it.
 	class t_initializer
 	{
 	public:

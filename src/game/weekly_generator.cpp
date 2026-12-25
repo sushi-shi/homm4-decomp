@@ -96,7 +96,7 @@ void t_weekly_generator::activate_trigger(t_army* army, t_adv_map_point const& p
 		if (army->get_living_hero_count() == 0)
 		{
 			if (army->is_local_human())
-				ok_dialog(get_text("no_heroes"), true, "", false);
+				ok_dialog(get_text("no_heroes"));
 			return;
 		}
 		set_owner(army->get_owner_number());
@@ -124,18 +124,18 @@ void t_weekly_generator::activate_trigger(t_army* army, t_adv_map_point const& p
 			text = get_text("empty");
 		text = replace_keywords(text, m_production.amount, m_production.material);
 		text = replace_keywords(text, "%object_name", name);
-		dialog->set_text(text, k_justify_center);
+		dialog->set_text(text);
 		dialog->add_ok_button();
 		dialog->set_title(get_name());
-		dialog->open(get_dialog_bottom(point), true, k_align_bottom, false);
-		dialog->run_modal(false);
+		dialog->open(get_dialog_bottom(point));
+		dialog->run_modal();
 	}
 	if (m_days_left == 0)
 		m_days_left = k_days_in_week;
 }
 
-// Retail bug: in a week that brings gold instead, the text has the amount of gold with the name of the usual material,
-// such as 1000 wood.
+// Retail bug: in a week that brings gold instead, the text has the amount of gold with the name of
+// the usual material, such as 1000 wood.
 VA(0x008cc940, 0x236)
 void t_weekly_generator::right_click(t_mouse_event const& event, t_adventure_frame* frame)
 {

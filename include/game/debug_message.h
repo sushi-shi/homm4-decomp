@@ -1,5 +1,5 @@
-// Messages for the developers: the debug build sends them to the debugger, the release build writes them to a file, if
-// anything still sends them.
+// Messages for the developers: the debug build sends them to the debugger, the release build writes
+// them to a file, if anything still sends them.
 #ifndef DEBUG_MESSAGE_H
 #define DEBUG_MESSAGE_H
 

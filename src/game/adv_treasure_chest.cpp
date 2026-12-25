@@ -57,16 +57,16 @@ void t_adv_treasure_chest::give_artifact(t_army* army, t_level_map_point_2d poin
 	dialog->set_title(get_text("name"));
 	text = get_text("Artifact");
 	text = replace_keywords(text, "%an_artifact", artifact.get_name(true));
-	dialog->set_text(text, k_justify_center);
+	dialog->set_text(text);
 	dialog->add_artifact(artifact, 1, false);
 	dialog->add_ok_button();
-	dialog->open(get_dialog_bottom(point), true, k_align_bottom, false);
+	dialog->open(get_dialog_bottom(point));
 
 	t_sound_cache music = get_music_playing();
 
 	stop_music();
-	get_dialog_sound(k_dialog_sound_treasure_chest)->play(get_sound_volume(), false, false);
-	dialog->run_modal(false);
+	get_dialog_sound(k_dialog_sound_treasure_chest)->play(get_sound_volume());
+	dialog->run_modal();
 	play_music(music);
 }
 
@@ -83,16 +83,16 @@ void t_adv_treasure_chest::give_gold(t_player* player, t_level_map_point_2d poin
 	dialog->set_title(get_text("name"));
 	text = get_text("creature_gold");
 	text = replace_keywords(text, m_gold, k_gold);
-	dialog->set_text(text, k_justify_center);
+	dialog->set_text(text);
 	dialog->add_material(k_gold, m_gold, true, false);
 	dialog->add_ok_button();
-	dialog->open(get_dialog_bottom(point), true, k_align_bottom, false);
+	dialog->open(get_dialog_bottom(point));
 
 	t_sound_cache music = get_music_playing();
 
 	stop_music();
-	get_dialog_sound(k_dialog_sound_treasure_chest)->play(get_sound_volume(), false, false);
-	dialog->run_modal(false);
+	get_dialog_sound(k_dialog_sound_treasure_chest)->play(get_sound_volume());
+	dialog->run_modal();
 	play_music(music);
 }
 
@@ -130,9 +130,9 @@ void t_adv_treasure_chest::activate_trigger(t_army* army, t_adv_map_point const&
 			t_sound_cache music = get_music_playing();
 
 			stop_music();
-			get_dialog_sound(k_dialog_sound_treasure_chest)->play(get_sound_volume(), false, false);
+			get_dialog_sound(k_dialog_sound_treasure_chest)->play(get_sound_volume());
 
-			int result = window->run_modal(false);
+			int result = window->run_modal();
 
 			play_music(music);
 			if (result == 0)

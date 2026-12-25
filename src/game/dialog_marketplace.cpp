@@ -44,10 +44,10 @@ static t_button* create_marketplace_player_button(t_screen_point& point, t_windo
                                                   std::string keyword, t_help_block const& help)
 {
 	t_screen_point               origin(0, 0);
-	t_cached_ptr<t_bitmap_group> icons = k_large_material_bitmaps.get(0);
+	t_cached_ptr<t_bitmap_group> icons = k_large_material_bitmaps.get();
 	t_button*                    button = new t_button(point, parent);
 	t_bitmap_layer*              layer = icons->find(k_material_keyword[material]);
-	t_bitmap_layer_window*       window = new t_bitmap_layer_window(layer, origin, button, true);
+	t_bitmap_layer_window*       window = new t_bitmap_layer_window(layer, origin, button);
 
 	set_help(window, help, keyword);
 	button->set_released_image(window);
@@ -63,27 +63,27 @@ void t_dialog_marketplace::init_dialog(t_window* parent, std::string const& titl
 	t_screen_point               offset(0, 0);
 	t_screen_point               position(0, 0);
 	t_screen_rect                rect;
-	t_cached_ptr<t_bitmap_group> icons = k_large_material_bitmaps.get(0);
+	t_cached_ptr<t_bitmap_group> icons = k_large_material_bitmaps.get();
 
 	t_help_block const&          material_help = get_help_block("material_display");
 	t_help_block const&          help = get_help_block("marketplace");
 
 	m_player = &m_frame->get_map()->get_local_player();
 	m_gold = m_player->get_funds()[k_gold];
-	m_bitmaps = k_marketplace_bitmaps.get(0);
+	m_bitmaps = k_marketplace_bitmaps.get();
 	m_exchange_rate = exchange_rate;
 
 	t_bitmap_layer*        layer = m_bitmaps->find("background");
-	t_bitmap_layer_window* background = new t_bitmap_layer_window(layer, offset, this, true);
+	t_bitmap_layer_window* background = new t_bitmap_layer_window(layer, offset, this);
 
 	layer = m_bitmaps->find("frame");
 	rect = layer->get_rect();
-	m_player_frame = new t_bitmap_layer_window(layer, -rect.top_left(), this, true);
+	m_player_frame = new t_bitmap_layer_window(layer, -rect.top_left(), this);
 	m_player_frame->set_visible(false);
 	m_player_frame->update_size();
 	layer = m_bitmaps->find("frame");
 	rect = layer->get_rect();
-	m_market_frame = new t_bitmap_layer_window(layer, -rect.top_left(), this, true);
+	m_market_frame = new t_bitmap_layer_window(layer, -rect.top_left(), this);
 	m_market_frame->set_visible(false);
 	m_market_frame->update_size();
 
@@ -117,21 +117,21 @@ void t_dialog_marketplace::init_dialog(t_window* parent, std::string const& titl
 
 	rect = m_bitmaps->find("close_button")->get_rect();
 
-	t_button* close_button = new t_button(g_ok_button.get(0), rect.top_left(), this, "");
+	t_button* close_button = new t_button(g_ok_button.get(), rect.top_left(), this, "");
 
 	close_button->set_click_handler(bound_handler(*this, &t_dialog_marketplace::close_click));
 	set_help(close_button, help, "ok");
-	close_button->add_hotkey(t_key_event(k_key_enter, 0));
+	close_button->add_hotkey(t_key_event(k_key_enter));
 
 	position = m_bitmaps->find("sell_button")->get_rect().top_left() + offset;
-	m_buy_button = new t_button(k_buy_button.get(0), position, this, "");
+	m_buy_button = new t_button(k_buy_button.get(), position, this, "");
 	handler = bound_handler(*this, &t_dialog_marketplace::buy_clicked);
 	m_buy_button->set_click_handler(handler);
 	set_help(m_buy_button, help, "purchase");
-	m_buy_button->add_hotkey(t_key_event(k_hotkey_buy.c_str()[0], 0));
+	m_buy_button->add_hotkey(t_key_event(k_hotkey_buy.c_str()[0]));
 	m_buy_button->enable(false);
 	position = m_bitmaps->find("max_button")->get_rect().top_left() + offset;
-	m_max_button = new t_button(g_max_button.get(0), position, this, "");
+	m_max_button = new t_button(g_max_button.get(), position, this, "");
 	handler = bound_handler(*this, &t_dialog_marketplace::max_clicked);
 	m_max_button->set_click_handler(handler);
 	set_help(m_max_button, help, "maximum");
@@ -146,12 +146,12 @@ void t_dialog_marketplace::init_dialog(t_window* parent, std::string const& titl
 	t_text_window* window;
 
 	rect = m_bitmaps->find("title")->get_rect() + offset;
-	window = new t_text_window(get_font(20), rect, this, title, t_pixel_24(0, 0, 0), false, false);
-	window->set_center_horizontal(true);
+	window = new t_text_window(get_font(20), rect, this, title, t_pixel_24(0, 0, 0));
+	window->set_center_horizontal();
 	window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	rect = m_bitmaps->find("text")->get_rect() + offset;
-	window = new t_text_window(get_font(20), rect, this, text, t_pixel_24(0, 0, 0), false, false);
-	window->set_center_horizontal(true);
+	window = new t_text_window(get_font(20), rect, this, text, t_pixel_24(0, 0, 0));
+	window->set_center_horizontal();
 	window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 
 	std::string text_name;
@@ -160,21 +160,21 @@ void t_dialog_marketplace::init_dialog(t_window* parent, std::string const& titl
 	{
 		text_name = format_string("kingdom_%s", k_material_keyword[i]);
 		rect = m_bitmaps->find(text_name)->get_rect();
-		m_player_texts[i] = new t_text_window(get_font(16), rect, this, "", t_pixel_24(0, 0, 0), false, false);
-		m_player_texts[i]->set_center_horizontal(true);
+		m_player_texts[i] = new t_text_window(get_font(16), rect, this, "", t_pixel_24(0, 0, 0));
+		m_player_texts[i]->set_center_horizontal();
 		text_name = format_string("%s_exchange", k_material_keyword[i]);
 		rect = m_bitmaps->find(text_name)->get_rect();
-		m_rate_texts[i] = new t_text_window(get_font(16), rect, this, "", t_pixel_24(0, 0, 0), false, false);
-		m_rate_texts[i]->set_center_horizontal(true);
+		m_rate_texts[i] = new t_text_window(get_font(16), rect, this, "", t_pixel_24(0, 0, 0));
+		m_rate_texts[i]->set_center_horizontal();
 	}
 	show_player_material_amount();
 	rect = m_bitmaps->find("qty_selling")->get_rect() + offset;
-	m_player_text = new t_text_window(get_font(rect.height()), rect, this, "", t_pixel_24(0, 0, 0), false, false);
-	m_player_text->set_center_horizontal(true);
+	m_player_text = new t_text_window(get_font(rect.height()), rect, this, "", t_pixel_24(0, 0, 0));
+	m_player_text->set_center_horizontal();
 	m_player_text->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	rect = m_bitmaps->find("exchange_rate")->get_rect() + offset;
-	m_market_text = new t_text_window(get_font(rect.height()), rect, this, "", t_pixel_24(0, 0, 0), false, false);
-	m_market_text->set_center_horizontal(true);
+	m_market_text = new t_text_window(get_font(rect.height()), rect, this, "", t_pixel_24(0, 0, 0));
+	m_market_text->set_center_horizontal();
 	m_market_text->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	show_exchange_rates();
 
@@ -239,32 +239,32 @@ void t_dialog_marketplace::market_material_clicked(t_button* button, int materia
 VA(0x006c5cd0, 0x49b)
 void t_dialog_marketplace::show_exchange_items()
 {
-	t_cached_ptr<t_bitmap_group> icons = k_large_material_bitmaps.get(0);
+	t_cached_ptr<t_bitmap_group> icons = k_large_material_bitmaps.get();
 	t_bitmap_layer*              layer;
 	t_screen_rect                rect;
 
 	if (m_player_icon != 0)
 	{
-		m_player_icon->close(true);
+		m_player_icon->close();
 		m_player_icon = 0;
 	}
 	if (m_market_icon != 0)
 	{
-		m_market_icon->close(true);
+		m_market_icon->close();
 		m_market_icon = 0;
 	}
 	if (m_player_selected)
 	{
 		rect = m_bitmaps->find("selling_icon")->get_rect();
 		layer = icons->find(k_material_keyword[m_player_material]);
-		m_player_icon = new t_bitmap_layer_window(layer, rect.top_left(), this, true);
+		m_player_icon = new t_bitmap_layer_window(layer, rect.top_left(), this);
 		set_text(m_player_text, m_player_amount);
 	}
 	if (m_market_selected)
 	{
 		rect = m_bitmaps->find("buying_icon")->get_rect();
 		layer = icons->find(k_material_keyword[m_market_material]);
-		m_market_icon = new t_bitmap_layer_window(layer, rect.top_left(), this, true);
+		m_market_icon = new t_bitmap_layer_window(layer, rect.top_left(), this);
 		set_text(m_market_text, m_market_amount);
 	}
 	if (can_buy())
@@ -384,7 +384,7 @@ void t_dialog_marketplace::on_materials_changed()
 void t_dialog_marketplace::close_click(t_button* button)
 {
 	m_modal_result = 0;
-	close(true);
+	close();
 }
 
 // Folded with t_dialog_choose_lord::close_dialog.

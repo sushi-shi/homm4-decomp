@@ -36,8 +36,9 @@ t_adv_border_guard::t_adv_border_guard(std::string const& model_name, t_qualifie
 	m_color = type.major_subtype();
 }
 
-// Evidence: 2002 has the same calls, but takes the type of the tent from `new` and does not give it back, and does not set the default
-// result. The second dialog stands in the outermost scope: only so its music shares no place in the frame.
+// Evidence: the debug build has the same calls, but takes the type of the tent from `new` and does
+// not give it back, and does not set the default result. The second dialog stands in the outermost
+// scope: only so its music shares no place in the frame.
 VA(0x004396e0, 0x683)
 void t_adv_border_guard::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                           t_adventure_frame* frame)
@@ -63,36 +64,36 @@ void t_adv_border_guard::activate_trigger(t_army* army, t_adv_map_point const& p
 		std::string text;
 		std::string tent_name;
 
-		tent_name = ::get_name(t_qualified_adv_object_type(k_adv_object_keymaster_tent, m_color, 0));
+		tent_name = ::get_name(t_qualified_adv_object_type(k_adv_object_keymaster_tent, m_color));
 		text = replace_keywords(get_text("Denied"), "%keymaster_tent_name", tent_name);
 		
 		t_basic_dialog* dialog = new t_basic_dialog(0);
-		dialog->set_text(text, k_justify_center);
+		dialog->set_text(text);
 		dialog->add_ok_button();
-		dialog->open(get_dialog_bottom(point), true, k_align_bottom, false);
+		dialog->open(get_dialog_bottom(point));
 
 		t_sound_cache music = get_music_playing();
 
 		stop_music();
-		get_dialog_sound(k_dialog_sound_quest)->play(get_sound_volume(), false, false);
-		dialog->run_modal(false);
+		get_dialog_sound(k_dialog_sound_quest)->play(get_sound_volume());
+		dialog->run_modal();
 		play_music(music);
 		return;
 	}
 
 	t_basic_dialog* dialog = new t_basic_dialog(0);
 
-	dialog->set_text(get_text("Accepted"), k_justify_center);
+	dialog->set_text(get_text("Accepted"));
 	dialog->add_cancel_button();
 	dialog->add_ok_button();
 	dialog->set_default_result(0);
-	dialog->open(get_dialog_bottom(point), true, k_align_bottom, false);
+	dialog->open(get_dialog_bottom(point));
 
 	t_sound_cache music = get_music_playing();
 
 	stop_music();
-	get_dialog_sound(k_dialog_sound_quest)->play(get_sound_volume(), false, false);
-	if (dialog->run_modal(false))
+	get_dialog_sound(k_dialog_sound_quest)->play(get_sound_volume());
+	if (dialog->run_modal())
 	{
 		remove_chains(*this);
 		destroy();

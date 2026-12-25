@@ -30,7 +30,8 @@ t_battlefield_passablity_map::~t_battlefield_passablity_map()
 {
 }
 
-// The rows follow each other from the last to the first, and nobody checks whether they are all there.
+// The rows follow each other from the last to the first, and nobody checks
+// whether they are all there.
 VA(0x00584400, 0x170)
 void t_battlefield_passablity_map::read(std::streambuf& stream, int version)
 {

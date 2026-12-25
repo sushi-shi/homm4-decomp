@@ -70,14 +70,14 @@ void t_basic_dialog::add_button(t_button* button)
 // Dead in retail (never called).
 void t_basic_dialog::close_click(t_button* button)
 {
-	close(true);
+	close();
 }
 
 VA(0x005582d0, 0x11)
 void t_basic_dialog::close_click_result(t_button* button, int result)
 {
 	m_modal_result = result;
-	close(true);
+	close();
 }
 
 VA(0x005582f0, 0x1b1)
@@ -85,9 +85,9 @@ void t_basic_dialog::add_close_button(t_button* button, int result)
 {
 	button->set_click_handler(add_2nd_argument(bound_handler(*this, &t_basic_dialog::close_click_result), result));
 	if (result == 0)
-		button->add_hotkey(t_key_event(k_key_escape, 0));
+		button->add_hotkey(t_key_event(k_key_escape));
 	else if (result == 1)
-		button->add_hotkey(t_key_event(k_key_enter, 0));
+		button->add_hotkey(t_key_event(k_key_enter));
 	m_buttons.push_back(button);
 }
 
@@ -105,7 +105,7 @@ void t_basic_dialog::add_display_window(t_window* window, std::string const& cap
 		rect.right = m_font->wrap_text(rows, caption.c_str(), 40, 160);
 		rect.bottom = rows.size() * m_font->get_height();
 
-		t_text_window* text = new t_text_window(m_font, rect, this, caption, m_color, false, false);
+		t_text_window* text = new t_text_window(m_font, rect, this, caption, m_color);
 
 		text->set_drop_shadow(m_has_drop_shadow, m_drop_shadow_color);
 		m_captions.push_back(text);
@@ -124,12 +124,12 @@ void t_basic_dialog::create_title()
 
 	t_bitmap_layer const* banner = m_title_bitmaps->find("banner");
 
-	m_title_window = new t_bitmap_layer_window(banner, t_screen_point(0, 0), this, true);
+	m_title_window = new t_bitmap_layer_window(banner, t_screen_point(0, 0), this);
 	rect = m_title_bitmaps->find("text")->get_rect() - banner->get_rect().top_left();
-	m_title = new t_text_window(get_font(rect.height() / 2), rect, m_title_window, "", t_pixel_24(0, 0, 0), false, false);
+	m_title = new t_text_window(get_font(rect.height() / 2), rect, m_title_window, "", t_pixel_24(0, 0, 0));
 	m_title->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	m_title->set_justification(k_justify_center);
-	m_title->set_center_vertical(true);
+	m_title->set_center_vertical();
 }
 
 VA(0x00558b20, 0x2f)
@@ -234,7 +234,7 @@ void t_basic_dialog::arrange_all(t_screen_rect const& size, bool with_sizes, t_s
 		window_rect = m_title_window->get_client_rect();
 		if (size.right > 0)
 			window_rect += t_screen_point((size.width() - window_rect.width()) / 2, 0);
-		m_title_window->move(window_rect, true);
+		m_title_window->move(window_rect);
 
 		int bottom = window_rect.bottom;
 
@@ -246,12 +246,12 @@ void t_basic_dialog::arrange_all(t_screen_rect const& size, bool with_sizes, t_s
 		window_rect = m_text_background->get_client_rect();
 		if (rect.right > 0)
 			window_rect += t_screen_point((rect.width() - window_rect.width()) / 2 + rect.left, rect.top);
-		m_text_background->move(window_rect, true);
+		m_text_background->move(window_rect);
 		window_rect = m_text->get_client_rect() + t_screen_point(0, window_rect.top);
 		window_rect += t_screen_point(0, m_text_background->get_top_border());
 		if (rect.right > 0)
 			window_rect += t_screen_point((rect.width() - window_rect.width()) / 2 + rect.left, 0);
-		m_text->move(window_rect, true);
+		m_text->move(window_rect);
 		rect.top += m_text_background->get_height() + k_text_spacing;
 	}
 	int max_width = limits.width() - get_left_border() - get_right_border();
@@ -295,7 +295,8 @@ int get_size(t_window_list::iterator begin, t_window_list::iterator end)
 	return result;
 }
 
-// Puts the windows side by side, each into a cell of the same size, and returns the width of the line.
+// Puts the windows side by side, each into a cell of the same size, and returns
+// the width of the line.
 VA(0x005590a0, 0x16f)
 static int arrange(t_window_list::iterator begin, t_window_list::iterator end, t_screen_point size,
                    t_screen_point spacing, t_screen_rect& rect, t_vertical_alignment alignment)
@@ -331,7 +332,7 @@ static int arrange(t_window_list::iterator begin, t_window_list::iterator end, t
 				break;
 		}
 		window_rect += t_screen_point((size.x - window_rect.width()) / 2, 0);
-		(*window)->move(window_rect, true);
+		(*window)->move(window_rect);
 		point.x += size.x + spacing.x;
 	}
 	rect.top += line_size.y + spacing.y;
@@ -433,7 +434,7 @@ static int arrange_with_size(t_window_list::iterator begin, t_window_list::itera
 				break;
 		}
 		window_rect += t_screen_point((widths[i] - window_rect.width()) / 2, 0);
-		(*window)->move(window_rect, true);
+		(*window)->move(window_rect);
 		point.x += widths[i] + spacing.x;
 		i++;
 	}
@@ -518,10 +519,10 @@ void t_basic_dialog::set_text(std::string const& text, t_justification justifica
 		if (rect.bottom > max_height)
 			rect.bottom = max_height;
 		m_text_background = create_text_background(rect, this);
-		m_text = new t_text_window(m_font, rect, this, text.c_str(), m_color, false, false);
+		m_text = new t_text_window(m_font, rect, this, text.c_str(), m_color);
 		m_text->set_drop_shadow(m_has_drop_shadow, m_drop_shadow_color);
 		m_text->set_justification(justification);
-		m_text->set_center_vertical(true);
+		m_text->set_center_vertical();
 	}
 	else
 		m_text->set_text(text.c_str());
@@ -793,7 +794,7 @@ void t_basic_dialog::add_artifact(t_artifact const& artifact, int count, bool sh
 	int                   height = icon->get_height();
 	t_bitmap_layer const* released = frames->find("released");
 	// the parent keeps it
-	t_window*             frame = new t_bitmap_layer_window(released, t_screen_point(0, 0), window, true);
+	t_window*             frame = new t_bitmap_layer_window(released, t_screen_point(0, 0), window);
 
 	window->set_size_from_children();
 
@@ -823,7 +824,7 @@ void t_basic_dialog::add_skill(t_skill const& skill, bool show_frame)
 	t_window*             icon = new t_skill_icon(skill, rect + origin, window); // the parent keeps it
 	t_bitmap_layer const* released = frames->find("released");
 	// the parent keeps it
-	t_window*             frame = new t_bitmap_layer_window(released, t_screen_point(0, 0), window, true);
+	t_window*             frame = new t_bitmap_layer_window(released, t_screen_point(0, 0), window);
 
 	window->set_size_from_children();
 	add_display_window(window, get_name(skill));
@@ -867,7 +868,7 @@ void t_basic_dialog::add_creature(t_creature_stack const& stack, bool show_appro
 	std::string help_text;
 	std::string text;
 
-	help_text = stack.get_name(false, -1);
+	help_text = stack.get_name(false);
 	text = help_text;
 	if (stack.get_creature() != 0)
 	{
@@ -923,7 +924,7 @@ void t_basic_dialog::add_spell(t_spell spell, bool show_frame)
 	t_window*             icon = new t_spell_icon_window(spell, rect + origin, window); // the parent keeps it
 	t_bitmap_layer const* released = frames->find("released");
 	// the parent keeps it
-	t_window*             frame = new t_bitmap_layer_window(released, t_screen_point(0, 0), window, true);
+	t_window*             frame = new t_bitmap_layer_window(released, t_screen_point(0, 0), window);
 
 	window->set_size_from_children();
 	add_display_window(window, get_spell_name(spell));
@@ -953,7 +954,7 @@ void t_basic_dialog::close_with_default_result()
 	if (is_open() && m_has_default_result)
 	{
 		m_modal_result = m_default_result;
-		close(true);
+		close();
 	}
 }
 

@@ -6,13 +6,19 @@
 //! effect     kind(1)  target(1)  0(1)  amount(4)  and what the kind has more
 //! ```
 
+use core::fmt::{self, Debug};
+use core::marker::PhantomData;
+
 use homm4_map::{ArtifactKind, Skill, Spell};
 use homm4_read::{Full, Reader, Writer};
 
 use crate::names::keys;
 use crate::part::{choice, record};
-use crate::{As, Each, Error, Fixed, Known, Listed, Material, Maybe, Part, Place, Set, Sort, Text};
-use crate::{TownKind, Versioned, View, Why};
+use crate::view::inside;
+use crate::{
+    As, Each, Error, Fixed, Key, Known, Listed, Material, Maybe, Name, Part, Place, Sort, Text, TownKind, Versioned,
+    View, Why,
+};
 
 keys! {
     /// How rare an artifact is.
@@ -362,6 +368,59 @@ record! {
     }
 }
 
+/// A set with the number of its bits in two bytes in front.
+///
+/// A game that knew fewer things wrote fewer bits. For the things behind the last bit the game then takes what it would
+/// choose without a file, so this set does not know them.
+#[derive(Clone, Copy)]
+pub struct SizedSet<'a, K> {
+    count: u16,
+    bytes: &'a [u8],
+    keys: PhantomData<K>,
+}
+
+impl<K: Key> SizedSet<'_, K> {
+    /// The things that the set knows, each with whether it is in the set.
+    pub fn iter(&self) -> impl Iterator<Item = (K, bool)> + '_ {
+        (0..self.count).filter_map(|bit| {
+            let is_in = self.bytes[usize::from(bit / 8)] >> (bit % 8) & 1 != 0;
+            K::new(bit).map(|key| (key, is_in))
+        })
+    }
+}
+
+impl<K: Key> Debug for SizedSet<'_, K> {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_map().entries(self.iter().map(|(key, is_in)| (key.number(), is_in))).finish()
+    }
+}
+
+impl<'a, K: Key + 'a> Part<'a> for SizedSet<'a, K> {
+    fn read(reader: &mut Reader<'a>, _: Place) -> Result<Self, Error> {
+        let at = reader.at();
+        let count = reader.u16()?;
+        if count > K::COUNT {
+            return Err(Why::Value { at, what: "the size of a set", found: count.into() }.into());
+        }
+        Ok(Self { count, bytes: reader.take(usize::from(count).div_ceil(8))?, keys: PhantomData })
+    }
+
+    fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.u16(self.count)?;
+        writer.put(self.bytes)
+    }
+
+    /// Shows what is in the set, and how much it knows if that is not everything.
+    fn show(&self, view: &mut dyn View) {
+        if self.count != K::COUNT {
+            inside(view, Name::Field("size"), |view| view.value(Sort::Set, &self.count));
+        }
+        for (key, _) in self.iter().filter(|&(_, is_in)| is_in) {
+            inside(view, Name::Label(&key), |view| view.value(Sort::Set, &"yes"));
+        }
+    }
+}
+
 /// A set of artifacts, such as those that a map allows; `t_artifact_set::read_impl` at `0x00551980`, `write` at
 /// `0x005517f0`.
 ///
@@ -369,26 +428,19 @@ record! {
 /// version(2), which the game reads and never looks at  number of bits(2)  bits
 /// ```
 #[derive(Clone, Copy, Debug)]
-pub struct Artifacts<'a>(pub Set<'a, ArtifactKind>);
+pub struct Artifacts<'a>(pub SizedSet<'a, ArtifactKind>);
 
 impl<'a> Part<'a> for Artifacts<'a> {
     fn read(reader: &mut Reader<'a>, place: Place) -> Result<Self, Error> {
         let at = reader.at();
         match reader.u16()? {
-            0 => {}
-            found => return Err(Why::Version { at, what: "a set of artifacts", found: found.into() }.into()),
-        }
-        let at = reader.at();
-        // An older game with fewer artifacts writes fewer bits.
-        match reader.u16()? {
-            ArtifactKind::COUNT => Ok(Self(Set::read(reader, place)?)),
-            found => Err(Why::Value { at, what: "the size of a set of artifacts", found: found.into() }.into()),
+            0 => Ok(Self(SizedSet::read(reader, place)?)),
+            found => Err(Why::Version { at, what: "a set of artifacts", found: found.into() }.into()),
         }
     }
 
     fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
         writer.u16(0)?;
-        writer.u16(ArtifactKind::COUNT)?;
         self.0.write(writer)
     }
 

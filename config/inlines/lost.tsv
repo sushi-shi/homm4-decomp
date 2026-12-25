@@ -11,6 +11,7 @@ adv_dwelling	t_int_array<7>::operator-=(t_int_array<7> const &)	replaced	spend a
 adv_garrison	t_ownable_garrisonable_adv_object::get_garrison()	put back	activate_trigger hands &get_garrison() to the script
 adv_sea_chest	t_player::gain(t_material, int)	replaced	spend and gain are ordinary functions of player.cpp in Complete, they send the funds to the others; the calls stand where 2002 has them
 adv_sea_chest	t_int_array<7>::operator[](int)	replaced	spend and gain are ordinary functions of player.cpp in Complete, they send the funds to the others; the calls stand where 2002 has them
+adv_shrine	bitset<188>::operator[](unsigned int) const	open	every function of the file has the size and the calls of 2002, so the map does not tell which place needed it
 adv_tavern	t_player::spend(t_material, int)	replaced	spend and gain are ordinary functions of player.cpp in Complete, they send the funds to the others; the calls stand where 2002 has them
 adventure_ai	numeric_limits<unsigned short>::max()	replaced	clear_distance_map had it, by its place in the map of 2002; Complete has no such function
 adventure_ai	t_abstract_town::get_garrison() const	there already	-

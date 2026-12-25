@@ -15,7 +15,7 @@ authoritative. Supply your own executables.
 
 **Windows `heroes4.exe`: 99.96% matched (MAX)**
 
-- Functions exact: 23,543 / 23,570 (99.88%), 99.08% of the code by size
+- Functions exact: 23,546 / 23,570 (99.89%), 99.12% of the code by size
 - Linked executable: 10.32% of the file identical to the original at the same offsets (710,976 / 6,885,376 bytes; sizes differ: `.text`, `.rdata`, `.data`), linked 2026-12-25
 
 <details><summary>Details</summary>
@@ -24,8 +24,8 @@ Weighted by size over 4,898,594 bytes of code. A function that is not exact coun
 
 | Score | Functions exact | Weighted | Meaning                                        |
 | :---- | --------------: | -------: | :--------------------------------------------- |
-| CUR   |          23,542 |   99.96% | last measured score                            |
-| MAX   |          23,543 |   99.96% | best result for each function's current source |
+| CUR   |          23,542 |   99.95% | last measured score                            |
+| MAX   |          23,546 |   99.96% | best result for each function's current source |
 
 **Linked executable and the original** (linked 2026-12-25): each section byte for byte at the same file offset, so one
 function that is too long or too short moves every byte behind it. The size in memory of `.data` includes `.bss`. The
@@ -41,9 +41,18 @@ changed in the file later. GOG also wrote `.rsrc` anew, so that section cannot b
 | `.rsrc`    |      3,683 / 12,288 |    29.97% |                    12,288 / 12,288 |                  11,128 / 11,128 |
 | whole file | 710,976 / 6,885,376 |    10.32% |              6,885,376 / 6,885,376 |                                  |
 
+Known gaps: data of the original for which we have no variable, listed in
+[config/retail/gaps.tsv](config/retail/gaps.tsv). Nothing is put in their place.
+
+| Address    | Section | Bytes | Between                           | What it seems to be                                              |
+| :--------- | :------ | ----: | :-------------------------------- | :--------------------------------------------------------------- |
+| `0xa87938` | `.data` |   464 | `windows_game`, `deflate`         | the GameSpy library in C, whose functions the linker dropped     |
+| `0xabe880` | `.bss`  | 4,096 | `memory_manager`, `memory_window` | a variable of memory_manager.cpp, as old as its pool initializer |
+| `0xad255c` | `.bss`  | 2,876 | `windows_game`, `haw32m`          | the GameSpy library                                              |
+
 | Module       | Units |      Functions exact MAX | Fuzzy MAX |
 | :----------- | ----: | -----------------------: | --------: |
-| `game`       |   643 | 23,485 / 23,512 (99.88%) |    99.96% |
+| `game`       |   643 | 23,488 / 23,512 (99.89%) |    99.96% |
 | `zlib-1.1.3` |    13 |        58 / 58 (100.00%) |   100.00% |
 
 Libraries (outside the scores):

@@ -519,12 +519,13 @@ t_adventure_ai::~t_adventure_ai()
 //
 // Evidence: the function costs 62 to 74 tuples more than without the block, with both compilers.
 // The marks of do_turn and start_turn lie 71 lines apart in the original, without the block 52
-// here. The debug build has four more calls behind the first flush and one behind the second. That
-// they are the same block is likely by the place, not proven. The exception table has no state
-// without an action, so no object with a destructor is built there. By the size of their code in
-// the debug build, which fits but proves nothing, the second call may be a function without
-// arguments of m_map, m_player, m_log or m_cache, and the third one of this class with a small
-// constant.
+// here. The exception table has no state without an action, so no object with a destructor is built
+// there.
+//
+// Evidence: the debug build has four more calls behind the first flush and one behind the second.
+// That they are the same block is likely by the place, not proven. By the size of their code there,
+// which fits but proves nothing, the second call may be a function without arguments of m_map,
+// m_player, m_log or m_cache, and the third one of this class with a small constant.
 //
 // Evidence: the block is as old as version 1.0. There, in 1.x and in 2.2 the two marks lie 68 lines
 // apart, and Complete's 71 are the same with three lines more in front of the first return. The

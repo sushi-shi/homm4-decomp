@@ -393,7 +393,7 @@ void t_combat_obstacle_placer::cut_path(t_map_point_2d const& start, t_map_point
 		int bend = length / 2;
 
 		if (bend > 0)
-			bend = m_battlefield.get_random()(-bend, bend, 0, 0, 30);
+			bend = m_battlefield.get_random()(-bend, bend, 0, 0, k_combat_random_path_bend);
 		if (bend != 0)
 		{
 			middle.row = -(offset.column * bend / length);
@@ -414,12 +414,12 @@ void t_combat_obstacle_placer::cut_path(int width)
 
 	start.row = k_combat_start_position[0][0][0].row;
 	start.column = m_battlefield.get_random()(k_combat_start_position[0][0][0].column,
-	                                            k_combat_start_position[0][0][6].column, 0, 0, 31);
+	                                          k_combat_start_position[0][0][6].column, 0, 0, k_combat_random_path_start);
 	end.row = k_combat_start_position[0][1][0].row;
 	if (m_is_siege)
 		end.row = m_castle_row + 4;
 	end.column = m_battlefield.get_random()(k_combat_start_position[0][1][0].column,
-	                                            k_combat_start_position[0][1][6].column, 0, 0, 32);
+	                                        k_combat_start_position[0][1][6].column, 0, 0, k_combat_random_path_end);
 	cut_path(start, end, width);
 }
 
@@ -435,7 +435,7 @@ void t_combat_obstacle_placer::cut_paths()
 
 		start.row = k_combat_start_position[0][0][0].row;
 		start.column = m_battlefield.get_random()(k_combat_start_position[0][0][0].column,
-	                                            k_combat_start_position[0][0][6].column, 0, 0, 33);
+		                                          k_combat_start_position[0][0][6].column, 0, 0, k_combat_random_gate_path_start);
 		end.row = m_castle_row + 3;
 		end.column = m_battlefield.get_gate_position().column + 3;
 		cut_path(start, end, 7);
@@ -602,7 +602,7 @@ VA(0x0060a3b0, 0x2c8)
 void t_combat_obstacle_placer::examine(t_map_point_2d const& point)
 {
 	t_obstacle_placer_data& data = m_map.get(point);
-	int                     roll = m_battlefield.get_random()(1000, point.row, point.column, 35);
+	int                     roll = m_battlefield.get_random()(1000, point.row, point.column, k_combat_random_obstacle_chance);
 
 	if (roll >= data.chance || !data.allows_obstacles)
 	{
@@ -653,7 +653,7 @@ void t_combat_obstacle_placer::examine(t_map_point_2d const& point)
 		return;
 	}
 
-	int number = m_battlefield.get_random()(total, point.row, point.column, 34);
+	int number = m_battlefield.get_random()(total, point.row, point.column, k_combat_random_obstacle);
 
 	for (place = weights.begin(); place != stop; place++)
 	{

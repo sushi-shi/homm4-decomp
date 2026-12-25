@@ -52,7 +52,9 @@ public:
 
 private:
 	t_owned_ptr<t_bitmap_layer> m_layer; // 0 if no cell has a color
-	t_screen_point              m_unknown_64; // Dead in retail (never used): only its place is known; the debug build does not have the class
+	// Dead in retail (never used): the constructor clears these eight bytes. That they are a point
+	// is a guess, and the debug build does not have the class.
+	t_screen_point m_unknown_64;
 }; // SIZE(t_combat_area_shader, 0x6c)
 
 #endif

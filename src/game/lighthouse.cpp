@@ -55,6 +55,8 @@ void t_lighthouse::activate_trigger(t_army* army, t_adv_map_point const& point, 
 		ok_dialog(text, get_dialog_bottom(point), get_name());
 }
 
+// The more water the map has, the more it is worth: up to 2/15 of the value of the army on a map
+// without land. A friend's lighthouse is worth nothing, and only a living hero can take one.
 VA(0x0075c350, 0xab)
 float t_lighthouse::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {

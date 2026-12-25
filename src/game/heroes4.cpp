@@ -58,7 +58,7 @@ public:
 	}
 
 	virtual void paint(t_paint_surface& surface);
-};
+}; // SIZE(t_gray_window, 0xc4)
 
 class t_game : public t_windows_game
 {
@@ -121,7 +121,7 @@ std::string t_game::get_main_window_caption() const
 	return "Heroes 4";
 }
 
-// Does nothing any more.
+// Dead in retail (never called): it does nothing any more.
 void t_game::free_materials()
 {
 }

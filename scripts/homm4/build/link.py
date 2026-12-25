@@ -6,13 +6,12 @@
 
     objdiff/base/*.obj  in the order of link-order.tsv --+
     zlib's objects ------------------------> zlib.lib ---+
-    vendor-imports.tsv, stand-ins.tsv -----> *.lib ------+--LINK 6.00--> build/link/heroes4.exe, heroes4.map
+    imports/, stand-ins.tsv --------------> *.lib ------+--LINK 6.00--> build/link/heroes4.exe, heroes4.map
     src/game/heroes4.rc --RC.EXE---------> heroes4.res --+               build/link/unresolved.tsv
-    src/game/gamespy_*.c --CL.EXE--------> *.obj --------+
-    CALLED ------------------------------> called.obj ---+
+    C_FILES of src/game --CL.EXE---------> *.obj --------+
     the libraries of Visual C++ and of DirectX 8.0 ------+
 
-It takes the objects of the last build and says how many are older than their sources. The resource script and three small C files
+It takes the objects of the last build and says how many are older than their sources. The resource script and nine small C files
 are no units, since they have no functions to compare: it compiles them here.
 
 The order of the libraries follows from the executable. LINK loads what is missing from one library after another, and what
@@ -26,20 +25,19 @@ KERNEL32 to ole32 stand as in every new project of Visual C++ 6, so that whole l
 of names behind VERSION's: what only SmartHeap and the runtime need, found when LINK came round again.
 
 LIBCMT stands before LIBCPMT. A C++ object that includes a header of the standard library names LIBCPMT first, a C object only
-LIBCMT and OLDNAMES. The Rich header says that a C object was loaded before all C++ objects. We do not have it, so the options name
-its two libraries.
+LIBCMT and OLDNAMES. A C object, smart_heap_first.c, stands in front of all C++ objects.
 
 The original had nine objects of the game's C compiler. LINK dropped all their functions, since nobody calls them, and kept their
-data. Seven are probably the GameSpy library, behind windows_game, the last C++ object. Three of these hold what stands in .data; we
-have written it from the program's bytes. Six are missing, and with them 2,876 bytes of .bss and two pointers
-(config/retail/gaps.tsv).
+data. Two hold a pointer to a variable of SmartHeap. Seven are probably the GameSpy library, behind the last C++ object. Four of these
+left nothing but .bss and the names of what they called. Those names count, too:
 
-What they imported counts, too. LINK sorts the imports by DLL with the qsort of its MSVCRT.DLL, those included that it drops later.
-The order of the original's import tables comes out for few sets of dropped imports, and one of them has the Rich header's sum:
-13 of WSOCK32, 3 of KERNEL32, one each of USER32, ole32 and mss32, and 7 of KERNEL32 that only the libraries need. LIBCMT's
-strncpy, _strdup, tolower, strchr and clock stand in front of the entry point: these objects were the first to name them, the last
-on the line. clock brings GetSystemTimeAsFileTime into the import table. So one more object stands behind the three. It holds only
-these five names, as a stand-in for what the dropped functions called: LINK takes them out of LIBCMT where the original's did.
+    import tables   LINK sorts the imports by DLL with the qsort of its MSVCRT.DLL, those included that it drops later, and that
+                    sort is not stable: the order within a table tells how many were dropped
+    .text           LIBCMT's strncpy, _strdup, tolower, strchr and clock stand in front of the entry point: the C objects were the
+                    first to name them, the last on the line. clock brings GetSystemTimeAsFileTime into the import table
+    Rich header     counts every import and every object that was met, also what was dropped
+
+The C files say which of their names are proven and which are chosen. They are placeholders (docs/cleanup/levers.md).
 
     cause of an unresolved symbol
     wrong name     we have the function or variable with another type or as a static, and the map of 2002 does not know this name
@@ -66,14 +64,13 @@ FOLDER = ROOT / "build/link"
 IMAGE = FOLDER / "heroes4.exe"
 UNRESOLVED = FOLDER / "unresolved.tsv"
 SCRIPT = ROOT / "src/game/heroes4.rc"
-#: Files of GameSpy's library in C, in the order of their data. LINK kept nothing else of them.
-DATA_ONLY = ("gamespy_query", "gamespy_md5", "gamespy_platform")
-#: What functions of the C objects called that LINK dropped, in the order in which LIBCMT's objects stand.
-CALLED = ("_strncpy", "__strdup", "_tolower", "_strchr", "_clock")
+#: The C files of the game's project -> the unit in front of which the object stands, None behind the last one.
+C_FILES = {"smart_heap_first": "abbreviate_number", "smart_heap": "sorted_clip_list",
+           **dict.fromkeys(("gamespy_rest_1", "gamespy_rest_2", "gamespy_rest_3", "gamespy_rest_4", "gamespy_query", "gamespy_md5",
+                            "gamespy_platform"))}
 #: Seconds. LINK needs three minutes alone, and the machine is shared.
 LIMIT = 1800
-OPTIONS = ("/NOLOGO", "/SUBSYSTEM:WINDOWS", "/INCREMENTAL:NO", "/OPT:REF", "/MACHINE:IX86",
-           "/DEFAULTLIB:LIBCMT", "/DEFAULTLIB:OLDNAMES")
+OPTIONS = ("/NOLOGO", "/SUBSYSTEM:WINDOWS", "/INCREMENTAL:NO", "/OPT:REF", "/MACHINE:IX86")
 LIBRARIES = ("wsock32", "kernel32", "user32", "gdi32", "winspool", "comdlg32", "advapi32", "shell32", "ole32", "oleaut32", "uuid",
              "odbc32", "odbccp32", "zlib", "ddraw", "winmm", "dsound", "dxguid", "binkw32", "mss32", "version", "haw32m")
 #: `x.obj : error LNK2001: unresolved external symbol "int __cdecl f(void)" (?f@@YAHXZ)`; a C name stands alone.
@@ -150,35 +147,39 @@ def compile_script() -> Path:
     return out
 
 
-def compile_data(name: str) -> str:
-    """The object of a C file that has only data, with the flags of the game."""
+def compile_c(name: str) -> str:
+    """The object of one of C_FILES, with the flags of the game."""
     out = FOLDER / f"{name}.obj"
     wine.gather()
     wine.tool("cl.exe", ["/c", "/O2", "/MT", "/DNDEBUG", f"/Fo{out.name}", wine.drive(ROOT / f"src/game/{name}.c")], out)
     return out.name
 
 
-def called() -> str:
-    """An object without code or data that asks for the names of CALLED."""
-    out = FOLDER / "called.obj"
-    out.write_bytes(coff.Coff([], [coff.Symbol(name, 0, 0, coff.FUNCTION_TYPE, coff.EXTERNAL) for name in CALLED]).write())
-    return out.name
+def objects(units: list[str]) -> list[str]:
+    """The objects of the game on LINK's line: those of the units, and the C files where the original had them."""
+    before = {unit: name for name, unit in C_FILES.items() if unit}
+    return [*(file for unit in units for file in
+              (*([compile_c(before[unit])] if unit in before else []), f"..\\objdiff\\base\\{unit}.obj")),
+            *(compile_c(name) for name, unit in C_FILES.items() if unit is None)]
 
 
-def run(force: bool) -> tuple[int, str]:
-    """Write the libraries and the command, and start LINK: its exit code and what it said."""
+def prepare(force: bool) -> None:
+    """Write all that LINK reads: the C objects, the resources, the libraries and the command."""
     order = [unit for unit in tables.link_order() if unit.unit in sources()]
     FOLDER.mkdir(parents=True, exist_ok=True)
     coff.archive(FOLDER / "zlib.lib", [(f"{unit.unit}.obj", (cc.BASE / f"{unit.unit}.obj").read_bytes())
                                        for unit in order if unit.lib == "zlib"])
     own = vendor.libraries(FOLDER)
     print("[link] cut out of the original: " + ", ".join(f"{name} {size:,} bytes" for name, size in own.items() if size))
-    tree = toolchain(SPEC["toolchain"]["default"])
     libraries = vendor.command(LIBRARIES, {"zlib", *own})
     lines = [*OPTIONS, *(["/FORCE:UNRESOLVED"] if force else []), f"/OUT:{IMAGE.name}", f"/MAP:{IMAGE.stem}.map",
-             *(f"..\\objdiff\\base\\{unit.unit}.obj" for unit in order if unit.lib != "zlib"), *map(compile_data, DATA_ONLY),
-             called(), compile_script().name, *libraries]
+             *objects([unit.unit for unit in order if unit.lib != "zlib"]), compile_script().name, *libraries]
     (FOLDER / "heroes4.rsp").write_text("\n".join(lines) + "\n")
+
+
+def run() -> tuple[int, str]:
+    """Start LINK: its exit code and what it said."""
+    tree = toolchain(SPEC["toolchain"]["default"])
     IMAGE.unlink(missing_ok=True)
     return wine.run([str(find_ci(tree / "bin", "link.exe")), "@heroes4.rsp"], cwd=FOLDER, outputs=[IMAGE],
                     clock=Pe(VIEW).stamp, limit=LIMIT, native=True, LIB=vendor.folders())
@@ -195,7 +196,8 @@ def main(argv: list[str] | None = None) -> int:
         raise SystemExit(f"[link] {len(absent)} units were never compiled: {' '.join(absent[:12])}")
     if old := stale():
         print(f"[link] {len(old)} of {len(sources())} objects are older than their sources")
-    code, text = run(args.force)
+    prepare(args.force)
+    code, text = run()
     (FOLDER / "heroes4.log").write_text(text + "\n")
     missing, other = defaultdict(set), []
     for line in text.splitlines():

@@ -1,7 +1,7 @@
 // The borders between the visible and the dark tiles of the adventure map, as one team sees them.
 //
-// Evidence: only what the headers and map_renderer need is described. The debug map has the names.
-// The drawing of the shroud reads transitions of two bytes, with the bits of a road.
+// Evidence: the debug map has the names. The drawing of the shroud reads transitions of two bytes,
+// with the bits of a road.
 #ifndef SHROUD_TRANSITION_MAP_H
 #define SHROUD_TRANSITION_MAP_H
 

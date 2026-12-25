@@ -1,6 +1,7 @@
 unit	function	state	note
 abstract_combat_object	t_abstract_combat_object::get_alpha() const	put back	set_alpha and read_data call it, as in 2002
 abstract_combat_object	get(streambuf &)	put back	set_alpha and read_data call it, as in 2002
+abstract_town	t_shared_ptr<t_player>::get() const	replaced	Complete keeps the players in t_counted_ptr; t_adventure_map::get_player(t_player_color) calls its get(), as in 2002
 adv_abandoned_mine	get(streambuf &)	put back	read calls get<t_material>
 adv_artifact_pile	t_adventure_object::is_on_map() const	put back	the first assert of scan_for_good_creation_point
 adv_blacksmith	t_adventure_frame::update_funds()	replaced	an ordinary function in Complete, with call_listeners in it; activate_trigger calls it

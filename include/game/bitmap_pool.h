@@ -13,8 +13,8 @@
 class t_bitmap_pool
 {
 public:
-	// value of a pair is the number of its group, name the name of the layer in it.
 	t_bitmap_pool();
+	// The value of a pair is the number of its group, its name that of the layer.
 	t_bitmap_pool(t_bitmap_group_cache const* groups, t_char_ptr_pair const* begin, t_char_ptr_pair const* end);
 	t_bitmap_pool(t_bitmap_group_cache const* groups, t_string_pair const* begin, t_string_pair const* end);
 

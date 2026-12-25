@@ -66,7 +66,7 @@ struct t_combat_escape_data
 	{
 		return positions[index];
 	}
-	unsigned int const& get_town_id(int index) const
+	unsigned int get_town_id(int index) const
 	{
 		return town_ids[index];
 	}
@@ -78,7 +78,7 @@ struct t_combat_escape_data
 	// Beside the towns, where the army goes.
 	t_adv_map_point             positions[k_escape_town_count];
 	t_qualified_adv_object_type object_type;  // of the place of the combat
-	int                         gold[2]; // of the attacker and the defender
+	int                         gold[2]; // what the player has; set only if a surrender is possible
 	t_escape_status             retreat_status[2];
 	t_escape_status             surrender_status[2];
 	t_town_gate_status          town_gate_status[2]; // for the attacker and the defender

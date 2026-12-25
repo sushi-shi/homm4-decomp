@@ -8,9 +8,8 @@
 
 // How many numbers follow each seed that is kept.
 int const k_numbers_per_seed = 128;
-int const k_purpose_count = 44;
-// These purposes ask for no creatures, but for places.
-int const k_first_place_purpose = 30;
+// The purposes from this one on ask for places. A row or a column is always below 200.
+t_combat_random_purpose const k_first_place_purpose = k_combat_random_path_bend;
 int const k_place_count = 200;
 
 VA(0x00603570, 0x43)
@@ -20,11 +19,11 @@ bool t_combat_random_number_generator::t_key::operator<(t_key const& other) cons
 		return true;
 	if (purpose > other.purpose)
 		return false;
-	if (creature_id_1 < other.creature_id_1)
+	if (id_1 < other.id_1)
 		return true;
-	if (creature_id_1 > other.creature_id_1)
+	if (id_1 > other.id_1)
 		return false;
-	return creature_id_2 < other.creature_id_2;
+	return id_2 < other.id_2;
 }
 
 VA(0x006035c0, 0xc2)
@@ -33,25 +32,31 @@ t_combat_random_number_generator::t_combat_random_number_generator(long seed, t_
 {
 }
 
+// All numbers of a combat stand in one long sequence, and the place in it follows from what is
+// asked: the second number for creature 5 and creature 7 and purpose 3, with 20 creatures, is
+// ((2 * 44 + 3) * 20 + 7) * 20 + 5 = 36545. So the order in which the numbers are asked for does
+// not matter. To come to a place the generator runs from the start; the seed after every 128
+// numbers is kept, so that the next time it has at most 127 to go.
+//
 // Evidence: the result is declared first and then assigned. As an initialisation it has the same
 // code with SP5, but with the compiler of the Chinese edition (VC6 without a service pack) a frame
 // that is 8 bytes larger than in that edition.
 VA(0x00603690, 0x1ae)
-int t_combat_random_number_generator::operator()(int creature_id_1, int creature_id_2, int purpose)
+int t_combat_random_number_generator::operator()(int id_1, int id_2, int purpose)
 {
-	int id_count = purpose < k_first_place_purpose ? m_battlefield->get_last_battlefield_id() : k_place_count;
+	unsigned int id_count = purpose < k_first_place_purpose ? m_battlefield->get_last_battlefield_id() : k_place_count;
 
-	creature_id_2 = unsigned(creature_id_2) % id_count;
-	creature_id_1 = unsigned(creature_id_1) % id_count;
+	id_2 %= id_count;
+	id_1 %= id_count;
 
 	std::pair<t_counts::iterator, bool> result;
 
-	result = m_counts.insert(t_counts::value_type(t_key(creature_id_1, creature_id_2, purpose), 0));
+	result = m_counts.insert(t_counts::value_type(t_key(id_1, id_2, purpose), 0));
 
 	int count = ++result.first->second;
 
-	// The place in one sequence of numbers, and the last seed that is kept before it.
-	unsigned int number = ((count * k_purpose_count + purpose) * id_count + creature_id_2) * id_count + creature_id_1;
+	// The place in the sequence, and the last seed that is kept before it.
+	unsigned int number = ((count * k_combat_random_purpose_count + purpose) * id_count + id_2) * id_count + id_1;
 	t_random_number_generator generator(m_seed);
 	int                       block = number / k_numbers_per_seed - 1;
 
@@ -64,7 +69,10 @@ int t_combat_random_number_generator::operator()(int creature_id_1, int creature
 	}
 	if (block >= 0)
 		generator.set_seed(m_seeds[block]);
-	for (int i = (block + 1) * k_numbers_per_seed; i < number;)
+
+	int i = (block + 1) * k_numbers_per_seed;
+
+	while (i < number)
 	{
 		generator();
 		i++;

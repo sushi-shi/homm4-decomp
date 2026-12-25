@@ -1,9 +1,9 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-t_combat_results_listener::apply_results()	65d978be4386	not in 2002; read: every step is a call of a function of the game, nothing written out
+t_combat_results_listener::apply_results()	65d978be4386	suspicious: is_over is a local only because the plain if (map->is_game_over()) is not exact by the order of two operands in the last loop; battlefield.cpp and run_combat.cpp have the plain form. Tried beside it: the rest inside of if (!...) as there, counters in the loops, the armies assigned one by one, map set later: none is exact. Not in 2002; every step is a call of a function of the game, nothing written out
 t_combat_results_listener::message_processed()	7e14c5d43ca1	Complete's own, read: no helper is written out
 t_combat_results_listener::process_message(t_counted_ptr<t_network_message>)	a72cdff46e44	Complete's own, read: no helper is written out
-t_combat_results_listener::set_default_results()	9195de1a8819	Complete's own, read: no helper is written out
+t_combat_results_listener::set_default_results()	9195de1a8819	read whole, natural and inferred: an ordinary function, the word inline was ours and is not needed
 t_combat_results_listener::t_combat_results_listener(t_combat_context &, unsigned long, const t_combat_escape_data &)	9eb763dd9576	Complete's own, read: no helper is written out
 t_combat_results_listener::wait_for_results()	0ea5e9097cad	Complete's own, read: no helper is written out
 t_combat_results_listener::~t_combat_results_listener()	a016efc1ef0a	Complete's own, read: no helper is written out

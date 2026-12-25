@@ -2709,7 +2709,7 @@ void t_town_window::caravan_handle_arrivals()
 VA(0x008bc970, 0xc2)
 void t_town_window::caravan_view()
 {
-	t_counted_ptr<t_dialog_caravan_view> dialog = new t_dialog_caravan_view(this, m_frame, m_town->get_map());
+	t_counted_ptr<t_dialog_caravan_view> dialog = new t_dialog_caravan_view(this, m_frame, *m_town->get_map());
 
 	if (dialog->init_dialog(m_town))
 		dialog->run_modal();

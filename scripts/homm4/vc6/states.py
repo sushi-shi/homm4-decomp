@@ -33,6 +33,7 @@ from functools import cache, cached_property
 from pathlib import Path
 
 from homm4.compare import normalize
+from homm4.compile import cc
 from homm4.core import coff, tables
 from homm4.core.project import sources
 from homm4.sema.function import Index
@@ -201,7 +202,8 @@ class Bench:
         some = [*self.groups(page), *self.temporaries(page), *self.frame(page), *self.operands(page), *self.joins(page)]
         if not now.forces or now.forces[-1].kind in ("cost", "site"):
             some += self.unit_states(page)
-        return [now.forces + (one,) for one in some if one not in now.forces and one not in self.useless]
+        return ([now.forces + (one,) for one in some if one not in now.forces and one not in self.useless]
+                + [now.forces + both for both in self.twice(page) if not set(both) & set(now.forces)])
 
     def page(self, now: State) -> registers.Page:
         """The state again, with the trace of its registers."""
@@ -331,6 +333,17 @@ class Bench:
                     "operands", first.rank, second.rank, f"the operands of line {pair.line} change places: {first.name or first.what} "
                     f"({first.number}) and {second.name or second.what} ({second.number})", "c" in (first.what, second.what)))
         return list(found.values())[:12]
+
+    def twice(self, page: registers.Page) -> Iterable[tuple[Force, ...]]:
+        """The same for operations that the compiler orders twice, before and after it finds the values that it has already."""
+        lines, found = self.lines(page), {}
+        for pair in page.one.pairs:
+            if pair.line in lines:
+                found.setdefault((pair.line, pair.opcode, pair.first.what, pair.first.name, pair.second.what, pair.second.name), []).append(pair)
+        for (line, *_), pairs in found.items():
+            if len(pairs) == 2 and pairs[1].first.rank >> 16 == pairs[1].second.rank >> 16:
+                yield tuple(Force("operands", pair.first.rank, pair.second.rank, f"the operands of line {line} change places, {when}",
+                                  "c" in (pair.first.what, pair.second.what)) for pair, when in zip(pairs, ("the first time", "the second time")))
 
     def joins(self, page: registers.Page) -> Iterable[Force]:
         if [one.text for one in page.ours if one.text[0] == "j"] == [one.text for one in page.theirs if one.text[0] == "j"]:
@@ -480,6 +493,8 @@ def run(args: argparse.Namespace) -> int:
     units = sorted(size, key=size.get, reverse=True)
     for compiler in {sources()[unit].compiler for unit in units}:       # once, before several ask for it
         shim.overlay(compiler)
+    for header in {cc.header_of(cc.flags_of(unit), "/Yu") for unit in units} - {None}:
+        cc.compile_unit(cc.maker(header), debug=False)
     with ProcessPoolExecutor(args.jobs) as pool:
         left = {}
         for unit, found in zip(units, pool.map(still_open, units, [[rva for name, rva in due if name == unit] for unit in units])):

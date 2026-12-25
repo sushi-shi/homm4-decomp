@@ -8,7 +8,7 @@ VA(0x005a2470, 0x50a)
 t_button_bitmaps::t_button_bitmaps(t_bitmap_group_24 const& group)
 	: t_bitmap_group(group)
 {
-	t_bitmap_layer const* layer;
+	t_bitmap_layer const* layer = 0;
 
 	m_up_bitmap = find("released");
 	layer = find("released_text");

@@ -5,6 +5,8 @@
                                objects of these units first
     homm4 debug-map --text T   whether 2002 has the text T in an inline function: the names of texts keep 32 characters, but also the
                                length and a checksum of the whole, which proves the rest of a guess
+    homm4 debug-map --numbers UNIT...
+                               which headers stood in front of which, by the numbers of the initializers (debug_numbers.py)
     homm4 debug-map --renew    in the checkout with the main branch, after a merge: compile every debug object that is out of date
 
     symbols/heroes4_debug.map --> config/symbols/shapes.tsv, places.tsv --+
@@ -57,7 +59,7 @@ from pathlib import Path
 from typing import NamedTuple
 
 from homm4 import model
-from homm4.build import build, configure, debug_link
+from homm4.build import build, configure, debug_link, debug_numbers
 from homm4.build.debug_link import MAP
 from homm4.compare import order
 from homm4.compile import cc
@@ -82,8 +84,8 @@ FREE = re.compile(r"\?(\?\w)?\w*@(\?%[^@]*@)?@Y")
 #: `@@`, then the access and the constness of a member: in front of it stands its class.
 MEMBER = re.compile(r"@@(?=[AIQEMU][AB]E)")
 INITIALIZER = re.compile(r"_\$E\d+$")
-#: Our headers stand in a folder of their own, the original ones beside the sources.
-HEADERS = re.compile(r"C:\\Work\\(?:include\\)?game\\", re.I)
+#: The folder of the game in a literal; 2002 has it in small letters.
+HEADERS = re.compile(r"C:\\Work\\game\\", re.I)
 ACCESS = {"A": "private", "E": "private virtual", "C": "private static", "I": "protected", "M": "protected virtual",
           "K": "protected static", "Q": "public", "U": "public virtual", "S": "public static"}
 
@@ -605,6 +607,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("unit", nargs="*", help="show what differs in it")
     parser.add_argument("--cause", choices=CAUSES, help="show everything of one cause")
     parser.add_argument("--text", metavar="TEXT", help="whether 2002 has this text in an inline function, by its length and checksum")
+    parser.add_argument("--numbers", action="store_true", help="where the numbers of the initializers leave those of 2002")
     parser.add_argument("--renew", action="store_true", help="compile the debug objects that all checkouts share")
     args = parser.parse_args(argv)
     if args.renew:
@@ -618,6 +621,9 @@ def main(argv: list[str] | None = None) -> int:
         raise SystemExit(f"[debug-map] config/units.toml has no unit {', '.join(strangers)}")
     if len(args.unit) > hold.MANY:
         raise SystemExit(f"[debug-map] {len(args.unit)} units: name at most {hold.MANY}")
+    if args.numbers:
+        print("\n".join(line for unit in args.unit for line in debug_numbers.show(unit)))
+        return 0
     if args.unit:
         make(args.unit)
     chosen = debug_link.choose()

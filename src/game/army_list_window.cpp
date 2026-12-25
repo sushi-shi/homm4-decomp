@@ -237,21 +237,20 @@ void t_army_list_window::update()
 		else
 			item.background->set_visible(true);
 
-		int movement = army->get_movement();
+		int value = army->get_movement();
 
-		if (movement < army->get_next_step_cost())
-			movement = 0;
-		text = replace_keywords(help.get_name("army_ring_distance"), "%distance", format_string("%i", movement / 100));
-		set_bar_height(movement, k_max_movement, item.move_bar, item.move_image, item.move_window, text);
+		if (value < army->get_next_step_cost())
+			value = 0;
+		text = replace_keywords(help.get_name("army_ring_distance"), "%distance", format_string("%i", value / 100));
+		set_bar_height(value, k_max_movement, item.move_bar, item.move_image, item.move_window, text);
 		item.move_image->set_right_click_text(help.get_help("army_ring_distance"));
 
-		int strength = army->get_creatures().get_experience_value();
-
-		strength = (log(strength) - log(100.0)) * 1000.0;
+		value = army->get_creatures().get_experience_value();
+		value = (log(value) - log(100.0)) * 1000.0;
 
 		int maximum = (log(18000.0) - log(100.0)) * 1000.0;
 
-		set_bar_height(strength, maximum, item.strength_bar, item.strength_image, item.strength_window, help.get_name("army_ring_strength"));
+		set_bar_height(value, maximum, item.strength_bar, item.strength_image, item.strength_window, help.get_name("army_ring_strength"));
 		item.strength_image->set_right_click_text(help.get_help("army_ring_strength"));
 		item.button->set_visible(true);
 		item.move_window->set_visible(true);

@@ -4,8 +4,8 @@
 
 #include "enum_operators.h"
 #include "resource_traits.h"
+#include "screen_point.h"
 #include "streambuf_operators.h"
-#include "streambuf_screen_point.h"
 #include "tile_size.h"
 #include "va.h"
 

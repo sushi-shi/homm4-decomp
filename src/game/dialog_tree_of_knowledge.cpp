@@ -41,9 +41,9 @@ t_dialog_tree_of_knowledge::t_dialog_tree_of_knowledge(t_adventure_frame* frame)
 }
 
 VA(0x006fac00, 0x1c22)
-void t_dialog_tree_of_knowledge::init_dialog(std::vector<t_hero*> const& heroes, std::string const& title,
-                                             std::string const& text, std::string const& disabled_help,
-                                             t_single_use_object const& object, t_army* army, int price_type)
+t_dialog_tree_of_knowledge::init_dialog(std::vector<t_hero*> const& heroes, std::string const& title,
+                                        std::string const& text, std::string const& disabled_help,
+                                        t_single_use_object const& object, t_army* army, int price_type)
 {
 	t_screen_rect                rect;
 	t_screen_point               origin(0, 0);
@@ -86,7 +86,7 @@ void t_dialog_tree_of_knowledge::init_dialog(std::vector<t_hero*> const& heroes,
 	else
 		material_layer = materials->find("gems");
 	rect = m_bitmaps->find("icon_1")->get_rect() + origin;
-	position.x += abs(rect.width() / 2 - material_layer->get_width() / 2);
+	position.x = position.x + abs(rect.width() / 2 - material_layer->get_width() / 2);
 	window = new t_bitmap_layer_window(material_layer, position, background, true);
 	if (m_price_type == 0)
 		set_help(window, material_help, "gold");

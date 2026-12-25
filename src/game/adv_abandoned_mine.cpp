@@ -53,11 +53,7 @@ t_adv_abandoned_mine::t_adv_abandoned_mine(std::string const& model_name)
 	int i;
 
 	for (i = 0; i < k_garrison_scriptable_event_count; i++)
-	{
-		t_counted_ptr<t_ownable_built_in_event> event = new t_ownable_built_in_event;
-
-		m_built_in_events[i] = event;
-	}
+		m_built_in_events[i] = t_counted_ptr<t_ownable_built_in_event>(new t_ownable_built_in_event);
 }
 
 VA(0x00423ad0, 0x6d7)
@@ -194,6 +190,7 @@ void t_adv_abandoned_mine::visit(t_army* army, t_adventure_frame* frame, t_creat
 VA(0x00424d90, 0x5b0)
 void t_adv_abandoned_mine::right_click(t_mouse_event const& event, t_adventure_frame* frame)
 {
+	bool            is_visited = false;
 	int             player_number = get_map()->get_local_player_number();
 	std::string     text;
 	t_skill_mastery level = get_information_level();
@@ -205,8 +202,8 @@ void t_adv_abandoned_mine::right_click(t_mouse_event const& event, t_adventure_f
 		m_visited[player_number] = true;
 	}
 
-	bool is_visited = player_number < m_visited.size() && m_visited[player_number];
-
+	if (player_number < m_visited.size())
+		is_visited = m_visited[player_number];
 	if (!is_visited)
 		text = get_text("help");
 	else if (empty())
@@ -585,7 +582,10 @@ float t_adv_abandoned_mine::ai_value(t_adventure_ai const& ai, t_creature_array 
 
 	if (lost >= k_maximum_loss)
 		return 0.0f;
-	return player->get_material_value(get_material()) * get_mine_production(get_material()) * k_ai_mine_value_multiplier - value;
+
+	float result = player->get_material_value(get_material()) * get_mine_production(get_material()) * k_ai_mine_value_multiplier - value;
+
+	return result;
 }
 
 VA(0x00426c70, 0x3c)
@@ -614,8 +614,14 @@ void t_adv_abandoned_mine::initialize(t_adventure_map& map)
 VA(0x00426ce0, 0x38)
 void t_adv_abandoned_mine::place(t_adventure_map& map, t_adv_map_point const& point)
 {
+	int income;
+
 	t_stationary_adventure_object::place(map, point);
-	map.add_to_total_income(get_material() == k_gold ? 1000 : 500);
+	if (get_material() == k_gold)
+		income = 1000;
+	else
+		income = 500;
+	map.add_to_total_income(income);
 }
 
 VA(0x00426d20, 0x16)
@@ -671,24 +677,25 @@ bool t_adv_abandoned_mine::process_timed_events(t_adventure_map& map, bool new_d
 		if (event->is_active_on_day(map.get_day()) && &map.get_current_player() == get_owner()
 		    && event->ownership_test(get_owner()))
 		{
-			if (!new_day && event->has_executed())
-				continue;
-			result = true;
-			event->set_execution_flag();
-			event->execute_effects(map.get_current_player(), get_adventure_frame());
-			get_adventure_frame()->update();
-
-			t_abstract_script_action const& script = event->get_script();
-
-			script.execute(t_script_context_town(&map, 0, this, 0, 0, &get_position(), 0));
-			if (map.is_game_over())
-				return false;
-			get_adventure_frame()->update();
-			post_execute_validate(this);
-			if (t_abstract_script_action::pending_removal())
+			if (new_day || !event->has_executed())
 			{
-				t_abstract_script_action::clear_removal();
-				event = new t_ownable_timed_event;
+				result = true;
+				event->set_execution_flag();
+				event->execute_effects(map.get_current_player(), get_adventure_frame());
+				get_adventure_frame()->update();
+
+				t_abstract_script_action const& script = event->get_script();
+
+				script.execute(t_script_context_town(&map, 0, this, 0, 0, &get_position(), 0));
+				if (map.is_game_over())
+					return false;
+				get_adventure_frame()->update();
+				post_execute_validate(this);
+				if (t_abstract_script_action::pending_removal())
+				{
+					t_abstract_script_action::clear_removal();
+					event = new t_ownable_timed_event;
+				}
 			}
 		}
 		else if (new_day)
@@ -708,23 +715,23 @@ bool t_adv_abandoned_mine::process_continuous_events(t_adventure_map& map)
 	{
 		t_counted_ptr<t_ownable_continuous_event>& event = m_continuous_events[i];
 
-		if (event->get_run_only_during_owners_turn() && &map.get_current_player() != get_owner())
-			continue;
-		if (!event->ownership_test(get_owner()))
-			continue;
-		result = true;
-
-		t_abstract_script_action const& script = event->get_script();
-
-		script.execute(t_script_context_town(&map, 0, this, 0, 0, &get_position(), 0));
-		if (map.is_game_over())
-			return false;
-		get_adventure_frame()->update();
-		post_execute_validate(this);
-		if (t_abstract_script_action::pending_removal())
+		if ((!event->get_run_only_during_owners_turn() || &map.get_current_player() == get_owner())
+		    && event->ownership_test(get_owner()))
 		{
-			t_abstract_script_action::clear_removal();
-			event = new t_ownable_continuous_event;
+			result = true;
+
+			t_abstract_script_action const& script = event->get_script();
+
+			script.execute(t_script_context_town(&map, 0, this, 0, 0, &get_position(), 0));
+			if (map.is_game_over())
+				return false;
+			get_adventure_frame()->update();
+			post_execute_validate(this);
+			if (t_abstract_script_action::pending_removal())
+			{
+				t_abstract_script_action::clear_removal();
+				event = new t_ownable_continuous_event;
+			}
 		}
 	}
 	return result;
@@ -741,25 +748,24 @@ bool t_adv_abandoned_mine::process_triggerable_events(t_adventure_map& map, std:
 	{
 		t_counted_ptr<t_ownable_triggerable_event>& event = m_triggerable_events[i];
 
-		if (string_insensitive_compare(event->get_name(), name) != 0)
-			continue;
-		if (!event->ownership_test(get_owner()))
-			continue;
-		result = true;
-		event->execute_effects(map.get_current_player(), get_adventure_frame());
-		get_adventure_frame()->update();
-
-		t_abstract_script_action const& script = event->get_script();
-
-		script.execute(t_script_context_town(&map, 0, this, 0, 0, &get_position(), 0));
-		if (map.is_game_over())
-			return false;
-		get_adventure_frame()->update();
-		post_execute_validate(this);
-		if (t_abstract_script_action::pending_removal())
+		if (string_insensitive_compare(event->get_name(), name) == 0 && event->ownership_test(get_owner()))
 		{
-			t_abstract_script_action::clear_removal();
-			event = new t_ownable_triggerable_event;
+			result = true;
+			event->execute_effects(map.get_current_player(), get_adventure_frame());
+			get_adventure_frame()->update();
+
+			t_abstract_script_action const& script = event->get_script();
+
+			script.execute(t_script_context_town(&map, 0, this, 0, 0, &get_position(), 0));
+			if (map.is_game_over())
+				return false;
+			get_adventure_frame()->update();
+			post_execute_validate(this);
+			if (t_abstract_script_action::pending_removal())
+			{
+				t_abstract_script_action::clear_removal();
+				event = new t_ownable_triggerable_event;
+			}
 		}
 	}
 	return result;

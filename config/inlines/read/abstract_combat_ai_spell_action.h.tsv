@@ -1,0 +1,4 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+get_approximate_losses(t_battlefield &, const t_combat_creature &)	987082b34503	tidy0	like get_approximate_lifespan beside it
+t_combat_ai_spell_action::t_combat_ai_spell_action(t_battlefield &, t_counted_ptr<t_combat_spell>, double)	b4f911769096	tidy0	2002 gives the base class a second number, from three calls; Complete does not

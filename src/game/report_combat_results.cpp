@@ -36,8 +36,6 @@
 
 #include <iostream>
 
-extern t_external_string const k_text_resurrect_heroes;
-
 // Gives the artifacts to a hero who lives, or to any hero, or to anybody who can carry them.
 VA(0x007fb560, 0x1bf)
 void auto_distribute_booty(t_creature_array& creatures, t_artifact_list& artifacts)
@@ -74,8 +72,12 @@ void auto_distribute_booty(t_creature_array& creatures, t_artifact_list& artifac
 	}
 	if (taker == 0)
 		return;
-	for (i = 0; i < artifacts.size(); i++)
+	i = 0;
+	while (i < artifacts.size())
+	{
 		taker->add(artifacts[i], true);
+		i++;
+	}
 	artifacts.clear();
 }
 
@@ -182,12 +184,13 @@ void do_necromancy(t_creature_array& army, t_player* player, t_creature_array co
 
 	t_creature_type type = k_necromancy_creatures[i];
 	int             creature_experience = get_traits(type).experience;
-	int             count = (creature_experience / 2 + experience) / creature_experience;
+	int             count = (experience + creature_experience / 2) / creature_experience;
 
 	if (count > number)
 		count = number;
-	if (count > 0)
-		raised.add(type, count, -1);
+	if (count <= 0)
+		return;
+	raised.add(type, count, -1);
 }
 
 DATA(0x00ac1998)
@@ -250,14 +253,15 @@ static void strip_of_artifacts(t_creature_stack* stack, t_artifact_list& artifac
 	t_hero*         hero = stack->get_hero();
 	t_artifact_slot slot;
 
-	if (hero == 0)
-		return;
-	for (slot = k_artifact_slot_bow; slot < k_artifact_slot_count; enum_incr(slot))
+	if (hero != 0)
 	{
-		t_artifact artifact = hero->remove(slot);
+		for (slot = k_artifact_slot_bow; slot < k_artifact_slot_count; enum_incr(slot))
+		{
+			t_artifact artifact = hero->remove(slot);
 
-		if (artifact.get_icon() != k_artifact_none)
-			artifacts.push_back(artifact);
+			if (artifact.get_icon() != k_artifact_none)
+				artifacts.push_back(artifact);
+		}
 	}
 }
 
@@ -540,9 +544,6 @@ static void transfer_army_to_nearest_town(t_adventure_map* map, t_creature_array
                                           t_counted_ptr<t_army>& new_army);
 
 // Brings the army that got away to its town, takes the prisoners, and shares out the artifacts.
-//
-// Not exact: the empty allocator of the text about the booty is copied through dl, in the game through cl. The turn of the registers is two
-// further there, counted from the load of loser_player.
 VA(0x007fd530, 0x918)
 void post_process_apply_combat_surrender(t_creature_array** armies, t_player** players, t_creature_array* losses,
                                          t_combat_result result, t_adv_map_point const& location, t_window* window, t_town* town,
@@ -637,12 +638,9 @@ void post_process_apply_combat_surrender(t_creature_array** armies, t_player** p
 	{
 		winner_army = armies[winner];
 		winner_player = players[winner];
-
-		t_combat_side loser = other_side(winner);
-
-		loser_army = armies[loser];
+		loser_army = armies[other_side(winner)];
+		loser_player = players[other_side(winner)];
 		is_real_army = are_real_armies[winner];
-		loser_player = players[loser];
 	}
 	if (!keeps_artifacts)
 		distribute_booty(window, winner_army, winner_player, loser_army, loser_player, is_real_army, location, army_location,
@@ -673,7 +671,9 @@ static void check_for_prisoners(t_creature_array& winner, t_player* winner_playe
 	{
 		for (i = 0; i < t_creature_array::k_size; i++)
 		{
-			if (loser[i].get_hero() != 0)
+			t_hero* hero = loser[i].get_hero();
+
+			if (hero != 0)
 				loser.clear(i);
 		}
 		return;
@@ -806,7 +806,9 @@ static void retreat_army(t_adventure_map* map, t_creature_array& army, t_player*
 
 		if (hero == 0)
 		{
-			if (army[i].get_creature() != 0)
+			t_creature* creature = army[i].get_creature();
+
+			if (creature != 0)
 				army.clear(i);
 		}
 		else if (!hero->is_dead())

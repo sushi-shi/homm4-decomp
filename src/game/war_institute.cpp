@@ -30,6 +30,8 @@
 
 #include "va.h"
 
+#include <assert.h>
+
 namespace
 {
 	int const k_price = 2000;
@@ -62,21 +64,20 @@ void t_war_institute::activate_trigger(t_army* army, t_adv_map_point const& poin
                                        t_adventure_frame* frame)
 {
 	t_hero* hero;
-	int     i;
 
 	if (army->get_owner_number() < 0)
 		return;
 
-	t_player* owner = army->get_owner();
+	t_player* player = army->get_owner();
 
-	if (owner->is_computer())
+	if (player->is_computer())
 	{
-		for (i = 0; i < t_creature_array::k_size; i++)
+		for (int i = 0; i < t_creature_array::k_size; i++)
 		{
 			if (!player_can_afford(army, k_price))
 				return;
 
-			t_hero* hero = army->get_creatures()[i].get_hero();
+			t_hero* hero = (*army)[i].get_hero();
 
 			if (hero == 0 || hero->has_visited(*this) || ai_value_to_hero(hero, army) <= 0.0f)
 				continue;
@@ -92,13 +93,14 @@ void t_war_institute::activate_trigger(t_army* army, t_adv_map_point const& poin
 	}
 
 	std::vector<t_hero*> heroes;
-	std::vector<t_hero*> accepted_heroes;
+	std::vector<t_hero*> eligible_heroes;
 	t_creature_array*    creatures = &army->get_creatures();
 	std::vector<t_skill> skills;
 	std::string          name;
 	bool                 are_dead = true;
 	bool                 has_heroes = false;
 	int                  index = 0;
+	int                  i;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
@@ -114,14 +116,14 @@ void t_war_institute::activate_trigger(t_army* army, t_adv_map_point const& poin
 		if (hero->has_visited(*this))
 			continue;
 		if (has_upgradable_skills(hero))
-			accepted_heroes.push_back(hero);
+			eligible_heroes.push_back(hero);
 	}
 
 	t_sound_cache music = get_music_playing();
 
 	stop_music();
 	get_dialog_sound(k_dialog_sound_military)->play(get_sound_volume(), false, false);
-	if (accepted_heroes.empty())
+	if (eligible_heroes.empty())
 	{
 		std::string text;
 
@@ -148,7 +150,7 @@ void t_war_institute::activate_trigger(t_army* army, t_adv_map_point const& poin
 
 	std::vector<t_hero*> buyers;
 
-	buyers = select_heroes_dialog(heroes, accepted_heroes, frame, army);
+	buyers = select_heroes_dialog(heroes, eligible_heroes, frame, army);
 	if (buyers.size() == 0)
 	{
 		play_music(music);
@@ -259,9 +261,10 @@ bool t_war_institute::has_upgradable_skills(t_hero* hero) const
 	std::vector<t_skill>           skills = hero->get_upgradable_skills();
 	std::vector<t_skill>::iterator skill;
 
+	assert((m_allowed_skills | m_preferred_skills) == m_allowed_skills);
 	for (skill = skills.begin(); skill != skills.end(); skill++)
 	{
-		if (m_allowed_skills.test(skill->type))
+		if (m_allowed_skills[skill->type])
 			return true;
 	}
 	return false;

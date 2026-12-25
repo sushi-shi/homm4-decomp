@@ -36,7 +36,7 @@ from dataclasses import dataclass, field
 from homm4.core.project import sources
 from homm4.vc6 import places, shim
 
-NAMES = {0: "none", 1: "EAX", 2: "ECX", 3: "EDX", 4: "EBX", 6: "EBP", 7: "ESI", 8: "EDI"}
+NAMES = {0: "none", 1: "EAX", 2: "ECX", 3: "EDX", 4: "EBX", 5: "ESP", 6: "EBP", 7: "ESI", 8: "EDI"}
 BYTE = {1, 2, 3, 4}                     # the registers that can hold a byte
 LAST_CHOICE = 100                       # a register costs this times the weight of a group that can have no other one
 SORTED_FROM = 0x80                      # a frame with more bytes of values has its bins sorted

@@ -14,6 +14,8 @@ when only one function has it.
       --summary      every view's verdict and the next view to run
       --why-bytes    --summary and the first place where the bytes differ
       --range START:END | --base-range ... --target-range ...    offsets in the function, end exclusive
+      --second-target    ours from the compiler of the Traditional Chinese edition against that program, in any of these views:
+                     `homm4 second-target --help`
   disasm TARGET      one function with its symbols. Every function of the executable has a retail side;
                      --base shows ours, --source ours under its source lines, --blocks the blocks
   read TARGET...     functions of the executable in short form: names undecorated, strings in clear, one line for each
@@ -56,6 +58,7 @@ def main(argv: list[str] | None = None) -> int:
         one.add_argument(name, metavar="START:END")
     one.add_argument("--no-build", action="store_true")
     one.add_argument("--verbose", action="store_true")
+    one.add_argument("--second-target", action="store_true")
     one.set_defaults(run=diff.run)
 
     one = commands.add_parser("disasm")

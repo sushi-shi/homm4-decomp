@@ -1,0 +1,3 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_ring_calculator::t_ring_calculator(const t_map_point_2d &, int, int)	532a5a8fced9	names2	all calls equal to 2002; there the first assert stands behind line 127 of the header, and one condition is three bytes shorter, unknown

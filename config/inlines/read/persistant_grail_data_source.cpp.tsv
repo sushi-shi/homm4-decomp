@@ -2,5 +2,5 @@
 name	hash	by	note
 t_persistant_grail_data_source::gets_global_grail_effects(t_town_type) const	cf4fb7d5d7c8	h4-combatwin	not in 2002
 t_persistant_grail_data_source::read(std::streambuf &)	15afaae303f2	h4-combatwin	not in 2002
-t_persistant_grail_data_source::t_persistant_grail_data_source(const t_abstract_grail_data_source &)	affac44c3763	h4-combatwin	not in 2002
+t_persistant_grail_data_source::t_persistant_grail_data_source(const t_abstract_grail_data_source &)	0ad0c87b747e	h4-townwin	bitset::set for the element, not in 2002; exact with SP5 and RTM
 t_persistant_grail_data_source::write(std::streambuf &) const	b6041a9dbcbb	h4-combatwin	not in 2002

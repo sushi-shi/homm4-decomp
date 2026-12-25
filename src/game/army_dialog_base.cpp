@@ -471,7 +471,7 @@ void t_army_dialog_base::create_buttons()
 	m_hero_windows.push_back(m_spellbook_button.get());
 	m_spellbook_button->add_hotkey(t_key_event(k_hotkey_cast_spell.c_str()[0], 0));
 
-	t_screen_point position;
+	t_screen_point position(0, 0);
 
 	position = m_bitmaps->find("move_army_up")->get_rect().top_left();
 	m_move_up_button = new t_button(k_move_up_button.get(), position, this, "");
@@ -609,7 +609,7 @@ void t_army_dialog_base::create_hero_artifact_icons()
 			new t_bitmap_layer_window(highlight, highlight_rect.top_left() + highlight_offset, this, false);
 		m_slot_highlights[slot]->set_visible(false);
 		rect = m_inventory_bitmaps->find(name)->get_rect();
-		if (m_artifact_windows[slot] != 0)
+		if (m_artifact_windows[slot])
 			m_artifact_windows[slot]->close(true);
 		m_artifact_windows[slot] = new t_drag_artifact_source(rect, slot, this, m_hero_inventory);
 	}
@@ -948,10 +948,8 @@ void t_army_dialog_base::select(t_creature_array_window* window, int slot)
 				int needed_experience = hero->get_experience_needed_for_next_level();
 
 				if (needed_experience != 0)
-				{
 					help_text = replace_keywords(get_element_help("shared", "show_experience"), "%amount",
 					                             format_string("%d", hero->get_experience_needed_for_next_level()));
-				}
 				else
 					help_text = get_element_help("shared", "show_experience_full");
 				m_experience_icon->set_right_click_text(help_text);

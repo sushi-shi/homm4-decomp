@@ -532,3 +532,10 @@ void run_army_info_window(t_creature_array* army, t_adventure_frame* frame)
 
 	window->run_modal(false);
 }
+
+// Evidence: folded with the ordinary functions at 0x00840b10, so this one is no inline function.
+void t_army_info_window::close_dialog()
+{
+	if (is_open())
+		close(true);
+}

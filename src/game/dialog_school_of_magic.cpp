@@ -51,8 +51,8 @@ void t_dialog_school_of_magic::create_skill_toggle_buttons(t_screen_rect rect, t
 }
 
 VA(0x006f0040, 0x1be2)
-void t_dialog_school_of_magic::init_dialog(std::vector<t_hero*> const& heroes, t_single_use_object const& object,
-                                           t_army* army, t_skill_type first_skill, t_skill_type second_skill)
+t_dialog_school_of_magic::init_dialog(std::vector<t_hero*> const& heroes, t_single_use_object const& object,
+                                      t_army* army, t_skill_type first_skill, t_skill_type second_skill)
 {
 	t_screen_rect         rect;
 	t_screen_point        origin(0, 0);
@@ -209,7 +209,7 @@ void t_dialog_school_of_magic::buy_clicked(t_button* button)
 {
 	bool                 has_learned = false;
 	std::vector<t_hero*> heroes;
-	t_skill              skill(m_skills[m_skill_index], k_mastery_basic);
+	t_skill              skill = t_skill(m_skills[m_skill_index], k_mastery_basic);
 
 	for (int i = 0; i < m_hero_window->get_count(); i++)
 	{

@@ -39,7 +39,7 @@ namespace mini_map_renderer_details
 {
 	// What all renderers of one map share.
 	//
-	// Evidence: 2002 proves the number and the place of the asserts in add_renderer and remove_renderer, the wording is ours.
+	// Evidence: for all asserts of this file the debug build of 2002 proves the place and the length, the wording is ours.
 	class t_internal_map_data : public t_counted_object
 	{
 	public:
@@ -104,13 +104,13 @@ namespace
 	VA(0x0079eab0, 0x86)
 	t_internal_map_data* get_map_data_ptr(t_abstract_adventure_map const& adventure_map)
 	{
-		t_map_data_map&          map_data_map = *get_map_data_map_ptr();
-		t_map_data_map::iterator map_data = map_data_map.find(&adventure_map);
+		t_map_data_map const&          map_data_map = *get_map_data_map_ptr();
+		t_map_data_map::const_iterator map_data = map_data_map.find(&adventure_map);
 
 		t_internal_map_data* result;
 
 		if (map_data != map_data_map.end())
-			result = (*map_data).second.get();
+			result = map_data->second.get();
 		else
 			result = 0;
 		return result;
@@ -553,12 +553,12 @@ t_mini_map_renderer::t_impl::t_impl(t_mini_map_renderer& renderer, t_mini_map_re
 		m_map_data = m_map_data_map->insert(std::make_pair(&m_map, map_data)).first;
 	}
 	else
-		(*m_map_data).second->add_renderer(&m_renderer, m_tile_color_map);
+		m_map_data->second->add_renderer(&m_renderer, m_tile_color_map);
 }
 
 t_mini_map_renderer::t_impl::~t_impl()
 {
-	if ((*m_map_data).second->remove_renderer(&m_renderer) == 0)
+	if (m_map_data->second->remove_renderer(&m_renderer) == 0)
 		m_map_data_map->erase(m_map_data);
 }
 

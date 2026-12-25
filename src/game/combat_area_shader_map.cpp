@@ -22,7 +22,6 @@ void t_combat_area_shader_map::set(t_map_point_2d const& point, unsigned char co
 {
 	m_cells.get(point) = color;
 
-	// Retail bug: the second argument is a size, so the bounds reach far beyond the cell.
 	t_map_rect_2d rect(point, point + t_map_point_2d(1, 1));
 
 	if (is_empty())

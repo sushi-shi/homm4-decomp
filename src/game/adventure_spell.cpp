@@ -67,7 +67,7 @@ t_army* find_nearest_owned_boat(t_adventure_map& map, int player_number, t_level
 		if (!army->is_boat() || army->get_owner_number() != player_number || !army->get_creatures().empty())
 			continue;
 
-		t_adv_map_point offset = army->get_position() - point;
+		t_level_map_point_2d offset = army->get_position() - point;
 		int             distance = offset.row * offset.row + offset.column * offset.column;
 		int             level_distance = offset.level >= 0 ? offset.level : -offset.level;
 

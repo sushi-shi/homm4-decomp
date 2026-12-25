@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import re
+import sys
 from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor
 from functools import cache
@@ -118,6 +119,9 @@ def sisters(unit: str) -> list[tuple[str, str, int, str]]:
 
 
 def all_sisters(units: list[str]) -> list[tuple[str, str, int, str]]:
+    if old := [unit for unit in units if (nearest := debug_link.nearest(unit)) and nearest[1]]:
+        print(f"[debt] {len(old)} units have a debug object of another version, so their changed files are not asked for calls that 2002 lacks: "
+              f"{' '.join(old[:12])}{' ...' * (len(old) > 12)}", file=sys.stderr)
     with ProcessPoolExecutor(JOBS) as pool:
         return [one for found in pool.map(sisters, units, chunksize=4) for one in found]
 

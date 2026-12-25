@@ -122,10 +122,6 @@ public:
 	{
 		return m_path_finder.get();
 	}
-	t_counted_ptr<t_adventure_event_playback_base> const& get_replay_map() const // 0 unless a turn of another player is shown
-	{
-		return m_playback;
-	}
 	t_army*                 get_selected_army() const;
 	t_creature_array*       get_selected_creatures() const; // of the army or of the town
 	int                     get_selected_creature_slot() const; // below 0 without a selection

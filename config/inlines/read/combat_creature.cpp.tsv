@@ -115,8 +115,8 @@ t_combat_creature::get_luck_without_spells() const	373ebd6582f9	codecs2	equal to
 t_combat_creature::get_magic_resistance(const t_combat_creature &, t_spell) const	8c5ee9987b09	codecs2	equal to 2002
 t_combat_creature::get_magic_resistance(t_spell) const	b8827434d211	codecs2	equal to 2002
 t_combat_creature::get_melee_damage(const t_attackable_object &, int) const	1989f8ec8aeb	codecs2	equal to 2002
-t_combat_creature::get_melee_effect(const t_combat_creature &, int, t_effect_map &) const	81420fcfd0f9	codecs2	all calls equal; -2 bytes at 3 places, read beside 2002, reason not found
-t_combat_creature::get_melee_effect(const t_combat_creature &, int, t_effect_map &, const t_attack_angle &, const t_map_point_2d &) const	acbec2c12f65	codecs2	4 calls only in Complete (get_attack_range, get_multi_attack_targets); 1 call only in 2002; 4 places differ
+t_combat_creature::get_melee_effect(const t_combat_creature &, int, t_effect_map &) const	390f840a6c1a	names3	equal to 2002: (low + high) * number / 2
+t_combat_creature::get_melee_effect(const t_combat_creature &, int, t_effect_map &, const t_attack_angle &, const t_map_point_2d &) const	ae6c9e45d0ee	names3	the call only in 2002 is an unused iterator end = creatures.end(); exact with SP5 and RTM; get_attack_range and the second get_multi_attack_targets are Complete's
 t_combat_creature::get_melee_exchange_effect(const t_combat_creature &, int, t_effect_map &, const t_attack_angle &, const t_map_point_2d &, bool) const	884235023e41	codecs2	all calls equal; +14 bytes at 2 places, read beside 2002, reason not found
 t_combat_creature::get_melee_exchange_effect(const t_combat_creature &, int, t_effect_map &, const t_attack_angle &, const t_map_point_2d &, bool, bool, bool) const	763e8803251f	codecs2	2 calls only in 2002; 2 places differ
 t_combat_creature::get_message_color() const	6e06a3906b4d	codecs2	equal to 2002
@@ -149,7 +149,7 @@ t_combat_creature::get_total_damage_high(const t_attackable_object &, bool, int,
 t_combat_creature::get_total_damage_low(const t_attackable_object &, bool, int, t_wall_bonus) const	6420761512aa	codecs2	equal to 2002
 t_combat_creature::get_total_hits(bool, t_spell) const	e85ce5e2a977	codecs2	equal to 2002
 t_combat_creature::get_tower() const	dd82be6f0b75	codecs2	equal to 2002
-t_combat_creature::get_wait_direction(t_direction, const t_map_point_2d &) const	18b346450ce5	codecs2	all calls equal; +14 bytes at 4 places, read beside 2002, reason not found
+t_combat_creature::get_wait_direction(t_direction, const t_map_point_2d &) const	849b65eda7d2	names3	equal to 2002 (result set by if/else, one angle for both uses); exact with SP5 and RTM
 t_combat_creature::got_bad_morale() const	ce06cf10e75f	codecs2	equal to 2002
 t_combat_creature::got_good_morale() const	8875a69aaf9c	codecs2	equal to 2002
 t_combat_creature::has_ability(t_creature_ability) const	471041461cc3	codecs2	all calls equal; -30 bytes at 2 places, read beside 2002, reason not found

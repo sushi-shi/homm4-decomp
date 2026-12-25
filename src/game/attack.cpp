@@ -335,7 +335,10 @@ static void check_magic_damage(t_battlefield& battlefield, t_combat_creature* at
 
 // Applies the damage and then all that an attack does besides.
 //
-// Not exact: the original has one call less after the text of the binding.
+// Evidence: the ids of the two creatures are named in front of the rolls for stunning, blinding and devouring. The code is the
+// same without the names, but the game's inliner needs 42 to 170 tuples more in this function than the calls written into the
+// arguments give; with them it is exact under SP5 and under RTM. The names themselves are guesses: the build of 2002 rolls
+// without ids. (int const& for the ids gives the bytes as well, but the game's copy 0x006376a0 takes them by value.)
 VA(0x00553440, 0xed7)
 void t_attack::resolve()
 {
@@ -387,10 +390,11 @@ void t_attack::resolve()
 		    && (m_attacker->has_ability(k_ability_stunning) && !m_is_ranged
 		        || m_attacker->has_ability(k_ability_ranged_stun) && m_is_ranged))
 		{
-			int hits = target->get_total_hits(false, k_spell_none) + m_damage;
+			int  hits = target->get_total_hits(false, k_spell_none) + m_damage;
+			long attacker_id = m_attacker->get_creature_id();
+			long target_id = target->get_creature_id();
 
-			if (m_battlefield->get_random()(100, target->get_creature_id(), m_attacker->get_creature_id(), k_combat_random_stun)
-			    < m_damage * 100 / hits - 5)
+			if (m_battlefield->get_random()(100, target_id, attacker_id, k_combat_random_stun) < m_damage * 100 / hits - 5)
 			{
 				t_combat_action_message message(*m_attacker, get_effect_text(k_spell_stun), k_combat_action_message_priority_2);
 
@@ -403,10 +407,14 @@ void t_attack::resolve()
 	{
 		if (m_attacker->has_ability(k_ability_aging))
 			cast_and_mirror(m_attacker, target, k_spell_aging, "");
-		if (m_attacker->has_ability(k_ability_blinding)
-		    && m_battlefield->get_random()(100, target->get_creature_id(), m_attacker->get_creature_id(), k_combat_random_blinding)
-		           < 30)
-			cast_and_mirror(m_attacker, target, k_spell_blind, "");
+		if (m_attacker->has_ability(k_ability_blinding))
+		{
+			long attacker_id = m_attacker->get_creature_id();
+			long target_id = target->get_creature_id();
+
+			if (m_battlefield->get_random()(100, target_id, attacker_id, k_combat_random_blinding) < 30)
+				cast_and_mirror(m_attacker, target, k_spell_blind, "");
+		}
 		if (m_attacker->has_ability(k_ability_curse))
 			cast_and_mirror(m_attacker, target, k_spell_curse, "");
 		check_freeze(*m_battlefield, m_attacker, target);
@@ -419,9 +427,10 @@ void t_attack::resolve()
 			{
 				for (i = 0; i < k_max_attacker_rolls; i++)
 				{
-					if (m_battlefield->get_random()(10, target->get_creature_id(), m_attacker->get_creature_id(),
-					                                  k_combat_random_devouring)
-					    == 0)
+					long attacker_id = m_attacker->get_creature_id();
+					long target_id = target->get_creature_id();
+
+					if (m_battlefield->get_random()(10, target_id, attacker_id, k_combat_random_devouring) == 0)
 						count++;
 				}
 				count = count * m_attacker_count / k_max_attacker_rolls;
@@ -430,9 +439,10 @@ void t_attack::resolve()
 			{
 				for (i = 0; i < m_attacker_count; i++)
 				{
-					if (m_battlefield->get_random()(10, target->get_creature_id(), m_attacker->get_creature_id(),
-					                                  k_combat_random_devouring)
-					    == 0)
+					long attacker_id = m_attacker->get_creature_id();
+					long target_id = target->get_creature_id();
+
+					if (m_battlefield->get_random()(10, target_id, attacker_id, k_combat_random_devouring) == 0)
 						count++;
 				}
 			}

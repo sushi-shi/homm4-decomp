@@ -32,7 +32,7 @@ protected:
 	virtual char const* get_prefix() const = 0;
 	virtual bool        read(std::streambuf& stream, t_progress_handler* handler) = 0;
 
-	bool                find_resource(t_resource_directory const* directory);
+	bool                find_resource(t_resource_directory* directory);
 
 	t_counted_ptr<t_abstract_resource_file> m_file; // 0 until the resource is looked for
 	int                                     m_offset;

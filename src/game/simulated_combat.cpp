@@ -1061,7 +1061,7 @@ void t_simulated_combat::run()
 		if (next == 0)
 		{
 			for (creature = m_creatures.begin(); creature != m_creatures.end(); ++creature)
-				(*creature)->process_new_turn();
+				creature->get()->process_new_turn();
 			next = select_next_creature(last_defender);
 			if (next == 0)
 				break;

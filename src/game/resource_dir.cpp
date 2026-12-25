@@ -89,7 +89,7 @@ void add_resource_folder(char const* folder)
 
 		std::filebuf file;
 
-		if (file.open(find_data.name, std::ios_base::in | std::ios_base::binary) == 0)
+		if (!file.open(find_data.name, std::ios_base::in | std::ios_base::binary))
 			continue;
 		entry.m_name = find_data.name;
 		entry.m_offset = 0;
@@ -192,10 +192,12 @@ t_resource_entry const* find_resource(std::string name)
 	return find_resource(name, g_directory);
 }
 
+// Evidence: the directory is not const. In the Chinese edition (VC6 without a service pack) the first search of the loop is
+// copied without a call of _Tree::end; the const one costs 41 there and would be called.
 VA(0x007ffff0, 0x18e)
-t_resource_entry const* find_resource(std::string name, t_resource_directory const& directory)
+t_resource_entry const* find_resource(std::string name, t_resource_directory& directory)
 {
-	std::map<std::string, std::string, t_string_insensitive_less>::const_iterator alias;
+	std::map<std::string, std::string, t_string_insensitive_less>::iterator alias;
 
 	alias = directory.m_aliases.find(name);
 	while (alias != directory.m_aliases.end())
@@ -204,7 +206,7 @@ t_resource_entry const* find_resource(std::string name, t_resource_directory con
 		alias = directory.m_aliases.find(name);
 	}
 
-	std::map<std::string, int, t_string_insensitive_less>::const_iterator index = directory.m_indices.find(name);
+	std::map<std::string, int, t_string_insensitive_less>::iterator index = directory.m_indices.find(name);
 
 	if (index == directory.m_indices.end())
 		return 0;

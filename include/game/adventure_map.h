@@ -266,10 +266,9 @@ public:
 	bool            record_set_action_event(t_actor* actor, t_adv_actor_action_id action);
 	bool            record_mover_event(t_army* army, t_adventure_path const& path, bool only_today, t_adv_map_point start);
 	bool            record_teleport_event(t_adventure_object* object, t_adv_map_point from, t_level_map_point_2d to);
-	void decrement_victory_timer() // after the day of the last player
+	void decrement_victory_timer() // after the day of the last player, while a team holds the place
 	{
-		if (m_victory_team != -1)
-			m_victory_timer--;
+		m_victory_timer--;
 	}
 	void set_is_replay_map(bool is_replay_map)
 	{
@@ -317,11 +316,11 @@ public:
 	}
 	int get_winning_team() const
 	{
-		return m_victory_team;
+		return m_winning_team;
 	}
 	void set_winning_team(int team) // -1 for none
 	{
-		m_victory_team = team;
+		m_winning_team = team;
 		m_victory_timer = 3;
 	}
 	int get_total_income() const
@@ -707,6 +706,7 @@ protected:
 	void process_new_day();
 	void begin_neutral_turn(); // of the objects that have no owner
 	int  get_next_player() const;
+	int  get_next_player(int number) const; // after this one
 	bool read_deletion_marker_map(std::streambuf& stream, int version);
 	bool read_events(std::streambuf& stream, int version);
 	bool read_obelisk_data(std::streambuf& stream, int version);
@@ -911,7 +911,7 @@ private:
 	std::string                           m_victory_condition_strings[k_max_players];
 	int                                   m_victory_timer; // days until the team wins that holds the place of the victory condition
 	std::vector<t_counted_ptr<t_adv_whirlpool> > m_whirlpools;
-	int                                   m_victory_team; // -1 for none
+	int                                   m_winning_team; // -1 for none
 };
 
 inline int t_adventure_map::get_required_obelisks(t_obelisk_color color) const

@@ -33,3 +33,16 @@ void t_adventure_event_playback_base::stop()
 {
 	suspend_idle_processing();
 }
+
+// Evidence: this function and the next two are folded with the ordinary ones at 0x0040f610 and 0x0040f600, so none is an inline function.
+void t_adventure_event_playback_base::adventure_event_finished(t_adventure_event_base* event)
+{
+}
+
+void t_adventure_event_playback_base::pause()
+{
+}
+
+void t_adventure_event_playback_base::resume()
+{
+}

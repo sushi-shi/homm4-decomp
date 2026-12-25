@@ -32,7 +32,7 @@ public:
 	virtual void disconnected(long result) = 0;
 	virtual void create_player(unsigned long player_id) = 0;
 	virtual void destroy_player(unsigned long player_id, unsigned long reason) = 0;
-	virtual void receive(unsigned long player_id, void* data, unsigned long size, unsigned long handle) = 0;
+	virtual void receive(unsigned long player_id, unsigned char* data, unsigned long size, unsigned long handle) = 0;
 };
 
 class t_network_manager : public t_notification_handler, public t_counted_object, public t_idle_processor
@@ -77,7 +77,7 @@ public:
 	virtual void disconnected(long result);
 	virtual void create_player(unsigned long player_id);
 	virtual void destroy_player(unsigned long player_id, unsigned long reason);
-	virtual void receive(unsigned long player_id, void* data, unsigned long size, unsigned long handle);
+	virtual void receive(unsigned long player_id, unsigned char* data, unsigned long size, unsigned long handle);
 
 protected:
 	virtual void on_idle();
@@ -86,7 +86,7 @@ private:
 	// A message of which not all pieces have arrived. It is compressed.
 	struct t_partial_message
 	{
-		int                            bytes_left;
+		unsigned long                  bytes_left;
 		unsigned long                  size; // when it is no longer compressed
 		std::auto_ptr<t_memory_buffer> buffer;
 	};

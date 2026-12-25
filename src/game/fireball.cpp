@@ -257,7 +257,7 @@ t_combat_spell::t_action_list t_area_spell::generate_combat_ai_action_list(t_com
 		return list;
 	for (iterator = targets.begin(); iterator != targets.end(); ++iterator)
 	{
-		if (best == 0 || (*iterator).value > best->value)
+		if (best == 0 || iterator->value > best->value)
 		{
 			best = &*iterator;
 			m_target = best->position;

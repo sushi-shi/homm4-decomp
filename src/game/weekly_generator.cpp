@@ -31,7 +31,7 @@ namespace
 	int const k_production[k_material_count] = { 1000, 10, 10, 5, 5, 5, 5 };
 
 	DATA(0x00a874fc)
-	char const* k_model_names[k_material_count] =
+	static char const* k_model_names[k_material_count] =
 	{
 		"",
 		"mine.weekly.woodcutters_cottage",

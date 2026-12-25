@@ -8327,7 +8327,7 @@ mac	rva	name	how
 0x639f20	0x3a4f10	?get_network_manager@@YA?AV?$t_counted_ptr@Vt_network_manager@@@@XZ	calls
 0x639fe0	0x3aa460	?set_sender_id@t_network_message@@QAEXK@Z	calls
 0x639ff0	0x3aa450	?get_sender_id@t_network_message@@QBEKXZ	calls
-0x63a030	0x3aa370	??0t_network_message@@QAE@H@Z	calls
+0x63a030	0x3aa370	??0t_network_message@@QAE@W4t_network_message_type@@@Z	calls
 0x63a0a0	0x3aa290	??0t_network_message@@QAE@PBXH@Z	calls
 0x63a220	0x3db710	?contains@t_network_player_map@@QBE_NW4t_player_color@@@Z	calls
 0x63a2e0	0x3db510	??0t_network_player_map@@QAE@PBUt_player_setup@@@Z	unit

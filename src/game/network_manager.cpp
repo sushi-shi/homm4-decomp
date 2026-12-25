@@ -244,27 +244,21 @@ void t_network_manager::destroy_player(unsigned long player_id, unsigned long re
 	add_message(message);
 }
 
-// Evidence: not exact, `size - 1` is computed from EAX, not ECX, and lower_bound is a copy in erase, where the original has a call.
 VA(0x007a83f0, 0x5e2)
-void t_network_manager::receive(unsigned long player_id, void* data, unsigned long size, unsigned long handle)
+void t_network_manager::receive(unsigned long player_id, unsigned char* data, unsigned long size, unsigned long handle)
 {
-	bool in_pieces = *static_cast<bool const*>(data);
-
-	data = static_cast<char*>(data) + sizeof(bool);
-	if (!in_pieces)
+	if (!*data++)
 	{
-		unsigned long message_size = *static_cast<unsigned long const*>(data);
+		unsigned long message_size = *reinterpret_cast<unsigned long const*>(data);
 
-		data = static_cast<char*>(data) + sizeof(message_size);
+		data += sizeof(message_size);
 
 		t_owned_array<char> buffer(new char[message_size]);
 
-		uncompress(reinterpret_cast<unsigned char*>(buffer.get()), &message_size, static_cast<unsigned char const*>(data),
-		           size - 1);
+		uncompress(reinterpret_cast<unsigned char*>(buffer.get()), &message_size, data, size - 1);
 		if (g_network_log_enabled)
 		{
-			g_network_receive_log << format_string("Receiving unfragmented msg *%d* : (%d) - %d\n", get_time(), player_id,
-			                                       size - 1).c_str();
+			g_network_receive_log << format_string("Receiving unfragmented msg *%d* : (%d) - %d\n", get_time(), player_id, size - 1);
 			g_network_receive_log.flush();
 		}
 
@@ -275,23 +269,22 @@ void t_network_manager::receive(unsigned long player_id, void* data, unsigned lo
 	}
 	else
 	{
-		std::pair<t_partial_message_map::iterator, bool> position;
-
-		position = m_partial_messages.insert(t_partial_message_map::value_type(player_id, t_partial_message()));
+		std::pair<t_partial_message_map::iterator, bool> position =
+			m_partial_messages.insert(t_partial_message_map::value_type(player_id, t_partial_message()));
 
 		t_partial_message& partial_message = (*position.first).second;
 
 		if (position.second == true)
 		{
-			partial_message.bytes_left = *static_cast<int const*>(data);
-			data = static_cast<char*>(data) + sizeof(int);
-			partial_message.size = *static_cast<unsigned long const*>(data);
-			data = static_cast<char*>(data) + sizeof(unsigned long);
+			partial_message.bytes_left = *reinterpret_cast<unsigned long const*>(data);
+			data += sizeof(unsigned long);
+			partial_message.size = *reinterpret_cast<unsigned long const*>(data);
+			data += sizeof(unsigned long);
 			partial_message.buffer = std::auto_ptr<t_memory_buffer>(new t_memory_buffer);
 			if (g_network_log_enabled)
 			{
 				g_network_receive_log << format_string("Started building msg *%d* : (%d) %d\n", get_time() / 100, player_id,
-				                                       partial_message.bytes_left).c_str();
+				                                       partial_message.bytes_left);
 				g_network_receive_log.flush();
 			}
 		}
@@ -300,11 +293,11 @@ void t_network_manager::receive(unsigned long player_id, void* data, unsigned lo
 
 		if (count > m_max_payload)
 			count = m_max_payload;
-		partial_message.buffer->sputn(static_cast<char const*>(data), count);
+		partial_message.buffer->sputn(reinterpret_cast<char const*>(data), count);
 		if (g_network_log_enabled)
 		{
 			g_network_receive_log << format_string("Received bytes *%d*: (%d) - %d %d\n", get_time() / 100, player_id, count,
-			                                       partial_message.bytes_left).c_str();
+			                                       partial_message.bytes_left);
 			g_network_receive_log.flush();
 		}
 		partial_message.bytes_left -= count;
@@ -312,7 +305,7 @@ void t_network_manager::receive(unsigned long player_id, void* data, unsigned lo
 		{
 			if (g_network_log_enabled)
 			{
-				g_network_receive_log << format_string("Received complete *%d*: (%d)\n", get_time() / 100, player_id).c_str();
+				g_network_receive_log << format_string("Received complete *%d*: (%d)\n", get_time() / 100, player_id);
 				g_network_receive_log.flush();
 			}
 			partial_message.buffer->compact();

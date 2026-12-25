@@ -31,11 +31,7 @@ public:
 
 	t_army_info_window(t_creature_array* army, t_skill_mastery information_level, t_window* parent);
 
-	virtual void close_dialog()
-	{
-		if (is_open())
-			close(true);
-	}
+	virtual void close_dialog();
 
 protected:
 	void army_select(t_creature_info_window* window, int slot);

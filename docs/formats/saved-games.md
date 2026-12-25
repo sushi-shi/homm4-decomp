@@ -150,6 +150,21 @@ the numbers that the battlefield has given them (`creature #3`, `stationary #458
 
 A creature of an army has its side and place there, and not its own number; one that was summoned has kind and number.
 
+## What a campaign keeps
+
+A saved game of a campaign has it twice: what came into the map, and what will go out of it. For other campaigns it stands in
+`Data/carryover.dat`, an [archive](archives.md) that the game makes itself. Each campaign that is won gets a member with its
+name (`t_multi_scenario_campaign_file_header::save_carryover_data` 0x005AA960), also one that gives nothing away:
+
+```text
+cross_campaign_carryover.internal.<name of the campaign>.h4d
+    version 1(2)  1(1)  buffer { artifacts, heroes, 0 scores }     others may take its heroes
+    version 1(2)  0(1)                                             it is only won
+```
+
+    homm4-oracle list Data/carryover.dat
+    homm4-oracle show Data/carryover.dat "cross_campaign_carryover.internal.<name>.h4d"
+
 ## What is written without being set
 
 Two saved games of the same moment differ in their bytes. The lists call the fields that do it `Unset`, `Sometimes` and

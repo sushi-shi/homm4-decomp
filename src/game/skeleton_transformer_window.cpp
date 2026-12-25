@@ -84,25 +84,27 @@ static void create_creature_button(t_button* button, t_screen_point& point, std:
                                    t_cached_ptr<t_bitmap_group> bitmaps)
 {
 	t_screen_rect         window_rect;
+	t_screen_point        origin;
 	t_bitmap_layer const* layer = bitmaps->find(name);
-	t_screen_rect         rect = layer->get_rect();
 	t_window*             window;
+	t_window*             layer_window; // Dead in retail (never read)
 
+	origin = layer->get_rect().top_left();
 	window_rect = t_screen_rect(0, 0, 0, 0);
 	window = new t_window(window_rect, t_window::k_invisible, button);
-	new t_bitmap_layer_window(layer, -rect.top_left(), window, true);
+	layer_window = new t_bitmap_layer_window(layer, -origin, window, true);
 	window->set_size_from_children();
 	button->set_released_image(window);
 
 	layer = bitmaps->find(name + "_highlight");
 	window = new t_window(window_rect, t_window::k_invisible, button);
-	new t_bitmap_layer_window(layer, -rect.top_left(), window, true);
+	layer_window = new t_bitmap_layer_window(layer, -origin, window, true);
 	window->set_size_from_children();
 	button->set_pressed_image(window);
 
 	layer = bitmaps->find(name + "_disabled");
 	window = new t_window(window_rect, t_window::k_invisible, button);
-	new t_bitmap_layer_window(layer, -rect.top_left(), window, true);
+	layer_window = new t_bitmap_layer_window(layer, -origin, window, true);
 	window->set_size_from_children();
 	button->set_disabled_image(window);
 }
@@ -122,7 +124,7 @@ t_creature_select_array_window::t_creature_select_array_window(t_screen_rect con
 	init(rect);
 
 	std::string           name;
-	t_screen_point        ring_point(0, 0);
+	t_screen_point        ring_point;
 	t_bitmap_layer const* inset = m_rings->find("inset");
 	t_screen_point        inset_point = inset->get_rect().top_left();
 	t_bitmap_layer const* inset_text = m_rings->find("inset_text");
@@ -157,7 +159,7 @@ t_creature_select_array_window::t_creature_select_array_window(t_screen_rect con
 		item->portrait = portrait_window;
 		create_creature_button(button, point, name, m_rings);
 		item->button = button;
-		if (portrait != 0)
+		if (portrait)
 		{
 			item->inset = new t_bitmap_layer_window(inset, point - ring_point, this, true);
 
@@ -262,7 +264,7 @@ t_skeleton_transformer_window::t_skeleton_transformer_window(t_town_window* pare
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
-		if (m_garrison_items[i].inset != 0)
+		if (m_garrison_items[i].inset)
 			m_garrison_items[i].inset->move_to_front();
 	}
 }
@@ -279,8 +281,9 @@ void t_skeleton_transformer_window::do_transform(t_creature_array* army, int ind
 	t_creature_type                 new_type;
 	int                             new_experience;
 	int                             new_number;
+	int                             level = get_traits(type).level;
 
-	switch (get_traits(type).level)
+	switch (level)
 	{
 		case 1:
 		case 2:

@@ -6,7 +6,7 @@
 #include "combat_target.h"
 #include "external_string.h"
 #include "format_string.h"
-#include "keyword_replacer.h"
+#include "replace_keywords.h"
 #include "spell_properties.h"
 #include "stationary_combat_object.h"
 #include "va.h"

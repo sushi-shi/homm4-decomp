@@ -5,10 +5,10 @@
 #include "abstract_town.h"
 #include "adventure_ai.h"
 #include "adventure_map.h"
-#include "artifact_effect.h"
 #include "artifact_effect_visitor.h"
 #include "artifact_prop_ability.h"
 #include "artifact_properties.h"
+#include "artifact_props.h"
 #include "building_traits.h"
 #include "creature_array.h"
 #include "creature_stack.h"
@@ -174,6 +174,13 @@ float ai_get_spell_power_bonus(t_spell spell, t_hero const* hero)
 	}
 }
 
+float ai_get_value_of_additional_level(t_skill_type skill)
+{
+	if (skill == k_skill_sorcery)
+		return 0.2f;
+	return 0.1f;
+}
+
 VA(0x005191f0, 0x3e)
 float ai_get_spell_damage(t_spell spell, t_hero const* hero)
 {
@@ -183,6 +190,13 @@ float ai_get_spell_damage(t_spell spell, t_hero const* hero)
 }
 
 float ai_bonus_for_speed(int speed)
+{
+	return speed * 0.01f;
+}
+
+// Evidence: 2002 calls it with a constant for both haste spells, next to ai_bonus_for_speed. The game has only the sum, 0.04; the
+// equal shares follow the fountain and the emerald of speed, which the computer counts as 2.
+float ai_bonus_for_move_speed(int speed)
 {
 	return speed * 0.01f;
 }
@@ -277,12 +291,32 @@ float ai_value_of_xp_for_army(t_creature_array const* army, int experience)
 	return ai_value_of_xp(army, experience);
 }
 
+// Dead in retail (never called), as the two for an army below.
+//
+// Evidence: length and distances in the build of October 2002, which differ in nothing from those of the twins for the speed.
+float ai_value_of_additional_move_speed(t_creature_stack const* stack, int speed)
+{
+	float bonus = ai_bonus_for_move_speed(speed);
+
+	return bonus * stack->ai_value();
+}
+
 VA(0x00519540, 0x16)
 float ai_value_of_additional_speed(t_creature_stack const* stack, int speed)
 {
 	float bonus = ai_bonus_for_speed(speed);
 
 	return bonus * stack->ai_value();
+}
+
+float ai_value_of_additional_speed(t_creature_array const* army, int speed)
+{
+	return ai_bonus_for_speed(speed) * army->ai_value();
+}
+
+float ai_value_of_additional_move_speed(t_creature_array const* army, int speed)
+{
+	return ai_bonus_for_move_speed(speed) * army->ai_value();
 }
 
 VA(0x00519560, 0x66)
@@ -324,6 +358,17 @@ float ai_value_of_additional_damage(t_creature_stack const* stack, bool ranged, 
 {
 	float offense = stack->ai_get_total_offense(ranged);
 	float additional_offense = (low + high) * stack->get_offense(ranged);
+
+	return sqrt(additional_offense / offense) * sqrt(stack->ai_get_total_defense() * offense);
+}
+
+// Dead in retail (never called).
+//
+// Evidence: length and distances in the build of October 2002, one byte less than the function above.
+float ai_value_of_additional_damage(t_creature_stack const* stack, bool ranged, int damage)
+{
+	float offense = stack->ai_get_total_offense(ranged);
+	float additional_offense = damage * 2 * stack->get_offense(ranged);
 
 	return sqrt(additional_offense / offense) * sqrt(stack->ai_get_total_defense() * offense);
 }
@@ -588,11 +633,7 @@ float ai_value_of_magic_skill_increase(t_town_type alignment, t_hero const* hero
 
 	if (is_primary_skill(skill.type))
 	{
-		float additional_bonus = 0.2f;
-
-		if (skill.type != k_skill_sorcery)
-			additional_bonus = 0.1f;
-
+		float additional_bonus = ai_get_value_of_additional_level(skill.type);
 		float value = ai_value_of_generic_damage_spell_amount(hero,
 		                                                       (hero->get_level() + 10 + power) * (additional_bonus + bonus));
 
@@ -1251,7 +1292,7 @@ float ai_value_of_bless_spell(t_hero const* hero, t_spell spell, t_creature_arra
 		return ai_value_of_multiplicative_spell(best, spell);
 	case k_spell_haste:
 	case k_spell_nature_haste:
-		return best * 0.04f;
+		return (ai_bonus_for_speed(2) + ai_bonus_for_move_speed(2)) * best;
 	case k_spell_fortune:
 	case k_spell_luck:
 		return k_value_of_luck * best;
@@ -1281,7 +1322,7 @@ float ai_value_of_bless_spell(t_hero const* hero, t_spell spell, t_creature_arra
 	case k_spell_mass_fortune:
 		return k_value_of_luck * total;
 	case k_spell_mass_haste:
-		return total * 0.04f;
+		return (ai_bonus_for_speed(2) + ai_bonus_for_move_speed(2)) * total;
 	case k_spell_mass_slayer:
 		return ai_get_slayer_value_multiplier(army->get_map()->get_day()) * total * 0.25f;
 	case k_spell_mass_spiritual_fervor:

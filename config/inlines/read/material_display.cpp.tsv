@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_material_display::init(t_cached_ptr<t_bitmap_group>, t_player *, t_screen_point, t_window *)	7433c4f45053	tidy1	equal to 2002
-t_material_display::set_material_visible(t_material, bool)	bc682139c680	tidy1	equal to 2002
-t_material_display::set_visible(bool)	6901f2fa8315	tidy1	equal to 2002
-t_material_display::update()	a3400f5f73c6	tidy1	equal to 2002
+name	hash	note
+t_material_display::init(t_cached_ptr<t_bitmap_group>, t_player *, t_screen_point, t_window *)	7433c4f45053	equal to 2002
+t_material_display::set_material_visible(t_material, bool)	bc682139c680	equal to 2002
+t_material_display::set_visible(bool)	6901f2fa8315	equal to 2002
+t_material_display::update()	a3400f5f73c6	equal to 2002

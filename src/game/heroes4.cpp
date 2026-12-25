@@ -16,6 +16,7 @@
 #include "idle_processor.h"
 #include "installed_expansion.h"
 #include "main_menu.h"
+#include "main_window.h"
 #include "memory_manager.h"
 #include "menu_commands.h"
 #include "mouse_window.h"

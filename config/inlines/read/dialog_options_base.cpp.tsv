@@ -1,5 +1,5 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_dialog_options_base::add_checkbox(const std::string &, t_handler_1<t_button *>, bool, const std::string &, const t_help_block *)	0cc2cae05524	tidy0	the help came with Complete, as a parameter more; the rest agrees with 2002
-t_dialog_options_base::create_scrollbars()	97e0db5702b8	tidy0	what 2002 lacks is Complete's: m_sound_volume, and the help of the combat speed
-t_dialog_options_base::sound_change(t_scrollbar *, int)	afd77d737959	tidy0	m_sound_volume came with Complete; the rest agrees with 2002
+name	hash	note
+t_dialog_options_base::add_checkbox(const std::string &, t_handler_1<t_button *>, bool, const std::string &, const t_help_block *)	0cc2cae05524	the help came with Complete, as a parameter more; the rest agrees with 2002
+t_dialog_options_base::create_scrollbars()	97e0db5702b8	what 2002 lacks is Complete's: m_sound_volume, and the help of the combat speed
+t_dialog_options_base::sound_change(t_scrollbar *, int)	afd77d737959	m_sound_volume came with Complete; the rest agrees with 2002

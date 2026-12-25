@@ -522,8 +522,8 @@ void t_network_setup::t_player_panel::set_visible(bool visible)
 	m_window->set_visible(visible);
 }
 
-// Evidence: only the inliner speaks for the choice of the color here. With a call of set_name_dimmed, which does the same, read()
-// falls to 81.45.
+// Evidence: set_name_dimmed does the same as the last line, but read() shows in Complete and in the Chinese edition that it
+// is not called.
 VA(0x006eafd0, 0xfc)
 void t_network_setup::t_player_panel::set_ready(bool ready)
 {

@@ -1,4 +1,4 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_script_give_spell::get_spell() const	05d0fb7fd788	names1	size and calls equal 2002, or came with Complete
-t_script_give_spell::t_script_give_spell()	67ad52e221e5	names1	size and calls equal 2002, or came with Complete
+name	hash	note
+t_script_give_spell::get_spell() const	05d0fb7fd788	size and calls equal 2002, or came with Complete
+t_script_give_spell::t_script_give_spell()	67ad52e221e5	size and calls equal 2002, or came with Complete

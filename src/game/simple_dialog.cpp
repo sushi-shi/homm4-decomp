@@ -4,8 +4,8 @@
 
 #include "basic_dialog.h"
 #include "counted_ptr.h"
+#include "main_window.h"
 #include "popup_window.h"
-#include "windows_game.h"
 
 #include "va.h"
 

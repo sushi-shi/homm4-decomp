@@ -1,3 +1,3 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-get_material_name(t_material)	08f82837c43b	names5	equal to 2002
+name	hash	note
+get_material_name(t_material)	08f82837c43b	equal to 2002

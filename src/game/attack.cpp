@@ -10,11 +10,12 @@
 #include "combat_spell.h"
 #include "combat_spell_registration.h"
 #include "creature_stack.h"
+#include "damage_type.h"
 #include "delay_effect.h"
 #include "get_artifact_damage_modifier.h"
 #include "handler.h"
-#include "keyword_replacer.h"
 #include "magic_mirror.h"
+#include "replace_keywords.h"
 #include "spell_properties.h"
 #include "stoning_animation.h"
 

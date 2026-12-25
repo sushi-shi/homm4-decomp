@@ -7,7 +7,7 @@
 #include "animated_window.h"
 #include "animation.h"
 #include "artifact.h"
-#include "artifact_effect.h"
+#include "artifact_props.h"
 #include "attack.h"
 #include "attack_angle.h"
 #include "battlefield.h"
@@ -33,10 +33,10 @@
 #include "enum_operators.h"
 #include "format_string.h"
 #include "get_artifact_damage_modifier.h"
-#include "keyword_replacer.h"
 #include "martyr.h"
 #include "pixel_24.h"
 #include "play_combat_animation.h"
+#include "replace_keywords.h"
 #include "sound.h"
 #include "sound_configurations.h"
 #include "streambuf_operators.h"
@@ -224,7 +224,7 @@ void t_combat_creature::initialize()
 	m_new_damage = 0;
 	m_new_damage_is_permanent = false;
 	m_new_poison = 0;
-	m_normal_alpha = 15;
+	m_normal_alpha = k_opaque_alpha;
 	m_offense_bonus = 0;
 	m_permanent_deaths = 0;
 	m_plague_checked = false;
@@ -774,6 +774,9 @@ static void recharge_wands(t_combat_creature& creature)
 	}
 }
 
+// A turn, for the time stamps of retaliation: more than the difference between any two of them.
+int const k_turn_time = 3000000;
+
 VA(0x005ed400, 0x116)
 void t_combat_creature::process_new_turn()
 {
@@ -790,7 +793,7 @@ void t_combat_creature::process_new_turn()
 	m_got_bad_morale = false;
 	m_morale_shown = false;
 	if (m_has_retaliated)
-		m_retaliation_time += 3000000;
+		m_retaliation_time += k_turn_time;
 }
 
 VA(0x005ed520, 0x4a)
@@ -878,7 +881,7 @@ int t_combat_creature::get_speed() const
 	if (is_active(k_spell_speed))
 		speed += 3;
 	if (is_active(k_spell_haste) || is_active(k_spell_nature_haste))
-		speed += 3;
+		speed += k_haste_speed;
 	if (is_active(k_spell_aging))
 		speed >>= 1;
 	if (is_active(k_spell_slow) || is_active(k_spell_order_slow) || is_active(k_spell_bind_flyer))
@@ -1427,6 +1430,7 @@ bool t_combat_creature::is_incapacitated() const
 VA(0x005ef290, 0x484)
 void t_combat_creature::resolve_damage()
 {
+	int                     damage = m_new_damage; // Evidence: 2002 reads a member into a local here; which one is our reading.
 	std::string             text = format_string("-%i", m_new_damage);
 	int                     poison = get_new_poison();
 	t_battlefield&          battlefield = m_battlefield;
@@ -1452,18 +1456,17 @@ void t_combat_creature::resolve_damage()
 		battlefield.add_text(*this, format_string("-%i", absorbed), get_message_color(), k_message_icon_absorbed);
 	}
 
-	int damage = m_new_damage;
-
+	damage = m_new_damage;
 	if (m_spell_effects[k_spell_life_drain].is_active)
 	{
-		if (m_spell_effects[k_spell_life_drain].power > damage)
+		if (m_spell_effects[k_spell_life_drain].power > m_new_damage)
 		{
+			m_spell_effects[k_spell_life_drain].power -= m_new_damage;
 			m_new_damage = 0;
-			m_spell_effects[k_spell_life_drain].power -= damage;
 		}
 		else
 		{
-			m_new_damage = damage - m_spell_effects[k_spell_life_drain].power;
+			m_new_damage -= m_spell_effects[k_spell_life_drain].power;
 			clear_spell(k_spell_life_drain, message);
 		}
 	}
@@ -1486,11 +1489,11 @@ void t_combat_creature::resolve_damage()
 	}
 	if (losses > m_number)
 		losses = m_number;
-	m_wounds -= get_hit_points() * losses;
+	m_wounds -= losses * get_hit_points();
 	m_number -= losses;
 	m_last_losses = losses;
 	if (m_new_damage_is_permanent)
-		m_permanent_deaths += losses;
+		increase_permanent_death_count(losses);
 	m_new_damage_is_permanent = false;
 	if (m_number <= 0)
 	{
@@ -1629,7 +1632,7 @@ int t_combat_creature::get_combat_movement() const
 	if (m_battlefield.is_sea_battle() && has_ability(k_ability_sea_bonus))
 		movement += 600;
 	if (is_active(k_spell_haste) || is_active(k_spell_nature_haste))
-		movement += 900;
+		movement += k_haste_movement;
 	if (is_active(k_spell_aging))
 		movement >>= 1;
 	if (is_active(k_spell_slow) || is_active(k_spell_order_slow) || is_active(k_spell_bind_flyer))
@@ -1711,18 +1714,18 @@ VA(0x005eff50, 0x8c)
 int t_combat_creature::get_luck() const
 {
 	if (is_active(k_spell_fortune))
-		return 10;
+		return k_max_luck;
 	if (is_active(k_spell_misfortune))
-		return -10;
+		return -k_max_luck;
 
 	int luck = get_luck_without_spells();
 
 	if (is_active(k_spell_luck))
 		luck += 5;
-	if (luck < -10)
-		luck = -10;
-	if (luck > 10)
-		luck = 10;
+	if (luck < -k_max_luck)
+		luck = -k_max_luck;
+	if (luck > k_max_luck)
+		luck = k_max_luck;
 	return luck;
 }
 
@@ -1740,9 +1743,9 @@ VA(0x005f0020, 0xf5)
 int t_combat_creature::get_morale() const
 {
 	if (is_active(k_spell_sorrow))
-		return -10;
+		return -k_max_morale;
 	if (is_active(k_spell_spiritual_fervor))
-		return 10;
+		return k_max_morale;
 	if (has_ability(k_ability_mechanical) || has_ability(k_ability_undead))
 		return 0;
 
@@ -1752,10 +1755,10 @@ int t_combat_creature::get_morale() const
 		morale += 5;
 	if (is_active(k_spell_despair))
 		morale -= 10;
-	if (morale < -10)
-		morale = -10;
-	if (morale > 10)
-		morale = 10;
+	if (morale < -k_max_morale)
+		morale = -k_max_morale;
+	if (morale > k_max_morale)
+		morale = k_max_morale;
 	return morale;
 }
 
@@ -1892,7 +1895,7 @@ void t_combat_creature::set_spell(t_spell spell, t_combat_action_message const& 
 			power += m_spell_effects[k_spell_life_drain].power;
 		break;
 	case k_spell_mana:
-		m_spell_points += power;
+		increase_spell_points(power);
 		return;
 	case k_spell_misfortune:
 		clear_spell(k_spell_fortune, message);
@@ -2777,6 +2780,16 @@ bool t_combat_creature::check_flinch(t_combat_action_message const& message)
 	return true;
 }
 
+// Up to version 2.2 the bodies that the guardian angel can bring back did not count: with the spell active the number went down
+// again, by the power of the spell or by `count`, whichever is less. This version counts them all, so the angel finds no bodies of
+// creatures that were killed for good.
+//
+// Evidence: the code of July 2002 and of US 2.2 in both callers; its length is that of the 79 bytes the debug build of 2002 has more.
+void t_combat_creature::increase_permanent_death_count(int count)
+{
+	m_permanent_deaths += count;
+}
+
 VA(0x005f3cb0, 0x6c)
 void t_combat_creature::kill(int count)
 {
@@ -2800,16 +2813,16 @@ void t_combat_creature::kill_permanently(int count, t_combat_action_message cons
 		count = m_number;
 	if (m_guardian_robe > 0)
 	{
-		if (!m_robe_blocked_damage)
-		{
-			t_combat_action_message robe_message(*this, k_combat_action_guardian_robe, k_combat_action_message_priority_2);
+		if (m_robe_blocked_damage)
+			return;
 
-			m_guardian_robe--;
-			battlefield.start_animation(*this, k_spell_robe_of_the_guardian, robe_message);
-		}
+		t_combat_action_message robe_message(*this, k_combat_action_guardian_robe, k_combat_action_message_priority_2);
+
+		m_guardian_robe--;
+		battlefield.start_animation(*this, k_spell_robe_of_the_guardian, robe_message);
 		return;
 	}
-	m_permanent_deaths += count;
+	increase_permanent_death_count(count);
 	m_number -= count;
 	battlefield.add_text(*this, format_string("-%i", count), get_message_color(), k_message_icon_killed);
 	// Retail bug: this is what remains, not what was lost; the guardian angel brings back up to that many.
@@ -2982,6 +2995,10 @@ void t_sequence_actions::operator()(t_combat_creature& creature)
 }
 
 // The handler is called at the end of the animation, after the handler that is already there.
+//
+// Evidence: not exact, because one destructor of the parameter `handler` that nothing reaches is missing at the end, as a second exit
+// from the function would leave it; that alone makes it exact with both compilers, but nothing else speaks for it: the debug
+// build of 2002 would be the same with it and without.
 VA(0x005f4660, 0x186)
 void t_combat_creature::append_handler(t_handler_1<t_combat_creature&> handler)
 {
@@ -3573,7 +3590,7 @@ int t_combat_creature::get_depth() const
 	if (size > 4)
 		depth += (4 << 4) - (size << 4);
 	if (m_is_elevated && is_underlay())
-		depth -= 20000;
+		depth -= k_underlay_depth;
 	return depth;
 }
 
@@ -3617,7 +3634,7 @@ void t_combat_creature::set_retaliated(bool retaliated)
 		return;
 	m_has_retaliated = retaliated;
 	if (retaliated)
-		m_retaliation_time = m_battlefield.get_retaliation_time_stamp() - 3000000;
+		m_retaliation_time = m_battlefield.get_retaliation_time_stamp() - k_turn_time;
 }
 
 VA(0x005f6fb0, 0x22)
@@ -3993,6 +4010,12 @@ double t_combat_creature::get_threat_type_weight(bool ranged) const
 	return m_ai_data->threat_type_weights[ranged];
 }
 
+// What a point of damage per creature is worth in one turn, without the reduction by the enemy.
+static double get_basic_damage_multiplier(t_combat_creature const& creature, bool ranged)
+{
+	return creature.get_number() * creature.get_offense(ranged) * (creature.get_attacks(ranged) + 1) * 0.5;
+}
+
 // What it costs the owner if the damage of the creature goes down.
 VA(0x005f83b0, 0x2a0)
 double t_combat_creature::get_damage_decrease_ai_value(double amount, bool ranged) const
@@ -4005,7 +4028,7 @@ double t_combat_creature::get_damage_decrease_ai_value(double amount, bool range
 		return 0.0;
 
 	double damage = (get_damage_low() + get_damage_high()) * 0.5;
-	double factor = (get_attacks(ranged) + 1) * get_offense(ranged) * get_number() * 0.5;
+	double factor = get_basic_damage_multiplier(*this, ranged);
 
 	if (ranged)
 		factor *= get_ai_ranged_reduction();
@@ -4394,6 +4417,7 @@ bool t_combat_creature::read(t_combat_reader& reader)
 	m_added_movement = get<short>(stream);
 	m_artifact_spell_cost = get<short>(stream);
 	::read(stream, m_unused_values, sizeof(m_unused_values));
+	assert(!m_is_blocking);
 	m_block_chance = get<short>(stream);
 	m_default_spell = t_spell(get<short>(stream));
 	m_is_defending = get<unsigned char>(stream) != 0;
@@ -4405,6 +4429,8 @@ bool t_combat_creature::read(t_combat_reader& reader)
 	m_got_good_morale = get<unsigned char>(stream) != 0;
 	m_has_leeched = get<unsigned char>(stream) != 0;
 	m_has_regenerated = get<unsigned char>(stream) != 0;
+	assert(!m_in_water);
+	assert(!m_influence_set);
 	m_last_losses = 0;
 	m_guardian_robe = get<short>(stream);
 	if (version < 2)
@@ -4445,6 +4471,7 @@ bool t_combat_creature::read(t_combat_reader& reader)
 	m_robe_blocked_damage = false;
 	m_is_selected = get<unsigned char>(stream) != 0;
 	m_selection_shadow = reader.read_abstract_object();
+	assert(m_spell_animation == 0);
 	m_speed_bonus = get<short>(stream);
 	m_terrain_bonus = 0;
 	m_waiting = get<unsigned char>(stream) != 0;
@@ -4509,7 +4536,7 @@ bool t_combat_creature::write(t_combat_writer& writer) const
 		return false;
 
 	int  place = m_original_place;
-	bool defender = m_belongs_to_defender;
+	bool defender = belongs_to_defender();
 
 	// A hero without a place in the army is looked for: it can have joined during the combat.
 	if (place < 0 && get_hero() != 0)
@@ -4533,6 +4560,8 @@ bool t_combat_creature::write(t_combat_writer& writer) const
 				break;
 			}
 		}
+		// Evidence: 2002 has an assert here; its condition is our reading (i < 2 would be as long).
+		assert(place >= 0);
 	}
 	put<signed char>(stream, place);
 	if (place < 0)

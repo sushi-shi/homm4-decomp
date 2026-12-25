@@ -1,57 +1,56 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::t_blended_paletted_24_source::blend_pixel(unsigned short, unsigned char, int)	4c44f11e9b97	names2	read beside 2002, nothing lost
--::t_blended_paletted_24_source::get_pixel(unsigned short, unsigned char)	52d2b51f11fb	names2	read beside 2002, nothing lost
--::t_blended_paletted_24_source::t_blended_paletted_24_source(const t_pixel_24 *, int)	65da85a3e716	names2	read beside 2002, nothing lost
--::t_draw_alpha_1::draw(int, unsigned short *, const unsigned char *, int)	6008f526c680	names2	read beside 2002, nothing lost
--::t_draw_alpha_1::t_draw_alpha_1<t_source>(t_source)	a1e70ffce8b6	names2	read beside 2002, nothing lost
--::t_draw_alpha_4::draw(int, unsigned short *, const unsigned char *, int)	dd415e5792d0	names2	read beside 2002, nothing lost
--::t_draw_alpha_4::t_draw_alpha_4<t_source>(t_source, const unsigned char *)	dd3247e7093b	names2	read beside 2002, nothing lost
--::t_paletted_24_source::blend_pixel(unsigned short, unsigned char, int)	55c7cf33433f	names2	read beside 2002, nothing lost
--::t_paletted_24_source::get_pixel(unsigned short, unsigned char)	891686c1e867	names2	read beside 2002, nothing lost
--::t_paletted_24_source::t_paletted_24_source(const t_pixel_24 *)	1e6537f56f96	names2	read beside 2002, nothing lost
--::t_simple_draw::draw(int, unsigned short *, const unsigned char *, int)	2422a73ecb58	names2	read beside 2002, nothing lost
--::t_simple_draw::t_simple_draw<t_source>(t_source)	a3933797bb63	names2	read beside 2002, nothing lost
-draw(t_screen_rect, t_abstract_bitmap<unsigned short> &, t_screen_point, const t_screen_rect &, const t_bitmap_row *, const unsigned char *, const unsigned short *)	a82522d71df2	names2	read beside 2002, nothing lost
-draw(t_screen_rect, t_abstract_bitmap<unsigned short> &, t_screen_point, const t_screen_rect &, const t_bitmap_row *, const unsigned char *, const unsigned short *, const unsigned char *, const unsigned char *)	e3b8c1bba6ed	names2	read beside 2002, nothing lost
-draw(t_screen_rect, t_abstract_bitmap<unsigned short> &, t_screen_point, const t_screen_rect &, const t_bitmap_row *, const unsigned char *, const unsigned short *, const unsigned char *, int)	1251c8e6a4ba	names2	read beside 2002, nothing lost
-draw(t_screen_rect, t_abstract_bitmap<unsigned short> &, t_screen_point, const t_screen_rect &, const t_bitmap_row *, const unsigned char *, const unsigned short *, int)	995408d6e5c5	names2	read beside 2002, nothing lost
-draw(t_screen_rect, t_abstract_bitmap<unsigned short> &, t_screen_point, const t_screen_rect &, const t_bitmap_row *, const unsigned short *)	29b4bf5b4bf2	names2	read beside 2002, nothing lost
-draw(t_screen_rect, t_abstract_bitmap<unsigned short> &, t_screen_point, const t_screen_rect &, const t_bitmap_row *, const unsigned short *, const unsigned char *, const unsigned char *)	41b4e2910428	names2	read beside 2002, nothing lost
-draw(t_screen_rect, t_abstract_bitmap<unsigned short> &, t_screen_point, const t_screen_rect &, const t_bitmap_row *, const unsigned short *, const unsigned char *, int)	697c8f192c26	names2	read beside 2002, nothing lost
-draw(t_screen_rect, t_abstract_bitmap<unsigned short> &, t_screen_point, const t_screen_rect &, const t_bitmap_row *, const unsigned short *, int)	f738a53ca508	names2	read beside 2002, nothing lost
-draw_layer(t_screen_rect, t_abstract_bitmap<unsigned short> &, t_screen_point, const t_screen_rect &, const t_bitmap_row *, const unsigned char *, t_pixel_draw)	759d19d84b75	names2	read beside 2002, nothing lost
-draw_transparent(t_screen_rect, t_abstract_bitmap<unsigned short> &, t_screen_point, const t_screen_rect &, const t_bitmap_row *, const unsigned char *, const unsigned short *)	9a624112e493	names2	read beside 2002, nothing lost
-draw_transparent(t_screen_rect, t_abstract_bitmap<unsigned short> &, t_screen_point, const t_screen_rect &, const t_bitmap_row *, const unsigned char *, const unsigned short *, int)	3bd6a4fa0d30	names2	read beside 2002, nothing lost
-read(std::streambuf &, void *, unsigned long, t_progress_handler *)	d904a3c88bf0	names2	read beside 2002, nothing lost
-t_bitmap_layer::contains(t_screen_point) const	49d402ea71be	names2	read beside 2002, nothing lost
-t_bitmap_layer::get_data_size() const	ebfa27f1c8fb	names2	read beside 2002, nothing lost
-t_bitmap_layer::set_block_alpha()	6638a530d7a2	names2	read beside 2002, nothing lost
-t_bitmap_layer::~t_bitmap_layer()	b4f911769096	names2	read beside 2002, nothing lost
-t_bitmap_layer_16::adjust_brightness(int) const	d04e438491ee	names2	read beside 2002, nothing lost
-t_bitmap_layer_16::adjust_color(int, int, int, int) const	bdd67deb14cf	names2	read beside 2002, nothing lost
-t_bitmap_layer_16::adjust_saturation(int) const	9a56b17e7cdf	names2	read beside 2002, nothing lost
-t_bitmap_layer_16::copy(const t_screen_point &, const std::vector<t_bitmap_line> &) const	7d148429d783	names2	places in the frame, and a variable set to 0, see the comment
-t_bitmap_layer_16::data_contains(int) const	11664b9bcd20	names2	read beside 2002, nothing lost
-t_bitmap_layer_16::draw(t_screen_rect, t_abstract_bitmap<unsigned short> &, t_screen_point) const	d03c4d2aa1b2	names2	read beside 2002, nothing lost
-t_bitmap_layer_16::draw(t_screen_rect, t_abstract_bitmap<unsigned short> &, t_screen_point, int) const	d65f947e66c2	names2	read beside 2002, nothing lost
-t_bitmap_layer_16::t_bitmap_layer_16(const std::string &, const t_screen_rect &, int, const t_bitmap_row *, t_shared_array<unsigned short> &, t_shared_array<unsigned char> &)	ebcc212148fb	names2	read beside 2002, nothing lost
-t_bitmap_layer_24::adjust_brightness(int) const	c1840f43d108	names2	read beside 2002, nothing lost
-t_bitmap_layer_24::adjust_color(int, int, int, int) const	66bf88465c1e	names2	read beside 2002, nothing lost
-t_bitmap_layer_24::adjust_saturation(int) const	6f63c372b5b2	names2	read beside 2002, nothing lost
-t_bitmap_layer_24::copy(const t_screen_point &, const std::vector<t_bitmap_line> &) const	44f218f2509f	names2	read beside 2002, nothing lost
-t_bitmap_layer_24::draw(t_screen_rect, t_abstract_bitmap<unsigned short> &, t_screen_point) const	c39c5fe0b379	names2	read beside 2002, nothing lost
-t_bitmap_layer_24::draw(t_screen_rect, t_abstract_bitmap<unsigned short> &, t_screen_point, int) const	e04ca43e99d5	names2	read beside 2002, nothing lost
-t_bitmap_layer_24::init(const std::string &, const t_screen_rect &, int, const std::vector<t_pixel_24> &, const t_bitmap_row *, const unsigned char *, const unsigned char *)	42fb3f018aac	names2	read beside 2002, nothing lost
-t_bitmap_layer_24::init(const std::string &, const t_screen_rect &, int, const std::vector<t_pixel_24> &, const t_bitmap_row *, t_shared_array<unsigned char> &, t_shared_array<unsigned char> &)	ff13f34c9716	names2	read beside 2002, nothing lost
-t_bitmap_layer_24::read(std::streambuf &, t_progress_handler *)	8e4ddab559c2	names2	read beside 2002, nothing lost
-t_bitmap_layer_24::write(std::streambuf &) const	e553f8bd9a48	names2	read beside 2002, nothing lost
-t_paletted_16_layer::adjust_brightness(int) const	3f0cbad16c35	names2	read beside 2002, nothing lost
-t_paletted_16_layer::adjust_color(int, int, int, int) const	9e48692fc4a9	names2	read beside 2002, nothing lost
-t_paletted_16_layer::adjust_saturation(int) const	fe3468639722	names2	read beside 2002, nothing lost
-t_paletted_16_layer::copy(const t_screen_point &, const std::vector<t_bitmap_line> &) const	feb59994361d	names2	places in the frame, and a variable set to 0, see the comment
-t_paletted_16_layer::draw(t_screen_rect, t_abstract_bitmap<unsigned short> &, t_screen_point) const	3fb202743bf0	names2	read beside 2002, nothing lost
-t_paletted_16_layer::draw(t_screen_rect, t_abstract_bitmap<unsigned short> &, t_screen_point, int) const	02542b320ea7	names2	read beside 2002, nothing lost
-t_paletted_16_layer::t_paletted_16_layer(const std::string &, const t_screen_rect &, int, const std::vector<unsigned short> &, const t_bitmap_row *, t_shared_array<unsigned char> &, t_shared_array<unsigned char> &)	5c77c15902c3	names2	read beside 2002, nothing lost
-t_paletted_16_layer::t_paletted_16_layer(const t_bitmap_layer_24 &)	1a1f80c02a63	names2	read beside 2002, nothing lost
-t_paletted_layer::data_contains(int) const	c75c202eef81	names2	read beside 2002, nothing lost
+name	hash	note
+-::t_blended_paletted_24_source::blend_pixel(unsigned short, unsigned char, int)	4c44f11e9b97	read beside 2002, nothing lost
+-::t_blended_paletted_24_source::get_pixel(unsigned short, unsigned char)	52d2b51f11fb	read beside 2002, nothing lost
+-::t_blended_paletted_24_source::t_blended_paletted_24_source(const t_pixel_24 *, int)	65da85a3e716	read beside 2002, nothing lost
+-::t_draw_alpha_1::draw(int, unsigned short *, const unsigned char *, int)	6008f526c680	read beside 2002, nothing lost
+-::t_draw_alpha_1::t_draw_alpha_1<t_source>(t_source)	a1e70ffce8b6	read beside 2002, nothing lost
+-::t_draw_alpha_4::draw(int, unsigned short *, const unsigned char *, int)	dd415e5792d0	read beside 2002, nothing lost
+-::t_draw_alpha_4::t_draw_alpha_4<t_source>(t_source, const unsigned char *)	dd3247e7093b	read beside 2002, nothing lost
+-::t_paletted_24_source::blend_pixel(unsigned short, unsigned char, int)	55c7cf33433f	read beside 2002, nothing lost
+-::t_paletted_24_source::get_pixel(unsigned short, unsigned char)	891686c1e867	read beside 2002, nothing lost
+-::t_paletted_24_source::t_paletted_24_source(const t_pixel_24 *)	1e6537f56f96	read beside 2002, nothing lost
+-::t_simple_draw::draw(int, unsigned short *, const unsigned char *, int)	2422a73ecb58	read beside 2002, nothing lost
+-::t_simple_draw::t_simple_draw<t_source>(t_source)	a3933797bb63	read beside 2002, nothing lost
+draw(t_screen_rect, t_abstract_bitmap<unsigned short> &, t_screen_point, const t_screen_rect &, const t_bitmap_row *, const unsigned char *, const unsigned short *)	a82522d71df2	read beside 2002, nothing lost
+draw(t_screen_rect, t_abstract_bitmap<unsigned short> &, t_screen_point, const t_screen_rect &, const t_bitmap_row *, const unsigned char *, const unsigned short *, const unsigned char *, int)	1251c8e6a4ba	read beside 2002, nothing lost
+draw(t_screen_rect, t_abstract_bitmap<unsigned short> &, t_screen_point, const t_screen_rect &, const t_bitmap_row *, const unsigned char *, const unsigned short *, int)	995408d6e5c5	read beside 2002, nothing lost
+draw(t_screen_rect, t_abstract_bitmap<unsigned short> &, t_screen_point, const t_screen_rect &, const t_bitmap_row *, const unsigned short *)	29b4bf5b4bf2	read beside 2002, nothing lost
+draw(t_screen_rect, t_abstract_bitmap<unsigned short> &, t_screen_point, const t_screen_rect &, const t_bitmap_row *, const unsigned short *, const unsigned char *, const unsigned char *)	41b4e2910428	read beside 2002, nothing lost
+draw(t_screen_rect, t_abstract_bitmap<unsigned short> &, t_screen_point, const t_screen_rect &, const t_bitmap_row *, const unsigned short *, const unsigned char *, int)	697c8f192c26	read beside 2002, nothing lost
+draw(t_screen_rect, t_abstract_bitmap<unsigned short> &, t_screen_point, const t_screen_rect &, const t_bitmap_row *, const unsigned short *, int)	f738a53ca508	read beside 2002, nothing lost
+draw_layer(t_screen_rect, t_abstract_bitmap<unsigned short> &, t_screen_point, const t_screen_rect &, const t_bitmap_row *, const unsigned char *, t_pixel_draw)	759d19d84b75	read beside 2002, nothing lost
+draw_transparent(t_screen_rect, t_abstract_bitmap<unsigned short> &, t_screen_point, const t_screen_rect &, const t_bitmap_row *, const unsigned char *, const unsigned short *)	9a624112e493	read beside 2002, nothing lost
+draw_transparent(t_screen_rect, t_abstract_bitmap<unsigned short> &, t_screen_point, const t_screen_rect &, const t_bitmap_row *, const unsigned char *, const unsigned short *, int)	3bd6a4fa0d30	read beside 2002, nothing lost
+read(std::streambuf &, void *, unsigned long, t_progress_handler *)	d904a3c88bf0	read beside 2002, nothing lost
+t_bitmap_layer::contains(t_screen_point) const	49d402ea71be	read beside 2002, nothing lost
+t_bitmap_layer::get_data_size() const	ebfa27f1c8fb	read beside 2002, nothing lost
+t_bitmap_layer::set_block_alpha()	6638a530d7a2	read beside 2002, nothing lost
+t_bitmap_layer::~t_bitmap_layer()	b4f911769096	read beside 2002, nothing lost
+t_bitmap_layer_16::adjust_brightness(int) const	d04e438491ee	read beside 2002, nothing lost
+t_bitmap_layer_16::adjust_color(int, int, int, int) const	bdd67deb14cf	read beside 2002, nothing lost
+t_bitmap_layer_16::adjust_saturation(int) const	9a56b17e7cdf	read beside 2002, nothing lost
+t_bitmap_layer_16::copy(const t_screen_point &, const std::vector<t_bitmap_line> &) const	7d148429d783	places in the frame, and a variable set to 0, see the comment
+t_bitmap_layer_16::data_contains(int) const	11664b9bcd20	read beside 2002, nothing lost
+t_bitmap_layer_16::draw(t_screen_rect, t_abstract_bitmap<unsigned short> &, t_screen_point) const	d03c4d2aa1b2	read beside 2002, nothing lost
+t_bitmap_layer_16::draw(t_screen_rect, t_abstract_bitmap<unsigned short> &, t_screen_point, int) const	d65f947e66c2	read beside 2002, nothing lost
+t_bitmap_layer_16::t_bitmap_layer_16(const std::string &, const t_screen_rect &, int, const t_bitmap_row *, t_shared_array<unsigned short> &, t_shared_array<unsigned char> &)	ebcc212148fb	read beside 2002, nothing lost
+t_bitmap_layer_24::adjust_brightness(int) const	c1840f43d108	read beside 2002, nothing lost
+t_bitmap_layer_24::adjust_color(int, int, int, int) const	66bf88465c1e	read beside 2002, nothing lost
+t_bitmap_layer_24::adjust_saturation(int) const	6f63c372b5b2	read beside 2002, nothing lost
+t_bitmap_layer_24::copy(const t_screen_point &, const std::vector<t_bitmap_line> &) const	44f218f2509f	read beside 2002, nothing lost
+t_bitmap_layer_24::draw(t_screen_rect, t_abstract_bitmap<unsigned short> &, t_screen_point) const	c39c5fe0b379	read beside 2002, nothing lost
+t_bitmap_layer_24::draw(t_screen_rect, t_abstract_bitmap<unsigned short> &, t_screen_point, int) const	e04ca43e99d5	read beside 2002, nothing lost
+t_bitmap_layer_24::init(const std::string &, const t_screen_rect &, int, const std::vector<t_pixel_24> &, const t_bitmap_row *, const unsigned char *, const unsigned char *)	42fb3f018aac	read beside 2002, nothing lost
+t_bitmap_layer_24::init(const std::string &, const t_screen_rect &, int, const std::vector<t_pixel_24> &, const t_bitmap_row *, t_shared_array<unsigned char> &, t_shared_array<unsigned char> &)	ff13f34c9716	read beside 2002, nothing lost
+t_bitmap_layer_24::read(std::streambuf &, t_progress_handler *)	8e4ddab559c2	read beside 2002, nothing lost
+t_bitmap_layer_24::write(std::streambuf &) const	e553f8bd9a48	read beside 2002, nothing lost
+t_paletted_16_layer::adjust_brightness(int) const	3f0cbad16c35	read beside 2002, nothing lost
+t_paletted_16_layer::adjust_color(int, int, int, int) const	9e48692fc4a9	read beside 2002, nothing lost
+t_paletted_16_layer::adjust_saturation(int) const	fe3468639722	read beside 2002, nothing lost
+t_paletted_16_layer::copy(const t_screen_point &, const std::vector<t_bitmap_line> &) const	feb59994361d	places in the frame, and a variable set to 0, see the comment
+t_paletted_16_layer::draw(t_screen_rect, t_abstract_bitmap<unsigned short> &, t_screen_point) const	3fb202743bf0	read beside 2002, nothing lost
+t_paletted_16_layer::draw(t_screen_rect, t_abstract_bitmap<unsigned short> &, t_screen_point, int) const	02542b320ea7	read beside 2002, nothing lost
+t_paletted_16_layer::t_paletted_16_layer(const std::string &, const t_screen_rect &, int, const std::vector<unsigned short> &, const t_bitmap_row *, t_shared_array<unsigned char> &, t_shared_array<unsigned char> &)	5c77c15902c3	read beside 2002, nothing lost
+t_paletted_16_layer::t_paletted_16_layer(const t_bitmap_layer_24 &)	1a1f80c02a63	read beside 2002, nothing lost
+t_paletted_layer::data_contains(int) const	c75c202eef81	read beside 2002, nothing lost

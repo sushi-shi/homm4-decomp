@@ -1,8 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_dialog_campaign_score::close_click(t_button *)	0472821f94b8	h4-spells	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
-t_dialog_campaign_score::create_buttons()	ce8980979d32	h4-spells	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
-t_dialog_campaign_score::create_title()	727ac1f8d292	h4-spells	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
-t_dialog_campaign_score::gather_data(const t_adventure_map *)	9f9a2c667370	h4-spells	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
-t_dialog_campaign_score::scroll(t_scrollbar *, int)	ae438f3b40f0	h4-spells	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
-t_dialog_campaign_score::t_dialog_campaign_score(t_adventure_map *, const std::string &, t_window *)	ce94866c79d0	h4-spells	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
+name	hash	note
+t_dialog_campaign_score::create_buttons()	ce8980979d32	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
+t_dialog_campaign_score::create_title()	727ac1f8d292	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
+t_dialog_campaign_score::scroll(t_scrollbar *, int)	ae438f3b40f0	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
+t_dialog_campaign_score::t_dialog_campaign_score(t_adventure_map *, const std::string &, t_window *)	ce94866c79d0	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact

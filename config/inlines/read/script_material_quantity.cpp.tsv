@@ -1,10 +1,10 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_script_material_quantity::evaluate(const t_expression_context_army &) const	8c9ede4e91ce	h4-combatwin	no difference to 2002
-t_script_material_quantity::evaluate(const t_expression_context_global &) const	a00a0350adb3	h4-combatwin	no difference to 2002
-t_script_material_quantity::evaluate(const t_expression_context_hero &) const	d1ddd29a5f5c	h4-combatwin	no difference to 2002
-t_script_material_quantity::evaluate(const t_expression_context_object &) const	2e8edce1ffa3	h4-combatwin	no difference to 2002
-t_script_material_quantity::evaluate(const t_expression_context_town &) const	defb7004c94f	h4-combatwin	no difference to 2002
-t_script_material_quantity::read(std::streambuf &, int)	095fd1d5f2c1	h4-combatwin	no difference to 2002
-t_script_material_quantity::read_from_map(std::streambuf &, int)	e110fb0b497a	h4-combatwin	no difference to 2002
-t_script_material_quantity::write(std::streambuf &) const	7f247602252a	h4-combatwin	no difference to 2002
+name	hash	note
+t_script_material_quantity::evaluate(const t_expression_context_army &) const	8c9ede4e91ce	no difference to 2002
+t_script_material_quantity::evaluate(const t_expression_context_global &) const	a00a0350adb3	no difference to 2002
+t_script_material_quantity::evaluate(const t_expression_context_hero &) const	d1ddd29a5f5c	no difference to 2002
+t_script_material_quantity::evaluate(const t_expression_context_object &) const	2e8edce1ffa3	no difference to 2002
+t_script_material_quantity::evaluate(const t_expression_context_town &) const	defb7004c94f	no difference to 2002
+t_script_material_quantity::read(std::streambuf &, int)	095fd1d5f2c1	no difference to 2002
+t_script_material_quantity::read_from_map(std::streambuf &, int)	e110fb0b497a	no difference to 2002
+t_script_material_quantity::write(std::streambuf &) const	7f247602252a	no difference to 2002

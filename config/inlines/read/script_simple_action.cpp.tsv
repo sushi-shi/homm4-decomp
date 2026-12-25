@@ -1,15 +1,15 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_script_remove::execute(const t_script_context_army &, t_counted_ptr<t_script_action_execution_context> &) const	e63270e98148	h4-combatwin	read beside 2002, no difference
-t_script_remove::execute(const t_script_context_global &, t_counted_ptr<t_script_action_execution_context> &) const	e63270e98148	h4-combatwin	read beside 2002, no difference
-t_script_remove::execute(const t_script_context_hero &, t_counted_ptr<t_script_action_execution_context> &) const	e63270e98148	h4-combatwin	read beside 2002, no difference
-t_script_remove::execute(const t_script_context_object &, t_counted_ptr<t_script_action_execution_context> &) const	e63270e98148	h4-combatwin	read beside 2002, no difference
-t_script_remove::execute(const t_script_context_town &, t_counted_ptr<t_script_action_execution_context> &) const	e63270e98148	h4-combatwin	read beside 2002, no difference
-t_script_remove_this_adv_object::execute(const t_script_context_army &, t_counted_ptr<t_script_action_execution_context> &) const	78989d68c4d1	h4-combatwin	read beside 2002, no difference
-t_script_remove_this_adv_object::execute(const t_script_context_global &, t_counted_ptr<t_script_action_execution_context> &) const	b4f911769096	h4-combatwin	read beside 2002, no difference
-t_script_remove_this_adv_object::execute(const t_script_context_hero &, t_counted_ptr<t_script_action_execution_context> &) const	b4f911769096	h4-combatwin	read beside 2002, no difference
-t_script_remove_this_adv_object::execute(const t_script_context_object &, t_counted_ptr<t_script_action_execution_context> &) const	b4f911769096	h4-combatwin	read beside 2002, no difference
-t_script_remove_this_adv_object::execute(const t_script_context_town &, t_counted_ptr<t_script_action_execution_context> &) const	b4f911769096	h4-combatwin	read beside 2002, no difference
-t_script_simple_action::read(std::streambuf &, int)	11664b9bcd20	h4-combatwin	read beside 2002, no difference
-t_script_simple_action::read_from_map(std::streambuf &, int)	11664b9bcd20	h4-combatwin	read beside 2002, no difference
-t_script_simple_action::write(std::streambuf &) const	2497c244a249	h4-combatwin	read beside 2002, no difference
+name	hash	note
+t_script_remove::execute(const t_script_context_army &, t_counted_ptr<t_script_action_execution_context> &) const	e63270e98148	read beside 2002, no difference
+t_script_remove::execute(const t_script_context_global &, t_counted_ptr<t_script_action_execution_context> &) const	e63270e98148	read beside 2002, no difference
+t_script_remove::execute(const t_script_context_hero &, t_counted_ptr<t_script_action_execution_context> &) const	e63270e98148	read beside 2002, no difference
+t_script_remove::execute(const t_script_context_object &, t_counted_ptr<t_script_action_execution_context> &) const	e63270e98148	read beside 2002, no difference
+t_script_remove::execute(const t_script_context_town &, t_counted_ptr<t_script_action_execution_context> &) const	e63270e98148	read beside 2002, no difference
+t_script_remove_this_adv_object::execute(const t_script_context_army &, t_counted_ptr<t_script_action_execution_context> &) const	78989d68c4d1	read beside 2002, no difference
+t_script_remove_this_adv_object::execute(const t_script_context_global &, t_counted_ptr<t_script_action_execution_context> &) const	b4f911769096	read beside 2002, no difference
+t_script_remove_this_adv_object::execute(const t_script_context_hero &, t_counted_ptr<t_script_action_execution_context> &) const	b4f911769096	read beside 2002, no difference
+t_script_remove_this_adv_object::execute(const t_script_context_object &, t_counted_ptr<t_script_action_execution_context> &) const	b4f911769096	read beside 2002, no difference
+t_script_remove_this_adv_object::execute(const t_script_context_town &, t_counted_ptr<t_script_action_execution_context> &) const	b4f911769096	read beside 2002, no difference
+t_script_simple_action::read(std::streambuf &, int)	11664b9bcd20	read beside 2002, no difference
+t_script_simple_action::read_from_map(std::streambuf &, int)	11664b9bcd20	read beside 2002, no difference
+t_script_simple_action::write(std::streambuf &) const	2497c244a249	read beside 2002, no difference

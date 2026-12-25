@@ -1,4 +1,4 @@
-// The part of SmartHeap 5, the memory manager that the game is linked with, that the game calls itself.
+// The part of SmartHeap 6.01, the memory manager that the game is linked with, that the game calls itself.
 #ifndef SMRTHEAP_H
 #define SMRTHEAP_H
 

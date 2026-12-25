@@ -1,9 +1,9 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_managed_sound::get_former_volume() const	be891e0d3ce8	h4-combatwin	update_active_sounds: continue after erase; end of the loop in handle_adventure_sound_minimization 8 bytes longer in 2002, undecided
-t_managed_sound::get_owner() const	ba5e601a5a0a	h4-combatwin	update_active_sounds: continue after erase; end of the loop in handle_adventure_sound_minimization 8 bytes longer in 2002, undecided
-t_managed_sound::get_position() const	472d85175f51	h4-combatwin	update_active_sounds: continue after erase; end of the loop in handle_adventure_sound_minimization 8 bytes longer in 2002, undecided
-t_managed_sound::get_sound_ptr()	5842a0b1f271	h4-combatwin	update_active_sounds: continue after erase; end of the loop in handle_adventure_sound_minimization 8 bytes longer in 2002, undecided
-t_managed_sound::set_former_volume(int)	966b6e197d34	h4-combatwin	update_active_sounds: continue after erase; end of the loop in handle_adventure_sound_minimization 8 bytes longer in 2002, undecided
-t_managed_sound::set_position(const t_level_map_point_2d &)	71d0b61761eb	h4-combatwin	update_active_sounds: continue after erase; end of the loop in handle_adventure_sound_minimization 8 bytes longer in 2002, undecided
-t_managed_sound::t_managed_sound(const t_adventure_object &, const t_level_map_point_2d &, t_counted_ptr<t_playing_sound>)	043ac7a47050	h4-combatwin	update_active_sounds: continue after erase; end of the loop in handle_adventure_sound_minimization 8 bytes longer in 2002, undecided
+name	hash	note
+t_managed_sound::get_former_volume() const	be891e0d3ce8	update_active_sounds: continue after erase; end of the loop in handle_adventure_sound_minimization 8 bytes longer in 2002, undecided
+t_managed_sound::get_owner() const	ba5e601a5a0a	update_active_sounds: continue after erase; end of the loop in handle_adventure_sound_minimization 8 bytes longer in 2002, undecided
+t_managed_sound::get_position() const	472d85175f51	update_active_sounds: continue after erase; end of the loop in handle_adventure_sound_minimization 8 bytes longer in 2002, undecided
+t_managed_sound::get_sound_ptr()	5842a0b1f271	update_active_sounds: continue after erase; end of the loop in handle_adventure_sound_minimization 8 bytes longer in 2002, undecided
+t_managed_sound::set_former_volume(int)	966b6e197d34	update_active_sounds: continue after erase; end of the loop in handle_adventure_sound_minimization 8 bytes longer in 2002, undecided
+t_managed_sound::set_position(const t_level_map_point_2d &)	71d0b61761eb	update_active_sounds: continue after erase; end of the loop in handle_adventure_sound_minimization 8 bytes longer in 2002, undecided
+t_managed_sound::t_managed_sound(const t_adventure_object &, const t_level_map_point_2d &, t_counted_ptr<t_playing_sound>)	043ac7a47050	update_active_sounds: continue after erase; end of the loop in handle_adventure_sound_minimization 8 bytes longer in 2002, undecided

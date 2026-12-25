@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_artifact_icon::create_image()	03250a0facd2	codecs2	equal to 2002
-t_artifact_icon::set_artifact(const t_artifact &)	5e800e825b3f	codecs2	equal to 2002
-t_artifact_icon::t_artifact_icon(const t_artifact &, const t_screen_point &, t_window *)	9c2eb2da5bc7	codecs2	all calls equal; -9 at places of the frame, where the t_artifact lies
-t_artifact_icon::t_artifact_icon(const t_screen_point &, t_window *)	3137981019eb	codecs2	all calls equal; -9 at places of the frame, where the t_artifact lies
+name	hash	note
+t_artifact_icon::create_image()	03250a0facd2	equal to 2002
+t_artifact_icon::set_artifact(const t_artifact &)	5e800e825b3f	equal to 2002
+t_artifact_icon::t_artifact_icon(const t_artifact &, const t_screen_point &, t_window *)	9c2eb2da5bc7	all calls equal; -9 at places of the frame, where the t_artifact lies
+t_artifact_icon::t_artifact_icon(const t_screen_point &, t_window *)	3137981019eb	all calls equal; -9 at places of the frame, where the t_artifact lies

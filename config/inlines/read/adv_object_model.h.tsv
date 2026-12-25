@@ -1,13 +1,13 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-read(std::streambuf &, t_adv_object_model_24 &)	fa0b889baf13	h4-inline	read beside 2002, nothing lost
-t_adv_object_model_base::get_image() const	a12bb6ec436a	h4-inline	read beside 2002, nothing lost
-t_adv_object_model_base::set_image(t_shared_ptr<t_image>)	42a608fe1f74	h4-inline	read beside 2002, nothing lost
-t_adv_object_model_base::t_adv_object_model_base<t_image>()	b4f911769096	h4-inline	read beside 2002, nothing lost
-t_adv_object_model_base::t_adv_object_model_base<t_image>(t_shared_ptr<t_image>, const t_adv_object_model_base_base &)	42a608fe1f74	h4-inline	read beside 2002, nothing lost
-t_adv_object_model_base_base::get_flag_offset() const	db352aadcc42	h4-inline	read beside 2002, nothing lost
-t_adv_object_model_base_base::get_frames_per_second() const	998e28aac82d	h4-inline	read beside 2002, nothing lost
-t_adv_object_model_base_base::get_qualified_type() const	03873667f944	h4-inline	read beside 2002, nothing lost
-t_adv_object_model_base_base::has_flag() const	35e16b5557ba	h4-inline	read beside 2002, nothing lost
-t_adv_object_model_base_base::t_adv_object_model_base_base()	c414737885c9	h4-inline	read beside 2002, nothing lost
-t_adv_object_model_base_base::~t_adv_object_model_base_base()	b4f911769096	h4-inline	read beside 2002, nothing lost
+name	hash	note
+read(std::streambuf &, t_adv_object_model_24 &)	fa0b889baf13	read beside 2002, nothing lost
+t_adv_object_model_base::get_image() const	a12bb6ec436a	read beside 2002, nothing lost
+t_adv_object_model_base::set_image(t_shared_ptr<t_image>)	42a608fe1f74	read beside 2002, nothing lost
+t_adv_object_model_base::t_adv_object_model_base<t_image>()	b4f911769096	read beside 2002, nothing lost
+t_adv_object_model_base::t_adv_object_model_base<t_image>(t_shared_ptr<t_image>, const t_adv_object_model_base_base &)	42a608fe1f74	read beside 2002, nothing lost
+t_adv_object_model_base_base::get_flag_offset() const	db352aadcc42	read beside 2002, nothing lost
+t_adv_object_model_base_base::get_frames_per_second() const	998e28aac82d	read beside 2002, nothing lost
+t_adv_object_model_base_base::get_qualified_type() const	03873667f944	read beside 2002, nothing lost
+t_adv_object_model_base_base::has_flag() const	35e16b5557ba	read beside 2002, nothing lost
+t_adv_object_model_base_base::t_adv_object_model_base_base()	c414737885c9	read beside 2002, nothing lost
+t_adv_object_model_base_base::~t_adv_object_model_base_base()	b4f911769096	read beside 2002, nothing lost

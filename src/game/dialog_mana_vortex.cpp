@@ -13,7 +13,7 @@
 #include "hero.h"
 #include "interface_help.h"
 #include "key_event.h"
-#include "keyword_replacer.h"
+#include "replace_keywords.h"
 #include "standard_fonts.h"
 #include "text_window.h"
 

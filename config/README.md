@@ -12,11 +12,15 @@ Facts, each stored once. `build/` is made from them and from the source.
 | `symbols/units.tsv` | the debug map's objects in link order | `homm4 import-symbols` |
 | `symbols/shapes.tsv` | sizes of the debug build's functions and the offsets of their calls: `unit kind size name calls` | `homm4 import-symbols` |
 | `symbols/variables.tsv` | the debug build's variables, and the conditions of the asserts in its headers: `unit kind size name` | `homm4 import-symbols` |
+| `symbols/places.tsv` | the place of each variable of the debug build: `unit section at size name` | `homm4 import-symbols` |
 | `inlines/game.tsv` | the inline functions, helpers and short functions of the source and of the map of 2002, with their bodies | `homm4 inlines --write` |
 | `inlines/ORIGIN.tsv` | the inline functions and macros of a library, in the same columns | hand or a script |
-| `inlines/read/FILE.tsv` | functions that somebody has read beside them: `name hash by note` | `homm4 sema inlines --read` |
+| `inlines/constants/ORIGIN.tsv` | the named numbers of a library: `name value home` | a script |
+| `inlines/lost.tsv` | what became of the inline functions that the debug build of 2002 has first in a unit and ours lacked: `unit function state note` | hand |
+| `inlines/read/FILE.tsv` | functions that somebody has read beside them: `name hash note` | `homm4 sema inlines --read` |
 | `reviews/absent.tsv` | ordinary and static functions of the debug build of 2002 that our source lacks: `unit name verdict ours reason` | hand |
 | `reviews/debt.tsv` | places that `homm4 debt` finds and that stay, with the reason: `kind file text reason` | hand |
+| `reviews/debug_map.tsv` | what Complete does otherwise than the debug build, with the reason: `cause unit name reason` | hand |
 | `retail/post-link-edits.tsv` | bytes that changed after linking: GOG's patches in the code and the header, SafeDisc's decoys | hand |
 | `retail/functions.tsv` | start and size of every function | `homm4 census --write` |
 | `retail/relocs.tsv` | every absolute address in `.text` | `homm4 census --write` |
@@ -27,6 +31,7 @@ Facts, each stored once. `build/` is made from them and from the source.
 | `retail/folds.tsv` | further names of functions that the linker folded, with the reason | hand |
 | `retail/vendor-imports.tsv` | what the DLLs of DirectX 8, Bink and Miles supply: `dll name hint symbol compiler form` | hand, from the import table |
 | `retail/stand-ins.tsv` | ranges of the executable that stand for vendor libraries we do not have | hand |
+| `retail/second-pairs.tsv` | functions of the Chinese edition whose pair the two programs do not tell by themselves: `rva there what` | hand |
 | `retail/source-times.tsv` | compile times of the units with an unnamed namespace | hand, from RTTI names |
 | `vc6/builds.toml` | the compiler's DLLs that `homm4 vc6` knows, by hash | hand |
 | `vc6/names.tsv` | names of places in these DLLs, with the address in one build | hand |
@@ -37,7 +42,7 @@ Tables use RVAs. `VA()` and `DATA()` in the source use virtual addresses, which 
 ## A new import of names
 
 ```sh
-homm4 import-symbols /home/sheep/src/homm4-symbols --commit origin/master
+homm4 import-symbols ../homm4-symbols --commit origin/master
 homm4 link-order --write
 homm4 build
 ```

@@ -68,7 +68,8 @@ protected:
 	std::vector<t_counted_ptr<t_ownable_continuous_event> >  m_continuous_events;
 	std::vector<t_counted_ptr<t_ownable_timed_event> >       m_timed_events;
 	std::vector<t_counted_ptr<t_ownable_triggerable_event> > m_triggerable_events;
-	t_bool_array                                             m_visited; // by the players, who then know the creatures
+	// The players who know the creatures: after a visit, or a right click with enough scouting.
+	t_bool_array                                             m_visited;
 };
 
 #endif

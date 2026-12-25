@@ -158,6 +158,7 @@ t_adv_pathfinder::t_adv_pathfinder(std::string const& model_name)
 {
 }
 
+// Only a human player's army gets the 200 points of movement: show_dialog adds them.
 VA(0x00448ea0, 0xe0)
 void t_adv_pathfinder::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                         t_adventure_frame* frame)

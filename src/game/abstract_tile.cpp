@@ -13,7 +13,7 @@
 
 namespace
 {
-	// How many bits the state of a tile for one player has: a t_tile_visibility, or for a visible tile also the
+	// How many bits the state of a tile for one team has: a t_tile_visibility, or for a visible tile also the
 	// mastery of the best scout who sees it.
 	int const           k_visibility_bits = 3;
 	unsigned long const k_visibility_mask = 7;
@@ -74,7 +74,7 @@ namespace
 	}
 }
 
-// Without a player: the state behind those of the players.
+// Without a team: the state behind those of the teams.
 VA(0x00413640, 0x2b)
 t_skill_mastery t_abstract_tile::get_anti_stealth(int team_num) const
 {

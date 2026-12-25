@@ -410,7 +410,7 @@ bool read(std::streambuf& stream, t_saved_game_header& header, t_progress_handle
 		header.turn_duration = 0;
 	}
 	else
-		header.turn_duration = get<long>(stream);
+		header.turn_duration = get<unsigned long>(stream);
 	if (header.version < 33)
 		header.guards_can_move = true;
 	else
@@ -479,7 +479,7 @@ bool write(std::streambuf& stream, t_saved_game_header const& header)
 	if (!header.campaign.write(stream))
 		return false;
 	put<unsigned short>(stream, header.scenario_number);
-	put<char>(stream, header.is_multi_scenario);
+	put<unsigned char>(stream, header.is_multi_scenario);
 	write_string16(stream, header.map_name);
 	put<unsigned short>(stream, header.size);
 	put<unsigned char>(stream, header.level_count);
@@ -487,8 +487,8 @@ bool write(std::streambuf& stream, t_saved_game_header const& header)
 	put<unsigned char>(stream, header.map_difficulty);
 	write_string16(stream, header.description);
 	put<unsigned char>(stream, header.difficulty);
-	put<long>(stream, header.turn_duration);
-	put<char>(stream, header.guards_can_move);
+	put<unsigned long>(stream, header.turn_duration);
+	put<unsigned char>(stream, header.guards_can_move);
 	put(stream, header.is_network_game);
 	put<int>(stream, k_max_players);
 	for (color = k_player_red; color < k_max_players; enum_incr(color))

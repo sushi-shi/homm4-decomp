@@ -1,13 +1,17 @@
 // The part of the screen that a window paints itself on.
+//
+// Evidence: battlefield_window has the members of t_abstract_bitmap for 16 bits, with the
+// constructor that only t_dib_section asks for, in front of those of its own first class. So this
+// header brings the whole t_dib_section, and battlefield_window.h includes it.
 #ifndef PAINT_SURFACE_H
 #define PAINT_SURFACE_H
 
 #include "abstract_bitmap.h"
+#include "dib_section.h"
 #include "screen_point.h"
 #include "screen_rect.h"
 
 struct IDirectDrawSurface7;
-template <class t_pixel> class t_dib_section;
 template <class t_type> class t_shared_ptr;
 
 class t_paint_surface

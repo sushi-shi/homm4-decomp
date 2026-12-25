@@ -283,9 +283,9 @@ void t_dialog_garrison::check_drag_drop(t_creature_array_window::t_drag_drop_val
 VA(0x006b8770, 0xb3)
 void t_dialog_garrison::check_split(t_creature_array_window::t_split_min_max_data& data)
 {
-	if (data.source == m_garrison.get() && !m_garrison->can_remove_garrison())
+	if (data.source == m_garrison && !m_garrison->can_remove_garrison())
 		*data.source_minimum = maximum(1, (*data.source)[data.source_slot].get_number());
-	if (data.dest == m_garrison.get() && !m_garrison->can_remove_garrison())
+	if (data.dest == m_garrison && !m_garrison->can_remove_garrison())
 		*data.dest_minimum = maximum(1, (*data.dest)[data.dest_slot].get_number());
 }
 

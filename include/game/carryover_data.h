@@ -70,6 +70,7 @@ public:
 		assert(scenario_num >= 0 && scenario_num < m_scenario_scores.size());
 		return m_scenario_scores[scenario_num];
 	}
+	// Dead in retail (never called): only asserts ask.
 	int get_scenario_score_count() const
 	{
 		return m_scenario_scores.size();

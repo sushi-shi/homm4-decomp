@@ -351,9 +351,9 @@ bool t_combat_actor::read(t_combat_reader& reader)
 	if (!read_data(stream, reader.get_version()))
 		return false;
 	m_brightness = get<unsigned short>(stream);
-	m_current_action = t_combat_actor_action_id(get<char>(stream));
-	m_current_direction = t_direction(get<char>(stream));
-	m_current_frame = get<char>(stream);
+	m_current_action = t_combat_actor_action_id(get<signed char>(stream));
+	m_current_direction = t_direction(get<signed char>(stream));
+	m_current_frame = get<signed char>(stream);
 	m_adjusted_frame.reset();
 	m_hue_delta = get<short>(stream);
 	m_hue = get<short>(stream);
@@ -371,9 +371,9 @@ bool t_combat_actor::write(t_combat_writer& writer) const
 	if (!write_data(stream))
 		return false;
 	put<unsigned short>(stream, m_brightness);
-	put<char>(stream, m_current_action);
-	put<char>(stream, m_current_direction);
-	put<char>(stream, m_current_frame);
+	put<signed char>(stream, m_current_action);
+	put<signed char>(stream, m_current_direction);
+	put<signed char>(stream, m_current_frame);
 	put<short>(stream, m_hue_delta);
 	put<short>(stream, m_hue);
 	put<short>(stream, m_saturation);

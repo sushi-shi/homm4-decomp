@@ -73,7 +73,7 @@ bool t_saved_combat::read(std::streambuf& stream, t_adventure_map* map)
 
 	t_counted_ptr<t_combat_context> context;
 
-	switch (get<char>(stream))
+	switch (get<signed char>(stream))
 	{
 		case k_combat_context_adv_object:
 			context = new t_combat_context_adv_object;
@@ -124,7 +124,7 @@ VA(0x0080dea0, 0xf2)
 bool t_saved_combat::write(std::streambuf& stream) const
 {
 	put<unsigned short>(stream, 2);
-	put<char>(stream, m_context->get_type());
+	put<unsigned char>(stream, m_context->get_type());
 	if (!m_context->write(stream))
 		return false;
 	if (!m_terrain_map->write(stream))

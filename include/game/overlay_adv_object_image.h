@@ -73,15 +73,9 @@ template <class t_base, class t_image> class t_overlay_adv_object_subimage_base 
 public:
 	t_overlay_adv_object_subimage_base(t_image const& image, int column);
 
-	int get_column() const
-	{
-		return m_column;
-	}
-	virtual int    get_depth_offset() const;
-	t_image const& get_image() const
-	{
-		return *m_image;
-	}
+	int                   get_column() const;
+	virtual int           get_depth_offset() const;
+	t_image const&        get_image() const;
 	virtual t_screen_rect get_rect() const;
 	virtual t_screen_rect get_rect(int frame_num) const;
 	virtual bool          is_underlay() const;
@@ -98,9 +92,21 @@ t_overlay_adv_object_subimage_base<t_base, t_image>::t_overlay_adv_object_subima
 }
 
 template <class t_base, class t_image>
+int t_overlay_adv_object_subimage_base<t_base, t_image>::get_column() const
+{
+	return m_column;
+}
+
+template <class t_base, class t_image>
 int t_overlay_adv_object_subimage_base<t_base, t_image>::get_depth_offset() const
 {
 	return m_image->get_column_depth_offset(m_column);
+}
+
+template <class t_base, class t_image>
+t_image const& t_overlay_adv_object_subimage_base<t_base, t_image>::get_image() const
+{
+	return *m_image;
 }
 
 template <class t_base, class t_image>

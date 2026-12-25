@@ -23,7 +23,7 @@ void t_spell_actor_animation::on_idle()
 	frame++;
 	if (frame >= m_actor.get_frame_count())
 	{
-		t_counted_ptr<t_spell_actor_animation> self(this);
+		t_counted_ptr<t_counted_idle_processor> self(this);
 
 		animation_ended();
 		suspend_idle_processing();

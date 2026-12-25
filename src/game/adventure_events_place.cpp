@@ -42,7 +42,7 @@ VA(0x0049b910, 0x7a)
 bool t_adventure_event_place::read(std::streambuf& stream, int version)
 {
 	m_object->clear_buffer();
-	int size = get<int>(stream);
+	int size = get<unsigned long>(stream);
 
 	if (size != 0)
 		m_object->read(stream);
@@ -54,10 +54,10 @@ bool t_adventure_event_place::write(std::streambuf& stream)
 {
 	if (m_object.get() != 0)
 	{
-		put<int>(stream, 1);
+		put<unsigned long>(stream, 1);
 		m_object->write(stream);
 	}
 	else
-		put<int>(stream, 0);
+		put<unsigned long>(stream, 0);
 	return t_adventure_event_base::write(stream);
 }

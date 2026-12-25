@@ -123,6 +123,7 @@ int t_scaled_adventure_map_drawer::get_view_level() const
 	return m_impl->map_renderer.get_view_level();
 }
 
+// Dead in retail (never called).
 void t_scaled_adventure_map_drawer::set_team_view(int team)
 {
 	m_impl->map_renderer.set_team_view(team);
@@ -197,6 +198,7 @@ t_screen_point scale(t_screen_point const& point, t_scaled_adventure_map_drawer:
 	return point >> k_scale_info[scale].shift;
 }
 
+// Dead in retail (never called).
 t_screen_rect scale(t_screen_rect const& rect, t_scaled_adventure_map_drawer::t_scale scale)
 {
 	assert(scale >= 0 && scale < t_scaled_adventure_map_drawer::k_scale_count);
@@ -210,6 +212,7 @@ t_screen_point unscale(t_screen_point const& point, t_scaled_adventure_map_drawe
 	return point << k_scale_info[scale].shift;
 }
 
+// Dead in retail (never called).
 t_screen_rect unscale(t_screen_rect const& rect, t_scaled_adventure_map_drawer::t_scale scale)
 {
 	assert(scale >= 0 && scale < t_scaled_adventure_map_drawer::k_scale_count);

@@ -131,7 +131,7 @@ t_combat_creature::get_object_type() const	a2b55715b357	equal to 2002
 t_combat_creature::get_objects() const	aca461374298	equal to 2002
 t_combat_creature::get_offense(bool) const	693d0c1a4c0d	equal to 2002
 t_combat_creature::get_path_finder(bool) const	bf690b19727a	equal to 2002
-t_combat_creature::get_position_in_tower(t_stationary_combat_object *) const	9339ba295a2a	all calls and distances equal behind the first; 2002 has five words more of locals that no code uses; before: 1 call only in Complete; 1 call only in 2002; 6 places differ
+t_combat_creature::get_position_in_tower(t_stationary_combat_object *) const	9339ba295a2a	all calls and distances equal behind the first; 2002 has five words more of locals that no code uses; compiled: the 9 calls agree, left one difference of 15 bytes, a place in the frame
 t_combat_creature::get_ranged_damage(const t_combat_creature &, int, int) const	aa27f0689bf8	equal to 2002
 t_combat_creature::get_remaining_hitpoints() const	cf3dc166fee2	equal to 2002: get_effect_power() twice and get_wounds(); before: 3 calls only in 2002; 2 places differ
 t_combat_creature::get_speed() const	64e12411a5dd	equal to 2002

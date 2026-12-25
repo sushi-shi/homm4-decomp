@@ -167,7 +167,7 @@ bool send_combat_start(unsigned long player_id, t_combat_context const& context,
 		t_creature_array* army = armies[i];
 		int               player_number = army->get_owner_number();
 
-		put<char>(*message, player_number);
+		put<signed char>(*message, player_number);
 		if (!army->write(*message))
 			return false;
 
@@ -244,7 +244,7 @@ bool receive_combat_start(t_adventure_frame* frame, std::streambuf& stream)
 
 	for (int i = 0; i < 2; i++)
 	{
-		int                          player_number = get<char>(stream);
+		int                          player_number = get<signed char>(stream);
 		t_creature_array_wrapper_ptr army(context->create_army(i != 0, map, player_number));
 
 		if (!army->read(stream))
@@ -321,8 +321,8 @@ bool send_combat_results(unsigned long player_id, t_creature_array** armies, t_c
 		if (!losses[i].write(*message))
 			return false;
 	}
-	put<char>(*message, result);
-	put<int>(*message, artifacts.size());
+	put<signed char>(*message, result);
+	put<unsigned long>(*message, artifacts.size());
 
 	t_artifact_list::const_iterator artifact;
 
@@ -350,9 +350,9 @@ bool receive_combat_results(t_combat_context& context, std::streambuf& stream, t
 		armies[i]->swap_creatures(*army);
 		armies[i]->read_postplacement(*map);
 	}
-	result = static_cast<t_combat_result>(get<char>(stream));
+	result = static_cast<t_combat_result>(get<signed char>(stream));
 
-	int count = get<int>(stream);
+	int count = get<unsigned long>(stream);
 
 	while (count != 0)
 	{

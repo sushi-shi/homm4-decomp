@@ -50,6 +50,7 @@ protected:
 	int            convert_speed_to_linear(int position);
 	void           create_scrollbars();
 	// Takes every value for a speed. For the volumes set_text_value() replaces the text at once.
+	void           create_text(char const* name, std::string text);
 	t_text_window* create_text_with_value(char const* name, std::string text, int value);
 	void           music_change(t_scrollbar* scrollbar, int position);
 	void           set_text_value(t_text_window* window, int value);

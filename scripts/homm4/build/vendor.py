@@ -40,6 +40,15 @@ FLAGS = {".text": 0x60500020, ".rdata": 0x40400040, ".data": 0xC0400040, ".bss":
 WORD, SHORT = 0xC0300040, 0xC0200040
 
 
+def cut_out() -> dict[str, list[tuple[int, int]]]:
+    """Section -> the ranges of the executable that are stand-ins in ours: nothing there is recovered, so no figure may count them."""
+    found = defaultdict(list)
+    for row in tsv.read(STAND_INS):
+        if row["section"] not in (".bss", "common"):
+            found[row["section"]].append((int(row["start"], 16), int(row["end"], 16)))
+    return found
+
+
 def identity(compiler: tuple[int, int] | None) -> list[coff.Symbol]:
     return [coff.Symbol("@comp.id", compiler[0] << 16 | compiler[1], -1, 0, coff.STATIC)] if compiler else []
 

@@ -57,7 +57,8 @@ VA(0x00401000, 0x446)
 std::string abbreviate_number(int number, int max_length)
 ```
 
-`DATA(address)` stands above its variable.
+`DATA(address)` stands above its variable. Only in a list of three or more variables of one kind, one to a line, it stands in
+the line, and then in the whole list.
 
 Some texts of the program have the line of the source in them, the names of the timers above all. `#line N` gives it, directly
 above the statement that asks for it. Nothing stands between the two, no comment and no assert, or the number is another one:

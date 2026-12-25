@@ -272,7 +272,7 @@ bool t_adv_dwelling::read(std::streambuf& stream, t_qualified_adv_object_type co
 	}
 	else if (version < 6)
 	{
-		int army_version = get<char>(stream);
+		int army_version = get<signed char>(stream);
 
 		t_creature_array::read_version(stream, army_version);
 	}

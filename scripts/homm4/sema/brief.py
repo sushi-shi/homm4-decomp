@@ -41,12 +41,12 @@ def short(name: str) -> str:
     return name.replace("std::", "")
 
 
-def undecorated(names: list[str]) -> dict[str, str]:
-    """Decorated name -> name and parameters, all in one run of llvm-undname."""
+def undecorated(names: list[str], returns: bool = False) -> dict[str, str]:
+    """Decorated name -> name and parameters, if wanted with the type in front, all in one run of llvm-undname."""
     if not names:
         return {}
     done = subprocess.run(["llvm-undname", "--no-access-specifier", "--no-calling-convention", "--no-member-type",
-                           "--no-return-type", "--no-variable-type"], capture_output=True, text=True,
+                           *(() if returns else ("--no-return-type", "--no-variable-type"))], capture_output=True, text=True,
                           input="".join(re.sub(r"%[cC]:\\[Ww]ork\\game\\(\w+)\.cpp\d*", r"\1", name) + "\n" for name in names))
     blocks = (block.strip("\n").split("\n") for block in done.stdout.split("\n\n"))
     return {name: block[-1] if len(block) > 1 else name for name, block in zip(names, blocks)}

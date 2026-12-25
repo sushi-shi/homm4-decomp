@@ -17,13 +17,14 @@
     list        a node of list<class> is 8 bytes longer
     base        the next base of a derived class begins behind it, in the type information
     place       an exact member function touches what our source has directly behind a member or base of the class
+    derived     `new` asks for so many bytes for a derived class that adds nothing in our source, as the final classes of the scripts
 
 In an exact function our class has the same size as theirs, or its code would differ. So a difference comes from what is not such code:
 type information, or a function that has a wrong name. Therefore every name that our tables give to a function of vector<class> has to
 fit the number by which its code divides, whether we have the code or not. `named by` says who names the class: `types`, the type
-information of the executable, or `function`, a name of the debug map or of ours. The last two proofs count only where our source agrees:
-behind a base or member there can be room, so they cannot show what the size is instead. One that is too small for our class is a
-difference.
+information of the executable, or `function`, a name of the debug map or of ours. The last three proofs are weak, they show only how
+large the class can be: behind a base or member there can be room, and a derived class can have members. So they count only where our
+source agrees, and cannot show what the size is instead. One that is too small for our class is a difference.
 
 The mark is a comment, `}; // SIZE(t_army, 0x180)`. homm3-decomp has a macro of this name that clang checks. Here a macro is out of the
 question: the line that defines it, in one header and with nothing behind it, changes the order in which Visual C++ writes type
@@ -61,7 +62,7 @@ source    the file, for a class in a namespace without a name, which is `-` in t
 proof     see `homm4 sizes --help`; address: the instruction or the record; places: how many there are of this kind
 named_by  types: the type information of the executable; function: the name of a function"""
 #: From the strongest to the weakest.
-KINDS = ("new", "throw", "array", "vector", "list", "base", "place")
+KINDS = ("new", "throw", "array", "vector", "list", "base", "place", "derived")
 #: What stands around the value in a node of std::list.
 LINKS = 8
 JOBS = 6
@@ -179,6 +180,15 @@ def owner(made: memory.Made, unit: Unit, rva: int) -> tuple[Class, str] | None:
         return None
 
 
+def bases_of(class_: Class) -> Iterator[Class]:
+    """The bases whose name can be read."""
+    for base in types().bases.get(class_.text, ()):
+        try:
+            yield decorated.class_at(base.class_)
+        except decorated.Unread:
+            pass
+
+
 def container(name: str) -> tuple[str, Class] | None:
     """`vector` or `list` and the class of its elements, for a member function of it."""
     member = decorated.member_of(name)
@@ -196,6 +206,7 @@ def of_function(rva: int, unit: Unit) -> Iterator[Proof]:
         size = made.size
         if isinstance(size, memory.Number) and (whose := owner(made, unit, rva)):
             yield Proof(whose[0], size.value, "new", whose[1], made.at)
+            yield from (Proof(base, size.value, "derived", whose[1], made.at) for base in bases_of(whose[0]))
         elif isinstance(size, memory.Number) and any("_Buynode@" in name for name in own):
             yield from (Proof(element, size.value - LINKS, "list", "function", made.at) for element in lists)
         elif isinstance(size, memory.Count) and size.factor > 1:
@@ -278,6 +289,8 @@ def classes() -> dict[tuple[str, str], Ours]:
     _, records, _ = scan.gather(list(scan.units()))
     found = {}
     for name, value, file, line in records["size"]:
+        if "<" in name:                 # `template class t_actor_model<...>;`: a template has no size of its own
+            continue
         size, end, places = json.loads(value)
         source = Path(file).name.lower() if "-" in name.split("::") else "-"
         found[name, source] = Ours(name, file, line, end, size, [tuple(place) for place in places])
@@ -360,7 +373,7 @@ def sorted_out(proofs: list[Proof]) -> dict[tuple[str, str], list[Proof]]:
 
 
 def weak(proof: Proof) -> bool:
-    return proof.kind in ("base", "place")
+    return proof.kind in ("base", "place", "derived")
 
 
 def differs(proof: Proof, ours: Ours) -> bool:

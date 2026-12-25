@@ -49,7 +49,6 @@ t_network_manager::~t_network_manager()
 	disconnect();
 }
 
-// Evidence: not exact, at the end the original loads `description` again, ours copies it from ECX.
 VA(0x007a7ae0, 0xbf)
 void t_network_manager::set_accepting_players(bool accepting_players)
 {

@@ -418,7 +418,8 @@ impl Hero<'_> {
         writer.u16(self.face)?;
         // The class that follows from the skills, and the gender of the face.
         writer.put(&[0xff, 0xff])?;
-        writer.u8(20)?;
+        // The level that follows from the skills. A hero of a higher one gets more skills, which the game chooses.
+        writer.u8(0)?;
         writer.put(&[0; 4])?;
         writer.string16(b"")?;
         writer.string16(self.name)?;

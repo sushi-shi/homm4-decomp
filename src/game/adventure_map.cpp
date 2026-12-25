@@ -1914,7 +1914,7 @@ bool t_adventure_map::check_player_passwords(t_network_player_map const* players
 
 				if (!dialog->run_modal())
 				{
-					t_counted_ptr<t_network_message> message = new t_network_message(k_message_password_canceled);
+					t_counted_ptr<t_network_message> message = new t_network_message(k_message_password_cancelled);
 
 					put<unsigned char>(*message, color);
 					get_network_manager()->send(0, message);

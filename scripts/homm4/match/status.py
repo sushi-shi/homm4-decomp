@@ -1,11 +1,12 @@
 """homm4.match.status - the scores.
 
-  homm4 status                 per-unit table and the total; the ledger stays as it is
+  homm4 status [summary]       per-unit table and the total; the ledger stays as it is
   homm4 status functions [FILTER...] [--unit U] [--va ADDR] [--below PCT] [--non-exact] [--json]
-                               current / max / historical score of each function
-  homm4 status diff [--against REF]
+                               CUR and MAX of each function; --below and --non-exact go by CUR
+  homm4 status diff [--against REF] [--unit U] [--all] [--json]
                                functions whose CUR or MAX differs from the ledger, or from that of a commit
-  homm4 status check           edits of the source that lowered a function's MAX
+  homm4 status check [--baseline-ref REF]
+                               edits of the source that lowered a function's MAX
   homm4 status update          bank the scores: config/match_baseline.tsv and docs/scores.md. Nothing else
                                writes them
 
@@ -181,25 +182,34 @@ def functions(args: argparse.Namespace) -> int:
     return 0
 
 
-def diff(against: str | None) -> int:
-    before, after = ledger.at(against) if against else ledger.read(), projected()
-    counts = Counter()
+def diff(args: argparse.Namespace) -> int:
+    before, after = ledger.at(args.against) if args.against else ledger.read(), projected()
+    if args.unit:
+        before, after = ({rva: row for rva, row in rows.items() if row.unit in args.unit} for rows in (before, after))
+    counts, shown = Counter(), []
     for rva in sorted(before.keys() | after.keys()):
         old, new = before.get(rva), after.get(rva)
         change = ("new" if old is None else "removed" if new is None
                   else "improved" if (new.cur or 0) > (old.cur or 0) + EPS or new.max > old.max + EPS
                   else "regressed" if (new.cur or 0) < (old.cur or 0) - EPS or new.max < old.max - EPS else "equal")
         counts[change] += 1
-        if change != "equal":
+        if change == "equal" and not args.all:
+            continue
+        shown.append({"rva": f"{rva:#x}", "change": change, "unit": (new or old).unit, "fn": (new or old).name}
+                     | {key: row and {"cur": row.cur, "max": row.max} for key, row in (("before", old), ("after", new))})
+        if not args.json:
             was, now = ("-" if row is None else f"{percent(row.cur or 0)}/{percent(row.max)}" for row in (old, new))
             print(f"  {change:<9} {was:>13} -> {now:<13}  {(new or old).unit}  {(new or old).name}")
+    if args.json:
+        print(json.dumps(shown, indent=1))
+        return 0
     print("[status] CUR/MAX: " + ", ".join(f"{count} {change}" for change, count in counts.items()))
     return 0
 
 
-def check() -> int:
+def check(ref: str | None) -> int:
     require_build()
-    before, count = ledger.read(), 0
+    before, count = ledger.at(ref) if ref else ledger.read(), 0
     for rva, new in projected().items():
         old = before.get(rva)
         if old is None or new.src_hash == old.src_hash or new.max >= old.max - EPS:
@@ -247,20 +257,27 @@ def main(argv: list[str] | None = None) -> int:
     one.add_argument("filter", nargs="*")
     one.add_argument("--unit", action="append")
     one.add_argument("--va", action="append", type=lambda text: int(text, 16))
-    one.add_argument("--below", type=float)
+    one.add_argument("--below", type=float, metavar="PCT")
     one.add_argument("--non-exact", action="store_true")
+    one.add_argument("--cur", action="store_true", help="--below and --non-exact go by CUR, as they do without it")
     one.add_argument("--json", action="store_true")
-    commands.add_parser("diff").add_argument("--against", metavar="REF")
-    commands.add_parser("check")
-    commands.add_parser("update")
+    commands.add_parser("summary")
+    one = commands.add_parser("diff")
+    one.add_argument("--against", metavar="REF")
+    one.add_argument("--unit", action="append")
+    one.add_argument("--all", action="store_true", help="also those that are equal")
+    one.add_argument("--json", action="store_true")
+    commands.add_parser("check").add_argument("--baseline-ref", metavar="REF", help="compare with the ledger committed at REF")
+    commands.add_parser("update").add_argument("--write-readme", action="store_true", help="README.md is written without it, too")
     args = parser.parse_args(argv)
     if args.command == "functions":
         return functions(args)
     if args.command == "diff":
-        return diff(args.against)
-    if args.command:
+        return diff(args)
+    if args.command in ("check", "update"):
         hold.refuse(f"`homm4 status {args.command}`", "`homm4 status functions --unit UNIT` shows the scores of a unit.")
-    return {"check": check, "update": update, None: summary}[args.command]()
+        return check(args.baseline_ref) if args.command == "check" else update()
+    return summary()
 
 
 if __name__ == "__main__":

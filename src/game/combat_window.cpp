@@ -361,7 +361,7 @@ namespace
 		{
 			get_network_manager()->add_message_processor(this);
 		}
-		virtual ~t_surrender_request_listener();
+		~t_surrender_request_listener();
 
 		virtual bool process_message(t_counted_ptr<t_network_message> message);
 

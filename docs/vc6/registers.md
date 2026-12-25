@@ -144,6 +144,11 @@ Every value without a register gets a place, and values that do not live at the 
 4. The first place is the nearest to the register that the frame is addressed by: the lowest one by ESP, the highest one by EBP.
    A place begins at a multiple of its size, and of 4 at most; in a frame that is aligned for doubles (`and esp, -8`), of 8.
 
+**An object whose address is taken lives as long as its scope**, not from its first use to its last. One that is declared in the
+outermost scope of the function shares its place with nothing, not even with a string that is gone before it is built. So a
+frame that is a few bytes too large, or an object that shares a place with another one than in the original, can mean a block
+`{ }` too many or too few. Example: the two timers in `find_potential_destinations` 0x0047e3e0 stand in one scope.
+
 Declarations have no order here. An exchange of two objects of the same class comes from the number of references, from
 the life of one of them, or from the order in which the constructors run.
 
@@ -156,7 +161,7 @@ the life of one of them, or from the order in which the constructors run.
 | was free, but dearer | an argument or a result that goes through that register, in a call that ours has in another order |
 | was not possible | a call or a copied function inside of the life of the value in ours that stands behind it in the original |
 | EAX, ECX and EDX go in turn | a getter for a field, or a field for a getter, before the line; then a temporary more in an expression |
-| another place in the frame | an object more or fewer, a reference more, a copy instead of a reference to it |
+| another place in the frame | an object more or fewer, a reference more, a copy instead of a reference to it, an object in another scope |
 | X is evaluated before Y: they cost the same | for locals, which of the two the function mentions first; for calls, the order of the headers; for values and loads, an expression more or fewer earlier in the function |
 | a size or an offset is computed once more, or once less | the spelling. `offset * 2` and `offset * sizeof(short)` are one expression with the size in `new unsigned short[offset]`, `offset << 1` is another one |
 | the code first has another form | begin there, and try each such place before the registers: a value computed one statement earlier can also set right a register further down. Leave out a `mov` between registers or from the frame: these follow from the registers |

@@ -87,7 +87,7 @@ protected:
 		int row = point.row >> t_adv_path_sector::k_size_shift;
 		int column = point.column >> t_adv_path_sector::k_size_shift;
 
-		assert(point.level >= 0 && point.level < m_level_count);
+		assert(point.level >= 0 && point.level < m_levels);
 		assert(row >= 0 && row < m_size);
 		assert(column >= 0 && column < m_size);
 

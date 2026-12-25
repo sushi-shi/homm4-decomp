@@ -32,15 +32,16 @@ void t_ai_town_data_cache::get_threat_list(std::list<t_creature_array*>& result,
 
 	while (threat != end)
 	{
-		t_creature_array* army = threat->first;
+		t_threat_element const& element = threat->second;
+		t_creature_array*       army = threat->first;
 
 		if (!army->empty())
 		{
-			if (moved != 0 && army->get_movement() != threat->second.movement)
+			if (moved != 0 && army->get_movement() != element.movement)
 				moved->push_back(army);
 			else
 				result.push_back(army);
 		}
-		++threat;
+		threat++;
 	}
 }

@@ -533,7 +533,7 @@ bool request_surrender(t_battlefield& battlefield, bool defender, bool& was_forc
 	std::string             text;
 	t_hero_keyword_replacer replacer;
 	t_skill                 skill;
-	t_hero*                 hero;
+	t_hero const*           hero;
 
 	replacer.add_keyword("%surrender_cost", cost);
 	replacer.add_keyword("%town_name", battlefield.get_escape_data().town_names[defender + k_town_for_surrender]);

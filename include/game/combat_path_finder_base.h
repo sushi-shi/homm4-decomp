@@ -21,7 +21,7 @@ struct t_combat_path_data
 {
 	unsigned short move_cost;    // of a step onto the cell
 	unsigned short blocked_cost; // since the last cell on which the creature could stop
-	unsigned int   cost;         // since the start
+	unsigned int   cost;         // since the start; in 2002 a number of 16 bits
 
 	unsigned int is_reached      : 1;
 	unsigned int can_land        : 1; // the creature covers the cell if it stops at landing_point

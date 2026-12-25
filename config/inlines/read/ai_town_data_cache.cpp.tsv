@@ -1,0 +1,4 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_ai_town_data_cache::get_threat_list(std::list<t_creature_array *> &, std::list<t_creature_array *> *) const	beba4cf8da77	names5	form of 2002: reference to the element, threat++; put in
+t_ai_town_data_cache::inc_threat(t_town *, t_creature_array *)	ff4ac66c8deb	names5	equal to 2002

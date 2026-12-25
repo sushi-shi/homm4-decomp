@@ -1,0 +1,16 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_random_number_generator::get_seed() const	63284c9a0f47	tidy1	equal to 2002
+t_random_number_generator::operator()()	0c6326ce1e7b	tidy1	equal to 2002
+t_random_number_generator::operator()(int)	e0d3d08742e2	tidy1	equal to 2002
+t_random_number_generator::operator()(int, int)	1c49fd1375ac	tidy1	equal to 2002
+t_random_number_generator::operator()(int, t_material)	1c49fd1375ac	tidy1	equal to 2002
+t_random_number_generator::operator()(int, t_town_building)	1c49fd1375ac	tidy1	equal to 2002
+t_random_number_generator::operator()(int, unsigned int)	1c49fd1375ac	tidy1	equal to 2002
+t_random_number_generator::operator()(t_hero_class)	e0d3d08742e2	tidy1	equal to 2002
+t_random_number_generator::operator()(t_material)	e0d3d08742e2	tidy1	equal to 2002
+t_random_number_generator::operator()(t_player_color)	e0d3d08742e2	tidy1	one of the row for each enumeration, same form as those that 2002 has
+t_random_number_generator::operator()(t_town_type)	e0d3d08742e2	tidy1	equal to 2002
+t_random_number_generator::operator()(unsigned int)	e0d3d08742e2	tidy1	equal to 2002
+t_random_number_generator::set_seed(long)	0e62fd704478	tidy1	equal to 2002
+t_random_number_generator::t_random_number_generator(long)	0e62fd704478	tidy1	equal to 2002

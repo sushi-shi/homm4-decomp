@@ -1,0 +1,14 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_abstract_combat_creature::belongs_to_defender() const	985f48518815	names2	read beside 2002, nothing lost
+t_abstract_combat_creature::can_remove(t_spell) const	4a1a479136c5	names2	read beside 2002, nothing lost
+t_abstract_combat_creature::get_effect_power(t_spell) const	1e88b2feaa22	names2	read beside 2002, nothing lost
+t_abstract_combat_creature::get_permanent_deaths() const	76f634f5bb30	names2	read beside 2002, nothing lost
+t_abstract_combat_creature::get_salvageable_bodies() const	aabc2a9f41fb	names2	read beside 2002, nothing lost
+t_abstract_combat_creature::has_moved() const	ef6bbd957adc	names2	read beside 2002, nothing lost
+t_abstract_combat_creature::has_retaliated() const	a7bad42f88cb	names2	read beside 2002, nothing lost
+t_abstract_combat_creature::is_active(t_spell) const	b1c5bdb013f0	names2	read beside 2002, nothing lost
+t_abstract_combat_creature::is_summoned() const	c2c709bf6d7a	names2	read beside 2002, nothing lost
+t_abstract_combat_creature::set_moved(bool)	2e9dad1075fe	names2	read beside 2002, nothing lost
+t_abstract_combat_creature::set_retaliated(bool)	522507d78857	names2	read beside 2002, nothing lost
+t_abstract_combat_creature::set_spell_points(int)	1b34edae4b52	names2	read beside 2002, nothing lost

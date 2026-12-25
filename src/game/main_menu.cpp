@@ -78,7 +78,7 @@
 
 extern t_animation_cache g_sample_cursor;
 extern t_external_string const k_text_cinematic_sound_track; // a number, only where the films have several
-extern t_external_string const k_text_intro_movie;
+extern t_external_string const k_text_cinematic_voice_over;
 extern t_external_string const k_text_new_campaigns[k_expansion_version_count];
 extern t_external_string const k_text_storm_intro_movie;
 extern t_external_string const k_text_wow_intro_movie;
@@ -106,7 +106,7 @@ static char const* k_gamespy_key = "Software\\GameSpy\\GameSpy Arcade";
 DATA(0x00a7151c)
 static char const* k_intro_names[k_expansion_version_count] = {"intro", "storm_intro", "wow_intro"};
 DATA(0x00a71528)
-static t_external_string const* k_intro_texts[k_expansion_version_count] = {&k_text_intro_movie, &k_text_storm_intro_movie,
+static t_external_string const* k_intro_texts[k_expansion_version_count] = {&k_text_cinematic_voice_over, &k_text_storm_intro_movie,
                                                                             &k_text_wow_intro_movie};
 DATA(0x0098ba28)
 static t_cinematic_frame const k_intro_frames[k_expansion_version_count] = {

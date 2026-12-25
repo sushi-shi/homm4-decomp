@@ -72,7 +72,7 @@ bool t_abstract_resource_cache_base::create(t_progress_handler* handler)
 
 	t_shared_ptr<std::streambuf> stream = m_file->get_stream(m_offset);
 
-	if (stream.get() == 0)
+	if (stream == 0)
 	{
 		m_is_valid = false;
 		return false;

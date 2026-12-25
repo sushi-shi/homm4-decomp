@@ -1,0 +1,20 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+-::t_sparks_damage::operator()()	30e64b7cb96b	names5	equal to 2002
+-::t_sparks_damage::t_sparks_damage(t_counted_ptr<t_combat_creature>, const t_combat_creature_list &, int, const t_combat_action_message &)	7f09e262c691	names5	equal to 2002
+get_sparks_targets(t_combat_creature *, t_direction)	d8044f64a7ef	names5	same calls and size as 2002; two temporaries have other places of the frame (3 bytes each)
+t_spell_sparks::begin_attack(t_combat_creature &)	888a607346bb	names5	equal to 2002
+t_spell_sparks::begin_casting()	f02c6f0c6d52	names5	equal to 2002
+t_spell_sparks::begin_remote_casting(const t_combat_target_list &)	1498068dfa10	names5	not in 2002 with this signature; read, no helper is written out
+t_spell_sparks::cast(t_counted_ptr<t_combat_creature>, t_direction, int, const t_combat_creature_list &, bool)	ba3ea83d132f	names5	2002 adds 8 to the direction before & 7; put in, the game's code is the same
+t_spell_sparks::cast_on(t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>, int, bool)	11664b9bcd20	names5	2002 adds 8 to the direction before & 7; put in, the game's code is the same
+t_spell_sparks::execute(t_combat_creature &)	91343a683c56	names5	form of 2002: power and the iterators are declared where they are set; put in
+t_spell_sparks::execute_mirror_spell(t_counted_ptr<t_combat_creature>, int)	d5115dd7fe59	names5	form of 2002: power and the iterators are declared where they are set; put in
+t_spell_sparks::generate_combat_ai_action_list(t_combat_ai &)	06d1b5a7384c	names5	equal to 2002
+t_spell_sparks::get_cancel_weight(const t_combat_creature &) const	e0d974215032	names5	equal to 2002
+t_spell_sparks::get_value(t_combat_creature *) const	ad092ddcb806	names5	equal to 2002
+t_spell_sparks::initiate_remote_casting()	ce0159d020b8	names5	not in 2002 with this signature; read, no helper is written out
+t_spell_sparks::left_click(const t_screen_point &)	f4e7c5319cc8	names5	2002 has no network call and no m_destination here (Complete's); the 3 bytes are its shorter last jump
+t_spell_sparks::mouse_move(const t_screen_point &, std::string &)	83ac4a3fb3dc	names5	equal to 2002
+t_spell_sparks::move_to_attack(const t_map_point_2d &)	de7484a34786	names5	named direction and begin_attack(*m_target) as in 2002, put in; the 11 bytes left: the cost of a path was a bit field in 2002 (test with a mask, kept in a register over the call)
+t_spell_sparks::t_spell_sparks(t_battlefield &, t_spell)	b4f911769096	names5	equal to 2002

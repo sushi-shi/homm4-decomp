@@ -39,8 +39,8 @@ t_dialog_kingdom_trade::t_dialog_kingdom_trade(t_window* parent)
 static t_button* create_kingdom_trade_player_button(t_screen_point& point, t_window* parent, t_player_color color,
                                                     t_help_block const& help)
 {
-	t_cached_ptr<t_bitmap_group> banners = g_banners_55.get(0);
 	t_screen_point               origin(0, 0);
+	t_cached_ptr<t_bitmap_group> banners = g_banners_55.get(0);
 	t_button*                    button = new t_button(point, parent);
 	t_bitmap_layer*              layer = banners->find(k_player_color_keyword[color]);
 	t_bitmap_layer_window*       window = new t_bitmap_layer_window(layer, origin, button, true);
@@ -56,8 +56,8 @@ VA(0x006be550, 0x242)
 static t_button* create_kingdom_trade_material_button(t_screen_point& point, t_window* parent, int material,
                                                       std::string keyword, t_help_block const& help)
 {
-	t_cached_ptr<t_bitmap_group> icons = k_large_material_bitmaps.get(0);
 	t_screen_point               origin(0, 0);
+	t_cached_ptr<t_bitmap_group> icons = k_large_material_bitmaps.get(0);
 	t_button*                    button = new t_button(point, parent);
 	t_bitmap_layer*              layer = icons->find(k_material_keyword[material]);
 	t_bitmap_layer_window*       window = new t_bitmap_layer_window(layer, origin, button, true);
@@ -237,7 +237,7 @@ VA(0x006be9c0, 0x92)
 void t_dialog_kingdom_trade::scrollbar_move(t_scrollbar* scrollbar, int position)
 {
 	m_amount = position;
-	m_amount_text->set_text(format_string("%d", position));
+	m_amount_text->set_text(format_string("%d", m_amount));
 }
 
 VA(0x006bea60, 0x75)

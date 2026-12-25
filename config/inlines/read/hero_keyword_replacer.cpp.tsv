@@ -1,0 +1,15 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+replace_keywords(const std::string &, const std::vector<t_hero *> &)	4b41d15532fd	names5	equal to 2002
+replace_keywords(const std::string &, const t_abstract_creature *, t_spell, const t_abstract_grail_data_source &, const t_artifact *)	e0a27dde6b27	names5	equal to 2002
+replace_keywords(const std::string &, const t_artifact &)	2b83a044f28f	names5	equal to 2002
+replace_keywords(const std::string &, const t_hero *)	08eb6628042b	names5	equal to 2002
+t_hero_keyword_replacer::add_artifact(const t_artifact &)	1cc0c542dfde	names5	equal to 2002
+t_hero_keyword_replacer::add_artifacts(const t_artifact_list &)	46a88d40e815	names5	equal to 2002
+t_hero_keyword_replacer::add_creatures(const t_creature_array &, bool)	5eef3e06d03c	names5	2002: `if (number > 0) { ... }` around the body, put in
+t_hero_keyword_replacer::add_hero(const t_hero *)	e7f71371bcc9	names5	equal to 2002
+t_hero_keyword_replacer::add_heroes(const std::vector<t_hero *> &)	834951abf5d1	names5	equal to 2002
+t_hero_keyword_replacer::add_material(int, t_material)	bca1f0ab8ad1	names5	equal to 2002
+t_hero_keyword_replacer::add_skill(const t_skill &)	0bd0114029f9	names5	equal to 2002
+t_hero_keyword_replacer::add_spell(const t_abstract_creature *, t_spell, const t_abstract_grail_data_source &, const t_artifact *)	3fb6ffd6d338	names5	2002 calls is_summoning(spell), put in
+t_hero_keyword_replacer::add_spell(const t_abstract_creature *, t_spell, const t_artifact *)	73928c046eb2	names5	equal to 2002

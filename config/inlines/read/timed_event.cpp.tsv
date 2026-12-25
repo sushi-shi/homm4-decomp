@@ -1,0 +1,7 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+-::to_base_map_format_version(int)	44f218f2509f	tidy1	equal to 2002
+t_timed_event::is_active_on_day(int) const	6198d78f1b87	tidy1	equal to 2002
+t_timed_event::read(std::streambuf &, int)	a8345e859fef	tidy1	equal to 2002
+t_timed_event::read_from_map(std::streambuf &, int)	d1e2ec444147	tidy1	equal to 2002
+t_timed_event::write(std::streambuf &) const	771c13f323b9	tidy1	equal to 2002

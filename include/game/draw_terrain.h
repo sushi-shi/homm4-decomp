@@ -460,10 +460,14 @@ void enumerate_tile_points_within_screen_rect(t_map map, int level, t_screen_rec
 	int           size = map.get_size();
 	int           x = source_rect.left + (size * k_adventure_tile_width - view_size.x) / 2;
 	int           y = (source_rect.top > 0 ? source_rect.top : 0) + (size * k_adventure_tile_height - view_size.y) / 2;
-	int           row_sum = y / (k_adventure_tile_height / 2) - 1;
-	int           column = (x + (row_sum - size + 1) * (k_adventure_tile_width / 2)) / k_adventure_tile_width;
 
-	t_map_point_2d row_point(row_sum - column, column);
+	t_map_point_2d row_point;
+	int            row_sum = y / (k_adventure_tile_height / 2) - 1;
+	int            column = (x + (row_sum - size + 1) * (k_adventure_tile_width / 2)) / k_adventure_tile_width;
+
+	row_point.row = row_sum - column;
+	row_point.column = column;
+
 	t_screen_point row_pos = map.get_screen_point(row_point);
 
 	row_pos += dest_point - source_rect.top_left();

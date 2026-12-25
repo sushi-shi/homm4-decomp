@@ -203,6 +203,24 @@ class, which only returns true and leaves nothing in the release code but other 
 - Initializers are compared in order, because their numbers move with every header. Where the debug build lacks the two
   of `<string>`, the command says so: the common header is younger.
 
+### Functions of 2002 that our source lacks
+
+`config/reviews/absent.tsv` lists the ordinary and static functions of the debug build that our source does not have, or has under
+another name, one line for each. The inline functions are in `config/inlines/lost.tsv`. A function that comes back into the source loses its
+line.
+
+| Verdict | Meaning |
+|---|---|
+| `renamed`, `moved` | Complete has it, under the name or in the class or file of the column `ours` |
+| `reworked` | what it did is done by `ours` in Complete, in another way |
+| `dropped` | its unit, its class or what it worked on is not in Complete: the link order, the type information or a vftable shows it |
+| `not determinable` | nothing in Complete calls it, and its size and calls in 2002 do not settle what it contained |
+| `open` | not finished |
+
+`not determinable` says nothing about whether Complete's source still had the function. The linker leaves out what nobody calls, so
+the executable looks the same either way. It only says that we cannot write the body without guessing, and a guessed body does not go into
+the source. A dead function whose body the size and calls do settle is in the source, under `Dead in retail (never called).`
+
 ## The flags
 
 `/nologo /c /O2 /Ob2 /GX /GR /MT`, compiler build 8966 (SP5), default calling convention. Each was tested on the

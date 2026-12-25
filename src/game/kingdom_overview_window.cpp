@@ -70,14 +70,17 @@
 
 DATA(0x00abde10)
 extern t_external_string const k_text_day("day.text");
-DATA(0x00abde08)
-static t_bitmap_group_cache const k_kingdom_overview_layout_bitmaps("dialog.kingdom_overview.layout");
-DATA(0x00abde00)
-static t_bitmap_group_cache const k_army_list_bitmaps("dialog.kingdom_overview.army_list");
-DATA(0x00abddf8)
-static t_bitmap_group_cache const k_hero_list_bitmaps("dialog.kingdom_overview.hero_list");
-DATA(0x00abddf0)
-static t_bitmap_group_cache const k_town_list_bitmaps("dialog.kingdom_overview.town_list");
+namespace
+{
+	DATA(0x00abde08)
+	t_bitmap_group_cache k_kingdom_overview_layout_bitmaps("dialog.kingdom_overview.layout");
+	DATA(0x00abde00)
+	t_bitmap_group_cache k_kingdom_overview_army_list_bitmaps("dialog.kingdom_overview.army_list");
+	DATA(0x00abddf8)
+	t_bitmap_group_cache k_kingdom_overview_hero_list_bitmaps("dialog.kingdom_overview.hero_list");
+	DATA(0x00abddf0)
+	t_bitmap_group_cache k_kingdom_overview_town_list_bitmaps("dialog.kingdom_overview.town_list");
+}
 DATA(0x00abddd8)
 static t_external_string const k_text_title("kingdom_overview_title.misc");
 DATA(0x00abddc0)
@@ -95,9 +98,6 @@ static t_external_string const k_text_gold("kingdom_overview_gold.misc");
 
 namespace
 {
-	int const k_ring_rows = 3;
-	int const k_ring_columns = 3;
-
 	DATA(0x00a702f8)
 	char const* g_ring_names[k_ring_rows][k_ring_columns] = {
 		{"top_left", "top", "top_right"},
@@ -322,7 +322,7 @@ void t_kingdom_overview_window::create_army_list_screen()
 	t_bitmap_layer const* layer;
 	int           i;
 
-	m_army_layout = k_army_list_bitmaps.get();
+	m_army_layout = k_kingdom_overview_army_list_bitmaps.get();
 	m_army_list_window = new t_window(rect, k_invisible, this);
 	m_army_list_window->set_visible(false);
 	m_first_visible_army = 0;
@@ -521,7 +521,7 @@ void t_kingdom_overview_window::create_hero_list_screen()
 	t_bitmap_layer_window* icon;
 	t_button*              button;
 
-	m_hero_layout = k_hero_list_bitmaps.get();
+	m_hero_layout = k_kingdom_overview_hero_list_bitmaps.get();
 	m_hero_list_window = new t_window(rect, k_invisible, this);
 	m_hero_list_window->set_visible(false);
 	m_first_visible_hero = 0;
@@ -983,7 +983,7 @@ void t_kingdom_overview_window::create_town_list_screen()
 	t_screen_point point(0, 0);
 	int            i;
 
-	m_town_layout = k_town_list_bitmaps.get();
+	m_town_layout = k_kingdom_overview_town_list_bitmaps.get();
 	m_town_list_window = new t_window(rect, k_invisible, this);
 	m_town_list_window->set_visible(false);
 	m_first_visible_town = 0;

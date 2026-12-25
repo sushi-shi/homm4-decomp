@@ -92,7 +92,6 @@ t_dialog_teleporter_entrance::t_dialog_teleporter_entrance(t_adventure_frame* fr
 {
 }
 
-// Evidence: not exact, the original copies the constructor of the unused handler; its budget is one unit larger.
 VA(0x006f89e0, 0x1706)
 void t_dialog_teleporter_entrance::init_dialog(t_level_map_point_2d_list exits, std::vector<std::string> names, int selected,
                                                std::string const& title, std::string const& text)
@@ -243,7 +242,9 @@ void t_dialog_teleporter_entrance::show_exits(int first)
 	m_first_exit = first;
 	do
 	{
-		m_markers[i]->move(m_marker_positions[first]);
+		t_screen_point position = m_marker_positions[first];
+
+		m_markers[i]->move(position);
 		m_buttons[i]->enable(true);
 		m_buttons[i]->set_visible(true);
 		m_name_windows[i]->set_text(m_names[first]);

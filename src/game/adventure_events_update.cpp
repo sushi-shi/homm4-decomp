@@ -9,6 +9,15 @@
 #include "tile_size.h"
 #include "va.h"
 
+namespace
+{
+	// How long a new model is shown longer than any other change.
+	//
+	// Evidence: the game reads m_has_new_model in execute_event and does the same with either value, so this is 0. The name is
+	// ours.
+	int const k_new_model_duration = 0;
+}
+
 VA(0x0049da40, 0x109)
 t_adventure_event_update::t_adventure_event_update()
 	: t_adventure_event_base(k_adventure_event_update)
@@ -37,8 +46,10 @@ void t_adventure_event_update::execute_event(t_adventure_map* map, t_saved_game_
 	if (object == 0)
 		return;
 	t_adventure_event_functions::read_object_from_state_cache(object, m_new_state);
-	// Differs: the game also reads m_has_new_model here, and does nothing with it.
-	m_end_time = get_time();
+	if (m_has_new_model)
+		m_end_time = get_time() + k_new_model_duration;
+	else
+		m_end_time = get_time();
 }
 
 VA(0x0049ddb0, 0x34)

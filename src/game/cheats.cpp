@@ -141,7 +141,7 @@ void t_dialog_cheat::cheat_input_finished(t_text_edit_window* window)
 	m_edit_window->close(true);
 	m_edit_window = 0;
 	close(true);
-	if (m_window == 0)
+	if (!m_window)
 		return;
 	if (string_insensitive_compare(text, k_text_free_materials) == 0)
 		do_cheat(k_cheat_free_materials);

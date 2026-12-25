@@ -1,0 +1,4 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_script_branch_action::get_false_subaction() const	29bdde1f8cfe	names6	get_true_subaction and get_false_subaction stand in the five execute functions, as the derived classes of 2002 call them; in add_icons and finish_execute they fall to 95, so the members stay there
+t_script_branch_action::get_true_subaction() const	4984d4c51c62	names6	get_true_subaction and get_false_subaction stand in the five execute functions, as the derived classes of 2002 call them; in add_icons and finish_execute they fall to 95, so the members stay there

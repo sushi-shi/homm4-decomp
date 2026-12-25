@@ -30,7 +30,8 @@ public:
 protected:
 	enum
 	{
-		k_creature_window_count = 6 // the last one is that of the creature portal
+		k_portal_window = 5, // the last one
+		k_creature_window_count
 	};
 
 	struct t_castle_creature_window

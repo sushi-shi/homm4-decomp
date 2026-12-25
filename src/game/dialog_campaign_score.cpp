@@ -74,7 +74,7 @@ void t_dialog_campaign_score::gather_data(t_adventure_map const* map)
 	t_campaign_file_ref const&                           file = map->get_file_ref();
 	t_counted_ptr<t_multi_scenario_campaign_file_header> header = create_multi_scenario_campaign_file_header(file, 0);
 
-	if (header == 0)
+	if (header.get() == 0)
 	{
 		file_open_failure(file);
 		return;
@@ -87,11 +87,13 @@ void t_dialog_campaign_score::gather_data(t_adventure_map const* map)
 	m_score = 0;
 	for (int i = 0; i < header->get_map_count(); i++)
 	{
-		t_line_data      line;
-		t_scenario_score score;
+		t_line_data         line;
+		t_map_header const& map_header = header->get_map_header(i);
 
-		line.name = header->get_map_header(i).name;
-		score = data.get_scenario_score(i);
+		line.name = map_header.name;
+
+		t_scenario_score score = data.get_scenario_score(i);
+
 		line.score = format_string("%0d", score.score);
 		m_days += score.days;
 		m_score += score.score;

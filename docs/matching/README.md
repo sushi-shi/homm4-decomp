@@ -113,6 +113,10 @@ Two spellings can give the same release code, and an inlined function has none o
 the debug build of October 2002: its linker map gives the size of every function and the offsets of its calls. Without
 optimization each statement keeps its own code, so equal sizes and offsets mean, almost always, the same statements.
 
+The build is of October 2002, but its source is that of the 1.x versions: it has every class of theirs, and not the 38 that 2.2
+brought with the add-on, such as the network code, the Coliseum and the passwords. So a function that agrees with it can still have a
+statement of 2.2 or later in Complete. As long as it is not exact, look for that too.
+
 ```sh
 homm4 sema shape abbreviate_number              # every function of a unit, those of its headers included
 homm4 sema shape get_grail_spell_bonus          # one function: where it differs, with our source lines
@@ -371,7 +375,7 @@ nothing else. So:
 | `<locale>` | no | a second initializer, for `collate<char>::id` |
 | `<iostream>` | no | the initializers of `ios_base::Init`, which only 43 units have |
 | `tile_size.h`, `battlefield_size.h`, every header with a constant that has a constructor | no | they would leave an initializer in that object and none in the units |
-| `combat_object_model_base.h`, `compressed_buffer.h`, `abstract_file.h`, `compressed_filter.h`, `resource_file_dir.h`, `bitmap_group.h` | not behind `<string>` | the original compiles an inline function of theirs in front of a function of the unit whose place in `ex` is lower than the end of `<string>` |
+| `combat_object_model.h`, `compressed_buffer.h`, `abstract_file.h`, `compressed_filter.h`, `resource_file_dir.h`, `bitmap_group.h` | not behind `<string>` | the original compiles an inline function of theirs in front of a function of the unit whose place in `ex` is lower than the end of `<string>` |
 | `<vector>`, `<list>`, `<map>`, `<set>`, `<deque>`, `<bitset>`, `<algorithm>`, `<memory>`, `<functional>`, `<limits>`, `<fstream>`, `<sstream>`, `<streambuf>`, `<windows.h>`, `<ddraw.h>`, `<assert.h>`, `<math.h>`, `<stdio.h>` | cannot be told | in front of `<string>` or behind it, each leaves the `/Yc` object, all functions of the units with source and their order as they are (tried on the 37 units where a function of the header or the frame before a function matters). Over all 175 units with source at that time, `<windows.h>` in front of `<string>` or behind it, and up to 15,000 more declarations, changed no exact function |
 | other headers of the game | cannot be told | a header without an initializer whose functions are templates or always expanded leaves no trace |
 

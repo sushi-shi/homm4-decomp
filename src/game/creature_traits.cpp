@@ -250,7 +250,6 @@ static t_abilities const k_abilities[] = {
 	t_abilities(k_creature_frenzied_gnasher, k_ability_magic_immunity, k_ability_berserk),
 	t_abilities(k_creature_mega_dragon, k_ability_arc_breath_attack, k_ability_magic_resistance),
 };
-static int const k_abilities_count = sizeof(k_abilities) / sizeof(k_abilities[0]);
 
 DATA(0x00ab1958)
 static t_bitmap_group_cache const k_portraits_52("icons.creatures.52");
@@ -423,7 +422,7 @@ static void read_traits()
 VA(0x00655f90, 0x18f)
 static void set_abilities()
 {
-	for (unsigned int i = 0; i < k_abilities_count; i++)
+	for (int i = 0; i < sizeof(k_abilities) / sizeof(k_abilities[0]); i++)
 	{
 		t_creature_type type = k_abilities[i].get_type();
 

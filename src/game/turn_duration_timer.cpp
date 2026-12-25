@@ -23,8 +23,8 @@ t_turn_duration_timer::t_turn_duration_timer(t_adventure_frame* frame)
 	m_map = frame->get_map();
 	m_last_time = get_time();
 
-	t_screen_rect const& rect = frame->get_parent()->get_width() == 800 ? t_screen_rect(25, 25, 200, 200)
-	                                                                    : t_screen_rect(70, 25, 300, 225);
+	t_screen_rect rect = frame->get_parent()->get_width() == 800 ? t_screen_rect(t_screen_point(25, 25), t_screen_point(175, 175))
+	                                                             : t_screen_rect(t_screen_point(70, 25), t_screen_point(230, 200));
 
 	m_window = new t_text_window(get_font(rect.height()), rect, frame->get_map_window(), "", t_pixel_24(0, 0, 0), false, false);
 	m_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));

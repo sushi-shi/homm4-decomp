@@ -52,7 +52,7 @@ t_town_list_window::t_town_list_window(t_screen_rect const& rect, t_window* pare
 	t_bitmap_layer const* highlight = m_bitmaps->find("highlighted");
 	t_bitmap_layer const* built = m_bitmaps->find("built");
 	t_screen_point        town_point = m_bitmaps->find("town")->get_rect().top_left();
-	t_screen_rect         map_rect = m_bitmaps->find("map")->get_rect();
+	t_screen_rect         map_rect(m_bitmaps->find("map")->get_rect());
 	t_screen_point        map_point = map_rect.top_left();
 	int                   height = rect.height();
 	t_screen_point        point(0, 0);
@@ -72,7 +72,7 @@ t_town_list_window::t_town_list_window(t_screen_rect const& rect, t_window* pare
 		item.frame = new t_bitmap_layer_window(frame, point, this, true);
 		item.highlight = new t_bitmap_layer_window(highlight, point, this, true);
 		item.highlight->set_visible(false);
-		if (built != 0)
+		if (built)
 		{
 			item.built = new t_bitmap_layer_window(built, point, this, true);
 			item.built->set_visible(false);

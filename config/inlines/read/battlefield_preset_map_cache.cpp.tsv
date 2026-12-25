@@ -1,0 +1,6 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_battlefield_preset_map_cache::t_battlefield_preset_map_cache(const std::string &)	ac26ca559f37	tidy1	equal to 2002
+t_battlefield_preset_map_cache_data::do_read(std::streambuf &, t_progress_handler *)	5d1527418620	tidy1	equal to 2002
+t_battlefield_preset_map_cache_data::get_prefix() const	509dcf3c111e	tidy1	equal to 2002
+t_battlefield_preset_map_cache_data::t_battlefield_preset_map_cache_data(const std::string &)	b4f911769096	tidy1	equal to 2002

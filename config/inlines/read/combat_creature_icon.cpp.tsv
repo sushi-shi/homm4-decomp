@@ -1,0 +1,6 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_combat_creature_icon::clear_creature()	a6dec0714e88	h4-combatwin	read beside 2002, no difference
+t_combat_creature_icon::right_button_up(const t_mouse_event &)	83d9b368b44f	h4-combatwin	the dialog gets the battlefield only in Complete
+t_combat_creature_icon::set_creature(const t_combat_creature *, bool)	d648a0912a8e	h4-combatwin	read beside 2002, no difference
+t_combat_creature_icon::t_combat_creature_icon(const t_screen_rect &, t_window *, t_combat_window *)	d16d4ccad21c	h4-combatwin	read beside 2002, no difference

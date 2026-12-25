@@ -125,21 +125,21 @@ t_screen_rect t_actor_model<t_definition>::get_rect(t_action_id action, t_direct
 }
 
 template <class t_definition>
-t_abstract_cache<t_actor_sequence> t_actor_model<t_definition>::get_sequence_cache(t_action_id action,
+t_abstract_cache<t_actor_sequence> t_actor_model<t_definition>::get_sequence_cache(t_action_id action_id,
                                                                                    t_direction direction) const
 {
-	assert(action >= 0 && action < t_definition::k_action_count);
+	assert(action_id >= 0 && action_id < k_action_count);
 	assert(direction >= 0 && direction < k_direction_count);
 
-	if (!m_sequences[action][direction].is_valid())
+	if (!m_sequences[action_id][direction].is_valid())
 	{
-		std::string const& name = m_definition->get_sequence_name(action, direction);
+		std::string const& name = m_definition->get_sequence_name(action_id, direction);
 		int                y = get_definition().get_footprint_size() * t_definition::k_cell_height >> 1;
 		t_screen_point     offset(0, y);
 
-		m_sequences[action][direction] = get_cache(name, offset);
+		m_sequences[action_id][direction] = get_cache(name, offset);
 	}
-	return m_sequences[action][direction];
+	return m_sequences[action_id][direction];
 }
 
 template <class t_definition>

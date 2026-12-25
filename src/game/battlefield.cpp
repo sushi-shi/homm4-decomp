@@ -525,7 +525,7 @@ t_battlefield::t_battlefield(t_combat_context& context, t_screen_point const& vi
 // Evidence: the debug build constructs an object without arguments before anything else. That it is
 // a t_screen_point is chosen, not proven (a map point fits as well), and so is the variable for the
 // generator (one for the player in the first loop fits as well). `int i;` at the top is needed too:
-// declared in the first `for`, the function is not exact.
+// declared in the first `for`, it gives another code.
 VA(0x00561150, 0x64e)
 void t_battlefield::initialize(int seed)
 {
@@ -5734,14 +5734,10 @@ bool t_battlefield::gate_is_open() const
 	return m_gate->is_open();
 }
 
-// Evidence: exact, but it costs 174 where open_gate and check_gate_close need 175 or more to call
-// it instead of copying it, as the game does; the program of March the debug build calls it, too.
-// What is missing leaves no trace: twelve forms were measured that cost enough and keep the debug
-// build's size and calls. A closing `return;`, a closing `continue;` in the outer loop, a cast of
-// is_open or of the rectangle to the type it has: 175. Braces round the inner statement, an empty
-// block, a macro that expands to `((void)0)`: 176. `continue;` in the inner loop, a
-// t_map_point_3d: 177. `x = x + 1` for either counter: 179. A dead `if (0)`: 185. Nothing tells
-// them apart, so none stands here.
+// Evidence: in the game open_gate and check_gate_close call it, in version 1.0 of March 2002, too.
+// Ours is copied into them: it costs 174 and would need 175. What is missing leaves no trace:
+// twelve forms, from a closing `return;` to a t_map_point_3d, cost enough and keep the size and the
+// calls of the debug build. Nothing tells them apart, so none stands here.
 VA(0x00577b00, 0x9b)
 void t_battlefield::mark_gate(bool is_open)
 {

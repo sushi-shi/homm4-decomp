@@ -196,7 +196,7 @@ t_battlefield::launch_missile(t_missile_type, t_combat_creature &, const t_map_p
 t_battlefield::left_button_down(const t_screen_point &)	1feb03bdc0a3	Complete's own: m_is_dialog_delay
 t_battlefield::left_click(const t_screen_point &)	b69dbea3fcba	Complete's own: m_is_dialog_delay; the rest equal
 t_battlefield::lost_remote_player(bool)	6a230afcd020	Complete's own: m_lost_remote_player
-t_battlefield::mark_gate(bool)	2ca4ad283d9b	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::mark_gate(bool)	2ca4ad283d9b	costs 174, the game needs 175. Forms that keep the size and the calls of 2002: a closing return or a continue in the outer loop, a cast of is_open or of the rectangle to its own type 175; braces, an empty block, a macro for ((void)0) 176; continue in the inner loop, a t_map_point_3d 177; x = x + 1 for a counter 179; if (0) 185. None leaves a trace
 t_battlefield::missile_impact(t_combat_creature &, t_direction, t_counted_ptr<t_combat_creature>, bool, t_combat_action_message)	628c7ed0b4a7	2002 calls set_current_direction without the test before it; test is Complete's
 t_battlefield::missile_strike(t_counted_ptr<t_combat_creature>, t_map_point_2d, t_missile_strike_data)	a7802257d848	compiled without the switch, with the radius 1, has_ability(k_ability_area_effect) and target++: equal; target++ is not exact here, the switch would have to cost 7 to 24 tuples more
 t_battlefield::move_object(t_abstract_combat_object &, const t_map_point_3d &)	9c2c74e55d27	end_combat: creature outside of the loops, armies and players as locals

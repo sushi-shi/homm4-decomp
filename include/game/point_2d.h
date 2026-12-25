@@ -1,3 +1,4 @@
+// A point or a ratio with any kind of number. The battlefield uses it with fractions.
 #ifndef POINT_2D_H
 #define POINT_2D_H
 

@@ -1,3 +1,4 @@
+// A creature in panic runs away from its attacker.
 #include "precompiled.h"
 
 #include "combat_creature.h"

@@ -208,6 +208,8 @@ with `this` far from EBP. In `t_stack_with_backpack::read_from_map` these two ga
 class, which only returns true and leaves nothing in the release code but other decisions of the inliner.
 
 - The debug build is older than Complete. A difference can be a real change, and then the release code decides.
+- A call that only the debug build has is not always debug text: `t_abstract_combat_creature::redistribute_artifacts` asks three
+  virtual functions there, while the releases of March and July 2002 have Complete's code, which asks one.
 - Offsets do not name what is called, nor show constants, offsets of members or the direction of a comparison.
 - The size of an inline function and of the last function of a unit is known to 16 bytes only.
 - An `assert` hands over its line number, which takes 3 bytes more from line 128 on. `homm4 sema shape` accepts these 3 bytes.

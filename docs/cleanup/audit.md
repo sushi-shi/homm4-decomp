@@ -39,7 +39,7 @@ Nobody changes the order of includes for its look alone. It can move code, and a
 | One word for one thing | the debug build and the debug map, not ten names for them | [naming.md](../matching/naming.md) |
 | Comment, claim, definition, in this order; 100 columns; evidence in its own paragraph | nothing open | `homm4 claim-comments` |
 | Each function of the debug build that we lack has a verdict | 412 rows | `config/inlines` |
-| Each function of ours without an address has a witness or a reason | 386 of 12,915 have neither an address nor a name in the debug build. 10 of them were superfluous names of ours, and so were 4 second forms of functions that the debug build has once. The others are new in Complete, most with the reason as a note | `config/inlines/game.tsv` |
+| Each function of ours without an address has a witness or a reason | 381 of 12,924 have neither an address nor a name in the debug build, and are not marked as dead. Each has its reason: 308 in the database, 69 in the reading ledger, 4 in a comment. Most are new in Complete. Nobody calls some of ours | `config/inlines/game.tsv`, `config/inlines/read` |
 | Two enums with equal words are one, or there is a reason for two | the debug build names both of a pair, but for three with a reason | `homm4 debt --sites "same enum twice"` |
 | Libraries are whole, with their own headers, and changes are patches | all of zlib 1.1.3; the headers of Bink and Miles; DirectX 8.0 from its SDK | [vendor](../../vendor/README.md) |
 | Each file says what it holds | every header; a source only if no header says it, 81 of 646 | [code-form.md](code-form.md) |

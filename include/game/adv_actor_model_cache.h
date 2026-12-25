@@ -1,6 +1,4 @@
 // The models of what walks over the adventure map.
-//
-// Evidence: only the functions that the units matched so far use are declared.
 #ifndef ADV_ACTOR_MODEL_CACHE_H
 #define ADV_ACTOR_MODEL_CACHE_H
 

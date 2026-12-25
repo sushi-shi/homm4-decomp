@@ -28,6 +28,7 @@ GROUPS = (
     ("Source review", (
         ("inlines",        "sema.inlines",             "the database for `homm4 sema inlines`",           "build/; --write: config/"),
         ("debt",           "cleanliness.debt",         "reconstruction debt, one row for each kind",      "build/debt/; --write-readme: docs/"),
+        ("defaults",       "cleanliness.defaults",     "calls that write out a default argument",         "--fix: src/, include/"),
         ("claim-comments", "compile.claim_comments",   "order of comment, claims and definition",         "--fix: src/, include/"),
         ("order",          "compare.order",            "definition order against the executable",         "-"),
         ("data",           "compare.data",             "contents and order of our data",                  "-"),

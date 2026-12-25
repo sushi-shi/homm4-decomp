@@ -1,0 +1,9 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_global_continuous_event::read(std::streambuf &, int)	0e17ce832893	h4-inline	read beside 2002, nothing lost
+t_global_continuous_event::write(std::streambuf &) const	62426d43fe28	h4-inline	read beside 2002, nothing lost
+t_global_placed_event::get_name() const	381c5f6277d4	h4-inline	read beside 2002, nothing lost
+t_global_player_filtered_event::t_global_player_filtered_event()	ab9b79032df1	h4-inline	read beside 2002, nothing lost
+t_global_player_filtered_event::~t_global_player_filtered_event()	b4f911769096	h4-inline	read beside 2002, nothing lost
+t_global_triggerable_event::read(std::streambuf &, int)	1d8a42f9e18c	h4-inline	read beside 2002, nothing lost
+t_global_triggerable_event::write(std::streambuf &) const	3c3a7a76a8c8	h4-inline	read beside 2002, nothing lost

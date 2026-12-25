@@ -1,0 +1,8 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+-::t_spell_effect_cache::get_effect(t_spell) const	d8ce3f31e5f3	h4-inline	read beside 2002, nothing lost
+-::t_spell_effect_cache::get_scale() const	dbe3ca55110a	h4-inline	read beside 2002, nothing lost
+-::t_spell_effect_cache::t_spell_effect_cache(double)	f7c814c5a7d3	h4-inline	read beside 2002, nothing lost
+get_spell_animation(t_spell, double)	8a498687f7b4	h4-inline	read beside 2002, nothing lost
+t_spell_effect_window::on_animation_end()	7239a5c32eca	h4-inline	read beside 2002, nothing lost
+t_spell_effect_window::t_spell_effect_window(t_combat_creature *, const t_cached_ptr<t_animation> &, t_screen_point, int, t_window *)	2d11669e602e	h4-inline	read beside 2002, nothing lost

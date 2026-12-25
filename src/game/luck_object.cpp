@@ -63,16 +63,26 @@ namespace
 		t_bonus_factory<t_object> m_factory;
 	};
 
-	t_register_object<t_luck_object>           k_oyster_registration(1, k_adv_object_oyster);
-	t_register_object<t_luck_object>           k_clover_field_registration(1, k_adv_object_clover_field);
-	t_register_object<t_luck_object>           k_dolphin_school_registration(2, k_adv_object_dolphin_school);
-	t_register_object<t_luck_object>           k_faerie_ring_registration(1, k_adv_object_faerie_ring);
-	t_register_object<t_luck_object>           k_fountain_of_fortune_registration(1, k_adv_object_fountain, 4);
-	t_register_object<t_luck_object>           k_rainbow_registration(2, k_adv_object_rainbow);
-	t_register_object<t_morale_object>         k_buoy_registration(1, k_adv_object_buoy);
-	t_register_object<t_morale_object>         k_fountain_of_youth_registration(1, k_adv_object_fountain, 5);
-	t_object_registration<t_adv_blattner_stone>  k_blattner_stone_registration(k_adv_object_blattner_stone);
-	t_object_registration<t_adv_idol_of_fortune> k_idol_of_fortune_registration(k_adv_object_idol_of_fortune);
+	DATA(0x00abdee0)
+	t_register_object<t_luck_object> const k_oyster_registration(1, k_adv_object_oyster);
+	DATA(0x00abded8)
+	t_register_object<t_luck_object> const k_clover_field_registration(1, k_adv_object_clover_field);
+	DATA(0x00abded0)
+	t_register_object<t_luck_object> const k_dolphin_school_registration(2, k_adv_object_dolphin_school);
+	DATA(0x00abdec8)
+	t_register_object<t_luck_object> const k_faerie_ring_registration(1, k_adv_object_faerie_ring);
+	DATA(0x00abdec0)
+	t_register_object<t_luck_object> const k_fountain_of_fortune_registration(1, k_adv_object_fountain, 4);
+	DATA(0x00abdeb8)
+	t_register_object<t_luck_object> const k_rainbow_registration(2, k_adv_object_rainbow);
+	DATA(0x00abdeb0)
+	t_register_object<t_morale_object> const k_buoy_registration(1, k_adv_object_buoy);
+	DATA(0x00abdea8)
+	t_register_object<t_morale_object> const k_fountain_of_youth_registration(1, k_adv_object_fountain, 5);
+	DATA(0x00abdea4)
+	t_object_registration<t_adv_blattner_stone> const k_blattner_stone_registration(k_adv_object_blattner_stone);
+	DATA(0x00abdea0)
+	t_object_registration<t_adv_idol_of_fortune> const k_idol_of_fortune_registration(k_adv_object_idol_of_fortune);
 }
 
 VA(0x0075d950, 0x1c5)

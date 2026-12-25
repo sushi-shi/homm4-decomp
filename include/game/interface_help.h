@@ -48,5 +48,6 @@ std::string         get_element_name(std::string const& block, std::string const
 
 // Sets the text of the help balloon and that of the right mouse button.
 void set_help(t_window* window, t_help_block const& block, std::string const& keyword);
+void set_help_balloon(t_window* window, t_help_block const& block, std::string const& keyword); // without the text for the right button
 
 #endif

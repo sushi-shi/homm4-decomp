@@ -97,7 +97,7 @@
 #include "visibility_point.h"
 #include "va.h"
 
-extern t_external_string const k_text_computer;
+extern t_external_string const k_text_computer_player;
 
 void set_alignment(t_player_setup const& setup, t_player& player, t_map_header const& header);
 
@@ -670,8 +670,8 @@ void t_adventure_map::initialize(int size, int level_count, int terrain_random_s
 	m_obelisk_treasures_placed.reset();
 	m_used_names.clear();
 	m_artifact_importance.clear();
-	m_spell_importance.clear();
-	m_unknown_6b4.clear();
+	m_parchment_importance.clear();
+	m_scroll_importance.clear();
 }
 
 VA(0x004ce6c0, 0x5a)
@@ -760,13 +760,18 @@ int t_adventure_map::place_object(t_adventure_object* object, t_adv_map_point po
 {
 	int number = m_first_free_node;
 
+	assert(number <= m_objects.size());
 	if (number == m_objects.size())
 	{
 		m_objects.push_back(t_object_node());
 		m_first_free_node++;
 	}
 	else
+	{
+		assert(m_objects[number].object == 0);
+		assert(m_objects[number].previous == -1);
 		m_first_free_node = m_objects[number].next;
+	}
 
 	m_objects[number].next = -1;
 	m_objects[number].previous = m_last_object_id;
@@ -1287,11 +1292,11 @@ bool t_adventure_map::read_ai_importance_maps_from_map(std::streambuf& stream, t
 	if (header.version < 23)
 	{
 		m_artifact_importance.clear();
-		m_spell_importance.clear();
-		m_unknown_6b4.clear();
+		m_parchment_importance.clear();
+		m_scroll_importance.clear();
 		return true;
 	}
-	return m_artifact_importance.read(stream) && m_spell_importance.read(stream) && m_unknown_6b4.read(stream);
+	return m_artifact_importance.read(stream) && m_parchment_importance.read(stream) && m_scroll_importance.read(stream);
 }
 
 void t_adventure_map::read_tile(std::streambuf& stream, t_adventure_tile& tile, t_level_map_point_2d const& point,
@@ -2198,7 +2203,7 @@ void t_adventure_map::assign_global_id(t_adventure_object* object, unsigned int 
 {
 	if (global_id == 0)
 		return;
-	if (object != 0)
+	else if (object != 0)
 	{
 		object->set_global_id(global_id);
 		if (object->is_event_recordable())
@@ -3545,7 +3550,7 @@ int t_adventure_map::get_or_add_player_number(t_player_color color)
 	t_counted_ptr<t_player> player = new t_player(this, true, last_team + 1);
 
 	player->set_color(color);
-	player->set_name(k_text_computer);
+	player->set_name(k_text_computer_player);
 	m_players.push_back(player);
 	return m_players.size() - 1;
 }
@@ -5623,12 +5628,14 @@ bool t_adventure_map::record_placement_event(t_adventure_object* object, t_level
 {
 	if (!object->is_event_recordable() || !m_is_recording_events)
 		return false;
+	else
+	{
+		t_counted_ptr<t_adventure_event_base> event = new t_adventure_event_place(object);
 
-	t_counted_ptr<t_adventure_event_base> event = new t_adventure_event_place(object);
-
-	m_object_caches->insert(object);
-	attach_event_to_adventure_map(object, event.get());
-	return true;
+		cache_adventure_object_state(object);
+		attach_event_to_adventure_map(object, event.get());
+		return true;
+	}
 }
 
 VA(0x004e38d0, 0x211)
@@ -6032,11 +6039,11 @@ bool t_adventure_map::read_ai_importance_maps(std::streambuf& stream, int versio
 	if (version < 28)
 	{
 		m_artifact_importance.clear();
-		m_spell_importance.clear();
-		m_unknown_6b4.clear();
+		m_parchment_importance.clear();
+		m_scroll_importance.clear();
 		return true;
 	}
-	return m_artifact_importance.read(stream) && m_spell_importance.read(stream) && m_unknown_6b4.read(stream);
+	return m_artifact_importance.read(stream) && m_parchment_importance.read(stream) && m_scroll_importance.read(stream);
 }
 
 // The game has only the copies in its callers.
@@ -6044,9 +6051,9 @@ bool t_adventure_map::write_ai_importance_maps(std::streambuf& stream) const
 {
 	if (!m_artifact_importance.write(stream))
 		return false;
-	if (!m_spell_importance.write(stream))
+	if (!m_parchment_importance.write(stream))
 		return false;
-	if (!m_unknown_6b4.write(stream))
+	if (!m_scroll_importance.write(stream))
 		return false;
 	return true;
 }

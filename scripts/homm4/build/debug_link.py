@@ -1,9 +1,16 @@
 """homm4 link --debug - link our debug objects as the debug build of October 2002 was linked, for the sake of the map.
 
-    build/debug/*.obj  in the order of config/symbols/units.tsv, then the units that 2002 lacks --+
+    the debug objects, in the order of config/symbols/units.tsv, then the units that 2002 lacks --+
     the libraries, in the order of the original map ----------------------------------------------+--LINK 6.00--> build/link/debug.map
 
-    homm4 link --debug [FOLDER]     FOLDER: the debug objects of another checkout
+    homm4 link --debug [FOLDER]     FOLDER: where the objects come from that this checkout has not compiled
+
+A checkout compiles debug objects only for the units that it works on:
+
+    build/debug/UNIT.obj of this checkout, if every file it was made from is unchanged since --yes--> that one
+                                                                                             --no---> the one of FOLDER
+
+FOLDER is build/debug of the checkout that has the main branch, where `homm4 debug-map --renew` brings all of them up to date.
 
 Only the map counts: `homm4 debug-map` compares it with the original one. The program does not run. SmartHeap, Bink and Miles are those
 of Complete, and LINK leaves out what nobody has written (/FORCE).
@@ -15,13 +22,17 @@ ours stands in .rdata.
 """
 from __future__ import annotations
 
+import hashlib
 import re
+import subprocess
 from collections import Counter
+from functools import cache
 from pathlib import Path
+from typing import NamedTuple
 
 from homm4.build import vendor
 from homm4.compile import cc
-from homm4.core import coff, tables, wine
+from homm4.core import coff, tables, tsv, wine
 from homm4.core.project import ROOT, SPEC, find_ci, sources, toolchain
 
 FOLDER = ROOT / "build/link"
@@ -33,22 +44,87 @@ LIBRARIES = ("zlib", "kernel32", "user32", "gdi32", "winspool", "comdlg32", "adv
 CLOCK = 0x3DBCEA6D
 
 
-def run(folder: Path | None = None) -> int:
-    folder = (folder or cc.DEBUG).resolve()
-    have = {unit for unit in sources() if (folder / f"{unit}.obj").is_file()}
+#: The object of each unit in the last link, and what it was then.
+OBJECTS = FOLDER / "debug-objects.tsv"
+MAIN = "refs/heads/decomp-complete-3.0"
+
+
+class Choice(NamedTuple):
+    """The object that stands for a unit."""
+    unit: str
+    path: str
+    stamp: str
+
+
+@cache
+def main_checkout() -> Path:
+    """The checkout that has the main branch."""
+    text = subprocess.run(["git", "-C", str(ROOT), "worktree", "list", "--porcelain"], capture_output=True, text=True, check=True).stdout
+    for block in text.split("\n\n"):
+        lines = block.splitlines()
+        if f"branch {MAIN}" in lines:
+            return Path(lines[0].removeprefix("worktree "))
+    raise SystemExit(f"[link] no checkout has {MAIN}: name the folder of the common debug objects")
+
+
+@cache
+def digest(name: str) -> str:
+    path = ROOT / name
+    return hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else ""
+
+
+def current(folder: Path, unit: str) -> bool:
+    """Whether the files that the object was made from are those of this checkout."""
+    record = folder / f"{unit}.obj.key"
+    if not record.is_file():
+        return False
+    files = [line.split(" ", 1) for line in record.read_text().splitlines() if not line.startswith(("tool ", "command ", "clock "))]
+    return all(digest(name) == sum_ for sum_, name in files)
+
+
+def choose(common: Path | None = None) -> list[Choice]:
+    """An object for each unit that has one."""
+    common = (common or main_checkout() / cc.DEBUG.relative_to(ROOT)).resolve()
+    found, old, own = [], [], 0
+    for unit in sources():
+        ours, shared = cc.DEBUG / f"{unit}.obj", common / f"{unit}.obj"
+        if common != cc.DEBUG and ours.is_file() and current(cc.DEBUG, unit):
+            object_, own = ours, own + 1
+        elif shared.is_file():
+            object_ = shared
+            if not current(common, unit):
+                old.append(unit)
+        else:
+            continue
+        state = object_.stat()
+        found.append(Choice(unit, str(object_), f"{state.st_size}-{state.st_mtime_ns}"))
+    print(f"[link] {own} debug objects of this checkout, {len(found) - own} of {common}")
+    if old:
+        print(f"[link] {len(old)} of them were made from other sources than this checkout has: {' '.join(old[:12])}{' ...' * (len(old) > 12)}")
+    return found
+
+
+def linked() -> list[Choice]:
+    """The objects of the last link."""
+    return [Choice(**row) for row in tsv.read(OBJECTS)] if OBJECTS.is_file() and MAP.is_file() else []
+
+
+def run(common: Path | None = None, chosen: list[Choice] | None = None) -> int:
+    chosen = chosen or choose(common)
+    have = {choice.unit: Path(choice.path) for choice in chosen}
     there = [(unit, library) for unit, library, _ in tables.debug_units()]
     zlib = [unit for unit, library in there if library == "zlib" and unit in have]
     first = [unit for unit, library in there if library != "zlib" and unit in have]
     later = [unit for unit in sources() if unit in have and unit not in {*first, *zlib}]
     print(f"[link] {len(first)} debug objects in the order of the map, {len(later)} behind them that the map lacks")
-    if absent := sorted(set(sources()) - have):
+    if absent := sorted(set(sources()) - set(have)):
         print(f"[link] {len(absent)} units have no debug object (`homm4 cc --debug UNIT`): {' '.join(absent[:12])}")
     FOLDER.mkdir(parents=True, exist_ok=True)
     made = {"zlib", *vendor.libraries(FOLDER)}
-    coff.archive(FOLDER / "zlib.lib", [(f"{unit}.obj", (folder / f"{unit}.obj").read_bytes()) for unit in zlib])
+    coff.archive(FOLDER / "zlib.lib", [(f"{unit}.obj", have[unit].read_bytes()) for unit in zlib])
     tree = toolchain(SPEC["toolchain"]["default"])
     libraries = [f"{name}.lib" if name in made else find_ci(tree / "lib", f"{name}.lib").name for name in LIBRARIES]
-    lines = [*OPTIONS, "/OUT:debug.exe", f"/MAP:{MAP.name}", *(wine.windows(folder / f"{unit}.obj") for unit in [*first, *later]), *libraries]
+    lines = [*OPTIONS, "/OUT:debug.exe", f"/MAP:{MAP.name}", *(wine.windows(have[unit]) for unit in [*first, *later]), *libraries]
     (FOLDER / "debug.rsp").write_text("\n".join(lines) + "\n")
     MAP.unlink(missing_ok=True)
     code, text = wine.run([str(find_ci(tree / "bin", "link.exe")), "@debug.rsp"], cwd=FOLDER, outputs=[MAP],
@@ -59,5 +135,5 @@ def run(folder: Path | None = None) -> int:
     if code:
         print("\n".join(line for line in text.splitlines() if "fatal" in line))
     (FOLDER / "debug.exe").unlink(missing_ok=True)
-    (FOLDER / "debug.folder").write_text(f"{folder}\n")
+    tsv.write(OBJECTS, Choice._fields, chosen)
     return code

@@ -64,11 +64,9 @@ void t_combat_results_listener::set_default_results()
 	defender.swap_creatures(defender_losses);
 }
 
-// Evidence: that is_over is a local is chosen by the code, no other build proves it (1.x and the
-// debug build do not have the function). The order of two operands in the last loop needs other
-// numbers of the expressions in front than `if (map->is_game_over())` gives. `i != 2`, `i <= 1` and
-// sizeof in the last loop do it too, but the Mac version has `i < 2` with a signed i there; a
-// variable for the 2 also fits.
+// Chosen for the match, not proven: the local is_over. No older build has the function. With `if
+// (map->is_game_over())` two operands in the last loop change places. The loop itself is that of
+// the Mac version.
 VA(0x00610780, 0x15e)
 void t_combat_results_listener::apply_results()
 {

@@ -1,0 +1,15 @@
+[package]
+name = "homm4-save"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Reads, writes and names every part of a saved game of Heroes IV"
+
+[dependencies]
+homm4-map.workspace = true
+homm4-read.workspace = true
+
+[lints]
+workspace = true

@@ -32,7 +32,7 @@ mod script;
 mod source;
 mod terrain;
 mod town;
-mod words;
+pub mod words;
 
 use core::fmt;
 

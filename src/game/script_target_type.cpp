@@ -1,4 +1,4 @@
-// Which targets the editor of maps offers to a script.
+// Which targets the campaign editor offers to a script.
 //
 // Evidence: the game still has the four tables at 0x00993118. The one of the armies has a column
 // more than there are targets.

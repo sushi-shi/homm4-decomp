@@ -22,6 +22,7 @@ This branch is generated. To change something, see
 
 - [Errors in the original game](docs/bugs.md)
 - [Cheats, hidden things and cut features](docs/cut-features.md)
+- [What the archives still remember of older versions](docs/old-members.md)
 - [What came from Heroes III](docs/heroes3.md)
 - [What changed since the first release](docs/versions.md)
 - [Limits of the engine](docs/engine-limits.md)
@@ -73,7 +74,8 @@ you can leave out the two folders.
 
 ```sh
 cmake -S . -B build -G Ninja \
-  -DHOMM4_MSVC_DIR=/path/to/msvc6-sp5 -DHOMM4_DIRECTX_DIR=/path/to/directx-8.0
+  -DHOMM4_MSVC_DIR=/path/to/homm4-toolchain-vc6-sp5/msvc \
+  -DHOMM4_DIRECTX_DIR=/path/to/homm4-toolchain-directx-8.0/directx
 cmake --build build
 ```
 
@@ -88,8 +90,7 @@ in front on `INCLUDE` and `LIB`, and leave out the two folders.
 
 ### Visual Studio
 
-Write the pictures and the import libraries first. Without the path the
-pictures are grey:
+Write the icon and the cursor first. Without the path they are grey:
 
 ```sh
 python3 tools/retail_inputs.py /path/to/heroes4.exe

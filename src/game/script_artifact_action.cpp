@@ -149,8 +149,7 @@ void t_script_take_artifact::make_adjustment(t_creature_stack* stack, t_creature
 	{
 		bool            found = false;
 		t_artifact_type icon = artifacts[i].get_icon();
-
-		int backpack_count = stack->get_backpack_count();
+		int             backpack_count = stack->get_backpack_count();
 
 		for (int j = 0; !found && j < backpack_count; j++)
 		{

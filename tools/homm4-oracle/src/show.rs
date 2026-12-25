@@ -11,7 +11,7 @@ use homm4_resource::{
 };
 
 use crate::archive::{latin1, Failure};
-use crate::{campaign, palette};
+use crate::{campaign, palette, saved};
 
 /// A file of a kind as text, or nothing if there is no text for the kind.
 pub fn show(kind: &str, bytes: &[u8]) -> Option<Result<String, Failure>> {
@@ -69,6 +69,7 @@ pub fn show(kind: &str, bytes: &[u8]) -> Option<Result<String, Failure>> {
             return Some(campaign::member(reader).and_then(|file| campaign::show(&mut Reader::new(&file))));
         }
         "h4c" => return Some(campaign::show(reader)),
+        "saved_game" => return Some(saved::show(bytes)),
         "palette" => return Some(palette::palette(reader)),
         "brushes" => return Some(palette::brushes(reader)),
         _ => return image::image(out, kind, reader).map(|result| result.map(|()| text)),

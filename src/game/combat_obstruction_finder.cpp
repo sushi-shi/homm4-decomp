@@ -1,4 +1,3 @@
-// The search for places that a large creature cannot reach.
 #include "precompiled.h"
 #include "combat_obstruction_finder.h"
 
@@ -12,9 +11,10 @@
 
 #include <assert.h>
 
-int const k_small_footprint_size = 4;
+int const k_small_creature_size = 2;
+int const k_small_footprint_size = 4; // the small creature and the cells around it
 int const k_large_footprint_size = 7;
-int const k_wall_row = 54;
+int const k_wall_row = 54; // of a siege; the castle lies at the rows before it
 
 namespace
 {
@@ -103,6 +103,9 @@ void t_combat_obstruction_finder::initialize()
 	}
 }
 
+// The search for a large creature. It costs nothing until an obstacle is in the way: from there on
+// each cell costs 2, a diagonal step 3. So the cells that cost nothing are those that the creature
+// can reach.
 VA(0x0060ba80, 0x272)
 void t_combat_obstruction_finder::generate_paths()
 {
@@ -200,10 +203,11 @@ t_map_point_2d t_combat_obstruction_finder::find_closest_point(t_map_point_2d co
 	return result;
 }
 
+// Looks for a cell on which a small creature can stand, but which a large one does not reach.
 VA(0x0060be70, 0x173)
 bool t_combat_obstruction_finder::find_obstruction(t_map_point_2d& result)
 {
-	t_potential_creature creature(2);
+	t_potential_creature creature(k_small_creature_size);
 	t_map_point_2d       point;
 	t_map_point_2d       closest; // Dead in retail (never used)
 

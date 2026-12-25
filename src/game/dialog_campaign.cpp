@@ -110,7 +110,7 @@ void t_scenario_dialog::set_difficulty(t_difficulty difficulty)
 	}
 	if (m_difficulty_right_button.get() != 0)
 	{
-		if (m_difficulty == k_difficulty_heroic)
+		if (m_difficulty == k_difficulty_champion)
 			m_difficulty_right_button->enable(false);
 		else
 			m_difficulty_right_button->enable(true);
@@ -307,9 +307,9 @@ void t_scenario_dialog::create_icons()
 	layer = m_bitmaps->find("player_difficulty_box");
 	if (layer)
 	{
-		m_difficulty_box = new t_bitmap_layer_window(layer, point, m_background.get());
+		m_difficulty_box = new t_bitmap_layer_window(layer, point, m_background);
 		point = m_bitmaps->find("player_difficulty")->get_rect().top_left() - layer->get_rect().top_left();
-		m_difficulty_icon = new t_bitmap_group_window(m_difficulty_icons, point, 0, m_difficulty_box.get());
+		m_difficulty_icon = new t_bitmap_group_window(m_difficulty_icons, point, 0, m_difficulty_box);
 		set_help(m_difficulty_icon, help, "player_difficulty");
 	}
 	if (m_is_prologue)
@@ -392,7 +392,7 @@ void t_scenario_dialog::create_text()
 	if (m_is_prologue)
 	{
 		rect = m_bitmaps->find("creature_guard_text")->get_rect() + origin;
-		m_guard_text = new t_text_window(get_font(rect.height() / 2), rect, m_background.get(), "", t_pixel_24(0, 0, 0));
+		m_guard_text = new t_text_window(get_font(rect.height() / 2), rect, m_background, "", t_pixel_24(0, 0, 0));
 		m_guard_text->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 		m_guard_text->set_center_horizontal();
 		if (m_guards_can_move)
@@ -400,8 +400,7 @@ void t_scenario_dialog::create_text()
 		else
 			m_guard_text->set_text(k_text_guards_dont_move);
 		rect = m_bitmaps->find("player_difficulty_text")->get_rect() + origin;
-		m_difficulty_text = new t_text_window(get_font(rect.height() / 2), rect, m_background.get(), "",
-		                                      t_pixel_24(0, 0, 0));
+		m_difficulty_text = new t_text_window(get_font(rect.height() / 2), rect, m_background, "", t_pixel_24(0, 0, 0));
 		m_difficulty_text->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 		m_difficulty_text->set_center_horizontal();
 		set_difficulty(m_difficulty);
@@ -754,7 +753,7 @@ void t_multi_scenario_dialog::player_difficulty_right_clicked(t_button* button)
 {
 	enum_incr(m_difficulty);
 	if (m_difficulty >= k_difficulty_count)
-		m_difficulty = k_difficulty_heroic;
+		m_difficulty = k_difficulty_champion;
 	set_difficulty(m_difficulty);
 	if (m_map != 0)
 		m_map->set_player_difficulty(m_difficulty);

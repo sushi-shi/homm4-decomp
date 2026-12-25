@@ -55,6 +55,7 @@ public:
 	public:
 		t_item();
 
+		void click();
 		void lock(bool is_locked);
 		void set_selected(bool is_selected);
 		void set_visible(bool is_visible);
@@ -85,6 +86,7 @@ public:
 	virtual bool key_press(char key);
 	void         process_command_line(t_game_application::t_argument_map const& arguments);
 	virtual bool process_message(t_counted_ptr<t_network_message> message);
+	void         click(int index);
 	void         select(int index); // none with -1
 
 protected:

@@ -9,7 +9,7 @@
 
 // The first six come from the connection.
 //
-// Evidence: the names are ours. The Mac program has the type: there the constructor of
+// Evidence: the names are ours. The Mac version has the type: there the constructor of
 // t_network_message writes its parameter with put<t_network_message_type>.
 enum t_network_message_type
 {

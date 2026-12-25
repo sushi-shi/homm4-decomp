@@ -1444,9 +1444,9 @@ void paint_window_transparency(t_window* window, t_screen_point origin, t_window
 }
 
 // Dead in retail (never called): the game leaves by t_game_application::exit. Gives back the
-// surfaces, DirectDraw and COM. The debug build of 2002 took the window out of the full screen
-// first, with SetWindowLong(g_main_window, GWL_EXSTYLE, 0) as in set_resolution, and had no
-// CoUninitialize: its CoInitializeEx still stood in CommSession.
+// surfaces, DirectDraw and COM. The debug build took the window out of the full screen first, with
+// SetWindowLong(g_main_window, GWL_EXSTYLE, 0) as in set_resolution, and had no CoUninitialize: its
+// CoInitializeEx still stood in CommSession.
 //
 // Evidence: with that line and without CoUninitialize it has the size and the six calls of the
 // debug build at the same distances. In Complete the line is gone: LINK orders the imports by who

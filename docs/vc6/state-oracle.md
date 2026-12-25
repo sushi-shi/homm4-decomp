@@ -61,8 +61,9 @@ by the tool. A large function takes minutes: with `--seconds 50` the command sto
   | `priority` | 12 of 12 | `operands` | 5 of 5 |
   | `exit` | 11 of 11 | `end` | 1 of 1 |
 
-  `fall`, `before`, `phase` and `symbols` have no control, and `end` hardly one. The functions had 300 to 1500 bytes. One
-  decision was broken in each: how often the tool finds the way back from two is not measured.
+  `fall`, `before`, `phase` and `symbols` have no control, and `end` hardly one. The functions had 300 to 1500 bytes. With
+  two decisions of different kinds broken at once the tool undid 64 of 68 pairs, in 24 functions of six units. The four that it
+  answered with `source` had a `cost`, a `priority` or a `turn` broken together with a register.
 - When much code moved, a register is compared with that of another instruction, and the first step goes astray.
 - A `cost` says how many tuples, not which. A range that begins above 100 is hardly one statement.
 - What it forces is no evidence for a source. An object made this way is thrown away, and no function counts as matched by it.

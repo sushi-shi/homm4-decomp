@@ -8,7 +8,6 @@
 #include "button_cache.h"
 #include "enum_operators.h"
 #include "external_string.h"
-#include "font.h"
 #include "format_string.h"
 #include "handler.h"
 #include "hero_class_properties.h"

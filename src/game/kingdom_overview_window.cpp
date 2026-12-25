@@ -324,10 +324,7 @@ t_kingdom_overview_window::t_kingdom_overview_window(t_window* parent, t_adventu
 	create_army_list_screen();
 	create_hero_list_screen();
 	create_town_list_screen();
-	hide_army_list_screen();
-	hide_hero_list_screen();
-	show_town_list_screen(0);
-	m_scrollbar->set_position(0);
+	town_list_click(0);
 }
 
 VA(0x00753b20, 0x286)
@@ -458,12 +455,15 @@ void t_kingdom_overview_window::create_army_leader_frame(t_window* frame, t_army
 	value = (log(value) - log(100.0)) * 1000.0;
 	int maximum = (log(18000.0) - log(100.0)) * 1000.0;
 
-	layer = m_army_layout->find("mana_bar");
-	rect = layer->get_rect();
-	window = new t_window(rect, k_transparent, frame);
-	bar = new t_window(rect - rect.top_left(), k_invisible, window);
-	image = new t_bitmap_layer_window(layer, origin, bar, false);
-	set_bar_height(value, maximum, bar, image, window);
+	t_bitmap_layer const* experience_layer = m_army_layout->find("mana_bar");
+
+	rect = experience_layer->get_rect();
+
+	t_window* experience_window = new t_window(rect, k_transparent, frame);
+	t_window* experience_bar = new t_window(rect - rect.top_left(), k_invisible, experience_window);
+	t_window* experience_image = new t_bitmap_layer_window(experience_layer, origin, experience_bar, false);
+
+	set_bar_height(value, maximum, experience_bar, experience_image, experience_window);
 }
 
 VA(0x00754cd0, 0x1f3)

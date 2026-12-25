@@ -1637,10 +1637,7 @@ VA(0x00538910, 0x24)
 void t_army_dialog_base::close_dialog()
 {
 	if (is_open())
-	{
-		close_creature_windows();
-		close(true);
-	}
+		close_click(0);
 }
 
 VA(0x00538940, 0x1f2)

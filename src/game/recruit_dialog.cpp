@@ -138,9 +138,13 @@ void t_recruit_dialog::add_cost_icons(std::string const& name, t_window_list& ic
 	int                     count = cost.get_count(); // Dead in retail (never read)
 	t_cached_ptr<t_font>    font = get_font(16);
 	t_screen_rect           material_rect = m_material_icons->get_rect();
+	int                     height = font->get_height() + material_rect.height(); // Dead in retail (never read)
 	t_help_block const&     help = get_help_block("creature_purchase");
 	t_bitmap_layer const*   layer;
-	t_screen_rect           icon_rects[3];
+
+	assert(count > 0 && count <= 3);
+
+	t_screen_rect icon_rects[3];
 
 	layer = m_bitmaps->find(name + "_1");
 	icon_rects[0] = layer->get_rect();
@@ -159,6 +163,7 @@ void t_recruit_dialog::add_cost_icons(std::string const& name, t_window_list& ic
 	text_rects[2] = layer->get_rect();
 
 	t_screen_point point;
+	t_screen_rect  rect; // Dead in retail (never used)
 	int            place = 0;
 
 	for (int i = 0; i < k_material_count; i++)
@@ -343,6 +348,7 @@ void t_recruit_dialog::initialize(t_creature_type type, int available, t_materia
 	m_traits = &get_traits(type);
 	m_available = available;
 
+	t_screen_point        position(0, 0); // Dead in retail (never read)
 	t_bitmap_layer const* layer = m_bitmaps->find("background");
 	t_screen_rect         rect = layer->get_rect();
 
@@ -395,6 +401,7 @@ void t_recruit_dialog::set_cost_windows(std::vector<t_text_window*>& texts, t_ma
 	{
 		if (m_cost[i] == 0 && i != 0)
 			continue;
+		assert(place < texts.size());
 		texts[place]->set_color(t_pixel_24(0, 0, 0));
 		texts[place]->set_text(format_string("%i", cost[i]));
 		place++;
@@ -411,13 +418,14 @@ void t_recruit_dialog::set_creature(t_creature_type type, int available, int cos
 {
 	m_traits = &get_traits(type);
 	m_maximum = available;
-	m_available = available;
+	m_available = m_maximum;
 	m_cost = m_traits->cost;
 	if (cost >= 0)
 		m_cost[k_gold] = cost;
 	m_creature_type = type;
 	m_count = 0;
 
+	t_screen_point        position; // Dead in retail (never used)
 	std::string           text;
 	std::string           name = m_traits->plural_name;
 	std::string::iterator letter;
@@ -440,7 +448,7 @@ void t_recruit_dialog::set_creature(t_creature_type type, int available, int cos
 
 	if (affordable < m_maximum)
 		m_maximum = affordable;
-	if (affordable < 1)
+	if (affordable < minimum)
 		minimum = affordable;
 	m_count = m_maximum;
 	m_count_text->set_text(format_string("%i", m_count));

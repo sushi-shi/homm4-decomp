@@ -1143,6 +1143,7 @@ void t_stack_with_backpack::redistribute_artifacts(t_creature_array& army, t_art
 	{
 		t_artifact artifact = remove_backpack(0);
 
+		assert(artifact.get_icon() != k_artifact_none);
 		if (target == 0 || !target->add(artifact, true))
 			artifacts.push_back(artifact);
 	}

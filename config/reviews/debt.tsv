@@ -195,9 +195,9 @@ bare block	src/game/campaign_file_header.cpp	{	The filter writes its rest into t
 bare block	src/game/adventure_map.cpp	{	The filters write their rest, and the list of waiting objects ends, before the next statement: 2002 has the destructors at the same places and no helper.
 device for the inliner	src/game/ai_value.cpp	t_skill_mastery offense_tactics = k_mastery_none;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/ai_value.cpp	t_skill_mastery defense_tactics = k_mastery_none;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
-device for the inliner	src/game/castle_window.cpp	t_material_array const&*funds = m_player->get_funds();	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
-device for the inliner	src/game/castle_window.cpp	int*gold = m_player->get_funds()[[]k_gold];	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
-device for the inliner	src/game/castle_window.cpp	int*total_cost = 0;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/castle_window.cpp	t_material_array const&*funds = m_player->get_funds();*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/castle_window.cpp	int*gold = m_player->get_funds()[[]k_gold];*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/castle_window.cpp	int*total_cost = 0;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 bare number:font size	*	*get_font(*	The name of the function says what the number is. Equal sizes had no common name: the Chinese edition changed single ones, 16 to 18 in dialog_booty, mage_guild_window and new_map_dialog, 16 to 14 in dialog_marketplace. A size that stands in a file for three places of one kind has a name there.
 bare number:color	*	*t_pixel_24*(*	The three numbers are the color, and what it is for stands beside them, most often set_drop_shadow. The code makes it at each place, so there was no object with a name.
 bare number:screen size	*	*	The sizes of the screen. The original names what belongs to them by the number: g_interface_800, g_interface_1024.

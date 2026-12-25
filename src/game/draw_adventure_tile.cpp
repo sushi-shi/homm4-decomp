@@ -143,14 +143,11 @@ namespace
 			int start_row;
 
 			if (column < 32)
-				start_row = 31 - column;
+				start_row = (32 - column - 1) / 2;
 			else
-				start_row = column - 32;
-			start_row /= 2;
+				start_row = (column - 32) / 2;
 
-			int height = 31 - start_row;
-
-			height -= start_row;
+			int height = 32 - start_row * 2 - 1;
 
 			unsigned short const* source_ptr = source.get_column_ptr(column);
 			unsigned char const*  mask_ptr = mask.get_column(column);
@@ -1031,9 +1028,12 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 	}
 }
 
-// Evidence: exact in Complete, but the text may still differ in something small. Compiled with /Gr,
-// the campaign editor and the games 1.0 and 1.1 load column before mask behind the loops of
-// get_column_offset_array, twice; ours loads mask first.
+// Evidence: the row is halved in each branch. With `start_row /= 2` behind them Complete's code is
+// the same, but the campaign editor and the games 1.0 and 1.1, compiled with /Gr, load column in
+// front of mask behind the loops of get_column_offset_array, which that text does not give. The
+// spelling with 32, as in the functions below, has the size and the calls of the debug build.
+// 0x7077e0 is written alike: nothing there tells the two texts apart. The three functions with a
+// palette have the debug build's size only with `start_row /= 2`.
 VA(0x0070a280, 0x247)
 void draw_adventure_tile(t_composite_tile_texture const& source, t_composite_tile_texture& dest, int start_column,
                          int stop_column, t_transition_mask const& mask)
@@ -1056,14 +1056,11 @@ void draw_adventure_tile(t_composite_tile_texture const& source, t_composite_til
 		int start_row;
 
 		if (column < 32)
-			start_row = 31 - column;
+			start_row = (32 - column - 1) / 2;
 		else
-			start_row = column - 32;
-		start_row /= 2;
+			start_row = (column - 32) / 2;
 
-		int height = 31 - start_row;
-
-		height -= start_row;
+		int height = 32 - start_row * 2 - 1;
 
 		unsigned short const* source_ptr = source.get_column_ptr(column);
 		unsigned short*       dest_ptr = dest.get_column_ptr(column);

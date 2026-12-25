@@ -50,7 +50,7 @@ public:
 		}
 
 		operator t_adventure_object*();
-		t_owned_adv_object* operator->();
+		t_adventure_object* operator->();
 
 		union
 		{

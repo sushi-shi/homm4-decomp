@@ -690,7 +690,7 @@ same, but the initializers of static members of templates tell the two apart. Me
   need themselves waits for the next round.
 - It is enough that a function names the member, by a call, an address or a virtual table. Nobody has to call that function:
   an inline function of a header that no unit uses and a function that LINK drops count, too (measured with small additions to
-  four units). So such a place proves that a function was there, and neither its name nor its file.
+  three units). So such a place proves that a function was there, and neither its name nor its file.
 - A body inside its class is compiled before the first round, with everything it needs. Its statics get an initializer
   of their own in front of all others.
 - `<string>` names `ctype<wchar_t>::id` in the first round. So `ctype` comes first in an initializer only if no template

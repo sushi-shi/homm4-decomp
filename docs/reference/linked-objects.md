@@ -48,15 +48,18 @@ What follows from the lines that are missing:
   time, compiled with our compiler, names ten of the 13 and both of KERNEL32: `GetTickCount` and `QueryPerformanceCounter`, which
   the program does not import.
 - **Which seven files** is known for three, by their data: `gqueryreporting.c`, `md5c.c` and `nonport.c`, in this order. They have
-  24, 10 and 13 functions, all dropped. For the other four, the published files were compiled with our compiler and held against
-  three witnesses: nothing of them is in .data, the runtime's functions they name must stand no later than `clock`, and only one
-  more object of the runtime was dropped.
-  - `gstats.c`, `gserverlist.c`: no. They name `strncmp`, whose object stands much later (0x8ec070), and have pointers in .data.
-  - `pingerMain.c`, `chatSocket.c`: no. The first has a socket of -1 in .data, the second too much .bss.
+  24, 10 and 13 functions, all dropped. For the other four, 115 published files were compiled with our compiler and held against
+  what the program shows: nothing of the four is in .data, together they have 1,809 to 1,820 bytes of .bss, the runtime's
+  functions that they name stand no later than `clock`, one more object of the runtime was dropped, and three more names of WSOCK32.
+  LINK must find every name, also those in functions that it drops, so the seven files need no other of the library.
+  - **No set fits.** 866 sets of four are closed in this way, and none shows all of it. So one of the files is a version that
+    is not published, or the two C++ units named and hold some of it themselves.
+  - `gstats.c` is out: it names `strncmp`, whose object stands much later (0x8ec070), and has pointers in .data. `gserverlist.c` is
+    out for the same reasons, and it needs five files where four are missing, although it has the three names of WSOCK32.
   - `darray.c` and `hashtable.c` fit: `qsort` is all that they add to the runtime, and the program has no `qsort`. Not proven.
-  - `gcdkeyc.c` and `gcdkeys.c` are possible: they need the MD5 code and name `strncpy` and `strchr`. The published version is
-    younger and has a socket of -1 in .data. Not proven.
-  - Three names of WSOCK32 and `tolower` have no source among these.
+  - `gcdkeyc.c` and `gcdkeys.c` are possible: the first needs MD5, which must have a reader, and the second has .bss of about the
+    right size, 1,708 bytes. The published version is younger and has a socket of -1 in .data. Not proven.
+  - `tolower` is only named where keys are hashed (`gserver.c`, `gbucket.c`, the chat), never beside the CD keys.
 - **Five aliases in every version, a sixth with GameSpy.** `stricmp`, `strnicmp`, `memicmp`, `chdir` and `getcwd`: the map of 2002
   lists the last two under both spellings, at one address. `t_directory_changer` in directory_changer.h is the only place that
   calls both, and has them without the underscore now. The copy of that class in `dialog_file` must keep it: LINK finds the

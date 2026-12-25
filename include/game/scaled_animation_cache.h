@@ -1,6 +1,6 @@
 // An animation of the resource files that is made larger or smaller when it is read.
 //
-// Evidence: partial. The constructor (0x00810990) and set_origin (0x00810b90) have the data.
+// Evidence: the constructor (0x00810990) and set_origin (0x00810b90) have the data.
 #ifndef SCALED_ANIMATION_CACHE_H
 #define SCALED_ANIMATION_CACHE_H
 

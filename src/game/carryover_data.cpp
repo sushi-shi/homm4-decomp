@@ -508,6 +508,9 @@ bool t_carryover_data::append(std::streambuf& stream)
 	return true;
 }
 
+// Retail bug: where the player chooses the color, distribute_human_heroes has moved the heroes to
+// those of their color before, and this looks only at the others. So the artifacts of a hero who
+// does not come along stay with that hero, and nobody else on the map gets them.
 VA(0x005bc780, 0x395)
 void t_carryover_data::take_artifacts_from_heroes(t_artifact_set const& artifacts)
 {

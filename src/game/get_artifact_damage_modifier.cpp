@@ -304,14 +304,6 @@ bool t_sum_visitor::visit(t_artifact_effect& effect)
 	return false;
 }
 
-static int get_artifact_modifier(t_hero const& hero, t_artifact_effect_type type, t_artifact_target target);
-
-VA(0x00725580, 0x15)
-int get_artifact_speed_modifier(t_hero const& hero, t_artifact_target target)
-{
-	return get_artifact_modifier(hero, k_artifact_effect_speed, target);
-}
-
 VA(0x007255a0, 0x74)
 static int get_artifact_modifier(t_hero const& hero, t_artifact_effect_type type, t_artifact_target target)
 {
@@ -319,6 +311,12 @@ static int get_artifact_modifier(t_hero const& hero, t_artifact_effect_type type
 
 	hero.accept(visitor);
 	return visitor.get_modifier();
+}
+
+VA(0x00725580, 0x15)
+int get_artifact_speed_modifier(t_hero const& hero, t_artifact_target target)
+{
+	return get_artifact_modifier(hero, k_artifact_effect_speed, target);
 }
 
 VA(0x00725620, 0x12)
@@ -797,14 +795,6 @@ bool t_effect_presence_visitor::visit(t_artifact_effect& effect)
 	return effect.get_effect() == m_type;
 }
 
-static bool has_effect(t_hero const& hero, t_artifact_effect_type type, t_artifact const** artifact);
-
-VA(0x00726780, 0x12)
-bool has_seamans_hat(t_hero const& hero)
-{
-	return has_effect(hero, k_artifact_effect_seamans_hat, 0);
-}
-
 VA(0x007267a0, 0x7e)
 static bool has_effect(t_hero const& hero, t_artifact_effect_type type, t_artifact const** artifact)
 {
@@ -814,6 +804,12 @@ static bool has_effect(t_hero const& hero, t_artifact_effect_type type, t_artifa
 	if (result && artifact != 0)
 		*artifact = visitor.get_artifact();
 	return result;
+}
+
+VA(0x00726780, 0x12)
+bool has_seamans_hat(t_hero const& hero)
+{
+	return has_effect(hero, k_artifact_effect_seamans_hat, 0);
 }
 
 VA(0x00726820, 0x15)

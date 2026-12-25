@@ -34,7 +34,7 @@ Comments go by rules, one sentence at a time ([comments.py](../../scripts/homm4/
 | `// SIZE(type, bytes)` | goes |
 | `Dead in retail (never called)` and its like | `Never called`, `Never read`, `Unreachable`, `Unused`, `Redundant`, `Debug only` |
 | `Retail bug:` | stays |
-| `FLAGGED FOR CLEANUP (accepted for 100%): X. ...` | `Ours, not proven: X.` |
+| `FLAGGED FOR CLEANUP (accepted for 100%): X. ...`, `Chosen for the match, not proven: X. ...` | `Ours, not proven: X.` |
 | `FLAGGED FOR CLEANUP (a placeholder): X. ...`, `PLACEHOLDER (...): X. ...` | `A placeholder: X.` |
 | `X is chosen, not proven: ...`, also behind `Evidence:` | `X is ours, not proven.` |
 

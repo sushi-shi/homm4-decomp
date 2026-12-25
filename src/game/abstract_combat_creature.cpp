@@ -435,7 +435,7 @@ void t_abstract_combat_creature::update_original_army(t_creature_array** armies)
 		do_update_original_army(armies);
 }
 
-// The dead give their artifacts away.
+// A stack of which nobody is left gives its artifacts away. A dead hero keeps them.
 VA(0x0040d1d0, 0x3b)
 void t_abstract_combat_creature::redistribute_artifacts(t_creature_array** armies, t_artifact_list& artifacts)
 {

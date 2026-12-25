@@ -502,8 +502,9 @@ How they think, what they count and what they forget is told on [a page of its o
   player: their own army does 0.85 of its damage and the guards 1.15. The combat itself takes guards for neutral creatures and
   gives the computer 1 to 1.5, by the difficulty. So on the hardest level the army hits 1.8 times as hard as they expect, and
   banks lie untouched beside strong armies. For dwellings, garrisons and abandoned mines they have it right. The maps have 1,925
-  banks, on 170 of the 176. In the first release they had all fights wrong in this way. The patch brought the right numbers for
-  the other three and forgot the banks. (measured in the maps, since 2.0, `0x0064B7E0`, `0x0064B9B0`, `0x00479000`)
+  banks, on 170 of the 176. Before that patch the combat gave no such bonus, and they reckoned all fights with 0.85 and 1.15. The
+  patch brought the new numbers for the other three and forgot the banks. (measured in the maps, since 2.0, `0x0064B7E0`,
+  `0x0064B9B0`, `0x00479000`)
 - **The Brimstone Lodge, the Winter Lodge, the Desert Hut, the Barbarian's Camp and the Wet Log Inn** make only the ground easier
   for their armies. Yours also get 2 points of movement on the next six days. The maps have 367 of the five, on 109 maps.
   (measured in the maps, `0x00448EA0`)
@@ -910,10 +911,11 @@ the makers gave to their events; the player does not see them. How to read the s
   `0x0046B310`)
 - **An event of an army belongs to the army**, and is gone when its creatures and heroes go elsewhere. What a hero is to
   bring about, above all "Defeated", has to be an event of the hero. (read, `0x005239C0`)
-- **A place that belongs to nobody has no timed events**, though the editor offers "nobody" for them. They run at the beginning of
-  the owner's turn, and nobody has none. In "Barbarians from Below" a town was to get 30 berserkers and 6 nomads each week until
-  somebody takes it, and it gets none. Triggerable and continuous events do run. (measured in the maps, `0x0089CE10`,
-  `0x007D5750`)
+- **What belongs to nobody has no timed events**, though the editor offers "nobody" for them: no town, no other place, no army and
+  no hero in it. They run at the beginning of the owner's turn, and nobody has none. Triggerable and continuous events do run. It
+  happens on two maps. In "The Hidden Hand" the army of Ebis High Hand was to get an archangel and 40 squires every 14 days and
+  never grows. In "Fire and Ice" a town of nobody can go to blue on day 50, but only if somebody has taken it by then. (measured
+  in the maps, `0x0089CE10`, `0x007D5750`, `0x00524AC0`, `0x00732410`)
 - **A hero in a mine, a garrison or a sanctuary** has no timed, continuous and triggerable events until he or she comes out.
   In a town they go on. (read, `0x007D5750`, `0x007D5A10`, `0x007D5C50`)
 - **`player(...)`** is 0 for every player. To find out who did something, ask with `is_color` and set a variable for each color.

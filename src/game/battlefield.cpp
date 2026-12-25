@@ -118,6 +118,16 @@ inline t_combat_path_finder& t_battlefield::get_current_path_finder() const
 	return m_acting_creature->get_path_finder(false);
 }
 
+inline t_point_2d<t_rational<int> > t_battlefield::get_logical_point(t_screen_point const& point) const
+{
+	t_point_2d<t_rational<int> > const& ratio = get_view_ratio();
+
+	t_rational<int>                     y(point.y);
+	t_rational<int>                     x(point.x);
+
+	return t_point_2d<t_rational<int> >(x / ratio.x, y / ratio.y);
+}
+
 template <class t_iterator>
 inline t_iterator next_iterator(t_iterator iterator)
 {

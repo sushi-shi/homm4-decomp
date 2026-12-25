@@ -57,7 +57,7 @@ pub use names::{Building, Key, Material, Owner, TownKind};
 pub use object::*;
 pub use part::{
     As, Clock, Each, Fixed, Frame, Id, Inside, Known, Less, Listed, Maybe, Nothing, Number, Of, Optional, Part, Place,
-    Point, RawPoint, SameVersion, Set, Stored, Text, Unset, Versioned,
+    Point, RawPoint, SameVersion, Set, Sometimes, Stored, Text, Unset, Versioned,
 };
 pub use player::{ObeliskColour, Player};
 pub use replay::*;

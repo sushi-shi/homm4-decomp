@@ -24,6 +24,8 @@ pub enum Sort {
     Set,
     /// The game writes what happened to be in its memory. Two games that are the same can differ here.
     Unset,
+    /// The game sets it in some cases and leaves it in others, and the saved game does not say which one this is.
+    Sometimes,
     /// A time of the clock of the computer.
     Clock,
 }

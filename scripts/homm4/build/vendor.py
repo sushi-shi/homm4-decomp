@@ -1,7 +1,7 @@
 """homm4.build.vendor - the libraries of other makers that the game was linked with and that we do not have.
 
-    config/retail/vendor-imports.tsv   Bink and Miles: only the DLLs hold code
-        --> build/link/binkw32.lib, mss32.lib       import libraries, written here
+    config/retail/imports/*.c, *.def   Bink and Miles: only the DLLs hold code
+        --> build/link/binkw32.lib, mss32.lib       import libraries, written by LINK
     config/retail/stand-ins.tsv        SmartHeap, one object of Miles
         --> build/link/haw32m.lib, mss32.lib        cut out of the executable: STAND-INS, NOT RECONSTRUCTED
 
@@ -16,12 +16,19 @@ names that other objects use.
                                  v
     haw32m.obj   .text  .rdata  .data  .bss          _malloc, ??2@YAPAXI@Z, ...
 
-An import library has two objects for its DLL, which LINK loads whenever it takes an import, and one member for each import: an
-object in the old form (`lib /link50compat`), only the names in the new one. Bink and Miles have the old form, as the Rich header of
-the executable says: 22 objects of LIB 6.00.8447 are 2 + 13 of Bink, 2 + 4 of Miles, and one more import of Miles that was dropped.
+The makers of Bink and Miles got their import libraries from LINK, beside the DLL. So we link a DLL that has the same exports, with
+empty functions, with the same LINK and at the same time:
+
+    binkw32.c --CL--> binkw32.obj --LINK /DLL /LINK50COMPAT--+--> binkw32.lib
+                                                             +--> binkw32.dll, which nobody uses
+
+The library of Bink 1.0p proves it, which was published with the source of Jedi Outcast: a DLL with its 83 names gives that file, all
+58,414 bytes. Each import is an object in the old form there, not only a name, and the Rich header of our executable counts such
+objects, 22 of LINK 6.00.8447: 2 + 13 of Bink, 2 + 4 of Miles, and one more import of Miles that was dropped.
 """
 from __future__ import annotations
 
+import shutil
 import struct
 from bisect import bisect_left
 from collections import defaultdict
@@ -34,10 +41,11 @@ from homm4.core.pe import Pe
 from homm4.core.post_link import VIEW
 from homm4.core.project import SPEC, directx, find_ci, toolchain
 
-IMPORTS = tables.RETAIL / "vendor-imports.tsv"
+IMPORTS = tables.RETAIL / "imports"
+#: DLL -> the time when its maker linked it. LINK writes it into the library.
+DLLS = {"binkw32.dll": 957406694, "mss32.dll": 1003272951}
 STAND_INS = tables.RETAIL / "stand-ins.tsv"
 FLAGS = {".text": 0x60500020, ".rdata": 0x40400040, ".data": 0xC0400040, ".bss": 0xC0400080}
-WORD, SHORT = 0xC0300040, 0xC0200040
 
 
 def cut_out() -> dict[str, list[tuple[int, int]]]:
@@ -53,47 +61,19 @@ def identity(compiler: tuple[int, int] | None) -> list[coff.Symbol]:
     return [coff.Symbol("@comp.id", compiler[0] << 16 | compiler[1], -1, 0, coff.STATIC)] if compiler else []
 
 
-def comdat(section: coff.Section, number: int, selection: int, owner: int = 0) -> coff.Symbol:
-    """The symbol of a COMDAT section, which says when LINK takes a second copy and which section it follows."""
-    aux = struct.pack("<IHHIHB3x", section.size, len(section.relocations), 0, 0, owner, selection)
-    return coff.Symbol(section.name, 0, number, 0, coff.STATIC, aux)
-
-
 def compiler(row: dict[str, str]) -> tuple[int, int] | None:
     return None if row["compiler"] == "-" else tuple(map(int, row["compiler"].split("/")))
 
 
-def import_library(dll: str, rows: list[dict[str, str]]) -> list[tuple[str, bytes]]:
-    """The members of a DLL's import library: descriptor, end of the descriptors, end of the thunks, one for each name."""
-    base, lib = dll.rsplit(".", 1)[0], compiler(rows[0])
-    head = coff.Symbol(f"__IMPORT_DESCRIPTOR_{base}", 0, 1, 0, coff.EXTERNAL)
-    names = [coff.Symbol(".idata$6", 0, 2, 0, coff.STATIC),
-             *(coff.Symbol(f".idata${n}", 0xC0000040, 0, 0, coff.SECTION_CLASS) for n in (4, 5))]
-    ends = [coff.Symbol(name, 0, 0, 0, coff.EXTERNAL) for name in ("__NULL_IMPORT_DESCRIPTOR", f"\x7f{base}_NULL_THUNK_DATA")]
-    text = dll.encode() + b"\0" * (2 - len(dll) % 2)
-    descriptor = coff.Section(".idata$2", WORD, bytes(20), 20, [
-        coff.Relocation(offset, symbol, coff.DIR32NB) for offset, symbol in zip((12, 0, 16), names)])
-    objects = [
-        coff.Coff([descriptor, coff.Section(".idata$6", SHORT, text, len(text))],
-                  [*identity(lib), head, coff.Symbol(".idata$2", 0xC0000040, 1, 0, coff.SECTION_CLASS), *names, *ends]),
-        coff.Coff([coff.Section(".idata$3", WORD, bytes(20), 20)],
-                  [*identity(lib), coff.Symbol("__NULL_IMPORT_DESCRIPTOR", 0, 1, 0, coff.EXTERNAL)]),
-        coff.Coff([coff.Section(f".idata${n}", WORD, bytes(4), 4) for n in (5, 4)],
-                  [*identity(lib), coff.Symbol(ends[1].name, 0, 1, 0, coff.EXTERNAL)])]
-    files = [(dll, object_.write()) for object_ in objects]
-    for row in sorted(rows, key=lambda row: row["name"]):
-        entry = struct.pack("<H", int(row["hint"])) + row["name"].encode() + b"\0"
-        entry += b"\0" * (len(entry) % 2)
-        word = coff.Section(".idata$6", SHORT | coff.COMDAT, entry, len(entry))
-        name, slot = comdat(word, 4, 5, 2), coff.Symbol(f"__imp_{row['symbol']}", 0, 2, 0, coff.EXTERNAL)
-        thunk = coff.Section(".text", 0x60200020 | coff.COMDAT, b"\xff\x25\0\0\0\0", 6, [coff.Relocation(2, slot, coff.DIR32)])
-        slots = [coff.Section(f".idata${n}", WORD | coff.COMDAT, bytes(4), 4, [coff.Relocation(0, name, coff.DIR32NB)])
-                 for n in (5, 4)]
-        files.append((dll, coff.Coff([thunk, *slots, word], [
-            *identity(lib), comdat(thunk, 1, 1), coff.Symbol(row["symbol"], 0, 1, coff.FUNCTION_TYPE, coff.EXTERNAL),
-            comdat(slots[0], 2, 1), slot, comdat(slots[1], 3, 5, 2), name,
-            coff.Symbol(head.name, 0, 0, 0, coff.EXTERNAL)]).write()))
-    return files
+def import_library(dll: str, folder: Path) -> Path:
+    """The library that LINK writes beside a DLL with the exports of the maker's."""
+    stem, folder = dll.partition(".")[0], folder / "imports"
+    folder.mkdir(parents=True, exist_ok=True)
+    source, names, made = IMPORTS / f"{stem}.c", IMPORTS / f"{stem}.def", folder / f"{stem}.lib"
+    wine.tool("cl.exe", ["/c", "/Zl", f"/Fo{stem}.obj", wine.windows(source)], folder / f"{stem}.obj")
+    wine.tool("link.exe", ["/dll", "/noentry", "/link50compat", *([f"/def:{wine.windows(names)}"] if names.exists() else []),
+                           f"/out:{dll}", f"/implib:{stem}.lib", f"{stem}.obj"], made, clock=DLLS[dll])
+    return made
 
 
 @cache
@@ -106,15 +86,16 @@ def public_names() -> dict[int, list[str]]:
     return found
 
 
+def imported(library: Path) -> dict[str, str]:
+    """EnterCriticalSection, _EnterCriticalSection@4 -> __imp__EnterCriticalSection@4: a DLL exports either name."""
+    return {short: name for name in coff.public_names(library) if name.startswith("__imp__")
+            for short in (name[6:], name[7:].partition("@")[0])}
+
+
 @cache
 def system_imports() -> dict[str, str]:
-    """EnterCriticalSection -> __imp__EnterCriticalSection@4, from the import libraries of Windows."""
-    folder, found = toolchain(SPEC["toolchain"]["default"]) / "lib", {}
-    for library in ("KERNEL32.LIB", "USER32.LIB"):
-        for name in coff.public_names(find_ci(folder, library)):
-            if name.startswith("__imp__"):
-                found[name[7:].partition("@")[0]] = name
-    return found
+    folder = toolchain(SPEC["toolchain"]["default"]) / "lib"
+    return imported(find_ci(folder, "KERNEL32.LIB")) | imported(find_ci(folder, "USER32.LIB"))
 
 
 def stand_in(rows: list[dict[str, str]], imports: dict[str, str]) -> bytes:
@@ -181,22 +162,19 @@ def stand_in(rows: list[dict[str, str]], imports: dict[str, str]) -> bytes:
 
 
 def libraries(folder: Path) -> dict[str, int]:
-    """Write every library of the two tables into `folder`; name -> how many of its bytes are the original's own."""
-    files, own = defaultdict(list), defaultdict(int)
-    imports, stand_ins = defaultdict(list), defaultdict(list)
-    for row in tsv.read(IMPORTS):
-        imports[row["dll"]].append(row)
+    """Write every library into `folder`; name -> how many of its bytes are the original's own."""
+    imports, own, stand_ins = {dll.partition(".")[0]: import_library(dll, folder) for dll in DLLS}, defaultdict(int), defaultdict(list)
+    symbols = {short: name for library in imports.values() for short, name in imported(library).items()}
+    for library, made in imports.items():
+        shutil.copyfile(made, folder / f"{library}.lib")
     for row in tsv.read(STAND_INS):
         stand_ins[row["library"]].append(row)
         own[row["library"]] += (int(row["end"], 16) - int(row["start"], 16)) * (row["section"] not in (".bss", "common"))
-    symbols = {row["name"]: f"__imp_{row['symbol']}" for rows in imports.values() for row in rows}
-    for dll, rows in imports.items():
-        files[dll.rsplit(".", 1)[0].lower()] += import_library(dll, rows)
     for library, rows in stand_ins.items():
-        files[library].append((f"{library}.obj", stand_in(rows, symbols)))
-    for library, objects in files.items():
-        coff.archive(folder / f"{library}.lib", objects)
-    return {library: own[library] for library in files}
+        (folder / f"{library}.obj").write_bytes(stand_in(rows, symbols))
+        both = [wine.windows(imports[library])] if library in imports else []
+        wine.tool("lib.exe", [f"/out:{library}.lib", *both, f"{library}.obj"], folder / f"{library}.lib")
+    return {library: own[library] for library in (*imports, *stand_ins)}
 
 
 def places() -> list[Path]:

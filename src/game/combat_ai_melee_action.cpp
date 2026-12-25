@@ -19,63 +19,6 @@
 #include "isometric_map.h"
 #include "va.h"
 
-static int get_alternate_move_time(t_combat_creature const& creature, t_map_point_2d const& position,
-                                   t_counted_ptr<t_abstract_combat_object>& obstacle, t_map_point_2d& move_target);
-
-VA(0x005e3800, 0x2b1)
-t_combat_ai_melee_action::t_combat_ai_melee_action(t_battlefield& battlefield, t_counted_ptr<t_combat_creature> target,
-                                                   t_attack_angle const& attack_angle, bool unreachable)
-	: t_abstract_combat_ai_action(battlefield), m_attack_angle(attack_angle), m_target(target), m_unreachable(unreachable)
-{
-	t_combat_creature& creature = *battlefield.get_acting_creature();
-	int                movement = creature.get_combat_movement();
-
-	m_is_obstructed = m_unreachable;
-	m_move_target = attack_angle.position;
-	if (unreachable)
-	{
-		t_ai_combat_data_cache&    cache = battlefield.get_data_cache();
-		t_attack_angle_list const& angles = cache.get_attack_angles(creature, *m_target, true);
-
-		m_turns = 10;
-		if (angles.empty())
-		{
-			m_attack_angle.position = creature.get_cell_position();
-			m_attack_angle.angle = get_angle(m_attack_angle.position, creature.get_cell_position());
-			m_attack_angle.distance = 0;
-			m_attack_angle.path_cost = creature.get_combat_movement() * 10;
-		}
-		else
-		{
-			m_unreachable = false;
-			m_is_obstructed = true;
-			m_attack_angle = *angles.get_closest();
-			m_turns = get_alternate_move_time(creature, m_attack_angle.position, m_obstacle, m_move_target);
-		}
-	}
-	else
-	{
-		m_turns = (attack_angle.path_cost + movement - 1) / movement;
-		if (m_turns < 1)
-			m_turns = 1;
-		if (m_turns > 2)
-		{
-			t_counted_ptr<t_abstract_combat_object> obstacle;
-			t_map_point_2d                          move_target;
-			int                                     turns
-				= get_alternate_move_time(creature, m_attack_angle.position, obstacle, move_target);
-
-			if (m_turns > turns)
-			{
-				m_turns = turns;
-				m_is_obstructed = true;
-				m_obstacle = obstacle;
-				m_move_target = move_target;
-			}
-		}
-	}
-}
-
 static t_abstract_combat_object* get_attackable_obstacle(t_combat_creature const& creature, t_map_point_2d const& position);
 
 // Returns the turns that the creature needs if it destroys what stands in its way.
@@ -140,6 +83,60 @@ static int get_alternate_move_time(t_combat_creature const& creature, t_map_poin
 		}
 	}
 	return turns;
+}
+
+VA(0x005e3800, 0x2b1)
+t_combat_ai_melee_action::t_combat_ai_melee_action(t_battlefield& battlefield, t_counted_ptr<t_combat_creature> target,
+                                                   t_attack_angle const& attack_angle, bool unreachable)
+	: t_abstract_combat_ai_action(battlefield), m_attack_angle(attack_angle), m_target(target), m_unreachable(unreachable)
+{
+	t_combat_creature& creature = *battlefield.get_acting_creature();
+	int                movement = creature.get_combat_movement();
+
+	m_is_obstructed = m_unreachable;
+	m_move_target = attack_angle.position;
+	if (unreachable)
+	{
+		t_ai_combat_data_cache&    cache = battlefield.get_data_cache();
+		t_attack_angle_list const& angles = cache.get_attack_angles(creature, *m_target, true);
+
+		m_turns = 10;
+		if (angles.empty())
+		{
+			m_attack_angle.position = creature.get_cell_position();
+			m_attack_angle.angle = get_angle(m_attack_angle.position, creature.get_cell_position());
+			m_attack_angle.distance = 0;
+			m_attack_angle.path_cost = creature.get_combat_movement() * 10;
+		}
+		else
+		{
+			m_unreachable = false;
+			m_is_obstructed = true;
+			m_attack_angle = *angles.get_closest();
+			m_turns = get_alternate_move_time(creature, m_attack_angle.position, m_obstacle, m_move_target);
+		}
+	}
+	else
+	{
+		m_turns = (attack_angle.path_cost + movement - 1) / movement;
+		if (m_turns < 1)
+			m_turns = 1;
+		if (m_turns > 2)
+		{
+			t_counted_ptr<t_abstract_combat_object> obstacle;
+			t_map_point_2d                          move_target;
+			int                                     turns
+				= get_alternate_move_time(creature, m_attack_angle.position, obstacle, move_target);
+
+			if (m_turns > turns)
+			{
+				m_turns = turns;
+				m_is_obstructed = true;
+				m_obstacle = obstacle;
+				m_move_target = move_target;
+			}
+		}
+	}
 }
 
 static t_abstract_combat_object* get_attackable_obstacle(t_combat_creature const& creature, t_map_point_2d const& position)

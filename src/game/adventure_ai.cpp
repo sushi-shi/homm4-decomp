@@ -16,6 +16,7 @@
 #include "ai_army_builder.h"
 #include "ai_army_data_cache.h"
 #include "ai_town_data_cache.h"
+#include "ai_value.h"
 #include "alignment_relationship.h"
 #include "army.h"
 #include "army_array.h"
@@ -173,7 +174,7 @@ static void set_combat_effectiveness(t_simulated_combat& combat, t_creature_arra
 namespace
 {
 
-// Dead in retail (never called). Takes all artifacts from the stack.
+// Dead in retail (never reached): only swap_artifacts calls it. Takes all artifacts from the stack.
 void build_artifact_list(t_creature_stack& stack, t_artifact_list& artifacts)
 {
 	int count = stack.get_backpack_count();
@@ -860,7 +861,7 @@ void t_adventure_ai::reinforce_threatened_town(t_counted_ptr<t_town> town)
 	{
 		if (town->has(building))
 		{
-			t_creature_type creature = get_traits(town->get_town_type(), building).creature;
+			t_creature_type creature = get_traits(town->get_type(), building).creature;
 			int             population = town->get_population(creature);
 
 			if (population != 0)
@@ -1617,7 +1618,7 @@ void t_adventure_ai::mark_shipyards()
 		if (has_shipyard
 		    || town->can_build(k_building_shipyard) && town->is_enabled(k_building_shipyard) && !town->has_built())
 		{
-			t_building_traits const& traits = get_traits(town->get_town_type(), k_building_shipyard);
+			t_building_traits const& traits = get_traits(town->get_type(), k_building_shipyard);
 			t_material_array         cost = m_ship_cost;
 
 			if (!has_shipyard)
@@ -3330,6 +3331,36 @@ bool t_ai_army_builder::is_target_stronger() const
 	return m_is_target_stronger;
 }
 
+// Dead in retail (never reached): it is switched off. Gives the artifacts of both armies to the first one.
+//
+// Evidence: the debug build of October 2002 has this body, and nobody calls it there. The Mac version calls an empty function
+// behind build_armies in shuffle_armies and in reinforce_army, and both have an exception state without an action there: the
+// list in a branch that is never taken. How it is switched off is our reconstruction: the name, the body and the calls are
+// proven, but of the switch only its cost, 160 to 174, because both callers are exact there, with SP5 and with the compiler of
+// the Chinese edition. A variable gives 160, a constant 159 and a `return;` alone 148.
+void t_ai_army_builder::swap_artifacts(t_creature_array& army, t_creature_array& other)
+{
+	bool is_enabled = false;
+
+	if (!is_enabled)
+		return;
+
+	t_artifact_list artifacts;
+	int             i;
+
+	for (i = 0; i < t_creature_array::k_size; i++)
+	{
+		build_artifact_list(army[i], artifacts);
+		build_artifact_list(other[i], artifacts);
+	}
+
+	t_artifact_list::iterator artifact = artifacts.begin();
+	t_artifact_list::iterator last = artifacts.end();
+
+	while (artifact != last)
+		ai_give_artifact_to_army(army, *artifact++);
+}
+
 // ---------------------------------------------------------------------------------------------------------------------
 
 VA(0x00485b20, 0x147)
@@ -3702,9 +3733,6 @@ void get_production_options(t_player* player, std::vector<t_production_option>& 
 	}
 }
 
-// Not exact, like reinforce_army: behind each copy of build_armies the original has a state without an action in its
-// exception table: an object with a destructor in a branch that is never taken, as in vector::swap for unequal allocators.
-// US 2.2 has these states, the releases of 1.x have not. The debug build of October 2002, which is a 1.x, has our calls.
 VA(0x00486f80, 0x2e7)
 bool shuffle_armies(t_adventure_ai const& ai, t_creature_array& left, t_creature_array& right, bool& is_left_stronger,
                     bool destroy_empty)
@@ -3717,6 +3745,7 @@ bool shuffle_armies(t_adventure_ai const& ai, t_creature_array& left, t_creature
 		if (builder.is_target_stronger())
 		{
 			builder.build_armies(left, right);
+			builder.swap_artifacts(left, right);
 			if (destroy_empty && right.empty() && right.get_army() != 0)
 				right.get_army()->destroy();
 			is_left_stronger = true;
@@ -3725,6 +3754,7 @@ bool shuffle_armies(t_adventure_ai const& ai, t_creature_array& left, t_creature
 		else
 		{
 			builder.build_armies(right, left);
+			builder.swap_artifacts(right, left);
 			if (destroy_empty && left.empty() && left.get_army() != 0)
 				left.get_army()->destroy();
 			is_left_stronger = false;
@@ -3743,6 +3773,7 @@ void reinforce_army(t_adventure_ai const& ai, t_creature_array& army, t_creature
 	if (gain > 0)
 	{
 		builder.build_armies(army, other);
+		builder.swap_artifacts(army, other);
 		if (other.empty() && other.get_army() != 0 && !other.is_boat())
 			other.get_army()->destroy();
 	}
@@ -3880,11 +3911,11 @@ void t_creature_purchaser::calculate_tavern_options(t_town const& town)
 		if (has_tavern)
 			building_cost = 0;
 		else
-			building_cost = &get_traits(town.get_town_type(), k_building_tavern).cost;
+			building_cost = &get_traits(town.get_type(), k_building_tavern).cost;
 
 		int costs[k_hero_class_basic_count];
 
-		get_hero_hiring_cost(town.get_town_type(), costs);
+		get_hero_hiring_cost(town.get_type(), costs);
 		for (t_hero_class hero_class = t_hero_class(0); hero_class < k_hero_class_basic_count; enum_incr(hero_class))
 		{
 			int const& cost = costs[hero_class];
@@ -3969,7 +4000,7 @@ void t_creature_purchaser::apply_charges(t_town& town)
 	while (iter != end)
 	{
 		town.adjust_population(get_traits(iter->first).dwelling - k_building_dwelling_1, -iter->second);
-		++iter;
+		iter++;
 	}
 }
 
@@ -3989,7 +4020,7 @@ void t_creature_purchaser::go_shopping(t_adv_dwelling& dwelling, t_creature_arra
 	{
 		dwelling.set_fractional_population(dwelling.get_fractional_population()
 		                                   - iter->second * t_adv_dwelling::k_population_unit);
-		++iter;
+		iter++;
 	}
 	save_cost();
 	dwelling.update_state();

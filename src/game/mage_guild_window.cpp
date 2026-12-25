@@ -71,9 +71,9 @@ t_mage_guild_window::t_mage_guild_window(t_town const* town, t_army const* army,
 	t_window*       window;
 	int             i;
 
-	m_army = army;
 	m_page = 0;
 	m_town = town;
+	m_army = army;
 	m_bitmaps = k_mage_guild_bitmaps.get();
 	m_frame_bitmaps = k_frame_bitmaps.get();
 
@@ -308,6 +308,7 @@ static int const k_spell_positions[k_spell_level_count][k_guild_column_count][3]
 	{{1, 0, 0}, {2, 0, 0}, {3, 0, 0}},
 };
 
+// Evidence: Heroes IV 1.x adds 6 to top and bottom of the name of a spell; Complete still adds a point, now (0, 0).
 VA(0x007628b0, 0xe87)
 void t_mage_guild_window::create_spell_icons()
 {
@@ -371,7 +372,7 @@ void t_mage_guild_window::create_spell_icons()
 		window = new t_bitmap_layer_window(layer, window_rect.top_left(), m_index_window, false);
 		window->set_visible(false);
 		m_spell_backgrounds[page].push_back(window);
-		text_window = new t_text_window(get_font(14), name_rect + rect.top_left(), m_index_window, get_spell_name(spell),
+		text_window = new t_text_window(get_font(14), name_rect + rect.top_left() + t_screen_point(0, 0), m_index_window, get_spell_name(spell),
 		                                t_pixel_24(0, 0, 0), false, false);
 		text_window->set_center_horizontal(true);
 		text_window->set_center_vertical(true);

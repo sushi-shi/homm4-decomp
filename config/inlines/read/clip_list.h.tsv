@@ -1,0 +1,9 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_clip_list::begin()	300b9ee70a4d	names2	read beside 2002, nothing lost
+t_clip_list::begin() const	300b9ee70a4d	names2	read beside 2002, nothing lost
+t_clip_list::empty() const	c6087f910870	names2	read beside 2002, nothing lost
+t_clip_list::end()	ea39d02e8392	names2	read beside 2002, nothing lost
+t_clip_list::end() const	ea39d02e8392	names2	read beside 2002, nothing lost
+t_clip_list::get_extent() const	343ffa1801df	names2	read beside 2002, nothing lost
+t_clip_list::swap(t_clip_list &)	28808e643120	names2	read beside 2002, nothing lost

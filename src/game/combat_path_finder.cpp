@@ -130,14 +130,14 @@ void t_combat_path_finder::tower_initialization()
 // Marks what moves, or can be destroyed.
 static void mark_path_map(t_combat_path_map& map, t_combat_creature const* creature, bool ignores_targets)
 {
-	t_battlefield&                 battlefield = creature->get_battlefield();
-	t_combat_object_list::iterator iterator = battlefield.objects_begin();
-	t_combat_object_list::iterator stop = battlefield.objects_end();
-	bool                           can_pass_gate;
-	t_combat_path_blockage         blockage;
-	t_combat_path_blockage         tower_blockage;
-	t_combat_path_blockage         wall_blockage;
-	t_combat_path_blockage         gate_blockage;
+	t_battlefield const&                 battlefield = creature->get_battlefield();
+	t_combat_object_list::const_iterator iterator = battlefield.objects_begin();
+	t_combat_object_list::const_iterator stop = battlefield.objects_end();
+	bool                                 can_pass_gate;
+	t_combat_path_blockage               blockage;
+	t_combat_path_blockage               tower_blockage;
+	t_combat_path_blockage               wall_blockage;
+	t_combat_path_blockage               gate_blockage;
 
 	can_pass_gate = ignores_targets || battlefield.gate_is_open()
 	                || (creature->controlled_by(true) && !battlefield.gate_is_blocked());

@@ -109,7 +109,7 @@ t_attack_angle_list const& t_ai_combat_data_cache::get_attack_angles(t_combat_cr
 	key.ignores_targets = ignores_targets;
 
 	t_attack_angle_map::value_type                entry(key, t_attack_angle_list());
-	std::pair<t_attack_angle_map::iterator, bool> insertion = m_attack_angles.insert(entry);
+	std::pair<t_attack_angle_map::iterator, bool> insertion(m_attack_angles.insert(entry));
 
 	if (insertion.second)
 		generate_attack_angles(creature, target, creature.get_path_finder(ignores_targets), insertion.first->second);
@@ -224,7 +224,7 @@ int t_ai_combat_data_cache::get_approximate_first_casualty_time(t_combat_creatur
 
 static void trim(t_attack_angle_list& angles, int movement);
 
-// Not exact: only the places of the locals differ. A named local for the offset of `start` makes it exact, but the debug build of 2002 has no room for one.
+// Evidence: the debug build of 2002 constructs a fifth point behind is_gate() and has 8 bytes more for locals than one point needs there.
 VA(0x0050c4e0, 0x781)
 void t_ai_combat_data_cache::generate_attack_angles(t_combat_creature const& creature, t_attackable_object const& target,
                                                     t_combat_path_finder& path_finder, t_attack_angle_list& result)
@@ -252,9 +252,9 @@ void t_ai_combat_data_cache::generate_attack_angles(t_combat_creature const& cre
 	if (target.is_gate())
 		range = 0;
 
-	t_map_point_2d start;
-
-	start.row = start.column = -creature.get_footprint_size();
+	t_map_point_2d start; // Dead in retail (never used)
+	int            start_row = -creature.get_footprint_size();
+	int            start_column = start_row;
 
 	int half_size = creature.get_half_footprint_size();
 
@@ -304,9 +304,9 @@ void t_ai_combat_data_cache::generate_attack_angles(t_combat_creature const& cre
 
 		position.row -= range;
 		position.column -= range;
-		for (offset.row = start.row; offset.row < stop; offset.row++)
+		for (offset.row = start_row; offset.row < stop; offset.row++)
 		{
-			for (offset.column = start.column; offset.column < stop; offset.column++)
+			for (offset.column = start_column; offset.column < stop; offset.column++)
 			{
 				point = position + offset;
 				if (!battlefield.is_valid(point))
@@ -398,7 +398,7 @@ VA(0x0050ccd0, 0x13a)
 t_combat_creature_list const& t_ai_combat_data_cache::get_creature_interferes_with_list(t_combat_creature const& creature)
 {
 	t_interference_map::value_type                entry(&creature, t_combat_creature_list());
-	std::pair<t_interference_map::iterator, bool> insertion = m_creature_interferes_with.insert(entry);
+	std::pair<t_interference_map::iterator, bool> insertion(m_creature_interferes_with.insert(entry));
 
 	if (insertion.second)
 		creature.get_interfere_with_list(insertion.first->second);
@@ -409,7 +409,7 @@ VA(0x0050ce70, 0x133)
 t_combat_creature_list const& t_ai_combat_data_cache::get_interferes_with_creature_list(t_combat_creature const& creature)
 {
 	t_interference_map::value_type                entry(&creature, t_combat_creature_list());
-	std::pair<t_interference_map::iterator, bool> insertion = m_interferes_with_creature.insert(entry);
+	std::pair<t_interference_map::iterator, bool> insertion(m_interferes_with_creature.insert(entry));
 
 	if (insertion.second)
 		creature.get_interfered_by_list(insertion.first->second);
@@ -543,7 +543,7 @@ void t_ai_combat_data_cache::generate_base_area_effect_point_set(t_area_effect_s
 				for (iter = targets.begin(); iter != targets.end(); iter++)
 					area_point->add_creature(*iter);
 
-				std::pair<t_area_effect_point_set::iterator, bool> insertion = result.insert(area_point);
+				std::pair<t_area_effect_point_set::iterator, bool> insertion(result.insert(area_point));
 
 				(*insertion.first)->add_point(target->get_footprint_center() >> 4);
 			}
@@ -573,7 +573,7 @@ void t_ai_combat_data_cache::generate_base_area_effect_point_set(t_area_effect_s
 					add_creatures_for_point(*m_battlefield, get_cell_center(point), radius * 8, is_fire, *area_point);
 					if (!area_point->get_affected_list().empty())
 					{
-						std::pair<t_area_effect_point_set::iterator, bool> insertion = result.insert(area_point);
+						std::pair<t_area_effect_point_set::iterator, bool> insertion(result.insert(area_point));
 
 						(*insertion.first)->add_point(point);
 					}
@@ -615,7 +615,7 @@ void t_ai_combat_data_cache::generate_base_area_effect_point_set(t_area_effect_s
 			if (area_point->get_affected_list().empty())
 				continue;
 
-			std::pair<t_area_effect_point_set::iterator, bool> insertion = result.insert(area_point);
+			std::pair<t_area_effect_point_set::iterator, bool> insertion(result.insert(area_point));
 
 			(*insertion.first)->add_point(point);
 		}

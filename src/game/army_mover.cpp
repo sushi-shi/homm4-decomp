@@ -138,7 +138,7 @@ void t_army_mover::initialize(t_adventure_map_window* window, t_army* army, bool
 			}
 			if (is_boat)
 			{
-				if (map.is_land(point))
+				if (!map.is_ocean(point))
 				{
 					m_leaves_boat = true;
 					m_trigger_point = point;
@@ -881,6 +881,11 @@ t_enemy_army_mover::~t_enemy_army_mover()
 }
 
 void t_enemy_army_mover::expend_movement(int amount)
+{
+}
+
+// Evidence: folded with the ordinary functions at 0x0040f600, so this one is no inline function.
+void t_enemy_army_mover::mark_eluded_armies()
 {
 }
 

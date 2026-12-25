@@ -53,6 +53,7 @@ namespace
 VA(0x0079c250, 0xc)
 int get_mine_production(int material)
 {
+	assert(material >= 0 && material < k_material_count);
 	return k_production[material];
 }
 
@@ -107,8 +108,9 @@ VA(0x0079c7a0, 0x4c)
 void t_mine::process_new_day()
 {
 	t_ownable_garrisonable_adv_object::process_new_day();
-	if (get_owner_number() >= 0)
-		get_owner()->gain(get_material(), get_production());
+	if (get_owner_number() < 0)
+		return;
+	get_owner()->gain(get_material(), get_production());
 }
 
 VA(0x0079c7f0, 0x5fe)
@@ -226,33 +228,34 @@ void t_mine::visit(t_army* army, t_adventure_frame* frame, bool after_combat)
 		if (!empty())
 			place_gravestone();
 		set_owner(owner_number);
-		if (owner_number != -1 && !army->get_owner()->is_computer())
+		if (owner_number == -1 || army->get_owner()->is_computer())
 		{
-			std::string title = get_name();
-			std::string material_text;
-
-			material_text = format_string("%i %s", get_production(), get_material_name(get_material()).c_str());
-
-			std::string             text;
-			t_hero_keyword_replacer replacer;
-
-			replacer.add_keyword("%object_name", get_name());
-			replacer.add_keyword("%material", material_text);
-			replacer.add_keyword("%the_creatures", m_guards_text);
-
-			text = replacer(get_text(after_combat ? "defeat" : "initial"));
-
-			t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(frame);
-
-			dialog->set_text(text, k_justify_center);
-			dialog->set_title(get_name());
-			dialog->add_ok_button();
-			dialog->add_material(get_material(), get_production(), true, true);
-			dialog->open(get_dialog_bottom(army->get_position()), true, k_align_bottom, false);
-			dialog->run_modal(false);
-		}
-		else
 			report_capture(get_map(), get_owner(), army == 0 ? 0 : army->get_owner());
+			return;
+		}
+
+		std::string title = get_name();
+		std::string material_text;
+
+		material_text = format_string("%i %s", get_production(), get_material_name(get_material()).c_str());
+
+		std::string             text;
+		t_hero_keyword_replacer replacer;
+
+		replacer.add_keyword("%object_name", get_name());
+		replacer.add_keyword("%material", material_text);
+		replacer.add_keyword("%the_creatures", m_guards_text);
+
+		text = replacer(get_text(after_combat ? "defeat" : "initial"));
+
+		t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(frame);
+
+		dialog->set_text(text, k_justify_center);
+		dialog->set_title(get_name());
+		dialog->add_ok_button();
+		dialog->add_material(get_material(), get_production(), true, true);
+		dialog->open(get_dialog_bottom(army->get_position()), true, k_align_bottom, false);
+		dialog->run_modal(false);
 	}
 	else
 	{
@@ -265,8 +268,9 @@ void t_mine::visit(t_army* army, t_adventure_frame* frame, bool after_combat)
 VA(0x0079d780, 0x30)
 void t_mine::left_double_click(t_mouse_event const& event, t_adventure_frame* frame)
 {
-	if (m_map->get_local_player_number() == get_owner_number())
-		run_garrison_dialog(0);
+	if (m_map->get_local_player_number() != get_owner_number())
+		return;
+	run_garrison_dialog(0);
 }
 
 t_bitmap_cursor const& t_mine::get_cursor(t_adventure_map_window const& window, t_army const* army) const
@@ -298,10 +302,16 @@ void t_mine::destroy()
 VA(0x0079d840, 0x61)
 void t_mine::place(t_adventure_map& map, t_adv_map_point const& point)
 {
+	int income;
+
 	t_ownable_garrisonable_adv_object::place(map, point);
 	if (get_owner_number() >= 0)
 		get_owner()->add(this);
-	map.add_to_total_income(get_material() == k_gold ? k_gold_income : k_material_income);
+	if (get_material() == k_gold)
+		income = k_gold_income;
+	else
+		income = k_material_income;
+	map.add_to_total_income(income);
 }
 
 VA(0x0079d8b0, 0x3d)
@@ -342,13 +352,8 @@ float t_mine::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i
 	if (army.get_living_hero_count() == 0)
 		return 0.0f;
 
-	int   production = get_production();
-	float scale = ai.scale_for_aggression(army.get_owner(), get_owner());
-
-	float value = player->get_material_value(get_material()) * scale;
-
-	value *= k_ai_mine_value_multiplier;
-	return value * production;
+	return player->get_material_value(get_material()) * get_mine_production(get_material())
+	       * ai.scale_for_aggression(army.get_owner(), get_owner()) * k_ai_mine_value_multiplier;
 }
 
 VA(0x0079da00, 0x66)
@@ -468,10 +473,9 @@ void t_adv_vein::activate_trigger(t_army* army, t_adv_map_point const& point, t_
 VA(0x0079e5a0, 0xba)
 float t_adv_vein::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
-	t_player*               player = army.get_owner();
-	t_material_array const& funds = player->ai_get_discretionary_funds();
+	t_player* player = army.get_owner();
 
-	if (funds < m_cost)
+	if (player->ai_get_discretionary_funds() < m_cost)
 		return 0.0f;
 
 	t_material_array cost = player->get_material_values() * m_cost;

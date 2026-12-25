@@ -41,12 +41,8 @@ protected:
 	};
 
 	virtual void on_idle();
-	virtual void on_closed()
-	{
-	}
-	virtual void on_opened()
-	{
-	}
+	virtual void on_closed();
+	virtual void on_opened();
 
 	t_cached_ptr<t_bitmap_group>    m_bitmaps;
 	t_counted_ptr<t_window>         m_right_end;

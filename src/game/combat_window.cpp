@@ -290,6 +290,7 @@ namespace
 		t_remote_battlefield_creator(t_combat_window* window, t_combat_context* context, int const* dampener_bonuses,
 		                             t_combat_escape_data const* escape_data, t_town_image_level castle_level,
 		                             t_town_type town_type, bool is_garrison);
+		virtual ~t_remote_battlefield_creator();
 
 		virtual t_counted_ptr<t_battlefield> create(t_screen_point const& view_size, t_battlefield_terrain_map& map,
 		                                            std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > const& preset_maps,
@@ -335,6 +336,11 @@ namespace
 			m_dampener_bonuses[i] = dampener_bonuses[i];
 	}
 
+	// Evidence: LINK merged it with that of t_normal_battlefield_creator, as it does only with two ordinary functions.
+	t_remote_battlefield_creator::~t_remote_battlefield_creator()
+	{
+	}
+
 	VA(0x00629770, 0x9f)
 	t_counted_ptr<t_battlefield> t_remote_battlefield_creator::create(
 		t_screen_point const& view_size, t_battlefield_terrain_map& map,
@@ -361,7 +367,7 @@ namespace
 		{
 			get_network_manager()->add_message_processor(this);
 		}
-		virtual ~t_surrender_request_listener();
+		~t_surrender_request_listener();
 
 		virtual bool process_message(t_counted_ptr<t_network_message> message);
 
@@ -2082,9 +2088,9 @@ void t_combat_window::create_displays(t_window* background)
 VA(0x00631940, 0x123)
 void t_combat_window::update_status_icons()
 {
-	bool shows_icons = m_displayers.size() == 0;
-	bool shows_creature = m_ready_creature != 0 && m_displayers.size() == 0;
-	bool shows_action = m_displayers.size() != 0;
+	bool shows_icons = m_displayers.empty();
+	bool shows_creature = m_ready_creature != 0 && m_displayers.empty();
+	bool shows_action = !m_displayers.empty();
 	int  i;
 
 	if (shows_action)
@@ -2183,7 +2189,7 @@ void t_combat_window::display_creature_action(t_combat_action_message_displayer&
 {
 	if (!message.is_displayable())
 		return;
-	if (m_displayers.size() != 0)
+	if (!m_displayers.empty())
 	{
 		if (m_message.get_creature() != message.get_creature() || m_message.get_text() != message.get_text())
 		{
@@ -2201,15 +2207,14 @@ void t_combat_window::display_creature_action(t_combat_action_message_displayer&
 VA(0x00631f20, 0x63)
 void t_combat_window::end_displayed_creature_action(t_combat_action_message_displayer& displayer)
 {
-	if (m_displayers.begin() == m_displayers.end())
-		return;
+	t_displayer_list::iterator it;
 
-	t_displayer_list::iterator it = std::find(m_displayers.begin(), m_displayers.end(), &displayer);
-
+	for (it = m_displayers.begin(); it != m_displayers.end() && *it != &displayer; it++)
+		;
 	if (it == m_displayers.end())
 		return;
 	m_displayers.erase(it);
-	if (m_displayers.size() == 0)
+	if (m_displayers.empty())
 	{
 		m_message.clear();
 		update_status_icons();

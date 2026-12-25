@@ -16,19 +16,11 @@ public:
 	}
 	void stop_listening(); // takes itself off the list of the frame
 
-	virtual void close_dialog()
-	{
-	}
+	virtual void close_dialog();
 	virtual void on_frame_closed();
-	virtual void on_armies_changed()
-	{
-	}
-	virtual void on_materials_changed()
-	{
-	}
-	virtual void on_towns_changed()
-	{
-	}
+	virtual void on_armies_changed();
+	virtual void on_materials_changed();
+	virtual void on_towns_changed();
 
 protected:
 	t_adventure_frame* m_frame; // 0 after the frame has closed

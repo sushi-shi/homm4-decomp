@@ -6,7 +6,6 @@
 
 #include <exception>
 #include <streambuf>
-#include <string>
 
 class t_streambuf_read_failure : public std::exception
 {
@@ -55,7 +54,7 @@ inline bool write_string16(std::streambuf& stream, std::string const& value)
 	unsigned short length = value.length();
 
 	return write(stream, &length, sizeof(length)) == sizeof(length)
-	    && write(stream, value.c_str(), length) == length;
+	    && write(stream, value.data(), length) == length;
 }
 
 inline std::streambuf& operator>>(std::streambuf& stream, unsigned char& value)
@@ -128,9 +127,23 @@ inline std::streambuf& operator<<(std::streambuf& stream, unsigned int const& va
 	return stream;
 }
 
+inline std::streambuf& operator<<(std::streambuf& stream, bool const& value)
+{
+	if (write(stream, &value, sizeof(value)) != sizeof(value))
+		throw t_streambuf_write_failure();
+	return stream;
+}
+
 inline std::streambuf& operator<<(std::streambuf& stream, std::string const& value)
 {
 	if (!write_string16(stream, value))
+		throw t_streambuf_write_failure();
+	return stream;
+}
+
+inline std::streambuf& operator<<(std::streambuf& stream, unsigned long const& value)
+{
+	if (write(stream, &value, sizeof(value)) != sizeof(value))
 		throw t_streambuf_write_failure();
 	return stream;
 }

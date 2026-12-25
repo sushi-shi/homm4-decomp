@@ -133,6 +133,15 @@ void t_scroll_window::on_idle()
 	paint_windows();
 }
 
+// Evidence: this function and the next are folded with the ordinary ones at 0x0040f600, so none is an inline function.
+void t_scroll_window::on_closed()
+{
+}
+
+void t_scroll_window::on_opened()
+{
+}
+
 VA(0x0083a990, 0x14)
 void t_scroll_window::set_text(std::string const& text)
 {

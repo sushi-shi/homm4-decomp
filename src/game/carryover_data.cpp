@@ -63,8 +63,8 @@ namespace
 			if (!predicate(*parent, *iter))
 				break;
 			std::iter_swap(parent, iter);
-			iter = parent;
 			index = parent_index;
+			iter = parent;
 		}
 	}
 
@@ -111,8 +111,8 @@ namespace
 			if (!predicate(*iter, *child))
 				break;
 			std::iter_swap(child, iter);
-			iter = child;
 			index = child_index;
+			iter = child;
 		}
 	}
 
@@ -421,7 +421,12 @@ void t_carryover_data::add(t_artifact const& artifact, t_player_color color)
 VA(0x005bbeb0, 0x150)
 bool t_carryover_data::read(std::streambuf& stream)
 {
-	clear();
+	for (unsigned int i = 0; i < k_artifact_type_count; i++)
+		m_artifacts[i].clear();
+	m_scenario_scores.clear();
+	for (t_player_color color = static_cast<t_player_color>(0); color < k_max_players; enum_incr(color))
+		m_heroes[color].clear();
+	m_human_heroes.clear();
 	return append(stream);
 }
 

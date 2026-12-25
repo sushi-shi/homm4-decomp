@@ -3,10 +3,13 @@
 #ifndef EXTERNAL_STRING_H
 #define EXTERNAL_STRING_H
 
-#include <list>
 #include <string>
 
+#ifdef _DEBUG
+#include <list>
+
 #include "shared_ptr.h"
+#endif
 
 class t_string_table;
 
@@ -16,11 +19,10 @@ public:
 	t_external_string(std::string const& name);
 #ifdef _DEBUG
 	~t_external_string();
-#endif
 
-	// Loads the texts of the whole program and returns how many of them no table has. Only the
-	// debug build has a body for it.
+	// Loads the texts of the whole program and returns how many of them no table has.
 	static int load_all();
+#endif
 
 	static void add_table(t_string_table const& table);
 
@@ -47,16 +49,12 @@ public:
 	}
 
 private:
+#ifdef _DEBUG
 	typedef std::list<t_external_string*> t_list;
 
 	// The debug build keeps a list of all texts.
-	//
-	// Chosen for the match, not proven: Complete declares it and load_all too.
-	//
-	// Evidence: Complete has no variable for the list, so it has neither body. The Chinese
-	// edition's two functions with tables of skills ask for 7, 8 or 32 names more in front, and
-	// these declarations are 7.
 	static t_shared_ptr<t_list> get_list();
+#endif
 	void load_string();
 
 	std::string m_text;

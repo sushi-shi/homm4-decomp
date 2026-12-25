@@ -4,50 +4,50 @@
 name	kind	origin	home	evidence	signature	body	cost	first	uses	note
 std::_Addfac	template	stl	xlocale	vendor	template<class _F> locale std::_Addfac(locale _X, _F* _Fac)	-	-	-	-	inside of the library
 std::_Adjust_heap	template	stl	algorithm	vendor	template<class _RI, class _Pd, class _Ty, class _Pr> void std::_Adjust_heap(_RI _F, _Pd _H, _Pd _N, _Ty _V, _Pr _P)	-	-	-	-	inside of the library
-std::_Adjust_heap	template	stl	algorithm	vendor	void std::_Adjust_heap(T _F, U _H, U _N, V _V)	U _J = _H; U _K = 2 * _H + 2; for (; _K < _N; _K = 2 * _K + 2) {if (*(_F + _K) < *(_F + (_K - 1))) --_K; *(_F + _H) = *(_F + _K), _H = _K; } if (_K == _N) *(_F + _H) = *(_F + (_K - 1)), _H = _K - 1; std::_Push_heap(_F, _H, _J, _V);	-	-	-	inside of the library
-std::_Advance	template	stl	iterator	vendor	void std::_Advance(T& _I, U _N, std::bidirectional_iterator_tag)	for (; 0 < _N; --_N) ++_I; for (; _N < 0; ++_N) --_I;	-	-	-	inside of the library
-std::_Advance	template	stl	iterator	vendor	void std::_Advance(T& _I, U _N, std::forward_iterator_tag)	for (; 0 < _N; --_N) ++_I;	-	-	-	inside of the library
-std::_Advance	template	stl	iterator	vendor	void std::_Advance(T& _I, U _N, std::input_iterator_tag)	for (; 0 < _N; --_N) ++_I;	-	-	-	inside of the library
-std::_Advance	template	stl	iterator	vendor	void std::_Advance(T& _I, U _N, std::random_access_iterator_tag)	_I += _N;	-	-	-	inside of the library
-std::_Allocate	template	stl	xmemory	vendor	T* std::_Allocate(ptrdiff_t _N, T*)	if (_N < 0) _N = 0; return ((T *)operator new( (size_t)_N * sizeof (T)));	-	-	-	inside of the library
+std::_Adjust_heap	template	stl	algorithm	vendor	template<class _RI, class _Pd, class _Ty> void std::_Adjust_heap(_RI _F, _Pd _H, _Pd _N, _Ty _V)	-	-	-	-	inside of the library
+std::_Advance	template	stl	iterator	vendor	template<class _BI, class _D> void std::_Advance(_BI& _I, _D _N, bidirectional_iterator_tag)	-	-	-	-	inside of the library
+std::_Advance	template	stl	iterator	vendor	template<class _FI, class _D> void std::_Advance(_FI& _I, _D _N, forward_iterator_tag)	-	-	-	-	inside of the library
+std::_Advance	template	stl	iterator	vendor	template<class _II, class _D> void std::_Advance(_II& _I, _D _N, input_iterator_tag)	-	-	-	-	inside of the library
+std::_Advance	template	stl	iterator	vendor	template<class _RI, class _D> void std::_Advance(_RI& _I, _D _N, random_access_iterator_tag)	-	-	-	-	inside of the library
+std::_Allocate	template	stl	xmemory	vendor	template<class _Ty> _Ty* std::_Allocate(ptrdiff_t _N, _Ty*)	-	-	-	-	inside of the library
 std::_Buffered_merge	template	stl	algorithm	vendor	template<class _BI, class _Pd, class _Ty, class _Pr> void std::_Buffered_merge(_BI _F, _BI _M, _BI _L, _Pd _D1, _Pd _D2, _Temp_iterator<_Ty>& _Xb, _Pr _P)	-	-	-	-	inside of the library
-std::_Buffered_merge	template	stl	algorithm	vendor	void std::_Buffered_merge(T _F, T _M, T _L, U _D1, U _D2, std::_Temp_iterator<V>& _Xb)	if (_D1 == 0 || _D2 == 0) ; else if (_D1 + _D2 == 2) {if (*_M < *_F) std::iter_swap(_F, _M); } else if (_D1 <= _D2 && _D1 <= _Xb._Maxlen()) {std::copy(_F, _M, _Xb._Init()); std::merge(_Xb._First(), _Xb._Last(), _M, _L, _F); } else if (_D2 <= _Xb._Maxlen()) {std::copy(_M, _L, _Xb._Init()); std::_Merge_backward(_F, _M, _Xb._First(), _Xb._Last(), _L); } else {T _Fn, _Ln; U _D1n = 0; U _D2n = 0; if (_D2 < _D1) {_D1n = _D1 / 2; _Fn = _F; std::advance(_Fn, _D1n); _Ln = std::lower_bound(_M, _L, V(*_Fn)); std::_Distance(_M, _Ln, _D2n); } else {_D2n = _D2 / 2; _Ln = _M; std::advance(_Ln, _D2n); _Fn = std::upper_bound(_F, _M, V(*_Ln)); std::_Distance(_F, _Fn, _D1n); } T _Mn = std::_Buffered_rotate(_Fn, _M, _Ln, _D1 - _D1n, _D2n, _Xb); std::_Buffered_merge(_F, _Fn, _Mn, _D1n, _D2n, _Xb); std::_Buffered_merge(_Mn, _Ln, _L, _D1 - _D1n, _D2 - _D2n, _Xb); }	-	-	-	inside of the library
+std::_Buffered_merge	template	stl	algorithm	vendor	template<class _BI, class _Pd, class _Ty> void std::_Buffered_merge(_BI _F, _BI _M, _BI _L, _Pd _D1, _Pd _D2, _Temp_iterator<_Ty>& _Xb)	-	-	-	-	inside of the library
 std::_Buffered_merge_sort	template	stl	algorithm	vendor	template<class _BI, class _Pd, class _Ty, class _Pr> void std::_Buffered_merge_sort(_BI _F, _BI _L, _Pd _N, _Temp_iterator<_Ty>& _Xb, _Pr _P)	-	-	-	-	inside of the library
 std::_Buffered_merge_sort	template	stl	algorithm	vendor	template<class _BI, class _Pd, class _Ty> void std::_Buffered_merge_sort(_BI _F, _BI _L, _Pd _N, _Temp_iterator<_Ty>& _Xb)	-	-	-	-	inside of the library
-std::_Buffered_rotate	template	stl	algorithm	vendor	T std::_Buffered_rotate(T _F, T _M, T _L, U _D1, U _D2, std::_Temp_iterator<V>& _Xb)	if (_D1 <= _D2 && _D1 <= _Xb._Maxlen()) {std::copy(_F, _M, _Xb._Init()); std::copy(_M, _L, _F); return (std::copy_backward(_Xb._First(), _Xb._Last(), _L)); } else if (_D2 <= _Xb._Maxlen()) {std::copy(_M, _L, _Xb._Init()); std::copy_backward(_F, _M, _L); return (std::copy(_Xb._First(), _Xb._Last(), _F)); } else {std::rotate(_F, _M, _L); std::advance(_F, _D2); return (_F); }	-	-	-	inside of the library
+std::_Buffered_rotate	template	stl	algorithm	vendor	template<class _BI, class _Pd, class _Ty> _BI std::_Buffered_rotate(_BI _F, _BI _M, _BI _L, _Pd _D1, _Pd _D2, _Temp_iterator<_Ty>& _Xb)	-	-	-	-	inside of the library
 std::_Chunked_merge	template	stl	algorithm	vendor	template<class _BI, class _OI, class _Pd, class _Pr> void std::_Chunked_merge(_BI _F, _BI _L, _OI& _X, _Pd _D, _Pd _N, _Pr _P)	-	-	-	-	inside of the library
-std::_Chunked_merge	template	stl	algorithm	vendor	void std::_Chunked_merge(T _F, T _L, U& _X, V _D, V _N)	V _D2 = _D * 2; for (; _D2 <= _N; _N -= _D2) {T _F1 = _F; std::advance(_F1, _D); T _F2 = _F1; std::advance(_F2, _D); _X = std::merge(_F, _F1, _F1, _F2, _X); _F = _F2; } if (_N <= _D) std::copy(_F, _L, _X); else {T _F1 = _F; std::advance(_F1, _D); std::merge(_F, _F1, _F1, _L, _X); }	-	-	-	inside of the library
-std::_Construct	template	stl	xmemory	vendor	void std::_Construct(T* _P, const U& _V)	new ((void *)_P) T(_V);	-	-	-	inside of the library
-std::_Destroy	template	stl	xmemory	vendor	void std::_Destroy(T* _P)	_DESTRUCTOR(T, _P);	-	-	-	inside of the library
+std::_Chunked_merge	template	stl	algorithm	vendor	template<class _BI, class _OI, class _Pd> void std::_Chunked_merge(_BI _F, _BI _L, _OI& _X, _Pd _D, _Pd _N)	-	-	-	-	inside of the library
+std::_Construct	template	stl	xmemory	vendor	template<class _T1, class _T2> void std::_Construct(_T1* _P, const _T2& _V)	-	-	-	-	inside of the library
+std::_Destroy	template	stl	xmemory	vendor	template<class _Ty> void std::_Destroy(_Ty* _P)	-	-	-	-	inside of the library
 std::_Destroy	inline	stl	xmemory	vendor	void std::_Destroy(char* _P)	-	-	-	-	inside of the library
 std::_Destroy	inline	stl	xmemory	vendor	void std::_Destroy(wchar_t* _P)	-	-	-	-	inside of the library
-std::_Dist_type	template	stl	iterator	vendor	V* std::_Dist_type(const std::iterator<T, U, V>&)	return ((V *)0);	-	-	-	inside of the library
-std::_Dist_type	template	stl	iterator	vendor	ptrdiff_t* std::_Dist_type(const T*)	return ((ptrdiff_t *)0);	-	-	-	inside of the library
-std::_Distance	template	stl	utility	vendor	void std::_Distance(T _F, T _L, U& _N)	std::_Distance(_F, _L, _N, std::_Iter_cat(_F));	-	-	-	inside of the library
-std::_Distance	template	stl	utility	vendor	void std::_Distance(T _F, T _L, U& _N, std::bidirectional_iterator_tag)	for (; _F != _L; ++_F) ++_N;	-	-	-	inside of the library
-std::_Distance	template	stl	utility	vendor	void std::_Distance(T _F, T _L, U& _N, std::forward_iterator_tag)	for (; _F != _L; ++_F) ++_N;	-	-	-	inside of the library
-std::_Distance	template	stl	utility	vendor	void std::_Distance(T _F, T _L, U& _N, std::input_iterator_tag)	for (; _F != _L; ++_F) ++_N;	-	-	-	inside of the library
-std::_Distance	template	stl	utility	vendor	void std::_Distance(T _F, T _L, U& _N, std::random_access_iterator_tag)	_N += _L - _F;	-	-	-	inside of the library
-std::_Equal_range	template	stl	algorithm	vendor	std::pair<T, T> std::_Equal_range(T _F, T _L, const U& _V, V*)	V _N = 0; std::_Distance(_F, _L, _N); for (; 0 < _N; ) {V _N2 = _N / 2; T _M = _F; std::advance(_M, _N2); if (*_M < _V) _F = ++_M, _N -= _N2 + 1; else if (_V < *_M) _N = _N2; else {T _F2 = std::lower_bound(_F, _M, _V); std::advance(_F, _N); T _L2 = std::upper_bound(++_M, _F, _V); return (std::pair<T, T>(_F2, _L2)); }} return (std::pair<T, T>(_F, _F));	-	-	-	inside of the library
+std::_Dist_type	template	stl	iterator	vendor	template<class _C, class _Ty, class _D> _D* std::_Dist_type(const iterator<_C, _Ty, _D>&)	-	-	-	-	inside of the library
+std::_Dist_type	template	stl	iterator	vendor	template<class _Ty> ptrdiff_t* std::_Dist_type(const _Ty*)	-	-	-	-	inside of the library
+std::_Distance	template	stl	utility	vendor	template<class _II, class _D> void std::_Distance(_II _F, _II _L, _D& _N)	-	-	-	-	inside of the library
+std::_Distance	template	stl	utility	vendor	template<class _II, class _D> void std::_Distance(_II _F, _II _L, _D& _N, bidirectional_iterator_tag)	-	-	-	-	inside of the library
+std::_Distance	template	stl	utility	vendor	template<class _II, class _D> void std::_Distance(_II _F, _II _L, _D& _N, forward_iterator_tag)	-	-	-	-	inside of the library
+std::_Distance	template	stl	utility	vendor	template<class _II, class _D> void std::_Distance(_II _F, _II _L, _D& _N, input_iterator_tag)	-	-	-	-	inside of the library
+std::_Distance	template	stl	utility	vendor	template<class _RI, class _D> void std::_Distance(_RI _F, _RI _L, _D& _N, random_access_iterator_tag)	-	-	-	-	inside of the library
 std::_Equal_range	template	stl	algorithm	vendor	template<class _FI, class _Ty, class _Pd, class _Pr> pair<_FI, _FI> std::_Equal_range(_FI _F, _FI _L, const _Ty& _V, _Pr _P, _Pd*)	-	-	-	-	inside of the library
-std::_Fgetc	template	stl	fstream	vendor	bool std::_Fgetc(T& _C, _Filet* _Fi)	return (fread(&_C, sizeof (T), 1, _Fi) == 1);	-	-	-	inside of the library
-std::_Fgetc	inline	stl	fstream	vendor	bool std::_Fgetc(char& _C, _Filet* _Fi)	int _Ch; if ((_Ch = fgetc(_Fi)) == EOF) return (false); else {_C = (char)_Ch; return (true); }	-	-	-	inside of the library
-std::_Fgetc	inline	stl	fstream	vendor	bool std::_Fgetc(wchar_t& _C, _Filet* _Fi)	_Wint_t _Ch; if ((_Ch = fgetwc(_Fi)) == WEOF) return (false); else {_C = _Ch; return (true); }	-	-	-	inside of the library
+std::_Equal_range	template	stl	algorithm	vendor	template<class _FI, class _Ty, class _Pd> pair<_FI, _FI> std::_Equal_range(_FI _F, _FI _L, const _Ty& _V, _Pd*)	-	-	-	-	inside of the library
+std::_Fgetc	inline	stl	fstream	vendor	bool std::_Fgetc(char& _C, _Filet* _Fi)	-	-	-	-	inside of the library
+std::_Fgetc	inline	stl	fstream	vendor	bool std::_Fgetc(wchar_t& _C, _Filet* _Fi)	-	-	-	-	inside of the library
+std::_Fgetc	template	stl	fstream	vendor	template<class _E> bool std::_Fgetc(_E& _C, _Filet* _Fi)	-	-	-	-	inside of the library
 std::_Find_end	template	stl	algorithm	vendor	template<class _FI1, class _FI2, class _Pd1, class _Pd2, class _Pr> _FI1 std::_Find_end(_FI1 _F1, _FI1 _L1, _FI2 _F2, _FI2 _L2, _Pr _P, _Pd1*, _Pd2*)	-	-	-	-	inside of the library
 std::_Find_end	template	stl	algorithm	vendor	template<class _FI1, class _FI2, class _Pd1, class _Pd2> _FI1 std::_Find_end(_FI1 _F1, _FI1 _L1, _FI2 _F2, _FI2 _L2, _Pd1*, _Pd2*)	-	-	-	-	inside of the library
-std::_Fputc	template	stl	fstream	vendor	bool std::_Fputc(T _C, _Filet* _Fi)	return (fwrite(&_C, sizeof (T), 1, _Fi) == 1);	-	-	-	inside of the library
-std::_Fputc	inline	stl	fstream	vendor	bool std::_Fputc(char _C, _Filet* _Fi)	return (fputc(_C, _Fi) != EOF);	-	-	-	inside of the library
-std::_Fputc	inline	stl	fstream	vendor	bool std::_Fputc(wchar_t _C, _Filet* _Fi)	return (fputwc(_C, _Fi) != WEOF);	-	-	-	inside of the library
+std::_Fputc	inline	stl	fstream	vendor	bool std::_Fputc(char _C, _Filet* _Fi)	-	-	-	-	inside of the library
+std::_Fputc	inline	stl	fstream	vendor	bool std::_Fputc(wchar_t _C, _Filet* _Fi)	-	-	-	-	inside of the library
+std::_Fputc	template	stl	fstream	vendor	template<class _E> bool std::_Fputc(_E _C, _Filet* _Fi)	-	-	-	-	inside of the library
 std::_Getloctxt	template	stl	xlocale	vendor	template<class _E, class _II> int std::_Getloctxt(_II& _F, _II& _L, size_t _N, const _E* _S)	-	-	-	-	inside of the library
 std::_Inplace_merge	template	stl	algorithm	vendor	template<class _BI, class _Pd, class _Ty, class _Pr> void std::_Inplace_merge(_BI _F, _BI _M, _BI _L, _Pr _P, _Pd*, _Ty*)	-	-	-	-	inside of the library
-std::_Inplace_merge	template	stl	algorithm	vendor	void std::_Inplace_merge(T _F, T _M, T _L, U*, V*)	U _D1 = 0; std::_Distance(_F, _M, _D1); U _D2 = 0; std::_Distance(_M, _L, _D2); std::_Temp_iterator<V> _Xb(_D1 < _D2 ? _D1 : _D2); std::_Buffered_merge(_F, _M, _L, _D1, _D2, _Xb);	-	-	-	inside of the library
-std::_Insertion_sort	template	stl	algorithm	vendor	void std::_Insertion_sort(T _F, T _L)	std::_Insertion_sort_1(_F, _L, std::_Val_type(_F));	-	-	-	inside of the library
-std::_Insertion_sort	template	stl	algorithm	vendor	void std::_Insertion_sort(T _F, T _L, U _P)	std::_Insertion_sort_1(_F, _L, _P, std::_Val_type(_F));	-	-	-	inside of the library
-std::_Insertion_sort_1	template	stl	algorithm	vendor	void std::_Insertion_sort_1(T _F, T _L, U*)	if (_F != _L) for (T _M = _F; ++_M != _L; ) {U _V = *_M; if (!(_V < *_F)) std::_Unguarded_insert(_M, _V); else {std::copy_backward(_F, _M, _M + 1); *_F = _V; }}	-	-	-	inside of the library
-std::_Insertion_sort_1	template	stl	algorithm	vendor	void std::_Insertion_sort_1(T _F, T _L, V _P, U*)	if (_F != _L) for (T _M = _F; ++_M != _L; ) {U _V = *_M; if (!_P(_V, *_F)) std::_Unguarded_insert(_M, _V, _P); else {std::copy_backward(_F, _M, _M + 1); *_F = _V; }}	-	-	-	inside of the library
-std::_Iter_cat	template	stl	utility	vendor	T std::_Iter_cat(const std::iterator<T, U, V>&)	T _IterCatTag; T* _pIterCatTag; _pIterCatTag = &_IterCatTag; return (_IterCatTag);	-	-	-	inside of the library
-std::_Iter_cat	template	stl	utility	vendor	std::random_access_iterator_tag std::_Iter_cat(const T*)	std::random_access_iterator_tag _RandIterTag; std::random_access_iterator_tag* _pRandIterTag; _pRandIterTag = &_RandIterTag; return (_RandIterTag);	-	-	-	inside of the library
-std::_Iter_swap	template	stl	algorithm	vendor	void std::_Iter_swap(T _X, U _Y, V*)	V _Tmp = *_X; *_X = *_Y, *_Y = _Tmp;	-	-	-	inside of the library
+std::_Inplace_merge	template	stl	algorithm	vendor	template<class _BI, class _Pd, class _Ty> void std::_Inplace_merge(_BI _F, _BI _M, _BI _L, _Pd*, _Ty*)	-	-	-	-	inside of the library
+std::_Insertion_sort	template	stl	algorithm	vendor	template<class _RI, class _Pr> void std::_Insertion_sort(_RI _F, _RI _L, _Pr _P)	-	-	-	-	inside of the library
+std::_Insertion_sort	template	stl	algorithm	vendor	template<class _RI> void std::_Insertion_sort(_RI _F, _RI _L)	-	-	-	-	inside of the library
+std::_Insertion_sort_1	template	stl	algorithm	vendor	template<class _BI, class _Ty> void std::_Insertion_sort_1(_BI _F, _BI _L, _Ty*)	-	-	-	-	inside of the library
+std::_Insertion_sort_1	template	stl	algorithm	vendor	template<class _RI, class _Ty, class _Pr> void std::_Insertion_sort_1(_RI _F, _RI _L, _Pr _P, _Ty*)	-	-	-	-	inside of the library
+std::_Iter_cat	template	stl	utility	vendor	template<class _C, class _Ty, class _D> _C std::_Iter_cat(const iterator<_C, _Ty, _D>&)	-	-	-	-	inside of the library
+std::_Iter_cat	template	stl	utility	vendor	template<class _Ty> random_access_iterator_tag std::_Iter_cat(const _Ty*)	-	-	-	-	inside of the library
+std::_Iter_swap	template	stl	algorithm	vendor	template<class _FI1, class _FI2, class _Ty> void std::_Iter_swap(_FI1 _X, _FI2 _Y, _Ty*)	-	-	-	-	inside of the library
 std::_Locinfo::_Getcoll	member	stl	xlocinfo	vendor	_Collvec std::_Locinfo::_Getcoll() const	-	-	-	-	inside of the library
 std::_Locinfo::_Getctype	member	stl	xlocinfo	vendor	_Ctypevec std::_Locinfo::_Getctype() const	-	-	-	-	inside of the library
 std::_Locinfo::_Getcvt	member	stl	xlocinfo	vendor	_Cvtvec std::_Locinfo::_Getcvt() const	-	-	-	-	inside of the library
@@ -60,39 +60,39 @@ std::_Locinfo::_Getno	member	stl	xlocinfo	vendor	const char* std::_Locinfo::_Get
 std::_Locinfo::_Gettnames	member	stl	xlocinfo	vendor	_Timevec std::_Locinfo::_Gettnames() const	-	-	-	-	inside of the library
 std::_Locinfo::_Gettrue	member	stl	xlocinfo	vendor	const char* std::_Locinfo::_Gettrue() const	-	-	-	-	inside of the library
 std::_Locinfo::_Getyes	member	stl	xlocinfo	vendor	const char* std::_Locinfo::_Getyes() const	-	-	-	-	inside of the library
-std::_Lower_bound	template	stl	algorithm	vendor	T std::_Lower_bound(T _F, T _L, const U& _V, V*)	V _N = 0; std::_Distance(_F, _L, _N); for (; 0 < _N; ) {V _N2 = _N / 2; T _M = _F; std::advance(_M, _N2); if (*_M < _V) _F = ++_M, _N -= _N2 + 1; else _N = _N2; } return (_F);	-	-	-	inside of the library
 std::_Lower_bound	template	stl	algorithm	vendor	template<class _FI, class _Ty, class _Pd, class _Pr> _FI std::_Lower_bound(_FI _F, _FI _L, const _Ty& _V, _Pr _P, _Pd*)	-	-	-	-	inside of the library
+std::_Lower_bound	template	stl	algorithm	vendor	template<class _FI, class _Ty, class _Pd> _FI std::_Lower_bound(_FI _F, _FI _L, const _Ty& _V, _Pd*)	-	-	-	-	inside of the library
 std::_Make_heap	template	stl	algorithm	vendor	template<class _RI, class _Pd, class _Ty, class _Pr> void std::_Make_heap(_RI _F, _RI _L, _Pr _P, _Pd*, _Ty*)	-	-	-	-	inside of the library
-std::_Make_heap	template	stl	algorithm	vendor	void std::_Make_heap(T _F, T _L, U*, V*)	U _N = _L - _F; for (U _H = _N / 2; 0 < _H; ) --_H, std::_Adjust_heap(_F, _H, _N, V(*(_F + _H)));	-	-	-	inside of the library
-std::_Maklocstr	template	stl	xlocale	vendor	T* std::_Maklocstr(const char* _S, T*)	size_t _L = strlen(_S) + 1; T *_X = new T[_L]; for (T *_P = _X; 0 < _L; --_L, ++_P, ++_S) *_P = _WIDEN(T, *_S); return (_X);	-	-	-	inside of the library
-std::_Median	template	stl	algorithm	vendor	T std::_Median(T _X, T _Y, T _Z)	if (_X < _Y) return (_Y < _Z ? _Y : _X < _Z ? _Z : _X); else return (_X < _Z ? _X : _Y < _Z ? _Z : _Y);	-	-	-	inside of the library
-std::_Median	template	stl	algorithm	vendor	T std::_Median(T _X, T _Y, T _Z, U _P)	if (_P(_X, _Y)) return (_P(_Y, _Z) ? _Y : _P(_X, _Z) ? _Z : _X); else return (_P(_X, _Z) ? _X : _P(_Y, _Z) ? _Z : _Y);	-	-	-	inside of the library
-std::_Merge_backward	template	stl	algorithm	vendor	V std::_Merge_backward(T _F1, T _L1, U _F2, U _L2, V _X)	for (; ; ) if (_F1 == _L1) return (std::copy_backward(_F2, _L2, _X)); else if (_F2 == _L2) return (std::copy_backward(_F1, _L1, _X)); else if (*--_L2 < *--_L1) *--_X = *_L1, ++_L2; else *--_X = *_L2, ++_L1;	-	-	-	inside of the library
+std::_Make_heap	template	stl	algorithm	vendor	template<class _RI, class _Pd, class _Ty> void std::_Make_heap(_RI _F, _RI _L, _Pd*, _Ty*)	-	-	-	-	inside of the library
+std::_Maklocstr	template	stl	xlocale	vendor	template<class _E> _E* std::_Maklocstr(const char* _S, _E*)	-	-	-	-	inside of the library
+std::_Median	template	stl	algorithm	vendor	template<class _Ty, class _Pr> _Ty std::_Median(_Ty _X, _Ty _Y, _Ty _Z, _Pr _P)	-	-	-	-	inside of the library
+std::_Median	template	stl	algorithm	vendor	template<class _Ty> _Ty std::_Median(_Ty _X, _Ty _Y, _Ty _Z)	-	-	-	-	inside of the library
 std::_Merge_backward	template	stl	algorithm	vendor	template<class _BI1, class _BI2, class _BI3, class _Pr> _BI3 std::_Merge_backward(_BI1 _F1, _BI1 _L1, _BI2 _F2, _BI2 _L2, _BI3 _X, _Pr _P)	-	-	-	-	inside of the library
-std::_Narrow	template	stl	xlocale	vendor	int std::_Narrow(T _C)	return ((unsigned char)(char)_C);	-	-	-	inside of the library
-std::_Narrow	inline	stl	xlocale	vendor	int std::_Narrow(wchar_t _C)	return (wctob(_C));	-	-	-	inside of the library
+std::_Merge_backward	template	stl	algorithm	vendor	template<class _BI1, class _BI2, class _BI3> _BI3 std::_Merge_backward(_BI1 _F1, _BI1 _L1, _BI2 _F2, _BI2 _L2, _BI3 _X)	-	-	-	-	inside of the library
+std::_Narrow	inline	stl	xlocale	vendor	int std::_Narrow(wchar_t _C)	-	-	-	-	inside of the library
+std::_Narrow	template	stl	xlocale	vendor	template<class _E> int std::_Narrow(_E _C)	-	-	-	-	inside of the library
 std::_Nth_element	template	stl	algorithm	vendor	template<class _RI, class _Ty, class _Pr> void std::_Nth_element(_RI _F, _RI _Nth, _RI _L, _Pr _P, _Ty*)	-	-	-	-	inside of the library
 std::_Nth_element	template	stl	algorithm	vendor	template<class _RI, class _Ty> void std::_Nth_element(_RI _F, _RI _Nth, _RI _L, _Ty*)	-	-	-	-	inside of the library
-std::_Partial_sort	template	stl	algorithm	vendor	void std::_Partial_sort(T _F, T _M, T _L, U*)	std::make_heap(_F, _M); for (T _I = _M; _I < _L; ++_I) if (*_I < *_F) std::_Pop_heap(_F, _M, _I, U(*_I), std::_Dist_type(_F)); std::sort_heap(_F, _M);	-	-	-	inside of the library
-std::_Partial_sort	template	stl	algorithm	vendor	void std::_Partial_sort(T _F, T _M, T _L, V _P, U*)	std::make_heap(_F, _M, _P); for (T _I = _M; _I < _L; ++_I) if (_P(*_I, *_F)) std::_Pop_heap(_F, _M, _I, U(*_I), _P, std::_Dist_type(_F)); std::sort_heap(_F, _M, _P);	-	-	-	inside of the library
+std::_Partial_sort	template	stl	algorithm	vendor	template<class _RI, class _Ty, class _Pr> void std::_Partial_sort(_RI _F, _RI _M, _RI _L, _Pr _P, _Ty*)	-	-	-	-	inside of the library
+std::_Partial_sort	template	stl	algorithm	vendor	template<class _RI, class _Ty> void std::_Partial_sort(_RI _F, _RI _M, _RI _L, _Ty*)	-	-	-	-	inside of the library
 std::_Partial_sort_copy	template	stl	algorithm	vendor	template<class _II, class _RI, class _Pd, class _Ty, class _Pr> _RI std::_Partial_sort_copy(_II _F1, _II _L1, _RI _F2, _RI _L2, _Pr _P, _Pd*, _Ty*)	-	-	-	-	inside of the library
 std::_Partial_sort_copy	template	stl	algorithm	vendor	template<class _II, class _RI, class _Pd, class _Ty> _RI std::_Partial_sort_copy(_II _F1, _II _L1, _RI _F2, _RI _L2, _Pd*, _Ty*)	-	-	-	-	inside of the library
 std::_Pop_heap	template	stl	algorithm	vendor	template<class _RI, class _Pd, class _Ty, class _Pr> void std::_Pop_heap(_RI _F, _RI _L, _RI _X, _Ty _V, _Pr _P, _Pd*)	-	-	-	-	inside of the library
-std::_Pop_heap	template	stl	algorithm	vendor	void std::_Pop_heap(T _F, T _L, T _X, V _V, U*)	*_X = *_F; std::_Adjust_heap(_F, U(0), U(_L - _F), _V);	-	-	-	inside of the library
-std::_Pop_heap_0	template	stl	algorithm	vendor	void std::_Pop_heap_0(T _F, T _L, U*)	std::_Pop_heap(_F, _L - 1, _L - 1, U(*(_L - 1)), std::_Dist_type(_F));	-	-	-	inside of the library
-std::_Pop_heap_0	template	stl	algorithm	vendor	void std::_Pop_heap_0(T _F, T _L, V _P, U*)	std::_Pop_heap(_F, _L - 1, _L - 1, U(*(_L - 1)), _P, std::_Dist_type(_F));	-	-	-	inside of the library
+std::_Pop_heap	template	stl	algorithm	vendor	template<class _RI, class _Pd, class _Ty> void std::_Pop_heap(_RI _F, _RI _L, _RI _X, _Ty _V, _Pd*)	-	-	-	-	inside of the library
+std::_Pop_heap_0	template	stl	algorithm	vendor	template<class _RI, class _Ty, class _Pr> void std::_Pop_heap_0(_RI _F, _RI _L, _Pr _P, _Ty*)	-	-	-	-	inside of the library
+std::_Pop_heap_0	template	stl	algorithm	vendor	template<class _RI, class _Ty> void std::_Pop_heap_0(_RI _F, _RI _L, _Ty*)	-	-	-	-	inside of the library
 std::_Push_heap	template	stl	algorithm	vendor	template<class _RI, class _Pd, class _Ty, class _Pr> void std::_Push_heap(_RI _F, _Pd _H, _Pd _J, _Ty _V, _Pr _P)	-	-	-	-	inside of the library
-std::_Push_heap	template	stl	algorithm	vendor	void std::_Push_heap(T _F, U _H, U _J, V _V)	for (U _I = (_H - 1) / 2; _J < _H && *(_F + _I) < _V; _I = (_H - 1) / 2) *(_F + _H) = *(_F + _I), _H = _I; *(_F + _H) = _V;	-	-	-	inside of the library
+std::_Push_heap	template	stl	algorithm	vendor	template<class _RI, class _Pd, class _Ty> void std::_Push_heap(_RI _F, _Pd _H, _Pd _J, _Ty _V)	-	-	-	-	inside of the library
 std::_Push_heap_0	template	stl	algorithm	vendor	template<class _RI, class _Pd, class _Ty, class _Pr> void std::_Push_heap_0(_RI _F, _RI _L, _Pr _P, _Pd*, _Ty*)	-	-	-	-	inside of the library
-std::_Push_heap_0	template	stl	algorithm	vendor	void std::_Push_heap_0(T _F, T _L, U*, V*)	std::_Push_heap(_F, U(_L - _F - 1), U(0), V(*(_L - 1)));	-	-	-	inside of the library
-std::_Random_shuffle	template	stl	algorithm	vendor	void std::_Random_shuffle(T _F, T _L, U& _R, V*)	T _X = _F; for (V _D = 1; ++_X != _L; ++_D) std::iter_swap(_X, _F + V(_R(_D)));	-	-	-	inside of the library
-std::_Random_shuffle	template	stl	algorithm	vendor	void std::_Random_shuffle(T _F, T _L, U*)	const int _RBITS = 15; const int _RMAX = (1U << _RBITS) - 1; T _X = _F; for (U _D = 1; ++_X != _L; ++_D) {unsigned long _Rm = _RMAX; unsigned long _Rn = rand() & _RMAX; for (; _Rm < _D && _Rm != ~0UL; _Rm = _Rm << _RBITS | _RMAX) _Rn = _Rn << _RBITS | _RMAX; std::iter_swap(_X, _F + U(_Rn % _D)); }	-	-	-	inside of the library
-std::_Reverse	template	stl	algorithm	vendor	void std::_Reverse(T _F, T _L, std::bidirectional_iterator_tag)	for (; _F != _L && _F != --_L; ++_F) std::iter_swap(_F, _L);	-	-	-	inside of the library
-std::_Reverse	template	stl	algorithm	vendor	void std::_Reverse(T _F, T _L, std::random_access_iterator_tag)	for (; _F < _L; ++_F) std::iter_swap(_F, --_L);	-	-	-	inside of the library
-std::_Rotate	template	stl	algorithm	vendor	void std::_Rotate(T _F, T _M, T _L, U*, V*)	U _D = _M - _F; U _N = _L - _F; for (U _I = _D; _I != 0; ) {U _J = _N % _I; _N = _I, _I = _J; } if (_N < _L - _F) for (; 0 < _N; --_N) {T _X = _F + _N; T _Y = _X; V _V = *_X; T _Z = _Y + _D == _L ? _F : _Y + _D; while (_Z != _X) {*_Y = *_Z; _Y = _Z; _Z = _D < _L - _Z ? _Z + _D : _F + (_D - (_L - _Z)); } *_Y = _V; }	-	-	-	inside of the library
-std::_Rotate	template	stl	algorithm	vendor	void std::_Rotate(T _F, T _M, T _L, std::bidirectional_iterator_tag)	std::reverse(_F, _M); std::reverse(_M, _L); std::reverse(_F, _L);	-	-	-	inside of the library
-std::_Rotate	template	stl	algorithm	vendor	void std::_Rotate(T _F, T _M, T _L, std::forward_iterator_tag)	for (T _X = _M; ; ) {std::iter_swap(_F, _X); if (++_F == _M) if (++_X == _L) break; else _M = _X; else if (++_X == _L) _X = _M; }	-	-	-	inside of the library
-std::_Rotate	template	stl	algorithm	vendor	void std::_Rotate(T _F, T _M, T _L, std::random_access_iterator_tag)	std::_Rotate(_F, _M, _L, std::_Dist_type(_F), std::_Val_type(_F));	-	-	-	inside of the library
+std::_Push_heap_0	template	stl	algorithm	vendor	template<class _RI, class _Pd, class _Ty> void std::_Push_heap_0(_RI _F, _RI _L, _Pd*, _Ty*)	-	-	-	-	inside of the library
+std::_Random_shuffle	template	stl	algorithm	vendor	template<class _RI, class _Pd> void std::_Random_shuffle(_RI _F, _RI _L, _Pd*)	-	-	-	-	inside of the library
+std::_Random_shuffle	template	stl	algorithm	vendor	template<class _RI, class _Pf, class _Pd> void std::_Random_shuffle(_RI _F, _RI _L, _Pf& _R, _Pd*)	-	-	-	-	inside of the library
+std::_Reverse	template	stl	algorithm	vendor	template<class _BI> void std::_Reverse(_BI _F, _BI _L, bidirectional_iterator_tag)	-	-	-	-	inside of the library
+std::_Reverse	template	stl	algorithm	vendor	template<class _RI> void std::_Reverse(_RI _F, _RI _L, random_access_iterator_tag)	-	-	-	-	inside of the library
+std::_Rotate	template	stl	algorithm	vendor	template<class _BI> void std::_Rotate(_BI _F, _BI _M, _BI _L, bidirectional_iterator_tag)	-	-	-	-	inside of the library
+std::_Rotate	template	stl	algorithm	vendor	template<class _FI> void std::_Rotate(_FI _F, _FI _M, _FI _L, forward_iterator_tag)	-	-	-	-	inside of the library
+std::_Rotate	template	stl	algorithm	vendor	template<class _RI, class _Pd, class _Ty> void std::_Rotate(_RI _F, _RI _M, _RI _L, _Pd*, _Ty*)	-	-	-	-	inside of the library
+std::_Rotate	template	stl	algorithm	vendor	template<class _RI> void std::_Rotate(_RI _F, _RI _M, _RI _L, random_access_iterator_tag)	-	-	-	-	inside of the library
 std::_Search	template	stl	algorithm	vendor	template<class _FI1, class _FI2, class _Pd1, class _Pd2, class _Pr> _FI1 std::_Search(_FI1 _F1, _FI1 _L1, _FI2 _F2, _FI2 _L2, _Pr _P, _Pd1*, _Pd2*)	-	-	-	-	inside of the library
 std::_Search	template	stl	algorithm	vendor	template<class _FI1, class _FI2, class _Pd1, class _Pd2> _FI1 std::_Search(_FI1 _F1, _FI1 _L1, _FI2 _F2, _FI2 _L2, _Pd1*, _Pd2*)	-	-	-	-	inside of the library
 std::_Search_n	template	stl	algorithm	vendor	template<class _FI1, class _Pd2, class _Ty, class _Pd1, class _Pr> _FI1 std::_Search_n(_FI1 _F1, _FI1 _L1, _Pd2 _N, const _Ty& _V, _Pr _P, _Pd1*)	-	-	-	-	inside of the library
@@ -106,9 +106,9 @@ std::_Stable_partition	template	stl	algorithm	vendor	template<class _FI, class _
 std::_Stable_sort	template	stl	algorithm	vendor	template<class _BI, class _Pd, class _Ty, class _Pr> void std::_Stable_sort(_BI _F, _BI _L, _Pd _N, _Temp_iterator<_Ty>& _Xb, _Pr _P)	-	-	-	-	inside of the library
 std::_Stable_sort	template	stl	algorithm	vendor	template<class _BI, class _Pd, class _Ty, class _Pr> void std::_Stable_sort(_BI _F, _BI _L, _Pd*, _Ty*, _Pr _P)	-	-	-	-	inside of the library
 std::_Stable_sort	template	stl	algorithm	vendor	template<class _BI, class _Pd, class _Ty> void std::_Stable_sort(_BI _F, _BI _L, _Pd _N, _Temp_iterator<_Ty>& _Xb)	-	-	-	-	inside of the library
-std::_Stable_sort	template	stl	algorithm	vendor	void std::_Stable_sort(T _F, T _L, U*, V*)	U _N = 0; std::_Distance(_F, _L, _N); std::_Temp_iterator<V> _Xb(_N); std::_Stable_sort(_F, _L, _N, _Xb);	-	-	-	inside of the library
-std::_Strcoll	template	stl	xlocinfo	vendor	int std::_Strcoll(const T* _F1, const T* _L1, const T* _F2, const T* _L2, const std::_Locinfo::_Collvec*)	for (; _F1 != _L1 && _F2 != _L2; ++_F1, ++_F2) if (*_F1 < *_F2) return (-1); else if (*_F2 < *_F1) return (+1); return (_F2 != _L2 ? -1 : _F1 != _L1 ? +1 : 0);	-	-	-	inside of the library
-std::_Strxfrm	template	stl	xlocinfo	vendor	size_t std::_Strxfrm(T* _F1, T* _L1, const T* _F2, const T* _L2, const std::_Locinfo::_Collvec*)	size_t _N = _L2 - _F2; if (_N <= _L1 - _F1) memcpy(_F1, _F2, _N * sizeof (T)); return (_N);	-	-	-	inside of the library
+std::_Stable_sort	template	stl	algorithm	vendor	template<class _BI, class _Pd, class _Ty> void std::_Stable_sort(_BI _F, _BI _L, _Pd*, _Ty*)	-	-	-	-	inside of the library
+std::_Strcoll	template	stl	xlocinfo	vendor	template<class _E> int std::_Strcoll(const _E* _F1, const _E* _L1, const _E* _F2, const _E* _L2, const _Locinfo::_Collvec*)	-	-	-	-	inside of the library
+std::_Strxfrm	template	stl	xlocinfo	vendor	template<class _E> size_t std::_Strxfrm(_E* _F1, _E* _L1, const _E* _F2, const _E* _L2, const _Locinfo::_Collvec*)	-	-	-	-	inside of the library
 std::_Temp_iterator::_First	template	stl	memory	vendor	_Pty std::_Temp_iterator::_First() const	-	-	-	-	inside of the library
 std::_Temp_iterator::_Init	template	stl	memory	vendor	_Temp_iterator<_Ty>& std::_Temp_iterator::_Init()	-	-	-	-	inside of the library
 std::_Temp_iterator::_Last	template	stl	memory	vendor	_Pty std::_Temp_iterator::_Last() const	-	-	-	-	inside of the library
@@ -216,30 +216,30 @@ std::_Tree::swap	template	stl	xtree	vendor	void std::_Tree::swap(_Myt& _X)	-	-	-
 std::_Tree::upper_bound	template	stl	xtree	vendor	const_iterator std::_Tree::upper_bound(const _K& _Kv) const	-	-	-	-	-
 std::_Tree::upper_bound	template	stl	xtree	vendor	iterator std::_Tree::upper_bound(const _K& _Kv)	-	-	-	-	-
 std::_Tree::~_Tree	template	stl	xtree	vendor	std::_Tree::~_Tree()	-	-	-	-	-
-std::_Ungetc	inline	stl	fstream	vendor	bool std::_Ungetc(char _C, _Filet* _Fi)	return (ungetc((unsigned char)_C, _Fi) != EOF);	-	-	-	inside of the library
-std::_Ungetc	template	stl	fstream	vendor	bool std::_Ungetc(const T& _C, _Filet* _Fi, size_t _N)	const unsigned char *_P = (const unsigned char *)&_C; for (_P += _N; 0 < _N && ungetc(*--_P, _Fi) != EOF; --_N) ; if (_N == 0) return (true); else {for (; _N < sizeof (T); ++_N) fgetc(_Fi); return (false); }	-	-	-	inside of the library
-std::_Ungetc	inline	stl	fstream	vendor	bool std::_Ungetc(wchar_t _C, _Filet* _Fi)	return (ungetwc(_C, _Fi) != WEOF);	-	-	-	inside of the library
+std::_Ungetc	inline	stl	fstream	vendor	bool std::_Ungetc(char _C, _Filet* _Fi)	-	-	-	-	inside of the library
+std::_Ungetc	inline	stl	fstream	vendor	bool std::_Ungetc(wchar_t _C, _Filet* _Fi)	-	-	-	-	inside of the library
 std::_Ungetc	template	stl	fstream	vendor	template<class _E> bool std::_Ungetc(const _E& _C, _Filet* _Fi)	-	-	-	-	inside of the library
-std::_Unguarded_insert	template	stl	algorithm	vendor	void std::_Unguarded_insert(T _L, U _V)	for (T _M = _L; _V < *--_M; _L = _M) *_L = *_M; *_L = _V;	-	-	-	inside of the library
-std::_Unguarded_insert	template	stl	algorithm	vendor	void std::_Unguarded_insert(T _L, U _V, V _P)	for (T _M = _L; _P(_V, *--_M); _L = _M) *_L = *_M; *_L = _V;	-	-	-	inside of the library
-std::_Unguarded_partition	template	stl	algorithm	vendor	T std::_Unguarded_partition(T _F, T _L, U _Piv)	for (; ; ++_F) {for (; *_F < _Piv; ++_F) ; for (; _Piv < *--_L; ) ; if (_L <= _F) return (_F); std::iter_swap(_F, _L); }	-	-	-	inside of the library
-std::_Unguarded_partition	template	stl	algorithm	vendor	T std::_Unguarded_partition(T _F, T _L, U _Piv, V _P)	for (; ; ++_F) {for (; _P(*_F, _Piv); ++_F) ; for (; _P(_Piv, *--_L); ) ; if (_L <= _F) return (_F); std::iter_swap(_F, _L); }	-	-	-	inside of the library
-std::_Unique_copy	template	stl	algorithm	vendor	U std::_Unique_copy(T _F, T _L, U _X, V _P, std::bidirectional_iterator_tag)	return (std::_Unique_copy(_F, _L, _X, _P, std::forward_iterator_tag()));	-	-	-	inside of the library
-std::_Unique_copy	template	stl	algorithm	vendor	U std::_Unique_copy(T _F, T _L, U _X, V _P, std::forward_iterator_tag)	T _Fb = _F; for (*_X++ = *_Fb; ++_F != _L; ) if (!_P(*_Fb, *_F)) _Fb = _F, *_X++ = *_Fb; return (_X);	-	-	-	inside of the library
-std::_Unique_copy	template	stl	algorithm	vendor	U std::_Unique_copy(T _F, T _L, U _X, V _P, std::input_iterator_tag)	return (std::_Unique_copy(_F, _L, _X, _P, std::_Val_type(_F)));	-	-	-	inside of the library
-std::_Unique_copy	template	stl	algorithm	vendor	U std::_Unique_copy(T _F, T _L, U _X, V _P, std::random_access_iterator_tag)	return (std::_Unique_copy(_F, _L, _X, _P, std::forward_iterator_tag()));	-	-	-	inside of the library
-std::_Unique_copy	template	stl	algorithm	vendor	U std::_Unique_copy(T _F, T _L, U _X, V*)	V _V = *_F; for (*_X++ = _V; ++_F != _L; ) if (!(_V == *_F)) _V = *_F, *_X++ = _V; return (_X);	-	-	-	inside of the library
-std::_Unique_copy	template	stl	algorithm	vendor	U std::_Unique_copy(T _F, T _L, U _X, std::bidirectional_iterator_tag)	return (std::_Unique_copy(_F, _L, _X, std::forward_iterator_tag()));	-	-	-	inside of the library
-std::_Unique_copy	template	stl	algorithm	vendor	U std::_Unique_copy(T _F, T _L, U _X, std::forward_iterator_tag)	T _Fb = _F; for (*_X++ = *_Fb; ++_F != _L; ) if (!(*_Fb == *_F)) _Fb = _F, *_X++ = *_Fb; return (_X);	-	-	-	inside of the library
-std::_Unique_copy	template	stl	algorithm	vendor	U std::_Unique_copy(T _F, T _L, U _X, std::input_iterator_tag)	return (std::_Unique_copy(_F, _L, _X, std::_Val_type(_F)));	-	-	-	inside of the library
-std::_Unique_copy	template	stl	algorithm	vendor	U std::_Unique_copy(T _F, T _L, U _X, std::random_access_iterator_tag)	return (std::_Unique_copy(_F, _L, _X, std::forward_iterator_tag()));	-	-	-	inside of the library
+std::_Ungetc	template	stl	fstream	vendor	template<class _E> bool std::_Ungetc(const _E& _C, _Filet* _Fi, size_t _N)	-	-	-	-	inside of the library
+std::_Unguarded_insert	template	stl	algorithm	vendor	template<class _BI, class _Ty> void std::_Unguarded_insert(_BI _L, _Ty _V)	-	-	-	-	inside of the library
+std::_Unguarded_insert	template	stl	algorithm	vendor	template<class _RI, class _Ty, class _Pr> void std::_Unguarded_insert(_RI _L, _Ty _V, _Pr _P)	-	-	-	-	inside of the library
+std::_Unguarded_partition	template	stl	algorithm	vendor	template<class _RI, class _Ty, class _Pr> _RI std::_Unguarded_partition(_RI _F, _RI _L, _Ty _Piv, _Pr _P)	-	-	-	-	inside of the library
+std::_Unguarded_partition	template	stl	algorithm	vendor	template<class _RI, class _Ty> _RI std::_Unguarded_partition(_RI _F, _RI _L, _Ty _Piv)	-	-	-	-	inside of the library
+std::_Unique_copy	template	stl	algorithm	vendor	template<class _BI, class _OI, class _Pr> _OI std::_Unique_copy(_BI _F, _BI _L, _OI _X, _Pr _P, bidirectional_iterator_tag)	-	-	-	-	inside of the library
+std::_Unique_copy	template	stl	algorithm	vendor	template<class _BI, class _OI> _OI std::_Unique_copy(_BI _F, _BI _L, _OI _X, bidirectional_iterator_tag)	-	-	-	-	inside of the library
+std::_Unique_copy	template	stl	algorithm	vendor	template<class _FI, class _OI, class _Pr> _OI std::_Unique_copy(_FI _F, _FI _L, _OI _X, _Pr _P, forward_iterator_tag)	-	-	-	-	inside of the library
+std::_Unique_copy	template	stl	algorithm	vendor	template<class _FI, class _OI> _OI std::_Unique_copy(_FI _F, _FI _L, _OI _X, forward_iterator_tag)	-	-	-	-	inside of the library
+std::_Unique_copy	template	stl	algorithm	vendor	template<class _II, class _OI, class _Pr> _OI std::_Unique_copy(_II _F, _II _L, _OI _X, _Pr _P, input_iterator_tag)	-	-	-	-	inside of the library
 std::_Unique_copy	template	stl	algorithm	vendor	template<class _II, class _OI, class _Ty, class _Pr> _OI std::_Unique_copy(_II _F, _II _L, _OI _X, _Pr _P, _Ty*)	-	-	-	-	inside of the library
-std::_Upper_bound	template	stl	algorithm	vendor	T std::_Upper_bound(T _F, T _L, const U& _V, V*)	V _N = 0; std::_Distance(_F, _L, _N); for (; 0 < _N; ) {V _N2 = _N / 2; T _M = _F; std::advance(_M, _N2); if (!(_V < *_M)) _F = ++_M, _N -= _N2 + 1; else _N = _N2; } return (_F);	-	-	-	inside of the library
+std::_Unique_copy	template	stl	algorithm	vendor	template<class _II, class _OI, class _Ty> _OI std::_Unique_copy(_II _F, _II _L, _OI _X, _Ty*)	-	-	-	-	inside of the library
+std::_Unique_copy	template	stl	algorithm	vendor	template<class _II, class _OI> _OI std::_Unique_copy(_II _F, _II _L, _OI _X, input_iterator_tag)	-	-	-	-	inside of the library
+std::_Unique_copy	template	stl	algorithm	vendor	template<class _RI, class _OI, class _Pr> _OI std::_Unique_copy(_RI _F, _RI _L, _OI _X, _Pr _P, random_access_iterator_tag)	-	-	-	-	inside of the library
+std::_Unique_copy	template	stl	algorithm	vendor	template<class _RI, class _OI> _OI std::_Unique_copy(_RI _F, _RI _L, _OI _X, random_access_iterator_tag)	-	-	-	-	inside of the library
 std::_Upper_bound	template	stl	algorithm	vendor	template<class _FI, class _Ty, class _Pd, class _Pr> _FI std::_Upper_bound(_FI _F, _FI _L, const _Ty& _V, _Pr _P, _Pd*)	-	-	-	-	inside of the library
-std::_Val_type	template	stl	iterator	vendor	T* std::_Val_type(const T*)	return ((T *)0);	-	-	-	inside of the library
-std::_Val_type	template	stl	iterator	vendor	U* std::_Val_type(const std::iterator<T, U, V>&)	return ((U *)0);	-	-	-	inside of the library
-std::_Widen	template	stl	xlocale	vendor	T std::_Widen(char _Ch, T*)	return (_Ch);	-	-	-	inside of the library
-std::_Widen	inline	stl	xlocale	vendor	wchar_t std::_Widen(char _Ch, wchar_t*)	return (btowc(_Ch));	-	-	-	inside of the library
+std::_Upper_bound	template	stl	algorithm	vendor	template<class _FI, class _Ty, class _Pd> _FI std::_Upper_bound(_FI _F, _FI _L, const _Ty& _V, _Pd*)	-	-	-	-	inside of the library
+std::_Val_type	template	stl	iterator	vendor	template<class _C, class _Ty, class _D> _Ty* std::_Val_type(const iterator<_C, _Ty, _D>&)	-	-	-	-	inside of the library
+std::_Val_type	template	stl	iterator	vendor	template<class _Ty> _Ty* std::_Val_type(const _Ty*)	-	-	-	-	inside of the library
+std::_Widen	template	stl	xlocale	vendor	template<class _E> _E std::_Widen(char _Ch, _E*)	-	-	-	-	inside of the library
+std::_Widen	inline	stl	xlocale	vendor	wchar_t std::_Widen(char _Ch, wchar_t*)	-	-	-	-	inside of the library
 std::_cpp_max	template	stl	xutility	vendor	const T& std::_cpp_max(const T& _X, const T& _Y)	return (_X < _Y ? _Y : _X);	-	-	-	-
 std::_cpp_max	template	stl	xutility	vendor	const T& std::_cpp_max(const T& _X, const T& _Y, U _P)	return (_P(_X, _Y) ? _Y : _X);	-	-	-	-
 std::_cpp_min	template	stl	xutility	vendor	const T& std::_cpp_min(const T& _X, const T& _Y)	return (_Y < _X ? _Y : _X);	-	-	-	-

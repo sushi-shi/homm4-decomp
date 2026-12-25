@@ -16,7 +16,8 @@ char const t_resource_traits<t_campaign_file>::extension[] = "h4c";
 
 namespace
 {
-	unsigned short const k_campaign_file_version = 1;
+	DATA(0x00a5c58c)
+	unsigned short k_campaign_file_version = 1;
 }
 
 VA(0x005a84f0, 0x6d)

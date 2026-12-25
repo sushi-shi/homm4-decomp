@@ -10,6 +10,7 @@
 #include "dib_section.h"
 #include "direct_paint_surface.h"
 #include "direct_surface_16.h"
+#include "elements_of.h"
 #include "operating_system_interface.h"
 #include "override_input_handler.h"
 #include "owned_array.h"
@@ -135,29 +136,32 @@ HINSTANCE t_operating_system_interface::get_game_windows_instance()
 	return g_instance;
 }
 
-DATA(0x00ad24d8)
-t_mouse_event_handler g_left_button_down_handler;
+namespace
+{
+	DATA(0x00ad24d8)
+	t_mouse_event_handler g_left_button_down_handler;
 
-DATA(0x00ad24d4)
-t_mouse_event_handler g_left_button_up_handler;
+	DATA(0x00ad24d4)
+	t_mouse_event_handler g_left_button_up_handler;
 
-DATA(0x00ad24d0)
-t_mouse_event_handler g_left_button_double_clicked_handler;
+	DATA(0x00ad24d0)
+	t_mouse_event_handler g_left_button_double_clicked_handler;
 
-DATA(0x00ad24cc)
-t_mouse_event_handler g_right_button_down_handler;
+	DATA(0x00ad24cc)
+	t_mouse_event_handler g_right_button_down_handler;
 
-DATA(0x00ad24c8)
-t_mouse_event_handler g_right_button_up_handler;
+	DATA(0x00ad24c8)
+	t_mouse_event_handler g_right_button_up_handler;
 
-DATA(0x00ad24c4)
-t_mouse_event_handler g_right_button_double_clicked_handler;
+	DATA(0x00ad24c4)
+	t_mouse_event_handler g_right_button_double_clicked_handler;
 
-DATA(0x00ad24c0)
-t_key_pressed_handler g_key_pressed_handler;
+	DATA(0x00ad24c0)
+	t_key_pressed_handler g_key_pressed_handler;
 
-DATA(0x00ad24bc)
-t_char_pressed_handler g_char_pressed_handler;
+	DATA(0x00ad24bc)
+	t_char_pressed_handler g_char_pressed_handler;
+}
 
 VA(0x008d0600, 0x75)
 void set_left_button_down_handler(t_mouse_event_handler handler)
@@ -833,7 +837,7 @@ static t_key_code translate_key_code(int windows_key)
 	{
 		for (i = 0; i < 256; i++)
 			key_codes[i] = k_key_none;
-		for (i = 0; i < sizeof(k_key_codes) / sizeof(k_key_codes[0]); i++)
+		for (i = 0; i < ELEMENTS_OF(k_key_codes); i++)
 			key_codes[k_key_codes[i].windows_key] = k_key_codes[i].code;
 		is_initialized = true;
 	}

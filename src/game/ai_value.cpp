@@ -917,12 +917,14 @@ static float ai_value_of_evil_hour(t_hero const* hero, t_creature_array const* a
 		{
 			float stack_value = stack.ai_value();
 
-			if (stack.get_creature() != 0)
+			if (stack.get_const_creature() != 0)
 				stack_value *= modifier + 1.0f;
 			loss += stack_value * 0.2f;
 		}
 	}
-	return value * 0.4 - loss;
+	double gain = value * 0.4;
+
+	return gain - loss;
 }
 
 static float ai_value_of_prayer_spell(t_hero const* hero, t_creature_array const* army)

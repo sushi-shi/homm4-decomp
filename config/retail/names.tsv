@@ -778,7 +778,6 @@ rva	kind	unit	name
 0x3a5800	function	-	??_Gt_combat_context_remote@?%C:\Work\game\network_combat.cpp731931284@@UAEPAXI@Z
 0x3a5820	function	-	??1t_combat_context_remote@?%C:\Work\game\network_combat.cpp731931284@@UAE@XZ
 0x3a67d0	function	-	??0t_persistant_grail_data_source@@QAE@XZ
-0x3a6e10	function	network_combat	_$E41
 0x3a6e30	function	-	??_Et_creature_array_wrapper_with_grail_data@?%C:\Work\game\network_combat.cpp731931284@@WEI@AEPAXI@Z
 0x3a6e40	function	-	?get_adventure_frame@t_creature_array_wrapper@@$4PPPPPPPM@3BEPAVt_adventure_frame@@XZ
 0x3a6e50	function	-	?get_creature_array@t_creature_array@@$4PPPPPPPM@CI@AEPAV1@XZ
@@ -1102,7 +1101,7 @@ rva	kind	unit	name
 0x57066c	data	-	??_7t_abstract_combat_creature@@6B@
 0x5707ac	data	-	??_8t_abstract_combat_creature@@7B@
 0x5709b8	data	-	??_8t_abstract_stationary_adv_object@@7B@
-0x5709d0	data	-	_k_pi
+0x5709d0	data	abstract_tile	_k_pi
 0x570a70	data	-	__real@8@c00ed556000000000000
 0x570a78	data	-	__real@8@3ffec000000000000000
 0x570a80	data	-	__real@8@40058000000000000000
@@ -1507,6 +1506,7 @@ rva	kind	unit	name
 0x57a9a0	data	-	__real@8@3ffd9999999999999800
 0x57a9a8	data	-	__real@4@3ffce617c20000000000
 0x57a9ac	data	-	__real@4@3ff7a3d70a0000000000
+0x57a9b0	data	angle	_k_pi
 0x57a9b8	data	-	__real@8@c006b400000000000000
 0x57ac7c	data	-	??_8t_army@@7B@
 0x57ac84	data	-	??_8t_army@@7Bt_adventure_object@@@
@@ -1534,6 +1534,7 @@ rva	kind	unit	name
 0x57bc54	data	-	??_7?$t_effect@Vt_combined_effect@t_artifact_prop@@$0DL@@t_artifact_prop@@6B@
 0x57c6fc	data	-	??_7t_icon_visitor@?%C:\Work\game\artifact_spell_icon.cpp2949619787@@6B@
 0x57c9d0	data	-	??_8t_attackable_obstacle@@7B@
+0x57cb60	data	battlefield	_k_pi
 0x57cbf0	data	-	__real@8@3ff4de27eb2c41f3d800
 0x57cd30	data	-	__real@8@3ff8a3d70a3d70a3d800
 0x57ce70	data	-	??_7?$t_bound_handler_2@Vt_battlefield@@AAVt_combat_creature@@_N@@6B?$t_abstract_function_2@XAAVt_combat_creature@@_N@@@
@@ -2060,6 +2061,7 @@ rva	kind	unit	name
 0x594364	data	-	??_7t_skeleton_transformer_window@@6Bt_window@@@
 0x5948c0	data	-	??_7t_spell_actor_animation@@6Bt_counted_object@@@
 0x5948c8	data	-	??_7t_spell_actor_animation@@6B@
+0x5948d8	data	spell_displacement	_k_pi
 0x594938	data	-	__real@8@c002a000000000000000
 0x594940	data	-	__real@8@3ff7b60b60b60b60b800
 0x5952a4	data	-	??_7t_spellbook_window@@6Bt_adventure_frame_listener@@@
@@ -3112,7 +3114,6 @@ rva	kind	unit	name
 0x6bf890	data	metatile_map	_k_tile_size
 0x6bf898	data	metatile_texture	_k_metatile_size
 0x6bf8a0	data	metatile_texture	_k_tile_size
-0x6bfab8	data	-	??_B?1??get_road_texture_info@?%C:\Work\game\metatile_texture_cache.cpp1667115996@@YAABUt_texture_info@1@W4t_road_type@@@Z@51
 0x6bfe70	data	metatile_texture_cache	_k_metatile_size
 0x6bfe78	data	metatile_texture_cache	_k_tile_size
 0x6bfe88	data	micro_map_window	_k_tile_size
@@ -3414,7 +3415,6 @@ rva	kind	unit	name
 0x6d0040	data	town_drawing	_?replacements@?1??get_replaced_buildings@@YAABV?$bitset@$0CL@@std@@W4t_town_building@@@Z@4Vt_replacement_array@?%C:\Work\game\town_drawing.cpp2768712833@@B
 0x6d01f0	data	town_list_window	_k_tile_size
 0x6d0250	data	town_prison_window	_k_tile_size
-0x6d0868	data	-	??_B?1??get_layout_array@@YAAAVt_layout_array@?%C:\Work\game\town_window.cpp2264030838@@XZ@51
 0x6d08a0	data	-	_?$S156@?1??set_town_music@?%C:\Work\game\town_window.cpp2264030838@@YAXW4t_town_type@@@Z@4EA
 0x6d0a00	data	town_window	_k_tile_size
 0x6d0a08	data	-	?_Nilrefs@?$_Tree@PAVt_town@@PAV1@U_Kfn@?$set@PAVt_town@@U?$less@PAVt_town@@@std@@V?$allocator@PAVt_town@@@3@@std@@U?$less@PAVt_town@@@4@V?$allocator@PAVt_town@@@4@@std@@1IA
@@ -3692,6 +3692,7 @@ rva	kind	unit	name
 0x6d417c	data	-	?_Stz@?$fpos@H@std@@0HA
 0x6d4180	data	-	?_Stinit@?1??_Init@?$basic_filebuf@DU?$char_traits@D@std@@@std@@IAEXPAU_iobuf@@W4_Initfl@23@@Z@4HA
 0x6d4190	data	-	_?cache_ptr_map@?1??get_cache_ptr_map@?%C:\Work\game\adv_actor_model_cache.cpp722022797@@YAAAV?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$t_shared_ptr@Vt_cache@?%C:\Work\game\adv_actor_model_cache.cpp722022797@@@@Ut_string_insensitive_less@@V?$allocator@V?$t_shared_ptr@Vt_cache@?%C:\Work\game\adv_actor_model_cache.cpp722022797@@@@@2@@std@@XZ@4V34@A
+0x6d41a0	data	-	??_B?1??get_adv_actor_action_properties@?%C:\Work\game\adv_actor_action.cpp846715883@@YAABUt_adv_actor_action_properties@1@W4t_adv_actor_action_id@@@Z@51
 0x6d41b0	data	-	_?sequence_cache_ptr_map@?1??get_sequence_cache_ptr_map@?%C:\Work\game\actor_sequence_cache.cpp640922876@@YAAAV?$map@Ut_sequence_cache_key@?%C:\Work\game\actor_sequence_cache.cpp640922876@@V?$t_shared_ptr@Vt_sequence_cache@?%C:\Work\game\actor_sequence_cache.cpp640922876@@@@Ut_sequence_cache_key_less@2@V?$allocator@V?$t_shared_ptr@Vt_sequence_cache@?%C:\Work\game\actor_sequence_cache.cpp640922876@@@@@std@@@std@@XZ@4V34@A
 0x6d41d0	data	-	_?scaled_sequence_cache_ptr_map@?1??get_scaled_sequence_cache_ptr_map@?%C:\Work\game\actor_sequence_cache.cpp640922876@@YAAAV?$map@Ut_scaled_sequence_cache_key@?%C:\Work\game\actor_sequence_cache.cpp640922876@@Vt_scaled_sequence_cache_ptr@2@Ut_scaled_sequence_cache_key_less@2@V?$allocator@Vt_scaled_sequence_cache_ptr@?%C:\Work\game\actor_sequence_cache.cpp640922876@@@std@@@std@@XZ@4V34@A
 0x6d41e0	data	-	??_B?1???g_default_body_ref@?$t_copy_on_write_ptr@Vt_impl@t_actor_sequence_24@@@@$D@@9@51

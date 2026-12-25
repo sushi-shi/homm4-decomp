@@ -30,9 +30,15 @@ char const t_resource_traits<t_sound>::mp3_extension[] = "mp3";
 
 namespace
 {
-	int const k_sample_rate = 44100;
-	int const k_bit_per_sample = 16;
-	int const k_number_of_channels = 2;
+	DATA(0x00a81d88)
+	int k_sample_rate = 44100;
+	DATA(0x00a81d8c)
+	int k_bit_per_sample = 16;
+	DATA(0x00a81d90)
+	int k_number_of_channels = 2;
+	// Dead in retail (never read).
+	DATA(0x00a81d94)
+	int k_miles_open_ditital_driver_flags = 1;
 
 	class t_sound_player;
 

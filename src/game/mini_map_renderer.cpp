@@ -156,7 +156,7 @@ namespace
 	}
 
 	// Keeps the colors of the terrains in the layout of the screen.
-	class t_terrain_color_table_maintainer : public t_pixel_mask_viewer
+	class t_terrain_color_table_maintainer : private t_pixel_mask_viewer
 	{
 	public:
 		t_terrain_color_table_maintainer(unsigned short* (&color_table)[k_terrain_count]);
@@ -213,7 +213,7 @@ namespace
 	}
 
 	// Keeps the colors of the players in the layout of the screen.
-	class t_player_color_table_maintainer : public t_pixel_mask_viewer
+	class t_player_color_table_maintainer : private t_pixel_mask_viewer
 	{
 	public:
 		t_player_color_table_maintainer(unsigned short (&color_table)[k_player_color_count]);

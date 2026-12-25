@@ -118,6 +118,16 @@ inline t_combat_path_finder& t_battlefield::get_current_path_finder() const
 	return m_acting_creature->get_path_finder(false);
 }
 
+inline t_point_2d<t_rational<int> > t_battlefield::get_logical_point(t_screen_point const& point) const
+{
+	t_point_2d<t_rational<int> > const& ratio = get_view_ratio();
+
+	t_rational<int>                     y(point.y);
+	t_rational<int>                     x(point.x);
+
+	return t_point_2d<t_rational<int> >(x / ratio.x, y / ratio.y);
+}
+
 template <class t_iterator>
 inline t_iterator next_iterator(t_iterator iterator)
 {
@@ -943,6 +953,11 @@ int t_battlefield::compute_terrain_height_under_object(t_abstract_combat_object 
 	return compute_terrain_height(center);
 }
 
+t_point_2d<t_rational<int> > const& t_battlefield::get_view_ratio() const
+{
+	return get_battlefield_view_size(m_view_size).ratio;
+}
+
 VA(0x005634b0, 0x10)
 t_screen_point const& t_battlefield::get_view_size() const
 {
@@ -1724,9 +1739,9 @@ static t_cached_ptr<t_bitmap_group> get_message_icon(double scale)
 VA(0x00566b60, 0x34c)
 void t_battlefield::add_text(t_abstract_combat_object& object, std::string const& text, t_pixel_24 const& color, t_message_icon icon)
 {
-	t_map_point_3d       position = object.get_position();
-	t_screen_point       point;
-	t_cached_ptr<t_font> font;
+	t_map_point_3d               position = object.get_position();
+	t_screen_point               point;
+	t_cached_ptr<t_bitmap_group> bitmaps;
 
 	switch (icon)
 	{
@@ -1820,11 +1835,11 @@ void t_battlefield::remove_creature_label(t_abstract_combat_object* label)
 VA(0x005673c0, 0x263)
 t_map_point_3d t_battlefield::compute_label_position(t_abstract_combat_object const* label, t_map_point_3d const& position) const
 {
-	t_screen_rect                        rect = label->get_rect();
-	t_screen_rect                        other_rect;
-	t_combat_object_list::const_iterator other = m_creature_labels.begin();
-	t_combat_object_list::const_iterator stop = m_creature_labels.end();
-	t_screen_point                       offset(0, 0);
+	t_screen_rect                                                       rect = label->get_rect();
+	t_screen_rect                                                       other_rect;
+	std::list<t_counted_ptr<t_abstract_combat_object> >::const_iterator other = m_creature_labels.begin();
+	std::list<t_counted_ptr<t_abstract_combat_object> >::const_iterator stop = m_creature_labels.end();
+	t_screen_point                                                      offset(0, 0);
 
 	rect += subcell_to_screen_point(position);
 
@@ -2968,6 +2983,7 @@ std::list<t_attackable_object*> t_battlefield::get_multi_attack_targets(t_combat
 	int                             size = attacker.get_footprint_size() + range * 2;
 	t_map_point_2d                  offset;
 	t_map_point_2d                  cell;
+	t_attackable_object*            other;
 	t_map_point_2d                  position = angle.position;
 	int                             arc = attacker.get_arc_attack();
 	std::list<t_attackable_object*> result;
@@ -2993,7 +3009,7 @@ std::list<t_attackable_object*> t_battlefield::get_multi_attack_targets(t_combat
 			if (object == 0)
 				continue;
 
-			t_attackable_object* other = object->get_attackable_object();
+			other = object->get_attackable_object();
 
 			if (!other->is_alive())
 				continue;
@@ -3480,8 +3496,6 @@ void t_battlefield::select_next_creature()
 		}
 	} while (!set_acting(creature));
 }
-
-static double const k_pi = 3.141592653589793;
 
 VA(0x0056f600, 0x1e3)
 bool t_battlefield::get_attack_angle(t_screen_point point, t_attackable_object* target, t_attack_angle& angle) const
@@ -5438,8 +5452,8 @@ t_combat_creature_list t_battlefield::get_creatures_with_casualties(t_screen_poi
 {
 	t_map_point_2d                                 cell;
 	t_combat_creature_list                         result;
-	t_combat_creature_list::const_reverse_iterator position = m_creatures.rbegin();
 	t_combat_creature_list::const_reverse_iterator stop = m_creatures.rend();
+	t_combat_creature_list::const_reverse_iterator position = m_creatures.rbegin();
 	unsigned long                                  time = get_time();
 	bool                                           is_on_map = cell_hit_test(point, cell);
 

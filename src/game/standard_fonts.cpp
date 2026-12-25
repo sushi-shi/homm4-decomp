@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <string>
 
+#include "elements_of.h"
 #include "font.h"
 #include "pointer_cache.h"
 #include "va.h"
@@ -70,7 +71,7 @@ namespace
 		{ 34, &g_font_34 },
 		{ 36, &g_font_36 },
 	};
-	int const k_font_count = sizeof(g_fonts) / sizeof(g_fonts[0]);
+	int const k_font_count = ELEMENTS_OF(g_fonts);
 
 	struct t_search_font
 	{

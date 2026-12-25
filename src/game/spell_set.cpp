@@ -2,6 +2,7 @@
 
 #include "spell_set.h"
 
+#include "elements_of.h"
 #include "streambuf_bitset.h"
 #include "va.h"
 
@@ -206,7 +207,7 @@ namespace
 		{ 182, k_spell_water_walk },
 		{ 183, k_spell_weakness },
 	};
-	int const k_version_0_conversion_count = sizeof(k_version_0_conversion) / sizeof(k_version_0_conversion[0]);
+	int const k_version_0_conversion_count = ELEMENTS_OF(k_version_0_conversion);
 
 	// Two spells came at the end. The two effects are left out.
 	DATA(0x00a83828)
@@ -396,7 +397,7 @@ namespace
 		{ 184, k_spell_water_walk },
 		{ 185, k_spell_weakness },
 	};
-	int const k_version_1_conversion_count = sizeof(k_version_1_conversion) / sizeof(k_version_1_conversion[0]);
+	int const k_version_1_conversion_count = ELEMENTS_OF(k_version_1_conversion);
 }
 
 VA(0x00865990, 0x243)

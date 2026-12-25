@@ -836,6 +836,10 @@ t_adv_map_point const& t_army_mover::get_actual_destination() const
 	return m_actual_destination;
 }
 
+void t_army_mover::on_starting_new_square()
+{
+}
+
 VA(0x00546fd0, 0xb0)
 void t_army_mover::pause()
 {
@@ -860,6 +864,10 @@ t_enemy_army_mover::t_enemy_army_mover(t_adventure_map_window* window, t_army* a
 
 VA(0x005470f0, 0x138)
 t_enemy_army_mover::~t_enemy_army_mover()
+{
+}
+
+void t_enemy_army_mover::expend_movement(int amount)
 {
 }
 

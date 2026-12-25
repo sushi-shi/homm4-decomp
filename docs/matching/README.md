@@ -545,6 +545,8 @@ of a template, first ask where its members are defined.
   player; the sources that use them do.
 - **The first includes of a source** are the headers of all classes that it implements: `adventure_ai.cpp` begins with
   `adventure_ai.h`, `ai_army_builder.h` and `creature_purchaser.h`.
+- **`template class ...;`** writes the members in the order in which the class declares them, and the overloads of one name in the
+  reverse order. Where they are defined does not matter (measured with a small source). `t_actor_model` is the example.
 - **`std::vector<...>::iterator` in a declaration** completes the vector, a pointer to the element does not, and both have the same
   decorated name.
 - **Two inline functions of a header in the reverse order** name the one that is defined behind its class.

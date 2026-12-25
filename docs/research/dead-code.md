@@ -116,6 +116,16 @@ The computer player rates everything in gold, and some of the sums are wrong.
 - It does not count what Nobility adds to the growth of its creatures. `0x007E2EE0`
 - A shrine that it has seen has no value for it, though a hero may still learn the spell there. `0x0046CC50` The first
   sphinx of a hero is worth nothing either. `0x0046E4A0`
+- It walks to every artifact, but it does not put on most shields and light armor. It rates them with a division of whole
+  numbers, and all with less than 200 percent come out as nothing: Shield, Dwarven, Steadfast, Lion's and Adamantine Shield,
+  Leather, Chain Mail, Plate Mail, Elven Chain Mail, Ring of Protection. They go into a backpack. `0x0051C270` The same
+  happens to what only protects from spells: Mind Shield, Badge of Courage, Crystal of Memory, Helm of Seeing, Ring of
+  Permanency. `0x0051CE80` What it takes from a defeated enemy goes another way, and the first hero wears it if there is
+  room. `0x007FB560`
+- It never exchanges an artifact for a better one that it finds. The hero keeps the old one, and the better one lies in the
+  backpack, twice. If a second hero of the army has room for the old one, both wear it afterwards. `0x0051DBF0`
+- The Sextant and the Logbook help at sea, but it rates them by how much land the map has. `0x0051C550`
+- It sees next to no gain in freeing its creatures from an enemy that interferes with them. `0x005E13F0`
 - It believes that a frozen or stunned creature strikes back. `0x005F2810`
 - For Slow on a creature under Haste it takes the speed, which says who acts first, also for the movement. `0x0061A240`
 - For Divine Intervention it does not count the hit points of a dead hero if the spell is stronger than needed.

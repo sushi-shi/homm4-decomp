@@ -30,7 +30,7 @@ value and hides the same name. The question left is what it does to a player:
 | `t_artifact_value_visitor::visit_ability` | `a * b ? x : y` takes the product for the condition |
 | `t_hero`, `t_adventure_ai` | A value is compared with one of another enum, and never agrees |
 | `windows_game`, `WM_KEYUP` | A released key counts as a double click as well |
-| `t_artifact_value_visitor::visit_growth` | The computer sees no worth in the legs, torso, arms and head of Legion: 50 of 100 is 0 in whole numbers |
+| `t_artifact_value_visitor::visit_growth` | The computer sees no worth in the parts of the Statue of Legion: 50 of 100 is 0 in whole numbers. No player sees it, because these artifacts were cut |
 | `t_artifact_value_visitor::visit_combat` | The same for every shield and for armor below 200, which it divides by 200 |
 | `t_artifact_value_visitor::visit_spell_list` | The same for every protection from spells: a part of the spells divided by all of them |
 | `t_player`, growth of the creatures | The computer does not count the bonus of a noble |

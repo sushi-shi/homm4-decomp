@@ -1563,7 +1563,7 @@ bool t_artifact_value_visitor::visit_damage(t_artifact_prop::t_damage_bonus_base
 
 // Retail bug: the bonus is a percentage, and the division drops the fraction. The legs, torso, arms
 // and head of Legion give 50, which counts as 0. So the computer sees no worth in the growth that
-// they bring. Only the whole statue with its 100 counts.
+// they bring. Only the whole statue with its 100 counts. No player sees it: these artifacts were cut.
 VA(0x0051c4b0, 0x50)
 bool t_artifact_value_visitor::visit_growth(t_artifact_prop::t_creature_growth& effect)
 {
@@ -1943,6 +1943,14 @@ float ai_value_of_artifact_simple(t_creature_array const& army, t_artifact_type 
 	return best;
 }
 
+// Retail bug: the exchange of an artifact for a better one does not work. The function that should
+// take the old one off is that for creatures, and a hero has none. So there is no room for the new
+// one, and it goes into the backpack. The next round has the old one in hand, but it is always the
+// first artifact that goes into the backpack, so the new one is there twice. If a second hero has
+// room for the old one, that one is doubled instead.
+//
+// Evidence: the call goes through place 0xe0 of the table of virtual functions. In that of t_hero
+// (0x00989310) 0x0040f610 stands there, an empty function with one parameter.
 VA(0x0051dbf0, 0x5c9)
 float ai_give_artifact_to_army(t_creature_array& army, t_artifact const& artifact)
 {
@@ -1988,13 +1996,13 @@ float ai_give_artifact_to_army(t_creature_array& army, t_artifact const& artifac
 		for (i = 0; i < num_slots; i++)
 		{
 			artifacts.push_back(best_stack->get_artifact(best_query.slots[i]));
-			// Retail bug: this takes away creatures, not the artifact.
+			// This takes away creatures, not the artifact.
 			best_stack->remove(best_query.slots[i]);
 		}
 
 		t_hero* hero = best_stack->get_hero();
 
-		// Retail bug: it is always the first artifact that goes into the backpack.
+		// It is always the first artifact that goes into the backpack.
 		if (hero != 0 && next_artifact.get_slot() != k_artifact_slot_none
 		    && next_artifact.get_slot() != k_artifact_slot_potion && !best_query.is_rejected)
 		{

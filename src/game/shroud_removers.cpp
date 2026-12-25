@@ -242,6 +242,7 @@ void t_magi_hut::on_idle()
 }
 
 // Goes on to the next eye that belongs to the hut. The result is false if there is none.
+//
 // Evidence: 2002 leaves first if m_team is negative. With that the inliner copies _Destroy of the cleared vector, which the game calls.
 VA(0x00842f80, 0x2f4)
 bool t_magi_hut::visit_next_eye(t_tile_visibility visibility)

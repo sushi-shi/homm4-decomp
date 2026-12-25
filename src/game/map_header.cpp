@@ -86,9 +86,9 @@ bool read(std::streambuf& stream, t_map_header& header, t_progress_handler* hand
 		return false;
 
 	unsigned char team_count = get<unsigned char>(stream);
-	unsigned char team;
+	unsigned char team = 0;
 
-	for (team = 0; team < team_count; team++)
+	while (team < team_count)
 	{
 		bool                       has_human = false;
 		std::bitset<k_max_players> members = get_bitset<k_max_players>(stream);
@@ -106,6 +106,7 @@ bool read(std::streambuf& stream, t_map_header& header, t_progress_handler* hand
 		}
 		if (has_human)
 			header.human_team_count++;
+		team++;
 	}
 	for (i = 0; i < k_max_players; i++)
 	{

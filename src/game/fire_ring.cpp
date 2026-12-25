@@ -22,11 +22,6 @@ t_fire_ring::t_fire_ring(t_battlefield& battlefield, t_spell spell) : t_combat_s
 {
 }
 
-double t_fire_ring::ai_weight(t_combat_creature const&) const
-{
-	return 0.0;
-}
-
 bool t_fire_ring::begin_casting()
 {
 	return true;
@@ -150,10 +145,10 @@ void t_fire_ring::execute(t_combat_creature& target)
 		position.column = static_cast<int>(cos(angle) * radius);
 		position += center;
 		position -= offset;
-		if (m_battlefield.off_map(*actor, position >> 4))
+		if (m_battlefield.off_map(*actor, get_cell(position)))
 			continue;
 		m_battlefield.place_object(actor, position);
-		animation = new t_spell_actor_animation(m_battlefield, *actor, this, 0);
+		animation = new t_spell_actor_animation(m_battlefield, *actor, this);
 		animation->display_action_message(message);
 		actor->set_animation(animation);
 		actor = new t_unsaved_combat_actor(&m_battlefield, model, k_combat_actor_action_cast_spell, k_direction_northeast);
@@ -182,7 +177,7 @@ void t_fire_ring::execute_mirror_spell(t_counted_ptr<t_combat_creature> target, 
 	position.row -= half_size;
 	position.column -= half_size;
 	m_battlefield.place_object(actor, position);
-	animation = new t_spell_actor_animation(m_battlefield, *actor, this, 0);
+	animation = new t_spell_actor_animation(m_battlefield, *actor, this);
 	animation->display_action_message(message);
 	actor->set_animation(animation);
 }

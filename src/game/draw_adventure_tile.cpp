@@ -56,9 +56,11 @@ namespace
 		g_red_overflow_mask = (g_red_16_bit_mask << 1) & ~g_red_16_bit_mask;
 		g_inverted_red_overflow_mask = ~g_red_overflow_mask;
 		g_overflow_mask = g_blue_overflow_mask | g_green_overflow_mask | g_red_overflow_mask;
-		g_low_bit_mask = (g_blue_16_bit_mask & ~(g_blue_16_bit_mask << 1))
-		               | (g_green_16_bit_mask & ~(g_green_16_bit_mask << 1))
-		               | (g_red_16_bit_mask & ~(g_red_16_bit_mask << 1));
+		int blue_low_bit = g_blue_16_bit_mask & ~(g_blue_16_bit_mask << 1);
+		int green_low_bit = g_green_16_bit_mask & ~(g_green_16_bit_mask << 1);
+		int red_low_bit = g_red_16_bit_mask & ~(g_red_16_bit_mask << 1);
+
+		g_low_bit_mask = blue_low_bit | green_low_bit | red_low_bit;
 		g_inverted_low_bit_mask = ~g_low_bit_mask;
 	}
 
@@ -329,7 +331,9 @@ namespace
 	}
 
 	// Draws through a mask of four bits; see draw_adventure_tile for how a column is stretched.
-	// Not exact: in the right half the original keeps g_green_16_bit_mask in EBX and the light in memory, here it is the reverse.
+	//
+	// Evidence: not exact: in the right half the original keeps g_green_16_bit_mask in EBX and the light in memory, here it is the
+	// reverse.
 	VA(0x00707a90, 0x18e0)
 	void draw_adventure_tile_4_bit_mask(t_adventure_tile_texture const& source, unsigned short const* palette,
 	                                    t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& pos,
@@ -380,12 +384,12 @@ namespace
 					int                  count = *source_ptr++;
 					bool                 is_transparent = true;
 					int                  y;
-					int                  error;
+					int                  remainder;
 
 					if (start_y > draw_rect.top)
 					{
 						y = start_y;
-						error = height;
+						remainder = height;
 					}
 					else
 					{
@@ -397,7 +401,7 @@ namespace
 
 						int source_skipped = skipped * texture_height / height;
 
-						error = (source_skipped + 1) * height - skipped * texture_height;
+						remainder = (source_skipped + 1) * height - skipped * texture_height;
 						mask_ptr += source_skipped >> 1;
 						if (source_skipped & 1)
 						{
@@ -438,14 +442,14 @@ namespace
 								if (mask_shift == 0)
 									mask_ptr++;
 							}
-							error += count * height;
-							if (error > height)
+							remainder += count * height;
+							if (remainder > height)
 							{
-								int rows = (error - height + texture_height - 1) / texture_height;
+								int rows = (remainder - height + texture_height - 1) / texture_height;
 
 								if (rows > 0)
 								{
-									error -= rows * texture_height;
+									remainder -= rows * texture_height;
 									dest_ptr = bitmap.advance_line(dest_ptr, rows);
 									pixel_light += rows * light_step;
 									is_odd_row = ((rows + is_odd_row) & 1) != 0;
@@ -457,7 +461,7 @@ namespace
 						{
 							for (int i = count; i > 0; i--)
 							{
-								while (error > 0)
+								while (remainder > 0)
 								{
 									*dest_ptr = alpha_blend16(*dest_ptr, do_apply_lighting(palette[*source_ptr], pixel_light, is_odd_row, is_odd_column),
 									                          (*mask_ptr >> mask_shift) & 15);
@@ -467,7 +471,7 @@ namespace
 									dest_ptr = bitmap.advance_line(dest_ptr);
 									pixel_light += light_step;
 									is_odd_row = !is_odd_row;
-									error -= texture_height;
+									remainder -= texture_height;
 								}
 								if (row_count <= 0)
 									break;
@@ -475,7 +479,7 @@ namespace
 								mask_shift = 4 - mask_shift;
 								if (mask_shift == 0)
 									mask_ptr++;
-								error += height;
+								remainder += height;
 							}
 						}
 						if (row_count <= 0)
@@ -525,12 +529,12 @@ namespace
 					int                  count = *source_ptr++;
 					bool                 is_transparent = true;
 					int                  y;
-					int                  error;
+					int                  remainder;
 
 					if (start_y > draw_rect.top)
 					{
 						y = start_y;
-						error = height;
+						remainder = height;
 					}
 					else
 					{
@@ -542,7 +546,7 @@ namespace
 
 						int source_skipped = skipped * texture_height / height;
 
-						error = (source_skipped + 1) * height - skipped * texture_height;
+						remainder = (source_skipped + 1) * height - skipped * texture_height;
 						mask_ptr += source_skipped >> 1;
 						if (source_skipped & 1)
 						{
@@ -583,14 +587,14 @@ namespace
 								if (mask_shift == 0)
 									mask_ptr++;
 							}
-							error += count * height;
-							if (error > height)
+							remainder += count * height;
+							if (remainder > height)
 							{
-								int rows = (error - height + texture_height - 1) / texture_height;
+								int rows = (remainder - height + texture_height - 1) / texture_height;
 
 								if (rows > 0)
 								{
-									error -= rows * texture_height;
+									remainder -= rows * texture_height;
 									dest_ptr = bitmap.advance_line(dest_ptr, rows);
 									pixel_light += rows * light_step;
 									is_odd_row = ((rows + is_odd_row) & 1) != 0;
@@ -602,7 +606,7 @@ namespace
 						{
 							for (int i = count; i > 0; i--)
 							{
-								while (error > 0)
+								while (remainder > 0)
 								{
 									*dest_ptr = alpha_blend16(*dest_ptr, do_apply_lighting(palette[*source_ptr], pixel_light, is_odd_row, is_odd_column),
 									                          (*mask_ptr >> mask_shift) & 15);
@@ -612,7 +616,7 @@ namespace
 									dest_ptr = bitmap.advance_line(dest_ptr);
 									pixel_light += light_step;
 									is_odd_row = !is_odd_row;
-									error -= texture_height;
+									remainder -= texture_height;
 								}
 								if (row_count <= 0)
 									break;
@@ -620,7 +624,7 @@ namespace
 								mask_shift = 4 - mask_shift;
 								if (mask_shift == 0)
 									mask_ptr++;
-								error += height;
+								remainder += height;
 							}
 						}
 						if (row_count <= 0)
@@ -772,13 +776,22 @@ namespace
 			case 5:
 			case 6:
 			case 7:
-				return (background * (16 - opacity) + alpha * opacity) >> 4;
+			{
+				unsigned int background_opacity = 16 - opacity;
+
+				return (background * background_opacity + alpha * opacity) >> 4;
+			}
 			case 9:
 			case 10:
 			case 12:
 			case 14:
+			{
 				opacity++;
-				return (background * (16 - opacity) + alpha * opacity) >> 4;
+
+				unsigned int background_opacity = 16 - opacity;
+
+				return (background * background_opacity + alpha * opacity) >> 4;
+			}
 			case 15:
 				return alpha;
 			default:
@@ -894,8 +907,13 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 				dest_ptr += count;
 			else
 			{
-				for (int i = 0; i < count; i++)
+				int i = 0;
+
+				while (i < count)
+				{
 					*dest_ptr++ = palette[*source_ptr++];
+					i++;
+				}
 			}
 			height -= count;
 			if (height <= 0)
@@ -953,13 +971,16 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 			}
 			else
 			{
-				for (int i = 0; i < count; i++)
+				int i = count;
+
+				while (i > 0)
 				{
 					if (column_mask & 1)
 						*dest_ptr = palette[*source_ptr];
 					dest_ptr++;
 					source_ptr++;
 					column_mask >>= 1;
+					i--;
 				}
 			}
 			if (column_mask == 0)
@@ -1031,7 +1052,7 @@ void draw_adventure_tile(t_composite_tile_texture const& source, t_composite_til
 // another one the last, and the texture is stretched or pressed to fit, a pixel of it at a time. The light runs along.
 //
 //          top                 start_y of a column lies on the upper edge,
-//         /   \                stop_y on the lower one. The error says how
+//         /   \                stop_y on the lower one. The remainder says how
 //     left     right           much of the texture is left for a row: the
 //         \   /                texture goes on while it is not above 0.
 //         bottom
@@ -1082,12 +1103,12 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 				int                  pixel_light = top_light;
 				int                  count = *source_ptr++;
 				int                  y;
-				int                  error;
+				int                  remainder;
 
 				if (start_y > draw_rect.top)
 				{
 					y = start_y;
-					error = height;
+					remainder = height;
 				}
 				else
 				{
@@ -1099,7 +1120,7 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 
 					int source_skipped = skipped * texture_height / height;
 
-					error = (source_skipped + 1) * height - skipped * texture_height;
+					remainder = (source_skipped + 1) * height - skipped * texture_height;
 					while (true)
 					{
 						if (count > source_skipped)
@@ -1129,14 +1150,14 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 				{
 					if (is_transparent)
 					{
-						error += count * height;
-						if (error > height)
+						remainder += count * height;
+						if (remainder > height)
 						{
-							int rows = (error - height + texture_height - 1) / texture_height;
+							int rows = (remainder - height + texture_height - 1) / texture_height;
 
 							if (rows > 0)
 							{
-								error -= rows * texture_height;
+								remainder -= rows * texture_height;
 								dest_ptr = bitmap.advance_line(dest_ptr, rows);
 								pixel_light += rows * light_step;
 								is_odd_row = ((rows + is_odd_row) & 1) != 0;
@@ -1148,7 +1169,7 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 					{
 						for (int i = count; i > 0; i--)
 						{
-							while (error > 0)
+							while (remainder > 0)
 							{
 								*dest_ptr = do_apply_lighting(palette[*source_ptr], pixel_light, is_odd_row, is_odd_column);
 								row_count--;
@@ -1157,12 +1178,12 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 								dest_ptr = bitmap.advance_line(dest_ptr);
 								pixel_light += light_step;
 								is_odd_row = !is_odd_row;
-								error -= texture_height;
+								remainder -= texture_height;
 							}
 							if (row_count <= 0)
 								break;
 							source_ptr++;
-							error += height;
+							remainder += height;
 						}
 					}
 					if (row_count <= 0)
@@ -1210,12 +1231,12 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 				int                  pixel_light = top_light;
 				int                  count = *source_ptr++;
 				int                  y;
-				int                  error;
+				int                  remainder;
 
 				if (start_y > draw_rect.top)
 				{
 					y = start_y;
-					error = height;
+					remainder = height;
 				}
 				else
 				{
@@ -1227,7 +1248,7 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 
 					int source_skipped = skipped * texture_height / height;
 
-					error = (source_skipped + 1) * height - skipped * texture_height;
+					remainder = (source_skipped + 1) * height - skipped * texture_height;
 					while (true)
 					{
 						if (count > source_skipped)
@@ -1254,14 +1275,14 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 				{
 					if (is_transparent)
 					{
-						error += count * height;
-						if (error > height)
+						remainder += count * height;
+						if (remainder > height)
 						{
-							int rows = (error - height + texture_height - 1) / texture_height;
+							int rows = (remainder - height + texture_height - 1) / texture_height;
 
 							if (rows > 0)
 							{
-								error -= rows * texture_height;
+								remainder -= rows * texture_height;
 								dest_ptr = bitmap.advance_line(dest_ptr, rows);
 								pixel_light += rows * light_step;
 								is_odd_row = ((rows + is_odd_row) & 1) != 0;
@@ -1273,7 +1294,7 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 					{
 						for (int i = count; i > 0; i--)
 						{
-							while (error > 0)
+							while (remainder > 0)
 							{
 								*dest_ptr = do_apply_lighting(palette[*source_ptr], pixel_light, is_odd_row, is_odd_column);
 								row_count--;
@@ -1282,12 +1303,12 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 								dest_ptr = bitmap.advance_line(dest_ptr);
 								pixel_light += light_step;
 								is_odd_row = !is_odd_row;
-								error -= texture_height;
+								remainder -= texture_height;
 							}
 							if (row_count <= 0)
 								break;
 							source_ptr++;
-							error += height;
+							remainder += height;
 						}
 					}
 					if (row_count <= 0)
@@ -1361,12 +1382,12 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 					int                  pixel_light = top_light;
 					int                  count = *source_ptr++;
 					int                  y;
-					int                  error;
+					int                  remainder;
 
 					if (start_y > draw_rect.top)
 					{
 						y = start_y;
-						error = height;
+						remainder = height;
 					}
 					else
 					{
@@ -1381,7 +1402,7 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 						column_mask >>= source_skipped;
 						if (column_mask == 0)
 							goto next_left_column;
-						error = (source_skipped + 1) * height - skipped * texture_height;
+						remainder = (source_skipped + 1) * height - skipped * texture_height;
 						while (true)
 						{
 							if (count > source_skipped)
@@ -1409,14 +1430,14 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 						if (is_transparent)
 						{
 							column_mask >>= count;
-							error += count * height;
-							if (error > height)
+							remainder += count * height;
+							if (remainder > height)
 							{
-								int rows = (error - height + texture_height - 1) / texture_height;
+								int rows = (remainder - height + texture_height - 1) / texture_height;
 
 								if (rows > 0)
 								{
-									error -= rows * texture_height;
+									remainder -= rows * texture_height;
 									dest_ptr = bitmap.advance_line(dest_ptr, rows);
 									pixel_light += rows * light_step;
 									is_odd_row = ((rows + is_odd_row) & 1) != 0;
@@ -1428,7 +1449,7 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 						{
 							for (int i = count; i > 0; i--)
 							{
-								while (error > 0)
+								while (remainder > 0)
 								{
 									if (column_mask & 1)
 										*dest_ptr = do_apply_lighting(palette[*source_ptr], pixel_light, is_odd_row, is_odd_column);
@@ -1438,13 +1459,13 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 									dest_ptr = bitmap.advance_line(dest_ptr);
 									pixel_light += light_step;
 									is_odd_row = !is_odd_row;
-									error -= texture_height;
+									remainder -= texture_height;
 								}
 								if (row_count <= 0)
 									break;
 								source_ptr++;
 								column_mask >>= 1;
-								error += height;
+								remainder += height;
 							}
 						}
 						if (row_count <= 0 || column_mask == 0)
@@ -1499,12 +1520,12 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 					int                  pixel_light = top_light;
 					int                  count = *source_ptr++;
 					int                  y;
-					int                  error;
+					int                  remainder;
 
 					if (start_y > draw_rect.top)
 					{
 						y = start_y;
-						error = height;
+						remainder = height;
 					}
 					else
 					{
@@ -1519,7 +1540,7 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 						column_mask >>= source_skipped;
 						if (column_mask == 0)
 							goto next_right_column;
-						error = (source_skipped + 1) * height - skipped * texture_height;
+						remainder = (source_skipped + 1) * height - skipped * texture_height;
 						while (true)
 						{
 							if (count > source_skipped)
@@ -1547,14 +1568,14 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 						if (is_transparent)
 						{
 							column_mask >>= count;
-							error += count * height;
-							if (error > height)
+							remainder += count * height;
+							if (remainder > height)
 							{
-								int rows = (error - height + texture_height - 1) / texture_height;
+								int rows = (remainder - height + texture_height - 1) / texture_height;
 
 								if (rows > 0)
 								{
-									error -= rows * texture_height;
+									remainder -= rows * texture_height;
 									dest_ptr = bitmap.advance_line(dest_ptr, rows);
 									pixel_light += rows * light_step;
 									is_odd_row = ((rows + is_odd_row) & 1) != 0;
@@ -1566,7 +1587,7 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 						{
 							for (int i = count; i > 0; i--)
 							{
-								while (error > 0)
+								while (remainder > 0)
 								{
 									if (column_mask & 1)
 										*dest_ptr = do_apply_lighting(palette[*source_ptr], pixel_light, is_odd_row, is_odd_column);
@@ -1576,13 +1597,13 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 									dest_ptr = bitmap.advance_line(dest_ptr);
 									pixel_light += light_step;
 									is_odd_row = !is_odd_row;
-									error -= texture_height;
+									remainder -= texture_height;
 								}
 								if (row_count <= 0)
 									break;
 								source_ptr++;
 								column_mask >>= 1;
-								error += height;
+								remainder += height;
 							}
 						}
 						if (row_count <= 0 || column_mask == 0)
@@ -1649,12 +1670,12 @@ void draw_adventure_tile(t_composite_tile_texture const& source,
 				int                   light_step = (bottom_light - top_light) / height;
 				int                   pixel_light = top_light;
 				int                   y;
-				int                   error;
+				int                   remainder;
 
 				if (start_y > draw_rect.top)
 				{
 					y = start_y;
-					error = 0;
+					remainder = 0;
 				}
 				else
 				{
@@ -1664,11 +1685,11 @@ void draw_adventure_tile(t_composite_tile_texture const& source,
 
 					pixel_light += skipped * light_step;
 
-					error = skipped * texture_height;
+					remainder = skipped * texture_height;
 
-					int source_skipped = error / height;
+					int source_skipped = remainder / height;
 
-					error %= height;
+					remainder %= height;
 					source_ptr += source_skipped;
 					mask_ptr += source_skipped >> 1;
 					if (source_skipped & 1)
@@ -1694,14 +1715,14 @@ void draw_adventure_tile(t_composite_tile_texture const& source,
 					dest_ptr = bitmap.advance_line(dest_ptr);
 					pixel_light += light_step;
 					is_odd_row = !is_odd_row;
-					error += texture_height;
-					while (error >= height)
+					remainder += texture_height;
+					while (remainder >= height)
 					{
 						source_ptr++;
 						mask_shift = 4 - mask_shift;
 						if (mask_shift == 0)
 							mask_ptr++;
-						error -= height;
+						remainder -= height;
 					}
 				}
 			}
@@ -1744,12 +1765,12 @@ void draw_adventure_tile(t_composite_tile_texture const& source,
 				int                   light_step = (bottom_light - top_light) / height;
 				int                   pixel_light = top_light;
 				int                   y;
-				int                   error;
+				int                   remainder;
 
 				if (start_y > draw_rect.top)
 				{
 					y = start_y;
-					error = 0;
+					remainder = 0;
 				}
 				else
 				{
@@ -1759,11 +1780,11 @@ void draw_adventure_tile(t_composite_tile_texture const& source,
 
 					pixel_light += skipped * light_step;
 
-					error = skipped * texture_height;
+					remainder = skipped * texture_height;
 
-					int source_skipped = error / height;
+					int source_skipped = remainder / height;
 
-					error %= height;
+					remainder %= height;
 					source_ptr += source_skipped;
 					mask_ptr += source_skipped >> 1;
 					if (source_skipped & 1)
@@ -1789,14 +1810,14 @@ void draw_adventure_tile(t_composite_tile_texture const& source,
 					dest_ptr = bitmap.advance_line(dest_ptr);
 					pixel_light += light_step;
 					is_odd_row = !is_odd_row;
-					error += texture_height;
-					while (error >= height)
+					remainder += texture_height;
+					while (remainder >= height)
 					{
 						source_ptr++;
 						mask_shift = 4 - mask_shift;
 						if (mask_shift == 0)
 							mask_ptr++;
-						error -= height;
+						remainder -= height;
 					}
 				}
 			}
@@ -1857,12 +1878,12 @@ void draw_adventure_tile(t_composite_tile_texture const& source,
 					int                   light_step = (bottom_light - top_light) / height;
 					int                   pixel_light = top_light;
 					int                   y;
-					int                   error;
+					int                   remainder;
 
 					if (start_y > draw_rect.top)
 					{
 						y = start_y;
-						error = 0;
+						remainder = 0;
 					}
 					else
 					{
@@ -1872,14 +1893,14 @@ void draw_adventure_tile(t_composite_tile_texture const& source,
 
 						pixel_light += skipped * light_step;
 
-						error = skipped * texture_height;
+						remainder = skipped * texture_height;
 
-						int source_skipped = error / height;
+						int source_skipped = remainder / height;
 
 						column_mask >>= source_skipped;
 						if (column_mask == 0)
 							goto next_left_column;
-						error %= height;
+						remainder %= height;
 						source_ptr += source_skipped;
 					}
 
@@ -1898,12 +1919,12 @@ void draw_adventure_tile(t_composite_tile_texture const& source,
 						dest_ptr = bitmap.advance_line(dest_ptr);
 						pixel_light += light_step;
 						is_odd_row = !is_odd_row;
-						error += texture_height;
-						while (error >= height)
+						remainder += texture_height;
+						while (remainder >= height)
 						{
 							source_ptr++;
 							column_mask >>= 1;
-							error -= height;
+							remainder -= height;
 						}
 						if (column_mask == 0)
 							break;
@@ -1953,12 +1974,12 @@ void draw_adventure_tile(t_composite_tile_texture const& source,
 					int                   light_step = (bottom_light - top_light) / height;
 					int                   pixel_light = top_light;
 					int                   y;
-					int                   error;
+					int                   remainder;
 
 					if (start_y > draw_rect.top)
 					{
 						y = start_y;
-						error = 0;
+						remainder = 0;
 					}
 					else
 					{
@@ -1968,14 +1989,14 @@ void draw_adventure_tile(t_composite_tile_texture const& source,
 
 						pixel_light += skipped * light_step;
 
-						error = skipped * texture_height;
+						remainder = skipped * texture_height;
 
-						int source_skipped = error / height;
+						int source_skipped = remainder / height;
 
 						column_mask >>= source_skipped;
 						if (column_mask == 0)
 							goto next_right_column;
-						error %= height;
+						remainder %= height;
 						source_ptr += source_skipped;
 					}
 
@@ -1994,12 +2015,12 @@ void draw_adventure_tile(t_composite_tile_texture const& source,
 						dest_ptr = bitmap.advance_line(dest_ptr);
 						pixel_light += light_step;
 						is_odd_row = !is_odd_row;
-						error += texture_height;
-						while (error >= height)
+						remainder += texture_height;
+						while (remainder >= height)
 						{
 							source_ptr++;
 							column_mask >>= 1;
-							error -= height;
+							remainder -= height;
 						}
 						if (column_mask == 0)
 							break;
@@ -2055,22 +2076,24 @@ void fill_adventure_tile_alpha_mask(unsigned char alpha, unsigned char backgroun
 				unsigned char const* mask_ptr = mask.get_column(column);
 				int                  mask_shift = 0;
 				int                  y;
-				int                  error;
+				int                  surplus;
 
 				if (start_y > draw_rect.top)
 				{
 					y = start_y;
-					error = 0;
+					surplus = 0;
 				}
 				else
 				{
 					y = draw_rect.top;
 
-					int rows = draw_rect.top - start_y;
-					int offset = rows * mask_height;
-					int skipped = offset / height;
+					int rows = y - start_y;
 
-					error = offset % height;
+					surplus = rows * mask_height;
+
+					int skipped = surplus / height;
+
+					surplus %= height;
 					mask_ptr += skipped >> 1;
 					if (skipped & 1)
 					{
@@ -2091,13 +2114,13 @@ void fill_adventure_tile_alpha_mask(unsigned char alpha, unsigned char backgroun
 					if (row_count <= 0)
 						break;
 					dest_ptr = bitmap.advance_line(dest_ptr);
-					error += mask_height;
-					while (error >= height)
+					surplus += mask_height;
+					while (surplus >= height)
 					{
 						mask_shift = 4 - mask_shift;
 						if (mask_shift == 0)
 							mask_ptr++;
-						error -= height;
+						surplus -= height;
 					}
 				}
 			}
@@ -2129,22 +2152,24 @@ void fill_adventure_tile_alpha_mask(unsigned char alpha, unsigned char backgroun
 				unsigned char const* mask_ptr = mask.get_column(column + 32);
 				int                  mask_shift = 0;
 				int                  y;
-				int                  error;
+				int                  surplus;
 
 				if (start_y > draw_rect.top)
 				{
 					y = start_y;
-					error = 0;
+					surplus = 0;
 				}
 				else
 				{
 					y = draw_rect.top;
 
-					int rows = draw_rect.top - start_y;
-					int offset = rows * mask_height;
-					int skipped = offset / height;
+					int rows = y - start_y;
 
-					error = offset % height;
+					surplus = rows * mask_height;
+
+					int skipped = surplus / height;
+
+					surplus %= height;
 					mask_ptr += skipped >> 1;
 					if (skipped & 1)
 					{
@@ -2165,13 +2190,13 @@ void fill_adventure_tile_alpha_mask(unsigned char alpha, unsigned char backgroun
 					if (row_count <= 0)
 						break;
 					dest_ptr = bitmap.advance_line(dest_ptr);
-					error += mask_height;
-					while (error >= height)
+					surplus += mask_height;
+					while (surplus >= height)
 					{
 						mask_shift = 4 - mask_shift;
 						if (mask_shift == 0)
 							mask_ptr++;
-						error -= height;
+						surplus -= height;
 					}
 				}
 			}
@@ -2219,22 +2244,24 @@ void compose_adventure_tile_alpha_mask(unsigned char alpha, t_abstract_bitmap<un
 				unsigned char const* mask_ptr = mask.get_column(column);
 				int                  mask_shift = 0;
 				int                  y;
-				int                  error;
+				int                  surplus;
 
 				if (start_y > draw_rect.top)
 				{
 					y = start_y;
-					error = 0;
+					surplus = 0;
 				}
 				else
 				{
 					y = draw_rect.top;
 
-					int rows = draw_rect.top - start_y;
-					int offset = rows * mask_height;
-					int skipped = offset / height;
+					int rows = y - start_y;
 
-					error = offset % height;
+					surplus = rows * mask_height;
+
+					int skipped = surplus / height;
+
+					surplus %= height;
 					mask_ptr += skipped >> 1;
 					if (skipped & 1)
 					{
@@ -2255,13 +2282,13 @@ void compose_adventure_tile_alpha_mask(unsigned char alpha, t_abstract_bitmap<un
 					if (row_count <= 0)
 						break;
 					dest_ptr = bitmap.advance_line(dest_ptr);
-					error += mask_height;
-					while (error >= height)
+					surplus += mask_height;
+					while (surplus >= height)
 					{
 						mask_shift = 4 - mask_shift;
 						if (mask_shift == 0)
 							mask_ptr++;
-						error -= height;
+						surplus -= height;
 					}
 				}
 			}
@@ -2293,22 +2320,24 @@ void compose_adventure_tile_alpha_mask(unsigned char alpha, t_abstract_bitmap<un
 				unsigned char const* mask_ptr = mask.get_column(column + 32);
 				int                  mask_shift = 0;
 				int                  y;
-				int                  error;
+				int                  surplus;
 
 				if (start_y > draw_rect.top)
 				{
 					y = start_y;
-					error = 0;
+					surplus = 0;
 				}
 				else
 				{
 					y = draw_rect.top;
 
-					int rows = draw_rect.top - start_y;
-					int offset = rows * mask_height;
-					int skipped = offset / height;
+					int rows = y - start_y;
 
-					error = offset % height;
+					surplus = rows * mask_height;
+
+					int skipped = surplus / height;
+
+					surplus %= height;
 					mask_ptr += skipped >> 1;
 					if (skipped & 1)
 					{
@@ -2329,13 +2358,13 @@ void compose_adventure_tile_alpha_mask(unsigned char alpha, t_abstract_bitmap<un
 					if (row_count <= 0)
 						break;
 					dest_ptr = bitmap.advance_line(dest_ptr);
-					error += mask_height;
-					while (error >= height)
+					surplus += mask_height;
+					while (surplus >= height)
 					{
 						mask_shift = 4 - mask_shift;
 						if (mask_shift == 0)
 							mask_ptr++;
-						error -= height;
+						surplus -= height;
 					}
 				}
 			}

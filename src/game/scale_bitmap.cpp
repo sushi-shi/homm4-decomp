@@ -7,7 +7,6 @@
 #include <vector>
 
 #include "bitmap_group.h"
-#include "bitmap_group_24.h"
 #include "bitmap_layer.h"
 #include "convert_16_bit.h"
 #include "screen_rect.h"

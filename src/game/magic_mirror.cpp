@@ -50,7 +50,11 @@ void t_mirror_spell_handler::operator()(t_window*)
 	battlefield.update_state();
 }
 
-static std::string get_effect_text(t_spell spell);
+VA(0x00765c70, 0x12d)
+static std::string get_effect_text(t_spell spell)
+{
+	return replace_keywords(k_combat_action_cause_effect, "%spell", get_short_spell_name(spell));
+}
 
 VA(0x007659e0, 0x285)
 void cast_and_mirror(t_combat_creature* caster, t_combat_creature* target, t_spell spell, std::string text)
@@ -73,8 +77,3 @@ void cast_and_mirror(t_combat_creature* caster, t_combat_creature* target, t_spe
 	}
 }
 
-VA(0x00765c70, 0x12d)
-static std::string get_effect_text(t_spell spell)
-{
-	return replace_keywords(k_combat_action_cause_effect, "%spell", get_short_spell_name(spell));
-}

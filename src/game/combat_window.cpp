@@ -1215,6 +1215,9 @@ static void randomize_elevation(t_battlefield_terrain_map& map, t_combat_random_
 	}
 }
 
+// Evidence: the logic is that of the executable, but its compiler had copied about 250 more of inlined functions between the
+// difference and the sum of the points. The debug build of 2002 makes two more calls there: its payloads behind the second
+// abs are 11, 7, 16, 34, 15, 48 and 3 bytes up to the conversion of the length, ours 15, 15, 15, 18 and 3.
 VA(0x0062d4d0, 0x283)
 static void draw_river(t_battlefield_terrain_map& map, t_map_point_2d const& start, t_map_point_2d const& end,
                        t_combat_random_number_generator& random)

@@ -178,26 +178,43 @@ t_bitmap_group_cache k_blacksmith_picture_bitmaps[] =
 VA(0x0059a900, 0x3ba)
 t_button* create_blacksmith_button(std::string const& name, t_cached_ptr<t_bitmap_group> bitmaps, t_window* parent)
 {
-	t_bitmap_layer const* layer = bitmaps->find(name + "_released");
-	t_screen_point        point = layer->get_rect().top_left();
-	t_button*             button = new t_button(point, parent);
+	t_bitmap_layer* layer;
+	t_button*       button;
+	t_window*       image;
+	t_screen_rect   rect;
 
-	button->set_released_image(new t_bitmap_layer_window(layer, -point, button, true));
+	layer = bitmaps->find(name + "_released");
+	rect = layer->get_rect();
+	button = new t_button(rect.top_left(), parent);
+	image = new t_bitmap_layer_window(layer, -rect.top_left(), button, true);
+	button->set_released_image(image);
 	layer = bitmaps->find(name + "_pressed");
 	if (layer != 0)
-		button->set_pressed_image(new t_bitmap_layer_window(layer, -point, button, true));
+	{
+		image = new t_bitmap_layer_window(layer, -rect.top_left(), button, true);
+		button->set_pressed_image(image);
+	}
 	else
 	{
 		layer = bitmaps->find(name + "_depressed");
 		if (layer != 0)
-			button->set_pressed_image(new t_bitmap_layer_window(layer, -point, button, true));
+		{
+			image = new t_bitmap_layer_window(layer, -rect.top_left(), button, true);
+			button->set_pressed_image(image);
+		}
 	}
 	layer = bitmaps->find(name + "_disabled");
 	if (layer != 0)
-		button->set_disabled_image(new t_bitmap_layer_window(layer, -point, button, true));
+	{
+		image = new t_bitmap_layer_window(layer, -rect.top_left(), button, true);
+		button->set_disabled_image(image);
+	}
 	layer = bitmaps->find(name + "_highlighted");
 	if (layer != 0)
-		button->set_highlighted_image(new t_bitmap_layer_window(layer, -point, button, true));
+	{
+		image = new t_bitmap_layer_window(layer, -rect.top_left(), button, true);
+		button->set_highlighted_image(image);
+	}
 	button->update_size();
 	return button;
 }

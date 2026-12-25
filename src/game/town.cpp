@@ -2029,12 +2029,12 @@ void t_town::display_growth_breakdown_window(t_town_building building, t_window*
 	t_creature_traits creature_traits = get_traits(creature);
 
 	title = replace_keywords(k_weekly_growth_title, "%Creature", creature_traits.name);
-	text = replace_keywords(k_base_growth, "%growth", format_string(format, base_growth * (1.0 / k_population_scale)));
+	text = replace_keywords(k_base_growth, "%growth", format_string(format, double(base_growth) / k_population_scale));
 	if (nobility_growth != 0)
 	{
 		text += "\n";
 		text += replace_keywords(k_nobility_growth, "%growth",
-		                         format_string(format, nobility_growth * (1.0 / k_population_scale)), "%skill_name",
+		                         format_string(format, double(nobility_growth) / k_population_scale), "%skill_name",
 		                         ::get_name(t_skill(k_skill_nobility, hero->get_skill(k_skill_nobility))), "%hero_name",
 		                         hero->get_name(false));
 	}
@@ -2044,17 +2044,17 @@ void t_town::display_growth_breakdown_window(t_town_building building, t_window*
 
 		text += "\n";
 		text += replace_keywords(k_building_growth, "%growth",
-		                         format_string(format, breeding_growth * (1.0 / k_population_scale)), "%Building",
+		                         format_string(format, double(breeding_growth) / k_population_scale), "%Building",
 		                         building_traits.name);
 	}
 	if (grail_growth != 0)
 	{
 		text += "\n";
 		text += replace_keywords(k_building_growth, "%growth",
-		                         format_string(format, grail_growth * (1.0 / k_population_scale)), "%Building", grail_name);
+		                         format_string(format, double(grail_growth) / k_population_scale), "%Building", grail_name);
 	}
 
-	double number = total_growth * (1.0 / k_population_scale);
+	double number = double(total_growth) / k_population_scale;
 
 	label = replace_keywords(k_icon_label, "%growth", format_string(format, number), "%creatures",
 	                         number > 1.0 ? creature_traits.plural_name : creature_traits.name);

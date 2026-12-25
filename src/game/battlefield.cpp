@@ -4360,15 +4360,16 @@ VA(0x00572f90, 0x5d6)
 void t_battlefield::end_combat()
 {
 	t_combat_creature_list::iterator position;
+	t_combat_creature*               creature;
 	t_combat_context*                context = m_combat_window->get_context();
 	t_creature_array*                losses = context->get_losses();
 	t_counted_ptr<t_creature_stack>  leaders[2];
 	bool                             keeps_artifacts = context->keeps_artifacts();
 	t_creature_array**               armies = get_armies();
-	int                              i;
+	t_player**                       players = get_players();
 
-	leaders[0] = &armies[0]->get_leader();
-	leaders[1] = &armies[1]->get_leader();
+	leaders[0] = &m_armies[0]->get_leader();
+	leaders[1] = &m_armies[1]->get_leader();
 	stop_music();
 	reset_wands(m_creatures);
 
@@ -4376,8 +4377,7 @@ void t_battlefield::end_combat()
 
 	for (position = m_creatures.begin(); position != m_creatures.end(); position++)
 	{
-		t_combat_creature* creature = *position;
-
+		creature = *position;
 		if (!keeps_artifacts)
 			creature->redistribute_artifacts(armies, artifacts);
 		creature->record_losses(losses);
@@ -4385,14 +4385,13 @@ void t_battlefield::end_combat()
 	}
 	for (position = m_removed_creatures.begin(); position != m_removed_creatures.end(); position++)
 	{
-		t_combat_creature* creature = *position;
-
+		creature = *position;
 		if (!keeps_artifacts)
 			creature->redistribute_artifacts(armies, artifacts);
 		creature->record_losses(losses);
 		creature->update_original_army(armies);
 	}
-	for (i = 0; i < 2; i++)
+	for (int i = 0; i < 2; i++)
 	{
 		if (m_players[i] == 0 || m_players[i]->is_computer())
 			armies[i]->consolidate();
@@ -4400,8 +4399,8 @@ void t_battlefield::end_combat()
 
 	t_combat_result result = m_combat_window->get_result();
 
-	post_process_combat_results(armies, m_players, losses, result, m_combat_window, context->get_town(), *m_escape_data);
-	report_combat_results(armies, m_players, losses, m_combat_window->get_result(), m_combat_window, m_is_town_battle, leaders,
+	post_process_combat_results(armies, players, losses, result, m_combat_window, context->get_town(), *m_escape_data);
+	report_combat_results(armies, players, losses, m_combat_window->get_result(), m_combat_window, m_is_town_battle, leaders,
 	                      *m_escape_data);
 
 	t_counted_ptr<t_battlefield> self(this);
@@ -4429,12 +4428,12 @@ void t_battlefield::end_combat()
 		t_adventure_map* map = context->get_adventure_map();
 		t_adv_map_point  location(context->get_location());
 
-		post_process_apply_combat_results(armies, m_players, losses, result, context->get_location(), context->get_adventure_frame(),
+		post_process_apply_combat_results(armies, players, losses, result, context->get_location(), context->get_adventure_frame(),
 		                                  context->get_town());
 		run_result_scripts(*context, losses, result);
 		if (!map->is_game_over())
 		{
-			for (i = 0; i < 2; i++)
+			for (int i = 0; i < 2; i++)
 			{
 				for (int place = 0; place < t_creature_array::k_size; place++)
 					(*armies[i])[place].clear_temporary_bonuses();
@@ -4442,7 +4441,7 @@ void t_battlefield::end_combat()
 
 			t_counted_ptr<t_army> new_army;
 
-			post_process_apply_combat_surrender(armies, m_players, losses, result, location, context->get_adventure_frame(),
+			post_process_apply_combat_surrender(armies, players, losses, result, location, context->get_adventure_frame(),
 			                                    context->get_town(), artifacts, keeps_artifacts, context->get_are_real_armies(),
 			                                    new_army, *m_escape_data);
 			m_combat_window->set_new_army_ptr(new_army);

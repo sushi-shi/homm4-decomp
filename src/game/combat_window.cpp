@@ -290,6 +290,7 @@ namespace
 		t_remote_battlefield_creator(t_combat_window* window, t_combat_context* context, int const* dampener_bonuses,
 		                             t_combat_escape_data const* escape_data, t_town_image_level castle_level,
 		                             t_town_type town_type, bool is_garrison);
+		virtual ~t_remote_battlefield_creator();
 
 		virtual t_counted_ptr<t_battlefield> create(t_screen_point const& view_size, t_battlefield_terrain_map& map,
 		                                            std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > const& preset_maps,
@@ -335,6 +336,11 @@ namespace
 			m_dampener_bonuses[i] = dampener_bonuses[i];
 	}
 
+	// Evidence: LINK merged it with that of t_normal_battlefield_creator, as it does only with two ordinary functions.
+	t_remote_battlefield_creator::~t_remote_battlefield_creator()
+	{
+	}
+
 	VA(0x00629770, 0x9f)
 	t_counted_ptr<t_battlefield> t_remote_battlefield_creator::create(
 		t_screen_point const& view_size, t_battlefield_terrain_map& map,
@@ -361,7 +367,7 @@ namespace
 		{
 			get_network_manager()->add_message_processor(this);
 		}
-		virtual ~t_surrender_request_listener();
+		~t_surrender_request_listener();
 
 		virtual bool process_message(t_counted_ptr<t_network_message> message);
 
@@ -754,7 +760,7 @@ t_battlefield_terrain_map* t_combat_window::get_terrain_map()
 }
 
 int const k_normal_height = 30;
-int const k_height_step = 16; // the most by which neighbouring corners differ
+int const k_height_shift = 4; // neighbouring corners differ by 16 at the most
 
 
 // Gives the corner halfway between two others their average height. Near the edge of the map everything is flat.
@@ -779,7 +785,7 @@ void set_height(t_battlefield_terrain_map& map, t_map_point_2d const& first, t_m
 		return;
 	}
 
-	distance *= k_height_step;
+	distance <<= k_height_shift;
 
 	int low = k_normal_height - distance;
 	int high = k_normal_height + distance;
@@ -940,7 +946,8 @@ static t_terrain_type get_terrain(t_adventure_map const& map, t_level_map_point_
 
 				if (terrain != k_terrain_water && terrain != k_terrain_river && terrain != k_terrain_ice)
 				{
-					counts[get_basic_terrain(terrain)]++;
+					terrain = get_basic_terrain(terrain);
+					counts[terrain]++;
 					count++;
 				}
 			}
@@ -1010,19 +1017,17 @@ VA(0x0062cc00, 0x27c)
 static t_map_point_2d choose_center_point(t_adventure_map const& map, t_level_map_point_2d const& location,
                                           t_combat_random_number_generator& random)
 {
-	t_map_point_2d       offset;
+	t_map_point_2d       offset(0, 0);
 	t_level_map_point_2d point;
-	t_map_point_2d       direction_offset;
+	t_map_point_2d       direction_offset(0, 0);
 	t_map_point_2d_list  points;
 	int                  weights[k_basic_terrain_count];
 	int                  other_weights[k_basic_terrain_count];
 	int                  radius;
 
-	get_terrain_weights(map, weights, location, t_map_point_2d());
-	for (radius = 0; radius <= 1; radius++)
+	get_terrain_weights(map, weights, location, t_map_point_2d(0, 0));
+	for (radius = 0; radius <= 1 && points.empty(); radius++)
 	{
-		if (points.size() != 0)
-			break;
 		for (offset.row = -radius; offset.row <= radius; offset.row++)
 		{
 			for (offset.column = -radius; offset.column <= radius; offset.column++)
@@ -1049,7 +1054,7 @@ static t_map_point_2d choose_center_point(t_adventure_map const& map, t_level_ma
 		}
 	}
 	if (points.empty())
-		return t_map_point_2d();
+		return t_map_point_2d(0, 0);
 
 	unsigned int                  i = random(points.size(), 0, 0, 0x25);
 	t_map_point_2d_list::iterator it = points.begin();
@@ -1087,7 +1092,7 @@ static int add_point(t_battlefield_terrain_map& map, t_map_point_2d const& point
 
 	if (distance < row_distance)
 		distance = row_distance;
-	distance *= k_height_step;
+	distance <<= k_height_shift;
 	if (height - distance > low)
 		low = height - distance;
 	if (height + distance < high)
@@ -1118,7 +1123,7 @@ static void choose_height(t_battlefield_terrain_map& map, t_map_rect_2d const& r
 		return;
 	}
 
-	distance *= k_height_step;
+	distance <<= k_height_shift;
 
 	int low = k_normal_height - distance;
 	int high = k_normal_height + distance;
@@ -1222,7 +1227,7 @@ static bool is_all_snow(t_battlefield_terrain_map& map, t_map_point_2d const& po
 	t_map_point_2d end;
 
 	position.row = point.row;
-	end.row = position.row + size;
+	end.row = point.row + size;
 	if (position.row < 0)
 		position.row = 0;
 	if (end.row > map.get_size())
@@ -1272,6 +1277,8 @@ static void draw_river(t_battlefield_terrain_map& map, t_map_point_2d const& sta
 		offset = target - current;
 		if (abs(offset.column) < 2 && abs(offset.row) < 2)
 		{
+			t_map_rect_2d rect; // Dead in retail (never used)
+
 			path.push_back(current);
 			if (terrain == k_terrain_ice && !is_all_snow(map, current, 2))
 				terrain = k_terrain_river;
@@ -2442,11 +2449,12 @@ void t_combat_window::surrender_click(t_button*)
 		ok_dialog(text, true, "", false);
 		return;
 	}
-	if (!yes_no_dialog(text, true))
-		return;
-	if (m_is_network_game && !net_request_surrender())
-		return;
-	m_battlefield->surrender();
+	if (yes_no_dialog(text, true))
+	{
+		if (is_network_game() && !net_request_surrender())
+			return;
+		m_battlefield->surrender();
+	}
 }
 
 VA(0x00633020, 0x111)

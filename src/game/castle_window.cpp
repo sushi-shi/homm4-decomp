@@ -66,6 +66,8 @@ t_castle_window::t_castle_window(t_town* town, t_town_window* town_window, int d
 	t_screen_rect    parent_rect;
 	t_adventure_map* map;
 	t_bitmap_layer*  layer;
+	t_bitmap_layer*  creature_layer;
+	t_window*        window; // Dead in retail (never read)
 	t_button*        button;
 	int              i;
 	t_town_building  building;
@@ -92,17 +94,21 @@ t_castle_window::t_castle_window(t_town* town, t_town_window* town_window, int d
 	std::string    name;
 
 	layer = m_bitmaps->find("background");
-	new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this, true);
 	origin = -layer->get_rect().top_left();
 
+	t_screen_point  monster_origin(0, 0);
+	t_screen_point  frame_origin(0, 0);
+	t_bitmap_layer* blank_layer;
 	t_town_type     town_type = m_town->get_type();
-	t_bitmap_layer* creature_layer = m_bitmaps->find("monster_1");
+	int             index;
 
+	monster_origin = m_bitmaps->find("monster_1")->get_rect().top_left();
 	creature_layer = m_bitmaps->find("creature_background");
-
-	t_bitmap_layer* blank_layer = m_bitmaps->find("blank_background");
-	t_screen_point  creature_origin = -creature_layer->get_rect().top_left();
-	int             index = 0;
+	blank_layer = m_bitmaps->find("blank_background");
+	frame_origin = creature_layer->get_rect().top_left() - monster_origin; // Dead in retail (never read)
+	frame_origin = -creature_layer->get_rect().top_left();
+	index = 0;
 
 	for (building = k_building_dwelling_1; building <= k_building_dwelling_8; enum_incr(building))
 	{
@@ -118,14 +124,14 @@ t_castle_window::t_castle_window(t_town* town, t_town_window* town_window, int d
 		else
 			name = format_string("monster_%d_of_5", index + 1);
 		rect = m_bitmaps->find(name)->get_rect();
-		new t_bitmap_layer_window(creature_layer, rect.top_left() + creature_origin, this, true);
+		window = new t_bitmap_layer_window(creature_layer, rect.top_left() + frame_origin, this, true);
 		create_creature_window(rect, traits.creature, building, m_town->get_population(traits.creature), index);
 		m_creature_count++;
 		m_creature_buttons[index]->set_click_handler(add_2nd_argument(bound_handler(*this, &t_castle_window::recruit_creatures),
 		                                                              index));
 		index++;
 	}
-	for (; index < k_portal_window; index++)
+	while (index < k_portal_window)
 	{
 		if (index < 3)
 			name = format_string("monster_%d", index + 1);
@@ -134,18 +140,19 @@ t_castle_window::t_castle_window(t_town* town, t_town_window* town_window, int d
 		else
 			name = format_string("monster_%d_of_5", index + 1);
 		rect = m_bitmaps->find(name)->get_rect();
-		new t_bitmap_layer_window(blank_layer, rect.top_left() + creature_origin, this, true);
+		window = new t_bitmap_layer_window(blank_layer, rect.top_left() + frame_origin, this, true);
+		index++;
 	}
 	if (m_has_portal)
 	{
 		rect = m_bitmaps->find("monster_6_of_6")->get_rect();
-		new t_bitmap_layer_window(creature_layer, rect.top_left() + creature_origin, this, true);
+		window = new t_bitmap_layer_window(creature_layer, rect.top_left() + frame_origin, this, true);
 		create_creature_window(rect, m_town->get_portal_creature(), k_building_creature_portal,
 		                       m_town->get_portal_population(), k_portal_window);
 		m_creature_buttons[k_portal_window]->set_click_handler(bound_handler(*this, &t_castle_window::recruit_portal));
 	}
 	layer = m_bitmaps->find("resource_layer");
-	new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this, true);
 
 	std::string text_name;
 
@@ -385,7 +392,7 @@ void t_castle_window::update_creature_stats(t_castle_creature_window& window, t_
 		int cost = traits.cost[material];
 
 		if (material == k_gold)
-			cost = ((100 - m_discount) * cost + 50) / 100;
+			cost = (cost * (100 - m_discount) + 50) / 100;
 		if (cost == 0)
 			continue;
 
@@ -436,7 +443,7 @@ void t_castle_window::recruit_creatures(t_button* button, int index)
 	if (!check_garrison_space(m_town, type))
 		return;
 
-	int cost = ((100 - m_discount) * get_traits(type).cost[k_gold] + 50) / 100;
+	int cost = (get_traits(type).cost[k_gold] * (100 - m_discount) + 50) / 100;
 
 	dialog = new t_recruit_dialog(this, m_frame, type, population, funds, cost);
 
@@ -483,7 +490,7 @@ void t_castle_window::recruit_portal(t_button* button)
 
 		if (check_garrison_space(m_town, selected_type))
 		{
-			int cost = ((100 - m_discount) * get_traits(selected_type).cost[k_gold] + 50) / 100;
+			int cost = (get_traits(selected_type).cost[k_gold] * (100 - m_discount) + 50) / 100;
 
 			m_town->use_portal(dialog->get_amount(), cost);
 		}
@@ -497,11 +504,16 @@ void t_castle_window::recruit_portal(t_button* button)
 	material_update();
 }
 
+// Evidence: 2002 reads the funds twice in front of the first vector and sets one more number to 0; nothing uses them. The names are ours.
+// The price in two steps is of Complete alone: with one step the return of `can_act` calls _Destroy of the numbers.
 VA(0x005c6d00, 0x9f1)
 void t_castle_window::purchase_all_click(t_button* button)
 {
-	bool                         has_bought = false;
+	t_material_array const&      funds = m_player->get_funds();
+	int                          gold = m_player->get_funds()[k_gold];
+	int                          total_cost = 0;
 	int                          count = 0;
+	bool                         has_bought = false;
 	bool                         has_creatures = false;
 	bool                         has_space = false;
 	std::vector<t_creature_type> types;
@@ -538,8 +550,9 @@ void t_castle_window::purchase_all_click(t_button* button)
 			continue;
 		has_space = true;
 		
-		int cost = ((100 - m_discount) * traits.cost[k_gold] + 50) / 100;
+		int cost = traits.cost[k_gold] * (100 - m_discount);
 
+		cost = (cost + 50) / 100;
 		count = m_town->hire_creatures(type, count, cost);
 		if (count > 0)
 		{
@@ -563,8 +576,9 @@ void t_castle_window::purchase_all_click(t_button* button)
 			{
 				has_space = true;
 				
-				int cost = ((100 - m_discount) * traits.cost[k_gold] + 50) / 100;
+				int cost = traits.cost[k_gold] * (100 - m_discount);
 
+				cost = (cost + 50) / 100;
 				count = m_town->use_portal(count, cost);
 				if (count > 0)
 				{

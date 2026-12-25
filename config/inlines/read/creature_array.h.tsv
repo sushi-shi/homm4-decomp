@@ -5,14 +5,14 @@ t_creature_array::get_formation() const	0dead490a147	names1	equal to 2002
 t_creature_array::get_importance() const	38a1d6b9a97e	names1	equal to 2002
 t_creature_array::get_leader()	7a536d40a555	names1	equal to 2002
 t_creature_array::get_leader() const	7a536d40a555	names1	equal to 2002
-t_creature_array::get_max_movement() const	f5b6492615f9	names1	equal to 2002; same calls; open: +3 at the rounding
-t_creature_array::get_max_movement(const t_creature_stack &) const	9852a6e5c461	names1	equal to 2002; same calls; open: +3 at the rounding
-t_creature_array::get_max_movement(const t_creature_stack &, bool) const	245abba03be3	names1	equal to 2002; same calls; open: +3 at the rounding
+t_creature_array::get_max_movement() const	f5b6492615f9	names1	equal to 2002
+t_creature_array::get_max_movement(const t_creature_stack &) const	9852a6e5c461	names1	equal to 2002
+t_creature_array::get_max_movement(const t_creature_stack &, bool) const	245abba03be3	names1	equal to 2002
 t_creature_array::get_most_powerful_skill(t_skill_type)	3963273dbca7	names1	equal to 2002
 t_creature_array::get_most_powerful_skill(t_skill_type) const	3963273dbca7	names1	equal to 2002
-t_creature_array::get_movement() const	8872c59951a1	names1	equal to 2002; same calls; open: +3 at the rounding
-t_creature_array::get_movement(const t_creature_stack &) const	68c74c00cfdd	names1	equal to 2002; same calls; open: +3 at the rounding
-t_creature_array::get_movement(const t_creature_stack &, bool) const	b93757fde789	names1	equal to 2002; same calls; open: +3 at the rounding
+t_creature_array::get_movement() const	8872c59951a1	names1	equal to 2002
+t_creature_array::get_movement(const t_creature_stack &) const	68c74c00cfdd	names1	equal to 2002
+t_creature_array::get_movement(const t_creature_stack &, bool) const	b93757fde789	names1	equal to 2002
 t_creature_array::get_patrol_radius() const	1a33c4388e44	names1	equal to 2002
 t_creature_array::get_patrol_type() const	a0221e802f92	names1	equal to 2002
 t_creature_array::operator[](int)	8bf60c2725f7	names1	equal to 2002

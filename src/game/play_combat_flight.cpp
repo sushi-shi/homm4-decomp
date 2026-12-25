@@ -257,59 +257,61 @@ void t_play_combat_flight::compute_distances(int frame)
 	if (action == k_combat_actor_action_prewalk && frame < frame_count)
 		prewalk_distance = (frame_count - frame) * m_creature.get_prewalk_distance() / frame_count;
 
-	int distance = m_creature.get_postwalk_distance();
+	int part = m_creature.get_postwalk_distance();
+	int walk_count;
+	int animation_distance;
+	int distance;
 
 	if (action == k_combat_actor_action_postwalk)
 	{
-		distance = distance * (frame_count - frame) / frame_count;
-		m_frames_left = frame_count - frame;
+		walk_count = 0;
+		part = part * (frame_count - frame) / frame_count;
+		animation_distance = part;
 	}
 	else
 	{
-		int rest = total_distance - distance - prewalk_distance;
+		int rest = total_distance - prewalk_distance - part;
 
 		if (action == k_combat_actor_action_walk)
 			rest += walk_distance * frame / frame_count;
-
-		int walk_count = rest / walk_distance;
-
+		walk_count = rest / walk_distance;
 		if (walk_count < 0)
 			walk_count = 0;
-		if (rest - walk_count * walk_distance > (prewalk_distance + distance) * 2)
+		if ((prewalk_distance + part) * 2 < rest - walk_count * walk_distance)
 			walk_count++;
-
-		int animation_distance = walk_count * walk_distance + distance + prewalk_distance;
-
+		animation_distance = prewalk_distance + walk_count * walk_distance + part;
 		if (action == k_combat_actor_action_walk && walk_count > 0)
 			animation_distance -= walk_distance * frame / frame_count;
-		if (action == k_combat_actor_action_prewalk && frame < frame_count)
-		{
-			distance = prewalk_distance * total_distance / animation_distance;
-			m_frames_left = frame_count - frame;
-		}
-		else if (walk_count > 0)
-		{
-			distance = walk_count * walk_distance;
-			if (action == k_combat_actor_action_walk)
-				distance -= walk_distance * frame / frame_count;
-			else
-			{
-				m_battlefield.set_current_action(m_creature, k_combat_actor_action_walk, 0);
-				frame_count = m_creature.get_frame_count();
-				frame = 0;
-			}
-			distance = distance * total_distance / animation_distance;
-			m_frames_left = walk_count * frame_count - frame;
-		}
+	}
+	if (action == k_combat_actor_action_prewalk && frame < frame_count)
+	{
+		distance = prewalk_distance * total_distance / animation_distance;
+		m_frames_left = frame_count - frame;
+	}
+	else if (walk_count > 0)
+	{
+		part = walk_count * walk_distance;
+		if (action == k_combat_actor_action_walk)
+			part -= walk_distance * frame / frame_count;
 		else
 		{
-			action = k_combat_actor_action_postwalk;
-			m_battlefield.set_current_action(m_creature, action, 0);
+			m_battlefield.set_current_action(m_creature, k_combat_actor_action_walk, 0);
+			frame_count = m_creature.get_frame_count();
+			frame = 0;
+		}
+		distance = part * total_distance / animation_distance;
+		m_frames_left = walk_count * frame_count - frame;
+	}
+	else
+	{
+		if (action == k_combat_actor_action_postwalk)
+			m_frames_left = frame_count - frame;
+		else
+		{
+			m_battlefield.set_current_action(m_creature, k_combat_actor_action_postwalk, 0);
 			m_frames_left = m_creature.get_frame_count();
 		}
-	}
-	if (action == k_combat_actor_action_postwalk)
-	{
+		distance = part;
 		if (m_waypoint == m_end)
 			distance = waypoint_distance;
 		if (m_frames_left < 1)

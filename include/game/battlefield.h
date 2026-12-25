@@ -13,6 +13,7 @@
 #include <string>
 #include <vector>
 
+#include "abstract_combat_object.h"
 #include "ai_combat_data_cache.h"
 #include "animation.h"
 #include "attack.h"
@@ -49,7 +50,6 @@
 #include "town_type.h"
 #include "uncopyable.h"
 
-class t_abstract_combat_object;
 class t_animation;
 class t_abstract_grail_data_source;
 class t_attack_angle_list;

@@ -224,7 +224,7 @@ int t_ai_combat_data_cache::get_approximate_first_casualty_time(t_combat_creatur
 
 static void trim(t_attack_angle_list& angles, int movement);
 
-// Not exact: only the places of the locals differ. A named local for the offset of `start` makes it exact, but the debug build of 2002 has no room for one.
+// Evidence: the debug build of 2002 constructs a fifth point behind is_gate() and has 8 bytes more for locals than one point needs there.
 VA(0x0050c4e0, 0x781)
 void t_ai_combat_data_cache::generate_attack_angles(t_combat_creature const& creature, t_attackable_object const& target,
                                                     t_combat_path_finder& path_finder, t_attack_angle_list& result)
@@ -252,9 +252,9 @@ void t_ai_combat_data_cache::generate_attack_angles(t_combat_creature const& cre
 	if (target.is_gate())
 		range = 0;
 
-	t_map_point_2d start;
-
-	start.row = start.column = -creature.get_footprint_size();
+	t_map_point_2d start; // Dead in retail (never used)
+	int            start_row = -creature.get_footprint_size();
+	int            start_column = start_row;
 
 	int half_size = creature.get_half_footprint_size();
 
@@ -304,9 +304,9 @@ void t_ai_combat_data_cache::generate_attack_angles(t_combat_creature const& cre
 
 		position.row -= range;
 		position.column -= range;
-		for (offset.row = start.row; offset.row < stop; offset.row++)
+		for (offset.row = start_row; offset.row < stop; offset.row++)
 		{
-			for (offset.column = start.column; offset.column < stop; offset.column++)
+			for (offset.column = start_column; offset.column < stop; offset.column++)
 			{
 				point = position + offset;
 				if (!battlefield.is_valid(point))

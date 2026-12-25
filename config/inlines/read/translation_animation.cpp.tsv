@@ -1,0 +1,4 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_translation_animation::on_idle()	16e95956bbe4	tidy0	2002 has an assert in front of get_tower that asks the creature something, not known what; the rest agrees with it
+t_translation_animation::t_translation_animation(t_combat_creature &, const t_map_point_3d &)	4a78715ef547	tidy0	equal but for a parameter of t_counted_idle_processor and a base class that is larger in 2002

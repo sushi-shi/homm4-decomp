@@ -39,7 +39,7 @@ namespace mini_map_renderer_details
 {
 	// What all renderers of one map share.
 	//
-	// Evidence: 2002 proves the number and the place of the asserts in add_renderer and remove_renderer, the wording is ours.
+	// Evidence: for all asserts of this file the debug build of 2002 proves the place and the length, the wording is ours.
 	class t_internal_map_data : public t_counted_object
 	{
 	public:

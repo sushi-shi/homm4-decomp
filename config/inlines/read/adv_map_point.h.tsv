@@ -1,0 +1,4 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_adv_map_point::t_adv_map_point()	b4f911769096	names2	equal to 2002
+t_adv_map_point::t_adv_map_point(int, int, int, bool)	040b476943c8	names2	equal to 2002

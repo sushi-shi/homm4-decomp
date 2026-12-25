@@ -1,0 +1,7 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_script_stack_adjustment_action::execute(const t_script_context_army &, t_counted_ptr<t_script_action_execution_context> &) const	b665e4043332	names2	2002 without the execution context, 4 bytes less at make_adjustment; calls equal
+t_script_stack_adjustment_action::execute(const t_script_context_global &, t_counted_ptr<t_script_action_execution_context> &) const	b4f911769096	names2	2002 without the execution context, 4 bytes less at make_adjustment; calls equal
+t_script_stack_adjustment_action::execute(const t_script_context_hero &, t_counted_ptr<t_script_action_execution_context> &) const	e69878384053	names2	2002 without the execution context, 4 bytes less at make_adjustment; calls equal
+t_script_stack_adjustment_action::execute(const t_script_context_object &, t_counted_ptr<t_script_action_execution_context> &) const	b4f911769096	names2	2002 without the execution context, 4 bytes less at make_adjustment; calls equal
+t_script_stack_adjustment_action::execute(const t_script_context_town &, t_counted_ptr<t_script_action_execution_context> &) const	cfc1cb8a6435	names2	2002 without the execution context, 4 bytes less at make_adjustment; calls equal

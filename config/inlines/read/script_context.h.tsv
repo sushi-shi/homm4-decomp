@@ -1,0 +1,5 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_expression_context_army::t_expression_context_army(const t_script_context_army &)	4f717cf7204e	names2	equal to 2002
+t_expression_context_hero::t_expression_context_hero(const t_script_context_hero &)	85cc74ac271d	names2	equal to 2002
+t_expression_context_town::t_expression_context_town(const t_script_context_town &)	7e8f2a258202	names2	equal to 2002

@@ -1,6 +1,8 @@
 //! A combat that is still going on when the game is saved.
 //!
-//! No file with one was there to try this on: it follows the game's `read` and `write` alone.
+//! Three saved games of one combat have shown this right: an army with a hero against another one on land, before and after
+//! the first moves. For the rest it follows the game's `read` and `write` alone: combats for an object or in a coliseum,
+//! castles and their gates, quicksand, ways out that are open, summoned creatures and the older versions.
 //!
 //! ```text
 //! version(2)  who fights where  ground  ways out  seed(4)  battlefield
@@ -23,8 +25,8 @@ use crate::part::{choice, record, version};
 use crate::view::inside;
 use crate::{
     Ability, As, CreatureArray, CreatureStack, Direction, Each, Error, Fixed, Id, Known, Listed, Maybe, Name, Number,
-    ObjectKind, Of, Part, Place, RawPoint, Road, RoadTransition, Rock, ScreenPoint, ShortPoint, Sort, Terrain,
-    TerrainTransition, Text, TownKind, Unset, Versioned, View, Visibility, Why,
+    ObjectKind, Of, Part, Place, RawPoint, Road, RoadTransition, Rock, ShortPoint, Sort, Terrain, TerrainTransition,
+    Text, TownKind, Unset, Versioned, View, Visibility, Why,
 };
 
 /// A saved combat; `t_saved_combat::read` at `0x0080daf0`, `write` at `0x0080dea0`.
@@ -792,12 +794,21 @@ objects! {
 pub struct ObjectData(pub SeenObject);
 
 record! {
+    /// A place on the battlefield in parts of a cell, 16 to a side, and how high it is.
+    pub struct FieldPoint {
+        row: i32,
+        column: i32,
+        height: i32,
+    }
+}
+
+record! {
     /// How an object looks.
     pub struct SeenObject {
         alpha: u8,
         unused: i32 [..1],
         maximum_alpha: u8,
-        position: ScreenPoint,
+        position: FieldPoint,
     }
 }
 
@@ -821,7 +832,7 @@ record! {
         animated: bool,
         underlay: bool,
         model: Text<'a>,
-        position: ScreenPoint,
+        position: FieldPoint,
     }
 }
 

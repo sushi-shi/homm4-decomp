@@ -161,7 +161,7 @@ namespace
 
 namespace
 {
-	// Dead in retail (never used):
+	// Dead in retail (never used).
 	DATA(0x00abd4d8)
 	char const* k_class_name[k_hero_class_count];
 

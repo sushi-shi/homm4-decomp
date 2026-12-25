@@ -95,7 +95,8 @@ bool t_bink_wrapper::read(std::streambuf& stream)
 	return true;
 }
 
-// Dead in retail (never called): a film is played from the resource file and never written into one.
+// Dead in retail (never called): a film is played from the resource file and
+// never written into one.
 //
 // FLAGGED FOR CLEANUP (a placeholder): the body is ours. Known are the name, the size in the debug
 // build, which this body does not reach, the text "rb", which Complete has among the data of this

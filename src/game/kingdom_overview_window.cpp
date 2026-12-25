@@ -29,6 +29,7 @@
 #include "creature_stack.h"
 #include "creature_traits.h"
 #include "dib_section.h"
+#include "elements_of.h"
 #include "enum_operators.h"
 #include "external_string.h"
 #include "font.h"
@@ -109,7 +110,7 @@ namespace
 	DATA(0x0098a740)
 	t_ring_place const k_ring_positions[] = {{1, 0}, {1, 1}, {1, 1}, {1, 1}, {1, 1}, {1, 2}};
 
-	int const k_ring_count = sizeof(k_ring_positions) / sizeof(k_ring_positions[0]);
+	int const k_ring_count = ELEMENTS_OF(k_ring_positions);
 
 	// The creatures that a town can hire, in a row of rings.
 	class t_town_creature_window : public t_window
@@ -127,11 +128,11 @@ t_town_creature_window::t_town_creature_window(t_screen_point const& point, std:
 	t_cached_ptr<t_bitmap_group> rings = g_creature_rings.get();
 	t_bitmap_layer const*        layers[k_ring_rows][k_ring_columns];
 	t_bitmap_layer const*        highlights[k_ring_rows][k_ring_columns];
-	t_bitmap_layer const*        layer;
+	t_bitmap_layer const*        ring;
 	t_bitmap_layer_window*       window;
 	t_screen_point               offset;
-	t_screen_point               position;
-	std::string                  name;
+	t_screen_point               portrait_point;
+	std::string                  ring_name;
 	int                          row;
 	int                          column;
 	int                          i;
@@ -140,37 +141,37 @@ t_town_creature_window::t_town_creature_window(t_screen_point const& point, std:
 	{
 		for (column = 0; column < k_ring_columns; column++)
 		{
-			name = g_ring_names[row][column];
-			layers[row][column] = rings->find(name);
-			name += "_highlight";
-			highlights[row][column] = rings->find(name);
+			ring_name = g_ring_names[row][column];
+			layers[row][column] = rings->find(ring_name);
+			ring_name += "_highlight";
+			highlights[row][column] = rings->find(ring_name);
 		}
 	}
 
 	t_screen_rect  portrait_rect = rings->find("portrait")->get_rect();
-	t_screen_point portrait_point = portrait_rect.top_left(); // Dead in retail (never read)
+	t_screen_point portrait_offset = portrait_rect.top_left(); // Dead in retail (never read)
 	t_screen_point origin;
 
 	origin.x = 0;
 	origin.y = 0;
-	layer = layers[1][0];
-	origin.x += layer->get_width() / 2;
+	ring = layers[1][0];
+	origin.x += ring->get_width() / 2;
 
 	for (i = 0; i < k_ring_count; i++)
 	{
 		row = k_ring_positions[i].row;
 		column = k_ring_positions[i].column;
-		layer = layers[row][column];
-		offset = -layer->get_rect().top_left();
-		position = origin + portrait_rect.top_left() + offset;
-		window = new t_bitmap_layer_window(t_cached_ptr<t_bitmap_layer>(), position, this, true);
+		ring = layers[row][column];
+		offset = -ring->get_rect().top_left();
+		portrait_point = origin + portrait_rect.top_left() + offset;
+		window = new t_bitmap_layer_window(t_cached_ptr<t_bitmap_layer>(), portrait_point, this, true);
 		if (i < creatures.size())
 		{
 			window->set_bitmap(get_creature_portrait(creatures[i], k_small_portrait_size), false);
 			window->set_help_balloon_text(get_creature_name(creatures[i], -1, false, false));
 		}
-		window = new t_bitmap_layer_window(layer, origin + offset, this, true);
-		origin.x += layer->get_width();
+		window = new t_bitmap_layer_window(ring, origin + offset, this, true);
+		origin.x += ring->get_width();
 	}
 	set_size_from_children();
 }

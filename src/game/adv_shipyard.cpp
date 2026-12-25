@@ -256,7 +256,7 @@ void t_adv_shipyard::pathing_destination_query(t_adventure_path_point const& poi
 			if (army->get_living_hero_count() == 0)
 				return;
 
-			t_adventure_map* map = get_map();
+			t_adventure_map* map = get_map(); // Dead in retail (never read)
 			t_adv_map_point  position;
 
 			if (find_new_ship_position(position))

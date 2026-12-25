@@ -5,13 +5,13 @@
 
 #include "abstract_adventure_map.h"
 #include "adventure_frame.h"
+#include "adventure_map.h"
 #include "adventure_map_window.h"
 #include "adventure_tile.h"
 #include "convert_16_bit.h"
 #include "main_window.h"
 #include "mouse_event.h"
 #include "paint_surface.h"
-#include "shroud_transition_map.h"
 #include "va.h"
 
 // Dead in retail (never called).

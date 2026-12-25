@@ -13,9 +13,11 @@ msvc6-sp5  the same tree with every VC98 file of Service Pack 5 laid over it, as
              volume; 7z leaves out members that span volumes.
            - there is no c2.dll. Four back ends stand outside the cabinets, one
              for each edition; the Enterprise one is msvcep.dll.
+directx-8.0  the headers and libraries of the DirectX 8.0 SDK, unchanged. The compiler looks there first, so the older DirectX
+           files of the same names leave the trees of the compilers: homm3-decomp needed version 7, this game never saw it.
 runtime    SP5's MSVCRT.DLL: LINK sorts imports with this runtime's qsort.
 
-Every file of [toolchain.compilers.<name>.files] must have its pinned SHA-256.
+Every file of a table `files` in config/project.toml must have its pinned SHA-256.
 A pin left empty stops the build and prints the hash to enter.
 """
 from __future__ import annotations
@@ -95,7 +97,7 @@ def verify(tree: Path, name: str, spec: dict) -> None:
         if found != {build}:
             wrong.append(f"{relative}: compiled by {sorted(found)}, not {build}")
     if wrong:
-        raise SystemExit(f"[toolchain.compilers.{name}] does not hold:\n  " + "\n  ".join(wrong))
+        raise SystemExit(f"[toolchain] {name} does not hold:\n  " + "\n  ".join(wrong))
     print(f"{name}: {len(spec['files'])} files verified")
 
 
@@ -107,6 +109,11 @@ C2.DLL is the Enterprise back end, MSVCEP.DLL of the service pack.
 DirectX 7 SDK (September 1999) overlays VC6's DirectX 5 files.
 target Rich fingerprint: C++ 8966 + SP5 8047 library objects; zlib is C 8447 (SP3).
 """
+DIRECTX_TEXT = """\
+HoMM4 matching toolchain: DirectX 8.0 SDK, November 2000
+The include and lib folders of the SDK, unchanged. Those of 8.0a are the same.
+target Rich fingerprint: DXGUID 29/8830; import libraries 37/8755.
+"""
 RTM_TEXT = """\
 HoMM4 second target: Visual C++ 6.0 without a service pack
 C1, C1XX and C2 12.00.8168, for the tree of homm3-toolchain-vc6-sp3.
@@ -114,11 +121,11 @@ target Rich fingerprint: C++ 8168, Traditional Chinese Complete 3.0.
 """
 
 
-def unpack_tree(archive: str, target: Path) -> None:
-    """The msvc/ folder of a release archive as `target`."""
+def unpack_tree(archive: str, target: Path, folder: str = "msvc") -> None:
+    """A folder of a release archive as `target`."""
     with tempfile.TemporaryDirectory() as scratch, tarfile.open(archive) as packed:
         packed.extractall(scratch, filter="data")
-        shutil.copytree(next(Path(scratch).glob("*/msvc")), target, copy_function=shutil.copyfile)
+        shutil.copytree(next(Path(scratch).glob(f"*/{folder}")), target, copy_function=shutil.copyfile)
 
 
 def base_tree(archive: str, target: Path) -> None:
@@ -126,10 +133,24 @@ def base_tree(archive: str, target: Path) -> None:
     shutil.rmtree(target / "lib-rtm")       # homm3-decomp's own use
 
 
+def supersede(directx: Path, tree: Path) -> None:
+    """Take the older DirectX files out of a compiler's tree. Its basetsd.h stays: winnt.h of Visual C++ needs one."""
+    for folder in ("include", "lib"):
+        newer = {path.name.lower() for path in (directx / folder).iterdir()} - {"basetsd.h"}
+        for path in sorted((tree / folder).iterdir()):
+            if path.is_file() and path.name.lower() in newer:
+                path.unlink()
+
+
 def trees(pins: dict, media: dict, out: Path) -> None:
     out.mkdir()
     base_tree(media["vc6-sp3"], out / "msvc6-sp3")
     unpack_tree(media["vc6-sp5"], out / "msvc6-sp5")
+    directx = out / pins["directx"]["folder"]
+    unpack_tree(media["directx"], directx, "directx")
+    for name in pins["compilers"]:
+        supersede(directx, out / name)
+    verify(directx, "directx", pins["directx"])
     (out / "runtime").mkdir()
     shutil.copyfile(media["runtime"], out / "runtime/MSVCRT.DLL")
     for name, spec in pins["compilers"].items():
@@ -168,6 +189,10 @@ def release(media: dict, out: Path) -> None:
         shutil.copyfile(find(sp5, "msvcep.dll"), find(folder, "msvc/bin/c2.dll"))
         pack(folder, SP5_TEXT, out)
         shutil.copyfile(find(sp5, "os/system/msvcrt.dll"), out / "MSVCRT-6.00.8797.DLL")
+
+        folder = work / "homm4-toolchain-directx-8.0"
+        unpack(["7z", "x", "-y", f"-o{folder / 'directx'}", media["original-directx"], "include", "lib"])
+        pack(folder, DIRECTX_TEXT, out)
 
         folder = work / "homm4-toolchain-vc6-rtm"
         (folder / "msvc/bin").mkdir(parents=True)

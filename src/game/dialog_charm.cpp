@@ -73,7 +73,7 @@ t_dialog_charm::t_dialog_charm(t_creature_array const& diplomacy_creatures, t_cr
 	t_screen_point        position(0, 0);
 	t_screen_point        origin;
 	t_bitmap_layer const* layer;
-	t_window*             window;
+	t_window*             window; // the parent keeps each of them
 	t_window*             background;
 
 	layer = m_bitmaps->find("top");
@@ -231,7 +231,7 @@ void t_dialog_charm::set_charm(t_window* parent, t_screen_point const& origin, t
 	t_screen_rect          rect;
 	t_skill                skill;
 	t_handler_1<t_button*> handler;
-	t_window*              window;
+	t_window*              window; // the parent keeps it
 	t_button*              button;
 
 	rect = m_bitmaps->find("charm")->get_rect() - origin;

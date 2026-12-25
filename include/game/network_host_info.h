@@ -3,7 +3,7 @@
 #define NETWORK_HOST_INFO_H
 
 #include <string>
-#define NOMINMAX // std::min and std::max are used
+#define NOMINMAX // std::numeric_limits<>::max() is used
 #include <windows.h>
 
 #include "network_address.h"

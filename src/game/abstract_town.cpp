@@ -209,7 +209,7 @@ t_hero* t_abstract_town::get_best_nobility_hero() const
 		int power = hero->get_skill_power(k_skill_nobility);
 		int priority = hero->get_nobility_priority();
 
-		if (power > best_power || power == best_power && priority > best_priority)
+		if (power > best_power || (power == best_power && priority > best_priority))
 		{
 			best_power = power;
 			result = hero;

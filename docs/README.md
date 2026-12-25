@@ -22,6 +22,11 @@ Start with [Quickstart](../README.md#quickstart) and
 
 - [Source cleanup](cleanup/README.md)
 
+## What the code shows about the game
+
+- [Errors, cut features and hidden things](research/dead-code.md), for players
+- [Limits of the engine](engine-limits.md): the most of everything, and what happens above it
+
 ## Tooling and reference
 
 - [Data flow](tooling/data-flow.md) through the tools

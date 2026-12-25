@@ -25,7 +25,7 @@ from functools import cache
 from pathlib import Path
 
 from homm4.core import tsv, wine
-from homm4.core.project import ROOT, find_ci, includes, sources, toolchain
+from homm4.core.project import ROOT, directx, find_ci, includes, sources, toolchain
 
 BASE = ROOT / "build/objdiff/base"
 DEBUG = ROOT / "build/debug"
@@ -76,9 +76,10 @@ def program(compiler: str) -> Path:
 
 
 def search(compiler: str) -> str:
-    """INCLUDE. The game's headers are not in it: they stand beside the sources, where `#include "x.h"` looks first."""
+    """INCLUDE: the DirectX SDK in front of Visual C++, as the SDK's own dxsetenv.bat has it. The game's headers are not in it: they
+    stand beside the sources, where `#include "x.h"` looks first."""
     folders = [folder for folder in includes() if folder not in wine.GAME_FOLDERS]
-    return ";".join(map(wine.drive, [*folders, toolchain(compiler) / "include"]))
+    return ";".join(map(wine.drive, [*folders, directx() / "include", toolchain(compiler) / "include"]))
 
 
 def inputs(unit: str) -> list[Path]:

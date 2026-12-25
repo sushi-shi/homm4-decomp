@@ -13,7 +13,7 @@ compiler brings the original, `source` if none does.
 | `0x004a48d0` `t_adventure_frame::~t_adventure_frame` | `adventure_frame` | one | one register: ECX for the address of a member, ours takes EAX |
 | `0x004bd620` `t_adventure_frame::menu_click` | `adventure_frame` | source | the original costs 1 to 6 tuples more and joins the ends of the last two arms |
 | `0x004c4a50` `t_adventure_frame::evaluate_victory_condition` | `adventure_frame` | source | one place in the frame |
-| `0x00562620` `t_battlefield::place_castle` | `battlefield` | source | one distinct expression less in front of `items[i]`; 2002 sets a local to 0 before the test for the gate |
+| `0x00562620` `t_battlefield::place_castle` | `battlefield` | source | one distinct expression less in front of `items[i]`; the debug build sets a local to 0 before the test for the gate |
 | `0x00563580` `t_battlefield::initialize_cell_vertex_map` | `battlefield` | | not examined |
 | `0x00572370` `t_battlefield::get_impeded_angles` | `battlefield` | source | registers from line 53 on |
 | `0x00577ba0` `t_battlefield::open_gate` | `battlefield` | one | `mark_gate` stays a call in the original, ours is copied |
@@ -22,7 +22,7 @@ compiler brings the original, `source` if none does.
 | `0x005f4660` `t_combat_creature::append_handler` | `combat_creature` | source | a destructor that nothing reaches at the end, as if the function had a second exit |
 | `0x006156e0` `t_spell_anti_magic::ai_weight` | `combat_spell_single_target` | | not examined |
 | `0x0062b470` `t_combat_window::t_combat_window` | `combat_window` | | not examined |
-| `0x0062df10` `place_army` | `combat_window` | source | the constant 0 needs its register before `army[i]`; 2002 has one local with an empty constructor more |
+| `0x0062df10` `place_army` | `combat_window` | source | the constant 0 needs its register before `army[i]`; the debug build has one local with an empty constructor more |
 | `0x006439c0` `t_creature_array_window::t_creature_array_window` | `creature_array_window` | | not examined |
 | `0x006681e0` `t_default_hero_list::get_unused` | `default_heroes` | one | base and index of one address change places |
 | `0x0068d570` `t_dialog_caravan_creation::on_towns_changed` | `dialog_caravan_creation` | | our loop keeps a second pointer for the target of `erase` |

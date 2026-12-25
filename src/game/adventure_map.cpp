@@ -93,7 +93,6 @@
 #include "streambuf_operators.h"
 #include "string_insensitive_compare.h"
 #include "string_vector.h"
-#include "town_list.h"
 #include "tile_visibility_data.h"
 #include "transition_calculator.h"
 #include "visibility_point.h"
@@ -3785,11 +3784,13 @@ void t_adventure_map::calculate_ferry_groups_add_ferry(t_adv_ferry const* ferry,
 		assert(number->second == group_number);
 }
 
-// Evidence: 2002 has a variable `neighbor` in the last loop too. With it all 91 distances agree and SP5 is exact, but the compiler of the
-// Chinese edition gives 61.54 in every form measured that keeps the calls of 2002, so Complete's text is another one here. Without the
-// variable both are exact. That it was this one is chosen, not proven: without `result` and its assert, or without three of the four
-// asserts, both are exact too. The loops without braces are chosen as well: with braces round the two over the footprint no form measured
-// is exact with both.
+// Evidence: all 91 calls of 2002 stand at their distances. That the two loops over the footprint have no braces is chosen, not proven: with
+// both pairs SP5 copies one call too many.
+//
+// Evidence: the compiler of the Chinese edition gives 61.54, and one decision does it. In the copied insert of ferry_points the constructor of
+// the pair that insert returns costs 41 and has a budget of 41; there it is a call. Something is 6 tuples cheaper in their text, or a helper
+// dearer. Exact with both would be: the last loop without `neighbor`, no `result` with its assert, or three asserts fewer, all against 2002;
+// or `result(left)` in operator+ (adv_map_point.h), but then the transitions of the roads (0x8c3180) are wrong with SP5.
 VA(0x004daff0, 0x806)
 void t_adventure_map::calculate_ferry_groups() const
 {
@@ -3873,7 +3874,11 @@ void t_adventure_map::calculate_ferry_groups() const
 				i++;
 			}
 			for (t_direction direction = t_direction(0); direction < k_direction_count; enum_incr(direction))
-				calculate_ferry_groups_push(point + get_direction_offset(direction), points, tested);
+			{
+				t_level_map_point_2d neighbor = point + get_direction_offset(direction);
+
+				calculate_ferry_groups_push(neighbor, points, tested);
+			}
 		}
 		assert(!group.empty());
 		m_ferry_groups.push_back(group);
@@ -4545,7 +4550,7 @@ void t_adventure_map::process_placed_events(std::string const& name, t_army& arm
 
 		t_abstract_script_action const& script = event->get_script();
 
-		script.execute(t_script_context_army(this, &army, army.get_owner(), 0, 0, &army.get_position(), object.get()));
+		script.execute(t_script_context_army(this, &army.get_creatures(), army.get_owner(), 0, 0, &army.get_position(), object.get()));
 		if (is_game_over())
 			return;
 		frame->update();
@@ -4776,6 +4781,8 @@ void t_adventure_map::add_deletion_marker(std::string const& name, t_adv_map_poi
 		i->second.push_back(point);
 }
 
+// Evidence: that the list of points is const is chosen, not proven. The compiler of the Chinese edition is exact only with it (83.38 without):
+// it calls list::end once, and only the const one is dear enough. 2002 looks the same either way.
 VA(0x004df4b0, 0x241)
 void t_adventure_map::remove_by_deletion_marker(std::string const& name)
 {
@@ -4784,10 +4791,10 @@ void t_adventure_map::remove_by_deletion_marker(std::string const& name)
 	if (i == m_deletion_markers.end())
 		return;
 
-	std::list<t_adv_map_point>&                   points = i->second;
+	std::list<t_adv_map_point> const&             points = i->second;
 	std::list<t_counted_ptr<t_adventure_object> > objects;
 
-	for (std::list<t_adv_map_point>::iterator point = points.begin(); point != points.end();)
+	for (std::list<t_adv_map_point>::const_iterator point = points.begin(); point != points.end();)
 	{
 		t_adventure_tile const& tile = m_tiles.get(*point++);
 		int                     count = tile.get_intersecting_object_count();
@@ -5147,6 +5154,8 @@ bool t_adventure_map::read_carryover_data(std::streambuf& stream, int version)
 	return true;
 }
 
+// Evidence: the type of `tile` is chosen, not proven. All six functions called on it are the base class's, and the compiler of the Chinese
+// edition is exact only with the base class (67.03 with t_abstract_adventure_tile). 2002 looks the same either way.
 VA(0x004e0a60, 0x44e)
 void t_adventure_map::remove_visibility(int team, t_level_map_point_2d const& point, t_map_point_2d const& size, int scouting_range,
                                         t_vector_set<t_visibility_point>& changes)
@@ -5185,8 +5194,8 @@ void t_adventure_map::remove_visibility(int team, t_level_map_point_2d const& po
 
 		for (position.column = start; position.column < end; position.column++)
 		{
-			t_tile_visibility_data   data = overlay[position];
-			t_abstract_adventure_tile& tile = get_tile(position);
+			t_tile_visibility_data data = overlay[position];
+			t_abstract_tile&       tile = get_tile(position);
 
 			if (tile.get_visibility(team) != k_tile_visible)
 				continue;
@@ -5409,9 +5418,8 @@ void t_adventure_map::rebuild_shroud_transitions(int team)
 
 // The game has only the copy in read_shroud_transition_maps.
 //
-// Evidence: the function of this name in the 2002 build has these calls and this loop, with the other function in it.
-//
-// Evidence: in 2002 the loop over the cells of a team stands here.
+// Evidence: in 2002 the text of the function above stands in this loop; with it the size (0x155) and all 12 calls agree. The test reads the
+// member itself: a call of get_shroud_transition_map_ptr would be 8 bytes too long.
 void t_adventure_map::rebuild_shroud_transitions()
 {
 	create_shroud_transition_maps();

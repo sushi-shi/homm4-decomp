@@ -11,6 +11,7 @@
 #include "creature_detail_display.h"
 #include "external_string.h"
 #include "format_string.h"
+#include "hero.h"
 #include "material.h"
 #include "mouse_event.h"
 #include "music.h"

@@ -23,7 +23,7 @@ t_creature_icon_window::t_creature_icon_window(t_screen_rect const& rect, t_wind
 	point = m_bitmaps->find("hero_icon")->get_rect().top_left() - ring->get_rect().top_left();
 	m_portrait = new t_bitmap_layer_cache_window(t_cached_ptr<t_bitmap_layer>(), point, this, false);
 
-	t_window* ring_window = new t_bitmap_layer_window(ring, t_screen_point(0, 0), this, false);
+	t_window* ring_window = new t_bitmap_layer_window(ring, t_screen_point(0, 0), this, false); // the parent keeps it
 
 	set_size_from_children();
 	if (creature != 0)

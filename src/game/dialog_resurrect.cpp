@@ -50,7 +50,7 @@ t_dialog_resurrect::t_dialog_resurrect(t_window* parent, std::vector<t_hero*>& h
 	t_screen_point        origin(0, 0);
 	t_bitmap_layer const* layer;
 	t_window*             background;
-	t_window*             window;
+	t_window*             window; // the parent keeps each of them
 	t_text_window*        text_window;
 	t_button*             button;
 

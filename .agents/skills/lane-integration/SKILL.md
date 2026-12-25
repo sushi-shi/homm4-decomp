@@ -19,7 +19,7 @@ Before the merge, read the lane's changes against these questions:
 
 Merge without rewriting the lane's commits. Resolve a conflict in the source from
 the evidence in the comments of both sides. If two forms of one function meet, build
-both and keep the one that more witnesses support: retail, the debug build of 2002,
+both and keep the one that more witnesses support: retail, the debug build,
 the Chinese edition, the Mac version.
 
 The tables that several lanes extend conflict most: `config/inlines/read/`,

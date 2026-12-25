@@ -19,16 +19,16 @@
 
 static int const k_file_version = 0;
 
-DATA(0x0097EC20)
+DATA(0x0097ec20)
 static int const k_hit_points[k_town_image_level_count] = {0, 50, 100, 150};
 // The most that a single blow takes off.
-DATA(0x0097EC30)
+DATA(0x0097ec30)
 static int const k_maximum_damage[k_town_image_level_count] = {0, 50, 50, 50};
 
-DATA(0x00A5D880)
+DATA(0x00a5d880)
 static char const* k_damage_keyword[] = {"destroyed", "heavy_damage", "light_damage", "intact"};
 
-VA(0x005BF820, 0x17D)
+VA(0x005bf820, 0x17d)
 t_castle_gate::t_castle_gate(t_battlefield& battlefield)
 	: m_battlefield(battlefield)
 {
@@ -37,7 +37,7 @@ t_castle_gate::t_castle_gate(t_battlefield& battlefield)
 	m_animation = k_gate_animation_none;
 }
 
-VA(0x005BF9D0, 0x19C)
+VA(0x005bf9d0, 0x19c)
 t_castle_gate::~t_castle_gate()
 {
 }
@@ -57,7 +57,7 @@ private:
 	t_sound_cache m_sounds[k_town_type_count + 1]; // the first one for k_town_none
 };
 
-VA(0x005BFB70, 0x2E2)
+VA(0x005bfb70, 0x2e2)
 t_gate_sound_set::t_gate_sound_set(std::string const& name)
 {
 	std::string sound_name;
@@ -87,7 +87,7 @@ void t_gate_sound_set::play(t_town_type town_type) const
 
 } // namespace
 
-VA(0x005BFE60, 0x10F)
+VA(0x005bfe60, 0x10f)
 t_castle_gate::t_castle_gate(t_battlefield& battlefield, t_combat_object_model_cache const& cache, t_town_type town_type)
 	: t_attackable_obstacle(cache, 100), m_battlefield(battlefield), m_town_type(town_type)
 {
@@ -97,7 +97,7 @@ t_castle_gate::t_castle_gate(t_battlefield& battlefield, t_combat_object_model_c
 }
 
 // Evidence: the debug build has an assert in front of the name, as long as one of two limits; the words are ours.
-VA(0x005C0140, 0x348)
+VA(0x005c0140, 0x348)
 static t_combat_object_model_cache get_gate_cache(t_town_type town_type, t_town_image_level level, int state, double scale)
 {
 	std::string name;
@@ -117,7 +117,7 @@ static t_combat_object_model_cache get_gate_cache(t_town_type town_type, t_town_
 	return get_combat_object_model_cache(name, scale);
 }
 
-VA(0x005BFF70, 0x1C5)
+VA(0x005bff70, 0x1c5)
 void t_castle_gate::apply_damage(t_battlefield& battlefield, bool show)
 {
 	int maximum = k_maximum_damage[m_level];
@@ -144,10 +144,10 @@ void t_castle_gate::apply_damage(t_battlefield& battlefield, bool show)
 		start_animation(battlefield, k_gate_animation_destroy, t_handler());
 }
 
-VA(0x005C0490, 0x1E9)
+VA(0x005c0490, 0x1e9)
 void t_castle_gate::start_animation(t_battlefield& battlefield, t_gate_animation animation, t_handler handler)
 {
-	DATA(0x00AA61D8)
+	DATA(0x00aa61d8)
 	static t_gate_sound_set const sounds("open");
 
 	m_animation = animation;
@@ -159,7 +159,7 @@ void t_castle_gate::start_animation(t_battlefield& battlefield, t_gate_animation
 		sounds.play(m_town_type);
 }
 
-VA(0x005C06A0, 0x7)
+VA(0x005c06a0, 0x7)
 bool t_castle_gate::belongs_to(bool defender) const
 {
 	return defender;
@@ -170,7 +170,7 @@ bool t_castle_gate::controlled_by(bool defender) const
 	return defender;
 }
 
-VA(0x005C06B0, 0xD0)
+VA(0x005c06b0, 0xd0)
 void t_castle_gate::on_idle()
 {
 	if (!m_is_animated)
@@ -211,7 +211,7 @@ void t_castle_gate::on_idle()
 		m_segments[i]->set_frame(frame);
 }
 
-VA(0x005C0780, 0x18D)
+VA(0x005c0780, 0x18d)
 void t_castle_gate::change_model(t_combat_object_model_cache const& cache)
 {
 	t_counted_ptr<t_compound_object> reference(this);
@@ -227,14 +227,14 @@ void t_castle_gate::change_model(t_combat_object_model_cache const& cache)
 	enable_animation(false);
 }
 
-VA(0x005C0910, 0x1D)
+VA(0x005c0910, 0x1d)
 void t_castle_gate::place(t_battlefield& battlefield, t_map_point_2d const& position)
 {
 	m_place_position = position;
 	t_attackable_obstacle::place(battlefield, position);
 }
 
-VA(0x005C0930, 0x39)
+VA(0x005c0930, 0x39)
 t_map_rect_2d t_castle_gate::get_open_rect() const
 {
 	t_map_rect_2d rect;
@@ -245,7 +245,7 @@ t_map_rect_2d t_castle_gate::get_open_rect() const
 	return rect;
 }
 
-VA(0x005C0970, 0x52)
+VA(0x005c0970, 0x52)
 bool t_castle_gate::is_open() const
 {
 	if (m_wounds >= m_hit_points)
@@ -266,7 +266,7 @@ t_combat_object_type t_castle_gate::get_object_type() const
 	return k_combat_object_castle_gate;
 }
 
-VA(0x005C09D0, 0xFA)
+VA(0x005c09d0, 0xfa)
 bool t_castle_gate::read(t_combat_reader& reader)
 {
 	std::streambuf& stream = reader.get_stream();
@@ -283,7 +283,7 @@ bool t_castle_gate::read(t_combat_reader& reader)
 	return true;
 }
 
-VA(0x005C0AD0, 0xD6)
+VA(0x005c0ad0, 0xd6)
 bool t_castle_gate::write(t_combat_writer& writer) const
 {
 	std::streambuf& stream = writer.get_stream();
@@ -297,7 +297,7 @@ bool t_castle_gate::write(t_combat_writer& writer) const
 	return true;
 }
 
-VA(0x005C0BB0, 0x15C)
+VA(0x005c0bb0, 0x15c)
 void t_castle_gate::remove(t_battlefield& battlefield)
 {
 	if (m_is_removed)
@@ -319,12 +319,12 @@ void t_castle_gate::remove(t_battlefield& battlefield)
 		battlefield.remove_gate(*it);
 }
 
-VA(0x005C0D10, 0x2AD)
+VA(0x005c0d10, 0x2ad)
 void t_castle_gate::flinch(t_combat_creature const& attacker, t_combat_action_message const& message)
 {
-	DATA(0x00AA6198)
+	DATA(0x00aa6198)
 	static t_gate_sound_set const flinch_sounds("flinch");
-	DATA(0x00AA6160)
+	DATA(0x00aa6160)
 	static t_gate_sound_set const destruction_sounds("die");
 
 	if (get_new_damage() >= get_total_hits(false, k_spell_none))
@@ -333,10 +333,10 @@ void t_castle_gate::flinch(t_combat_creature const& attacker, t_combat_action_me
 		flinch_sounds.play(m_town_type);
 }
 
-DATA(0x00AA6148)
+DATA(0x00aa6148)
 static t_external_string const k_text_gate("gate.misc");
 
-VA(0x005C10F0, 0x14B)
+VA(0x005c10f0, 0x14b)
 std::string t_castle_gate::get_object_name() const
 {
 	return k_text_gate;

@@ -2,6 +2,6 @@
 name	hash	note
 t_ai_combat_data_cache::clear_terrain_maps()	da0913b2e7ac	read whole; 2002 calls operator>> where get_cell is proposed, and no distance function in generate_attack_angles
 t_ai_combat_data_cache::get_approximate_battle_length()	1bf664389e3f	read whole; 2002 calls operator>> where get_cell is proposed, and no distance function in generate_attack_angles
-t_ai_combat_data_cache::get_base_area_effect_point_set(t_area_effect_shape, bool)	0535dfeebf48	the second index, for fire, is Complete's; compiled without it: all 5 calls, left 3 bytes at each of the two asserts, their lines above 127
+t_ai_combat_data_cache::get_base_area_effect_point_set(t_area_effect_shape, bool)	0535dfeebf48	changed: the second index, for fire, is Complete's; compiled without it: all 5 calls, left 3 bytes at each of the two asserts, their lines above 127
 t_ai_combat_data_cache::get_total_combat_value(bool)	8558adb97ad8	read whole; 2002 calls operator>> where get_cell is proposed, and no distance function in generate_attack_angles
 t_ai_combat_data_cache::t_attacker_defender_key::operator<(const t_attacker_defender_key &) const	a3640516a865	read whole; 2002 calls operator>> where get_cell is proposed, and no distance function in generate_attack_angles

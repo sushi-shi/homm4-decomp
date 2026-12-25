@@ -1,8 +1,8 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 t_abstract_cache_base::get_load_cost()	44f218f2509f	equal to 2002
-t_abstract_resource_cache_base::create(t_progress_handler *)	10a725c3c924	put in: stream == 0; what is left (-2) is find_resource's parameter in Complete; compiled so: equal
+t_abstract_resource_cache_base::create(t_progress_handler *)	10a725c3c924	changed: put in: stream == 0; what is left (-2) is find_resource's parameter in Complete; compiled so: equal
 t_abstract_resource_cache_base::find_resource(t_resource_directory *)	9795ed67c883	compiled without the parameter for a directory, which is of Complete: equal to 2002; before: 2002 calls find_resource(name) alone, the branch for a directory is Complete's; name stands in a scope of its own there (-4 and -1 at the end). Not explained: +2 at each of the two early returns
-t_abstract_resource_cache_base::get_name()	d063d29e3109	-2: find_resource has a parameter in Complete; the rest equal
+t_abstract_resource_cache_base::get_name()	d063d29e3109	changed: -2: find_resource has a parameter in Complete; the rest equal
 t_abstract_resource_cache_base::get_size()	547fa2e67251	-2: find_resource has a parameter in Complete; the rest equal; compiled so: equal
 t_abstract_resource_cache_base::t_abstract_resource_cache_base(const std::string &)	8020318cbc35	equal to 2002

@@ -5,4 +5,4 @@ t_dialog_mana_vortex::close_click(t_button *)	0a5920db97ce	equal to 2002
 t_dialog_mana_vortex::close_dialog()	ac127c09a23e	Complete's own, not in 2002; read, nothing written out
 t_dialog_mana_vortex::hero_selection_change(t_creature_array_window *, int)	e3b99d6200a3	equal to 2002
 t_dialog_mana_vortex::init_dialog(t_creature_array *, t_creature_array *, const std::string &, const std::string &, const std::string &)	264cac6ac50f	compiled without the frame for t_creature_array_window: equal
-t_dialog_mana_vortex::t_dialog_mana_vortex(t_window *, t_adventure_frame *)	b4f911769096	2002 had no frame argument and no listener base; the rest is the same
+t_dialog_mana_vortex::t_dialog_mana_vortex(t_window *, t_adventure_frame *)	b4f911769096	changed: 2002 had no frame argument and no listener base; the rest is the same

@@ -10,7 +10,7 @@ t_magi_hut::do_logic(t_army *, const t_adv_map_point &, t_direction, t_adventure
 t_magi_hut::on_idle()	1634b5e57716	read beside 2002, nothing lost
 t_magi_hut::show_dialog(bool, const t_adv_map_point &)	9e7161f3beef	read beside 2002, nothing lost
 t_magi_hut::t_magi_hut(const t_stationary_adventure_object &)	91f584a82ace	read beside 2002, nothing lost
-t_magi_hut::visit_next_eye(t_tile_visibility)	fc21c9b767f2	k_eye_range is a constant of the function in 2002 (7 bytes behind changes), put in; there it returns false first if the team is negative, in one block with the rest, so the list is destroyed behind the last return too: equal with that, 40 calls; Complete refuses the early return
+t_magi_hut::visit_next_eye(t_tile_visibility)	fc21c9b767f2	changed: k_eye_range is a constant of the function in 2002 (7 bytes behind changes), put in; there it returns false first if the team is negative, in one block with the rest, so the list is destroyed behind the last return too: equal with that, 40 calls; Complete refuses the early return
 t_shroud_remover::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	90d071caabb9	read beside 2002, nothing lost
 t_shroud_remover::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	153d163db57e	read beside 2002, nothing lost
 t_shroud_remover::do_logic(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	b4f911769096	read beside 2002, nothing lost

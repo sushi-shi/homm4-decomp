@@ -1,7 +1,7 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 calcualte_quadtree_size(int)	a0b1c6657c76	read beside 2002, nothing lost
-quadnode_intersect_with_rect(t_quadtree_node &, t_screen_rect &)	af52763dbee4	2002 has two calls more in front of the comparisons; not known which. The first Chinese edition (1.1) already has the same four comparisons as Complete in insert_rect_into_tree, so the calls leave nothing in a release build
+quadnode_intersect_with_rect(t_quadtree_node &, t_screen_rect &)	af52763dbee4	read 2026-12-25: 2002 has two calls more in front of the comparisons; not known which. The first Chinese edition (1.1) already has the same four comparisons as Complete in insert_rect_into_tree, so the calls leave nothing in a release build; untried: every form
 t_sorted_clip_list::add_rect(t_quadtree_node &, t_screen_rect &)	7f58634529aa	read beside 2002, nothing lost
 t_sorted_clip_list::assign_nodes(t_quadtree_node *, int &, int)	794172306180	read beside 2002, nothing lost
 t_sorted_clip_list::calcuate_quadtree_child_area(t_screen_rect &, t_screen_rect &, t_screen_rect &, t_screen_rect &, t_screen_rect &)	667be3058f4e	read beside 2002, nothing lost

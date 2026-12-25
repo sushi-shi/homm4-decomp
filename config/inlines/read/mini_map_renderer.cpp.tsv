@@ -18,12 +18,12 @@ name	hash	note
 -::t_terrain_color_table_maintainer::on_pixel_masks_changed()	c7863a8ffd46	equal to 2002
 -::t_terrain_color_table_maintainer::t_terrain_color_table_maintainer(unsigned short *(&)[19])	99a860ce81d1	equal to 2002
 -::transitions_to_unexplored(const t_shroud_transition_map &, const t_level_map_point_2d &)	9a4a8229ac53	equal to 2002
-mini_map_renderer_details::t_internal_map_data::add_renderer(t_mini_map_renderer *, t_counted_ptr<t_obstacle_brush_layer_map> &)	4e41d981659d	the color map is Complete's, else equal to 2002
+mini_map_renderer_details::t_internal_map_data::add_renderer(t_mini_map_renderer *, t_counted_ptr<t_obstacle_brush_layer_map> &)	4e41d981659d	changed: the color map is Complete's, else equal to 2002
 mini_map_renderer_details::t_internal_map_data::on_adv_object_moved(int)	0e4b0d356d33	equal to 2002
 mini_map_renderer_details::t_internal_map_data::on_adv_object_placed(int)	c6ce7da8a0a0	equal to 2002
 mini_map_renderer_details::t_internal_map_data::on_moving_adv_object(int)	32c36952b1af	equal to 2002
 mini_map_renderer_details::t_internal_map_data::on_removing_adv_object(int)	ba39e0ab7c46	equal to 2002
-mini_map_renderer_details::t_internal_map_data::on_terrain_changed(int, const t_vector_set<t_map_point_2d> &)	6a200766df03	the branch's own text: there t_impl::on_terrain_changed takes the level, too, and the test of it is not here (the call stands directly behind m_impl); only the editor calls it, whose code this is
+mini_map_renderer_details::t_internal_map_data::on_terrain_changed(int, const t_vector_set<t_map_point_2d> &)	6a200766df03	changed: the branch's own text: there t_impl::on_terrain_changed takes the level, too, and the test of it is not here (the call stands directly behind m_impl); only the editor calls it, whose code this is
 mini_map_renderer_details::t_internal_map_data::on_visibility_changed(int, int, const t_vector_set<t_map_point_2d> &)	2bc6b31dc0c1	equal to 2002
 mini_map_renderer_details::t_internal_map_data::refresh()	24aec2f6ea1c	equal to 2002
 mini_map_renderer_details::t_internal_map_data::remove_renderer(t_mini_map_renderer *)	514bff73830c	equal to 2002
@@ -59,7 +59,7 @@ t_mini_map_renderer::t_impl::on_adv_object_moved(int)	abbeea185cdb	equal to 2002
 t_mini_map_renderer::t_impl::on_adv_object_placed(int)	abbeea185cdb	equal to 2002
 t_mini_map_renderer::t_impl::on_moving_adv_object(int)	abbeea185cdb	equal to 2002
 t_mini_map_renderer::t_impl::on_removing_adv_object(int)	abbeea185cdb	equal to 2002
-t_mini_map_renderer::t_impl::on_terrain_changed(const t_vector_set<t_map_point_2d> &)	b8c14d9d647a	one block under if (point != points.end()), as in 2002, put in. Compiled with what the branch of 2002 has besides, int level in front and assert(level >= 0 && level < m_map.get_num_levels()): equal, 14 calls; March and July 2002 and Complete have the points alone; before: view_rect made from a point and m_view_size, as in 2002, put in. Compiled with an assertion in front that asks a function of the points: all 14 calls agree; left: 9 bytes in front of the first call and 4 fewer at the assertion, not known (the level is an argument in 2002)
+t_mini_map_renderer::t_impl::on_terrain_changed(const t_vector_set<t_map_point_2d> &)	b8c14d9d647a	changed: one block under if (point != points.end()), as in 2002, put in. Compiled with what the branch of 2002 has besides, int level in front and assert(level >= 0 && level < m_map.get_num_levels()): equal, 14 calls; March and July 2002 and Complete have the points alone; before: view_rect made from a point and m_view_size, as in 2002, put in. Compiled with an assertion in front that asks a function of the points: all 14 calls agree; left: 9 bytes in front of the first call and 4 fewer at the assertion, not known (the level is an argument in 2002)
 t_mini_map_renderer::t_impl::on_visibility_changed(int, int, const t_vector_set<t_map_point_2d> &)	130f138369f2	compiled with the level as first argument of on_terrain_changed and without comparing it here: equal, 2 calls
 t_mini_map_renderer::t_impl::refresh()	e88a4339680d	equal to 2002
 t_mini_map_renderer::t_impl::t_impl(t_mini_map_renderer &, t_mini_map_renderer_client *, const t_abstract_adventure_map &, int)	066e226a8b9e	compiled without the color map, which is Complete's: equal, 27 calls

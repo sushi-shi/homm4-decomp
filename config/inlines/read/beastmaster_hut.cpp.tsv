@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-t_beastmaster_hut::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	2b22645798db	nested if around the learning; the rest are signatures: learn_skill and update_class had a bool more in 2002, ok_dialog one less; compiled with them: equal to 1.0 of 2002; 1.1 has two size() of the library's vector in the other order, not known why
+t_beastmaster_hut::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	2b22645798db	tried 2026-12-25: nested if around the learning; the rest are signatures: learn_skill and update_class had a bool more in 2002, ok_dialog one less; compiled with them: equal to 1.0 of 2002; 1.1 has two size() of the library's vector in the other order, not known why; untried: none
 t_beastmaster_hut::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	b7185e4bc02d	read beside 2002, nothing lost
 t_beastmaster_hut::get_balloon_help() const	9953a2394b10	equal to 2002 now: no local for the player
 t_beastmaster_hut::get_default_available_skill_set()	e10977bdd4f4	read beside 2002, nothing lost

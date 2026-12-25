@@ -4,7 +4,7 @@ name	hash	note
 t_ownable_garrisonable_adv_object::compute_scouting_range() const	9e16b120e8a0	equal to 2002
 t_ownable_garrisonable_adv_object::copy_events(t_counted_ptr<t_ownable_built_in_event> *, const std::vector<t_counted_ptr<t_ownable_continuous_event> > &, const std::vector<t_counted_ptr<t_ownable_timed_event> > &, const std::vector<t_counted_ptr<t_ownable_triggerable_event> > &)	9c45c773975a	equal to 2002
 t_ownable_garrisonable_adv_object::destroy()	9b3831856973	equal to 2002
-t_ownable_garrisonable_adv_object::execute_script(t_garrison_scriptable_event, t_army *)	f6758e72b9b6	compiled without the counted map and two of the three tests of is_game_over (get_map() at each place): equal but for 12 bytes at the call of t_abstract_script_action::execute, which was virtual in 2002
+t_ownable_garrisonable_adv_object::execute_script(t_garrison_scriptable_event, t_army *)	f6758e72b9b6	changed: compiled without the counted map and two of the three tests of is_game_over (get_map() at each place): equal but for 12 bytes at the call of t_abstract_script_action::execute, which was virtual in 2002
 t_ownable_garrisonable_adv_object::get_anti_stealth_level() const	37937863151d	equal to 2002
 t_ownable_garrisonable_adv_object::get_ownable_garrison()	53dedd0ef0a7	equal to 2002
 t_ownable_garrisonable_adv_object::get_virtual_position(t_adv_map_point &) const	d8bac3dd7628	equal to 2002

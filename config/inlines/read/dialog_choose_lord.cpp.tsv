@@ -7,6 +7,6 @@ t_dialog_choose_lord::close_dialog()	d4548d47c5c8	Complete's own, not in 2002: o
 t_dialog_choose_lord::hero_clicked(t_button *, int)	d2e4c1d3f3cf	put in: old_hero and old_index; equal to 2002
 t_dialog_choose_lord::ok_clicked(t_button *)	c8807320ed69	compiled without the last argument of ok_dialog: equal
 t_dialog_choose_lord::scrollbar_change(t_scrollbar *, int)	c509efe6c353	equal to 2002
-t_dialog_choose_lord::t_dialog_choose_lord(const std::vector<t_hero *> &, t_abstract_town *, t_town_window *)	e8af7e7a9712	compiled with t_window* parent, without the listener base, and with another name for portrait_rect: equal. The name only moves locals across 0x80 in the frame; the one of 2002 is not known
+t_dialog_choose_lord::t_dialog_choose_lord(const std::vector<t_hero *> &, t_abstract_town *, t_town_window *)	e8af7e7a9712	changed: compiled with t_window* parent, without the listener base, and with another name for portrait_rect: equal. The name only moves locals across 0x80 in the frame; the one of 2002 is not known
 t_dialog_choose_lord::update_all_displays()	6c398c3aaee6	equal to 2002
 t_dialog_choose_lord::update_display(int)	712d03f55cab	put in: two asserts of the row's number (words ours); equal to 2002

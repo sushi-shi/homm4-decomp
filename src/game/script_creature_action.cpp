@@ -196,24 +196,27 @@ void t_script_take_creatures::do_action(t_creature_array*                       
 
 	for (int i = 0; i < t_creature_array::k_size; i++)
 	{
-		t_creature* creature = (*army)[i].get_creature();
+		t_creature_stack& stack = (*army)[i];
+		t_creature*       creature = stack.get_creature();
 
-		if (creature == 0 || !creature->can_add(get_creature_type()))
-			continue;
-
-		int number = creature->get_number();
-
-		if (number > quantity)
+		if (creature != 0 && creature->can_add(get_creature_type()))
 		{
-			creature->remove(quantity);
-			execution = new t_remove_creature_action_context(get_quantity());
-			return;
+			int number = creature->get_number();
+
+			if (number <= quantity)
+			{
+				t_counted_ptr<t_creature_stack> empty = new t_creature_stack;
+
+				army->swap(empty, i);
+				quantity -= number;
+			}
+			else
+			{
+				creature->remove(quantity);
+				execution = new t_remove_creature_action_context(get_quantity());
+				return;
+			}
 		}
-
-		t_counted_ptr<t_creature_stack> empty = new t_creature_stack;
-
-		army->swap(empty, i);
-		quantity -= number;
 	}
 	if (army->empty() || !army->is_alive())
 	{

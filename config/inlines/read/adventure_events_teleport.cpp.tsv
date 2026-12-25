@@ -1,5 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
+t_adventure_event_teleport::execute_event(t_adventure_map *, const t_saved_game_header &)	fef7a690bd2f	another order in 2002: get_position(), then three calls in a chain that begins at the map and fits map->get_map_window()->get_frame() with one function more, and army->move(m_to) at the end. The test is_visible_to is of Complete. Not known: 43 bytes without a call in front of the chain, and its last function
 t_adventure_event_teleport::read(std::streambuf &, int)	d396767972c2	read beside 2002, nothing lost
 t_adventure_event_teleport::t_adventure_event_teleport()	b4f911769096	read beside 2002, nothing lost
 t_adventure_event_teleport::t_adventure_event_teleport(t_adventure_object *, t_adv_map_point, t_level_map_point_2d)	28243220d433	read beside 2002, nothing lost

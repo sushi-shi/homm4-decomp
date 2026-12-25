@@ -282,11 +282,6 @@ static std::vector<t_string_pair> const& get_definitions()
 	return s_definitions;
 }
 
-static void read_traits();
-static void set_abilities();
-static void set_creature_dwellings();
-static void set_portraits();
-
 VA(0x00654f30, 0xcc)
 t_abilities::t_abilities(t_creature_type type, t_creature_ability ability)
 	: m_type(type)
@@ -323,12 +318,48 @@ t_abilities::t_abilities(t_creature_type type, t_creature_ability ability_1, t_c
 	push_back(ability_4);
 }
 
-VA(0x006555a0, 0x1b)
-t_creature_traits const& get_traits(t_creature_type type)
+VA(0x00655f90, 0x18f)
+static void set_abilities()
 {
-	assert(type != k_creature_none);
-	read_traits();
-	return k_creature_traits[type];
+	for (int i = 0; i < ELEMENTS_OF(k_abilities); i++)
+	{
+		t_creature_type type = k_abilities[i].get_type();
+
+		assert(type != k_creature_none);
+
+		t_creature_traits& traits = k_creature_traits[type];
+
+		traits.ability_list = k_abilities[i];
+		for (int j = 0; j < traits.ability_list.size(); j++)
+			traits.abilities.set(traits.ability_list[j]);
+	}
+}
+
+VA(0x00656120, 0x27)
+static void set_creature_dwellings()
+{
+	for (unsigned int i = 0; i < k_dwelling_creature_count; i++)
+	{
+		t_creature_type creature = k_dwelling_creatures[i].creature;
+
+		assert(creature != k_creature_none);
+		k_creature_traits[creature].dwelling = k_dwelling_creatures[i].dwelling;
+	}
+}
+
+static t_bitmap_pool& get_portraits_52()
+{
+	DATA(0x00ab1910)
+	static t_bitmap_pool s_portraits_52(&k_portraits_52, get_definitions().begin(), get_definitions().end());
+
+	return s_portraits_52;
+}
+
+VA(0x00656150, 0xf6)
+static void set_portraits()
+{
+	for (int i = 0; i < k_creature_count; i++)
+		k_creature_traits[i].portrait = get_portraits_52().find(get_keyword(t_creature_type(i)));
 }
 
 VA(0x006555c0, 0x9cf)
@@ -418,50 +449,12 @@ static void read_traits()
 	set_abilities();
 }
 
-VA(0x00655f90, 0x18f)
-static void set_abilities()
+VA(0x006555a0, 0x1b)
+t_creature_traits const& get_traits(t_creature_type type)
 {
-	for (int i = 0; i < ELEMENTS_OF(k_abilities); i++)
-	{
-		t_creature_type type = k_abilities[i].get_type();
-
-		assert(type != k_creature_none);
-
-		t_creature_traits& traits = k_creature_traits[type];
-
-		traits.ability_list = k_abilities[i];
-		for (int j = 0; j < traits.ability_list.size(); j++)
-			traits.abilities.set(traits.ability_list[j]);
-	}
-}
-
-VA(0x00656120, 0x27)
-static void set_creature_dwellings()
-{
-	for (unsigned int i = 0; i < k_dwelling_creature_count; i++)
-	{
-		t_creature_type creature = k_dwelling_creatures[i].creature;
-
-		assert(creature != k_creature_none);
-		k_creature_traits[creature].dwelling = k_dwelling_creatures[i].dwelling;
-	}
-}
-
-static t_bitmap_pool& get_portraits_52();
-
-VA(0x00656150, 0xf6)
-static void set_portraits()
-{
-	for (int i = 0; i < k_creature_count; i++)
-		k_creature_traits[i].portrait = get_portraits_52().find(get_keyword(t_creature_type(i)));
-}
-
-static t_bitmap_pool& get_portraits_52()
-{
-	DATA(0x00ab1910)
-	static t_bitmap_pool s_portraits_52(&k_portraits_52, get_definitions().begin(), get_definitions().end());
-
-	return s_portraits_52;
+	assert(type != k_creature_none);
+	read_traits();
+	return k_creature_traits[type];
 }
 
 VA(0x00656890, 0x271)

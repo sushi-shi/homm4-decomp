@@ -1337,8 +1337,8 @@ namespace
 	public:
 		t_bitmap_1d(int size);
 
-		t_pixel const* get_data_ptr() const;
 		t_pixel*       get_data_ptr();
+		t_pixel const* get_data_ptr() const;
 		int            get_size() const;
 		void           init(int size);
 
@@ -1574,13 +1574,6 @@ namespace
 	{
 	}
 
-	inline t_bitmap_1d<unsigned char>& get_margin_column_shroud_mask()
-	{
-		static t_bitmap_1d<unsigned char> instance(32);
-
-		return instance;
-	}
-
 	// What the darkness of a tile at the border looks like at its middle, from one side to the
 	// other. The margin goes on with it.
 	VA(0x0077d780, 0xb9)
@@ -1591,6 +1584,13 @@ namespace
 
 		draw_tile_shroud_mask(adventure_map, team, point, t_quad<int>(0, 0, 0, 0), dest_2d, t_screen_point(left ? 0 : -32, -15),
 		                      t_screen_rect(0, 0, 32, 1));
+	}
+
+	inline t_bitmap_1d<unsigned char>& get_margin_column_shroud_mask()
+	{
+		static t_bitmap_1d<unsigned char> instance(32);
+
+		return instance;
 	}
 }
 

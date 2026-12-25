@@ -672,6 +672,14 @@ of a template, first ask where its members are defined.
 - **Two instances with equal bodies**: LINK keeps some functions of the one and some of the other. If each of the two groups is in
   order by itself, the source is right (`t_simple_adv_object_image_base` for 24 and 16 bits).
 - **An inline function behind the implicit destructor of its class** is defined behind the class, not in it (`t_combat::init`).
+- **A written `~t_class() {}` in the class** puts the destructor and `??_G` at the place of the class in its header; without it they
+  stand behind the first function that needs them. The base of the inflating buffer and `t_abstract_combat_ai_spell_action` have one.
+- **A constructor of its own in the debug map** proves no constructor in the source where the class derives from a `std::list` or a
+  `std::set`: the compiler makes one with the same calls. Its place tells which it is (the lists of `combat_creature_list.h`).
+- **A template that comes too late with us** can be asked for by a header that our unit reads too late. An inline function of an ordinary
+  class or of a full specialization asks when the compiler reads it, also when nobody calls it. The constructor of
+  `t_dib_section<unsigned short>` asks for that of `t_abstract_bitmap`, so its place shows that `battlefield_window.h` brings
+  `dib_section.h`. Look for such a header before you move a body into its class or out of it.
 - **`template class ...;`** writes the members in the order in which the class declares them, and the overloads of one name in the
   reverse order. Where they are defined does not matter (measured with a small source). `t_actor_model` is the example.
 - **`std::vector<...>::iterator` in a declaration** completes the vector, a pointer to the element does not, and both have the same

@@ -925,7 +925,7 @@ void t_adventure_frame::retire()
 	if (!yes_no_dialog(text))
 		return;
 
-	t_counted_ptr<t_adventure_frame> frame = this;
+	t_counted_ptr<t_window> frame = this;
 	t_player_info_hider              hider(*this);
 
 	net_send_player_retired(m_map->get_current_player_number());
@@ -1030,7 +1030,7 @@ static t_external_string const k_text_saved_game_launch_failed("saved_game_launc
 VA(0x004a8ac0, 0x422)
 void t_adventure_frame::start_saved_game()
 {
-	t_counted_ptr<t_adventure_frame> frame = this;
+	t_counted_ptr<t_window> frame = this;
 
 	stop_music();
 	initialize();
@@ -1439,7 +1439,7 @@ void t_adventure_frame::dig()
 	}
 	if (!m_map->is_game_over())
 	{
-		t_counted_ptr<t_adventure_frame> frame = this;
+		t_counted_ptr<t_window> frame = this;
 
 		m_map->process_continuous_events(this);
 	}
@@ -2141,7 +2141,7 @@ VA(0x004b2930, 0x364)
 void t_adventure_frame::end_turn_click(t_button* button)
 {
 	t_counted_ptr<t_adventure_map>   map = m_map;
-	t_counted_ptr<t_adventure_frame> frame = this;
+	t_counted_ptr<t_window> frame = this;
 	t_player&                        player = get_map()->get_current_player();
 
 	if (!player.is_local() || player.is_computer())

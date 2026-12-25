@@ -1384,9 +1384,7 @@ void t_adventure_frame::dig()
 		return;
 	}
 
-	t_creature_array& creatures = army->get_creatures();
-
-	if (creatures.get_movement() < creatures.get_max_movement())
+	if (army->get_movement() < army->get_max_movement())
 	{
 		t_counted_ptr<t_basic_dialog> dialog;
 
@@ -1397,7 +1395,7 @@ void t_adventure_frame::dig()
 		dialog->run_modal();
 		return;
 	}
-	creatures.expend_all_movement();
+	army->expend_all_movement();
 	refresh_path();
 
 	int                 number = random(2);

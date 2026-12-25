@@ -16,6 +16,7 @@ class t_bitmap_layer_window;
 class t_button;
 class t_creature_array;
 class t_creature_info_window;
+class t_external_string;
 class t_luck_icon_window;
 class t_morale_icon_window;
 class t_text_window;
@@ -83,5 +84,7 @@ protected:
 };
 
 void run_army_info_window(t_creature_array* army, t_adventure_frame* frame);
+
+extern t_external_string const k_text_shots;
 
 #endif

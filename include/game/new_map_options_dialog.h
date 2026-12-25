@@ -121,5 +121,6 @@ private:
 };
 
 extern t_external_string const k_text_player;
+extern t_external_string const k_text_computer_player;
 
 #endif

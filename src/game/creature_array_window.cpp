@@ -3,6 +3,7 @@
 #include "abbreviate_number.h"
 #include "adventure_frame.h"
 #include "artifact.h"
+#include "basic_dialog.h"
 #include "bitmap_group_cache.h"
 #include "bitmap_layer.h"
 #include "bitmap_layer_window.h"
@@ -397,9 +398,6 @@ int t_creature_array_window::get_frame_height() const
 {
 	return m_windows[0].m_ring->get_height();
 }
-
-extern t_external_string const k_text_hit_points;
-extern t_external_string const k_text_spell_points;
 
 VA(0x00644cd0, 0x9fc)
 void t_creature_array_window::update(bool dragging)

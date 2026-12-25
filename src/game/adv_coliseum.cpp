@@ -50,7 +50,7 @@ t_adv_coliseum::~t_adv_coliseum()
 }
 
 // One hero may fight. The player chooses among those who have not been here and can still learn something; the computer
-// sends the one with the most experience.
+// sends the one of the highest level.
 VA(0x0043a900, 0xc83)
 void t_adv_coliseum::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                       t_adventure_frame* frame)

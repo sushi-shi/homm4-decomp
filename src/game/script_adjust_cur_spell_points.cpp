@@ -12,27 +12,28 @@ namespace
 	class t_adjust_spell_points_execution_context : public t_script_action_execution_context
 	{
 	public:
-		t_adjust_spell_points_execution_context(bool changed)
-			: m_changed(changed)
+		t_adjust_spell_points_execution_context(bool has_hero)
+			: m_has_hero(has_hero)
 		{
 		}
 
-		bool get_changed() const
+		bool has_hero() const
 		{
-			return m_changed;
+			return m_has_hero;
 		}
 
 	private:
-		bool m_changed;
+		bool m_has_hero;
 	};
 }
 
+// The number is that of the script, also if the hero got less.
 VA(0x0081D3F0, 0x84)
 void t_script_increase_cur_spell_points::add_icons(t_basic_dialog* dialog, t_counted_ptr<t_script_action_execution_context> execution) const
 {
 	t_adjust_spell_points_execution_context const* context = dynamic_cast<t_adjust_spell_points_execution_context const*>(execution.get());
 
-	if (context != 0 && context->get_changed())
+	if (context != 0 && context->has_hero())
 		dialog->add_spell_points(get_adjustment());
 }
 
@@ -57,7 +58,7 @@ void t_script_decrease_cur_spell_points::add_icons(t_basic_dialog* dialog, t_cou
 {
 	t_adjust_spell_points_execution_context const* context = dynamic_cast<t_adjust_spell_points_execution_context const*>(execution.get());
 
-	if (context != 0 && context->get_changed())
+	if (context != 0 && context->has_hero())
 		dialog->add_spell_points(-get_adjustment());
 }
 

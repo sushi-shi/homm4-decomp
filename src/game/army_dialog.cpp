@@ -22,6 +22,13 @@
 
 #include <map>
 
+namespace
+{
+	// Dead in retail (never read).
+	DATA(0x00a54400)
+	int k_max_army_windows = 5;
+}
+
 // Dead in retail (never used).
 DATA(0x00a99b88)
 static t_external_string const k_text_army_right_click("army_right_click_text.misc");
@@ -101,7 +108,8 @@ void t_army_dialog::setup_temp_army()
 	m_temp_army_position = position;
 }
 
-// The cost of a step from each army to the other one, half as much again if the step is diagonal.
+// The cost of a step onto the cell of each army, for the creatures that come to it; half as much again if the step is
+// diagonal.
 VA(0x00528e80, 0x1c8)
 void t_army_dialog::get_transfer_costs(int& creature_cost, int& army_cost) const
 {

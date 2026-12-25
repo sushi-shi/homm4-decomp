@@ -35,7 +35,7 @@ public:
 	{
 		return m_army;
 	}
-	t_creature_stack const* get_selected_army();
+	t_creature_stack const* get_selected_army(); // the selected stack, or 0
 	void                    select_creature(int slot); // -1: none
 	void                    select_first();
 	void                    set_army(t_creature_array const* army);

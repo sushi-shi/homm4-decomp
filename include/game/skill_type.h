@@ -10,7 +10,7 @@ enum t_skill_type
 {
 	k_skill_none = -1,
 	k_skill_tactics,
-	k_skill_toughness,
+	k_skill_toughness, // the game shows it as Combat
 	k_skill_scouting,
 	k_skill_nobility,
 	k_skill_life,
@@ -23,7 +23,7 @@ enum t_skill_type
 	k_skill_offense = k_primary_skill_count,
 	k_skill_defense,
 	k_skill_leadership,
-	k_skill_combat,
+	k_skill_combat, // the game shows it as Melee
 	k_skill_archery,
 	k_skill_resistance,
 	k_skill_pathfinding,

@@ -10,6 +10,7 @@
                      original, and what decided it: order, priority, costs, turn, or size and references
   symbols [UNIT...]  how many more symbols could stand in front of the units, by the order of operands in exact functions
   cb UNIT [FUNCTION] the cost of functions, by which calls are inlined or not; --lines for each source line
+  costs UNIT...      the costs of the inline functions that up to 12 units see, into config/inlines/game.tsv
   il UNIT FUNCTION   the tuples that the first pass made of a function, under its source lines
   check [UNIT...]    prove the tools on units with source, all without an argument
   disasm PLACE       code of a DLL with the names of config/vc6/names.tsv; PLACE is a name or 0x<rva>
@@ -66,6 +67,10 @@ def main(argv: list[str] | None = None) -> int:
     one.add_argument("function", nargs="?")
     one.add_argument("--lines", action="store_true")
     one.set_defaults(run=il.show_costs)
+
+    one = commands.add_parser("costs")
+    one.add_argument("unit", nargs="+", choices=sources(), metavar="unit")
+    one.set_defaults(run=il.enter_costs)
 
     one = commands.add_parser("il")
     one.add_argument("unit", choices=sources(), metavar="unit")

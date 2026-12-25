@@ -12,13 +12,13 @@
 #include "va.h"
 
 DATA(0x00abdca0)
-bool g_disable_base_frames_drawing;
+bool g_disable_base_frames_drawing = false;
 DATA(0x00abdca1)
-bool g_disable_base_shadow_drawing;
+bool g_disable_base_shadow_drawing = false;
 DATA(0x00abdca2)
-bool g_disable_shadow_drawing;
+bool g_disable_shadow_drawing = false;
 DATA(0x00abdca3)
-bool g_disable_frames_drwaing;
+bool g_disable_frames_drwaing = false;
 
 namespace
 {

@@ -26,24 +26,24 @@
 DATA(0x00aa5ab0)
 static t_bitmap_group_cache const k_bitmaps("dialog.buy_building");
 DATA(0x00aa5aa8)
-static t_bitmap_group_cache const k_life_icons("town.life.thumbnails");
+static t_bitmap_group_cache       k_life_icons("town.life.thumbnails");
 DATA(0x00aa5aa0)
-static t_bitmap_group_cache const k_order_icons("town.order.thumbnails");
+static t_bitmap_group_cache       k_order_icons("town.order.thumbnails");
 DATA(0x00aa5a98)
-static t_bitmap_group_cache const k_death_icons("town.death.thumbnails");
+static t_bitmap_group_cache       k_death_icons("town.death.thumbnails");
 DATA(0x00aa5a90)
-static t_bitmap_group_cache const k_chaos_icons("town.chaos.thumbnails");
+static t_bitmap_group_cache       k_chaos_icons("town.chaos.thumbnails");
 DATA(0x00aa5a88)
-static t_bitmap_group_cache const k_nature_icons("town.nature.thumbnails");
+static t_bitmap_group_cache       k_nature_icons("town.nature.thumbnails");
 DATA(0x00aa5a80)
-static t_bitmap_group_cache const k_might_icons("town.might.thumbnails");
+static t_bitmap_group_cache       k_might_icons("town.might.thumbnails");
 DATA(0x00aa5a68)
 static t_external_string const    k_text_title("town_hall.title");
 DATA(0x00aa5a50)
 static t_external_string const    k_text_disabled_building("disabled_building.dialog");
 
 DATA(0x00a5c348)
-t_bitmap_group_cache const* g_building_icons[] =
+t_bitmap_group_cache* g_building_thumbnails[] =
 {
 	&k_life_icons,
 	&k_order_icons,
@@ -298,7 +298,7 @@ void t_buy_building_window::create_buttons(t_window* parent)
 	t_bitmap_layer const* cannot_build = m_bitmaps->find("cannot build");
 	t_bitmap_layer const* bars[k_button_state_count];
 
-	m_building_icons = g_building_icons[town_type]->get();
+	m_building_icons = g_building_thumbnails[town_type]->get();
 	bars[k_state_disabled] = m_bitmaps->find("gray bar");
 	bars[k_state_built] = m_bitmaps->find("gold bar");
 	bars[k_state_not_possible] = m_bitmaps->find("red bar");

@@ -1,4 +1,4 @@
-// A cell of the map that one color of obelisks leads to, and how near to it the artifact lies.
+// A cell of the map that one color of obelisks leads to, and how far from it the artifact lies at most.
 //
 // Evidence: t_adventure_map has a list of them for each color of obelisks; read and write have the members.
 #ifndef OBELISK_MARKER_H

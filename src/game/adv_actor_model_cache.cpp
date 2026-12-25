@@ -88,7 +88,7 @@ namespace
 
 	typedef std::map<std::string, t_shared_ptr<t_cache>, t_string_insensitive_less> t_cache_ptr_map;
 
-	t_cache_ptr_map& get_cache_ptr_map()
+	inline t_cache_ptr_map& get_cache_ptr_map()
 	{
 		static t_cache_ptr_map cache_ptr_map;
 

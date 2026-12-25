@@ -4,6 +4,8 @@
 
 #include <math.h>
 
+#include "screen_point.h"
+
 struct t_map_point_2d
 {
 	t_map_point_2d()

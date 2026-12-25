@@ -19,7 +19,7 @@
 #include "translation_animation.h"
 #include "va.h"
 
-// Moves a creature by some cells, to the side of it that the player points at.
+// Pushes a creature some cells away from the side of it that the player points at.
 class t_spell_displacement : public t_combat_spell_single_target
 {
 public:
@@ -66,9 +66,6 @@ static t_bitmap_group_cache const k_arrow_cursors[16] = {
 	t_bitmap_group_cache("cursor.combat.arrow.north"),
 	t_bitmap_group_cache("cursor.combat.arrow.north_northeast"),
 };
-
-DATA(0x009948d8)
-static double const k_pi = 3.14159265358979323846;
 
 VA(0x0085fb40, 0x175)
 t_spell_displacement::t_spell_displacement(t_battlefield& battlefield, t_spell spell)

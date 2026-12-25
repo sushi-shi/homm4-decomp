@@ -59,7 +59,8 @@ std::string get_outcome_text(t_creature_array& defender)
 	return result;
 }
 
-// The attacker wins as soon as it has the share of its strength that the outcome names.
+// The outcome tells how strong the attacker would have to be to win: half as strong as it is (easy win), 1 / 1.2 (win), 1.2
+// times (even), twice (loss) or still stronger (severe loss).
 static t_estimated_outcome estimate_outcome(t_creature_array& attacker, t_creature_array& defender)
 {
 	if (!run_estimate(attacker, defender, 2.0f))

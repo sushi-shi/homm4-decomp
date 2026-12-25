@@ -15,7 +15,7 @@ public:
 
 	void         clear_creature();
 	virtual void right_button_up(t_mouse_event const& event);
-	void         set_creature(t_combat_creature const* creature, bool living);
+	void         set_creature(t_combat_creature const* creature, bool as_living);
 
 protected:
 

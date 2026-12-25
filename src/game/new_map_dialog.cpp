@@ -631,7 +631,12 @@ void t_new_map_item::set(t_new_map_file_info const& info)
 	m_map_type_window->move(m_map_type_window->to_parent(map_type_point));
 }
 
-inline void t_new_map_item::set_visible(bool visible)
+void t_new_map_item::set_highlighted(bool highlighted)
+{
+	m_button->set_pressed(highlighted);
+}
+
+void t_new_map_item::set_visible(bool visible)
 {
 	m_button->set_visible(visible);
 	m_difficulty_window->set_visible(visible && m_dialog->showing_difficulty());
@@ -681,7 +686,7 @@ t_new_map_dialog::t_new_map_dialog(t_window* parent, bool only_select)
 	init(rect);
 }
 
-inline t_bitmap_layer const* t_new_map_dialog::get_difficulty_icon(int difficulty) const
+t_bitmap_layer const* t_new_map_dialog::get_difficulty_icon(int difficulty) const
 {
 	return m_difficulty_icons->find(k_difficulty_icon_names[difficulty]);
 }

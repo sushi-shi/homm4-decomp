@@ -1,4 +1,5 @@
-// The sizes of the screen among which the player can choose. The game asks Windows at its start which ones there are.
+// The sizes of the screen among which the player can choose. The game asks Windows at its
+// start which ones there are.
 #ifndef SCREEN_RESOLUTION_H
 #define SCREEN_RESOLUTION_H
 

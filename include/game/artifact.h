@@ -1,9 +1,10 @@
 // An artifact with its effects and its texts.
 //
-// Evidence: t_artifact::read (0x00547840) and the copy constructor have the members, set_effects, set_help_text,
-// set_name and set_name_with_article name them. That the last text is the one for picking the artifact up is a guess.
-// The copy constructor is written out: only then does the compiler place it in front of the destructor of
-// t_script_has_artifact, where it learns that std::string::_Tidy throws nothing. The original knows that there.
+// Evidence: t_artifact::read (0x00547840) and the copy constructor have the members, set_effects,
+// set_help_text, set_name and set_name_with_article name them. That the last text is the one for
+// picking the artifact up is a guess. The copy constructor is written out: only then does the
+// compiler place it in front of the destructor of t_script_has_artifact, where it learns that
+// std::string::_Tidy throws nothing. The original knows that there.
 #ifndef ARTIFACT_H
 #define ARTIFACT_H
 
@@ -45,11 +46,12 @@ public:
 	}
 	t_artifact_slot get_slot() const; // k_artifact_slot_none for no artifact
 
-	// False if the version or the artifact is unknown. Files from before the versions begin with the artifact.
+	// False if the version or the artifact is unknown. Files from before the versions
+	// begin with the artifact.
 	bool read(std::streambuf& stream);
 	bool write(std::streambuf& stream) const;
 
-	// Evidence: inline in the debug build of 2002, which has no m_is_combined.
+	// Evidence: inline in the debug build, which has no m_is_combined.
 	void set_effects(t_artifact_effect_list const& effects);
 	void set_help_text(std::string text)
 	{

@@ -72,7 +72,8 @@ void t_portrait_window::left_button_up(t_mouse_event const& event)
 	select();
 }
 
-// Nothing of the mouse goes on to the window behind. The next three are folded with other empty functions.
+// Nothing of the mouse goes on to the window behind. The next three are folded
+// with other empty functions.
 void t_portrait_window::left_double_click(t_mouse_event const& event)
 {
 }
@@ -150,17 +151,17 @@ t_creature_info_window::t_creature_info_window(t_screen_point const& point, t_cr
 
 		portrait.m_portrait =
 			new t_bitmap_layer_cache_window(t_cached_ptr<t_bitmap_layer>(), t_screen_point(0, 0), window, true);
-		portrait.m_ring = new t_bitmap_layer_window(ring, position + ring_origin, this, true);
+		portrait.m_ring = new t_bitmap_layer_window(ring, position + ring_origin, this);
 		portrait.m_highlighted_ring =
-			new t_bitmap_layer_window(highlighted_rings[row][column], position + ring_origin, this, true);
+			new t_bitmap_layer_window(highlighted_rings[row][column], position + ring_origin, this);
 		portrait.m_highlighted_ring->set_visible(false);
 		portrait.m_inset_text =
-			new t_text_window(font, inset_rect, this, "", t_pixel_24(0, 0, 0), false, false);
-		portrait.m_inset_text->set_center_horizontal(true);
+			new t_text_window(font, inset_rect, this, "", t_pixel_24(0, 0, 0));
+		portrait.m_inset_text->set_center_horizontal();
 		portrait.m_inset_text->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 		portrait.m_number_text = new t_text_window(get_font(number_rect.height()), number_rect + position + ring_origin,
-		                                                 this, "", t_pixel_24(0, 0, 0), false, false);
-		portrait.m_number_text->set_center_horizontal(true);
+		                                                 this, "", t_pixel_24(0, 0, 0));
+		portrait.m_number_text->set_center_horizontal();
 		portrait.m_number_text->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 		if (layout != k_layout_double)
 			position.x += ring->get_width();
@@ -205,7 +206,7 @@ void t_creature_info_window::update()
 			portrait.m_portrait->set_bitmap(t_cached_ptr<t_bitmap_layer>(), false);
 			portrait.m_portrait->set_help_balloon_text("");
 		}
-		set_cursor(get_cursor(false), true);
+		set_cursor(get_cursor(false));
 		select_creature(-1);
 		return;
 	}
@@ -222,7 +223,7 @@ void t_creature_info_window::update()
 		if (hero != 0)
 		{
 			portrait.m_number_text->set_text("");
-			name = stack.get_name(false, -1);
+			name = stack.get_name(false);
 			portrait.m_portrait->set_help_balloon_text(name);
 			portrait.m_portrait->set_right_click_text(help_text);
 		}
@@ -236,12 +237,12 @@ void t_creature_info_window::update()
 		{
 			if (stack.get_creature() == 0)
 			{
-				name = stack.get_name(false, -1);
+				name = stack.get_name(false);
 				portrait.m_inset_text->set_visible(false);
 			}
 			else if (m_scouting_level >= k_mastery_advanced)
 			{
-				name = stack.get_name(false, -1);
+				name = stack.get_name(false);
 				portrait.m_number_text->set_text(format_string("%i ", stack.get_number()));
 			}
 			else

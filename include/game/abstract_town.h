@@ -1,7 +1,7 @@
 // What a town of the player and a town in the editor of maps have in common.
 //
-// Evidence: the type information of the executable has the bases and their places; the constructors (0x00414f00 and
-// 0x00415630), read (0x004167e0) and write (0x00416600) have the members.
+// Evidence: the type information of the executable has the bases and their places; the constructors
+// (0x00414f00 and 0x00415630), read (0x004167e0) and write (0x00416600) have the members.
 #ifndef ABSTRACT_TOWN_H
 #define ABSTRACT_TOWN_H
 
@@ -21,8 +21,8 @@
 
 // The scripts of a town that something other than time starts.
 //
-// Evidence: the names are ours, from the functions of the town that start them: army_attacks_town, captured, on_combat_end
-// and army_visits_town.
+// Evidence: the names are ours, from the functions of the town that start them: army_attacks_town,
+// captured, on_combat_end and army_visits_town.
 enum t_town_scriptable_event
 {
 	k_town_event_attacked,

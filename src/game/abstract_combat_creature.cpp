@@ -419,7 +419,7 @@ void t_abstract_combat_creature::record_losses(t_creature_array* losses) const
 	if (get_hero() != 0)
 		army.add(stack, -1);
 	else
-		army.add(get_creature_type(), count, -1);
+		army.add(get_creature_type(), count);
 }
 
 VA(0x0040d180, 0x26)
@@ -534,8 +534,8 @@ static bool write_immunity_map(std::streambuf& stream, t_abstract_combat_creatur
 	return true;
 }
 
-// Retail bug: the immunities of the creature itself are written twice, also where `read` expects those of the artifacts of
-// others.
+// Retail bug: the immunities of the creature itself are written twice, also where `read` expects
+// those of the artifacts of others.
 VA(0x0040d7f0, 0x39e)
 bool t_abstract_combat_creature::write(std::streambuf& stream) const
 {

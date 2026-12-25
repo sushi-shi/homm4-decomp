@@ -1,9 +1,9 @@
-// The image of an object of the battlefield, cut into the segments that are drawn on their own, so that a creature can stand in
-// front of one end and behind the other: squares as large as length and width allow, or single cells if creatures can walk
-// through the object.
+// The image of an object of the battlefield, cut into the segments that are drawn on their own, so
+// that a creature can stand in front of one end and behind the other: squares as large as length
+// and width allow, or single cells if creatures can walk through the object.
 //
-// Evidence: the constructors 0x00638b80 and the destructors give the layout, 0x9c and 0x1c bytes; the names of the functions
-// are those of the debug build.
+// Evidence: the constructors 0x00638b80 and the destructors give the layout, 0x9c and 0x1c bytes;
+// the names of the functions are those of the debug build.
 #ifndef COMPOUND_OBJECT_MODEL_H
 #define COMPOUND_OBJECT_MODEL_H
 

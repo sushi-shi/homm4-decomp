@@ -16,9 +16,9 @@ static t_bitmap_group_cache g_bitmaps("icons.progress_bar");
 
 // Retail bug: the point is not used. The bar stands where the image has it.
 //
-// Evidence: the debug build of 2002 has origin(0, 0) in front of rect in place of the assignment. The original's source is at
-// least 9 tuples longer than that (`homm4 vc6 predict-inline`); the assignment is one way, an assert behind each find and one
-// more another.
+// Evidence: the debug build has origin(0, 0) in front of rect in place of the assignment. The
+// original's source is at least 9 tuples longer than that (`homm4 vc6 predict-inline`); the
+// assignment is one way, an assert behind each find and one more another.
 VA(0x007e8170, 0x4d7)
 t_progress_bar::t_progress_bar(t_screen_point point, t_window* parent, char const* bar_name)
 	: t_window(k_invisible, parent)
@@ -32,19 +32,19 @@ t_progress_bar::t_progress_bar(t_screen_point point, t_window* parent, char cons
 	m_bitmaps = g_bitmaps.get();
 	layer = m_bitmaps->find(bar_name);
 	assert(layer != 0);
-	m_bar = new t_bitmap_layer_window(layer, origin, this, true);
+	m_bar = new t_bitmap_layer_window(layer, origin, this);
 	rect = layer->get_rect();
 	m_width = rect.width();
 	rect.right = rect.left;
-	m_bar->move(rect, true);
+	m_bar->move(rect);
 	layer = m_bitmaps->find("top");
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 	layer = m_bitmaps->find("bottom");
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 	layer = m_bitmaps->find("left");
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 	layer = m_bitmaps->find("right");
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 	m_progress = 0;
 	m_maximum = 0;
 	m_paint_time = get_time();
@@ -66,7 +66,7 @@ void t_progress_bar::update_progress()
 	if (rect.width() == width)
 		return;
 	rect.right = rect.left + width;
-	m_bar->move(rect, true);
+	m_bar->move(rect);
 	if (elapsed_time(m_paint_time) > 100)
 	{
 		::paint_windows();

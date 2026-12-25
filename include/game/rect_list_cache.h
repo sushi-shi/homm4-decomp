@@ -1,5 +1,5 @@
-// The rectangles that the clip lists do not need for now. Clip lists are made and changed for every window that is
-// painted, so their nodes are not freed but wait here for the next list.
+// The rectangles that the clip lists do not need for now. Clip lists are made and changed for every
+// window that is painted, so their nodes are not freed but wait here for the next list.
 #ifndef RECT_LIST_CACHE_H
 #define RECT_LIST_CACHE_H
 
@@ -57,7 +57,8 @@ inline void t_rect_list_cache::push_back_use_free_list(std::list<t_screen_rect>&
 	}
 }
 
-// Retail bug: while no rectangle is free the new one goes to the end of the list and not to its front.
+// Retail bug: while no rectangle is free the new one goes to the end of the list
+// and not to its front.
 inline void t_rect_list_cache::push_front_use_free_list(std::list<t_screen_rect>& list, t_screen_rect const& rect)
 {
 	if (m_free_rects.size() == 0)

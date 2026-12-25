@@ -31,7 +31,7 @@ void t_material_display::init(t_cached_ptr<t_bitmap_group> bitmaps, t_player* pl
 			layer = bitmaps->find(k_material_keyword[i]);
 			if (layer == 0)
 				continue;
-			m_icons[i] = new t_bitmap_layer_window(layer, -origin, parent, true);
+			m_icons[i] = new t_bitmap_layer_window(layer, -origin, parent);
 			set_help(m_icons[i].get(), help, k_material_keyword[i]);
 			if (!m_is_visible)
 				m_icons[i]->set_visible(false);
@@ -44,12 +44,12 @@ void t_material_display::init(t_cached_ptr<t_bitmap_group> bitmaps, t_player* pl
 
 			t_screen_rect rect = layer->get_rect() - origin;
 
-			m_numbers[i] = new t_text_window(get_font(rect.height()), rect, parent, "", t_pixel_24(0, 0, 0), false, false);
+			m_numbers[i] = new t_text_window(get_font(rect.height()), rect, parent, "", t_pixel_24(0, 0, 0));
 			if (!m_is_visible)
 				m_numbers[i]->set_visible(false);
 			m_numbers[i]->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 			set_help(m_numbers[i].get(), help, k_material_keyword[i]);
-			m_numbers[i]->set_center_horizontal(true);
+			m_numbers[i]->set_center_horizontal();
 		}
 	}
 	update();

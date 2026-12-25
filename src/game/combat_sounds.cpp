@@ -105,8 +105,9 @@ t_cached_ptr<t_sound> get_combat_sound(t_creature_stack const& stack, t_combat_a
 
 // Combat has more actions than the adventure map, and numbers them otherwise.
 //
-// Retail bug: the actions without a case here give no action of combat. What the game then plays depends on the compiler: it
-// takes the number of the action on the adventure map for one of combat, so that full_walk sounds like melee_down.
+// Retail bug: the actions without a case here give no action of combat. What the game then plays
+// depends on the compiler: it takes the number of the action on the adventure map for one of
+// combat, so that full_walk sounds like melee_down.
 VA(0x00611370, 0x84)
 t_cached_ptr<t_sound> get_combat_sound(t_creature_stack const& stack, t_adv_actor_action_id action)
 {

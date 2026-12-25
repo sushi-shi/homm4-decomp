@@ -1,4 +1,5 @@
-// A text of the game. It starts as the name of the text, and the table of the texts replaces the name when it is first used.
+// A text of the game. It starts as the name of the text, and the table of the texts replaces the
+// name when it is first used.
 #ifndef EXTERNAL_STRING_H
 #define EXTERNAL_STRING_H
 

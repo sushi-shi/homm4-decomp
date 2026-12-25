@@ -1,4 +1,5 @@
-// The picture of an object with an image sequence: what images in one part and in several have in common.
+// The picture of an object with an image sequence: what images in one part and
+// in several have in common.
 #ifndef SIMPLE_ADV_OBJECT_IMAGE_H
 #define SIMPLE_ADV_OBJECT_IMAGE_H
 
@@ -15,7 +16,8 @@ template <class t_base, class t_derived, class t_sequence> class t_simple_adv_ob
 
 public:
 	t_simple_adv_object_image_base();
-	// From an image with other colors. It must stand before the copy constructor, or VC6 takes the two for one.
+	// From an image with other colors. It must stand before the copy constructor, or
+	// VC6 takes the two for one.
 	template <class t_other_base, class t_other_derived, class t_other_sequence>
 	t_simple_adv_object_image_base(
 		t_simple_adv_object_image_base<t_other_base, t_other_derived, t_other_sequence> const& other)

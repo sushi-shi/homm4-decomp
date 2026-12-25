@@ -82,16 +82,16 @@ t_seminary_window::t_seminary_window(t_creature_array* army, t_creature_array* o
 	t_text_window* title;
 
 	rect = m_bitmaps->find("text_title")->get_rect();
-	title = new t_text_window(get_font(rect.height()), rect, this, name, t_pixel_24(0, 0, 0), false, false);
-	title->set_center_horizontal(true);
+	title = new t_text_window(get_font(rect.height()), rect, this, name, t_pixel_24(0, 0, 0));
+	title->set_center_horizontal();
 
 	t_screen_point origin;
 
 	origin = m_background->get_screen_rect().top_left();
 	origin = -to_client(origin);
 	rect = m_bitmaps->find("text_dialog")->get_rect() + origin;
-	m_text = new t_text_window(get_font(20), rect, m_background, "", t_pixel_24(0, 0, 0), false, false);
-	m_text->set_center_horizontal(true);
+	m_text = new t_text_window(get_font(20), rect, m_background, "", t_pixel_24(0, 0, 0));
+	m_text->set_center_horizontal();
 	m_army_window->select_first();
 	choose_skill(0, 0);
 }
@@ -197,15 +197,15 @@ void t_seminary_window::create_background()
 	m_funds = m_player->get_funds()[k_gold];
 	m_price = 0;
 	layer = m_bitmaps->find("top");
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 	layer = m_bitmaps->find("left");
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 	layer = m_bitmaps->find("bottom");
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 	layer = m_bitmaps->find("right");
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 	layer = m_bitmaps->find("background");
-	m_background = new t_bitmap_layer_window(layer, origin, this, true);
+	m_background = new t_bitmap_layer_window(layer, origin, this);
 }
 
 VA(0x0083e9f0, 0x4b4)
@@ -224,7 +224,7 @@ void t_seminary_window::create_rings()
 	if (m_other_heroes.empty())
 	{
 		layer = m_bitmaps->find("single_ring_background");
-		window = new t_bitmap_layer_window(layer, origin, m_background, true);
+		window = new t_bitmap_layer_window(layer, origin, m_background);
 		m_army_window = new t_creature_array_window(layer->get_rect().top_left() + origin, &m_army_heroes,
 		                                            t_creature_array_window::k_layout_single, 0, m_background, m_frame, false,
 		                                            false);
@@ -235,13 +235,13 @@ void t_seminary_window::create_rings()
 		t_screen_point point;
 
 		layer = m_bitmaps->find("double_ring_background");
-		window = new t_bitmap_layer_window(layer, origin, m_background, true);
+		window = new t_bitmap_layer_window(layer, origin, m_background);
 		point = rect.top_left();
 		m_army_window = new t_creature_array_window(point, &m_army_heroes, t_creature_array_window::k_layout_upper, 0,
 		                                            m_background, m_frame, false, false);
 		point.y += m_army_window->get_frame_height();
 		m_other_army_window = new t_creature_array_window(point, &m_other_heroes, t_creature_array_window::k_layout_lower, 0,
-		                                                 m_background, 0, false, true);
+		                                                 m_background, 0, false);
 		m_other_army_window->set_select_handler(bound_handler(*this, &t_seminary_window::hero_selection_change));
 		m_other_army_window->set_allow_drags(false);
 		m_other_army_window->move_before(m_army_window);
@@ -266,7 +266,7 @@ void t_seminary_window::create_buttons()
 
 	rect = m_bitmaps->find("text_gold")->get_rect() + origin;
 	m_price_window = new t_text_window(get_font(rect.height()), rect, m_background, format_string("%i", m_price),
-	                                   t_pixel_24(0, 0, 0), false, false);
+	                                   t_pixel_24(0, 0, 0));
 	m_price_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	m_price_window->set_justification(k_justify_center);
 
@@ -274,13 +274,13 @@ void t_seminary_window::create_buttons()
 	m_buy_button = new t_button(k_learn_button.get(), rect.top_left(), this, "");
 	m_buy_button->set_click_handler(bound_handler(*this, &t_seminary_window::buy_clicked));
 	set_help(m_buy_button, help, "learn");
-	m_buy_button->add_hotkey(t_key_event(k_hotkey_buy.c_str()[0], 0));
+	m_buy_button->add_hotkey(t_key_event(k_hotkey_buy.c_str()[0]));
 
 	rect = m_bitmaps->find("close_button")->get_rect();
 	button = new t_button(g_ok_button.get(), rect.top_left(), this, "");
 	button->set_click_handler(bound_handler(*this, &t_seminary_window::close_clicked));
 	set_help(button, help, "ok");
-	button->add_hotkey(t_key_event(k_key_enter, 0));
+	button->add_hotkey(t_key_event(k_key_enter));
 
 	t_screen_rect parent_rect = get_parent()->get_client_rect();
 
@@ -303,8 +303,7 @@ void t_seminary_window::create_buttons()
 
 		text = get_name(m_skills[i]);
 		rect = m_bitmaps->find(format_string("text_icon_%i", i + 1))->get_rect() + origin;
-		text_window = new t_text_window(get_font(rect.height() / 2), rect, m_background, text, t_pixel_24(0, 0, 0), false,
-		                                false);
+		text_window = new t_text_window(get_font(rect.height() / 2), rect, m_background, text, t_pixel_24(0, 0, 0));
 		text_window->set_justification(k_justify_center);
 		text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 		m_skill_texts[i] = text_window;
@@ -396,7 +395,7 @@ void t_seminary_window::create_skill_toggle_button(t_screen_rect rect, t_skill s
 	handler = add_2nd_argument(bound_handler(*this, &t_seminary_window::choose_skill), index);
 	button->set_click_handler(handler);
 	if (m_skill_buttons[index])
-		m_skill_buttons[index]->close(true);
+		m_skill_buttons[index]->close();
 	m_skill_buttons[index] = button;
 	m_skill_button_group.add(button);
 }
@@ -417,8 +416,9 @@ void t_seminary_window::hero_selection_change(t_creature_array_window* window, i
 
 // A button that is released again changes nothing. The first variable is not used.
 //
-// Evidence: the 2002 build builds a local of eight bytes in front of the condition. With it size and calls are those of 2002, and
-// buy_clicked, which has this function inside, keeps its variables where the game has them. The class t_skill is chosen.
+// Evidence: the debug build builds a local of eight bytes in front of the condition. With it size
+// and calls are those of the debug build, and buy_clicked, which has this function inside, keeps
+// its variables where the game has them. The class t_skill is chosen.
 VA(0x00840720, 0x4a)
 void t_seminary_window::choose_skill(t_button* button, int index)
 {
@@ -459,12 +459,12 @@ void t_seminary_window::buy_clicked(t_button* button)
 	text = replace_keywords(text, m_hero);
 	get_client_rect().width();
 	dialog = new t_basic_dialog(0);
-	dialog->set_text(text, k_justify_center);
+	dialog->set_text(text);
 	dialog->add_skill(skill, false);
 	dialog->add_creature(*m_hero, false);
 	dialog->add_ok_button();
 	dialog->open(true);
-	dialog->run_modal(false);
+	dialog->run_modal();
 
 	int university = m_object->get_global_id();
 
@@ -475,7 +475,7 @@ void t_seminary_window::buy_clicked(t_button* button)
 
 void t_seminary_window::close_clicked(t_button* button)
 {
-	close(true);
+	close();
 }
 
 VA(0x00840b10, 0x15)

@@ -1,5 +1,5 @@
-// The base of what a cache keeps in memory. An object that is no longer used goes to the free list, and stays there until it
-// is used again or the memory is needed for something else.
+// The base of what a cache keeps in memory. An object that is no longer used goes to the free list,
+// and stays there until it is used again or the memory is needed for something else.
 #ifndef CACHE_BASE_H
 #define CACHE_BASE_H
 
@@ -15,7 +15,8 @@ public:
 	t_cache_base();
 	virtual ~t_cache_base();
 
-	// Releases the objects that have been unused for the longest time while there are too many of them.
+	// Releases the objects that have been unused for the longest time while there
+	// are too many of them.
 	static void check_memory();
 
 protected:

@@ -4,7 +4,8 @@
 
 #include "va.h"
 
-// Draws the two upper edges of a tile in black. The corners of the tile lie higher by their elevations.
+// Draws the two upper edges of a tile in black. The corners of the tile lie
+// higher by their elevations.
 //
 //          top
 //         .   .        The tile is 64 pixels wide; its left and right corners lie 16 pixels

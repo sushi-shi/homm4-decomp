@@ -1,6 +1,7 @@
 // Creatures on their way to a town.
 //
-// Evidence: the type information has the bases, the constructor (0x005b7990) and read (0x005b7f20) the members.
+// Evidence: the type information has the bases, the constructor (0x005b7990) and read
+// (0x005b7f20) the members.
 #ifndef CARAVAN_H
 #define CARAVAN_H
 

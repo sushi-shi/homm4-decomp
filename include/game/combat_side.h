@@ -1,6 +1,7 @@
 // The two sides of a combat.
 //
-// Evidence: the debug map has the type and other_side (compiled into report_combat_results). The names of the constants are ours.
+// Evidence: the debug map has the type and other_side (compiled into report_combat_results). The
+// names of the constants are ours.
 #ifndef COMBAT_SIDE_H
 #define COMBAT_SIDE_H
 

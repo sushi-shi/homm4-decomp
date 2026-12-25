@@ -26,7 +26,7 @@ namespace
 		t_cached_ptr<t_sound> sound = get_combat_sound(spell);
 
 		if (sound.get() != 0)
-			sound->play(get_sound_volume(), false, false);
+			sound->play(get_sound_volume());
 	}
 }
 

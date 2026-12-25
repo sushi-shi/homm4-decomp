@@ -1,8 +1,9 @@
 // The base of everything that stands on the adventure map.
 //
-// Evidence: the type information of the executable has the bases of all these classes and their places. The virtual
-// functions are in the order of the vftables 0x00971054 and 0x00970c88 + 0xc8; the constructor (0x004f93b0) and the short
-// functions of the unit adventure_object fix the members.
+// Evidence: the type information of the executable has the bases of all these classes and
+// their places. The virtual functions are in the order of the vftables 0x00971054 and
+// 0x00970c88 + 0xc8; the constructor (0x004f93b0) and the short functions of the unit
+// adventure_object fix the members.
 #ifndef ADVENTURE_OBJECT_H
 #define ADVENTURE_OBJECT_H
 
@@ -188,8 +189,8 @@ public:
 	// Finds the nearest cell that the army can reach from the object.
 	bool find_nearby_space(t_adv_map_point& result, t_creature_array const& army) const;
 	t_skill_mastery get_information_level() const; // what the local player may know of it; less than 0 for nothing
-	// Calls the handler with each cell next to the object that sets it off, and with the cell of the object there, until it
-	// accepts one.
+	// Calls the handler with each cell next to the object that sets it off, and with the cell of
+	// the object there, until it accepts one.
 	bool            scan_adjacent_spaces(t_handler_3<t_adv_map_point const&, t_adv_map_point const&, bool&> handler,
 	                                     t_adv_map_point& result) const;
 	bool            get_trigger_cell(t_adv_map_point& result) const;
@@ -208,7 +209,8 @@ protected:
 	int              m_move_count;
 };
 
-// Evidence: the copies in abstract_town.cpp stand behind that of read_postplacement, so they are defined behind the class.
+// Evidence: the copies in abstract_town.cpp stand behind that of read_postplacement, so they are
+// defined behind the class.
 inline float t_adventure_object::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	return 0;

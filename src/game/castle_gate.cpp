@@ -82,7 +82,7 @@ void t_gate_sound_set::play(t_town_type town_type) const
 
 	sound = m_sounds[town_type + 1].get();
 	if (sound != 0)
-		sound->play(get_sound_volume(), false, false);
+		sound->play(get_sound_volume());
 }
 
 } // namespace
@@ -96,7 +96,8 @@ t_castle_gate::t_castle_gate(t_battlefield& battlefield, t_combat_object_model_c
 	m_animation = k_gate_animation_none;
 }
 
-// Evidence: the debug build has an assert in front of the name, as long as one of two limits; the words are ours.
+// Evidence: the debug build has an assert in front of the name, as long as one of two
+// limits; the words are ours.
 VA(0x005c0140, 0x348)
 static t_combat_object_model_cache get_gate_cache(t_town_type town_type, t_town_image_level level, int state, double scale)
 {
@@ -327,7 +328,7 @@ void t_castle_gate::flinch(t_combat_creature const& attacker, t_combat_action_me
 	DATA(0x00aa6160)
 	static t_gate_sound_set const destruction_sounds("die");
 
-	if (get_new_damage() >= get_total_hits(false, k_spell_none))
+	if (get_new_damage() >= get_total_hits())
 		destruction_sounds.play(m_town_type);
 	else
 		flinch_sounds.play(m_town_type);

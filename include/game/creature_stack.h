@@ -1,7 +1,8 @@
 // One of the up to seven stacks of an army: creatures of one kind, or a hero.
 //
-// Evidence: as for abstract_creature.h. The constructor (0x00650f40), write_header (0x00653410) and the copy constructors
-// have all the members. The debug map gives the names raw adventure movement and temporary and timed bonus.
+// Evidence: as for abstract_creature.h. The constructor (0x00650f40), write_header (0x00653410) and
+// the copy constructors have all the members. The debug map gives the names raw adventure movement
+// and temporary and timed bonus.
 #ifndef CREATURE_STACK_H
 #define CREATURE_STACK_H
 
@@ -108,7 +109,7 @@ public:
 	virtual int                                        get_speed(t_creature_array const& army) const;
 	virtual t_skill_mastery                            get_stealth_level() const;
 	virtual t_missile_type                             get_missile_type() const;
-	virtual std::string                                get_name(bool with_article, int count) const;
+	virtual std::string                                get_name(bool with_article, int count = -1) const;
 	virtual int                                        get_number() const;
 	virtual t_cached_ptr<t_bitmap_layer>               get_portrait(int size, bool as_living) const;
 	virtual int                                        get_shots() const;

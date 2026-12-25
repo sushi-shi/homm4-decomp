@@ -1,7 +1,9 @@
-// The record of what happens on the adventure map, so that a player can see the turns of the others again.
+// The record of what happens on the adventure map, so that a player can see the
+// turns of the others again.
 //
-// Evidence: the debug map has the names of the classes and functions, except for pause and resume. The members are ours: the
-// map (0x004e3fd0) sets two of them from its event tick and from the number of the current player.
+// Evidence: the debug map has the names of the classes and functions, except for pause and resume.
+// The members are ours: the map (0x004e3fd0) sets two of them from its event tick and from the
+// number of the current player.
 #ifndef ADVENTURE_EVENTS_BASE_H
 #define ADVENTURE_EVENTS_BASE_H
 

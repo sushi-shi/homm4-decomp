@@ -15,8 +15,8 @@
 #include "string_insensitive_compare.h"
 #include "va.h"
 
-// Evidence: the places of the asserts and the lengths of their conditions are those of the debug build of 2002, the words
-// are ours.
+// Evidence: the places of the asserts and the lengths of their conditions are those of the debug
+// build, the words are ours.
 
 namespace
 {
@@ -164,8 +164,9 @@ std::string get_adv_model_name(t_creature_type type)
 	return get_keyword(type);
 }
 
-// Evidence: 48 bytes of .bss at 0x00a8dea8, between k_tile_size of the header and the variables of the next function, belong to
-// a variable, or to several, that stood above this place and that nothing left in the game uses.
+// Evidence: 48 bytes of .bss at 0x00a8dea8, between k_tile_size of the header and the variables of
+// the next function, belong to a variable, or to several, that stood above this place and that
+// nothing left in the game uses.
 VA(0x0042b1e0, 0x11e)
 t_cached_ptr<t_adv_actor_model> get_adv_model(t_creature_type type)
 {

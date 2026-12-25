@@ -12,7 +12,8 @@
 
 namespace
 {
-	// The bits just above each color, where the sum of two colors runs over. A color that ran over is set to its maximum.
+	// The bits just above each color, where the sum of two colors runs over. A color that ran
+	// over is set to its maximum.
 	DATA(0x00aba610) int g_blue_overflow_mask;
 	DATA(0x00aba60c) int g_inverted_blue_overflow_mask;
 	DATA(0x00aba608) int g_green_overflow_mask;
@@ -334,8 +335,8 @@ namespace
 
 	// Draws through a mask of four bits; see draw_adventure_tile for how a column is stretched.
 	//
-	// Evidence: not exact: in the right half the original keeps g_green_16_bit_mask in EBX and the light in memory, here it is the
-	// reverse.
+	// Evidence: not exact: in the right half the original keeps g_green_16_bit_mask in EBX and the
+	// light in memory, here it is the reverse.
 	VA(0x00707a90, 0x18e0)
 	void draw_adventure_tile_4_bit_mask(t_adventure_tile_texture const& source, unsigned short const* palette,
 	                                    t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& pos,
@@ -1050,8 +1051,9 @@ void draw_adventure_tile(t_composite_tile_texture const& source, t_composite_til
 	}
 }
 
-// The tile hangs between its four corners. Each half goes column by column: a line between two corners gives the first row,
-// another one the last, and the texture is stretched or pressed to fit, a pixel of it at a time. The light runs along.
+// The tile hangs between its four corners. Each half goes column by column: a line between two
+// corners gives the first row, another one the last, and the texture is stretched or pressed to
+// fit, a pixel of it at a time. The light runs along.
 //
 //          top                 start_y of a column lies on the upper edge,
 //         /   \                stop_y on the lower one. The remainder says how
@@ -1140,9 +1142,9 @@ void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short 
 					}
 				}
 
-				// Retail bug: the rows count from the top of what is drawn, not from the position of the tile as in the right
-				// half. The pattern of two mixed lights shifts by a row when that top lies an odd number of rows
-				// from the position.
+				// Retail bug: the rows count from the top of what is drawn, not from the position
+				// of the tile as in the right half. The pattern of two mixed lights shifts by a row
+				// when that top lies an odd number of rows from the position.
 				bool            is_odd_row = ((y - draw_rect.top) & 1) != 0;
 				unsigned short* dest_ptr = bitmap.advance_line(bitmap.get_data_ptr(), y) + pos.x + column;
 				int             row_stop = stop_y < draw_rect.bottom ? stop_y : draw_rect.bottom;

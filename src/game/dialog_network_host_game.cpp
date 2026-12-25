@@ -81,7 +81,7 @@ t_host_game::t_host_game(t_window* parent, bool hide_port)
 void t_host_game::cancel_clicked(t_button* button)
 {
 	m_modal_result = 0;
-	close(true);
+	close();
 }
 
 VA(0x006cb380, 0x20)
@@ -89,7 +89,7 @@ void t_host_game::ok_clicked(t_button* button)
 {
 	m_modal_result = k_result_new_game;
 	if (create_game_info())
-		close(true);
+		close();
 }
 
 VA(0x006cb3a0, 0x20)
@@ -97,7 +97,7 @@ void t_host_game::load_saved_game_clicked(t_button* button)
 {
 	m_modal_result = k_result_load_game;
 	if (create_game_info())
-		close(true);
+		close();
 }
 
 VA(0x006cb3c0, 0x6f7)
@@ -156,12 +156,12 @@ bool t_host_game::create_game_info()
 		}
 		m_game_info->m_port = port;
 	}
-	set_config_value(k_player_name_value, m_player_name_window->get_text(), true);
-	set_config_value(k_session_name_value, m_session_name_window->get_text(), true);
-	set_config_value(k_password_value, m_password_window->get_text(), true);
-	set_config_value(k_player_count_value, format_string("%d", m_max_players_scrollbar->get_position()), true);
+	set_config_value(k_player_name_value, m_player_name_window->get_text());
+	set_config_value(k_session_name_value, m_session_name_window->get_text());
+	set_config_value(k_password_value, m_password_window->get_text());
+	set_config_value(k_player_count_value, format_string("%d", m_max_players_scrollbar->get_position()));
 	if (!m_hide_port)
-		set_config_value(k_port_value, m_port_window->get_text(), true);
+		set_config_value(k_port_value, m_port_window->get_text());
 	return true;
 }
 
@@ -204,7 +204,7 @@ void t_host_game::create_windows(t_window* parent)
 	t_pixel_24          text_color(0, 0, 0);
 	t_pixel_24          shadow_color(200, 200, 200);
 
-	m_background = new t_bitmap_layer_window(m_bitmaps->find("background"), t_screen_point(0, 0), this, true);
+	m_background = new t_bitmap_layer_window(m_bitmaps->find("background"), t_screen_point(0, 0), this);
 	m_background->set_drop_shadow(true);
 
 	t_screen_point origin = -m_background->get_screen_rect().top_left();
@@ -213,11 +213,11 @@ void t_host_game::create_windows(t_window* parent)
 	button = new t_button(k_button.get(), find_location("cancel_button"), this, k_text_cancel);
 	button->set_click_handler(bound_handler(*this, &t_host_game::cancel_clicked));
 	set_help(button, shared_help, "cancel");
-	button->add_hotkey(t_key_event(k_key_escape, 0));
+	button->add_hotkey(t_key_event(k_key_escape));
 	button = new t_button(k_button.get(), find_location("ok_button"), this, k_text_create);
 	button->set_click_handler(bound_handler(*this, &t_host_game::ok_clicked));
 	set_help(button, help, "create");
-	button->add_hotkey(t_key_event(k_key_enter, 0));
+	button->add_hotkey(t_key_event(k_key_enter));
 	button = new t_button(k_button.get(), find_location("load_saved_game"), this, k_text_load_saved);
 	button->set_click_handler(bound_handler(*this, &t_host_game::load_saved_game_clicked));
 	set_help(button, help, "load_saved");
@@ -228,22 +228,21 @@ void t_host_game::create_windows(t_window* parent)
 	if (!m_hide_port)
 	{
 		t_counted_ptr<t_window> port_background
-			= new t_bitmap_layer_window(m_bitmaps->find("Port.Input.Background"), t_screen_point(0, 0), this, true);
+			= new t_bitmap_layer_window(m_bitmaps->find("Port.Input.Background"), t_screen_point(0, 0), this);
 
 		rect = m_bitmaps->find("Port")->get_rect() - port_background->get_screen_rect().top_left();
-		text_window = new t_text_window(get_font(rect.height()), rect, port_background.get(), k_text_port, text_color,
-		                                false, false);
+		text_window = new t_text_window(get_font(rect.height()), rect, port_background.get(), k_text_port, text_color);
 		text_window->set_drop_shadow(true, shadow_color);
-		text_window->set_center_horizontal(true);
+		text_window->set_center_horizontal();
 		set_help(text_window, help, "game_port");
-		if (!get_config_value(k_port_value, text, true))
+		if (!get_config_value(k_port_value, text))
 			text = "4377";
 		rect = m_bitmaps->find("port.input")->get_rect();
 		m_port_window = new t_text_edit_window(get_font(rect.height()), rect, this, text, text_color);
 		m_port_window->set_drop_shadow(true, shadow_color);
 		set_help(m_port_window, help, "game_port");
 	}
-	if (!get_config_value(k_player_count_value, text, true))
+	if (!get_config_value(k_player_count_value, text))
 		text = format_string("%d", k_max_players);
 
 	int           player_count = atoi(text.c_str());
@@ -258,50 +257,46 @@ void t_host_game::create_windows(t_window* parent)
 	m_max_players_scrollbar->set_handler(handler);
 	set_help(m_max_players_scrollbar, help, "num_players");
 	rect = m_bitmaps->find("Player Name")->get_rect() + origin;
-	text_window = new t_text_window(get_font(rect.height()), rect, m_background.get(), k_text_player_name, text_color,
-	                                false, false);
+	text_window = new t_text_window(get_font(rect.height()), rect, m_background.get(), k_text_player_name, text_color);
 	text_window->set_drop_shadow(true, shadow_color);
-	text_window->set_center_horizontal(true);
+	text_window->set_center_horizontal();
 	set_help(text_window, help, "player_name");
 	rect = m_bitmaps->find("Server Name")->get_rect() + origin;
-	text_window = new t_text_window(get_font(rect.height()), rect, m_background.get(), k_text_session_name, text_color,
-	                                false, false);
+	text_window = new t_text_window(get_font(rect.height()), rect, m_background.get(), k_text_session_name, text_color);
 	text_window->set_drop_shadow(true, shadow_color);
-	text_window->set_center_horizontal(true);
+	text_window->set_center_horizontal();
 	set_help(text_window, help, "server_name");
 	rect = m_bitmaps->find("Server Password")->get_rect() + origin;
-	text_window = new t_text_window(get_font(rect.height()), rect, m_background.get(), k_text_password, text_color,
-	                                false, false);
+	text_window = new t_text_window(get_font(rect.height()), rect, m_background.get(), k_text_password, text_color);
 	text_window->set_drop_shadow(true, shadow_color);
-	text_window->set_center_horizontal(true);
+	text_window->set_center_horizontal();
 	set_help(text_window, help, "password");
 	rect = m_bitmaps->find("host.game.text")->get_rect() + origin;
-	text_window = new t_text_window(get_font(rect.height()), rect, m_background.get(), k_text_title, text_color, false,
-	                                false);
+	text_window = new t_text_window(get_font(rect.height()), rect, m_background.get(), k_text_title, text_color);
 	text_window->set_drop_shadow(true, shadow_color);
-	text_window->set_center_horizontal(true);
+	text_window->set_center_horizontal();
 	rect = m_bitmaps->find("Max Players")->get_rect() + origin;
 
 	std::string max_players_text
 		= format_string("%s  %d", k_text_max_players.c_str(), player_count);
 
 	m_max_players_window = new t_text_window(get_font(rect.height()), rect, m_background.get(), max_players_text,
-	                                         text_color, false, false);
+	                                         text_color);
 	m_max_players_window->set_drop_shadow(true, shadow_color);
 	set_help(m_max_players_window, help, "num_players");
 	rect = m_bitmaps->find("player.name.input")->get_rect();
-	if (!get_config_value(k_player_name_value, text, true))
+	if (!get_config_value(k_player_name_value, text))
 		text = k_text_player_name;
 	m_player_name_window = new t_text_edit_window(get_font(rect.height()), rect, this, text, text_color);
 	m_player_name_window->set_drop_shadow(true, shadow_color);
 	set_help(m_player_name_window, help, "player_name");
 	rect = m_bitmaps->find("server.name.input")->get_rect();
-	if (!get_config_value(k_session_name_value, text, true))
+	if (!get_config_value(k_session_name_value, text))
 		text = k_text_session_name;
 	m_session_name_window = new t_text_edit_window(get_font(rect.height()), rect, this, text, text_color);
 	m_session_name_window->set_drop_shadow(true, shadow_color);
 	set_help(m_session_name_window, help, "server_name");
-	if (!get_config_value(k_password_value, text, true))
+	if (!get_config_value(k_password_value, text))
 		text = "";
 	rect = m_bitmaps->find("server.password.input")->get_rect();
 	m_password_window = new t_text_edit_window(get_font(rect.height()), rect, this, text, text_color);

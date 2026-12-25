@@ -30,7 +30,7 @@ void create_skill_button(t_button* button, t_skill const& skill, t_cached_ptr<t_
 	window = new t_window(rect, t_window::k_invisible, button);
 	if (!is_empty)
 		icon = new t_skill_icon(skill, icon_rect, window);
-	image = new t_bitmap_layer_window(frame, t_screen_point(0, 0), window, true);
+	image = new t_bitmap_layer_window(frame, t_screen_point(0, 0), window);
 	window->set_size_from_children();
 	button->set_released_image(window);
 
@@ -38,7 +38,7 @@ void create_skill_button(t_button* button, t_skill const& skill, t_cached_ptr<t_
 	window = new t_window(rect, t_window::k_invisible, button);
 	if (!is_empty)
 		icon = new t_skill_icon(skill, icon_rect, window);
-	image = new t_bitmap_layer_window(frame, t_screen_point(0, 0), window, true);
+	image = new t_bitmap_layer_window(frame, t_screen_point(0, 0), window);
 	window->set_size_from_children();
 	button->set_pressed_image(window);
 }
@@ -61,27 +61,27 @@ void create_frame_button(t_button* button, t_cached_ptr<t_bitmap_group> const& f
 	window = new t_window(rect, t_window::k_invisible, button);
 	layer = icons->find(name + "_released");
 	origin = -layer->get_rect().top_left();
-	image = new t_bitmap_layer_window(layer, icon_rect.top_left() + origin, window, true);
+	image = new t_bitmap_layer_window(layer, icon_rect.top_left() + origin, window);
 	layer = frames->find("released");
-	image = new t_bitmap_layer_window(layer, t_screen_point(0, 0), window, true);
+	image = new t_bitmap_layer_window(layer, t_screen_point(0, 0), window);
 	window->set_size_from_children();
 	button->set_released_image(window);
 
 	window = new t_window(rect, t_window::k_invisible, button);
 	layer = icons->find(name + "_pressed");
 	origin = -layer->get_rect().top_left();
-	image = new t_bitmap_layer_window(layer, icon_rect.top_left() + origin, window, true);
+	image = new t_bitmap_layer_window(layer, icon_rect.top_left() + origin, window);
 	layer = frames->find("pressed");
-	image = new t_bitmap_layer_window(layer, t_screen_point(0, 0), window, true);
+	image = new t_bitmap_layer_window(layer, t_screen_point(0, 0), window);
 	window->set_size_from_children();
 	button->set_pressed_image(window);
 
 	window = new t_window(rect, t_window::k_invisible, button);
 	layer = icons->find(name + "_highlighted");
 	origin = -layer->get_rect().top_left();
-	image = new t_bitmap_layer_window(layer, icon_rect.top_left() + origin, window, true);
+	image = new t_bitmap_layer_window(layer, icon_rect.top_left() + origin, window);
 	layer = frames->find("highlighted");
-	image = new t_bitmap_layer_window(layer, t_screen_point(0, 0), window, true);
+	image = new t_bitmap_layer_window(layer, t_screen_point(0, 0), window);
 	window->set_size_from_children();
 	button->set_pressed_image(window);
 }
@@ -98,5 +98,5 @@ void create_framed_skill(t_skill const& skill, t_screen_point const& point, t_ca
 	icon_rect = frames->find("icon")->get_rect();
 	frame = frames->find("released");
 	icon = new t_skill_icon(skill, icon_rect + point - icon_rect.top_left(), parent);
-	image = new t_bitmap_layer_window(frame, point - icon_rect.top_left(), parent, true);
+	image = new t_bitmap_layer_window(frame, point - icon_rect.top_left(), parent);
 }

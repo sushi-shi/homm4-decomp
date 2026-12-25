@@ -1,4 +1,5 @@
-// A hero has learned spells with a new skill. A player at another computer gets the news as a message.
+// A hero has learned spells with a new skill. A player at another computer gets
+// the news as a message.
 #include "precompiled.h"
 
 #include "hero_messages.h"
@@ -37,10 +38,10 @@ void show_learned_spells(t_window* window, t_hero* hero, t_skill const& skill, s
 	}
 	replacer.add_keyword("%skill_name", get_name(skill));
 	text = replacer(k_text_learned_spells);
-	dialog->set_text(text, k_justify_center);
+	dialog->set_text(text);
 	dialog->add_ok_button();
-	dialog->open(false);
-	dialog->run_modal(false);
+	dialog->open();
+	dialog->run_modal();
 }
 
 VA(0x006bf1b0, 0x1eb)
@@ -55,7 +56,7 @@ void send_learned_spells(t_player* player, t_hero* hero, t_skill const& skill, s
 			put<unsigned short>(*message, spells.size());
 			for (int i = 0; i < spells.size(); i++)
 				put<short>(*message, spells[i]);
-			get_network_manager()->send(player->get_network_id(), message, false, true);
+			get_network_manager()->send(player->get_network_id(), message);
 		}
 	}
 	catch (std::exception& error)

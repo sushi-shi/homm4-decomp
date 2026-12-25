@@ -57,7 +57,7 @@ t_scroll_menu::t_scroll_menu(t_window* parent)
 	m_text_rect = m_bitmaps->find("text_size")->get_rect();
 	m_background = m_bitmaps->find("background");
 	m_item_window = new t_window(t_screen_rect(0, 0, 0, 0), k_invisible, this);
-	m_top_bar = new t_bitmap_layer_window(m_bitmaps->find("top_bar"), t_screen_point(0, 0), this, true);
+	m_top_bar = new t_bitmap_layer_window(m_bitmaps->find("top_bar"), t_screen_point(0, 0), this);
 	m_position.x = m_text_rect.left;
 	for (int i = 0; i < m_bitmaps->size(); i++)
 	{
@@ -82,16 +82,16 @@ void t_scroll_menu::add_item(std::string const& text, t_handler handler, std::st
 	t_screen_rect        rect(0, 0, m_text_rect.width(), height + 12);
 	t_screen_rect        text_rect(0, 0, rect.right, rect.height());
 	t_text_window*       text_window
-		= new t_text_window(font, text_rect, button, text.c_str(), t_pixel_24(0, 0, 0), false, false);
+		= new t_text_window(font, text_rect, button, text.c_str(), t_pixel_24(0, 0, 0));
 
-	text_window->set_center_vertical(true);
+	text_window->set_center_vertical();
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 
 	t_blend_window* highlighted_window = new t_blend_window(t_pixel_24(0, 0, 200), 8, rect, button);
 	t_text_window*  highlighted_text_window
-		= new t_text_window(font, text_rect, highlighted_window, text.c_str(), t_pixel_24(255, 255, 255), false, false);
+		= new t_text_window(font, text_rect, highlighted_window, text.c_str(), t_pixel_24(255, 255, 255));
 
-	highlighted_text_window->set_center_vertical(true);
+	highlighted_text_window->set_center_vertical();
 	button->set_released_image(text_window);
 	button->set_highlighted_image(highlighted_window);
 	m_position.y += rect.height();
@@ -104,7 +104,7 @@ void t_scroll_menu::button_click(t_button* button, t_handler handler)
 {
 	t_counted_ptr<t_scroll_menu> self = this;
 
-	close(true);
+	close();
 	m_is_passing_event = false;
 	handler();
 }
@@ -123,7 +123,7 @@ void t_scroll_menu::animate()
 	if (rect.height() > m_height)
 		rect.bottom = rect.top + m_height;
 	rect = to_client(rect);
-	m_item_window->move(rect, true);
+	m_item_window->move(rect);
 	m_frame++;
 	assert(m_frame < m_frames.size());
 	m_roll->set_bitmap(m_frames[m_frame], false);
@@ -131,7 +131,7 @@ void t_scroll_menu::animate()
 	t_screen_rect roll_rect = m_frames[m_frame]->get_rect();
 
 	roll_rect += t_screen_point(0, rect.bottom - m_background->get_rect().bottom);
-	m_roll->move(roll_rect, true);
+	m_roll->move(roll_rect);
 }
 
 VA(0x00838d40, 0x17d)
@@ -145,7 +145,7 @@ void t_scroll_menu::left_button_down(t_mouse_event const& event)
 	if (!m_item_window->is_contained(point))
 	{
 		release_mouse();
-		close(true);
+		close();
 
 		t_mouse_event           new_event = event;
 		t_counted_ptr<t_window> window = get_mouse_window(event.screen_point);
@@ -192,7 +192,8 @@ void t_scroll_menu::left_button_up(t_mouse_event const& event)
 	}
 }
 
-// Retail bug: an item gets the event with the point in the menu. The point in the item is computed, but not used.
+// Retail bug: an item gets the event with the point in the menu. The point in the item
+// is computed, but not used.
 VA(0x00838f60, 0x16d)
 void t_scroll_menu::mouse_move(t_mouse_event const& event)
 {
@@ -230,10 +231,10 @@ void t_scroll_menu::open(t_screen_point point)
 
 	position.x = 0;
 	position.y = m_position.y - layer->get_rect().top;
-	layer_window = new t_bitmap_layer_window(layer, position, m_item_window, true);
+	layer_window = new t_bitmap_layer_window(layer, position, m_item_window);
 	layer = m_bitmaps->find("bottom_border");
 	position.y = m_position.y - layer->get_rect().top;
-	layer_window = new t_bitmap_layer_window(layer, position, m_item_window, true);
+	layer_window = new t_bitmap_layer_window(layer, position, m_item_window);
 	m_height = m_position.y + m_bitmaps->find("bottom_border_size")->get_rect().height();
 
 	// The menu opens as far as the frames of the roll do not suffice.
@@ -260,21 +261,21 @@ void t_scroll_menu::open(t_screen_point point)
 	window->move_to_back();
 	while (position.y < m_height)
 	{
-		layer_window = new t_bitmap_layer_window(left, position + offset, window, true);
-		layer_window = new t_bitmap_layer_window(right, position + offset, window, true);
-		layer_window = new t_bitmap_layer_window(m_background, position + offset, window, true);
+		layer_window = new t_bitmap_layer_window(left, position + offset, window);
+		layer_window = new t_bitmap_layer_window(right, position + offset, window);
+		layer_window = new t_bitmap_layer_window(m_background, position + offset, window);
 		position.y += rect.height();
 	}
 	rect.left = 0;
 	rect.right = width;
 	rect.bottom = rect.top + height;
-	m_item_window->move(rect, true);
+	m_item_window->move(rect);
 	m_roll = new t_bitmap_layer_window(m_frames[m_frame], t_screen_point(0, 0), this, false);
 
 	t_screen_rect roll_rect = m_frames[m_frame]->get_rect();
 
 	roll_rect += t_screen_point(0, rect.bottom - m_background->get_rect().bottom);
-	m_roll->move(roll_rect, true);
+	m_roll->move(roll_rect);
 
 	t_screen_rect extent = m_top_bar->get_screen_rect();
 

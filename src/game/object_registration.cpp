@@ -144,7 +144,8 @@ namespace
 	}
 }
 
-// The classes register themselves before main, in any order, so the table is made for the first of them.
+// The classes register themselves before main, in any order, so the table is
+// made for the first of them.
 static t_object_creator& get_object_creator()
 {
 	DATA(0x00ac08e0)

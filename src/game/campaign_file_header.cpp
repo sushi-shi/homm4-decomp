@@ -34,6 +34,7 @@ namespace
 	// resources of carryover.dat.
 	DATA(0x00aa5ae0)
 	std::string const k_internal_prefix = "internal.";
+	// Dead in retail (never used):
 	DATA(0x00aa5ad0)
 	std::string const k_external_prefix = "external.";
 

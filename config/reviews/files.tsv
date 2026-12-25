@@ -1,0 +1,27 @@
+# Game files that somebody has read whole and judged function by function (.agents/skills/era-review/SKILL.md). `homm4 debt --unread`
+# names the others. What a function showed stands in config/inlines/read, beside its hash; what stays open, in docs/cleanup/code-review.md.
+file	functions	changed	left
+
+# 1: abbreviate_number to adventure_events_visiblity
+
+# 2: adventure_frame to attackable_obstacle
+
+# 3: automatic_spells to combat_context_army
+
+# 4: combat_context_coliseum to default_artifacts
+
+# 5: default_heroes to help_balloon
+
+# 6: hero to new_map_dialog
+include/game/lighthouse.h	1	0	
+src/game/lighthouse.cpp	6	0	
+include/game/magic_university.h	0	0	
+src/game/magic_university.cpp	17	1	activate_trigger and get_best_compatible_skill: the debug build has locals that nobody reads
+include/game/martyr.h	0	0	
+src/game/martyr.cpp	12	0	
+include/game/mini_map_renderer.h	1	0	
+src/game/mini_map_renderer.cpp	71	2	draw: a local pointer that is chosen; k_team_view_nothing is k_max_players
+
+# 7: new_map_options_dialog to scrollbar
+
+# 8: scrollbar_bitmaps to windows_rect

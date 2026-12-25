@@ -35,6 +35,7 @@ and it is the only writer of its output.
                                                       |
  match_baseline.tsv  <------------ status update <----+
  README.md (scores)  <-------------------+--- link_state.tsv <--- link-diff --write
+                                         +--- docs/cleanup/levers.md
 ```
 
 Beside it, and only when `homm4 sema shape` asks for it:
@@ -69,11 +70,10 @@ SmartHeap and one object of Miles are cut out of the executable (`stand-ins.tsv`
 
 ```
  objdiff/base/  link-order.tsv --------------------------+
- gen/link_view.exe  relocs.tsv  stand-ins.tsv            |
- vendor-imports.tsv ------------------------> link/*.lib +--> LINK --> link/heroes4.exe  link/heroes4.map
+ gen/link_view.exe  relocs.tsv  stand-ins.tsv -+         |
+ retail/imports/*.c --> CL --> LINK /IMPLIB ---+--> *.lib +--> LINK --> link/heroes4.exe  link/heroes4.map
                                                          |                  |
- src/game/gamespy_*.c --> link/gamespy_*.obj ------------+                  |
- five names in link.py --> link/called.obj --------------+                  |
+ src/game/gamespy_*.c, smart_heap*.c --> link/*.obj -----+                  |
  src/game/heroes4.rc ----------> link/heroes4.res -------+                  +--> link/unresolved.tsv
  the libraries of Visual C++ and of DirectX 8.0 ---------+
 ```
@@ -88,8 +88,9 @@ length is another one, with the cause:
  gen/symbol_names.tsv  functions.tsv ------------+--> link-diff ----> text
 ```
 
-`homm4 link-diff --shifts N` lists the first N places in .text where the distance to the original changes, with the functions that
-stand there in only one of the images.
+`homm4 link-diff --shifts N` walks through the whole of .text, the libraries and the cleanups of exceptions included. It lists the
+first N places where the distance to the original changes, each with its cause, and then what every cause does to the section: how
+much of it would stand at its address if that cause alone were gone. `--cause order` lists only the steps of one cause.
 
 `homm4 link-diff --beside` takes the places out of the comparison: each function and variable lies beside the one of its name, and an
 address in it is equal if both sides lead to the same name. It lists what differs then, and the variables of the original that have no
@@ -107,13 +108,13 @@ the link is left out where it no longer fits the program, and more is unknown th
 
 What the cleanup reads, `homm4 debt`: one line for each kind of thing that a reconstruction leaves in the source and its authors
 would not have written. `homm4 build --fast` asks it for the few kinds that move the inliner and prints a line for a unit that has a
-place without a review.
+place without a review, and for a flagged lever without a row.
 
 ```
  src/  include/ ---- scan, with libclang --> shared/debt/UNIT.HASH.json
                                                       |
  symbols/variables.tsv  symbols/shapes.tsv            |
- reviews/debt.tsv -------------------------------> debt ----> text
+ reviews/debt.tsv  cleanup/levers.md ------------> debt ----> text
 ```
 
 `build/shared/` is that of the checkout with the main branch, for all worktrees. The hash is that of everything the record comes from:
@@ -215,6 +216,16 @@ And what `homm4 vc6` makes to look into the compiler ([its documents](../vc6/REA
 ```
 
 `homm4 COMMAND --help` describes each step; the command has the name in the picture.
+
+`homm4 build` runs the four steps between the compiler and the score. By hand one of them is of use when it stops or when its
+table does not say what one expects:
+
+| Command | Its answer | Read it when |
+| --- | --- | --- |
+| `homm4 claims UNIT` | which compiled function is which definition, and which address it claims | a claim is lost, or a static initializer got the wrong address |
+| `homm4 model` | the one name of each address, and `FINDING` where the source and homm4-symbols differ | an address is claimed twice, or a renamed function still has its old row in `names.tsv` or `folds.tsv` |
+| `homm4 normalize UNIT` | both objects with the same names, and in `objdiff/findings/UNIT.tsv` what has none | a function has the right code and still not 100 |
+| `homm4 report UNIT` | the score of each function, by objdiff | never by hand: `homm4 build --fast UNIT` prints it |
 
 ## What follows from it
 

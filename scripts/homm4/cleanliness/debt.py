@@ -5,14 +5,15 @@
   homm4 debt --kept KIND[:DETAIL]    the places that a row of config/reviews/debt.tsv keeps, with its reason
   homm4 debt --stale                 the rows of that table that keep nothing any more
   homm4 debt --files                 the files with the most of it
+  homm4 debt --unread                the files that nobody has read whole, by config/reviews/files.tsv; the last line counts them
   homm4 debt --against FILE          the table beside one saved with --save FILE; --json prints it as JSON
   homm4 debt --write-readme          the table into docs/todos/reconstruction_debt.md
 
 A count is a list to read, not a number of errors: a cast can be right, and a constant can stand in two files because the original
 had it so. What was read and stays has a row in config/reviews/debt.tsv with the reason, and is not counted. Its kind can name a
-detail as well, as in --sites.
+detail as well, as in --sites. What moves the inliner in a function that is flagged or has a chosen form is kept by that comment.
 
-    build/shared/debt/ (scan.py), the texts, config/retail  -->  this table, docs/todos/reconstruction_debt.md
+    build/shared/debt/ (scan.py), the texts, config/retail, docs/cleanup/levers.md  -->  this table, docs/todos/reconstruction_debt.md
 """
 from __future__ import annotations
 
@@ -26,14 +27,17 @@ from fnmatch import fnmatchcase
 from functools import cache
 from pathlib import Path
 
-from homm4.cleanliness import scan
+from homm4.cleanliness import levers, scan
 from homm4.core import tables, tsv
 from homm4.core.project import ROOT
 
 REVIEWS = ROOT / "config/reviews/debt.tsv"
+READ = ROOT / "config/reviews/files.tsv"
 PAGE = ROOT / "docs/todos/reconstruction_debt.md"
 #: Kind -> what it means. The order is that of the table.
 KINDS = {
+    "flagged": "a lever that makes its function exact, or a body of ours for a lost one; each has a row in docs/cleanup/levers.md",
+    "chosen form": "a comment that says that one of several ordinary forms is chosen and not proven, for the match or among equals",
     "proven name": "a variable, class or assert of the debug build that no source has under this name",
     "0 or 1 as bool": "a number where a bool is wanted",
     "true or false as number": "a bool where a number is wanted",
@@ -71,6 +75,7 @@ WATCHED = {scan.DEVICE: (), "bare block": (), "true or false as number": ("compa
 ADDRESS = re.compile(r"\b0x00[0-9a-f]{6}\b|\b0x[4-9a][0-9a-f]{5}\b", re.I)
 SCORE = re.compile(r"\b\d+(\.\d+)?%|\b(stays?|makes?|keeps?|is|are|becomes?) (not )?exact\b|\bbyte[- ]exact\b", re.I)
 UNUSED = re.compile(r"\b(not|never|un)[ -]?(used|read)\b", re.I)
+CHOICE = re.compile(r"\bchosen(?: for the match)?,?(?: and)? not proven\b", re.I)
 #: The words of Heroes III, so that a search finds all of a kind.
 DEAD = re.compile(r"Dead in retail \((never (read|called|reached|used)|redundant|debug build only)\)")
 
@@ -90,13 +95,15 @@ def comments(name: str, text: str, sites: dict[str, list]) -> None:
             for number, line in enumerate(block, start + 1):
                 if ADDRESS.search(line) and not evidence:
                     sites["address in a comment"].append(("", name, number, line))
-                if SCORE.search(line):
+                if SCORE.search(line.replace("(accepted for 100%)", "")):
                     sites["score in a comment"].append(("in evidence" if evidence else "", name, number, line))
         at = max(at, start + 1)
     for number, line in enumerate(lines, 1):
         if (comment := line.partition("//")[2]) and UNUSED.search(comment) and not re.match(r"\s*(Retail bug|Evidence)\b", comment) \
                 and "Dead in retail" not in comment:
             sites["said to be unused"].append(("", name, number, line.strip()))
+        if CHOICE.search(comment):
+            sites["chosen form"].append(("for the match" if levers.CHOSEN.search(line) else "among equals", name, number, line.strip()))
         if "Dead in retail" in comment and not DEAD.search(comment):
             sites["dead code"].append(("other words", name, number, line.strip()))
 
@@ -275,9 +282,10 @@ def proven(sites: dict[str, list]) -> None:
 
 
 def devices(names: list[str]) -> list[str]:
-    """One line for each of these units that has a place of WATCHED which nobody has reviewed. `homm4 build --fast` prints it."""
+    """What `homm4 build --fast` prints about these units: levers without a row or a flag, and one line for each unit that has a place of
+    WATCHED which nobody has reviewed."""
     headers = {path: unit for unit, paths in scan.owners().items() for path in paths}
-    rows, lines = tsv.read(REVIEWS), []
+    rows, lines = tsv.read(REVIEWS), levers.unpaired(names)
     for name in names:
         if name not in scan.units():
             continue
@@ -286,7 +294,7 @@ def devices(names: list[str]) -> list[str]:
         own = {str(path.relative_to(ROOT)) for path in (scan.units()[name], header)}
         found = [site for unit in sorted(read) for site in scan.read(unit)["sites"]
                  if site[2] in own and site[1] != scan.SAID and (site[1] in WATCHED.get(site[0], ()) or WATCHED.get(site[0]) == ())
-                 and not any(stays(row, *site[:3], site[4]) for row in rows)]
+                 and not levers.inside(site[2], site[3]) and not any(stays(row, *site[:3], site[4]) for row in rows)]
         if found:
             groups = defaultdict(list)
             for kind, detail, file, line, _ in found:
@@ -305,6 +313,7 @@ def measure(names: list[str]) -> tuple[dict[str, list], list[str]]:
     unclaimed(sites)
     for path in dict.fromkeys(path for name in names for path in scan.owners()[name]):
         comments(str(path.relative_to(ROOT)), scan.texts()[path], sites)
+    sites["flagged"] = [("", flag.file, flag.line, flag.text) for flag in levers.flags()]
     # The whole line, so that a row can ask for what the comment says.
     lines = {ROOT / file: scan.texts()[ROOT / file].splitlines() for _, file, _, _ in sites["placeholder"]}
     sites["placeholder"] = [(detail, file, number, lines[ROOT / file][number - 1].strip())
@@ -320,7 +329,8 @@ def stays(row: dict[str, str], kind: str, detail: str, file: str, text: str) -> 
 
 
 def reviewed(sites: dict[str, list]) -> tuple[dict[str, list], int]:
-    """Take out what config/reviews/debt.tsv keeps, and how many rows keep nothing: the command then fails."""
+    """Take out what config/reviews/debt.tsv and the flags keep, and how many rows keep nothing or levers lack a flag or a row: the
+    command then fails."""
     kept, spent = {kind: [] for kind in KINDS}, 0
     for row in tsv.read(REVIEWS) if REVIEWS.is_file() else []:
         kind = row["kind"].partition(":")[0]
@@ -337,7 +347,13 @@ def reviewed(sites: dict[str, list]) -> tuple[dict[str, list], int]:
     said = [site for site in sites[scan.DEVICE] if site[0] == scan.SAID]
     kept[scan.DEVICE] += [(*site, "The source says that nobody reads it.") for site in said]
     sites[scan.DEVICE] = [site for site in sites[scan.DEVICE] if site[0] != scan.SAID]
-    return kept, spent
+    for kind in WATCHED:
+        flagged = [site for site in sites[kind] if levers.inside(*site[1:3])]
+        kept[kind] += [(*site, "The comment above the function says why.") for site in flagged]
+        sites[kind] = [site for site in sites[kind] if site not in flagged]
+    for line in (wrong := levers.unpaired()):
+        print(f"[debt] {line}", file=sys.stderr)
+    return kept, spent + len(wrong)
 
 
 def page(sites: dict[str, list], kept: dict[str, list]) -> str:
@@ -353,6 +369,18 @@ def page(sites: dict[str, list], kept: dict[str, list]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def unread() -> int:
+    """Print the sources and headers without a row in files.tsv. A row whose file is gone is an error."""
+    files = {str(path.relative_to(ROOT)) for path in scan.texts()}
+    rows = [row["file"] for row in tsv.read(READ)]
+    if wrong := sorted({file for file in rows if file not in files or rows.count(file) > 1}):
+        raise SystemExit(f"[debt] {READ.relative_to(ROOT)}: no such file, or two rows: {', '.join(wrong)}")
+    print("\n".join(sorted(files - set(rows))))
+    print("[debt] read whole: " + ", ".join(f"{sum(file.endswith(kind) for file in rows)} of {sum(file.endswith(kind) for file in files)} {what}"
+                                            for kind, what in ((".cpp", "sources"), (".h", "headers"))))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="homm4 debt", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("unit", nargs="*")
@@ -360,6 +388,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--kept", action="append", metavar="KIND[:DETAIL]")
     parser.add_argument("--stale", action="store_true")
     parser.add_argument("--files", action="store_true")
+    parser.add_argument("--unread", action="store_true")
     parser.add_argument("--errors", action="store_true", help="what clang could not read")
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--save", type=Path)
@@ -368,6 +397,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if strangers := set(args.unit) - set(scan.units()):
         raise SystemExit(f"[debt] no source of the game: {', '.join(sorted(strangers))}")
+    if args.unread:
+        return unread()
     # What stands in two files shows only when both are read, so every unit is; the named ones choose the files.
     sites, errors = measure(list(scan.units()))
     kept, spent = reviewed(sites)

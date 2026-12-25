@@ -446,7 +446,8 @@ the names. A namespace has a table of its own with 256 places.
 Visual C++ 6 with a service pack (build 8966), probably seven of the nine that Complete has
 ([linked-objects.md](../reference/linked-objects.md)). LINK dropped all their functions, since nobody calls them, but data that is no
 COMDAT stays when its object was loaded. So we have no code to match here. The initialized data is written from the program's bytes, in
-`src/game/gamespy_query.c`, `gamespy_md5.c` and `gamespy_platform.c`; only `homm4 link` compiles them. The `.bss` is a gap in our image:
+`src/game/gamespy_query.c`, `gamespy_md5.c` and `gamespy_platform.c`; only `homm4 link` compiles them. Our `.bss` there is a placeholder
+([levers.md](../cleanup/levers.md#placeholders-of-the-link)):
 
 | address | bytes | what it is |
 |:---|---:|:---|
@@ -462,7 +463,7 @@ COMDAT stays when its object was loaded. So we have no code to match here. The i
 The words, the server and the default structure with a pointer to it are those of GameSpy's Query & Reporting, a library that games
 of that time got as C source. Its terms forbid a copy of it. `launch_gamespy_arcade` at `0x0076be30` is all that the game itself has of GameSpy. What these
 objects needed of Windows and of the runtime still shows in the import tables and in the order of LIBCMT's objects
-(`scripts/homm4/build/link.py`).
+([linked-objects.md](../reference/linked-objects.md)).
 
 ## What the order of the runtime's objects says
 
@@ -482,8 +483,8 @@ loaded a round later, among those that only the runtime needs. The debug map has
   the game calls them. `color_cube` and `color_sum` lie there, whose functions reckon with `__int64` in the debug build and were
   dropped.
 - `fread.obj` and `ftell.obj` stand between `toupper.obj` (`basic_dialog`) and `chkstk.obj` (`campaign_file`), in the debug build
-  too. Our first user is `standard_c_file`. Among the functions that we lack there, only `t_bink_wrapper::write` could read a file:
-  it opens the film with `"rb"`, and LINK dropped it.
+  too. The function that names them there is `t_bink_wrapper::write`: it opens the film with `"rb"`, and LINK dropped it. Its body
+  is not known, so ours is a [placeholder](../cleanup/levers.md).
 
 ## What the imports say
 
@@ -681,6 +682,15 @@ copy constructor there, and its destructor in the second. A static data member d
 the second row. A `typedef`, a reference or a pointer does not complete a class; a member access, `sizeof`, a parameter
 by value in a definition or an inline function that uses it does. So when `homm4 order` says `read order` for a member
 of a template, first ask where its members are defined.
+
+**A member that comes too late tells of a function that we do not have.** What functions outside of templates ask for comes in the
+first round, what only other members ask for in the second. When a member stands in the first round of the original and in our
+second, some function there called it, and none of ours does. The functions of the executable show it if it is one of them. If not,
+LINK dropped it, and only this place is left of it. `adventure_map` has `_Init` of the set of caravans in the first round. No
+function of the unit in the executable calls it, apart from a constructor of the set, which asks a round later. By trial the lost
+function copied a `t_caravan_set`: with a copy `_Init` comes to its place, while an empty set of its own, an assignment or a
+function without a set leave it. The debug build of 2002 has no such function, so its name and the rest of it are not
+known, and it is not in the source.
 
 ## What the order of code and data says
 

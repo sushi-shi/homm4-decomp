@@ -168,10 +168,10 @@ namespace
 	}
 }
 
-// Evidence: chosen, not proven: `location` declared in its loop, and set_center_horizontal at one of the
-// first seven texts. Only the sum of what they cost is known, from the calls that this build and
-// the Chinese one still copy. A t_window for one of the pictures of a visible location fits as well
-// as the loop, and any other of the seven texts as well as m_garrison_text.
+// Evidence: chosen, not proven: `location` declared in its loop, and set_center_horizontal at one
+// of the first seven texts. Only the sum of what they cost is known, from the calls that this build
+// and the Chinese one still copy. A t_window for one of the pictures of a visible location fits as
+// well as the loop, and any other of the seven texts as well as m_garrison_text.
 VA(0x00688220, 0x40e7)
 bool t_dialog_caravan_creation::init_dialog()
 {
@@ -1123,12 +1123,16 @@ void t_dialog_caravan_creation::update_location(int index)
 	m_visible_locations[index].highlighted_frame->set_visible(m_visible_locations[index].index == m_selection[m_location_type]);
 }
 
-// FLAGGED FOR CLEANUP (accepted for 100%): the braces round the twelve single statements that set
-// the text of a purchase. They make no code and cost 24 tuples. What is known: the original costs
-// 17 to 57 more than the text without them, for it copies the destructor of the text for one
-// creature that cannot be reached. The program 1.0 allows up to 47 more, so what is missing may be
-// older than can_act(). Without can_act() the text is equal to the debug build in every byte, and
-// it makes the calls of 1.0. get() at the twelve texts would cost 48.
+// Chosen for the match, not proven: braces round both arms of each `if` with `else`. The original
+// costs 17 to 57 tuples more than the text without them, for it copies the destructor of the text
+// for one creature that cannot be reached. The braces cost 26 and make no code. The program 1.0
+// allows up to 47, so what is missing may be older than can_act(). Without can_act() the text has
+// the size and the calls of the debug build, and it is the program 1.0 in every instruction but the
+// offsets, once get_local_player takes the pointer as the 1.0 does.
+//
+// Evidence: get() at the twelve texts costs 48, one too many for the 1.0, and seven exact functions
+// elsewhere would lose a call with it. The inline functions cannot cost less than here. Of eighteen
+// other spellings of the line with can_act() two give its code, and they do not cost enough.
 VA(0x0068f1f0, 0x184f)
 void t_dialog_caravan_creation::update_text_and_creators()
 {
@@ -1208,7 +1212,9 @@ void t_dialog_caravan_creation::update_text_and_creators()
 				m_visiting_army->place(*m_map, point);
 			}
 			else
+			{
 				m_new_army = 0;
+			}
 		}
 
 		bool has_two_armies = m_visiting_army.get() != 0 && origin->get_owner_number() == player_number;

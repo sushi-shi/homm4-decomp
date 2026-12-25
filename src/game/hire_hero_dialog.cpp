@@ -334,8 +334,8 @@ void t_hire_hero_dialog::sex_selected(t_button* button, bool is_male)
 	t_hero_data& data = m_hero_data[m_hero.hero_class];
 
 	m_hero.is_male = is_male;
-	data.is_male = is_male;
-	data.heroes = m_map.get_unused_heroes(m_hero.hero_class, is_male);
+	data.is_male = m_hero.is_male;
+	data.heroes = m_map.get_unused_heroes(m_hero.hero_class, data.is_male);
 	data.selected = random(data.heroes.size());
 	change_portrait();
 }

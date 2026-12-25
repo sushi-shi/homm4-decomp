@@ -401,6 +401,8 @@ include/game/combat_context.h	9	0	-
 include/game/combat_context_adv_object.h	0	0	-
 include/game/combat_context_army.h	0	0	-
 src/game/combat_context_army.cpp	6	0	-
+include/game/battlefield.h	48	0	select_targets(position, radius), declared and nowhere defined or called, is gone; k_combat_random names of 1, 0x19 and 0x1a come with the purposes
+src/game/battlefield.cpp	296	4	new Retail bug: twice (begin_melee_retaliation, begin_ranged_retaliation); enemy_adjacent of 2002 is back; three `->` of the map on list iterators have no known place (sema shape --helpers); change_model takes the height of the old footprint
 
 # 4: combat_context_coliseum to default_artifacts
 include/game/combat_context_coliseum.h	0	0	the names of the members are ours

@@ -736,6 +736,7 @@ bare number:in code	src/game/adventure_map.cpp	if (creature_counts* 4 < group_co
 address in a comment	include/game/va.h	*A(0x*	An example of a claim.
 bare number:in code	src/game/combat_random_number_generator.cpp	*(1.0 / 0x7fff);	The greatest number that the generator makes.
 bare number	src/game/memory_manager.cpp	char g_unused_buffer[[]4104];	So many bytes of .bss lie there; the comment says that nothing names them.
+bare number	src/game/battlefield.cpp	int other_angle = other.get_current_direction() * 45;	The debug build has no call of get_angle(direction) here, only the product.
 placeholder	include/game/hero.h	*k_gender_unknown*	The name in an assert of 2002: a hero of the map has no gender until the map is ready.
 declared in a source	src/game/spellbook_window.cpp	k_script_font	The debug map has the name in mage_guild_window. Declared in the header of that window it asks for the cache of the font before the handlers, and in the program the handlers come first.
 warning of clang:shadow	src/game/abstract_tile.cpp	*k_pi = *	The program has both copies, and the function reads its own.

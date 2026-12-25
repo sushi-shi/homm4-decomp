@@ -7,6 +7,7 @@
 #include "actor_model_definition.h"
 #include "adv_actor_action.h"
 #include "resource_traits.h"
+#include "tile_size.h"
 
 // Evidence: the 10 is our guess. The size of the test in the debug build shows only that the limit
 // is not above 127.

@@ -2705,6 +2705,10 @@ SOURCE=..\..\include\game\abbreviate_number.h
 # End Source File
 # Begin Source File
 
+SOURCE=..\..\include\game\abstract_adv_actor.h
+# End Source File
+# Begin Source File
+
 SOURCE=..\..\include\game\abstract_adv_object.h
 # End Source File
 # Begin Source File

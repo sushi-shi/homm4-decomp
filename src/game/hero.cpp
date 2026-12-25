@@ -639,14 +639,12 @@ bool t_hero::equip(t_artifact const& artifact)
 	if (slot < k_artifact_slot_count)
 		return equip(artifact, slot);
 
-	t_artifact_slot i;
-
 	switch (slot)
 	{
 	case k_artifact_slot_miscellaneous:
-		for (i = k_artifact_slot_misc_1; i <= k_artifact_slot_misc_4; enum_incr(i))
+		for (slot = k_artifact_slot_misc_1; slot <= k_artifact_slot_misc_4; enum_incr(slot))
 		{
-			if (equip(artifact, i))
+			if (equip(artifact, slot))
 				return true;
 		}
 		return false;
@@ -1451,8 +1449,9 @@ VA(0x0072db90, 0x7e)
 int t_hero::get_spell_power(t_spell spell, t_abstract_grail_data_source const& grail_data, int number) const
 {
 	t_town_type alignment = get_spell_alignment(spell);
-	int         percentage = 20 * (m_skills[k_spell_power_skills[alignment]] + 1);
+	int         percentage = 0;
 
+	percentage += 20 * (m_skills[k_spell_power_skills[alignment]] + 1);
 	if (is_damage(spell))
 		percentage += k_sorcery_bonus[m_skills[k_skill_sorcery] + 1];
 	percentage += get_artifact_spell_power_modifier(*this, spell);

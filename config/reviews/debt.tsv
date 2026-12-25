@@ -45,7 +45,6 @@ bare block	src/game/main_menu.cpp	{	The lock ends there, before the game starts:
 bare block	src/game/windows_game.cpp	{	A case with a variable behind the test that leaves it.
 enum kept as int	*	m_modal_result = *	The result of a dialog is an int, and each dialog has its own enum for it.
 compiler expansion	src/game/adjusted_*_cache.cpp	if (m_data != 0)	The count goes to 0 only where there was something to delete.
-declared in a source	src/game/dialog_war_institute.cpp	k_hotkey_buy	With blacksmith_window.h the thunks of the object leave the order of the executable, so the original did not include it there.
 device for the inliner	include/game/abstract_script_*.h	k_factory;	The compiler makes a static member of a template only where something names it.
 device for the inliner	src/game/bitmap_layer.cpp	int *pitch = dest.get_pitch();	Nobody reads it, but ten functions of the debug build of 2002 have their size only with it, and two of the game their code.
 device for the inliner	include/game/adventure_enemy_marker.h	int*index*=*calculate_data_index(point);	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
@@ -102,12 +101,6 @@ true or false as number	src/game/school_of_magic.cpp	*are_dead == true*	The game
 true or false as number	src/game/sorted_clip_list.cpp	*== true*	The game compares with 1 there, and with the plain condition its code would be another.
 true or false as number	src/game/war_institute.cpp	*are_dead == true*	The game compares with 1 there, and with the plain condition its code would be another.
 bare block	src/game/help_balloon.cpp	{	The balloon gives the bitmap of the surface back there, before the text draws itself.
-declared in a source	src/game/basic_dialog.cpp	k_text_day	With the header of its owner the thunks of the object leave the order of the executable, so the original did not include it there.
-declared in a source	src/game/dialog_altar.cpp	hero_can_learn_more_skill	With the header of its owner the thunks of the object leave the order of the executable, so the original did not include it there.
-declared in a source	src/game/basic_dialog.cpp	k_text_movement	The header of its owner has over a hundred users, and one more name there moves the thunks of objects that agree with the executable.
-declared in a source	src/game/dialog_combat_options.cpp	k_text_*	The header of its owner has over a hundred users, and one more name there moves the thunks of objects that agree with the executable.
-declared in a source	src/game/spellbook_window.cpp	k_arrow_button_bitmaps	The header of its owner has over a hundred users, and one more name there moves the thunks of objects that agree with the executable.
-declared in a source	src/game/adv_medicine_wagon.cpp	k_text_and	keyword_replacer has it, but adventure_frame has another text of that name and includes keyword_replacer.h.
 declared in a source	src/game/*	g_sample_cursor	Its owner heroes4, the start of the program, has no header, and two units use it.
 true or false as number	include/game/image_sequence.h	*(g_disable_* == true*	The game compares with 1 there, and with the plain condition the code of simple_adv_object_image and stationary_combat_object would be another.
 device for the inliner	src/game/creature_array_window.cpp	*source_slot*	The calls of 2002 show it in is_valid_drag_drop: one more call of 11 bytes before that of get_data, and one more local in the frame.
@@ -122,10 +115,8 @@ said to be unused	src/game/compressed_filter.cpp	*read from the other stream and
 said to be unused	src/game/*	*The width of the * not used*	A call of the debug build of 2002 whose result it throws away.
 declared in a source	src/game/main_menu.cpp	k_text_*_movie	heroes4.cpp has no header.
 declared in a source	src/game/main_menu.cpp	k_text_cinematic_*	heroes4.cpp has no header.
-declared in a source	src/game/main_menu.cpp	k_text_password_incorrect	The header of its owner has over a hundred users, and one more name there moves the thunks of objects that agree with the executable.
 declared in a source	src/game/adventure_map_window.cpp	k_spell_cursor	battlefield.h would bring the whole battle into a window of the map for one cursor.
 declared in a source	src/game/adventure_spell.cpp	k_text_spells_*	With combat_spell_single_target.h the object has 16 initializers and not the 11 of the executable, so the original did not include it there.
-declared in a source	src/game/town_window.cpp	k_text_marketplace	The header of its owner has over a hundred users, and one more name there moves the thunks of objects that agree with the executable.
 declared in a source	src/game/hero_portrait.cpp	initialize_available_portraits	The function stands behind its first caller in the executable, and no other unit calls it.
 declared in a source	src/game/windows_game.cpp	g_ignore_input	The variable itself is defined further down: .bss has it there.
 enum kept as int	src/game/army_mover.cpp	int stealth = *	As a t_skill_mastery the function is not exact.

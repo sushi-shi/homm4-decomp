@@ -1503,6 +1503,7 @@ t_town* find_nearest_town(t_adventure_map* map, t_player* player, t_adv_map_poin
 		t_town_list&    towns = *owner->get_towns();
 		t_adv_map_point town_point;
 		t_adv_map_point space;
+		t_adv_map_point delta;
 		int             j;
 
 		for (j = 0; j < towns.size(); j++)
@@ -1511,8 +1512,9 @@ t_town* find_nearest_town(t_adventure_map* map, t_player* player, t_adv_map_poin
 				continue;
 			towns[j]->get_trigger_cell(town_point);
 
-			t_adv_map_point delta = start - town_point;
-			int             distance = distance_squared(delta) + abs(delta.level << 16);
+			delta = start - town_point;
+
+			int distance = delta.row * delta.row + delta.column * delta.column + abs(delta.level << 16);
 
 			if (distance < minimum_distance)
 			{

@@ -268,6 +268,7 @@ int t_font::wrap_text(t_string_vector& result, char const* text, int width) cons
 	t_font_bitmap const* character;
 
 	result.clear();
+	assert(width > 0); // the build of 2002 has an assertion here; its condition is ours
 	while (*text != 0)
 	{
 		word = "";

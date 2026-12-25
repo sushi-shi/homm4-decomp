@@ -251,20 +251,18 @@ void t_play_combat_walk::on_idle()
 			}
 			m_walk_count--;
 		}
-		if (frame == frame_count)
+		if (frame == frame_count && action == k_combat_actor_action_postwalk)
 		{
-			if (action == k_combat_actor_action_postwalk)
-			{
-				t_map_point_2d position;
+			t_map_point_2d position;
 
-				end_move();
-				position = m_path.front();
-				position <<= 4;
-				battlefield.move_object(m_creature, position);
-				return;
-			}
-			frame = 0;
+			end_move();
+			position = m_path.front();
+			position <<= 4;
+			battlefield.move_object(m_creature, position);
+			return;
 		}
+		if (frame == frame_count)
+			frame = 0;
 		battlefield.set_current_frame_num(m_creature, frame);
 	}
 }

@@ -13,4 +13,4 @@ t_dialog_file::read_directory(const std::string &)	34b3582ce8f2	2002 is 2 shorte
 t_dialog_file::t_dialog_file(t_cached_ptr<t_bitmap_group>, t_window *)	6f663ac307c8	equal to 2002
 t_directory_changer::t_directory_changer(const char *, bool *)	91e7d78e96fb	same calls and distances as 2002
 t_directory_changer::~t_directory_changer()	5e6416d20f18	equal to 2002
-write(std::streambuf &, const t_saved_game_header &)	611210928f91	same calls as 2002 up to its save version, the fields behind are Complete's; 13 bytes more there in front of the first call, not found
+write(std::streambuf &, const t_saved_game_header &)	611210928f91	accounted for: the same calls as 2002 up to its save version. The 13 bytes in front of the first call: 2002 has eight temporaries and no color, and a frame of 32 bytes is filled by eight single moves (3 + 5 + 8 * 3), ours by rep stosd; -3 is header.size below 0x80 of the older header. The fields behind are Complete's

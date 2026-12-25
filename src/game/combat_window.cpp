@@ -641,9 +641,9 @@ t_combat_window::t_combat_window(t_combat_context* context, t_window* parent, t_
 	m_battlefield_window->show_combat_grid(get_show_combat_grid());
 }
 
-// Not exact: with both compilers the function lacks 1 to 3 tuples of its own, so the list of termination listeners calls _Buynode
-// and the list of messages copies it, where the original does the reverse. One assert or a `const` on castle_level makes it exact;
-// the debug build has no such constructor, so neither is proven.
+// Evidence: not exact: with both compilers the function lacks 1 to 3 tuples of its own, so the list of termination listeners calls
+// _Buynode and the list of messages copies it, where the original does the reverse. One assert or a `const` on castle_level makes
+// it exact; the debug build has no such constructor, so neither is proven.
 VA(0x0062b470, 0x223)
 t_combat_window::t_combat_window(t_combat_context* context, t_window* parent, int const* dampener_bonuses,
                                  t_combat_escape_data const* escape_data, t_town_image_level castle_level, t_town_type town_type,
@@ -2752,7 +2752,8 @@ void t_combat_window::message_processed()
 		process_action_messages();
 }
 
-
+// Evidence: the compiler of the Chinese edition copies begin() of the second pop_front when net_action_started sets the seed through
+// a function of the battlefield, and calls it with get_random().set_seed(seed). The name set_random_seed is ours.
 VA(0x00633eb0, 0x28f)
 void t_combat_window::process_start_messages()
 {
@@ -2974,7 +2975,7 @@ void t_combat_window::net_action_started(t_network_message* message)
 	{
 		long seed = get<long>(*message);
 
-		m_battlefield->get_random().set_seed(seed);
+		m_battlefield->set_random_seed(seed);
 	}
 	m_battlefield->remote_action_started(action_id);
 }

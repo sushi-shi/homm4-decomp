@@ -63,12 +63,6 @@ public:
 	{
 	}
 
-	std::pair<std::string, std::string> const operator*() const
-	{
-		t_string_vector const& row = m_table->m_table[m_table->m_index[m_index]];
-
-		return std::pair<std::string, std::string>(row[0], row[1]);
-	}
 	t_string_table_const_iterator& operator++()
 	{
 		m_index++;
@@ -80,6 +74,13 @@ public:
 
 		m_index++;
 		return result;
+	}
+
+	std::pair<std::string, std::string> const operator*() const
+	{
+		t_string_vector const& row = m_table->m_table[m_table->m_index[m_index]];
+
+		return std::pair<std::string, std::string>(row[0], row[1]);
 	}
 
 	friend bool operator==(t_string_table_const_iterator const& left, t_string_table_const_iterator const& right);

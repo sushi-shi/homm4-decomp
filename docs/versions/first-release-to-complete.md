@@ -143,6 +143,59 @@ damage, and the wrapping of text in a window (`0x0055B530`, `0x008868A0`). All t
 
 - **A new table** `spell_artifact_costs` has the prices of scrolls and parchments by the level of their spell.
 
+## The tables and texts
+
+The tables and texts of 1.1 (July 2002), of The Gathering Storm and of 2.2.2 (January 2003) were compared with those of
+Complete, row by row and column by column. There were none of the first release, and the texts of 1.1 were read in a
+translation.
+
+**Almost no number was ever changed.** Prices, damage, hit points, growth and levels of creatures, buildings, artifacts and
+skills, the guards of treasures and the classes of heroes are in Complete what they were in 1.1. Three spells changed, all
+with The Gathering Storm:
+
+| Spell | 1.1 | Since The Gathering Storm |
+|---|---|---|
+| Displacement | marked as one that can be resisted, but the program did not ask | an enemy can resist |
+| Teleport | nobody can resist | an enemy can resist |
+| Plague | not marked as a spell of combat | marked |
+
+The column for spells that only an enemy resists is new. Displacement and Teleport are the only two that use it.
+
+**Six artifacts became better with Complete.** Axe, Axe of Legends, Spear of the Centaur, Throwing Spear, Thunder Hammer and Chain
+Mail always promised 8 points of attack or defense. The program gave 7.5, still so in 2.2 (October 2002), and gives 8 since
+Complete. These numbers stand in the code, `0x00659450`, where no other number has changed since the first release. The tables
+of numbers inside the program are the same in 2.2 and Complete.
+
+**What came.** Nothing that a player sees went away.
+
+| Table | With The Gathering Storm | Later |
+|---|---|---|
+| Creatures | 4 | 3 |
+| Abilities of creatures | none | 3 |
+| Artifacts | 16 | none |
+| Heroes | 5 | 5 |
+| Entries for things on the map | 58: Coliseum, Conservatory, obelisks, eyes and huts of the magi by colour, ships by alignment | 10, with the new dwellings and the random Conservatory |
+
+The ten new heroes have figures of their own in combat, for which the table got two columns. One old hero, Blackdog, now appears by
+chance, too.
+
+**Texts.** From 2.2.2 to Complete not one description was corrected: what is wrong in a text of Complete was wrong there, too.
+Between 1.1 and 2.2.2 some promises changed. "Always" means that the program of the first release had the number already, so the
+text was brought in line with the game:
+
+| Text | 1.1 | 2.2.2 and Complete | The game |
+|---|---|---|---|
+| Despair | 2 morale less | 10 less | 10, always |
+| Statesman's Medal | 5% more Diplomacy | 10% | 10%, always. The Ankh of Life has the same mistake and kept it |
+| Deadwood Staff | 2 spell points in each round | 4 | 4, always |
+| Vial of Acid | 25% less defense | 20%, as the spell Acid said | 20% |
+| Potion of Quickness | for 1 round | 2 rounds, as the spell Quickness said | 2 rounds |
+| Acid on a dead creature | destroys 100 hit points | destroys the stack | the stack |
+| Resurrection of an archangel | 72 hit points for each | "a certain number" | 92 |
+| Arrow of Slaying | 50% more damage to level 4 | "the Slayer ability", which is 50% | twice the damage |
+| Sanctuary | ends with everything but "defend" | with everything but "defend", "wait" and "move" | as the new text |
+| Sulfur Vein, for somebody who cannot pay | 10 wood | 20 wood | 10. Here the new text is the wrong one |
+
 ## The rest
 
 Of 22,016 functions that we have exactly as in Complete, 18,708 are the same in the campaign editor or in one of the two old

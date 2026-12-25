@@ -313,5 +313,9 @@ maps of the game with one level, and hold 31 kinds of objects; three of these we
 from [our map for tests](../tooling/test-map.md): two levels with a gate, ships, a combat on land with two heroes, one at sea,
 one for a castle, summoned creatures, a caravan under way, and the replay of its arrival.
 
-None of them has a defeated hero, a campaign with a second map, or a network game. These parts, and every version before 58,
-follow the game's code alone.
+None of them has a defeated hero, a network game, or a campaign past its first map; the campaign of ours for that was not
+played. These parts, and every version before 58, follow the game's code alone.
+
+What a campaign keeps was tried on a `carryover.dat` that a game of version 2 wrote: six campaigns, five with their heroes, up to
+73, and one that is only won. All six come back byte for byte. Its lists have version 4 and its heroes version 2, where Complete
+writes 5 and 3.

@@ -326,24 +326,24 @@ void t_game::initialize()
 		was_shown = 1;
 		set_config_value(name, was_shown, true);
 
-		bool has_sound_track = false;
+		bool selects_sound_track = false;
 		int  sound_track = 0;
 
 		if (k_text_cinematic_sound_track.c_str() != 0)
 		{
 			sound_track = atoi(k_text_cinematic_sound_track.c_str());
-			has_sound_track = true;
+			selects_sound_track = true;
 		}
 		window = new t_cinematic_window(t_window::get_main_window());
 		if (is_x2)
 			window->init_bink(window, "wow_intro", std::string(), k_text_wow_intro_movie,
-			                  k_cinematic_frame_gathering_storm, has_sound_track, sound_track);
+			                  k_cinematic_frame_gathering_storm, selects_sound_track, sound_track);
 		else if (is_storm)
 			window->init_bink(window, "storm_intro", std::string(), k_text_storm_intro_movie,
-			                  k_cinematic_frame_gathering_storm, has_sound_track, sound_track);
+			                  k_cinematic_frame_gathering_storm, selects_sound_track, sound_track);
 		else
 			window->init_bink(window, "intro", std::string(), k_text_intro_movie, k_cinematic_frame_prologue,
-			                  has_sound_track, sound_track);
+			                  selects_sound_track, sound_track);
 		window->run_modal(true);
 	}
 	play_music(music);

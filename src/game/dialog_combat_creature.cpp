@@ -1,4 +1,5 @@
-// The popup with everything about a creature in a battle: its portrait, its numbers and the spells on it.
+// The popup with everything about a creature in a battle: its portrait, its
+// numbers and the spells on it.
 #include "precompiled.h"
 
 #include "dialog_combat_creature.h"
@@ -56,7 +57,7 @@ t_window* t_dialog_combat_creature::create_bitmap(char const* name)
 {
 	t_bitmap_layer* layer = m_bitmaps->find(name);
 
-	return new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	return new t_bitmap_layer_window(layer, t_screen_point(0, 0), this);
 }
 
 VA(0x006a2940, 0x982)
@@ -89,7 +90,7 @@ t_dialog_combat_creature::t_dialog_combat_creature(t_combat_creature const* crea
 	portrait = creature->get_portrait(k_large_portrait_size, false);
 	window = new t_bitmap_layer_cache_window(portrait, rect.top_left(), m_background, true);
 	layer = m_bitmaps->find("portrait_ring");
-	window = new t_bitmap_layer_window(layer, -m_origin, m_background, true);
+	window = new t_bitmap_layer_window(layer, -m_origin, m_background);
 	create_stats_icons();
 	create_stats_text(creature);
 	create_spells(creature);
@@ -104,7 +105,7 @@ t_dialog_combat_creature::t_dialog_combat_creature(t_combat_creature const* crea
 	handler = bound_handler(*this, &t_dialog_combat_creature::close_click);
 	button->set_click_handler(handler);
 	set_help(button, help, "ok");
-	button->add_hotkey(t_key_event(k_key_enter, 0));
+	button->add_hotkey(t_key_event(k_key_enter));
 }
 
 VA(0x006a3490, 0x1bcd)
@@ -124,74 +125,74 @@ void t_dialog_combat_creature::create_stats_icons()
 	offset = -layer->get_rect().top_left();
 	layer = m_bitmaps->find("damage");
 	position = layer->get_rect().top_left();
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 	set_help(window, shared_help, "damage");
-	window = new t_bitmap_layer_window(value_background, position + offset, this, true);
+	window = new t_bitmap_layer_window(value_background, position + offset, this);
 	layer = m_bitmaps->find("melee_attack");
 	position = layer->get_rect().top_left();
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 	set_help(window, army_help, "melee_attack");
-	window = new t_bitmap_layer_window(value_background, position + offset, this, true);
+	window = new t_bitmap_layer_window(value_background, position + offset, this);
 	layer = m_bitmaps->find("melee_defense");
 	position = layer->get_rect().top_left();
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 	set_help(window, army_help, "melee_defense");
-	window = new t_bitmap_layer_window(value_background, position + offset, this, true);
+	window = new t_bitmap_layer_window(value_background, position + offset, this);
 	layer = m_bitmaps->find("hit_points");
 	position = layer->get_rect().top_left();
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 	set_help(window, shared_help, "hit_points");
-	window = new t_bitmap_layer_window(value_background, position + offset, this, true);
+	window = new t_bitmap_layer_window(value_background, position + offset, this);
 	layer = m_bitmaps->find("hits_left");
 	position = layer->get_rect().top_left();
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 	set_help(window, shared_help, "hits_left");
-	window = new t_bitmap_layer_window(value_background, position + offset, this, true);
+	window = new t_bitmap_layer_window(value_background, position + offset, this);
 	rect = m_bitmaps->find("morale")->get_rect();
 	position = rect.top_left();
 	m_morale_icon = new t_morale_icon_window(rect, this);
-	window = new t_bitmap_layer_window(value_background, position + offset, this, true);
+	window = new t_bitmap_layer_window(value_background, position + offset, this);
 	rect = m_bitmaps->find("luck")->get_rect();
 	position = rect.top_left();
 	m_luck_icon = new t_luck_icon_window(rect, this);
-	window = new t_bitmap_layer_window(value_background, position + offset, this, true);
+	window = new t_bitmap_layer_window(value_background, position + offset, this);
 	layer = m_bitmaps->find("ranged_attack");
 	position = layer->get_rect().top_left();
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 	set_help(window, army_help, "ranged_attack");
-	window = new t_bitmap_layer_window(value_background, position + offset, this, true);
+	window = new t_bitmap_layer_window(value_background, position + offset, this);
 	layer = m_bitmaps->find("ranged_defense");
 	position = layer->get_rect().top_left();
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 	set_help(window, army_help, "ranged_defense");
-	window = new t_bitmap_layer_window(value_background, position + offset, this, true);
+	window = new t_bitmap_layer_window(value_background, position + offset, this);
 	layer = m_bitmaps->find("shots");
 	position = layer->get_rect().top_left();
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 	set_help(window, shared_help, "shots");
-	window = new t_bitmap_layer_window(value_background, position + offset, this, true);
+	window = new t_bitmap_layer_window(value_background, position + offset, this);
 	layer = m_bitmaps->find("spell_points");
 	position = layer->get_rect().top_left();
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 	set_help(window, shared_help, "spell_points");
-	window = new t_bitmap_layer_window(value_background, position + offset, this, true);
+	window = new t_bitmap_layer_window(value_background, position + offset, this);
 	layer = m_bitmaps->find("movement");
 	position = layer->get_rect().top_left();
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 	set_help(window, shared_help, "movement");
-	window = new t_bitmap_layer_window(value_background, position + offset, this, true);
+	window = new t_bitmap_layer_window(value_background, position + offset, this);
 	layer = m_bitmaps->find("speed");
 	position = layer->get_rect().top_left();
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 	set_help(window, shared_help, "speed");
-	window = new t_bitmap_layer_window(value_background, position + offset, this, true);
+	window = new t_bitmap_layer_window(value_background, position + offset, this);
 	layer = m_bitmaps->find("curse_icon");
 	position = layer->get_rect().top_left();
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 	set_help(window, creature_help, "cursed_spells");
 	layer = m_bitmaps->find("bless_icon");
 	position = layer->get_rect().top_left();
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 	set_help(window, creature_help, "blessed_spells");
 	for (int i = 0; i < k_skill_count; i++)
 	{
@@ -202,7 +203,7 @@ void t_dialog_combat_creature::create_stats_icons()
 		m_skill_icons[i] = new t_skill_icon(rect, this);
 	}
 	layer = m_bitmaps->find("abilities_frame");
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 }
 
 VA(0x006a5060, 0x16e1)
@@ -211,7 +212,7 @@ void t_dialog_combat_creature::create_stats_text(t_combat_creature const* creatu
 	std::string       text;
 	t_creature_stack* stack = creature->get_creature_stack();
 
-	text = capitalize_words(creature->get_name(false, -1));
+	text = capitalize_words(creature->get_name(false));
 
 	t_hero const* hero = creature->get_hero();
 
@@ -370,7 +371,7 @@ bool t_dialog_combat_creature::children_handle_mouse()
 
 void t_dialog_combat_creature::close_click(t_button* button)
 {
-	close(true);
+	close();
 }
 
 VA(0x006a6770, 0x98)
@@ -485,9 +486,9 @@ void t_dialog_combat_creature::create_text_window(char const* name, std::string 
 		font_height = height;
 	else
 		font_height = rect.height();
-	window = new t_text_window(get_font(font_height), rect, this, text, t_pixel_24(0, 0, 0), false, false);
+	window = new t_text_window(get_font(font_height), rect, this, text, t_pixel_24(0, 0, 0));
 	window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	window->set_justification(justification);
-	window->set_center_vertical(true);
+	window->set_center_vertical();
 	window->set_right_click_text(help);
 }

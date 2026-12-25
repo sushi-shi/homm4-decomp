@@ -1,8 +1,9 @@
-// Keeps for each caravan the state in which it was last written, for the record of the events. What
-// adventure_object_memory_cache.h is for the objects, this is for the caravans, which are not objects of the map.
+// Keeps for each caravan the state in which it was last written, for the record of the
+// events. What adventure_object_memory_cache.h is for the objects, this is for the caravans,
+// which are not objects of the map.
 //
-// Evidence: the names of the classes and their functions are those of homm4-symbols; the layout is that of the
-// constructors (0x005b87a0, and inside 0x005b8aa0).
+// Evidence: the names of the classes and their functions are those of homm4-symbols; the layout is
+// that of the constructors (0x005b87a0, and inside 0x005b8aa0).
 #ifndef CARAVAN_MEMORY_CACHE_H
 #define CARAVAN_MEMORY_CACHE_H
 

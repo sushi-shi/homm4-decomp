@@ -1,4 +1,5 @@
-// Where a campaign comes from: a file of the player, or one of the campaigns that are resources of the game.
+// Where a campaign comes from: a file of the player, or one of the campaigns that
+// are resources of the game.
 #ifndef CAMPAIGN_FILE_REF_H
 #define CAMPAIGN_FILE_REF_H
 

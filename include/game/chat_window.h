@@ -1,6 +1,8 @@
-// The chat between the players of a network game: the window, and the record of what they have said.
+// The chat between the players of a network game: the window, and the record of
+// what they have said.
 //
-// Evidence: the names of the functions are those of homm4-symbols, except for the short ones that are copied into others.
+// Evidence: the names of the functions are those of homm4-symbols, except for the short ones
+// that are copied into others.
 #ifndef CHAT_WINDOW_H
 #define CHAT_WINDOW_H
 

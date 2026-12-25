@@ -20,15 +20,15 @@ class t_text_window;
 class t_combat_results_dialog : public t_bitmap_layer_window
 {
 public:
-	// `defender` tells the side of the player who reads it. The armies, their losses and their leaders are those of the
-	// attacker and then of the defender.
+	// `defender` tells the side of the player who reads it. The armies, their losses and their
+	// leaders are those of the attacker and then of the defender.
 	t_combat_results_dialog(t_window* window, t_creature_array** armies, bool defender, t_creature_array* losses,
 	                        t_combat_result result, bool in_town, t_counted_ptr<t_creature_stack> (&leaders)[2],
 	                        t_combat_escape_data const& escape_data);
 
 protected:
-	// The name is that of the layer that gives the place of the text. `size` is the height of the font or the number of
-	// rows that have to fit into the place.
+	// The name is that of the layer that gives the place of the text. `size` is the height of the
+	// font or the number of rows that have to fit into the place.
 	t_text_window* add_text(std::string const& text, std::string const& name, int size, bool is_font_height,
 	                        bool center_vertical);
 	void           create_buttons();

@@ -26,8 +26,8 @@ inline t_script_simple_adjustment_action<t_target, t_number>::t_script_simple_ad
 {
 }
 
-// Retail bug: the types of the numbers have no sign, so a decrease of luck or morale loses it in a saved game. After loading, -1
-// is 255.
+// Retail bug: the types of the numbers have no sign, so a decrease of luck or morale loses it in a
+// saved game. After loading, -1 is 255.
 template <class t_target, class t_number>
 inline bool t_script_simple_adjustment_action<t_target, t_number>::read(std::streambuf& stream, int version)
 {

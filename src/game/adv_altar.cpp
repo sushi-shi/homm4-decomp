@@ -161,8 +161,8 @@ void t_adv_altar::activate_trigger(t_army* army, t_adv_map_point const& point, t
 	t_sound_cache music = get_music_playing();
 
 	stop_music();
-	get_dialog_sound(k_dialog_sound_university)->play(get_sound_volume(), false, false);
-	if (dialog->run_modal(false))
+	get_dialog_sound(k_dialog_sound_university)->play(get_sound_volume());
+	if (dialog->run_modal())
 		destroy();
 	play_music(music);
 }

@@ -68,7 +68,7 @@ void t_spell_effect_window::on_animation_end()
 {
 	m_creature->set_spell_animation(0);
 	m_creature = 0;
-	close(true);
+	close();
 	animation_ended();
 }
 

@@ -184,9 +184,9 @@ void on_combat_end(t_combat_context& context, t_combat_result result, t_counted_
 		defending_army->trigger_events();
 }
 
-// Evidence: the place of the three calls of use_quick_combat shows the order of the branches that ask for it. That each of them sets
-// has_to_ask leaves no trace in the code; but Complete and the Chinese edition expand the destructor of the
-// artifact list, which the compiler does only so.
+// Evidence: the place of the three calls of use_quick_combat shows the order of the branches that
+// ask for it. That each of them sets has_to_ask leaves no trace in the code; but Complete and the
+// Chinese edition expand the destructor of the artifact list, which the compiler does only so.
 VA(0x0080a080, 0xae0)
 void run_combat(t_combat_context& context, bool defender_gives_up, bool is_quick_combat)
 {
@@ -251,8 +251,9 @@ void run_combat(t_combat_context& context, bool defender_gives_up, bool is_quick
 	{
 		if (!is_quick_combat)
 		{
-			// A combat between computer players is always a quick one. All players who take part have to want it: the one at
-			// another computer is asked, and it is a quick one when that player does not answer.
+			// A combat between computer players is always a quick one. All players who take part
+			// have to want it: the one at another computer is asked, and it is a quick one when
+			// that player does not answer.
 			bool has_to_ask;
 
 			if (!is_attacker_human)
@@ -287,7 +288,7 @@ void run_combat(t_combat_context& context, bool defender_gives_up, bool is_quick
 				t_counted_ptr<t_network_message> question = new t_network_message(k_message_quick_combat_question);
 				t_quick_combat_response_listener listener(defending_player->get_network_id());
 
-				if (!get_network_manager()->send(defending_player->get_network_id(), question, false, true))
+				if (!get_network_manager()->send(defending_player->get_network_id(), question))
 					is_quick_combat = true;
 				else
 				{
@@ -321,7 +322,8 @@ void run_combat(t_combat_context& context, bool defender_gives_up, bool is_quick
 			if (!is_attacker_human && !is_defender_human
 			    && ((attacking_player == 0 && defending_player != 0) || (attacking_player != 0 && defending_player == 0)))
 			{
-				// A computer player does more damage to neutral armies the higher the difficulty is.
+				// A computer player does more damage to neutral armies the higher
+				// the difficulty is.
 				float effectiveness = 0.0f;
 
 				switch (map->get_player_difficulty())
@@ -360,7 +362,8 @@ void run_combat(t_combat_context& context, bool defender_gives_up, bool is_quick
 
 			result = combat.get_result();
 
-			// Evidence: a second array beside the one at the start, in Complete and in the Chinese edition.
+			// Evidence: a second array beside the one at the start, in Complete and
+			// in the Chinese edition.
 			t_creature_array* armies[2] = {attacker, defender};
 			t_player*         players[2] = {attacking_player, defending_player};
 
@@ -388,7 +391,7 @@ void run_combat(t_combat_context& context, bool defender_gives_up, bool is_quick
 
 				window = new t_combat_window(&context, 0, &escape_data, seed);
 				window->start();
-				window->run_modal(false);
+				window->run_modal();
 				result = window->get_result();
 				new_army = window->get_new_army_ptr();
 			}
@@ -405,7 +408,7 @@ void send_quick_combat_response(t_network_message* question)
 		t_counted_ptr<t_network_message> response = new t_network_message(k_message_quick_combat_response);
 
 		put(*response, use_quick_combat());
-		get_network_manager()->send(question->get_sender_id(), response, false, true);
+		get_network_manager()->send(question->get_sender_id(), response);
 	}
 	catch (std::exception& error)
 	{

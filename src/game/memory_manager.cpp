@@ -39,7 +39,7 @@ void discard_free_memory()
 	MemPoolShrink(MemDefaultPool);
 }
 
-// Folded with t_abstract_combat_object::on_moving. In the debug build of 2002 it was empty as well.
+// Folded with t_abstract_combat_object::on_moving. In the debug build it was empty as well.
 void set_fast_memory_debug()
 {
 }

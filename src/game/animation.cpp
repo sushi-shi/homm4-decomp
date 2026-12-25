@@ -21,8 +21,8 @@ t_animation_24::t_animation_24()
 	m_base_point.y = 0;
 }
 
-// The first files have no version, but the delay in its place, and end behind it. A delay is greater than 10.
-// Retail bug: the delay of such a file is lost, it becomes 0.
+// The first files have no version, but the delay in its place, and end behind it. A delay is
+// greater than 10. Retail bug: the delay of such a file is lost, it becomes 0.
 VA(0x0051f4e0, 0x379)
 bool t_animation_24::read(std::streambuf& stream, t_progress_handler* handler)
 {

@@ -247,8 +247,8 @@ t_artifact_effect* t_creature_growth::clone() const
 	return new t_creature_growth(*this);
 }
 
-// Retail bug: a file that ends inside of the bonus is not noticed, here and in t_income. The two functions that write
-// do not notice a full disk either.
+// Retail bug: a file that ends inside of the bonus is not noticed, here and in t_income. The two
+// functions that write do not notice a full disk either.
 VA(0x00549180, 0xb6)
 bool t_creature_growth::read(std::streambuf& stream)
 {
@@ -574,8 +574,8 @@ bool t_combined_effect::accept_effects(t_artifact_effect_visitor& visitor)
 
 // The number of the set follows from its first artifact.
 //
-// Evidence: the end of the table of the switch makes retail one byte longer: the size of the address counts a byte of
-// padding.
+// Evidence: the end of the table of the switch makes retail one byte longer: the size of the
+// address counts a byte of padding.
 VA(0x0054aa20, 0x34c)
 bool t_combined_effect::read(std::streambuf& stream)
 {
@@ -660,7 +660,8 @@ bool t_combined_effect::write(std::streambuf& stream) const
 	return true;
 }
 
-// The set is no effect of its own: t_hero::accept asks accept_effects when the hero wears all of it.
+// The set is no effect of its own: t_hero::accept asks accept_effects when the
+// hero wears all of it.
 bool t_combined_effect::accept(t_artifact_effect_visitor& visitor)
 {
 	return false;

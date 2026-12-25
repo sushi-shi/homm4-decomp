@@ -1,7 +1,7 @@
 // What was chosen for a player before the game began.
 //
-// Evidence: t_adventure_map::set_players (0x004cf440) and set_alignment (0x004cf9a0) use the first four members of an
-// array with 0x20 bytes for each player; the names of the members are ours.
+// Evidence: t_adventure_map::set_players (0x004cf440) and set_alignment (0x004cf9a0) use the first
+// four members of an array with 0x20 bytes for each player; the names of the members are ours.
 #ifndef PLAYER_SETUP_H
 #define PLAYER_SETUP_H
 

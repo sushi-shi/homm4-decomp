@@ -27,9 +27,9 @@ public:
 
 	std::vector<int>     get_gained_experience(); // of the heroes below, in their order
 	std::vector<t_hero*> get_selected_heroes();
-	// The tree takes gems if the kind of its price is not 0, else gold. The last text is the help for a hero who cannot
-	// learn here.
-	// Without a result type in the original too, so that it returns int.
+	// The tree takes gems if the kind of its price is not 0, else gold. The last text is
+	// the help for a hero who cannot learn here. Without a result type in the original
+	// too, so that it returns int.
 	init_dialog(std::vector<t_hero*> const& heroes, std::string const& title, std::string const& text,
 	            std::string const& disabled_help, t_single_use_object const& object, t_army* army, int price_type);
 

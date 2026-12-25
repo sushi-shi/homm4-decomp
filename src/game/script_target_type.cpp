@@ -1,6 +1,7 @@
 // Which targets the editor of maps offers to a script.
 //
-// Evidence: the game still has the four tables at 0x00993118. The one of the armies has a column more than there are targets.
+// Evidence: the game still has the four tables at 0x00993118. The one of the armies has a column
+// more than there are targets.
 #include "precompiled.h"
 
 #include "script_target_type.h"

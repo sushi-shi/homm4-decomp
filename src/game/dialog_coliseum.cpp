@@ -40,16 +40,14 @@ t_dialog_coliseum::t_dialog_coliseum(t_adventure_frame* frame, t_adv_coliseum* c
 	m_bitmaps = k_coliseum_bitmaps.get();
 
 	layer = m_bitmaps->find("background");
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 
 	rect = m_bitmaps->find("title")->get_rect();
-	text_window = new t_text_window(get_font(rect.height()), rect, window, coliseum->get_name(), t_pixel_24(0, 0, 0), false,
-	                                false);
+	text_window = new t_text_window(get_font(rect.height()), rect, window, coliseum->get_name(), t_pixel_24(0, 0, 0));
 	text_window->set_justification(k_justify_center);
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	rect = m_bitmaps->find("text")->get_rect();
-	text_window = new t_text_window(get_font(18), rect, window, coliseum->get_text("initial"), t_pixel_24(0, 0, 0), false,
-	                                false);
+	text_window = new t_text_window(get_font(18), rect, window, coliseum->get_text("initial"), t_pixel_24(0, 0, 0));
 	text_window->set_justification(k_justify_center);
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 
@@ -57,12 +55,12 @@ t_dialog_coliseum::t_dialog_coliseum(t_adventure_frame* frame, t_adv_coliseum* c
 	button = new t_button(g_ok_button.get(), rect.top_left(), window, "");
 	button->set_click_handler(discard_argument<t_button*>(bound_handler(*this, &t_dialog_coliseum::ok_clicked)));
 	set_help(button, help, "ok");
-	button->add_hotkey(t_key_event(k_key_enter, 0));
+	button->add_hotkey(t_key_event(k_key_enter));
 	rect = m_bitmaps->find("cancel_button")->get_rect();
 	button = new t_button(g_cancel_button.get(), rect.top_left(), window, "");
 	button->set_click_handler(discard_argument<t_button*>(bound_handler(*this, &t_dialog_coliseum::cancel_clicked)));
 	set_help(button, help, "cancel");
-	button->add_hotkey(t_key_event(k_key_escape, 0));
+	button->add_hotkey(t_key_event(k_key_escape));
 
 	rect = m_bitmaps->find("hero_rings")->get_rect();
 
@@ -94,9 +92,9 @@ t_dialog_coliseum::t_dialog_coliseum(t_adventure_frame* frame, t_adv_coliseum* c
 	m_creature_window->set_right_click_text(creature->get_right_click_text());
 	rect = m_bitmaps->find("icon_text")->get_rect();
 
-	std::string text = format_string("%i ", creature->get_number()) + creature->get_name(false, -1);
+	std::string text = format_string("%i ", creature->get_number()) + creature->get_name(false);
 
-	m_creature_text = new t_text_window(get_font(rect.height() / 2), rect, window, text, t_pixel_24(0, 0, 0), false, false);
+	m_creature_text = new t_text_window(get_font(rect.height() / 2), rect, window, text, t_pixel_24(0, 0, 0));
 	m_creature_text->set_justification(k_justify_center);
 	m_creature_text->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	set_help(m_creature_text, help, "creature");
@@ -114,7 +112,7 @@ VA(0x006a1d90, 0xf)
 void t_dialog_coliseum::cancel_clicked()
 {
 	m_modal_result = 0;
-	close(true);
+	close();
 }
 
 // Folded with t_dialog_choose_lord::close_dialog.
@@ -128,7 +126,7 @@ VA(0x006a1da0, 0xf)
 void t_dialog_coliseum::ok_clicked()
 {
 	m_modal_result = 1;
-	close(true);
+	close();
 }
 
 VA(0x006a1db0, 0x1d2)
@@ -141,7 +139,7 @@ void t_dialog_coliseum::hero_selection_change(t_creature_stack* stack)
 	m_creature_window->set_creature(creature, false);
 	m_creature_window->set_right_click_text(creature->get_right_click_text());
 
-	std::string text = format_string("%i ", creature->get_number()) + creature->get_name(false, -1);
+	std::string text = format_string("%i ", creature->get_number()) + creature->get_name(false);
 
 	m_creature_text->set_text(text);
 }

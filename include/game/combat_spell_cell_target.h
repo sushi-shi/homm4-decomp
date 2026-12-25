@@ -1,5 +1,5 @@
-// A spell that is cast at a place of the battlefield. While the player looks for the place, a shadow shows what the spell
-// covers there.
+// A spell that is cast at a place of the battlefield. While the player looks for the place, a
+// shadow shows what the spell covers there.
 #ifndef COMBAT_SPELL_CELL_TARGET_H
 #define COMBAT_SPELL_CELL_TARGET_H
 

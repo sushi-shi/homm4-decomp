@@ -1,4 +1,5 @@
-// The plan of a creature to do nothing but to defend itself. The computer player only takes it if there is no other.
+// The plan of a creature to do nothing but to defend itself. The computer player only takes
+// it if there is no other.
 #ifndef COMBAT_AI_DEFEND_ACTION_H
 #define COMBAT_AI_DEFEND_ACTION_H
 

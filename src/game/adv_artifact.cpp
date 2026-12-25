@@ -387,7 +387,7 @@ void t_adv_artifact::activate_trigger(t_army* army, t_adv_map_point const& point
 		army->add(m_artifact);
 
 		std::string                   text = m_artifact.get_pickup_text();
-		std::string                   name = m_artifact.get_name(false); // Dead in retail (never read): the build of 2002 has it
+		std::string                   name = m_artifact.get_name(false); // Dead in retail (never read): the debug build has it
 		t_adventure_map&              map = *get_map();
 		t_adventure_map_window*       window = frame->get_map_window();
 		t_level_map_point_2d          position = get_position();
@@ -398,15 +398,15 @@ void t_adv_artifact::activate_trigger(t_army* army, t_adv_map_point const& point
 
 		dialog->add_ok_button();
 		dialog->add_artifact(m_artifact, 1, true);
-		dialog->set_text(text, k_justify_center);
+		dialog->set_text(text);
 		dialog->set_title(get_name());
-		dialog->open(screen_point, true, k_align_bottom, false);
+		dialog->open(screen_point);
 
 		t_sound_cache music = get_music_playing();
 
 		stop_music();
-		get_dialog_sound(k_dialog_sound_treasure)->play(get_sound_volume(), false, false);
-		dialog->run_modal(false);
+		get_dialog_sound(k_dialog_sound_treasure)->play(get_sound_volume());
+		dialog->run_modal();
 		play_music(music);
 	}
 	else

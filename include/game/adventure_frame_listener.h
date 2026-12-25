@@ -1,4 +1,5 @@
-// Something that has to know what happens to the adventure frame, such as a dialog that closes when a turn ends.
+// Something that has to know what happens to the adventure frame, such as a dialog that
+// closes when a turn ends.
 #ifndef ADVENTURE_FRAME_LISTENER_H
 #define ADVENTURE_FRAME_LISTENER_H
 

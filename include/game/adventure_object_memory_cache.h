@@ -1,7 +1,9 @@
-// Keeps for each adventure object the state in which it was last written, for the record of the events.
+// Keeps for each adventure object the state in which it was last written, for
+// the record of the events.
 //
-// Evidence: the debug map has the names, spelled as here. That adventure_object.h includes this
-// header is what the numbers of the initializers say: every unit with an object of the map has the map of the caches.
+// Evidence: the debug map has the names, spelled as here. That adventure_object.h includes
+// this header is what the numbers of the initializers say: every unit with an object of the
+// map has the map of the caches.
 #ifndef ADVENTURE_OBJECT_MEMORY_CACHE_H
 #define ADVENTURE_OBJECT_MEMORY_CACHE_H
 

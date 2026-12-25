@@ -1,6 +1,8 @@
-// The keywords of all objects of the adventure map, and the reading and writing of what an object is.
+// The keywords of all objects of the adventure map, and the reading and writing
+// of what an object is.
 //
-// Evidence: the names of the functions, and which of them has which keywords. The arrays have no names left.
+// Evidence: the names of the functions, and which of them has which keywords. The
+// arrays have no names left.
 #include "precompiled.h"
 
 #include "adv_object_type_properties.h"
@@ -1340,8 +1342,9 @@ bool operator<=(t_qualified_adv_object_type const& left, t_qualified_adv_object_
 	return left < right || left == right;
 }
 
-// Files name a type by its number and its keyword. If they do not fit, the keyword wins, unless there is no such type
-// in just this spelling. The same goes for the subtypes, but there the case of the letters does not matter.
+// Files name a type by its number and its keyword. If they do not fit, the keyword wins, unless
+// there is no such type in just this spelling. The same goes for the subtypes, but there the case
+// of the letters does not matter.
 VA(0x00465e50, 0x402)
 bool read(std::streambuf& stream, t_qualified_adv_object_type& type)
 {

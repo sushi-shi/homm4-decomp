@@ -1,8 +1,8 @@
-// A hut where every hero may learn the basic mastery of one primary skill for nothing: of might in the hut of the beastmaster,
-// of magic in the hut of the witch.
+// A hut where every hero may learn the basic mastery of one primary skill for nothing: of might in
+// the hut of the beastmaster, of magic in the hut of the witch.
 //
-// Evidence: the constructor (0x0058ab00), read, write and place have the members; the debug map has the names of the classes and
-// functions.
+// Evidence: the constructor (0x0058ab00), read, write and place have the members; the debug map has
+// the names of the classes and functions.
 #ifndef BEASTMASTER_HUT_H
 #define BEASTMASTER_HUT_H
 

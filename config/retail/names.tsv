@@ -1382,7 +1382,11 @@ rva	kind	unit	name
 0x57ac84	data	-	??_8t_army@@7Bt_adventure_object@@@
 0x57ac90	data	-	??_8t_army@@7Bt_abstract_adv_actor@@@
 0x57acdc	data	-	__real@4@400a9c40000000000000
+0x57ae94	data	-	??_7t_army_dialog_base@@6Bt_adventure_frame_listener@@@
+0x57aecc	data	-	??_7t_army_dialog_base@@6Bt_bitmap_layer_window@@@
 0x57afb8	data	-	__real@4@4002a000000000000000
+0x57afc8	data	-	??_7t_army_dialog_town@@6Bt_adventure_frame_listener@@@
+0x57b000	data	-	??_7t_army_dialog_town@@6Bt_bitmap_layer_window@@@
 0x57b124	data	-	??_7t_army_dialog_garrison@@6Bt_bitmap_layer_window@@@
 0x57b1b4	data	-	??_7t_army_info_window@@6Bt_adventure_frame_listener@@@
 0x57b1d0	data	-	??_7t_army_info_window@@6Bt_window@@@

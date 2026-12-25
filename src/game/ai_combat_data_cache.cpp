@@ -224,7 +224,7 @@ int t_ai_combat_data_cache::get_approximate_first_casualty_time(t_combat_creatur
 
 static void trim(t_attack_angle_list& angles, int movement);
 
-// Not exact: only registers are left, `result` and `target` have each other's.
+// Not exact: only the places of the locals differ. A named local for the offset of `start` makes it exact, but the debug build of 2002 has no room for one.
 VA(0x0050c4e0, 0x781)
 void t_ai_combat_data_cache::generate_attack_angles(t_combat_creature const& creature, t_attackable_object const& target,
                                                     t_combat_path_finder& path_finder, t_attack_angle_list& result)

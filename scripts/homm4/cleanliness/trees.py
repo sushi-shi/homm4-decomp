@@ -1,6 +1,6 @@
 """homm4.cleanliness.trees - the bodies of functions as plain trees, for `homm4 inlines`.
 
-    src/game/*.cpp  include/game/*.h  --libclang-->  build/trees/UNIT.json   one tree for each function with a body
+    src/game/*.cpp  include/game/*.h  --libclang-->  build/shared/trees/     one tree for each function with a body
 
 A header is read with the first unit that includes it. A node is [kind, attribute, line, child...]. What one may spell in two ways is
 one tree: parentheses, conversions and casts are gone, a named constant of an enum is its number, `a > b` is `b < a`, `p->m` is
@@ -11,8 +11,6 @@ an if or a loop is a block, and an assert is nothing. A call begins with its obj
 from __future__ import annotations
 
 import ctypes
-import hashlib
-import json
 import re
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -22,10 +20,9 @@ from clang.cindex import CursorKind as K
 from clang.cindex import TypeKind as T
 
 from homm4.cleanliness import scan
-from homm4.core import clang, cpp_tokens
+from homm4.core import clang, cpp_tokens, shared
 from homm4.core.project import ROOT
 
-CACHE = ROOT / "build/trees"
 BINARY = {"Mul": "*", "Div": "/", "Rem": "%", "Add": "+", "Sub": "-", "Shl": "<<", "Shr": ">>", "LT": "<", "GT": ">", "LE": "<=",
           "GE": ">=", "EQ": "==", "NE": "!=", "And": "&", "Xor": "^", "Or": "|", "LAnd": "&&", "LOr": "||", "Assign": "=",
           "MulAssign": "*=", "DivAssign": "/=", "RemAssign": "%=", "AddAssign": "+=", "SubAssign": "-=", "ShlAssign": "<<=",
@@ -342,26 +339,13 @@ class Trees:
                                 if one.kind != "comment").split())
 
 
-def key(unit: str) -> str:
-    """Everything that the trees of a unit come from."""
-    path = scan.units()[unit]
-    parts = [Path(file).read_bytes() for file in (__file__, scan.__file__, clang.__file__)]
-    parts += ["\n".join(str(file.relative_to(ROOT)) for file in scan.owners()[unit]).encode()]
-    parts += [scan.texts()[file].encode("latin-1") for file in (path, *scan.closure(path))]
-    return hashlib.sha256(b"\0".join(parts)).hexdigest()
-
-
 def read(unit: str) -> list[dict]:
-    path, now = CACHE / f"{unit}.json", key(unit)
-    if path.is_file() and (old := json.loads(path.read_text()))["key"] == now:
-        return old["functions"]
-    found = Trees(scan.units()[unit], {str(path): str(path.relative_to(ROOT)) for path in scan.owners()[unit]}).found
-    CACHE.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps({"key": now, "functions": found}, separators=(",", ":")))
-    return found
+    files = {str(path): str(path.relative_to(ROOT)) for path in scan.owners()[unit]}
+    return shared.kept("trees", unit, scan.key(unit, __file__), lambda: Trees(scan.units()[unit], files).found)
 
 
 def every(names: list[str]) -> dict[str, list[dict]]:
     clang.mirror()
+    shared.folder("trees")              # asked once, and not by every process
     with ProcessPoolExecutor(scan.JOBS) as pool:
         return dict(zip(names, pool.map(read, names, chunksize=4)))

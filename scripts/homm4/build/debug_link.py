@@ -25,7 +25,6 @@ from __future__ import annotations
 
 import hashlib
 import re
-import subprocess
 from collections import Counter
 from functools import cache
 from pathlib import Path
@@ -35,6 +34,7 @@ from homm4.build import vendor
 from homm4.compile import cc
 from homm4.core import coff, tables, tsv, wine
 from homm4.core.project import ROOT, SPEC, find_ci, sources, toolchain
+from homm4.core.shared import main_checkout
 
 FOLDER = ROOT / "build/link"
 MAP = FOLDER / "debug.map"
@@ -47,7 +47,6 @@ CLOCK = 0x3DBCEA6D
 
 #: The object of each unit in the last link, and what it was then.
 OBJECTS = FOLDER / "debug-objects.tsv"
-MAIN = "refs/heads/decomp-complete-3.0"
 
 
 class Choice(NamedTuple):
@@ -55,17 +54,6 @@ class Choice(NamedTuple):
     unit: str
     path: str
     stamp: str
-
-
-@cache
-def main_checkout() -> Path:
-    """The checkout that has the main branch, or this one."""
-    text = subprocess.run(["git", "-C", str(ROOT), "worktree", "list", "--porcelain"], capture_output=True, text=True, check=True).stdout
-    for block in text.split("\n\n"):
-        lines = block.splitlines()
-        if f"branch {MAIN}" in lines:
-            return Path(lines[0].removeprefix("worktree "))
-    return ROOT
 
 
 def common_folder() -> Path:

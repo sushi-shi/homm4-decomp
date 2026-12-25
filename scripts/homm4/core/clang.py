@@ -118,6 +118,15 @@ def arguments(warnings: tuple[str, ...] = ()) -> list[str]:
 LENT = re.compile(r"(\bt_cached_ptr<[\w ]+>)&(?= \w+[,)])")
 
 
+def surroundings() -> list[bytes]:
+    """What a tree depends on beside the texts of the game: this file, clang, and all headers that are not the game's."""
+    folders = [path for path in includes() if path != ROOT / "include/game"]
+    headers = sorted({file for folder in folders for file in folder.glob("*.h")})
+    names = [os.environ.get("LIBCLANG_PATH", ""), str(toolchain(SPEC["toolchain"]["default"])), str(directx())]
+    return [Path(__file__).read_bytes(), "\n".join(names).encode(),
+            *(part for file in headers for part in (str(file.relative_to(ROOT)).encode(), file.read_bytes()))]
+
+
 def parse(source: Path, texts: dict[Path, str], warnings: tuple[str, ...] = ()) -> cindex.TranslationUnit:
     """The tree of a source. `texts` are the files of the game that it can reach, or one that is not on the disk."""
     changed = {path: LENT.sub(r"\1 ", text) for path, text in texts.items() if path == source or LENT.search(text)}

@@ -35,6 +35,7 @@ Start with [Quickstart](../README.md#quickstart) and
 - [Versions of the game](reference/retail-versions.md)
 - [Objects by compiler](reference/linked-objects.md): which libraries our link still lacks
 - [Vendor dependencies](../vendor/README.md)
+- [The Visual C++ 6 project files](reference/vc6-projects.md)
 
 ## Outstanding work
 

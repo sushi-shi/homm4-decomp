@@ -624,7 +624,7 @@ src/game/creature_bank.cpp	25	0	read twice; five errors of the original; set_rew
 include/game/creature_traits.h	2	0	-
 src/game/creature_traits.cpp	24	0	2002 has is_ownable, whose two creatures nothing names
 include/game/default_artifacts.h	0	0	-
-src/game/default_artifacts.cpp	96	0	k_artifact_effect_creature_defense of Angel's Blade should be k_artifact_effect_demon_slayer
+src/game/default_artifacts.cpp	96	0	-
 
 # 5: default_heroes to help_balloon
 include/game/default_heroes.h	4	0	-

@@ -8,8 +8,9 @@
 #include <windows.h>
 
 #ifndef _DEBUG
-// Folded with t_abstract_combat_object::get_compound_object. LINK merges a static function only
-// with another static one, so this one is not static. Only g_unused_function points to it.
+// Evidence: folded with t_abstract_combat_object::get_compound_object. LINK merges a
+// static function only with another static one, so this one is not static. Only
+// g_unused_function points to it.
 int return_zero()
 {
 	return 0;
@@ -60,7 +61,8 @@ void discard_free_memory()
 	MemPoolShrink(MemDefaultPool);
 }
 
-// Folded with t_abstract_combat_object::on_moving. In the debug build it was empty as well.
+// Evidence: folded with t_abstract_combat_object::on_moving. In the debug build
+// it was empty as well.
 void set_fast_memory_debug()
 {
 }

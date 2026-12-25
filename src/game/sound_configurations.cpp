@@ -23,7 +23,7 @@ void set_sound_volume(int volume)
 	set_config_value("sound_volume", g_sound_volume);
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 int get_bink_volume()
 {
 	return g_bink_volume;

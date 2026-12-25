@@ -83,6 +83,9 @@ double t_summon_obstacle::get_cancel_weight(t_combat_creature const& target) con
 
 // The most frequent terrain of a square of cells. The square grows until there is
 // an ordinary terrain in it.
+//
+// Retail bug: the wider square is cut at the end of the rows and of the map, but not where they
+// begin. There it counts cells of the row before, or memory in front of the map.
 static t_terrain_type get_nearby_terrain(t_battlefield& battlefield, t_map_point_2d position, int size)
 {
 	int            total = 0;

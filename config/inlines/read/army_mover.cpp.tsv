@@ -22,7 +22,7 @@ t_army_mover::on_starting_new_square()	b4f911769096	read beside 2002, nothing lo
 t_army_mover::pause()	5703bc78f271	read beside 2002, nothing lost
 t_army_mover::play_walking_sound()	999f9926bf61	read beside 2002, nothing lost
 t_army_mover::prepare_move(int)	c4c02739547d	+20 in the sums between the first set of prewalk_length and set_action, no call; July and US 2.2 have the code of Complete; not found
-t_army_mover::report_stealth()	30cdf65e26e4	read beside 2002, nothing lost
+t_army_mover::report_stealth()	77d4fc3bee02	read beside 2002, nothing lost
 t_army_mover::start_new_square()	ba58c7076693	read beside 2002, nothing lost
 t_army_mover::t_army_mover()	b4f911769096	as 2002 but for m_window, which is a counted pointer since
 t_army_mover::t_army_mover(t_adventure_map_window *, t_army *, bool, const t_adventure_path_finder *)	5b7875878a37	as 2002 but for m_window, which is a counted pointer since

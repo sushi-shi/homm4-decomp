@@ -1,7 +1,7 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-t_toggle_button::key_down(t_key_event)	41ac76fb55df	compiled without the lock and the sound: equal; before: 2002 has no lock and no sound; Complete's
-t_toggle_button::left_button_down(const t_mouse_event &)	cfc3fcbc3251	compiled without the lock and the sound: equal; before: 2002 has no lock and no sound; Complete's
+t_toggle_button::key_down(t_key_event)	41ac76fb55df	2002 has no lock and no sound; Complete's
+t_toggle_button::left_button_down(const t_mouse_event &)	cfc3fcbc3251	2002 has no lock and no sound; Complete's
 t_toggle_button::left_button_up(const t_mouse_event &)	b4f911769096	equal to 2002
 t_toggle_button::mouse_leaving(t_window *, t_window *, const t_mouse_event &)	fcf423ed16b8	2002 has no lock; Complete's
 t_toggle_button::mouse_move(const t_mouse_event &)	6b1bff1b7eaf	not in 2002 with this signature; read, no helper is written out

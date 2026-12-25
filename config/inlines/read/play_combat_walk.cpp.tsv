@@ -2,7 +2,7 @@
 name	hash	note
 t_play_combat_walk::begin_move()	1a3fd1e60e02	equal to 2002: the offset has a name; before: not explained: 3 bytes more in 2002 between * and get_position in the last line (on_idle has the same)
 t_play_combat_walk::calculate_threshold(t_combat_actor_action_id)	a97e101f3894	equal to 2002; equal to 2002; the assert stood behind line 127 there (+3)
-t_play_combat_walk::end_move()	5cb93a7f5da8	equal to 2002
+t_play_combat_walk::end_move()	60504ab63378	equal to 2002
 t_play_combat_walk::enter_tower()	d4a5b1f47e42	equal to 2002
 t_play_combat_walk::on_idle()	449beba584a2	equal to 2002: the offset has a name; before: not explained: 3 bytes more in 2002 between * and get_position (begin_move has the same); the rest is equal
 t_play_combat_walk::t_play_combat_walk(t_combat_creature &, const t_combat_path &, t_handler_1<t_combat_creature &>)	126c0d9a843a	equal to 2002: the shifted point goes to move_object without a local; before: not explained: 15 bytes between remove_from_tower and <<= in 2002, 22 here; the shift of the point itself (without the copy) has 10

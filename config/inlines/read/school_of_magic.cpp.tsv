@@ -8,7 +8,6 @@ t_school_of_magic::place(t_adventure_map &, const t_adv_map_point &)	af108a2de34
 t_school_of_magic::read(std::streambuf &, const t_qualified_adv_object_type &, int)	c022ccdd6d8b	read beside 2002, nothing lost
 t_school_of_magic::read_from_map(std::streambuf &, t_progress_handler *)	06cf3a83df8a	equal to 2002 in size and calls, with else
 t_school_of_magic::right_click(const t_mouse_event &, t_adventure_frame *)	805d1615681b	read beside 2002, nothing lost
-t_school_of_magic::select_heroes_dialog(const std::vector<t_hero *> &, t_adventure_frame *, t_army *)	76c1f7dfc298	+4 is the t_window* that init_dialog had in 2002 (by its name there) and no longer has; every other distance is equal; before: not in 2002 with these parameters
 t_school_of_magic::sum_available_skill_values(const t_creature_array &) const	a6ee4d9a6dd1	read beside 2002, nothing lost
 t_school_of_magic::t_school_of_magic(const std::string &)	6093bf966a35	read beside 2002, nothing lost
 t_school_of_magic::visit(t_hero *)	b4f911769096	read beside 2002, nothing lost
@@ -16,3 +15,4 @@ t_school_of_magic::write(std::streambuf &) const	6f77b973b83e	read beside 2002, 
 t_school_of_war::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	c42564b8fc75	read beside 2002, nothing lost
 t_school_of_war::get_default_available_skill_set()	e10977bdd4f4	read beside 2002, nothing lost
 t_school_of_war::t_school_of_war(const std::string &)	b4f911769096	read beside 2002, nothing lost
+t_school_of_magic::select_heroes_dialog(const std::vector<t_hero *> &, t_adventure_frame *, t_army *)	e8792c8be9a3	+4 is the t_window* that init_dialog had in 2002 (by its name there) and no longer has; every other distance is equal; before: not in 2002 with these parameters

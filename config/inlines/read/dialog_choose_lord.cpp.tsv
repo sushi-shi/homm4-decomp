@@ -2,11 +2,11 @@
 name	hash	note
 -::t_nobility_sorting_predicate::operator()(t_hero *, t_hero *)	deffb01eb05d	equal to 2002
 -::t_nobility_sorting_predicate::t_nobility_sorting_predicate(t_abstract_town *)	81f6abdd5e46	equal to 2002
-t_dialog_choose_lord::cancel_clicked(t_button *)	313bb20a90ea	equal to 2002
+t_dialog_choose_lord::cancel_clicked(t_button *)	146806225c3a	equal to 2002
 t_dialog_choose_lord::close_dialog()	d4548d47c5c8	Complete's own, not in 2002: of the frame's listener
 t_dialog_choose_lord::hero_clicked(t_button *, int)	d2e4c1d3f3cf	put in: old_hero and old_index; equal to 2002
-t_dialog_choose_lord::ok_clicked(t_button *)	c69626393fb1	-4: ok_dialog has one parameter more in Complete; the rest equal
+t_dialog_choose_lord::ok_clicked(t_button *)	c8807320ed69	-4: ok_dialog has one parameter more in Complete; the rest equal
 t_dialog_choose_lord::scrollbar_change(t_scrollbar *, int)	c509efe6c353	equal to 2002
 t_dialog_choose_lord::update_all_displays()	6c398c3aaee6	equal to 2002
-t_dialog_choose_lord::update_display(int)	1dc0dda9f0d0	put in: two asserts of the row's number (words ours); equal to 2002
-t_dialog_choose_lord::t_dialog_choose_lord(const std::vector<t_hero *> &, t_abstract_town *, t_town_window *)	88f570be8c91	accounted for: the predicate is a local made from the parameter, as in 2002; the listener is Complete's (-30, -16, 2 calls); all else is 3 bytes for a local on the other side of 0x80 (text_window, button, town_rect near there, portrait_rect far) and the register after it; before: 2002 has it with a parent of another type: all calls agree but for the listener; other distances are places of locals (their names in 2002 are unknown)
+t_dialog_choose_lord::update_display(int)	712d03f55cab	put in: two asserts of the row's number (words ours); equal to 2002
+t_dialog_choose_lord::t_dialog_choose_lord(const std::vector<t_hero *> &, t_abstract_town *, t_town_window *)	e8af7e7a9712	accounted for: the predicate is a local made from the parameter, as in 2002; the listener is Complete's (-30, -16, 2 calls); all else is 3 bytes for a local on the other side of 0x80 (text_window, button, town_rect near there, portrait_rect far) and the register after it; before: 2002 has it with a parent of another type: all calls agree but for the listener; other distances are places of locals (their names in 2002 are unknown)

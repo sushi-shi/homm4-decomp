@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-t_dialog_save_game::finish()	c4568a190a5a	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_dialog_save_game::finish()	344ea03efe98	read whole; the calls lie where 2002 has them, nothing of the database fits
 t_dialog_save_game::get_file_name() const	0fdd07faf212	read whole; the calls lie where 2002 has them, nothing of the database fits
 t_dialog_save_game::name_change(t_text_edit_window *)	62d957bfbb0f	read whole; the calls lie where 2002 has them, nothing of the database fits
 t_dialog_save_game::name_finished(t_text_edit_window *)	d52b00dd4ad7	read whole; the calls lie where 2002 has them, nothing of the database fits

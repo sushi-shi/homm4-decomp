@@ -3,14 +3,14 @@ name	hash	note
 get_saved_game_version()	1d63deeac654	Complete's own, not in 2002; read, nothing written out
 operator<(const t_file_dialog_data &, const t_file_dialog_data &)	d039db1f683a	equal to 2002
 read(std::streambuf &, t_saved_game_header &, t_progress_handler *)	633c43638c3b	same calls as 2002 up to its save version; the fields behind are Complete's
-t_dialog_file::cancel_click(t_button *)	313bb20a90ea	equal to 2002
+t_dialog_file::cancel_click(t_button *)	146806225c3a	equal to 2002
 t_dialog_file::create_buttons(t_window *, t_screen_point)	7b5983b8394e	same as 2002 but for the help texts, which are Complete's; the rest is a bigger frame
-t_dialog_file::create_title(const std::string &)	247b45c5ddd8	equal to 2002
+t_dialog_file::create_title(const std::string &)	8401cee9b439	equal to 2002
 t_dialog_file::double_click(t_button *, int)	2acaab34df2c	equal to 2002
 t_dialog_file::file_scroll(t_scrollbar *, int)	ed3d7fb8853f	equal to 2002
 t_dialog_file::file_selected(t_button *, int)	8378cec3717e	equal to 2002
 t_dialog_file::read_directory(const std::string &)	34b3582ce8f2	2002 is 2 shorter: ok_dialog has one parameter more in Complete
-t_dialog_file::t_dialog_file(t_cached_ptr<t_bitmap_group>, t_window *)	6f663ac307c8	equal to 2002
+t_dialog_file::t_dialog_file(t_cached_ptr<t_bitmap_group>, t_window *)	e1e70944ede8	equal to 2002
 t_directory_changer::t_directory_changer(const char *, bool *)	91e7d78e96fb	same calls and distances as 2002
 t_directory_changer::~t_directory_changer()	5e6416d20f18	equal to 2002
 write(std::streambuf &, const t_saved_game_header &)	611210928f91	accounted for: the same calls as 2002 up to its save version. The 13 bytes in front of the first call: 2002 has eight temporaries and no color, and a frame of 32 bytes is filled by eight single moves (3 + 5 + 8 * 3), ours by rep stosd; -3 is header.size below 0x80 of the older header. The fields behind are Complete's

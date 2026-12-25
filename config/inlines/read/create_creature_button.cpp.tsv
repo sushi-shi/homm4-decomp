@@ -1,3 +1,3 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-create_creature_button(t_button *, t_bitmap_group *, t_cached_ptr<t_bitmap_layer>, const std::string &, bool, std::list<t_counted_ptr<t_bitmap_layer_cache_window> > *)	e17218b9adfb	equal to 2002
+create_creature_button(t_button *, t_bitmap_group *, t_cached_ptr<t_bitmap_layer>, const std::string &, bool, std::list<t_counted_ptr<t_bitmap_layer_cache_window> > *)	65c076eade33	equal to 2002

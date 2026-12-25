@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-t_split_creatures_dialog::add_text(const std::string &, const std::string &)	a1a360d57ee9	read beside 2002, nothing lost
-t_split_creatures_dialog::close_dialog()	95c59307de5f	read beside 2002, nothing lost
+t_split_creatures_dialog::add_text(const std::string &, const std::string &)	f8f732b4b22a	read beside 2002, nothing lost
+t_split_creatures_dialog::close_dialog()	63a0f343cb95	read beside 2002, nothing lost
 t_split_creatures_dialog::slider_change(t_scrollbar *, int)	307fa9e3ba4e	read beside 2002, nothing lost
-t_split_creatures_dialog::t_split_creatures_dialog(t_creature_type, int, int, t_adventure_frame *, int, int)	3135572d1442	2002 hands the parent window, not the frame: the listener and the interruption are Complete's (1 call); it writes the title with format_string(...) directly into add_text, as July 2002 does, US 2.2 already with replace_keywords and a local text: with that all 155 bytes and 6 calls
+t_split_creatures_dialog::t_split_creatures_dialog(t_creature_type, int, int, t_adventure_frame *, int, int)	f877c1d0836e	2002 hands the parent window, not the frame: the listener and the interruption are Complete's (1 call); it writes the title with format_string(...) directly into add_text, as July 2002 does, US 2.2 already with replace_keywords and a local text: with that all 155 bytes and 6 calls

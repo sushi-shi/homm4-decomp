@@ -822,10 +822,8 @@ void t_main_menu::new_game_clicked(t_button* button)
 	button = m_new_game_button;
 	menu->add_item(k_text_scenario, bound_handler(*this, &t_main_menu::start_scenario), "");
 	if (get_installed_expansion() == 0)
-	{
 		menu->add_item(k_text_campaign, add_argument(bound_handler(*this, &t_main_menu::start_campaign), k_original_game),
 		               "");
-	}
 	else
 	{
 		for (int i = get_installed_expansion(); i >= 0; i--)
@@ -833,10 +831,8 @@ void t_main_menu::new_game_clicked(t_button* button)
 			t_expansion_version version = static_cast<t_expansion_version>(i);
 
 			if (are_campaigns_available(version))
-			{
 				menu->add_item(k_text_new_campaigns[i],
 				               add_argument(bound_handler(*this, &t_main_menu::start_campaign), version), "");
-			}
 		}
 	}
 	menu->add_item(k_text_tutorial, bound_handler(*this, &t_main_menu::start_tutorial), "");
@@ -1692,15 +1688,11 @@ void t_main_menu::options_clicked(t_button* button)
 	int expansion = get_installed_expansion();
 
 	if (expansion >= k_gathering_storm && cinematic_exists(k_intro_names[k_gathering_storm]))
-	{
 		menu->add_item(k_text_replay_storm_intro,
 		               add_argument(bound_handler(*this, &t_main_menu::replay_intro_clicked), k_gathering_storm), "");
-	}
 	if (expansion >= k_winds_of_war && cinematic_exists(k_intro_names[k_winds_of_war]))
-	{
 		menu->add_item(k_text_replay_x2_intro,
 		               add_argument(bound_handler(*this, &t_main_menu::replay_intro_clicked), k_winds_of_war), "");
-	}
 	menu->add_item(k_text_credits_item, bound_handler(*this, &t_main_menu::credits_clicked), "");
 
 	t_screen_rect rect = to_client(button->get_screen_rect());
@@ -1825,10 +1817,8 @@ bool t_main_menu::net_async_connected(long result)
 		if (result == 0)
 			m_message_dialog->close_click_result(0, k_result_connected);
 		else
-		{
 			m_message_dialog->close_click_result(
 				0, result == DPNERR_INVALIDPASSWORD ? k_result_invalid_password : k_result_failed);
-		}
 	}
 	return true;
 }

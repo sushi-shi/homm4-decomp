@@ -108,10 +108,8 @@ t_combat_actor_display::t_combat_actor_display(t_cached_ptr<t_combat_actor_model
 	m_window = window;
 	set_current_direction(k_direction_southwest);
 	if (has_action(k_combat_actor_action_base_frame))
-	{
 		m_sequences[k_combat_actor_action_base_frame]
 			= get_cache(k_combat_actor_action_base_frame, get_current_direction()).get(0);
-	}
 	set_action(k_combat_actor_action_wait);
 }
 

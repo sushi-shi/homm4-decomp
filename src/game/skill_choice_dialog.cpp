@@ -156,19 +156,19 @@ t_skill_choice_dialog::t_skill_choice_dialog(t_hero& hero, t_window* parent, t_a
 	frame_offset = -m_bitmaps->find("frame_1_of_3")->get_rect().top_left();
 	text_rect = m_bitmaps->find("skill_text")->get_rect() + frame_offset;
 	m_skill_frames = k_skill_frames.get();
-	for (i = 0; i < m_choices.size(); i++)
+	for (int index = 0; index < m_choices.size(); index++)
 	{
-		name = format_string("frame_%i_of_%i", i + 1, m_choices.size());
+		name = format_string("frame_%i_of_%i", index + 1, m_choices.size());
 		rect = m_bitmaps->find(name)->get_rect() + offset;
 		window = new t_bitmap_layer_window(layer, rect.top_left() + frame_offset, background, true);
 		text_window = new t_text_window(get_font(text_rect.height() / 2), text_rect + rect.top_left(), background,
-		                                get_name(m_choices[i]), t_pixel_24(0, 0, 0), false, false);
+		                                get_name(m_choices[index]), t_pixel_24(0, 0, 0), false, false);
 		text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 		text_window->set_center_horizontal(true);
 		text_window->set_center_vertical(true);
 		button = new t_toggle_button(rect.top_left(), background, true);
-		create_skill_button(button, m_choices[i], m_skill_frames, false);
-		handler = add_2nd_argument(bound_handler(*this, &t_skill_choice_dialog::choose_skill), i);
+		create_skill_button(button, m_choices[index], m_skill_frames, false);
+		handler = add_2nd_argument(bound_handler(*this, &t_skill_choice_dialog::choose_skill), index);
 		button->set_click_handler(handler);
 		m_buttons.add(button);
 	}

@@ -84,7 +84,12 @@ public:
 		m_cache = other.get_cache();
 		add_reference(get_cache());
 	}
-	t_cached_ptr(t_cached_ptr const& other);
+	t_cached_ptr(t_cached_ptr const& other)
+	{
+		m_data = other.get();
+		m_cache = other.get_cache();
+		add_reference(get_cache());
+	}
 	~t_cached_ptr();
 
 	t_cached_ptr& operator=(t_cached_ptr const& other);
@@ -111,14 +116,6 @@ t_cached_ptr<t_type>::t_cached_ptr()
 {
 	m_cache = 0;
 	m_data = 0;
-}
-
-template <class t_type>
-t_cached_ptr<t_type>::t_cached_ptr(t_cached_ptr const& other)
-{
-	m_data = other.get();
-	m_cache = other.get_cache();
-	add_reference(get_cache());
 }
 
 template <class t_type>

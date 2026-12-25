@@ -53,9 +53,7 @@ t_adv_abandoned_mine::t_adv_abandoned_mine(std::string const& model_name)
 	int i;
 
 	for (i = 0; i < k_garrison_scriptable_event_count; i++)
-	{
 		m_built_in_events[i] = t_counted_ptr<t_ownable_built_in_event>(new t_ownable_built_in_event);
-	}
 }
 
 VA(0x00423ad0, 0x6d7)

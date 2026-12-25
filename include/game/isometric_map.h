@@ -316,14 +316,11 @@ class t_isometric_vertex_map : public t_basic_isometric_map<t_isometric_vertex_m
 public:
 	t_isometric_vertex_map(int size, int levels, int tile_height, t_type const& value);
 	t_isometric_vertex_map(int size, int tile_height, t_screen_point const& view_size, t_type const& value);
-	t_isometric_vertex_map();
+	t_isometric_vertex_map()
+	{
+	}
 	t_isometric_vertex_map(t_screen_point const& view_size, int tile_height, t_type const& value);
 };
-
-template <class t_type>
-t_isometric_vertex_map<t_type>::t_isometric_vertex_map()
-{
-}
 
 template <class t_type>
 t_isometric_vertex_map<t_type>::t_isometric_vertex_map(int size, int levels, int tile_height, t_type const& value)

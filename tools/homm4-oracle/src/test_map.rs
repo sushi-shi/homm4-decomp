@@ -55,6 +55,8 @@ type Done = Result<(), Full>;
 enum Part {
     /// To be played alone.
     Alone,
+    /// The same with eight armies of red, the most that a player can have.
+    EightArmies,
     /// The first map of a campaign: red wins on the first day.
     First,
     /// The second one: the best hero of the map before comes instead of the one who summons.
@@ -64,6 +66,11 @@ enum Part {
 /// The file with the map alone.
 pub fn alone() -> Result<Vec<u8>, Failure> {
     file(&[Part::Alone])
+}
+
+/// The file with the map in which red has eight armies.
+pub fn eight_armies() -> Result<Vec<u8>, Failure> {
+    file(&[Part::EightArmies])
 }
 
 /// The file with a campaign of two maps.
@@ -149,6 +156,7 @@ fn header(writer: &mut Writer<'_>, part: Part) -> Done {
     writer.put(&[BLUE, 0, 0, 0, 1 << number(words::TOWN_KINDS, "chaos")])?;
     writer.string16(match part {
         Part::Alone => b"A A Test",
+        Part::EightArmies => b"A A Eight Armies",
         Part::First => b"Test 1",
         Part::Second => b"Test 2",
     })?;
@@ -185,7 +193,11 @@ fn events(writer: &mut Writer<'_>, part: Part) -> Done {
 }
 
 fn objects(writer: &mut Writer<'_>, part: Part) -> Done {
-    writer.count32(if part == Part::Second { 14 } else { 13 })?;
+    writer.count32(match part {
+        Part::Alone | Part::First => 13,
+        Part::EightArmies => 18,
+        Part::Second => 14,
+    })?;
 
     let built = ["village hall", "town hall", "fort", "caravan", "tavern", "dwelling 1", "dwelling 2"];
     let garrison = [("squire", 10), ("crossbowman", 10)];
@@ -234,6 +246,12 @@ fn objects(writer: &mut Writer<'_>, part: Part) -> Done {
     }
     army(writer, 38, 41, RED, Place::Land, &[], &[("wolf", 20)])?;
     army(writer, 50, 44, RED, Place::Ship, &[], &[("pikeman", 40), ("crossbowman", 40), ("monk", 10)])?;
+    if part == Part::EightArmies {
+        // Five more than the three of the other maps, on both sides of a free way.
+        for (row, column) in [(39, 28), (41, 28), (43, 28), (39, 30), (41, 30)] {
+            army(writer, row, column, RED, Place::Land, &[], &[("peasant", 1)])?;
+        }
+    }
     army(writer, 46, 48, NOBODY, Place::Sea, &[], &[("mermaid", 25)])?;
     army(writer, 38, 34, NOBODY, Place::Land, &[], &[("peasant", 50), ("halfling", 20)])?;
 

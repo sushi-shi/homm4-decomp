@@ -1,6 +1,6 @@
 # A map for tests
 
-`homm4-oracle test-map FILE.h4c` writes a small map, and with `--campaign` a campaign of two maps. Both are ours: the code
+`homm4-oracle test-map FILE.h4c` writes a small map, and with `--campaign` a campaign of two maps. They are ours: the code
 in `tools/homm4-oracle/src/test_map.rs` describes everything in them, and they hold nothing of the game's data but the
 names of a few pictures. So the files are not in the repository; the command makes them in a moment.
 
@@ -8,6 +8,7 @@ names of a few pictures. So the files are not in the repository; the command mak
 cd tools
 target/release/homm4-oracle test-map "MAPS/A A Test.h4c"
 target/release/homm4-oracle test-map --campaign "MAPS/A A Test Campaign.h4c"
+target/release/homm4-oracle test-map --eight-armies "MAPS/A A Eight Armies.h4c"
 ```
 
 MAPS is the folder `Maps` of an installed game. The names of the maps begin so that they are the first ones in the lists.
@@ -33,6 +34,9 @@ A cell is 64 pixels wide and 32 high. Places are given in pixels from the middle
 | Second town of blue, to the right | entered at 704, 16 and 736, 32 | Without it blue would be out of the game with its first town |
 
 On the first day red gets 200,000 gold and 100 of every other material. Red sees everything above the ground.
+
+With `--eight-armies` red has five more armies, of one peasant each, to the left of the sand. Eight is the most that a player
+can have, so a town cannot make another one for creatures that leave its garrison.
 
 In the first map of the campaign a script lets red win on the first day. In the second one the best hero of the map before
 comes instead of Summoner, at 64, -80.

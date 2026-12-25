@@ -31,9 +31,12 @@ namespace
 	int const k_eye_range = 9;
 	int const k_tower_range = 24;
 
-	t_object_registration<t_cartographer> k_cartographer_registration(k_adv_object_cartographer);
-	t_object_registration<t_magi_hut>     k_magi_hut_registration(k_adv_object_hut_of_the_magi);
-	t_object_registration<t_tower>        k_tower_registration(k_adv_object_tower);
+	DATA(0x00ac3c24)
+	t_object_registration<t_cartographer> const k_cartographer_registration(k_adv_object_cartographer);
+	DATA(0x00ac3c20)
+	t_object_registration<t_magi_hut> const k_magi_hut_registration(k_adv_object_hut_of_the_magi);
+	DATA(0x00ac3c1c)
+	t_object_registration<t_tower> const k_tower_registration(k_adv_object_tower);
 
 	t_external_string const k_first_visit_text("first_visit.shroud_removers");
 	t_external_string const k_revisit_text("re_visit.shroud_removers");

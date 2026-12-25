@@ -4,5 +4,5 @@ name	hash	note
 calculate_scores(const t_adventure_map &, int, t_final_scores &)	2e5e849d7662	equal to 2002
 get_artifact_value(const t_artifact &, t_map_size)	8c7e650f4cba	equal to 2002
 get_rank_creature(int, int)	8d5d8d0efbac	Complete's: 2002 has another body with three calls and no sorted list
-tally_army(const t_creature_array &, t_player &, t_map_size, t_final_scores &)	b1aeffe37605	equal to 2002
+tally_army(const t_creature_array &, t_player &, t_map_size, t_final_scores &)	872c37af05a6	equal to 2002
 tally_player_armies(t_player &, t_final_scores &, t_map_size)	69c85f6f5dbc	equal to 2002

@@ -1,13 +1,12 @@
 """homm4.cleanliness.scan - what clang sees in the game's sources, for `homm4 debt`.
 
-    src/game/*.cpp  include/game/*.h  --libclang-->  build/debt/UNIT.json   sites: kind, detail, file, line, text
+    src/game/*.cpp  include/game/*.h  --libclang-->  build/shared/debt/     sites: kind, detail, file, line, text
                                                                             declarations: what `debt` compares between files
 
 A header is read with the first unit that includes it. A unit is read again when one of its files or this one changes.
 """
 from __future__ import annotations
 
-import hashlib
 import json
 import re
 from collections import defaultdict
@@ -21,10 +20,9 @@ from clang.cindex import CursorKind as K
 from clang.cindex import TypeKind as T
 
 from homm4.compile import cc
-from homm4.core import clang, cpp_tokens
+from homm4.core import clang, cpp_tokens, shared
 from homm4.core.project import ROOT, sources
 
-CACHE = ROOT / "build/debt"
 JOBS = 6
 FOLDERS = (ROOT / "src/game", ROOT / "include/game")
 #: A name that says only where the thing lies, or that nobody knows it.
@@ -538,7 +536,8 @@ class Scan:
     def scope(cursor) -> str:
         names, parent = [cursor.spelling], cursor.semantic_parent
         while parent and parent.kind != K.TRANSLATION_UNIT:
-            names.append(parent.spelling if parent.kind != K.NAMESPACE or not parent.is_anonymous() else "-")
+            if parent.kind == K.NAMESPACE or not parent.is_anonymous():     # the members of a union without a name are those of its class
+                names.append(parent.spelling if not parent.is_anonymous() else "-")
             parent = parent.semantic_parent
         return "::".join(reversed(names))
 
@@ -573,11 +572,18 @@ class Scan:
         if cursor.storage_class == cindex.StorageClass.REGISTER:
             self.site(DEVICE, "register", cursor)
 
-    field_decl = parm_decl = storage
+    parm_decl = storage
+
+    def field_decl(self, cursor, above):
+        self.storage(cursor, above)
+        if cursor.spelling:
+            self.record("member", self.scope(cursor), "", cursor)
 
     def var_decl(self, cursor, above):
         self.storage(cursor, above)
         inside = any(parent.kind == K.COMPOUND_STMT for parent in above)
+        if not inside and cursor.storage_class != cindex.StorageClass.EXTERN:
+            self.record("variable", self.scope(cursor), "", cursor)
         if inside and cursor.spelling and above[-1].kind != K.CXX_CATCH_STMT and cursor.storage_class not in (cindex.StorageClass.STATIC, cindex.StorageClass.EXTERN):
             owner = next(parent for parent in above if parent.kind == K.COMPOUND_STMT)
             self.locals[cursor.hash] = (cursor, owner, [], [])
@@ -595,28 +601,33 @@ class Scan:
             self.record("constant", self.scope(cursor), text[text.find(cursor.spelling) + len(cursor.spelling):].strip(), cursor)
 
 
-def key(unit: str) -> str:
+@cache
+def programs(*files: str) -> list[bytes]:
+    """What the facts of every unit depend on. The caller names its own files."""
+    return [*(Path(file).read_bytes() for file in (*files, __file__, cpp_tokens.__file__)), *clang.surroundings()]
+
+
+def key(unit: str, *files: str) -> str:
     """Everything that the facts of a unit come from."""
-    parts = [Path(__file__).read_bytes(), Path(clang.__file__).read_bytes(), "\n".join(map(str, owners()[unit])).encode()]
-    parts += [texts()[path].encode("latin-1") for path in (units()[unit], *closure(units()[unit]))]
-    return hashlib.sha256(b"\0".join(parts)).hexdigest()
+    reached = (units()[unit], *closure(units()[unit]))
+    names = [" ".join(str(path.relative_to(ROOT)) for path in paths).encode() for paths in (owners()[unit], reached)]
+    return shared.digest([*programs(*files), *names, *(texts()[path].encode("latin-1") for path in reached)])
 
 
 def read(unit: str) -> dict:
-    path, now = CACHE / f"{unit}.json", key(unit)
-    if path.is_file() and (old := json.loads(path.read_text()))["key"] == now:
-        return old
+    return shared.kept("debt", unit, key(unit), lambda: facts(unit))
+
+
+def facts(unit: str) -> dict:
     scan = Scan(unit)
     errors = [f"{Path(d.location.file.name).name if d.location.file else '-'}:{d.location.line}: {d.spelling}"
               for d in scan.unit.diagnostics if d.severity >= cindex.Diagnostic.Error]
-    found = {"key": now, "sites": list(scan.sites.values()), "records": scan.records, "errors": errors}
-    CACHE.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(found))
-    return found
+    return {"sites": list(scan.sites.values()), "records": scan.records, "errors": errors}
 
 
 def every(names: list[str]) -> dict[str, dict]:
     clang.mirror()
+    shared.folder("debt")               # asked once, and not by every process
     with ProcessPoolExecutor(JOBS) as pool:
         return dict(zip(names, pool.map(read, names, chunksize=4)))
 

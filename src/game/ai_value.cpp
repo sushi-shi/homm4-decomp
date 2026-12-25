@@ -579,7 +579,7 @@ float ai_value_of_seamanship_increase(t_hero const* hero, t_skill_mastery master
 
 float ai_value_of_stealth_increase(t_hero const* hero, t_skill_mastery mastery, t_creature_array const* army)
 {
-	return k_stealth_values[mastery] + k_stealth_values[mastery] * army->get_map()->get_day() / 7;
+	return k_stealth_values[mastery] + k_stealth_values[mastery] * army->get_map()->get_day() / k_days_in_week;
 }
 
 float ai_value_of_estates_increase(t_hero const* hero, t_skill_mastery mastery, t_creature_array const* army)
@@ -933,7 +933,7 @@ float ai_summed_primary_skill_value(float cost, bool might, t_creature_array con
 float ai_get_slayer_value_multiplier(int day)
 {
 	float result = 0.1f;
-	int   week = day / 7;
+	int   week = day / k_days_in_week;
 
 	if (week > 2)
 	{

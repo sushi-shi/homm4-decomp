@@ -10,6 +10,7 @@
 #include "battlefield_size.h"
 #include "combat_creature.h"
 #include "combat_footprint.h"
+#include "elements_of.h"
 #include "enum_operators.h"
 #include "hero.h"
 #include "terrain.h"
@@ -44,7 +45,7 @@ static int get_terrain_bit(t_terrain_type terrain)
 		t_terrain_type type;
 
 		memset(bits, 0, sizeof(bits));
-		for (i = 0; i < sizeof(k_bits) / sizeof(k_bits[0]); i++)
+		for (i = 0; i < ELEMENTS_OF(k_bits); i++)
 			bits[k_bits[i].terrain] = k_bits[i].bit;
 		for (type = k_terrain_river; type < k_terrain_count; enum_incr(type))
 			bits[type] = bits[get_basic_terrain(type)];
@@ -75,7 +76,7 @@ static int get_brush_terrain_bit(t_terrain_type terrain)
 		t_terrain_type type;
 
 		memset(bits, 0, sizeof(bits));
-		for (i = 0; i < sizeof(k_brush_bits) / sizeof(k_brush_bits[0]); i++)
+		for (i = 0; i < ELEMENTS_OF(k_brush_bits); i++)
 			bits[k_brush_bits[i].terrain] = k_brush_bits[i].bit;
 		for (type = k_terrain_river; type < k_terrain_count; enum_incr(type))
 			bits[type] = bits[get_basic_terrain(type)];

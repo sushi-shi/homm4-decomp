@@ -886,18 +886,17 @@ void t_adventure_ai::reinforce_threatened_town(t_counted_ptr<t_town> town)
 				t_creature_traits const& traits = get_traits(creature);
 				t_material_array         cost = traits.cost;
 
-				if (town->can_add(creature))
-				{
-					cost[k_gold] = (cost[k_gold] * (100 - discount) + 50) / 100;
+				if (!town->can_add(creature))
+					continue;
+				cost[k_gold] = (cost[k_gold] * (100 - discount) + 50) / 100;
 
-					int count = m_player->get_funds() / cost;
+				int count = m_player->get_funds() / cost;
 
-					if (count > population)
-						count = population;
-					town->hire_creatures(creature, count, cost[k_gold]);
-					if (survives_combat_series(&town->get_garrison(), &threats, value_drop))
-						break;
-				}
+				if (count > population)
+					count = population;
+				town->hire_creatures(creature, count, cost[k_gold]);
+				if (survives_combat_series(&town->get_garrison(), &threats, value_drop))
+					break;
 			}
 		}
 	}
@@ -3688,51 +3687,51 @@ void get_town_production_options(t_town const* town, std::vector<t_production_op
 		bool has_building = town->has(building);
 		bool must_build = can_build && !has_building && town->can_build(building) && town->is_enabled(building);
 
-		if (!must_build && (!use_dwellings || !has_building))
-			continue;
-
-		t_building_traits const& traits = get_traits(town->get_type(), building);
-		t_creature_type          type = traits.creature;
-		t_creature_traits const& creature = get_traits(type);
-		t_material_array const&  cost = creature.cost;
-		int                      count;
-
-		if (!has_building)
-			count = (creature.growth + 1) / 2;
-		else
+		if (must_build || use_dwellings && has_building)
 		{
-			count = town->get_population(building - k_building_dwelling_1);
-			if (count == 0)
-				continue;
-		}
+			t_building_traits const& traits = get_traits(town->get_type(), building);
+			t_creature_type          type = traits.creature;
+			t_creature_traits const& creature = get_traits(type);
+			t_material_array const&  cost = creature.cost;
+			int                      count;
 
-		std::vector<t_production_option>::iterator iter =
-			std::find_if(options.begin(), options.end(), t_find_production_type(type));
-
-		if (iter == options.end())
-		{
-			t_production_option option;
-
-			option.type = type;
-			option.count = count;
-			option.hero = 0;
-			option.value = creature.experience;
-			option.total_value = option.value * count;
-			option.cost = cost;
-			option.cost[k_gold] = ((100 - discount) * option.cost[k_gold] + 50) / 100;
-			if (must_build)
-				option.building_cost = &traits.cost;
+			if (!has_building)
+				count = (creature.growth + 1) / 2;
 			else
-				option.building_cost = 0;
-			option.building = building;
-			options.push_back(option);
-		}
-		else
-		{
-			t_production_option& option = *iter;
+			{
+				count = town->get_population(building - k_building_dwelling_1);
+				if (count == 0)
+					continue;
+			}
 
-			option.count += count;
-			option.total_value += option.value * count;
+			std::vector<t_production_option>::iterator iter =
+				std::find_if(options.begin(), options.end(), t_find_production_type(type));
+
+			if (iter == options.end())
+			{
+				t_production_option option;
+
+				option.type = type;
+				option.count = count;
+				option.hero = 0;
+				option.value = creature.experience;
+				option.total_value = option.value * count;
+				option.cost = cost;
+				option.cost[k_gold] = ((100 - discount) * option.cost[k_gold] + 50) / 100;
+				if (must_build)
+					option.building_cost = &traits.cost;
+				else
+					option.building_cost = 0;
+				option.building = building;
+				options.push_back(option);
+			}
+			else
+			{
+				t_production_option& option = *iter;
+
+				option.count += count;
+				option.total_value += option.value * count;
+			}
 		}
 	}
 }
@@ -3753,23 +3752,24 @@ void get_production_options(t_player* player, std::vector<t_production_option>& 
 
 		get_town_production_options(town, options, scanner.get_discount(), true, false);
 	}
-	if (options.empty() || count == 0)
-		return;
-	std::sort(options.begin(), options.end(), t_production_value_order());
-
-	int                                        i = 0;
-	std::vector<t_production_option>::iterator option = options.begin();
-	std::vector<t_production_option>::iterator last = options.end();
-
-	while (option != last)
+	if (!options.empty() && count != 0)
 	{
-		i++;
-		if (i > count)
+		std::sort(options.begin(), options.end(), t_production_value_order());
+
+		int                                        i = 0;
+		std::vector<t_production_option>::iterator option = options.begin();
+		std::vector<t_production_option>::iterator last = options.end();
+
+		while (option != last)
 		{
-			options.erase(option, options.end());
-			break;
+			i++;
+			if (i > count)
+			{
+				options.erase(option, options.end());
+				break;
+			}
+			option++;
 		}
-		option++;
 	}
 }
 
@@ -3927,7 +3927,7 @@ void t_creature_purchaser::calculate_tavern_options(t_town const& town)
 	if (m_army->get_hero_count() != 0)
 		return;
 
-	int max_hero_count = (town.get_map()->get_day() + 1) / 7 + 2;
+	int max_hero_count = (town.get_map()->get_day() + 1) / k_days_in_week + 2;
 
 	if (max_hero_count > 4)
 		max_hero_count = 4;
@@ -4023,7 +4023,7 @@ void t_creature_purchaser::apply_charges(t_town& town)
 
 	if (m_hero != 0)
 	{
-		town.set_tavern_delay(7);
+		town.set_tavern_delay(k_days_in_week);
 		map->record_hero_usage(m_hero->get_biography_id(), m_hero->get_portrait_id());
 	}
 	if (m_building != k_building_none)
@@ -4356,16 +4356,16 @@ bool survives_combat_series(t_creature_array* army, std::list<t_creature_array*>
 
 	while (iter != end)
 	{
-		t_creature_array* enemy = *iter++;
+		t_creature_array* enemy_army = *iter++;
 
-		armies[1] = enemy;
+		armies[1] = enemy_army;
 
 		t_combat_escape_data escape_data;
 
 		escape_data.find_towns(armies[0]->get_map(), armies, armies[1]->get_position(), 0, 0);
 
-		t_simulated_combat combat(*copy, copy->get_owner(), magic_dampener, *enemy, enemy->get_owner(),
-		                          enemy->get_magic_dampener_bonus(), *army->get_map(), enemy->get_position(), 0, escape_data);
+		t_simulated_combat combat(*copy, copy->get_owner(), magic_dampener, *enemy_army, enemy_army->get_owner(),
+		                          enemy_army->get_magic_dampener_bonus(), *army->get_map(), enemy_army->get_position(), 0, escape_data);
 
 		combat.run();
 		combat.update_attacking_force();

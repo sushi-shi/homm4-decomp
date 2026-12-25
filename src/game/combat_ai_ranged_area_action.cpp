@@ -43,9 +43,12 @@ VA(0x005e7180, 0x78)
 void t_combat_ai_ranged_area_action::perform_action()
 {
 	t_battlefield&                      battlefield = m_battlefield;
-	t_map_point_2d_list const&          points = m_target->get_point_list();
 	t_map_point_2d                      point;
 	int                                 count = 0;
+	t_map_point_2d_list const&          points = m_target->get_point_list();
+
+	assert(!points.empty());
+
 	t_map_point_2d_list::const_iterator iter;
 
 	for (iter = points.begin(); iter != points.end(); iter++)

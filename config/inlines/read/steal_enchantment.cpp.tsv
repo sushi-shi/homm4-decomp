@@ -8,5 +8,5 @@ name	hash	note
 t_steal_enchantment::ai_weight(const t_combat_creature &) const	e0d974215032	read beside 2002, nothing lost
 t_steal_enchantment::cast_on(t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>, int, bool)	b6e4807fda69	read beside 2002, nothing lost
 t_steal_enchantment::get_cancel_weight(const t_combat_creature &) const	e0d974215032	read beside 2002, nothing lost
-t_steal_enchantment::steal(t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>, bool, t_combat_action_message &)	6950fefc8838	as in 2002 but for the random numbers by creature and purpose, which are Complete's
+t_steal_enchantment::steal(t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>, bool, t_combat_action_message &)	6950fefc8838	compiled with random(size) in place of the random numbers by creature and purpose, which are Complete's: equal
 t_steal_enchantment::t_steal_enchantment(t_battlefield &, t_spell)	b4f911769096	read beside 2002, nothing lost

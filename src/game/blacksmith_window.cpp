@@ -504,18 +504,17 @@ void t_blacksmith_window::item_clicked_down(t_button* button, t_blacksmith_item_
 VA(0x0059dbc0, 0x311)
 void t_blacksmith_window::buy_click(t_button* button)
 {
+	t_creature_stack* stack = 0;
+	int               i = 0;
+	int               j = 0;
+
 	if (m_total_cost > m_gold)
 		return;
 	if (m_selected_window->get_selected_slot() < 0)
 		return;
-
-	t_creature_stack* stack = get_selected_creature();
-
+	stack = get_selected_creature();
 	if (stack == 0)
 		return;
-
-	int i;
-	int j;
 
 	for (i = 0; i < k_maximum_arms; i++)
 	{

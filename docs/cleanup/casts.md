@@ -28,6 +28,5 @@ homm4 debt --sites "const_cast"
 homm4 debt --sites "C cast"
 ```
 
-On 25 December 2026: 3 needless casts (12 stay), 3 `reinterpret_cast` (18 stay), no open `const_cast` (41 stay), 2 casts in
-the C form (8 stay). The three `reinterpret_cast` are in `network_manager`, which reads the head of a message from an array of
-`char`.
+On 25 December 2026 no place was open. 15 needless casts stay, 21 `reinterpret_cast`, 41 `const_cast` and 8 casts in the C form.
+[Reconstruction debt](../todos/reconstruction_debt.md) has the numbers of the last round.

@@ -1249,7 +1249,7 @@ float t_creature_array::ai_value() const
 		t_creature_stack const& stack = *m_stacks[i];
 		float                   value = stack.ai_value(this);
 
-		if (stack.get_creature() != 0)
+		if (stack.get_const_creature() != 0)
 			value *= modifier;
 		result += value;
 	}
@@ -1265,14 +1265,14 @@ float t_creature_array::ai_value_including_dead() const
 	for (int i = 0; i < k_size; i++)
 	{
 		t_creature_stack const& stack = *m_stacks[i];
-		t_hero const*           hero = stack.get_hero();
+		t_hero const*           hero = stack.get_const_hero();
 		float                   value;
 
 		if (hero == 0)
 			value = stack.ai_value(this);
 		else
 			value = hero->ai_value_including_dead();
-		if (stack.get_creature() != 0)
+		if (stack.get_const_creature() != 0)
 			value *= modifier;
 		result += value;
 	}

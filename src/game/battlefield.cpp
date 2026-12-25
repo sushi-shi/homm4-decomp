@@ -70,6 +70,7 @@
 #include "creature_array.h"
 #include "creature_traits.h"
 #include "dialog_combat_creature.h"
+#include "elements_of.h"
 #include "enum_operators.h"
 #include "external_string.h"
 #include "format_string.h"
@@ -285,7 +286,7 @@ static t_cached_ptr<t_combat_castle> get_castle(t_town_image_level level, t_town
 		std::string name;
 
 		s_is_initialized = true;
-		for (int i = 0; i < k_town_type_count; i++)
+		for (t_town_type i = t_town_type(0); i < k_town_type_count; enum_incr(i))
 		{
 			for (t_town_image_level j = k_town_image_fort; j < k_town_image_level_count; enum_incr(j))
 			{
@@ -2232,7 +2233,7 @@ bool t_battlefield::set_acting(t_combat_creature* creature)
 			m_state = k_combat_state_action;
 		return true;
 	}
-	for (int i = 0; i < sizeof(k_incapacitating_spells) / sizeof(k_incapacitating_spells[0]); i++)
+	for (int i = 0; i < ELEMENTS_OF(k_incapacitating_spells); i++)
 	{
 		if (creature->is_active(k_incapacitating_spells[i]))
 		{
@@ -2995,6 +2996,8 @@ bool t_battlefield::begin_move(t_map_point_2d const& position, t_handler_1<t_com
 	return true;
 }
 
+// The first point of the path that the creature reaches with the movement. The
+// path begins at its end.
 static int get_next_waypoint_index(t_combat_path const& path, int movement)
 {
 	for (int i = 0; i < path.size(); i++)
@@ -3199,7 +3202,7 @@ t_handler_1<t_combat_creature&> t_battlefield::multi_attack(t_combat_creature& c
 	angle.position = creature.get_cell_position();
 	angle.angle = get_angle(creature.get_footprint_center(), target.get_object()->get_footprint_center());
 	if (is_breath)
-		targets = get_multi_attack_targets(creature, target, angle, creature.get_attack_range() + 9, true, false);
+		targets = get_multi_attack_targets(creature, target, angle, creature.get_attack_range() + k_breath_range, true, false);
 	else
 		targets = get_multi_attack_targets(creature, target, angle, false, true);
 	for (position = targets.begin(); position != targets.end(); ++position)
@@ -3236,7 +3239,7 @@ t_combat_creature_list t_battlefield::get_breath_targets(t_combat_creature const
 	point = attacker.get_footprint_center(position);
 	start = point;
 	distance = target.get_object()->get_footprint_center(target_position) - point;
-	limit = (attacker.get_attack_range() * 2 + attacker.get_footprint_size() + 18) * 8;
+	limit = (attacker.get_attack_range() * 2 + attacker.get_footprint_size() + k_breath_range * 2) * 8;
 	sign = sign_of(distance);
 	distance = abs(distance);
 	length = distance.column;
@@ -3352,7 +3355,7 @@ void t_battlefield::show_multi_attack_targets(t_combat_creature& creature, t_att
 		return;
 	}
 	if (is_breath)
-		objects = get_multi_attack_targets(creature, target, angle, creature.get_attack_range() + 9, true, false);
+		objects = get_multi_attack_targets(creature, target, angle, creature.get_attack_range() + k_breath_range, true, false);
 	else
 		objects = get_multi_attack_targets(creature, target, angle, false, true);
 	for (position = objects.begin(); position != objects.end(); ++position)
@@ -3479,6 +3482,9 @@ void t_battlefield::end_melee_attack(int attacks, bool returns)
 VA(0x0056ef40, 0x34e)
 void t_battlefield::begin_attack(t_combat_creature& creature, bool returns)
 {
+	assert(m_target->get_attackable_object() != 0);
+	assert(&creature == m_acting_creature);
+
 	t_attackable_object*            target = m_target->get_attackable_object();
 	t_handler_1<t_combat_creature&> handler; // never used
 	int                             attacks = creature.get_attacks(false);
@@ -3514,19 +3520,18 @@ void t_battlefield::begin_attack(t_combat_creature& creature, bool returns)
 		m_target_has_struck = true;
 		begin_melee_attack(creature, target_creature, false, false);
 		begin_melee_attack(target_creature, creature, false, true);
+		return;
 	}
-	else if (strikes_first)
+	if (strikes_first)
 	{
 		add_action(add_argument(bound_handler(*this, &t_battlefield::begin_melee_retaliation), returns), false);
 		begin_melee_attack(creature, target_creature, true, false);
+		return;
 	}
-	else
-	{
-		m_target_has_struck = true;
-		target_creature.set_retaliated(!target_creature.has_ability(k_ability_unlimited_retaliation));
-		add_action(add_argument(add_2nd_argument(bound_handler(*this, &t_battlefield::end_melee_attack), returns), attacks), false);
-		begin_melee_attack(target_creature, creature, true, true);
-	}
+	m_target_has_struck = true;
+	target_creature.set_retaliated(!target_creature.has_ability(k_ability_unlimited_retaliation));
+	add_action(add_argument(add_2nd_argument(bound_handler(*this, &t_battlefield::end_melee_attack), returns), attacks), false);
+	begin_melee_attack(target_creature, creature, true, true);
 }
 
 VA(0x0056f290, 0xfb)
@@ -4097,23 +4102,11 @@ int t_battlefield::get_area_range_factor(t_combat_creature* creature, t_map_poin
 	return attacker->get_range_factor(target);
 }
 
-// The first step of the path that the creature reaches with the movement. The
-// path begins at its end.
-static int get_reached_step(t_combat_path const& path, unsigned int cost)
-{
-	for (int step = 0; step < path.size(); step++)
-	{
-		if (path[step].cost <= cost && !path[step].is_obstacle)
-			return step;
-	}
-	return 0;
-}
-
 VA(0x005714a0, 0x13a)
 int t_battlefield::get_turns_to_reach(t_combat_creature const* creature, t_map_point_2d const& position) const
 {
 	int           movement = creature->get_combat_movement();
-	unsigned int  cost = 0;
+	int           cost = 0;
 	t_combat_path path;
 	int           turns = 0;
 	int           step;
@@ -4126,7 +4119,7 @@ int t_battlefield::get_turns_to_reach(t_combat_creature const* creature, t_map_p
 	{
 		turns++;
 		cost += movement;
-		step = get_reached_step(path, cost);
+		step = get_next_waypoint_index(path, cost);
 		cost = path[step].cost;
 	} while (step > 0 && turns < 4);
 	return turns;
@@ -4336,12 +4329,11 @@ void t_battlefield::get_impeded_angles(t_combat_creature const& creature, t_map_
 	t_map_point_2d                         center;
 	t_map_point_2d                         other_center; // never used
 	bool                                   is_flying = creature.is_flying();
-	int                                    half_size;
 
 	center = position << 4;
-	half_size = footprint_size << 3;
-	center.row += half_size;
-	center.column += half_size;
+	footprint_size <<= 3;
+	center.row += footprint_size;
+	center.column += footprint_size;
 	if (!creature.has_ability(k_ability_ignore_zones_of_control))
 	{
 		for (offset.row = 0; offset.row < size; offset.row++)
@@ -5893,6 +5885,7 @@ t_combat_creature* t_battlefield::find_summoned_creature(t_spell spell, t_creatu
 }
 
 static int const k_battlefield_version = 6; // of the saved combat
+static int const k_turns_without_sanctuary = 3; // for the side whose last sanctuary has ended
 
 static bool read_cell_map(std::streambuf& stream, t_isometric_map<t_battlefield_cell>& map, int file_version)
 {
@@ -6057,7 +6050,7 @@ bool t_battlefield::read(std::streambuf& stream, t_combat_context* context)
 		{
 			if (has_sanctuary[i])
 			{
-				m_sanctuary_turns[i] = m_turn + 3;
+				m_sanctuary_turns[i] = m_turn + k_turns_without_sanctuary;
 				m_sanctuary_speeds[i] = INT_MAX;
 			}
 			else
@@ -6658,7 +6651,7 @@ void t_battlefield::update_movement_shading()
 VA(0x0057bf40, 0x32)
 void t_battlefield::sanctuary_cast(bool defender)
 {
-	m_sanctuary_turns[defender] = m_turn + 9;
+	m_sanctuary_turns[defender] = m_turn + (k_sanctuary_turns + k_turns_without_sanctuary);
 	m_sanctuary_speeds[defender] = m_acting_creature->get_adjusted_speed();
 }
 
@@ -6673,7 +6666,7 @@ void t_battlefield::sanctuary_ended(bool defender)
 			return;
 	}
 
-	int turn = m_turn + 3;
+	int turn = m_turn + k_turns_without_sanctuary;
 	int speed = m_acting_creature->get_adjusted_speed();
 
 	if (turn < m_sanctuary_turns[defender] || (turn == m_sanctuary_turns[defender] && speed > m_sanctuary_speeds[defender]))

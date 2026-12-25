@@ -24,6 +24,6 @@ t_battlefield_window::remove_underlays()	4ea017a2ad54	size and calls equal to 20
 t_battlefield_window::right_button_up(const t_mouse_event &)	7f5c1df1404e	size and calls equal to 2002
 t_battlefield_window::t_battlefield_window(const t_screen_point &, t_window *, t_counted_ptr<t_battlefield>, const t_battlefield_terrain_map &, const std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > &, bool)	b17ec5e5555e	Complete added the shader of the combat area (its counted pointer, its construction and place_object); the rest is equal
 t_battlefield_window::update_cursor()	3b8c2c57ebcf	size and calls equal to 2002
-t_battlefield_window::update_cursor(t_screen_point)	6a1aceb9f745	size and calls equal to 2002
+t_battlefield_window::update_cursor(t_screen_point)	3f1d61cf3a2b	size and calls equal to 2002
 t_battlefield_window::~t_battlefield_window()	38f3e0de9a61	Complete added the counted pointer of the shader; the rest is equal
 update_view_rect(t_battlefield &, const t_screen_rect &, t_counted_ptr<t_abstract_combat_object>, const t_screen_rect &, t_battle_view_cells &)	6deda272e6ec	size and calls equal to 2002

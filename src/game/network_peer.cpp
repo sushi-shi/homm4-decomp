@@ -14,9 +14,6 @@
 #include "simple_dialog.h"
 #include "streambuf_operators.h"
 #include "va.h"
-
-// The library is compiled with /Gr.
-#define ZEXPORT __fastcall
 #include "zlib.h"
 
 DATA(0x00ac01a8)

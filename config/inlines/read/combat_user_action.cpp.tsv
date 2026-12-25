@@ -24,7 +24,7 @@ t_combat_user_action::~t_combat_user_action()	b4f911769096	read beside 2002, not
 -::t_combat_user_action_area::get_cursor(t_battlefield &, std::string &)	09c3dfaba160	2 bytes: 2002 passes a constant radius to select_targets(position, int), Complete the creature
 -::t_combat_user_action_melee::execute(t_battlefield &) const	67d998773fcb	Complete added `returns` (strike and return) to both calls and a t_combat_target; without them the calls and distances are those of 2002
 -::t_combat_user_action_melee::get_cursor(t_battlefield &, std::string &)	519c0ecfb505	every distance that Complete did not change is 2002's (m_screen_point is read directly). 2002 stores two bools of has_ability in front of the if (23, 23) and asks both in the second condition (36); show_multi_attack_targets had no bool, and the arc breath was not there
--::t_combat_user_action_none::t_combat_user_action_none(t_battlefield &, const t_screen_point &, t_combat_creature *)	ca3b71c8e990	every distance of 2002: the rest stands in the block of `not friendly`
+-::t_combat_user_action_none::t_combat_user_action_none(t_battlefield &, const t_screen_point &, t_combat_creature *)	95284c5624f7	every distance of 2002: the rest stands in the block of `not friendly`
 -::t_combat_user_action_ranged::execute(t_battlefield &) const	3538c7b01ed0	as t_combat_user_action_area::execute: 2002 passes the creature itself, Complete a t_combat_target
 -::t_combat_user_action_spell::execute(t_battlefield &) const	101c776b14a0	every distance of 2002: m_screen_point is read directly, not by get_screen_point
 -::t_combat_user_action_spell::get_cursor(t_battlefield &, std::string &)	b0e57edb0e98	every distance of 2002: m_screen_point is read directly, not by get_screen_point

@@ -14,6 +14,9 @@
 #include "adventure_sounds.h"
 #include "ai_town_data_cache.h"
 #include "alignment_relationship.h"
+// Evidence: in the debug build <iostream> is read here, behind ai_town_data_cache.h and in front
+// of army.h: with it all initializers have their numbers.
+#include <iostream>
 #include "army.h"
 #include "army_array.h"
 #include "army_info_window.h"
@@ -58,7 +61,6 @@
 #include "va.h"
 
 #include <assert.h>
-#include <iostream>
 #include <limits>
 #include <math.h>
 #include <set>

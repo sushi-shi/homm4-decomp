@@ -477,6 +477,7 @@ rva	name	reason
 0xfbd0	?get@?$t_handler_1@PAVt_creature_stack@@@@QBEPAV?$t_handler_base_1@PAVt_creature_stack@@@@XZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
 0xfbd0	?get_army@t_adventure_enemy_marker@@QAEPAVt_creature_array@@XZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
 0xfbd0	?get_army@t_adventure_path_finder@@QBEPBVt_creature_array@@XZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
+0xfbd0	?get@?$t_counted_ptr@Vt_open_gate_animation@@@@QBEPAVt_open_gate_animation@@XZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
 0x12550	?get_model@t_abstract_stationary_adv_object@@QBEABVt_adv_object_model@@XZ	mov eax,[ecx+4]; ret: the unit abstract_stationary_adv_object stands here in the order of the units
 0x130e0	??C?$auto_ptr@Vt_creature_array@@@std@@QBEPAVt_creature_array@@XZ	equal bodies and references; the copy that was kept stands in abstract_stationary_adv_object
 0x130e0	??C?$t_cached_ptr@Vt_bitmap_group@@@@QBEPAVt_bitmap_group@@XZ	equal bodies and references; the copy that was kept stands in abstract_stationary_adv_object

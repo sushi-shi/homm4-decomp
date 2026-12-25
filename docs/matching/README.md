@@ -319,6 +319,20 @@ most. When no single change explains a header, try pairs of which one takes numb
 The order can decide about code: `add_damage` at `0x00555ef0` is the original's only with a large header in front of
 `attackable_object.h`.
 
+## The order of the members of a template
+
+A debug object of 2002 has the members of a class template that its unit uses in the order of the class, whatever the order of
+the definitions behind it:
+
+1. first those whose body stands in the class,
+2. then those that are only declared there, in the order of their declarations; of several with one name the last declared
+   comes first.
+
+So the class can be put in order from many units at once. `t_owned_ptr` had its operators in front of `release`, `reset` and `swap`:
+30 pairs of 201 stood against 2002; with the right order none does. In `t_cached_ptr` the private functions come first. Both rules
+were found by moving one declaration at a time and reading our debug object again. A virtual function that the class itself
+adds cannot move, its place in the vftable is fixed.
+
 ## What .bss says
 
 An object that reads the precompiled header with `/Yu` lists its uninitialized variables so:

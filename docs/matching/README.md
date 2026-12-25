@@ -456,8 +456,8 @@ nothing else. So:
 **It did not hold the Windows headers, as far as the functions tell.** Which of two calls of equal cost comes first depends on
 the number of symbols in front ([regalloc.md](../vc6/regalloc.md#the-order-of-operands)), and `homm4 vc6 symbols` measures for
 which numbers each function is the original's. In the units that still have open functions, 28 functions are witnesses
-([the table](../vc6/state-oracle.md#the-witnesses-for-the-number-of-symbols)). All but one hold with 0 to 3,190 symbols more than
-ours, and with no other number below 65,536. `<windows.h>` adds 40,955 to 45,758. The function that once asked for these
+([the table](../vc6/state-oracle.md#the-witnesses-for-the-number-of-symbols)). All of them hold with 0 to 6,522 symbols more than
+ours, and `<windows.h>` adds 40,955 to 45,758. The function that once asked for these
 headers, `set_abilities` at `0x00655f90`, only had another type of the loop variable.
 
 - One witness is no evidence: first try other forms of its source, and the order of the unit's own includes.

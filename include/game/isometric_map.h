@@ -274,8 +274,9 @@ t_basic_isometric_map<t_base, t_type>::t_basic_isometric_map(t_screen_point cons
 	initialize(view_size, tile_height, value);
 }
 
-// Evidence: in ai_combat_data_cache the default constructor stands in the order of the classes, in Complete
-// (0x00517100, of the base) and in the debug build. So it has its body in the class, the others do not.
+// Evidence: in ai_combat_data_cache the default constructor stands in the order of the classes,
+// in Complete (0x00517100, of the base) and in the debug build. So it has its body in the
+// class, the others do not.
 template <class t_type>
 class t_isometric_map : public t_basic_isometric_map<t_isometric_tile_map_base, t_type>
 {

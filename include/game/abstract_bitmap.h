@@ -13,8 +13,8 @@
 // The lines stand one below the other, the topmost first. A line may take more bytes than its
 // pixels need.
 //
-// Evidence: the executable has the destructor in front of all other templates. The debug map has the
-// small members among the classes, in this order for each type of pixel, but get_rect, the
+// Evidence: the executable has the destructor in front of all other templates. The debug map has
+// the small members among the classes, in this order for each type of pixel, but get_rect, the
 // constructors and init among the function templates; the asserts stand in front of line 128 there.
 template <class t_pixel>
 class t_abstract_bitmap : private t_uncopyable

@@ -224,8 +224,8 @@ void t_adventure_map_window::left_double_click(t_mouse_event const& event)
 			point.level = get_view_level();
 			if (!army->get_path().empty() && army->get_destination() == point)
 			{
-				// Evidence: place and length of the assertion are those of the debug build, the words
-				// are ours; it asks the army for a number.
+				// Evidence: place and length of the assertion are those of the debug build, the
+				// words are ours; it asks the army for a number.
 				assert(army->get_next_step_cost() > 0);
 				if (army->get_movement() >= army->get_next_step_cost())
 					return;
@@ -777,7 +777,7 @@ void t_adventure_map_window::check_enemy_attack(t_army* army, t_handler handler)
 	//         return;
 	//
 	// Evidence: with these lines all calls and the size equal those of the debug build. The Mac
-	// program of 2.2 still has them; of the game only the first call is left.
+	// version of 2.2 still has them; of the game only the first call is left.
 	if (enemy->get_owner_number() >= 0)
 	{
 		int team;

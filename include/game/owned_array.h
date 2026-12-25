@@ -1,7 +1,7 @@
 // A pointer that deletes its array. The array form of t_owned_ptr.
 //
-// Evidence: the debug map has the members among the function templates, behind those of t_owned_ptr,
-// so their bodies stand outside of the class.
+// Evidence: the debug map has the members among the function templates, behind those of
+// t_owned_ptr, so their bodies stand outside of the class.
 #ifndef OWNED_ARRAY_H
 #define OWNED_ARRAY_H
 

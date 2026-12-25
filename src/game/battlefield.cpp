@@ -6227,38 +6227,39 @@ bool t_battlefield::can_retreat(bool defender, std::string* text) const
 			*text = replace_keywords(k_text_wish_to_retreat, "%town_name", m_escape_data->town_names[defender + k_town_for_retreat]);
 		return true;
 	}
-	if (text == 0)
-		return false;
-	switch (status)
+	if (text != 0)
 	{
-	case k_escape_not_available:
-		*text = "";
-		break;
-	case k_escape_object_prevents:
-	{
-		t_qualified_adv_object_type object_type = m_escape_data->object_type;
+		switch (status)
+		{
+		case k_escape_not_available:
+			*text = "";
+			break;
+		case k_escape_object_prevents:
+		{
+			t_qualified_adv_object_type object_type = m_escape_data->object_type;
 
-		*text = replace_keywords(get_string(object_type, "retreat_override"), "%object_name", get_string(object_type, "name"));
-		break;
-	}
-	case k_escape_from_town_or_to_neutral:
-		*text = k_text_no_retreat_from_town;
-		break;
-	case k_escape_town_blocked:
-		*text = k_text_town_blocked_retreat;
-		break;
-	case k_escape_town_blocked_by_enemy:
-		*text = k_text_town_blocked_by_enemy_retreat;
-		break;
-	case k_escape_town_too_close:
-		*text = k_text_town_too_close;
-		break;
-	case k_escape_no_town:
-		*text = k_text_no_town_after_retreat;
-		break;
-	default:
-		*text = "";
-		break;
+			*text = replace_keywords(get_string(object_type, "retreat_override"), "%object_name", get_string(object_type, "name"));
+			break;
+		}
+		case k_escape_from_town_or_to_neutral:
+			*text = k_text_no_retreat_from_town;
+			break;
+		case k_escape_town_blocked:
+			*text = k_text_town_blocked_retreat;
+			break;
+		case k_escape_town_blocked_by_enemy:
+			*text = k_text_town_blocked_by_enemy_retreat;
+			break;
+		case k_escape_town_too_close:
+			*text = k_text_town_too_close;
+			break;
+		case k_escape_no_town:
+			*text = k_text_no_town_after_retreat;
+			break;
+		default:
+			*text = "";
+			break;
+		}
 	}
 	return false;
 }
@@ -6303,38 +6304,39 @@ bool t_battlefield::can_surrender(bool defender, std::string* text) const
 		}
 		return true;
 	}
-	if (text == 0)
-		return false;
-	switch (status)
+	if (text != 0)
 	{
-	case k_escape_not_available:
-		*text = "";
-		break;
-	case k_escape_object_prevents:
-	{
-		t_qualified_adv_object_type object_type = m_escape_data->object_type;
+		switch (status)
+		{
+		case k_escape_not_available:
+			*text = "";
+			break;
+		case k_escape_object_prevents:
+		{
+			t_qualified_adv_object_type object_type = m_escape_data->object_type;
 
-		*text = replace_keywords(get_string(object_type, "surrender_override"), "%object_name", get_string(object_type, "name"));
-		break;
-	}
-	case k_escape_from_town_or_to_neutral:
-		*text = k_text_no_surrender_to_neutral;
-		break;
-	case k_escape_town_blocked:
-		*text = k_text_town_blocked_surrender;
-		break;
-	case k_escape_town_blocked_by_enemy:
-		*text = k_text_town_blocked_by_enemy_surrender;
-		break;
-	case k_escape_town_too_close:
-		*text = k_text_town_too_close;
-		break;
-	case k_escape_no_town:
-		*text = k_text_no_town_after_surrender;
-		break;
-	default:
-		*text = "";
-		break;
+			*text = replace_keywords(get_string(object_type, "surrender_override"), "%object_name", get_string(object_type, "name"));
+			break;
+		}
+		case k_escape_from_town_or_to_neutral:
+			*text = k_text_no_surrender_to_neutral;
+			break;
+		case k_escape_town_blocked:
+			*text = k_text_town_blocked_surrender;
+			break;
+		case k_escape_town_blocked_by_enemy:
+			*text = k_text_town_blocked_by_enemy_surrender;
+			break;
+		case k_escape_town_too_close:
+			*text = k_text_town_too_close;
+			break;
+		case k_escape_no_town:
+			*text = k_text_no_town_after_surrender;
+			break;
+		default:
+			*text = "";
+			break;
+		}
 	}
 	return false;
 }

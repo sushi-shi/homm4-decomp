@@ -4826,16 +4826,15 @@ bool t_map_renderer::tile_hit_test(t_screen_point const& point, t_map_point_2d& 
 		side_y = next_side_y;
 		if (point.x >= tile_pos.x)
 		{
-			tile_pos.x += half_width;
 			tile_point.column++;
-			tile_pos.y += k_adventure_tile_height / 2;
+			tile_pos.x += half_width;
 		}
 		else
 		{
-			tile_pos.x -= half_width;
 			tile_point.row++;
-			tile_pos.y += k_adventure_tile_height / 2;
+			tile_pos.x -= half_width;
 		}
+		tile_pos.y += k_adventure_tile_height / 2;
 	}
 }
 

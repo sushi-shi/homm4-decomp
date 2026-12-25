@@ -67,6 +67,11 @@ void t_adventure_map_window_base::center_view(t_level_map_point_2d const& point)
 	m_frame->set_view_level(point.level);
 }
 
+// Folded with other empty functions.
+void t_adventure_map_window_base::paint(t_paint_surface& surface)
+{
+}
+
 VA(0x004f9140, 0x1b1)
 t_shared_ptr<t_abstract_bitmap<unsigned short> > t_adventure_map_window_base::create_back_buffer(t_screen_point const& size)
 {

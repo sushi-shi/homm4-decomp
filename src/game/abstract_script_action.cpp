@@ -17,7 +17,7 @@ namespace
 DATA(0x00a8d8c8)
 t_abstract_script_action::t_factory const* g_factory_ptr_table[k_script_action_type_count];
 
-} // namespace
+}
 
 VA(0x00410930, 0x62)
 t_counted_ptr<t_abstract_script_action> t_abstract_script_action::reconstruct_from_map(std::streambuf& stream)

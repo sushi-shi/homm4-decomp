@@ -61,6 +61,7 @@ protected:
 	void                   evaluate_target(t_map_point_2d const& position, t_ai_area_target_list& targets) const;
 	void                   evaluate_targets(t_ai_area_target_list& targets) const;
 	bool                   get_map_point(t_screen_point const& point, t_map_point_2d& position) const;
+	double                 get_square_value(t_map_point_2d const& position) const;
 	t_combat_creature_list get_targets(t_counted_ptr<t_combat_creature> caster, t_map_point_2d const& position) const;
 	void                   impact(t_counted_ptr<t_combat_creature> attacker, t_map_point_2d position, t_impact_data data);
 	void                   launch(t_missile_type type, t_counted_ptr<t_combat_creature> caster, t_map_point_2d position, int power,

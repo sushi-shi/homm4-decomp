@@ -1,7 +1,7 @@
 // The pictures of something that moves, for every action and direction.
 //
-// Evidence: the member functions stand in the order of the explicit instance at 0x005d6ab0. No unit but those of the two
-// instances has a copy of one, so their bodies were not to be seen here: they stand in actor_model_functions.h.
+// Evidence: the member functions stand in the order of the explicit instance at 0x005D6AB0. No unit but those of the two
+// instances has a copy of one, so their bodies were not to be seen here: they stand in actor_model_impl.h.
 #ifndef ACTOR_MODEL_H
 #define ACTOR_MODEL_H
 

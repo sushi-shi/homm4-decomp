@@ -188,9 +188,8 @@ namespace
 	{
 		char signature[k_signature_length];
 
-		if (stream.sgetn(signature, sizeof(signature)) != sizeof(signature))
-			return false;
-		if (memcmp(signature, k_signature, sizeof(signature)) != 0)
+		if (::read(stream, signature, sizeof(signature)) != sizeof(signature)
+		    || memcmp(signature, k_signature, sizeof(signature)) != 0)
 			return false;
 		version = get<int>(stream);
 		return version >= k_minimum_version && version <= k_current_version;

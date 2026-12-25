@@ -133,8 +133,9 @@ int t_adv_mana_vortex::get_version() const
 VA(0x004466a0, 0x52)
 bool t_adv_mana_vortex::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
 {
-	if (version >= 1)
-		m_days_left = get<unsigned char>(stream);
+	if (version < 1)
+		return true;
+	m_days_left = get<unsigned char>(stream);
 	return true;
 }
 

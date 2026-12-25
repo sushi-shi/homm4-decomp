@@ -17,7 +17,7 @@ struct t_network_game_info : public t_counted_object
 	int         m_port; // 0 if the connection needs none
 	std::string m_player_name;
 	std::string m_session_name;
-	int         m_unknown_68;
+	int         m_unknown_68; // Dead in retail (never used): the size of the class shows it
 };
 
 #endif

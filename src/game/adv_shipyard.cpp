@@ -251,7 +251,10 @@ void t_adv_shipyard::pathing_destination_query(t_adventure_path_point const& poi
 	{
 		if (same_team(get_owner(), finder.get_army()->get_owner()))
 			return;
-		if (finder.get_army()->get_living_hero_count() == 0)
+
+		t_creature_array const* army = finder.get_army();
+
+		if (army->get_living_hero_count() == 0)
 			return;
 
 		t_adventure_map* map = get_map();

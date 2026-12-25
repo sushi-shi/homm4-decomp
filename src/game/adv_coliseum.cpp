@@ -140,7 +140,7 @@ void t_adv_coliseum::activate_trigger(t_army* army, t_adv_map_point const& point
 
 		if (owner != 0 && !owner->is_computer())
 		{
-			t_sound_cache music = get_music_playing();
+			t_sound_cache music(get_music_playing());
 
 			stop_music();
 			get_dialog_sound(k_dialog_sound_combat_start)->play(get_sound_volume(), false, false);
@@ -166,7 +166,7 @@ void t_adv_coliseum::activate_trigger(t_army* army, t_adv_map_point const& point
 		}
 		if (selected_hero != 0)
 		{
-			t_counted_ptr<t_combat_context_coliseum> context = new t_combat_context_coliseum(army, selected_hero, this);
+			t_counted_ptr<t_combat_context_coliseum> context(new t_combat_context_coliseum(army, selected_hero, this));
 
 			run_combat(*context, false, false);
 		}

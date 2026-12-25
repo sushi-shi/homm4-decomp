@@ -30,7 +30,7 @@ public:
 private:
 	std::bitset<k_town_building_count> m_replaced[k_town_building_count];
 };
-} // namespace
+}
 
 VA(0x008a31f0, 0xb7)
 t_replacement_array::t_replacement_array()

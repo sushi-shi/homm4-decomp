@@ -31,4 +31,6 @@ std::string map_adv_actor_model_name(std::string const& name);
 std::string get_adv_model_name(t_creature_type type);
 std::string get_adv_model_name(t_town_type alignment, bool is_male, bool is_spellcaster);
 
+std::string map_adv_actor_model_name(std::string const& name);
+
 #endif

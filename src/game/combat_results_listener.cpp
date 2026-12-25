@@ -1,4 +1,3 @@
-// Waits while two other players of a network game fight, and takes over what comes out.
 #include "precompiled.h"
 #include "combat_results_listener.h"
 #include "adventure_frame.h"

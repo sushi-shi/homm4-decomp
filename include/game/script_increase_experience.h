@@ -2,7 +2,7 @@
 #ifndef SCRIPT_INCREASE_EXPERIENCE_H
 #define SCRIPT_INCREASE_EXPERIENCE_H
 
-#include "script_hero_adjustment.h"
+#include "script_hero_adjustment_action.h"
 
 class t_script_increase_experience : public t_script_hero_adjustment_action<unsigned long>
 {

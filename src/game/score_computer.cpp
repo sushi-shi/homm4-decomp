@@ -16,6 +16,7 @@
 #include "creature_array.h"
 #include "creature_stack.h"
 #include "creature_traits.h"
+#include "elements_of.h"
 #include "enum_operators.h"
 #include "hero.h"
 #include "installed_expansion.h"
@@ -102,7 +103,7 @@ static float const k_points_per_army_value[k_map_size_count] = { 0.001f, 0.0005f
 
 // For the first periods of time; the length of a period in weeks depends on the size of the map.
 DATA(0x009911e4)
-static int const k_time_bonus[3] = { 250, 100, 50 };
+static int const k_time_bonus[] = { 250, 100, 50 };
 DATA(0x009911f0)
 static unsigned int const k_weeks_per_period[k_map_size_count] = { 1, 2, 4, 6 };
 
@@ -307,7 +308,7 @@ void calculate_scores(t_adventure_map const& map, int team, t_final_scores& scor
 	unsigned int period = map.get_day() / 7 / k_weeks_per_period[map_size];
 
 	scores.time_score = scores.player_difficulty_percent;
-	if (period < 3)
+	if (period < ELEMENTS_OF(k_time_bonus))
 		scores.time_score += k_time_bonus[period];
 	else if (period + 1 > 8)
 	{

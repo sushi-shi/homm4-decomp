@@ -4934,12 +4934,11 @@ bool t_adventure_map::write_carryover_artifacts(std::streambuf& stream) const
 // The game has only the copies in its callers.
 bool t_adventure_map::write_carryover_data(std::streambuf& stream) const
 {
-	if (m_carry_in_data != 0)
+	if (m_carry_in_data.get() != 0)
 	{
+		assert(m_carry_out_data.get() != 0);
 		put<bool>(stream, true);
-		if (!m_carry_in_data->write(stream))
-			return false;
-		if (!m_carry_out_data->write(stream))
+		if (!m_carry_in_data->write(stream) || !m_carry_out_data->write(stream))
 			return false;
 	}
 	else

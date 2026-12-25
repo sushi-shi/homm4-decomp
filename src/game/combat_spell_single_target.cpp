@@ -2773,9 +2773,7 @@ void t_exorcism::cast_and_mirror(t_counted_ptr<t_combat_creature> target, int po
 	for (t_spell spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 	{
 		if (target->is_active(spell) && !is_physical(spell) && is_curse(spell) && target->can_remove(spell))
-		{
 			target->clear_spell(spell, message);
-		}
 	}
 }
 

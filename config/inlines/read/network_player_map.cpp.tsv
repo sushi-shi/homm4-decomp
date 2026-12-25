@@ -1,0 +1,6 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_network_player_map::contains(t_player_color) const	ada7f3af2c9e	tidy0	Complete's; read, nothing that is a helper elsewhere
+t_network_player_map::get_network_id(t_player_color) const	20a288d1a81b	tidy0	Complete's; read, nothing that is a helper elsewhere
+t_network_player_map::t_network_player_map()	b4f911769096	tidy0	Complete's; read, nothing that is a helper elsewhere
+t_network_player_map::t_network_player_map(const t_player_setup *)	0fb7a8c7ef49	tidy0	Complete's; read, nothing that is a helper elsewhere

@@ -283,6 +283,18 @@ So `_$E20` and `_$E21` in `abbreviate_number` mean that one of its headers decla
 one `map` or `set`. The number checks our headers against the original ones, unit by unit. It says nothing about the
 code: all functions of `abbreviate_number` match without them.
 
+The numbers also tell the order of the headers, since a constant takes its number where its header stands. The first one of most
+units is `k_tile_size` of `tile_size.h`. 54 of 317 units have all the numbers of the map. In 74 units our first constant stands ten
+or more numbers behind the original's; 63 of them reach `tile_size.h` through `adventure_map.h` and 7 through `battlefield.h`:
+
+- `battlefield.h` had `battlefield_size.h` in front of `ai_combat_data_cache.h`, or a header with it. With that order the first
+  number of `attack`, `attackable_object` and `combat_user_action` falls from 35 to 14; the map has 13, 13 and 14.
+- `adventure_map.h` also reached `tile_size.h` near its front. Ours has it through `shroud_transition_map.h`, near the end. Of the
+  places tried none gives the numbers of all units.
+
+The order can decide about code: `add_damage` at `0x00555ef0` is the original's only with a large header in front of
+`attackable_object.h`.
+
 ## What .bss says
 
 An object that reads the precompiled header with `/Yu` lists its uninitialized variables so:
@@ -423,44 +435,29 @@ nothing else. So:
 | `<vector>`, `<list>`, `<map>`, `<set>`, `<deque>`, `<bitset>`, `<algorithm>`, `<memory>`, `<functional>`, `<limits>`, `<fstream>`, `<sstream>`, `<streambuf>`, `<windows.h>`, `<ddraw.h>`, `<assert.h>`, `<math.h>`, `<stdio.h>` | cannot be told | in front of `<string>` or behind it, each leaves the `/Yc` object, all functions of the units with source and their order as they are (tried on the 37 units where a function of the header or the frame before a function matters). Over all 175 units with source at that time, `<windows.h>` in front of `<string>` or behind it, and up to 15,000 more declarations, changed no exact function |
 | other headers of the game | cannot be told | a header without an initializer whose functions are templates or always expanded leaves no trace |
 
-**An open lead: it may have held the Windows headers.** Which of two calls of equal cost comes first depends on the number of
-symbols in front ([registers.md](../vc6/registers.md#the-order-of-operands)), and `homm4 vc6 symbols` measures for which numbers
-each function is the original's. Over 237 units, 16 functions are witnesses. All of them hold with 53,419 to 53,437, 53,518 to
-54,335 or 54,569 to 54,952 symbols more than ours: 1.2% of the numbers up to 100,000, by chance 0.6%.
+**It did not hold the Windows headers, as far as the functions tell.** Which of two calls of equal cost comes first depends on
+the number of symbols in front ([registers.md](../vc6/registers.md#the-order-of-operands)), and `homm4 vc6 symbols` measures for
+which numbers each function is the original's. In the units that still have open functions, 15 functions are witnesses. All of them
+hold with 0 to 3,446 symbols more than ours, or with 58,676 to 68,983. `<windows.h>` adds 40,955 to 45,758, and what else the game
+needs (`<dsound.h>` with `<ddraw.h>`, the containers) 8,237: that lies between the two. The function that once asked for these
+headers, `set_abilities` at `0x00655f90`, only had another type of the loop variable.
 
-This is one strong witness and not sixteen. `set_abilities` at `0x00655f90`, whose statements the debug build confirms, asks for
-52,441 to 54,952 and misses three instructions without them. The other 15 also hold with 0 to 5,135, and by chance with 22%
-of all numbers. They do not contradict a large header, and prove none.
-
-What the headers add in front of `<string>`, measured with those of our toolchain, and what in the game asks for them:
-
-| header | symbols | the game needs it |
-|:---|---:|:---|
-| `<windows.h>` | 40,955 | yes: 25 units call the system. With `WIN32_LEAN_AND_MEAN` 15,724, and `sound` does not compile |
-| the same with `_WIN32_WINNT` 0x0400, 0x0500, or with `_WIN32_DCOM` | 45,044, 45,758, 41,465 | one of them: `windows_game` calls `CoInitializeEx`, which is declared only then |
-| `<windowsx.h>`, `<mmsystem.h>`, `<winsock.h>`, `<ole2.h>` | 0 or 1 | `<windows.h>` includes the last three |
-| `<ddraw.h>` | 2,024 | yes: `DirectDrawCreateEx` |
-| `<dsound.h>` | 4,181 with those of `<ddraw.h>`, which it includes | yes: `DirectSoundCreate`, in one unit |
-| `<vector>`, `<list>`, `<map>`, `<set>`, `<deque>`, `<algorithm>`, `<functional>`, `<memory>`, `<bitset>` | 4,056 | yes, but what a unit includes itself does not count twice |
-| `<dinput.h>` | 1,489 | no: nothing of DirectInput is imported |
-| `<commctrl.h>`, `<shlobj.h>` | 2,132, 9,589 | no: neither library is imported |
-| `<winsock2.h>` | - | no: the game imports `wsock32.dll`. It does not compile behind `<windows.h>` |
-
-- `<windows.h>` needs `NOMINMAX`, since the game uses `std::numeric_limits<>::max()`. No name of the debug map is a macro of these
-  headers, except `min` and `max`.
-- The needed ones together (`_WIN32_WINNT` 0x0500, `<ddraw.h>`, `<dsound.h>`, the containers) make `set_abilities` exact and
-  keep 5,000 of the 5,002 functions that were exact. `fill` in `image_sequence` and the reading of a
-  `t_qualified_adv_object_type` at `0x00465e50` are lost. Units compile as fast as before.
-- With `<dinput.h>` too, or with `<shlobj.h>` instead of DirectX, all of the 15 witnesses known at that time hold. Nothing else
-  speaks for these headers, so this is a fit and no finding.
-- The team had the SDK of DirectX 8: the units that begin at `0x007a4f90` and `0x007aa4a0` create objects of DirectPlay 8.
-  Ours is that of DirectX 7, so `<ddraw.h>` and `<dsound.h>` of the original had another number of symbols. With them the needed
-  headers could well reach the window. That is the next thing to measure.
-- The standard headers at the front of `image_sequence.h` are not explained by a larger precompiled header. With the headers
-  of the game in front, `copy_backward` holds from 1,434 symbols on, but `fill` asks for 55,178 or more, and `set_abilities` for at most 54,952.
+- One witness is no evidence: first try other forms of its source, and the order of the unit's own includes.
+- The standard headers at the front of `image_sequence.h` are not explained: with the headers of the game in front,
+  `copy_backward` holds from 1,434 symbols on, but `fill` asks for 55,178 or more.
+- `<windows.h>` needs `NOMINMAX`, since the game uses `std::numeric_limits<>::max()`.
 
 Our `precompiled.h` holds only what is proven. If a function resists and `homm4 vc6 flow` or `homm4 vc6 registers` names the
 state before it as the reason, a further header is one possible cause: it moves the places of the header's functions.
+
+## The folder of the headers
+
+The original headers stood beside the sources. The debug build of October 2002 has the texts of asserts in inline functions, and
+with them the path of the header as the compiler saw it: `C:\work\game\hero.h`, `C:\work\game\table.h` and 24 more
+header paths short enough for the map to show whole, all in the folder of the sources, `C:\work\game\hero.cpp`. The
+executable names the same folder in its unnamed namespaces. We keep `include/game` and `src/game` apart, but the compiler gets both
+as `C:\Work\game`: a folder of links that `homm4 cc` brings up to date before each compile. The dependencies name the real files.
+On 44 units (3,528 functions) no code changed by it, and the order of the type information is wrong as often as before.
 
 ## What the initializers say about the headers
 
@@ -527,9 +524,13 @@ when `homm4 order` says `read order` for a member of a template, first ask where
 - **A constructor or destructor written outside of its class** is an ordinary function. It is compiled where it stands and
   brings the table and the type information of its class there, also when it is expanded everywhere and LINK drops it.
   `homm4 order` then says `no user there`. The two creators of battlefields in `combat_window` are an example.
-- **A static function** is compiled in front of its first user if it is defined there, and the game nearly always does so. Of the 52
-  static functions that have a string of their own, and a caller that has one too, 49 stand above the caller and 3 below it
-  (`army_dialog_base`, `artifact_properties`, `adv_temple`).
+- **A static function** is compiled once compiled code refers to it. So its code stands behind its first user, wherever it is
+  defined, and its address does not tell where that is. Its strings and real numbers do: they are written while the source is
+  read. Of the 52 static functions that have one of their own, and a caller that has one too, 49 are defined above the caller
+  and 3 below it (`army_dialog_base`, `artifact_properties`, `adv_temple`). So do not turn helpers round to stand below their users.
+- **An instance of a function template** stands in the order in which the source asks for it, also when a static function asks. In
+  `adventure_frame` `function_2_handler` in front of `function_3_handler` showed that the helpers of the skill cheat are defined
+  above `learn_skill_cheat`, although their code stands behind it.
 - **A registration** (`_$E...`) stands where its object is defined: mostly behind the last function of its class, not at the
   end of the unit.
 

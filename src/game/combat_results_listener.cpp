@@ -63,7 +63,8 @@ inline void t_combat_results_listener::set_default_results()
 	defender.swap_creatures(defender_losses);
 }
 
-// Evidence: one load adds its two registers in the other order (99.9 %).
+// Open: exact when the second loop has another condition than the first. `i < sizeof(armies) / sizeof(armies[0])` as in
+// town_window, `i != 2` and `i <= 1` all give the game's code. Not in 1.x or in the 2002 build.
 VA(0x00610780, 0x15e)
 void t_combat_results_listener::apply_results()
 {

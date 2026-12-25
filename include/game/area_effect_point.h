@@ -67,15 +67,23 @@ private:
 	int                   m_range_factor;
 };
 
-// Points that affect the same creatures are equal.
+// Retail bug: different range factors were meant to decide first, but the left point is compared with itself. So points that
+// affect the same creatures are equal, whatever their range factors are.
 //
-// Evidence: in 2002 different range factors decided first. The game has no code for that, but insert (0x00510A10) wants 61 tuples
-// or more for something here that leaves none.
+// Evidence: SP5 leaves the comparison out. The compiler of the Chinese edition keeps it, and in _Insert (0x00512CD0) of that
+// edition both sides are the factor of the left point. The debug build of 2002 has the same calls and distances.
 class t_area_effect_set_predicate
 {
 public:
 	bool operator()(t_counted_ptr<t_area_effect_point> const& left, t_counted_ptr<t_area_effect_point> const& right) const
 	{
+		if (left->get_range_factor() != left->get_range_factor())
+		{
+			if (left->get_range_factor() < left->get_range_factor())
+				return true;
+			else
+				return false;
+		}
 		return left->get_affected_list() < right->get_affected_list();
 	}
 };

@@ -162,11 +162,7 @@ t_army* find_enemy(t_adventure_map& map, t_adventure_enemy_marker const& marker,
 	{
 		t_army* enemy = map.get_adv_object(*number++).get_army();
 
-		if (enemy == 0)
-			continue;
-		if (enemy->is_graveyard())
-			continue;
-		if (enemy->is_triggered_by(army))
+		if (enemy != 0 && !enemy->is_graveyard() && enemy->is_triggered_by(army))
 			return enemy;
 	}
 	return 0;

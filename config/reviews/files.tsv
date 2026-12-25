@@ -446,6 +446,7 @@ include/game/hero_messages.h	0	0
 include/game/hero_portrait.h	0	0	k_map_needs_addition belongs beside k_map_needs_second_addition in installed_expansion.h; hero.cpp would have to include it
 src/game/hero_portrait.cpp	7	0	compare_names: our name; the registers prove an expanded function of the two names
 include/game/hero_scriptable_event.h	0	0	
+src/game/heroes4.cpp	9	0	initialize: see the ledger; the brackets at desktop_size are chosen
 include/game/high_scores.h	3	0	
 src/game/high_scores.cpp	26	2	
 include/game/hire_hero_dialog.h	1	0	
@@ -497,10 +498,98 @@ include/game/mana_leech.h	0	0
 src/game/mana_leech.cpp	7	0	
 include/game/mana_source.h	0	0	
 src/game/mana_source.cpp	8	0	
+include/game/map_header.h	0	0	
+src/game/map_header.cpp	1	0	
+include/game/map_point_2d.h	26	0	
+include/game/map_point_2d_list.h	0	0	
+include/game/map_point_3d.h	23	0	
+include/game/map_rect_2d.h	16	0	
+include/game/map_segment_overlay.h	4	0	
+include/game/map_size.h	0	0	
 include/game/martyr.h	0	0	
 src/game/martyr.cpp	12	0	
+include/game/mass_spell.h	0	0	
+src/game/mass_spell.cpp	53	0	
+include/game/material.h	0	0	
+include/game/material_amount.h	1	0	
+include/game/material_array.h	10	0	
+include/game/material_display.h	2	0	
+src/game/material_display.cpp	4	0	
+include/game/material_icons.h	0	0	
+src/game/material_icons.cpp	3	0	
+include/game/material_keywords.h	0	0	
+include/game/material_names.h	0	0	
+src/game/material_names.cpp	1	0	
+include/game/material_pile.h	0	0	
+src/game/material_pile.cpp	10	0	
+include/game/material_values.h	0	0	
+src/game/material_values.cpp	3	0	
+include/game/memory_buffer.h	0	0	
+src/game/memory_buffer.cpp	28	0	merge_buffers_for_read: 2002 has one local more that nothing reads
+include/game/memory_manager.h	0	0	
+src/game/memory_manager.cpp	7	0	g_unused_function and g_unused_buffer: what they were for is not known
+include/game/memory_window.h	0	0	
+src/game/memory_window.cpp	6	0	
+include/game/menu_commands.h	0	0	
+include/game/metatile_map.h	12	0	
+src/game/metatile_map.cpp	15	0	the constructor of t_impl: 5 bytes differ from 2002, not known
+include/game/metatile_texture.h	8	0	
+src/game/metatile_texture.cpp	7	0	
+include/game/metatile_texture_cache.h	0	0	
+src/game/metatile_texture_cache.cpp	12	0	both get_metatile_texture: the last assertion of 2002 is 2 bytes longer, not known
+include/game/micro_map_window.h	0	0	
+src/game/micro_map_window.cpp	12	0	
+include/game/mine.h	1	0	
+src/game/mine.cpp	26	0	
+include/game/mini_map_marker_window.h	0	0	
 include/game/mini_map_renderer.h	1	0	
 src/game/mini_map_renderer.cpp	71	2	draw: a local pointer that is chosen; k_team_view_nothing is k_max_players
+include/game/mini_map_window.h	0	0	
+src/game/mini_map_window.cpp	13	0	
+include/game/minimum_maximum.h	2	0	
+include/game/missile_type.h	0	0	
+src/game/missile_type.cpp	2	0	is_parabolic: 2002 has two missiles less, not known which
+include/game/morale_icon_window.h	0	0	
+src/game/morale_icon_window.cpp	6	0	
+include/game/mouse_event.h	0	0	
+include/game/mouse_window.h	2	0	
+src/game/mouse_window.cpp	5	0	
+include/game/move_missile.h	0	0	
+src/game/move_missile.cpp	2	0	
+include/game/mp3_stream.h	0	0	
+src/game/mp3_stream.cpp	12	0	
+include/game/music.h	0	0	
+src/game/music.cpp	8	0	
+src/game/network.cpp	2	0	
+include/game/network_address.h	0	0	
+src/game/network_address.cpp	10	0	
+include/game/network_application_description.h	0	0	
+src/game/network_application_description.cpp	9	0	
+include/game/network_combat.h	0	0	
+src/game/network_combat.cpp	18	0	send_combat_start: which locals the original has is not known
+include/game/network_direct_connect.h	0	0	m_unknown_d0: no name for it
+include/game/network_event_playback.h	0	0	
+src/game/network_event_playback.cpp	9	0	
+include/game/network_game_info.h	0	0	three members without a name
+include/game/network_host_info.h	0	0	
+include/game/network_lobby.h	0	0	what it was for is not known
+src/game/network_lobby.cpp	1	0	
+include/game/network_manager.h	3	0	
+src/game/network_manager.cpp	31	2	new in Complete; t_network_manager::is_active fits at eight places, not proven
+include/game/network_message.h	0	0	
+src/game/network_message.cpp	5	0	
+include/game/network_message_processor.h	0	0	
+include/game/network_peer.h	1	0	
+src/game/network_peer.cpp	21	0	new in Complete; a wide name is copied to a narrow one twice, its helper is not known
+include/game/network_player_info.h	1	0	
+include/game/network_player_map.h	0	0	
+src/game/network_player_map.cpp	4	0	
+src/game/network_session.cpp	3	0	
+include/game/network_setup.h	1	0	four members without a name
+include/game/new_game_details.h	6	0	m_unknown_102: no name that is proven
+src/game/new_game_details.cpp	3	0	
+include/game/new_map_dialog.h	6	0	m_unknown_178 and m_unknown_194: no names for them
+src/game/new_map_dialog.cpp	55	0	set: exact only in MAX today; the constructor has 32 to 48 bytes of locals more in 2002
 
 # 7: new_map_options_dialog to scrollbar
 include/game/new_map_options_dialog.h	3	0	-

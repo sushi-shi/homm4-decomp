@@ -365,24 +365,24 @@ t_adv_vein::t_adv_vein(std::string const& model_name)
 	m_material = static_cast<t_material>(get_major_subtype());
 	switch (m_material)
 	{
-		case k_gold:
-			m_cost[k_gold] = 15000;
-			m_cost[k_wood] = 20;
-			m_cost[k_ore] = 20;
-			break;
-		case k_wood:
-		case k_ore:
-			m_cost[k_gold] = 2500;
-			break;
-		case k_crystal:
-		case k_sulfur:
-		case k_gems:
-			m_cost[k_gold] = 4000;
-			m_cost[k_wood] = 10;
-			break;
-		case k_mercury:
-			m_cost[k_gold] = 5000;
-			break;
+	case k_gold:
+		m_cost[k_gold] = 15000;
+		m_cost[k_wood] = 20;
+		m_cost[k_ore] = 20;
+		break;
+	case k_wood:
+	case k_ore:
+		m_cost[k_gold] = 2500;
+		break;
+	case k_crystal:
+	case k_sulfur:
+	case k_gems:
+		m_cost[k_gold] = 4000;
+		m_cost[k_wood] = 10;
+		break;
+	case k_mercury:
+		m_cost[k_gold] = 5000;
+		break;
 	}
 }
 
@@ -449,6 +449,7 @@ void t_adv_vein::activate_trigger(t_army* army, t_adv_map_point const& point, t_
 	position = get_position();
 	player->spend(m_cost);
 	frame->update();
+
 	t_adventure_map* map = frame->get_map();
 
 	mine->place(*map, position);
@@ -480,9 +481,9 @@ float t_adv_vein::ai_value(t_adventure_ai const& ai, t_creature_array const& arm
 VA(0x0079e660, 0x31)
 void t_adv_vein::place(t_adventure_map& map, t_adv_map_point const& point)
 {
-	t_stationary_adventure_object::place(map, point);
 	int income;
 
+	t_stationary_adventure_object::place(map, point);
 	if (m_material == k_gold)
 		income = k_gold_income;
 	else

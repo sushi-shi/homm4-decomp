@@ -141,7 +141,7 @@ bool t_caravan::read(std::streambuf& stream, unsigned short version)
 		t_adventure_tile const* tile = &m_map->get_adv_tile(point);
 		int const*              trigger;
 
-		for (trigger = tile->triggers_begin(false); m_destination == 0 && trigger != tile->triggers_end(false); ++trigger)
+		for (trigger = tile->triggers_begin(false); m_destination.get() == 0 && trigger != tile->triggers_end(false); ++trigger)
 		{
 			t_abstract_adv_object* object = &m_map->get_object(*trigger);
 			t_town*                town = dynamic_cast<t_town*>(object);
@@ -149,7 +149,7 @@ bool t_caravan::read(std::streambuf& stream, unsigned short version)
 			if (town != 0)
 				m_destination = town;
 		}
-		if (m_destination == 0)
+		if (m_destination.get() == 0)
 			return false;
 
 		t_adventure_object* origin = 0;
@@ -199,7 +199,7 @@ bool t_caravan::read(std::streambuf& stream, unsigned short version)
 		unsigned int id = read_adventure_global_id(stream);
 
 		m_destination = dynamic_cast<t_town*>(m_map->get_object_by_global_id(id));
-		if (m_destination == 0)
+		if (m_destination.get() == 0)
 			return false;
 		if (!read_string16(stream, m_origin_name))
 			return false;

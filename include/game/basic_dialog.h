@@ -70,6 +70,7 @@ public:
 	void add_experience_icon();
 	void add_hit_points(int amount, bool is_percentage);
 	void add_luck(int amount);
+	void add_mana(int amount);
 	void add_material(t_material material, int count, bool show_sign, bool per_day);
 	void add_materials(t_material_array const& materials, bool show_sign);
 	void add_morale(int amount);

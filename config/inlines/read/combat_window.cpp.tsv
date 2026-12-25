@@ -54,7 +54,7 @@ t_combat_window::cast_spell_click(t_button *)	92001b35e4a4	names1	equal to 2002
 t_combat_window::create_battlefield(t_battlefield_creator &, bool, t_town_type, t_town_type, int)	cac2479efae6	names1	the two armies, the sizes and the window as in 2002; there it has no parameters, one call more on the tile and other preset maps
 t_combat_window::create_buttons(t_window *)	be872fe18619	names1	equal to 2002
 t_combat_window::create_displays(t_window *)	ecef7bd62055	names1	equal to 2002
-t_combat_window::defend_click(t_button *)	4adbc80a517a	names1	2002 writes the network message here itself; else equal; Complete's message as on the Mac 2.2.2
+t_combat_window::defend_click(t_button *)	4adbc80a517a	names1	another version of the network message in 2002, else equal; Complete's message as on the Mac 2.2.2
 t_combat_window::display_creature_action(t_combat_action_message_displayer &, const t_combat_action_message &)	c01d44422d46	names1	equal to 2002
 t_combat_window::display_creature_ready(const t_combat_creature *)	ab60f0315917	names1	as in 2002; the robe of the guardian is Complete's
 t_combat_window::enable_all_buttons(bool)	c8caf4fccacb	names1	equal to 2002
@@ -64,7 +64,7 @@ t_combat_window::enable_cast_spell(bool)	301b19597322	names1	equal to 2002
 t_combat_window::enable_options(bool)	214113f862aa	names1	equal to 2002
 t_combat_window::enable_wait(bool)	f9d7f557efb2	names1	equal to 2002
 t_combat_window::end_displayed_creature_action(t_combat_action_message_displayer &)	be6a9ed6e340	names1	equal to 2002
-t_combat_window::force_combat_termination(t_combat_result)	a14a0ca4c99f	names1	2002 writes a network message here and has no listeners; the two loops over the creatures are equal
+t_combat_window::force_combat_termination(t_combat_result)	a14a0ca4c99f	names1	2002 has the calls of a network message here and no listeners; the two loops over the creatures are equal
 t_combat_window::get_new_army_ptr()	a2d698e1dd1e	names1	equal to 2002
 t_combat_window::get_terrain_map()	2a894d09cccf	names1	equal to 2002
 t_combat_window::initialize()	55b1c5ee3f84	names1	as in 2002; the network's part and m_declined_retreat = false are Complete's
@@ -84,11 +84,11 @@ t_combat_window::net_move_to_attack(t_network_message *)	6166ffc5850b	names1	Com
 t_combat_window::net_request_surrender()	3868e47aaebc	names1	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
 t_combat_window::net_retreat(t_network_message *)	6a484cf71656	names1	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
 t_combat_window::net_send_action_started(unsigned int)	3c69c7df256b	names1	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
-t_combat_window::net_send_auto_combat()	1e3fff9fdd55	names1	another version of the network in 2002 (it writes the message into a buffer itself); read beside the Mac 2.2.2, same calls and conditions
-t_combat_window::net_send_begin_move(const t_map_point_2d &)	78fd1aae1f75	names1	another version of the network in 2002 (it writes the message into a buffer itself); read beside the Mac 2.2.2, same calls and conditions
+t_combat_window::net_send_auto_combat()	1e3fff9fdd55	names1	another version of the network in 2002; read beside the Mac 2.2.2, same calls and conditions
+t_combat_window::net_send_begin_move(const t_map_point_2d &)	78fd1aae1f75	names1	another version of the network in 2002; read beside the Mac 2.2.2, same calls and conditions
 t_combat_window::net_send_begin_ranged_attack(const t_combat_target &)	5ae03dd5ad33	names1	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
 t_combat_window::net_send_first_action_received()	edb6ae183286	names1	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
-t_combat_window::net_send_move_to_attack(const t_combat_target &, const t_map_point_2d &, bool)	1dfc1879f91d	names1	another version of the network in 2002 (it writes the message into a buffer itself); read beside the Mac 2.2.2, same calls and conditions
+t_combat_window::net_send_move_to_attack(const t_combat_target &, const t_map_point_2d &, bool)	1dfc1879f91d	names1	another version of the network in 2002; read beside the Mac 2.2.2, same calls and conditions
 t_combat_window::net_send_retreat()	838ef42b06ff	names1	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
 t_combat_window::net_send_skip_creature_id()	c76600dea349	names1	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
 t_combat_window::net_surrender_requested(t_network_message *)	5afeb01124e1	names1	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
@@ -113,7 +113,7 @@ t_combat_window::t_combat_window(t_combat_context *, t_window *, const int *, co
 t_combat_window::t_combat_window(t_combat_context *, t_window *, const t_combat_escape_data *, int)	2c8a686756b1	names1	2002's constructor (0x183); the escape data, the seed, the creators, the town and the grid are Complete's
 t_combat_window::t_combat_window(t_saved_combat &, t_window *)	7e79e9201356	names1	as in 2002; the members and flags of the network, the boats' town types, !is_sea_battle and the grid are Complete's
 t_combat_window::update_status_icons()	2cbb8b895d4c	names1	equal to 2002
-t_combat_window::wait_click(t_button *)	b7a27ff41230	names1	2002 writes the network message here itself; else equal; Complete's message as on the Mac 2.2.2
+t_combat_window::wait_click(t_button *)	b7a27ff41230	names1	another version of the network message in 2002, else equal; Complete's message as on the Mac 2.2.2
 t_combat_window::~t_combat_window()	33db867b61c3	names1	as in 2002; the network manager and the cheat window are Complete's
 tighten_square_formation(t_battlefield &, t_combat_creature **)	fa769de48ab2	names1	equal to 2002
 tighten_tight_formation(t_battlefield &, t_combat_creature **)	daa131b2ef01	names1	equal to 2002

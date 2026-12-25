@@ -10,8 +10,8 @@
 #include "abstract_grail_data_source.h"
 #include "abstract_script_action.h"
 #include "abstract_town.h"
+#include "adv_actor_model.h"
 #include "adv_actor_model_cache.h"
-#include <iostream>
 #include "adventure_ai.h"
 #include "adventure_frame.h"
 #include "adventure_map.h"
@@ -57,6 +57,8 @@
 #include "town.h"
 #include "turn_duration_timer.h"
 #include "va.h"
+
+#include <iostream>
 
 static int const k_map_version = 10;
 static int const k_map_version_artifacts = 2;

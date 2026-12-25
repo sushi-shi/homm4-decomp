@@ -15,8 +15,8 @@ authoritative. Supply your own executables.
 
 **Windows `heroes4.exe`: 99.96% matched (MAX)**
 
-- Functions exact: 23,546 / 23,570 (99.89%), 99.12% of the code by size
-- Linked executable: 10.32% of the file identical to the original at the same offsets (710,976 / 6,885,376 bytes; sizes differ: `.text`, `.rdata`, `.data`), linked 2026-12-25
+- Functions exact: 23,551 / 23,570 (99.91%), 99.24% of the code by size
+- Linked executable: 9.49% of the file identical to the original at the same offsets (653,680 / 6,885,376 bytes; sizes differ: `.text`, `.rdata`, `.data`), linked 2026-12-25
 
 <details><summary>Details</summary>
 
@@ -24,8 +24,8 @@ Weighted by size over 4,898,594 bytes of code. A function that is not exact coun
 
 | Score | Functions exact | Weighted | Meaning                                        |
 | :---- | --------------: | -------: | :--------------------------------------------- |
-| CUR   |          23,542 |   99.95% | last measured score                            |
-| MAX   |          23,546 |   99.96% | best result for each function's current source |
+| CUR   |          23,549 |   99.96% | last measured score                            |
+| MAX   |          23,551 |   99.96% | best result for each function's current source |
 
 **Linked executable and the original** (linked 2026-12-25): each section byte for byte at the same file offset, so one
 function that is too long or too short moves every byte behind it. The size in memory of `.data` includes `.bss`. The
@@ -34,35 +34,34 @@ changed in the file later. GOG also wrote `.rsrc` anew, so that section cannot b
 
 | Section    |     Identical bytes | Identical | Size in the file (original / ours) | Size in memory (original / ours) |
 | :--------- | ------------------: | --------: | ---------------------------------: | -------------------------------: |
-| headers    |       3,939 / 4,096 |    96.16% |                      4,096 / 4,096 |                                  |
-| `.text`    | 270,819 / 5,697,536 |     4.75% |              5,697,536 / 5,697,536 |  5,694,194 / 5,694,050 (differs) |
-| `.rdata`   |   383,330 / 876,544 |    43.73% |                  876,544 / 876,544 |      873,721 / 873,628 (differs) |
-| `.data`    |    49,205 / 294,912 |    16.68% |                  294,912 / 294,912 |      587,557 / 580,069 (differs) |
+| headers    |       3,761 / 4,096 |    91.82% |                      4,096 / 4,096 |                                  |
+| `.text`    | 223,849 / 5,697,536 |     3.92% |              5,697,536 / 5,697,536 |  5,694,194 / 5,693,858 (differs) |
+| `.rdata`   |   372,048 / 876,544 |    42.44% |                  876,544 / 876,544 |      873,721 / 873,628 (differs) |
+| `.data`    |    50,339 / 294,912 |    17.06% |                  294,912 / 294,912 |      587,557 / 580,549 (differs) |
 | `.rsrc`    |      3,683 / 12,288 |    29.97% |                    12,288 / 12,288 |                  11,128 / 11,128 |
-| whole file | 710,976 / 6,885,376 |    10.32% |              6,885,376 / 6,885,376 |                                  |
+| whole file | 653,680 / 6,885,376 |     9.49% |              6,885,376 / 6,885,376 |                                  |
 
 Known gaps: data of the original for which we have no variable, listed in
 [config/retail/gaps.tsv](config/retail/gaps.tsv). Nothing is put in their place.
 
 | Address    | Section | Bytes | Between                           | What it seems to be                                              |
 | :--------- | :------ | ----: | :-------------------------------- | :--------------------------------------------------------------- |
-| `0xa87938` | `.data` |   464 | `windows_game`, `deflate`         | the GameSpy library in C, whose functions the linker dropped     |
 | `0xabe880` | `.bss`  | 4,096 | `memory_manager`, `memory_window` | a variable of memory_manager.cpp, as old as its pool initializer |
 | `0xad255c` | `.bss`  | 2,876 | `windows_game`, `haw32m`          | the GameSpy library                                              |
 
 | Module       | Units |      Functions exact MAX | Fuzzy MAX |
 | :----------- | ----: | -----------------------: | --------: |
-| `game`       |   643 | 23,488 / 23,512 (99.89%) |    99.96% |
+| `game`       |   643 | 23,493 / 23,512 (99.91%) |    99.96% |
 | `zlib-1.1.3` |    13 |        58 / 58 (100.00%) |   100.00% |
 
 Libraries (outside the scores):
 
-| Library            | Functions | Code (B) | Where it comes from                                         |
-| :----------------- | --------: | -------: | :---------------------------------------------------------- |
-| C and C++ runtime  |       952 |  117,147 | linked from Visual C++'s own `LIBCMT.LIB` and `LIBCPMT.LIB` |
-| SmartHeap 6.01     |       142 |   23,281 | not on the compiler's disc: cut out of the program          |
-| Miles Sound System |         6 |       45 | one object, cut out of the program                          |
-| DirectX 8          |         2 |       12 | identifiers, cut out of the program                         |
+| Library            | Functions | Code (B) | Where it comes from                                                  |
+| :----------------- | --------: | -------: | :------------------------------------------------------------------- |
+| C and C++ runtime  |       952 |  117,147 | linked from Visual C++'s own `LIBCMT.LIB` and `LIBCPMT.LIB`          |
+| SmartHeap 6.01     |       142 |   23,281 | not on the compiler's disc: cut out of the program                   |
+| Miles Sound System |         6 |       45 | one object, cut out of the program                                   |
+| DirectX 8          |         2 |       12 | linked from the SDK's own `ddraw.lib`, `dsound.lib` and `dxguid.lib` |
 
 The scores of each function are in [config/match_baseline.tsv](config/match_baseline.tsv).
 

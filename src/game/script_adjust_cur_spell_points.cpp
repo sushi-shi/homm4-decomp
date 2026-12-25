@@ -28,7 +28,7 @@ namespace
 }
 
 // The number is that of the script, also if the hero got less.
-VA(0x0081D3F0, 0x84)
+VA(0x0081d3f0, 0x84)
 void t_script_increase_cur_spell_points::add_icons(t_basic_dialog* dialog, t_counted_ptr<t_script_action_execution_context> execution) const
 {
 	t_adjust_spell_points_execution_context const* context = dynamic_cast<t_adjust_spell_points_execution_context const*>(execution.get());
@@ -37,7 +37,7 @@ void t_script_increase_cur_spell_points::add_icons(t_basic_dialog* dialog, t_cou
 		dialog->add_spell_points(get_adjustment());
 }
 
-VA(0x0081D480, 0x85)
+VA(0x0081d480, 0x85)
 void t_script_increase_cur_spell_points::make_adjustment(t_adventure_map* map, t_hero* hero,
                                                          t_counted_ptr<t_script_action_execution_context>& execution) const
 {
@@ -53,7 +53,7 @@ void t_script_increase_cur_spell_points::make_adjustment(t_adventure_map* map, t
 	}
 }
 
-VA(0x0081D510, 0x86)
+VA(0x0081d510, 0x86)
 void t_script_decrease_cur_spell_points::add_icons(t_basic_dialog* dialog, t_counted_ptr<t_script_action_execution_context> execution) const
 {
 	t_adjust_spell_points_execution_context const* context = dynamic_cast<t_adjust_spell_points_execution_context const*>(execution.get());
@@ -62,7 +62,7 @@ void t_script_decrease_cur_spell_points::add_icons(t_basic_dialog* dialog, t_cou
 		dialog->add_spell_points(-get_adjustment());
 }
 
-VA(0x0081D5A0, 0x7f)
+VA(0x0081d5a0, 0x7f)
 void t_script_decrease_cur_spell_points::make_adjustment(t_adventure_map* map, t_hero* hero,
                                                          t_counted_ptr<t_script_action_execution_context>& execution) const
 {

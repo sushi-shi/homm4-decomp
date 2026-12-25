@@ -73,7 +73,7 @@ enum t_artifact_effect_type
 	k_artifact_effect_type_count
 };
 
-// Evidence: t_influence_visitor::check_target (0x005CFF30) compares the side and get_const_hero with it.
+// Evidence: t_influence_visitor::check_target (0x005cff30) compares the side and get_const_hero with it.
 enum t_artifact_target
 {
 	k_artifact_target_owner, // the hero who wears it

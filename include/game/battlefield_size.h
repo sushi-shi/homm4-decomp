@@ -1,7 +1,7 @@
 // Sizes on the battlefield.
 //
 // Evidence: 84 units of the battlefield store these five pairs one after the other, behind k_tile_size. The
-// names are ours. get_edge_distance (0x005F44A0) shows the half cell; what the other three measure is not known yet.
+// names are ours. get_edge_distance (0x005f44a0) shows the half cell; what the other three measure is not known yet.
 #ifndef BATTLEFIELD_SIZE_H
 #define BATTLEFIELD_SIZE_H
 

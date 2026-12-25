@@ -4,7 +4,6 @@
 
 #include <math.h>
 
-#include "abstract_adventure_map.h"
 #include "adventure_map.h"
 #include "army.h"
 #include "army_array.h"

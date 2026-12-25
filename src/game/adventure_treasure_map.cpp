@@ -8,7 +8,6 @@
 #include "paint_surface.h"
 #include "path_arrow.h"
 #include "tile_size.h"
-#include "windows_game.h"
 
 #include "va.h"
 

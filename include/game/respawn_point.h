@@ -1,6 +1,6 @@
 // The place where a wandering army appears again some time after its defeat.
 //
-// Evidence: the constructor (0x00802CE0) fills all the members.
+// Evidence: the constructor (0x00802ce0) fills all the members.
 #ifndef RESPAWN_POINT_H
 #define RESPAWN_POINT_H
 

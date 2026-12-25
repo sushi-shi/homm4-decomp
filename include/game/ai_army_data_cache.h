@@ -1,7 +1,7 @@
 // What the computer player remembers of an army during its turn.
 //
-// Evidence: the constructor (inline in 0x0063F3C0), start_turn (inline in 0x00642380) and the assignment (inline in
-// 0x006424B0) have the members. The debug build has the names of the functions; which of the three flags is which, and
+// Evidence: the constructor (inline in 0x0063f3c0), start_turn (inline in 0x00642380) and the assignment (inline in
+// 0x006424b0) have the members. The debug build has the names of the functions; which of the three flags is which, and
 // what the members called unknown are, is not known.
 #ifndef AI_ARMY_DATA_CACHE_H
 #define AI_ARMY_DATA_CACHE_H

@@ -1,7 +1,6 @@
 // The adventure map with everything on it, and the state of the game.
 //
-// Evidence: only the members that the units matched so far use are described. The debug map has the
-// names of the functions.
+// Evidence: the debug map has the names of the functions.
 #ifndef ADVENTURE_MAP_H
 #define ADVENTURE_MAP_H
 

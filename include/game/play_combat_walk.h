@@ -1,6 +1,6 @@
 // Lets a creature walk along a path on the battlefield.
 //
-// Evidence: 0x007DE960 to 0x007DEFD0. end_move is in the debug build only.
+// Evidence: 0x007de960 to 0x007defd0. end_move is in the debug build only.
 #ifndef PLAY_COMBAT_WALK_H
 #define PLAY_COMBAT_WALK_H
 

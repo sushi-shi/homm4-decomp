@@ -1,7 +1,7 @@
 // Shows an actor that stands for a spell on the battlefield. It does something at the key frame and removes the actor at the
 // end.
 //
-// Evidence: the constructor 0x0085E430 gives the layout, on_idle (0x0085E630) the use of the members.
+// Evidence: the constructor 0x0085e430 gives the layout, on_idle (0x0085e630) the use of the members.
 #ifndef SPELL_ACTOR_ANIMATION_H
 #define SPELL_ACTOR_ANIMATION_H
 

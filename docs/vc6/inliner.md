@@ -104,6 +104,25 @@ The exception table then says what is in the block: here no state without an act
 four and one calls of a member function under `if (false)` is exact with both compilers. Functions that are empty in the release are out: five
 copies take shares of the budget, and no cost from 0 to 48 beside them gives the calls of the original. What the calls are is not known.
 
+### What a helper costs is proven
+
+A function that lacks cost can lack it in its own text or in what is copied into it. The two count differently: 1 tuple more in the
+function itself raises its budget by 2, 1 tuple more in a copied function lowers it by 1 for each copy.
+
+For the shared helpers the exact functions answer it. Change the cost of such a helper by 1 in the replay, or the price of each call
+of it, and some exact function gets other calls. So these have the right cost to the tuple:
+
+- `t_counted_object::add_reference` (34) and `remove_reference` (59);
+- the constructors, the destructor and the assignments of `t_counted_ptr`, and those of `t_counted_ptr_base` but for its two plain
+  constructors, which may cost up to 3 more;
+- `t_external_string::get` (41) and the conversion to a string;
+- `get<T>` (52) and `put<T>` (51) of a stream, `t_streambuf_read_failure()` and `t_streambuf_write_failure()` (54 each);
+- the destructor and the assignment of `t_handler_1`.
+
+An open function whose copies are only such helpers lacks something of its own.
+
+The name of a function in the debug build fixes the price of its calls, because it tells the class, the result and each parameter.
+
 ## Calls that are never replaced
 
 | `homm4 vc6 predict-inline` says | Meaning |

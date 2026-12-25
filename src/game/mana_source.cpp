@@ -53,9 +53,9 @@ static void show_bonus(t_hero* hero, int bonus, t_basic_dialog* dialog)
 
 	t_bitmap_group_window* icon = new t_bitmap_group_window(bitmaps, t_screen_point(0, 0), "spell_points", window);
 
-	text = format_string("%+i %s", bonus, k_text_spell_points.c_str());
+	text = format_string("%+i %s", bonus, k_text_spell_points.c_str()); // Dead in retail (never read)
 	point.x = icon->get_width() / 2;
-	point.y = icon->get_height() + 5;
+	point.y = icon->get_height() + 5; // Dead in retail (never read)
 
 	int const     k_gap = 5;
 	int const     k_text_height = 18;
@@ -171,8 +171,10 @@ int t_mana_source::get_charge_rate() const
 	return k_charge_rates[type];
 }
 
-// Evidence: the original calls it in both users, so it costs 175 or more. With one && or `int i`
-// outside of the loop it is less.
+// Retail bug: a dead hero counts here, though it gets nothing.
+//
+// Evidence: two tests, one in the other. With && the compiler copies the function into its callers,
+// and the original calls it.
 VA(0x00779a00, 0x8a)
 bool t_mana_source::benefits(t_army* army) const
 {

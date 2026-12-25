@@ -1,4 +1,4 @@
-//! Runs the reader of each kind over every member and file.
+//! Runs a check of each kind, such as its reader, over every member and file.
 
 use std::collections::BTreeMap;
 
@@ -8,7 +8,9 @@ use homm4_h4r::Entry;
 
 use crate::archive::{latin1, Archive, Failure};
 use crate::loose::File;
-use crate::read::read;
+
+/// What is done with the bytes of a file of a kind: how many were used, or nothing if the kind cannot be handled.
+pub type Check = fn(&str, &[u8]) -> Option<Result<usize, Failure>>;
 
 /// Outcome for one member or file.
 enum Outcome {
@@ -54,15 +56,16 @@ impl Counts {
 
 /// Prints one line for each kind, or for the one asked for, and every failure. False if something failed or nothing
 /// was found.
-pub fn run(archives: &[Archive], files: &[File], only: Option<&str>) -> bool {
+pub fn run(archives: &[Archive], files: &[File], only: Option<&str>, check: Check) -> bool {
     let mut counts = Counts::default();
     for archive in archives {
-        for (entry, outcome) in outcomes(archive, only) {
+        for (entry, outcome) in outcomes(archive, only, check) {
             counts.add(kind(entry.name), outcome);
         }
     }
     for file in files.iter().filter(|file| only.is_none_or(|only| file.kind == only)) {
-        let outcome = file.bytes().map_or_else(Outcome::Failed, |bytes| check(file.kind, &file.name(), &bytes));
+        let outcome =
+            file.bytes().map_or_else(Outcome::Failed, |bytes| outcome(check, file.kind, &file.name(), &bytes));
         counts.add(file.kind.to_owned(), outcome);
     }
     let Counts { kinds, failures } = counts;
@@ -77,33 +80,35 @@ pub fn run(archives: &[Archive], files: &[File], only: Option<&str>) -> bool {
     failures.is_empty() && !kinds.is_empty()
 }
 
-fn outcomes<'a>(archive: &'a Archive, only: Option<&str>) -> Vec<(Entry<'a>, Outcome)> {
+fn outcomes<'a>(archive: &'a Archive, only: Option<&str>, check: Check) -> Vec<(Entry<'a>, Outcome)> {
     let mut entries = archive.entries();
     entries.retain(|entry| only.is_none_or(|only| kind(entry.name) == only));
     let mut outcomes = Vec::with_capacity(entries.len());
     for batch in archive.batches(entries) {
         outcomes.par_extend(batch.into_par_iter().map(|(entry, packed)| {
-            let outcome = packed.map_or_else(Outcome::Failed, |packed| member(archive, &entry, packed));
+            let outcome = packed.map_or_else(Outcome::Failed, |packed| member(archive, &entry, packed, check));
             (entry, outcome)
         }));
     }
     outcomes
 }
 
-fn member(archive: &Archive, entry: &Entry<'_>, packed: Vec<u8>) -> Outcome {
+fn member(archive: &Archive, entry: &Entry<'_>, packed: Vec<u8>, check: Check) -> Outcome {
     match archive.unpack(entry, packed) {
         Ok(None) => Outcome::Alias,
-        Ok(Some(bytes)) => check(&kind(entry.name), &format!("{} {}", archive.name(), latin1(entry.name)), &bytes),
+        Ok(Some(bytes)) => {
+            outcome(check, &kind(entry.name), &format!("{} {}", archive.name(), latin1(entry.name)), &bytes)
+        }
         Err(failure) => Outcome::Failed(failure),
     }
 }
 
-fn check(kind: &str, name: &str, bytes: &[u8]) -> Outcome {
+fn outcome(check: Check, kind: &str, name: &str, bytes: &[u8]) -> Outcome {
     let fail = |what: String| Outcome::Failed(format!("{name}: {what}"));
-    match read(kind, bytes) {
+    match check(kind, bytes) {
         None => Outcome::NoReader(bytes.len()),
         Some(Err(failure)) => fail(failure),
-        Some(Ok(used)) if used != bytes.len() => fail(format!("{used} of {} bytes read", bytes.len())),
+        Some(Ok(used)) if used != bytes.len() => fail(format!("{used} of {} bytes used", bytes.len())),
         Some(Ok(used)) => Outcome::Read(used),
     }
 }

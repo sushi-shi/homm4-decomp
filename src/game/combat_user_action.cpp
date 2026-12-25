@@ -1,5 +1,3 @@
-// What a click on the battlefield does: each action knows how it is carried out
-// and which cursor shows it.
 #include "precompiled.h"
 #include "combat_user_action.h"
 
@@ -16,6 +14,8 @@
 #include "mouse_window.h"
 #include "replace_keywords.h"
 #include "va.h"
+
+int const k_same_place_distance = 5; // in pixels
 
 namespace
 {
@@ -332,7 +332,7 @@ t_counted_ptr<t_combat_user_action> compare_user_actions(t_combat_user_action* o
 	distance = old_action->get_screen_point() - new_action->get_screen_point();
 	int square = distance.x * distance.x + distance.y * distance.y;
 
-	if (square >= 25)
+	if (square >= k_same_place_distance * k_same_place_distance)
 		return new_action;
 	return old_action;
 }

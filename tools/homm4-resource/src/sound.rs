@@ -5,7 +5,7 @@
 //!                                                                   else    length(4), then an MP3 stream
 //! ```
 
-use homm4_read::Reader;
+use homm4_read::{Full, Reader, Writer};
 
 use crate::{version16, Error};
 
@@ -59,5 +59,22 @@ impl<'a> Sound<'a> {
         };
         let data = reader.take(stored as usize)?;
         Ok(Self { channels, bits_per_sample, samples_per_second, size, unknown, encoding, data })
+    }
+
+    /// Writes the sound as it was read.
+    ///
+    /// # Errors
+    /// When there is no room for the bytes.
+    pub fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.u8(u8::from(self.encoding == Encoding::Mp3))?;
+        writer.u16(0)?;
+        writer.put(&[self.bits_per_sample, self.channels])?;
+        writer.u32(self.samples_per_second)?;
+        writer.u32(self.size)?;
+        writer.u16(self.unknown)?;
+        if self.encoding == Encoding::Mp3 {
+            writer.count32(self.data.len())?;
+        }
+        writer.put(self.data)
     }
 }

@@ -634,6 +634,28 @@ static bool should_retreat(t_battlefield& battlefield, bool defender)
 	return false;
 }
 
+// Dead in retail (never called): whether a side has lost the last hero that it brought along.
+//
+// Evidence: size and calls are those of the debug build, and the programs 1.0 and 1.1 have the
+// same function. suggest_retreat asks it there, behind can_retreat, and says nothing to a player
+// without a hero. Complete asks every player who can retreat.
+static bool no_heroes(t_battlefield& battlefield, bool defender)
+{
+	t_combat_creature_list::iterator iter = battlefield.creatures_begin();
+	t_combat_creature_list::iterator end = battlefield.creatures_end();
+
+	for (; iter != end; ++iter)
+	{
+		t_combat_creature const& creature = **iter;
+
+		if (creature.belongs_to_defender() != defender || creature.is_summoned())
+			continue;
+		if (creature.get_hero() != 0)
+			return false;
+	}
+	return true;
+}
+
 static bool suggest_retreat(t_battlefield& battlefield, bool defender)
 {
 	t_combat_window*            window = battlefield.get_combat_window();

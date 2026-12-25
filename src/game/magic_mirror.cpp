@@ -76,4 +76,3 @@ void cast_and_mirror(t_combat_creature* caster, t_combat_creature* target, t_spe
 		battlefield.add_action(new t_mirror_spell_action(target, combat_spell, power), false);
 	}
 }
-

@@ -1,4 +1,3 @@
-// Lets a creature fly to another place of the battlefield, over the objects that stand in its way.
 #include "precompiled.h"
 
 #include <algorithm>
@@ -263,7 +262,7 @@ void t_play_combat_flight::compute_distances(int frame)
 	if (action == k_combat_actor_action_prewalk && frame < frame_count)
 		prewalk_distance = (frame_count - frame) * m_creature.get_prewalk_distance() / frame_count;
 
-	int part = m_creature.get_postwalk_distance();
+	int postwalk_distance = m_creature.get_postwalk_distance();
 	int walk_count;
 	int animation_distance;
 	int distance;
@@ -271,21 +270,21 @@ void t_play_combat_flight::compute_distances(int frame)
 	if (action == k_combat_actor_action_postwalk)
 	{
 		walk_count = 0;
-		part = part * (frame_count - frame) / frame_count;
-		animation_distance = part;
+		postwalk_distance = postwalk_distance * (frame_count - frame) / frame_count;
+		animation_distance = postwalk_distance;
 	}
 	else
 	{
-		int rest = total_distance - prewalk_distance - part;
+		int rest = total_distance - prewalk_distance - postwalk_distance;
 
 		if (action == k_combat_actor_action_walk)
 			rest += walk_distance * frame / frame_count;
 		walk_count = rest / walk_distance;
 		if (walk_count < 0)
 			walk_count = 0;
-		if ((prewalk_distance + part) * 2 < rest - walk_count * walk_distance)
+		if ((prewalk_distance + postwalk_distance) * 2 < rest - walk_count * walk_distance)
 			walk_count++;
-		animation_distance = prewalk_distance + walk_count * walk_distance + part;
+		animation_distance = prewalk_distance + walk_count * walk_distance + postwalk_distance;
 		if (action == k_combat_actor_action_walk && walk_count > 0)
 			animation_distance -= walk_distance * frame / frame_count;
 	}
@@ -317,7 +316,7 @@ void t_play_combat_flight::compute_distances(int frame)
 			m_battlefield.set_current_action(m_creature, k_combat_actor_action_postwalk);
 			m_frames_left = m_creature.get_frame_count();
 		}
-		distance = part;
+		distance = postwalk_distance;
 		if (m_waypoint == m_end)
 			distance = waypoint_distance;
 		if (m_frames_left < 1)

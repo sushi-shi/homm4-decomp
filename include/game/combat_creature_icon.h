@@ -19,7 +19,6 @@ public:
 	void         set_creature(t_combat_creature const* creature, bool as_living);
 
 protected:
-
 	t_counted_const_ptr<t_combat_creature> m_creature; // 0 while the ring is empty
 	t_combat_window*                       m_combat_window;
 }; // SIZE(t_combat_creature_icon, 0xdc)

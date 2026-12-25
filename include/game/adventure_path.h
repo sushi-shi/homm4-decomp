@@ -30,28 +30,28 @@ enum t_army_path_state
 struct t_adventure_path_data
 {
 	unsigned          is_reached : 1;
-	t_direction       direction : 5; // of the last step
+	t_direction       direction : 5;        // of the last step
 	unsigned          blocked_by_enemy : 1; // the way leads through the reach of an enemy
-	unsigned          was_visited : 1;  // it stays if is_reached is taken back
+	unsigned          was_visited : 1;      // it stays if is_reached is taken back
 	unsigned          enemy_near : 1;      // an army that comes here can be attacked
 	t_direction       enemy_direction : 5; // the last step of the enemy
 	unsigned          enemy_distance : 5;
 	unsigned          enemy_can_attack : 1; // nothing stands at the corners of its last step
-	unsigned          is_dangerous : 1; // by the danger map of the computer player
+	unsigned          is_dangerous : 1;     // by the danger map of the computer player
 	unsigned          visible_enemy_near : 1;
 	t_direction       visible_enemy_direction : 5;
 	unsigned          visible_enemy_distance : 5;
 	unsigned          visible_enemy_can_attack : 1;
-	unsigned int      adjusted_move_cost; // with what barriers and dangers add for the computer player
-	float             barrier;            // for each ship to summon (1000) or to build, for the computer player
-	t_creature_array* enemy;              // that has to be fought here, for the computer player
-	float             danger;             // the part of the army's value that the way costs; from 1 on it is not taken
+	unsigned int      adjusted_move_cost;   // with what barriers and dangers add for the computer player
+	float             barrier;              // for each ship to summon (1000) or to build, for the computer player
+	t_creature_array* enemy;                // that has to be fought here, for the computer player
+	float             danger;               // the part of the army's value that the way costs; from 1 on it is not taken
 	t_adv_map_point   previous;
-	unsigned int      move_cost;     // from the start to this cell
-	unsigned int      movement_left; // the movement that is left when the army comes here
-	t_army_path_state state;         // a ship can only be boarded where it is k_army_path_on_land
+	unsigned int      move_cost;            // from the start to this cell
+	unsigned int      movement_left;        // the movement that is left when the army comes here
+	t_army_path_state state;                // a ship can only be boarded where it is k_army_path_on_land
 	unsigned short    step_count;
-	float             value;              // what the cell is worth for the computer player
+	float             value;                // what the cell is worth for the computer player
 }; // SIZE(t_adventure_path_data, 0x3c)
 
 struct t_adventure_path_point : public t_adventure_path_data, public t_adv_map_point

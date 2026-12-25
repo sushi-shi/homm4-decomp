@@ -24,7 +24,7 @@ public:
 private:
 	t_counted_ptr<t_memory_buffer_counted> m_old_state;
 	t_counted_ptr<t_memory_buffer_counted> m_new_state;
-	t_level_map_point_2d                   m_position;
+	t_level_map_point_2d                   m_position; // Dead in retail (never read)
 	bool                                   m_has_new_model;
 }; // SIZE(t_adventure_event_update, 0x4c)
 

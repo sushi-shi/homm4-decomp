@@ -10,7 +10,7 @@
 //!               offset(8) from version 4                               * from version 5
 //! ```
 
-use homm4_read::Reader;
+use homm4_read::{Full, Reader, Writer};
 
 use crate::{string16, version16, Error, Items, ScreenPoint};
 
@@ -31,6 +31,12 @@ pub struct Steps {
 impl Steps {
     fn read(reader: &mut Reader<'_>) -> Result<Self, Error> {
         Ok(Self { prewalk: reader.u16()?, walk: reader.u16()?, postwalk: reader.u16()? })
+    }
+
+    fn write(self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.u16(self.prewalk)?;
+        writer.u16(self.walk)?;
+        writer.u16(self.postwalk)
     }
 }
 
@@ -194,6 +200,13 @@ impl<'a> Action<'a> {
         }
         Ok(Self { name, frames_per_second, key_frame, sequences })
     }
+
+    fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.string16(self.name)?;
+        writer.u8(self.frames_per_second)?;
+        self.key_frame.map_or(Ok(()), |frame| writer.u8(frame))?;
+        self.sequences.iter().try_for_each(|sequence| writer.string16(sequence))
+    }
 }
 
 /// Definition of an actor on the adventure map.
@@ -229,6 +242,25 @@ impl<'a> AdvActor<'a> {
         let offset = if version >= 1 { ScreenPoint::read(reader)? } else { ScreenPoint::default() };
         let flag_offset = if version >= 3 { ScreenPoint::read(reader)? } else { ScreenPoint::default() };
         Ok(Self { version, footprint, steps, actions, offset, flag_offset })
+    }
+
+    /// Writes the definition as it was read.
+    ///
+    /// # Errors
+    /// When there is no room for the bytes.
+    pub fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.u16(self.version)?;
+        writer.u8(self.footprint)?;
+        self.steps.map_or(Ok(()), |steps| steps.write(writer))?;
+        writer.count16(self.actions.len())?;
+        self.actions.iter().try_for_each(|action| action.write(writer))?;
+        if self.version >= 1 {
+            self.offset.write(writer)?;
+        }
+        if self.version >= 3 {
+            self.flag_offset.write(writer)?;
+        }
+        Ok(())
     }
 }
 
@@ -295,5 +327,27 @@ impl<'a> CombatActor<'a> {
         let actions = Items::read(reader, count.into(), version >= 5, Action::read)?;
         let offset = if version >= 4 { ScreenPoint::read(reader)? } else { ScreenPoint::default() };
         Ok(Self { version, footprint, height, steps, missile_origins, actions, offset })
+    }
+
+    /// Writes the definition as it was read.
+    ///
+    /// # Errors
+    /// When there is no room for the bytes.
+    pub fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.u16(self.version)?;
+        writer.u8(self.footprint)?;
+        if self.version >= 2 {
+            writer.u8(self.height)?;
+        }
+        self.steps.map_or(Ok(()), |steps| steps.write(writer))?;
+        for MapPoint { row, column, height } in self.missile_origins.into_iter().flatten() {
+            [row, column, height].into_iter().try_for_each(|number| writer.i32(number))?;
+        }
+        writer.count16(self.actions.len())?;
+        self.actions.iter().try_for_each(|action| action.write(writer))?;
+        if self.version >= 4 {
+            self.offset.write(writer)?;
+        }
+        Ok(())
     }
 }

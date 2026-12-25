@@ -67,8 +67,6 @@ namespace t_adventure_event_functions
 		return buffer;
 	}
 
-	// Differs: we keep a zero in a register, so the ends of the two ways are not
-	// shared as in the game.
 	VA(0x00499570, 0x300)
 	void read_object_from_state_cache(t_adventure_object* object, t_counted_ptr<t_memory_buffer_counted> buffer)
 	{
@@ -83,7 +81,7 @@ namespace t_adventure_event_functions
 			t_float_object float_object(army);
 
 			army->clear();
-			get<bool>(filter);
+			get<bool>(filter); // that it is an army
 			army->read(filter, version);
 			army->read_postplacement(*army->get_map());
 			army->update_state();
@@ -98,7 +96,7 @@ namespace t_adventure_event_functions
 			t_qualified_adv_object_type type;
 			std::string                 model_name;
 
-			get<bool>(filter);
+			get<bool>(filter); // that it is no army
 			read_string16(filter, model_name);
 			if (!read(filter, type))
 				return;
@@ -213,7 +211,7 @@ void t_adventure_event_base::update()
 		finished();
 }
 
-// The linker kept the equal t_adv_object_flag::get_depth_offset.
+// Evidence: the linker kept the equal t_adv_object_flag::get_depth_offset.
 int t_adventure_event_base::get_event_type()
 {
 	return m_type;

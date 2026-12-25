@@ -1,5 +1,7 @@
 #include "precompiled.h"
+
 #include "resurrection_spell.h"
+
 #include "battlefield.h"
 #include "battlefield_window.h"
 #include "bitmap_cursor.h"
@@ -26,10 +28,11 @@
 
 namespace
 {
-t_combat_spell_registration<t_resurrection_spell> const k_resurrection_registration(k_spell_resurrection);
+	t_combat_spell_registration<t_resurrection_spell> const k_resurrection_registration(k_spell_resurrection);
 }
 
-t_resurrection_spell::t_resurrection_spell(t_battlefield& battlefield, t_spell spell) : t_combat_spell_single_target(battlefield, spell)
+t_resurrection_spell::t_resurrection_spell(t_battlefield& battlefield, t_spell spell)
+	: t_combat_spell_single_target(battlefield, spell)
 {
 }
 
@@ -120,7 +123,13 @@ static t_external_string const k_text_resurrect("resurrect.spells");
 
 static t_external_string const k_text_heal("heal.spells");
 
-static std::string get_name_text(t_combat_creature* creature, int number);
+VA(0x008045f0, 0x117)
+static std::string get_name_text(t_combat_creature* creature, int number)
+{
+	if (creature->get_hero() == 0)
+		return format_string("%i ", number) + creature->get_name(false, number);
+	return creature->get_name(false);
+}
 
 VA(0x00804360, 0x28b)
 std::string t_resurrection_spell::get_text(t_combat_creature* creature)
@@ -131,18 +140,12 @@ std::string t_resurrection_spell::get_text(t_combat_creature* creature)
 		return replace_keywords(k_text_heal, "%creatures", creature->get_name(false));
 
 	std::string name;
+	// Retail bug: one too many if the hit points come out even, and they do whenever the spell can
+	// raise all the dead. t_combat_creature::resurrect rounds up.
 	int         number = (power - creature->get_wounds()) / creature->get_hit_points() + 1;
 
 	name = get_name_text(creature, number);
 	return replace_keywords(k_text_resurrect, "%creatures", name);
-}
-
-VA(0x008045f0, 0x117)
-static std::string get_name_text(t_combat_creature* creature, int number)
-{
-	if (creature->get_hero() == 0)
-		return format_string("%i ", number) + creature->get_name(false, number);
-	return creature->get_name(false);
 }
 
 VA(0x00804710, 0x278)
@@ -272,10 +275,11 @@ void t_resurrection_spell::resurrect(t_counted_ptr<t_combat_creature> creature)
 
 namespace
 {
-t_combat_spell_registration<t_rebirth_spell> const k_rebirth_registration(k_spell_rebirth);
+	t_combat_spell_registration<t_rebirth_spell> const k_rebirth_registration(k_spell_rebirth);
 }
 
-t_rebirth_spell::t_rebirth_spell(t_battlefield& battlefield, t_spell spell) : t_resurrection_spell(battlefield, spell)
+t_rebirth_spell::t_rebirth_spell(t_battlefield& battlefield, t_spell spell)
+	: t_resurrection_spell(battlefield, spell)
 {
 }
 
@@ -324,29 +328,30 @@ t_combat_spell::t_action_list t_rebirth_spell::generate_combat_ai_action_list(t_
 
 namespace
 {
-class t_animate_dead : public t_resurrection_spell
-{
-public:
-	t_animate_dead(t_battlefield& battlefield, t_spell spell);
+	class t_animate_dead : public t_resurrection_spell
+	{
+	public:
+		t_animate_dead(t_battlefield& battlefield, t_spell spell);
 
-	virtual double                 ai_weight(t_combat_creature const& target) const;
-	virtual void                   cast_and_mirror(t_counted_ptr<t_combat_creature> target, int power);
-	virtual double                 get_cancel_weight(t_combat_creature const& target) const;
-	virtual t_combat_creature_list get_targets(t_screen_point const& point) const;
-	virtual t_creature_type        get_creature_type(t_combat_creature const& target) const;
+		virtual double                 ai_weight(t_combat_creature const& target) const;
+		virtual void                   cast_and_mirror(t_counted_ptr<t_combat_creature> target, int power);
+		virtual double                 get_cancel_weight(t_combat_creature const& target) const;
+		virtual t_combat_creature_list get_targets(t_screen_point const& point) const;
+		virtual t_creature_type        get_creature_type(t_combat_creature const& target) const;
 
-protected:
-	int                                      get_bodies_affected(t_combat_creature* creature) const;
-	virtual int                              get_health_power(t_combat_creature const& target) const;
-	virtual std::string                      get_text(t_combat_creature* creature);
-	virtual t_counted_ptr<t_combat_creature> create_creature(t_counted_ptr<t_combat_creature> target, double scale, bool defender);
-}; // SIZE(t_animate_dead, 0x40)
+	protected:
+		int                                      get_bodies_affected(t_combat_creature* creature) const;
+		virtual int                              get_health_power(t_combat_creature const& target) const;
+		virtual std::string                      get_text(t_combat_creature* creature);
+		virtual t_counted_ptr<t_combat_creature> create_creature(t_counted_ptr<t_combat_creature> target, double scale, bool defender);
+	}; // SIZE(t_animate_dead, 0x40)
 
-t_combat_spell_registration<t_animate_dead> const k_animate_dead_registration(k_spell_animate_dead);
-t_combat_spell_registration<t_animate_dead> const k_death_call_registration(k_spell_death_call);
+	t_combat_spell_registration<t_animate_dead> const k_animate_dead_registration(k_spell_animate_dead);
+	t_combat_spell_registration<t_animate_dead> const k_death_call_registration(k_spell_death_call);
 }
 
-t_animate_dead::t_animate_dead(t_battlefield& battlefield, t_spell spell) : t_resurrection_spell(battlefield, spell)
+t_animate_dead::t_animate_dead(t_battlefield& battlefield, t_spell spell)
+	: t_resurrection_spell(battlefield, spell)
 {
 }
 
@@ -507,27 +512,28 @@ t_counted_ptr<t_combat_creature> t_animate_dead::create_creature(t_counted_ptr<t
 
 namespace
 {
-class t_raise_undead : public t_animate_dead
-{
-public:
-	t_raise_undead(t_battlefield& battlefield, t_spell spell) : t_animate_dead(battlefield, spell)
+	class t_raise_undead : public t_animate_dead
 	{
-	}
+	public:
+		t_raise_undead(t_battlefield& battlefield, t_spell spell)
+			: t_animate_dead(battlefield, spell)
+		{
+		}
 
-	virtual double          ai_weight(t_combat_creature const& target) const;
-	virtual t_creature_type get_creature_type(t_combat_creature const& target) const;
+		virtual double          ai_weight(t_combat_creature const& target) const;
+		virtual t_creature_type get_creature_type(t_combat_creature const& target) const;
 
-protected:
-	virtual int                              get_basic_health_power() const;
-	virtual int                              get_health_power(t_combat_creature const& target) const;
-	virtual std::string                      get_text(t_combat_creature* creature);
-	int                                      get_undead_number(t_combat_creature const* creature) const;
-	virtual t_counted_ptr<t_combat_creature> create_creature(t_counted_ptr<t_combat_creature> target, double scale, bool defender);
-}; // SIZE(t_raise_undead, 0x40)
+	protected:
+		virtual int                              get_basic_health_power() const;
+		virtual int                              get_health_power(t_combat_creature const& target) const;
+		virtual std::string                      get_text(t_combat_creature* creature);
+		int                                      get_undead_number(t_combat_creature const* creature) const;
+		virtual t_counted_ptr<t_combat_creature> create_creature(t_counted_ptr<t_combat_creature> target, double scale, bool defender);
+	}; // SIZE(t_raise_undead, 0x40)
 
-t_combat_spell_registration<t_raise_undead> const k_raise_ghost_registration(k_spell_raise_ghost);
-t_combat_spell_registration<t_raise_undead> const k_raise_skeletons_registration(k_spell_raise_skeletons);
-t_combat_spell_registration<t_raise_undead> const k_raise_vampires_registration(k_spell_raise_vampires);
+	t_combat_spell_registration<t_raise_undead> const k_raise_ghost_registration(k_spell_raise_ghost);
+	t_combat_spell_registration<t_raise_undead> const k_raise_skeletons_registration(k_spell_raise_skeletons);
+	t_combat_spell_registration<t_raise_undead> const k_raise_vampires_registration(k_spell_raise_vampires);
 }
 
 VA(0x00806480, 0xf)
@@ -608,23 +614,24 @@ std::string t_raise_undead::get_text(t_combat_creature* creature)
 
 namespace
 {
-class t_acid : public t_animate_dead
-{
-public:
-	t_acid(t_battlefield& battlefield, t_spell spell) : t_animate_dead(battlefield, spell)
+	class t_acid : public t_animate_dead
 	{
-	}
+	public:
+		t_acid(t_battlefield& battlefield, t_spell spell)
+			: t_animate_dead(battlefield, spell)
+		{
+		}
 
-	virtual void                   cast_and_mirror(t_counted_ptr<t_combat_creature> target, int power);
-	virtual double                 get_cancel_weight(t_combat_creature const& target) const;
-	virtual t_combat_creature_list get_targets(t_screen_point const& point) const;
-	void                           potion_impact(t_counted_ptr<t_combat_creature> attacker, t_map_point_2d position, bool mirrored);
+		virtual void                   cast_and_mirror(t_counted_ptr<t_combat_creature> target, int power);
+		virtual double                 get_cancel_weight(t_combat_creature const& target) const;
+		virtual t_combat_creature_list get_targets(t_screen_point const& point) const;
+		void                           potion_impact(t_counted_ptr<t_combat_creature> attacker, t_map_point_2d position, bool mirrored);
 
-protected:
-	virtual std::string get_text(t_combat_creature* creature);
-}; // SIZE(t_acid, 0x40)
+	protected:
+		virtual std::string get_text(t_combat_creature* creature);
+	}; // SIZE(t_acid, 0x40)
 
-t_combat_spell_registration<t_acid> const k_acid_registration(k_spell_acid);
+	t_combat_spell_registration<t_acid> const k_acid_registration(k_spell_acid);
 }
 
 VA(0x00806c80, 0x1dc)
@@ -718,38 +725,38 @@ std::string t_acid::get_text(t_combat_creature* creature)
 
 namespace
 {
-// One creature dies and another one gets twice its hit points. The player first
-// chooses the one that dies.
-class t_sacrifice : public t_resurrection_spell
-{
-public:
-	t_sacrifice(t_battlefield& battlefield, t_spell spell);
+	// One creature dies and another one gets twice its hit points. The player first
+	// chooses the one that dies.
+	class t_sacrifice : public t_resurrection_spell
+	{
+	public:
+		t_sacrifice(t_battlefield& battlefield, t_spell spell);
 
-	virtual void                   begin_remote_casting(t_combat_target_list const& targets);
-	virtual bool                   can_cast(t_screen_point const& point) const;
-	virtual bool                   can_cast_on(t_combat_creature* target, std::string* reason) const;
-	virtual void                   cast_and_mirror(t_counted_ptr<t_combat_creature> target, int power);
-	virtual t_action_list          generate_combat_ai_action_list(t_combat_ai& ai);
-	virtual t_mouse_window*        get_spell_cursor() const;
-	virtual t_combat_creature_list get_targets(t_screen_point const& point) const;
-	virtual int                    get_value(t_combat_creature* creature) const;
-	virtual void                   initiate_remote_casting();
-	virtual bool                   left_click(t_screen_point const& point);
-	virtual t_mouse_window*        mouse_move(t_screen_point const& point, std::string& help_text);
+		virtual void                   begin_remote_casting(t_combat_target_list const& targets);
+		virtual bool                   can_cast(t_screen_point const& point) const;
+		virtual bool                   can_cast_on(t_combat_creature* target, std::string* reason) const;
+		virtual void                   cast_and_mirror(t_counted_ptr<t_combat_creature> target, int power);
+		virtual t_action_list          generate_combat_ai_action_list(t_combat_ai& ai);
+		virtual t_mouse_window*        get_spell_cursor() const;
+		virtual t_combat_creature_list get_targets(t_screen_point const& point) const;
+		virtual int                    get_value(t_combat_creature* creature) const;
+		virtual void                   initiate_remote_casting();
+		virtual bool                   left_click(t_screen_point const& point);
+		virtual t_mouse_window*        mouse_move(t_screen_point const& point, std::string& help_text);
 
-protected:
-	void         do_resurrection(t_window* window, t_combat_action_message message);
-	virtual int  get_basic_health_power() const;
-	virtual void resurrect(t_counted_ptr<t_combat_creature> creature);
+	protected:
+		void         do_resurrection(t_window* window, t_combat_action_message message);
+		virtual int  get_basic_health_power() const;
+		virtual void resurrect(t_counted_ptr<t_combat_creature> creature);
 
-	t_counted_ptr<t_combat_creature> m_client; // the one that gets the hit points
-	int                              m_health;
-	t_bitmap_cursor                  m_client_cursor;
-	t_bitmap_cursor                  m_sacrifice_cursor;
-	bool                             m_is_choosing_sacrifice;
-}; // SIZE(t_sacrifice, 0x5c)
+		t_counted_ptr<t_combat_creature> m_client; // the one that gets the hit points
+		int                              m_health;
+		t_bitmap_cursor                  m_client_cursor;
+		t_bitmap_cursor                  m_sacrifice_cursor;
+		bool                             m_is_choosing_sacrifice;
+	}; // SIZE(t_sacrifice, 0x5c)
 
-t_combat_spell_registration<t_sacrifice> const k_sacrifice_registration(k_spell_sacrifice);
+	t_combat_spell_registration<t_sacrifice> const k_sacrifice_registration(k_spell_sacrifice);
 }
 
 static t_bitmap_group_cache const k_sacrifice_cursor("cursor.combat.sacrifice");
@@ -757,7 +764,8 @@ static t_bitmap_group_cache const k_sacrifice_cursor("cursor.combat.sacrifice");
 static t_bitmap_group_cache const k_client_cursor("cursor.combat.sacrifice_client");
 
 VA(0x008077d0, 0x129)
-t_sacrifice::t_sacrifice(t_battlefield& battlefield, t_spell spell) : t_resurrection_spell(battlefield, spell)
+t_sacrifice::t_sacrifice(t_battlefield& battlefield, t_spell spell)
+	: t_resurrection_spell(battlefield, spell)
 {
 	m_is_choosing_sacrifice = true;
 	m_sacrifice_cursor.create(k_sacrifice_cursor.get());
@@ -773,6 +781,8 @@ bool t_sacrifice::can_cast(t_screen_point const& point) const
 	return t_resurrection_spell::can_cast(point);
 }
 
+// Retail bug: the number is set only when the spell is cast. The line of help for the second
+// creature asks for it before that, and gets whatever the memory held.
 int t_sacrifice::get_basic_health_power() const
 {
 	return m_health;

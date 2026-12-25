@@ -4,7 +4,7 @@ What the code and the data of Complete 3.0 (Heroes of Might and Magic IV with Th
 about errors that a player meets, and about features that were planned and never came. The first part says what one sees
 in the game; the address behind it, such as `0x004D8910`, is the function in `heroes4.exe` that does it.
 
-All of this is read in the reconstructed source, not played through. Tags: **[bug]** wrong behaviour, **[cut]** a feature
+All of this is read in the reconstructed source and in the maps, not played through. Tags: **[bug]** wrong behaviour, **[cut]** a feature
 that is not in the game any more, **[hidden]** something that works but is never shown, **[debug]** a tool of the
 developers.
 
@@ -28,6 +28,10 @@ developers.
   arrived.
 - **[bug] A teleporter can take you where you did not choose.** Scroll in its list, cancel, and the army goes to an exit
   all the same.
+- **[bug] A treasure behind a fight in an event is never paid.** Whoever wins, the game goes on as if the army had lost.
+  Two Pandora's boxes, one of them in the Chaos campaign, hold gold that nobody gets.
+- **[hidden] Nine pages of the stories** of the campaigns are written and cannot be reached: four in the campaign of Order,
+  one in that of Nature, four in The Gathering Storm.
 - **[bug] Three cheats do nothing at all**, and two others start a new game or save a picture of the map.
 - **[cut] Six artifacts of a "divine" level**, each made from pieces: the Holy Crown, the Vampiric Amulet, the Book of
   Enchantment, the Rod of Chaos, the Orb of Summoning and the Shield of Resistance.
@@ -153,8 +157,62 @@ The computer player rates everything in gold, and some of the sums are wrong.
 - For Divine Intervention it does not count the hit points of a dead hero if the spell is stronger than needed.
   `0x0078D7A0`
 
+## Stories and rewards that the maps lose
+
+An event of a map carries a script: texts, gifts, fights, what wins and what loses. Some of them cannot do what they were
+written for. This part is read in the scripts of the maps and in the code that runs them, and not seen in play. The names in
+quotes are those that the makers gave to their events; the player does not see them. How to read the scripts is in
+[Scripts](../formats/scripts.md).
+
+- **The reward after a fight.** An event can let creatures attack an army, and has one part for a victory and one for a
+  defeat. The game always goes on with the part for the defeat. `0x00824330` So nobody ever gets
+  - 100,000 gold, 24 ore, 5 crystal and 16 gems from the Pandora's box in the third map of the Chaos campaign, "The Strait
+    of the Lost", after the fight with 24 efreet;
+  - 10,000 gold and 8 to 15 of each other material from the Pandora's box in "The Ultimate Mug of Ale", after two cyclopes
+    and an archangel;
+  - the 6 morale for a garrison that beats the black dragons in the contest map "Who First".
+
+  The text after the ambush in "Life and Death", the fourth map of the Death campaign, is never shown for the same reason.
+  Other makers wrote the two parts the other way round, and there the game does what they wanted: the capture of Mirilass in
+  "Reflections" of the Nature campaign, the bandits in "First Contact" of The Gathering Storm, and the treasure in "Three
+  Queens". It looks as if they had noticed; that is our reading.
+- **Quests for the one who killed a monster** take anyone, as soon as the monster is dead. The game answers the question
+  for the number of a player with 0 for all of them. `0x00826190` These are the "Medusa Hunter" in the Nature campaign, the
+  sea monster in "Unhappy Times", the two dragons in "Danger in the Trees" and the gold golems in "Beebee and the Three
+  Pigs".
+- **"Who First"** has more of these. Its sleeping dragons never wake: they should on every second day, but the remainder of a
+  division is never 0 (see below). `0x0081FC00` And where a player whose number is drawn by lot, 1 to 6, should hear "Today
+  is your day!" and get 10,000 gold and a level, nobody is ever drawn, because every player has the number 0. Its Pandora's
+  box wins the map for whoever opens it, however the fight ends; that is an error of the map itself.
+- **Pages of the story that nobody sees.** The event has its text, and no place on the map has the name of the event:
+
+  | Campaign | Map | Event |
+  | --- | --- | --- |
+  | Order | "An Unusual Betrayal" | "News from Great Arcan": a messenger tells that the Immortal King marches on the city, and that the armies of the queen join him |
+  | Order | "An Unusual Betrayal" | "Witness to Mind Control": a genie who has fled from the troops of Lord Landrew |
+  | Order | "To Slay an Immortal" | "Nearing Mazellian": Solmyr and Daeraphena talk before the last fight |
+  | Order | "The Price of Peace" | "Titans approach" |
+  | Nature | "Together" | "Elwin reaches landing point on shore": he wakes on a ship with red sails |
+  | The Gathering Storm, Bard | "Thunderflash Mountains" | "Death's Gate" and "Going to Blightwood", two entries of the journal |
+  | The Gathering Storm, last campaign | "Final Showdown" | "Choices", on the Path of Might and the Path of Magic, and "Citadel" |
+
+- **Places that lead to nothing.** The other way round, the map has the place, and the event is missing: "18 centaurs join." in
+  the first map of the Might campaign, "half-dead" in the last one of Chaos, "a pirate's daughter" in the tutorial, "join2" in
+  "The Pass".
+- **The staff of "Internal Conflict".** One of the armies was to get a Staff of Enchantment. The event waits for a mark that no
+  other event sets.
+- **"Last Man Standing"** in Winds of War has ten texts for the victory and the defeat of its five heroes, Erutan, Mongo,
+  Mysterio, Spazz and Tarkin. Nothing calls them.
+
 ## Errors that makers of maps should know
 
+- **`combat`**, the attack on an army, always goes on with "If Defeated", also after a victory. What a victory should bring has
+  to stand there; a player who loses the fight then gets it, too. `0x00824330`
+- **`player(...)`** is 0 for every player. To find out who did something, ask with `is_color` and set a variable for each
+  color. `0x00826190`
+- **`disable_vc` and `enable_vc`** switch the usual victory, that of the last player left or of the owner of all towns, for all
+  players at once, whichever player the action names. `0x00837A70`, `0x00837A80`
+- **The script of a hero for a lost combat** runs for every hero who fell, also if the side of the hero won.
 - **`-x` in a script** is not the negative number: it gives 1 for 0, and 0 for everything else. Write `0 - x`.
   `0x0081FC20`
 - **Division and remainder** do not give their result. `x / y` gives `y`, or 1 if the result is 0, and the remainder is
@@ -257,9 +315,11 @@ them.
 
 ## Where it comes from
 
-- The errors are the comments with the heading `Retail bug:` in the source, 174 of them; `grep -rn "Retail bug:" src
+- The errors are the comments with the heading `Retail bug:` in the source, 210 of them; `grep -rn "Retail bug:" src
   include` lists all, also those that no player can notice. The code that never runs has the heading `Dead in retail`.
 - The texts are in `Data/text.h4r`, the tables `strings.Text` and `table.*`. A text counts as unused here if its name is
   not in `heroes4.exe` as a whole word and the program does not put it together from parts either. The editors use some
   texts of the same file, so a text alone does not say that the game was to have the feature.
+- The scripts of the maps come from a text form of all of them that the tools of this project write; what is missing was found
+  by comparing the names of events with those of the places, and those of variables, markers and colors with their uses.
 - What 2002 had is seen in the [debug map](../matching/naming.md#what-we-call-the-witnesses).

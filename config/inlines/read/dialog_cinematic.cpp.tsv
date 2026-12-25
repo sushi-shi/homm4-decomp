@@ -3,6 +3,6 @@ name	hash	note
 cinematic_exists(std::string)	e49a11ec5d54	Complete's own, not in 2002; read, nothing written out
 t_cinematic_window::cancel()	2b9db10e3c4f	equal to 2002
 t_cinematic_window::end(t_window *)	135773fccd74	equal to 2002, with cancel() as there
-t_cinematic_window::init_bink(t_window *, std::string, std::string, std::string, t_cinematic_frame, bool, int)	74bd04d68dd3	compiled with a bool for the kind of the frame (if and else for the switch) and one t_screen_point more behind rect, which nobody uses: equal
+t_cinematic_window::init_bink(t_window *, std::string, std::string, std::string, t_cinematic_frame, bool, int)	87abe459614d	one t_screen_point more behind rect, which nobody uses, is of 2002, put in (its name is ours); compiled with it and with a bool for the kind of the frame (if and else for the switch, whose third case is Complete's): equal
 t_cinematic_window::init_text_only(const std::string &, const t_screen_rect &, int, const t_pixel_24 &, bool, const t_pixel_24 &)	3ee4a61791ff	equal to 2002
 t_cinematic_window::t_cinematic_window(t_window *)	2b307e167225	equal to 2002

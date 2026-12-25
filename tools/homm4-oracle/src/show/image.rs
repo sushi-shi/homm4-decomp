@@ -21,6 +21,7 @@ pub fn image(out: &mut String, kind: &str, reader: &mut Reader<'_>) -> Option<Re
         "adv_object" => AdvObject::read(reader).map(|object| adv_object(out, &object)),
         "animation" => Animation::read(reader).map(|animation| {
             let Animation { version, delay, base, .. } = animation;
+            let base = (base.0.given(), base.1.given());
             line(out, format_args!("version {version}, {delay} ms for each frame, base {base:?}"));
             line(out, format_args!("order {:?}", animation.order().collect::<Vec<_>>()));
             layers(out, &animation.layers);
@@ -40,7 +41,7 @@ pub fn image(out: &mut String, kind: &str, reader: &mut Reader<'_>) -> Option<Re
                     (obstacle.hinders_movement, "hinders"),
                     (obstacle.obscures_vision, "obscures"),
                 ];
-                let words: Vec<_> = words.iter().filter(|(set, _)| *set).map(|(_, word)| *word).collect();
+                let words: Vec<_> = words.iter().filter(|(flag, _)| flag.is_set()).map(|(_, word)| *word).collect();
                 let Named { number, name } = obstacle.kind;
                 line(out, format_args!("type {number} {}\t{}", latin1(name), words.join(" ")));
             }
@@ -82,7 +83,7 @@ fn layers(out: &mut String, layers: &Layers<'_>) {
             Alpha::Solid => "solid",
             Alpha::Keyed => "colour 0 not seen",
             Alpha::Levels(_) => "alpha",
-            Alpha::Undrawn(_) => "never drawn",
+            Alpha::Undrawn(..) => "never drawn",
         };
         let (name, colors) = (latin1(layer.name), layer.palette.len());
         line(out, format_args!("{number}\t{name}\t{}\t{colors} colours, {alpha}", place(layer.rect)));

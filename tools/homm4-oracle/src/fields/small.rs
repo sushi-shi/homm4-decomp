@@ -133,11 +133,11 @@ impl Fields {
             self.number("frames per second", frames_per_second);
             self.flag("underlay", underlay);
             let Some(behaviour) = behaviour else { continue };
-            self.flag("blocks movement", behaviour.blocks_movement);
-            self.flag("can be destroyed", behaviour.can_be_destroyed);
-            self.flag("can be summoned", behaviour.can_be_summoned);
-            self.flag("hinders movement", behaviour.hinders_movement);
-            self.flag("obscures vision", behaviour.obscures_vision);
+            self.flag("blocks movement", behaviour.blocks_movement.is_set());
+            self.flag("can be destroyed", behaviour.can_be_destroyed.is_set());
+            self.flag("can be summoned", behaviour.can_be_summoned.is_set());
+            self.flag("hinders movement", behaviour.hinders_movement.is_set());
+            self.flag("obscures vision", behaviour.obscures_vision.is_set());
             self.number("type", behaviour.kind);
             self.text("keyword", behaviour.keyword);
         }

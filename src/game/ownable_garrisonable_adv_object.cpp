@@ -243,7 +243,7 @@ bool t_ownable_garrisonable_adv_object::read_events(std::streambuf& stream, int 
 	if (version >= 1)
 	{
 		script_version = get<unsigned short>(stream);
-		for (event_type = k_garrison_event_attacked; event_type < k_garrison_scriptable_event_count; enum_incr(event_type))
+		for (event_type = k_garrison_event_begin_combat; event_type < k_garrison_scriptable_event_count; enum_incr(event_type))
 		{
 			t_counted_ptr<t_ownable_built_in_event> event = new t_ownable_built_in_event;
 
@@ -309,7 +309,7 @@ bool t_ownable_garrisonable_adv_object::write_events(std::streambuf& stream) con
 	int                         count;
 
 	put<unsigned short>(stream, t_abstract_script_action::get_version());
-	for (event_type = k_garrison_event_attacked; event_type < k_garrison_scriptable_event_count; enum_incr(event_type))
+	for (event_type = k_garrison_event_begin_combat; event_type < k_garrison_scriptable_event_count; enum_incr(event_type))
 	{
 		if (!m_built_in_events[event_type]->write(stream))
 			return false;
@@ -602,7 +602,7 @@ void t_ownable_garrisonable_adv_object::on_end_turn()
 	t_owned_adv_object::on_end_turn();
 }
 
-// Folded with t_adv_dwelling::update_state.
+// Evidence: folded with t_adv_dwelling::update_state.
 void t_ownable_garrisonable_adv_object::update_state()
 {
 	t_owned_adv_object::update_state();
@@ -610,7 +610,7 @@ void t_ownable_garrisonable_adv_object::update_state()
 		m_map->record_update_event(this, false);
 }
 
-// Folded with t_creature_bank::on_event_record_start.
+// Evidence: folded with t_creature_bank::on_event_record_start.
 void t_ownable_garrisonable_adv_object::on_event_record_start()
 {
 	t_owned_adv_object::on_event_record_start();

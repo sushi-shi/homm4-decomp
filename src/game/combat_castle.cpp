@@ -39,7 +39,7 @@ bool t_combat_castle::read(std::streambuf& stream)
 	return true;
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 bool t_combat_castle::write(std::streambuf& stream) const
 {
 	put<unsigned char>(stream, 1);

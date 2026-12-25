@@ -33,8 +33,8 @@ private:
 }; // SIZE(t_script_material_quantity, 0x10)
 
 template <>
-class t_script_numeric_expression<k_expression_material_quantity>
-	: public t_script_numeric_expression_base<k_expression_material_quantity, t_script_material_quantity>
+class t_script_numeric_expression<k_script_numeric_material_quantity>
+	: public t_script_numeric_expression_base<k_script_numeric_material_quantity, t_script_material_quantity>
 {
 };
 

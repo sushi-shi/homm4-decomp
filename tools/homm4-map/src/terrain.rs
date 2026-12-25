@@ -1,15 +1,15 @@
 //! The ground: tiles and the heights of their corners.
 //!
 //! ```text
-//! tile        terrain(1) variant(1) road(1) rock(1) unknown(1) seen(4)
+//! tile        terrain(1) variant(1) road(1) rock(1) rock transition(1) seen(4)
 //!             count(1) { terrain(1) variant(1) image(2) mask(1) }...
 //!             count(1) { road(1) image(2) mask(1) }...
 //! heights     one byte for each corner
 //! ```
 
-use homm4_read::{Isometric, Reader};
+use homm4_read::{Full, Isometric, Reader, Writer};
 
-use crate::{below, flag, Error, Items, Why};
+use crate::{below, flag, write_all, Error, Items, Why};
 
 pub use homm4_read::Row;
 
@@ -40,7 +40,8 @@ pub struct Shape {
 
 impl Shape {
     /// The shape of a map with this size and number of levels; nothing for a size of 0 or one that is too large.
-    pub(crate) fn new(size: u16, levels: u8) -> Option<Self> {
+    #[must_use]
+    pub fn new(size: u16, levels: u8) -> Option<Self> {
         let size = i32::from(size);
         Some(Self { cells: Isometric::new(size, 32, 32 * size, 16 * size)?, levels })
     }
@@ -49,6 +50,12 @@ impl Shape {
     #[must_use]
     pub const fn size(&self) -> i32 {
         self.cells.side
+    }
+
+    /// How many levels there are.
+    #[must_use]
+    pub const fn levels(&self) -> u8 {
+        self.levels
     }
 
     /// The cells of a row.
@@ -148,6 +155,10 @@ impl Terrain {
         let terrain = terrain.ok_or(Why::Value { at, what: "a terrain", found: found.into() })?;
         Ok((terrain, below(reader, "a texture of a terrain", terrain.variants())?))
     }
+
+    fn write(self, variant: u8, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.put(&[self as u8, variant])
+    }
 }
 
 /// A terrain or road that lies over the ground of a cell in the shape of an image.
@@ -179,6 +190,11 @@ fn image(reader: &mut Reader<'_>) -> Result<(u16, u8), Error> {
     Ok((reader.u16()? & 0x1ff, reader.u8()? & 0x1f))
 }
 
+fn write_image(image: u16, set: u8, writer: &mut Writer<'_>) -> Result<(), Full> {
+    writer.u16(image)?;
+    writer.u8(set)
+}
+
 /// A cell of the map.
 ///
 /// Follows `t_abstract_tile::read` at `0x00413b30`.
@@ -192,8 +208,8 @@ pub struct Tile<'a> {
     pub road: u8,
     /// The kind of rock on it, 1 or 2; 0 for none.
     pub rock: u8,
-    /// The game keeps and saves this, but no use was found.
-    pub unknown: bool,
+    /// Whether rock of the neighbours reaches into it. The game keeps and saves this, but no use was found.
+    pub rock_transition: bool,
     /// What each player sees at the start: three bits for each, the first player lowest, and three more for the rest.
     /// 0 is dark, 1 seen before, from 2 seen now. The bits above them are lost.
     pub seen: u32,
@@ -208,7 +224,7 @@ impl<'a> Tile<'a> {
         let (terrain, variant) = Terrain::read(reader)?;
         let road = below(reader, "a road", 4)?;
         let rock = below(reader, "a rock", 3)?;
-        let unknown = flag(reader)?;
+        let rock_transition = flag(reader)?;
         // From version 26 of maps there are three bits for each player, before that two.
         let seen = if version >= 26 {
             reader.u32()?
@@ -228,7 +244,29 @@ impl<'a> Tile<'a> {
             let (image, set) = image(reader)?;
             Ok(Road { kind, image, set })
         })?;
-        Ok(Self { terrain, variant, road, rock, unknown, seen, transitions, roads })
+        Ok(Self { terrain, variant, road, rock, rock_transition, seen, transitions, roads })
+    }
+
+    fn write(&self, writer: &mut Writer<'_>, version: u16) -> Result<(), Full> {
+        let Self { terrain, variant, road, rock, rock_transition, seen, transitions, roads } = self;
+        terrain.write(*variant, writer)?;
+        writer.put(&[*road, *rock, (*rock_transition).into()])?;
+        if version >= 26 {
+            writer.u32(*seen)?;
+        } else {
+            let player = |player: usize| (seen >> (3 * player) & 3) << (2 * player);
+            writer.count16((0..6).map(|number| player(number) as usize).sum())?;
+        }
+        writer.count8(transitions.len())?;
+        write_all(writer, transitions, |&Transition { terrain, variant, image, set }, writer| {
+            terrain.write(variant, writer)?;
+            write_image(image, set, writer)
+        })?;
+        writer.count8(roads.len())?;
+        write_all(writer, roads, |&Road { kind, image, set }, writer| {
+            writer.u8(kind)?;
+            write_image(image, set, writer)
+        })
     }
 }
 
@@ -249,6 +287,10 @@ impl<'a> Tiles<'a> {
             Ok(())
         })?;
         Ok(Self { shape, cells: crate::records(reader, "cell", count, version, Tile::read)? })
+    }
+
+    pub(crate) fn write(&self, writer: &mut Writer<'_>, version: u16) -> Result<(), Full> {
+        write_all(writer, &self.cells, |tile, writer| tile.write(writer, version))
     }
 }
 

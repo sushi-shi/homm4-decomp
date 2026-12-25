@@ -142,6 +142,11 @@ void t_scrollbar::mouse_move(t_mouse_event const& event)
 	}
 }
 
+// Retail bug: the size of a page stays what init() made of the first limits, a fifth of them. A
+// window that begins with 0 to 0 or 0 to 1 and does not call set_page_size() has pages of 0, and a
+// click beside the thumb does nothing: the files to load, the quest log, the prison, the
+// marketplace, the trade with a kingdom, the backpack, the heroes for hire, the exits of a
+// teleporter and the kingdom overview.
 VA(0x0083b0e0, 0x2d)
 void t_scrollbar::set_limits(int min_value, int max_value)
 {
@@ -221,6 +226,11 @@ void t_scrollbar::down_button_down_clicked(t_button* button)
 	get_dialog_sound(k_dialog_sound_button)->play(get_sound_volume());
 }
 
+// The end of a press, for both buttons.
+//
+// Evidence: the debug build and the Mac version have click_up() and click_down(), equal and each in
+// front of the function for its press. This one stands behind both of those, so Complete has a new
+// function in their place. The name is ours.
 VA(0x0083b540, 0x26)
 void t_scrollbar::button_released(t_button* button)
 {
@@ -310,6 +320,7 @@ void t_scrollbar::init(t_screen_point point, int length, int min_value, int max_
 	down_button->set_click_handler(bound_handler(*this, &t_scrollbar::button_released));
 	down_button->set_down_click_handler(bound_handler(*this, &t_scrollbar::down_button_down_clicked));
 	down_button->set_mouse_leaving_handler(bound_handler(*this, &t_scrollbar::button_released));
+	// Dead in retail (redundant): both branches below set it for every scrollbar.
 	if (up_button->get_transparency() != k_opaque || down_button->get_transparency() != k_opaque
 	    || background->get_alpha_depth() > 0)
 		m_transparency = k_invisible;

@@ -7,7 +7,8 @@
 
 #include "caravan.h"
 #include "counted_ptr.h"
-#include "town.h"
+
+class t_town;
 
 class t_caravan_sorting_predicate
 {

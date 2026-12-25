@@ -365,6 +365,11 @@ What only Complete has can never agree: 49 headers, a map in `adventure_frame.h`
 `adventure_map_view_cell.h` behind all others, 1 each. With both, 299 units have all numbers of 2002, with one of them 257 at
 most. When no single change explains a header, try pairs of which one takes numbers and the other gives some.
 
+A header can also reach a unit in two ways, and then taking away one of them shows nothing. `town.h` came with `player.h` through
+`caravan_set.h` and through `town_list.h`; both only name `t_town`. Taking away one gave no unit its numbers, taking away both gave them to 12.
+By the include lists 320 of 539 units have all numbers of 2002 now. Most of what is left are differences of single units, for which
+several headers would do.
+
 The order can decide about code: `add_damage` at `0x00555ef0` is the original's only with a large header in front of
 `attackable_object.h`.
 

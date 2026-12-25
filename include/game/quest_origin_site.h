@@ -12,9 +12,11 @@
 #include "abstract_script_action.h"
 #include "abstract_script_expression.h"
 #include "counted_ptr.h"
-#include "abstract_adventure_map.h"
 #include "owned_adv_object.h"
 #include "player_color.h"
+#include "va.h"
+
+class t_abstract_adventure_map;
 
 class t_quest_origin_site : public t_stationary_adventure_object
 {

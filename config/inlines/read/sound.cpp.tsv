@@ -1,7 +1,7 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 -::t_sound_player::close_buffer()	75206b7eeabe	equal to 2002, or differs in one register
--::t_sound_player::create_buffer()	b707b1a2694b	compiled without m_state and with create_events(m_buffer_size) behind the assert: 21 of 22 distances equal. Left: 5 bytes between get_bits_per_sample and the call of create_buffer, where the numbers of the format are computed (other orders of the factors give 90 to 103 bytes for 97)
+-::t_sound_player::create_buffer()	b707b1a2694b	tried 25 December: compiled without m_state and with create_events(m_buffer_size) behind the assert: 21 of 22 distances equal; left are 5 bytes between get_bits_per_sample and the call of create_buffer (92 for 97). About 110 forms: other orders of the factors -10 to +18; a local for the block, the bytes of a sample, the flags or the position -6 to +16. Those with 97 (int bytes = bits / 8, then channels * bytes, with the position before the average; or bits >> 3 with a local for the flags or the position) are not exact in Complete with either compiler. 1.1 of July 2002 has the statements in our order; untried: a member that is set to a constant there (7 bytes) with two bytes less elsewhere, and the flags put together with |= in steps
 -::t_sound_player::fade_out(bool)	6f86fd7da0ad	equal to 2002, or differs in one register
 -::t_sound_player::fill_buffer(int, int)	f9bae7ea0228	equal to 2002 with an assertion in front of the second m_stream->read, put in; its words are ours: two values compared, one of them a member
 -::t_sound_player::fill_first_half()	e21e775ad183	compiled with if (!verify_fill_first_half()) return; at the beginning and without the second question m_is_finished, which is Complete's; the test for the last position is in 2002 too: equal, 9 calls
@@ -16,7 +16,7 @@ name	hash	note
 -::t_sound_player::set_volume(int, bool)	2f9b71d48a7e	equal to 2002, or differs in one register
 -::t_sound_player::stop(bool)	a3a6d150d2c4	equal to 2002, or differs in one register
 -::t_sound_player::t_sound_player(const t_sound &)	e084ab33020d	equal to 2002, or differs in one register
--::t_sound_player::update()	f170a6e33f88	compiled without the switch over the two halves and without the question whether the sound still plays, with an unsigned long local set to 0 and one call through a pointer in front of m_sync_list.on_idle(): 14 calls as in 2002, but 7 bytes less in front of SetVolume and 3 more behind it; what the local and the call are is not known
+-::t_sound_player::update()	f170a6e33f88	tried 25 December: compiled without the switch over the two halves and without the question whether the sound still plays, with an unsigned long local set to 0 and one call through a pointer in front of m_sync_list.on_idle(): 14 calls as in 2002, but 7 bytes less in front of SetVolume and 3 more behind it. 1.1 of July 2002 has the function too, there SetVolume is followed by the sync list at once, without a switch, a call or a member that is set. So the call of 2002 came after July, and Complete has something else in its place: it is no part of our text; untried: 7 bytes are also a member of one byte set to a constant, and 0x25 bytes with a call fit GetStatus(&status) with 6 bytes more
 -::t_sound_player::~t_sound_player()	dd9d89d7e99f	equal to 2002, or differs in one register
 -::t_sound_thread::run()	db97583b428b	equal to 2002, or differs in one register
 -::t_sync_list::clear()	ce1ed405e115	equal to 2002, or differs in one register
@@ -28,7 +28,7 @@ get_linear_volume(int)	a7f93bc5d874	the map of 2002 lists the real constants wit
 get_millibel_volume(int)	104a4771b580	equal to 2002, or differs in one register
 stop_all_sounds()	bbf3de504448	equal to 2002, or differs in one register
 t_direct_sound_object::add(t_sound_player *)	d5a79de80acd	equal to 2002, or differs in one register
-t_direct_sound_object::create_buffer(WAVEFORMATEX *, int, int)	8a1d657ccc29	one byte more behind the assertion, not identified
+t_direct_sound_object::create_buffer(WAVEFORMATEX *, int, int)	8a1d657ccc29	one byte more behind the assertion, between memset and the check of CreateSoundBuffer; tried 25 December: nothing compiled, read only: every load and store there has the same length in any register, so it is not the order of the four members; untried: another way to give dwSize or the third argument 0
 t_direct_sound_object::get_data_lock()	4ad62668608f	equal to 2002, or differs in one register
 t_direct_sound_object::get_directsound_ptr()	96612ef3cf30	equal to 2002, or differs in one register
 t_direct_sound_object::get_miles_digitial_driver()	554550e2e81c	equal to 2002, or differs in one register
@@ -36,7 +36,7 @@ t_direct_sound_object::is_shut_down() const	9d7b4691cc0d	equal to 2002, or diffe
 t_direct_sound_object::remove(t_sound_player *)	d751a0194a92	equal to 2002, or differs in one register
 t_direct_sound_object::service_sounds()	5c68c1d985d6	equal to 2002, or differs in one register
 t_direct_sound_object::stop_sounds()	1a1fcae305d1	equal to 2002, or differs in one register
-t_direct_sound_object::t_direct_sound_object()	57cd0e089779	2002 sets m_miles_driver too (10 bytes); the result of DirectSoundCreate is a variable there and here
+t_direct_sound_object::t_direct_sound_object()	57cd0e089779	compiled with m_miles_driver = 0 behind m_direct_sound = 0: equal to 2002; Complete does not set it
 t_direct_sound_object::~t_direct_sound_object()	d92bcfbfa426	equal to 2002, or differs in one register
 t_direct_sound_wrapper_base::get_directsound_ptr()	44f218f2509f	equal to 2002, or differs in one register
 t_direct_sound_wrapper_base::get_miles_digitial_driver()	44f218f2509f	equal to 2002, or differs in one register

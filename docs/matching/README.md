@@ -505,6 +505,7 @@ the names. A namespace has a table of its own with 256 places, which stands at t
 that of the locals in the debug build: `h = (h >> 4) + 4 * h + c` over the characters of the bare name, then
 `((h >> 16) ^ (h & 0xffff))` modulo 1,024 or 256. The name of an unnamed namespace is `?%C:\Work\game\main_menu.cpp231449081`, and
 its number stands in the executable. So the place of each variable can be calculated, and all those of our two objects are right.
+Of two names with the same place the one declared later comes first.
 
 ### Names and scopes from the programs without `/Yu`
 
@@ -537,6 +538,9 @@ gaps for the others, and there `k_magic_<school>`, `k_lava_1` and `k_rock_terrai
 - **The scope shows itself.** The number in the name of an unnamed namespace differs from build to build, so its block moves
   among the global variables. In `dialog_score`, `k_bitmaps`, `k_text_save_problem`, the icons and `k_text_title` stand in front of
   the block in 1.0 and behind it in 1.1: they are global. In 1.x the texts of `main_menu` are global, in Complete they are not.
+  Every program holds the numbers of its namespaces, so the place of the block is known in each: that of `main_menu` stands at 377,
+  989 and 515 in the three 1.x, and at 29 to 888 in the later ones. `campaign.carryin_data_not_available` always stands directly in
+  front of `main_menu_tutorial.misc`, wherever the block is: it is the first one in the namespace, not global.
 - Two programs with another scope give two tests of one name: `k_text_credits` is the text `main_menu_credits.misc`, not
   `credits.main_menu`.
 
@@ -765,11 +769,11 @@ campaign editor shows 65 functions that no version of the game has ([how](second
 
 **Units without it.** `main_menu` and `dialog_booty` were compiled without `/Yu` (`game_o2_ob2_mt_gx_gr_no_yu`). Without it
 and with the same source, `main_menu` has 275 exact functions of 280 instead of 270 (`process_message` 99.98 instead of
-56.02), and `dialog_booty` all 38. In `main_menu`, 46 of 59 variables stand apart from the reverse order, and the 51 constants
-of its unnamed namespace stand together. In these units a variable's address tests its name ([how](#what-bss-says)): 41 of the 51 are
-in order, and random names give 8 to 17. So at least ten others have wrong names, and so have `k_text_human` and
-`k_text_carryin_data_not_available`, and `k_frame` of `dialog_booty`. The parts of the keys contain 30 of 33 names that
-fit, but for the wrong ones they give no more hits than chance, except for `k_text_credits`.
+56.02), and `dialog_booty` all 38. In `main_menu`, 46 of 59 variables stand apart from the reverse order, and the 52 constants
+of its unnamed namespace stand together. In these units a variable's address tests its name ([how](#what-bss-says)). In `main_menu`
+12 names of 56 do not fit, and `k_frame` of `dialog_booty`. One of them is `k_text_human`: the text is "Player", and
+`k_text_default_player_name` fits all three windows that the programs give. With one fitting name for each of the 13, all variables of both
+units stand at the distances of the original, so nothing else is wrong there. But most of these names are choices, no findings.
 
 **What it held.** The object `0x007e7820` is its `/Yc` compile. It holds one initializer, that of `ctype<wchar_t>::id`, and
 nothing else. So:
@@ -879,6 +883,10 @@ the second row. A `typedef`, a reference or a pointer does not complete a class;
 by value in a definition or an inline function that uses it does. So when `homm4 order` says `read order` for a member
 of a template, first ask where its members are defined.
 
+Two more programs show such an order where Complete's own does not, because LINK took a member from another unit there:
+`homm4 debug-map UNIT` (`order`) for October 2002, and `homm4 second-target --editor --order UNIT` for the campaign editor of
+Complete ([what they agree in](second-target.md#the-order-of-its-functions)).
+
 **A member that comes too late tells of a function that we do not have.** What functions outside of templates ask for comes in the
 first round, what only a function template or a member of the second row asks for comes a round later. When a member stands in the
 first round of the original and in our second, something there asked for it that we lack. This need not be a function that LINK dropped.
@@ -943,6 +951,13 @@ copy, and the function moved to its next user. In the original it is a call, so 
   The pairs of deferred handlers turn in the seven editions as often as the calculated memory says, at every distance: 22 of 426
   signs below 1 KB, where 21 are expected, and 83 of 359 at 2 to 3 KB, where 91 are. So their templates and the order of their first
   uses are right, and what is wrong in those units is only where the memory starts.
+  In a unit with many thunks the place of a class among them is its address in the table, so distances can be read, too. In 26 units
+  885 distances between classes made one after the other differ from the calculated ones by 89 bytes on the average, 104 more or less.
+  So the templates of the handlers take what they took in the original, to about 2%.
+  Rules of style for all headers at once have few witnesses: only 54 pairs in 16 units hold a class that is named first by a forward
+  declaration. Refuted are the order of need, declarations directly in front of their use, and a typedef of `t_pointer_cache<T>` or
+  `t_abstract_cache<T>` in every header of a T. The 24-bit twin of a class comes first. Typedefs of pointers and vectors, friends and
+  the order of includes leave no trace that the editions could show.
   Three places are open. One class of each pair was named much earlier, and it is not known in which header:
   `t_abstract_cache<T>` or `t_pointer_cache<T>`, where the cache is a local variable (`adv_object_strings`, `campaign_file_header`,
   `combat_obstacle_placer`, `heroes4`); `t_dialog_box_cache` or its base in `basic_dialog`; `t_abstract_bitmap<t_pixel_24>` or

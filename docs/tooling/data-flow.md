@@ -21,7 +21,7 @@ and it is the only writer of its output.
                                      |                |                        |
                                    claims ------> gen/claims/UNIT.tsv          |
                                                       |                        |
- symbols/*.tsv  names.tsv                             |                        |
+ symbols/*.tsv  names.tsv  smartheap.tsv              |                        |
  folds.tsv  runtime-map.tsv ------ model <------------+                        |
                                      |                                         |
                                      +---------> gen/symbol_names.tsv          |
@@ -209,6 +209,7 @@ Functions that LINK dropped from the game beside the campaign editor, which has 
 ```
  src/  include/ ----------------------------------> second-target/editor/UNIT.obj --\
  orig/editor-3.0/campaign_editor.exe  retail/editor-pairs.tsv ------------------------+--> second-target --editor ----> text
+                                      retail/editor-units.tsv --------------------------> second-target --editor --order
 ```
 
 The calls that the Mac program still makes and our source does not, `homm4 mac` ([what they are worth](../matching/mac-program.md)). Both

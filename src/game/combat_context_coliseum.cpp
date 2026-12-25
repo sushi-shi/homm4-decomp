@@ -89,22 +89,17 @@ t_combat_context_type t_combat_context_coliseum::get_type() const
 	return k_combat_context_coliseum;
 }
 
-VA(0x005ea0d0, 0xe)
-bool t_combat_context_coliseum::allows_auto_arrange(bool is_defender) const
-{
-	return !is_defender;
-}
-
-// Evidence: folded with t_combat_object_base::is_permanent.
+// Evidence: folded with t_combat_object_base::is_permanent. The Mac version has it
+// at this place (0x616760).
 bool t_combat_context_coliseum::keeps_artifacts() const
 {
 	return true;
 }
 
-// Evidence: folded with t_combat_object_base::is_permanent.
-bool t_combat_context_coliseum::save_allowed() const
+VA(0x005ea0d0, 0xe)
+bool t_combat_context_coliseum::allows_auto_arrange(bool is_defender) const
 {
-	return true;
+	return !is_defender;
 }
 
 VA(0x005ea0e0, 0x7ce)
@@ -207,6 +202,13 @@ bool t_combat_context_coliseum::read(std::streambuf& stream, t_adventure_map& ma
 	m_opponent = new t_creature;
 	if (!m_opponent->read(stream))
 		return false;
+	return true;
+}
+
+// Evidence: folded with t_combat_object_base::is_permanent. The Mac version has it
+// at this place (0x6159e0).
+bool t_combat_context_coliseum::save_allowed() const
+{
 	return true;
 }
 

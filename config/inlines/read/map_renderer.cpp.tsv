@@ -116,7 +116,7 @@ t_map_renderer::get_view_passability() const	40d9c0f0586d	read with the distance
 t_map_renderer::get_view_pos() const	a838fe54c511	read with the distances of 2002; what differs and could be read from them is in the source
 t_map_renderer::get_view_size() const	dc8a692c763f	read with the distances of 2002; what differs and could be read from them is in the source
 t_map_renderer::move_view(const t_screen_point &)	09efab12a3ad	read with the distances of 2002; what differs and could be read from them is in the source
-t_map_renderer::move_view(const t_screen_point &, const t_screen_point &)	821cdc62cd53	compiled with 12 bytes more of locals in front of old_rect, so that its right, bottom and top lie beyond 0x80 (3 bytes for each use, 21 in all): equal, 145 calls; which local lies there is not known
+t_map_renderer::move_view(const t_screen_point &, const t_screen_point &)	1662f6bd200d	equal to 2002: new_view_rect and old_view_rect stand in the frame as 2002 has them, new_rect and old_rect the other way round; before: compiled with 12 bytes more of locals in front of old_rect, so that its right, bottom and top lie beyond 0x80 (3 bytes for each use, 21 in all): equal, 145 calls; which local lies there is not known
 t_map_renderer::on_adv_object_moved(const t_abstract_adventure_map &, int)	b72a5fb85e05	read with the distances of 2002; what differs and could be read from them is in the source
 t_map_renderer::on_adv_object_moved(const t_abstract_adventure_map &, int, int, const t_vector_set<t_map_point_2d> &, const std::map<int, int> &)	0aabcc4d50f5	read with the distances of 2002; what differs and could be read from them is in the source
 t_map_renderer::on_adv_object_placed(const t_abstract_adventure_map &, int)	07f9cd0dded7	read with the distances of 2002; what differs and could be read from them is in the source
@@ -177,7 +177,7 @@ t_map_renderer::t_impl::get_internal_map_data() const	e4e834560879	read with the
 t_map_renderer::t_impl::get_last_update_time(int) const	c356b3f50dc1	read with the distances of 2002; what differs and could be read from them is in the source
 t_map_renderer::t_impl::get_last_update_time(int, const t_abstract_adv_object &) const	fa3c174d4789	read with the distances of 2002; what differs and could be read from them is in the source
 t_map_renderer::t_impl::invalidate(const std::map<int, int> &, t_clip_list &)	bad6284da8ff	read with the distances of 2002; what differs and could be read from them is in the source
-t_map_renderer::t_impl::invalidate_object(const t_abstract_adv_object &, const t_level_map_point_3d &, unsigned long, t_clip_list &)	7968ffcdfe5b	open: 6 bytes before build_clip_list, otherwise equal
+t_map_renderer::t_impl::invalidate_object(const t_abstract_adv_object &, const t_level_map_point_3d &, unsigned long, t_clip_list &)	7968ffcdfe5b	equal to 2002: points is a reference to the result, which keeps its address in a local (6 bytes more)
 t_map_renderer::t_impl::invalidate_object(int, unsigned long, t_clip_list &)	71cfc111dda2	early return as in 2002, equal
 t_map_renderer::t_impl::invalidate_object_if_visible(int, unsigned long, t_clip_list &)	658f8ad50417	read with the distances of 2002; what differs and could be read from them is in the source
 t_map_renderer::t_impl::is_under_fog_of_war(int) const	1d71a8f2e6eb	read with the distances of 2002; what differs and could be read from them is in the source

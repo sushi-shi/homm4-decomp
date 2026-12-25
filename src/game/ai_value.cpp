@@ -664,9 +664,9 @@ float ai_value_of_magic_skill_increase(t_town_type alignment, t_hero const* hero
 
 	if (is_primary_skill(skill.type))
 	{
-		float additional_bonus = ai_get_value_of_additional_level(skill.type);
-		float value = ai_value_of_generic_damage_spell_amount(hero,
-		                                                       (hero->get_level() + 10 + power) * (additional_bonus + bonus));
+		float additional_bonus = ai_get_value_of_additional_level(skill.type) + bonus;
+		float additional_power = hero->get_level() + 10 + power;
+		float value = ai_value_of_generic_damage_spell_amount(hero, additional_power * additional_bonus);
 
 		return maximum(army->ai_value() * k_minimum_magic_value, value);
 	}
@@ -1723,7 +1723,7 @@ bool t_artifact_value_visitor::visit_income(t_artifact_prop::t_income& effect)
 VA(0x0051c550, 0x6e)
 bool t_artifact_value_visitor::visit_movement(t_artifact_prop::t_movement& effect)
 {
-	float value = effect.get_amount() * 0.005f;
+	float value = effect.get_amount() / 200.0f;
 	bool  at_sea;
 
 	if (!effect.affects_land() || !(at_sea = effect.affects_sea()))

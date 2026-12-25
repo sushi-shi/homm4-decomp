@@ -1184,7 +1184,7 @@ double t_spell_weakness::ai_weight(t_combat_creature const& target) const
 		return 0.0;
 
 	double average = (target.get_damage_low() + target.get_damage_high()) * 0.5;
-	double decrease = average - average * 0.8;
+	double decrease = average - average / 1.25;
 
 	return target.get_damage_decrease_ai_value(decrease) * m_caster->get_spell_chance(target, m_spell) * 0.01;
 }

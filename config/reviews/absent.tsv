@@ -37,7 +37,6 @@ adv_blacksmith	?read@t_adv_blacksmith@@UAE_NAAV?$basic_streambuf@DU?$char_traits
 adv_blacksmith	?right_click@t_adv_blacksmith@@UAEXABUt_mouse_event@@PAVt_adventure_frame@@@Z	moved	t_adv_blacksmith_base	Type information of Complete: t_adv_blacksmith_base has these members.
 adv_blacksmith	?visit@t_adv_blacksmith@@MAEXPAVt_hero@@@Z	moved	t_adv_blacksmith_base	Type information of Complete: t_adv_blacksmith_base has these members.
 adv_blacksmith	?write@t_adv_blacksmith@@UBE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	moved	t_adv_blacksmith_base	Type information of Complete: t_adv_blacksmith_base has these members.
-adventure_events_base	?get_team_turn_on@t_adventure_event_base@@QAEHXZ	reworked	set_playback	Complete's events know their playback.
 adventure_events_base	?set_handler@t_adventure_event_base@@QAEXABV?$t_handler_1@PAVt_adventure_event_base@@@@@Z	reworked	set_playback	Complete's events know their playback.
 adventure_events_playback	?attach@t_adventure_event_playback@@QAEXPAVt_adventure_map@@@Z	reworked	adventure_event_playback_base.h	The base class of Complete has the map and asks for the player with get_player_number().
 adventure_events_playback	?set_player_turn@t_adventure_event_playback@@QAEXH@Z	reworked	adventure_event_playback_base.h	The base class of Complete has the map and asks for the player with get_player_number().
@@ -173,7 +172,6 @@ script_question	?execute@t_script_question@@UBEXABUt_script_context_town@@@Z	rew
 scrollbar	?click_down@t_scrollbar@@IAEXPAVt_button@@@Z	reworked	button_released (0x83b540)	Complete has one handler for both buttons, behind both functions for the press; the two stood in front of them, in the Mac version too.
 scrollbar	?click_up@t_scrollbar@@IAEXPAVt_button@@@Z	reworked	button_released (0x83b540)	Complete has one handler for both buttons, behind both functions for the press; the two stood in front of them, in the Mac version too.
 simple_dialog	?yes_no_dialog@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@Ut_screen_point@@@Z	reworked	yes_no_dialog	Complete tells it whether there is a default result, and which.
-town	??0t_town@@QAE@XZ	not determinable		t_abstract_town("castle-towns.order fort") by the texts of the Mac program, init(), then two calls (0x1df, 0x1f6) that can be several things.
 windows_game	?handle_network_event@@YAXPAUt_network_event@@@Z	dropped	network_manager.h	The class went with CommSession and CommMsgBuffer.
 windows_game	?post_network_event@@YA_NPAUt_network_event@@@Z	dropped	network_manager.h	The class went with CommSession and CommMsgBuffer.
 adventure_map	?is_river@t_adventure_map@@QBE_NABUt_level_map_point_2d@@@Z	moved	abstract_adventure_map.cpp	The tile answers it in Complete, as for is_land; the map only passes it on.

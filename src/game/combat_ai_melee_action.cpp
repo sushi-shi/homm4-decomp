@@ -449,7 +449,9 @@ static double gate_destruction_value(t_battlefield& battlefield, bool defender)
 			double value = creature.get_defense_decrease_ai_value(wall_bonus - 1.0, false);
 			double damage = (creature.get_damage_low() + creature.get_damage_high()) * 0.5;
 
-			value += creature.get_damage_decrease_ai_value(damage - damage / wall_bonus, false);
+			// Evidence: the debug build changes a sign in this sum. The release does not tell which
+			// of the ways to write it was the original one.
+			value += creature.get_damage_decrease_ai_value(-damage / wall_bonus + damage, false);
 			enemy_value += value;
 		}
 	}

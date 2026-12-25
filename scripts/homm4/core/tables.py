@@ -17,6 +17,7 @@ LINK_ORDER = RETAIL / "link-order.tsv"
 UNIT_NAMES = RETAIL / "unit-names.tsv"
 FOLDS = RETAIL / "folds.tsv"
 BY_HAND = RETAIL / "names.tsv"
+SMARTHEAP = RETAIL / "smartheap.tsv"
 GAPS = RETAIL / "gaps.tsv"
 SYMBOLS = ROOT / "config/symbols"
 CHANGED = ROOT / "config/reviews/debug_map.tsv"
@@ -142,6 +143,12 @@ def gaps() -> list[Gap]:
 def by_hand() -> list[tuple[int, str, str, str]]:
     """(rva, kind, unit of a static or `-`, name)"""
     return [(int(row["rva"], 16), row["kind"], row["unit"], row["name"]) for row in tsv.read(BY_HAND)]
+
+
+@cache
+def smartheap() -> dict[int, str]:
+    """The vendor's names of the functions of SmartHeap that the program kept."""
+    return {int(row["rva"], 16): row["name"] for row in tsv.read(SMARTHEAP) if "-" not in (row["rva"], row["name"])}
 
 
 @cache

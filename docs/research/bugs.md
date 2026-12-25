@@ -349,6 +349,8 @@ What a town brings, and what it costs, is told on [a page of its own](towns.md).
 
 ## The map
 
+What each place gives, to whom and how often, is on [a page of its own](places.md).
+
 - **The X in the dialog of a One-Way Portal can send the army through it all the same.** The dialog shows three exits. If you move
   the bar down and then close it with the X or Escape, the army stands at the exit in front of the first one shown. It takes a
   portal with four exits or more. Five maps have one: "Shadows in the Forest", "There's Gold in Them Thar Hills!", "Last Man
@@ -404,6 +406,8 @@ What a town brings, and what it costs, is told on [a page of its own](towns.md).
   whoever used it. Two players visit it one after the other. The maps have 86, on 55 maps. (measured in the maps, `0x00445BF0`)
 - **At the Cartographer's Tower you read the text of the lookout towers**: your legs feel like rubber after climbing to the top.
   The two texts of its own, with the maps of three decades at sea, are never shown. (read, `0x008425E0`)
+- **The Trading Post does not explain how to trade.** Where the marketplace of a town tells it, the window has its own name a second
+  time. The maps have 154 of them, on 84 maps. (measured in the maps, `0x00474110`)
 - **A Quest Gate stays in the quest log for ever.** It comes in when it refuses you. Once you have done what it asks, the army
   walks through without a visit, and nothing takes it off the list. A right click goes on telling the task, and the quest does not
   count for the score. The maps of the game have 140 of these gates, on 61 maps. Try it on "Manifestations" with the Spider's Silk

@@ -12,13 +12,37 @@ file	functions	changed	left
 
 # 5: default_heroes to help_balloon
 include/game/default_heroes.h	4	0	-
-src/game/default_heroes.cpp	17	2	-
+src/game/default_heroes.cpp	17	0	-
+include/game/default_obelisk_rewards.h	0	0	-
+src/game/default_obelisk_rewards.cpp	0	0	-
+include/game/delay_effect.h	0	0	-
+src/game/delay_effect.cpp	2	0	-
+include/game/device_context.h	10	0	-
+include/game/dialog_adv_spell_target.h	5	0	-
+src/game/dialog_adv_spell_target.cpp	6	1	-
+include/game/dialog_altar.h	0	0	-
+src/game/dialog_altar.cpp	6	0	-
 include/game/dialog_beastmaster.h	1	0	-
-src/game/dialog_beastmaster.cpp	5	3	-
+src/game/dialog_beastmaster.cpp	5	0	the hut gives no new class: an error of the original, noted at learn_clicked
+include/game/dialog_blacksmith.h	0	0	-
+src/game/dialog_blacksmith.cpp	18	0	-
+include/game/dialog_booty.h	0	0	-
+src/game/dialog_booty.cpp	18	0	-
+include/game/dialog_box.h	0	0	-
+src/game/dialog_box.cpp	6	0	-
+include/game/dialog_box_bitmaps.h	9	0	-
+src/game/dialog_box_bitmaps.cpp	1	0	-
+include/game/dialog_box_cache.h	1	0	-
+include/game/dialog_campaign.h	2	0	-
+src/game/dialog_campaign.cpp	34	0	-
+include/game/dialog_campaign_score.h	0	0	-
+src/game/dialog_campaign_score.cpp	6	0	-
+include/game/dialog_campaign_selection.h	5	0	three members that nothing uses have no name
+src/game/dialog_campaign_selection.cpp	9	0	-
 include/game/dialog_password.h	1	0	-
 src/game/dialog_password.cpp	5	1	ok_clicked writes close_with_result out
 include/game/fireball.h	0	0	-
-src/game/fireball.cpp	63	12	3 bytes of t_fireball_releaser::compute_origin in the debug build have no explanation
+src/game/fireball.cpp	63	0	3 bytes of t_fireball_releaser::compute_origin in the debug build have no explanation
 
 # 6: hero to new_map_dialog
 

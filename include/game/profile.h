@@ -1,7 +1,7 @@
 // Measures how much time parts of the program take.
 //
-// A marker is a static object at the place that is measured. A timer adds the time from its construction, or from start,
-// to its destruction to a marker.
+// A marker is a static object at the place that is measured. A timer adds the time from its
+// construction, or from start, to its destruction to a marker.
 #ifndef PROFILE_H
 #define PROFILE_H
 
@@ -56,7 +56,8 @@ private:
 
 // Measures the rest of the block.
 //
-// __LINE__ is in the program. Our lines are others, so `#line` stands above each use with the number of the original.
+// __LINE__ is in the program. Our lines are others, so `#line` stands above each use with
+// the number of the original.
 #define PROFILE_BLOCK(label)                                                                                            \
 	static t_profile_marker profile_marker(label, format_string("%s(%d)", __FILE__, __LINE__));                         \
 	t_profile_timer         profile_timer(profile_marker, true)

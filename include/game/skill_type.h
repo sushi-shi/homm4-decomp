@@ -1,7 +1,7 @@
 // The skills of a hero and how well the hero masters them.
 //
-// Evidence: the tables of keywords at 0x00994500 and 0x00994620 have a name for each number. The names of the
-// constants are ours, after the keywords.
+// Evidence: the tables of keywords at 0x00994500 and 0x00994620 have a name for each number. The
+// names of the constants are ours, after the keywords.
 #ifndef SKILL_TYPE_H
 #define SKILL_TYPE_H
 

@@ -1,7 +1,8 @@
 // A fraction in its lowest terms, with a denominator above 0.
 //
-// Evidence: battlefield_window.cpp has a greatest_common_divisor(int, int) of its own in an unnamed namespace, so there the calls
-// in this file are ambiguous. VC6 compiles a friend only where it is used, an ordinary inline operator always.
+// Evidence: battlefield_window.cpp has a greatest_common_divisor(int, int) of its own in an unnamed
+// namespace, so there the calls in this file are ambiguous. VC6 compiles a friend only where it is
+// used, an ordinary inline operator always.
 #ifndef RATIONAL_H
 #define RATIONAL_H
 

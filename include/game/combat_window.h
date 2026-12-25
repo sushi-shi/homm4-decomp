@@ -1,6 +1,7 @@
 // The window in which a combat takes place.
 //
-// Evidence: the destructor 0x0062bbb0 and the constructor 0x0062b250 give the layout. Most names of the functions are in the debug map.
+// Evidence: the destructor 0x0062bbb0 and the constructor 0x0062b250 give the layout. Most names of
+// the functions are in the debug map.
 #ifndef COMBAT_WINDOW_H
 #define COMBAT_WINDOW_H
 
@@ -115,8 +116,8 @@ public:
 		return m_is_defender;
 	}
 	void load_game();
-	// For a summoned creature that found no room: the other computer leaves out a number for creatures too, so that both go on with
-	// the same ones. Our name, after the message.
+	// For a summoned creature that found no room: the other computer leaves out a number for
+	// creatures too, so that both go on with the same ones. Our name, after the message.
 	void net_send_skip_creature_id();
 	bool net_request_surrender(); // true if the other player accepts
 	void net_send_retreat();

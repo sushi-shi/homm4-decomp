@@ -32,7 +32,7 @@ t_dialog_load_game::t_dialog_load_game(t_window* parent, bool is_network_game)
 	m_load_button = new t_button(g_large_button.get(), position, m_background, k_text_load);
 	m_load_button->set_click_handler(bound_handler(*this, &t_dialog_load_game::load_click));
 	m_load_button->enable(false);
-	m_load_button->add_hotkey(t_key_event(k_key_enter, 0));
+	m_load_button->add_hotkey(t_key_event(k_key_enter));
 	set_help(m_load_button, help, "load");
 	create_title(k_text_load_game);
 	read_directory("games");
@@ -70,7 +70,7 @@ void t_dialog_load_game::select_file(t_file_dialog_data& data)
 void t_dialog_load_game::finish()
 {
 	m_modal_result = 1;
-	close(true);
+	close();
 }
 
 VA(0x006bff00, 0x8)

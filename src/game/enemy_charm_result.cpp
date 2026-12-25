@@ -47,7 +47,7 @@ void show_enemy_charm_result(t_player* player, bool is_charm, t_hero* hero, t_cr
 			return;
 		if (!creatures.write(buffer))
 			return;
-		if (!get_network_manager()->send(player->get_network_id(), message, false, true))
+		if (!get_network_manager()->send(player->get_network_id(), message))
 			return;
 	}
 	catch (std::exception& error)
@@ -65,12 +65,12 @@ void show_enemy_charm_result(bool is_charm, t_hero* hero, t_creature_array const
 	if (is_charm)
 	{
 		dialog->set_title(k_enemy_charm_result_title);
-		dialog->set_text(replacer(k_enemy_charm_result), k_justify_center);
+		dialog->set_text(replacer(k_enemy_charm_result));
 	}
 	else
 	{
 		dialog->set_title(k_enemy_diplomacy_result_title);
-		dialog->set_text(replacer(k_enemy_diplomacy_result), k_justify_center);
+		dialog->set_text(replacer(k_enemy_diplomacy_result));
 	}
 	for (int i = 0; i < t_creature_array::k_size; i++)
 	{
@@ -78,8 +78,8 @@ void show_enemy_charm_result(bool is_charm, t_hero* hero, t_creature_array const
 			dialog->add_creature(creatures[i].get_creature_type(), -creatures[i].get_number(), false);
 	}
 	dialog->add_ok_button();
-	dialog->open(false);
-	dialog->run_modal(false);
+	dialog->open();
+	dialog->run_modal();
 }
 
 VA(0x00712050, 0x1a9)

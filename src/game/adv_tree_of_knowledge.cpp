@@ -67,14 +67,14 @@ void t_adv_tree_of_knowledge::activate_trigger(t_army* army, t_adv_map_point con
 	t_sound_cache music = get_music_playing();
 
 	stop_music();
-	get_dialog_sound(k_dialog_sound_experience)->play(get_sound_volume(), false, false);
+	get_dialog_sound(k_dialog_sound_experience)->play(get_sound_volume());
 
 	std::string text;
 
 	if (heroes.size() > 0 && !has_learner)
 	{
 		text = get_text("heroes_full");
-		ok_dialog(text, get_dialog_bottom(point), "", false);
+		ok_dialog(text, get_dialog_bottom(point));
 		play_music(music);
 		return;
 	}
@@ -83,7 +83,7 @@ void t_adv_tree_of_knowledge::activate_trigger(t_army* army, t_adv_map_point con
 		text = get_text("heroes_dead");
 		if (text == "")
 			text = k_text_dead_heroes_ineligible;
-		ok_dialog(text, get_dialog_bottom(point), "", false);
+		ok_dialog(text, get_dialog_bottom(point));
 		play_music(music);
 		return;
 	}
@@ -92,12 +92,12 @@ void t_adv_tree_of_knowledge::activate_trigger(t_army* army, t_adv_map_point con
 		if (heroes.size() > 0)
 		{
 			text = get_text("Empty");
-			ok_dialog(text, get_dialog_bottom(point), "", false);
+			ok_dialog(text, get_dialog_bottom(point));
 		}
 		else
 		{
 			text = get_text("Empty");
-			ok_dialog(text, get_dialog_bottom(point), "", false);
+			ok_dialog(text, get_dialog_bottom(point));
 		}
 		play_music(music);
 		return;
@@ -122,7 +122,7 @@ void t_adv_tree_of_knowledge::select_heroes_dialog(std::vector<t_hero*> const& h
 		text = replace_keywords(get_text("Initial"), k_gems_cost, k_gems);
 	dialog = new t_dialog_tree_of_knowledge(frame);
 	dialog->init_dialog(heroes, get_text("name"), text, get_text("help.rejected"), *this, army, m_cost_type);
-	dialog->run_modal(false);
+	dialog->run_modal();
 
 	std::vector<t_hero*> buyers;
 	std::vector<int>     experience;
@@ -141,12 +141,12 @@ void t_adv_tree_of_knowledge::select_heroes_dialog(std::vector<t_hero*> const& h
 		message = replace_keywords(get_text("Paid"), buyers.size() * k_gold_cost, k_gold);
 	else
 		message = replace_keywords(get_text("Paid"), buyers.size() * k_gems_cost, k_gems);
-	result_dialog->set_text(message, k_justify_center);
+	result_dialog->set_text(message);
 	for (i = 0; i < buyers.size(); i++)
 		result_dialog->add_experience(experience[i], buyers[i]);
 	result_dialog->add_ok_button();
-	result_dialog->open(get_dialog_bottom(point), true, k_align_bottom, false);
-	result_dialog->run_modal(false);
+	result_dialog->open(get_dialog_bottom(point));
+	result_dialog->run_modal();
 	for (i = 0; i < buyers.size(); i++)
 		buyers[i]->check_level(*get_map(), frame, army->get_owner());
 }

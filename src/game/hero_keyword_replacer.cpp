@@ -24,14 +24,14 @@ VA(0x00738fd0, 0x79d)
 void t_hero_keyword_replacer::add_hero(t_hero const* hero)
 {
 	m_hero_count++;
-	m_replacements["%hero_name"] = hero->get_name(false, -1);
+	m_replacements["%hero_name"] = hero->get_name(false);
 	m_replacements["%hero_level"] = format_string("%i", hero->get_level());
 	m_replacements["%hero_class"] = hero->get_class_name();
 	m_replacements["%he"] = hero->get_pronoun();
 	m_replacements["%him"] = hero->get_accusative_pronoun();
 	m_replacements["%his"] = hero->get_possessive_pronoun();
 	m_replacements["%himself"] = hero->get_reflexive_pronoun();
-	add_to_list("%hero_names", m_hero_count, hero->get_name(false, -1));
+	add_to_list("%hero_names", m_hero_count, hero->get_name(false));
 }
 
 void t_hero_keyword_replacer::add_heroes(std::vector<t_hero*> const& heroes)
@@ -60,7 +60,7 @@ void t_hero_keyword_replacer::add_creatures(t_creature_array const& army, bool a
 				t_hero const* hero = army[i].get_hero();
 
 				assert(hero != 0);
-				add_hero_to_creature_list(hero->get_name(false, -1));
+				add_hero_to_creature_list(hero->get_name(false));
 			}
 		}
 	}

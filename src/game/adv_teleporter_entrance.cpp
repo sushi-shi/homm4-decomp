@@ -74,8 +74,8 @@ void t_adv_teleporter_entrance::activate_trigger(t_army* army, t_adv_map_point c
 	t_sound_cache music = get_music_playing();
 
 	stop_music();
-	get_dialog_sound(k_dialog_sound_portal)->play(get_sound_volume(), false, false);
-	dialog->run_modal(false);
+	get_dialog_sound(k_dialog_sound_portal)->play(get_sound_volume());
+	dialog->run_modal();
 	play_music(music);
 
 	selected = dialog->get_selected_exit();

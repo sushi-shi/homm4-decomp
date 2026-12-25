@@ -1,7 +1,9 @@
-// What lies buried where the obelisks of a color lead. The army that digs at the right place gets it.
+// What lies buried where the obelisks of a color lead. The army that digs at the
+// right place gets it.
 //
-// Evidence: the debug map has the names of the classes and of their functions. The virtual functions stand in the tables of
-// t_obelisk_reward_artifact and t_obelisk_reward_material in this order.
+// Evidence: the debug map has the names of the classes and of their functions. The
+// virtual functions stand in the tables of t_obelisk_reward_artifact and
+// t_obelisk_reward_material in this order.
 #ifndef OBELISK_REWARD_H
 #define OBELISK_REWARD_H
 

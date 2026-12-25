@@ -236,9 +236,9 @@ void t_creature_array_window::t_linked_windows::unselect_all_linked(t_creature_a
 void t_creature_array_window::t_bar_graph::create(t_bitmap_layer const* bar, t_bitmap_layer const* border,
                                                   t_screen_point const& point, t_window* parent)
 {
-	m_bar = new t_bitmap_layer_window(bar, point, parent, true);
+	m_bar = new t_bitmap_layer_window(bar, point, parent);
 	m_bar->set_visible(false);
-	m_border = new t_bitmap_layer_window(border, point, parent, true);
+	m_border = new t_bitmap_layer_window(border, point, parent);
 	m_border->set_visible(false);
 }
 
@@ -285,8 +285,9 @@ static t_ring_place const k_ring_places[][t_creature_array::k_size] = {
 	{ { 0, 0 }, { 2, 0 }, { 0, 1 }, { 2, 1 }, { 0, 1 }, { 2, 2 }, { 1, 2 } }
 };
 
-// Evidence: not exact. With m_ring->get_screen_rect().width() at the end, and offset, row and column declared in the loops,
-// SP5 makes the exact code; but 2002 calls get_width() and has the other three as they stand here.
+// Evidence: not exact. With m_ring->get_screen_rect().width() at the end, and offset, row and
+// column declared in the loops, SP5 makes the exact code; but the debug build calls get_width() and
+// has the other three as they stand here.
 VA(0x006439c0, 0xf78)
 t_creature_array_window::t_creature_array_window(t_screen_point const& point, t_creature_array* army, t_layout layout,
                                                  int transfer_cost, t_window* parent, t_adventure_frame* frame,
@@ -356,18 +357,18 @@ t_creature_array_window::t_creature_array_window(t_screen_point const& point, t_
 
 		window.m_portrait =
 			new t_bitmap_layer_cache_window(t_cached_ptr<t_bitmap_layer>(), t_screen_point(0, 0), target, true);
-		window.m_ring = new t_bitmap_layer_window(ring, position + offset, this, true);
+		window.m_ring = new t_bitmap_layer_window(ring, position + offset, this);
 		window.m_highlight =
-			new t_bitmap_layer_window(highlights[row][column], position + offset, this, true);
+			new t_bitmap_layer_window(highlights[row][column], position + offset, this);
 		window.m_highlight->set_visible(false);
 		window.m_disabled =
-			new t_bitmap_layer_window(disabled[row][column], position + offset, this, true);
+			new t_bitmap_layer_window(disabled[row][column], position + offset, this);
 		window.m_disabled->set_visible(false);
-		window.m_inset = new t_bitmap_layer_window(inset, position + offset, this, true);
+		window.m_inset = new t_bitmap_layer_window(inset, position + offset, this);
 		window.m_inset->set_visible(false);
 		window.m_number =
-			new t_text_window(font, text_rect, window.m_inset, "", t_pixel_24(0, 0, 0), false, false);
-		window.m_number->set_center_horizontal(true);
+			new t_text_window(font, text_rect, window.m_inset, "", t_pixel_24(0, 0, 0));
+		window.m_number->set_center_horizontal();
 		window.m_number->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 		window.m_mana.create(mana_bar, mana_bar_border, -inset_origin, window.m_inset);
 		window.m_health.create(health_bar, health_bar_border, -inset_origin, window.m_inset);
@@ -385,7 +386,7 @@ t_creature_array_window::t_creature_array_window(t_screen_point const& point, t_
 	for (i = 0; i < t_creature_array::k_size; i++)
 		m_windows[i].m_inset->move_to_front();
 	set_size_from_children();
-	update(false);
+	update();
 }
 
 VA(0x00644a60, 0x24e)
@@ -424,7 +425,7 @@ void t_creature_array_window::update(bool dragging)
 			window.m_portrait->set_help_balloon_text("");
 			window.m_portrait->set_right_click_text("");
 		}
-		set_cursor(get_cursor(false), true);
+		set_cursor(get_cursor(false));
 		select_creature(-1);
 		return;
 	}
@@ -448,7 +449,7 @@ void t_creature_array_window::update(bool dragging)
 			{
 				int hit_points = stack.get_hit_points() - stack.get_wounds();
 
-				text = stack.get_name(false, -1);
+				text = stack.get_name(false);
 				text += format_string("\n%i/%i %s\n%i/%i %s", hit_points, stack.get_hit_points(), k_text_hit_points.c_str(),
 				                      stack.get_spell_points(), stack.get_maximum_spell_points(),
 				                      k_text_spell_points.c_str());
@@ -460,7 +461,7 @@ void t_creature_array_window::update(bool dragging)
 			}
 			else
 			{
-				text = format_string("%i ", stack.get_number()) + stack.get_name(false, -1);
+				text = format_string("%i ", stack.get_number()) + stack.get_name(false);
 				window.m_mana.set_visible(false);
 				window.m_health.set_visible(false);
 				window.m_number->set_visible(true);
@@ -477,7 +478,7 @@ void t_creature_array_window::update(bool dragging)
 	{
 		if (m_divide_cursor == 0)
 		{
-			m_divide_cursor_bitmaps = g_divide_cursor.get(0);
+			m_divide_cursor_bitmaps = g_divide_cursor.get();
 
 			t_bitmap_layer const* layer = m_divide_cursor_bitmaps->front().get();
 			t_screen_rect         rect = layer->get_rect();
@@ -485,18 +486,18 @@ void t_creature_array_window::update(bool dragging)
 
 			m_divide_cursor = new t_mouse_window(hot_spot);
 			m_divide_cursor->set_visible(false);
-			new t_bitmap_layer_window(layer, t_screen_point(0, 0), m_divide_cursor, true);
+			new t_bitmap_layer_window(layer, t_screen_point(0, 0), m_divide_cursor);
 		}
 		for (i = 0; i < t_creature_array::k_size; i++)
 		{
 			t_creature_windows& window = m_windows[i];
 
 			if ((*m_army)[i].get_number() > 1)
-				window.m_portrait->set_cursor(m_divide_cursor, true);
+				window.m_portrait->set_cursor(m_divide_cursor);
 		}
 	}
 	else
-		set_cursor(get_cursor(false), true);
+		set_cursor(get_cursor(false));
 	if (!dragging && m_selected_slot >= 0 && (*m_army)[m_selected_slot].get_number() == 0)
 		select_creature(-1);
 }
@@ -508,7 +509,7 @@ void t_creature_array_window::cancel_divide_mode()
 		return;
 	m_in_divide_mode = false;
 	m_divide_mode_handler();
-	update(false);
+	update();
 }
 
 VA(0x00645710, 0x4f)
@@ -518,7 +519,7 @@ void t_creature_array_window::set_divide_mode(t_handler const& handler)
 		return;
 	m_in_divide_mode = true;
 	m_divide_mode_handler = handler;
-	update(false);
+	update();
 }
 
 VA(0x00645760, 0x33)
@@ -571,7 +572,7 @@ void t_creature_array_window::set_army(t_creature_array* army)
 		cancel_drag();
 	m_army = army;
 	select_first();
-	update(false);
+	update();
 }
 
 VA(0x00645960, 0x12d)
@@ -728,7 +729,7 @@ bool t_creature_array_window::check_transfer_cost(t_creature_stack const& stack,
 			text = k_text_needs_movement_one;
 		else
 			text = k_text_needs_movement_many;
-		name = stack.get_name(true, -1);
+		name = stack.get_name(true);
 		text = replace_keywords(text, "%the_creature", name, "%the_creatures", name);
 		show_popup_text(text, m_windows[slot].m_portrait);
 		set_highlight(slot, false);
@@ -806,9 +807,9 @@ bool t_creature_array_window::split_dialog(t_drag_creature* drag, int slot, int 
 	m_split_min_max_handler(data);
 	dialog = new t_split_creatures_dialog(type, stack.get_number(), dest.get_number(), m_frame, source_minimum,
 	                                      dest_minimum);
-	dialog->set_cursor(get_cursor(false), true);
+	dialog->set_cursor(get_cursor(false));
 	dialog->set_can_be_interrupted(m_split_can_be_interrupted);
-	if (!dialog->run_modal(false))
+	if (!dialog->run_modal())
 		return false;
 
 	int moved = dialog->get_amount() - dest.get_number();
@@ -836,11 +837,12 @@ bool t_creature_array_window::split_dialog(t_drag_creature* drag, int slot, int 
 
 		creatures->set_raw_adventure_movement(dest.get_raw_adventure_movement_left());
 		creatures->copy_bonuses(stack);
-		// Retail bug: this is the slot in this window, not the one in the window that they go back to.
+		// Retail bug: this is the slot in this window, not the one in the window
+		// that they go back to.
 		source->add(creatures, slot, other_cost, m_windows[slot].m_transfer_charge);
 		m_army->remove(-moved, slot);
 	}
-	source->update(false);
+	source->update();
 	return true;
 }
 
@@ -976,7 +978,7 @@ void t_creature_array_window::accept_creature_drag(t_drag_creature* drag, int sl
 	}
 	set_highlight(slot, false);
 	select_creature(slot);
-	update(false);
+	update();
 	m_change_handler(k_creature_array_change_dropped);
 }
 
@@ -1035,8 +1037,8 @@ void t_creature_array_window::merge(t_creature_array_window* other, bool take_cr
 		other_army.swap(stack, i);
 		add(stack, slot, cost, cost > 0);
 	}
-	other->update(false);
-	update(false);
+	other->update();
+	update();
 	select_first();
 }
 
@@ -1103,8 +1105,8 @@ void t_creature_array_window::swap(t_creature_array_window* other)
 			other->m_windows[i].m_transfer_charge = 0;
 		other_army[i].change_raw_adventure_movement(-other_cost);
 	}
-	other->update(false);
-	update(false);
+	other->update();
+	update();
 	select_first();
 }
 

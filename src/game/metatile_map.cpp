@@ -29,7 +29,8 @@ public:
 		return metatile_data.tile_infos[tile_point.column % k_tiles_per_metatile][tile_point.row % k_tiles_per_metatile];
 	}
 
-	// The metatiles of a row that lie on the map, and the index that column 0 of the row would have on the first level.
+	// The metatiles of a row that lie on the map, and the index that column 0 of the row would
+	// have on the first level.
 	struct t_row_data
 	{
 		int offset;
@@ -89,8 +90,8 @@ namespace
 	};
 }
 
-// Evidence: the debug build has three asserts, two behind get_row_bounds and one behind the loop. Their places and lengths fit,
-// the words are ours.
+// Evidence: the debug build has three asserts, two behind get_row_bounds and one behind the loop.
+// Their places and lengths fit, the words are ours.
 VA(0x00794c80, 0x32b)
 t_metatile_map::t_impl::t_impl(t_abstract_tile_map const& tile_map, long seed)
 	: m_metatiles_per_level(0)
@@ -133,14 +134,15 @@ t_metatile_map::t_impl::t_impl(t_abstract_tile_map const& tile_map, long seed)
 	randomize_metatile_data(seed);
 }
 
-// Gives every metatile its textures, its shift and its place in the stack, and finds for each tile the metatiles that show.
+// Gives every metatile its textures, its shift and its place in the stack, and finds for each tile
+// the metatiles that show.
 //
-// A metatile can only reach into the squares around its own, so for each tile the eight neighbors of its square are asked.
-// Those that are higher than the own metatile and reach the tile are candidates; what lies below the highest one that covers
-// the tile completely is not needed.
+// A metatile can only reach into the squares around its own, so for each tile the eight neighbors
+// of its square are asked. Those that are higher than the own metatile and reach the tile are
+// candidates; what lies below the highest one that covers the tile completely is not needed.
 //
-// Evidence: the debug build has two more calls in the loop that looks for the covering metatile, and their sizes fit an
-// assert. Its text is ours.
+// Evidence: the debug build has two more calls in the loop that looks for the covering metatile,
+// and their sizes fit an assert. Its text is ours.
 VA(0x00795040, 0xc56)
 void t_metatile_map::t_impl::randomize_metatile_data(long seed)
 {

@@ -40,8 +40,8 @@ protected:
 	t_counted_ptr<t_combat_spell>    m_spell;
 };
 
-// Casts the spell on the target. If the target has a magic mirror, the caster gets it as well. Without a text the
-// one of the spell is used.
+// Casts the spell on the target. If the target has a magic mirror, the caster gets it as well.
+// Without a text the one of the spell is used.
 void cast_and_mirror(t_combat_creature* caster, t_combat_creature* target, t_spell spell, std::string text);
 
 #endif

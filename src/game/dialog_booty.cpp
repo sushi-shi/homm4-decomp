@@ -64,7 +64,7 @@ public:
 	bool         wait_for_answer() // false if it did not come
 	{
 		if (m_dialog->is_open())
-			m_dialog->run_modal(false);
+			m_dialog->run_modal();
 		return !m_has_failed;
 	}
 
@@ -86,8 +86,8 @@ t_booty_answer_listener::t_booty_answer_listener(t_adventure_map* map, t_player*
 {
 	get_network_manager()->add_message_processor(this);
 	m_dialog = new t_basic_dialog(frame);
-	m_dialog->set_text(k_waiting_for_remote_player, k_justify_center);
-	m_dialog->open(false);
+	m_dialog->set_text(k_waiting_for_remote_player);
+	m_dialog->open();
 }
 
 VA(0x00674c40, 0xf0)
@@ -95,7 +95,7 @@ t_booty_answer_listener::~t_booty_answer_listener()
 {
 	get_network_manager()->remove_message_processor(this);
 	if (m_dialog->is_open())
-		m_dialog->close(true);
+		m_dialog->close();
 }
 
 VA(0x00674d30, 0x154)
@@ -107,7 +107,7 @@ bool t_booty_answer_listener::process_message(t_counted_ptr<t_network_message> m
 		if (get<unsigned long>(*message) == m_player_id)
 		{
 			m_has_failed = true;
-			m_dialog->close(true);
+			m_dialog->close();
 		}
 		return false;
 	case k_message_booty_distributed:
@@ -115,7 +115,7 @@ bool t_booty_answer_listener::process_message(t_counted_ptr<t_network_message> m
 			m_has_failed = true;
 		else
 			m_creatures->read_postplacement(*m_map);
-		m_dialog->close(true);
+		m_dialog->close();
 		return true;
 	}
 	return false;
@@ -139,16 +139,16 @@ t_dialog_booty::t_dialog_booty(t_window* parent, t_adventure_frame* frame, t_cre
 
 	t_help_block const&   help = get_help_block("booty");
 	t_bitmap_layer const* layer = m_bitmaps->find("background");
-	t_window*             background = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	t_window*             background = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this);
 	t_text_window*        text_window;
 
 	layer = m_bitmaps->find("title");
-	text_window = new t_text_window(get_font(20), layer->get_rect(), background, title, t_pixel_24(0, 0, 0), false, false);
+	text_window = new t_text_window(get_font(20), layer->get_rect(), background, title, t_pixel_24(0, 0, 0));
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	text_window->set_justification(k_justify_center);
 
 	layer = m_bitmaps->find("text");
-	text_window = new t_text_window(get_font(16), layer->get_rect(), background, text, t_pixel_24(0, 0, 0), false, false);
+	text_window = new t_text_window(get_font(16), layer->get_rect(), background, text, t_pixel_24(0, 0, 0));
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	text_window->set_justification(k_justify_center);
 
@@ -157,13 +157,12 @@ t_dialog_booty::t_dialog_booty(t_window* parent, t_adventure_frame* frame, t_cre
 	layer = m_bitmaps->find("ok_button");
 	button = new t_button(g_ok_button.get(), layer->get_rect().top_left(), background, "");
 	button->set_click_handler(discard_argument<t_button*>(bound_handler(*this, &t_dialog_booty::ok_clicked)));
-	button->add_hotkey(t_key_event(k_key_enter, 0));
+	button->add_hotkey(t_key_event(k_key_enter));
 	set_help(button, help, "ok");
 
 	layer = m_bitmaps->find("creature_rings");
 	m_creature_window = new t_creature_array_window(layer->get_rect().top_left(), m_creatures,
-	                                                t_creature_array_window::k_layout_single, 0, background, frame, true,
-	                                                true);
+	                                                t_creature_array_window::k_layout_single, 0, background, frame, true);
 	m_creature_window->set_allow_drags(false);
 
 	int                            count = minimum<int>(k_max_display, m_artifacts->size());
@@ -179,8 +178,8 @@ t_dialog_booty::t_dialog_booty(t_window* parent, t_adventure_frame* frame, t_cre
 			std::string   name = format_string("icon_%i", i + 1);
 			t_screen_rect rect = m_bitmaps->find(name)->get_rect();
 
-			m_displays[i].m_frame = new t_bitmap_layer_window(released, rect.top_left(), background, true);
-			m_displays[i].m_highlight = new t_bitmap_layer_window(highlighted, rect.top_left(), background, true);
+			m_displays[i].m_frame = new t_bitmap_layer_window(released, rect.top_left(), background);
+			m_displays[i].m_highlight = new t_bitmap_layer_window(highlighted, rect.top_left(), background);
 			m_displays[i].m_source
 				= new t_drag_artifact_source(rect + icon_rect.top_left(), k_artifact_slot_none, this, background);
 		}
@@ -209,7 +208,7 @@ void t_dialog_booty::ok_clicked()
 {
 	if (m_artifacts->size() > 0)
 		auto_distribute_booty(*m_creatures, *m_artifacts);
-	close(true);
+	close();
 }
 
 VA(0x00676120, 0x17)
@@ -237,7 +236,7 @@ void t_dialog_booty::update_booty_display()
 {
 	if (m_artifacts->empty())
 	{
-		close(true);
+		close();
 		return;
 	}
 	m_first = minimum(m_first, maximum<int>(m_artifacts->size() - k_max_display, 0));
@@ -347,7 +346,7 @@ bool send_booty(t_player* player, t_creature_array& creatures, t_artifact_list& 
 			if (!artifact->write(*message))
 				return false;
 		}
-		if (!get_network_manager()->send(player->get_network_id(), message, false, true))
+		if (!get_network_manager()->send(player->get_network_id(), message))
 			return false;
 		if (!listener.wait_for_answer())
 			return false;
@@ -393,12 +392,12 @@ void receive_booty(t_adventure_frame* frame, t_adventure_map* map, t_network_mes
 		t_counted_ptr<t_dialog_booty> dialog
 			= new t_dialog_booty(frame, frame, *creatures, artifacts, k_text_booty_title, text);
 
-		dialog->run_modal(false);
+		dialog->run_modal();
 
 		t_counted_ptr<t_network_message> answer = new t_network_message(k_message_booty_distributed);
 
 		creatures->write(*answer);
-		get_network_manager()->send(message->get_sender_id(), answer, false, true);
+		get_network_manager()->send(message->get_sender_id(), answer);
 	}
 	catch (std::exception& error)
 	{

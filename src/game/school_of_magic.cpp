@@ -121,14 +121,14 @@ void t_school_of_magic::activate_trigger(t_army* army, t_adv_map_point const& po
 	t_sound_cache music = get_music_playing();
 
 	stop_music();
-	get_dialog_sound(k_dialog_sound_university)->play(get_sound_volume(), false, false);
+	get_dialog_sound(k_dialog_sound_university)->play(get_sound_volume());
 
 	std::string text;
 
 	if (!has_heroes)
 	{
 		text = get_text("Empty");
-		ok_dialog(text, get_dialog_bottom(point), "", false);
+		ok_dialog(text, get_dialog_bottom(point));
 		play_music(music);
 		return;
 	}
@@ -137,7 +137,7 @@ void t_school_of_magic::activate_trigger(t_army* army, t_adv_map_point const& po
 		text = get_text("heroes_dead");
 		if (text == "")
 			text = k_text_dead_heroes_ineligible;
-		ok_dialog(text, get_dialog_bottom(point), "", false);
+		ok_dialog(text, get_dialog_bottom(point));
 		play_music(music);
 		return;
 	}
@@ -146,12 +146,12 @@ void t_school_of_magic::activate_trigger(t_army* army, t_adv_map_point const& po
 		if (heroes.size() > 0)
 		{
 			text = get_text("Empty");
-			ok_dialog(text, get_dialog_bottom(point), "", false);
+			ok_dialog(text, get_dialog_bottom(point));
 		}
 		else
 		{
 			text = get_text("Empty");
-			ok_dialog(text, get_dialog_bottom(point), "", false);
+			ok_dialog(text, get_dialog_bottom(point));
 		}
 		play_music(music);
 		return;
@@ -267,7 +267,7 @@ void t_school_of_magic::select_heroes_dialog(std::vector<t_hero*> const& heroes,
 
 	dialog = new t_dialog_school_of_magic(frame);
 	dialog->init_dialog(heroes, *this, army, m_first_skill, m_second_skill);
-	dialog->run_modal(false);
+	dialog->run_modal();
 }
 
 void t_school_of_magic::visit(t_hero* hero)

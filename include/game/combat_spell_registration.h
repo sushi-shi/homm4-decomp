@@ -1,5 +1,5 @@
-// Makes the object that casts a spell in combat from the number of the spell. A class registers itself with a static
-// t_combat_spell_registration, for one spell or for several.
+// Makes the object that casts a spell in combat from the number of the spell. A class registers
+// itself with a static t_combat_spell_registration, for one spell or for several.
 #ifndef COMBAT_SPELL_REGISTRATION_H
 #define COMBAT_SPELL_REGISTRATION_H
 

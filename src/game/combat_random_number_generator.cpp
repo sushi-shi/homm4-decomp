@@ -33,8 +33,9 @@ t_combat_random_number_generator::t_combat_random_number_generator(long seed, t_
 {
 }
 
-// Evidence: the result is declared first and then assigned. As an initialisation it has the same code with SP5, but with the
-// compiler of the Chinese edition (VC6 without a service pack) a frame that is 8 bytes larger than in that edition.
+// Evidence: the result is declared first and then assigned. As an initialisation it has the same
+// code with SP5, but with the compiler of the Chinese edition (VC6 without a service pack) a frame
+// that is 8 bytes larger than in that edition.
 VA(0x00603690, 0x1ae)
 int t_combat_random_number_generator::operator()(int creature_id_1, int creature_id_2, int purpose)
 {

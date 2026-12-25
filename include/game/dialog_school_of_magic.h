@@ -1,4 +1,5 @@
-// The dialog of the schools of magic, where the player chooses one of two skills and pays for each hero that learns it.
+// The dialog of the schools of magic, where the player chooses one of two skills and pays for
+// each hero that learns it.
 #ifndef DIALOG_SCHOOL_OF_MAGIC_H
 #define DIALOG_SCHOOL_OF_MAGIC_H
 

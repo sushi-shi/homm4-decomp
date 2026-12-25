@@ -1,10 +1,11 @@
-// The question that a campaign can ask before it begins: as which of several heroes to play it. A choice of two or more is
-// for a game that several people play on one computer.
+// The question that a campaign can ask before it begins: as which of several heroes to play it. A
+// choice of two or more is for a game that several people play on one computer.
 //
-// Evidence: the constructor (0x005ad520), read (0x005ad6f0), clear (0x005ad9e0) and the dialog (0x005adc90). The name of the
-// class is a proposal of the debug symbols. No name of a member is left. That there are getters: a test of a member at offset 0
-// would be cmp byte ptr [ebx], 0, and the dialog loads the byte first, as the compiler does for the result of a getter. That
-// they and clear_custom_text take the color: the inline budgets of the dialog and of clear agree only so.
+// Evidence: the constructor (0x005ad520), read (0x005ad6f0), clear (0x005ad9e0) and the dialog
+// (0x005adc90). The name of the class is a proposal of the debug symbols. No name of a member is
+// left. That there are getters: a test of a member at offset 0 would be cmp byte ptr [ebx], 0, and
+// the dialog loads the byte first, as the compiler does for the result of a getter. That they and
+// clear_custom_text take the color: the inline budgets of the dialog and of clear agree only so.
 #ifndef CAMPAIGN_POSITION_CHOICE_H
 #define CAMPAIGN_POSITION_CHOICE_H
 

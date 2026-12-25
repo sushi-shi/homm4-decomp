@@ -33,7 +33,7 @@ protected:
 	t_adventure_path              m_path; // from the start to the destination
 	t_adv_map_point               m_start;
 	t_adv_map_point               m_destination;
-	int                           m_last_direction; // of the path
+	int                           m_first_direction; // of the path
 	t_direction                   m_direction;      // of the army
 	t_counted_ptr<t_replay_mover> m_mover;
 };

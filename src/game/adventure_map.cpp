@@ -585,11 +585,11 @@ void t_adventure_map::initialize()
 	m_is_cheater = false;
 	m_is_replay_map = false;
 	m_event_tick = 0;
-	m_unknown_271 = false;
+	m_is_neutral_turn = false;
 	m_danger_is_valid = false;
 	memset(m_spell_counts, 0, sizeof(m_spell_counts));
 	m_saved_game_version = -1;
-	m_unknown_272 = false;
+	m_is_processing_new_day = false;
 	m_turn_time = 0;
 	m_is_password_protected = false;
 	m_expansion = 0;
@@ -1306,20 +1306,20 @@ void t_adventure_map::read_tile(std::streambuf& stream, t_adventure_tile& tile, 
 VA(0x004d12d0, 0xca8)
 bool t_adventure_map::read_from_map(std::streambuf& stream, t_campaign_file_ref const& campaign, int map_number,
                                     bool is_multi_scenario, bool can_choose_position, t_progress_handler* handler,
-                                    t_player_setup const* setups, t_difficulty difficulty, int unknown_9f8,
+                                    t_player_setup const* setups, t_difficulty difficulty, int turn_duration,
                                     t_counted_const_ptr<t_carryover_data> carryover_data, bool guards_can_move,
-                                    bool unknown_618)
+                                    bool is_password_protected)
 {
 	t_map_header header;
 
 	m_global_id_factory.set_id_counter(k_first_global_id);
 	m_guards_can_move = guards_can_move;
-	m_is_password_protected = unknown_618;
+	m_is_password_protected = is_password_protected;
 	if (handler != 0)
 		handler->increment_maximum(k_map_progress);
 	if (!::read(stream, header, handler))
 		return false;
-	initialize(header.size, header.level_count, header.terrain_random_seed, difficulty, unknown_9f8, header.expansion);
+	initialize(header.size, header.level_count, header.terrain_random_seed, difficulty, turn_duration, header.expansion);
 	m_victory_condition = header.victory_condition;
 	m_loss_condition = header.loss_condition;
 	m_carry_in_data = carryover_data;
@@ -1512,7 +1512,7 @@ void t_adventure_map::write(std::streambuf& stream, t_progress_handler* handler,
 	::write(stream, header);
 	put<char>(stream, m_current_player);
 	put<char>(stream, m_local_player);
-	put<char>(stream, m_unknown_271);
+	put<char>(stream, m_is_neutral_turn);
 	put<long>(stream, m_next_single_use_id);
 	put<unsigned short>(stream, m_day);
 	put<char>(stream, m_can_choose_position);
@@ -1931,9 +1931,9 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 	m_current_player = get<char>(stream);
 	m_local_player = get<char>(stream);
 	if (header.version < 37)
-		m_unknown_271 = false;
+		m_is_neutral_turn = false;
 	else
-		m_unknown_271 = get<char>(stream) != 0;
+		m_is_neutral_turn = get<char>(stream) != 0;
 	m_next_single_use_id = get<long>(stream);
 	m_day = get<unsigned short>(stream);
 	if (header.version >= 58)
@@ -5548,7 +5548,7 @@ void t_adventure_map::attach_event_to_state_cache(t_adventure_object* object, t_
 VA(0x004e31d0, 0x264)
 void t_adventure_map::send_event(t_adventure_event_base* event)
 {
-	if (get_network_manager()->is_active() && (get_current_player().is_local() || m_unknown_272))
+	if (get_network_manager()->is_active() && (get_current_player().is_local() || m_is_processing_new_day))
 	{
 		t_counted_ptr<t_network_message> message = new t_network_message(k_message_adventure_event);
 
@@ -5696,7 +5696,7 @@ bool t_adventure_map::record_teleport_event(t_adventure_object* object, t_adv_ma
 }
 
 VA(0x004e3fd0, 0x24c)
-bool t_adventure_map::record_update_event(t_adventure_object* object, bool unknown)
+bool t_adventure_map::record_update_event(t_adventure_object* object, bool has_new_model)
 {
 	if (!object->is_event_recordable() || !m_is_recording_events)
 		return false;
@@ -5712,7 +5712,7 @@ bool t_adventure_map::record_update_event(t_adventure_object* object, bool unkno
 	if (!state)
 		return false;
 
-	t_counted_ptr<t_adventure_event_update> event = new t_adventure_event_update(object, position, state, unknown);
+	t_counted_ptr<t_adventure_event_update> event = new t_adventure_event_update(object, position, state, has_new_model);
 
 	if (event->is_unchanged())
 		return false;
@@ -6226,7 +6226,7 @@ int t_adventure_map::get_next_human_player() const
 VA(0x004e5b00, 0x188)
 void t_adventure_map::process_day_end(t_adventure_frame* frame)
 {
-	m_unknown_271 = true;
+	m_is_neutral_turn = true;
 	get_ai().do_neutral_player();
 	if (is_game_over())
 		return;
@@ -6237,10 +6237,10 @@ void t_adventure_map::process_day_end(t_adventure_frame* frame)
 		if (object.get_owner() == 0)
 			object.on_end_turn();
 	}
-	m_unknown_271 = false;
+	m_is_neutral_turn = false;
 	set_current_player(get_next_player());
 
-	t_flag_guard guard(m_unknown_272);
+	t_flag_guard guard(m_is_processing_new_day);
 
 	frame->net_send_hold_updates(true);
 	process_new_day();
@@ -6267,7 +6267,7 @@ void t_adventure_map::set_next_player(t_adventure_frame* frame)
 VA(0x004e5d80, 0x98)
 void t_adventure_map::resume_turn(t_adventure_frame* frame)
 {
-	if (m_unknown_271)
+	if (m_is_neutral_turn)
 		process_day_end(frame);
 	if (is_game_over())
 		return;

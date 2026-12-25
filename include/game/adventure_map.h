@@ -99,7 +99,7 @@ public:
 	};
 
 	t_adventure_map();
-	t_adventure_map(int size, int level_count, int unknown_36c, t_difficulty difficulty, int unknown_9f8, bool guards_can_move,
+	t_adventure_map(int size, int level_count, int terrain_random_seed, t_difficulty difficulty, int turn_duration, bool guards_can_move,
 	                int expansion);
 	virtual ~t_adventure_map();
 
@@ -251,7 +251,7 @@ public:
 	void            attach_event_to_adventure_map(t_adventure_object* object, t_adventure_event_base* event);
 	bool            record_remove_event(t_adventure_object* object);
 	bool            record_set_owner_event(t_owned_adv_object* object, int player_number);
-	bool            record_update_event(t_adventure_object* object, bool unknown);
+	bool            record_update_event(t_adventure_object* object, bool has_new_model);
 	bool            record_update_event(t_caravan* caravan);
 	bool            record_look_trigger_event(t_actor* actor, t_direction direction);
 	bool            record_set_action_event(t_actor* actor, t_adv_actor_action_id action);
@@ -338,8 +338,8 @@ public:
 	}
 	bool read_from_map(std::streambuf& stream, t_campaign_file_ref const& campaign, int map_number,
 	                   bool is_multi_scenario, bool can_choose_position, t_progress_handler* handler, t_player_setup const* setups,
-	                   t_difficulty difficulty, int unknown_9f8, t_counted_const_ptr<t_carryover_data> carryover_data,
-	                   bool guards_can_move, bool unknown_618);
+	                   t_difficulty difficulty, int turn_duration, t_counted_const_ptr<t_carryover_data> carryover_data,
+	                   bool guards_can_move, bool is_password_protected);
 	void                              add_magi_eye(t_adv_magi_eye& eye);
 	void                              add_gateway(t_counted_ptr<t_gateway> const& gateway);
 	void                              add_obelisk(t_adv_obelisk& obelisk);
@@ -677,7 +677,7 @@ protected:
 	                                      int group_number, std::vector<t_counted_const_ptr<t_adv_ferry> >& group,
 	                                      std::map<t_adv_ferry const*, t_level_map_point_2d_list> const& ferry_points) const;
 	void initialize();
-	void initialize(int size, int level_count, int unknown_36c, t_difficulty difficulty, int unknown_9f8, int expansion);
+	void initialize(int size, int level_count, int terrain_random_seed, t_difficulty difficulty, int turn_duration, int expansion);
 	void process_new_day();
 	void begin_neutral_turn(); // of the objects that have no owner
 	int  get_next_player() const;
@@ -817,8 +817,8 @@ private:
 	t_adventure_global_id_factory         m_global_id_factory;
 	t_global_id_map                       m_global_ids;
 	bool                                  m_guards_can_move;
-	bool                                  m_unknown_271;
-	bool                                  m_unknown_272;
+	bool                                  m_is_neutral_turn;
+	bool                                  m_is_processing_new_day;
 	bool                                  m_is_replay_map;
 	int                                   m_last_object_id;
 	int                                   m_local_player; // the player at this computer

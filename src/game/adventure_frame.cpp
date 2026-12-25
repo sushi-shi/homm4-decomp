@@ -836,7 +836,7 @@ extern t_external_string const k_text_new_campaigns[k_expansion_version_count] =
 	t_external_string("new_campaign_x2"),
 };
 
-// Not exact: new_expansion_campaign or replay_turn_finish has to cost 8 tuples less.
+// Not exact: replay_turn_finish has to cost 2 tuples less, so that the empty text has its _Eos inline.
 VA(0x004a7870, 0x30b)
 void t_adventure_frame::new_campaign()
 {
@@ -3513,16 +3513,15 @@ unsigned int const k_creature_cheat_count = sizeof(k_creature_cheats) / sizeof(k
 VA(0x004bb8e0, 0x231)
 void t_adventure_frame::replay_turn_finish()
 {
-	if (!m_is_replaying || m_replay_map == 0)
-		return;
-	if (dynamic_cast<t_adventure_event_playback*>(m_playback.get()) == 0)
-		return;
-	m_playback->stop();
-	attach_normal_adventure_map();
-	m_replay_map = 0;
-	m_playback = 0;
-	m_army_window->set_allow_drags(true);
-	update();
+	if (m_is_replaying && m_replay_map != 0 && dynamic_cast<t_adventure_event_playback*>(m_playback.get()) != 0)
+	{
+		m_playback->stop();
+		attach_normal_adventure_map();
+		m_replay_map = 0;
+		m_playback = 0;
+		m_army_window->set_allow_drags(true);
+		update();
+	}
 }
 
 // Evidence: key_down tests m_playback once more before both calls.

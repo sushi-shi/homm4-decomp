@@ -69,7 +69,7 @@ static int const k_oldest_map_version = 8;
 static int const k_archery_shots = 12;
 static int const k_skill_choice_count = 3; // after a new level
 static int const k_mining_divisor = 200;   // of k_mining_income
-static int const k_last_backpack_place = 32000;
+static int const k_front_of_backpack = 32000; // what lies behind the end goes to the front
 
 DATA(0x00abaeb0)
 t_level_map_point_2d const t_hero::k_nobility_town_position_none(-1, -1, -1);
@@ -344,6 +344,9 @@ t_hero::t_hero(t_default_hero const& hero, t_town_type alignment)
 	m_ai_spell_offense = 0;
 }
 
+// Retail bug: unlike equip(), remove() and the two that read a hero, it does not call
+// update_artifact_spells(). So the spells of a book or a scroll that a hero wears into the next map
+// of a campaign are missing until the hero puts something on or takes something off.
 VA(0x00728db0, 0x6c8)
 t_hero::t_hero(t_hero_carryover_data const& data)
 {
@@ -379,8 +382,9 @@ t_hero::t_hero(t_hero_carryover_data const& data)
 	std::vector<t_artifact>::const_iterator end = backpack.end();
 	std::vector<t_artifact>::const_iterator artifact = backpack.begin();
 
+	// This turns the order around.
 	for (; artifact != end; ++artifact)
-		add_to_backpack(*artifact, k_last_backpack_place);
+		add_to_backpack(*artifact, k_front_of_backpack);
 	for (t_skill_type skill = t_skill_type(0); skill < k_skill_type_count; enum_incr(skill))
 		m_skills[skill] = data.get_mastery(skill);
 	for (t_stat_type stat = t_stat_type(0); stat < k_stat_count; enum_incr(stat))
@@ -835,8 +839,9 @@ static bool increase_existing_skills(t_hero const& hero, std::vector<t_skill>& c
 	return true;
 }
 
-// Three skills if there are as many: levels of the skills that the hero has, or
-// a new primary skill.
+// Up to three skills: levels of the skills that the hero has, or a new primary skill. If the hero
+// has few levels for its primary skills and only two such skills can grow, the game offers these
+// two and does not look for a new one.
 VA(0x0072aa10, 0x5fc)
 std::vector<t_skill> t_hero::get_skill_choices(t_adventure_map const& map)
 {
@@ -857,7 +862,7 @@ std::vector<t_skill> t_hero::get_skill_choices(t_adventure_map const& map)
 		increase_existing_skills(*this, choices, map, chosen);
 	if (choices.size() < k_skill_choice_count && !chosen[k_skill_toughness])
 	{
-		// Toughness comes back every third level.
+		// Combat (toughness here) comes back every third level.
 		if (m_skills[k_skill_toughness] < k_mastery_grandmaster
 		    && (primary_skill_count < k_primary_skill_limit || get_skill(k_skill_toughness) > k_mastery_none)
 		    && m_level >= m_last_toughness_offer + 3 && allowed_skills[k_skill_toughness])
@@ -1102,6 +1107,9 @@ static inline t_skill ai_choose_skill(t_hero const& hero, std::vector<t_skill> c
 	return choices[random(choices.size())];
 }
 
+// Retail bug: the health is kept in whole percent. A hero who comes out of a combat with less than
+// one percent of the hit points and gains a level there has none left: it is not dead, but takes
+// part in no combat until the next day.
 VA(0x0072bca0, 0x700)
 void t_hero::check_level(t_adventure_map const& map, t_window* window, t_adventure_frame* frame, t_player* player)
 {
@@ -2139,6 +2147,8 @@ int t_hero::ai_get_total_defense() const
 	return (t_creature_stack::ai_get_total_defense(true) + t_creature_stack::ai_get_total_defense(false)) / 2;
 }
 
+// Retail bug: nothing works out the number for the spells, see m_ai_spell_offense. So a hero counts
+// for the computer players by weapons alone.
 VA(0x00730990, 0x33)
 int t_hero::ai_get_total_offense(t_offense_type type) const
 {
@@ -2555,6 +2565,7 @@ static bool accept_combined_effects(t_artifact_set_map& sets, t_artifact const& 
 			= sets.insert(t_artifact_set_map::value_type(combined->get_set(), std::vector<t_artifact_type>()));
 		std::vector<t_artifact_type>&                 artifacts = result.first->second;
 
+		// Dead in retail (never reached): nothing empties the list of a complete set.
 		if (!result.second && artifacts.empty())
 			continue;
 
@@ -3047,7 +3058,8 @@ void t_hero::take_triggerable_events(std::vector<t_counted_ptr<t_ownable_trigger
 	m_triggerable_events.swap(events);
 }
 
-// The hero wears first what it wore before.
+// What the hero wears goes to the front of the backpack, so whoever gets the things tries these on
+// first.
 VA(0x00733c40, 0x189)
 void t_hero::redistribute_artifacts(t_creature_array& army, t_artifact_list& artifacts)
 {

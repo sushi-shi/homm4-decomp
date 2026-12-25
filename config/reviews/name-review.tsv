@@ -4094,7 +4094,7 @@ constant	k_charm_values	src/game/ai_value.cpp	-
 constant	k_combat_values	src/game/ai_value.cpp	-
 constant	k_estates_values	src/game/ai_value.cpp	-
 constant	k_generic_spells	src/game/ai_value.cpp	-
-constant	k_maximum_magic_value	src/game/ai_value.cpp	-
+constant	k_minimum_magic_value	src/game/ai_value.cpp	-
 constant	k_necromancy_maximums	src/game/ai_value.cpp	-
 constant	k_necromancy_values	src/game/ai_value.cpp	-
 constant	k_pathfinding_values	src/game/ai_value.cpp	-
@@ -5005,7 +5005,7 @@ constant	k_herself	src/game/hero.cpp	-
 constant	k_him	src/game/hero.cpp	-
 constant	k_himself	src/game/hero.cpp	-
 constant	k_his	src/game/hero.cpp	-
-constant	k_last_backpack_place	src/game/hero.cpp	-
+constant	k_front_of_backpack	src/game/hero.cpp	-
 constant	k_magic_resistance	src/game/hero.cpp	-
 constant	k_map_version	src/game/hero.cpp	-
 constant	k_map_version_artifacts	src/game/hero.cpp	-
@@ -5440,7 +5440,7 @@ constant	k_points_per_quest	src/game/score_computer.cpp	-
 constant	k_points_per_town	src/game/score_computer.cpp	-
 constant	k_time_bonus	src/game/score_computer.cpp	-
 constant	k_weeks_per_period	src/game/score_computer.cpp	-
-constant	-::k_last_backpack_place	src/game/script_combat.cpp	-
+constant	-::k_front_of_backpack	src/game/script_combat.cpp	-
 constant	k_animation_step	src/game/scroll_menu.cpp	-
 constant	k_scroll_menu_bitmaps	src/game/scroll_menu.cpp	-
 constant	k_scroll_bitmaps	src/game/scroll_window.cpp	-

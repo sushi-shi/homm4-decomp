@@ -227,8 +227,8 @@ include/game/artifact_spell_immunity.h	0	0	-
 include/game/artifact_type.h	0	0	-
 include/game/adventure_sounds.h	7	0	-
 src/game/adventure_sounds.cpp	17	1	handle_adventure_sound_minimization is 8 bytes longer in the debug build
-include/game/ai_value.h	1	0	-
-src/game/ai_value.cpp	100	2	ai_value_of_magic_skill_increase calls one function more in the debug build, which nothing names
+include/game/ai_value.h	1	0	read twice
+src/game/ai_value.cpp	100	2	read twice; ai_value_of_magic_skill_increase calls one function more in the debug build, which nothing names
 include/game/army.h	10	0	-
 src/game/army.cpp	103	0	-
 include/game/army_dialog_base.h	2	0	seven members that nothing uses and nothing names
@@ -736,8 +736,8 @@ include/game/help_balloon.h	0	0	-
 src/game/help_balloon.cpp	4	0	-
 
 # 6: hero to new_map_dialog
-include/game/hero.h	30	0	m_unknown_9c: no name for it
-src/game/hero.cpp	168	2	get_sound, get_skill_choices, get_spell_power, preplacement and process_new_day: 2002 has a test, a local or 3 bytes more, not known
+include/game/hero.h	30	0	read twice; m_unknown_9c: no name for it
+src/game/hero.cpp	168	2	read twice; get_sound, get_skill_choices, get_spell_power, preplacement and process_new_day: 2002 has a test, a local or 3 bytes more, not known
 include/game/hero_carryover_data.h	32	0	
 include/game/hero_class.h	0	0	
 include/game/hero_class_properties.h	0	0	
@@ -1338,8 +1338,8 @@ include/game/window_paint_surface.h	0	0	-
 src/game/window_paint_surface.cpp	5	0	-
 include/game/window_rect.h	1	0	-
 include/game/windows_rect.h	2	0	-
-include/game/town.h	13	0	-
-src/game/town.cpp	150	1	read(): braces chosen for the match; t_town(), initialize() and right_click(): 2002 has calls that are not known
+include/game/town.h	13	0	read twice
+src/game/town.cpp	150	1	read twice; read(): braces chosen for the match; t_town(), initialize() and right_click(): 2002 has calls that are not known
 include/game/tile_color_table.h	0	0	-
 src/game/tile_color_table.cpp	3	0	-
 src/game/unit_3c87d0.cpp	0	0	-

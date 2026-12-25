@@ -353,7 +353,7 @@ private:
 	// Dead in retail (never read): always -1. The members stand in the order of the alphabet, so
 	// its name begins with "ai" as well.
 	int                                                     m_unknown_9c;
-	int                                                     m_ai_spell_offense; // less than 0 until it is computed
+	int                                                     m_ai_spell_offense; // always 0 or -1, nothing computes it
 	int                                                     m_ai_importance;
 	t_town_type                                             m_alignment;
 	t_artifact                                              m_artifacts[k_artifact_slot_count]; // what the hero wears

@@ -156,7 +156,7 @@ t_hero::set_visited(int, bool)	4feb595b7e90	read beside 2002, nothing lost
 t_hero::store(t_hero_carryover_data &) const	812ee8011111	read beside 2002, nothing lost
 t_hero::t_hero()	a0d4623be3a0	compiled without the names of the models: equal
 t_hero::t_hero(const t_default_hero &, t_town_type)	7d943d8406a3	compiled without the names of the models and the parameters of learn_skill: equal
-t_hero::t_hero(const t_hero_carryover_data &)	e0717217149c	compiled without the names of the models: equal
+t_hero::t_hero(const t_hero_carryover_data &)	57a8b2baa24f	compiled without the names of the models: equal; only the name of a constant has changed since; before: compiled without the names of the models: equal
 t_hero::take_continuous_events(std::vector<t_counted_ptr<t_ownable_continuous_event> > &)	2a60fa0487dc	read beside 2002, nothing lost
 t_hero::take_timed_events(std::vector<t_counted_ptr<t_ownable_timed_event> > &)	feaaa33aea53	read beside 2002, nothing lost
 t_hero::take_triggerable_events(std::vector<t_counted_ptr<t_ownable_triggerable_event> > &)	bb194d2d095a	read beside 2002, nothing lost

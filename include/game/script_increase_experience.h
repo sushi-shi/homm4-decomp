@@ -39,12 +39,14 @@ private:
 }; // SIZE(t_script_increase_experience_level, 0x10)
 
 template <>
-class t_script_action<k_script_increase_experience> : public t_script_action_base<k_script_increase_experience, t_script_increase_experience>
+class t_script_action<k_script_increase_experience>
+	: public t_script_action_base<k_script_increase_experience, t_script_increase_experience>
 {
 };
 
 template <>
-class t_script_action<k_script_increase_experience_level> : public t_script_action_base<k_script_increase_experience_level, t_script_increase_experience_level>
+class t_script_action<k_script_increase_experience_level>
+	: public t_script_action_base<k_script_increase_experience_level, t_script_increase_experience_level>
 {
 };
 

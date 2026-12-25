@@ -1564,6 +1564,8 @@ double t_spell_first_strike::get_value(t_combat_creature const& target) const
 			continue;
 		if (target.get_attack_range() > creature->get_attack_range())
 			continue;
+		// Retail bug: the enemy is meant, for First Strike is lost on one that negates it. So the
+		// computer player casts it for a fight against such creatures too.
 		if (target.has_ability(k_ability_first_strike_immunity))
 			continue;
 
@@ -1856,6 +1858,9 @@ public:
 t_combat_spell_registration<t_spell_sorrow> const k_sorrow_registration(k_spell_sorrow);
 }
 
+// Retail bug: the value asked for is what the loss of that much damage would cost. Mirth brings
+// more damage, so get_damage_increase_ai_value is meant, as in Bless. Only the computer player
+// asks.
 VA(0x006196c0, 0x103)
 double t_spell_mirth::ai_weight(t_combat_creature const& target) const
 {
@@ -2007,6 +2012,8 @@ bool t_spell_guardian_angel::cast_on(t_counted_ptr<t_combat_creature> caster, t_
 {
 	if (!t_powered_blessing::cast_on(caster, target, power, mirrored))
 		return false;
+	// The Potion of Immortality stays with the hero after the combat, until it has brought the
+	// hero back once.
 	if (m_spell == k_spell_immortality)
 		target->get_creature_stack()->set_spell(k_spell_guardian_angel, true);
 	return true;
@@ -2177,6 +2184,8 @@ double t_spell_hypnotize::ai_weight(t_combat_creature const& target) const
 	if (!spellcasting_is_worthwhile(m_battlefield, m_caster->get_controller()))
 		return 0.0;
 
+	// Three turns, each worth twice an action because the enemy loses what the caster gains, and
+	// the chance is in percent. Charm lasts one turn but counts the same.
 	return target.get_ai_value_per_action() * m_caster->get_spell_chance(target, m_spell) * 0.06
 	       * get_friendly_weighing_factor(m_battlefield, m_caster->get_controller());
 }
@@ -2889,7 +2898,7 @@ public:
 	}
 
 	virtual bool          begin_casting();
-	virtual void          begin_remote_casting(std::list<t_combat_target> const& targets);
+	virtual void          begin_remote_casting(t_combat_target_list const& targets);
 	virtual void          execute(t_combat_creature& target);
 	virtual t_action_list generate_combat_ai_action_list(t_combat_ai& ai);
 	virtual double        get_value(t_combat_creature const& target, int power) const;
@@ -3291,7 +3300,7 @@ public:
 
 	virtual double ai_weight(t_combat_creature const& target) const;
 	virtual bool   begin_casting();
-	virtual void   begin_remote_casting(std::list<t_combat_target> const& targets);
+	virtual void   begin_remote_casting(t_combat_target_list const& targets);
 	virtual void   execute(t_combat_creature& target);
 	virtual double get_cancel_weight(t_combat_creature const& target) const;
 	virtual void   initiate_remote_casting();

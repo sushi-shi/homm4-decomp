@@ -237,7 +237,8 @@ void t_scroll_menu::open(t_screen_point point)
 	layer_window = new t_bitmap_layer_window(layer, position, m_item_window);
 	m_height = m_position.y + m_bitmaps->find("bottom_border_size")->get_rect().height();
 
-	// The menu opens as far as the frames of the roll do not suffice.
+	// Each further picture of the roll adds 40, so a high menu is partly open from the start: with
+	// 10 pictures one of 400 begins at 40, and one of 500 at 140.
 	int height = m_height - m_frames.size() * k_animation_step + k_animation_step;
 
 	if (height < 0)

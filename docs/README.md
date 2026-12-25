@@ -34,6 +34,7 @@ Start with [Quickstart](../README.md#quickstart) and
 ## Tooling and reference
 
 - [Data flow](tooling/data-flow.md) through the tools
+- [The source branch](tooling/clean-source.md), and how `homm4 clean` makes it
 - [The tables in `config`](../config/README.md)
 - [Versions of the game](reference/retail-versions.md)
 - [Objects by compiler](reference/linked-objects.md): which libraries our link still lacks

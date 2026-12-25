@@ -82,8 +82,6 @@ ai_value	?ai_value_of_abstract_artifact@@YAMABVt_creature_array@@W4t_artifact_ty
 ai_value	?ai_value_of_additional_hit_points@@YAMMMM@Z	not determinable		Size and calls do not settle the body.
 army_dialog_base	?backpack_down_click@t_army_dialog_base@@IAEXPAVt_button@@@Z	reworked	army_dialog_base.cpp	The two buttons are a scrollbar in Complete, whose handler sets m_backpack_offset.
 army_dialog_base	?backpack_up_click@t_army_dialog_base@@IAEXPAVt_button@@@Z	reworked	army_dialog_base.cpp	The two buttons are a scrollbar in Complete, whose handler sets m_backpack_offset.
-basic_dialog	?add_mana@t_basic_dialog@@QAEXH@Z	not determinable	basic_dialog.cpp	The shape of add_spell_points; the icon and the text are not known.
-battlefield	?enemy_adjacent@t_battlefield@@QBE_NABVt_combat_creature@@ABUt_map_point_2d@@@Z	not determinable		An overload that Complete does not call; our source has the other one.
 battlefield	?find_nearest_town@t_battlefield@@QBEPAVt_town@@_NAA_N1@Z	reworked	t_combat_escape_data::find_towns	Complete's t_combat_escape_data looks for the towns.
 battlefield	?set_acting_remote@t_battlefield@@QAEXPAVt_combat_creature@@@Z	reworked	process_message	The messages of CommSession; Complete's windows have process_message of t_network_message_processor.
 battlefield_preset_map	??0t_alpha_iterator@@QAE@ABVt_bitmap_layer_24@@Ut_screen_rect@@@Z	not determinable		It makes the map of a battlefield from three pictures: work of an editor.
@@ -116,7 +114,7 @@ combat_window	?net_async_receive@t_combat_window@@IAE_NKPAEI@Z	reworked	process_
 combat_window	?net_send_acting_creature@t_combat_window@@QAEXPAVt_combat_creature@@@Z	reworked	process_message	The messages of CommSession; Complete's windows have process_message of t_network_message_processor.
 combat_window	?net_send_begin_ranged_attack@t_combat_window@@QAEXPAVt_combat_creature@@@Z	reworked	process_message	The messages of CommSession; Complete's windows have process_message of t_network_message_processor.
 combat_window	?place_terrain@@YAXAAVt_battlefield_terrain_map@@ABUt_map_point_2d@@1PBH@Z	reworked	place_terrain	Complete gives it the random number generator.
-creature_traits	?is_ownable@@YA_NW4t_creature_type@@@Z	not determinable		Two creature types, but nothing says which.
+creature_traits	?is_ownable@@YA_NW4t_creature_type@@@Z	not determinable		Two creature types, but nothing says which. The campaign editor has is_sea_creature (0x4d0e40) without it.
 dialog_campaign_selection	?add_text@t_campaign_selection_dialog@@IAEPAVt_text_window@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0H_N1@Z	dropped		The function create_text is empty in 2002, and only it needs add_text.
 dialog_campaign_selection	?create_text@t_campaign_selection_dialog@@IAEXXZ	dropped		The function create_text is empty in 2002, and only it needs add_text.
 dialog_campaign_selection	?chaos_clicked@t_campaign_selection_dialog@@IAEXPAVt_button@@@Z	reworked	dialog_campaign_selection.cpp:172	Complete makes the buttons in a loop, with the campaign as the argument of one handler.
@@ -151,15 +149,11 @@ main_menu	?left_button_up@t_menu_animation@?%c:\work\game\main_menu.cpp@@UAEXABU
 main_menu	?mouse_leaving@t_menu_animation@?%c:\work\game\main_menu.cpp@@UAEXPAVt_window@@0ABUt_mouse_event@@@Z	dropped		t_menu_animation had a vftable in 2002; Complete has no type information of it.
 main_menu	?mouse_move@t_menu_still@?%c:\work\game\main_menu.cpp@@UAEXABUt_mouse_event@@@Z	dropped		t_menu_still had a vftable in 2002; Complete has no type information of it.
 main_menu	?net_callback@t_main_menu@@KA_NPAXPAUt_network_event@@@Z	dropped	network_manager.h	The class went with CommSession and CommMsgBuffer.
-main_menu	?click@t_item@t_main_menu@@QAEXXZ	not determinable	main_menu.h	Nothing but each other asks for them; t_item has two windows in Complete that nothing uses (m_unknown_0, m_unknown_c).
-main_menu	?click@t_main_menu@@QAEXH@Z	not determinable	main_menu.h	Nothing but each other asks for them; t_item has two windows in Complete that nothing uses (m_unknown_0, m_unknown_c).
 main_menu	?net_async_drop_player@t_main_menu@@IAE_NK@Z	reworked	process_message	The messages of CommSession; Complete's windows have process_message of t_network_message_processor.
 main_menu	?net_async_new_player@t_main_menu@@IAE_NK@Z	reworked	process_message	The messages of CommSession; Complete's windows have process_message of t_network_message_processor.
 main_menu	?net_async_receive@t_main_menu@@IAE_NKPAEI@Z	reworked	process_message	The messages of CommSession; Complete's windows have process_message of t_network_message_processor.
 main_menu	?net_drop@t_main_menu@@IAEXPBD@Z	reworked	process_message	The messages of CommSession; Complete's windows have process_message of t_network_message_processor.
 memory_manager	?get_physical_memory_left@@YAKXZ	not determinable		get_total_physical_memory less get_allocated_memory; six bytes are not explained.
-mini_map_renderer	?on_terrain_changed@t_internal_map_data@mini_map_renderer_details@@QAEXHABV?$t_vector_set@Ut_map_point_2d@@U?$less@Ut_map_point_2d@@@std@@V?$allocator@Ut_map_point_2d@@@3@@@@Z	reworked	mini_map_renderer.cpp:576	Complete has it in t_mini_map_renderer::t_impl, with the points only.
-mini_map_renderer	?on_terrain_changed@t_mini_map_renderer@@SAXABVt_abstract_adventure_map@@HABV?$t_vector_set@Ut_map_point_2d@@U?$less@Ut_map_point_2d@@@std@@V?$allocator@Ut_map_point_2d@@@3@@@@Z	reworked	mini_map_renderer.cpp:576	Complete has it in t_mini_map_renderer::t_impl, with the points only.
 music	?play_sound@@YAXAAVt_sound@@@Z	dropped		Ours is another function of the same name, in adventure_events_spells_effect.
 network_event	??0t_network_event@@QAE@PAVt_network_session@@W4t_network_event_type@@@Z	dropped	network_manager.h, network_peer.h	Complete's link order has no such unit: t_network_manager, t_network_peer and t_network_message do this work.
 network_event	??1t_network_event@@QAE@XZ	dropped	network_manager.h, network_peer.h	Complete's link order has no such unit: t_network_manager, t_network_peer and t_network_message do this work.
@@ -217,15 +211,15 @@ script_question	?execute@t_script_question@@UBEXABUt_script_context_global@@@Z	r
 script_question	?execute@t_script_question@@UBEXABUt_script_context_hero@@@Z	reworked	script_branch_action.cpp	Complete's t_script_branch_action has execute() once and asks choose_branch().
 script_question	?execute@t_script_question@@UBEXABUt_script_context_object@@@Z	reworked	script_branch_action.cpp	Complete's t_script_branch_action has execute() once and asks choose_branch().
 script_question	?execute@t_script_question@@UBEXABUt_script_context_town@@@Z	reworked	script_branch_action.cpp	Complete's t_script_branch_action has execute() once and asks choose_branch().
-scrollbar	?click_down@t_scrollbar@@IAEXPAVt_button@@@Z	reworked	button_released (0x83b540)	Complete has one handler for both buttons, and t_scrollbar_button for the repeats.
-scrollbar	?click_up@t_scrollbar@@IAEXPAVt_button@@@Z	reworked	button_released (0x83b540)	Complete has one handler for both buttons, and t_scrollbar_button for the repeats.
+scrollbar	?click_down@t_scrollbar@@IAEXPAVt_button@@@Z	reworked	button_released (0x83b540)	Complete has one handler for both buttons, behind both functions for the press; the two stood in front of them, in the Mac version too.
+scrollbar	?click_up@t_scrollbar@@IAEXPAVt_button@@@Z	reworked	button_released (0x83b540)	Complete has one handler for both buttons, behind both functions for the press; the two stood in front of them, in the Mac version too.
 simple_adv_object_image	?set_frames@t_simple_adv_object_image_24@@QAE_NABVt_bitmap_group_24@@@Z	not determinable		Begins and ends like the overload with an offset, which our source has; the five calls between, that find out the offset, can be several things (0x59 to 0x87).
 simple_dialog	?yes_no_dialog@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@Ut_screen_point@@@Z	reworked	yes_no_dialog	Complete tells it whether there is a default result, and which.
 town	??0t_town@@QAE@XZ	not determinable		t_abstract_town("castle-towns.order fort") by the texts of the Mac program, init(), then two calls (0x1df, 0x1f6) that can be several things.
 windows_game	?handle_network_event@@YAXPAUt_network_event@@@Z	dropped	network_manager.h	The class went with CommSession and CommMsgBuffer.
 windows_game	?post_network_event@@YA_NPAUt_network_event@@@Z	dropped	network_manager.h	The class went with CommSession and CommMsgBuffer.
 adventure_map	?is_river@t_adventure_map@@QBE_NABUt_level_map_point_2d@@@Z	moved	abstract_adventure_map.cpp	The tile answers it in Complete, as for is_land; the map only passes it on.
-combat_ai	?no_heroes@@YA_NAAVt_battlefield@@_N@Z	not determinable		By its bytes, for every creature of the battlefield: if (belongs_to_defender() != defender || X()) continue; if (F() != 0) return false; and true at the end. X returns a bool, F a pointer or a number, both are functions of the base class that are not virtual. X is perhaps is_summoned(); nothing that fits F asks for a hero.
+combat_ai	?no_heroes@@YA_NAAVt_battlefield@@_N@Z	reworked	combat_ai.cpp	suggest_retreat asked it until 2002 and Complete does not. The source has it; as a static function that nobody calls it is in no object.
 combat_path_finder	?contains_quicksand@t_combat_path_finder@@IBE_NABUt_map_point_2d@@@Z	not determinable		Known: false for no creature, for a point outside of the battlefield and for one that flies, then every cell of its footprint with the calls of check_water in combat_creature.cpp up to get_cell(). Three calls follow whose distances do not fit is_quicksand() or get_terrain_type().
 combat_path_finder	?contains_water@t_combat_path_finder@@IBE_NABUt_map_point_2d@@@Z	not determinable		Known: false for no creature, for a point outside of the battlefield and for one that flies, then every cell of its footprint with the calls of check_water in combat_creature.cpp up to get_cell(). Three calls follow whose distances do not fit is_quicksand() or get_terrain_type().
 creature_array_window	?set_disabled@t_creature_array_window@@QAEXH_N@Z	not determinable		The shape of set_highlight: set_visible for three windows of the slot with disabled, !disabled, disabled, none of them m_portrait. Which ones is open.

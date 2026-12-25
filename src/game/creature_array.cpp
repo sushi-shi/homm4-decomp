@@ -303,6 +303,8 @@ void t_creature_array::expend_most_movement(int remaining)
 	}
 }
 
+// The creature that is slowest on this terrain decides. A hero with Pathfinding or with an artifact
+// for this terrain can lead the whole army over it for less.
 VA(0x0063fe30, 0xc9)
 int t_creature_array::get_move_cost(t_terrain_type terrain) const
 {
@@ -734,7 +736,7 @@ bool t_creature_array::add(t_creature_type type, int count, int index)
 	t_counted_ptr<t_creature_stack> stack;
 
 	stack = new t_creature(type, count);
-	stack->process_new_day(0, false, 0, 0);
+	stack->process_new_day(0, false, 0, 0); // it can walk today
 	return add(stack, index);
 }
 
@@ -1567,6 +1569,8 @@ void t_creature_array::check_hero_levels(bool show_dialogs)
 	}
 }
 
+// The best places first: who shoots stands behind in the loose formation, the others in front, both
+// from the middle outwards.
 DATA(0x00984aa8)
 static int const k_ranged_slots[] = { 3, 1, 5 };
 DATA(0x00984ab4)

@@ -161,7 +161,7 @@ t_creature_info_window::t_creature_info_window(t_screen_point const& point, t_cr
 		portrait.m_inset_text->set_center_horizontal();
 		portrait.m_inset_text->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 		portrait.m_number_text = new t_text_window(get_font(number_rect.height()), number_rect + position + ring_origin,
-		                                                 this, "", t_pixel_24(0, 0, 0));
+		                                           this, "", t_pixel_24(0, 0, 0));
 		portrait.m_number_text->set_center_horizontal();
 		portrait.m_number_text->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 		if (layout != k_layout_double)

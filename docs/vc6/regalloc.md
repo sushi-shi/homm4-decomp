@@ -116,6 +116,16 @@ in which scope it is declared, but not its name.
 The blocks are those that jumps and labels make, and a call that was replaced by a copy brings its own. A short life with many
 references comes first; a long one through large blocks that do not use it comes late.
 
+So the same machine code can come from two texts with other priorities. The end that two branches share is one piece in the
+code, but it counts where the text has it:
+
+    if (a) x = p; else x = q;               x and x / 2 are two values of the block behind the branches
+    x /= 2;
+    if (a) x = p / 2; else x = q / 2;       that block has only x; the compiler joins the two divisions later
+
+Each group in that block has a smaller F in the second text. In `draw_adventure_tile` 0x0070a280 this puts `column_mask` in front of
+`height`. Complete's code is the same for both texts; with `/Gr`, as in the campaign editor and the old games, it is not.
+
 **Order** (`nextGroup`). The largest priority first. Equal: the group whose last definition stands in a later block. Still equal:
 the one with the higher number, the one that the compiler met later.
 The compiler meets constants and the addresses of variables through a table with 64 lists, by the value or by the number of the

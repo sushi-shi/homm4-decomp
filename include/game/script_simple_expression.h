@@ -39,8 +39,8 @@ public:
 }; // SIZE(t_script_expression_day, 0x8)
 
 template <>
-class t_script_numeric_expression<k_expression_day>
-	: public t_script_numeric_expression_base<k_expression_day, t_script_expression_day>
+class t_script_numeric_expression<k_script_numeric_day>
+	: public t_script_numeric_expression_base<k_script_numeric_day, t_script_expression_day>
 {
 };
 
@@ -52,8 +52,8 @@ public:
 }; // SIZE(t_script_expression_day_of_week, 0x8)
 
 template <>
-class t_script_numeric_expression<k_expression_day_of_week>
-	: public t_script_numeric_expression_base<k_expression_day_of_week, t_script_expression_day_of_week>
+class t_script_numeric_expression<k_script_numeric_day_of_week>
+	: public t_script_numeric_expression_base<k_script_numeric_day_of_week, t_script_expression_day_of_week>
 {
 };
 
@@ -65,8 +65,8 @@ public:
 }; // SIZE(t_script_expression_week, 0x8)
 
 template <>
-class t_script_numeric_expression<k_expression_week>
-	: public t_script_numeric_expression_base<k_expression_week, t_script_expression_week>
+class t_script_numeric_expression<k_script_numeric_week>
+	: public t_script_numeric_expression_base<k_script_numeric_week, t_script_expression_week>
 {
 };
 
@@ -78,8 +78,8 @@ public:
 }; // SIZE(t_script_expression_week_of_month, 0x8)
 
 template <>
-class t_script_numeric_expression<k_expression_week_of_month>
-	: public t_script_numeric_expression_base<k_expression_week_of_month, t_script_expression_week_of_month>
+class t_script_numeric_expression<k_script_numeric_week_of_month>
+	: public t_script_numeric_expression_base<k_script_numeric_week_of_month, t_script_expression_week_of_month>
 {
 };
 
@@ -91,8 +91,8 @@ public:
 }; // SIZE(t_script_expression_month, 0x8)
 
 template <>
-class t_script_numeric_expression<k_expression_month>
-	: public t_script_numeric_expression_base<k_expression_month, t_script_expression_month>
+class t_script_numeric_expression<k_script_numeric_month>
+	: public t_script_numeric_expression_base<k_script_numeric_month, t_script_expression_month>
 {
 };
 
@@ -103,8 +103,8 @@ public:
 }; // SIZE(t_script_expression_true, 0x8)
 
 template <>
-class t_script_boolean_expression<k_expression_true>
-	: public t_script_boolean_expression_base<k_expression_true, t_script_expression_true>
+class t_script_boolean_expression<k_script_boolean_true>
+	: public t_script_boolean_expression_base<k_script_boolean_true, t_script_expression_true>
 {
 };
 
@@ -115,8 +115,8 @@ public:
 }; // SIZE(t_script_expression_false, 0x8)
 
 template <>
-class t_script_boolean_expression<k_expression_false>
-	: public t_script_boolean_expression_base<k_expression_false, t_script_expression_false>
+class t_script_boolean_expression<k_script_boolean_false>
+	: public t_script_boolean_expression_base<k_script_boolean_false, t_script_expression_false>
 {
 };
 

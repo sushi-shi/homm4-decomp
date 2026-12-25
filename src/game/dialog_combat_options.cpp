@@ -19,6 +19,12 @@
 
 #include "va.h"
 
+// These stand in adventure_frame.
+extern t_external_string const k_text_cancel_quit;
+extern t_external_string const k_text_quit;
+extern t_external_string const k_text_quit_title;
+extern t_external_string const k_text_save;
+
 DATA(0x00ab8f48)
 static t_bitmap_group_cache const k_combat_options_bitmaps("dialog.combat.options");
 DATA(0x00ab8f30)

@@ -1,4 +1,5 @@
 #include "precompiled.h"
+
 #include "quicksand.h"
 
 #include <algorithm>
@@ -211,8 +212,8 @@ VA(0x007f2090, 0x13f)
 void t_quicksand_spell::initiate_remote_casting()
 {
 	t_combat_target_list targets;
-	// Set here and again by the loop, as in get_lowest_melee_retaliation: the code of the Chinese
-	// edition has room for both.
+	// Evidence: set here and again by the loop, as in get_lowest_melee_retaliation. The code of the
+	// Chinese edition has room for both.
 	t_map_point_2d_list::iterator iterator = m_points.begin();
 
 	for (iterator = m_points.begin(); iterator != m_points.end(); iterator++)
@@ -364,7 +365,8 @@ t_mouse_window* t_quicksand_spell::mouse_move(t_screen_point const& point, std::
 	help_text = replace_spell_keywords(k_text_cast_here, *m_caster, m_spell, 0);
 
 	distance = point - m_last_point;
-	int            width = m_battlefield.get_model_scale() * 32.0;
+
+	int width = m_battlefield.get_model_scale() * 32.0;
 
 	if (abs(distance.x) < width && abs(distance.y) < width / 2
 	    && (abs(distance.x) < width / 2 || abs(distance.y) < width / 4))

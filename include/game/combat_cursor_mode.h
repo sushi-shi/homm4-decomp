@@ -1,8 +1,11 @@
 // What a click on the battlefield does, by the choice of the player.
 //
-// Evidence: the type has a known name, those of the values are guesses. get_combat_user_action
-// (0x00626fb0) tries the action of the mode first; t_combat_user_action_melee (0x006261b0)
-// does not return after 2.
+// The game tries the action of the mode first, and others if that one is not possible at the place.
+// After an attack in the melee mode a creature stays, also one that could strike and return.
+//
+// Evidence: the type has a known name, those of the values are ours, after the five buttons of
+// t_combat_window. get_combat_user_action (0x00626fb0) and t_combat_user_action_melee (0x006261b0)
+// ask for them.
 #ifndef COMBAT_CURSOR_MODE_H
 #define COMBAT_CURSOR_MODE_H
 

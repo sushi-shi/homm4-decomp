@@ -8,7 +8,7 @@ use crate::{ArtifactKind, Colour, CreatureKind, Mastery, Skill, Spell};
 
 /// The words for the numbers from 0 of one sort of things.
 #[derive(Clone, Copy, Debug)]
-pub(crate) struct Words {
+pub struct Words {
     /// What they name, for errors.
     pub what: &'static str,
     /// The words.
@@ -29,7 +29,7 @@ impl Words {
 
 /// A word of the game as the text form writes it.
 #[derive(Clone, Copy, Debug)]
-pub(crate) struct Word(&'static str);
+pub struct Word(&'static str);
 
 impl Word {
     fn letters(self) -> impl Iterator<Item = char> {
@@ -48,15 +48,15 @@ impl fmt::Display for Word {
 }
 
 /// The word of the text form for no artifact, no spell, nobody in a place of an army, and no players.
-pub(crate) const NONE: &str = "none";
+pub const NONE: &str = "none";
 
 /// The word of the text form for all colours and nobody.
-pub(crate) const EVERYBODY: &str = "everybody";
+pub const EVERYBODY: &str = "everybody";
 
 macro_rules! words {
     ($($(#[$doc:meta])* $name:ident, $what:literal, [$($word:literal,)*];)*) => {$(
         $(#[$doc])*
-        pub(crate) const $name: Words = Words { what: $what, words: &[$($word,)*] };
+        pub const $name: Words = Words { what: $what, words: &[$($word,)*] };
     )*};
 }
 

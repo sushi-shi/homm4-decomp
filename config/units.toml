@@ -2147,8 +2147,8 @@ source = "src/game/persistant_grail_data_source.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "tile_color_table"
-source = "src/game/tile_color_table.cpp"
+unit = "obstacle_brush_layer_colors"
+source = "src/game/obstacle_brush_layer_colors.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
@@ -2162,8 +2162,8 @@ source = "src/game/unit_392110.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "unit_3c87d0"
-source = "src/game/unit_3c87d0.cpp"
+unit = "obstacle_brush_layer_map"
+source = "src/game/obstacle_brush_layer_map.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
@@ -3367,8 +3367,8 @@ source = "src/game/conservatory_spell_counts.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "unit_4c9ac0"
-source = "src/game/unit_4c9ac0.cpp"
+unit = "version"
+source = "src/game/version.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]

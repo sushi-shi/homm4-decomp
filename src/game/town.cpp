@@ -14,6 +14,9 @@
 #include "adventure_sounds.h"
 #include "ai_town_data_cache.h"
 #include "alignment_relationship.h"
+// Evidence: in the debug build <iostream> is read here, behind ai_town_data_cache.h and in front
+// of army.h: with it all initializers have their numbers.
+#include <iostream>
 #include "army.h"
 #include "army_array.h"
 #include "army_info_window.h"
@@ -58,14 +61,10 @@
 #include "va.h"
 
 #include <assert.h>
-#include <iostream>
 #include <limits>
 #include <math.h>
 #include <set>
 #include <string.h>
-
-static void give_spell_points(t_creature_array& army, int restored, int maximum);
-static void aid_adjacent_armies(t_town* town, int restored, int maximum);
 
 DATA(0x00ad0008)
 std::bitset<k_spell_count> const k_town_default_required_spells = std::bitset<k_spell_count>();
@@ -257,9 +256,25 @@ private:
 
 } // namespace
 
-static t_counted_ptr<t_requires> not(t_town_building building);
-static t_counted_ptr<t_requires> operator||(t_counted_ptr<t_requires> left, t_counted_ptr<t_requires> right);
-static t_counted_ptr<t_requires> operator&&(t_counted_ptr<t_requires> left, t_counted_ptr<t_requires> right);
+VA(0x0088e6a0, 0xdc)
+static t_counted_ptr<t_requires> operator||(t_counted_ptr<t_requires> left, t_counted_ptr<t_requires> right)
+{
+	return new t_or(left, right);
+}
+
+VA(0x0088e780, 0xc5)
+static t_counted_ptr<t_requires> operator&&(t_counted_ptr<t_requires> left, t_counted_ptr<t_requires> right)
+{
+	t_counted_ptr<t_requires> result = left->clone();
+
+	return result->and(right);
+}
+
+VA(0x0088e850, 0x40)
+static t_counted_ptr<t_requires> not(t_town_building building)
+{
+	return new t_not(building);
+}
 
 VA(0x0088d500, 0x4e9)
 t_initializer::t_initializer()
@@ -341,26 +356,6 @@ void t_initializer::life()
 	requirements[k_building_dwelling_8] =
 		m_fort && seminary && (dwelling_6 || dwelling_5) && not(k_building_dwelling_7);
 	set_legal(k_legal[k_town_life], requirements);
-}
-
-VA(0x0088e6a0, 0xdc)
-static t_counted_ptr<t_requires> operator||(t_counted_ptr<t_requires> left, t_counted_ptr<t_requires> right)
-{
-	return new t_or(left, right);
-}
-
-VA(0x0088e780, 0xc5)
-static t_counted_ptr<t_requires> operator&&(t_counted_ptr<t_requires> left, t_counted_ptr<t_requires> right)
-{
-	t_counted_ptr<t_requires> result = left->clone();
-
-	return result->and(right);
-}
-
-VA(0x0088e850, 0x40)
-static t_counted_ptr<t_requires> not(t_town_building building)
-{
-	return new t_not(building);
 }
 
 VA(0x0088e890, 0xa4d)
@@ -1453,7 +1448,33 @@ void t_town::visit_booster(bool visit_garrison, t_army* army, t_town_building bu
 DATA(0x00acfb30)
 t_external_string const k_text_resurrect_heroes("town_resurrect_heroes.misc");
 
-static void gain_spell_points(t_creature_array& army, t_town const& town);
+VA(0x008963b0, 0xc3)
+static void gain_spell_points(t_creature_array& army, t_town const& town)
+{
+	int             level = 0;
+	t_town_building building;
+	int             i;
+
+	for (building = k_building_mage_guild_1; building <= k_building_mage_guild_5; enum_incr(building))
+	{
+		if (town.has(building))
+			level = building - k_building_mage_guild_1 + 1;
+	}
+	if (level < 1)
+		return;
+	for (i = 0; i < t_creature_array::k_size; i++)
+	{
+		t_hero* hero = army[i].get_hero();
+
+		if (hero == 0)
+			continue;
+
+		int points = hero->get_maximum_spell_points() * k_mage_guild_spell_points[level] / 100;
+
+		if (points > hero->get_spell_points())
+			hero->set_spell_points(points);
+	}
+}
 
 VA(0x008961a0, 0x20f)
 void t_town::check_bonus_buildings(t_army* army, t_window* window, bool visit_garrison)
@@ -1505,40 +1526,12 @@ void t_town::check_bonus_buildings(t_army* army, t_window* window, bool visit_ga
 		gain_spell_points(*this, *this);
 }
 
-VA(0x008963b0, 0xc3)
-static void gain_spell_points(t_creature_array& army, t_town const& town)
-{
-	int             level = 0;
-	t_town_building building;
-	int             i;
-
-	for (building = k_building_mage_guild_1; building <= k_building_mage_guild_5; enum_incr(building))
-	{
-		if (town.has(building))
-			level = building - k_building_mage_guild_1 + 1;
-	}
-	if (level < 1)
-		return;
-	for (i = 0; i < t_creature_array::k_size; i++)
-	{
-		t_hero* hero = army[i].get_hero();
-
-		if (hero == 0)
-			continue;
-
-		int points = hero->get_maximum_spell_points() * k_mage_guild_spell_points[level] / 100;
-
-		if (points > hero->get_spell_points())
-			hero->set_spell_points(points);
-	}
-}
-
 VA(0x00896480, 0x158)
 void t_town::army_attacks_town(t_army* army, t_adv_map_point const& point, t_adv_map_point const& town_point,
                                t_adventure_frame* frame, t_combat_result& result)
 {
 	resurrect_heroes(*this, "", 0);
-	execute_script(k_town_event_attacked, army);
+	execute_script(k_town_event_begin_combat, army);
 	if (!empty())
 	{
 		t_counted_ptr<t_combat_context> context;
@@ -1554,7 +1547,7 @@ VA(0x008965e0, 0x2f)
 void t_town::on_combat_end(t_army* army, t_combat_result result, t_creature_array* losses, t_adventure_frame* frame)
 {
 	if (attacker_lost(result))
-		execute_script(k_town_event_defended, army);
+		execute_script(k_town_event_win_combat, army);
 	else
 		captured(army, frame);
 }
@@ -1607,7 +1600,7 @@ void t_town::captured(t_army* army, t_adventure_frame* frame)
 		ok_dialog(text);
 	}
 	set_owner(army->get_owner_number());
-	execute_script(k_town_event_captured, army);
+	execute_script(k_town_event_lose_combat, army);
 	if (!map->is_game_over())
 		free_prisoners();
 	if (!map->is_game_over())
@@ -1644,7 +1637,7 @@ VA(0x00897170, 0xbf)
 void t_town::army_visits_town(t_army* army, t_adventure_frame* frame, bool script_only)
 {
 	army->visit_town(this);
-	execute_script(k_town_event_visited, army);
+	execute_script(k_town_event_entered, army);
 	if (get_map()->is_game_over() || script_only)
 		return;
 	if (army->get_owner() == 0)
@@ -1660,7 +1653,7 @@ void t_town::army_visits_town(t_army* army, t_adventure_frame* frame, bool scrip
 		frame->do_town_dialog(this, army);
 }
 
-// Folded with t_ownable_garrisonable_adv_object::is_triggered_by.
+// Evidence: folded with t_ownable_garrisonable_adv_object::is_triggered_by.
 bool t_town::is_triggered_by(t_creature_array const& army) const
 {
 	return !army.is_boat();
@@ -1933,7 +1926,19 @@ static t_external_string const k_building_growth("town_building_growth.misc");
 DATA(0x00acfa40)
 static t_external_string const k_icon_label("town_icon_label.misc");
 
-static bool number_needs_decimal(int population);
+// Whether a number of creatures is so small, and so far from a whole number, that
+// its first decimal counts.
+static bool number_needs_decimal(int population)
+{
+	int fraction;
+
+	if (population > 5 * k_population_scale)
+		return false;
+	fraction = population % k_population_scale;
+	if (fraction < k_population_scale / 20 || fraction > k_population_scale - k_population_scale / 20)
+		return false;
+	return true;
+}
 
 VA(0x00898930, 0xffe)
 void t_town::display_growth_breakdown_window(t_town_building building, t_window* window)
@@ -2055,20 +2060,6 @@ void t_town::display_growth_breakdown_window(t_town_building building, t_window*
 	dialog->run_modal();
 }
 
-// Whether a number of creatures is so small, and so far from a whole number, that
-// its first decimal counts.
-static bool number_needs_decimal(int population)
-{
-	int fraction;
-
-	if (population > 5 * k_population_scale)
-		return false;
-	fraction = population % k_population_scale;
-	if (fraction < k_population_scale / 20 || fraction > k_population_scale - k_population_scale / 20)
-		return false;
-	return true;
-}
-
 // Dead in retail (never called).
 void t_town::display_growth_breakdown_window(t_creature_type type, t_window* window)
 {
@@ -2124,7 +2115,21 @@ void t_town::preprocess_new_day()
 	}
 }
 
-static int get_creature_count(t_creature_array const& army, t_creature_type type);
+static int get_creature_count(t_creature_array const& army, t_creature_type type)
+{
+	int result = 0;
+	int i;
+
+	for (i = 0; i < t_creature_array::k_size; i++)
+	{
+		if (army[i].get_number() == 0)
+			continue;
+		if (army[i].get_creature_type() != type)
+			continue;
+		result += army[i].get_number();
+	}
+	return result;
+}
 
 // A town without an owner: creatures move from the dwellings to the garrison until it has about
 // twice as many as still wait. The dwellings are not filled while the town has no owner
@@ -2194,83 +2199,6 @@ void t_town::neutral_growth()
 			add(m_portal_creature, amount);
 		}
 	}
-}
-
-static int get_creature_count(t_creature_array const& army, t_creature_type type)
-{
-	int result = 0;
-	int i;
-
-	for (i = 0; i < t_creature_array::k_size; i++)
-	{
-		if (army[i].get_number() == 0)
-			continue;
-		if (army[i].get_creature_type() != type)
-			continue;
-		result += army[i].get_number();
-	}
-	return result;
-}
-
-VA(0x00899d50, 0x436)
-void t_town::process_new_day()
-{
-	t_creature_array::process_new_day(false);
-	t_owned_adv_object::process_new_day();
-	if (m_tavern_delay > 0)
-		m_tavern_delay--;
-	if (m_mana_vortex_delay > 0)
-		m_mana_vortex_delay--;
-
-	int restored = 0;
-	int maximum; // has no value if a town of Order has no mage guild, but then nothing is restored
-
-	if (m_type == k_town_order && gets_global_grail_effects(k_town_order))
-	{
-		if (has(k_building_mage_guild_5))
-		{
-			restored = 100;
-			maximum = 200;
-		}
-		else if (has(k_building_mage_guild_4))
-		{
-			restored = 100;
-			maximum = 175;
-		}
-		else if (has(k_building_mage_guild_3))
-		{
-			restored = 100;
-			maximum = 150;
-		}
-		else if (has(k_building_mage_guild_2))
-		{
-			restored = 100;
-			maximum = 125;
-		}
-		else if (has(k_building_mage_guild_1))
-		{
-			restored = 100;
-			maximum = 100;
-		}
-	}
-	else
-	{
-		maximum = 100;
-		if (has(k_building_mage_guild_1))
-			restored = 100;
-	}
-	give_spell_points(*this, restored, maximum);
-	aid_adjacent_armies(this, restored, maximum);
-	if (has(k_building_creature_portal))
-		m_portal_experience += k_daily_portal_experience;
-	if (get_owner_number() < 0)
-	{
-		neutral_growth();
-		return;
-	}
-	get_owner()->gain(k_gold, get_gold_production());
-	if (has(k_building_treasury))
-		get_owner()->fractional_gain(k_gold, m_treasury_income);
 }
 
 // A night in the town: the dead heroes live again, the wounds heal, and the spell points come back.
@@ -2349,6 +2277,67 @@ static void aid_adjacent_armies(t_town* town, int restored, int maximum)
 			}
 		}
 	}
+}
+
+VA(0x00899d50, 0x436)
+void t_town::process_new_day()
+{
+	t_creature_array::process_new_day(false);
+	t_owned_adv_object::process_new_day();
+	if (m_tavern_delay > 0)
+		m_tavern_delay--;
+	if (m_mana_vortex_delay > 0)
+		m_mana_vortex_delay--;
+
+	int restored = 0;
+	int maximum; // has no value if a town of Order has no mage guild, but then nothing is restored
+
+	if (m_type == k_town_order && gets_global_grail_effects(k_town_order))
+	{
+		if (has(k_building_mage_guild_5))
+		{
+			restored = 100;
+			maximum = 200;
+		}
+		else if (has(k_building_mage_guild_4))
+		{
+			restored = 100;
+			maximum = 175;
+		}
+		else if (has(k_building_mage_guild_3))
+		{
+			restored = 100;
+			maximum = 150;
+		}
+		else if (has(k_building_mage_guild_2))
+		{
+			restored = 100;
+			maximum = 125;
+		}
+		else if (has(k_building_mage_guild_1))
+		{
+			restored = 100;
+			maximum = 100;
+		}
+	}
+	else
+	{
+		maximum = 100;
+		if (has(k_building_mage_guild_1))
+			restored = 100;
+	}
+	give_spell_points(*this, restored, maximum);
+	aid_adjacent_armies(this, restored, maximum);
+	if (has(k_building_creature_portal))
+		m_portal_experience += k_daily_portal_experience;
+	if (get_owner_number() < 0)
+	{
+		neutral_growth();
+		return;
+	}
+	get_owner()->gain(k_gold, get_gold_production());
+	if (has(k_building_treasury))
+		get_owner()->fractional_gain(k_gold, m_treasury_income);
 }
 
 VA(0x0089a2b0, 0x37)
@@ -2634,11 +2623,66 @@ void add_spell(t_spell spell, std::vector<t_guild_spell>& spells, std::bitset<k_
 	map.increment_spell_count(spell);
 }
 
-static void get_spells_of_level(std::bitset<k_spell_count>& result, t_town_type alignment, int level);
+VA(0x0089b490, 0xfd)
+inline void add_random_spell(std::vector<t_guild_spell>& spells, std::bitset<k_spell_count>& possible_spells,
+                             std::bitset<k_spell_count>& chosen_spells, t_adventure_map& map)
+{
+	int     number = random(possible_spells.count());
+	t_spell spell;
+
+	for (spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
+	{
+		if (!possible_spells[spell])
+			continue;
+		if (number-- == 0)
+			break;
+	}
+	add_spell(spell, spells, chosen_spells, map);
+}
+
+VA(0x0089b590, 0x1a5)
 static bool select_new_spell(std::vector<t_guild_spell>& spells, std::bitset<k_spell_count>& chosen_spells,
-                             std::bitset<k_spell_count> const& possible_spells, t_adventure_map& map);
+                             std::bitset<k_spell_count> const& possible_spells, t_adventure_map& map)
+{
+	std::bitset<k_spell_count> available_spells = possible_spells;
+
+	available_spells &= ~chosen_spells;
+	if (available_spells.none())
+		return false;
+	available_spells = map.select_spells(available_spells);
+	add_random_spell(spells, available_spells, chosen_spells, map);
+	return true;
+}
+
+// One of the important spells, when the town has none of them yet.
 static bool add_high_priority_spell(std::vector<t_guild_spell>& spells, std::bitset<k_spell_count>& chosen_spells,
-                                    std::bitset<k_spell_count> const& possible_spells, t_adventure_map& map);
+                                    std::bitset<k_spell_count> const& possible_spells, t_adventure_map& map)
+{
+	std::bitset<k_spell_count> important_spells;
+	t_spell                    spell;
+
+	for (spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
+	{
+		if (!possible_spells[spell] || !is_high_priority(spell))
+			continue;
+		if (chosen_spells[spell])
+			return false;
+		important_spells[spell] = true;
+	}
+	if (important_spells.none())
+		return false;
+	add_random_spell(spells, important_spells, chosen_spells, map);
+	return true;
+}
+
+static void get_spells_of_level(std::bitset<k_spell_count>& result, t_town_type alignment, int level)
+{
+	t_spell spell;
+
+	for (spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
+		result[spell] = get_spell_alignment(spell) == alignment && get_spell_level(spell) == level
+		                && is_teachable(spell);
+}
 
 // Fills the mage guild: first the spells that the town must have, then those that the author of the
 // map allows, and when they are not enough, any.
@@ -2717,67 +2761,6 @@ void t_town::create_spells(std::bitset<k_spell_count> const& required_spells,
 	m_spells.swap(spells);
 }
 
-VA(0x0089b490, 0xfd)
-inline void add_random_spell(std::vector<t_guild_spell>& spells, std::bitset<k_spell_count>& possible_spells,
-                             std::bitset<k_spell_count>& chosen_spells, t_adventure_map& map)
-{
-	int     number = random(possible_spells.count());
-	t_spell spell;
-
-	for (spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
-	{
-		if (!possible_spells[spell])
-			continue;
-		if (number-- == 0)
-			break;
-	}
-	add_spell(spell, spells, chosen_spells, map);
-}
-
-VA(0x0089b590, 0x1a5)
-static bool select_new_spell(std::vector<t_guild_spell>& spells, std::bitset<k_spell_count>& chosen_spells,
-                             std::bitset<k_spell_count> const& possible_spells, t_adventure_map& map)
-{
-	std::bitset<k_spell_count> available_spells = possible_spells;
-
-	available_spells &= ~chosen_spells;
-	if (available_spells.none())
-		return false;
-	available_spells = map.select_spells(available_spells);
-	add_random_spell(spells, available_spells, chosen_spells, map);
-	return true;
-}
-
-// One of the important spells, when the town has none of them yet.
-static bool add_high_priority_spell(std::vector<t_guild_spell>& spells, std::bitset<k_spell_count>& chosen_spells,
-                                    std::bitset<k_spell_count> const& possible_spells, t_adventure_map& map)
-{
-	std::bitset<k_spell_count> important_spells;
-	t_spell                    spell;
-
-	for (spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
-	{
-		if (!possible_spells[spell] || !is_high_priority(spell))
-			continue;
-		if (chosen_spells[spell])
-			return false;
-		important_spells[spell] = true;
-	}
-	if (important_spells.none())
-		return false;
-	add_random_spell(spells, important_spells, chosen_spells, map);
-	return true;
-}
-
-static void get_spells_of_level(std::bitset<k_spell_count>& result, t_town_type alignment, int level)
-{
-	t_spell spell;
-
-	for (spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
-		result[spell] = get_spell_alignment(spell) == alignment && get_spell_level(spell) == level
-		                && is_teachable(spell);
-}
-
 VA(0x0089b740, 0x3c)
 t_town_type t_town::get_library_type(t_town_building building) const
 {
@@ -2789,7 +2772,7 @@ t_town_type t_town::get_library_type(t_town_building building) const
 	return k_town_neutral;
 }
 
-// Folded with t_adv_garrison::right_click.
+// Evidence: folded with t_adv_garrison::right_click.
 void t_town::right_click(t_mouse_event const& event, t_adventure_frame* frame)
 {
 	run_army_info_window(this, frame);
@@ -2988,27 +2971,11 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 	}
 	if (version < 11)
 	{
-		// The abbey and the seminary each had their own skills.
-		std::vector<t_skill_type> abbey_skills;
-		bool                      has_abbey_skills;
-
-		if (version < 3)
-		{
-			has_abbey_skills = false;
-		}
-		else
-		{
-			has_abbey_skills = true;
-			count = get<unsigned char>(stream);
-			abbey_skills.reserve(count);
-			while (count--)
-				abbey_skills.push_back(static_cast<t_skill_type>(get<unsigned char>(stream)));
-		}
-
+		// The seminary of Life and the university of Order each had their own skills.
 		std::vector<t_skill_type> seminary_skills;
 		bool                      has_seminary_skills;
 
-		if (version < 4)
+		if (version < 3)
 		{
 			has_seminary_skills = false;
 		}
@@ -3020,17 +2987,33 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 			while (count--)
 				seminary_skills.push_back(static_cast<t_skill_type>(get<unsigned char>(stream)));
 		}
+
+		std::vector<t_skill_type> university_skills;
+		bool                      has_university_skills;
+
+		if (version < 4)
+		{
+			has_university_skills = false;
+		}
+		else
+		{
+			has_university_skills = true;
+			count = get<unsigned char>(stream);
+			university_skills.reserve(count);
+			while (count--)
+				university_skills.push_back(static_cast<t_skill_type>(get<unsigned char>(stream)));
+		}
 		if (get_type() == k_town_life || get_type() == k_town_order)
 		{
 			bool needs_skills;
 
 			if (get_type() == k_town_life)
 			{
-				needs_skills = !has_abbey_skills;
+				needs_skills = !has_seminary_skills;
 			}
 			else
 			{
-				needs_skills = !has_seminary_skills;
+				needs_skills = !has_university_skills;
 			}
 			if (needs_skills)
 			{
@@ -3044,11 +3027,11 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 			}
 			else if (get_type() == k_town_life)
 			{
-				m_school_skills = abbey_skills;
+				m_school_skills = seminary_skills;
 			}
 			else
 			{
-				m_school_skills = seminary_skills;
+				m_school_skills = university_skills;
 			}
 		}
 	}
@@ -3295,7 +3278,18 @@ bool t_town::process_triggerable_events(t_adventure_map& map, std::string const&
 }
 
 static bool find_new_ship_position(t_adventure_map const* map, t_adv_map_point& result, t_map_rect_2d const& rect,
-                                   bool ignore_objects);
+                                   bool ignore_objects)
+{
+	for (result.row = rect.top(); result.row < rect.bottom(); result.row++)
+	{
+		for (result.column = rect.left(); result.column < rect.right(); result.column++)
+		{
+			if (map->can_place_new_boat(result, ignore_objects))
+				return true;
+		}
+	}
+	return false;
+}
 
 // A free place for a boat, at most three cells from the town.
 VA(0x0089d790, 0x1f4)
@@ -3334,22 +3328,22 @@ bool t_town::find_new_ship_position(t_adv_map_point& result, bool ignore_objects
 	return false;
 }
 
-static bool find_new_ship_position(t_adventure_map const* map, t_adv_map_point& result, t_map_rect_2d const& rect,
-                                   bool ignore_objects)
+static void add_pathing_destinations(t_adventure_map const* map, int level, t_adventure_path_point const& point,
+                                     t_adventure_path_finder& finder, t_map_rect_2d const& rect)
 {
-	for (result.row = rect.top(); result.row < rect.bottom(); result.row++)
+	t_adv_map_point destination;
+
+	destination.on_bridge = false;
+	destination.level = level;
+	for (destination.row = rect.top(); destination.row < rect.bottom(); destination.row++)
 	{
-		for (result.column = rect.left(); result.column < rect.right(); result.column++)
+		for (destination.column = rect.left(); destination.column < rect.right(); destination.column++)
 		{
-			if (map->can_place_new_boat(result, ignore_objects))
-				return true;
+			if (map->can_place_new_boat(destination, false))
+				finder.push(destination, point, point.movement_left, 0, 0, k_army_path_at_sea);
 		}
 	}
-	return false;
 }
-
-static void add_pathing_destinations(t_adventure_map const* map, int level, t_adventure_path_point const& point,
-                                     t_adventure_path_finder& finder, t_map_rect_2d const& rect);
 
 // An army can go on by ship from a town with a shipyard. The computer also thinks of the ships that
 // it could build after it has taken the town.
@@ -3405,23 +3399,6 @@ void t_town::pathing_destination_query(t_adventure_path_point const& point, t_ad
 		rect.bottom_right.row = position.row;
 		rect.bottom_right.column = position.column + size.column;
 		add_pathing_destinations(m_map, position.level, point, finder, rect);
-	}
-}
-
-static void add_pathing_destinations(t_adventure_map const* map, int level, t_adventure_path_point const& point,
-                                     t_adventure_path_finder& finder, t_map_rect_2d const& rect)
-{
-	t_adv_map_point destination;
-
-	destination.on_bridge = false;
-	destination.level = level;
-	for (destination.row = rect.top(); destination.row < rect.bottom(); destination.row++)
-	{
-		for (destination.column = rect.left(); destination.column < rect.right(); destination.column++)
-		{
-			if (map->can_place_new_boat(destination, false))
-				finder.push(destination, point, point.movement_left, 0, 0, k_army_path_at_sea);
-		}
 	}
 }
 

@@ -1,4 +1,3 @@
-// The cells that an object of a certain size covers in combat.
 #include "precompiled.h"
 
 #include "combat_footprint.h"

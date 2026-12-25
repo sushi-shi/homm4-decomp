@@ -620,7 +620,7 @@ void t_mini_map_renderer::t_impl::draw(t_screen_rect const& rect)
 
 		std::vector<unsigned short> tile_colors;
 
-		if (m_tile_color_map.get() != 0)
+		if (!!m_tile_color_map)
 			build_tile_color_table(m_tile_color_map->get_max_color() + 1, tile_colors);
 
 		int                  map_size = m_map.get_size();

@@ -11,6 +11,7 @@
 #include "ai_value.h"
 #include "army.h"
 #include "artifact_properties.h"
+#include "conservatory_spell_counts.h"
 #include "default_artifacts.h"
 #include "dialog_blacksmith.h"
 #include "enum_operators.h"
@@ -42,6 +43,13 @@ namespace
 	DATA(0x00a8ef1c)
 	t_object_registration<t_adv_random_conservatory> const k_random_conservatory_registration(k_adv_object_random_conservatory);
 }
+
+// By the alignment.
+// Evidence: the table lies in front of those of t_adv_blacksmith::create_items_list, so it stands before that function.
+DATA(0x00a4c7b8)
+static char const* k_conservatory_model_names[] = {
+	"mage_guilds.life", "mage_guilds.order", "mage_guilds.death", "mage_guilds.chaos", "mage_guilds.nature",
+};
 
 VA(0x00435760, 0x1da)
 t_adv_blacksmith_base::t_adv_blacksmith_base(std::string const& model_name)
@@ -353,19 +361,14 @@ void t_adv_conservatory::add_item(t_artifact*& item, t_spell spell)
 VA(0x00437830, 0x34f)
 void t_adv_conservatory::create_items_list()
 {
-	int const k_level_count = 5;
-
-	DATA(0x009845a0)
-	static int const k_spell_counts[k_level_count] = {2, 2, 2, 2, 1};
-
 	std::bitset<k_spell_count> const& allowed_spells = get_map()->get_allowed_spells();
-	std::bitset<k_spell_count>        spells[k_level_count];
+	std::bitset<k_spell_count>        spells[k_conservatory_level_count];
 	t_town_type                       alignment = static_cast<t_town_type>(get_major_subtype());
 	t_artifact*                       item;
 	t_spell                           spell;
 	int                               i;
 
-	for (i = 0; i < k_level_count; i++)
+	for (i = 0; i < k_conservatory_level_count; i++)
 		spells[i].reset();
 	for (spell = static_cast<t_spell>(0); spell < k_spell_count; enum_incr(spell))
 	{
@@ -378,12 +381,12 @@ void t_adv_conservatory::create_items_list()
 		spells[get_spell_level(spell) - 1].set(spell);
 	}
 	item = m_potions;
-	for (i = 0; i < k_level_count; i++)
+	for (i = 0; i < k_conservatory_level_count; i++)
 	{
 		int                        count = 0;
 		std::bitset<k_spell_count> choices = spells[i] & allowed_spells;
 
-		if (k_spell_counts[i] > choices.count())
+		if (k_conservatory_spell_counts[i] > choices.count())
 			choices = spells[i];
 
 		std::bitset<k_spell_count> required = spells[i] & m_required_spells;
@@ -403,7 +406,7 @@ void t_adv_conservatory::create_items_list()
 
 		int remaining = choices.count();
 
-		while (count < k_spell_counts[i])
+		while (count < k_conservatory_spell_counts[i])
 		{
 			int number = random(remaining);
 
@@ -495,12 +498,7 @@ bool t_adv_random_conservatory::preplacement(t_adventure_map& map, int pass)
 VA(0x00438030, 0x173)
 void t_adv_random_conservatory::place(t_adventure_map& map, t_adv_map_point const& point)
 {
-	DATA(0x00a4c7b8)
-	static char const* model_names[] = {
-		"mage_guilds.life", "mage_guilds.order", "mage_guilds.death", "mage_guilds.chaos", "mage_guilds.nature",
-	};
-
-	t_adv_conservatory* conservatory = new t_adv_conservatory(model_names[m_alignment]);
+	t_adv_conservatory* conservatory = new t_adv_conservatory(k_conservatory_model_names[m_alignment]);
 
 	conservatory->set_allowed_spells(m_allowed_spells);
 	conservatory->set_required_spells(m_required_spells);

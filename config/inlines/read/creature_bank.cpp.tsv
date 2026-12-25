@@ -1,13 +1,13 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	by	note
 -::t_bank_traits_table::operator[](t_creature_bank_type) const	c7c587194675	codecs2	equal to 2002
--::t_bank_traits_table::t_bank_traits_table()	fc7e56697d05	codecs2	+9 in 2002: 3 in front of __ftol, a named local in front of the table's destructor; not found
-get_artifact_type(const t_artifact &, bool)	4bdcde77845d	codecs2	equal to 2002
+-::t_bank_traits_table::t_bank_traits_table()	791f8dc8bee7	names5	equal to 2002
+get_artifact_type(const t_artifact &, bool)	7f05f1cc8045	names5	equal to 2002, with the star of the counted pointer
 get_traits(t_creature_bank_type)	276b8a9f6fb6	codecs2	equal to 2002
 t_creature_bank::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	137c58a95fab	codecs2	Complete: ok_dialog has one parameter more, the dialog gets a default result; the rest is equal to 2002
 t_creature_bank::add_value(int, t_adventure_map &)	75bdb6552130	codecs2	equal to 2002
-t_creature_bank::ai_activation_value_drop(const t_creature_array &) const	045c36615856	codecs2	equal to 2002
-t_creature_bank::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	9e2f5d74ba4c	codecs2	equal to 2002
+t_creature_bank::ai_activation_value_drop(const t_creature_array &) const	4d0169b518a8	names5	equal to 2002
+t_creature_bank::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	e5c3ac08f2df	names5	equal to 2002
 t_creature_bank::create_artifacts(int *)	bc194fd86958	codecs2	equal to 2002
 t_creature_bank::create_artifacts(int)	585cbc2631cd	codecs2	Complete clears the array with memset, 2002 does not
 t_creature_bank::get_anti_stealth_level() const	37937863151d	codecs2	equal to 2002

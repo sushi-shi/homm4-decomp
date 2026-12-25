@@ -3060,7 +3060,12 @@ void t_combat_window::net_begin_ranged_attack(t_network_message* message)
 {
 	t_combat_target target;
 
-	if (!target.read(*message, *m_battlefield) || !m_battlefield->begin_ranged_attack(target))
+	if (target.read(*message, *m_battlefield))
+	{
+		if (!m_battlefield->begin_ranged_attack(target))
+			show_communications_failure();
+	}
+	else
 		show_communications_failure();
 }
 

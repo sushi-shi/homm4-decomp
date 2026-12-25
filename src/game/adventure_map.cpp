@@ -99,7 +99,7 @@
 
 extern t_external_string const k_text_computer_player;
 
-void set_alignment(t_player_setup const& setup, t_player& player, t_map_header const& header);
+static void set_alignment(t_player_setup const& setup, t_player& player, t_map_header const& header);
 
 inline int square(int const& value)
 {
@@ -175,21 +175,22 @@ namespace
 	VA(0x004cab30, 0x19c)
 	bool read_old_timed_event(std::streambuf& stream, int version, t_global_timed_event& event)
 	{
-		int first_day = get<unsigned short>(stream);
-		int interval = get<unsigned short>(stream);
+		int  first_occurrence = get<unsigned short>(stream);
+		int  recurrence_interval = get<unsigned short>(stream);
+		bool has_executed = false; // the events of the map do not have the flag
 
 		if (version >= 1)
 		{
 			get<bool>(stream);
-			get<bool>(stream);
+			has_executed = get<bool>(stream);
 		}
 
 		t_counted_ptr<t_abstract_script_action> script = t_abstract_script_action::reconstruct(stream, version);
 
-		if (!script)
+		if (script.get() == 0)
 			return false;
-		event.set_first_occurrence(first_day);
-		event.set_recurrence_interval(interval);
+		event.set_first_occurrence(first_occurrence);
+		event.set_recurrence_interval(recurrence_interval);
 		event.set_script(script);
 		return true;
 	}
@@ -1004,7 +1005,7 @@ bool t_adventure_map::set_players(t_map_header const& header, t_player_setup con
 }
 
 VA(0x004cf9a0, 0xe4)
-void set_alignment(t_player_setup const& setup, t_player& player, t_map_header const& header)
+static void set_alignment(t_player_setup const& setup, t_player& player, t_map_header const& header)
 {
 	if (setup.alignment != -1)
 	{
@@ -1021,15 +1022,16 @@ void set_alignment(t_player_setup const& setup, t_player& player, t_map_header c
 		return;
 	}
 
-	int index = random(count);
-	int alignment;
+	count = random(count);
 
-	for (alignment = 0; alignment < k_town_type_count; alignment++)
+	t_town_type alignment;
+
+	for (alignment = t_town_type(0); alignment < k_town_type_count; enum_incr(alignment))
 	{
-		if (alignments[alignment] && --index < 0)
+		if (alignments[alignment] && --count < 0)
 			break;
 	}
-	player.set_alignment(static_cast<t_town_type>(alignment));
+	player.set_alignment(alignment);
 }
 
 // Evidence: this reader and the next two compare a member of the header with a small number in an assert of 2002; the version and
@@ -5174,10 +5176,16 @@ namespace
 	                            t_vector_set<t_visibility_point>& changes)
 	{
 		assert(team >= 0 && team < k_max_players);
-		if (type == k_increase_visibility_land && is_water_terrain(tile.get_terrain()))
-			return;
-		if (type == k_increase_visibility_water && !is_water_terrain(tile.get_terrain()))
-			return;
+		if (type == k_increase_visibility_land)
+		{
+			if (is_water_terrain(tile.get_terrain()))
+				return;
+		}
+		else if (type == k_increase_visibility_water)
+		{
+			if (!is_water_terrain(tile.get_terrain()))
+				return;
+		}
 
 		t_tile_visibility  old_visibility = tile.get_visibility(team);
 		t_visibility_point old_state(point, old_visibility, tile.get_anti_stealth(team));

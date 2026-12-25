@@ -4056,7 +4056,7 @@ float t_creature_purchaser::query_shopping_value()
 VA(0x00488a90, 0x76d)
 float t_creature_purchaser::do_best_purchase()
 {
-	std::vector<t_production_option>::iterator option = m_options.begin();
+	std::vector<t_production_option>::iterator iter = m_options.begin();
 	std::vector<t_production_option>::iterator end = m_options.end();
 	std::vector<t_production_option>::iterator best_option;
 	float                                      best_rate = 0;
@@ -4065,52 +4065,53 @@ float t_creature_purchaser::do_best_purchase()
 	float                                      best_value = 0;
 	int                                        day = m_map->get_day();
 
-	while (option != end)
+	while (iter != end)
 	{
-		if (m_hero != 0 && option->hero != 0) // only one hero
+		t_production_option& option = *iter;
+
+		if (m_hero != 0 && option.hero != 0) // only one hero
 		{
-			option++;
+			iter++;
 			continue;
 		}
 
-		int              max_count = option->count;
-		t_material_array total_cost = option->cost * max_count;
+		t_material_array total_cost = option.cost * option.count;
 
-		if (option->building_cost != 0 && m_has_built)
+		if (option.building_cost != 0 && m_has_built)
 		{
-			option++;
+			iter++;
 			continue;
 		}
 
 		int count;
 
-		if (option->building_cost != 0)
+		if (option.building_cost != 0)
 		{
 			// Retail bug: nothing is bought if there is just as much as that of one material, even if both are zero.
-			if (m_funds > *option->building_cost)
-				count = (m_funds - *option->building_cost) / option->cost;
+			if (m_funds > *option.building_cost)
+				count = (m_funds - *option.building_cost) / option.cost;
 			else
 				count = 0;
 		}
 		else
-			count = m_funds / option->cost;
-		if (count > option->count)
-			count = option->count;
+			count = m_funds / option.cost;
+		if (count > option.count)
+			count = option.count;
 		if (count > 0)
 		{
-			t_material_array cost = option->cost * count;
+			t_material_array cost = option.cost * count;
 
-			if (option->building_cost != 0)
-				cost += *option->building_cost;
+			if (option.building_cost != 0)
+				cost += *option.building_cost;
 
 			float price = m_player->get_material_values().adjust_material_values(cost).get_sum();
 			t_counted_ptr<t_creature_stack> stack;
 
-			if (option->type == k_creature_none)
-				stack = option->hero;
+			if (option.type == k_creature_none)
+				stack = option.hero;
 			else
 			{
-				stack = new t_creature(option->type, count);
+				stack = new t_creature(option.type, count);
 				stack->process_new_day(0, false, 0, day);
 			}
 
@@ -4121,7 +4122,7 @@ float t_creature_purchaser::do_best_purchase()
 			{
 				t_creature_stack& place = (*m_army)[i];
 				bool              is_empty = place.get_creature_type() == k_creature_none && place.get_const_hero() == 0;
-				bool              can_add = place.can_add(option->type);
+				bool              can_add = place.can_add(option.type);
 
 				// What stands there goes to the other army.
 				if (is_empty || !can_add && m_other.get() != 0 && m_other->can_add(place.get_creature_type()))
@@ -4142,7 +4143,7 @@ float t_creature_purchaser::do_best_purchase()
 						best_rate = rate;
 						best_index = i;
 						best_value = value;
-						best_option = option;
+						best_option = iter;
 						best_count = count;
 					}
 					m_army->swap(stack, i);
@@ -4172,14 +4173,14 @@ float t_creature_purchaser::do_best_purchase()
 						best_rate = rate;
 						best_index = i;
 						best_value = value;
-						best_option = option;
+						best_option = iter;
 						best_count = count;
 					}
 					m_army->swap(joined, i);
 				}
 			}
 		}
-		option++;
+		iter++;
 	}
 	if (best_index != -1 && best_value > 0)
 		execute_best_purchase(best_option, best_index, best_count, day);

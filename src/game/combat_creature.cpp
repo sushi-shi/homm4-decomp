@@ -352,13 +352,12 @@ double t_combat_creature::get_ai_ranged_reduction() const
 
 		if (ratio > 1.0)
 			reduction *= ratio;
-		if (is_first || reduction < best)
-		{
-			best = reduction;
-			is_first = false;
-			if (best <= 1.0)
-				break;
-		}
+		if (!is_first && reduction >= best)
+			continue;
+		best = reduction;
+		is_first = false;
+		if (best <= 1.0)
+			break;
 	}
 	if (is_first)
 		return 0.0;

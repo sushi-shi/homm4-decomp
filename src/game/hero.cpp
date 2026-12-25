@@ -836,7 +836,6 @@ std::vector<t_skill> t_hero::get_skill_choices(t_adventure_map const& map)
 	std::vector<t_skill> choices;
 	std::vector<t_skill> skills;
 	t_skill              skill;
-	int const            k_choice_count = 3;
 	bool                 has_new_skill = false;
 	t_skill_set const&   allowed_skills = map.get_allowed_skills();
 	bool                 chosen[k_skill_type_count];
@@ -849,7 +848,7 @@ std::vector<t_skill> t_hero::get_skill_choices(t_adventure_map const& map)
 	increase_existing_skills(*this, choices, map, chosen);
 	if (primary_skill_count == k_primary_skill_limit)
 		increase_existing_skills(*this, choices, map, chosen);
-	if (choices.size() < k_choice_count && !chosen[k_skill_toughness])
+	if (choices.size() < 3 && !chosen[k_skill_toughness])
 	{
 		// Toughness comes back every third level.
 		if (m_skills[k_skill_toughness] < k_mastery_grandmaster
@@ -865,7 +864,7 @@ std::vector<t_skill> t_hero::get_skill_choices(t_adventure_map const& map)
 				has_new_skill = true;
 		}
 	}
-	if (choices.size() < k_choice_count)
+	if (choices.size() < 3)
 	{
 		int total = 0;
 
@@ -881,7 +880,7 @@ std::vector<t_skill> t_hero::get_skill_choices(t_adventure_map const& map)
 	}
 	if (choices.size() >= 2 && !has_new_skill)
 		return choices;
-	while (choices.size() < k_choice_count)
+	while (choices.size() < 3)
 	{
 		skills.clear();
 		for (skill.type = t_skill_type(0); skill.type < k_skill_type_count; enum_incr(skill.type))
@@ -903,7 +902,7 @@ std::vector<t_skill> t_hero::get_skill_choices(t_adventure_map const& map)
 		chosen[skill.type] = true;
 		choices.push_back(skill);
 	}
-	while (choices.size() < k_choice_count)
+	while (choices.size() < 3)
 	{
 		skills.clear();
 		for (skill.type = t_skill_type(0); skill.type < k_skill_type_count; enum_incr(skill.type))
@@ -960,9 +959,11 @@ int t_hero::get_experience(int level)
 	{
 		int count = k_experience_table.size();
 		int last = k_experience_table[count - 1];
-		int previous = k_experience_table[count - 2];
+		int difference = last - k_experience_table[count - 2];
+		int step = int(difference * -0.012); // negative, in hundreds
 
-		k_experience_table.push_back(last - int((last - previous) * -0.012) * 100);
+		step *= 100;
+		k_experience_table.push_back(last - step);
 	}
 	return k_experience_table[level];
 }
@@ -970,11 +971,12 @@ int t_hero::get_experience(int level)
 // The level that belongs to this experience.
 int t_hero::get_level(int experience)
 {
-	int level = k_experience_table.size();
+	int       level = k_experience_table.size();
+	int const k_last_level = k_max_level - 1;
 
 	if (level == 0)
 		level = 10;
-	while (get_experience(level) < experience && k_experience_table.size() < k_max_level - 1)
+	while (get_experience(level) < experience && k_experience_table.size() < k_last_level)
 		level *= 2;
 
 	std::vector<int>::iterator next = std::lower_bound(k_experience_table.begin(), k_experience_table.end(), experience);
@@ -1319,18 +1321,19 @@ void t_hero::get_income(int day, t_material_array& result) const
 
 	t_skill_mastery mining = m_skills[k_skill_mining];
 
-	if (mining <= k_mastery_none)
-		return;
-	for (t_material i = k_wood; i < k_material_count; enum_incr(i))
+	if (mining > k_mastery_none)
 	{
-		int amount = k_mining_income[i][mining + 1] * (m_level + 9);
-
-		result[i] += amount / 200;
-
-		int remainder = amount % 200;
-
-		if (remainder != 0)
+		for (t_material i = k_wood; i < k_material_count; enum_incr(i))
 		{
+			int amount = k_mining_income[i][mining + 1] * (m_level + 9);
+
+			result[i] += amount / 200;
+
+			int remainder = amount % 200;
+
+			if (remainder == 0)
+				continue;
+
 			// The rest comes as one piece on some of the days, and not all materials come on the same day.
 			int period = 200 / remainder;
 			int shifted_day = day;
@@ -1924,29 +1927,30 @@ bool t_hero::read_triggerable_events_from_map(std::streambuf& stream, int versio
 	return read_hero_triggerable_events_from_map(stream, m_triggerable_events);
 }
 
-// Retail bug: a timed event that cannot be read is taken over as it is; the other events end the reading.
+// Retail bug: whether a timed event could be read is noted but not looked at, so a broken one is taken over as it is;
+// the other events end the reading.
 VA(0x0072fb50, 0xb38)
 bool t_hero::read_events(std::streambuf& stream, int version)
 {
-	int i;
-	int script_version = 0;
+	int                     script_version = 0;
+	t_hero_scriptable_event type;
 
 	if (version < 4)
 		return true;
 	if (version > 4)
 		script_version = get<unsigned short>(stream);
-	for (i = 0; i < k_built_in_event_count; i++)
+	for (type = k_hero_event_begin_combat; type < k_built_in_event_count; enum_incr(type))
 	{
 		t_counted_ptr<t_ownable_built_in_event> event = new t_ownable_built_in_event;
+		bool                                    succeeded;
 
 		if (version < 10)
-		{
-			if (!read_old_built_in_event(stream, script_version, *event))
-				return false;
-		}
-		else if (!event->read(stream, script_version))
+			succeeded = read_old_built_in_event(stream, script_version, *event);
+		else
+			succeeded = event->read(stream, script_version);
+		if (!succeeded)
 			return false;
-		m_built_in_events[i] = event;
+		m_built_in_events[type] = event;
 	}
 
 	std::vector<t_counted_ptr<t_ownable_timed_event> >       timed_events;
@@ -1955,15 +1959,17 @@ bool t_hero::read_events(std::streambuf& stream, int version)
 	int                                                      count = get<unsigned short>(stream);
 
 	timed_events.reserve(count);
-	for (i = 0; i < count; i++)
+	while (count > 0)
 	{
 		t_counted_ptr<t_ownable_timed_event> event = new t_ownable_timed_event;
+		bool                                 succeeded;
 
 		if (version < 10)
-			read_old_timed_event(stream, script_version, *event);
+			succeeded = read_old_timed_event(stream, script_version, *event);
 		else
-			event->read(stream, script_version);
+			succeeded = event->read(stream, script_version);
 		timed_events.push_back(event);
+		count--;
 	}
 	count = get<unsigned short>(stream);
 	if (version < 10)
@@ -2101,9 +2107,10 @@ float t_hero::ai_value() const
 VA(0x007308e0, 0x57)
 float t_hero::ai_value(t_creature_array const* army) const
 {
-	int morale = m_bonuses[k_stat_morale] + army->get_ai()->get_cache().get_alignment_modifier(army, get_alignment());
-
-	return (ai_bonus_for_morale(morale) + 1.0f) * ai_value();
+	return (ai_bonus_for_morale(m_bonuses[k_stat_morale]
+	                            + army->get_ai()->get_cache().get_alignment_modifier(army, get_alignment()))
+	        + 1.0f)
+	       * ai_value();
 }
 
 VA(0x00730940, 0x2a)

@@ -3,6 +3,8 @@
 #include "adv_medicine_wagon.h"
 
 #include "adv_object_model.h"
+#include "adventure_ai.h"
+#include "adventure_frame.h"
 #include "adventure_map.h"
 #include "adventure_sounds.h"
 #include "ai_value.h"

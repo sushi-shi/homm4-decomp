@@ -51,7 +51,7 @@ void t_recruit_dialog::add_ability_icons()
 {
 	for (int i = 0; i < k_ability_icon_count; i++)
 	{
-		t_screen_rect  rect(0, 0, 52, 52);
+		t_screen_rect  rect = t_screen_rect(0, 0, 52, 52);
 		t_screen_point origin = m_bitmaps->find(format_string("ability_%i", i + 1))->get_rect().top_left();
 
 		rect += origin;

@@ -25,9 +25,9 @@ t_screen_point get_base_point(t_animation const& animation)
 	t_screen_point result = animation.get_base_point();
 
 	if (!animation.x_is_valid())
-		result.x = rect.left + rect.width() / 2;
+		result.x = rect.left + (rect.right - rect.left) / 2;
 	if (!animation.y_is_valid())
-		result.y = rect.top + rect.height() / 2;
+		result.y = rect.top + (rect.bottom - rect.top) / 2;
 	return result;
 }
 

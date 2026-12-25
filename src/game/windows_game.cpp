@@ -1448,17 +1448,18 @@ void paint_window_transparency(t_window* window, t_screen_point origin, t_window
 	}
 }
 
-// Dead in retail (never called): the game leaves by t_game_application::exit. Takes the window out
-// of the full screen and gives back the surfaces, DirectDraw and COM.
+// Dead in retail (never called): the game leaves by t_game_application::exit. Gives back the
+// surfaces, DirectDraw and COM. The debug build of 2002 took the window out of the full screen
+// first, with SetWindowLong(g_main_window, GWL_EXSTYLE, 0) as in set_resolution, and had no
+// CoUninitialize: its CoInitializeEx still stood in CommSession.
 //
-// Evidence: without CoUninitialize it has the size and the six calls of the debug build at the same
-// distances. SetWindowLong is the only import there with three arguments that fits a window, and
-// set_resolution leaves the full screen with this line. CoInitializeEx still stood in CommSession.
-// The original's LINK dropped one import of ole32.dll: CoUninitialize is the only one of 1.0 that
-// Complete lacks, and this is the counterpart of initialize_platform.
+// Evidence: with that line and without CoUninitialize it has the size and the six calls of the
+// debug build at the same distances. In Complete the line is gone: LINK orders the imports by who
+// names them first, and there MoveWindow stands in front of SetWindowLong. The original's LINK
+// dropped one import of ole32.dll: CoUninitialize is the only one of 1.0 that Complete lacks, and
+// this is the counterpart of initialize_platform.
 void shut_down()
 {
-	SetWindowLong(g_main_window, GWL_EXSTYLE, 0);
 	if (g_clipper != 0)
 	{
 		g_clipper->Release();

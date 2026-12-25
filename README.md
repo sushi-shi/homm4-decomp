@@ -16,7 +16,7 @@ authoritative. Supply your own executables.
 **Windows `heroes4.exe`: 99.97% matched (MAX)**
 
 - Functions exact: 23,557 / 23,570 (99.94%), 99.44% of the code by size
-- Linked executable: 15.68% of the file identical to the original at the same offsets (1,080,312 / 6,885,376 bytes; sizes differ: `.text`, `.rdata`, `.data`), linked 2026-12-25
+- Linked executable: 16.79% of the file identical to the original at the same offsets (1,156,161 / 6,885,376 bytes; sizes differ: `.text`, `.rdata`, `.data`), linked 2026-12-25
 
 <details><summary>Details</summary>
 
@@ -35,11 +35,11 @@ changed in the file later. GOG also wrote `.rsrc` anew, so that section cannot b
 | Section    |       Identical bytes | Identical | Size in the file (original / ours) | Size in memory (original / ours) |
 | :--------- | --------------------: | --------: | ---------------------------------: | -------------------------------: |
 | headers    |         3,761 / 4,096 |    91.82% |                      4,096 / 4,096 |                                  |
-| `.text`    |   261,676 / 5,697,536 |     4.59% |              5,697,536 / 5,697,536 |  5,694,194 / 5,694,178 (differs) |
-| `.rdata`   |     757,794 / 876,544 |    86.45% |                  876,544 / 876,544 |      873,721 / 873,690 (differs) |
-| `.data`    |      53,398 / 294,912 |    18.10% |                  294,912 / 294,912 |      587,557 / 580,549 (differs) |
+| `.text`    |   243,806 / 5,697,536 |     4.27% |              5,697,536 / 5,697,536 |  5,694,194 / 5,694,210 (differs) |
+| `.rdata`   |     770,134 / 876,544 |    87.86% |                  876,544 / 876,544 |      873,721 / 873,690 (differs) |
+| `.data`    |     134,777 / 294,912 |    45.70% |                  294,912 / 294,912 |      587,557 / 584,677 (differs) |
 | `.rsrc`    |        3,683 / 12,288 |    29.97% |                    12,288 / 12,288 |                  11,128 / 11,128 |
-| whole file | 1,080,312 / 6,885,376 |    15.68% |              6,885,376 / 6,885,376 |                                  |
+| whole file | 1,156,161 / 6,885,376 |    16.79% |              6,885,376 / 6,885,376 |                                  |
 
 The same two programs with each function and variable laid beside the one of its name, wherever it stands. An address in it
 is equal if it leads to a thing of the same name on both sides. A function that differs in one byte or one such address
@@ -52,9 +52,9 @@ only names four functions of the C runtime that missing C files of GameSpy calle
 
 | Section  |              Equal |         Unknown |      Different |      Stand-ins |
 | :------- | -----------------: | --------------: | -------------: | -------------: |
-| `.text`  | 5,507,776 (96.72%) | 113,069 (1.98%) | 48,992 (0.86%) | 24,357 (0.42%) |
-| `.rdata` |   833,417 (95.38%) |  32,050 (3.66%) |  8,106 (0.92%) |    148 (0.01%) |
-| `.data`  |   277,612 (94.13%) |  15,276 (5.17%) |    920 (0.31%) |  1,104 (0.37%) |
+| `.text`  | 5,515,897 (96.86%) | 113,056 (1.98%) | 40,884 (0.71%) | 24,357 (0.42%) |
+| `.rdata` |   833,826 (95.43%) |  32,050 (3.66%) |  7,697 (0.88%) |    148 (0.01%) |
+| `.data`  |   277,648 (94.14%) |  15,278 (5.18%) |    882 (0.29%) |  1,104 (0.37%) |
 
 Known gaps: data of the original for which we have no variable, listed in
 [config/retail/gaps.tsv](config/retail/gaps.tsv). Nothing is put in their place.

@@ -7136,6 +7136,7 @@ member	t_carryover_data::m_heroes	include/game/carryover_data.h	-
 member	t_carryover_data::m_human_heroes	include/game/carryover_data.h	-
 member	t_carryover_data::m_scenario_scores	include/game/carryover_data.h	-
 member	t_scenario_score::days	include/game/carryover_data.h	-
+member	t_scenario_score::score	include/game/carryover_data.h	-
 member	t_carryover_hero::m_built_in_events	include/game/carryover_hero.h	-
 member	t_carryover_hero::m_continuous_events	include/game/carryover_hero.h	-
 member	t_carryover_hero::m_data	include/game/carryover_hero.h	-

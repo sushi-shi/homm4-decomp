@@ -4501,11 +4501,11 @@ SOURCE=..\..\include\game\kingdom_overview_window.h
 # End Source File
 # Begin Source File
 
-SOURCE=..\..\include\game\library.h
+SOURCE=..\..\include\game\level_map_point_2d_list.h
 # End Source File
 # Begin Source File
 
-SOURCE=..\..\include\game\level_map_point_2d_list.h
+SOURCE=..\..\include\game\library.h
 # End Source File
 # Begin Source File
 

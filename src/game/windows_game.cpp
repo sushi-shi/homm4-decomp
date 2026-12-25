@@ -1085,7 +1085,7 @@ static LRESULT CALLBACK window_handler(HWND window, UINT message, WPARAM w_param
 					toggle_fullscreen();
 				}
 				else
-					set_resolution(g_resolution.x, g_resolution.y, true, g_full_screen);
+					set_resolution(g_resolution.x, g_resolution.y, true, false);
 				g_is_inactive = false;
 				handle_adventure_sound_minimization(false);
 			}

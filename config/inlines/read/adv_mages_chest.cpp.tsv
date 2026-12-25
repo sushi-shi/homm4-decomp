@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	by	note
-t_adv_mages_chest::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	daa873aba42e	h4-inline	read beside 2002, nothing lost
+t_adv_mages_chest::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	8b5c269c2e28	names4	exact with both; the unread window is icon_window (beyond the text in the frame). Equal to 2002 (0x55e) when m_is_combined is taken out of t_artifact for a test; before: read beside 2002, nothing lost
 t_adv_mages_chest::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	ca877ee98864	h4-inline	read beside 2002, nothing lost
 t_adv_mages_chest::initialize(t_adventure_map &)	0e96bcaeb4f1	h4-inline	read beside 2002, nothing lost
 t_adv_mages_chest::read(std::streambuf &, const t_qualified_adv_object_type &, int)	8ff036938e48	h4-inline	read beside 2002, nothing lost

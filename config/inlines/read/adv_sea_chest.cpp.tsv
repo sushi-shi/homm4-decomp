@@ -1,7 +1,7 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	by	note
 t_adv_sea_chest::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	e79638c8efe2	h4-combatwin	2002: only the place of window in the frame differs, which follows from its name
-t_adv_sea_chest::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	d76779e5e62d	h4-leaf2	size and calls equal to 2002
+t_adv_sea_chest::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	eb6bd87c5d32	names4	+6 is a second multiplication: 2002 has * 1500.0f * 0.9f (equal to 2002 so in the treasure chest, 99.737 in Complete), the game has the product 1350; before: size and calls equal to 2002
 t_adv_sea_chest::initialize(t_adventure_map &)	09e96a3ac473	h4-leaf2	size and calls equal to 2002
 t_adv_sea_chest::read(std::streambuf &, const t_qualified_adv_object_type &, int)	c1589842dd7c	h4-leaf2	size and calls equal to 2002
 t_adv_sea_chest::right_click(const t_mouse_event &, t_adventure_frame *)	735b644eaa9b	h4-leaf2	size and calls equal to 2002

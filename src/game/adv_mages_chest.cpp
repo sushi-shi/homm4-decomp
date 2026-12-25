@@ -52,7 +52,7 @@ void t_adv_mages_chest::activate_trigger(t_army* army, t_adv_map_point const& po
 		//
 		// Evidence: this function clears it at +0x68 of the frame and gives it an exception state of its own (7) between
 		// text and icon; the debug build calls a constructor and a destructor there.
-		t_counted_ptr<t_bitmap_layer_cache_window> window;
+		t_counted_ptr<t_bitmap_layer_cache_window> icon_window;
 		t_cached_ptr<t_bitmap_layer>               icon = get_icon(m_artifact);
 		t_basic_dialog*                            dialog = new t_basic_dialog(0);
 

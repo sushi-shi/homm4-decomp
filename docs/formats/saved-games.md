@@ -82,9 +82,9 @@ alignment as an `int32`.
 | `uint8` | from 7: importance for the computer players |
 | `bool`, `bool` | from 8: out of the game; to be put out of the game |
 | 43 bits | from 9: buildings whose help text the player has seen, one bit each in 6 bytes |
-| `bool` | from 10: unknown |
+| `bool` | from 10: a human can play it |
 | `uint32` | from 11: turn up to which the player has seen the events |
-| 2 × buffer | from 11: shroud and terrain for the replay of the other turns |
+| 2 × buffer | from 11: shroud and terrain as they were at that turn, for the replay of the other turns; each is one gzip file of what the map's own part has |
 | `bool`, text | from 12: whether there is a password; if so, the password |
 
 ## Object that a player can own
@@ -151,6 +151,24 @@ In a map (`read_from_map` 0x007D3F60, `read_data_from_map` 0x007D3FB0):
 | `uint8` | from 16: importance for the computer player |
 
 The game takes a town over although a part of it cannot be read: it does not look at the results.
+
+What a town on the map has behind this, `t_town::write` 0x0089BB60, `read` 0x0089BF40; the version is 19:
+
+| Type | Meaning |
+|---|---|
+| 8 × `int32` | creatures that wait in each dwelling, in parts of 256 of a creature; before 17 in smaller parts |
+| `int32` | terrain |
+| `uint8`, each 8 bytes | spells of the mage guild: `int32` spell, `bool` whether the guild has the level for it, 3 bytes that nobody sets |
+| `int16`, `int32` | from 1: creature of the portal and how much it costs, in experience |
+| `uint8` | from 2: days until the tavern has somebody again |
+| `uint8`, each `uint8` | from 11: skills of the school; 3 to 10 those of the abbey, and 4 to 10 those of the seminary behind them |
+| `int32` | from 7, only with a grove, an arena or an academy: the number with which heroes remember their visit |
+| `int32` | from 7, only with training grounds: the same |
+| `bool` | only 8 and 9: nobody reads it |
+| `uint8`, each `int32`, hero | from 12: heroes in the prison, each with the number of their player |
+| `uint32` | from 13: what the treasury paid on the last day, in parts of 256 of a gold piece |
+| `uint8` | from 14: days until the mana vortex is full again |
+| `uint8` | from 18: days until the town can build again |
 
 In a map (`t_abstract_town::read_map_data` 0x00417990; versions 6 to 8):
 
@@ -312,6 +330,92 @@ A reward, `t_obelisk_reward::read` 0x007C7040, `write` 0x007C7450 and 0x007C7600
 | text | `artifact` or `material` |
 | artifact, `uint32` | an artifact and how many of it |
 | `uint8`, `uint32` | or a material and how much of it |
+
+## What a campaign keeps between its maps
+
+`t_carryover_data::write` 0x005BCF60, `append` 0x005BC000, `t_hero_carryover_data::write` 0x005BB570, `read` 0x005BAF30.
+The map has it twice: what came in, and what goes out. Followed from the code alone; no saved game with it was at hand.
+
+| Type | Meaning |
+|---|---|
+| `uint16` | version, 5 |
+| `uint16`, artifacts | each with `uint16` version 0 and `uint8` color of the player in front; before 5 without both |
+| 6 × (`uint16`, heroes) | the heroes of each color |
+| `uint16`, heroes | the heroes for the human player |
+| `uint16`, each 2 × `int32` | from 3: score and days of each map that is won; the days from 4 |
+
+The heroes of a list are a heap with the strongest first. A hero:
+
+| Type | Meaning |
+|---|---|
+| `uint16` | version, 3; in a file of version 1 the number is wrong and the hero has version 1 |
+| `int8` | alignment |
+| 14 × artifact | what the hero wears, by slot |
+| `uint16`, artifacts | backpack |
+| text, `int16` | biography and its number |
+| `uint32`, `uint8` | experience, class |
+| `bool`, text, `bool` | male, name, whether the map gave the name |
+| `uint16` | portrait |
+| `bool` | from 1: the model of a spell caster |
+| 36 × `int8` | mastery of each skill, -1 for none |
+| spell set | known spells |
+| 16 × `int32` | from 2: what the permanent bonuses add to each attribute |
+| `uint8` | from 3: color of the player who had the hero |
+
+## A combat that goes on
+
+`t_saved_combat::write` 0x0080DEA0, `read` 0x0080DAF0.
+
+| Type | Meaning |
+|---|---|
+| `uint16` | version, 2 |
+| `uint8` | why they fight: 0 an object of the map, 1 two armies, 5 a coliseum; then who fights and where |
+| ground | `int16` version 0, `int16` version of the tiles, 4; tiles as those of the map, 51 rows; heights of the corners, a byte each |
+| ways out | from 1: `uint16` version 0; for each side `uint16` for retreat, surrender and town gate, 0 if possible; then the town where each possible way leads |
+| `int32` | from 2: state of the random numbers of the combat |
+| battlefield | below |
+
+Ground and battlefield have the shape of the map, cut by a picture of 1180 × 1024 pixels in place of a square one. A
+tile of the ground is 64 × 32 pixels, a cell of the battlefield 32 × 16.
+
+The battlefield, `t_battlefield::write` 0x00578F20, `read` 0x005780A0:
+
+| Type | Meaning |
+|---|---|
+| `uint16` | version, 6 |
+| `int16`, `int8`, `int16` | height of the ground, level of the castle, row of its wall |
+| `uint16` | from 2: row where the inside of the castle begins |
+| cells | from 3 `uint16` version, 1; `int16` rows; each cell with 4 bytes: terrain, texture, closed, without a grid |
+| heights | `int16` rows of cells; `int16` for each corner |
+| `int8`, `bool`, `bool` | what a click does, at sea, whether the defender was the last side to act |
+| 2 × `int32` | change of the morale of each side |
+| 2 × `bool` | from 1: whether the computer player has thought about a retreat |
+| 2 × `uint32` | from 5: next number of a creature, next number of an object that does not move; before 5 an `int32` that nobody uses |
+| `uint16` | from 5: version of what all objects share, 1 |
+| `int32`, objects | everything that stands there |
+| object | the creature that acts |
+| `uint32`, objects | obstacles that can be destroyed |
+| object | gate of the castle |
+| 2 × `int32` | hit points of each side at the start |
+| `uint32`, objects | selected creatures |
+| `uint32` | turn |
+| `uint32`, objects | parts of the castle |
+| 2 × `uint8` | from 4: what the magic dampener of each side gives |
+| 2 × (`int32`, `int32`) | from 6: the spell Sanctuary for each side: speed, last turn |
+
+Each object has a number, from 1 in the order in which they come; 0 stands for none (`t_combat_writer::write` 0x0060F750).
+Where a number comes for the first time, its `int16` kind and the object itself follow, and the objects that it points to
+can come for the first time inside it:
+
+```text
+5  creature  { ...  6  label  { ...  5 }  ...  0  ...  0 }     6
+|                   |               |                          |
+the fifth object    the sixth       the creature around it     the label again: only the number
+```
+
+The kinds are 1 compound object, 2 creature, 3 label of a creature, 4 castle gate, 5 quicksand and 6 object that does not
+move. `tools/homm4-save/src/combat.rs` has their fields. A creature of the army has its place there and not its own
+numbers; one that was summoned has kind and number.
 
 ## Smaller parts of the state of a game
 

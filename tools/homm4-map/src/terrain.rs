@@ -40,7 +40,8 @@ pub struct Shape {
 
 impl Shape {
     /// The shape of a map with this size and number of levels; nothing for a size of 0 or one that is too large.
-    pub(crate) fn new(size: u16, levels: u8) -> Option<Self> {
+    #[must_use]
+    pub fn new(size: u16, levels: u8) -> Option<Self> {
         let size = i32::from(size);
         Some(Self { cells: Isometric::new(size, 32, 32 * size, 16 * size)?, levels })
     }
@@ -49,6 +50,12 @@ impl Shape {
     #[must_use]
     pub const fn size(&self) -> i32 {
         self.cells.side
+    }
+
+    /// How many levels there are.
+    #[must_use]
+    pub const fn levels(&self) -> u8 {
+        self.levels
     }
 
     /// The cells of a row.

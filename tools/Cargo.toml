@@ -6,6 +6,7 @@ members = [
   "homm4-image",
   "homm4-resource",
   "homm4-map",
+  "homm4-save",
   "homm4-oracle",
 ]
 
@@ -22,6 +23,7 @@ homm4-h4r = { path = "homm4-h4r" }
 homm4-image = { path = "homm4-image" }
 homm4-resource = { path = "homm4-resource" }
 homm4-map = { path = "homm4-map" }
+homm4-save = { path = "homm4-save" }
 flate2 = { version = "1.1.9", default-features = false, features = ["rust_backend"] }
 png = "0.17.16"
 rayon = "1.11"

@@ -1,6 +1,6 @@
 """homm4 init - prepare this checkout: programs, Wine prefix, a proof that it compiles.
 
-    homm4 init [--exe FILE] [--chs-exe FILE] [--force]
+    homm4 init [--exe FILE] [--chs-exe FILE] [--cht-exe FILE] [--force]
 
 1. Copies each program of config/project.toml [inputs] to build/orig/ after
    checking size and SHA-256. The option, then its environment variable, then
@@ -107,7 +107,7 @@ def main(argv: list[str] | None = None) -> int:
     create_prefix(args["force"])
     for compiler, row in SPEC["toolchain"]["compilers"].items():
         prove(compiler, row["probe"])
-    log("done. Next: `homm4 configure`, then `homm4 build --fast TU`")
+    log("done. Next: `homm4 build --fast UNIT`, for example abbreviate_number")
     return 0
 
 

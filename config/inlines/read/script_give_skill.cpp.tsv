@@ -13,13 +13,9 @@ t_script_can_give_skill::evaluate(const t_expression_context_town &) const	b5a2c
 t_script_can_give_skill::read(std::streambuf &, int)	4a808514a453	equal to 2002
 t_script_can_give_skill::read_from_map(std::streambuf &, int)	c19942f21423	equal to 2002
 t_script_can_give_skill::write(std::streambuf &) const	fc5ba6461373	equal to 2002
-t_script_give_skill::add_icons(t_basic_dialog *, t_counted_ptr<t_script_action_execution_context>) const	3b2c42f090cc	only in Complete, no helper fits
-t_script_give_skill::do_action(t_hero *, t_counted_ptr<t_script_action_execution_context> &) const	00cd7ed93e54	only in Complete, no helper fits
 t_script_give_skill::read(std::streambuf &, int)	77785297c8db	equal to 2002
 t_script_give_skill::read_from_map(std::streambuf &, int)	232cd977781c	equal to 2002
 t_script_give_skill::write(std::streambuf &) const	068f406bce31	equal to 2002
-t_script_increase_skill::add_icons(t_basic_dialog *, t_counted_ptr<t_script_action_execution_context>) const	3b2c42f090cc	only in Complete, no helper fits
-t_script_increase_skill::make_adjustment(t_adventure_map *, t_hero *, t_counted_ptr<t_script_action_execution_context> &) const	217ae1a4f79f	only in Complete, no helper fits
 t_script_increase_skill::read(std::streambuf &, int)	e0be2810f54a	equal to 2002
 t_script_increase_skill::read_from_map(std::streambuf &, int)	75cc2b4b9b96	equal to 2002
 t_script_increase_skill::write(std::streambuf &) const	6999d611ca0e	equal to 2002

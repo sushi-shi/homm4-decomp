@@ -1,8 +1,5 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-t_dialog_blacksmith::add_to_total_cost(int)	afbb816dddf7	read beside 2002, nothing lost
-t_dialog_blacksmith::buy_click(t_button *)	d8be6063867f	read beside 2002, nothing lost
-t_dialog_blacksmith::check_buy_button_disable()	d5191e1ec26a	read beside 2002, nothing lost
 t_dialog_blacksmith::close_click(t_button *)	f0b5a68f36f6	read beside 2002, nothing lost
 t_dialog_blacksmith::close_dialog()	14a89fdfdb40	read beside 2002, nothing lost
 t_dialog_blacksmith::create_creature_windows()	6bd640fec9f4	another version in 2002
@@ -16,5 +13,3 @@ t_dialog_blacksmith::item_clicked_down(t_button *, t_blacksmith_item_struct *)	1
 t_dialog_blacksmith::item_clicked_up(t_button *, t_blacksmith_item_struct *)	dec873d56293	read beside 2002, nothing lost
 t_dialog_blacksmith::on_materials_changed()	b7c813ab688c	read beside 2002, nothing lost
 t_dialog_blacksmith::show_current_creature()	ef90fa0e0aa4	read beside 2002, no difference
-t_dialog_blacksmith::subtract_from_total_cost(int)	0ecf6f185e0d	read beside 2002, nothing lost
-t_dialog_blacksmith::t_dialog_blacksmith(t_adventure_frame *)	b4f911769096	read beside 2002, nothing lost

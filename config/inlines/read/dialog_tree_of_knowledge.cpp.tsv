@@ -7,4 +7,3 @@ t_dialog_tree_of_knowledge::get_gained_experience()	b16769baebdf	read beside 200
 t_dialog_tree_of_knowledge::get_selected_heroes()	096acfca3bfa	read beside 2002, no difference
 t_dialog_tree_of_knowledge::init_dialog(const std::vector<t_hero *> &, const std::string &, const std::string &, const std::string &, const t_single_use_object &, t_army *, int)	656b28570ec7	no result type (2002: int, and no code for a value); `position.x = position.x + abs(...)`: exact with SP5 and RTM
 t_dialog_tree_of_knowledge::selection_change(t_creature_select_window *, t_creature_stack *)	63cf9e94218c	read beside 2002, no difference
-t_dialog_tree_of_knowledge::t_dialog_tree_of_knowledge(t_adventure_frame *)	b4f911769096	read beside 2002, no difference

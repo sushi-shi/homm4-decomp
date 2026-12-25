@@ -6,7 +6,6 @@ t_battlefield::add_viewer(t_battlefield_window *)	36ed70af99d0	end_combat: creat
 t_battlefield::adjust_for_charging_bonus(int &, int)	45f964f98a35	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::castle_begin()	e4fbdf0d8155	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::castle_end()	620944c45755	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::cell_to_screen_point(const t_map_point_2d &) const	c9fa186f7145	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::creatures_begin()	368af796c76a	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::creatures_begin() const	368af796c76a	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::creatures_end()	c593cba8cee9	end_combat: creature outside of the loops, armies and players as locals

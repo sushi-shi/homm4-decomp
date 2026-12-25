@@ -1,6 +1,5 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
--::t_town_creature_window::t_town_creature_window(const t_screen_point &, std::vector<t_creature_type>, t_window *)	2f7cf37027bd	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
 set_bar_height(int, int, t_window *, t_window *, t_window *)	40684bf24785	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
 t_center_map_window::create_back_buffer(const t_screen_point &)	e99a2795592c	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
 t_center_map_window::on_rect_dirtied(const t_screen_rect &)	602095182adb	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
@@ -9,35 +8,20 @@ t_center_map_window::on_view_level_changed(int)	b4f911769096	read whole; town_li
 t_center_map_window::on_view_resized(const t_screen_point &)	b4f911769096	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
 t_center_map_window::paint(t_paint_surface &)	2d00484e90c4	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
 t_center_map_window::t_center_map_window(const t_abstract_adventure_map &, const t_screen_rect &, t_adventure_map_window *, t_window *)	ce9b75239d6d	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
-t_kingdom_overview_window::army_leader_clicked(t_button *, t_army *, int)	6076cef2f8f9	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
 t_kingdom_overview_window::army_leader_double_clicked(t_button *, t_army *)	a272e1487bde	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
 t_kingdom_overview_window::army_list_click(t_button *)	416d8cf736a3	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
 t_kingdom_overview_window::army_list_scrollbar_move(t_scrollbar *, int)	6216f981e9a6	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
 t_kingdom_overview_window::clear_hero_list()	08a9e7136f83	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
-t_kingdom_overview_window::close_click(t_button *)	ac2e62888321	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
 t_kingdom_overview_window::close_dialog()	2b77342828f7	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
-t_kingdom_overview_window::create_army_frame(t_army *, int)	43d7bdd61ed5	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
-t_kingdom_overview_window::create_army_leader_frame(t_window *, t_army *)	051354bf0fea	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
-t_kingdom_overview_window::create_army_list_screen()	70f446731faf	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
 t_kingdom_overview_window::create_hero_frame(t_hero *, t_level_map_point_2d, int)	1f23cd17f41d	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
-t_kingdom_overview_window::create_hero_list_screen()	65bca8d708f0	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
 t_kingdom_overview_window::create_skill_frames()	b2c42f269815	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
-t_kingdom_overview_window::create_town_frame(t_town *)	2251a7400c00	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
-t_kingdom_overview_window::create_town_list_screen()	34e3f9456a6d	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
 t_kingdom_overview_window::display_hero_stats(const t_hero *, t_creature_array *)	cf6263883bb9	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
-t_kingdom_overview_window::hero_bio_clicked(t_button *)	5c51f026194b	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
 t_kingdom_overview_window::hero_list_click(t_button *)	1ca666839cec	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
 t_kingdom_overview_window::hero_list_scrollbar_move(t_scrollbar *, int)	c428b9f18296	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
-t_kingdom_overview_window::hero_portrait_clicked(t_button *, int)	87a67851c9b6	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
-t_kingdom_overview_window::hero_portrait_double_clicked(t_button *, int)	9cec63df2178	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
-t_kingdom_overview_window::hero_spellbook_clicked(t_button *)	c985f07b0660	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
 t_kingdom_overview_window::on_armies_changed()	985e7cb111d8	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
 t_kingdom_overview_window::on_towns_changed()	848fedf8549a	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
 t_kingdom_overview_window::show_army_list_screen(int)	91efb935d292	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
-t_kingdom_overview_window::show_hero_list_screen(int)	49fdfee079e1	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
 t_kingdom_overview_window::show_skill_frames(const t_hero *)	95e919dc188d	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
-t_kingdom_overview_window::show_town_list_screen(int)	5108d39767c6	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
-t_kingdom_overview_window::t_kingdom_overview_window(t_window *, t_adventure_frame *, t_player *)	ab9c5e1fc87a	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
 t_kingdom_overview_window::town_image_clicked(t_button *, t_town *)	e1e975aa7689	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
 t_kingdom_overview_window::town_image_double_clicked(t_button *, t_town *)	d987ead5d291	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
 t_kingdom_overview_window::town_list_click(t_button *)	9be03919c07a	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002

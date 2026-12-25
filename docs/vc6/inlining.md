@@ -125,6 +125,17 @@ in the exception table, one for each copy. The library does the same: `vector::s
 `reinforce_army` 0x00487270 has one such state, and `shuffle_armies` 0x00486f80 two: the artifact list of `swap_artifacts`, which is
 switched off. The Mac version keeps an empty function where such a call stood.
 
+Three signs name such a block when nothing calls for it in the code. `t_adventure_ai::do_turn` 0x0047b720 has all of them:
+
+- **The function lacks a large amount of its own cost**, here 62 to 74 tuples with both compilers. Conversions of a type explain a few
+  tuples, not sixty.
+- **The original has more lines.** `PROFILE_BLOCK` keeps the line numbers of Complete's own source. Between the marks of `do_turn` and
+  `start_turn` lie 71 lines, in our text 52; over the next 623 lines the two differ by one.
+- **The debug build of 2002 has calls there that the release lacks**, four behind the first `m_log.flush()` and one behind the second.
+
+The exception table then says what is in the block: here no state without an action, so no object with a destructor. A trial with
+four and one calls of a member function under `if (false)` is exact with both compilers. What the calls are is not known.
+
 ## Calls that are never replaced
 
 | `homm4 vc6 predict-inline` says | Meaning |

@@ -2,8 +2,6 @@
 name	hash	note
 -::t_give_spell_execution_context::get_changed() const	4f66e13509c7	size and calls equal 2002, or came with Complete
 -::t_give_spell_execution_context::t_give_spell_execution_context(bool)	b3126962f137	size and calls equal 2002, or came with Complete
-t_script_give_spell::add_icons(t_basic_dialog *, t_counted_ptr<t_script_action_execution_context>) const	b534218b9060	size and calls equal 2002, or came with Complete
-t_script_give_spell::do_action(t_hero *, t_counted_ptr<t_script_action_execution_context> &) const	b80aea09db50	size and calls equal 2002, or came with Complete
 t_script_give_spell::read(std::streambuf &, int)	deb2589a4437	size and calls equal 2002, or came with Complete
 t_script_give_spell::read_from_map(std::streambuf &, int)	63e9e1f6cb83	size and calls equal 2002, or came with Complete
 t_script_give_spell::write(std::streambuf &) const	fb74539c9d61	size and calls equal 2002, or came with Complete

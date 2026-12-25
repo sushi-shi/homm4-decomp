@@ -11,7 +11,8 @@
 
     build/objdiff/report/*.json + build/gen/claims/*.tsv + config/match_baseline.tsv
 
-The scores are those of the last `homm4 build`. `update` and `check` refuse while a source is newer.
+The scores are those of the last `homm4 build`. A unit that this checkout has not built keeps its banked ones. `update` and `check`
+refuse while a source is newer.
 """
 from __future__ import annotations
 
@@ -67,9 +68,15 @@ def current(units: list[str]) -> dict[int, tuple[str, str, float, str]]:
     return found
 
 
+def is_built(unit: str) -> bool:
+    return (report.REPORT / f"{unit}.json").is_file()
+
+
 def projected(units: list[str] | None = None) -> dict[int, Row]:
     """The ledger as `update` would write it now."""
-    return ledger.update_rows(current(units if units is not None else list(sources())), ledger.read())
+    units, before = list(sources()) if units is None else units, ledger.read()
+    rows = ledger.update_rows(current([unit for unit in units if is_built(unit)]), before)
+    return rows | {rva: row for rva, row in before.items() if row.unit in units and not is_built(row.unit)}
 
 
 class Total:
@@ -167,6 +174,10 @@ def functions(args: argparse.Namespace) -> int:
         now = "MISSING" if row.cur is None else percent(row.cur)
         print(f"  {rva + base:#x}   {now:>7} {percent(row.max):>7}  {row.unit}  {row.name}")
     print(f"  {len(picked)} functions")
+    if waiting := {unit for unit in named or sources() if not is_built(unit)}:
+        banked = waiting & {row.unit for row in ledger.read().values()}
+        print(f"  Not built here: {len(waiting):,}, of these {len(banked):,} with banked scores, which count above. "
+              "`homm4 build --fast UNIT` builds one.")
     return 0
 
 

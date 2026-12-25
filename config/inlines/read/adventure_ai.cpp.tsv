@@ -12,7 +12,6 @@ reinforce_army(const t_adventure_ai &, t_creature_array &, t_creature_array &)	f
 request_player(t_adventure_map &, const t_player *, bool)	1ba8f59756f4	1.x of 2002 is another code here; Complete's is exact (one more call at the start, one block)
 set_combat_effectiveness(t_simulated_combat &, const t_creature_array &, const t_creature_array &)	fefb74e5d5a2	only in Complete; read
 shuffle_armies(const t_adventure_ai &, t_creature_array &, t_creature_array &, bool &, bool)	a24c55f78253	2002 does not call swap_artifacts
-survives_combat_series(t_creature_array *, std::list<t_creature_array *> *, float &)	0291264763b7	1.x of 2002 is another code here; Complete's is exact (fewer arguments of the combat)
 t_adv_ai_data_cache::get_alignment_modifier(const t_creature_array *, t_town_type)	8c9ba6d62363	named reference as in 2002
 t_adv_ai_data_cache::get_alignment_modifiers(const t_creature_array *)	17a49310fdcf	only places in the frame
 t_adv_ai_data_cache::get_danger_points(t_adventure_map *, t_creature_array *)	cd00ac5b9b50	the list is named first, as in 2002; exact with both compilers
@@ -56,6 +55,4 @@ t_creature_purchaser::query_shopping_value()	34038ca7add0	as long as 2002; the t
 t_creature_purchaser::t_creature_purchaser(const t_adv_dwelling &, const t_creature_array &)	ae625631346f	2002 has no discount
 t_creature_purchaser::t_creature_purchaser(const t_town &)	70865b466f5b	2002 has no discount
 t_creature_purchaser::t_creature_purchaser(const t_town &, const t_creature_array &, const t_creature_array *, bool, bool)	86d5b9f5eeb4	2002 has no discount
-value_lost_in_combat(const t_creature_array *, const t_creature_array *, bool)	acdcb4fb4b8d	1.x of 2002 is another code here; Complete's is exact (fewer arguments of the combat)
-value_of_combat(const t_creature_array *, const t_creature_array *)	f31cbf6b2b82	1.x of 2002 is another code here; Complete's is exact (fewer arguments of the combat)
 value_of_reinforcement(const t_town *, const t_creature_array &, const t_creature_array &)	9215ec4cf859	one call more between the two copies in 2002, not found

@@ -14,5 +14,4 @@ t_override_input::key_event(t_key_code *, bool *)	d1414a756c0c	read whole; where
 t_override_input::mouse_event(t_mouse_event *, bool *)	9278ffc4eb2b	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
 t_override_input::non_handled_mouse_event(t_mouse_event *, bool *)	08b9f6f83139	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
 t_override_input::t_override_input()	13411ea493a1	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
-t_override_input::t_override_input(const std::vector<bool> &)	560ec2803c38	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
 t_override_input::~t_override_input()	251623f45234	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact

@@ -12,7 +12,6 @@ get_adventure_sound(const t_qualified_adv_object_type &)	23ecb2312d76	update_act
 get_adventure_sound(t_adventure_sound_type)	3793b8074f86	update_active_sounds: continue after erase; end of the loop in handle_adventure_sound_minimization 8 bytes longer in 2002, undecided
 get_dialog_sound(t_dialog_sound_type)	73be4a4cbcc2	update_active_sounds: continue after erase; end of the loop in handle_adventure_sound_minimization 8 bytes longer in 2002, undecided
 get_major_keyword(const t_qualified_adv_object_type &)	ca3a792b7c7f	update_active_sounds: continue after erase; end of the loop in handle_adventure_sound_minimization 8 bytes longer in 2002, undecided
-handle_adventure_sound_minimization(bool)	f3dd8de1b030	update_active_sounds: continue after erase; end of the loop in handle_adventure_sound_minimization 8 bytes longer in 2002, undecided
 play_adventure_sound(const t_adventure_object &, t_cached_ptr<t_sound>, const t_level_map_point_2d &, int, bool)	40f179696779	update_active_sounds: continue after erase; end of the loop in handle_adventure_sound_minimization 8 bytes longer in 2002, undecided
 stop_owner_sound(const t_adventure_object *)	0e5be70d7374	update_active_sounds: continue after erase; end of the loop in handle_adventure_sound_minimization 8 bytes longer in 2002, undecided
 update_active_sounds(t_level_map_point_2d, const t_adventure_map &)	3d0cd58854cc	update_active_sounds: continue after erase; end of the loop in handle_adventure_sound_minimization 8 bytes longer in 2002, undecided

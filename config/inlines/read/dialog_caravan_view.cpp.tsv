@@ -3,8 +3,5 @@ name	hash	note
 t_dialog_caravan_view::add_caravans_for_town(t_town *, int)	c24b0287ffe6	read whole; minimum and maximum are called where 2002 does
 t_dialog_caravan_view::close_clicked(t_button *)	48e0dd101c95	read whole; minimum and maximum are called where 2002 does
 t_dialog_caravan_view::close_dialog()	2075ced95115	read whole; minimum and maximum are called where 2002 does
-t_dialog_caravan_view::init_dialog(t_town *)	308352b8086a	read whole; minimum and maximum are called where 2002 does
 t_dialog_caravan_view::scroll(t_scrollbar *, int)	c178e694e3b6	read whole; minimum and maximum are called where 2002 does
 t_dialog_caravan_view::selection_changed(t_creature_info_window *, int, int)	a337c8e7a379	read whole; minimum and maximum are called where 2002 does
-t_dialog_caravan_view::t_dialog_caravan_view(t_window *, t_adventure_frame *, t_adventure_map *)	a248f20a54ac	read whole; minimum and maximum are called where 2002 does
-t_dialog_caravan_view::update_visible(int)	e9ab32f565d9	read whole; minimum and maximum are called where 2002 does

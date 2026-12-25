@@ -44,14 +44,12 @@ t_window::move(const t_screen_rect &, bool)	561ded6cbdbf	read beside 2002, nothi
 t_window::move(t_screen_point)	70c83db63c61	read beside 2002, nothing lost
 t_window::move_before(t_window *)	93cf9a302f0e	read beside 2002, nothing lost
 t_window::move_before(t_window_list::iterator)	3f165a5281d9	read beside 2002, nothing lost
-t_window::move_screen_rect(const t_screen_rect &, bool)	59a646655205	read beside 2002, nothing lost
 t_window::move_to_back()	5a956e8f3cd8	read beside 2002, nothing lost
 t_window::move_to_front()	4c6887da9f5a	read beside 2002, nothing lost
 t_window::on_close()	b4f911769096	read beside 2002, nothing lost
 t_window::on_keyboard_focus_lost()	b4f911769096	read beside 2002, nothing lost
 t_window::on_size_change(const t_screen_rect &)	b4f911769096	read beside 2002, nothing lost
 t_window::on_visibility_change()	b4f911769096	read beside 2002, nothing lost
-t_window::open(const t_screen_rect &, t_window *)	964e0ee48b4e	read beside 2002, nothing lost
 t_window::open_help_balloon(t_screen_point)	abc72e8385bd	read beside 2002, nothing lost
 t_window::paint(t_paint_surface &)	b4f911769096	read beside 2002, nothing lost
 t_window::paint_changes(t_screen_rect &)	865d47f39296	read beside 2002, nothing lost
@@ -65,13 +63,11 @@ t_window::remove_from_drawing()	d857da32f3e6	read beside 2002, nothing lost
 t_window::right_button_down(const t_mouse_event &)	29f61d5a0902	read beside 2002, nothing lost
 t_window::right_button_up(const t_mouse_event &)	878824caae86	read beside 2002, nothing lost
 t_window::right_double_click(const t_mouse_event &)	33b330f73fa2	read beside 2002, nothing lost
-t_window::run_modal(bool)	95318b99767e	read beside 2002, nothing lost
 t_window::set_child_cursor(t_mouse_window *)	59a40cf36df5	read beside 2002, nothing lost
 t_window::set_cursor(t_mouse_window *, bool)	86d8055431ee	read beside 2002, nothing lost
 t_window::set_drop_shadow(bool)	38bcc3fda9ab	read beside 2002, nothing lost
 t_window::set_keyboard_focus()	78ba919d34cf	read beside 2002, nothing lost
 t_window::set_size_from_children()	a43da03ccb3d	read beside 2002, nothing lost
-t_window::set_visible(bool)	637142f9942c	read beside 2002, nothing lost
 t_window::set_visible_regions(t_clip_list &, t_window_clip_list &, const t_screen_rect &)	816baacc8235	read beside 2002, nothing lost
 t_window::t_window(const t_screen_rect &, t_transparency, t_window *)	c315ddf32498	read beside 2002, nothing lost
 t_window::t_window(t_transparency, t_window *)	2a0a224bd971	read beside 2002, nothing lost

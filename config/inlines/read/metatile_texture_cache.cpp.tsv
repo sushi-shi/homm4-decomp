@@ -8,7 +8,5 @@ name	hash	note
 -::get_terrain_texture_info_array()	54f6f05ac63d	enum_incr put back in the two loops
 -::get_terrain_texture_ptr(t_terrain_type, int, int)	ad340109d6f8	enum_incr put back in the two loops
 -::get_terrain_texture_ptr_array()	85f5d9143f6c	enum_incr put back in the two loops
-get_metatile_texture(t_road_type, int)	d425ae1a7e7e	enum_incr put back in the two loops
-get_metatile_texture(t_terrain_type, int, int)	978d870f0bc5	enum_incr put back in the two loops
 get_metatile_texture_count(t_road_type)	cbc876e1123c	enum_incr put back in the two loops
 get_metatile_texture_count(t_terrain_type, int)	e1c95eea2819	enum_incr put back in the two loops

@@ -72,7 +72,6 @@ t_hero::get_leadership_luck_bonus() const	2d10246150a5	read beside 2002, nothing
 t_hero::get_leadership_morale_bonus() const	dd658f0fae54	read beside 2002, nothing lost
 t_hero::get_level(int)	27e6a66ca9cc	read beside 2002, nothing lost
 t_hero::get_luck() const	a4246152e318	read beside 2002, nothing lost
-t_hero::get_magic_resistance(int, t_spell) const	ddaefd2e1f9a	read beside 2002, nothing lost
 t_hero::get_maximum_spell_points() const	bee6e7eb0123	read beside 2002, nothing lost
 t_hero::get_missile_type() const	05ab999cc6d9	read beside 2002, nothing lost
 t_hero::get_morale(const t_creature_array &) const	fde947d823fa	read beside 2002, nothing lost
@@ -124,10 +123,10 @@ t_hero::learn_spells(const t_town *)	f833a3618270	read beside 2002, nothing lost
 t_hero::lower_nobility_priority()	6eb0ccbad69e	read beside 2002, nothing lost
 t_hero::mark_eluded(const t_army &)	0c680194e219	read beside 2002, nothing lost
 t_hero::preplacement(t_adventure_map &, int, t_player *)	dd06c2f3afad	2002 has three calls more before the hero of the portrait, one compares two points
-t_hero::process_continuous_events(t_adventure_map &, t_creature_array *, t_player *, const t_adv_map_point *)	48f0b3ad592b	2002 has a copy of the pointer, so a removed event stayed; Complete has a reference; execute was virtual
+t_hero::process_continuous_events(t_adventure_map &, t_creature_array *, t_player *, const t_adv_map_point *)	48f0b3ad592b	2002 copies the pointer of the event (constructor, two destructors); Complete has a reference; execute was virtual
 t_hero::process_new_day(t_player *, bool, t_creature_array *, int)	1b247e7b77c7	as 2002 but for the distance of a local; the assertion of the governed town is back
-t_hero::process_timed_events(t_adventure_map &, t_creature_array *, t_player *, const t_adv_map_point *, bool)	c1e40339fd8b	2002 has a copy of the pointer, so a removed event stayed; Complete has a reference; execute was virtual
-t_hero::process_triggerable_events(t_adventure_map &, const std::string &, t_creature_array *, t_player *, const t_adv_map_point *)	e0a1ecd9510a	2002 has a copy of the pointer, so a removed event stayed; Complete has a reference; execute was virtual
+t_hero::process_timed_events(t_adventure_map &, t_creature_array *, t_player *, const t_adv_map_point *, bool)	c1e40339fd8b	2002 copies the pointer, `t_counted_ptr<...> event = m_timed_events[i]`: copy constructor and destructors are the calls more. Complete has a reference (the game stores the new event in the vector); execute was virtual
+t_hero::process_triggerable_events(t_adventure_map &, const std::string &, t_creature_array *, t_player *, const t_adv_map_point *)	e0a1ecd9510a	2002 copies the pointer of the event (constructor, two destructors); Complete has a reference; execute was virtual
 t_hero::raise_nobility_priority()	f904a7bdf268	read beside 2002, nothing lost
 t_hero::read(std::streambuf &)	01b0fc75b47f	as 2002 up to the names of the models, which Complete added; exact with SP5 and RTM
 t_hero::read_ai_importance_from_map(std::streambuf &, int)	7c4478c915d0	read beside 2002, nothing lost

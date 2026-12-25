@@ -6,11 +6,11 @@ ai_give_artifact_to_army(t_creature_array &, const t_artifact &)	c60918c8411d	on
 ai_value_of_artifact(t_artifact_value_query &)	124bfac7d2d8	one byte: another register
 ai_value_of_artifact_simple(const t_creature_array &, t_artifact_type)	dd76e56aa465	only places in the frame
 ai_value_of_augmented_attack_spell(const t_hero *, const t_creature_array *)	d3d3d27447b0	2002 has the stack in a local; with it 0x51b130 loses a copy
-ai_value_of_bless_spell(const t_hero *, t_spell, const t_creature_array *)	a19923d6be57	2002 calls ai_bonus_for_speed for haste and has more case blocks
+ai_value_of_bless_spell(const t_hero *, t_spell, const t_creature_array *)	8278abd1e016	both haste cases call ai_bonus_for_speed and ai_bonus_for_move_speed as in 2002, 20 of 20 calls; before: 2002 calls ai_bonus_for_speed for haste and has more case blocks
 ai_value_of_curse_spell(const t_hero *, t_spell, const t_creature_array *)	a2b76c44ba5e	2002 has the case of despair further down; Complete's order is the present one
 ai_value_of_evil_hour(const t_hero *, const t_creature_array *, float)	857d2982d1e7	2002 without the local gain; Complete's code needs it with both compilers
 ai_value_of_generic_mass_healing_spell(const t_hero *, t_spell, const t_creature_array *)	1a3601a5dab0	2002 limits the amount to the hit points, Complete does not
-ai_value_of_magic_skill_increase(t_town_type, const t_hero *, t_skill, const t_creature_array *)	a8060801237f	the main skills have another formula in 2002 (two calls more)
+ai_value_of_magic_skill_increase(t_town_type, const t_hero *, t_skill, const t_creature_array *)	cdbb5da2ef24	ai_get_value_of_additional_level restored; 2002 has one more call with one argument before get_level, not known; before: the main skills have another formula in 2002 (two calls more)
 ai_value_of_skill_increase(const t_hero *, t_skill, const t_creature_array *, bool)	aa5c46b1cad0	the case of offense and defense has one call more in 2002
 ai_value_of_tactics_increase(const t_hero *, t_skill_mastery, const t_creature_array *)	90e1d0301840	2002 takes the army's value first; the rest of its order is in
 t_artifact_value_visitor::visit_spell_list(t_artifact_prop::t_spell_list_effect &)	df0ee1019fd2	2002 counts in the last case and adds something behind the loop; Complete does neither. With RTM the third copy of the set is a call; no change of this text or of our helpers suits both compilers, get_amount() in the last case is refuted by SP5

@@ -9,7 +9,6 @@ t_magic_university::place(t_adventure_map &, const t_adv_map_point &)	4ab586e830
 t_magic_university::read(std::streambuf &, const t_qualified_adv_object_type &, int)	0992828053e4	equal to 2002
 t_magic_university::read_from_map(std::streambuf &, t_progress_handler *)	dfce3117b539	-2, the constructor of t_skill
 t_magic_university::right_click(const t_mouse_event &, t_adventure_frame *)	6254ba54e04b	equal to 2002
-t_magic_university::select_heroes_dialog(const std::vector<t_hero *> &, t_adventure_frame *, t_army *)	1c7ff999d039	only in Complete, no helper fits
 t_magic_university::set_available_skills()	6567f9ef7157	equal to 2002
 t_magic_university::sum_available_skill_values(const t_creature_array &) const	a4f411d3b3fd	+14, all calls equal; not found
 t_magic_university::t_magic_university(const t_stationary_adventure_object &)	037bd1b8d760	equal to 2002

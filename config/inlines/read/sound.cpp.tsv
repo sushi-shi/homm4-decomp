@@ -28,7 +28,6 @@ get_linear_volume(int)	8f8c5191be21	equal to 2002, or differs in one register
 get_millibel_volume(int)	104a4771b580	equal to 2002, or differs in one register
 stop_all_sounds()	bbf3de504448	equal to 2002, or differs in one register
 t_direct_sound_object::add(t_sound_player *)	d5a79de80acd	equal to 2002, or differs in one register
-t_direct_sound_object::create_buffer(WAVEFORMATEX *, int, int)	8a1d657ccc29	equal to 2002, or differs in one register
 t_direct_sound_object::get_data_lock()	4ad62668608f	equal to 2002, or differs in one register
 t_direct_sound_object::get_directsound_ptr()	96612ef3cf30	equal to 2002, or differs in one register
 t_direct_sound_object::get_miles_digitial_driver()	554550e2e81c	equal to 2002, or differs in one register

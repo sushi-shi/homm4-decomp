@@ -2,5 +2,3 @@
 name	hash	note
 -::t_increase_movement_execution_context::get_changed() const	2280d7a13892	read beside 2002, nothing lost
 -::t_increase_movement_execution_context::t_increase_movement_execution_context(bool)	9914375470d7	read beside 2002, nothing lost
-t_script_increase_cur_movement::add_icons(t_basic_dialog *, t_counted_ptr<t_script_action_execution_context>) const	b22a73d3260c	read beside 2002, nothing lost
-t_script_increase_cur_movement::do_action(t_creature_array *, t_counted_ptr<t_script_action_execution_context> &) const	4f0857c33268	read beside 2002, nothing lost

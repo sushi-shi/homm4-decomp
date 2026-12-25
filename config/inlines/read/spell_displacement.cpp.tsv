@@ -1,14 +1,9 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-find_displacement_destination(const t_combat_creature &, t_map_point_2d)	28c71ab62930	read beside 2002, nothing lost
 t_spell_displacement::ai_weight(const t_combat_creature &) const	e0d974215032	read beside 2002, nothing lost
 t_spell_displacement::begin_remote_casting(const t_combat_target_list &)	c22bb371351e	read beside 2002, nothing lost
-t_spell_displacement::cast_and_mirror(t_counted_ptr<t_combat_creature>, int)	6ddde554c5a2	read beside 2002, nothing lost
 t_spell_displacement::displace(t_counted_ptr<t_combat_creature>, t_combat_action_message)	65990f33d898	read beside 2002, nothing lost
 t_spell_displacement::generate_combat_ai_action_list(t_combat_ai &)	06d1b5a7384c	read beside 2002, nothing lost
 t_spell_displacement::get_cancel_weight(const t_combat_creature &) const	e0d974215032	read beside 2002, nothing lost
-t_spell_displacement::get_cursor(int)	ac470052b3e0	read beside 2002, nothing lost
 t_spell_displacement::initiate_remote_casting()	7af6c463abb7	read beside 2002, nothing lost
-t_spell_displacement::left_click(const t_screen_point &)	d42354375075	read beside 2002, nothing lost
-t_spell_displacement::mouse_move(const t_screen_point &, std::string &)	b0a03ad21bc1	read beside 2002, nothing lost
 t_spell_displacement::t_spell_displacement(t_battlefield &, t_spell)	d741d4159c9a	read beside 2002, nothing lost

@@ -31,7 +31,7 @@ t_stationary_combat_object::on_removed()	f84c4497e55e	equal to 2002 but for memb
 t_stationary_combat_object::place_during_read(t_battlefield &)	4fd21f7d235f	Complete: finds the object by its id
 t_stationary_combat_object::read(t_combat_reader &)	45342145c907	Complete: reads the id, and depends on the version
 t_stationary_combat_object::set_frame(int)	5cac6b3923ce	equal to 2002 but for member offsets
-t_stationary_combat_object::t_stationary_combat_object(t_battlefield &, const t_combat_object_model_cache &, bool)	4a3a9cbd86fc	only in Complete, no helper fits
-t_stationary_combat_object::t_stationary_combat_object(t_battlefield &, t_compound_object *)	f55785562ee9	Complete: the object has an id
+t_stationary_combat_object::t_stationary_combat_object(t_battlefield &, const t_combat_object_model_cache &, bool)	f6e462217ca4	both constructors read; first: the two asserts of 2002 are in (one segment; the segment is set, with operator!=), all its 29 calls fit; has_id is Complete's; before: only in Complete, no helper fits
+t_stationary_combat_object::t_stationary_combat_object(t_battlefield &, t_compound_object *)	f55785562ee9	both constructors read; first: the two asserts of 2002 are in (one segment; the segment is set, with operator!=), all its 29 calls fit; has_id is Complete's
 t_stationary_combat_object::write(t_combat_writer &) const	1f582bdd2a52	Complete: writes the id
 t_stationary_combat_object::~t_stationary_combat_object()	b4f911769096	equal to 2002

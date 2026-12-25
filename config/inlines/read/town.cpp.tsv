@@ -87,7 +87,6 @@ t_town::create_creatures(t_creature_type, int, int)	bfecdaf6d57c	2002 has it wit
 t_town::create_spells(const std::bitset<k_spell_count> &, const std::bitset<k_spell_count> &, t_adventure_map &)	773b095ab875	same calls, two bytes: a local beyond 0x80
 t_town::destroy()	0f4924fbf888	read beside 2002, nothing lost
 t_town::display_growth_breakdown_window(t_town_building, t_window *)	f584420b2e40	in 2002 one of the lines is built at another place, and the dialog has no open() before run_modal
-t_town::execute_script(t_town_scriptable_event, t_army *)	9faa213e3a25	read beside 2002, nothing lost
 t_town::find_new_ship_position(t_adv_map_point &, bool) const	211c17582248	2002 uses the corners without left() and top()
 t_town::free_prisoners()	39356356d598	the three flags of 2002 put back; the owned pointer of the adjacent armies is Complete's
 t_town::get_adjacent_armies()	084c28843960	read beside 2002, nothing lost

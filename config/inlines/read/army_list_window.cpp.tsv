@@ -6,7 +6,6 @@ t_army_list_window::attach(t_scrollbar *)	455c1496d032	0x540540: background, hig
 t_army_list_window::detach()	c1549fc5a357	0x540540: background, highlight and frame of t_item are t_window pointers (only set_visible is used)
 t_army_list_window::double_click(t_button *, int)	f553c1751f72	0x540540: background, highlight and frame of t_item are t_window pointers (only set_visible is used)
 t_army_list_window::inserted(int)	1778d44b3754	0x540540: background, highlight and frame of t_item are t_window pointers (only set_visible is used)
-t_army_list_window::key_down(t_key_event)	5dcb909449df	0x540540: background, highlight and frame of t_item are t_window pointers (only set_visible is used)
 t_army_list_window::move_selection(int, bool)	501de7579bb4	0x540540: background, highlight and frame of t_item are t_window pointers (only set_visible is used)
 t_army_list_window::move_selection_over_sleepers(int, bool)	d024aea659b1	0x540540: background, highlight and frame of t_item are t_window pointers (only set_visible is used)
 t_army_list_window::on_scroll(t_scrollbar *, int)	7e6bc4ddfcbc	0x540540: background, highlight and frame of t_item are t_window pointers (only set_visible is used)

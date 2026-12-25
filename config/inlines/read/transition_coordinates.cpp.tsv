@@ -3,5 +3,4 @@ name	hash	note
 is_land_transition_code(int)	f3db28104244	no difference to 2002
 is_ocean_transition_code(int)	f35b456dd950	no difference to 2002
 is_river_transition_code(int)	246c6e0e7e36	no difference to 2002
-set_codes(bool *, const int *, int)	272c64ddad60	no difference to 2002
 translate_transition_code(int)	9cc0e6d0c06d	no difference to 2002

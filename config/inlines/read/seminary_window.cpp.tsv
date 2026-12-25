@@ -1,8 +1,8 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 copy_heroes(t_creature_array &, t_creature_array &)	ec71d3143e78	form of 2002
-t_seminary_window::buy_clicked(t_button *)	abde45c5d67b	open: 2002 has two calls without code in front of the refusal's dialog, not named
-t_seminary_window::choose_skill(t_button *, int)	9c80be0ad0ff	exact; 2002 begins with a virtual call that Complete does not have
+t_seminary_window::buy_clicked(t_button *)	a29bfe7c8fee	exact with RTM; SP5 99.97: the place of the title in the check depends on the last scope with a temporary, which should be in choose_skill (see there and tips.md); before: open: 2002 has two calls without code in front of the refusal's dialog, not named
+t_seminary_window::choose_skill(t_button *, int)	9c80be0ad0ff	exact; 2002 has one call more at +22, 0xe in front of is_pressed: the distances of a __cdecl function with one argument whose result goes into a local, not identified in the map. A temporary of 8 bytes there makes buy_clicked exact with SP5
 t_seminary_window::close_clicked(t_button *)	48e0dd101c95	size and calls equal to 2002
 t_seminary_window::create_background()	41aaa2cd3972	size and calls equal to 2002
 t_seminary_window::create_buttons()	4c293d1d25b4	size and calls equal to 2002

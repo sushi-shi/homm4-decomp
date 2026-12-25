@@ -19,7 +19,6 @@ get_adam_model(double)	02321054ff26	the choice of the type in get_combat_actor_m
 get_combat_actor_model(const std::string &, double)	b0db4a1478f6	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided
 get_combat_actor_model(t_creature_type, double)	21b878cca12b	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided
 get_combat_actor_model(t_missile_type, double)	450f3fb75592	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided
-get_combat_actor_model(t_town_type, bool, bool, bool, double)	d992ab841179	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided
 get_jack_model(double)	4938b1fa0475	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided
 t_combat_actor_model_cache::t_combat_actor_model_cache()	b4f911769096	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided
 t_combat_actor_model_cache::t_combat_actor_model_cache(const std::string &, double)	b4f911769096	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided

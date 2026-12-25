@@ -1,7 +1,4 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
--::strip_invalid_artifacts(t_hero_carryover_data &, t_carryover_data &, const t_artifact_set &, t_player_color)	7d005542027f	read beside 2002, nothing lost
-t_carryover_hero::place(t_adventure_map &, const t_adv_map_point &)	43b132e6b005	read beside 2002, nothing lost
-t_carryover_hero::preplacement(t_adventure_map &, int)	9c0deb307246	read beside 2002, nothing lost
 t_carryover_hero::read_from_map(std::streambuf &, t_progress_handler *)	0038fb701774	read beside 2002, nothing lost
 t_carryover_hero::t_carryover_hero(const std::string &)	4fcdc5b8f322	read beside 2002, nothing lost

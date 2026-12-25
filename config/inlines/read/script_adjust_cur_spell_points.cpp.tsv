@@ -2,7 +2,3 @@
 name	hash	note
 -::t_adjust_spell_points_execution_context::has_hero() const	01286dd53b89	__max at line 74 undecided, the function of 2002 is an older version
 -::t_adjust_spell_points_execution_context::t_adjust_spell_points_execution_context(bool)	5905145c1385	__max at line 74 undecided, the function of 2002 is an older version
-t_script_decrease_cur_spell_points::add_icons(t_basic_dialog *, t_counted_ptr<t_script_action_execution_context>) const	1cdeaecb9a77	__max at line 74 undecided, the function of 2002 is an older version
-t_script_decrease_cur_spell_points::make_adjustment(t_adventure_map *, t_hero *, t_counted_ptr<t_script_action_execution_context> &) const	d272e6d4f833	__max at line 74 undecided, the function of 2002 is an older version
-t_script_increase_cur_spell_points::add_icons(t_basic_dialog *, t_counted_ptr<t_script_action_execution_context>) const	1fcf46622cfd	__max at line 74 undecided, the function of 2002 is an older version
-t_script_increase_cur_spell_points::make_adjustment(t_adventure_map *, t_hero *, t_counted_ptr<t_script_action_execution_context> &) const	768ce96df371	__max at line 74 undecided, the function of 2002 is an older version

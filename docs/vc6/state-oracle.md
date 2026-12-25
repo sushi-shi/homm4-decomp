@@ -5,6 +5,13 @@ function becomes the original's. It says what kind of thing the source lacks. It
 finished: the same source gives the same decisions, on every machine and with SP4 as with SP5, so a decision that
 differs always has a reason in the text.
 
+**"More symbols in front" means first of all an include that the unit lacks, and the numbers of 2002 name it.** An example:
+`t_spell_anti_magic::ai_weight` calls two functions in an order that asked for 2,364 symbols more in front. The constants of its
+unit stood 3 numbers later in 2002 than ours ([what the numbers of `_$E` say](../matching/README.md#what-the-numbers-of-_e-say)).
+`army.h` in its alphabetical place gives the 3 numbers and the order of the two calls. So before a register or an order is
+looked at: does the unit have the numbers of 2002? If not, which header gives them, and does it give the function's code too? One
+witness alone fits many headers.
+
 ```
 0x00577ba0  one       29.41%  100.00%  battlefield                  t_battlefield::open_gate  (9 runs)
     site      a call of t_battlefield::mark_gate at line 6
@@ -118,8 +125,9 @@ by the tool. A large function takes minutes: with `--seconds 50` the command sto
   | `priority` | 12 of 12 | `operands` | 5 of 5 |
   | `exit` | 11 of 11 | `end` | 1 of 1 |
 
-  `fall`, `before`, `phase` and `symbols` have no control, and `end` hardly one. The functions had 300 to 1500 bytes. One
-  decision was broken in each: how often the tool finds the way back from two is not measured.
+  `fall`, `before`, `phase` and `symbols` have no control, and `end` hardly one. The functions had 300 to 1500 bytes. With
+  two decisions of different kinds broken at once the tool undid 64 of 68 pairs, in 24 functions of six units. The four that it
+  answered with `source` had a `cost`, a `priority` or a `turn` broken together with a register.
 - When much code moved, a register is compared with that of another instruction, and the first step goes astray.
 - A `cost` says how many tuples, not which. A range that begins above 100 is hardly one statement.
 - What it forces is no evidence for a source. An object made this way is thrown away, and no function counts as matched by it.

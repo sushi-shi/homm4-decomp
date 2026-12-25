@@ -9,7 +9,6 @@
 #include "combat_model_window.h"
 #include "creature_traits.h"
 #include "external_string.h"
-#include "font.h"
 #include "format_string.h"
 #include "interface_help.h"
 #include "main_window.h"

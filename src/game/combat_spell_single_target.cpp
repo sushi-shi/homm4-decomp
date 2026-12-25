@@ -1,6 +1,7 @@
 #include "precompiled.h"
 #include "combat_spell_single_target.h"
 #include "adv_object_strings.h"
+#include "army.h"
 #include "attack_angle.h"
 #include "battlefield.h"
 #include "can_cast.h"

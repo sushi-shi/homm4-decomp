@@ -9,11 +9,13 @@
 
 #include "counted_ptr.h"
 #include "creature_array.h"
-#include "hero.h"
 #include "hero_carryover_data.h"
+#include "hero_scriptable_event.h"
 #include "ownable_event.h"
 #include "owned_adv_object.h"
 #include "player_color.h"
+
+class t_hero;
 
 class t_carryover_hero : public t_stationary_adventure_object
 {

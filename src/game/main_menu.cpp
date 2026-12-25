@@ -200,19 +200,19 @@ t_external_string const k_text_receiving("receiving.dialog");
 DATA(0x00abe0f8)
 t_external_string const k_text_general_failure("multiplayer_msg_general_failure");
 DATA(0x00abe1d0)
-t_external_string const k_text_multiplayer_message("main_menu_multiplayer_message.misc"); // not used
+t_external_string const k_text_multiplayer_message("main_menu_multiplayer_message.misc"); // Dead in retail (never used)
 DATA(0x00abe3c8)
 t_external_string const k_text_host_game("main_menu_host_game");
 DATA(0x00abe480)
 t_external_string const k_text_join_game("main_menu_join_game");
 DATA(0x00abe1e8)
-t_external_string const k_text_load_network_game("main_menu_load_network_game"); // not used
+t_external_string const k_text_load_network_game("main_menu_load_network_game"); // Dead in retail (never used)
 DATA(0x00abe2b0)
-t_external_string const k_text_direct_connect_game("main_menu_direct_connect_game"); // not used
+t_external_string const k_text_direct_connect_game("main_menu_direct_connect_game"); // Dead in retail (never used)
 DATA(0x00abe1a0)
-t_external_string const k_text_join_game_internet("join_game_internet"); // not used
+t_external_string const k_text_join_game_internet("join_game_internet"); // Dead in retail (never used)
 DATA(0x00abe358)
-t_external_string const k_text_join_game_lan("join_game_lan"); // not used
+t_external_string const k_text_join_game_lan("join_game_lan"); // Dead in retail (never used)
 DATA(0x00abe2d0)
 t_external_string const k_text_gamespy("main_menu_gamespy");
 DATA(0x00abe3b0)
@@ -931,7 +931,7 @@ bool start_new_campaign(t_counted_ptr<t_adventure_map>& map, t_expansion_version
 		t_standard_campaign_id                               id = dialog->get_campaign_id();
 		t_difficulty                                         difficulty = dialog->get_difficulty();
 		t_counted_ptr<t_multi_scenario_campaign_file_header> header = dialog->get_file_header_ptr();
-		t_map_header const&                                  map_header = header->get_map_header(0); // not used
+		t_map_header const&                                  map_header = header->get_map_header(0); // Dead in retail (never read)
 		std::vector<t_player_setup> const&                   setups = dialog->get_player_setups();
 		bool                                                 guards_can_move = dialog->guards_can_move();
 
@@ -1012,7 +1012,7 @@ t_counted_ptr<t_adventure_map> read_game_file(t_window* parent, t_campaign_file_
 
 		stream->pubseekpos(header.get_map_data_start(scenario));
 
-		t_map_header const& map_header = header.get_map_header(scenario); // not used
+		t_map_header const& map_header = header.get_map_header(scenario); // Dead in retail (never read)
 		t_inflate_filter    filter(*stream);
 
 		handler->set_maximum(size);
@@ -1143,7 +1143,7 @@ t_counted_ptr<t_adventure_map> read_network_game(t_window* parent, unsigned long
 	bool                           shows_error = true;
 	bool                           success;
 	t_counted_ptr<t_adventure_map> map;
-	t_saved_game_header            header; // not used, but the original constructs it
+	t_saved_game_header            header; // Dead in retail (never used): the original constructs it
 
 	t_game_application::set_cursor_visible(false);
 

@@ -264,10 +264,10 @@ HWND get_main_window_handle()
 
 // What the windows are painted on: the back buffer if there is one.
 DATA(0x00ad24b8)
-IDirectDrawSurface7* g_paint_surface;
+static IDirectDrawSurface7* g_paint_surface;
 
 DATA(0x00ad24b0)
-t_screen_point g_paint_origin; // the point of the screen that the upper left corner of the surface shows
+static t_screen_point g_paint_origin; // the point of the screen that the upper left corner of the surface shows
 
 VA(0x008d0c70, 0x1fe)
 void paint_windows()

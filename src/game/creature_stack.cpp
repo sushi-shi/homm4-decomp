@@ -604,7 +604,7 @@ t_town_type t_creature_stack::get_alignment() const
 	return k_town_none;
 }
 
-int t_creature_stack::get_experience_value(int level) const
+int t_creature_stack::get_experience_value(int count) const
 {
 	return 0;
 }

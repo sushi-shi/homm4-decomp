@@ -53,7 +53,7 @@ public:
 	virtual int               get_damage_high() const = 0;
 	virtual int               get_damage_low() const = 0;
 	virtual float             get_defense_reduction(bool ranged) const = 0;
-	virtual int               get_experience_value(int level) const = 0;
+	virtual int               get_experience_value(int count) const = 0;
 	virtual int               get_hit_points() const = 0;
 	virtual int               get_luck() const = 0;
 	virtual std::string       get_name(bool with_article, int count) const = 0;

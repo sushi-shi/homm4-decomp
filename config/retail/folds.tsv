@@ -1653,6 +1653,8 @@ rva	name	reason
 0x10b080	??0?$t_shared_array@Ut_bitmap_row@@@@QAE@ABV0@@Z	equal bodies and references; the copy that was kept stands in adventure_treasure_map
 0x10b080	??0?$t_shared_ptr@V?$t_abstract_bitmap@G@@@@QAE@ABV?$t_shared_ptr@V?$t_dib_section@G@@@@@Z	equal bodies and references; the copy that was kept stands in external_resource
 0x10b080	??0?$t_shared_ptr@Vt_adv_object_image@@@@QAE@ABV0@@Z	equal bodies and references; the copy that was kept stands in adventure_treasure_map
+0x10b080	??0?$t_shared_ptr@Vt_scaled_sequence_cache@?%C:\Work\game\actor_sequence_cache.cpp640922876@@@@QAE@ABV0@@Z	equal bodies and references; the copy that was kept stands in adventure_treasure_map
+0x10b080	??0?$t_shared_ptr@Vt_cache@?%C:\Work\game\adv_actor_model_cache.cpp722022797@@@@QAE@ABV0@@Z	equal bodies and references; the copy that was kept stands in adventure_treasure_map
 0x10b680	??1?$map@Ut_creature_effect_key@t_ai_combat_data_cache@@Ut_best_damage_data@2@Ut_creature_effect_predicate@2@V?$allocator@Ut_best_damage_data@t_ai_combat_data_cache@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in ai_combat_data_cache
 0x10bf00	??1?$pair@$$CBUt_footprint_key@?%C:\Work\game\combat_footprint.cpp959732017@@Vt_combat_footprint@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in ai_combat_data_cache
 0x10bf00	??1?$pair@Ut_footprint_key@?%C:\Work\game\combat_footprint.cpp959732017@@Vt_combat_footprint@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in ai_combat_data_cache
@@ -1776,6 +1778,7 @@ rva	name	reason
 0x117070	??0?$t_handler_1@PAVt_window@@@@QAE@PAV?$t_handler_base_1@PAVt_window@@@@@Z	equal bodies and references; the copy that was kept stands in artifact_effect
 0x117070	??0?$t_counted_ptr@Vt_carryover_data@@@@QAE@PAVt_carryover_data@@@Z	equal bodies and references; the copy that was kept stands in artifact_effect
 0x117070	??0?$t_counted_ptr@V?$t_abstract_cache_data@Vt_combat_header_table@@@@@@QAE@PAV?$t_abstract_cache_data@Vt_combat_header_table@@@@@Z	equal bodies and references; the copy that was kept stands in ai_combat_data_cache
+0x117070	??0?$t_counted_ptr@V?$t_abstract_cache_data@Vt_adv_actor_model@@@@@@QAE@PAV?$t_abstract_cache_data@Vt_adv_actor_model@@@@@Z	equal bodies and references; the copy that was kept stands in ai_combat_data_cache
 0x117100	??0?$t_basic_isometric_map@Vt_isometric_tile_map_base@@Vt_adventure_tile@@@@IAE@XZ	equal bodies and references; the copy that was kept stands in ai_combat_data_cache
 0x117100	??0?$t_basic_isometric_map@Vt_isometric_vertex_map_base@@Vt_adventure_tile_vertex@@@@IAE@XZ	equal bodies and references; the copy that was kept stands in ai_combat_data_cache
 0x117100	??0?$t_basic_isometric_map@Vt_isometric_tile_map_base@@Vt_battlefield_cell@@@@IAE@XZ	equal bodies and references; the copy that was kept stands in ai_combat_data_cache
@@ -2720,6 +2723,7 @@ rva	name	reason
 0x313340	??1?$t_shared_ptr@Vt_sequence_cache@?%C:\Work\game\actor_sequence_cache.cpp640922876@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in external_resource
 0x313340	??1t_compressed_buffer_base@@QAE@XZ	equal bodies and references; the copy that was kept stands in external_resource
 0x313340	??1t_scaled_sequence_cache_ptr@?%C:\Work\game\actor_sequence_cache.cpp640922876@@QAE@XZ	equal bodies and references; the copy that was kept stands in external_resource
+0x313340	??1?$t_shared_ptr@Vt_scaled_sequence_cache@?%C:\Work\game\actor_sequence_cache.cpp640922876@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in external_resource
 0x31a240	??1?$list@Ut_ai_area_target@@V?$allocator@Ut_ai_area_target@@@std@@@std@@QAE@XZ	equal bodies and references; the copy that was kept stands in fireball
 0x31ad70	??1?$t_bound_handler_3@Vt_acid@?%C:\Work\game\resurrection_spell.cpp3157725743@@V?$t_counted_ptr@Vt_combat_creature@@@@Ut_map_point_2d@@_N@@UAE@XZ	equal bodies and references; the copy that was kept stands in fireball
 0x31d240	??_E?$t_bound_handler_1@Vt_dialog_garrison@@AAUt_split_min_max_data@t_creature_array_window@@@@UAEPAXI@Z	equal bodies and references; it is the one of the base class, which stands in this unit

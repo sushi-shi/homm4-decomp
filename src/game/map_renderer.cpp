@@ -621,7 +621,7 @@ namespace
 		}
 	}
 
-	t_shroud_bitmap const& get_shroud_texture()
+	inline t_shroud_bitmap const& get_shroud_texture()
 	{
 		static t_shroud_bitmap instance;
 
@@ -1494,7 +1494,7 @@ namespace
 		}
 	};
 
-	t_bitmap_1d<unsigned char>& get_margin_column_shroud_mask()
+	inline t_bitmap_1d<unsigned char>& get_margin_column_shroud_mask()
 	{
 		static t_bitmap_1d<unsigned char> instance(32);
 
@@ -1568,10 +1568,7 @@ public:
 		}
 
 		void operator()(t_draw_terrain_map_adapter, t_level_map_point_2d const& point, t_screen_point const& pos,
-		                t_screen_rect const& clip_rect) const
-		{
-			draw_tile_shroud_mask(m_map, m_team, point, m_dest, pos, clip_rect);
-		}
+		                t_screen_rect const& clip_rect) const;
 
 	private:
 		t_abstract_bitmap<unsigned char>& m_dest;
@@ -1737,6 +1734,22 @@ public:
 	t_margin_texture_layers                            m_margin_texture;
 	t_counted_ptr<t_tile_color_map>                    m_tile_color_map;
 };
+
+void t_map_renderer_client::on_rects_dirtied(std::vector<t_screen_rect> const& rects)
+{
+}
+
+void t_map_renderer_client::on_view_moved(int level, t_screen_point const& pos, t_screen_point const& size)
+{
+}
+
+void t_map_renderer::t_impl::t_draw_tile_shroud_mask_func::operator()(t_draw_terrain_map_adapter,
+                                                                      t_level_map_point_2d const& point,
+                                                                      t_screen_point const&       pos,
+                                                                      t_screen_rect const&        clip_rect) const
+{
+	draw_tile_shroud_mask(m_map, m_team, point, m_dest, pos, clip_rect);
+}
 
 VA(0x0077d840, 0x38b)
 t_map_renderer::t_impl::t_impl(t_map_renderer& map_renderer, t_map_renderer_client* client,
@@ -2028,7 +2041,7 @@ t_vector_set<t_map_point_2d> t_map_renderer::t_impl::build_map_rect_point_set(t_
 	return result;
 }
 
-void t_map_renderer::t_impl::enable_animation(bool enable)
+inline void t_map_renderer::t_impl::enable_animation(bool enable)
 {
 	if (enable == m_is_animation_enabled)
 		return;
@@ -4165,7 +4178,7 @@ t_screen_point t_map_renderer::get_view_size() const
 namespace
 {
 	VA(0x00784450, 0xc6)
-	t_internal_map_data* get_internal_map_data_ptr(t_abstract_adventure_map const& adventure_map)
+	inline t_internal_map_data* get_internal_map_data_ptr(t_abstract_adventure_map const& adventure_map)
 	{
 		t_counted_ptr<t_internal_map_data_map> internal_map_list = get_internal_map_list();
 		t_internal_map_data_map::const_iterator internal_map = internal_map_list->find(&adventure_map);

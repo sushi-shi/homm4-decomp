@@ -1,6 +1,7 @@
 // How large a map is.
 //
-// Evidence: the names are ours; the table of the points for a won battle has a row for each of the four sizes.
+// Evidence: the names are ours; the table of the points for a won battle has a row
+// for each of the four sizes.
 #ifndef MAP_SIZE_H
 #define MAP_SIZE_H
 

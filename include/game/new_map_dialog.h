@@ -34,10 +34,6 @@ class t_new_map_dialog;
 class t_new_map_file_info : public t_counted_object
 {
 public:
-	t_new_map_file_info()
-	{
-	}
-
 	bool is_folder() const
 	{
 		return get_file_header_ptr() == 0;

@@ -2,6 +2,8 @@
 
 #include "scenario_cut_scene_id.h"
 
+#include <assert.h>
+
 #include "installed_expansion.h"
 #include "va.h"
 
@@ -34,6 +36,8 @@ namespace
 	VA(0x00810c80, 0x2da2)
 	t_properties const& get_properties(t_scenario_cut_scene_image_id id)
 	{
+		assert(id >= 0 && id < k_scenario_cut_scene_image_count);
+
 		DATA(0x00ac2688)
 		static t_properties const s_image_properties[k_scenario_cut_scene_image_count] = {
 			t_properties("ambush", "ambush"),
@@ -118,6 +122,8 @@ namespace
 	VA(0x00813b70, 0x2c5b)
 	t_properties const& get_properties(t_scenario_cut_scene_voice_over_id id)
 	{
+		assert(id >= 0 && id < k_scenario_cut_scene_voice_over_count);
+
 		DATA(0x00ac1c60)
 		static t_properties const s_voice_over_properties[k_scenario_cut_scene_voice_over_count] = {
 			t_properties("chaos_a_prologue", "Chaos A"),

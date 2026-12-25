@@ -40,7 +40,7 @@ t_dialog_file::t_dialog_file(t_cached_ptr<t_bitmap_group> bitmaps, t_window* par
 	t_screen_rect         rect;
 	t_screen_rect         parent_rect = get_parent()->get_client_rect();
 	t_bitmap_layer const* layer;
-	t_window*             window;
+	t_window*             window; // the parent keeps each of them
 
 	m_bitmaps = bitmaps;
 	rect = m_bitmaps->get_rect();
@@ -51,15 +51,15 @@ t_dialog_file::t_dialog_file(t_cached_ptr<t_bitmap_group> bitmaps, t_window* par
 	t_screen_point origin(0, 0);
 
 	layer = m_bitmaps->find("top");
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 	layer = m_bitmaps->find("left");
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 	layer = m_bitmaps->find("bottom");
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 	layer = m_bitmaps->find("right");
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 	layer = m_bitmaps->find("background");
-	m_background = new t_bitmap_layer_window(layer, origin, this, true);
+	m_background = new t_bitmap_layer_window(layer, origin, this);
 	m_offset = -layer->get_rect().top_left();
 	create_buttons(m_background, m_offset);
 
@@ -75,7 +75,7 @@ void t_dialog_file::create_title(std::string const& title)
 	t_text_window* window;
 
 	rect = m_bitmaps->find("title")->get_rect() + m_offset;
-	window = new t_text_window(get_font(rect.height()), rect, m_background, title, t_pixel_24(0, 0, 0), false, false);
+	window = new t_text_window(get_font(rect.height()), rect, m_background, title, t_pixel_24(0, 0, 0));
 	window->set_justification(k_justify_center);
 	window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 }
@@ -90,7 +90,7 @@ void t_dialog_file::create_buttons(t_window* parent, t_screen_point offset)
 	position = m_bitmaps->find("cancel_location")->get_rect().top_left() + offset;
 	m_cancel_button = new t_button(g_large_button.get(), position, parent, k_text_cancel_button);
 	m_cancel_button->set_click_handler(bound_handler(*this, &t_dialog_file::cancel_click));
-	m_cancel_button->add_hotkey(t_key_event(k_key_escape, 0));
+	m_cancel_button->add_hotkey(t_key_event(k_key_escape));
 	set_help(m_cancel_button, help, "cancel");
 
 	std::string            name;
@@ -119,12 +119,10 @@ void t_dialog_file::create_buttons(t_window* parent, t_screen_point offset)
 		file_button.button = new t_toggle_button(position, parent, true);
 
 		window = new t_window(name_rect, k_invisible, file_button.button);
-		file_button.name = new t_text_window(get_font(name_rect.height()), name_rect, window, "", t_pixel_24(0, 0, 0),
-		                                     false, false);
+		file_button.name = new t_text_window(get_font(name_rect.height()), name_rect, window, "", t_pixel_24(0, 0, 0));
 		file_button.name->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 		set_help(file_button.name, menu_help, "load_game");
-		file_button.time = new t_text_window(get_font(time_rect.height()), time_rect, window, "", t_pixel_24(0, 0, 0),
-		                                     false, false);
+		file_button.time = new t_text_window(get_font(time_rect.height()), time_rect, window, "", t_pixel_24(0, 0, 0));
 		file_button.time->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 		file_button.time->set_justification(k_justify_center);
 		window->set_size_from_children();
@@ -133,12 +131,12 @@ void t_dialog_file::create_buttons(t_window* parent, t_screen_point offset)
 		window = new t_window(name_rect, k_invisible, file_button.button);
 		blend_window = new t_blend_window(t_pixel_24(0, 0, 200), 8, name_rect, window);
 		file_button.selected_name = new t_text_window(get_font(name_rect.height()), name_rect - name_rect.top_left(),
-		                                              blend_window, "", t_pixel_24(255, 255, 255), false, false);
+		                                              blend_window, "", t_pixel_24(255, 255, 255));
 		file_button.selected_name->set_drop_shadow(true, t_pixel_24(0, 0, 0));
 		set_help(file_button.selected_name, menu_help, "load_game");
 		blend_window = new t_blend_window(t_pixel_24(0, 0, 200), 8, time_rect, window);
 		file_button.selected_time = new t_text_window(get_font(time_rect.height()), time_rect - time_rect.top_left(),
-		                                              blend_window, "", t_pixel_24(255, 255, 255), false, false);
+		                                              blend_window, "", t_pixel_24(255, 255, 255));
 		file_button.selected_time->set_drop_shadow(true, t_pixel_24(0, 0, 0));
 		file_button.selected_time->set_justification(k_justify_center);
 		window->set_size_from_children();
@@ -157,7 +155,7 @@ void t_dialog_file::create_buttons(t_window* parent, t_screen_point offset)
 void t_dialog_file::cancel_click(t_button* button)
 {
 	m_modal_result = 0;
-	close(true);
+	close();
 }
 
 VA(0x006b0ca0, 0x454)
@@ -178,7 +176,8 @@ void t_dialog_file::file_scroll(t_scrollbar* scrollbar, int position)
 		std::string         time_text;
 
 		name = data.name;
-		// Retail bug: this takes the lowest 8 bits of the number as a letter. The text is replaced below in any case.
+		// Retail bug: this takes the lowest 8 bits of the number as a letter. The text is
+		// replaced below in any case.
 		time_text = data.time;
 		if (data.is_directory)
 		{
@@ -348,7 +347,7 @@ static char const k_signature[] = "H4_SAVE_GAME";
 
 // The difficulty before version 29 and the byte before version 51 are read and replaced at once.
 //
-// Evidence: the debug build of October 2002 stores both values; there the constant follows only for the difficulty.
+// Evidence: the debug build stores both values; there the constant follows only for the difficulty.
 VA(0x006b1b90, 0x861)
 bool read(std::streambuf& stream, t_saved_game_header& header, t_progress_handler* handler)
 {

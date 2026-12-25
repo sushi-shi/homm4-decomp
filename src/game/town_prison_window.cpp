@@ -9,6 +9,7 @@
 #include "button.h"
 #include "button_cache.h"
 #include "creature_rings.h"
+#include "elements_of.h"
 #include "external_string.h"
 #include "font.h"
 #include "format_string.h"
@@ -42,7 +43,7 @@ namespace
 DATA(0x00a85e3c)
 static char const* k_ring_names[] = { "vertical_top", "vertical_middle", "vertical_bottom" };
 
-int const k_ring_count = sizeof(k_ring_names) / sizeof(k_ring_names[0]);
+int const k_ring_count = ELEMENTS_OF(k_ring_names);
 
 VA(0x008a68c0, 0x1337)
 t_town_prison_window::t_town_prison_window(t_town* town, t_adventure_frame* frame, t_window* parent)
@@ -55,37 +56,37 @@ t_town_prison_window::t_town_prison_window(t_town* town, t_adventure_frame* fram
 	if (m_prisoners.size() == 0)
 	{
 		ok_dialog(k_text_no_prisoners, false, "", true);
-		close(true);
+		close();
 		return;
 	}
 	m_frame = frame;
-	m_bitmaps = k_prison_bitmaps.get(0);
-	m_banners = g_banners_38.get(0);
+	m_bitmaps = k_prison_bitmaps.get();
+	m_banners = g_banners_38.get();
 
 	t_bitmap_layer*        layer = m_bitmaps->find("background");
-	t_bitmap_layer_window* background = new t_bitmap_layer_window(layer, origin, this, true);
+	t_bitmap_layer_window* background = new t_bitmap_layer_window(layer, origin, this);
 
 	rect = m_bitmaps->find("hero_portrait")->get_rect();
-	m_portrait = new t_bitmap_layer_window(t_cached_ptr<t_bitmap_layer>(), rect.top_left(), this, true);
+	m_portrait = new t_bitmap_layer_window(t_cached_ptr<t_bitmap_layer>(), rect.top_left(), this);
 	rect = m_bitmaps->find("hero_flag")->get_rect();
-	m_flag = new t_bitmap_layer_window(t_cached_ptr<t_bitmap_layer>(), rect.top_left(), this, true);
+	m_flag = new t_bitmap_layer_window(t_cached_ptr<t_bitmap_layer>(), rect.top_left(), this);
 	rect = m_banners->find(k_player_color_keyword[0])->get_rect();
-	m_banner = new t_bitmap_layer_window(t_cached_ptr<t_bitmap_layer>(), rect.top_left(), m_flag, true);
+	m_banner = new t_bitmap_layer_window(t_cached_ptr<t_bitmap_layer>(), rect.top_left(), m_flag);
 	rect = m_bitmaps->find("hero_name")->get_rect();
-	m_name = new t_text_window(get_font(rect.height()), rect, this, "", t_pixel_24(0, 0, 0), false, false);
-	m_name->set_center_horizontal(true);
+	m_name = new t_text_window(get_font(rect.height()), rect, this, "", t_pixel_24(0, 0, 0));
+	m_name->set_center_horizontal();
 	rect = m_bitmaps->find("hero_class")->get_rect();
-	m_class = new t_text_window(get_font(rect.height()), rect, this, "", t_pixel_24(0, 0, 0), false, false);
-	m_class->set_center_horizontal(true);
+	m_class = new t_text_window(get_font(rect.height()), rect, this, "", t_pixel_24(0, 0, 0));
+	m_class->set_center_horizontal();
 	rect = m_bitmaps->find("hero_level")->get_rect();
-	m_level = new t_text_window(get_font(rect.height()), rect, this, "", t_pixel_24(0, 0, 0), false, false);
-	m_level->set_center_horizontal(true);
+	m_level = new t_text_window(get_font(rect.height()), rect, this, "", t_pixel_24(0, 0, 0));
+	m_level->set_center_horizontal();
 	rect = m_bitmaps->find("title")->get_rect();
 
 	t_text_window* title =
-		new t_text_window(get_font(rect.height()), rect, this, k_text_title, t_pixel_24(0, 0, 0), false, false);
+		new t_text_window(get_font(rect.height()), rect, this, k_text_title, t_pixel_24(0, 0, 0));
 
-	title->set_center_horizontal(true);
+	title->set_center_horizontal();
 
 	int frame_count = m_prisoners.size();
 
@@ -111,11 +112,11 @@ t_town_prison_window::t_town_prison_window(t_town* town, t_adventure_frame* fram
 
 	rect = m_bitmaps->find("Close_Button")->get_rect();
 
-	t_button* button = new t_button(g_ok_button.get(0), rect.top_left(), background, "");
+	t_button* button = new t_button(g_ok_button.get(), rect.top_left(), background, "");
 
 	button->set_click_handler(bound_handler(*this, &t_town_prison_window::close_click));
 	set_help(button, help, "ok");
-	button->add_hotkey(t_key_event(k_key_enter, 0));
+	button->add_hotkey(t_key_event(k_key_enter));
 
 	t_screen_rect parent_rect = get_parent()->get_client_rect();
 
@@ -127,7 +128,7 @@ t_town_prison_window::t_town_prison_window(t_town* town, t_adventure_frame* fram
 VA(0x008a7df0, 0x77a)
 void t_town_prison_window::create_frames(t_screen_point const& point, int count, t_window* parent)
 {
-	t_cached_ptr<t_bitmap_group> ring_bitmaps = g_creature_rings.get(0);
+	t_cached_ptr<t_bitmap_group> ring_bitmaps = g_creature_rings.get();
 	t_screen_point               position;
 	t_screen_point               button_position;
 	std::string                  name;
@@ -166,19 +167,19 @@ void t_town_prison_window::create_frames(t_screen_point const& point, int count,
 		button_position = position + portrait_rect.top_left() + offset;
 
 		button = new t_button(button_position, this);
-		portrait = new t_bitmap_layer_window(t_cached_ptr<t_bitmap_layer>(), t_screen_point(0, 0), button, true);
+		portrait = new t_bitmap_layer_window(t_cached_ptr<t_bitmap_layer>(), t_screen_point(0, 0), button);
 		button->set_released_image(portrait);
 		button->set_click_handler(add_2nd_argument(bound_handler(*this, &t_town_prison_window::portrait_clicked), i));
 		button->enable(true);
 		button->update_size();
 		m_portraits.push_back(portrait);
 
-		frame = new t_bitmap_layer_window(rings[ring], position + offset, this, true);
+		frame = new t_bitmap_layer_window(rings[ring], position + offset, this);
 		m_rings.push_back(frame);
 
 		t_bitmap_layer* highlight = highlights[ring];
 
-		frame = new t_bitmap_layer_window(highlight, position + offset, this, true);
+		frame = new t_bitmap_layer_window(highlight, position + offset, this);
 		m_highlights.push_back(frame);
 		position.y += highlight->get_height();
 	}
@@ -197,7 +198,7 @@ void t_town_prison_window::create_frames(t_screen_point const& point, int count,
 		t_player_color  color = player.get_color();
 		t_bitmap_layer* layer = m_banners->find(k_player_color_keyword[color]);
 
-		new t_bitmap_layer_window(layer, t_screen_point(0, 0), window, true);
+		new t_bitmap_layer_window(layer, t_screen_point(0, 0), window);
 		m_flags.push_back(window);
 	}
 }
@@ -218,7 +219,7 @@ void t_town_prison_window::update_frames(int first_prisoner)
 		t_hero* hero = m_prisoners[prisoner].hero;
 
 		m_portraits[i]->set_bitmap(hero->get_portrait(k_small_portrait_size, false), false);
-		m_portraits[i]->set_help_balloon_text(hero->get_name(false, -1));
+		m_portraits[i]->set_help_balloon_text(hero->get_name(false));
 
 		std::string name = format_string("hero_%i_flag", i + 1);
 
@@ -246,7 +247,7 @@ void t_town_prison_window::set_highlight(int frame)
 	t_hero* hero = m_prisoners[m_selected_prisoner].hero;
 
 	m_portrait->set_bitmap(hero->get_portrait(k_large_portrait_size, false), false);
-	m_name->set_text(hero->get_name(false, -1));
+	m_name->set_text(hero->get_name(false));
 	m_class->set_text(hero->get_class_name());
 	m_class->set_right_click_text(hero->get_class_description());
 	m_level->set_text(replace_keywords(k_text_class_level, "%level", format_string("%i", hero->get_level())));
@@ -261,7 +262,7 @@ void t_town_prison_window::set_highlight(int frame)
 
 void t_town_prison_window::close_click(t_button* button)
 {
-	close(true);
+	close();
 }
 
 // Folded with t_scenario_info_window::close_dialog.

@@ -107,6 +107,7 @@ t_abstract_script_boolean_expression const& t_quest_origin_site::get_completion_
 	return *m_completion_condition;
 }
 
+// Dead in retail (never called).
 t_abstract_script_action const& t_quest_origin_site::get_triggered_script() const
 {
 	assert(m_triggered_script.get() != 0);
@@ -348,8 +349,8 @@ void t_quest_origin_site::on_initial_visit(t_army* army, t_level_map_point_2d po
 		t_sound_cache music = get_music_playing();
 
 		stop_music();
-		get_dialog_sound(k_dialog_sound_quest)->play(get_sound_volume(), false, false);
-		ok_dialog(text, false, "", false);
+		get_dialog_sound(k_dialog_sound_quest)->play(get_sound_volume());
+		ok_dialog(text, false);
 		play_music(music);
 	}
 	set_visited(army->get_owner()->get_color(), true);
@@ -385,8 +386,8 @@ void t_quest_origin_site::on_revisited(t_army* army, t_level_map_point_2d point,
 		t_sound_cache music = get_music_playing();
 
 		stop_music();
-		get_dialog_sound(k_dialog_sound_quest)->play(get_sound_volume(), false, false);
-		ok_dialog(text, false, "", false);
+		get_dialog_sound(k_dialog_sound_quest)->play(get_sound_volume());
+		ok_dialog(text, false);
 		play_music(music);
 	}
 }
@@ -577,7 +578,7 @@ void t_quest_site::on_complete(t_army* army, t_level_map_point_2d point, t_direc
 
 	if (!text.empty() && !army->get_owner()->is_computer())
 	{
-		if (!yes_no_dialog(text, false))
+		if (!yes_no_dialog(text))
 			return;
 	}
 	get_completion_script().execute(
@@ -678,5 +679,5 @@ VA(0x007efcf0, 0x111)
 void t_seers_hut::on_completed(t_army* army, t_level_map_point_2d point, t_direction direction, t_adventure_frame* frame)
 {
 	if (!m_completed_text.empty() && !army->get_owner()->is_computer())
-		ok_dialog(m_completed_text, false, "", false);
+		ok_dialog(m_completed_text, false);
 }

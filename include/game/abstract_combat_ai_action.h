@@ -1,6 +1,8 @@
-// Something that a creature of the computer player can do in its turn, with a weight that tells how good it is.
+// Something that a creature of the computer player can do in its turn, with a weight
+// that tells how good it is.
 //
-// Evidence: the names of the functions; the members are those that get_weight (0x005E07D0) and the constructor (0x005E0790) use.
+// Evidence: the names of the functions; the members are those that get_weight (0x005e07d0) and the
+// constructor (0x005e0790) use.
 #ifndef ABSTRACT_COMBAT_AI_ACTION_H
 #define ABSTRACT_COMBAT_AI_ACTION_H
 

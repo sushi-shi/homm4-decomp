@@ -1,5 +1,5 @@
-// A pointer that shares its object with other pointers. The object needs no counter: the pointers to it form a
-// ring, and the one that is left alone in it deletes the object.
+// A pointer that shares its object with other pointers. The object needs no counter: the pointers
+// to it form a ring, and the one that is left alone in it deletes the object.
 #ifndef SHARED_PTR_H
 #define SHARED_PTR_H
 

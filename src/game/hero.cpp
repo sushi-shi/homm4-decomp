@@ -29,6 +29,7 @@
 #include "creature_traits.h"
 #include "default_artifacts.h"
 #include "default_heroes.h"
+#include "elements_of.h"
 #include "enum_operators.h"
 #include "external_string.h"
 #include "get_artifact_damage_modifier.h"
@@ -97,7 +98,7 @@ extern int const k_leadership_luck_bonus[k_skill_mastery_count + 1] = {0, 1, 2, 
 DATA(0x00989000)
 static t_skill_type const k_spell_point_skills[] = {k_skill_healing, k_skill_enchantment, k_skill_black,
                                                     k_skill_conjuration, k_skill_herbalism};
-static int const          k_spell_point_skill_count = sizeof(k_spell_point_skills) / sizeof(k_spell_point_skills[0]);
+static int const          k_spell_point_skill_count = ELEMENTS_OF(k_spell_point_skills);
 
 // The skills that make the spells of an alignment stronger.
 DATA(0x00989014)
@@ -245,8 +246,8 @@ t_level_up_listener::t_level_up_listener(t_window* parent, t_adventure_frame* fr
 	: m_has_failed(false), m_player_id(player_id), m_timer_suspender(frame->get_turn_duration_timer())
 {
 	m_dialog = new t_basic_dialog(parent);
-	m_dialog->set_text(k_waiting_for_remote_player, k_justify_center);
-	m_dialog->open(false);
+	m_dialog->set_text(k_waiting_for_remote_player);
+	m_dialog->open();
 	get_network_manager()->add_message_processor(this);
 }
 
@@ -255,7 +256,7 @@ t_level_up_listener::~t_level_up_listener()
 {
 	get_network_manager()->remove_message_processor(this);
 	if (m_dialog->is_open())
-		m_dialog->close(true);
+		m_dialog->close();
 }
 
 VA(0x00728160, 0x14a)
@@ -267,13 +268,13 @@ bool t_level_up_listener::process_message(t_counted_ptr<t_network_message> messa
 		if (get<unsigned long>(*message) == m_player_id)
 		{
 			m_has_failed = true;
-			m_dialog->close(true);
+			m_dialog->close();
 		}
 		return false;
 	case k_message_skill_chosen:
 		if (!::read(*message, m_skill))
 			m_has_failed = true;
-		m_dialog->close(true);
+		m_dialog->close();
 		return true;
 	}
 	return false;
@@ -464,7 +465,7 @@ std::vector<t_skill> t_hero::get_upgradable_skills() const
 	{
 		skill.mastery = m_skills[skill.type];
 
-		t_skill_type primary_skill = get_primary_skill(skill.type);
+		t_skill_type primary_skill = get_primary_skill(skill.type); // Dead in retail (never read)
 
 		if (skill.mastery < k_mastery_basic || skill.mastery >= k_mastery_grandmaster)
 			continue;
@@ -753,10 +754,11 @@ void t_hero::add_primary_skill(std::vector<t_skill>& choices, t_adventure_map co
 	}
 }
 
-// Offers one more level of a skill that the hero can learn at once: one of a primary skill that has none among the
-// choices yet, and at first one of the class. False if there is none.
+// Offers one more level of a skill that the hero can learn at once: one of a primary skill that has
+// none among the choices yet, and at first one of the class. False if there is none.
 //
-// Retail bug: a primary skill is drawn, but then its number is not used, and the skill comes from all of them.
+// Retail bug: a primary skill is drawn, but then its number is not used, and the
+// skill comes from all of them.
 VA(0x0072b010, 0x44b)
 static bool increase_existing_skills(t_hero const& hero, std::vector<t_skill>& choices, t_adventure_map const& map,
                                      bool* chosen)
@@ -834,7 +836,8 @@ static bool increase_existing_skills(t_hero const& hero, std::vector<t_skill>& c
 	return true;
 }
 
-// Three skills if there are as many: levels of the skills that the hero has, or a new primary skill.
+// Three skills if there are as many: levels of the skills that the hero has, or
+// a new primary skill.
 VA(0x0072aa10, 0x5fc)
 std::vector<t_skill> t_hero::get_skill_choices(t_adventure_map const& map)
 {
@@ -864,7 +867,8 @@ std::vector<t_skill> t_hero::get_skill_choices(t_adventure_map const& map)
 			skill.mastery = t_skill_mastery(get_skill(k_skill_toughness) + 1);
 			chosen[skill.type] = true;
 			choices.push_back(skill);
-			// Retail bug: the type stands where the mastery is meant, so toughness never counts as a new skill here.
+			// Retail bug: the type stands where the mastery is meant, so toughness never
+			// counts as a new skill here.
 			if (skill.type == k_mastery_basic)
 				has_new_skill = true;
 		}
@@ -1047,11 +1051,11 @@ void show_max_level_reached(t_hero const& hero, t_window* window)
 
 	std::string text = replace_keywords(k_max_level_reached, &hero);
 
-	dialog->set_text(text, k_justify_center);
+	dialog->set_text(text);
 	dialog->add_ok_button();
 	dialog->set_title(k_max_level_reached_title);
-	dialog->open(false);
-	dialog->run_modal(false);
+	dialog->open();
+	dialog->run_modal();
 }
 
 VA(0x0072bbc0, 0xb4)
@@ -1075,8 +1079,9 @@ void t_hero::check_level(t_adventure_map const& map, t_adventure_frame* frame, t
 	check_level(map, frame, frame, player);
 }
 
-// Chooses when nobody can be asked: for the computer, for the levels that a map gives any hero, and for a player who does not
-// answer. Combat (toughness here) and Magic Resistance come first as the hero grows; anything else is left to chance.
+// Chooses when nobody can be asked: for the computer, for the levels that a map gives any hero, and
+// for a player who does not answer. Combat (toughness here) and Magic Resistance come first as the
+// hero grows; anything else is left to chance.
 static inline t_skill ai_choose_skill(t_hero const& hero, std::vector<t_skill> const& choices)
 {
 	int i;
@@ -1120,7 +1125,7 @@ void t_hero::check_level(t_adventure_map const& map, t_window* window, t_adventu
 				t_counted_ptr<t_skill_choice_dialog> dialog;
 
 				dialog = new t_skill_choice_dialog(*this, window, map);
-				dialog->run_modal(false);
+				dialog->run_modal();
 				skill = dialog->get_choice();
 			}
 			else
@@ -1131,14 +1136,14 @@ void t_hero::check_level(t_adventure_map const& map, t_window* window, t_adventu
 					t_counted_ptr<t_network_message> message = new t_network_message(k_message_choose_skill);
 
 					if (!write(*message)
-					    || !get_network_manager()->send(player->get_network_id(), message, false, true))
+					    || !get_network_manager()->send(player->get_network_id(), message))
 						choose = true;
 					else
 					{
 						t_basic_dialog* dialog = listener.get_dialog();
 
 						if (dialog->is_open())
-							dialog->run_modal(false);
+							dialog->run_modal();
 						if (listener.has_failed())
 							choose = true;
 						else
@@ -1186,7 +1191,7 @@ void t_hero::check_level(t_adventure_map const& map, t_window* window, t_adventu
 					t_counted_ptr<t_network_message> message = new t_network_message(k_message_max_level_reached);
 
 					if (write(*message))
-						get_network_manager()->send(player->get_network_id(), message, false, true);
+						get_network_manager()->send(player->get_network_id(), message);
 				}
 				catch (...)
 				{
@@ -1290,7 +1295,8 @@ static t_external_string const k_him("him.hero");
 DATA(0x00abada8)
 static t_external_string const k_accusative_her("her.accusative.hero");
 
-// Retail bug: it answers with the possessive form, and k_accusative_her is never used. In English both are "her".
+// Retail bug: it answers with the possessive form, and k_accusative_her is never used.
+// In English both are "her".
 VA(0x0072d210, 0x155)
 std::string t_hero::get_accusative_pronoun() const
 {
@@ -1342,7 +1348,8 @@ void t_hero::get_income(int day, t_material_array& result) const
 			if (remainder == 0)
 				continue;
 
-			// The rest comes as one piece on some of the days, and not all materials come on the same day.
+			// The rest comes as one piece on some of the days, and not all
+			// materials come on the same day.
 			int period = k_mining_divisor / remainder;
 			int shifted_day;
 
@@ -1383,7 +1390,7 @@ void t_hero::do_summoning(t_creature_array& army)
 
 	if (number == 0)
 		return;
-	army.add(type, number, -1);
+	army.add(type, number);
 	m_summoning_points -= number * cost;
 }
 
@@ -1788,7 +1795,7 @@ bool t_hero::read_from_map(std::streambuf& stream)
 	    || !read_string16(stream, m_biography) || !read_name_from_map(stream, version)
 	    || !read_skills_from_map(stream, version, skills) || !read_spellbook_from_map(stream, version)
 	    || !read_artifacts_from_map(stream, version)
-	    || version >= 1 && !t_stack_with_backpack::read_from_map(stream)
+	    || (version >= 1 && !t_stack_with_backpack::read_from_map(stream))
 	    || !read_built_in_events_from_map(stream, version) || !read_timed_events_from_map(stream, version)
 	    || !read_triggerable_events_from_map(stream, version) || !read_continuous_events_from_map(stream, version)
 	    || !read_ai_importance_from_map(stream, version))
@@ -1910,7 +1917,7 @@ bool t_hero::read_portrait_id_from_map(std::streambuf& stream)
 		return false;
 	if (m_portrait_id != -1 && !is_hero_portrait_available(m_portrait_id))
 	{
-		ok_dialog(k_map_needs_addition, true);
+		ok_dialog(k_map_needs_addition);
 		throw t_adventure_map::t_read_failure_no_message();
 	}
 	return true;
@@ -1938,8 +1945,8 @@ bool t_hero::read_triggerable_events_from_map(std::streambuf& stream, int versio
 	return read_hero_triggerable_events_from_map(stream, m_triggerable_events);
 }
 
-// Retail bug: whether a timed event could be read is noted but not looked at, so a broken one is taken over as it is;
-// the other events end the reading.
+// Retail bug: whether a timed event could be read is noted but not looked at, so a broken one is
+// taken over as it is; the other events end the reading.
 VA(0x0072fb50, 0xb38)
 bool t_hero::read_events(std::streambuf& stream, int version)
 {
@@ -1973,7 +1980,7 @@ bool t_hero::read_events(std::streambuf& stream, int version)
 	while (count > 0)
 	{
 		t_counted_ptr<t_ownable_timed_event> event = new t_ownable_timed_event;
-		bool                                 succeeded;
+		bool                                 succeeded; // Dead in retail (never read): a failure is not noticed
 
 		if (version < 10)
 			succeeded = read_old_timed_event(stream, script_version, *event);
@@ -2276,7 +2283,7 @@ VA(0x00730f00, 0x329)
 bool t_hero::preplacement(t_adventure_map& map, int pass, t_player* player)
 {
 	if (m_was_named_by_map && pass == 0)
-		map.add_mapped_name(get_name(false, -1), this);
+		map.add_mapped_name(get_name(false), this);
 	if (m_portrait_id >= 0)
 	{
 		if (pass == 0)
@@ -2528,7 +2535,8 @@ int t_hero::get_stoning_chance() const
 
 typedef std::map<int, std::vector<t_artifact_type> > t_artifact_set_map;
 
-// Adds the artifact to those that the hero wears of its sets. The visitor gets the effects of a set as soon as it is complete.
+// Adds the artifact to those that the hero wears of its sets. The visitor gets the effects of a set
+// as soon as it is complete.
 static bool accept_combined_effects(t_artifact_set_map& sets, t_artifact const& artifact, t_artifact_effect_visitor& visitor)
 {
 	int count = artifact.get_effects().size();
@@ -2808,7 +2816,7 @@ VA(0x00732aa0, 0x271)
 void t_hero::read_postplacement(t_adventure_map& map)
 {
 	if (m_was_named_by_map)
-		map.add_mapped_name(get_name(false, -1), this);
+		map.add_mapped_name(get_name(false), this);
 	assert(!(m_nobility_town_location == k_nobility_town_position_not_in_use));
 	if (m_nobility_town_id != 0)
 	{

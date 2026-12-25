@@ -2,7 +2,7 @@
 
 #include "mp3_stream.h"
 
-#include <mss.h>
+#include <Mss.h>
 
 #include "va.h"
 
@@ -37,26 +37,27 @@ namespace
 
 	DATA(0x00a73ee8)
 	RIB_INTERFACE_ENTRY ASICODEC[] = {
-		{ RIB_FUNCTION, "ASI_error", &ASI_error, RIB_NONE },
+		FN(ASI_error),
 	};
 
 	DATA(0x00a73ef8)
 	RIB_INTERFACE_ENTRY miles_function_table[] = {
-		{ RIB_FUNCTION, "ASI_stream_attribute", &ASI_stream_attribute, RIB_NONE },
-		{ RIB_FUNCTION, "ASI_stream_open", &ASI_stream_open, RIB_NONE },
-		{ RIB_FUNCTION, "ASI_stream_seek", &ASI_stream_seek, RIB_NONE },
-		{ RIB_FUNCTION, "ASI_stream_close", &ASI_stream_close, RIB_NONE },
-		{ RIB_FUNCTION, "ASI_stream_process", &ASI_stream_process, RIB_NONE },
-		{ RIB_FUNCTION, "ASI_stream_set_preference", &ASI_stream_set_preference, RIB_NONE },
-		{ RIB_PREFERENCE, "Raw source sample rate", &request_rate_function, RIB_NONE },
-		{ RIB_PREFERENCE, "Raw source sample width", &request_sample_bits_function, RIB_NONE },
-		{ RIB_PREFERENCE, "Raw source channels", &request_channels_function, RIB_NONE },
-		{ RIB_PREFERENCE, "Layer", &request_layer_function, RIB_NONE },
+		FN(ASI_stream_attribute),
+		FN(ASI_stream_open),
+		FN(ASI_stream_seek),
+		FN(ASI_stream_close),
+		FN(ASI_stream_process),
+		FN(ASI_stream_set_preference),
+		PR("Raw source sample rate", request_rate_function),
+		PR("Raw source sample width", request_sample_bits_function),
+		PR("Raw source channels", request_channels_function),
+		PR("Layer", request_layer_function),
 	};
 }
 
-// Evidence: these two were written with `= false`, since they lie behind the function pointers. In front of them, at
-// 0x00ac0060, lies one more byte that nothing in the executable refers to. The debug build of 2002 has no other variable here.
+// Evidence: these two were written with `= false`, since they lie behind the function pointers. In
+// front of them, at 0x00ac0060, lies one more byte that nothing in the executable refers to. The
+// debug build has no other variable here.
 
 DATA(0x00ac0061)
 bool t_mp3_stream::g_ASI_is_intitalized = false;

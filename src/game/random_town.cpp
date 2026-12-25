@@ -7,7 +7,6 @@
 #include "object_registration.h"
 #include "player.h"
 #include "random.h"
-#include "spell_set.h"
 #include "streambuf_operators.h"
 #include "tile_size.h"
 #include "town.h"

@@ -1,7 +1,8 @@
-// The window that shows the spells a hero or a creature knows and those of its artifacts, and that casts one of them.
+// The window that shows the spells a hero or a creature knows and those of its artifacts,
+// and that casts one of them.
 //
-// Evidence: the names of the functions and their order are those of the debug build of 2002, the names of the members are
-// guesses.
+// Evidence: the names of the functions and their order are those of the debug build, the names of
+// the members are guesses.
 #ifndef SPELLBOOK_WINDOW_H
 #define SPELLBOOK_WINDOW_H
 
@@ -33,7 +34,8 @@ class t_spell_icon_window;
 class t_spellbook_detail_window;
 class t_text_window;
 
-// A spell of the book. An artifact pays for its spells itself: a potion with itself, the others with spell points.
+// A spell of the book. An artifact pays for its spells itself: a potion with itself, the
+// others with spell points.
 struct t_spellbook_window_data
 {
 	t_spellbook_window_data(t_spell new_spell = k_spell_none);
@@ -193,7 +195,7 @@ protected:
 	t_counted_ptr<t_button>           m_up_button;
 	t_spellbook_window_data           m_spell;
 	t_text_window*                    m_flavor_text;
-	int                               m_unknown_124; // Dead in retail (never used): neither 2002 nor Complete names it
+	int                               m_unknown_124; // Dead in retail (never used): neither the debug build nor Complete names it
 	t_spell_icon_window*              m_spell_icon;
 	t_bitmap_layer_window*            m_frame;
 	t_text_window*                    m_name;

@@ -1,8 +1,8 @@
-// The shops of the adventure map that sell artifacts to the heroes: the blacksmith, and the conservatories, which sell
-// parchments with spells.
+// The shops of the adventure map that sell artifacts to the heroes: the blacksmith, and the
+// conservatories, which sell parchments with spells.
 //
-// Evidence: the debug map has t_adv_blacksmith alone; Complete split it in two. The names of the base class and of the
-// conservatories come from the notes of config/symbols and are ours.
+// Evidence: the debug map has t_adv_blacksmith alone; Complete split it in two. The names of the
+// base class and of the conservatories come from the notes of config/symbols and are ours.
 #ifndef ADV_BLACKSMITH_H
 #define ADV_BLACKSMITH_H
 

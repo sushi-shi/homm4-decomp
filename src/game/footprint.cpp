@@ -49,7 +49,8 @@ int t_footprint::get_vertex_height(t_map_point_2d const& point) const
 	return 0;
 }
 
-// Evidence: this and is_right_edge_blocked were folded with t_creature_stack::set_spell at 0x00652640.
+// Evidence: this and is_right_edge_blocked were folded with
+// t_creature_stack::set_spell at 0x00652640.
 bool t_footprint::is_left_edge_blocked(t_map_point_2d const& point, bool on_ground) const
 {
 	return false;

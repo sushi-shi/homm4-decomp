@@ -221,11 +221,11 @@ t_bitmap_layer* t_bitmap_layer_16::adjust_saturation(int saturation) const
 	return result;
 }
 
-// The part of the layer that the lines cover. Transparent pixels at both ends of a line are left out, and so are the
-// lines above the first pixel.
+// The part of the layer that the lines cover. Transparent pixels at both ends of a line are left
+// out, and so are the lines above the first pixel.
 //
-// Evidence: the debug build has room for one more variable that is set to 0 in front of row_count: here and in the copy of the
-// paletted layer it is `i`, which the loops below set again.
+// Evidence: the debug build has room for one more variable that is set to 0 in front of row_count:
+// here and in the copy of the paletted layer it is `i`, which the loops below set again.
 VA(0x005910d0, 0x84b)
 t_bitmap_layer* t_bitmap_layer_16::copy(t_screen_point const& origin, std::vector<t_bitmap_line> const& lines) const
 {
@@ -431,7 +431,7 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 	rect = dest_rect - dest_offset - layer_rect.top_left();
 
 	int                 height = dest_rect.height();
-	int                 pitch = dest.get_pitch();
+	int                 pitch = dest.get_pitch(); // Dead in retail (never read)
 	unsigned short*     dest_row = dest.advance_line(dest.get_data_ptr(), dest_rect.top) + dest_rect.left;
 	t_bitmap_row const* row = rows + rect.top;
 
@@ -477,7 +477,7 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 	rect = dest_rect - dest_offset - layer_rect.top_left();
 
 	int                 height = dest_rect.height();
-	int                 pitch = dest.get_pitch();
+	int                 pitch = dest.get_pitch(); // Dead in retail (never read)
 	unsigned short*     dest_row = dest.advance_line(dest.get_data_ptr(), dest_rect.top) + dest_rect.left;
 	t_bitmap_row const* row = rows + rect.top;
 
@@ -598,7 +598,7 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 	rect = dest_rect - dest_offset - layer_rect.top_left();
 
 	int                 height = dest_rect.height();
-	int                 pitch = dest.get_pitch();
+	int                 pitch = dest.get_pitch(); // Dead in retail (never read)
 	unsigned short*     dest_row = dest.advance_line(dest.get_data_ptr(), dest_rect.top) + dest_rect.left;
 	t_bitmap_row const* row = rows + rect.top;
 
@@ -647,7 +647,7 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 	rect = dest_rect - dest_offset - layer_rect.top_left();
 
 	int                 height = dest_rect.height();
-	int                 pitch = dest.get_pitch();
+	int                 pitch = dest.get_pitch(); // Dead in retail (never read)
 	unsigned short*     dest_row = dest.advance_line(dest.get_data_ptr(), dest_rect.top) + dest_rect.left;
 	t_bitmap_row const* row = rows + rect.top;
 
@@ -1013,7 +1013,7 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 	rect = dest_rect - dest_offset - layer_rect.top_left();
 
 	int                 height = dest_rect.height();
-	int                 pitch = dest.get_pitch();
+	int                 pitch = dest.get_pitch(); // Dead in retail (never read)
 	unsigned short*     dest_row = dest.advance_line(dest.get_data_ptr(), dest_rect.top) + dest_rect.left;
 	t_bitmap_row const* row = rows + rect.top;
 
@@ -1058,7 +1058,7 @@ static void draw_transparent(t_screen_rect rect, t_abstract_bitmap<unsigned shor
 	rect = dest_rect - dest_offset - layer_rect.top_left();
 
 	int                 height = dest_rect.height();
-	int                 pitch = dest.get_pitch();
+	int                 pitch = dest.get_pitch(); // Dead in retail (never read)
 	unsigned short*     dest_row = dest.advance_line(dest.get_data_ptr(), dest_rect.top) + dest_rect.left;
 	t_bitmap_row const* row = rows + rect.top;
 
@@ -1110,7 +1110,7 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 	rect = dest_rect - dest_offset - layer_rect.top_left();
 
 	int                 height = dest_rect.height();
-	int                 pitch = dest.get_pitch();
+	int                 pitch = dest.get_pitch(); // Dead in retail (never read)
 	unsigned short*     dest_row = dest.advance_line(dest.get_data_ptr(), dest_rect.top) + dest_rect.left;
 	t_bitmap_row const* row = rows + rect.top;
 
@@ -1322,7 +1322,7 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 	rect = dest_rect - dest_offset - layer_rect.top_left();
 
 	int                 height = dest_rect.height();
-	int                 pitch = dest.get_pitch();
+	int                 pitch = dest.get_pitch(); // Dead in retail (never read)
 	unsigned short*     dest_row = dest.advance_line(dest.get_data_ptr(), dest_rect.top) + dest_rect.left;
 	t_bitmap_row const* row = rows + rect.top;
 
@@ -1370,7 +1370,7 @@ static void draw_transparent(t_screen_rect rect, t_abstract_bitmap<unsigned shor
 	rect = dest_rect - dest_offset - layer_rect.top_left();
 
 	int                 height = dest_rect.height();
-	int                 pitch = dest.get_pitch();
+	int                 pitch = dest.get_pitch(); // Dead in retail (never read)
 	unsigned short*     dest_row = dest.advance_line(dest.get_data_ptr(), dest_rect.top) + dest_rect.left;
 	t_bitmap_row const* row = rows + rect.top;
 
@@ -1422,7 +1422,7 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 	rect = dest_rect - dest_offset - layer_rect.top_left();
 
 	int                 height = dest_rect.height();
-	int                 pitch = dest.get_pitch();
+	int                 pitch = dest.get_pitch(); // Dead in retail (never read)
 	unsigned short*     dest_row = dest.advance_line(dest.get_data_ptr(), dest_rect.top) + dest_rect.left;
 	t_bitmap_row const* row = rows + rect.top;
 
@@ -1769,7 +1769,8 @@ namespace
 		int m_opacity;
 	};
 
-	// Each draws the pixels of a part of a line; the offset is the one of the first pixel in the layer.
+	// Each draws the pixels of a part of a line; the offset is the one of the
+	// first pixel in the layer.
 	template <class t_source>
 	class t_simple_draw
 	{
@@ -1873,7 +1874,7 @@ void draw_layer(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_s
 	rect = dest_rect - dest_offset - layer_rect.top_left();
 
 	int                 height = dest_rect.height();
-	int                 pitch = dest.get_pitch();
+	int                 pitch = dest.get_pitch(); // Dead in retail (never read)
 	unsigned short*     dest_row = dest.advance_line(dest.get_data_ptr(), dest_rect.top) + dest_rect.left;
 	t_bitmap_row const* row = rows + rect.top;
 

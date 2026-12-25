@@ -444,18 +444,25 @@ double t_combat_ai::would_interfere(t_combat_creature const& creature, t_combat_
 	return get_difference(creature_angle, angle) * 2 <= creature.get_arc_threat();
 }
 
+// Retail bug: nothing sets `remaining` to 0 before it adds up the hit points. It starts as the
+// address of the target, a number in the millions, and next to that the hit points count for
+// nothing. So the weight comes out near 0, and the computer sees hardly any gain in freeing its
+// creatures from an enemy that interferes with them.
+//
+// Evidence: the variable has the place of the parameter `target` in the frame.
 VA(0x005e13f0, 0x140)
 double t_combat_ai::get_zoc_change_weight(int damage, t_combat_creature const& target, bool is_melee, int angle)
 {
 	t_battlefield&                         battlefield = target.get_battlefield();
 	double                                 weight = 0.0;
-	int                                    hits = target.get_total_hits(false, k_spell_none);
+	int                                    hits = target.get_total_hits();
 
-	assert(hits > 0); // Evidence: 2002 has an assert on this number here; the condition is our reading.
+	// Evidence: the debug build has an assert on this number here; the condition is our reading.
+	assert(hits > 0);
 
 	t_combat_creature_list const&          creatures = battlefield.get_data_cache().get_creature_interferes_with_list(target);
 	t_combat_creature_list::const_iterator iter;
-	int                                    remaining; // Retail bug: nothing sets it to 0.
+	int                                    remaining; // not set, see above
 
 	for (iter = creatures.begin(); iter != creatures.end(); iter++)
 	{
@@ -469,7 +476,7 @@ double t_combat_ai::get_zoc_change_weight(int damage, t_combat_creature const& t
 			t_combat_creature const* other_creature = *other;
 
 			if (other_creature != &target)
-				remaining += other_creature->get_total_hits(false, k_spell_none);
+				remaining += other_creature->get_total_hits();
 		}
 
 		int total = remaining + hits;
@@ -582,7 +589,7 @@ bool ai_check_retreat(t_battlefield& battlefield)
 				{
 					t_counted_ptr<t_network_message> message = new t_network_message(k_message_no_retreat);
 
-					get_network_manager()->send(window->get_remote_opponent_player_id(), message, false, true);
+					get_network_manager()->send(window->get_remote_opponent_player_id(), message);
 				}
 			}
 			return result;

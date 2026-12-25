@@ -14,6 +14,7 @@
 #include "conservatory_spell_counts.h"
 #include "default_artifacts.h"
 #include "dialog_blacksmith.h"
+#include "elements_of.h"
 #include "enum_operators.h"
 #include "external_string.h"
 #include "hero_keyword_replacer.h"
@@ -46,7 +47,8 @@ namespace
 
 // By the alignment.
 //
-// Evidence: the table lies in front of those of t_adv_blacksmith::create_items_list, so it stands before that function.
+// Evidence: the table lies in front of those of t_adv_blacksmith::create_items_list, so it
+// stands before that function.
 DATA(0x00a4c7b8)
 static char const* k_conservatory_model_names[] = {
 	"mage_guilds.life", "mage_guilds.order", "mage_guilds.death", "mage_guilds.chaos", "mage_guilds.nature",
@@ -71,8 +73,8 @@ void t_adv_blacksmith_base::activate_trigger(t_army* army, t_adv_map_point const
 	t_sound_cache music = get_music_playing();
 
 	stop_music();
-	get_dialog_sound(k_dialog_sound_marketplace)->play(get_sound_volume(), false, false);
-	dialog->run_modal(false);
+	get_dialog_sound(k_dialog_sound_marketplace)->play(get_sound_volume());
+	dialog->run_modal();
 	play_music(music);
 	frame->update_funds();
 }
@@ -173,10 +175,12 @@ void t_adv_blacksmith_base::visit(t_hero* hero)
 {
 }
 
-// Dead in retail (never called): the numbers of the artifacts, ordered by what they are worth to a hero of the army.
+// Dead in retail (never called): the numbers of the artifacts, ordered by what they are
+// worth to a hero of the army.
 //
-// Evidence: 2002 has the function with these 15 calls, and in the game the destructor of t_artifact_value_query stands
-// behind right_click, though nothing else in this file needs it. The conditions are guessed.
+// Evidence: the debug build has the function with these 15 calls, and in the game the destructor
+// of t_artifact_value_query stands behind right_click, though nothing else in this file needs it.
+// The conditions are guessed.
 void t_adv_blacksmith_base::calculate_purchase_options(std::map<float, int>& options, t_creature_array const& army) const
 {
 	int i;
@@ -239,8 +243,8 @@ void t_adv_blacksmith::create_items_list()
 		k_artifact_mages_staff,
 	};
 	static std::vector<t_artifact_type> const potion_vector = get_potion_vector();
-	static std::vector<t_artifact_type> const item_vector(items, items + sizeof(items) / sizeof(items[0]));
-	static std::vector<t_artifact_type> const weapon_vector(weapons, weapons + sizeof(weapons) / sizeof(weapons[0]));
+	static std::vector<t_artifact_type> const item_vector(items, items + ELEMENTS_OF(items));
+	static std::vector<t_artifact_type> const weapon_vector(weapons, weapons + ELEMENTS_OF(weapons));
 
 	if (m_potions[0].get_icon() != k_artifact_none)
 		return;
@@ -263,7 +267,7 @@ void t_adv_blacksmith::create_items_list()
 		do
 		{
 			choice = random(0, potion_vector.size() - 1);
-		} while (used[choice] || allowed[potion_vector[choice]] == false && count > 0);
+		} while (used[choice] || (allowed[potion_vector[choice]] == false && count > 0));
 		m_potions[i] = get_default_artifact(potion_vector[choice]);
 		used[choice] = true;
 		count--;
@@ -280,7 +284,7 @@ void t_adv_blacksmith::create_items_list()
 		do
 		{
 			choice = random(0, item_vector.size() - 1);
-		} while (used[choice] || allowed[item_vector[choice]] == false && count > 0);
+		} while (used[choice] || (allowed[item_vector[choice]] == false && count > 0));
 		m_items[i] = get_default_artifact(item_vector[choice]);
 		used[choice] = true;
 		count--;
@@ -294,8 +298,9 @@ void t_adv_blacksmith::create_items_list()
 	do
 	{
 		choice = random(0, weapon_vector.size() - 1);
-		// Retail bug: this looks up the item of that number, not the weapon. So a weapon that the map forbids can be on
-		// sale, and if all the items looked up are forbidden and a weapon is not, the loop never ends.
+		// Retail bug: this looks up the item of that number, not the weapon. So a weapon that the
+		// map forbids can be on sale, and if all the items looked up are forbidden and a weapon is
+		// not, the loop never ends.
 	} while (allowed[item_vector[choice]] == false && count > 0);
 	m_weapons[0] = get_default_artifact(weapon_vector[choice]);
 }
@@ -321,7 +326,7 @@ t_adv_conservatory::t_adv_conservatory(std::string const& model_name)
 {
 	if (get_installed_expansion() < 1)
 	{
-		ok_dialog(k_map_needs_addition, true);
+		ok_dialog(k_map_needs_addition);
 		throw t_adventure_map::t_read_failure_no_message();
 	}
 	m_allowed_spells.set();
@@ -434,7 +439,7 @@ t_adv_random_conservatory::t_adv_random_conservatory(std::string const& model_na
 {
 	if (get_installed_expansion() < 2)
 	{
-		ok_dialog(k_map_needs_second_addition, true);
+		ok_dialog(k_map_needs_second_addition);
 		throw t_adventure_map::t_read_failure_no_message();
 	}
 	m_allowed_spells.set();

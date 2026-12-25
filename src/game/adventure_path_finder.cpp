@@ -89,7 +89,7 @@ namespace
 	VA(0x004fda80, 0x477)
 	bool read_path_data(std::streambuf& stream, t_adventure_path_data& data)
 	{
-		unsigned short version = get<unsigned short>(stream);
+		unsigned short version = get<unsigned short>(stream); // nobody looks at the version
 
 		data.direction = t_direction(get<int>(stream));
 		data.enemy_direction = t_direction(get<int>(stream));
@@ -181,7 +181,8 @@ t_adventure_path_finder::t_adventure_path_finder(t_adventure_map& map)
 
 // Whether a hero of the army can call an empty ship of the player.
 //
-// Retail bug: the answer is meant to be kept, but m_boat_checked never becomes true, so it is worked out every time.
+// Retail bug: the answer is meant to be kept, but m_boat_checked never becomes true, so it
+// is worked out every time.
 VA(0x004fe1c0, 0x80)
 bool t_adventure_path_finder::can_summon_boat()
 {
@@ -515,7 +516,8 @@ void t_adventure_path_finder::search_to(t_adv_map_point const* destination, unsi
 	bool is_simple = m_path_type == k_path_search_visible || m_path_type == k_path_search_enemy_attack;
 	bool is_computer_search = m_path_type == k_path_search_destinations; // Dead in retail (never read); which type is a guess.
 	bool at_sea = m_army->is_boat() || m_army->is_aquatic();
-	static t_profile_marker marker("search to", format_string("%s(%d)", __FILE__, 688)); // __LINE__ of the original
+#line 688
+	static t_profile_marker marker("search to", format_string("%s(%d)", __FILE__, __LINE__));
 	t_profile_timer         timer(marker, true);
 
 	initialize();
@@ -537,9 +539,9 @@ void t_adventure_path_finder::search_to(t_adv_map_point const* destination, unsi
 	bool                       blocked[k_direction_count];
 	bool                       valid[k_direction_count];
 	t_player const*            owner = m_army->get_owner();
-	bool                       is_computer = owner != 0 ? owner->is_computer() : false;
+	bool                       is_computer = owner != 0 ? owner->is_computer() : false; // Dead in retail (never read)
 	std::list<t_adv_map_point> beyond_limit;
-	t_adventure_ai const&      ai = m_map->get_ai();
+	t_adventure_ai const&      ai = m_map->get_ai(); // Dead in retail (never read)
 	t_path_step                step;
 	int                        terrain_costs[k_terrain_count];
 
@@ -666,8 +668,8 @@ void t_adventure_path_finder::search_to(t_adv_map_point const* destination, unsi
 	}
 }
 
-// Despite its name: whether the point lies in the area that the army of a computer player patrols, or in the one of a danger
-// search.
+// Despite its name: whether the point lies in the area that the army of a computer player patrols,
+// or in the one of a danger search.
 VA(0x004fff30, 0xfe)
 bool t_adventure_path_finder::validate_danger(t_adventure_path_point const& point)
 {
@@ -763,7 +765,8 @@ bool t_adventure_path_finder::get_path(t_adv_map_point point, t_adventure_path& 
 
 		t_adventure_path_data const& next = m_path_map.get(point, true);
 
-		// Evidence: 2002 compares a member of both here; which one and how is our reading.
+		// Evidence: the debug build compares a member of both here; which one and
+		// how is our reading.
 		assert(next.adjusted_move_cost <= data.adjusted_move_cost);
 		data = next;
 	}

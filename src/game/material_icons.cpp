@@ -9,7 +9,7 @@
 
 #include <vector>
 
-// Evidence: the map of 2002 has this table here, as k_material_keyword.
+// Evidence: the debug map has this table here, as k_material_keyword.
 DATA(0x00a73074)
 char const* k_material_keyword[] = { "gold", "wood", "ore", "crystal", "sulfur", "mercury", "gems" };
 

@@ -7,8 +7,9 @@
 #include <string>
 
 #include "counted_ptr.h"
-#include "hero.h"
 #include "owned_adv_object.h"
+
+class t_hero;
 
 class t_adv_prison : public t_stationary_adventure_object
 {

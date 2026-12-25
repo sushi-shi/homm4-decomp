@@ -52,6 +52,7 @@ KINDS = {
     "goto": "a jump to a label",
     "bare block": "braces that belong to no statement",
     scan.DEVICE: "a form that costs units of its budget and that nobody writes for its own sake",
+    scan.REPEATED: "a call that writes out what the parameter has as its default; `homm4 defaults --fix` leaves it out",
     "assignment in a condition": "`if (x = f())`",
     "comma operator": "outside of the head of a for",
     "condition as statement": "c ? f() : g();",
@@ -59,6 +60,7 @@ KINDS = {
     "evidence": "an Evidence paragraph longer than six lines",
     "address in a comment": "outside of an Evidence paragraph",
     "score in a comment": "a percentage, or what makes a function exact",
+    scan.WARNING: "a value that may be missing, a name that hides another, a case that falls through, and more of this sort",
     "said to be unused": "a comment that calls something unused, without the heading Dead in retail",
     "dead code": "a function without a claim and without that heading whose name stands nowhere else, or a heading in other words",
 }
@@ -258,7 +260,7 @@ def devices(names: list[str]) -> list[str]:
         read = {name, headers.get(header, name)}
         own = {str(path.relative_to(ROOT)) for path in (scan.units()[name], header)}
         found = [site for unit in sorted(read) for site in scan.read(unit)["sites"]
-                 if site[2] in own and (site[1] in WATCHED.get(site[0], ()) or WATCHED.get(site[0]) == ())
+                 if site[2] in own and site[1] != scan.SAID and (site[1] in WATCHED.get(site[0], ()) or WATCHED.get(site[0]) == ())
                  and not any(stays(row, *site[:3], site[4]) for row in rows)]
         if found:
             groups = defaultdict(list)
@@ -283,7 +285,7 @@ def measure(names: list[str]) -> tuple[dict[str, list], list[str]]:
     sites["placeholder"] = [(detail, file, number, lines[ROOT / file][number - 1].strip())
                             for detail, file, number, _ in sites["placeholder"]]
     # A local that nobody reads is counted once, also when a comment says so.
-    unread = {site[1:3] for site in sites[scan.DEVICE] if site[0] == "only set"}
+    unread = {site[1:3] for site in sites[scan.DEVICE] if site[0] in ("only set", scan.SAID)}
     sites["said to be unused"] = [site for site in sites["said to be unused"] if site[1:3] not in unread]
     return {kind: sorted(set(sites[kind]), key=lambda site: site[1:3]) for kind in KINDS}, errors
 
@@ -307,6 +309,9 @@ def reviewed(sites: dict[str, list]) -> tuple[dict[str, list], int]:
             spent += 1
         kept[kind] += [(*site, row["reason"]) for site in sites[kind] if site not in left]
         sites[kind] = left
+    said = [site for site in sites[scan.DEVICE] if site[0] == scan.SAID]
+    kept[scan.DEVICE] += [(*site, "The source says that nobody reads it.") for site in said]
+    sites[scan.DEVICE] = [site for site in sites[scan.DEVICE] if site[0] != scan.SAID]
     return kept, spent
 
 

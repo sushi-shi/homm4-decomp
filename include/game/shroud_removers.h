@@ -1,7 +1,7 @@
 // Objects that show a part of the map to those who visit them.
 //
-// Evidence: the vftable 0x00993a20 has the functions of the base class; the constructors and the destructors have the
-// members.
+// Evidence: the vftable 0x00993a20 has the functions of the base class; the constructors and the
+// destructors have the members.
 #ifndef SHROUD_REMOVERS_H
 #define SHROUD_REMOVERS_H
 

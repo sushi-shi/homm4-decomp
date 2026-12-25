@@ -41,7 +41,8 @@ void t_fire_ring::begin_remote_casting(t_combat_target_list const& targets)
 		return;
 	}
 	m_creature = target.get_creature();
-	// Retail bug: this is a position in parts of a cell. Nothing uses it, because there is a creature.
+	// Retail bug: this is a position in parts of a cell. Nothing uses it, because
+	// there is a creature.
 	m_cell = m_creature->get_footprint_center();
 	m_targets = get_targets(m_creature);
 	m_battlefield.begin_spell(m_creature);
@@ -92,7 +93,7 @@ void t_fire_ring::execute(t_combat_creature& target)
 
 	pay_cost();
 
-	int power = m_caster->get_spell_power(m_spell, -1);
+	int power = m_caster->get_spell_power(m_spell);
 
 	play_sound();
 	for (; iterator != end; iterator++)
@@ -232,7 +233,7 @@ t_mouse_window* t_fire_ring::mouse_move(t_screen_point const& point, std::string
 	t_counted_ptr<t_combat_creature> creature;
 	t_combat_creature_list           targets;
 	t_map_point_2d                   cell;
-	t_mouse_window*                  cursor = m_battlefield.get_blocked_cursor();
+	t_mouse_window*                  cursor = m_battlefield.get_blocked_cursor(); // Dead in retail (never read)
 
 	if (!can_cast(point, creature, cell, targets, &help_text))
 	{

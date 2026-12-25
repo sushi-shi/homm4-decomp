@@ -480,7 +480,8 @@ bool t_network_manager::get_local_ip_address(std::string& result) const
 	}
 	if (address.sin_addr.s_addr == 0)
 	{
-		// The connection only tells through which of its own addresses this computer reaches others.
+		// The connection only tells through which of its own addresses this
+		// computer reaches others.
 		SOCKET connection = socket(AF_INET, SOCK_DGRAM, 0);
 
 		if (connection != INVALID_SOCKET)

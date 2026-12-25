@@ -3,6 +3,7 @@
 #include "tile_color_table.h"
 
 #include "convert_16_bit.h"
+#include "elements_of.h"
 #include "enum_operators.h"
 #include "va.h"
 
@@ -20,8 +21,9 @@ static int const k_first_color[k_color_channel_count] = { 0, 99, 100 };
 DATA(0x0098d94c)
 static int const k_last_color[k_color_channel_count] = { 0, 253, 255 };
 
-// Evidence: the calls that the game keeps show that three small functions stood in the loop. enum_incr is proven elsewhere; the other
-// two, their names and that the channel is an enumeration are ours.
+// Evidence: the calls that the game keeps show that three small functions stood in the
+// loop. enum_incr is proven elsewhere; the other two, their names and that the channel is
+// an enumeration are ours.
 inline int interpolate(int const* first, int const* last, t_color_channel channel, int step, int count)
 {
 	return (last[channel] - first[channel]) * step / count + first[channel];
@@ -45,7 +47,7 @@ void build_tile_color_table(int count, std::vector<unsigned short>& colors)
 	{
 		int color[k_color_channel_count];
 
-		for (t_color_channel channel = k_red; channel < sizeof(color) / sizeof(color[0]); enum_incr(channel))
+		for (t_color_channel channel = k_red; channel < ELEMENTS_OF(color); enum_incr(channel))
 		{
 			color[channel] = interpolate(k_first_color, k_last_color, channel, i + 1, count);
 			clamp(color[channel]);

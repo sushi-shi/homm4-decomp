@@ -1,4 +1,5 @@
-// The actions that teach a skill to a hero, and the expression that tells whether a hero could learn it.
+// The actions that teach a skill to a hero, and the expression that tells
+// whether a hero could learn it.
 #ifndef SCRIPT_GIVE_SKILL_H
 #define SCRIPT_GIVE_SKILL_H
 

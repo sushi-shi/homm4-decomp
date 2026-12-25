@@ -117,9 +117,9 @@ static inline bool is_local_player(unsigned long id)
 	return id == get_network_manager()->get_local_player_id();
 }
 
-// Returns the next color that takes part, or -1.
-// Retail bug: it goes up to k_player_gray, for which is_present has no place, and reads the byte behind the array. The
-// callers stop after as many colors as take part, so they never get that far.
+// Returns the next color that takes part, or -1. Retail bug: it goes up to k_player_gray, for which
+// is_present has no place, and reads the byte behind the array. The callers stop after as many
+// colors as take part, so they never get that far.
 static inline int find_next_color(bool const* is_present, int color)
 {
 	if (color >= k_player_color_count)
@@ -189,7 +189,8 @@ inline t_network_setup::t_player_panel* t_network_setup::find_panel(unsigned lon
 
 // The host sends its setup to every player who joins, but not to itself.
 //
-// Evidence: the name is ours. Both compilers give the calls of the original with this function, not with the test in its place.
+// Evidence: the name is ours. Both compilers give the calls of the original with this function, not
+// with the test in its place.
 inline bool t_network_setup::needs_setup(unsigned long id) const
 {
 	return m_is_host && id != get_network_manager()->get_local_player_id();
@@ -249,7 +250,7 @@ void t_network_setup::initialize(t_window* parent)
 	rect += t_screen_point((parent_rect.width() - rect.width()) / 2, (parent_rect.height() - rect.height()) / 2);
 	rect.right += 5;
 	rect.bottom += 5;
-	m_background = new t_bitmap_layer_window(m_bitmaps->find("background"), t_screen_point(0, 0), this, true);
+	m_background = new t_bitmap_layer_window(m_bitmaps->find("background"), t_screen_point(0, 0), this);
 	m_background->set_drop_shadow(true);
 	m_offset = -m_background->get_screen_rect().top_left();
 	create_text();
@@ -261,7 +262,7 @@ void t_network_setup::initialize(t_window* parent)
 
 void t_network_setup::back_clicked(t_button* button)
 {
-	close(true);
+	close();
 }
 
 // Those that are not ready have to go.
@@ -277,6 +278,7 @@ void t_network_setup::begin(t_button* button)
 	peer->lock(true);
 
 	t_network_peer::t_player_map const&          players = peer->get_players();
+	// Dead in retail (never read):
 	unsigned long                                local_id = get_network_manager()->get_local_player_id();
 	t_network_peer::t_player_map::const_iterator it = players.begin();
 	t_network_peer::t_player_map::const_iterator end = players.end();
@@ -306,8 +308,8 @@ void t_network_setup::begin(t_button* button)
 	for (int i = 0; i < count; i++)
 		get_network_manager()->kick_player(unready_players[i]);
 	if (m_is_host)
-		get_network_manager()->send(0, new t_network_message(k_message_begin_game), false, true);
-	close(true);
+		get_network_manager()->send(0, new t_network_message(k_message_begin_game));
+	close();
 }
 
 VA(0x006dda40, 0x9b)
@@ -491,11 +493,11 @@ void t_network_setup::create_buttons()
 		button = new t_button(k_large_button.get(), find_location("Back_Button"), this, k_text_cancel);
 		button->set_click_handler(bound_handler(*this, &t_network_setup::back_clicked));
 		set_help(button, shared_help, "cancel");
-		button->add_hotkey(t_key_event(k_key_escape, 0));
+		button->add_hotkey(t_key_event(k_key_escape));
 		button = m_begin_button = new t_button(k_large_button.get(), find_location("Begin_Button"), this, k_text_begin);
 		button->set_click_handler(bound_handler(*this, &t_network_setup::begin));
 		set_help(button, help, "begin_game");
-		button->add_hotkey(t_key_event(k_key_enter, 0));
+		button->add_hotkey(t_key_event(k_key_enter));
 		button->enable(false);
 	}
 	else
@@ -503,7 +505,7 @@ void t_network_setup::create_buttons()
 		button = new t_button(k_large_button.get(), find_location("Back_Button"), this, k_text_exit);
 		button->set_click_handler(bound_handler(*this, &t_network_setup::back_clicked));
 		set_help(button, shared_help, "cancel");
-		button->add_hotkey(t_key_event(k_key_escape, 0));
+		button->add_hotkey(t_key_event(k_key_escape));
 	}
 }
 
@@ -514,19 +516,19 @@ void t_network_setup::create_game_type_icon()
 
 	if (m_game_type_icon != 0)
 	{
-		m_game_type_icon->close(true);
+		m_game_type_icon->close();
 		m_game_type_icon = 0;
 	}
 	if (m_is_saved_game)
 	{
 		m_game_type_icon
-		    = new t_bitmap_layer_window(m_bitmaps->find("Loaded_game_icon"), t_screen_point(0, 0), this, true);
+		    = new t_bitmap_layer_window(m_bitmaps->find("Loaded_game_icon"), t_screen_point(0, 0), this);
 		set_help(m_game_type_icon, help, "loaded_game");
 	}
 	else
 	{
 		m_game_type_icon
-		    = new t_bitmap_layer_window(m_bitmaps->find("New_game_icon"), t_screen_point(0, 0), this, true);
+		    = new t_bitmap_layer_window(m_bitmaps->find("New_game_icon"), t_screen_point(0, 0), this);
 		set_help(m_game_type_icon, help, "new_game");
 	}
 }
@@ -562,14 +564,14 @@ void t_network_setup::create_controls()
 	rect = m_bitmaps->find("Right_Arrow")->get_rect() + m_offset;
 	m_harder_button = new t_button(k_right_button.get(), rect.top_left(), this, "");
 	set_help(m_harder_button, help, "difficulty_harder");
-	new t_bitmap_layer_window(m_bitmaps->find("Player_Difficulty_Box"), t_screen_point(0, 0), this, true);
+	new t_bitmap_layer_window(m_bitmaps->find("Player_Difficulty_Box"), t_screen_point(0, 0), this);
 	rect = m_bitmaps->find("Player_Difficulty")->get_rect() + m_offset;
 	m_difficulty_icon = new t_bitmap_group_window(k_difficulty_icons.get(), rect.top_left(), 0, this);
 	m_difficulty_icon->set_frame(k_difficulty_icon_names[m_difficulty]);
 	rect = m_bitmaps->find("Password_Text")->get_rect() + m_offset;
 
 	t_text_window* text_window = new t_text_window(get_font(rect.height()), rect, m_background, k_text_password,
-	                                               t_pixel_24(0, 0, 0), false, false);
+	                                               t_pixel_24(0, 0, 0));
 
 	text_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	set_help(text_window, help, "save_file_password");
@@ -670,7 +672,7 @@ void t_network_setup::create_kick_buttons()
 
 		t_text_window* text_window
 		    = new t_text_window(get_font(rect.height()), rect, m_background, format_string("Player_%i", i),
-		                        t_pixel_24(0, 0, 0), false, false);
+		                        t_pixel_24(0, 0, 0));
 
 		text_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 		text_window->set_visible(false);
@@ -701,7 +703,7 @@ void t_network_setup::turn_limit_scrollbar_move(t_scrollbar* scrollbar, int posi
 	t_counted_ptr<t_network_message> message = new t_network_message(k_message_turn_limit);
 
 	*message << position;
-	get_network_manager()->send(0, message, false, true);
+	get_network_manager()->send(0, message);
 }
 
 VA(0x006e0f70, 0x188)
@@ -715,7 +717,7 @@ void t_network_setup::increase_difficulty(t_button* button)
 	t_counted_ptr<t_network_message> message = new t_network_message(k_message_difficulty);
 
 	put(*message, m_difficulty);
-	get_network_manager()->send(0, message, false, true);
+	get_network_manager()->send(0, message);
 	if (m_difficulty == k_difficulty_count - 1)
 		m_harder_button->enable(false);
 }
@@ -731,7 +733,7 @@ void t_network_setup::decrease_difficulty(t_button* button)
 	t_counted_ptr<t_network_message> message = new t_network_message(k_message_difficulty);
 
 	put(*message, m_difficulty);
-	get_network_manager()->send(0, message, false, true);
+	get_network_manager()->send(0, message);
 	if (m_difficulty == k_difficulty_novice)
 		m_easier_button->enable(false);
 }
@@ -744,7 +746,7 @@ void t_network_setup::guards_clicked(t_button* button)
 	t_counted_ptr<t_network_message> message = new t_network_message(k_message_guards_move);
 
 	put(*message, button->is_pressed());
-	get_network_manager()->send(0, message, false, true);
+	get_network_manager()->send(0, message);
 }
 
 VA(0x006e13f0, 0x138)
@@ -753,7 +755,7 @@ void t_network_setup::password_clicked(t_button* button)
 	t_counted_ptr<t_network_message> message = new t_network_message(k_message_password);
 
 	put(*message, button->is_pressed());
-	get_network_manager()->send(0, message, false, true);
+	get_network_manager()->send(0, message);
 }
 
 VA(0x006e1530, 0xd)
@@ -786,7 +788,7 @@ void t_network_setup::name_edited(int index, t_text_edit_window* window)
 	t_counted_ptr<t_network_message> message = new t_network_message(k_message_player_name);
 
 	write_string16(*message, name);
-	get_network_manager()->send(0, message, false, true);
+	get_network_manager()->send(0, message);
 }
 
 VA(0x006e1810, 0x20f)
@@ -800,7 +802,7 @@ void t_network_setup::ready_clicked(int index, t_button* button)
 
 	*message << index;
 	*message << is_ready;
-	get_network_manager()->send(0, message, false, true);
+	get_network_manager()->send(0, message);
 	update_begin_button();
 }
 
@@ -816,7 +818,7 @@ void t_network_setup::human_clicked(int index, t_button* button)
 
 			*message << index;
 			*message << true;
-			get_network_manager()->send(get_network_manager()->get_host_player_id(), message, false, true);
+			get_network_manager()->send(get_network_manager()->get_host_player_id(), message);
 			return;
 		}
 		m_local_panel = &m_panels[index];
@@ -829,7 +831,7 @@ void t_network_setup::human_clicked(int index, t_button* button)
 		*message << index;
 		*message << true;
 		*message << get_network_manager()->get_local_player_id();
-		get_network_manager()->send(0, message, false, true);
+		get_network_manager()->send(0, message);
 		return;
 	}
 	if (&m_panels[index] != m_local_panel)
@@ -839,7 +841,7 @@ void t_network_setup::human_clicked(int index, t_button* button)
 
 	*message << index;
 	*message << false;
-	get_network_manager()->send(0, message, false, true);
+	get_network_manager()->send(0, message);
 	m_local_panel->set_taken(false);
 	m_local_panel = 0;
 	lock_free_panels(false);
@@ -856,7 +858,7 @@ void t_network_setup::next_alignment_clicked(int index, t_button* button)
 
 	*message << index;
 	*message << m_local_panel->get_alignment();
-	get_network_manager()->send(0, message, false, true);
+	get_network_manager()->send(0, message);
 }
 
 VA(0x006e21b0, 0x1b1)
@@ -870,7 +872,7 @@ void t_network_setup::previous_alignment_clicked(int index, t_button* button)
 
 	*message << index;
 	*message << m_local_panel->get_alignment();
-	get_network_manager()->send(0, message, false, true);
+	get_network_manager()->send(0, message);
 }
 
 VA(0x006e2370, 0x27d)
@@ -976,7 +978,7 @@ void t_network_setup::chat_entered(t_text_edit_window* window)
 	t_counted_ptr<t_network_message> message = new t_network_message(k_message_chat);
 
 	write_string16(*message, text);
-	get_network_manager()->send(0, message, false, true);
+	get_network_manager()->send(0, message);
 }
 
 VA(0x006e3220, 0x16b6)
@@ -988,48 +990,42 @@ void t_network_setup::create_text()
 	t_text_window*          window;
 
 	rect = m_bitmaps->find("Name_Title")->get_rect() + m_offset;
-	window = new t_text_window(get_font(rect.height()), rect, m_background, k_text_name, t_pixel_24(0, 0, 0), false,
-	                           false);
+	window = new t_text_window(get_font(rect.height()), rect, m_background, k_text_name, t_pixel_24(0, 0, 0));
 	window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-	window->set_center_horizontal(true);
+	window->set_center_horizontal();
 	rect = m_bitmaps->find("Team_Title")->get_rect() + m_offset;
-	window = new t_text_window(get_font(rect.height()), rect, m_background, k_text_team, t_pixel_24(0, 0, 0), false,
-	                           false);
+	window = new t_text_window(get_font(rect.height()), rect, m_background, k_text_team, t_pixel_24(0, 0, 0));
 	window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-	window->set_center_horizontal(true);
+	window->set_center_horizontal();
 	rect = m_bitmaps->find("Alignment_Title")->get_rect() + m_offset;
-	window = new t_text_window(get_font(rect.height()), rect, m_background, k_text_alignment, t_pixel_24(0, 0, 0),
-	                           false, false);
+	window = new t_text_window(get_font(rect.height()), rect, m_background, k_text_alignment, t_pixel_24(0, 0, 0));
 	window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-	window->set_center_horizontal(true);
+	window->set_center_horizontal();
 	rect = m_bitmaps->find("Ready_Title")->get_rect() + m_offset;
-	window = new t_text_window(get_font(rect.height()), rect, m_background, k_text_ready, t_pixel_24(0, 0, 0), false,
-	                           false);
+	window = new t_text_window(get_font(rect.height()), rect, m_background, k_text_ready, t_pixel_24(0, 0, 0));
 	window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-	window->set_center_horizontal(true);
+	window->set_center_horizontal();
 	rect = m_bitmaps->find("map_name_text")->get_rect() + m_offset;
-	m_map_name_window = new t_text_window(get_font(rect.height()), rect, m_background, m_map_name,
-	                                      t_pixel_24(0, 0, 0), false, false);
+	m_map_name_window = new t_text_window(get_font(rect.height()), rect, m_background, m_map_name, t_pixel_24(0, 0, 0));
 	m_map_name_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	set_help(m_map_name_window, help, "map_name");
 	rect = m_bitmaps->find("victory_loss_Condition")->get_rect() + m_offset;
-	m_conditions_window = new t_text_window(get_font(16), rect, m_background, "Blah Blah...", t_pixel_24(0, 0, 0),
-	                                        false, false);
+	m_conditions_window = new t_text_window(get_font(16), rect, m_background, "Blah Blah...", t_pixel_24(0, 0, 0));
 	m_conditions_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	set_help(m_conditions_window, help, "win_loss");
 	rect = m_bitmaps->find("creature_guard_text")->get_rect() + m_offset;
-	m_guards_window = new t_text_window(get_font(16), rect, m_background, "", t_pixel_24(0, 0, 0), false, false);
+	m_guards_window = new t_text_window(get_font(16), rect, m_background, "", t_pixel_24(0, 0, 0));
 	m_guards_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-	m_guards_window->set_center_horizontal(true);
+	m_guards_window->set_center_horizontal();
 	set_guards_move(false);
 	rect = m_bitmaps->find("Difficulty_Text")->get_rect() + m_offset;
 	m_difficulty_text = new t_text_window(get_font(rect.height() / 2), rect, m_background,
-	                                      k_difficult_balloon_help[m_difficulty], t_pixel_24(0, 0, 0), false, false);
+	                                      k_difficult_balloon_help[m_difficulty], t_pixel_24(0, 0, 0));
 	m_difficulty_text->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-	m_difficulty_text->set_center_horizontal(true);
-	m_difficulty_text->set_center_vertical(true);
+	m_difficulty_text->set_center_horizontal();
+	m_difficulty_text->set_center_vertical();
 	rect = m_bitmaps->find("ChatBoxOut")->get_rect() + m_offset;
-	m_chat_window = new t_text_window(get_font(16), rect, m_background, "", t_pixel_24(0, 0, 0), false, false);
+	m_chat_window = new t_text_window(get_font(16), rect, m_background, "", t_pixel_24(0, 0, 0));
 	m_chat_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	set_help(m_chat_window, help, "chat_text");
 	m_visible_chat_lines = rect.height() / 16.0f + 0.5;
@@ -1043,23 +1039,24 @@ void t_network_setup::create_text()
 	chat_handler = bound_handler(*this, &t_network_setup::chat_entered);
 	m_chat_edit->set_end_edit_handler(chat_handler);
 	rect = m_bitmaps->find("turn_limit_text")->get_rect() + m_offset;
-	m_turn_limit_window = new t_text_window(get_font(20), rect, m_background, "", t_pixel_24(0, 0, 0), false, false);
+	m_turn_limit_window = new t_text_window(get_font(20), rect, m_background, "", t_pixel_24(0, 0, 0));
 	m_turn_limit_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-	m_turn_limit_window->set_center_horizontal(true);
-	m_turn_limit_window->set_center_vertical(true);
+	m_turn_limit_window->set_center_horizontal();
+	m_turn_limit_window->set_center_vertical();
 	set_help(m_turn_limit_window, help, "turn_time");
 }
 
-// Evidence: not exact, three places in the frame differ (6 bytes): those of the manager in needs_setup, of the failure with the
-// difficulty and of the turn limit. The Chinese version differs from its original in the same three.
+// Evidence: not exact, three places in the frame differ (6 bytes): those of the manager in
+// needs_setup, of the failure with the difficulty and of the turn limit. The Chinese edition
+// differs from its original in the same three.
 VA(0x006e48e0, 0x76c)
 bool t_network_setup::process_message(t_counted_ptr<t_network_message> message)
 {
 	switch (get<t_network_message_type>(*message))
 	{
 	case k_message_disconnected:
-		ok_dialog(k_text_kicked, true, "", false);
-		close(true);
+		ok_dialog(k_text_kicked);
+		close();
 		return true;
 
 	case k_message_alignment:
@@ -1107,8 +1104,8 @@ bool t_network_setup::process_message(t_counted_ptr<t_network_message> message)
 		drop_player(id);
 		if (id == m_host_id)
 		{
-			ok_dialog(k_text_host_dropped, true, "", false);
-			close(true);
+			ok_dialog(k_text_host_dropped);
+			close();
 		}
 		return true;
 	}
@@ -1301,7 +1298,7 @@ bool t_network_setup::send_setup(unsigned long id)
 
 		panel.write(*message);
 	}
-	return get_network_manager()->send(id, message_ptr, false, true);
+	return get_network_manager()->send(id, message_ptr);
 }
 
 VA(0x006e58f0, 0x418)
@@ -1384,7 +1381,7 @@ void t_network_setup::receive_position_request(t_counted_ptr<t_network_message> 
 		*reply << index;
 		*reply << taken;
 		put(*reply, message->get_sender_id());
-		get_network_manager()->send(0, reply, false, true);
+		get_network_manager()->send(0, reply);
 	}
 	update_begin_button();
 }

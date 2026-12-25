@@ -38,7 +38,7 @@ VA(0x00443e20, 0x685)
 void t_adv_mages_chest::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                          t_adventure_frame* frame)
 {
-	t_player*  player = army->get_owner();
+	t_player*  player = army->get_owner(); // Dead in retail (never read)
 	t_artifact artifact;
 
 	artifact = get_default_artifact(m_artifact);
@@ -50,8 +50,9 @@ void t_adv_mages_chest::activate_trigger(t_army* army, t_adv_map_point const& po
 		std::string                                text;
 		// Dead in retail (never used):
 		//
-		// Evidence: this function clears it at +0x68 of the frame and gives it an exception state of its own (7) between
-		// text and icon; the debug build calls a constructor and a destructor there.
+		// Evidence: this function clears it at +0x68 of the frame and gives it an
+		// exception state of its own (7) between text and icon; the debug build calls a
+		// constructor and a destructor there.
 		t_counted_ptr<t_bitmap_layer_cache_window> icon_window;
 		t_cached_ptr<t_bitmap_layer>               icon = get_icon(m_artifact);
 		t_basic_dialog*                            dialog = new t_basic_dialog(0);
@@ -59,17 +60,17 @@ void t_adv_mages_chest::activate_trigger(t_army* army, t_adv_map_point const& po
 		text = get_text("Initial");
 		text = replace_keywords(text, "%artifact_name", artifact.get_name(false));
 		text = replace_keywords(text, "%an_artifact", artifact.get_name(true));
-		dialog->set_text(text, k_justify_center);
+		dialog->set_text(text);
 		dialog->add_artifact(artifact, 1, false);
 		dialog->add_ok_button();
 		dialog->set_title(get_name());
-		dialog->open(get_dialog_bottom(point), true, k_align_bottom, false);
+		dialog->open(get_dialog_bottom(point));
 
 		t_sound_cache music = get_music_playing();
 
 		stop_music();
-		get_dialog_sound(k_dialog_sound_treasure)->play(get_sound_volume(), false, false);
-		dialog->run_modal(false);
+		get_dialog_sound(k_dialog_sound_treasure)->play(get_sound_volume());
+		dialog->run_modal();
 		play_music(music);
 	}
 	else

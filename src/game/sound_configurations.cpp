@@ -20,7 +20,7 @@ VA(0x0085e310, 0x1a)
 void set_sound_volume(int volume)
 {
 	g_sound_volume = volume;
-	set_config_value("sound_volume", g_sound_volume, true);
+	set_config_value("sound_volume", g_sound_volume);
 }
 
 // Dead in retail (never called):

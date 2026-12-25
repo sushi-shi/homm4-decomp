@@ -29,8 +29,8 @@
 #include <stdlib.h>
 #include <string.h>
 
-// Evidence: the places of the asserts and the lengths of their conditions are those of the debug build of 2002, the words
-// are ours.
+// Evidence: the places of the asserts and the lengths of their conditions are those of the debug
+// build, the words are ours.
 
 DATA(0x009940f8)
 static float const k_value_of_defeat = -500000.0f;
@@ -362,7 +362,7 @@ void t_simulated_combat_creature::cast_spell_on(t_spell spell, t_simulated_comba
 		power = (m_spell_offense - 1.0) * 100.0;
 		break;
 	default:
-		power = m_spell_offense * get_spell_power(spell, -1);
+		power = m_spell_offense * get_spell_power(spell);
 		break;
 	}
 	target.set_spell(spell, static_cast<int>(power), k_spell_source_cast);
@@ -461,7 +461,7 @@ static int get_spell_damage(t_simulated_combat_creature const& caster, t_spell s
 
 inline int get_spell_damage(t_simulated_combat_creature const& caster, t_spell spell, t_simulated_combat_creature const& target)
 {
-	return get_spell_damage(caster, spell, target, caster.get_spell_power(spell, -1));
+	return get_spell_damage(caster, spell, target, caster.get_spell_power(spell));
 }
 
 // Lightning and the like hit more than one creature.
@@ -536,7 +536,7 @@ void t_simulated_combat::cast_spell(t_simulated_combat_creature& caster, t_spell
 		break;
 	case k_ai_spell_hand_of_death:
 	{
-		double damage = caster.get_spell_offense() * caster.get_spell_power(spell, -1) * target->get_hit_points();
+		double damage = caster.get_spell_offense() * caster.get_spell_power(spell) * target->get_hit_points();
 
 		damage = damage * (100 - target->get_magic_resistance(spell)) / (target->get_spell_defense() * 100.0);
 		target->add_wounds(static_cast<int>(damage), m_turns);
@@ -552,7 +552,7 @@ VA(0x00847200, 0x20a)
 void t_simulated_combat::cast_summoning(t_simulated_combat_creature& caster, t_spell spell)
 {
 	t_creature_type type = get_summoned_creature(spell);
-	int             count = caster.get_spell_power(spell, -1);
+	int             count = caster.get_spell_power(spell);
 
 	if (type == k_creature_none)
 	{
@@ -783,7 +783,7 @@ int t_simulated_combat::choose_sacrifice_target(t_simulated_combat_creature cons
 static int get_summoning_value(t_simulated_combat_creature const& caster, t_spell spell)
 {
 	t_creature_type type = get_summoned_creature(spell);
-	int             count = static_cast<int>(caster.get_spell_power(spell, -1) * caster.get_spell_offense());
+	int             count = static_cast<int>(caster.get_spell_power(spell) * caster.get_spell_offense());
 
 	if (type == k_creature_none)
 	{
@@ -957,11 +957,11 @@ int t_simulated_combat::get_spell_target_value(t_simulated_combat_creature const
 	case k_ai_spell_damage:
 		return get_spell_damage(caster, spell, target);
 	case k_ai_spell_hand_of_death:
-		return get_spell_damage(caster, spell, target, caster.get_spell_power(spell, -1) * target.get_hit_points());
+		return get_spell_damage(caster, spell, target, caster.get_spell_power(spell) * target.get_hit_points());
 	case k_ai_spell_healing:
 	{
 		double offense = caster.get_spell_offense();
-		int    value = static_cast<int>(caster.get_spell_power(spell, -1) * offense);
+		int    value = static_cast<int>(caster.get_spell_power(spell) * offense);
 
 		if (value > target.get_wounds())
 			value = target.get_wounds();
@@ -970,7 +970,7 @@ int t_simulated_combat::get_spell_target_value(t_simulated_combat_creature const
 	case k_ai_spell_resurrection:
 	{
 		double offense = caster.get_spell_offense();
-		int    value = static_cast<int>(caster.get_spell_power(spell, -1) * offense);
+		int    value = static_cast<int>(caster.get_spell_power(spell) * offense);
 		int    missing = target.get_original_number() * target.get_hit_points() - target.get_total_hits();
 
 		if (missing < value)
@@ -1101,8 +1101,8 @@ VA(0x00848770, 0x15c)
 void t_simulated_combat::report_results(t_adventure_frame* frame)
 {
 	bool remote = m_players[1] != 0 && !m_players[1]->is_computer() && !m_players[1]->is_local();
-	bool local = m_players[0] != 0 && !m_players[0]->is_computer() && m_players[0]->is_local()
-	             || m_players[1] != 0 && !m_players[1]->is_computer() && m_players[1]->is_local();
+	bool local = (m_players[0] != 0 && !m_players[0]->is_computer() && m_players[0]->is_local())
+	             || (m_players[1] != 0 && !m_players[1]->is_computer() && m_players[1]->is_local());
 
 	if (remote)
 	{
@@ -1291,8 +1291,8 @@ float t_simulated_combat::query_combat_value() const
 	}
 	aggression = ai.scale_for_combat_aggression(m_armies[0]->get_owner(), m_armies[1]->get_owner());
 
-	float old_defender_value = m_armies[1]->ai_value();
-	float new_defender_value = defender.ai_value();
+	float old_defender_value = m_armies[1]->ai_value(); // Dead in retail (never read)
+	float new_defender_value = defender.ai_value(); // Dead in retail (never read)
 
 	result = 0;
 	if (m_armies[1]->get_owner() == 0)

@@ -18,6 +18,7 @@ GROUPS = (
     )),
     ("Matching", (
         ("build",          "build.build",              "compile, compare and report scores",              "build/"),
+        ("evidence",       "evidence",                 "everything we have about a function, in one pass", "build/"),
         ("sema",           "sema",                     "read-only navigation: diff, disasm, xref, ...",   "build/"),
         ("vc6",            "vc6",                      "compiler model: predict-inline, states, cb, ...", "build/vc6/"),
         ("status",         "match.status",             "scoreboard and ledger; `update` banks them",      "build/; update: config/, docs/"),
@@ -28,6 +29,7 @@ GROUPS = (
     ("Source review", (
         ("inlines",        "sema.inlines",             "the database for `homm4 sema inlines`",           "build/; --write: config/"),
         ("debt",           "cleanliness.debt",         "reconstruction debt, one row for each kind",      "build/debt/; --write-readme: docs/"),
+        ("defaults",       "cleanliness.defaults",     "calls that write out a default argument",         "--fix: src/, include/"),
         ("claim-comments", "compile.claim_comments",   "order of comment, claims and definition",         "--fix: src/, include/"),
         ("order",          "compare.order",            "definition order against the executable",         "-"),
         ("data",           "compare.data",             "contents and order of our data",                  "-"),

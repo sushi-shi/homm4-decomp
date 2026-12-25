@@ -79,7 +79,7 @@ void t_dialog_necromancy::open()
 
 	set_help(button, help, "ok");
 	add_close_button(button, 0);
-	button->add_hotkey(t_key_event(k_key_enter, 0));
+	button->add_hotkey(t_key_event(k_key_enter));
 	rect -= rect.top_left();
 	rect += (get_parent()->get_client_rect().size() - rect.size()) / 2;
 	open_around(rect);
@@ -114,23 +114,23 @@ void t_dialog_necromancy::create_item(t_screen_point const& origin, std::string 
 	create_framed_skill(skill, rect.top_left() + origin, m_skill_frames, this);
 
 	t_bitmap_layer const* layer = m_bitmaps->find(name + "_skill_background");
-	t_window*             window = new t_bitmap_layer_window(layer, origin, this, true);
+	// the parent keeps each of them
+	t_window*             window = new t_bitmap_layer_window(layer, origin, this);
 	t_text_window*        text_window;
 
 	rect = m_bitmaps->find(name + "_skill_text")->get_rect() + origin;
-	text_window = new t_text_window(get_font(rect.height() / 2), rect, this, get_name(skill), t_pixel_24(0, 0, 0), false,
-	                                false);
+	text_window = new t_text_window(get_font(rect.height() / 2), rect, this, get_name(skill), t_pixel_24(0, 0, 0));
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	text_window->set_justification(k_justify_center);
 
 	std::string window_text;
 
 	layer = m_bitmaps->find(name + "_text_background");
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 	window_text = text;
 	window_text = replace_keywords(window_text, hero);
 	rect = m_bitmaps->find(name + "_text")->get_rect() + origin;
-	text_window = new t_text_window(get_font(20), rect, this, window_text, t_pixel_24(0, 0, 0), false, false);
+	text_window = new t_text_window(get_font(20), rect, this, window_text, t_pixel_24(0, 0, 0));
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	text_window->set_justification(k_justify_center);
 }
@@ -145,23 +145,23 @@ void t_dialog_necromancy::create_item(t_screen_point const& origin, std::string 
 
 	creature_rect = m_bitmaps->find(name + "_creature")->get_rect() + origin;
 
+	// the parent keeps each of them
 	t_window*   window = new t_creature_icon_window(creature_rect, this, creatures, false);
 	std::string item_text;
 	std::string creature_text;
 
 	creature_text = format_string("%i ", creatures->get_number());
-	creature_text += creatures->get_name(false, -1);
+	creature_text += creatures->get_name(false);
 
 	t_bitmap_layer const* layer = m_bitmaps->find(name + "_creature_background");
 	t_text_window*        text_window;
 
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 	rect = m_bitmaps->find(name + "_creature_text")->get_rect() + origin;
-	text_window = new t_text_window(get_font(rect.height() / 2), rect, this, creature_text, t_pixel_24(0, 0, 0), false,
-	                                false);
+	text_window = new t_text_window(get_font(rect.height() / 2), rect, this, creature_text, t_pixel_24(0, 0, 0));
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	text_window->set_justification(k_justify_center);
-	text_window->set_center_vertical(true);
+	text_window->set_center_vertical();
 
 	item_text = text;
 	item_text = replace_keywords(item_text, "%creatures", creature_text);
@@ -200,7 +200,7 @@ void t_dialog_necromancy::create_resurrection(t_screen_point const& origin)
 			int index = window->get_count();
 
 			window->add(&creatures, false, false);
-			window->set_help_text(index, creatures.get_name(false, -1));
+			window->set_help_text(index, creatures.get_name(false));
 		}
 	}
 }
@@ -229,7 +229,7 @@ void send_necromancy_results(t_player* player, t_hero* healer, t_creature_array 
 		}
 		else
 			put<bool>(*message, false);
-		if (!get_network_manager()->send(player->get_network_id(), message, false, true))
+		if (!get_network_manager()->send(player->get_network_id(), message))
 			return;
 	}
 	catch (std::exception& error)
@@ -269,7 +269,7 @@ void receive_necromancy_results(t_window* window, t_adventure_map* map, std::str
 			dialog->set_necromancy(necromancer.get(), &(*undead)[0]);
 		}
 		dialog->open();
-		dialog->run_modal(false);
+		dialog->run_modal();
 	}
 	catch (std::exception& error)
 	{

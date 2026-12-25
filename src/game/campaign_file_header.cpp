@@ -14,7 +14,8 @@
 #include "external_string.h"
 #include "keyword_replacer.h"
 #include "pointer_cache.h"
-// Evidence: this one is in front of resource_directory.h, because the vector of its entries is compiled first.
+// Evidence: this one is in front of resource_directory.h, because the vector of its
+// entries is compiled first.
 #include "resource_file_dir.h"
 #include "resource_directory.h"
 #include "simple_dialog.h"
@@ -29,7 +30,8 @@ namespace
 	DATA(0x00aa5af0)
 	t_external_string const k_text_carryout_data_save_failed = "campaign.carryout_data_save_failed";
 
-	// Between the name of the folder and the name of the campaign, in the names of the resources of carryover.dat.
+	// Between the name of the folder and the name of the campaign, in the names of the
+	// resources of carryover.dat.
 	DATA(0x00aa5ae0)
 	std::string const k_internal_prefix = "internal.";
 	DATA(0x00aa5ad0)
@@ -436,7 +438,7 @@ bool t_multi_scenario_campaign_file_header::read(std::streambuf& stream, t_progr
 	std::string name;
 	std::string description;
 
-	if (!read_string16(stream, name) || version >= 1 && !read_string16(stream, description))
+	if (!read_string16(stream, name) || (version >= 1 && !read_string16(stream, description)))
 		return false;
 	if (version < 2)
 	{
@@ -571,12 +573,13 @@ t_counted_ptr<t_carryover_data> t_multi_scenario_campaign_file_header::create_ca
 	return result;
 }
 
-// Writes what this campaign leaves for others into the archive data/carryover.dat, in the place of an older entry. The
-// entry of a campaign that leaves nothing says only that it has been won.
+// Writes what this campaign leaves for others into the archive data/carryover.dat, in the place of
+// an older entry. The entry of a campaign that leaves nothing says only that it has been won.
 //
-// Evidence: the frame has two bytes for `bytes`. Of the forms that leave the same code the function needs some that cost the
-// inliner 15 to 25 tuples more than the results of the calls used at once: the names mode and count, `entry->` and the
-// brackets of contents are ours, chosen by this sum alone.
+// Evidence: the frame has two bytes for `bytes`. Of the forms that leave the same code the
+// function needs some that cost the inliner 15 to 25 tuples more than the results of the calls
+// used at once: the names mode and count, `entry->` and the brackets of contents are ours,
+// chosen by this sum alone.
 VA(0x005aa960, 0x89e)
 void t_multi_scenario_campaign_file_header::save_carryover_data(t_counted_ptr<t_carryover_data> data) const
 {

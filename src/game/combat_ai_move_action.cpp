@@ -22,7 +22,8 @@ void t_combat_ai_move_action::perform_action()
 	perform_move(m_battlefield, m_point);
 }
 
-// Goes as far as it can. Of the points that are as many turns away from the end as that one, it takes the best.
+// Goes as far as it can. Of the points that are as many turns away from the end as
+// that one, it takes the best.
 VA(0x005e6280, 0x2b2)
 void t_combat_ai_move_action::perform_move(t_battlefield& battlefield, t_map_point_2d point)
 {
@@ -85,7 +86,8 @@ void t_combat_ai_move_action::perform_move(t_battlefield& battlefield, t_map_poi
 
 static bool has_creatures_in_castle(t_battlefield& battlefield, bool defender);
 
-// For one that cannot do anything from a distance. Returns 0 without a castle, if an enemy is in it, or if there is no place to go.
+// For one that cannot do anything from a distance. Returns 0 without a castle, if an enemy is in
+// it, or if there is no place to go.
 VA(0x005e6540, 0x2ad)
 t_counted_ptr<t_abstract_combat_ai_action> generate_hide_in_castle_action(t_combat_creature const& creature)
 {
@@ -217,7 +219,8 @@ t_counted_ptr<t_abstract_combat_ai_action> generate_move_to_tower_action(t_comba
 	return new t_combat_ai_move_action(battlefield, best_point, weight, creature.get_creature_id());
 }
 
-// For one that shoots or casts spells. Returns 0 if there is an enemy in the castle or no place to go.
+// For one that shoots or casts spells. Returns 0 if there is an enemy in the
+// castle or no place to go.
 VA(0x005e6ac0, 0x2ea)
 t_counted_ptr<t_abstract_combat_ai_action> generate_move_to_wall_action(t_combat_creature const& creature)
 {
@@ -236,7 +239,7 @@ t_counted_ptr<t_abstract_combat_ai_action> generate_move_to_wall_action(t_combat
 	t_map_point_2d          best_point;
 	bool                    found = false;
 	int                     best_cost;
-	int                     movement = creature.get_combat_movement();
+	int                     movement = creature.get_combat_movement(); // Dead in retail (never read)
 	int                     end_row = battlefield.get_castle_row() - battlefield.get_wall_thickness() - creature.get_footprint_size();
 
 	for (point.row = creature.get_cell_position().row + 1; point.row < end_row; point.row++)

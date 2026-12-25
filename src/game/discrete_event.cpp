@@ -37,8 +37,8 @@ void t_discrete_event::execute_effects(t_player& player, t_adventure_frame* fram
 		dialog->add_materials(m_materials, true);
 		dialog->set_text(m_message, k_justify_left);
 		dialog->add_ok_button();
-		dialog->open(false);
-		dialog->run_modal(false);
+		dialog->open();
+		dialog->run_modal();
 	}
 }
 

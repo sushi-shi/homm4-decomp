@@ -210,7 +210,7 @@ public:
 		int result = string_insensitive_compare(left->get_name(), right->get_name());
 
 		return result < 0
-		       || result == 0 && string_insensitive_compare(left->get_file_name(), right->get_file_name()) < 0;
+		       || (result == 0 && string_insensitive_compare(left->get_file_name(), right->get_file_name()) < 0);
 	}
 };
 
@@ -225,7 +225,7 @@ public:
 		int left_value = get_map_header(*left).human_team_count;
 		int right_value = get_map_header(*right).human_team_count;
 
-		return left_value < right_value || left_value == right_value && t_sort_name::operator()(left, right);
+		return left_value < right_value || (left_value == right_value && t_sort_name::operator()(left, right));
 	}
 };
 
@@ -240,7 +240,7 @@ public:
 		int left_value = get_map_header(*left).difficulty;
 		int right_value = get_map_header(*right).difficulty;
 
-		return left_value < right_value || left_value == right_value && t_sort_name::operator()(left, right);
+		return left_value < right_value || (left_value == right_value && t_sort_name::operator()(left, right));
 	}
 };
 
@@ -255,7 +255,7 @@ public:
 		int left_value = get_map_header(*left).human_player_count;
 		int right_value = get_map_header(*right).human_player_count;
 
-		return left_value < right_value || left_value == right_value && t_sort_name::operator()(left, right);
+		return left_value < right_value || (left_value == right_value && t_sort_name::operator()(left, right));
 	}
 };
 
@@ -270,7 +270,7 @@ public:
 		int left_value = get_map_header(*left).player_count;
 		int right_value = get_map_header(*right).player_count;
 
-		return left_value < right_value || left_value == right_value && t_sort_name::operator()(left, right);
+		return left_value < right_value || (left_value == right_value && t_sort_name::operator()(left, right));
 	}
 };
 
@@ -285,7 +285,7 @@ public:
 		int left_value = get_map_header(*left).size;
 		int right_value = get_map_header(*right).size;
 
-		return left_value < right_value || left_value == right_value && t_sort_name::operator()(left, right);
+		return left_value < right_value || (left_value == right_value && t_sort_name::operator()(left, right));
 	}
 };
 
@@ -311,7 +311,7 @@ public:
 		bool left_value = left_header.is_multiplayer;
 		bool right_value = right_header.is_multiplayer;
 
-		return left_value < right_value || left_value == right_value && t_sort_name::operator()(left, right);
+		return left_value < right_value || (left_value == right_value && t_sort_name::operator()(left, right));
 	}
 };
 
@@ -339,9 +339,9 @@ t_counted_ptr<t_adventure_map> do_adventure_map_dialogs(t_new_map_dialog* const&
 		t_counted_ptr<t_multi_scenario_dialog> scenario_dialog
 			= new t_multi_scenario_dialog(t_window::get_main_window(), campaign_header, 0, true, 0);
 
-		if (scenario_dialog->run_modal(false) == 0)
+		if (scenario_dialog->run_modal() == 0)
 			return 0;
-		dialog->close(true);
+		dialog->close();
 		paint_windows();
 
 		std::vector<t_player_setup> setups;
@@ -363,9 +363,9 @@ t_counted_ptr<t_adventure_map> do_adventure_map_dialogs(t_new_map_dialog* const&
 		t_counted_ptr<t_new_map_options_dialog> options_dialog;
 
 		options_dialog = new t_new_map_options_dialog(t_window::get_main_window(), header.get_map_header(0));
-		if (options_dialog->run_modal(false) == 0)
+		if (options_dialog->run_modal() == 0)
 			return 0;
-		dialog->close(true);
+		dialog->close();
 		paint_windows();
 
 		t_campaign_file_ref file(file_name);
@@ -385,7 +385,7 @@ DATA(0x00ac0418) static std::string const k_map_type_names[] = {"original", "exp
 DATA(0x00ac0408) static std::string const k_multiplayer_suffix = "_multiplayer";
 
 VA(0x007b04b0, 0x1c5)
-static std::string get_map_type_help_name(t_map_header const& header)
+std::string get_map_type_help_name(t_map_header const& header)
 {
 	std::string name = "map_type_";
 
@@ -409,7 +409,7 @@ static void move_column(t_window* window, int x, int width, bool is_centered)
 			x += (width - rect.width()) / 2;
 		rect.right = x + rect.width();
 		rect.left = x;
-		window->move(rect, true);
+		window->move(rect);
 		window->set_visible(true);
 	}
 }
@@ -422,7 +422,7 @@ void t_new_map_line::set_columns(int name_width, int size_x, int players_x, int 
 	t_screen_rect rect = parent->to_client(name->get_screen_rect());
 
 	rect.right = rect.left + name_width;
-	name->move(rect, true);
+	name->move(rect);
 	move_column(size.get(), size_x, column_width, true);
 	move_column(players.get(), players_x, column_width, true);
 	move_column(humans.get(), humans_x, column_width, true);
@@ -467,52 +467,52 @@ void t_new_map_item::init(t_screen_point point, t_window* parent, t_button_group
 	t_pixel_24 white(255, 255, 255);
 	t_pixel_24 gray(200, 200, 200);
 
-	m_normal_line.name = new t_text_window(font, name_rect, m_normal_window.get(), "", black, false, false);
+	m_normal_line.name = new t_text_window(font, name_rect, m_normal_window.get(), "", black);
 	m_normal_line.name->set_drop_shadow(true, gray);
-	m_normal_line.name->set_center_vertical(true);
+	m_normal_line.name->set_center_vertical();
 	set_help(m_normal_line.name.get(), help_block, "scenario_name");
-	m_highlighted_line.name = new t_text_window(font, name_rect, m_highlighted_window.get(), "", white, false, false);
+	m_highlighted_line.name = new t_text_window(font, name_rect, m_highlighted_window.get(), "", white);
 	m_highlighted_line.name->set_drop_shadow(true, t_pixel_24(0, 0, 0));
-	m_highlighted_line.name->set_center_vertical(true);
+	m_highlighted_line.name->set_center_vertical();
 	m_highlighted_line.name->set_help_balloon_text(k_text_map_name);
 	set_help(m_highlighted_line.name.get(), help_block, "scenario_name");
 
 	t_screen_rect column_rect(0, 0, column_width, rect.height());
 
-	m_normal_line.size = new t_text_window(font, column_rect, m_normal_window.get(), "", black, false, false);
+	m_normal_line.size = new t_text_window(font, column_rect, m_normal_window.get(), "", black);
 	m_normal_line.size->set_drop_shadow(true, gray);
-	m_normal_line.size->set_center_vertical(true);
-	m_normal_line.size->set_center_horizontal(true);
-	m_highlighted_line.size = new t_text_window(font, column_rect, m_highlighted_window.get(), "", white, false, false);
+	m_normal_line.size->set_center_vertical();
+	m_normal_line.size->set_center_horizontal();
+	m_highlighted_line.size = new t_text_window(font, column_rect, m_highlighted_window.get(), "", white);
 	m_highlighted_line.size->set_drop_shadow(true, black);
-	m_highlighted_line.size->set_center_vertical(true);
-	m_highlighted_line.size->set_center_horizontal(true);
-	m_normal_line.players = new t_text_window(font, column_rect, m_normal_window.get(), "", black, false, false);
+	m_highlighted_line.size->set_center_vertical();
+	m_highlighted_line.size->set_center_horizontal();
+	m_normal_line.players = new t_text_window(font, column_rect, m_normal_window.get(), "", black);
 	m_normal_line.players->set_drop_shadow(true, gray);
-	m_normal_line.players->set_center_vertical(true);
-	m_normal_line.players->set_center_horizontal(true);
-	m_highlighted_line.players = new t_text_window(font, column_rect, m_highlighted_window.get(), "", white, false, false);
+	m_normal_line.players->set_center_vertical();
+	m_normal_line.players->set_center_horizontal();
+	m_highlighted_line.players = new t_text_window(font, column_rect, m_highlighted_window.get(), "", white);
 	m_highlighted_line.players->set_drop_shadow(true, black);
-	m_highlighted_line.players->set_center_vertical(true);
-	m_highlighted_line.players->set_center_horizontal(true);
-	m_normal_line.humans = new t_text_window(font, column_rect, m_normal_window.get(), "", black, false, false);
+	m_highlighted_line.players->set_center_vertical();
+	m_highlighted_line.players->set_center_horizontal();
+	m_normal_line.humans = new t_text_window(font, column_rect, m_normal_window.get(), "", black);
 	m_normal_line.humans->set_drop_shadow(true, gray);
-	m_normal_line.humans->set_center_vertical(true);
-	m_normal_line.humans->set_center_horizontal(true);
-	m_highlighted_line.humans = new t_text_window(font, column_rect, m_highlighted_window.get(), "", white, false, false);
+	m_normal_line.humans->set_center_vertical();
+	m_normal_line.humans->set_center_horizontal();
+	m_highlighted_line.humans = new t_text_window(font, column_rect, m_highlighted_window.get(), "", white);
 	m_highlighted_line.humans->set_drop_shadow(true, black);
-	m_highlighted_line.humans->set_center_vertical(true);
-	m_highlighted_line.humans->set_center_horizontal(true);
-	m_normal_line.allies = new t_text_window(font, column_rect, m_normal_window.get(), "", black, false, false);
+	m_highlighted_line.humans->set_center_vertical();
+	m_highlighted_line.humans->set_center_horizontal();
+	m_normal_line.allies = new t_text_window(font, column_rect, m_normal_window.get(), "", black);
 	m_normal_line.allies->set_drop_shadow(true, gray);
-	m_normal_line.allies->set_center_vertical(true);
-	m_normal_line.allies->set_center_horizontal(true);
-	m_highlighted_line.allies = new t_text_window(font, column_rect, m_highlighted_window.get(), "", white, false, false);
+	m_normal_line.allies->set_center_vertical();
+	m_normal_line.allies->set_center_horizontal();
+	m_highlighted_line.allies = new t_text_window(font, column_rect, m_highlighted_window.get(), "", white);
 	m_highlighted_line.allies->set_drop_shadow(true, black);
-	m_highlighted_line.allies->set_center_vertical(true);
-	m_highlighted_line.allies->set_center_horizontal(true);
-	m_map_type_window = new t_bitmap_layer_window(0, t_screen_point(0, point.y), parent, true);
-	m_difficulty_window = new t_bitmap_layer_window(0, t_screen_point(0, point.y), parent, true);
+	m_highlighted_line.allies->set_center_vertical();
+	m_highlighted_line.allies->set_center_horizontal();
+	m_map_type_window = new t_bitmap_layer_window(0, t_screen_point(0, point.y), parent);
+	m_difficulty_window = new t_bitmap_layer_window(0, t_screen_point(0, point.y), parent);
 }
 
 VA(0x007b18e0, 0x26)
@@ -649,8 +649,8 @@ void t_new_map_item::set_visible(bool visible)
 DATA(0x00ac03d8) extern t_external_string const k_text_cancel_button("cancel");
 DATA(0x00ac03c0) extern t_external_string const k_text_next("new_map_next.misc");
 DATA(0x00ac03a8) extern t_external_string const k_text_play_this_map("play_map");
-DATA(0x00ac0390) static t_external_string const k_text_choose_map("choose_map"); // not used
-DATA(0x00ac0378) extern t_external_string const k_text_cancel_help("cancel");    // not used
+DATA(0x00ac0390) static t_external_string const k_text_choose_map("choose_map"); // Dead in retail (never read)
+DATA(0x00ac0378) extern t_external_string const k_text_cancel_help("cancel");    // Dead in retail (never read)
 
 VA(0x007b2b30, 0x91c)
 t_new_map_dialog::t_new_map_dialog(t_window* parent, bool only_select)
@@ -671,7 +671,7 @@ t_new_map_dialog::t_new_map_dialog(t_window* parent, bool only_select)
 	rect += t_screen_point((parent_rect.width() - rect.width()) / 2, (parent_rect.height() - rect.height()) / 2);
 	rect.right += k_drop_shadow_size;
 	rect.bottom += k_drop_shadow_size;
-	m_background = new t_bitmap_layer_window(m_bitmaps->find("background"), t_screen_point(0, 0), this, true);
+	m_background = new t_bitmap_layer_window(m_bitmaps->find("background"), t_screen_point(0, 0), this);
 	m_background->set_drop_shadow(true);
 	m_column_width = m_bitmaps->find("column_width")->get_width();
 
@@ -680,11 +680,11 @@ t_new_map_dialog::t_new_map_dialog(t_window* parent, bool only_select)
 
 	button->set_click_handler(bound_handler(*this, &t_new_map_dialog::cancel));
 	set_help(button, help_block, "cancel");
-	button->add_hotkey(t_key_event(k_key_escape, 0));
+	button->add_hotkey(t_key_event(k_key_escape));
 	m_begin_button = new t_button(g_large_button.get(), find_location("begin_button"), m_background.get(), k_text_next);
 	m_begin_button->set_click_handler(bound_handler(*this, &t_new_map_dialog::begin));
 	set_help(m_begin_button.get(), help_block, "next");
-	m_begin_button->add_hotkey(t_key_event(k_key_enter, 0));
+	m_begin_button->add_hotkey(t_key_event(k_key_enter));
 	create_controls();
 	init(rect);
 }
@@ -718,12 +718,12 @@ t_toggle_button* t_new_map_dialog::create_toggle_button(std::string const& name,
 	return button;
 }
 
-// Not used: their constructors show them.
+// Dead in retail (never read): the game constructs them.
 static t_screen_point const k_title_margin(8, 4);
 static int const            k_title_height = k_title_margin.y + 44;
 
 DATA(0x00ac0358) static t_external_string const k_text_details("details");
-DATA(0x00ac0340) static t_external_string const k_text_details_help("details_help"); // not used
+DATA(0x00ac0340) static t_external_string const k_text_details_help("details_help"); // Dead in retail (never read)
 
 VA(0x007b3ce0, 0x17d1)
 void t_new_map_dialog::create_controls()
@@ -733,20 +733,20 @@ void t_new_map_dialog::create_controls()
 	t_help_block const&   help_block = get_help_block("file_open");
 	t_bitmap_layer const* layer = m_bitmaps->find("choose_file_grid");
 
-	m_grid = new t_bitmap_layer_window(layer, origin, m_background.get(), true);
+	m_grid = new t_bitmap_layer_window(layer, origin, m_background.get());
 	m_line_rect = m_bitmaps->find("line_width")->get_rect() - layer->get_rect().top_left();
 	point = m_bitmaps->find("map_title")->get_rect().top_left() - layer->get_rect().top_left();
 	m_sort_order = k_sort_map_type;
 	m_name_button = new t_toggle_button(point, m_grid.get(), true);
 
 	t_text_window* title = new t_text_window(get_font(40), t_screen_rect(0, 0, layer->get_width() - 8, 44),
-	                                         m_name_button.get(), k_text_map_name, t_pixel_24(0, 0, 0), false, false);
+	                                         m_name_button.get(), k_text_map_name, t_pixel_24(0, 0, 0));
 
 	title->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-	title->set_center_vertical(true);
+	title->set_center_vertical();
 	m_name_button->set_released_image(title);
 
-	// Dead in retail (never read): 2002 has the two calls here.
+	// Dead in retail (never read): the debug build has the two calls here.
 	t_screen_point title_origin = layer->get_rect().top_left();
 
 	m_name_button->set_click_handler(add_2nd_argument(bound_handler(*this, &t_new_map_dialog::sort_maps), k_sort_name));
@@ -787,7 +787,7 @@ void t_new_map_dialog::create_controls()
 	position -= line_layer->get_rect().top_left();
 	for (int column = 0; column < 7; column++)
 	{
-		m_vertical_lines.push_back(new t_bitmap_layer_window(line_layer, position, m_grid.get(), true));
+		m_vertical_lines.push_back(new t_bitmap_layer_window(line_layer, position, m_grid.get()));
 		position.x -= m_column_width + line_width;
 	}
 
@@ -813,10 +813,10 @@ void t_new_map_dialog::create_controls()
 	set_help(m_allies_button.get(), help_block, "allied");
 	m_map_type_button = create_toggle_button("map_type", button_origin, k_sort_map_type, m_grid.get());
 	set_help(m_map_type_button.get(), help_block, "map_type");
-	t_window* window = new t_bitmap_layer_window(m_bitmaps->find("description_box"), origin, m_background.get(), true);
+	// the parent keeps it
+	t_window* window = new t_bitmap_layer_window(m_bitmaps->find("description_box"), origin, m_background.get());
 	rect = m_bitmaps->find("description")->get_rect() + origin;
-	m_description_window = new t_text_window(get_font(16), rect, m_background.get(), "", t_pixel_24(0, 0, 0), false,
-	                                         false);
+	m_description_window = new t_text_window(get_font(16), rect, m_background.get(), "", t_pixel_24(0, 0, 0));
 	m_description_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 
 	t_button* button = new t_button(g_large_button.get(), find_location("details_button"), m_background.get(), k_text_details);
@@ -948,7 +948,7 @@ void t_new_map_dialog::set_columns()
 	t_screen_rect rect = m_grid->to_client(m_name_button->get_screen_rect());
 
 	rect.right = rect.left + x;
-	m_name_button->move(rect, true);
+	m_name_button->move(rect);
 	for (int i = 0; i < m_items.size(); i++)
 		m_items[i].set_columns(x, size_x, players_x, humans_x, allies_x, difficulty_x, map_type_x, m_column_width);
 
@@ -1070,7 +1070,7 @@ void t_new_map_dialog::file_double_clicked(int line)
 		}
 	}
 	m_modal_result = 1;
-	close(true);
+	close();
 }
 
 VA(0x007b6d80, 0x2a9)
@@ -1096,14 +1096,14 @@ void t_new_map_dialog::begin(t_button* button)
 		}
 	}
 	m_modal_result = 1;
-	close(true);
+	close();
 }
 
 VA(0x007b7030, 0x11)
 void t_new_map_dialog::cancel(t_button* button)
 {
 	m_modal_result = 0;
-	close(true);
+	close();
 }
 
 VA(0x007b7050, 0x149)
@@ -1113,7 +1113,7 @@ void t_new_map_dialog::scenario_details(t_button* button)
 		= new t_new_game_details_dialog(m_show_size, m_show_difficulty, m_show_players, m_show_humans, m_show_allies,
 	                                    m_show_map_type, get_parent());
 
-	if (dialog->run_modal(false) == 0)
+	if (dialog->run_modal() == 0)
 		return;
 	m_show_size = dialog->size_checked();
 	m_show_difficulty = dialog->difficulty_checked();

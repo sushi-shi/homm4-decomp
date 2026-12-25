@@ -476,7 +476,7 @@ void t_creature_array::process_new_day(bool creatures_grow)
 	t_adventure_map* map = get_map();
 	t_player*        owner = get_owner();
 	int              day = 0;
-	bool             at_sea = is_boat();
+	bool             at_sea = is_boat(); // Dead in retail (never read)
 
 	if (map != 0)
 		day = map->get_day();
@@ -871,11 +871,11 @@ void t_creature_array::add_experience(int experience, t_adventure_frame* frame, 
 				text = replace_keywords(k_max_level_reached, limited_heroes.front());
 			else
 				text = replace_keywords(k_max_level_reached_multiple, limited_heroes);
-			dialog->set_text(text, k_justify_center);
+			dialog->set_text(text);
 			dialog->add_ok_button();
 			dialog->set_title(k_max_level_reached_title);
-			dialog->open(false);
-			dialog->run_modal(false);
+			dialog->open();
+			dialog->run_modal();
 		}
 	}
 }
@@ -1513,8 +1513,8 @@ t_skill_mastery t_creature_array::get_stealth_level() const
 	return result;
 }
 
-// Newer than the map of 2002, so its place is not known.
-// Folded with t_combat_object_base::can_be_attacked.
+// Newer than the debug map, so its place is not known. Folded with
+// t_combat_object_base::can_be_attacked.
 bool t_creature_array::select_on_map()
 {
 	return false;

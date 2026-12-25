@@ -27,7 +27,7 @@ from datetime import datetime, timezone
 from functools import cache
 from pathlib import Path
 
-from homm4.core.project import ROOT, SPEC, find_ci, includes, toolchain
+from homm4.core.project import ROOT, SPEC, directx, find_ci, includes, toolchain
 
 PREFIX = ROOT / "build/wineprefix"
 #: The folder on drive C: that the game was compiled in, and the two folders of ours that it was: the original
@@ -60,7 +60,7 @@ def links() -> dict[str, Path]:
     """Folder on drive C: -> what `homm4 init` links there. The compiler sees only
     these names and `GAME`: the length of every path it is given moves its heap, and
     with it the order of the functions it writes."""
-    table = {"Work/include": ROOT / "include", "Work/vendor": ROOT / "vendor"}
+    table = {"Work/include": ROOT / "include", "Work/vendor": ROOT / "vendor", "mssdk/include": directx() / "include"}
     for compiler in SPEC["toolchain"]["compilers"]:
         home = "Program Files/Microsoft Visual Studio" if compiler == SPEC["toolchain"]["default"] else compiler
         table[f"{home}/VC98/Include"] = toolchain(compiler) / "include"
@@ -164,7 +164,7 @@ def tool(name: str, arguments: list[str], output: Path) -> None:
     tree = toolchain(SPEC["toolchain"]["default"])
     output.unlink(missing_ok=True)
     code, text = run([str(find_ci(tree / "bin", name)), "/nologo", *arguments], cwd=output.parent, outputs=[output],
-                     INCLUDE=";".join(map(windows, [*includes(), tree / "include"])), LIB=windows(tree / "lib"))
+                     INCLUDE=";".join(map(windows, [*includes(), directx() / "include", tree / "include"])), LIB=windows(tree / "lib"))
     if code:
         raise SystemExit(f"[{name}] {output.name}:\n{text}")
 

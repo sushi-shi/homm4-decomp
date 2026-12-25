@@ -46,7 +46,8 @@ t_buy_building_detail::t_buy_building_detail(t_town* town, t_town_building build
 	t_screen_rect                rect = bitmaps->find("background")->get_rect();
 	t_help_block const&          help = get_help_block("town_hall");
 	t_bitmap_layer const*        background = bitmaps->find("background");
-	t_window*                    background_window = new t_bitmap_layer_window(background, t_screen_point(0, 0), this, true);
+	// the parent keeps it
+	t_window*                    background_window = new t_bitmap_layer_window(background, t_screen_point(0, 0), this);
 	m_bitmaps = k_bitmaps.get();
 
 
@@ -57,9 +58,9 @@ t_buy_building_detail::t_buy_building_detail(t_town* town, t_town_building build
 	t_text_window*           text_window;
 
 	text = k_text_title;
-	text_window = new t_text_window(get_font(text_rect.height()), text_rect, this, text, t_pixel_24(0, 0, 0), false, false);
-	text_window->set_center_horizontal(true);
-	text_window->set_center_vertical(true);
+	text_window = new t_text_window(get_font(text_rect.height()), text_rect, this, text, t_pixel_24(0, 0, 0));
+	text_window->set_center_horizontal();
+	text_window->set_center_vertical();
 	text_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 
 	t_screen_point position;
@@ -72,19 +73,20 @@ t_buy_building_detail::t_buy_building_detail(t_town* town, t_town_building build
 
 	position = t_screen_point((layer->get_width() - icon->get_width()) / 2, (layer->get_height() - icon->get_height()) / 2);
 
-	t_window* window = new t_bitmap_layer_window(icon, layer->get_rect().top_left() + position, this, true);
+	// the parent keeps it
+	t_window* window = new t_bitmap_layer_window(icon, layer->get_rect().top_left() + position, this);
 
 	text_rect = bitmaps->find("structure_name")->get_rect();
-	text_window = new t_text_window(get_font(14), text_rect, this, traits.name.c_str(), t_pixel_24(0, 0, 0), false, false);
-	text_window->set_center_horizontal(true);
-	text_window->set_center_vertical(true);
+	text_window = new t_text_window(get_font(14), text_rect, this, traits.name.c_str(), t_pixel_24(0, 0, 0));
+	text_window->set_center_horizontal();
+	text_window->set_center_vertical();
 	text_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 
 	layer = bitmaps->find("description");
 	text_rect = layer->get_rect();
-	text_window = new t_text_window(get_font(18), text_rect, this, traits.help_text, t_pixel_24(0, 0, 0), false, false);
-	text_window->set_center_horizontal(true);
-	text_window->set_center_vertical(true);
+	text_window = new t_text_window(get_font(18), text_rect, this, traits.help_text, t_pixel_24(0, 0, 0));
+	text_window->set_center_horizontal();
+	text_window->set_center_vertical();
 	text_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 
 	t_adventure_map* map = town->get_map();
@@ -103,9 +105,9 @@ t_buy_building_detail::t_buy_building_detail(t_town* town, t_town_building build
 		text = k_text_already_built;
 	else
 		text = town->get_requirements_text(building);
-	text_window = new t_text_window(get_font(19), layer->get_rect(), this, text, t_pixel_24(0, 0, 0), false, false);
-	text_window->set_center_horizontal(true);
-	text_window->set_center_vertical(true);
+	text_window = new t_text_window(get_font(19), layer->get_rect(), this, text, t_pixel_24(0, 0, 0));
+	text_window->set_center_horizontal();
+	text_window->set_center_vertical();
 	text_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 
 	t_button* button;
@@ -117,13 +119,13 @@ t_buy_building_detail::t_buy_building_detail(t_town* town, t_town_building build
 		button = new t_button(k_buy_button.get(), layer->get_rect().top_left(), this, "");
 		button->set_click_handler(bound_handler(*this, &t_buy_building_detail::buy));
 		set_help(button, help, "buy");
-		button->add_hotkey(t_key_event(k_hotkey_buy.c_str()[0], 0));
+		button->add_hotkey(t_key_event(k_hotkey_buy.c_str()[0]));
 	}
 	layer = bitmaps->find("cancel_button");
 	button = new t_button(g_cancel_button.get(), layer->get_rect().top_left(), this, "");
 	button->set_click_handler(bound_handler(*this, &t_buy_building_detail::cancel));
 	set_help(button, help, "cancel");
-	button->add_hotkey(t_key_event(k_key_escape, 0));
+	button->add_hotkey(t_key_event(k_key_escape));
 	create_material_icons(traits.cost);
 	rect += t_screen_point((parent->get_width() - rect.width()) / 2, (parent->get_height() - rect.height()) / 2);
 	init(rect);
@@ -132,13 +134,13 @@ t_buy_building_detail::t_buy_building_detail(t_town* town, t_town_building build
 void t_buy_building_detail::buy(t_button* button)
 {
 	m_modal_result = 1;
-	close(true);
+	close();
 }
 
 void t_buy_building_detail::cancel(t_button* button)
 {
 	m_modal_result = 0;
-	close(true);
+	close();
 }
 
 void t_buy_building_detail::close_dialog()
@@ -181,14 +183,12 @@ void t_buy_building_detail::create_material_icons(t_material_array const& cost)
 			t_text_window* text_window;
 
 			rect = m_bitmaps->find(format_string("resource_%i", number))->get_rect();
-			window = new t_bitmap_layer_window(m_material_icons->find(k_material_keyword[i]), rect.top_left() + offset, this,
-			                                   true);
+			window = new t_bitmap_layer_window(m_material_icons->find(k_material_keyword[i]), rect.top_left() + offset, this);
 			set_help(window, help, k_material_keyword[i]);
 			text = format_string("%i", cost[i]);
 			text_rect = m_bitmaps->find(format_string("resource_%i_text", number))->get_rect();
-			text_window = new t_text_window(get_font(text_rect.height()), text_rect, this, text, t_pixel_24(0, 0, 0), false,
-			                                false);
-			text_window->set_center_horizontal(true);
+			text_window = new t_text_window(get_font(text_rect.height()), text_rect, this, text, t_pixel_24(0, 0, 0));
+			text_window->set_center_horizontal();
 			number++;
 		}
 	}

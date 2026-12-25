@@ -83,11 +83,10 @@ void t_quicksand::on_placed()
 	{
 		for (offset.column = 0; offset.column < size; offset.column++)
 		{
-			if (*is_covered++)
-			{
-				cell = position + offset;
-				m_battlefield.get_cell(cell).set_quicksand(true);
-			}
+			if (!*is_covered++)
+				continue;
+			cell = position + offset;
+			m_battlefield.get_cell(cell).set_quicksand(true);
 		}
 	}
 }
@@ -214,7 +213,8 @@ VA(0x007f2090, 0x13f)
 void t_quicksand_spell::initiate_remote_casting()
 {
 	t_combat_target_list targets;
-	// Set here and again by the loop, as in get_lowest_melee_retaliation: the code of the Chinese edition has room for both.
+	// Set here and again by the loop, as in get_lowest_melee_retaliation: the code of the Chinese
+	// edition has room for both.
 	t_map_point_2d_list::iterator iterator = m_points.begin();
 
 	for (iterator = m_points.begin(); iterator != m_points.end(); iterator++)
@@ -383,7 +383,7 @@ t_mouse_window* t_quicksand_spell::mouse_move(t_screen_point const& point, std::
 	if (steps < abs(offset.column))
 		steps = abs(offset.column);
 
-	int power = m_caster->get_spell_power(m_spell, -1);
+	int power = m_caster->get_spell_power(m_spell);
 	int i;
 
 	for (i = 0; i < steps; i++)
@@ -438,7 +438,7 @@ bool t_quicksand_spell::left_click(t_screen_point const& point)
 	m_squares = count_squares(cell);
 	m_points.push_back(cell);
 	m_last_point = point;
-	m_battlefield.get_window()->set_cursor(m_cursor, true);
+	m_battlefield.get_window()->set_cursor(m_cursor);
 	m_is_drawing = true;
 	return true;
 }

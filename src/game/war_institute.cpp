@@ -11,6 +11,7 @@
 #include "bitmap_group_cache.h"
 #include "creature_icon_window.h"
 #include "dialog_war_institute.h"
+#include "elements_of.h"
 #include "external_string.h"
 #include "font.h"
 #include "hero.h"
@@ -122,7 +123,7 @@ void t_war_institute::activate_trigger(t_army* army, t_adv_map_point const& poin
 	t_sound_cache music = get_music_playing();
 
 	stop_music();
-	get_dialog_sound(k_dialog_sound_military)->play(get_sound_volume(), false, false);
+	get_dialog_sound(k_dialog_sound_military)->play(get_sound_volume());
 	if (eligible_heroes.empty())
 	{
 		std::string text;
@@ -132,17 +133,17 @@ void t_war_institute::activate_trigger(t_army* army, t_adv_map_point const& poin
 			text = get_text("heroes_dead");
 			if (text == "")
 				text = k_text_dead_heroes_ineligible;
-			ok_dialog(text, get_dialog_bottom(point), "", false);
+			ok_dialog(text, get_dialog_bottom(point));
 		}
 		else if (heroes.size() > 0)
 		{
 			text = get_text("Empty");
-			ok_dialog(text, get_dialog_bottom(point), "", false);
+			ok_dialog(text, get_dialog_bottom(point));
 		}
 		else
 		{
 			text = get_text("need_hero");
-			ok_dialog(text, get_dialog_bottom(point), "", false);
+			ok_dialog(text, get_dialog_bottom(point));
 		}
 		play_music(music);
 		return;
@@ -160,7 +161,7 @@ void t_war_institute::activate_trigger(t_army* army, t_adv_map_point const& poin
 	t_counted_ptr<t_basic_dialog> dialog;
 
 	dialog = new t_basic_dialog(0);
-	dialog->set_text(get_text("paid"), k_justify_center);
+	dialog->set_text(get_text("paid"));
 	for (i = 0; i < buyers.size(); i++)
 	{
 		skills = get_upgradable_skills(buyers[i]);
@@ -170,8 +171,8 @@ void t_war_institute::activate_trigger(t_army* army, t_adv_map_point const& poin
 		buyers[i]->set_visited(*this, true);
 	}
 	dialog->add_ok_button();
-	dialog->open(false);
-	dialog->run_modal(false);
+	dialog->open();
+	dialog->run_modal();
 	play_music(music);
 }
 
@@ -199,9 +200,9 @@ static void show_upgraded_hero_skill(t_hero* hero, t_skill skill, t_basic_dialog
 	rect -= t_screen_point(rect.right / 2, 0);
 	rect += center;
 
-	t_text_window* text_window = new t_text_window(font, rect, window, name, t_pixel_24(0, 0, 0), false, false);
+	t_text_window* text_window = new t_text_window(font, rect, window, name, t_pixel_24(0, 0, 0));
 
-	text_window->set_center_horizontal(true);
+	text_window->set_center_horizontal();
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	center.y += 45;
 
@@ -212,9 +213,9 @@ static void show_upgraded_hero_skill(t_hero* hero, t_skill skill, t_basic_dialog
 	rect = portrait->get_client_rect();
 	rect -= t_screen_point(rect.width() / 2, 0);
 	rect += center;
-	portrait->move(rect, true);
+	portrait->move(rect);
 	window->set_size_from_children();
-	dialog->add_display_window(window, hero->get_name(false, -1));
+	dialog->add_display_window(window, hero->get_name(false));
 }
 
 VA(0x008cb2c0, 0x22f)
@@ -241,7 +242,7 @@ std::vector<t_skill> t_war_institute::get_upgradable_skills(t_hero* hero) const
 
 	t_skill_set const* sets[] = {&m_preferred_skills, &m_allowed_skills};
 
-	for (i = 0; i < sizeof(sets) / sizeof(sets[0]); i++)
+	for (i = 0; i < ELEMENTS_OF(sets); i++)
 	{
 		t_skill_set const* set = sets[i];
 
@@ -279,7 +280,7 @@ std::vector<t_hero*> t_war_institute::select_heroes_dialog(std::vector<t_hero*> 
 
 	dialog = new t_dialog_war_institute(frame);
 	dialog->init_dialog(heroes, accepted_heroes, *this, army);
-	dialog->run_modal(false);
+	dialog->run_modal();
 	return dialog->get_selected_heroes();
 }
 

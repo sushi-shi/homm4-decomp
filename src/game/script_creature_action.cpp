@@ -121,13 +121,13 @@ void t_script_give_creatures::do_action(t_creature_array*                       
 	for (int i = 0; i < t_creature_array::k_size; i++)
 	{
 		t_creature_stack& stack = (*army)[i];
-		t_creature const* creature = stack.get_creature();
+		t_creature const* creature = stack.get_creature(); // Dead in retail (never read)
 
 		if (stack.can_add(get_creature_type()))
 			can_add = true;
 	}
 	if (can_add)
-		army->add(get_creature_type(), get_quantity(), -1);
+		army->add(get_creature_type(), get_quantity());
 	else
 	{
 		if (army->get_owner() != 0 && army->get_owner()->is_computer())
@@ -141,7 +141,7 @@ void t_script_give_creatures::do_action(t_creature_array*                       
 		{
 			t_creature_array creatures;
 
-			creatures.add(get_creature_type(), get_quantity(), -1);
+			creatures.add(get_creature_type(), get_quantity());
 
 			t_adventure_frame* frame = army->get_adventure_frame();
 
@@ -168,7 +168,7 @@ void t_script_give_creatures::finish_execute(t_counted_ptr<t_script_action_execu
 		{
 			t_creature_array creatures;
 
-			creatures.add(get_creature_type(), get_quantity(), -1);
+			creatures.add(get_creature_type(), get_quantity());
 
 			t_adventure_frame* frame = army->get_adventure_frame();
 
@@ -217,7 +217,7 @@ void t_script_take_creatures::do_action(t_creature_array*                       
 	}
 	if (army->empty() || !army->is_alive())
 	{
-		army->add(get_creature_type(), 1, -1);
+		army->add(get_creature_type(), 1);
 		if (quantity != get_quantity())
 			quantity++;
 	}

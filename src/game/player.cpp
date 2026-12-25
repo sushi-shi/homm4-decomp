@@ -130,12 +130,32 @@ void t_player::common_construct()
 VA(0x007e00d0, 0x15f)
 void t_player::add(t_caravan* caravan)
 {
+#ifndef NDEBUG
+	t_caravan_set::iterator i;
+
+	for (i = m_caravans.begin(); i != m_caravans.end(); i++)
+	{
+		assert(caravan != *i);
+		assert((*i)->get_owner() == this);
+	}
+	assert(caravan->get_owner() == this);
+#endif
 	m_caravans.insert(caravan);
 }
 
 VA(0x007e0230, 0x158)
 void t_player::add(t_adv_dwelling* dwelling)
 {
+#ifndef NDEBUG
+	std::list<t_counted_ptr<t_adv_dwelling> >::iterator j;
+
+	for (j = m_dwellings.begin(); j != m_dwellings.end(); j++)
+	{
+		assert(dwelling != *j);
+		assert((*j)->get_owner() == this);
+	}
+	assert(dwelling->get_owner() == this);
+#endif
 	std::list<t_counted_ptr<t_adv_dwelling> >::reverse_iterator i;
 
 	for (i = m_dwellings.rbegin(); i != m_dwellings.rend(); i++)
@@ -152,6 +172,17 @@ void t_player::add(t_adv_dwelling* dwelling)
 VA(0x007e0390, 0x163)
 void t_player::add_army(t_army* army)
 {
+#ifndef NDEBUG
+	t_army_array::iterator j;
+
+	assert(!army->is_graveyard());
+	for (j = m_armies->begin(); j != m_armies->end(); j++)
+	{
+		assert(army != *j);
+		assert((*j)->get_owner() == this);
+	}
+	assert(army->get_owner() == this);
+#endif
 	t_army_array::reverse_iterator i;
 
 	for (i = m_armies->rbegin(); i != m_armies->rend(); i++)
@@ -168,6 +199,17 @@ void t_player::add_army(t_army* army)
 VA(0x007e0500, 0x16c)
 void t_player::add_graveyard(t_army* graveyard)
 {
+#ifndef NDEBUG
+	t_army_array::iterator j;
+
+	assert(graveyard->is_graveyard());
+	for (j = m_graveyards->begin(); j != m_graveyards->end(); j++)
+	{
+		assert(graveyard != *j);
+		assert((*j)->get_owner() == this);
+	}
+	assert(graveyard->get_owner() == this);
+#endif
 	t_army_array::reverse_iterator i;
 
 	for (i = m_graveyards->rbegin(); i != m_graveyards->rend(); i++)
@@ -200,6 +242,16 @@ void t_player::add(t_sanctuary* sanctuary)
 VA(0x007e07d0, 0x158)
 void t_player::add_garrison(t_ownable_garrisonable_adv_object* garrison)
 {
+#ifndef NDEBUG
+	t_garrison_list::iterator j;
+
+	for (j = m_garrisons.begin(); j != m_garrisons.end(); j++)
+	{
+		assert(garrison != *j);
+		assert((*j)->get_owner() == this);
+	}
+	assert(garrison->get_owner() == this);
+#endif
 	t_garrison_list::reverse_iterator i;
 
 	for (i = m_garrisons.rbegin(); i != m_garrisons.rend(); i++)
@@ -232,6 +284,16 @@ void t_player::add(t_quest_origin_site* site)
 VA(0x007e0a20, 0xef)
 void t_player::add_object(t_adventure_object* object)
 {
+#ifndef NDEBUG
+	std::vector<t_counted_ptr<t_adventure_object> >::iterator j;
+
+	for (j = m_objects.begin(); j != m_objects.end(); j++)
+	{
+		assert(object != *j);
+		assert((*j)->get_owner() == this);
+	}
+	assert(object->get_owner() == this);
+#endif
 	std::vector<t_counted_ptr<t_adventure_object> >::reverse_iterator i;
 
 	for (i = m_objects.rbegin(); i != m_objects.rend(); i++)
@@ -248,6 +310,16 @@ void t_player::add_object(t_adventure_object* object)
 VA(0x007e0b10, 0x14b)
 void t_player::add_town(t_town* town)
 {
+#ifndef NDEBUG
+	t_town_list::iterator j;
+
+	for (j = m_towns->begin(); j != m_towns->end(); j++)
+	{
+		assert(town != *j);
+		assert((*j)->get_owner() == this);
+	}
+	assert(town->get_owner() == this);
+#endif
 	t_town_list::reverse_iterator i;
 
 	for (i = m_towns->rbegin(); i != m_towns->rend(); i++)
@@ -264,6 +336,16 @@ void t_player::add_town(t_town* town)
 VA(0x007e0c60, 0xef)
 void t_player::add(t_mine* mine)
 {
+#ifndef NDEBUG
+	std::vector<t_counted_ptr<t_mine> >::iterator j;
+
+	for (j = m_mines.begin(); j != m_mines.end(); j++)
+	{
+		assert(mine != *j);
+		assert((*j)->get_owner() == this);
+	}
+	assert(mine->get_owner() == this);
+#endif
 	std::vector<t_counted_ptr<t_mine> >::reverse_iterator i;
 
 	for (i = m_mines.rbegin(); i != m_mines.rend(); i++)
@@ -436,9 +518,11 @@ t_material_array t_player::get_income(int day) const
 	return income;
 }
 
-// The text that the kingdom window shows for a material: what mines, towns, creatures and garrisons bring in a day.
+// The text that the kingdom window shows for a material: what mines, towns, creatures and
+// garrisons bring in a day.
 //
-// Evidence: size and calls of the debug build, but for 3 bytes: there the creatures of a garrison lie behind the first 128 bytes.
+// Evidence: size and calls of the debug build, but for 3 bytes: there the creatures of a garrison
+// lie behind the first 128 bytes.
 VA(0x007e1260, 0x7cc)
 void t_player::get_income_text(int day, int material, std::string& text)
 {
@@ -681,9 +765,9 @@ bool t_player::write(std::streambuf& stream) const
 	return true;
 }
 
-// Evidence: up to version 9 the debug build has the same calls and sizes. The Mac version (0x406420) tests in the same order.
-// The `else` in front of the test for the name is chosen, not proven: the code of Complete speaks for it, the
-// Chinese edition and 2002 fit both.
+// Evidence: up to version 9 the debug build has the same calls and sizes. The Mac version
+// (0x406420) tests in the same order. The `else` in front of the test for the name is chosen, not
+// proven: the code of Complete speaks for it, the Chinese edition and the debug build fit both.
 VA(0x007e2600, 0x63d)
 bool t_player::read(std::streambuf& stream, int map_version)
 {
@@ -935,7 +1019,8 @@ void t_player::ai_start_turn(t_adventure_map& map)
 			{
 				t_creature_type          creature = get_traits(type, building).creature;
 				t_creature_traits const& traits = get_traits(creature);
-				// Retail bug: the bonus is at most 50 percent, so the division gives 0 and the computer does not count a noble.
+				// Retail bug: the bonus is at most 50 percent, so the division gives 0 and the
+				// computer does not count a noble.
 				float                    factor = 1.0f + town.get_nobility_bonus() / 100;
 
 				if (town.has(k_building_breeding_pit))
@@ -953,7 +1038,8 @@ void t_player::ai_start_turn(t_adventure_map& map)
 	ai_calculate_reserved_funds(-1);
 }
 
-// Evidence: calls and size of the debug build, but for 3 bytes (its new_option lies 4 bytes further down in the frame).
+// Evidence: calls and size of the debug build, but for 3 bytes (its new_option lies 4 bytes
+// further down in the frame).
 VA(0x007e3080, 0x3b9)
 void t_player::ai_calculate_resource_demand(int day)
 {
@@ -1311,7 +1397,7 @@ void t_player::net_send_funds()
 		t_counted_ptr<t_network_message> message = new t_network_message(k_message_player_funds);
 
 		::write(*message, &m_funds, sizeof(m_funds));
-		get_network_manager()->send(get_network_id(), message, false, true);
+		get_network_manager()->send(get_network_id(), message);
 	}
 	catch (std::exception& error)
 	{
@@ -1435,11 +1521,14 @@ void t_player::set_password(std::string const& password)
 	m_has_password = true;
 }
 
+// Evidence: the debug build sets the flag without a call and has no clear_password here. In
+// Complete the call is needed: with a plain assignment the compiler copies _Tidy into
+// clear_password, and the original calls it.
 VA(0x007e4290, 0xe2)
 void t_player::set_to_computer()
 {
 	clear_password();
-	m_is_local = true;
+	set_local_flag(true);
 	m_is_computer = true;
 }
 
@@ -1485,8 +1574,8 @@ void enemy_point_filterer(t_adv_map_point const& point, bool& is_blocked, t_enem
 
 }
 
-// Evidence: the debug build has two asserts of this size in front of the marker; what they say is ours. It is older and does
-// not have the last argument.
+// Evidence: the debug build has two asserts of this size in front of the marker; what they say is
+// ours. It is older and does not have the last argument.
 VA(0x007e4410, 0x45a)
 t_town* find_nearest_town(t_adventure_map* map, t_player* player, t_adv_map_point const& start, t_adv_map_point& destination,
                           t_creature_array* army, t_town const* excluded_town, bool* enemy_near, bool* no_space,
@@ -1590,8 +1679,8 @@ void t_player::eliminate()
 	clear_password();
 }
 
-// By the size of the map, and by how strong the winner was: up to a third, a half, two thirds, one and one and a
-// half times the loser.
+// By the size of the map, and by how strong the winner was: up to a third, a half, two thirds, one
+// and one and a half times the loser.
 DATA(0x0098eb00)
 static int const k_victory_points[k_map_size_count][5] =
 {

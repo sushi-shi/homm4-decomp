@@ -122,7 +122,8 @@ bool t_adventure_event_mover::read(std::streambuf& stream, int version)
 
 		stream >> start;
 		stream >> destination;
-		// Retail bug: the casts make copies, so an event of an old file knows neither of the two places.
+		// Retail bug: the casts make copies, so an event of an old file knows
+		// neither of the two places.
 		static_cast<t_level_map_point_2d>(m_start) = start;
 		static_cast<t_level_map_point_2d>(m_destination) = destination;
 	}

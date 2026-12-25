@@ -103,7 +103,8 @@ double const k_weekly_interest = 0.1;
 DATA(0x00acffe8)
 double const k_daily_interest = pow(1.0 + k_weekly_interest, 1.0 / 7.0) - 1.0;
 
-// The part of their spell points that a visit gives back to the heroes, in percent, by the level of the mage guild.
+// The part of their spell points that a visit gives back to the heroes, in percent, by the
+// level of the mage guild.
 DATA(0x00995d20)
 int const k_mage_guild_spell_points[k_max_spell_level + 1] = { 0, 35, 50, 65, 80, 100 };
 
@@ -822,11 +823,13 @@ bool is_legal(t_town_type town, t_town_building building)
 	return k_legal[town][building];
 }
 
-// Dead in retail (never called), and incomplete: in 2002 (0x21f bytes) two more calls follow init(), at 0x1df and at 0x1f6.
-// By their distances the first asks a member function without arguments, stores its result in a member of the town, and the
-// second calls a function of another member. Which ones is not known; the empty name of the model is a guess too.
+// Dead in retail (never called), and incomplete: in the debug build (0x21f bytes) two more calls
+// follow init(), at 0x1df and at 0x1f6. By their distances the first asks a member function without
+// arguments, stores its result in a member of the town, and the second calls a function of another
+// member. Which ones is not known. The name of the model is from the Mac version, which kept the
+// text without the function.
 t_town::t_town()
-	: t_abstract_town("")
+	: t_abstract_town("castle-towns.order fort")
 {
 	init();
 }
@@ -1010,7 +1013,8 @@ bool t_town::adjust_population(int dwelling, int amount)
 	return true;
 }
 
-// Returns how many creatures have been bought. A gold_cost of less than 0 stands for the usual cost.
+// Returns how many creatures have been bought. A gold_cost of less than 0 stands
+// for the usual cost.
 VA(0x00894470, 0x8a)
 int t_town::hire_creatures(t_creature_type type, int count, int gold_cost)
 {
@@ -1105,7 +1109,8 @@ bool t_town::is_enabled(t_town_building building, bool check_requirements) const
 	return k_requirements[m_type][building]->enabled(this);
 }
 
-// The ground on which the town stands: that of its gate, or else of the cell next to the gate that is land.
+// The ground on which the town stands: that of its gate, or else of the cell next
+// to the gate that is land.
 VA(0x00894bc0, 0x23b)
 void t_town::set_terrain()
 {
@@ -1265,28 +1270,28 @@ void t_town::visit_single_use(bool visit_garrison, t_army* army, int id, t_town_
 		switch (building)
 		{
 		case k_building_grove:
-			get_dialog_sound(k_dialog_sound_mana)->play(get_sound_volume(), false, false);
+			get_dialog_sound(k_dialog_sound_mana)->play(get_sound_volume());
 			dialog->add_spell_points(3);
 			key = "sacred_grove.";
 			keyword = "%spell_points";
 			amount = "3";
 			break;
 		case k_building_arena:
-			get_dialog_sound(k_dialog_sound_military)->play(get_sound_volume(), false, false);
+			get_dialog_sound(k_dialog_sound_military)->play(get_sound_volume());
 			dialog->add_defense(3);
 			key = "arena_of_honor.";
 			keyword = "%defense";
 			amount = "3";
 			break;
 		case k_building_academy:
-			get_dialog_sound(k_dialog_sound_experience)->play(get_sound_volume(), false, false);
+			get_dialog_sound(k_dialog_sound_experience)->play(get_sound_volume());
 			dialog->add_experience(1000);
 			key = "battle_academy.";
 			keyword = "%experience";
 			amount = "1000";
 			break;
 		case k_building_training_grounds:
-			get_dialog_sound(k_dialog_sound_military)->play(get_sound_volume(), false, false);
+			get_dialog_sound(k_dialog_sound_military)->play(get_sound_volume());
 			dialog->add_attack(3);
 			key = "training_grounds.";
 			keyword = "%attack";
@@ -1304,14 +1309,14 @@ void t_town::visit_single_use(bool visit_garrison, t_army* army, int id, t_town_
 			text = replace_keywords(get_text(key), heroes);
 		}
 		text = replace_keywords(text, keyword, amount);
-		dialog->set_text(text, k_justify_center);
+		dialog->set_text(text);
 		dialog->add_ok_button();
 
 		t_building_traits const& traits = get_traits(m_type, building);
 
 		dialog->set_title(traits.name);
-		dialog->open(false);
-		dialog->run_modal(false);
+		dialog->open();
+		dialog->run_modal();
 		play_music(music);
 	}
 	if (is_visited && building == k_building_academy)
@@ -1335,20 +1340,20 @@ void t_town::visit_booster(bool visit_garrison, t_army* army, t_town_building bu
 	if (building == k_building_rainbow)
 	{
 		stat = k_stat_luck;
-		type = t_qualified_adv_object_type(k_adv_object_rainbow, 0, 0);
+		type = t_qualified_adv_object_type(k_adv_object_rainbow);
 		amount = 2;
 	}
 	else if (building == k_building_stables)
 	{
 		stat = k_stat_adventure_movement;
-		type = t_qualified_adv_object_type(k_adv_object_movement_booster, 0, 0);
+		type = t_qualified_adv_object_type(k_adv_object_movement_booster);
 		amount = 500;
 	}
 	else
 	{
 		assert(building == k_building_abbey);
 		stat = k_stat_morale;
-		type = t_qualified_adv_object_type(k_adv_object_abbey, 0, 0);
+		type = t_qualified_adv_object_type(k_adv_object_abbey);
 		amount = 2;
 	}
 	if (visit_garrison)
@@ -1400,26 +1405,26 @@ void t_town::visit_booster(bool visit_garrison, t_army* army, t_town_building bu
 		if (stat == k_stat_luck)
 		{
 			dialog->add_luck(amount);
-			get_dialog_sound(k_dialog_sound_luck)->play(get_sound_volume(), false, false);
+			get_dialog_sound(k_dialog_sound_luck)->play(get_sound_volume());
 		}
 		else if (stat == k_stat_adventure_movement)
 		{
 			dialog->add_movement(amount / 100);
-			get_dialog_sound(k_dialog_sound_stables)->play(get_sound_volume(), false, false);
+			get_dialog_sound(k_dialog_sound_stables)->play(get_sound_volume());
 		}
 		else
 		{
 			dialog->add_morale(amount);
-			get_dialog_sound(k_dialog_sound_morale)->play(get_sound_volume(), false, false);
+			get_dialog_sound(k_dialog_sound_morale)->play(get_sound_volume());
 		}
-		dialog->set_text(text, k_justify_center);
+		dialog->set_text(text);
 		dialog->add_ok_button();
 
 		t_building_traits const& traits = get_traits(m_type, building);
 
 		dialog->set_title(traits.name);
-		dialog->open(false);
-		dialog->run_modal(false);
+		dialog->open();
+		dialog->run_modal();
 		get_map()->get_local_player().set_seen_town_booster(building);
 	}
 }
@@ -1565,7 +1570,7 @@ void t_town::captured(t_army* army, t_adventure_frame* frame)
 				t_counted_ptr<t_network_message> message = new t_network_message(k_message_town_lost);
 
 				if (write_string16(*message, get_name()))
-					get_network_manager()->send(old_owner->get_network_id(), message, false, true);
+					get_network_manager()->send(old_owner->get_network_id(), message);
 			}
 			catch (std::exception& error)
 			{
@@ -1677,7 +1682,8 @@ static t_external_string const k_unfreed_prisoner("town_unfreed_prisoner.misc");
 DATA(0x00acfab8)
 static t_external_string const k_unfreed_prisoner_separator("town_unfreed_prisoner_separator.misc");
 
-// The heroes of the owner's team that the town holds go to the garrison, to an army next to the town or to a new army.
+// The heroes of the owner's team that the town holds go to the garrison, to an army next to
+// the town or to a new army.
 VA(0x00897790, 0x8c5)
 void t_town::free_prisoners()
 {
@@ -1724,7 +1730,8 @@ void t_town::free_prisoners()
 		}
 		else
 		{
-			bool is_added; // Evidence: the debug build of 2002 has the stores of all three flags.
+			// Evidence: the debug build has the stores of all three flags.
+			bool is_added;
 
 			if (armies->size() != 0)
 			{
@@ -1784,15 +1791,15 @@ void t_town::free_prisoners()
 			text += unfreed(k_unfreed_prisoner);
 		}
 		dialog = new t_basic_dialog(0);
-		dialog->set_text(text, k_justify_center);
+		dialog->set_text(text);
 		dialog->add_ok_button();
-		dialog->open(false);
+		dialog->open();
 
 		t_sound_cache music = get_music_playing();
 
 		stop_music();
-		get_dialog_sound(k_dialog_sound_thieves_guild)->play(get_sound_volume(), false, false);
-		dialog->run_modal(false);
+		get_dialog_sound(k_dialog_sound_thieves_guild)->play(get_sound_volume());
+		dialog->run_modal();
 		play_music(music);
 	}
 	for (i = army_count; i < armies->size(); i++)
@@ -1876,7 +1883,8 @@ int t_town::get_growth(t_town_building building) const
 
 // Dead in retail (never called).
 //
-// Evidence: size and calls of 2002, but which of has(), is_legal() and can_build() it asks does not show there: has() is our reading.
+// Evidence: size and calls of the debug build, but which of has(), is_legal() and can_build() it
+// asks does not show there: has() is our reading.
 int t_town::get_growth(t_creature_type creature) const
 {
 	t_creature_traits const& traits = get_traits(creature);
@@ -1992,7 +2000,7 @@ void t_town::display_growth_breakdown_window(t_town_building building, t_window*
 		text += replace_keywords(k_nobility_growth, "%growth",
 		                         format_string(format, nobility_growth * (1.0 / k_population_scale)), "%skill_name",
 		                         ::get_name(t_skill(k_skill_nobility, hero->get_skill(k_skill_nobility))), "%hero_name",
-		                         hero->get_name(false, -1));
+		                         hero->get_name(false));
 	}
 	if (breeding_growth != 0)
 	{
@@ -2018,15 +2026,16 @@ void t_town::display_growth_breakdown_window(t_town_building building, t_window*
 	t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(window);
 
 	dialog->set_title(title);
-	dialog->set_text(text, k_justify_center);
+	dialog->set_text(text);
 	dialog->add_ok_button();
 	dialog->add_creature_icon(creature, label, "");
 	dialog->set_default_result(1);
-	dialog->open(false);
-	dialog->run_modal(false);
+	dialog->open();
+	dialog->run_modal();
 }
 
-// Whether a number of creatures is so small, and so far from a whole number, that its first decimal counts.
+// Whether a number of creatures is so small, and so far from a whole number, that
+// its first decimal counts.
 static bool number_needs_decimal(int population)
 {
 	int fraction;
@@ -2096,8 +2105,9 @@ void t_town::preprocess_new_day()
 
 static int get_creature_count(t_creature_array const& army, t_creature_type type);
 
-// A town without an owner: creatures move from the dwellings to the garrison until it has about twice as many as still wait. The
-// dwellings are not filled while the town has no owner (preprocess_new_day), only the creature portal is.
+// A town without an owner: creatures move from the dwellings to the garrison until it has about
+// twice as many as still wait. The dwellings are not filled while the town has no owner
+// (preprocess_new_day), only the creature portal is.
 VA(0x00899a50, 0x2fc)
 void t_town::neutral_growth()
 {
@@ -2118,7 +2128,7 @@ void t_town::neutral_growth()
 
 		if (amount <= 0)
 			continue;
-		add(creature, amount, -1);
+		add(creature, amount);
 		m_population[building - k_building_dwelling_1] -= amount * k_population_scale;
 	}
 	if (has(k_building_creature_portal))
@@ -2160,7 +2170,7 @@ void t_town::neutral_growth()
 		if (amount > 0)
 		{
 			m_portal_experience -= amount * traits.experience;
-			add(m_portal_creature, amount, -1);
+			add(m_portal_creature, amount);
 		}
 	}
 }
@@ -2242,8 +2252,8 @@ void t_town::process_new_day()
 		get_owner()->fractional_gain(k_gold, m_treasury_income);
 }
 
-// A night in the town: the dead heroes live again, the wounds heal, and the spell points come back. restored and maximum are in
-// percent of the hero's maximum.
+// A night in the town: the dead heroes live again, the wounds heal, and the spell points come back.
+// restored and maximum are in percent of the hero's maximum.
 VA(0x0089a1c0, 0xe3)
 static void give_spell_points(t_creature_array& army, int restored, int maximum)
 {
@@ -2348,7 +2358,8 @@ void t_town::destroy()
 	t_abstract_town::destroy();
 }
 
-// Retail bug: the loop goes one hall too far, so a town that can come to a city hall counts as little as a village.
+// Retail bug: the loop goes one hall too far, so a town that can come to a city hall
+// counts as little as a village.
 VA(0x0089a340, 0x164)
 void t_town::place(t_adventure_map& map, t_adv_map_point const& point)
 {
@@ -2497,7 +2508,7 @@ bool t_town::preplacement(t_adventure_map& map, int pass)
 			t_counted_ptr<t_hero> hero = m_prisoners[i].hero;
 
 			if (hero->was_named_by_map())
-				map.add_mapped_name(hero->get_name(false, -1), hero);
+				map.add_mapped_name(hero->get_name(false), hero);
 		}
 	}
 	return t_abstract_town::preplacement(map, pass);
@@ -2608,8 +2619,8 @@ static bool select_new_spell(std::vector<t_guild_spell>& spells, std::bitset<k_s
 static bool add_high_priority_spell(std::vector<t_guild_spell>& spells, std::bitset<k_spell_count>& chosen_spells,
                                     std::bitset<k_spell_count> const& possible_spells, t_adventure_map& map);
 
-// Fills the mage guild: first the spells that the town must have, then those that the author of the map allows, and when
-// they are not enough, any.
+// Fills the mage guild: first the spells that the town must have, then those that the author of the
+// map allows, and when they are not enough, any.
 VA(0x0089b010, 0x480)
 void t_town::create_spells(std::bitset<k_spell_count> const& required_spells,
                            std::bitset<k_spell_count> const& allowed_spells, t_adventure_map& map)
@@ -3059,17 +3070,19 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 VA(0x0089cb80, 0x287)
 void t_town::execute_script(t_town_scriptable_event event, t_army* army)
 {
-	t_counted_ptr<t_ownable_built_in_event>& built_in_event = m_built_in_events[event];
+	assert(event >= 0 && event < k_town_scriptable_event_count && m_built_in_events[event] != 0);
 
-	if (!built_in_event->ownership_test(get_owner()))
+	t_counted_ptr<t_ownable_built_in_event>& trigger = m_built_in_events[event];
+
+	if (!trigger->ownership_test(get_owner()))
 		return;
 
 	t_adventure_frame* frame = get_adventure_frame();
 
-	built_in_event->execute_effects(get_map()->get_current_player(), frame);
+	trigger->execute_effects(get_map()->get_current_player(), frame);
 	frame->update();
 
-	t_abstract_script_action const& script = built_in_event->get_script();
+	t_abstract_script_action const& script = trigger->get_script();
 
 	script.execute(t_script_context_town(get_map(), this, this, army, army->get_owner(), &army->get_position(), this));
 	if (get_map()->is_game_over())
@@ -3080,7 +3093,7 @@ void t_town::execute_script(t_town_scriptable_event event, t_army* army)
 	if (t_abstract_script_action::pending_removal())
 	{
 		t_abstract_script_action::clear_removal();
-		built_in_event = new t_ownable_built_in_event;
+		trigger = new t_ownable_built_in_event;
 	}
 	get_map()->process_continuous_events(frame);
 	if (get_map()->is_game_over())
@@ -3279,8 +3292,8 @@ static bool find_new_ship_position(t_adventure_map const* map, t_adv_map_point& 
 static void add_pathing_destinations(t_adventure_map const* map, int level, t_adventure_path_point const& point,
                                      t_adventure_path_finder& finder, t_map_rect_2d const& rect);
 
-// An army can go on by ship from a town with a shipyard. The computer also thinks of the ships that it could build after it
-// has taken the town.
+// An army can go on by ship from a town with a shipyard. The computer also thinks of the ships that
+// it could build after it has taken the town.
 VA(0x0089d990, 0x3ce)
 void t_town::pathing_destination_query(t_adventure_path_point const& point, t_adventure_path_finder& finder) const
 {
@@ -3394,7 +3407,7 @@ void t_town::read_postplacement(t_adventure_map& map)
 		t_counted_ptr<t_hero> hero = m_prisoners[i].hero;
 
 		if (hero->was_named_by_map())
-			map.add_mapped_name(hero->get_name(false, -1), hero);
+			map.add_mapped_name(hero->get_name(false), hero);
 	}
 }
 
@@ -3431,8 +3444,8 @@ struct t_caravaning_hero
 };
 } // namespace
 
-// The caravans of other teams that wait in the town fall to the army that has taken it: the creatures die, and the heroes
-// become prisoners.
+// The caravans of other teams that wait in the town fall to the army that has taken it: the
+// creatures die, and the heroes become prisoners.
 VA(0x0089e810, 0xdc1)
 void t_town::kill_arrived_caravans(t_army* army)
 {
@@ -3549,7 +3562,7 @@ void t_town::kill_arrived_caravans(t_army* army)
 						failed = true;
 				}
 				if (!failed)
-					get_network_manager()->send((*loser)->get_network_id(), message, false, true);
+					get_network_manager()->send((*loser)->get_network_id(), message);
 			}
 			catch (std::exception& error)
 			{
@@ -3701,8 +3714,8 @@ t_ai_town_data_cache* t_town::get_ai_town_data_cache() const
 	return m_ai_data_cache.get();
 }
 
-// What a visit of the army is worth: for the owner the defense and the dead heroes that come back to life, for others the
-// town.
+// What a visit of the army is worth: for the owner the defense and the dead heroes that come back
+// to life, for others the town.
 VA(0x008a0e10, 0x241)
 float t_town::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
@@ -3757,7 +3770,8 @@ float t_town::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i
 	return value;
 }
 
-// What the buildings of the town have cost, by the standard values of the materials or by those of the owner.
+// What the buildings of the town have cost, by the standard values of the materials
+// or by those of the owner.
 VA(0x008a1060, 0xf8)
 float t_town::ai_value(bool for_owner) const
 {

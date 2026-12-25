@@ -13,6 +13,7 @@
 #include "combat_creature_list.h"
 #include "combat_spell_registration.h"
 #include "combat_spell_single_target.h"
+#include "elements_of.h"
 #include "enum_operators.h"
 #include "external_string.h"
 #include "format_string.h"
@@ -61,7 +62,7 @@ t_spell_pair const k_mass_spells[] =
 	{ k_spell_mass_spiritual_fervor, k_spell_spiritual_fervor },
 	{ k_spell_mass_weakness, k_spell_weakness }
 };
-int const k_mass_spell_count = sizeof(k_mass_spells) / sizeof(k_mass_spells[0]);
+int const k_mass_spell_count = ELEMENTS_OF(k_mass_spells);
 
 class t_mass_spell_factory : public t_spell_factory_base
 {
@@ -161,7 +162,7 @@ void t_mass_spell_base::execute(t_combat_creature&)
 	m_battlefield.set_spell(0);
 
 	std::string                      reason; // Dead in retail (never used): the game constructs and destroys it
-	int                              power = m_caster->get_spell_power(m_spell, -1);
+	int                              power = m_caster->get_spell_power(m_spell);
 	t_combat_creature_list::iterator iterator = m_battlefield.creatures_begin();
 	t_combat_creature_list::iterator end = m_battlefield.creatures_end();
 
@@ -187,7 +188,7 @@ t_combat_spell::t_action_list t_mass_spell_base::generate_combat_ai_action_list(
 	double                           weight = 0.0;
 	double                           value = 0.0;
 	t_combat_creature*               caster = get_caster();
-	int                              power = caster->get_spell_power(m_spell, -1); // Dead in retail (never read)
+	int                              power = caster->get_spell_power(m_spell); // Dead in retail (never read)
 	t_battlefield&                   battlefield = m_battlefield;
 	t_combat_creature_list::iterator iterator = battlefield.creatures_begin();
 	t_combat_creature_list::iterator end = battlefield.creatures_end();
@@ -297,8 +298,8 @@ bool t_divine_intervention::cast_on(t_counted_ptr<t_combat_creature> caster, t_c
 	return true;
 }
 
-// Retail bug: with more power than needed only the wounds count. So the hit points of a dead hero count nothing, and
-// what regeneration would heal anyway counts.
+// Retail bug: with more power than needed only the wounds count. So the hit points of a dead hero
+// count nothing, and what regeneration would heal anyway counts.
 VA(0x0078d7a0, 0x21a)
 double t_divine_intervention::ai_weight(t_combat_creature const& target) const
 {
@@ -309,7 +310,7 @@ double t_divine_intervention::ai_weight(t_combat_creature const& target) const
 	if (losses < 1)
 		return 0.0;
 
-	int power = m_caster->get_spell_power(m_spell, -1);
+	int power = m_caster->get_spell_power(m_spell);
 	int wounds = target.get_wounds();
 
 	if (target.get_number() == 0)
@@ -484,7 +485,8 @@ public:
 t_combat_spell_registration<t_spell_evil_hour> const k_evil_hour_registration(k_spell_evil_hour);
 }
 
-// Evidence: 2002 multiplies with the chance only `if (is_curse(m_spell))`. The game has no test.
+// Evidence: the debug build multiplies with the chance only
+// `if (is_curse(m_spell))`. The game has no test.
 VA(0x0078df80, 0x64)
 double t_spell_affects_all::ai_weight(t_combat_creature const& target) const
 {
@@ -518,8 +520,8 @@ double t_spell_evil_hour::get_value(t_combat_creature const& target) const
 
 	double value = -target.get_damage_decrease_ai_value(damage_change);
 
-	// Retail bug: the second one should be the defense against melee attacks. It is the function for the damage, for
-	// which 0.25 is a quarter of a point.
+	// Retail bug: the second one should be the defense against melee attacks. It is the function
+	// for the damage, for which 0.25 is a quarter of a point.
 	value -= target.get_defense_decrease_ai_value(0.25, true) + target.get_damage_decrease_ai_value(0.25, false);
 	return value;
 }
@@ -573,7 +575,7 @@ t_combat_spell_registration<t_spell_plague> const k_plague_registration(k_spell_
 VA(0x0078e240, 0xd5)
 double t_spell_plague::ai_weight(t_combat_creature const& target) const
 {
-	int power = m_caster->get_spell_power(m_spell, -1);
+	int power = m_caster->get_spell_power(m_spell);
 
 	if (!spellcasting_is_worthwhile(m_battlefield, m_caster->get_controller()))
 		return 0.0;
@@ -676,7 +678,7 @@ double t_spell_mana_flare::ai_weight(t_combat_creature const& target) const
 		return 0.0;
 
 	double value_per_hit = spellcasting_value - other_value;
-	double value = target.get_total_hits(false, k_spell_none) * value_per_hit;
+	double value = target.get_total_hits() * value_per_hit;
 
 	value = value * (new_turns - turns) / turns;
 	if (target.belongs_to_defender() != m_caster->get_controller())
@@ -731,7 +733,7 @@ double t_spell_mana_flare::get_cancel_weight(t_combat_creature const& target) co
 		return 0.0;
 
 	double value_per_hit = spellcasting_value - other_value;
-	double value = target.get_total_hits(false, k_spell_none) * value_per_hit;
+	double value = target.get_total_hits() * value_per_hit;
 
 	value = value * (turns - new_turns) / turns;
 	if (target.belongs_to_defender() == m_caster->get_controller())
@@ -764,7 +766,7 @@ double t_spell_necromancy_ward::get_spell_protection(t_combat_creature const& ca
 {
 	double other_value = 0.0;
 	double necromancy_value = 0.0;
-	double target_value = target.get_ai_value_per_hit() * target.get_total_hits(false, k_spell_none); // Dead in retail (never read)
+	double target_value = target.get_ai_value_per_hit() * target.get_total_hits(); // Dead in retail (never read)
 
 	for (t_spell spell = static_cast<t_spell>(0); spell < k_spell_count; enum_incr(spell))
 	{

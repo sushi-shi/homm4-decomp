@@ -1,8 +1,9 @@
 // What the computer player computed about the present state of a combat.
 //
-// Evidence: the constructor 0x0050b1b0, clear_paths (0x0050bbc0) and new_action (0x0050bc10) have all members. The debug map has
-// the names of the functions and of the types of the maps; the members are ours. Nothing in Complete reads
-// those without a name, and none of the functions of 2002 speaks of them.
+// Evidence: the constructor 0x0050b1b0, clear_paths (0x0050bbc0) and new_action (0x0050bc10) have
+// all members. The debug map has the names of the functions and of the types of the maps; the
+// members are ours. Nothing in Complete reads those without a name, and none of the functions of
+// the debug build speaks of them.
 #ifndef AI_COMBAT_DATA_CACHE_H
 #define AI_COMBAT_DATA_CACHE_H
 
@@ -141,7 +142,8 @@ private:
 	void generate_base_area_effect_point_set(t_area_effect_shape shape, bool is_fire, t_area_effect_point_set& result);
 	void generate_total_combat_values();
 
-	// Evidence: that it is a long is a guess. As an int the getter costs the inliner 2 to 11 too little in one caller.
+	// Evidence: that it is a long is a guess. As an int the getter costs the inliner 2 to 11
+	// too little in one caller.
 	long                                    m_approximate_battle_length; // -1 if it is not known
 	t_area_effect_point_set                 m_area_effect_points[k_num_area_effect_shapes][2];
 	t_attack_angle_map                      m_attack_angles;

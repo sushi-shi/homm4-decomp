@@ -1,7 +1,7 @@
 // What DirectPlay and the players who look for a game are told about a game.
 //
-// Evidence: the names are ours. The object stands between network_address and network_combat, so homm4-symbols' name
-// t_network_session_description cannot be that of the original.
+// Evidence: the names are ours. The object stands between network_address and network_combat, so
+// homm4-symbols' name t_network_session_description cannot be that of the original.
 #ifndef NETWORK_APPLICATION_DESCRIPTION_H
 #define NETWORK_APPLICATION_DESCRIPTION_H
 

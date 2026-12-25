@@ -39,7 +39,7 @@ bool t_toggle_button::key_down(t_key_event event)
 	{
 		m_is_pressed = !m_is_pressed;
 		set_image();
-		get_dialog_sound(k_dialog_sound_button)->play(get_sound_volume(), false, false);
+		get_dialog_sound(k_dialog_sound_button)->play(get_sound_volume());
 		m_click_handler(this);
 		return true;
 	}
@@ -55,7 +55,7 @@ void t_toggle_button::left_button_down(t_mouse_event const& event)
 		return;
 	m_is_pressed = !m_is_pressed;
 	set_image();
-	get_dialog_sound(k_dialog_sound_button)->play(get_sound_volume(), false, false);
+	get_dialog_sound(k_dialog_sound_button)->play(get_sound_volume());
 	m_click_handler(this);
 }
 

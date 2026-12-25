@@ -6,7 +6,6 @@
 #include "button.h"
 #include "button_cache.h"
 #include "external_string.h"
-#include "font.h"
 #include "format_string.h"
 #include "interface_help.h"
 #include "key_code.h"
@@ -35,7 +34,7 @@ t_dialog_options_base::t_dialog_options_base(t_window* parent, t_cached_ptr<t_bi
 
 	m_bitmaps = bitmaps;
 	layer = m_bitmaps->find("background");
-	m_background = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	m_background = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this);
 
 	t_screen_rect rect = m_background->get_client_rect();
 	t_screen_rect button_rect;
@@ -45,13 +44,13 @@ t_dialog_options_base::t_dialog_options_base(t_window* parent, t_cached_ptr<t_bi
 	button = new t_button(g_ok_button.get(), button_rect.top_left(), m_background, "");
 	button->set_click_handler(bound_handler(*this, &t_dialog_options_base::ok_clicked));
 	set_help(button, help, "ok");
-	button->add_hotkey(t_key_event(k_key_enter, 0));
+	button->add_hotkey(t_key_event(k_key_enter));
 
 	button_rect = m_bitmaps->find("cancel_button")->get_rect();
 	button = new t_button(g_cancel_button.get(), button_rect.top_left(), m_background, "");
 	button->set_click_handler(bound_handler(*this, &t_dialog_options_base::cancel));
 	set_help(button, help, "cancel");
-	button->add_hotkey(t_key_event(k_key_escape, 0));
+	button->add_hotkey(t_key_event(k_key_escape));
 
 	rect += t_screen_point((parent->get_width() - rect.width()) / 2, (parent->get_height() - rect.height()) / 2);
 	init(rect);
@@ -65,13 +64,13 @@ t_text_window* t_dialog_options_base::create_text_with_value(char const* name, s
 	t_screen_rect  rect;
 
 	rect = m_bitmaps->find(name)->get_rect();
-	window = new t_text_window(get_font(rect.height()), rect, m_background, text, t_pixel_24(0, 0, 0), false, false);
+	window = new t_text_window(get_font(rect.height()), rect, m_background, text, t_pixel_24(0, 0, 0));
 	window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	window->set_justification(k_justify_left);
 
 	rect = m_bitmaps->find(name)->get_rect();
 	window = new t_text_window(get_font(rect.height()), rect, m_background,
-	                           format_string("%d", convert_speed_from_linear(value)), t_pixel_24(0, 0, 0), false, false);
+	                           format_string("%d", convert_speed_from_linear(value)), t_pixel_24(0, 0, 0));
 	window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	window->set_justification(k_justify_right);
 	return window;
@@ -179,7 +178,7 @@ void t_dialog_options_base::cancel(t_button* button)
 	m_modal_result = 0;
 	set_sound_volume(m_old_sound_volume);
 	set_music_volume(m_old_music_volume);
-	close(true);
+	close();
 }
 
 VA(0x006ecb50, 0x26)
@@ -187,7 +186,7 @@ void t_dialog_options_base::ok_clicked(t_button* button)
 {
 	m_modal_result = 1;
 	set_combat_animation_speed(m_combat_speed);
-	close(true);
+	close();
 }
 
 VA(0x006ecb80, 0x331)
@@ -204,7 +203,7 @@ t_toggle_button* t_dialog_options_base::add_checkbox(std::string const& name, t_
 	button->set_click_handler(handler);
 
 	rect = m_bitmaps->find(name + "_text")->get_rect();
-	window = new t_text_window(get_font(rect.height()), rect, m_background, text, t_pixel_24(0, 0, 0), false, false);
+	window = new t_text_window(get_font(rect.height()), rect, m_background, text, t_pixel_24(0, 0, 0));
 	window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	if (help != 0)
 	{

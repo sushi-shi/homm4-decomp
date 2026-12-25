@@ -1,9 +1,10 @@
 // An artifact with its effects and its texts.
 //
-// Evidence: t_artifact::read (0x00547840) and the copy constructor have the members, set_effects, set_help_text,
-// set_name and set_name_with_article name them. That the last text is the one for picking the artifact up is a guess.
-// The copy constructor is written out: only then does the compiler place it in front of the destructor of
-// t_script_has_artifact, where it learns that std::string::_Tidy throws nothing. The original knows that there.
+// Evidence: t_artifact::read (0x00547840) and the copy constructor have the members, set_effects,
+// set_help_text, set_name and set_name_with_article name them. That the last text is the one for
+// picking the artifact up is a guess. The copy constructor is written out: only then does the
+// compiler place it in front of the destructor of t_script_has_artifact, where it learns that
+// std::string::_Tidy throws nothing. The original knows that there.
 #ifndef ARTIFACT_H
 #define ARTIFACT_H
 
@@ -20,12 +21,6 @@ class t_artifact
 {
 public:
 	t_artifact();
-	t_artifact(t_artifact const& other)
-		: m_is_combined(other.m_is_combined), m_level(other.m_level), m_icon(other.m_icon), m_effects(other.m_effects),
-		  m_help_text(other.m_help_text), m_name(other.m_name), m_name_with_article(other.m_name_with_article),
-		  m_pickup_text(other.m_pickup_text)
-	{
-	}
 
 	// The visitor gets each effect. True if it ended the visit.
 	bool            accept(t_artifact_effect_visitor& visitor) const;
@@ -51,11 +46,12 @@ public:
 	}
 	t_artifact_slot get_slot() const; // k_artifact_slot_none for no artifact
 
-	// False if the version or the artifact is unknown. Files from before the versions begin with the artifact.
+	// False if the version or the artifact is unknown. Files from before the versions
+	// begin with the artifact.
 	bool read(std::streambuf& stream);
 	bool write(std::streambuf& stream) const;
 
-	// Evidence: inline in the debug build of 2002, which has no m_is_combined.
+	// Evidence: inline in the debug build, which has no m_is_combined.
 	void set_effects(t_artifact_effect_list const& effects);
 	void set_help_text(std::string text)
 	{

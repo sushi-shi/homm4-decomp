@@ -66,8 +66,8 @@ void t_area_spell::initiate_remote_casting()
 	net_send_spell(targets);
 }
 
-// Whether every creature of the side that stands on the second list stands on the first one too. Both lists have the
-// order of the battlefield.
+// Whether every creature of the side that stands on the second list stands on the first one too.
+// Both lists have the order of the battlefield.
 VA(0x00716770, 0x6f)
 static bool contains(t_ai_area_target const& left, t_ai_area_target const& right, bool defender)
 {
@@ -92,8 +92,8 @@ static bool contains(t_ai_area_target const& left, t_ai_area_target const& right
 	return true;
 }
 
-// Whether a caster of this side hits all the enemies with the first target that it hits with the second one, and more
-// enemies or fewer friends.
+// Whether a caster of this side hits all the enemies with the first target that it hits with the
+// second one, and more enemies or fewer friends.
 static bool is_better(t_ai_area_target const& left, t_ai_area_target const& right, bool defender)
 {
 	if (!contains(left, right, !defender))
@@ -304,7 +304,7 @@ bool t_area_spell::can_cast(t_map_point_2d const& position) const
 	targets = get_targets(m_caster, position);
 
 	t_combat_creature_list::iterator iterator = targets.begin();
-	t_combat_creature_list::iterator list_end = targets.end();
+	t_combat_creature_list::iterator list_end = targets.end(); // Dead in retail (never read)
 
 	for (; iterator != targets.end(); iterator++)
 	{
@@ -333,7 +333,7 @@ void t_area_spell::execute(t_combat_creature& target)
 
 	targets = get_targets(m_caster, m_target);
 
-	int power = m_caster->get_spell_power(m_spell, -1);
+	int power = m_caster->get_spell_power(m_spell);
 
 	iterator = targets.begin();
 	list_end = targets.end();
@@ -345,7 +345,7 @@ void t_area_spell::execute(t_combat_creature& target)
 	}
 	if (!m_is_from_artifact)
 		m_caster->set_default_spell(m_spell);
-	cast(m_caster, m_target, m_caster->get_spell_power(m_spell, -1), false);
+	cast(m_caster, m_target, m_caster->get_spell_power(m_spell), false);
 }
 
 VA(0x00717690, 0x3d9)
@@ -474,7 +474,7 @@ void t_area_spell::place_spell(t_cached_ptr<t_combat_actor_model> model, t_map_p
 
 	actor = new t_unsaved_combat_actor(&m_battlefield, model, k_combat_actor_action_prewalk, k_direction_northeast);
 	if (!actor->has_action(k_combat_actor_action_prewalk, k_direction_northeast))
-		actor->set_current_action(k_combat_actor_action_walk, 0);
+		actor->set_current_action(k_combat_actor_action_walk);
 
 	int half_size = actor->get_half_footprint_size();
 
@@ -499,7 +499,7 @@ void t_area_spell::impact(t_counted_ptr<t_combat_creature> attacker, t_map_point
 	targets = get_targets(attacker, cell);
 
 	t_combat_creature_list::iterator iterator = targets.begin();
-	t_combat_creature_list::iterator list_end = targets.end();
+	t_combat_creature_list::iterator list_end = targets.end(); // Dead in retail (never read)
 
 	play_sound();
 	for (; iterator != targets.end(); iterator++)
@@ -745,7 +745,7 @@ void t_armageddon::impact(t_counted_ptr<t_combat_creature> attacker, t_map_point
 {
 	t_map_point_2d     cell = get_cell(position);
 	t_combat_creature* creature = m_battlefield.get_creature(cell);
-	int                power = attacker->get_spell_power(m_spell, -1);
+	int                power = attacker->get_spell_power(m_spell);
 
 	if (creature != 0)
 		cast_on(attacker, creature, power, mirrored);

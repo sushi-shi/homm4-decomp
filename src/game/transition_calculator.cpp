@@ -38,15 +38,15 @@ public:
 		assert(m_subtype >= 0 && m_subtype < get_terrain_subtype_count(m_type));
 	}
 
-	operator t_terrain_type() const
-	{
-		return m_type;
-	}
 	int get_subtype() const
 	{
 		return m_subtype;
 	}
 	t_terrain_type get_type() const
+	{
+		return m_type;
+	}
+	operator t_terrain_type() const
 	{
 		return m_type;
 	}
@@ -350,6 +350,12 @@ struct t_terrain_transition_traits : public t_terrain_transition_traits_base
 	typedef t_terrain_transition      t_transition;
 	typedef t_full_terrain_type       t_type;
 
+	static int get_evaluation_type_count()
+	{
+		static std::vector<t_full_terrain_type> const& k_type_vector = get_terrain_evaluation_type_vector();
+
+		return k_type_vector.size();
+	}
 	static t_full_terrain_type get_evaluation_type(int evaluation_num)
 	{
 		static std::vector<t_full_terrain_type> const& k_type_vector = get_terrain_evaluation_type_vector();
@@ -357,21 +363,8 @@ struct t_terrain_transition_traits : public t_terrain_transition_traits_base
 		assert(evaluation_num >= 0 && evaluation_num < k_type_vector.size());
 		return k_type_vector[evaluation_num];
 	}
-	static int get_evaluation_type_count()
-	{
-		static std::vector<t_full_terrain_type> const& k_type_vector = get_terrain_evaluation_type_vector();
-
-		return k_type_vector.size();
-	}
-	static t_full_terrain_type get_type(t_abstract_tile const* tile)
-	{
-		assert(tile != 0);
-		return t_full_terrain_type(tile->get_terrain(), tile->get_terrain_subtype());
-	}
-	static t_full_terrain_type get_type(t_terrain_transition const& transition)
-	{
-		return t_full_terrain_type(transition.get_terrain(), transition.get_terrain_subtype());
-	}
+	static t_full_terrain_type get_type(t_abstract_tile const* tile);
+	static t_full_terrain_type get_type(t_terrain_transition const& transition);
 	static void set_type(t_terrain_transition& transition, t_full_terrain_type type)
 	{
 		transition.set_terrain(type);
@@ -385,24 +378,17 @@ struct t_road_transition_traits : public t_terrain_transition_traits_base
 	typedef t_road_transition      t_transition;
 	typedef t_road_type            t_type;
 
+	static int get_evaluation_type_count()
+	{
+		return k_road_type_count;
+	}
 	static t_road_type get_evaluation_type(int evaluation_num)
 	{
 		assert(evaluation_num >= 0 && evaluation_num < k_road_type_count);
 		return static_cast<t_road_type>(k_road_type_count - evaluation_num - 1);
 	}
-	static int get_evaluation_type_count()
-	{
-		return k_road_type_count;
-	}
-	static t_road_type get_type(t_abstract_tile const* tile)
-	{
-		assert(tile != 0);
-		return tile->get_road_type();
-	}
-	static t_road_type get_type(t_road_transition const& transition)
-	{
-		return transition.get_road_type();
-	}
+	static t_road_type get_type(t_abstract_tile const* tile);
+	static t_road_type get_type(t_road_transition const& transition);
 	static void set_type(t_road_transition& transition, t_road_type type)
 	{
 		transition.set_road_type(type);
@@ -439,25 +425,18 @@ struct t_shroud_transition_traits
 	typedef t_shroud_transition      t_transition;
 	typedef t_tile_visibility        t_type;
 
+	static int get_evaluation_type_count()
+	{
+		return k_tile_visibility_count;
+	}
 	static t_tile_visibility get_evaluation_type(int evaluation_num)
 	{
 		assert(evaluation_num >= 0 && evaluation_num < k_tile_visibility_count);
 		return static_cast<t_tile_visibility>(evaluation_num);
 	}
-	static int get_evaluation_type_count()
-	{
-		return k_tile_visibility_count;
-	}
 	static t_shroud_tile get_tile(t_shroud_map const& map, t_level_map_point_2d const& point, t_direction direction);
-	static t_tile_visibility get_type(t_shroud_tile tile)
-	{
-		assert(tile.tile_ptr != 0);
-		return tile.tile_ptr->get_visibility(tile.team);
-	}
-	static t_tile_visibility get_type(t_shroud_transition const& transition)
-	{
-		return transition.get_visibility();
-	}
+	static t_tile_visibility get_type(t_shroud_tile tile);
+	static t_tile_visibility get_type(t_shroud_transition const& transition);
 	static void set_type(t_shroud_transition& transition, t_tile_visibility type)
 	{
 		transition.set_visibility(type);
@@ -514,7 +493,8 @@ inline int get_edge_priority(t_tile_visibility visibility)
 	return visibility;
 }
 
-// The one with the higher number is not cut in two where the tiles of a square belong to two terrains crosswise.
+// The one with the higher number is not cut in two where the tiles of a square belong
+// to two terrains crosswise.
 VA(0x008c2320, 0x16)
 inline int get_diagonal_priority(t_full_terrain_type type)
 {
@@ -556,6 +536,39 @@ inline bool same_group(int left, int right)
 	return mask_group(left) == mask_group(right);
 }
 
+inline t_full_terrain_type t_terrain_transition_traits::get_type(t_abstract_tile const* tile)
+{
+	assert(tile != 0);
+	return t_full_terrain_type(tile->get_terrain(), tile->get_terrain_subtype());
+}
+
+inline t_full_terrain_type t_terrain_transition_traits::get_type(t_terrain_transition const& transition)
+{
+	return t_full_terrain_type(transition.get_terrain(), transition.get_terrain_subtype());
+}
+
+inline t_road_type t_road_transition_traits::get_type(t_abstract_tile const* tile)
+{
+	assert(tile != 0);
+	return tile->get_road_type();
+}
+
+inline t_road_type t_road_transition_traits::get_type(t_road_transition const& transition)
+{
+	return transition.get_road_type();
+}
+
+inline t_tile_visibility t_shroud_transition_traits::get_type(t_shroud_tile tile)
+{
+	assert(tile.tile_ptr != 0);
+	return tile.tile_ptr->get_visibility(tile.team);
+}
+
+inline t_tile_visibility t_shroud_transition_traits::get_type(t_shroud_transition const& transition)
+{
+	return transition.get_visibility();
+}
+
 // What the calculators for the terrain and for the roads of a tile share.
 template <class t_tile>
 class t_calculator_base_base
@@ -570,9 +583,9 @@ protected:
 	t_tile m_tile;
 };
 
-// Goes around the four corners of a tile. The tile across the corner and the two beside it decide what reaches into the
-// tile there. The code of a transition has two bits for each corner: from the left, from the right or from both sides. What
-// only touches the corner is a transition of its own.
+// Goes around the four corners of a tile. The tile across the corner and the two beside it decide
+// what reaches into the tile there. The code of a transition has two bits for each corner: from the
+// left, from the right or from both sides. What only touches the corner is a transition of its own.
 template <class t_traits>
 class t_calculator_base : public virtual t_calculator_base_base<typename t_traits::t_tile>
 {
@@ -584,13 +597,13 @@ public:
 	typedef typename t_traits::t_type            t_type;
 
 protected:
-	// m_tile must be set.
-	void calculate_transitions(t_map const& map, t_level_map_point_2d const& point, std::vector<t_transition>& transitions);
-
 	// Keeps the shapes of the edges that have not changed.
 	static void merge_equivalent_transitions(std::vector<t_transition> const& old_transitions,
 	                                         std::vector<t_transition>&       new_transitions);
 	static bool transition_vectors_differ(std::vector<t_transition> const& left, std::vector<t_transition> const& right);
+
+	// m_tile must be set.
+	void calculate_transitions(t_map const& map, t_level_map_point_2d const& point, std::vector<t_transition>& transitions);
 
 private:
 	enum t_edge

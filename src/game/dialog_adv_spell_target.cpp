@@ -45,9 +45,9 @@ void t_dialog_adv_spell_target::init(std::vector<t_hero*> const& heroes, t_spell
 	m_hero = m_heroes.front();
 
 	text = replace_keywords(k_text_title, "%spell_name", get_spell_name(spell), "%hero_name",
-	                        m_hero->get_name(false, -1));
+	                        m_hero->get_name(false));
 	rect = m_bitmaps->find("title")->get_rect() + origin;
-	m_title_window = new t_text_window(get_font(rect.height()), rect, this, text, t_pixel_24(0, 0, 0), false, false);
+	m_title_window = new t_text_window(get_font(rect.height()), rect, this, text, t_pixel_24(0, 0, 0));
 	m_title_window->set_justification(k_justify_center);
 	m_title_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 
@@ -82,13 +82,13 @@ void t_dialog_adv_spell_target::init(std::vector<t_hero*> const& heroes, t_spell
 		m_buttons.add(toggle_button);
 
 		text_window = new t_text_window(get_font(name_rect.height()), name_rect + position, this,
-		                                hero->get_name(false, -1), t_pixel_24(0, 0, 0), false, false);
+		                                hero->get_name(false), t_pixel_24(0, 0, 0));
 		text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 		text = get_status_text(hero);
 		if (!text.empty())
 		{
 			text_window = new t_text_window(get_font(status_rect.height()), status_rect + position, this, text,
-			                                t_pixel_24(0, 0, 0), false, false);
+			                                t_pixel_24(0, 0, 0));
 			text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 		}
 		if (position.y > bottom)
@@ -149,7 +149,7 @@ void t_dialog_adv_spell_target::select_hero(t_button* button, t_hero* hero)
 
 		m_hero = hero;
 		text = replace_keywords(k_text_title, "%spell_name", get_spell_name(m_spell), "%hero_name",
-		                        m_hero->get_name(false, -1));
+		                        m_hero->get_name(false));
 		m_title_window->set_text(text);
 	}
 }
@@ -160,7 +160,7 @@ void t_dialog_adv_spell_target::close_dialog()
 	if (!is_open())
 		return;
 	m_modal_result = 0;
-	close(true);
+	close();
 }
 
 VA(0x0066c600, 0x222)

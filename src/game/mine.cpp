@@ -134,7 +134,7 @@ void t_mine::activate_trigger(t_army* army, t_adv_map_point const& point, t_dire
 	bool is_human = owner_number >= 0 && !army->get_owner()->is_computer();
 
 	if (is_human)
-		get_adventure_sound(k_adventure_sound_flag_mine)->play(get_sound_volume(), false, false);
+		get_adventure_sound(k_adventure_sound_flag_mine)->play(get_sound_volume());
 
 	bool is_enemy = !same_team(army->get_owner(), get_owner());
 
@@ -149,13 +149,13 @@ void t_mine::activate_trigger(t_army* army, t_adv_map_point const& point, t_dire
 				t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(frame);
 				std::string                   text = replacer(get_text("initial_guarded"));
 
-				dialog->set_text(text, k_justify_center);
+				dialog->set_text(text);
 				dialog->add_creatures(*this, true);
 				dialog->add_cancel_button();
 				dialog->add_ok_button();
 				dialog->set_title(get_name());
-				dialog->open(get_dialog_bottom(point), true, k_align_bottom, false);
-				if (dialog->run_modal(false) == 0)
+				dialog->open(get_dialog_bottom(point));
+				if (dialog->run_modal() == 0)
 					return;
 			}
 			execute_script(k_garrison_event_attacked, army);
@@ -193,16 +193,6 @@ void t_mine::on_combat_end(t_army* army, t_combat_result result, t_creature_arra
 	visit(army, frame, true);
 }
 
-// Dead in retail (never used): the caller still asks for the owner of the mine, who is the new one by then, and for the
-// owner of the army, but nothing is done with them.
-//
-// Evidence: retail code. At 0x0079d6b7 to 0x0079d6f0, where the message to the player is skipped, visit() calls get_owner()
-// of the army (after a test for 0), get_owner() of the mine and get_map(), last argument first, and drops all three
-// results; no call follows. The name of the function is ours.
-static inline void report_capture(t_adventure_map* map, t_player* mine_owner, t_player* army_owner)
-{
-}
-
 VA(0x0079cf30, 0x843)
 void t_mine::visit(t_army* army, t_adventure_frame* frame, bool after_combat)
 {
@@ -224,7 +214,7 @@ void t_mine::visit(t_army* army, t_adventure_frame* frame, bool after_combat)
 		if (!has_hero)
 		{
 			if (army->is_local_human())
-				ok_dialog(get_text("no_heroes"), true, "", false);
+				ok_dialog(get_text("no_heroes"));
 			return;
 		}
 		if (!empty())
@@ -232,7 +222,9 @@ void t_mine::visit(t_army* army, t_adventure_frame* frame, bool after_combat)
 		set_owner(owner_number);
 		if (owner_number == -1 || army->get_owner()->is_computer())
 		{
-			report_capture(get_map(), get_owner(), army == 0 ? 0 : army->get_owner());
+			// Dead in retail (never used): nothing runs a script with it.
+			t_script_context_hero context(get_map(), 0, army, army != 0 ? army->get_owner() : 0, this, get_owner(), 0);
+
 			return;
 		}
 
@@ -252,12 +244,12 @@ void t_mine::visit(t_army* army, t_adventure_frame* frame, bool after_combat)
 
 		t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(frame);
 
-		dialog->set_text(text, k_justify_center);
+		dialog->set_text(text);
 		dialog->set_title(get_name());
 		dialog->add_ok_button();
 		dialog->add_material(get_material(), get_production(), true, true);
-		dialog->open(get_dialog_bottom(army->get_position()), true, k_align_bottom, false);
-		dialog->run_modal(false);
+		dialog->open(get_dialog_bottom(army->get_position()));
+		dialog->run_modal();
 	}
 	else
 	{
@@ -425,21 +417,21 @@ void t_adv_vein::activate_trigger(t_army* army, t_adv_map_point const& point, t_
 			}
 			text = get_text("insufficient.materials");
 			text = replace_keywords(text, missing);
-			dialog->set_text(text, k_justify_center);
+			dialog->set_text(text);
 			dialog->add_ok_button();
 			dialog->add_materials(missing, false);
-			dialog->open(get_dialog_bottom(point), true, k_align_bottom, false);
-			dialog->run_modal(false);
+			dialog->open(get_dialog_bottom(point));
+			dialog->run_modal();
 			return;
 		}
 		text = get_text("Initial");
 		text = replace_keywords(text, "%material_name", get_material_name(m_material));
-		dialog->set_text(text, k_justify_center);
+		dialog->set_text(text);
 		dialog->add_materials(m_cost, false);
 		dialog->add_cancel_button();
 		dialog->add_ok_button();
-		dialog->open(get_dialog_bottom(point), true, k_align_bottom, false);
-		if (dialog->run_modal(false) == 0)
+		dialog->open(get_dialog_bottom(point));
+		if (dialog->run_modal() == 0)
 			return;
 	}
 	else
@@ -465,10 +457,10 @@ void t_adv_vein::activate_trigger(t_army* army, t_adv_map_point const& point, t_
 	{
 		text = get_text("paid");
 		dialog = new t_basic_dialog(0);
-		dialog->set_text(text, k_justify_center);
+		dialog->set_text(text);
 		dialog->add_ok_button();
-		dialog->open(get_dialog_bottom(point), true, k_align_bottom, false);
-		dialog->run_modal(false);
+		dialog->open(get_dialog_bottom(point));
+		dialog->run_modal();
 	}
 }
 

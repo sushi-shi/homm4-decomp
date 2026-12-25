@@ -4,12 +4,13 @@
 
 #include "pixel_24.h"
 
-// Evidence: convert_16_bit.cpp defines the variables below, and they lie in its .bss in the reverse order of their first use.
-// An inline function of this header is a use. The original had these, from the top:
+// Evidence: convert_16_bit.cpp defines the variables below, and they lie in its .bss in the
+// reverse order of their first use. An inline function of this header is a use. The original
+// had these, from the top:
 //     shift and mask of red, of green, of blue            convert_to_16_bit, as here
 //     g_blue_, g_green_, g_red_16_bit_mask_shifted        a function that we do not have
 //     g_alpha_16th_mask, then the 8th                     one or two that we do not have
-//     g_alpha_4th_mask, then half                         alpha_4 in front of alpha_8; here they stand the other way round
+//     g_alpha_4th_mask, then half                         alpha_4 in front of alpha_8; here behind
 //     g_red_blue_16_bit_mask and its shifted one          alpha_blend16, as here
 // Nobody calls the lost ones, so nothing says their names or what they returned.
 
@@ -23,7 +24,8 @@ public:
 	virtual void on_pixel_masks_changed() = 0;
 };
 
-// The bits of each color, and how far a color of 8 bits is shifted: red and green to the left, blue to the right.
+// The bits of each color, and how far a color of 8 bits is shifted: red and green to the
+// left, blue to the right.
 extern int g_red_16_bit_mask;
 extern int g_green_16_bit_mask;
 extern int g_blue_16_bit_mask;
@@ -42,7 +44,8 @@ extern int g_red_16_bit_mask_shifted;
 extern int g_green_16_bit_mask_shifted;
 extern int g_blue_16_bit_mask_shifted;
 
-// For calculating with red and blue in one number, with green in another one, or behind them in the same one.
+// For calculating with red and blue in one number, with green in another one, or
+// behind them in the same one.
 extern int g_inverse_green_16_bit_mask;
 extern int g_red_blue_16_bit_mask;
 extern int g_red_blue_16_bit_mask_shifted;
@@ -107,10 +110,10 @@ inline int alpha_blend16(int background, int color, int opacity)
 
 	opacity += (opacity >> 3) & 1;
 
-	return ((((color & g_red_blue_16_bit_mask) - (background & g_red_blue_16_bit_mask)) * opacity
-	         + ((background & g_red_blue_16_bit_mask) << 4)) & g_red_blue_16_bit_mask_shifted)
-	     + ((((color & g_green_16_bit_mask) - (background & g_green_16_bit_mask)) * opacity
-	         + ((background & g_green_16_bit_mask) << 4)) & g_green_16_bit_mask_shifted) >> 4;
+	return (((((color & g_red_blue_16_bit_mask) - (background & g_red_blue_16_bit_mask)) * opacity
+	          + ((background & g_red_blue_16_bit_mask) << 4)) & g_red_blue_16_bit_mask_shifted)
+	      + ((((color & g_green_16_bit_mask) - (background & g_green_16_bit_mask)) * opacity
+	          + ((background & g_green_16_bit_mask) << 4)) & g_green_16_bit_mask_shifted)) >> 4;
 }
 
 #endif

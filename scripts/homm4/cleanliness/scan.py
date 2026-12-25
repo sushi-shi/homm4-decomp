@@ -37,6 +37,18 @@ MEASURE = re.compile(r"(^|_)(x|y|top|left|right|bottom|row|column|width|height|p
 SCREEN = {480, 600, 640, 768, 800, 1024, 1280}
 #: The kind for a form that costs units of the inliner's budget and that nobody writes for its own sake.
 DEVICE = "device for the inliner"
+REPEATED = "argument like the default"
+#: One of these that nobody reads and of which the source says so.
+SAID = "only set, with the heading"
+#: The kind for what clang warns of, and the warnings that point to a mistake: ours, or one of the game that wants a remark.
+#: Left out are the habits of the time (signs, widths, unread parameters) and what has a kind of its own (assignment, comma).
+WARNING = "warning of clang"
+WARNINGS = ("uninitialized", "sometimes-uninitialized", "conditional-uninitialized", "unsequenced", "parentheses",
+            "logical-op-parentheses", "bitwise-op-parentheses", "shift-op-parentheses", "shadow", "overloaded-virtual",
+            "implicit-fallthrough", "return-stack-address", "dangling", "enum-compare", "tautological-compare", "self-assign",
+            "constant-conversion", "string-compare", "string-plus-int", "sizeof-pointer-memaccess", "memset-transposed-args",
+            "unreachable-code", "delete-non-virtual-dtor", "array-bounds", "division-by-zero", "shift-count-overflow",
+            "for-loop-analysis", "infinite-recursion")
 #: The statements that have others inside, and expressions whose result is what they do.
 NESTED = {K.IF_STMT, K.FOR_STMT, K.WHILE_STMT, K.DO_STMT, K.SWITCH_STMT, K.COMPOUND_STMT, K.CXX_TRY_STMT, K.CASE_STMT, K.DEFAULT_STMT,
           K.LABEL_STMT}
@@ -142,6 +154,23 @@ def needless(cursor) -> str | None:
     return None
 
 
+def repeated(call, text) -> list:
+    """The last arguments of a call that say what the parameter has as its default already; text gives the source of a cursor."""
+    called = call.referenced and call.referenced.canonical                          # the declaration in the class, not the body
+    if called is None or not called.location.file or not Path(called.location.file.name).is_relative_to(ROOT):
+        return []
+    found = []
+    for argument, parameter in reversed(list(zip(call.get_arguments(), called.get_arguments()))):
+        value = argument and text(argument)
+        if value:                                                                   # otherwise it is left out already
+            words = [token.spelling for token in parameter.get_tokens()]
+            if "=" not in words or "".join(words[words.index("=") + 1:]) != "".join(value.split()):
+                break
+            found.insert(0, argument)
+    # `t_type name()` declares a function.
+    return found[1:] if called.kind == K.CONSTRUCTOR and len(found) == len(list(call.get_arguments())) else found
+
+
 def outside(cursor) -> bool:
     """Declared by Windows or by a library."""
     named = cursor.referenced if cursor is not None else None
@@ -165,7 +194,7 @@ class Scan:
         self.sites, self.records, self.locals = {}, [], {}
         self.enums, self.numbers = [], set()
         self.lines = {name: texts()[path].split("\n") for name, path in self.files.items()}
-        self.unit = clang.parse(units()[unit], texts())
+        self.unit = clang.parse(units()[unit], texts(), WARNINGS)
         for cursor in self.unit.cursor.get_children():
             if cursor.location.file and cursor.location.file.name in self.files:
                 self.walk(cursor, [])
@@ -175,6 +204,9 @@ class Scan:
         for variable, function, reads, values in self.locals.values():
             if not reads:
                 self.only_set(variable, function, values)
+        for found in self.unit.diagnostics:
+            if found.severity == cindex.Diagnostic.Warning and "result of an assignment" not in found.spelling:
+                self.site(WARNING, found.option.removeprefix("-W"), found)
 
     def text(self, cursor) -> str:
         """The source between the ends of a cursor."""
@@ -184,7 +216,7 @@ class Scan:
         return texts()[self.files[start.file.name]].encode("latin-1")[start.offset:end.offset].decode("latin-1")
 
     def site(self, kind: str, detail: str, cursor, note: str = "") -> None:
-        place = cursor.location if cursor.location.file else cursor.extent.start
+        place = cursor.location if cursor.location.file or kind == WARNING else cursor.extent.start
         name = place.file.name if place.file else ""
         if name in self.files:
             line = self.lines[name][place.line - 1].strip()
@@ -434,11 +466,11 @@ class Scan:
                    if other.spelling == variable.spelling and body == function)
         guard = (variable.type.get_canonical().kind == T.RECORD and not bare(variable.type).startswith("std::")
                  and re.search(r"[(=]", self.text(variable)) is not None and destroys(variable.type))
-        if guard or any(map(leaves_code, [variable, *values])) or "Dead in retail" in said:
+        if guard or any(map(leaves_code, [variable, *values])):
             return
         if len(re.findall(rf"(?<![.\w])(?<!->){variable.spelling}\b", code)) > seen:
             return
-        self.site(DEVICE, "only set", variable)
+        self.site(DEVICE, SAID if "Dead in retail" in said else "only set", variable)
 
     def conditional_operator(self, cursor, above):
         if above and above[-1].kind == K.COMPOUND_STMT:
@@ -464,6 +496,8 @@ class Scan:
             self.site("compiler expansion", "destructor call", cursor)
 
     def call_expr(self, cursor, above):
+        if repeated(cursor, self.text):
+            self.site(REPEATED, cursor.spelling, cursor)
         if cursor.spelling in ("operator new", "operator delete"):
             self.site("compiler expansion", cursor.spelling, cursor)
 

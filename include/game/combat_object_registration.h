@@ -1,5 +1,5 @@
-// Makes objects of the battlefield from the type that a saved game names. A class registers itself with a
-// static t_combat_object_registration.
+// Makes objects of the battlefield from the type that a saved game names. A class registers itself
+// with a static t_combat_object_registration.
 #ifndef COMBAT_OBJECT_REGISTRATION_H
 #define COMBAT_OBJECT_REGISTRATION_H
 

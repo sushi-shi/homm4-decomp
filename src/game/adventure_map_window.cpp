@@ -68,6 +68,7 @@ t_adventure_map_window::t_adventure_map_window(t_screen_rect const& rect, t_adve
 	m_spell_cursor = new t_mouse_window(t_screen_point(0, 0));
 	m_spell_cursor->set_visible(false);
 	m_spell_cursor->set_hot_spot(cursor_rect.size() / 2);
+	// the parent keeps it
 	t_window* window = new t_animated_window(m_spell_animation, t_screen_point(0, 0), 100, m_spell_cursor);
 	init(rect);
 	t_map_renderer::move_view(t_screen_point(0, 0), t_screen_point(get_width(), get_height()));
@@ -333,7 +334,7 @@ void t_adventure_map_window::update_cursor(t_screen_point point)
 	t_mouse_window* cursor = get_new_cursor(point);
 
 	if (cursor != get_cursor(false))
-		set_cursor(cursor, true);
+		set_cursor(cursor);
 }
 
 VA(0x004f6a40, 0x71)
@@ -494,7 +495,7 @@ bool t_adventure_map_window::get_path_point(t_screen_point const& point, t_adven
 
 	map_point.level = get_view_level();
 	map_point.on_bridge = false;
-	if (!army->is_boat() && get_bridge_point(point, map_point) || tile_hit_test(point, map_point))
+	if ((!army->is_boat() && get_bridge_point(point, map_point)) || tile_hit_test(point, map_point))
 	{
 		if (get_path_point(map_point, result))
 			return true;
@@ -762,7 +763,8 @@ void t_adventure_map_window::check_enemy_attack(t_army* army, t_handler handler)
 	assert(enemy != 0);
 	if (enemy == 0)
 		return;
-	// Evidence: in 2002 the enemy could retreat here (attempt_retreat, then return); of that the game has only this call.
+	// Evidence: in the debug build the enemy could retreat here (attempt_retreat, then return); of
+	// that the game has only this call.
 	enemy->get_position();
 	if (enemy->get_owner_number() >= 0)
 	{
@@ -786,7 +788,7 @@ void t_adventure_map_window::check_enemy_attack(t_army* army, t_handler handler)
 		return;
 	handler();
 
-	t_counted_ptr<t_army_mover>           mover; // Dead in retail (never used): the build of 2002 has it
+	t_counted_ptr<t_army_mover>           mover; // Dead in retail (never used): the debug build has it
 	t_counted_ptr<t_adventure_map_window> window = this;
 
 	m_enemy_army = enemy;

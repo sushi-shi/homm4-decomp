@@ -100,12 +100,12 @@ t_puzzle_window::t_puzzle_window(t_window* parent, t_adventure_frame* frame, t_p
 	t_screen_point point(0, 0);
 
 	layer = m_bitmaps->find("background");
-	window = new t_bitmap_layer_window(layer, point, this, true);
+	window = new t_bitmap_layer_window(layer, point, this);
 
 	rect = m_bitmaps->find("title")->get_rect();
-	text_window = new t_text_window(get_font(18), rect, this, "", t_pixel_24(0, 0, 0), false, false);
+	text_window = new t_text_window(get_font(18), rect, this, "", t_pixel_24(0, 0, 0));
 	text_window->set_text(k_text_title);
-	text_window->set_center_horizontal(true);
+	text_window->set_center_horizontal();
 
 	t_help_block const& shared_help = get_help_block("shared");
 
@@ -113,7 +113,7 @@ t_puzzle_window::t_puzzle_window(t_window* parent, t_adventure_frame* frame, t_p
 	button = new t_button(g_ok_button.get(), rect.top_left(), this, "");
 	button->set_click_handler(bound_handler(*this, &t_puzzle_window::close_click));
 	set_help(button, shared_help, "ok");
-	button->add_hotkey(t_key_event(k_key_enter, 0));
+	button->add_hotkey(t_key_event(k_key_enter));
 
 	bool has_obelisks = false;
 
@@ -137,7 +137,7 @@ t_puzzle_window::t_puzzle_window(t_window* parent, t_adventure_frame* frame, t_p
 	else
 		text = help.get_help("empty");
 	rect = m_bitmaps->find("text")->get_rect();
-	m_text_window = new t_text_window(get_font(18), rect, this, " ", t_pixel_24(0, 0, 0), false, false);
+	m_text_window = new t_text_window(get_font(18), rect, this, " ", t_pixel_24(0, 0, 0));
 	m_text_window->set_text(text);
 
 	std::string name;
@@ -147,7 +147,7 @@ t_puzzle_window::t_puzzle_window(t_window* parent, t_adventure_frame* frame, t_p
 	{
 		name = format_string("piece_%d", i + 1);
 		layer = m_piece_bitmaps->find(name);
-		window = new t_bitmap_layer_window(layer, point, this, true);
+		window = new t_bitmap_layer_window(layer, point, this);
 		window->set_visible(false);
 		m_pieces.push_back(window);
 	}
@@ -232,10 +232,10 @@ void t_puzzle_window::obelisk_clicked(t_button* button, t_obelisk_color color)
 	if (button != 0 && color == m_color)
 		return;
 
-	t_help_block const& help = get_help_block("puzzle_map");
+	t_help_block const& help = get_help_block("puzzle_map"); // Dead in retail (never read)
 
 	if (m_treasure_map != 0)
-		m_treasure_map->close(true);
+		m_treasure_map->close();
 	m_alpha = 0;
 	m_color = color;
 
@@ -256,9 +256,9 @@ VA(0x007ea940, 0x2b)
 void t_puzzle_window::close_click(t_button* button)
 {
 	if (m_treasure_map != 0)
-		m_treasure_map->close(true);
+		m_treasure_map->close();
 	m_alpha = 0;
-	close(true);
+	close();
 }
 
 VA(0x007ea970, 0x31)

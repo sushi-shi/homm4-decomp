@@ -305,6 +305,7 @@ warning of clang:overloaded-virtual	include/game/own*_adv_object.h	bool *	A help
 warning of clang:overloaded-virtual	include/game/replay_mover.h	*expend_movement(*	It was meant to replace the function of the base, but has other parameters. The source says so.
 warning of clang:shadow	src/game/adv_dwelling.cpp	*music = *	Harmless: get_music_playing() still names the music that was stopped.
 warning of clang:shadow	src/game/adv_shrine.cpp	float value = 0;	Retail bug, with a remark there.
+warning of clang:shadow	src/game/carryover_data.cpp	int count = *	Harmless: the count outside is that of the artifacts, and they are read by then.
 warning of clang:shadow	src/game/combat_creature.cpp	*creatures;	Retail bug, with a remark there.
 warning of clang:shadow	src/game/adv_treasure_chest.cpp	*player = *	The same player as outside.
 warning of clang:shadow	src/game/*	PROFILE_BLOCK(*	The macro has the same names each time, and one block lies in the other.
@@ -351,7 +352,6 @@ device for the inliner	src/game/adv_temple.cpp	bool*has_unaffected*	Nobody reads
 device for the inliner	src/game/teleport_ability.cpp	t_battlefield&*battlefield*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/seminary_window.cpp	t_skill*skill;	Nobody reads it, but the debug build of 2002 constructs it, and with it the function is exact with both compilers.
 device for the inliner	src/game/army_info_window.cpp	int*bonus*=*0;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
-device for the inliner	src/game/mage_guild_window.cpp	t_town_type*town_type*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/new_map_options_dialog.cpp	t_player_setup_controls&*controls*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 enum kept as int	src/game/battlefield.cpp	int*level*=*get_castle_level();	An index of the table; the debug build of 2002 has the variable.
 needless cast:step of an enum	src/game/skill_properties.cpp	*t_skill_mastery(mastery + 1)*	The debug build has no call of enum_add there.
@@ -367,7 +367,9 @@ same function twice	src/game/dialog_full_army.cpp	*t_full_army_listener::wait_fo
 same function twice	src/game/dialog_network_join.cpp	*t_simple_hidden_button::is_contained *	Two classes, each in the unnamed namespace of its file.
 device for the inliner	src/game/window_background.cpp	t_screen_rect*bottom_rect*	The debug build of 2002 constructs it: without it one call is missing there.
 device for the inliner	src/game/window_background.cpp	t_screen_rect*right_rect*	The debug build of 2002 constructs it: without it one call is missing there.
+said to be unused	src/game/dialog_combat_results.cpp	*k_text_enemy_surrenders is never used.	The words of a Retail bug: it names the text that should be shown.
 said to be unused	src/game/new_map_options_dialog.cpp	*five unused ones are ours*	Each of them says so for itself below.
+said to be unused	src/game/simulated_combat.cpp	*and that of the target is not read. *	The words of a Retail bug: they speak of a factor that the function should have read.
 device for the inliner	src/game/ai_value.cpp	t_skill_mastery offense_tactics = k_mastery_none;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/ai_value.cpp	t_skill_mastery defense_tactics = k_mastery_none;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/castle_window.cpp	t_material_array const&*funds = m_player->get_funds();*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
@@ -716,7 +718,6 @@ bare number:in code	src/game/windows_game.cpp	*dwRGBBitCount == 16*	The bits of 
 bare number:in code	src/game/windows_game.cpp	*g_desktop_color_bits <= 8)	The bits of a pixel.
 bare number:in code	src/game/windows_game.cpp	*SetDisplayMode(*	The bits of a pixel.
 same constant twice	src/game/adv_windmill.cpp	*k_days_in_week *	The file does not see adventure_map.h.
-device for the inliner	src/game/combat_creature.cpp	t_battlefield& battlefield = m_battlefield;	Nobody reads it, but the debug build of 2002 has its code, 12 bytes at the head of both functions.
 device for the inliner	src/game/ai_value.cpp	return (speed * 0.01f);	The comment above says what the parentheses do.
 bare number:in code	src/game/adv_move_booster.cpp	days = 28;	A month has four weeks of seven days.
 bare number:in code	src/game/adventure_map.cpp	*day <= 28)	A month has four weeks of seven days.

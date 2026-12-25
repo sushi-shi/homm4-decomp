@@ -26,7 +26,7 @@ t_creature_stack::can_cast(t_spell) const	471923a36e09	read beside 2002, nothing
 t_creature_stack::clear_temporary_bonuses()	81a1c887220a	read beside 2002, nothing lost
 t_creature_stack::clone() const	7c2932bebb75	equal to 2002 now: the copy is a local
 t_creature_stack::compute_scouting_range() const	44f218f2509f	read beside 2002, nothing lost
-t_creature_stack::copy_bonuses(const t_creature_stack &)	2968681e59c8	read beside 2002, nothing lost
+t_creature_stack::copy_bonuses(const t_creature_stack &)	2968681e59c8	bonuses only; the active spells stay behind
 t_creature_stack::get_adv_model() const	9826b0aa5d8f	Complete's own, one call
 t_creature_stack::get_adventure_movement_modifier(float, float, float) const	37e123b5e158	read beside 2002, nothing lost
 t_creature_stack::get_alignment() const	5d1427d42fc1	read beside 2002, nothing lost

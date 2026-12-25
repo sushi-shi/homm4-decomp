@@ -1354,6 +1354,7 @@ static char const* k_dig_holes[] = {
 	"cracks-holes.hole02",
 };
 
+// Retail bug: only bridges are forbidden. A ship can dig, too, and loses the movement of the day.
 VA(0x004ac160, 0x7d0)
 void t_adventure_frame::dig()
 {
@@ -1441,6 +1442,8 @@ void t_adventure_frame::dig()
 	}
 }
 
+// Retail bug: the key comes here also while the button is off, and nothing asks can_cast_spells().
+// So a creature without spells gets an empty book.
 VA(0x004ac930, 0x27a)
 void t_adventure_frame::spellbook_click(t_button* button)
 {
@@ -1641,6 +1644,7 @@ void t_adventure_frame::set_resolution(int resolution)
 		m_turn_duration_timer = 0;
 		m_turn_duration_timer = new t_turn_duration_timer(this);
 	}
+	// Retail bug: the new list of armies is made only below, so it shows no army as selected.
 	select_army(m_selected_army.get());
 	m_army_window->select_leader();
 	rect = m_bitmaps->find("hero_list")->get_rect();
@@ -2266,6 +2270,8 @@ void t_adventure_frame::show_local_player()
 	m_army_list->set_army_array(player.get_armies());
 }
 
+// Retail bug: the days are counted down after the last player of a day. Who plays before the player
+// with all towns has 3, 2 and 1 turns left and reads 2, 1 and 0.
 VA(0x004b3710, 0xa96)
 void t_adventure_frame::start_human_turn()
 {
@@ -2467,6 +2473,8 @@ static t_external_string const k_text_auto_save_last_turn("auto_save_last_turn.m
 DATA(0x00a987e8)
 static t_external_string const k_text_autosaving("autosaving.dialog");
 
+// Retail bug: a failed write throws, and nothing catches it here, as write_saved_game() does. A
+// full disk ends the game.
 VA(0x004b5060, 0x5c8)
 void t_adventure_frame::autosave_game()
 {
@@ -2515,6 +2523,8 @@ void t_adventure_frame::autosave_game()
 	refresh_path();
 }
 
+// Retail bug: another resolution makes a new window for the army, in which creatures can be dragged
+// also during the turn of another player.
 VA(0x004b5630, 0x327)
 void t_adventure_frame::options()
 {
@@ -2593,6 +2603,8 @@ t_creature_stack* t_adventure_frame::get_selected_creature() const
 	return &(*creatures)[slot];
 }
 
+// Retail bug: with a town selected it still asks for the army that was selected before. Without one
+// the spell button stays off for a hero in the garrison.
 VA(0x004b59a0, 0x2d4)
 void t_adventure_frame::update_buttons()
 {
@@ -2679,6 +2691,9 @@ t_army* t_adventure_frame::get_selected_army() const
 	return 0;
 }
 
+// Retail bug: with a town selected get_selected_army() is 0, so select_army(0) does nothing and the
+// army that was selected before stays. When a turn ends so in a hot seat game, a next player who
+// has a town but no army can move that army with the button and the arrow keys.
 VA(0x004b5eb0, 0x271)
 void t_adventure_frame::select_army(t_army* army)
 {
@@ -4060,6 +4075,8 @@ void t_adventure_frame::select_first_item()
 	}
 }
 
+// With a town selected the army that was selected before moves, and the town stays selected.
+// move_selected_army() selects the army first.
 VA(0x004be3e0, 0x27f)
 void t_adventure_frame::keyboard_move_army(t_direction direction)
 {

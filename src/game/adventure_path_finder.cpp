@@ -676,12 +676,9 @@ bool t_adventure_path_finder::validate_danger(t_adventure_path_point const& poin
 
 	t_patrol_type patrol_type = m_army->get_patrol_type();
 
-	if (patrol_type == k_patrol_none)
-	{
-		if (m_path_type != k_path_search_shown_danger)
-			return true;
-	}
-	else if (patrol_type == k_patrol_guard)
+	if (patrol_type == k_patrol_none && m_path_type != k_path_search_shown_danger)
+		return true;
+	if (patrol_type == k_patrol_guard)
 	{
 		if (point.level != m_start.level || point.step_count > m_area_radius)
 			return false;
@@ -711,7 +708,7 @@ bool t_adventure_path_finder::validate_point(t_adventure_path_point const& point
 	case k_path_search_guarding:
 		if (point.level != m_start.level || point.step_count > m_area_radius)
 			return false;
-		break;
+		return true;
 	case k_path_search_shown_danger:
 	case k_path_search_guard_danger:
 	case k_path_search_danger:
@@ -720,7 +717,7 @@ bool t_adventure_path_finder::validate_point(t_adventure_path_point const& point
 	case k_path_search_value:
 		if (point.level != m_start.level || point.step_count > 2)
 			return false;
-		break;
+		return true;
 	case k_path_search_destinations:
 	case k_path_search_10:
 	case k_path_search_wandering:
@@ -732,7 +729,7 @@ bool t_adventure_path_finder::validate_point(t_adventure_path_point const& point
 			if (column < 0 || column >= m_area_size || row < 0 || row >= m_area_size)
 				return false;
 		}
-		break;
+		return true;
 	}
 	return true;
 }

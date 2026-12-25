@@ -1,0 +1,8 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_combat_spell::get_artifact_type() const	17957c329e71	tidy1	equal to 2002
+t_combat_spell::get_caster() const	5f3bc64f6b72	tidy1	equal to 2002
+t_combat_spell::get_spell() const	a0659e7a4f0f	tidy1	Complete's own, not in 2002: a getter
+t_combat_spell::is_potion() const	339ab0759c33	tidy1	equal to 2002
+t_combat_spell::set_cast_spell(t_spell)	5979b8b48cb1	tidy1	equal to 2002
+t_combat_spell::set_caster(t_counted_ptr<t_combat_creature>)	512e246778f0	tidy1	equal to 2002

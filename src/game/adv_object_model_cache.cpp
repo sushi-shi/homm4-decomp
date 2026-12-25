@@ -49,7 +49,7 @@ t_resource_cache<t_adv_object_model> get_adv_object_model_cache(std::string cons
 		{
 			position = cache_map.find(real_name);
 			if (position == cache_map.end())
-				cache_map.insert(std::make_pair(real_name, cache));
+				position = cache_map.insert(std::make_pair(real_name, cache)).first;
 			else
 				cache = position->second;
 		}

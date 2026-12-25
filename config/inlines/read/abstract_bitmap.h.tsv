@@ -1,0 +1,22 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_abstract_bitmap::advance_line(const t_pixel *) const	1c6b238a45e3	names5	equal to 2002
+t_abstract_bitmap::advance_line(const t_pixel *, int) const	ae55fd4493be	names5	equal to 2002
+t_abstract_bitmap::advance_line(t_pixel *) const	1c6b238a45e3	names5	equal to 2002
+t_abstract_bitmap::advance_line(t_pixel *, int) const	ae55fd4493be	names5	equal to 2002
+t_abstract_bitmap::byte_increment(const t_pixel *, int)	14a8e6fd0e02	names5	equal to 2002
+t_abstract_bitmap::byte_increment(t_pixel *, int)	14a8e6fd0e02	names5	equal to 2002
+t_abstract_bitmap::get_data_ptr()	e8e91189afdc	names5	equal to 2002
+t_abstract_bitmap::get_data_ptr() const	e8e91189afdc	names5	equal to 2002
+t_abstract_bitmap::get_height() const	c66fa5967008	names5	equal to 2002
+t_abstract_bitmap::get_pitch() const	9d328d96c96a	names5	equal to 2002
+t_abstract_bitmap::get_rect() const	d0f41ecd2135	names5	equal to 2002
+t_abstract_bitmap::get_width() const	66fe25b11fc9	names5	equal to 2002
+t_abstract_bitmap::init(int, int, int, t_pixel *)	20b3e36dab55	names5	equal to 2002
+t_abstract_bitmap::t_abstract_bitmap<t_pixel>()	1ffd18ddef9e	names5	equal to 2002
+t_abstract_bitmap::t_abstract_bitmap<t_pixel>(int, int, int, t_pixel *)	20b3e36dab55	names5	equal to 2002
+t_abstract_bitmap::~t_abstract_bitmap<t_pixel>()	b4f911769096	names5	equal to 2002
+t_memory_bitmap::init(int, int)	eb13bdf22189	names5	equal to 2002
+t_memory_bitmap::t_memory_bitmap<t_pixel>()	b4f911769096	names5	read beside 2002
+t_memory_bitmap::t_memory_bitmap<t_pixel>(int, int)	c2af74d8eeb7	names5	read beside 2002
+t_memory_bitmap::~t_memory_bitmap<t_pixel>()	aef06a0cac86	names5	equal to 2002

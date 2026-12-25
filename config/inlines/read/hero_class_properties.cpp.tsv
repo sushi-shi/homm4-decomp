@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	by	note
--::t_class_properties::t_class_properties()	b4f911769096	h4-combatwin	only two places of the frame differ
+-::t_class_properties::t_class_properties()	b4f911769096	h4-combatwin	unknown in 2002
 -::t_class_properties::t_class_properties(const t_class_data &)	be796d1ae992	h4-combatwin	only two places of the frame differ
 -::t_hero_class_keyword_list::t_hero_class_keyword_list()	0b89ab87cb4a	h4-combatwin	read beside 2002, no difference
 -::t_skill_weight_table::get_weight(t_hero_class, t_skill_type) const	e205cb3749b7	h4-combatwin	read beside 2002, no difference

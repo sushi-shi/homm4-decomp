@@ -145,7 +145,7 @@ void t_army_mover::initialize(t_adventure_map_window* window, t_army* army, bool
 					break;
 				}
 			}
-			else if (is_computer && !m_has_trigger && !map.is_land(point) && !m_is_multiple_turn_move)
+			else if (is_computer && !m_has_trigger && map.is_ocean(point) && !m_is_multiple_turn_move)
 			{
 				t_adventure_tile const& tile = map[point];
 				t_hero*                 caster = 0;

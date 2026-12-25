@@ -1019,6 +1019,7 @@ static t_map_point_2d choose_center_point(t_adventure_map const& map, t_level_ma
 				int direction;
 
 				point = location + offset;
+				// 2002 calls enum_incr here; Complete's code has the plain form.
 				for (direction = 0; direction < k_direction_count; direction++)
 				{
 					int i;
@@ -3135,9 +3136,9 @@ bool t_combat_window::net_request_surrender()
 			return true;
 		}
 
-		bool    is_defender = m_is_defender || !m_is_network_game;
-		t_hero* hero;
-		t_skill skill;
+		bool          is_defender = m_is_defender || !m_is_network_game;
+		t_hero const* hero;
+		t_skill       skill;
 
 		if (m_battlefield->can_force_surrender(is_defender, hero, skill))
 			return true;

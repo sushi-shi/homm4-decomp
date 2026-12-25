@@ -1,4 +1,5 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	by	note
 t_combat_escape_data::get_position(int) const	61bc825102a9	names6	the point is read and written field by field as in 2002's t_obelisk_marker::read; the three states of a side repeat, no helper known
+t_combat_escape_data::get_town_id(int) const	b9f6d98e215a	names6	the point is read and written field by field as in 2002's t_obelisk_marker::read; the three states of a side repeat, no helper known
 t_combat_escape_data::get_town_name(int) const	7c39a094c7ab	names6	the point is read and written field by field as in 2002's t_obelisk_marker::read; the three states of a side repeat, no helper known

@@ -1,0 +1,6 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_enum_map::find(std::string, t_enum &) const	1d6110bb9fe1	tidy1	equal to 2002
+t_enum_map::operator[](std::string) const	8cdc70604d60	tidy1	equal to 2002
+t_enum_map::operator[](t_enum) const	7e4c4727808d	tidy1	equal to 2002
+t_enum_map::t_enum_map<t_enum>(const t_char_ptr_pair *, const t_char_ptr_pair *, t_enum, t_enum)	d1e9674a0de7	tidy1	equal to 2002

@@ -43,7 +43,7 @@ namespace
 DATA(0x00abe008)
 static t_bitmap_group_cache const k_mage_guild_bitmaps("dialog.mage_guild.book");
 DATA(0x00abe000)
-extern t_bitmap_group_cache       k_spell_frames("icons.spellbook_frames");
+extern t_bitmap_group_cache const k_frame_bitmaps("icons.spellbook_frames");
 
 // One for a screen 1024 pixels wide and one for a wider screen, of each type of town that has a mage guild.
 DATA(0x00abdfb0)
@@ -75,7 +75,7 @@ t_mage_guild_window::t_mage_guild_window(t_town const* town, t_army const* army,
 	m_page = 0;
 	m_town = town;
 	m_bitmaps = k_mage_guild_bitmaps.get();
-	m_frame_bitmaps = k_spell_frames.get();
+	m_frame_bitmaps = k_frame_bitmaps.get();
 
 	t_screen_point origin(0, 0);
 	t_screen_point position(0, 0);

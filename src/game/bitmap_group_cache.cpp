@@ -58,13 +58,12 @@ namespace
 	VA(0x0058f920, 0x11a)
 	t_bitmap_group* t_scaled_bitmap_group_cache_data::do_read(std::streambuf& stream, t_progress_handler* handler)
 	{
+		t_bitmap_group*   result = 0;
 		t_bitmap_group_24 group;
 
 		if (!group.read(stream, handler))
 			return 0;
-
-		t_bitmap_group* result = new t_bitmap_group;
-
+		result = new t_bitmap_group;
 		scale_group(group, *result, m_scale);
 		return result;
 	}

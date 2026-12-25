@@ -154,6 +154,15 @@ The combats between computer players go the same way, and so does what the compu
   target. If others stand there, it is lost. Seen in a town with 18 dwarves in the first slot of the garrison and an army that has
   its hero in the first slot and 18 dwarves in another: after 26 to 10 there were 28 dwarves in place of 36. Inside of one army
   such a choice does nothing. (seen, `0x006467F0`)
+- **A creature is lost if a key moves the armies while it hangs on the mouse.** Drag creatures away from their place in the window of two
+  armies, hold the button and press the space key, so that the armies change places and others stand in the empty slot. If you now let go
+  beside the slots, those on the mouse cannot go back and are gone. The same in a town. (read, `0x00537EB0`)
+- **Tired creatures get fresh when a rested one joins them.** Put one rested dwarf to ten without movement in the army beside it, then drag
+  all eleven to the other army. They need not pay for the way and have more movement than before. (read, `0x00646680`)
+- **The arrows between two armies and the space key leave a dead hero behind who has no movement left.** Dragging takes the dead hero
+  along. (read, `0x00647280`)
+- **The window for buying shows an attack and a defense that are one too low** for many creatures: a bandit has 8 and 8 there, and 9 and 9
+  in the window of an army. The game cuts the number off where it should round. (read and computed, `0x007F99C0`)
 - **The same creature has 27 movement in the shop and 9 in combat.** The windows that sell creatures count the small cells of the
   battlefield, the window in combat counts three of them as one, and so do the texts of the artifacts. Compare a bandit in both.
   (read, `0x006A5060`)
@@ -319,8 +328,17 @@ An army of yours that fights by itself does as the computer does.
 - **The scrollbar of the backpack stays down when you choose another hero**, and the list begins at the top. The lower arrow then does
   nothing until the bar has gone up once. It takes two heroes with more than ten artifacts each in the backpack. (read, `0x00534640`)
 - **The arrow key passes over the first creature** if none is selected. (read, `0x00645D10`, `0x00645EB0`)
-- **The arrows to the left and right do not follow the mouse** in the window of a town or an army. They go on in the row where the
-  arrows were last, also if you have clicked on a creature in the other one. (read, `0x008BCA40`)
+- **The key D dismisses the selected hero.** The window of an army has a button to dismiss creatures. It is hidden for a hero, but still
+  hears its key. The game asks "Are you sure you want to dismiss these creatures?", and after a yes the hero is gone for good, and the
+  artifacts lie on the ground. (read, `0x005382E0`)
+- **The arrows to the left and right do not follow the mouse** in the window of a town or an army. They go on in the row where the arrows
+  were last, also if you have clicked on a creature in the other one. With only one army in the window they go into the empty row below it,
+  and the page of the hero goes blank until the next press. (read, `0x008BCA40`, `0x00537EB0`)
+- **In the kingdom overview two lists can stand on top of each other.** Scroll a list of six heroes, six armies or four towns down, then
+  click on one that is so short that it needs no scrollbar: the first one comes back over it. A second click puts it right.
+  (read, `0x0075A400`)
+- **The kingdom overview moves the map to your first hero.** Scroll the map away from all heroes, open the overview and close it again.
+  (read, `0x00754EE0`)
 - **The kingdom overview leaves out what heroes in towns bring in.** It counts mines, towns, armies and garrisons, but not those who
   stay inside of a town, a caravan or a sanctuary. The gold does come. Take a hero with Estates, look at the gold for each day, move
   the hero into the town and look again. (read, `0x007E10F0`)
@@ -455,6 +473,8 @@ makers gave to their events; the player does not see them. How to read the scrip
 - **Actions that take something away** and are not carried out yet can turn round when the player saves and loads: a loss
   of 1 luck or morale becomes a gain of 255, and a loss of 5 creatures in a dwelling one of 65,531. (read, `0x0081F680`) For the
   attributes of a hero only changes from -128 to 127 survive it. (read, `0x0081DBA0`)
+- **A number of a script above 32,767 is another one after loading**, because the saved game has room for 16 bits. A script that
+  counts 100,000 gold goes on with -31,072. (read, `0x004DE900`)
 - **The treasure of the Oracles** never lies as far from its marker as the map allows, only half as far. (read, `0x00449C60`)
 
 ## Where it comes from

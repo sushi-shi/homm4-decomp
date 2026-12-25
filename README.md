@@ -67,23 +67,12 @@ you have not built it shows the scores of the last full build.
 the full method is in [AGENTS.md](AGENTS.md). The commands are those of
 homm3-decomp wherever both projects have them.
 
-## Where things are
-
-| Folder | Contents |
-| --- | --- |
-| [src/game](src/game), [include/game](include/game) | The game |
-| [vendor](vendor) | zlib 1.1.3, the library that the game contains and that has public source |
-| [config](config/README.md) | Facts about the program, names, compiler flags and scores |
-| [scripts/homm4](scripts/homm4) | The tools |
-| [tools](tools) | Readers of the game's files in Rust, and the compiler tools |
-| [flake.nix](flake.nix), [nix](nix) | The compilers and other programs, with our patches |
-
 ## Documentation
 
 - [All pages](docs/README.md)
 - [Match scores](docs/scores.md)
-- [File formats](docs/formats/README.md)
-- [How data flows through the tools](docs/tooling/data-flow.md)
+- [Functions that are still open](docs/todos/open-functions.md)
+- [Fields whose purpose is unknown](docs/todos/unresolved-data-fields.md#open-fields)
 
 ## Pinned executables
 
@@ -101,3 +90,8 @@ The tools accept only these versions and check size and SHA-256, which are in
 The project's own source and tools are [CC0 1.0](LICENSE). Files with their
 own notices, such as those in `vendor/`, keep their terms. The original
 programs, the compilers and the game's data are not covered.
+
+## Thanks
+
+Most function names come from the linker map of a debug build of October 2002,
+through [homm4-symbols](https://github.com/sushi-shi/homm4-symbols).

@@ -11,6 +11,7 @@
 #include "format_string.h"
 #include "material_array.h"
 #include "material_names.h"
+#include "replace_keywords.h"
 #include "skill.h"
 #include "skill_properties.h"
 #include "va.h"

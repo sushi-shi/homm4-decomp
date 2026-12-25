@@ -16,13 +16,13 @@
 #include "format_string.h"
 #include "game_time.h"
 #include "hero.h"
-#include "keyword_replacer.h"
+#include "main_window.h"
 #include "missile_type.h"
+#include "replace_keywords.h"
 #include "simple_dialog.h"
 #include "spell_properties.h"
 #include "summoning_spell.h"
 #include "va.h"
-#include "windows_game.h"
 
 namespace
 {

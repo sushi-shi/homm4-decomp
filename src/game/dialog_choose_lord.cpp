@@ -260,6 +260,7 @@ void t_dialog_choose_lord::update_all_displays()
 VA(0x0069e290, 0x57a)
 void t_dialog_choose_lord::update_display(int index)
 {
+	assert(index >= 0 && index < k_display_count);
 	if (m_displays[index].hero == -1)
 		return;
 	m_displays[index].town->set_visible(true);

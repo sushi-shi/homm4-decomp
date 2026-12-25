@@ -27,6 +27,7 @@ int t_owned_scriptable_adv_object::get_version() const
 VA(0x007d7130, 0x57)
 bool t_owned_scriptable_adv_object::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
 {
+	assert(version >= 0 && version <= k_version);
 	if (version < 1)
 		return true;
 	if (!t_owned_adv_object::read(stream, type, version))
@@ -45,6 +46,7 @@ bool t_owned_scriptable_adv_object::read_from_map(std::streambuf& stream, t_prog
 {
 	int color;
 
+	assert(version >= 0 && version <= k_version);
 	if (version >= 1)
 	{
 		color = get<unsigned char>(stream);

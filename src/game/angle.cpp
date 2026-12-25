@@ -6,6 +6,7 @@
 #include "screen_point.h"
 #include "va.h"
 
+#include <assert.h>
 #include <math.h>
 #include <stdlib.h>
 
@@ -34,6 +35,7 @@ int get_difference(int angle_1, int angle_2)
 VA(0x0051edd0, 0x21)
 t_direction get_direction(int angle)
 {
+	assert(angle >= 0);
 	return t_direction((angle * 2 + 45) / 90 & 7);
 }
 

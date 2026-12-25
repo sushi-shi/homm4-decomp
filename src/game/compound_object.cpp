@@ -137,7 +137,7 @@ void t_compound_object::enable_animation(bool enable)
 	if (m_is_animated == enable)
 		return;
 	m_is_animated = enable;
-	if (enable == is_active())
+	if (m_is_animated == is_active())
 		return;
 	if (enable)
 		resume_idle_processing();

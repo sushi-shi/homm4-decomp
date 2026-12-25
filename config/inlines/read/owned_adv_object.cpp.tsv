@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-t_owned_adv_object::compute_scouting_range() const	857e3fe1b1a0	2002 is 19 longer with the same calls; eight forms tried, none has its length and the game's code
+t_owned_adv_object::compute_scouting_range() const	857e3fe1b1a0	+3 is one local more, +16 stands behind get_size; int range = 3; range += the half is exact and one byte short of 2002, not put in
 t_owned_adv_object::destroy()	21ecc6539258	equal to 2002
 t_owned_adv_object::get_player_color() const	e4246ae1d871	equal to 2002
 t_owned_adv_object::get_scouting_range() const	7e98eaff327b	equal to 2002

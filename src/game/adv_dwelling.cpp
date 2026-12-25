@@ -35,6 +35,8 @@
 #include "streambuf_operators.h"
 #include "va.h"
 
+#include <assert.h>
+
 namespace
 {
 	int const k_map_version = 2;
@@ -133,6 +135,7 @@ namespace
 	VA(0x0043bf70, 0x108)
 	std::string create_model_name(t_creature_type type)
 	{
+		assert(type < k_creature_count);
 		if (*k_model_names[type] == '\0')
 			return std::string();
 		return std::string("creature generators.") + k_model_names[type];
@@ -150,6 +153,8 @@ namespace
 	VA(0x0043c080, 0x141)
 	t_creature_type pick_creature_type(int level)
 	{
+		assert(level > 0 && level <= k_creature_level_count);
+
 		DATA(0x00a8ef98)
 		static std::vector<t_creature_type> creatures[k_creature_level_count];
 		DATA(0x00a8f000)
@@ -166,13 +171,18 @@ namespace
 
 				if (get_dwelling_expansion(type) > get_installed_expansion())
 					continue;
-				creatures[get_traits(type).level - 1].push_back(type);
+
+				int creature_level = get_traits(type).level;
+
+				assert(creature_level > 0 && creature_level <= k_creature_level_count);
+				creatures[creature_level - 1].push_back(type);
 			}
 			is_initialized = true;
 		}
 
 		std::vector<t_creature_type> const& choices = creatures[level - 1];
 
+		assert(!choices.empty());
 		return choices[random(choices.size())];
 	}
 
@@ -709,11 +719,16 @@ bool t_random_adv_dwelling::preplacement(t_adventure_map& map, int pass)
 
 	if (alignment == t_linkage_data::k_link_unknown)
 		return true;
-	do
+
+	bool found = false;
+
+	while (!found)
 	{
 		m_creature_type = pick_creature_type(get_creature_level());
-	} while ((alignment != t_linkage_data::k_link_random
-	          && get_traits(m_creature_type).alignment != t_linkage_data::link_alignment_to_town_type(alignment))
-	         || get_dwelling_expansion(m_creature_type) > map.get_expansion_version());
+		if ((alignment == t_linkage_data::k_link_random
+		     || get_traits(m_creature_type).alignment == t_linkage_data::link_alignment_to_town_type(alignment))
+		    && get_dwelling_expansion(m_creature_type) <= map.get_expansion_version())
+			found = true;
+	}
 	return false;
 }

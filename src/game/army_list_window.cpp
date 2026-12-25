@@ -237,7 +237,6 @@ void t_army_list_window::update()
 		else
 			item.background->set_visible(true);
 
-		// Evidence: one variable for both bars; with two the places in the frame are others.
 		int value = army->get_movement();
 
 		if (value < army->get_next_step_cost())
@@ -247,7 +246,6 @@ void t_army_list_window::update()
 		item.move_image->set_right_click_text(help.get_help("army_ring_distance"));
 
 		value = army->get_creatures().get_experience_value();
-
 		value = (log(value) - log(100.0)) * 1000.0;
 
 		int maximum = (log(18000.0) - log(100.0)) * 1000.0;

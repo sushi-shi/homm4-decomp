@@ -692,7 +692,7 @@ void t_network_setup::turn_limit_scrollbar_move(t_scrollbar* scrollbar, int posi
 
 	t_counted_ptr<t_network_message> message = new t_network_message(k_message_turn_limit);
 
-	put(*message, position);
+	*message << position;
 	get_network_manager()->send(0, message, false, true);
 }
 
@@ -790,8 +790,8 @@ void t_network_setup::ready_clicked(int index, t_button* button)
 
 	t_counted_ptr<t_network_message> message = new t_network_message(k_message_ready);
 
-	put(*message, index);
-	put(*message, is_ready);
+	*message << index;
+	*message << is_ready;
 	get_network_manager()->send(0, message, false, true);
 	update_begin_button();
 }
@@ -806,8 +806,8 @@ void t_network_setup::human_clicked(int index, t_button* button)
 		{
 			t_counted_ptr<t_network_message> message = new t_network_message(k_message_position_request);
 
-			put(*message, index);
-			put(*message, true);
+			*message << index;
+			*message << true;
 			get_network_manager()->send(get_network_manager()->get_host_player_id(), message, false, true);
 			return;
 		}
@@ -818,9 +818,9 @@ void t_network_setup::human_clicked(int index, t_button* button)
 
 		t_counted_ptr<t_network_message> message = new t_network_message(k_message_position);
 
-		put(*message, index);
-		put(*message, true);
-		put(*message, get_network_manager()->get_local_player_id());
+		*message << index;
+		*message << true;
+		*message << get_network_manager()->get_local_player_id();
 		get_network_manager()->send(0, message, false, true);
 		return;
 	}
@@ -829,8 +829,8 @@ void t_network_setup::human_clicked(int index, t_button* button)
 
 	t_counted_ptr<t_network_message> message = new t_network_message(k_message_position);
 
-	put(*message, index);
-	put(*message, false);
+	*message << index;
+	*message << false;
 	get_network_manager()->send(0, message, false, true);
 	m_local_panel->set_taken(false);
 	m_local_panel = 0;
@@ -846,8 +846,8 @@ void t_network_setup::next_alignment_clicked(int index, t_button* button)
 
 	t_counted_ptr<t_network_message> message = new t_network_message(k_message_alignment);
 
-	put(*message, index);
-	put(*message, m_local_panel->get_alignment());
+	*message << index;
+	*message << m_local_panel->get_alignment();
 	get_network_manager()->send(0, message, false, true);
 }
 
@@ -860,8 +860,8 @@ void t_network_setup::previous_alignment_clicked(int index, t_button* button)
 
 	t_counted_ptr<t_network_message> message = new t_network_message(k_message_alignment);
 
-	put(*message, index);
-	put(*message, m_local_panel->get_alignment());
+	*message << index;
+	*message << m_local_panel->get_alignment();
 	get_network_manager()->send(0, message, false, true);
 }
 
@@ -1290,12 +1290,12 @@ bool t_network_setup::send_setup(unsigned long id)
 	write_string16(*message, m_map_name_window->get_text());
 	write_string16(*message, m_conditions_window->get_text());
 	put(*message, m_difficulty);
-	put(*message, m_host_id);
-	put(*message, m_guards_move);
-	put(*message, m_turn_limit_index);
-	put(*message, m_password_button->is_pressed());
-	put(*message, m_is_saved_game);
-	put(*message, m_player_count);
+	*message << m_host_id;
+	*message << m_guards_move;
+	*message << m_turn_limit_index;
+	*message << m_password_button->is_pressed();
+	*message << m_is_saved_game;
+	*message << m_player_count;
 	for (int i = 0; i < m_player_count; i++)
 	{
 		t_player_panel const& panel = m_panels[i + 1];
@@ -1382,8 +1382,8 @@ void t_network_setup::receive_position_request(t_counted_ptr<t_network_message> 
 
 		t_counted_ptr<t_network_message> reply = new t_network_message(k_message_position);
 
-		put(*reply, index);
-		put(*reply, taken);
+		*reply << index;
+		*reply << taken;
 		put(*reply, message->get_sender_id());
 		get_network_manager()->send(0, reply, false, true);
 	}

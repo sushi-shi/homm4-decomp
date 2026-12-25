@@ -263,6 +263,7 @@ protected:
 	void        show_player_scroll_window();
 	void        show_town_dialog(t_town* town);
 	void        spellbook_click(t_button* button);
+	void        show_local_player();
 	void        start_human_turn();
 	void        system_menu(t_button* button);
 	void        thieves_guild();

@@ -82,8 +82,8 @@ FREE = re.compile(r"\?(\?\w)?\w*@(\?%[^@]*@)?@Y")
 #: `@@`, then the access and the constness of a member: in front of it stands its class.
 MEMBER = re.compile(r"@@(?=[AIQEMU][AB]E)")
 INITIALIZER = re.compile(r"_\$E\d+$")
-#: Our headers stand in a folder of their own, the original ones beside the sources.
-HEADERS = re.compile(r"C:\\Work\\(?:include\\)?game\\", re.I)
+#: The folder of the game in a literal; 2002 has it in small letters.
+HEADERS = re.compile(r"C:\\Work\\game\\", re.I)
 ACCESS = {"A": "private", "E": "private virtual", "C": "private static", "I": "protected", "M": "protected virtual",
           "K": "protected static", "Q": "public", "U": "public virtual", "S": "public static"}
 

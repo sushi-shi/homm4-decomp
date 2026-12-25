@@ -96,7 +96,9 @@ t_combat_creature* t_battlefield_cell::get_creature() const
 	{
 		t_combat_creature* creature = dynamic_cast<t_combat_creature*>(position->get());
 
-		if (creature != 0 && creature->get_number() != 0)
+		if (creature == 0)
+			continue;
+		if (creature->get_number() != 0)
 			return creature;
 	}
 	return 0;
@@ -172,8 +174,11 @@ bool t_battlefield_cell::is_blocked(t_combat_object_base const* object, t_combat
 		return true;
 	for (position = m_objects.begin(); position != m_objects.end(); position++)
 	{
-		if (!(*position)->is_underlay() && (*position)->blocks_movement() && position->get() != object
-		    && position->get() != other_object)
+		if ((*position)->is_underlay())
+			continue;
+		if (!(*position)->blocks_movement())
+			continue;
+		if (position->get() != object && position->get() != other_object)
 			return true;
 	}
 	return false;
@@ -188,7 +193,11 @@ bool t_battlefield_cell::is_blocked(t_combat_object_base const* object) const
 		return true;
 	for (position = m_objects.begin(); position != m_objects.end(); position++)
 	{
-		if (!(*position)->is_underlay() && (*position)->blocks_movement() && position->get() != object)
+		if ((*position)->is_underlay())
+			continue;
+		if (!(*position)->blocks_movement())
+			continue;
+		if (position->get() != object)
 			return true;
 	}
 	return false;

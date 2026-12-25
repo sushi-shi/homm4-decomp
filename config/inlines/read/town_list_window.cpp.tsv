@@ -6,7 +6,7 @@ t_town_list_window::double_click(t_button *, int)	60663c86c8b4	names1	equal to 2
 t_town_list_window::inserted(int)	ea4b6641559e	names1	equal to 2002
 t_town_list_window::key_down(t_key_event)	644235bed593	names1	equal to 2002
 t_town_list_window::move_selection(int, bool)	7b3c96c41b8a	names1	!m_towns in 2002 (h4-names2 has it on its branch), else equal
-t_town_list_window::move_selection_and_select(int, bool)	bf9aa61fbec6	names1	equal to 2002; !m_towns in 2002 (h4-names2 has it on its branch), else equal
+t_town_list_window::move_selection_and_select(int, bool)	bf9aa61fbec6	names1	equal to 2002
 t_town_list_window::on_visibility_change()	b17d059b07d7	names1	equal to 2002
 t_town_list_window::removed(int)	f7c4948a5cd0	names1	equal to 2002
 t_town_list_window::scroll_list(t_scrollbar *, int)	723e75d4bdd1	names1	equal to 2002

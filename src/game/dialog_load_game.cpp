@@ -37,6 +37,14 @@ t_dialog_load_game::t_dialog_load_game(t_window* parent, bool is_network_game)
 	read_directory("games");
 }
 
+// Dead in retail (never called).
+std::string t_dialog_load_game::get_file_name() const
+{
+	if (m_selected_file >= m_files.size())
+		return "";
+	return m_files[m_selected_file].name;
+}
+
 VA(0x006bfda0, 0x110)
 std::string t_dialog_load_game::get_full_name() const
 {

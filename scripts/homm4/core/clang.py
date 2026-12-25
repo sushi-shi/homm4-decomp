@@ -12,6 +12,8 @@ import shutil
 from functools import cache
 from pathlib import Path
 
+from clang import cindex
+
 from homm4.core.project import ROOT, SPEC, includes, toolchain
 
 MIRROR = ROOT / "build/gen/clang-include"
@@ -105,4 +107,18 @@ def arguments() -> list[str]:
     """What makes clang read a source as VC6 does with the flags of the game."""
     return ["-x", "c++", "-std=c++98", "--target=i686-pc-windows-msvc", "-fms-extensions", "-fms-compatibility",
             "-fms-compatibility-version=12.00", "-fno-delayed-template-parsing", "-ferror-limit=0", "-w", "-DNDEBUG", "-D_MT",
+            # Members named `and` and `not`, `&get_position()`, and a base whose own name is private.
+            "-fno-operator-names", "-Wno-address-of-temporary", "-Wno-non-pod-varargs", "-fno-access-control",
             *(part for path in includes() for part in ("-I", str(path))), "-isystem", str(mirror())]
+
+
+#: `new t_text_window(get_font(16), ...)`: VC6 gives the result of a call to a reference that is not const. clang refuses, and the
+#: whole statement is gone from its tree. It reads the parameter by value instead, in a text of the same length.
+LENT = re.compile(r"(\bt_cached_ptr<[\w ]+>)&(?= \w+[,)])")
+
+
+def parse(source: Path, texts: dict[Path, str]) -> cindex.TranslationUnit:
+    """The tree of a source. `texts` are the files of the game that it can reach, or one that is not on the disk."""
+    changed = {path: LENT.sub(r"\1 ", text) for path, text in texts.items() if path == source or LENT.search(text)}
+    return cindex.Index.create().parse(str(source), arguments(),
+                                       [(str(path), text.encode("latin-1")) for path, text in changed.items()])

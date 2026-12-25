@@ -2735,7 +2735,7 @@ bool t_combat_creature::check_flinch(t_combat_action_message const& message)
 		return false;
 	if (m_new_damage >= get_total_hits(false, k_spell_none))
 		return false;
-	set_animation(k_combat_actor_action_flinch, get_current_direction(), message);
+	set_animation(k_combat_actor_action_flinch, message);
 	return true;
 }
 

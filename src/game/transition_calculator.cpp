@@ -94,8 +94,8 @@ int const k_tile_code_count = 256; // the other codes stand for corners
 int const k_corner_count = 4;
 
 // The numbers of the masks by the codes of the transitions.
-unsigned char g_corner_transitions[k_corner_count];
 std::vector<unsigned char> g_transition_ids[k_tile_code_count];
+unsigned char g_corner_transitions[k_corner_count];
 
 void initialize_transition_ids()
 {

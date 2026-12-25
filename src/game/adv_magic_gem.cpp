@@ -21,7 +21,7 @@
 namespace
 {
 	DATA(0x00a8f078)
-	t_register_with_type<t_adv_magic_gem> k_registration(k_adv_object_magic_gem);
+	t_register_with_type<t_adv_magic_gem> const k_registration(k_adv_object_magic_gem);
 
 	float value_of_gem(t_creature_stack const& stack, t_magic_gem_type type)
 	{

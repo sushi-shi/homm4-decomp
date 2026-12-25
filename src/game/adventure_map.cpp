@@ -97,7 +97,7 @@
 #include "visibility_point.h"
 #include "va.h"
 
-extern t_external_string const k_text_computer;
+extern t_external_string const k_text_computer_player;
 
 void set_alignment(t_player_setup const& setup, t_player& player, t_map_header const& header);
 
@@ -670,8 +670,8 @@ void t_adventure_map::initialize(int size, int level_count, int terrain_random_s
 	m_obelisk_treasures_placed.reset();
 	m_used_names.clear();
 	m_artifact_importance.clear();
-	m_spell_importance.clear();
-	m_unknown_6b4.clear();
+	m_parchment_importance.clear();
+	m_scroll_importance.clear();
 }
 
 VA(0x004ce6c0, 0x5a)
@@ -1292,11 +1292,11 @@ bool t_adventure_map::read_ai_importance_maps_from_map(std::streambuf& stream, t
 	if (header.version < 23)
 	{
 		m_artifact_importance.clear();
-		m_spell_importance.clear();
-		m_unknown_6b4.clear();
+		m_parchment_importance.clear();
+		m_scroll_importance.clear();
 		return true;
 	}
-	return m_artifact_importance.read(stream) && m_spell_importance.read(stream) && m_unknown_6b4.read(stream);
+	return m_artifact_importance.read(stream) && m_parchment_importance.read(stream) && m_scroll_importance.read(stream);
 }
 
 void t_adventure_map::read_tile(std::streambuf& stream, t_adventure_tile& tile, t_level_map_point_2d const& point,
@@ -3553,7 +3553,7 @@ int t_adventure_map::get_or_add_player_number(t_player_color color)
 	t_counted_ptr<t_player> player = new t_player(this, true, last_team + 1);
 
 	player->set_color(color);
-	player->set_name(k_text_computer);
+	player->set_name(k_text_computer_player);
 	m_players.push_back(player);
 	return m_players.size() - 1;
 }
@@ -6043,17 +6043,17 @@ bool t_adventure_map::read_ai_importance_maps(std::streambuf& stream, int versio
 	if (version < 28)
 	{
 		m_artifact_importance.clear();
-		m_spell_importance.clear();
-		m_unknown_6b4.clear();
+		m_parchment_importance.clear();
+		m_scroll_importance.clear();
 		return true;
 	}
-	return m_artifact_importance.read(stream) && m_spell_importance.read(stream) && m_unknown_6b4.read(stream);
+	return m_artifact_importance.read(stream) && m_parchment_importance.read(stream) && m_scroll_importance.read(stream);
 }
 
 // The game has only the copies in its callers.
 bool t_adventure_map::write_ai_importance_maps(std::streambuf& stream) const
 {
-	return m_artifact_importance.write(stream) && m_spell_importance.write(stream) && m_unknown_6b4.write(stream);
+	return m_artifact_importance.write(stream) && m_parchment_importance.write(stream) && m_scroll_importance.write(stream);
 }
 
 // The game has only the copies in its callers.

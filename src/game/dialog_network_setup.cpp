@@ -890,11 +890,11 @@ void t_network_setup::set_difficulty(t_difficulty difficulty)
 {
 	m_difficulty = difficulty;
 	m_difficulty_icon->set_frame(k_difficulty_icon_names[difficulty]);
-	m_difficulty_text->set_text(k_text_difficulty_names[m_difficulty]);
-	m_difficulty_icon->set_help_balloon_text(k_text_difficulty_names[difficulty]);
-	m_difficulty_icon->set_right_click_text(k_text_difficulty_help[difficulty]);
-	m_difficulty_text->set_help_balloon_text(k_text_difficulty_names[difficulty]);
-	m_difficulty_text->set_right_click_text(k_text_difficulty_help[difficulty]);
+	m_difficulty_text->set_text(k_difficult_balloon_help[m_difficulty]);
+	m_difficulty_icon->set_help_balloon_text(k_difficult_balloon_help[difficulty]);
+	m_difficulty_icon->set_right_click_text(k_difficulty_help[difficulty]);
+	m_difficulty_text->set_help_balloon_text(k_difficult_balloon_help[difficulty]);
+	m_difficulty_text->set_right_click_text(k_difficulty_help[difficulty]);
 }
 
 VA(0x006e2880, 0x38b)
@@ -1016,7 +1016,7 @@ void t_network_setup::create_text()
 	set_guards_move(false);
 	rect = m_bitmaps->find("Difficulty_Text")->get_rect() + m_offset;
 	m_difficulty_text = new t_text_window(get_font(rect.height() / 2), rect, m_background,
-	                                      k_text_difficulty_names[m_difficulty], t_pixel_24(0, 0, 0), false, false);
+	                                      k_difficult_balloon_help[m_difficulty], t_pixel_24(0, 0, 0), false, false);
 	m_difficulty_text->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	m_difficulty_text->set_center_horizontal(true);
 	m_difficulty_text->set_center_vertical(true);

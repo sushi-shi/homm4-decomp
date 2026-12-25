@@ -404,7 +404,7 @@ bool request_player_passwords(t_adventure_map* map)
 }
 
 DATA(0x00abe528)
-extern t_external_string const k_text_ask_quit("ask_quit");
+extern t_external_string const k_text_do_you_want_to_quit("ask_quit");
 
 VA(0x0076be30, 0x2d7)
 void launch_gamespy_arcade()
@@ -1789,7 +1789,7 @@ void t_main_menu::quit_clicked(t_button* button)
 {
 	t_item_locker locker(m_items, 5);
 
-	if (yes_no_dialog(k_text_ask_quit, false))
+	if (yes_no_dialog(k_text_do_you_want_to_quit, false))
 	{
 		get_network_manager()->terminate();
 		t_game_application::exit(0);

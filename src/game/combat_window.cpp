@@ -79,7 +79,7 @@
 #include <iostream>
 
 // Texts of other files.
-extern t_external_string const k_text_ask_quit;
+extern t_external_string const k_text_do_you_want_to_quit;
 extern t_external_string const k_text_infinity_abbreviation;
 extern t_external_string const k_text_not_applicable;
 extern t_external_string const k_text_shots;
@@ -1395,7 +1395,9 @@ static bool river_is_adjacent(t_adventure_map const& map, t_level_map_point_2d c
 		for (offset.column = -1; offset.column <= 1; offset.column++)
 		{
 			point = location + offset;
-			if (map.is_valid(point) && is_river(map, point))
+			if (!map.is_valid(point))
+				continue;
+			if (is_river(map, point))
 				return true;
 		}
 	}
@@ -1485,7 +1487,7 @@ static bool back_row_creature(t_creature_stack const& stack)
 
 	if (spell == k_spell_none)
 		return false;
-	return spell_is(spell, k_spell_property_damage, false);
+	return is_damage(spell);
 }
 
 // Puts the stacks of an army of the computer player to the places that suit them, and divides the large ones if the enemy has
@@ -1659,8 +1661,12 @@ static void move_away_from_wall(t_battlefield& battlefield, t_combat_creature& c
 	shift_creature(battlefield, creature, t_map_point_2d(1, 0), k_any_distance);
 	start = creature.get_cell_position();
 	position = start;
-	for (position.row -= 4; !battlefield.can_place(creature, position) && position != start; position.row++)
+	position.row -= 4;
+	while (!battlefield.can_place(creature, position))
 	{
+		if (position == start)
+			break;
+		position.row++;
 	}
 	if (position.row != start.row)
 	{
@@ -1736,9 +1742,7 @@ static void place_army(t_battlefield& battlefield, t_creature_array& army, t_for
 		creatures[i] = 0;
 		if (army[i].get_number() == 0)
 			continue;
-		if (army[i].get_wounds() >= army[i].get_hit_points())
-			continue;
-		if (army[i].is_dead())
+		if (army[i].get_wounds() >= army[i].get_hit_points() || army[i].is_dead())
 			continue;
 		creature = new t_combat_creature(battlefield, &army[i], i, &army, scale, defender);
 		creatures[i] = creature;
@@ -1753,7 +1757,9 @@ static void place_army(t_battlefield& battlefield, t_creature_array& army, t_for
 
 		if (frame_count > 1)
 			battlefield.set_current_frame_num(*creature, random(frame_count));
-		if (battlefield.get_tower(creature->get_cell_position(), creature->get_footprint()) != 0)
+		t_stationary_combat_object* tower = battlefield.get_tower(creature->get_cell_position(), creature->get_footprint());
+
+		if (tower != 0)
 			creature->place_in_tower();
 		else if (formation >= k_formation_fort && formation <= k_formation_castle)
 		{
@@ -2299,7 +2305,7 @@ bool t_combat_window::menu_click(int item)
 			load_game();
 			break;
 		case k_menu_quit:
-			if (yes_no_dialog(k_text_ask_quit, false))
+			if (yes_no_dialog(k_text_do_you_want_to_quit, false))
 				m_context->get_adventure_frame()->do_quit(0);
 			break;
 		case k_menu_save_game:

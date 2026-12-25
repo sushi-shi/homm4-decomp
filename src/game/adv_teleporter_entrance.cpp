@@ -24,7 +24,7 @@
 namespace
 {
 	DATA(0x00a97f24)
-	t_object_registration<t_adv_teleporter_entrance> k_registration(k_adv_object_teleporter_entrance);
+	t_object_registration<t_adv_teleporter_entrance> const k_registration(k_adv_object_teleporter_entrance);
 }
 
 VA(0x00471060, 0x15e)

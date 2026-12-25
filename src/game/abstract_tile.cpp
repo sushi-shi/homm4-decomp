@@ -112,7 +112,7 @@ void t_abstract_tile::set_anti_stealth(int team_num, t_skill_mastery level)
 	if (team_num < 0)
 		team_num = k_max_players;
 
-	char state = get_visibility_state(m_visibility_data, team_num);
+	int state = get_visibility_state(m_visibility_data, team_num);
 
 	if (state >= k_tile_visible)
 	{

@@ -3462,13 +3462,8 @@ float t_adv_ai_data_cache::value_lost_in_combat(t_creature_array const& attacker
 	return result.first->second;
 }
 
-namespace
-{
-
 DATA(0x00a4fee0)
-int const k_relationship_modifiers[] = { 0, -1, -2, -5 }; // by t_alignment_relationship
-
-} // namespace
+static int k_relationship_modifiers[] = { 0, -1, -2, -5 }; // by t_alignment_relationship
 
 // What the mixture of alignments in the army does to the morale of each.
 VA(0x00486820, 0x172)

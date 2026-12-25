@@ -27,6 +27,7 @@ namespace
 {
 	int const k_version = 1;
 	int const k_default_radius = 4;
+	int const k_decorative_crack = 6; // the place of "crack" in decorative_subtypes of adv_object_type.cpp
 
 	DATA(0x00a8f0cc)
 	t_object_registration<t_adv_obelisk> k_registration(k_adv_object_obelisk);
@@ -224,7 +225,7 @@ void t_adv_obelisk::place_artifact(t_adventure_map* map, t_army* army)
 							t_qualified_adv_object_type type = object->get_type();
 							int                         subtype = object->get_major_subtype();
 
-							if (type.get() == k_adv_object_decorative && subtype == 6)
+							if (type.get() == k_adv_object_decorative && subtype == k_decorative_crack)
 							{
 								t_level_map_point_2d position = map->get_object_pos(id);
 

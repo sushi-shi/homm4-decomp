@@ -43,6 +43,7 @@
 #include "dialog_choose_lord.h"
 #include "dialog_creature_portal.h"
 #include "dialog_mana_vortex.h"
+#include "elements_of.h"
 #include "enum_operators.h"
 #include "external_string.h"
 #include "font.h"
@@ -1727,7 +1728,7 @@ void t_town_window::hire_hero(t_button* button)
 	m_garrison_window->update();
 	m_material_display.update();
 	set_dwelling_icons();
-	m_town->set_tavern_delay(7);
+	m_town->set_tavern_delay(k_days_in_week);
 	m_town->check_bonus_buildings(m_army.get(), this, true);
 	m_garrison_window->update();
 	update_nobility_display();
@@ -2438,7 +2439,7 @@ void t_town_window::check_for_grail()
 		armies[1] = &m_army->get_creatures();
 	else
 		armies[1] = 0;
-	for (i = 0; artifact == 0 && i < sizeof(armies) / sizeof(armies[0]); i++)
+	for (i = 0; artifact == 0 && i < ELEMENTS_OF(armies); i++)
 	{
 		if (armies[i] == 0 || armies[i]->get_owner_number() != m_town->get_map()->get_local_player_number())
 			continue;

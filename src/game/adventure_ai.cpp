@@ -3927,7 +3927,7 @@ void t_creature_purchaser::calculate_tavern_options(t_town const& town)
 	if (m_army->get_hero_count() != 0)
 		return;
 
-	int max_hero_count = (town.get_map()->get_day() + 1) / 7 + 2;
+	int max_hero_count = (town.get_map()->get_day() + 1) / k_days_in_week + 2;
 
 	if (max_hero_count > 4)
 		max_hero_count = 4;
@@ -4023,7 +4023,7 @@ void t_creature_purchaser::apply_charges(t_town& town)
 
 	if (m_hero != 0)
 	{
-		town.set_tavern_delay(7);
+		town.set_tavern_delay(k_days_in_week);
 		map->record_hero_usage(m_hero->get_biography_id(), m_hero->get_portrait_id());
 	}
 	if (m_building != k_building_none)

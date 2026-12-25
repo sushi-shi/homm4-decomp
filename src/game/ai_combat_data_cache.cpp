@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <list>
 
+#include "elements_of.h"
 #include "enum_operators.h"
 
 #include "ai_combat_data_cache.h"
@@ -37,7 +38,7 @@ namespace
 typedef std::list<t_simulated_creature_index> t_simulated_creature_list;
 
 static t_spell const  k_area_effect_spells[] = { k_spell_fireball, k_spell_inferno, k_spell_fire_ring };
-static unsigned const k_area_effect_spell_count = sizeof(k_area_effect_spells) / sizeof(k_area_effect_spells[0]);
+static unsigned const k_area_effect_spell_count = ELEMENTS_OF(k_area_effect_spells);
 
 VA(0x0050b1b0, 0x1b9)
 t_ai_combat_data_cache::t_ai_combat_data_cache()
@@ -1040,8 +1041,8 @@ static void mark_area_effects(t_battlefield& battlefield, t_isometric_map<double
 			mark_circles(battlefield, map, creature, value, 0, 6);
 		if (enemy->has_ability(k_ability_breath_attack))
 		{
-			int minimum_radius = 9 - creature.get_footprint_size();
-			int radius = 9;
+			int minimum_radius = k_breath_range - creature.get_footprint_size();
+			int radius = k_breath_range;
 
 			if (creature.has_ability(k_ability_fire_resistance))
 				radius = 0;
@@ -1201,7 +1202,7 @@ static void mark_multi_headed_attacks(t_battlefield& battlefield, t_isometric_ma
 	int                                    movement = enemy.get_combat_movement();
 	int                                    arc = enemy.get_arc_attack();
 	int                                    range
-		= enemy.has_ability(k_ability_arc_breath_attack) + enemy.get_attack_range() != 0 ? 9 : 2;
+		= enemy.has_ability(k_ability_arc_breath_attack) + enemy.get_attack_range() != 0 ? k_breath_range : 2;
 	int                   size = enemy.get_footprint_size() + range * 2;
 	t_attack_angle_list   angles;
 	t_isometric_map<bool> is_marked(battlefield.get_size(), k_combat_tile_height, k_battlefield_size, false);

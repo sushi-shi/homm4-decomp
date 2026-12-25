@@ -30,6 +30,7 @@
 #include "creature_stack.h"
 #include "creature_traits.h"
 #include "delay_effect.h"
+#include "elements_of.h"
 #include "enum_operators.h"
 #include "format_string.h"
 #include "get_artifact_damage_modifier.h"
@@ -155,7 +156,7 @@ t_combat_creature::t_combat_creature(t_battlefield& battlefield, t_creature_stac
 	{
 		m_default_spell = ::get_default_spell(type);
 		if (m_default_spell != k_spell_none && !is_curse(m_default_spell))
-			m_preferred_action = t_combat_cursor_mode(3);
+			m_preferred_action = k_combat_cursor_mode_spell;
 	}
 	else
 	{
@@ -1358,7 +1359,7 @@ void t_combat_creature::get_melee_effect(t_combat_creature const& target, int di
 				t_combat_creature_list                    creatures;
 
 				if (has_arc_breath)
-					objects = battlefield.get_multi_attack_targets(*this, target, angle, get_attack_range() + 9, true, false);
+					objects = battlefield.get_multi_attack_targets(*this, target, angle, get_attack_range() + k_breath_range, true, false);
 				else
 					objects = battlefield.get_multi_attack_targets(*this, target, angle, false, true);
 				for (it = objects.begin(); it != objects.end(); ++it)
@@ -1949,7 +1950,7 @@ void t_combat_creature::set_spell(t_spell spell, t_combat_action_message const& 
 		duration = 1;
 		break;
 	case k_spell_sanctuary:
-		duration = 6;
+		duration = k_sanctuary_turns;
 		break;
 	}
 	if (duration > 0 && this == m_battlefield.get_acting_creature())
@@ -2427,7 +2428,7 @@ void t_combat_creature::clear_spell(t_spell spell, t_combat_action_message const
 		animate_death(false, message);
 		return;
 	case k_spell_frozen:
-		set_color(0, 0, 256, 256);
+		set_color(0, 0, k_normal_saturation, k_normal_brightness);
 		break;
 	case k_spell_magic_leech:
 		m_magic_leech_client = 0;
@@ -4280,7 +4281,7 @@ bool t_combat_creature::has_nonmissile_damage_spells() const
 		k_spell_inferno, k_spell_kreegan_fire, k_spell_lightning
 	};
 
-	return ::can_cast_spells(*this, nonmissile_damage_spells, sizeof(nonmissile_damage_spells) / sizeof(nonmissile_damage_spells[0]));
+	return ::can_cast_spells(*this, nonmissile_damage_spells, ELEMENTS_OF(nonmissile_damage_spells));
 }
 
 VA(0x005f8ee0, 0x2d)
@@ -4294,7 +4295,7 @@ bool t_combat_creature::has_damage_spells() const
 		k_spell_lightning, k_spell_magic_arrow, k_spell_magic_fist
 	};
 
-	return ::can_cast_spells(*this, damage_spells, sizeof(damage_spells) / sizeof(damage_spells[0]));
+	return ::can_cast_spells(*this, damage_spells, ELEMENTS_OF(damage_spells));
 }
 
 VA(0x005f8f10, 0x2d)
@@ -4306,7 +4307,7 @@ bool t_combat_creature::has_missile_spells() const
 		k_spell_fire_bolt, k_spell_ice_bolt, k_spell_magic_arrow, k_spell_magic_fist
 	};
 
-	return ::can_cast_spells(*this, missile_spells, sizeof(missile_spells) / sizeof(missile_spells[0]));
+	return ::can_cast_spells(*this, missile_spells, ELEMENTS_OF(missile_spells));
 }
 
 // What it is worth to go farther in a turn: the nearest enemy is reached in fewer turns.
@@ -4562,7 +4563,7 @@ bool t_combat_creature::read(t_combat_reader& reader)
 		m_is_elevated = false;
 	// In an older game the sanctuary had no end.
 	if (version < 3 && m_spell_effects[k_spell_sanctuary].is_active && m_spell_effects[k_spell_sanctuary].duration <= 0)
-		m_spell_effects[k_spell_sanctuary].duration = 6;
+		m_spell_effects[k_spell_sanctuary].duration = k_sanctuary_turns;
 	for (t_spell spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 	{
 		if (m_spell_effects[spell].is_active)
@@ -4578,8 +4579,8 @@ bool t_combat_creature::read(t_combat_reader& reader)
 
 	m_hue = 0;
 	m_hue_delta = 0;
-	m_saturation = 256;
-	m_brightness = 256;
+	m_saturation = k_normal_saturation;
+	m_brightness = k_normal_brightness;
 	set_color(hue, hue_amount, saturation, brightness);
 	set_wait_animation();
 	return true;

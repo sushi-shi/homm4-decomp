@@ -77,7 +77,6 @@ private:
 	void           join_clicked(t_button* button);
 	void           lan_clicked(t_button* button);
 	void           map_name_clicked(int id);
-	void           move_selection();
 	void           ping_clicked(int id);
 	void           players_clicked(t_button* button);
 	void           refresh_clicked(t_button* button);

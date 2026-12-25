@@ -189,3 +189,8 @@ t_counted_ptr<t_creature> t_adv_coliseum::get_opponent(t_creature_stack const& h
 		number = 1;
 	return new t_creature(type, number);
 }
+
+// Evidence: folded with the ordinary functions at 0x0040f610, so this one is no inline function.
+void t_adv_coliseum::visit(t_hero* hero)
+{
+}

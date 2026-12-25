@@ -103,9 +103,7 @@ public:
 
 protected:
 	virtual void expend_movement(int amount);
-	virtual void mark_eluded_armies()
-	{
-	}
+	virtual void mark_eluded_armies();
 	virtual void on_end();
 };
 

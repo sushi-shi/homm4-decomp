@@ -95,7 +95,7 @@ The forms add up. The conversions show in names (`H`, `I`, `J`, `W4`) wherever a
 |---|---:|---|
 | `if (b == true)`, `if (b != true)` | +3 | 1 byte |
 | a local that nobody uses, without a value | 0 | 9 to 25 bytes, by the frame |
-| a local for a constant | +4 | 20 bytes |
+| a local for a constant | +4 | 20 bytes; an `int` takes 7 and [a dword of the frame](../matching/README.md#forms-of-2002) |
 | `do { ... } while (0)`, `if (true) { ... }`, `while (0);` | +7 to +9 | 6 to 9 bytes |
 | `if (0) f(x);` | +13 | 16 bytes and a call |
 | `goto` to the end for `return` | +4 | 4 bytes |

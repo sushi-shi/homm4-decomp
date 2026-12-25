@@ -71,5 +71,6 @@ def of(place: Stretch, code: bytes, first: bool) -> str:
 
 
 def listener_alone(row: Row, places: list[Stretch]) -> bool:
-    """A function that the compiler made, equal but for the base that only Complete has."""
-    return len(places) == 1 and of(places[0], b"", True) == LISTENER and places[0].more in (-47, -48)
+    """Equal but for the base that only Complete has: its virtual table is set (9 bytes), its constructor or destructor called."""
+    return (len(row.ours.calls) == len(row.debug.calls) + 1 and sum(place.more for place in places) in (-47, -48)
+            and all(place.more < 0 for place in places) and sum(of(place, b"", False) == LISTENER for place in places) == 1)

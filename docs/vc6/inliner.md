@@ -89,6 +89,10 @@ reason to write what nobody would write.
 | `bool b = f() == 0` | 0 | `bool b = !f()` | +1 |
 | `P& q = *p` | 0 | `P const& q = *p` | +2 |
 | `int a` | 0 | `int const a` | +2 |
+| a parameter `int a` | 0 | `int const a` | +1 for each use |
+| `x * 700` | 0 | `x * 7 * 100` | +2 |
+| nothing | 0 | `a;` as a statement | +3 |
+| nothing | 0 | `(void)a;` | +5 |
 | end of a `void` function | 0 | with `return;` | +1 |
 | a pointer or an object as it is | 0 | handed on as its base class: `map.get(point_3d)` for a `t_map_point_2d const&` | +3 |
 | a member of the object's own class | 0 | a member that a base class has, at any depth | +2 |

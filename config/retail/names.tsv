@@ -1141,7 +1141,7 @@ rva	kind	unit	name
 0x57a99c	data	-	__real@4@3ffb8000000000000000
 0x57a9a0	data	-	__real@8@3ffd9999999999999800
 0x57a9a8	data	-	__real@4@3ffce617c20000000000
-0x57a9ac	data	-	__real@4@3ff7a3d70a0000000000
+0x57a9ac	data	-	__real@4@3ff7a3d70a3d70a3d800
 0x57a9b0	data	angle	_k_pi
 0x57a9b8	data	-	__real@8@c006b400000000000000
 0x57ac7c	data	-	??_8t_army@@7B@

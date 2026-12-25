@@ -82,6 +82,9 @@
 
 #include <iostream>
 
+// Evidence: the places of the asserts and the lengths of their conditions are those of the debug build of 2002, the words
+// are ours.
+
 DATA(0x00aaeff8)
 static t_external_string const k_cast_spell_hot_keys("cast_spell_combat.hot_keys");
 DATA(0x00aaefe0)
@@ -2101,7 +2104,10 @@ void t_combat_window::update_status_icons()
 	int  i;
 
 	if (shows_action)
+	{
+		assert(m_message.is_displayable());
 		m_creature_icon->set_creature(m_message.get_creature(), true);
+	}
 	else if (shows_creature)
 		m_creature_icon->set_creature(m_ready_creature, false);
 	else
@@ -2120,12 +2126,13 @@ void t_combat_window::update_status_icons()
 		m_shots_text->set_visible(shows_creature);
 	for (i = 0; i < k_spell_icon_count; i++)
 	{
-		if (m_spell_icons[i] == 0)
-			continue;
-		if (m_spell_icons[i]->get_spell() == k_spell_none)
-			m_spell_icons[i]->set_visible(false);
-		else
-			m_spell_icons[i]->set_visible(shows_creature);
+		if (m_spell_icons[i] != 0)
+		{
+			if (m_spell_icons[i]->get_spell() == k_spell_none)
+				m_spell_icons[i]->set_visible(false);
+			else
+				m_spell_icons[i]->set_visible(shows_creature);
+		}
 	}
 	m_action_text->set_visible(shows_action);
 }
@@ -2165,7 +2172,8 @@ void t_combat_window::display_creature_ready(t_combat_creature const* creature)
 			m_shots_text->set_text(text);
 		}
 
-		t_spell_list::const_iterator it = creature->get_active_spells().begin();
+		t_spell_list const&          spells = creature->get_active_spells();
+		t_spell_list::const_iterator it = spells.begin();
 		int                          i = 0;
 
 		if (creature->get_guardian_robe() > 0)
@@ -2174,18 +2182,20 @@ void t_combat_window::display_creature_ready(t_combat_creature const* creature)
 				m_spell_icons[0]->set_spell(k_spell_robe_of_the_guardian);
 			i = 1;
 		}
-		for (; it != creature->get_active_spells().end() && i != k_spell_icon_count; i++)
+		while (it != spells.end() && i != k_spell_icon_count)
 		{
 			if (m_spell_icons[i] != 0)
 			{
 				m_spell_icons[i]->set_spell(*it);
-				++it;
+				it++;
 			}
+			i++;
 		}
-		for (; i != k_spell_icon_count; i++)
+		while (i != k_spell_icon_count)
 		{
 			if (m_spell_icons[i] != 0)
 				m_spell_icons[i]->set_spell(k_spell_none);
+			i++;
 		}
 	}
 	update_status_icons();
@@ -2204,6 +2214,8 @@ void t_combat_window::display_creature_action(t_combat_action_message_displayer&
 				return;
 			m_displayers.clear();
 		}
+		else
+			assert(message.get_priority() == m_message.get_priority());
 	}
 	m_displayers.push_back(&displayer);
 	m_message = message;

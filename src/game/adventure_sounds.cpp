@@ -206,6 +206,10 @@ t_cached_ptr<t_sound> get_dialog_sound(t_dialog_sound_type type)
 	return result;
 }
 
+// Retail bug: the first call for a major subtype does not set minor_sound, so the minor
+// subtype keeps a name that has no sound. Of each kind of mine those that look to one side,
+// left or right, are heard once, and then not again before the game is started anew: the side
+// that was asked for first.
 VA(0x00502470, 0x1a4)
 t_cached_ptr<t_sound> t_major_type_sounds::get_major_sound(t_qualified_adv_object_type const& type, t_sound_cache& minor_sound,
                                                            t_sound_cache const& default_sound)

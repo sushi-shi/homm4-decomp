@@ -34,7 +34,7 @@ include/game/abstract_script_expression.h	16	0
 src/game/abstract_stationary_adv_object.cpp	44	1	
 include/game/abstract_stationary_adv_object.h	0	0	
 include/game/abstract_target.h	2	0	
-src/game/abstract_tile.cpp	14	0	
+src/game/abstract_tile.cpp	14	0	read twice
 include/game/abstract_tile.h	39	0	
 src/game/abstract_town.cpp	44	0	
 include/game/abstract_town.h	7	0	
@@ -226,7 +226,7 @@ src/game/artifact_spell_icon.cpp	3	0	-
 include/game/artifact_spell_immunity.h	0	0	-
 include/game/artifact_type.h	0	0	-
 include/game/adventure_sounds.h	7	0	-
-src/game/adventure_sounds.cpp	17	1	handle_adventure_sound_minimization is 8 bytes longer in the debug build
+src/game/adventure_sounds.cpp	17	1	handle_adventure_sound_minimization is 8 bytes longer in the debug build; read twice: the sounds of the mines
 include/game/ai_value.h	1	0	-
 src/game/ai_value.cpp	100	2	ai_value_of_magic_skill_increase calls one function more in the debug build, which nothing names
 include/game/army.h	10	0	-
@@ -310,7 +310,7 @@ src/game/bool_array.cpp	2	0	comments
 include/game/buffer_window.h	0	0	-
 src/game/buffer_window.cpp	10	0	-
 include/game/building_traits.h	0	0	-
-src/game/building_traits.cpp	9	0	comments
+src/game/building_traits.cpp	9	0	comments; read twice
 include/game/button.h	15	0	comments
 src/game/button.cpp	22	0	comments
 include/game/button_bitmaps.h	10	0	-
@@ -367,7 +367,7 @@ include/game/circle_calculator.h	4	0	-
 src/game/circle_calculator.cpp	0	0	-
 include/game/clickable_text.h	0	0	-
 include/game/clip_list.h	7	0	-
-src/game/clip_list.cpp	28	0	-
+src/game/clip_list.cpp	28	0	read twice
 include/game/cloud_animation.h	0	0	-
 src/game/cloud_animation.cpp	8	0	layout: the namespace and a switch
 include/game/color_count.h	0	0	-
@@ -681,7 +681,7 @@ src/game/drag_creature.cpp	5	0	-
 include/game/drag_object.h	0	0	-
 src/game/drag_object.cpp	2	0	-
 include/game/draw_adventure_tile.h	7	0	-
-src/game/draw_adventure_tile.cpp	34	0	do_apply_lighting: the breaks and defaults are chosen for the match
+src/game/draw_adventure_tile.cpp	34	0	do_apply_lighting: the breaks and defaults are chosen for the match; read twice
 include/game/draw_terrain.h	13	0	enumerate_tile_points_within_screen_rect: a test of the debug build for a negative y, Complete does it otherwise
 src/game/draw_terrain.cpp	1	0	-
 include/game/dump_entire_map_image.h	0	0	-
@@ -847,7 +847,7 @@ include/game/mine.h	1	0
 src/game/mine.cpp	26	0	
 include/game/mini_map_marker_window.h	0	0	
 include/game/mini_map_renderer.h	1	0	
-src/game/mini_map_renderer.cpp	71	2	draw: a local pointer that is chosen; k_team_view_nothing is k_max_players
+src/game/mini_map_renderer.cpp	71	2	draw: a local pointer that is chosen; k_team_view_nothing is k_max_players; read twice
 include/game/mini_map_window.h	0	0	
 src/game/mini_map_window.cpp	13	0	
 include/game/minimum_maximum.h	2	0	
@@ -1213,7 +1213,7 @@ include/game/skill_set.h	2	0	-
 src/game/skill_set.cpp	5	0	-
 include/game/skill_type.h	0	0	-
 include/game/sorted_clip_list.h	0	0	-
-src/game/sorted_clip_list.cpp	30	0	-
+src/game/sorted_clip_list.cpp	30	0	read twice
 include/game/sound.h	6	0	-
 src/game/sound.cpp	45	0	create_buffer, play and update: a few bytes or a call of the debug build are not explained
 include/game/sound_cache.h	1	0	-

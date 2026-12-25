@@ -23,6 +23,7 @@ inlineArgumentRefusal	C2.DLL	hook	0x1a5a1	a call is no site because an argument 
 checkInlineCandidate	C2.DLL	function	0x16f04	whether the flags of a callee allow inlining; ECX the callee
 inlineSiteTest	C2.DLL	hook	0x19f70	a site before all tests: EBX the site, EDI the callee, ECX whether the arguments fit, [ESP+48] budget, [ESP+34] depth, [ESP+30] sites left, [ESP+1C] owner
 inlineBudgetTest	C2.DLL	hook	0x19f8c	the comparison of cost and budget; registers as in inlineSiteTest
+inlineBudgetPassed	C2.DLL	site	0x19faf	the callee is within the budget; ECX whether the arguments fit
 inlineFreeCost	C2.DLL	constant	0x19a8a	a callee of at most this cost needs no budget
 inlineSizeCap	C2.DLL	constant	0x19f9f	no expansion once inlineRunningSize is larger
 inlineRefused	C2.DLL	site	0x19a94	the site stays a call
@@ -48,6 +49,8 @@ storeFunctionSYStart	C2.DLL	site	0x1d235	store where the locals start in sy
 storeFunctionCost	C2.DLL	site	0x1d23d	store the cost, the only write to symbol+6D
 unpackOptions	C2.DLL	function	0x1bd89	split the option word into dwords
 optimizeFunction	C2.DLL	function	0x6819b	all passes over one function
+nextFunction	C2.DLL	hook	0x687a0	the next function is looked for in functionsLeft
+functionsLeft	C2.DLL	data	0xac6b0	the functions that are not compiled yet, linked by +6F; bit 20 of +73 says that one is needed
 resetBackendState	C2.DLL	function	0x6902f	restore the initial state before a file
 globalOptimizeDriver	C2.DLL	function	0x13615	global optimizer of one function
 globalOptimizeDone	C2.DLL	hook	0x683cc	return from globalOptimizeDriver
@@ -119,6 +122,7 @@ registersAllocated	C2.DLL	hook	0x2d553	end of the allocation; EBX the body
 buildLiveRanges	C2.DLL	function	0x2cac2	live ranges of the values
 collectConstantOperands	C2.DLL	function	0x2abbf	constants that could stand in a register
 findOrAddConstantPseudo	C2.DLL	hook	0x2c6ce	ECX the tuple, EDX the constant operand
+constantBucket	C2.DLL	hook	0x2c6fe	the list of a constant is known: [EBP-08] its number, 0 to 63, [EBP-10] the operand
 constantPseudoBuckets	C2.DLL	data	0x9d750	constants in 64 buckets
 releaseUnusedPseudos	C2.DLL	function	0x2cdf4	drop constants without enough uses
 constantUseTest	C2.DLL	hook	0x2ce61	ESI the constant, its uses against the limit

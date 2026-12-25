@@ -8,6 +8,8 @@
                      whether the function compiled before decided it
   registers TARGET   the first value of a function that has another register or another place in the frame than in the
                      original, and what decided it: order, priority, costs, turn, or size and references
+  states TARGET...   take the decisions of the compiler differently, one at a time, until the function is the original's: says
+                     what kind of thing the source lacks
   symbols [UNIT...]  how many more symbols could stand in front of the units, by the order of operands in exact functions
   cb UNIT [FUNCTION] the cost of functions, by which calls are inlined or not; --lines for each source line
   costs UNIT...      the costs of the inline functions that up to 12 units see, into config/inlines/game.tsv
@@ -25,7 +27,7 @@ from pathlib import Path
 
 def main(argv: list[str] | None = None) -> int:
     from homm4.core.project import SPEC, sources
-    from homm4.vc6 import check, flow, il, places, predict, read, registers, symbols
+    from homm4.vc6 import check, flow, il, places, predict, read, registers, states, symbols
     parser = argparse.ArgumentParser(prog="homm4 vc6", description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -56,6 +58,11 @@ def main(argv: list[str] | None = None) -> int:
                               formatter_class=argparse.RawDescriptionHelpFormatter)
     one.add_argument("target")
     one.set_defaults(run=registers.run)
+
+    one = commands.add_parser("states", description=states.__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    one.add_argument("target", nargs="+")
+    one.add_argument("--jobs", type=int, default=states.JOBS)
+    one.set_defaults(run=states.run)
 
     one = commands.add_parser("symbols", description=symbols.__doc__,
                               formatter_class=argparse.RawDescriptionHelpFormatter)

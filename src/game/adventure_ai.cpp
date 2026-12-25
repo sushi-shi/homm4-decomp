@@ -3711,8 +3711,9 @@ void get_production_options(t_player* player, std::vector<t_production_option>& 
 	}
 }
 
-// Not exact, like reinforce_army: after build_armies the original has one more inlined call, which leaves no code and has
-// an object in a branch that is never taken. The 2002 build does not have it.
+// Not exact, like reinforce_army: behind each copy of build_armies the original has a state without an action in its
+// exception table: an object with a destructor in a branch that is never taken, as in vector::swap for unequal allocators.
+// US 2.2 has these states and the releases of 1.x have not. The calls of the debug build of October 2002 are the same as here.
 VA(0x00486f80, 0x2e7)
 bool shuffle_armies(t_adventure_ai const& ai, t_creature_array& left, t_creature_array& right, bool& is_left_stronger,
                     bool destroy_empty)

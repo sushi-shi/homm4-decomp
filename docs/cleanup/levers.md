@@ -12,3 +12,4 @@ once the whole executable matches, the work goes on here, and a row goes away wh
 
 | Function | Unit | What the lever is | What is known |
 | --- | --- | --- | --- |
+| `0x0089bf40` `t_town::read` | `town` | braces round the fifteen single statements that are arms of an `if` with `else`: 30 tuples | the original costs 29 to 34 tuples more than without them, in the first release (1.0) too. The debug build has our calls and distances, so what is missing leaves no trace there either. `erase` of the prisoners, `0x008a17e0`, comes with it |

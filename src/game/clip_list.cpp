@@ -176,6 +176,7 @@ bool t_clip_list::remove(t_screen_rect const& rect)
 	t_screen_rect                      old_rect;
 	t_screen_rect                      overlap;
 	t_screen_rect                      piece;
+	t_screen_rect                      rest; // Dead in retail (never used)
 	bool                               result = false;
 
 	while (position != m_rects.end())

@@ -142,19 +142,20 @@ VA(0x006010f0, 0x169)
 void t_combat_label::draw_status_bar(int value, int maximum, t_bitmap_layer const* bar, t_screen_rect const& source,
                                      t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& position) const
 {
+	t_screen_rect rect;
+
 	if (maximum < 1)
 		maximum = 1;
 	if (value > maximum)
 		value = maximum;
+	rect = bar->get_rect() + m_status_offset;
 
-	t_screen_rect rect = bar->get_rect() + m_status_offset;
+	int width = value * rect.width() / maximum;
 
-	rect.right = rect.width() * value / maximum + rect.left;
-
-	t_screen_rect clipped = intersection(rect, source);
-
-	if (clipped.width() > 0 && clipped.height() > 0)
-		bar->draw_to(clipped - m_status_offset, bitmap, position + clipped.top_left() + m_offset, get_alpha());
+	rect.right = rect.left + width;
+	rect = intersection(rect, source);
+	if (rect.width() > 0 && rect.height() > 0)
+		bar->draw_to(rect - m_status_offset, bitmap, position + rect.top_left() + m_offset, get_alpha());
 }
 
 VA(0x00601260, 0x42f)
@@ -214,8 +215,9 @@ int t_combat_label::get_height() const
 VA(0x006016d0, 0x10f)
 t_screen_rect t_combat_label::get_rect() const
 {
-	t_screen_rect result = (*m_bitmaps)[m_frames[m_is_selected][0]].get_rect();
+	t_screen_rect result;
 
+	result = (*m_bitmaps)[m_frames[m_is_selected][0]].get_rect();
 	for (int i = 1; i < m_frames[m_is_selected].size(); i++)
 		result = get_extent(result, (*m_bitmaps)[m_frames[m_is_selected][i]].get_rect());
 	return result + m_offset;

@@ -47,6 +47,7 @@ t_options_dialog::t_options_dialog(t_window* parent)
 	: t_dialog_options_base(parent, k_options_bitmaps.get())
 {
 	t_screen_rect  rect;
+	t_screen_point position(0, 0); // Dead in retail (never read)
 	t_text_window* window;
 
 	m_resolution = t_window::get_main_window()->get_width();

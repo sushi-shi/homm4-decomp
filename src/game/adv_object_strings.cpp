@@ -60,6 +60,8 @@ namespace
 
 		std::string get_string(t_qualified_adv_object_type const& type, std::string keyword) const
 		{
+			t_adv_object_type object_type = type; // Dead in retail (never read)
+
 			return (*this)[type].get_string(type, keyword);
 		}
 	};

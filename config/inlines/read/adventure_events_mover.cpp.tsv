@@ -2,10 +2,10 @@
 name	hash	note
 t_adventure_event_mover::cancel_event()	183092008b80	equal to 2002
 t_adventure_event_mover::execute_event(t_adventure_map *, const t_saved_game_header &)	b6b4f50837c8	equal to 2002
-t_adventure_event_mover::pause()	c3584acb9f1b	not in 2002 with this signature; read, no helper is written out
+t_adventure_event_mover::pause()	c3584acb9f1b	not in 2002 with this signature; with m_mover != 0 as in update two of the instructions are others, so get() stays
 t_adventure_event_mover::preprocess_path(const t_adventure_path &, t_level_map_point_2d)	0d04cc35b0e3	the second loop counts size down and the first compares path[i] directly, as in 2002 (the constructor stays exact). Of the 11 bytes in front of path[i], 10 are one int more, declared with 0 and not read (3 in the prologue, 7 for the 0); its name is not known. The last byte is not explained: another register makes no difference there
 t_adventure_event_mover::read(std::streambuf &, int)	05c3ea3d5d42	2002 converts the two old points (41 bytes each) into m_start and m_destination; the game's code reads them and drops them
-t_adventure_event_mover::resume()	5111b555cf4d	not in 2002 with this signature; read, no helper is written out
+t_adventure_event_mover::resume()	5111b555cf4d	not in 2002 with this signature; with m_mover != 0 as in update two of the instructions are others, so get() stays
 t_adventure_event_mover::t_adventure_event_mover()	b4f911769096	equal to 2002
 t_adventure_event_mover::t_adventure_event_mover(t_army *, const t_adventure_path &, bool, t_adv_map_point)	b484580a92e2	equal to 2002: the first point is m_path[0], as the last one is m_path[size - 1] (a push of 0, 2 bytes); EXACT with SP5 and RTM; before: 2 bytes more in front of front() in 2002, not explained; calls equal
 t_adventure_event_mover::undo_event(t_adventure_map *, const t_saved_game_header &)	4afb4de29042	equal to 2002

@@ -1412,7 +1412,7 @@ mac	rva	name	how
 0x119c00	0x107910	?cast_summon_boat@t_adventure_frame@@IAE_NAAVt_creature_array@@HABUt_spellbook_window_data@@@Z	unit
 0x119f60	0x107440	?cast_mass_healing@t_adventure_frame@@IAE_NAAVt_creature_array@@HABUt_spellbook_window_data@@@Z	unit
 0x11a1e0	0x106ee0	?cast_mana@t_adventure_frame@@IAE_NAAVt_creature_array@@HABUt_spellbook_window_data@@@Z	unit
-0x11a780	0x106b10	??0t_dialog_adv_spell_target@@QAE@PAVt_window@@PAVt_adventure_frame@@@Z	calls
+0x11a780	0x106b10	??0t_dialog_adv_spell_target@@IAE@PAVt_window@@PAVt_adventure_frame@@@Z	calls
 0x11a930	0x106560	?cast_healing@t_adventure_frame@@IAE_NAAVt_creature_array@@HABUt_spellbook_window_data@@@Z	calls
 0x11ad80	0x106190	?cast_endurance@t_adventure_frame@@IAE_NAAVt_creature_array@@HABUt_spellbook_window_data@@@Z	unit
 0x11b020	0x105f40	?is_targetable@t_mire_targeter@?%C:\Work\game\adventure_spell.cpp421617591@@ABE_NABVt_army@@@Z	unit

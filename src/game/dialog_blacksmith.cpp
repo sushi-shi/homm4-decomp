@@ -9,7 +9,6 @@
 #include "artifact_cost.h"
 #include "artifact_keyword.h"
 #include "artifact_spell_icon.h"
-#include "bitmap_group_cache.h"
 #include "bitmap_layer_window.h"
 #include "blacksmith_window.h"
 #include "button.h"

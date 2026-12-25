@@ -12,7 +12,6 @@
 #include "main_window.h"
 #include "mouse_event.h"
 #include "paint_surface.h"
-#include "shroud_transition_map.h"
 #include "va.h"
 
 // Dead in retail (never called).

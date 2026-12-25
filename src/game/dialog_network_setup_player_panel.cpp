@@ -241,7 +241,7 @@ bool t_network_setup::t_player_panel::read(std::streambuf& stream)
 	return true;
 }
 
-// Not exact: only the order of three places in the frame differs, the rectangle of the name comes first in the original.
+// Evidence: the frame proves that the height of the name is set before its width.
 VA(0x006e9270, 0x11a4)
 void t_network_setup::t_player_panel::create_windows(t_network_setup* setup, t_screen_point const& position,
                                                      t_help_block const& help)
@@ -301,8 +301,10 @@ void t_network_setup::t_player_panel::create_windows(t_network_setup* setup, t_s
 	set_help(m_name_background, help, "player_name");
 
 	t_screen_point name_position(layout.name.top_left() - layout.panel.top_left());
-	t_screen_rect  name_rect(0, 0, layout.name.width(), layout.name.height());
+	t_screen_rect  name_rect;
 
+	name_rect.bottom = layout.name.height();
+	name_rect.right = layout.name.width();
 	name_rect += name_position;
 	m_name_window = new t_text_edit_window(get_font(layout.name.height() / 2), name_rect, m_window, "", k_normal_color);
 	set_help(m_name_window, help, "player_name");

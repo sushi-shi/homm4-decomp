@@ -2,7 +2,7 @@
 #ifndef SCRIPT_INCREASE_CUR_MOVEMENT_H
 #define SCRIPT_INCREASE_CUR_MOVEMENT_H
 
-#include "script_army_adjustment.h"
+#include "script_army_adjustment_action.h"
 
 class t_script_increase_cur_movement : public t_script_army_adjustment_action<unsigned char>
 {

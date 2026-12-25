@@ -427,8 +427,8 @@ void t_scenario_dialog::initialize()
 
 	int volume = get_sound_volume() - 700;
 
-	if (volume < -10000)
-		volume = -10000;
+	if (volume < k_silent)
+		volume = k_silent;
 	set_music_volume(minimum(volume, g_old_music_volume));
 	play_music(k_main_menu_music);
 	play_voice_over_sound();

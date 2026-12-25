@@ -43,7 +43,7 @@ homm4 sema diff 0x008b2b60 --second-target --asm   # one function; every view of
 second one is worth a look. `code` says how alike the two programs are at this place: at `same` the difference is ours, far below 0.5
 the pair may be wrong. Where the program has exactly our code at another address, the line says `ours stands at`: then it is wrong.
 
-**Is it the localizer's change?** Then no text can be equal in both, and there is nothing to do. The signs:
+**Is it the localizer's change?** Then no text can be equal in both. The signs:
 
 | What differs | Example |
 |---|---|
@@ -51,6 +51,10 @@ the pair may be wrong. Where the program has exactly our code at another address
 | the same number in several functions of a class | `t_font` has 0x1c bytes there, 0x18 in Complete |
 | the line number of an assert, one less | five functions of `army_mover` |
 | a call that neither Complete nor 2002 has | `get_direction_offset` in `check_water` |
+
+The rest of such a function can still be judged. Write the change into a copy that is thrown away and compare again. In
+`t_game::initialize` 0x73ce40 the localizer loads one more file, `data/x2t.h4r`, when `data/storm.h4r` is missing. With these lines
+our text is exact there, so every statement around them is right, and what Complete still lacks is only cost.
 
 **What the two compilers show.** Both have the same back end, but RTM keeps more of the text:
 

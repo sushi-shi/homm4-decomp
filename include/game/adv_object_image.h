@@ -43,9 +43,7 @@ template <class t_image, class t_subimage, class t_visitor> class t_adv_object_i
 public:
 	typedef t_subimage t_abstract_subimage;
 
-	virtual ~t_adv_object_image_base()
-	{
-	}
+	virtual ~t_adv_object_image_base();
 
 	virtual void                   accept(t_visitor& visitor) = 0;
 	virtual void                   accept(t_visitor& visitor) const = 0;
@@ -62,6 +60,11 @@ public:
 	virtual bool                   hit_test(int frame_num, t_screen_point const& point) const = 0;
 	virtual void                   toggle_base_frame_draw(bool draw) = 0;
 };
+
+template <class t_image, class t_subimage, class t_visitor>
+t_adv_object_image_base<t_image, t_subimage, t_visitor>::~t_adv_object_image_base()
+{
+}
 
 class t_adv_object_image;
 class t_adv_object_image_visitor;

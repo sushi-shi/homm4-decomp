@@ -34,14 +34,8 @@ public:
 	                       t_window* parent);
 
 	virtual bool accept_drag(t_drag_object* object, t_mouse_event const& event);
-	void         drag_accepted(t_window* window)
-	{
-		m_holder->artifact_accepted(this, window);
-	}
-	void              update()
-	{
-		m_holder->update_artifacts();
-	}
+	void         drag_accepted(t_window* window);
+	void              update();
 	virtual void      drag_event(t_mouse_event const& event);
 	t_artifact const& get_artifact() const
 	{

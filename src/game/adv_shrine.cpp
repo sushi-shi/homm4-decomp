@@ -115,7 +115,7 @@ t_adv_shrine::t_adv_shrine(std::string const& model_name, t_qualified_adv_object
 	m_spell = k_spell_none;
 }
 
-inline t_skill_type t_adv_shrine::get_skill_type() const
+t_skill_type t_adv_shrine::get_skill_type() const
 {
 	return static_cast<t_skill_type>(get_alignment() + k_skill_life);
 }
@@ -362,19 +362,19 @@ bool t_random_adv_shrine::preplacement(t_adventure_map& map, int pass)
 	{
 		case t_linkage_data::k_link_life:
 			m_alignment = k_town_life;
-			break;
+			return false;
 		case t_linkage_data::k_link_order:
 			m_alignment = k_town_order;
-			break;
+			return false;
 		case t_linkage_data::k_link_death:
 			m_alignment = k_town_death;
-			break;
+			return false;
 		case t_linkage_data::k_link_chaos:
 			m_alignment = k_town_chaos;
-			break;
+			return false;
 		case t_linkage_data::k_link_nature:
 			m_alignment = k_town_nature;
-			break;
+			return false;
 		case t_linkage_data::k_link_unknown:
 			return true;
 		default:

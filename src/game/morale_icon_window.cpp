@@ -71,13 +71,13 @@ void t_morale_icon_window::set_creature(t_creature_stack const* creature, t_crea
 		return;
 	m_creature = creature;
 	m_army = army;
-	if (m_creature != 0 && m_army != 0)
-		set_value(m_creature->get_morale(*m_army));
+	update();
 }
 
 VA(0x007a3600, 0x27)
 void t_morale_icon_window::update()
 {
-	if (m_creature != 0 && m_army != 0)
-		set_value(m_creature->get_morale(*m_army));
+	if (m_creature == 0 || m_army == 0)
+		return;
+	set_value(m_creature->get_morale(*m_army));
 }

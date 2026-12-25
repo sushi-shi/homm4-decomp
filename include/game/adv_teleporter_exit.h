@@ -1,4 +1,4 @@
-// The place where an army arrives that has gone through a teleporter of the same color.
+// The place where an army arrives that has gone through a teleporter of the same type, 1 to 6.
 //
 // Evidence: the debug map has the class.
 #ifndef ADV_TELEPORTER_EXIT_H

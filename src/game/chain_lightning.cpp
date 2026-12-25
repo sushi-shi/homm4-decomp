@@ -89,8 +89,8 @@ void t_chain_bolt::get_next_target()
 		return;
 	}
 
-	int index = m_battlefield.get_random(target->get_creature_id(), m_caster->get_creature_id(), k_combat_random_chain_lightning)
-	            % count;
+	int index = m_battlefield.get_random()(count, target->get_creature_id(), m_caster->get_creature_id(),
+	                                         k_combat_random_chain_lightning);
 	t_combat_creature_list::iterator iterator = targets.begin();
 
 	while (iterator != targets.end() && index-- > 0)
@@ -105,7 +105,7 @@ void t_chain_bolt::get_next_target()
 	                             handler, m_message);
 }
 
-// The enemies that are nearest to the last one, without the old ones.
+// The creatures of either side that are nearest to the last one, without those that are hit already.
 VA(0x005c7ef0, 0x1af)
 static void get_next_target_list(t_battlefield& battlefield, t_combat_creature const* caster,
                                  t_counted_ptr<t_combat_creature> const& last_target, t_combat_creature_list const& old_targets,

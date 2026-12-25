@@ -86,7 +86,7 @@ void t_combat_ai_move_action::perform_move(t_battlefield& battlefield, t_map_poi
 
 static bool has_creatures_in_castle(t_battlefield& battlefield, bool defender);
 
-// For one that cannot do anything from a distance. Returns 0 if there is nothing to hide from or no place to go.
+// For one that cannot do anything from a distance. Returns 0 without a castle, if an enemy is in it, or if there is no place to go.
 VA(0x005e6540, 0x2ad)
 t_counted_ptr<t_abstract_combat_ai_action> generate_hide_in_castle_action(t_combat_creature const& creature)
 {

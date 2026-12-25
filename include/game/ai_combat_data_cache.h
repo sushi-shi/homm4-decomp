@@ -42,10 +42,10 @@ public:
 	}
 	int                           get_approximate_first_casualty_time(t_combat_creature const& creature);
 	int                           get_approximate_lifespan(t_combat_creature const& creature);
-	// How many creatures the enemy can kill in a turn.
+	// How many of the creatures die until the end of the predicted combat.
 	int                           get_approximate_losses(t_combat_creature const& creature);
 	t_attack_angle_list const&    get_attack_angles(t_combat_creature const& creature, t_attackable_object const& target,
-	                                                bool unknown);
+	                                                bool ignores_targets);
 	// False if the creature cannot reach the target. The time is in turns.
 	bool                          get_attack_time(t_combat_creature const& creature, t_combat_creature const& target, int& time);
 	t_area_effect_point_set const& get_base_area_effect_point_set(t_area_effect_shape shape, bool is_fire)
@@ -86,12 +86,12 @@ private:
 			// Retail bug: two attackers of the same target are each smaller than the other.
 			if (attacker > other.attacker)
 				return true;
-			return unknown < other.unknown;
+			return ignores_targets < other.ignores_targets;
 		}
 
 		t_combat_creature const*   attacker;
 		t_attackable_object const* defender;
-		bool                       unknown;
+		bool                       ignores_targets;
 	};
 
 	struct t_best_damage_data
@@ -149,7 +149,7 @@ private:
 	t_creature_effect_map                   m_unknown_12c;
 	int                                     m_unknown_13c[2];
 	int                                     m_unknown_144[2];
-	int                                     m_spellcasting_losses[2]; // of one side if only the other casts spells
+	int                                     m_losses_without_spells[2]; // the dead of both sides if this side casts no spells and the other does
 	t_interference_map                      m_creature_interferes_with;
 	t_isometric_map<double>                 m_influence_map;
 	bool                                    m_influence_map_is_valid;

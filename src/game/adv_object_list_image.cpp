@@ -149,9 +149,9 @@ void t_adv_object_list_image::set_dwelling(t_adv_dwelling* dwelling)
 		m_bitmap = t_image_buffer();
 		m_renderer = 0;
 		m_object = dwelling;
-		m_layer_name = get_keyword(static_cast<t_creature_type>(dwelling->get_major_subtype()));
+		m_layer_name = get_keyword(dwelling->get_creature_type());
 
-		t_town_type alignment = get_traits(static_cast<t_creature_type>(dwelling->get_major_subtype())).alignment;
+		t_town_type alignment = get_traits(dwelling->get_creature_type()).alignment;
 
 		m_thumbnail = get_town_thumbnail(alignment, m_mode == k_mode_small ? k_small_size : k_large_size);
 

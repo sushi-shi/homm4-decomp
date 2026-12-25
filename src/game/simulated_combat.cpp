@@ -733,7 +733,7 @@ int t_simulated_combat::choose_sacrifice_target(t_simulated_combat_creature cons
 	if (second_target == 0 || best == 0)
 		return -1;
 
-	int wounds = best;
+	int missing_hits = best;
 
 	for (creature = m_creatures.begin(); creature != m_creatures.end(); ++creature)
 	{
@@ -750,13 +750,13 @@ int t_simulated_combat::choose_sacrifice_target(t_simulated_combat_creature cons
 
 		int hits = other->get_total_hits();
 
-		if (hits >= wounds)
+		if (hits >= missing_hits)
 			continue;
 
 		int value = hits * 2;
 
-		if (value > wounds)
-			value = wounds;
+		if (value > missing_hits)
+			value = missing_hits;
 		value -= hits;
 		if (target == 0 || value > best)
 		{
@@ -1086,9 +1086,9 @@ void t_simulated_combat::run()
 	if (!attacker_lives && !defender_lives)
 		m_result = k_combat_result_both_lost;
 	else if (!attacker_lives)
-		m_result = k_combat_result_0;
+		m_result = k_combat_result_attacker_defeated;
 	else
-		m_result = k_combat_result_4;
+		m_result = k_combat_result_defender_defeated;
 }
 
 VA(0x00848770, 0x15c)
@@ -1159,7 +1159,7 @@ void t_simulated_combat::record_results(t_adventure_frame* frame)
 }
 
 VA(0x008489f0, 0x83)
-void t_simulated_combat::finalize_combat(t_adventure_frame* frame, bool const* are_real_armies, t_counted_ptr<t_army>& prisoners)
+void t_simulated_combat::finalize_combat(t_adventure_frame* frame, bool const* are_real_armies, t_counted_ptr<t_army>& new_army)
 {
 	for (int i = 0; i < 2; i++)
 	{
@@ -1167,7 +1167,7 @@ void t_simulated_combat::finalize_combat(t_adventure_frame* frame, bool const* a
 			(*m_armies[i])[j].clear_temporary_bonuses();
 	}
 	post_process_apply_combat_surrender(m_armies, m_players, m_losses, m_result, m_location, frame, m_town, m_artifacts,
-	                                    m_keeps_artifacts, are_real_armies, prisoners, m_escape_data);
+	                                    m_keeps_artifacts, are_real_armies, new_army, m_escape_data);
 }
 
 VA(0x00848a80, 0x76)
@@ -1279,7 +1279,7 @@ float t_simulated_combat::query_combat_value() const
 	result = 0;
 	if (m_armies[1]->get_owner() == 0)
 		result = attacker.ai_value() - m_armies[0]->ai_value();
-	if (m_result >= k_combat_result_4 && m_result <= k_combat_result_7)
+	if (m_result >= k_combat_result_defender_defeated && m_result <= k_combat_result_defender_used_town_gate)
 	{
 		result += m_armies[1]->ai_value() * aggression;
 		result += ai_value_of_xp_for_army(m_armies[0], m_armies[1]->get_experience_value());

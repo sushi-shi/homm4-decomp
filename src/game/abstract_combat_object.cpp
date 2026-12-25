@@ -168,7 +168,7 @@ void t_abstract_combat_object::on_moving()
 }
 
 VA(0x0040f610, 0x3)
-void t_abstract_combat_object::on_moved(bool teleported)
+void t_abstract_combat_object::on_moved(bool cell_changed)
 {
 }
 

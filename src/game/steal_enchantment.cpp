@@ -56,6 +56,11 @@ void t_receive_spell::operator()(t_counted_ptr<t_combat_creature>, t_map_point_2
 	battlefield.start_animation(*m_creature, m_spell, m_message);
 }
 
+t_steal_enchantment::t_steal_enchantment(t_battlefield& battlefield, t_spell spell)
+	: t_combat_spell_single_target(battlefield, spell)
+{
+}
+
 double t_steal_enchantment::ai_weight(t_combat_creature const&) const
 {
 	return 0.0;
@@ -77,8 +82,8 @@ bool t_steal_enchantment::steal(t_counted_ptr<t_combat_creature> caster, t_count
 	if (spells.size() == 0)
 		return false;
 
-	int index = m_battlefield.get_random(target->get_creature_id(), caster->get_creature_id(), k_combat_random_steal_enchantment)
-	            % spells.size();
+	int index = m_battlefield.get_random()(spells.size(), target->get_creature_id(), caster->get_creature_id(),
+	                                         k_combat_random_steal_enchantment);
 
 	spell = spells.begin();
 	while (index-- > 0)
@@ -99,8 +104,8 @@ bool t_steal_enchantment::steal(t_counted_ptr<t_combat_creature> caster, t_count
 	}
 	if (creatures.size() == 0)
 		return false;
-	index = m_battlefield.get_random(target->get_creature_id(), caster->get_creature_id(), k_combat_random_receive_enchantment)
-	        % creatures.size();
+	index = m_battlefield.get_random()(creatures.size(), target->get_creature_id(), caster->get_creature_id(),
+	                                         k_combat_random_receive_enchantment);
 	creature = creatures.begin();
 	while (index-- > 0)
 		creature++;
@@ -145,15 +150,18 @@ namespace
 class t_steal_all : public t_mass_spell_base
 {
 public:
-	t_steal_all(t_battlefield& battlefield, t_spell spell) : t_mass_spell_base(battlefield, spell)
-	{
-	}
+	t_steal_all(t_battlefield& battlefield, t_spell spell);
 
 	virtual void   execute(t_combat_creature& target);
 	virtual double get_cancel_weight(t_combat_creature const& target) const;
 };
 
 t_combat_spell_registration<t_steal_all> const k_steal_all_registration(k_spell_steal_all_enchantments);
+}
+
+t_steal_all::t_steal_all(t_battlefield& battlefield, t_spell spell)
+	: t_mass_spell_base(battlefield, spell)
+{
 }
 
 VA(0x00878950, 0x24c)

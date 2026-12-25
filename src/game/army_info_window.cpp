@@ -48,7 +48,7 @@ extern t_external_string const k_text_not_applicable;
 DATA(0x00a99e70)
 extern t_external_string const k_text_shots("shots.dialog");
 DATA(0x00a99e68)
-static t_bitmap_group_cache k_army_info_bitmaps("dialog.army_right_click");
+t_bitmap_group_cache           k_army_info_bitmaps("dialog.army_right_click");
 
 VA(0x0053a1c0, 0x41d)
 t_army_info_window::t_army_info_window(t_creature_array* army, t_skill_mastery information_level, t_window* parent)

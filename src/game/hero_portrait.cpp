@@ -355,32 +355,35 @@ static char const* k_winds_of_war_portraits[] =
 	"mysterio_the_magnificent",
 };
 
-DATA(0x00abd698)
-static t_bitmap_group_cache k_small_portrait_bitmaps[] =
+namespace
 {
-	t_bitmap_group_cache("portraits.life.52"),
-	t_bitmap_group_cache("portraits.order.52"),
-	t_bitmap_group_cache("portraits.death.52"),
-	t_bitmap_group_cache("portraits.chaos.52"),
-	t_bitmap_group_cache("portraits.nature.52"),
-	t_bitmap_group_cache("portraits.might.52")
-};
+	DATA(0x00abd698)
+	t_bitmap_group_cache g_bitmap_cache[] =
+	{
+		t_bitmap_group_cache("portraits.life.52"),
+		t_bitmap_group_cache("portraits.order.52"),
+		t_bitmap_group_cache("portraits.death.52"),
+		t_bitmap_group_cache("portraits.chaos.52"),
+		t_bitmap_group_cache("portraits.nature.52"),
+		t_bitmap_group_cache("portraits.might.52")
+	};
 
-DATA(0x00abd668)
-static t_bitmap_group_cache k_large_portrait_bitmaps[] =
-{
-	t_bitmap_group_cache("portraits.life.82"),
-	t_bitmap_group_cache("portraits.order.82"),
-	t_bitmap_group_cache("portraits.death.82"),
-	t_bitmap_group_cache("portraits.chaos.82"),
-	t_bitmap_group_cache("portraits.nature.82"),
-	t_bitmap_group_cache("portraits.might.82")
-};
+	DATA(0x00abd668)
+	t_bitmap_group_cache g_bitmap_82_cache[] =
+	{
+		t_bitmap_group_cache("portraits.life.82"),
+		t_bitmap_group_cache("portraits.order.82"),
+		t_bitmap_group_cache("portraits.death.82"),
+		t_bitmap_group_cache("portraits.chaos.82"),
+		t_bitmap_group_cache("portraits.nature.82"),
+		t_bitmap_group_cache("portraits.might.82")
+	};
+}
 
 DATA(0x00abd648)
-static t_bitmap_pool g_small_portraits(k_small_portrait_bitmaps, k_portraits, k_portraits + k_hero_portrait_count);
+static t_bitmap_pool g_small_portraits(g_bitmap_cache, k_portraits, k_portraits + k_hero_portrait_count);
 DATA(0x00abd628)
-static t_bitmap_pool g_large_portraits(k_large_portrait_bitmaps, k_portraits, k_portraits + k_hero_portrait_count);
+static t_bitmap_pool g_large_portraits(g_bitmap_82_cache, k_portraits, k_portraits + k_hero_portrait_count);
 DATA(0x00abd600)
 static std::bitset<k_hero_portrait_count> g_available_portraits;
 
@@ -447,7 +450,7 @@ void initialize_available_portraits()
 		{
 			for (j = 0; j < k_hero_portrait_count; j++)
 			{
-				if (_stricmp(k_gathering_storm_portraits[i], k_portraits[j].name) == 0)
+				if (_strcmpi(k_gathering_storm_portraits[i], k_portraits[j].name) == 0)
 				{
 					g_available_portraits[j] = false;
 					break;
@@ -461,7 +464,7 @@ void initialize_available_portraits()
 		{
 			for (j = 0; j < k_hero_portrait_count; j++)
 			{
-				if (_stricmp(k_winds_of_war_portraits[i], k_portraits[j].name) == 0)
+				if (_strcmpi(k_winds_of_war_portraits[i], k_portraits[j].name) == 0)
 				{
 					g_available_portraits[j] = false;
 					break;

@@ -25,12 +25,12 @@ struct t_final_scores
 	t_player*       human_player;
 	int             hero_score;
 	int             map_difficulty_percent;
-	float           percent_explored; // 1 for all of the map
+	float           explored_fraction; // 1 for all of the map
 	int             player_difficulty_percent;
 	int             quest_score;
 	int             quests_completed;
 	std::string     rank_name;
-	int             resource_value; // in gold
+	int             resource_value; // in gold: what is left beyond the first budget, materials at half their value
 	t_hero const*   strongest_hero;
 	int             time_score;
 	int             total_army_value; // in gold, without the heroes

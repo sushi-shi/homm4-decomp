@@ -32,7 +32,7 @@ t_adventure_event_mover::t_adventure_event_mover(t_army* army, t_adventure_path 
 		m_start = start;
 		m_destination = m_path.front();
 		m_direction = army->get_direction();
-		m_last_direction = m_path[m_path.size() - 1].direction;
+		m_first_direction = m_path[m_path.size() - 1].direction;
 	}
 	m_only_today = only_today;
 }
@@ -123,7 +123,7 @@ bool t_adventure_event_mover::read(std::streambuf& stream, int version)
 		stream >> start;
 		stream >> destination;
 	}
-	m_last_direction = get<int>(stream);
+	m_first_direction = get<int>(stream);
 	m_direction = get<t_direction>(stream);
 	if (version >= 42)
 		m_path.read(stream);
@@ -137,7 +137,7 @@ bool t_adventure_event_mover::write(std::streambuf& stream)
 {
 	stream << m_start;
 	stream << m_destination;
-	put(stream, m_last_direction);
+	put(stream, m_first_direction);
 	put(stream, m_direction);
 	m_path.write(stream);
 	return t_adventure_event_base::write(stream);

@@ -30,9 +30,15 @@ char const t_resource_traits<t_sound>::mp3_extension[] = "mp3";
 
 namespace
 {
-	int const k_sample_rate = 44100;
-	int const k_bit_per_sample = 16;
-	int const k_number_of_channels = 2;
+	DATA(0x00a81d88)
+	int k_sample_rate = 44100;
+	DATA(0x00a81d8c)
+	int k_bit_per_sample = 16;
+	DATA(0x00a81d90)
+	int k_number_of_channels = 2;
+	// Dead in retail (never read).
+	DATA(0x00a81d94)
+	int k_miles_open_ditital_driver_flags = 1;
 
 	class t_sound_player;
 
@@ -127,7 +133,7 @@ namespace
 		t_sync_list                          m_sync_list;
 		IDirectSoundBuffer*                  m_buffer;
 		int                                  m_buffer_size;
-		bool                                 m_is_finished;  // the buffer holds only silence
+		bool                                 m_is_finished;  // the half that was filled last holds only silence
 		int                                  m_last_position; // where the sound ends in the buffer
 		unsigned long                        m_fade_time;
 		IDirectSoundNotify*                  m_notify;       // always 0

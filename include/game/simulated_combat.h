@@ -141,7 +141,7 @@ public:
 	{
 		m_casts_spells[defender] = enable;
 	}
-	void finalize_combat(t_adventure_frame* frame, bool const* are_real_armies, t_counted_ptr<t_army>& prisoners);
+	void finalize_combat(t_adventure_frame* frame, bool const* are_real_armies, t_counted_ptr<t_army>& new_army);
 	t_creature_array const* get_losses() const;
 	t_combat_result get_result() const
 	{

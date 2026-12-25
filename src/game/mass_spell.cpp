@@ -296,6 +296,8 @@ bool t_divine_intervention::cast_on(t_counted_ptr<t_combat_creature> caster, t_c
 	return true;
 }
 
+// Retail bug: with more power than needed only the wounds count. So the hit points of a dead hero count nothing, and
+// what regeneration would heal anyway counts.
 VA(0x0078d7a0, 0x21a)
 double t_divine_intervention::ai_weight(t_combat_creature const& target) const
 {
@@ -511,7 +513,8 @@ double t_spell_evil_hour::get_value(t_combat_creature const& target) const
 
 	double value = -target.get_damage_decrease_ai_value(damage_change);
 
-	// Retail bug: the second one is that of the damage and not that of the defense against ranged attacks.
+	// Retail bug: the second one should be the defense against melee attacks. It is the function for the damage, for
+	// which 0.25 is a quarter of a point.
 	value -= target.get_defense_decrease_ai_value(0.25, true) + target.get_damage_decrease_ai_value(0.25, false);
 	return value;
 }
@@ -911,7 +914,7 @@ void t_life_drain::receive_life(t_counted_ptr<t_combat_creature>, t_map_point_2d
 
 		if (rest > 0)
 			m_caster->set_spell(m_spell, message, rest, k_spell_source_cast);
-		battlefield.add_text(*m_caster, format_string("+%i", m_life), m_caster->get_message_color(), k_message_icon_resurrected);
+		battlefield.add_text(*m_caster, format_string("+%i", m_life), m_caster->get_message_color(), k_message_icon_heal);
 		m_life = 0;
 	}
 	battlefield.update_state();

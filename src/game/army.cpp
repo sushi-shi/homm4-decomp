@@ -47,7 +47,7 @@
 #include "windows_game.h"
 
 DATA(0x00a99b60)
-static t_external_string const k_text_empty_ship_name("empty_ship_name.misc");
+extern t_external_string const k_text_empty_ship_name("empty_ship_name.misc");
 
 static int const k_map_version = 9;
 static int const k_version = 9;
@@ -823,10 +823,10 @@ void t_army::touch_armies(t_army* army, t_adv_map_point const& point, t_directio
 	{
 		if (m_is_graveyard)
 			return;
-		execute_script(k_army_event_0, army);
+		execute_script(k_army_event_begin_combat, army);
 		if (get_map()->is_game_over())
 			return;
-		army->execute_script(k_army_event_0, this);
+		army->execute_script(k_army_event_begin_combat, this);
 		if (get_map()->is_game_over())
 			return;
 		if (army->has_action(k_adv_actor_action_attack))
@@ -874,9 +874,9 @@ void t_army::touch_armies(t_army* army, t_adv_map_point const& point, t_directio
 			reinforce_army(get_map()->get_ai(), *this, *army);
 		else
 		{
-			bool changed;
+			bool is_left_stronger;
 
-			shuffle_armies(get_map()->get_ai(), *this, *army, changed, true);
+			shuffle_armies(get_map()->get_ai(), *this, *army, is_left_stronger, true);
 		}
 		return;
 	}
@@ -892,7 +892,7 @@ void t_army::touch_armies(t_army* army, t_adv_map_point const& point, t_directio
 }
 
 VA(0x00522e20, 0x3c1)
-void t_army::on_combat_end(t_army* army, t_combat_result result, t_creature_array* enemy, t_adventure_frame* frame)
+void t_army::on_combat_end(t_army* army, t_combat_result result, t_creature_array* losses, t_adventure_frame* frame)
 {
 	t_counted_ptr<t_army>            self = this;
 	t_counted_ptr<t_adventure_frame> frame_reference = frame;
@@ -914,23 +914,23 @@ void t_army::on_combat_end(t_army* army, t_combat_result result, t_creature_arra
 	if (result == k_combat_result_both_lost)
 	{
 		if (!m_map->is_game_over())
-			execute_script(k_army_event_defeated, army);
+			execute_script(k_army_event_lose_combat, army);
 		if (!m_map->is_game_over())
-			army->execute_script(k_army_event_defeated, this);
+			army->execute_script(k_army_event_lose_combat, this);
 	}
 	else if (defender_won(result))
 	{
 		if (!m_map->is_game_over())
-			execute_script(k_army_event_victorious, army);
+			execute_script(k_army_event_win_combat, army);
 		if (!m_map->is_game_over())
-			army->execute_script(k_army_event_defeated, this);
+			army->execute_script(k_army_event_lose_combat, this);
 	}
 	else
 	{
 		if (!m_map->is_game_over())
-			execute_script(k_army_event_defeated, army);
+			execute_script(k_army_event_lose_combat, army);
 		if (!m_map->is_game_over())
-			army->execute_script(k_army_event_victorious, this);
+			army->execute_script(k_army_event_win_combat, this);
 	}
 	if (m_map != 0)
 		m_map->get_ai().reset_danger();
@@ -1089,7 +1089,7 @@ void t_army::take_events(t_events& events)
 	m_triggerable_events.swap(events.m_triggerable_events);
 }
 
-// Retail bug: the radius of the patrol that a map gives is lost, the army always gets 3.
+// The radius that a map gives does not count: an army with k_patrol_radius gets 3, and 1 if guards do not move.
 VA(0x00523a30, 0x525)
 bool t_army::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 {
@@ -1126,7 +1126,7 @@ bool t_army::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 		{
 			if (m_initial_color == k_player_gray)
 			{
-				set_patrol_type(k_patrol_radius);
+				set_patrol_type(k_patrol_guard);
 				set_patrol_radius(3);
 			}
 			else
@@ -1141,7 +1141,7 @@ bool t_army::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 			set_patrol_radius(get<char>(stream));
 			if (get_patrol_radius() < 0)
 				set_patrol_type(k_patrol_none);
-			if (get_patrol_type() == k_patrol_radius)
+			if (get_patrol_type() == k_patrol_guard)
 				set_patrol_radius(3);
 		}
 	}
@@ -1209,14 +1209,14 @@ void t_army::destroy()
 }
 
 VA(0x005242b0, 0xe6)
-bool t_army::preplacement(t_adventure_map& map, int player_number)
+bool t_army::preplacement(t_adventure_map& map, int pass)
 {
-	if (!map.guards_can_move() && m_patrol_type == k_patrol_radius)
+	if (!map.guards_can_move() && m_patrol_type == k_patrol_guard)
 		set_patrol_radius(1);
 
 	t_player* player = map.get_player(m_initial_color);
 
-	if (m_add_start_creatures && player_number == 0)
+	if (m_add_start_creatures && pass == 0)
 	{
 		t_town_type alignment;
 
@@ -1232,7 +1232,7 @@ bool t_army::preplacement(t_adventure_map& map, int player_number)
 			add_start_creature(*this, alignment, k_building_dwelling_2);
 		}
 	}
-	return t_creature_array::preplacement(map, player_number, player);
+	return t_creature_array::preplacement(map, pass, player);
 }
 
 // Evidence: the reference to the point decides the order of two additions in the number of its tile. The debug build copies
@@ -1319,11 +1319,14 @@ bool t_army::blocks_army(t_creature_array const& army, t_path_search_type search
 {
 	if (&army == this || m_is_graveyard || army.is_graveyard())
 		return false;
-	if (search_type != k_path_search_0)
+	if (search_type != k_path_search_visible)
 	{
-		if (search_type == k_path_search_3 || search_type == k_path_search_2 || search_type == k_path_search_15 || search_type == k_path_search_9)
+		if (search_type == k_path_search_nearby_space || search_type == k_path_search_caravan
+		    || search_type == k_path_search_value || search_type == k_path_search_danger)
 			return false;
-		if (search_type == k_path_search_12 || search_type == k_path_search_13 || search_type == k_path_search_1 || search_type == k_path_search_5 || search_type == k_path_search_4)
+		if (search_type == k_path_search_wandering || search_type == k_path_search_guarding
+		    || search_type == k_path_search_enemy_attack || search_type == k_path_search_open
+		    || search_type == k_path_search_move)
 			return true;
 		if (is_boat() && empty() && !army.is_boat())
 			return false;
@@ -1633,7 +1636,7 @@ bool t_army::read_built_in_events(std::streambuf& stream, int version, int scrip
 {
 	t_army_scriptable_event type;
 
-	for (type = k_army_event_0; type < k_army_scriptable_event_count; enum_incr(type))
+	for (type = k_army_event_begin_combat; type < k_army_scriptable_event_count; enum_incr(type))
 	{
 		t_counted_ptr<t_ownable_built_in_event> event = new t_ownable_built_in_event;
 
@@ -1648,7 +1651,7 @@ bool t_army::write_built_in_events(std::streambuf& stream) const
 {
 	t_army_scriptable_event type;
 
-	for (type = k_army_event_0; type < k_army_scriptable_event_count; enum_incr(type))
+	for (type = k_army_event_begin_combat; type < k_army_scriptable_event_count; enum_incr(type))
 	{
 		if (!m_built_in_events[type]->write(stream))
 			return false;
@@ -1790,7 +1793,7 @@ bool t_army::t_events::read_built_in_events_from_map(std::streambuf& stream, int
 {
 	t_army_scriptable_event type;
 
-	for (type = k_army_event_0; type < k_army_scriptable_event_count; enum_incr(type))
+	for (type = k_army_event_begin_combat; type < k_army_scriptable_event_count; enum_incr(type))
 	{
 		t_counted_ptr<t_ownable_built_in_event> event = new t_ownable_built_in_event;
 
@@ -1988,9 +1991,9 @@ bool t_army::trigger_event(t_army& army)
 
 		if (player != 0 && player->is_computer() && player == get_owner())
 		{
-			bool changed;
+			bool is_left_stronger;
 
-			shuffle_armies(get_map()->get_ai(), army.get_creatures(), get_creatures(), changed, true);
+			shuffle_armies(get_map()->get_ai(), army.get_creatures(), get_creatures(), is_left_stronger, true);
 			return true;
 		}
 	}

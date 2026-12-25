@@ -5,7 +5,6 @@
 #include "combat_window.h"
 
 #include <algorithm>
-#include <iostream>
 #include <list>
 #include <string>
 #include <vector>
@@ -77,6 +76,8 @@
 #include "va.h"
 #include "windows_game.h"
 
+#include <iostream>
+
 // Texts of other files.
 extern t_external_string const k_text_ask_quit;
 extern t_external_string const k_text_infinity_abbreviation;
@@ -136,8 +137,8 @@ namespace
 	struct t_terrain_texture
 	{
 		t_terrain_type terrain;
-		int            normal;
-		int            preferred;
+		int            normal;    // of most cells
+		int            preferred; // strewn over some of the cells
 	};
 }
 
@@ -633,6 +634,8 @@ t_combat_window::t_combat_window(t_combat_context* context, t_window* parent, t_
 	m_battlefield_window->show_combat_grid(get_show_combat_grid());
 }
 
+// Not exact: the function lacks 1 to 12 tuples of its own, so the list of termination listeners calls _Buynode and the list of
+// messages copies it, where the original does the reverse. One assert would do; 2002 has no such constructor to prove it.
 VA(0x0062b470, 0x223)
 t_combat_window::t_combat_window(t_combat_context* context, t_window* parent, int const* dampener_bonuses,
                                  t_combat_escape_data const* escape_data, t_town_image_level castle_level, t_town_type town_type,
@@ -1215,6 +1218,9 @@ static void randomize_elevation(t_battlefield_terrain_map& map, t_combat_random_
 	}
 }
 
+// Evidence: the logic is that of the executable, but its compiler had copied about 250 more of inlined functions between the
+// difference and the sum of the points. The debug build of 2002 makes two more calls there: its payloads behind the second
+// abs are 11, 7, 16, 34, 15, 48 and 3 bytes up to the conversion of the length, ours 15, 15, 15, 18 and 3.
 VA(0x0062d4d0, 0x283)
 static void draw_river(t_battlefield_terrain_map& map, t_map_point_2d const& start, t_map_point_2d const& end,
                        t_combat_random_number_generator& random)
@@ -1603,7 +1609,7 @@ static void auto_arrange(t_creature_array& army, t_creature_array const& enemy)
 
 int const k_any_distance = 100; // more than the battlefield has
 
-// Moves a creature as far as it goes, count + 1 steps at the most. False if it stands where it was.
+// Moves a creature as far as it goes, count steps at the most. False if it stands where it was.
 VA(0x0062e750, 0xde)
 static bool shift_creature(t_battlefield& battlefield, t_combat_creature& creature, t_map_point_2d const& offset, int count)
 {
@@ -1907,11 +1913,11 @@ void t_combat_window::create_buttons(t_window* background)
 	m_wait_button->add_hotkey(t_key_event(k_wait_hot_keys.c_str()[0], 0));
 
 	point = m_layout->find("melee")->get_rect().top_left() - origin;
-	m_cursor_mode_buttons[k_combat_cursor_mode_melee_no_return] = new t_button(k_melee_button.get(), point, background, "");
-	set_help(m_cursor_mode_buttons[k_combat_cursor_mode_melee_no_return], help, "melee_mode");
-	m_cursor_mode_buttons[k_combat_cursor_mode_melee] =
+	m_cursor_mode_buttons[k_combat_cursor_mode_melee] = new t_button(k_melee_button.get(), point, background, "");
+	set_help(m_cursor_mode_buttons[k_combat_cursor_mode_melee], help, "melee_mode");
+	m_cursor_mode_buttons[k_combat_cursor_mode_strike_and_return] =
 		new t_button(k_strike_and_return_button.get(), point, background, "");
-	set_help(m_cursor_mode_buttons[k_combat_cursor_mode_melee], help, "strike_and_return_mode");
+	set_help(m_cursor_mode_buttons[k_combat_cursor_mode_strike_and_return], help, "strike_and_return_mode");
 	m_cursor_mode_buttons[k_combat_cursor_mode_ranged] = new t_button(k_shoot_button.get(), point, background, "");
 	set_help(m_cursor_mode_buttons[k_combat_cursor_mode_ranged], help, "ranged_mode");
 	m_cursor_mode_buttons[k_combat_cursor_mode_move] = new t_button(k_move_button.get(), point, background, "");
@@ -2271,10 +2277,10 @@ static void hero_model_cheat(t_battlefield& battlefield, t_cheating_state state)
 
 	switch (state)
 	{
-		case k_cheating_1:
+		case k_cheating_adam:
 			model = get_adam_model(battlefield.get_model_scale());
 			break;
-		case k_cheating_2:
+		case k_cheating_jack:
 			model = get_jack_model(battlefield.get_model_scale());
 			break;
 	}
@@ -2306,15 +2312,15 @@ bool t_combat_window::menu_click(int item)
 				{
 					case k_cheat_lose_combat:
 						if (is_defender)
-							force_combat_termination(k_combat_result_4);
+							force_combat_termination(k_combat_result_defender_defeated);
 						else
-							force_combat_termination(k_combat_result_0);
+							force_combat_termination(k_combat_result_attacker_defeated);
 						return true;
 					case k_cheat_win_combat:
 						if (is_defender)
-							force_combat_termination(k_combat_result_0);
+							force_combat_termination(k_combat_result_attacker_defeated);
 						else
-							force_combat_termination(k_combat_result_4);
+							force_combat_termination(k_combat_result_defender_defeated);
 						return true;
 					case k_cheat_win_scenario:
 					case k_cheat_lose_scenario:
@@ -2328,10 +2334,10 @@ bool t_combat_window::menu_click(int item)
 						return true;
 					}
 					case k_cheat_tatooed_white_trash:
-						hero_model_cheat(*m_battlefield, k_cheating_1);
+						hero_model_cheat(*m_battlefield, k_cheating_adam);
 						return true;
 					case k_cheat_old_man_jack:
-						hero_model_cheat(*m_battlefield, k_cheating_2);
+						hero_model_cheat(*m_battlefield, k_cheating_jack);
 						return true;
 				}
 			}
@@ -2373,9 +2379,9 @@ void t_combat_window::retreat_click(t_button*)
 		{
 			net_send_retreat();
 			if (is_defender)
-				force_combat_termination(k_combat_result_5);
+				force_combat_termination(k_combat_result_defender_retreated);
 			else
-				force_combat_termination(k_combat_result_1);
+				force_combat_termination(k_combat_result_attacker_retreated);
 		}
 	}
 	else
@@ -2481,9 +2487,9 @@ static void kill_creatures(t_battlefield& battlefield, bool defender)
 VA(0x00633390, 0xdb)
 void t_combat_window::force_combat_termination(t_combat_result result)
 {
-	if (result == k_combat_result_0)
+	if (result == k_combat_result_attacker_defeated)
 		kill_creatures(*m_battlefield, false);
-	else if (result == k_combat_result_4)
+	else if (result == k_combat_result_defender_defeated)
 		kill_creatures(*m_battlefield, true);
 	m_result = result;
 	m_battlefield->end_combat();
@@ -2574,7 +2580,7 @@ bool t_combat_window::key_down(t_key_event event)
 		return true;
 	}
 	if (event.check_key_event(k_key_f5, 0))
-		m_battlefield->set_cursor_mode(k_combat_cursor_mode_melee_no_return);
+		m_battlefield->set_cursor_mode(k_combat_cursor_mode_melee);
 	else if (event.check_key_event(k_key_f6, 0))
 		m_battlefield->set_cursor_mode(k_combat_cursor_mode_move);
 	else if (event.check_key_event(k_key_f7, 0))
@@ -2588,7 +2594,7 @@ bool t_combat_window::key_down(t_key_event event)
 			if (m_battlefield->can_shoot(*creature))
 				m_battlefield->set_cursor_mode(k_combat_cursor_mode_ranged);
 			else if (creature->has_ability(k_ability_strike_and_return))
-				m_battlefield->set_cursor_mode(k_combat_cursor_mode_melee);
+				m_battlefield->set_cursor_mode(k_combat_cursor_mode_strike_and_return);
 		}
 	}
 	else if (event.check_key_event(k_key_f9, 0))
@@ -2661,7 +2667,7 @@ void t_combat_window::message_processed()
 {
 	if (m_battlefield == 0)
 		return;
-	if (m_battlefield->get_state() == k_combat_state_automatic_turn)
+	if (m_battlefield->get_state() == k_combat_state_turn_start)
 		process_start_messages();
 	if (m_battlefield != 0 && m_battlefield->get_state() == k_combat_state_remote_turn)
 		process_action_messages();
@@ -2675,7 +2681,7 @@ void t_combat_window::process_start_messages()
 	{
 		t_counted_ptr<t_combat_window> self = this;
 
-		while (is_open() && m_battlefield->get_state() == k_combat_state_automatic_turn && m_messages.size() != 0)
+		while (is_open() && m_battlefield->get_state() == k_combat_state_turn_start && m_messages.size() != 0)
 		{
 			t_counted_ptr<t_network_message> message = m_messages.front();
 
@@ -3109,9 +3115,9 @@ void t_combat_window::net_retreat(t_network_message* message)
 	bool opponent_is_defender = !m_is_defender;
 
 	if (opponent_is_defender)
-		force_combat_termination(k_combat_result_5);
+		force_combat_termination(k_combat_result_defender_retreated);
 	else
-		force_combat_termination(k_combat_result_1);
+		force_combat_termination(k_combat_result_attacker_retreated);
 }
 
 VA(0x006361d0, 0x432)
@@ -3167,7 +3173,7 @@ void t_combat_window::net_surrender_requested(t_network_message* message)
 }
 
 VA(0x00636820, 0x21e)
-void t_combat_window::net_cancel_spell()
+void t_combat_window::net_send_skip_creature_id()
 {
 	try
 	{

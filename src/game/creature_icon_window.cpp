@@ -10,7 +10,7 @@
 
 VA(0x0064ddb0, 0x2c6)
 t_creature_icon_window::t_creature_icon_window(t_screen_rect const& rect, t_window* parent,
-                                               t_abstract_creature const* creature, bool living)
+                                               t_abstract_creature const* creature, bool as_living)
 	: t_window(t_screen_rect(rect.left, rect.top, rect.left, rect.top), k_invisible, parent)
 {
 	t_screen_point point;
@@ -27,7 +27,7 @@ t_creature_icon_window::t_creature_icon_window(t_screen_rect const& rect, t_wind
 
 	set_size_from_children();
 	if (creature != 0)
-		set_creature(creature, living);
+		set_creature(creature, as_living);
 }
 
 VA(0x0064e0a0, 0x119)
@@ -38,11 +38,11 @@ void t_creature_icon_window::clear_creature()
 }
 
 VA(0x0064e1c0, 0x1ca)
-void t_creature_icon_window::set_creature(t_abstract_creature const* creature, bool living)
+void t_creature_icon_window::set_creature(t_abstract_creature const* creature, bool as_living)
 {
 	t_cached_ptr<t_bitmap_layer> portrait;
 
-	portrait = creature->get_portrait(m_size, living);
+	portrait = creature->get_portrait(m_size, as_living);
 	m_portrait->set_bitmap(portrait, false);
 	m_portrait->set_help_balloon_text(creature->get_name(false, -1));
 }

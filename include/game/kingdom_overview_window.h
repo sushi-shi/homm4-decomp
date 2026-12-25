@@ -77,18 +77,9 @@ protected:
 	void hero_portrait_clicked(t_button* button, int index);
 	void hero_portrait_double_clicked(t_button* button, int index);
 	void hero_spellbook_clicked(t_button* button);
-	void hide_army_list_screen()
-	{
-		m_army_list_window->set_visible(false);
-	}
-	void hide_hero_list_screen()
-	{
-		m_hero_list_window->set_visible(false);
-	}
-	void hide_town_list_screen()
-	{
-		m_town_list_window->set_visible(false);
-	}
+	void hide_army_list_screen();
+	void hide_hero_list_screen();
+	void hide_town_list_screen();
 	void show_army_list_screen(int position);
 	void show_hero_list_screen(int position);
 	void show_skill_frames(t_hero const* hero);

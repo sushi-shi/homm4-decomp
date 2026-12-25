@@ -174,8 +174,6 @@ def forms(owner: object, body: list, reference: bool = False, constructor: bool 
                 found.append(("value", [negate(tail)]))
     elif tail is not None and len(guards) == len(lead) and all(value for _, value in guards):
         found += chosen(guards, tail)
-        if weight(tail) >= 5:
-            found.append(("value", [tail]))
     elif not any(map(has_return, lead)):
         found.append(("statements", lead))
         # T x; x = f; return g(x);  is  g(f)
@@ -275,6 +273,8 @@ class Patterns:
         self.values, self.runs, self.count = defaultdict(list), defaultdict(list), 0
         seen = {}
         for one in found:
+            if not one.trees:                               # `return;`: nothing that could be found
+                continue
             first = one.trees[0]
             if one.weight < least or first[0] == "$" or not any(map(is_open, one.trees)):
                 continue
@@ -373,3 +373,34 @@ def strip_lines(node: list) -> tuple:
 
 def lowest(node: list) -> int:
     return max([node[2], *map(lowest, node[3:])])
+
+
+# repeated text --------------------------------------------------------------------------------------------------------------------
+
+def runs(body: list, longest: int = 6, least: float = 8.0) -> Iterator[list[list]]:
+    """Every run of statements of every block that weighs enough to be a helper."""
+    if body[0] == "{}":
+        statements = body[3:]
+        for start in range(len(statements)):
+            for end in range(start + 1, min(start + longest, len(statements)) + 1):
+                run = statements[start:end]
+                if len(run) == 1 and run[0][0] in ("return", "decl", "break", "continue"):
+                    continue
+                if sum(map(weight, run)) >= least:
+                    yield run
+    for child in body[3:]:
+        yield from runs(child, longest, least)
+
+
+def anonymous(run: list[list]) -> str:
+    """The run with its locals and parameters numbered in their order."""
+    names = {}
+
+    def look(node: list) -> tuple:
+        if node[0] in ("l", "p"):
+            return "$", names.setdefault(node[1], len(names))
+        if node[0] == "decl":
+            return "decl", names.setdefault(node[1], len(names)), *map(look, node[3:])
+        return node[0], node[1], *map(look, node[3:])
+
+    return repr([look(one) for one in run])

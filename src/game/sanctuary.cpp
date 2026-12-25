@@ -42,18 +42,9 @@ namespace
 
 		virtual void close_dialog();
 
-		void enable_entry(bool enabled)
-		{
-			m_enter_button->enable(enabled);
-		}
-		void set_text(std::string const& text)
-		{
-			m_text_window->set_text(text);
-		}
-		void set_title(std::string const& title)
-		{
-			m_title_window->set_text(title);
-		}
+		void enable_entry(bool enabled);
+		void set_text(std::string const& text);
+		void set_title(std::string const& title);
 
 	protected:
 		void close_click(t_button* button, int result);
@@ -356,6 +347,21 @@ t_dialog_sanctuary::t_dialog_sanctuary(t_adventure_frame* frame)
 	text_window = new t_text_window(get_font(rect.height() / 2), rect, background, k_text_entry, t_pixel_24(0, 0, 0), false, false);
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	text_window->set_center_horizontal(true);
+}
+
+void t_dialog_sanctuary::enable_entry(bool enabled)
+{
+	m_enter_button->enable(enabled);
+}
+
+void t_dialog_sanctuary::set_text(std::string const& text)
+{
+	m_text_window->set_text(text);
+}
+
+void t_dialog_sanctuary::set_title(std::string const& title)
+{
+	m_title_window->set_text(title);
 }
 
 void t_dialog_sanctuary::close_click(t_button* button, int result)

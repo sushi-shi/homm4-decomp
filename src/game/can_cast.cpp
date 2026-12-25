@@ -60,14 +60,14 @@ static t_external_string const k_text_peaceful_is("peaceful.is.spells");
 DATA(0x00aa5ed0)
 static t_external_string const k_text_peaceful_are("peaceful.are.spells");
 
-static inline void set_help(std::string* help, std::string const& text)
+inline void set_help(std::string* help, std::string const& text)
 {
 	if (help != 0)
 		*help = text;
 }
 
 VA(0x005b57e0, 0x200)
-static inline void set_help(std::string* help, t_abstract_combat_creature const& creature, std::string const& singular,
+inline void set_help(std::string* help, t_abstract_combat_creature const& creature, std::string const& singular,
                             std::string const& plural)
 {
 	if (help == 0)
@@ -210,7 +210,7 @@ DATA(0x00aa5bd0)
 static t_external_string const k_text_no_spell_points_have("no_spell_points.have.spells");
 
 VA(0x005b3b40, 0x157)
-static inline void protective_spell(std::string* help, t_spell spell, std::string const& text)
+inline void protective_spell(std::string* help, t_spell spell, std::string const& text)
 {
 	if (help != 0)
 	{
@@ -358,7 +358,7 @@ static bool check_ownership(t_abstract_combat_creature const& caster, t_spell sp
 	return true;
 }
 
-static inline bool check_cancellation(t_abstract_combat_creature const& target, std::string* help)
+inline bool check_cancellation(t_abstract_combat_creature const& target, std::string* help)
 {
 	for (t_spell spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 	{
@@ -370,7 +370,7 @@ static inline bool check_cancellation(t_abstract_combat_creature const& target, 
 	return false;
 }
 
-static inline bool check_exorcism(t_abstract_combat_creature const& target, std::string* help)
+inline bool check_exorcism(t_abstract_combat_creature const& target, std::string* help)
 {
 	for (t_spell spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 	{
@@ -381,7 +381,7 @@ static inline bool check_exorcism(t_abstract_combat_creature const& target, std:
 	return false;
 }
 
-static inline bool check_dispel(t_abstract_combat_creature const& target, std::string* help)
+inline bool check_dispel(t_abstract_combat_creature const& target, std::string* help)
 {
 	for (t_spell spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 	{
@@ -393,7 +393,7 @@ static inline bool check_dispel(t_abstract_combat_creature const& target, std::s
 }
 
 VA(0x005b42f0, 0x24b)
-static inline bool check_bodies(t_abstract_combat_creature const& target, std::string* help)
+inline bool check_bodies(t_abstract_combat_creature const& target, std::string* help)
 {
 	if (target.get_salvageable_bodies() == 0)
 	{
@@ -407,7 +407,7 @@ static inline bool check_bodies(t_abstract_combat_creature const& target, std::s
 }
 
 // Retail bug: the answers for a creature without a wound are the wrong way round, a curse forbids the spell.
-static inline bool check_divine_intervention(t_abstract_combat_creature const& target)
+inline bool check_divine_intervention(t_abstract_combat_creature const& target)
 {
 	if (target.get_number() == 0)
 		return target.get_hero() != 0;
@@ -422,7 +422,7 @@ static inline bool check_divine_intervention(t_abstract_combat_creature const& t
 }
 
 VA(0x005b4540, 0x280)
-static inline bool check_resurrection(t_battlefield& battlefield, t_combat_creature const& target, std::string* help)
+inline bool check_resurrection(t_battlefield& battlefield, t_combat_creature const& target, std::string* help)
 {
 	if (!check_bodies(target, help))
 		return false;
@@ -868,7 +868,7 @@ std::string replace_spell_keywords(std::string const& text, t_combat_creature co
 }
 
 DATA(0x00aa5b88)
-static t_external_string const k_text_cannot_see("cannot_see.spells");
+extern t_external_string const k_text_cannot_see("cannot_see.spells");
 
 static bool can_see(t_combat_creature const& caster, t_spell spell, t_combat_creature const& target, std::string* help)
 {

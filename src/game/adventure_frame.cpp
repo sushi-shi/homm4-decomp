@@ -4396,7 +4396,7 @@ void t_adventure_frame::kingdom_trade()
 
 	for (int i = 0; i < m_map->get_player_count(); i++)
 	{
-		t_player& player = m_map->get_player(i);
+		t_player& player = *m_map->get_players()[i];
 
 		if (is_ally(&m_map->get_local_player(), &player))
 		{
@@ -5723,29 +5723,30 @@ void t_adventure_frame::toggle_players_as_ai(bool enabled)
 {
 	std::vector<t_counted_ptr<t_player> > const& players = m_map->get_players();
 	int                                          i;
+	t_player*                                    player;
 
 	if (enabled)
 	{
 		for (i = 0; i < players.size(); i++)
 		{
-			t_player& player = get_map()->get_player(i);
+			player = &get_map()->get_player(i);
 
-			s_saved_players[i].is_computer = player.is_computer();
-			s_saved_players[i].is_local = player.is_local();
-			s_saved_players[i].network_id = player.get_network_id();
-			player.set_local_flag(true);
-			player.set_computer(true);
+			s_saved_players[i].is_computer = player->is_computer();
+			s_saved_players[i].is_local = player->is_local();
+			s_saved_players[i].network_id = player->get_network_id();
+			player->set_local_flag(true);
+			player->set_computer(true);
 		}
 	}
 	else
 	{
 		for (i = 0; i < players.size(); i++)
 		{
-			t_player& player = get_map()->get_player(i);
+			player = &get_map()->get_player(i);
 
 			t_saved_player& saved = s_saved_players[i];
 
-			player.set_to_player(saved.is_computer, saved.is_local, saved.network_id);
+			player->set_to_player(saved.is_computer, saved.is_local, saved.network_id);
 		}
 	}
 }

@@ -185,7 +185,7 @@ VA(0x00476eb0, 0x54)
 bool t_adv_tree_of_knowledge::write(std::streambuf& stream) const
 {
 	t_single_use_object::write(stream);
-	put<char>(stream, m_cost_type);
+	put<unsigned char>(stream, m_cost_type);
 	return m_unused_flags.write(stream);
 }
 

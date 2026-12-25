@@ -111,7 +111,7 @@ void add_resource_folder(char const* folder)
 			{
 				entry.m_offset = file_dir[0].m_offset;
 				file.pubseekpos(entry.m_offset + file_dir[0].get_length() - 4);
-				entry.m_uncompressed_size = get<int>(file);
+				entry.m_uncompressed_size = get<unsigned long>(file);
 			}
 		}
 		entry.m_file = new t_external_resource(folder, file_struct.name);

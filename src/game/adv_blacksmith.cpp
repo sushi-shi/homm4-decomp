@@ -96,19 +96,19 @@ bool t_adv_blacksmith_base::read(std::streambuf& stream, t_qualified_adv_object_
 	for (i = 0; i < k_potion_count; i++)
 	{
 		if (version < 2)
-			m_potions[i] = get_default_artifact(get<t_artifact_type>(stream));
+			m_potions[i] = get_default_artifact(static_cast<t_artifact_type>(get<unsigned long>(stream)));
 		else if (!m_potions[i].read(stream))
 			return false;
 	}
 	for (i = 0; i < k_item_count; i++)
 	{
 		if (version < 2)
-			m_items[i] = get_default_artifact(get<t_artifact_type>(stream));
+			m_items[i] = get_default_artifact(static_cast<t_artifact_type>(get<unsigned long>(stream)));
 		else if (!m_items[i].read(stream))
 			return false;
 	}
 	if (version < 2)
-		m_weapons[0] = get_default_artifact(get<t_artifact_type>(stream));
+		m_weapons[0] = get_default_artifact(static_cast<t_artifact_type>(get<unsigned long>(stream)));
 	else if (!m_weapons[0].read(stream))
 		return false;
 	return m_visited.read(stream);

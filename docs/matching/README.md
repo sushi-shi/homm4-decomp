@@ -130,6 +130,7 @@ homm4 sema shape abbreviate_number              # every function of a unit, thos
 homm4 sema shape get_grail_spell_bonus          # one function: where it differs, with our source lines
 homm4 sema shape t_owned_ptr::reset             # a member of a template: all its instances. The first time it compiles every unit with one
 homm4 sema shape --helpers adv_shrine           # inline functions that its first user no longer calls, and shorter functions
+homm4 sema first                                # inline functions that a unit of ours uses before their first user of 2002
 ```
 
 Use it when a unit is written, also when all its functions are exact, and for each new class or template in a header. It
@@ -160,6 +161,20 @@ With as many calls on both sides, the command compares each stretch between two 
 ```
   +40e to +5e8, the call of ?push_back@...: 15 bytes more there, 0x1e9 for 0x1da
 ```
+
+**The first user.** The debug map lists an inline function, or an instance of a template, under the first object of the link
+that holds it. So no unit that was linked before that one used it. `homm4 sema first` lists every place where ours does:
+
+```
+equal                 char get(streambuf &)
+    first in combat_header_table; ours in army: t_army::read(streambuf &, int)
+```
+
+`t_army::read` has the size and the calls of the debug build, and yet it cannot read a `char`: army is linked long before
+combat_header_table. The type is another one, `signed char` here. The same argument finds `get()` where the original had
+`operator->`, a helper of a later version, and a container of another type. It excludes and does not say what stood there. For
+that, look at Complete's code and at the functions the unit did use. Where the caller is not `equal`, or not in the debug map,
+Complete may really have a new statement there.
 
 The debug map also names the asserts of inline functions: the text of each stands in it as a string (`??_C@_...`), next to the
 path of its header. An `assert` of a `.cpp` file has only its size.

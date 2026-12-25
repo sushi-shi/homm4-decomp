@@ -256,8 +256,8 @@ bool t_school_of_magic::write(std::streambuf& stream) const
 	put<int>(stream, t_single_use_object::get_version());
 	if (!t_single_use_object::write(stream))
 		return false;
-	put<char>(stream, m_first_skill);
-	put<char>(stream, m_second_skill);
+	put<unsigned char>(stream, m_first_skill);
+	put<unsigned char>(stream, m_second_skill);
 	return m_visited_players.write(stream);
 }
 

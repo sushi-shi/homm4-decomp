@@ -44,6 +44,7 @@ Beside it, and only when `homm4 sema shape` asks for it:
  units.toml ---------------------- cc --debug --> debug/UNIT.obj
                                                       |
  symbols/shapes.tsv  symbols/units.tsv ----------> sema shape ----> text
+                                                      +----------> sema first ----> build/sema/first-users.tsv
 ```
 
 The order of the functions is compared without a link, by `homm4 order`:

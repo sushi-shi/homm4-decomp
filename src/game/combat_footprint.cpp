@@ -18,12 +18,12 @@ t_combat_footprint::t_combat_footprint()
 VA(0x005fc770, 0x115)
 t_combat_footprint::t_combat_footprint(int size)
 {
-	int                                  row;
-	int                                  column;
-	int                                  maximum;
-	int                                  x;
-	int                                  y;
-	std::vector<unsigned char>::iterator cell;
+	int                         row;
+	int                         column;
+	int                         maximum;
+	int                         x;
+	int                         y;
+	std::vector<bool>::iterator cell;
 
 	m_size = size;
 	m_cells.resize(size * size);
@@ -49,10 +49,10 @@ t_combat_footprint::t_combat_footprint(int size)
 VA(0x005fc890, 0x12d)
 t_combat_footprint::t_combat_footprint(t_combat_footprint const& left, t_combat_footprint const& right)
 {
-	int                                  left_size = left.get_size();
-	int                                  right_size = right.get_size();
-	t_map_point_2d                       position;
-	std::vector<unsigned char>::iterator cell;
+	int                         left_size = left.get_size();
+	int                         right_size = right.get_size();
+	t_map_point_2d              position;
+	std::vector<bool>::iterator cell;
 
 	m_size = left_size + right_size - 1;
 	m_cells.resize(m_size * m_size);
@@ -106,7 +106,7 @@ bool t_combat_footprint::overlaps(t_map_point_2d const& position, t_combat_footp
 		rect.bottom_right.row = size;
 	for (point.row = rect.top(); point.row < rect.bottom(); point.row++)
 	{
-		bool const* cells = reinterpret_cast<bool const*>(m_cells.begin()) + point.row * m_size;
+		bool const* cells = m_cells.begin() + point.row * m_size;
 
 		assert(point.row + position.row >= 0);
 		assert(point.row + position.row < other_size);

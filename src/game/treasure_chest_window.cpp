@@ -7,7 +7,6 @@
 #include "bitmap_layer_window.h"
 #include "button_cache.h"
 #include "external_string.h"
-#include "font.h"
 #include "format_string.h"
 #include "interface_help.h"
 #include "material.h"

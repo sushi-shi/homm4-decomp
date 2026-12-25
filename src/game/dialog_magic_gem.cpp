@@ -5,7 +5,6 @@
 #include "adv_magic_gem.h"
 #include "adventure_frame.h"
 #include "basic_dialog.h"
-#include "bitmap_group_cache.h"
 #include "bitmap_group_window.h"
 #include "bitmap_layer_window.h"
 #include "button_cache.h"

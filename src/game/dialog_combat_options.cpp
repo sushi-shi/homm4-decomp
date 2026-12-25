@@ -5,7 +5,6 @@
 #include "adventure_frame.h"
 #include "basic_dialog.h"
 #include "bitmap_group_cache.h"
-#include "bitmap_layer_window.h"
 #include "button.h"
 #include "button_cache.h"
 #include "combat_window.h"

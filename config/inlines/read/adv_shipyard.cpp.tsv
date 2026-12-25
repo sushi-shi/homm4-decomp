@@ -8,7 +8,7 @@ t_adv_shipyard::build_ship(t_town_type)	9b279ebf9eaf	compiled with *get_owner() 
 t_adv_shipyard::find_new_ship_position(t_adv_map_point &) const	2ae3c71414bf	equal to 2002
 t_adv_shipyard::left_double_click(const t_mouse_event &, t_adventure_frame *)	ccff2db29836	compiled without can_act, with two tests in one condition (the current player against the local one and against get_owner_number()) and get_owner()->get_alignment(): equal
 t_adv_shipyard::on_removed()	0801dae47c4f	equal to 2002
-t_adv_shipyard::pathing_destination_query(const t_adventure_path_point &, t_adventure_path_finder &) const	0e68c9e49000	the two halves are nested, if and else if (four small differences gone, exact with both). Left: 28 bytes without a call and an unread inline getter of the map behind get_map() (7), +35 not explained; nothing of it is in the code of 1.0 or Complete; before: 2002 has one call more behind the count of the heroes (+28); not found
+t_adv_shipyard::pathing_destination_query(const t_adventure_path_point &, t_adventure_path_finder &) const	83dd7f2a25cf	equal to 2002: the tile of the point is taken and not read, as in the town; before: the two halves are nested, if and else if (four small differences gone, exact with both). Left: 28 bytes without a call and an unread inline getter of the map behind get_map() (7), +35 not explained; nothing of it is in the code of 1.0 or Complete; before: 2002 has one call more behind the count of the heroes (+28); not found
 t_adv_shipyard::preplacement(t_adventure_map &, int)	ad250179dd97	equal to 2002
 t_adv_shipyard::read_from_map(std::streambuf &, t_progress_handler *)	24bb44d51085	equal to 2002
 t_adv_shipyard::read_postplacement(t_adventure_map &)	a9cd6ffe35ee	equal to 2002

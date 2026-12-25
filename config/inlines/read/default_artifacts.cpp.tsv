@@ -95,4 +95,4 @@ get_terrain(t_terrain_type)	d27aeb866402	read beside 2002, nothing lost
 get_tiger_armor()	5f788eba0a6d	read beside 2002, nothing lost
 get_tiger_helm()	8f77e4c45ec5	read beside 2002, nothing lost
 get_weapon(bool, bool, int)	0b5c7dba38a2	read beside 2002, nothing lost
-read_from_map(std::streambuf &, t_artifact &)	4fdf9477464e	+2 in front of get_default_artifact, one more jmp; not explained, every other distance is equal
+read_from_map(std::streambuf &, t_artifact &)	00cf247f115a	equal to 2002: the block of the two spell artifacts ends with a return of its own (the jump of two bytes); before: +2 in front of get_default_artifact, one more jmp; not explained, every other distance is equal

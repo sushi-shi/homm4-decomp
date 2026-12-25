@@ -3,7 +3,6 @@
 #include "adjusted_animation_cache.h"
 
 #include "bitmap_layer.h"
-#include "format_string.h"
 #include "profile.h"
 #include "va.h"
 

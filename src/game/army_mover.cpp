@@ -433,11 +433,17 @@ void t_army_mover::finish_path()
 		m_army->get_map()->record_look_trigger_event(m_army, m_trigger_point.direction);
 		m_army->turn_to(m_trigger_point.direction);
 		if (m_army->get_position() != m_trigger_point)
+		{
+			assert(m_army->get_position() == m_trigger_point.previous);
 			expend_movement(m_trigger_point.move_cost);
+		}
 		paint_windows();
 		if (m_has_trigger)
 		{
 #line 531
+			// Evidence: 2002 tests a bool of the first 0x80 bytes here; that it is this one is our reading.
+			assert(!m_leaves_boat);
+
 			PROFILE_BLOCK("Activate trigger");
 
 			trigger_event();
@@ -445,6 +451,8 @@ void t_army_mover::finish_path()
 		}
 		else
 		{
+			assert(m_army->is_boat());
+			assert(m_leaves_boat);
 			m_army->leave_boat(m_trigger_point);
 			trigger_event();
 		}

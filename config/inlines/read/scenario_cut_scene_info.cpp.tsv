@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
--::read_id(std::streambuf &, t_id, t_id &)	b850123ce8fd	-8 in front of the loop's return: 2002 has no true in the for (9 bytes), and one byte more that is not found
+-::read_id(std::streambuf &, t_id, t_id &)	b850123ce8fd	compiled without the end of the search as Complete has it (2002: for (;;), and an unknown keyword gives t_id(0) instead of none): equal
 -::read_image_id(std::streambuf &, t_scenario_cut_scene_image_id &)	8ffd035d2b3b	read beside 2002, nothing lost
 -::read_voice_over_id(std::streambuf &, t_scenario_cut_scene_voice_over_id &)	6a6f823e8357	read beside 2002, nothing lost
 t_scenario_cut_scene_info::read(std::streambuf &)	90cd5053be2b	read beside 2002, nothing lost

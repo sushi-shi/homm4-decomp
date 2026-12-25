@@ -8,6 +8,7 @@
 #include "bitmap_layer.h"
 #include "creature_traits.h"
 #include "creature_type.h"
+#include "elements_of.h"
 #include "footprint.h"
 #include "map_rect_2d.h"
 #include "screen_rect.h"
@@ -132,10 +133,10 @@ t_image_buffer const& t_adv_object_list_image::get_bitmap()
 		if (town != 0)
 		{
 			m_buildings = town->get_buildings();
-			draw_bar("misc", "misc", town, k_misc_buildings, sizeof(k_misc_buildings) / sizeof(k_misc_buildings[0]), 100);
-			draw_bar("magic", "magic", town, k_magic_buildings, sizeof(k_magic_buildings) / sizeof(k_magic_buildings[0]), 100);
+			draw_bar("misc", "misc", town, k_misc_buildings, ELEMENTS_OF(k_misc_buildings), 100);
+			draw_bar("magic", "magic", town, k_magic_buildings, ELEMENTS_OF(k_magic_buildings), 100);
 			draw_bar("creatures", "creatures", town, k_creature_buildings,
-			         sizeof(k_creature_buildings) / sizeof(k_creature_buildings[0]), 6);
+			         ELEMENTS_OF(k_creature_buildings), 6);
 		}
 	}
 	return m_bitmap;

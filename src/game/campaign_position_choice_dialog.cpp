@@ -5,7 +5,6 @@
 #include <list>
 
 #include "basic_dialog.h"
-#include "bitmap_group_cache.h"
 #include "create_creature_button.h"
 #include "creature_select_window.h"
 #include "default_heroes.h"

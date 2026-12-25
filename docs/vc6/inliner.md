@@ -132,7 +132,7 @@ Three signs name such a block when nothing calls for it in the code. `t_adventur
   tuples, not sixty.
 - **The original has more lines.** `PROFILE_BLOCK` keeps the line numbers of Complete's own source (the `#line` above it). Between the marks of `do_turn` and
   `start_turn` lie 71 lines, in our text 52; over the next 623 lines the two differ by one.
-- **The debug build of 2002 has calls there that the release lacks**, four behind the first `m_log.flush()` and one behind the second.
+- **The debug build has calls there that the release lacks**, four behind the first `m_log.flush()` and one behind the second.
 
 The exception table then says what is in the block: here no state without an action, so no object with a destructor. A trial with
 four and one calls of a member function under `if (false)` is exact with both compilers. What the calls are is not known.

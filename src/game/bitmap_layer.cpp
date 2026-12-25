@@ -431,7 +431,7 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 	rect = dest_rect - dest_offset - layer_rect.top_left();
 
 	int                 height = dest_rect.height();
-	int                 pitch = dest.get_pitch();
+	int                 pitch = dest.get_pitch(); // Dead in retail (never read)
 	unsigned short*     dest_row = dest.advance_line(dest.get_data_ptr(), dest_rect.top) + dest_rect.left;
 	t_bitmap_row const* row = rows + rect.top;
 
@@ -477,7 +477,7 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 	rect = dest_rect - dest_offset - layer_rect.top_left();
 
 	int                 height = dest_rect.height();
-	int                 pitch = dest.get_pitch();
+	int                 pitch = dest.get_pitch(); // Dead in retail (never read)
 	unsigned short*     dest_row = dest.advance_line(dest.get_data_ptr(), dest_rect.top) + dest_rect.left;
 	t_bitmap_row const* row = rows + rect.top;
 
@@ -598,7 +598,7 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 	rect = dest_rect - dest_offset - layer_rect.top_left();
 
 	int                 height = dest_rect.height();
-	int                 pitch = dest.get_pitch();
+	int                 pitch = dest.get_pitch(); // Dead in retail (never read)
 	unsigned short*     dest_row = dest.advance_line(dest.get_data_ptr(), dest_rect.top) + dest_rect.left;
 	t_bitmap_row const* row = rows + rect.top;
 
@@ -647,7 +647,7 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 	rect = dest_rect - dest_offset - layer_rect.top_left();
 
 	int                 height = dest_rect.height();
-	int                 pitch = dest.get_pitch();
+	int                 pitch = dest.get_pitch(); // Dead in retail (never read)
 	unsigned short*     dest_row = dest.advance_line(dest.get_data_ptr(), dest_rect.top) + dest_rect.left;
 	t_bitmap_row const* row = rows + rect.top;
 
@@ -1013,7 +1013,7 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 	rect = dest_rect - dest_offset - layer_rect.top_left();
 
 	int                 height = dest_rect.height();
-	int                 pitch = dest.get_pitch();
+	int                 pitch = dest.get_pitch(); // Dead in retail (never read)
 	unsigned short*     dest_row = dest.advance_line(dest.get_data_ptr(), dest_rect.top) + dest_rect.left;
 	t_bitmap_row const* row = rows + rect.top;
 
@@ -1058,7 +1058,7 @@ static void draw_transparent(t_screen_rect rect, t_abstract_bitmap<unsigned shor
 	rect = dest_rect - dest_offset - layer_rect.top_left();
 
 	int                 height = dest_rect.height();
-	int                 pitch = dest.get_pitch();
+	int                 pitch = dest.get_pitch(); // Dead in retail (never read)
 	unsigned short*     dest_row = dest.advance_line(dest.get_data_ptr(), dest_rect.top) + dest_rect.left;
 	t_bitmap_row const* row = rows + rect.top;
 
@@ -1110,7 +1110,7 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 	rect = dest_rect - dest_offset - layer_rect.top_left();
 
 	int                 height = dest_rect.height();
-	int                 pitch = dest.get_pitch();
+	int                 pitch = dest.get_pitch(); // Dead in retail (never read)
 	unsigned short*     dest_row = dest.advance_line(dest.get_data_ptr(), dest_rect.top) + dest_rect.left;
 	t_bitmap_row const* row = rows + rect.top;
 
@@ -1322,7 +1322,7 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 	rect = dest_rect - dest_offset - layer_rect.top_left();
 
 	int                 height = dest_rect.height();
-	int                 pitch = dest.get_pitch();
+	int                 pitch = dest.get_pitch(); // Dead in retail (never read)
 	unsigned short*     dest_row = dest.advance_line(dest.get_data_ptr(), dest_rect.top) + dest_rect.left;
 	t_bitmap_row const* row = rows + rect.top;
 
@@ -1370,7 +1370,7 @@ static void draw_transparent(t_screen_rect rect, t_abstract_bitmap<unsigned shor
 	rect = dest_rect - dest_offset - layer_rect.top_left();
 
 	int                 height = dest_rect.height();
-	int                 pitch = dest.get_pitch();
+	int                 pitch = dest.get_pitch(); // Dead in retail (never read)
 	unsigned short*     dest_row = dest.advance_line(dest.get_data_ptr(), dest_rect.top) + dest_rect.left;
 	t_bitmap_row const* row = rows + rect.top;
 
@@ -1422,7 +1422,7 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 	rect = dest_rect - dest_offset - layer_rect.top_left();
 
 	int                 height = dest_rect.height();
-	int                 pitch = dest.get_pitch();
+	int                 pitch = dest.get_pitch(); // Dead in retail (never read)
 	unsigned short*     dest_row = dest.advance_line(dest.get_data_ptr(), dest_rect.top) + dest_rect.left;
 	t_bitmap_row const* row = rows + rect.top;
 
@@ -1873,7 +1873,7 @@ void draw_layer(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_s
 	rect = dest_rect - dest_offset - layer_rect.top_left();
 
 	int                 height = dest_rect.height();
-	int                 pitch = dest.get_pitch();
+	int                 pitch = dest.get_pitch(); // Dead in retail (never read)
 	unsigned short*     dest_row = dest.advance_line(dest.get_data_ptr(), dest_rect.top) + dest_rect.left;
 	t_bitmap_row const* row = rows + rect.top;
 

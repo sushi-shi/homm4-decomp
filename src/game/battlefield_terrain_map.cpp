@@ -392,10 +392,10 @@ void t_battlefield_terrain_map::set_river_height()
 VA(0x005863e0, 0x1aa)
 bool t_battlefield_terrain_map::read(std::streambuf& stream)
 {
-	// The last two are not used. Evidence: the build of October 2002 constructs three points here and in write, as set_river_height does.
+	// Evidence: the build of October 2002 constructs three points here and in write, as set_river_height does.
 	t_map_point_2d point;
-	t_map_point_2d corner;
-	t_map_point_2d offset;
+	t_map_point_2d corner; // Dead in retail (never used)
+	t_map_point_2d offset; // Dead in retail (never used)
 	int            size = get_size();
 	int            version = get<short>(stream);
 	int            tile_version = get<short>(stream);
@@ -439,8 +439,8 @@ VA(0x00586590, 0x1af)
 bool t_battlefield_terrain_map::write(std::streambuf& stream) const
 {
 	t_map_point_2d point;
-	t_map_point_2d corner; // not used, as in read
-	t_map_point_2d offset;
+	t_map_point_2d corner; // Dead in retail (never used)
+	t_map_point_2d offset; // Dead in retail (never used)
 	int            size = get_size();
 	int            count;
 

@@ -2,7 +2,6 @@
 
 #include "script_conditional_action.h"
 
-#include "adventure_map.h"
 #include "script_context.h"
 #include "va.h"
 

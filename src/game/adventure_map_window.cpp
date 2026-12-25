@@ -68,6 +68,7 @@ t_adventure_map_window::t_adventure_map_window(t_screen_rect const& rect, t_adve
 	m_spell_cursor = new t_mouse_window(t_screen_point(0, 0));
 	m_spell_cursor->set_visible(false);
 	m_spell_cursor->set_hot_spot(cursor_rect.size() / 2);
+	// the parent keeps it
 	t_window* window = new t_animated_window(m_spell_animation, t_screen_point(0, 0), 100, m_spell_cursor);
 	init(rect);
 	t_map_renderer::move_view(t_screen_point(0, 0), t_screen_point(get_width(), get_height()));
@@ -494,7 +495,7 @@ bool t_adventure_map_window::get_path_point(t_screen_point const& point, t_adven
 
 	map_point.level = get_view_level();
 	map_point.on_bridge = false;
-	if (!army->is_boat() && get_bridge_point(point, map_point) || tile_hit_test(point, map_point))
+	if ((!army->is_boat() && get_bridge_point(point, map_point)) || tile_hit_test(point, map_point))
 	{
 		if (get_path_point(map_point, result))
 			return true;

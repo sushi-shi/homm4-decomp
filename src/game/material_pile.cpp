@@ -85,7 +85,7 @@ VA(0x007912b0, 0x214)
 t_material_pile::t_material_pile(t_stationary_adventure_object const& object)
 	: t_stationary_adventure_object(object)
 {
-	t_adv_object_model const& model = get_model();
+	t_adv_object_model const& model = get_model(); // Dead in retail (never read)
 
 	m_contents.material = t_material(get_major_subtype());
 	m_contents.amount = pick_material_amount(m_contents.material);

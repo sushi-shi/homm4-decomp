@@ -173,25 +173,19 @@ def bodies(comparison: normalize.Comparison) -> list[Body]:
     return result
 
 
-def in_place(found: list[Body]) -> set[int]:
-    """The addresses that stay: a rising sequence with as many ordinary functions as possible, then as many others."""
+def in_place(found: list[Body]) -> dict[int, Body]:
+    """The addresses that stay, with our function that stands there: a rising sequence with as many ordinary functions as
+    possible, then as many others. LINK kept one of several functions of the same bytes and its name does not say which, so
+    each of the copies may be the one."""
     best: list[tuple[int, int]] = []            # weight, index of the one before
     for at, body in enumerate(found):
         before = max(((best[i][0], i) for i in range(at) if found[i].rva < body.rva), default=(0, -1))
-        best.append((before[0] + (1000 if body.kind == "ordinary" else 1), before[1]))
-    kept, at = set(), max(range(len(best)), key=lambda i: best[i][0], default=-1)
+        best.append((before[0] + (1_000_000 if body.kind == "ordinary" else 1000) - body.folded, before[1]))
+    kept, at = {}, max(range(len(best)), key=lambda i: best[i][0], default=-1)
     while at >= 0:
-        kept.add(found[at].rva)
+        kept[found[at].rva] = found[at]
         at = best[at][1]
     return kept
-
-
-def copy_in_place(rva: int, ours: list[Body], kept: set[int]) -> bool:
-    """LINK kept one of several functions of the same bytes. Whether any of them stands between the neighbours that stay."""
-    at = {body.rva: place for place, body in enumerate(ours) if body.rva in kept and not body.folded}
-    low = max((at[other] for other in kept if other < rva), default=-1)
-    high = min((at[other] for other in kept if other > rva), default=len(ours))
-    return any(body.rva == rva and body.folded and low < place < high for place, body in enumerate(ours))
 
 
 def moved(unit: str, comparison: normalize.Comparison, ours: list[Body]) -> list[Finding]:
@@ -199,7 +193,7 @@ def moved(unit: str, comparison: normalize.Comparison, ours: list[Body]) -> list
     there, theirs = retail(), sorted(comparison.theirs)
     placed = [body for body in ours if body.rva in comparison.theirs and not body.folded]
     rank = {rva: at for at, rva in enumerate(sorted(body.rva for body in placed))}
-    kept, found = in_place(placed), []
+    kept, found = in_place([body for body in ours if body.rva in comparison.theirs]), []
 
     def title(rva: int | None) -> str:
         return "nothing" if rva is None else f"{rva + there.image.base:#x} {comparison.title(rva)}"
@@ -213,14 +207,11 @@ def moved(unit: str, comparison: normalize.Comparison, ours: list[Body]) -> list
         text = f"there behind {title(theirs[theirs.index(body.rva) - 1])}, here behind {title(before)}"
         if not thunk and body.kind != "ordinary" and (user is None) != (ours_user is None) or not thunk and ours_user and ours_user.rva != user:
             known = ours_user is not None and ours_user.rva in rank
-            if user is None and known and body.rva not in there.in_data():
+            if user is None and known and kept.get(ours_user.rva, ours_user) is ours_user and body.rva not in there.in_data():
                 cause, text = "no user there", f"here {title(ours_user.rva)} is in front of it and needs it"
             elif body.rva not in kept and body.kind != "ordinary":
                 cause, text = "first user", f"there {title(user)}, here " + (
                     title(ours_user.rva) if known else f"{ours_user.name}, which the executable lacks" if ours_user else "nothing")
-        if body.rva not in kept and copy_in_place(body.rva, ours, kept):
-            before = body.rva
-            continue
         if body.rva not in kept or cause == "no user there":
             place = (cause, rank[body.rva])
             if last is not None and place == (last[0], last[1] + 1) and before == found[-1].rva:

@@ -3277,6 +3277,7 @@ rva	name	reason
 0x434da0	??1?$t_script_action_factory@$0N@@@QAE@XZ	equal bodies and references; the copy that was kept stands in script_set_player_message
 0x434da0	??1?$t_script_action_factory@$0O@@@QAE@XZ	equal bodies and references; the copy that was kept stands in script_set_player_message
 0x434da0	??1?$t_script_action_factory@$0P@@@QAE@XZ	equal bodies and references; the copy that was kept stands in script_set_player_message
+0x4359e0	?write@?$t_script_set_variable@Vt_abstract_script_numeric_expression@@@@UBE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	equal bodies and references; the copy that was kept stands behind read_from_map() of the numeric variable, so it is this one
 0x436850	??1t_file_name_body@?%C:\Work\game\campaign_file_ref.cpp290208003@@UAE@XZ	equal bodies and references; the copy that was kept stands in script_specific_hero_boolean_expression
 0x436d40	?select_army_by_target@@YAPAVt_creature_array@@W4t_script_army_target@@PAV1@11@Z	the overload without const; it has the same body once the compiler has copied the other one into it
 0x4380e0	??1t_idle_processor_no_delay@@UAE@XZ	the linker took the copy of an earlier unit, army_mover, which only jumps to ~t_idle_processor; an equal one was kept in scroll_menu

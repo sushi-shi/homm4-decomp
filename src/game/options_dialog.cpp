@@ -3,7 +3,6 @@
 #include "options_dialog.h"
 
 #include "bitmap_group_cache.h"
-#include "bitmap_layer_window.h"
 #include "button.h"
 #include "configuration.h"
 #include "external_string.h"

@@ -1,0 +1,7 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_campaign_selection_dialog::get_campaign_id() const	4196c3adbec2	names1	equal to 2002
+t_campaign_selection_dialog::get_difficulty() const	f59952e3d6f7	names1	equal to 2002
+t_campaign_selection_dialog::get_file_header_ptr() const	09fe2d9da32b	names1	equal to 2002
+t_campaign_selection_dialog::get_player_setups() const	d36ae142c927	names1	Complete's own, not in 2002; read, nothing written out
+t_campaign_selection_dialog::guards_can_move() const	361b84b870bf	names1	equal to 2002

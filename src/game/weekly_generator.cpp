@@ -246,7 +246,7 @@ void t_random_weekly_generator::place(t_adventure_map& map, t_adv_map_point cons
 	generator->place(map, point);
 }
 
-// Folded with t_weekly_generator::read_from_map.
+// Evidence: folded with t_weekly_generator::read_from_map.
 bool t_random_weekly_generator::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 {
 	int version = get<unsigned short>(stream);

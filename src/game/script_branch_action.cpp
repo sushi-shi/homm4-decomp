@@ -12,7 +12,7 @@ namespace
 	class t_branch_execution_context : public t_script_action_execution_context
 	{
 	public:
-		VA(0x008232F0, 0x44)
+		VA(0x008232f0, 0x44)
 		t_branch_execution_context(bool branch, t_counted_ptr<t_script_action_execution_context> subaction_context)
 			: m_branch(branch), m_subaction_context(subaction_context)
 		{
@@ -22,7 +22,7 @@ namespace
 		{
 			return m_branch;
 		}
-		VA(0x008231B0, 0x1d)
+		VA(0x008231b0, 0x1d)
 		t_counted_ptr<t_script_action_execution_context> get_subaction_context() const
 		{
 			return m_subaction_context;
@@ -34,7 +34,7 @@ namespace
 	};
 }
 
-VA(0x00822E90, 0x10d)
+VA(0x00822e90, 0x10d)
 bool t_script_branch_action::read_from_map(std::streambuf& stream, int version)
 {
 	m_true_subaction_ptr = reconstruct_from_map(stream, version);
@@ -44,7 +44,7 @@ bool t_script_branch_action::read_from_map(std::streambuf& stream, int version)
 	return m_false_subaction_ptr.get() != 0;
 }
 
-VA(0x00822FA0, 0x10d)
+VA(0x00822fa0, 0x10d)
 bool t_script_branch_action::read(std::streambuf& stream, int version)
 {
 	m_true_subaction_ptr = reconstruct(stream, version);
@@ -54,7 +54,7 @@ bool t_script_branch_action::read(std::streambuf& stream, int version)
 	return m_false_subaction_ptr.get() != 0;
 }
 
-VA(0x008230B0, 0x37)
+VA(0x008230b0, 0x37)
 bool t_script_branch_action::write(std::streambuf& stream) const
 {
 	if (!t_abstract_script_action::write(stream))
@@ -64,7 +64,7 @@ bool t_script_branch_action::write(std::streambuf& stream) const
 	return m_false_subaction_ptr->write(stream);
 }
 
-VA(0x008230F0, 0xbd)
+VA(0x008230f0, 0xbd)
 void t_script_branch_action::add_icons(t_basic_dialog*                                  dialog,
                                        t_counted_ptr<t_script_action_execution_context> execution) const
 {
@@ -81,7 +81,7 @@ void t_script_branch_action::add_icons(t_basic_dialog*                          
 
 // Evidence: the debug build of 2002 has the execute functions in the derived classes, and they call get_true_subaction() and
 // get_false_subaction(). With these calls add_icons and finish_execute, which came later, would not be exact.
-VA(0x008231D0, 0x114)
+VA(0x008231d0, 0x114)
 void t_script_branch_action::execute(t_script_context_hero const&                      context,
                                      t_counted_ptr<t_script_action_execution_context>& execution) const
 {
@@ -99,7 +99,7 @@ void t_script_branch_action::execute(t_script_context_hero const&               
 	execution = new t_branch_execution_context(branch, subaction_context);
 }
 
-VA(0x008233C0, 0x114)
+VA(0x008233c0, 0x114)
 void t_script_branch_action::execute(t_script_context_town const&                      context,
                                      t_counted_ptr<t_script_action_execution_context>& execution) const
 {
@@ -117,7 +117,7 @@ void t_script_branch_action::execute(t_script_context_town const&               
 	execution = new t_branch_execution_context(branch, subaction_context);
 }
 
-VA(0x008234E0, 0x113)
+VA(0x008234e0, 0x113)
 void t_script_branch_action::execute(t_script_context_object const&                    context,
                                      t_counted_ptr<t_script_action_execution_context>& execution) const
 {

@@ -55,8 +55,6 @@
 #include <memory.h>
 #include <vector>
 
-extern t_external_string const k_text_hero_level;
-
 namespace
 {
 	// Dead in retail (never read).

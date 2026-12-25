@@ -107,7 +107,7 @@ void t_dialog_file::create_buttons(t_window* parent, t_screen_point offset)
 		t_bitmap_layer const& layer = (*m_bitmaps)[i];
 
 		name = layer.get_name();
-		if (_strnicmp(name.c_str(), "line", 4) != 0)
+		if (strnicmp(name.c_str(), "line", 4) != 0)
 			continue;
 
 		t_file_button file_button;
@@ -270,7 +270,7 @@ inline bool operator<(t_file_dialog_data const& left, t_file_dialog_data const& 
 	if (left.is_directory != right.is_directory)
 		return left.is_directory;
 	if (left.is_directory)
-		return _strcmpi(left.name.c_str(), right.name.c_str()) < 0;
+		return stricmp(left.name.c_str(), right.name.c_str()) < 0;
 	return left.time > right.time;
 }
 
@@ -306,7 +306,7 @@ void t_dialog_file::read_directory(std::string const& path)
 
 			char* extension = strrchr(find_data.name, '.');
 
-			if (extension == 0 || _strcmpi(extension, ".h4s") != 0)
+			if (extension == 0 || stricmp(extension, ".h4s") != 0)
 				continue;
 			if (file.open(find_data.name, std::ios_base::in | std::ios_base::binary) == 0)
 				continue;

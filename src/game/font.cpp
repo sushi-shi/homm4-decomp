@@ -78,7 +78,9 @@ bool t_font_bitmap::read(std::streambuf& stream, int version)
 	if (version == 0)
 	{
 		// The old fonts have only three colors.
-		for (unsigned char* ptr = m_data.begin(); ptr != m_data.end(); ptr++)
+		unsigned char* ptr = m_data.begin();
+
+		while (ptr != m_data.end())
 		{
 			switch (*ptr)
 			{
@@ -89,6 +91,7 @@ bool t_font_bitmap::read(std::streambuf& stream, int version)
 				*ptr = 0xf0;
 				break;
 			}
+			ptr++;
 		}
 	}
 	return true;
@@ -385,6 +388,8 @@ VA(0x0071c5e0, 0xf2)
 int t_font::wrap_text(t_string_vector& result, char const* text, int width, int max_width) const
 {
 	int longest = longest_word_length(text);
+
+	assert(width > 0); // the build of 2002 has an assertion here; its condition is ours
 
 	if (max_width < 0)
 		max_width = 0;

@@ -125,9 +125,12 @@ bool t_single_use_object::visited() const
 
 	if (army == 0)
 		return false;
+
+	t_creature_array& creatures = army->get_creatures();
+
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
-		t_hero* hero = (*army)[i].get_hero();
+		t_hero* hero = creatures[i].get_hero();
 
 		if (hero == 0)
 			continue;

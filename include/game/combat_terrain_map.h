@@ -1,6 +1,6 @@
 // What a creature of a certain size would stand on, for every cell of the battlefield.
 //
-// Evidence: the constructor 0x006252D0 and t_terrain_bit_cost_array::compute (0x006257A0) give the layouts; the names of the
+// Evidence: the constructor 0x006252d0 and t_terrain_bit_cost_array::compute (0x006257a0) give the layouts; the names of the
 // classes and functions are those of the debug build, the names of the bits are ours.
 #ifndef COMBAT_TERRAIN_MAP_H
 #define COMBAT_TERRAIN_MAP_H

@@ -21,6 +21,11 @@ class t_abstract_adventure_tile : public t_abstract_tile
 {
 public:
 	bool is_land() const;
+	// Evidence: the name is ours. In 2002 only the map had the function; its callers in the game have one more copied call.
+	bool is_ocean() const
+	{
+		return !is_land();
+	}
 	int  get_intersecting_object_count() const
 	{
 		return m_intersecting_object_ids->size();

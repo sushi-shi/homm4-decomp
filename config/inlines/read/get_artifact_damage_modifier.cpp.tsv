@@ -1,0 +1,75 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+-::t_ability_presence_visitor::t_ability_presence_visitor(t_creature_ability)	52ec35c1d747	names1	2002 has no body for it (expanded or never needed there); read, trivial
+-::t_ability_presence_visitor::visit_ability(t_artifact_prop::t_give_ability &)	165c67eeee89	names1	equal to 2002
+-::t_artifact_armor_visitor::t_artifact_armor_visitor(bool, t_artifact_target)	409d5882b37b	names1	equal to 2002
+-::t_artifact_armor_visitor::visit_combat(t_artifact_prop::t_combat &)	a868a5e5549a	names1	equal to 2002
+-::t_artifact_weapon_visitor::get_modifier() const	0eb750bcdf9b	names1	equal to 2002
+-::t_artifact_weapon_visitor::t_artifact_weapon_visitor(bool)	ad4dcb0d5a91	names1	equal to 2002
+-::t_artifact_weapon_visitor::visit_combat(t_artifact_prop::t_combat &)	47e6d633397e	names1	equal to 2002
+-::t_discount_visitor::get_result() const	35b05a6519d2	names1	equal to 2002
+-::t_discount_visitor::t_discount_visitor()	f3a73c04fa81	names1	2002 has no body for it (expanded or never needed there); read, trivial
+-::t_discount_visitor::visit(t_artifact_effect &)	50eaccc234f6	names1	equal to 2002
+-::t_effect_presence_visitor::t_effect_presence_visitor(t_artifact_effect_type)	be70efd03688	names1	2002 has no body for it (expanded or never needed there); read, trivial
+-::t_effect_presence_visitor::visit(t_artifact_effect &)	a25daf8f7bb0	names1	equal to 2002
+-::t_income_visitor::t_income_visitor(t_material_array &)	2e524aedece7	names1	equal to 2002
+-::t_income_visitor::visit_income(t_artifact_prop::t_income &)	a1f344c78682	names1	equal to 2002
+-::t_magic_weapon_visitor::get_damage(std::vector<int> &)	fbafb0810b7b	names1	equal to 2002
+-::t_magic_weapon_visitor::t_magic_weapon_visitor(int, bool)	b902d08eff0b	names1	equal to 2002
+-::t_magic_weapon_visitor::visit_damage(t_artifact_prop::t_damage_bonus_base &)	ad32a1388ff4	names1	equal to 2002
+-::t_movement_visitor::get_modifier() const	4bbb590a8952	names1	equal to 2002
+-::t_movement_visitor::t_movement_visitor(bool)	48cadc79fa42	names1	equal to 2002
+-::t_movement_visitor::visit_movement(t_artifact_prop::t_movement &)	109414b8a477	names1	equal to 2002
+-::t_parchment_visitor::get_message() const	20ac7c1eb91b	names1	equal to 2002
+-::t_parchment_visitor::t_parchment_visitor(t_hero &)	0534d17f267a	names1	equal to 2002
+-::t_parchment_visitor::used() const	5c476ddae100	names1	equal to 2002
+-::t_parchment_visitor::visit_spell(t_artifact_prop::t_single_spell &)	c26dad3de069	names1	equal to 2002
+-::t_resistance_visitor::get_modifier() const	2297538b0062	names1	equal to 2002
+-::t_resistance_visitor::t_resistance_visitor()	c80605a0ab80	names1	equal to 2002
+-::t_resistance_visitor::visit(t_artifact_effect &)	fcca8170e6f5	names1	equal to 2002
+-::t_scroll_visitor::t_scroll_visitor(t_hero &)	325c93e40bc2	names1	equal to 2002
+-::t_scroll_visitor::visit_spell(t_artifact_prop::t_single_spell &)	4fb8621c3ba1	names1	equal to 2002
+-::t_scroll_visitor::visit_spell_list(t_artifact_prop::t_spell_list_effect &)	c947cd99604d	names1	equal to 2002
+-::t_skill_power_visitor::get_modifier() const	2838f6917d7c	names1	equal to 2002
+-::t_skill_power_visitor::t_skill_power_visitor(t_skill_type)	7f437170707d	names1	equal to 2002
+-::t_skill_power_visitor::visit_skill(t_artifact_prop::t_skill_effect &)	8a68a46e3ba8	names1	equal to 2002
+-::t_spell_cost_visitor::get_modifier() const	86ba1ebebc05	names1	equal to 2002
+-::t_spell_cost_visitor::get_percentage() const	20436b5d73e9	names1	equal to 2002
+-::t_spell_cost_visitor::t_spell_cost_visitor(t_spell)	7ee21c7f47eb	names1	equal to 2002
+-::t_spell_cost_visitor::visit_spell_cost(t_artifact_prop::t_spell_cost_base &)	54e980b4d374	names1	equal to 2002
+-::t_spell_power_visitor::get_modifier() const	d4ca54de8978	names1	equal to 2002
+-::t_spell_power_visitor::t_spell_power_visitor(t_spell)	ba34f8c64e86	names1	equal to 2002
+-::t_spell_power_visitor::visit_spell_list(t_artifact_prop::t_spell_list_effect &)	bf4cbbbf96df	names1	equal to 2002
+-::t_sum_visitor::get_modifier() const	276c66b8879c	names1	equal to 2002
+-::t_sum_visitor::t_sum_visitor(t_artifact_effect_type, t_artifact_target)	dde3a74572ab	names1	2002 has no body for it (expanded or never needed there); read, trivial
+-::t_sum_visitor::visit(t_artifact_effect &)	3de5b1849f56	names1	equal to 2002
+-::t_terrain_visitor::t_terrain_visitor(t_terrain_type)	cb361c4e87dc	names1	equal to 2002
+-::t_terrain_visitor::visit(t_artifact_effect &)	0b3f8df33141	names1	equal to 2002
+artifact_gives_ability(const t_hero &, t_creature_ability)	6fc4e6741a13	names1	equal to 2002
+get_artifact_adventure_move_bonus(const t_hero &, bool)	becd0ec173bd	names1	equal to 2002
+get_artifact_armor_value(const t_hero &, bool)	99bd49d8f6fa	names1	equal to 2002
+get_artifact_creature_attack_bonus(const t_hero &)	94638b8f5536	names1	equal to 2002
+get_artifact_creature_defense_bonus(const t_hero &, bool)	bfc6177b52a1	names1	equal to 2002
+get_artifact_damage(const t_creature_stack &, bool)	6a1fb0a9d191	names1	equal to 2002
+get_artifact_damage(const t_hero &, bool, std::vector<int> &)	38fafadd9a12	names1	2002 is 7 longer, same calls: as long as one store of a constant; not found what it was
+get_artifact_damage_modifier(const t_hero &, bool)	f04f609c2687	names1	equal to 2002
+get_artifact_health_bonus(const t_hero &)	777c6cbff470	names1	equal to 2002
+get_artifact_income(const t_hero &, t_material_array &)	d85734c6de56	names1	equal to 2002
+get_artifact_luck(const t_hero &)	c6775985663b	names1	equal to 2002
+get_artifact_magic_resistance(const t_hero &)	d9ef62e91cf1	names1	equal to 2002
+get_artifact_modifier(const t_hero &, t_artifact_effect_type, t_artifact_target)	aea3053f3dc8	names1	equal to 2002
+get_artifact_morale(const t_hero &)	2f532d6c8e0c	names1	equal to 2002
+get_artifact_recruitment_discount(const t_hero &)	47d3fa1cdc0a	names1	equal to 2002
+get_artifact_scouting_bonus(const t_hero &)	fe1fb01fdc92	names1	equal to 2002
+get_artifact_skill_modifier(const t_hero &, t_skill_type)	5a67248493d3	names1	equal to 2002
+get_artifact_speed_modifier(const t_hero &, t_artifact_target)	b9909bf0012c	names1	equal to 2002
+get_artifact_spell_cost(const t_hero &, t_spell)	551c4505759f	names1	equal to 2002
+get_artifact_spell_point_modifier(const t_hero &)	66853cac041d	names1	equal to 2002
+get_artifact_spell_point_recovery(const t_hero &)	f347674d9918	names1	equal to 2002
+get_artifact_spell_power_modifier(const t_hero &, t_spell)	0722418c72ed	names1	equal to 2002
+has_effect(const t_hero &, t_artifact_effect_type, const t_artifact **)	0192ac7e2d1d	names1	equal to 2002
+has_seamans_hat(const t_hero &)	1fa8b73b116e	names1	equal to 2002
+has_shackles_of_war(const t_hero &, const t_artifact *&)	02cfbef89aa2	names1	equal to 2002
+has_terrain_artifact(const t_hero &, t_terrain_type)	1b16a710272a	names1	equal to 2002
+set_artifact_spells(t_hero &)	dfebdb60eb70	names1	equal to 2002
+use_parchment(t_hero &, const t_artifact &, std::string *)	0124abf365d5	names1	equal to 2002

@@ -1,0 +1,4 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_adv_actor_model::get_flag_offset() const	e759ae7ecd48	names1	2002 has no body for it (expanded or never needed there); read, trivial
+t_adv_actor_model::t_sequence_info::t_sequence_info()	fe9e848d0f19	names1	equal to 2002

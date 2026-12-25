@@ -20,12 +20,6 @@ namespace
 	int const k_ring_rows = 3;
 	int const k_ring_columns = 3;
 
-	struct t_ring_position
-	{
-		int row;
-		int column;
-	};
-
 	// The picture of a creature. A click selects the creature.
 	class t_portrait_window : public t_window
 	{
@@ -55,7 +49,7 @@ static char const* k_ring_names[k_ring_rows][k_ring_columns] = {
 
 // Which ring stands around the creatures of an army, for each layout.
 DATA(0x009850a0)
-static t_ring_position const k_layouts[][t_creature_array::k_size] = {
+static t_ring_place const k_layouts[][t_creature_array::k_size] = {
 	{{1, 0}, {1, 1}, {1, 1}, {1, 1}, {1, 1}, {1, 1}, {1, 2}},
 	{{0, 0}, {0, 1}, {0, 1}, {0, 1}, {0, 1}, {0, 1}, {0, 2}},
 	{{2, 0}, {2, 1}, {2, 1}, {2, 1}, {2, 1}, {2, 1}, {2, 2}},

@@ -2,6 +2,7 @@
 
 #include "dialog_magic_gem.h"
 
+#include "adv_magic_gem.h"
 #include "adventure_frame.h"
 #include "basic_dialog.h"
 #include "bitmap_group_cache.h"
@@ -17,9 +18,6 @@
 #include "text_window.h"
 
 #include "va.h"
-
-extern t_bitmap_group_cache k_pick_hero_bitmaps;
-extern t_bitmap_group_cache k_stat_icons_82;
 
 VA(0x006bffa0, 0x3e)
 void add_to_spell_points(t_hero* hero, int amount)

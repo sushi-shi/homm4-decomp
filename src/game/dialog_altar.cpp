@@ -209,7 +209,7 @@ void t_dialog_altar::cancel_click(t_button* button)
 	close(true);
 }
 
-// Folded with t_dialog_choose_lord::close_dialog.
+// Evidence: folded with t_dialog_choose_lord::close_dialog.
 void t_dialog_altar::close_dialog()
 {
 	if (is_open())

@@ -141,7 +141,9 @@ namespace
 	}
 }
 
-// Not exact: the byte with the bonus of the dampener has another stack slot.
+// Evidence: the boat's type goes through the operator, its copy has a place of its own in the frame; the copies that put() gets of
+// the other values lie in the place of a parameter. The inliner asks for 22 to 30 more than a function without the locals for
+// the player, the castle and the town's type. Which of them the original has is not known.
 VA(0x007a59c0, 0x632)
 bool send_combat_start(unsigned long player_id, t_combat_context const& context, t_combat_escape_data const& escape_data, int seed,
                        t_saved_combat const* saved_combat)
@@ -158,8 +160,9 @@ bool send_combat_start(unsigned long player_id, t_combat_context const& context,
 	for (i = 0; i < 2; i++)
 	{
 		t_creature_array* army = armies[i];
+		int               player_number = army->get_owner_number();
 
-		put<char>(*message, army->get_owner_number());
+		put<char>(*message, player_number);
 		if (!army->write(*message))
 			return false;
 
@@ -175,7 +178,7 @@ bool send_combat_start(unsigned long player_id, t_combat_context const& context,
 
 		if (!grail_data.write(*message))
 			return false;
-		put<short>(*message, army->get_boat_type());
+		*message << static_cast<unsigned short>(army->get_boat_type());
 	}
 	put(*message, seed);
 
@@ -185,13 +188,22 @@ bool send_combat_start(unsigned long player_id, t_combat_context const& context,
 	if (town != 0)
 	{
 		put<unsigned char>(*message, k_place_town);
-		put<unsigned char>(*message, town->get_castle_level());
-		put<unsigned char>(*message, town->get_type());
+
+		int castle_level = town->get_castle_level();
+
+		put<unsigned char>(*message, castle_level);
+
+		int town_type = town->get_type();
+
+		put<unsigned char>(*message, town_type);
 	}
 	else if (garrison != 0)
 	{
 		put<unsigned char>(*message, k_place_garrison);
-		put<unsigned char>(*message, garrison->get_castle_level());
+
+		int castle_level = garrison->get_castle_level();
+
+		put<unsigned char>(*message, castle_level);
 	}
 	else
 		put<unsigned char>(*message, k_place_other);

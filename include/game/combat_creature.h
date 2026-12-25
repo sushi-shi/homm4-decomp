@@ -2,8 +2,8 @@
 //
 // Evidence: partial. The virtual functions stand in the order of the tables 0x00982430 to 0x00982540; every other declaration is
 // from the debug map, and so are the names of the short functions that have no code of their own in the executable. The members
-// come from the constructors, from initialize (0x005EBBE0), check_influences (0x005F12F0) and read (0x005F97A0).
-// They stand in the order of the alphabet, and that is how several names were chosen; the ones that say unknown are open.
+// come from the constructors, from initialize (0x005ebbe0), check_influences (0x005f12f0) and read (0x005f97a0).
+// They stand in the order of the alphabet, and that is how several names were chosen.
 #ifndef COMBAT_CREATURE_H
 #define COMBAT_CREATURE_H
 
@@ -48,8 +48,8 @@ enum t_wall_bonus;
 
 // The two models that a hero gets by a cheat. The first moves 15000 farther, the second at most 1200, and both have abilities.
 //
-// Evidence: hero_model_cheat (0x00632900) sets the state with get_adam_model and get_jack_model. get_combat_movement (0x005EFBA0)
-// has the numbers, and get_missile_type (0x005EFA50) knows only the second.
+// Evidence: hero_model_cheat (0x00632900) sets the state with get_adam_model and get_jack_model. get_combat_movement (0x005efba0)
+// has the numbers, and get_missile_type (0x005efa50) knows only the second.
 enum t_cheating_state
 {
 	k_cheating_none,
@@ -103,9 +103,9 @@ struct t_creature_influence : public t_counted_object, public t_creature_influen
 
 // What the computer player knows about a creature until something changes.
 //
-// Evidence: clear (0x005EAEA0) and the functions that fill the values. The names are guesses, in the order of the alphabet:
+// Evidence: clear (0x005eaea0) and the functions that fill the values. The names are guesses, in the order of the alphabet:
 // most of them follow the function that keeps its result here. t_ai_combat_data_cache reads the three approximate numbers
-// (0x0050C450 to 0x0050C4B0), nudge_creatures (0x005E54B0) sets the flag 0x18.
+// (0x0050c450 to 0x0050c4b0), nudge_creatures (0x005e54b0) sets the flag 0x18.
 struct t_combat_creature_ai_data
 {
 	t_combat_creature_ai_data();
@@ -629,7 +629,7 @@ private:
 	int                                     m_added_movement;
 	int                                     m_artifact_spell_cost; // a percentage, the least of the influences
 	t_battlefield&                          m_battlefield;
-	int                                     m_unknown_a1c[2]; // goes into a saved game, nothing else uses it
+	int                                     m_unused_values[2]; // read and saved, but nothing sets or asks for them
 	bool                                    m_is_blocking;
 	int                                     m_block_chance;
 	t_cheating_state                        m_cheating_state;

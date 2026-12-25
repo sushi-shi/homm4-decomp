@@ -2,6 +2,7 @@
 
 #include "shared_file.h"
 
+#include <assert.h>
 #include <stdio.h>
 
 #include "os_file.h"
@@ -113,6 +114,8 @@ std::streampos t_shared_file_buffer::seekpos(std::streampos position, std::ios_b
 VA(0x00841960, 0x96)
 int t_shared_file_buffer::underflow()
 {
+	assert(gptr() >= egptr()); // the build of 2002 has an assertion on both here; the comparison is ours
+
 	unsigned int count = m_size - m_position;
 
 	if (count > k_buffer_size)

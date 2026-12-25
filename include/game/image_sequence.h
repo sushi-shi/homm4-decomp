@@ -69,13 +69,13 @@ public:
 	}
 	int get_frame_count() const
 	{
-		return m_frame_info.size();
+		return m_frame_info_vector.size();
 	}
 	// The layer of a frame.
 	unsigned long get_frame_index(int frame_num) const
 	{
-		assert(frame_num >= 0 && frame_num < m_frame_info.size());
-		return m_frame_info[frame_num].frame;
+		assert(frame_num >= 0 && frame_num < m_frame_info_vector.size());
+		return m_frame_info_vector[frame_num].frame;
 	}
 	t_screen_point get_offset() const
 	{
@@ -108,8 +108,8 @@ public:
 	}
 	unsigned long get_shadow_index(int frame_num) const
 	{
-		assert(frame_num >= 0 && frame_num < m_frame_info.size());
-		return m_frame_info[frame_num].shadow;
+		assert(frame_num >= 0 && frame_num < m_frame_info_vector.size());
+		return m_frame_info_vector[frame_num].shadow;
 	}
 	// Around all shadows.
 	t_screen_rect get_shadow_rect() const
@@ -163,14 +163,14 @@ protected:
 	virtual void                                    delete_layer(unsigned long layer_index) = 0;
 	std::vector<t_image_sequence_frame_info> const& get_frame_info_vector() const
 	{
-		return m_frame_info;
+		return m_frame_info_vector;
 	}
 	virtual t_bitmap_layer&       get_layer_base(unsigned long layer_index) = 0;
 	virtual t_bitmap_layer const& get_layer_base(unsigned long layer_index) const = 0;
 	virtual unsigned long         get_layer_count() const = 0;
 	void                          resync_frames();
 
-	std::vector<t_image_sequence_frame_info> m_frame_info;
+	std::vector<t_image_sequence_frame_info> m_frame_info_vector;
 	std::vector<std::list<t_screen_rect> >   m_frame_rect_lists; // always empty
 	t_screen_point                           m_offset;
 	t_screen_rect                            m_frame_extent;

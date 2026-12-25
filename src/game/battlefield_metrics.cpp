@@ -1,4 +1,3 @@
-// The size of the view of the battlefield for each resolution of the screen.
 #include "precompiled.h"
 
 #include "battlefield_metrics.h"

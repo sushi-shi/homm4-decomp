@@ -61,7 +61,7 @@ public:
 	}
 	int get_position() const
 	{
-		return (int)m_position;
+		return static_cast<int>(m_position);
 	}
 	double get_spell_defense() const
 	{
@@ -73,7 +73,7 @@ public:
 	}
 	int get_total_hits() const
 	{
-		return get_hit_points() * m_number - m_wounds;
+		return m_number * get_hit_points() - m_wounds;
 	}
 	void process_new_turn();
 	void resurrect(int hits);

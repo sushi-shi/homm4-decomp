@@ -3165,6 +3165,8 @@ void t_adventure_map::choose_next_month_creature()
 
 	std::fill(creature_counts.begin(), creature_counts.end(), 0);
 
+	int group = 0;
+
 	t_static_vector<int, k_group_count> group_experience;
 
 	std::fill(group_experience.begin(), group_experience.end(), 0);
@@ -3237,7 +3239,6 @@ void t_adventure_map::choose_next_month_creature()
 
 	std::list<t_creature_type> creatures;
 	int                        total = 0;
-	int                        group;
 
 	for (group = 0; group < k_group_count; group++)
 	{
@@ -3257,6 +3258,7 @@ void t_adventure_map::choose_next_month_creature()
 					break;
 			}
 		}
+		assert(group < group_experience.size());
 		if (group >= group_experience.size())
 			group = k_town_might;
 		// The creatures of level 3 and 4 wait for the second month, and at first only the frequent ones count.
@@ -3299,7 +3301,7 @@ void t_adventure_map::choose_next_month_creature()
 		{
 			t_creature_traits const& traits = get_traits(creature);
 
-			if (traits.level == 1 && m_expansion >= traits.expansion)
+			if (traits.level == 1 && get_expansion() >= traits.expansion)
 				creatures.push_back(creature);
 		}
 	}

@@ -215,6 +215,12 @@ public:
 	{
 		return m_next_month_creature;
 	}
+	// The same as get_expansion_version. Evidence: choose_next_month_creature calls the one and has a copy of the other; the name of
+	// this one is ours.
+	int             get_expansion() const
+	{
+		return m_expansion;
+	}
 	int             get_expansion_version() const; // that the map needs: 0 for none, else 1 or 2
 	int             get_player_number(t_player_color color) const; // less than 0 if nobody plays the color
 	bool            get_boolean_script_variable(std::string const& name, bool& value) const;

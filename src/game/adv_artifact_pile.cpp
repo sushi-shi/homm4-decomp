@@ -137,7 +137,7 @@ bool t_adv_artifact_pile::is_visible_to(int team) const
 
 bool t_adv_artifact_pile::can_be_hidden() const
 {
-	return false;
+	return true;
 }
 
 VA(0x004336a0, 0xa2)

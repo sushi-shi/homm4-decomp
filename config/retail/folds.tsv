@@ -176,6 +176,7 @@ rva	name	reason
 0xc030	?visit_spell_cost@t_artifact_effect_visitor@@UAE_NAAVt_spell_cost_base@t_artifact_prop@@@Z	equal bodies; the slot of the function table 0x0097BC74 points here
 0xc030	?visit_spell_cost@t_artifact_value_visitor@@UAE_NAAVt_spell_cost_base@t_artifact_prop@@@Z	equal bodies; the slot of the function table 0x0097A95C points here
 0xc030	?visit_spell_list@t_artifact_effect_visitor@@UAE_NAAVt_spell_list_effect@t_artifact_prop@@@Z	equal bodies; the slot of the function table 0x0097BC74 points here
+0xc030	?process_continuous_events@t_adventure_object@@UAE_NAAVt_adventure_map@@@Z	a body that only returns false, by its slot of the virtual table
 0xc9c0	?get_host_player_id@t_network_peer@@QBEKXZ	equal bodies and references; the copy that was kept stands in -
 0xcc90	?get_network_id@t_player_panel@t_network_setup@@QBEKXZ	equal bodies and references; the copy that was kept stands in -
 0xcc90	?get_portrait_type@t_high_score_entry@@QBE?AW4t_creature_type@@XZ	equal bodies; the copy that was kept has another name
@@ -309,6 +310,7 @@ rva	name	reason
 0xf380	?select_on_map@t_creature_array@@UAE_NXZ	a body that only returns false, by its slot of the virtual table
 0xf380	?save_allowed@t_combat_context@@UBE_NXZ	a body that only returns false, by its slot of the virtual table
 0xf380	?keeps_artifacts@t_combat_context@@UBE_NXZ	a body that only returns false, by its slot of the virtual table
+0xf380	?is_active@t_creature_stack@@UBE_NXZ	a body that only returns false, by its slot of the virtual table
 0xf390	?save_allowed@t_combat_context_adv_object@@UBE_NXZ	a body that only returns true, by its slot of the virtual table
 0xf390	?keeps_artifacts@t_combat_context_coliseum@@UBE_NXZ	a body that only returns true, by its slot of the virtual table
 0xf390	?save_allowed@t_combat_context_coliseum@@UBE_NXZ	a body that only returns true, by its slot of the virtual table
@@ -318,6 +320,7 @@ rva	name	reason
 0xf390	?is_actor@t_actor@@UBE_NXZ	a function that returns true, called by the table of t_army; the copy that was kept stands in combat_object_base
 0xf390	?is_removable@t_army@@UBE_NXZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
 0xf390	?is_creature@t_combat_creature@@UBE_NXZ	a body that only returns true, by its slot of the virtual table
+0xf390	?can_be_hidden@t_adv_artifact_pile@@UBE_NXZ	a body that only returns true, by its slot of the virtual table
 0xf470	?get_subimage_count@t_placed_event_trigger@@UBEHXZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
 0xf470	?get_version@t_adventure_object@@UBEHXZ	returns 0; the copy that was kept stands in abstract_combat_object
 0xf470	?get_type@t_combat_context_adv_object@@UBE?AW4t_combat_context_type@@XZ	a body that only returns 0, by its slot of the virtual table
@@ -771,6 +774,8 @@ rva	name	reason
 0x28da0	?is_visible_to@t_abstract_adv_object@@UBE_NH@Z	equal bodies and references; the copy that was kept stands in adv_actor_model
 0x28da0	?write@t_stationary_adventure_object@@UBE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	equal bodies and references; the copy that was kept stands in adv_actor_model
 0x28da0	?allows_auto_arrange@t_combat_context@@UBE_N_N@Z	a body that only returns true, by its slot of the virtual table
+0x28da0	?can_add@t_creature_stack@@UBE_NABV1@@Z	a body that only returns true, by its slot of the virtual table
+0x28da0	?can_add@t_creature_stack@@UBE_NW4t_creature_type@@@Z	a body that only returns true, by its slot of the virtual table
 0x29290	??Yt_map_point_2d@@QAEAAU0@ABU0@@Z	equal bodies and references; the copy that was kept stands in abstract_adv_actor
 0x2b050	??1t_cache@?%C:\Work\game\adv_actor_model_cache.cpp722022797@@UAE@XZ	equal bodies and references; the copy that was kept stands in adv_actor_model_cache
 0x2c840	??1?$t_abstract_cache@Vt_adv_actor_model_definition@@@@UAE@XZ	equal bodies and references; the copy that was kept stands in adv_actor_model_cache
@@ -911,6 +916,7 @@ rva	name	reason
 0x35290	?_Construct@std@@YAXPAEABE@Z	equal bodies and references; the copy that was kept stands in adv_artifact_pile
 0x35290	?_Construct@std@@YAXPAVt_battlefield_cell_vertex@@ABV2@@Z	equal bodies and references; the copy that was kept stands in adv_artifact_pile
 0x35290	?_Construct@std@@YAXPA_NAB_N@Z	equal bodies and references; the copy that was kept stands in abstract_adventure_map
+0x35560	?can_be_hidden@t_adv_artifact_pile@@$4PPPPPPPM@A@BE_NXZ	the table of t_adv_artifact_pile has it; its target, a function that returns true, is folded with t_combat_object_base::is_permanent
 0x35c80	?get_attack_range@t_army@@UBEHXZ	equal bodies and references; the copy that was kept stands in adv_blacksmith
 0x35c80	?get_castle_level@t_adv_garrison@@UBE?AW4t_town_image_level@@XZ	returns 2; the copy that was kept stands in adv_blacksmith
 0x35c80	?get_installed_expansion@@YAHXZ	equal bodies; the copy that was kept is a get_version of adv_blacksmith
@@ -2502,6 +2508,8 @@ rva	name	reason
 0x252640	?hit_test@t_adventure_spell_effect@@UBE_NKABUt_screen_point@@@Z	equal bodies and references; the copy that was kept stands in creature_stack
 0x252640	?needs_redrawing@t_adventure_spell_effect@@UBE_NKK@Z	equal bodies and references; the copy that was kept stands in creature_stack
 0x252640	?preplacement@t_adventure_object@@UAE_NAAVt_adventure_map@@H@Z	returns false after two arguments; the copy that was kept stands in creature_stack
+0x252640	?process_timed_events@t_adventure_object@@UAE_NAAVt_adventure_map@@_N@Z	a body that only returns false, by its slot of the virtual table
+0x252640	?process_triggerable_events@t_adventure_object@@UAE_NAAVt_adventure_map@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	a body that only returns false, by its slot of the virtual table
 0x252650	?copy@t_bitmap_layer_24@@UBEPAVt_bitmap_layer@@ABUt_screen_point@@ABV?$vector@Ut_bitmap_line@@V?$allocator@Ut_bitmap_line@@@std@@@std@@@Z	equal bodies and references; the copy that was kept stands in creature_stack
 0x254240	?erase@?$vector@Ut_int_pixel@?%C:\Work\game\scale_bitmap.cpp61410395@@V?$allocator@Ut_int_pixel@?%C:\Work\game\scale_bitmap.cpp61410395@@@std@@@std@@QAEPAUt_int_pixel@?%C:\Work\game\scale_bitmap.cpp61410395@@PAU34@0@Z	equal bodies and references; the copy that was kept stands in creature_stack
 0x254280	?_Ucopy@?$vector@Ut_attack_angle@@V?$allocator@Ut_attack_angle@@@std@@@std@@IAEPAUt_attack_angle@@PBU3@0PAU3@@Z	equal bodies and references; the copy that was kept stands in creature

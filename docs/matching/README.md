@@ -162,6 +162,23 @@ With as many calls on both sides, the command compares each stretch between two 
   +40e to +5e8, the call of ?push_back@...: 15 bytes more there, 0x1e9 for 0x1da
 ```
 
+**A rule of thumb for each place.** The debug build is older, and many of its differences are not in the statement where they show.
+The command adds a word where the length of a difference fits such a cause:
+
+| Word | What the length fits |
+|---|---|
+| `the signature` | 2002 has the callee with other parameters: a push more or less, 1 to 7 bytes |
+| `the class` | the class was smaller there: 3 bytes for each offset of a member or a virtual function from 0x80 on |
+| `the frame` | the function had fewer or smaller locals, or others lie near EBP: 3 bytes for each mention |
+| `the registers` | 1 or 2 bytes behind an earlier difference |
+
+```
+  +17d to +18b, the call of ?get_screen_rect@...: 3 bytes fewer there, 0xb for 0xe (rule of thumb: the frame)
+```
+
+In the list of a unit a function has the mark `[rule of thumb: ...]` if a word fits every place. The word is a guess from the length and
+no proof. `the frame` can still be a wrong name of a local, or one local too many. Look at the places without a word first.
+
 **The first user.** The debug map lists an inline function, or an instance of a template, under the first object of the link
 that holds it. So no unit that was linked before that one used it. `homm4 sema first` lists every place where ours does:
 

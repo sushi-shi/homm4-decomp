@@ -6,6 +6,8 @@
 // editor has the name of the class and shows that t_counted_object is its only base, so the map is
 // a member. Its function at 0x609d00 makes one and has the code of the constructor and of set_layer
 // in it, so what they do is proven, but not where one ends. The other names are proposals.
+// The k_pi between the colors of the layers and the table of obstacle_type is this unit's: in the
+// games up to 2.2, which lack the unit, obstacle_type has none in front of its table.
 #ifndef OBSTACLE_BRUSH_LAYER_MAP_H
 #define OBSTACLE_BRUSH_LAYER_MAP_H
 

@@ -25,7 +25,7 @@ once the whole executable matches, the work goes on here, and a row goes away wh
 
 | Function | Unit | What the lever is | What is known |
 | --- | --- | --- | --- |
-| `0x0047b720` `t_adventure_ai::do_turn` | `adventure_ai` | a block under `if (false)` in front of `start_turn()`, with five calls that only have the right cost: about 67 tuples. The end of the static mark, `0x0047bd00`, comes with it | the original costs 62 to 74 tuples and has 19 lines more there. The debug build has four calls more behind the first `m_log.flush()` and one behind the second. None of them has a name |
+| `0x0047b720` `t_adventure_ai::do_turn` | `adventure_ai` | four calls under `if (false)` in front of `start_turn()` and one in front of `progress_bar->close()`, which only have the right cost and the right places. The end of the static mark, `0x0047bd00`, comes with them | the original costs 62 to 74 tuples and has 19 lines more there. The debug build has four calls more behind the first `m_log.flush()` and one behind the second, and one new local at least. What stands in front of each call fits, in order: a constant that is false and `near->f(local)`; `m_map.f()`; `x.f(constant)`; a virtual function of `m_map` or one of Windows; the same as the first. No name is known, and every form that was built with all of this costs more than 74 tuples |
 | none in Complete: `t_bink_wrapper::write` | `bink_wrapper` | the whole body: a function that reads the film's file and writes it out. LINK drops it, as it dropped the original | proven: the name and the parameter; 0x257 bytes and 13 calls at 49 90 96 c2 e3 f2 133 195 1b5 1dd 1fa 22e 24d in the debug build; `"rb"` among the data of this source at `0x00a5abe8`; that it names `ftell` and then `fread`, first of all units. `c_str` as the argument of `fopen` fits 90 and 96. The end fits more than 0x80 bytes of locals, one string that is destroyed there and a call through a pointer, which can be `BinkGetSummary` but nothing of KERNEL32. It has no `t_owned_array<char>`: the debug build's first one stands in `compressed_filter`. No form that just reads the file and writes it fits: 39 bytes stand behind `fopen`, where the test and the return take 26 to 38 in steps of 3. Nobody runs it: it puts 123,064 bytes of `.data` at their place, and the objects of the runtime into their order |
 
 ## What would decide them
@@ -41,6 +41,12 @@ releases 1.0 to 3.0 and the Mac version have been asked.
 | `0x005f4660` `append_handler`, the closing `return;` | another exact function that has a second destructor at its end which nothing reaches, and no `return;` there: then the `return;` is not needed |
 | `0x00577b00` `mark_gate`, the closing `return;` | a proven form elsewhere that costs one tuple more and leaves no code in the debug build, in a line that `mark_gate` has too: the call of `get_open_rect` or of `set_gate`, or the loops. Twelve forms are enough today |
 | `0x00709820` `do_apply_lighting`, `break`, `default` and `!= 0` | the same for the shifts and masks: 28 or 29 tuples are missing for the Chinese edition, and seven of fourteen forms fill them |
+
+No include decides one of the six in `adventure_ai`, `town`, `dialog_caravan_creation`, `combat_creature`, `battlefield` and
+`draw_adventure_tile`. In each of these units every header of the game that it does not read was added at its alphabetical place, every
+include was taken out as far as the source compiles without it, and each two neighbours were exchanged, on the sources without the
+levers. Only `network_manager.h` and `network_peer.h` change one of the functions: they take `do_turn` further away, and three exact
+functions of its unit fall.
 
 ## Placeholders of the link
 

@@ -399,6 +399,37 @@ def show(function: Function, unit: Unit, everything: bool) -> int:
     return int(bool(differ or page.open))
 
 
+def list_calls(calls: list[trace.Call], depth: int, names: dict[str, str]) -> Iterator[str]:
+    """Each call with its cost and what was left for it, and under a copy the calls inside of it."""
+    for call in calls:
+        name = "through a pointer" if call.callee is None else names[call.callee.name]
+        if call.site is None:
+            yield f"{'':>21}{'  ' * depth}{name}: no site"
+            continue
+        yield (f"{'copy' if call.expanded else 'call':<5}{call.callee.cost or '?':>5} of {call.site.budget:<7}"
+               f"{'  ' * depth}{name}")
+        yield from list_calls(call.site.calls, depth + 1, names)
+
+
+def show_calls(args: argparse.Namespace) -> int:
+    """What the inline pass decided in functions of a unit, also in those that LINK dropped: they have no address to compare, but
+    a call that stays there decides the order of the functions behind it."""
+    if not args.function:
+        raise SystemExit("[vc6] --calls needs a function")
+    roots = [root for root in trace.of(args.unit) if args.function in root.function.name]
+    if not roots:
+        raise SystemExit(f"[vc6] {args.unit} compiles no function with {args.function} in its name")
+
+    def names(calls: list[trace.Call]) -> set[str]:
+        return {name for call in calls for name in
+                {call.callee.name if call.callee else "", *(names(call.site.calls) if call.site else ())} - {""}}
+
+    for root in roots:
+        print(f"[{root.function.name}: cost {root.function.cost}]")
+        print(*list_calls(root.calls, 0, readable(names(root.calls))), sep="\n")
+    return 0
+
+
 def run(args: argparse.Namespace) -> int:
     """Each unit is built and read once, however many of its functions are asked for."""
     index, units, result = Index(), {}, 0

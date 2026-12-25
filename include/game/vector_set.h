@@ -111,6 +111,9 @@ t_vector_set<t_key, t_less, t_allocator>::find(t_key const& key) const
 	return i;
 }
 
+// Evidence: get_differing_points, which only the campaign editor has kept, wants this to
+// cost 2 to 7 more than without the braces of the else; no function of the game decides it.
+// Chosen for that, not proven.
 template <class t_key, class t_less, class t_allocator>
 inline std::pair<t_vector_set<t_key, t_less, t_allocator>::iterator, bool>
 t_vector_set<t_key, t_less, t_allocator>::insert(t_key const& key)
@@ -126,7 +129,9 @@ t_vector_set<t_key, t_less, t_allocator>::insert(t_key const& key)
 		is_new = true;
 	}
 	else
+	{
 		is_new = false;
+	}
 	return std::pair<iterator, bool>(i, is_new);
 }
 

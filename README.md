@@ -25,7 +25,7 @@ Weighted by size over 4,898,594 bytes of code. A function that is not exact coun
 
 | Score | Functions exact | Weighted | Meaning                                        |
 | :---- | --------------: | -------: | :--------------------------------------------- |
-| CUR   |          23,565 |   99.99% | last measured score                            |
+| CUR   |          23,567 |   99.99% | last measured score                            |
 | MAX   |          23,570 |  100.00% | best result for each function's current source |
 
 **Linked executable and the original** (linked 2026-12-25): each section byte for byte at the same file offset, so one
@@ -83,14 +83,15 @@ The scores of each function are in [config/match_baseline.tsv](config/match_base
 ## Branches
 
 ```text
-decomp-complete-3.0 (you are here)
+decomp-complete-3.0 (you are here) --homm4 clean--> source-complete-3.0
 ```
 
 - [`decomp-complete-3.0`](https://github.com/sushi-shi/homm4-decomp/tree/decomp-complete-3.0#branches) — Complete 3.0 `heroes4.exe` (Dec 2002), VC6 SP5
+- [`source-complete-3.0`](https://github.com/sushi-shi/homm4-decomp/tree/source-complete-3.0) — the same program as ordinary C++ to read and build, without the decompilation's marks and tools. It is [generated](docs/tooling/clean-source.md) from this branch
 
 The other branches will follow those of
-[homm3-decomp](https://github.com/sushi-shi/homm3-decomp#branches): the same
-source without the tools, small improvements to it, and ports to other systems.
+[homm3-decomp](https://github.com/sushi-shi/homm3-decomp#branches): small
+improvements to the source, and ports to other systems.
 
 ## Pinned executables
 

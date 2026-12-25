@@ -59,15 +59,13 @@ void t_network_manager::set_accepting_players(bool accepting_players)
 
 		if (description.get() == 0)
 			return;
-		else
-		{
-			t_network_application_data* data = description->get_application_data();
 
-			if (data != 0)
-			{
-				data->is_started = true;
-				m_peer->set_session_description(*description);
-			}
+		t_network_application_data* data = description->get_application_data();
+
+		if (data != 0)
+		{
+			data->is_started = true;
+			m_peer->set_session_description(*description);
 		}
 	}
 }
@@ -248,7 +246,9 @@ void t_network_manager::destroy_player(unsigned long player_id, unsigned long re
 VA(0x007a83f0, 0x5e2)
 void t_network_manager::receive(unsigned long player_id, unsigned char* data, unsigned long size, unsigned long handle)
 {
-	if (!*data++)
+	bool is_piece = *data++ != 0;
+
+	if (!is_piece)
 	{
 		unsigned long message_size = *reinterpret_cast<unsigned long const*>(data);
 
@@ -256,6 +256,8 @@ void t_network_manager::receive(unsigned long player_id, unsigned char* data, un
 
 		t_owned_array<char> buffer(new char[message_size]);
 
+		// The four bytes of the size are counted too. That does no harm: the
+		// compressed data knows its end.
 		uncompress(reinterpret_cast<unsigned char*>(buffer.get()), &message_size, data, size - 1);
 		if (g_network_log_enabled)
 		{

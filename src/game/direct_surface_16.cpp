@@ -53,7 +53,7 @@ t_surface_adaptor_16::~t_surface_adaptor_16()
 		m_surface->Unlock(0);
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 IDirectDraw7* get_direct_draw(IDirectDrawSurface7* surface)
 {
 	IDirectDraw7* result;

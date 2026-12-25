@@ -330,7 +330,7 @@ bool t_abstract_town::read_events(std::streambuf& stream, int version)
 		return true;
 	if (version > 5)
 		script_version = get<unsigned short>(stream);
-	for (event_type = k_town_event_attacked; event_type < k_town_scriptable_event_count; enum_incr(event_type))
+	for (event_type = k_town_event_begin_combat; event_type < k_town_scriptable_event_count; enum_incr(event_type))
 	{
 		t_counted_ptr<t_ownable_built_in_event> event = new t_ownable_built_in_event;
 		bool                                    succeeded;
@@ -445,7 +445,7 @@ bool t_abstract_town::write_events(std::streambuf& stream) const
 	int                     count;
 
 	put<unsigned short>(stream, t_abstract_script_action::get_version());
-	for (event_type = k_town_event_attacked; event_type < k_town_scriptable_event_count; enum_incr(event_type))
+	for (event_type = k_town_event_begin_combat; event_type < k_town_scriptable_event_count; enum_incr(event_type))
 	{
 		if (!m_built_in_events[event_type]->write(stream))
 			return false;
@@ -555,7 +555,7 @@ bool t_abstract_town::read_built_in_events_from_map(std::streambuf& stream, int 
 
 	t_town_scriptable_event event_type;
 
-	for (event_type = k_town_event_attacked; event_type < k_town_scriptable_event_count; enum_incr(event_type))
+	for (event_type = k_town_event_begin_combat; event_type < k_town_scriptable_event_count; enum_incr(event_type))
 	{
 		t_counted_ptr<t_ownable_built_in_event> event = new t_ownable_built_in_event;
 

@@ -89,7 +89,7 @@ t_player::remove_town(t_town *)	a5455d10fffb	spend proven; record_replay_shroud 
 t_player::set_funds(const t_material_array &)	5511a51d0ebb	net_send_funds is Complete's; the rest equal
 t_player::set_key(int, bool)	e0996a7415be	spend proven; record_replay_shroud in on_end_turn fits retail only; set_key, has_key, and in read clear_max_level, clear_password: wrong; lead: nine add functions share one body
 t_player::set_password(const std::string &)	8006d081242c	spend proven; record_replay_shroud in on_end_turn fits retail only; set_key, has_key, and in read clear_max_level, clear_password: wrong; lead: nine add functions share one body
-t_player::set_to_computer()	10cee87cdce0	clear_password is Complete's; m_is_local is set without set_local_flag in 2002 (no call), put in
+t_player::set_to_computer()	b447a962649f	clear_password is Complete's; 2002 sets the flag without a call, but with Complete's budget _Tidy stays a call only behind set_local_flag; before: clear_password is Complete's; m_is_local is set without set_local_flag in 2002 (no call), put in
 t_player::spend(const t_material_array &)	ebfef1e46a6e	net_send_funds is Complete's; the rest equal
 t_player::spend(t_material, int)	f6e85775bfb9	net_send_funds is Complete's; the rest equal
 t_player::t_player(t_adventure_map *)	c6d170e58260	spend proven; record_replay_shroud in on_end_turn fits retail only; set_key, has_key, and in read clear_max_level, clear_password: wrong; lead: nine add functions share one body

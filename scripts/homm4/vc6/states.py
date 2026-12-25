@@ -33,6 +33,7 @@ from functools import cache, cached_property
 from pathlib import Path
 
 from homm4.compare import normalize
+from homm4.compile import cc
 from homm4.core import coff, tables
 from homm4.core.project import sources
 from homm4.sema.function import Index
@@ -492,6 +493,8 @@ def run(args: argparse.Namespace) -> int:
     units = sorted(size, key=size.get, reverse=True)
     for compiler in {sources()[unit].compiler for unit in units}:       # once, before several ask for it
         shim.overlay(compiler)
+    for header in {cc.header_of(cc.flags_of(unit), "/Yu") for unit in units} - {None}:
+        cc.compile_unit(cc.maker(header), debug=False)
     with ProcessPoolExecutor(args.jobs) as pool:
         left = {}
         for unit, found in zip(units, pool.map(still_open, units, [[rva for name, rva in due if name == unit] for unit in units])):

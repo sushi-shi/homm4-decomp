@@ -32,8 +32,7 @@ public:
 	// 0 to 32767
 	int operator()()
 	{
-		m_seed *= 214013;
-		m_seed += 2531011;
+		m_seed = m_seed * 214013L + 2531011L;
 		return (m_seed >> 16) & 0x7fff;
 	}
 	// 0 to count - 1

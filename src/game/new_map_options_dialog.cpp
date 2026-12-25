@@ -301,7 +301,7 @@ void t_new_map_options_dialog::change_alignment(t_button* button, int player, in
 			alignment = k_town_none;
 		if (alignment < k_town_none)
 			alignment = k_town_might;
-	} while (alignment != k_town_none && alignment != setup.alignment && !m_header->alignments[color].test(alignment));
+	} while (alignment != k_town_none && alignment != setup.alignment && !m_header->alignments[color][alignment]);
 	set_alignment(player, alignment);
 }
 
@@ -472,7 +472,7 @@ void t_new_map_options_dialog::set_controls()
 		{
 			for (setup.alignment = k_town_life; setup.alignment < k_town_type_count; enum_incr(setup.alignment))
 			{
-				if (m_header->alignments[color].test(setup.alignment))
+				if (m_header->alignments[color][setup.alignment])
 					break;
 			}
 			controls.alignment_down_button->enable(false);

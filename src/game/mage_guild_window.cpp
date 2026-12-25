@@ -275,17 +275,15 @@ void t_mage_guild_window::create_hero_icons()
 	t_screen_rect   text_rect;
 	t_screen_point  origin;
 	t_screen_point  portrait_origin;
+	t_screen_rect   rect;
 	t_bitmap_layer* layer;
-	int             i;
 
 	layer = m_frame_bitmaps->find("hero_frame");
 	origin = layer->get_rect().top_left();
-
-	t_screen_rect rect = m_frame_bitmaps->find("hero_portrait")->get_rect();
-
+	rect = m_frame_bitmaps->find("hero_portrait")->get_rect();
 	portrait_origin = rect.top_left() - origin;
 	text_rect = m_frame_bitmaps->find("hero_text")->get_rect() - origin;
-	for (i = 0; i < k_hero_window_count; i++)
+	for (int i = 0; i < k_hero_window_count; i++)
 	{
 		rect = m_bitmaps->find(format_string("hero_frame_%i", i + 1))->get_rect();
 		m_hero_windows[i].portrait = new t_bitmap_layer_cache_window(t_cached_ptr<t_bitmap_layer>(),

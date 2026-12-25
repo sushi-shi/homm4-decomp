@@ -276,7 +276,12 @@ void get_hero_hiring_cost(t_town_type alignment, int* const costs)
 	if (alignment == k_town_might)
 	{
 		for (i = t_hero_class(0); i < k_hero_class_basic_count; enum_incr(i))
-			costs[i] = is_spellcaster(i) ? 0 : 2500;
+		{
+			if (is_spellcaster(i))
+				costs[i] = 0;
+			else
+				costs[i] = 2500;
+		}
 		costs[k_hero_class_barbarian] = 1500;
 		return;
 	}

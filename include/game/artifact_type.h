@@ -54,10 +54,10 @@ enum t_artifact_type
 	k_artifact_amulet_of_the_undertaker,
 	k_artifact_ankh_of_life,
 	k_artifact_apprentices_handbook,
-	k_artifact_archmages_spellbook,
+	k_artifact_archmages_spellbook, // the game shows it as Archmage's Codex
 	k_artifact_armor_of_chaos,
-	k_artifact_armor_of_darkness,
-	k_artifact_armor_of_light,
+	k_artifact_armor_of_darkness, // the game shows it as Armor of Death
+	k_artifact_armor_of_light, // the game shows it as Armor of Life
 	k_artifact_armor_of_order,
 	k_artifact_arms_of_legion,
 	k_artifact_arrow_of_slaying,
@@ -72,12 +72,12 @@ enum t_artifact_type
 	k_artifact_barbarian_throwing_club,
 	k_artifact_book_of_enchantment,
 	k_artifact_boots_of_levitation,
-	k_artifact_boots_of_speed,
-	k_artifact_bow_of_the_white_stag,
+	k_artifact_boots_of_speed, // the game shows it as Boots of Travel
+	k_artifact_bow_of_the_white_stag, // the game shows it as Horned Bow
 	k_artifact_brazier_of_sulfur,
 	k_artifact_breastplate_of_regeneration,
 	k_artifact_brimstone_breastplate,
-	k_artifact_caduceus,
+	k_artifact_caduceus, // the game shows it as Saint Ranan's Staff
 	k_artifact_cap_of_knowledge,
 	k_artifact_cape_of_protection,
 	k_artifact_cart_of_lumber,
@@ -90,21 +90,21 @@ enum t_artifact_type
 	k_artifact_chapter_three,
 	k_artifact_chapter_two,
 	k_artifact_circlet_of_wisdom,
-	k_artifact_cloak_of_confusion,
+	k_artifact_cloak_of_confusion, // the game shows it as Cloak of Distraction
 	k_artifact_cloud_of_despair,
-	k_artifact_compass,
+	k_artifact_compass, // the game shows it as Sextant
 	k_artifact_cowl_of_resistance,
 	k_artifact_crest_of_valor,
 	k_artifact_crossbow,
 	k_artifact_crown,
 	k_artifact_crown_of_dragon_teeth,
-	k_artifact_crown_of_the_mind,
-	k_artifact_crystal_of_light,
+	k_artifact_crown_of_the_mind, // the game shows it as Crown of Enchantment
+	k_artifact_crystal_of_light, // the game shows it as Viewing Crystal
 	k_artifact_crystal_of_memory,
-	k_artifact_cube_of_crystals,
+	k_artifact_cube_of_crystals, // the game shows it as Crystal Figurine
 	k_artifact_dark_ruby,
 	k_artifact_davids_sling,
-	k_artifact_demon_slayer,
+	k_artifact_demon_slayer, // the game shows it as Angel's Blade
 	k_artifact_demonary,
 	k_artifact_dragon_scale_armor,
 	k_artifact_dragon_scale_shield,
@@ -124,18 +124,18 @@ enum t_artifact_type
 	k_artifact_four_leaf_clover,
 	k_artifact_gamblers_deck,
 	k_artifact_giant_slayer,
-	k_artifact_gias_gems,
+	k_artifact_gias_gems, // the game shows it as Gem Casket
 	k_artifact_golden_plate_mail,
-	k_artifact_greater_ring_of_vulnerability,
+	k_artifact_greater_ring_of_vulnerability, // the game shows it as Ring of Greater Negation
 	k_artifact_greatsword,
 	k_artifact_gryphonhearts_plate_mail,
 	k_artifact_guildmasters_compendium,
-	k_artifact_halberd_of_speed,
-	k_artifact_hawkins_bow_of_speed,
+	k_artifact_halberd_of_speed, // the game shows it as Halberd of the Swiftwatch
+	k_artifact_hawkins_bow_of_speed, // the game shows it as Bow of the Elf King
 	k_artifact_head_of_legion,
 	k_artifact_helm_of_command,
 	k_artifact_helm_of_power,
-	k_artifact_helm_of_vision,
+	k_artifact_helm_of_vision, // the game shows it as Helm of Seeing
 	k_artifact_hideous_mask,
 	k_artifact_holy_crown,
 	k_artifact_holy_water,
@@ -143,13 +143,13 @@ enum t_artifact_type
 	k_artifact_infant_dragon_wings,
 	k_artifact_ivory_key,
 	k_artifact_journeymans_notebook,
-	k_artifact_kreegan_fire,
+	k_artifact_kreegan_fire, // the game shows it as Demon Fire
 	k_artifact_leather_armor,
 	k_artifact_left_elephant_tusk,
 	k_artifact_left_onyx,
 	k_artifact_legs_of_legion,
 	k_artifact_leprechauns_ring,
-	k_artifact_lesser_ring_of_vulnerability,
+	k_artifact_lesser_ring_of_vulnerability, // the game shows it as Ring of Lesser Negation
 	k_artifact_lions_shield_of_courage,
 	k_artifact_logbook_of_the_master_sailor,
 	k_artifact_longbow,
@@ -160,32 +160,32 @@ enum t_artifact_type
 	k_artifact_mahogany_key,
 	k_artifact_mantle_of_spell_turning,
 	k_artifact_marantheas_mug,
-	k_artifact_masters_journal,
+	k_artifact_masters_journal, // the game shows it as Master's Spellbook
 	k_artifact_medal_of_honor,
 	k_artifact_mind_shield,
-	k_artifact_minotaurs_battleax,
-	k_artifact_mirror_of_spell_turning,
-	k_artifact_monks_mace,
+	k_artifact_minotaurs_battleax, // the game shows it as Bull Rune Battleaxe
+	k_artifact_mirror_of_spell_turning, // the game shows it as Mirror of Revenge
+	k_artifact_monks_mace, // the game shows it as Crusader's Mace
 	k_artifact_mullichs_helm_of_leadership,
 	k_artifact_necklace_of_charm,
 	k_artifact_neeners_invulnerable_cloak,
-	k_artifact_ogs_sandals,
+	k_artifact_ogs_sandals, // the game shows it as Surefooted Boots
 	k_artifact_orb_of_summoning,
 	k_artifact_breeze_the_falcon,
 	k_artifact_parchment,
 	k_artifact_nomad_blackbow,
 	k_artifact_plate_mail,
 	k_artifact_poison_arrow,
-	k_artifact_poison_ring,
+	k_artifact_poison_ring, // the game shows it as Ring of the Cobra's Eye
 	k_artifact_potion_of_cold,
 	k_artifact_potion_of_endurance,
 	k_artifact_potion_of_fire_resistance,
 	k_artifact_potion_of_healing,
-	k_artifact_potion_of_health,
+	k_artifact_potion_of_health, // the game shows it as Potion of Toughness
 	k_artifact_potion_of_luck,
 	k_artifact_potion_of_mana,
 	k_artifact_potion_of_mirth,
-	k_artifact_potion_of_precognition,
+	k_artifact_potion_of_precognition, // the game shows it as Potion of Immortality
 	k_artifact_potion_of_quickness,
 	k_artifact_potion_of_resistance,
 	k_artifact_potion_of_restoration,
@@ -220,29 +220,29 @@ enum t_artifact_type
 	k_artifact_shackles_of_war,
 	k_artifact_shield,
 	k_artifact_shield_of_chaos,
-	k_artifact_shield_of_darkness,
-	k_artifact_shield_of_light,
+	k_artifact_shield_of_darkness, // the game shows it as Death Shield
+	k_artifact_shield_of_light, // the game shows it as Life Shield
 	k_artifact_shield_of_order,
 	k_artifact_shield_of_resistance,
 	k_artifact_snipers_crossbow,
 	k_artifact_snowshoes,
 	k_artifact_soul_stealer,
 	k_artifact_spiders_silk_arrow,
-	k_artifact_staads_scarab_of_summoning,
+	k_artifact_staads_scarab_of_summoning, // the game shows it as Scarab of Summoning
 	k_artifact_staff_of_death,
-	k_artifact_staff_of_enchantment,
+	k_artifact_staff_of_enchantment, // the game shows it as Staff of Wizardy
 	k_artifact_staff_of_power,
 	k_artifact_staff_of_summoning,
-	k_artifact_staff_of_the_witch_king,
+	k_artifact_staff_of_the_witch_king, // the game shows it as Mayhem Staff
 	k_artifact_statesmans_medal,
 	k_artifact_statue_of_legion,
 	k_artifact_steadfast_shield,
 	k_artifact_supreme_crown_of_the_magi,
-	k_artifact_surefooted_boots,
-	k_artifact_swamp_boots,
+	k_artifact_surefooted_boots, // the game shows it as Boots of the Explorer
+	k_artifact_swamp_boots, // the game shows it as Boots of the Crocodile
 	k_artifact_sword_of_swiftness,
 	k_artifact_sword_of_the_gods,
-	k_artifact_tavins_sling,
+	k_artifact_tavins_sling, // the game shows it as War Sling
 	k_artifact_telescope,
 	k_artifact_throwing_spear,
 	k_artifact_thunder_hammer,
@@ -255,7 +255,7 @@ enum t_artifact_type
 	k_artifact_tynans_dagger_of_despair,
 	k_artifact_unnatural_armor,
 	k_artifact_unnatural_shield,
-	k_artifact_valders_bow_of_sloth,
+	k_artifact_valders_bow_of_sloth, // the game shows it as Valder's Crossbow of Sloth
 	k_artifact_vampiric_amulet,
 	k_artifact_vial_of_acid,
 	k_artifact_vial_of_blinding_smoke,
@@ -273,7 +273,7 @@ enum t_artifact_type
 	k_artifact_wand_of_ice,
 	k_artifact_wand_of_illusion,
 	k_artifact_wand_of_weakness,
-	k_artifact_warding_robe,
+	k_artifact_warding_robe, // the game shows it as Cloak of Warding
 	k_artifact_warlords_ring,
 	k_artifact_winged_sandals,
 	k_artifact_wizards_ring,

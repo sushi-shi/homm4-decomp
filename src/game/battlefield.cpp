@@ -1724,9 +1724,9 @@ static t_cached_ptr<t_bitmap_group> get_message_icon(double scale)
 VA(0x00566b60, 0x34c)
 void t_battlefield::add_text(t_abstract_combat_object& object, std::string const& text, t_pixel_24 const& color, t_message_icon icon)
 {
-	t_map_point_3d       position = object.get_position();
-	t_screen_point       point;
-	t_cached_ptr<t_font> font;
+	t_map_point_3d               position = object.get_position();
+	t_screen_point               point;
+	t_cached_ptr<t_bitmap_group> bitmaps;
 
 	switch (icon)
 	{
@@ -1820,11 +1820,11 @@ void t_battlefield::remove_creature_label(t_abstract_combat_object* label)
 VA(0x005673c0, 0x263)
 t_map_point_3d t_battlefield::compute_label_position(t_abstract_combat_object const* label, t_map_point_3d const& position) const
 {
-	t_screen_rect                        rect = label->get_rect();
-	t_screen_rect                        other_rect;
-	t_combat_object_list::const_iterator other = m_creature_labels.begin();
-	t_combat_object_list::const_iterator stop = m_creature_labels.end();
-	t_screen_point                       offset(0, 0);
+	t_screen_rect                                                       rect = label->get_rect();
+	t_screen_rect                                                       other_rect;
+	std::list<t_counted_ptr<t_abstract_combat_object> >::const_iterator other = m_creature_labels.begin();
+	std::list<t_counted_ptr<t_abstract_combat_object> >::const_iterator stop = m_creature_labels.end();
+	t_screen_point                                                      offset(0, 0);
 
 	rect += subcell_to_screen_point(position);
 

@@ -1534,6 +1534,7 @@ rva	kind	unit	name
 0x57bc54	data	-	??_7?$t_effect@Vt_combined_effect@t_artifact_prop@@$0DL@@t_artifact_prop@@6B@
 0x57c6fc	data	-	??_7t_icon_visitor@?%C:\Work\game\artifact_spell_icon.cpp2949619787@@6B@
 0x57c9d0	data	attackable_obstacle	??_8t_attackable_obstacle@@7B@
+0x57cb60	data	battlefield	_k_pi
 0x57cbf0	data	-	__real@8@3ff4de27eb2c41f3d800
 0x57cd30	data	-	__real@8@3ff8a3d70a3d70a3d800
 0x57ce70	data	-	??_7?$t_bound_handler_2@Vt_battlefield@@AAVt_combat_creature@@_N@@6B?$t_abstract_function_2@XAAVt_combat_creature@@_N@@@

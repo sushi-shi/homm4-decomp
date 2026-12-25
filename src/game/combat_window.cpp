@@ -1470,11 +1470,16 @@ static void create_river(t_battlefield_terrain_map& map, t_combat_random_number_
 	draw_river(map, start, end, random);
 }
 
+// Evidence: exact with SP5 and RTM. The debug build calls the same four getters of the context at the start (47 7 14 7 14 7 14 7)
+// and makes the size with get_parent(), get_client_rect() and bottom_right() (13 7 7). That the two between the map and the place
+// are the armies is a guess: its get_preset_maps takes them.
 VA(0x0062bf60, 0x71d)
 void t_combat_window::create_battlefield(t_battlefield_creator& creator, bool in_town, t_town_type attacker_boat_type,
                                          t_town_type defender_boat_type, int seed)
 {
 	t_adventure_map*           adventure_map = m_context->get_adventure_map();
+	t_creature_array*          attacker = m_context->get_attacker(); // Dead in retail (never read)
+	t_creature_array*          defender = m_context->get_defender(); // Dead in retail (never read)
 	t_adv_map_point const&     location = m_context->get_location();
 	t_battlefield_terrain_map& map = *m_terrain_map;
 	int                        rows = map.get_size(); // Dead in retail (never read)
@@ -1509,9 +1514,9 @@ void t_combat_window::create_battlefield(t_battlefield_creator& creator, bool in
 		}
 	}
 
-	t_screen_rect rect = m_parent->get_client_rect();
+	t_screen_point size_of_window = get_parent()->get_client_rect().bottom_right();
 
-	m_battlefield = creator.create(t_screen_point(rect.right, rect.bottom), map, preset_maps, is_sea_battle, random(0, 0, 0x2b));
+	m_battlefield = creator.create(size_of_window, map, preset_maps, is_sea_battle, random(0, 0, 0x2b));
 	if (!is_sea_battle)
 		map.establish_transitions();
 	initialize();

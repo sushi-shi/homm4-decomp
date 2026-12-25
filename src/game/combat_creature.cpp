@@ -1490,7 +1490,7 @@ void t_combat_creature::resolve_damage()
 	m_number -= losses;
 	m_last_losses = losses;
 	if (m_new_damage_is_permanent)
-		m_permanent_deaths += losses;
+		increase_permanent_death_count(losses);
 	m_new_damage_is_permanent = false;
 	if (m_number <= 0)
 	{
@@ -2777,6 +2777,12 @@ bool t_combat_creature::check_flinch(t_combat_action_message const& message)
 	return true;
 }
 
+// Evidence: the function had 79 bytes more in October 2002, without a call; what they did is not known. The game has none of them.
+void t_combat_creature::increase_permanent_death_count(int count)
+{
+	m_permanent_deaths += count;
+}
+
 VA(0x005f3cb0, 0x6c)
 void t_combat_creature::kill(int count)
 {
@@ -2809,7 +2815,7 @@ void t_combat_creature::kill_permanently(int count, t_combat_action_message cons
 		}
 		return;
 	}
-	m_permanent_deaths += count;
+	increase_permanent_death_count(count);
 	m_number -= count;
 	battlefield.add_text(*this, format_string("-%i", count), get_message_color(), k_message_icon_killed);
 	// Retail bug: this is what remains, not what was lost; the guardian angel brings back up to that many.
@@ -3993,6 +3999,12 @@ double t_combat_creature::get_threat_type_weight(bool ranged) const
 	return m_ai_data->threat_type_weights[ranged];
 }
 
+// What a point of damage per creature is worth in one turn, without the reduction by the enemy.
+static double get_basic_damage_multiplier(t_combat_creature const& creature, bool ranged)
+{
+	return creature.get_number() * creature.get_offense(ranged) * (creature.get_attacks(ranged) + 1) * 0.5;
+}
+
 // What it costs the owner if the damage of the creature goes down.
 VA(0x005f83b0, 0x2a0)
 double t_combat_creature::get_damage_decrease_ai_value(double amount, bool ranged) const
@@ -4005,7 +4017,7 @@ double t_combat_creature::get_damage_decrease_ai_value(double amount, bool range
 		return 0.0;
 
 	double damage = (get_damage_low() + get_damage_high()) * 0.5;
-	double factor = (get_attacks(ranged) + 1) * get_offense(ranged) * get_number() * 0.5;
+	double factor = get_basic_damage_multiplier(*this, ranged);
 
 	if (ranged)
 		factor *= get_ai_ranged_reduction();
@@ -4394,6 +4406,7 @@ bool t_combat_creature::read(t_combat_reader& reader)
 	m_added_movement = get<short>(stream);
 	m_artifact_spell_cost = get<short>(stream);
 	::read(stream, m_unused_values, sizeof(m_unused_values));
+	assert(!m_is_blocking);
 	m_block_chance = get<short>(stream);
 	m_default_spell = t_spell(get<short>(stream));
 	m_is_defending = get<unsigned char>(stream) != 0;
@@ -4405,6 +4418,8 @@ bool t_combat_creature::read(t_combat_reader& reader)
 	m_got_good_morale = get<unsigned char>(stream) != 0;
 	m_has_leeched = get<unsigned char>(stream) != 0;
 	m_has_regenerated = get<unsigned char>(stream) != 0;
+	assert(!m_in_water);
+	assert(!m_influence_set);
 	m_last_losses = 0;
 	m_guardian_robe = get<short>(stream);
 	if (version < 2)
@@ -4445,6 +4460,7 @@ bool t_combat_creature::read(t_combat_reader& reader)
 	m_robe_blocked_damage = false;
 	m_is_selected = get<unsigned char>(stream) != 0;
 	m_selection_shadow = reader.read_abstract_object();
+	assert(m_spell_animation == 0);
 	m_speed_bonus = get<short>(stream);
 	m_terrain_bonus = 0;
 	m_waiting = get<unsigned char>(stream) != 0;
@@ -4509,7 +4525,7 @@ bool t_combat_creature::write(t_combat_writer& writer) const
 		return false;
 
 	int  place = m_original_place;
-	bool defender = m_belongs_to_defender;
+	bool defender = belongs_to_defender();
 
 	// A hero without a place in the army is looked for: it can have joined during the combat.
 	if (place < 0 && get_hero() != 0)
@@ -4533,6 +4549,8 @@ bool t_combat_creature::write(t_combat_writer& writer) const
 				break;
 			}
 		}
+		// Evidence: 2002 has an assert here; its condition is our reading (i < 2 would be as long).
+		assert(place >= 0);
 	}
 	put<signed char>(stream, place);
 	if (place < 0)

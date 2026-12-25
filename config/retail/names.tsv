@@ -1063,7 +1063,6 @@ rva	kind	unit	name
 0x4a8e30	function	town_prison_window	??_E?$t_bound_handler_1@Vt_town_prison_window@@PAVt_button@@@@W7AEPAXI@Z
 0x4a8e40	function	town_prison_window	??_E?$t_bound_handler_2@Vt_town_prison_window@@PAVt_button@@H@@W7AEPAXI@Z
 0x4a8e60	function	-	??_E?$t_bound_handler_2@Vt_town_prison_window@@PAVt_scrollbar@@H@@W7AEPAXI@Z
-0x4ab0b0	function	town_window	_$E170
 0x4b4210	function	town_window	?layout_arrays@?1??get_layout_array@@YAAAVt_layout_array@?%C:\Work\game\town_window.cpp2264030838@@XZ@$AV?$vector@Vt_layout_array@?%C:\Work\game\town_window.cpp2264030838@@V?$allocator@Vt_layout_array@?%C:\Work\game\town_window.cpp2264030838@@@std@@@std@@A
 0x4c1680	function	-	??_E?$t_bound_handler_2@Vt_creature_detail_display@@PAVt_creature_array_window@@H@@W7AEPAXI@Z
 0x4c16a0	function	-	??_E?$t_bound_handler_1@Vt_town_window@@PAVt_button@@@@W7AEPAXI@Z

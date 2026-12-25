@@ -13,15 +13,18 @@
 #include "town_list_bitmaps.h"
 #include "va.h"
 
-t_bitmap_group_cache        g_small_town_list_bitmaps("town.small_list");
+t_bitmap_group_cache g_small_town_list_bitmaps("town.small_list");
 DATA(0x00ad01d8)
-t_bitmap_layer_cache        g_small_town_list_marker(g_small_town_list_bitmaps, "marker");
-t_bitmap_group_cache        g_town_list_bitmaps("town.list");
+t_bitmap_layer_cache g_small_town_marker(g_small_town_list_bitmaps, "marker");
+t_bitmap_group_cache g_town_list_bitmaps("town.list");
 DATA(0x00ad01c0)
-t_bitmap_layer_cache        g_town_list_marker(g_town_list_bitmaps, "marker");
+t_bitmap_layer_cache g_town_marker(g_town_list_bitmaps, "marker");
 
-DATA(0x00ad01a8)
-static t_external_string const k_text_location("location.town");
+namespace
+{
+	DATA(0x00ad01a8)
+	t_external_string k_micro_map_help("location.town");
+}
 
 VA(0x008a3970, 0x836)
 t_town_list_window::t_town_list_window(t_screen_rect const& rect, t_window* parent, bool is_small)
@@ -30,12 +33,12 @@ t_town_list_window::t_town_list_window(t_screen_rect const& rect, t_window* pare
 	if (is_small)
 	{
 		m_bitmaps = g_small_town_list_bitmaps.get(0);
-		m_marker = g_small_town_list_marker.get(0);
+		m_marker = g_small_town_marker.get(0);
 	}
 	else
 	{
 		m_bitmaps = g_town_list_bitmaps.get(0);
-		m_marker = g_town_list_marker.get(0);
+		m_marker = g_town_marker.get(0);
 	}
 	m_map = 0;
 	m_towns = 0;
@@ -210,7 +213,7 @@ void t_town_list_window::update()
 		item.button->set_released_image(item.picture);
 		item.button->set_visible(true);
 		item.button->set_help_balloon_text(town->get_name());
-		item.map->set_help_balloon_text(replace_keywords(k_text_location, "%town_name", town->get_name()));
+		item.map->set_help_balloon_text(replace_keywords(k_micro_map_help, "%town_name", town->get_name()));
 		item.map->set_visible(true);
 		if (item.built)
 		{

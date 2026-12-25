@@ -65,6 +65,8 @@ private:
 class t_resource_file_dir
 {
 public:
+	static int const k_version;
+
 	t_resource_file_dir();
 
 	void add(t_resource_dir_entry& entry);
@@ -90,8 +92,6 @@ protected:
 		int m_offset;
 		int m_length;
 	};
-
-	static int const k_version;
 
 	int  allocate(int length);
 	void allocate(int offset, int length);

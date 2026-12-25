@@ -275,13 +275,13 @@ void t_game::initialize()
 	{
 	case 1280:
 		height = 1024;
-		if (g_screen_resolutions[2].is_available)
+		if (g_game_graphics_modes[2].is_available)
 			break;
 	default:
 		width = 1024;
 	case 1024:
 		height = 768;
-		if (g_screen_resolutions[1].is_available)
+		if (g_game_graphics_modes[1].is_available)
 			break;
 		width = 800;
 	case 800:

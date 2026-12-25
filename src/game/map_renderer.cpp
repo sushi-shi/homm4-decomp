@@ -683,7 +683,7 @@ namespace
 	template <class t_pixel>
 	void scroll(t_abstract_bitmap<t_pixel>& bitmap, t_screen_rect const& rect, t_screen_point const& distance)
 	{
-		t_screen_point abs_distance(distance.x < 0 ? -distance.x : distance.x, distance.y < 0 ? -distance.y : distance.y);
+		t_screen_point abs_distance(distance.x >= 0 ? distance.x : -distance.x, distance.y >= 0 ? distance.y : -distance.y);
 		t_screen_rect  visible_rect = intersection(rect, t_screen_rect(0, 0, bitmap.get_width(), bitmap.get_height()));
 		t_screen_point size = visible_rect.size() - abs_distance;
 

@@ -3,7 +3,7 @@ name	hash	by	note
 -::greatest_common_divisor(int, int)	47f05236269a	h4-leaf2	size and calls equal to 2002
 -::scale_bitmap16(const t_abstract_bitmap<unsigned short> &, const t_screen_point &)	b9a0add08f03	h4-leaf2	size and calls equal to 2002
 -::t_bitmap16_scaler::accumulate_src_row(const unsigned short *, int)	0f09e772f8c1	h4-leaf2	size and calls equal to 2002
--::t_bitmap16_scaler::fill_dest_row(unsigned short *)	2ee6d1a1ad84	h4-leaf2	exact; Complete differs from 2002, whose form gives 78.52
+-::t_bitmap16_scaler::fill_dest_row(unsigned short *)	a09da0702a98	h4-clean	every distance of 2002: a pointer of its own walks over the row, the sums have a name as in accumulate_src_row
 -::t_bitmap16_scaler::operator()()	9c387ef93373	h4-leaf2	size and calls equal to 2002
 -::t_bitmap16_scaler::t_bitmap16_scaler(const t_abstract_bitmap<unsigned short> &, const t_screen_point &)	064b0e4c2d6c	h4-leaf2	size and calls equal to 2002
 -::t_bitmap16_scaler::t_work_pixel::t_work_pixel()	e77eaf2dc9e1	h4-leaf2	size and calls equal to 2002
@@ -22,6 +22,8 @@ t_battlefield_window::mouse_move(const t_mouse_event &)	80664b4b9bf2	h4-leaf2	si
 t_battlefield_window::paint(t_paint_surface &)	6d055dad6829	h4-leaf2	open since before; nothing lost beside 2002
 t_battlefield_window::remove_underlays()	4ea017a2ad54	h4-leaf2	size and calls equal to 2002
 t_battlefield_window::right_button_up(const t_mouse_event &)	7f5c1df1404e	h4-leaf2	size and calls equal to 2002
+t_battlefield_window::t_battlefield_window(const t_screen_point &, t_window *, t_counted_ptr<t_battlefield>, const t_battlefield_terrain_map &, const std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > &, bool)	b17ec5e5555e	h4-clean	Complete added the shader of the combat area (its counted pointer, its construction and place_object); the rest is equal
 t_battlefield_window::update_cursor()	3b8c2c57ebcf	h4-leaf2	size and calls equal to 2002
 t_battlefield_window::update_cursor(t_screen_point)	6a1aceb9f745	h4-leaf2	size and calls equal to 2002
+t_battlefield_window::~t_battlefield_window()	38f3e0de9a61	h4-clean	Complete added the counted pointer of the shader; the rest is equal
 update_view_rect(t_battlefield &, const t_screen_rect &, t_counted_ptr<t_abstract_combat_object>, const t_screen_rect &, t_battle_view_cells &)	6deda272e6ec	h4-leaf2	size and calls equal to 2002

@@ -67,7 +67,16 @@ bool t_password_entry_listener::wait_for_passwords()
 	}
 	if (is_canceled())
 		return false;
-	return is_finished();
+
+	// The loop stands here and is no call of is_finished: with that call the code of the Chinese edition does not come out.
+	t_entry_map::iterator entry;
+
+	for (entry = m_entries.begin(); entry != m_entries.end(); entry++)
+	{
+		if (!entry->second.is_done)
+			return false;
+	}
+	return true;
 }
 
 VA(0x007da850, 0x31e)

@@ -3459,7 +3459,7 @@ enumerator	t_town_type::k_town_death	include/game/town_type.h	text: death
 enumerator	t_town_type::k_town_life	include/game/town_type.h	text: life
 enumerator	t_town_type::k_town_might	include/game/town_type.h	text: might
 enumerator	t_town_type::k_town_nature	include/game/town_type.h	text: nature
-enumerator	t_town_type::k_town_neutral	include/game/town_type.h	-
+enumerator	t_town_type::k_town_neutral	include/game/town_type.h	text: neutral
 enumerator	t_town_type::k_town_none	include/game/town_type.h	text: none
 enumerator	t_town_type::k_town_order	include/game/town_type.h	text: order
 enumerator	t_town_type::k_town_type_count	include/game/town_type.h	-
@@ -3874,6 +3874,7 @@ constant	-::k_large_size	src/game/adv_object_list_image.cpp	-
 constant	-::k_magic_buildings	src/game/adv_object_list_image.cpp	-
 constant	-::k_misc_buildings	src/game/adv_object_list_image.cpp	-
 constant	-::k_small_size	src/game/adv_object_list_image.cpp	-
+constant	-::k_footprint_version	src/game/adv_object_model.cpp	-
 constant	k_random_artifact_level_count	src/game/adv_object_type.cpp	-
 constant	-::k_map_version	src/game/adv_prison.cpp	-
 constant	-::k_bonus	src/game/adv_sacred_fountain.cpp	-
@@ -4553,6 +4554,7 @@ constant	k_basic_terrain_count	src/game/combat_window.cpp	-
 constant	k_cancel_spell_button	src/game/combat_window.cpp	-
 constant	k_cast_spell_button	src/game/combat_window.cpp	-
 constant	k_cast_spell_hot_keys	src/game/combat_window.cpp	-
+constant	k_cells_per_adventure_tile	src/game/combat_window.cpp	-
 constant	k_chaos_lower_ship	src/game/combat_window.cpp	-
 constant	k_chaos_single_ship	src/game/combat_window.cpp	-
 constant	k_chaos_upper_ship	src/game/combat_window.cpp	-
@@ -5036,13 +5038,13 @@ constant	k_combat_defense_reduction	src/game/hero.cpp	-
 constant	k_combat_offense	src/game/hero.cpp	-
 constant	k_estates_income	src/game/hero.cpp	-
 constant	k_experience_table	src/game/hero.cpp	-
+constant	k_front_of_backpack	src/game/hero.cpp	-
 constant	k_he	src/game/hero.cpp	-
 constant	k_her	src/game/hero.cpp	-
 constant	k_herself	src/game/hero.cpp	-
 constant	k_him	src/game/hero.cpp	-
 constant	k_himself	src/game/hero.cpp	-
 constant	k_his	src/game/hero.cpp	-
-constant	k_front_of_backpack	src/game/hero.cpp	-
 constant	k_magic_resistance	src/game/hero.cpp	-
 constant	k_map_version	src/game/hero.cpp	-
 constant	k_map_version_artifacts	src/game/hero.cpp	-
@@ -5928,11 +5930,11 @@ variable	g_desktop_has_changed	src/game/windows_game.cpp	-
 variable	g_desktop_size	src/game/windows_game.cpp	-
 variable	g_direct_draw	src/game/windows_game.cpp	-
 variable	g_direct_paint_buffer	src/game/windows_game.cpp	-
+variable	g_drag_may_begin	src/game/windows_game.cpp	-
 variable	g_full_screen	src/game/windows_game.cpp	-
 variable	g_ignore_input	src/game/windows_game.cpp	-
 variable	g_instance	src/game/windows_game.cpp	-
 variable	g_is_inactive	src/game/windows_game.cpp	-
-variable	g_left_button_is_down	src/game/windows_game.cpp	-
 variable	g_main_window	src/game/windows_game.cpp	-
 variable	g_mouse_is_captured	src/game/windows_game.cpp	-
 variable	g_mutex	src/game/windows_game.cpp	-
@@ -10247,6 +10249,9 @@ member	-::t_delayed_spell_animation::m_handler	src/game/battlefield.cpp	-
 member	-::t_delayed_spell_animation::m_message	src/game/battlefield.cpp	-
 member	-::t_delayed_spell_animation::m_previous_handler	src/game/battlefield.cpp	-
 member	-::t_delayed_spell_animation::m_spell	src/game/battlefield.cpp	-
+member	t_alpha_iterator::m_alpha	src/game/battlefield_preset_map.cpp	-
+member	t_alpha_iterator::m_height	src/game/battlefield_preset_map.cpp	-
+member	t_alpha_iterator::m_width	src/game/battlefield_preset_map.cpp	-
 member	t_battlefield_terrain_map::t_impl::m_metatile_map	src/game/battlefield_terrain_map.cpp	-
 member	t_battlefield_terrain_map::t_impl::m_tiles	src/game/battlefield_terrain_map.cpp	-
 member	t_battlefield_terrain_map::t_impl::m_vertices	src/game/battlefield_terrain_map.cpp	-

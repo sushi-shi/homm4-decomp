@@ -669,7 +669,7 @@ bool t_armageddon::begin_casting()
 {
 	t_combat_creature_list::iterator iterator = m_battlefield.creatures_begin();
 	t_combat_creature_list::iterator end = m_battlefield.creatures_end();
-	t_counted_ptr<t_combat_creature> target; // Dead in retail (never used): the original constructs and destroys it
+	t_counted_ptr<t_combat_creature> target; // Dead in retail (never used): the game constructs and destroys it
 	std::string                      reason; // Dead in retail (never used): the same
 
 	for (; iterator != end; iterator++)

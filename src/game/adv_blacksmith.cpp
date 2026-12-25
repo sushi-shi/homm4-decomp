@@ -45,6 +45,7 @@ namespace
 }
 
 // By the alignment.
+//
 // Evidence: the table lies in front of those of t_adv_blacksmith::create_items_list, so it stands before that function.
 DATA(0x00a4c7b8)
 static char const* k_conservatory_model_names[] = {

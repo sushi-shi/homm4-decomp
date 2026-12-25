@@ -5411,6 +5411,7 @@ void t_adventure_map::rebuild_shroud_transitions(int team)
 }
 
 // The game has only the copy in read_shroud_transition_maps.
+//
 // Evidence: the function of this name in the 2002 build has these calls and this loop, with the other function in it.
 //
 // Evidence: in 2002 the loop over the cells of a team stands here.

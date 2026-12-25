@@ -316,7 +316,7 @@ VA(0x00867900, 0x1ae)
 bool t_spell_sparks::left_click(t_screen_point const& point)
 {
 	t_combat_creature* creature = m_battlefield.creature_hit_test(point);
-	std::string        text; // Dead in retail (never used): the original constructs and destroys it
+	std::string        text; // Dead in retail (never used): the game constructs and destroys it
 
 	if (creature == 0)
 		return false;

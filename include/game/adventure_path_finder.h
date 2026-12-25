@@ -76,7 +76,8 @@ protected:
 	bool                push(t_path_step& step);
 	// Until the destination is reached, the limit of movement is passed or the handler says that this is enough.
 	void                search_to(t_adv_map_point const* destination, unsigned int limit,
-	                              t_handler_2<t_adventure_path_point const&, bool&> handler);
+	                              t_handler_2<t_adventure_path_point const&, bool&> handler =
+	                                  t_handler_2<t_adventure_path_point const&, bool&>());
 	bool                validate_danger(t_adventure_path_point const& point);
 	bool                validate_point(t_adventure_path_point const& point);
 

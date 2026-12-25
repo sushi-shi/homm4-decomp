@@ -97,7 +97,8 @@ place without a review.
 
 The map of our debug build beside that of October 2002, `homm4 debug-map`. What Complete changed since then has its reason in
 `reviews/debug_map.tsv`, and a function that we lack its verdict in `reviews/absent.tsv`; the model asks the same tables before it
-reports a name that differs from homm4-symbols.
+reports a name that differs from homm4-symbols. `homm4 debug-map --numbers UNIT` compares only the numbers of the initializers and says
+which headers stand in front of the first one that differs.
 
 ```
  debug/UNIT.obj, of here or of the main checkout --> link/debug.map --\

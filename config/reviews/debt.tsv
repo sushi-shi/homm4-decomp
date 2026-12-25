@@ -15,6 +15,10 @@ same constant twice	src/game/*	*k_bonus *	What different places of the map give.
 same constant twice	src/game/adventure_events_*	*k_block_size *	Each event has its own buffer.
 same constant twice	src/game/obstacle_type.cpp	*k_keyword_count *	The lengths of two tables, which happen to agree.
 same constant twice	src/game/weekly_generator.cpp	*k_days_in_week *	Two objects of the map count the days of the week for themselves.
+same constant twice	src/game/heroes4.cpp	*k_text_access_cheat_menu *	The game has the object twice: 0x00aa6390 in cheats, 0x00abd7b8 in heroes4.
+same constant twice	src/game/new_map_options_dialog.cpp	*k_text_win_condition *	The game has the object twice: 0x00ab9a00 in dialog_network_setup, 0x00ac0540 here.
+same constant twice	src/game/new_map_options_dialog.cpp	*k_text_name *	The game has the object twice: 0x00ab9958 in dialog_network_setup, 0x00ac0510 here.
+same constant twice	src/game/kingdom_overview_window.cpp	*k_ring_*	The size of a table that each of the two windows has for itself.
 bare block	src/game/adventure_events_base.cpp	{	The filter writes its rest when it is destroyed, and that has to come before pubsync and compact of the buffer.
 bare block	src/game/image_sequence.cpp	{	The offsetter moves the frames of the source back when it is destroyed.
 bare block	src/game/network_manager.cpp	{	The lock ends there, before the message goes to the processors.

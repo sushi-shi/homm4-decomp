@@ -739,7 +739,7 @@ void t_abstract_town::initialize(t_adventure_map& map)
 	t_owned_adv_object::initialize(map);
 	t_creature_array::initialize();
 	if (m_name.empty())
-		m_name = map.get_random_name(t_stationary_adventure_object::get_type());
+		m_name = map.get_random_name(get_model_type());
 }
 
 void t_abstract_town::read_postplacement(t_adventure_map& map)

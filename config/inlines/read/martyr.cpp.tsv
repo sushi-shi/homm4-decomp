@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-t_martyr_action::operator()()	483dbdb39d3e	-1 (a register), all calls equal; compiled: the 17 calls agree, left one byte, another register
+t_martyr_action::operator()()	9e46af7f94b1	equal to 2002: everything stands inside if (get_number() > 0); with an early return the debug build is one byte longer; before: -1 (a register), all calls equal; compiled: the 17 calls agree, left one byte, another register
 t_martyr_action::t_martyr_action(t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>, int, bool)	e61f7e9e4fdf	equal to 2002
 t_spell_martyr::ai_weight(const t_combat_creature &) const	e0d974215032	equal to 2002
 t_spell_martyr::begin_remote_casting(const t_combat_target_list &)	25d85630ded7	only in Complete, no helper fits

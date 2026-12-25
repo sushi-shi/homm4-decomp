@@ -41,11 +41,11 @@ ai_value	t_artifact_prop::t_income::get_bonus() const	replaced	the game passes t
 army	t_hero::is_male() const	replaced	the text of 2002 that called it is gone in Complete
 army	t_hero::uses_spellcaster_model() const	replaced	the text of 2002 that called it is gone in Complete
 battlefield	t_combat_context::get_garrison() const	replaced	probably in the constructor (0x8cd in 2002, other calls after get_attacker); Complete asks the army of the defender for the level of its castle
-battlefield_preset_map	t_bitmap_layer::get_alpha_depth() const	replaced	the text of 2002 that called it is gone in Complete
-battlefield_preset_map	t_bitmap_layer::get_alpha_mask() const	replaced	the text of 2002 that called it is gone in Complete
-battlefield_preset_map	t_bitmap_layer::get_row(int) const	replaced	the text of 2002 that called it is gone in Complete
-battlefield_preset_map	t_paletted_layer::get_data() const	replaced	the text of 2002 that called it is gone in Complete
-battlefield_preset_map	t_owned_array<unsigned char>::reset(unsigned char *)	replaced	the text of 2002 that called it is gone in Complete
+battlefield_preset_map	t_bitmap_layer::get_alpha_depth() const	put back	the constructor of t_alpha_iterator calls it, as in 2002
+battlefield_preset_map	t_bitmap_layer::get_alpha_mask() const	put back	the constructor of t_alpha_iterator calls it, as in 2002
+battlefield_preset_map	t_bitmap_layer::get_row(int) const	put back	the constructor of t_alpha_iterator calls it, as in 2002
+battlefield_preset_map	t_paletted_layer::get_data() const	put back	the constructor of t_alpha_iterator calls it, as in 2002
+battlefield_preset_map	t_owned_array<unsigned char>::reset(unsigned char *)	put back	the constructor of t_alpha_iterator calls it, as in 2002
 creature_array_window	t_creature_array_window::changed()	replaced	Complete has it with an argument, as the handler has one
 creature_bank	t_player::gain(t_material_array const &)	replaced	gain is an ordinary function of player.cpp in Complete; on_combat_end calls it
 abstract_adv_actor	t_owned_ptr<?abstract_adv_actor::t_highlight_subimage>::swap(t_owned_ptr<?abstract_adv_actor::t_highlight_subimage> &)	put back	operator= of the counted pointer goes through swap
@@ -59,9 +59,9 @@ adventure_frame	t_adventure_map::get_previous_month_creature()	put back	-
 adventure_frame	t_owned_ptr<t_saved_combat>::get() const	replaced	the text of 2002 that called it is gone in Complete
 adventure_map	t_artifact_set::t_artifact_set(bitset<232> const &)	open	the place that had it is not known
 adventure_map	t_carryover_data::get_scenario_score_count() const	put back	-
-adventure_map	t_owned_ptr<t_saved_combat>::t_owned_ptr<t_saved_combat>(t_saved_combat *)	open	the place that had it is not known
-adventure_map	t_owned_ptr<t_saved_combat>::reset(t_saved_combat *)	open	the place that had it is not known
-adventure_map	t_owned_ptr<t_saved_combat>::operator->() const	open	the place that had it is not known
+adventure_map	t_owned_ptr<t_saved_combat>::t_owned_ptr<t_saved_combat>(t_saved_combat *)	replaced	Complete counts m_saved_combat down (clear_saved_combat, 0x4d2160), it is a t_counted_ptr
+adventure_map	t_owned_ptr<t_saved_combat>::reset(t_saved_combat *)	replaced	Complete counts m_saved_combat down (clear_saved_combat, 0x4d2160), it is a t_counted_ptr
+adventure_map	t_owned_ptr<t_saved_combat>::operator->() const	replaced	Complete counts m_saved_combat down (clear_saved_combat, 0x4d2160), it is a t_counted_ptr
 adventure_map	t_owned_ptr<t_shroud_transition_map>::operator*() const	put back	-
 adventure_map	t_basic_isometric_map<t_isometric_vertex_map_base, t_adventure_tile_vertex>::is_valid(t_level_map_point_2d const &) const	put back	-
 adventure_map	t_abstract_function_1<void, t_adventure_event_base *>::t_abstract_function_1<void, t_adventure_event_base *>()	open	the place that had it is not known

@@ -634,7 +634,7 @@ src/game/dialog_adv_spell_target.cpp	6	1	-
 include/game/dialog_altar.h	0	0	-
 src/game/dialog_altar.cpp	6	0	-
 include/game/dialog_beastmaster.h	1	0	-
-src/game/dialog_beastmaster.cpp	5	0	the hut gives no new class: an error of the original, noted at learn_clicked
+src/game/dialog_beastmaster.cpp	5	0	the Witch's Hut can make an Archmage too late: an error of the original, noted at learn_clicked
 include/game/dialog_blacksmith.h	0	0	-
 src/game/dialog_blacksmith.cpp	18	0	-
 include/game/dialog_booty.h	0	0	-
@@ -990,6 +990,7 @@ include/game/owned_array.h	6	0	-
 include/game/owned_ptr.h	10	0	-
 include/game/owned_scriptable_adv_object.h	1	0	-
 include/game/paint_surface.h	6	0	-
+include/game/palette_creator.h	0	0	-
 include/game/password_challenge_listener.h	0	0	-
 include/game/password_entry_listener.h	0	0	-
 include/game/path_arrow.h	0	0	-
@@ -1077,7 +1078,7 @@ src/game/ownable_garrisonable_adv_object.cpp	39	0	-
 src/game/owned_adv_object.cpp	11	0	-
 src/game/owned_scriptable_adv_object.cpp	9	0	-
 src/game/paint_surface.cpp	4	0	-
-src/game/palette_creator.cpp	0	0	-
+src/game/palette_creator.cpp	1	0	-
 src/game/panic.cpp	4	0	-
 src/game/password_challenge_listener.cpp	6	4	the loop of is_finished stands twice, as in the original
 src/game/password_entry_listener.cpp	7	2	the loop of is_finished stands twice, as in the original
@@ -1238,7 +1239,7 @@ src/game/scenario_info_window.cpp	5	0	-
 src/game/school_of_magic.cpp	16	0	read twice
 src/game/score_computer.cpp	6	0	read twice
 include/game/map_renderer.h	4	0	-
-src/game/map_renderer.cpp	230	0	draw_tile_passability: an assertion of 2002 that costs another function; two lines chosen against the debug build
+src/game/map_renderer.cpp	230	0	draw_tile_passability: two lines chosen against the debug build
 
 # 8: scrollbar_bitmaps to windows_rect
 include/game/scrollbar_bitmaps.h	6	0	-

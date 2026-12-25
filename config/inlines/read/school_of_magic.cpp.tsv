@@ -4,7 +4,7 @@ t_school_of_magic::activate_trigger(t_army *, const t_adv_map_point &, t_directi
 t_school_of_magic::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	fab2d415f157	read beside 2002, nothing lost
 t_school_of_magic::get_default_available_skill_set()	dfda94c4b8a1	read beside 2002, nothing lost
 t_school_of_magic::get_version() const	e8bbd2f875d0	read beside 2002, nothing lost
-t_school_of_magic::place(t_adventure_map &, const t_adv_map_point &)	af108a2de34d	one byte (a register) of 2002; compiled: the 27 calls agree, left one byte, another register
+t_school_of_magic::place(t_adventure_map &, const t_adv_map_point &)	ab36527c7a0d	equal to 2002: the body stands inside the condition, no early return; before: one byte (a register) of 2002; compiled: the 27 calls agree, left one byte, another register
 t_school_of_magic::read(std::streambuf &, const t_qualified_adv_object_type &, int)	c022ccdd6d8b	read beside 2002, nothing lost
 t_school_of_magic::read_from_map(std::streambuf &, t_progress_handler *)	06cf3a83df8a	equal to 2002 in size and calls, with else
 t_school_of_magic::right_click(const t_mouse_event &, t_adventure_frame *)	805d1615681b	read beside 2002, nothing lost

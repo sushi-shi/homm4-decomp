@@ -3,6 +3,9 @@
 //
 // Evidence: the debug map has the names of the classes and functions. The members are named after
 // the functions that give them back, and stand in the order of the alphabet.
+//
+// In the debug build this header read <iostream> first. With it here, the units that read the
+// header have as many initializers as there; Complete's units have none of <iostream>.
 #ifndef ADV_OBJECT_MODEL_H
 #define ADV_OBJECT_MODEL_H
 

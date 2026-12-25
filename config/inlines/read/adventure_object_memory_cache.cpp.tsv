@@ -10,7 +10,7 @@ t_adventure_object_cache_manager::remove(unsigned int)	8092cbcf2794	equal to 200
 t_adventure_object_cache_manager::t_adventure_object_cache_manager()	b4f911769096	equal to 2002
 t_adventure_object_cache_manager::update(t_adventure_object *)	5b0e236113a6	equal to 2002
 t_adventure_object_cache_manager::write(std::streambuf &)	792d35be9103	equal to 2002
-t_adventure_object_cache_manager::~t_adventure_object_cache_manager()	b4f911769096	open: 2002 has a call in the body with 15 bytes of arguments and no condition, and 3 bytes behind it take them off, so an ordinary function. An assertion (or _assert without the macro) it is not: the 4 bytes for the state of the exceptions follow it, which VC6 leaves out behind a function of the C library. The code of Complete has nothing there
+t_adventure_object_cache_manager::~t_adventure_object_cache_manager()	a339a4ce2303	equal to 2002 with m_caches.size() in a local that nothing reads: the local lengthens the prologue by 9 bytes, so the call has no argument; the name of the local is ours; before: open: 2002 has a call in the body with 15 bytes of arguments and no condition, and 3 bytes behind it take them off, so an ordinary function. An assertion (or _assert without the macro) it is not: the 4 bytes for the state of the exceptions follow it, which VC6 leaves out behind a function of the C library. The code of Complete has nothing there
 t_adventure_object_memory_cache::decrement()	55aa7d8f0d29	equal to 2002
 t_adventure_object_memory_cache::get_data_buffer()	4f9b81ce06fc	equal to 2002
 t_adventure_object_memory_cache::increment()	d8949c8851dd	equal to 2002

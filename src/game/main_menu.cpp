@@ -23,7 +23,6 @@
 #include "campaign_file_ref.h"
 #include "compressed_filter.h"
 #include "configuration.h"
-#include "debug_message.h"
 #include "dialog_campaign.h"
 #include "dialog_campaign_selection.h"
 #include "dialog_cinematic.h"
@@ -78,6 +77,9 @@
 #include "text_window.h"
 #include "va.h"
 #include "windows_game.h"
+
+// Evidence: in the debug build <iostream> is read here, behind the last header with a number.
+#include "debug_message.h"
 
 extern t_animation_cache       g_sample_cursor;
 extern t_external_string const k_text_cinematic_sound_track; // a number, only where the films have several
@@ -1915,7 +1917,7 @@ bool t_main_menu::process_message(t_counted_ptr<t_network_message> message)
 	case k_message_wrong_password:
 		net_wrong_password(message.get());
 		return true;
-	case k_message_password_canceled:
+	case k_message_password_cancelled:
 		net_password_cancelled(message.get());
 		return true;
 	default:
@@ -1985,7 +1987,7 @@ void t_main_menu::net_enter_password(t_network_message* message)
 
 	if (result == 0)
 	{
-		t_counted_ptr<t_network_message> answer = new t_network_message(k_message_password_canceled);
+		t_counted_ptr<t_network_message> answer = new t_network_message(k_message_password_cancelled);
 
 		put(*answer, static_cast<unsigned char>(color));
 		get_network_manager()->send(0, answer);

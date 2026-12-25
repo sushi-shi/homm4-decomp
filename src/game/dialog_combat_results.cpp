@@ -79,7 +79,7 @@ void play_combat_results_bink_file(t_combat_cinematic_result result, t_window* w
 	if (has_intro)
 		intro_name = k_cinematics[result].intro;
 	loop_name = k_cinematics[result].loop;
-	new t_bink_window(origin, intro_name, loop_name, window, 100, k_cinematics[result].has_sound, false, 0);
+	t_bink_window* bink = new t_bink_window(origin, intro_name, loop_name, window, 100, k_cinematics[result].has_sound, false, 0);
 }
 }
 
@@ -352,11 +352,10 @@ static std::string format_hero_list(t_creature_array const& army, std::string co
 	{
 		t_hero const* hero = army[i].get_hero();
 
-		if (hero != 0)
-		{
-			count++;
-			replacer.add_hero(hero);
-		}
+		if (hero == 0)
+			continue;
+		count++;
+		replacer.add_hero(hero);
 	}
 	if (count == 0)
 		return replace_keywords(single, "%hero_name", k_text_the_army);

@@ -31,7 +31,7 @@ enum t_formation_type
 	k_formation_bridge
 };
 
-// What an army of the computer player does while it waits. A number from 0.
+// What an army that no person leads does while it waits. A number from 0.
 enum t_patrol_type
 {
 	k_patrol_none,

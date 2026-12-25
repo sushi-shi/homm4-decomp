@@ -913,6 +913,12 @@ bool t_battlefield::object_hit_test(t_abstract_combat_object const& object, unsi
 	return object.hit_test(time, point - position);
 }
 
+// Dead in retail (never called).
+int t_battlefield::compute_terrain_height_under_object(t_abstract_combat_object const& object) const
+{
+	return compute_terrain_height_under_object(object, object.get_position());
+}
+
 VA(0x005632e0, 0x149)
 int t_battlefield::compute_terrain_height(t_map_point_2d const& position) const
 {
@@ -951,6 +957,22 @@ int t_battlefield::compute_terrain_height_under_object(t_abstract_combat_object 
 	t_map_point_2d center(position.row + offset, position.column + offset);
 
 	return compute_terrain_height(center);
+}
+
+// Dead in retail (never called).
+t_quad<t_battlefield_cell_vertex&> t_battlefield::get_cell_vertex_quad(t_map_point_2d const& position)
+{
+	t_level_map_point_2d point(position, 0);
+
+	t_battlefield_cell_vertex& top = m_vertices.get(point);
+	point.row++;
+	t_battlefield_cell_vertex& left = m_vertices.get(point);
+	point.column++;
+	t_battlefield_cell_vertex& bottom = m_vertices.get(point);
+	point.row--;
+	t_battlefield_cell_vertex& right = m_vertices.get(point);
+
+	return t_quad<t_battlefield_cell_vertex&>(left, top, right, bottom);
 }
 
 t_point_2d<t_rational<int> > const& t_battlefield::get_view_ratio() const
@@ -1417,6 +1439,21 @@ t_screen_point t_battlefield::subcell_to_screen_point(t_map_point_3d const& posi
 	return result;
 }
 
+// Dead in retail (never called).
+std::list<t_counted_ptr<t_abstract_combat_object> >::iterator
+t_battlefield::object_hit_test(unsigned long time, t_screen_point const& point)
+{
+	std::list<t_counted_ptr<t_abstract_combat_object> >::iterator position = m_objects.begin();
+	std::list<t_counted_ptr<t_abstract_combat_object> >::iterator stop = m_objects.end();
+
+	for (; position != stop; ++position)
+	{
+		if (object_hit_test(**position, time, point))
+			break;
+	}
+	return position;
+}
+
 VA(0x00564e70, 0x251)
 bool t_battlefield::cell_hit_test(t_screen_point const& point, t_map_point_2d& cell) const
 {
@@ -1472,6 +1509,21 @@ t_abstract_combat_object* t_battlefield::attackable_hit_test(t_screen_point cons
 	return 0;
 }
 
+// Dead in retail (never called).
+std::list<t_counted_ptr<t_abstract_combat_object> >::const_iterator
+t_battlefield::object_hit_test(unsigned long time, t_screen_point const& point) const
+{
+	std::list<t_counted_ptr<t_abstract_combat_object> >::const_iterator position = m_objects.begin();
+	std::list<t_counted_ptr<t_abstract_combat_object> >::const_iterator stop = m_objects.end();
+
+	for (; position != stop; ++position)
+	{
+		if (object_hit_test(**position, time, point))
+			break;
+	}
+	return position;
+}
+
 VA(0x005652b0, 0xe4)
 bool t_battlefield::off_map(int size, t_map_point_2d const& position) const
 {
@@ -1514,6 +1566,33 @@ bool t_battlefield::off_map(t_combat_object_base const& object, t_map_point_2d c
 	int                       size = footprint.get_size();
 
 	return off_map(size, position);
+}
+
+// Dead in retail (never called).
+bool t_battlefield::can_place(t_combat_object_base const& object, t_map_point_2d const& position,
+                              t_abstract_combat_object const* ignored) const
+{
+	t_combat_footprint const& footprint = object.get_footprint();
+	int                       size = footprint.get_size();
+	t_map_point_2d            cell;
+	t_map_point_2d            offset;
+	bool const*               stamp = footprint.get();
+	bool                      is_creature = object.is_creature(); // never used
+
+	for (offset.row = 0; offset.row < size; offset.row++)
+	{
+		for (offset.column = 0; offset.column < size; offset.column++)
+		{
+			if (!*stamp++)
+				continue;
+			cell = position + offset;
+			if (!is_valid(cell))
+				return false;
+			if (m_map.get(cell).is_blocked(&object, ignored))
+				return false;
+		}
+	}
+	return true;
 }
 
 VA(0x005653c0, 0xcd)
@@ -3744,6 +3823,14 @@ t_wall_bonus t_battlefield::crosses_wall(t_combat_creature const& attacker, t_at
 	return crosses_wall(attacker.get_footprint_center(), target.get_object()->get_footprint_center());
 }
 
+// Dead in retail (never called).
+bool t_battlefield::can_see_subcell(t_combat_creature const& creature, t_map_point_2d const& position) const
+{
+	t_ranged_result result;
+
+	return can_see_subcell(creature, position, result);
+}
+
 VA(0x00570550, 0xc0)
 bool t_battlefield::can_see_subcell(t_combat_creature const& creature, t_map_point_2d const& position, t_ranged_result& result) const
 {
@@ -4095,6 +4182,12 @@ void t_battlefield::cast_default_spell(t_screen_point const& point)
 	if (!m_spell->begin_casting() || !m_spell->left_click(point))
 		m_spell = 0;
 	set_buttons();
+}
+
+// Dead in retail (never called).
+void t_battlefield::get_attack_angles(t_attackable_object const& target, t_attack_angle_list& result) const
+{
+	get_attack_angles(*m_acting_creature, target, result);
 }
 
 VA(0x00571f20, 0x233)

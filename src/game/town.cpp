@@ -1880,6 +1880,8 @@ int t_town::get_growth(t_town_building building) const
 }
 
 // Dead in retail (never called).
+//
+// Evidence: size and calls of 2002, but which of has(), is_legal() and can_build() it asks does not show there: has() is our reading.
 int t_town::get_growth(t_creature_type creature) const
 {
 	t_creature_traits const& traits = get_traits(creature);

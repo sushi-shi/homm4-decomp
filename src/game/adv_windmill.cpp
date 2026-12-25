@@ -21,6 +21,8 @@ namespace
 {
 	int const k_map_version = 2;
 	int const k_version = 1;
+	// Evidence: adventure_map.h has it too, but the executable has only the two initializers that
+	// this file has without that header.
 	int const k_days_in_week = 7;
 
 	DATA(0x00a97f90)
@@ -69,6 +71,8 @@ void t_adv_windmill::reset()
 	randomize_production();
 }
 
+// Retail bug: if the army has no hero, the music that is stopped here does not come back, as at the
+// dwelling.
 VA(0x00477f70, 0x7ab)
 void t_adv_windmill::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                       t_adventure_frame* frame)

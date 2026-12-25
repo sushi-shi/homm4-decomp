@@ -1046,7 +1046,8 @@ void t_abstract_adventure_map::set_map_name(std::string const& name)
 // is -(row + column), and the object can add something for each of its images. So an object in row
 // 10 and column 12, at -22, is drawn before one in row 11 and column 12, at -23, which covers it.
 // At the same depth the object that was placed later is nearer. The images of one object go in from
-// the last to the first, so there the first is the farthest.
+// the last to the first. So the first is the farthest if they stand, and the nearest if they lie on
+// the ground.
 VA(0x00406f00, 0x5a8)
 void t_abstract_adventure_map::stamp_object_image(int object_id)
 {

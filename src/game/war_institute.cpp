@@ -99,10 +99,11 @@ static void show_upgraded_hero_skill(t_hero* hero, t_skill skill, t_basic_dialog
 	dialog->add_display_window(window, hero->get_name(false));
 }
 
-// Retail bug: the heroes of a computer player learn without paying, the dead ones too.
-//
-// Retail bug: ai_value_to_hero() does not know which skills a map allows here. If a hero of a
-// computer player has none of them to improve, random() divides by 0.
+// Retail bug: no hero of a computer player learns here or at a library. ai_value_to_hero() is no
+// number for all of them, see ai_average_of_upgradable_skill_value(), and the comparison below
+// takes that for 0. What stands behind it is wrong, too, but never runs: the heroes would not pay,
+// the dead ones would learn, and if the map allows no skill that a hero can improve, random() would
+// divide by 0.
 VA(0x008c9fd0, 0xeb8)
 void t_war_institute::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                        t_adventure_frame* frame)

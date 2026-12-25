@@ -180,6 +180,7 @@ bare number:array size	src/game/player.cpp	static int const k_victory_points*?5?
 bare number:array size	src/game/recruit_dialog.cpp	t_screen_rect *_rects?3?;	The bitmaps have three places for materials, _1 to _3, asked for right there.
 bare number:array size	src/game/spell_properties.cpp	static int const k_counts?2??5? = *	For the own alignment and a neighbour, the five levels that the assert behind it names.
 bare number:array size	src/game/transition_coordinates.cpp	int const k_transition_coordinates???3? = {	Column, row and code of each picture.
+bare number:array size	include/game/color_*.h	*?3?*	Red, green and blue, or the axis of each. The debug build names the type t_axis, but none of its values and no count.
 bare number:loop bound	src/game/transition_coordinates.cpp	for (int i = 0; i < 4; i++)	A code is a number of four digits.
 bare number:loop bound	src/game/adventure_ai.cpp	for (int i = 0; i < 5; i++)	So many times the army looks for a destination, farther away each time.
 bare number:loop bound	src/game/*	for (int i = 0; i < 16; i++)	The bits of a mask of 16 bits.
@@ -368,6 +369,7 @@ same constant twice	src/game/*	*k_last_backpack_place *	The two files share no h
 same function twice	include/game/rational.h	as *	The debug build of 2002 has both names.
 same function twice	src/game/dialog_full_army.cpp	*t_full_army_listener::wait_for_answer *	Two classes, each in the unnamed namespace of its file.
 same function twice	src/game/dialog_network_join.cpp	*t_simple_hidden_button::is_contained *	Two classes, each in the unnamed namespace of its file.
+same function twice	src/game/default_artifacts.cpp	get_*	The original has get_movement, get_spell_charges and get_skill as static functions here, and they call only new and the constructor. The functions of artifact_props.h stand for what constructs these effects in the header, as the order of the instances shows; their form is chosen.
 device for the inliner	src/game/window_background.cpp	t_screen_rect*bottom_rect*	The debug build of 2002 constructs it: without it one call is missing there.
 device for the inliner	src/game/window_background.cpp	t_screen_rect*right_rect*	The debug build of 2002 constructs it: without it one call is missing there.
 said to be unused	src/game/new_map_options_dialog.cpp	*five unused ones are ours*	Each of them says so for itself below.

@@ -104,6 +104,8 @@ Outside the archives:
 
 heroes4.exe does not name the files of the editor.
 
+### Put together again
+
 What `rebuild` puts together comes from the values that the readers give, not from the old bytes: numbers of things and
 lengths, where the rows of a layer and the columns of a tile start, the runs of a tile, the summary of the alpha and the
 numbers of the base layers are worked out anew. What the files have besides them:

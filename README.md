@@ -13,11 +13,11 @@ authoritative. Supply your own executables.
 
 <!-- match-score:start -->
 
-**Windows `heroes4.exe`: 99.99% matched (MAX)**
+**Windows `heroes4.exe`: 100.00% matched (MAX)**
 
-- Functions exact: 23,568 / 23,570 (99.99%), 99.89% of the code by size
+- Functions exact: 23,570 / 23,570 (100.00%), 100.00% of the code by size
 - Not solved: 2 of them are exact only through a [flagged lever](docs/cleanup/levers.md), source of ours that steers the compiler
-- Linked executable: 19.09% of the file identical to the original at the same offsets (1,314,516 / 6,885,376 bytes; sizes differ: `.text`), linked 2026-12-25
+- Linked executable: 18.46% of the file identical to the original at the same offsets (1,271,330 / 6,885,376 bytes; sizes differ: `.text`), linked 2026-12-25
 
 <details><summary>Details</summary>
 
@@ -25,8 +25,8 @@ Weighted by size over 4,898,594 bytes of code. A function that is not exact coun
 
 | Score | Functions exact | Weighted | Meaning                                        |
 | :---- | --------------: | -------: | :--------------------------------------------- |
-| CUR   |          23,562 |   99.99% | last measured score                            |
-| MAX   |          23,568 |   99.99% | best result for each function's current source |
+| CUR   |          23,565 |   99.99% | last measured score                            |
+| MAX   |          23,570 |  100.00% | best result for each function's current source |
 
 **Linked executable and the original** (linked 2026-12-25): each section byte for byte at the same file offset, so one
 function that is too long or too short moves every byte behind it. The size in memory of `.data` includes `.bss`. The
@@ -35,12 +35,12 @@ changed in the file later. GOG also wrote `.rsrc` anew; there the section of the
 
 | Section    |       Identical bytes | Identical | Size in the file (original / ours) | Size in memory (original / ours) |
 | :--------- | --------------------: | --------: | ---------------------------------: | -------------------------------: |
-| headers    |         4,092 / 4,096 |    99.90% |                      4,096 / 4,096 |                                  |
-| `.text`    |   274,388 / 5,697,536 |     4.81% |              5,697,536 / 5,697,536 |  5,694,194 / 5,694,274 (differs) |
-| `.rdata`   |     759,592 / 876,544 |    86.65% |                  876,544 / 876,544 |                873,690 / 873,690 |
-| `.data`    |     264,156 / 294,912 |    89.57% |                  294,912 / 294,912 |                587,557 / 587,557 |
+| headers    |         4,093 / 4,096 |    99.92% |                      4,096 / 4,096 |                                  |
+| `.text`    |   229,187 / 5,697,536 |     4.02% |              5,697,536 / 5,697,536 |  5,694,194 / 5,694,274 (differs) |
+| `.rdata`   |     761,618 / 876,544 |    86.88% |                  876,544 / 876,544 |                873,690 / 873,690 |
+| `.data`    |     264,144 / 294,912 |    89.56% |                  294,912 / 294,912 |                587,557 / 587,557 |
 | `.rsrc`    |       12,288 / 12,288 |   100.00% |                    12,288 / 12,288 |                  11,128 / 11,128 |
-| whole file | 1,314,516 / 6,885,376 |    19.09% |              6,885,376 / 6,885,376 |                                  |
+| whole file | 1,271,330 / 6,885,376 |    18.46% |              6,885,376 / 6,885,376 |                                  |
 
 The same two programs with each function and variable laid beside the one of its name, wherever it stands. An address in it
 is equal if it leads to a thing of the same name on both sides. A function that differs in one byte or one such address
@@ -56,14 +56,14 @@ are proven, which only GameSpy's own kit shows and which are chosen stands in
 
 | Section  |              Equal |         Unknown |      Different |      Stand-ins |
 | :------- | -----------------: | --------------: | -------------: | -------------: |
-| `.text`  | 5,531,857 (97.14%) | 113,067 (1.98%) | 24,902 (0.43%) | 24,368 (0.42%) |
-| `.rdata` |   862,709 (98.74%) |   8,646 (0.98%) |  2,187 (0.25%) |    148 (0.01%) |
+| `.text`  | 5,534,305 (97.19%) | 113,082 (1.98%) | 22,439 (0.39%) | 24,368 (0.42%) |
+| `.rdata` |   862,853 (98.75%) |   8,646 (0.98%) |  2,043 (0.23%) |    148 (0.01%) |
 | `.data`  |   277,728 (94.17%) |  15,314 (5.19%) |    766 (0.25%) |  1,104 (0.37%) |
 
-| Module       | Units |      Functions exact MAX | Fuzzy MAX |
-| :----------- | ----: | -----------------------: | --------: |
-| `game`       |   643 | 23,510 / 23,512 (99.99%) |    99.99% |
-| `zlib-1.1.3` |    13 |        58 / 58 (100.00%) |   100.00% |
+| Module       | Units |       Functions exact MAX | Fuzzy MAX |
+| :----------- | ----: | ------------------------: | --------: |
+| `game`       |   643 | 23,512 / 23,512 (100.00%) |   100.00% |
+| `zlib-1.1.3` |    13 |         58 / 58 (100.00%) |   100.00% |
 
 Libraries (outside the scores):
 
@@ -83,14 +83,15 @@ The scores of each function are in [config/match_baseline.tsv](config/match_base
 ## Branches
 
 ```text
-decomp-complete-3.0 (you are here)
+decomp-complete-3.0 (you are here) --homm4 clean--> source-complete-3.0
 ```
 
 - [`decomp-complete-3.0`](https://github.com/sushi-shi/homm4-decomp/tree/decomp-complete-3.0#branches) — Complete 3.0 `heroes4.exe` (Dec 2002), VC6 SP5
+- [`source-complete-3.0`](https://github.com/sushi-shi/homm4-decomp/tree/source-complete-3.0) — the same program as ordinary C++ to read and build, without the decompilation's marks and tools. It is [generated](docs/tooling/clean-source.md) from this branch
 
 The other branches will follow those of
-[homm3-decomp](https://github.com/sushi-shi/homm3-decomp#branches): the same
-source without the tools, small improvements to it, and ports to other systems.
+[homm3-decomp](https://github.com/sushi-shi/homm3-decomp#branches): small
+improvements to the source, and ports to other systems.
 
 ## Pinned executables
 

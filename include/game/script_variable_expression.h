@@ -54,8 +54,8 @@ public:
 }; // SIZE(t_script_numeric_variable, 0x18)
 
 template <>
-class t_script_numeric_expression<k_expression_numeric_variable>
-	: public t_script_numeric_expression_base<k_expression_numeric_variable, t_script_numeric_variable>
+class t_script_numeric_expression<k_script_numeric_variable>
+	: public t_script_numeric_expression_base<k_script_numeric_variable, t_script_numeric_variable>
 {
 };
 
@@ -66,8 +66,8 @@ private:
 }; // SIZE(t_script_boolean_variable, 0x18)
 
 template <>
-class t_script_boolean_expression<k_expression_boolean_variable>
-	: public t_script_boolean_expression_base<k_expression_boolean_variable, t_script_boolean_variable>
+class t_script_boolean_expression<k_script_boolean_variable>
+	: public t_script_boolean_expression_base<k_script_boolean_variable, t_script_boolean_variable>
 {
 };
 

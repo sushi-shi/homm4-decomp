@@ -21,18 +21,16 @@ namespace
 
 	struct t_type_string
 	{
-		t_type_string(t_adv_object_type new_type, int new_subtype, std::string new_name);
+		VA(0x007f4c80, 0x13b)
+		t_type_string(t_adv_object_type new_type, int new_subtype, std::string new_name)
+			: type(new_type), subtype(new_subtype), name(new_name)
+		{
+		}
 
 		t_adv_object_type type;
 		int               subtype; // -1 for all
 		std::string       name;    // in the first column of the table
 	};
-
-	VA(0x007f4c80, 0x13b)
-	inline t_type_string::t_type_string(t_adv_object_type new_type, int new_subtype, std::string new_name)
-		: type(new_type), subtype(new_subtype), name(new_name)
-	{
-	}
 }
 
 DATA(0x00ac17c8)

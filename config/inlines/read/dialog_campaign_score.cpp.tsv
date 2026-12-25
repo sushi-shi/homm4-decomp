@@ -3,6 +3,6 @@ name	hash	note
 t_dialog_campaign_score::close_click(t_button *)	ca8e8a972562	compiled without the last argument of ok_dialog: equal
 t_dialog_campaign_score::create_buttons()	ce8980979d32	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
 t_dialog_campaign_score::create_title()	727ac1f8d292	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
-t_dialog_campaign_score::gather_data(const t_adventure_map *)	e8f5989b1aab	compiled with get_carry_out_data() and the creature of the average in front of the multiplication: equal in all 31 calls; three asserts came back (is_multi_scenario, data, the number of scores)
+t_dialog_campaign_score::gather_data(const t_adventure_map *)	e8f5989b1aab	compiled with get_carry_out_data() and the creature of the average in front of the multiplication: equal in all 31 calls (Complete: 92 with the creature first); three asserts came back (is_multi_scenario, data, the number of scores)
 t_dialog_campaign_score::scroll(t_scrollbar *, int)	ae438f3b40f0	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
 t_dialog_campaign_score::t_dialog_campaign_score(t_adventure_map *, const std::string &, t_window *)	c85d6cbb08b1	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact

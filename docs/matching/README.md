@@ -410,8 +410,11 @@ What this decided about headers:
   `t_windows_game`. 27 units and about ten said so, against four that did.
 - 43 units include `<iostream>` in the debug build and 43 in Complete, but only 24 are the same.
 - `debug_message.h` reads `<iostream>`: every source that sends such a message and its own source have the initializers.
-- In the debug build `adv_object_model.h`, or a header that it reads, had `<iostream>`: all 14 units that include it directly have
-  the initializers there, and none has them in Complete.
+- In the debug build `adv_object_model.h` itself had `<iostream>`, as its first include. All 14 units that include it have the
+  initializers there, and with the line all 14 have as many as in the debug build. Every header that it reads is also read by units
+  without them. `adv_mages_chest` and `adv_medicine_wagon` included it, too, by the same numbers. `adv_border_gate`,
+  `adv_border_guard` and `adv_keymaster_tent` read `<iostream>` between `army.h` and the end of `basic_dialog.h`, and `mine` and
+  `town` later than their `adv_object_model.h` stands with us: which header brought it there is not known.
 - `creature_purchaser.h` only names `t_hero`: with `hero.h` in it `tile_size.h` stood six numbers too late in `adventure_ai`.
 
 ### `<iostream>` without a use

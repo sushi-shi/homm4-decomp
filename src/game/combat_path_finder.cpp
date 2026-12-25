@@ -35,6 +35,78 @@ t_combat_path_finder::t_combat_path_finder(t_combat_creature const& creature, bo
 		m_is_teleporting = false;
 }
 
+// Dead in retail (never called): whether the creature, standing at `position`, would stand in the
+// water of a river. The cells that it covers now and an open gate do not count, and neither does
+// any water under the spell. The game marks such cells in a t_combat_terrain_map.
+//
+// Evidence: size and all calls of both functions are those of the debug build.
+// Chosen for the match, not proven: which spell. Its number is above 127, and this is the only
+// such spell that the combat asks about the ground, in the programs 1.0 and 1.1 as well.
+bool t_combat_path_finder::contains_water(t_map_point_2d const& position) const
+{
+	if (m_creature->is_active(k_spell_terrain_walk))
+		return false;
+
+	t_combat_footprint const& footprint = m_creature->get_footprint();
+	int                       size = footprint.get_size();
+	t_map_point_2d            offset;
+	t_map_point_2d            point;
+	bool const*               cell = footprint.get();
+	t_battlefield const&      battlefield = m_creature->get_battlefield();
+
+	for (offset.row = 0; offset.row < size; offset.row++)
+	{
+		for (offset.column = 0; offset.column < size; offset.column++)
+		{
+			if (!*cell++)
+				continue;
+			point = position + offset;
+
+			t_battlefield_cell const& data = battlefield.get_cell(point);
+
+			if (data.get_creature() == m_creature)
+				continue;
+			if (data.has_gate())
+				continue;
+			if (data.get_terrain_type() == k_terrain_river)
+				return true;
+		}
+	}
+	return false;
+}
+
+// Dead in retail (never called): the same for quicksand.
+bool t_combat_path_finder::contains_quicksand(t_map_point_2d const& position) const
+{
+	if (m_creature->is_active(k_spell_terrain_walk))
+		return false;
+
+	t_combat_footprint const& footprint = m_creature->get_footprint();
+	int                       size = footprint.get_size();
+	t_map_point_2d            offset;
+	t_map_point_2d            point;
+	bool const*               cell = footprint.get();
+	t_battlefield const&      battlefield = m_creature->get_battlefield();
+
+	for (offset.row = 0; offset.row < size; offset.row++)
+	{
+		for (offset.column = 0; offset.column < size; offset.column++)
+		{
+			if (!*cell++)
+				continue;
+			point = position + offset;
+
+			t_battlefield_cell const& data = battlefield.get_cell(point);
+
+			if (data.get_creature() == m_creature || data.has_gate())
+				continue;
+			if (data.is_quicksand())
+				return true;
+		}
+	}
+	return false;
+}
+
 VA(0x0060c810, 0x2c3)
 void t_combat_path_finder::initialize_tower(t_map_rect_2d const& rect, t_map_point_2d const& step)
 {

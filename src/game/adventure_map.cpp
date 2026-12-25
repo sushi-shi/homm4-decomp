@@ -658,7 +658,7 @@ void t_adventure_map::initialize(int size, int level_count, int terrain_random_s
 	for (t_obelisk_color color = t_obelisk_color(0); color < k_obelisk_color_count; enum_incr(color))
 	{
 		m_obelisk_counts[color] = 0;
-		m_obelisk_artifact_positions[color] = t_level_map_point_2d(-1, -1, 0);
+		set_obelisk_artifact_position(color, t_level_map_point_2d(-1, -1, 0));
 	}
 	m_difficulty = difficulty;
 	m_ai.reset(new t_adventure_ai(*this));

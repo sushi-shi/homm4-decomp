@@ -1,17 +1,17 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::get_cache_ptr_map()	2bc3856b860c	names1	equal to 2002
--::t_cache::t_cache(const std::string &)	b4f911769096	names1	equal to 2002
--::t_cache_data::add_reference()	addb381abb3a	names1	equal to 2002
--::t_cache_data::do_get(t_progress_handler *)	018cc2ad9206	names1	equal to 2002
--::t_cache_data::get_size()	cf70b8fb7cdd	names1	equal to 2002
--::t_cache_data::release_memory()	6cb8938e7c34	names1	equal to 2002
--::t_cache_data::remove_reference()	e10fdd53ad4f	names1	equal to 2002
--::t_cache_data::t_cache_data(const std::string &)	2e05b55cff15	names1	equal to 2002
-adv_actor_model_cache_details::t_initializer::t_initializer()	6a41c59a8183	names1	equal to 2002
-get_adv_actor_model_cache(const std::string &)	65720ff0b84b	names1	equal to 2002
-get_adv_model(t_creature_type)	3b07484452bd	names1	equal to 2002
-get_adv_model(t_town_type, bool, bool)	59015c1e1529	names1	equal to 2002
-get_adv_model_name(t_creature_type)	c039c51f61b1	names1	equal to 2002
-get_adv_model_name(t_town_type, bool, bool)	b11649d6a31b	names1	equal to 2002
-map_adv_actor_model_name(const std::string &)	e311ab4e80e8	names1	equal to 2002
+name	hash	note
+-::get_cache_ptr_map()	2bc3856b860c	equal to 2002
+-::t_cache::t_cache(const std::string &)	b4f911769096	equal to 2002
+-::t_cache_data::add_reference()	addb381abb3a	equal to 2002
+-::t_cache_data::do_get(t_progress_handler *)	018cc2ad9206	equal to 2002
+-::t_cache_data::get_size()	cf70b8fb7cdd	equal to 2002
+-::t_cache_data::release_memory()	6cb8938e7c34	equal to 2002
+-::t_cache_data::remove_reference()	e10fdd53ad4f	equal to 2002
+-::t_cache_data::t_cache_data(const std::string &)	2e05b55cff15	equal to 2002
+adv_actor_model_cache_details::t_initializer::t_initializer()	6a41c59a8183	equal to 2002
+get_adv_actor_model_cache(const std::string &)	65720ff0b84b	equal to 2002
+get_adv_model(t_creature_type)	3b07484452bd	equal to 2002
+get_adv_model(t_town_type, bool, bool)	59015c1e1529	equal to 2002
+get_adv_model_name(t_creature_type)	c039c51f61b1	equal to 2002
+get_adv_model_name(t_town_type, bool, bool)	b11649d6a31b	equal to 2002
+map_adv_actor_model_name(const std::string &)	e311ab4e80e8	equal to 2002

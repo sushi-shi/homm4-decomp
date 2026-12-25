@@ -26,12 +26,14 @@
 #include "dialog_charm.h"
 #include "dialog_enemy_runs.h"
 #include "dialog_full_army.h"
+#include "elements_of.h"
 #include "enemy_charm_result.h"
 #include "enum_operators.h"
 #include "external_string.h"
 #include "float_object.h"
 #include "footprint.h"
 #include "hero.h"
+#include "main_window.h"
 #include "options.h"
 #include "path_search_type.h"
 #include "player.h"
@@ -44,7 +46,6 @@
 #include "streambuf_operators.h"
 #include "string_insensitive_compare.h"
 #include "va.h"
-#include "windows_game.h"
 
 DATA(0x00a99b60)
 extern t_external_string const k_text_empty_ship_name("empty_ship_name.misc");
@@ -1740,7 +1741,7 @@ void t_army::compute_initial_alignment_and_xp()
 		}
 	}
 	best = -1;
-	for (i = 0; i < sizeof(experience) / sizeof(experience[0]); i++)
+	for (i = 0; i < ELEMENTS_OF(experience); i++)
 	{
 		if (experience[i] > best)
 		{

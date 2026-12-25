@@ -13,16 +13,16 @@
 #include "angle.h"
 #include "army.h"
 #include "external_string.h"
-#include "keyword_replacer.h"
+#include "main_window.h"
 #include "network_manager.h"
 #include "network_message.h"
 #include "player.h"
+#include "replace_keywords.h"
 #include "simple_dialog.h"
 #include "sound.h"
 #include "sound_configurations.h"
 #include "streambuf_operators.h"
 #include "va.h"
-#include "windows_game.h"
 
 #include <iostream>
 
@@ -295,7 +295,9 @@ void t_gateway_base::teleport_army(t_gateway_base const& exit, t_army* army, t_a
 			ok_dialog(text, true, get_name(), false);
 		get_adventure_sound(k_adventure_sound_teleport_out)->play(get_sound_volume(), false, false);
 	}
-	army->get_map()->record_teleport_event(army, army->get_position(), point);
+
+	bool recorded = army->get_map()->record_teleport_event(army, army->get_position(), point); // Dead in retail (never used)
+
 	army->teleport(point);
 	handler(army);
 	army->update_state();

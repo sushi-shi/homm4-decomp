@@ -1,3 +1,3 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_combat_flinch::t_combat_flinch(t_combat_creature &, t_attackable_object &, const t_combat_action_message &, bool)	4bf2f3ddbe79	h4-spells	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
+name	hash	note
+t_combat_flinch::t_combat_flinch(t_combat_creature &, t_attackable_object &, const t_combat_action_message &, bool)	4bf2f3ddbe79	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact

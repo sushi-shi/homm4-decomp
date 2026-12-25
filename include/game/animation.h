@@ -3,7 +3,6 @@
 #define ANIMATION_H
 
 #include "bitmap_group.h"
-#include "bitmap_group_24.h"
 #include "resource_traits.h"
 #include "screen_point.h"
 

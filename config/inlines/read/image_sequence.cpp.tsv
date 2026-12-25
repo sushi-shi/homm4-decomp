@@ -1,24 +1,24 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::build_layer_name(const t_layer_info &)	528f8e70b9bd	names5	dead in retail; calls as in 2002, its loop there is 21 bytes longer
--::compute_extents(const t_group &, const std::vector<t_image_sequence_frame_info> &, t_screen_rect &, t_screen_rect &)	6a27ddbacf92	names5	equal to 2002
--::copy_frame_info_vector(const std::vector<t_image_sequence_frame_info> &, std::vector<t_image_sequence_frame_info> &)	88f8a1e68561	names5	equal to 2002
--::parse_layer_name(const char *, t_layer_info &)	d1b00d921382	names5	equal to 2002
--::t_bitmap_group_offsetter::t_bitmap_group_offsetter(t_bitmap_group_24 &, const t_screen_point &)	47872cbc9f7f	names5	equal to 2002
--::t_bitmap_group_offsetter::~t_bitmap_group_offsetter()	3b7845dbbff5	names5	equal to 2002
--::t_layer_info::t_layer_info()	9e9e720e717b	names5	equal to 2002
-t_image_sequence::t_image_sequence(const t_image_sequence_24 &, const t_screen_point &)	0edccc7722dc	names5	2002 has no caluate_frame_rect_lists() here; the game's inlining budget shows it
-t_image_sequence::t_image_sequence(const t_image_sequence_24 &, double, const t_screen_point &)	0ebc15db1ce2	names5	equal to 2002
-t_image_sequence_24::read(std::streambuf &)	488f87774248	names5	equal to 2002
-t_image_sequence_24::read_version(std::streambuf &, int, std::string *)	594e0bc09001	names5	equal to 2002
-t_image_sequence_24::set_frames(const t_bitmap_group_24 &)	707e7b0fbb2f	names5	equal to 2002
-t_image_sequence_24::write(std::streambuf &) const	b687e27cf672	names5	dead in retail; 4 bytes more behind write() in 2002
-t_image_sequence_base_base::caluate_frame_rect_lists()	b4f911769096	names5	equal to 2002
-t_image_sequence_base_base::delete_frame(int)	87779331ddff	names5	equal to 2002
-t_image_sequence_base_base::delete_shadow(int)	0da3d9522a44	names5	equal to 2002
-t_image_sequence_base_base::duplicate_frame(int)	fd0ef1e58fee	names5	equal to 2002
-t_image_sequence_base_base::duplicate_shadow(int)	7cb42d1b76c4	names5	equal to 2002
-t_image_sequence_base_base::move_frame(int, int)	eb7c0c8946d2	names5	equal to 2002
-t_image_sequence_base_base::move_shadow(int, int)	c17ab794452c	names5	equal to 2002
-t_image_sequence_base_base::resync_frames()	ab0dd00b9b68	names5	dead in retail; the second half is ours, 2002 asks m_frame_info.size() in the inner loop
-t_image_sequence_base_base::~t_image_sequence_base_base()	b4f911769096	names5	equal to 2002
+name	hash	note
+-::build_layer_name(const t_layer_info &)	528f8e70b9bd	dead in retail; calls as in 2002, its loop there is 21 bytes longer
+-::compute_extents(const t_group &, const std::vector<t_image_sequence_frame_info> &, t_screen_rect &, t_screen_rect &)	6a27ddbacf92	equal to 2002
+-::copy_frame_info_vector(const std::vector<t_image_sequence_frame_info> &, std::vector<t_image_sequence_frame_info> &)	88f8a1e68561	equal to 2002
+-::parse_layer_name(const char *, t_layer_info &)	d1b00d921382	equal to 2002
+-::t_bitmap_group_offsetter::t_bitmap_group_offsetter(t_bitmap_group_24 &, const t_screen_point &)	47872cbc9f7f	equal to 2002
+-::t_bitmap_group_offsetter::~t_bitmap_group_offsetter()	3b7845dbbff5	equal to 2002
+-::t_layer_info::t_layer_info()	9e9e720e717b	equal to 2002
+t_image_sequence::t_image_sequence(const t_image_sequence_24 &, const t_screen_point &)	18bc15fd7186	-11 is the call of caluate_frame_rect_lists(), which Complete has; else equal to 2002; before: 2002 has no caluate_frame_rect_lists() here; the game's inlining budget shows it
+t_image_sequence::t_image_sequence(const t_image_sequence_24 &, double, const t_screen_point &)	0ebc15db1ce2	equal to 2002
+t_image_sequence_24::read(std::streambuf &)	488f87774248	equal to 2002
+t_image_sequence_24::read_version(std::streambuf &, int, std::string *)	594e0bc09001	equal to 2002
+t_image_sequence_24::set_frames(const t_bitmap_group_24 &)	707e7b0fbb2f	equal to 2002
+t_image_sequence_24::write(std::streambuf &) const	b687e27cf672	dead in retail; +4 behind the call of write(): twelve forms of the test do not have it
+t_image_sequence_base_base::caluate_frame_rect_lists()	b4f911769096	equal to 2002
+t_image_sequence_base_base::delete_frame(int)	87779331ddff	equal to 2002
+t_image_sequence_base_base::delete_shadow(int)	0da3d9522a44	equal to 2002
+t_image_sequence_base_base::duplicate_frame(int)	fd0ef1e58fee	equal to 2002
+t_image_sequence_base_base::duplicate_shadow(int)	7cb42d1b76c4	equal to 2002
+t_image_sequence_base_base::move_frame(int, int)	eb7c0c8946d2	equal to 2002
+t_image_sequence_base_base::move_shadow(int, int)	c17ab794452c	equal to 2002
+t_image_sequence_base_base::resync_frames()	7b6fae259de1	dead in retail; equal to 2002 in size and calls; before: dead in retail; the first loop and the last one are those of 2002, the middle one has two calls more there, from +0x268 on: vector[], +1d, +e, +2a, +27; before: dead in retail; the second half is ours, 2002 asks m_frame_info.size() in the inner loop
+t_image_sequence_base_base::~t_image_sequence_base_base()	b4f911769096	equal to 2002

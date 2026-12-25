@@ -1,14 +1,14 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_transition_calculator::set_transitions(t_map &, const t_level_map_point_2d &)	bd8008b4dc4b	h4-inline	read beside 2002, nothing lost
-transition_calculator_details::t_abstract_terrain_map::get_const_tile(const t_level_map_point_2d &) const	103793389345	h4-inline	read beside 2002, nothing lost
-transition_calculator_details::t_abstract_terrain_map::~t_abstract_terrain_map()	b4f911769096	h4-inline	read beside 2002, nothing lost
-transition_calculator_details::t_terrain_map_adapter::get_row_end(int) const	e6b33336a606	h4-inline	read beside 2002, nothing lost
-transition_calculator_details::t_terrain_map_adapter::get_row_start(int) const	e6b33336a606	h4-inline	read beside 2002, nothing lost
-transition_calculator_details::t_terrain_map_adapter::get_size() const	c015c330b1c3	h4-inline	read beside 2002, nothing lost
-transition_calculator_details::t_terrain_map_adapter::get_tile(const t_level_map_point_2d &)	e6b33336a606	h4-inline	read beside 2002, nothing lost
-transition_calculator_details::t_terrain_map_adapter::get_tile(const t_level_map_point_2d &) const	e6b33336a606	h4-inline	read beside 2002, nothing lost
-transition_calculator_details::t_terrain_map_adapter::get_view_size() const	c015c330b1c3	h4-inline	read beside 2002, nothing lost
-transition_calculator_details::t_terrain_map_adapter::is_valid(const t_level_map_point_2d &) const	e6b33336a606	h4-inline	read beside 2002, nothing lost
-transition_calculator_details::t_terrain_map_adapter::is_valid(const t_map_point_2d &) const	e6b33336a606	h4-inline	read beside 2002, nothing lost
-transition_calculator_details::t_terrain_map_adapter::t_terrain_map_adapter<t_map>(t_map &)	1cc420819d02	h4-inline	read beside 2002, nothing lost
+name	hash	note
+t_transition_calculator::set_transitions(t_map &, const t_level_map_point_2d &)	bd8008b4dc4b	read beside 2002, nothing lost
+transition_calculator_details::t_abstract_terrain_map::get_const_tile(const t_level_map_point_2d &) const	103793389345	read beside 2002, nothing lost
+transition_calculator_details::t_abstract_terrain_map::~t_abstract_terrain_map()	b4f911769096	read beside 2002, nothing lost
+transition_calculator_details::t_terrain_map_adapter::get_row_end(int) const	e6b33336a606	read beside 2002, nothing lost
+transition_calculator_details::t_terrain_map_adapter::get_row_start(int) const	e6b33336a606	read beside 2002, nothing lost
+transition_calculator_details::t_terrain_map_adapter::get_size() const	c015c330b1c3	read beside 2002, nothing lost
+transition_calculator_details::t_terrain_map_adapter::get_tile(const t_level_map_point_2d &)	e6b33336a606	read beside 2002, nothing lost
+transition_calculator_details::t_terrain_map_adapter::get_tile(const t_level_map_point_2d &) const	e6b33336a606	read beside 2002, nothing lost
+transition_calculator_details::t_terrain_map_adapter::get_view_size() const	c015c330b1c3	read beside 2002, nothing lost
+transition_calculator_details::t_terrain_map_adapter::is_valid(const t_level_map_point_2d &) const	e6b33336a606	read beside 2002, nothing lost
+transition_calculator_details::t_terrain_map_adapter::is_valid(const t_map_point_2d &) const	e6b33336a606	read beside 2002, nothing lost
+transition_calculator_details::t_terrain_map_adapter::t_terrain_map_adapter<t_map>(t_map &)	1cc420819d02	read beside 2002, nothing lost

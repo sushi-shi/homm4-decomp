@@ -43,7 +43,6 @@ namespace
 	int const k_signature_length = sizeof(k_signature) - 1;
 	int const k_minimum_version = 21;
 	int const k_current_version = 22;
-	int const k_current_multi_scenario_version = 3;
 
 	class t_campaign_file_opener : private t_campaign_file_ref_accessor
 	{
@@ -202,7 +201,7 @@ namespace
 		t_counted_ptr<t_header> header(new t_header);
 
 		if (!header->read(stream, handler))
-			return 0;
+			return t_counted_ptr<t_header>();
 		return header;
 	}
 }
@@ -428,15 +427,16 @@ bool t_multi_scenario_campaign_file_header::has_been_completed() const
 VA(0x005a9c30, 0x5ee)
 bool t_multi_scenario_campaign_file_header::read(std::streambuf& stream, t_progress_handler* handler)
 {
-	int version = get<unsigned short>(stream);
+	int const k_current_version = 3;
+	int       version = get<unsigned short>(stream);
 
-	if (version < 0 || version > k_current_multi_scenario_version)
+	if (version < 0 || version > k_current_version)
 		return false;
 
 	std::string name;
 	std::string description;
 
-	if (!read_string16(stream, name) || version >= 1 && !read_string16(stream, description))
+	if (!read_string16(stream, name) || (version >= 1 && !read_string16(stream, description)))
 		return false;
 	if (version < 2)
 	{
@@ -685,12 +685,12 @@ t_counted_ptr<t_campaign_file_header> create_campaign_file_header(t_campaign_fil
 	t_owned_ptr<std::streambuf> stream(open_campaign_file(ref));
 
 	if (stream.get() == 0)
-		return 0;
+		return t_counted_ptr<t_campaign_file_header>();
 
 	int version;
 
 	if (!read_signature_and_version(*stream, version))
-		return 0;
+		return t_counted_ptr<t_campaign_file_header>();
 
 	bool is_multi_scenario = get<unsigned char>(*stream) != 0;
 
@@ -706,17 +706,17 @@ create_single_scenario_campaign_file_header(t_campaign_file_ref const& ref, t_pr
 	t_owned_ptr<std::streambuf> stream(open_campaign_file(ref));
 
 	if (stream.get() == 0)
-		return 0;
+		return t_counted_ptr<t_single_scenario_campaign_file_header>();
 
 	int version;
 
 	if (!read_signature_and_version(*stream, version))
-		return 0;
+		return t_counted_ptr<t_single_scenario_campaign_file_header>();
 
 	bool is_multi_scenario = get<unsigned char>(*stream) != 0;
 
 	if (is_multi_scenario)
-		return 0;
+		return t_counted_ptr<t_single_scenario_campaign_file_header>();
 	return create_and_read<t_single_scenario_campaign_file_header>(*stream, handler);
 }
 
@@ -727,24 +727,22 @@ create_multi_scenario_campaign_file_header(t_campaign_file_ref const& ref, t_pro
 	t_owned_ptr<std::streambuf> stream(open_campaign_file(ref));
 
 	if (stream.get() == 0)
-		return 0;
+		return t_counted_ptr<t_multi_scenario_campaign_file_header>();
 
 	int version;
 
 	if (!read_signature_and_version(*stream, version))
-		return 0;
+		return t_counted_ptr<t_multi_scenario_campaign_file_header>();
 
 	bool is_multi_scenario = get<unsigned char>(*stream) != 0;
 
 	if (!is_multi_scenario)
-		return 0;
+		return t_counted_ptr<t_multi_scenario_campaign_file_header>();
 	return create_and_read<t_multi_scenario_campaign_file_header>(*stream, handler);
 }
 
 VA(0x005ab8d0, 0x7c)
 std::auto_ptr<std::streambuf> open_campaign_file(t_campaign_file_ref const& ref)
 {
-	t_campaign_file_opener opener;
-
-	return opener(ref);
+	return t_campaign_file_opener()(ref);
 }

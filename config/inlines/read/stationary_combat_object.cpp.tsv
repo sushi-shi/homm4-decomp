@@ -1,37 +1,38 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_stationary_combat_object::blocks_movement() const	f141026204c5	codecs2	equal to 2002
-t_stationary_combat_object::can_be_attacked() const	5bebaf22a5a7	codecs2	equal to 2002
-t_stationary_combat_object::can_be_destroyed() const	92128ee75329	codecs2	equal to 2002
-t_stationary_combat_object::draw_shadow_to(unsigned long, const t_screen_rect &, t_abstract_bitmap<unsigned short> &, const t_screen_point &) const	a268d7d3e8a3	codecs2	equal to 2002
-t_stationary_combat_object::draw_shadow_to(unsigned long, t_abstract_bitmap<unsigned short> &, const t_screen_point &) const	02042372145f	codecs2	equal to 2002
-t_stationary_combat_object::draw_to(unsigned long, const t_screen_rect &, t_abstract_bitmap<unsigned short> &, const t_screen_point &) const	39086645d125	codecs2	equal to 2002
-t_stationary_combat_object::draw_to(unsigned long, t_abstract_bitmap<unsigned short> &, const t_screen_point &) const	4de250483e36	codecs2	equal to 2002
-t_stationary_combat_object::get_attackable_object()	68ddd895e389	codecs2	equal to 2002
-t_stationary_combat_object::get_compound_object() const	04ee0f1f8ccd	codecs2	equal to 2002
-t_stationary_combat_object::get_depth() const	f5a811002f32	codecs2	equal to 2002
-t_stationary_combat_object::get_footprint_size() const	b244bce38772	codecs2	equal to 2002
-t_stationary_combat_object::get_height() const	65f9b9343905	codecs2	equal to 2002
-t_stationary_combat_object::get_object_type() const	de70c9934b77	codecs2	equal to 2002
-t_stationary_combat_object::get_obstacle_type() const	32d1e3393275	codecs2	equal to 2002
-t_stationary_combat_object::get_rect() const	21210771c836	codecs2	equal to 2002
-t_stationary_combat_object::get_rect(unsigned long) const	b2cb4fc0fac6	codecs2	equal to 2002
-t_stationary_combat_object::get_shadow_rect() const	57f3c9982599	codecs2	equal to 2002
-t_stationary_combat_object::get_shadow_rect(unsigned long) const	b684b3acade4	codecs2	equal to 2002
-t_stationary_combat_object::hinders_movement() const	52e100bfd199	codecs2	equal to 2002
-t_stationary_combat_object::hit_test(unsigned long, const t_screen_point &) const	70ed49d6c4c5	codecs2	equal to 2002
-t_stationary_combat_object::increment_frame()	e9370141e862	codecs2	equal to 2002 but for member offsets
-t_stationary_combat_object::is_animated() const	8d4fe7c60984	codecs2	equal to 2002
-t_stationary_combat_object::is_permanent() const	555a2a3b80ff	codecs2	equal to 2002
-t_stationary_combat_object::is_underlay() const	4def9f6cb332	codecs2	equal to 2002
-t_stationary_combat_object::needs_redrawing(unsigned long, unsigned long) const	471923a36e09	codecs2	equal to 2002
-t_stationary_combat_object::obscures_vision() const	1285d2c6e32c	codecs2	equal to 2002
-t_stationary_combat_object::on_idle()	b0539c925489	codecs2	equal to 2002
-t_stationary_combat_object::on_removed()	f84c4497e55e	codecs2	equal to 2002 but for member offsets
-t_stationary_combat_object::place_during_read(t_battlefield &)	4fd21f7d235f	codecs2	Complete: finds the object by its id
-t_stationary_combat_object::read(t_combat_reader &)	45342145c907	codecs2	Complete: reads the id, and depends on the version
-t_stationary_combat_object::set_frame(int)	5cac6b3923ce	codecs2	equal to 2002 but for member offsets
-t_stationary_combat_object::t_stationary_combat_object(t_battlefield &, const t_combat_object_model_cache &, bool)	f6e462217ca4	leaf5	both constructors read; first: the two asserts of 2002 are in (one segment; the segment is set, with operator!=), all its 29 calls fit; has_id is Complete's; before: only in Complete, no helper fits
-t_stationary_combat_object::t_stationary_combat_object(t_battlefield &, t_compound_object *)	f55785562ee9	leaf5	both constructors read; first: the two asserts of 2002 are in (one segment; the segment is set, with operator!=), all its 29 calls fit; has_id is Complete's
-t_stationary_combat_object::write(t_combat_writer &) const	1f582bdd2a52	codecs2	Complete: writes the id
-t_stationary_combat_object::~t_stationary_combat_object()	b4f911769096	codecs2	equal to 2002
+name	hash	note
+t_stationary_combat_object::blocks_movement() const	f141026204c5	equal to 2002
+t_stationary_combat_object::can_be_attacked() const	5bebaf22a5a7	equal to 2002
+t_stationary_combat_object::can_be_destroyed() const	92128ee75329	equal to 2002
+t_stationary_combat_object::draw_shadow_to(unsigned long, const t_screen_rect &, t_abstract_bitmap<unsigned short> &, const t_screen_point &) const	a268d7d3e8a3	equal to 2002
+t_stationary_combat_object::draw_shadow_to(unsigned long, t_abstract_bitmap<unsigned short> &, const t_screen_point &) const	02042372145f	equal to 2002
+t_stationary_combat_object::draw_to(unsigned long, const t_screen_rect &, t_abstract_bitmap<unsigned short> &, const t_screen_point &) const	39086645d125	equal to 2002
+t_stationary_combat_object::draw_to(unsigned long, t_abstract_bitmap<unsigned short> &, const t_screen_point &) const	4de250483e36	equal to 2002
+t_stationary_combat_object::get_attackable_object()	68ddd895e389	equal to 2002
+t_stationary_combat_object::get_compound_object() const	04ee0f1f8ccd	equal to 2002
+t_stationary_combat_object::get_depth() const	39d8872dd6fb	equal to 2002
+t_stationary_combat_object::get_footprint_size() const	b244bce38772	equal to 2002
+t_stationary_combat_object::get_height() const	65f9b9343905	equal to 2002
+t_stationary_combat_object::get_object_type() const	de70c9934b77	equal to 2002
+t_stationary_combat_object::get_obstacle_type() const	32d1e3393275	equal to 2002
+t_stationary_combat_object::get_rect() const	21210771c836	equal to 2002
+t_stationary_combat_object::get_rect(unsigned long) const	b2cb4fc0fac6	equal to 2002
+t_stationary_combat_object::get_shadow_rect() const	57f3c9982599	equal to 2002
+t_stationary_combat_object::get_shadow_rect(unsigned long) const	b684b3acade4	equal to 2002
+t_stationary_combat_object::hinders_movement() const	52e100bfd199	equal to 2002
+t_stationary_combat_object::hit_test(unsigned long, const t_screen_point &) const	70ed49d6c4c5	equal to 2002
+t_stationary_combat_object::increment_frame()	e9370141e862	equal to 2002 but for the place of m_battlefield (+3 at both uses, a larger base class there)
+t_stationary_combat_object::is_animated() const	8d4fe7c60984	equal to 2002
+t_stationary_combat_object::is_permanent() const	555a2a3b80ff	equal to 2002
+t_stationary_combat_object::is_underlay() const	4def9f6cb332	equal to 2002
+t_stationary_combat_object::needs_redrawing(unsigned long, unsigned long) const	471923a36e09	equal to 2002
+t_stationary_combat_object::obscures_vision() const	1285d2c6e32c	equal to 2002
+t_stationary_combat_object::on_idle()	b0539c925489	equal to 2002
+t_stationary_combat_object::on_removed()	f84c4497e55e	equal to 2002 but for the place of m_battlefield (+3, a larger base class there)
+t_stationary_combat_object::place_during_read(t_battlefield &)	4fd21f7d235f	not explained: 2002 goes on behind place_object with four calls more, which Complete does not have: one on a this without an offset, two that fit pointer->question, and an assert by its length
+t_stationary_combat_object::read(t_combat_reader &)	fe3c9fdc8b8b	the version handed to read_data and the id are Complete's; else equal to 2002
+t_stationary_combat_object::set_frame(int)	5cac6b3923ce	equal to 2002 but for the place of m_battlefield (+3 at both uses, a larger base class there)
+t_stationary_combat_object::t_stationary_combat_object(t_battlefield &, const t_combat_object_model_cache &, bool)	f6e462217ca4	has_id and the id are Complete's; else equal to 2002, where m_battlefield is 4 bytes farther and so beyond 0x80 (+3): a larger base class, as in combat_actor
+t_stationary_combat_object::t_stationary_combat_object(t_battlefield &, t_compound_object *)	f55785562ee9	the id is Complete's; else equal to 2002 but for the place of m_battlefield (+3, a larger base class there)
+t_stationary_combat_object::write(t_combat_writer &) const	1f582bdd2a52	the id is Complete's; else equal to 2002
+t_stationary_combat_object::~t_stationary_combat_object()	b4f911769096	equal to 2002
+t_stationary_combat_object::on_placed()	b4f911769096	in the map of 2002 and in the Mac's table, equal to 2002 in size and calls; Complete folds it with other empty functions

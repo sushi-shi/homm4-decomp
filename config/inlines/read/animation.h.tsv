@@ -1,15 +1,15 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-read(std::streambuf &, t_animation_24 &)	de802df73940	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_animation::get_frame(int) const	39b9d4c55242	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_animation::t_animation()	b4f911769096	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_animation_base::get_base_point() const	83c25d2091d4	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_animation_base::get_frame_count() const	7a0ae56aa976	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_animation_base::get_frame_delay() const	11f6d4a14996	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_animation_base::get_frame_order() const	c985739505e8	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_animation_base::set_base_point(const t_screen_point &)	28dee13d51b1	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_animation_base::set_frame_delay(int)	b66b889cfe26	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_animation_base::set_frame_order(const std::vector<int> &)	2fa0cf36798c	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_animation_base::set_is_valid(bool, bool)	2fbd002ea63a	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_animation_base::x_is_valid() const	c68b781d313b	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_animation_base::y_is_valid() const	6675583cec7b	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+name	hash	note
+read(std::streambuf &, t_animation_24 &)	de802df73940	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_animation::get_frame(int) const	39b9d4c55242	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_animation::t_animation()	b4f911769096	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_animation_base::get_base_point() const	83c25d2091d4	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_animation_base::get_frame_count() const	7a0ae56aa976	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_animation_base::get_frame_delay() const	11f6d4a14996	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_animation_base::get_frame_order() const	c985739505e8	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_animation_base::set_base_point(const t_screen_point &)	28dee13d51b1	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_animation_base::set_frame_delay(int)	b66b889cfe26	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_animation_base::set_frame_order(const std::vector<int> &)	2fa0cf36798c	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_animation_base::set_is_valid(bool, bool)	2fbd002ea63a	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_animation_base::x_is_valid() const	c68b781d313b	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_animation_base::y_is_valid() const	6675583cec7b	read whole; the calls lie where 2002 has them, nothing of the database fits

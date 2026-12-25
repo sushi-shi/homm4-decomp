@@ -1,67 +1,67 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::choose_set(t_full_terrain_type, t_full_terrain_type)	34b64c48ad31	h4-inline	read beside 2002, nothing lost
--::choose_set(t_road_type, t_road_type)	40db597d9a98	h4-inline	read beside 2002, nothing lost
--::choose_set(t_tile_visibility, t_tile_visibility)	bf2d10bfaa23	h4-inline	read beside 2002, nothing lost
--::clamp_to_map(const t_map &, t_map_point_2d &)	c4193679de8e	h4-inline	read beside 2002, nothing lost
--::get_diagonal_priority(t_full_terrain_type)	a693e4886257	h4-inline	read beside 2002, nothing lost
--::get_diagonal_priority(t_road_type)	bae4695ca920	h4-inline	read beside 2002, nothing lost
--::get_edge_priority(t_full_terrain_type)	d4b9035e44ed	h4-inline	read beside 2002, nothing lost
--::get_edge_priority(t_tile_visibility)	bae4695ca920	h4-inline	read beside 2002, nothing lost
--::get_terrain_evaluation_type_vector()	3f8041d2b722	h4-inline	read beside 2002, nothing lost
--::initialize_transition_ids()	661a4502ae89	h4-inline	read beside 2002, nothing lost
--::mask_group(int)	c28347364426	h4-inline	read beside 2002, nothing lost
--::same_group(int, int)	54aa09cda88e	h4-inline	read beside 2002, nothing lost
--::select_land_set()	2781a93de4f7	h4-inline	read beside 2002, nothing lost
--::select_land_to_water_set()	353893e90f7e	h4-inline	read beside 2002, nothing lost
--::select_road_set()	d35cde0cdb14	h4-inline	read beside 2002, nothing lost
--::select_water_to_land_set()	9fb1dcf21e5f	h4-inline	read beside 2002, nothing lost
--::t_calculator_base::add_transition(t_type, int)	ee947b1d02e4	h4-inline	read beside 2002, nothing lost
--::t_calculator_base::calculate_transitions(const t_map &, const t_level_map_point_2d &, std::vector<t_transition> &)	cd31c976cd18	h4-inline	read beside 2002, nothing lost
--::t_calculator_base::corner_is_same()	f482c015c7db	h4-inline	read beside 2002, nothing lost
--::t_calculator_base::left_is_same()	d7aa8392eeae	h4-inline	read beside 2002, nothing lost
--::t_calculator_base::left_matches_right()	5ffba093de20	h4-inline	read beside 2002, nothing lost
--::t_calculator_base::merge_equivalent_transitions(const std::vector<t_transition> &, std::vector<t_transition> &)	5e757ffdd9e3	h4-inline	read beside 2002, nothing lost
--::t_calculator_base::right_is_same()	a0af357d01a7	h4-inline	read beside 2002, nothing lost
--::t_calculator_base::transition_vectors_differ(const std::vector<t_transition> &, const std::vector<t_transition> &)	8fb55a5bfcb3	h4-inline	read beside 2002, nothing lost
--::t_calculator_base::write_transitions(std::vector<t_transition> &)	99830d5982d6	h4-inline	read beside 2002, nothing lost
--::t_road_mask_code_array::clear()	86c56b4992f4	h4-inline	read beside 2002, nothing lost
--::t_road_mask_code_array::operator[](t_road_type)	1b6d293fe7b9	h4-inline	read beside 2002, nothing lost
--::t_road_transition_traits::get_evaluation_type_count()	8d523b9e9bda	h4-inline	read beside 2002, nothing lost
--::t_road_transition_traits::get_type(const t_abstract_tile *)	138af166e0b7	h4-inline	read beside 2002, nothing lost
--::t_road_transition_traits::get_type(const t_road_transition &)	e656251a9672	h4-inline	read beside 2002, nothing lost
--::t_road_transition_traits::set_type(t_road_transition &, t_road_type)	b8bdcbf8037e	h4-inline	read beside 2002, nothing lost
--::t_shroud_map::t_shroud_map(const t_abstract_adventure_map &, int)	060b6816abef	h4-inline	read beside 2002, nothing lost
--::t_shroud_mask_code_array::clear()	eeed6112665d	h4-inline	read beside 2002, nothing lost
--::t_shroud_mask_code_array::operator[](t_tile_visibility)	d77ff581b280	h4-inline	read beside 2002, nothing lost
--::t_shroud_tile::t_shroud_tile()	b4f911769096	h4-inline	read beside 2002, nothing lost
--::t_shroud_tile::t_shroud_tile(const t_abstract_adventure_tile *, int)	d6f7ff8856ef	h4-inline	read beside 2002, nothing lost
--::t_shroud_transition_traits::get_evaluation_type(int)	bae4695ca920	h4-inline	read beside 2002, nothing lost
--::t_shroud_transition_traits::get_evaluation_type_count()	3611020e0285	h4-inline	read beside 2002, nothing lost
--::t_shroud_transition_traits::get_type(const t_shroud_transition &)	c7affff150a8	h4-inline	read beside 2002, nothing lost
--::t_shroud_transition_traits::get_type(t_shroud_tile)	37488700d288	h4-inline	read beside 2002, nothing lost
--::t_shroud_transition_traits::set_type(t_shroud_transition &, t_tile_visibility)	217e53885645	h4-inline	read beside 2002, nothing lost
--::t_terrain_mask_code_array::clear()	9fb7608b8a62	h4-inline	read beside 2002, nothing lost
--::t_terrain_mask_code_array::operator[](t_full_terrain_type)	c39edaeba5f9	h4-inline	read beside 2002, nothing lost
--::t_terrain_transition_traits::get_evaluation_type(int)	e8b332bcd6ce	h4-inline	read beside 2002, nothing lost
--::t_terrain_transition_traits::get_evaluation_type_count()	aef70102c257	h4-inline	read beside 2002, nothing lost
--::t_terrain_transition_traits::get_type(const t_abstract_tile *)	9d7c9718fc81	h4-inline	read beside 2002, nothing lost
--::t_terrain_transition_traits::get_type(const t_terrain_transition &)	dcb1601ee6ad	h4-inline	read beside 2002, nothing lost
--::t_terrain_transition_traits::set_type(t_terrain_transition &, t_full_terrain_type)	16aba74485a0	h4-inline	read beside 2002, nothing lost
--::t_terrain_transition_traits_base::get_tile(const t_abstract_terrain_map &, const t_level_map_point_2d &, t_direction)	5463112a2fc9	h4-inline	read beside 2002, nothing lost
-operator!=(const t_full_terrain_type &, const t_full_terrain_type &)	7f34e43857cc	h4-inline	read beside 2002, nothing lost
-operator==(const t_full_terrain_type &, const t_full_terrain_type &)	840c674762a1	h4-inline	read beside 2002, nothing lost
-t_full_terrain_type::get_subtype() const	3a6b5927ceaf	h4-inline	read beside 2002, nothing lost
-t_full_terrain_type::get_type() const	0053d891fccb	h4-inline	read beside 2002, nothing lost
-t_full_terrain_type::operator t_terrain_type() const	0053d891fccb	h4-inline	read beside 2002, nothing lost
-t_full_terrain_type::t_full_terrain_type()	b4f911769096	h4-inline	read beside 2002, nothing lost
-t_full_terrain_type::t_full_terrain_type(t_terrain_type, int)	f02089dbca88	h4-inline	read beside 2002, nothing lost
-t_shroud_transition_calculator::set_transitions(t_abstract_adventure_map &, int, const t_level_map_point_2d &)	713ac43fd6f0	h4-inline	read beside 2002, nothing lost
-t_shroud_transition_calculator::t_impl::t_impl()	5f1bede6675c	h4-inline	read beside 2002, nothing lost
-t_shroud_transition_calculator::t_shroud_transition_calculator()	9b8c2d32ad3e	h4-inline	read beside 2002, nothing lost
-t_shroud_transition_calculator::~t_shroud_transition_calculator()	b4f911769096	h4-inline	read beside 2002, nothing lost
-t_transition_calculator::do_set_transitions(t_abstract_terrain_map &, const t_level_map_point_2d &)	c8a44399a7b6	h4-inline	read beside 2002, nothing lost
-t_transition_calculator::t_impl::set_transitions(t_abstract_terrain_map &, const t_level_map_point_2d &)	295e5a7aedec	h4-inline	read beside 2002, nothing lost
-t_transition_calculator::t_impl::t_impl()	5f1bede6675c	h4-inline	read beside 2002, nothing lost
-t_transition_calculator::t_transition_calculator()	e1a782efc459	h4-inline	read beside 2002, nothing lost
-t_transition_calculator::~t_transition_calculator()	b4f911769096	h4-inline	read beside 2002, nothing lost
+name	hash	note
+-::choose_set(t_full_terrain_type, t_full_terrain_type)	34b64c48ad31	read beside 2002, nothing lost
+-::choose_set(t_road_type, t_road_type)	40db597d9a98	read beside 2002, nothing lost
+-::choose_set(t_tile_visibility, t_tile_visibility)	bf2d10bfaa23	read beside 2002, nothing lost
+-::clamp_to_map(const t_map &, t_map_point_2d &)	c4193679de8e	read beside 2002, nothing lost
+-::clamp_to_map(int, const t_screen_point &, t_map_point_2d &)	92166e5abd70	+30 and no call: the length of five more named locals, which ones is not to be seen
+-::get_diagonal_priority(t_full_terrain_type)	a693e4886257	read beside 2002, nothing lost
+-::get_diagonal_priority(t_road_type)	bae4695ca920	read beside 2002, nothing lost
+-::get_edge_priority(t_full_terrain_type)	d4b9035e44ed	read beside 2002, nothing lost
+-::get_edge_priority(t_tile_visibility)	bae4695ca920	read beside 2002, nothing lost
+-::get_terrain_evaluation_type_vector()	3f8041d2b722	read beside 2002, nothing lost
+-::initialize_transition_ids()	661a4502ae89	read beside 2002, nothing lost
+-::mask_group(int)	c28347364426	read beside 2002, nothing lost
+-::same_group(int, int)	54aa09cda88e	read beside 2002, nothing lost
+-::select_land_set()	2781a93de4f7	read beside 2002, nothing lost
+-::select_land_to_water_set()	353893e90f7e	read beside 2002, nothing lost
+-::select_road_set()	d35cde0cdb14	read beside 2002, nothing lost
+-::select_water_to_land_set()	9fb1dcf21e5f	read beside 2002, nothing lost
+-::t_calculator_base::add_transition(t_type, int)	ee947b1d02e4	read beside 2002, nothing lost
+-::t_calculator_base::calculate_transitions(const t_map &, const t_level_map_point_2d &, std::vector<t_transition> &)	cd31c976cd18	read beside 2002, nothing lost
+-::t_calculator_base::corner_is_same()	f482c015c7db	read beside 2002, nothing lost
+-::t_calculator_base::left_is_same()	d7aa8392eeae	read beside 2002, nothing lost
+-::t_calculator_base::left_matches_right()	5ffba093de20	read beside 2002, nothing lost
+-::t_calculator_base::merge_equivalent_transitions(const std::vector<t_transition> &, std::vector<t_transition> &)	5e757ffdd9e3	read beside 2002, nothing lost
+-::t_calculator_base::right_is_same()	a0af357d01a7	read beside 2002, nothing lost
+-::t_calculator_base::transition_vectors_differ(const std::vector<t_transition> &, const std::vector<t_transition> &)	8fb55a5bfcb3	read beside 2002, nothing lost
+-::t_calculator_base::write_transitions(std::vector<t_transition> &)	99830d5982d6	read beside 2002, nothing lost
+-::t_road_mask_code_array::clear()	86c56b4992f4	read beside 2002, nothing lost
+-::t_road_mask_code_array::operator[](t_road_type)	1b6d293fe7b9	read beside 2002, nothing lost
+-::t_road_transition_traits::get_evaluation_type_count()	8d523b9e9bda	read beside 2002, nothing lost
+-::t_road_transition_traits::get_type(const t_abstract_tile *)	138af166e0b7	read beside 2002, nothing lost
+-::t_road_transition_traits::get_type(const t_road_transition &)	e656251a9672	read beside 2002, nothing lost
+-::t_road_transition_traits::set_type(t_road_transition &, t_road_type)	b8bdcbf8037e	read beside 2002, nothing lost
+-::t_shroud_mask_code_array::clear()	eeed6112665d	read beside 2002, nothing lost
+-::t_shroud_mask_code_array::operator[](t_tile_visibility)	d77ff581b280	read beside 2002, nothing lost
+-::t_shroud_tile::t_shroud_tile()	b4f911769096	read beside 2002, nothing lost
+-::t_shroud_tile::t_shroud_tile(const t_abstract_adventure_tile *, int)	d6f7ff8856ef	read beside 2002, nothing lost
+-::t_shroud_transition_traits::get_evaluation_type(int)	bae4695ca920	read beside 2002, nothing lost
+-::t_shroud_transition_traits::get_evaluation_type_count()	3611020e0285	read beside 2002, nothing lost
+-::t_shroud_transition_traits::get_type(const t_shroud_transition &)	c7affff150a8	read beside 2002, nothing lost
+-::t_shroud_transition_traits::get_type(t_shroud_tile)	37488700d288	read beside 2002, nothing lost
+-::t_shroud_transition_traits::set_type(t_shroud_transition &, t_tile_visibility)	217e53885645	read beside 2002, nothing lost
+-::t_terrain_mask_code_array::clear()	9fb7608b8a62	read beside 2002, nothing lost
+-::t_terrain_mask_code_array::operator[](t_full_terrain_type)	c39edaeba5f9	read beside 2002, nothing lost
+-::t_terrain_transition_traits::get_evaluation_type(int)	e8b332bcd6ce	read beside 2002, nothing lost
+-::t_terrain_transition_traits::get_evaluation_type_count()	aef70102c257	read beside 2002, nothing lost
+-::t_terrain_transition_traits::get_type(const t_abstract_tile *)	9d7c9718fc81	read beside 2002, nothing lost
+-::t_terrain_transition_traits::get_type(const t_terrain_transition &)	dcb1601ee6ad	read beside 2002, nothing lost
+-::t_terrain_transition_traits::set_type(t_terrain_transition &, t_full_terrain_type)	16aba74485a0	read beside 2002, nothing lost
+-::t_terrain_transition_traits_base::get_tile(const t_abstract_terrain_map &, const t_level_map_point_2d &, t_direction)	5463112a2fc9	read beside 2002, nothing lost
+operator!=(const t_full_terrain_type &, const t_full_terrain_type &)	7f34e43857cc	read beside 2002, nothing lost
+operator==(const t_full_terrain_type &, const t_full_terrain_type &)	840c674762a1	read beside 2002, nothing lost
+t_full_terrain_type::get_subtype() const	3a6b5927ceaf	read beside 2002, nothing lost
+t_full_terrain_type::get_type() const	0053d891fccb	read beside 2002, nothing lost
+t_full_terrain_type::operator t_terrain_type() const	0053d891fccb	read beside 2002, nothing lost
+t_full_terrain_type::t_full_terrain_type()	b4f911769096	read beside 2002, nothing lost
+t_full_terrain_type::t_full_terrain_type(t_terrain_type, int)	f02089dbca88	read beside 2002, nothing lost
+t_shroud_transition_calculator::set_transitions(t_abstract_adventure_map &, int, const t_level_map_point_2d &)	713ac43fd6f0	read beside 2002, nothing lost
+t_shroud_transition_calculator::t_impl::t_impl()	5f1bede6675c	read beside 2002, nothing lost
+t_shroud_transition_calculator::t_shroud_transition_calculator()	9b8c2d32ad3e	read beside 2002, nothing lost
+t_shroud_transition_calculator::~t_shroud_transition_calculator()	b4f911769096	read beside 2002, nothing lost
+t_transition_calculator::do_set_transitions(t_abstract_terrain_map &, const t_level_map_point_2d &)	c8a44399a7b6	read beside 2002, nothing lost
+t_transition_calculator::t_impl::set_transitions(t_abstract_terrain_map &, const t_level_map_point_2d &)	295e5a7aedec	read beside 2002, nothing lost
+t_transition_calculator::t_impl::t_impl()	5f1bede6675c	read beside 2002, nothing lost
+t_transition_calculator::t_transition_calculator()	e1a782efc459	read beside 2002, nothing lost
+t_transition_calculator::~t_transition_calculator()	b4f911769096	read beside 2002, nothing lost

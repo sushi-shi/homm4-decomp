@@ -1,14 +1,18 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-create_marketplace_player_button(t_screen_point &, t_window *, int, std::string, const t_help_block &)	14541c5e0b6d	h4-combatwin	market_material_clicked has one call more in 2002, undecided; update_funds in buy_clicked is Complete's own
-set_text(t_text_window *, int)	a6c411e11124	h4-combatwin	market_material_clicked has one call more in 2002, undecided; update_funds in buy_clicked is Complete's own
-t_dialog_marketplace::close_click(t_button *)	313bb20a90ea	h4-combatwin	market_material_clicked has one call more in 2002, undecided; update_funds in buy_clicked is Complete's own
-t_dialog_marketplace::close_dialog()	14c6cd899e38	h4-combatwin	market_material_clicked has one call more in 2002, undecided; update_funds in buy_clicked is Complete's own
-t_dialog_marketplace::max_clicked(t_button *)	ca8631c80667	h4-combatwin	market_material_clicked has one call more in 2002, undecided; update_funds in buy_clicked is Complete's own
-t_dialog_marketplace::on_materials_changed()	7fd2bfcf4e3a	h4-combatwin	market_material_clicked has one call more in 2002, undecided; update_funds in buy_clicked is Complete's own
-t_dialog_marketplace::player_material_clicked(t_button *, int)	c7d7086d4ae5	h4-combatwin	market_material_clicked has one call more in 2002, undecided; update_funds in buy_clicked is Complete's own
-t_dialog_marketplace::reset_market_rate_text()	f3d9fb2e5cc5	h4-combatwin	market_material_clicked has one call more in 2002, undecided; update_funds in buy_clicked is Complete's own
-t_dialog_marketplace::scrollbar_move(t_scrollbar *, int)	a1f514f7fae2	h4-combatwin	market_material_clicked has one call more in 2002, undecided; update_funds in buy_clicked is Complete's own
-t_dialog_marketplace::show_exchange_items()	d7decb020812	h4-combatwin	market_material_clicked has one call more in 2002, undecided; update_funds in buy_clicked is Complete's own
-t_dialog_marketplace::show_exchange_rates()	b50e8fcdf7f2	h4-combatwin	market_material_clicked has one call more in 2002, undecided; update_funds in buy_clicked is Complete's own
-t_dialog_marketplace::show_player_material_amount()	136b3fae6951	h4-combatwin	market_material_clicked has one call more in 2002, undecided; update_funds in buy_clicked is Complete's own
+name	hash	note
+create_marketplace_player_button(t_screen_point &, t_window *, int, std::string, const t_help_block &)	80cf119c07f0	equal to 2002 now: the point is declared in front of the icons; before: market_material_clicked has one call more in 2002, undecided; update_funds in buy_clicked is Complete's own
+set_text(t_text_window *, int)	a6c411e11124	market_material_clicked has one call more in 2002, undecided; update_funds in buy_clicked is Complete's own
+t_dialog_marketplace::buy_clicked(t_button *)	c1180f89c4ca	accounted for: update_funds is Complete's
+t_dialog_marketplace::close_click(t_button *)	313bb20a90ea	market_material_clicked has one call more in 2002, undecided; update_funds in buy_clicked is Complete's own
+t_dialog_marketplace::close_dialog()	14c6cd899e38	market_material_clicked has one call more in 2002, undecided; update_funds in buy_clicked is Complete's own
+t_dialog_marketplace::init_dialog(t_window *, const std::string &, const std::string &, int)	44d3d523962a	accounted for: -9 is the map, a parameter's in 2002; all else is 3 bytes for close_button and window (names of locals: close_button near there, window far); before: market_material_clicked has one call more in 2002, undecided; update_funds in buy_clicked is Complete's own
+t_dialog_marketplace::market_material_clicked(t_button *, int)	b043be71eed9	+23, one call: 2002 begins with 'if (flag) f();', a bool of the dialog at 0x80 or behind and a member function without arguments (18 bytes, the call, nothing behind it); Complete has none of it
+t_dialog_marketplace::max_clicked(t_button *)	ca8631c80667	market_material_clicked has one call more in 2002, undecided; update_funds in buy_clicked is Complete's own
+t_dialog_marketplace::on_materials_changed()	7fd2bfcf4e3a	market_material_clicked has one call more in 2002, undecided; update_funds in buy_clicked is Complete's own
+t_dialog_marketplace::player_material_clicked(t_button *, int)	c7d7086d4ae5	market_material_clicked has one call more in 2002, undecided; update_funds in buy_clicked is Complete's own
+t_dialog_marketplace::reset_market_rate_text()	f3d9fb2e5cc5	market_material_clicked has one call more in 2002, undecided; update_funds in buy_clicked is Complete's own
+t_dialog_marketplace::scrollbar_move(t_scrollbar *, int)	a1f514f7fae2	market_material_clicked has one call more in 2002, undecided; update_funds in buy_clicked is Complete's own
+t_dialog_marketplace::show_exchange_items()	d7decb020812	market_material_clicked has one call more in 2002, undecided; update_funds in buy_clicked is Complete's own
+t_dialog_marketplace::show_exchange_rates()	b50e8fcdf7f2	market_material_clicked has one call more in 2002, undecided; update_funds in buy_clicked is Complete's own
+t_dialog_marketplace::show_player_material_amount()	136b3fae6951	market_material_clicked has one call more in 2002, undecided; update_funds in buy_clicked is Complete's own
+t_dialog_marketplace::t_dialog_marketplace(t_window *, t_adventure_frame *)	1e156f872842	accounted for: the listener is Complete's

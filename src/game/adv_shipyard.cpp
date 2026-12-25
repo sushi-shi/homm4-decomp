@@ -11,11 +11,11 @@
 #include "basic_dialog.h"
 #include "creature_array.h"
 #include "footprint.h"
-#include "keyword_replacer.h"
 #include "map_rect_2d.h"
 #include "music.h"
 #include "object_registration.h"
 #include "player.h"
+#include "replace_keywords.h"
 #include "simple_dialog.h"
 #include "sound.h"
 #include "sound_configurations.h"
@@ -249,54 +249,53 @@ void t_adv_shipyard::pathing_destination_query(t_adventure_path_point const& poi
 
 	if (type == k_path_search_destinations)
 	{
-		if (same_team(get_owner(), finder.get_army()->get_owner()))
-			return;
+		if (!same_team(get_owner(), finder.get_army()->get_owner()))
+		{
+			t_creature_array const* army = finder.get_army();
 
-		t_creature_array const* army = finder.get_army();
+			if (army->get_living_hero_count() == 0)
+				return;
 
-		if (army->get_living_hero_count() == 0)
-			return;
+			t_adventure_tile& tile = get_map()->get_adv_tile(point); // Dead in retail (never read): only get_map() is called
+			t_adv_map_point   position;
 
-		t_adventure_map* map = get_map();
-		t_adv_map_point  position;
-
-		if (!find_new_ship_position(position))
-			return;
-		finder.push(position, point, point.movement_left, 0, get_ai()->get_ship_construction_barrier(), k_army_path_at_sea);
-		return;
+			if (find_new_ship_position(position))
+				finder.push(position, point, point.movement_left, 0, get_ai()->get_ship_construction_barrier(), k_army_path_at_sea);
+		}
 	}
-	if (type != k_path_search_caravan)
-		return;
-	if (point.state != k_army_path_on_land)
-		return;
+	else if (type == k_path_search_caravan)
+	{
+		if (point.state != k_army_path_on_land)
+			return;
 
-	t_creature_array* army = finder.get_army();
+		t_creature_array* army = finder.get_army();
 
-	if (!same_team(army->get_owner(), get_owner()))
-		return;
+		if (!same_team(army->get_owner(), get_owner()))
+			return;
 
-	t_map_rect_2d        rect;
-	t_level_map_point_2d position = get_position();
-	t_map_point_2d       size = get_footprint().get_size();
+		t_map_rect_2d        rect;
+		t_level_map_point_2d position = get_position();
+		t_map_point_2d       size = get_footprint().get_size();
 
-	rect.top_left.row = position.row + size.row;
-	rect.top_left.column = position.column - k_ship_distance;
-	rect.bottom_right.row = rect.top_left.row + k_ship_distance;
-	rect.bottom_right.column = position.column + size.column + k_ship_distance;
-	add_pathing_destinations(m_map, position.level, point, finder, rect);
-	rect.top_left.row = position.row - k_ship_distance;
-	rect.top_left.column = position.column + size.column;
-	rect.bottom_right.row = position.row + size.row;
-	rect.bottom_right.column = rect.top_left.column + k_ship_distance;
-	add_pathing_destinations(m_map, position.level, point, finder, rect);
-	rect.top_left.row = position.row;
-	rect.top_left.column = position.column - k_ship_distance;
-	rect.bottom_right.row = position.row + size.row;
-	rect.bottom_right.column = position.column;
-	add_pathing_destinations(m_map, position.level, point, finder, rect);
-	rect.top_left.row = position.row - k_ship_distance;
-	rect.top_left.column = position.column - k_ship_distance;
-	rect.bottom_right.row = position.row;
-	rect.bottom_right.column = position.column + size.column;
-	add_pathing_destinations(m_map, position.level, point, finder, rect);
+		rect.top_left.row = position.row + size.row;
+		rect.top_left.column = position.column - k_ship_distance;
+		rect.bottom_right.row = rect.top_left.row + k_ship_distance;
+		rect.bottom_right.column = position.column + size.column + k_ship_distance;
+		add_pathing_destinations(m_map, position.level, point, finder, rect);
+		rect.top_left.row = position.row - k_ship_distance;
+		rect.top_left.column = position.column + size.column;
+		rect.bottom_right.row = position.row + size.row;
+		rect.bottom_right.column = rect.top_left.column + k_ship_distance;
+		add_pathing_destinations(m_map, position.level, point, finder, rect);
+		rect.top_left.row = position.row;
+		rect.top_left.column = position.column - k_ship_distance;
+		rect.bottom_right.row = position.row + size.row;
+		rect.bottom_right.column = position.column;
+		add_pathing_destinations(m_map, position.level, point, finder, rect);
+		rect.top_left.row = position.row - k_ship_distance;
+		rect.top_left.column = position.column - k_ship_distance;
+		rect.bottom_right.row = position.row;
+		rect.bottom_right.column = position.column + size.column;
+		add_pathing_destinations(m_map, position.level, point, finder, rect);
+	}
 }

@@ -1,16 +1,17 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-ai_bonus_for_generalship_skills(const t_creature_array *, bool)	1082939fc656	h4-mapevents	2002: result = offense + defense, then + leadership + tactics; Complete's code (SP5 and RTM) has the present order
-ai_bonus_for_tactics_skill(t_skill_mastery)	c72fb5617f21	h4-mapevents	2002 in one expression; Complete's callers need the local with both compilers
-ai_give_artifact_to_army(t_creature_array &, const t_artifact &)	c60918c8411d	h4-mapevents	only places in the frame
-ai_value_of_artifact(t_artifact_value_query &)	124bfac7d2d8	h4-mapevents	one byte: another register
-ai_value_of_artifact_simple(const t_creature_array &, t_artifact_type)	dd76e56aa465	h4-mapevents	only places in the frame
-ai_value_of_augmented_attack_spell(const t_hero *, const t_creature_array *)	d3d3d27447b0	h4-mapevents	2002 has the stack in a local; with it 0x51b130 loses a copy
-ai_value_of_bless_spell(const t_hero *, t_spell, const t_creature_array *)	8278abd1e016	h4-townwin	both haste cases call ai_bonus_for_speed and ai_bonus_for_move_speed as in 2002, 20 of 20 calls; before: 2002 calls ai_bonus_for_speed for haste and has more case blocks
-ai_value_of_curse_spell(const t_hero *, t_spell, const t_creature_array *)	a2b76c44ba5e	h4-mapevents	2002 has the case of despair further down; Complete's order is the present one
-ai_value_of_evil_hour(const t_hero *, const t_creature_array *, float)	857d2982d1e7	h4-mapevents	2002 without the local gain; Complete's code needs it with both compilers
-ai_value_of_generic_mass_healing_spell(const t_hero *, t_spell, const t_creature_array *)	1a3601a5dab0	h4-mapevents	2002 limits the amount to the hit points, Complete does not
-ai_value_of_magic_skill_increase(t_town_type, const t_hero *, t_skill, const t_creature_array *)	cdbb5da2ef24	h4-townwin	ai_get_value_of_additional_level restored; 2002 has one more call with one argument before get_level, not known; before: the main skills have another formula in 2002 (two calls more)
-ai_value_of_skill_increase(const t_hero *, t_skill, const t_creature_array *, bool)	aa5c46b1cad0	h4-mapevents	the case of offense and defense has one call more in 2002
-ai_value_of_tactics_increase(const t_hero *, t_skill_mastery, const t_creature_array *)	90e1d0301840	h4-mapevents	2002 takes the army's value first; the rest of its order is in
-t_artifact_value_visitor::visit_spell_list(t_artifact_prop::t_spell_list_effect &)	df0ee1019fd2	h4-mapevents	2002 counts in the last case and adds something behind the loop; Complete does neither. names6: with RTM the third copy of the set is a call; no change of this text or of our helpers suits both compilers, get_amount() in the last case is refuted by SP5
+name	hash	note
+ai_bonus_for_generalship_skills(const t_creature_array *, bool)	f9254a7ca3cd	equal to 2002: the sum goes into a result that starts at 0; before: 2002: result = offense + defense, then + leadership + tactics; Complete's code (SP5 and RTM) has the present order
+ai_bonus_for_speed(int)	429b4b51ebf1	equal to 2002 in size; the parentheses are the one spelling found with which the generalship bonus multiplies by 0.01 first, as the game does
+ai_bonus_for_tactics_skill(t_skill_mastery)	aecb30885d54	equal to 2002 (0x30, one call behind 10 bytes): without a local; before: 2002 in one expression; Complete's callers need the local with both compilers
+ai_give_artifact_to_army(t_creature_array &, const t_artifact &)	501dfb74a5c6	equal to 2002: no assertion, but two calls of add_to_backpack, which the release puts together; the third int that starts at 0 is never used; before: only places in the frame
+ai_value_of_artifact(t_artifact_value_query &)	9041d3160491	equal to 2002: if (!has_place) around the search; before: one byte: another register
+ai_value_of_artifact_simple(const t_creature_array &, t_artifact_type)	ddaf4a9602f3	equal to 2002: artifact_query lies nearer to EBP than hero and value; before: only places in the frame
+ai_value_of_augmented_attack_spell(const t_hero *, const t_creature_array *)	cdb763c69a76	equal to 2002: the creature stack has a name; with int i in front the damage spells stay exact; before: 2002 has the stack in a local; with it 0x51b130 loses a copy
+ai_value_of_bless_spell(const t_hero *, t_spell, const t_creature_array *)	8278abd1e016	2002 has four case blocks more with values that stand elsewhere too (two in front of the health boost, one behind it, one in front of vampiric touch); with divine aura, divine protection, holy armor and stoneskin apart it is equal, but Complete's blocks then stand in another order: Complete's grouping is the present one
+ai_value_of_curse_spell(const t_hero *, t_spell, const t_creature_array *)	a2b76c44ba5e	2002 has the case of despair further down and one local more; Complete's order is the present one
+ai_value_of_evil_hour(const t_hero *, const t_creature_array *, float)	2cd94f7243d3	equal to 2002: no local for the gain; before: 2002 without the local gain; Complete's code needs it with both compilers
+ai_value_of_generic_mass_healing_spell(const t_hero *, t_spell, const t_creature_array *)	bd6ecb8ab29d	equal to 2002: the smaller of amount and hit points is worked out and never used; before: 2002 limits the amount to the hit points, Complete does not
+ai_value_of_magic_skill_increase(t_town_type, const t_hero *, t_skill, const t_creature_array *)	cdbb5da2ef24	+33 not explained: between is_primary_skill and the rounding 2002 has three calls, two of them with one argument whose results are added, then get_level
+ai_value_of_skill_increase(const t_hero *, t_skill, const t_creature_array *, bool)	490b3f86eccc	equal to 2002
+ai_value_of_tactics_increase(const t_hero *, t_skill_mastery, const t_creature_array *)	90e1d0301840	+1 not explained: 2002 takes enum_subtract(mastery, 1) first and does not call ai_bonus_for_speed, and has one factor or addend more in the last line
+t_artifact_value_visitor::visit_spell_list(t_artifact_prop::t_spell_list_effect &)	df0ee1019fd2	2002 counts in the last case and adds something behind the loop; Complete does neither

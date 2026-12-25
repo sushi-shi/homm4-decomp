@@ -3,11 +3,10 @@
 #include "adv_arena.h"
 
 #include "ai_value.h"
-#include "army.h"
 #include "basic_dialog.h"
 #include "hero.h"
-#include "keyword_replacer.h"
 #include "object_registration.h"
+#include "replace_keywords.h"
 #include "va.h"
 
 namespace

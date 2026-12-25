@@ -1,4 +1,2 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_army_mover::get_army() const	71508daf19de	names3	read beside 2002, nothing lost
-t_enemy_army_mover::mark_eluded_armies()	b4f911769096	names3	read beside 2002, nothing lost
+name	hash	note

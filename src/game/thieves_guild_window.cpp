@@ -51,9 +51,10 @@ t_thieves_guild_window::t_thieves_guild_window(t_adventure_frame* frame, t_adven
 	t_bitmap_layer const* layer;
 	t_button*             button;
 	t_text_window*        text_window;
+	t_window*             window;
 
 	layer = m_bitmaps->find("background");
-	new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this, true);
 
 	t_screen_rect parent_rect;
 
@@ -210,7 +211,8 @@ void t_thieves_guild_window::show_town_bars(t_adventure_map& map)
 		t_player_color color = players[i]->get_color();
 
 		name = format_string("%s_bar", k_player_color_keyword[color]);
-		m_bitmaps->find(name);
+
+		t_bitmap_layer const* bar = m_bitmaps->find(name); // Dead in retail (never used): draw_bar() looks it up again
 		draw_bar(this, point, town_count, maximum, color, m_town_bars);
 		point.x += spacing.x;
 	}
@@ -219,8 +221,9 @@ void t_thieves_guild_window::show_town_bars(t_adventure_map& map)
 // Retail bug: a material is divided by its worth in gold instead of multiplied, so the bar shows hardly more than the gold.
 static int get_player_total_gold_income(t_player* player, t_adventure_map& map)
 {
-	int              result = 0;
-	t_material_array income = player->get_income(map.get_day());
+	int                     result = 0;
+	int                     day = map.get_day();
+	t_material_array const& income = player->get_income(day);
 
 	for (int i = 0; i < k_material_count; i++)
 		result += income[i] / k_material_value[i];
@@ -257,7 +260,8 @@ void t_thieves_guild_window::show_income_bars(t_adventure_map& map)
 		t_player_color color = players[i]->get_color();
 
 		name = format_string("%s_bar", k_player_color_keyword[color]);
-		m_bitmaps->find(name);
+
+		t_bitmap_layer const* bar = m_bitmaps->find(name); // Dead in retail (never used): draw_bar() looks it up again
 
 		int income = get_player_total_gold_income(players[i], map);
 
@@ -302,7 +306,8 @@ void t_thieves_guild_window::show_army_bars(t_adventure_map& map)
 		t_player_color color = players[i]->get_color();
 
 		name = format_string("%s_bar", k_player_color_keyword[color]);
-		m_bitmaps->find(name);
+
+		t_bitmap_layer const* bar = m_bitmaps->find(name); // Dead in retail (never used): draw_bar() looks it up again
 
 		int experience = players[i]->get_total_army_experience();
 

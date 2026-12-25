@@ -15,9 +15,10 @@
 #include "combat_window.h"
 #include "creature.h"
 #include "creature_traits.h"
+#include "elements_of.h"
 #include "external_string.h"
-#include "keyword_replacer.h"
 #include "map_point_2d_list.h"
+#include "replace_keywords.h"
 #include "simple_dialog.h"
 #include "spell_properties.h"
 #include "translation_animation.h"
@@ -49,7 +50,7 @@ static t_spell const k_summoning_spells[] = {
 	k_spell_summon_wolf
 };
 
-int const k_summoning_spell_count = sizeof(k_summoning_spells) / sizeof(k_summoning_spells[0]);
+int const k_summoning_spell_count = ELEMENTS_OF(k_summoning_spells);
 
 DATA(0x00acef1c)
 static t_combat_spell_registration<t_summoning_spell> const k_summoning_registration(k_summoning_spells, k_summoning_spell_count);
@@ -203,7 +204,7 @@ VA(0x0087c390, 0x3b7)
 double get_summoning_value(t_combat_creature const& caster, t_combat_creature const& target, t_creature_type type, int number)
 {
 	t_battlefield&                   battlefield = caster.get_battlefield();
-	t_creature_traits const&         traits = get_traits(type);
+	t_creature_traits const&         traits = get_traits(type); // Dead in retail (never read)
 	double                           scale = battlefield.get_model_scale();
 	bool                             defender = caster.get_controller();
 	// Evidence: the game asks for the army and gives none to the creature.

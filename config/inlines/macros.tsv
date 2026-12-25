@@ -1,6 +1,6 @@
 # Macros of the game itself, collected by hand. The asserts of the 2002 map prove ELEMENTS_OF by their texts; the game's others are not known.
-# What a macro leaves where it does nothing: `homm4 vc6 cb`, table in docs/vc6/inlining.md.
+# What a macro leaves where it does nothing: `homm4 vc6 cb`, table in docs/vc6/inliner.md.
 name	kind	origin	home	evidence	signature	body	cost	first	uses	note
 ELEMENTS_OF	macro	game	elements_of.h	assert	int ELEMENTS_OF(T const (&array)[4])	-	0	ai_combat_data_cache	-	(sizeof(array) / sizeof((array)[0])): a number in the code, so a loop up to a bare count or `k_..._count` of a local table may have had it
-PROFILE_BLOCK	macro	game	profile.h	ours	void PROFILE_BLOCK(char const* label, int line)	-	-	-	-	a static t_profile_marker and a t_profile_timer: two objects without another trace; the name is ours, the text of the marker is the original's
+PROFILE_BLOCK	macro	game	profile.h	ours	void PROFILE_BLOCK(char const* label)	-	-	-	-	a static t_profile_marker and a t_profile_timer: two objects without another trace; the name is ours, the text of the marker is the original's, and so is its line number: `#line` stands above each use
 assert	macro	crt	assert.h	2002	void assert(bool expression)	-	2	-	-	((void)0) in the game: no code, but 2 tuples, as many as a pair of braces; in 2002 a call of __assert

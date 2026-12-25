@@ -1,5 +1,5 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_script_simple_expression::read(std::streambuf &, int)	11664b9bcd20	h4-combatwin	read beside 2002, no difference
-t_script_simple_expression::read_from_map(std::streambuf &, int)	11664b9bcd20	h4-combatwin	read beside 2002, no difference
-t_script_simple_expression::write(std::streambuf &) const	15b8e1e2c424	h4-combatwin	read beside 2002, no difference
+name	hash	note
+t_script_simple_expression::read(std::streambuf &, int)	11664b9bcd20	read beside 2002, no difference
+t_script_simple_expression::read_from_map(std::streambuf &, int)	11664b9bcd20	read beside 2002, no difference
+t_script_simple_expression::write(std::streambuf &) const	15b8e1e2c424	read beside 2002, no difference

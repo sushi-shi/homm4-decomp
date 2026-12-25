@@ -1,4 +1,4 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::t_increase_movement_execution_context::get_changed() const	2280d7a13892	h4-inline	read beside 2002, nothing lost
--::t_increase_movement_execution_context::t_increase_movement_execution_context(bool)	9914375470d7	h4-inline	read beside 2002, nothing lost
+name	hash	note
+-::t_increase_movement_execution_context::get_changed() const	2280d7a13892	read beside 2002, nothing lost
+-::t_increase_movement_execution_context::t_increase_movement_execution_context(bool)	9914375470d7	read beside 2002, nothing lost

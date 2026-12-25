@@ -9,10 +9,8 @@
 #include "external_string.h"
 #include "music.h"
 #include "object_registration.h"
-#include "player.h"
 #include "sound.h"
 #include "sound_configurations.h"
-#include "streambuf_operators.h"
 #include "va.h"
 
 namespace

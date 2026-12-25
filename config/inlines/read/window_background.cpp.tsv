@@ -1,9 +1,10 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_window_background::add_close_button(t_button *, int)	4ff587f0b278	h4-combatwin	init has two layers with their rectangles more in 2002 and one constructor more near the end, which ones is undecided
-t_window_background::close_click(t_button *)	48e0dd101c95	h4-combatwin	init has two layers with their rectangles more in 2002 and one constructor more near the end, which ones is undecided
-t_window_background::close_click_result(t_button *, int)	8e872b30bae6	h4-combatwin	init has two layers with their rectangles more in 2002 and one constructor more near the end, which ones is undecided
-t_window_background::construct()	073694111c15	h4-combatwin	init has two layers with their rectangles more in 2002 and one constructor more near the end, which ones is undecided
-t_window_background::open_around(const t_screen_rect &)	6b931fc92084	h4-combatwin	init has two layers with their rectangles more in 2002 and one constructor more near the end, which ones is undecided
-t_window_background::t_window_background(const t_cached_ptr<t_dialog_box_bitmaps> &, const t_screen_rect &, t_window *)	23671d3d7030	h4-combatwin	init has two layers with their rectangles more in 2002 and one constructor more near the end, which ones is undecided
-t_window_background::t_window_background(const t_cached_ptr<t_dialog_box_bitmaps> &, t_window *)	4b97945cea78	h4-combatwin	init has two layers with their rectangles more in 2002 and one constructor more near the end, which ones is undecided
+name	hash	note
+t_window_background::add_close_button(t_button *, int)	4ff587f0b278	every distance of 2002 equal
+t_window_background::close_click(t_button *)	48e0dd101c95	every distance of 2002 equal
+t_window_background::close_click_result(t_button *, int)	8e872b30bae6	every distance of 2002 equal
+t_window_background::construct()	5f6095335502	every distance of 2002 equal: the place of layer in the frame says that its name is not client_area; before: init has two layers with their rectangles more in 2002 and one constructor more near the end, which ones is undecided
+t_window_background::init(const t_screen_rect &)	8b2c5f6fea84	every distance of 2002 equal (120): bottom and right with their rectangles and layer_rect, which nothing reads; without them the code is not the exact one
+t_window_background::open_around(const t_screen_rect &)	6b931fc92084	every distance of 2002 equal
+t_window_background::t_window_background(const t_cached_ptr<t_dialog_box_bitmaps> &, const t_screen_rect &, t_window *)	23671d3d7030	every distance of 2002 equal
+t_window_background::t_window_background(const t_cached_ptr<t_dialog_box_bitmaps> &, t_window *)	4b97945cea78	every distance of 2002 equal

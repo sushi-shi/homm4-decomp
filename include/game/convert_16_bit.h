@@ -9,7 +9,7 @@
 //     shift and mask of red, of green, of blue            convert_to_16_bit, as here
 //     g_blue_, g_green_, g_red_16_bit_mask_shifted        a function that we do not have
 //     g_alpha_16th_mask, then the 8th                     one or two that we do not have
-//     g_alpha_4th_mask, then half                         alpha_4 in front of alpha_8; here they stand the other way round
+//     g_alpha_4th_mask, then half                         alpha_4 in front of alpha_8; here behind
 //     g_red_blue_16_bit_mask and its shifted one          alpha_blend16, as here
 // Nobody calls the lost ones, so nothing says their names or what they returned.
 
@@ -107,10 +107,10 @@ inline int alpha_blend16(int background, int color, int opacity)
 
 	opacity += (opacity >> 3) & 1;
 
-	return ((((color & g_red_blue_16_bit_mask) - (background & g_red_blue_16_bit_mask)) * opacity
-	         + ((background & g_red_blue_16_bit_mask) << 4)) & g_red_blue_16_bit_mask_shifted)
-	     + ((((color & g_green_16_bit_mask) - (background & g_green_16_bit_mask)) * opacity
-	         + ((background & g_green_16_bit_mask) << 4)) & g_green_16_bit_mask_shifted) >> 4;
+	return (((((color & g_red_blue_16_bit_mask) - (background & g_red_blue_16_bit_mask)) * opacity
+	          + ((background & g_red_blue_16_bit_mask) << 4)) & g_red_blue_16_bit_mask_shifted)
+	      + ((((color & g_green_16_bit_mask) - (background & g_green_16_bit_mask)) * opacity
+	          + ((background & g_green_16_bit_mask) << 4)) & g_green_16_bit_mask_shifted)) >> 4;
 }
 
 #endif

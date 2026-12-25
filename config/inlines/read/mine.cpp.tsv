@@ -1,6 +1,5 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-report_capture(t_adventure_map *, t_player *, t_player *)	b4f911769096	h4-leaf4	only in Complete; the calls of its arguments are what is left of it
-t_adv_vein::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	67f884e78126	h4-leaf4	same calls as 2002; at the two prices the distances are +3, -6 and +9, not explained
-t_mine::on_combat_end(t_army *, t_combat_result, t_creature_array *, t_adventure_frame *)	86842173efcb	h4-leaf4	Complete runs the events of the map here, which 1.x did not have; what is left agrees with 2002
-t_mine::visit(t_army *, t_adventure_frame *, bool)	21b96f2b8ee1	h4-leaf4	Complete runs the event of the visit first and says who captured the mine; 1.x does neither. No inline function of 2002 is missing in the rest
+name	hash	note
+t_adv_vein::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	da97abd75a45	equal to 2002: the production is no local, but a factor behind the price; exact with both; before: same calls as 2002; at the two prices the distances are +3, -6 and +9, not explained
+t_mine::on_combat_end(t_army *, t_combat_result, t_creature_array *, t_adventure_frame *)	86842173efcb	compiled without the counted map and the test of is_game_over: equal
+t_mine::visit(t_army *, t_adventure_frame *, bool)	52b393124a86	compiled without the counted map, the test of is_game_over and the 4th argument of ok_dialog: equal; the unused script context is a form of 2002; before: Complete runs the event of the visit first and says who captured the mine; 1.x does neither. No inline function of 2002 is missing in the rest

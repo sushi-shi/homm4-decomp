@@ -15,12 +15,12 @@
 #include "convert_16_bit.h"
 #include "draw_terrain.h"
 #include "game_time.h"
+#include "main_window.h"
 #include "mouse_event.h"
 #include "mouse_window.h"
 #include "paint_surface.h"
 #include "shared_ptr.h"
 #include "va.h"
-#include "windows_game.h"
 
 namespace
 {
@@ -169,19 +169,21 @@ namespace
 
 	void t_bitmap16_scaler::fill_dest_row(unsigned short* dest)
 	{
-		t_work_pixel* work_pixel;
+		unsigned short* pixel = dest;
+		t_work_pixel*   work_pixel;
 
 		for (work_pixel = m_work_row.begin(); work_pixel != m_work_row.end(); work_pixel++)
 		{
-			unsigned char red = work_pixel->red / m_dest_area;
-			unsigned char green = work_pixel->green / m_dest_area;
-			unsigned char blue = work_pixel->blue / m_dest_area;
+			t_work_pixel& sum = *work_pixel;
+			unsigned char red = sum.red / m_dest_area;
+			unsigned char green = sum.green / m_dest_area;
+			unsigned char blue = sum.blue / m_dest_area;
 
-			*dest = convert_to_16_bit(t_pixel_24(red, green, blue));
-			dest++;
-			work_pixel->red = 0;
-			work_pixel->green = 0;
-			work_pixel->blue = 0;
+			*pixel = convert_to_16_bit(t_pixel_24(red, green, blue));
+			pixel++;
+			sum.red = 0;
+			sum.green = 0;
+			sum.blue = 0;
 		}
 	}
 

@@ -6,9 +6,9 @@
 
 #include "alignment_relationship.h"
 #include "artifact.h"
-#include "artifact_prop.h"
 #include "artifact_prop_ability.h"
 #include "artifact_properties.h"
+#include "artifact_props.h"
 #include "artifact_type.h"
 #include "counted_object.h"
 #include "counted_ptr.h"
@@ -1342,9 +1342,9 @@ bool read_from_map(std::streambuf& stream, t_artifact& artifact)
 			artifact = get_scroll_artifact(t_spell(spell));
 		else
 			artifact = get_parchment(t_spell(spell));
+		return true;
 	}
-	else
-		artifact = get_default_artifact(t_artifact_type(type));
+	artifact = get_default_artifact(t_artifact_type(type));
 	return true;
 }
 

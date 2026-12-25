@@ -2,6 +2,7 @@
 
     homm4 link-diff            the two images as a whole, then one line for each unit of another length
     homm4 link-diff UNIT...    the functions that make its length
+    homm4 link-diff --write    config/link_state.tsv: how much of each section is the original, for README.md
     homm4 link-diff --shifts N the first N places in .text where the distance to the original changes, and what stands there
 
 LINK copies the units one behind the other, so a unit that is too long or too short moves everything behind it, and a comparison
@@ -29,6 +30,9 @@ the fourth that number fell from 431 to 208, while 49 more functions stood in or
 do not work on it before all lengths are right. The bytes of `fold` are chance too, until every function is right that LINK saw
 (docs/matching/README.md, "What the choice among equal functions says").
 
+The line `objects by compiler` compares the Rich headers, where LINK counts every object that it met, also one whose functions it
+dropped (docs/reference/linked-objects.md). The known gaps are config/retail/gaps.tsv.
+
 It reads the image and the map of the last `homm4 link` and compiles nothing. `homm4 order` compares the order inside a unit,
 `homm4 data` the data.
 """
@@ -48,6 +52,7 @@ from homm4.core import linker_map, tables, tsv
 from homm4.core.pe import Pe
 from homm4.core.post_link import VIEW
 from homm4.core.project import ROOT, sources
+from homm4.match import link_state
 
 CAUSES = ("length", "fold", "object", "missing", "ours only")
 #: What the compiler numbers in our objects: a static initializer, and there also what destroys a static variable of a function,
@@ -187,6 +192,9 @@ def whole(images: Images) -> None:
         f"{product}/{build} {rich[0].get((product, build), 0)} there {rich[1].get((product, build), 0)} here"
         for product, build in sorted(rich[0].keys() | rich[1].keys())
         if rich[0].get((product, build)) != rich[1].get((product, build))) or "the same"))
+    for gap in tables.gaps():
+        print(f"[link-diff] known gap: {gap.section} {gap.start + theirs.base:#x}, {gap.end - gap.start:,} bytes between "
+              f"{gap.before} and {gap.after}: {gap.conclusion}")
 
 
 def shifts(images: Images, count: int) -> None:
@@ -229,12 +237,19 @@ def main(argv: list[str] | None = None) -> int:
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("unit", nargs="*", help="show its functions")
     parser.add_argument("--shifts", type=int, metavar="N", help="the first N places where the image shifts")
+    parser.add_argument("--write", action="store_true", help="write config/link_state.tsv")
     options = parser.parse_args(argv)
     named = options.unit
     if strangers := [unit for unit in named if unit not in sources()]:
         raise SystemExit(f"[link-diff] config/units.toml has no unit {', '.join(strangers)}")
     if not IMAGE.is_file():
         raise SystemExit(f"[link-diff] {IMAGE.relative_to(ROOT)} does not exist: run `homm4 link`")
+    if options.write:
+        state = link_state.measure(Pe(VIEW), Pe(IMAGE))
+        link_state.write(state)
+        for part in state.parts:
+            print(f"[link-diff] {part.name:<10} {part.same:>9,} of {part.bytes:>9,} bytes are the original's")
+        return 0
     images = Images()
     found = images.findings()
     if named:

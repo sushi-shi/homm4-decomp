@@ -2,17 +2,17 @@
 
   homm4 sema inlines TARGET...       a unit (its source and the header of the same name), a file or a function (`class::name`, or one
                                      of several with the name: 'class::name(int) const'). The first line of a function says how it
-                                     compares with 2002 and who has read it
+                                     compares with 2002 and what somebody noted who has read it
       --todo                         only what is left to read: first the functions that 2002 has otherwise, then those that it does not
                                      have; those equal to 2002 are only counted, unless a macro could hide in one
       --least N                      rows of less weight are left out (3); a member, a call or a rare number counts 2, an operator 1
       --equal                        the similar rows of every function, also where 2002 speaks against them
       --row                          the targets are rows: what they are, their forms, who calls them
-      --read --by WHO [--note TEXT]  writes to the ledger that WHO has read these functions. A function that somebody has read and that
-                                     is still the same keeps its reader and its note, unless the target is the function itself; one that
-                                     has changed since is entered anew, with the old note behind "before:". Of several functions with
-                                     one name each is named by its signature
-      --read --again                 these too, under the new reader and with the new note
+      --read [--note TEXT]           writes to the ledger that these functions have been read. A function that somebody has read and that
+                                     is still the same keeps its note, unless the target is the function itself; one that has changed
+                                     since is entered anew, with the old note behind "before:". Of several functions with one name each
+                                     is named by its signature
+      --read --again                 these too, with the new note
   homm4 inlines --progress           how many functions 2002 settles, how many differ from it or are Complete's alone, how many of them
                                      are still to be read; the table is build/inlines-state.tsv. It also counts the distances that
                                      `sema inlines` proposes by, so run it after a merge
@@ -58,13 +58,14 @@ from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
 from functools import cache
+from pathlib import Path
 
 from homm4.build import debug_link
 from homm4.cleanliness import patterns, scan, trees
-from homm4.compare import normalize, report
+from homm4.compare import report
 from homm4.compile import claims
-from homm4.core import coff, cpp_tokens, tables, tsv
-from homm4.core.project import ROOT, sources
+from homm4.core import cpp_tokens, tables, tsv
+from homm4.core.project import ROOT
 from homm4.sema import brief, calls, listing, shape
 from homm4.sema.calls import ALONE, DIFFERS, SETTLED, STATES, UNKNOWN, Debug, beside
 from homm4.sema.function import Function, Index, die
@@ -74,7 +75,7 @@ GAME = TABLES / "game.tsv"
 LEDGER = TABLES / "read"
 DATABASE = ROOT / "build/inlines.bin"
 HEADER = ["name", "kind", "origin", "home", "evidence", "signature", "body", "cost", "first", "uses", "note"]
-READ = ["name", "hash", "by", "note"]
+READ = ["name", "hash", "note"]
 #: What became of the inline functions that 2002 has first in a unit and ours lacked, `calls.Names.lost`, as far as somebody has looked.
 LOST = TABLES / "lost.tsv"
 SETTLED_LOST = ("put back", "there already", "replaced")
@@ -353,7 +354,15 @@ def chosen(targets: list[str]) -> list[tuple[str, list[dict]]]:
 
 
 def functions_named(target: str) -> list[tuple[str, list[dict]]]:
-    """(file, functions) of a function by its name, or by its title: `class::name(int) const` is one of several with the name."""
+    """(file, functions) of a function by its address, by its name, or by its title: `class::name(int) const` is one of several with
+    the name."""
+    if target.lower().startswith("0x"):
+        rva = Index().rva(target)
+        for row in tsv.read(claims.CLAIMS / f"{tables.unit_of(rva)}.tsv"):
+            if row["rva"] == f"{rva:#x}" and row["file"] != "-":
+                file = Path(row["file"]).name
+                return [(file, own)] if (own := [one for one in functions_of(file) if one["line"] == int(row["line"])]) else []
+        return []
     name = without_arguments(target)
     class_, _, member = name.rpartition("::")
     wanted, titled = "".join(target.split()), "".join(target.split()) != "".join(name.split())
@@ -373,6 +382,21 @@ def functions_named(target: str) -> list[tuple[str, list[dict]]]:
     return []
 
 
+def make(units: list[str]) -> None:
+    """Make the debug objects. One that cannot be made is named, and the others are made all the same."""
+    while units:
+        try:
+            return shape.make(units)
+        except SystemExit as error:
+            failed = set(re.findall(r"build/debug/(\w+)\.obj", "\n".join(re.findall(r"^FAILED: .*", str(error), re.M))))
+            if not failed & set(units):
+                raise
+            reason = next((line for line in str(error).splitlines() if re.search(r"\berror\b", line)), "the compiler gives no reason")
+            print(f"[{' '.join(sorted(failed))}: no debug object can be made from the source as it is, what follows compares the last one: "
+                  f"{reason.strip()}]")
+            units = [unit for unit in units if unit not in failed]
+
+
 def comparisons(wanted: list[tuple[str, list[dict]]]) -> dict[tuple[str, int], Debug]:
     """What 2002 has of these functions. An inline function has its copy in the units that use it: the one that the last count has found
     is asked, and the first one of 2002. A unit is compiled only if its source or header has changed since its debug object was made."""
@@ -386,10 +410,7 @@ def comparisons(wanted: list[tuple[str, list[dict]]]) -> dict[tuple[str, int], D
                 units |= dict.fromkeys(unit for unit in (first.get(f"{file}:{one['line']}"), counted.get((file, one["title"]))) if unit)
     files = {one["file"] for _, functions in wanted for one in functions}
     old = [unit for unit in units if (nearest := debug_link.nearest(unit)) is None or files & nearest[1]]
-    try:
-        shape.make(old)
-    except SystemExit:
-        print("[a debug object cannot be made from the source as it is: what follows compares the last one]")
+    make(old)
     found = {}
     for unit in units:
         for place, debug in beside(unit, files).items():
@@ -469,7 +490,7 @@ def show(args: argparse.Namespace) -> int:
             row, there = ledger(file).get(one["title"]), debug.get((one["file"], one["body"][2]))
             is_read = row is not None and row["hash"] == mark(one)
             if not (is_read and args.todo):
-                items.append((file, one, there, f"read by {row['by']}: {row['note']}" if is_read else "changed since it was read" if row else "not read"))
+                items.append((file, one, there, f"read: {row['note']}" if is_read else "changed since it was read" if row else "not read"))
     if args.todo:
         items.sort(key=lambda item: group(item[2]))
     for file in dict.fromkeys(file for file, *_ in items) if args.todo else [file for file, _ in wanted]:
@@ -594,8 +615,6 @@ def render(node: list) -> str:
 
 
 def enter(args: argparse.Namespace) -> int:
-    if not args.by:
-        die("--read wants --by WHO")
     wanted, named, count = defaultdict(dict), set(), Counter()
     for target in args.target:
         found = chosen([target])
@@ -617,7 +636,7 @@ def enter(args: argparse.Namespace) -> int:
             elif old:
                 note = with_former(note, old["note"])
             count["renewed" if old else "new"] += 1
-            have[title] = dict(zip(READ, [title, mark(one), args.by, note]))
+            have[title] = dict(zip(READ, [title, mark(one), note]))
         now = {one["title"] for one in functions_of(file)}
         count["gone from the source"] += len(have.keys() - now)
         tsv.write(LEDGER / f"{file}.tsv", READ, [[row[name] for name in READ] for name, row in sorted(have.items()) if name in now],
@@ -832,7 +851,7 @@ def options(parser: argparse.ArgumentParser) -> None:
     """Those of `homm4 sema inlines`."""
     parser.add_argument("target", nargs="+")
     parser.add_argument("--least", type=float, default=LEAST)
-    parser.add_argument("--by")
+    parser.add_argument("--by", help=argparse.SUPPRESS)      # the ledger once had a column for the reader; the option is ignored
     parser.add_argument("--note")
     for name in ("--equal", "--todo", "--row", "--read", "--again"):
         parser.add_argument(name, action="store_true")

@@ -1,3 +1,3 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_combat_ai_spell_single_action::t_combat_ai_spell_single_action(t_battlefield &, t_combat_spell_single_target *, t_counted_ptr<t_combat_creature>, bool, double, double)	6490660f0c41	codecs2	equal to 2002
+name	hash	note
+t_combat_ai_spell_single_action::t_combat_ai_spell_single_action(t_battlefield &, t_combat_spell_single_target *, t_counted_ptr<t_combat_creature>, bool, double, double)	6490660f0c41	equal to 2002

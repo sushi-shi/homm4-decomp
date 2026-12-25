@@ -17,7 +17,7 @@ from functools import cached_property
 from pathlib import Path
 
 from homm4 import model
-from homm4.build import build, configure
+from homm4.build import build
 from homm4.compare import normalize, report
 from homm4.compile import claims
 from homm4.core import coff, tables, tsv
@@ -70,7 +70,7 @@ def source_map(object_: coff.Coff, name: str) -> SourceMap | None:
         if line == 0:
             inside = object_.by_index[at] is symbol
         elif inside and line < 0x7FFF:
-            lines.append((at - symbol.value, first + line))
+            lines.append((at - symbol.value, claims.inside(path, first, line)))
     return SourceMap(str(path.relative_to(ROOT)), [Statement(at, line, text[line - 1].strip())
                                                    for at, line in sorted(lines) if line <= len(text)])
 
@@ -157,7 +157,7 @@ class Function:
         self.unit, self.size = tables.unit_of(rva), index.functions[rva].size
         self.compiled = self.unit in sources()
         if refresh and self.compiled:
-            build.ninja(configure.configure([self.unit]), [self.unit])
+            build.make([self.unit])
             index.names = Index().names
         self.name = index.title(rva)
 

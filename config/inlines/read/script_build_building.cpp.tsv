@@ -1,10 +1,10 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_script_build_building::execute(const t_script_context_army &, t_counted_ptr<t_script_action_execution_context> &) const	b4f911769096	names5	calls as in 2002
-t_script_build_building::execute(const t_script_context_global &, t_counted_ptr<t_script_action_execution_context> &) const	b4f911769096	names5	calls as in 2002
-t_script_build_building::execute(const t_script_context_hero &, t_counted_ptr<t_script_action_execution_context> &) const	b4f911769096	names5	calls as in 2002
-t_script_build_building::execute(const t_script_context_object &, t_counted_ptr<t_script_action_execution_context> &) const	b4f911769096	names5	calls as in 2002
-t_script_build_building::execute(const t_script_context_town &, t_counted_ptr<t_script_action_execution_context> &) const	2df1d3172729	names5	form of 2002: `if (town == 0) { assert(false); return; }`, put in
-t_script_build_building::read(std::streambuf &, int)	fe9ea3a47367	names5	equal to 2002
-t_script_build_building::read_from_map(std::streambuf &, int)	de08dcb23f74	names5	equal to 2002
-t_script_build_building::write(std::streambuf &) const	08c9fc804b78	names5	equal to 2002
+name	hash	note
+t_script_build_building::execute(const t_script_context_army &, t_counted_ptr<t_script_action_execution_context> &) const	b4f911769096	calls as in 2002
+t_script_build_building::execute(const t_script_context_global &, t_counted_ptr<t_script_action_execution_context> &) const	b4f911769096	calls as in 2002
+t_script_build_building::execute(const t_script_context_hero &, t_counted_ptr<t_script_action_execution_context> &) const	b4f911769096	calls as in 2002
+t_script_build_building::execute(const t_script_context_object &, t_counted_ptr<t_script_action_execution_context> &) const	b4f911769096	calls as in 2002
+t_script_build_building::execute(const t_script_context_town &, t_counted_ptr<t_script_action_execution_context> &) const	2df1d3172729	form of 2002: `if (town == 0) { assert(false); return; }`, put in
+t_script_build_building::read(std::streambuf &, int)	fe9ea3a47367	equal to 2002
+t_script_build_building::read_from_map(std::streambuf &, int)	de08dcb23f74	equal to 2002
+t_script_build_building::write(std::streambuf &) const	08c9fc804b78	equal to 2002

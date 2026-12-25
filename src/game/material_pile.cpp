@@ -2,6 +2,7 @@
 
 #include "material_pile.h"
 
+#include "adv_object_model.h"
 #include "adv_object_strings.h"
 #include "adventure_frame.h"
 #include "adventure_map.h"
@@ -9,12 +10,12 @@
 #include "adventure_sounds.h"
 #include "army.h"
 #include "format_string.h"
-#include "keyword_replacer.h"
 #include "material_names.h"
 #include "mouse_event.h"
 #include "object_registration.h"
 #include "player.h"
 #include "random.h"
+#include "replace_keywords.h"
 #include "simple_dialog.h"
 #include "sound_configurations.h"
 #include "standard_fonts.h"
@@ -44,6 +45,7 @@ namespace
 	{
 		int result;
 
+		assert(material >= 0 && material < k_material_count);
 		switch (material)
 		{
 		case k_gold:
@@ -59,6 +61,8 @@ namespace
 		case k_gems:
 			result = random(2, 4);
 			break;
+		default:
+			assert(false);
 		}
 		return result;
 	}
@@ -81,7 +85,7 @@ VA(0x007912b0, 0x214)
 t_material_pile::t_material_pile(t_stationary_adventure_object const& object)
 	: t_stationary_adventure_object(object)
 {
-	t_adv_object_model const& model = get_model();
+	t_adv_object_model const& model = get_model(); // Dead in retail (never read)
 
 	m_contents.material = t_material(get_major_subtype());
 	m_contents.amount = pick_material_amount(m_contents.material);

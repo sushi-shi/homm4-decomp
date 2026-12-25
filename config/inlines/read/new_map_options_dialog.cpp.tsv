@@ -1,24 +1,24 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::t_compare_setups::operator()(const t_player_setup &, const t_player_setup &) const	d8eb32abf6c7	names5	equal to 2002
--::t_compare_setups::t_compare_setups(const t_map_header &)	f25ac12ea57e	names5	equal to 2002
-create_color_button(t_screen_point, t_window *, std::string, t_cached_ptr<t_bitmap_group>, t_color_button_images *)	0557ace9f3ad	names5	equal to 2002
-get_first_color(const t_map_header &, int)	76f9e3333ce9	names5	equal to 2002
-has_human_members(const t_map_header &, int)	9275e246d195	names5	equal to 2002
-t_new_map_options_dialog::begin(t_button *)	1b3bbda3bf34	names5	equal to 2002
-t_new_map_options_dialog::cancel(t_button *)	313bb20a90ea	names5	equal to 2002
-t_new_map_options_dialog::change_alignment(t_button *, int, int)	6ffa73de5d34	names5	equal to 2002
-t_new_map_options_dialog::change_color(t_button *, int, int)	cd9982824965	names5	equal to 2002
-t_new_map_options_dialog::create_controls()	ea409a8025b7	names5	only places in the frame and the order of the 14 rectangles differ from 2002
-t_new_map_options_dialog::find_location(const std::string &) const	7969ebbdac3c	names5	equal to 2002
-t_new_map_options_dialog::get_turn_duration() const	19289450eb8b	names5	2002 read the table here; Complete asks get_turn_time_limit
-t_new_map_options_dialog::guard_clicked(t_button *)	3c5d53b67728	names5	equal to 2002
-t_new_map_options_dialog::human_checkbox_click(t_button *, int)	81168026c717	names5	equal to 2002
-t_new_map_options_dialog::options_decrease_difficulty(t_button *)	f55d0f9c820f	names5	equal to 2002
-t_new_map_options_dialog::options_increase_difficulty(t_button *)	9bac6c0cafe6	names5	equal to 2002
-t_new_map_options_dialog::set_alignment(int, t_town_type)	4b9cd75f6095	names5	equal to 2002
-t_new_map_options_dialog::set_color(int, t_player_color)	a0c799d09b55	names5	2002 has a named local more in front of the first set_frame. The team in a local gives its distances but other code than the game; the keyword in a local, used once, gives both and is no proof: left as it is
-t_new_map_options_dialog::set_controls()	37d9c4cac706	names5	equal to 2002
-t_new_map_options_dialog::set_difficulty(t_difficulty)	4b1fe4412dc5	names5	equal to 2002
-t_new_map_options_dialog::set_human(int, bool)	849ddc3daf76	names5	equal to 2002
-t_new_map_options_dialog::t_new_map_options_dialog(t_window *, const t_map_header &)	66be9bca6190	names5	equal to 2002
+name	hash	note
+-::t_compare_setups::operator()(const t_player_setup &, const t_player_setup &) const	d8eb32abf6c7	equal to 2002
+-::t_compare_setups::t_compare_setups(const t_map_header &)	f25ac12ea57e	equal to 2002
+create_color_button(t_screen_point, t_window *, std::string, t_cached_ptr<t_bitmap_group>, t_color_button_images *)	0557ace9f3ad	equal to 2002
+get_first_color(const t_map_header &, int)	76f9e3333ce9	equal to 2002
+has_human_members(const t_map_header &, int)	9275e246d195	equal to 2002
+t_new_map_options_dialog::begin(t_button *)	1b3bbda3bf34	equal to 2002
+t_new_map_options_dialog::cancel(t_button *)	313bb20a90ea	equal to 2002
+t_new_map_options_dialog::change_alignment(t_button *, int, int)	6ffa73de5d34	equal to 2002
+t_new_map_options_dialog::change_color(t_button *, int, int)	cd9982824965	equal to 2002
+t_new_map_options_dialog::find_location(const std::string &) const	7969ebbdac3c	equal to 2002
+t_new_map_options_dialog::get_turn_duration() const	19289450eb8b	2002 read the table here; Complete asks get_turn_time_limit
+t_new_map_options_dialog::guard_clicked(t_button *)	3c5d53b67728	equal to 2002
+t_new_map_options_dialog::human_checkbox_click(t_button *, int)	81168026c717	equal to 2002
+t_new_map_options_dialog::options_decrease_difficulty(t_button *)	f55d0f9c820f	equal to 2002
+t_new_map_options_dialog::options_increase_difficulty(t_button *)	9bac6c0cafe6	equal to 2002
+t_new_map_options_dialog::set_alignment(int, t_town_type)	4b9cd75f6095	equal to 2002
+t_new_map_options_dialog::set_color(int, t_player_color)	a0c799d09b55	2002 has a named local more in front of the first set_frame. The team in a local gives its distances but other code than the game; the keyword in a local, used once, gives both and is no proof: left as it is
+t_new_map_options_dialog::set_controls()	37d9c4cac706	equal to 2002
+t_new_map_options_dialog::set_difficulty(t_difficulty)	4b1fe4412dc5	equal to 2002
+t_new_map_options_dialog::set_human(int, bool)	849ddc3daf76	equal to 2002
+t_new_map_options_dialog::t_new_map_options_dialog(t_window *, const t_map_header &)	66be9bca6190	equal to 2002
+t_new_map_options_dialog::create_controls()	33c97f66471b	read: 450 calls in the same order; every distance that differs is 3, 6, 9 or 12 for locals on the other side of 0x80 (help_block, player_point, the order of the 14 rectangles): only names of locals; nothing lost; before: only places in the frame and the order of the 14 rectangles differ from 2002

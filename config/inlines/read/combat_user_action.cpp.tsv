@@ -1,22 +1,33 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::t_combat_user_action_area::get_action() const	44f218f2509f	h4-inline	read beside 2002, nothing lost
--::t_combat_user_action_area::t_combat_user_action_area(const t_screen_point &, const t_map_point_2d &, t_combat_creature *)	1f8c55fb6db0	h4-inline	read beside 2002, nothing lost
--::t_combat_user_action_melee::get_action() const	a2b55715b357	h4-inline	read beside 2002, nothing lost
--::t_combat_user_action_melee::t_combat_user_action_melee(const t_screen_point &, const t_attack_angle &, t_abstract_combat_object *)	d8f37e2aee83	h4-inline	read beside 2002, nothing lost
--::t_combat_user_action_move::execute(t_battlefield &) const	a67387f5e11c	h4-inline	read beside 2002, nothing lost
--::t_combat_user_action_move::get_action() const	8d523b9e9bda	h4-inline	read beside 2002, nothing lost
--::t_combat_user_action_move::get_cursor(t_battlefield &, std::string &)	93a23bd2e340	h4-inline	read beside 2002, nothing lost
--::t_combat_user_action_move::t_combat_user_action_move(const t_screen_point &, const t_map_point_2d &)	d86c2a3805af	h4-inline	read beside 2002, nothing lost
--::t_combat_user_action_none::execute(t_battlefield &) const	b4f911769096	h4-inline	read beside 2002, nothing lost
--::t_combat_user_action_none::get_action() const	5d1427d42fc1	h4-inline	read beside 2002, nothing lost
--::t_combat_user_action_none::get_cursor(t_battlefield &, std::string &)	8af1aed55ab8	h4-inline	read beside 2002, nothing lost
--::t_combat_user_action_ranged::get_action() const	44f218f2509f	h4-inline	read beside 2002, nothing lost
--::t_combat_user_action_ranged::get_cursor(t_battlefield &, std::string &)	654cfb540835	h4-inline	read beside 2002, nothing lost
--::t_combat_user_action_ranged::t_combat_user_action_ranged(const t_screen_point &, t_combat_creature *)	0f9b09d822aa	h4-inline	read beside 2002, nothing lost
--::t_combat_user_action_spell::get_action() const	3611020e0285	h4-inline	read beside 2002, nothing lost
--::t_combat_user_action_spell::t_combat_user_action_spell(const t_screen_point &)	b4f911769096	h4-inline	read beside 2002, nothing lost
-compare_user_actions(t_combat_user_action *, t_combat_user_action *)	67b6335ac53d	h4-inline	read beside 2002, nothing lost
-create_spell_action(t_battlefield &, const t_screen_point &)	51b9221d04a9	h4-inline	read beside 2002, nothing lost
-get_combat_user_action(t_battlefield &, const t_screen_point &, t_combat_creature *)	6260f2287fd5	h4-inline	read beside 2002, nothing lost
-t_combat_user_action::~t_combat_user_action()	b4f911769096	h4-inline	read beside 2002, nothing lost
+name	hash	note
+-::t_combat_user_action_area::get_action() const	44f218f2509f	read beside 2002, nothing lost
+-::t_combat_user_action_area::t_combat_user_action_area(const t_screen_point &, const t_map_point_2d &, t_combat_creature *)	1f8c55fb6db0	read beside 2002, nothing lost
+-::t_combat_user_action_melee::get_action() const	a2b55715b357	read beside 2002, nothing lost
+-::t_combat_user_action_melee::t_combat_user_action_melee(const t_screen_point &, const t_attack_angle &, t_abstract_combat_object *)	d8f37e2aee83	read beside 2002, nothing lost
+-::t_combat_user_action_move::execute(t_battlefield &) const	a67387f5e11c	read beside 2002, nothing lost
+-::t_combat_user_action_move::get_action() const	8d523b9e9bda	read beside 2002, nothing lost
+-::t_combat_user_action_move::get_cursor(t_battlefield &, std::string &)	93a23bd2e340	read beside 2002, nothing lost
+-::t_combat_user_action_move::t_combat_user_action_move(const t_screen_point &, const t_map_point_2d &)	d86c2a3805af	read beside 2002, nothing lost
+-::t_combat_user_action_none::execute(t_battlefield &) const	b4f911769096	read beside 2002, nothing lost
+-::t_combat_user_action_none::get_action() const	5d1427d42fc1	read beside 2002, nothing lost
+-::t_combat_user_action_none::get_cursor(t_battlefield &, std::string &)	8af1aed55ab8	read beside 2002, nothing lost
+-::t_combat_user_action_ranged::get_action() const	44f218f2509f	read beside 2002, nothing lost
+-::t_combat_user_action_ranged::get_cursor(t_battlefield &, std::string &)	654cfb540835	read beside 2002, nothing lost
+-::t_combat_user_action_ranged::t_combat_user_action_ranged(const t_screen_point &, t_combat_creature *)	0f9b09d822aa	read beside 2002, nothing lost
+-::t_combat_user_action_spell::get_action() const	3611020e0285	read beside 2002, nothing lost
+-::t_combat_user_action_spell::t_combat_user_action_spell(const t_screen_point &)	b4f911769096	read beside 2002, nothing lost
+compare_user_actions(t_combat_user_action *, t_combat_user_action *)	67b6335ac53d	read beside 2002, nothing lost
+create_spell_action(t_battlefield &, const t_screen_point &)	51b9221d04a9	read beside 2002, nothing lost
+get_combat_user_action(t_battlefield &, const t_screen_point &, t_combat_creature *)	6260f2287fd5	read beside 2002, nothing lost
+t_combat_user_action::~t_combat_user_action()	b4f911769096	read beside 2002, nothing lost
+-::t_combat_user_action_area::execute(t_battlefield &) const	c2d7148fe93e	2002 passes the position itself to net_send_begin_ranged_attack; Complete builds a t_combat_target for it (constructor, destructor, frame of exceptions). Nothing else differs
+-::t_combat_user_action_area::get_cursor(t_battlefield &, std::string &)	09c3dfaba160	2 bytes: 2002 passes a constant radius to select_targets(position, int), Complete the creature
+-::t_combat_user_action_melee::execute(t_battlefield &) const	67d998773fcb	Complete added `returns` (strike and return) to both calls and a t_combat_target; without them the calls and distances are those of 2002
+-::t_combat_user_action_melee::get_cursor(t_battlefield &, std::string &)	519c0ecfb505	every distance that Complete did not change is 2002's (m_screen_point is read directly). 2002 stores two bools of has_ability in front of the if (23, 23) and asks both in the second condition (36); show_multi_attack_targets had no bool, and the arc breath was not there
+-::t_combat_user_action_none::t_combat_user_action_none(t_battlefield &, const t_screen_point &, t_combat_creature *)	ca3b71c8e990	every distance of 2002: the rest stands in the block of `not friendly`
+-::t_combat_user_action_ranged::execute(t_battlefield &) const	3538c7b01ed0	as t_combat_user_action_area::execute: 2002 passes the creature itself, Complete a t_combat_target
+-::t_combat_user_action_spell::execute(t_battlefield &) const	101c776b14a0	every distance of 2002: m_screen_point is read directly, not by get_screen_point
+-::t_combat_user_action_spell::get_cursor(t_battlefield &, std::string &)	b0e57edb0e98	every distance of 2002: m_screen_point is read directly, not by get_screen_point
+create_melee_action(t_battlefield &, const t_screen_point &, t_combat_creature *)	557149b8e022	every distance of 2002: if and else, and one return 0 at the end
+create_move_action(t_battlefield &, const t_screen_point &)	f7584ad56f1f	only the test of the cost differs (1a for 10): it was a number of 16 bits in 2002 (combat_path_finder_base.h)
+create_ranged_action(t_battlefield &, const t_screen_point &, t_combat_creature *)	7029c8dc14a4	both factors are named, the last test is positive with return 0 behind it, as in 2002. Complete's: 2002 calls has_ability directly (31 for 19) and passes a constant radius (22 for 1a+14); the other differences are one byte each from the turn of the registers behind them

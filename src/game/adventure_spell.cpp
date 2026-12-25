@@ -14,14 +14,14 @@
 #include "adventure_spell_targeter.h"
 #include "army.h"
 #include "army_array.h"
-#include "artifact_prop.h"
+#include "artifact_props.h"
 #include "combat_sounds.h"
 #include "dialog_adv_spell_target.h"
 #include "external_string.h"
 #include "hero.h"
 #include "player.h"
 #include "random.h"
-#include "keyword_replacer.h"
+#include "replace_keywords.h"
 #include "simple_dialog.h"
 #include "sound.h"
 #include "sound_configurations.h"
@@ -245,20 +245,17 @@ bool t_mire_targeter::is_targetable(t_army const& army) const
 	t_level_map_point_2d position = army.get_position();
 	t_level_map_point_2d caster_position = m_army.get_position();
 
-	if (position.level != caster_position.level)
-		return false;
-	if (distance(position - caster_position) > 15.0)
-		return false;
-
-	t_creature_array const& creatures = army.get_creatures();
-	int dampener_bonus = army.get_magic_dampener_bonus();
-
-	for (int i = 0; i < t_creature_array::k_size; i++)
+	if (position.level == caster_position.level && distance(position - caster_position) <= 15.0)
 	{
-		if (creatures[i].get_number() <= 0 || creatures[i].is_spell_active(k_spell_mire))
-			continue;
-		if (creatures[i].get_magic_resistance(dampener_bonus, k_spell_mire) < 100)
-			return true;
+		t_creature_array const& creatures = army.get_creatures();
+		int                     dampener_bonus = army.get_magic_dampener_bonus();
+
+		for (int i = 0; i < t_creature_array::k_size; i++)
+		{
+			if (creatures[i].get_number() > 0 && !creatures[i].is_spell_active(k_spell_mire)
+			    && creatures[i].get_magic_resistance(dampener_bonus, k_spell_mire) < 100)
+				return true;
+		}
 	}
 	return false;
 }

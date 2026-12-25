@@ -1,4 +1,4 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_script_change_owner::get_owner_color() const	3a369744b807	codecs2	equal to 2002
-t_script_change_owner::t_script_change_owner()	6ab5c01fb01e	codecs2	equal to 2002
+name	hash	note
+t_script_change_owner::get_owner_color() const	3a369744b807	equal to 2002
+t_script_change_owner::t_script_change_owner()	6ab5c01fb01e	equal to 2002

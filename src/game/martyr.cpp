@@ -3,7 +3,6 @@
 #include "martyr.h"
 
 #include "abstract_combat_ai_action.h"
-#include "battlefield.h"
 #include "battlefield_window.h"
 #include "bitmap_cursor.h"
 #include "bitmap_group_cache.h"
@@ -14,7 +13,7 @@
 #include "combat_spell_single_target.h"
 #include "combat_target.h"
 #include "external_string.h"
-#include "keyword_replacer.h"
+#include "replace_keywords.h"
 #include "va.h"
 
 // A creature of the player takes the damage for another one. The player chooses the martyr first.

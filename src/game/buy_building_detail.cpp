@@ -14,9 +14,9 @@
 #include "font.h"
 #include "format_string.h"
 #include "interface_help.h"
-#include "keyword_replacer.h"
 #include "material_icons.h"
 #include "material_keywords.h"
+#include "replace_keywords.h"
 #include "standard_fonts.h"
 #include "text_window.h"
 #include "town.h"
@@ -46,6 +46,7 @@ t_buy_building_detail::t_buy_building_detail(t_town* town, t_town_building build
 	t_screen_rect                rect = bitmaps->find("background")->get_rect();
 	t_help_block const&          help = get_help_block("town_hall");
 	t_bitmap_layer const*        background = bitmaps->find("background");
+	// the parent keeps it
 	t_window*                    background_window = new t_bitmap_layer_window(background, t_screen_point(0, 0), this, true);
 	m_bitmaps = k_bitmaps.get();
 
@@ -72,6 +73,7 @@ t_buy_building_detail::t_buy_building_detail(t_town* town, t_town_building build
 
 	position = t_screen_point((layer->get_width() - icon->get_width()) / 2, (layer->get_height() - icon->get_height()) / 2);
 
+	// the parent keeps it
 	t_window* window = new t_bitmap_layer_window(icon, layer->get_rect().top_left() + position, this, true);
 
 	text_rect = bitmaps->find("structure_name")->get_rect();

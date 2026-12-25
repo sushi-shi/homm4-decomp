@@ -1,9 +1,14 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_spell_displacement::ai_weight(const t_combat_creature &) const	e0d974215032	h4-inline	read beside 2002, nothing lost
-t_spell_displacement::begin_remote_casting(const t_combat_target_list &)	c22bb371351e	h4-inline	read beside 2002, nothing lost
-t_spell_displacement::displace(t_counted_ptr<t_combat_creature>, t_combat_action_message)	65990f33d898	h4-inline	read beside 2002, nothing lost
-t_spell_displacement::generate_combat_ai_action_list(t_combat_ai &)	06d1b5a7384c	h4-inline	read beside 2002, nothing lost
-t_spell_displacement::get_cancel_weight(const t_combat_creature &) const	e0d974215032	h4-inline	read beside 2002, nothing lost
-t_spell_displacement::initiate_remote_casting()	7af6c463abb7	h4-inline	read beside 2002, nothing lost
-t_spell_displacement::t_spell_displacement(t_battlefield &, t_spell)	d741d4159c9a	h4-inline	read beside 2002, nothing lost
+name	hash	note
+find_displacement_destination(const t_combat_creature &, t_map_point_2d)	72d92e620537	not explained: 2002 sets a number of 8 bytes, or two of 4, to 0 at its beginning (+e) and one byte behind the points (+4); nothing else uses them
+t_spell_displacement::ai_weight(const t_combat_creature &) const	e0d974215032	equal to 2002
+t_spell_displacement::begin_remote_casting(const t_combat_target_list &)	c22bb371351e	Complete's own, the fight over the network; read beside its database, nothing lost
+t_spell_displacement::cast_and_mirror(t_counted_ptr<t_combat_creature>, int)	ee4944255d8f	check_resistance is Complete's (4 calls with the operators in front of it); 2002 asks for the size of the footprint through a virtual function (30 bytes with its check), divides it by a power of 2 greater than 2 and has no opposite()
+t_spell_displacement::displace(t_counted_ptr<t_combat_creature>, t_combat_action_message)	65990f33d898	equal to 2002
+t_spell_displacement::generate_combat_ai_action_list(t_combat_ai &)	06d1b5a7384c	equal to 2002
+t_spell_displacement::get_cancel_weight(const t_combat_creature &) const	e0d974215032	equal to 2002
+t_spell_displacement::get_cursor(int)	ac470052b3e0	in 2002 the new t_animated_window has a local, and one more function of it is called that takes nothing (+2, one call of f); which one is not known, neither Complete nor the Mac calls one. The other two differences are locals beyond 0x80 (+3 each)
+t_spell_displacement::initiate_remote_casting()	7af6c463abb7	Complete's own, the fight over the network; read beside its database, nothing lost
+t_spell_displacement::left_click(const t_screen_point &)	fb2aa39a01ba	equal to 2002
+t_spell_displacement::mouse_move(const t_screen_point &, std::string &)	2da016c8e091	equal to 2002
+t_spell_displacement::t_spell_displacement(t_battlefield &, t_spell)	d741d4159c9a	equal to 2002

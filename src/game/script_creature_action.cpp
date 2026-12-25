@@ -32,15 +32,17 @@ namespace
 		{
 			return m_has_army;
 		}
-		void set_army(t_counted_ptr<t_counted_object> army)
-		{
-			m_army = army;
-		}
+		void set_army(t_counted_ptr<t_counted_object> army);
 
 	private:
 		t_counted_ptr<t_counted_object> m_army; // set if the player still has to choose who stays in the army
 		bool                            m_has_army;
 	};
+
+	inline void t_add_creature_action_context::set_army(t_counted_ptr<t_counted_object> army)
+	{
+		m_army = army;
+	}
 
 	class t_remove_creature_action_context : public t_script_action_execution_context
 	{
@@ -119,7 +121,7 @@ void t_script_give_creatures::do_action(t_creature_array*                       
 	for (int i = 0; i < t_creature_array::k_size; i++)
 	{
 		t_creature_stack& stack = (*army)[i];
-		t_creature const* creature = stack.get_creature();
+		t_creature const* creature = stack.get_creature(); // Dead in retail (never read)
 
 		if (stack.can_add(get_creature_type()))
 			can_add = true;

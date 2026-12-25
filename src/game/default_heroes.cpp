@@ -85,11 +85,8 @@ namespace
 			std::string allowed = (*row)[5];
 			int         i;
 
-			for (i = 0; i < allowed.size(); i++)
-			{
-				if (!isspace(allowed[i]))
-					break;
-			}
+			for (i = 0; i < allowed.size() && isspace(allowed[i]); i++)
+				;
 			biography.is_allowed = i < allowed.size();
 			if (row->size() > 7)
 			{
@@ -98,6 +95,8 @@ namespace
 			}
 			if (biography.portrait_id >= 0)
 			{
+				assert(biography.portrait_id < portrait_biographies.size());
+				assert(portrait_biographies[biography.portrait_id] == -1);
 				portrait_biographies[biography.portrait_id] = biographies.size();
 				biography.is_available = is_hero_portrait_available(biography.portrait_id);
 			}
@@ -161,23 +160,25 @@ t_default_hero t_default_hero_list::get_generic(int portrait_id) const
 	{
 		t_hero_biography const& candidate = g_default_heroes[i];
 
-		if (candidate.is_male != is_male)
-			continue;
-		if (!candidate.is_generic)
+		if (candidate.is_male != is_male || !candidate.is_generic)
 			continue;
 		if (!candidate.is_available)
 			continue;
 
 		int use_count = m_biography_count[i];
 
-		if (use_count >= minimum)
-			continue;
-		minimum = use_count;
-		best = i;
+		if (use_count < minimum)
+		{
+			minimum = use_count;
+			best = i;
+		}
 	}
 
 	t_hero_biography const& biography = g_default_heroes[best];
-	t_default_hero          result;
+
+	assert(biography.is_male == is_male && biography.is_generic);
+
+	t_default_hero result;
 
 	result.biography = biography.text;
 	result.hero_class = hero_class;
@@ -264,7 +265,7 @@ std::vector<t_default_hero> t_default_hero_list::get_unused(t_hero_class hero_cl
 			continue;
 		generic.push_back(i);
 	}
-	std::sort(generic.begin(), generic.end(), t_sort_biography(m_biography_count.begin()));
+	std::sort(generic.begin(), generic.end(), t_sort_biography(&m_biography_count[0]));
 	next = 0;
 	for (i = 0; i < result.size(); i++)
 	{

@@ -2,11 +2,12 @@
 
 #include "artifact_effect.h"
 
+#include <assert.h>
 #include <string.h>
 
 #include "artifact_effect_visitor.h"
-#include "artifact_prop.h"
 #include "artifact_prop_ability.h"
+#include "artifact_props.h"
 #include "elements_of.h"
 #include "spell_properties.h"
 #include "streambuf_operators.h"
@@ -103,6 +104,10 @@ t_counted_ptr<t_artifact_effect> create_effect(t_artifact_effect_type type)
 
 			k_create_table[effect->get_effect()] = k_create_funcs[i];
 		}
+#ifndef NDEBUG
+		for (i = 0; i < k_artifact_effect_type_count; i++)
+			assert(k_create_table[i] != 0);
+#endif
 	}
 	return k_create_table[type]();
 }

@@ -29,6 +29,7 @@
 #include "creature_stack.h"
 #include "creature_traits.h"
 #include "dib_section.h"
+#include "elements_of.h"
 #include "enum_operators.h"
 #include "external_string.h"
 #include "font.h"
@@ -37,7 +38,6 @@
 #include "handler.h"
 #include "hero.h"
 #include "interface_help.h"
-#include "keyword_replacer.h"
 #include "luck_icon_window.h"
 #include "material_array.h"
 #include "material_keywords.h"
@@ -48,6 +48,7 @@
 #include "ownable_garrisonable_adv_object.h"
 #include "paint_surface.h"
 #include "player.h"
+#include "replace_keywords.h"
 #include "scrollbar.h"
 #include "simple_dialog.h"
 #include "skill.h"
@@ -109,7 +110,7 @@ namespace
 	DATA(0x0098a740)
 	t_ring_place const k_ring_positions[] = {{1, 0}, {1, 1}, {1, 1}, {1, 1}, {1, 1}, {1, 2}};
 
-	int const k_ring_count = sizeof(k_ring_positions) / sizeof(k_ring_positions[0]);
+	int const k_ring_count = ELEMENTS_OF(k_ring_positions);
 
 	// The creatures that a town can hire, in a row of rings.
 	class t_town_creature_window : public t_window
@@ -127,11 +128,11 @@ t_town_creature_window::t_town_creature_window(t_screen_point const& point, std:
 	t_cached_ptr<t_bitmap_group> rings = g_creature_rings.get();
 	t_bitmap_layer const*        layers[k_ring_rows][k_ring_columns];
 	t_bitmap_layer const*        highlights[k_ring_rows][k_ring_columns];
-	t_bitmap_layer const*        layer;
+	t_bitmap_layer const*        ring;
 	t_bitmap_layer_window*       window;
 	t_screen_point               offset;
-	t_screen_point               position;
-	std::string                  name;
+	t_screen_point               portrait_point;
+	std::string                  ring_name;
 	int                          row;
 	int                          column;
 	int                          i;
@@ -140,37 +141,37 @@ t_town_creature_window::t_town_creature_window(t_screen_point const& point, std:
 	{
 		for (column = 0; column < k_ring_columns; column++)
 		{
-			name = g_ring_names[row][column];
-			layers[row][column] = rings->find(name);
-			name += "_highlight";
-			highlights[row][column] = rings->find(name);
+			ring_name = g_ring_names[row][column];
+			layers[row][column] = rings->find(ring_name);
+			ring_name += "_highlight";
+			highlights[row][column] = rings->find(ring_name);
 		}
 	}
 
 	t_screen_rect  portrait_rect = rings->find("portrait")->get_rect();
-	t_screen_point portrait_point = portrait_rect.top_left(); // Dead in retail (never read)
+	t_screen_point portrait_offset = portrait_rect.top_left(); // Dead in retail (never read)
 	t_screen_point origin;
 
 	origin.x = 0;
 	origin.y = 0;
-	layer = layers[1][0];
-	origin.x += layer->get_width() / 2;
+	ring = layers[1][0];
+	origin.x += ring->get_width() / 2;
 
 	for (i = 0; i < k_ring_count; i++)
 	{
 		row = k_ring_positions[i].row;
 		column = k_ring_positions[i].column;
-		layer = layers[row][column];
-		offset = -layer->get_rect().top_left();
-		position = origin + portrait_rect.top_left() + offset;
-		window = new t_bitmap_layer_window(t_cached_ptr<t_bitmap_layer>(), position, this, true);
+		ring = layers[row][column];
+		offset = -ring->get_rect().top_left();
+		portrait_point = origin + portrait_rect.top_left() + offset;
+		window = new t_bitmap_layer_window(t_cached_ptr<t_bitmap_layer>(), portrait_point, this, true);
 		if (i < creatures.size())
 		{
 			window->set_bitmap(get_creature_portrait(creatures[i], k_small_portrait_size), false);
 			window->set_help_balloon_text(get_creature_name(creatures[i], -1, false, false));
 		}
-		window = new t_bitmap_layer_window(layer, origin + offset, this, true);
-		origin.x += layer->get_width();
+		window = new t_bitmap_layer_window(ring, origin + offset, this, true);
+		origin.x += ring->get_width();
 	}
 	set_size_from_children();
 }
@@ -250,7 +251,7 @@ t_kingdom_overview_window::t_kingdom_overview_window(t_window* parent, t_adventu
 
 	t_screen_point         origin(0, 0);
 	t_bitmap_layer const*  layer;
-	t_bitmap_layer_window* window;
+	t_window*              window;
 	t_text_window*         text_window;
 
 	layer = m_layout->find("background");
@@ -265,10 +266,12 @@ t_kingdom_overview_window::t_kingdom_overview_window(t_window* parent, t_adventu
 	int                     day = map->get_day();
 	std::string             name;
 	t_material_array const& funds = player->get_funds();
-	t_material_array const  income = player->get_income(day);
+	t_material_array const& income = player->get_income(day);
 	t_help_block const&     material_help = get_help_block("material_display");
 
-	for (int i = 0; i < k_material_count; i++)
+	int i;
+
+	for (i = 0; i < k_material_count; i++)
 	{
 		std::string income_text;
 
@@ -1023,6 +1026,7 @@ void t_kingdom_overview_window::create_town_frame(t_town* town)
 	t_button*                    button;
 	t_text_window*               text_window;
 	t_town_building              building;
+	t_level_map_point_2d         position;
 
 	image.set_town(town);
 
@@ -1041,8 +1045,7 @@ void t_kingdom_overview_window::create_town_frame(t_town* town)
 	button->update_size();
 
 	// Dead in retail (never read): the call is there.
-	t_level_map_point_2d position = town->get_position();
-
+	position = town->get_position();
 	rect = bitmaps->find("map")->get_rect();
 	point = rect.top_left();
 	button = new t_button(origin + point, frame);
@@ -1067,7 +1070,9 @@ void t_kingdom_overview_window::create_town_frame(t_town* town)
 
 	std::string text;
 
-	text = format_string("%d", town->get_gold_production());
+	int gold = town->get_gold_production();
+
+	text = format_string("%d", gold);
 	rect = m_town_layout->find("gold_text")->get_rect();
 	text_window = new t_text_window(get_font(18), rect, frame, text, t_pixel_24(0, 0, 0), false, false);
 	text_window->set_center_horizontal(true);

@@ -7,9 +7,9 @@
 #include "combat_escape_data.h"
 #include "creature_array.h"
 #include "external_string.h"
-#include "keyword_replacer.h"
 #include "ownable_garrisonable_adv_object.h"
 #include "player.h"
+#include "replace_keywords.h"
 #include "simulated_combat.h"
 #include "town.h"
 
@@ -41,7 +41,7 @@ static t_estimated_outcome estimate_outcome(t_creature_array& attacker, t_creatu
 VA(0x00712860, 0x2f2)
 std::string get_outcome_text(t_creature_array& defender)
 {
-	t_adventure_map*  map = defender.get_map();
+	t_adventure_map*  map = defender.get_map(); // Dead in retail (never read)
 	t_creature_array* attacker = defender.get_adventure_frame()->get_selected_creatures();
 
 	if (attacker == 0)

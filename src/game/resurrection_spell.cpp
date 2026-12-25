@@ -16,13 +16,13 @@
 #include "format_string.h"
 #include "game_time.h"
 #include "hero.h"
-#include "keyword_replacer.h"
+#include "main_window.h"
 #include "missile_type.h"
+#include "replace_keywords.h"
 #include "simple_dialog.h"
 #include "spell_properties.h"
 #include "summoning_spell.h"
 #include "va.h"
-#include "windows_game.h"
 
 namespace
 {
@@ -150,23 +150,28 @@ t_mouse_window* t_resurrection_spell::mouse_move(t_screen_point const& point, st
 {
 	t_map_point_2d         position;
 	t_combat_creature_list targets;
-	// Evidence: the game calls get_caster() here and does not use the result; for what is a guess.
-	bool                   defender = get_caster()->belongs_to_defender();
+	t_combat_creature&     caster = *get_caster();
 	t_battlefield&         battlefield = m_battlefield;
 	t_mouse_window*        cursor = battlefield.get_blocked_cursor();
 
 	if (!battlefield.cell_hit_test(point, position))
 		return cursor;
 	targets = get_targets(point);
-	if (targets.size() == 0)
+
+	int number = targets.size();
+
+	if (number == 0)
 	{
 		t_combat_creature*  creature;
-		// Evidence: the game looks the cell up and does not use it.
+		// Evidence: the game looks the cell up and does not use it. The debug build of 2002 has a call
+		// of the length of the last line behind it, and none beside get_caster() above.
 		t_battlefield_cell& cell = battlefield.get_cell(position);
+		bool                defender = caster.belongs_to_defender(); // Dead in retail (never read)
 
 		battlefield.select_target(0);
 		targets = battlefield.get_creatures_with_casualties(point, true, true);
-		if (targets.size() == 0)
+		number = targets.size();
+		if (number == 0)
 			creature = battlefield.creature_hit_test(point);
 		else
 			creature = targets.front();
@@ -209,14 +214,13 @@ static void eliminate_duplicates(t_combat_creature_list& creatures)
 			if (candidate->get_creature_type() != type)
 				continue;
 
-			int number = candidate->get_number();
-
-			if (number < creature->get_number())
+			if (candidate->get_number() < creature->get_number())
 				std::swap(*current, *other);
 			break;
 		}
-		if (other != creatures.end())
-			creatures.erase(current);
+		if (other == creatures.end())
+			continue;
+		creatures.erase(current);
 	}
 }
 
@@ -225,10 +229,13 @@ bool t_resurrection_spell::left_click(t_screen_point const& point)
 {
 	t_combat_creature_list targets;
 	// Evidence: the game calls get_caster() here and does not use the result; for what is a guess.
-	bool                   defender = get_caster()->belongs_to_defender();
+	bool                   defender = get_caster()->belongs_to_defender(); // Dead in retail (never read)
 
 	targets = get_targets(point);
-	if (targets.size() == 0)
+
+	int number = targets.size();
+
+	if (number == 0)
 		return false;
 	eliminate_duplicates(targets);
 	if (targets.size() == 1)
@@ -406,7 +413,10 @@ void t_animate_dead::cast_and_mirror(t_counted_ptr<t_combat_creature> target, in
 			else
 			{
 				target->set_alpha(m_battlefield, 0);
-				creature->set_current_direction(target->get_current_direction());
+
+				t_direction direction = target->get_current_direction();
+
+				creature->set_current_direction(direction);
 				creature->set_alpha(m_battlefield, k_opaque_alpha);
 			}
 			target->set_normal_alpha(0);
@@ -551,17 +561,19 @@ double t_raise_undead::ai_weight(t_combat_creature const& target) const
 VA(0x00806770, 0x33)
 int t_raise_undead::get_basic_health_power() const
 {
-	int hit_points = get_traits(get_summoned_creature(m_spell)).hit_points;
+	t_creature_type type = get_summoned_creature(m_spell);
+	int             hit_points = get_traits(type).hit_points;
 
-	return hit_points * m_caster->get_spell_power(m_spell, -1);
+	return m_caster->get_spell_power(m_spell, -1) * hit_points;
 }
 
 VA(0x008067b0, 0xa3)
 int t_raise_undead::get_health_power(t_combat_creature const& target) const
 {
-	int hit_points = get_traits(get_summoned_creature(m_spell)).hit_points;
+	t_creature_type type = get_summoned_creature(m_spell);
+	int             hit_points = get_traits(type).hit_points;
 
-	return hit_points * get_undead_number(&target);
+	return get_undead_number(&target) * hit_points;
 }
 
 int t_raise_undead::get_undead_number(t_combat_creature const* creature) const
@@ -574,9 +586,9 @@ int t_raise_undead::get_undead_number(t_combat_creature const* creature) const
 
 	if (number > bodies)
 		number = bodies;
-	bodies = (hits + hit_points - 1) / hit_points;
-	if (number > bodies)
-		number = bodies;
+	hits = (hits + hit_points - 1) / hit_points;
+	if (number > hits)
+		number = hits;
 	return number;
 }
 
@@ -639,7 +651,7 @@ t_combat_creature_list t_acid::get_targets(t_screen_point const& point) const
 	unsigned long                    time = get_time();
 	bool                             is_over_cell = m_battlefield.cell_hit_test(point, position);
 
-	for (; iterator != end; iterator++)
+	for (; iterator != end; ++iterator)
 	{
 		t_combat_creature* creature = *iterator;
 
@@ -655,8 +667,9 @@ t_combat_creature_list t_acid::get_targets(t_screen_point const& point) const
 			if (creature->get_salvageable_bodies() == 0)
 				continue;
 		}
-		if ((is_over_cell && creature->in_footprint(position)) || m_battlefield.object_hit_test(*creature, time, point))
-			targets.push_back(creature);
+		if (!(is_over_cell && creature->in_footprint(position)) && !m_battlefield.object_hit_test(*creature, time, point))
+			continue;
+		targets.push_back(creature);
 	}
 	return targets;
 }

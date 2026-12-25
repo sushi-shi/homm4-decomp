@@ -11,11 +11,11 @@
 #include "basic_dialog.h"
 #include "bitmap_layer_cache_window.h"
 #include "default_artifacts.h"
-#include "hero_keyword_replacer.h"
 #include "mouse_event.h"
 #include "music.h"
 #include "object_registration.h"
 #include "player.h"
+#include "replace_keywords.h"
 #include "simple_dialog.h"
 #include "sound.h"
 #include "sound_configurations.h"
@@ -38,7 +38,7 @@ VA(0x00443e20, 0x685)
 void t_adv_mages_chest::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                          t_adventure_frame* frame)
 {
-	t_player*  player = army->get_owner();
+	t_player*  player = army->get_owner(); // Dead in retail (never read)
 	t_artifact artifact;
 
 	artifact = get_default_artifact(m_artifact);
@@ -52,7 +52,7 @@ void t_adv_mages_chest::activate_trigger(t_army* army, t_adv_map_point const& po
 		//
 		// Evidence: this function clears it at +0x68 of the frame and gives it an exception state of its own (7) between
 		// text and icon; the debug build calls a constructor and a destructor there.
-		t_counted_ptr<t_bitmap_layer_cache_window> window;
+		t_counted_ptr<t_bitmap_layer_cache_window> icon_window;
 		t_cached_ptr<t_bitmap_layer>               icon = get_icon(m_artifact);
 		t_basic_dialog*                            dialog = new t_basic_dialog(0);
 

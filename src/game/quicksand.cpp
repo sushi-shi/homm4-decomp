@@ -83,11 +83,10 @@ void t_quicksand::on_placed()
 	{
 		for (offset.column = 0; offset.column < size; offset.column++)
 		{
-			if (*is_covered++)
-			{
-				cell = position + offset;
-				m_battlefield.get_cell(cell).set_quicksand(true);
-			}
+			if (!*is_covered++)
+				continue;
+			cell = position + offset;
+			m_battlefield.get_cell(cell).set_quicksand(true);
 		}
 	}
 }

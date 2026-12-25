@@ -1,0 +1,51 @@
+# Vendor dependencies
+
+`zlib-1.1.3/` is the part of the official zlib 1.1.3 release that the game was linked with: the files for deflate, inflate and
+the checksums, without `gzio.c` and the examples. They are unchanged. `config/units.toml` compiles them as C with
+Service Pack 3 and `/Gr`, which the executable proves. The official `zlib-1.1.3.tar.gz` has the SHA-256
+`cae5847bc0e1cf113d3f70d037400da3e47c2e2b7b1c96b0b08447a5fbb906f4`.
+
+Bink and the Miles Sound System came with the game as DLLs. The folder has the version that the game used, and holds:
+
+- `orig/`: the closest public headers of the vendor, unmodified;
+- `include/`: the copy that the game is compiled with;
+- `*.patch`: the difference between the two, only what is proven for the version of the game; and
+- `README.md`: the versions, how they were proven, where the copy was published and under which terms.
+
+| Library | Version of the game | Headers | Used by |
+| --- | --- | --- | --- |
+| [Bink](bink-1.0j/README.md) | 1.0j | 1.0p | `src/game/bink_wrapper.cpp` |
+| [Miles Sound System](miles-6.1c/README.md) | 6.1c | 6.1a | `src/game/mp3_stream.cpp` |
+
+A patch is no claim that the headers are those of the version of the game. A declaration that it leaves alone may belong to the
+later or earlier version: check it against the DLL before you rely on it, and add what you prove as a hunk of its own.
+
+Nothing here may be reformatted or annotated. Files keep the names, the line ends and the terms of their vendors. The licence of
+this project, CC0, covers only what is ours, so not these files.
+
+## Not in this folder
+
+| Library | How the game uses it | What stands in for it here |
+| --- | --- | --- |
+| DirectPlay, DirectDraw, DirectSound | COM and DLLs | the DirectX 8.0 SDK, a part of the toolchain ([config/project.toml](../config/project.toml), `[toolchain.directx]`) |
+| Windows | DLLs | the headers and import libraries of the toolchain |
+| SmartHeap 6.01 | linked in | [include/smrtheap.h](../include/smrtheap.h), our own declarations of what the game calls |
+| GameSpy's query and reporting library | linked in, but never called: only its data is left | nothing; [config/retail/gaps.tsv](../config/retail/gaps.tsv) lists the ranges |
+| The C and C++ runtime | linked in | the libraries of the toolchain |
+
+SmartHeap's headers say that they may not be redistributed without the written permission of the owner, so there is no copy of
+them here. The closest version that was published is 5.0; our declarations were checked against it.
+
+GameSpy's library was compiled in the game's project, as C. The text of `gqueryreporting.c` whose last change is of 9 November
+2000 declares what the program has at `0x00a87938`, in the same order: nine names of queries, a record of 240 bytes that
+begins with two invalid sockets, the pointer to it, and `master.gamespy.com` in 64 bytes. The next text that we know, with
+changes up to 6 May 2002, has a record of 260 bytes, so the game had an older one. Behind it stand the padding table of
+`md5c.c` and the 1 that the random numbers of `nonport.c` start with; `nonport.c` also calls `clock()`. That is read in the
+sources and not compiled.
+
+Nothing of it is here. The files have a copyright line of GameSpy Industries and no terms. The copy with the older text came
+with the source release of Aliens versus Predator 2 by Monolith Productions (July 2002), whose agreement forbids passing it
+on.
+
+For `homm4 link`, `config/retail/vendor-imports.tsv` and `config/retail/stand-ins.tsv` say what the missing libraries supply
+and which ranges of the executable stand for them. Nothing of that counts as reconstructed.

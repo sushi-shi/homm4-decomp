@@ -11,7 +11,6 @@
 #include "army.h"
 #include "army_array.h"
 #include "artifact.h"
-#include "caravan.h"
 #include "caravan_set.h"
 #include "creature_array.h"
 #include "creature_stack.h"

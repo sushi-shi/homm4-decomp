@@ -6,9 +6,9 @@
 #include "adventure_ai.h"
 #include "adventure_map.h"
 #include "artifact_effect_visitor.h"
-#include "artifact_prop.h"
 #include "artifact_prop_ability.h"
 #include "artifact_properties.h"
+#include "artifact_props.h"
 #include "building_traits.h"
 #include "creature_array.h"
 #include "creature_stack.h"
@@ -189,9 +189,11 @@ float ai_get_spell_damage(t_spell spell, t_hero const* hero)
 	return get_basic_spell_power(spell, hero->get_level(), (bonus + 1.0f) * 100.0f);
 }
 
+// Evidence: the debug build of 2002 has no local in any of the functions on the way, and the game multiplies by 0.01 in
+// front of the table of tactics: without the parentheses the constant comes last in ai_bonus_for_generalship_skills.
 float ai_bonus_for_speed(int speed)
 {
-	return speed * 0.01f;
+	return (speed * 0.01f);
 }
 
 // Evidence: 2002 calls it with a constant for both haste spells, next to ai_bonus_for_speed. The game has only the sum, 0.04; the
@@ -401,9 +403,7 @@ inline float ai_bonus_for_leadership_skill(t_skill_mastery leadership, t_skill_m
 
 inline float ai_bonus_for_tactics_skill(t_skill_mastery tactics)
 {
-	float bonus = ai_bonus_for_speed(tactics + 1);
-
-	return bonus * k_tactics_values[tactics + 1];
+	return ai_bonus_for_speed(tactics + 1) * k_tactics_values[tactics + 1];
 }
 
 // Retail bug: a leader counts only with a mastery above the best defense, not above the best leadership so far, and the
@@ -413,6 +413,8 @@ VA(0x005197c0, 0x18c)
 float ai_bonus_for_generalship_skills(t_creature_array const* army, bool including_dead)
 {
 	assert(army != 0);
+
+	float result = 0;
 
 	t_skill_mastery best_offense = k_mastery_none;
 	t_skill_mastery offense_tactics = k_mastery_none;
@@ -460,8 +462,9 @@ float ai_bonus_for_generalship_skills(t_creature_array const* army, bool includi
 	float offense_bonus = (best_offense + 1) / 20 * k_tactics_values[best_offense];
 	float defense_bonus = (best_defense + 1) / 20 * k_tactics_values[best_defense];
 
-	return ai_bonus_for_leadership_skill(best_leadership, leader_tactics) + ai_bonus_for_tactics_skill(best_tactics)
-	     + defense_bonus + offense_bonus;
+	result = offense_bonus + defense_bonus + ai_bonus_for_leadership_skill(best_leadership, leader_tactics)
+	       + ai_bonus_for_tactics_skill(best_tactics);
+	return result;
 }
 
 // Retail bug: a secondary skill that needs nothing divides 0 by 0.
@@ -666,8 +669,8 @@ float ai_value_of_skill_increase(t_hero const* hero, t_skill skill, t_creature_a
 		float bonus = k_tactics_values[skill.type];
 
 		if (skill.mastery > k_mastery_basic)
-			bonus -= k_tactics_values[skill.mastery - 1];
-		result = army->ai_value_creatures(false) * bonus * 0.05f;
+			bonus -= k_tactics_values[enum_subtract(skill.mastery, 1)];
+		result = bonus * 0.05f * army->ai_value_creatures(false);
 		break;
 	}
 	case k_skill_leadership:
@@ -956,9 +959,7 @@ float ai_value_of_evil_hour(t_hero const* hero, t_creature_array const* army, fl
 			loss += stack_value * 0.2f;
 		}
 	}
-	double gain = value * 0.4;
-
-	return gain - loss;
+	return (value * 0.4) - loss;
 }
 
 float ai_value_of_prayer_spell(t_hero const* hero, t_creature_array const* army)
@@ -1067,12 +1068,14 @@ float ai_value_of_generic_damage_spell(t_hero const* hero, t_spell spell, float 
 
 float ai_value_of_augmented_attack_spell(t_hero const* hero, t_creature_array const* army)
 {
+	int   i;
 	float best = 0;
 	int   damage = ai_get_spell_damage(k_spell_firebreathing, hero);
 
-	for (int i = 0; i < t_creature_array::k_size; i++)
+	for (i = 0; i < t_creature_array::k_size; i++)
 	{
-		float value = ai_value_of_additional_damage(&(*army)[i], damage);
+		t_creature_stack const& stack = (*army)[i];
+		float                   value = ai_value_of_additional_damage(&stack, damage);
 
 		if (value > best)
 			best = value;
@@ -1120,6 +1123,13 @@ float ai_value_of_generic_mass_healing_spell(t_hero const* hero, t_spell spell, 
 	{
 		t_creature_stack const& stack = (*army)[i];
 		int                     hit_points = stack.get_hit_points();
+		int                     healing; // Dead in retail (never used)
+
+		if (amount < hit_points)
+			healing = amount;
+		else
+			healing = hit_points;
+
 		float value = sqrt(float((stack.ai_get_total_offense(false) + amount) * stack.ai_get_total_defense(false)));
 
 		result += value - stack.ai_value();
@@ -1818,29 +1828,29 @@ float ai_value_of_artifact(t_artifact_value_query& query)
 				break;
 			}
 		}
-		if (has_place)
-			break;
-
-		float           lowest = 0;
-		t_artifact_slot lowest_slot = k_artifact_slot_none;
-
-		for (slot = k_artifact_slot_misc_1; slot <= k_artifact_slot_misc_4; enum_incr(slot))
+		if (!has_place)
 		{
-			t_artifact const& artifact = query.stack->get_artifact(slot);
+			float           lowest = 0;
+			t_artifact_slot lowest_slot = k_artifact_slot_none;
 
-			artifact.accept(visitor);
-
-			float current = visitor.get_value();
-
-			if (slot == k_artifact_slot_misc_1 || lowest > current)
+			for (slot = k_artifact_slot_misc_1; slot <= k_artifact_slot_misc_4; enum_incr(slot))
 			{
-				lowest = current;
-				lowest_slot = slot;
+				t_artifact const& artifact = query.stack->get_artifact(slot);
+
+				artifact.accept(visitor);
+
+				float current = visitor.get_value();
+
+				if (slot == k_artifact_slot_misc_1 || lowest > current)
+				{
+					lowest = current;
+					lowest_slot = slot;
+				}
+				visitor.clear_value();
 			}
-			visitor.clear_value();
+			replaced_value = lowest;
+			query.slots.push_back(lowest_slot);
 		}
-		replaced_value = lowest;
-		query.slots.push_back(lowest_slot);
 		break;
 	}
 	case k_artifact_slot_ring:
@@ -1905,8 +1915,8 @@ float ai_value_of_artifact_simple(t_creature_array const& army, t_artifact_type 
 		if (hero == 0)
 			continue;
 
-		t_artifact_value_query query(&army, hero, type);
-		float                  value = ai_value_of_artifact(query);
+		t_artifact_value_query artifact_query(&army, hero, type);
+		float                  value = ai_value_of_artifact(artifact_query);
 
 		if (value > best)
 			best = value;
@@ -1919,7 +1929,7 @@ float ai_give_artifact_to_army(t_creature_array& army, t_artifact const& artifac
 {
 	float                   result = 0;
 	int                     count = 0;
-	int                     loop_count = 0;
+	int                     loop_count = 0; // Dead in retail (never used)
 	std::vector<t_artifact> artifacts;
 
 	artifacts.push_back(artifact);
@@ -1927,7 +1937,7 @@ float ai_give_artifact_to_army(t_creature_array& army, t_artifact const& artifac
 	{
 		count++;
 
-		t_artifact current(artifacts.back());
+		t_artifact next_artifact(artifacts.back());
 
 		artifacts.pop_back();
 
@@ -1942,7 +1952,7 @@ float ai_give_artifact_to_army(t_creature_array& army, t_artifact const& artifac
 			if (stack.get_number() == 0)
 				continue;
 
-			t_artifact_value_query query(&army, &stack, current.get_icon());
+			t_artifact_value_query query(&army, &stack, next_artifact.get_icon());
 			float                  value = ai_value_of_artifact(query);
 
 			if (best_value < value || best_stack == 0)
@@ -1954,9 +1964,9 @@ float ai_give_artifact_to_army(t_creature_array& army, t_artifact const& artifac
 		}
 		result += best_query.get_value();
 
-		int slot_count = best_query.slots.size();
+		int num_slots = best_query.slots.size();
 
-		for (i = 0; i < slot_count; i++)
+		for (i = 0; i < num_slots; i++)
 		{
 			artifacts.push_back(best_stack->get_artifact(best_query.slots[i]));
 			// Retail bug: this takes away creatures, not the artifact.
@@ -1966,10 +1976,14 @@ float ai_give_artifact_to_army(t_creature_array& army, t_artifact const& artifac
 		t_hero* hero = best_stack->get_hero();
 
 		// Retail bug: it is always the first artifact that goes into the backpack.
-		if (hero == 0 || current.get_slot() == k_artifact_slot_none || current.get_slot() == k_artifact_slot_potion
-		    || best_query.is_rejected || !hero->equip(current))
+		if (hero != 0 && next_artifact.get_slot() != k_artifact_slot_none
+		    && next_artifact.get_slot() != k_artifact_slot_potion && !best_query.is_rejected)
+		{
+			if (!hero->equip(next_artifact))
+				best_stack->add_to_backpack(artifact, 32000);
+		}
+		else
 			best_stack->add_to_backpack(artifact, 32000);
-		assert(loop_count++ < 100);
 	}
 
 	t_creature_stack* strongest = 0;

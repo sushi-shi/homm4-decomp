@@ -52,6 +52,20 @@ protected:
 	t_derived_file_systems       m_file_system;
 };
 
+// A shared file that is opened later, not by its constructor.
+//
+// Evidence: the debug map of 2002 has the class. The game has no type information of it: nothing makes one.
+class t_resource_shared_file : public t_shared_file
+{
+public:
+	t_resource_shared_file();
+	t_resource_shared_file(std::string name, std::string mode, t_derived_file_systems file_system);
+
+	bool open(char const* name, char const* mode, t_derived_file_systems file_system);
+	bool close();
+	bool is_open();
+};
+
 class t_shared_file_buffer : public std::streambuf
 {
 public:

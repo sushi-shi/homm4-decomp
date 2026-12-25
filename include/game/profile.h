@@ -56,9 +56,9 @@ private:
 
 // Measures the rest of the block.
 //
-// Evidence: the original has __LINE__; our lines are others, so the number is written out.
-#define PROFILE_BLOCK(label, line)                                                                                       \
-	static t_profile_marker profile_marker(label, format_string("%s(%d)", __FILE__, line));                              \
+// __LINE__ is in the program. Our lines are others, so `#line` stands above each use with the number of the original.
+#define PROFILE_BLOCK(label)                                                                                            \
+	static t_profile_marker profile_marker(label, format_string("%s(%d)", __FILE__, __LINE__));                         \
 	t_profile_timer         profile_timer(profile_marker, true)
 
 void dump_profile_markers(); // shows them in the debugger, the longest time first

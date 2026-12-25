@@ -31,10 +31,14 @@ t_combat_footprint::t_combat_footprint(int size)
 	y = 1 - size;
 	for (row = 0; row < size; row++)
 	{
+		int y_squared = y * y;
+
 		x = 1 - size;
 		for (column = 0; column < size; column++)
 		{
-			*cell++ = y * y + x * x <= maximum;
+			int x_squared = x * x;
+
+			*cell++ = y_squared + x_squared <= maximum;
 			x += 2;
 		}
 		y += 2;
@@ -44,11 +48,10 @@ t_combat_footprint::t_combat_footprint(int size)
 VA(0x005fc890, 0x12d)
 t_combat_footprint::t_combat_footprint(t_combat_footprint const& left, t_combat_footprint const& right)
 {
+	int                                  left_size = left.get_size();
+	int                                  right_size = right.get_size();
 	t_map_point_2d                       position;
 	std::vector<unsigned char>::iterator cell;
-
-	int left_size = left.get_size();
-	int right_size = right.get_size();
 
 	m_size = left_size + right_size - 1;
 	m_cells.resize(m_size * m_size);

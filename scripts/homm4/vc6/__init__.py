@@ -50,11 +50,11 @@ def main(argv: list[str] | None = None) -> int:
     one.add_argument("--out", type=Path, metavar="DIR", help="write DIR/ADDRESS.txt for each function instead")
     one.set_defaults(run=predict.run)
 
-    one = commands.add_parser("flow", description=flow.__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    one = commands.add_parser("flow", aliases=["why-branch"], description=flow.__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     one.add_argument("target")
     one.set_defaults(run=flow.run)
 
-    one = commands.add_parser("registers", description=registers.__doc__,
+    one = commands.add_parser("registers", aliases=["why-reg"], description=registers.__doc__,
                               formatter_class=argparse.RawDescriptionHelpFormatter)
     one.add_argument("target")
     one.set_defaults(run=registers.run)
@@ -68,6 +68,7 @@ def main(argv: list[str] | None = None) -> int:
     one = commands.add_parser("symbols", description=symbols.__doc__,
                               formatter_class=argparse.RawDescriptionHelpFormatter)
     one.add_argument("unit", nargs="*")
+    one.add_argument("--table", action="store_true", help="the witnesses as the table of docs/vc6/state-oracle.md")
     one.set_defaults(run=symbols.run)
 
     one = commands.add_parser("cb")

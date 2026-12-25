@@ -2,6 +2,7 @@
 
 #include "mine.h"
 
+#include "adv_object_model.h"
 #include "adv_object_type.h"
 #include "adventure_ai.h"
 #include "adventure_frame.h"
@@ -20,6 +21,7 @@
 #include "material_values.h"
 #include "object_registration.h"
 #include "player.h"
+#include "replace_keywords.h"
 #include "run_combat.h"
 #include "script_context.h"
 #include "simple_dialog.h"
@@ -191,16 +193,6 @@ void t_mine::on_combat_end(t_army* army, t_combat_result result, t_creature_arra
 	visit(army, frame, true);
 }
 
-// Dead in retail (never used): the caller still asks for the owner of the mine, who is the new one by then, and for the
-// owner of the army, but nothing is done with them.
-//
-// Evidence: retail code. At 0x0079d6b7 to 0x0079d6f0, where the message to the player is skipped, visit() calls get_owner()
-// of the army (after a test for 0), get_owner() of the mine and get_map(), last argument first, and drops all three
-// results; no call follows. The name of the function is ours.
-static inline void report_capture(t_adventure_map* map, t_player* mine_owner, t_player* army_owner)
-{
-}
-
 VA(0x0079cf30, 0x843)
 void t_mine::visit(t_army* army, t_adventure_frame* frame, bool after_combat)
 {
@@ -230,7 +222,9 @@ void t_mine::visit(t_army* army, t_adventure_frame* frame, bool after_combat)
 		set_owner(owner_number);
 		if (owner_number == -1 || army->get_owner()->is_computer())
 		{
-			report_capture(get_map(), get_owner(), army == 0 ? 0 : army->get_owner());
+			// Dead in retail (never used): nothing runs a script with it.
+			t_script_context_hero context(get_map(), 0, army, army != 0 ? army->get_owner() : 0, this, get_owner(), 0);
+
 			return;
 		}
 
@@ -479,9 +473,8 @@ float t_adv_vein::ai_value(t_adventure_ai const& ai, t_creature_array const& arm
 		return 0.0f;
 
 	t_material_array cost = player->get_material_values() * m_cost;
-	int              production = get_mine_production(m_material);
 
-	return player->get_material_value(m_material) * k_ai_mine_value_multiplier * production - cost.get_sum();
+	return player->get_material_value(m_material) * get_mine_production(m_material) * k_ai_mine_value_multiplier - cost.get_sum();
 }
 
 VA(0x0079e660, 0x31)

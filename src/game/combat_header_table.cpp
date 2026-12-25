@@ -43,6 +43,32 @@ void t_combat_header_table::fill_obstacle_array(std::vector<t_combat_header_obst
 	}
 }
 
+// Dead in retail (never called): the date and the time of the table as a text, such as
+// "3/14/2002   2:05 PM".
+//
+// Evidence: size and calls are those of October 2002, and the Mac version keeps the four texts between those of combat_creature and
+// combat_label. How the hour is taken apart is a guess: "/" and "%" have the 39 bytes that stand in front of the first text there,
+// and so has "m_hour < 12 || m_hour == 24" in place of the division.
+void t_combat_header_table::get_date_string(std::string& text) const
+{
+	int hour = m_hour % 12;
+
+	if (m_hour / 12 == 0)
+	{
+		if (m_minute < 10)
+			text = format_string("%i/%i/%i   %i:0%i AM", m_month, m_day, m_year, m_hour, m_minute);
+		else
+			text = format_string("%i/%i/%i   %i:%i AM", m_month, m_day, m_year, m_hour, m_minute);
+	}
+	else
+	{
+		if (m_minute < 10)
+			text = format_string("%i/%i/%i   %i:0%i PM", m_month, m_day, m_year, hour, m_minute);
+		else
+			text = format_string("%i/%i/%i   %i:%i PM", m_month, m_day, m_year, hour, m_minute);
+	}
+}
+
 // Dead in retail (never called).
 void t_combat_header_table::insert(std::string const& name, t_combat_object_model_base const& model)
 {

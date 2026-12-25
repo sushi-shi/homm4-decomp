@@ -15,9 +15,9 @@
 #include "format_string.h"
 #include "get_artifact_damage_modifier.h"
 #include "hero.h"
-#include "keyword_replacer.h"
 #include "luck_icon_window.h"
 #include "morale_icon_window.h"
+#include "replace_keywords.h"
 #include "skill_properties.h"
 #include "standard_fonts.h"
 
@@ -65,7 +65,7 @@ void t_creature_detail_display::create(t_cached_ptr<t_bitmap_group> bitmaps, t_w
                                        t_window* icon_parent, t_screen_point icon_origin)
 {
 	t_bitmap_layer const*  layer;
-	t_bitmap_layer_window* window;
+	t_bitmap_layer_window* window; // the parent keeps it
 	int                    i;
 
 	m_bitmaps = bitmaps;

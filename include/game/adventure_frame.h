@@ -1,6 +1,6 @@
 // The window that holds the adventure map and everything around it.
 //
-// Evidence: the type information of the executable has the bases; the destructor (0x004A48D0) fixes the places of the
+// Evidence: the type information of the executable has the bases; the destructor (0x004a48d0) fixes the places of the
 // members that own something. The debug map has the names of the functions.
 #ifndef ADVENTURE_FRAME_H
 #define ADVENTURE_FRAME_H
@@ -11,7 +11,6 @@
 #include <string>
 
 #include "adventure_events_playback.h"
-#include "animation.h"
 #include "bitmap_cursor.h"
 #include "bitmap_group.h"
 #include "bitmap_layer_cache_window.h"
@@ -46,6 +45,7 @@ class t_artifact;
 class t_adventure_map_window;
 class t_adventure_object;
 class t_adventure_path_finder;
+class t_animation;
 class t_animated_window;
 class t_army;
 class t_army_list_window;
@@ -121,10 +121,6 @@ public:
 	t_adventure_path_finder* get_path_finder() const
 	{
 		return m_path_finder.get();
-	}
-	t_counted_ptr<t_adventure_event_playback_base> const& get_replay_map() const // 0 unless a turn of another player is shown
-	{
-		return m_playback;
 	}
 	t_army*                 get_selected_army() const;
 	t_creature_array*       get_selected_creatures() const; // of the army or of the town

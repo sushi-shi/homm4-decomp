@@ -26,10 +26,10 @@
 #include "hero.h"
 #include "interface_help.h"
 #include "key_code.h"
-#include "keyword_replacer.h"
 #include "luck_icon_window.h"
 #include "morale_icon_window.h"
 #include "portrait_size.h"
+#include "replace_keywords.h"
 #include "scrollbar.h"
 #include "spell_icon_window.h"
 #include "spell_properties.h"
@@ -83,7 +83,7 @@ t_dialog_combat_creature::t_dialog_combat_creature(t_combat_creature const* crea
 
 	t_cached_ptr<t_bitmap_layer> portrait;
 	t_bitmap_layer*              layer;
-	t_window*                    window;
+	t_window*                    window; // the parent keeps each of them
 
 	rect = m_bitmaps->find("portrait")->get_rect() - m_origin;
 	portrait = creature->get_portrait(k_large_portrait_size, false);

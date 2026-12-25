@@ -77,6 +77,7 @@ void t_adv_temple::activate_trigger(t_army* army, t_adv_map_point const& point, 
 {
 	bool              has_effect = false;
 	bool              is_refused = true;
+	bool              has_unaffected = false; // Dead in retail (never read)
 	t_creature_array& creatures = army->get_creatures();
 	std::string       text;
 	t_basic_dialog*   dialog = new t_basic_dialog(0); // Retail bug: for an army of the computer it is never deleted
@@ -84,7 +85,9 @@ void t_adv_temple::activate_trigger(t_army* army, t_adv_map_point const& point, 
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
-		if (creatures[i].get_number() == 0 || creatures[i].is_dead())
+		if (creatures[i].get_number() == 0)
+			continue;
+		if (creatures[i].is_dead())
 			continue;
 
 		t_alignment_relationship relationship = get_alignment_relationship(creatures[i].get_alignment(), get_alignment());
@@ -183,7 +186,9 @@ void t_adv_temple::right_click(t_mouse_event const& event, t_adventure_frame* fr
 		text = get_text("help.pray.some");
 	else
 	{
-		switch (get_result(army, get_alignment(), get_type()))
+		t_temple_result result = get_result(army, get_alignment(), get_type());
+
+		switch (result)
 		{
 		case k_temple_negative:
 			text = get_text("help.pray.negative");
@@ -215,7 +220,10 @@ static t_temple_result get_result(t_army const* army, t_town_type alignment, t_q
 	{
 		if (creatures[i].get_number() == 0)
 			continue;
-		if (get_alignment_relationship(creatures[i].get_alignment(), alignment) < k_alignment_might)
+
+		t_alignment_relationship relationship = get_alignment_relationship(creatures[i].get_alignment(), alignment);
+
+		if (relationship < k_alignment_might)
 		{
 			is_refused = false;
 			if (!creatures[i].has_temporary_bonus(type) && !creatures[i].has_ability(k_ability_mechanical)
@@ -229,14 +237,17 @@ static t_temple_result get_result(t_army const* army, t_town_type alignment, t_q
 		return k_temple_negative;
 	if (!has_effect)
 		return k_temple_empty;
-	return has_unaffected ? k_temple_some : k_temple_positive;
+	if (has_unaffected)
+		return k_temple_some;
+	return k_temple_positive;
 }
 
 VA(0x00473670, 0x23d)
 std::string t_adv_temple::get_balloon_help() const
 {
-	t_army*     army = get_adventure_frame()->get_selected_army();
-	std::string text;
+	t_adventure_frame* frame = get_adventure_frame();
+	t_army*            army = frame->get_selected_army();
+	std::string        text;
 
 	text = get_name();
 	if (army == 0)

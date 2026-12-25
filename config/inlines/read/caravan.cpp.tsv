@@ -1,11 +1,11 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_caravan::add_caravan_to_army(t_creature_array &)	de66b9fff2f0	names2	equal to 2002 up to call 17 since the pass asks empty() in its condition and the free place is sought with while; 2002 has no consolidate() and no answer behind it
-t_caravan::assign_id()	074ac31494e9	names2	not in 2002: the id is new in Complete
-t_caravan::get_caravan_version()	ab15fc8439cf	names2	read beside 2002, nothing lost
-t_caravan::get_map() const	05dbc36b26e0	names2	read beside 2002, nothing lost
-t_caravan::has_arrived() const	9c4bda933d85	names2	2002 asks the frame only for the day and the map for the current player; the displayed player and the day of the map are new in Complete
-t_caravan::process_new_day()	16e219e26a29	names2	only the end differs (frame check of the call)
-t_caravan::read(std::streambuf &, unsigned short)	b40490087483	names2	equal to 2002 up to the id, which is new in Complete (version 3); the copied points are temporaries, the destination is asked with get()
-t_caravan::t_caravan(t_adventure_map *, int, t_adventure_object *, t_counted_ptr<t_town>, int)	0373c67109fe	names2	2002 has no id: ten bytes less, m_id(0) is new in Complete
-t_caravan::write(std::streambuf &) const	7d4c7f271dd6	names2	2002 has no id
+name	hash	note
+t_caravan::add_caravan_to_army(t_creature_array &)	de66b9fff2f0	equal to 2002 up to call 17 since the pass asks empty() in its condition and the free place is sought with while; 2002 has no consolidate() and no answer behind it
+t_caravan::assign_id()	074ac31494e9	not in 2002: the id is new in Complete
+t_caravan::get_caravan_version()	ab15fc8439cf	read beside 2002, nothing lost
+t_caravan::get_map() const	05dbc36b26e0	read beside 2002, nothing lost
+t_caravan::has_arrived() const	9c4bda933d85	compiled with the day and the player of the map only, without the frame and its displayed day and player: equal
+t_caravan::process_new_day()	16e219e26a29	only the end differs (frame check of the call)
+t_caravan::read(std::streambuf &, unsigned short)	b40490087483	equal to 2002 up to the id, which is new in Complete (version 3); the copied points are temporaries, the destination is asked with get()
+t_caravan::t_caravan(t_adventure_map *, int, t_adventure_object *, t_counted_ptr<t_town>, int)	0373c67109fe	2002 has no id: ten bytes less, m_id(0) is new in Complete
+t_caravan::write(std::streambuf &) const	7d4c7f271dd6	2002 has no id

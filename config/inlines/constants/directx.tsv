@@ -1,4 +1,4 @@
-# Named numbers of ddraw.h, dsound.h and d3dtypes.h of DirectX 7, and the samples of the SDK, with the value that clang finds for them.
+# Named numbers of ddraw.h, dsound.h and d3dtypes.h of DirectX 8.0, and the samples of the SDK, with the value that clang finds for them.
 name	value	home
 DDBD_1	0x4000	ddraw.h
 DDBD_16	0x400	ddraw.h
@@ -422,7 +422,7 @@ DDSCAPS2_CUBEMAP_POSITIVEY	0x1000	ddraw.h
 DDSCAPS2_CUBEMAP_POSITIVEZ	0x4000	ddraw.h
 DDSCAPS2_D3DTEXTUREMANAGE	0x20000	ddraw.h
 DDSCAPS2_DONOTPERSIST	0x40000	ddraw.h
-DDSCAPS2_HARDWAREDEINTERLACE	0x2	ddraw.h
+DDSCAPS2_HARDWAREDEINTERLACE	0	ddraw.h
 DDSCAPS2_HINTANTIALIASING	0x100	ddraw.h
 DDSCAPS2_HINTDYNAMIC	0x4	ddraw.h
 DDSCAPS2_HINTSTATIC	0x8	ddraw.h
@@ -475,7 +475,7 @@ DDSCL_NOWINDOWCHANGES	0x4	ddraw.h
 DDSCL_SETDEVICEWINDOW	0x100	ddraw.h
 DDSCL_SETFOCUSWINDOW	0x80	ddraw.h
 DDSDM_STANDARDVGAMODE	0x1	ddraw.h
-DDSD_ALL	0x7ff9ee	ddraw.h
+DDSD_ALL	0xfff9ee	ddraw.h
 DDSD_ALPHABITDEPTH	0x80	ddraw.h
 DDSD_BACKBUFFERCOUNT	0x20	ddraw.h
 DDSD_CAPS	0x1	ddraw.h
@@ -511,7 +511,7 @@ DD_FALSE	1	ddraw.h
 DD_OK	0	ddraw.h
 DD_ROP_SPACE	8	ddraw.h
 DIRECTDRAW_VERSION	0x700	ddraw.h
-DIRECTSOUND_VERSION	0x700	dsound.h
+DIRECTSOUND_VERSION	0x800	dsound.h
 DS3DMODE_DISABLE	0x2	dsound.h
 DS3DMODE_HEADRELATIVE	0x1	dsound.h
 DS3DMODE_NORMAL	0x0	dsound.h

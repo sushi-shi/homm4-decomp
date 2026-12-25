@@ -2,6 +2,7 @@
 
 #include "sorted_clip_list.h"
 
+#include "debug_message.h"
 #include "va.h"
 
 #include <assert.h>
@@ -710,4 +711,165 @@ void t_sorted_clip_list::clear(t_screen_rect const& rect)
 	m_free_rects->clear_rect_list(m_rects);
 	insert(rect, false);
 	check_m_rects();
+}
+
+// Dead in retail (never called): tells the developers how many rectangles of a list overlap and how many are the same.
+//
+// Evidence: size and calls of both functions are those of October 2002, and the Mac program still has the name of the file and
+// the four texts. Neither says what the 22 bytes behind the first "j++" and the 7 bytes behind "duplicates++" set, because
+// nothing reads it: what happens to count, next and is_equal is a guess, and so are all names of locals.
+void check_for_duplicates(std::list<t_screen_rect>& rects)
+{
+	std::list<t_screen_rect>::iterator i;
+	std::list<t_screen_rect>::iterator j;
+
+	i = rects.begin();
+
+	int count = 0;
+
+	DEBUG_MESSAGE(format_string("m_rect size %i\n", rects.size()).c_str());
+
+	t_screen_rect first;
+	int           intersections = 0;
+	int           width = 0;
+	int           height = 0;
+	t_screen_rect overlap;
+	int           duplicates = 0;
+	bool          found = false;
+	bool          is_equal = false; // Dead in retail (never read)
+
+	while (i != rects.end())
+	{
+		j = i;
+		j++;
+		count++;
+
+		int next = count + 1; // Dead in retail (never read)
+
+		is_equal = false;
+		while (j != rects.end())
+		{
+			if (::intersect(*i, *j))
+			{
+				first = *i;
+
+				t_screen_rect second = *j;
+
+				overlap = intersection(first, second);
+				if (first == second)
+				{
+					found = true;
+					j++;
+					duplicates++;
+					next = 0;
+				}
+				if (overlap.width() > 0 && overlap.height() > 0)
+				{
+					width += overlap.width();
+					height += overlap.height();
+					intersections++;
+				}
+			}
+			j++;
+		}
+		i++;
+	}
+	if (found)
+	{
+		DEBUG_MESSAGE(format_string("%i intersections within the rect list\n", intersections).c_str());
+		DEBUG_MESSAGE(format_string("%i duplicates\n", duplicates).c_str());
+		DEBUG_MESSAGE(format_string("%i x %i avg_width x avg_height\n", width / intersections, height / intersections).c_str());
+	}
+}
+
+// Dead in retail (never called): the same for the list of the region, and then whether each rectangle lies in the area of its
+// node. The first statement switches it off.
+//
+// Evidence: 2002 has nothing in front of the first loop but a jump of five bytes, because the compiler leaves out what stands
+// between a "return" and the next label. The text of the last message is a guess, and so is "+ 1": three bytes stand there
+// between begin() and the assignment. The return behind the messages can be an else as well.
+void t_sorted_clip_list::verify_tree()
+{
+	return;
+
+	int missing = 0;
+
+	std::list<t_screen_rect>::iterator i;
+	std::list<t_screen_rect>::iterator j;
+
+	i = m_rects.begin();
+
+	int count = 0;
+
+	DEBUG_MESSAGE(format_string("m_rect size %i\n", m_rects.size()).c_str());
+
+	t_screen_rect first;
+	int           intersections = 0;
+	int           width = 0;
+	int           height = 0;
+	t_screen_rect overlap;
+	int           duplicates = 0;
+	bool          found = false;
+	bool          is_equal = false; // Dead in retail (never read)
+
+	while (i != m_rects.end())
+	{
+		j = i;
+		j++;
+		count++;
+
+		int next = count + 1; // Dead in retail (never read)
+
+		is_equal = false;
+		while (j != m_rects.end())
+		{
+			if (::intersect(*i, *j))
+			{
+				first = *i;
+
+				t_screen_rect second = *j;
+
+				overlap = intersection(first, second);
+				if (first == second)
+				{
+					found = true;
+					j++;
+					duplicates++;
+					next = 0;
+				}
+				if (overlap.width() > 0 && overlap.height() > 0)
+				{
+					width += overlap.width();
+					height += overlap.height();
+					intersections++;
+				}
+			}
+			j++;
+		}
+		i++;
+	}
+	if (found)
+	{
+		DEBUG_MESSAGE(format_string("%i intersections within the rect list\n", intersections).c_str());
+		DEBUG_MESSAGE(format_string("%i duplicates\n", duplicates).c_str());
+		DEBUG_MESSAGE(format_string("%i x %i avg_width x avg_height\n", width / intersections, height / intersections).c_str());
+		return;
+	}
+
+	std::vector<t_quadtree_node>::iterator node = m_nodes.begin() + 1;
+
+	while (node != m_nodes.end())
+	{
+		std::list<std::list<t_screen_rect>::iterator>::iterator place = node->rects.begin();
+
+		while (place != node->rects.end())
+		{
+			if (!quadnode_intersect_with_rect(*node, **place))
+				missing++;
+			place++;
+		}
+		node++;
+	}
+	if (missing > 0)
+		DEBUG_MESSAGE(format_string("%i duplicates\n", missing).c_str());
 }

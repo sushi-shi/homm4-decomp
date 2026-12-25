@@ -12,6 +12,7 @@
 #include "format_string.h"
 #include "hero.h"
 #include "material_names.h"
+#include "replace_keywords.h"
 #include "skill.h"
 #include "skill_properties.h"
 #include "spell_properties.h"

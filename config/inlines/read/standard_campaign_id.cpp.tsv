@@ -1,4 +1,4 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-get_keyword(t_standard_campaign_id)	0fa6c0e67760	h4-combatwin	2002 has fewer campaigns
-get_standard_campaign_id(const std::string &)	0edcba70c4e3	h4-combatwin	read beside 2002, no difference
+name	hash	note
+get_keyword(t_standard_campaign_id)	0fa6c0e67760	compiled without the twelve campaigns that came later: equal; the assert is one of 2002
+get_standard_campaign_id(const std::string &)	0edcba70c4e3	read beside 2002, no difference

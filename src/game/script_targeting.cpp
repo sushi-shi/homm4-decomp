@@ -12,7 +12,7 @@
 
 #include <assert.h>
 
-VA(0x00836AA0, 0xd0)
+VA(0x00836aa0, 0xd0)
 t_hero const* select_hero_by_target(t_script_hero_target target, t_creature_array const* garrison, t_hero const* hero,
                                     t_creature_array const* army, t_creature_array const* other_army)
 {
@@ -50,7 +50,7 @@ t_hero const* select_hero_by_target(t_script_hero_target target, t_creature_arra
 	return 0;
 }
 
-VA(0x00836B70, 0x22)
+VA(0x00836b70, 0x22)
 t_hero* select_hero_by_target(t_script_hero_target target, t_creature_array* garrison, t_hero* hero,
                               t_creature_array* army, t_creature_array* other_army)
 {
@@ -58,7 +58,7 @@ t_hero* select_hero_by_target(t_script_hero_target target, t_creature_array* gar
 	                                                 other_army));
 }
 
-VA(0x00836BA0, 0x77)
+VA(0x00836ba0, 0x77)
 t_player const* select_player_by_target(t_script_player_target target, t_adventure_map const* map,
                                         t_owned_adv_object const* object, t_player const* player,
                                         t_player const* other_player)
@@ -80,7 +80,7 @@ t_player const* select_player_by_target(t_script_player_target target, t_adventu
 	}
 }
 
-VA(0x00836C20, 0x75)
+VA(0x00836c20, 0x75)
 t_player* select_player_by_target(t_script_player_target target, t_adventure_map* map, t_owned_adv_object* object,
                                   t_player* player, t_player* other_player)
 {
@@ -88,7 +88,7 @@ t_player* select_player_by_target(t_script_player_target target, t_adventure_map
 	                                                     other_player));
 }
 
-VA(0x00836CA0, 0x44)
+VA(0x00836ca0, 0x44)
 t_creature_array const* select_creature_array_by_target(t_script_stack_target target, t_creature_array const* garrison,
                                                         t_creature_array const* army,
                                                         t_creature_array const* other_army)
@@ -112,7 +112,7 @@ t_creature_array const* select_creature_array_by_target(t_script_stack_target ta
 	return 0;
 }
 
-VA(0x00836CF0, 0x44)
+VA(0x00836cf0, 0x44)
 t_creature_array* select_creature_array_by_target(t_script_stack_target target, t_creature_array* garrison,
                                                   t_creature_array* army, t_creature_array* other_army)
 {
@@ -120,7 +120,7 @@ t_creature_array* select_creature_array_by_target(t_script_stack_target target, 
 	    select_creature_array_by_target(target, const_cast<t_creature_array const*>(garrison), army, other_army));
 }
 
-VA(0x00836D40, 0x33)
+VA(0x00836d40, 0x33)
 t_creature_array const* select_army_by_target(t_script_army_target target, t_creature_array const* garrison,
                                               t_creature_array const* army, t_creature_array const* other_army)
 {
@@ -147,7 +147,7 @@ t_creature_array* select_army_by_target(t_script_army_target target, t_creature_
 	    select_army_by_target(target, const_cast<t_creature_array const*>(garrison), army, other_army));
 }
 
-VA(0x00836D80, 0x42)
+VA(0x00836d80, 0x42)
 void post_execute_validate(t_creature_array* army)
 {
 	if (army == 0)
@@ -160,7 +160,7 @@ void post_execute_validate(t_creature_array* army)
 		adventure_army->get_adventure_frame()->update_army(adventure_army);
 }
 
-VA(0x00836DD0, 0x1aa)
+VA(0x00836dd0, 0x1aa)
 void execute_hero_script(t_hero_scriptable_event event, t_script_context_hero const& context,
                          t_creature_array const* losses)
 {

@@ -126,7 +126,9 @@ t_text_window* t_score_dialog::add_text(std::string const& text, std::string con
 	t_cached_ptr<t_font> font;
 	t_text_window*       window;
 
-	rect = m_bitmaps->find(name)->get_rect();
+	t_bitmap_layer const* layer = m_bitmaps->find(name);
+
+	rect = layer->get_rect();
 	if (is_font_size)
 		font = get_font(line_count);
 	else
@@ -192,7 +194,7 @@ void t_score_dialog::create_icons()
 	t_cached_ptr<t_bitmap_layer> portrait;
 	t_bitmap_layer const*        layer;
 	t_bitmap_layer_cache_window* window;
-	t_window*                    layer_window;
+	t_window*                    layer_window; // the parent keeps each of them
 
 	layer = m_bitmaps->find("hero_portrait");
 	window = new t_bitmap_layer_cache_window(t_cached_ptr<t_bitmap_layer>(), layer->get_rect().top_left(), this, false);
@@ -261,7 +263,7 @@ void t_score_dialog::create_text()
 	add_text(k_text_map_difficulty_title, "map_difficulty_title", 1, false, true);
 	add_text(k_text_player_difficulty_title, "player_difficulty_title", 1, false, true);
 
-	t_map_size   map_size = m_map->get_map_size_type();
+	t_map_size   map_size = m_map->get_map_size_type(); // Dead in retail (never read)
 	t_difficulty map_difficulty = m_map->get_map_difficulty();
 	t_difficulty player_difficulty = m_map->get_player_difficulty();
 
@@ -334,6 +336,7 @@ void t_score_dialog::initialize()
 	m_bitmaps = k_bitmaps.get();
 	m_difficulty_icons = k_difficulty_icons.get();
 
+	t_screen_point        origin(0, 0); // Dead in retail (never used): the build of 2002 constructs it
 	t_bitmap_layer const* layer = m_bitmaps->find("background");
 	t_screen_rect         rect = layer->get_rect();
 

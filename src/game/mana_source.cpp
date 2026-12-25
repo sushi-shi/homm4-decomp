@@ -12,11 +12,11 @@
 #include "external_string.h"
 #include "format_string.h"
 #include "hero.h"
-#include "hero_keyword_replacer.h"
 #include "mouse_event.h"
 #include "music.h"
 #include "object_registration.h"
 #include "player.h"
+#include "replace_keywords.h"
 #include "simple_dialog.h"
 #include "sound.h"
 #include "sound_configurations.h"
@@ -178,7 +178,7 @@ bool t_mana_source::benefits(t_army* army) const
 	if (army == 0)
 		return false;
 
-	int               charge_rate = get_charge_rate();
+	int               charge_rate = get_charge_rate(); // Dead in retail (never read)
 	t_creature_array& creatures = army->get_creatures();
 
 	for (int i = 0; i < t_creature_array::k_size; i++)

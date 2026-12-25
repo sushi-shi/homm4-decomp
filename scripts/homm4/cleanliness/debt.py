@@ -2,14 +2,17 @@
 
   homm4 debt [UNIT...]               one line for each kind: how many, in how many files; with units only their files
   homm4 debt --sites KIND[:DETAIL]   the places, `file:line  detail  text`; may be given again
+  homm4 debt --kept KIND[:DETAIL]    the places that a row of config/reviews/debt.tsv keeps, with its reason
+  homm4 debt --stale                 the rows of that table that keep nothing any more
   homm4 debt --files                 the files with the most of it
-  homm4 debt --against FILE          the table beside one saved with --save FILE
+  homm4 debt --against FILE          the table beside one saved with --save FILE; --json prints it as JSON
+  homm4 debt --write-readme          the table into docs/todos/reconstruction_debt.md
 
 A count is a list to read, not a number of errors: a cast can be right, and a constant can stand in two files because the original
 had it so. What was read and stays has a row in config/reviews/debt.tsv with the reason, and is not counted. Its kind can name a
 detail as well, as in --sites.
 
-    build/debt/UNIT.json (scan.py), the texts, config/retail  -->  this table
+    build/debt/UNIT.json (scan.py), the texts, config/retail  -->  this table, docs/todos/reconstruction_debt.md
 """
 from __future__ import annotations
 
@@ -26,6 +29,7 @@ from homm4.core import tables, tsv
 from homm4.core.project import ROOT
 
 REVIEWS = ROOT / "config/reviews/debt.tsv"
+PAGE = ROOT / "docs/todos/reconstruction_debt.md"
 #: Kind -> what it means. The order is that of the table.
 KINDS = {
     "proven name": "a variable, class or assert of the debug build that no source has under this name",
@@ -36,7 +40,7 @@ KINDS = {
     "bare number": "3 or more, outside of constants, tables and enums",
     "needless cast": "to the type that the value has already, or a step of an enum without enum_add or enum_incr",
     "reinterpret_cast": "that no function or field of Windows or of a library asks for; from void* a static_cast does it",
-    "const_cast": "",
+    "const_cast": "takes `const` off",
     "C cast": "(type)x",
     "placeholder": "a declaration whose name says that its meaning is not known",
     "same class twice": "a class of this name with a body in several files",
@@ -45,16 +49,17 @@ KINDS = {
     "same table twice": "an initializer of four or more elements that stands somewhere else too",
     "same function twice": "a body of twelve or more tokens that stands somewhere else too",
     "declared in a source": "a function or variable of another file, declared outside of its header",
-    "goto": "",
+    "goto": "a jump to a label",
     "bare block": "braces that belong to no statement",
     scan.DEVICE: "a form that costs units of its budget and that nobody writes for its own sake",
-    "assignment in a condition": "",
+    "assignment in a condition": "`if (x = f())`",
     "comma operator": "outside of the head of a for",
     "condition as statement": "c ? f() : g();",
     "compiler expansion": "written out although the compiler writes it",
     "evidence": "an Evidence paragraph longer than six lines",
     "address in a comment": "outside of an Evidence paragraph",
     "score in a comment": "a percentage, or what makes a function exact",
+    scan.WARNING: "a value that may be missing, a name that hides another, a case that falls through, and more of this sort",
     "said to be unused": "a comment that calls something unused, without the heading Dead in retail",
     "dead code": "a function without a claim and without that heading whose name stands nowhere else, or a heading in other words",
 }
@@ -254,7 +259,7 @@ def devices(names: list[str]) -> list[str]:
         read = {name, headers.get(header, name)}
         own = {str(path.relative_to(ROOT)) for path in (scan.units()[name], header)}
         found = [site for unit in sorted(read) for site in scan.read(unit)["sites"]
-                 if site[2] in own and (site[1] in WATCHED.get(site[0], ()) or WATCHED.get(site[0]) == ())
+                 if site[2] in own and site[1] != scan.SAID and (site[1] in WATCHED.get(site[0], ()) or WATCHED.get(site[0]) == ())
                  and not any(stays(row, *site[:3], site[4]) for row in rows)]
         if found:
             groups = defaultdict(list)
@@ -279,7 +284,7 @@ def measure(names: list[str]) -> tuple[dict[str, list], list[str]]:
     sites["placeholder"] = [(detail, file, number, lines[ROOT / file][number - 1].strip())
                             for detail, file, number, _ in sites["placeholder"]]
     # A local that nobody reads is counted once, also when a comment says so.
-    unread = {site[1:3] for site in sites[scan.DEVICE] if site[0] == "only set"}
+    unread = {site[1:3] for site in sites[scan.DEVICE] if site[0] in ("only set", scan.SAID)}
     sites["said to be unused"] = [site for site in sites["said to be unused"] if site[1:3] not in unread]
     return {kind: sorted(set(sites[kind]), key=lambda site: site[1:3]) for kind in KINDS}, errors
 
@@ -288,9 +293,9 @@ def stays(row: dict[str, str], kind: str, detail: str, file: str, text: str) -> 
     return row["kind"] in (kind, f"{kind}:{detail}") and fnmatchcase(file, row["file"]) and fnmatchcase(text, row["text"])
 
 
-def reviewed(sites: dict[str, list]) -> tuple[dict[str, int], int]:
-    """Take out what config/reviews/debt.tsv keeps; how many of each kind, and how many rows keep nothing: the command then fails."""
-    kept, spent = Counter(), 0
+def reviewed(sites: dict[str, list]) -> tuple[dict[str, list], int]:
+    """Take out what config/reviews/debt.tsv keeps, and how many rows keep nothing: the command then fails."""
+    kept, spent = {kind: [] for kind in KINDS}, 0
     for row in tsv.read(REVIEWS) if REVIEWS.is_file() else []:
         kind = row["kind"].partition(":")[0]
         if kind not in KINDS:
@@ -301,50 +306,82 @@ def reviewed(sites: dict[str, list]) -> tuple[dict[str, int], int]:
         if len(left) == len(sites[kind]):
             print(f"[debt] {REVIEWS.relative_to(ROOT)} has a spent row: {row['kind']} {row['file']} {row['text']}", file=sys.stderr)
             spent += 1
-        kept[kind] += len(sites[kind]) - len(left)
+        kept[kind] += [(*site, row["reason"]) for site in sites[kind] if site not in left]
         sites[kind] = left
+    said = [site for site in sites[scan.DEVICE] if site[0] == scan.SAID]
+    kept[scan.DEVICE] += [(*site, "The source says that nobody reads it.") for site in said]
+    sites[scan.DEVICE] = [site for site in sites[scan.DEVICE] if site[0] != scan.SAID]
     return kept, spent
+
+
+def page(sites: dict[str, list], kept: dict[str, list]) -> str:
+    lines = ["<!-- Written by `homm4 debt --write-readme`; do not edit. -->", "# Reconstruction debt", "",
+             "What a reconstruction leaves in the source and its authors would probably not have written, over `src/game` and",
+             "`include/game`. A count is a list to read, not a number of errors: a cast can be right, and a constant can stand in two",
+             "files because the original had it so. `homm4 debt --sites KIND` lists the places. What was read and stays has a row with",
+             "the reason in [config/reviews/debt.tsv](../../config/reviews/debt.tsv) and counts as kept. The",
+             "[source cleanup](../cleanup/README.md) says how a place is closed.", "",
+             "|  | Kind | Open | Kept | What it is |", "| --- | --- | ---: | ---: | --- |"]
+    lines += [f"| [{' ' if found else 'x'}] | {kind} | {len(found):,} | {len(kept[kind]):,} | {KINDS[kind].replace('|', chr(92) + '|')} |"
+              for kind, found in sites.items()]
+    return "\n".join(lines) + "\n"
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="homm4 debt", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("unit", nargs="*")
     parser.add_argument("--sites", action="append", metavar="KIND[:DETAIL]")
+    parser.add_argument("--kept", action="append", metavar="KIND[:DETAIL]")
+    parser.add_argument("--stale", action="store_true")
     parser.add_argument("--files", action="store_true")
     parser.add_argument("--errors", action="store_true", help="what clang could not read")
+    parser.add_argument("--json", action="store_true")
     parser.add_argument("--save", type=Path)
     parser.add_argument("--against", type=Path)
+    parser.add_argument("--write-readme", action="store_true", help=f"write {PAGE.relative_to(ROOT)}")
     args = parser.parse_args(argv)
     if strangers := set(args.unit) - set(scan.units()):
         raise SystemExit(f"[debt] no source of the game: {', '.join(sorted(strangers))}")
     # What stands in two files shows only when both are read, so every unit is; the named ones choose the files.
     sites, errors = measure(list(scan.units()))
     kept, spent = reviewed(sites)
+    if args.write_readme:
+        if args.unit:
+            parser.error("--write-readme counts all units")
+        PAGE.parent.mkdir(parents=True, exist_ok=True)
+        tsv.write_if_changed(PAGE, page(sites, kept).encode())
+        print(f"[debt] {PAGE.relative_to(ROOT)}: {sum(map(len, sites.values()))} places open, {sum(map(len, kept.values()))} kept")
+        return spent > 0
+    if args.stale:
+        return spent > 0                # reviewed has named them
     if args.unit:
         files = {str(path.relative_to(ROOT)) for name in args.unit for path in (scan.units()[name], ROOT / f"include/game/{name}.h")}
-        sites = {kind: [site for site in found if site[1] in files] for kind, found in sites.items()}
+        sites, kept = ({kind: [site for site in found if site[1] in files] for kind, found in both.items()} for both in (sites, kept))
     if args.errors:
         print("\n".join(errors))
         return 0
-    for wanted in args.sites or ():
+    for source, wanted in [(sites, name) for name in args.sites or ()] + [(kept, name) for name in args.kept or ()]:
         kind, _, detail = wanted.partition(":")
         if kind not in KINDS:
             raise SystemExit(f"[debt] no kind {kind!r}; the table has {', '.join(KINDS)}")
-        for what, file, line, text in sites[kind]:
+        for what, file, line, text, *reason in source[kind]:
             if not detail or what == detail:
-                print(f"{file}:{line}  {what + '  ' if what else ''}{text}")
+                print(f"{file}:{line}  {what + '  ' if what else ''}{text}" + "".join(f"\n    {why}" for why in reason))
     if args.files:
         for file, count in Counter(site[1] for found in sites.values() for site in found).most_common(60):
             print(f"  {count:>5}  {file}")
-    if args.sites or args.files:
+    if args.sites or args.kept or args.files:
         return spent > 0
     counts = {kind: len(found) for kind, found in sites.items()}
+    if args.json:
+        print(json.dumps([{"key": kind, "open": len(found), "kept": len(kept[kind])} for kind, found in sites.items()], indent=1))
+        return spent > 0
     before = json.loads(args.against.read_text()) if args.against else {}
     print(f"  {'Kind':<28}{'Places':>7}{'Files':>7}" + (f"{'Before':>8}" if before else "") + f"{'Kept':>6}   Details")
     for kind, found in sites.items():
         details = Counter(site[0] for site in found if site[0]).most_common(6)
         print(f"  {kind:<28}{len(found):>7}{len({site[1] for site in found}):>7}"
-              + (f"{before.get(kind, 0):>8}" if before else "") + f"{kept[kind]:>6}   "
+              + (f"{before.get(kind, 0):>8}" if before else "") + f"{len(kept[kind]):>6}   "
               + ", ".join(f"{detail} {count}" for detail, count in details))
     print(f"  {'all':<28}{sum(counts.values()):>7}" + " " * 7 + (f"{sum(before.values()):>8}" if before else ""))
     if args.save:

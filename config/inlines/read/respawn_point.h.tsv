@@ -1,4 +1,4 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_respawn_point::get_alignment() const	879e8b494293	h4-combatwin	read beside 2002, no difference
-t_respawn_point::get_on_water() const	6600c164666b	h4-combatwin	read beside 2002, no difference
+name	hash	note
+t_respawn_point::get_alignment() const	879e8b494293	read beside 2002, no difference
+t_respawn_point::get_on_water() const	6600c164666b	read beside 2002, no difference

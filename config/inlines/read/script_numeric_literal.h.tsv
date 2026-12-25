@@ -1,5 +1,5 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_script_numeric_literal::evaluate(const t_expression_context_global &) const	d613e8872093	names1	size and calls equal 2002, or came with Complete
-t_script_numeric_literal::get_value() const	f87a75d4995c	names1	size and calls equal 2002, or came with Complete
-t_script_numeric_literal::t_script_numeric_literal()	6274963ff198	names1	size and calls equal 2002, or came with Complete
+name	hash	note
+t_script_numeric_literal::evaluate(const t_expression_context_global &) const	d613e8872093	size and calls equal 2002, or came with Complete
+t_script_numeric_literal::get_value() const	f87a75d4995c	size and calls equal 2002, or came with Complete
+t_script_numeric_literal::t_script_numeric_literal()	6274963ff198	size and calls equal 2002, or came with Complete

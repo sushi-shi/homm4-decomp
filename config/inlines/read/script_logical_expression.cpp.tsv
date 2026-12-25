@@ -1,15 +1,15 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_script_binary_logical_expression::evaluate(const t_expression_context_army &) const	aa6e11c0bd4e	codecs2	equal to 2002
-t_script_binary_logical_expression::evaluate(const t_expression_context_global &) const	aa6e11c0bd4e	codecs2	equal to 2002
-t_script_binary_logical_expression::evaluate(const t_expression_context_hero &) const	aa6e11c0bd4e	codecs2	equal to 2002
-t_script_binary_logical_expression::evaluate(const t_expression_context_object &) const	aa6e11c0bd4e	codecs2	equal to 2002
-t_script_binary_logical_expression::evaluate(const t_expression_context_town &) const	aa6e11c0bd4e	codecs2	equal to 2002
-t_script_expression_and::do_evaluation(bool, bool) const	e03d2dc2f51f	codecs2	equal to 2002
-t_script_expression_not::do_evaluation(bool) const	68d7666f5da6	codecs2	equal to 2002
-t_script_expression_or::do_evaluation(bool, bool) const	1d8bdf816a10	codecs2	equal to 2002
-t_script_unary_logical_expression::evaluate(const t_expression_context_army &) const	7b677369f4dd	codecs2	equal to 2002
-t_script_unary_logical_expression::evaluate(const t_expression_context_global &) const	7b677369f4dd	codecs2	equal to 2002
-t_script_unary_logical_expression::evaluate(const t_expression_context_hero &) const	7b677369f4dd	codecs2	equal to 2002
-t_script_unary_logical_expression::evaluate(const t_expression_context_object &) const	7b677369f4dd	codecs2	equal to 2002
-t_script_unary_logical_expression::evaluate(const t_expression_context_town &) const	7b677369f4dd	codecs2	equal to 2002
+name	hash	note
+t_script_binary_logical_expression::evaluate(const t_expression_context_army &) const	aa6e11c0bd4e	equal to 2002
+t_script_binary_logical_expression::evaluate(const t_expression_context_global &) const	aa6e11c0bd4e	equal to 2002
+t_script_binary_logical_expression::evaluate(const t_expression_context_hero &) const	aa6e11c0bd4e	equal to 2002
+t_script_binary_logical_expression::evaluate(const t_expression_context_object &) const	aa6e11c0bd4e	equal to 2002
+t_script_binary_logical_expression::evaluate(const t_expression_context_town &) const	aa6e11c0bd4e	equal to 2002
+t_script_expression_and::do_evaluation(bool, bool) const	e03d2dc2f51f	equal to 2002
+t_script_expression_not::do_evaluation(bool) const	68d7666f5da6	equal to 2002
+t_script_expression_or::do_evaluation(bool, bool) const	1d8bdf816a10	equal to 2002
+t_script_unary_logical_expression::evaluate(const t_expression_context_army &) const	7b677369f4dd	equal to 2002
+t_script_unary_logical_expression::evaluate(const t_expression_context_global &) const	7b677369f4dd	equal to 2002
+t_script_unary_logical_expression::evaluate(const t_expression_context_hero &) const	7b677369f4dd	equal to 2002
+t_script_unary_logical_expression::evaluate(const t_expression_context_object &) const	7b677369f4dd	equal to 2002
+t_script_unary_logical_expression::evaluate(const t_expression_context_town &) const	7b677369f4dd	equal to 2002

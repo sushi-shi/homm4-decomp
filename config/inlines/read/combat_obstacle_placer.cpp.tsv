@@ -1,20 +1,22 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::get_frequency(const std::string &)	db8ee1dbd10b	h4-combatwin	nothing found; the sizes and calls of 2002, or only locals in other slots
-get_obstacle_data()	42f459eb0e50	h4-combatwin	nothing found; the sizes and calls of 2002, or only locals in other slots
-get_weighting(t_obstacle_type)	568c7da0e4d5	h4-combatwin	nothing found; the sizes and calls of 2002, or only locals in other slots
-read_adjacent_weights(const t_string_vector &, t_obstacle_weighting *, const int *)	2a4a2e1979ff	h4-combatwin	nothing found; the sizes and calls of 2002, or only locals in other slots
-read_overlap_weights(const t_string_vector &, t_obstacle_weighting *, const int *)	28976dfab889	h4-combatwin	nothing found; the sizes and calls of 2002, or only locals in other slots
-read_terrain_weights(const t_string_vector &, t_obstacle_weighting *, const int *)	15cef1cec0a8	h4-combatwin	nothing found; the sizes and calls of 2002, or only locals in other slots
-read_weights(t_obstacle_weighting *)	ed46b5be2869	h4-combatwin	nothing proposed; 2002 sets section at its declaration and has the row++ at the end of a while; Complete's code has our form (99.11 and 96.10 with the others)
-t_combat_obstacle_placer::clear_rect(const t_map_rect_2d &)	638249c846c2	h4-combatwin	nothing found; the sizes and calls of 2002, or only locals in other slots
-t_combat_obstacle_placer::clear_start_positions()	0e5afc514200	h4-combatwin	top() and left() proposed: wrong. Found: 2002 sets the two members of the gate's corner (column first) and makes no point; now as in 2002
-t_combat_obstacle_placer::cut_path(const t_map_point_2d &, const t_map_point_2d &, int)	2082a2e29143	h4-combatwin	distance_squared and a constructor with two values proposed: wrong, 2002 has the calls and lengths of our formula and assignments
-t_combat_obstacle_placer::cut_path(int)	0e0242a963e5	h4-combatwin	distance_squared and a constructor with two values proposed: wrong, 2002 has the calls and lengths of our formula and assignments
-t_combat_obstacle_placer::cut_paths()	90255d687623	h4-combatwin	a constructor with two values proposed: wrong, 2002 has the default constructor
-t_combat_obstacle_placer::execute()	46edcb915a9b	h4-combatwin	vector::empty() of the path where we had size() == 0 (2002 has the call); the loop of 2002 has two calls more, which Complete does not have
-t_combat_obstacle_placer::get_weight(const t_combat_object_model_base &, const t_map_point_2d &) const	525b6f72e246	h4-combatwin	nothing proposed; 2002 is 12 bytes longer behind the last call, as with a local for each of the two parts of the sum; Complete is the same either way, left
-t_combat_obstacle_placer::push_points(const t_map_point_2d &, int)	4f31d01362ec	h4-combatwin	nothing found; the sizes and calls of 2002, or only locals in other slots
-t_combat_obstacle_placer::push_points(const t_map_rect_2d &, int)	bd4ab1ec8502	h4-combatwin	nothing found; the sizes and calls of 2002, or only locals in other slots
-t_combat_obstacle_placer::t_combat_obstacle_placer(t_battlefield &, bool, int)	0758f8159080	h4-combatwin	nothing found; the sizes and calls of 2002, or only locals in other slots
-t_obstacle_placer_data::t_obstacle_placer_data()	478eeca24f25	h4-combatwin	nothing found; the sizes and calls of 2002, or only locals in other slots
+name	hash	note
+-::get_frequency(const std::string &)	db8ee1dbd10b	equal to 2002; equal to 2002
+get_obstacle_data()	a9ae12d55e5e	equal to 2002
+get_weighting(t_obstacle_type)	568c7da0e4d5	equal to 2002
+read_adjacent_weights(const t_string_vector &, t_obstacle_weighting *, const int *)	f9a08644577d	equal to 2002
+read_overlap_weights(const t_string_vector &, t_obstacle_weighting *, const int *)	183eec64ee54	equal to 2002
+read_terrain_weights(const t_string_vector &, t_obstacle_weighting *, const int *)	15cef1cec0a8	equal to 2002
+read_weights(t_obstacle_weighting *)	2468d7b0c0bf	2002's while with row++ at the end is back; what is left is the place of locals (other names there) and section, which 2002 sets at its declaration (99.56 for Complete)
+t_combat_obstacle_placer::clear_rect(const t_map_rect_2d &)	638249c846c2	equal to 2002
+t_combat_obstacle_placer::clear_start_positions()	0e5afc514200	equal to 2002
+t_combat_obstacle_placer::cut_path(const t_map_point_2d &, const t_map_point_2d &, int)	2082a2e29143	2002 has one random generator for the program, without the numbers behind the bounds: -10 for the call and its arguments
+t_combat_obstacle_placer::cut_path(int)	0e0242a963e5	2002 has one random generator for the program, without the numbers behind the bounds: -d and -e for the two calls
+t_combat_obstacle_placer::cut_paths()	90255d687623	2002 has one random generator for the program, without the numbers behind the bounds: -d
+t_combat_obstacle_placer::examine(const t_map_point_2d &)	94a221337688	2002 has one random generator for the program (-19 and -12, one call less each); all other differences are 3 for each use of weights, maximum and weight, which stand in front of counts there (another name for the array)
+t_combat_obstacle_placer::execute()	b6b3b73a928a	vector::empty() of the path as in 2002; the loop there has two calls more (+20 +13, a second comparison of points, see the comment in the function)
+t_combat_obstacle_placer::get_weight(const t_combat_object_model_base &, const t_map_point_2d &) const	b9002fb61d2e	equal to 2002; equal to 2002 since the two parts of the sum have their locals (+c), exact with both compilers
+t_combat_obstacle_placer::place_obstacle(const std::string &, const t_map_point_2d &)	86377b6f6205	in 2002 the frame is 4 numbers smaller, as with one data and one i for the three loops, but with one i get_weight falls to 85.55; +9 in the first loop not explained: data.chance = n has this length, Complete stores nothing there
+t_combat_obstacle_placer::push_points(const t_map_point_2d &, int)	4f31d01362ec	equal to 2002
+t_combat_obstacle_placer::push_points(const t_map_rect_2d &, int)	bd4ab1ec8502	equal to 2002
+t_combat_obstacle_placer::t_combat_obstacle_placer(t_battlefield &, bool, int)	0758f8159080	equal to 2002
+t_obstacle_placer_data::t_obstacle_placer_data()	478eeca24f25	equal to 2002

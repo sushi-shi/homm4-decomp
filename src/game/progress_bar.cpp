@@ -5,7 +5,7 @@
 #include "bitmap_group_cache.h"
 #include "bitmap_layer_window.h"
 #include "game_time.h"
-#include "windows_game.h"
+#include "main_window.h"
 
 #include "va.h"
 

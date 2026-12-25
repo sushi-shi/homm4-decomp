@@ -7,7 +7,6 @@
 #include <vector>
 
 #include "bitmap_group.h"
-#include "bitmap_group_24.h"
 #include "bitmap_layer.h"
 #include "convert_16_bit.h"
 #include "screen_rect.h"
@@ -89,10 +88,10 @@ static void draw_scan_line(t_bitmap_layer_24 const& layer, int row_num, t_int_pi
 	{
 		int weight;
 
-		if (remaining + dest_weight > max_weight)
-			weight = max_weight - dest_weight;
-		else
+		if (remaining + dest_weight <= max_weight)
 			weight = remaining;
+		else
+			weight = max_weight - dest_weight;
 
 		int alpha_weight = weight * alpha;
 		int color_weight = alpha_weight / k_opaque_alpha;

@@ -46,14 +46,14 @@ bare block	src/game/windows_game.cpp	{	A case with a variable behind the test th
 enum kept as int	*	m_modal_result = *	The result of a dialog is an int, and each dialog has its own enum for it.
 compiler expansion	src/game/adjusted_*_cache.cpp	if (m_data != 0)	The count goes to 0 only where there was something to delete.
 device for the inliner	include/game/abstract_script_*.h	k_factory;	The compiler makes a static member of a template only where something names it.
-device for the inliner	src/game/bitmap_layer.cpp	int *pitch = dest.get_pitch();	Nobody reads it, but ten functions of the debug build of 2002 have their size only with it, and two of the game their code.
+device for the inliner	src/game/bitmap_layer.cpp	int *pitch = dest.get_pitch();*	Nobody reads it, but ten functions of the debug build of 2002 have their size only with it, and two of the game their code.
 device for the inliner	include/game/adventure_enemy_marker.h	int*index*=*calculate_data_index(point);	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
-device for the inliner	src/game/adv_keymaster_tent.cpp	t_creature_array&*creatures*=*army->get_creatures();	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/adv_keymaster_tent.cpp	t_creature_array&*creatures*=*army->get_creatures();*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/adventure_frame.cpp	bool*has_bitmaps*=*false;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/adventure_map.cpp	std::string*name;	Nobody reads it, but the game builds and destroys it: without it our function has other code than the game.
-device for the inliner	src/game/adventure_path_finder.cpp	bool*is_computer*=*owner*!=*0*?*owner->is_computer()*:*false;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/adventure_path_finder.cpp	bool*is_computer*=*owner*!=*0*?*owner->is_computer()*:*false;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/army_dialog_base.cpp	std::string*text;	Nobody reads it, but the game builds and destroys it: without it our function has other code than the game.
-device for the inliner	src/game/army_dialog_base.cpp	int*player_number*=*map->get_local_player_number();	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/army_dialog_base.cpp	int*player_number*=*map->get_local_player_number();*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/battlefield.cpp	t_cached_ptr<t_bitmap_group>*bitmaps;	Nobody reads it, but the game builds and destroys it: without it our function has other code than the game.
 device for the inliner	src/game/battlefield.cpp	t_map_point_2d*target_center;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/battlefield.cpp	t_handler_1<t_combat_creature&>*handler;*	Nobody reads it, but the game builds and destroys it: without it our function has other code than the game.
@@ -61,18 +61,16 @@ device for the inliner	src/game/battlefield.cpp	t_map_point_2d*other_center;*	No
 device for the inliner	src/game/castle_window.cpp	std::string*name;	Nobody reads it, but the game builds and destroys it: without it our function has other code than the game.
 device for the inliner	src/game/castle_window.cpp	t_counted_ptr<t_skill_icon>*icon_window;	Nobody reads it, but the game builds and destroys it: without it our function has other code than the game.
 device for the inliner	src/game/castle_window.cpp	std::vector<t_creature_ability>*abilities*=*traits.ability_list;	Nobody reads it, but the game builds and destroys it: without it our function has other code than the game.
-device for the inliner	src/game/combat_ai_melee_action.cpp	t_battlefield&*battlefield*=*creature.get_battlefield();	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
-device for the inliner	src/game/combat_ai_ranged_area_action.cpp	t_battlefield&*battlefield*=*m_battlefield;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/combat_ai_melee_action.cpp	t_battlefield&*battlefield*=*creature.get_battlefield();*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/combat_ai_ranged_area_action.cpp	t_battlefield&*battlefield*=*m_battlefield;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/combat_obstacle_placer.cpp	t_map_point_2d*last_offset(-1,*-1);	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
-device for the inliner	src/game/combat_window.cpp	t_battlefield**battlefield*=*saved_combat.get_battlefield();	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/combat_window.cpp	t_battlefield**battlefield*=*saved_combat.get_battlefield();*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/dialog_combat_results.cpp	t_screen_point*origin(0,*0);	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/dialog_combat_results.cpp	std::string*text;	Nobody reads it, but the game builds and destroys it: without it our function has other code than the game.
 device for the inliner	src/game/dialog_magic_gem.cpp	std::string*text*=*m_text;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
-device for the inliner	src/game/heroes4.cpp	t_counted_ptr<t_window>*unused_window;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/kingdom_overview_window.cpp	t_screen_point*point(0,*0);	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/mine.cpp	std::string*unused_text;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
-device for the inliner	src/game/new_map_dialog.cpp	t_string_vector*missing_campaigns;*	Nobody reads it, but the game builds and destroys it: without it our function has other code than the game.
-device for the inliner	src/game/resurrection_spell.cpp	bool*defender*=*get_caster()->belongs_to_defender();	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/resurrection_spell.cpp	bool*defender*=*get_caster()->belongs_to_defender();*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/resurrection_spell.cpp	std::string*reason;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/town.cpp	t_skill_set*required_skills;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/town.cpp	t_skill_set*excluded_skills;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
@@ -165,7 +163,6 @@ bare number:array size	src/game/compressed_filter.cpp	char header?10?;	The heade
 bare number:array size	src/game/dialog_file.cpp	char buffer?40?;	Room for a date and a time, for strftime.
 bare number:array size	src/game/format_string.cpp	static char g_buffer?1024?;	Room for the longest text that a format may give.
 bare number:array size	src/game/heroes4.cpp	char *buffer?400?;	Room for the path of the game from the registry.
-bare number:array size	src/game/image_sequence.cpp	char *buffer?20?;	Room for a number, for _itoa.
 bare number:array size	src/game/network_manager.cpp	char *name?256?;	Room for the name of the computer, for gethostname.
 bare number:array size	src/game/streambuf_operators.cpp	char *chunk?512?;	The text is read in pieces of this size.
 bare number:array size	src/game/windows_game.cpp	char buffer?512?;	Room for a path, for _getcwd.
@@ -251,4 +248,126 @@ enum kept as int	src/game/adventure_events_set_owner.cpp	m_kind = *	An int in th
 enum kept as int	src/game/adventure_events_spells_effect.cpp	m_effect = *	An int in the file and in the class: a put of the enum would have been a function of its own in 2002, and there is none.
 bare block	src/game/adventure_ai.cpp	{	PROFILE_BLOCK measures until the end of the block, and that is the whole move.
 bare block	src/game/new_map_dialog.cpp	{	t_directory_changer goes back to the old folder there.
-device for the inliner	src/game/adventure_ai.cpp	t_material_array*total_cost*=*option.cost***option.count;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/adventure_ai.cpp	t_material_array*total_cost*=*option.cost***option.count;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/sorted_clip_list.cpp	bool*is_equal*=*false;*	Nobody reads it. The debug build of 2002 has bytes for statements like these in two functions that the game never calls; which variables they set is a guess.
+device for the inliner	src/game/sorted_clip_list.cpp	int*next*=*count*1;*	Nobody reads it. The debug build of 2002 has bytes for statements like these in two functions that the game never calls; which variables they set is a guess.
+warning of clang:conditional-uninitialized	src/game/adv_move_booster.cpp	stack.add_timed_bonus(stat,*	Never happens: this object has five kinds, and the switch has a case for each.
+warning of clang:conditional-uninitialized	src/game/adventure_frame.cpp	*resources_layer->*	Not read before it has a value: the same test stands in front of the place that sets it.
+warning of clang:conditional-uninitialized	src/game/adventure_frame.cpp	*gold_layer->*	Not read before it has a value: the same test stands in front of the place that sets it.
+warning of clang:conditional-uninitialized	src/game/adventure_frame.cpp	if (is_blocked)	Never happens: the first caravan sets it, because a town is never 0.
+warning of clang:conditional-uninitialized	src/game/adventure_frame.cpp	(?count)++;	Never happens: the first caravan sets it, because a town is never 0.
+warning of clang:conditional-uninitialized	src/game/adventure_frame.cpp	if (!is_listed)	Never happens: the first caravan sets it, because a town is never 0.
+warning of clang:conditional-uninitialized	src/game/adventure_frame.cpp	*towns->*	Never happens: the first caravan sets it, because a town is never 0.
+warning of clang:conditional-uninitialized	src/game/adventure_map.cpp	handler->increment(progress);	Never happens with a good file: only a count below zero gets into the loop without it.
+warning of clang:conditional-uninitialized	src/game/adventure_map.cpp	army->set_global_id(global_id);	Not read before it has a value: the same test stands in front of the place that sets it.
+warning of clang:conditional-uninitialized	src/game/adventure_spell.cpp	*best_*	Not read before it has a value: the test in front of it asks whether the search has found something, and the value is set with that.
+warning of clang:conditional-uninitialized	src/game/ai_combat_data_cache.cpp	*best_time)	Not read before it has a value: the test in front of it asks whether the search has found something, and the value is set with that.
+warning of clang:conditional-uninitialized	src/game/ai_combat_data_cache.cpp	*lowest_value)	Not read before it has a value: the test in front of it asks whether the search has found something, and the value is set with that. Without any enemy the function returns it as it is, but the caller then has nothing to use it for.
+warning of clang:sometimes-uninitialized	src/game/ai_value.cpp	*at_sea*	Retail bug, with a remark there.
+warning of clang:sometimes-uninitialized	src/game/battlefield.cpp	*m_castle_level*	The type of the town is handed on without a value where there is no castle, and only the castle asks for it.
+warning of clang:conditional-uninitialized	src/game/battlefield.cpp	*best_*	Not read before it has a value: the test in front of it asks whether the search has found something, and the value is set with that.
+warning of clang:conditional-uninitialized	src/game/battlefield.cpp	*thickness <= result)	Not read before it has a value: the test in front of it asks whether the search has found something, and the value is set with that. The function would return it as it is for a castle without walls, but all nineteen castles of the game have some.
+warning of clang:conditional-uninitialized	src/game/chain_lightning.cpp	*best_distance)	Not read before it has a value: the test in front of it asks whether the search has found something, and the value is set with that.
+warning of clang:uninitialized	src/game/combat_ai.cpp	remaining*	Retail bug, with a remark there.
+warning of clang:conditional-uninitialized	src/game/combat_ai_melee_action.cpp	*best_distance)	Not read before it has a value: the test in front of it asks whether the search has found something, and the value is set with that.
+warning of clang:conditional-uninitialized	src/game/combat_ai_move_action.cpp	*best_*	Not read before it has a value: the test in front of it asks whether the search has found something, and the value is set with that.
+warning of clang:conditional-uninitialized	src/game/combat_obstruction_finder.cpp	*best_cost*	Not read before it has a value: the test in front of it asks whether the search has found something, and the value is set with that.
+warning of clang:conditional-uninitialized	src/game/combat_sounds.cpp	*combat_action);	Retail bug, with a remark there.
+warning of clang:conditional-uninitialized	src/game/combat_spell_single_target.cpp	value ?= chance;	Never happens: the function has returned for every other type.
+warning of clang:conditional-uninitialized	src/game/combat_spell_single_target.cpp	*launch_missile(type,*	Never happens: the class is registered for these four spells, and for holy water, which is a potion.
+warning of clang:conditional-uninitialized	src/game/combat_spell_single_target.cpp	*best_effect)	Not read before it has a value: the test in front of it asks whether the search has found something, and the value is set with that.
+warning of clang:conditional-uninitialized	src/game/combat_window.cpp	army.add(*slot);	Not read before it has a value: the loop always runs at least once.
+warning of clang:conditional-uninitialized	src/game/combat_window.cpp	*set_artifact(slot, backpack_index);	Not read before it has a value: the same test stands in front of the place that sets it.
+warning of clang:conditional-uninitialized	src/game/creature_array_window.cpp	select_creature(place);	Not read before it has a value: the loop always runs at least once.
+warning of clang:conditional-uninitialized	src/game/default_heroes.cpp	*g_default_heroes[[]best];	Never happens: the game has generic heroes of both sexes, 100 men and 95 women.
+warning of clang:conditional-uninitialized	src/game/dialog_file.cpp	*color < count;*	Not read before it has a value: from version 48 on the count is read, and this needs version 49.
+warning of clang:conditional-uninitialized	src/game/dialog_teleporter_entrance.cpp	*mini_map->*	Not read before it has a value: the loop always runs at least once.
+warning of clang:conditional-uninitialized	src/game/draw_adventure_tile.cpp	result += more*	Never happens: the light of a tile is at most 0xeaab, which makes 29 here or 30 with the pattern, and the switch goes up to 32.
+warning of clang:conditional-uninitialized	src/game/hue_pixel.cpp	return *(red, green, blue);	Never happens: a hue goes from 0 to 767. adjust_hue() lets 768 pass, but nothing asks for such a hue.
+warning of clang:sometimes-uninitialized	src/game/main_menu.cpp	else if (width == 1280)	Never happens: the game knows only these three widths, also for a wrong number in the registry.
+warning of clang:conditional-uninitialized	src/game/mana_leech.cpp	*result_*	Not read before it has a value: the test in front of it asks whether the search has found something, and the value is set with that.
+warning of clang:sometimes-uninitialized	src/game/material_pile.cpp	default:	Never happens: there are only these seven materials, and an assert stands there.
+warning of clang:conditional-uninitialized	src/game/os_file.cpp	*CreateFile(*access,*	Retail bug, with a remark there.
+warning of clang:conditional-uninitialized	src/game/panic.cpp	*best_cost)	Not read before it has a value: the test in front of it asks whether the search has found something, and the value is set with that.
+warning of clang:conditional-uninitialized	src/game/play_combat_flight.cpp	*first_step) >> 1;	Not read before it has a value: the test in front of it asks whether the search has found something, and the value is set with that.
+warning of clang:conditional-uninitialized	src/game/play_combat_flight.cpp	*result_height)	Not read before it has a value: the test in front of it asks whether the search has found something, and the value is set with that.
+warning of clang:conditional-uninitialized	src/game/player.cpp	*best_distance)	Not read before it has a value: the test in front of it asks whether the search has found something, and the value is set with that.
+warning of clang:conditional-uninitialized	src/game/scale_bitmap.cpp	if (alpha_shift == 0)	Not read before it has a value: the same test stands in front of the place that sets it.
+warning of clang:conditional-uninitialized	src/game/simulated_combat.cpp	if (distance < new_distance)	Not read before it has a value: the test in front of it asks whether the search has found something, and the value is set with that.
+warning of clang:conditional-uninitialized	src/game/simulated_combat.cpp	*best_speed)	Not read before it has a value: the test in front of it asks whether the search has found something, and the value is set with that.
+warning of clang:conditional-uninitialized	src/game/skeleton_transformer_window.cpp	*get_traits(new_type)*	Never happens: every creature of the game has a level from 1 to 4, and the button of a hero is off.
+warning of clang:conditional-uninitialized	src/game/spellbook_window.cpp	if (tab == k_tab_count)	Not read before it has a value: the loop always runs at least once.
+warning of clang:sometimes-uninitialized	src/game/spellbook_window.cpp	*entry.artifact_icon != 0*	Never happens: each entry has both icons from the beginning.
+warning of clang:conditional-uninitialized	src/game/threat_footprint.cpp	*current_direction;	Retail bug, with a remark there.
+warning of clang:overloaded-virtual	include/game/combat_non_blocking_message_displayer.h	*	Meant so: this one has the time as well, and calls the one of the base.
+warning of clang:overloaded-virtual	include/game/creature.h	*add(t_creature const&*	Another function of the same name: this one joins stacks, that of the base takes an artifact.
+warning of clang:overloaded-virtual	include/game/hero.h	*ai_get_total_offense(*	The base asks with a bool whether it is from afar. A hero has a third kind, spells.
+warning of clang:overloaded-virtual	include/game/hero.h	*remove(t_artifact_slot*	Another function of the same name: this one takes the slot, that of the base the number of creatures that go.
+warning of clang:overloaded-virtual	include/game/own*_adv_object.h	bool *	A helper of the virtual functions with the same name: it reads the part of this class.
+warning of clang:overloaded-virtual	include/game/replay_mover.h	*expend_movement(*	It was meant to replace the function of the base, but has other parameters. The source says so.
+warning of clang:shadow	src/game/adv_dwelling.cpp	*music = *	Harmless: get_music_playing() still names the music that was stopped.
+warning of clang:shadow	src/game/adv_shrine.cpp	float value = 0;	Retail bug, with a remark there.
+warning of clang:shadow	src/game/combat_creature.cpp	*creatures;	Retail bug, with a remark there.
+warning of clang:shadow	src/game/adv_treasure_chest.cpp	*player = *	The same player as outside.
+warning of clang:shadow	src/game/*	PROFILE_BLOCK(*	The macro has the same names each time, and one block lies in the other.
+warning of clang:shadow	src/game/campaign_file_header.cpp	*k_current_version = 3;	The number of this record, and outside that of the file.
+warning of clang:shadow	src/game/combat_window.cpp	*t_combat_random_number_generator*random*	Meant so: combat takes the numbers of its own generator and not those of the whole game.
+warning of clang:shadow	src/game/dialog_mana_vortex.cpp	t_hero? hero = *	The hero at the same place of the second army; the outer one is not read behind it.
+warning of clang:shadow	src/game/*	t_hero? hero = (?army)[[]i].get_hero();	A loop for the computer player with its own variable. The outer one gets its value in the loop below.
+warning of clang:shadow	src/game/main_menu.cpp	*map_header = *	The header of the next map, and outside that of the map that is over.
+warning of clang:shadow	src/game/metatile_map.cpp	*metatile_data = *	One element, and outside the iterator of the loop before.
+warning of clang:shadow	src/game/run_combat.cpp	*armies[[]2] = *	The game makes the array twice, as the Chinese edition does. An Evidence paragraph stands there.
+warning of clang:parentheses	src/game/ai_value.cpp	m_value += *	Retail bug, with a remark there.
+warning of clang:tautological-constant-out-of-range-compare	src/game/adventure_ai.cpp	*get_patrol_type() == -1*	Retail bug, with a remark there.
+warning of clang:enum-compare	src/game/hero.cpp	if (skill.type == k_mastery_basic)	Retail bug, with a remark there.
+warning of clang:implicit-fallthrough	src/game/windows_game.cpp	case WM_LBUTTONDBLCLK:	Retail bug, with a remark there.
+warning of clang:implicit-fallthrough	src/game/adventure_frame.cpp	case k_message_disconnected:	Meant so: the message that the game is over is kept as well.
+warning of clang:return-stack-address	src/game/artifact_keyword.cpp	*	The string dies, but its letters live on in the map. The source says so.
+warning of clang:dangling-gsl	src/game/default_artifacts.cpp	*spell_name = *	The string dies, but its letters live on in the table of the spells. The source says so.
+warning of clang:dangling-assignment-gsl	src/game/quest_log_window.cpp	entry.text = *	The string dies, but its letters live on in the table of the texts. The source says so.
+warning of clang:tautological-undefined-compare	include/game/counted_object.h	if (this != 0)	The authors called it for null pointers, and the game has the test.
+warning of clang:constant-conversion	src/game/compressed_filter.cpp	header[[]1] = gz_magic[[]1];	The second byte of every gzip file, 0x8b, in an array of char.
+warning of clang:unreachable-code	src/game/sorted_clip_list.cpp	int missing = 0;	The return in front switches the test off. The source says so.
+goto	src/game/draw_adventure_tile.cpp	*next_*_column*	Nothing of the column is to be drawn. The jump leaves two blocks and still counts the light for the next column, which continue would not.
+comma operator	src/game/compressed_filter.cpp	*deflate(*	The debug build of 2002 has one call of deflate and these distances; a loop that calls it at its head and tests in its body gives other code there and in the game.
+assignment in a condition	src/game/compressed_filter.cpp	*deflate(*	The debug build of 2002 has one call of deflate and these distances; a loop that calls it at its head and tests in its body gives other code there and in the game.
+comma operator	src/game/mp3_stream.cpp	AIL_startup()*	A macro of the header of Miles.
+true or false as number	src/game/adv_blacksmith.cpp	*allowed* == false*	The game's code compares with false there: with ! the function is exact with neither compiler.
+true or false as number	src/game/panic.cpp	*== false*	The game's code compares with false there: with ! the function is exact with neither compiler.
+true or false as number	src/game/adventure_object_memory_cache.cpp	*is_empty(global_id) == true*	The debug build of 2002 has its length only with it.
+true or false as number	src/game/campaign_file.cpp	*name.empty() == true*	The debug build of 2002 has its length only with it.
+true or false as number	src/game/cross_campaign_carryover.cpp	*name.empty() == true*	The same function as in campaign_file, where the debug build of 2002 has its length only with it.
+true or false as number	src/game/override_input_handler.cpp	*flags[[]?] != true*	The debug build of 2002 has its length only with it.
+true or false as number	src/game/abstract_adventure_map.cpp	*vertex[[]*	The map has the vector as one of unsigned char, and its elements say yes or no.
+true or false as number	src/game/adventure_map.cpp	*team_is_human[[]*	The map has the vector as one of unsigned char, and its elements say yes or no.
+true or false as number	src/game/battlefield.cpp	*memset(result, *k_direction_count)*	Fills an array of bool.
+true or false as number	include/game/abstract_tile.h	*m_has_rock_terrain_transition(false)*	A field of one bit.
+compiler expansion	src/game/font.cpp	if (m_characters != 0)	The debug build of 2002 is nine bytes longer than with the plain delete.
+compiler expansion	src/game/scroll_menu.cpp	if (m_animator != 0)	The debug build of 2002 is nine bytes longer than with the plain delete.
+compiler expansion	include/game/simple_adv_object_image.h	*	The copy calls the constructor of the base without arguments, as the debug build of 2002 does; that of the compiler would copy the base.
+compiler expansion	include/game/quad.h	*	The first compiler of 1998 gives the code of the Chinese edition only with a written one.
+compiler expansion	include/game/counted_ptr.h	*	The code is the same with that of the compiler. The class is a template with a pointer that it counts, and its other constructors stand beside it.
+bare block	src/game/adventure_frame.cpp	{	The size has a place in the frame that a variable of the outer block never gets; the first message is destroyed before the map is written.
+device for the inliner	src/game/adv_temple.cpp	bool*has_unaffected*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/teleport_ability.cpp	t_battlefield&*battlefield*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/resurrection_spell.cpp	bool*defender*=*caster.belongs_to_defender();	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/seminary_window.cpp	t_skill*skill;	Nobody reads it, but the debug build of 2002 constructs it, and with it the function is exact with both compilers.
+device for the inliner	src/game/army_info_window.cpp	int*bonus*=*0;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/mage_guild_window.cpp	t_town_type*town_type*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/new_map_options_dialog.cpp	t_player_setup_controls&*controls*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+enum kept as int	src/game/battlefield.cpp	int*level*=*get_castle_level();	An index of the table; the debug build of 2002 has the variable.
+needless cast:step of an enum	src/game/skill_properties.cpp	*t_skill_mastery(mastery + 1)*	The debug build has no call of enum_add there.
+needless cast:step of an enum	src/game/town.cpp	*k_building_library_1 + i*	The debug build has no call of enum_add there.
+reinterpret_cast	src/game/network_manager.cpp	*unsigned long const[*]>(data)*	The numbers stand in front of the bytes of the message.
+same constant twice	src/game/*	*k_max_tile_height *	The two files share no header that is known to hold it, and a new one would change what the compiler has seen.
+same constant twice	src/game/*	*k_basic_terrain_count *	The two files share no header that is known to hold it, and a new one would change what the compiler has seen.
+same constant twice	src/game/*	*k_drop_shadow_size *	The four dialogs share no header that is known to hold it, and a new one would change what the compiler has seen.
+same constant twice	src/game/*	*k_team_view_nothing *	The two files share no header that is known to hold it, and a new one would change what the compiler has seen.
+same constant twice	src/game/*	*k_last_backpack_place *	The two files share no header that is known to hold it, and a new one would change what the compiler has seen.
+same function twice	include/game/rational.h	as *	The debug build of 2002 has both names.
+same function twice	src/game/dialog_full_army.cpp	*t_full_army_listener::wait_for_answer *	Two classes, each in the unnamed namespace of its file.
+same function twice	src/game/dialog_network_join.cpp	*t_simple_hidden_button::is_contained *	Two classes, each in the unnamed namespace of its file.
+device for the inliner	src/game/window_background.cpp	t_screen_rect*bottom_rect*	The debug build of 2002 constructs it: without it one call is missing there.
+device for the inliner	src/game/window_background.cpp	t_screen_rect*right_rect*	The debug build of 2002 constructs it: without it one call is missing there.
+device for the inliner	src/game/window_background.cpp	t_screen_rect*layer_rect;	The debug build of 2002 constructs it: without it one call is missing there.
+said to be unused	src/game/new_map_options_dialog.cpp	*five unused ones are ours*	Each of them says so for itself below.

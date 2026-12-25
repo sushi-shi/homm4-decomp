@@ -2,7 +2,7 @@
 # Every other unit of config/retail/link-order.tsv has a target only.
 
 [build]
-includes = ["include/game", "include", "vendor/zlib-1.1.3"]
+includes = ["include/game", "include", "vendor/zlib-1.1.3", "vendor/bink-1.0j/include", "vendor/miles-6.1c/include"]
 
 [flags]
 

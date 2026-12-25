@@ -3,9 +3,9 @@
 #include "scaled_animation_cache.h"
 
 #include "animation.h"
+#include "main_window.h"
 #include "scale_bitmap.h"
 #include "va.h"
-#include "windows_game.h"
 
 VA(0x00810780, 0x20e)
 t_animation* t_scaled_animation_cache_data::do_read(std::streambuf& stream, t_progress_handler* handler)
@@ -16,7 +16,7 @@ t_animation* t_scaled_animation_cache_data::do_read(std::streambuf& stream, t_pr
 	if (animation.read(stream, handler))
 	{
 		// Evidence: the call is in both builds, and nothing uses its result.
-		t_screen_rect  window_rect = get_main_window_rect();
+		t_screen_rect  window_rect = get_main_window_rect(); // Dead in retail (never read)
 		t_screen_point origin = m_origin;
 
 		if (animation.size() > 0)

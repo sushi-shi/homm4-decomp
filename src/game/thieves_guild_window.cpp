@@ -347,7 +347,7 @@ void t_thieves_guild_window::ok_clicked(t_button* button)
 	close(true);
 }
 
-// Folded with t_scenario_info_window::close_dialog.
+// Evidence: folded with t_scenario_info_window::close_dialog.
 void t_thieves_guild_window::close_dialog()
 {
 	if (is_open())

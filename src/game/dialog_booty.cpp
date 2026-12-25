@@ -323,7 +323,7 @@ void t_dialog_booty::artifact_accepted(t_drag_artifact_source* source, t_window*
 	}
 }
 
-// Folded with t_army_dialog_base::on_close.
+// Evidence: folded with t_army_dialog_base::on_close.
 void t_dialog_booty::on_close()
 {
 	cancel_drag();

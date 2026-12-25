@@ -185,7 +185,7 @@ t_spellbook_window::t_spellbook_window(t_abstract_creature const* creature, t_wi
 	init(rect);
 
 	t_screen_point         position;
-	t_screen_point         origin;
+	t_screen_point         origin(0, 0);
 	t_bitmap_layer const*  layer = m_bitmaps->find("background");
 	t_bitmap_layer_window* window;
 
